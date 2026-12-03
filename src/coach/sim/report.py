@@ -4,7 +4,7 @@ table of each measured figure beside its target. Run from the repository root:
 
 import math
 import random
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from functools import cache, partial
 from types import MappingProxyType
@@ -77,50 +77,86 @@ def _share(count: int, out_of: int) -> Figure:
     return Figure(count / out_of if out_of else 0.0, out_of)
 
 
-def offered_a_change(questions: int) -> Figure:
-    """Correctly placed learners offered a move down or a level-up check within 90 days."""
-    traces = _traces("placed", questions, 90)
+# The measures: each a share over the traces it is given, whatever population they come from.
+
+
+def share_offered_a_change(traces: Sequence[Trace]) -> Figure:
+    """Learners offered a move down or a level-up check."""
     offered = sum(t.move_down_offer_day is not None or t.level_up_offer_day is not None for t in traces)
     return _share(offered, len(traces))
 
 
+def share_offered_the_move_down(traces: Sequence[Trace]) -> Figure:
+    """Learners offered the move down."""
+    return _share(sum(t.move_down_offer_day is not None for t in traces), len(traces))
+
+
+def share_overdue_above_five(traces: Sequence[Trace]) -> Figure:
+    """Learner-days that opened with more than 5 overdue reviews."""
+    days = [n for t in traces for n in t.overdue_by_day]
+    return _share(sum(n > 5 for n in days), len(days))
+
+
+def share_second_checks_late(traces: Sequence[Trace]) -> Figure:
+    """Second checks served that waited past a side slot."""
+    delays = [d for t in traces for d in t.second_check_delays]
+    return _share(sum(d > 0 for d in delays), len(delays))
+
+
+def share_prereqs_checked(traces: Sequence[Trace]) -> Figure:
+    """Prerequisites taken as known at sign-up that were checked before their theme's first exercise, over every
+    learner's started themes together."""
+    checked = sum(t.prereqs_checked_before_start[0] for t in traces)
+    return _share(checked, sum(t.prereqs_checked_before_start[1] for t in traces))
+
+
+def share_stuck_helped(traces: Sequence[Trace], theme_id: str) -> Figure:
+    """Learners whom the stuck rule helped on ``theme_id``."""
+    return _share(sum(theme_id in t.stuck_help_day for t in traces), len(traces))
+
+
+def share_passed_by_day_7(traces: Sequence[Trace]) -> Figure:
+    """Learners who passed a theme by day 7."""
+    return _share(sum(t.first_pass_day is not None and t.first_pass_day <= 7 for t in traces), len(traces))
+
+
+# The targets' figures: each measure on the population and the days its target names.
+
+
+def offered_a_change(questions: int) -> Figure:
+    """Correctly placed learners offered a move down or a level-up check within 90 days."""
+    return share_offered_a_change(_traces("placed", questions, 90))
+
+
 def moved_down_by_day_60(questions: int) -> Figure:
     """Learners placed a level too high offered the move down by day 60."""
-    traces = _traces("too_high", questions, 60)
-    return _share(sum(t.move_down_offer_day is not None for t in traces), len(traces))
+    return share_offered_the_move_down(_traces("too_high", questions, 60))
 
 
 def overdue_above_five(questions: int) -> Figure:
     """Learner-days of correctly placed learners over a year that opened with more than 5 overdue reviews."""
-    days = [n for t in _traces("placed", questions, 365) for n in t.overdue_by_day]
-    return _share(sum(n > 5 for n in days), len(days))
+    return share_overdue_above_five(_traces("placed", questions, 365))
 
 
 def second_checks_late(questions: int) -> Figure:
     """Second checks served to correctly placed learners within 90 days that waited past a side slot."""
-    delays = [d for t in _traces("placed", questions, 90) for d in t.second_check_delays]
-    return _share(sum(d > 0 for d in delays), len(delays))
+    return share_second_checks_late(_traces("placed", questions, 90))
 
 
 def prereqs_checked(questions: int) -> Figure:
     """Prerequisites taken as known at sign-up that were checked before their theme's first exercise, over the
     themes correctly placed learners started within 90 days."""
-    traces = _traces("placed", questions, 90)
-    checked = sum(t.prereqs_checked_before_start[0] for t in traces)
-    return _share(checked, sum(t.prereqs_checked_before_start[1] for t in traces))
+    return share_prereqs_checked(_traces("placed", questions, 90))
 
 
 def stuck_helped(held: float, questions: int) -> Figure:
     """Learners held at ``held`` right on their first B1 theme whom the stuck rule helped within 21 days."""
-    first = TMAP.at(Level.B1)[0].id
-    traces = _traces(held, questions, 21)
-    return _share(sum(first in t.stuck_help_day for t in traces), len(traces))
+    return share_stuck_helped(_traces(held, questions, 21), TMAP.at(Level.B1)[0].id)
 
 
 def passed_by_day_7(questions: int) -> Figure:
     """Correctly placed learners who passed a theme by day 7."""
-    traces = _traces("placed", questions, 90)
-    return _share(sum(t.first_pass_day is not None and t.first_pass_day <= 7 for t in traces), len(traces))
+    return share_passed_by_day_7(_traces("placed", questions, 90))
 
 
 def targets() -> list[tuple[Target, Callable[[], Figure]]]:

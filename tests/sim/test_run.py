@@ -4,12 +4,22 @@ from types import MappingProxyType
 import pytest
 
 import coach.sim.run as sim_run
-from coach.engine.effects import DayComplete
+from coach.engine.effects import DayComplete, LevelUpCheckOffer, MoveDownOffer, ThemePassed, ThemeStuck
 from coach.engine.levels import Level
-from coach.engine.notebook import AnswerKind, Purpose, ThemeState
+from coach.engine.notebook import (
+    AnswerKind,
+    ExerciseRequest,
+    Purpose,
+    SideKind,
+    ThemeProgress,
+    ThemeState,
+    with_progress,
+)
+from coach.engine.requests import side_request
 from coach.engine.rules import RULES
+from coach.engine.session import new_notebook
 from coach.sim.learner import LearnerModel
-from coach.sim.run import Run, simulate
+from coach.sim.run import Run, Trace, simulate
 from tests.fixtures.maps import full_map
 
 TMAP = full_map(0)
@@ -44,6 +54,74 @@ def test_a_month_keeps_the_invariants(monkeypatch, questions):
     assert all(r.theme_id in TMAP.themes or (r.purpose is Purpose.FOCUS and r.family in families) for r in requests)
     assert completed == set(range(1, 31))
     assert len(trace.passed_by_day) == len(trace.overdue_by_day) == 30
+
+
+def scripted_day(nb, day, *progress, served_side=0):
+    """``nb`` on ``day`` with ``served_side`` side slots served and each of ``progress`` as its theme's progress."""
+    for p in progress:
+        nb = with_progress(nb, p)
+    return replace(nb, day=day, today=replace(nb.today, served_side=served_side))
+
+
+def test_the_runner_writes_down_what_the_session_tells_it(monkeypatch):
+    # The session is scripted: each call returns the next scripted result, whatever it is given.
+    signed_up = new_notebook(Level.B1, TMAP)  # b1-01 is the first theme; A0 to A2 are taken as known
+    a2_19_checked = ThemeProgress("a2-19", ThemeState.CHECKED_ONCE, checked_right_on=1)
+    a2_27_checked = ThemeProgress("a2-27", ThemeState.CHECKED_ONCE, checked_right_on=2)
+    suspect = ThemeProgress("a2-05", ThemeState.SUSPECT, suspect_on=1)  # its second check is ready from day 2
+    overdue = [ThemeProgress(t, ThemeState.PASSED_REPEATING, counter=15, review_due=1) for t in ("a1-01", "a1-02")]
+    reviewed = replace(overdue[0], review_due=5)
+    day1 = scripted_day(signed_up, 1, a2_19_checked)
+    day2 = scripted_day(day1, 2, suspect, *overdue)
+    day3 = scripted_day(day2, 3, reviewed, a2_27_checked)
+    script = {
+        "begin_day": iter(
+            [
+                (day2, [MoveDownOffer(Level.A2)]),
+                (day3, [ThemeStuck("b1-02"), MoveDownOffer(Level.A2)]),  # neither is a first any more
+            ]
+        ),
+        "next_request": iter(
+            [
+                # day 1: b1-05 starts; of its prerequisites a2-19 and a2-36, only a2-19 has been checked
+                (day1, ExerciseRequest("b1-05", Purpose.MAIN, show_rule_card=True)),
+                (day1, None),
+                # day 2: a review takes a side slot while the second check of a2-05 is ready, which then waits one
+                (replace(day2, today=replace(day2.today, served_side=1)), side_request(SideKind.REVIEW, "a1-01")),
+                (replace(day2, today=replace(day2.today, served_side=2)), side_request(SideKind.SECOND_CHECK, "a2-05")),
+                (day2, None),
+                # day 3: b1-01 has no prerequisites; b1-28's prerequisite b1-07 was not taken as known at sign-up
+                (day3, ExerciseRequest("b1-01", Purpose.MAIN, show_rule_card=True)),
+                (day3, ExerciseRequest("b1-28", Purpose.MAIN, show_rule_card=True)),
+                (day3, ExerciseRequest("b1-28", Purpose.MAIN)),  # not its first exercise
+                (day3, None),
+            ]
+        ),
+        "record_answer": iter(
+            [
+                (day1, [ThemePassed("b1-01", "b1-02")]),
+                (day2, [ThemeStuck("b1-02")]),
+                (day2, [LevelUpCheckOffer(Level.B2)]),
+                (day3, [ThemePassed("b1-02", None)]),
+                (day3, []),
+                (day3, [LevelUpCheckOffer(Level.B2)]),  # not a first any more
+            ]
+        ),
+    }
+    for name, results in script.items():
+        monkeypatch.setattr(sim_run, name, lambda *args, results=results: next(results))
+    trace = simulate(Run(3, 3, Level.B1, LearnerModel(ability=3.5), 0), TMAP)
+    assert all(next(results, None) is None for results in script.values())  # every scripted call was made
+    assert trace == Trace(
+        first_pass_day=1,
+        passed_by_day=[1, 1, 2],
+        move_down_offer_day=2,
+        level_up_offer_day=2,
+        overdue_by_day=[0, 2, 1],
+        second_check_delays=[1],
+        prereqs_checked_before_start=(2, 3),  # a2-19 and a2-27 checked, a2-36 not
+        stuck_help_day={"b1-02": 2},
+    )
 
 
 def test_simulate_is_reproducible():
