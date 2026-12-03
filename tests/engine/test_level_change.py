@@ -58,6 +58,12 @@ def test_the_same_level_changes_nothing():
     assert change_level(nb, tiny_map(), Level.B1) == (nb, [])
 
 
+@pytest.mark.parametrize("new", [Level.A2, Level.C2])
+def test_a_level_change_moves_one_level(new):
+    with pytest.raises(ValueError):
+        change_level(plain_notebook(Level.B2, tiny_map()), tiny_map(), new)
+
+
 def test_too_hard_during_a_test_out_with_extras_pending():
     nb = _set(
         plain_notebook(Level.B1, tiny_map()),

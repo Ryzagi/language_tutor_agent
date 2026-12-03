@@ -26,12 +26,15 @@ def can_move_down(nb: Notebook, tmap: ThemeMap) -> bool:
 
 
 def change_level(nb: Notebook, tmap: ThemeMap, new: Level, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
-    """``nb`` moved to level ``new``: a test-out or level-up check under way is cancelled (the test-out may be tried
-    again), with its open request and any extras still owed today; the offers and counters start afresh; active themes
-    left behind are paused; moving up takes the untouched themes of the old level as known; the themes of ``new`` taken
-    as known go back into the plan, each needing one spot check first, and those paused by an earlier move down may
-    resume. No theme is activated. Moving to his own level changes nothing."""
+    """``nb`` moved one level, to ``new``: a test-out or level-up check under way is cancelled (the test-out may be
+    tried again), with its open request and any extras still owed today; the offers and counters start afresh; active
+    themes left behind are paused; moving up takes the untouched themes of the old level as known; the themes of
+    ``new`` taken as known go back into the plan, each needing one spot check first, and those paused by an earlier
+    move down may resume. No theme is activated. Moving to his own level changes nothing; raises ValueError for a move
+    of more than one level (``session.set_level`` makes one a level at a time)."""
     old = nb.level
+    if abs(new - old) > 1:
+        raise ValueError(f"a level change moves one level, not from {old.label} to {new.label}")
     if new == old:
         return nb, []
     nb = _cancel_runs(nb)

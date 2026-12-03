@@ -13,6 +13,7 @@ from coach.engine.effects import (
     ExtrasDue,
     FocusStarted,
     HoleFound,
+    LevelChanged,
     LevelUpCheckOffer,
     MapFinished,
     MoveDownOffer,
@@ -301,6 +302,22 @@ def set_questions(nb: Notebook, n: int, *, fast_start: bool = False, rules: Rule
 def set_paused(nb: Notebook, paused: bool) -> Notebook:
     """``nb`` paused, or no longer paused."""
     return replace(nb, paused=paused)
+
+
+def set_level(nb: Notebook, tmap: ThemeMap, level: Level, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
+    """``nb`` at the ``level`` he set by hand in his profile (spec §17), with the one change to report. He moves there
+    a level at a time, each move the usual level change (``change_level``), so no level between is skipped; then the
+    active themes are filled and any move-down offer is closed. ``nb`` itself at his own level; raises ValueError
+    above C1."""
+    if level == nb.level:
+        return nb, []
+    if level > Level.C1:
+        raise ValueError(f"a level set by hand goes up to C1, not {level.label}")
+    old = nb.level
+    step = above if level > old else below
+    while nb.level != level:
+        nb, _ = change_level(nb, tmap, step(nb.level), rules)
+    return replace(fill_active(nb, tmap, rules), move_down_offered=False), [LevelChanged(old, level)]
 
 
 def _level_offer(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:

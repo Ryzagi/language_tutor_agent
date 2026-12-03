@@ -28,6 +28,7 @@ from coach.engine.session import (
     extras_now,
     one_more,
     record_answer,
+    set_level,
     set_paused,
     set_questions,
     start_test_out,
@@ -385,6 +386,33 @@ def test_a_level_up_check_with_nothing_to_ask_counts_as_declined():
     nb, req = answer_level_up_offer(nb, M, accept=True)
     assert (req, nb.level_up_check, nb.today.open) == (None, None, None)
     assert (nb.counters.up, nb.counters.up_quiet_until) == (0, DAY + 14)
+
+
+def test_setting_his_level_by_hand_moves_up_several_levels_at_once():
+    nb, effects = set_level(learner(level=Level.A1), M, Level.B2)  # spec §17: his profile
+    assert effects == [LevelChanged(Level.A1, Level.B2)]
+    assert nb.level is Level.B2
+    skipped = [progress_of(nb, t.id).state for t in (*M.at(Level.A2), *M.at(Level.B1))]
+    assert set(skipped) == {ThemeState.ASSUMED_KNOWN}  # none left in the plan below his level
+    assert any(progress_of(nb, t.id).state is ThemeState.ACTIVE for t in M.at(Level.B2))
+
+
+def test_setting_his_level_by_hand_moves_down_several_levels_at_once():
+    nb = active(learner(level=Level.B2, move_down_offered=True), "b2-wish")
+    nb, effects = set_level(nb, M, Level.A2)
+    assert effects == [LevelChanged(Level.B2, Level.A2)]
+    assert (nb.level, nb.move_down_offered) == (Level.A2, False)
+    wish = progress_of(nb, "b2-wish")
+    assert (wish.state, wish.paused_by_move_down) == (ThemeState.PAUSED, True)
+    reopened = [progress_of(nb, t.id) for t in (*M.at(Level.A2), *M.at(Level.B1))]
+    assert all(p.state is ThemeState.IN_PLAN and p.entry_check for p in reopened)  # each checked first
+
+
+def test_setting_his_level_by_hand_goes_up_to_c1():
+    nb = learner()
+    assert set_level(nb, M, Level.B1) == (nb, [])
+    with pytest.raises(ValueError):
+        set_level(nb, M, Level.C2)
 
 
 def test_set_paused():
