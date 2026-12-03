@@ -255,7 +255,7 @@ def test_one_more_counts_for_the_theme_and_a_day_but_not_the_streak_or_the_level
     assert effects == []  # no extras, no evidence, no second DayComplete
 
 
-@pytest.mark.parametrize("kind, offered", [(AnswerKind.MAIN, True), (AnswerKind.ONE_MORE, False)])
+@pytest.mark.parametrize("kind, offered", [(AnswerKind.MAIN, True), (AnswerKind.ONE_MORE, True)])
 def test_test_out_is_offered_after_five_right_main_answers(kind, offered):
     nb = active(learner(), counter=4, main_answers=4, opening_right=4, answer_days=frozenset({36, 37, 38, 39}))
     nb, effects = record_answer(opened(nb, asked(kind)), M, Answer(PP, kind, R))
