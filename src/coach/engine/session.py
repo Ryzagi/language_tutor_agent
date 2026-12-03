@@ -1,5 +1,5 @@
-"""The session: the facade the bot calls to start a notebook, open each day, serve the day's questions and record
-his answers."""
+"""The session: the facade the bot calls to start a notebook, open each day, serve the day's questions, record his
+answers and take his buttons and settings."""
 
 from collections.abc import Mapping
 from dataclasses import replace
@@ -23,9 +23,18 @@ from coach.engine.effects import (
     ThemeReopened,
     ThemeStuck,
 )
-from coach.engine.extras import extras_due, open_extras, take_extra
+from coach.engine.extras import defer_extras, extras_due, open_extras, take_extra
 from coach.engine.level_change import change_level, level_done
-from coach.engine.level_evidence import add_evidence, cleared, evidence_for, offer_due
+from coach.engine.level_evidence import (
+    add_evidence,
+    check_step,
+    cleared,
+    declined,
+    evidence_for,
+    offer_due,
+    too_easy_allowed,
+    too_hard_allowed,
+)
 from coach.engine.levels import Level, above, below
 from coach.engine.notebook import (
     PASSED_STATES,
@@ -38,12 +47,14 @@ from coach.engine.notebook import (
     Outcome,
     Purpose,
     SideKind,
+    TestOut,
     ThemeProgress,
     ThemeState,
     progress_of,
     with_progress,
 )
 from coach.engine.plan import (
+    active,
     fill_active,
     in_first_theme_period,
     mark_passed_elsewhere,
@@ -52,8 +63,8 @@ from coach.engine.plan import (
     shrink_active,
 )
 from coach.engine.requests import KIND_FOR, main_request, next_main_theme, side_request
-from coach.engine.reviews import dropped_review, reopen, review, should_reopen, start_reviews
-from coach.engine.rules import RULES, Rules
+from coach.engine.reviews import drop, dropped_review, keep, reopen, review, should_reopen, start_reviews
+from coach.engine.rules import QUESTIONS_PER_DAY, RULES, Rules
 from coach.engine.side import drop_urgent, pick_side, remember_side
 from coach.engine.slots import day_slots, overdue_reviews
 from coach.engine.streak import close_day
@@ -143,8 +154,8 @@ def record_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules = R
     day number, opens no extras and leaves today's set alone. Any other answer changes nothing: ``nb`` comes back as it
     is. After the answer has done its work on the theme, in this order: a side slot answered today is remembered, the
     mistake tag of a wrong option is noted, a finished level moves him up, changed level evidence may bring an offer,
-    the answer that finishes today's planned set completes the day, and the end of the map is told once. Test-out and
-    level-up check answers are not recorded yet."""
+    the answer that finishes today's planned set completes the day, a test-out or level-up check still under way opens
+    its next question, and the end of the map is told once."""
     req = nb.today.late if answer.late else nb.today.open
     if req is None or not _answers(answer, req):
         return nb, []
@@ -157,8 +168,121 @@ def record_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules = R
     nb, moved = _move_up_when_done(nb, tmap, rules)
     nb, offered = _level_offer(nb, rules) if nb.counters != counters else (nb, [])
     nb, completed = _close(nb, req, late=answer.late)
+    nb = _next_in_run(nb, tmap, req)
     nb, finished = _tell_map_finished(nb)
     return nb, [*effects, *settled, *tagged, *moved, *offered, *completed, *finished]
+
+
+def extras_now(nb: Notebook) -> tuple[Notebook, ExerciseRequest | None]:
+    """``nb`` with the next of today's extras open, and that request, served outside the planned set; None while a
+    question is open or when no extras are left. The answer, not this, uses the extra up."""
+    t = nb.today
+    if t.open is not None or t.extras_left == 0:
+        return nb, None
+    return _serve(nb, ExerciseRequest(t.extras_theme, Purpose.EXTRA, planned=False, avoid_kind=t.extras_avoid_kind))
+
+
+def extras_later(nb: Notebook) -> Notebook:
+    """``nb`` with today's extras put off until later; ``nb`` itself when none are waiting, so a tap on an old "Later"
+    button cannot put off extras the day has not earned yet."""
+    if nb.today.extras_left == 0:
+        return nb
+    return replace(nb, today=defer_extras(nb.today))
+
+
+def one_more(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[Notebook, ExerciseRequest | None]:
+    """``nb`` with a "one more" question open, and that request, served outside the planned set: the most overdue
+    review first, else his active themes in turn. None while a question is open, once ``one_more_max`` are used today,
+    or with nothing to serve. The answer, not this, uses one up."""
+    t = nb.today
+    if t.open is not None or t.one_more_used >= rules.one_more_max:
+        return nb, None
+    overdue = overdue_reviews(nb)
+    if overdue:
+        return _serve(nb, ExerciseRequest(overdue[0], Purpose.REVIEW, planned=False))
+    themes = active(nb)
+    if not themes:
+        return nb, None
+    theme_id = themes[(nb.day + t.served_main + t.one_more_used) % len(themes)]
+    return _serve(nb, replace(main_request(nb, tmap, theme_id, rules), purpose=Purpose.ONE_MORE, planned=False))
+
+
+def start_test_out(
+    nb: Notebook, tmap: ThemeMap, theme_id: str, rules: Rules = RULES
+) -> tuple[Notebook, ExerciseRequest | None]:
+    """``nb`` with a test-out of ``theme_id`` under way, its one attempt used and its first question open, and that
+    request, served outside the planned set. None while a question is open or when the theme may not be tested out.
+    ``tmap`` and ``rules`` are not used."""
+    p = progress_of(nb, theme_id)
+    if nb.today.open is not None or not testout.allowed(p):
+        return nb, None
+    nb = replace(with_progress(nb, replace(p, test_out_used=True)), test_out=TestOut(theme_id))
+    return _serve(nb, ExerciseRequest(theme_id, Purpose.TEST_OUT, planned=False))
+
+
+def too_hard(nb: Notebook, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
+    """``nb`` with the move down offered, and the offer to report, on any day, quiet period or not; nothing at A0.
+    ``rules`` is not used."""
+    if not too_hard_allowed(nb):
+        return nb, []
+    return replace(nb, move_down_offered=True), [MoveDownOffer(below(nb.level))]
+
+
+def too_easy(nb: Notebook, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
+    """``nb`` with a level-up check offered and the tap noted, and the offer to report; nothing at C1 and above, within
+    ``too_easy_every_days`` of the last tap, or while a level-up check is offered or under way, which is never
+    restarted and leaves the tap unused."""
+    if nb.level_up_check is not None or not too_easy_allowed(nb, rules):
+        return nb, []
+    nb = replace(nb, counters=replace(nb.counters, too_easy_on=nb.day), level_up_check=LevelUpCheck())
+    return nb, [LevelUpCheckOffer(above(nb.level))]
+
+
+def answer_move_down(nb: Notebook, tmap: ThemeMap, accept: bool, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
+    """``nb`` after he answered the move-down offer, with the change to report. Accepting moves him one level down,
+    which cancels an open test-out (its attempt unused), level-up check and extras, and fills the active themes;
+    "Stay" quiets the Down counter for ``quiet_days``. Either way the offer is closed."""
+    if not accept:
+        return replace(nb, counters=declined(nb.counters, "down", nb.day, rules), move_down_offered=False), []
+    nb, effects = change_level(nb, tmap, below(nb.level), rules)
+    return replace(fill_active(nb, tmap, rules), move_down_offered=False), effects
+
+
+def answer_level_up_offer(
+    nb: Notebook, tmap: ThemeMap, accept: bool, rules: Rules = RULES
+) -> tuple[Notebook, ExerciseRequest | None]:
+    """``nb`` after he answered the level-up check offer, and the check's first question, served outside the planned
+    set. Declining ends the check and quiets the Up counter for ``quiet_days``, serving nothing. Accepting puts the
+    check under way and opens its first question; it serves nothing while a question is open."""
+    if not accept:
+        return replace(nb, counters=declined(nb.counters, "up", nb.day, rules), level_up_check=None), None
+    if nb.today.open is not None:
+        return nb, None
+    nb = replace(nb, level_up_check=nb.level_up_check or LevelUpCheck())
+    return _serve(nb, _level_up_check_request(nb, tmap))
+
+
+def after_pass(nb: Notebook, theme_id: str, repeat: bool) -> Notebook:
+    """``nb`` after he tapped Repeat (``repeat``) or Drop on the passed theme ``theme_id``."""
+    p = progress_of(nb, theme_id)
+    return with_progress(nb, keep(p) if repeat else drop(p))
+
+
+def set_questions(nb: Notebook, n: int, *, fast_start: bool = False, rules: Rules = RULES) -> Notebook:
+    """``nb`` with ``n`` questions a day chosen, taking effect the next day; raises ValueError unless ``n`` is one of
+    ``QUESTIONS_PER_DAY``. One a day with a ``fast_start`` takes effect at once, running at ``fast_start_questions``
+    for the ``fast_start_days`` from today."""
+    if n not in QUESTIONS_PER_DAY:
+        raise ValueError(f"questions per day must be one of {QUESTIONS_PER_DAY}, not {n}")
+    if fast_start and n == 1:
+        until = nb.day + rules.fast_start_days - 1
+        return replace(nb, questions_per_day=1, pending_questions_per_day=None, fast_start_until=until)
+    return replace(nb, pending_questions_per_day=n)
+
+
+def set_paused(nb: Notebook, paused: bool) -> Notebook:
+    """``nb`` paused, or no longer paused."""
+    return replace(nb, paused=paused)
 
 
 def _level_offer(nb: Notebook, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
@@ -305,7 +429,7 @@ def _learn(
     nb: Notebook, tmap: ThemeMap, answer: Answer, req: ExerciseRequest, rules: Rules
 ) -> tuple[Notebook, list[Effect]]:
     """``nb`` after what ``answer`` to ``req`` does to its theme and to today, with the effects to report. A focus
-    exercise changes no theme."""
+    exercise changes no theme; no request takes a placement answer."""
     if answer.kind in (AnswerKind.MAIN, AnswerKind.ONE_MORE):
         return _main_answer(nb, tmap, answer, rules)
     if answer.kind is AnswerKind.EXTRA:
@@ -316,9 +440,11 @@ def _learn(
         return _spot_check_answer(nb, tmap, answer, rules), []
     if answer.kind is AnswerKind.SECOND_CHECK:
         return _second_check_answer(nb, answer)
-    if answer.kind is AnswerKind.FOCUS:
-        return nb, []
-    raise NotImplementedError(f"recording a {answer.kind} answer")
+    if answer.kind is AnswerKind.TEST_OUT:
+        return _test_out_answer(nb, tmap, answer, rules)
+    if answer.kind is AnswerKind.LEVEL_UP_CHECK:
+        return _level_up_check_answer(nb, tmap, answer, rules)
+    return nb, []
 
 
 def _main_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules) -> tuple[Notebook, list[Effect]]:
@@ -411,6 +537,44 @@ def _with_check_kind(before: ThemeProgress, after: ThemeProgress, exercise_kind:
     if after.state is ThemeState.CHECKED_ONCE and before.state is not ThemeState.CHECKED_ONCE:
         return replace(after, checked_kind=exercise_kind)
     return after
+
+
+def _test_out_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules) -> tuple[Notebook, list[Effect]]:
+    """``nb`` after a test-out question, with the pass to report. The run's last right answer passes the theme without
+    the day minimum; a miss ends the run, its one attempt used; else the run goes on. The theme's counter never
+    moves."""
+    run, verdict = testout.step(nb.test_out, answer.outcome, rules)
+    if verdict is None:
+        return replace(nb, test_out=run), []
+    nb = replace(nb, test_out=None)
+    if verdict:
+        return _pass_theme(nb, tmap, answer.theme_id, by_test_out=True, rules=rules)
+    return nb, []
+
+
+def _level_up_check_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules) -> tuple[Notebook, list[Effect]]:
+    """``nb`` after a level-up check question, with the move to report. Enough right moves him up a level and fills
+    the active themes; once that is out of reach the check ends and the Up counter is quiet for ``quiet_days``; else
+    the check goes on."""
+    run, verdict = check_step(nb.level_up_check, answer.outcome, rules)
+    if verdict is None:
+        return replace(nb, level_up_check=run), []
+    if verdict:
+        nb, effects = change_level(nb, tmap, above(nb.level), rules)
+        return fill_active(nb, tmap, rules), effects
+    return replace(nb, level_up_check=None, counters=declined(nb.counters, "up", nb.day, rules)), []
+
+
+def _level_up_check_request(nb: Notebook, tmap: ThemeMap) -> ExerciseRequest:
+    """The next question of the level-up check under way: with k questions asked, the k-th unseen theme of the level
+    above his, in map order, from the first again when there are fewer unseen themes than questions. A theme is unseen
+    when it has not passed and has had no main answer."""
+    unseen = [
+        p.theme_id
+        for p in (progress_of(nb, theme.id) for theme in tmap.at(above(nb.level)))
+        if p.state not in PASSED_STATES and p.main_answers == 0
+    ]
+    return ExerciseRequest(unseen[nb.level_up_check.asked % len(unseen)], Purpose.LEVEL_UP_CHECK, planned=False)
 
 
 def _open_extras(nb: Notebook, answer: Answer, rules: Rules) -> tuple[Notebook, list[Effect]]:
@@ -510,6 +674,21 @@ def _close(nb: Notebook, req: ExerciseRequest, *, late: bool) -> tuple[Notebook,
     today = replace(today, answered=today.answered + 1)
     complete = today.answered + today.skipped == today.main_slots + today.side_slots
     return replace(nb, today=today), ([DayComplete(nb.day)] if complete else [])
+
+
+def _next_in_run(nb: Notebook, tmap: ThemeMap, req: ExerciseRequest) -> Notebook:
+    """``nb`` with the next question open when the answered ``req`` belongs to a test-out or level-up check still
+    under way; a test-out asks on its theme again."""
+    if req.purpose is Purpose.TEST_OUT and nb.test_out is not None:
+        return _serve(nb, ExerciseRequest(nb.test_out.theme_id, Purpose.TEST_OUT, planned=False))[0]
+    if req.purpose is Purpose.LEVEL_UP_CHECK and nb.level_up_check is not None:
+        return _serve(nb, _level_up_check_request(nb, tmap))[0]
+    return nb
+
+
+def _serve(nb: Notebook, req: ExerciseRequest) -> tuple[Notebook, ExerciseRequest]:
+    """``nb`` with ``req`` open, and ``req``."""
+    return replace(nb, today=replace(nb.today, open=req)), req
 
 
 def _tell_map_finished(nb: Notebook) -> tuple[Notebook, list[Effect]]:
