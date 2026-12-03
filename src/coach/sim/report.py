@@ -43,6 +43,7 @@ class Target:
     spec: float
     bound: Bound
     allowance: float
+    by_construction: bool = False  # the engine's rules guarantee it, whatever the quality of its choices
 
 
 TMAP = full_map(0)
@@ -161,7 +162,8 @@ def passed_by_day_7(questions: int) -> Figure:
 
 def targets() -> list[tuple[Target, Callable[[], Figure]]]:
     """One target per test case of ``tests/sim/test_targets.py``, in that file's order, each with its measure
-    unrun."""
+    unrun. The second-checks and prerequisites rows hold by construction: ``pick_side`` serves ready second checks
+    first, and a main slot never starts a theme with a prerequisite still unchecked."""
     rows: list[tuple[Target, Callable[[], Figure]]] = []
     for q in QUESTIONS_PER_DAY:
         name = f"Correctly placed: offered a change within 90 days, {q}/day"
@@ -174,10 +176,12 @@ def targets() -> list[tuple[Target, Callable[[], Figure]]]:
         rows.append((Target(name, OVERDUE_ABOVE_FIVE, "below", 0.0), partial(overdue_above_five, q)))
     for q in QUESTIONS_PER_DAY:
         name = f"Second checks that waited past the next side slot, {q}/day"
-        rows.append((Target(name, SECOND_CHECKS_LATE, "at most", 0.0), partial(second_checks_late, q)))
+        target = Target(name, SECOND_CHECKS_LATE, "at most", 0.0, by_construction=True)
+        rows.append((target, partial(second_checks_late, q)))
     for q in QUESTIONS_PER_DAY:
         name = f"Prerequisites checked before their theme's first exercise, {q}/day"
-        rows.append((Target(name, PREREQS_CHECKED, "at least", ALLOWANCE), partial(prereqs_checked, q)))
+        target = Target(name, PREREQS_CHECKED, "at least", ALLOWANCE, by_construction=True)
+        rows.append((target, partial(prereqs_checked, q)))
     for q in QUESTIONS_PER_DAY:
         for held in HELD:
             name = f"Held at {held:.0%}: helped by the stuck rule within 21 days, {q}/day"
@@ -199,11 +203,14 @@ def _meets(value: float, limit: float, bound: Bound) -> bool:
 
 def verdict(target: Target, figure: Figure) -> str:
     """``"met"`` when ``figure`` meets the spec's figure, ``"within allowance"`` when it meets it moved by the
-    allowance the lenient way, else ``"missed"``; a figure of nothing measured is missed."""
+    allowance the lenient way, else ``"missed"``. A target that holds by construction is ``"holds by construction"``
+    when its figure meets the spec's, else ``"missed"``. A figure of nothing measured is missed."""
     if figure.out_of == 0:
         return "missed"
     if _meets(figure.value, target.spec, target.bound):
-        return "met"
+        return "holds by construction" if target.by_construction else "met"
+    if target.by_construction:
+        return "missed"
     moved = target.spec - target.allowance if target.bound == "at least" else target.spec + target.allowance
     if _meets(figure.value, round(moved, 4), target.bound):
         return "within allowance"
