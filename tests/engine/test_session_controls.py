@@ -68,7 +68,7 @@ CONTROLS = {
 
 @pytest.mark.parametrize("control", list(CONTROLS))
 def test_a_control_never_replaces_an_open_question(control):
-    nb = active(learner(level_up_check=LevelUpCheck()))
+    nb = active(learner(level_up_check=LevelUpCheck()), main_answers=1)
     nb = replace(nb, today=replace(nb.today, extras_theme=PP, extras_left=2))
     assert CONTROLS[control](nb)[1] is not None  # with nothing open it serves
     busy = replace(nb, today=replace(nb.today, open=ExerciseRequest(PP, Purpose.MAIN), served_main=1))
@@ -93,7 +93,7 @@ def test_extras_are_served_unplanned_until_none_are_left():
 
 @pytest.mark.parametrize("used, served", [(9, True), (10, False)])  # spec §12: up to 10 a day
 def test_one_more_stops_at_ten_a_day(used, served):
-    nb = active(learner())
+    nb = active(learner(), main_answers=1)
     nb = replace(nb, today=replace(nb.today, answered=1, one_more_used=used))
     assert (one_more(nb, M)[1] is not None) is served
 
@@ -107,7 +107,12 @@ def test_one_more_stops_at_ten_a_day(used, served):
 )
 def test_one_more_serves_an_overdue_review_before_the_active_theme(due, theme_id, purpose, kind):
     nb = set_theme(
-        active(learner()), CO, state=ThemeState.PASSED_REPEATING, review_step=1, review_due=due, last_review_on=DAY - 9
+        active(learner(), main_answers=1),
+        CO,
+        state=ThemeState.PASSED_REPEATING,
+        review_step=1,
+        review_due=due,
+        last_review_on=DAY - 9,
     )
     nb, req = one_more(nb, M)
     assert (req.theme_id, req.purpose, req.planned) == (theme_id, purpose, False)
@@ -117,13 +122,31 @@ def test_one_more_serves_an_overdue_review_before_the_active_theme(due, theme_id
 
 
 def test_one_more_takes_the_active_themes_in_turn():  # spec §12: "then his active themes"
-    nb = active(active(learner()), CO, started_on=2)
+    nb = active(active(learner(), main_answers=1), CO, started_on=2, main_answers=1)
     served = []
     for _ in range(3):
         nb, req = one_more(nb, M)
         served.append(req.theme_id)
         nb, _ = record_answer(nb, M, Answer(req.theme_id, AnswerKind.ONE_MORE, R))
     assert served == [PP, CO, PP]
+
+
+def test_one_more_never_starts_a_theme():
+    # a theme's first exercise comes from a planned slot, which checks its prerequisites first (spec §11)
+    nb = active(learner())  # main_answers == 0
+    new, req = one_more(nb, M)
+    assert new is nb and req is None
+
+
+def test_one_more_asks_only_on_started_themes():
+    nb = active(active(learner(), main_answers=1), CO, started_on=2)  # CO is active but not started
+    served = []
+    for _ in range(4):
+        nb, req = one_more(nb, M)
+        served.append(req.theme_id)
+        nb, _ = record_answer(nb, M, Answer(req.theme_id, AnswerKind.ONE_MORE, R))
+    assert served == [PP] * 4
+    assert progress_of(nb, CO).main_answers == 0
 
 
 def test_five_right_in_a_test_out_pass_the_theme_without_the_day_minimum():

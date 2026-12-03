@@ -192,18 +192,19 @@ def extras_later(nb: Notebook) -> Notebook:
 
 def one_more(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[Notebook, ExerciseRequest | None]:
     """``nb`` with a "one more" question open, and that request, served outside the planned set: the most overdue
-    review first, else his active themes in turn. None while a question is open, once ``one_more_max`` are used today,
-    or with nothing to serve. The answer, not this, uses one up."""
+    review first, else in turn his active themes that have had a main answer, so a theme's first exercise always comes
+    from a planned slot, which checks its prerequisites first and counts as level evidence. None while a question is
+    open, once ``one_more_max`` are used today, or with nothing to serve. The answer, not this, uses one up."""
     t = nb.today
     if t.open is not None or t.one_more_used >= rules.one_more_max:
         return nb, None
     overdue = overdue_reviews(nb)
     if overdue:
         return _serve(nb, ExerciseRequest(overdue[0], Purpose.REVIEW, planned=False))
-    themes = active(nb)
-    if not themes:
+    eligible = [theme_id for theme_id in active(nb) if progress_of(nb, theme_id).main_answers > 0]
+    if not eligible:
         return nb, None
-    theme_id = themes[(nb.day + t.served_main + t.one_more_used) % len(themes)]
+    theme_id = eligible[(nb.day + t.served_main + t.one_more_used) % len(eligible)]
     return _serve(nb, replace(main_request(nb, tmap, theme_id, rules), purpose=Purpose.ONE_MORE, planned=False))
 
 
