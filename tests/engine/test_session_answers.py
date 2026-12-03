@@ -413,6 +413,15 @@ def test_a_review_served_as_one_more_counts_toward_the_cap_not_the_streak():
     assert not has(effects, DayComplete)
 
 
+def test_a_wrong_review_served_as_one_more_earns_no_extras():
+    # spec §9: an optional "one more" answer cannot trigger the two extras
+    nb = opened(reviewing(learner()), ExerciseRequest(CO, Purpose.REVIEW, planned=False))
+    nb, effects = record_answer(nb, M, Answer(CO, AnswerKind.REVIEW, W, exercise_kind="fill_gap"))
+    assert not has(effects, ExtrasDue)
+    assert (nb.today.extras_theme, nb.today.extras_left, nb.today.one_more_used) == (None, 0, 1)
+    assert progress_of(nb, CO).review_due == DAY + 3  # the review still counts
+
+
 @pytest.mark.parametrize(
     "theme_id, state, checked_on, outcome, after, counters, remembered",
     [

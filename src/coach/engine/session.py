@@ -509,8 +509,8 @@ def _review_answer(
     review of a dropped theme, else the next step of its schedule; when that leaves enough failed signals it is
     reopened and the active themes are filled. On a theme with no review due (retired, dropped and not given its one
     review, or reopened since the review was served, as a late review may find it) the answer is practice only. A
-    miss earns extras as a main answer does, and a review served as one more (``one_more``) uses up one of the day's
-    one-more questions."""
+    miss on a planned review earns extras as a main answer does; a review served as one more (``one_more``) earns none
+    and uses up one of the day's one-more questions."""
     p = progress_of(nb, answer.theme_id)
     effects: list[Effect] = []
     if p.review_due is not None:
@@ -522,7 +522,7 @@ def _review_answer(
         else:
             nb = with_progress(nb, p)
     if one_more:
-        nb = replace(nb, today=replace(nb.today, one_more_used=nb.today.one_more_used + 1))
+        return replace(nb, today=replace(nb.today, one_more_used=nb.today.one_more_used + 1)), effects
     nb, extras = _open_extras(nb, answer, rules)
     return nb, [*effects, *extras]
 
