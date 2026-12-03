@@ -2,6 +2,7 @@ from dataclasses import replace
 
 import pytest
 
+from coach.engine.effects import MoveDownOffer
 from coach.engine.level_evidence import (
     WEIGHTS,
     Evidence,
@@ -25,6 +26,7 @@ from coach.engine.notebook import (
     ThemeProgress,
     ThemeState,
 )
+from coach.engine.session import begin_day, set_questions
 from tests.fixtures.maps import tiny_map
 from tests.fixtures.notebooks import plain_notebook
 
@@ -113,10 +115,17 @@ def test_down_comes_before_up():
 
 
 def test_changing_the_setting_keeps_the_points_and_uses_the_new_line():
-    nb = _nb(q=3, down=11)
+    # spec §13: the points stay and the new line applies, from the day the setting takes effect
+    nb = _nb(q=3, down=11)  # 3 a day: line 11
     assert offer_due(nb) == "down"
-    assert offer_due(replace(nb, questions_per_day=5)) is None
-    assert offer_due(replace(nb, questions_per_day=1)) == "down"
+    five = set_questions(nb, 5)
+    assert offer_due(five) == "down"  # the day he taps it, the old line still applies
+    five, effects = begin_day(five, tiny_map())
+    assert (five.questions_per_day, five.counters.down) == (5, 11)  # 5 a day: line 13
+    assert MoveDownOffer(Level.A2) not in effects and offer_due(five) is None
+    one, effects = begin_day(set_questions(nb, 1), tiny_map())
+    assert (one.questions_per_day, one.counters.down) == (1, 11)  # 1 a day: line 8
+    assert MoveDownOffer(Level.A2) in effects and one.move_down_offered
 
 
 def test_quiet_period_blocks_only_its_own_kind():

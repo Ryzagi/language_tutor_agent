@@ -182,3 +182,10 @@ def test_marks_below_the_final_level():
         "a1-articles": ThemeState.HOLE,
         "a1-plural": ThemeState.SUSPECT,
     }
+
+
+def test_an_i_dont_know_is_only_suspect_even_with_a_tag():
+    # "I don't know" records no mistake tag; a caller that passes one still gets a suspect, not a hole
+    item = PlacementItem("q-a1-articles", "a1-articles", Level.A1)
+    pl = record(start(Level.B1), item, Outcome.DONT_KNOW, "article-omitted")
+    assert marks(pl, Level.B1, tiny_map()) == {"a1-articles": ThemeState.SUSPECT}

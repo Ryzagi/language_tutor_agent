@@ -37,7 +37,7 @@ from coach.engine.notebook import (
 )
 from coach.engine.session import record_answer
 from coach.engine.side import pick_side
-from tests.fixtures.maps import tiny_map
+from tests.fixtures.maps import full_map, tiny_map
 from tests.fixtures.notebooks import plain_notebook
 
 M = tiny_map()
@@ -646,6 +646,19 @@ def test_a_right_second_check_that_finishes_his_level_moves_him_up():
     assert effects == [LevelChanged(Level.A2, Level.B1)]  # spec §13: every theme of A2 is done
     assert nb.level is Level.B1
     assert progress_of(nb, PP).state is ThemeState.ACTIVE
+
+
+def test_finishing_c2_ends_the_map_without_a_level_move():
+    # spec §13: no move above C2
+    fm = full_map()
+    nb = replace(plain_notebook(Level.C2, fm, questions_per_day=1), day=DAY, today=DayState(main_slots=1))
+    *others, last = [theme.id for theme in fm.at(Level.C2)]
+    for theme_id in others:
+        nb = set_theme(nb, theme_id, state=ThemeState.PASSED_REPEATING, passed_on=5, review_due=DAY + 3)
+    nb = active(nb, last, counter=14, answer_days=frozenset({2, 3, 5, 7}), main_answers=20, answers_since_start=20)
+    nb, effects = record_answer(opened(nb, ExerciseRequest(last, Purpose.MAIN)), fm, Answer(last, AnswerKind.MAIN, R))
+    assert ThemePassed(last, None) in effects and MapFinished() in effects
+    assert not has(effects, LevelChanged) and nb.level is Level.C2
 
 
 @pytest.mark.parametrize("told, said", [(False, True), (True, False)])

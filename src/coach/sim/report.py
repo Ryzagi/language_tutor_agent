@@ -1,5 +1,6 @@
 """The design's section 22 targets: the simulated populations they are measured on, the figures the spec sets, and a
-table of each measured figure beside its target. Run from the repository root: ``python -m coach.sim.report``."""
+table of each measured figure beside its target. Run from the repository root:
+``PYTHONPATH=src uv run python -m coach.sim.report``."""
 
 import math
 import random

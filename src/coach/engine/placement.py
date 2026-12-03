@@ -82,7 +82,8 @@ def estimate_rounded_down(pl: Placement) -> Level:
 
 
 def marks(pl: Placement, final: Level, tmap: ThemeMap) -> dict[str, ThemeState]:
-    """The state of each answered theme below ``final``: checked once if right, else a hole or a suspect."""
+    """The state of each answered theme below ``final``: checked once if right; a hole if wrong with a mistake tag the
+    theme itself owns; else, "I don't know" among them, a suspect."""
     states: dict[str, ThemeState] = {}
     for answer in pl.answers:
         theme_id = answer.item.theme_id
@@ -90,7 +91,11 @@ def marks(pl: Placement, final: Level, tmap: ThemeMap) -> dict[str, ThemeState]:
             continue
         if answer.outcome is Outcome.RIGHT:
             states[theme_id] = ThemeState.CHECKED_ONCE
-        elif answer.chosen_tag is not None and tmap.owner(answer.chosen_tag) == theme_id:
+        elif (
+            answer.outcome is Outcome.WRONG
+            and answer.chosen_tag is not None
+            and tmap.owner(answer.chosen_tag) == theme_id
+        ):
             states[theme_id] = ThemeState.HOLE
         else:
             states[theme_id] = ThemeState.SUSPECT
