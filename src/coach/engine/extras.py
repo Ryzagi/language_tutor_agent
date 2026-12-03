@@ -14,8 +14,10 @@ def extras_due(today: DayState, kind: AnswerKind, outcome: Outcome) -> bool:
 
 
 def open_extras(today: DayState, theme_id: str, exercise_kind: str | None, rules: Rules = RULES) -> DayState:
-    """``today`` with extras on ``theme_id``, served in another exercise kind than ``exercise_kind``."""
-    return replace(today, extras_theme=theme_id, extras_left=rules.extras_per_mistake, extras_avoid_kind=exercise_kind)
+    """``today`` with ``extras_per_mistake`` extras on ``theme_id``, at most ``max_extras_per_day``, served in another
+    exercise kind than ``exercise_kind``."""
+    extras = min(rules.extras_per_mistake, rules.max_extras_per_day)
+    return replace(today, extras_theme=theme_id, extras_left=extras, extras_avoid_kind=exercise_kind)
 
 
 def defer_extras(today: DayState) -> DayState:

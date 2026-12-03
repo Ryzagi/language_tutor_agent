@@ -36,6 +36,9 @@ class Rules:
     first_theme_days: int = 7  # §9 The first theme
     overflow_one_at: int = 2  # §11 Review overflow
     overflow_two_at: int = 3  # §11 Review overflow
+    overflow_slots_at_one: int = 1  # §11 Review overflow: main slots serving reviews from overflow_one_at
+    overflow_slots_at_two: int = 2  # §11 Review overflow: main slots serving reviews from overflow_two_at
+    catch_up_slots: int = 1  # §17 a returning learner: main slots serving reviews, in place of the overflow rule
     prereq_lookahead: int = 3  # §11 side-slot order
     spot_floor_window: int = 3  # §11 reservations
     focus_hits: int = 4  # §12 Focus thread
@@ -68,6 +71,7 @@ class Rules:
     max_freezes: int = 2  # §17
     one_more_max: int = 10  # §12
     return_after_missed_days: int = 7  # §17
+    first_session_questions: int = 3  # §7 step 5: the first session, before he picks his questions a day
     fast_start_days: int = 7  # §7 step 6
     fast_start_questions: int = 3  # §7 step 6
 

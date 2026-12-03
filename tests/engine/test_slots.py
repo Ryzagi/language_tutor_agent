@@ -4,6 +4,7 @@ import pytest
 
 from coach.engine.levels import Level
 from coach.engine.notebook import DayState, ThemeState, progress_of, with_progress
+from coach.engine.rules import RULES
 from coach.engine.slots import day_slots, effective_questions, overdue_reviews
 from tests.fixtures.maps import full_map, tiny_map
 from tests.fixtures.notebooks import plain_notebook
@@ -85,6 +86,17 @@ def test_a_returning_learner_gets_exactly_one_overflow_slot():
     assert day_slots(replace(nb, catching_up=False)).overflow_slots == 2
     assert day_slots(due(b1(3, day=60, catching_up=True), "a1-be", 59)).overflow_slots == 1
     assert day_slots(b1(3, day=60, catching_up=True)).overflow_slots == 0
+
+
+def test_overflow_and_catch_up_slots_come_from_the_rules():
+    rules = replace(RULES, overflow_slots_at_one=0, overflow_slots_at_two=1, catch_up_slots=2)
+    nb = b1(5, day=60)  # 3 main slots
+    nb = due(nb, "a1-be", 30)
+    nb = due(nb, "a1-articles", 30)
+    assert day_slots(nb, rules).overflow_slots == 0  # 2 overdue
+    nb = due(nb, "a1-plural", 30)
+    assert day_slots(nb, rules).overflow_slots == 1  # 3 overdue
+    assert day_slots(replace(nb, catching_up=True), rules).overflow_slots == 2
 
 
 def test_overdue_reviews_most_overdue_first_then_id():

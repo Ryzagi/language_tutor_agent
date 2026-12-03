@@ -73,7 +73,6 @@ from coach.engine.tags import family_hits, focus_family, note_hit, owner_trigger
 from coach.engine.themes import ThemeMap
 
 _SIGN_UP_DAY = 1
-_FIRST_SESSION_QUESTIONS = 3  # §7 step 5: the first session, before he picks his questions a day
 _DROPPED_OR_RETIRED = frozenset({ThemeState.PASSED_DROPPED, ThemeState.PASSED_RETIRED})
 _LEFT_TO_LEARN = frozenset({ThemeState.IN_PLAN, ThemeState.ACTIVE, ThemeState.PAUSED, ThemeState.HOLE})
 
@@ -83,7 +82,8 @@ def new_notebook(
 ) -> Notebook:
     """A sign-up day notebook at ``level``. Themes below it keep their placement mark from ``marks``, else are taken
     as known; themes at or above it are in the plan. The first theme of the lowest level from his up that has any
-    themes is active, alone for its first week; with no such theme there is none. The day is the first session."""
+    themes is active, alone for its first week; with no such theme there is none. The day is the first session, of
+    ``first_session_questions``."""
     marks = marks or {}
     progress = {
         theme.id: _placed(theme.id, marks.get(theme.id, ThemeState.ASSUMED_KNOWN))
@@ -91,7 +91,7 @@ def new_notebook(
         else ThemeProgress(theme.id, ThemeState.IN_PLAN)
         for theme in tmap.themes.values()
     }
-    nb = Notebook(level, _FIRST_SESSION_QUESTIONS, day=_SIGN_UP_DAY, progress=progress)
+    nb = Notebook(level, rules.first_session_questions, day=_SIGN_UP_DAY, progress=progress)
     first = next((theme.id for at in Level if at >= level for theme in tmap.at(at)), None)
     if first is not None:
         nb = with_progress(nb, replace(progress_of(nb, first), state=ThemeState.ACTIVE, started_on=_SIGN_UP_DAY))

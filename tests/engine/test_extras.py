@@ -4,6 +4,7 @@ import pytest
 
 from coach.engine.extras import defer_extras, extras_due, open_extras, take_extra
 from coach.engine.notebook import AnswerKind, DayState, Outcome
+from coach.engine.rules import RULES
 
 
 @pytest.mark.parametrize("kind", list(AnswerKind))
@@ -25,6 +26,12 @@ def test_open_extras_sets_two_extras_on_the_missed_theme():
     assert (today.extras_theme, today.extras_left, today.extras_avoid_kind) == ("b1-passive", 2, "fill_gap")
     assert (today.extras_deferred, today.main_slots, today.answered) == (False, 3, 1)
     assert before.extras_left == 0
+
+
+def test_a_mistake_never_opens_more_than_the_days_extras():
+    rules = replace(RULES, extras_per_mistake=3)  # §11: at most 2 extras a day
+    assert open_extras(DayState(), "b1-passive", None, rules).extras_left == 2
+    assert open_extras(DayState(), "b1-passive", None, replace(rules, max_extras_per_day=3)).extras_left == 3
 
 
 def test_only_the_first_mistake_of_the_day_earns_extras():

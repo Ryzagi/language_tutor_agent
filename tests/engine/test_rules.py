@@ -20,6 +20,8 @@ def test_defaults_match_the_spec():
     assert (RULES.first_offer_day, RULES.quiet_days, RULES.absence_reset_days) == (8, 14, 30)
     assert (RULES.level_up_check_length, RULES.level_up_check_pass) == (5, 3)
     assert (RULES.placement_questions, RULES.placement_tie_margin) == (10, 0.6)
+    assert RULES.first_session_questions == 3
+    assert (RULES.overflow_slots_at_one, RULES.overflow_slots_at_two, RULES.catch_up_slots) == (1, 2, 1)
     assert QUESTIONS_PER_DAY == (1, 3, 5, 10)
 
 

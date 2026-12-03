@@ -107,6 +107,11 @@ def test_new_notebook_starts_the_first_theme_of_his_level():
     assert (nb.today.main_slots, nb.today.side_slots, nb.today.overflow_slots) == (3, 0, 0)  # §7 step 5
 
 
+def test_the_first_session_size_comes_from_the_rules():
+    nb = new_notebook(Level.B1, TMAP, rules=replace(RULES, first_session_questions=5))
+    assert (nb.questions_per_day, nb.today.main_slots) == (5, 5)
+
+
 def test_new_notebook_keeps_placement_marks_and_still_starts_at_his_level():
     marks = {
         "a1-be": ThemeState.CHECKED_ONCE,

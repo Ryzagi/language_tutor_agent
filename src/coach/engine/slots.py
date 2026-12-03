@@ -37,13 +37,14 @@ def day_slots(nb: Notebook, rules: Rules = RULES) -> DayState:
 
 
 def _overflow(nb: Notebook, main: int, rules: Rules) -> int:
-    """How many of ``main`` slots serve overdue reviews: one at ``overflow_one_at`` overdue reviews, two from
-    ``overflow_two_at``; a returning learner who is catching up gets one while any is overdue instead."""
+    """How many of ``main`` slots serve overdue reviews: ``overflow_slots_at_one`` at ``overflow_one_at`` overdue
+    reviews, ``overflow_slots_at_two`` from ``overflow_two_at``; a returning learner who is catching up gets
+    ``catch_up_slots`` instead, never more than are overdue."""
     overdue = len(overdue_reviews(nb))
     if nb.catching_up:
-        return min(1, main, overdue)
+        return min(rules.catch_up_slots, main, overdue)
     if overdue < rules.overflow_one_at:
         return 0
     if overdue < rules.overflow_two_at:
-        return min(1, main)
-    return min(2, main)
+        return min(rules.overflow_slots_at_one, main)
+    return min(rules.overflow_slots_at_two, main)
