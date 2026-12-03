@@ -509,7 +509,7 @@ def test_an_entry_check_settles_the_theme_and_the_plan_moves_on(outcome, state, 
     "outcome, after, effects_",
     [
         (R, ThemeState.CHECKED_ONCE, []),
-        (W, ThemeState.HOLE, [HoleFound("a2-past-simple")]),
+        (W, ThemeState.ACTIVE, [HoleFound("a2-past-simple")]),  # a hole, started at once: nothing else is active
     ],
 )
 def test_a_second_check_settles_a_suspect_theme_without_evidence(outcome, after, effects_):
@@ -521,6 +521,16 @@ def test_a_second_check_settles_a_suspect_theme_without_evidence(outcome, after,
     assert progress_of(nb, "a2-past-simple").state is after
     assert nb.counters == LevelCounters(down=2, up=5)
     assert effects == effects_ and nb.today.answered == 1
+
+
+def test_a_hole_found_by_a_second_check_starts_at_once_when_there_is_room():
+    # no theme is active; a2-past-simple is a prerequisite of b1-present-perfect, in his plan
+    nb = set_theme(learner(), "a2-past-simple", state=ThemeState.SUSPECT, suspect_on=DAY - 1)
+    nb = opened(nb, ExerciseRequest("a2-past-simple", Purpose.SECOND_CHECK, side_kind=SideKind.SECOND_CHECK))
+    nb, effects = record_answer(nb, M, Answer("a2-past-simple", AnswerKind.SECOND_CHECK, W))
+    p = progress_of(nb, "a2-past-simple")
+    assert (p.state, p.origin, p.started_on) == (ThemeState.ACTIVE, Origin.HOLE, DAY)
+    assert effects == [HoleFound("a2-past-simple")]
 
 
 def test_a_focus_exercise_changes_no_theme_but_counts_and_records_its_tag():
@@ -682,6 +692,6 @@ def test_a_hole_is_reported_once_when_two_second_checks_on_it_are_answered():
     nb = from_yesterday(nb, request, open=request)
     nb, first = record_answer(nb, M, Answer("a2-past-simple", AnswerKind.SECOND_CHECK, W, late=True))
     nb, second = record_answer(nb, M, Answer("a2-past-simple", AnswerKind.SECOND_CHECK, W))
-    assert progress_of(nb, "a2-past-simple").state is ThemeState.HOLE
+    assert progress_of(nb, "a2-past-simple").state is ThemeState.ACTIVE  # the hole started at once: there was room
     assert first == [HoleFound("a2-past-simple")]
     assert not has(second, HoleFound)

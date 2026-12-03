@@ -482,7 +482,7 @@ def _learn(
     if answer.kind is AnswerKind.SPOT_CHECK:
         return _spot_check_answer(nb, tmap, answer, rules), []
     if answer.kind is AnswerKind.SECOND_CHECK:
-        return _second_check_answer(nb, answer)
+        return _second_check_answer(nb, tmap, answer, rules)
     if answer.kind is AnswerKind.TEST_OUT:
         return _test_out_answer(nb, tmap, answer, rules)
     if answer.kind is AnswerKind.LEVEL_UP_CHECK:
@@ -564,13 +564,15 @@ def _spot_check_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rule
     return fill_active(drop_urgent(nb, answer.theme_id), tmap, rules)
 
 
-def _second_check_answer(nb: Notebook, answer: Answer) -> tuple[Notebook, list[Effect]]:
+def _second_check_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules) -> tuple[Notebook, list[Effect]]:
     """``nb`` after the second check of a suspect theme, which is no level evidence, with the hole it found to report,
-    if any."""
+    if any. A hole found fills the active themes, so it starts at once when there is room."""
     before = progress_of(nb, answer.theme_id)
     p = _with_check_kind(before, second_check(before, answer.outcome, nb.day), answer.exercise_kind)
-    found = p.state is ThemeState.HOLE and before.state is not ThemeState.HOLE
-    return with_progress(nb, p), ([HoleFound(answer.theme_id)] if found else [])
+    nb = with_progress(nb, p)
+    if p.state is not ThemeState.HOLE or before.state is ThemeState.HOLE:
+        return nb, []
+    return fill_active(nb, tmap, rules), [HoleFound(answer.theme_id)]
 
 
 def _with_check_kind(before: ThemeProgress, after: ThemeProgress, exercise_kind: str | None) -> ThemeProgress:
