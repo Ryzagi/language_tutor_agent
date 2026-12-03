@@ -618,8 +618,8 @@ def _up_declined(nb: Notebook, rules: Rules) -> Notebook:
 def _level_up_check_request(nb: Notebook, tmap: ThemeMap) -> ExerciseRequest | None:
     """The next question of the level-up check: with k questions asked, the k-th unseen theme of the level above his,
     in map order, from the first again when there are fewer unseen themes than questions; None when there is none. A
-    theme is unseen when it has not passed and has had no main answer; a check's own answers do neither, so a check
-    under way never runs out of them."""
+    theme is unseen when it has not passed and has had no main answer. A check's own answers do neither, but a late
+    main answer given while its question is open can take the last one (``_next_in_run`` then ends the check)."""
     unseen = [
         p.theme_id
         for p in (progress_of(nb, theme.id) for theme in tmap.at(above(nb.level)))
