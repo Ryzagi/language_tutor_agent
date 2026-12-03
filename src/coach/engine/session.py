@@ -363,9 +363,10 @@ def _review_answer(
 ) -> tuple[Notebook, list[Effect]]:
     """``nb`` after a review, with the reopening and the extras to report. A theme with a review due takes the one
     review of a dropped theme, else the next step of its schedule; when that leaves enough failed signals it is
-    reopened and the active themes are filled. On a theme with no review due (retired, or dropped and not given its
-    one review) the answer is practice only. A miss earns extras as a main answer does, and a review served as one
-    more (``one_more``) uses up one of the day's one-more questions."""
+    reopened and the active themes are filled. On a theme with no review due (retired, dropped and not given its one
+    review, or reopened since the review was served, as a late review may find it) the answer is practice only. A
+    miss earns extras as a main answer does, and a review served as one more (``one_more``) uses up one of the day's
+    one-more questions."""
     p = progress_of(nb, answer.theme_id)
     effects: list[Effect] = []
     if p.review_due is not None:

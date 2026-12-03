@@ -548,3 +548,26 @@ def test_day_complete_when_this_answer_finishes_the_planned_set(answered, skippe
                 main_slots=2, side_slots=1, answered=answered, skipped=skipped)
     nb, effects = record_answer(nb, M, Answer(PP, AnswerKind.MAIN, R))
     assert (DayComplete(DAY) in effects) is complete
+
+
+def test_a_late_review_of_a_theme_that_was_reopened_since_is_practice_only():
+    # yesterday's review question, answered after the theme went back into the plan
+    nb = set_theme(learner(), CO, state=ThemeState.ACTIVE, origin=Origin.REOPENED, counter=8,
+                   started_on=1, review_due=None)
+    before = progress_of(nb, CO)
+    nb = from_yesterday(nb, review_request())
+    nb, effects = record_answer(nb, M, Answer(CO, AnswerKind.REVIEW, R, late=True))
+    assert progress_of(nb, CO) == before                    # not put back on the review schedule
+    assert (nb.today.late, effects) == (None, [])
+
+
+def test_a_hole_is_reported_once_when_two_second_checks_on_it_are_answered():
+    # yesterday's second check and today's are on the same theme; the first wrong answer makes the hole
+    request = ExerciseRequest("a2-past-simple", Purpose.SECOND_CHECK, side_kind=SideKind.SECOND_CHECK)
+    nb = set_theme(learner(), "a2-past-simple", state=ThemeState.SUSPECT, suspect_on=DAY - 2)
+    nb = from_yesterday(nb, request, open=request)
+    nb, first = record_answer(nb, M, Answer("a2-past-simple", AnswerKind.SECOND_CHECK, W, late=True))
+    nb, second = record_answer(nb, M, Answer("a2-past-simple", AnswerKind.SECOND_CHECK, W))
+    assert progress_of(nb, "a2-past-simple").state is ThemeState.HOLE
+    assert first == [HoleFound("a2-past-simple")]
+    assert not has(second, HoleFound)
