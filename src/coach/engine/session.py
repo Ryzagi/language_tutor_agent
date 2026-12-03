@@ -241,7 +241,10 @@ def too_easy(nb: Notebook, rules: Rules = RULES) -> tuple[Notebook, list[Effect]
 def answer_move_down(nb: Notebook, tmap: ThemeMap, accept: bool, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
     """``nb`` after he answered the move-down offer, with the change to report. Accepting moves him one level down,
     which cancels an open test-out (its attempt unused), level-up check and extras, and fills the active themes;
-    "Stay" quiets the Down counter for ``quiet_days``. Either way the offer is closed."""
+    "Stay" quiets the Down counter for ``quiet_days``. Either way the offer is closed. With no offer open (an old or
+    doubled tap) ``nb`` itself comes back."""
+    if not nb.move_down_offered:
+        return nb, []
     if not accept:
         return replace(nb, counters=declined(nb.counters, "down", nb.day, rules), move_down_offered=False), []
     nb, effects = change_level(nb, tmap, below(nb.level), rules)
@@ -252,19 +255,30 @@ def answer_level_up_offer(
     nb: Notebook, tmap: ThemeMap, accept: bool, rules: Rules = RULES
 ) -> tuple[Notebook, ExerciseRequest | None]:
     """``nb`` after he answered the level-up check offer, and the check's first question, served outside the planned
-    set. Declining ends the check and quiets the Up counter for ``quiet_days``, serving nothing. Accepting puts the
-    check under way and opens its first question; it serves nothing while a question is open."""
+    set. Declining ends the check and quiets the Up counter for ``quiet_days``, serving nothing. Accepting opens the
+    check's first question; with nothing in the level above to ask, it counts as declining. ``nb`` itself comes back
+    with no check offered (an old tap), on declining while the check's question is open, and on accepting while any
+    question is open."""
+    if nb.level_up_check is None:
+        return nb, None
     if not accept:
-        return replace(nb, counters=declined(nb.counters, "up", nb.day, rules), level_up_check=None), None
+        if nb.today.open is not None and nb.today.open.purpose is Purpose.LEVEL_UP_CHECK:
+            return nb, None
+        return _up_declined(nb, rules), None
     if nb.today.open is not None:
         return nb, None
-    nb = replace(nb, level_up_check=nb.level_up_check or LevelUpCheck())
-    return _serve(nb, _level_up_check_request(nb, tmap))
+    req = _level_up_check_request(nb, tmap)
+    if req is None:
+        return _up_declined(nb, rules), None
+    return _serve(nb, req)
 
 
 def after_pass(nb: Notebook, theme_id: str, repeat: bool) -> Notebook:
-    """``nb`` after he tapped Repeat (``repeat``) or Drop on the passed theme ``theme_id``."""
+    """``nb`` after he tapped Repeat (``repeat``) or Drop on the passed theme ``theme_id``; ``nb`` itself unless the
+    theme is still repeating, so an old button on a theme since reopened, dropped or retired does nothing."""
     p = progress_of(nb, theme_id)
+    if p.state is not ThemeState.PASSED_REPEATING:
+        return nb
     return with_progress(nb, keep(p) if repeat else drop(p))
 
 
@@ -562,18 +576,27 @@ def _level_up_check_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: 
     if verdict:
         nb, effects = change_level(nb, tmap, above(nb.level), rules)
         return fill_active(nb, tmap, rules), effects
-    return replace(nb, level_up_check=None, counters=declined(nb.counters, "up", nb.day, rules)), []
+    return _up_declined(nb, rules), []
 
 
-def _level_up_check_request(nb: Notebook, tmap: ThemeMap) -> ExerciseRequest:
-    """The next question of the level-up check under way: with k questions asked, the k-th unseen theme of the level
-    above his, in map order, from the first again when there are fewer unseen themes than questions. A theme is unseen
-    when it has not passed and has had no main answer."""
+def _up_declined(nb: Notebook, rules: Rules) -> Notebook:
+    """``nb`` with the level-up check declined or failed: it is over, and the Up counter is back at 0 and quiet for
+    ``quiet_days``."""
+    return replace(nb, level_up_check=None, counters=declined(nb.counters, "up", nb.day, rules))
+
+
+def _level_up_check_request(nb: Notebook, tmap: ThemeMap) -> ExerciseRequest | None:
+    """The next question of the level-up check: with k questions asked, the k-th unseen theme of the level above his,
+    in map order, from the first again when there are fewer unseen themes than questions; None when there is none. A
+    theme is unseen when it has not passed and has had no main answer; a check's own answers do neither, so a check
+    under way never runs out of them."""
     unseen = [
         p.theme_id
         for p in (progress_of(nb, theme.id) for theme in tmap.at(above(nb.level)))
         if p.state not in PASSED_STATES and p.main_answers == 0
     ]
+    if not unseen:
+        return None
     return ExerciseRequest(unseen[nb.level_up_check.asked % len(unseen)], Purpose.LEVEL_UP_CHECK, planned=False)
 
 
@@ -682,7 +705,7 @@ def _next_in_run(nb: Notebook, tmap: ThemeMap, req: ExerciseRequest) -> Notebook
     if req.purpose is Purpose.TEST_OUT and nb.test_out is not None:
         return _serve(nb, ExerciseRequest(nb.test_out.theme_id, Purpose.TEST_OUT, planned=False))[0]
     if req.purpose is Purpose.LEVEL_UP_CHECK and nb.level_up_check is not None:
-        return _serve(nb, _level_up_check_request(nb, tmap))[0]
+        return replace(nb, today=replace(nb.today, open=_level_up_check_request(nb, tmap)))
     return nb
 
 

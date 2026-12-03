@@ -240,6 +240,42 @@ def test_after_pass_keeps_or_drops_the_reviews(repeat, state, due):
     assert (p.state, p.review_due, p.repeat_chosen) == (state, due, True)
 
 
+def test_after_pass_changes_nothing_once_the_theme_has_moved_on():
+    reopened = active(learner(), CO, origin=Origin.REOPENED, counter=8)     # reopened since its pass
+    assert after_pass(reopened, CO, repeat=False) is reopened
+    dropped = set_theme(learner(), CO, state=ThemeState.PASSED_DROPPED, passed_on=DAY, repeat_chosen=True)
+    assert after_pass(dropped, CO, repeat=True) is dropped
+
+
+def test_an_old_move_down_button_does_nothing_without_an_offer():
+    nb = learner(level=Level.A1)
+    assert answer_move_down(nb, M, accept=True) == (nb, [])      # no offer: no move, no quiet days
+    assert answer_move_down(nb, M, accept=False) == (nb, [])
+    down, _ = answer_move_down(too_hard(nb)[0], M, accept=True)
+    assert down.level is Level.A0
+    assert answer_move_down(down, M, accept=True) == (down, [])  # a double tap, at A0
+
+
+def test_an_old_level_up_button_does_nothing_without_an_offer_or_once_the_check_runs():
+    fm = full_map()
+    nb = learner(tmap=fm)
+    assert answer_level_up_offer(nb, fm, accept=True) == (nb, None)     # nothing was offered
+    assert answer_level_up_offer(nb, fm, accept=False) == (nb, None)
+    nb, req = answer_level_up_offer(replace(nb, level_up_check=LevelUpCheck()), fm, accept=True)
+    assert req.purpose is Purpose.LEVEL_UP_CHECK
+    assert answer_level_up_offer(nb, fm, accept=False) == (nb, None)    # an old "Not now": the check goes on
+    nb, _ = record_answer(nb, fm, Answer(req.theme_id, AnswerKind.LEVEL_UP_CHECK, R))
+    assert nb.level_up_check == LevelUpCheck(asked=1, right=1)
+
+
+def test_a_level_up_check_with_nothing_to_ask_counts_as_declined():
+    # tiny_map has no C1 themes, so a B2 learner's check has nothing to ask
+    nb = learner(level=Level.B2, counters=LevelCounters(up=22), level_up_check=LevelUpCheck())
+    nb, req = answer_level_up_offer(nb, M, accept=True)
+    assert (req, nb.level_up_check, nb.today.open) == (None, None, None)
+    assert (nb.counters.up, nb.counters.up_quiet_until) == (0, DAY + 14)
+
+
 def test_set_paused():
     assert set_paused(learner(), True).paused
     assert not set_paused(set_paused(learner(), True), False).paused
