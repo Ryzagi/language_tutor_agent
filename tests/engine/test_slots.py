@@ -42,7 +42,7 @@ def test_a_fast_start_runs_at_three_and_its_end_restarts_the_week():
     after = replace(nb, day=8, setting_since=8)
     assert effective_questions(after) == 1
     assert day_slots(after) == DayState(main_slots=1)
-    assert day_slots(replace(after, day=10)) == DayState(side_slots=1)   # week day 3 from day 8
+    assert day_slots(replace(after, day=10)) == DayState(side_slots=1)  # week day 3 from day 8
 
 
 def test_first_theme_period_is_all_main_without_overflow():
@@ -53,12 +53,15 @@ def test_first_theme_period_is_all_main_without_overflow():
     assert day_slots(replace(nb, questions_per_day=1, day=3)) == DayState(main_slots=1)  # not a side day
 
 
-@pytest.mark.parametrize("dues, overflow", [
-    ((20, 19), 0),               # due today is not overdue: 1 overdue
-    ((19, 18), 1),               # 2 overdue
-    ((19, 18, 17), 2),           # 3 overdue
-    ((19, 18, 17, 16, 15), 2),   # never more than 2
-])
+@pytest.mark.parametrize(
+    "dues, overflow",
+    [
+        ((20, 19), 0),  # due today is not overdue: 1 overdue
+        ((19, 18), 1),  # 2 overdue
+        ((19, 18, 17), 2),  # 3 overdue
+        ((19, 18, 17, 16, 15), 2),  # never more than 2
+    ],
+)
 def test_review_overflow_counts_reviews_due_before_today(dues, overflow):
     nb = b1(3, day=20)
     for theme_id, review_due in zip(LOWER, dues):
@@ -67,18 +70,18 @@ def test_review_overflow_counts_reviews_due_before_today(dues, overflow):
 
 
 def test_overflow_never_exceeds_the_main_slots():
-    nb = b1(1, day=9)                                        # week day 2: one main slot
+    nb = b1(1, day=9)  # week day 2: one main slot
     for theme_id in LOWER[:3]:
         nb = due(nb, theme_id, 5)
     assert day_slots(nb) == DayState(main_slots=1, overflow_slots=1)
-    assert day_slots(replace(nb, day=10)) == DayState(side_slots=1)   # week day 3: no main slot
+    assert day_slots(replace(nb, day=10)) == DayState(side_slots=1)  # week day 3: no main slot
 
 
 def test_a_returning_learner_gets_exactly_one_overflow_slot():
     nb = b1(3, day=60, catching_up=True)
     for theme_id in LOWER[:4]:
         nb = due(nb, theme_id, 30)
-    assert day_slots(nb).overflow_slots == 1                 # §17: in place of the overflow rule
+    assert day_slots(nb).overflow_slots == 1  # §17: in place of the overflow rule
     assert day_slots(replace(nb, catching_up=False)).overflow_slots == 2
     assert day_slots(due(b1(3, day=60, catching_up=True), "a1-be", 59)).overflow_slots == 1
     assert day_slots(b1(3, day=60, catching_up=True)).overflow_slots == 0
@@ -89,8 +92,8 @@ def test_overdue_reviews_most_overdue_first_then_id():
     nb = due(nb, "a1-plural", 18)
     nb = due(nb, "a1-be", 15)
     nb = due(nb, "a1-articles", 18)
-    nb = due(nb, "a2-comparatives", 20)                                           # due today
-    nb = put(nb, "a2-some-any", state=ThemeState.PASSED_DROPPED, review_due=19)   # one-off review
+    nb = due(nb, "a2-comparatives", 20)  # due today
+    nb = put(nb, "a2-some-any", state=ThemeState.PASSED_DROPPED, review_due=19)  # one-off review
     nb = put(nb, "a2-past-simple", state=ThemeState.PASSED_RETIRED)
     assert overdue_reviews(nb) == ["a1-be", "a1-articles", "a1-plural", "a2-some-any"]
 

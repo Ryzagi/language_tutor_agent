@@ -7,7 +7,11 @@ from tests.fixtures.maps import full_map, tiny_map
 
 def test_at_returns_a_level_in_map_order():
     assert [t.id for t in tiny_map().at(Level.B1)] == [
-        "b1-present-perfect", "b1-conditionals", "b1-passive", "b1-used-to", "b1-reported",
+        "b1-present-perfect",
+        "b1-conditionals",
+        "b1-passive",
+        "b1-used-to",
+        "b1-reported",
     ]
     assert tiny_map().at(Level.C2) == ()
 

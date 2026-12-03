@@ -3,12 +3,27 @@ from dataclasses import replace
 import pytest
 
 from coach.engine.level_evidence import (
-    WEIGHTS, Evidence, add_evidence, check_step, cleared, declined, evidence_for, offer_due,
-    too_easy_allowed, too_hard_allowed,
+    WEIGHTS,
+    Evidence,
+    add_evidence,
+    check_step,
+    cleared,
+    declined,
+    evidence_for,
+    offer_due,
+    too_easy_allowed,
+    too_hard_allowed,
 )
 from coach.engine.levels import Level
 from coach.engine.notebook import (
-    Answer, AnswerKind, LevelCounters, LevelUpCheck, Origin, Outcome, ThemeProgress, ThemeState,
+    Answer,
+    AnswerKind,
+    LevelCounters,
+    LevelUpCheck,
+    Origin,
+    Outcome,
+    ThemeProgress,
+    ThemeState,
 )
 from tests.fixtures.maps import tiny_map
 from tests.fixtures.notebooks import plain_notebook
@@ -133,9 +148,7 @@ def test_declined_zeroes_that_counter_and_starts_14_quiet_days():
 
 def test_cleared_zeroes_both_counters_and_keeps_the_rest():
     c = LevelCounters(down=5, up=9, down_quiet_until=20, up_quiet_until=30, too_easy_on=4)
-    assert cleared(c) == LevelCounters(
-        down=0, up=0, down_quiet_until=20, up_quiet_until=30, too_easy_on=4
-    )
+    assert cleared(c) == LevelCounters(down=0, up=0, down_quiet_until=20, up_quiet_until=30, too_easy_on=4)
 
 
 def test_too_hard_on_any_day_above_a0():

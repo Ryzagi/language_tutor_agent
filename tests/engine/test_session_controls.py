@@ -5,12 +5,34 @@ import pytest
 from coach.engine.effects import LevelChanged, LevelUpCheckOffer, MoveDownOffer, ThemePassed
 from coach.engine.levels import Level
 from coach.engine.notebook import (
-    Answer, AnswerKind, DayState, ExerciseRequest, LevelCounters, LevelUpCheck, Origin, Outcome,
-    Purpose, TestOut, ThemeState, progress_of, with_progress,
+    Answer,
+    AnswerKind,
+    DayState,
+    ExerciseRequest,
+    LevelCounters,
+    LevelUpCheck,
+    Origin,
+    Outcome,
+    Purpose,
+    TestOut,
+    ThemeState,
+    progress_of,
+    with_progress,
 )
 from coach.engine.session import (
-    after_pass, answer_level_up_offer, answer_move_down, begin_day, extras_later, extras_now,
-    one_more, record_answer, set_paused, set_questions, start_test_out, too_easy, too_hard,
+    after_pass,
+    answer_level_up_offer,
+    answer_move_down,
+    begin_day,
+    extras_later,
+    extras_now,
+    one_more,
+    record_answer,
+    set_paused,
+    set_questions,
+    start_test_out,
+    too_easy,
+    too_hard,
 )
 from coach.engine.slots import effective_questions
 from tests.fixtures.maps import full_map, tiny_map
@@ -48,14 +70,14 @@ CONTROLS = {
 def test_a_control_never_replaces_an_open_question(control):
     nb = active(learner(level_up_check=LevelUpCheck()))
     nb = replace(nb, today=replace(nb.today, extras_theme=PP, extras_left=2))
-    assert CONTROLS[control](nb)[1] is not None                   # with nothing open it serves
+    assert CONTROLS[control](nb)[1] is not None  # with nothing open it serves
     busy = replace(nb, today=replace(nb.today, open=ExerciseRequest(PP, Purpose.MAIN), served_main=1))
     assert CONTROLS[control](busy) == (busy, None)
 
 
 def test_extras_are_served_unplanned_until_none_are_left():
     nb = active(learner())
-    assert extras_later(nb) is nb                                 # nothing waiting: a stale "Later" tap
+    assert extras_later(nb) is nb  # nothing waiting: a stale "Later" tap
     nb = replace(nb, today=replace(nb.today, extras_theme=PP, extras_left=2, extras_avoid_kind="fill_gap"))
     nb = extras_later(nb)
     assert nb.today.extras_deferred
@@ -69,28 +91,32 @@ def test_extras_are_served_unplanned_until_none_are_left():
     assert extras_now(nb)[1] is None
 
 
-@pytest.mark.parametrize("used, served", [(9, True), (10, False)])   # spec §12: up to 10 a day
+@pytest.mark.parametrize("used, served", [(9, True), (10, False)])  # spec §12: up to 10 a day
 def test_one_more_stops_at_ten_a_day(used, served):
     nb = active(learner())
     nb = replace(nb, today=replace(nb.today, answered=1, one_more_used=used))
     assert (one_more(nb, M)[1] is not None) is served
 
 
-@pytest.mark.parametrize("due, theme_id, purpose, kind", [
-    (DAY - 1, CO, Purpose.REVIEW, AnswerKind.REVIEW),     # overdue: served first
-    (DAY, PP, Purpose.ONE_MORE, AnswerKind.ONE_MORE),     # due today is not overdue
-])
+@pytest.mark.parametrize(
+    "due, theme_id, purpose, kind",
+    [
+        (DAY - 1, CO, Purpose.REVIEW, AnswerKind.REVIEW),  # overdue: served first
+        (DAY, PP, Purpose.ONE_MORE, AnswerKind.ONE_MORE),  # due today is not overdue
+    ],
+)
 def test_one_more_serves_an_overdue_review_before_the_active_theme(due, theme_id, purpose, kind):
-    nb = set_theme(active(learner()), CO, state=ThemeState.PASSED_REPEATING, review_step=1,
-                   review_due=due, last_review_on=DAY - 9)
+    nb = set_theme(
+        active(learner()), CO, state=ThemeState.PASSED_REPEATING, review_step=1, review_due=due, last_review_on=DAY - 9
+    )
     nb, req = one_more(nb, M)
     assert (req.theme_id, req.purpose, req.planned) == (theme_id, purpose, False)
     assert nb.today.open == req
     nb, _ = record_answer(nb, M, Answer(theme_id, kind, R))
-    assert (nb.today.one_more_used, nb.today.answered) == (1, 0)    # counts toward the cap, not the day
+    assert (nb.today.one_more_used, nb.today.answered) == (1, 0)  # counts toward the cap, not the day
 
 
-def test_one_more_takes_the_active_themes_in_turn():   # spec §12: "then his active themes"
+def test_one_more_takes_the_active_themes_in_turn():  # spec §12: "then his active themes"
     nb = active(active(learner()), CO, started_on=2)
     served = []
     for _ in range(3):
@@ -135,7 +161,7 @@ def test_no_test_out_on_holes_or_reopened_themes(origin):
     assert start_test_out(nb, M, PP)[1] is None
 
 
-@pytest.mark.parametrize("day, quiet_until", [(2, 0), (DAY, DAY + 10)])   # first week; quiet period
+@pytest.mark.parametrize("day, quiet_until", [(2, 0), (DAY, DAY + 10)])  # first week; quiet period
 def test_too_hard_brings_the_move_down_offer_on_any_day(day, quiet_until):
     nb, effects = too_hard(learner(day=day, counters=LevelCounters(down_quiet_until=quiet_until)))
     assert effects == [MoveDownOffer(Level.A2)] and nb.move_down_offered
@@ -145,17 +171,17 @@ def test_stay_then_too_hard_again_offers_the_move_again():
     nb, _ = too_hard(learner(counters=LevelCounters(down=9, up=4)))
     nb, effects = answer_move_down(nb, M, accept=False)
     assert effects == [] and not nb.move_down_offered
-    assert (nb.level, nb.counters.down, nb.counters.down_quiet_until, nb.counters.up) == (
-        Level.B1, 0, DAY + 14, 4)
+    assert (nb.level, nb.counters.down, nb.counters.down_quiet_until, nb.counters.up) == (Level.B1, 0, DAY + 14, 4)
     nb, effects = too_hard(nb)
     assert effects == [MoveDownOffer(Level.A2)]
 
 
 def test_accepting_the_move_down_cancels_what_is_open_without_using_it():
     nb = active(learner(), counter=6)
-    nb = replace(nb, level_up_check=LevelUpCheck(asked=2, right=1),
-                 today=replace(nb.today, extras_theme=PP, extras_left=2))
-    nb, _ = start_test_out(nb, M, CO)                  # "I know this" on a theme in his plan
+    nb = replace(
+        nb, level_up_check=LevelUpCheck(asked=2, right=1), today=replace(nb.today, extras_theme=PP, extras_left=2)
+    )
+    nb, _ = start_test_out(nb, M, CO)  # "I know this" on a theme in his plan
     nb, _ = record_answer(nb, M, Answer(CO, AnswerKind.TEST_OUT, R))
     nb, _ = too_hard(nb)
     nb, effects = answer_move_down(nb, M, accept=True)
@@ -175,12 +201,15 @@ def test_the_move_down_stops_at_a0():
     assert too_hard(nb) == (nb, [])
 
 
-@pytest.mark.parametrize("level, too_easy_on, offered", [
-    (Level.B1, None, True),
-    (Level.B1, DAY - 13, False),
-    (Level.B1, DAY - 14, True),    # spec §12: at most once in 14 days
-    (Level.C1, None, False),       # hidden at C1 and C2
-])
+@pytest.mark.parametrize(
+    "level, too_easy_on, offered",
+    [
+        (Level.B1, None, True),
+        (Level.B1, DAY - 13, False),
+        (Level.B1, DAY - 14, True),  # spec §12: at most once in 14 days
+        (Level.C1, None, False),  # hidden at C1 and C2
+    ],
+)
 def test_too_easy_brings_the_level_up_check_at_most_once_in_14_days(level, too_easy_on, offered):
     nb = learner(level=level, counters=LevelCounters(too_easy_on=too_easy_on))
     new, effects = too_easy(nb)
@@ -223,25 +252,29 @@ def test_a_failed_level_up_check_quiets_the_up_counter():
     fm = full_map()
     nb = learner(tmap=fm, counters=LevelCounters(up=22), level_up_check=LevelUpCheck())
     nb, _ = answer_level_up_offer(nb, fm, accept=True)
-    for _ in range(3):     # 3 wrong: 3 of 5 is out of reach
+    for _ in range(3):  # 3 wrong: 3 of 5 is out of reach
         nb, effects = record_answer(nb, fm, Answer(nb.today.open.theme_id, AnswerKind.LEVEL_UP_CHECK, W))
     assert (nb.level, nb.level_up_check, nb.today.open, effects) == (Level.B1, None, None, [])
     assert (nb.counters.up, nb.counters.up_quiet_until) == (0, DAY + 14)
 
 
-@pytest.mark.parametrize("repeat, state, due", [
-    (True, ThemeState.PASSED_REPEATING, DAY + 3),
-    (False, ThemeState.PASSED_DROPPED, None),
-])
+@pytest.mark.parametrize(
+    "repeat, state, due",
+    [
+        (True, ThemeState.PASSED_REPEATING, DAY + 3),
+        (False, ThemeState.PASSED_DROPPED, None),
+    ],
+)
 def test_after_pass_keeps_or_drops_the_reviews(repeat, state, due):
-    nb = set_theme(learner(), CO, state=ThemeState.PASSED_REPEATING, passed_on=DAY,
-                   review_due=DAY + 3, last_review_on=DAY)
+    nb = set_theme(
+        learner(), CO, state=ThemeState.PASSED_REPEATING, passed_on=DAY, review_due=DAY + 3, last_review_on=DAY
+    )
     p = progress_of(after_pass(nb, CO, repeat), CO)
     assert (p.state, p.review_due, p.repeat_chosen) == (state, due, True)
 
 
 def test_after_pass_changes_nothing_once_the_theme_has_moved_on():
-    reopened = active(learner(), CO, origin=Origin.REOPENED, counter=8)     # reopened since its pass
+    reopened = active(learner(), CO, origin=Origin.REOPENED, counter=8)  # reopened since its pass
     assert after_pass(reopened, CO, repeat=False) is reopened
     dropped = set_theme(learner(), CO, state=ThemeState.PASSED_DROPPED, passed_on=DAY, repeat_chosen=True)
     assert after_pass(dropped, CO, repeat=True) is dropped
@@ -249,7 +282,7 @@ def test_after_pass_changes_nothing_once_the_theme_has_moved_on():
 
 def test_an_old_move_down_button_does_nothing_without_an_offer():
     nb = learner(level=Level.A1)
-    assert answer_move_down(nb, M, accept=True) == (nb, [])      # no offer: no move, no quiet days
+    assert answer_move_down(nb, M, accept=True) == (nb, [])  # no offer: no move, no quiet days
     assert answer_move_down(nb, M, accept=False) == (nb, [])
     down, _ = answer_move_down(too_hard(nb)[0], M, accept=True)
     assert down.level is Level.A0
@@ -259,11 +292,11 @@ def test_an_old_move_down_button_does_nothing_without_an_offer():
 def test_an_old_level_up_button_does_nothing_without_an_offer_or_once_the_check_runs():
     fm = full_map()
     nb = learner(tmap=fm)
-    assert answer_level_up_offer(nb, fm, accept=True) == (nb, None)     # nothing was offered
+    assert answer_level_up_offer(nb, fm, accept=True) == (nb, None)  # nothing was offered
     assert answer_level_up_offer(nb, fm, accept=False) == (nb, None)
     nb, req = answer_level_up_offer(replace(nb, level_up_check=LevelUpCheck()), fm, accept=True)
     assert req.purpose is Purpose.LEVEL_UP_CHECK
-    assert answer_level_up_offer(nb, fm, accept=False) == (nb, None)    # an old "Not now": the check goes on
+    assert answer_level_up_offer(nb, fm, accept=False) == (nb, None)  # an old "Not now": the check goes on
     nb, _ = record_answer(nb, fm, Answer(req.theme_id, AnswerKind.LEVEL_UP_CHECK, R))
     assert nb.level_up_check == LevelUpCheck(asked=1, right=1)
 
@@ -297,12 +330,15 @@ def test_a_lower_setting_applies_next_day_and_pauses_the_latest_themes():
     nb, _ = begin_day(nb, M)
     assert (nb.day, nb.questions_per_day, nb.pending_questions_per_day, nb.setting_since) == (5, 1, None, 5)
     assert {t: (progress_of(nb, t).state, progress_of(nb, t).counter) for t in (PP, CO, "b1-passive")} == {
-        PP: (ThemeState.ACTIVE, 7), CO: (ThemeState.PAUSED, 4), "b1-passive": (ThemeState.PAUSED, 2)}
+        PP: (ThemeState.ACTIVE, 7),
+        CO: (ThemeState.PAUSED, 4),
+        "b1-passive": (ThemeState.PAUSED, 2),
+    }
     sides = [nb.today.side_slots]
     for _ in range(2):
         nb, _ = begin_day(nb, M)
         sides.append(nb.today.side_slots)
-    assert sides == [0, 0, 1]   # day 7 is day 3 of the week that began on day 5 (spec §11)
+    assert sides == [0, 0, 1]  # day 7 is day 3 of the week that began on day 5 (spec §11)
 
 
 def test_a_fast_start_runs_at_three_for_the_first_week_then_at_one():
@@ -329,7 +365,7 @@ def test_a_new_setting_ends_a_fast_start_the_next_day():
     nb = set_questions(active(learner(day=1, questions_per_day=3)), 1, fast_start=True)
     nb, _ = begin_day(nb, M)
     nb, _ = begin_day(nb, M)
-    nb = set_questions(nb, 10)                          # day 3: he changes his mind
+    nb = set_questions(nb, 10)  # day 3: he changes his mind
     assert (effective_questions(nb), nb.pending_questions_per_day) == (3, 10)
     nb, _ = begin_day(nb, M)
     assert (nb.day, nb.questions_per_day, nb.fast_start_until, effective_questions(nb)) == (4, 10, None, 10)
@@ -338,15 +374,14 @@ def test_a_new_setting_ends_a_fast_start_the_next_day():
 
 def test_a_test_out_ends_when_its_theme_passes_another_way():
     # he starts "I know this", then answers yesterday's question on the same theme, and that passes it
-    nb = active(learner(), counter=14, answer_days=frozenset({2, 3, 5, 7}), main_answers=20,
-                answers_since_start=20)
+    nb = active(learner(), counter=14, answer_days=frozenset({2, 3, 5, 7}), main_answers=20, answers_since_start=20)
     nb = replace(nb, today=replace(nb.today, late=ExerciseRequest(PP, Purpose.MAIN)))
     nb, req = start_test_out(nb, M, PP)
     assert req.purpose is Purpose.TEST_OUT
     nb, effects = record_answer(nb, M, Answer(PP, AnswerKind.MAIN, R, late=True))
     assert ThemePassed(PP, CO) in effects
     assert (nb.test_out, nb.today.open) == (None, None)
-    assert record_answer(nb, M, Answer(PP, AnswerKind.TEST_OUT, R)) == (nb, [])   # no second pass
+    assert record_answer(nb, M, Answer(PP, AnswerKind.TEST_OUT, R)) == (nb, [])  # no second pass
 
 
 def test_a_test_out_ends_unused_when_its_theme_is_paused_as_stuck():

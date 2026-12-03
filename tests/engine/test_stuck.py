@@ -18,12 +18,12 @@ def progress(**changes) -> ThemeProgress:
     "answers, counter, expected",
     [
         (19, 0, False),  # never before the 20th answer
-        (20, 4, True),   # §11 Stuck rule: below 5 at 20 answers
+        (20, 4, True),  # §11 Stuck rule: below 5 at 20 answers
         (20, 5, False),
-        (21, 5, True),   # 5 < 21 / 4: a true quarter, not floor division
-        (24, 5, True),   # below 6 at 24: checked after every answer, not only at 20
+        (21, 5, True),  # 5 < 21 / 4: a true quarter, not floor division
+        (24, 5, True),  # below 6 at 24: checked after every answer, not only at 20
         (24, 6, False),
-        (28, 6, True),   # below 7 at 28
+        (28, 6, True),  # below 7 at 28
         (28, 7, False),
     ],
 )

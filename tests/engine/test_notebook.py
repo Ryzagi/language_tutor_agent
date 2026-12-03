@@ -4,8 +4,16 @@ import pytest
 
 from coach.engine.levels import Level
 from coach.engine.notebook import (
-    DONE_STATES, PASSED_STATES, DayState, LevelCounters, Notebook, Origin, Streak,
-    ThemeProgress, ThemeState, progress_of, with_progress,
+    DONE_STATES,
+    PASSED_STATES,
+    DayState,
+    LevelCounters,
+    Origin,
+    Streak,
+    ThemeProgress,
+    ThemeState,
+    progress_of,
+    with_progress,
 )
 from tests.fixtures.maps import tiny_map
 from tests.fixtures.notebooks import plain_notebook
@@ -19,7 +27,9 @@ def test_progress_defaults():
 
 def test_done_and_passed_states():
     assert PASSED_STATES == {
-        ThemeState.PASSED_REPEATING, ThemeState.PASSED_DROPPED, ThemeState.PASSED_RETIRED,
+        ThemeState.PASSED_REPEATING,
+        ThemeState.PASSED_DROPPED,
+        ThemeState.PASSED_RETIRED,
     }
     assert DONE_STATES == PASSED_STATES | {ThemeState.CHECKED, ThemeState.CHECKED_ONCE}
 

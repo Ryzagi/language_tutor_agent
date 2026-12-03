@@ -6,8 +6,16 @@ import pytest
 from coach.engine.levels import Level
 from coach.engine.notebook import Outcome, ThemeState
 from coach.engine.placement import (
-    GRID, Placement, PlacementAnswer, PlacementItem, estimate_rounded_down, marks, next_item,
-    record, result, start,
+    GRID,
+    Placement,
+    PlacementAnswer,
+    PlacementItem,
+    estimate_rounded_down,
+    marks,
+    next_item,
+    record,
+    result,
+    start,
 )
 from coach.engine.rules import RULES
 from tests.fixtures.maps import tiny_map
@@ -25,7 +33,8 @@ def _pool() -> list[PlacementItem]:
     """Ten items, each on its own theme, for every level A0 to C1."""
     return [
         PlacementItem(f"{lv.label.lower()}-q{n:02d}", f"{lv.label.lower()}-t{n:02d}", lv)
-        for lv in Level if lv <= Level.C1
+        for lv in Level
+        if lv <= Level.C1
         for n in range(10)
     ]
 
@@ -126,9 +135,7 @@ def test_result_leans_low_and_stops_at_c1(masses, expected):
     assert result(_at(masses)) is expected
 
 
-@pytest.mark.parametrize(
-    "outcome, expected", [(Outcome.DONT_KNOW, Level.A0), (Outcome.RIGHT, Level.C1)]
-)
+@pytest.mark.parametrize("outcome, expected", [(Outcome.DONT_KNOW, Level.A0), (Outcome.RIGHT, Level.C1)])
 def test_ten_questions_then_a_result(outcome, expected):
     pool, pl = _pool(), start()
     while (item := next_item(pl, pool)) is not None:

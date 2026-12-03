@@ -26,12 +26,12 @@ def run(outcomes: list[Outcome]) -> tuple[OpenTestOut, list[bool | None]]:
 @pytest.mark.parametrize(
     "changes, expected",
     [
-        ({}, True),                                                          # active theme of his level
-        ({"state": ThemeState.IN_PLAN}, True),                               # "I know this" in the plan
-        ({"test_out_used": True}, False),                                    # one attempt per theme
-        ({"origin": Origin.HOLE}, False),                                    # not on holes
+        ({}, True),  # active theme of his level
+        ({"state": ThemeState.IN_PLAN}, True),  # "I know this" in the plan
+        ({"test_out_used": True}, False),  # one attempt per theme
+        ({"origin": Origin.HOLE}, False),  # not on holes
         ({"state": ThemeState.HOLE}, False),
-        ({"state": ThemeState.IN_PLAN, "origin": Origin.REOPENED}, False),   # not on reopened themes
+        ({"state": ThemeState.IN_PLAN, "origin": Origin.REOPENED}, False),  # not on reopened themes
         ({"state": ThemeState.PAUSED}, False),
         ({"state": ThemeState.PASSED_REPEATING}, False),
     ],

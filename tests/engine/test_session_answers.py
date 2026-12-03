@@ -3,13 +3,37 @@ from dataclasses import replace
 import pytest
 
 from coach.engine.effects import (
-    DayComplete, ExtrasDue, FocusStarted, HoleFound, LevelChanged, LevelUpCheckOffer, MapFinished,
-    MoveDownOffer, PatternNoticed, TestOutOffer, ThemePassed, ThemeReopened, ThemeStuck,
+    DayComplete,
+    ExtrasDue,
+    FocusStarted,
+    HoleFound,
+    LevelChanged,
+    LevelUpCheckOffer,
+    MapFinished,
+    MoveDownOffer,
+    PatternNoticed,
+    TestOutOffer,
+    ThemePassed,
+    ThemeReopened,
+    ThemeStuck,
 )
 from coach.engine.levels import Level
 from coach.engine.notebook import (
-    Answer, AnswerKind, DayState, ExerciseRequest, FocusThread, LevelCounters, LevelUpCheck, Origin,
-    Outcome, Purpose, SideKind, TagHit, ThemeState, progress_of, with_progress,
+    Answer,
+    AnswerKind,
+    DayState,
+    ExerciseRequest,
+    FocusThread,
+    LevelCounters,
+    LevelUpCheck,
+    Origin,
+    Outcome,
+    Purpose,
+    SideKind,
+    TagHit,
+    ThemeState,
+    progress_of,
+    with_progress,
 )
 from coach.engine.session import record_answer
 from coach.engine.side import pick_side
@@ -17,8 +41,8 @@ from tests.fixtures.maps import tiny_map
 from tests.fixtures.notebooks import plain_notebook
 
 M = tiny_map()
-PP = "b1-present-perfect"   # B1; prerequisite a2-past-simple; owns tag ps-for-pp
-CO = "b1-conditionals"      # next B1 theme in map order
+PP = "b1-present-perfect"  # B1; prerequisite a2-past-simple; owns tag ps-for-pp
+CO = "b1-conditionals"  # next B1 theme in map order
 DAY = 40
 R, W, DK = Outcome.RIGHT, Outcome.WRONG, Outcome.DONT_KNOW
 
@@ -47,8 +71,9 @@ def from_yesterday(nb, request, **today):
 
 
 def asked(kind, theme_id=PP):
-    purpose = {AnswerKind.MAIN: Purpose.MAIN, AnswerKind.EXTRA: Purpose.EXTRA,
-               AnswerKind.ONE_MORE: Purpose.ONE_MORE}[kind]
+    purpose = {AnswerKind.MAIN: Purpose.MAIN, AnswerKind.EXTRA: Purpose.EXTRA, AnswerKind.ONE_MORE: Purpose.ONE_MORE}[
+        kind
+    ]
     return ExerciseRequest(theme_id, purpose, planned=kind is AnswerKind.MAIN)
 
 
@@ -56,15 +81,18 @@ def has(effects, cls):
     return any(isinstance(e, cls) for e in effects)
 
 
-@pytest.mark.parametrize("open_, late_, answer", [
-    (None, None, Answer(PP, AnswerKind.MAIN, R)),                                 # nothing open or kept from yesterday
-    (ExerciseRequest(PP, Purpose.MAIN), None, Answer(CO, AnswerKind.MAIN, R)),     # other theme
-    (ExerciseRequest(PP, Purpose.MAIN), None, Answer(PP, AnswerKind.REVIEW, R)),   # other kind
-    (None, ExerciseRequest(PP, Purpose.MAIN), Answer(CO, AnswerKind.MAIN, R, late=True)),    # not yesterday's either
-    (None, ExerciseRequest(PP, Purpose.MAIN), Answer(PP, AnswerKind.EXTRA, R, late=True)),
-    (None, ExerciseRequest(PP, Purpose.MAIN), Answer(PP, AnswerKind.MAIN, R)),     # today's answer, nothing open today
-    (ExerciseRequest(PP, Purpose.MAIN), None, Answer(PP, AnswerKind.MAIN, R, late=True)),    # late, nothing kept
-])
+@pytest.mark.parametrize(
+    "open_, late_, answer",
+    [
+        (None, None, Answer(PP, AnswerKind.MAIN, R)),  # nothing open or kept from yesterday
+        (ExerciseRequest(PP, Purpose.MAIN), None, Answer(CO, AnswerKind.MAIN, R)),  # other theme
+        (ExerciseRequest(PP, Purpose.MAIN), None, Answer(PP, AnswerKind.REVIEW, R)),  # other kind
+        (None, ExerciseRequest(PP, Purpose.MAIN), Answer(CO, AnswerKind.MAIN, R, late=True)),  # not yesterday's either
+        (None, ExerciseRequest(PP, Purpose.MAIN), Answer(PP, AnswerKind.EXTRA, R, late=True)),
+        (None, ExerciseRequest(PP, Purpose.MAIN), Answer(PP, AnswerKind.MAIN, R)),  # today's answer, nothing open today
+        (ExerciseRequest(PP, Purpose.MAIN), None, Answer(PP, AnswerKind.MAIN, R, late=True)),  # late, nothing kept
+    ],
+)
 def test_an_answer_to_neither_the_open_nor_the_late_request_changes_nothing(open_, late_, answer):
     nb = opened(active(learner()), open_, late=late_)
     new, effects = record_answer(nb, M, answer)
@@ -81,23 +109,28 @@ def test_a_second_tap_changes_nothing():
 
 def test_a_late_main_answer_counts_for_the_theme_but_not_for_today():
     # spec §11: later answers still count for learning
-    nb = active(learner(), counter=8, main_answers=3, answers_since_start=3, opening_right=3,
-                answer_days=frozenset({DAY - 1}))
+    nb = active(
+        learner(), counter=8, main_answers=3, answers_since_start=3, opening_right=3, answer_days=frozenset({DAY - 1})
+    )
     nb = from_yesterday(nb, ExerciseRequest(PP, Purpose.MAIN), open=ExerciseRequest(CO, Purpose.MAIN))
-    nb = replace(nb, absent_days=1)                       # yesterday went unanswered
+    nb = replace(nb, absent_days=1)  # yesterday went unanswered
     nb, effects = record_answer(nb, M, Answer(PP, AnswerKind.MAIN, R, late=True))
     p = progress_of(nb, PP)
     assert (p.counter, p.answer_days, p.main_answers, p.answers_since_start, p.opening_right) == (
-        9, frozenset({DAY - 1, DAY}), 4, 4, 4)
+        9,
+        frozenset({DAY - 1, DAY}),
+        4,
+        4,
+        4,
+    )
     assert (nb.today.answered, nb.today.late, nb.today.open) == (0, None, ExerciseRequest(CO, Purpose.MAIN))
-    assert nb.absent_days == 0                            # he was here today
+    assert nb.absent_days == 0  # he was here today
     assert effects == []
 
 
 def test_a_late_wrong_main_answer_opens_no_extras():
     nb = from_yesterday(active(learner(), counter=8, main_answers=3), ExerciseRequest(PP, Purpose.MAIN))
-    nb, effects = record_answer(
-        nb, M, Answer(PP, AnswerKind.MAIN, W, exercise_kind="fill_gap", late=True))
+    nb, effects = record_answer(nb, M, Answer(PP, AnswerKind.MAIN, W, exercise_kind="fill_gap", late=True))
     assert (progress_of(nb, PP).counter, nb.today.extras_theme, nb.today.extras_left) == (7, None, 0)
     assert not has(effects, ExtrasDue)
 
@@ -127,19 +160,26 @@ def test_main_answer_moves_the_counter_and_counts_a_day_and_the_streak():
     nb, _ = record_answer(opened(nb, asked(AnswerKind.MAIN)), M, Answer(PP, AnswerKind.MAIN, R))
     p = progress_of(nb, PP)
     assert (p.counter, p.answer_days, p.main_answers, p.answers_since_start, p.opening_right) == (
-        9, frozenset({DAY}), 4, 4, 4)
+        9,
+        frozenset({DAY}),
+        4,
+        4,
+        4,
+    )
     assert (nb.today.answered, nb.today.open) == (1, None)
 
 
-@pytest.mark.parametrize("origin, main_answers, outcome, counters", [
-    (Origin.LEVEL, 0, R, (1, 6)),    # spec §13: first answer right -1/+1
-    (Origin.LEVEL, 0, W, (3, 2)),    # wrong +1/-3
-    (Origin.LEVEL, 0, DK, (3, 2)),   # "I don't know" is wrong
-    (Origin.LEVEL, 1, R, (2, 5)),    # only the first answer
-    (Origin.HOLE, 0, R, (2, 5)),     # not holes
-])
-def test_only_the_first_main_answer_on_a_new_theme_of_his_level_is_evidence(
-        origin, main_answers, outcome, counters):
+@pytest.mark.parametrize(
+    "origin, main_answers, outcome, counters",
+    [
+        (Origin.LEVEL, 0, R, (1, 6)),  # spec §13: first answer right -1/+1
+        (Origin.LEVEL, 0, W, (3, 2)),  # wrong +1/-3
+        (Origin.LEVEL, 0, DK, (3, 2)),  # "I don't know" is wrong
+        (Origin.LEVEL, 1, R, (2, 5)),  # only the first answer
+        (Origin.HOLE, 0, R, (2, 5)),  # not holes
+    ],
+)
+def test_only_the_first_main_answer_on_a_new_theme_of_his_level_is_evidence(origin, main_answers, outcome, counters):
     nb = active(learner(counters=LevelCounters(down=2, up=5)), origin=origin, main_answers=main_answers)
     nb, _ = record_answer(opened(nb, asked(AnswerKind.MAIN)), M, Answer(PP, AnswerKind.MAIN, outcome))
     assert (nb.counters.down, nb.counters.up) == counters
@@ -147,8 +187,7 @@ def test_only_the_first_main_answer_on_a_new_theme_of_his_level_is_evidence(
 
 def test_first_wrong_main_answer_of_the_day_opens_two_extras():
     nb = opened(active(learner(), counter=8, main_answers=3), asked(AnswerKind.MAIN))
-    nb, effects = record_answer(
-        nb, M, Answer(PP, AnswerKind.MAIN, W, chosen_tag="ps-for-pp", exercise_kind="fill_gap"))
+    nb, effects = record_answer(nb, M, Answer(PP, AnswerKind.MAIN, W, chosen_tag="ps-for-pp", exercise_kind="fill_gap"))
     assert ExtrasDue(PP) in effects
     assert (nb.today.extras_theme, nb.today.extras_left, nb.today.extras_avoid_kind) == (PP, 2, "fill_gap")
     p = progress_of(nb, PP)
@@ -172,21 +211,24 @@ def test_dont_know_counts_as_wrong_and_records_no_tag():
 
 def test_extra_moves_the_counter_but_not_the_days_the_streak_or_the_level():
     # main_answers=0 pins that an extra is never level evidence
-    nb = active(learner(counters=LevelCounters(down=2, up=5)), counter=8,
-                answer_days=frozenset({DAY - 1}), main_answers=0, answers_since_start=1)
+    nb = active(
+        learner(counters=LevelCounters(down=2, up=5)),
+        counter=8,
+        answer_days=frozenset({DAY - 1}),
+        main_answers=0,
+        answers_since_start=1,
+    )
     nb = opened(nb, asked(AnswerKind.EXTRA), extras_theme=PP, extras_left=2, answered=2)
     nb, effects = record_answer(nb, M, Answer(PP, AnswerKind.EXTRA, R))
     p = progress_of(nb, PP)
-    assert (p.counter, p.answer_days, p.main_answers, p.answers_since_start) == (
-        9, frozenset({DAY - 1}), 0, 2)
+    assert (p.counter, p.answer_days, p.main_answers, p.answers_since_start) == (9, frozenset({DAY - 1}), 0, 2)
     assert (nb.today.answered, nb.today.extras_left) == (2, 1)
     assert nb.counters == LevelCounters(down=2, up=5)
     assert not has(effects, DayComplete)
 
 
 def test_a_wrong_extra_takes_one_off_and_earns_no_more_extras():
-    nb = opened(active(learner(), counter=8, main_answers=1), asked(AnswerKind.EXTRA),
-                extras_theme=PP, extras_left=1)
+    nb = opened(active(learner(), counter=8, main_answers=1), asked(AnswerKind.EXTRA), extras_theme=PP, extras_left=1)
     nb, effects = record_answer(nb, M, Answer(PP, AnswerKind.EXTRA, W))
     assert progress_of(nb, PP).counter == 7
     assert (nb.today.extras_theme, nb.today.extras_left) == (PP, 0)
@@ -194,8 +236,7 @@ def test_a_wrong_extra_takes_one_off_and_earns_no_more_extras():
 
 
 def test_an_extra_on_a_passed_theme_is_practice_only():
-    nb = set_theme(learner(), CO, state=ThemeState.PASSED_REPEATING, counter=15,
-                   review_due=DAY + 3, last_review_on=DAY)
+    nb = set_theme(learner(), CO, state=ThemeState.PASSED_REPEATING, counter=15, review_due=DAY + 3, last_review_on=DAY)
     nb = opened(nb, asked(AnswerKind.EXTRA, CO), extras_theme=CO, extras_left=2)
     before = progress_of(nb, CO)
     nb, _ = record_answer(nb, M, Answer(CO, AnswerKind.EXTRA, W))
@@ -211,27 +252,28 @@ def test_one_more_counts_for_the_theme_and_a_day_but_not_the_streak_or_the_level
     assert (p.counter, p.answer_days, p.main_answers) == (7, frozenset({DAY}), 1)
     assert (nb.today.answered, nb.today.one_more_used, nb.today.extras_left) == (1, 1, 0)
     assert nb.counters == LevelCounters(down=2, up=5)
-    assert effects == []    # no extras, no evidence, no second DayComplete
+    assert effects == []  # no extras, no evidence, no second DayComplete
 
 
 @pytest.mark.parametrize("kind, offered", [(AnswerKind.MAIN, True), (AnswerKind.ONE_MORE, False)])
 def test_test_out_is_offered_after_five_right_main_answers(kind, offered):
-    nb = active(learner(), counter=4, main_answers=4, opening_right=4,
-                answer_days=frozenset({36, 37, 38, 39}))
+    nb = active(learner(), counter=4, main_answers=4, opening_right=4, answer_days=frozenset({36, 37, 38, 39}))
     nb, effects = record_answer(opened(nb, asked(kind)), M, Answer(PP, kind, R))
     assert (TestOutOffer(PP) in effects) is offered
 
 
-@pytest.mark.parametrize("kind, days, passed", [
-    (AnswerKind.MAIN, {2, 3, 5, 7}, True),
-    (AnswerKind.MAIN, {2, 3, 5, DAY}, False),     # today is already one of the days
-    (AnswerKind.ONE_MORE, {2, 3, 5, 7}, True),    # one more counts as a day
-    (AnswerKind.EXTRA, {2, 3, 5, 7}, False),      # an extra does not
-    (AnswerKind.EXTRA, {2, 3, 5, 7, 9}, True),
-])
+@pytest.mark.parametrize(
+    "kind, days, passed",
+    [
+        (AnswerKind.MAIN, {2, 3, 5, 7}, True),
+        (AnswerKind.MAIN, {2, 3, 5, DAY}, False),  # today is already one of the days
+        (AnswerKind.ONE_MORE, {2, 3, 5, 7}, True),  # one more counts as a day
+        (AnswerKind.EXTRA, {2, 3, 5, 7}, False),  # an extra does not
+        (AnswerKind.EXTRA, {2, 3, 5, 7, 9}, True),
+    ],
+)
 def test_a_theme_passes_at_fifteen_on_five_different_days(kind, days, passed):
-    nb = active(learner(), counter=14, answer_days=frozenset(days), main_answers=20,
-                answers_since_start=20)
+    nb = active(learner(), counter=14, answer_days=frozenset(days), main_answers=20, answers_since_start=20)
     nb = opened(nb, asked(kind), extras_theme=PP, extras_left=2)
     nb, effects = record_answer(nb, M, Answer(PP, kind, R))
     p = progress_of(nb, PP)
@@ -245,23 +287,29 @@ def test_a_theme_passes_at_fifteen_on_five_different_days(kind, days, passed):
 
 
 def test_a_pass_lets_a_paused_theme_come_back_first():
-    nb = active(learner(), counter=14, answer_days=frozenset({2, 3, 5, 7}), main_answers=20,
-                answers_since_start=20)
-    nb = set_theme(nb, "b1-used-to", state=ThemeState.PAUSED, counter=6, started_on=2,
-                   paused_on=4, resume_ready=False)
+    nb = active(learner(), counter=14, answer_days=frozenset({2, 3, 5, 7}), main_answers=20, answers_since_start=20)
+    nb = set_theme(nb, "b1-used-to", state=ThemeState.PAUSED, counter=6, started_on=2, paused_on=4, resume_ready=False)
     nb, effects = record_answer(opened(nb, asked(AnswerKind.MAIN)), M, Answer(PP, AnswerKind.MAIN, R))
-    assert ThemePassed(PP, "b1-used-to") in effects     # spec §9 plan order 2
+    assert ThemePassed(PP, "b1-used-to") in effects  # spec §9 plan order 2
     p = progress_of(nb, "b1-used-to")
     assert (p.state, p.counter) == (ThemeState.ACTIVE, 6)
 
 
-@pytest.mark.parametrize("day, ends_on, after", [
-    (5, 7, 5),            # spec §9: the first theme's week ends with today; side slots start tomorrow
-    (DAY, None, None),    # a pass after the week is over leaves it over
-])
+@pytest.mark.parametrize(
+    "day, ends_on, after",
+    [
+        (5, 7, 5),  # spec §9: the first theme's week ends with today; side slots start tomorrow
+        (DAY, None, None),  # a pass after the week is over leaves it over
+    ],
+)
 def test_passing_the_first_theme_ends_its_week_today(day, ends_on, after):
-    nb = active(learner(day=day, first_theme=PP, first_theme_ends_on=ends_on), counter=14,
-                answer_days=frozenset({1, 2, 3, 4}), main_answers=20, answers_since_start=20)
+    nb = active(
+        learner(day=day, first_theme=PP, first_theme_ends_on=ends_on),
+        counter=14,
+        answer_days=frozenset({1, 2, 3, 4}),
+        main_answers=20,
+        answers_since_start=20,
+    )
     nb, effects = record_answer(opened(nb, asked(AnswerKind.MAIN)), M, Answer(PP, AnswerKind.MAIN, R))
     assert ThemePassed(PP, CO) in effects
     assert nb.first_theme_ends_on == after
@@ -284,13 +332,19 @@ def test_a_stuck_theme_is_paused_and_its_prerequisites_checked(kind):
 def test_a_counter_of_a_quarter_is_not_stuck():
     nb = active(learner(), counter=6, main_answers=19, answers_since_start=19)
     nb, effects = record_answer(opened(nb, asked(AnswerKind.MAIN)), M, Answer(PP, AnswerKind.MAIN, W))
-    assert progress_of(nb, PP).state is ThemeState.ACTIVE     # 5 at 20 answers
+    assert progress_of(nb, PP).state is ThemeState.ACTIVE  # 5 at 20 answers
     assert not has(effects, ThemeStuck)
 
 
 def reviewing(nb, theme_id=CO, **fields):
-    base = dict(state=ThemeState.PASSED_REPEATING, counter=15, passed_on=1, review_step=1,
-                review_due=DAY, last_review_on=DAY - 7)
+    base = {
+        "state": ThemeState.PASSED_REPEATING,
+        "counter": 15,
+        "passed_on": 1,
+        "review_step": 1,
+        "review_due": DAY,
+        "last_review_on": DAY - 7,
+    }
     return set_theme(nb, theme_id, **(base | fields))
 
 
@@ -311,8 +365,7 @@ def test_a_wrong_review_goes_back_to_three_days_and_opens_extras():
     nb = opened(reviewing(learner()), review_request())
     nb, effects = record_answer(nb, M, Answer(CO, AnswerKind.REVIEW, W))
     p = progress_of(nb, CO)
-    assert (p.state, p.review_step, p.review_due, p.signals) == (
-        ThemeState.PASSED_REPEATING, 0, DAY + 3, (True,))
+    assert (p.state, p.review_step, p.review_due, p.signals) == (ThemeState.PASSED_REPEATING, 0, DAY + 3, (True,))
     assert ExtrasDue(CO) in effects
     assert (nb.today.extras_theme, nb.today.extras_left) == (CO, 2)
 
@@ -327,43 +380,74 @@ def test_two_failed_signals_of_the_last_three_reopen_the_theme():
 
 
 def test_the_one_review_of_a_dropped_theme_returns_it_to_repeating_when_wrong():
-    nb = set_theme(learner(), CO, state=ThemeState.PASSED_DROPPED, counter=15, passed_on=1,
-                   repeat_chosen=True, review_due=DAY)
+    nb = set_theme(
+        learner(), CO, state=ThemeState.PASSED_DROPPED, counter=15, passed_on=1, repeat_chosen=True, review_due=DAY
+    )
     nb, _ = record_answer(opened(nb, review_request()), M, Answer(CO, AnswerKind.REVIEW, W))
     p = progress_of(nb, CO)
-    assert (p.state, p.review_step, p.review_due, p.signals) == (
-        ThemeState.PASSED_REPEATING, 0, DAY + 3, (True,))
+    assert (p.state, p.review_step, p.review_due, p.signals) == (ThemeState.PASSED_REPEATING, 0, DAY + 3, (True,))
 
 
 @pytest.mark.parametrize("state", [ThemeState.PASSED_RETIRED, ThemeState.PASSED_DROPPED])
 def test_a_review_of_a_theme_with_no_review_due_is_practice_only(state):
     nb = reviewing(learner(), state=state, review_step=5, review_due=None, repeat_chosen=True)
     before = progress_of(nb, CO)
-    nb = opened(nb, ExerciseRequest(CO, Purpose.REVIEW))     # map-finished practice (spec §11)
+    nb = opened(nb, ExerciseRequest(CO, Purpose.REVIEW))  # map-finished practice (spec §11)
     nb, effects = record_answer(nb, M, Answer(CO, AnswerKind.REVIEW, W))
     assert progress_of(nb, CO) == before
     assert ExtrasDue(CO) in effects and nb.today.answered == 1
 
 
 def test_a_review_served_as_one_more_counts_toward_the_cap_not_the_streak():
-    nb = opened(reviewing(learner()), ExerciseRequest(CO, Purpose.REVIEW, planned=False),
-                main_slots=1, side_slots=0, answered=1, one_more_used=3)
+    nb = opened(
+        reviewing(learner()),
+        ExerciseRequest(CO, Purpose.REVIEW, planned=False),
+        main_slots=1,
+        side_slots=0,
+        answered=1,
+        one_more_used=3,
+    )
     nb, effects = record_answer(nb, M, Answer(CO, AnswerKind.REVIEW, R))
     assert (nb.today.answered, nb.today.one_more_used, nb.recent_side) == (1, 4, ())
     assert progress_of(nb, CO).review_due == DAY + 14
     assert not has(effects, DayComplete)
 
 
-@pytest.mark.parametrize("theme_id, state, checked_on, outcome, after, counters, remembered", [
-    ("a2-past-simple", ThemeState.ASSUMED_KNOWN, None, R, ThemeState.CHECKED_ONCE, (1, 6),
-     SideKind.URGENT_CHECK),     # one below: -1/+1
-    ("a1-be", ThemeState.ASSUMED_KNOWN, None, W, ThemeState.SUSPECT, (4, 1),
-     SideKind.URGENT_CHECK),     # two below, failed: +2/-4
-    ("a1-be", ThemeState.CHECKED_ONCE, DAY - 30, R, ThemeState.CHECKED, (2, 5),
-     SideKind.CONFIRM_CHECK),    # confirming check: no evidence, not a first spot check
-])
+@pytest.mark.parametrize(
+    "theme_id, state, checked_on, outcome, after, counters, remembered",
+    [
+        (
+            "a2-past-simple",
+            ThemeState.ASSUMED_KNOWN,
+            None,
+            R,
+            ThemeState.CHECKED_ONCE,
+            (1, 6),
+            SideKind.URGENT_CHECK,
+        ),  # one below: -1/+1
+        (
+            "a1-be",
+            ThemeState.ASSUMED_KNOWN,
+            None,
+            W,
+            ThemeState.SUSPECT,
+            (4, 1),
+            SideKind.URGENT_CHECK,
+        ),  # two below, failed: +2/-4
+        (
+            "a1-be",
+            ThemeState.CHECKED_ONCE,
+            DAY - 30,
+            R,
+            ThemeState.CHECKED,
+            (2, 5),
+            SideKind.CONFIRM_CHECK,
+        ),  # confirming check: no evidence, not a first spot check
+    ],
+)
 def test_a_spot_check_changes_the_state_and_only_the_first_is_evidence(
-        theme_id, state, checked_on, outcome, after, counters, remembered):
+    theme_id, state, checked_on, outcome, after, counters, remembered
+):
     nb = learner(counters=LevelCounters(down=2, up=5), urgent_checks=(theme_id,))
     nb = set_theme(nb, theme_id, state=state, checked_right_on=checked_on)
     nb = opened(nb, ExerciseRequest(theme_id, Purpose.SPOT_CHECK, side_kind=SideKind.URGENT_CHECK))
@@ -374,8 +458,11 @@ def test_a_spot_check_changes_the_state_and_only_the_first_is_evidence(
 
 
 def test_an_urgent_check_of_a_checked_theme_does_not_meet_the_spot_check_floor():
-    nb = learner(urgent_checks=("a1-be",), recent_side=(SideKind.REVIEW, SideKind.REVIEW),
-                 focus=FocusThread("tense", started_on=DAY - 2))
+    nb = learner(
+        urgent_checks=("a1-be",),
+        recent_side=(SideKind.REVIEW, SideKind.REVIEW),
+        focus=FocusThread("tense", started_on=DAY - 2),
+    )
     nb = set_theme(nb, "a1-be", state=ThemeState.CHECKED, checked_right_on=DAY - 60)
     nb = opened(nb, ExerciseRequest("a1-be", Purpose.SPOT_CHECK, side_kind=SideKind.URGENT_CHECK))
     nb, _ = record_answer(nb, M, Answer("a1-be", AnswerKind.SPOT_CHECK, R))
@@ -385,21 +472,22 @@ def test_an_urgent_check_of_a_checked_theme_does_not_meet_the_spot_check_floor()
 
 
 def test_a_right_first_spot_check_keeps_its_exercise_kind():
-    nb = opened(learner(), ExerciseRequest("a2-past-simple", Purpose.SPOT_CHECK,
-                                           side_kind=SideKind.SPOT_CHECK))
-    nb, _ = record_answer(
-        nb, M, Answer("a2-past-simple", AnswerKind.SPOT_CHECK, R, exercise_kind="fill_gap"))
+    nb = opened(learner(), ExerciseRequest("a2-past-simple", Purpose.SPOT_CHECK, side_kind=SideKind.SPOT_CHECK))
+    nb, _ = record_answer(nb, M, Answer("a2-past-simple", AnswerKind.SPOT_CHECK, R, exercise_kind="fill_gap"))
     p = progress_of(nb, "a2-past-simple")
     assert (p.state, p.checked_right_on) == (ThemeState.CHECKED_ONCE, DAY)
-    assert p.checked_kind == "fill_gap"          # spec §9: the confirming check uses another kind
+    assert p.checked_kind == "fill_gap"  # spec §9: the confirming check uses another kind
 
 
-@pytest.mark.parametrize("outcome, state, starts", [
-    (R, ThemeState.CHECKED_ONCE, CO),   # skipped: the next theme takes its turn
-    (W, ThemeState.ACTIVE, PP),         # failed: the theme starts at once
-])
+@pytest.mark.parametrize(
+    "outcome, state, starts",
+    [
+        (R, ThemeState.CHECKED_ONCE, CO),  # skipped: the next theme takes its turn
+        (W, ThemeState.ACTIVE, PP),  # failed: the theme starts at once
+    ],
+)
 def test_an_entry_check_settles_the_theme_and_the_plan_moves_on(outcome, state, starts):
-    nb = set_theme(learner(), PP, entry_check=True)           # left by a level change (spec §13)
+    nb = set_theme(learner(), PP, entry_check=True)  # left by a level change (spec §13)
     nb = opened(nb, ExerciseRequest(PP, Purpose.SPOT_CHECK))  # served in a main slot
     nb, _ = record_answer(nb, M, Answer(PP, AnswerKind.SPOT_CHECK, outcome))
     p = progress_of(nb, PP)
@@ -408,15 +496,18 @@ def test_an_entry_check_settles_the_theme_and_the_plan_moves_on(outcome, state, 
     assert (nb.today.answered, nb.recent_side, nb.counters) == (1, (), LevelCounters())
 
 
-@pytest.mark.parametrize("outcome, after, effects_", [
-    (R, ThemeState.CHECKED_ONCE, []),
-    (W, ThemeState.HOLE, [HoleFound("a2-past-simple")]),
-])
+@pytest.mark.parametrize(
+    "outcome, after, effects_",
+    [
+        (R, ThemeState.CHECKED_ONCE, []),
+        (W, ThemeState.HOLE, [HoleFound("a2-past-simple")]),
+    ],
+)
 def test_a_second_check_settles_a_suspect_theme_without_evidence(outcome, after, effects_):
-    nb = set_theme(learner(counters=LevelCounters(down=2, up=5)), "a2-past-simple",
-                   state=ThemeState.SUSPECT, suspect_on=DAY - 1)
-    nb = opened(nb, ExerciseRequest("a2-past-simple", Purpose.SECOND_CHECK,
-                                    side_kind=SideKind.SECOND_CHECK))
+    nb = set_theme(
+        learner(counters=LevelCounters(down=2, up=5)), "a2-past-simple", state=ThemeState.SUSPECT, suspect_on=DAY - 1
+    )
+    nb = opened(nb, ExerciseRequest("a2-past-simple", Purpose.SECOND_CHECK, side_kind=SideKind.SECOND_CHECK))
     nb, effects = record_answer(nb, M, Answer("a2-past-simple", AnswerKind.SECOND_CHECK, outcome))
     assert progress_of(nb, "a2-past-simple").state is after
     assert nb.counters == LevelCounters(down=2, up=5)
@@ -433,22 +524,29 @@ def test_a_focus_exercise_changes_no_theme_but_counts_and_records_its_tag():
     assert [(h.tag, h.in_theme) for h in nb.tag_hits] == [("past-form", "a2-past-simple")]
 
 
-@pytest.mark.parametrize("request_, answer, review_due, hits", [
-    (review_request(), Answer(CO, AnswerKind.REVIEW, R, late=True), DAY + 14, []),
-    (ExerciseRequest("", Purpose.FOCUS, family="tense", side_kind=SideKind.FOCUS),
-     Answer("a2-past-simple", AnswerKind.FOCUS, W, chosen_tag="past-form", late=True), DAY,
-     [("past-form", "a2-past-simple")]),
-], ids=["review", "focus"])
+@pytest.mark.parametrize(
+    "request_, answer, review_due, hits",
+    [
+        (review_request(), Answer(CO, AnswerKind.REVIEW, R, late=True), DAY + 14, []),
+        (
+            ExerciseRequest("", Purpose.FOCUS, family="tense", side_kind=SideKind.FOCUS),
+            Answer("a2-past-simple", AnswerKind.FOCUS, W, chosen_tag="past-form", late=True),
+            DAY,
+            [("past-form", "a2-past-simple")],
+        ),
+    ],
+    ids=["review", "focus"],
+)
 def test_a_late_side_answer_counts_for_learning_but_not_for_the_side_slots_or_the_day(
-        request_, answer, review_due, hits):
+    request_, answer, review_due, hits
+):
     nb = reviewing(learner(focus=FocusThread("tense", started_on=DAY - 2, last_slot_on=DAY - 1)))
-    nb = from_yesterday(nb, request_, answered=3)                 # today's set is already done
+    nb = from_yesterday(nb, request_, answered=3)  # today's set is already done
     nb, effects = record_answer(nb, M, answer)
     assert progress_of(nb, CO).review_due == review_due
     assert [(h.tag, h.in_theme) for h in nb.tag_hits] == hits
-    assert (nb.today.answered, nb.today.late, nb.recent_side, nb.focus.last_slot_on) == (
-        3, None, (), DAY - 1)
-    assert effects == []                                          # no second DayComplete
+    assert (nb.today.answered, nb.today.late, nb.recent_side, nb.focus.last_slot_on) == (3, None, (), DAY - 1)
+    assert effects == []  # no second DayComplete
 
 
 def test_a_mistake_of_another_theme_twice_in_14_days_gets_that_theme_checked():
@@ -461,7 +559,7 @@ def test_a_mistake_of_another_theme_twice_in_14_days_gets_that_theme_checked():
 
 def test_a_tag_trigger_that_reopens_a_theme_gives_it_the_free_slot():
     old = TagHit("past-form", "tense", "a2-past-simple", "b1-passive", DAY - 5)
-    nb = reviewing(learner(tag_hits=(old,)))                  # no theme is active
+    nb = reviewing(learner(tag_hits=(old,)))  # no theme is active
     nb = reviewing(nb, "a2-past-simple", review_due=DAY + 20, signals=(True,))
     nb = opened(nb, review_request())
     nb, effects = record_answer(nb, M, Answer(CO, AnswerKind.REVIEW, W, chosen_tag="past-form"))
@@ -474,30 +572,32 @@ def test_the_third_hit_in_a_family_within_14_days_is_noticed():
     hits = tuple(TagHit("ps-for-pp", "tense", PP, PP, DAY - d) for d in (6, 2))
     nb = opened(active(learner(tag_hits=hits), main_answers=3), asked(AnswerKind.MAIN))
     nb, effects = record_answer(nb, M, Answer(PP, AnswerKind.MAIN, W, chosen_tag="ps-for-pp"))
-    assert PatternNoticed("tense", 3) in effects     # spec §12: third time in two weeks
+    assert PatternNoticed("tense", 3) in effects  # spec §12: third time in two weeks
     assert nb.focus is None
 
 
 def test_four_hits_across_two_themes_start_a_focus_thread():
-    hits = (TagHit("ps-for-pp", "tense", PP, PP, DAY - 6),
-            TagHit("ps-for-pp", "tense", PP, PP, DAY - 4),
-            TagHit("past-form", "tense", "a2-past-simple", "a2-past-simple", DAY - 2))
+    hits = (
+        TagHit("ps-for-pp", "tense", PP, PP, DAY - 6),
+        TagHit("ps-for-pp", "tense", PP, PP, DAY - 4),
+        TagHit("past-form", "tense", "a2-past-simple", "a2-past-simple", DAY - 2),
+    )
     nb = opened(active(learner(tag_hits=hits), main_answers=3), asked(AnswerKind.MAIN))
     nb, effects = record_answer(nb, M, Answer(PP, AnswerKind.MAIN, W, chosen_tag="ps-for-pp"))
     assert FocusStarted("tense") in effects
     assert nb.focus == FocusThread("tense", started_on=DAY)
 
 
-@pytest.mark.parametrize("day, offered", [(DAY, True), (7, False)])   # no offer before day 8
+@pytest.mark.parametrize("day, offered", [(DAY, True), (7, False)])  # no offer before day 8
 def test_evidence_over_the_down_line_brings_the_move_down_offer(day, offered):
-    nb = learner(day=day, counters=LevelCounters(down=7))               # 1 a day: line 8
+    nb = learner(day=day, counters=LevelCounters(down=7))  # 1 a day: line 8
     nb = opened(nb, ExerciseRequest("a2-past-simple", Purpose.SPOT_CHECK, side_kind=SideKind.SPOT_CHECK))
     nb, effects = record_answer(nb, M, Answer("a2-past-simple", AnswerKind.SPOT_CHECK, W))
     assert (MoveDownOffer(Level.A2) in effects, nb.move_down_offered) == (offered, offered)
 
 
 def test_evidence_over_the_up_line_brings_the_level_up_check_offer():
-    nb = active(learner(counters=LevelCounters(up=13)), main_answers=0)   # 1 a day: line 14
+    nb = active(learner(counters=LevelCounters(up=13)), main_answers=0)  # 1 a day: line 14
     nb, effects = record_answer(opened(nb, asked(AnswerKind.MAIN)), M, Answer(PP, AnswerKind.MAIN, R))
     assert LevelUpCheckOffer(Level.B2) in effects
     assert nb.level_up_check == LevelUpCheck()
@@ -507,8 +607,9 @@ def test_finishing_every_theme_of_his_level_moves_him_up():
     nb = learner()
     for t in (PP, CO, "b1-passive", "b1-used-to"):
         nb = set_theme(nb, t, state=ThemeState.PASSED_REPEATING, passed_on=5, review_due=DAY + 3)
-    nb = active(nb, "b1-reported", counter=14, answer_days=frozenset({2, 3, 5, 7}),
-                main_answers=20, answers_since_start=20)
+    nb = active(
+        nb, "b1-reported", counter=14, answer_days=frozenset({2, 3, 5, 7}), main_answers=20, answers_since_start=20
+    )
     nb = opened(nb, ExerciseRequest("b1-reported", Purpose.MAIN))
     nb, effects = record_answer(nb, M, Answer("b1-reported", AnswerKind.MAIN, R))
     assert ThemePassed("b1-reported", "b2-third-conditional") in effects
@@ -518,13 +619,12 @@ def test_finishing_every_theme_of_his_level_moves_him_up():
 
 def test_a_right_second_check_that_finishes_his_level_moves_him_up():
     nb = learner(level=Level.A2)
-    nb = set_theme(nb, "a2-past-simple", state=ThemeState.PASSED_REPEATING, passed_on=5,
-                   review_due=DAY + 3)
+    nb = set_theme(nb, "a2-past-simple", state=ThemeState.PASSED_REPEATING, passed_on=5, review_due=DAY + 3)
     nb = set_theme(nb, "a2-comparatives", state=ThemeState.CHECKED, checked_right_on=DAY - 50)
-    nb = set_theme(nb, "a2-some-any", state=ThemeState.SUSPECT, suspect_on=DAY - 1)   # kept by a move down
+    nb = set_theme(nb, "a2-some-any", state=ThemeState.SUSPECT, suspect_on=DAY - 1)  # kept by a move down
     nb = opened(nb, ExerciseRequest("a2-some-any", Purpose.SECOND_CHECK, side_kind=SideKind.SECOND_CHECK))
     nb, effects = record_answer(nb, M, Answer("a2-some-any", AnswerKind.SECOND_CHECK, R))
-    assert effects == [LevelChanged(Level.A2, Level.B1)]          # spec §13: every theme of A2 is done
+    assert effects == [LevelChanged(Level.A2, Level.B1)]  # spec §13: every theme of A2 is done
     assert nb.level is Level.B1
     assert progress_of(nb, PP).state is ThemeState.ACTIVE
 
@@ -532,10 +632,8 @@ def test_a_right_second_check_that_finishes_his_level_moves_him_up():
 @pytest.mark.parametrize("told, said", [(False, True), (True, False)])
 def test_map_finished_is_said_once(told, said):
     nb = learner(level=Level.B2, map_finished_told=told)
-    nb = set_theme(nb, "b2-third-conditional", state=ThemeState.PASSED_REPEATING, passed_on=5,
-                   review_due=DAY + 3)
-    nb = active(nb, "b2-wish", counter=14, answer_days=frozenset({2, 3, 5, 7}),
-                main_answers=20, answers_since_start=20)
+    nb = set_theme(nb, "b2-third-conditional", state=ThemeState.PASSED_REPEATING, passed_on=5, review_due=DAY + 3)
+    nb = active(nb, "b2-wish", counter=14, answer_days=frozenset({2, 3, 5, 7}), main_answers=20, answers_since_start=20)
     nb = opened(nb, ExerciseRequest("b2-wish", Purpose.MAIN))
     nb, effects = record_answer(nb, M, Answer("b2-wish", AnswerKind.MAIN, R))
     assert (MapFinished() in effects) is said
@@ -544,20 +642,27 @@ def test_map_finished_is_said_once(told, said):
 
 @pytest.mark.parametrize("answered, skipped, complete", [(1, 0, False), (2, 0, True), (1, 1, True)])
 def test_day_complete_when_this_answer_finishes_the_planned_set(answered, skipped, complete):
-    nb = opened(active(learner(), main_answers=3), asked(AnswerKind.MAIN),
-                main_slots=2, side_slots=1, answered=answered, skipped=skipped)
+    nb = opened(
+        active(learner(), main_answers=3),
+        asked(AnswerKind.MAIN),
+        main_slots=2,
+        side_slots=1,
+        answered=answered,
+        skipped=skipped,
+    )
     nb, effects = record_answer(nb, M, Answer(PP, AnswerKind.MAIN, R))
     assert (DayComplete(DAY) in effects) is complete
 
 
 def test_a_late_review_of_a_theme_that_was_reopened_since_is_practice_only():
     # yesterday's review question, answered after the theme went back into the plan
-    nb = set_theme(learner(), CO, state=ThemeState.ACTIVE, origin=Origin.REOPENED, counter=8,
-                   started_on=1, review_due=None)
+    nb = set_theme(
+        learner(), CO, state=ThemeState.ACTIVE, origin=Origin.REOPENED, counter=8, started_on=1, review_due=None
+    )
     before = progress_of(nb, CO)
     nb = from_yesterday(nb, review_request())
     nb, effects = record_answer(nb, M, Answer(CO, AnswerKind.REVIEW, R, late=True))
-    assert progress_of(nb, CO) == before                    # not put back on the review schedule
+    assert progress_of(nb, CO) == before  # not put back on the review schedule
     assert (nb.today.late, effects) == (None, [])
 
 

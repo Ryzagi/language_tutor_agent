@@ -16,9 +16,7 @@ def test_a_right_first_spot_check_marks_checked_once():
 
 
 @pytest.mark.parametrize("outcome", NOT_RIGHT)
-@pytest.mark.parametrize(
-    "state", [ThemeState.ASSUMED_KNOWN, ThemeState.CHECKED_ONCE, ThemeState.CHECKED]
-)
+@pytest.mark.parametrize("state", [ThemeState.ASSUMED_KNOWN, ThemeState.CHECKED_ONCE, ThemeState.CHECKED])
 def test_a_failed_spot_check_marks_suspect(state, outcome):
     p = spot_check(theme(state, checked_right_on=5), outcome, 40)
     assert (p.state, p.suspect_on) == (ThemeState.SUSPECT, 40)
@@ -49,8 +47,7 @@ def test_a_failed_entry_check_leaves_the_theme_in_the_plan(outcome):
 
 @pytest.mark.parametrize(
     "state",
-    [ThemeState.IN_PLAN, ThemeState.SUSPECT, ThemeState.HOLE, ThemeState.ACTIVE,
-     ThemeState.PASSED_REPEATING],
+    [ThemeState.IN_PLAN, ThemeState.SUSPECT, ThemeState.HOLE, ThemeState.ACTIVE, ThemeState.PASSED_REPEATING],
 )
 def test_a_spot_check_on_any_other_state_changes_nothing(state):
     p = theme(state, counter=4, suspect_on=3)

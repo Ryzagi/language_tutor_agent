@@ -51,7 +51,7 @@ def _ability_for(p: float, level: Level) -> float:
     """Ability at which a fresh theme of `level` is right with probability p after its
     rule card (-0.3), default model: 3.156 for 0.55 and 3.332 for 0.60 at B1."""
     m = LearnerModel(ability=0.0)
-    guess = (1 - m.idk) / m.options                      # 0.125
+    guess = (1 - m.idk) / m.options  # 0.125
     s = (p - guess) / (1 - guess)
     return level + 0.5 - 0.3 + math.log(s / (1 - s)) / m.slope
 
@@ -61,11 +61,11 @@ def _traces(population: str | float, questions: int, days: int) -> tuple[Trace, 
     rng = random.Random(0)
     runs = []
     for i in range(LEARNERS):
-        if population == "placed":        # ability uniform over B1, placed B1
+        if population == "placed":  # ability uniform over B1, placed B1
             model = LearnerModel(ability=rng.uniform(3.0, 4.0))
-        elif population == "too_high":    # ability uniform over A2, placed B1
+        elif population == "too_high":  # ability uniform over A2, placed B1
             model = LearnerModel(ability=rng.uniform(2.0, 3.0))
-        else:                             # a share from HELD: right that often on a fresh B1 theme
+        else:  # a share from HELD: right that often on a fresh B1 theme
             model = LearnerModel(ability=_ability_for(population, Level.B1), learn=0.0, forget=0.0)
         runs.append(Run(days, questions, Level.B1, model, i))
     return tuple(simulate(run, TMAP) for run in runs)

@@ -7,8 +7,16 @@ from coach.engine.level_change import change_level, level_done
 from coach.engine.level_evidence import too_hard_allowed
 from coach.engine.levels import Level
 from coach.engine.notebook import (
-    DayState, ExerciseRequest, LevelCounters, LevelUpCheck, Origin, Purpose, TestOut,
-    ThemeState, progress_of, with_progress,
+    DayState,
+    ExerciseRequest,
+    LevelCounters,
+    LevelUpCheck,
+    Origin,
+    Purpose,
+    TestOut,
+    ThemeState,
+    progress_of,
+    with_progress,
 )
 from tests.fixtures.maps import full_map, tiny_map
 from tests.fixtures.notebooks import plain_notebook
@@ -41,9 +49,14 @@ def test_the_same_level_changes_nothing():
 
 def test_too_hard_during_a_test_out_with_extras_pending():
     nb = _set(
-        plain_notebook(Level.B1, tiny_map()), "b1-present-perfect",
-        state=S.ACTIVE, counter=4, answer_days=frozenset({1, 2, 3, 4}), started_on=1,
-        main_answers=6, test_out_used=True,
+        plain_notebook(Level.B1, tiny_map()),
+        "b1-present-perfect",
+        state=S.ACTIVE,
+        counter=4,
+        answer_days=frozenset({1, 2, 3, 4}),
+        started_on=1,
+        main_answers=6,
+        test_out_used=True,
     )
     nb = replace(
         nb,
@@ -54,8 +67,12 @@ def test_too_hard_during_a_test_out_with_extras_pending():
         move_down_offered=True,
         counters=LevelCounters(down=4, up=3, too_easy_on=2),
         today=DayState(
-            main_slots=3, served_main=2, answered=1,
-            extras_theme="b1-present-perfect", extras_left=2, extras_deferred=True,
+            main_slots=3,
+            served_main=2,
+            answered=1,
+            extras_theme="b1-present-perfect",
+            extras_left=2,
+            extras_deferred=True,
             open=ExerciseRequest("b1-present-perfect", Purpose.TEST_OUT, planned=False),
         ),
     )
@@ -102,8 +119,7 @@ def test_a_move_closes_only_an_open_request_it_cancels(purpose, theme_id, planne
 
 def test_moving_down_pauses_everything_above_and_opens_the_new_level():
     nb = plain_notebook(Level.B1, tiny_map())
-    nb = _set(nb, "b1-present-perfect", state=S.ACTIVE, counter=6,
-              answer_days=frozenset({1, 2, 3}), started_on=1)
+    nb = _set(nb, "b1-present-perfect", state=S.ACTIVE, counter=6, answer_days=frozenset({1, 2, 3}), started_on=1)
     nb = _set(nb, "b2-wish", state=S.ACTIVE, counter=2, started_on=9)
     nb = _set(nb, "a2-past-simple", state=S.CHECKED_ONCE, checked_right_on=2)
     nb = _set(nb, "a2-comparatives", state=S.SUSPECT, suspect_on=4)
@@ -112,7 +128,10 @@ def test_moving_down_pauses_everything_above_and_opens_the_new_level():
     after, _ = change_level(nb, tiny_map(), Level.A2)
     pp = progress_of(after, "b1-present-perfect")
     assert (pp.state, pp.counter, pp.answer_days, pp.started_on) == (
-        S.PAUSED, 6, frozenset({1, 2, 3}), 1,
+        S.PAUSED,
+        6,
+        frozenset({1, 2, 3}),
+        1,
     )
     assert (pp.paused_by_move_down, pp.paused_on, pp.resume_ready) == (True, 20, False)
     wish = progress_of(after, "b2-wish")
@@ -137,7 +156,11 @@ def test_moving_up_pauses_the_old_level_and_assumes_its_untouched_themes_known()
     assert effects == [LevelChanged(Level.B1, Level.B2)]
     pp = progress_of(after, "b1-present-perfect")
     assert (pp.state, pp.counter, pp.paused_by_move_down, pp.paused_on, pp.resume_ready) == (
-        S.PAUSED, 9, False, 30, False,
+        S.PAUSED,
+        9,
+        False,
+        30,
+        False,
     )
     assert progress_of(after, "a1-articles").state is S.ACTIVE  # a hole below stays active
     assert progress_of(after, "b1-conditionals").state is S.ASSUMED_KNOWN
@@ -146,7 +169,10 @@ def test_moving_up_pauses_the_old_level_and_assumes_its_untouched_themes_known()
     assert progress_of(after, "b1-passive") == progress_of(nb, "b1-passive")
     wish = progress_of(after, "b2-wish")
     assert (wish.state, wish.counter, wish.paused_by_move_down, wish.resume_ready) == (
-        S.PAUSED, 4, False, True,
+        S.PAUSED,
+        4,
+        False,
+        True,
     )
     assert progress_of(after, "b2-third-conditional") == progress_of(nb, "b2-third-conditional")
 

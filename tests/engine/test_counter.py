@@ -64,8 +64,8 @@ def test_main_answers_add_the_day_even_when_wrong_and_extras_never_do():
         (15, days(1, 2, 3, 4, 5), Origin.LEVEL, True),
         (15, days(1, 2, 3, 4), Origin.LEVEL, False),  # the 5-day minimum
         (14, days(1, 2, 3, 4, 5), Origin.LEVEL, False),
-        (15, days(1, 2, 3, 4), Origin.HOLE, False),   # holes keep the minimum
-        (15, days(40), Origin.REOPENED, True),        # §11 Reviews: not applied a second time
+        (15, days(1, 2, 3, 4), Origin.HOLE, False),  # holes keep the minimum
+        (15, days(40), Origin.REOPENED, True),  # §11 Reviews: not applied a second time
     ],
 )
 def test_is_passed(counter, answer_days, origin, expected):

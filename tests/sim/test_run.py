@@ -13,7 +13,7 @@ from coach.sim.run import Run, simulate
 from tests.fixtures.maps import full_map
 
 TMAP = full_map(0)
-ONE_POINT = MappingProxyType({1: 1, 3: 1, 5: 1, 10: 1})   # a single point of evidence earns the offer
+ONE_POINT = MappingProxyType({1: 1, 3: 1, 5: 1, 10: 1})  # a single point of evidence earns the offer
 
 
 @pytest.mark.parametrize("questions", [1, 3, 5, 10])
@@ -41,10 +41,7 @@ def test_a_month_keeps_the_invariants(monkeypatch, questions):
     trace = simulate(Run(30, questions, Level.B1, LearnerModel(ability=3.5), 1), TMAP)
 
     assert requests
-    assert all(
-        r.theme_id in TMAP.themes or (r.purpose is Purpose.FOCUS and r.family in families)
-        for r in requests
-    )
+    assert all(r.theme_id in TMAP.themes or (r.purpose is Purpose.FOCUS and r.family in families) for r in requests)
     assert completed == set(range(1, 31))
     assert len(trace.passed_by_day) == len(trace.overdue_by_day) == 30
 
@@ -75,7 +72,7 @@ def test_a_level_up_offer_earned_in_the_first_week_is_taken_on_day_8(monkeypatch
     rules = replace(RULES, up_threshold=ONE_POINT)
     trace = simulate(Run(8, 3, Level.B1, LearnerModel(ability=20.0), 0), TMAP, rules)
     assert trace.level_up_offer_day == 8
-    assert checked_on[:3] == [8, 8, 8]        # three right answers pass the check
+    assert checked_on[:3] == [8, 8, 8]  # three right answers pass the check
 
 
 def test_two_second_checks_ready_on_the_same_day_are_both_served_without_delay(monkeypatch):
@@ -99,4 +96,4 @@ def test_two_second_checks_ready_on_the_same_day_are_both_served_without_delay(m
     trace = simulate(Run(8, 10, Level.B1, LearnerModel(ability=20.0), 0), TMAP)
     assert [theme_id for _, theme_id in served] == ["a2-01", "a2-02"]
     assert served[0][0] == served[1][0]
-    assert trace.second_check_delays == [0, 0]   # a slot given to another second check is no wait
+    assert trace.second_check_delays == [0, 0]  # a slot given to another second check is no wait

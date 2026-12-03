@@ -5,11 +5,22 @@ import pytest
 from coach.engine.effects import DroppedThemeReview, ThemeReopened
 from coach.engine.levels import Level
 from coach.engine.notebook import (
-    FocusThread, Origin, Outcome, TagHit, ThemeState, progress_of, with_progress,
+    FocusThread,
+    Origin,
+    Outcome,
+    TagHit,
+    ThemeState,
+    progress_of,
+    with_progress,
 )
 from coach.engine.reviews import dropped_review
 from coach.engine.tags import (
-    family_hits, focus_family, note_hit, owner_trigger, pattern_due, top_tag,
+    family_hits,
+    focus_family,
+    note_hit,
+    owner_trigger,
+    pattern_due,
+    top_tag,
 )
 from tests.fixtures.maps import tiny_map
 from tests.fixtures.notebooks import plain_notebook
@@ -57,7 +68,9 @@ def test_an_unknown_tag_is_ignored():
 def test_family_hits_count_a_family_over_the_last_14_days():
     nb = hits(
         plain_notebook(Level.B1, TMAP),
-        (1, "past-form", "b1-passive"), (5, "ps-for-pp", "b1-passive"), (14, "be-omitted", "b1-passive"),
+        (1, "past-form", "b1-passive"),
+        (5, "ps-for-pp", "b1-passive"),
+        (14, "be-omitted", "b1-passive"),
     )
     assert (family_hits(nb, "tense"), family_hits(nb, "be")) == (2, 1)
     assert family_hits(replace(nb, day=15), "tense") == 1
@@ -71,12 +84,11 @@ def test_the_pattern_line_comes_at_3_hits_of_a_family_in_14_days():  # §12 "Thi
 
 
 # §11 "Mistakes that point at another theme", row 1
-@pytest.mark.parametrize(
-    "state", [ThemeState.ASSUMED_KNOWN, ThemeState.CHECKED_ONCE, ThemeState.CHECKED]
-)
+@pytest.mark.parametrize("state", [ThemeState.ASSUMED_KNOWN, ThemeState.CHECKED_ONCE, ThemeState.CHECKED])
 def test_trigger_spot_checks_an_assumed_or_checked_theme(state):
-    nb = hits(learner("a1-articles", state=state),
-              (3, "article-omitted", "b1-passive"), (9, "article-omitted", "b1-used-to"))
+    nb = hits(
+        learner("a1-articles", state=state), (3, "article-omitted", "b1-passive"), (9, "article-omitted", "b1-used-to")
+    )
     after, effects = owner_trigger(nb, TMAP, "article-omitted")
     assert (after.urgent_checks, effects) == (("a1-articles",), [])
     assert progress_of(after, "a1-articles").state is state
@@ -85,8 +97,10 @@ def test_trigger_spot_checks_an_assumed_or_checked_theme(state):
 
 # row 2
 def test_trigger_on_a_repeating_theme_adds_one_failed_signal():
-    nb = hits(learner("a2-past-simple", state=ThemeState.PASSED_REPEATING, counter=15,
-                      review_due=40, signals=(False, False)), *PAST_FORM_TWICE)
+    nb = hits(
+        learner("a2-past-simple", state=ThemeState.PASSED_REPEATING, counter=15, review_due=40, signals=(False, False)),
+        *PAST_FORM_TWICE,
+    )
     after, effects = owner_trigger(nb, TMAP, "past-form")
     p = progress_of(after, "a2-past-simple")
     assert (p.state, p.signals, p.review_due) == (ThemeState.PASSED_REPEATING, (False, False, True), 40)
@@ -94,8 +108,10 @@ def test_trigger_on_a_repeating_theme_adds_one_failed_signal():
 
 
 def test_trigger_reopens_a_repeating_theme_at_2_failed_of_the_last_3():
-    nb = hits(learner("a2-past-simple", state=ThemeState.PASSED_REPEATING, counter=15,
-                      review_due=40, signals=(False, True)), *PAST_FORM_TWICE)
+    nb = hits(
+        learner("a2-past-simple", state=ThemeState.PASSED_REPEATING, counter=15, review_due=40, signals=(False, True)),
+        *PAST_FORM_TWICE,
+    )
     after, effects = owner_trigger(nb, TMAP, "past-form")
     p = progress_of(after, "a2-past-simple")
     assert (p.state, p.origin, p.counter, p.signals) == (ThemeState.IN_PLAN, Origin.REOPENED, 8, ())
@@ -128,8 +144,14 @@ def test_the_one_review_decides_whether_a_dropped_theme_repeats(outcome, state, 
 # row 4
 @pytest.mark.parametrize(
     "state",
-    [ThemeState.ACTIVE, ThemeState.PAUSED, ThemeState.SUSPECT, ThemeState.HOLE,
-     ThemeState.IN_PLAN, ThemeState.PASSED_RETIRED],
+    [
+        ThemeState.ACTIVE,
+        ThemeState.PAUSED,
+        ThemeState.SUSPECT,
+        ThemeState.HOLE,
+        ThemeState.IN_PLAN,
+        ThemeState.PASSED_RETIRED,
+    ],
 )
 def test_trigger_does_nothing_in_other_states(state):
     nb = hits(learner("a2-past-simple", state=state, counter=6, signals=(False, True)), *PAST_FORM_TWICE)
@@ -141,8 +163,14 @@ def test_trigger_does_nothing_in_other_states(state):
 
 def test_trigger_does_nothing_for_a_theme_above_his_level():
     # moved down from B1 to A2: his passed B1 theme is now above his level
-    nb = learner("b1-present-perfect", level=Level.A2, state=ThemeState.PASSED_REPEATING,
-                 counter=15, review_due=40, signals=(False, True))
+    nb = learner(
+        "b1-present-perfect",
+        level=Level.A2,
+        state=ThemeState.PASSED_REPEATING,
+        counter=15,
+        review_due=40,
+        signals=(False, True),
+    )
     nb = hits(nb, (3, "ps-for-pp", "a2-comparatives"), (9, "ps-for-pp", "a2-some-any"))
     after, effects = owner_trigger(nb, TMAP, "ps-for-pp")
     assert progress_of(after, "b1-present-perfect") == progress_of(nb, "b1-present-perfect")
@@ -166,12 +194,18 @@ def test_trigger_needs_both_hits_within_14_days():
 
 
 def test_a_theme_is_triggered_at_most_once_in_14_days():
-    nb = hits(learner("a1-articles", state=ThemeState.CHECKED_ONCE),
-              (9, "article-omitted", "b1-passive"), (10, "article-omitted", "b1-used-to"))
+    nb = hits(
+        learner("a1-articles", state=ThemeState.CHECKED_ONCE),
+        (9, "article-omitted", "b1-passive"),
+        (10, "article-omitted", "b1-used-to"),
+    )
     nb, _ = owner_trigger(nb, TMAP, "article-omitted")
     assert (nb.urgent_checks, nb.tag_triggered_on["a1-articles"]) == (("a1-articles",), 10)
-    nb = hits(replace(nb, urgent_checks=()),  # the check was served
-              (22, "article-omitted", "b1-passive"), (23, "article-omitted", "b1-used-to"))
+    nb = hits(
+        replace(nb, urgent_checks=()),  # the check was served
+        (22, "article-omitted", "b1-passive"),
+        (23, "article-omitted", "b1-used-to"),
+    )
     blocked, _ = owner_trigger(nb, TMAP, "article-omitted")
     assert blocked.urgent_checks == ()
     again, _ = owner_trigger(hits(blocked, (24, "article-omitted", "b1-passive")), TMAP, "article-omitted")
@@ -205,7 +239,6 @@ def test_no_new_focus_while_a_thread_runs():
 def test_top_tag_is_the_most_frequent_then_the_latest():
     nb = plain_notebook(Level.B1, TMAP)
     assert top_tag(nb) is None
-    nb = hits(nb, (1, "past-form", "b1-passive"), (2, "past-form", "b1-passive"),
-              (3, "be-omitted", "b1-passive"))
+    nb = hits(nb, (1, "past-form", "b1-passive"), (2, "past-form", "b1-passive"), (3, "be-omitted", "b1-passive"))
     assert top_tag(nb) == "past-form"
     assert top_tag(hits(nb, (4, "be-omitted", "b1-passive"))) == "be-omitted"

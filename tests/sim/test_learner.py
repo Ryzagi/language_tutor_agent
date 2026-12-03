@@ -57,8 +57,7 @@ def test_a_focus_answer_with_no_wrong_yet_uses_the_familys_first_theme():
     first = TMAP.at(Level.A0)[0]
     learner = SimLearner(LearnerModel(ability=-20.0, learn=0.0), TMAP, Level.B1, 0)
     focus = ExerciseRequest("", Purpose.FOCUS, family=TMAP.family(first.tags[0]))
-    wrong = [a.chosen_tag for a in (learner.answer(focus, 1) for _ in range(40))
-             if a.outcome is Outcome.WRONG]
+    wrong = [a.chosen_tag for a in (learner.answer(focus, 1) for _ in range(40)) if a.outcome is Outcome.WRONG]
     assert wrong and set(wrong) == {first.tags[0]}
 
 
@@ -81,8 +80,8 @@ def test_a_strong_learner_is_always_right():
 
 def test_practice_lowers_difficulty_down_to_ability_minus_two():
     model = LearnerModel(ability=3.5)
-    assert share_right(model, B2) < 0.45              # start ~4.5: 0.31 (s = sigmoid(-1.3))
-    assert share_right(model, B2, before=29) > 0.85   # floor 3.5 - 2.0 = 1.5: 0.94 (s = sigmoid(2.6))
+    assert share_right(model, B2) < 0.45  # start ~4.5: 0.31 (s = sigmoid(-1.3))
+    assert share_right(model, B2, before=29) > 0.85  # floor 3.5 - 2.0 = 1.5: 0.94 (s = sigmoid(2.6))
     # learn 1.0 would go far below the floor in 10 answers; at the floor he still misses 6%
     assert 0.88 < share_right(replace(model, learn=1.0), B2, before=10) < 0.98
 
@@ -97,19 +96,19 @@ def test_practice_never_raises_a_theme_below_the_floor():
 def test_holes_are_harder_and_only_below_the_placed_level():
     no_holes = LearnerModel(ability=3.5, learn=0.0, hole_share=0.0)
     all_holes = LearnerModel(ability=3.5, learn=0.0, hole_share=1.0)
-    assert share_right(no_holes, A2) > 0.70    # start 2.5: 0.81
-    assert share_right(all_holes, A2) < 0.55   # start 2.5 + 1.5: 0.43
-    assert share_right(all_holes, B1) > 0.45   # his own level is never a hole: 0.56 (not 0.23)
+    assert share_right(no_holes, A2) > 0.70  # start 2.5: 0.81
+    assert share_right(all_holes, A2) < 0.55  # start 2.5 + 1.5: 0.43
+    assert share_right(all_holes, B1) > 0.45  # his own level is never a hole: 0.56 (not 0.23)
 
 
 def test_the_rule_card_helps_once():
     model = LearnerModel(ability=3.5, learn=0.0)
-    with_card = share_right(model, B1, seeds=range(1000), show_rule_card=True)   # 3.2: 0.65
-    without = share_right(model, B1, seeds=range(1000))                         # 3.5: 0.56
+    with_card = share_right(model, B1, seeds=range(1000), show_rule_card=True)  # 3.2: 0.65
+    without = share_right(model, B1, seeds=range(1000))  # 3.5: 0.56
     assert with_card - without > 0.04
     learner = SimLearner(model, TMAP, Level.B1, 0)
     answers = [learner.answer(main(B1, show_rule_card=True), 1) for _ in range(3000)]
-    assert sum(a.outcome is Outcome.RIGHT for a in answers) / 3000 < 0.9   # every-time card -> 1.0
+    assert sum(a.outcome is Outcome.RIGHT for a in answers) / 3000 < 0.9  # every-time card -> 1.0
 
 
 def test_contrast_is_harder():
@@ -118,7 +117,7 @@ def test_contrast_is_harder():
     for _ in range(5000):
         plain += learner.answer(main(B1), 1).outcome is Outcome.RIGHT
         contrast += learner.answer(main(B1, contrast=True), 1).outcome is Outcome.RIGHT
-    assert (plain - contrast) / 5000 > 0.04    # +0.3: 0.56 -> 0.48
+    assert (plain - contrast) / 5000 > 0.04  # +0.3: 0.56 -> 0.48
 
 
 def test_forgetting_returns_to_the_start_and_no_further():
