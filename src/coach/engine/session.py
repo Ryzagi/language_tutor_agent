@@ -284,13 +284,13 @@ def after_pass(nb: Notebook, theme_id: str, repeat: bool) -> Notebook:
 
 def set_questions(nb: Notebook, n: int, *, fast_start: bool = False, rules: Rules = RULES) -> Notebook:
     """``nb`` with ``n`` questions a day chosen, taking effect the next day; raises ValueError unless ``n`` is one of
-    ``QUESTIONS_PER_DAY``. One a day with a ``fast_start`` takes effect at once, running at ``fast_start_questions``
-    for the ``fast_start_days`` from today."""
+    ``QUESTIONS_PER_DAY``. One a day with a ``fast_start`` chosen in his first ``fast_start_days`` takes effect at
+    once, running at ``fast_start_questions`` until the last of those days (spec §7); later ``fast_start`` is ignored,
+    so an old onboarding button cannot start another such week."""
     if n not in QUESTIONS_PER_DAY:
         raise ValueError(f"questions per day must be one of {QUESTIONS_PER_DAY}, not {n}")
-    if fast_start and n == 1:
-        until = nb.day + rules.fast_start_days - 1
-        return replace(nb, questions_per_day=1, pending_questions_per_day=None, fast_start_until=until)
+    if fast_start and n == 1 and nb.day <= rules.fast_start_days:
+        return replace(nb, questions_per_day=1, pending_questions_per_day=None, fast_start_until=rules.fast_start_days)
     return replace(nb, pending_questions_per_day=n)
 
 
@@ -346,9 +346,13 @@ def _open_day(nb: Notebook, tmap: ThemeMap, late: ExerciseRequest | None, rules:
     """``nb`` on the next day, with ``late`` as the request from yesterday he may still answer."""
     day = nb.day + 1
     nb = replace(nb, day=day, tag_hits=tuple(hit for hit in nb.tag_hits if day - hit.day < rules.tag_memory_days))
-    if nb.pending_questions_per_day is not None:
+    if nb.pending_questions_per_day is not None:  # a new setting also ends a fast start under way
         nb = replace(
-            nb, questions_per_day=nb.pending_questions_per_day, pending_questions_per_day=None, setting_since=day
+            nb,
+            questions_per_day=nb.pending_questions_per_day,
+            pending_questions_per_day=None,
+            setting_since=day,
+            fast_start_until=None,
         )
         nb = shrink_active(nb, rules)
     if nb.fast_start_until is not None and day > nb.fast_start_until:
@@ -612,11 +616,13 @@ def _open_extras(nb: Notebook, answer: Answer, rules: Rules) -> tuple[Notebook, 
 def _settle(nb: Notebook, tmap: ThemeMap, theme_id: str, rules: Rules) -> tuple[Notebook, list[Effect]]:
     """``nb`` after an answer on ``theme_id``, with the pass or the stuck pause to report. An active theme that meets
     the pass rule is passed; else one that is stuck is paused today, its prerequisites join the urgent checks in map
-    order (each once) and the active themes are filled. A theme in any other state is left as it is."""
+    order (each once) and the active themes are filled. Either way a test-out under way on the theme ends, given back
+    unused on the pause. A theme in any other state is left as it is."""
     p = progress_of(nb, theme_id)
     if p.state is not ThemeState.ACTIVE:
         return nb, []
     if is_passed(p, rules):
+        nb = _test_out_stopped(nb, theme_id, unused=False)
         return _pass_theme(nb, tmap, theme_id, by_test_out=False, rules=rules)
     if not is_stuck(p, rules):
         return nb, []
@@ -624,7 +630,23 @@ def _settle(nb: Notebook, tmap: ThemeMap, theme_id: str, rules: Rules) -> tuple[
     in_map_order = [theme.id for theme in sorted(prerequisites, key=lambda theme: (theme.level, theme.order))]
     urgent = tuple(dict.fromkeys((*nb.urgent_checks, *in_map_order)))
     nb = replace(with_progress(nb, pause_stuck(p, nb.day)), urgent_checks=urgent)
+    nb = _test_out_stopped(nb, theme_id, unused=True)
     return fill_active(nb, tmap, rules), [ThemeStuck(theme_id)]
+
+
+def _test_out_stopped(nb: Notebook, theme_id: str, *, unused: bool) -> Notebook:
+    """``nb`` with the test-out under way on ``theme_id``, if any, ended and its open question closed, the theme having
+    passed or paused by another answer (a late one: nothing else can be answered while its question is open). A run
+    ended ``unused`` gives the theme its one attempt back."""
+    if nb.test_out is None or nb.test_out.theme_id != theme_id:
+        return nb
+    today = nb.today
+    if today.open is not None and today.open.purpose is Purpose.TEST_OUT and today.open.theme_id == theme_id:
+        today = replace(today, open=None)
+    nb = replace(nb, test_out=None, today=today)
+    if unused:
+        nb = with_progress(nb, replace(progress_of(nb, theme_id), test_out_used=False))
+    return nb
 
 
 def _pass_theme(

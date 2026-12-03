@@ -316,3 +316,43 @@ def test_a_fast_start_runs_at_three_for_the_first_week_then_at_one():
     assert (nb.day, effective_questions(nb), nb.setting_since) == (8, 1, 8)
     assert (nb.today.main_slots, nb.today.side_slots) == (1, 0)
     assert (progress_of(nb, PP).state, progress_of(nb, CO).state) == (ThemeState.ACTIVE, ThemeState.PAUSED)
+
+
+@pytest.mark.parametrize("day, until", [(3, 7), (7, 7), (8, None), (40, None)])
+def test_a_fast_start_covers_only_his_first_week(day, until):
+    nb = set_questions(learner(day=day, questions_per_day=3), 1, fast_start=True)
+    assert nb.fast_start_until == until
+    assert (nb.questions_per_day, nb.pending_questions_per_day) == ((1, None) if until else (3, 1))
+
+
+def test_a_new_setting_ends_a_fast_start_the_next_day():
+    nb = set_questions(active(learner(day=1, questions_per_day=3)), 1, fast_start=True)
+    nb, _ = begin_day(nb, M)
+    nb, _ = begin_day(nb, M)
+    nb = set_questions(nb, 10)                          # day 3: he changes his mind
+    assert (effective_questions(nb), nb.pending_questions_per_day) == (3, 10)
+    nb, _ = begin_day(nb, M)
+    assert (nb.day, nb.questions_per_day, nb.fast_start_until, effective_questions(nb)) == (4, 10, None, 10)
+    assert nb.today.main_slots + nb.today.side_slots == 10
+
+
+def test_a_test_out_ends_when_its_theme_passes_another_way():
+    # he starts "I know this", then answers yesterday's question on the same theme, and that passes it
+    nb = active(learner(), counter=14, answer_days=frozenset({2, 3, 5, 7}), main_answers=20,
+                answers_since_start=20)
+    nb = replace(nb, today=replace(nb.today, late=ExerciseRequest(PP, Purpose.MAIN)))
+    nb, req = start_test_out(nb, M, PP)
+    assert req.purpose is Purpose.TEST_OUT
+    nb, effects = record_answer(nb, M, Answer(PP, AnswerKind.MAIN, R, late=True))
+    assert ThemePassed(PP, CO) in effects
+    assert (nb.test_out, nb.today.open) == (None, None)
+    assert record_answer(nb, M, Answer(PP, AnswerKind.TEST_OUT, R)) == (nb, [])   # no second pass
+
+
+def test_a_test_out_ends_unused_when_its_theme_is_paused_as_stuck():
+    nb = active(learner(), counter=5, main_answers=19, answers_since_start=19)
+    nb = replace(nb, today=replace(nb.today, late=ExerciseRequest(PP, Purpose.MAIN)))
+    nb, _ = start_test_out(nb, M, PP)
+    nb, _ = record_answer(nb, M, Answer(PP, AnswerKind.MAIN, W, late=True))
+    p = progress_of(nb, PP)
+    assert (p.state, p.test_out_used, nb.test_out, nb.today.open) == (ThemeState.PAUSED, False, None, None)
