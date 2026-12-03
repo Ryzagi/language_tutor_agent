@@ -24,7 +24,7 @@ from coach.engine.effects import (
     ThemeStuck,
 )
 from coach.engine.extras import defer_extras, extras_due, open_extras, take_extra
-from coach.engine.level_change import change_level, level_done
+from coach.engine.level_change import can_move_down, change_level, level_done
 from coach.engine.level_evidence import (
     add_evidence,
     check_step,
@@ -33,7 +33,6 @@ from coach.engine.level_evidence import (
     evidence_for,
     offer_due,
     too_easy_allowed,
-    too_hard_allowed,
 )
 from coach.engine.levels import Level, above, below
 from coach.engine.notebook import (
@@ -106,7 +105,7 @@ def begin_day(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[Noteb
     effect, the first theme's period ends once it is over, the active themes are filled, and the day gets its slots."""
     nb, late, effects = _finish_day(nb, rules)
     nb = _open_day(nb, tmap, late, rules)
-    nb, offers = _level_offer(nb, rules)
+    nb, offers = _level_offer(nb, tmap, rules)
     return nb, [*effects, *offers]
 
 
@@ -153,20 +152,21 @@ def record_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules = R
     and closes it; a late one (``answer.late``) must match yesterday's kept request, counts for learning with today's
     day number, opens no extras and leaves today's set alone. Any other answer changes nothing: ``nb`` comes back as it
     is. After the answer has done its work on the theme, in this order: a side slot answered today is remembered, the
-    mistake tag of a wrong option is noted, a finished level moves him up, changed level evidence may bring an offer,
-    the answer that finishes today's planned set completes the day, a test-out or level-up check still under way opens
-    its next question, and the end of the map is told once."""
+    mistake tag of a wrong option is noted, a finished level moves him up unless the answer has already moved him (one
+    level move per answer), changed level evidence may bring an offer, the answer that finishes today's planned set
+    completes the day, a test-out or level-up check still under way opens its next question, and the end of the map is
+    told once."""
     req = nb.today.late if answer.late else nb.today.open
     if req is None or not _answers(answer, req):
         return nb, []
-    before, counters = progress_of(nb, answer.theme_id), nb.counters
+    before, counters, level = progress_of(nb, answer.theme_id), nb.counters, nb.level
     nb, effects = _learn(nb, tmap, answer, req, rules)
     nb, settled = _settle(nb, tmap, answer.theme_id, rules)
     if not answer.late and req.side_kind is not None:
         nb = remember_side(nb, _remembered_side(req.side_kind, before), rules)
     nb, tagged = _note_mistake(nb, tmap, answer, rules)
-    nb, moved = _move_up_when_done(nb, tmap, rules)
-    nb, offered = _level_offer(nb, rules) if nb.counters != counters else (nb, [])
+    nb, moved = _move_up_when_done(nb, tmap, rules) if nb.level == level else (nb, [])
+    nb, offered = _level_offer(nb, tmap, rules) if nb.counters != counters else (nb, [])
     nb, completed = _close(nb, req, late=answer.late)
     nb = _next_in_run(nb, tmap, req)
     nb, finished = _tell_map_finished(nb)
@@ -221,10 +221,10 @@ def start_test_out(
     return _serve(nb, ExerciseRequest(theme_id, Purpose.TEST_OUT, planned=False))
 
 
-def too_hard(nb: Notebook, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
-    """``nb`` with the move down offered, and the offer to report, on any day, quiet period or not; nothing at A0.
-    ``rules`` is not used."""
-    if not too_hard_allowed(nb):
+def too_hard(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
+    """``nb`` with the move down offered, and the offer to report, on any day, quiet period or not; nothing at A0 or
+    when every theme of the level below is done (``can_move_down``). ``rules`` is not used."""
+    if not can_move_down(nb, tmap):
         return nb, []
     return replace(nb, move_down_offered=True), [MoveDownOffer(below(nb.level))]
 
@@ -241,13 +241,16 @@ def too_easy(nb: Notebook, rules: Rules = RULES) -> tuple[Notebook, list[Effect]
 
 def answer_move_down(nb: Notebook, tmap: ThemeMap, accept: bool, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
     """``nb`` after he answered the move-down offer, with the change to report. Accepting moves him one level down,
-    which cancels an open test-out (its attempt unused), level-up check and extras, and fills the active themes;
-    "Stay" quiets the Down counter for ``quiet_days``. Either way the offer is closed. With no offer open (an old or
-    doubled tap) ``nb`` itself comes back."""
+    which cancels an open test-out (its attempt unused), level-up check and extras, and fills the active themes; once
+    every theme of the level below is done (``can_move_down``) accepting changes nothing else. "Stay" quiets the Down
+    counter for ``quiet_days``. Either way the offer is closed. With no offer open (an old or doubled tap) ``nb``
+    itself comes back."""
     if not nb.move_down_offered:
         return nb, []
     if not accept:
         return replace(nb, counters=declined(nb.counters, "down", nb.day, rules), move_down_offered=False), []
+    if not can_move_down(nb, tmap):
+        return replace(nb, move_down_offered=False), []
     nb, effects = change_level(nb, tmap, below(nb.level), rules)
     return replace(fill_active(nb, tmap, rules), move_down_offered=False), effects
 
@@ -300,11 +303,14 @@ def set_paused(nb: Notebook, paused: bool) -> Notebook:
     return replace(nb, paused=paused)
 
 
-def _level_offer(nb: Notebook, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
+def _level_offer(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
     """``nb`` with the offer the level counters bring today, and the offer to report: a move down, or a level-up check
-    put under way; none when no offer is due."""
+    put under way; none when no offer is due, or when a move down is due and every theme of the level below is done
+    (``can_move_down``)."""
     due = offer_due(nb, rules)
     if due == "down":
+        if not can_move_down(nb, tmap):
+            return nb, []
         return replace(nb, move_down_offered=True), [MoveDownOffer(below(nb.level))]
     if due == "up":
         return replace(nb, level_up_check=LevelUpCheck()), [LevelUpCheckOffer(above(nb.level))]

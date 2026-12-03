@@ -3,7 +3,7 @@ from dataclasses import replace
 import pytest
 
 from coach.engine.effects import LevelChanged
-from coach.engine.level_change import change_level, level_done
+from coach.engine.level_change import can_move_down, change_level, level_done
 from coach.engine.level_evidence import too_hard_allowed
 from coach.engine.levels import Level
 from coach.engine.notebook import (
@@ -40,6 +40,17 @@ def test_level_done_needs_every_theme_of_the_level_done():
 
 def test_an_empty_level_is_never_done():
     assert not level_done(plain_notebook(Level.C1, tiny_map()), tiny_map())
+
+
+def test_he_can_move_down_only_into_a_level_that_is_not_done():
+    m = tiny_map()
+    nb = plain_notebook(Level.B2, m)
+    assert can_move_down(nb, m)  # B1 is in the plan
+    for theme in m.at(Level.B1):
+        nb = _set(nb, theme.id, state=S.CHECKED)
+    assert not can_move_down(nb, m)  # B1 is done
+    assert can_move_down(plain_notebook(Level.A1, m), m)  # A0 has no themes, so it is never done
+    assert not can_move_down(plain_notebook(Level.A0, m), m)  # nothing below A0
 
 
 def test_the_same_level_changes_nothing():

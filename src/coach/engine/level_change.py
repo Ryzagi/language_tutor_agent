@@ -4,7 +4,7 @@ from dataclasses import replace
 
 from coach.engine.effects import Effect, LevelChanged
 from coach.engine.level_evidence import cleared
-from coach.engine.levels import Level
+from coach.engine.levels import Level, below
 from coach.engine.notebook import DONE_STATES, Notebook, Purpose, ThemeProgress, ThemeState, progress_of, with_progress
 from coach.engine.rules import RULES, Rules
 from coach.engine.themes import ThemeMap
@@ -16,6 +16,13 @@ def level_done(nb: Notebook, tmap: ThemeMap) -> bool:
     """Every theme of his level is done; a level with no themes never is."""
     themes = tmap.at(nb.level)
     return bool(themes) and all(progress_of(nb, theme.id).state in DONE_STATES for theme in themes)
+
+
+def can_move_down(nb: Notebook, tmap: ThemeMap) -> bool:
+    """A level is below his and it is not done. A move into a done level would give him new themes of his old level and
+    move him back up on his next answer; a level with no themes is never done, so a move into one stays allowed."""
+    lower = below(nb.level)
+    return lower is not None and not level_done(replace(nb, level=lower), tmap)
 
 
 def change_level(nb: Notebook, tmap: ThemeMap, new: Level, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:

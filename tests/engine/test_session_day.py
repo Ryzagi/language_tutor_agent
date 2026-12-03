@@ -206,6 +206,15 @@ def test_a_counter_over_its_line_before_day_eight_fires_on_day_eight(counters, o
     assert effects == []  # an open offer is not made again
 
 
+def test_no_move_down_offer_into_a_level_he_has_finished():
+    counters = LevelCounters(down=11)  # 3 a day: line 11
+    assert begin_day(learner(counters=counters), TMAP)[1] == [MoveDownOffer(Level.A2)]
+    a2_passed = [repeating(theme.id, 30) for theme in TMAP.at(Level.A2)]
+    nb, effects = begin_day(learner(*a2_passed, counters=counters), TMAP)
+    assert effects == []
+    assert (nb.move_down_offered, nb.level_up_check, nb.counters.down) == (False, None, 11)
+
+
 def test_tag_hits_older_than_thirty_days_are_dropped_each_morning():
     old = TagHit("ps-for-pp", "tense", "b1-present-perfect", "b1-passive", 1)
     recent = TagHit("past-form", "tense", "a2-past-simple", "b1-present-perfect", 2)

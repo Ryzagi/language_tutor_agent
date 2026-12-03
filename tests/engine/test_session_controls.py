@@ -186,16 +186,16 @@ def test_no_test_out_on_holes_or_reopened_themes(origin):
 
 @pytest.mark.parametrize("day, quiet_until", [(2, 0), (DAY, DAY + 10)])  # first week; quiet period
 def test_too_hard_brings_the_move_down_offer_on_any_day(day, quiet_until):
-    nb, effects = too_hard(learner(day=day, counters=LevelCounters(down_quiet_until=quiet_until)))
+    nb, effects = too_hard(learner(day=day, counters=LevelCounters(down_quiet_until=quiet_until)), M)
     assert effects == [MoveDownOffer(Level.A2)] and nb.move_down_offered
 
 
 def test_stay_then_too_hard_again_offers_the_move_again():
-    nb, _ = too_hard(learner(counters=LevelCounters(down=9, up=4)))
+    nb, _ = too_hard(learner(counters=LevelCounters(down=9, up=4)), M)
     nb, effects = answer_move_down(nb, M, accept=False)
     assert effects == [] and not nb.move_down_offered
     assert (nb.level, nb.counters.down, nb.counters.down_quiet_until, nb.counters.up) == (Level.B1, 0, DAY + 14, 4)
-    nb, effects = too_hard(nb)
+    nb, effects = too_hard(nb, M)
     assert effects == [MoveDownOffer(Level.A2)]
 
 
@@ -206,7 +206,7 @@ def test_accepting_the_move_down_cancels_what_is_open_without_using_it():
     )
     nb, _ = start_test_out(nb, M, CO)  # "I know this" on a theme in his plan
     nb, _ = record_answer(nb, M, Answer(CO, AnswerKind.TEST_OUT, R))
-    nb, _ = too_hard(nb)
+    nb, _ = too_hard(nb, M)
     nb, effects = answer_move_down(nb, M, accept=True)
     assert LevelChanged(Level.B1, Level.A2) in effects and nb.level is Level.A2
     assert (nb.test_out, nb.level_up_check, nb.today.open, nb.today.extras_left) == (None, None, None, 0)
@@ -217,11 +217,28 @@ def test_accepting_the_move_down_cancels_what_is_open_without_using_it():
 
 
 def test_the_move_down_stops_at_a0():
-    nb, effects = too_hard(learner(level=Level.A1))
+    nb, effects = too_hard(learner(level=Level.A1), M)
     assert effects == [MoveDownOffer(Level.A0)]
     nb, effects = answer_move_down(nb, M, accept=True)
     assert LevelChanged(Level.A1, Level.A0) in effects and nb.level is Level.A0
-    assert too_hard(nb) == (nb, [])
+    assert too_hard(nb, M) == (nb, [])
+
+
+def with_a2_passed(nb):
+    for theme in M.at(Level.A2):
+        nb = set_theme(nb, theme.id, state=ThemeState.PASSED_REPEATING, passed_on=5, review_due=DAY + 3)
+    return nb
+
+
+def test_too_hard_offers_no_move_down_into_a_level_he_has_finished():
+    nb = with_a2_passed(learner())
+    assert too_hard(nb, M) == (nb, [])
+
+
+def test_accepting_a_move_down_into_a_finished_level_only_closes_the_offer():
+    nb = with_a2_passed(learner(move_down_offered=True))  # offered before the last A2 theme was done
+    after, effects = answer_move_down(nb, M, accept=True)
+    assert (after, effects) == (replace(nb, move_down_offered=False), [])
 
 
 @pytest.mark.parametrize(
@@ -271,6 +288,18 @@ def test_three_right_in_the_level_up_check_move_him_up():
     assert (nb.level, nb.level_up_check, nb.today.open, nb.today.answered) == (Level.B2, None, None, 0)
 
 
+def test_a_level_up_check_into_a_finished_level_moves_him_one_level_only():
+    # A2 checked right while he was below it: the check asks on A2, and A2 is already done when he gets there
+    nb = learner(level=Level.A1, level_up_check=LevelUpCheck())
+    for theme in M.at(Level.A2):
+        nb = set_theme(nb, theme.id, state=ThemeState.CHECKED, checked_right_on=DAY - 50)
+    nb, _ = answer_level_up_offer(nb, M, accept=True)
+    for _ in range(3):
+        nb, effects = record_answer(nb, M, Answer(nb.today.open.theme_id, AnswerKind.LEVEL_UP_CHECK, R))
+    assert [e for e in effects if isinstance(e, LevelChanged)] == [LevelChanged(Level.A1, Level.A2)]
+    assert nb.level is Level.A2
+
+
 def test_a_failed_level_up_check_quiets_the_up_counter():
     fm = full_map()
     nb = learner(tmap=fm, counters=LevelCounters(up=22), level_up_check=LevelUpCheck())
@@ -307,7 +336,7 @@ def test_an_old_move_down_button_does_nothing_without_an_offer():
     nb = learner(level=Level.A1)
     assert answer_move_down(nb, M, accept=True) == (nb, [])  # no offer: no move, no quiet days
     assert answer_move_down(nb, M, accept=False) == (nb, [])
-    down, _ = answer_move_down(too_hard(nb)[0], M, accept=True)
+    down, _ = answer_move_down(too_hard(nb, M)[0], M, accept=True)
     assert down.level is Level.A0
     assert answer_move_down(down, M, accept=True) == (down, [])  # a double tap, at A0
 
