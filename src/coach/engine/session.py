@@ -1,17 +1,32 @@
-"""The session: the facade the bot calls to start a notebook, open each day and serve the day's questions."""
+"""The session: the facade the bot calls to start a notebook, open each day, serve the day's questions and record
+his answers."""
 
 from collections.abc import Mapping
 from dataclasses import replace
 
-from coach.engine.effects import Effect, LevelUpCheckOffer, MoveDownOffer, StreakChanged
-from coach.engine.extras import take_extra
-from coach.engine.level_evidence import cleared, offer_due
+from coach.engine import testout
+from coach.engine.counter import count_answer, is_passed
+from coach.engine.effects import (
+    Effect,
+    ExtrasDue,
+    LevelUpCheckOffer,
+    MoveDownOffer,
+    StreakChanged,
+    TestOutOffer,
+    ThemePassed,
+    ThemeStuck,
+)
+from coach.engine.extras import extras_due, open_extras, take_extra
+from coach.engine.level_evidence import add_evidence, cleared, evidence_for, offer_due
 from coach.engine.levels import Level, above, below
 from coach.engine.notebook import (
     PASSED_STATES,
+    Answer,
+    AnswerKind,
     ExerciseRequest,
     LevelUpCheck,
     Notebook,
+    Outcome,
     Purpose,
     SideKind,
     ThemeProgress,
@@ -19,12 +34,21 @@ from coach.engine.notebook import (
     progress_of,
     with_progress,
 )
-from coach.engine.plan import fill_active, pending_entry_check, shrink_active
-from coach.engine.requests import main_request, next_main_theme, side_request
+from coach.engine.plan import (
+    fill_active,
+    in_first_theme_period,
+    mark_passed_elsewhere,
+    pending_entry_check,
+    queue,
+    shrink_active,
+)
+from coach.engine.requests import KIND_FOR, main_request, next_main_theme, side_request
+from coach.engine.reviews import start_reviews
 from coach.engine.rules import RULES, Rules
 from coach.engine.side import pick_side
 from coach.engine.slots import day_slots, overdue_reviews
 from coach.engine.streak import close_day
+from coach.engine.stuck import is_stuck, pause_stuck
 from coach.engine.tags import top_tag
 from coach.engine.themes import ThemeMap
 
@@ -101,6 +125,29 @@ def skip_open(nb: Notebook) -> Notebook:
     if req.purpose is Purpose.EXTRA:
         today = take_extra(today)
     return _end_run(replace(nb, today=today), req)
+
+
+def record_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
+    """``nb`` after ``answer``, with the effects to report. An answer to today's question must match the open request,
+    and closes it; a late one (``answer.late``) must match yesterday's kept request, counts for learning with today's
+    day number, opens no extras and leaves today's set alone. Any other answer changes nothing: ``nb`` comes back as it
+    is. Only main, extra and one-more answers are recorded so far."""
+    req = nb.today.late if answer.late else nb.today.open
+    if req is None or KIND_FOR[req.purpose] is not answer.kind or req.theme_id != answer.theme_id:
+        return nb, []
+    if answer.kind in (AnswerKind.MAIN, AnswerKind.ONE_MORE):
+        nb, effects = _main_answer(nb, tmap, answer, rules)
+    elif answer.kind is AnswerKind.EXTRA:
+        nb, effects = _extra_answer(nb, answer, rules), []
+    else:
+        raise NotImplementedError(f"recording a {answer.kind} answer")
+    nb, settled = _settle(nb, tmap, answer.theme_id, rules)
+    effects = [*effects, *settled]
+    if answer.late:
+        return replace(nb, absent_days=0, today=replace(nb.today, late=None)), effects
+    today = nb.today
+    answered = today.answered + 1 if req.planned else today.answered
+    return replace(nb, today=replace(today, open=None, answered=answered)), effects
 
 
 def _level_offer(nb: Notebook, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
@@ -235,3 +282,76 @@ def _side_slot(nb: Notebook, kind: SideKind, target: str) -> ExerciseRequest:
     if kind is SideKind.CONFIRM_CHECK:
         return replace(req, avoid_kind=progress_of(nb, target).checked_kind)
     return req
+
+
+def _main_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules) -> tuple[Notebook, list[Effect]]:
+    """``nb`` after a main or one-more answer, with the extras and the test-out offer to report. The theme counts it
+    whatever its state: the counter, today as an answer day, the main answers, the answers since it started and the
+    opening run. Only a main answer is level evidence, earns extras (unless it is late) and may bring the test-out
+    offer; a one more uses up one of the day's one-more questions."""
+    before = progress_of(nb, answer.theme_id)
+    right = answer.outcome is Outcome.RIGHT
+    p = count_answer(before, right, nb.day, counts_as_day=True, rules=rules)
+    p = replace(
+        p,
+        main_answers=p.main_answers + 1,
+        answers_since_start=p.answers_since_start + 1,
+        opening_right=p.opening_right + 1 if right and not p.opening_broken else p.opening_right,
+        opening_broken=p.opening_broken or not right,
+    )
+    nb = with_progress(nb, p)
+    if answer.kind is AnswerKind.ONE_MORE:
+        return replace(nb, today=replace(nb.today, one_more_used=nb.today.one_more_used + 1)), []
+    effects: list[Effect] = []
+    evidence = evidence_for(nb, tmap, answer, before)
+    if evidence is not None:
+        nb = replace(nb, counters=add_evidence(nb.counters, evidence, right))
+    if not answer.late and extras_due(nb.today, answer.kind, answer.outcome):
+        nb = replace(nb, today=open_extras(nb.today, answer.theme_id, answer.exercise_kind, rules))
+        effects.append(ExtrasDue(answer.theme_id))
+    if testout.offer_due(p, rules):
+        effects.append(TestOutOffer(answer.theme_id))
+    return nb, effects
+
+
+def _extra_answer(nb: Notebook, answer: Answer, rules: Rules) -> Notebook:
+    """``nb`` after an extra, with one fewer extra left today. An active theme counts it on its counter and among the
+    answers since it started, but not as an answer day; on a theme in any other state it is practice only."""
+    p = progress_of(nb, answer.theme_id)
+    if p.state is ThemeState.ACTIVE:
+        p = count_answer(p, answer.outcome is Outcome.RIGHT, nb.day, counts_as_day=False, rules=rules)
+        nb = with_progress(nb, replace(p, answers_since_start=p.answers_since_start + 1))
+    return replace(nb, today=take_extra(nb.today))
+
+
+def _settle(nb: Notebook, tmap: ThemeMap, theme_id: str, rules: Rules) -> tuple[Notebook, list[Effect]]:
+    """``nb`` after an answer on ``theme_id``, with the pass or the stuck pause to report. An active theme that meets
+    the pass rule is passed; else one that is stuck is paused today, its prerequisites join the urgent checks in map
+    order (each once) and the active themes are filled. A theme in any other state is left as it is."""
+    p = progress_of(nb, theme_id)
+    if p.state is not ThemeState.ACTIVE:
+        return nb, []
+    if is_passed(p, rules):
+        return _pass_theme(nb, tmap, theme_id, by_test_out=False, rules=rules)
+    if not is_stuck(p, rules):
+        return nb, []
+    prerequisites = [tmap.get(pid) for pid in tmap.get(theme_id).prerequisites]
+    in_map_order = [theme.id for theme in sorted(prerequisites, key=lambda theme: (theme.level, theme.order))]
+    urgent = tuple(dict.fromkeys((*nb.urgent_checks, *in_map_order)))
+    nb = replace(with_progress(nb, pause_stuck(p, nb.day)), urgent_checks=urgent)
+    return fill_active(nb, tmap, rules), [ThemeStuck(theme_id)]
+
+
+def _pass_theme(
+    nb: Notebook, tmap: ThemeMap, theme_id: str, *, by_test_out: bool, rules: Rules = RULES
+) -> tuple[Notebook, list[Effect]]:
+    """``nb`` with ``theme_id`` passed today, and the pass to report with the theme that comes next: the first in the
+    queue not waiting for an entry check, or None. Its reviews start, every other paused theme may resume, a pass of
+    the first theme during its period ends the period with today (today keeps its slots), and the active themes are
+    filled."""
+    nb = with_progress(nb, start_reviews(progress_of(nb, theme_id), nb.day, rules))
+    nb = mark_passed_elsewhere(nb, theme_id)
+    if theme_id == nb.first_theme and in_first_theme_period(nb):
+        nb = replace(nb, first_theme_ends_on=nb.day)
+    next_theme = next((tid for tid in queue(nb, tmap, rules) if not progress_of(nb, tid).entry_check), None)
+    return fill_active(nb, tmap, rules), [ThemePassed(theme_id, next_theme, by_test_out)]
