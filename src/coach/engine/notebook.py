@@ -212,7 +212,7 @@ class Notebook:
     paused: bool = False
     missed_days: int = 0  # consecutive finished days with no answer, not counting paused days
     absent_days: int = 0  # consecutive finished days with no answer, paused or not
-    catching_up: bool = False  # returned after 7 or more missed days and still has overdue reviews
+    catching_up: bool = False  # back after 7 or more absent days (paused or not) and still has overdue reviews
     map_finished_told: bool = False
 
     def __post_init__(self) -> None:

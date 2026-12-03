@@ -384,7 +384,7 @@ def _open_day(nb: Notebook, tmap: ThemeMap, late: ExerciseRequest | None, rules:
     if nb.first_theme_ends_on is not None and day > nb.first_theme_ends_on:
         nb = replace(nb, first_theme_ends_on=None)
     nb = fill_active(nb, tmap, rules)
-    returning = nb.catching_up or nb.missed_days >= rules.return_after_missed_days
+    returning = nb.catching_up or nb.absent_days >= rules.return_after_missed_days  # paused days count: he was away
     nb = replace(nb, catching_up=returning and bool(overdue_reviews(nb)))
     return replace(nb, today=replace(day_slots(nb, rules), late=late))
 

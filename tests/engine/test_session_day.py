@@ -22,7 +22,7 @@ from coach.engine.notebook import (
 from coach.engine.plan import active
 from coach.engine.requests import side_request
 from coach.engine.rules import RULES
-from coach.engine.session import begin_day, new_notebook, next_request, skip_open
+from coach.engine.session import begin_day, new_notebook, next_request, set_paused, skip_open
 from coach.engine.slots import day_slots
 from tests.fixtures.maps import tiny_map
 from tests.fixtures.notebooks import plain_notebook
@@ -272,6 +272,14 @@ def test_a_returning_learner_clears_overdue_reviews_one_main_slot_a_day():
         nb = with_progress(nb, replace(progress_of(nb, tid), review_due=nb.day + 5))
     nb, _ = begin_day(nb, TMAP)
     assert not nb.catching_up
+
+
+def test_a_learner_back_from_a_long_pause_also_clears_overdue_reviews_one_main_slot_a_day():
+    nb, _ = go_silent(replace(silent_learner(), paused=True), 30)
+    nb = set_paused(nb, False)  # he is back
+    assert (nb.day, nb.missed_days, nb.absent_days) == (50, 0, 30)  # paused days are not missed, but he was away
+    assert nb.catching_up
+    assert (nb.today.main_slots, nb.today.overflow_slots) == (2, 1)  # 3 overdue would give 2 without §17
 
 
 def test_a_paused_learner_keeps_his_streak():
