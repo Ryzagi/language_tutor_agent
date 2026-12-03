@@ -9,8 +9,9 @@ _TESTABLE_STATES = frozenset({ThemeState.ACTIVE, ThemeState.IN_PLAN})
 
 
 def allowed(p: ThemeProgress) -> bool:
-    """A theme of his level, active or in the plan, that has not had its one test-out yet."""
-    return p.state in _TESTABLE_STATES and p.origin is Origin.LEVEL and not p.test_out_used
+    """A theme of his level, active or in the plan, that has not had its one test-out yet and is not waiting for its
+    entry check (the check is the shorter way to the same answer)."""
+    return p.state in _TESTABLE_STATES and p.origin is Origin.LEVEL and not p.test_out_used and not p.entry_check
 
 
 def offer_due(p: ThemeProgress, rules: Rules = RULES) -> bool:

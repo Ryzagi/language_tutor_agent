@@ -43,6 +43,15 @@ def dropped(**fields) -> ThemeProgress:
     )
 
 
+def test_a_passed_theme_waits_for_no_entry_check():
+    waiting = ThemeProgress("a2-past-simple", ThemeState.IN_PLAN, counter=15, entry_check=True)
+    assert start_reviews(waiting, 20).entry_check is False
+
+
+def test_a_reopened_theme_waits_for_no_entry_check():
+    assert reopen(repeating(2, 100, entry_check=True)).entry_check is False
+
+
 def test_a_passed_theme_first_comes_back_after_3_days():
     active = ThemeProgress("a2-past-simple", ThemeState.ACTIVE, counter=15, signals=(True,))
     p = start_reviews(active, 20)

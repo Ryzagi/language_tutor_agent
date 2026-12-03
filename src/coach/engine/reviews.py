@@ -10,7 +10,7 @@ _SCHEDULED_STATES = frozenset({ThemeState.PASSED_REPEATING, ThemeState.PASSED_DR
 
 
 def start_reviews(p: ThemeProgress, day: int, rules: Rules = RULES) -> ThemeProgress:
-    """``p`` passed on ``day``: repeating, first due after the first gap, with no signals yet."""
+    """``p`` passed on ``day``: repeating, first due after the first gap, with no signals yet and no entry check."""
     return replace(
         p,
         state=ThemeState.PASSED_REPEATING,
@@ -19,6 +19,7 @@ def start_reviews(p: ThemeProgress, day: int, rules: Rules = RULES) -> ThemeProg
         review_due=day + rules.review_gaps[0],
         last_review_on=day,
         signals=(),
+        entry_check=False,
     )
 
 
@@ -51,7 +52,7 @@ def should_reopen(p: ThemeProgress, rules: Rules = RULES) -> bool:
 
 def reopen(p: ThemeProgress, rules: Rules = RULES) -> ThemeProgress:
     """``p`` back in the plan as a reopened theme: counter at ``reopen_counter``, signals and answers started again,
-    no review due."""
+    no review due and no entry check."""
     return replace(
         p,
         state=ThemeState.IN_PLAN,
@@ -60,6 +61,7 @@ def reopen(p: ThemeProgress, rules: Rules = RULES) -> ThemeProgress:
         signals=(),
         answers_since_start=0,
         review_due=None,
+        entry_check=False,
     )
 
 

@@ -34,6 +34,7 @@ def run(outcomes: list[Outcome]) -> tuple[OpenTestOut, list[bool | None]]:
         ({"state": ThemeState.IN_PLAN, "origin": Origin.REOPENED}, False),  # not on reopened themes
         ({"state": ThemeState.PAUSED}, False),
         ({"state": ThemeState.PASSED_REPEATING}, False),
+        ({"state": ThemeState.IN_PLAN, "entry_check": True}, False),  # its entry check comes first
     ],
 )
 def test_allowed(changes, expected):
