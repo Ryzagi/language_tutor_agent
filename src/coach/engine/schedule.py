@@ -1,16 +1,15 @@
 """When a learner's daily notification next falls, at a local time in a named time zone, across clock changes."""
 
 from datetime import UTC, datetime, time, timedelta
-from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+from zoneinfo import ZoneInfo, available_timezones
 
 
 def zone_ok(zone: str) -> bool:
-    """Whether ``zone`` names a time zone that loads, such as ``"Europe/Berlin"``."""
-    try:
-        ZoneInfo(zone)
-    except (ZoneInfoNotFoundError, ValueError):
-        return False
-    return True
+    """Whether ``zone`` is exactly the name of an installed time zone, such as ``"Europe/Berlin"``.
+
+    Exact-case membership, so it never raises: a folder such as ``"Europe"``, a key in the wrong case (which a
+    case-insensitive file system would load and a Linux server would reject), ``""`` and unknown names are all False."""
+    return zone in available_timezones()
 
 
 def next_notification(local: time, zone: str, after: datetime) -> datetime:

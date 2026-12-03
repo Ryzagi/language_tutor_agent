@@ -15,7 +15,11 @@ def utc(*args):
 
 @pytest.mark.parametrize(
     "zone, ok",
-    [("Europe/Berlin", True), ("Europe/Moscow", True), ("Mars/Olympus", False), ("", False)],
+    [
+        ("Europe/Berlin", True), ("Europe/Moscow", True), ("Mars/Olympus", False), ("", False),
+        ("Europe", False),  # a folder of zones, not a zone: ZoneInfo("Europe") raises an OSError
+        ("europe/berlin", False),  # exact case only, so macOS and a Linux server agree
+    ],
 )
 def test_zone_ok(zone, ok):
     assert zone_ok(zone) is ok
