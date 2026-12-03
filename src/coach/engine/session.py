@@ -5,18 +5,26 @@ from collections.abc import Mapping
 from dataclasses import replace
 
 from coach.engine import testout
+from coach.engine.checks import second_check, spot_check
 from coach.engine.counter import count_answer, is_passed
 from coach.engine.effects import (
+    DayComplete,
     Effect,
     ExtrasDue,
+    FocusStarted,
+    HoleFound,
     LevelUpCheckOffer,
+    MapFinished,
     MoveDownOffer,
+    PatternNoticed,
     StreakChanged,
     TestOutOffer,
     ThemePassed,
+    ThemeReopened,
     ThemeStuck,
 )
 from coach.engine.extras import extras_due, open_extras, take_extra
+from coach.engine.level_change import change_level, level_done
 from coach.engine.level_evidence import add_evidence, cleared, evidence_for, offer_due
 from coach.engine.levels import Level, above, below
 from coach.engine.notebook import (
@@ -24,6 +32,7 @@ from coach.engine.notebook import (
     Answer,
     AnswerKind,
     ExerciseRequest,
+    FocusThread,
     LevelUpCheck,
     Notebook,
     Outcome,
@@ -43,18 +52,19 @@ from coach.engine.plan import (
     shrink_active,
 )
 from coach.engine.requests import KIND_FOR, main_request, next_main_theme, side_request
-from coach.engine.reviews import start_reviews
+from coach.engine.reviews import dropped_review, reopen, review, should_reopen, start_reviews
 from coach.engine.rules import RULES, Rules
-from coach.engine.side import pick_side
+from coach.engine.side import drop_urgent, pick_side, remember_side
 from coach.engine.slots import day_slots, overdue_reviews
 from coach.engine.streak import close_day
 from coach.engine.stuck import is_stuck, pause_stuck
-from coach.engine.tags import top_tag
+from coach.engine.tags import family_hits, focus_family, note_hit, owner_trigger, pattern_due, top_tag
 from coach.engine.themes import ThemeMap
 
 _SIGN_UP_DAY = 1
 _FIRST_SESSION_QUESTIONS = 3  # §7 step 5: the first session, before he picks his questions a day
 _DROPPED_OR_RETIRED = frozenset({ThemeState.PASSED_DROPPED, ThemeState.PASSED_RETIRED})
+_LEFT_TO_LEARN = frozenset({ThemeState.IN_PLAN, ThemeState.ACTIVE, ThemeState.PAUSED, ThemeState.HOLE})
 
 
 def new_notebook(
@@ -131,23 +141,24 @@ def record_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules = R
     """``nb`` after ``answer``, with the effects to report. An answer to today's question must match the open request,
     and closes it; a late one (``answer.late``) must match yesterday's kept request, counts for learning with today's
     day number, opens no extras and leaves today's set alone. Any other answer changes nothing: ``nb`` comes back as it
-    is. Only main, extra and one-more answers are recorded so far."""
+    is. After the answer has done its work on the theme, in this order: a side slot answered today is remembered, the
+    mistake tag of a wrong option is noted, a finished level moves him up, changed level evidence may bring an offer,
+    the answer that finishes today's planned set completes the day, and the end of the map is told once. Test-out and
+    level-up check answers are not recorded yet."""
     req = nb.today.late if answer.late else nb.today.open
-    if req is None or KIND_FOR[req.purpose] is not answer.kind or req.theme_id != answer.theme_id:
+    if req is None or not _answers(answer, req):
         return nb, []
-    if answer.kind in (AnswerKind.MAIN, AnswerKind.ONE_MORE):
-        nb, effects = _main_answer(nb, tmap, answer, rules)
-    elif answer.kind is AnswerKind.EXTRA:
-        nb, effects = _extra_answer(nb, answer, rules), []
-    else:
-        raise NotImplementedError(f"recording a {answer.kind} answer")
+    before, counters = progress_of(nb, answer.theme_id), nb.counters
+    nb, effects = _learn(nb, tmap, answer, req, rules)
     nb, settled = _settle(nb, tmap, answer.theme_id, rules)
-    effects = [*effects, *settled]
-    if answer.late:
-        return replace(nb, absent_days=0, today=replace(nb.today, late=None)), effects
-    today = nb.today
-    answered = today.answered + 1 if req.planned else today.answered
-    return replace(nb, today=replace(today, open=None, answered=answered)), effects
+    if not answer.late and req.side_kind is not None:
+        nb = remember_side(nb, _remembered_side(req.side_kind, before), rules)
+    nb, tagged = _note_mistake(nb, tmap, answer, rules)
+    nb, moved = _move_up_when_done(nb, tmap, rules)
+    nb, offered = _level_offer(nb, rules) if nb.counters != counters else (nb, [])
+    nb, completed = _close(nb, req, late=answer.late)
+    nb, finished = _tell_map_finished(nb)
+    return nb, [*effects, *settled, *tagged, *moved, *offered, *completed, *finished]
 
 
 def _level_offer(nb: Notebook, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
@@ -284,6 +295,32 @@ def _side_slot(nb: Notebook, kind: SideKind, target: str) -> ExerciseRequest:
     return req
 
 
+def _answers(answer: Answer, req: ExerciseRequest) -> bool:
+    """``answer`` is one to ``req``: of its kind, on its theme. A focus request names no theme, and its answer names
+    the theme of the exercise the shell served."""
+    return KIND_FOR[req.purpose] is answer.kind and (req.purpose is Purpose.FOCUS or req.theme_id == answer.theme_id)
+
+
+def _learn(
+    nb: Notebook, tmap: ThemeMap, answer: Answer, req: ExerciseRequest, rules: Rules
+) -> tuple[Notebook, list[Effect]]:
+    """``nb`` after what ``answer`` to ``req`` does to its theme and to today, with the effects to report. A focus
+    exercise changes no theme."""
+    if answer.kind in (AnswerKind.MAIN, AnswerKind.ONE_MORE):
+        return _main_answer(nb, tmap, answer, rules)
+    if answer.kind is AnswerKind.EXTRA:
+        return _extra_answer(nb, answer, rules), []
+    if answer.kind is AnswerKind.REVIEW:
+        return _review_answer(nb, tmap, answer, one_more=not req.planned, rules=rules)
+    if answer.kind is AnswerKind.SPOT_CHECK:
+        return _spot_check_answer(nb, tmap, answer, rules), []
+    if answer.kind is AnswerKind.SECOND_CHECK:
+        return _second_check_answer(nb, answer)
+    if answer.kind is AnswerKind.FOCUS:
+        return nb, []
+    raise NotImplementedError(f"recording a {answer.kind} answer")
+
+
 def _main_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules) -> tuple[Notebook, list[Effect]]:
     """``nb`` after a main or one-more answer, with the extras and the test-out offer to report. The theme counts it
     whatever its state: the counter, today as an answer day, the main answers, the answers since it started and the
@@ -302,13 +339,10 @@ def _main_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules) -> 
     nb = with_progress(nb, p)
     if answer.kind is AnswerKind.ONE_MORE:
         return replace(nb, today=replace(nb.today, one_more_used=nb.today.one_more_used + 1)), []
-    effects: list[Effect] = []
     evidence = evidence_for(nb, tmap, answer, before)
     if evidence is not None:
         nb = replace(nb, counters=add_evidence(nb.counters, evidence, right))
-    if not answer.late and extras_due(nb.today, answer.kind, answer.outcome):
-        nb = replace(nb, today=open_extras(nb.today, answer.theme_id, answer.exercise_kind, rules))
-        effects.append(ExtrasDue(answer.theme_id))
+    nb, effects = _open_extras(nb, answer, rules)
     if testout.offer_due(p, rules):
         effects.append(TestOutOffer(answer.theme_id))
     return nb, effects
@@ -322,6 +356,69 @@ def _extra_answer(nb: Notebook, answer: Answer, rules: Rules) -> Notebook:
         p = count_answer(p, answer.outcome is Outcome.RIGHT, nb.day, counts_as_day=False, rules=rules)
         nb = with_progress(nb, replace(p, answers_since_start=p.answers_since_start + 1))
     return replace(nb, today=take_extra(nb.today))
+
+
+def _review_answer(
+    nb: Notebook, tmap: ThemeMap, answer: Answer, *, one_more: bool, rules: Rules
+) -> tuple[Notebook, list[Effect]]:
+    """``nb`` after a review, with the reopening and the extras to report. A theme with a review due takes the one
+    review of a dropped theme, else the next step of its schedule; when that leaves enough failed signals it is
+    reopened and the active themes are filled. On a theme with no review due (retired, or dropped and not given its
+    one review) the answer is practice only. A miss earns extras as a main answer does, and a review served as one
+    more (``one_more``) uses up one of the day's one-more questions."""
+    p = progress_of(nb, answer.theme_id)
+    effects: list[Effect] = []
+    if p.review_due is not None:
+        reviewed = dropped_review if p.state is ThemeState.PASSED_DROPPED else review
+        p = reviewed(p, answer.outcome, nb.day, rules)
+        if should_reopen(p, rules):
+            nb = fill_active(with_progress(nb, reopen(p, rules)), tmap, rules)
+            effects.append(ThemeReopened(answer.theme_id))
+        else:
+            nb = with_progress(nb, p)
+    if one_more:
+        nb = replace(nb, today=replace(nb.today, one_more_used=nb.today.one_more_used + 1))
+    nb, extras = _open_extras(nb, answer, rules)
+    return nb, [*effects, *extras]
+
+
+def _spot_check_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules) -> Notebook:
+    """``nb`` after a spot check: the theme moves on its check, the first spot check of a theme taken as known is level
+    evidence, the theme is no longer an urgent check, and the active themes are filled, so a failed entry check starts
+    its theme at once and a passed one lets the next theme take its turn."""
+    before = progress_of(nb, answer.theme_id)
+    p = spot_check(before, answer.outcome, nb.day, rules)
+    nb = with_progress(nb, _with_check_kind(before, p, answer.exercise_kind))
+    evidence = evidence_for(nb, tmap, answer, before)
+    if evidence is not None:
+        nb = replace(nb, counters=add_evidence(nb.counters, evidence, answer.outcome is Outcome.RIGHT))
+    return fill_active(drop_urgent(nb, answer.theme_id), tmap, rules)
+
+
+def _second_check_answer(nb: Notebook, answer: Answer) -> tuple[Notebook, list[Effect]]:
+    """``nb`` after the second check of a suspect theme, which is no level evidence, with the hole it found to report,
+    if any."""
+    before = progress_of(nb, answer.theme_id)
+    p = _with_check_kind(before, second_check(before, answer.outcome, nb.day), answer.exercise_kind)
+    found = p.state is ThemeState.HOLE and before.state is not ThemeState.HOLE
+    return with_progress(nb, p), ([HoleFound(answer.theme_id)] if found else [])
+
+
+def _with_check_kind(before: ThemeProgress, after: ThemeProgress, exercise_kind: str | None) -> ThemeProgress:
+    """``after``, a check of a theme that was ``before``; a check that made the theme checked once keeps its
+    ``exercise_kind``, which the confirming check avoids (spec §9)."""
+    if after.state is ThemeState.CHECKED_ONCE and before.state is not ThemeState.CHECKED_ONCE:
+        return replace(after, checked_kind=exercise_kind)
+    return after
+
+
+def _open_extras(nb: Notebook, answer: Answer, rules: Rules) -> tuple[Notebook, list[Effect]]:
+    """``nb`` with extras opened on the answer's theme, and the extras to report, when ``answer`` is the day's first
+    missed main or review answer; a late answer opens none."""
+    if answer.late or not extras_due(nb.today, answer.kind, answer.outcome):
+        return nb, []
+    today = open_extras(nb.today, answer.theme_id, answer.exercise_kind, rules)
+    return replace(nb, today=today), [ExtrasDue(answer.theme_id)]
 
 
 def _settle(nb: Notebook, tmap: ThemeMap, theme_id: str, rules: Rules) -> tuple[Notebook, list[Effect]]:
@@ -355,3 +452,68 @@ def _pass_theme(
         nb = replace(nb, first_theme_ends_on=nb.day)
     next_theme = next((tid for tid in queue(nb, tmap, rules) if not progress_of(nb, tid).entry_check), None)
     return fill_active(nb, tmap, rules), [ThemePassed(theme_id, next_theme, by_test_out)]
+
+
+def _remembered_side(kind: SideKind, before: ThemeProgress) -> SideKind:
+    """The kind a side slot of ``kind`` is remembered as, its theme having been ``before`` the answer: an urgent check
+    of a theme no longer taken as known is a confirming check, not the first spot check the floor asks for."""
+    if kind is SideKind.URGENT_CHECK and before.state is not ThemeState.ASSUMED_KNOWN:
+        return SideKind.CONFIRM_CHECK
+    return kind
+
+
+def _note_mistake(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules) -> tuple[Notebook, list[Effect]]:
+    """``nb`` after a wrong option's mistake tag, with what it brings to report. The hit is noted in the exercise's
+    theme; a tag owned by another theme may trigger that theme, and a theme it reopens may become active at once; a
+    family hit often enough is noticed; and a family hit often enough across themes starts a focus thread. A right
+    answer and "I don't know" record no tag."""
+    tag = answer.chosen_tag
+    if tag is None or answer.outcome is not Outcome.WRONG:
+        return nb, []
+    nb = note_hit(nb, tmap, tag, answer.theme_id, rules)
+    effects: list[Effect] = []
+    if tmap.owner(tag) != answer.theme_id:
+        nb, triggered = owner_trigger(nb, tmap, tag, rules)
+        effects += triggered
+        if any(isinstance(effect, ThemeReopened) for effect in triggered):
+            nb = fill_active(nb, tmap, rules)
+    family = tmap.family(tag)
+    if family is not None and pattern_due(nb, family, rules):
+        effects.append(PatternNoticed(family, family_hits(nb, family, rules)))
+    focus = focus_family(nb, rules)
+    if focus is not None:
+        nb = replace(nb, focus=FocusThread(focus, started_on=nb.day))
+        effects.append(FocusStarted(focus))
+    return nb, effects
+
+
+def _move_up_when_done(nb: Notebook, tmap: ThemeMap, rules: Rules) -> tuple[Notebook, list[Effect]]:
+    """``nb`` moved up a level, with the change to report, when every theme of his level is done and a level is above
+    it; the active themes are then filled."""
+    up = above(nb.level)
+    if up is None or not level_done(nb, tmap):
+        return nb, []
+    nb, effects = change_level(nb, tmap, up, rules)
+    return fill_active(nb, tmap, rules), effects
+
+
+def _close(nb: Notebook, req: ExerciseRequest, *, late: bool) -> tuple[Notebook, list[Effect]]:
+    """``nb`` with ``req`` answered, and the day's completion to report. A late answer clears yesterday's request and
+    shows he was here today, and never completes a day. An answer to today's request closes it; a planned one counts
+    as answered, and completes the day when it is the one that finishes the planned set."""
+    if late:
+        return replace(nb, absent_days=0, today=replace(nb.today, late=None)), []
+    today = replace(nb.today, open=None)
+    if not req.planned:
+        return replace(nb, today=today), []
+    today = replace(today, answered=today.answered + 1)
+    complete = today.answered + today.skipped == today.main_slots + today.side_slots
+    return replace(nb, today=today), ([DayComplete(nb.day)] if complete else [])
+
+
+def _tell_map_finished(nb: Notebook) -> tuple[Notebook, list[Effect]]:
+    """``nb`` with the end of the map told, and that news to report, the first time no theme is left to learn: none
+    in the plan, active, paused or a hole."""
+    if nb.map_finished_told or any(p.state in _LEFT_TO_LEARN for p in nb.progress.values()):
+        return nb, []
+    return replace(nb, map_finished_told=True), [MapFinished()]
