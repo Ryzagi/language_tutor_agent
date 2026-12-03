@@ -71,6 +71,23 @@ def test_record_applies_the_spec_likelihood(outcome, at_35, at_45):
     assert after.answers == (PlacementAnswer(item, outcome),)
 
 
+@pytest.mark.parametrize(
+    "outcome, at_35, at_45",
+    [  # he taps "I don't know" on 80% of what he cannot answer; s(3.5) = 0.5, s(4.5) = 0.785835
+        (Outcome.RIGHT, 0.525, 0.796543),  # s + (1 - s) * 0.2 * 0.25; the other reading gives 0.6 and 0.828668
+        (Outcome.DONT_KNOW, 0.4, 0.171332),  # (1 - s) * 0.8
+        (Outcome.WRONG, 0.075, 0.032125),  # (1 - s) * 0.2 * 0.75
+    ],
+)
+def test_the_idk_rate_is_the_share_of_unknown_questions_he_declines(outcome, at_35, at_45):
+    pl = start()
+    item = PlacementItem("b1-q00", "b1-passive", Level.B1)
+    after = record(pl, item, outcome, rules=replace(RULES, placement_idk_rate=0.8))
+    i35, i45 = GRID.index(3.5), GRID.index(4.5)
+    gain = (after.weights[i45] / pl.weights[i45]) / (after.weights[i35] / pl.weights[i35])
+    assert gain == pytest.approx(at_45 / at_35, rel=1e-4)
+
+
 def test_next_item_is_pitched_at_the_posterior_mean():
     pool = _pool()
     assert next_item(start(), pool).id == "b1-q00"  # prior mean about 3.33: B1 (3.5), lowest id

@@ -100,13 +100,13 @@ def marks(pl: Placement, final: Level, tmap: ThemeMap) -> dict[str, ThemeState]:
 def _likelihood(ability: float, item: PlacementItem, outcome: Outcome, rules: Rules) -> float:
     """The chance of ``outcome`` on ``item`` for a learner of ``ability``."""
     s = 1 / (1 + math.exp(-rules.placement_slope * (ability - (item.level + 0.5))))
-    c = rules.placement_idk_rate  # chance he guesses rather than taps "I don't know"
+    k = rules.placement_idk_rate  # share of the questions he cannot answer on which he taps "I don't know"
     g = 1 / rules.placement_options  # chance a guess is right
     if outcome is Outcome.RIGHT:
-        return s + (1 - s) * c * g
+        return s + (1 - s) * (1 - k) * g
     if outcome is Outcome.DONT_KNOW:
-        return (1 - s) * (1 - c)
-    return (1 - s) * c * (1 - g)
+        return (1 - s) * k
+    return (1 - s) * (1 - k) * (1 - g)
 
 
 def _normalised(weights: Iterable[float]) -> tuple[float, ...]:
