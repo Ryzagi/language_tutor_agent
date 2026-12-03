@@ -135,7 +135,7 @@ def next_request(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[No
 def skip_open(nb: Notebook) -> Notebook:
     """``nb`` with its open request closed because the stock cannot serve it. A planned one counts as skipped and its
     slot stays used; an unplanned one leaves the planned set alone, a skipped extra uses up one of the day's extras,
-    and a skipped test-out or level-up check question ends that run without using it up."""
+    and a skipped test-out or level-up check question ends that run without using it up (``_end_run``)."""
     req = nb.today.open
     if req is None:
         return nb
@@ -168,7 +168,7 @@ def record_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules = R
     nb, moved = _move_up_when_done(nb, tmap, rules) if nb.level == level else (nb, [])
     nb, offered = _level_offer(nb, tmap, rules) if nb.counters != counters else (nb, [])
     nb, completed = _close(nb, req, late=answer.late)
-    nb = _next_in_run(nb, tmap, req)
+    nb = _next_in_run(nb, tmap, req, rules)
     nb, finished = _tell_map_finished(nb)
     return nb, [*effects, *settled, *tagged, *moved, *offered, *completed, *finished]
 
@@ -374,12 +374,13 @@ def _open_day(nb: Notebook, tmap: ThemeMap, late: ExerciseRequest | None, rules:
 
 def _end_run(nb: Notebook, req: ExerciseRequest) -> Notebook:
     """``nb`` with the test-out or level-up check that ``req`` belongs to ended without using it up: the test-out's
-    theme may be tried again. Any other request belongs to no run."""
+    theme may be tried again, and the level-up check goes back to offered with nothing asked, so his "Take the check"
+    button starts it again. Any other request belongs to no run."""
     if req.purpose is Purpose.TEST_OUT:
         p = progress_of(nb, req.theme_id)
         return replace(with_progress(nb, replace(p, test_out_used=False)), test_out=None)
     if req.purpose is Purpose.LEVEL_UP_CHECK:
-        return replace(nb, level_up_check=None)
+        return replace(nb, level_up_check=LevelUpCheck())
     return nb
 
 
@@ -727,13 +728,16 @@ def _close(nb: Notebook, req: ExerciseRequest, *, late: bool) -> tuple[Notebook,
     return replace(nb, today=today), ([DayComplete(nb.day)] if complete else [])
 
 
-def _next_in_run(nb: Notebook, tmap: ThemeMap, req: ExerciseRequest) -> Notebook:
+def _next_in_run(nb: Notebook, tmap: ThemeMap, req: ExerciseRequest, rules: Rules) -> Notebook:
     """``nb`` with the next question open when the answered ``req`` belongs to a test-out or level-up check still
-    under way; a test-out asks on its theme again."""
+    under way; a test-out asks on its theme again. A level-up check left with nothing to ask ends as declined."""
     if req.purpose is Purpose.TEST_OUT and nb.test_out is not None:
         return _serve(nb, ExerciseRequest(nb.test_out.theme_id, Purpose.TEST_OUT, planned=False))[0]
     if req.purpose is Purpose.LEVEL_UP_CHECK and nb.level_up_check is not None:
-        return replace(nb, today=replace(nb.today, open=_level_up_check_request(nb, tmap)))
+        following = _level_up_check_request(nb, tmap)
+        if following is None:
+            return _up_declined(nb, rules)
+        return _serve(nb, following)[0]
     return nb
 
 

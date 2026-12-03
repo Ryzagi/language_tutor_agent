@@ -353,6 +353,32 @@ def test_an_old_level_up_button_does_nothing_without_an_offer_or_once_the_check_
     assert nb.level_up_check == LevelUpCheck(asked=1, right=1)
 
 
+def test_a_level_up_check_cut_short_by_the_day_change_can_be_taken_again():
+    fm = full_map()
+    nb, _ = too_easy(learner(tmap=fm))
+    nb, _ = answer_level_up_offer(nb, fm, accept=True)
+    for _ in range(2):
+        nb, _ = record_answer(nb, fm, Answer(nb.today.open.theme_id, AnswerKind.LEVEL_UP_CHECK, R))
+    nb, _ = begin_day(nb, fm)  # he left it with a question open
+    assert (nb.level_up_check, nb.today.open, nb.counters.too_easy_on) == (LevelUpCheck(), None, DAY)
+    nb, req = answer_level_up_offer(nb, fm, accept=True)  # his "Take the check" button starts it again
+    assert (req.purpose, nb.today.open) == (Purpose.LEVEL_UP_CHECK, req)
+
+
+def test_a_level_up_check_that_runs_out_of_questions_ends_as_declined():
+    # its only unseen theme gets a main answer (yesterday's question) while the check's question is open
+    nb = learner(counters=LevelCounters(up=22), level_up_check=LevelUpCheck())
+    nb = set_theme(nb, "b2-third-conditional", state=ThemeState.PASSED_REPEATING, passed_on=5, review_due=DAY + 3)
+    nb = active(nb, "b2-wish", main_answers=0)
+    nb = replace(nb, today=replace(nb.today, late=ExerciseRequest("b2-wish", Purpose.MAIN)))
+    nb, req = answer_level_up_offer(nb, M, accept=True)
+    assert (req.theme_id, req.purpose) == ("b2-wish", Purpose.LEVEL_UP_CHECK)
+    nb, _ = record_answer(nb, M, Answer("b2-wish", AnswerKind.MAIN, R, late=True))
+    nb, effects = record_answer(nb, M, Answer("b2-wish", AnswerKind.LEVEL_UP_CHECK, R))
+    assert (nb.level_up_check, nb.today.open, effects) == (None, None, [])
+    assert (nb.counters.up, nb.counters.up_quiet_until) == (0, DAY + 14)
+
+
 def test_a_level_up_check_with_nothing_to_ask_counts_as_declined():
     # tiny_map has no C1 themes, so a B2 learner's check has nothing to ask
     nb = learner(level=Level.B2, counters=LevelCounters(up=22), level_up_check=LevelUpCheck())

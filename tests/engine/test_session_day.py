@@ -254,7 +254,8 @@ def test_an_unplanned_open_request_expires_and_its_run_ends_unused(request_, run
     tried = ThemeProgress("b1-conditionals", ThemeState.IN_PLAN, test_out_used="test_out" in run)
     nb = learner(tried, **run)
     nb, _ = begin_day(replace(nb, today=replace(nb.today, open=request_)), TMAP)
-    assert (nb.today.open, nb.today.late, nb.test_out, nb.level_up_check) == (None, None, None, None)
+    check = LevelUpCheck() if "level_up_check" in run else None  # a check cut short is offered again
+    assert (nb.today.open, nb.today.late, nb.test_out, nb.level_up_check) == (None, None, None, check)
     assert progress_of(nb, "b1-conditionals").test_out_used is False  # the attempt is not used up
 
 
@@ -450,5 +451,6 @@ def test_skip_open_ends_a_run_it_cannot_serve_without_using_it_up(request_, run)
     tried = ThemeProgress("b1-conditionals", ThemeState.IN_PLAN, test_out_used="test_out" in run)
     nb = learner(tried, **run)
     after = skip_open(replace(nb, today=replace(nb.today, open=request_)))
-    assert (after.today, after.test_out, after.level_up_check) == (nb.today, None, None)
+    check = LevelUpCheck() if "level_up_check" in run else None  # a check cut short is offered again
+    assert (after.today, after.test_out, after.level_up_check) == (nb.today, None, check)
     assert progress_of(after, "b1-conditionals").test_out_used is False
