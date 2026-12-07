@@ -1,0 +1,314 @@
+import asyncio
+from dataclasses import replace
+from datetime import UTC, datetime, time, timedelta
+
+import pytest
+
+import coach.worker.main as worker_main
+from coach.engine.levels import Level
+from coach.engine.notebook import Streak
+from coach.engine.session import new_notebook, next_request, set_paused
+from coach.flow import daily, days
+from coach.flow.out import Button, Screen, Send, sends_from_json
+from coach.render import texts_ru
+from coach.render.callbacks import Ans, Misc
+from coach.render.exercise import rule_card_screen
+from coach.settings import Settings
+from coach.store.learners import learner_tx
+from coach.worker.main import run
+from coach.worker.tick import TickStats, tick
+from tests.shell.conftest import T0, make_learner
+
+SEC, MIN, HOUR, DAY = timedelta(seconds=1), timedelta(minutes=1), timedelta(hours=1), timedelta(days=1)
+B1 = datetime(2026, 12, 7, 20, 40, tzinfo=UTC)  # make_learner's first boundary: 21:40 in Berlin
+NOTHING = TickStats(advanced=0, questions=0, notices=0, reminders=0, followups=0, quieted=0)
+
+
+def utc(*args):
+    return datetime(*args, tzinfo=UTC)
+
+
+async def queued(pool, learner_id):
+    """His outbox rows in id order, each with its payload decoded as "sends"."""
+    async with pool.connection() as conn:
+        got = await (
+            await conn.execute("select * from coach.outbox where learner_id = %s order by id", (learner_id,))
+        ).fetchall()
+    return [{**r, "sends": sends_from_json(r["payload"])} for r in got]
+
+
+async def learner_row(pool, learner_id):
+    async with pool.connection() as conn:
+        return await (await conn.execute("select * from coach.learner where id = %s", (learner_id,))).fetchone()
+
+
+def one_answered(content):
+    """A day-1 notebook with one of its 3 planned questions answered: 2 left."""
+    nb = new_notebook(Level.B1, content.tmap)
+    return replace(nb, today=replace(nb.today, served_main=1, answered=1))
+
+
+async def test_the_boundary_brings_the_days_first_question_under_its_rule_card(pool, content, contents):
+    lr = await make_learner(pool, content, notified_day=1)
+    assert await tick(pool, contents, B1) == replace(NOTHING, advanced=1, questions=1)
+    (row,) = await queued(pool, lr.id)
+    card, question = row["sends"]
+    async with pool.connection() as conn:
+        theme = await (
+            await conn.execute(
+                "select e.theme_id from coach.sent s join coach.exercise e on e.id = s.exercise_id"
+                " where s.learner_id = %s and s.serial = %s",
+                (lr.id, row["serial"]),
+            )
+        ).fetchone()
+    assert (card.screen, card.sent_serial) == (rule_card_screen(content.themes[theme["theme_id"]]), None)
+    assert question.sent_serial == row["serial"]
+    assert (row["kind"], row["learner_day"], row["due_at"], row["expires_at"]) == ("question", 2, B1, B1 + DAY)
+    after = await learner_row(pool, lr.id)
+    assert (after["day"], after["notified_day"], after["notified_at"]) == (2, 2, B1)
+
+
+async def test_his_own_tap_after_the_boundary_gets_there_first(pool, content, contents):
+    lr = await make_learner(pool, content, notified_day=1)
+    at = B1 + 5 * SEC
+    async with learner_tx(pool, contents, lr.tg_user_id, at) as tx:  # what the "Next" handler does
+        outs = await daily.enter(tx, at) + await daily.serve_next(tx, at)
+    assert len([o for o in outs if isinstance(o, Send) and o.sent_serial is not None]) == 1
+    assert await tick(pool, contents, B1 + 20 * SEC) == NOTHING
+    assert await queued(pool, lr.id) == []
+
+
+async def test_two_ticks_at_once_send_one_question(pool, content, contents):
+    lr = await make_learner(pool, content, notified_day=1)
+    a, b = await asyncio.gather(tick(pool, contents, B1), tick(pool, contents, B1))
+    assert (a.advanced + b.advanced, a.questions + b.questions) == (1, 1)
+    assert [r["kind"] for r in await queued(pool, lr.id)] == ["question"]
+    assert (await learner_row(pool, lr.id))["day"] == 2  # one begin_day, not two
+
+
+async def test_a_time_change_an_hour_before_the_boundary_keeps_tonights_question(pool, content, contents):
+    lr = await make_learner(pool, content, notified_day=1)
+    async with learner_tx(pool, contents, lr.tg_user_id, B1 - HOUR) as tx:
+        await days.reschedule(tx, time(8, 0), "Europe/Berlin", B1 - HOUR)
+    assert (await tick(pool, contents, B1)).questions == 1
+    after = await learner_row(pool, lr.id)
+    # the next boundary is the first 08:00 at least 12 hours after tonight's: 9 December 08:00 Berlin
+    assert (after["local_time"], after["next_boundary_at"]) == (time(8, 0), utc(2026, 12, 9, 7, 0))
+
+
+async def test_silence_brings_one_notice_at_three_missed_days_and_quiet_from_seven(pool, content, contents):
+    lr = await make_learner(pool, content, notified_day=1)
+    stats = []
+    for n in range(8):  # the boundaries of 7 to 14 December; every tick runs twice
+        stats.append(await tick(pool, contents, B1 + n * DAY))
+        await tick(pool, contents, B1 + n * DAY + 20 * SEC)
+    assert [(s.questions, s.notices, s.quieted) for s in stats] == [
+        (1, 0, 0),
+        (1, 0, 0),
+        (1, 1, 0),
+        (1, 0, 0),
+        (1, 0, 0),
+        (1, 0, 0),
+        (0, 0, 1),
+        (0, 0, 0),
+    ]
+    rows = await queued(pool, lr.id)
+    assert [r["kind"] for r in rows] == ["question"] * 3 + ["notice"] + ["question"] * 3
+    buttons = tuple(
+        (Button(text, Misc(k="missed", v=v).pack()),)
+        for text, v in (
+            (texts_ru.MISSED_PAUSE, "pause"),
+            (texts_ru.MISSED_TIME, "time"),
+            (texts_ru.MISSED_FEWER, "fewer"),
+        )
+    )
+    assert rows[3]["sends"] == (Send(Screen(texts_ru.MISSED_NOTICE, rows=buttons)),)
+    after = await learner_row(pool, lr.id)
+    assert (after["quiet"], after["day"], after["missed_notice_day"], after["next_boundary_at"]) == (
+        True,
+        8,
+        4,
+        B1 + 7 * DAY,
+    )  # quiet: no longer advanced until he comes back
+
+
+async def test_the_notice_still_comes_when_the_worker_slept_through_the_third_boundary(pool, content, contents):
+    lr = await make_learner(pool, content, notified_day=1)
+    await tick(pool, contents, B1 + 4 * DAY + MIN)  # five boundaries at once: 5 missed days
+    await tick(pool, contents, B1 + 5 * DAY)  # 6 missed days: no second notice
+    assert [r["kind"] for r in await queued(pool, lr.id)] == ["question", "notice", "question"]
+
+
+async def test_nothing_while_paused_blocked_or_mid_onboarding(pool, content, contents):
+    paused = await make_learner(
+        pool, content, tg_user_id=1001, notified_day=1, nb=set_paused(new_notebook(Level.B1, content.tmap), True)
+    )
+    blocked = await make_learner(pool, content, tg_user_id=1002, notified_day=1, blocked_at=T0)
+    onboarding = await make_learner(
+        pool, content, tg_user_id=1003, onboarding_step="questions", next_boundary_at=B1 - HOUR
+    )
+    assert await tick(pool, contents, B1) == replace(NOTHING, advanced=1)
+    assert await tick(pool, contents, B1 + MIN) == NOTHING
+    for lr in (paused, blocked, onboarding):
+        assert await queued(pool, lr.id) == []
+    p, b, o = [await learner_row(pool, lr.id) for lr in (paused, blocked, onboarding)]
+    assert (p["day"], p["notified_day"], p["notified_at"]) == (2, 2, None)
+    assert (b["day"], b["next_boundary_at"], o["day"]) == (1, B1, 1)  # advanced only when he comes back
+
+
+async def test_a_question_already_open_is_left_alone(pool, content, contents):
+    nb, _ = next_request(new_notebook(Level.B1, content.tmap), content.tmap)
+    lr = await make_learner(pool, content, nb=nb)  # notified_day 0 < day 1, boundary tonight
+    assert (await tick(pool, contents, T0)).questions == 0
+    assert await queued(pool, lr.id) == []
+    assert (await learner_row(pool, lr.id))["notified_day"] == 1
+
+
+async def test_a_day_with_nothing_to_serve_brings_the_day_card(pool, content, contents):
+    # §15: a missing exercise never breaks a streak; he still sees the day is done and when the next question comes
+    # (the stock runs out: the day card still appears)
+    nb = new_notebook(Level.B1, content.tmap)
+    lr = await make_learner(
+        pool, content, notified_day=1, nb=replace(nb, today=replace(nb.today, served_main=3, answered=3))
+    )
+    async with pool.connection() as conn:  # the first theme takes every slot of its first week (§9)
+        await conn.execute("update coach.exercise set status = 'hidden' where theme_id = %s", (nb.first_theme,))
+    stats = await tick(pool, contents, B1)
+    assert (stats.questions, stats.notices) == (0, 1)
+    (row,) = await queued(pool, lr.id)
+    (card,) = row["sends"]
+    assert (row["kind"], row["learner_day"], card.marks) == ("notice", 2, {"day_card_day": 2})
+    assert texts_ru.DAY_CARD_DONE.format(done=0) in card.screen.text.split("\n")
+    assert await tick(pool, contents, B1 + 20 * SEC) == NOTHING
+
+
+async def test_the_workers_first_question_carries_the_broken_streak_line(pool, content, contents):
+    plain = await make_learner(pool, content, tg_user_id=1001, notified_day=1)
+    broken = await make_learner(
+        pool,
+        content,
+        tg_user_id=1002,
+        notified_day=1,
+        nb=replace(new_notebook(Level.B1, content.tmap), streak=Streak(current=5, longest=5)),
+    )  # no freeze: day 1 breaks it
+    await tick(pool, contents, B1)
+    (p,), (b,) = await queued(pool, plain.id), await queued(pool, broken.id)
+    plain_text, broken_text = p["sends"][-1].screen.text, b["sends"][-1].screen.text
+    assert plain_text in broken_text and plain_text != broken_text
+    assert (await learner_row(pool, broken.id))["streak_note"] is None
+
+
+REMINDER_CASES = [  # local time, next boundary, day's question produced at, tick at, reminders
+    (time(21, 40), B1, T0, utc(2026, 12, 7, 16, 39, 59), 0),
+    (time(21, 40), B1, T0, utc(2026, 12, 7, 16, 40), 1),  # 17:40 Berlin, 4 hours before 21:40
+    (time(21, 40), B1, utc(2026, 12, 7, 12, 40), utc(2026, 12, 7, 16, 40), 1),  # exactly 4 hours after the question
+    (time(21, 40), B1, utc(2026, 12, 7, 13, 0), utc(2026, 12, 7, 18, 0), 0),  # under 4 hours after it: none that day
+    (time(8, 0), utc(2026, 12, 8, 7, 0), utc(2026, 12, 7, 7, 0), utc(2026, 12, 7, 19, 59), 0),
+    (time(8, 0), utc(2026, 12, 8, 7, 0), utc(2026, 12, 7, 7, 0), utc(2026, 12, 7, 20, 0), 1),  # 04:00 is night: 21:00
+    (time(8, 0), utc(2026, 12, 8, 7, 0), utc(2026, 12, 7, 7, 0), utc(2026, 12, 7, 21, 0), 0),  # first tick at 22:00
+    (time(8, 0), utc(2026, 12, 8, 7, 0), utc(2026, 12, 7, 7, 0), utc(2026, 12, 8, 3, 0), 0),  # 04:00 itself
+    (time(2, 0), utc(2026, 12, 8, 1, 0), utc(2026, 12, 7, 1, 0), utc(2026, 12, 7, 20, 0), 1),  # 22:00 is night
+    (time(12, 0), utc(2026, 12, 8, 11, 0), utc(2026, 12, 7, 11, 0), utc(2026, 12, 7, 20, 0), 0),  # 08:00 is not
+    (time(12, 0), utc(2026, 12, 8, 11, 0), utc(2026, 12, 7, 11, 0), utc(2026, 12, 8, 7, 0), 1),
+]
+
+
+@pytest.mark.parametrize("local, boundary, notified_at, at, count", REMINDER_CASES)
+async def test_the_reminder_instant(pool, content, contents, local, boundary, notified_at, at, count):
+    lr = await make_learner(
+        pool,
+        content,
+        nb=one_answered(content),
+        local_time=local,
+        next_boundary_at=boundary,
+        notified_day=1,
+        notified_at=notified_at,
+    )
+    assert (await tick(pool, contents, at)).reminders == count
+    rows = await queued(pool, lr.id)
+    assert [(r["kind"], r["sends"]) for r in rows] == [
+        ("reminder", (Send(Screen(texts_ru.REMINDER.format(left=2))),))
+    ] * count
+
+
+async def test_one_reminder_per_learner_day(pool, content, contents):
+    lr = await make_learner(pool, content, nb=one_answered(content), notified_day=1, notified_at=T0)
+    await tick(pool, contents, utc(2026, 12, 7, 16, 40))
+    await tick(pool, contents, utc(2026, 12, 7, 17, 40))
+    (row,) = await queued(pool, lr.id)
+    assert (row["due_at"], row["expires_at"], row["learner_day"]) == (utc(2026, 12, 7, 16, 40), B1, 1)
+    assert (await learner_row(pool, lr.id))["reminder_day"] == 1
+
+
+@pytest.mark.parametrize("case", ["paused", "set finished", "no question today"])
+async def test_no_reminder_while_paused_after_the_set_or_without_todays_question(pool, content, contents, case):
+    nb = one_answered(content)
+    nb = {
+        "paused": set_paused(nb, True),
+        "set finished": replace(nb, today=replace(nb.today, served_main=3, answered=3)),
+    }.get(case, nb)
+    await make_learner(pool, content, nb=nb, notified_day=1, notified_at=None if case == "no question today" else T0)
+    assert (await tick(pool, contents, utc(2026, 12, 7, 16, 40))).reminders == 0
+
+
+@pytest.mark.parametrize("step", ["greeting", "placement", "time"])
+async def test_one_followup_24_hours_after_he_left_the_start_flow(pool, content, contents, step):
+    lr = await make_learner(pool, content, onboarding_step=step, onboarding_at=T0, next_boundary_at=None)
+    assert [(await tick(pool, contents, at)).followups for at in (T0 + DAY - SEC, T0 + DAY, T0 + 3 * DAY)] == [0, 1, 0]
+    (row,) = await queued(pool, lr.id)
+    button = Button(texts_ru.FOLLOWUP_CONTINUE, Misc(k="cont", v="1").pack())
+    assert (row["kind"], row["sends"], row["expires_at"]) == (
+        "notice",
+        (Send(Screen(texts_ru.FOLLOWUP, rows=((button,),))),),
+        T0 + 2 * DAY,
+    )
+    assert (await learner_row(pool, lr.id))["followup_sent"] is True
+
+
+async def test_no_followup_once_the_start_flow_is_done_or_when_he_blocked_the_bot(pool, content, contents):
+    await make_learner(pool, content, tg_user_id=1001, onboarding_at=T0, next_boundary_at=None)
+    await make_learner(pool, content, tg_user_id=1002, onboarding_step="zone", onboarding_at=T0, blocked_at=T0)
+    assert (await tick(pool, contents, T0 + 2 * DAY)).followups == 0
+
+
+async def test_one_learners_error_does_not_stop_the_tick(pool, content, contents):
+    await make_learner(pool, content, tg_user_id=1001, zone="Mars/Olympus", next_boundary_at=B1, notified_day=1)
+    good = await make_learner(pool, content, tg_user_id=1002, notified_day=1)
+    assert (await tick(pool, contents, B1)).questions == 1
+    assert [r["kind"] for r in await queued(pool, good.id)] == ["question"]
+
+
+async def test_run_ticks_every_20_seconds_until_told_to_stop(pool, content):
+    lr = await make_learner(pool, content, notified_day=1)
+    slept = []
+
+    async def sleep(seconds):
+        slept.append(seconds)
+
+    await run(Settings(bot_token="123456:TEST", database_url=pool.conninfo), clock=lambda: B1, sleep=sleep, ticks=3)
+    assert slept == [20, 20]
+    assert [r["kind"] for r in await queued(pool, lr.id)] == ["question"]
+
+
+async def test_run_goes_on_after_a_tick_that_failed(pool, monkeypatch):
+    seen = []
+
+    async def flaky(pool_, contents, now):
+        seen.append(now)
+        if len(seen) == 1:
+            raise RuntimeError("boom")
+        return NOTHING
+
+    async def sleep(seconds):
+        pass
+
+    monkeypatch.setattr(worker_main, "tick", flaky)
+    await run(Settings(bot_token="123456:TEST", database_url=pool.conninfo), clock=lambda: B1, sleep=sleep, ticks=2)
+    assert seen == [B1, B1]
+
+
+async def test_the_harness_ticks_at_its_clock(harness):
+    await make_learner(harness.pool, harness.content, tg_user_id=1001, chat_id=1001)  # notified_day 0: day 1 is due
+    assert (await harness.tick()).questions == 1
+    assert await harness.drain() == 1
+    assert Ans(s=1, o=0).pack() in harness.last(1001).buttons

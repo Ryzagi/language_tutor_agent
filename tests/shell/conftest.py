@@ -22,6 +22,7 @@ from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from psycopg_pool import AsyncConnectionPool
 
+import coach.worker.tick
 from coach import devdb
 from coach.bot.app import Deps, build_dispatcher
 from coach.bot.sender import Sender
@@ -37,6 +38,7 @@ from coach.store import outbox
 from coach.store.content import ContentCache, load_content, replace_content
 from coach.store.db import Pool, open_pool
 from coach.store.learners import Learner, by_id_tx
+from coach.worker.tick import TickStats
 
 T0 = datetime(2026, 12, 7, 6, 0, tzinfo=UTC)  # 07:00 in Berlin
 MIGRATIONS = Path(__file__).resolve().parents[2] / "supabase" / "migrations"
@@ -358,6 +360,10 @@ class Harness:
         while n := await outbox.drain_once(self.pool, self.bot, self.deps.sender, self.clock()):
             sent += n
         return sent
+
+    async def tick(self) -> TickStats:
+        """One worker tick at the harness clock."""
+        return await coach.worker.tick.tick(self.pool, self.deps.contents, self.clock())
 
     def _date(self) -> int:
         return int(self.clock().timestamp())
