@@ -135,7 +135,8 @@ async def enter(tx: LearnerTx, now: datetime) -> list[Out]:
 
 async def serve_next(tx: LearnerTx, now: datetime, *, resend: bool = False) -> list[Out]:
     """What Next and /today (``resend``) give him: the open question, when it was lost on its way or asked for again,
-    else the next one; once the planned set is used up the extras put off, then the day's end."""
+    else the next one; once the planned set is used up the extras put off, then the day's end. During onboarding the
+    end of the first session moves him on to how many questions a day, and later steps show his step again."""
     outs: list[Out] = []
     req = _nb(tx).today.open
     if req is not None:
@@ -165,7 +166,11 @@ async def serve_next(tx: LearnerTx, now: datetime, *, resend: bool = False) -> l
         header = await first_question_header(tx) if tx.learner.notified_day < _nb(tx).day else ""
         return outs + await question_outs(tx, *got, header=header)
     if tx.learner.onboarding_step != "done":  # 3
-        return outs
+        from coach.flow import onboarding
+
+        if tx.learner.onboarding_step == "first_session":
+            return outs + await onboarding.first_session_done(tx, now)
+        return outs + await onboarding.start(tx, now, new=False)  # questions, zone, time: his step again
     if tx.learner.day_card_day < _nb(tx).day:
         return outs + await day_end(tx)
     if resend:
@@ -192,7 +197,8 @@ async def rule(tx: LearnerTx, now: datetime, serial: int) -> list[Out]:
 
 async def answer(tx: LearnerTx, now: datetime, serial: int, option: int, message_id: int) -> list[Out]:
     """His tap on ``option`` (9 for "I don't know") of the question with this serial, in the message ``message_id``:
-    the explanation edited into that message, then the messages the answer's effects bring and the day's end. A tap
+    the explanation edited into that message, then the messages the answer's effects bring and the day's end, or at the
+    end of the first session the next onboarding step. A tap
     on no question of his, on no option of it, or on an older copy of it is an old button; a question answered before
     gets its explanation again and counts once; one neither open today nor kept from yesterday has expired."""
     sent = await stock.get_sent(tx, serial)
@@ -270,8 +276,13 @@ async def answer(tx: LearnerTx, now: datetime, serial: int, option: int, message
     level_changed = any(isinstance(effect, LevelChanged) for effect in effects)
     if sent.purpose is Purpose.LEVEL_UP_CHECK and after.level_up_check is None and not level_changed:
         outs.append(Send(Screen(texts_ru.LEVEL_UP_CHECK_FAILED.format(level=after.level.label))))
-    if any(isinstance(effect, DayComplete) for effect in effects) and tx.learner.onboarding_step == "done":
-        outs += await day_end(tx)
+    if any(isinstance(effect, DayComplete) for effect in effects):
+        if tx.learner.onboarding_step == "first_session":
+            from coach.flow import onboarding
+
+            outs += await onboarding.first_session_done(tx, now)
+        elif tx.learner.onboarding_step == "done":
+            outs += await day_end(tx)
     return outs
 
 

@@ -10,14 +10,14 @@ from typing import TYPE_CHECKING
 from aiogram import Bot, F, Router
 from aiogram.enums import ChatMemberStatus
 from aiogram.exceptions import TelegramAPIError
-from aiogram.filters import Command
+from aiogram.filters import Command, CommandStart
 from aiogram.types import CallbackQuery, ChatMemberUpdated, Message
 
-from coach.flow import daily, placement
+from coach.flow import daily, onboarding, placement
 from coach.flow.out import Out, Toast
 from coach.render import texts_ru
-from coach.render.callbacks import Ans, Later, Next, Plc, Rule
-from coach.store.learners import LearnerTx, learner_tx
+from coach.render.callbacks import Ans, Later, Next, Onb, Plc, Rule
+from coach.store.learners import LearnerTx, NewLearner, learner_tx
 
 if TYPE_CHECKING:
     from coach.bot.app import Deps
@@ -71,14 +71,16 @@ async def _later(tx: LearnerTx, now: datetime) -> list[Out]:
 
 
 async def _today(tx: LearnerTx, now: datetime) -> list[Out]:
-    """/today: the open question sent again, or the next one."""
+    """/today: the open question sent again, or the next one; during onboarding his step again."""
     if tx.learner.onboarding_step != "done":
-        return [Toast(texts_ru.REPLY_PRESS_START)]
+        return await onboarding.start(tx, now, new=False)
     return await daily.serve_next(tx, now, resend=True)
 
 
-async def _typed(tx: LearnerTx, now: datetime) -> list[Out]:
-    """Anything typed that no command takes."""
+async def _typed(tx: LearnerTx, now: datetime, text: str | None) -> list[Out]:
+    """Anything typed that no command takes: his own topic while he is asked for one, else the use-buttons reply."""
+    if tx.learner.waiting_for == "custom_interest" and text is not None:
+        return await onboarding.typed(tx, now, text)
     return [Toast(texts_ru.REPLY_USE_BUTTONS)]
 
 
@@ -113,6 +115,31 @@ def build_router(deps: "Deps") -> Router:
             lambda tx, now: placement.answer(tx, now, callback_data.r, callback_data.q, callback_data.o, message_id),
         )
 
+    async def on_onb(query: CallbackQuery, callback_data: Onb, bot: Bot) -> None:
+        message_id = query.message.message_id if query.message is not None else None
+        await _tap(
+            deps,
+            bot,
+            query,
+            lambda tx, now: onboarding.choose(tx, now, callback_data.k, callback_data.v, message_id=message_id),
+        )
+
+    async def on_start(message: Message, bot: Bot) -> None:
+        """/start: a stranger is signed up and greeted; anyone else gets his current step again."""
+        assert message.from_user is not None  # private chats only
+        now, user = deps.clock(), message.from_user
+        async with learner_tx(deps.pool, deps.contents, user.id, now) as tx:
+            if tx is not None:
+                learner_id = tx.learner.id
+                outs = await daily.enter(tx, now) + await onboarding.start(tx, now, new=False)
+        if tx is None:  # Task 31 puts the beta check here
+            new = NewLearner(chat_id=message.chat.id, language_code=user.language_code)
+            async with learner_tx(deps.pool, deps.contents, user.id, now, create=new) as created:
+                assert created is not None
+                learner_id = created.learner.id
+                outs = await onboarding.start(created, now, new=True)
+        await deps.sender.deliver(bot, message.chat.id, learner_id, outs)  # after the commit
+
     async def on_today(message: Message, bot: Bot) -> None:
         await _say(deps, bot, message, _today)
 
@@ -130,13 +157,15 @@ def build_router(deps: "Deps") -> Router:
                 tx.event("unblocked")  # daily.enter clears blocked_at on his next action
 
     async def on_text(message: Message, bot: Bot) -> None:
-        await _say(deps, bot, message, _typed)
+        await _say(deps, bot, message, lambda tx, now: _typed(tx, now, message.text))
 
     router.callback_query.register(on_ans, Ans.filter())
     router.callback_query.register(on_next, Next.filter())
     router.callback_query.register(on_later, Later.filter())
     router.callback_query.register(on_rule, Rule.filter())
     router.callback_query.register(on_placement, Plc.filter())
+    router.callback_query.register(on_onb, Onb.filter())
+    router.message.register(on_start, CommandStart())
     router.message.register(on_today, Command("today"))
     router.my_chat_member.register(on_member)
     typed = Router(name="typed")  # after the router's own handlers, so any command wins over typed text
