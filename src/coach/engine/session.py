@@ -91,7 +91,7 @@ def next_request(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[No
             req = _side_slot(nb, *picked) if picked else _main_slot(nb, tmap, overflow=False, rules=rules)
             t = replace(t, served_side=t.served_side + 1)
         if req is not None:
-            return replace(nb, today=replace(t, open=req)), req
+            return _serve(replace(nb, today=t), req)
         nb = replace(nb, today=replace(t, skipped=t.skipped + 1))  # nothing to serve: the target shrinks
 
 

@@ -74,5 +74,7 @@ def _level_up_check_request(nb: Notebook, tmap: ThemeMap) -> ExerciseRequest | N
 
 
 def _serve(nb: Notebook, req: ExerciseRequest) -> tuple[Notebook, ExerciseRequest]:
-    """``nb`` with ``req`` open, and ``req``."""
-    return replace(nb, today=replace(nb.today, open=req)), req
+    """``nb`` with ``req`` open under the next serial, and that stamped request. The only place a serial is issued."""
+    serial = nb.serial + 1
+    req = replace(req, serial=serial)
+    return replace(nb, serial=serial, today=replace(nb.today, open=req)), req

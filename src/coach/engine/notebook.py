@@ -157,6 +157,7 @@ class ExerciseRequest:
     show_rule_card: bool = False
     family: str | None = None  # mistake family, for Purpose.FOCUS
     side_kind: SideKind | None = None
+    serial: int = field(default=0, compare=False)  # issued by the engine when it opens the request; equality ignores it
 
 
 @dataclass(frozen=True)
@@ -167,6 +168,7 @@ class Answer:
     chosen_tag: str | None = None  # specific tag of the wrong option he chose; None for right and "I don't know"
     exercise_kind: str | None = None
     late: bool = False  # the tapped question was served on an earlier day (the shell knows which)
+    serial: int | None = None  # the serial of the question he tapped; None checks nothing
 
 
 @dataclass(frozen=True)
@@ -214,6 +216,7 @@ class Notebook:
     absent_days: int = 0  # consecutive finished days with no answer, paused or not
     catching_up: bool = False  # back after 7 or more absent days (paused or not) and still has overdue reviews
     map_finished_told: bool = False
+    serial: int = 0  # the last serial issued
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "progress", MappingProxyType(dict(self.progress)))

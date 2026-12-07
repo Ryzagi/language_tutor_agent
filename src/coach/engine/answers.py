@@ -51,12 +51,13 @@ _LEFT_TO_LEARN = frozenset({ThemeState.IN_PLAN, ThemeState.ACTIVE, ThemeState.PA
 def record_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
     """``nb`` after ``answer``, with the effects to report. An answer to today's question must match the open request,
     and closes it; a late one (``answer.late``) must match yesterday's kept request, counts for learning with today's
-    day number, opens no extras and leaves today's set alone. Any other answer changes nothing: ``nb`` comes back as it
-    is. After the answer has done its work on the theme, in this order: a side slot answered today is remembered, the
-    mistake tag of a wrong option is noted, a finished level moves him up unless the answer has already moved him (one
-    level move per answer), changed level evidence may bring an offer, the answer that finishes today's planned set
-    completes the day, a test-out or level-up check still under way opens its next question, and the end of the map is
-    told once."""
+    day number, opens no extras and leaves today's set alone. An answer that names a serial must name that request's,
+    so a redelivered or stale tap cannot answer a later question. Any other answer changes nothing: ``nb`` comes back
+    as it is. After the answer has done its work on the theme, in this order: a side slot answered today is remembered,
+    the mistake tag of a wrong option is noted, a finished level moves him up unless the answer has already moved him
+    (one level move per answer), changed level evidence may bring an offer, the answer that finishes today's planned
+    set completes the day, a test-out or level-up check still under way opens its next question, and the end of the
+    map is told once."""
     req = nb.today.late if answer.late else nb.today.open
     if req is None or not _answers(answer, req):
         return nb, []
@@ -75,8 +76,10 @@ def record_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules = R
 
 
 def _answers(answer: Answer, req: ExerciseRequest) -> bool:
-    """``answer`` is one to ``req``: of its kind, on its theme. A focus request names no theme, and its answer names
-    the theme of the exercise the shell served."""
+    """``answer`` is one to ``req``: of its kind, on its theme, and under its serial when it names one. A focus request
+    names no theme, and its answer names the theme of the exercise the shell served."""
+    if answer.serial is not None and answer.serial != req.serial:
+        return False
     return KIND_FOR[req.purpose] is answer.kind and (req.purpose is Purpose.FOCUS or req.theme_id == answer.theme_id)
 
 
