@@ -22,10 +22,11 @@ _SIGN_UP_DAY = 1
 
 
 def pick_side(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[SideKind, str] | None:
-    """What the next side slot serves, as (kind, theme id), or (FOCUS, family) for a focus slot: the first candidate of
-    the first step that has one, or None when no step has. The steps: (1) second checks; (2) the floor, a first spot
-    check reserved when the last side slots had none; (3) urgent checks; (4) a due focus slot; (5) first spot checks of
-    prerequisites; (6) due reviews; (7) the other spot checks, first or confirming."""
+    """What the next side slot serves, as (kind, theme id), or (FOCUS, family) for a focus slot: the first candidate,
+    in step order, whose key is not unservable today (the theme id, or ``family:`` and the family for a focus slot),
+    or None when there is none. The steps: (1) second checks; (2) the floor, a first spot check reserved when the last
+    side slots had none; (3) urgent checks; (4) a due focus slot; (5) first spot checks of prerequisites; (6) due
+    reviews; (7) the other spot checks, first or confirming."""
     entries = [(theme, progress_of(nb, theme.id)) for level in Level for theme in tmap.at(level)]
     urgent = _urgent_checks(nb)
     prerequisites = _prerequisite_checks(nb, tmap, rules)
@@ -39,7 +40,7 @@ def pick_side(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[SideK
         _reviews(nb),
         spots,
     )
-    return next((step[0] for step in steps if step), None)
+    return next((choice for step in steps for choice in step if _key(choice) not in nb.today.unservable), None)
 
 
 def remember_side(nb: Notebook, kind: SideKind, rules: Rules = RULES) -> Notebook:
@@ -54,6 +55,12 @@ def remember_side(nb: Notebook, kind: SideKind, rules: Rules = RULES) -> Noteboo
 def drop_urgent(nb: Notebook, theme_id: str) -> Notebook:
     """``nb`` with ``theme_id`` no longer among the urgent checks, however many times it was listed."""
     return replace(nb, urgent_checks=tuple(other for other in nb.urgent_checks if other != theme_id))
+
+
+def _key(choice: _Choice) -> str:
+    """The key ``skip_open`` makes unservable for the request ``choice`` opens."""
+    kind, target = choice
+    return f"family:{target}" if kind is SideKind.FOCUS else target
 
 
 def _second_checks(entries: list[_Entry], day: int) -> list[_Choice]:

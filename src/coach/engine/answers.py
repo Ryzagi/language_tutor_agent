@@ -39,7 +39,7 @@ from coach.engine.plan import _pass_theme, fill_active
 from coach.engine.requests import KIND_FOR
 from coach.engine.reviews import dropped_review, reopen, review, should_reopen
 from coach.engine.rules import RULES, Rules
-from coach.engine.runs import _level_offer, _level_up_check_request, _serve, _up_declined
+from coach.engine.runs import _end_run, _level_offer, _level_up_check_request, _serve, _unseen_above, _up_declined
 from coach.engine.side import drop_urgent, remember_side
 from coach.engine.stuck import is_stuck, pause_stuck
 from coach.engine.tags import family_hits, focus_family, note_hit, owner_trigger, pattern_due
@@ -332,14 +332,17 @@ def _close(nb: Notebook, req: ExerciseRequest, *, late: bool) -> tuple[Notebook,
 
 def _next_in_run(nb: Notebook, tmap: ThemeMap, req: ExerciseRequest, rules: Rules) -> Notebook:
     """``nb`` with the next question open when the answered ``req`` belongs to a test-out or level-up check still
-    under way; a test-out asks on its theme again. A level-up check left with nothing to ask ends as declined."""
+    under way; a test-out asks on its theme again. A level-up check left with no unseen theme ends as declined; one
+    whose unseen themes are all unservable today ends unused (``_end_run``), offered again."""
     if req.purpose is Purpose.TEST_OUT and nb.test_out is not None:
         return _serve(nb, ExerciseRequest(nb.test_out.theme_id, Purpose.TEST_OUT, planned=False))[0]
     if req.purpose is Purpose.LEVEL_UP_CHECK and nb.level_up_check is not None:
         following = _level_up_check_request(nb, tmap)
-        if following is None:
-            return _up_declined(nb, rules)
-        return _serve(nb, following)[0]
+        if following is not None:
+            return _serve(nb, following)[0]
+        if _unseen_above(nb, tmap):
+            return _end_run(nb, req)
+        return _up_declined(nb, rules)
     return nb
 
 

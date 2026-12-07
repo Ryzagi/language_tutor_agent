@@ -29,7 +29,7 @@ from coach.engine.plan import active, fill_active, pending_entry_check, shrink_a
 from coach.engine.requests import main_request, next_main_theme, side_request
 from coach.engine.reviews import drop, keep
 from coach.engine.rules import QUESTIONS_PER_DAY, RULES, Rules
-from coach.engine.runs import _end_run, _level_offer, _level_up_check_request, _serve, _up_declined
+from coach.engine.runs import _end_run, _level_offer, _level_up_check_request, _serve, _unseen_above, _up_declined
 from coach.engine.side import pick_side
 from coach.engine.slots import day_slots, overdue_reviews
 from coach.engine.streak import close_day
@@ -76,7 +76,8 @@ def begin_day(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[Noteb
 def next_request(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[Notebook, ExerciseRequest | None]:
     """``nb`` with the next request of the planned set open, and that request; the open request again while one is
     open; None once the planned set is used up. Main slots come first, then side slots; a side slot with nothing to
-    serve becomes a main slot, and a slot with nothing at all to serve is skipped."""
+    serve becomes a main slot, and a slot with nothing at all to serve is skipped. No slot asks on a key unservable
+    today (``skip_open``): it passes over it, and is skipped when that leaves it nothing, so the day still completes."""
     if nb.today.open is not None:
         return nb, nb.today.open
     while True:
@@ -97,13 +98,16 @@ def next_request(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[No
 
 
 def skip_open(nb: Notebook) -> Notebook:
-    """``nb`` with its open request closed because the stock cannot serve it. A planned one counts as skipped and its
-    slot stays used; an unplanned one leaves the planned set alone, a skipped extra uses up one of the day's extras,
-    and a skipped test-out or level-up check question ends that run without using it up (``_end_run``)."""
+    """``nb`` with its open request closed because the stock cannot serve it. Its key (its theme, or ``family:`` and
+    the family for a focus request) is unservable for the rest of the day: no request on it is opened again until the
+    next day. A planned one counts as skipped and its slot stays used; an unplanned one leaves the planned set alone, a
+    skipped extra uses up one of the day's extras, and a skipped test-out or level-up check question ends that run
+    without using it up (``_end_run``)."""
     req = nb.today.open
     if req is None:
         return nb
-    today = replace(nb.today, open=None)
+    key = f"family:{req.family}" if req.purpose is Purpose.FOCUS else req.theme_id
+    today = replace(nb.today, open=None, unservable=nb.today.unservable | {key})
     if req.planned:
         return replace(nb, today=replace(today, skipped=today.skipped + 1))
     if req.purpose is Purpose.EXTRA:
@@ -113,11 +117,15 @@ def skip_open(nb: Notebook) -> Notebook:
 
 def extras_now(nb: Notebook) -> tuple[Notebook, ExerciseRequest | None]:
     """``nb`` with the next of today's extras open, and that request, served outside the planned set; None while a
-    question is open or when no extras are left. The answer, not this, uses the extra up."""
+    question is open or when no extras are left. The answer, not this, uses the extra up. On a theme unservable today
+    (``skip_open``) the extras left are dropped and None comes back; the theme stays set, so no later miss earns
+    extras again that day."""
     t = nb.today
     if t.open is not None or t.extras_left == 0:
         return nb, None
     assert t.extras_theme is not None
+    if t.extras_theme in t.unservable:
+        return replace(nb, today=replace(t, extras_left=0)), None
     return _serve(nb, ExerciseRequest(t.extras_theme, Purpose.EXTRA, planned=False, avoid_kind=t.extras_avoid_kind))
 
 
@@ -132,15 +140,20 @@ def extras_later(nb: Notebook) -> Notebook:
 def one_more(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[Notebook, ExerciseRequest | None]:
     """``nb`` with a "one more" question open, and that request, served outside the planned set: the most overdue
     review first, else in turn his active themes that have had a main answer, so a theme's first exercise always comes
-    from a planned slot, which checks its prerequisites first and counts as level evidence. None while a question is
-    open, once ``one_more_max`` are used today, or with nothing to serve. The answer, not this, uses one up."""
+    from a planned slot, which checks its prerequisites first and counts as level evidence. A theme unservable today
+    (``skip_open``) is left out of both. None while a question is open, once ``one_more_max`` are used today, or with
+    nothing to serve. The answer, not this, uses one up."""
     t = nb.today
     if t.open is not None or t.one_more_used >= rules.one_more_max:
         return nb, None
-    overdue = overdue_reviews(nb)
+    overdue = [theme_id for theme_id in overdue_reviews(nb) if theme_id not in t.unservable]
     if overdue:
         return _serve(nb, ExerciseRequest(overdue[0], Purpose.REVIEW, planned=False))
-    eligible = [theme_id for theme_id in active(nb) if progress_of(nb, theme_id).main_answers > 0]
+    eligible = [
+        theme_id
+        for theme_id in active(nb)
+        if theme_id not in t.unservable and progress_of(nb, theme_id).main_answers > 0
+    ]
     if not eligible:
         return nb, None
     theme_id = eligible[(nb.day + t.served_main + t.one_more_used) % len(eligible)]
@@ -151,10 +164,10 @@ def start_test_out(
     nb: Notebook, tmap: ThemeMap, theme_id: str, rules: Rules = RULES
 ) -> tuple[Notebook, ExerciseRequest | None]:
     """``nb`` with a test-out of ``theme_id`` under way, its one attempt used and its first question open, and that
-    request, served outside the planned set. None while a question is open or when the theme may not be tested out.
-    ``tmap`` and ``rules`` are not used."""
+    request, served outside the planned set. None, with ``nb`` itself, while a question is open, when the theme may not
+    be tested out, or when it is unservable today (``skip_open``). ``tmap`` and ``rules`` are not used."""
     p = progress_of(nb, theme_id)
-    if nb.today.open is not None or not testout.allowed(p):
+    if nb.today.open is not None or theme_id in nb.today.unservable or not testout.allowed(p):
         return nb, None
     nb = replace(with_progress(nb, replace(p, test_out_used=True)), test_out=TestOut(theme_id))
     return _serve(nb, ExerciseRequest(theme_id, Purpose.TEST_OUT, planned=False))
@@ -206,8 +219,9 @@ def answer_level_up_offer(
     """``nb`` after he answered the level-up check offer, and the check's first question, served outside the planned
     set. Declining ends the check and quiets the Up counter for ``quiet_days``, serving nothing. Accepting opens the
     check's first question; with nothing in the level above to ask, it counts as declining. ``nb`` itself comes back
-    with no check offered (an old tap), on declining while the check's question is open, and on accepting while any
-    question is open."""
+    with no check offered (an old tap), on declining while the check's question is open, on accepting while any
+    question is open, and on accepting when the level above still has unseen themes but each is unservable today
+    (``skip_open``): the offer stands."""
     if nb.level_up_check is None:
         return nb, None
     if not accept:
@@ -217,9 +231,11 @@ def answer_level_up_offer(
     if nb.today.open is not None:
         return nb, None
     req = _level_up_check_request(nb, tmap)
-    if req is None:
-        return _up_declined(nb, rules), None
-    return _serve(nb, req)
+    if req is not None:
+        return _serve(nb, req)
+    if _unseen_above(nb, tmap):
+        return nb, None
+    return _up_declined(nb, rules), None
 
 
 def after_pass(nb: Notebook, theme_id: str, repeat: bool) -> Notebook:
@@ -279,20 +295,24 @@ def _placed(theme_id: str, state: ThemeState) -> ThemeProgress:
 def _finish_day(nb: Notebook, rules: Rules) -> tuple[Notebook, ExerciseRequest | None, list[Effect]]:
     """``nb`` with its day closed, the planned request still open (kept for a late answer), and the streak change. A
     day with no answer adds a missed day unless he is paused, and an absent day either way; ``absence_reset_days``
-    absent days clear the level counters. An unplanned open request is dropped and its run ends unused."""
+    absent days clear the level counters. A day the stock could not serve at all (every planned slot skipped, nothing
+    answered) is neither missed nor absent: both counts and the level counters stay as they were. An unplanned open
+    request is dropped and its run ends unused."""
     t = nb.today
     completed = t.answered + t.skipped >= t.main_slots + t.side_slots
     streak, used, broken = close_day(nb.streak, completed=completed, day=nb.day, paused=nb.paused, rules=rules)
     effects: list[Effect] = [StreakChanged(streak.current, used, broken)] if streak != nb.streak else []
+    nb = replace(nb, streak=streak)
     silent = t.answered == 0
-    absent = nb.absent_days + 1 if silent else 0
-    nb = replace(
-        nb,
-        streak=streak,
-        missed_days=nb.missed_days + 1 if silent and not nb.paused else 0,
-        absent_days=absent,
-        counters=cleared(nb.counters) if absent >= rules.absence_reset_days else nb.counters,
-    )
+    unserved = silent and t.skipped >= t.main_slots + t.side_slots
+    if not unserved:
+        absent = nb.absent_days + 1 if silent else 0
+        nb = replace(
+            nb,
+            missed_days=nb.missed_days + 1 if silent and not nb.paused else 0,
+            absent_days=absent,
+            counters=cleared(nb.counters) if absent >= rules.absence_reset_days else nb.counters,
+        )
     if t.open is None or t.open.planned:
         return nb, t.open, effects
     return _end_run(nb, t.open), None, effects
@@ -324,15 +344,17 @@ def _open_day(nb: Notebook, tmap: ThemeMap, late: ExerciseRequest | None, rules:
 def _main_slot(nb: Notebook, tmap: ThemeMap, *, overflow: bool, rules: Rules = RULES) -> ExerciseRequest | None:
     """The request for a main slot: a pending entry check; else, in an ``overflow`` slot, the most overdue review;
     else the next active theme in turn, after a spot check of its first prerequisite still taken as known; else, with
-    no active theme, the map-finished order. None when there is nothing to serve."""
+    no active theme, the map-finished order. A theme unservable today is passed over. None when there is nothing to
+    serve, also when there are active themes but none is servable today."""
+    unservable = nb.today.unservable
     entry = pending_entry_check(nb, tmap, rules)
-    if entry is not None:
+    if entry is not None and entry not in unservable:
         return ExerciseRequest(entry, Purpose.SPOT_CHECK)
-    if overflow and (overdue := overdue_reviews(nb)):
+    if overflow and (overdue := [theme_id for theme_id in overdue_reviews(nb) if theme_id not in unservable]):
         return ExerciseRequest(overdue[0], Purpose.REVIEW)
     theme_id = next_main_theme(nb)
     if theme_id is None:
-        return _map_finished(nb, tmap)
+        return None if active(nb) else _map_finished(nb, tmap)
     unchecked = _unchecked_prerequisite(nb, tmap, theme_id)
     if unchecked is not None:
         return side_request(SideKind.PREREQ_CHECK, unchecked)
@@ -341,32 +363,46 @@ def _main_slot(nb: Notebook, tmap: ThemeMap, *, overflow: bool, rules: Rules = R
 
 def _unchecked_prerequisite(nb: Notebook, tmap: ThemeMap, theme_id: str) -> str | None:
     """The first prerequisite of ``theme_id`` still taken as known, while the theme has had no main answer; the first
-    theme is exempt (spec §11)."""
+    theme is exempt (spec §11). A prerequisite unservable today is passed over: with none left the theme starts on its
+    own main question, and a later side slot still checks the prerequisite."""
     if theme_id == nb.first_theme or progress_of(nb, theme_id).main_answers != 0:
         return None
     prerequisites = tmap.get(theme_id).prerequisites
-    return next((pid for pid in prerequisites if progress_of(nb, pid).state is ThemeState.ASSUMED_KNOWN), None)
+    return next(
+        (
+            pid
+            for pid in prerequisites
+            if pid not in nb.today.unservable and progress_of(nb, pid).state is ThemeState.ASSUMED_KNOWN
+        ),
+        None,
+    )
 
 
 def _map_finished(nb: Notebook, tmap: ThemeMap) -> ExerciseRequest | None:
     """A review for a main slot with no active theme (spec §11): the repeating theme due first, brought forward; else
     the passed theme owning his most frequent mistake tag; else the dropped and retired themes in turn, the highest
-    level first, then in map order. None when no theme has passed."""
+    level first, then in map order. A theme unservable today is left out of all three. None when no theme has passed,
+    or none that has is servable today."""
+    unservable = nb.today.unservable
     due_first = min(
-        ((p.review_due, p.theme_id) for p in nb.progress.values() if p.state is ThemeState.PASSED_REPEATING),
+        (
+            (p.review_due, p.theme_id)
+            for p in nb.progress.values()
+            if p.state is ThemeState.PASSED_REPEATING and p.theme_id not in unservable
+        ),
         default=None,
     )
     if due_first is not None:
         return ExerciseRequest(due_first[1], Purpose.REVIEW)
     tag = top_tag(nb)
     owner = tmap.owner(tag) if tag is not None else None
-    if owner is not None and progress_of(nb, owner).state in PASSED_STATES:
+    if owner is not None and owner not in unservable and progress_of(nb, owner).state in PASSED_STATES:
         return ExerciseRequest(owner, Purpose.REVIEW)
     top_down = [
         theme.id
         for level in reversed(Level)
         for theme in tmap.at(level)
-        if progress_of(nb, theme.id).state in _DROPPED_OR_RETIRED
+        if theme.id not in unservable and progress_of(nb, theme.id).state in _DROPPED_OR_RETIRED
     ]
     if not top_down:
         return None

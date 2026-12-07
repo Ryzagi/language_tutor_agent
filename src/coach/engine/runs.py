@@ -56,21 +56,27 @@ def _up_declined(nb: Notebook, rules: Rules) -> Notebook:
 
 
 def _level_up_check_request(nb: Notebook, tmap: ThemeMap) -> ExerciseRequest | None:
-    """The next question of the level-up check: with k questions asked, the k-th unseen theme of the level above his,
-    in map order, from the first again when there are fewer unseen themes than questions; None when there is none. A
-    theme is unseen when it has not passed and has had no main answer. A check's own answers do neither, but a late
-    main answer given while its question is open can take the last one (``_next_in_run`` then ends the check)."""
+    """The next question of the level-up check: with k questions asked, the k-th of the unseen themes of the level
+    above his (``_unseen_above``) not unservable today, from the first again when there are fewer of them than
+    questions; None when there is none. Callers tell the two cases apart with ``_unseen_above``."""
+    servable = [theme_id for theme_id in _unseen_above(nb, tmap) if theme_id not in nb.today.unservable]
+    if not servable:
+        return None
+    assert nb.level_up_check is not None
+    return ExerciseRequest(servable[nb.level_up_check.asked % len(servable)], Purpose.LEVEL_UP_CHECK, planned=False)
+
+
+def _unseen_above(nb: Notebook, tmap: ThemeMap) -> list[str]:
+    """The unseen themes of the level above his, in map order. A theme is unseen when it has not passed and has had no
+    main answer. A check's own answers do neither, but a late main answer given while its question is open can take
+    the last one (``_next_in_run`` then ends the check)."""
     up = above(nb.level)
     assert up is not None
-    unseen = [
+    return [
         p.theme_id
         for p in (progress_of(nb, theme.id) for theme in tmap.at(up))
         if p.state not in PASSED_STATES and p.main_answers == 0
     ]
-    if not unseen:
-        return None
-    assert nb.level_up_check is not None
-    return ExerciseRequest(unseen[nb.level_up_check.asked % len(unseen)], Purpose.LEVEL_UP_CHECK, planned=False)
 
 
 def _serve(nb: Notebook, req: ExerciseRequest) -> tuple[Notebook, ExerciseRequest]:

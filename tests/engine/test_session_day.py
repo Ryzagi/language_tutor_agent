@@ -431,7 +431,7 @@ def test_skip_open_drops_the_slot_and_the_day_still_counts():
     nb = skip_open(nb)
     assert (nb.today.open, nb.today.skipped, nb.today.served_main) == (None, 1, 1)
     nb, reqs = serve(nb, 3)
-    assert len(reqs) == 2
+    assert (len(reqs), nb.today.skipped) == (0, 3)  # day 1's only theme is unservable for the rest of the day
     assert next_request(nb, TMAP)[1] is None
     _, effects = begin_day(nb, TMAP)
     assert effects == [StreakChanged(current=1, freeze_used=False, broken=False)]
@@ -443,7 +443,8 @@ def test_skip_open_closes_an_unplanned_request_outside_the_planned_set(purpose, 
     unplanned = ExerciseRequest("b1-present-perfect", purpose, planned=False)
     nb = replace(nb, today=replace(nb.today, open=unplanned, extras_theme="b1-present-perfect", extras_left=2))
     after = skip_open(nb)
-    assert after.today == replace(nb.today, open=None, extras_left=extras_left)  # nothing skipped
+    unservable = frozenset({"b1-present-perfect"})  # nothing skipped; the theme is unservable today
+    assert after.today == replace(nb.today, open=None, extras_left=extras_left, unservable=unservable)
 
 
 @pytest.mark.parametrize(
@@ -465,5 +466,6 @@ def test_skip_open_ends_a_run_it_cannot_serve_without_using_it_up(request_, run)
     nb = learner(tried, **run)
     after = skip_open(replace(nb, today=replace(nb.today, open=request_)))
     check = LevelUpCheck() if "level_up_check" in run else None  # a check cut short is offered again
-    assert (after.today, after.test_out, after.level_up_check) == (nb.today, None, check)
+    today = replace(nb.today, unservable=frozenset({request_.theme_id}))
+    assert (after.today, after.test_out, after.level_up_check) == (today, None, check)
     assert progress_of(after, "b1-conditionals").test_out_used is False

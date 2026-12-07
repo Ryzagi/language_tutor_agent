@@ -34,9 +34,9 @@ _SIDE_PURPOSE = {
 
 
 def next_main_theme(nb: Notebook) -> str | None:
-    """The active theme the next main slot serves, taking the active themes in turn; each day's turn starts one theme
-    further on. None when no theme is active."""
-    themes = active(nb)
+    """The active theme the next main slot serves, taking in turn the active themes not unservable today; each day's
+    turn starts one theme further on. None when no active theme is servable today."""
+    themes = [theme_id for theme_id in active(nb) if theme_id not in nb.today.unservable]
     if not themes:
         return None
     return themes[(nb.day + nb.today.served_main) % len(themes)]

@@ -187,6 +187,7 @@ class DayState:
     extras_deferred: bool = False
     extras_avoid_kind: str | None = None
     one_more_used: int = 0
+    unservable: frozenset[str] = frozenset()  # keys skip_open closed today: a theme id, or "family:<family>"
 
 
 @dataclass(frozen=True)
