@@ -1,16 +1,19 @@
-"""Onboarding (§7): the greeting, his interests, his level by one of three paths, the first session, then how many
-questions a day. A tap counts only while he is on its step, so a tap on a passed step, or one redelivered, is an old
-button. /start and /today show his current step again; onboarding never creates a notebook when he has one.
+"""Onboarding (§7): the greeting, his interests, his level by one of three paths, the first session, how many
+questions a day, his time zone and his daily time. A tap counts only while he is on its step, so a tap on a passed
+step, or one redelivered, is an old button. /start, /today and the follow-up's button show his current step again;
+onboarding never creates a notebook when he has one.
 
 Every engine call on his notebook assigns ``tx.nb`` and is logged under its own name."""
 
 import html
-from datetime import datetime
+from datetime import datetime, time
+from zoneinfo import ZoneInfo
 
 from coach.content.model import INTERESTS
 from coach.engine.levels import Level
-from coach.engine.session import new_notebook
-from coach.flow import daily
+from coach.engine.notebook import Notebook
+from coach.engine.session import new_notebook, set_questions
+from coach.flow import daily, days
 from coach.flow import placement as placement_flow
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import texts_ru
@@ -23,12 +26,40 @@ _WAITING_CUSTOM = "custom_interest"  # waiting_for while his own topic is asked 
 _DECLARABLE = tuple(level.label for level in Level if Level.A1 <= level <= Level.C1)  # no C2 (§7, §10)
 _QUESTIONS = ("1", "3", "5", "10")
 _RECOMMENDED = frozenset({"3", "5"})
-_KEYS: dict[str, tuple[str, tuple[str, ...]]] = {  # an Onb key: the step it counts on and its values
-    "greeting": ("greeting", ("go",)),
-    "interests": ("interests", (*INTERESTS, _CUSTOM, "done")),
-    "level": ("level", ("beginner", "know", "unsure")),
-    "declared": ("declared", _DECLARABLE),
-    "check": ("declared", ("1", "0")),
+_CITIES = {  # the zones he picks from, by UTC offset, and the city each one's button names
+    "America/New_York": texts_ru.CITY_NEW_YORK,
+    "Europe/London": texts_ru.CITY_LONDON,
+    "Europe/Berlin": texts_ru.CITY_BERLIN,
+    "Europe/Riga": texts_ru.CITY_RIGA,
+    "Asia/Jerusalem": texts_ru.CITY_JERUSALEM,
+    "Europe/Moscow": texts_ru.CITY_MOSCOW,
+    "Europe/Istanbul": texts_ru.CITY_ISTANBUL,
+    "Asia/Tbilisi": texts_ru.CITY_TBILISI,
+    "Asia/Yerevan": texts_ru.CITY_YEREVAN,
+    "Asia/Dubai": texts_ru.CITY_DUBAI,
+    "Europe/Samara": texts_ru.CITY_SAMARA,
+    "Asia/Yekaterinburg": texts_ru.CITY_YEKATERINBURG,
+    "Asia/Almaty": texts_ru.CITY_ALMATY,
+    "Asia/Novosibirsk": texts_ru.CITY_NOVOSIBIRSK,
+    "Asia/Irkutsk": texts_ru.CITY_IRKUTSK,
+    "Asia/Vladivostok": texts_ru.CITY_VLADIVOSTOK,
+}
+ZONES: tuple[str, ...] = tuple(_CITIES)  # in page order, eight to a page
+_ZONES_PER_PAGE = 8
+_PAGES = {"p1": 1, "p2": 2}
+_TIMES = frozenset(f"{h:02d}{m:02d}" for h in range(24) for m in range(60))  # HHMM
+_GRID = tuple(f"{h:02d}{m:02d}" for h in range(24) for m in (0, 30))  # another time: the half hours
+_GRID_PER_ROW = 6
+_KEYS: dict[str, tuple[str, frozenset[str]]] = {  # an Onb key: the step it counts on and its values
+    "greeting": ("greeting", frozenset({"go"})),
+    "interests": ("interests", frozenset({*INTERESTS, _CUSTOM, "done"})),
+    "level": ("level", frozenset({"beginner", "know", "unsure"})),
+    "declared": ("declared", frozenset(_DECLARABLE)),
+    "check": ("declared", frozenset({"1", "0"})),
+    "questions": ("questions", frozenset(_QUESTIONS)),
+    "fast": ("questions", frozenset({"1", "0"})),
+    "zone": ("zone", frozenset({*ZONES, *_PAGES})),
+    "time": ("time", _TIMES | {"grid"}),
 }
 _INTEREST_LABELS = {
     "general": texts_ru.INTEREST_GENERAL,
@@ -54,15 +85,15 @@ async def start(tx: LearnerTx, now: datetime, *, new: bool) -> list[Out]:
         return await placement_flow.resume(tx, now)
     if step in ("first_session", "done"):
         return await daily.serve_next(tx, now, resend=True)
-    return [Send(_screen(tx.learner))]
+    return [Send(_screen(tx.learner, now))]
 
 
 async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_id: int | None = None) -> list[Out]:
     """His tap on the button ``key``/``value`` in the message ``message_id``. A tap off his step, with a value the key
     does not list, or on the test offer before he named a level, is an old button and changes nothing. A step change
-    sends the new step's screen; an interest toggle edits the tapped message."""
+    sends the new step's screen; an interest toggle, a page of zones and the grid of times edit the tapped message."""
     learner = tx.learner
-    step, values = _KEYS.get(key, ("", ()))
+    step, values = _KEYS.get(key, ("", frozenset()))
     if step != learner.onboarding_step or value not in values or (key == "check" and learner.declared_level is None):
         return [Toast(texts_ru.TOAST_OLD_BUTTON)]
     if (key, value) == ("interests", "done") and not learner.interests:
@@ -71,16 +102,18 @@ async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_
     if (key, value) != ("interests", _CUSTOM):
         tx.update(waiting_for=None)
     if key == "greeting":
-        return _to_step(tx, "interests")
+        return _to_step(tx, "interests", now)
     if key == "interests":
-        return _interest(tx, value, message_id)
+        return _interest(tx, value, message_id, now)
+    if key in ("questions", "fast", "zone", "time"):
+        return await _schedule(tx, now, key, value, message_id)
     if (key, value) == ("level", "beginner"):
         return await _first_session(tx, now, Level.A0, texts_ru.ONB_RESULT_BEGINNER)
     if (key, value) == ("level", "know"):
-        return _to_step(tx, "declared")
+        return _to_step(tx, "declared", now)
     if key == "declared":
         tx.update(declared_level=Level[value])
-        return [Send(_screen(tx.learner))]  # the test offer
+        return [Send(_screen(tx.learner, now))]  # the test offer
     if (key, value) in (("level", "unsure"), ("check", "1")):
         return await placement_flow.begin(tx, now)  # begin moves him to the placement step itself
     declared = learner.declared_level  # check/0, refused above while he has named no level
@@ -99,13 +132,45 @@ async def typed(tx: LearnerTx, now: datetime, text: str) -> list[Out]:
     )
     if tx.learner.onboarding_step != "interests":
         return []
-    return [Send(_screen(tx.learner))]
+    return [Send(_screen(tx.learner, now))]
 
 
 async def first_session_done(tx: LearnerTx, now: datetime) -> list[Out]:
     """The first session's planned questions are used up: on to how many questions a day."""
     tx.update(onboarding_at=now)
-    return _to_step(tx, "questions")
+    return _to_step(tx, "questions", now)
+
+
+async def _schedule(tx: LearnerTx, now: datetime, key: str, value: str, message_id: int | None) -> list[Out]:
+    """A tap on the last three steps: how many questions a day (1 first offers the fast start), his zone, his time.
+    The time ends onboarding, followed by day 1's card once its planned set is used up."""
+    if (key, value) == ("questions", "1"):
+        rows = ((_button(texts_ru.FAST_YES, "fast", "1"),), (_button(texts_ru.FAST_NO, "fast", "0"),))
+        return [Send(Screen(texts_ru.ONB_FAST_START, rows))]
+    if key in ("questions", "fast"):
+        n, fast_start = (1, value == "1") if key == "fast" else (int(value), False)
+        tx.nb = set_questions(_nb(tx), n, fast_start=fast_start)
+        tx.call("set_questions", n=n, fast_start=fast_start)
+        return _to_step(tx, "zone", now)
+    if key == "zone" and value in _PAGES:
+        return [_in_place(_zone_page(_PAGES[value], now), message_id)]
+    if key == "zone":
+        tx.update(zone=value)
+        return _to_step(tx, "time", now)
+    if value == "grid":
+        buttons = [_button(f"{hhmm[:2]}:{hhmm[2:]}", "time", hhmm) for hhmm in _GRID]
+        grid = tuple(tuple(buttons[i : i + _GRID_PER_ROW]) for i in range(0, len(buttons), _GRID_PER_ROW))
+        return [_in_place(Screen(texts_ru.ONB_TIME_GRID, grid), message_id)]
+    zone = tx.learner.zone
+    assert zone is not None, "the time step comes after the zone step"
+    local = time(int(value[:2]), int(value[2:]))
+    await days.reschedule(tx, local, zone, now)
+    _set_step(tx, "done")
+    outs: list[Out] = [Send(Screen(texts_ru.ONB_DONE.format(time=local.strftime("%H:%M"))))]
+    t = _nb(tx).today
+    if t.open is None and t.served_main + t.served_side >= t.main_slots + t.side_slots:
+        outs += await daily.day_end(tx)
+    return outs
 
 
 async def _first_session(tx: LearnerTx, now: datetime, level: Level, text: str) -> list[Out]:
@@ -115,29 +180,42 @@ async def _first_session(tx: LearnerTx, now: datetime, level: Level, text: str) 
         raise RuntimeError("onboarding never replaces a notebook")
     tx.nb = new_notebook(level, tx.content.tmap)
     tx.call("new_notebook", level=int(level), marks={})
-    tx.update(onboarding_step="first_session")
-    tx.event("onboarding_step", step="first_session")
+    _set_step(tx, "first_session")
     return [Send(Screen(text)), *await daily.serve_next(tx, now)]
 
 
-def _to_step(tx: LearnerTx, step: str) -> list[Out]:
-    """Move him on to ``step``, logged, and send its screen."""
+def _nb(tx: LearnerTx) -> Notebook:
+    assert tx.nb is not None, "the steps after the first session find his notebook"
+    return tx.nb
+
+
+def _set_step(tx: LearnerTx, step: str) -> None:
+    """Move him on to ``step``, logged."""
     tx.update(onboarding_step=step)
     tx.event("onboarding_step", step=step)
-    return [Send(_screen(tx.learner))]
 
 
-def _interest(tx: LearnerTx, value: str, message_id: int | None) -> list[Out]:
+def _to_step(tx: LearnerTx, step: str, now: datetime) -> list[Out]:
+    """Move him on to ``step``, logged, and send its screen."""
+    _set_step(tx, step)
+    return [Send(_screen(tx.learner, now))]
+
+
+def _in_place(screen: Screen, message_id: int | None) -> Out:
+    """``screen`` edited into the tapped message, or sent when that message is out of reach."""
+    return Send(screen) if message_id is None else Edit(message_id, screen)
+
+
+def _interest(tx: LearnerTx, value: str, message_id: int | None, now: datetime) -> list[Out]:
     """A tap on the interests screen: Done moves on, his own topic is asked for, and any other interest is picked or
     unpicked in the tapped message."""
     if value == "done":
-        return _to_step(tx, "level")
+        return _to_step(tx, "level", now)
     if value == _CUSTOM:
         tx.update(waiting_for=_WAITING_CUSTOM)
         return [Send(Screen(texts_ru.ONB_CUSTOM_PROMPT))]
     tx.update(interests=_ordered(set(tx.learner.interests) ^ {value}))
-    screen = _screen(tx.learner)
-    return [Send(screen) if message_id is None else Edit(message_id, screen)]
+    return [_in_place(_screen(tx.learner, now), message_id)]
 
 
 def _ordered(picked: set[str]) -> tuple[str, ...]:
@@ -145,8 +223,8 @@ def _ordered(picked: set[str]) -> tuple[str, ...]:
     return tuple(name for name in (*INTERESTS, _CUSTOM) if name in picked)
 
 
-def _screen(learner: Learner) -> Screen:
-    """The screen of his current onboarding step."""
+def _screen(learner: Learner, now: datetime) -> Screen:
+    """The screen of his current onboarding step; the zones and the time show the clock at ``now``."""
     step = learner.onboarding_step
     if step == "greeting":
         return Screen(texts_ru.ONB_GREETING, ((_button(texts_ru.ONB_GO, "greeting", "go"),),))
@@ -164,6 +242,17 @@ def _screen(learner: Learner) -> Screen:
     if step == "questions":
         text = "\n\n".join([texts_ru.ONB_QUESTIONS, "\n".join(_PACES)])
         return Screen(text, (tuple(_button(_questions_label(n), "questions", n) for n in _QUESTIONS),))
+    if step == "zone":
+        return _zone_page(1, now)
+    if step == "time":
+        assert learner.zone is not None, "the time step comes after the zone step"
+        clock = now.astimezone(ZoneInfo(learner.zone))
+        shown = clock.strftime("%H:%M")
+        rows = (
+            (_button(texts_ru.TIME_YES.format(time=shown), "time", clock.strftime("%H%M")),),
+            (_button(texts_ru.TIME_OTHER, "time", "grid"),),
+        )
+        return Screen(texts_ru.ONB_TIME.format(time=shown), rows)
     raise ValueError(f"the onboarding step {step!r} has no screen of its own")
 
 
@@ -178,6 +267,20 @@ def _interests_screen(learner: Learner) -> Screen:
     done = _button(texts_ru.ONB_INTERESTS_DONE, "interests", "done")
     rows = tuple(tuple(built_in[i : i + 2]) for i in range(0, len(built_in), 2))
     return Screen("\n\n".join(parts), (*rows, (custom,), (done,)))
+
+
+def _zone_page(page: int, now: datetime) -> Screen:
+    """Page 1 or 2 of the zones, two to a row, each showing its clock at ``now``, then the button to the other page."""
+    zones = ZONES[(page - 1) * _ZONES_PER_PAGE : page * _ZONES_PER_PAGE]
+    buttons = [_button(_zone_label(zone, now), "zone", zone) for zone in zones]
+    other = _button(texts_ru.ZONE_MORE, "zone", "p2") if page == 1 else _button(texts_ru.ZONE_BACK, "zone", "p1")
+    rows = tuple(tuple(buttons[i : i + 2]) for i in range(0, len(buttons), 2))
+    return Screen(texts_ru.ONB_ZONE, (*rows, (other,)))
+
+
+def _zone_label(zone: str, now: datetime) -> str:
+    clock = now.astimezone(ZoneInfo(zone)).strftime("%H:%M")
+    return texts_ru.ZONE_BUTTON.format(time=clock, city=_CITIES[zone])
 
 
 def _declared_screen(declared: Level | None) -> Screen:

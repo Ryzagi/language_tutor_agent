@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from aiogram import Bot, Dispatcher, Router
-from aiogram.types import CallbackQuery
+from aiogram.types import BotCommand, CallbackQuery
 
 from coach.bot.handlers import build_router
 from coach.bot.sender import Sender
@@ -38,3 +38,16 @@ def build_dispatcher(deps: Deps) -> Dispatcher:
     catch_all.callback_query.register(on_old_button)
     dp.include_router(catch_all)
     return dp
+
+
+async def set_commands(bot: Bot) -> None:
+    """The bot's command menu (§17), in this order, for every chat."""
+    commands = [
+        ("start", texts_ru.CMD_START),
+        ("today", texts_ru.CMD_TODAY),
+        ("plan", texts_ru.CMD_PLAN),
+        ("stats", texts_ru.CMD_STATS),
+        ("profile", texts_ru.CMD_PROFILE),
+        ("help", texts_ru.CMD_HELP),
+    ]
+    await bot.set_my_commands([BotCommand(command=command, description=text) for command, text in commands])

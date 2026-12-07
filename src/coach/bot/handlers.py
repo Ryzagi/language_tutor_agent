@@ -16,7 +16,7 @@ from aiogram.types import CallbackQuery, ChatMemberUpdated, Message
 from coach.flow import daily, onboarding, placement
 from coach.flow.out import Out, Toast
 from coach.render import texts_ru
-from coach.render.callbacks import Ans, Later, Next, Onb, Plc, Rule
+from coach.render.callbacks import Ans, Later, Misc, Next, Onb, Plc, Rule
 from coach.store.learners import LearnerTx, NewLearner, learner_tx
 
 if TYPE_CHECKING:
@@ -124,6 +124,10 @@ def build_router(deps: "Deps") -> Router:
             lambda tx, now: onboarding.choose(tx, now, callback_data.k, callback_data.v, message_id=message_id),
         )
 
+    async def on_misc_cont(query: CallbackQuery, callback_data: Misc, bot: Bot) -> None:
+        """The follow-up's button (§7): his onboarding step again."""
+        await _tap(deps, bot, query, lambda tx, now: onboarding.start(tx, now, new=False))
+
     async def on_start(message: Message, bot: Bot) -> None:
         """/start: a stranger is signed up and greeted; anyone else gets his current step again."""
         assert message.from_user is not None  # private chats only
@@ -165,6 +169,7 @@ def build_router(deps: "Deps") -> Router:
     router.callback_query.register(on_rule, Rule.filter())
     router.callback_query.register(on_placement, Plc.filter())
     router.callback_query.register(on_onb, Onb.filter())
+    router.callback_query.register(on_misc_cont, Misc.filter(F.k == "cont"))
     router.message.register(on_start, CommandStart())
     router.message.register(on_today, Command("today"))
     router.my_chat_member.register(on_member)
