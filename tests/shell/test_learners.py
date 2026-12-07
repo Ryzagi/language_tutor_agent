@@ -7,7 +7,7 @@ from typing import Any
 import pytest
 
 from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
-from coach.content.model import ThemeInfo
+from coach.content.model import RuleCard, ThemeInfo
 from coach.engine.codec import CODEC_VERSION
 from coach.engine.levels import Level
 from coach.engine.notebook import Answer, AnswerKind, Outcome
@@ -215,7 +215,8 @@ async def test_an_older_notebook_is_adopted_once_and_a_stale_process_sees_the_ne
     async with learner_tx(pool, stale, 1001, T0) as tx:  # this process now holds the old content
         assert tx is not None and tx.content.map_version == content.map_version
     themes, families = fixture_themes()
-    new_theme = ThemeInfo(Theme("b1-new-theme", Level.B1, 8), "new theme ru", "New theme", "A rule.")
+    card = RuleCard("A rule.", None, ("It *is* new.", "They *are* new."), None)
+    new_theme = ThemeInfo(Theme("b1-new-theme", Level.B1, 8), "new theme ru", "New theme", card)
     async with pool.connection() as conn:
         await replace_content(
             conn, [*themes, new_theme], families, fixture_exercises(themes, per_theme=12), fixture_placement(themes), T0

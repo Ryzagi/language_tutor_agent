@@ -1,12 +1,12 @@
-"""Synthetic fixture content for tests and development: 26 themes from A0 to C2 with their rule cards, generated
-exercises and a placement pool. The rule cards are written for the fixture; every exercise and placement text is made
-up. Sentences, titles and explanations hold ``<``, ``>`` or ``&``, so a screen that shows content without
+"""Synthetic fixture content for tests and development: 26 themes from A0 to C2 with their structured rule cards,
+generated exercises and a placement pool. The rule cards are written for the fixture; every exercise and placement text
+is made up. Sentences, titles and explanations hold ``<``, ``>`` or ``&``, so a screen that shows content without
 ``html.escape`` fails its test."""
 
 from collections.abc import Mapping, Sequence
 from typing import NamedTuple
 
-from coach.content.model import Exercise, ExerciseKind, Option, PlacementQuestion, ThemeInfo
+from coach.content.model import Exercise, ExerciseKind, Option, PlacementQuestion, RuleCard, ThemeInfo
 from coach.engine.levels import Level
 from coach.engine.placement import PlacementItem
 from coach.engine.themes import Risk, Theme
@@ -34,7 +34,7 @@ class _Row(NamedTuple):
     tags: tuple[tuple[str, str], ...]  # (tag, family), sorted by tag
     title_ru: str
     title_en: str
-    rule_card_ru: str
+    rule_card_ru: RuleCard
 
 
 _ROWS = (
@@ -47,9 +47,12 @@ _ROWS = (
         (("be-omitted", "be"),),
         "Глагол to be: am, is & are",
         "To be: am, is & are",
-        "Am, is и are — это глагол to be, «быть». В русском его в настоящем времени пропускают, в английском — нет."
-        " I am tired. She is a doctor. They are at home. Ловушка: «She doctor» или «I tired» — без am, is или are"
-        " так не говорят.",
+        RuleCard(
+            "Am, is и are — это глагол to be, «быть». В русском его в настоящем времени пропускают, в английском — нет.",
+            "I am · he / she / it is · we / you / they are",
+            ("I *am* tired.", "She *is* a doctor.", "They *are* at home."),
+            "«She doctor» или «I tired» — без am, is или are так не говорят.",
+        ),
     ),
     _Row(
         "a0-a-an",
@@ -60,9 +63,13 @@ _ROWS = (
         (("a-for-an", "articles"), ("no-article", "articles")),
         "Артикли a & an",
         "A & an",
-        "Перед одним предметом, о котором говорят впервые, ставь a или an. An — перед гласным звуком: an apple,"
-        " an hour. A — перед согласным звуком: a cat, a university. Ловушка: в русском артиклей нет, поэтому их легко"
-        " забыть («I have cat») или поставить a вместо an.",
+        RuleCard(
+            "Перед одним предметом, о котором говорят впервые, ставь a или an. An — перед гласным звуком, a — перед"
+            " согласным звуком.",
+            "an + гласный звук · a + согласный звук",
+            ("*an* apple, *an* hour", "*a* cat, *a* university"),
+            "В русском артиклей нет, поэтому их легко забыть («I have cat») или поставить a вместо an.",
+        ),
     ),
     _Row(
         "a0-plural-s",
@@ -73,8 +80,12 @@ _ROWS = (
         (("no-plural-s", "noun-forms"),),
         "Множественное число: -s & -es",
         "Plurals: -s & -es",
-        "Если предметов больше одного, к слову обычно добавляется -s или -es: two cats, three boxes, many books."
-        " Ловушка: после числа или many окончание всё равно нужно — «two book» так не говорят.",
+        RuleCard(
+            "Если предметов больше одного, к слову обычно добавляется -s или -es.",
+            "слово + -s / -es",
+            ("two *cats*", "three *boxes*", "many *books*"),
+            "После числа или many окончание всё равно нужно — «two book» так не говорят.",
+        ),
     ),
     _Row(
         "a1-present-simple",
@@ -85,9 +96,12 @@ _ROWS = (
         (("no-third-s", "agreement"),),
         "Present Simple: -s после he, she & it",
         "Present Simple: -s after he, she & it",
-        "Present Simple — для привычек и того, что верно всегда. После he, she и it к глаголу добавляется -s: She"
-        " works here. He likes tea. It rains a lot. Ловушка: «He work» — окончание легко потерять, ведь в других лицах"
-        " его нет.",
+        RuleCard(
+            "Present Simple — для привычек и того, что верно всегда. После he, she и it к глаголу добавляется -s.",
+            "he / she / it + глагол + -s",
+            ("She *works* here.", "He *likes* tea.", "It *rains* a lot."),
+            "«He work» — окончание легко потерять, ведь в других лицах его нет.",
+        ),
     ),
     _Row(
         "a1-do-questions",
@@ -98,9 +112,12 @@ _ROWS = (
         (("no-do", "auxiliary-do"), ("q-word-order", "word-order")),
         "Вопросы & отрицания с do и does",
         "Questions & negatives with do/does",
-        "В вопросах и отрицаниях Present Simple нужен помощник do или does: Do you like coffee? Does she work here?"
-        " I don't know. После does глагол идёт без -s. Ловушка: русский вопрос строится интонацией, поэтому тянет"
-        " сказать «You like coffee?» или «Where you live?».",
+        RuleCard(
+            "В вопросах и отрицаниях Present Simple нужен помощник do или does. После does глагол идёт без -s.",
+            "do / does (+ not) + глагол без -s",
+            ("*Do* you like coffee?", "*Does* she work here?", "I *don't* know."),
+            "Русский вопрос строится интонацией, поэтому тянет сказать «You like coffee?» или «Where you live?».",
+        ),
     ),
     _Row(
         "a1-the",
@@ -111,9 +128,13 @@ _ROWS = (
         (("the-for-a", "articles"),),
         "Артикль the: знакомое & единственное",
         "The: known & one of a kind",
-        "The ставят, когда и ты, и собеседник понимаете, о каком именно предмете речь: о нём уже говорили, он один"
-        " или ясен из ситуации. I saw a dog. The dog was huge. Close the door, please. Ловушка: оставить a там, где"
-        " предмет уже знаком.",
+        RuleCard(
+            "The ставят, когда и ты, и собеседник понимаете, о каком именно предмете речь: о нём уже говорили, он один"
+            " или ясен из ситуации.",
+            None,
+            ("I saw a dog. *The* dog was huge.", "Close *the* door, please."),
+            "Оставить a там, где предмет уже знаком.",
+        ),
     ),
     _Row(
         "a1-there-is",
@@ -124,8 +145,12 @@ _ROWS = (
         (("have-for-there", "literal"),),
         "There is & there are",
         "There is & there are",
-        "There is и there are говорят, что что-то где-то есть: There is a cafe near my house. There are two chairs in"
-        " the room. Ловушка: русское «у нас есть» тянет к have — «Near my house have a cafe» так не говорят.",
+        RuleCard(
+            "There is и there are говорят, что что-то где-то есть.",
+            "there is + один предмет · there are + несколько",
+            ("*There is* a cafe near my house.", "*There are* two chairs in the room."),
+            "Русское «у нас есть» тянет к have — «Near my house have a cafe» так не говорят.",
+        ),
     ),
     _Row(
         "a2-past-simple",
@@ -136,9 +161,13 @@ _ROWS = (
         (("past-form", "tense"),),
         "Past Simple: worked & went",
         "Past Simple: worked & went",
-        "Past Simple — для законченных действий в прошлом. Правильные глаголы получают -ed: worked, played."
-        " Неправильные надо знать: go — went, see — saw, buy — bought. Ловушка: «I goed» или «Yesterday I go» — форма"
-        " прошедшего времени обязательна.",
+        RuleCard(
+            "Past Simple — для законченных действий в прошлом. Правильные глаголы получают -ed, неправильные надо"
+            " знать.",
+            "глагол + -ed · или неправильная форма",
+            ("*worked*, *played*", "go — *went*, see — *saw*, buy — *bought*"),
+            "«I goed» или «Yesterday I go» — форма прошедшего времени обязательна.",
+        ),
     ),
     _Row(
         "a2-past-questions",
@@ -149,8 +178,12 @@ _ROWS = (
         (("did-past", "auxiliary-do"),),
         "Вопросы о прошлом: did & базовая форма",
         "Past questions: did & the base form",
-        "В вопросах и отрицаниях о прошлом нужен did, а глагол остаётся в базовой форме: Did you see it? I didn't go."
-        " Where did she work? Ловушка: двойное прошедшее — «Did you saw?» или «I didn't went».",
+        RuleCard(
+            "В вопросах и отрицаниях о прошлом нужен did, а глагол остаётся в базовой форме.",
+            "did (+ not) + базовая форма",
+            ("*Did* you *see* it?", "I *didn't go*.", "Where *did* she *work*?"),
+            "Двойное прошедшее — «Did you saw?» или «I didn't went».",
+        ),
     ),
     _Row(
         "a2-comparatives",
@@ -161,8 +194,12 @@ _ROWS = (
         (("more-er", "comparison"),),
         "Сравнение: bigger & more interesting",
         "Comparatives: bigger & more interesting",
-        "Короткие прилагательные сравнивают через -er: bigger, faster, cheaper. Длинные — через more: more"
-        " interesting, more expensive. Ловушка: смешать оба способа — «more bigger».",
+        RuleCard(
+            "Короткие прилагательные сравнивают через -er, длинные — через more.",
+            "короткое + -er · more + длинное",
+            ("*bigger*, *faster*, *cheaper*", "*more interesting*, *more expensive*"),
+            "Смешать оба способа — «more bigger».",
+        ),
     ),
     _Row(
         "a2-time-prepositions",
@@ -173,9 +210,12 @@ _ROWS = (
         (("in-for-on", "prepositions"),),
         "In, on & at со временем",
         "In, on & at for time",
-        "At — для точного времени: at 5 o'clock, at night. On — для дней и дат: on Monday, on May 5th. In — для"
-        " месяцев, лет и частей дня: in July, in 2020, in the morning. Ловушка: русское «в» тянет к in — «in Monday»"
-        " так не говорят.",
+        RuleCard(
+            "At — для точного времени, on — для дней и дат, in — для месяцев, лет и частей дня.",
+            "at + время · on + день · in + месяц, год",
+            ("*at* 5 o'clock, *at* night", "*on* Monday, *on* May 5th", "*in* July, *in* 2020, *in* the morning"),
+            "Русское «в» тянет к in — «in Monday» так не говорят.",
+        ),
     ),
     _Row(
         "b1-present-perfect",
@@ -186,9 +226,12 @@ _ROWS = (
         (("ps-for-pp", "tense"),),
         "Present Perfect: опыт & результат",
         "Present Perfect: experience & results",
-        "Present Perfect (have или has + третья форма) связывает прошлое с настоящим: опыт за жизнь и результат,"
-        " который виден сейчас. I have been to London. She has lost her keys. Ловушка: в русском одно прошедшее время,"
-        " поэтому тянет сказать «I was in London» там, где речь об опыте.",
+        RuleCard(
+            "Present Perfect связывает прошлое с настоящим: опыт за жизнь и результат, который виден сейчас.",
+            "have / has + третья форма",
+            ("I *have been* to London.", "She *has lost* her keys."),
+            "В русском одно прошедшее время, поэтому тянет сказать «I was in London» там, где речь об опыте.",
+        ),
     ),
     _Row(
         "b1-perfect-or-past",
@@ -199,9 +242,13 @@ _ROWS = (
         (("pp-past-time", "tense"),),
         "Present Perfect & Past Simple со словами времени",
         "Present Perfect & Past Simple with time words",
-        "Если время названо и оно закончилось — yesterday, last year, in 2019, ago, — нужен Past Simple: I saw him"
-        " yesterday. Если период ещё идёт — today, this week — или время не важно, часто нужен Present Perfect: I have"
-        " seen him today. Ловушка: «I have seen him yesterday».",
+        RuleCard(
+            "Если время названо и оно закончилось — yesterday, last year, in 2019, ago, — нужен Past Simple. Если"
+            " период ещё идёт — today, this week — или время не важно, часто нужен Present Perfect.",
+            None,
+            ("I *saw* him yesterday.", "I *have seen* him today."),
+            "«I have seen him yesterday».",
+        ),
     ),
     _Row(
         "b1-first-conditional",
@@ -212,9 +259,12 @@ _ROWS = (
         (("will-after-if", "tense"),),
         "Первое условное: if & will",
         "First conditional: if & will",
-        "Первое условное — о реальном будущем. После if ставь настоящее время, а will — в другой части: If it rains,"
-        " I will stay home. I'll call you if I have time. Ловушка: в русском «если пойдёт дождь» — будущее, поэтому"
-        " тянет сказать «if it will rain».",
+        RuleCard(
+            "Первое условное — о реальном будущем. После if ставь настоящее время, а will — в другой части.",
+            "if + настоящее время, will + глагол",
+            ("If it *rains*, I *will stay* home.", "*I'll call* you if I *have* time."),
+            "В русском «если пойдёт дождь» — будущее, поэтому тянет сказать «if it will rain».",
+        ),
     ),
     _Row(
         "b1-passive",
@@ -225,8 +275,12 @@ _ROWS = (
         (("passive-no-be", "be"),),
         "Пассив: is made & was built",
         "Passive: is made & was built",
-        "Пассив нужен, когда важно действие, а не тот, кто его делает: be + третья форма. The bridge was built in"
-        " 1900. Cheese is made from milk. Ловушка: потерять be — «The bridge built in 1900».",
+        RuleCard(
+            "Пассив нужен, когда важно действие, а не тот, кто его делает.",
+            "be + третья форма",
+            ("The bridge *was built* in 1900.", "Cheese *is made* from milk."),
+            "Потерять be — «The bridge built in 1900».",
+        ),
     ),
     _Row(
         "b1-used-to",
@@ -237,9 +291,12 @@ _ROWS = (
         (("used-to-now", "tense"),),
         "Used to: привычки & состояния в прошлом",
         "Used to: past habits & states",
-        "Used to + глагол — о привычках и состояниях, которые были раньше, а теперь нет: I used to play football. She"
-        " used to live in Kazan. Ловушка: used to — только о прошлом. О том, что ты делаешь сейчас, говорят без него:"
-        " I usually drink tea.",
+        RuleCard(
+            "Used to + глагол — о привычках и состояниях, которые были раньше, а теперь нет.",
+            "used to + глагол",
+            ("I *used to play* football.", "She *used to live* in Kazan."),
+            "Used to — только о прошлом. О том, что ты делаешь сейчас, говорят без него: I usually drink tea.",
+        ),
     ),
     _Row(
         "b1-verb-patterns",
@@ -250,9 +307,13 @@ _ROWS = (
         (("to-after-enjoy", "verb-patterns"),),
         "Глагол + doing & to do",
         "Verb patterns: doing & to do",
-        "После одних глаголов идёт -ing, после других — to + глагол. Enjoy, finish, mind → doing: I enjoy reading."
-        " Want, decide, hope → to do: I want to read. Ловушка: русский инфинитив тянет к to — «I enjoy to read» так не"
-        " говорят.",
+        RuleCard(
+            "После одних глаголов идёт -ing, после других — to + глагол. Enjoy, finish, mind → doing. Want, decide,"
+            " hope → to do.",
+            "enjoy + doing · want + to do",
+            ("I *enjoy reading*.", "I *want to read*."),
+            "Русский инфинитив тянет к to — «I enjoy to read» так не говорят.",
+        ),
     ),
     _Row(
         "b1-relative-clauses",
@@ -263,8 +324,12 @@ _ROWS = (
         (("what-for-which", "clauses"),),
         "Who, which & that",
         "Relative clauses: who, which & that",
-        "Who — о людях, which — о вещах, that — о тех и других: the man who called, the book which I bought, the film"
-        " that we saw. Ловушка: русское «что» тянет к what — «the book what I bought» так не говорят.",
+        RuleCard(
+            "Who — о людях, which — о вещах, that — о тех и других.",
+            "who — люди · which — вещи · that — и те, и другие",
+            ("the man *who* called", "the book *which* I bought", "the film *that* we saw"),
+            "Русское «что» тянет к what — «the book what I bought» так не говорят.",
+        ),
     ),
     _Row(
         "b2-third-conditional",
@@ -275,8 +340,12 @@ _ROWS = (
         (("would-in-if", "tense"),),
         "Третье условное: had known & would have",
         "Third conditional: had known & would have",
-        "Третье условное — о прошлом, которое уже не изменить: if + had + третья форма, would have + третья форма."
-        " If I had known, I would have come. Ловушка: поставить would в часть с if — «If I would have known».",
+        RuleCard(
+            "Третье условное — о прошлом, которое уже не изменить.",
+            "if + had + третья форма, would have + третья форма",
+            ("If I *had known*, I *would have come*.", "If she *had asked*, I *would have helped*."),
+            "Поставить would в часть с if — «If I would have known».",
+        ),
     ),
     _Row(
         "b2-reported-speech",
@@ -287,9 +356,12 @@ _ROWS = (
         (("no-backshift", "tense"),),
         "Косвенная речь: said & сдвиг времён",
         "Reported speech: said & backshift",
-        "Когда пересказываешь чужие слова после said или told, время обычно сдвигается на шаг назад: «I am tired» →"
-        " He said he was tired. «I will help» → She said she would help. Ловушка: в русском время не сдвигается,"
-        " и в английском этот шаг легко забыть.",
+        RuleCard(
+            "Когда пересказываешь чужие слова после said или told, время обычно сдвигается на шаг назад.",
+            "am / is → was · will → would",
+            ("«I am tired» → He said he *was* tired.", "«I will help» → She said she *would* help."),
+            "В русском время не сдвигается, и в английском этот шаг легко забыть.",
+        ),
     ),
     _Row(
         "b2-wish",
@@ -300,8 +372,12 @@ _ROWS = (
         (("wish-present", "tense"),),
         "I wish: желания & сожаления",
         "I wish: wishes & regrets",
-        "I wish + прошедшее время — о том, чего хочется сейчас, но нет: I wish I knew the answer. I wish I had more"
-        " time. Ловушка: русское «хотел бы» тянет к настоящему времени — «I wish I know».",
+        RuleCard(
+            "I wish + прошедшее время — о том, чего хочется сейчас, но нет.",
+            "I wish + прошедшее время",
+            ("I wish I *knew* the answer.", "I wish I *had* more time."),
+            "Русское «хотел бы» тянет к настоящему времени — «I wish I know».",
+        ),
     ),
     _Row(
         "b2-general-articles",
@@ -312,8 +388,12 @@ _ROWS = (
         (("the-general", "articles"),),
         "Без артикля: общее & абстрактное",
         "Zero article: general & abstract nouns",
-        "Когда говоришь о чём-то вообще — о понятиях, веществах, людях или вещах в целом, — артикль не нужен: Life is"
-        " short. I like music. Dogs are loyal. Ловушка: поставить the по привычке — «The life is short».",
+        RuleCard(
+            "Когда говоришь о чём-то вообще — о понятиях, веществах, людях или вещах в целом, — артикль не нужен.",
+            None,
+            ("*Life* is short.", "I like *music*.", "*Dogs* are loyal."),
+            "Поставить the по привычке — «The life is short».",
+        ),
     ),
     _Row(
         "c1-inversion",
@@ -324,9 +404,12 @@ _ROWS = (
         (("no-inversion", "word-order"),),
         "Инверсия: never & not only",
         "Inversion: never & not only",
-        "Если фраза начинается с never, rarely, not only или little, дальше порядок слов как в вопросе: Never have I"
-        " seen such a mess. Not only did he lie, he also left. Ловушка: оставить обычный порядок — «Never I have"
-        " seen».",
+        RuleCard(
+            "Если фраза начинается с never, rarely, not only или little, дальше порядок слов как в вопросе.",
+            "never / not only + вспомогательный глагол + подлежащее",
+            ("Never *have I* seen such a mess.", "Not only *did he* lie, he also left."),
+            "Оставить обычный порядок — «Never I have seen».",
+        ),
     ),
     _Row(
         "c1-mixed-conditionals",
@@ -337,9 +420,13 @@ _ROWS = (
         (("mixed-tense", "tense"),),
         "Смешанные условные: прошлое & настоящее",
         "Mixed conditionals: past & present",
-        "Смешанное условное связывает прошлое условие с настоящим результатом: If I had studied medicine, I would be a"
-        " doctor now. Или настоящее условие с прошлым результатом: If I were braver, I would have said it. Ловушка:"
-        " взять для обеих частей одно время по шаблону.",
+        RuleCard(
+            "Смешанное условное связывает прошлое условие с настоящим результатом или настоящее условие с прошлым"
+            " результатом.",
+            None,
+            ("If I *had studied* medicine, I *would be* a doctor now.", "If I *were* braver, I *would have said* it."),
+            "Взять для обеих частей одно время по шаблону.",
+        ),
     ),
     _Row(
         "c1-cleft",
@@ -350,8 +437,12 @@ _ROWS = (
         (("no-is-cleft", "clauses"),),
         "Выделение: what & it",
         "Cleft sentences: what & it",
-        "Чтобы выделить главное, начни с what или it: What I need is time. It was Anna who called. Ловушка: потерять"
-        " is — «What I need time».",
+        RuleCard(
+            "Чтобы выделить главное, начни с what или it.",
+            "What … is … · It was … who …",
+            ("*What* I need *is* time.", "*It was* Anna *who* called."),
+            "Потерять is — «What I need time».",
+        ),
     ),
     _Row(
         "c2-subjunctive",
@@ -362,9 +453,12 @@ _ROWS = (
         (("should-subj", "verb-patterns"),),
         "Сослагательное после suggest & insist",
         "Subjunctive after suggest & insist",
-        "После suggest, insist, recommend или demand + that глагол стоит в базовой форме для всех лиц: I suggest he be"
-        " on time. They insisted that she leave. Ловушка: русское «чтобы» тянет к прошедшему времени — «I suggest he"
-        " was on time».",
+        RuleCard(
+            "После suggest, insist, recommend или demand + that глагол стоит в базовой форме для всех лиц.",
+            "suggest / insist that + подлежащее + базовая форма",
+            ("I suggest he *be* on time.", "They insisted that she *leave*."),
+            "Русское «чтобы» тянет к прошедшему времени — «I suggest he was on time».",
+        ),
     ),
 )
 

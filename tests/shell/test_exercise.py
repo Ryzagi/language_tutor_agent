@@ -2,13 +2,26 @@ import html
 
 import pytest
 
-from coach.content.model import Exercise, ExerciseKind, Option, ThemeInfo
+from coach.content.fixture import fixture_exercises, fixture_themes
+from coach.content.model import Exercise, ExerciseKind, Option, RuleCard, ThemeInfo
 from coach.engine.levels import Level
 from coach.engine.themes import Theme
-from coach.render import texts_ru
+from coach.render import markup, texts_ru
 from coach.render.exercise import expired_screen, explanation_screen, question_screen, rule_card_screen
+from tests.shell.telegram_html import assert_telegram_html
 
 SENTENCE, FULL = "I ___ here since May & <then>.", "I have lived here since May & <then>."
+QUOTED = "<blockquote>I <b>_____</b> here since May &amp; &lt;then&gt;.</blockquote>"  # the gap in bold
+CORRECT = "<blockquote><b>I <u>have lived</u> here since May &amp; &lt;then&gt;.</b></blockquote>"  # the gap filled
+AGAIN = f"<i>{html.escape(FULL)}</i>"  # the correct sentence once more, above the counter
+COUNTER = texts_ru.COUNTER_UP.format(bar=markup.bar(9, 15), counter=9, top=15)
+KIND_LABELS = {
+    ExerciseKind.FILL_GAP: texts_ru.KIND_FILL_GAP,
+    ExerciseKind.PICK_WORD: texts_ru.KIND_PICK_WORD,
+    ExerciseKind.PICK_SENTENCE: texts_ru.KIND_PICK_SENTENCE,
+    ExerciseKind.PICK_REPLY: texts_ru.KIND_PICK_REPLY,
+    ExerciseKind.PICK_MEANING: texts_ru.KIND_PICK_MEANING,
+}
 
 
 def opt(text: str, right: bool = False, n: int = 0) -> Option:
@@ -24,12 +37,18 @@ LONG = (
 )
 
 
-def ex(options=SHORT, *, translation: str | None = "ru translation <i>", gloss: str | None = None) -> Exercise:
+def ex(
+    options=SHORT,
+    *,
+    kind: ExerciseKind = ExerciseKind.FILL_GAP,
+    translation: str | None = "ru translation <i>",
+    gloss: str | None = None,
+) -> Exercise:
     return Exercise(
         id=1,
         key="k1",
         theme_id="b1-present-perfect",
-        kind=ExerciseKind.FILL_GAP,
+        kind=kind,
         interest="general",
         contrast=False,
         sentence=SENTENCE,
@@ -73,6 +92,14 @@ def choice(o: Option, lang: str = "ru") -> str:
     return texts_ru.EXPLAIN_YOUR_CHOICE.format(option=html.escape(o.text), why=why(o, lang))
 
 
+def lettered(options) -> list[str]:
+    return [f"<b>{letter}</b>  {html.escape(o.text)}" for letter, o in zip("ABCD", options)]
+
+
+def spoiler() -> str:
+    return texts_ru.QUESTION_TRANSLATION.format(translation="ru translation &lt;i&gt;")
+
+
 @pytest.mark.parametrize("rule_button", [True, False])
 def test_short_options_are_buttons_one_per_row(rule_button):
     screen = question_screen(ex(), 7, level=Level.B1, rule_button=rule_button)
@@ -95,20 +122,16 @@ def test_one_option_over_20_characters_lists_all_three_with_letters(length, lett
             [("a:7:0", "A"), ("a:7:1", "B"), ("a:7:2", "C")],
             [("a:7:9", texts_ru.BUTTON_DONT_KNOW)],
         ]
-        assert screen.text.split("\n")[2:] == [f"{letter}) {o.text}" for letter, o in zip("ABC", options)]
+        assert screen.text.split("\n\n")[2].split("\n") == lettered(options)
     else:
         assert [[d for d, _ in row] for row in buttons(screen)] == [["a:7:0"], ["a:7:1"], ["a:7:2"], ["a:7:9"]]
-        assert screen.text == html.escape(SENTENCE)
+        assert screen.text == f"{texts_ru.KIND_FILL_GAP}\n\n{QUOTED}"
 
 
 def test_long_options_are_listed_escaped_under_the_sentence():
     screen = question_screen(ex(LONG), 7, level=Level.B1, rule_button=True)
     assert [[d for d, _ in row] for row in buttons(screen)] == [["a:7:0", "a:7:1", "a:7:2", "a:7:3"], ["a:7:9", "r:7"]]
-    assert screen.text.split("\n") == [
-        html.escape(SENTENCE),
-        "",
-        *(f"{letter}) {html.escape(o.text)}" for letter, o in zip("ABCD", LONG)),
-    ]
+    assert screen.text.split("\n") == [texts_ru.KIND_FILL_GAP, "", QUOTED, "", *lettered(LONG)]
 
 
 def test_buttons_carry_the_option_text_unescaped():
@@ -117,30 +140,45 @@ def test_buttons_carry_the_option_text_unescaped():
     assert [row[0].text for row in screen.rows[:3]] == ["A & B", "<b>", "C"]
 
 
-@pytest.mark.parametrize("level, spoiler", [(Level.A0, True), (Level.A1, True), (Level.A2, False), (Level.B1, False)])
-def test_the_translation_hides_behind_a_spoiler_at_a0_and_a1_only(level, spoiler):
+@pytest.mark.parametrize("level, spoiled", [(Level.A0, True), (Level.A1, True), (Level.A2, False), (Level.B1, False)])
+def test_the_translation_hides_behind_a_spoiler_at_a0_and_a1_only(level, spoiled):
     text = question_screen(ex(), 7, level=level, rule_button=True).text
-    assert text == html.escape(SENTENCE) + ("\n\n<tg-spoiler>ru translation &lt;i&gt;</tg-spoiler>" if spoiler else "")
-    assert question_screen(ex(translation=None), 7, level=level, rule_button=True).text == html.escape(SENTENCE)
+    bare = f"{texts_ru.KIND_FILL_GAP}\n\n{QUOTED}"
+    assert text == bare + (f"\n\n{spoiler()}" if spoiled else "")
+    assert question_screen(ex(translation=None), 7, level=level, rule_button=True).text == bare
 
 
 def test_the_header_goes_above_the_sentence_and_the_theme_is_never_named():
     text = question_screen(ex(), 7, level=Level.A1, rule_button=True, header="3/5").text
-    assert text.startswith("3/5\n\n" + html.escape(SENTENCE))
+    assert text.startswith(f"3/5\n{texts_ru.KIND_FILL_GAP}\n\n{QUOTED}")
     assert "present" not in text.lower()  # neither the theme id nor the English term (§11)
+
+
+@pytest.mark.parametrize("kind", list(ExerciseKind))
+@pytest.mark.parametrize("options", [SHORT, LONG], ids=["short", "long"])
+@pytest.mark.parametrize("level", [Level.A1, Level.B1])
+def test_the_question_of_every_kind_under_its_label(kind, options, level):
+    screen = question_screen(ex(options, kind=kind), 7, level=level, rule_button=True)
+    parts = [KIND_LABELS[kind], QUOTED]
+    if options is LONG:
+        parts.append("\n".join(lettered(LONG)))
+    if level is Level.A1:
+        parts.append(spoiler())
+    assert screen.text == "\n\n".join(parts)
+    assert_telegram_html(screen.text)
 
 
 @pytest.mark.parametrize("chosen, verdict", [(0, texts_ru.EXPLAIN_RIGHT), (None, texts_ru.EXPLAIN_DONT_KNOW)])
 def test_right_and_dont_know_show_every_wrong_option_folded(chosen, verdict):
     text = explain(chosen)
-    assert text.split("\n")[:3] == [verdict, f"<b>{html.escape(FULL)}</b>", why(SHORT[0], "ru")]
+    assert text.split("\n")[:3] == [verdict, CORRECT, why(SHORT[0], "ru")]
     assert not any(choice(o) in text for o in SHORT)
     assert folded(text) == "\n".join([texts_ru.EXPLAIN_OTHERS, *(line(o) for o in SHORT[1:])])
 
 
 def test_a_wrong_answer_says_which_rule_his_choice_breaks():
     text = explain(2)
-    assert text.split("\n")[:3] == [texts_ru.EXPLAIN_WRONG, f"<b>{html.escape(FULL)}</b>", why(SHORT[0], "ru")]
+    assert text.split("\n")[:3] == [texts_ru.EXPLAIN_WRONG, CORRECT, why(SHORT[0], "ru")]
     assert choice(SHORT[2]) in text.split("\n")
     assert folded(text) == "\n".join([texts_ru.EXPLAIN_OTHERS, line(SHORT[1]), line(SHORT[3])])
 
@@ -152,12 +190,12 @@ def test_english_explanations_take_the_english_lines():
     assert "ru why" not in text
 
 
-@pytest.mark.parametrize("counter", ["+1 → 9/15", None])
+@pytest.mark.parametrize("counter", [COUNTER, None])
 def test_the_correct_sentence_comes_again_and_the_counter_last(counter):
     lines = explain(0, counter_line=counter).split("\n")
-    tail = [html.escape(FULL), *([counter] if counter else [])]
+    tail = [AGAIN, *([counter] if counter else [])]
     assert lines[-len(tail) :] == tail
-    assert lines.count(html.escape(FULL)) == 1 and lines.count(f"<b>{html.escape(FULL)}</b>") == 1
+    assert lines.count(AGAIN) == 1 and lines.count(CORRECT) == 1
 
 
 @pytest.mark.parametrize("level, term", [(Level.A2, False), (Level.B1, True)])
@@ -175,6 +213,32 @@ def test_the_theme_is_named_once_with_the_english_term_from_b1(level, term):
 def test_a_glossed_word_is_explained():
     text = explain(0, ex(gloss="tenant - someone who rents <a flat>"))
     assert texts_ru.EXPLAIN_GLOSS.format(gloss="tenant - someone who rents &lt;a flat&gt;") in text.split("\n")
+
+
+@pytest.mark.parametrize("kind", list(ExerciseKind))
+@pytest.mark.parametrize("options", [SHORT, LONG], ids=["short", "long"])
+@pytest.mark.parametrize("level", [Level.A1, Level.B1])
+def test_the_explanation_of_every_kind_in_its_fixed_shape(kind, options, level):
+    text = explain(2, ex(options, kind=kind, gloss="tenant <a flat>"), level=level, counter_line=COUNTER)
+    # the right long option does not fill the gap to give the full sentence: it is shown bold, nothing underlined
+    correct = CORRECT if options is SHORT else f"<blockquote><b>{html.escape(FULL)}</b></blockquote>"
+    title = html.escape("Present Perfect <since>")
+    theme = (
+        texts_ru.EXPLAIN_THEME_TERM.format(title=title, term="present perfect")
+        if level is Level.B1
+        else texts_ru.EXPLAIN_THEME.format(title=title)
+    )
+    others = "\n".join([texts_ru.EXPLAIN_OTHERS, line(options[1]), line(options[3])])
+    assert text == "\n\n".join(
+        [
+            "\n".join([texts_ru.EXPLAIN_WRONG, correct, why(options[0], "ru")]),
+            choice(options[2]),
+            f"<blockquote expandable>{others}</blockquote>",
+            "\n".join([theme, texts_ru.EXPLAIN_GLOSS.format(gloss="tenant &lt;a flat&gt;")]),
+            f"{AGAIN}\n{COUNTER}",
+        ]
+    )
+    assert_telegram_html(text)
 
 
 @pytest.mark.parametrize("extras_due", [False, True])
@@ -199,11 +263,83 @@ def test_an_expired_question_keeps_its_text_and_loses_its_buttons():
     assert screen.text == question_screen(ex(LONG), 7, level=Level.B1, rule_button=False).text + "\n\n" + (
         texts_ru.QUESTION_EXPIRED
     )
+    assert QUOTED in screen.text.split("\n")
+    assert_telegram_html(screen.text)
+
+
+def card_screen(card: RuleCard) -> str:
+    theme = Theme("b1-present-perfect", Level.B1, 1)
+    screen = rule_card_screen(ThemeInfo(theme, "Present Perfect <1>", "Present Perfect", card))
+    assert screen.rows == ()
+    assert_telegram_html(screen.text)
+    return screen.text
 
 
 def test_the_rule_card():
-    theme = Theme("b1-present-perfect", Level.B1, 1)
-    info = ThemeInfo(theme, "Present Perfect <1>", "Present Perfect", "Rule & examples")
-    screen = rule_card_screen(info)
-    assert screen.text == texts_ru.RULE_CARD_TITLE.format(title="Present Perfect &lt;1&gt;") + "\n\nRule &amp; examples"
-    assert screen.rows == ()
+    card = RuleCard(
+        "Rule & <why>.",
+        "have / has + V3 <&>",
+        ("I *have been* to <London>.", "She *has lost* her keys & phone."),
+        "«I was in London» & <so on>.",
+    )
+    assert card_screen(card) == "\n\n".join(
+        [
+            texts_ru.RULE_CARD_TITLE.format(title="Present Perfect &lt;1&gt;"),
+            "Rule &amp; &lt;why&gt;.",
+            "<code>have / has + V3 &lt;&amp;&gt;</code>",
+            "<blockquote>I <b>have been</b> to &lt;London&gt;.\nShe <b>has lost</b> her keys &amp; phone.</blockquote>",
+            texts_ru.RULE_CARD_TRAP.format(trap="«I was in London» &amp; &lt;so on&gt;."),
+        ]
+    )
+
+
+def test_a_rule_card_without_a_pattern_or_a_trap():
+    card = RuleCard("Rule.", None, ("One *a*.", "Two *b*.", "Three *c*."), None)
+    assert card_screen(card) == "\n\n".join(
+        [
+            texts_ru.RULE_CARD_TITLE.format(title="Present Perfect &lt;1&gt;"),
+            "Rule.",
+            "<blockquote>One <b>a</b>.\nTwo <b>b</b>.\nThree <b>c</b>.</blockquote>",
+        ]
+    )
+
+
+def test_a_card_converted_from_text_shows_its_title_and_summary():  # the migration leaves no examples
+    card = RuleCard("The whole old card & its <examples>.", None, (), None)
+    assert card_screen(card) == "\n\n".join(
+        [
+            texts_ru.RULE_CARD_TITLE.format(title="Present Perfect &lt;1&gt;"),
+            "The whole old card &amp; its &lt;examples&gt;.",
+        ]
+    )
+
+
+FIXTURE_THEMES = fixture_themes()[0]
+SAMPLES = [  # every kind twice: at A1, with a translation, and at B1
+    e
+    for e in fixture_exercises(FIXTURE_THEMES, per_theme=5)
+    if e.theme_id in ("a1-present-simple", "b1-present-perfect")
+]
+
+
+@pytest.mark.parametrize("info", FIXTURE_THEMES, ids=lambda info: info.theme.id)
+def test_every_fixture_rule_card_is_telegram_html(info):
+    assert_telegram_html(rule_card_screen(info).text)
+
+
+@pytest.mark.parametrize("exercise", SAMPLES, ids=lambda e: e.key)
+def test_every_fixture_kind_renders_as_telegram_html(exercise):
+    assert {e.kind for e in SAMPLES} == set(ExerciseKind)
+    level = Level.A1 if exercise.theme_id.startswith("a1") else Level.B1
+    right = next(i for i, o in enumerate(exercise.options) if o.right)
+    wrong = next(i for i, o in enumerate(exercise.options) if not o.right)
+    texts = [
+        question_screen(exercise, 7, level=level, rule_button=True).text,
+        question_screen(
+            exercise, 7, level=level, rule_button=False, header=texts_ru.RUN_COUNTER.format(n=2, total=5)
+        ).text,
+        expired_screen(exercise).text,
+        *(explain(chosen, exercise, level=level, counter_line=COUNTER) for chosen in (right, wrong, None)),
+    ]
+    for text in texts:
+        assert_telegram_html(text)

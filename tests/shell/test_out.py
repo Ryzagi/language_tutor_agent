@@ -1,6 +1,7 @@
 import json
 
-from coach.flow.out import Button, Screen, Send, sends_from_json, sends_to_json
+from coach.flow.out import MAX_TEXT, Button, Screen, Send, sends_from_json, sends_to_json
+from tests.shell.telegram_html import assert_telegram_html
 
 
 def test_sends_survive_the_outbox_json():
@@ -23,3 +24,31 @@ def test_a_long_text_is_cut_at_the_last_full_line_that_fits():
 def test_a_cut_inside_the_folded_block_closes_it():
     lines = ["<blockquote expandable>head", *("y" * 99 for _ in range(60)), "tail</blockquote>"]
     assert Screen("\n".join(lines)).text == "\n".join(lines[:41]) + "</blockquote>"  # 4,027 + 13 characters
+
+
+def test_a_cut_closes_every_tag_it_leaves_open_innermost_first():
+    lines = ["<blockquote><b>head", *("y" * 99 for _ in range(60)), "tail</b></blockquote>", "<i>after</i>"]
+    text = Screen("\n".join(lines)).text
+    assert text == "\n".join(lines[:41]) + "</b></blockquote>"  # 4,019 + 17 characters
+    assert_telegram_html(text)
+
+
+def test_the_closing_tags_count_toward_the_limit():
+    lines = ["<blockquote><b>x", *("y" * 99 for _ in range(40)), "z" * 75, *("y" * 99 for _ in range(10))]
+    text = Screen("\n".join(lines)).text  # 42 lines make 4,092 characters, too many with the 17 that close them
+    assert text == "\n".join(lines[:41]) + "</b></blockquote>"
+    assert len(text) <= MAX_TEXT
+    assert_telegram_html(text)
+
+
+def test_a_cut_after_a_closed_tag_adds_nothing():
+    lines = ["<b>title</b> &amp; <i>more</i>", *("y" * 99 for _ in range(60))]
+    assert Screen("\n".join(lines)).text == "\n".join(lines[:41])
+
+
+def test_a_first_line_too_long_is_cut_outside_tags_and_entities_and_closed():
+    text = Screen("<blockquote><b>" + "x" * 4060 + "&amp;" + "x" * 100 + "</b></blockquote>").text
+    assert text == "<blockquote><b>" + "x" * 4060 + "…</b></blockquote>"  # 4,093: the entity would cross the limit
+    assert len(text) <= MAX_TEXT
+    assert_telegram_html(text)
+    assert Screen("x" * 5000).text == "x" * (MAX_TEXT - 1) + "…"

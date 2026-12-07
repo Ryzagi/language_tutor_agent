@@ -38,7 +38,7 @@ from coach.engine.session import answer_level_up_offer, new_notebook, one_more, 
 from coach.engine.slots import day_slots
 from coach.flow import daily
 from coach.flow.out import Button, Edit, Screen, Send, Toast
-from coach.render import callbacks, cards, texts_ru
+from coach.render import callbacks, cards, markup, texts_ru
 from coach.render.callbacks import More
 from coach.render.exercise import expired_screen, explanation_screen, question_screen, rule_card_screen
 from coach.store import stock
@@ -426,7 +426,7 @@ async def test_the_counter_line(pool, content, contents, counter, pick, line, af
     q, ex = await serve(pool, contents, T0)
     option = {"right": right(ex), "wrong": wrong(ex), "dont_know": 9}[pick]
     outs, _ = await tap(pool, contents, T0, q.sent_serial, option)
-    expected = getattr(texts_ru, line).format(counter=after, top=15)
+    expected = getattr(texts_ru, line).format(bar=markup.bar(after, 15), counter=after, top=15)
     if after == 15:
         expected += texts_ru.COUNTER_DAYS_LEFT.format(days=1)  # 5-day minimum, 4 days so far
     chosen = None if pick == "dont_know" else option
@@ -460,7 +460,7 @@ async def test_yesterdays_kept_question_counts_as_a_late_answer(pool, content, c
     q, ex = await serve(pool, contents, T0)
     now = T0 + timedelta(hours=15)  # the 21:40 boundary has passed: day 2
     outs, nb = await tap(pool, contents, now, q.sent_serial, right(ex))
-    line = texts_ru.COUNTER_UP.format(counter=1, top=15)
+    line = texts_ru.COUNTER_UP.format(bar=markup.bar(1, 15), counter=1, top=15)
     assert outs == [Edit(10, explained(content, ex, right(ex), q.sent_serial, counter_line=line, extras_due=False))]
     rows = await fetch(
         pool, "select args from coach.engine_call where learner_id = %s and name = 'record_answer'", learner.id
@@ -655,7 +655,7 @@ async def test_extras_and_one_more_show_the_counter_when_it_moves(pool, content,
     await make_learner(pool, content, nb=extra_or_one_more(content.tmap, case))
     q, ex = await serve(pool, contents, T0)
     outs, _ = await tap(pool, contents, T0, q.sent_serial, right(ex))
-    line = None if counters[0] is None else texts_ru.COUNTER_UP.format(counter=9, top=15)
+    line = None if counters[0] is None else texts_ru.COUNTER_UP.format(bar=markup.bar(9, 15), counter=9, top=15)
     assert outs[0] == Edit(
         10, explained(content, ex, right(ex), q.sent_serial, counter_line=line, extras_due=case != "one_more")
     )  # one of the two extras is still owed

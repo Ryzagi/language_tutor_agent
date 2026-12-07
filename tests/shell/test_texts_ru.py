@@ -34,6 +34,12 @@ def test_every_text_is_a_non_empty_string_and_toasts_fit_telegram():
         ("EXPLAIN_THEME_TERM", {"title", "term"}),
         ("EXPLAIN_GLOSS", {"gloss"}),
         ("RULE_CARD_TITLE", {"title"}),
+        ("RULE_CARD_TRAP", {"trap"}),
+        ("QUESTION_TRANSLATION", {"translation"}),
+        ("PLACEMENT_QUESTION", {"n", "total"}),
+        ("COUNTER_UP", {"bar", "counter", "top"}),
+        ("COUNTER_DOWN", {"bar", "counter", "top"}),
+        ("COUNTER_HELD", {"bar", "counter", "top"}),
     ],
 )
 def test_templates_take_their_named_fields(name, fields):
@@ -47,3 +53,17 @@ def test_no_text_holds_a_character_telegram_html_would_misread():
     # parse mode HTML: a stray <, > or & makes Telegram refuse the message, and the Sender skips a refused message
     for name in (n for n in vars(texts_ru) if n.isupper()):
         assert not set("<>&") & set(TAGS.sub("", getattr(texts_ru, name))), name
+
+
+def test_button_labels_and_toasts_are_plain_text():  # Telegram reads neither as HTML
+    for name in (n for n in vars(texts_ru) if n.isupper() and ("BUTTON" in n or "TOAST" in n)):
+        assert not TAGS.search(getattr(texts_ru, name)), name
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["BUTTON_DONT_KNOW", "BUTTON_RULE", "BUTTON_NEXT", "BUTTON_LATER", "BUTTON_REPORT", "BUTTON_ONE_MORE"],
+)
+def test_the_recurring_action_buttons_lead_with_one_emoji(name):
+    sign, label = getattr(texts_ru, name).split(" ", 1)
+    assert sign and not sign.isalnum() and label[0].isalpha()

@@ -29,7 +29,7 @@ from coach.engine.rules import RULES
 from coach.engine.session import extras_later, extras_now, next_request, record_answer, skip_open
 from coach.flow import days
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
-from coach.render import cards, texts_ru
+from coach.render import cards, markup, texts_ru
 from coach.render.callbacks import Misc, More
 from coach.render.exercise import expired_screen, explanation_screen, question_screen, rule_card_screen
 from coach.store import learners, outbox, stock
@@ -350,8 +350,9 @@ def _explanation(tx: LearnerTx, ex: Exercise, chosen: int | None, serial: int, c
 
 
 def _counter_line(nb: Notebook, theme_id: str, before: int | None, after: int | None) -> str | None:
-    """How the answer moved the theme's counter, from ``before`` to ``after``; at the top, while the theme is still
-    active, the days with answers it still needs. None when the answer moved no counter."""
+    """How the answer moved the theme's counter, from ``before`` to ``after``, behind a bar of the counter's cells; at
+    the top, while the theme is still active, the days with answers it still needs. None when the answer moved no
+    counter."""
     if before is None or after is None:
         return None
     if after > before:
@@ -360,7 +361,7 @@ def _counter_line(nb: Notebook, theme_id: str, before: int | None, after: int | 
         template = texts_ru.COUNTER_DOWN
     else:
         template = texts_ru.COUNTER_HELD
-    line = template.format(counter=after, top=RULES.pass_at)
+    line = template.format(bar=markup.bar(after, RULES.pass_at), counter=after, top=RULES.pass_at)
     p = nb.progress.get(theme_id)  # a theme the map has since lost is no longer in the notebook
     if after == RULES.pass_at and p is not None and p.state is ThemeState.ACTIVE:
         line += texts_ru.COUNTER_DAYS_LEFT.format(days=RULES.min_answer_days - len(p.answer_days))

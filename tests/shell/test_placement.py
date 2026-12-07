@@ -11,13 +11,14 @@ from coach.engine.notebook import Notebook, Outcome, ThemeState, progress_of, wi
 from coach.engine.session import new_notebook
 from coach.flow import placement
 from coach.flow.out import Edit, Out, Send, Toast
-from coach.render import texts_ru
+from coach.render import markup, texts_ru
 from coach.render.callbacks import Plc
 from coach.store import placement_runs
 from coach.store.content import placement_pool
 from coach.store.learners import Learner, NewLearner, learner_tx
 from coach.store.placement_runs import Run
 from tests.shell.conftest import T0, make_learner
+from tests.shell.telegram_html import assert_telegram_html
 
 UID = 1001
 OLD = [Toast(texts_ru.TOAST_OLD_BUTTON)]
@@ -85,6 +86,11 @@ def menu(run_id: int, *choices: int) -> list[str]:
     return [Plc(r=run_id, q=0, o=o).pack() for o in choices]
 
 
+def calibration(n: int) -> str:
+    """The title of question ``n``: the calibration line and its bar of ten cells."""
+    return f"{texts_ru.PLACEMENT_QUESTION.format(n=n, total=10)}\n{markup.bar(n, 10)}"
+
+
 async def test_begin_opens_calibration_1_of_10_on_an_unbiased_prior(pool, contents):
     await newcomer(pool, contents, declared=Level.C1)
     (send,) = await start_run(pool, contents)
@@ -94,10 +100,30 @@ async def test_begin_opens_calibration_1_of_10_on_an_unbiased_prior(pool, conten
     learner, _ = await learner_now(pool, contents)
     assert isinstance(send, Send) and send.sent_serial is None
     assert texts_ru.PLACEMENT_QUESTION.format(n=1, total=10) in send.screen.text
-    assert html.escape(question.sentence) in send.screen.text
+    assert send.screen.text == "\n\n".join([calibration(1), markup.quote(markup.sentence(question.sentence))])
+    assert_telegram_html(send.screen.text)
     assert data(send) == asked(run.id, 1)
     assert (run.kind, run.pl, question.held_back) == ("first", P.start(None), False)  # never start(C1)
     assert learner.onboarding_step == "placement"
+
+
+async def test_an_option_too_long_for_a_button_lists_the_options_answered_by_letter(pool, contents):
+    async with pool.connection() as conn:
+        await conn.execute(
+            "update coach.placement_item"
+            " set body = jsonb_set(body, '{options,1,text}', to_jsonb('a wrong option & far too long <to fit>'::text))"
+        )
+    await newcomer(pool, contents)
+    (send,) = await start_run(pool, contents)
+    run = await open_run(pool, contents)
+    async with pool.connection() as conn:
+        question = (await questions(conn))[run.open_item]
+    lettered = [f"<b>{letter}</b>  {html.escape(o.text)}" for letter, o in zip("ABCD", question.options)]
+    sentence = markup.quote(markup.sentence(question.sentence))
+    assert send.screen.text == "\n\n".join([calibration(1), sentence, "\n".join(lettered)])
+    assert [[b.text for b in row] for row in send.screen.rows] == [["A", "B", "C", "D"], [texts_ru.BUTTON_DONT_KNOW]]
+    assert data(send) == asked(run.id, 1)
+    assert_telegram_html(send.screen.text)
 
 
 async def test_ten_answers_then_the_result_and_the_first_session(pool, contents):
@@ -114,6 +140,7 @@ async def test_ten_answers_then_the_result_and_the_first_session(pool, contents)
         (edit,) = step
         assert isinstance(edit, Edit) and edit.message_id == 50
         assert texts_ru.PLACEMENT_QUESTION.format(n=n, total=10) in edit.screen.text
+        assert edit.screen.text.startswith(calibration(n) + "\n\n")
     result, card, question = outs[9]
     assert isinstance(result, Edit) and result.message_id == 50  # the tapped message becomes the result
     assert texts_ru.PLACEMENT_RESULT.format(level="C1") in result.screen.text

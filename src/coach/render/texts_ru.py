@@ -17,23 +17,23 @@ REPLY_USE_BUTTONS = (
 )
 REPLY_PRESS_START = "Отправь /start, чтобы начать."
 
-BUTTON_DONT_KNOW = "Не знаю"
-BUTTON_RULE = "Правило"
-BUTTON_NEXT = "Дальше"
-BUTTON_LATER = "Позже сегодня"
-BUTTON_REPORT = "Сообщить о проблеме"
+BUTTON_DONT_KNOW = "🤷 Не знаю"
+BUTTON_RULE = "📖 Правило"
+BUTTON_NEXT = "➡️ Дальше"
+BUTTON_LATER = "⏳ Позже сегодня"
+BUTTON_REPORT = "⚠️ Сообщить о проблеме"
 
-EXPLAIN_RIGHT = "Верно, так держать."
-EXPLAIN_WRONG = "В этот раз не совсем так. Вот правильный ответ:"
-EXPLAIN_DONT_KNOW = "Не знать — это нормально. Вот ответ:"
-EXPLAIN_YOUR_CHOICE = "Твой вариант «{option}»: {why}"
-EXPLAIN_OTHERS = "Другие варианты:"
+EXPLAIN_RIGHT = "✅ <b>Верно, так держать.</b>"
+EXPLAIN_WRONG = "❌ <b>В этот раз не совсем так.</b> Вот правильный ответ:"
+EXPLAIN_DONT_KNOW = "🤝 <b>Не знать — это нормально.</b> Вот ответ:"
+EXPLAIN_YOUR_CHOICE = "✖️ <b>Твой вариант «{option}»</b>: {why}"
+EXPLAIN_OTHERS = "<b>Другие варианты</b>"
 EXPLAIN_OPTION_LINE = "• «{option}»: {why}"
-EXPLAIN_THEME = "Тема: {title}"
-EXPLAIN_THEME_TERM = "Тема: {title} ({term})"
-EXPLAIN_GLOSS = "Слово на заметку: {gloss}"
-QUESTION_EXPIRED = "Этот вопрос устарел и больше не засчитывается."
-RULE_CARD_TITLE = "<b>Правило: {title}</b>"
+EXPLAIN_THEME = "📚 <b>Тема:</b> {title}"
+EXPLAIN_THEME_TERM = "📚 <b>Тема:</b> {title} ({term})"
+EXPLAIN_GLOSS = "📝 <b>Слово на заметку:</b> {gloss}"
+QUESTION_EXPIRED = "<i>Этот вопрос устарел и больше не засчитывается.</i>"
+RULE_CARD_TITLE = "📘 <b>{title}</b>"
 
 # Task 16
 
@@ -45,13 +45,13 @@ RUN_ENDED_NO_STOCK = (
     "Проверку пришлось остановить: новых вопросов по этой теме пока нет. Попытка не потрачена, попробуй ещё раз позже."
 )
 DAY_DONE = "На сегодня всё готово. Следующий вопрос придёт в {time}. Если хочешь ещё, нажми «Ещё один»."
-BUTTON_ONE_MORE = "Ещё один"
+BUTTON_ONE_MORE = "➕ Ещё один"
 
 # Task 17
 
-COUNTER_UP = "+1 → {counter}/{top}"
-COUNTER_DOWN = "−1 → {counter}/{top}"
-COUNTER_HELD = "{counter}/{top}"
+COUNTER_UP = "📈 {bar} +1 → <b>{counter}/{top}</b>"
+COUNTER_DOWN = "📈 {bar} −1 → <b>{counter}/{top}</b>"
+COUNTER_HELD = "📈 {bar} <b>{counter}/{top}</b>"
 COUNTER_DAYS_LEFT = " · ещё {days} дн. с ответами, и тема будет выучена"
 THEME_PASSED = "🎉 Тема выучена: {title}"
 THEME_PASSED_NEXT = "Дальше в твоём плане: {title}"
@@ -103,7 +103,7 @@ BUTTON_TOO_EASY = "Слишком легко"
 
 # Task 21
 
-PLACEMENT_QUESTION = "Калибровка {n}/{total}"
+PLACEMENT_QUESTION = "🧭 <b>Калибровка</b> · {n}/{total}"
 PLACEMENT_RESULT = (
     "{level} (оценка). Твоя первая тема начинается прямо сейчас. Со второй недели я буду иногда проверять и основы "
     "ниже твоего уровня и скажу, если что-то стоит подтянуть."
@@ -382,3 +382,13 @@ BUTTON_DELETE_NO = "Нет, оставить"
 TOAST_DELETE_KEPT = "Ничего не удалено."
 DELETE_DONE = "Готово, все твои данные удалены. Если захочешь начать заново, нажми /start."
 REPLY_BETA_FULL = "Закрытая бета сейчас заполнена, свободных мест пока нет."
+
+# Formatting task A
+
+KIND_FILL_GAP = "✏️ <b>Заполни пропуск</b>"
+KIND_PICK_WORD = "🔤 <b>Выбери слово</b>"
+KIND_PICK_SENTENCE = "🔎 <b>Выбери верное предложение</b>"
+KIND_PICK_REPLY = "💬 <b>Выбери лучший ответ</b>"
+KIND_PICK_MEANING = "💡 <b>Что это значит?</b>"
+QUESTION_TRANSLATION = "Перевод: <tg-spoiler>{translation}</tg-spoiler>"
+RULE_CARD_TRAP = "⚠️ <b>Ловушка.</b> {trap}"

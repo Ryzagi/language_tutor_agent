@@ -1,9 +1,14 @@
+import uuid
 from dataclasses import replace
+from pathlib import Path
 from typing import Any
 
+import psycopg
 import pytest
+from psycopg.rows import dict_row
 
-from coach.content.model import Content, Exercise, ExerciseKind, Option, PlacementQuestion, ThemeInfo
+from coach import devdb
+from coach.content.model import Content, Exercise, ExerciseKind, Option, PlacementQuestion, RuleCard, ThemeInfo
 from coach.engine.levels import Level
 from coach.engine.placement import PlacementItem
 from coach.engine.themes import MapError, Risk, Theme
@@ -15,13 +20,17 @@ from coach.store.content import (
     placement_pool,
     replace_content,
 )
-from tests.shell.conftest import T0
+from tests.shell.conftest import MIGRATIONS, T0, admin
 
 FAMILIES = {"t-be-omitted": "be", "t-no-article": "articles", "t-past-form": "tense"}
+CARD = RuleCard("Rule & <summary>.", "be + V3", ("It *is* fine.", "They *are* here & <there>."), "«It fine» & <so on>.")
 
 
 def info(theme_id: str, level: Level, order: int, **fields: Any) -> ThemeInfo:
-    return ThemeInfo(Theme(theme_id, level, order, **fields), f"{theme_id} ru", f"{theme_id} en", f"Rule {theme_id}.")
+    card = replace(CARD, summary=f"Rule {theme_id}.")
+    if level is not Level.A1:  # a card with neither a pattern nor a trap
+        card = replace(card, pattern=None, trap=None)
+    return ThemeInfo(Theme(theme_id, level, order, **fields), f"{theme_id} ru", f"{theme_id} en", card)
 
 
 def themes() -> list[ThemeInfo]:
@@ -107,7 +116,11 @@ MAP_CHANGES = {
 OTHER_CHANGES = {
     "nothing": lambda ts, xs: (ts, xs),
     "titles": lambda ts, xs: ([replace(ts[0], title_ru="new ru", title_en="new en"), *ts[1:]], xs),
-    "rule card": lambda ts, xs: ([replace(ts[0], rule_card_ru="A new card."), *ts[1:]], xs),
+    "rule card": lambda ts, xs: ([replace(ts[0], rule_card_ru=replace(CARD, summary="A new card.")), *ts[1:]], xs),
+    "card examples": lambda ts, xs: (
+        [replace(ts[0], rule_card_ru=replace(CARD, examples=(*CARD.examples, "We *are* ok."))), *ts[1:]],
+        xs,
+    ),
     "exercise text": lambda ts, xs: (ts, [replace(xs[0], sentence="She ___ ok.", full_sentence="She is ok."), *xs[1:]]),
     "exercise dropped": lambda ts, xs: (ts, xs[1:]),
 }
@@ -231,3 +244,71 @@ async def test_the_cache_reloads_only_when_the_content_moved(pool):  # Review Fo
     async with pool.connection() as conn:
         second = await cache.get(conn)
     assert second.version == first.version + 1 and second.title("t-a1-be") == "renamed"
+
+
+def size(card: RuleCard) -> int:
+    return len(card.summary) + len(card.pattern or "") + sum(len(e) for e in card.examples) + len(card.trap or "")
+
+
+BAD_CARDS = {
+    "empty summary": replace(CARD, summary=""),
+    "one example": replace(CARD, examples=CARD.examples[:1]),
+    "five examples": replace(CARD, examples=(*CARD.examples, *CARD.examples, "We *are* ok.")),
+    "odd asterisks": replace(CARD, examples=(CARD.examples[0], "They *are here.")),
+    "over 600 characters": replace(CARD, summary="x" * (601 - size(replace(CARD, summary="")))),
+}
+
+
+@pytest.mark.parametrize("card", BAD_CARDS.values(), ids=list(BAD_CARDS))
+async def test_a_rule_card_out_of_shape_is_refused(pool, card):
+    first = await load(pool)
+    ts = themes()
+    ts[1] = replace(ts[1], rule_card_ru=card)
+    with pytest.raises(ContentError, match="t-a1-articles"):
+        await load(pool, ts)
+    async with pool.connection() as conn:
+        assert (await load_content(conn)).version == first.version
+
+
+@pytest.mark.parametrize("count", [2, 4])
+async def test_a_rule_card_of_600_characters_and_2_to_4_examples_is_stored(pool, count):
+    examples = ("It *is* fine.", "They *are* here.", "We *are* ok.", "I *am* in.")[:count]
+    card = replace(CARD, examples=examples)
+    card = replace(card, summary="x" * (600 - size(replace(card, summary=""))))
+    ts = themes()
+    ts[1] = replace(ts[1], rule_card_ru=card)
+    assert (await load(pool, ts)).themes["t-a1-articles"].rule_card_ru == card
+
+
+CARD_MIGRATION = "20261207106000_coach_rule_card.sql"
+OLD_CARD = "Am, is и are — это to be. I am tired & she is <here>."
+
+
+@pytest.fixture
+def before_cards(pg_template, tmp_path: Path):
+    """A database with the migrations before rule cards were structured applied; its dsn."""
+    name = f"m_{uuid.uuid4().hex[:12]}"
+    admin(pg_template, f"create database {name} owner coach_owner")
+    earlier = tmp_path / "migrations"
+    earlier.mkdir()
+    for path in MIGRATIONS.glob("*.sql"):
+        if path.name < CARD_MIGRATION:
+            (earlier / path.name).write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
+    devdb.apply_migrations(pg_template.dsn(name), earlier)
+    yield pg_template.dsn(name)
+    admin(pg_template, f"drop database {name} with (force)")
+
+
+async def test_the_migration_turns_a_stored_text_card_into_a_structured_one(before_cards):
+    with psycopg.connect(before_cards) as conn:
+        conn.execute(
+            "insert into coach.theme (id, level, ord, risk, title_ru, title_en, rule_card_ru)"
+            " values ('t-a1-be', 1, 1, 'high', 'be ru', 'be en', %s)",
+            (OLD_CARD,),
+        )
+    assert devdb.apply_migrations(before_cards, MIGRATIONS) == [CARD_MIGRATION]
+    async with await psycopg.AsyncConnection.connect(before_cards, row_factory=dict_row) as conn:
+        stored = await (await conn.execute("select rule_card_ru from coach.theme")).fetchall()
+        content = await load_content(conn)
+    assert stored == [{"rule_card_ru": {"summary": OLD_CARD, "pattern": None, "examples": [], "trap": None}}]
+    assert content.themes["t-a1-be"].rule_card_ru == RuleCard(OLD_CARD, None, (), None)

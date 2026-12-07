@@ -19,8 +19,9 @@ from coach.engine.rules import RULES
 from coach.engine.session import can_set_level, new_notebook, set_level
 from coach.flow import daily
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
-from coach.render import texts_ru
+from coach.render import markup, texts_ru
 from coach.render.callbacks import Plc
+from coach.render.exercise import option_rows, question_body
 from coach.store import placement_runs
 from coach.store.content import placement_pool
 from coach.store.learners import LearnerTx
@@ -31,8 +32,6 @@ _DONT_KNOW = 9  # the option index of "I don't know"
 _MENU = 0  # the question number of the resume menu's buttons
 _CONTINUE, _ESTIMATE, _DECLARED, _PICK = 0, 1, 2, 3  # the resume menu's choices
 _PICKED = 10  # a level picked on the menu is the choice _PICKED + level
-_LETTERS = "ABCD"
-_BUTTON_TEXT = 20  # as in exercise.question_screen: a longer option is listed and answered with its letter
 
 
 async def begin(tx: LearnerTx, now: datetime, *, kind: str = _FIRST) -> list[Out]:
@@ -226,19 +225,14 @@ async def _items(tx: LearnerTx, kind: str, questions: Mapping[str, PlacementQues
 
 
 def _question_screen(run_id: int, n: int, question: PlacementQuestion) -> Screen:
-    """Question ``n`` of the run: the calibration line, the sentence and the options laid out as an exercise's, each
-    answered with ``Plc(run_id, n, option)``, then "I don't know" on a row of its own."""
-    parts = [texts_ru.PLACEMENT_QUESTION.format(n=n, total=RULES.placement_questions), html.escape(question.sentence)]
-    options = question.options
-    rows: list[tuple[Button, ...]]
-    if any(len(o.text) > _BUTTON_TEXT for o in options):
-        parts.append("\n".join(f"{letter}) {html.escape(o.text)}" for letter, o in zip(_LETTERS, options)))
-        letters = _LETTERS[: len(options)]
-        rows = [tuple(Button(letter, Plc(r=run_id, q=n, o=i).pack()) for i, letter in enumerate(letters))]
-    else:
-        rows = [(Button(o.text, Plc(r=run_id, q=n, o=i).pack()),) for i, o in enumerate(options)]
+    """Question ``n`` of the run: the calibration line over a bar of ``n`` filled cells, then the sentence and the
+    options laid out as an exercise's, each answered with ``Plc(run_id, n, option)``, then "I don't know" on a row of
+    its own."""
+    total = RULES.placement_questions
+    title = "\n".join([texts_ru.PLACEMENT_QUESTION.format(n=n, total=total), markup.bar(n, total)])
+    rows = option_rows(question.options, lambda i: Plc(r=run_id, q=n, o=i).pack())
     rows.append((Button(texts_ru.BUTTON_DONT_KNOW, Plc(r=run_id, q=n, o=_DONT_KNOW).pack()),))
-    return Screen("\n\n".join(parts), tuple(rows))
+    return Screen("\n\n".join([title, *question_body(question.sentence, question.options)]), tuple(rows))
 
 
 def _choice(run_id: int, text: str, option: int) -> tuple[Button, ...]:

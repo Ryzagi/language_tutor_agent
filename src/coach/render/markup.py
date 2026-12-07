@@ -1,0 +1,43 @@
+"""The small pieces of Telegram HTML every screen is built from, so no screen writes the same tags twice.
+
+A helper given text escapes it with ``html.escape`` exactly once and then adds its tags; ``quote`` is given HTML and
+escapes nothing."""
+
+import html
+import re
+
+FILLED, EMPTY = "▰", "▱"  # the cells of a progress bar
+_GAP = re.compile(r"_{3,}")  # a gap in a sentence: three or more underscores
+_SHOWN_GAP = "<b>_____</b>"
+_MARKED = re.compile(r"\*([^*]+)\*")  # words between a pair of asterisks in a rule card's example
+
+
+def bar(filled: int, total: int) -> str:
+    """A progress bar of ``total`` cells, the first ``filled`` of them filled."""
+    return FILLED * filled + EMPTY * (total - filled)
+
+
+def sentence(text: str) -> str:
+    """A sentence to answer: escaped, each gap shown as five bold underscores."""
+    return _GAP.sub(_SHOWN_GAP, html.escape(text))
+
+
+def correct_sentence(sentence: str, full: str, right: str) -> str:
+    """The correct sentence ``full`` in bold. When ``sentence`` has exactly one gap and filling it with ``right``, the
+    right option's text, gives ``full``, the words that fill the gap are underlined."""
+    pieces = _GAP.split(sentence)
+    if len(pieces) == 2 and pieces[0] + right + pieces[1] == full:
+        before, after = pieces
+        return f"<b>{html.escape(before)}<u>{html.escape(right)}</u>{html.escape(after)}</b>"
+    return f"<b>{html.escape(full)}</b>"
+
+
+def example(text: str) -> str:
+    """A rule card's example: escaped, the words between a pair of asterisks in bold; an unpaired asterisk stays."""
+    return _MARKED.sub(r"<b>\1</b>", html.escape(text))
+
+
+def quote(body: str, *, expandable: bool = False) -> str:
+    """``body``, which is HTML already, in a blockquote, folded when ``expandable``."""
+    opening = "<blockquote expandable>" if expandable else "<blockquote>"
+    return f"{opening}{body}</blockquote>"

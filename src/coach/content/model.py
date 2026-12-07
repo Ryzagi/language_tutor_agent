@@ -45,11 +45,19 @@ class Exercise:
 
 
 @dataclass(frozen=True)
+class RuleCard:
+    summary: str  # what the form is for, in Russian, one or two sentences
+    pattern: str | None  # the form in one short line, such as "have / has + V3"
+    examples: tuple[str, ...]  # 2 to 4 English sentences; *asterisks* mark the form being taught
+    trap: str | None  # the mistake a Russian speaker makes here, in Russian
+
+
+@dataclass(frozen=True)
 class ThemeInfo:
     theme: Theme  # the engine's record
     title_ru: str
     title_en: str
-    rule_card_ru: str  # at most about 500 characters
+    rule_card_ru: RuleCard  # at most about 500 characters in all
     retired: bool = False
 
 

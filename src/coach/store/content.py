@@ -11,7 +11,7 @@ from typing import Any
 
 from psycopg.types.json import Jsonb
 
-from coach.content.model import Content, Exercise, ExerciseKind, Option, PlacementQuestion, ThemeInfo
+from coach.content.model import Content, Exercise, ExerciseKind, Option, PlacementQuestion, RuleCard, ThemeInfo
 from coach.engine.levels import Level
 from coach.engine.placement import PlacementItem
 from coach.engine.themes import Risk, Theme, ThemeMap, build_map
@@ -19,6 +19,8 @@ from coach.store.db import Conn
 
 MAX_THEME_ID_BYTES = 40  # theme ids ride in callback data, which Telegram caps at 64 bytes (Task 14)
 VERSION_MARK = "~"  # separates an exercise's key from the content version of a newer stored version
+CARD_EXAMPLES = (2, 4)  # the fewest and the most examples on a rule card
+MAX_CARD = 600  # the characters a rule card holds in all
 
 _CURRENT_EXERCISES = (
     "select distinct on (split_part(key, '~', 1)) split_part(key, '~', 1) as base, id, theme_id, kind, interest,"
@@ -168,6 +170,9 @@ def _check(
         stored = stored_levels.get(theme.id)
         if stored is not None and stored != theme.level:
             raise ContentError(f"theme {theme.id!r} is stored at {stored.label} and cannot move to {theme.level.label}")
+        fault = _card_fault(info.rule_card_ru)
+        if fault:
+            raise ContentError(f"the rule card of theme {theme.id!r} {fault}")
     ids = {info.theme.id for info in themes}
     for exercise in exercises:
         if exercise.theme_id not in ids:
@@ -203,7 +208,7 @@ async def _write_themes(conn: Conn, themes: Sequence[ThemeInfo], tmap: ThemeMap)
                     info.theme.risk.value,
                     info.title_ru,
                     info.title_en,
-                    info.rule_card_ru,
+                    Jsonb(_card_json(info.rule_card_ru)),
                 )
                 for info in themes
             ],
@@ -349,7 +354,31 @@ def _theme_info(row: Mapping[str, Any], tags: list[str]) -> ThemeInfo:
         Risk(row["risk"]),
         () if retired else tuple(sorted(tags)),
     )
-    return ThemeInfo(theme, row["title_ru"], row["title_en"], row["rule_card_ru"], retired)
+    return ThemeInfo(theme, row["title_ru"], row["title_en"], _card(row["rule_card_ru"]), retired)
+
+
+def _card_fault(card: RuleCard) -> str:
+    """What makes ``card`` one the store refuses, or "" for a card in shape."""
+    fewest, most = CARD_EXAMPLES
+    if not card.summary.strip():
+        return "has an empty summary"
+    if not fewest <= len(card.examples) <= most:
+        return f"has {len(card.examples)} examples, not {fewest} to {most}"
+    odd = [e for e in card.examples if e.count("*") % 2]
+    if odd:
+        return f"has an example with an odd number of asterisks: {odd[0]!r}"
+    size = len(card.summary) + len(card.pattern or "") + sum(len(e) for e in card.examples) + len(card.trap or "")
+    if size > MAX_CARD:
+        return f"holds {size} characters, more than {MAX_CARD}"
+    return ""
+
+
+def _card_json(card: RuleCard) -> dict[str, Any]:
+    return {"summary": card.summary, "pattern": card.pattern, "examples": list(card.examples), "trap": card.trap}
+
+
+def _card(data: Mapping[str, Any]) -> RuleCard:
+    return RuleCard(data["summary"], data["pattern"], tuple(data["examples"]), data["trap"])
 
 
 def _option_json(option: Option) -> dict[str, Any]:

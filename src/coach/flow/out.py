@@ -1,31 +1,69 @@
 """What a flow returns for the shell to deliver: messages to send, messages to edit and the answer to a tap.
 
-A ``Screen`` cuts its own text to Telegram's limit, so no flow or render function cuts text itself. A ``Send`` also
-travels through the outbox as JSON, which ``sends_to_json`` and ``sends_from_json`` write and read without loss."""
+A ``Screen`` cuts its own text to Telegram's limit, closing every tag the cut leaves open, so no flow or render
+function cuts text itself. A ``Send`` also travels through the outbox as JSON, which ``sends_to_json`` and
+``sends_from_json`` write and read without loss."""
 
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
 MAX_TEXT = 4096  # Telegram's limit on a message text
-_OPEN, _CLOSE = "<blockquote", "</blockquote>"
+_TAG = re.compile(r"<(/?)([a-z-]+)[^>]*>")
+_TOKEN = re.compile(r"<[^>]*>|&#?\w+;|.")  # a tag, an entity or one character: a cut falls between two of them
+_MORE = "…"
+
+
+def _still_open(open_tags: tuple[str, ...], html: str) -> tuple[str, ...]:
+    """The names of the tags open after ``html``, outermost first, given those open before it."""
+    for tag in _TAG.finditer(html):
+        closing, name = tag.groups()
+        if not closing:
+            open_tags = (*open_tags, name)
+        elif open_tags and open_tags[-1] == name:
+            open_tags = open_tags[:-1]
+    return open_tags
+
+
+def _closing(open_tags: tuple[str, ...]) -> str:
+    """The tags that close ``open_tags``, innermost first."""
+    return "".join(f"</{name}>" for name in reversed(open_tags))
 
 
 def _cut(text: str) -> str:
-    """The longest run of whole lines of ``text`` that fits ``MAX_TEXT``, closing a ``<blockquote>`` the cut left
-    open. Measured on the HTML as written, which is never shorter than what Telegram counts after parsing."""
+    """The longest run of whole lines of ``text`` that fits ``MAX_TEXT`` together with the tags that close what it
+    leaves open. When not even the first line fits, as much of it as fits, cut between tags, entities and characters,
+    then "…" and the closing tags. Measured on the HTML as written, which is never shorter than what Telegram counts
+    after parsing."""
     lines = text.split("\n")
-    kept, size = 0, -1  # size of the run of the first ``kept`` lines with their newlines
-    while kept < len(lines) and size + 1 + len(lines[kept]) <= MAX_TEXT:
-        size += 1 + len(lines[kept])
-        kept += 1
-    for n in range(kept, 0, -1):
-        run = "\n".join(lines[:n])
-        if run.count(_OPEN) <= run.count(_CLOSE):
-            return run
-        if len(run) + len(_CLOSE) <= MAX_TEXT:
-            return run + _CLOSE
-    return lines[0][: MAX_TEXT - 1] + "…"
+    runs: list[tuple[int, tuple[str, ...]]] = []  # runs[n - 1]: the size of the first n lines and the tags left open
+    size = -1
+    open_tags: tuple[str, ...] = ()
+    for line in lines:
+        size += 1 + len(line)
+        if size > MAX_TEXT:
+            break
+        open_tags = _still_open(open_tags, line)
+        runs.append((size, open_tags))
+    for n in range(len(runs), 0, -1):
+        size, open_tags = runs[n - 1]
+        closing = _closing(open_tags)
+        if size + len(closing) <= MAX_TEXT:
+            return "\n".join(lines[:n]) + closing
+    return _cut_line(lines[0])
+
+
+def _cut_line(line: str) -> str:
+    """The longest start of ``line`` that fits ``MAX_TEXT`` with "…" and the tags that close what it leaves open."""
+    open_tags: tuple[str, ...] = ()
+    end = 0
+    for token in _TOKEN.finditer(line):
+        after = _still_open(open_tags, token.group())
+        if token.end() + len(_MORE) + len(_closing(after)) > MAX_TEXT:
+            break
+        open_tags, end = after, token.end()
+    return line[:end] + _MORE + _closing(open_tags)
 
 
 @dataclass(frozen=True)

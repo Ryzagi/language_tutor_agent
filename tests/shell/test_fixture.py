@@ -39,7 +39,11 @@ def test_the_map_has_the_shape_the_flows_need():
         owners[family].add(TMAP.owner(tag))
     assert len(owners) >= 3 and max(len(o) for o in owners.values()) >= 2  # a focus thread spans 2 themes (§12)
     for t in THEMES:
-        assert t.title_ru and t.title_en and 0 < len(t.rule_card_ru) <= 500 and not t.retired  # §8 rule card
+        assert t.title_ru and t.title_en and not t.retired
+        card = t.rule_card_ru  # §8: the rule, 2 to 4 examples and the trap, at most about 500 characters
+        assert card.summary and card.trap and 2 <= len(card.examples) <= 4
+        assert len(card.summary) + len(card.pattern or "") + sum(map(len, card.examples)) + len(card.trap) <= 500
+        assert all(e.count("*") >= 2 and e.count("*") % 2 == 0 for e in card.examples)  # the form taught is marked
         assert "&" in t.title_ru and "&" in t.title_en  # a screen that forgets html.escape fails
         assert list(t.theme.tags) == sorted(t.theme.tags)  # the store gives tags back sorted
 
