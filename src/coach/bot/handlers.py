@@ -13,10 +13,10 @@ from aiogram.exceptions import TelegramAPIError
 from aiogram.filters import Command
 from aiogram.types import CallbackQuery, ChatMemberUpdated, Message
 
-from coach.flow import daily
+from coach.flow import daily, placement
 from coach.flow.out import Out, Toast
 from coach.render import texts_ru
-from coach.render.callbacks import Ans, Later, Next, Rule
+from coach.render.callbacks import Ans, Later, Next, Plc, Rule
 from coach.store.learners import LearnerTx, learner_tx
 
 if TYPE_CHECKING:
@@ -104,6 +104,15 @@ def build_router(deps: "Deps") -> Router:
     async def on_rule(query: CallbackQuery, callback_data: Rule, bot: Bot) -> None:
         await _tap(deps, bot, query, lambda tx, now: daily.rule(tx, now, callback_data.s))
 
+    async def on_placement(query: CallbackQuery, callback_data: Plc, bot: Bot) -> None:
+        message_id = query.message.message_id if query.message is not None else 0
+        await _tap(
+            deps,
+            bot,
+            query,
+            lambda tx, now: placement.answer(tx, now, callback_data.r, callback_data.q, callback_data.o, message_id),
+        )
+
     async def on_today(message: Message, bot: Bot) -> None:
         await _say(deps, bot, message, _today)
 
@@ -127,6 +136,7 @@ def build_router(deps: "Deps") -> Router:
     router.callback_query.register(on_next, Next.filter())
     router.callback_query.register(on_later, Later.filter())
     router.callback_query.register(on_rule, Rule.filter())
+    router.callback_query.register(on_placement, Plc.filter())
     router.message.register(on_today, Command("today"))
     router.my_chat_member.register(on_member)
     typed = Router(name="typed")  # after the router's own handlers, so any command wins over typed text

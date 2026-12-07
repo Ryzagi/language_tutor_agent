@@ -103,7 +103,8 @@ class LearnerTx:
         """Log an engine call; ``args`` must be JSON-native."""
         self._calls.append((name, args))
 
-    def event(self, kind: str, **data: Any) -> None:
+    def event(self, kind: str, /, **data: Any) -> None:
+        """Log an event; ``kind`` is positional only, so ``data`` may hold a field named "kind"."""
         self._events.append((kind, data))
 
     def delete(self) -> None:

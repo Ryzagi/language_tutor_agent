@@ -100,3 +100,25 @@ DAY_CARD_REVIEWS_AT_ONE = (
 DAY_CARD_TOMORROW = "Следующий вопрос придёт в {time}."
 BUTTON_TOO_HARD = "Слишком сложно"
 BUTTON_TOO_EASY = "Слишком легко"
+
+# Task 21
+
+PLACEMENT_QUESTION = "Калибровка {n}/{total}"
+PLACEMENT_RESULT = (
+    "{level} (оценка). Твоя первая тема начинается прямо сейчас. Со второй недели я буду иногда проверять и основы "
+    "ниже твоего уровня и скажу, если что-то стоит подтянуть."
+)
+PLACEMENT_DECLARED = "По твоей оценке это {declared}, а тест показал {level}. С {level} и начнём."
+PLACEMENT_CHOSEN = "{level}. Твоя первая тема начинается прямо сейчас."
+PLACEMENT_MISSED_HEADER = "Короткий разбор вопросов, где верный ответ был другим:"
+PLACEMENT_MISSED_LINE = "• {sentence} Верно: «{right}». {why}"
+PLACEMENT_RETAKE_RESULT = "Тест показал уровень {level}."
+PLACEMENT_RETAKE_SAME = "Твой уровень остаётся {level}: тест с ним согласен."
+PLACEMENT_RETAKE_DONE = "Ты остаёшься на {current}: темы {level} в этом боте у тебя уже пройдены."
+PLACEMENT_RESUME = "Ответов уже {answered} из {total}. Можно закончить тест или начать с уровня по оценке на сейчас."
+PLACEMENT_RESUME_EMPTY = "Тест ещё ждёт тебя, ответов пока нет. Выбери, как продолжим."
+PLACEMENT_BTN_CONTINUE = "Закончить тест"
+PLACEMENT_BTN_ESTIMATE = "Начать с {level} по оценке"
+PLACEMENT_BTN_DECLARED = "Начать с {level}"
+PLACEMENT_BTN_PICK = "Выбрать уровень"
+PLACEMENT_PICK_LEVEL = "С какого уровня начнём?"
