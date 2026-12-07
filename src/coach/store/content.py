@@ -1,0 +1,370 @@
+"""The content store: ``replace_content`` stores a new version of the content in one transaction, ``load_content``
+reads it back, and a ``ContentCache`` keeps one process's copy, reloaded only when the stored content moved on.
+
+Nothing is ever deleted that a learner may still hold: a theme left out is retired, an exercise left out is hidden, and
+an exercise a learner was sent is never changed in place (its new version is stored under ``<key>~<version>``)."""
+
+from collections.abc import Mapping, Sequence
+from datetime import datetime
+from types import MappingProxyType
+from typing import Any
+
+from psycopg.types.json import Jsonb
+
+from coach.content.model import Content, Exercise, ExerciseKind, Option, PlacementQuestion, ThemeInfo
+from coach.engine.levels import Level
+from coach.engine.placement import PlacementItem
+from coach.engine.themes import Risk, Theme, ThemeMap, build_map
+from coach.store.db import Conn
+
+MAX_THEME_ID_BYTES = 40  # theme ids ride in callback data, which Telegram caps at 64 bytes (Task 14)
+VERSION_MARK = "~"  # separates an exercise's key from the content version of a newer stored version
+
+_CURRENT_EXERCISES = (
+    "select distinct on (split_part(key, '~', 1)) split_part(key, '~', 1) as base, id, theme_id, kind, interest,"
+    " contrast, tags, families, status, body"
+    " from coach.exercise order by split_part(key, '~', 1), id desc"
+)
+_SENT_EXISTS = "select to_regclass('coach.sent') is not null as present"
+_SENT_IDS = "select distinct exercise_id from coach.sent where exercise_id = any(%s::bigint[])"
+_REPORT_EXISTS = "select to_regclass('coach.report') is not null as present"
+_REPORTED_IDS = "select distinct exercise_id from coach.report where exercise_id = any(%s::bigint[])"
+_INSERT_EXERCISE = (
+    "insert into coach.exercise (key, theme_id, kind, interest, contrast, tags, families, body)"
+    " values (%(key)s, %(theme_id)s, %(kind)s, %(interest)s, %(contrast)s, %(tags)s::text[], %(families)s::text[],"
+    " %(body)s)"
+)
+_UPDATE_EXERCISE = (
+    "update coach.exercise set theme_id = %(theme_id)s, kind = %(kind)s, interest = %(interest)s,"
+    " contrast = %(contrast)s, tags = %(tags)s::text[], families = %(families)s::text[], body = %(body)s,"
+    " status = 'live' where id = %(id)s"
+)
+_UPSERT_THEME = (
+    "insert into coach.theme (id, level, ord, prerequisites, risk, title_ru, title_en, rule_card_ru, retired)"
+    " values (%s, %s, %s, %s::text[], %s, %s, %s, %s, false)"
+    " on conflict (id) do update set level = excluded.level, ord = excluded.ord,"
+    " prerequisites = excluded.prerequisites, risk = excluded.risk, title_ru = excluded.title_ru,"
+    " title_en = excluded.title_en, rule_card_ru = excluded.rule_card_ru, retired = false"
+)
+_UPSERT_PLACEMENT = (
+    "insert into coach.placement_item (id, theme_id, level, held_back, body) values (%s, %s, %s, %s, %s)"
+    " on conflict (id) do update set theme_id = excluded.theme_id, level = excluded.level,"
+    " held_back = excluded.held_back, body = excluded.body"
+)
+
+
+class ContentError(ValueError):
+    """Content that cannot be stored as given; the message names the theme at fault."""
+
+
+async def replace_content(
+    conn: Conn,
+    themes: Sequence[ThemeInfo],
+    families: Mapping[str, str],
+    exercises: Sequence[Exercise],
+    placement: Sequence[PlacementQuestion],
+    now: datetime,
+) -> Content:
+    """Store this content as the next version, in one transaction, and return it as stored. Raises ``MapError`` for a
+    map ``build_map`` refuses and ``ContentError`` for content the store refuses; either way nothing is written."""
+    async with conn.transaction():
+        meta = (await _rows(conn, "select version, map_version from coach.content_meta for update"))[0]
+        version = meta["version"] + 1
+        tmap = build_map([info.theme for info in themes], families)
+        stored = await _rows(conn, "select id, level, retired from coach.theme")
+        _check(themes, exercises, placement, {row["id"]: Level(row["level"]) for row in stored})
+        retired_before = {row["id"] for row in stored if row["retired"]}
+        await _write_themes(conn, themes, tmap)
+        await _write_placement(conn, placement)
+        await _write_exercises(conn, exercises, families, retired_before, version)
+        map_version = await _snapshot_if_changed(conn, tmap, meta["map_version"], now)
+        await conn.execute("update coach.content_meta set version = %s, map_version = %s", (version, map_version))
+        return await load_content(conn)
+
+
+async def load_content(conn: Conn) -> Content:
+    """The stored content: the map of the live themes and every theme, live or retired."""
+    # The versions are read first: should a load commit between these reads, the content is labelled older than it
+    # is, and a ContentCache reloads it at its next get rather than keep it under the newer label.
+    meta = (await _rows(conn, "select version, map_version from coach.content_meta"))[0]
+    tag_rows = await _rows(conn, "select tag, family, theme_id from coach.tag order by tag")
+    theme_rows = await _rows(
+        conn,
+        "select id, level, ord, prerequisites, risk, title_ru, title_en, rule_card_ru, retired from coach.theme"
+        " order by id",
+    )
+    owned: dict[str, list[str]] = {}
+    for row in tag_rows:
+        owned.setdefault(row["theme_id"], []).append(row["tag"])
+    infos = {row["id"]: _theme_info(row, owned.get(row["id"], [])) for row in theme_rows}
+    live = [info.theme for info in infos.values() if not info.retired]
+    tmap = build_map(live, {row["tag"]: row["family"] for row in tag_rows})
+    return Content(meta["version"], meta["map_version"], tmap, MappingProxyType(infos))
+
+
+async def get_exercise(conn: Conn, exercise_id: int) -> Exercise:
+    """The exercise with this id, live or hidden; raises KeyError for an unknown id."""
+    rows = await _rows(
+        conn,
+        "select id, key, theme_id, kind, interest, contrast, body from coach.exercise where id = %s",
+        (exercise_id,),
+    )
+    if not rows:
+        raise KeyError(exercise_id)
+    row = rows[0]
+    body = row["body"]
+    return Exercise(
+        row["id"],
+        row["key"],
+        row["theme_id"],
+        ExerciseKind(row["kind"]),
+        row["interest"],
+        row["contrast"],
+        body["sentence"],
+        body["full_sentence"],
+        tuple(_option(data) for data in body["options"]),
+        body["translation_ru"],
+        body["gloss"],
+        body["term_en"],
+    )
+
+
+async def placement_pool(conn: Conn) -> list[PlacementQuestion]:
+    """Every placement question, held back or not, ordered by id."""
+    rows = await _rows(conn, "select id, theme_id, level, held_back, body from coach.placement_item order by id")
+    return [
+        PlacementQuestion(
+            PlacementItem(row["id"], row["theme_id"], Level(row["level"])),
+            row["body"]["sentence"],
+            tuple(_option(data) for data in row["body"]["options"]),
+            row["held_back"],
+        )
+        for row in rows
+    ]
+
+
+class ContentCache:
+    """One process's copy of the content, reloaded only when the stored versions differ from the ones it holds."""
+
+    def __init__(self) -> None:
+        self._content: Content | None = None
+
+    async def get(self, conn: Conn) -> Content:
+        meta = (await _rows(conn, "select version, map_version from coach.content_meta"))[0]
+        held = self._content
+        if held is None or (held.version, held.map_version) != (meta["version"], meta["map_version"]):
+            held = self._content = await load_content(conn)
+        return held
+
+
+def _check(
+    themes: Sequence[ThemeInfo],
+    exercises: Sequence[Exercise],
+    placement: Sequence[PlacementQuestion],
+    stored_levels: Mapping[str, Level],
+) -> None:
+    for info in themes:
+        theme = info.theme
+        stored = stored_levels.get(theme.id)
+        if stored is not None and stored != theme.level:
+            raise ContentError(f"theme {theme.id!r} is stored at {stored.label} and cannot move to {theme.level.label}")
+    ids = {info.theme.id for info in themes}
+    for exercise in exercises:
+        if exercise.theme_id not in ids:
+            raise ContentError(f"exercise {exercise.key!r} names theme {exercise.theme_id!r}, which is not in the map")
+        if VERSION_MARK in exercise.key:
+            raise ContentError(
+                f"exercise {exercise.key!r} of theme {exercise.theme_id!r} has a {VERSION_MARK!r} in its key"
+            )
+    for question in placement:
+        if question.item.theme_id not in ids:
+            raise ContentError(
+                f"placement question {question.item.id!r} names theme {question.item.theme_id!r},"
+                " which is not in the map"
+            )
+    for theme_id in ids:
+        if len(theme_id.encode()) > MAX_THEME_ID_BYTES or ":" in theme_id:
+            raise ContentError(
+                f"theme id {theme_id!r} cannot ride in callback data: at most {MAX_THEME_ID_BYTES} bytes and no ':'"
+            )
+
+
+async def _write_themes(conn: Conn, themes: Sequence[ThemeInfo], tmap: ThemeMap) -> None:
+    """Upsert the input themes, retire the stored live ones it leaves out, and rewrite the tags they own."""
+    async with conn.cursor() as cur:
+        await cur.executemany(
+            _UPSERT_THEME,
+            [
+                (
+                    info.theme.id,
+                    int(info.theme.level),
+                    info.theme.order,
+                    list(info.theme.prerequisites),
+                    info.theme.risk.value,
+                    info.title_ru,
+                    info.title_en,
+                    info.rule_card_ru,
+                )
+                for info in themes
+            ],
+        )
+    retired = await _rows(
+        conn,
+        "update coach.theme set retired = true, ord = null where not retired and id <> all(%s::text[]) returning id",
+        (list(tmap.themes),),
+    )
+    retired_ids = [row["id"] for row in retired]
+    await conn.execute("update coach.exercise set status = 'hidden' where theme_id = any(%s::text[])", (retired_ids,))
+    await conn.execute("delete from coach.placement_item where theme_id = any(%s::text[])", (retired_ids,))
+    await conn.execute("delete from coach.tag")
+    async with conn.cursor() as cur:
+        await cur.executemany(
+            "insert into coach.tag (tag, family, theme_id) values (%s, %s, %s)",
+            [(tag, tmap.families[tag], theme.id) for theme in tmap.themes.values() for tag in theme.tags],
+        )
+
+
+async def _write_placement(conn: Conn, placement: Sequence[PlacementQuestion]) -> None:
+    async with conn.cursor() as cur:
+        await cur.executemany(
+            _UPSERT_PLACEMENT,
+            [
+                (
+                    question.item.id,
+                    question.item.theme_id,
+                    int(question.item.level),
+                    question.held_back,
+                    Jsonb({"sentence": question.sentence, "options": [_option_json(o) for o in question.options]}),
+                )
+                for question in placement
+            ],
+        )
+    await conn.execute(
+        "delete from coach.placement_item where id <> all(%s::text[])", ([question.item.id for question in placement],)
+    )
+
+
+async def _write_exercises(
+    conn: Conn,
+    exercises: Sequence[Exercise],
+    families: Mapping[str, str],
+    retired_before: set[str],
+    version: int,
+) -> None:
+    """Insert new exercises, change unsent ones in place, store a sent one's change as a new version, and hide every
+    live exercise the input leaves out."""
+    current = {row["base"]: row for row in await _rows(conn, _CURRENT_EXERCISES)}
+    current_ids = [row["id"] for row in current.values()]
+    sent = await _named_ids(conn, _SENT_EXISTS, _SENT_IDS, current_ids)
+    reported = await _named_ids(conn, _REPORT_EXISTS, _REPORTED_IDS, current_ids)
+    inserts: list[dict[str, Any]] = []
+    updates: list[dict[str, Any]] = []
+    to_live: list[int] = []
+    to_hide: list[int] = []
+    for exercise in exercises:
+        columns = _exercise_columns(exercise, families)
+        row = current.get(exercise.key)
+        if row is None:
+            inserts.append({**columns, "key": exercise.key})
+        elif all(row[name] == value for name, value in columns.items()):
+            if exercise.theme_id in retired_before and row["id"] not in reported:
+                to_live.append(row["id"])  # its theme returns, and the stock it had returns with it
+        elif row["id"] not in sent:
+            updates.append({**columns, "id": row["id"]})
+        else:
+            to_hide.append(row["id"])
+            inserts.append({**columns, "key": f"{exercise.key}{VERSION_MARK}{version}"})
+    await conn.execute("update coach.exercise set status = 'hidden' where id = any(%s::bigint[])", (to_hide,))
+    await conn.execute("update coach.exercise set status = 'live' where id = any(%s::bigint[])", (to_live,))
+    async with conn.cursor() as cur:
+        await cur.executemany(_UPDATE_EXERCISE, [{**update, "body": Jsonb(update["body"])} for update in updates])
+        await cur.executemany(_INSERT_EXERCISE, [{**insert, "body": Jsonb(insert["body"])} for insert in inserts])
+    await conn.execute(
+        "update coach.exercise set status = 'hidden'"
+        " where status = 'live' and split_part(key, '~', 1) <> all(%s::text[])",
+        ([exercise.key for exercise in exercises],),
+    )
+
+
+async def _named_ids(conn: Conn, exists: str, query: str, ids: list[int]) -> set[int]:
+    """The ids among ``ids`` that rows of a table name, or none while the table does not exist yet."""
+    if not (await _rows(conn, exists))[0]["present"]:
+        return set()
+    return {row["exercise_id"] for row in await _rows(conn, query, (ids,))}
+
+
+async def _snapshot_if_changed(conn: Conn, tmap: ThemeMap, map_version: int, now: datetime) -> int:
+    """The map version after this load: raised, with a snapshot of the new map, when the map differs from the newest
+    snapshot or there is none."""
+    themes = [
+        {
+            "id": theme.id,
+            "level": int(theme.level),
+            "order": theme.order,
+            "prerequisites": list(theme.prerequisites),
+            "risk": theme.risk.value,
+            "tags": sorted(theme.tags),
+        }
+        for theme in sorted(tmap.themes.values(), key=lambda theme: theme.id)
+    ]
+    families = {tag: tmap.families[tag] for theme in tmap.themes.values() for tag in theme.tags}
+    newest = await _rows(conn, "select themes, families from coach.map_snapshot order by map_version desc limit 1")
+    if newest and (newest[0]["themes"], newest[0]["families"]) == (themes, families):
+        return map_version
+    await conn.execute(
+        "insert into coach.map_snapshot (map_version, themes, families, at) values (%s, %s, %s, %s)",
+        (map_version + 1, Jsonb(themes), Jsonb(families), now),
+    )
+    return map_version + 1
+
+
+def _exercise_columns(exercise: Exercise, families: Mapping[str, str]) -> dict[str, Any]:
+    """The stored columns of an exercise that a load compares, as they come back from the database."""
+    tags = sorted({option.tag for option in exercise.options if not option.right and option.tag is not None})
+    return {
+        "theme_id": exercise.theme_id,
+        "kind": exercise.kind.value,
+        "interest": exercise.interest,
+        "contrast": exercise.contrast,
+        "tags": tags,
+        "families": sorted({families[tag] for tag in tags if tag in families}),
+        "body": {
+            "sentence": exercise.sentence,
+            "full_sentence": exercise.full_sentence,
+            "options": [_option_json(option) for option in exercise.options],
+            "translation_ru": exercise.translation_ru,
+            "gloss": exercise.gloss,
+            "term_en": exercise.term_en,
+        },
+    }
+
+
+def _theme_info(row: Mapping[str, Any], tags: list[str]) -> ThemeInfo:
+    retired = row["retired"]
+    theme = Theme(
+        row["id"],
+        Level(row["level"]),
+        0 if retired else row["ord"],
+        tuple(row["prerequisites"]),
+        Risk(row["risk"]),
+        () if retired else tuple(sorted(tags)),
+    )
+    return ThemeInfo(theme, row["title_ru"], row["title_en"], row["rule_card_ru"], retired)
+
+
+def _option_json(option: Option) -> dict[str, Any]:
+    return {
+        "text": option.text,
+        "right": option.right,
+        "tag": option.tag,
+        "why_ru": option.why_ru,
+        "why_en": option.why_en,
+    }
+
+
+def _option(data: Mapping[str, Any]) -> Option:
+    return Option(data["text"], data["right"], data["tag"], data["why_ru"], data["why_en"])
+
+
+async def _rows(conn: Conn, query: str, params: Sequence[Any] | None = None) -> list[dict[str, Any]]:
+    return await (await conn.execute(query, params)).fetchall()
