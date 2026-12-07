@@ -301,3 +301,58 @@ async def test_two_transactions_on_one_learner_run_one_after_the_other(pool, con
     assert (await rows(pool, "select interest_cursor from coach.learner where id = %s", learner.id))[0] == {
         "interest_cursor": 2
     }
+
+
+async def add_strangers(pool, n: int, *, first_uid: int) -> None:
+    async with pool.connection() as conn:
+        await conn.execute(
+            "insert into coach.learner (tg_user_id, chat_id, created_at)"
+            " select g, g, %s from generate_series(%s::bigint, %s::bigint) g",
+            (T0, first_uid, first_uid + n - 1),
+        )
+
+
+async def test_a_sign_up_past_the_limit_creates_nobody_and_an_existing_learner_is_never_refused(pool, contents):  # §21
+    await add_strangers(pool, 2, first_uid=50001)
+    async with learner_tx(pool, contents, 7001, T0, create=NewLearner(chat_id=7001, language_code="ru", limit=2)) as tx:
+        assert tx is None
+    async with pool.connection() as conn:
+        assert await count(conn) == 2
+    async with learner_tx(pool, contents, 50001, T0, create=NewLearner(chat_id=1, language_code=None, limit=2)) as tx:
+        assert tx is not None and tx.learner.tg_user_id == 50001  # he holds a place already
+    async with learner_tx(pool, contents, 7001, T0, create=NewLearner(chat_id=7001, language_code="ru", limit=3)) as tx:
+        assert tx is not None
+    async with pool.connection() as conn:
+        assert await count(conn) == 3
+
+
+async def test_two_sign_ups_racing_for_the_last_place_fill_it_once(pool, contents):  # §21
+    await add_strangers(pool, 1, first_uid=50001)
+    a_inside, release_a = asyncio.Event(), asyncio.Event()
+    got: dict[str, bool] = {}
+
+    async def sign_up(name: str, uid: int, before: asyncio.Event | None) -> None:
+        if before is not None:
+            await before.wait()
+        async with learner_tx(
+            pool, contents, uid, T0, create=NewLearner(chat_id=uid, language_code="ru", limit=2)
+        ) as tx:
+            got[name] = tx is not None
+            if before is None:
+                a_inside.set()
+                await release_a.wait()
+
+    async def referee() -> None:
+        await a_inside.wait()
+        try:
+            for _ in range(1000):  # each poll is a database round trip; no sleeping
+                if (await rows(pool, "select count(*) as n from pg_locks where not granted"))[0]["n"]:
+                    return
+            raise AssertionError("the second sign-up never waited for the first")
+        finally:
+            release_a.set()
+
+    await asyncio.gather(sign_up("a", 7001, None), sign_up("b", 7002, a_inside), referee())
+    assert got == {"a": True, "b": False}
+    async with pool.connection() as conn:
+        assert await count(conn) == 2

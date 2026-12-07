@@ -1,6 +1,5 @@
 """Delete my data (spec §17) and the closed beta (§21)."""
 
-from dataclasses import replace
 from datetime import timedelta
 from typing import Any
 
@@ -9,11 +8,9 @@ from psycopg.types.json import Jsonb
 
 from coach.engine import placement
 from coach.engine.codec import placement_to_json
-from coach.flow import account
 from coach.flow.out import Screen, Send
 from coach.render import texts_ru
 from coach.render.callbacks import Ans, Misc, Report
-from coach.settings import Settings
 from coach.store import outbox
 from tests.shell.conftest import T0, make_learner
 
@@ -94,17 +91,6 @@ async def test_yes_deletes_all_his_rows_even_when_the_tap_crosses_a_day_boundary
     [new_id] = await learner_ids(harness.pool, 1001)
     assert new_id != learner.id and (await rows_of(harness.pool, new_id))["notebook"] == 0
     assert harness.last(1001).buttons and all(b.startswith("o:") for b in harness.last(1001).buttons)
-
-
-async def test_beta_full_compares_the_learner_count_with_the_limit(pool):
-    settings = Settings(bot_token="123456:TEST", database_url="postgresql://127.0.0.1:5432/coach")
-    await add_learners(pool, 199, first_uid=50001)
-    async with pool.connection() as conn:
-        assert not await account.beta_full(conn, settings)  # the default limit is 200
-    await add_learners(pool, 1, first_uid=60001)
-    async with pool.connection() as conn:
-        assert await account.beta_full(conn, settings)
-        assert not await account.beta_full(conn, replace(settings, beta_limit=201))
 
 
 async def test_start_refuses_the_201st_learner_and_never_an_existing_one(harness):

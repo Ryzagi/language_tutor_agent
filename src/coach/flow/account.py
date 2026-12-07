@@ -1,14 +1,10 @@
-"""Delete my data (spec §17), asked for from the profile and confirmed, and the closed beta's limit on new learners
-(§21)."""
+"""Delete my data (spec §17), asked for from the profile and confirmed."""
 
 from datetime import datetime
 
 from coach.flow.out import Button, Out, Screen, Send, Toast
 from coach.render import texts_ru
 from coach.render.callbacks import Misc
-from coach.settings import Settings
-from coach.store import learners
-from coach.store.db import Conn
 from coach.store.learners import LearnerTx
 
 
@@ -25,8 +21,3 @@ async def delete(tx: LearnerTx, now: datetime, step: str) -> list[Out]:
         tx.delete()
         return [Send(Screen(texts_ru.DELETE_DONE))]
     return [Toast(texts_ru.TOAST_OLD_BUTTON)]
-
-
-async def beta_full(conn: Conn, settings: Settings) -> bool:
-    """The closed beta has no free place: as many learners as its limit, or more."""
-    return await learners.count(conn) >= settings.beta_limit

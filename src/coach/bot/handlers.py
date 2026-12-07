@@ -205,16 +205,14 @@ def build_router(deps: "Deps") -> Router:
                 learner_id = tx.learner.id
                 outs = await daily.enter(tx, now) + await onboarding.start(tx, now, new=False)
         if tx is None:  # a stranger: signed up unless the closed beta is full (§21)
-            async with deps.pool.connection() as conn:
-                full = await account.beta_full(conn, deps.settings)
-            if full:  # no new learner; an existing one never reaches this branch
+            new = NewLearner(message.chat.id, user.language_code, limit=deps.settings.beta_limit)
+            async with learner_tx(deps.pool, deps.contents, user.id, now, create=new) as created:
+                if created is not None:
+                    learner_id = created.learner.id
+                    outs = await onboarding.start(created, now, new=True)
+            if created is None:  # full: the count is taken inside the sign-up, so two strangers cannot share a place
                 await deps.sender.deliver(bot, message.chat.id, 0, [Send(Screen(texts_ru.REPLY_BETA_FULL))])
                 return
-            new = NewLearner(chat_id=message.chat.id, language_code=user.language_code)
-            async with learner_tx(deps.pool, deps.contents, user.id, now, create=new) as created:
-                assert created is not None
-                learner_id = created.learner.id
-                outs = await onboarding.start(created, now, new=True)
         await deps.sender.deliver(bot, message.chat.id, learner_id, outs)  # after the commit
 
     async def on_today(message: Message, bot: Bot) -> None:

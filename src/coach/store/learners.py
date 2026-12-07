@@ -46,6 +46,7 @@ _NOTE_PASS = (
     " days_to_pass = t.days_to_pass + excluded.days_to_pass"
 )
 _SHOWN = ("day_card_day", "offer_day")  # the columns written only after Telegram accepted the message
+_SIGN_UP_LOCK = 0x636F616368  # "coach": the advisory lock that lets one limited sign-up run at a time
 
 
 @dataclass(frozen=True)
@@ -86,8 +87,11 @@ class Learner:  # one field per column of coach.learner, in column order
 
 @dataclass(frozen=True)
 class NewLearner:
+    """A stranger to sign up. With ``limit`` he is signed up only while fewer learners than that exist (§21)."""
+
     chat_id: int
     language_code: str | None
+    limit: int | None = None
 
 
 @dataclass(eq=False)
@@ -128,7 +132,8 @@ async def learner_tx(
     pool: Pool, contents: ContentCache, tg_user_id: int, now: datetime, *, create: NewLearner | None = None
 ) -> AsyncIterator[LearnerTx | None]:
     """The transaction on the learner with this Telegram user id, or None for a stranger; with ``create`` a stranger
-    is signed up first. Raises ``ContentError`` when his notebook is on a newer map than any content stored."""
+    is signed up first, unless ``create.limit`` learners exist already: then nobody is created and None is yielded.
+    Raises ``ContentError`` when his notebook is on a newer map than any content stored."""
     async with _transaction(pool, contents, _BY_TG_USER, tg_user_id, now, create) as tx:
         yield tx
 
@@ -179,6 +184,13 @@ async def _transaction(
     async with pool.connection() as conn, conn.transaction():
         content = await contents.get(conn)
         row = await (await conn.execute(select, (key,))).fetchone()
+        if row is None and create is not None and create.limit is not None:
+            # One limited sign-up at a time, held to the commit, so the count cannot be passed by two at once.
+            await conn.execute("select pg_advisory_xact_lock(%s)", (_SIGN_UP_LOCK,))
+            row = await (await conn.execute(select, (key,))).fetchone()  # signed up while this one waited
+            if row is None and await count(conn) >= create.limit:
+                yield None
+                return
         if row is None and create is not None:
             await conn.execute(_CREATE, (key, create.chat_id, create.language_code, now))
             row = await (await conn.execute(select, (key,))).fetchone()
