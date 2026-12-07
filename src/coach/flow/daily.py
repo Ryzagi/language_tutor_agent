@@ -1,28 +1,44 @@
 """Serving the day's questions: the next one on Next and /today, one lost on its way sent again, a theme the stock
 cannot serve skipped for the day, the extras put off, the Rule button, and a learner's return after a silence or a
-block.
+block. Answering them: the explanation with its counter line, and the messages the answer's effects bring.
 
 Every engine call assigns ``tx.nb`` and is logged under its own name."""
 
-from collections.abc import Callable
+import html
+from collections.abc import Callable, Sequence
 from datetime import datetime, timedelta
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from coach.engine.notebook import ExerciseRequest, Notebook, Purpose
+from coach.content.model import Exercise
+from coach.engine.effects import (
+    DayComplete,
+    Effect,
+    FocusStarted,
+    LevelChanged,
+    LevelUpCheckOffer,
+    MoveDownOffer,
+    PatternNoticed,
+    TestOutOffer,
+    ThemePassed,
+)
+from coach.engine.notebook import Answer, ExerciseRequest, Notebook, Outcome, Purpose, ThemeState, progress_of
+from coach.engine.requests import KIND_FOR
 from coach.engine.rules import RULES
-from coach.engine.session import extras_later, extras_now, next_request, skip_open
+from coach.engine.session import extras_later, extras_now, next_request, record_answer, skip_open
 from coach.flow import days
-from coach.flow.out import Button, Out, Screen, Send, Toast
-from coach.render import texts_ru
+from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
+from coach.render import cards, texts_ru
 from coach.render.callbacks import More
-from coach.render.exercise import question_screen, rule_card_screen
+from coach.render.exercise import expired_screen, explanation_screen, question_screen, rule_card_screen
 from coach.store import stock
 from coach.store.learners import LearnerTx
 from coach.store.stock import SentExercise
 
 _RULE_PURPOSES = frozenset({Purpose.MAIN, Purpose.EXTRA, Purpose.ONE_MORE})  # the questions with a Rule button
 _IN_FLIGHT = timedelta(seconds=30)  # an undelivered question younger than this is still on its way
+_DONT_KNOW = 9  # the option index of "I don't know"
+_COUNTED = frozenset({Purpose.MAIN, Purpose.ONE_MORE})  # an answer to these always moves its theme's counter
 
 
 def _nb(tx: LearnerTx) -> Notebook:
@@ -172,6 +188,153 @@ async def rule(tx: LearnerTx, now: datetime, serial: int) -> list[Out]:
     if sent is None or (sent.answered_at is None and sent.purpose not in _RULE_PURPOSES):
         return [Toast(texts_ru.TOAST_OLD_BUTTON)]
     return [Send(rule_card_screen(tx.content.themes[sent.exercise.theme_id]))]
+
+
+async def answer(tx: LearnerTx, now: datetime, serial: int, option: int, message_id: int) -> list[Out]:
+    """His tap on ``option`` (9 for "I don't know") of the question with this serial, in the message ``message_id``:
+    the explanation edited into that message, then the messages the answer's effects bring and the day's end. A tap
+    on no question of his, on no option of it, or on an older copy of it is an old button; a question answered before
+    gets its explanation again and counts once; one neither open today nor kept from yesterday has expired."""
+    sent = await stock.get_sent(tx, serial)
+    if sent is None or not _is_option(sent.exercise, option) or sent.message_id not in (None, message_id):
+        return [Toast(texts_ru.TOAST_OLD_BUTTON)]
+    nb, ex = _nb(tx), sent.exercise
+    if sent.answered_at is not None:
+        line = _counter_line(nb, ex.theme_id, sent.counter_before, sent.counter_after)
+        outs: list[Out] = [
+            Edit(message_id, _explanation(tx, ex, sent.option_index, serial, line)),
+            Toast(texts_ru.TOAST_ALREADY_ANSWERED),
+        ]
+        today = nb.today
+        set_done = today.answered + today.skipped >= today.main_slots + today.side_slots
+        if tx.learner.onboarding_step == "done" and tx.learner.day_card_day < nb.day and set_done:
+            outs += await day_end(tx)
+        return outs
+    if nb.today.open is not None and serial == nb.today.open.serial:
+        late = False
+    elif nb.today.late is not None and serial == nb.today.late.serial:
+        late = True
+    else:
+        await stock.mark_expired(tx, serial)
+        return [Edit(message_id, expired_screen(ex)), Toast(texts_ru.TOAST_EXPIRED)]
+    chosen: int | None = None if option == _DONT_KNOW else option
+    if chosen is None:
+        outcome, tag = Outcome.DONT_KNOW, None
+    elif ex.options[chosen].right:
+        outcome, tag = Outcome.RIGHT, None
+    else:
+        outcome, tag = Outcome.WRONG, ex.options[chosen].tag
+    given = Answer(ex.theme_id, KIND_FOR[sent.purpose], outcome, tag, ex.kind.value, late, serial)
+    new, effects = record_answer(nb, tx.content.tmap, given)
+    if new is nb:
+        return [Toast(texts_ru.TOAST_OLD_BUTTON)]
+    tx.nb = new
+    tx.call(
+        "record_answer",
+        theme_id=given.theme_id,
+        kind=given.kind.value,
+        outcome=outcome.value,
+        chosen_tag=tag,
+        exercise_kind=given.exercise_kind,
+        late=late,
+        serial=serial,
+    )
+    counter_before: int | None = None
+    counter_after: int | None = None
+    if sent.purpose in _COUNTED or (
+        sent.purpose is Purpose.EXTRA and progress_of(nb, ex.theme_id).state is ThemeState.ACTIVE
+    ):
+        counter_before, counter_after = progress_of(nb, ex.theme_id).counter, progress_of(new, ex.theme_id).counter
+    await stock.mark_answered(tx, serial, chosen, outcome, late, counter_before, counter_after)
+    cause = "check_passed" if sent.purpose is Purpose.LEVEL_UP_CHECK else "level_finished"
+    for effect in effects:
+        if isinstance(effect, ThemePassed):
+            tx.event("theme_passed", theme_id=effect.theme_id, by_test_out=effect.by_test_out)
+        elif isinstance(effect, LevelChanged):
+            tx.event("level_changed", old=int(effect.old), new=int(effect.new), cause=cause)
+    if ex.gloss:
+        tx.event("gloss_served", exercise_id=ex.id, gloss=ex.gloss)
+    if sent.purpose is Purpose.TEST_OUT:
+        right_before = nb.test_out.right if nb.test_out is not None else 0
+        run_right = right_before + 1 if outcome is Outcome.RIGHT else right_before
+        line = texts_ru.RUN_COUNTER.format(n=run_right, total=RULES.test_out_length)
+    else:
+        line = _counter_line(new, ex.theme_id, counter_before, counter_after)
+    outs = [Edit(message_id, _explanation(tx, ex, chosen, serial, line))]
+    outs += await present_effects(tx, effects, cause=cause)
+    after = _nb(tx)
+    passed_by_test_out = any(isinstance(effect, ThemePassed) and effect.by_test_out for effect in effects)
+    if sent.purpose is Purpose.TEST_OUT and after.test_out is None and not passed_by_test_out:
+        title = html.escape(tx.content.title(ex.theme_id))
+        outs.append(Send(Screen(texts_ru.TEST_OUT_FAILED.format(title=title))))
+    level_changed = any(isinstance(effect, LevelChanged) for effect in effects)
+    if sent.purpose is Purpose.LEVEL_UP_CHECK and after.level_up_check is None and not level_changed:
+        outs.append(Send(Screen(texts_ru.LEVEL_UP_CHECK_FAILED.format(level=after.level.label))))
+    if any(isinstance(effect, DayComplete) for effect in effects) and tx.learner.onboarding_step == "done":
+        outs += await day_end(tx)
+    return outs
+
+
+async def present_effects(tx: LearnerTx, effects: Sequence[Effect], *, cause: str) -> list[Out]:
+    """The messages ``effects`` bring, in the engine's order, ``cause`` picking a level change's message. A pattern
+    noticed, a focus thread started and each offer are logged as events; a move-down or level-up check offer is marked
+    shown on his day once Telegram has accepted it."""
+    outs: list[Out] = []
+    for effect in effects:
+        if isinstance(effect, PatternNoticed):
+            tx.event("pattern", family=effect.family, hits=effect.hits)
+        elif isinstance(effect, FocusStarted):
+            tx.event("focus_started", family=effect.family)
+        elif isinstance(effect, MoveDownOffer):
+            tx.event("offer", offer="down", to=effect.to.label)
+        elif isinstance(effect, LevelUpCheckOffer):
+            tx.event("offer", offer="up", to=effect.to.label)
+        elif isinstance(effect, TestOutOffer):
+            tx.event("offer", offer="test_out", theme_id=effect.theme_id)
+        screen = cards.effect_screen(tx, effect, cause=cause)
+        if screen is not None:
+            level_offer = isinstance(effect, MoveDownOffer | LevelUpCheckOffer)
+            outs.append(Send(screen, marks={"offer_day": _nb(tx).day} if level_offer else {}))
+    return outs
+
+
+def _is_option(ex: Exercise, option: int) -> bool:
+    """``option`` is "I don't know" or the index of one of the exercise's options."""
+    return option == _DONT_KNOW or 0 <= option < len(ex.options)
+
+
+def _explanation(tx: LearnerTx, ex: Exercise, chosen: int | None, serial: int, counter_line: str | None) -> Screen:
+    """The explanation of ``ex`` after the answer ``chosen``, read from his notebook as it is after the answer, so a
+    repeated tap the same day gets the same screen."""
+    nb, lang = _nb(tx), tx.learner.explain_lang
+    return explanation_screen(
+        ex,
+        chosen,
+        theme_title=tx.content.title(ex.theme_id, lang),
+        explain_lang=lang,
+        level=nb.level,
+        counter_line=counter_line,
+        serial=serial,
+        extras_due=nb.today.extras_left > 0 and not nb.today.extras_deferred,
+    )
+
+
+def _counter_line(nb: Notebook, theme_id: str, before: int | None, after: int | None) -> str | None:
+    """How the answer moved the theme's counter, from ``before`` to ``after``; at the top, while the theme is still
+    active, the days with answers it still needs. None when the answer moved no counter."""
+    if before is None or after is None:
+        return None
+    if after > before:
+        template = texts_ru.COUNTER_UP
+    elif after < before:
+        template = texts_ru.COUNTER_DOWN
+    else:
+        template = texts_ru.COUNTER_HELD
+    line = template.format(counter=after, top=RULES.pass_at)
+    p = nb.progress.get(theme_id)  # a theme the map has since lost is no longer in the notebook
+    if after == RULES.pass_at and p is not None and p.state is ThemeState.ACTIVE:
+        line += texts_ru.COUNTER_DAYS_LEFT.format(days=RULES.min_answer_days - len(p.answer_days))
+    return line
 
 
 async def day_end(tx: LearnerTx) -> list[Out]:

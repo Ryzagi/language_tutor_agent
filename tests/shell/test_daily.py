@@ -1,18 +1,46 @@
+import html
 from dataclasses import replace
 from datetime import timedelta
 
 import pytest
 
+from coach.engine.effects import (
+    DayComplete,
+    DroppedThemeReview,
+    ExtrasDue,
+    FocusStarted,
+    HoleFound,
+    LevelChanged,
+    LevelUpCheckOffer,
+    MapFinished,
+    MoveDownOffer,
+    PatternNoticed,
+    StreakChanged,
+    TestOutOffer,
+    ThemePassed,
+    ThemeReopened,
+    ThemeStuck,
+)
 from coach.engine.levels import Level
-from coach.engine.notebook import Answer, AnswerKind, Outcome, Purpose, Streak, ThemeState, progress_of, with_progress
+from coach.engine.notebook import (
+    Answer,
+    AnswerKind,
+    LevelUpCheck,
+    Outcome,
+    Purpose,
+    Streak,
+    ThemeState,
+    progress_of,
+    with_progress,
+)
 from coach.engine.reviews import start_reviews
-from coach.engine.session import new_notebook, one_more, record_answer, start_test_out
+from coach.engine.session import answer_level_up_offer, new_notebook, one_more, record_answer, start_test_out
 from coach.engine.slots import day_slots
 from coach.flow import daily
-from coach.flow.out import Button, Screen, Send, Toast
-from coach.render import texts_ru
+from coach.flow.out import Button, Edit, Screen, Send, Toast
+from coach.render import callbacks, cards, texts_ru
 from coach.render.callbacks import More
-from coach.render.exercise import question_screen, rule_card_screen
+from coach.render.exercise import expired_screen, explanation_screen, question_screen, rule_card_screen
 from coach.store import stock
 from coach.store.learners import NewLearner, learner_tx
 from tests.shell.conftest import T0, make_learner
@@ -293,3 +321,403 @@ async def test_a_review_question_carries_no_rule_button(pool, content, contents)
         sent = await stock.get_sent(tx, q.sent_serial)
         assert await daily.rule(tx, T0, q.sent_serial) == [Toast(texts_ru.TOAST_OLD_BUTTON)]
     assert q.screen == question_screen(sent.exercise, sent.serial, level=Level.B1, rule_button=False)
+
+
+async def serve(pool, contents, now):
+    """Next in its own transaction: (the question's Send, its exercise)."""
+    async with learner_tx(pool, contents, 1001, now) as tx:
+        q = questions(await daily.serve_next(tx, now))[0]
+        return q, (await stock.get_sent(tx, q.sent_serial)).exercise
+
+
+async def tap(pool, contents, now, serial, option, message_id=10):
+    """A tap as the handler runs it: enter, then answer. (outs, the notebook after)."""
+    async with learner_tx(pool, contents, 1001, now) as tx:
+        outs = await daily.enter(tx, now) + await daily.answer(tx, now, serial, option, message_id)
+        return outs, tx.nb
+
+
+def explained(content, ex, chosen, serial, *, counter_line, extras_due, level=Level.B1):
+    return explanation_screen(
+        ex,
+        chosen,
+        theme_title=content.title(ex.theme_id),
+        explain_lang="ru",
+        level=level,
+        counter_line=counter_line,
+        serial=serial,
+        extras_due=extras_due,
+    )
+
+
+def buttons(out):
+    return [b.data for row in out.screen.rows for b in row]
+
+
+def esc(content, theme_id):
+    return html.escape(content.title(theme_id))
+
+
+def at_day_four(tmap, counter):
+    """Day 4 of the first week: the first theme at ``counter`` with main answers on days 1 to 3."""
+    nb = new_notebook(Level.B1, tmap)
+    p = replace(
+        progress_of(nb, nb.first_theme),
+        counter=counter,
+        answer_days=frozenset({1, 2, 3}),
+        main_answers=12,
+        answers_since_start=12,
+        opening_broken=True,
+    )
+    nb = replace(with_progress(nb, p), day=4)
+    return replace(nb, today=day_slots(nb))
+
+
+def finishing_b1(tmap):
+    """Day 5: the last of 3 planned questions is next, on the first theme at 14 with answers on days 1 to 4, and every
+    other B1 theme checked: one right answer passes the theme, finishes B1 and completes the day."""
+    nb = new_notebook(Level.B1, tmap)
+    for theme in tmap.at(Level.B1)[1:]:
+        nb = with_progress(nb, replace(progress_of(nb, theme.id), state=ThemeState.CHECKED))
+    p = replace(
+        progress_of(nb, nb.first_theme),
+        counter=14,
+        answer_days=frozenset({1, 2, 3, 4}),
+        main_answers=14,
+        answers_since_start=14,
+        opening_broken=True,
+    )
+    nb = replace(with_progress(nb, p), day=5)
+    return replace(nb, today=replace(day_slots(nb), served_main=2, answered=2))
+
+
+@pytest.mark.parametrize("bad", ["serial", "option"])
+async def test_a_tap_on_an_unknown_serial_or_option_is_an_old_button(pool, content, contents, bad):
+    learner = await make_learner(pool, content)
+    q, ex = await serve(pool, contents, T0)
+    serial, option = (q.sent_serial + 50, right(ex)) if bad == "serial" else (q.sent_serial, len(ex.options))
+    outs, _ = await tap(pool, contents, T0, serial, option)
+    assert outs == [Toast(texts_ru.TOAST_OLD_BUTTON)]
+    assert "record_answer" not in await calls(pool, learner.id)
+
+
+async def test_a_tap_on_another_message_than_the_one_stored_is_an_old_button(pool, content, contents):
+    """After "delete my data" and /start his serials begin at 1 again: an old message's button must not count."""
+    learner = await make_learner(pool, content)
+    q, ex = await serve(pool, contents, T0)
+    await stock.set_message_id(pool, learner.id, q.sent_serial, 500)
+    outs, _ = await tap(pool, contents, T0, q.sent_serial, right(ex), message_id=10)
+    assert outs == [Toast(texts_ru.TOAST_OLD_BUTTON)]
+    assert "record_answer" not in await calls(pool, learner.id)
+
+
+@pytest.mark.parametrize(
+    "counter, pick, line, after",
+    [
+        (0, "wrong", "COUNTER_HELD", 0),  # shown when held at 0
+        (0, "dont_know", "COUNTER_HELD", 0),  # §9: "I don't know" counts as wrong
+        (8, "right", "COUNTER_UP", 9),  # §11: "+1 → 9/15"
+        (8, "wrong", "COUNTER_DOWN", 7),
+        (15, "right", "COUNTER_HELD", 15),  # held at 15 on the 4th answer day: one more day needed
+    ],
+)
+async def test_the_counter_line(pool, content, contents, counter, pick, line, after):
+    await make_learner(pool, content, nb=at_day_four(content.tmap, counter))
+    q, ex = await serve(pool, contents, T0)
+    option = {"right": right(ex), "wrong": wrong(ex), "dont_know": 9}[pick]
+    outs, _ = await tap(pool, contents, T0, q.sent_serial, option)
+    expected = getattr(texts_ru, line).format(counter=after, top=15)
+    if after == 15:
+        expected += texts_ru.COUNTER_DAYS_LEFT.format(days=1)  # 5-day minimum, 4 days so far
+    chosen = None if pick == "dont_know" else option
+    assert outs == [
+        Edit(10, explained(content, ex, chosen, q.sent_serial, counter_line=expected, extras_due=pick != "right"))
+    ]  # §11: a missed main earns the 2 extras
+    row = (
+        await fetch(
+            pool,
+            "select option_index, outcome, counter_before, counter_after from coach.sent where serial = %s",
+            q.sent_serial,
+        )
+    )[0]
+    assert row == {"option_index": chosen, "outcome": pick, "counter_before": counter, "counter_after": after}
+
+
+async def test_a_doubled_tap_gets_the_same_explanation_and_counts_once(pool, content, contents):
+    learner = await make_learner(pool, content)
+    q1, ex = await serve(pool, contents, T0)
+    first, _ = await tap(pool, contents, T0 + timedelta(seconds=5), q1.sent_serial, right(ex))
+    q2, _ = await serve(pool, contents, T0 + timedelta(seconds=10))  # question 2 is now open
+    # Telegram redelivers tap 1, or a second device taps another option of question 1
+    again, nb = await tap(pool, contents, T0 + timedelta(seconds=11), q1.sent_serial, wrong(ex))
+    assert again == [Edit(10, first[0].screen), Toast(texts_ru.TOAST_ALREADY_ANSWERED)]
+    assert nb.today.open.serial == q2.sent_serial  # it never counts for question 2
+    assert (await calls(pool, learner.id)).count("record_answer") == 1
+
+
+async def test_yesterdays_kept_question_counts_as_a_late_answer(pool, content, contents):
+    learner = await make_learner(pool, content)
+    q, ex = await serve(pool, contents, T0)
+    now = T0 + timedelta(hours=15)  # the 21:40 boundary has passed: day 2
+    outs, nb = await tap(pool, contents, now, q.sent_serial, right(ex))
+    line = texts_ru.COUNTER_UP.format(counter=1, top=15)
+    assert outs == [Edit(10, explained(content, ex, right(ex), q.sent_serial, counter_line=line, extras_due=False))]
+    rows = await fetch(
+        pool, "select args from coach.engine_call where learner_id = %s and name = 'record_answer'", learner.id
+    )
+    assert [(row["args"]["serial"], row["args"]["late"]) for row in rows] == [(q.sent_serial, True)]
+    assert (nb.day, nb.today.late, progress_of(nb, ex.theme_id).counter) == (2, None, 1)
+
+
+async def test_a_question_from_three_days_ago_gets_the_expired_screen_and_no_engine_call(pool, content, contents):
+    learner = await make_learner(pool, content)
+    q, ex = await serve(pool, contents, T0)
+    outs, _ = await tap(pool, contents, T0 + timedelta(days=3), q.sent_serial, right(ex))
+    assert outs == [Edit(10, expired_screen(ex)), Toast(texts_ru.TOAST_EXPIRED)]
+    assert "record_answer" not in await calls(pool, learner.id)
+    row = (await fetch(pool, "select expired, answered_at from coach.sent where serial = %s", q.sent_serial))[0]
+    assert row == {"expired": True, "answered_at": None}
+
+
+async def test_five_right_test_out_answers_given_through_next_pass_the_theme(pool, content, contents):
+    nb, other = mid_test_out(content.tmap)  # one right already; questions 2 to 5 come through Next (step 1a)
+    learner = await make_learner(pool, content, nb=nb)
+    for n in range(2, 6):
+        now = T0 + timedelta(minutes=n)
+        q, ex = await serve(pool, contents, now)
+        run = texts_ru.RUN_COUNTER.format(n=n, total=5)
+        assert q.screen == question_screen(ex, q.sent_serial, level=Level.B1, rule_button=False, header=run)
+        outs, nb = await tap(pool, contents, now, q.sent_serial, right(ex))
+        assert outs[0] == Edit(10, explained(content, ex, right(ex), q.sent_serial, counter_line=run, extras_due=False))
+    assert progress_of(nb, other).state is ThemeState.PASSED_REPEATING  # §11: 5 of 5, no day minimum
+    assert buttons(outs[1]) == [callbacks.PassChoice(th=other, v=1).pack(), callbacks.PassChoice(th=other, v=0).pack()]
+    rows = await fetch(pool, "select counter_before from coach.sent where learner_id = %s", learner.id)
+    assert [row["counter_before"] for row in rows] == [None] * 4  # a test-out moves no counter
+
+
+async def test_a_test_out_missed_at_question_two_says_it_did_not_pass(pool, content, contents):
+    nb, other = mid_test_out(content.tmap)
+    await make_learner(pool, content, nb=nb)
+    q, ex = await serve(pool, contents, T0)
+    outs, after = await tap(pool, contents, T0, q.sent_serial, wrong(ex))
+    line = texts_ru.RUN_COUNTER.format(n=1, total=5)  # still one right of five
+    assert outs == [  # the engine reports no effect for a failed run
+        Edit(10, explained(content, ex, wrong(ex), q.sent_serial, counter_line=line, extras_due=False)),
+        Send(Screen(texts_ru.TEST_OUT_FAILED.format(title=esc(content, other)))),
+    ]
+    assert (after.test_out, progress_of(after, other).test_out_used) == (None, True)  # one attempt per theme
+
+
+@pytest.mark.parametrize("pick", ["wrong", "right"])
+async def test_a_level_up_check_ends_with_a_message_either_way(pool, content, contents, pick):
+    nb = replace(new_notebook(Level.B1, content.tmap), level_up_check=LevelUpCheck())
+    nb, _ = answer_level_up_offer(nb, content.tmap, True)
+    await make_learner(pool, content, nb=nb)
+    for n in range(1, 4):  # §13: three wrong cannot reach 3 of 5; three right pass
+        now = T0 + timedelta(minutes=n)
+        q, ex = await serve(pool, contents, now)
+        option = right(ex) if pick == "right" else wrong(ex)
+        outs, nb = await tap(pool, contents, now, q.sent_serial, option)
+        assert outs[0] == Edit(
+            10, explained(content, ex, option, q.sent_serial, counter_line=None, extras_due=False, level=nb.level)
+        )  # no counter line on a check
+        assert len(outs) == (2 if n == 3 else 1)
+    text = (
+        texts_ru.LEVEL_CHECK_PASSED.format(old="B1", new="B2")
+        if pick == "right"
+        else texts_ru.LEVEL_UP_CHECK_FAILED.format(level="B1")
+    )
+    assert outs[1] == Send(Screen(text))
+
+
+@pytest.mark.parametrize("step, card", [("done", True), ("time", False)])
+async def test_one_answer_that_passes_a_theme_finishes_the_level_and_ends_the_day(
+    pool, content, contents, day_end, step, card
+):
+    nb = finishing_b1(content.tmap)
+    await make_learner(pool, content, nb=nb, onboarding_step=step)
+    q, ex = await serve(pool, contents, T0)
+    async with learner_tx(pool, contents, 1001, T0) as tx:
+        outs = await daily.answer(tx, T0, q.sent_serial, right(ex), 10)
+        passed = cards.effect_screen(
+            tx, ThemePassed(nb.first_theme, content.tmap.at(Level.B2)[0].id), cause="level_finished"
+        )
+        moved = cards.effect_screen(tx, LevelChanged(Level.B1, Level.B2), cause="level_finished")
+    assert isinstance(outs[0], Edit)
+    assert outs[1:] == [Send(passed), Send(moved), *([DAY_END] if card else [])]  # explanation, effects, day card
+    assert moved == Screen(texts_ru.LEVEL_FINISHED.format(old="B1", new="B2"))  # §16 wording, not "check passed"
+    kinds = [row["kind"] for row in await fetch(pool, "select kind from coach.event order by id")]
+    assert kinds.count("theme_passed") == 1 and kinds.count("level_changed") == 1
+    async with learner_tx(pool, contents, 1001, T0) as tx:  # the reply was lost: Telegram redelivers the tap
+        again = await daily.answer(tx, T0, q.sent_serial, right(ex), 10)
+    # Review Focus "state survives": the explanation and the day card come back; the pass and level messages do not
+    assert again == [outs[0], Toast(texts_ru.TOAST_ALREADY_ANSWERED), *([DAY_END] if card else [])]
+
+
+async def test_offers_carry_their_buttons_and_marks_and_silent_effects_are_only_logged(pool, content, contents):
+    learner = await make_learner(pool, content)
+    theme = new_notebook(Level.B1, content.tmap).first_theme
+    effects = [
+        TestOutOffer(theme),
+        MoveDownOffer(Level.A2),
+        LevelUpCheckOffer(Level.B2),
+        ExtrasDue(theme),
+        DayComplete(1),
+        StreakChanged(1, False, False),
+        PatternNoticed("tense", 3),
+        FocusStarted("tense"),
+    ]
+    async with learner_tx(pool, contents, 1001, T0) as tx:
+        outs = await daily.present_effects(tx, effects, cause="level_finished")
+    assert [buttons(o) for o in outs] == [
+        [callbacks.TestOut(th=theme, v=1).pack(), callbacks.TestOut(th=theme, v=0).pack()],
+        [callbacks.Down(v=1).pack(), callbacks.Down(v=0).pack()],
+        [callbacks.Up(v=1).pack(), callbacks.Up(v=0).pack()],
+    ]
+    assert [o.marks for o in outs] == [{}, {"offer_day": 1}, {"offer_day": 1}]  # only level offers are marked
+    assert outs[1].screen.text == texts_ru.MOVE_DOWN_OFFER.format(to="A2", level="B1")
+    kinds = [r["kind"] for r in await fetch(pool, "select kind from coach.event where learner_id = %s", learner.id)]
+    assert sorted(kinds) == ["focus_started", "offer", "offer", "offer", "pattern"]  # logged, not shown
+
+
+@pytest.mark.parametrize(
+    "cause, name",
+    [
+        ("check_passed", "LEVEL_CHECK_PASSED"),
+        ("level_finished", "LEVEL_FINISHED"),
+        ("move_down", "LEVEL_MOVED_DOWN"),
+        ("set_level", "LEVEL_SET"),
+    ],
+)
+async def test_the_level_change_message_follows_its_cause(pool, content, contents, cause, name):
+    await make_learner(pool, content)
+    async with learner_tx(pool, contents, 1001, T0) as tx:
+        outs = await daily.present_effects(tx, [LevelChanged(Level.B1, Level.B2)], cause=cause)
+    assert outs == [Send(Screen(getattr(texts_ru, name).format(old="B1", new="B2")))]
+
+
+@pytest.mark.parametrize(
+    "make, name",
+    [
+        (ThemeStuck, "THEME_STUCK"),
+        (HoleFound, "HOLE_FOUND"),
+        (ThemeReopened, "THEME_REOPENED"),
+        (DroppedThemeReview, "DROPPED_THEME_REVIEW"),
+        (lambda t: MapFinished(), "MAP_FINISHED"),
+    ],
+)
+async def test_plain_effect_messages(pool, content, contents, make, name):
+    await make_learner(pool, content)
+    theme = new_notebook(Level.B1, content.tmap).first_theme
+    async with learner_tx(pool, contents, 1001, T0) as tx:
+        outs = await daily.present_effects(tx, [make(theme)], cause="level_finished")
+    assert outs == [Send(Screen(getattr(texts_ru, name).format(title=esc(content, theme))))]
+
+
+@pytest.mark.parametrize("has_next", [True, False])
+async def test_a_passed_theme_names_the_next_one_only_when_there_is_one(pool, content, contents, has_next):
+    await make_learner(pool, content)
+    passed, following = (t.id for t in content.tmap.at(Level.B1)[:2])
+    async with learner_tx(pool, contents, 1001, T0) as tx:
+        (out,) = await daily.present_effects(
+            tx, [ThemePassed(passed, following if has_next else None)], cause="level_finished"
+        )
+    parts = [
+        texts_ru.THEME_PASSED.format(title=esc(content, passed)),
+        *([texts_ru.THEME_PASSED_NEXT.format(title=esc(content, following))] if has_next else []),
+        texts_ru.THEME_PASSED_ASK,
+    ]
+    assert out.screen.text == "\n\n".join(parts)  # §11's message
+    assert buttons(out) == [callbacks.PassChoice(th=passed, v=1).pack(), callbacks.PassChoice(th=passed, v=0).pack()]
+
+
+def extra_or_one_more(tmap, case):
+    """Day 4, the first theme at 8 (at_day_four): an extra on it; a one-more question on it after the set; or an extra
+    on a passed A2 theme (the extras a wrong review earns)."""
+    nb = at_day_four(tmap, 8)
+    if case == "one_more":
+        nb = replace(nb, today=replace(nb.today, served_main=3, answered=3))
+        return one_more(nb, tmap)[0]  # open with no sent row: Next reserves it (serve_next step 1a)
+    theme = nb.first_theme
+    if case == "extra_after_review":
+        theme = tmap.at(Level.A2)[0].id
+        nb = with_progress(nb, start_reviews(replace(progress_of(nb, theme), counter=15), 1))
+    return replace(nb, today=replace(nb.today, extras_theme=theme, extras_left=2))
+
+
+@pytest.mark.parametrize(
+    "case, purpose, counters",
+    [("extra", "extra", (8, 9)), ("one_more", "one_more", (8, 9)), ("extra_after_review", "extra", (None, None))],
+)
+async def test_extras_and_one_more_show_the_counter_when_it_moves(pool, content, contents, case, purpose, counters):
+    # a counter line after every main, one-more or extra answer on a theme that has a counter (§11: "A right extra
+    # adds 1"); none after the extras a wrong review earns, which are practice only (§11)
+    await make_learner(pool, content, nb=extra_or_one_more(content.tmap, case))
+    q, ex = await serve(pool, contents, T0)
+    outs, _ = await tap(pool, contents, T0, q.sent_serial, right(ex))
+    line = None if counters[0] is None else texts_ru.COUNTER_UP.format(counter=9, top=15)
+    assert outs[0] == Edit(
+        10, explained(content, ex, right(ex), q.sent_serial, counter_line=line, extras_due=case != "one_more")
+    )  # one of the two extras is still owed
+    row = (
+        await fetch(
+            pool, "select purpose, counter_before, counter_after from coach.sent where serial = %s", q.sent_serial
+        )
+    )[0]
+    assert (row["purpose"], row["counter_before"], row["counter_after"]) == (purpose, *counters)
+
+
+async def test_a_wrong_answer_reaches_the_engine_with_its_tag_and_kind_and_the_extra_avoids_that_kind(
+    pool, content, contents
+):
+    # §8, §11: every wrong option's tag feeds his mistake memory and the tag triggers; §11: "An extra is a different
+    # kind of exercise from the one he missed"; the engine-call log holds the whole answer
+    learner = await make_learner(pool, content)
+    q, ex = await serve(pool, contents, T0)
+    option = wrong(ex)
+    _, nb = await tap(pool, contents, T0, q.sent_serial, option)
+    rows = await fetch(
+        pool, "select args from coach.engine_call where learner_id = %s and name = 'record_answer'", learner.id
+    )
+    assert [row["args"] for row in rows] == [
+        {
+            "theme_id": ex.theme_id,
+            "kind": "main",
+            "outcome": "wrong",
+            "chosen_tag": ex.options[option].tag,
+            "exercise_kind": ex.kind.value,
+            "late": False,
+            "serial": q.sent_serial,
+        }
+    ]
+    assert [hit.tag for hit in nb.tag_hits] == [ex.options[option].tag]
+    _, extra = await serve(pool, contents, T0 + timedelta(minutes=1))  # Next: the first of the 2 extras
+    assert extra.kind is not ex.kind
+
+
+async def test_a_glossed_word_is_logged_when_its_exercise_is_answered(pool, content, contents):
+    # §14: "Glossed words are logged for a later word strand"; §19 counts them
+    learner = await make_learner(pool, content)
+    q, ex = await serve(pool, contents, T0)
+    async with pool.connection() as conn:  # whatever the fixture glossed, this exercise now carries a gloss
+        await conn.execute(
+            "update coach.exercise set body = jsonb_set(body, '{gloss}', to_jsonb(%s::text)) where id = %s",
+            ("tenant: someone who rents", ex.id),
+        )
+    await tap(pool, contents, T0, q.sent_serial, right(ex))
+    rows = await fetch(pool, "select data from coach.event where learner_id = %s and kind = 'gloss_served'", learner.id)
+    assert [row["data"] for row in rows] == [{"exercise_id": ex.id, "gloss": "tenant: someone who rents"}]
+
+
+@pytest.mark.parametrize("seconds, late, day", [(-1, False, 1), (0, True, 2)])
+async def test_an_answer_a_second_before_the_boundary_counts_for_today(pool, content, contents, seconds, late, day):
+    # Review Focus "the day boundary": he answers at 21:39:59 with the next notification at 21:40 (20:40 UTC)
+    learner = await make_learner(pool, content)
+    q, ex = await serve(pool, contents, T0)
+    now = T0 + timedelta(hours=14, minutes=40, seconds=seconds)
+    _, nb = await tap(pool, contents, now, q.sent_serial, right(ex))
+    rows = await fetch(
+        pool, "select args from coach.engine_call where learner_id = %s and name = 'record_answer'", learner.id
+    )
+    assert [row["args"]["late"] for row in rows] == [late]
+    assert (nb.day, progress_of(nb, ex.theme_id).counter) == (day, 1)
