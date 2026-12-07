@@ -2,12 +2,20 @@
 name = "pocket-coach"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["tzdata"]
+dependencies = [
+    "aiogram>=3.34,<3.35",
+    "fastapi>=0.165",
+    "psycopg[binary,pool]>=3.3.9",
+    "tzdata",
+    "uvicorn>=0.55",
+]
 
 [dependency-groups]
 dev = [
+    "httpx>=0.29",
     "mypy>=2.4.1",
     "pytest>=8",
+    "pytest-asyncio>=1.5",
     "ruff",
 ]
 
@@ -22,7 +30,9 @@ packages = ["src/coach"]
 testpaths = ["tests"]
 pythonpath = ["src"]
 markers = ["slow: simulation targets from the spec; run with -m slow"]
-addopts = "-m 'not slow'"
+addopts = "-m 'not slow' -p no:aiogram"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.ruff]
 line-length = 120

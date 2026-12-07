@@ -1,0 +1,80 @@
+from pathlib import Path
+
+import pytest
+
+from coach.settings import Settings, SettingsError, read_env_file
+
+TOKEN = "123456:TEST-TOKEN"
+SESSION_POOLER = "postgresql://postgres.ref:pw@aws-0-eu-west-1.pooler.supabase.com:5432/postgres"
+GOOD = {"COACH_BOT_TOKEN": TOKEN, "COACH_DATABASE_URL": SESSION_POOLER}
+
+
+def test_every_value_is_read_from_the_mapping_given():
+    env = {
+        **GOOD,
+        "COACH_WEBHOOK_URL": "https://bot.example/telegram",
+        "COACH_WEBHOOK_SECRET": "hush_hush",
+        "COACH_ADMIN_CHAT_ID": "-1001",
+        "COACH_BETA_LIMIT": "50",
+    }
+    assert Settings.from_env(env) == Settings(
+        TOKEN, SESSION_POOLER, "https://bot.example/telegram", "hush_hush", -1001, 50
+    )
+
+
+def test_the_optional_values_have_defaults():
+    assert Settings.from_env(GOOD) == Settings(TOKEN, SESSION_POOLER, None, None, None, 200)  # beta limit 200
+
+
+@pytest.mark.parametrize("value", [None, ""])  # an empty value counts as unset
+@pytest.mark.parametrize("name", ["COACH_BOT_TOKEN", "COACH_DATABASE_URL"])
+def test_a_missing_required_variable_is_named(name, value):
+    env = {key: v for key, v in GOOD.items() if key != name}
+    if value is not None:
+        env[name] = value
+    with pytest.raises(SettingsError, match=name):
+        Settings.from_env(env)
+
+
+def test_nothing_is_read_from_the_process_environment(monkeypatch):
+    monkeypatch.setenv("COACH_BOT_TOKEN", TOKEN)
+    monkeypatch.setenv("COACH_DATABASE_URL", SESSION_POOLER)
+    with pytest.raises(SettingsError):
+        Settings.from_env({})
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "postgresql://postgres.ref:pw@aws-0-eu-west-1.pooler.supabase.com:6543/postgres",
+        "host=aws-0-eu-west-1.pooler.supabase.com port=6543 dbname=postgres user=postgres.ref",
+    ],
+)
+def test_the_transaction_pooler_is_refused(url):  # §20: port 6543 breaks prepared statements
+    with pytest.raises(SettingsError, match="6543"):
+        Settings.from_env({**GOOD, "COACH_DATABASE_URL": url})
+
+
+@pytest.mark.parametrize("name, value", [("COACH_ADMIN_CHAT_ID", "admin"), ("COACH_BETA_LIMIT", "many")])
+def test_a_bad_number_is_named(name, value):
+    with pytest.raises(SettingsError, match=name):
+        Settings.from_env({**GOOD, name: value})
+
+
+def test_secrets_stay_out_of_the_repr():
+    text = repr(Settings.from_env({**GOOD, "COACH_WEBHOOK_SECRET": "hush_hush"}))
+    assert "TEST-TOKEN" not in text and ":pw@" not in text and "hush_hush" not in text
+
+
+def test_read_env_file(tmp_path: Path):
+    path = tmp_path / "test.env"
+    path.write_text(
+        "# a comment\n\nCOACH_BOT_TOKEN=123:abc\n"
+        'COACH_DATABASE_URL = "postgresql://h:5432/d?x=1"\n'
+        "COACH_WEBHOOK_SECRET='a=b'\nnot a pair\n"
+    )
+    assert read_env_file(path) == {
+        "COACH_BOT_TOKEN": "123:abc",
+        "COACH_DATABASE_URL": "postgresql://h:5432/d?x=1",
+        "COACH_WEBHOOK_SECRET": "a=b",
+    }

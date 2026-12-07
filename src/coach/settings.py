@@ -1,0 +1,91 @@
+"""The shell's settings, read from a mapping of environment variables that the entry point builds: the process
+environment over an optional ``.env`` file. Nothing here reads ``os.environ``."""
+
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import psycopg
+from psycopg.conninfo import conninfo_to_dict
+
+TRANSACTION_POOLER_PORT = "6543"
+DEFAULT_BETA_LIMIT = 200
+
+
+class SettingsError(ValueError):
+    """A setting that is missing or malformed; the message names the variable at fault."""
+
+
+@dataclass(frozen=True)
+class Settings:
+    bot_token: str = field(repr=False)
+    database_url: str = field(repr=False)
+    webhook_url: str | None = None
+    webhook_secret: str | None = field(default=None, repr=False)
+    admin_chat_id: int | None = None
+    beta_limit: int = DEFAULT_BETA_LIMIT
+
+    @classmethod
+    def from_env(cls, env: Mapping[str, str]) -> "Settings":
+        bot_token = _required(env, "COACH_BOT_TOKEN")
+        database_url = _required(env, "COACH_DATABASE_URL")
+        _refuse_the_transaction_pooler(database_url)
+        beta_limit = _number(env, "COACH_BETA_LIMIT")
+        return cls(
+            bot_token=bot_token,
+            database_url=database_url,
+            webhook_url=_optional(env, "COACH_WEBHOOK_URL"),
+            webhook_secret=_optional(env, "COACH_WEBHOOK_SECRET"),
+            admin_chat_id=_number(env, "COACH_ADMIN_CHAT_ID"),
+            beta_limit=DEFAULT_BETA_LIMIT if beta_limit is None else beta_limit,
+        )
+
+
+def read_env_file(path: Path) -> dict[str, str]:
+    """The ``KEY=value`` pairs of a ``.env`` file. Blank lines, comments and lines with no ``=`` are skipped; one pair
+    of matching quotes around a value is removed."""
+    values: dict[str, str] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        text = line.strip()
+        if not text or text.startswith("#") or "=" not in text:
+            continue
+        key, _, value = text.partition("=")
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+            value = value[1:-1]
+        values[key.strip()] = value
+    return values
+
+
+def _optional(env: Mapping[str, str], name: str) -> str | None:
+    return env.get(name) or None
+
+
+def _required(env: Mapping[str, str], name: str) -> str:
+    value = _optional(env, name)
+    if value is None:
+        raise SettingsError(f"{name} is not set")
+    return value
+
+
+def _number(env: Mapping[str, str], name: str) -> int | None:
+    value = _optional(env, name)
+    if value is None:
+        return None
+    try:
+        return int(value)
+    except ValueError:
+        raise SettingsError(f"{name} must be a whole number, not {value!r}") from None
+
+
+def _refuse_the_transaction_pooler(url: str) -> None:
+    # psycopg's own parse error may quote the whole string, password included, so it is neither shown nor chained.
+    try:
+        port = conninfo_to_dict(url).get("port")
+    except psycopg.ProgrammingError:
+        raise SettingsError("COACH_DATABASE_URL is not a connection string psycopg can read") from None
+    if TRANSACTION_POOLER_PORT in str(port or "").split(","):
+        raise SettingsError(
+            f"COACH_DATABASE_URL names port {TRANSACTION_POOLER_PORT}, Supabase's transaction pooler, which breaks"
+            " prepared statements: use the session pooler on port 5432"
+        )
