@@ -1,0 +1,252 @@
+"""Learners and the per-learner transaction: ``learner_tx`` locks the learner row, loads his notebook (adopting a newer
+theme map), and on a clean exit writes back only what changed, with the engine calls and events it logged."""
+
+import dataclasses
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from dataclasses import dataclass, field
+from datetime import datetime, time
+from typing import Any
+
+from psycopg import sql
+from psycopg.types.json import Jsonb
+
+from coach.content.model import Content
+from coach.engine.adopt import adopt_map
+from coach.engine.codec import CODEC_VERSION, notebook_from_json, notebook_to_json
+from coach.engine.levels import Level
+from coach.engine.notebook import Notebook
+from coach.store.content import ContentCache, ContentError
+from coach.store.db import Conn, Pool
+
+_BY_TG_USER = "select * from coach.learner where tg_user_id = %s for update"
+_BY_ID = "select * from coach.learner where id = %s for update"
+_CREATE = (
+    "insert into coach.learner (tg_user_id, chat_id, language_code, created_at) values (%s, %s, %s, %s)"
+    " on conflict (tg_user_id) do nothing"
+)
+_UPSERT_NOTEBOOK = (
+    "insert into coach.notebook (learner_id, body, codec_version, map_version, updated_at) values (%s, %s, %s, %s, %s)"
+    " on conflict (learner_id) do update set body = excluded.body, codec_version = excluded.codec_version,"
+    " map_version = excluded.map_version, updated_at = excluded.updated_at"
+)
+_INSERT_CALL = (
+    "insert into coach.engine_call (learner_id, seq, at, map_version, name, args) values (%s, %s, %s, %s, %s, %s)"
+)
+_INSERT_EVENT = "insert into coach.event (learner_id, at, kind, data) values (%s, %s, %s, %s)"
+_SHOWN = ("day_card_day", "offer_day")  # the columns written only after Telegram accepted the message
+
+
+@dataclass(frozen=True)
+class Learner:  # one field per column of coach.learner, in column order
+    id: int
+    tg_user_id: int
+    chat_id: int
+    language_code: str | None
+    lang: str
+    created_at: datetime
+    onboarding_step: str
+    onboarding_at: datetime | None
+    followup_sent: bool
+    waiting_for: str | None
+    interests: tuple[str, ...]
+    custom_interest: str | None
+    interest_cursor: int
+    declared_level: Level | None
+    explain_lang: str
+    english_offered: bool
+    zone: str | None
+    local_time: time | None
+    next_boundary_at: datetime | None
+    day: int
+    notified_day: int
+    notified_at: datetime | None
+    day_card_day: int
+    offer_day: int
+    reminder_day: int
+    missed_notice_day: int
+    reports_day: int
+    reports_count: int
+    streak_note: dict[str, Any] | None
+    quiet: bool
+    blocked_at: datetime | None
+    last_placement_at: datetime | None
+
+
+@dataclass(frozen=True)
+class NewLearner:
+    chat_id: int
+    language_code: str | None
+
+
+@dataclass(eq=False)
+class LearnerTx:
+    """One action on one learner, inside the transaction that holds his row locked."""
+
+    conn: Conn
+    content: Content  # read in this transaction
+    now: datetime
+    learner: Learner
+    nb: Notebook | None
+    catchup: Any = None  # a days.Catchup, set by days.advance
+    _changed: set[str] = field(default_factory=set, init=False, repr=False)
+    _calls: list[tuple[str, dict[str, Any]]] = field(default_factory=list, init=False, repr=False)
+    _events: list[tuple[str, dict[str, Any]]] = field(default_factory=list, init=False, repr=False)
+    _deleted: bool = field(default=False, init=False, repr=False)
+
+    def update(self, **changes: Any) -> None:
+        """Change these columns of the learner; only the columns changed this way are written."""
+        self.learner = dataclasses.replace(self.learner, **changes)
+        self._changed.update(changes)
+
+    def call(self, name: str, **args: Any) -> None:
+        """Log an engine call; ``args`` must be JSON-native."""
+        self._calls.append((name, args))
+
+    def event(self, kind: str, **data: Any) -> None:
+        self._events.append((kind, data))
+
+    def delete(self) -> None:
+        """Delete the learner, and with him every row of his, on exit; nothing else is written."""
+        self._deleted = True
+
+
+@asynccontextmanager
+async def learner_tx(
+    pool: Pool, contents: ContentCache, tg_user_id: int, now: datetime, *, create: NewLearner | None = None
+) -> AsyncIterator[LearnerTx | None]:
+    """The transaction on the learner with this Telegram user id, or None for a stranger; with ``create`` a stranger
+    is signed up first. Raises ``ContentError`` when his notebook is on a newer map than any content stored."""
+    async with _transaction(pool, contents, _BY_TG_USER, tg_user_id, now, create) as tx:
+        yield tx
+
+
+@asynccontextmanager
+async def by_id_tx(
+    pool: Pool, contents: ContentCache, learner_id: int, now: datetime
+) -> AsyncIterator[LearnerTx | None]:
+    """The transaction on the learner with this row id, or None when there is none."""
+    async with _transaction(pool, contents, _BY_ID, learner_id, now, None) as tx:
+        yield tx
+
+
+async def count(conn: Conn) -> int:
+    row = await (await conn.execute("select count(*) as n from coach.learner")).fetchone()
+    assert row is not None
+    return int(row["n"])
+
+
+async def mark_shown(pool: Pool, learner_id: int, **days: int) -> None:
+    """Raise ``day_card_day`` and ``offer_day`` to the days given, never lowering one. Any other name: ValueError."""
+    unknown = sorted(set(days) - set(_SHOWN))
+    if unknown:
+        raise ValueError(f"mark_shown sets only {' and '.join(_SHOWN)}, not {', '.join(unknown)}")
+    if not days:
+        return
+    assignments = sql.SQL(", ").join(sql.SQL("{0} = greatest({0}, %s)").format(sql.Identifier(name)) for name in days)
+    query = sql.SQL("update coach.learner set {} where id = %s").format(assignments)
+    async with pool.connection() as conn:
+        await conn.execute(query, [*days.values(), learner_id])
+
+
+@asynccontextmanager
+async def _transaction(
+    pool: Pool, contents: ContentCache, select: str, key: int, now: datetime, create: NewLearner | None
+) -> AsyncIterator[LearnerTx | None]:
+    async with pool.connection() as conn, conn.transaction():
+        content = await contents.get(conn)
+        row = await (await conn.execute(select, (key,))).fetchone()
+        if row is None and create is not None:
+            await conn.execute(_CREATE, (key, create.chat_id, create.language_code, now))
+            row = await (await conn.execute(select, (key,))).fetchone()
+        if row is None:
+            yield None
+            return
+        learner = _learner(row)
+        stored = await (
+            await conn.execute("select body, map_version from coach.notebook where learner_id = %s", (learner.id,))
+        ).fetchone()
+        loaded: Notebook | None = None
+        stored_map_version: int | None = None
+        adopted_from: int | None = None
+        if stored is not None:
+            loaded = notebook_from_json(stored["body"])
+            stored_map_version = stored["map_version"]
+            if stored_map_version > content.map_version:  # a load committed after this transaction read the content
+                content = await contents.get(conn)
+                if stored_map_version > content.map_version:
+                    raise ContentError(
+                        f"the notebook of learner {learner.id} is on map version {stored_map_version},"
+                        f" newer than the stored content's {content.map_version}"
+                    )
+            if stored_map_version < content.map_version:
+                loaded = adopt_map(loaded, content.tmap)
+                adopted_from = stored_map_version
+        tx = LearnerTx(conn, content, now, learner, loaded)
+        if adopted_from is not None:
+            tx.call("adopt_map", from_map_version=adopted_from)
+        yield tx
+        if tx._deleted:
+            await conn.execute("delete from coach.learner where id = %s", (learner.id,))
+            return
+        if tx.nb is not None and (tx.nb is not loaded or stored_map_version != content.map_version):
+            await conn.execute(
+                _UPSERT_NOTEBOOK,
+                (learner.id, Jsonb(notebook_to_json(tx.nb)), CODEC_VERSION, content.map_version, now),
+            )
+            tx.update(day=tx.nb.day)
+        await _write_learner(conn, tx)
+        await _write_calls(conn, tx)
+        if tx._events:
+            async with conn.cursor() as cur:
+                await cur.executemany(
+                    _INSERT_EVENT, [(learner.id, now, kind, Jsonb(data)) for kind, data in tx._events]
+                )
+
+
+def _learner(row: dict[str, Any]) -> Learner:
+    level = row["declared_level"]
+    return Learner(
+        **{**row, "interests": tuple(row["interests"]), "declared_level": None if level is None else Level(level)}
+    )
+
+
+async def _write_learner(conn: Conn, tx: LearnerTx) -> None:
+    """One update of the columns ``tx.update`` changed, in column order."""
+    names = [f.name for f in dataclasses.fields(Learner) if f.name in tx._changed]
+    if not names:
+        return
+    assignments = sql.SQL(", ").join(sql.SQL("{} = %s").format(sql.Identifier(name)) for name in names)
+    query = sql.SQL("update coach.learner set {} where id = %s").format(assignments)
+    await conn.execute(query, [*(_column(getattr(tx.learner, name)) for name in names), tx.learner.id])
+
+
+async def _write_calls(conn: Conn, tx: LearnerTx) -> None:
+    """The logged engine calls, numbered on from the learner's last one."""
+    if not tx._calls:
+        return
+    row = await (
+        await conn.execute(
+            "select coalesce(max(seq), 0) as seq from coach.engine_call where learner_id = %s", (tx.learner.id,)
+        )
+    ).fetchone()
+    assert row is not None
+    async with conn.cursor() as cur:
+        await cur.executemany(
+            _INSERT_CALL,
+            [
+                (tx.learner.id, row["seq"] + n, tx.now, tx.content.map_version, name, Jsonb(args))
+                for n, (name, args) in enumerate(tx._calls, start=1)
+            ],
+        )
+
+
+def _column(value: Any) -> Any:
+    """A learner field as its column takes it: a tuple as a list, a dict as JSON, a level as its int."""
+    if isinstance(value, tuple):
+        return list(value)
+    if isinstance(value, dict):
+        return Jsonb(value)
+    if isinstance(value, Level):
+        return int(value)
+    return value
