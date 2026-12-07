@@ -40,7 +40,9 @@ def note_hit(nb: Notebook, tmap: ThemeMap, tag: str, in_theme: str, rules: Rules
     owner = tmap.owner(tag)
     if owner is None:
         return nb
-    hit = TagHit(tag, tmap.family(tag), owner, in_theme, nb.day)
+    family = tmap.family(tag)
+    assert family is not None
+    hit = TagHit(tag, family, owner, in_theme, nb.day)
     kept = tuple(h for h in (*nb.tag_hits, hit) if _within(nb, h.day, rules.tag_memory_days))
     return replace(nb, tag_hits=kept)
 

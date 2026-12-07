@@ -85,6 +85,7 @@ class SimLearner:
         """The theme he answers ``request`` on."""
         if request.purpose is not Purpose.FOCUS:
             return request.theme_id
+        assert request.family is not None
         return self._last_wrong.get(request.family) or self._first_of_family[request.family]
 
 

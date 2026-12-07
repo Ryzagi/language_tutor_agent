@@ -7,7 +7,7 @@ from types import MappingProxyType
 QUESTIONS_PER_DAY = (1, 3, 5, 10)
 
 
-def _read_only(values: dict[int, int]):
+def _read_only(values: dict[int, int]) -> Mapping[int, int]:
     """A dataclass field whose default is a read-only mapping of ``values``."""
     return field(default_factory=lambda: MappingProxyType(dict(values)))
 

@@ -33,6 +33,7 @@ def review(p: ThemeProgress, outcome: Outcome, day: int, rules: Rules = RULES) -
     if right and p.review_step == last_step:
         return replace(reviewed, state=ThemeState.PASSED_RETIRED, review_due=None)
     if right:
+        assert p.last_review_on is not None
         gaps_passed = bisect.bisect_right(rules.review_gaps, day - p.last_review_on)
         step = max(p.review_step + 1, min(gaps_passed, last_step))
     else:

@@ -68,6 +68,7 @@ def _traces(population: str | float, questions: int, days: int) -> tuple[Trace, 
         elif population == "too_high":  # ability uniform over A2, placed B1
             model = LearnerModel(ability=rng.uniform(2.0, 3.0))
         else:  # a share from HELD: right that often on a fresh B1 theme
+            assert isinstance(population, float)
             model = LearnerModel(ability=_ability_for(population, Level.B1), learn=0.0, forget=0.0)
         runs.append(Run(days, questions, Level.B1, model, i))
     return tuple(simulate(run, TMAP) for run in runs)

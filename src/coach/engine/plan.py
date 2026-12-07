@@ -3,8 +3,10 @@
 from dataclasses import replace
 from itertools import zip_longest
 
+from coach.engine.effects import Effect, ThemePassed
 from coach.engine.levels import Level
 from coach.engine.notebook import Notebook, Origin, ThemeProgress, ThemeState, progress_of, with_progress
+from coach.engine.reviews import start_reviews
 from coach.engine.rules import RULES, Rules
 from coach.engine.themes import Theme, ThemeMap
 
@@ -22,11 +24,16 @@ def in_first_theme_period(nb: Notebook) -> bool:
     return nb.first_theme_ends_on is not None and nb.day <= nb.first_theme_ends_on
 
 
+def effective_questions(nb: Notebook, rules: Rules = RULES) -> int:
+    """The questions a day in force: ``fast_start_questions`` until the last day of a fast start, else his setting."""
+    if nb.fast_start_until is not None and nb.day <= nb.fast_start_until:
+        return rules.fast_start_questions
+    return nb.questions_per_day
+
+
 def active_limit(nb: Notebook, rules: Rules = RULES) -> int:
     """How many themes may be active: one during the first theme's period, else as many as the questions a day in
     force allow."""
-    from coach.engine.slots import effective_questions  # slots imports this module, so not at the top
-
     if in_first_theme_period(nb):
         return 1
     return rules.active_themes[effective_questions(nb, rules)]
@@ -99,6 +106,21 @@ def mark_passed_elsewhere(nb: Notebook, passed_theme: str) -> Notebook:
     return replace(nb, progress=progress)
 
 
+def _pass_theme(
+    nb: Notebook, tmap: ThemeMap, theme_id: str, *, by_test_out: bool, rules: Rules = RULES
+) -> tuple[Notebook, list[Effect]]:
+    """``nb`` with ``theme_id`` passed today, and the pass to report with the theme that comes next: the first in the
+    queue not waiting for an entry check, or None. Its reviews start, every other paused theme may resume, a pass of
+    the first theme during its period ends the period with today (today keeps its slots), and the active themes are
+    filled."""
+    nb = with_progress(nb, start_reviews(progress_of(nb, theme_id), nb.day, rules))
+    nb = mark_passed_elsewhere(nb, theme_id)
+    if theme_id == nb.first_theme and in_first_theme_period(nb):
+        nb = replace(nb, first_theme_ends_on=nb.day)
+    next_theme = next((tid for tid in queue(nb, tmap, rules) if not progress_of(nb, tid).entry_check), None)
+    return fill_active(nb, tmap, rules), [ThemePassed(theme_id, next_theme, by_test_out)]
+
+
 def _first_theme_alone(nb: Notebook) -> bool:
     """The first theme's period is under way and the first theme is active."""
     return (
@@ -130,7 +152,7 @@ def _resuming(nb: Notebook, entries: list[_Entry]) -> list[Theme]:
         and not p.paused_by_move_down
         and (theme.level <= nb.level and p.resume_ready if level_in_plan else p.paused_on != nb.day)
     ]
-    return [theme for theme, _ in sorted(resuming, key=lambda entry: entry[1].paused_on)]
+    return [theme for theme, _ in sorted(resuming, key=lambda entry: entry[1].paused_on or 0)]
 
 
 def _alternate(first: list[Theme], second: list[Theme]) -> list[Theme]:
