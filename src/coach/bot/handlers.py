@@ -13,7 +13,7 @@ from aiogram.exceptions import TelegramAPIError
 from aiogram.filters import Command, CommandStart
 from aiogram.types import CallbackQuery, ChatMemberUpdated, Message
 
-from coach.flow import controls, daily, onboarding, placement, screens
+from coach.flow import controls, daily, onboarding, placement, profile, screens
 from coach.flow.out import Out, Toast
 from coach.render import texts_ru
 from coach.render.callbacks import (
@@ -28,6 +28,7 @@ from coach.render.callbacks import (
     Onb,
     PassChoice,
     Plc,
+    Prof,
     Rule,
     TestOut,
     Up,
@@ -106,12 +107,14 @@ async def _typed(tx: LearnerTx, now: datetime, text: str | None) -> list[Out]:
     return [Toast(texts_ru.REPLY_USE_BUTTONS)]
 
 
-async def _control(tx: LearnerTx, now: datetime, flow: Callable[..., Awaitable[list[Out]]], *args: Any) -> list[Out]:
-    """A control's flow with ``args``; an old button for a learner still in onboarding, whom a control's button reaches
-    only from an old message."""
+async def _control(
+    tx: LearnerTx, now: datetime, flow: Callable[..., Awaitable[list[Out]]], *args: Any, **kwargs: Any
+) -> list[Out]:
+    """A control's flow with ``args`` and ``kwargs``; an old button for a learner still in onboarding, whom a control's
+    button reaches only from an old message."""
     if tx.learner.onboarding_step != "done":
         return [Toast(texts_ru.TOAST_OLD_BUTTON)]
-    return await flow(tx, now, *args)
+    return await flow(tx, now, *args, **kwargs)
 
 
 def build_router(deps: "Deps") -> Router:
@@ -221,6 +224,26 @@ def build_router(deps: "Deps") -> Router:
     async def on_credits(query: CallbackQuery, callback_data: Misc, bot: Bot) -> None:
         await _tap(deps, bot, query, lambda tx, now: screens.credits(tx))
 
+    async def on_profile(message: Message, bot: Bot) -> None:
+        await _say(deps, bot, message, lambda tx, now: _onboarded(tx, now, profile.show))
+
+    async def on_prof(query: CallbackQuery, callback_data: Prof, bot: Bot) -> None:
+        message_id = query.message.message_id if query.message is not None else None
+        await _tap(
+            deps,
+            bot,
+            query,
+            lambda tx, now: _control(tx, now, profile.choose, callback_data.k, callback_data.v, message_id=message_id),
+        )
+
+    async def on_missed(query: CallbackQuery, callback_data: Misc, bot: Bot) -> None:
+        """A choice on the three-missed-days notice."""
+        await _tap(deps, bot, query, lambda tx, now: _control(tx, now, profile.missed_choice, callback_data.v))
+
+    async def on_english(query: CallbackQuery, callback_data: Misc, bot: Bot) -> None:
+        """His answer to the English explanations offer."""
+        await _tap(deps, bot, query, lambda tx, now: _control(tx, now, profile.english_offer, callback_data.v == "1"))
+
     async def on_member(update: ChatMemberUpdated) -> None:
         """He blocked or unblocked the bot: only his row changes; nothing is sent and his day is not entered."""
         now = deps.clock()
@@ -252,11 +275,15 @@ def build_router(deps: "Deps") -> Router:
     router.callback_query.register(on_test_out, TestOut.filter())
     router.callback_query.register(on_pass_choice, PassChoice.filter())
     router.callback_query.register(on_credits, Misc.filter(F.k == "credits"))
+    router.callback_query.register(on_prof, Prof.filter())
+    router.callback_query.register(on_missed, Misc.filter(F.k == "missed"))
+    router.callback_query.register(on_english, Misc.filter(F.k == "en"))
     router.message.register(on_start, CommandStart())
     router.message.register(on_today, Command("today"))
     router.message.register(on_plan, Command("plan"))
     router.message.register(on_stats, Command("stats"))
     router.message.register(on_help, Command("help"))
+    router.message.register(on_profile, Command("profile"))
     router.my_chat_member.register(on_member)
     typed = Router(name="typed")  # after the router's own handlers, so any command wins over typed text
     typed.message.register(on_text)

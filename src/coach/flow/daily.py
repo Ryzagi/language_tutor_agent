@@ -22,6 +22,7 @@ from coach.engine.effects import (
     TestOutOffer,
     ThemePassed,
 )
+from coach.engine.levels import Level
 from coach.engine.notebook import Answer, ExerciseRequest, Notebook, Outcome, Purpose, ThemeState, progress_of
 from coach.engine.requests import KIND_FOR
 from coach.engine.rules import RULES
@@ -29,7 +30,7 @@ from coach.engine.session import extras_later, extras_now, next_request, record_
 from coach.flow import days
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import cards, texts_ru
-from coach.render.callbacks import More
+from coach.render.callbacks import Misc, More
 from coach.render.exercise import expired_screen, explanation_screen, question_screen, rule_card_screen
 from coach.store import stock
 from coach.store.learners import LearnerTx
@@ -289,7 +290,8 @@ async def answer(tx: LearnerTx, now: datetime, serial: int, option: int, message
 async def present_effects(tx: LearnerTx, effects: Sequence[Effect], *, cause: str) -> list[Out]:
     """The messages ``effects`` bring, in the engine's order, ``cause`` picking a level change's message. A pattern
     noticed, a focus thread started and each offer are logged as events; a move-down or level-up check offer is marked
-    shown on his day once Telegram has accepted it."""
+    shown on his day once Telegram has accepted it. The first theme passed at B2 or above brings the English
+    explanations offer last, once."""
     outs: list[Out] = []
     for effect in effects:
         if isinstance(effect, PatternNoticed):
@@ -306,6 +308,14 @@ async def present_effects(tx: LearnerTx, effects: Sequence[Effect], *, cause: st
         if screen is not None:
             level_offer = isinstance(effect, MoveDownOffer | LevelUpCheckOffer)
             outs.append(Send(screen, marks={"offer_day": _nb(tx).day} if level_offer else {}))
+    # Task 26: §14, the English explanations offer, once, after the first theme passed at B2 or above
+    if not tx.learner.english_offered and any(
+        isinstance(e, ThemePassed) and tx.content.tmap.get(e.theme_id).level >= Level.B2 for e in effects
+    ):
+        tx.update(english_offered=True)
+        yes = Button(texts_ru.ENGLISH_YES, Misc(k="en", v="1").pack())
+        no = Button(texts_ru.ENGLISH_NO, Misc(k="en", v="0").pack())
+        outs.append(Send(Screen(texts_ru.ENGLISH_OFFER, rows=((yes, no),))))
     return outs
 
 
