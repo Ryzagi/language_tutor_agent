@@ -1,9 +1,9 @@
-"""``python -m coach.content.load --fixture [--per-theme N] [--allow-remote]``: store the synthetic fixture content as
-the next content version of the database ``COACH_DATABASE_URL`` names, read from the process environment over a
-``.env`` in the working directory.
+"""``python -m coach.content.load (--demo | --fixture [--per-theme N]) [--allow-remote]``: store the demo pack of
+realistic exercises, or the synthetic fixture content the tests use, as the next content version of the database
+``COACH_DATABASE_URL`` names, read from the process environment over a ``.env`` in the working directory.
 
-It refuses any host but this machine unless given ``--allow-remote``: the fixture retires every theme it does not
-hold, and a ``.env`` in the working directory may name the live Supabase project."""
+It refuses any host but this machine unless given ``--allow-remote``: a load retires every theme it does not hold and
+hides every exercise it leaves out, and a ``.env`` in the working directory may name the live Supabase project."""
 
 import argparse
 import asyncio
@@ -16,6 +16,7 @@ import psycopg
 from psycopg.conninfo import conninfo_to_dict
 from psycopg.rows import dict_row
 
+from coach.content.demo import demo_exercises, demo_placement, demo_themes
 from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
 from coach.settings import read_env_file
 from coach.store.content import replace_content
@@ -29,9 +30,11 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m coach.content.load", description="Store content as the next content version."
     )
-    parser.add_argument("--fixture", action="store_true", required=True, help="load the synthetic fixture content")
+    pack = parser.add_mutually_exclusive_group(required=True)
+    pack.add_argument("--demo", action="store_true", help="load the demo pack of realistic exercises")
+    pack.add_argument("--fixture", action="store_true", help="load the synthetic fixture content the tests use")
     parser.add_argument(
-        "--per-theme", type=int, default=DEFAULT_PER_THEME, help="exercises per theme (default %(default)s)"
+        "--per-theme", type=int, default=DEFAULT_PER_THEME, help="fixture exercises per theme (default %(default)s)"
     )
     parser.add_argument("--allow-remote", action="store_true", help="allow a database host other than this machine")
     return parser
@@ -51,16 +54,19 @@ def _main(argv: list[str]) -> int:
         print("COACH_DATABASE_URL is not a connection string psycopg can read", file=sys.stderr)
         return 1
     if host not in LOCAL_HOSTS and not args.allow_remote:
-        print(f"refusing to load fixture content into {host}: pass --allow-remote", file=sys.stderr)
+        print(f"refusing to load content into {host}: pass --allow-remote", file=sys.stderr)
         return 2
-    print(asyncio.run(_load(dsn, args.per_theme)))
+    print(asyncio.run(_load(dsn, demo=args.demo, per_theme=args.per_theme)))
     return 0
 
 
-async def _load(dsn: str, per_theme: int) -> str:
-    themes, families = fixture_themes()
-    exercises = fixture_exercises(themes, per_theme)
-    placement = fixture_placement(themes)
+async def _load(dsn: str, *, demo: bool, per_theme: int) -> str:
+    if demo:
+        themes, families = demo_themes()
+        exercises, placement = demo_exercises(themes), demo_placement(themes)
+    else:
+        themes, families = fixture_themes()
+        exercises, placement = fixture_exercises(themes, per_theme), fixture_placement(themes)
     async with await psycopg.AsyncConnection.connect(dsn, row_factory=dict_row) as conn:
         content = await replace_content(conn, themes, families, exercises, placement, datetime.now(UTC))
     return (

@@ -40,7 +40,7 @@ uv sync
 PYTHONPATH=src uv run python -m coach.devdb up          # a local cluster in .devdb/ with the migrations; prints the DSN
 export COACH_DATABASE_URL='<the DSN it printed>'
 export COACH_BOT_TOKEN='<your development bot token>'
-PYTHONPATH=src uv run python -m coach.content.load --fixture
+PYTHONPATH=src uv run python -m coach.content.load --demo    # the demo pack, for a try-out in Telegram
 PYTHONPATH=src uv run python -m coach.bot.poll          # long polling, and sends what the worker queues; removes the development bot's webhook first
 PYTHONPATH=src uv run python -m coach.worker.main       # second terminal: days, notifications, reminders
 PYTHONPATH=src uv run python -m coach.devdb down        # stop the cluster
@@ -52,11 +52,19 @@ In Telegram, open BotFather, send `/newbot`, and give it a name and a username e
 token. Always use a separate development bot. `coach.bot.poll` deletes the bot's webhook, so running it with the
 production token would cut the production bot off.
 
-## Fixture content
+## Content
 
-`--fixture` loads synthetic content. Every exercise names its theme and shows which option is right, so any path can be
-walked by hand. It is not for learners. Real content comes with plan 3. The loader refuses any database host other
-than `127.0.0.1` or `localhost` unless it is given `--allow-remote`.
+The loader takes exactly one of two packs. Both hold the same 26 themes from A0 to C2, with the same map and rule cards.
+
+- `--demo` loads the demo pack (`src/coach/content/demo_data/`): 20 realistic exercises for every theme and three
+  placement questions for every theme below C2. Use it to try the bot in Telegram. `tests/shell/test_demo.py` checks
+  the rules every exercise keeps, so run it after editing the pack.
+- `python -m coach.content.load --fixture` loads synthetic content for the tests. Every exercise names its theme and
+  shows which option is right, so any path can be walked by hand, and its texts hold `<`, `>` and `&`, so a screen that
+  forgets to escape them fails its test. It is not for learners.
+
+Real content comes with plan 3. Loading a pack retires every theme it does not hold and hides every exercise it leaves
+out. The loader refuses any database host other than `127.0.0.1` or `localhost` unless it is given `--allow-remote`.
 
 ## Supabase
 
