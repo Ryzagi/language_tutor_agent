@@ -5,21 +5,26 @@ import asyncio
 import json
 import uuid
 from collections.abc import AsyncGenerator, AsyncIterator, Coroutine, Iterator
-from datetime import UTC, datetime, time
+from dataclasses import dataclass
+from datetime import UTC, datetime, time, timedelta
 from pathlib import Path
-from typing import Any, TypeVar
+from typing import Any, Literal, TypeVar
 
 import psycopg
 import pytest
 from aiogram import Bot
 from aiogram.client.session.base import BaseSession
 from aiogram.exceptions import TelegramAPIError
-from aiogram.methods import SendMessage, TelegramMethod
+from aiogram.methods import EditMessageText, SendMessage, TelegramMethod
+from aiogram.types import Message, Update
 from psycopg import sql
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
+from psycopg_pool import AsyncConnectionPool
 
 from coach import devdb
+from coach.bot.app import Deps, build_dispatcher
+from coach.bot.sender import Sender
 from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
 from coach.content.model import Content
 from coach.engine.codec import CODEC_VERSION, notebook_to_json
@@ -27,6 +32,7 @@ from coach.engine.levels import Level
 from coach.engine.notebook import Notebook
 from coach.engine.schedule import next_notification
 from coach.engine.session import new_notebook
+from coach.settings import Settings
 from coach.store.content import ContentCache, load_content, replace_content
 from coach.store.db import Pool, open_pool
 from coach.store.learners import Learner, by_id_tx
@@ -210,3 +216,145 @@ class FakeTime:
     async def sleep(self, seconds: float) -> None:
         self.slept.append(seconds)
         self.now += seconds
+
+
+# Task 20
+TOKEN = "123456:TEST"
+BOT_USER = {"id": 123456, "is_bot": True, "first_name": "Coach"}
+
+
+@dataclass
+class Shown:
+    message_id: int
+    text: str
+    buttons: list[str]  # callback data of its buttons, row by row
+
+
+class Clock:
+    """The harness clock: calling it gives the instant."""
+
+    def __init__(self, now: datetime) -> None:
+        self.now = now
+
+    def __call__(self) -> datetime:
+        return self.now
+
+    def set(self, now: datetime) -> None:
+        self.now = now
+
+    def advance(self, delta: timedelta) -> None:
+        self.now += delta
+
+
+def _chat(user_id: int) -> dict[str, Any]:
+    return {"id": user_id, "type": "private"}
+
+
+def _user(user_id: int) -> dict[str, Any]:
+    return {"id": user_id, "is_bot": False, "first_name": "Learner", "language_code": "ru"}
+
+
+def _buttons(markup: Any) -> list[str]:
+    return [] if markup is None else [b.callback_data for row in markup.inline_keyboard for b in row]
+
+
+class Harness:
+    """The real dispatcher, handlers and Sender over a RecordingSession, with a settable clock and fake sleep."""
+
+    def __init__(self, pool: AsyncConnectionPool, contents: ContentCache, content: Content) -> None:
+        self.pool, self.contents, self.content = pool, contents, content
+        self.session = RecordingSession()
+        self.bot = Bot(TOKEN, session=self.session)
+        self.time = FakeTime()
+        self.clock = Clock(T0)
+        sender = Sender(pool, clock=self.clock, sleep=self.time.sleep, monotonic=self.time.monotonic)
+        settings = Settings(bot_token=TOKEN, database_url="postgresql://unused")
+        self.deps = Deps(pool=pool, contents=contents, sender=sender, clock=self.clock, settings=settings)
+        self.dp = build_dispatcher(self.deps)
+        self._update_id = 0
+        self._own_message_id = 1_000_000  # his own messages, numbered apart from the bot's
+
+    @property
+    def calls(self) -> list[TelegramMethod[Any]]:
+        return self.session.calls
+
+    async def feed(self, payload: dict[str, Any]) -> list[TelegramMethod[Any]]:
+        """One update through the dispatcher; the calls made meanwhile, in order."""
+        self._update_id += 1
+        start = len(self.session.calls)
+        update = Update.model_validate({"update_id": self._update_id, **payload}, context={"bot": self.bot})
+        await self.dp.feed_update(self.bot, update)
+        return self.session.calls[start:]
+
+    async def say(self, user_id: int, text: str) -> list[TelegramMethod[Any]]:
+        self._own_message_id += 1
+        message: dict[str, Any] = {
+            "message_id": self._own_message_id,
+            "date": self._date(),
+            "chat": _chat(user_id),
+            "from": _user(user_id),
+            "text": text,
+        }
+        if text.startswith("/"):
+            message["entities"] = [{"type": "bot_command", "offset": 0, "length": len(text.split()[0])}]
+        return await self.feed({"message": message})
+
+    async def tap(self, user_id: int, data: str, *, message_id: int) -> list[TelegramMethod[Any]]:
+        texts = {s.message_id: s.text for s in self.chat(user_id)}
+        message = {
+            "message_id": message_id,
+            "date": self._date(),
+            "chat": _chat(user_id),
+            "from": BOT_USER,
+            "text": texts.get(message_id, "?"),
+        }
+        query = {
+            "id": f"q{self._update_id + 1}",
+            "from": _user(user_id),
+            "chat_instance": f"c{user_id}",
+            "data": data,
+            "message": message,
+        }
+        return await self.feed({"callback_query": query})
+
+    async def member(self, user_id: int, status: Literal["kicked", "member"]) -> list[TelegramMethod[Any]]:
+        kicked = {"status": "kicked", "user": BOT_USER, "until_date": 0}
+        member = {"status": "member", "user": BOT_USER}
+        old, new = (member, kicked) if status == "kicked" else (kicked, member)
+        change = {
+            "chat": _chat(user_id),
+            "from": _user(user_id),
+            "date": self._date(),
+            "old_chat_member": old,
+            "new_chat_member": new,
+        }
+        return await self.feed({"my_chat_member": change})
+
+    def chat(self, user_id: int) -> list[Shown]:
+        """The bot's messages in his chat, in order, with every accepted edit applied."""
+        shown: dict[int, Shown] = {}
+        for method, result in zip(self.session.calls, self.session.results):
+            if isinstance(method, SendMessage) and method.chat_id == user_id and isinstance(result, Message):
+                shown[result.message_id] = Shown(result.message_id, method.text, _buttons(method.reply_markup))
+            elif (
+                isinstance(method, EditMessageText)
+                and method.chat_id == user_id
+                and result is not None
+                and method.message_id in shown
+            ):
+                shown[method.message_id] = Shown(method.message_id, method.text or "", _buttons(method.reply_markup))
+        return list(shown.values())
+
+    def last(self, user_id: int) -> Shown:
+        return self.chat(user_id)[-1]
+
+    def fail(self, api_method: str, status: int, body: dict[str, Any]) -> None:
+        self.session.fail(api_method, status, body)
+
+    def _date(self) -> int:
+        return int(self.clock().timestamp())
+
+
+@pytest.fixture
+async def harness(pool: AsyncConnectionPool, contents: ContentCache, content: Content) -> Harness:
+    return Harness(pool, contents, content)

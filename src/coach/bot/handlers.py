@@ -1,0 +1,135 @@
+"""The learner's handlers: each action is one transaction on his row, the days crossed since his last action opened
+first (``daily.enter``), then the action's flow; Telegram is called only after the commit, and a tap is answered even
+when its flow failed. Flows are called through their module, so tests can replace them."""
+
+import contextlib
+from collections.abc import Awaitable, Callable
+from datetime import datetime
+from typing import TYPE_CHECKING
+
+from aiogram import Bot, F, Router
+from aiogram.enums import ChatMemberStatus
+from aiogram.exceptions import TelegramAPIError
+from aiogram.filters import Command
+from aiogram.types import CallbackQuery, ChatMemberUpdated, Message
+
+from coach.flow import daily
+from coach.flow.out import Out, Toast
+from coach.render import texts_ru
+from coach.render.callbacks import Ans, Later, Next, Rule
+from coach.store.learners import LearnerTx, learner_tx
+
+if TYPE_CHECKING:
+    from coach.bot.app import Deps
+
+Flow = Callable[[LearnerTx, datetime], Awaitable[list[Out]]]
+
+
+async def _tap(deps: "Deps", bot: Bot, query: CallbackQuery, flow: Flow) -> None:
+    now = deps.clock()
+    try:
+        async with learner_tx(deps.pool, deps.contents, query.from_user.id, now) as tx:
+            if tx is None:
+                outs: list[Out] = [Toast(texts_ru.TOAST_PRESS_START)]
+                chat_id, learner_id = query.from_user.id, 0
+            else:
+                outs = await daily.enter(tx, now) + await flow(tx, now)
+                chat_id, learner_id = tx.learner.chat_id, tx.learner.id
+    except Exception:
+        with contextlib.suppress(TelegramAPIError):  # the tap is answered even when the flow failed
+            await deps.sender.deliver(bot, query.from_user.id, 0, [], callback_query_id=query.id)
+        raise
+    await deps.sender.deliver(bot, chat_id, learner_id, outs, callback_query_id=query.id)  # after the commit
+
+
+async def _say(deps: "Deps", bot: Bot, message: Message, flow: Flow) -> None:
+    user = message.from_user
+    assert user is not None, "a message in a private chat has a sender"
+    now = deps.clock()
+    async with learner_tx(deps.pool, deps.contents, user.id, now) as tx:
+        if tx is None:
+            outs: list[Out] = [Toast(texts_ru.REPLY_PRESS_START)]
+            chat_id, learner_id = message.chat.id, 0
+        else:
+            outs = await daily.enter(tx, now) + await flow(tx, now)
+            chat_id, learner_id = tx.learner.chat_id, tx.learner.id
+    await deps.sender.deliver(bot, chat_id, learner_id, outs)  # after the commit
+
+
+async def _next(tx: LearnerTx, now: datetime) -> list[Out]:
+    """Next, or an old button while he has no notebook: tapped after he deleted his data and pressed /start."""
+    if tx.nb is None:
+        return [Toast(texts_ru.TOAST_OLD_BUTTON)]
+    return await daily.serve_next(tx, now)
+
+
+async def _later(tx: LearnerTx, now: datetime) -> list[Out]:
+    """Later today, or an old button while he has no notebook, as for Next."""
+    if tx.nb is None:
+        return [Toast(texts_ru.TOAST_OLD_BUTTON)]
+    return await daily.later(tx, now)
+
+
+async def _today(tx: LearnerTx, now: datetime) -> list[Out]:
+    """/today: the open question sent again, or the next one."""
+    if tx.learner.onboarding_step != "done":
+        return [Toast(texts_ru.REPLY_PRESS_START)]
+    return await daily.serve_next(tx, now, resend=True)
+
+
+async def _typed(tx: LearnerTx, now: datetime) -> list[Out]:
+    """Anything typed that no command takes."""
+    return [Toast(texts_ru.REPLY_USE_BUTTONS)]
+
+
+def build_router(deps: "Deps") -> Router:
+    """A fresh router of the learner's handlers, serving private chats only."""
+    router = Router(name="learner")
+    router.message.filter(F.chat.type == "private")
+    router.callback_query.filter(F.message.chat.type == "private")
+    router.my_chat_member.filter(F.chat.type == "private")
+
+    async def on_ans(query: CallbackQuery, callback_data: Ans, bot: Bot) -> None:
+        message_id = query.message.message_id if query.message is not None else 0
+        await _tap(
+            deps, bot, query, lambda tx, now: daily.answer(tx, now, callback_data.s, callback_data.o, message_id)
+        )
+
+    async def on_next(query: CallbackQuery, callback_data: Next, bot: Bot) -> None:
+        await _tap(deps, bot, query, _next)
+
+    async def on_later(query: CallbackQuery, callback_data: Later, bot: Bot) -> None:
+        await _tap(deps, bot, query, _later)
+
+    async def on_rule(query: CallbackQuery, callback_data: Rule, bot: Bot) -> None:
+        await _tap(deps, bot, query, lambda tx, now: daily.rule(tx, now, callback_data.s))
+
+    async def on_today(message: Message, bot: Bot) -> None:
+        await _say(deps, bot, message, _today)
+
+    async def on_member(update: ChatMemberUpdated) -> None:
+        """He blocked or unblocked the bot: only his row changes; nothing is sent and his day is not entered."""
+        now = deps.clock()
+        async with learner_tx(deps.pool, deps.contents, update.from_user.id, now) as tx:
+            if tx is None:
+                return
+            status = update.new_chat_member.status
+            if status == ChatMemberStatus.KICKED and tx.learner.blocked_at is None:
+                tx.update(blocked_at=now)
+                tx.event("blocked")
+            elif status == ChatMemberStatus.MEMBER:
+                tx.event("unblocked")  # daily.enter clears blocked_at on his next action
+
+    async def on_text(message: Message, bot: Bot) -> None:
+        await _say(deps, bot, message, _typed)
+
+    router.callback_query.register(on_ans, Ans.filter())
+    router.callback_query.register(on_next, Next.filter())
+    router.callback_query.register(on_later, Later.filter())
+    router.callback_query.register(on_rule, Rule.filter())
+    router.message.register(on_today, Command("today"))
+    router.my_chat_member.register(on_member)
+    typed = Router(name="typed")  # after the router's own handlers, so any command wins over typed text
+    typed.message.register(on_text)
+    router.include_router(typed)
+    return router
