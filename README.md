@@ -1,0 +1,85 @@
+# Pocket coach
+
+## What this is
+
+The pocket coach is a Telegram bot that teaches English grammar and usage to Russian speakers, a few short questions
+a day. It has two parts: a pure-Python rules engine (`src/coach/engine/`), which decides what the learner sees and
+keeps his notebook, and the bot shell around it (aiogram 3, FastAPI, psycopg 3 and Postgres), which talks to Telegram,
+stores the learners and sends the day's notifications. The design lives in `docs/superpowers/specs/`.
+
+## Requirements
+
+- Python 3.11 or later.
+- [`uv`](https://docs.astral.sh/uv/).
+- The Postgres server binaries `initdb` and `pg_ctl` on `PATH`, version 14 or later (for example Homebrew
+  `postgresql@14`).
+
+No Docker.
+
+## Settings
+
+The entry points read these variables through `Settings.from_env`:
+
+| Variable | What it holds | Required |
+|---|---|---|
+| `COACH_BOT_TOKEN` | The Telegram bot token from BotFather. | Yes |
+| `COACH_DATABASE_URL` | The Postgres connection string. | Yes |
+| `COACH_WEBHOOK_URL` | The public HTTPS address Telegram sends updates to. | Web process only (`python -m coach.web.app`) |
+| `COACH_WEBHOOK_SECRET` | The secret Telegram sends back with every update: 1 to 256 characters from `A-Z a-z 0-9 _ -`. | Web process only |
+| `COACH_ADMIN_CHAT_ID` | The chat that receives admin messages. | No |
+| `COACH_BETA_LIMIT` | The closed-beta limit. Once that many learners exist, `/start` refuses new users. | No, default 200 |
+
+The entry points also read a `.env` file in the working directory; a variable set in the environment wins over the
+same one in `.env`. `.env` is never committed. The application never reads `DATABASE_URL`: it reads only
+`COACH_DATABASE_URL`.
+
+## Run it locally
+
+```bash
+uv sync
+PYTHONPATH=src uv run python -m coach.devdb up          # a local cluster in .devdb/ with the migrations; prints the DSN
+export COACH_DATABASE_URL='<the DSN it printed>'
+export COACH_BOT_TOKEN='<your development bot token>'
+PYTHONPATH=src uv run python -m coach.content.load --fixture
+PYTHONPATH=src uv run python -m coach.bot.poll          # long polling, and sends what the worker queues; removes the development bot's webhook first
+PYTHONPATH=src uv run python -m coach.worker.main       # second terminal: days, notifications, reminders
+PYTHONPATH=src uv run python -m coach.devdb down        # stop the cluster
+```
+
+## A development bot
+
+In Telegram, open BotFather, send `/newbot`, and give it a name and a username ending in `bot`; the reply holds the
+token. Always use a separate development bot. `coach.bot.poll` deletes the bot's webhook, so running it with the
+production token would cut the production bot off.
+
+## Fixture content
+
+`--fixture` loads synthetic content. Every exercise names its theme and shows which option is right, so any path can be
+walked by hand. It is not for learners. Real content comes with plan 3. The loader refuses any database host other
+than `127.0.0.1` or `localhost` unless it is given `--allow-remote`.
+
+## Supabase
+
+`COACH_DATABASE_URL` must be the **session pooler**, copied from the Connect dialog:
+
+```
+postgresql://postgres.<project-ref>:<password>@aws-<n>-<region>.pooler.supabase.com:5432/postgres
+```
+
+- Never use the transaction pooler on port 6543. It breaks prepared statements, and the settings refuse it.
+- Do not use the direct address either. It is IPv6 only.
+- In the Supabase dashboard, switch the Data API off ("Enable Data API" in the project's API settings) and keep
+  `coach` out of the exposed schemas. The tables have row-level security with no policies and no grants for the API
+  roles, and the API stays off as well (§20 of the design).
+- Migrations in `supabase/migrations/` reach Supabase only through the GitHub integration, when they are merged to the
+  production branch. Nobody applies them by hand.
+
+## Tests
+
+Every database test runs on a temporary Postgres cluster created under pytest's temporary directory and removed
+afterwards.
+
+- `uv run pytest -q` is the fast suite. Tests never touch a real or Supabase database, Telegram or the network, and
+  never read `.env`.
+- `uv run pytest -m slow` runs the simulation targets, about 17 minutes each.
+- Also run `uv run mypy`, `uv run ruff check .` and `uv run ruff format --check .`.
