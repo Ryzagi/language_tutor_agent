@@ -34,6 +34,7 @@ from coach.render.callbacks import Misc, More
 from coach.render.exercise import expired_screen, explanation_screen, question_screen, rule_card_screen
 from coach.store import outbox, stock
 from coach.store.learners import LearnerTx
+from coach.store.reports import auto_hide
 from coach.store.stock import SentExercise
 
 _RULE_PURPOSES = frozenset({Purpose.MAIN, Purpose.EXTRA, Purpose.ONE_MORE})  # the questions with a Rule button
@@ -255,6 +256,7 @@ async def answer(tx: LearnerTx, now: datetime, serial: int, option: int, message
     ):
         counter_before, counter_after = progress_of(nb, ex.theme_id).counter, progress_of(new, ex.theme_id).counter
     await stock.mark_answered(tx, serial, chosen, outcome, late, counter_before, counter_after)
+    await auto_hide(tx, sent.exercise.id)  # §14 Quality bar: 3 of the first 5 strong answers wrong
     cause = "check_passed" if sent.purpose is Purpose.LEVEL_UP_CHECK else "level_finished"
     for effect in effects:
         if isinstance(effect, ThemePassed):

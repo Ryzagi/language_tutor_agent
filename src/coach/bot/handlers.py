@@ -13,7 +13,7 @@ from aiogram.exceptions import TelegramAPIError
 from aiogram.filters import Command, CommandStart
 from aiogram.types import CallbackQuery, ChatMemberUpdated, Message
 
-from coach.flow import controls, daily, onboarding, placement, profile, screens
+from coach.flow import controls, daily, onboarding, placement, profile, reports, screens
 from coach.flow.out import Out, Toast
 from coach.render import texts_ru
 from coach.render.callbacks import (
@@ -29,6 +29,7 @@ from coach.render.callbacks import (
     PassChoice,
     Plc,
     Prof,
+    Report,
     Rule,
     TestOut,
     Up,
@@ -138,6 +139,9 @@ def build_router(deps: "Deps") -> Router:
 
     async def on_rule(query: CallbackQuery, callback_data: Rule, bot: Bot) -> None:
         await _tap(deps, bot, query, lambda tx, now: daily.rule(tx, now, callback_data.s))
+
+    async def on_report(query: CallbackQuery, callback_data: Report, bot: Bot) -> None:
+        await _tap(deps, bot, query, lambda tx, now: reports.report(tx, now, callback_data.s))
 
     async def on_placement(query: CallbackQuery, callback_data: Plc, bot: Bot) -> None:
         message_id = query.message.message_id if query.message is not None else 0
@@ -264,6 +268,7 @@ def build_router(deps: "Deps") -> Router:
     router.callback_query.register(on_next, Next.filter())
     router.callback_query.register(on_later, Later.filter())
     router.callback_query.register(on_rule, Rule.filter())
+    router.callback_query.register(on_report, Report.filter())
     router.callback_query.register(on_placement, Plc.filter())
     router.callback_query.register(on_onb, Onb.filter())
     router.callback_query.register(on_misc_cont, Misc.filter(F.k == "cont"))
