@@ -32,7 +32,7 @@ from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import cards, texts_ru
 from coach.render.callbacks import Misc, More
 from coach.render.exercise import expired_screen, explanation_screen, question_screen, rule_card_screen
-from coach.store import stock
+from coach.store import outbox, stock
 from coach.store.learners import LearnerTx
 from coach.store.stock import SentExercise
 
@@ -152,6 +152,8 @@ async def serve_next(tx: LearnerTx, now: datetime, *, resend: bool = False) -> l
                 outs.append(Send(Screen(texts_ru.RUN_ENDED_NO_STOCK)))
         elif sent.sent_at == tx.now:  # 1b: served in this transaction, already on its way
             return []
+        elif await outbox.pending_serial(tx, req.serial):  # still waiting in the outbox, even for /today
+            return [Toast(texts_ru.TOAST_ONE_MOMENT)]
         elif not resend and (sent.message_id is not None or tx.now - sent.sent_at < _IN_FLIGHT):
             return [Toast(texts_ru.TOAST_ONE_MOMENT)]  # 1c
         else:

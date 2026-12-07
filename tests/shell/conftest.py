@@ -33,6 +33,7 @@ from coach.engine.notebook import Notebook
 from coach.engine.schedule import next_notification
 from coach.engine.session import new_notebook
 from coach.settings import Settings
+from coach.store import outbox
 from coach.store.content import ContentCache, load_content, replace_content
 from coach.store.db import Pool, open_pool
 from coach.store.learners import Learner, by_id_tx
@@ -350,6 +351,13 @@ class Harness:
 
     def fail(self, api_method: str, status: int, body: dict[str, Any]) -> None:
         self.session.fail(api_method, status, body)
+
+    async def drain(self) -> int:
+        """Every row due at the harness clock: drain_once takes at most one row per learner a pass."""
+        sent = 0
+        while n := await outbox.drain_once(self.pool, self.bot, self.deps.sender, self.clock()):
+            sent += n
+        return sent
 
     def _date(self) -> int:
         return int(self.clock().timestamp())
