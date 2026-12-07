@@ -13,7 +13,7 @@ from aiogram.exceptions import TelegramAPIError
 from aiogram.filters import Command, CommandStart
 from aiogram.types import CallbackQuery, ChatMemberUpdated, Message
 
-from coach.flow import controls, daily, onboarding, placement
+from coach.flow import controls, daily, onboarding, placement, screens
 from coach.flow.out import Out, Toast
 from coach.render import texts_ru
 from coach.render.callbacks import (
@@ -90,6 +90,13 @@ async def _today(tx: LearnerTx, now: datetime) -> list[Out]:
     if tx.learner.onboarding_step != "done":
         return await onboarding.start(tx, now, new=False)
     return await daily.serve_next(tx, now, resend=True)
+
+
+async def _onboarded(tx: LearnerTx, now: datetime, screen: Callable[[LearnerTx], Awaitable[list[Out]]]) -> list[Out]:
+    """``screen``, or his onboarding step again while he is still in onboarding."""
+    if tx.learner.onboarding_step != "done":
+        return await onboarding.start(tx, now, new=False)
+    return await screen(tx)
 
 
 async def _typed(tx: LearnerTx, now: datetime, text: str | None) -> list[Out]:
@@ -201,6 +208,19 @@ def build_router(deps: "Deps") -> Router:
     async def on_today(message: Message, bot: Bot) -> None:
         await _say(deps, bot, message, _today)
 
+    async def on_plan(message: Message, bot: Bot) -> None:
+        await _say(deps, bot, message, lambda tx, now: _onboarded(tx, now, screens.plan))
+
+    async def on_stats(message: Message, bot: Bot) -> None:
+        await _say(deps, bot, message, lambda tx, now: _onboarded(tx, now, screens.stats))
+
+    async def on_help(message: Message, bot: Bot) -> None:
+        """/help works at any step."""
+        await _say(deps, bot, message, lambda tx, now: screens.help(tx))
+
+    async def on_credits(query: CallbackQuery, callback_data: Misc, bot: Bot) -> None:
+        await _tap(deps, bot, query, lambda tx, now: screens.credits(tx))
+
     async def on_member(update: ChatMemberUpdated) -> None:
         """He blocked or unblocked the bot: only his row changes; nothing is sent and his day is not entered."""
         now = deps.clock()
@@ -231,8 +251,12 @@ def build_router(deps: "Deps") -> Router:
     router.callback_query.register(on_up, Up.filter())
     router.callback_query.register(on_test_out, TestOut.filter())
     router.callback_query.register(on_pass_choice, PassChoice.filter())
+    router.callback_query.register(on_credits, Misc.filter(F.k == "credits"))
     router.message.register(on_start, CommandStart())
     router.message.register(on_today, Command("today"))
+    router.message.register(on_plan, Command("plan"))
+    router.message.register(on_stats, Command("stats"))
+    router.message.register(on_help, Command("help"))
     router.my_chat_member.register(on_member)
     typed = Router(name="typed")  # after the router's own handlers, so any command wins over typed text
     typed.message.register(on_text)

@@ -1,0 +1,131 @@
+"""The screens behind /plan, /stats and /help, and the credits under /help: each one message, read from his notebook
+without changing it.
+
+Theme titles go through ``html.escape`` in the text and stay raw on buttons; a heading shows only over a list that is
+not empty."""
+
+import html
+from collections.abc import Callable, Iterable
+
+from coach.engine import plan as plan_order
+from coach.engine import session
+from coach.engine.levels import Level
+from coach.engine.notebook import PASSED_STATES, Notebook, Origin, TagHit, ThemeProgress, ThemeState, progress_of
+from coach.engine.rules import RULES
+from coach.flow.out import Button, Out, Screen, Send
+from coach.render import texts_ru
+from coach.render.callbacks import Misc, TestOut
+from coach.store.learners import LearnerTx
+
+_CHECKED_STATES = frozenset({ThemeState.CHECKED, ThemeState.CHECKED_ONCE})
+_STATS_TOP = 3
+_NEXT_SHOWN = 3
+
+
+def _nb(tx: LearnerTx) -> Notebook:
+    assert tx.nb is not None, "only a learner past onboarding has a plan and stats"
+    return tx.nb
+
+
+def _title(tx: LearnerTx, theme_id: str) -> str:
+    return html.escape(tx.content.title(theme_id))
+
+
+def _is_gap(p: ThemeProgress) -> bool:
+    """A hole, or a hole being practised (active or paused); asked of themes below his level only."""
+    return p.state is ThemeState.HOLE or (p.state in (ThemeState.ACTIVE, ThemeState.PAUSED) and p.origin is Origin.HOLE)
+
+
+def _text(blocks: Iterable[list[str]]) -> str:
+    """The blocks that are not empty, a blank line between them."""
+    return "\n\n".join("\n".join(block) for block in blocks if block)
+
+
+async def plan(tx: LearnerTx) -> list[Out]:
+    """/plan: his level and the progress in it (§13), the checked themes apart, the gaps he closes first, the themes
+    he practises, the paused ones, the next three of the plan and where the time per level is told (§16). Under it an
+    "I know this" button per theme that may be tested out now, in map order."""
+    nb, tmap = _nb(tx), tx.content.tmap
+    in_map = [theme for level in Level for theme in tmap.at(level)]
+    of_level = [progress_of(nb, theme.id).state for theme in tmap.at(nb.level)]
+    summary = [
+        texts_ru.PLAN_LEVEL.format(level=nb.level.label),
+        texts_ru.PLAN_MASTERED.format(
+            level=nb.level.label, passed=sum(state in PASSED_STATES for state in of_level), total=len(of_level)
+        ),
+    ]
+    checked = sum(state in _CHECKED_STATES for state in of_level)
+    if checked:
+        summary.append(texts_ru.PLAN_CHECKED.format(count=checked))
+    gaps = [theme for theme in in_map if theme.level < nb.level and _is_gap(progress_of(nb, theme.id))]
+    if gaps:
+        levels = ", ".join(dict.fromkeys(theme.level.label for theme in gaps))  # map order: the lowest first
+        summary.append(texts_ru.PLAN_GAPS.format(count=len(gaps), levels=levels))
+    active = [
+        texts_ru.PLAN_ACTIVE_LINE.format(
+            title=_title(tx, theme_id), counter=progress_of(nb, theme_id).counter, target=RULES.pass_at
+        )
+        for theme_id in plan_order.active(nb)
+    ]
+    paused = [
+        texts_ru.PLAN_PAUSED_LINE.format(
+            title=_title(tx, theme.id), counter=progress_of(nb, theme.id).counter, target=RULES.pass_at
+        )
+        for theme in in_map
+        if progress_of(nb, theme.id).state is ThemeState.PAUSED
+    ]
+    upcoming = [
+        texts_ru.PLAN_NEXT_LINE.format(title=_title(tx, theme_id))
+        for theme_id in plan_order.queue(nb, tmap)[:_NEXT_SHOWN]
+    ]
+    text = _text(
+        [
+            summary,
+            [texts_ru.PLAN_ACTIVE_TITLE, *active] if active else [],
+            paused,
+            [texts_ru.PLAN_NEXT_TITLE, *upcoming] if upcoming else [],
+            [texts_ru.PLAN_PACE],
+        ]
+    )
+    rows = tuple((_test_out_button(tx, theme.id),) for theme in in_map if session.can_test_out(nb, tmap, theme.id))
+    return [Send(Screen(text, rows))]
+
+
+def _test_out_button(tx: LearnerTx, theme_id: str) -> Button:
+    """The "I know this" button of ``theme_id``, its title raw: a button is not HTML."""
+    title = tx.content.title(theme_id)
+    return Button(texts_ru.PLAN_TEST_OUT_BUTTON.format(title=title), TestOut(th=theme_id, v=1).pack())
+
+
+def _ranked(hits: Iterable[TagHit], key: Callable[[TagHit], str]) -> list[list[TagHit]]:
+    """``hits`` grouped by ``key``: the group with the most hits first, then the one hit latest."""
+    groups: dict[str, list[TagHit]] = {}
+    for hit in hits:
+        groups.setdefault(key(hit), []).append(hit)
+    return sorted(groups.values(), key=lambda group: (len(group), max(hit.day for hit in group)), reverse=True)
+
+
+async def stats(tx: LearnerTx) -> list[Out]:
+    """/stats: the three families of mistakes he made most over the last ``tag_window_days`` (§12), each named by the
+    theme that owns its most frequent tag, with its count."""
+    nb = _nb(tx)
+    recent = [hit for hit in nb.tag_hits if nb.day - hit.day < RULES.tag_window_days]
+    if not recent:
+        return [Send(Screen(texts_ru.STATS_NONE))]
+    lines = [texts_ru.STATS_TITLE]
+    for rank, family in enumerate(_ranked(recent, lambda hit: hit.family)[:_STATS_TOP], start=1):
+        top_tag = _ranked(family, lambda hit: hit.tag)[0]
+        owner = max(top_tag, key=lambda hit: hit.day).owner
+        lines.append(texts_ru.STATS_LINE.format(rank=rank, title=_title(tx, owner), hits=len(family)))
+    return [Send(Screen("\n".join(lines)))]
+
+
+async def help(tx: LearnerTx) -> list[Out]:
+    """/help, with the credits button under it."""
+    credits_button = Button(texts_ru.HELP_BUTTON_CREDITS, Misc(k="credits", v="1").pack())
+    return [Send(Screen(texts_ru.HELP, rows=((credits_button,),)))]
+
+
+async def credits(tx: LearnerTx) -> list[Out]:
+    """The credits (§18), from the button under /help."""
+    return [Send(Screen(texts_ru.CREDITS))]
