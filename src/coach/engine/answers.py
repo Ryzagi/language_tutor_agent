@@ -51,19 +51,21 @@ _LEFT_TO_LEARN = frozenset({ThemeState.IN_PLAN, ThemeState.ACTIVE, ThemeState.PA
 def record_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
     """``nb`` after ``answer``, with the effects to report. An answer to today's question must match the open request,
     and closes it; a late one (``answer.late``) must match yesterday's kept request, counts for learning with today's
-    day number, opens no extras and leaves today's set alone. An answer that names a serial must name that request's,
-    so a redelivered or stale tap cannot answer a later question. Any other answer changes nothing: ``nb`` comes back
-    as it is. After the answer has done its work on the theme, in this order: a side slot answered today is remembered,
-    the mistake tag of a wrong option is noted, a finished level moves him up unless the answer has already moved him
-    (one level move per answer), changed level evidence may bring an offer, the answer that finishes today's planned
-    set completes the day, a test-out or level-up check still under way opens its next question, and the end of the
-    map is told once."""
+    day number, opens no extras and leaves today's set alone. An answer that names a serial must name that request's, so
+    a redelivered or stale tap cannot answer a later question. Any other answer changes nothing: ``nb`` comes back as it
+    is. An answer that pauses its theme as stuck earns no extras on it (founder default): the day's extras stay as they
+    were before the answer, so the day's next miss earns them. After the answer has done its work on the theme, in this
+    order: a side slot answered today is remembered, the mistake tag of a wrong option is noted, a finished level moves
+    him up unless the answer has already moved him (one level move per answer), changed level evidence may bring an
+    offer, the answer that finishes today's planned set completes the day, a test-out or level-up check still under way
+    opens its next question, and the end of the map is told once."""
     req = nb.today.late if answer.late else nb.today.open
     if req is None or not _answers(answer, req):
         return nb, []
     before, counters, level = progress_of(nb, answer.theme_id), nb.counters, nb.level
     nb, effects = _learn(nb, tmap, answer, req, rules)
     nb, settled = _settle(nb, tmap, answer.theme_id, rules)
+    nb, effects = _no_extras_when_stuck(nb, answer.theme_id, effects, settled)
     if not answer.late and req.side_kind is not None:
         nb = remember_side(nb, _remembered_side(req.side_kind, before), rules)
     nb, tagged = _note_mistake(nb, tmap, answer, rules)
@@ -237,6 +239,18 @@ def _open_extras(nb: Notebook, answer: Answer, rules: Rules) -> tuple[Notebook, 
         return nb, []
     today = open_extras(nb.today, answer.theme_id, answer.exercise_kind, rules)
     return replace(nb, today=today), [ExtrasDue(answer.theme_id)]
+
+
+def _no_extras_when_stuck(
+    nb: Notebook, theme_id: str, learned: list[Effect], settled: list[Effect]
+) -> tuple[Notebook, list[Effect]]:
+    """``nb`` and ``learned`` without the extras the answer opened on ``theme_id`` when ``settled`` paused that theme
+    as stuck. Extras open only while none are set today (none left, none deferred), so clearing them puts the day back
+    as it was before the answer; extras an earlier answer earned are left alone."""
+    if ThemeStuck(theme_id) not in settled or ExtrasDue(theme_id) not in learned:
+        return nb, learned
+    today = replace(nb.today, extras_theme=None, extras_left=0, extras_avoid_kind=None)
+    return replace(nb, today=today), [effect for effect in learned if effect != ExtrasDue(theme_id)]
 
 
 def _settle(nb: Notebook, tmap: ThemeMap, theme_id: str, rules: Rules) -> tuple[Notebook, list[Effect]]:

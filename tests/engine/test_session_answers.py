@@ -708,3 +708,36 @@ def test_a_hole_is_reported_once_when_two_second_checks_on_it_are_answered():
     assert progress_of(nb, "a2-past-simple").state is ThemeState.ACTIVE  # the hole started at once: there was room
     assert first == [HoleFound("a2-past-simple")]
     assert not has(second, HoleFound)
+
+
+def test_an_answer_that_pauses_its_theme_as_stuck_earns_no_extras():
+    # founder default: extras on a theme paused as stuck would be practice only
+    nb = active(learner(), counter=5, main_answers=19, answers_since_start=19)
+    answer = Answer(PP, AnswerKind.MAIN, W, exercise_kind="fill_gap")
+    nb, effects = record_answer(opened(nb, asked(AnswerKind.MAIN)), M, answer)
+    assert effects == [ThemeStuck(PP)]
+    assert (nb.today.extras_theme, nb.today.extras_left, nb.today.extras_avoid_kind) == (None, 0, None)
+    # the theme that took the free slot: its miss is the day's first to earn extras
+    assert progress_of(nb, CO).state is ThemeState.ACTIVE
+    nb, effects = record_answer(opened(nb, asked(AnswerKind.MAIN, CO)), M, Answer(CO, AnswerKind.MAIN, W))
+    assert ExtrasDue(CO) in effects
+
+
+def test_a_stuck_pause_leaves_the_extras_an_earlier_miss_earned():
+    nb = active(learner(), counter=5, main_answers=19, answers_since_start=19)
+    nb = opened(nb, asked(AnswerKind.MAIN), extras_theme=CO, extras_left=2, extras_avoid_kind="pick_word")
+    nb, effects = record_answer(nb, M, Answer(PP, AnswerKind.MAIN, W))
+    assert ThemeStuck(PP) in effects
+    assert (nb.today.extras_theme, nb.today.extras_left, nb.today.extras_avoid_kind) == (CO, 2, "pick_word")
+
+
+def test_a_hole_is_reported_once_when_there_is_no_room_to_start_it():
+    # 1 a day: PP holds the one active slot, so the hole stays a hole and the second wrong check meets the guard
+    request = ExerciseRequest("a2-past-simple", Purpose.SECOND_CHECK, side_kind=SideKind.SECOND_CHECK)
+    nb = set_theme(active(learner()), "a2-past-simple", state=ThemeState.SUSPECT, suspect_on=DAY - 2)
+    nb = from_yesterday(nb, request, open=request)
+    nb, first = record_answer(nb, M, Answer("a2-past-simple", AnswerKind.SECOND_CHECK, W, late=True))
+    nb, second = record_answer(nb, M, Answer("a2-past-simple", AnswerKind.SECOND_CHECK, W))
+    assert progress_of(nb, "a2-past-simple").state is ThemeState.HOLE
+    assert first == [HoleFound("a2-past-simple")]
+    assert not has(second, HoleFound)
