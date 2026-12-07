@@ -1,10 +1,11 @@
 """The small pieces of Telegram HTML every screen is built from, so no screen writes the same tags twice.
 
-A helper given text escapes it with ``html.escape`` exactly once and then adds its tags; ``quote`` is given HTML and
-escapes nothing."""
+A helper given text escapes it with ``html.escape`` exactly once and then adds its tags; ``quote`` and ``section`` are
+given HTML and escape nothing."""
 
 import html
 import re
+from collections.abc import Sequence
 
 FILLED, EMPTY = "▰", "▱"  # the cells of a progress bar
 _GAP = re.compile(r"_{3,}")  # a gap in a sentence: three or more underscores
@@ -41,3 +42,10 @@ def quote(body: str, *, expandable: bool = False) -> str:
     """``body``, which is HTML already, in a blockquote, folded when ``expandable``."""
     opening = "<blockquote expandable>" if expandable else "<blockquote>"
     return f"{opening}{body}</blockquote>"
+
+
+def section(title: str, lines: Sequence[str], *, fold_over: int) -> str:
+    """``title`` over ``lines``, all HTML already, one to a line; folded into an expandable quote, the title its first
+    line, once there are more than ``fold_over`` lines."""
+    body = "\n".join([title, *lines])
+    return quote(body, expandable=True) if len(lines) > fold_over else body

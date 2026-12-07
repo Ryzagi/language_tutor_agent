@@ -68,6 +68,15 @@ def test_a_quote_wraps_html_as_given_plain_or_expandable():
     assert markup.quote("x\ny", expandable=True) == "<blockquote expandable>x\ny</blockquote>"
 
 
+@pytest.mark.parametrize("count, folded", [(1, False), (2, False), (3, True), (10, True)])
+def test_a_section_is_folded_with_its_title_inside_once_it_has_more_lines_than_allowed(count, folded):
+    lines = [f"• line {n} &amp; <i>more</i>" for n in range(count)]
+    shown = markup.section("<b>Title</b>", lines, fold_over=2)
+    body = "\n".join(["<b>Title</b>", *lines])  # given as HTML: nothing escaped again
+    assert shown == (f"<blockquote expandable>{body}</blockquote>" if folded else body)
+    assert_telegram_html(shown)
+
+
 @pytest.mark.parametrize(
     "text",
     [

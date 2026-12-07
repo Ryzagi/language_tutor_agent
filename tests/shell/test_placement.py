@@ -170,6 +170,33 @@ async def test_the_test_wins_and_the_result_names_a_declared_level_it_overrules(
     missed = [next(o for o in by_id[i].options if o.right) for i in items] if how == "idk" else []
     assert all(html.escape(o.why_ru) in text for o in missed)  # §10: a line for each question he missed
     assert (texts_ru.PLACEMENT_MISSED_HEADER in text) is bool(missed)
+    assert_telegram_html(text)
+
+
+@pytest.mark.parametrize("count, folded", [(1, False), (2, False), (3, True)])
+async def test_the_missed_questions_fold_once_they_take_more_than_two_lines(pool, contents, count, folded):
+    await newcomer(pool, contents)
+    await start_run(pool, contents)
+    items, _ = await walk(pool, contents, "idk", count=count)
+    run = await open_run(pool, contents)
+    async with learner_tx(pool, contents, UID, T0) as tx:
+        outs = await placement.answer(tx, T0, run.id, 0, 1, 70)  # start from the estimate so far
+    text = outs[0].screen.text
+    async with pool.connection() as conn:
+        by_id = await questions(conn)
+    lines = []
+    for item in items:  # in the order asked: the sentence with its gap, the right answer in bold, and why
+        right = next(o for o in by_id[item].options if o.right)
+        sentence, answer, why = (
+            markup.sentence(by_id[item].sentence),
+            html.escape(right.text),
+            html.escape(right.why_ru),
+        )
+        lines.append(texts_ru.PLACEMENT_MISSED_LINE.format(sentence=sentence, right=answer, why=why))
+        assert f"<b>{answer}</b>" in lines[-1]
+    assert markup.section(texts_ru.PLACEMENT_MISSED_HEADER, lines, fold_over=2) in text.split("\n\n")
+    assert ("<blockquote expandable>" in text) is folded
+    assert_telegram_html(text)
 
 
 async def test_a_retake_uses_only_items_he_has_not_seen(pool, contents):

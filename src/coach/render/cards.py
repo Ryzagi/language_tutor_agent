@@ -28,7 +28,7 @@ from coach.engine.plan import active, effective_questions
 from coach.engine.rules import RULES
 from coach.engine.streak import close_day
 from coach.flow.out import Button, Out, Screen, Send
-from coach.render import texts_ru
+from coach.render import markup, texts_ru
 from coach.render.callbacks import Down, Easy, Hard, More, PassChoice, TestOut, Up
 from coach.store.learners import LearnerTx
 
@@ -97,32 +97,33 @@ def effect_screen(tx: LearnerTx, effect: Effect, *, cause: str) -> Screen | None
 
 
 def day_card(tx: LearnerTx) -> Screen:
-    """The card that ends his day: the questions done, the extras his mistake still owes, the streak as it will stand
-    once the day closes (it moves only at ``begin_day``), the active theme with the highest counter and the days it
-    still needs at his pace, why new themes come slower at 1 a day when the day's question was a review (§16), and when
-    the next question comes. Under it One more (labelled for the extras while they are owed), then Too hard and Too
-    easy when the engine allows them."""
+    """The card that ends his day, under its title: the questions done, the extras his mistake still owes, the streak
+    and the freezes as they will stand once the day closes (they move only at ``begin_day``); the active theme with the
+    highest counter, its bar and the days it still needs at his pace; why new themes come slower at 1 a day when the
+    day's question was a review (§16); and when the next question comes. Under it One more (labelled for the extras
+    while they are owed), then Too hard and Too easy when the engine allows them."""
     nb = _nb(tx)
     today = nb.today
-    lines = [texts_ru.DAY_CARD_DONE.format(done=today.answered)]
+    counts = [texts_ru.DAY_CARD_DONE.format(done=today.answered)]
     if today.extras_left > 0:
-        lines.append(texts_ru.DAY_CARD_EXTRAS_WAITING.format(left=today.extras_left))
+        counts.append(texts_ru.DAY_CARD_EXTRAS_WAITING.format(left=today.extras_left))
     streak = close_day(nb.streak, completed=True, day=nb.day, paused=nb.paused)[0]
-    lines.append(texts_ru.DAY_CARD_STREAK.format(days=streak.current, freezes=streak.freezes))
+    counts.append(texts_ru.DAY_CARD_STREAK.format(days=streak.current))
+    counts.append(texts_ru.DAY_CARD_FREEZES.format(freezes=streak.freezes))
+    parts = [texts_ru.DAY_CARD_TITLE, "\n".join(counts)]
     themes = active(nb)
     if themes:
         theme_id = max(themes, key=lambda t: progress_of(nb, t).counter)  # the first in plan order on a tie
         p = progress_of(nb, theme_id)
-        bar = texts_ru.BAR_FULL * p.counter + texts_ru.BAR_EMPTY * (RULES.pass_at - p.counter)
-        lines.append(
-            texts_ru.DAY_CARD_PROGRESS.format(title=_title(tx, theme_id), bar=bar, counter=p.counter, top=RULES.pass_at)
+        progress = texts_ru.DAY_CARD_PROGRESS.format(
+            title=_title(tx, theme_id), bar=markup.bar(p.counter, RULES.pass_at), counter=p.counter, top=RULES.pass_at
         )
         per_day = max(1, today.main_slots // len(themes))
         days = max(RULES.min_answer_days - len(p.answer_days), ceil((RULES.pass_at - p.counter) / per_day))
-        lines.append(texts_ru.DAY_CARD_DAYS_TO_GO.format(days=days))
+        parts.append("\n".join([progress, texts_ru.DAY_CARD_DAYS_TO_GO.format(days=days)]))
     if effective_questions(nb) == 1 and today.answered > 0 and _review_planned(nb):
-        lines.append(texts_ru.DAY_CARD_REVIEWS_AT_ONE)
-    lines.append(texts_ru.DAY_CARD_TOMORROW.format(time=_next_time(tx)))
+        parts.append(texts_ru.DAY_CARD_REVIEWS_AT_ONE)
+    parts.append(texts_ru.DAY_CARD_TOMORROW.format(time=_next_time(tx)))
     more = Button(texts_ru.BUTTON_EXTRAS if today.extras_left > 0 else texts_ru.BUTTON_ONE_MORE, More().pack())
     level: list[Button] = []
     if too_hard_allowed(nb, tx.content.tmap):
@@ -130,7 +131,7 @@ def day_card(tx: LearnerTx) -> Screen:
     if too_easy_allowed(nb):
         level.append(Button(texts_ru.BUTTON_TOO_EASY, Easy().pack()))
     rows = ((more,), tuple(level)) if level else ((more,),)
-    return Screen("\n".join(lines), rows)
+    return Screen("\n\n".join(parts), rows)
 
 
 def standing_offer(tx: LearnerTx) -> list[Out]:

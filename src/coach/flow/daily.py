@@ -131,7 +131,7 @@ async def enter(tx: LearnerTx, now: datetime) -> list[Out]:
     if tx.nb is None or tx.learner.onboarding_step != "done":
         return []  # the handler that called shows his onboarding step
     header = await first_question_header(tx)
-    text = f"{header}\n\n{texts_ru.WELCOME_BACK}" if header else texts_ru.WELCOME_BACK
+    text = f"{texts_ru.WELCOME_BACK}\n\n{header}" if header else texts_ru.WELCOME_BACK  # the welcome is the title
     return [Send(Screen(text)), *await serve_next(tx, now)]
 
 

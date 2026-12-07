@@ -32,6 +32,7 @@ _DONT_KNOW = 9  # the option index of "I don't know"
 _MENU = 0  # the question number of the resume menu's buttons
 _CONTINUE, _ESTIMATE, _DECLARED, _PICK = 0, 1, 2, 3  # the resume menu's choices
 _PICKED = 10  # a level picked on the menu is the choice _PICKED + level
+_MISSED_SHOWN = 2  # the result lists this many missed questions open; more are folded
 
 
 async def begin(tx: LearnerTx, now: datetime, *, kind: str = _FIRST) -> list[Out]:
@@ -191,7 +192,8 @@ async def _place(
 
 async def _missed(tx: LearnerTx, run: Run) -> list[str]:
     """The part of the result on the questions he missed: a header and a line for each, in the order asked, with the
-    right option and why it is right; nothing when he missed none."""
+    sentence and its gap, the right option in bold and why it is right, folded once there are more than
+    ``_MISSED_SHOWN`` lines; nothing when he missed none."""
     questions = await _questions(tx)
     english = tx.learner.explain_lang == "en"
     lines = []
@@ -202,12 +204,12 @@ async def _missed(tx: LearnerTx, run: Run) -> list[str]:
         right = next(o for o in missed.options if o.right)
         lines.append(
             texts_ru.PLACEMENT_MISSED_LINE.format(
-                sentence=html.escape(missed.sentence),
+                sentence=markup.sentence(missed.sentence),
                 right=html.escape(right.text),
                 why=html.escape(right.why_en if english else right.why_ru),
             )
         )
-    return ["\n".join([texts_ru.PLACEMENT_MISSED_HEADER, *lines])] if lines else []
+    return [markup.section(texts_ru.PLACEMENT_MISSED_HEADER, lines, fold_over=_MISSED_SHOWN)] if lines else []
 
 
 async def _questions(tx: LearnerTx) -> dict[str, PlacementQuestion]:

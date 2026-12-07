@@ -9,10 +9,11 @@ from coach.engine.notebook import DayState, LevelUpCheck, SideKind, ThemeState, 
 from coach.engine.session import answer_level_up_offer, new_notebook
 from coach.engine.slots import day_slots
 from coach.flow.out import Button, Send
-from coach.render import cards, texts_ru
+from coach.render import cards, markup, texts_ru
 from coach.render.callbacks import Easy, Hard, More
 from coach.store.learners import learner_tx
 from tests.shell.conftest import T0, make_learner
+from tests.shell.telegram_html import assert_telegram_html
 
 
 async def render(pool, content, contents, nb, fn, **columns):
@@ -52,20 +53,28 @@ def active_pair(tmap, top, top_days):
 async def test_the_day_card_on_day_one(pool, content, contents):
     nb = day_one(content.tmap)
     card = await render(pool, content, contents, nb, cards.day_card)
-    assert card.text == "\n".join(
+    assert card.text == "\n\n".join(
         [
-            texts_ru.DAY_CARD_DONE.format(done=3),
-            texts_ru.DAY_CARD_STREAK.format(days=1, freezes=1),  # close_day preview: day 1 done earns a freeze (§17)
-            texts_ru.DAY_CARD_PROGRESS.format(
-                title=html.escape(content.title(nb.first_theme)),
-                bar=texts_ru.BAR_FULL * 3 + texts_ru.BAR_EMPTY * 12,
-                counter=3,
-                top=15,
+            texts_ru.DAY_CARD_TITLE,
+            "\n".join(
+                [
+                    texts_ru.DAY_CARD_DONE.format(done=3),
+                    texts_ru.DAY_CARD_STREAK.format(days=1),
+                    texts_ru.DAY_CARD_FREEZES.format(freezes=1),  # close_day preview: day 1 done earns a freeze (§17)
+                ]
             ),
-            texts_ru.DAY_CARD_DAYS_TO_GO.format(days=4),  # max(5 - 1, ceil(12 / max(1, 3 // 1)))
+            "\n".join(
+                [
+                    texts_ru.DAY_CARD_PROGRESS.format(
+                        title=html.escape(content.title(nb.first_theme)), bar=markup.bar(3, 15), counter=3, top=15
+                    ),
+                    texts_ru.DAY_CARD_DAYS_TO_GO.format(days=4),  # max(5 - 1, ceil(12 / max(1, 3 // 1)))
+                ]
+            ),
             texts_ru.DAY_CARD_TOMORROW.format(time="21:40"),
         ]
     )
+    assert_telegram_html(card.text)
 
 
 @pytest.mark.parametrize(
@@ -80,13 +89,10 @@ async def test_days_to_go(pool, content, contents, top, top_days, highest, days)
     nb, first, second = active_pair(content.tmap, top, top_days)
     card = await render(pool, content, contents, nb, cards.day_card)
     theme, counter = (first, top) if highest == "first" else (second, 5)
-    bar = texts_ru.BAR_FULL * counter + texts_ru.BAR_EMPTY * (15 - counter)
-    lines = card.text.split("\n")
-    assert (
-        texts_ru.DAY_CARD_PROGRESS.format(title=html.escape(content.title(theme)), bar=bar, counter=counter, top=15)
-        in lines
+    progress = texts_ru.DAY_CARD_PROGRESS.format(
+        title=html.escape(content.title(theme)), bar=markup.bar(counter, 15), counter=counter, top=15
     )
-    assert texts_ru.DAY_CARD_DAYS_TO_GO.format(days=days) in lines
+    assert f"{progress}\n{texts_ru.DAY_CARD_DAYS_TO_GO.format(days=days)}" in card.text.split("\n\n")
 
 
 @pytest.mark.parametrize(
@@ -163,7 +169,7 @@ async def test_the_day_card_says_when_the_extras_still_wait(pool, content, conte
     nb = day_one(content.tmap)
     nb = replace(nb, today=replace(nb.today, extras_theme=nb.first_theme, extras_left=2))
     card = await render(pool, content, contents, nb, cards.day_card)
-    assert card.text.split("\n")[:2] == [
+    assert card.text.split("\n\n")[1].split("\n")[:2] == [  # the first lines under the title
         texts_ru.DAY_CARD_DONE.format(done=3),
         texts_ru.DAY_CARD_EXTRAS_WAITING.format(left=2),
     ]

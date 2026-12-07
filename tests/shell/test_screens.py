@@ -14,7 +14,7 @@ from coach.engine.rules import RULES
 from coach.engine.session import new_notebook
 from coach.flow import screens
 from coach.flow.out import Button, Out, Screen, Send
-from coach.render import texts_ru
+from coach.render import markup, texts_ru
 from coach.render.callbacks import Misc
 from coach.render.callbacks import TestOut as TestOutData  # pytest would try to collect a name starting "Test"
 from coach.store.learners import learner_tx
@@ -63,8 +63,12 @@ async def test_plan_shows_level_progress_gaps_themes_and_test_out_buttons(pool, 
         texts_ru.PLAN_MASTERED.format(level="B1", passed=1, total=len(b1)),  # §13: checked themes apart
         texts_ru.PLAN_CHECKED.format(count=1),
         texts_ru.PLAN_GAPS.format(count=2, levels="A2"),  # a hole and an active hole
-        texts_ru.PLAN_ACTIVE_LINE.format(title=escaped(content, b1[0]), counter=9, target=RULES.pass_at),
-        texts_ru.PLAN_ACTIVE_LINE.format(title=escaped(content, a2[1]), counter=4, target=RULES.pass_at),
+        texts_ru.PLAN_ACTIVE_LINE.format(
+            title=escaped(content, b1[0]), bar=markup.bar(9, RULES.pass_at), counter=9, target=RULES.pass_at
+        ),
+        texts_ru.PLAN_ACTIVE_LINE.format(
+            title=escaped(content, a2[1]), bar=markup.bar(4, RULES.pass_at), counter=4, target=RULES.pass_at
+        ),
         texts_ru.PLAN_PAUSED_LINE.format(title=escaped(content, b1[1]), counter=6, target=RULES.pass_at),
         *(texts_ru.PLAN_NEXT_LINE.format(title=escaped(content, t)) for t in queue(nb, content.tmap)[:3]),
         texts_ru.PLAN_PACE,  # §16: the time per level lives in /help and on this screen

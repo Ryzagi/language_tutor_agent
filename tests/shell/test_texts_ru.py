@@ -4,6 +4,7 @@ import string
 import pytest
 
 from coach.render import texts_ru
+from tests.shell.telegram_html import assert_telegram_html
 
 SHARED = [
     "TOAST_OLD_BUTTON",
@@ -67,3 +68,50 @@ def test_button_labels_and_toasts_are_plain_text():  # Telegram reads neither as
 def test_the_recurring_action_buttons_lead_with_one_emoji(name):
     sign, label = getattr(texts_ru, name).split(" ", 1)
     assert sign and not sign.isalnum() and label[0].isalpha()
+
+
+TEXTS = [name for name in vars(texts_ru) if name.isupper()]
+LABELS = [  # the button labels whose names do not say BUTTON or BTN
+    "ONB_GO",
+    "ONB_INTERESTS_DONE",
+    "ONB_PICKED",
+    "LEVEL_BEGINNER",
+    "LEVEL_KNOW",
+    "LEVEL_UNSURE",
+    "CHECK_TAKE",
+    "CHECK_SKIP",
+    "FAST_YES",
+    "FAST_NO",
+    "ZONE_MORE",
+    "ZONE_BACK",
+    "TIME_YES",
+    "TIME_OTHER",
+    "PROFILE_LANG_RU",
+    "PROFILE_LANG_EN",
+    "MISSED_PAUSE",
+    "MISSED_TIME",
+    "MISSED_FEWER",
+    "FOLLOWUP_CONTINUE",
+    "ENGLISH_YES",
+    "ENGLISH_NO",
+]
+PLAIN_PREFIXES = ("CITY_", "INTEREST_", "CMD_")  # city and interest buttons, the command menu's descriptions
+
+
+def plain(name: str) -> bool:
+    """A text Telegram never reads as HTML: a toast, a button label or a command's description."""
+    return (
+        any(word in name for word in ("TOAST", "BUTTON", "_BTN_")) or name in LABELS or name.startswith(PLAIN_PREFIXES)
+    )
+
+
+@pytest.mark.parametrize("name", TEXTS)
+def test_every_text_is_html_telegram_accepts(name):
+    # a template is checked as written: its fields are filled with escaped content or other texts of this module
+    assert_telegram_html(getattr(texts_ru, name))
+
+
+@pytest.mark.parametrize("name", [name for name in TEXTS if plain(name)])
+def test_no_toast_button_label_or_command_description_holds_a_tag(name):
+    assert set(LABELS) <= set(TEXTS)
+    assert "<" not in getattr(texts_ru, name)

@@ -13,7 +13,7 @@ from coach.engine.levels import Level
 from coach.engine.notebook import PASSED_STATES, Notebook, Origin, TagHit, ThemeProgress, ThemeState, progress_of
 from coach.engine.rules import RULES
 from coach.flow.out import Button, Out, Screen, Send
-from coach.render import texts_ru
+from coach.render import markup, texts_ru
 from coach.render.callbacks import Misc, TestOut
 from coach.store.learners import LearnerTx
 
@@ -49,7 +49,6 @@ async def plan(tx: LearnerTx) -> list[Out]:
     in_map = [theme for level in Level for theme in tmap.at(level)]
     of_level = [progress_of(nb, theme.id).state for theme in tmap.at(nb.level)]
     summary = [
-        texts_ru.PLAN_LEVEL.format(level=nb.level.label),
         texts_ru.PLAN_MASTERED.format(
             level=nb.level.label, passed=sum(state in PASSED_STATES for state in of_level), total=len(of_level)
         ),
@@ -61,12 +60,7 @@ async def plan(tx: LearnerTx) -> list[Out]:
     if gaps:
         levels = ", ".join(dict.fromkeys(theme.level.label for theme in gaps))  # map order: the lowest first
         summary.append(texts_ru.PLAN_GAPS.format(count=len(gaps), levels=levels))
-    active = [
-        texts_ru.PLAN_ACTIVE_LINE.format(
-            title=_title(tx, theme_id), counter=progress_of(nb, theme_id).counter, target=RULES.pass_at
-        )
-        for theme_id in plan_order.active(nb)
-    ]
+    active = [_active_line(tx, theme_id) for theme_id in plan_order.active(nb)]
     paused = [
         texts_ru.PLAN_PAUSED_LINE.format(
             title=_title(tx, theme.id), counter=progress_of(nb, theme.id).counter, target=RULES.pass_at
@@ -80,6 +74,7 @@ async def plan(tx: LearnerTx) -> list[Out]:
     ]
     text = _text(
         [
+            [texts_ru.PLAN_LEVEL.format(level=nb.level.label)],
             summary,
             [texts_ru.PLAN_ACTIVE_TITLE, *active] if active else [],
             paused,
@@ -89,6 +84,14 @@ async def plan(tx: LearnerTx) -> list[Out]:
     )
     rows = tuple((_test_out_button(tx, theme.id),) for theme in in_map if session.can_test_out(nb, tmap, theme.id))
     return [Send(Screen(text, rows))]
+
+
+def _active_line(tx: LearnerTx, theme_id: str) -> str:
+    """A theme he practises: its title over the bar of its counter."""
+    counter = progress_of(_nb(tx), theme_id).counter
+    return texts_ru.PLAN_ACTIVE_LINE.format(
+        title=_title(tx, theme_id), bar=markup.bar(counter, RULES.pass_at), counter=counter, target=RULES.pass_at
+    )
 
 
 def _test_out_button(tx: LearnerTx, theme_id: str) -> Button:
