@@ -1,0 +1,180 @@
+"""The one Sender of the web process: it answers a tap and delivers a flow's messages after the transaction has
+committed, keeping to Telegram's limits (§20): about 25 messages a second overall and about one a second per chat.
+
+Two token buckets refill continuously from ``monotonic()``: a global one of ``per_second`` tokens and one per chat of
+``chat_burst`` tokens refilling one a second. Every message, an edit too, takes one token from each; answering a tap
+takes none. A background delivery (the outbox drain) takes a global token only while more than ``reply_reserve`` are
+left, so a reply always finds one. The check-and-take has no ``await`` inside, so concurrent deliveries share the
+buckets safely."""
+
+import asyncio
+import logging
+import time
+from collections.abc import Awaitable, Callable, Iterator, Sequence
+from dataclasses import dataclass
+from datetime import datetime
+
+from aiogram import Bot
+from aiogram.exceptions import TelegramBadRequest, TelegramForbiddenError, TelegramRetryAfter
+from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message
+
+from coach.flow.out import Edit, Out, Screen, Send, Toast
+from coach.store import learners, stock
+from coach.store.db import Pool
+
+log = logging.getLogger(__name__)
+
+_NOT_MODIFIED = "message is not modified"
+_BLOCK = """
+with blocked as (
+  update coach.learner set blocked_at = %(at)s where id = %(learner)s and blocked_at is null returning id
+)
+insert into coach.event (learner_id, at, kind, data)
+select id, %(at)s, 'blocked', '{"by": "send"}'::jsonb from blocked;
+"""
+
+
+@dataclass
+class _Bucket:
+    tokens: float
+    at: float  # the monotonic instant ``tokens`` was counted at
+
+
+class Sender:
+    def __init__(
+        self,
+        pool: Pool,
+        *,
+        clock: Callable[[], datetime],
+        per_second: int = 25,
+        chat_burst: int = 3,
+        reply_reserve: int = 5,
+        sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
+        monotonic: Callable[[], float] = time.monotonic,
+    ) -> None:
+        self._pool = pool
+        self._clock = clock
+        self._per_second = per_second
+        self._chat_burst = chat_burst
+        self._reply_reserve = reply_reserve
+        self._sleep = sleep
+        self._monotonic = monotonic
+        self._global = _Bucket(float(per_second), monotonic())
+        self._chats: dict[int, _Bucket] = {}
+
+    async def deliver(
+        self,
+        bot: Bot,
+        chat_id: int,
+        learner_id: int,
+        outs: Sequence[Out],
+        *,
+        callback_query_id: str | None = None,
+        background: bool = False,
+    ) -> bool:
+        """Answer the tap, with the first toast's text, then send and edit in order; a toast goes as a message only
+        when there is no tap. ``False`` when he has blocked the bot: he is marked blocked and the rest is not sent.
+        ``learner_id`` 0 (no learner row) records nothing. A second 429 on one message, and any error that is not a
+        400, goes on to the caller."""
+        if callback_query_id is not None:
+            toast = next((out.text for out in outs if isinstance(out, Toast)), "")
+            try:
+                await bot.answer_callback_query(callback_query_id, text=toast or None)
+            except TelegramBadRequest as e:  # "query is too old" on a redelivered update
+                log.info("tap %s not answered: %s", callback_query_id, e.message)
+        for out in _messages(outs, tapped=callback_query_id is not None):
+            try:
+                message = await self._message(bot, chat_id, out, background)
+            except TelegramForbiddenError:
+                if learner_id:
+                    await self._block(learner_id)
+                log.info("chat %s blocked the bot", chat_id)
+                return False
+            if learner_id and isinstance(out, Send) and isinstance(message, Message):
+                await self._record(learner_id, out, message.message_id)
+        return True
+
+    async def _message(self, bot: Bot, chat_id: int, out: Send | Edit, background: bool) -> Message | bool | None:
+        """Telegram's answer to one message, or ``None`` when it refused it with a 400. A 429 is waited out once."""
+        retried = False
+        while True:
+            await self._take(chat_id, background)
+            try:
+                return await _call(bot, chat_id, out)
+            except TelegramRetryAfter as e:
+                if retried:
+                    raise
+                retried = True
+                await self._sleep(e.retry_after)
+            except TelegramBadRequest as e:
+                level = logging.DEBUG if _NOT_MODIFIED in e.message else logging.WARNING
+                log.log(level, "message to chat %s skipped: %s", chat_id, e.message)
+                return None
+
+    async def _record(self, learner_id: int, send: Send, message_id: int) -> None:
+        """What Telegram's acceptance of ``send`` settles: the message id of his question and the cards shown."""
+        if send.sent_serial is not None:
+            await stock.set_message_id(self._pool, learner_id, send.sent_serial, message_id)
+        if send.marks:
+            await learners.mark_shown(self._pool, learner_id, **send.marks)
+
+    async def _take(self, chat_id: int, background: bool) -> None:
+        """Take one token from the global bucket and one from the chat's, sleeping until both are there."""
+        need = self._reply_reserve + 1 if background else 1
+        while True:
+            now = self._monotonic()
+            self._refill(self._global, self._per_second, self._per_second, now)
+            chat = self._chat(chat_id, now)
+            global_wait = (need - self._global.tokens) / self._per_second
+            chat_wait = 1 - chat.tokens
+            if global_wait <= 0 and chat_wait <= 0:
+                self._global.tokens -= 1
+                chat.tokens -= 1
+                return
+            await self._sleep(max(global_wait, chat_wait))
+
+    def _chat(self, chat_id: int, now: float) -> _Bucket:
+        """The chat's bucket, refilled to ``now``. A bucket idle long enough to be full again is the same as a new
+        one, so those are dropped and the map holds only the chats of the last few seconds."""
+        for idle in [c for c, b in self._chats.items() if now - b.at >= self._chat_burst]:
+            del self._chats[idle]
+        chat = self._chats.setdefault(chat_id, _Bucket(float(self._chat_burst), now))
+        self._refill(chat, self._chat_burst, 1, now)
+        return chat
+
+    @staticmethod
+    def _refill(bucket: _Bucket, capacity: int, per_second: float, now: float) -> None:
+        bucket.tokens = min(float(capacity), bucket.tokens + (now - bucket.at) * per_second)
+        bucket.at = now
+
+    async def _block(self, learner_id: int) -> None:
+        """Mark him blocked, stamped with the injected clock; a learner already blocked changes nothing."""
+        async with self._pool.connection() as conn:
+            await conn.execute(_BLOCK, {"at": self._clock(), "learner": learner_id})
+
+
+def _messages(outs: Sequence[Out], *, tapped: bool) -> Iterator[Send | Edit]:
+    """The messages of ``outs`` in order: a toast becomes a plain message only when there is no tap to answer."""
+    for out in outs:
+        if not isinstance(out, Toast):
+            yield out
+        elif not tapped and out.text:
+            yield Send(Screen(out.text))
+
+
+async def _call(bot: Bot, chat_id: int, out: Send | Edit) -> Message | bool:
+    keyboard = _keyboard(out.screen)
+    if isinstance(out, Send):
+        return await bot.send_message(chat_id, out.screen.text, parse_mode="HTML", reply_markup=keyboard)
+    return await bot.edit_message_text(
+        text=out.screen.text, chat_id=chat_id, message_id=out.message_id, parse_mode="HTML", reply_markup=keyboard
+    )
+
+
+def _keyboard(screen: Screen) -> InlineKeyboardMarkup | None:
+    """The screen's buttons, or ``None`` when it has none: an edit without a keyboard drops the old one."""
+    if not screen.rows:
+        return None
+    return InlineKeyboardMarkup(
+        inline_keyboard=[[InlineKeyboardButton(text=b.text, callback_data=b.data) for b in row] for row in screen.rows]
+    )

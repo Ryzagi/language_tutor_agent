@@ -2,14 +2,19 @@
 database cloned from it for every test, reached as the owner role, which is no superuser."""
 
 import asyncio
+import json
 import uuid
-from collections.abc import AsyncIterator, Coroutine, Iterator
+from collections.abc import AsyncGenerator, AsyncIterator, Coroutine, Iterator
 from datetime import UTC, datetime, time
 from pathlib import Path
 from typing import Any, TypeVar
 
 import psycopg
 import pytest
+from aiogram import Bot
+from aiogram.client.session.base import BaseSession
+from aiogram.exceptions import TelegramAPIError
+from aiogram.methods import SendMessage, TelegramMethod
 from psycopg import sql
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
@@ -136,3 +141,72 @@ async def make_learner(
     async with by_id_tx(pool, ContentCache(), learner_id, now) as tx:
         assert tx is not None
         return tx.learner
+
+
+# Task 19
+class RecordingSession(BaseSession):
+    """A fake Bot API behind aiogram's real response parsing and error mapping. Records every call; sendMessage
+    answers a Message whose id counts up from 1 and carries the chat and text; every other method answers True.
+    fail() queues an error for the next call of one method."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.calls: list[TelegramMethod[Any]] = []
+        self.results: list[Any] = []  # parallel to calls; None for a call that failed
+        self._errors: dict[str, list[tuple[int, dict[str, Any]]]] = {}
+        self._message_id = 0
+
+    def fail(self, api_method: str, status: int, body: dict[str, Any]) -> None:
+        self._errors.setdefault(api_method, []).append((status, body))
+
+    async def make_request(self, bot: Bot, method: TelegramMethod[Any], timeout: int | None = None) -> Any:
+        self.calls.append(method)
+        queued = self._errors.get(method.__api_method__)
+        if queued:
+            status, body = queued.pop(0)
+        elif isinstance(method, SendMessage):
+            self._message_id += 1
+            message = {
+                "message_id": self._message_id,
+                "date": 1796623200,
+                "chat": {"id": method.chat_id, "type": "private"},
+                "text": method.text,
+            }
+            status, body = 200, {"ok": True, "result": message}
+        else:
+            status, body = 200, {"ok": True, "result": True}
+        try:
+            result = self.check_response(bot, method, status, json.dumps(body)).result
+        except TelegramAPIError:
+            self.results.append(None)
+            raise
+        self.results.append(result)
+        return result
+
+    async def stream_content(
+        self,
+        url: str,
+        headers: dict[str, Any] | None = None,
+        timeout: int = 30,
+        chunk_size: int = 65536,
+        raise_for_status: bool = True,
+    ) -> AsyncGenerator[bytes, None]:
+        yield b""
+
+    async def close(self) -> None:
+        pass
+
+
+class FakeTime:
+    """The Sender's sleep and monotonic: a sleep is recorded and moves the fake clock, so no test waits."""
+
+    def __init__(self) -> None:
+        self.now = 0.0
+        self.slept: list[float] = []
+
+    def monotonic(self) -> float:
+        return self.now
+
+    async def sleep(self, seconds: float) -> None:
+        self.slept.append(seconds)
+        self.now += seconds
