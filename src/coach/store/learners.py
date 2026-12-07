@@ -34,6 +34,17 @@ _INSERT_CALL = (
     "insert into coach.engine_call (learner_id, seq, at, map_version, name, args) values (%s, %s, %s, %s, %s, %s)"
 )
 _INSERT_EVENT = "insert into coach.event (learner_id, at, kind, data) values (%s, %s, %s, %s)"
+_NOTE_FIRST_ANSWER = (
+    "insert into coach.theme_total as t (theme_id, first_answers, first_right) values (%s, 1, %s::int)"
+    " on conflict (theme_id) do update"
+    " set first_answers = t.first_answers + 1, first_right = t.first_right + excluded.first_right"
+)
+_NOTE_PASS = (
+    "insert into coach.theme_total as t (theme_id, passes, answers_to_pass, days_to_pass) values (%s, 1, %s, %s)"
+    " on conflict (theme_id) do update"
+    " set passes = t.passes + 1, answers_to_pass = t.answers_to_pass + excluded.answers_to_pass,"
+    " days_to_pass = t.days_to_pass + excluded.days_to_pass"
+)
 _SHOWN = ("day_card_day", "offer_day")  # the columns written only after Telegram accepted the message
 
 
@@ -135,6 +146,17 @@ async def count(conn: Conn) -> int:
     row = await (await conn.execute("select count(*) as n from coach.learner")).fetchone()
     assert row is not None
     return int(row["n"])
+
+
+async def note_first_answer(tx: LearnerTx, theme_id: str, right: bool) -> None:
+    """Count a learner's first main answer on this theme in its totals, which keep no learner id (§19). Written in his
+    transaction, so it rolls back with his answer."""
+    await tx.conn.execute(_NOTE_FIRST_ANSWER, (theme_id, right))
+
+
+async def note_pass(tx: LearnerTx, theme_id: str, answers: int, days: int) -> None:
+    """Count a pass of this theme in its totals, with the main answers and the answer days it took (§19)."""
+    await tx.conn.execute(_NOTE_PASS, (theme_id, answers, days))
 
 
 async def mark_shown(pool: Pool, learner_id: int, **days: int) -> None:

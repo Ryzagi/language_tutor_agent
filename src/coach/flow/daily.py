@@ -32,7 +32,7 @@ from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import cards, texts_ru
 from coach.render.callbacks import Misc, More
 from coach.render.exercise import expired_screen, explanation_screen, question_screen, rule_card_screen
-from coach.store import outbox, stock
+from coach.store import learners, outbox, stock
 from coach.store.learners import LearnerTx
 from coach.store.reports import auto_hide
 from coach.store.stock import SentExercise
@@ -235,6 +235,7 @@ async def answer(tx: LearnerTx, now: datetime, serial: int, option: int, message
     else:
         outcome, tag = Outcome.WRONG, ex.options[chosen].tag
     given = Answer(ex.theme_id, KIND_FOR[sent.purpose], outcome, tag, ex.kind.value, late, serial)
+    first = sent.purpose is Purpose.MAIN and progress_of(nb, ex.theme_id).main_answers == 0  # before record_answer
     new, effects = record_answer(nb, tx.content.tmap, given)
     if new is nb:
         return [Toast(texts_ru.TOAST_OLD_BUTTON)]
@@ -257,10 +258,14 @@ async def answer(tx: LearnerTx, now: datetime, serial: int, option: int, message
         counter_before, counter_after = progress_of(nb, ex.theme_id).counter, progress_of(new, ex.theme_id).counter
     await stock.mark_answered(tx, serial, chosen, outcome, late, counter_before, counter_after)
     await auto_hide(tx, sent.exercise.id)  # §14 Quality bar: 3 of the first 5 strong answers wrong
+    if first:  # §19: first-answer accuracy per theme; "I don't know" counts as not right
+        await learners.note_first_answer(tx, ex.theme_id, outcome is Outcome.RIGHT)
     cause = "check_passed" if sent.purpose is Purpose.LEVEL_UP_CHECK else "level_finished"
     for effect in effects:
-        if isinstance(effect, ThemePassed):
+        if isinstance(effect, ThemePassed):  # a counter pass or a test-out pass alike
             tx.event("theme_passed", theme_id=effect.theme_id, by_test_out=effect.by_test_out)
+            passed = progress_of(new, effect.theme_id)
+            await learners.note_pass(tx, effect.theme_id, passed.main_answers, len(passed.answer_days))
         elif isinstance(effect, LevelChanged):
             tx.event("level_changed", old=int(effect.old), new=int(effect.new), cause=cause)
     if ex.gloss:

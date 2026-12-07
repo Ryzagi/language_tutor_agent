@@ -13,8 +13,8 @@ from aiogram.exceptions import TelegramAPIError
 from aiogram.filters import Command, CommandStart
 from aiogram.types import CallbackQuery, ChatMemberUpdated, Message
 
-from coach.flow import controls, daily, onboarding, placement, profile, reports, screens
-from coach.flow.out import Out, Toast
+from coach.flow import account, controls, daily, onboarding, placement, profile, reports, screens
+from coach.flow.out import Out, Screen, Send, Toast
 from coach.render import texts_ru
 from coach.render.callbacks import (
     Ans,
@@ -204,7 +204,12 @@ def build_router(deps: "Deps") -> Router:
             if tx is not None:
                 learner_id = tx.learner.id
                 outs = await daily.enter(tx, now) + await onboarding.start(tx, now, new=False)
-        if tx is None:  # Task 31 puts the beta check here
+        if tx is None:  # a stranger: signed up unless the closed beta is full (§21)
+            async with deps.pool.connection() as conn:
+                full = await account.beta_full(conn, deps.settings)
+            if full:  # no new learner; an existing one never reaches this branch
+                await deps.sender.deliver(bot, message.chat.id, 0, [Send(Screen(texts_ru.REPLY_BETA_FULL))])
+                return
             new = NewLearner(chat_id=message.chat.id, language_code=user.language_code)
             async with learner_tx(deps.pool, deps.contents, user.id, now, create=new) as created:
                 assert created is not None
@@ -248,6 +253,27 @@ def build_router(deps: "Deps") -> Router:
         """His answer to the English explanations offer."""
         await _tap(deps, bot, query, lambda tx, now: _control(tx, now, profile.english_offer, callback_data.v == "1"))
 
+    async def on_del(query: CallbackQuery, callback_data: Misc, bot: Bot) -> None:
+        """Delete my data (§17). The ``yes`` step is ``_tap`` with two changes: what ``daily.enter`` returned is
+        dropped, since its messages would go with him, and delivery has no learner id, since no row is left to record
+        a message id on."""
+        step = callback_data.v
+        if step != "yes":
+            await _tap(deps, bot, query, lambda tx, now: account.delete(tx, now, step))
+            return
+        now = deps.clock()
+        outs: list[Out] = [Toast(texts_ru.TOAST_PRESS_START)]
+        try:
+            async with learner_tx(deps.pool, deps.contents, query.from_user.id, now) as tx:
+                if tx is not None:
+                    await daily.enter(tx, now)  # an action like any other: it may cross a day boundary first
+                    outs = await account.delete(tx, now, step)
+        except Exception:
+            with contextlib.suppress(TelegramAPIError):  # the tap is answered even when the deletion failed
+                await deps.sender.deliver(bot, query.from_user.id, 0, [], callback_query_id=query.id)
+            raise
+        await deps.sender.deliver(bot, query.from_user.id, 0, outs, callback_query_id=query.id)  # after the commit
+
     async def on_member(update: ChatMemberUpdated) -> None:
         """He blocked or unblocked the bot: only his row changes; nothing is sent and his day is not entered."""
         now = deps.clock()
@@ -283,6 +309,7 @@ def build_router(deps: "Deps") -> Router:
     router.callback_query.register(on_prof, Prof.filter())
     router.callback_query.register(on_missed, Misc.filter(F.k == "missed"))
     router.callback_query.register(on_english, Misc.filter(F.k == "en"))
+    router.callback_query.register(on_del, Misc.filter(F.k == "del"))
     router.message.register(on_start, CommandStart())
     router.message.register(on_today, Command("today"))
     router.message.register(on_plan, Command("plan"))
