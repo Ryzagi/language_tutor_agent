@@ -5,6 +5,7 @@ from collections.abc import Mapping
 from dataclasses import replace
 
 from coach.engine import testout
+from coach.engine.adopt import adopt_map  # noqa: F401 (re-exported)
 from coach.engine.answers import record_answer  # noqa: F401 (re-exported)
 from coach.engine.effects import Effect, LevelChanged, LevelUpCheckOffer, MoveDownOffer, StreakChanged
 from coach.engine.extras import defer_extras, take_extra
