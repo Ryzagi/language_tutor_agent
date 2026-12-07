@@ -10,7 +10,7 @@ from coach.engine.answers import record_answer  # noqa: F401 (re-exported)
 from coach.engine.effects import Effect, LevelChanged, LevelUpCheckOffer, MoveDownOffer, StreakChanged
 from coach.engine.extras import defer_extras, take_extra
 from coach.engine.level_change import can_move_down, change_level
-from coach.engine.level_evidence import cleared, declined, too_easy_allowed
+from coach.engine.level_evidence import cleared, declined, too_easy_allowed, too_hard_allowed
 from coach.engine.levels import Level, above, below
 from coach.engine.notebook import (
     PASSED_STATES,
@@ -174,9 +174,10 @@ def start_test_out(
 
 
 def too_hard(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
-    """``nb`` with the move down offered, and the offer to report, on any day, quiet period or not; nothing at A0 or
-    when every theme of the level below is done (``can_move_down``). ``rules`` is not used."""
-    if not can_move_down(nb, tmap):
+    """``nb`` with the move down offered, and the offer to report, on any day, quiet period or not. ``nb`` itself and
+    no effect exactly when the button does not show (``too_hard_allowed``): at A0, when every theme of the level below
+    is done, or while the offer already stands (an old or doubled tap). ``rules`` is not used."""
+    if not too_hard_allowed(nb, tmap):
         return nb, []
     down = below(nb.level)
     assert down is not None
@@ -184,10 +185,11 @@ def too_hard(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[Notebo
 
 
 def too_easy(nb: Notebook, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
-    """``nb`` with a level-up check offered and the tap noted, and the offer to report; nothing at C1 and above, within
-    ``too_easy_every_days`` of the last tap, or while a level-up check is offered or under way, which is never
-    restarted and leaves the tap unused."""
-    if nb.level_up_check is not None or not too_easy_allowed(nb, rules):
+    """``nb`` with a level-up check offered and the tap noted, and the offer to report. ``nb`` itself and no effect
+    exactly when the button does not show (``too_easy_allowed``): at C1 and above, within ``too_easy_every_days`` of
+    the last tap, or while a level-up check is offered or under way, which is never restarted and leaves the tap
+    unused."""
+    if not too_easy_allowed(nb, rules):
         return nb, []
     nb = replace(nb, counters=replace(nb.counters, too_easy_on=nb.day), level_up_check=LevelUpCheck())
     up = above(nb.level)
@@ -240,20 +242,26 @@ def answer_level_up_offer(
 
 def after_pass(nb: Notebook, theme_id: str, repeat: bool) -> Notebook:
     """``nb`` after he tapped Repeat (``repeat``) or Drop on the passed theme ``theme_id``; ``nb`` itself unless the
-    theme is still repeating, so an old button on a theme since reopened, dropped or retired does nothing."""
+    theme is repeating with no choice made since its last pass, so each pass takes one choice and an old button on a
+    theme since chosen, reopened, dropped, retired or repeating again after a failed review does nothing."""
     p = progress_of(nb, theme_id)
-    if p.state is not ThemeState.PASSED_REPEATING:
+    if p.state is not ThemeState.PASSED_REPEATING or p.repeat_chosen:
         return nb
     return with_progress(nb, keep(p) if repeat else drop(p))
 
 
 def set_questions(nb: Notebook, n: int, *, fast_start: bool = False, rules: Rules = RULES) -> Notebook:
     """``nb`` with ``n`` questions a day chosen, taking effect the next day; raises ValueError unless ``n`` is one of
-    ``QUESTIONS_PER_DAY``. One a day with a ``fast_start`` chosen in his first ``fast_start_days`` takes effect at
-    once, running at ``fast_start_questions`` until the last of those days (spec §7); later ``fast_start`` is ignored,
-    so an old onboarding button cannot start another such week."""
+    ``QUESTIONS_PER_DAY``. One a day with a ``fast_start`` chosen in his first ``fast_start_days``, while the setting
+    he started with is in force and nothing but one a day is pending, takes effect at once, running at
+    ``fast_start_questions`` until the last of those days (spec §7). Such a ``fast_start`` after another setting (one
+    in force since a later day, or another number pending) returns ``nb`` itself, so an old onboarding tap cannot
+    override it; after his first week ``fast_start`` is ignored, so an old button cannot start another such week."""
     if n not in QUESTIONS_PER_DAY:
         raise ValueError(f"questions per day must be one of {QUESTIONS_PER_DAY}, not {n}")
+    unchanged_since_start = nb.setting_since == 1 and nb.pending_questions_per_day in (None, 1)
+    if fast_start and n == 1 and not unchanged_since_start:
+        return nb
     if fast_start and n == 1 and nb.day <= rules.fast_start_days:
         return replace(nb, questions_per_day=1, pending_questions_per_day=None, fast_start_until=rules.fast_start_days)
     return replace(nb, pending_questions_per_day=n)

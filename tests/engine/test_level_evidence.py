@@ -161,9 +161,9 @@ def test_cleared_zeroes_both_counters_and_keeps_the_rest():
 
 
 def test_too_hard_on_any_day_above_a0():
-    assert not too_hard_allowed(_nb(level=Level.A0))
-    assert too_hard_allowed(_nb(level=Level.A1, day=1))
-    assert too_hard_allowed(_nb(day=3, down_quiet_until=17))  # after "Stay": still allowed (§12)
+    assert not too_hard_allowed(_nb(level=Level.A0), tiny_map())
+    assert too_hard_allowed(_nb(level=Level.A1, day=1), tiny_map())
+    assert too_hard_allowed(_nb(day=3, down_quiet_until=17), tiny_map())  # after "Stay": still allowed (§12)
 
 
 def test_too_easy_once_in_14_days_and_not_from_c1():

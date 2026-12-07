@@ -203,4 +203,4 @@ def test_moving_down_from_a1_to_a0():
     assert (p.state, p.counter, p.paused_by_move_down) == (S.PAUSED, 4, True)
     a0 = [progress_of(after, t.id) for t in tmap.at(Level.A0)]
     assert len(a0) == 20 and all(t.state is S.IN_PLAN and t.entry_check for t in a0)
-    assert not too_hard_allowed(after)  # no move below A0
+    assert not too_hard_allowed(after, tmap)  # no move below A0

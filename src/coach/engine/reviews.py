@@ -10,7 +10,8 @@ _SCHEDULED_STATES = frozenset({ThemeState.PASSED_REPEATING, ThemeState.PASSED_DR
 
 
 def start_reviews(p: ThemeProgress, day: int, rules: Rules = RULES) -> ThemeProgress:
-    """``p`` passed on ``day``: repeating, first due after the first gap, with no signals yet and no entry check."""
+    """``p`` passed on ``day``: repeating, first due after the first gap, with no signals yet, no entry check and no
+    Repeat or Drop chosen, so every pass, by counter or by test-out, offers that choice once."""
     return replace(
         p,
         state=ThemeState.PASSED_REPEATING,
@@ -20,6 +21,7 @@ def start_reviews(p: ThemeProgress, day: int, rules: Rules = RULES) -> ThemeProg
         last_review_on=day,
         signals=(),
         entry_check=False,
+        repeat_chosen=False,
     )
 
 

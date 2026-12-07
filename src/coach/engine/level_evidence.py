@@ -107,15 +107,24 @@ def cleared(c: LevelCounters) -> LevelCounters:
     return replace(c, down=0, up=0)
 
 
-def too_hard_allowed(nb: Notebook) -> bool:
-    """The "Too hard" button shows on any day, quiet period or not, except at A0."""
-    return nb.level > Level.A0
+def too_hard_allowed(nb: Notebook, tmap: ThemeMap) -> bool:
+    """The "Too hard" button shows on any day, quiet period or not; not at A0, not when every theme of the level below
+    is done (``can_move_down``) and not while a move-down offer stands, so its tap always brings the offer."""
+    # level_change imports cleared from this module, so a top-level import is circular
+    from coach.engine.level_change import can_move_down
+
+    return can_move_down(nb, tmap) and not nb.move_down_offered
 
 
 def too_easy_allowed(nb: Notebook, rules: Rules = RULES) -> bool:
-    """The "Too easy" button shows below C1, at most once in ``too_easy_every_days``."""
+    """The "Too easy" button shows below C1, at most once in ``too_easy_every_days``, and not while a level-up check is
+    offered or under way, so its tap always brings the check."""
     last = nb.counters.too_easy_on
-    return nb.level < Level.C1 and (last is None or nb.day - last >= rules.too_easy_every_days)
+    return (
+        nb.level < Level.C1
+        and (last is None or nb.day - last >= rules.too_easy_every_days)
+        and nb.level_up_check is None
+    )
 
 
 def check_step(chk: LevelUpCheck, outcome: Outcome, rules: Rules = RULES) -> tuple[LevelUpCheck, bool | None]:
