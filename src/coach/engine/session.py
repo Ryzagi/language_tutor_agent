@@ -9,7 +9,7 @@ from coach.engine.adopt import adopt_map  # noqa: F401 (re-exported)
 from coach.engine.answers import record_answer  # noqa: F401 (re-exported)
 from coach.engine.effects import Effect, LevelChanged, LevelUpCheckOffer, MoveDownOffer, StreakChanged
 from coach.engine.extras import defer_extras, take_extra
-from coach.engine.level_change import can_move_down, change_level
+from coach.engine.level_change import can_move_down, change_level, level_done
 from coach.engine.level_evidence import cleared, declined, too_easy_allowed, too_hard_allowed
 from coach.engine.levels import Level, above, below
 from coach.engine.notebook import (
@@ -160,15 +160,26 @@ def one_more(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[Notebo
     return _serve(nb, replace(main_request(nb, tmap, theme_id, rules), purpose=Purpose.ONE_MORE, planned=False))
 
 
+def can_test_out(nb: Notebook, tmap: ThemeMap, theme_id: str) -> bool:
+    """``theme_id`` may be tested out now ("I know this"): the theme allows it (``testout.allowed``), its level is not
+    above his, and it is not unservable today (``skip_open``). False for a theme above his level, which he may reach
+    in his plan once his own level's themes are taken. Raises KeyError for an unknown theme."""
+    return (
+        testout.allowed(progress_of(nb, theme_id))
+        and tmap.get(theme_id).level <= nb.level
+        and theme_id not in nb.today.unservable
+    )
+
+
 def start_test_out(
     nb: Notebook, tmap: ThemeMap, theme_id: str, rules: Rules = RULES
 ) -> tuple[Notebook, ExerciseRequest | None]:
     """``nb`` with a test-out of ``theme_id`` under way, its one attempt used and its first question open, and that
-    request, served outside the planned set. None, with ``nb`` itself, while a question is open, when the theme may not
-    be tested out, or when it is unservable today (``skip_open``). ``tmap`` and ``rules`` are not used."""
-    p = progress_of(nb, theme_id)
-    if nb.today.open is not None or theme_id in nb.today.unservable or not testout.allowed(p):
+    request, served outside the planned set. None, with ``nb`` itself, while a question is open or when the theme may
+    not be tested out now (``can_test_out``). ``rules`` is not used."""
+    if nb.today.open is not None or not can_test_out(nb, tmap, theme_id):
         return nb, None
+    p = progress_of(nb, theme_id)
     nb = replace(with_progress(nb, replace(p, test_out_used=True)), test_out=TestOut(theme_id))
     return _serve(nb, ExerciseRequest(theme_id, Purpose.TEST_OUT, planned=False))
 
@@ -250,6 +261,30 @@ def after_pass(nb: Notebook, theme_id: str, repeat: bool) -> Notebook:
     return with_progress(nb, keep(p) if repeat else drop(p))
 
 
+def set_repeat(nb: Notebook, theme_id: str, repeat: bool, rules: Rules = RULES) -> Notebook:
+    """``nb`` after he chose Repeat (``repeat``) or Drop for the finished theme ``theme_id`` in his profile, whether or
+    not he answered its pass message; the choice is recorded either way. Repeat on a dropped theme starts its reviews
+    again from the first gap, counted from today; Drop on a repeating theme drops it (``reviews.drop``). ``nb`` itself
+    on a theme neither repeating nor dropped, and when the choice changes nothing."""
+    p = progress_of(nb, theme_id)
+    if p.state is ThemeState.PASSED_DROPPED and repeat:
+        new = replace(
+            p,
+            state=ThemeState.PASSED_REPEATING,
+            review_step=0,
+            review_due=nb.day + rules.review_gaps[0],
+            last_review_on=nb.day,
+            repeat_chosen=True,
+        )
+    elif p.state is ThemeState.PASSED_REPEATING:
+        new = keep(p) if repeat else drop(p)
+    elif p.state is ThemeState.PASSED_DROPPED:
+        new = keep(p)
+    else:
+        return nb
+    return nb if new == p else with_progress(nb, new)
+
+
 def set_questions(nb: Notebook, n: int, *, fast_start: bool = False, rules: Rules = RULES) -> Notebook:
     """``nb`` with ``n`` questions a day chosen, taking effect the next day; raises ValueError unless ``n`` is one of
     ``QUESTIONS_PER_DAY``. One a day with a ``fast_start`` chosen in his first ``fast_start_days``, while the setting
@@ -272,15 +307,22 @@ def set_paused(nb: Notebook, paused: bool) -> Notebook:
     return replace(nb, paused=paused)
 
 
+def can_set_level(nb: Notebook, tmap: ThemeMap, level: Level) -> bool:
+    """He may set ``level`` by hand in his profile (spec §17): it is not his own, it is at most C1, and it is not done
+    (``level_done``), since a finished level would move him on again at his next answer. A level with no themes is
+    never done."""
+    return level != nb.level and level <= Level.C1 and not level_done(replace(nb, level=level), tmap)
+
+
 def set_level(nb: Notebook, tmap: ThemeMap, level: Level, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
     """``nb`` at the ``level`` he set by hand in his profile (spec §17), with the one change to report. He moves there
     a level at a time, each move the usual level change (``change_level``), so no level between is skipped; then the
-    active themes are filled and any move-down offer is closed. ``nb`` itself at his own level; raises ValueError
-    above C1."""
-    if level == nb.level:
-        return nb, []
+    active themes are filled and any move-down offer is closed. Raises ValueError above C1; ``nb`` itself and no
+    effect at any other level he may not set (``can_set_level``): his own level or a finished one."""
     if level > Level.C1:
         raise ValueError(f"a level set by hand goes up to C1, not {level.label}")
+    if not can_set_level(nb, tmap, level):
+        return nb, []
     old = nb.level
     step = above if level > old else below
     while nb.level != level:

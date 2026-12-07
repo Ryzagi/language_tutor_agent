@@ -108,8 +108,9 @@ def _learn(
 def _main_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules) -> tuple[Notebook, list[Effect]]:
     """``nb`` after a main or one-more answer, with the extras and the test-out offer to report. The theme counts it
     whatever its state: the counter, today as an answer day, the main answers, the answers since it started and the
-    opening run. Either may bring the test-out offer. Only a main answer is level evidence and earns extras (unless it
-    is late); a one more uses up one of the day's one-more questions."""
+    opening run. Either may bring the test-out offer, on a theme at or below his level only, so every offer can be
+    taken (``session.can_test_out``). Only a main answer is level evidence and earns extras (unless it is late); a one
+    more uses up one of the day's one-more questions."""
     before = progress_of(nb, answer.theme_id)
     right = answer.outcome is Outcome.RIGHT
     p = count_answer(before, right, nb.day, counts_as_day=True, rules=rules)
@@ -121,7 +122,8 @@ def _main_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules) -> 
         opening_broken=p.opening_broken or not right,
     )
     nb = with_progress(nb, p)
-    offer: list[Effect] = [TestOutOffer(answer.theme_id)] if testout.offer_due(p, rules) else []
+    offered = testout.offer_due(p, rules) and tmap.get(answer.theme_id).level <= nb.level
+    offer: list[Effect] = [TestOutOffer(answer.theme_id)] if offered else []
     if answer.kind is AnswerKind.ONE_MORE:
         return replace(nb, today=replace(nb.today, one_more_used=nb.today.one_more_used + 1)), offer
     evidence = evidence_for(nb, tmap, answer, before)
