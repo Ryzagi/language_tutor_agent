@@ -1,10 +1,11 @@
-"""Long polling, for development: the bot's own dispatcher and Sender over getUpdates. A webhook still set would make
-Telegram refuse getUpdates, and ``start_polling`` never deletes one, so it is deleted first, keeping the updates
-waiting.
+"""Long polling, for development: the bot's own dispatcher and Sender over getUpdates, with the outbox drained beside
+it as the web process drains it. A webhook still set would make Telegram refuse getUpdates, and ``start_polling`` never
+deletes one, so it is deleted first, keeping the updates waiting.
 
 Run with ``PYTHONPATH=src python -m coach.bot.poll``; the settings come from the environment over ``.env``."""
 
 import asyncio
+import contextlib
 import logging
 import os
 from collections.abc import Callable
@@ -19,8 +20,22 @@ from aiogram.enums import ParseMode
 from coach.bot.app import Deps, build_dispatcher, set_commands
 from coach.bot.sender import Sender
 from coach.settings import Settings, read_env_file
+from coach.store import outbox
 from coach.store.content import ContentCache
 from coach.store.db import open_pool
+
+log = logging.getLogger(__name__)
+
+DRAIN_EVERY_SECONDS = 1.0  # as the web process
+
+
+async def _drain_forever(deps: Deps, bot: Bot) -> None:
+    while True:
+        await asyncio.sleep(DRAIN_EVERY_SECONDS)  # the module value, read on every turn
+        try:
+            await outbox.drain_once(deps.pool, bot, deps.sender, deps.clock())
+        except Exception:
+            log.exception("outbox drain failed")
 
 
 async def main(
@@ -34,7 +49,13 @@ async def main(
         dp = build_dispatcher(deps)
         await bot.delete_webhook(drop_pending_updates=False)
         await set_commands(bot)
-        await dp.start_polling(bot, allowed_updates=["message", "callback_query", "my_chat_member"])
+        drain = asyncio.create_task(_drain_forever(deps, bot))
+        try:
+            await dp.start_polling(bot, allowed_updates=["message", "callback_query", "my_chat_member"])
+        finally:
+            drain.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await drain
     finally:
         await bot.session.close()
         await pool.close()
