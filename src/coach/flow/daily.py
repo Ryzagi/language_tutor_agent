@@ -338,8 +338,11 @@ def _counter_line(nb: Notebook, theme_id: str, before: int | None, after: int | 
 
 
 async def day_end(tx: LearnerTx) -> list[Out]:
-    """The day's end once the planned set is used up; nothing yet (Task 18 adds the day card)."""
-    return []
+    """The day's end once the planned set is used up: the day card, marked shown on his day once Telegram has
+    accepted it, then the level offer that still stands. Logs the day completed."""
+    nb = _nb(tx)
+    tx.event("day_completed", day=nb.day)
+    return [Send(cards.day_card(tx), marks={"day_card_day": nb.day}), *cards.standing_offer(tx)]
 
 
 def _next_time(tx: LearnerTx) -> str:

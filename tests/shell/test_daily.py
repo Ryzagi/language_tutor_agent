@@ -721,3 +721,40 @@ async def test_an_answer_a_second_before_the_boundary_counts_for_today(pool, con
     )
     assert [row["args"]["late"] for row in rows] == [late]
     assert (nb.day, progress_of(nb, ex.theme_id).counter) == (day, 1)
+
+
+async def test_day_end_sends_the_marked_card_and_the_standing_offer_and_logs_the_day(pool, content, contents):
+    nb = new_notebook(Level.B1, content.tmap)
+    nb = replace(nb, move_down_offered=True, today=replace(nb.today, served_main=3, answered=3))
+    learner = await make_learner(pool, content, nb=nb)
+    async with learner_tx(pool, contents, 1001, T0) as tx:
+        outs = await daily.day_end(tx)
+        expected = [Send(cards.day_card(tx), marks={"day_card_day": 1}), *cards.standing_offer(tx)]
+    assert outs == expected and len(outs) == 2
+    rows = await fetch(
+        pool, "select data from coach.event where learner_id = %s and kind = 'day_completed'", learner.id
+    )
+    assert [row["data"] for row in rows] == [{"day": 1}]
+
+
+async def test_the_last_planned_answer_brings_the_card_and_a_repeat_tap_brings_it_back(pool, content, contents):
+    nb = new_notebook(Level.B1, content.tmap)
+    await make_learner(pool, content, nb=replace(nb, today=replace(nb.today, served_main=2, answered=2)))
+    q, ex = await serve(pool, contents, T0)
+    outs, _ = await tap(pool, contents, T0, q.sent_serial, right(ex))
+    async with learner_tx(pool, contents, 1001, T0) as tx:
+        card = Send(cards.day_card(tx), marks={"day_card_day": 1})
+    assert outs[1:] == [card]
+    # the card was lost (day_card_day is written only once Telegram accepted it): a repeat tap brings it back
+    again, _ = await tap(pool, contents, T0, q.sent_serial, right(ex))
+    assert again[1:] == [Toast(texts_ru.TOAST_ALREADY_ANSWERED), card]
+
+
+async def test_the_day_card_appears_when_the_stock_runs_out(pool, content, contents):
+    nb = new_notebook(Level.B1, content.tmap)
+    await make_learner(pool, content, nb=nb)
+    await hide_theme(pool, nb.first_theme)
+    async with learner_tx(pool, contents, 1001, T0) as tx:
+        outs = await daily.serve_next(tx, T0)
+        assert outs == [Send(cards.day_card(tx), marks={"day_card_day": 1})]  # Review Focus: "the stock runs out"
+    assert texts_ru.DAY_CARD_DONE.format(done=0) in outs[0].screen.text.split("\n")
