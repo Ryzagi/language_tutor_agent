@@ -37,3 +37,9 @@ def test_the_loader_names_the_missing_database_url(tmp_path):
 def test_the_loader_refuses_a_remote_database_unless_told(tmp_path):
     done = run_loader(tmp_path, COACH_DATABASE_URL="postgresql://u@db.example.invalid:5432/postgres")
     assert done.returncode == 2 and "--allow-remote" in done.stderr  # refused before any connection
+
+
+def test_the_loader_never_prints_a_malformed_database_url(tmp_path):
+    done = run_loader(tmp_path, COACH_DATABASE_URL="postgresql://u:s3cret@[db.example.invalid/postgres")
+    assert done.returncode == 1 and "COACH_DATABASE_URL" in done.stderr
+    assert "s3cret" not in done.stderr + done.stdout

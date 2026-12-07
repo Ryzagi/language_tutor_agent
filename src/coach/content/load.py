@@ -44,7 +44,12 @@ def _main(argv: list[str]) -> int:
     if not dsn:
         print("COACH_DATABASE_URL is not set", file=sys.stderr)
         return 1
-    host = conninfo_to_dict(dsn).get("host")
+    # psycopg's own parse error may quote the whole string, password included, so it is neither shown nor chained.
+    try:
+        host = conninfo_to_dict(dsn).get("host")
+    except psycopg.ProgrammingError:
+        print("COACH_DATABASE_URL is not a connection string psycopg can read", file=sys.stderr)
+        return 1
     if host not in LOCAL_HOSTS and not args.allow_remote:
         print(f"refusing to load fixture content into {host}: pass --allow-remote", file=sys.stderr)
         return 2
