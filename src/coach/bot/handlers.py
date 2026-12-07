@@ -5,7 +5,7 @@ when its flow failed. Flows are called through their module, so tests can replac
 import contextlib
 from collections.abc import Awaitable, Callable
 from datetime import datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from aiogram import Bot, F, Router
 from aiogram.enums import ChatMemberStatus
@@ -13,10 +13,25 @@ from aiogram.exceptions import TelegramAPIError
 from aiogram.filters import Command, CommandStart
 from aiogram.types import CallbackQuery, ChatMemberUpdated, Message
 
-from coach.flow import daily, onboarding, placement
+from coach.flow import controls, daily, onboarding, placement
 from coach.flow.out import Out, Toast
 from coach.render import texts_ru
-from coach.render.callbacks import Ans, Later, Misc, Next, Onb, Plc, Rule
+from coach.render.callbacks import (
+    Ans,
+    Down,
+    Easy,
+    Hard,
+    Later,
+    Misc,
+    More,
+    Next,
+    Onb,
+    PassChoice,
+    Plc,
+    Rule,
+    TestOut,
+    Up,
+)
 from coach.store.learners import LearnerTx, NewLearner, learner_tx
 
 if TYPE_CHECKING:
@@ -84,6 +99,14 @@ async def _typed(tx: LearnerTx, now: datetime, text: str | None) -> list[Out]:
     return [Toast(texts_ru.REPLY_USE_BUTTONS)]
 
 
+async def _control(tx: LearnerTx, now: datetime, flow: Callable[..., Awaitable[list[Out]]], *args: Any) -> list[Out]:
+    """A control's flow with ``args``; an old button for a learner still in onboarding, whom a control's button reaches
+    only from an old message."""
+    if tx.learner.onboarding_step != "done":
+        return [Toast(texts_ru.TOAST_OLD_BUTTON)]
+    return await flow(tx, now, *args)
+
+
 def build_router(deps: "Deps") -> Router:
     """A fresh router of the learner's handlers, serving private chats only."""
     router = Router(name="learner")
@@ -128,6 +151,37 @@ def build_router(deps: "Deps") -> Router:
         """The follow-up's button (§7): his onboarding step again."""
         await _tap(deps, bot, query, lambda tx, now: onboarding.start(tx, now, new=False))
 
+    async def on_more(query: CallbackQuery, callback_data: More, bot: Bot) -> None:
+        await _tap(deps, bot, query, lambda tx, now: _control(tx, now, controls.one_more))
+
+    async def on_hard(query: CallbackQuery, callback_data: Hard, bot: Bot) -> None:
+        await _tap(deps, bot, query, lambda tx, now: _control(tx, now, controls.too_hard))
+
+    async def on_easy(query: CallbackQuery, callback_data: Easy, bot: Bot) -> None:
+        await _tap(deps, bot, query, lambda tx, now: _control(tx, now, controls.too_easy))
+
+    async def on_down(query: CallbackQuery, callback_data: Down, bot: Bot) -> None:
+        await _tap(deps, bot, query, lambda tx, now: _control(tx, now, controls.move_down, callback_data.v == 1))
+
+    async def on_up(query: CallbackQuery, callback_data: Up, bot: Bot) -> None:
+        await _tap(deps, bot, query, lambda tx, now: _control(tx, now, controls.level_up, callback_data.v == 1))
+
+    async def on_test_out(query: CallbackQuery, callback_data: TestOut, bot: Bot) -> None:
+        await _tap(
+            deps,
+            bot,
+            query,
+            lambda tx, now: _control(tx, now, controls.test_out, callback_data.th, callback_data.v == 1),
+        )
+
+    async def on_pass_choice(query: CallbackQuery, callback_data: PassChoice, bot: Bot) -> None:
+        await _tap(
+            deps,
+            bot,
+            query,
+            lambda tx, now: _control(tx, now, controls.pass_choice, callback_data.th, callback_data.v == 1),
+        )
+
     async def on_start(message: Message, bot: Bot) -> None:
         """/start: a stranger is signed up and greeted; anyone else gets his current step again."""
         assert message.from_user is not None  # private chats only
@@ -170,6 +224,13 @@ def build_router(deps: "Deps") -> Router:
     router.callback_query.register(on_placement, Plc.filter())
     router.callback_query.register(on_onb, Onb.filter())
     router.callback_query.register(on_misc_cont, Misc.filter(F.k == "cont"))
+    router.callback_query.register(on_more, More.filter())
+    router.callback_query.register(on_hard, Hard.filter())
+    router.callback_query.register(on_easy, Easy.filter())
+    router.callback_query.register(on_down, Down.filter())
+    router.callback_query.register(on_up, Up.filter())
+    router.callback_query.register(on_test_out, TestOut.filter())
+    router.callback_query.register(on_pass_choice, PassChoice.filter())
     router.message.register(on_start, CommandStart())
     router.message.register(on_today, Command("today"))
     router.my_chat_member.register(on_member)
