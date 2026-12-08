@@ -1,17 +1,19 @@
-"""Onboarding (§7): the greeting, his interests, his level by one of three paths, the first session, how many
-questions a day, his time zone and his daily time. A tap counts only while he is on its step, so a tap on a passed
-step, or one redelivered, is an old button. /start, /today and the follow-up's button show his current step again;
-onboarding never creates a notebook when he has one.
+"""Onboarding (§7, in the order the founder set on 2026-12-08): the greeting, his interests, his level by one of three
+paths, which gives him his notebook, then the setup: how many questions a day, his time zone and his daily time. The
+first session starts when he picks his time, after the closing message; no question is served before. A tap counts
+only while he is on its step, so a tap on a passed step, or one redelivered, is an old button. /start, /today and the
+follow-up's button show his current step again; onboarding never creates a notebook when he has one.
 
 Every engine call on his notebook assigns ``tx.nb`` and is logged under its own name."""
 
 import html
+from collections.abc import Mapping, Sequence
 from datetime import datetime, time
 from zoneinfo import ZoneInfo
 
 from coach.content.model import INTERESTS
 from coach.engine.levels import Level
-from coach.engine.notebook import Notebook
+from coach.engine.notebook import Notebook, ThemeState
 from coach.engine.session import new_notebook, set_questions
 from coach.flow import daily, days
 from coach.flow import placement as placement_flow
@@ -73,8 +75,8 @@ _PACES = (texts_ru.PACE_1, texts_ru.PACE_3, texts_ru.PACE_5, texts_ru.PACE_10)
 
 
 async def start(tx: LearnerTx, now: datetime, *, new: bool) -> list[Out]:
-    """For a ``new`` learner the greeting, logged as his signup; otherwise, for /start, /today or a Next with nothing
-    to open, his current step again. A placement under way gets its resume menu, and from the first session on he gets
+    """For a ``new`` learner the greeting, logged as his signup; otherwise, for /start, /today or a Next or Later
+    during the setup, his current step again. A placement under way gets its resume menu, and once he is done he gets
     his open question again, or the next one."""
     step = tx.learner.onboarding_step
     if new:
@@ -83,7 +85,7 @@ async def start(tx: LearnerTx, now: datetime, *, new: bool) -> list[Out]:
         tx.update(onboarding_at=now)
     if step == "placement":
         return await placement_flow.resume(tx, now)
-    if step in ("first_session", "done"):
+    if step == "done":
         return await daily.serve_next(tx, now, resend=True)
     return [Send(_screen(tx.learner, now))]
 
@@ -108,7 +110,7 @@ async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_
     if key in ("questions", "fast", "zone", "time"):
         return await _schedule(tx, now, key, value, message_id)
     if (key, value) == ("level", "beginner"):
-        return await _first_session(tx, now, Level.A0, texts_ru.ONB_RESULT_BEGINNER)
+        return await begin_setup(tx, now, Level.A0, [texts_ru.ONB_RESULT_BEGINNER])
     if (key, value) == ("level", "know"):
         return _to_step(tx, "declared", now)
     if key == "declared":
@@ -118,7 +120,7 @@ async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_
         return await placement_flow.begin(tx, now)  # begin moves him to the placement step itself
     declared = learner.declared_level  # check/0, refused above while he has named no level
     assert declared is not None
-    return await _first_session(tx, now, declared, texts_ru.ONB_RESULT_DECLARED.format(level=declared.label))
+    return await begin_setup(tx, now, declared, [texts_ru.ONB_RESULT_DECLARED.format(level=declared.label)])
 
 
 async def typed(tx: LearnerTx, now: datetime, text: str) -> list[Out]:
@@ -135,15 +137,26 @@ async def typed(tx: LearnerTx, now: datetime, text: str) -> list[Out]:
     return [Send(_screen(tx.learner, now))]
 
 
-async def first_session_done(tx: LearnerTx, now: datetime) -> list[Out]:
-    """The first session's planned questions are used up: on to how many questions a day."""
+async def begin_setup(
+    tx: LearnerTx, now: datetime, level: Level, result: Sequence[str], marks: Mapping[str, ThemeState] | None = None
+) -> list[Out]:
+    """The end of the level step, by any of its paths: his notebook at ``level``, with the placement's ``marks``, and
+    the setup's first step. Sends the ``result`` parts as one message, ending with the line that two quick settings
+    are left, then the questions-a-day screen; no question is served before he picks his time."""
+    if tx.nb is not None:
+        raise RuntimeError("onboarding never replaces a notebook")
+    marks = marks or {}
+    tx.nb = new_notebook(level, tx.content.tmap, marks=marks)
+    tx.call("new_notebook", level=int(level), marks={theme_id: state.value for theme_id, state in marks.items()})
     tx.update(onboarding_at=now)
-    return _to_step(tx, "questions", now)
+    return [Send(Screen("\n\n".join([*result, texts_ru.ONB_SETTINGS_LEFT]))), *_to_step(tx, "questions", now)]
 
 
 async def _schedule(tx: LearnerTx, now: datetime, key: str, value: str, message_id: int | None) -> list[Out]:
-    """A tap on the last three steps: how many questions a day (1 first offers the fast start), his zone, his time.
-    The time ends onboarding, followed by day 1's card once its planned set is used up."""
+    """A tap on the setup's three steps: how many questions a day (1 first offers the fast start), his zone, his time.
+    The time ends onboarding: the closing message, then the first session (his first theme's rule card and the first
+    question), or the open question of a first session begun before the setup came first; once day 1's planned set
+    is used up, its card."""
     if (key, value) == ("questions", "1"):
         rows = ((_button(texts_ru.FAST_YES, "fast", "1"),), (_button(texts_ru.FAST_NO, "fast", "0"),))
         return [Send(Screen(texts_ru.ONB_FAST_START, rows))]
@@ -166,26 +179,12 @@ async def _schedule(tx: LearnerTx, now: datetime, key: str, value: str, message_
     local = time(int(value[:2]), int(value[2:]))
     await days.reschedule(tx, local, zone, now)
     _set_step(tx, "done")
-    outs: list[Out] = [Send(Screen(texts_ru.ONB_DONE.format(time=local.strftime("%H:%M"))))]
-    t = _nb(tx).today
-    if t.open is None and t.served_main + t.served_side >= t.main_slots + t.side_slots:
-        outs += await daily.day_end(tx)
-    return outs
-
-
-async def _first_session(tx: LearnerTx, now: datetime, level: Level, text: str) -> list[Out]:
-    """His notebook at ``level`` and the first session: ``text``, then the first question under his first theme's rule
-    card."""
-    if tx.nb is not None:
-        raise RuntimeError("onboarding never replaces a notebook")
-    tx.nb = new_notebook(level, tx.content.tmap)
-    tx.call("new_notebook", level=int(level), marks={})
-    _set_step(tx, "first_session")
-    return [Send(Screen(text)), *await daily.serve_next(tx, now)]
+    done = Send(Screen(texts_ru.ONB_DONE.format(time=local.strftime("%H:%M"))))
+    return [done, *await daily.serve_next(tx, now, resend=True)]  # resend: an open question comes again
 
 
 def _nb(tx: LearnerTx) -> Notebook:
-    assert tx.nb is not None, "the steps after the first session find his notebook"
+    assert tx.nb is not None, "the setup's steps come after the level step, which gives him his notebook"
     return tx.nb
 
 

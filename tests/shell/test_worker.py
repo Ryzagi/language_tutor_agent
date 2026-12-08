@@ -265,6 +265,23 @@ async def test_one_followup_24_hours_after_he_left_the_start_flow(pool, content,
     assert (await learner_row(pool, lr.id))["followup_sent"] is True
 
 
+@pytest.mark.parametrize("step", ["questions", "zone", "time"])
+async def test_a_learner_in_the_setup_gets_the_followup_and_nothing_else(pool, content, contents, step):
+    # he has his notebook from the level step on, but no time yet: no day's question, reminder or missed-days notice
+    zone = "Europe/Berlin" if step == "time" else None
+    lr = await make_learner(
+        pool, content, onboarding_step=step, onboarding_at=T0, zone=zone, local_time=None, next_boundary_at=None
+    )
+    assert [await tick(pool, contents, at) for at in (T0 + DAY, T0 + 4 * DAY, T0 + 8 * DAY)] == [
+        replace(NOTHING, followups=1),
+        NOTHING,
+        NOTHING,
+    ]
+    (row,) = await queued(pool, lr.id)
+    assert (row["kind"], row["sends"][0].screen.text) == ("notice", texts_ru.FOLLOWUP)
+    assert (await learner_row(pool, lr.id))["day"] == 1
+
+
 async def test_no_followup_once_the_start_flow_is_done_or_when_he_blocked_the_bot(pool, content, contents):
     await make_learner(pool, content, tg_user_id=1001, onboarding_at=T0, next_boundary_at=None)
     await make_learner(pool, content, tg_user_id=1002, onboarding_step="zone", onboarding_at=T0, blocked_at=T0)

@@ -306,7 +306,8 @@ async def test_the_migration_turns_a_stored_text_card_into_a_structured_one(befo
             " values ('t-a1-be', 1, 1, 'high', 'be ru', 'be en', %s)",
             (OLD_CARD,),
         )
-    assert devdb.apply_migrations(before_cards, MIGRATIONS) == [CARD_MIGRATION]
+    later = sorted(path.name for path in MIGRATIONS.glob("*.sql") if path.name > CARD_MIGRATION)
+    assert devdb.apply_migrations(before_cards, MIGRATIONS) == [CARD_MIGRATION, *later]
     async with await psycopg.AsyncConnection.connect(before_cards, row_factory=dict_row) as conn:
         stored = await (await conn.execute("select rule_card_ru from coach.theme")).fetchall()
         content = await load_content(conn)

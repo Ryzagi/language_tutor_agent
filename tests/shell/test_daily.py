@@ -530,12 +530,9 @@ async def test_a_level_up_check_ends_with_a_message_either_way(pool, content, co
     assert outs[1] == Send(Screen(text))
 
 
-@pytest.mark.parametrize("step, card", [("done", True), ("time", False)])
-async def test_one_answer_that_passes_a_theme_finishes_the_level_and_ends_the_day(
-    pool, content, contents, day_end, step, card
-):
+async def test_one_answer_that_passes_a_theme_finishes_the_level_and_ends_the_day(pool, content, contents, day_end):
     nb = finishing_b1(content.tmap)
-    await make_learner(pool, content, nb=nb, onboarding_step=step)
+    await make_learner(pool, content, nb=nb)
     q, ex = await serve(pool, contents, T0)
     async with learner_tx(pool, contents, 1001, T0) as tx:
         outs = await daily.answer(tx, T0, q.sent_serial, right(ex), 10)
@@ -544,14 +541,32 @@ async def test_one_answer_that_passes_a_theme_finishes_the_level_and_ends_the_da
         )
         moved = cards.effect_screen(tx, LevelChanged(Level.B1, Level.B2), cause="level_finished")
     assert isinstance(outs[0], Edit)
-    assert outs[1:] == [Send(passed), Send(moved), *([DAY_END] if card else [])]  # explanation, effects, day card
+    assert outs[1:] == [Send(passed), Send(moved), DAY_END]  # explanation, effects, day card
     assert moved == Screen(texts_ru.LEVEL_FINISHED.format(old="B1", new="B2"))  # §16 wording, not "check passed"
     kinds = [row["kind"] for row in await fetch(pool, "select kind from coach.event order by id")]
     assert kinds.count("theme_passed") == 1 and kinds.count("level_changed") == 1
     async with learner_tx(pool, contents, 1001, T0) as tx:  # the reply was lost: Telegram redelivers the tap
         again = await daily.answer(tx, T0, q.sent_serial, right(ex), 10)
     # Review Focus "state survives": the explanation and the day card come back; the pass and level messages do not
-    assert again == [outs[0], Toast(texts_ru.TOAST_ALREADY_ANSWERED), *([DAY_END] if card else [])]
+    assert again == [outs[0], Toast(texts_ru.TOAST_ALREADY_ANSWERED), DAY_END]
+
+
+async def test_the_same_answer_during_the_setup_is_an_old_button_and_brings_no_day_card(
+    pool, content, contents, day_end
+):
+    # the setup comes before the first session (founder, 2026-12-08): no answer counts before he is done, so a question
+    # left open by a first session begun before that order is an old button while he finishes the setup
+    nb = finishing_b1(content.tmap)
+    learner = await make_learner(pool, content, nb=nb)
+    q, ex = await serve(pool, contents, T0)
+    async with pool.connection() as conn:
+        await conn.execute("update coach.learner set onboarding_step = 'time' where id = %s", (learner.id,))
+    for _ in range(2):  # the tap, then the same tap redelivered
+        async with learner_tx(pool, contents, 1001, T0) as tx:
+            assert await daily.answer(tx, T0, q.sent_serial, right(ex), 10) == [Toast(texts_ru.TOAST_OLD_BUTTON)]
+            assert (await stock.get_sent(tx, q.sent_serial)).answered_at is None
+    kinds = [row["kind"] for row in await fetch(pool, "select kind from coach.event order by id")]
+    assert kinds.count("theme_passed") == kinds.count("level_changed") == kinds.count("day_completed") == 0
 
 
 async def test_offers_carry_their_buttons_and_marks_and_silent_effects_are_only_logged(pool, content, contents):

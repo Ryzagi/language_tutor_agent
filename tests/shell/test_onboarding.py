@@ -13,13 +13,14 @@ from coach.engine.schedule import zone_ok
 from coach.engine.session import begin_day, new_notebook
 from coach.flow import daily
 from coach.render import texts_ru
-from coach.render.callbacks import Ans, Misc, More, Next, Onb, Plc
+from coach.render.callbacks import Ans, Later, Misc, More, Next, Onb, Plc
 from coach.render.exercise import rule_card_screen
 from coach.store.content import get_exercise
 from coach.store.learners import learner_tx
-from tests.shell.conftest import T0, make_learner
+from tests.shell.conftest import MIGRATIONS, T0, make_learner
 
 UID = 1001
+SETUP_FIRST = MIGRATIONS / "20261208100000_coach_setup_first.sql"  # moves the old first_session step to questions
 
 
 def onb(k, v):
@@ -27,6 +28,11 @@ def onb(k, v):
 
 
 QUESTIONS = [onb("questions", n) for n in ("1", "3", "5", "10")]  # §7 step 6
+PATHS = {  # the level step's three paths (§7): the taps from the level screen on
+    "beginner": [("level", "beginner")],
+    "declared": [("level", "know"), ("declared", "B1"), ("check", "0")],
+    "test": [("level", "unsure")],
+}
 
 
 def label(interest):
@@ -95,13 +101,18 @@ def open_question(h):
     return shown.message_id, Ans.unpack(next(b for b in shown.buttons if b.startswith("a:"))).s
 
 
-async def answer_right(h):
-    """Answer his open question right; returns the message id and the data tapped."""
-    message_id, serial = open_question(h)
+async def right_option(h, serial):
+    """The index of the right option of the question with ``serial``."""
     rows = await fetch(h.pool, f"select x.exercise_id from coach.sent x {JOIN} and x.serial = %s", serial)
     async with h.pool.connection() as conn:
         exercise = await get_exercise(conn, rows[0]["exercise_id"])
-    data = Ans(s=serial, o=next(i for i, o in enumerate(exercise.options) if o.right)).pack()
+    return next(i for i, o in enumerate(exercise.options) if o.right)
+
+
+async def answer_right(h):
+    """Answer his open question right; returns the message id and the data tapped."""
+    message_id, serial = open_question(h)
+    data = Ans(s=serial, o=await right_option(h, serial)).pack()
     await h.tap(UID, data, message_id=message_id)
     return message_id, data
 
@@ -114,6 +125,54 @@ async def walk_placement(h):
             return asked
         await tap(h, next(b for b in plc if Plc.unpack(b).o == 9))
     raise AssertionError("the placement never ended")
+
+
+async def level_path(h, path):
+    """From /start to the end of the level step by ``path``; the placement, when he takes it, all "I don't know"."""
+    await to_level(h)
+    for k, v in PATHS[path]:
+        await tap(h, onb(k, v))
+    if path == "test":
+        await walk_placement(h)
+
+
+async def settle(h, questions="3"):
+    """The setup's settings: ``questions`` a day, Moscow and the time offered; returns the calls of the last tap."""
+    await tap(h, onb("questions", questions))
+    if questions == "1":
+        await tap(h, onb("fast", "1"))
+    await tap(h, onb("zone", "Europe/Moscow"))
+    return await tap(h, onb("time", "0900"))  # T0 is 09:00 in Moscow
+
+
+async def served(pool):
+    """(serial, purpose, answered) of each question sent to him, by serial."""
+    rows = await fetch(pool, f"select x.serial, x.purpose, x.answered_at from coach.sent x {JOIN} order by x.serial")
+    return [(r["serial"], r["purpose"], r["answered_at"] is not None) for r in rows]
+
+
+def answer_buttons(h):
+    return [b for s in h.chat(UID) for b in s.buttons if b.startswith("a:")]
+
+
+async def old_first_session(h, step, *, answered):
+    """A learner from before the setup came first, at ``step``: his first session served him a question, which he
+    answered when ``answered``. Returns its serial."""
+    await make_learner(h.pool, h.content, tg_user_id=UID)
+    async with learner_tx(h.pool, h.deps.contents, UID, T0 - timedelta(minutes=5)) as tx:
+        serial = next(o.sent_serial for o in await daily.serve_next(tx, tx.now) if o.sent_serial is not None)
+    if answered:
+        right = await right_option(h, serial)
+        async with learner_tx(h.pool, h.deps.contents, UID, T0 - timedelta(minutes=4)) as tx:
+            await daily.answer(tx, tx.now, serial, right, 0)
+    zone = "Europe/Moscow" if step == "time" else None
+    async with h.pool.connection() as conn:
+        await conn.execute(
+            "update coach.learner set onboarding_step = %s, zone = %s, local_time = null, next_boundary_at = null"
+            " where tg_user_id = %s",
+            (step, zone, UID),
+        )
+    return serial
 
 
 async def test_the_greeting_then_interests_toggled_in_place_at_least_one(harness):
@@ -163,7 +222,7 @@ async def test_a_custom_interest_is_kept_to_40_characters_and_escaped(harness):
     "taps, level",
     [([("level", "beginner")], Level.A0), ([("level", "know"), ("declared", "B1"), ("check", "0")], Level.B1)],
 )
-async def test_a_level_without_the_test_creates_the_notebook_and_starts_the_first_session(harness, taps, level):
+async def test_a_level_without_the_test_creates_the_notebook_then_asks_questions_a_day(harness, taps, level):
     await to_level(harness)
     for k, v in taps:
         message_id = harness.last(UID).message_id
@@ -172,11 +231,11 @@ async def test_a_level_without_the_test_creates_the_notebook_and_starts_the_firs
     assert (nb.level, await engine_calls(harness.pool, "new_notebook")) == (level, [{"level": int(level), "marks": {}}])
     result = texts_ru.ONB_RESULT_BEGINNER if level is Level.A0 else texts_ru.ONB_RESULT_DECLARED.format(level="B1")
     sent = [m for m in calls if isinstance(m, SendMessage)]
-    card = rule_card_screen(harness.content.themes[nb.first_theme]).text
-    assert [m.text for m in sent[:2]] == [result, card]  # §7 step 5: the first exercise under the rule card
-    assert any(data.startswith("a:") for _, data in keyboard(sent[2:3]))
+    assert [m.text for m in sent[:1]] == [f"{result}\n\n{texts_ru.ONB_SETTINGS_LEFT}"]  # two settings are left
+    assert len(sent) == 2 and [data for _, data in keyboard(sent)] == QUESTIONS  # no question before the settings
+    assert await served(harness.pool) == []
     row = await learner(harness.pool)
-    assert (row["onboarding_step"], row["declared_level"]) == ("first_session", None if level is Level.A0 else 3)
+    assert (row["onboarding_step"], row["declared_level"]) == ("questions", None if level is Level.A0 else 3)
     again = await harness.tap(UID, onb(*taps[-1]), message_id=message_id)  # the same tap, redelivered
     assert toast(again) == texts_ru.TOAST_OLD_BUTTON
     assert len(await engine_calls(harness.pool, "new_notebook")) == 1
@@ -220,40 +279,61 @@ async def test_the_paths_with_the_test_go_through_the_placement(harness, taps):
     assert await walk_placement(harness) == 10  # §10: always all 10
     nb = await notebook(harness.pool)
     assert [args["level"] for args in await engine_calls(harness.pool, "new_notebook")] == [int(nb.level)]
-    assert (await learner(harness.pool))["onboarding_step"] == "first_session"
-    assert open_question(harness)
+    assert (await learner(harness.pool))["onboarding_step"] == "questions"
+    assert harness.last(UID).buttons == QUESTIONS and answer_buttons(harness) == []
 
 
-async def test_the_first_session_is_three_questions_then_questions_a_day_not_the_day_card(harness):
-    await to_level(harness)
-    await tap(harness, onb("level", "beginner"))
+@pytest.mark.parametrize("path", PATHS)
+async def test_each_level_path_asks_the_settings_before_the_first_session(harness, path):
+    await level_path(harness, path)
+    result, asked = harness.chat(UID)[-2:]  # the test's result is edited into its last question
+    assert result.text.endswith("\n\n" + texts_ru.ONB_SETTINGS_LEFT) and asked.buttons == QUESTIONS
+    await tap(harness, onb("questions", "3"))
+    assert harness.last(UID).buttons[0] == onb("zone", "America/New_York")
+    await tap(harness, onb("zone", "Europe/Moscow"))
+    assert harness.last(UID).buttons == [onb("time", "0900"), onb("time", "grid")]
+    assert (await served(harness.pool), answer_buttons(harness)) == ([], [])  # nothing served before the time
+    assert (await learner(harness.pool))["onboarding_step"] == "time"
+    calls = await tap(harness, onb("time", "0900"))
     nb = await notebook(harness.pool)
     card = rule_card_screen(harness.content.themes[nb.first_theme]).text
-    for n in range(3):  # §7 step 5
+    sent = [m for m in calls if isinstance(m, SendMessage)]
+    assert [m.text for m in sent[:2]] == [texts_ru.ONB_DONE.format(time="09:00"), card]  # then the first question
+    assert len(sent) == 3 and any(data.startswith("a:") for _, data in keyboard(sent))
+    assert await served(harness.pool) == [(1, "main", False)]
+    assert (await learner(harness.pool))["onboarding_step"] == "done"
+
+
+async def test_the_first_session_is_three_questions_then_the_day_card(harness):
+    await level_path(harness, "beginner")
+    await settle(harness)
+    nb = await notebook(harness.pool)
+    card = rule_card_screen(harness.content.themes[nb.first_theme]).text
+    for n in range(3):  # §7 step 5, now after the settings
         message_id, data = await answer_right(harness)
         if n < 2:
             await harness.tap(UID, Next().pack(), message_id=message_id)
     shown = harness.last(UID)
-    assert shown.buttons == QUESTIONS
-    assert all(getattr(texts_ru, f"PACE_{n}") in shown.text for n in (1, 3, 5, 10))
-    sent = await fetch(harness.pool, f"select x.purpose from coach.sent x {JOIN}")
-    assert [r["purpose"] for r in sent] == ["main"] * 3
+    assert More().pack() in shown.buttons  # the day card, as for any learner who is done
+    assert [purpose for _, purpose, _ in await served(harness.pool)] == ["main"] * 3
     assert sum(s.text == card for s in harness.chat(UID)) == 1
     again = await harness.tap(UID, data, message_id=message_id)  # the last answer, redelivered
     assert toast(again) == texts_ru.TOAST_ALREADY_ANSWERED
-    await harness.tap(UID, Next().pack(), message_id=message_id)  # Next on the last explanation: his step again
-    assert harness.last(UID).buttons == QUESTIONS
+    calls = await harness.tap(UID, Next().pack(), message_id=message_id)  # Next on the last explanation
+    assert toast(calls) == texts_ru.TOAST_DAY_DONE and harness.last(UID) == shown
     row = await learner(harness.pool)
-    assert (row["onboarding_step"], row["day_card_day"]) == ("questions", 0)
-    assert not any(More().pack() in s.buttons for s in harness.chat(UID))  # no day card before onboarding is done
+    assert (row["onboarding_step"], row["day_card_day"]) == ("done", 1)
+    assert sum(More().pack() in s.buttons for s in harness.chat(UID)) == 1  # one day card
 
 
-async def test_a_first_session_whose_last_slot_found_no_exercise_moves_on_to_questions_a_day(harness):
+async def test_a_first_session_whose_last_slot_found_no_exercise_ends_with_the_day_card(harness):
     nb = new_notebook(Level.B1, harness.content.tmap)
     nb = replace(nb, today=replace(nb.today, served_main=3, answered=2, skipped=1))  # the stock had none for the 3rd
-    await at_step(harness, "first_session", nb=nb)
-    assert harness.last(UID).buttons == QUESTIONS
-    assert (await learner(harness.pool))["onboarding_step"] == "questions"
+    await at_step(harness, "time", zone="Europe/Moscow", nb=nb)
+    calls = await tap(harness, onb("time", "0900"))
+    assert next(m.text for m in calls if isinstance(m, SendMessage)) == texts_ru.ONB_DONE.format(time="09:00")
+    assert More().pack() in harness.last(UID).buttons
+    assert (await learner(harness.pool))["day_card_day"] == 1
 
 
 async def test_start_from_a_finished_learner_resends_his_open_question_and_resets_nothing(harness):
@@ -430,7 +510,111 @@ async def test_the_time_ends_onboarding_with_the_first_boundary_12_to_36_hours_a
 async def test_no_day_card_while_day_1_is_unfinished(harness):
     await at_step(harness, "time", zone="Europe/Moscow")  # make_learner's notebook: day 1, nothing served yet
     calls = await tap(harness, onb("time", "0900"))
-    assert [m.text for m in calls if isinstance(m, SendMessage)] == [texts_ru.ONB_DONE.format(time="09:00")]
+    nb = await notebook(harness.pool)
+    card = rule_card_screen(harness.content.themes[nb.first_theme]).text
+    sent = [m for m in calls if isinstance(m, SendMessage)]
+    assert [m.text for m in sent[:2]] == [texts_ru.ONB_DONE.format(time="09:00"), card]  # the first session follows
+    assert len(sent) == 3 and More().pack() not in [data for _, data in keyboard(sent)]
+
+
+@pytest.mark.parametrize("command", ["/start", "/today"])
+async def test_a_learner_back_at_any_setup_step_gets_that_step_and_no_question(harness, command):
+    await harness.say(UID, "/start")
+    walk = [  # the declared path; each tap's step
+        (None, "greeting"),
+        (onb("greeting", "go"), "interests"),
+        (onb("interests", "general"), "interests"),
+        (onb("interests", "done"), "level"),
+        (onb("level", "know"), "declared"),
+        (onb("declared", "B1"), "declared"),  # the test offer
+        (onb("check", "0"), "questions"),
+        (onb("questions", "3"), "zone"),
+        (onb("zone", "Europe/Moscow"), "time"),
+    ]
+    for data, step in walk:
+        if data is not None:
+            await tap(harness, data)
+        shown = harness.last(UID)
+        await harness.say(UID, command)
+        again = harness.last(UID)
+        assert again.message_id != shown.message_id and (again.text, again.buttons) == (shown.text, shown.buttons)
+        assert (await learner(harness.pool))["onboarding_step"] == step
+    assert (await served(harness.pool), answer_buttons(harness)) == ([], [])
+
+
+@pytest.mark.parametrize("command", ["/start", "/today"])
+async def test_a_learner_back_during_the_placement_gets_its_menu_and_no_question(harness, command):
+    await to_level(harness)
+    await tap(harness, onb("level", "unsure"))
+    await harness.say(UID, command)
+    assert all(Plc.unpack(b).q == 0 for b in harness.last(UID).buttons)  # the resume menu
+    assert (await learner(harness.pool))["onboarding_step"] == "placement"
+    assert await served(harness.pool) == []
+
+
+@pytest.mark.parametrize("step", ["questions", "zone", "time"])
+async def test_old_taps_during_the_setup_change_nothing(harness, step):
+    serial = await old_first_session(harness, step, answered=False)  # a question his old first session left open
+    await harness.say(UID, "/today")
+    screen = harness.last(UID)
+    assert (screen.buttons[0].startswith("o:"), answer_buttons(harness)) == (True, [])  # his step, not the question
+    nb = notebook_to_json(await notebook(harness.pool))
+    calls = len(await fetch(harness.pool, f"select x.seq from coach.engine_call x {JOIN}"))
+    right = await right_option(harness, serial)
+    for data in (Ans(s=serial, o=right).pack(), Ans(s=serial, o=9).pack(), More().pack()):
+        tapped = await harness.tap(UID, data, message_id=screen.message_id)
+        assert toast(tapped) == texts_ru.TOAST_OLD_BUTTON
+        assert not [m for m in tapped if isinstance(m, SendMessage | EditMessageText)]
+    for data in (Next().pack(), Later().pack()):  # his step's screen again
+        await harness.tap(UID, data, message_id=screen.message_id)
+        again = harness.last(UID)
+        assert again.message_id != screen.message_id and (again.text, again.buttons) == (screen.text, screen.buttons)
+        screen = again
+    assert notebook_to_json(await notebook(harness.pool)) == nb
+    assert len(await fetch(harness.pool, f"select x.seq from coach.engine_call x {JOIN}")) == calls
+    assert (await served(harness.pool), answer_buttons(harness)) == ([(serial, "main", False)], [])
+    assert (await learner(harness.pool))["onboarding_step"] == step
+
+
+async def test_the_fast_start_path_ends_with_the_first_session(harness):
+    await level_path(harness, "beginner")
+    calls = await settle(harness, questions="1")  # with the fast start
+    sent = [m.text for m in calls if isinstance(m, SendMessage)]
+    nb = await notebook(harness.pool)
+    card = rule_card_screen(harness.content.themes[nb.first_theme]).text
+    assert sent[:2] == [texts_ru.ONB_DONE.format(time="09:00"), card] and len(sent) == 3
+    assert await engine_calls(harness.pool, "set_questions") == [{"n": 1, "fast_start": True}]
+    day_2, _ = begin_day(nb, harness.content.tmap)
+    assert (nb.today.main_slots, day_2.today.main_slots) == (3, 3)  # §7: 3 a day for the first week
+    assert await served(harness.pool) == [(1, "main", False)]
+
+
+@pytest.mark.parametrize("answered", [False, True])
+async def test_a_learner_at_the_old_first_session_step_finishes_the_setup_then_goes_on(harness, answered):
+    serial = await old_first_session(harness, "first_session", answered=answered)
+    await make_learner(harness.pool, harness.content, tg_user_id=2002)  # done: the migration leaves him be
+    async with harness.pool.connection() as conn:
+        await conn.execute(SETUP_FIRST.read_text(encoding="utf-8"))
+        steps = await (
+            await conn.execute("select tg_user_id, onboarding_step from coach.learner order by 1")
+        ).fetchall()
+    assert [(r["tg_user_id"], r["onboarding_step"]) for r in steps] == [(UID, "questions"), (2002, "done")]
+    await harness.say(UID, "/today")
+    assert harness.last(UID).buttons == QUESTIONS and answer_buttons(harness) == []
+    calls = await settle(harness)
+    sent = [m for m in calls if isinstance(m, SendMessage)]
+    assert sent[0].text == texts_ru.ONB_DONE.format(time="09:00")
+    shown, open_serial = open_question(harness)
+    assert shown == harness.last(UID).message_id
+    if answered:  # the next question
+        assert open_serial != serial
+        assert await served(harness.pool) == [(serial, "main", True), (open_serial, "main", False)]
+    else:  # the one he left open, under its rule card again
+        nb = await notebook(harness.pool)
+        card = rule_card_screen(harness.content.themes[nb.first_theme]).text
+        assert open_serial == serial and [m.text for m in sent[1:2]] == [card]
+        assert await served(harness.pool) == [(serial, "main", False)]
+    assert (await learner(harness.pool))["onboarding_step"] == "done"
 
 
 async def test_the_follow_up_button_shows_his_step_again(harness):

@@ -93,7 +93,7 @@ def test_a_steady_schedule_steps_like_next_notification(local, zone):
 async def test_nothing_advances_before_onboarding_sets_the_time(pool, content, contents, missing):
     if missing == "time":
         learner = await make_learner(
-            pool, content, onboarding_step="first_session", zone=None, local_time=None, next_boundary_at=None
+            pool, content, onboarding_step="questions", zone=None, local_time=None, next_boundary_at=None
         )
     else:  # a row with no notebook yet: its boundary is ignored
         learner = await make_learner(pool, content, onboarding_step="level")

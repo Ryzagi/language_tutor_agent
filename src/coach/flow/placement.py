@@ -1,7 +1,8 @@
 """The placement test (§10): ten adaptive questions, each edited into the message of the one before, then the result
-with a line for every question he missed. A first run gives him his notebook and the first session; a retake moves his
-level only when it may be set. He who left mid-test gets a menu: finish the test, start from the estimate so far or,
-before any answer of a first run, start at the level he named or pick one.
+with a line for every question he missed. A first run gives him his notebook and moves his onboarding on to the setup
+(questions a day, zone, time), after which his first session starts; a retake moves his level only when it may be set.
+He who left mid-test gets a menu: finish the test, start from the estimate so far or, before any answer of a first run,
+start at the level he named or pick one.
 
 Every engine call on his notebook assigns ``tx.nb`` and is logged under its own name."""
 
@@ -16,7 +17,7 @@ from coach.engine.notebook import Outcome, ThemeState
 from coach.engine.placement import PlacementItem, estimate_rounded_down, next_item, record, result, start
 from coach.engine.placement import marks as placement_marks
 from coach.engine.rules import RULES
-from coach.engine.session import can_set_level, new_notebook, set_level
+from coach.engine.session import can_set_level, set_level
 from coach.flow import daily
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import markup, texts_ru
@@ -144,9 +145,9 @@ async def _menu(tx: LearnerTx, now: datetime, run: Run, option: int, message_id:
 async def _place(
     tx: LearnerTx, now: datetime, run: Run, level: Level, marks: Mapping[str, ThemeState], *, by_test: bool
 ) -> list[Out]:
-    """End ``run`` at ``level``, which the test measured (``by_test``) or he chose. The result comes first; then a first
-    run gives him a notebook at ``level`` with ``marks`` and the first session, and a retake moves his level there when
-    it may be set, with the message of the change."""
+    """End ``run`` at ``level``, which the test measured (``by_test``) or he chose. The result comes first; a first run
+    gives him a notebook at ``level`` with ``marks`` and the setup's first screen (``onboarding.begin_setup``), and a
+    retake moves his level there when it may be set, with the message of the change."""
     await placement_runs.finish(tx, run.id, level)
     declared = tx.learner.declared_level
     tx.update(last_placement_at=now)
@@ -180,14 +181,11 @@ async def _place(
         else:
             parts.append(texts_ru.PLACEMENT_RETAKE_DONE.format(level=level.label, current=nb.level.label))
     parts += await _missed(tx, run)
-    shown = Send(Screen("\n\n".join(parts)))
     if run.kind == _RETAKE:
-        return [shown, *await daily.present_effects(tx, effects, cause="set_level")]
-    tx.nb = new_notebook(level, tmap, marks=marks)
-    tx.call("new_notebook", level=int(level), marks={theme_id: state.value for theme_id, state in marks.items()})
-    tx.update(onboarding_step="first_session", onboarding_at=now)
-    tx.event("onboarding_step", step="first_session")
-    return [shown, *await daily.serve_next(tx, now)]
+        return [Send(Screen("\n\n".join(parts))), *await daily.present_effects(tx, effects, cause="set_level")]
+    from coach.flow import onboarding  # onboarding imports this module
+
+    return await onboarding.begin_setup(tx, now, level, parts, marks)
 
 
 async def _missed(tx: LearnerTx, run: Run) -> list[str]:
