@@ -1,0 +1,42 @@
+# The bot on the server: the web process (Telegram's webhook, which the founder's Caddy forwards here) and the worker,
+# both from the image the deploy workflow builds for one commit. deploy/remote.sh starts them with IMAGE set to that
+# image's reference, so this one file serves every version; deploy/server-setup.md says how to run docker compose here
+# by hand. The settings come from the .env next to this file, which only the founder writes: no secret is written here.
+name: pocket-coach
+
+x-service: &service
+  image: ${IMAGE:?IMAGE must name the image to run, see deploy/server-setup.md}
+  env_file: .env
+  restart: unless-stopped
+  # The worker handles no SIGTERM: as PID 1 it would be killed only after the 10-second grace period. An init process
+  # in front of Python ends it at once.
+  init: true
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: "3"
+
+services:
+  web:
+    <<: *service
+    command: ["python", "-m", "coach.web.app"]
+    environment:
+      PORT: "8080" # the port inside the container, whatever .env says
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:8080" # the loopback only: Caddy on this server forwards the webhook here
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=4)
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+      start_interval: 2s
+
+  worker:
+    <<: *service
+    command: ["python", "-m", "coach.worker.main"]

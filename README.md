@@ -133,3 +133,24 @@ or pull request cancels the one in progress.
 the Actions tab ("Simulation", then "Run workflow"). GitHub runs the weekly schedule only from the default branch.
 
 CI and the Dockerfile both use uv 0.13.13; change them together.
+
+## Deploy
+
+A push to `master` reaches the server by itself, once the server is set up as `deploy/server-setup.md` says:
+
+1. CI checks the commit (above).
+2. When CI passed for that push, `.github/workflows/deploy.yml` builds the image of the commit and pushes it to
+   GitHub's registry as `ghcr.io/<owner>/<repository>:<commit SHA>`. Until the deploy secrets are set, it stops here,
+   green, with a notice.
+3. Over SSH it copies `deploy/compose.yaml` and `deploy/remote.sh` to the deploy folder, and `remote.sh` goes on there:
+   1. It pulls the image, with Docker logged in to `ghcr.io` by the job's own short-lived token for the pull only.
+   2. It waits up to 5 minutes until the database has every migration the image ships
+      (`python -m coach.store.schema --wait 300`). Supabase's GitHub connection applies them when `master` changes; if
+      they do not arrive, it stops and the running version runs on.
+   3. It starts the new `web` and `worker` (`deploy/compose.yaml`, settings from the server's `.env`) and waits up to
+      90 seconds for `web` to be healthy (`GET /health`). If it is not, it puts the previous version back and the job
+      fails.
+   4. It records the version in `running-image` and removes images older than the last three.
+
+One deploy runs at a time. Run workflow on the Deploy workflow deploys by hand; given an earlier commit's SHA, it
+rolls back to it.
