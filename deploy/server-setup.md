@@ -10,6 +10,20 @@ change to the repository. What polling costs: an update the bot was handling whe
 crash), or that failed because the database could not be reached, is not delivered again, so the learner taps or writes
 once more.
 
+## 0. The database
+
+A deploy starts the bot only when the Supabase database has every migration of `supabase/migrations/`, and Supabase
+applies them itself when `master` changes. In the Supabase dashboard of the project the bot uses: Project Settings,
+Integrations, GitHub Integration. Authorize GitHub, choose this repository, and set:
+
+- **Working directory**: `.` (the `supabase/` folder is at the repository's root);
+- **Deploy to production**: on, with `master` as the production branch name;
+- **Automatic branching**: off (it makes a preview database for every pull request, which is billed).
+
+Then Enable integration. Supabase acts when `master` next changes, and then applies every migration it has no record
+of; its log is in the dashboard under Branches, the production branch, View logs. Until it has run, a deploy stops
+with "the database does not have every migration" and leaves the running version as it is.
+
 ## 1. Docker
 
 On the server, `docker --version && docker compose version` prints both versions when Docker is there. If not, on
