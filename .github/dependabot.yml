@@ -1,0 +1,8 @@
+# The workflows pin every action to a commit, so that a tag moved upstream cannot change what runs with this
+# repository's secrets. Dependabot proposes the newer commits, with the version in the comment beside each pin.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
