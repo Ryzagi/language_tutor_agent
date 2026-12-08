@@ -132,6 +132,13 @@ jobs:
           install -m 700 -d "$dir"
           printf '%s\n' "$DEPLOY_SSH_KEY" > "$dir/key"
           chmod 600 "$dir/key"
+          # A secret pasted wrongly is the commonest reason a deploy cannot log in, and ssh says little about it.
+          if ! ssh-keygen -y -P "" -f "$dir/key" > "$dir/key.pub" 2>/dev/null; then
+            echo "::error::DEPLOY_SSH_KEY is not a private key that ssh can read. Set it to the whole key file, from the BEGIN line to the END line, of a key without a passphrase (deploy/server-setup.md, step 4)."
+            exit 1
+          fi
+          # A public key's fingerprint is no secret: compare it with ssh-keygen -lf <the key>.pub on your computer.
+          echo "The deploy key's fingerprint: $(ssh-keygen -lf "$dir/key.pub" | cut -d ' ' -f 2)"
           if [ -n "$DEPLOY_KNOWN_HOSTS" ]; then
             printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$dir/known_hosts"
             checking=yes
@@ -165,6 +172,17 @@ jobs:
           path: ${{ runner.temp }}/ssh/known_hosts
           key: ${{ steps.ssh.outputs.remembered-key }}
 
+      # A login that fails says why here, in ssh's own words, before anything is copied. GitHub masks the secrets'
+      # values in the log, so the host and the user show as ***.
+      - name: Check the login
+        if: steps.target.outputs.ready == 'true'
+        run: |
+          if ! said=$(ssh -F "$SSH_CONFIG" -o LogLevel=ERROR deploy-target true 2>&1); then
+            printf '%s\n' "$said"
+            echo "::error::Could not log in to the server over SSH (ssh's own words are above). Check DEPLOY_HOST, DEPLOY_USER and DEPLOY_PORT, and that the public half of DEPLOY_SSH_KEY is in that user's authorized_keys on the server (deploy/server-setup.md, steps 2 and 4)."
+            exit 1
+          fi
+
       - name: Deploy on the server
         if: steps.target.outputs.ready == 'true'
         env:
@@ -176,7 +194,8 @@ jobs:
           mkdir -p "$staged"
           cp deploy/compose.yaml "$staged/compose.next.yaml"
           cp deploy/remote.sh "$staged/remote.sh"
-          scp -F "$SSH_CONFIG" -q "$staged/compose.next.yaml" "$staged/remote.sh" "deploy-target:$path/"
+          # LogLevel=ERROR keeps ssh's notices out of the log and its errors in it (-q would hide those too).
+          scp -F "$SSH_CONFIG" -o LogLevel=ERROR "$staged/compose.next.yaml" "$staged/remote.sh" "deploy-target:$path/"
           remote=$(printf '%q ' bash "$path/remote.sh" "$path" "$IMAGE" "$GITHUB_ACTOR" "$DIGEST")
           printf '%s\n' "$REGISTRY_TOKEN" | ssh -F "$SSH_CONFIG" deploy-target "$remote"
 
