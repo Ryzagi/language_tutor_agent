@@ -2,6 +2,7 @@ import asyncio
 import contextlib
 import json
 import logging
+import signal
 from dataclasses import replace
 from datetime import timedelta
 
@@ -245,12 +246,17 @@ BOT_INFO = {
 
 class PollingSession(RecordingSession):
     """A RecordingSession that answers getMe with the bot and getUpdates as Telegram does a long poll: the first call
-    gives ``updates``, every later one waits until it is cancelled. ``replied`` is set once a message is sent."""
+    gives ``updates``, every later one waits until it is cancelled. ``replied`` is set once a message is sent;
+    ``closes`` counts the calls of close()."""
 
     def __init__(self, updates):
         super().__init__()
         self.updates = updates
         self.replied = asyncio.Event()
+        self.closes = 0
+
+    async def close(self):
+        self.closes += 1
 
     async def make_request(self, bot, method, timeout=None):
         if isinstance(method, GetMe):
@@ -355,6 +361,10 @@ async def test_real_long_polling_hands_an_update_to_a_handler_and_shuts_down_cle
     before = asyncio.all_tasks()
     async with app.router.lifespan_context(app):
         await asyncio.wait_for(session.replied.wait(), timeout=10)  # a guard against hanging, not a wait
+        loop = asyncio.get_running_loop()
+        signals_taken = [s for s in (signal.SIGTERM, signal.SIGINT) if loop.remove_signal_handler(s)]
+    assert signals_taken == []  # uvicorn owns the signals: aiogram installed no handler of its own
+    assert session.closes == 1  # the lifespan's own close: aiogram closed nothing
     sent = [c for c in session.calls if isinstance(c, SendMessage)]
     assert {c.chat_id for c in sent} == {1001}
     assert Ans(s=1, o=0).pack() in [b.callback_data for row in sent[-1].reply_markup.inline_keyboard for b in row]

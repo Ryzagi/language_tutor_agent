@@ -81,8 +81,8 @@ WEB_PORT='8080'
 ```
 
 **The port.** Another project already runs on this server, so see whether 8080 is free before the first deploy:
-`sudo ss -ltnp | grep ':8080 '` prints nothing when it is. If it prints a line, pick another port, check it the same
-way, and put it in `WEB_PORT`.
+`ss -ltn | grep ':8080 '` prints nothing when it is. If it prints a line, pick another port, check it the same way,
+and put it in `WEB_PORT`.
 
 **The token.** Telegram gives each update to one reader only, so two processes polling the same bot take updates from
 each other (Telegram answers one of them with a conflict error). Either make a second bot with BotFather (`/newbot`)
@@ -119,8 +119,8 @@ branch `master`, commit left empty. When it is green, on the server (with your `
 curl -s http://127.0.0.1:8080/health
 ```
 
-answers `{"ok":true,"content_version":0,"mode":"polling"}`. The content version stays 0 until step 6 loads the
-content, so try the bot in Telegram after that step.
+answers `{"ok":true,"content_version":N,"mode":"polling"}`. N is 0 on a database that has never had content loaded;
+step 6 loads it, so try the bot in Telegram after that step.
 
 ## 6. The content, once
 
@@ -136,8 +136,8 @@ This stores the demo pack (26 themes, 20 realistic exercises each, and the place
 version of the Supabase database. A load replaces the content: every theme the pack does not hold is retired and
 every exercise it leaves out is hidden. `--allow-remote` is needed because the database is not on this machine.
 
-The health check now answers `{"ok":true,"content_version":1,"mode":"polling"}`, and `/start` sent to the bot in
-Telegram is answered.
+The health check now answers with a `content_version` one higher than before (1 on a database that had none), and
+`/start` sent to the bot in Telegram is answered.
 
 ## 7. Day to day
 
