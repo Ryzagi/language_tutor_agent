@@ -1,0 +1,116 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.13.13" # the same uv as the Dockerfile
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2 # setup-uv publishes no major tags since v8, only immutable full versions
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+
+  test:
+    name: test (Postgres ${{ matrix.postgres }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres: ["14", "17"] # the local tests' version and Supabase's
+    env:
+      PG_MAJOR: ${{ matrix.postgres }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install the Postgres ${{ matrix.postgres }} binaries
+        # The tests start their own temporary cluster, so only initdb and pg_ctl are needed: no cluster is created.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends postgresql-common
+          sudo sed -ri 's/^#?\s*(create_main_cluster)\s*=.*$/\1 = false/' /etc/postgresql-common/createcluster.conf
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR"
+          echo "/usr/lib/postgresql/$PG_MAJOR/bin" >> "$GITHUB_PATH"
+      - name: Check the Postgres the tests will find
+        run: |
+          command -v initdb pg_ctl
+          initdb --version
+          pg_ctl --version
+          for tool in initdb pg_ctl; do
+            if ! "$tool" --version | grep -Eq "\(PostgreSQL\) $PG_MAJOR\."; then
+              echo "::error::$tool on PATH is not Postgres $PG_MAJOR"
+              exit 1
+            fi
+          done
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run pytest -q
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      IMAGE: pocket-coach:ci
+      DECOY: decoy-secret-that-must-not-reach-the-image
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Plant decoy .env files in the build context
+        run: |
+          for path in .env .env.production src/.env supabase/migrations/.env; do
+            echo "COACH_DATABASE_URL=postgresql://$DECOY@example.invalid/postgres" > "$path"
+          done
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: . # the checkout with the decoys, not the git context
+          push: false
+          load: true
+          tags: ${{ env.IMAGE }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Every entry point imports
+        run: docker run --rm "$IMAGE" python -c "import coach.web.app, coach.bot.poll, coach.worker.main, coach.content.load"
+      - name: No .env reached the image
+        run: |
+          docker run --rm -e DECOY "$IMAGE" sh -c '
+            if [ -e /app/.env ]; then
+              echo "::error::/app/.env is in the image"
+              exit 1
+            fi
+            if grep -rlsF --exclude-dir=proc --exclude-dir=sys --exclude-dir=dev "$DECOY" /; then
+              echo "::error::a decoy .env reached the image (files above)"
+              exit 1
+            fi
+            echo "no .env in the image"
+          '

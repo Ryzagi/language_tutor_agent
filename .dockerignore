@@ -1,0 +1,30 @@
+# Secrets never enter the build context: the founder's .env holds a live database password. The `**/` forms also keep
+# out one placed below the root, for example in src/. CI plants decoys at these paths and fails if one reaches the image.
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Version control, local environments and the development database.
+.git
+.github
+.venv
+.devdb
+
+# Not part of the running bot.
+docs
+tests
+.superpowers
+.idea
+*.xlsx
+**/*.xlsx
+
+# Caches and build output.
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+*.egg-info
+dist
+build

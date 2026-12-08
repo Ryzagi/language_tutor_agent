@@ -19,7 +19,7 @@ time zone and his daily time. Picking the time ends onboarding: the closing mess
 - The Postgres server binaries `initdb` and `pg_ctl` on `PATH`, version 14 or later (for example Homebrew
   `postgresql@14`).
 
-No Docker.
+Development needs no Docker; the image (below) is for running the bot on a server.
 
 ## Settings
 
@@ -87,6 +87,28 @@ postgresql://postgres.<project-ref>:<password>@aws-<n>-<region>.pooler.supabase.
 - Migrations in `supabase/migrations/` reach Supabase only through the GitHub integration, when they are merged to the
   production branch. Nobody applies them by hand.
 
+## Docker image
+
+One image runs every process; its default command is the web process. It holds the dependencies from `uv.lock`
+without the dev group, `src/` and `supabase/migrations/`, and runs as a non-root user. The settings come from the
+environment at run time: no `.env` is copied in, and `.dockerignore` keeps every `.env` out of the build.
+
+```bash
+docker build -t pocket-coach .
+# the web process: Telegram's webhook at /telegram and /health, on port 8080 (or $PORT)
+docker run --init --rm -p 8080:8080 \
+  -e COACH_BOT_TOKEN -e COACH_DATABASE_URL -e COACH_WEBHOOK_URL -e COACH_WEBHOOK_SECRET pocket-coach
+# the worker: days, notifications, reminders
+docker run --init --rm -e COACH_BOT_TOKEN -e COACH_DATABASE_URL pocket-coach python -m coach.worker.main
+# long polling instead of the web process, for development only: it deletes the bot's webhook
+docker run --init --rm -e COACH_BOT_TOKEN -e COACH_DATABASE_URL pocket-coach python -m coach.bot.poll
+```
+
+- `-e NAME` passes the variable from your shell. Inside the container `127.0.0.1` is the container itself, so the
+  database must be one it can reach, such as the Supabase session pooler.
+- `--init` runs a small init process in front of Python, so `docker stop` ends the worker at once. Without it the
+  worker, which handles no SIGTERM, is killed only after Docker's 10-second grace period.
+
 ## Tests
 
 Every database test runs on a temporary Postgres cluster created under pytest's temporary directory and removed
@@ -96,3 +118,18 @@ afterwards.
   never read `.env`.
 - `uv run pytest -m slow` runs the simulation targets, about 17 minutes each.
 - Also run `uv run mypy`, `uv run ruff check .` and `uv run ruff format --check .`.
+
+## CI
+
+GitHub Actions runs `.github/workflows/ci.yml` on every push and every pull request; a newer run for the same branch
+or pull request cancels the one in progress.
+
+- `lint`: `ruff check`, `ruff format --check` and `mypy`.
+- `test`: the fast suite twice, with the Postgres 14 binaries (as the local tests) and with 17 (as Supabase).
+- `image`: builds the Dockerfile without pushing it, checks that every entry point imports, and fails if a `.env`
+  reaches the image. It plants decoy `.env` files in the build context first, so the check has something to catch.
+
+`.github/workflows/slow.yml` runs the simulation targets (about 20 minutes) every Monday at 03:23 UTC, and by hand from
+the Actions tab ("Simulation", then "Run workflow"). GitHub runs the weekly schedule only from the default branch.
+
+CI and the Dockerfile both use uv 0.13.13; change them together.

@@ -1,0 +1,27 @@
+name: Simulation
+
+# The spec's simulation targets, about 20 minutes: once a week and by hand from the Actions tab. GitHub runs a scheduled
+# workflow only from the default branch.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 3 * * 1" # Mondays at 03:23 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  targets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2 # setup-uv publishes no major tags since v8, only immutable full versions
+        with:
+          version: "0.13.13" # the same uv as ci.yml and the Dockerfile
+          python-version: "3.11"
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run pytest tests/sim/test_targets.py -m slow -q
