@@ -29,10 +29,13 @@ The entry points read these variables through `Settings.from_env`:
 |---|---|---|
 | `COACH_BOT_TOKEN` | The Telegram bot token from BotFather. | Yes |
 | `COACH_DATABASE_URL` | The Postgres connection string. | Yes |
-| `COACH_WEBHOOK_URL` | The public HTTPS address Telegram sends updates to. | Web process only (`python -m coach.web.app`) |
-| `COACH_WEBHOOK_SECRET` | The secret Telegram sends back with every update: 1 to 256 characters from `A-Z a-z 0-9 _ -`. | Web process only |
+| `COACH_WEBHOOK_URL` | The public HTTPS address Telegram sends updates to. | Web process (`python -m coach.web.app`): both or neither |
+| `COACH_WEBHOOK_SECRET` | The secret Telegram sends back with every update: 1 to 256 characters from `A-Z a-z 0-9 _ -`. | Web process: both or neither |
 | `COACH_ADMIN_CHAT_ID` | The chat that receives admin messages. | No |
 | `COACH_BETA_LIMIT` | The closed-beta limit. Once that many learners exist, `/start` refuses new users. | No, default 200 |
+
+With both webhook variables set, the web process receives Telegram's updates by webhook; with neither, it takes them
+by long polling. One without the other stops it at start-up with an error naming the one missing.
 
 The entry points also read a `.env` file in the working directory; a variable set in the environment wins over the
 same one in `.env`. `.env` is never committed. The application never reads `DATABASE_URL`: it reads only
@@ -54,8 +57,10 @@ PYTHONPATH=src uv run python -m coach.devdb down        # stop the cluster
 ## A development bot
 
 In Telegram, open BotFather, send `/newbot`, and give it a name and a username ending in `bot`; the reply holds the
-token. Always use a separate development bot. `coach.bot.poll` deletes the bot's webhook, so running it with the
-production token would cut the production bot off.
+token. Always use a separate development bot. Telegram gives each update to one reader only, so two processes polling
+the same bot take updates from each other (Telegram answers one of them with a conflict error), and `coach.bot.poll`
+deletes the bot's webhook: running it with the production token would take the production bot's updates or cut its
+webhook off.
 
 ## Content
 
@@ -95,15 +100,21 @@ environment at run time: no `.env` is copied in, and `.dockerignore` keeps every
 
 ```bash
 docker build -t pocket-coach .
-# the web process: Telegram's webhook at /telegram and /health, on port 8080 (or $PORT)
+# the web process: Telegram's updates (webhook at /telegram, or long polling) and /health, on port 8080 (or $PORT)
 docker run --init --rm -p 8080:8080 \
   -e COACH_BOT_TOKEN -e COACH_DATABASE_URL -e COACH_WEBHOOK_URL -e COACH_WEBHOOK_SECRET pocket-coach
 # the worker: days, notifications, reminders
 docker run --init --rm -e COACH_BOT_TOKEN -e COACH_DATABASE_URL pocket-coach python -m coach.worker.main
-# long polling instead of the web process, for development only: it deletes the bot's webhook
+# long polling without the web process, for development only: it deletes the bot's webhook
 docker run --init --rm -e COACH_BOT_TOKEN -e COACH_DATABASE_URL pocket-coach python -m coach.bot.poll
 ```
 
+- The web process has two modes. With `COACH_WEBHOOK_URL` and `COACH_WEBHOOK_SECRET` both set it sets the webhook and
+  receives the updates at `POST /telegram`. With neither it deletes any webhook, keeping the updates that wait, and
+  long-polls; `/telegram` does not exist then. `/health` says which:
+  `{"ok": true, "content_version": N, "mode": "polling"}` or `"mode": "webhook"`. It answers 503 when the database
+  cannot be reached, and when the long polling has ended by itself; the process then also stops, so that Docker starts
+  it again. `coach.bot.poll` stays the development way: it opens no port.
 - `-e NAME` passes the variable from your shell. Inside the container `127.0.0.1` is the container itself, so the
   database must be one it can reach, such as the Supabase session pooler.
 - `--init` runs a small init process in front of Python, so `docker stop` ends the worker at once. Without it the
@@ -151,6 +162,9 @@ A push to `master` reaches the server by itself, once the server is set up as `d
       90 seconds for `web` to be healthy (`GET /health`). If it is not, it puts the previous version back and the job
       fails.
    4. It records the version in `running-image` and removes images older than the last three.
+
+The server starts in polling mode and stays in it until the webhook settings of its `.env` are filled in (section 8
+of `deploy/server-setup.md`); a deploy changes nothing about that.
 
 One deploy runs at a time. Run workflow on the Deploy workflow deploys by hand; given an earlier commit's SHA, it
 rolls back to it.

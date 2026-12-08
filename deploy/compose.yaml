@@ -1,7 +1,8 @@
-# The bot on the server: the web process (Telegram's webhook, which the founder's Caddy forwards here) and the worker,
-# both from the image the deploy workflow builds for one commit. deploy/remote.sh starts them with IMAGE set to that
-# image's reference, so this one file serves every version; deploy/server-setup.md says how to run docker compose here
-# by hand. The settings come from the .env next to this file, which only the founder writes: no secret is written here.
+# The bot on the server: the web process (it takes Telegram's updates by long polling, or by the webhook the founder's
+# Caddy forwards here once .env sets one up) and the worker, both from the image the deploy workflow builds for one
+# commit. deploy/remote.sh starts them with IMAGE set to that image's reference, so this one file serves every version;
+# deploy/server-setup.md says how to run docker compose here by hand. The settings come from the .env next to this
+# file, which only the founder writes: no secret is written here.
 name: pocket-coach
 
 x-service: &service
@@ -24,7 +25,8 @@ services:
     environment:
       PORT: "8080" # the port inside the container, whatever .env says
     ports:
-      - "127.0.0.1:${WEB_PORT:-8080}:8080" # the loopback only: Caddy on this server forwards the webhook here
+      # The loopback only. In polling mode it serves the health check alone; with a webhook Caddy forwards it here.
+      - "127.0.0.1:${WEB_PORT:-8080}:8080"
     healthcheck:
       test:
         - CMD

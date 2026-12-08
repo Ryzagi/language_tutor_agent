@@ -17,7 +17,7 @@ from aiogram.client.default import DefaultBotProperties
 from aiogram.client.session.base import BaseSession
 from aiogram.enums import ParseMode
 
-from coach.bot.app import Deps, build_dispatcher, set_commands
+from coach.bot.app import ALLOWED_UPDATES, Deps, build_dispatcher, set_commands
 from coach.bot.sender import Sender
 from coach.settings import Settings, read_env_file
 from coach.store import outbox
@@ -51,7 +51,7 @@ async def main(
         await set_commands(bot)
         drain = asyncio.create_task(_drain_forever(deps, bot))
         try:
-            await dp.start_polling(bot, allowed_updates=["message", "callback_query", "my_chat_member"])
+            await dp.start_polling(bot, allowed_updates=ALLOWED_UPDATES)
         finally:
             drain.cancel()
             with contextlib.suppress(asyncio.CancelledError):

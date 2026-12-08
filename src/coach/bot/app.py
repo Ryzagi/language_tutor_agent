@@ -16,6 +16,8 @@ from coach.settings import Settings
 from coach.store.content import ContentCache
 from coach.store.db import Pool
 
+ALLOWED_UPDATES = ["message", "callback_query", "my_chat_member"]  # what Telegram sends, by webhook or long polling
+
 
 @dataclass
 class Deps:

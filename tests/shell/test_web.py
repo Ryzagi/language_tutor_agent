@@ -1,10 +1,24 @@
+import asyncio
 import contextlib
+import json
+import logging
 from dataclasses import replace
 from datetime import timedelta
 
 import httpx
 import pytest
-from aiogram.methods import AnswerCallbackQuery, DeleteWebhook, SendMessage, SetMyCommands, SetWebhook
+from aiogram import Dispatcher
+from aiogram.exceptions import TelegramNetworkError
+from aiogram.methods import (
+    AnswerCallbackQuery,
+    DeleteWebhook,
+    GetMe,
+    GetUpdates,
+    SendMessage,
+    SetMyCommands,
+    SetWebhook,
+)
+from aiogram.types import BotFullInfo
 from psycopg.types.json import Jsonb
 
 import coach.web.app as web_app
@@ -18,6 +32,8 @@ from tests.shell.conftest import T0, RecordingSession, make_learner
 SECRET = "s3cret_token-OK"
 URL = "https://coach.example/telegram"
 BOT = {"id": 123456, "is_bot": True, "first_name": "Coach"}
+TOKEN = "123456:TEST"
+ALLOWED = ["message", "callback_query", "my_chat_member"]
 
 
 @pytest.fixture(autouse=True)
@@ -26,7 +42,11 @@ def no_background_drain(monkeypatch):
 
 
 def settings_for(dsn):
-    return Settings(bot_token="123456:TEST", database_url=dsn, webhook_url=URL, webhook_secret=SECRET)
+    return Settings(bot_token=TOKEN, database_url=dsn, webhook_url=URL, webhook_secret=SECRET)
+
+
+def polling_settings_for(dsn):
+    return Settings(bot_token=TOKEN, database_url=dsn)
 
 
 @contextlib.asynccontextmanager
@@ -38,6 +58,60 @@ async def running(pool):
         httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client,
     ):
         yield app, client, session
+
+
+class Stops:
+    """The stop action, recorded instead of ending the test process."""
+
+    def __init__(self):
+        self.count = 0
+
+    def __call__(self):
+        self.count += 1
+
+
+class FakePolling:
+    """Dispatcher.start_polling, replaced: a call is recorded; then it raises ``error`` when one is given, returns at
+    once when ``ends`` is set, and otherwise waits until it is cancelled, as polling with nothing to fetch does."""
+
+    def __init__(self):
+        self.calls = []
+        self.started = asyncio.Event()
+        self.ends = False
+        self.error = None
+
+    async def start_polling(self, dp, *bots, **kwargs):
+        self.calls.append((dp, bots, kwargs))
+        self.started.set()
+        if self.error is not None:
+            raise self.error
+        if not self.ends:
+            await asyncio.Event().wait()  # never set: only a cancellation ends it
+
+
+@pytest.fixture
+def polled(monkeypatch):
+    fake = FakePolling()
+
+    async def start_polling(dp, *bots, **kwargs):
+        await fake.start_polling(dp, *bots, **kwargs)
+
+    monkeypatch.setattr(Dispatcher, "start_polling", start_polling)
+    return fake
+
+
+@contextlib.asynccontextmanager
+async def polling(pool, polled):
+    """The app in polling mode, started, with the fake polling under way."""
+    session = RecordingSession()
+    stops = Stops()
+    app = create_app(polling_settings_for(pool.conninfo), session=session, clock=lambda: T0, stop_process=stops)
+    async with (
+        app.router.lifespan_context(app),
+        httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client,
+    ):
+        await asyncio.wait_for(polled.started.wait(), timeout=10)  # a guard against hanging, not a wait
+        yield app, client, session, stops
 
 
 def chat(uid):
@@ -97,9 +171,11 @@ async def test_start_up_sets_the_webhook_once_and_shut_down_leaves_it(pool):
     assert app.state.drain_task.done()
 
 
-@pytest.mark.parametrize("missing", ["webhook_url", "webhook_secret"])
-async def test_the_web_process_needs_a_webhook_url_and_secret(missing):
-    with pytest.raises(SettingsError):
+@pytest.mark.parametrize(
+    ("missing", "variable"), [("webhook_url", "COACH_WEBHOOK_URL"), ("webhook_secret", "COACH_WEBHOOK_SECRET")]
+)
+async def test_a_webhook_needs_both_its_url_and_its_secret(missing, variable):
+    with pytest.raises(SettingsError, match=f"^{variable} is not set"):
         create_app(replace(settings_for("postgresql://coach_owner@127.0.0.1:1/none"), **{missing: None}))
 
 
@@ -143,7 +219,7 @@ async def test_a_database_connection_error_is_answered_500_so_telegram_redeliver
 async def test_health_gives_the_content_version_and_503_without_the_database(pool, content):
     async with running(pool) as (app, client, _):
         r = await client.get("/health")
-        assert (r.status_code, r.json()) == (200, {"ok": True, "content_version": content.version})
+        assert (r.status_code, r.json()) == (200, {"ok": True, "content_version": content.version, "mode": "webhook"})
         await app.state.deps.pool.close()
         assert (await client.get("/health")).status_code == 503
 
@@ -157,3 +233,132 @@ async def test_the_drain_step_sends_a_row_the_worker_enqueued(pool, content):
     async with running(pool) as (app, _, session):
         assert await app.state.drain_step() == 1
         assert [(c.chat_id, c.text) for c in session.calls if isinstance(c, SendMessage)] == [(1001, "hello")]
+
+
+# Long polling: neither COACH_WEBHOOK_URL nor COACH_WEBHOOK_SECRET set
+# getMe's answer: the bot, with every capability aiogram's BotFullInfo requires set to false
+BOT_INFO = {
+    **{n: False for n, f in BotFullInfo.model_fields.items() if f.is_required() and f.annotation is bool},
+    **BOT,
+}
+
+
+class PollingSession(RecordingSession):
+    """A RecordingSession that answers getMe with the bot and getUpdates as Telegram does a long poll: the first call
+    gives ``updates``, every later one waits until it is cancelled. ``replied`` is set once a message is sent."""
+
+    def __init__(self, updates):
+        super().__init__()
+        self.updates = updates
+        self.replied = asyncio.Event()
+
+    async def make_request(self, bot, method, timeout=None):
+        if isinstance(method, GetMe):
+            return self.answer(bot, method, BOT_INFO)
+        if isinstance(method, GetUpdates):
+            if not self.updates:
+                self.calls.append(method)
+                await asyncio.Event().wait()  # never set: only a cancellation ends it
+            updates, self.updates = self.updates, []
+            return self.answer(bot, method, updates)
+        result = await super().make_request(bot, method, timeout)
+        if isinstance(method, SendMessage):
+            self.replied.set()
+        return result
+
+    def answer(self, bot, method, result):
+        self.calls.append(method)
+        parsed = self.check_response(bot, method, 200, json.dumps({"ok": True, "result": result})).result
+        self.results.append(parsed)
+        return parsed
+
+
+async def test_without_a_webhook_start_up_keeps_the_waiting_updates_and_starts_polling_once(pool, polled):
+    async with polling(pool, polled) as (app, _client, session, _stops):
+        startup = list(session.calls)
+        [(dp, bots, kwargs)] = polled.calls
+        [bot] = bots
+        assert dp is app.state.dp and bot is app.state.bot
+    assert [type(c) for c in startup] == [DeleteWebhook, SetMyCommands]
+    assert startup[0].drop_pending_updates is False
+    assert (kwargs["allowed_updates"], kwargs["handle_signals"], kwargs["close_bot_session"]) == (ALLOWED, False, False)
+    assert not any(isinstance(c, SetWebhook) for c in session.calls)
+
+
+@pytest.mark.parametrize("secret", [SECRET, None])
+async def test_polling_mode_has_no_webhook_route_and_nothing_runs(pool, polled, secret):
+    async with polling(pool, polled) as (_app, client, session, _stops):
+        start = len(session.calls)
+        r = await post(client, message(1, 1001, "/start"), secret=secret)
+        assert (r.status_code, session.calls[start:]) == (404, [])
+    async with pool.connection() as conn:
+        assert (await (await conn.execute("select count(*) as n from coach.learner")).fetchone())["n"] == 0
+
+
+async def test_health_names_the_polling_mode(pool, content, polled):
+    async with polling(pool, polled) as (_app, client, _session, _stops):
+        r = await client.get("/health")
+    assert (r.status_code, r.json()) == (200, {"ok": True, "content_version": content.version, "mode": "polling"})
+
+
+@pytest.mark.parametrize("mode", ["webhook", "polling"])
+async def test_one_info_line_at_start_up_names_the_mode_and_nothing_secret(pool, polled, caplog, mode):
+    caplog.set_level(logging.INFO, logger="coach.web.app")
+    settings = settings_for(pool.conninfo) if mode == "webhook" else polling_settings_for(pool.conninfo)
+    app = create_app(settings, session=RecordingSession(), clock=lambda: T0, stop_process=Stops())
+    async with app.router.lifespan_context(app):
+        records = [(r.levelno, r.getMessage()) for r in caplog.records if r.name == "coach.web.app"]
+    [(level, line)] = records
+    assert (level, mode in line) == (logging.INFO, True)
+    assert not any(secret in line for secret in (TOKEN, SECRET, pool.conninfo))
+
+
+async def test_polling_mode_drains_the_outbox_too(pool, content, polled):
+    lr = await make_learner(pool, content, tg_user_id=1001, chat_id=1001)
+    async with pool.connection() as conn:
+        await outbox.enqueue(
+            conn, lr.id, "notice", [Send(Screen("hello"))], learner_day=1, due_at=T0, expires_at=T0 + timedelta(days=1)
+        )
+    async with polling(pool, polled) as (app, _client, session, _stops):
+        assert await app.state.drain_step() == 1
+        assert [(c.chat_id, c.text) for c in session.calls if isinstance(c, SendMessage)] == [(1001, "hello")]
+
+
+async def test_polling_shut_down_ends_the_polling_and_leaves_the_webhook_alone(pool, polled):
+    async with polling(pool, polled) as (app, _client, session, stops):
+        start = len(session.calls)
+    task = app.state.polling_task
+    assert (task.done(), task.cancelled(), stops.count) == (True, True, 0)
+    assert not any(isinstance(c, (SetWebhook, DeleteWebhook)) for c in session.calls[start:])
+    assert app.state.drain_task.done()
+
+
+@pytest.mark.parametrize(
+    "error",
+    [pytest.param(None, id="returns"), pytest.param(TelegramNetworkError(GetMe(), "unreachable"), id="raises")],
+)
+async def test_polling_that_ends_by_itself_fails_the_health_check_and_stops_the_process(pool, polled, caplog, error):
+    polled.ends, polled.error = True, error
+    async with polling(pool, polled) as (app, client, _session, stops):
+        await asyncio.wait_for(app.state.polling_task, timeout=10)  # a guard against hanging, not a wait
+        r = await client.get("/health")
+        assert (r.status_code, r.json()["ok"], stops.count) == (503, False, 1)
+    assert stops.count == 1
+    assert any(r.name == "coach.web.app" and r.levelno >= logging.ERROR for r in caplog.records)
+
+
+async def test_real_long_polling_hands_an_update_to_a_handler_and_shuts_down_cleanly(pool, content):
+    await make_learner(pool, content, tg_user_id=1001, chat_id=1001)
+    session = PollingSession([message(1, 1001, "/today")])
+    stops = Stops()
+    app = create_app(polling_settings_for(pool.conninfo), session=session, clock=lambda: T0, stop_process=stops)
+    before = asyncio.all_tasks()
+    async with app.router.lifespan_context(app):
+        await asyncio.wait_for(session.replied.wait(), timeout=10)  # a guard against hanging, not a wait
+    sent = [c for c in session.calls if isinstance(c, SendMessage)]
+    assert {c.chat_id for c in sent} == {1001}
+    assert Ans(s=1, o=0).pack() in [b.callback_data for row in sent[-1].reply_markup.inline_keyboard for b in row]
+    polls = [c for c in session.calls if isinstance(c, GetUpdates)]
+    assert polls and all(c.allowed_updates == ALLOWED for c in polls)
+    assert (app.state.polling_task.done(), stops.count) == (True, 0)
+    assert asyncio.all_tasks() == before  # nothing the app started is left pending
