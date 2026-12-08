@@ -29,8 +29,8 @@ def test_every_text_is_a_non_empty_string_and_toasts_fit_telegram():
 @pytest.mark.parametrize(
     "name, fields",
     [
-        ("EXPLAIN_YOUR_CHOICE", {"option", "why"}),
-        ("EXPLAIN_OPTION_LINE", {"option", "why"}),
+        ("EXPLAIN_YOUR_CHOICE", {"why"}),
+        ("EXPLAIN_WRONG_OPTION", {"option"}),
         ("EXPLAIN_THEME", {"title"}),
         ("EXPLAIN_THEME_TERM", {"title", "term"}),
         ("EXPLAIN_GLOSS", {"gloss"}),
@@ -68,6 +68,20 @@ def test_button_labels_and_toasts_are_plain_text():  # Telegram reads neither as
 def test_the_recurring_action_buttons_lead_with_one_emoji(name):
     sign, label = getattr(texts_ru, name).split(" ", 1)
     assert sign and not sign.isalnum() and label[0].isalpha()
+
+
+@pytest.mark.parametrize(
+    "name, sign",
+    [
+        ("DAY_CARD_STREAK", "🥵"),
+        ("STREAK_NOTE_BROKEN", "🥵"),
+        ("DAY_CARD_FREEZES", "🥶"),
+        ("STREAK_NOTE_FREEZE", "🥶"),
+    ],
+)
+def test_the_streak_and_the_freezes_have_their_own_signs(name, sign):  # founder, 2026-12-08
+    assert getattr(texts_ru, name).split(" ", 1)[0] == sign
+    assert not any(old in getattr(texts_ru, n) for n in vars(texts_ru) if n.isupper() for old in ("🔥", "❄"))
 
 
 TEXTS = [name for name in vars(texts_ru) if name.isupper()]

@@ -197,6 +197,17 @@ async def test_he_may_declare_a1_to_c1_and_is_offered_the_test(harness):
     assert (await learner(harness.pool))["declared_level"] == 3
 
 
+async def test_the_know_button_names_the_levels_its_picker_offers(harness):
+    await harness.say(UID, "/start")
+    for data in (onb("greeting", "go"), onb("interests", "general")):
+        await tap(harness, data)
+    labels = {data: text for text, data in keyboard(await tap(harness, onb("interests", "done")))}
+    assert labels[onb("level", "know")] == texts_ru.LEVEL_KNOW
+    await tap(harness, onb("level", "know"))
+    offered = [Onb.unpack(data).v for data in harness.last(UID).buttons]
+    assert texts_ru.LEVEL_KNOW.endswith(f"({offered[0]}–{offered[-1]})")  # A1–C1
+
+
 @pytest.mark.parametrize("taps", [[("level", "unsure")], [("level", "know"), ("declared", "B1"), ("check", "1")]])
 async def test_the_paths_with_the_test_go_through_the_placement(harness, taps):
     await to_level(harness)

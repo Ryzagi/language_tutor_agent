@@ -1,4 +1,5 @@
 import html
+import re
 
 import pytest
 
@@ -13,8 +14,9 @@ from tests.shell.telegram_html import assert_telegram_html
 SENTENCE, FULL = "I ___ here since May & <then>.", "I have lived here since May & <then>."
 QUOTED = "<blockquote>I <b>_____</b> here since May &amp; &lt;then&gt;.</blockquote>"  # the gap in bold
 CORRECT = "<blockquote><b>I <u>have lived</u> here since May &amp; &lt;then&gt;.</b></blockquote>"  # the gap filled
-AGAIN = f"<i>{html.escape(FULL)}</i>"  # the correct sentence once more, above the counter
 COUNTER = texts_ru.COUNTER_UP.format(bar=markup.bar(9, 15), counter=9, top=15)
+TITLE = html.escape("Present Perfect <since>")
+THEME = texts_ru.EXPLAIN_THEME_TERM.format(title=TITLE, term="present perfect")  # at B1, explain()'s default
 KIND_LABELS = {
     ExerciseKind.FILL_GAP: texts_ru.KIND_FILL_GAP,
     ExerciseKind.PICK_WORD: texts_ru.KIND_PICK_WORD,
@@ -76,20 +78,32 @@ def explain(chosen: int | None, exercise: Exercise | None = None, **overrides) -
     return explanation_screen(exercise or ex(), chosen, **kwargs).text
 
 
-def folded(text: str) -> str:
-    return text.split("<blockquote expandable>")[1].split("</blockquote>")[0]
+def parts(text: str) -> list[str]:
+    return text.split("\n\n")
 
 
 def why(o: Option, lang: str) -> str:
     return html.escape(o.why_ru if lang == "ru" else o.why_en)
 
 
-def line(o: Option, lang: str = "ru") -> str:
-    return texts_ru.EXPLAIN_OPTION_LINE.format(option=html.escape(o.text), why=why(o, lang))
+def crossed(o: Option) -> str:
+    """A wrong option in its own quote behind a cross, with no «» around it."""
+    return f"<blockquote>❌ {html.escape(o.text)}</blockquote>"
+
+
+def other(o: Option, lang: str = "ru") -> str:
+    """The part of a wrong option he did not choose: its quote, its explanation under it as plain text."""
+    return f"{crossed(o)}\n{why(o, lang)}"
 
 
 def choice(o: Option, lang: str = "ru") -> str:
-    return texts_ru.EXPLAIN_YOUR_CHOICE.format(option=html.escape(o.text), why=why(o, lang))
+    """The part of his own wrong choice: its quote, then why it is wrong, named as his."""
+    return f"{crossed(o)}\n{texts_ru.EXPLAIN_YOUR_CHOICE.format(why=why(o, lang))}"
+
+
+def visible(text: str) -> str:
+    """The text a reader sees: the tags left out."""
+    return re.sub(r"<[^>]+>", "", text)
 
 
 def lettered(options) -> list[str]:
@@ -169,50 +183,61 @@ def test_the_question_of_every_kind_under_its_label(kind, options, level):
 
 
 @pytest.mark.parametrize("chosen, verdict", [(0, texts_ru.EXPLAIN_RIGHT), (None, texts_ru.EXPLAIN_DONT_KNOW)])
-def test_right_and_dont_know_show_every_wrong_option_folded(chosen, verdict):
+def test_right_and_dont_know_show_every_wrong_option_in_its_own_quote(chosen, verdict):
     text = explain(chosen)
-    assert text.split("\n")[:3] == [verdict, CORRECT, why(SHORT[0], "ru")]
-    assert not any(choice(o) in text for o in SHORT)
-    assert folded(text) == "\n".join([texts_ru.EXPLAIN_OTHERS, *(line(o) for o in SHORT[1:])])
+    assert parts(text) == [THEME, "\n".join([verdict, CORRECT, why(SHORT[0], "ru")]), *(other(o) for o in SHORT[1:])]
+    assert "<blockquote expandable>" not in text  # nothing is folded
 
 
-def test_a_wrong_answer_says_which_rule_his_choice_breaks():
-    text = explain(2)
-    assert text.split("\n")[:3] == [texts_ru.EXPLAIN_WRONG, CORRECT, why(SHORT[0], "ru")]
-    assert choice(SHORT[2]) in text.split("\n")
-    assert folded(text) == "\n".join([texts_ru.EXPLAIN_OTHERS, line(SHORT[1]), line(SHORT[3])])
+@pytest.mark.parametrize("chosen, others", [(1, (2, 3)), (2, (1, 3)), (3, (1, 2))])
+def test_a_wrong_answer_shows_his_choice_first_then_the_other_wrong_options_in_order(chosen, others):
+    text = explain(chosen)
+    assert parts(text) == [
+        THEME,
+        "\n".join([texts_ru.EXPLAIN_WRONG, CORRECT, why(SHORT[0], "ru")]),
+        choice(SHORT[chosen]),
+        *(other(SHORT[i]) for i in others),
+    ]
 
 
 def test_english_explanations_take_the_english_lines():
     text = explain(1, explain_lang="en")
-    assert why(SHORT[0], "en") in text.split("\n") and choice(SHORT[1], "en") in text.split("\n")
-    assert folded(text) == "\n".join([texts_ru.EXPLAIN_OTHERS, line(SHORT[2], "en"), line(SHORT[3], "en")])
+    assert parts(text)[1:] == [
+        "\n".join([texts_ru.EXPLAIN_WRONG, CORRECT, why(SHORT[0], "en")]),
+        choice(SHORT[1], "en"),
+        other(SHORT[2], "en"),
+        other(SHORT[3], "en"),
+    ]
     assert "ru why" not in text
 
 
 @pytest.mark.parametrize("counter", [COUNTER, None])
-def test_the_correct_sentence_comes_again_and_the_counter_last(counter):
-    lines = explain(0, counter_line=counter).split("\n")
-    tail = [AGAIN, *([counter] if counter else [])]
-    assert lines[-len(tail) :] == tail
-    assert lines.count(AGAIN) == 1 and lines.count(CORRECT) == 1
+def test_the_counter_line_is_the_first_row_and_the_theme_follows_it(counter):
+    text = explain(2, counter_line=counter)
+    assert parts(text)[0] == (f"{counter}\n{THEME}" if counter else THEME)  # with no counter, the theme opens it
+    assert text.count(COUNTER) == (1 if counter else 0)
+
+
+@pytest.mark.parametrize("chosen", [0, 2, None], ids=["right", "wrong", "dont_know"])
+@pytest.mark.parametrize("options", [SHORT, LONG], ids=["short", "long"])
+def test_the_correct_sentence_appears_exactly_once(options, chosen):
+    text = explain(chosen, ex(options, gloss="tenant"), counter_line=COUNTER)
+    assert visible(text).count(html.escape(FULL)) == 1  # in its quote, never repeated at the end
+    assert "<i>" not in text
 
 
 @pytest.mark.parametrize("level, term", [(Level.A2, False), (Level.B1, True)])
 def test_the_theme_is_named_once_with_the_english_term_from_b1(level, term):
     text = explain(0, level=level)
-    title = html.escape("Present Perfect <since>")
-    named = (
-        texts_ru.EXPLAIN_THEME_TERM.format(title=title, term="present perfect")
-        if term
-        else texts_ru.EXPLAIN_THEME.format(title=title)
-    )
-    assert named in text.split("\n") and text.count(title) == 1
+    named = THEME if term else texts_ru.EXPLAIN_THEME.format(title=TITLE)
+    assert named in text.split("\n") and text.count(TITLE) == 1
 
 
-def test_a_glossed_word_is_explained():
-    text = explain(0, ex(gloss="tenant - someone who rents <a flat>"))
-    assert texts_ru.EXPLAIN_GLOSS.format(gloss="tenant - someone who rents &lt;a flat&gt;") in text.split("\n")
+@pytest.mark.parametrize("chosen", [0, 2, None], ids=["right", "wrong", "dont_know"])
+def test_a_glossed_word_is_explained_last(chosen):
+    text = explain(chosen, ex(gloss="tenant - someone who rents <a flat>"))
+    assert parts(text)[-1] == texts_ru.EXPLAIN_GLOSS.format(gloss="tenant - someone who rents &lt;a flat&gt;")
+    assert parts(explain(chosen))[-1] == other(SHORT[3])  # without a gloss the last wrong option ends the card
 
 
 @pytest.mark.parametrize("kind", list(ExerciseKind))
@@ -222,22 +247,19 @@ def test_the_explanation_of_every_kind_in_its_fixed_shape(kind, options, level):
     text = explain(2, ex(options, kind=kind, gloss="tenant <a flat>"), level=level, counter_line=COUNTER)
     # the right long option does not fill the gap to give the full sentence: it is shown bold, nothing underlined
     correct = CORRECT if options is SHORT else f"<blockquote><b>{html.escape(FULL)}</b></blockquote>"
-    title = html.escape("Present Perfect <since>")
-    theme = (
-        texts_ru.EXPLAIN_THEME_TERM.format(title=title, term="present perfect")
-        if level is Level.B1
-        else texts_ru.EXPLAIN_THEME.format(title=title)
-    )
-    others = "\n".join([texts_ru.EXPLAIN_OTHERS, line(options[1]), line(options[3])])
+    theme = THEME if level is Level.B1 else texts_ru.EXPLAIN_THEME.format(title=TITLE)
     assert text == "\n\n".join(
         [
+            f"{COUNTER}\n{theme}",
             "\n".join([texts_ru.EXPLAIN_WRONG, correct, why(options[0], "ru")]),
-            choice(options[2]),
-            f"<blockquote expandable>{others}</blockquote>",
-            "\n".join([theme, texts_ru.EXPLAIN_GLOSS.format(gloss="tenant &lt;a flat&gt;")]),
-            f"{AGAIN}\n{COUNTER}",
+            f"<blockquote>❌ {html.escape(options[2].text)}</blockquote>\n"
+            + texts_ru.EXPLAIN_YOUR_CHOICE.format(why=why(options[2], "ru")),
+            f"<blockquote>❌ {html.escape(options[1].text)}</blockquote>\n{why(options[1], 'ru')}",
+            f"<blockquote>❌ {html.escape(options[3].text)}</blockquote>\n{why(options[3], 'ru')}",
+            texts_ru.EXPLAIN_GLOSS.format(gloss="tenant &lt;a flat&gt;"),
         ]
     )
+    assert "«" not in text and "»" not in text
     assert_telegram_html(text)
 
 

@@ -1,6 +1,7 @@
 """The profile (§17): his interests, questions a day, daily time and zone, his level set by hand or a retake of the
-test, the language of explanations, repeat or drop per finished theme, a pause, and deleting his data (Task 31). Also
-the choices of the three-missed-days notice and his answer to the English explanations offer (§14).
+test, the language of explanations, repeat or drop per finished theme, the end of a pause, and deleting his data
+(Task 31). It offers no pause: that comes only from the three-missed-days notice, whose choices are here too, with his
+answer to the English explanations offer (§14).
 
 A screen of the profile itself is edited into the tapped message when there is one; a confirmation is a new message.
 A tap with a key or value the profile does not list, one that would change nothing, or one the engine refuses is an
@@ -230,7 +231,8 @@ async def _pause(tx: LearnerTx, now: datetime, paused: bool) -> list[Out]:
 
 
 def _profile_screen(tx: LearnerTx) -> Screen:
-    """His settings, one per line, and the profile's buttons, one to a row."""
+    """His settings, one per line, and the profile's buttons, one to a row: the end of a pause only while he is paused,
+    and never a pause (§17)."""
     learner, nb = tx.learner, _nb(tx)
     assert learner.local_time is not None and learner.zone is not None, "a learner past onboarding has both"
     labels = [_interest_label(learner, name) for name in learner.interests]
@@ -249,10 +251,7 @@ def _profile_screen(tx: LearnerTx) -> Screen:
         notes.append(texts_ru.PROFILE_PAUSED_LINE)
     if notes:
         text = "\n\n".join([text, "\n".join(notes)])
-    if nb.paused:
-        pause = _button(texts_ru.PROFILE_BUTTON_RESUME, "pause", "0")
-    else:
-        pause = _button(texts_ru.PROFILE_BUTTON_PAUSE, "pause", "1")
+    resume = [_button(texts_ru.PROFILE_BUTTON_RESUME, "pause", "0")] if nb.paused else []
     items = [
         _button(texts_ru.PROFILE_BUTTON_INTERESTS, "int", _MENU),
         _button(texts_ru.PROFILE_BUTTON_QUESTIONS, "q", _MENU),
@@ -262,7 +261,7 @@ def _profile_screen(tx: LearnerTx) -> Screen:
         _button(texts_ru.PROFILE_BUTTON_RETAKE, "retake", "1"),
         _button(texts_ru.PROFILE_BUTTON_LANG, "lang", _MENU),
         _button(texts_ru.PROFILE_BUTTON_FINISHED, "fin", _MENU),
-        pause,
+        *resume,
         Button(texts_ru.PROFILE_BUTTON_DELETE, Misc(k="del", v="ask").pack()),
     ]
     return Screen(text, tuple((item,) for item in items))

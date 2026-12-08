@@ -64,6 +64,11 @@ def _why(option: Option, explain_lang: str) -> str:
     return html.escape(option.why_en if explain_lang == "en" else option.why_ru)
 
 
+def _crossed(option: Option, why: str) -> str:
+    """A wrong option in a quote of its own behind a cross, and ``why`` (HTML already) under it as plain text."""
+    return "\n".join([markup.quote(texts_ru.EXPLAIN_WRONG_OPTION.format(option=html.escape(option.text))), why])
+
+
 def explanation_screen(
     ex: Exercise,
     chosen: int | None,
@@ -75,9 +80,10 @@ def explanation_screen(
     serial: int,
     extras_due: bool,
 ) -> Screen:
-    """The explanation after an answer: the verdict, the correct sentence in bold, the words that fill its gap
-    underlined, and why it is right; for a wrong answer the rule his choice breaks; every other wrong option folded;
-    the theme and a glossed word; the correct sentence again and ``counter_line`` (interface text, placed as given).
+    """The explanation after an answer: ``counter_line`` (interface text, placed as given) over the theme; the
+    verdict, the correct sentence in bold, the words that fill its gap underlined, and why it is right; every wrong
+    option in its own quote behind a cross with why it is wrong under it, his own wrong choice first and named as his,
+    the others in option order; last a glossed word. The correct sentence is shown once and nothing is folded.
     ``chosen`` is the option index, None for "I don't know"."""
     right = next(o for o in ex.options if o.right)
     mine = None if chosen is None else ex.options[chosen]
@@ -87,25 +93,21 @@ def explanation_screen(
         verdict = texts_ru.EXPLAIN_RIGHT
     else:
         verdict = texts_ru.EXPLAIN_WRONG
-    correct = markup.quote(markup.correct_sentence(ex.sentence, ex.full_sentence, right.text))
-    parts = ["\n".join([verdict, correct, _why(right, explain_lang)])]
-    if mine is not None and not mine.right:
-        parts.append(texts_ru.EXPLAIN_YOUR_CHOICE.format(option=html.escape(mine.text), why=_why(mine, explain_lang)))
-    others = [
-        texts_ru.EXPLAIN_OPTION_LINE.format(option=html.escape(o.text), why=_why(o, explain_lang))
-        for i, o in enumerate(ex.options)
-        if not o.right and i != chosen
-    ]
-    parts.append(markup.quote("\n".join([texts_ru.EXPLAIN_OTHERS, *others]), expandable=True))
     title = html.escape(theme_title)
     if level >= Level.B1 and ex.term_en:
-        theme = [texts_ru.EXPLAIN_THEME_TERM.format(title=title, term=html.escape(ex.term_en))]
+        theme = texts_ru.EXPLAIN_THEME_TERM.format(title=title, term=html.escape(ex.term_en))
     else:
-        theme = [texts_ru.EXPLAIN_THEME.format(title=title)]
+        theme = texts_ru.EXPLAIN_THEME.format(title=title)
+    correct = markup.quote(markup.correct_sentence(ex.sentence, ex.full_sentence, right.text))
+    parts = [
+        "\n".join([*([counter_line] if counter_line else []), theme]),
+        "\n".join([verdict, correct, _why(right, explain_lang)]),
+    ]
+    if mine is not None and not mine.right:
+        parts.append(_crossed(mine, texts_ru.EXPLAIN_YOUR_CHOICE.format(why=_why(mine, explain_lang))))
+    parts += [_crossed(o, _why(o, explain_lang)) for i, o in enumerate(ex.options) if not o.right and i != chosen]
     if ex.gloss:
-        theme.append(texts_ru.EXPLAIN_GLOSS.format(gloss=html.escape(ex.gloss)))
-    parts.append("\n".join(theme))
-    parts.append("\n".join([f"<i>{html.escape(ex.full_sentence)}</i>", *([counter_line] if counter_line else [])]))
+        parts.append(texts_ru.EXPLAIN_GLOSS.format(gloss=html.escape(ex.gloss)))
     first = [Button(texts_ru.BUTTON_NEXT, Next().pack())]
     if extras_due:
         first.append(Button(texts_ru.BUTTON_LATER, Later().pack()))

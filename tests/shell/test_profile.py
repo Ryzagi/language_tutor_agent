@@ -58,10 +58,26 @@ async def test_show_lists_every_item(pool, content, contents, paused, pending):
     async with learner_tx(pool, contents, TG, T0) as tx:
         (menu,) = await profile.show(tx)
     items = [("int", "menu"), ("q", "menu"), ("time", "menu"), ("tz", "p1"), ("lvl", "menu"), ("retake", "1")]
-    items += [("lang", "menu"), ("fin", "menu"), ("pause", "0" if paused else "1")]
+    items += [("lang", "menu"), ("fin", "menu"), *([("pause", "0")] if paused else [])]  # §17: no pause, its end
     assert datas(menu) == [*(Prof(k=k, v=v).pack() for k, v in items), Misc(k="del", v="ask").pack()]  # §17
     assert (texts_ru.PROFILE_PENDING.format(n=5) in menu.screen.text) is (pending == 5)
     assert (texts_ru.PROFILE_PAUSED_LINE in menu.screen.text) is paused
+
+
+@pytest.mark.parametrize("paused", [False, True])
+async def test_the_profile_offers_no_pause_and_a_paused_learner_can_resume(pool, content, contents, paused):
+    # §17 (founder, 2026-12-08): with a streak and freezes, stopping is not one easy tap in the profile
+    await make_learner(pool, content, nb=replace(new_notebook(Level.B1, content.tmap), paused=paused))
+    async with learner_tx(pool, contents, TG, T0) as tx:
+        (menu,) = await profile.show(tx)
+    assert isinstance(menu, Send)
+    shown = [(button.data, button.text) for row in menu.screen.rows for button in row]
+    assert Prof(k="pause", v="1").pack() not in [data for data, _ in shown]
+    assert texts_ru.MISSED_PAUSE not in [text for _, text in shown]
+    assert ((Prof(k="pause", v="0").pack(), texts_ru.PROFILE_BUTTON_RESUME) in shown) is paused
+    if paused:
+        outs, tx = await act(pool, contents, T0, profile.choose, "pause", "0")
+        assert outs[0] == Send(Screen(texts_ru.PROFILE_RESUMED)) and not tx.nb.paused
 
 
 async def test_interests_toggle_and_one_always_stays(pool, content, contents):
