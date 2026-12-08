@@ -282,3 +282,13 @@ async def test_the_loader_takes_exactly_one_pack(pool, content, tmp_path, flags)
 def test_the_loader_refuses_a_remote_database_for_the_demo_too(tmp_path):
     done = run_loader(tmp_path, "--demo", COACH_DATABASE_URL="postgresql://u@db.example.invalid:5432/postgres")
     assert done.returncode == 2 and "--allow-remote" in done.stderr  # refused before any connection
+
+
+def test_no_english_sentence_or_option_holds_a_long_dash():
+    """The founder's eye (2026-12-08): a long dash inside an English sentence looks wrong in a question. Russian text
+    keeps its dashes, so a text with Cyrillic letters (a cue, a meaning, a sentence with its translation) is left
+    alone."""
+    shown = [(e.key, text) for e in EXERCISES for text in (e.sentence, e.full_sentence, *(o.text for o in e.options))]
+    shown += [(q.item.id, text) for q in PLACEMENT for text in (q.sentence, *(o.text for o in q.options))]
+    english = [(key, text) for key, text in shown if not any("а" <= ch.lower() <= "я" or ch in "ёЁ" for ch in text)]
+    assert [(key, text) for key, text in english if "—" in text or "–" in text] == []
