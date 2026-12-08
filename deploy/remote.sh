@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # The deploy's steps on the server, run by .github/workflows/deploy.yml over SSH:
 #
-#   bash remote.sh <deploy folder> <image reference> <registry user>     with the registry token on stdin
+#   bash remote.sh <deploy folder> <image reference> <registry user> <image digest>     the registry token on stdin
 #
 # The workflow has copied deploy/compose.yaml into the deploy folder as compose.next.yaml, and this script beside it.
-# The script pulls the image, waits until the database has every migration the image ships, starts the new version
+# The script pulls the image by its digest, so that it runs exactly what the workflow built even if the tag was pushed
+# again meanwhile, waits until the database has every migration the image ships, starts the new version
 # and waits for it to become healthy; when it does not, it puts the previous version back. compose.yaml and
 # running-image always describe the version that runs. The script never reads, prints or changes .env: docker compose
 # hands it to the containers. It prints nothing secret either, as its output lands in the workflow's public log.
@@ -20,10 +21,12 @@ fail() {
   exit 1
 }
 
-[ $# -eq 3 ] || fail "usage: remote.sh <deploy folder> <image reference> <registry user>, the registry token on stdin"
+[ $# -eq 4 ] ||
+  fail "usage: remote.sh <deploy folder> <image reference> <registry user> <image digest>, the registry token on stdin"
 deploy_path=$1
 image=$2
 registry_user=$3
+digest=$4
 registry=${image%%/*}
 repository=${image%:*}
 
@@ -42,9 +45,13 @@ trap 'rm -rf "$docker_config"' EXIT
 printf '%s\n' "$registry_token" |
   DOCKER_CONFIG=$docker_config docker login "$registry" --username "$registry_user" --password-stdin >/dev/null
 unset registry_token
-echo "pulling $image"
-DOCKER_CONFIG=$docker_config docker pull --quiet "$image"
+echo "pulling $image ($digest)"
+DOCKER_CONFIG=$docker_config docker pull --quiet "$repository@$digest"
 DOCKER_CONFIG=$docker_config docker logout "$registry" >/dev/null
+# From here on the image goes by its tag, which on this server names the content just pulled by digest; compose
+# never pulls (the image is here), so nothing pushed to the registry later can take its place.
+docker tag "$repository@$digest" "$image"
+docker image rm "$repository@$digest" >/dev/null 2>&1 || true # drop the digest's name; the tag keeps the image
 
 # Supabase applies the migrations when master changes, maybe later than this runs: the check waits for them.
 IMAGE=$image docker compose -f compose.next.yaml run --rm --no-deps -T worker \

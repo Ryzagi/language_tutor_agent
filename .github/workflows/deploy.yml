@@ -1,7 +1,7 @@
 name: Deploy
 
 # A push to master whose checks pass goes to the server: the image of that commit is built and pushed to ghcr.io, then
-# deploy/remote.sh starts it on the server over SSH. deploy/server-setup.md is the one-time setup. GitHub starts a
+# deploy/remote.sh pulls exactly that image (by its digest) and starts it on the server over SSH. deploy/server-setup.md is the one-time setup. GitHub starts a
 # workflow_run workflow only from the default branch, so this file acts once it is on master.
 
 on:
@@ -16,25 +16,32 @@ on:
         required: false
         default: ""
 
+# Each job names what its token may do: only the build may write the image, and the token handed to the server for its
+# pull can only read.
 permissions:
   contents: read
-  packages: write
 
 # One deploy at a time; a deploy in progress is never cancelled.
 concurrency:
   group: deploy
   cancel-in-progress: false
 
+env:
+  COMMIT: ${{ github.event.workflow_run.head_sha || inputs.commit || github.sha }}
+
 jobs:
-  deploy:
+  build:
     # By hand, or after a CI run that passed for a push to master (not for a pull request).
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env:
-      COMMIT: ${{ github.event.workflow_run.head_sha || inputs.commit || github.sha }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
     steps:
       - name: Check the commit
         run: |
@@ -55,6 +62,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/build-push-action@v7
+        id: push
         with:
           context: . # the checkout of COMMIT; the git context would be the default branch's head
           push: true
@@ -62,6 +70,28 @@ jobs:
           labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: read # the token handed to the server can pull the image and nothing else
+    env:
+      DIGEST: ${{ needs.build.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.COMMIT }}
+          persist-credentials: false
+      - name: Name the image
+        run: |
+          if ! [[ $DIGEST =~ ^sha256:[0-9a-f]{64}$ ]]; then
+            echo "::error::The build gave no image digest, so there is nothing certain to deploy"
+            exit 1
+          fi
+          echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}:$COMMIT" >> "$GITHUB_ENV"
 
       # A secret cannot be read in a job-level `if`: this step tells the steps below whether there is a server.
       - name: Check the deploy secrets
@@ -139,7 +169,7 @@ jobs:
         if: steps.target.outputs.ready == 'true'
         env:
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }} # the job's own token, for the server's pull only
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }} # this job's token, which can only read packages
         run: |
           path=${DEPLOY_PATH:-pocket-coach}
           staged="$RUNNER_TEMP/deploy"
@@ -147,7 +177,7 @@ jobs:
           cp deploy/compose.yaml "$staged/compose.next.yaml"
           cp deploy/remote.sh "$staged/remote.sh"
           scp -F "$SSH_CONFIG" -q "$staged/compose.next.yaml" "$staged/remote.sh" "deploy-target:$path/"
-          remote=$(printf '%q ' bash "$path/remote.sh" "$path" "$IMAGE" "$GITHUB_ACTOR")
+          remote=$(printf '%q ' bash "$path/remote.sh" "$path" "$IMAGE" "$GITHUB_ACTOR" "$DIGEST")
           printf '%s\n' "$REGISTRY_TOKEN" | ssh -F "$SSH_CONFIG" deploy-target "$remote"
 
       - name: Remember the server's host key
