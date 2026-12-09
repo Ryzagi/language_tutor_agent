@@ -48,11 +48,12 @@ def plan_orders(info: ThemeInfo, count: int, interests: Sequence[str], seed: int
     that differs by at most one, and which mistakes meet in one order changes from lap to lap.
 
     Every ``CONTRAST_EVERY``-th order is a contrast when the notes hold a contrast entry, and it holds the tag of one,
-    so that the writer can make that mistake's wrong option the contrast form. The entries take turns, and the tag of
-    the entry whose turn it is takes the place of the last tag dealt to an order that holds no entry's tag (see
-    ``_contrasts``). A contrast order moves at most one use from one tag to another, so over the finished list any two
-    mistakes are used a number of times that differs by at most one plus twice the number of contrast orders. The seed
-    sets where the kinds start, how the laps are shuffled and which entry has the first turn.
+    so that the writer can make that mistake's wrong option the contrast form. The entries take turns, one to each
+    contrast order: the tag whose turn it is goes into the order, in place of the last tag dealt when the order does
+    not hold it already (see ``_contrast_hands``). So a list with at least as many contrast orders as entries uses every
+    entry. A contrast order moves at most one use from one tag to another, so over the finished list any two mistakes
+    are used a number of times that differs by at most one plus twice the number of contrast orders. The seed sets where
+    the kinds start, how the laps are shuffled and which entry has the first turn.
 
     Raises ValueError for a theme without notes, no interests, an interest that is not one of ``INTERESTS``, a negative
     ``count``, notes with fewer different tags than an order has wrong options, or a contrast entry whose tag is on
@@ -89,7 +90,7 @@ def plan_orders(info: ThemeInfo, count: int, interests: Sequence[str], seed: int
     sentences = count // PICK_SENTENCE_SHARE if easy else count  # from B1, as many as take their turn
     hands = _deal(tags, wrong, count, rng)
     if tied:  # drawn after the dealing, which stays the same with entries or without
-        hands = _contrasts(hands, tied, rng.randrange(len(tied)))
+        hands = _contrast_hands(hands, tied, rng.randrange(len(tied)))
     return [
         Order(
             info.theme.id,
@@ -133,20 +134,15 @@ def _deal(tags: Sequence[str], wrong: int, count: int, rng: random.Random) -> li
     return [tuple(line[n * wrong : (n + 1) * wrong]) for n in range(count)]
 
 
-def _contrasts(hands: Sequence[tuple[str, ...]], tied: Sequence[str], first: int) -> list[tuple[str, ...]]:
+def _contrast_hands(hands: Sequence[tuple[str, ...]], tied: Sequence[str], first: int) -> list[tuple[str, ...]]:
     """``hands`` with every ``CONTRAST_EVERY``-th one holding one of the ``tied`` tags, those of the contrast entries.
-    The entries take turns, beginning with ``tied[first]``. A hand that holds the tag whose turn it is keeps it, and the
-    turn passes on; a hand that holds none of the tags takes that tag in place of its last one, and the turn passes on;
-    a hand that holds only another entry's tag is left as it is, and the turn stays for the next contrast."""
+    The entries take turns, beginning with ``tied[first]``, one turn to each such hand: the tag whose turn it is goes
+    into the hand, in place of its last tag when the hand does not hold it already."""
     contrasted = list(hands)
-    turn = first
-    for n in range(CONTRAST_EVERY - 1, len(hands), CONTRAST_EVERY):
+    for turn, n in enumerate(range(CONTRAST_EVERY - 1, len(hands), CONTRAST_EVERY), first):
         hand, tag = hands[n], tied[turn % len(tied)]
-        if tag in hand:
-            turn += 1
-        elif not any(other in hand for other in tied):
+        if tag not in hand:
             contrasted[n] = (*hand[:-1], tag)  # not in the hand, so the hand's tags still differ
-            turn += 1
     return contrasted
 
 

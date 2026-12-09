@@ -126,6 +126,17 @@ def test_a_contrast_order_asking_for_a_meaning_sets_meanings_against_each_other(
     prompt = write_prompt(order_for(info, ExerciseKind.PICK_MEANING, contrast=True), info)
     assert f"The wrong option that carries {entry.tag} is the meaning the sentence would have with" in prompt
     assert f"{entry.form} itself" not in prompt and "The right option is the meaning" in prompt
+    first, second, *_rest = (mistake.tag for mistake in info.notes.mistakes)
+    entries = (Contrast("the past continuous", first), Contrast("used to + verb", second))
+    two = info_with_notes(content, THEME, contrast=entries)
+    both = write_prompt(order_for(two, ExerciseKind.PICK_MEANING, contrast=True), two)
+    for entry in entries:
+        assert (
+            f"The wrong option that carries {entry.tag} is the meaning the sentence would have with {entry.form}"
+            in both
+        )
+    assert "competes with the past continuous and with used to + verb." in both
+    assert "where reading the theme's form as any of these forms is a real temptation" in both
 
 
 def test_an_order_that_is_not_a_contrast_gets_no_contrast_block(content):
@@ -312,6 +323,10 @@ UNFIT = {
     "a mistake the notes do not hold": lambda info, order: (info, replace(order, mistakes=("no-such-tag",))),
     "a contrast with no contrast form": lambda info, order: (
         replace(info, notes=replace(info.notes, contrast=())),
+        replace(order, contrast=True),
+    ),
+    "a contrast entry with an empty form": lambda info, order: (
+        replace(info, notes=replace(info.notes, contrast=(Contrast(" ", order.mistakes[0]),))),
         replace(order, contrast=True),
     ),
 }

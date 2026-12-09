@@ -72,6 +72,10 @@ REFUSED: dict[str, tuple[str, Callable[[Content], Case]]] = {  # what the error 
         "two contrast entries to the tag 'ps-for-pp'",
         lambda c: contrasting(c, "ps-for-pp", "ps-for-pp"),
     ),
+    "empty-contrast-form": (
+        "a contrast entry with an empty form",
+        lambda c: (THEME, replace(notes_for(c, THEME), contrast=(Contrast("  ", "ps-for-pp"),)), {}),
+    ),
     "retired-theme": ("not a live theme", lambda c: (LAST_THEME, notes_for(c, LAST_THEME), {})),
     "no-such-theme": ("not a live theme", lambda c: ("zz-no-such-theme", notes_for(c, THEME), {})),
 }

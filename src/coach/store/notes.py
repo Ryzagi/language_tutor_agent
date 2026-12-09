@@ -3,8 +3,8 @@ field names, and read back by ``load_content``.
 
 ``set_notes`` keeps the notes consistent with the map: every mistake names a tag the theme may use (its own, or one a
 live theme of its level or lower owns), or a new tag the notes bring into the map, owned by the theme. It keeps them
-consistent in themselves too: each contrast entry names the tag of one of the notes' mistakes, and no other entry names
-that tag."""
+consistent in themselves too: each contrast entry names a form and the tag of one of the notes' mistakes, and no other
+entry names that tag."""
 
 import re
 from collections.abc import Mapping, Sequence
@@ -47,7 +47,7 @@ async def set_notes(
     before, and bring ``new_tags`` (tag -> family) into the map, owned by the theme, in one transaction; return the
     content as stored. A new tag raises the map version, with a snapshot of the new map, as a content load does, and the
     content version by one; a later load keeps it (origin 'notes'). Raises ``NotesError`` for notes the map cannot
-    hold, or whose contrast entries do not each name a mistake of their own; nothing is written then."""
+    hold, or whose contrast entries do not each name a form and a mistake of their own; nothing is written then."""
     async with conn.transaction():
         # Held to the commit, as a content load holds it, so a load and new tags are stored one after the other.
         meta = (
@@ -99,6 +99,8 @@ def _check(content: Content, theme_id: str, notes: WriterNotes, new_tags: Mappin
         seen.add(mistake.tag)
     tied: set[str] = set()
     for entry in notes.contrast:
+        if not entry.form.strip():
+            raise NotesError(f"the notes of theme {theme_id!r} hold a contrast entry with an empty form")
         if entry.tag not in seen:
             raise NotesError(
                 f"the contrast entry {entry.form!r} of theme {theme_id!r} names the tag {entry.tag!r}, which none of"

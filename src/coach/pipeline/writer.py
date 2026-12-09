@@ -299,7 +299,8 @@ def write_prompt(order: Order, info: ThemeInfo, avoid: Sequence[str] = (), feedb
     ``FAULT_ADVICE`` with its advice.
 
     Raises ValueError for an order the theme's notes cannot serve: a theme without notes or another theme than the
-    order's, a mistake the notes do not hold, or a contrast order none of whose mistakes is a contrast entry's tag."""
+    order's, a mistake the notes do not hold, or a contrast order none of whose mistakes is a contrast entry's tag or
+    that names a contrast entry with an empty form."""
     notes = _notes_serving(order, info)
     mistakes = {mistake.tag: mistake for mistake in notes.mistakes}
     level, card = info.theme.level, info.rule_card_ru
@@ -322,7 +323,7 @@ def write_prompt(order: Order, info: ThemeInfo, avoid: Sequence[str] = (), feedb
         *(line for number, tag in enumerate(order.mistakes, 1) for line in _mistake_lines(number, mistakes[tag])),
         "",
         *_both_fine_lines(notes.both_fine),
-        *(_contrast_lines(order.kind, _contrasts(order, notes)) if order.contrast else []),
+        *(_contrast_lines(order.kind, _ordered_contrasts(order, notes)) if order.contrast else []),
         "",
         f"Interest: {INTEREST_BRIEF[order.interest]}.",
         *(
@@ -373,10 +374,14 @@ def _notes_serving(order: Order, info: ThemeInfo) -> WriterNotes:
     unknown = [tag for tag in order.mistakes if tag not in {mistake.tag for mistake in notes.mistakes}]
     if unknown:
         raise ValueError(f"the notes of the theme {theme_id!r} hold no mistake tagged {', '.join(map(repr, unknown))}")
-    if order.contrast and not _contrasts(order, notes):
-        raise ValueError(
-            f"a contrast order, but none of its mistakes is the tag of a contrast entry of the theme {theme_id!r}"
-        )
+    if order.contrast:
+        contrasts = _ordered_contrasts(order, notes)
+        if not contrasts:
+            raise ValueError(
+                f"a contrast order, but none of its mistakes is the tag of a contrast entry of the theme {theme_id!r}"
+            )
+        if any(not entry.form.strip() for entry in contrasts):
+            raise ValueError(f"a contrast order, but a contrast entry it names on the theme {theme_id!r} has no form")
     return notes
 
 
@@ -403,7 +408,7 @@ def _both_fine_lines(variants: tuple[str, ...]) -> list[str]:
     return [f"{heading}; none of them is ever a wrong option:", *(f"- {variant}" for variant in variants)]
 
 
-def _contrasts(order: Order, notes: WriterNotes) -> list[Contrast]:
+def _ordered_contrasts(order: Order, notes: WriterNotes) -> list[Contrast]:
     """The contrast entries of ``notes`` whose tags are among the mistakes of ``order``, in the order's order."""
     tied = {entry.tag: entry for entry in notes.contrast}
     return [tied[tag] for tag in order.mistakes if tag in tied]

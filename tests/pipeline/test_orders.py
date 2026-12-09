@@ -204,17 +204,24 @@ def test_every_contrast_order_holds_a_contrast_entry_s_tag(content):
         assert all(tied & set(order.mistakes) for order in orders if order.contrast), where
 
 
-def test_contrast_entries_take_turns(content):
-    # two wrong options of six mistakes: a contrast order's hand often holds neither entry's tag
-    info = with_mistakes(content, 6, contrasts=2, level=Level.A1)
-    tied = [entry.tag for entry in info.notes.contrast]
-    first: set[str] = set()
-    for seed in SEEDS:
-        contrasted = [order.mistakes for order in plan_orders(info, 16, ONE, seed) if order.contrast]
-        assert len(contrasted) == 4
-        assert all(any(tag in hand for hand in contrasted) for tag in tied), f"seed {seed}: {contrasted}"
-        first |= set(tied) & set(contrasted[0])
-    assert first == set(tied)  # the seed sets which entry the turns begin with
+def test_every_contrast_entry_is_used_when_the_plan_has_room(content):
+    """The entries take turns from a seeded point, one to each contrast order, so a plan with at least as many contrast
+    orders as entries uses every entry."""
+    starts: dict[int, set[int]] = {contrasts: set() for contrasts in CONTRASTS}  # by number of entries
+    for where, shaped, _count, _seed, orders in contrast_plans(content):
+        tied = [entry.tag for entry in shaped.notes.contrast]
+        hands = [order.mistakes for order in orders if order.contrast]
+        turns = [  # the entries a rotation could begin with, holding in each contrast order the tag of its turn
+            start
+            for start in range(len(tied))
+            if all(tied[(start + number) % len(tied)] in hand for number, hand in enumerate(hands))
+        ]
+        assert turns, where
+        if len(hands) >= len(tied):
+            assert all(any(tag in hand for hand in hands) for tag in tied), where
+        if hands and len(turns) == 1:
+            starts[len(tied)] |= set(turns)
+    assert starts == {contrasts: set(range(contrasts)) for contrasts in CONTRASTS}  # the seed sets the first turn
 
 
 def test_an_order_s_tags_still_differ_after_the_replacement(content):
