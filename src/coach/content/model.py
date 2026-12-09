@@ -1,4 +1,5 @@
-"""The content the coach teaches from: themes with their rule cards, exercises and placement questions."""
+"""The content the coach teaches from: themes with their rule cards and writer notes, exercises and placement
+questions."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -52,6 +53,46 @@ class RuleCard:
     trap: str | None  # the mistake a Russian speaker makes here, in Russian
 
 
+class ThemeType(StrEnum):
+    GRAMMAR = "grammar"
+    COLLOCATIONS = "collocations"
+    USAGE = "usage"
+    WORD_FORMATION = "word_formation"
+    SET_PHRASES = "set_phrases"
+
+
+@dataclass(frozen=True)
+class Mistake:
+    """A mistake Russian speakers make on a theme."""
+
+    tag: str  # a specific tag of the map: this theme's own, or one a theme of its level or lower owns
+    what_ru: str  # the mistake in one line, in Russian
+    what_en: str  # the same in English
+    wrong: str  # a short English example of the mistake
+    right: str  # the same example, correct
+    from_russian: str | None  # why a Russian speaker makes it, in Russian; None when it is not carried over
+
+
+@dataclass(frozen=True)
+class WriterNotes:
+    """What a writer of exercises needs to know about a theme."""
+
+    type: ThemeType
+    tests: str  # what exactly an exercise on this theme tests, in English
+    mistakes: tuple[Mistake, ...]  # 3 to 8, their tags all different
+    contrast: tuple[str, ...]  # the forms this theme gets confused with
+    both_fine: tuple[str, ...]  # variants correct in American or British English: never a wrong option
+
+
+@dataclass(frozen=True)
+class Doubt:
+    """What the audit of a theme's notes doubts."""
+
+    item: str  # the checklist item's id
+    where: str  # the field or the tag it is about
+    why: str
+
+
 @dataclass(frozen=True)
 class ThemeInfo:
     theme: Theme  # the engine's record
@@ -59,6 +100,8 @@ class ThemeInfo:
     title_en: str
     rule_card_ru: RuleCard  # at most about 500 characters in all
     retired: bool = False
+    notes: WriterNotes | None = None  # None until the notes are written
+    doubts: tuple[Doubt, ...] = ()  # the audit's doubts about the notes
 
 
 @dataclass(frozen=True)

@@ -2,7 +2,8 @@
 reads it back, and a ``ContentCache`` keeps one process's copy, reloaded only when the stored content moved on.
 
 Nothing is ever deleted that a learner may still hold: a theme left out is retired, an exercise left out is hidden, and
-an exercise a learner was sent is never changed in place (its new version is stored under ``<key>~<version>``)."""
+an exercise a learner was sent is never changed in place (its new version is stored under ``<key>~<version>``). A
+theme's writer notes and their doubts are written by ``coach.store.notes``; a load leaves them as they are."""
 
 from collections.abc import Mapping, Sequence
 from datetime import datetime
@@ -11,7 +12,19 @@ from typing import Any
 
 from psycopg.types.json import Jsonb
 
-from coach.content.model import Content, Exercise, ExerciseKind, Option, PlacementQuestion, RuleCard, ThemeInfo
+from coach.content.model import (
+    Content,
+    Doubt,
+    Exercise,
+    ExerciseKind,
+    Mistake,
+    Option,
+    PlacementQuestion,
+    RuleCard,
+    ThemeInfo,
+    ThemeType,
+    WriterNotes,
+)
 from coach.engine.levels import Level
 from coach.engine.placement import PlacementItem
 from coach.engine.themes import Risk, Theme, ThemeMap, build_map
@@ -92,8 +105,8 @@ async def load_content(conn: Conn) -> Content:
     tag_rows = await _rows(conn, "select tag, family, theme_id from coach.tag order by tag")
     theme_rows = await _rows(
         conn,
-        "select id, level, ord, prerequisites, risk, title_ru, title_en, rule_card_ru, retired from coach.theme"
-        " order by id",
+        "select id, level, ord, prerequisites, risk, title_ru, title_en, rule_card_ru, retired, notes, doubts"
+        " from coach.theme order by id",
     )
     owned: dict[str, list[str]] = {}
     for row in tag_rows:
@@ -354,7 +367,22 @@ def _theme_info(row: Mapping[str, Any], tags: list[str]) -> ThemeInfo:
         Risk(row["risk"]),
         () if retired else tuple(sorted(tags)),
     )
-    return ThemeInfo(theme, row["title_ru"], row["title_en"], _card(row["rule_card_ru"]), retired)
+    doubts = tuple(Doubt(data["item"], data["where"], data["why"]) for data in row["doubts"] or ())
+    return ThemeInfo(theme, row["title_ru"], row["title_en"], _card(row["rule_card_ru"]), retired, _notes(row), doubts)
+
+
+def _notes(row: Mapping[str, Any]) -> WriterNotes | None:
+    """The theme's writer notes as ``coach.store.notes`` stores them, or None while it has none."""
+    data = row["notes"]
+    if data is None:
+        return None
+    mistakes = tuple(
+        Mistake(m["tag"], m["what_ru"], m["what_en"], m["wrong"], m["right"], m["from_russian"])
+        for m in data["mistakes"]
+    )
+    return WriterNotes(
+        ThemeType(data["type"]), data["tests"], mistakes, tuple(data["contrast"]), tuple(data["both_fine"])
+    )
 
 
 def _card_fault(card: RuleCard) -> str:

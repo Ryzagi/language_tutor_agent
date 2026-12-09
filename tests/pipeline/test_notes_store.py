@@ -1,0 +1,182 @@
+"""A theme's writer notes and the audit's doubts about them: stored with the theme, read back with the content, and
+refused when the map cannot hold them."""
+
+from collections.abc import Callable, Mapping
+from dataclasses import replace
+from datetime import timedelta
+from typing import Any
+
+import pytest
+
+from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
+from coach.content.model import Content, Doubt, ThemeInfo, WriterNotes
+from coach.store.content import load_content, replace_content
+from coach.store.db import Conn
+from coach.store.notes import MAX_TAG_CHARS, MISTAKES, NotesError, set_doubts, set_notes, usable_tags
+from tests.pipeline.samples import notes_for
+from tests.shell.conftest import FIXTURE_PER_THEME, T0, make_learner
+
+THEME = "b1-present-perfect"  # B1; owns the tag "ps-for-pp" (family "tense")
+HIGHER_TAG = "would-in-if"  # owned by b2-third-conditional
+LAST_THEME = "c2-subjunctive"  # the last theme of the map, and no theme's prerequisite
+NEW_TAG = "pp-since-for"
+LONG_TAG = "pp-" + "x" * (MAX_TAG_CHARS - 2)  # one character too many
+UID = 1001
+
+Case = tuple[str, WriterNotes, Mapping[str, str]]  # the theme, its notes, the new tags
+
+
+def with_tags(notes: WriterNotes, *tags: str) -> WriterNotes:
+    """The notes with one more mistake for each of ``tags``."""
+    return replace(notes, mistakes=(*notes.mistakes, *(replace(notes.mistakes[0], tag=tag) for tag in tags)))
+
+
+def adding(content: Content, tag: str, family: str | None = None) -> Case:
+    """The theme's notes with one more mistake on ``tag``, which is given as a new tag of ``family`` unless it is None."""
+    return THEME, with_tags(notes_for(content, THEME), tag), {} if family is None else {tag: family}
+
+
+def counting(content: Content, count: int) -> Case:
+    """The theme's notes with ``count`` mistakes, on different usable tags."""
+    notes = notes_for(content, THEME)
+    tags = list(usable_tags(content, THEME))[:count]
+    assert len(tags) == count
+    return THEME, replace(notes, mistakes=tuple(replace(notes.mistakes[0], tag=tag) for tag in tags)), {}
+
+
+REFUSED: dict[str, tuple[str, Callable[[Content], Case]]] = {  # what the error says, and the case
+    "unknown-tag": ("'pp-nowhere', which is not a tag of the map", lambda c: adding(c, "pp-nowhere")),
+    "tag-of-a-higher-theme": ("owned by 'b2-third-conditional'", lambda c: adding(c, HIGHER_TAG)),
+    "new-tag-unknown-family": ("family 'no-such-family'", lambda c: adding(c, NEW_TAG, "no-such-family")),
+    "new-tag-already-in-the-map": ("already a tag of the map", lambda c: adding(c, HIGHER_TAG, "tense")),
+    "new-tag-badly-named": ("joined by hyphens", lambda c: adding(c, "PP_since", "tense")),
+    "new-tag-too-long": (f"at most {MAX_TAG_CHARS} characters", lambda c: adding(c, LONG_TAG, "tense")),
+    "two-mistakes": ("hold 2 mistakes", lambda c: counting(c, MISTAKES[0] - 1)),
+    "nine-mistakes": ("hold 9 mistakes", lambda c: counting(c, MISTAKES[1] + 1)),
+    "same-tag-twice": ("'ps-for-pp' twice", lambda c: adding(c, "ps-for-pp")),
+    "retired-theme": ("not a live theme", lambda c: (LAST_THEME, notes_for(c, LAST_THEME), {})),
+    "no-such-theme": ("not a live theme", lambda c: ("zz-no-such-theme", notes_for(c, THEME), {})),
+}
+
+
+async def fixture_load(conn: Conn, keep: Callable[[ThemeInfo], bool] = lambda info: True) -> Content:
+    """Load the fixture content again, with only the themes ``keep`` keeps."""
+    themes, families = fixture_themes()
+    kept = [info for info in themes if keep(info)]
+    exercises = fixture_exercises(kept, per_theme=FIXTURE_PER_THEME)
+    return await replace_content(conn, kept, families, exercises, fixture_placement(kept), T0)
+
+
+async def one(conn: Conn, query: str, *args: Any) -> Any:
+    row = await (await conn.execute(query, args or None)).fetchone()
+    return next(iter(row.values()))
+
+
+def test_a_theme_may_use_its_own_tags_and_those_of_its_level_or_lower(content):
+    level = content.tmap.get(THEME).level
+    usable = usable_tags(content, THEME)
+    easier = [theme for theme in content.tmap.themes.values() if theme.level <= level]
+    assert usable == {tag: content.tmap.families[tag] for theme in easier for tag in theme.tags}
+    assert "ps-for-pp" in usable and HIGHER_TAG not in usable
+
+
+async def test_notes_are_stored_and_read_back_with_the_content(pool, content):
+    theme_id = THEME
+    notes = notes_for(content, theme_id)
+    async with pool.connection() as conn:
+        stored = await set_notes(conn, theme_id, notes, {}, T0)
+        again = await load_content(conn)
+        notes_at = await one(conn, "select notes_at from coach.theme where id = %s", theme_id)
+    assert stored.themes[theme_id].notes == notes == again.themes[theme_id].notes
+    assert all(info.notes is None for tid, info in again.themes.items() if tid != theme_id)
+    assert again.map_version == content.map_version  # no new tag, no new map
+    assert again.version == content.version
+    assert notes_at == T0
+
+
+async def test_a_new_tag_joins_the_map_under_the_theme_and_raises_the_map_version(pool, content):
+    family = content.tmap.family("ps-for-pp")
+    assert family is not None
+    notes = with_tags(notes_for(content, THEME), NEW_TAG)
+    async with pool.connection() as conn:
+        stored = await set_notes(conn, THEME, notes, {NEW_TAG: family}, T0)
+        again = await load_content(conn)
+        snapshot = await (
+            await conn.execute(
+                "select themes, families, at from coach.map_snapshot where map_version = %s", (stored.map_version,)
+            )
+        ).fetchone()
+    assert stored.tmap.owner(NEW_TAG) == THEME and stored.tmap.family(NEW_TAG) == family
+    assert NEW_TAG in stored.tmap.get(THEME).tags and stored.themes[THEME].notes == notes
+    assert (stored.version, stored.map_version) == (content.version + 1, content.map_version + 1)
+    assert again == stored
+    assert snapshot is not None and snapshot["at"] == T0
+    assert snapshot["families"][NEW_TAG] == family
+    assert NEW_TAG in next(theme for theme in snapshot["themes"] if theme["id"] == THEME)["tags"]
+
+
+@pytest.mark.parametrize("case", list(REFUSED))
+async def test_notes_the_map_cannot_hold_are_refused_and_nothing_is_written(pool, content, case):
+    reason, build = REFUSED[case]
+    theme_id, notes, new_tags = build(content)
+    async with pool.connection() as conn:
+        if case == "retired-theme":
+            await fixture_load(conn, keep=lambda info: info.theme.id != LAST_THEME)
+        before = await load_content(conn)
+        snapshots = await one(conn, "select count(*) from coach.map_snapshot")
+        with pytest.raises(NotesError, match=reason):
+            await set_notes(conn, theme_id, notes, new_tags, T0)
+        assert await load_content(conn) == before
+        assert await one(conn, "select count(*) from coach.map_snapshot") == snapshots
+        assert await one(conn, "select count(*) from coach.theme where notes_at is not null") == 0
+
+
+async def test_a_content_load_keeps_the_notes(pool, content):
+    notes = notes_for(content, THEME)
+    doubts = (Doubt("level", "tests", "Is this above B1?"),)
+    async with pool.connection() as conn:
+        await set_notes(conn, THEME, notes, {}, T0)
+        await set_doubts(conn, THEME, doubts, T0)
+        reloaded = await fixture_load(conn)
+    assert reloaded.version == content.version + 1
+    assert reloaded.themes[THEME].notes == notes and reloaded.themes[THEME].doubts == doubts
+
+
+async def test_doubts_are_stored_and_read_back(pool, content):
+    doubts = (
+        Doubt("mistake-real", "ps-for-pp", "Is the wrong example wrong in British English too?"),
+        Doubt("russian", "be-omitted", "Причина «из русского» здесь неточна."),
+    )
+    later = T0 + timedelta(hours=1)
+    async with pool.connection() as conn:
+        await set_notes(conn, THEME, notes_for(content, THEME), {}, T0)
+        await set_doubts(conn, THEME, doubts, later)
+        again = await load_content(conn)
+        notes_at = await one(conn, "select notes_at from coach.theme where id = %s", THEME)
+        await set_doubts(conn, THEME, (), later)
+        cleared = await load_content(conn)
+    assert again.themes[THEME].doubts == doubts
+    assert all(info.doubts == () for tid, info in again.themes.items() if tid != THEME)
+    assert notes_at == later
+    assert cleared.themes[THEME].doubts == ()
+    assert again.version == content.version  # doubts change no version
+
+
+@pytest.mark.parametrize("theme_id", [THEME, "zz-no-such-theme"], ids=["theme-without-notes", "no-such-theme"])
+async def test_doubts_need_a_theme_with_notes(pool, theme_id):
+    async with pool.connection() as conn:
+        with pytest.raises(NotesError):
+            await set_doubts(conn, theme_id, (Doubt("level", "tests", "Why?"),), T0)
+        assert await one(conn, "select count(*) from coach.theme where doubts is not null or notes_at is not null") == 0
+
+
+async def test_a_learner_keeps_going_after_a_tag_is_added(harness, content):
+    await make_learner(harness.pool, content, tg_user_id=UID)
+    async with harness.pool.connection() as conn:
+        stored = await set_notes(conn, THEME, with_tags(notes_for(content, THEME), NEW_TAG), {NEW_TAG: "tense"}, T0)
+    assert stored.map_version == content.map_version + 1
+    await harness.say(UID, "/today")
+    questions = [shown for shown in harness.chat(UID) if any(data.startswith("a:") for data in shown.buttons)]
+    assert len(questions) == 1
+    async with harness.pool.connection() as conn:
+        assert await one(conn, "select map_version from coach.notebook") == stored.map_version
