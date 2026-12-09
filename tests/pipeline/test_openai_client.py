@@ -1,0 +1,256 @@
+"""The OpenAI adapter, through a mock transport: the request it sends, how it reads the reply and how it maps the SDK's
+errors. No test reaches the network and the key is made up. The canned bodies are built from the SDK's own response
+types, so their shape is the one the SDK reads."""
+
+import json
+import traceback
+
+import httpx2
+import pytest
+from openai.types import ErrorObject
+from openai.types.responses import (
+    Response,
+    ResponseOutputMessage,
+    ResponseOutputRefusal,
+    ResponseOutputText,
+    ResponseReasoningItem,
+    ResponseUsage,
+)
+from openai.types.responses.response_usage import InputTokensDetails, OutputTokensDetails
+from pydantic import BaseModel
+
+from coach.ai.api import AiError, AiOutOfQuota, AiRefused, Step, Usage
+from coach.ai.openai_client import EFFORT, OpenAiClient
+
+KEY = "sk-test-SECRET"
+
+
+class Note(BaseModel):
+    text: str
+
+
+BILLED = ResponseUsage(
+    input_tokens=120,
+    input_tokens_details=InputTokensDetails(cached_tokens=100, cache_write_tokens=0),
+    output_tokens=45,
+    output_tokens_details=OutputTokensDetails(reasoning_tokens=30),
+    total_tokens=165,
+)
+THOUGHT = ResponseReasoningItem(id="rs_1", type="reasoning", summary=[])
+
+
+def message(*content, status="completed") -> ResponseOutputMessage:
+    return ResponseOutputMessage(id="msg_1", type="message", role="assistant", status=status, content=list(content))
+
+
+def text(value: str) -> ResponseOutputText:
+    return ResponseOutputText(type="output_text", text=value, annotations=[])
+
+
+def answer(*output, status="completed", incomplete_details=None) -> httpx2.Response:
+    """A 200 of the Responses API holding ``output`` and billed ``BILLED``. It names the dated model the API answers
+    with, not the one asked for."""
+    response = Response(
+        id="resp_1",
+        object="response",
+        created_at=1765238400,
+        model="writer-x-2026-12-01",
+        status=status,
+        incomplete_details=incomplete_details,
+        output=list(output),
+        parallel_tool_calls=True,
+        tool_choice="auto",
+        tools=[],
+        usage=BILLED,
+    )
+    return httpx2.Response(200, json=response.to_dict(mode="json"))
+
+
+def failure(status: int, kind: str, code: str | None, message: str = "something went wrong") -> httpx2.Response:
+    error = ErrorObject(message=message, type=kind, param=None, code=code)
+    return httpx2.Response(status, json={"error": error.to_dict(mode="json")})
+
+
+@pytest.fixture
+async def serve():
+    """``serve(*answers)``: a client and the list of the requests it sent. A mock transport records each request and
+    answers it with the next of ``answers``, raising it when it is an exception. The SDK makes no retry, so no test
+    waits on its back-off. Every client is closed after the test."""
+    clients = []
+
+    def serve(*answers):
+        requests = []
+
+        def handle(request):
+            requests.append(request)
+            reply = answers[len(requests) - 1]
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
+
+        http = httpx2.AsyncClient(transport=httpx2.MockTransport(handle))
+        client = OpenAiClient(KEY, writer_model="writer-x", checker_model="checker-y", http_client=http, max_retries=0)
+        clients.append(client)
+        return client, requests
+
+    yield serve
+    for client in clients:
+        await client.aclose()
+
+
+async def test_a_write_call_goes_to_the_writer_model_with_a_strict_schema(serve):
+    client, requests = serve(answer(message(text('{"text": "hello"}'))))
+    await client.ask(Step.WRITE, "Write a note.", "About cats.", Note)
+    [request] = requests
+    body = json.loads(request.content)
+    assert request.method == "POST" and request.url.path.endswith("/responses")
+    assert request.headers["authorization"] == f"Bearer {KEY}"
+    assert body["model"] == "writer-x"
+    assert body["instructions"] == "Write a note." and body["input"] == "About cats."
+    assert body["reasoning"] == {"effort": EFFORT[Step.WRITE]}
+    output_format = body["text"]["format"]
+    assert (
+        output_format["type"] == "json_schema" and output_format["strict"] is True and output_format["name"] == "Note"
+    )
+    schema = output_format["schema"]
+    assert schema["properties"]["text"]["type"] == "string"
+    assert schema["required"] == ["text"] and schema["additionalProperties"] is False
+
+
+async def test_a_check_call_goes_to_the_checker_model(serve):
+    client, requests = serve(answer(message(text('{"text": "fine"}'))))
+    await client.ask(Step.SOLVE, "Solve it.", "One plus one.", Note)
+    body = json.loads(requests[0].content)
+    assert body["model"] == "checker-y"
+    assert body["reasoning"] == {"effort": EFFORT[Step.SOLVE]}
+    assert [step for step in Step if client.model_for(step) == "writer-x"] == [Step.DRAFT, Step.WRITE]
+    assert dict(EFFORT) == {
+        Step.DRAFT: "medium",
+        Step.AUDIT: "medium",
+        Step.WRITE: "medium",
+        Step.SOLVE: "low",
+        Step.PAIRWISE: "low",
+        Step.EXPLAIN: "low",
+        Step.SAFETY: "low",
+    }
+
+
+async def test_the_reply_is_parsed_and_its_usage_mapped(serve):
+    client, _ = serve(answer(THOUGHT, message(text('{"text": "hello"}'))))
+    reply = await client.ask(Step.WRITE, "Write a note.", "About cats.", Note)
+    assert reply.parsed == Note(text="hello")
+    assert reply.usage == Usage(120, 45, cached_tokens=100)
+    assert reply.model == "writer-x"  # the model asked for, which has a price, not the dated name the API answered
+
+
+async def test_a_bad_request_is_an_error_that_a_retry_would_not_mend(serve):
+    client, _ = serve(failure(400, "invalid_request_error", None))
+    with pytest.raises(AiError) as raised:
+        await client.ask(Step.WRITE, "Write a note.", "About cats.", Note)
+    error = raised.value
+    assert type(error) is AiError and error.retryable is False and error.usage is None
+    assert str(error) == "BadRequestError 400"
+
+
+async def test_a_server_error_is_retryable(serve):
+    client, _ = serve(failure(500, "server_error", None))
+    with pytest.raises(AiError) as raised:
+        await client.ask(Step.WRITE, "Write a note.", "About cats.", Note)
+    error = raised.value
+    assert type(error) is AiError and error.retryable is True and error.usage is None
+    assert str(error) == "InternalServerError 500"
+
+
+@pytest.mark.parametrize(
+    ("failing", "name"),
+    [
+        (httpx2.ConnectError("connection refused"), "APIConnectionError"),
+        (httpx2.ReadTimeout("timed out"), "APITimeoutError"),
+    ],
+    ids=["a lost connection", "a timeout"],
+)
+async def test_a_call_with_no_answer_is_retryable(serve, failing, name):
+    client, _ = serve(failing)
+    with pytest.raises(AiError) as raised:
+        await client.ask(Step.WRITE, "Write a note.", "About cats.", Note)
+    error = raised.value
+    assert type(error) is AiError and error.retryable is True and error.usage is None
+    assert str(error) == name
+
+
+async def test_a_rate_limit_is_retryable_and_an_exhausted_quota_is_its_own_error(serve):
+    client, _ = serve(
+        failure(429, "requests", "rate_limit_exceeded"),
+        failure(429, "insufficient_quota", "insufficient_quota"),
+    )
+    with pytest.raises(AiError) as limited:
+        await client.ask(Step.WRITE, "Write a note.", "About cats.", Note)
+    assert not isinstance(limited.value, AiOutOfQuota) and limited.value.retryable is True
+    with pytest.raises(AiOutOfQuota) as broke:
+        await client.ask(Step.WRITE, "Write a note.", "About cats.", Note)
+    assert broke.value.retryable is False and broke.value.usage is None
+
+
+@pytest.mark.parametrize(
+    "billed",
+    [
+        answer(message(ResponseOutputRefusal(type="refusal", refusal="I cannot help with that."))),
+        answer(THOUGHT),
+        answer(THOUGHT, message(text("Here is a note: hello"))),
+        answer(
+            THOUGHT,
+            message(text('{"text": "hel'), status="incomplete"),
+            status="incomplete",
+            incomplete_details={"reason": "max_output_tokens"},
+        ),
+        answer(
+            message(text('{"text": "hello"}'), status="incomplete"),
+            status="incomplete",
+            incomplete_details={"reason": "content_filter"},
+        ),
+    ],
+    ids=[
+        "a refusal",
+        "no answer",
+        "an answer that does not fit the schema",
+        "a cut-off answer",
+        "an answer the filter stopped, whole as it may look",
+    ],
+)
+async def test_a_refusal_or_an_empty_answer_is_a_refusal(serve, billed):
+    client, _ = serve(billed)
+    with pytest.raises(AiRefused) as raised:
+        await client.ask(Step.WRITE, "Write a note.", "About cats.", Note)
+    assert raised.value.usage == Usage(120, 45, cached_tokens=100)  # the call was billed, so the meter charges it
+
+
+async def test_the_key_is_in_no_error_and_no_repr(serve):
+    quoted = f"Incorrect API key provided: {KEY}."  # the worst case: an answer that quotes the key back in full
+    client, _ = serve(
+        failure(401, "invalid_request_error", "invalid_api_key", quoted),
+        failure(429, "insufficient_quota", "insufficient_quota", quoted),
+        failure(400, "invalid_request_error", None, quoted),
+        httpx2.ConnectError(quoted),
+    )
+    errors = []
+    for _ in range(4):
+        with pytest.raises(AiError) as raised:
+            await client.ask(Step.WRITE, "Write a note.", "About cats.", Note)
+        errors.append(raised.value)
+    assert [str(error) for error in errors] == [
+        "AuthenticationError 401",
+        "RateLimitError 429",
+        "BadRequestError 400",
+        "APIConnectionError",
+    ]
+    for error in errors:
+        assert KEY not in str(error) and KEY not in repr(error)
+        assert KEY not in "".join(traceback.format_exception(error))  # what a log line of the error prints
+    assert KEY not in repr(client)
+
+
+async def test_closing_the_client_closes_its_connections():
+    http = httpx2.AsyncClient(transport=httpx2.MockTransport(lambda request: httpx2.Response(500)))
+    client = OpenAiClient(KEY, writer_model="writer-x", checker_model="checker-y", http_client=http)
+    await client.aclose()
+    assert http.is_closed

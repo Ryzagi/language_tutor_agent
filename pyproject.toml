@@ -5,6 +5,7 @@ requires-python = ">=3.11"
 dependencies = [
     "aiogram>=3.34,<3.35",
     "fastapi>=0.165",
+    "openai>=3.66,<4",
     "psycopg[binary,pool]>=3.3.9",
     "pydantic>=2.7",
     "tzdata",
