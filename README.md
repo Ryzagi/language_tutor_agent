@@ -7,9 +7,10 @@ a day. It has two parts: a pure-Python rules engine (`src/coach/engine/`), which
 keeps his notebook, and the bot shell around it (aiogram 3, FastAPI, psycopg 3 and Postgres), which talks to Telegram,
 stores the learners and sends the day's notifications. The design lives in `docs/superpowers/specs/`.
 
-A new learner's `/start` walks him through onboarding in this order: the greeting, the topics of his sentences, his
-level (from zero, a level he names, or a ten-question placement test), then the setup: how many questions a day, his
-time zone and his daily time. Picking the time ends onboarding: the closing message, then his first session at once
+A new learner's `/start` walks him through onboarding in this order: the greeting, the language he learns (English;
+Spanish, German and French are shown as coming soon, and each tap on one is logged as a `language_wanted` event), the
+topics of his sentences (the games behind one button), his level (from zero, a level he names, or a ten-question
+placement test), then the setup: how many questions a day, his time zone and his daily time. Picking the time ends onboarding: the closing message, then his first session at once
 (the rule card of his first theme and the first of three questions). No question is sent before that.
 
 ## Requirements

@@ -12,7 +12,7 @@ import html
 from datetime import UTC, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
-from coach.content.model import INTERESTS
+from coach.content.model import GAMES, INTERESTS
 from coach.engine.levels import Level
 from coach.engine.notebook import Notebook, ThemeState, progress_of
 from coach.engine.plan import effective_questions
@@ -22,6 +22,7 @@ from coach.flow import daily, days
 from coach.flow import placement as placement_flow
 from coach.flow.onboarding import (
     _CITIES,
+    _GAMES_BUTTON,
     _GRID,
     _GRID_PER_ROW,
     _INTEREST_LABELS,
@@ -31,9 +32,11 @@ from coach.flow.onboarding import (
     _TIMES,
     _ZONES_PER_PAGE,
     ZONES,
+    _games_rows,
     _in_place,
+    _interest_buttons,
     _ordered,
-    _picked,
+    _pairs,
     _questions_label,
     _zone_label,
 )
@@ -105,15 +108,17 @@ async def english_offer(tx: LearnerTx, now: datetime, accept: bool) -> list[Out]
 
 
 def _interest(tx: LearnerTx, value: str, message_id: int | None) -> list[Out]:
-    """The interests screen, or one interest switched on or off; the last one stays."""
-    if value != _MENU:
+    """The interests screen or the games, or one interest switched on or off in the list it sits in; the last one
+    stays."""
+    if value not in (_MENU, _GAMES_BUTTON):
         if value not in INTERESTS:
             return _old()
         picked = set(tx.learner.interests) ^ {value}
         if not picked:
             return [Toast(texts_ru.PROFILE_TOAST_ONE_INTEREST)]
         tx.update(interests=_ordered(picked))
-    return [_in_place(_interests_screen(tx.learner), message_id)]
+    games = value == _GAMES_BUTTON or value in GAMES
+    return [_in_place(_games_screen(tx.learner) if games else _interests_screen(tx.learner), message_id)]
 
 
 def _questions(tx: LearnerTx, value: str, message_id: int | None) -> list[Out]:
@@ -275,13 +280,17 @@ def _interest_label(learner: Learner, name: str) -> str:
 
 
 def _interests_screen(learner: Learner) -> Screen:
-    """The six interests two to a row, each picked one marked; his own topic is named above them."""
+    """The built-in interests two to a row with the games behind one button, as in onboarding, each picked one marked;
+    his own topic is named above them."""
     parts = [texts_ru.PROFILE_INTERESTS]
     if learner.custom_interest is not None:
         parts.append(texts_ru.ONB_CUSTOM_LINE.format(custom=html.escape(learner.custom_interest)))
-    picked = set(learner.interests)
-    buttons = [_button(_picked(_INTEREST_LABELS[name], name in picked), "int", name) for name in INTERESTS]
-    return _sub_screen("\n\n".join(parts), [tuple(buttons[i : i + 2]) for i in range(0, len(buttons), 2)])
+    return _sub_screen("\n\n".join(parts), list(_pairs(_interest_buttons(learner, _interest_button))))
+
+
+def _games_screen(learner: Learner) -> Screen:
+    """The games, as in onboarding; Back leads to the interests screen."""
+    return Screen(texts_ru.ONB_GAMES, _games_rows(learner, _interest_button, _MENU))
 
 
 def _zone_page(page: int, now: datetime) -> Screen:
@@ -315,3 +324,7 @@ def _sub_screen(text: str, rows: list[tuple[Button, ...]]) -> Screen:
 
 def _button(text: str, key: str, value: str) -> Button:
     return Button(text, Prof(k=key, v=value).pack())
+
+
+def _interest_button(text: str, value: str) -> Button:
+    return _button(text, "int", value)

@@ -80,15 +80,68 @@ async def test_the_profile_offers_no_pause_and_a_paused_learner_can_resume(pool,
         assert outs[0] == Send(Screen(texts_ru.PROFILE_RESUMED)) and not tx.nb.paused
 
 
+def rows(out: Out) -> list[list[tuple[str, str]]]:
+    assert isinstance(out, Send | Edit)
+    return [[(button.text, button.data) for button in row] for row in out.screen.rows]
+
+
+def toggle(name: str, chosen: set[str]) -> tuple[str, str]:
+    label = getattr(texts_ru, f"INTEREST_{name.upper()}")
+    return (texts_ru.ONB_PICKED.format(label=label) if name in chosen else label), Prof(k="int", v=name).pack()
+
+
+def interests_rows(chosen: set[str], games: str = texts_ru.BUTTON_GAMES) -> list[list[tuple[str, str]]]:
+    """The profile's interests screen: the games behind one button reading ``games``, then the way back to the
+    profile."""
+    return [
+        [toggle("general", chosen), (games, Prof(k="int", v="games").pack())],
+        [toggle("chatting", chosen), toggle("medicine", chosen)],
+        [toggle("tech", chosen), toggle("interviews", chosen)],
+        [(texts_ru.PROFILE_BUTTON_BACK, BACK)],
+    ]
+
+
+def games_rows(chosen: set[str]) -> list[list[tuple[str, str]]]:
+    """The profile's games: Back leads to its interests screen."""
+    return [
+        [toggle("lol", chosen), toggle("overwatch", chosen)],
+        [toggle("marvel_rivals", chosen)],
+        [(texts_ru.BUTTON_GAMES_BACK, Prof(k="int", v="menu").pack())],
+    ]
+
+
 async def test_interests_toggle_and_one_always_stays(pool, content, contents):
     await make_learner(pool, content, interests=["general"])
-    (screen,), tx = await act(pool, contents, T0, profile.choose, "int", "lol")
-    assert list(tx.learner.interests) == ["general", "lol"]  # INTERESTS order
-    assert datas(screen) == [*(Prof(k="int", v=name).pack() for name in INTERESTS), BACK]
+    (menu,), _ = await act(pool, contents, T0, profile.choose, "int", "menu")
+    assert (menu.screen.text, rows(menu)) == (texts_ru.PROFILE_INTERESTS, interests_rows({"general"}))
+    (screen,), tx = await act(pool, contents, T0, profile.choose, "int", "chatting")
+    assert list(tx.learner.interests) == ["general", "chatting"]  # INTERESTS order
+    assert rows(screen) == interests_rows({"general", "chatting"})
     _, tx = await act(pool, contents, T0, profile.choose, "int", "general")
-    assert list(tx.learner.interests) == ["lol"]
-    outs, tx = await act(pool, contents, T0, profile.choose, "int", "lol")
-    assert outs == [Toast(texts_ru.PROFILE_TOAST_ONE_INTEREST)] and list(tx.learner.interests) == ["lol"]
+    assert list(tx.learner.interests) == ["chatting"]
+    outs, tx = await act(pool, contents, T0, profile.choose, "int", "chatting")
+    assert outs == [Toast(texts_ru.PROFILE_TOAST_ONE_INTEREST)] and list(tx.learner.interests) == ["chatting"]
+
+
+async def test_the_profile_has_the_games_behind_one_button_and_one_interest_always_stays(pool, content, contents):
+    await make_learner(pool, content, interests=["general"])
+    (games,), _ = await act(pool, contents, T0, profile.choose, "int", "games")
+    assert (games.screen.text, rows(games)) == (texts_ru.ONB_GAMES, games_rows(set()))
+    reachable = {Prof.unpack(data).v for data in datas(games)}
+    (menu,), _ = await act(pool, contents, T0, profile.choose, "int", "menu")  # Back
+    reachable |= {Prof.unpack(data).v for data in datas(menu)}
+    assert set(INTERESTS) <= reachable  # every built-in interest has its button on one of the two screens
+    (toggled,), tx = await act(pool, contents, T0, profile.choose, "int", "marvel_rivals")
+    assert rows(toggled) == games_rows({"marvel_rivals"})  # the games stay open
+    assert list(tx.learner.interests) == ["general", "marvel_rivals"]
+    _, tx = await act(pool, contents, T0, profile.choose, "int", "general")
+    assert list(tx.learner.interests) == ["marvel_rivals"]
+    outs, tx = await act(pool, contents, T0, profile.choose, "int", "marvel_rivals")
+    assert outs == [Toast(texts_ru.PROFILE_TOAST_ONE_INTEREST)] and list(tx.learner.interests) == ["marvel_rivals"]
+    (menu,), _ = await act(pool, contents, T0, profile.choose, "int", "menu")
+    assert rows(menu) == interests_rows(set(), games=texts_ru.BUTTON_GAMES_PICKED.format(n=1))
+    (shown,), _ = await act(pool, contents, T0, profile.choose, "menu", "1")
+    assert f"<b>{texts_ru.INTEREST_MARVEL_RIVALS}</b>" in shown.screen.text
 
 
 async def test_questions_a_day_apply_from_tomorrow(pool, content, contents):
@@ -125,7 +178,8 @@ async def test_the_time_grid_has_every_half_hour(pool, content, contents):
 
 
 @pytest.mark.parametrize(
-    "key, value", [("tz", "Mars/Olympus"), ("time", "2530"), ("q", "7"), ("int", "chess"), ("nope", "1")]
+    "key, value",
+    [("tz", "Mars/Olympus"), ("time", "2530"), ("q", "7"), ("int", "chess"), ("int", "custom"), ("nope", "1")],
 )
 async def test_a_tap_with_an_unknown_value_is_an_old_button(pool, content, contents, key, value):
     learner = await make_learner(pool, content)
@@ -187,9 +241,11 @@ async def test_a_profile_screen_edits_the_tapped_message(pool, content, contents
         (sent,) = await profile.choose(tx, T0, "q", "menu")
         (edited,) = await profile.choose(tx, T0, "q", "menu", message_id=40)
         (toggled,) = await profile.choose(tx, T0, "int", "lol", message_id=40)
+        (games,) = await profile.choose(tx, T0, "int", "games", message_id=40)
+        (back,) = await profile.choose(tx, T0, "int", "menu", message_id=40)
         (confirmed,) = await profile.choose(tx, T0, "q", "5", message_id=40)
     assert isinstance(sent, Send) and edited == Edit(40, sent.screen)
-    assert isinstance(toggled, Edit) and toggled.message_id == 40
+    assert all(isinstance(out, Edit) and out.message_id == 40 for out in (toggled, games, back))
     assert confirmed == Send(Screen(texts_ru.PROFILE_QUESTIONS_SET.format(n=5)))  # a confirmation is a new message
 
 

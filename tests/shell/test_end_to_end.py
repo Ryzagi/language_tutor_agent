@@ -148,13 +148,13 @@ async def say(h: Any, life: Life, text: str) -> None:
 
 
 def onboarding_choice(fresh: list[str]) -> str | None:
-    """§7 as he walks it: not sure of his level, general sentences, 3 a day, Berlin, the time offered first."""
+    """§7 as he walks it: English, not sure of his level, general sentences, 3 a day, Berlin, the time offered first."""
     values = {b.split(":", 2)[2]: b for b in fresh if b.startswith("o:") and not b.endswith(":custom")}
-    for wanted in ("unsure", "3"):
+    for wanted in ("en", "unsure", "3"):
         if wanted in values:
             return values[wanted]
-    if any(v in INTERESTS for v in values):  # toggle "general", then the one button that is no interest: Done
-        return values.get("general") or next((b for v, b in values.items() if v not in INTERESTS), None)
+    if any(v in INTERESTS for v in values):  # toggle "general", then Done
+        return values.get("general") or values.get("done")
     zones = [v for v in values if "/" in v]
     if zones:
         return values["Europe/Berlin" if "Europe/Berlin" in zones else zones[0]]

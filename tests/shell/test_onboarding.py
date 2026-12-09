@@ -6,12 +6,12 @@ from zoneinfo import ZoneInfo
 import pytest
 from aiogram.methods import AnswerCallbackQuery, EditMessageText, SendMessage
 
-from coach.content.model import INTERESTS
+from coach.content.model import GAMES, INTERESTS
 from coach.engine.codec import notebook_from_json, notebook_to_json
 from coach.engine.levels import Level
 from coach.engine.schedule import zone_ok
 from coach.engine.session import begin_day, new_notebook
-from coach.flow import daily
+from coach.flow import daily, onboarding
 from coach.render import texts_ru
 from coach.render.callbacks import Ans, Later, Misc, More, Next, Onb, Plc
 from coach.render.exercise import rule_card_screen
@@ -45,8 +45,47 @@ def toast(calls):
 
 def keyboard(calls):
     """(text, callback data) of each button of the last message sent or edited in ``calls``."""
+    return [button for row in layout(calls) for button in row]
+
+
+def layout(calls):
+    """The rows of (text, callback data) of the last message sent or edited in ``calls``."""
     m = [m for m in calls if isinstance(m, SendMessage | EditMessageText)][-1]
-    return [(b.text, b.callback_data) for row in m.reply_markup.inline_keyboard for b in row]
+    return [[(b.text, b.callback_data) for b in row] for row in m.reply_markup.inline_keyboard]
+
+
+def picked(interest, chosen):
+    return texts_ru.ONB_PICKED.format(label=label(interest)) if interest in chosen else label(interest)
+
+
+def first_screen(chosen=(), games=texts_ru.BUTTON_GAMES):
+    """The rows of the interests screen in the start flow, with the interests ``chosen`` marked and the games button
+    reading ``games``."""
+    return [
+        [(picked("general", chosen), onb("interests", "general")), (games, onb("interests", "games"))],
+        [
+            (picked("chatting", chosen), onb("interests", "chatting")),
+            (picked("medicine", chosen), onb("interests", "medicine")),
+        ],
+        [
+            (picked("tech", chosen), onb("interests", "tech")),
+            (picked("interviews", chosen), onb("interests", "interviews")),
+        ],
+        [(texts_ru.INTEREST_CUSTOM, onb("interests", "custom"))],
+        [(texts_ru.ONB_INTERESTS_DONE, onb("interests", "done"))],
+    ]
+
+
+def games_screen(chosen=()):
+    """The rows of the games in the start flow, with the games ``chosen`` marked."""
+    return [
+        [
+            (picked("lol", chosen), onb("interests", "lol")),
+            (picked("overwatch", chosen), onb("interests", "overwatch")),
+        ],
+        [(picked("marvel_rivals", chosen), onb("interests", "marvel_rivals"))],
+        [(texts_ru.BUTTON_GAMES_BACK, onb("interests", "back"))],
+    ]
 
 
 async def fetch(pool, sql, *args):
@@ -82,9 +121,16 @@ async def tap(h, data):
     return await h.tap(UID, data, message_id=h.last(UID).message_id)
 
 
-async def to_level(h):
+async def to_interests(h):
+    """From /start to the interests screen; returns the calls of the last tap."""
     await h.say(UID, "/start")
-    for data in (onb("greeting", "go"), onb("interests", "general"), onb("interests", "done")):
+    await tap(h, onb("greeting", "go"))
+    return await tap(h, onb("language", "en"))
+
+
+async def to_level(h):
+    await to_interests(h)
+    for data in (onb("interests", "general"), onb("interests", "done")):
         await tap(h, data)
 
 
@@ -175,36 +221,137 @@ async def old_first_session(h, step, *, answered):
     return serial
 
 
-async def test_the_greeting_then_interests_toggled_in_place_at_least_one(harness):
+def test_every_built_in_interest_has_a_label_and_the_games_are_built_in():
+    assert set(onboarding._INTEREST_LABELS) == set(INTERESTS)
+    assert all(onboarding._INTEREST_LABELS[name] == label(name) for name in INTERESTS)
+    assert GAMES == ("lol", "overwatch", "marvel_rivals") and set(GAMES) <= set(INTERESTS)
+    assert {"marvel_rivals", "chatting"} <= set(INTERESTS)
+
+
+async def test_the_greeting_leads_to_the_language_and_english_to_the_interests(harness):
     await harness.say(UID, "/start")
     greeting = harness.last(UID)
     assert (greeting.text, greeting.buttons) == (texts_ru.ONB_GREETING, [onb("greeting", "go")])
+    calls = await tap(harness, onb("greeting", "go"))
+    assert harness.last(UID).text == texts_ru.ONB_LANGUAGE
+    assert layout(calls) == [
+        [(texts_ru.BUTTON_LANGUAGE_EN, onb("language", "en"))],
+        [(texts_ru.BUTTON_LANGUAGE_ES, onb("language", "es")), (texts_ru.BUTTON_LANGUAGE_DE, onb("language", "de"))],
+        [(texts_ru.BUTTON_LANGUAGE_FR, onb("language", "fr"))],
+    ]
+    assert (await learner(harness.pool))["onboarding_step"] == "language"
+    async with harness.pool.connection() as conn:  # so that English is seen written, not left at the default
+        await conn.execute("update coach.learner set lang = 'xx' where tg_user_id = %s", (UID,))
+    calls = await tap(harness, onb("language", "en"))
+    assert harness.last(UID).text == texts_ru.ONB_INTERESTS and layout(calls) == first_screen()
     row = await learner(harness.pool)
-    assert (row["onboarding_step"], row["onboarding_at"]) == ("greeting", T0)
-    assert len(await events(harness.pool, "signup")) == 1
+    assert (row["onboarding_step"], row["lang"], row["interests"]) == ("interests", "en", [])
+    assert await events(harness.pool, "onboarding_step") == [{"step": "language"}, {"step": "interests"}]
+    assert await events(harness.pool, "language_wanted") == []
+
+
+@pytest.mark.parametrize("code", ["es", "de", "fr"])
+async def test_a_language_coming_soon_answers_with_a_notice_keeps_the_screen_and_is_counted(harness, code):
+    await harness.say(UID, "/start")
     await tap(harness, onb("greeting", "go"))
+    shown = harness.last(UID)
+    for n in (1, 2):
+        calls = await tap(harness, onb("language", code))
+        assert toast(calls) == texts_ru.TOAST_LANGUAGE_SOON
+        assert not [m for m in calls if isinstance(m, SendMessage | EditMessageText)]  # the screen stays as it is
+        assert harness.last(UID) == shown
+        assert await events(harness.pool, "language_wanted") == [{"lang": code}] * n  # every tap
+    row = await learner(harness.pool)
+    assert (row["onboarding_step"], row["lang"]) == ("language", "en")
+    await tap(harness, onb("language", "en"))  # English is one tap away
+    assert (await learner(harness.pool))["onboarding_step"] == "interests"
+
+
+async def test_a_learner_past_the_greeting_never_sees_the_language(harness):
+    await make_learner(harness.pool, harness.content, tg_user_id=UID, onboarding_step="interests", interests=[])
+    calls = await harness.say(UID, "/start")
+    assert harness.last(UID).text == texts_ru.ONB_INTERESTS and layout(calls) == first_screen()
+    assert (await learner(harness.pool))["lang"] == "en"
+
+
+async def test_the_interests_toggle_in_place_and_at_least_one_is_needed(harness):
+    await to_interests(harness)
     message_id = harness.last(UID).message_id
     assert toast(await tap(harness, onb("interests", "done"))) == texts_ru.TOAST_PICK_INTEREST
-    for name in ("tech", "lol", "medicine", "lol"):
+    for name in ("tech", "chatting", "medicine", "chatting"):
         calls = await tap(harness, onb("interests", name))
-    assert harness.last(UID).message_id == message_id and len(harness.chat(UID)) == 2  # edited in place
-    picked = {"medicine", "tech"}
-    assert keyboard(calls) == [
-        (texts_ru.ONB_PICKED.format(label=label(n)) if n in picked else label(n), onb("interests", n))
-        for n in INTERESTS
-    ] + [
-        (texts_ru.INTEREST_CUSTOM, onb("interests", "custom")),
-        (texts_ru.ONB_INTERESTS_DONE, onb("interests", "done")),
-    ]
+    assert harness.last(UID).message_id == message_id and len(harness.chat(UID)) == 3  # edited in place
+    assert harness.last(UID).text == texts_ru.ONB_INTERESTS
+    assert layout(calls) == first_screen({"medicine", "tech"})
     assert (await learner(harness.pool))["interests"] == ["medicine", "tech"]  # INTERESTS order, not tap order
     await tap(harness, onb("interests", "done"))
     assert harness.last(UID).buttons == [onb("level", v) for v in ("beginner", "know", "unsure")]
-    assert await events(harness.pool, "onboarding_step") == [{"step": "interests"}, {"step": "level"}]
+    steps = await events(harness.pool, "onboarding_step")
+    assert steps == [{"step": "language"}, {"step": "interests"}, {"step": "level"}]
+
+
+async def test_the_games_open_in_the_same_message_and_back_returns_to_the_interests(harness):
+    await to_interests(harness)
+    message_id = harness.last(UID).message_id
+    calls = await tap(harness, onb("interests", "games"))
+    games = harness.last(UID)
+    assert (games.message_id, games.text, layout(calls)) == (message_id, texts_ru.ONB_GAMES, games_screen())
+    calls = await tap(harness, onb("interests", "back"))
+    first = harness.last(UID)
+    assert (first.message_id, first.text, layout(calls)) == (message_id, texts_ru.ONB_INTERESTS, first_screen())
+    assert len(harness.chat(UID)) == 3  # the greeting, the language and the interests: no other message
+    row = await learner(harness.pool)
+    assert (row["onboarding_step"], row["interests"]) == ("interests", [])
+    reachable = {Onb.unpack(data).v for data in games.buttons + first.buttons}
+    assert set(INTERESTS) <= reachable  # every built-in interest has its button on one of the two screens
+
+
+async def test_a_game_toggles_in_the_games_and_the_games_button_counts_the_games_picked(harness):
+    await to_interests(harness)
+    message_id = harness.last(UID).message_id
+    await tap(harness, onb("interests", "games"))
+    for name in ("marvel_rivals", "lol", "overwatch", "lol"):
+        calls = await tap(harness, onb("interests", name))
+    shown = harness.last(UID)
+    assert (shown.message_id, shown.text) == (message_id, texts_ru.ONB_GAMES)  # the games stay open
+    assert layout(calls) == games_screen({"overwatch", "marvel_rivals"})
+    assert (await learner(harness.pool))["interests"] == ["overwatch", "marvel_rivals"]  # INTERESTS order
+    calls = await tap(harness, onb("interests", "back"))
+    assert layout(calls) == first_screen(games=texts_ru.BUTTON_GAMES_PICKED.format(n=2))
+    await tap(harness, onb("interests", "general"))  # a tap on the first screen keeps the count
+    await tap(harness, onb("interests", "games"))
+    await tap(harness, onb("interests", "overwatch"))
+    calls = await tap(harness, onb("interests", "back"))
+    assert layout(calls) == first_screen({"general"}, games=texts_ru.BUTTON_GAMES_PICKED.format(n=1))
+    assert texts_ru.BUTTON_GAMES_PICKED.format(n=1) == "Игры · 1 ›"
+
+
+@pytest.mark.parametrize(
+    "interest, taps", [("marvel_rivals", ["games", "marvel_rivals", "back"]), ("chatting", ["chatting"])]
+)
+async def test_a_new_interest_alone_ends_the_step_and_brings_general_sentences(harness, interest, taps):
+    async with harness.pool.connection() as conn:
+        written = await (
+            await conn.execute("select count(*) from coach.exercise where interest = %s", (interest,))
+        ).fetchone()
+    assert written["count"] == 0  # none written for it yet
+    await to_interests(harness)
+    for value in [*taps, "done"]:
+        await tap(harness, onb("interests", value))
+    row = await learner(harness.pool)
+    assert (row["onboarding_step"], row["interests"]) == ("level", [interest])
+    for k, v in PATHS["beginner"]:
+        await tap(harness, onb(k, v))
+    await settle(harness)
+    _, serial = open_question(harness)
+    rows = await fetch(harness.pool, f"select x.exercise_id from coach.sent x {JOIN} and x.serial = %s", serial)
+    async with harness.pool.connection() as conn:
+        exercise = await get_exercise(conn, rows[0]["exercise_id"])
+    assert exercise.interest == "general"
 
 
 async def test_a_custom_interest_is_kept_to_40_characters_and_escaped(harness):
-    await harness.say(UID, "/start")
-    await tap(harness, onb("greeting", "go"))
+    await to_interests(harness)
     await tap(harness, onb("interests", "custom"))
     assert harness.last(UID).text == texts_ru.ONB_CUSTOM_PROMPT
     assert (await learner(harness.pool))["waiting_for"] == "custom_interest"
@@ -257,9 +404,8 @@ async def test_he_may_declare_a1_to_c1_and_is_offered_the_test(harness):
 
 
 async def test_the_know_button_names_the_levels_its_picker_offers(harness):
-    await harness.say(UID, "/start")
-    for data in (onb("greeting", "go"), onb("interests", "general")):
-        await tap(harness, data)
+    await to_interests(harness)
+    await tap(harness, onb("interests", "general"))
     labels = {data: text for text, data in keyboard(await tap(harness, onb("interests", "done")))}
     assert labels[onb("level", "know")] == texts_ru.LEVEL_KNOW
     await tap(harness, onb("level", "know"))
@@ -352,25 +498,40 @@ async def test_start_from_a_finished_learner_resends_his_open_question_and_reset
 
 @pytest.mark.parametrize("command", ["/start", "/today"])
 async def test_start_or_today_mid_onboarding_shows_his_step_again(harness, command):
-    await harness.say(UID, "/start")
-    await tap(harness, onb("greeting", "go"))
-    await tap(harness, onb("interests", "lol"))
+    await to_interests(harness)
+    await tap(harness, onb("interests", "chatting"))
     first = harness.last(UID)
     calls = await harness.say(UID, command)
     again = harness.last(UID)
     assert again.message_id != first.message_id and again.buttons == first.buttons
-    assert (texts_ru.ONB_PICKED.format(label=texts_ru.INTEREST_LOL), onb("interests", "lol")) in keyboard(calls)
+    assert (texts_ru.ONB_PICKED.format(label=texts_ru.INTEREST_CHATTING), onb("interests", "chatting")) in keyboard(
+        calls
+    )
     row = await learner(harness.pool)
-    assert (row["onboarding_step"], row["interests"]) == ("interests", ["lol"])
+    assert (row["onboarding_step"], row["interests"]) == ("interests", ["chatting"])
     assert len(await events(harness.pool, "signup")) == 1
+
+
+async def test_start_in_the_games_shows_the_first_interests_screen_again(harness):
+    await to_interests(harness)
+    await tap(harness, onb("interests", "games"))
+    await tap(harness, onb("interests", "lol"))
+    calls = await harness.say(UID, "/start")
+    assert harness.last(UID).text == texts_ru.ONB_INTERESTS
+    assert layout(calls) == first_screen(games=texts_ru.BUTTON_GAMES_PICKED.format(n=1))
 
 
 async def test_a_tap_for_a_passed_step_is_the_old_button_toast(harness):
     await to_level(harness)
-    greeting, interests = harness.chat(UID)[:2]
+    greeting, language, interests = harness.chat(UID)[:3]
     for message, data in [
         (greeting, onb("greeting", "go")),
+        (language, onb("language", "en")),
+        (language, onb("language", "es")),
         (interests, onb("interests", "tech")),
+        (interests, onb("interests", "games")),
+        (interests, onb("interests", "marvel_rivals")),
+        (interests, onb("interests", "back")),
         (interests, onb("interests", "done")),
     ]:
         calls = await harness.tap(UID, data, message_id=message.message_id)
@@ -378,6 +539,17 @@ async def test_a_tap_for_a_passed_step_is_the_old_button_toast(harness):
         assert not [m for m in calls if isinstance(m, SendMessage | EditMessageText)]
     row = await learner(harness.pool)
     assert (row["onboarding_step"], row["interests"]) == ("level", ["general"])
+    assert await events(harness.pool, "language_wanted") == []
+
+
+@pytest.mark.parametrize("data", [onb("language", "it"), onb("language", "EN"), onb("interests", "menu")])
+async def test_a_value_its_step_does_not_list_is_an_old_button(harness, data):
+    await harness.say(UID, "/start")
+    await tap(harness, onb("greeting", "go"))
+    if Onb.unpack(data).k == "interests":
+        await tap(harness, onb("language", "en"))
+    assert toast(await tap(harness, data)) == texts_ru.TOAST_OLD_BUTTON
+    assert await events(harness.pool, "language_wanted") == []
 
 
 async def test_the_questions_screen_shows_the_pace_and_recommends_three_and_five(harness):
@@ -522,7 +694,8 @@ async def test_a_learner_back_at_any_setup_step_gets_that_step_and_no_question(h
     await harness.say(UID, "/start")
     walk = [  # the declared path; each tap's step
         (None, "greeting"),
-        (onb("greeting", "go"), "interests"),
+        (onb("greeting", "go"), "language"),
+        (onb("language", "en"), "interests"),
         (onb("interests", "general"), "interests"),
         (onb("interests", "done"), "level"),
         (onb("level", "know"), "declared"),
@@ -617,10 +790,12 @@ async def test_a_learner_at_the_old_first_session_step_finishes_the_setup_then_g
     assert (await learner(harness.pool))["onboarding_step"] == "done"
 
 
-async def test_the_follow_up_button_shows_his_step_again(harness):
+@pytest.mark.parametrize("taps", [[onb("greeting", "go")], [onb("greeting", "go"), onb("language", "en")]])
+async def test_the_follow_up_button_shows_his_step_again(harness, taps):
     await harness.say(UID, "/start")
-    await tap(harness, onb("greeting", "go"))
-    interests = harness.last(UID)
+    for data in taps:
+        await tap(harness, data)
+    step = harness.last(UID)
     await tap(harness, Misc(k="cont", v="1").pack())  # the button of the 24-hour follow-up (§7)
     again = harness.last(UID)
-    assert again.message_id != interests.message_id and again.buttons == interests.buttons
+    assert again.message_id != step.message_id and (again.text, again.buttons) == (step.text, step.buttons)
