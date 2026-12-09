@@ -123,7 +123,7 @@ def test_the_prompt_holds_the_whole_rule_card_the_prerequisites_and_each_tag_s_o
     assert card.trap is not None and card.trap in prompt
     assert all(content.themes[p].title_en in prompt for p in info.theme.prerequisites)
     for tag, family in usable_tags(content, THEME).items():
-        line = next(line for line in prompt.splitlines() if f"{tag} " in line)
+        line = next(line for line in prompt.splitlines() if line.startswith(f"- {tag} "))
         owner = content.tmap.owner(tag)
         assert owner is not None and family in line
         assert content.themes[owner].title_en in line or (owner == THEME and "this theme" in line)
@@ -138,12 +138,14 @@ def test_a_listed_tag_says_what_mistake_it_names_when_its_theme_has_notes(conten
     assert named not in draft_prompt(content, THEME)
     content = replace(content, themes={**content.themes, owner: replace(content.themes[owner], notes=notes)})
     prompt = draft_prompt(content, THEME)
-    assert named in next(line for line in prompt.splitlines() if "be-omitted " in line)
+    assert named in next(line for line in prompt.splitlines() if line.startswith("- be-omitted "))
 
 
 def test_a_rule_card_without_a_pattern_shows_no_empty_line(content):
     assert content.themes[NO_PATTERN].rule_card_ru.pattern is None
-    assert "None" not in draft_prompt(content, NO_PATTERN)
+    prompt = draft_prompt(content, NO_PATTERN)
+    assert "Pattern:" not in prompt and "None" not in prompt
+    assert "Pattern:" in draft_prompt(content, THEME)
 
 
 def test_the_instructions_name_every_rule_the_drafter_must_keep():
@@ -188,6 +190,13 @@ def test_each_fault_is_named(content, fault):
 def test_a_long_dash_in_english_text_is_a_fault(content, field, dash):
     faults = draft_faults(content, THEME, ENGLISH[field](good_draft(content), dash))
     assert len(faults) == 1 and "long dash" in faults[0] and field in faults[0], faults
+
+
+def test_the_instructions_and_the_fault_line_name_the_same_substitutes_for_a_dash(content):
+    [fault] = draft_faults(content, THEME, ENGLISH["wrong"](good_draft(content), LONG_DASHES[0]))
+    substitutes = fault.split(": use ")[1].removesuffix(" instead")
+    assert f"Use {substitutes} instead." in DRAFT_INSTRUCTIONS
+    assert "hyphen" not in substitutes and "plain hyphen" not in DRAFT_INSTRUCTIONS
 
 
 def test_russian_text_may_hold_a_long_dash(content):

@@ -13,6 +13,7 @@ from coach.store.notes import MAX_TAG_CHARS, MISTAKES, TAG_NAME, usable_tags
 
 DRAFT_ATTEMPTS = 2  # a first draft, and one more with the first one's faults
 _LONG_DASHES = ("—", "–")  # never in English text (founder, 2026-12-08)
+_DASH_INSTEAD = "a comma, a colon or parentheses"  # not a spaced hyphen: that is the long dash again
 
 
 class MistakeDraft(BaseModel):
@@ -107,6 +108,8 @@ of them as a wrong option. An empty list when there are none.
 
 - Only mistakes Russian speakers really make on this theme at this level: ones a teacher of Russian speakers meets \
 again and again. Not invented, rare or merely possible ones.
+- When fewer than {MISTAKES[0]} common mistakes exist at the point the theme tests, add the next most common \
+confusion with a neighbouring form (choosing that form where this theme's form is needed), never an invented mistake.
 - Each mistake is a wrong choice that a learner who has not yet mastered the theme might well pick, made at the \
 point the theme tests. Two or three different mistakes must be able to stand side by side as the wrong options of one \
 exercise, next to the right form.
@@ -120,24 +123,25 @@ a question), and do not join two mistakes under one tag.
 
 ## Tags
 
-- A tag names one specific mistake and belongs to one theme: the easiest theme that teaches the form the mistake \
-gets wrong. A mistake that only a harder theme teaches does not belong in these notes.
+- A tag names one specific mistake and is owned by one theme. A mistake that only a harder theme teaches does not \
+belong in these notes.
 - The prompt lists every tag this theme may use: its own tags and the tags of the other themes of its level or \
 below, each with its family, the theme that owns it and, when that theme's notes say it, the mistake it names. When \
 a mistake is the very mistake a listed tag names, as it shows in this theme's sentences, use that tag exactly as \
 written and set family to null. Do not reuse a tag for a mistake that only shares its family.
-- Each of the theme's own tags names a mistake this theme teaches: the notes hold a mistake for each of them.
-- Otherwise give the mistake a new tag, which this theme will own: lowercase English words of letters and digits \
+- When no listed tag names the mistake, give it a new tag. A new tag is always owned by this theme, even when an \
+easier theme teaches the form the mistake gets wrong. Name it in lowercase English words of letters and digits \
 joined by hyphens, at most {MAX_TAG_CHARS} characters, short and specific to the mistake, such as much-for-many or \
 no-object-pronoun. Give it the family it belongs to, chosen from the list of families and written exactly as listed; \
 never invent a family, and when none fits well take the closest.
+- Each of the theme's own tags names a mistake this theme teaches: the notes hold a mistake for each of them.
 - Each tag is on one mistake only.
 
 ## Writing
 
 - what_ru and from_russian are in Russian; every other text is in English.
 - English text never holds a long dash, "{_LONG_DASHES[0]}" or "{_LONG_DASHES[1]}": not in tests, what_en, wrong, \
-right, contrast or both_fine. Use a comma, a colon, parentheses or a plain hyphen instead. Russian text may hold them.
+right, contrast or both_fine. Use {_DASH_INSTEAD} instead. Russian text may hold them.
 - Plain text only: no Markdown, no asterisks, no numbering inside a field.
 - When the prompt ends with problems found in an earlier draft of these notes, write the notes again and avoid every \
 one of them.
@@ -294,7 +298,7 @@ def _text_faults(where: str, text: str, *, english: bool) -> list[str]:
         return [f"{where} is empty"]
     if english and any(dash in text for dash in _LONG_DASHES):
         dashes = " or ".join(f'"{dash}"' for dash in _LONG_DASHES)
-        return [f"{where} holds a long dash ({dashes}), which English text must not hold: use a comma or a colon"]
+        return [f"{where} holds a long dash ({dashes}), which English text must not hold: use {_DASH_INSTEAD} instead"]
     return []
 
 
