@@ -5,7 +5,8 @@ reads back the answer and the tokens it was billed.
 The SDK only sends the schema; this module reads the answer itself, so that an answer that arrived and was billed but
 cannot be used (a refusal, a cut-off answer, nothing or something that does not fit the schema) still says what it
 cost: it is an ``AiRefused`` carrying that usage. The SDK's errors become ``AiError``s whose message names only the
-error's class and HTTP status, since the SDK's own message may quote the request."""
+error's class, its HTTP status and the ``code`` and ``param`` OpenAI gave it, never the SDK's own message, which may
+quote the request."""
 
 import logging
 from collections.abc import Mapping
@@ -53,12 +54,13 @@ class OpenAiClient:
         writer_model: str,
         checker_model: str,
         http_client: Any | None = None,
-        timeout: float = 120.0,
+        timeout: float = 600.0,
         max_retries: int = 2,
     ) -> None:
         """``http_client`` is an ``httpx2.AsyncClient`` to send through (a test's mock transport); None: the SDK's
-        own. ``timeout`` is in seconds. ``max_retries`` is how often the SDK itself retries a call that failed in a
-        way a retry may mend, after its own back-off, before the error reaches the caller."""
+        own. ``timeout`` is in seconds: the SDK's own default, since a writer call that thinks at length can take
+        minutes, and a call cut off by it may still be billed. ``max_retries`` is how often the SDK itself retries a
+        call that failed in a way a retry may mend, after its own back-off, before the error reaches the caller."""
         self._writer_model = writer_model
         self._checker_model = checker_model
         self._client = openai.AsyncOpenAI(
@@ -73,7 +75,8 @@ class OpenAiClient:
 
     async def ask(self, step: Step, instructions: str, prompt: str, schema: type[T]) -> Reply[T]:
         """One call to the Responses API. ``AiOutOfQuota`` when the account's or the project's money is used up,
-        ``AiRefused`` (carrying the call's usage) when the answer cannot be used, ``AiError`` for any other failure."""
+        ``AiRefused`` (carrying the call's usage) when the answer cannot be used, ``AiError`` for any other failure.
+        A call that timed out is logged first: OpenAI may bill it, but no usage comes back, so it is not counted."""
         model = self.model_for(step)
         try:
             response = await self._client.responses.parse(
@@ -85,6 +88,10 @@ class OpenAiClient:
                 reasoning={"effort": cast(ReasoningEffort, EFFORT[step])},
             )
         except openai.APIError as error:
+            if isinstance(error, openai.APITimeoutError):
+                log.warning(
+                    "the %s call to %s timed out, so it may have been billed without being counted", step, model
+                )
             raise _ai_error(error) from None  # the SDK's error is not chained: its message may quote the request
         usage = _usage(response)
         if usage is None:
@@ -110,10 +117,13 @@ def _usage(response: Response) -> Usage | None:
 
 def _answer(response: Response, schema: type[T], usage: Usage) -> T:
     """The answer in ``response`` parsed into ``schema``: the first text of the final answer, as the SDK reads it.
-    ``AiRefused`` carrying ``usage`` when the answer is cut off, refused, absent or does not fit ``schema``."""
+    ``AiRefused`` carrying ``usage`` when the response states a status other than "completed" (an answer cut off,
+    failed, cancelled or not finished), or its answer is refused, absent or does not fit ``schema``."""
     if response.status == "incomplete":
         reason = response.incomplete_details.reason if response.incomplete_details is not None else None
         raise AiRefused(f"the answer is incomplete: {reason}", usage)
+    if response.status not in (None, "completed"):  # failed, cancelled, or not finished: whatever it holds is not final
+        raise AiRefused(f"the response is {response.status}, not completed", usage)
     texts: list[str] = []
     for item in response.output:
         if item.type != "message" or item.phase not in (None, "final_answer"):
@@ -131,11 +141,14 @@ def _answer(response: Response, schema: type[T], usage: Usage) -> T:
 
 
 def _ai_error(error: openai.APIError) -> AiError:
-    """``error`` as an ``AiError`` named by its class and HTTP status only. None carries a usage: an error status or
-    a call that got no answer is not billed."""
+    """``error`` as an ``AiError`` named by its class and, for an error status, the status and the error's ``code``
+    and ``param`` when OpenAI gives them: they say why a request was refused, such as the parameter it refused, and
+    unlike the error's message they never quote the request. None carries a usage: an error status or a call that got
+    no answer is not billed."""
     name = type(error).__name__
     if isinstance(error, openai.APIStatusError):
-        message = f"{name} {error.status_code}"
+        named = [f"{field}: {value}" for field, value in (("code", error.code), ("param", error.param)) if value]
+        message = f"{name} {error.status_code}" + (f" ({', '.join(named)})" if named else "")
         if error.status_code == 429 and error.code == "insufficient_quota":
             return AiOutOfQuota(message)
         return AiError(message, retryable=error.status_code in _RETRYABLE_STATUSES or error.status_code >= 500)

@@ -67,8 +67,10 @@ def answer(*output, status="completed", incomplete_details=None, usage=BILLED) -
     return httpx2.Response(200, json=response.to_dict(mode="json"))
 
 
-def failure(status: int, kind: str, code: str | None, message: str = "something went wrong") -> httpx2.Response:
-    error = ErrorObject(message=message, type=kind, param=None, code=code)
+def failure(
+    status: int, kind: str, code: str | None, message: str = "something went wrong", param: str | None = None
+) -> httpx2.Response:
+    error = ErrorObject(message=message, type=kind, param=param, code=code)
     return httpx2.Response(status, json={"error": error.to_dict(mode="json")})
 
 
@@ -162,6 +164,13 @@ async def test_the_request_goes_to_openai_whatever_the_environment_names(serve, 
     assert requests[0].url.host == "api.openai.com"
 
 
+async def test_the_sdk_s_own_timeout_is_the_default(serve):
+    client, requests = serve(answer(message(text('{"text": "hello"}'))))
+    await client.ask(Step.WRITE, "Write a note.", "About cats.", Note)
+    assert requests[0].extensions["timeout"]["read"] == 600.0  # a long writer call is not cut off at two minutes
+    assert requests[0].headers["x-stainless-read-timeout"] == "600.0"
+
+
 async def test_a_bad_request_is_an_error_that_a_retry_would_not_mend(serve):
     client, _ = serve(failure(400, "invalid_request_error", None))
     with pytest.raises(AiError) as raised:
@@ -169,6 +178,25 @@ async def test_a_bad_request_is_an_error_that_a_retry_would_not_mend(serve):
     error = raised.value
     assert type(error) is AiError and error.retryable is False and error.usage is None
     assert str(error) == "BadRequestError 400"
+
+
+async def test_a_refused_request_names_the_error_s_code_and_param(serve):
+    client, _ = serve(
+        failure(400, "invalid_request_error", "unsupported_value", "Unsupported value: 'medium'.", "reasoning.effort"),
+        failure(404, "invalid_request_error", "model_not_found", "The model does not exist.", None),
+        failure(400, "invalid_request_error", None, "Invalid schema.", "text.format.schema"),
+    )
+    errors = []
+    for _ in range(3):
+        with pytest.raises(AiError) as raised:
+            await client.ask(Step.WRITE, "Write a note.", "About cats.", Note)
+        errors.append(str(raised.value))
+    assert errors == [
+        "BadRequestError 400 (code: unsupported_value, param: reasoning.effort)",
+        "NotFoundError 404 (code: model_not_found)",
+        "BadRequestError 400 (param: text.format.schema)",
+    ]
+    assert not any(said in error for error in errors for said in ("Unsupported", "does not exist", "Invalid"))
 
 
 async def test_a_server_error_is_retryable(serve):
@@ -195,6 +223,18 @@ async def test_a_call_with_no_answer_is_retryable(serve, failing, name):
     error = raised.value
     assert type(error) is AiError and error.retryable is True and error.usage is None
     assert str(error) == name
+
+
+async def test_a_timeout_is_logged_as_maybe_billed_and_not_counted(serve, caplog):
+    client, _ = serve(httpx2.ReadTimeout("timed out"), httpx2.ConnectError("connection refused"))
+    with caplog.at_level(logging.WARNING, logger="coach.ai.openai_client"):
+        with pytest.raises(AiError, match="APITimeoutError"):
+            await client.ask(Step.SOLVE, "Solve it.", "One plus one.", Note)
+        with pytest.raises(AiError, match="APIConnectionError"):  # a call that never reached OpenAI is not billed
+            await client.ask(Step.WRITE, "Write a note.", "About cats.", Note)
+    assert [(r.levelno, r.getMessage()) for r in caplog.records if r.name == "coach.ai.openai_client"] == [
+        (logging.WARNING, "the solve call to checker-y timed out, so it may have been billed without being counted")
+    ]
 
 
 async def test_a_rate_limit_is_retryable_and_an_exhausted_quota_is_its_own_error(serve):
@@ -243,23 +283,39 @@ async def test_a_refusal_or_an_empty_answer_is_a_refusal(serve, billed):
     assert raised.value.usage == Usage(120, 45, cached_tokens=100)  # the call was billed, so the meter charges it
 
 
+@pytest.mark.parametrize("status", ["failed", "cancelled", "queued", "in_progress"])
+async def test_an_answer_that_is_not_completed_is_a_refusal_whole_as_it_may_look(serve, status):
+    client, _ = serve(answer(THOUGHT, message(text('{"text": "hello"}')), status=status))
+    with pytest.raises(AiRefused, match=status) as raised:
+        await client.ask(Step.WRITE, "Write a note.", "About cats.", Note)
+    assert raised.value.usage == Usage(120, 45, cached_tokens=100)
+
+
+async def test_an_answer_that_states_no_status_is_read(serve):
+    client, _ = serve(answer(message(text('{"text": "hello"}')), status=None))
+    reply = await client.ask(Step.WRITE, "Write a note.", "About cats.", Note)
+    assert reply.parsed == Note(text="hello")
+
+
 async def test_the_key_is_in_no_error_and_no_repr(serve):
     quoted = f"Incorrect API key provided: {KEY}."  # the worst case: an answer that quotes the key back in full
     client, _ = serve(
         failure(401, "invalid_request_error", "invalid_api_key", quoted),
         failure(429, "insufficient_quota", "insufficient_quota", quoted),
         failure(400, "invalid_request_error", None, quoted),
+        failure(400, "invalid_request_error", "invalid_value", quoted, "input"),
         httpx2.ConnectError(quoted),
     )
     errors = []
-    for _ in range(4):
+    for _ in range(5):
         with pytest.raises(AiError) as raised:
             await client.ask(Step.WRITE, "Write a note.", "About cats.", Note)
         errors.append(raised.value)
     assert [str(error) for error in errors] == [
-        "AuthenticationError 401",
-        "RateLimitError 429",
+        "AuthenticationError 401 (code: invalid_api_key)",
+        "RateLimitError 429 (code: insufficient_quota)",
         "BadRequestError 400",
+        "BadRequestError 400 (code: invalid_value, param: input)",
         "APIConnectionError",
     ]
     for error in errors:
