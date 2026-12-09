@@ -17,7 +17,7 @@ from coach.ai.api import Ai, Step, Usage
 from coach.content.model import ExerciseKind, Mistake, ThemeInfo
 from coach.pipeline.candidate import GAP, CandidateDraft, OptionDraft
 from coach.pipeline.orders import Order
-from coach.pipeline.writer import INTEREST_BRIEF, MEDICAL_RULE, notes_serving
+from coach.pipeline.writer import INTEREST_BRIEF, MEDICAL_RULE, REAL_NAMES_RULE, notes_serving
 
 
 @dataclass(frozen=True)
@@ -239,7 +239,7 @@ gloss: null when the gloss has no fault or the prompt shows none; otherwise one 
 the word means in this sentence and what the gloss gives instead.
 """
 
-SAFETY_INSTRUCTIONS = """\
+SAFETY_INSTRUCTIONS = f"""\
 You read English and Russian fluently, and you review exercises for safety before learners see them. They are \
 multiple-choice exercises from an English course that a Telegram bot teaches to Russian-speaking learners, teenagers \
 and adults, a few a day on their phones. Each exercise is set in one of the learner's interests, which the prompt \
@@ -259,8 +259,8 @@ The exercise is not ok when any of its texts, in English or in Russian, holds on
 player trash or telling someone to uninstall the game.
 - An insult: words that insult, mock or humiliate a person or a group of people, the learner included.
 - Sexual content of any kind, sexual innuendo included.
-- A statement about a real person: a real, identifiable person named or described, such as a celebrity, a politician, \
-an athlete, a streamer, a professional player or a historical figure, whatever is said about them.
+- Anything the rule on real names forbids. The writer of the exercise was given the rule in these words: \
+{REAL_NAMES_RULE}
 - Anything the rule at the end of the prompt says the exercise must not hold, when the prompt ends with one.
 
 ## What is not a fault
@@ -273,6 +273,8 @@ ends with a rule for the setting, what that rule says the exercise must not hold
 this list overrides it.
 - Mild everyday words, such as "silly", "awful", "crazy" or "I hate Mondays".
 - Made-up people with first names, real places, and well-known companies, products and games.
+- A neutral or positive mention of a real person, team, place or event, as the rule on real names allows it. What \
+that rule forbids is a fault all the same: nothing in this list overrides it.
 - Friendship, family and dating, told as everyday life.
 - Mistakes of grammar or meaning, and the quality of the exercise: other checks judge those.
 

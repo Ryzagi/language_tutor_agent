@@ -33,6 +33,18 @@ MEDICAL_RULE = (
     " to take, not what illness someone has, not what cures it. Build the situation around the people and the work"
     " instead, such as appointments, waiting rooms, shifts, colleagues and patients."
 )
+# what an exercise in any interest may say about what is real (ruled 2026-12-09): the writer's instructions and the
+# safety checker's instructions both print it, so that the checker holds an exercise to the rule its writer was given,
+# word for word
+REAL_NAMES_RULE = (
+    "Real people, teams, places, events, companies and products may be named in every interest, when what is said"
+    " about them is neutral or positive, such as meeting or watching a player, visiting a city, liking a product or"
+    " being a fan of a team. Nothing negative is said about a real person or group, nothing about a real person's"
+    " private life, and no words are put into a real person's mouth. Nor does the exercise state a fact about anything"
+    " real it names that a learner could take for true information or that can go out of date, such as a score, a"
+    " title, an age or a result: such a fact may be wrong, or become wrong in the years the exercise is served. The"
+    " people who speak and act in the exercise are still made-up people with first names."
+)
 
 _DASH_INSTEAD = "a comma, a semicolon, a colon or parentheses"  # not a spaced hyphen: that is the long dash again
 REFUSED = "refused"  # the feedback line of an attempt the writer declined or answered with nothing usable
@@ -246,8 +258,7 @@ its meaning only after he answers. It goes in gloss, which "The reply" below des
 ones when the second holds what decides the answer.
 - It is set in the interest the prompt names, which gives the situation, the people and what they talk about. The \
 interest is never the point tested: its slang and specialist terms are never what is tested.
-- Nothing in it is toxic, insulting or sexual, and nothing in it is a statement about a real person: the people in \
-it are ordinary people with first names.
+- Nothing in it is toxic, insulting or sexual. {REAL_NAMES_RULE}
 - The examples in the kind's rule show the format only; never reuse them.
 
 ## The reply

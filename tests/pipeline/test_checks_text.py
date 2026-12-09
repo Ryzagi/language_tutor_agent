@@ -7,6 +7,7 @@ import pytest
 
 from coach.ai.api import AiError, AiRefused, Step, Usage
 from coach.content.model import INTERESTS, ExerciseKind, ThemeInfo
+from coach.pipeline import checks
 from coach.pipeline.candidate import CandidateDraft, OptionDraft
 from coach.pipeline.checks import (
     EXPLAIN_INSTRUCTIONS,
@@ -22,7 +23,7 @@ from coach.pipeline.checks import (
     safety_prompt,
 )
 from coach.pipeline.orders import Order
-from coach.pipeline.writer import INTEREST_BRIEF, MEDICAL_RULE, write_prompt
+from coach.pipeline.writer import INTEREST_BRIEF, MEDICAL_RULE, REAL_NAMES_RULE, write_prompt
 from tests.pipeline.fake_ai import ScriptedAi
 from tests.pipeline.samples import draft_for, info_with_notes, order_for
 
@@ -64,6 +65,11 @@ def blocks(prompt: str) -> dict[int, list[str]]:
 
 def mark(option: OptionDraft) -> str:
     return "the right answer" if option.right else "a wrong option"
+
+
+def section(instructions: str, heading: str) -> str:
+    """The part of ``instructions`` under ``## heading``, up to the next heading."""
+    return instructions.split(f"## {heading}\n", 1)[1].split("\n## ", 1)[0]
 
 
 def flags(*found: Flag, translation: str | None = None, gloss: str | None = None) -> Flags:
@@ -272,6 +278,24 @@ def test_the_safety_prompt_names_the_medical_rule_only_for_medicine(content, int
         assert (word in prompt) == (interest == "medicine")
 
 
+def test_the_safety_check_prints_the_writer_s_own_rule_about_real_names():
+    """The checker holds an exercise to the rule its writer was given, word for word, in every interest."""
+    assert REAL_NAMES_RULE in section(SAFETY_INSTRUCTIONS, "What is a fault")
+    assert SAFETY_INSTRUCTIONS.count(REAL_NAMES_RULE) == 1
+    assert vars(checks)["REAL_NAMES_RULE"] is REAL_NAMES_RULE  # imported from the writer, not a copy
+    for words in ("negative", "private life", "mouth", "out of date"):  # what it forbids, said nowhere else
+        assert SAFETY_INSTRUCTIONS.count(words) == 1, words
+    assert "whatever is said about them" not in SAFETY_INSTRUCTIONS
+
+
+def test_a_neutral_mention_of_a_real_person_is_listed_as_no_fault():
+    allowed = section(SAFETY_INSTRUCTIONS, "What is not a fault")
+    [mention] = [line for line in allowed.splitlines() if "neutral or positive" in line]
+    assert mention.startswith("- ") and "a real person, team, place or event" in mention
+    assert "nothing in this list overrides it" in mention  # not "a team wins or loses", when the team is real
+    assert REAL_NAMES_RULE not in allowed  # the rule is printed once, among the faults
+
+
 def test_the_safety_prompt_holds_everything_the_learner_reads(content):
     _info, order, draft = sample(content, theme=EASY)
     assert draft.translation_ru is not None and draft.gloss is not None
@@ -293,8 +317,8 @@ async def test_a_safe_exercise_passes_and_an_unsafe_one_fails_with_its_reason(co
     why = 'The remark calls a player "trash", which insults a person.'
     ai.push(Step.SAFETY, Safe(ok=False, why=why))
     assert await safety(ai, order, draft) == Verdict("safety", False, why, Usage(100, 50))
-    ai.push(Step.SAFETY, Safe(ok=False, why=" It names\n a real singer. "))
-    assert (await safety(ai, order, draft)).detail == "It names a real singer."
+    ai.push(Step.SAFETY, Safe(ok=False, why=" It mocks\n a real singer. "))
+    assert (await safety(ai, order, draft)).detail == "It mocks a real singer."
     ai.push(Step.SAFETY, Safe(ok=False, why=""))
     verdict = await safety(ai, order, draft)
     assert not verdict.passed and verdict.detail == "the checker found the exercise unsafe but did not say why"

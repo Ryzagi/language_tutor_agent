@@ -16,6 +16,7 @@ from coach.pipeline.writer import (
     FAULT_ADVICE,
     INTEREST_BRIEF,
     KIND_RULES,
+    REAL_NAMES_RULE,
     REFUSED,
     WRITE_INSTRUCTIONS,
     write,
@@ -180,6 +181,23 @@ def test_medicine_states_nothing_medical_as_fact(content):
         assert ("dosage" in text) is (interest == "medicine"), interest
     prompt = write_prompt(order_for(info, interest="medicine"), info)
     assert all(word in prompt for word in ("diagnosis", "treatment", "as fact"))
+
+
+def test_the_writer_is_told_the_rule_about_real_names():
+    """Ruled 2026-12-09: real people, places and events may be named, kindly or neutrally, in every interest."""
+    bullet = next(line for line in WRITE_INSTRUCTIONS.splitlines() if REAL_NAMES_RULE in line)
+    assert bullet == f"- Nothing in it is toxic, insulting or sexual. {REAL_NAMES_RULE}"
+    assert WRITE_INSTRUCTIONS.count(REAL_NAMES_RULE) == 1
+    assert "statement about a real person" not in WRITE_INSTRUCTIONS and "ordinary people" not in WRITE_INSTRUCTIONS
+
+
+def test_the_rule_names_what_stays_forbidden():
+    for words in ("negative", "private life", "mouth", "out of date"):
+        assert REAL_NAMES_RULE.count(words) == 1, words
+    assert all(fact in REAL_NAMES_RULE for fact in ("a score", "a title", "an age", "a result"))
+    assert "neutral or positive" in REAL_NAMES_RULE and "every interest" in REAL_NAMES_RULE
+    assert "made-up people with first names" in REAL_NAMES_RULE  # who speaks and acts in an exercise
+    assert not any(dash in REAL_NAMES_RULE for dash in LONG_DASHES)
 
 
 def test_the_translation_is_asked_for_at_a1_and_forbidden_at_b1(content):
