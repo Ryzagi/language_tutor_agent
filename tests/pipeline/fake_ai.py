@@ -1,6 +1,8 @@
 """Fake AIs for the pipeline's tests, so that no test reaches a real model."""
 
+import asyncio
 from collections import defaultdict, deque
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from pydantic import BaseModel
@@ -45,4 +47,34 @@ class ScriptedAi:
             raise reply
         if not isinstance(reply, schema):
             raise TypeError(f"the {step} call asks for {schema.__name__}, the reply queued is {reply!r}")
+        return Reply(reply, self.usage, self.model)
+
+
+class AnsweringAi:
+    """An ``Ai`` for tests whose reply to each call is ``answer(call)``, so that calls made side by side get the same
+    replies in whatever order they come. A call gives way to the other tasks once before it is answered, as a call over
+    the network would, so calls made side by side interleave; nothing sleeps. An exception answered is raised, and a
+    reply that does not fit the schema asked for raises a ``TypeError``. Every call is recorded in ``calls``, a failed
+    one too."""
+
+    def __init__(
+        self, answer: Callable[[Call], BaseModel | Exception], usage: Usage = USAGE, model: str = "gpt-5.4"
+    ) -> None:
+        self.answer = answer
+        self.usage = usage
+        self.model = model
+        self.calls: list[Call] = []
+
+    def model_for(self, step: Step) -> str:
+        return self.model
+
+    async def ask(self, step: Step, instructions: str, prompt: str, schema: type[T]) -> Reply[T]:
+        call = Call(step, instructions, prompt, schema)
+        self.calls.append(call)
+        await asyncio.sleep(0)
+        reply = self.answer(call)
+        if isinstance(reply, Exception):
+            raise reply
+        if not isinstance(reply, schema):
+            raise TypeError(f"the {step} call asks for {schema.__name__}, the reply answered is {reply!r}")
         return Reply(reply, self.usage, self.model)
