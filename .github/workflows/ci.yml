@@ -100,7 +100,7 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Every entry point imports
-        run: docker run --rm "$IMAGE" python -c "import coach.web.app, coach.bot.poll, coach.worker.main, coach.content.load"
+        run: docker run --rm "$IMAGE" python -c "import coach.web.app, coach.bot.poll, coach.worker.main, coach.content.load, coach.pipeline.pilot"
       - name: No .env reached the image
         run: |
           docker run --rm -e DECOY "$IMAGE" sh -c '

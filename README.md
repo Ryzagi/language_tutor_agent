@@ -79,6 +79,53 @@ The loader takes exactly one of two packs. Both hold the same 26 themes from A0 
 Real content comes with plan 3. Loading a pack retires every theme it does not hold and hides every exercise it leaves
 out. The loader refuses any database host other than `127.0.0.1` or `localhost` unless it is given `--allow-remote`.
 
+## Writing exercises with AI (the pilot)
+
+`python -m coach.pipeline.pilot` writes exercises with OpenAI's models for the themes it is given, one theme after
+another. A theme without writer notes first gets them: the writer model drafts them and the checker model audits them,
+and its doubts are stored for you to read. Then `--per-theme` exercises are ordered on the theme, and the writer writes
+each order, up to three attempts, `--parallel` orders at a time. Every attempt passes free checks, then the checker's
+blind solve, its judgement of each wrong option, its reading of the explanations and a safety check. An exercise that
+passes them all joins the stock the bot serves at once; an order whose three attempts failed is flagged.
+
+```bash
+PYTHONPATH=src uv run python -m coach.pipeline.pilot --themes a2-past-simple,a2-comparatives --per-theme 10 \
+  --max-usd 5 --run a2-first --interests general,tech --second-checker gpt-5.4-mini
+```
+
+- **It spends real money** on the OpenAI account of `COACH_OPENAI_CONTENT_KEY`. With `--max-usd X` (a positive amount
+  with at most two decimals) it starts no call once the command has spent X USD, so it never spends more than X plus
+  the calls already in flight. Without `--max-usd` it says so on stderr and runs until the OpenAI project's own limit
+  stops it. Every call is counted at the list price in `src/coach/ai/prices.py` and stored in the database under the
+  run's name; a model without a price there is refused before any call.
+- `--max-usd` counts what one command spends, so running the command again may spend that much again.
+- A run stopped either way, at `--max-usd` or because OpenAI answers that the quota is used up, ends with exit code 3
+  and still prints its report; **the same command continues it**. What was finished is never paid for again, but the
+  attempts in flight when it stopped (up to `--parallel` of them) are paid for again. An error from OpenAI that is no
+  stop (a refused key, the service down) ends it with exit code 1, the report still written; once that is mended, the
+  same command continues the run too.
+- `--notes-only` drafts and audits the themes' notes and writes no exercise: the cheap first look.
+- `--run NAME` (default `pilot`; lowercase letters, digits and hyphens, at most 30 characters, as it becomes part of
+  the exercises' keys) names the run, and **the same name continues a run**: each theme's orders are planned once.
+  Never run the same run name twice at the same time. Cost is recorded per run, not per theme, so to compare levels,
+  run one level per run name.
+- `--second-checker MODEL`, once the run has finished, has a second model blind-solve every exercise the run accepted,
+  through a client of its own: what the same model checking its own writing misses. It must be another model than the
+  writer's and the checker's, and it spends from what is left of `--max-usd`.
+- The report is printed on stdout and written as JSON to `--report` (default `pilot-<run>.json` in the working
+  directory, which git ignores): what became of each theme's orders, what failed the attempts, the tokens and cost of
+  every step, and the cost in three parts (notes, writing and checking, the second checker). `cost_per_accepted` is
+  the cost of writing and checking alone, shared among the accepted exercises: the notes are paid once for a theme,
+  and the second checker runs only in the pilot.
+- It writes to the database of `COACH_DATABASE_URL` and refuses any host other than `127.0.0.1` or `localhost` unless
+  it is given `--allow-remote`. It reads its settings as the other entry points do, so `COACH_BOT_TOKEN` must be set
+  too, though it sends nothing to Telegram.
+- A later `python -m coach.content.load` leaves the pilot's exercises and the themes' notes alone: a load replaces and
+  hides only the exercises it loaded itself.
+- Exit codes: 0, everything finished; 1, a setting is missing or OpenAI answered with an error; 2, refused before any
+  call (a flag it cannot read, another machine's database, a model without a price, a second checker that is the
+  writer or the checker, a theme or an interest it does not know); 3, stopped at `--max-usd` or by OpenAI's quota.
+
 ## Supabase
 
 `COACH_DATABASE_URL` must be the **session pooler**, copied from the Connect dialog:
