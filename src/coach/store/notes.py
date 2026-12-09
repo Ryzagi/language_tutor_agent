@@ -41,10 +41,11 @@ def usable_tags(content: Content, theme_id: str) -> dict[str, str]:
 async def set_notes(
     conn: Conn, theme_id: str, notes: WriterNotes, new_tags: Mapping[str, str], now: datetime
 ) -> Content:
-    """Store ``notes`` as the writer notes of the live theme ``theme_id`` and bring ``new_tags`` (tag -> family) into
-    the map, owned by the theme, in one transaction; return the content as stored. A new tag raises the map version,
-    with a snapshot of the new map, as a content load does, and the content version by one. Raises ``NotesError`` for
-    notes the map cannot hold; nothing is written then."""
+    """Store ``notes`` as the writer notes of the live theme ``theme_id``, in place of any notes and doubts stored
+    before, and bring ``new_tags`` (tag -> family) into the map, owned by the theme, in one transaction; return the
+    content as stored. A new tag raises the map version, with a snapshot of the new map, as a content load does, and the
+    content version by one; a later load keeps it (origin 'notes'). Raises ``NotesError`` for notes the map cannot
+    hold; nothing is written then."""
     async with conn.transaction():
         # Held to the commit, as a content load holds it, so a load and new tags are stored one after the other.
         meta = (
@@ -52,13 +53,14 @@ async def set_notes(
         )[0]
         content = await load_content(conn)
         _check(content, theme_id, notes, new_tags)
-        await conn.execute(
-            "update coach.theme set notes = %s, notes_at = %s where id = %s", (Jsonb(asdict(notes)), now, theme_id)
+        await conn.execute(  # the doubts were about the notes before these
+            "update coach.theme set notes = %s, doubts = null, notes_at = %s where id = %s",
+            (Jsonb(asdict(notes)), now, theme_id),
         )
         if new_tags:
             async with conn.cursor() as cur:
                 await cur.executemany(
-                    "insert into coach.tag (tag, family, theme_id) values (%s, %s, %s)",
+                    "insert into coach.tag (tag, family, theme_id, origin) values (%s, %s, %s, 'notes')",
                     [(tag, family, theme_id) for tag, family in new_tags.items()],
                 )
             grown = await load_content(conn)
@@ -104,6 +106,8 @@ def _check(content: Content, theme_id: str, notes: WriterNotes, new_tags: Mappin
             )
         if family not in families:
             raise NotesError(f"the new tag {tag!r} of theme {theme_id!r} has the family {family!r}, unknown to the map")
+        if tag not in seen:
+            raise NotesError(f"the new tag {tag!r} of theme {theme_id!r} is given, but no mistake names it")
     usable = usable_tags(content, theme_id)
     for mistake in notes.mistakes:
         if mistake.tag not in usable and mistake.tag not in new_tags:

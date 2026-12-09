@@ -6,5 +6,9 @@ alter table coach.theme
   add column doubts jsonb,
   add column notes_at timestamptz;
 
+-- A tag's origin: 'load' for a tag a content load named, 'notes' for a new tag a theme's notes brought into the map.
+-- A load replaces only its own tags; a 'notes' tag stays while its theme is live and no load names the same tag.
+alter table coach.tag add column origin text not null default 'load';
+
 revoke all on all tables in schema coach from anon, authenticated, service_role;
 revoke all on all sequences in schema coach from anon, authenticated, service_role;

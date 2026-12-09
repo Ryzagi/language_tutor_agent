@@ -51,6 +51,7 @@ REFUSED: dict[str, tuple[str, Callable[[Content], Case]]] = {  # what the error 
     "new-tag-already-in-the-map": ("already a tag of the map", lambda c: adding(c, HIGHER_TAG, "tense")),
     "new-tag-badly-named": ("joined by hyphens", lambda c: adding(c, "PP_since", "tense")),
     "new-tag-too-long": (f"at most {MAX_TAG_CHARS} characters", lambda c: adding(c, LONG_TAG, "tense")),
+    "new-tag-unused": ("no mistake names it", lambda c: (THEME, notes_for(c, THEME), {NEW_TAG: "tense"})),
     "two-mistakes": ("hold 2 mistakes", lambda c: counting(c, MISTAKES[0] - 1)),
     "nine-mistakes": ("hold 9 mistakes", lambda c: counting(c, MISTAKES[1] + 1)),
     "same-tag-twice": ("'ps-for-pp' twice", lambda c: adding(c, "ps-for-pp")),
@@ -59,12 +60,29 @@ REFUSED: dict[str, tuple[str, Callable[[Content], Case]]] = {  # what the error 
 }
 
 
-async def fixture_load(conn: Conn, keep: Callable[[ThemeInfo], bool] = lambda info: True) -> Content:
-    """Load the fixture content again, with only the themes ``keep`` keeps."""
+Fixture = tuple[list[ThemeInfo], dict[str, str]]  # the fixture's themes and families, perhaps changed
+
+
+def fixture_without(theme_id: str) -> Fixture:
     themes, families = fixture_themes()
-    kept = [info for info in themes if keep(info)]
-    exercises = fixture_exercises(kept, per_theme=FIXTURE_PER_THEME)
-    return await replace_content(conn, kept, families, exercises, fixture_placement(kept), T0)
+    return [info for info in themes if info.theme.id != theme_id], families
+
+
+def fixture_naming(tag: str, owner: str, family: str) -> Fixture:
+    """The fixture with one more tag, of ``family``, owned by theme ``owner``."""
+    themes, families = fixture_themes()
+    grown = [
+        replace(info, theme=replace(info.theme, tags=(*info.theme.tags, tag))) if info.theme.id == owner else info
+        for info in themes
+    ]
+    return grown, {**families, tag: family}
+
+
+async def fixture_load(conn: Conn, fixture: Fixture | None = None) -> Content:
+    """Load the fixture content again, or the changed fixture given."""
+    themes, families = fixture_themes() if fixture is None else fixture
+    exercises = fixture_exercises(themes, per_theme=FIXTURE_PER_THEME)
+    return await replace_content(conn, themes, families, exercises, fixture_placement(themes), T0)
 
 
 async def one(conn: Conn, query: str, *args: Any) -> Any:
@@ -121,7 +139,7 @@ async def test_notes_the_map_cannot_hold_are_refused_and_nothing_is_written(pool
     theme_id, notes, new_tags = build(content)
     async with pool.connection() as conn:
         if case == "retired-theme":
-            await fixture_load(conn, keep=lambda info: info.theme.id != LAST_THEME)
+            await fixture_load(conn, fixture_without(LAST_THEME))
         before = await load_content(conn)
         snapshots = await one(conn, "select count(*) from coach.map_snapshot")
         with pytest.raises(NotesError, match=reason):
@@ -142,6 +160,41 @@ async def test_a_content_load_keeps_the_notes(pool, content):
     assert reloaded.themes[THEME].notes == notes and reloaded.themes[THEME].doubts == doubts
 
 
+async def test_a_content_load_keeps_the_tags_the_notes_added(pool, content):
+    notes = with_tags(notes_for(content, THEME), NEW_TAG)
+    async with pool.connection() as conn:
+        stored = await set_notes(conn, THEME, notes, {NEW_TAG: "tense"}, T0)
+        reloaded = await fixture_load(conn)
+        origin = await one(conn, "select origin from coach.tag where tag = %s", NEW_TAG)
+    assert reloaded.tmap.owner(NEW_TAG) == THEME and reloaded.tmap.family(NEW_TAG) == "tense"
+    assert (reloaded.version, reloaded.map_version) == (stored.version + 1, stored.map_version)  # the same map
+    assert reloaded.themes[THEME].notes == notes and origin == "notes"
+
+
+async def test_a_tag_the_load_names_becomes_the_load_s(pool, content):
+    owner, family = "a2-past-simple", "verb-patterns"
+    async with pool.connection() as conn:
+        stored = await set_notes(conn, THEME, with_tags(notes_for(content, THEME), NEW_TAG), {NEW_TAG: "tense"}, T0)
+        named = await fixture_load(conn, fixture_naming(NEW_TAG, owner, family))
+        origin = await one(conn, "select origin from coach.tag where tag = %s", NEW_TAG)
+        left_out = await fixture_load(conn)  # the load's own tag, so a load that leaves it out removes it
+    assert named.tmap.owner(NEW_TAG) == owner and named.tmap.family(NEW_TAG) == family
+    assert NEW_TAG not in named.tmap.get(THEME).tags
+    assert named.map_version == stored.map_version + 1 and origin == "load"
+    assert left_out.tmap.owner(NEW_TAG) is None
+
+
+async def test_a_tag_the_notes_added_goes_with_its_theme_when_a_load_retires_it(pool, content):
+    notes = with_tags(notes_for(content, LAST_THEME), NEW_TAG)
+    async with pool.connection() as conn:
+        await set_notes(conn, LAST_THEME, notes, {NEW_TAG: "tense"}, T0)
+        retired = await fixture_load(conn, fixture_without(LAST_THEME))
+        returned = await fixture_load(conn)
+        rows = await one(conn, "select count(*) from coach.tag where tag = %s", NEW_TAG)
+    assert retired.tmap.owner(NEW_TAG) is None and returned.tmap.owner(NEW_TAG) is None and rows == 0
+    assert returned.tmap.get(LAST_THEME).tags == content.tmap.get(LAST_THEME).tags  # its load tags came back
+
+
 async def test_doubts_are_stored_and_read_back(pool, content):
     doubts = (
         Doubt("mistake-real", "ps-for-pp", "Is the wrong example wrong in British English too?"),
@@ -160,6 +213,17 @@ async def test_doubts_are_stored_and_read_back(pool, content):
     assert notes_at == later
     assert cleared.themes[THEME].doubts == ()
     assert again.version == content.version  # doubts change no version
+
+
+async def test_setting_notes_again_clears_the_doubts(pool, content):
+    notes = notes_for(content, THEME)
+    async with pool.connection() as conn:
+        await set_notes(conn, THEME, notes, {}, T0)
+        await set_doubts(conn, THEME, (Doubt("level", "tests", "Is this above B1?"),), T0)
+        stored = await set_notes(conn, THEME, replace(notes, tests="Which tense a finished action takes."), {}, T0)
+        doubts = await one(conn, "select doubts from coach.theme where id = %s", THEME)
+    assert stored.themes[THEME].notes == replace(notes, tests="Which tense a finished action takes.")
+    assert stored.themes[THEME].doubts == () and doubts is None
 
 
 @pytest.mark.parametrize("theme_id", [THEME, "zz-no-such-theme"], ids=["theme-without-notes", "no-such-theme"])

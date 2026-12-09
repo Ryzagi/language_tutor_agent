@@ -3,9 +3,11 @@ reads it back, and a ``ContentCache`` keeps one process's copy, reloaded only wh
 
 Nothing is ever deleted that a learner may still hold: a theme left out is retired, an exercise left out is hidden, and
 an exercise a learner was sent is never changed in place (its new version is stored under ``<key>~<version>``). A
-theme's writer notes and their doubts are written by ``coach.store.notes``; a load leaves them as they are."""
+theme's writer notes and their doubts are written by ``coach.store.notes``; a load leaves them as they are, and keeps
+the tags the notes added to the map while their theme is live and the load does not name them."""
 
 from collections.abc import Mapping, Sequence
+from dataclasses import replace
 from datetime import datetime
 from types import MappingProxyType
 from typing import Any
@@ -80,16 +82,18 @@ async def replace_content(
     placement: Sequence[PlacementQuestion],
     now: datetime,
 ) -> Content:
-    """Store this content as the next version, in one transaction, and return it as stored. Raises ``MapError`` for a
-    map ``build_map`` refuses and ``ContentError`` for content the store refuses; either way nothing is written."""
+    """Store this content as the next version, in one transaction, and return it as stored. A tag that writer notes
+    added stays in the map while its theme is live in this content and this content does not name the same tag.
+    Raises ``MapError`` for a map ``build_map`` refuses and ``ContentError`` for content the store refuses; either way
+    nothing is written."""
     async with conn.transaction():
         meta = (await _rows(conn, "select version, map_version from coach.content_meta for update"))[0]
         version = meta["version"] + 1
-        tmap = build_map([info.theme for info in themes], families)
+        tmap, kept = await _map_keeping_notes_tags(conn, themes, families)
         stored = await _rows(conn, "select id, level, retired from coach.theme")
         _check(themes, exercises, placement, {row["id"]: Level(row["level"]) for row in stored})
         retired_before = {row["id"] for row in stored if row["retired"]}
-        await _write_themes(conn, themes, tmap)
+        await _write_themes(conn, themes, tmap, kept)
         await _write_placement(conn, placement)
         await _write_exercises(conn, exercises, families, retired_before, version)
         map_version = await _snapshot_if_changed(conn, tmap, meta["map_version"], now)
@@ -207,8 +211,29 @@ def _check(
             )
 
 
-async def _write_themes(conn: Conn, themes: Sequence[ThemeInfo], tmap: ThemeMap) -> None:
-    """Upsert the input themes, retire the stored live ones it leaves out, and rewrite the tags they own."""
+async def _map_keeping_notes_tags(
+    conn: Conn, themes: Sequence[ThemeInfo], families: Mapping[str, str]
+) -> tuple[ThemeMap, set[str]]:
+    """The map of the loaded ``themes``, holding also the tags writer notes added that the load keeps: those whose theme
+    is live in the load and that the load does not name. The kept tags come back with the map, each with the owner and
+    family the notes gave it."""
+    named = {tag for info in themes for tag in info.theme.tags}
+    live = {info.theme.id for info in themes}
+    rows = await _rows(conn, "select tag, family, theme_id from coach.tag where origin = 'notes' order by tag")
+    kept = [row for row in rows if row["theme_id"] in live and row["tag"] not in named]
+    added: dict[str, list[str]] = {}
+    for row in kept:
+        added.setdefault(row["theme_id"], []).append(row["tag"])
+    tmap = build_map(
+        [replace(info.theme, tags=(*info.theme.tags, *added.get(info.theme.id, ()))) for info in themes],
+        {**families, **{row["tag"]: row["family"] for row in kept}},
+    )
+    return tmap, {row["tag"] for row in kept}
+
+
+async def _write_themes(conn: Conn, themes: Sequence[ThemeInfo], tmap: ThemeMap, kept: set[str]) -> None:
+    """Upsert the input themes, retire the stored live ones it leaves out, and replace every tag but the ``kept`` tags
+    of writer notes with the load's own tags of the map."""
     async with conn.cursor() as cur:
         await cur.executemany(
             _UPSERT_THEME,
@@ -234,11 +259,16 @@ async def _write_themes(conn: Conn, themes: Sequence[ThemeInfo], tmap: ThemeMap)
     retired_ids = [row["id"] for row in retired]
     await conn.execute("update coach.exercise set status = 'hidden' where theme_id = any(%s::text[])", (retired_ids,))
     await conn.execute("delete from coach.placement_item where theme_id = any(%s::text[])", (retired_ids,))
-    await conn.execute("delete from coach.tag")
+    await conn.execute("delete from coach.tag where tag <> all(%s::text[])", (sorted(kept),))
     async with conn.cursor() as cur:
         await cur.executemany(
-            "insert into coach.tag (tag, family, theme_id) values (%s, %s, %s)",
-            [(tag, tmap.families[tag], theme.id) for theme in tmap.themes.values() for tag in theme.tags],
+            "insert into coach.tag (tag, family, theme_id, origin) values (%s, %s, %s, 'load')",
+            [
+                (tag, tmap.families[tag], theme.id)
+                for theme in tmap.themes.values()
+                for tag in theme.tags
+                if tag not in kept
+            ],
         )
 
 
