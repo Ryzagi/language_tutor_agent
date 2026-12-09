@@ -172,7 +172,7 @@ def draft_prompt(content: Content, theme_id: str, feedback: Sequence[str] = ()) 
         *([f"Trap: {card.trap}"] if card.trap is not None else []),
         "",
         "Tags this theme may use, with the family of each and the theme that owns it:",
-        *(_tag_line(content, theme_id, tag, family) for tag, family in usable_tags(content, theme_id).items()),
+        *tag_lines(content, theme_id),
         "",
         "Families of mistakes (a new tag takes one of these, written as here):",
         *(f"- {family}" for family in sorted(set(content.tmap.families.values()))),
@@ -184,6 +184,13 @@ def draft_prompt(content: Content, theme_id: str, feedback: Sequence[str] = ()) 
             *(f"- {fault}" for fault in feedback),
         ]
     return "\n".join(lines)
+
+
+def tag_lines(content: Content, theme_id: str) -> list[str]:
+    """One line for each tag the theme ``theme_id`` may use, in map order: the tag with its family and the theme that
+    owns it, and the mistake it names when that theme's notes say it. The drafter and the auditor both see these lines.
+    Raises KeyError for a theme the content does not hold."""
+    return [_tag_line(content, theme_id, tag, family) for tag, family in usable_tags(content, theme_id).items()]
 
 
 def draft_faults(content: Content, theme_id: str, draft: NotesDraft) -> list[str]:

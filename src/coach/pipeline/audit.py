@@ -5,7 +5,8 @@ stored by ``set_doubts`` as it is."""
 from pydantic import BaseModel
 
 from coach.ai.api import Ai, Step
-from coach.content.model import Doubt, Mistake, ThemeInfo, WriterNotes
+from coach.content.model import Content, Doubt, Mistake, WriterNotes
+from coach.pipeline.notes import tag_lines
 
 CHECKLIST: tuple[tuple[str, str], ...] = (  # (item id, the question): the audit's fixed checklist
     (
@@ -18,8 +19,9 @@ CHECKLIST: tuple[tuple[str, str], ...] = (  # (item id, the question): the audit
     (
         "narrow",
         (
-            "Can 15 to 20 answers cover the theme: do the notes and the rule card keep to one narrow point, the one the"
-            " title names, rather than spreading over several forms or uses?"
+            "Can 15 to 20 answers cover the theme: is it narrow enough that a learner can master it in 15 to 20"
+            " answers, with the notes and the rule card kept to one point, the one the title names, rather than spread"
+            " over several forms or uses?"
         ),
     ),
     (
@@ -40,9 +42,8 @@ CHECKLIST: tuple[tuple[str, str], ...] = (  # (item id, the question): the audit
     (
         "owner",
         (
-            "Does a mistake belong to an easier theme whose tag it should carry: is a mistake that carries this theme's"
-            " own tag really a mistake on a form an easier theme teaches, so that a learner who makes it should be sent"
-            " back to that theme?"
+            "Does a tag of an easier theme, listed in the prompt, name this very mistake, so that the mistake should"
+            " carry that tag and not one of this theme's own?"
         ),
     ),
     (
@@ -95,7 +96,7 @@ doubt. The course's owner reads your list before he reviews the theme himself. H
 doubts show him where to look, so that his time goes to what may be wrong.
 
 The prompt gives the checklist, then the theme: its English and Russian titles, its level, its rule card (the short \
-rule the learner reads, in Russian) and its writer notes.
+rule the learner reads, in Russian), every tag it may use and its writer notes.
 
 ## What the notes are for
 
@@ -112,9 +113,7 @@ two right answers, a wrong rule teaches the learner something false, and a wrong
 - type: the kind of theme: grammar, collocations, usage, word_formation or set_phrases.
 - tests: what exactly an exercise on this theme tests.
 - mistakes: the mistakes Russian speakers make on this theme, the most frequent first. Each has:
-  - tag: the name of one specific mistake. Each tag is owned by one theme; the prompt says whether it is this \
-theme's own tag or one owned by another theme at this level or below. You see this theme only, so judge a tag by its \
-name and by the mistake it is on.
+  - tag: the mistake's tag, one of the tags listed in the prompt (see "Tags" below).
   - what_ru and what_en: the mistake in one line, in Russian and in English.
   - wrong: an English sentence that makes this mistake and no other.
   - right: the same sentence corrected, changed only where the mistake is.
@@ -123,6 +122,20 @@ Russian.
 - contrast: the forms this theme is most often confused with.
 - both_fine: variants that are correct in American or British English, or in both; no exercise uses them as a wrong \
 option.
+
+## Tags
+
+- A tag names one specific mistake and is owned by one theme. The prompt lists every tag this theme may use: its own \
+tags and the tags owned by the other themes of its level or below, each with its family, the theme that owns it and, \
+when that theme's notes say it, the mistake it names. In the checklist, an easier theme is any of these other themes.
+- The notes were written by these rules. When a mistake is the very mistake that a listed tag of another theme names, \
+as it shows in this theme's sentences, the mistake carries that tag. When no listed tag names the mistake, it carries \
+a tag of this theme's own, even when an easier theme teaches the form the mistake gets wrong: that is right, and not a \
+doubt. A tag is never reused for a mistake that only shares its family with it.
+- An owner doubt is about a mistake that carries one of this theme's own tags while a listed tag of another theme \
+names this very mistake; its why names that tag. Sharing a family or a form with another theme's tag is not enough.
+- For tag-fit, judge a tag by its name and, for another theme's tag, against the mistake the list says it names, when \
+it says one.
 
 ## How to audit
 
@@ -155,10 +168,12 @@ Plain text only: no Markdown in any field.
 """
 
 
-def audit_prompt(info: ThemeInfo, notes: WriterNotes) -> str:
-    """What the auditor is told: the checklist, then the theme ``info`` with its rule card and ``notes``, the notes
-    under audit. ``info`` is the theme as stored with these notes, so that its own tags include any the notes brought
-    into the map."""
+def audit_prompt(content: Content, theme_id: str, notes: WriterNotes) -> str:
+    """What the auditor is told: the checklist, then the theme ``theme_id`` with its rule card, the tags it may use as
+    the drafter saw them, and ``notes``, the notes under audit. ``content`` is the content as ``set_notes`` returned it
+    with these notes, so that the tags they brought into the map are listed. Raises KeyError for a theme the content
+    does not hold."""
+    info = content.themes[theme_id]
     theme, card = info.theme, info.rule_card_ru
     lines = [
         "Audit the writer notes and the rule card of this theme against this checklist:",
@@ -175,32 +190,44 @@ def audit_prompt(info: ThemeInfo, notes: WriterNotes) -> str:
         *(f"- {example}" for example in card.examples),
         f"Trap: {card.trap if card.trap is not None else 'none'}",
         "",
+        (
+            "Tags this theme may use, with the family of each, the theme that owns it and, when that theme's notes say"
+            " it, the mistake it names:"
+        ),
+        *tag_lines(content, theme_id),
+        "",
         "Writer notes:",
         f"type: {notes.type}",
         f"tests: {notes.tests}",
         "mistakes:",
-        *(line for n, mistake in enumerate(notes.mistakes, 1) for line in _mistake_lines(n, mistake, theme.tags)),
+        *(line for number, mistake in enumerate(notes.mistakes, 1) for line in _mistake_lines(number, mistake)),
         *_entry_lines("contrast", notes.contrast),
         *_entry_lines("both_fine", notes.both_fine),
     ]
     return "\n".join(lines)
 
 
-async def audit_notes(ai: Ai, info: ThemeInfo, notes: WriterNotes) -> tuple[Doubt, ...]:
-    """The checker model's doubts about ``notes``, the writer notes of the theme ``info``, in the order it gave them;
-    empty when it doubts nothing. A doubt under an item the checklist does not hold is kept under ``OTHER``. Errors
-    from the AI pass through, a refusal too: an audit that gave no answer is not one that found nothing."""
-    reply = await ai.ask(Step.AUDIT, AUDIT_INSTRUCTIONS, audit_prompt(info, notes), AuditReply)
-    return tuple(
-        Doubt(draft.item if draft.item in _ITEMS else OTHER, draft.where, draft.why) for draft in reply.parsed.doubts
-    )
+async def audit_notes(ai: Ai, content: Content, theme_id: str, notes: WriterNotes) -> tuple[Doubt, ...]:
+    """The checker model's doubts about ``notes``, the writer notes of the theme ``theme_id``, in the order it gave
+    them; empty when it doubts nothing. ``content`` is the content as ``set_notes`` returned it with these notes. A
+    doubt under an item the checklist does not hold is kept under ``OTHER``. Errors from the AI pass through, a refusal
+    too: an audit that gave no answer is not one that found nothing. Raises KeyError for a theme the content does not
+    hold, before any call."""
+    prompt = audit_prompt(content, theme_id, notes)
+    reply = await ai.ask(Step.AUDIT, AUDIT_INSTRUCTIONS, prompt, AuditReply)
+    return tuple(Doubt(_item(draft.item), draft.where, draft.why) for draft in reply.parsed.doubts)
 
 
-def _mistake_lines(number: int, mistake: Mistake, own_tags: tuple[str, ...]) -> list[str]:
-    whose = "this theme's own tag" if mistake.tag in own_tags else "owned by another theme at this level or below"
+def _item(named: str) -> str:
+    """The checklist item a reply names, upper or lower case and "_" or "-" alike; ``OTHER`` for any other name."""
+    item = named.lower().replace("_", "-")
+    return item if item in _ITEMS else OTHER
+
+
+def _mistake_lines(number: int, mistake: Mistake) -> list[str]:
     reason = mistake.from_russian if mistake.from_russian is not None else "none (not carried over from Russian)"
     return [
-        f"{number}. tag: {mistake.tag} ({whose})",
+        f"{number}. tag: {mistake.tag}",
         f"   what_ru: {mistake.what_ru}",
         f"   what_en: {mistake.what_en}",
         f"   wrong: {mistake.wrong}",
