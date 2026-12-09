@@ -26,14 +26,27 @@ PRICES: Mapping[str, Price] = MappingProxyType(
 
 
 class UnknownPrice(KeyError):
-    """A model with no price in ``PRICES``."""
+    """A model with no price in ``PRICES``. Its key is the model; its text says so in words, where a ``KeyError``
+    would show the bare key."""
+
+    def __init__(self, model: str) -> None:
+        super().__init__(model)
+        self.model = model
+
+    def __str__(self) -> str:
+        return f"no list price for model {self.model!r}"
+
+
+def price_of(model: str) -> Price:
+    """``model``'s list price; ``UnknownPrice`` when it has none."""
+    try:
+        return PRICES[model]
+    except KeyError:
+        raise UnknownPrice(model) from None
 
 
 def cost_usd(usage: Usage, model: str) -> Decimal:
     """What ``usage`` costs at ``model``'s list price. Cached tokens are charged at the full input price, so the cost
     is never an underestimate."""
-    try:
-        price = PRICES[model]
-    except KeyError:
-        raise UnknownPrice(model) from None
+    price = price_of(model)
     return (usage.input_tokens * price.input + usage.output_tokens * price.output) / _MILLION

@@ -52,25 +52,27 @@ class Reply(Generic[T]):
 
 
 class AiError(Exception):
-    """A call that gave no answer. ``retryable`` says whether the same call later might give one."""
+    """A call that gave no answer. ``retryable`` says whether the same call later might give one; ``usage`` is what
+    the call was billed when the provider says so (a refusal and a cut-off answer are billed), None otherwise."""
 
-    def __init__(self, message: str, *, retryable: bool) -> None:
+    def __init__(self, message: str, *, retryable: bool, usage: Usage | None = None) -> None:
         super().__init__(message)
         self.retryable = retryable
+        self.usage = usage
 
 
 class AiRefused(AiError):
     """The model refused, or gave nothing that fits the schema."""
 
-    def __init__(self, message: str) -> None:
-        super().__init__(message, retryable=False)
+    def __init__(self, message: str, usage: Usage | None = None) -> None:
+        super().__init__(message, retryable=False, usage=usage)
 
 
 class AiOutOfQuota(AiError):
     """The account or the project has no money or quota left."""
 
-    def __init__(self, message: str) -> None:
-        super().__init__(message, retryable=False)
+    def __init__(self, message: str, usage: Usage | None = None) -> None:
+        super().__init__(message, retryable=False, usage=usage)
 
 
 class Ai(Protocol):

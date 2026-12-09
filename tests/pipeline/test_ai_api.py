@@ -30,8 +30,14 @@ def test_only_drafting_and_writing_use_the_writer_model():
 
 def test_a_refusal_and_an_exhausted_quota_are_errors_a_retry_would_not_mend():
     for error in (AiRefused("refused"), AiOutOfQuota("insufficient quota")):
-        assert isinstance(error, AiError) and error.retryable is False
+        assert isinstance(error, AiError) and error.retryable is False and error.usage is None
     assert AiError("server error", retryable=True).retryable is True
+
+
+def test_a_failed_call_can_say_what_it_was_billed():
+    assert AiError("cut off", retryable=True, usage=Usage(5, 6)).usage == Usage(5, 6)
+    assert AiRefused("refused", usage=Usage(1, 2)).usage == Usage(1, 2)
+    assert AiOutOfQuota("insufficient quota", usage=Usage(3, 4)).usage == Usage(3, 4)
 
 
 def test_cost_at_list_prices():
@@ -41,8 +47,10 @@ def test_cost_at_list_prices():
 
 
 def test_a_model_without_a_price_is_refused():
-    with pytest.raises(UnknownPrice):
+    with pytest.raises(UnknownPrice) as raised:
         cost_usd(Usage(1, 1), "some-new-model")
+    assert str(raised.value) == "no list price for model 'some-new-model'"
+    assert raised.value.args == ("some-new-model",)  # still a KeyError of the model
 
 
 async def test_the_meter_charges_each_call_and_refuses_once_the_limit_is_reached():
@@ -99,6 +107,34 @@ async def test_a_failed_call_is_not_charged_and_its_error_passes_through():
     with pytest.raises(AiError) as raised:
         await meter.ask(Step.SOLVE, "i", "p", Note)
     assert raised.value is error and meter.spent == 0 and spends == []
+
+
+async def test_a_failed_call_that_was_billed_is_charged_and_its_error_passes_through():
+    ai = ScriptedAi()
+    error = AiRefused("no", usage=Usage(1_000_000, 0))  # 2.50
+    ai.push(Step.EXPLAIN, error)
+    spends = []
+
+    async def on_spend(spend):
+        spends.append(spend)
+
+    meter = Meter(ai, Decimal("5.00"), on_spend)
+    with pytest.raises(AiRefused) as raised:
+        await meter.ask(Step.EXPLAIN, "i", "p", Note)
+    assert raised.value is error and meter.spent == Decimal("2.50")
+    assert spends == [Spend(Step.EXPLAIN, "gpt-5.4", Usage(1_000_000, 0), Decimal("2.50"))]
+
+
+async def test_a_limit_between_two_calls_is_passed_by_one_call_and_no_more():
+    ai = ScriptedAi(usage=Usage(1_000_000, 0))  # 2.50 a call
+    ai.push(Step.WRITE, Note(text="a"), Note(text="b"), Note(text="c"))
+    meter = Meter(ai, Decimal("4.00"))
+    await meter.ask(Step.WRITE, "i", "p", Note)
+    await meter.ask(Step.WRITE, "i", "p", Note)  # 2.50 spent is under the limit, so this one starts
+    assert meter.spent == Decimal("5.00")
+    with pytest.raises(BudgetReached):
+        await meter.ask(Step.WRITE, "i", "p", Note)
+    assert len(ai.calls) == 2
 
 
 async def test_a_model_without_a_price_stops_the_meter_before_the_call():
