@@ -2,11 +2,13 @@
 which of the theme's mistakes go into its wrong options, and whether it contrasts the theme with a form it is confused
 with. Each balance rule is checked on the brief's example and then over many counts, seeds and shapes of notes."""
 
+import importlib.util
 import os
 import pickle
 import subprocess
 import sys
 from collections import Counter
+from collections.abc import Iterator
 from dataclasses import replace
 from itertools import pairwise
 from pathlib import Path
@@ -16,14 +18,15 @@ import pytest
 
 from coach.content.model import Content, ExerciseKind, ThemeInfo, ThemeType
 from coach.engine.levels import Level
-from coach.pipeline.orders import CONTRAST_EVERY, KINDS_FOR, PICK_SENTENCE_SHARE, plan_orders
-from coach.store.notes import usable_tags
+from coach.pipeline import orders as orders_module
+from coach.pipeline.orders import CONTRAST_EVERY, KINDS_FOR, PICK_SENTENCE_SHARE, Order, plan_orders
+from coach.store.notes import MISTAKES, usable_tags
 from tests.pipeline.samples import info_with_notes, notes_for
 
 THEME = "b1-present-perfect"  # B1
 EASY = "a1-present-simple"  # A1
 SRC = Path(__file__).resolve().parents[2] / "src"
-COUNTS = range(31)  # every count from none to past a whole turn of any ring and any kind cycle
+COUNTS = range(31)  # every count from none to past several laps of any notes' mistakes and any kind cycle
 SEEDS = range(8)
 ONE = ["general"]
 
@@ -37,6 +40,27 @@ def with_mistakes(content: Content, number: int, **changes: Any) -> ThemeInfo:
     return info_with_notes(content, THEME, mistakes=tuple(replace(sample, tag=tag) for tag in tags), **changes)
 
 
+def every_plan(content: Content) -> Iterator[tuple[str, ThemeInfo, int, list[Order]]]:
+    """The plans for notes of every allowed number of mistakes at every level, over every count and seed, each with a
+    line that says which plan it is, the notes' theme and the count asked for."""
+    fewest, most = MISTAKES
+    for number in range(fewest, most + 1):
+        for level in Level:
+            info = with_mistakes(content, number, level=level)
+            for count in COUNTS:
+                for seed in SEEDS:
+                    where = f"{number} mistakes, {level.label}, {count} orders, seed {seed}"
+                    yield where, info, count, plan_orders(info, count, ONE, seed)
+
+
+def import_copy(path: Path, source: str) -> None:
+    """Write ``source`` to ``path`` and import it as a module of its own, leaving ``sys.modules`` as it was."""
+    path.write_text(source)
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    assert spec is not None and spec.loader is not None
+    spec.loader.exec_module(importlib.util.module_from_spec(spec))
+
+
 def test_orders_carry_the_theme_and_the_right_number_of_different_mistakes(content):
     info = info_with_notes(content, THEME)
     tags = {mistake.tag for mistake in info.notes.mistakes}
@@ -46,17 +70,11 @@ def test_orders_carry_the_theme_and_the_right_number_of_different_mistakes(conte
         assert order.theme_id == THEME
         assert len(set(order.mistakes)) == len(order.mistakes) == order.options - 1
         assert set(order.mistakes) <= tags
-    for number in (3, 4, 8):
-        for level in (Level.A0, Level.A2, Level.B1, Level.C2):
-            shaped = with_mistakes(content, number, level=level)
-            tags = {mistake.tag for mistake in shaped.notes.mistakes}
-            for count in COUNTS:
-                for seed in SEEDS:
-                    orders = plan_orders(shaped, count, ONE, seed)
-                    where = f"{number} mistakes, {level.label}, {count} orders, seed {seed}"
-                    assert len(orders) == count, where
-                    assert all(len(set(o.mistakes)) == len(o.mistakes) == o.options - 1 for o in orders), where
-                    assert all(set(o.mistakes) <= tags for o in orders), where
+    for where, shaped, count, orders in every_plan(content):
+        tags = {mistake.tag for mistake in shaped.notes.mistakes}
+        assert len(orders) == count, where
+        assert all(len(set(o.mistakes)) == len(o.mistakes) == o.options - 1 for o in orders), where
+        assert all(set(o.mistakes) <= tags for o in orders), where
 
 
 @pytest.mark.parametrize("level, options", [(Level.A0, 3), (Level.A2, 3), (Level.B1, 4), (Level.C2, 4)])
@@ -70,16 +88,18 @@ def test_every_mistake_is_used_about_as_often_as_any_other(content):
     used = Counter(tag for order in plan_orders(info, 20, ONE, seed=5) for tag in order.mistakes)
     times = [used[mistake.tag] for mistake in info.notes.mistakes]
     assert max(times) - min(times) <= 1
-    for number in (3, 4, 5, 8):
-        for level in (Level.A2, Level.B1):
-            shaped = with_mistakes(content, number, level=level)
-            for count in COUNTS:
-                for seed in SEEDS:
-                    used = Counter(tag for order in plan_orders(shaped, count, ONE, seed) for tag in order.mistakes)
-                    times = [used[mistake.tag] for mistake in shaped.notes.mistakes]  # a mistake never used counts 0
-                    assert max(times) - min(times) <= 1, (
-                        f"{number} mistakes, {level.label}, {count} orders, seed {seed}"
-                    )
+    for where, shaped, _count, orders in every_plan(content):
+        assert all(len(set(order.mistakes)) == len(order.mistakes) for order in orders), where  # no tag twice
+        used = Counter(tag for order in orders for tag in order.mistakes)
+        times = [used[mistake.tag] for mistake in shaped.notes.mistakes]  # a mistake never used counts 0
+        assert max(times) - min(times) <= 1, where
+
+
+def test_the_mistakes_that_meet_in_one_order_change_from_lap_to_lap(content):
+    info = with_mistakes(content, 6, level=Level.B1)  # two orders take one lap whole: a fixed ring would give 2 sets
+    for seed in SEEDS:
+        orders = plan_orders(info, 40, ONE, seed)
+        assert len({frozenset(order.mistakes) for order in orders}) > 2, f"seed {seed}"
 
 
 def test_no_kind_twice_in_a_row_and_only_kinds_the_type_allows(content):
@@ -95,6 +115,26 @@ def test_no_kind_twice_in_a_row_and_only_kinds_the_type_allows(content):
                     where = f"{kind_type}, {level.label}, {count} orders, seed {seed}: {kinds}"
                     assert set(kinds) <= allowed, where
                     assert all(kind != after for kind, after in pairwise(kinds)), where
+
+
+@pytest.mark.parametrize(
+    "kinds, says",
+    [
+        ("(ExerciseKind.PICK_WORD, ExerciseKind.PICK_SENTENCE)", "pick_sentence"),  # pick_word twice once it is spent
+        ("(ExerciseKind.PICK_SENTENCE,)", "pick_sentence"),  # nothing left to take its turn once it is spent: a hang
+        ("(ExerciseKind.PICK_WORD, ExerciseKind.FILL_GAP, ExerciseKind.PICK_WORD)", "twice"),  # pick_word twice
+    ],
+)
+def test_a_table_of_kinds_that_could_repeat_a_kind_or_hang_stops_the_import(kinds, says, tmp_path):
+    """A copy of the module imports as it is, and a copy with a table of kinds that breaks the table's rule does not."""
+    source = Path(orders_module.__file__).read_text()
+    entry = "ThemeType.COLLOCATIONS: (ExerciseKind.PICK_WORD, ExerciseKind.FILL_GAP)"
+    assert entry in source
+    import_copy(tmp_path / "orders_as_it_is.py", source)
+    with pytest.raises(ValueError, match=says):
+        import_copy(
+            tmp_path / "orders_with_a_broken_table.py", source.replace(entry, f"ThemeType.COLLOCATIONS: {kinds}")
+        )
 
 
 def test_pick_sentence_is_at_most_one_in_five_up_to_a2(content):
@@ -142,13 +182,13 @@ def test_the_same_seed_gives_the_same_orders_and_another_seed_others(content):
     assert plan_orders(info, 12, interests, seed=7) == plan_orders(info, 12, interests, seed=7)
     plans = [plan_orders(info, 12, interests, seed) for seed in range(40)]
     assert len({tuple(plan) for plan in plans}) > 1
-    # the seed sets where the kind cycle starts and where the ring of mistakes starts
+    # the seed sets where the kind cycle starts and how the mistakes are dealt
     assert {plan[0].kind for plan in plans} == set(KINDS_FOR[info.notes.type])
     assert {plan[0].mistakes[0] for plan in plans} == {mistake.tag for mistake in info.notes.mistakes}
 
 
 def test_the_orders_do_not_depend_on_the_process(content, tmp_path):
-    """No order of a set or a dict reaches the plan: processes with different hash seeds plan the same orders."""
+    """No order of a set reaches the plan: processes with different hash seeds plan the same orders."""
     info = info_with_notes(content, THEME)  # handed to the child pickled: data this test made itself
     script = (
         "import pickle, sys\n"
@@ -163,18 +203,23 @@ def test_the_orders_do_not_depend_on_the_process(content, tmp_path):
             cwd=tmp_path,
             env={"PATH": os.environ["PATH"], "PYTHONPATH": str(SRC), "PYTHONHASHSEED": hash_seed},
             capture_output=True,
-            check=True,
+            check=False,
         )
+        assert done.returncode == 0, done.stderr.decode()
         assert done.stdout.decode().strip() == expected
 
 
-@pytest.mark.parametrize("case", ["no-notes", "no-interests", "unknown-interest"])
+@pytest.mark.parametrize("case", ["no-notes", "no-interests", "unknown-interest", "negative-count", "too-few-tags"])
 def test_what_cannot_be_planned_is_refused(content, case):
-    info = info_with_notes(content, THEME)
-    planned, interests, says = {
-        "no-notes": (replace(info, notes=None), ONE, THEME),
-        "no-interests": (info, [], "interest"),
-        "unknown-interest": (info, ["general", "cooking"], "cooking"),
+    info = info_with_notes(content, THEME)  # B1: an order has three wrong options
+    first, second, third, *_rest = info.notes.mistakes
+    two_tags = (first, second, replace(third, tag=first.tag))  # three mistakes, but only two different tags
+    planned, count, interests, says = {
+        "no-notes": (replace(info, notes=None), 4, ONE, "no writer notes"),
+        "no-interests": (info, 4, [], "interest"),
+        "unknown-interest": (info, 4, ["general", "cooking"], "cooking"),
+        "negative-count": (info, -1, ONE, "negative"),
+        "too-few-tags": (replace(info, notes=replace(info.notes, mistakes=two_tags)), 4, ONE, "2 different"),
     }[case]
     with pytest.raises(ValueError, match=says):
-        plan_orders(planned, 4, interests, seed=0)
+        plan_orders(planned, count, interests, seed=0)
