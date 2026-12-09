@@ -7,6 +7,7 @@ cannot be used (a refusal, a cut-off answer, nothing or something that does not 
 cost: it is an ``AiRefused`` carrying that usage. The SDK's errors become ``AiError``s whose message names only the
 error's class and HTTP status, since the SDK's own message may quote the request."""
 
+import logging
 from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Any, cast
@@ -17,6 +18,12 @@ from openai.types.shared import ReasoningEffort
 from pydantic import ValidationError
 
 from coach.ai.api import WRITER_STEPS, AiError, AiOutOfQuota, AiRefused, Reply, Step, T, Usage
+
+log = logging.getLogger(__name__)
+
+# OpenAI's production address: the SDK's own default (openai/lib/_client_auth.py, openai 3.66.0). It is passed to the
+# SDK explicitly, so an OPENAI_BASE_URL in the environment cannot send the key anywhere else.
+BASE_URL = "https://api.openai.com/v1"
 
 # The reasoning effort each step asks for: writing gets more thought than checking.
 EFFORT: Mapping[Step, str] = MappingProxyType(
@@ -36,7 +43,8 @@ _RETRYABLE_STATUSES = frozenset({408, 409, 429})
 
 
 class OpenAiClient:
-    """An ``Ai`` that asks OpenAI: the writer steps go to ``writer_model``, every other step to ``checker_model``."""
+    """An ``Ai`` that asks OpenAI: the writer steps go to ``writer_model``, every other step to ``checker_model``.
+    The SDK reads OPENAI_ORG_ID and OPENAI_PROJECT_ID from the environment, so the account's settings there apply."""
 
     def __init__(
         self,
@@ -54,7 +62,7 @@ class OpenAiClient:
         self._writer_model = writer_model
         self._checker_model = checker_model
         self._client = openai.AsyncOpenAI(
-            api_key=api_key, timeout=timeout, max_retries=max_retries, http_client=http_client
+            api_key=api_key, base_url=BASE_URL, timeout=timeout, max_retries=max_retries, http_client=http_client
         )
 
     def __repr__(self) -> str:
@@ -79,6 +87,9 @@ class OpenAiClient:
         except openai.APIError as error:
             raise _ai_error(error) from None  # the SDK's error is not chained: its message may quote the request
         usage = _usage(response)
+        if usage is None:
+            log.warning("the %s call to %s states no usage, so it is counted as costing nothing", step, model)
+            usage = Usage()
         return Reply(_answer(response, schema, usage), usage, model)
 
     async def aclose(self) -> None:
@@ -86,10 +97,10 @@ class OpenAiClient:
         await self._client.close()
 
 
-def _usage(response: Response) -> Usage:
-    """What ``response`` was billed; nothing when it states no usage."""
+def _usage(response: Response) -> Usage | None:
+    """What ``response`` was billed; None when it states no usage."""
     if response.usage is None:
-        return Usage()
+        return None
     return Usage(
         response.usage.input_tokens,
         response.usage.output_tokens,

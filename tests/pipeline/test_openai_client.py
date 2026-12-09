@@ -3,6 +3,7 @@ errors. No test reaches the network and the key is made up. The canned bodies ar
 types, so their shape is the one the SDK reads."""
 
 import json
+import logging
 import traceback
 
 import httpx2
@@ -20,7 +21,7 @@ from openai.types.responses.response_usage import InputTokensDetails, OutputToke
 from pydantic import BaseModel
 
 from coach.ai.api import AiError, AiOutOfQuota, AiRefused, Step, Usage
-from coach.ai.openai_client import EFFORT, OpenAiClient
+from coach.ai.openai_client import BASE_URL, EFFORT, OpenAiClient
 
 KEY = "sk-test-SECRET"
 
@@ -47,8 +48,8 @@ def text(value: str) -> ResponseOutputText:
     return ResponseOutputText(type="output_text", text=value, annotations=[])
 
 
-def answer(*output, status="completed", incomplete_details=None) -> httpx2.Response:
-    """A 200 of the Responses API holding ``output`` and billed ``BILLED``. It names the dated model the API answers
+def answer(*output, status="completed", incomplete_details=None, usage=BILLED) -> httpx2.Response:
+    """A 200 of the Responses API holding ``output`` and billed ``usage``. It names the dated model the API answers
     with, not the one asked for."""
     response = Response(
         id="resp_1",
@@ -61,7 +62,7 @@ def answer(*output, status="completed", incomplete_details=None) -> httpx2.Respo
         parallel_tool_calls=True,
         tool_choice="auto",
         tools=[],
-        usage=BILLED,
+        usage=usage,
     )
     return httpx2.Response(200, json=response.to_dict(mode="json"))
 
@@ -141,6 +142,24 @@ async def test_the_reply_is_parsed_and_its_usage_mapped(serve):
     assert reply.parsed == Note(text="hello")
     assert reply.usage == Usage(120, 45, cached_tokens=100)
     assert reply.model == "writer-x"  # the model asked for, which has a price, not the dated name the API answered
+
+
+async def test_a_reply_that_states_no_usage_is_kept_counted_as_none_and_logged(serve, caplog):
+    client, _ = serve(answer(message(text('{"text": "hello"}')), usage=None))
+    with caplog.at_level(logging.WARNING, logger="coach.ai.openai_client"):
+        reply = await client.ask(Step.WRITE, "Write a note.", "About cats.", Note)
+    assert reply.parsed == Note(text="hello") and reply.usage == Usage()
+    assert [(r.levelno, r.getMessage()) for r in caplog.records if r.name == "coach.ai.openai_client"] == [
+        (logging.WARNING, "the write call to writer-x states no usage, so it is counted as costing nothing")
+    ]
+
+
+async def test_the_request_goes_to_openai_whatever_the_environment_names(serve, monkeypatch):
+    monkeypatch.setenv("OPENAI_BASE_URL", "https://elsewhere.example/v1")
+    client, requests = serve(answer(message(text('{"text": "hello"}'))))
+    await client.ask(Step.WRITE, "Write a note.", "About cats.", Note)
+    assert str(requests[0].url) == f"{BASE_URL}/responses"
+    assert requests[0].url.host == "api.openai.com"
 
 
 async def test_a_bad_request_is_an_error_that_a_retry_would_not_mend(serve):
