@@ -33,6 +33,7 @@ from coach.store.db import Conn
 from coach.store.learners import learner_tx
 from coach.store.pipeline import (
     add_exercise,
+    awaiting_recheck,
     close_order,
     open_orders,
     record_attempt,
@@ -368,6 +369,33 @@ async def test_spend_and_rechecks_are_recorded(pool, content):
             "at": T0,
         }
     ]
+
+
+async def test_the_exercises_a_run_accepted_await_a_recheck_until_the_model_made_one(pool, content):
+    order = order_for(info_with_notes(content, THEME))
+    mini = "gpt-5.4-mini"
+    async with pool.connection() as conn:
+        done, flagged, _open, later = await open_orders(conn, RUN, [order] * 4, T0)
+        [elsewhere] = await open_orders(conn, "run-2", [order], T0)
+        accepted = []
+        for stored, key in [(done, "w-1"), (later, "w-2"), (elsewhere, "w-3")]:
+            exercise_id = await add_exercise(conn, written(content, key=key), content.tmap.families)
+            await close_order(conn, stored.id, exercise_id)
+            accepted.append(exercise_id)
+        await close_order(conn, flagged.id, None)
+        first, second, other_run = accepted
+        before = await awaiting_recheck(conn, RUN, mini, "solve")
+        await record_recheck(conn, first, mini, "solve", False, REFUSED, T0)
+        await record_recheck(conn, second, "gpt-5.4", "solve", True, "", T0)  # another model
+        await record_recheck(conn, second, mini, "explain", True, "", T0)  # another kind
+        after = await awaiting_recheck(conn, RUN, mini, "solve")
+        by_another = await awaiting_recheck(conn, RUN, "gpt-5.4", "solve")
+        none = await awaiting_recheck(conn, "run-3", mini, "solve")
+    assert before == [first, second] and first < second  # the done orders' exercises, in id order
+    assert other_run not in before
+    assert after == [second]  # a failed re-check is a re-check made
+    assert by_another == [first]
+    assert none == []
 
 
 async def test_a_key_with_the_version_mark_is_refused(pool, content):

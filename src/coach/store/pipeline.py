@@ -20,6 +20,7 @@ from coach.store.content import VERSION_MARK, ContentError, _exercise_columns
 from coach.store.db import Conn
 
 COST_STEP = Decimal("0.000001")  # the smallest cost ``coach.ai_spend`` holds: a millionth of a dollar
+SOLVE_RECHECK = "solve"  # the kind of a re-check that solves a stored exercise blind
 
 _INSERT_ORDER = (
     "insert into coach.write_order (run, theme_id, kind, interest, options, mistakes, contrast, created_at)"
@@ -50,6 +51,11 @@ _INSERT_SPEND = (
 )
 _INSERT_RECHECK = (
     "insert into coach.recheck (exercise_id, model, kind, passed, detail, at) values (%s, %s, %s, %s, %s, %s)"
+)
+_AWAITING_RECHECK = (
+    "select o.exercise_id from coach.write_order o where o.run = %(run)s and o.status = 'done' and not exists"
+    " (select 1 from coach.recheck r where r.exercise_id = o.exercise_id and r.model = %(model)s"
+    " and r.kind = %(kind)s) order by o.exercise_id"
 )
 
 
@@ -187,6 +193,13 @@ async def record_spend(conn: Conn, run: str, spend: Spend, now: datetime) -> Non
 async def record_recheck(
     conn: Conn, exercise_id: int, model: str, kind: str, passed: bool, detail: str, now: datetime
 ) -> None:
-    """Store one re-check of a stored exercise: the model that made it, its kind ("solve"), whether it passed, and
-    why it failed ("" when it passed)."""
+    """Store one re-check of a stored exercise: the model that made it, its kind (``SOLVE_RECHECK``), whether it
+    passed, and why it failed ("" when it passed)."""
     await conn.execute(_INSERT_RECHECK, (exercise_id, model, kind, passed, detail, now))
+
+
+async def awaiting_recheck(conn: Conn, run: str, model: str, kind: str) -> list[int]:
+    """The ids of the exercises ``run`` accepted, those of its done orders, that have no re-check of ``kind`` by
+    ``model`` yet, passed or not, in id order."""
+    found = await (await conn.execute(_AWAITING_RECHECK, {"run": run, "model": model, "kind": kind})).fetchall()
+    return [row["exercise_id"] for row in found]

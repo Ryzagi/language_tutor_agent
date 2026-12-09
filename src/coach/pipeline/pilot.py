@@ -6,7 +6,10 @@ the stock as it is accepted.
 Everything is stored as it happens: the notes and their doubts, the orders, each attempt as it ends, each exercise with
 its order's closing. So a run can be stopped at any moment, by its own limit, by OpenAI's quota or by a crash, and
 running the same plan again goes on from what was stored without paying again for what was stored. No database
-connection is held while an AI call is awaited."""
+connection is held while an AI call is awaited.
+
+``second_check`` then has a second model blind-solve every exercise the run accepted, each verdict stored as it comes,
+so that it too stops and goes on as a run does."""
 
 import asyncio
 import logging
@@ -18,24 +21,28 @@ from datetime import datetime
 from functools import partial
 from typing import Any
 
-from coach.ai.api import Ai, AiOutOfQuota, AiRefused
+from coach.ai.api import Ai, AiOutOfQuota, AiRefused, Step
 from coach.ai.meter import BudgetReached
-from coach.content.model import INTERESTS, Content, Doubt, WriterNotes
+from coach.content.model import INTERESTS, Content, Doubt, Exercise, WriterNotes
 from coach.pipeline.audit import OTHER, audit_notes
 from coach.pipeline.candidate import normalise, to_exercise
+from coach.pipeline.checks import blind_solve
 from coach.pipeline.notes import DraftError, draft_notes
 from coach.pipeline.orders import plan_orders
 from coach.pipeline.run import Attempt, fulfil
-from coach.pipeline.writer import notes_serving
-from coach.store.content import load_content
+from coach.pipeline.writer import REFUSED, notes_serving
+from coach.store.content import get_exercise, load_content
 from coach.store.db import Pool
 from coach.store.notes import NotesError, audit_pending, set_doubts, set_notes, usable_tags
 from coach.store.pipeline import (
+    SOLVE_RECHECK,
     StoredOrder,
     add_exercise,
+    awaiting_recheck,
     close_order,
     open_orders,
     record_attempt,
+    record_recheck,
     run_orders,
     taken_sentences,
 )
@@ -112,6 +119,56 @@ async def run_pilot(pool: Pool, ai: Ai, plan: PilotPlan, clock: Callable[[], dat
         if stop is not None:
             return stop
     return FINISHED
+
+
+async def second_check(pool: Pool, ai: Ai, run: str, model: str, clock: Callable[[], datetime]) -> str:
+    """The second checker (§21: the pilot's sample is checked by a second model too, and the difference shows what the
+    same model checking its own writing misses). Every exercise ``run`` accepted that has no re-check by ``model`` yet
+    is solved blind (``blind_solve``) through ``ai``, a client whose checker model is ``model``: one exercise after
+    another in id order, the options mixed by the exercise's id, each verdict stored as a re-check of kind
+    ``SOLVE_RECHECK`` by ``model``, stamped with ``clock()``, as soon as it comes. A refusal is stored as a re-check
+    that did not pass, with the detail ``REFUSED``. No database connection is held while a call is awaited.
+
+    Returns ``FINISHED``, or ``BUDGET`` or ``QUOTA`` when ``BudgetReached`` or ``AiOutOfQuota`` stopped it: nothing is
+    stored for the exercise whose solve was cut off, so running it again asks about that exercise and those after it,
+    and never about one it has a verdict on. Any other exception is raised. Raises ValueError, before any call, when
+    ``ai`` would ask another model than ``model``."""
+    asked = ai.model_for(Step.SOLVE)
+    if asked != model:
+        raise ValueError(f"the second checker is to be {model!r}, but its client would ask {asked!r}")
+    async with pool.connection() as conn:
+        waiting = [await get_exercise(conn, i) for i in await awaiting_recheck(conn, run, model, SOLVE_RECHECK)]
+    solved = 0
+    for exercise in waiting:
+        try:
+            passed, detail = await _solved(ai, exercise)
+        except BudgetReached:
+            return _second_stopped(run, model, BUDGET)
+        except AiOutOfQuota:
+            return _second_stopped(run, model, QUOTA)
+        async with pool.connection() as conn:
+            await record_recheck(conn, exercise.id, model, SOLVE_RECHECK, passed, detail, clock())
+        solved += passed
+    log.info(
+        "run %s: the second checker %s solved %d of the %d exercises asked about", run, model, solved, len(waiting)
+    )
+    return FINISHED
+
+
+async def _solved(ai: Ai, exercise: Exercise) -> tuple[bool, str]:
+    """Whether ``ai`` solves ``exercise`` blind, and why not: the failed solve's detail, or ``REFUSED``."""
+    texts = [option.text for option in exercise.options]
+    [right] = [index for index, option in enumerate(exercise.options) if option.right]
+    try:
+        verdict = await blind_solve(ai, exercise.kind, exercise.sentence, texts, right, exercise.id)
+    except AiRefused:
+        return False, REFUSED
+    return verdict.passed, verdict.detail
+
+
+def _second_stopped(run: str, model: str, stop: str) -> str:
+    log.warning("run %s: the second checker %s stopped, as %s; running it again goes on", run, model, _STOPPED[stop])
+    return stop
 
 
 def _check(plan: PilotPlan, content: Content) -> None:

@@ -1,0 +1,343 @@
+"""The pilot's report, read from what a run stored: what became of the orders on each theme and what failed their
+attempts, the tokens and the cost of every step, what one accepted exercise cost, and what the second checker found.
+These numbers are the reason the pilot is run: they replace the design's assumed ones.
+
+Money is exact: the costs ``coach.ai_spend`` holds are summed as ``Decimal``s, never as floats. ``render_text`` is
+the report as its owner reads it in a terminal, ``to_json`` the same report as JSON-native data."""
+
+from collections import Counter
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass
+from decimal import ROUND_CEILING, Decimal, localcontext
+from types import MappingProxyType
+from typing import Any
+
+from coach.ai.api import Step, Usage
+from coach.content.model import Content, ThemeInfo
+from coach.pipeline.free_checks import CODES
+from coach.pipeline.writer import REFUSED
+from coach.store.content import load_content
+from coach.store.db import Conn
+from coach.store.pipeline import COST_STEP, SOLVE_RECHECK
+
+PER_ACCEPTED_STEP = Decimal("0.0001")  # the cost of one accepted exercise is rounded up to this
+_FREE = "free:"  # put before a free check's fault code, where the failures are counted
+_PAID_CHECKS = ("solve", "pairwise", "explain", "safety")  # the checks' names, in the order an attempt meets them
+_FAILURES = (*(_FREE + code for code in CODES), *_PAID_CHECKS, REFUSED)  # the order failures are listed in
+_STEPS = tuple(step.value for step in Step)  # the order steps are listed in: that of a run
+
+_ORDERS = "select theme_id, status, count(*) as orders from coach.write_order where run = %s group by theme_id, status"
+_ATTEMPTS = (
+    "select o.theme_id, a.accepted, a.faults, a.verdicts from coach.write_attempt a"
+    " join coach.write_order o on o.id = a.order_id where o.run = %s"
+)
+_SPEND = (
+    "select step, sum(input_tokens) as input_tokens, sum(cached_tokens) as cached_tokens,"
+    " sum(output_tokens) as output_tokens, sum(cost_usd) as cost_usd from coach.ai_spend where run = %s group by step"
+)
+_RECHECKS = (  # the latest re-check by each model of each exercise the run accepted
+    "select distinct on (r.model, r.exercise_id) r.model, r.passed, r.at, r.id, e.key from coach.recheck r"
+    " join coach.write_order o on o.exercise_id = r.exercise_id and o.status = 'done'"
+    " join coach.exercise e on e.id = r.exercise_id"
+    " where o.run = %s and r.kind = %s order by r.model, r.exercise_id, r.at desc, r.id desc"
+)
+
+
+@dataclass(frozen=True)
+class ThemeLine:
+    """What a run did on one theme."""
+
+    theme_id: str
+    level: str  # the level's label
+    orders: int
+    accepted: int  # orders done: their exercise joined the stock
+    flagged: int  # orders closed without an exercise
+    open: int  # orders not finished yet
+    attempts: int  # at all the theme's orders
+    failures: Mapping[str, int]  # "free:<code>", "solve", "pairwise", "explain", "safety", "refused" -> failed attempts
+    doubts: int  # the audit's doubts about the theme's notes
+    notes: bool  # the theme has writer notes
+
+
+@dataclass(frozen=True)
+class Report:
+    run: str
+    themes: tuple[ThemeLine, ...]  # in map order
+    tokens: Mapping[str, Usage]  # by step
+    cost: Mapping[str, Decimal]  # by step, USD
+    total_cost: Decimal
+    cost_per_accepted: Decimal | None  # None when nothing was accepted
+    second_model: str | None  # the second checker's model, when it ran
+    second_checked: int
+    second_disagreed: tuple[str, ...]  # the keys of the exercises the second model did not solve
+
+
+async def build_report(conn: Conn, run: str, themes: Sequence[str] = ()) -> Report:
+    """The report of ``run``.
+
+    It has a line for every theme the run has orders on and for every theme of ``themes`` (the plan's: a theme the run
+    skipped, or one a notes-only run drafted notes for, has no orders and is still listed), each once, in map order; a
+    theme of ``themes`` the content does not hold is left out. A failed attempt counts under what failed it: each of
+    its free checks' codes as ``free:<code>`` (``free:duplicate`` too, for a draft whose sentence another order of the
+    run took meanwhile), or the paid check that failed it, or ``refused`` when the writer or that check refused. An
+    accepted attempt counts nowhere.
+
+    The tokens and the cost are summed by step over every call the run paid for: the notes' drafting and audit, the
+    writing and the checks, and the second checker's calls. The cost of one accepted exercise is the run's whole cost
+    shared among its accepted exercises, rounded up to ``PER_ACCEPTED_STEP``. The second checker's numbers are those of
+    the model whose re-checks of the run's exercises are the latest, each exercise counted once, by its latest
+    re-check by that model."""
+    content = await load_content(conn)
+    orders = await _rows(conn, _ORDERS, (run,))
+    attempts = await _rows(conn, _ATTEMPTS, (run,))
+    spend = await _rows(conn, _SPEND, (run,))
+    rechecks = await _rows(conn, _RECHECKS, (run, SOLVE_RECHECK))
+    lines = _theme_lines(content, orders, attempts, themes)
+    spend.sort(key=lambda row: _rank(_STEPS, row["step"]))
+    tokens = {
+        row["step"]: Usage(
+            input_tokens=row["input_tokens"], output_tokens=row["output_tokens"], cached_tokens=row["cached_tokens"]
+        )
+        for row in spend
+    }
+    cost: dict[str, Decimal] = {row["step"]: row["cost_usd"] for row in spend}
+    total = sum(cost.values(), Decimal(0)).quantize(COST_STEP)
+    accepted = sum(line.accepted for line in lines)
+    model, checked, disagreed = _second(rechecks)
+    return Report(
+        run,
+        lines,
+        MappingProxyType(tokens),
+        MappingProxyType(cost),
+        total,
+        _share(total, accepted) if accepted else None,
+        model,
+        checked,
+        disagreed,
+    )
+
+
+def render_text(report: Report) -> str:
+    """The report as its owner reads it in a terminal, in plain words: a line for every theme, then the failed
+    attempts by what failed them, the tokens and the cost of every step, and the totals."""
+    failures: Counter[str] = Counter()
+    for line in report.themes:
+        failures.update(line.failures)
+    out = [f"Pilot run {report.run}", ""]
+    if report.themes:
+        out += _theme_table(report.themes)
+    else:
+        out.append("Themes: none, as the run has no orders and the plan named no theme")
+    out.append("")
+    if failures:
+        out.append("Failed attempts, by what failed them (an attempt with two free faults counts under both):")
+        rows = [[cause, str(count)] for cause, count in _ordered(failures).items()]
+        out += ["  " + row for row in _table(["", ""], rows, "<>")[1:]]
+    else:
+        out.append("Failed attempts: none")
+    out.append("")
+    if report.tokens:
+        out += _step_table(report)
+    else:
+        out.append("AI calls: none were paid for")
+    accepted = sum(line.accepted for line in report.themes)
+    per = report.cost_per_accepted
+    out += [
+        "",
+        f"Total cost: {report.total_cost:.6f} USD",
+        "  (every call of the run: the notes' drafting and audit, the writing, the checks and the second checker)",
+        f"Accepted exercises: {accepted}",
+        "Cost of one accepted exercise: "
+        + ("none, as no exercise was accepted" if per is None else f"{per} USD, rounded up"),
+        _second_line(report),
+    ]
+    return "\n".join(out) + "\n"
+
+
+def to_json(report: Report) -> dict[str, Any]:
+    """The report as JSON-native data: every amount of money a string, so that no digit is lost."""
+    return {
+        "run": report.run,
+        "themes": [
+            {
+                "theme_id": line.theme_id,
+                "level": line.level,
+                "orders": line.orders,
+                "accepted": line.accepted,
+                "flagged": line.flagged,
+                "open": line.open,
+                "attempts": line.attempts,
+                "failures": dict(line.failures),
+                "doubts": line.doubts,
+                "notes": line.notes,
+            }
+            for line in report.themes
+        ],
+        "tokens": {
+            step: {
+                "input_tokens": usage.input_tokens,
+                "output_tokens": usage.output_tokens,
+                "cached_tokens": usage.cached_tokens,
+            }
+            for step, usage in report.tokens.items()
+        },
+        "cost": {step: str(cost) for step, cost in report.cost.items()},
+        "total_cost": str(report.total_cost),
+        "cost_per_accepted": None if report.cost_per_accepted is None else str(report.cost_per_accepted),
+        "second_model": report.second_model,
+        "second_checked": report.second_checked,
+        "second_disagreed": list(report.second_disagreed),
+    }
+
+
+def _theme_lines(
+    content: Content, orders: Iterable[Mapping[str, Any]], attempts: Iterable[Mapping[str, Any]], named: Sequence[str]
+) -> tuple[ThemeLine, ...]:
+    """A line for each theme the run has orders on and each theme of ``named`` the content holds, in map order."""
+    statuses: dict[str, Counter[str]] = {}
+    for row in orders:
+        statuses.setdefault(row["theme_id"], Counter())[row["status"]] += row["orders"]
+    tried: Counter[str] = Counter()
+    failed: dict[str, Counter[str]] = {}
+    for row in attempts:
+        tried[row["theme_id"]] += 1
+        if not row["accepted"]:
+            failed.setdefault(row["theme_id"], Counter()).update(_failed_on(row["faults"], row["verdicts"]))
+    listed = set(statuses) | {theme_id for theme_id in named if theme_id in content.themes}
+    infos = sorted((content.themes[theme_id] for theme_id in listed), key=_map_place)
+    return tuple(
+        _line(info, statuses.get(info.theme.id, Counter()), tried[info.theme.id], failed.get(info.theme.id, Counter()))
+        for info in infos
+    )
+
+
+def _line(info: ThemeInfo, statuses: Counter[str], attempts: int, failed: Counter[str]) -> ThemeLine:
+    return ThemeLine(
+        theme_id=info.theme.id,
+        level=info.theme.level.label,
+        orders=sum(statuses.values()),
+        accepted=statuses["done"],
+        flagged=statuses["flagged"],
+        open=statuses["open"],
+        attempts=attempts,
+        failures=_ordered(failed),
+        doubts=len(info.doubts),
+        notes=info.notes is not None,
+    )
+
+
+def _map_place(info: ThemeInfo) -> tuple[int, int, str]:
+    """Where the theme stands in the map: by level, then by its order in the level. A retired theme keeps its place,
+    and the id settles a place two themes share."""
+    return info.theme.level, info.theme.order, info.theme.id
+
+
+def _failed_on(faults: Sequence[str], verdicts: Sequence[Mapping[str, Any]]) -> list[str]:
+    """What failed an attempt stored with ``faults`` and ``verdicts`` (``{check, passed, detail}``), as the failures
+    are counted: ``refused`` for the writer's refusal, each free fault's code, or the paid check whose verdict failed
+    it, ``refused`` when that check refused. An attempt with neither counts nowhere."""
+    if list(faults) == [REFUSED]:
+        return [REFUSED]
+    if faults:
+        return [_FREE + code for code in faults]
+    failed = [verdict for verdict in verdicts if not verdict["passed"]]
+    if not failed:
+        return []
+    return [REFUSED if failed[-1]["detail"] == REFUSED else failed[-1]["check"]]
+
+
+def _ordered(counts: Counter[str]) -> Mapping[str, int]:
+    """``counts`` by cause, in the order an attempt meets the causes."""
+    return MappingProxyType(dict(sorted(counts.items(), key=lambda item: _rank(_FAILURES, item[0]))))
+
+
+def _rank(known: Sequence[str], name: str) -> tuple[int, str]:
+    """Where ``name`` stands among ``known``; a name not known comes after them all, in alphabetical order."""
+    return (known.index(name), "") if name in known else (len(known), name)
+
+
+def _share(total: Decimal, accepted: int) -> Decimal:
+    """``total`` shared among ``accepted`` exercises, rounded up to ``PER_ACCEPTED_STEP``: never an underestimate."""
+    with localcontext() as context:
+        context.rounding = ROUND_CEILING
+        return (total / accepted).quantize(PER_ACCEPTED_STEP)
+
+
+def _second(rechecks: Sequence[Mapping[str, Any]]) -> tuple[str | None, int, tuple[str, ...]]:
+    """The second checker's model, the number of the run's exercises it checked, and the keys of those it did not
+    solve, from ``rechecks``, the latest re-check by each model of each exercise, by model and then exercise id."""
+    if not rechecks:
+        return None, 0, ()
+    model = max(rechecks, key=lambda row: (row["at"], row["id"]))["model"]
+    its = [row for row in rechecks if row["model"] == model]
+    return model, len(its), tuple(row["key"] for row in its if not row["passed"])
+
+
+def _theme_table(lines: Sequence[ThemeLine]) -> list[str]:
+    header = [
+        *("theme", "level", "orders", "accepted", "flagged", "open", "attempts", "notes", "doubts"),
+        "failures by check",
+    ]
+    rows = [
+        [
+            line.theme_id,
+            line.level,
+            *(str(n) for n in (line.orders, line.accepted, line.flagged, line.open, line.attempts)),
+            "yes" if line.notes else "no",
+            str(line.doubts),
+            ", ".join(f"{cause} {count}" for cause, count in line.failures.items()),
+        ]
+        for line in lines
+    ]
+    return [
+        "Themes, in map order:",
+        *_table(header, rows, "<<>>>>><><"),
+        "  orders: exercises ordered from the writer; accepted: orders whose exercise passed every check and joined",
+        "  the stock; flagged: orders closed without an exercise; open: orders not finished yet; attempts: the",
+        "  writer's attempts at the theme's orders; notes: whether the theme has writer notes; doubts: the audit's",
+        "  doubts about those notes; failures by check: the failed attempts, by what failed them (free:<code> is a",
+        "  free check's fault, refused a refusal by the writer or by a checker)",
+    ]
+
+
+def _step_table(report: Report) -> list[str]:
+    header = ["step", "input tokens", "of them cached", "output tokens", "cost in USD"]
+    rows = [
+        [step, str(usage.input_tokens), str(usage.cached_tokens), str(usage.output_tokens), f"{report.cost[step]:.6f}"]
+        for step, usage in report.tokens.items()
+    ]
+    whole = sum(report.tokens.values(), Usage())
+    rows.append(
+        [
+            "all steps",
+            str(whole.input_tokens),
+            str(whole.cached_tokens),
+            str(whole.output_tokens),
+            f"{report.total_cost:.6f}",
+        ]
+    )
+    return ["Tokens and cost, by step:", *_table(header, rows, "<>>>>")]
+
+
+def _second_line(report: Report) -> str:
+    model, checked, missed = report.second_model, report.second_checked, report.second_disagreed
+    if model is None:
+        return "Second checker: not run on this run's exercises"
+    said = f"Second checker: {model} checked {checked} accepted exercises and "
+    if not missed:
+        return said + "solved every one"
+    return said + f"did not solve {len(missed)}: {', '.join(missed)}"
+
+
+def _table(header: Sequence[str], rows: Sequence[Sequence[str]], aligns: str) -> list[str]:
+    """``header`` over ``rows`` in columns two spaces apart, each aligned as ``aligns`` says ("<" left, ">" right);
+    no line ends in a space."""
+    widths = [max(len(cell) for cell in column) for column in zip(header, *rows, strict=True)]
+    return [
+        "  ".join(f"{cell:{align}{width}}" for cell, align, width in zip(row, aligns, widths, strict=True)).rstrip()
+        for row in (header, *rows)
+    ]
+
+
+async def _rows(conn: Conn, query: str, params: Sequence[Any]) -> list[dict[str, Any]]:
+    return await (await conn.execute(query, params)).fetchall()
