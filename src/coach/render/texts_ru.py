@@ -419,3 +419,18 @@ DAY_CARD_FREEZES = "🥶 Заморозки в запасе: <b>{freezes}</b>"
 # Task R2
 
 ONB_SETTINGS_LEFT = "<i>Осталось две быстрые настройки: сколько вопросов в день и когда их присылать.</i>"
+
+# Language and the interests menu (2026-12-09)
+
+ONB_LANGUAGE = "🌐 <b>Какой язык учим?</b>"
+BUTTON_LANGUAGE_EN = "English"
+BUTTON_LANGUAGE_ES = "Español · скоро"
+BUTTON_LANGUAGE_DE = "Deutsch · скоро"
+BUTTON_LANGUAGE_FR = "Français · скоро"
+TOAST_LANGUAGE_SOON = "Скоро. Пока учим английский."
+INTEREST_MARVEL_RIVALS = "Marvel Rivals"
+INTEREST_CHATTING = "Общение"
+BUTTON_GAMES = "Игры ›"
+BUTTON_GAMES_PICKED = "Игры · {n} ›"
+BUTTON_GAMES_BACK = "‹ Назад"
+ONB_GAMES = "🎮 <b>О каких играх будут предложения?</b>"

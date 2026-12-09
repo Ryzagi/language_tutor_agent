@@ -17,7 +17,8 @@ class ExerciseKind(StrEnum):
     PICK_MEANING = "pick_meaning"
 
 
-INTERESTS: tuple[str, ...] = ("general", "lol", "overwatch", "medicine", "tech", "interviews")
+GAMES: tuple[str, ...] = ("lol", "overwatch", "marvel_rivals")  # the interests behind the one Games button
+INTERESTS: tuple[str, ...] = ("general", *GAMES, "chatting", "medicine", "tech", "interviews")
 
 
 @dataclass(frozen=True)

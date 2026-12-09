@@ -1,17 +1,21 @@
-"""Onboarding (§7, in the order the founder set on 2026-12-08): the greeting, his interests, his level by one of three
-paths, which gives him his notebook, then the setup: how many questions a day, his time zone and his daily time. The
-first session starts when he picks his time, after the closing message; no question is served before. A tap counts
-only while he is on its step, so a tap on a passed step, or one redelivered, is an old button. /start, /today and the
+"""Onboarding (§7, in the order the founder set on 2026-12-08, with the language added on 2026-12-09): the greeting,
+the language he learns (English; the others are shown as coming soon), his interests, his level by one of three paths,
+which gives him his notebook, then the setup: how many questions a day, his time zone and his daily time. The first
+session starts when he picks his time, after the closing message; no question is served before. A tap counts only
+while he is on its step, so a tap on a passed step, or one redelivered, is an old button. /start, /today and the
 follow-up's button show his current step again; onboarding never creates a notebook when he has one.
+
+The interests screen keeps the games behind one button, which switches the same message to the list of games and
+back; the profile builds its interests screen from the same parts.
 
 Every engine call on his notebook assigns ``tx.nb`` and is logged under its own name."""
 
 import html
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from datetime import datetime, time
 from zoneinfo import ZoneInfo
 
-from coach.content.model import INTERESTS
+from coach.content.model import GAMES, INTERESTS
 from coach.engine.levels import Level
 from coach.engine.notebook import Notebook, ThemeState
 from coach.engine.session import new_notebook, set_questions
@@ -22,9 +26,20 @@ from coach.render import texts_ru
 from coach.render.callbacks import Onb
 from coach.store.learners import Learner, LearnerTx
 
+_TAUGHT = "en"  # the one language taught so far
+_LANGUAGES = {  # the language screen's buttons, by code: English, then those coming soon
+    _TAUGHT: texts_ru.BUTTON_LANGUAGE_EN,
+    "es": texts_ru.BUTTON_LANGUAGE_ES,
+    "de": texts_ru.BUTTON_LANGUAGE_DE,
+    "fr": texts_ru.BUTTON_LANGUAGE_FR,
+}
 _CUSTOM = "custom"  # the interest of his own topic, listed after the built-in ones while he has one
 _CUSTOM_LENGTH = 40  # the characters kept of his own topic
 _WAITING_CUSTOM = "custom_interest"  # waiting_for while his own topic is asked for
+_GAMES_BUTTON = "games"  # the value of the button that switches the interests screen to the games
+_BACK = "back"  # the value of the games' button back to the interests screen, in the start flow
+# the interests screen's items: the built-in interests with the games behind one button, at the first game's place
+_FIRST_SCREEN: tuple[str, ...] = tuple(dict.fromkeys(_GAMES_BUTTON if name in GAMES else name for name in INTERESTS))
 _DECLARABLE = tuple(level.label for level in Level if Level.A1 <= level <= Level.C1)  # no C2 (§7, §10)
 _QUESTIONS = ("1", "3", "5", "10")
 _RECOMMENDED = frozenset({"3", "5"})
@@ -54,7 +69,8 @@ _GRID = tuple(f"{h:02d}{m:02d}" for h in range(24) for m in (0, 30))  # another 
 _GRID_PER_ROW = 6
 _KEYS: dict[str, tuple[str, frozenset[str]]] = {  # an Onb key: the step it counts on and its values
     "greeting": ("greeting", frozenset({"go"})),
-    "interests": ("interests", frozenset({*INTERESTS, _CUSTOM, "done"})),
+    "language": ("language", frozenset(_LANGUAGES)),
+    "interests": ("interests", frozenset({*INTERESTS, _CUSTOM, _GAMES_BUTTON, _BACK, "done"})),
     "level": ("level", frozenset({"beginner", "know", "unsure"})),
     "declared": ("declared", frozenset(_DECLARABLE)),
     "check": ("declared", frozenset({"1", "0"})),
@@ -67,6 +83,8 @@ _INTEREST_LABELS = {
     "general": texts_ru.INTEREST_GENERAL,
     "lol": texts_ru.INTEREST_LOL,
     "overwatch": texts_ru.INTEREST_OVERWATCH,
+    "marvel_rivals": texts_ru.INTEREST_MARVEL_RIVALS,
+    "chatting": texts_ru.INTEREST_CHATTING,
     "medicine": texts_ru.INTEREST_MEDICINE,
     "tech": texts_ru.INTEREST_TECH,
     "interviews": texts_ru.INTEREST_INTERVIEWS,
@@ -93,7 +111,8 @@ async def start(tx: LearnerTx, now: datetime, *, new: bool) -> list[Out]:
 async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_id: int | None = None) -> list[Out]:
     """His tap on the button ``key``/``value`` in the message ``message_id``. A tap off his step, with a value the key
     does not list, or on the test offer before he named a level, is an old button and changes nothing. A step change
-    sends the new step's screen; an interest toggle, a page of zones and the grid of times edit the tapped message."""
+    sends the new step's screen; a language coming soon is answered with a notice; an interest toggle, the switch
+    between the interests and the games, a page of zones and the grid of times edit the tapped message."""
     learner = tx.learner
     step, values = _KEYS.get(key, ("", frozenset()))
     if step != learner.onboarding_step or value not in values or (key == "check" and learner.declared_level is None):
@@ -104,7 +123,9 @@ async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_
     if (key, value) != ("interests", _CUSTOM):
         tx.update(waiting_for=None)
     if key == "greeting":
-        return _to_step(tx, "interests", now)
+        return _to_step(tx, "language", now)
+    if key == "language":
+        return _language(tx, value, now)
     if key == "interests":
         return _interest(tx, value, message_id, now)
     if key in ("questions", "fast", "zone", "time"):
@@ -205,16 +226,29 @@ def _in_place(screen: Screen, message_id: int | None) -> Out:
     return Send(screen) if message_id is None else Edit(message_id, screen)
 
 
+def _language(tx: LearnerTx, value: str, now: datetime) -> list[Out]:
+    """A tap on the language screen: English is stored and moves him on to the interests; a language coming soon is
+    logged with its code and answered with a notice, and the screen stays as it is."""
+    if value != _TAUGHT:
+        tx.event("language_wanted", lang=value)
+        return [Toast(texts_ru.TOAST_LANGUAGE_SOON)]
+    tx.update(lang=value)
+    return _to_step(tx, "interests", now)
+
+
 def _interest(tx: LearnerTx, value: str, message_id: int | None, now: datetime) -> list[Out]:
-    """A tap on the interests screen: Done moves on, his own topic is asked for, and any other interest is picked or
-    unpicked in the tapped message."""
+    """A tap on the interests screen or the games: Done moves on, his own topic is asked for, the games button and
+    Back switch the tapped message between the two lists, and any other interest is picked or unpicked in the list it
+    sits in."""
     if value == "done":
         return _to_step(tx, "level", now)
     if value == _CUSTOM:
         tx.update(waiting_for=_WAITING_CUSTOM)
         return [Send(Screen(texts_ru.ONB_CUSTOM_PROMPT))]
-    tx.update(interests=_ordered(set(tx.learner.interests) ^ {value}))
-    return [_in_place(_screen(tx.learner, now), message_id)]
+    if value not in (_GAMES_BUTTON, _BACK):
+        tx.update(interests=_ordered(set(tx.learner.interests) ^ {value}))
+    games = value == _GAMES_BUTTON or value in GAMES
+    return [_in_place(_games_screen(tx.learner) if games else _interests_screen(tx.learner), message_id)]
 
 
 def _ordered(picked: set[str]) -> tuple[str, ...]:
@@ -227,6 +261,9 @@ def _screen(learner: Learner, now: datetime) -> Screen:
     step = learner.onboarding_step
     if step == "greeting":
         return Screen(texts_ru.ONB_GREETING, ((_button(texts_ru.ONB_GO, "greeting", "go"),),))
+    if step == "language":
+        taught, *soon = (_button(text, "language", code) for code, text in _LANGUAGES.items())
+        return Screen(texts_ru.ONB_LANGUAGE, ((taught,), *_pairs(soon)))
     if step == "interests":
         return _interests_screen(learner)
     if step == "level":
@@ -256,16 +293,45 @@ def _screen(learner: Learner, now: datetime) -> Screen:
 
 
 def _interests_screen(learner: Learner) -> Screen:
-    """The interests: the built-in ones two to a row, then his own topic and Done, each picked one marked."""
+    """The interests: the built-in ones two to a row with the games behind one button, then his own topic and Done,
+    each picked one marked."""
     parts = [texts_ru.ONB_INTERESTS]
     if learner.custom_interest is not None:
         parts.append(texts_ru.ONB_CUSTOM_LINE.format(custom=html.escape(learner.custom_interest)))
+    custom = _interest_button(_picked(texts_ru.INTEREST_CUSTOM, learner.custom_interest is not None), _CUSTOM)
+    done = _interest_button(texts_ru.ONB_INTERESTS_DONE, "done")
+    return Screen("\n\n".join(parts), (*_pairs(_interest_buttons(learner, _interest_button)), (custom,), (done,)))
+
+
+def _games_screen(learner: Learner) -> Screen:
+    """The games of the start flow's interests, with Back to the interests."""
+    return Screen(texts_ru.ONB_GAMES, _games_rows(learner, _interest_button, _BACK))
+
+
+def _interest_buttons(learner: Learner, button: Callable[[str, str], Button]) -> list[Button]:
+    """The built-in interests of the interests screen in ``INTERESTS`` order, each picked one marked, with the games
+    behind one button at the first game's place that counts the games picked. ``button`` makes a button of its text
+    and value."""
     picked = set(learner.interests)
-    built_in = [_button(_picked(_INTEREST_LABELS[name], name in picked), "interests", name) for name in INTERESTS]
-    custom = _button(_picked(texts_ru.INTEREST_CUSTOM, learner.custom_interest is not None), "interests", _CUSTOM)
-    done = _button(texts_ru.ONB_INTERESTS_DONE, "interests", "done")
-    rows = tuple(tuple(built_in[i : i + 2]) for i in range(0, len(built_in), 2))
-    return Screen("\n\n".join(parts), (*rows, (custom,), (done,)))
+    games = len(picked.intersection(GAMES))
+    games_label = texts_ru.BUTTON_GAMES_PICKED.format(n=games) if games else texts_ru.BUTTON_GAMES
+    return [
+        button(games_label if name == _GAMES_BUTTON else _picked(_INTEREST_LABELS[name], name in picked), name)
+        for name in _FIRST_SCREEN
+    ]
+
+
+def _games_rows(learner: Learner, button: Callable[[str, str], Button], back: str) -> tuple[tuple[Button, ...], ...]:
+    """The games two to a row, each picked one marked, then Back, whose value is ``back``. ``button`` makes a button
+    of its text and value."""
+    picked = set(learner.interests)
+    games = [button(_picked(_INTEREST_LABELS[name], name in picked), name) for name in GAMES]
+    return (*_pairs(games), (button(texts_ru.BUTTON_GAMES_BACK, back),))
+
+
+def _pairs(buttons: Sequence[Button]) -> tuple[tuple[Button, ...], ...]:
+    """``buttons`` two to a row."""
+    return tuple(tuple(buttons[i : i + 2]) for i in range(0, len(buttons), 2))
 
 
 def _zone_page(page: int, now: datetime) -> Screen:
@@ -301,3 +367,7 @@ def _questions_label(n: str) -> str:
 
 def _button(text: str, key: str, value: str) -> Button:
     return Button(text, Onb(k=key, v=value).pack())
+
+
+def _interest_button(text: str, value: str) -> Button:
+    return _button(text, "interests", value)

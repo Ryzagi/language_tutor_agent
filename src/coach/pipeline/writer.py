@@ -21,6 +21,8 @@ INTEREST_BRIEF: Mapping[str, str] = MappingProxyType(
         "general": "everyday life",
         "lol": "the game League of Legends",
         "overwatch": "the game Overwatch",
+        "marvel_rivals": "the game Marvel Rivals",
+        "chatting": "chatting with friends and teammates online, in messengers and voice chat",
         "medicine": "medicine and health care",
         "tech": "software and tech work",
         "interviews": "job interviews",

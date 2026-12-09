@@ -84,6 +84,9 @@ async def test_reserve_writes_one_sent_row(pool, content, contents):
             {},
             [2, 1, 0],
         ),
+        # a built-in interest with nothing written for it yet (2026-12-09: Marvel Rivals, chatting) gets general first
+        (["marvel_rivals"], [{"interest": "lol"}, {"interest": "general"}], {}, [1, 0]),
+        (["chatting"], [{"interest": "medicine"}, {"interest": "general"}], {}, [1, 0]),
         # prefer_tag gives way first, contrast second
         (
             ["general"],
