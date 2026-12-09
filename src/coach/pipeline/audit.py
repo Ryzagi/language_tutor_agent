@@ -2,6 +2,10 @@
 checklist and lists what it doubts, so that the owner's review starts from the doubtful items. What comes out can be
 stored by ``set_doubts`` as it is."""
 
+from collections.abc import Mapping
+from dataclasses import replace
+from types import MappingProxyType
+
 from pydantic import BaseModel
 
 from coach.ai.api import Ai, Step
@@ -179,11 +183,14 @@ Plain text only: no Markdown in any field.
 """
 
 
-def audit_prompt(content: Content, theme_id: str, notes: WriterNotes) -> str:
+def audit_prompt(
+    content: Content, theme_id: str, notes: WriterNotes, new_tags: Mapping[str, str] = MappingProxyType({})
+) -> str:
     """What the auditor is told: the checklist, then the theme ``theme_id`` with its rule card, the tags it may use as
-    the drafter saw them, and ``notes``, the notes under audit. ``content`` is the content as ``set_notes`` returned it
-    with these notes, so that the tags they brought into the map are listed. Raises KeyError for a theme the content
-    does not hold."""
+    the drafter saw them, and ``notes``, the notes under audit. ``content`` holds these notes or not: ``new_tags``
+    (tag -> family) are the tags they bring into the map that ``content`` does not hold yet, each listed as the theme's
+    own and marked new, and the theme's own tags are listed with the mistakes these notes name by them. Raises KeyError
+    for a theme the content does not hold."""
     info = content.themes[theme_id]
     theme, card = info.theme, info.rule_card_ru
     lines = [
@@ -205,7 +212,7 @@ def audit_prompt(content: Content, theme_id: str, notes: WriterNotes) -> str:
             "Tags this theme may use, with the family of each, the theme that owns it and, when that theme's notes say"
             " it, the mistake it names:"
         ),
-        *tag_lines(content, theme_id),
+        *tag_lines(_holding(content, theme_id, notes), theme_id, new_tags),
         "",
         "Writer notes:",
         f"type: {notes.type}",
@@ -218,15 +225,22 @@ def audit_prompt(content: Content, theme_id: str, notes: WriterNotes) -> str:
     return "\n".join(lines)
 
 
-async def audit_notes(ai: Ai, content: Content, theme_id: str, notes: WriterNotes) -> tuple[Doubt, ...]:
+async def audit_notes(
+    ai: Ai, content: Content, theme_id: str, notes: WriterNotes, new_tags: Mapping[str, str] = MappingProxyType({})
+) -> tuple[Doubt, ...]:
     """The checker model's doubts about ``notes``, the writer notes of the theme ``theme_id``, in the order it gave
-    them; empty when it doubts nothing. ``content`` is the content as ``set_notes`` returned it with these notes. A
-    doubt under an item the checklist does not hold is kept under ``OTHER``. Errors from the AI pass through, a refusal
-    too: an audit that gave no answer is not one that found nothing. Raises KeyError for a theme the content does not
-    hold, before any call."""
-    prompt = audit_prompt(content, theme_id, notes)
+    them; empty when it doubts nothing. ``content`` and ``new_tags`` are as ``audit_prompt`` takes them. A doubt under
+    an item the checklist does not hold is kept under ``OTHER``. Errors from the AI pass through, a refusal too: an
+    audit that gave no answer is not one that found nothing. Raises KeyError for a theme the content does not hold,
+    before any call."""
+    prompt = audit_prompt(content, theme_id, notes, new_tags)
     reply = await ai.ask(Step.AUDIT, AUDIT_INSTRUCTIONS, prompt, AuditReply)
     return tuple(Doubt(_item(draft.item), draft.where, draft.why) for draft in reply.parsed.doubts)
+
+
+def _holding(content: Content, theme_id: str, notes: WriterNotes) -> Content:
+    """``content`` with ``notes`` on the theme ``theme_id``, as storing them would leave it, but for their new tags."""
+    return replace(content, themes={**content.themes, theme_id: replace(content.themes[theme_id], notes=notes)})
 
 
 def _item(named: str) -> str:

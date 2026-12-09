@@ -46,13 +46,14 @@ from coach.ai.openai_client import OpenAiClient
 from coach.ai.prices import PRICES
 from coach.content.load import LOCAL_HOSTS
 from coach.content.model import INTERESTS, Content, Doubt, Exercise, ExerciseKind, WriterNotes
-from coach.pipeline.audit import OTHER, audit_notes
+from coach.pipeline.audit import audit_notes
 from coach.pipeline.candidate import CandidateDraft, stock_key, stock_text, to_exercise
 from coach.pipeline.checks import blind_solve
 from coach.pipeline.notes import DraftError, draft_notes
 from coach.pipeline.orders import plan_orders
 from coach.pipeline.report import build_report, render_text, to_json
 from coach.pipeline.run import Attempt, Lesson, fulfil, lesson
+from coach.pipeline.settle import AUDIT_REFUSED
 from coach.pipeline.writer import REFUSED, notes_serving
 from coach.settings import Settings, SettingsError, read_env_file
 from coach.store.content import get_exercise, load_content
@@ -82,11 +83,6 @@ BUDGET = "budget"  # the run's own limit was reached
 QUOTA = "quota"  # OpenAI answered that the account or project has no quota left
 _STOPPED = {BUDGET: "the run's own limit is reached", QUOTA: "OpenAI says the account or project has no quota left"}
 AVOID_MOST = 40  # (default) the most exercises in stock an order's writer is shown, to repeat none of them
-AUDIT_REFUSED = Doubt(  # stored in place of the audit's doubts when the auditor refuses: the audit informs, never gates
-    OTHER,
-    "audit",
-    "The auditor refused to answer, so these notes were not audited. Read them yourself before you rely on them.",
-)
 
 
 @dataclass(frozen=True)

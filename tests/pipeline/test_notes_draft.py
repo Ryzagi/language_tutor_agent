@@ -6,7 +6,7 @@ from dataclasses import replace
 import pytest
 
 from coach.ai.api import AiOutOfQuota, AiRefused, Step
-from coach.content.model import Content, Contrast, Mistake, ThemeType, WriterNotes
+from coach.content.model import Content, Contrast, Doubt, Mistake, ThemeType, WriterNotes
 from coach.engine.themes import build_map
 from coach.pipeline.notes import (
     DRAFT_ATTEMPTS,
@@ -18,6 +18,8 @@ from coach.pipeline.notes import (
     draft_faults,
     draft_notes,
     draft_prompt,
+    revise_notes,
+    revise_prompt,
 )
 from coach.store.notes import MAX_TAG_CHARS, MISTAKES, set_notes, usable_tags
 from tests.pipeline.fake_ai import ScriptedAi
@@ -55,6 +57,17 @@ def good_draft(content: Content) -> NotesDraft:
         mistakes=[*listed, new],
         contrast=[ContrastDraft(form=entry.form, tag=entry.tag) for entry in notes.contrast],
         both_fine=list(notes.both_fine),
+    )
+
+
+def notes_of(draft: NotesDraft) -> WriterNotes:
+    """The notes ``draft_notes`` makes of ``draft``."""
+    return WriterNotes(
+        draft.type,
+        draft.tests,
+        tuple(Mistake(m.tag, m.what_ru, m.what_en, m.wrong, m.right, m.from_russian) for m in draft.mistakes),
+        tuple(Contrast(entry.form, entry.tag) for entry in draft.contrast),
+        tuple(draft.both_fine),
     )
 
 
@@ -345,6 +358,8 @@ async def test_a_theme_that_is_not_live_is_refused_before_any_call(content, them
     ai = ScriptedAi()
     with pytest.raises(KeyError):
         await draft_notes(ai, content, theme_id)
+    with pytest.raises(KeyError):
+        await revise_notes(ai, content, theme_id, notes_of(good_draft(content)), {}, [])
     assert ai.calls == []
 
 
@@ -367,3 +382,70 @@ async def test_drafted_contrast_entries_can_be_stored(pool, content):
         stored = await set_notes(conn, THEME, notes, new_tags, T0)  # a NotesError would fail the test
     entries = (Contrast("the past simple", "ps-for-pp"), Contrast("the present simple", NEW_TAG))
     assert notes.contrast == entries and stored.themes[THEME].notes == notes
+
+
+def test_the_revise_prompt_holds_the_notes_the_doubts_and_the_theme(content):
+    draft = good_draft(content)  # its last mistake is on NEW_TAG, which the content does not hold
+    notes, new_tags = notes_of(draft), {NEW_TAG: FAMILY}
+    doubted = draft.mistakes[1].tag
+    doubts = [
+        Doubt("mistake-real", f"{doubted}: wrong", "The wrong example is correct in some reading."),
+        Doubt("narrow", "tests", "The tests name two choices."),
+        Doubt("card", "rule card: trap", "The trap is not among the mistakes."),
+    ]
+    prompt = revise_prompt(content, THEME, notes, new_tags, doubts)
+    plain = draft_prompt(content, THEME)
+    assert prompt.startswith(plain)  # the theme, as a first draft gets it
+    lines = prompt[len(plain) :].splitlines()
+    assert draft.model_dump_json() in lines  # the notes as they stand, in the reply's shape: NEW_TAG with its family
+    for doubt in doubts[:2]:
+        at = lines.index(f"- item: {doubt.item}")
+        assert lines[at + 1 : at + 3] == [f"  where: {doubt.where}", f"  why: {doubt.why}"]
+    assert doubts[2].why not in prompt  # the rule card is not the reviser's to change
+    [kept] = [line for line in lines if "no doubt is about" in line]
+    listed = kept.split("its tag: ")[1].split(". ")[0].split(", ")
+    assert listed == [mistake.tag for mistake in draft.mistakes if mistake.tag != doubted]  # NEW_TAG among them
+    assert f"at least {MISTAKES[0]} mistakes" in prompt and "null" in prompt and "rule card" in prompt[len(plain) :]
+    assert not any(dash in prompt[len(plain) :] for dash in LONG_DASHES)
+
+    previous = faulty_draft(content)
+    faults = draft_faults(content, THEME, previous)
+    shown = revise_prompt(content, THEME, notes, new_tags, doubts, faults, previous)
+    assert shown.startswith(prompt)  # sent back: the draft that was faulty, then its problems, at the end
+    tail = shown[len(prompt) :].splitlines()
+    numbered = next(line for line in tail if "from 1" in line)
+    assert tail.index(previous.model_dump_json()) < tail.index(numbered) < tail.index(f"- {faults[0]}")
+    assert tail[-1] == f"- {faults[-1]}"
+
+
+async def test_a_revised_draft_can_be_stored(pool, content):
+    draft = good_draft(content)
+    notes, new_tags = notes_of(draft), {NEW_TAG: FAMILY}
+    doubt = Doubt("right-right", f"{draft.mistakes[1].tag}: right", "The corrected example is unnatural.")
+    revision = spoil_mistake(draft, 1, right="She goes there every week.")
+    ai = ScriptedAi()
+    ai.push(Step.DRAFT, revision)
+    revised, revised_tags = await revise_notes(ai, content, THEME, notes, new_tags, [doubt])
+    assert (revised, revised_tags) == (notes_of(revision), {NEW_TAG: FAMILY})  # the new tag keeps its family
+    [call] = ai.calls
+    assert call.step == Step.DRAFT and call.schema is NotesDraft and call.instructions == DRAFT_INSTRUCTIONS
+    assert call.prompt == revise_prompt(content, THEME, notes, new_tags, [doubt])
+    async with pool.connection() as conn:
+        stored = await set_notes(conn, THEME, revised, revised_tags, T0)  # a NotesError would fail the test
+    assert stored.themes[THEME].notes == revised and stored.tmap.owner(NEW_TAG) == THEME
+
+
+async def test_a_refused_revision_counts_as_a_faulty_one(content):
+    draft = good_draft(content)
+    notes, new_tags = notes_of(draft), {NEW_TAG: FAMILY}
+    doubt = Doubt("narrow", "tests", "The tests name two choices.")
+    ai = ScriptedAi()
+    ai.push(Step.DRAFT, AiRefused("the model refused"), draft)
+    assert await revise_notes(ai, content, THEME, notes, new_tags, [doubt]) == (notes, new_tags)
+    told = ["no usable notes came back (the model refused)"]
+    assert ai.calls[1].prompt == revise_prompt(content, THEME, notes, new_tags, [doubt], told)
+    refusing = ScriptedAi()
+    refusing.push(Step.DRAFT, AiRefused("the model refused"), AiRefused("the model refused"))
+    with pytest.raises(DraftError, match="the model refused"):
+        await revise_notes(refusing, content, THEME, notes, new_tags, [doubt])
+    assert len(refusing.calls) == DRAFT_ATTEMPTS

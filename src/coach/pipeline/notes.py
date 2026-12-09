@@ -1,19 +1,21 @@
-"""The first step of the pipeline: the AI drafts a theme's writer notes. A draft is checked against the map before it
-is taken, and a faulty one is sent back once with what is wrong with it; what comes out can be stored by
-``set_notes`` as it is."""
+"""The first step of the pipeline: the AI drafts a theme's writer notes, and revises them from the audit's doubts. A
+draft is checked against the map before it is taken, and a faulty one is sent back once with what is wrong with it;
+what comes out can be stored by ``set_notes`` as it is."""
 
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Callable, Mapping, Sequence
+from types import MappingProxyType
 
 from pydantic import BaseModel
 
 from coach.ai.api import Ai, AiRefused, Step
-from coach.content.model import Content, Contrast, Mistake, ThemeInfo, ThemeType, WriterNotes
+from coach.content.model import Content, Contrast, Doubt, Mistake, ThemeInfo, ThemeType, WriterNotes
 from coach.store.notes import MAX_TAG_CHARS, MISTAKES, TAG_NAME, usable_tags
 
 DRAFT_ATTEMPTS = 2  # a first draft, and one more with the first one's faults
 _LONG_DASHES = ("—", "–")  # never in English text (founder, 2026-12-08)
 _DASH_INSTEAD = "a comma, a colon or parentheses"  # not a spaced hyphen: that is the long dash again
+_FIELDS = frozenset({"type", "tests", "contrast", "both_fine"})  # the fields of the notes a doubt's where may name
 
 
 class MistakeDraft(BaseModel):
@@ -167,10 +169,79 @@ def draft_prompt(
     problems, ``previous``, the draft they were found in, is shown before them as its compact JSON, and the problems'
     numbers are said to count its entries in that order. Raises KeyError for a theme that is not a live theme of the
     content."""
+    lines = _theme_lines(content, theme_id)
+    lines += _feedback_lines(feedback, previous, "draft of these notes", "write the notes again")
+    return "\n".join(lines)
+
+
+def revise_prompt(
+    content: Content,
+    theme_id: str,
+    notes: WriterNotes,
+    new_tags: Mapping[str, str],
+    doubts: Sequence[Doubt],
+    feedback: Sequence[str] = (),
+    previous: NotesDraft | None = None,
+) -> str:
+    """What the reviser is told: the live theme ``theme_id`` as ``draft_prompt`` tells a first draft; ``notes`` as they
+    stand, as the compact JSON of a draft, each of ``new_tags`` (the tags they bring into the map, tag -> family) with
+    its family; the doubts of ``doubts`` a revision can act on (``mendable``), each with its item, where and why; and
+    how to mend them. Then the problems in ``feedback``, if any, about ``previous``, an earlier draft of this revision,
+    as ``draft_prompt`` shows them. Raises KeyError for a theme that is not a live theme of the content."""
+    lines = [
+        *_theme_lines(content, theme_id),
+        "",
+        (
+            "These are the notes as they stand, in the format of your reply. A tag the list of tags above does not"
+            " hold is a new tag of these notes, given with its family:"
+        ),
+        _as_draft(notes, new_tags).model_dump_json(),
+        "",
+        (
+            "An auditor, another teacher, has checked these notes against a checklist and doubts what follows. Each"
+            " doubt gives the id of the checklist question it answers (item), what it is about (where: a mistake's"
+            " tag, alone or followed by a colon and one of that mistake's fields, or one of the fields type, tests,"
+            " contrast or both_fine) and the auditor's reason (why):"
+        ),
+        *(line for doubt in mendable(notes, doubts) for line in _doubt_lines(doubt)),
+        "",
+        (
+            "Write the notes again so that none of these doubts stands. The notes you write are audited again; a"
+            " mistake the audit still doubts in the end is left out of them, and when too few mistakes would be left,"
+            " no exercise is written from the notes at all."
+        ),
+        (
+            "- A doubt about a part of a mistake: mend that part. Change the example, narrow the description, give the"
+            " mistake the listed tag it belongs to, or correct the reason from Russian; when you cannot make that"
+            " reason accurate, set from_russian to null."
+        ),
+        (
+            "- A doubt about the mistake itself (Russian speakers do not really make it, its wrong example is correct"
+            " in some reading or in American or British English, or it cannot share a sentence with the other"
+            " mistakes): replace it with another mistake Russian speakers commonly make at the point the theme tests,"
+            " or leave it out. A mistake that is not wrong in every reading is usually better replaced or left out"
+            " than defended."
+        ),
+        "- A doubt about type, tests, contrast or both_fine: mend that field.",
+        (
+            "- Leaving a mistake out is the right answer when it cannot be mended and no other common mistake can take"
+            f" its place: never invent one. The notes keep at least {MISTAKES[0]} mistakes, so where leaving one out"
+            " would leave fewer, replace it. A contrast entry on the tag of a mistake that is left out goes with it."
+        ),
+        *_kept_lines(_undoubted(notes, doubts)),
+        "- The rule card and the theme are not yours to change: mend the notes alone.",
+        "- Your reply is the whole notes, every field. A new tag of these notes keeps its family, as above.",
+    ]
+    lines += _feedback_lines(feedback, previous, "draft of the revised notes", "write the revised notes again")
+    return "\n".join(lines)
+
+
+def _theme_lines(content: Content, theme_id: str) -> list[str]:
+    """The live theme ``theme_id`` as the drafter sees it. Raises KeyError for a theme that is not live."""
     info = _live(content, theme_id)
     theme, card = info.theme, info.rule_card_ru
     prerequisites = [content.themes[p] for p in theme.prerequisites]
-    lines = [
+    return [
         "Write the writer notes for this theme.",
         "",
         f"Theme: {info.title_en}",
@@ -193,31 +264,53 @@ def draft_prompt(
         "Families of mistakes (a new tag takes one of these, written as here):",
         *(f"- {family}" for family in sorted(set(content.tmap.families.values()))),
     ]
-    if feedback:
-        if previous is None:
-            lines += [
-                "",
-                "Problems found in the previous draft of these notes; write the notes again without any of them:",
-            ]
-        else:
-            lines += [
-                "",
-                "The previous draft of these notes:",
-                previous.model_dump_json(),
-                (
-                    "Problems found in it, in which mistakes and entries are numbered from 1 in their list, in the"
-                    " order above; write the notes again without any of them:"
-                ),
-            ]
-        lines += [f"- {fault}" for fault in feedback]
-    return "\n".join(lines)
 
 
-def tag_lines(content: Content, theme_id: str) -> list[str]:
+def _feedback_lines(feedback: Sequence[str], previous: NotesDraft | None, drafted: str, again: str) -> list[str]:
+    """The problems in ``feedback`` under their heading, after ``previous``, the draft they were found in, when it
+    came back; nothing without problems. ``drafted`` names that draft after "the previous", and ``again`` says what to
+    write without them."""
+    if not feedback:
+        return []
+    if previous is None:
+        lines = ["", f"Problems found in the previous {drafted}; {again} without any of them:"]
+    else:
+        lines = [
+            "",
+            f"The previous {drafted}:",
+            previous.model_dump_json(),
+            (
+                "Problems found in it, in which mistakes and entries are numbered from 1 in their list, in the order"
+                f" above; {again} without any of them:"
+            ),
+        ]
+    return lines + [f"- {fault}" for fault in feedback]
+
+
+def tag_lines(content: Content, theme_id: str, new_tags: Mapping[str, str] = MappingProxyType({})) -> list[str]:
     """One line for each tag the theme ``theme_id`` may use, in map order: the tag with its family and the theme that
-    owns it, and the mistake it names when that theme's notes say it. The drafter and the auditor both see these lines.
-    Raises KeyError for a theme the content does not hold."""
-    return [_tag_line(content, theme_id, tag, family) for tag, family in usable_tags(content, theme_id).items()]
+    owns it, and the mistake it names when that theme's notes say it; then one for each of ``new_tags`` (tag ->
+    family), the tags the theme's notes bring into the map that ``content`` does not hold yet, each listed as the
+    theme's own and marked new. The drafter and the auditor both see these lines. Raises KeyError for a theme the
+    content does not hold."""
+    listed = [_tag_line(content, theme_id, tag, family) for tag, family in usable_tags(content, theme_id).items()]
+    return listed + [_tag_line(content, theme_id, tag, family, new=True) for tag, family in new_tags.items()]
+
+
+def doubted_tags(notes: WriterNotes, doubts: Sequence[Doubt]) -> frozenset[str]:
+    """The tags of the mistakes of ``notes`` that one of ``doubts`` is about. A doubt is about a mistake when the text
+    of its where before the first colon, stripped of spaces, is that mistake's tag; nothing else makes it one, not a
+    tag its why names."""
+    tags = {mistake.tag for mistake in notes.mistakes}
+    return frozenset(subject for doubt in doubts if (subject := _subject(doubt)) in tags)
+
+
+def mendable(notes: WriterNotes, doubts: Sequence[Doubt]) -> tuple[Doubt, ...]:
+    """The doubts of ``doubts`` a revision of ``notes`` can act on, in their order: those about a mistake of the notes
+    (see ``doubted_tags``), and those about the field type, tests, contrast or both_fine. Not those about the rule card
+    or the theme as a whole, which belong to the map, nor any other."""
+    tags = {mistake.tag for mistake in notes.mistakes}
+    return tuple(doubt for doubt in doubts if _subject(doubt) in tags or _subject(doubt) in _FIELDS)
 
 
 def draft_faults(content: Content, theme_id: str, draft: NotesDraft) -> list[str]:
@@ -271,23 +364,81 @@ async def draft_notes(ai: Ai, content: Content, theme_id: str) -> tuple[WriterNo
     draft with faults, or a refusal, is followed by one more draft told what was wrong, and shown the faulty draft;
     ``DraftError`` when that one is faulty too. Any other ``AiError`` passes through. Raises KeyError for a theme that
     is not live, before any call."""
+
+    def prompt(faults: Sequence[str], previous: NotesDraft | None) -> str:
+        return draft_prompt(content, theme_id, faults, previous)
+
+    return await _drafted(ai, content, theme_id, prompt, lambda _draft: [], "drafted")
+
+
+async def revise_notes(
+    ai: Ai,
+    content: Content,
+    theme_id: str,
+    notes: WriterNotes,
+    new_tags: Mapping[str, str],
+    doubts: Sequence[Doubt],
+) -> tuple[WriterNotes, dict[str, str]]:
+    """``notes``, the notes of the live theme ``theme_id``, revised by the AI from ``doubts``, the audit's doubts about
+    them (see ``revise_prompt``), and the new tags the revised notes bring into the map (tag -> family); ``new_tags``
+    are those of ``notes``, which ``content`` does not hold yet. A revised draft is checked as a first draft is, and must
+    keep every mistake of ``notes`` that no doubt is about (``doubted_tags``) under its tag; a faulty one, or a refusal,
+    is followed by one more draft told what was wrong, and shown the faulty draft; ``DraftError`` when that one is
+    faulty too. Any other ``AiError`` passes through. Raises KeyError for a theme that is not live, before any call."""
+    kept = _undoubted(notes, doubts)
+
+    def prompt(faults: Sequence[str], previous: NotesDraft | None) -> str:
+        return revise_prompt(content, theme_id, notes, new_tags, doubts, faults, previous)
+
+    return await _drafted(ai, content, theme_id, prompt, lambda draft: _kept_faults(kept, draft), "revised")
+
+
+async def _drafted(
+    ai: Ai,
+    content: Content,
+    theme_id: str,
+    prompt: Callable[[Sequence[str], NotesDraft | None], str],
+    more_faults: Callable[[NotesDraft], list[str]],
+    done: str,
+) -> tuple[WriterNotes, dict[str, str]]:
+    """The notes of the first draft without faults, within ``DRAFT_ATTEMPTS``, and their new tags. Each draft is asked
+    for with ``prompt(faults, previous)``, the faults of the draft before it and that draft (None after a refusal), and
+    checked by ``draft_faults`` and ``more_faults``. ``done`` says what was done to the notes, in the ``DraftError``."""
     faults: list[str] = []
     previous: NotesDraft | None = None
     for _attempt in range(DRAFT_ATTEMPTS):
-        prompt = draft_prompt(content, theme_id, faults, previous)
+        asked = prompt(faults, previous)
         try:
-            reply = await ai.ask(Step.DRAFT, DRAFT_INSTRUCTIONS, prompt, NotesDraft)
+            reply = await ai.ask(Step.DRAFT, DRAFT_INSTRUCTIONS, asked, NotesDraft)
         except AiRefused as refused:
             faults, previous = [f"no usable notes came back ({refused})"], None
             continue
         draft = previous = reply.parsed
-        faults = draft_faults(content, theme_id, draft)
+        faults = draft_faults(content, theme_id, draft) + more_faults(draft)
         if not faults:
             return _notes(draft), {m.tag: m.family for m in draft.mistakes if m.family is not None}
     raise DraftError(
-        f"the notes of theme {theme_id!r} were drafted {DRAFT_ATTEMPTS} times, and the last attempt failed: "
+        f"the notes of theme {theme_id!r} were {done} {DRAFT_ATTEMPTS} times, and the last attempt failed: "
         + "; ".join(faults)
     )
+
+
+def _undoubted(notes: WriterNotes, doubts: Sequence[Doubt]) -> list[str]:
+    """The tags of the mistakes of ``notes`` that none of ``doubts`` is about, in the notes' order."""
+    doubted = doubted_tags(notes, doubts)
+    return [mistake.tag for mistake in notes.mistakes if mistake.tag not in doubted]
+
+
+def _kept_faults(kept: Sequence[str], draft: NotesDraft) -> list[str]:
+    """A fault for each tag of ``kept``, the tags of the mistakes no doubt is about, that no mistake of ``draft``
+    carries."""
+    tags = {mistake.tag for mistake in draft.mistakes}
+    return [
+        f"the notes no longer hold a mistake tagged {tag!r}; no doubt is about that mistake, so keep it exactly as it"
+        " was, under that tag"
+        for tag in kept
+        if tag not in tags
+    ]
 
 
 def _live(content: Content, theme_id: str) -> ThemeInfo:
@@ -296,15 +447,61 @@ def _live(content: Content, theme_id: str) -> ThemeInfo:
     return content.themes[theme_id]
 
 
-def _tag_line(content: Content, theme_id: str, tag: str, family: str) -> str:
-    """The tag with its family and its owner, and the mistake it names when the owner's notes say it."""
-    owner = content.tmap.owner(tag)
+def _tag_line(content: Content, theme_id: str, tag: str, family: str, *, new: bool = False) -> str:
+    """The tag with its family and its owner, and the mistake it names when the owner's notes say it. A ``new`` tag,
+    one the theme's notes bring into the map, is owned by the theme and said to be new."""
+    owner = theme_id if new else content.tmap.owner(tag)
     if owner is None:  # not for a usable tag: every one is owned by a live theme
         return f"- {tag} (family: {family})"
     info = content.themes[owner]
     whose = "this theme's own tag" if owner == theme_id else f'owned by "{info.title_en}" ({info.theme.level.label})'
+    if new:
+        whose += ", new in these notes"
     named = next((m.what_en for m in info.notes.mistakes if m.tag == tag), None) if info.notes is not None else None
     return f"- {tag} (family: {family}), {whose}" + (f": {named}" if named is not None else "")
+
+
+def _subject(doubt: Doubt) -> str:
+    """What ``doubt`` is about: the text of its where before the first colon, stripped of spaces."""
+    return doubt.where.split(":", 1)[0].strip()
+
+
+def _doubt_lines(doubt: Doubt) -> list[str]:
+    return [f"- item: {doubt.item}", f"  where: {doubt.where}", f"  why: {doubt.why}"]
+
+
+def _kept_lines(kept: Sequence[str]) -> list[str]:
+    """The reviser's rule for the mistakes on ``kept``, the tags no doubt is about; nothing when every one is."""
+    if not kept:
+        return []
+    rule = (
+        f"- Leave every mistake that no doubt is about exactly as it is, its texts and its tag: {', '.join(kept)}. A"
+        " reply without one of these tags on a mistake is sent back."
+    )
+    return [rule]
+
+
+def _as_draft(notes: WriterNotes, new_tags: Mapping[str, str]) -> NotesDraft:
+    """``notes`` in the shape of the drafter's reply: each of ``new_tags`` with its family, every other tag with
+    none."""
+    return NotesDraft(
+        type=notes.type,
+        tests=notes.tests,
+        mistakes=[
+            MistakeDraft(
+                tag=m.tag,
+                family=new_tags.get(m.tag),
+                what_ru=m.what_ru,
+                what_en=m.what_en,
+                wrong=m.wrong,
+                right=m.right,
+                from_russian=m.from_russian,
+            )
+            for m in notes.mistakes
+        ],
+        contrast=[ContrastDraft(form=entry.form, tag=entry.tag) for entry in notes.contrast],
+        both_fine=list(notes.both_fine),
+    )
 
 
 def _tag_faults(content: Content, usable: dict[str, str], families: set[str], mistake: MistakeDraft) -> list[str]:
