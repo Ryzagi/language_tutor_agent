@@ -15,7 +15,8 @@ so that it too stops and goes on as a run does.
 [--notes-only] [--parallel N] [--second-checker MODEL] [--report PATH] [--allow-remote]`` (``main``) carries out such a
 plan on the database ``COACH_DATABASE_URL`` names, through the OpenAI clients its settings name, read from the process
 environment over a ``.env`` in the working directory: the one place where real money is spent. Every call's cost is
-stored under the run's name, and the report is printed and written as JSON at the end, however the run ended."""
+stored under the run's name, and the report is printed and written as JSON at the end when the run finished, stopped
+or ended on an error from OpenAI; any other error ends the command with its traceback and no report."""
 
 import argparse
 import asyncio
@@ -433,9 +434,11 @@ def main(argv: list[str], *, env: Mapping[str, str] | None = None, client: Calla
     answered with another error. ``EXIT_REFUSED``: what was asked cannot be carried out (and argparse's own refusals).
 
     Before any call it refuses, each with one line on stderr: settings it cannot read, a database on another machine
-    without ``--allow-remote``, no content key, a model without a price in ``PRICES``, and a second checker that writes
-    or checks the run itself. Once the run has begun, the report is printed on stdout and written as JSON at
-    ``--report``, however the run ended, and one line on stderr says why it did not finish.
+    without ``--allow-remote``, no content key, a model without a price in ``PRICES``, a second checker that writes or
+    checks the run itself, and a ``--report`` whose folder does not exist. Once the run has begun, the report is
+    printed on stdout and written as JSON at ``--report`` when the run (and its second check) finished, stopped, or
+    ended on an error from OpenAI, and one line on stderr says why it did not finish. Any other error is raised, with
+    no report: what the run stored stays, and the same command continues it.
 
     ``env`` given: the settings come from it alone, and no ``.env`` is opened. ``client`` builds the OpenAI clients,
     called as ``OpenAiClient`` (the default) is, with the content key and the writer and checker models; a test's fake
@@ -469,12 +472,16 @@ def main(argv: list[str], *, env: Mapping[str, str] | None = None, client: Calla
             EXIT_REFUSED,
             f"--second-checker {second} writes or checks the run itself: a second opinion needs another model",
         )
+    report_path: Path = args.report if args.report is not None else Path(f"pilot-{args.run}.json")
+    if not report_path.parent.is_dir():
+        return _end(
+            EXIT_REFUSED, f"--report {report_path} cannot be written: the folder {report_path.parent} is missing"
+        )
     if args.max_usd is None:
         print(NO_LIMIT, file=sys.stderr)
     plan = PilotPlan(
         args.run, args.themes, args.per_theme, args.interests, parallel=args.parallel, notes_only=args.notes_only
     )
-    report_path = args.report if args.report is not None else Path(f"pilot-{plan.run}.json")
     make = OpenAiClient if client is None else client
     return asyncio.run(_command(plan, settings, key, make, limit=args.max_usd, second=second, report_path=report_path))
 
@@ -501,8 +508,18 @@ async def _command(
         stack.push_async_callback(pool.close)
 
         async def record(spend: Spend) -> None:
-            async with pool.connection() as conn:
-                await record_spend(conn, plan.run, spend, _now())
+            try:
+                async with pool.connection() as conn:
+                    await record_spend(conn, plan.run, spend, _now())
+            except Exception:  # the call is paid for: its cost is shown here, as it is stored nowhere
+                log.exception(
+                    "run %s: a %s call to %s cost %s USD, which could not be stored",
+                    plan.run,
+                    spend.step,
+                    spend.model,
+                    spend.cost,
+                )
+                raise
 
         def metered(writer_model: str, checker_model: str, cap: Decimal | None) -> Meter:
             built = make(key, writer_model=writer_model, checker_model=checker_model)

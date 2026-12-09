@@ -124,7 +124,9 @@ PYTHONPATH=src uv run python -m coach.pipeline.pilot --themes a2-past-simple,a2-
   hides only the exercises it loaded itself.
 - Exit codes: 0, everything finished; 1, a setting is missing or OpenAI answered with an error; 2, refused before any
   call (a flag it cannot read, another machine's database, a model without a price, a second checker that is the
-  writer or the checker, a theme or an interest it does not know); 3, stopped at `--max-usd` or by OpenAI's quota.
+  writer or the checker, a `--report` whose folder does not exist, a theme or an interest it does not know); 3,
+  stopped at `--max-usd` or by OpenAI's quota. Any other error ends it with its traceback and no report; what the run
+  stored stays, and the same command continues it.
 
 ## Supabase
 

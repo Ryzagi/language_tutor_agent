@@ -5,8 +5,10 @@ Every test gives ``main`` its own ``env`` and a fake ``client``: no test reads a
 
 import asyncio
 import json
+import logging
+import os
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from decimal import Decimal
 from pathlib import Path
 from typing import Any, NamedTuple
@@ -21,7 +23,7 @@ from coach.content.model import Content, ThemeInfo
 from coach.pipeline import pilot
 from coach.pipeline.candidate import CandidateDraft
 from coach.pipeline.checks import Fit, Flags, Pick, Safe
-from coach.pipeline.pilot import PilotPlan, check_run_name, main, run_pilot
+from coach.pipeline.pilot import PilotPlan, PlanError, check_run_name, main, run_pilot
 from coach.pipeline.report import build_report, render_text, to_json
 from coach.store.db import Pool, open_pool
 from coach.store.notes import set_doubts, set_notes
@@ -31,6 +33,7 @@ from tests.shell.conftest import T0
 
 THEME = "b1-present-perfect"  # B1: an order has four options
 RUN = "pilot-1"
+LOGGER = "coach.pipeline.pilot"
 MODEL = "gpt-5.4"  # the writer's and the checker's: the settings' default
 SECOND = "gpt-5.4-mini"  # the second checker
 KEY = "sk-test-content-key-never-shown"
@@ -63,7 +66,14 @@ class FakeClient(AnsweringAi):
     """Stands in for ``OpenAiClient``, built as the command builds one: the writer steps ask ``writer_model``, the
     others ``checker_model``, and ``closed`` says whether the command closed it."""
 
-    def __init__(self, api_key: str, writer_model: str, checker_model: str, answers: "Answers", usage: Usage) -> None:
+    def __init__(
+        self,
+        api_key: str,
+        writer_model: str,
+        checker_model: str,
+        answers: Callable[[Call], BaseModel | Exception],
+        usage: Usage,
+    ) -> None:
         super().__init__(answers, usage=usage, model=checker_model)
         self.api_key = api_key
         self.writer_model = writer_model
@@ -93,18 +103,25 @@ class Answers:
 
 class Clients:
     """The command's ``client``: each client it builds is a ``FakeClient`` answering from one ``Answers``, each call
-    billed ``usage[model]`` for the client's checker model, or ``USAGE``. Every client built is kept in ``built``."""
+    billed ``usage[model]`` for the client's checker model, or ``USAGE``; a client whose checker model ``failing``
+    names answers every call with that exception. Every client built is kept in ``built``."""
 
     def __init__(
-        self, writes: Sequence[CandidateDraft | Exception] = (), usage: dict[str, Usage] | None = None
+        self,
+        writes: Sequence[CandidateDraft | Exception] = (),
+        usage: dict[str, Usage] | None = None,
+        failing: dict[str, Exception] | None = None,
     ) -> None:
         self.answers = Answers(writes)
         self.usage = usage or {}
+        self.failing = failing or {}
         self.built: list[FakeClient] = []
 
     def __call__(self, api_key: str, *, writer_model: str, checker_model: str) -> FakeClient:
         usage = self.usage.get(checker_model, USAGE)
-        client = FakeClient(api_key, writer_model, checker_model, self.answers, usage)
+        failure = self.failing.get(checker_model)
+        answers = self.answers if failure is None else (lambda call: failure)
+        client = FakeClient(api_key, writer_model, checker_model, answers, usage)
         self.built.append(client)
         return client
 
@@ -223,6 +240,17 @@ def report_at(path: Path) -> dict[str, Any]:
     return data
 
 
+# The guard every pipeline test runs under (tests/pipeline/conftest.py)
+
+
+def test_no_test_can_reach_the_real_env_or_the_real_client(tmp_path):
+    assert pilot.ENV_FILE.is_relative_to(tmp_path) and not pilot.ENV_FILE.exists()
+    assert Path.cwd() == tmp_path  # where a ``.env`` named by a relative path would be looked for
+    assert not [name for name in os.environ if name.startswith("COACH_")]
+    with pytest.raises(AssertionError, match="real OpenAI client"):
+        pilot.OpenAiClient(KEY, writer_model=MODEL, checker_model=MODEL)
+
+
 # Refused before anything
 
 
@@ -247,7 +275,7 @@ def test_a_run_name_that_cannot_be_part_of_a_key_is_refused(capsys, name):
 @pytest.mark.parametrize("name", ["Pilot", "a b", "x~1", "a" * 31, ""])
 async def test_run_pilot_refuses_the_same_names_before_any_call(pool, name):
     ai = AnsweringAi(fair)
-    with pytest.raises(ValueError, match="run"):
+    with pytest.raises(PlanError, match="run"):  # the command catches PlanError, and no other ValueError
         await run_pilot(pool, ai, PilotPlan(name, (THEME,), 1), lambda: T0)
     assert ai.calls == []
 
@@ -319,9 +347,17 @@ def test_a_second_checker_that_writes_or_checks_the_run_is_refused(capsys, chang
     assert len(ran.err.splitlines()) == 1 and ran.out == ""
 
 
+def test_a_report_whose_folder_is_missing_is_refused_before_any_call(capsys, tmp_path):
+    missing = tmp_path / "missing" / "report.json"
+    ran = refused(capsys, args(report=missing), settings(NOWHERE))
+    assert ran.code == 2 and "--report" in ran.err and str(missing.parent) in ran.err
+    assert len(ran.err.splitlines()) == 1 and ran.out == ""
+
+
 async def test_with_env_given_no_dotenv_and_no_process_variable_is_read(pool, tmp_path, monkeypatch, capsys):
-    (tmp_path / ".env").write_text(f"COACH_DATABASE_URL={REMOTE}\nCOACH_OPENAI_CONTENT_KEY=sk-from-dotenv\n")
-    monkeypatch.chdir(tmp_path)  # the working directory's .env is the one the command line reads
+    dotenv = tmp_path / "other.env"  # on top of the guard's: a file that exists, with other values
+    dotenv.write_text(f"COACH_DATABASE_URL={REMOTE}\nCOACH_OPENAI_CONTENT_KEY=sk-from-dotenv\n")
+    monkeypatch.setattr(pilot, "ENV_FILE", dotenv)
     monkeypatch.setenv("COACH_OPENAI_CONTENT_KEY", "sk-from-the-process")
     ran = await command(capsys, args(), settings(dsn_of(pool), COACH_OPENAI_CONTENT_KEY=""), never)
     assert ran.code == 1 and "COACH_OPENAI_CONTENT_KEY" in ran.err  # neither the .env's key nor the process's was seen
@@ -498,10 +534,61 @@ async def test_a_second_checker_that_checked_the_run_before_is_refused_and_the_r
     assert report_at(path)["themes"][0]["accepted"] == 1
 
 
+@pytest.mark.parametrize(
+    "failure, code, named",
+    [
+        (AiOutOfQuota("the quota is used up"), 3, "no quota left"),
+        (AiError("InternalServerError 500", retryable=True), 1, "InternalServerError 500"),
+    ],
+    ids=["quota", "error"],
+)
+async def test_a_second_checker_that_openai_stops_or_fails_still_reports_the_run(
+    pool, info, tmp_path, capsys, failure, code, named
+):
+    path = tmp_path / "report.json"
+    clients = Clients(drafts(info)[:1], failing={SECOND: failure})
+    argv = [*args(report=path, per_theme=1), "--second-checker", SECOND]
+    ran = await command(capsys, argv, settings(dsn_of(pool)), clients)
+    assert ran.code == code
+    last = ran.err.splitlines()[-1]
+    assert last.startswith(f"the second checker {SECOND} ") and named in last and "same command" in last
+    assert "Traceback" not in ran.err
+    assert report_at(path)["themes"][0]["accepted"] == 1  # the run's own work is reported
+    assert [client.closed for client in clients.built] == [True, True]
+    assert await rows(pool, "select id from coach.recheck") == []
+
+
+# A spend that cannot be stored
+
+
+async def test_a_spend_that_cannot_be_stored_is_logged_with_its_cost_and_ends_the_command(
+    pool, info, tmp_path, capsys, caplog, monkeypatch, opened
+):
+    caplog.set_level(logging.INFO, logger=LOGGER)
+
+    async def broken(*args: Any) -> None:
+        raise RuntimeError("the database went away")
+
+    monkeypatch.setattr(pilot, "record_spend", broken)
+    clients = Clients(drafts(info)[:1])
+    path = tmp_path / "report.json"
+    with pytest.raises(RuntimeError, match="went away"):
+        await command(capsys, args(report=path, per_theme=1), settings(dsn_of(pool)), clients)
+    [logged] = [record for record in caplog.records if record.name == LOGGER and record.levelno >= logging.ERROR]
+    cost = cost_usd(USAGE, MODEL)
+    assert logged.getMessage() == f"run {RUN}: a write call to {MODEL} cost {cost} USD, which could not be stored"
+    assert logged.exc_info is not None
+    assert [client.closed for client in clients.built] == [True] and [each.closed for each in opened] == [True]
+    assert not path.exists()  # an error the command does not know ends it without a report
+
+
 # Secrets
 
 
-async def test_nothing_printed_holds_the_key_or_the_connection_string(pool, info, tmp_path, monkeypatch, capsys):
+async def test_nothing_printed_holds_the_key_or_the_connection_string(
+    pool, info, tmp_path, monkeypatch, capsys, caplog
+):
+    caplog.set_level(logging.INFO)  # every logger's lines, as the command line shows them on stderr
     monkeypatch.chdir(tmp_path)  # where a report written by mistake would be found
     dsn = dsn_of(pool)
     first, second, third, fourth, *_ = drafts(info)
@@ -528,5 +615,7 @@ async def test_nothing_printed_holds_the_key_or_the_connection_string(pool, info
     reports = sorted(path.name for path in tmp_path.glob("*.json"))
     assert reports == ["pilot-done.json", "pilot-error.json", "pilot-limit.json", "pilot-quota.json"]
     said += [(tmp_path / name).read_text(encoding="utf-8") for name in reports]
+    assert f"run done, theme {THEME}: " in caplog.text  # the log lines are among what is searched
+    said.append(caplog.text)
     for secret in (KEY, PASSWORD, dsn, REMOTE, TOKEN):
         assert not any(secret in text for text in said), secret
