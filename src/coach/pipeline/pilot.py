@@ -35,6 +35,7 @@ from coach.store.content import get_exercise, load_content
 from coach.store.db import Pool
 from coach.store.notes import NotesError, audit_pending, set_doubts, set_notes, usable_tags
 from coach.store.pipeline import (
+    OWN_STEPS,
     SOLVE_RECHECK,
     StoredOrder,
     add_exercise,
@@ -44,6 +45,7 @@ from coach.store.pipeline import (
     record_attempt,
     record_recheck,
     run_orders,
+    spend_models,
     taken_sentences,
 )
 
@@ -131,12 +133,20 @@ async def second_check(pool: Pool, ai: Ai, run: str, model: str, clock: Callable
 
     Returns ``FINISHED``, or ``BUDGET`` or ``QUOTA`` when ``BudgetReached`` or ``AiOutOfQuota`` stopped it: nothing is
     stored for the exercise whose solve was cut off, so running it again asks about that exercise and those after it,
-    and never about one it has a verdict on. Any other exception is raised. Raises ValueError, before any call, when
-    ``ai`` would ask another model than ``model``."""
+    and never about one it has a verdict on. Any other exception is raised.
+
+    Raises ValueError, before any call, when ``ai`` would ask another model than ``model``, and when ``model`` wrote or
+    checked the run, which its spend shows in a step of ``OWN_STEPS``: a second opinion needs another model, and the
+    report tells the second checker's spend from the run's by its model."""
     asked = ai.model_for(Step.SOLVE)
     if asked != model:
         raise ValueError(f"the second checker is to be {model!r}, but its client would ask {asked!r}")
     async with pool.connection() as conn:
+        if model in await spend_models(conn, run, OWN_STEPS):
+            raise ValueError(
+                f"{model!r} wrote or checked the run {run!r}, so it cannot be its second checker:"
+                " a second opinion needs a model the run did not use"
+            )
         waiting = [await get_exercise(conn, i) for i in await awaiting_recheck(conn, run, model, SOLVE_RECHECK)]
     solved = 0
     for exercise in waiting:

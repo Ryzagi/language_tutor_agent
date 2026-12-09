@@ -32,6 +32,7 @@ from coach.store.content import ContentError, get_exercise, load_content, replac
 from coach.store.db import Conn
 from coach.store.learners import learner_tx
 from coach.store.pipeline import (
+    OWN_STEPS,
     add_exercise,
     awaiting_recheck,
     close_order,
@@ -40,6 +41,7 @@ from coach.store.pipeline import (
     record_recheck,
     record_spend,
     run_orders,
+    spend_models,
     taken_sentences,
 )
 from tests.pipeline.samples import draft_for, info_with_notes, order_for
@@ -396,6 +398,20 @@ async def test_the_exercises_a_run_accepted_await_a_recheck_until_the_model_made
     assert after == [second]  # a failed re-check is a re-check made
     assert by_another == [first]
     assert none == []
+
+
+async def test_the_models_of_a_run_s_spend_are_found_by_step(pool):
+    calls = [(RUN, Step.WRITE, "gpt-5.4"), (RUN, Step.SOLVE, "gpt-5.4-mini"), ("run-2", Step.PAIRWISE, "gpt-5.4-mini")]
+    async with pool.connection() as conn:
+        for run, step, model in calls:
+            await record_spend(conn, run, Spend(step, model, Usage(10, 1), cost_usd(Usage(10, 1), model)), T0)
+        own = await spend_models(conn, RUN, OWN_STEPS)
+        solving = await spend_models(conn, RUN, {Step.SOLVE})
+        none = await spend_models(conn, RUN, ())
+    assert OWN_STEPS == set(Step) - {Step.SOLVE}
+    assert own == {"gpt-5.4"}  # another run's pairwise check is not this run's
+    assert solving == {"gpt-5.4-mini"}
+    assert none == set()
 
 
 async def test_a_key_with_the_version_mark_is_refused(pool, content):

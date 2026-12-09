@@ -18,13 +18,16 @@ from coach.pipeline.free_checks import CODES
 from coach.pipeline.writer import REFUSED
 from coach.store.content import load_content
 from coach.store.db import Conn
-from coach.store.pipeline import COST_STEP, SOLVE_RECHECK
+from coach.store.pipeline import COST_STEP, OWN_STEPS, SOLVE_RECHECK
 
 PER_ACCEPTED_STEP = Decimal("0.0001")  # the cost of one accepted exercise is rounded up to this
+NOTES_STEPS = frozenset({Step.DRAFT, Step.AUDIT})  # the notes' drafting and audit: paid once for a theme
 _FREE = "free:"  # put before a free check's fault code, where the failures are counted
 _PAID_CHECKS = ("solve", "pairwise", "explain", "safety")  # the checks' names, in the order an attempt meets them
 _FAILURES = (*(_FREE + code for code in CODES), *_PAID_CHECKS, REFUSED)  # the order failures are listed in
 _STEPS = tuple(step.value for step in Step)  # the order steps are listed in: that of a run
+_OWN = frozenset(step.value for step in OWN_STEPS)
+_NOTES = frozenset(step.value for step in NOTES_STEPS)
 
 _ORDERS = "select theme_id, status, count(*) as orders from coach.write_order where run = %s group by theme_id, status"
 _ATTEMPTS = (
@@ -32,8 +35,9 @@ _ATTEMPTS = (
     " join coach.write_order o on o.id = a.order_id where o.run = %s"
 )
 _SPEND = (
-    "select step, sum(input_tokens) as input_tokens, sum(cached_tokens) as cached_tokens,"
-    " sum(output_tokens) as output_tokens, sum(cost_usd) as cost_usd from coach.ai_spend where run = %s group by step"
+    "select step, model, sum(input_tokens) as input_tokens, sum(cached_tokens) as cached_tokens,"
+    " sum(output_tokens) as output_tokens, sum(cost_usd) as cost_usd from coach.ai_spend where run = %s"
+    " group by step, model"
 )
 _RECHECKS = (  # the latest re-check by each model of each exercise the run accepted
     "select distinct on (r.model, r.exercise_id) r.model, r.passed, r.at, r.id, e.key from coach.recheck r"
@@ -66,7 +70,10 @@ class Report:
     tokens: Mapping[str, Usage]  # by step
     cost: Mapping[str, Decimal]  # by step, USD
     total_cost: Decimal
-    cost_per_accepted: Decimal | None  # None when nothing was accepted
+    notes_cost: Decimal  # the DRAFT and AUDIT steps: paid once for a theme
+    second_cost: Decimal  # the second checker's calls: the spend of `second_model`
+    writing_cost: Decimal  # the rest: writing and checking the orders
+    cost_per_accepted: Decimal | None  # writing_cost for one accepted exercise; None when nothing was accepted
     second_model: str | None  # the second checker's model, when it ran
     second_checked: int
     second_disagreed: tuple[str, ...]  # the keys of the exercises the second model did not solve
@@ -83,10 +90,15 @@ async def build_report(conn: Conn, run: str, themes: Sequence[str] = ()) -> Repo
     accepted attempt counts nowhere.
 
     The tokens and the cost are summed by step over every call the run paid for: the notes' drafting and audit, the
-    writing and the checks, and the second checker's calls. The cost of one accepted exercise is the run's whole cost
-    shared among its accepted exercises, rounded up to ``PER_ACCEPTED_STEP``. The second checker's numbers are those of
-    the model whose re-checks of the run's exercises are the latest, each exercise counted once, by its latest
-    re-check by that model."""
+    writing and the checks, and the second checker's calls; ``total_cost`` is their sum. It is told apart in three
+    parts: ``notes_cost``, the spend of ``NOTES_STEPS``; ``second_cost``, the spend of the second checker's model; and
+    ``writing_cost``, the rest. The cost of one accepted exercise is ``writing_cost`` shared among the run's accepted
+    exercises, rounded up to ``PER_ACCEPTED_STEP``: the notes are paid once for a theme, and a second checker is only
+    run in the pilot.
+
+    The second checker is a model that re-checked the run's exercises and neither wrote nor checked the run (it has no
+    spend in a step of ``OWN_STEPS``); when more than one did, the one whose re-checks are the latest. Its numbers count
+    each exercise once, by its latest re-check by that model."""
     content = await load_content(conn)
     orders = await _rows(conn, _ORDERS, (run,))
     attempts = await _rows(conn, _ATTEMPTS, (run,))
@@ -94,32 +106,42 @@ async def build_report(conn: Conn, run: str, themes: Sequence[str] = ()) -> Repo
     rechecks = await _rows(conn, _RECHECKS, (run, SOLVE_RECHECK))
     lines = _theme_lines(content, orders, attempts, themes)
     spend.sort(key=lambda row: _rank(_STEPS, row["step"]))
-    tokens = {
-        row["step"]: Usage(
+    tokens: dict[str, Usage] = {}
+    cost: dict[str, Decimal] = {}
+    for row in spend:
+        step = row["step"]
+        used = Usage(
             input_tokens=row["input_tokens"], output_tokens=row["output_tokens"], cached_tokens=row["cached_tokens"]
         )
-        for row in spend
-    }
-    cost: dict[str, Decimal] = {row["step"]: row["cost_usd"] for row in spend}
-    total = sum(cost.values(), Decimal(0)).quantize(COST_STEP)
+        tokens[step] = tokens.get(step, Usage()) + used
+        cost[step] = cost.get(step, Decimal(0)) + row["cost_usd"]
+    own = {row["model"] for row in spend if row["step"] in _OWN}
+    model, checked, disagreed = _second([row for row in rechecks if row["model"] not in own])
+    total = _spent(spend)
+    notes = _spent(row for row in spend if row["step"] in _NOTES)
+    second = _spent(row for row in spend if model is not None and row["model"] == model)
+    writing = total - notes - second
     accepted = sum(line.accepted for line in lines)
-    model, checked, disagreed = _second(rechecks)
     return Report(
-        run,
-        lines,
-        MappingProxyType(tokens),
-        MappingProxyType(cost),
-        total,
-        _share(total, accepted) if accepted else None,
-        model,
-        checked,
-        disagreed,
+        run=run,
+        themes=lines,
+        tokens=MappingProxyType(tokens),
+        cost=MappingProxyType(cost),
+        total_cost=total,
+        notes_cost=notes,
+        second_cost=second,
+        writing_cost=writing,
+        cost_per_accepted=_share(writing, accepted) if accepted else None,
+        second_model=model,
+        second_checked=checked,
+        second_disagreed=disagreed,
     )
 
 
 def render_text(report: Report) -> str:
     """The report as its owner reads it in a terminal, in plain words: a line for every theme, then the failed
-    attempts by what failed them, the tokens and the cost of every step, and the totals."""
+    attempts by what failed them, the tokens and the cost of every step, the cost in its three parts and in all, and
+    the cost of one accepted exercise, for writing and checking only."""
     failures: Counter[str] = Counter()
     for line in report.themes:
         failures.update(line.failures)
@@ -144,10 +166,9 @@ def render_text(report: Report) -> str:
     per = report.cost_per_accepted
     out += [
         "",
-        f"Total cost: {report.total_cost:.6f} USD",
-        "  (every call of the run: the notes' drafting and audit, the writing, the checks and the second checker)",
+        *_money_lines(report),
         f"Accepted exercises: {accepted}",
-        "Cost of one accepted exercise: "
+        "Cost of one accepted exercise, for writing and checking only: "
         + ("none, as no exercise was accepted" if per is None else f"{per} USD, rounded up"),
         _second_line(report),
     ]
@@ -183,6 +204,9 @@ def to_json(report: Report) -> dict[str, Any]:
         },
         "cost": {step: str(cost) for step, cost in report.cost.items()},
         "total_cost": str(report.total_cost),
+        "notes_cost": str(report.notes_cost),
+        "second_cost": str(report.second_cost),
+        "writing_cost": str(report.writing_cost),
         "cost_per_accepted": None if report.cost_per_accepted is None else str(report.cost_per_accepted),
         "second_model": report.second_model,
         "second_checked": report.second_checked,
@@ -256,6 +280,11 @@ def _rank(known: Sequence[str], name: str) -> tuple[int, str]:
     return (known.index(name), "") if name in known else (len(known), name)
 
 
+def _spent(spend: Iterable[Mapping[str, Any]]) -> Decimal:
+    """What the rows of ``spend`` cost together, to the millionth of a dollar the store holds."""
+    return sum((row["cost_usd"] for row in spend), Decimal(0)).quantize(COST_STEP)
+
+
 def _share(total: Decimal, accepted: int) -> Decimal:
     """``total`` shared among ``accepted`` exercises, rounded up to ``PER_ACCEPTED_STEP``: never an underestimate."""
     with localcontext() as context:
@@ -317,6 +346,19 @@ def _step_table(report: Report) -> list[str]:
         ]
     )
     return ["Tokens and cost, by step:", *_table(header, rows, "<>>>>")]
+
+
+def _money_lines(report: Report) -> list[str]:
+    """The run's cost in its three parts and in all, each with what it pays for."""
+    second = "not run" if report.second_model is None else report.second_model
+    parts = [
+        ("notes: drafting and auditing the themes' notes, paid once for a theme", report.notes_cost),
+        ("writing and checking: the writer's attempts at the orders and their checks", report.writing_cost),
+        (f"second checker ({second}): its blind solves of the accepted exercises", report.second_cost),
+        ("total: every call of the run", report.total_cost),
+    ]
+    table = _table(["", ""], [[part, f"{cost:.6f}"] for part, cost in parts], "<>")[1:]
+    return ["Cost in USD:", *("  " + line for line in table)]
 
 
 def _second_line(report: Report) -> str:

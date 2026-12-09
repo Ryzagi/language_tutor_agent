@@ -4,13 +4,14 @@ re-checks of stored exercises; and ``add_exercise``, which puts an accepted exer
 An exercise the pipeline stored has the origin 'pipeline': a content load reads, replaces and hides only exercises of
 its own (origin 'load'), so it never touches one of these, and a load that names one's key is refused."""
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from decimal import ROUND_CEILING, Decimal
 
 from psycopg.types.json import Jsonb
 
+from coach.ai.api import Step
 from coach.ai.meter import Spend
 from coach.content.model import Exercise, ExerciseKind
 from coach.pipeline.candidate import normalise
@@ -21,6 +22,9 @@ from coach.store.db import Conn
 
 COST_STEP = Decimal("0.000001")  # the smallest cost ``coach.ai_spend`` holds: a millionth of a dollar
 SOLVE_RECHECK = "solve"  # the kind of a re-check that solves a stored exercise blind
+# The steps only a run itself calls: a model with spend in one of them wrote or checked the run. A second checker only
+# solves blind, so all its spend is in Step.SOLVE, beside the run's own blind solves.
+OWN_STEPS: frozenset[Step] = frozenset(Step) - {Step.SOLVE}
 
 _INSERT_ORDER = (
     "insert into coach.write_order (run, theme_id, kind, interest, options, mistakes, contrast, created_at)"
@@ -57,6 +61,7 @@ _AWAITING_RECHECK = (
     " (select 1 from coach.recheck r where r.exercise_id = o.exercise_id and r.model = %(model)s"
     " and r.kind = %(kind)s) order by o.exercise_id"
 )
+_SPEND_MODELS = "select distinct model from coach.ai_spend where run = %s and step = any(%s::text[]) order by model"
 
 
 @dataclass(frozen=True)
@@ -203,3 +208,9 @@ async def awaiting_recheck(conn: Conn, run: str, model: str, kind: str) -> list[
     ``model`` yet, passed or not, in id order."""
     found = await (await conn.execute(_AWAITING_RECHECK, {"run": run, "model": model, "kind": kind})).fetchall()
     return [row["exercise_id"] for row in found]
+
+
+async def spend_models(conn: Conn, run: str, steps: Collection[Step]) -> set[str]:
+    """The models ``run`` has spend under in any of ``steps``."""
+    found = await (await conn.execute(_SPEND_MODELS, (run, [step.value for step in steps]))).fetchall()
+    return {row["model"] for row in found}

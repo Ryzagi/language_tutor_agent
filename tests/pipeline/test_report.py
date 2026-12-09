@@ -25,7 +25,15 @@ from coach.pipeline.writer import REFUSED
 from coach.store.content import get_exercise
 from coach.store.db import Pool
 from coach.store.notes import set_doubts, set_notes
-from coach.store.pipeline import add_exercise, close_order, open_orders, record_attempt, record_recheck, record_spend
+from coach.store.pipeline import (
+    OWN_STEPS,
+    add_exercise,
+    close_order,
+    open_orders,
+    record_attempt,
+    record_recheck,
+    record_spend,
+)
 from tests.pipeline.fake_ai import USAGE, AnsweringAi, Call
 from tests.pipeline.samples import draft_for, info_with_notes, notes_for, order_for
 from tests.shell.conftest import T0
@@ -149,8 +157,8 @@ async def test_refusals_lost_sentences_and_every_free_fault_are_counted(pool, co
 
 
 async def test_cost_and_tokens_are_summed_by_step_and_per_accepted_exercise(pool, content):
-    for name in ("Anna", "Boris", "Clara"):
-        await given_order(pool, content, THEME, "accepted", name=name)
+    anna, *_ = [await given_order(pool, content, THEME, "accepted", name=name) for name in ("Anna", "Boris", "Clara")]
+    assert anna.exercise_id is not None
     calls = [
         (Step.DRAFT, FIRST, Usage(2000, 500)),
         (Step.AUDIT, FIRST, Usage(1500, 200)),
@@ -164,6 +172,7 @@ async def test_cost_and_tokens_are_summed_by_step_and_per_accepted_exercise(pool
         for step, model, usage in calls:
             await record_spend(conn, RUN, Spend(step, model, usage, cost_usd(usage, model)), T0)
         await record_spend(conn, "pilot-0", Spend(Step.WRITE, FIRST, USAGE, cost_usd(USAGE, FIRST)), T0)
+        await record_recheck(conn, anna.exercise_id, SECOND, "solve", True, "", T0)
     report = await report_of(pool)
     assert report.tokens == {
         "draft": Usage(2000, 500),
@@ -179,11 +188,18 @@ async def test_cost_and_tokens_are_summed_by_step_and_per_accepted_exercise(pool
     }
     assert list(report.tokens) == list(report.cost) == ["draft", "audit", "write", "solve"]  # in the order of a run
     assert report.total_cost == Decimal("0.04328")
-    assert report.cost_per_accepted == Decimal("0.0145")  # 0.014426...: rounded up, never an underestimate
-    assert all(isinstance(cost, Decimal) for cost in (*report.cost.values(), report.total_cost))
+    assert report.notes_cost == Decimal("0.01925")  # the draft and the audit
+    assert report.second_cost == Decimal("0.00108")  # the second checker's solve, told from the run's by its model
+    assert report.writing_cost == Decimal("0.02295")  # the writing, and the run's own checks
+    assert report.notes_cost + report.second_cost + report.writing_cost == report.total_cost
+    # the writing and checking alone shared among the three exercises, 0.00765, rounded up: never an underestimate
+    assert report.cost_per_accepted == Decimal("0.0077")
+    money = (*report.cost.values(), report.total_cost, report.notes_cost, report.second_cost, report.writing_cost)
+    assert all(isinstance(cost, Decimal) for cost in money)
     data = json.loads(json.dumps(to_json(report)))  # the sums the database gives are JSON-native too
     assert data["tokens"]["write"] == {"input_tokens": 2100, "output_tokens": 700, "cached_tokens": 1600}
-    assert (data["total_cost"], data["cost_per_accepted"]) == ("0.043280", "0.0145")
+    assert (data["total_cost"], data["cost_per_accepted"]) == ("0.043280", "0.0077")
+    assert (data["notes_cost"], data["second_cost"], data["writing_cost"]) == ("0.019250", "0.001080", "0.022950")
 
 
 async def test_nothing_accepted_gives_no_cost_per_exercise(pool, content):
@@ -192,9 +208,11 @@ async def test_nothing_accepted_gives_no_cost_per_exercise(pool, content):
         await record_spend(conn, RUN, Spend(Step.WRITE, FIRST, USAGE, cost_usd(USAGE, FIRST)), T0)
     report = await report_of(pool)
     assert report.total_cost == Decimal("0.001") and report.cost_per_accepted is None
+    assert (report.notes_cost, report.second_cost, report.writing_cost) == (0, 0, Decimal("0.001"))  # no second checker
     assert "no exercise was accepted" in render_text(report)
     empty = await report_of(pool, "no-such-run")
     assert (empty.themes, empty.tokens, empty.cost, empty.total_cost) == ((), {}, {}, Decimal(0))
+    assert (empty.notes_cost, empty.second_cost, empty.writing_cost) == (0, 0, 0)
     assert empty.cost_per_accepted is None and empty.second_model is None
     assert "no exercise was accepted" in render_text(empty)
 
@@ -241,7 +259,10 @@ HAND = Report(  # a report made by hand
     tokens={"draft": Usage(2000, 500), "write": Usage(2100, 700, 1600), "solve": Usage(3600, 120)},
     cost={"draft": Decimal("0.012500"), "write": Decimal("0.015750"), "solve": Decimal("0.008280")},
     total_cost=Decimal("0.036530"),
-    cost_per_accepted=Decimal("0.0034"),
+    notes_cost=Decimal("0.012500"),
+    second_cost=Decimal("0.001080"),
+    writing_cost=Decimal("0.022950"),
+    cost_per_accepted=Decimal("0.0021"),  # 0.022950 / 11, rounded up
     second_model=SECOND,
     second_checked=11,
     second_disagreed=("ai-pilot-1-7", "ai-pilot-1-12"),
@@ -295,9 +316,17 @@ def test_the_text_has_a_line_for_every_theme_and_the_totals():
         [row] = [line for line in lines if line.startswith(f"{step} ")]
         names = ["input tokens", "of them cached", "output tokens", "cost in USD"]
         assert [right(steps, row, name) for name in names] == numbers, step
-    assert "Total cost: 0.036530 USD" in lines
+    start = lines.index("Cost in USD:")
+    parts = lines[start + 1 : start + 5]
+    assert [re.split(r"  +", part.strip()) for part in parts] == [
+        ["notes: drafting and auditing the themes' notes, paid once for a theme", "0.012500"],
+        ["writing and checking: the writer's attempts at the orders and their checks", "0.022950"],
+        [f"second checker ({SECOND}): its blind solves of the accepted exercises", "0.001080"],
+        ["total: every call of the run", "0.036530"],
+    ]
+    assert len({len(part) for part in parts}) == 1  # the amounts aligned on the right
     assert "Accepted exercises: 11" in lines
-    assert "Cost of one accepted exercise: 0.0034 USD, rounded up" in lines
+    assert "Cost of one accepted exercise, for writing and checking only: 0.0021 USD, rounded up" in lines
     [second] = [line for line in lines if line.startswith("Second checker")]
     assert SECOND in second and "11 " in second and "2:" in second and "ai-pilot-1-7, ai-pilot-1-12" in second
     assert not any(dash in text for dash in LONG_DASHES)
@@ -307,6 +336,8 @@ def test_the_text_says_in_words_what_did_not_happen():
     nothing = replace(
         HAND,
         themes=(ThemeLine("c2-subjunctive", "C2", 1, 0, 1, 0, 3, {"solve": 3}, 0, True),),
+        second_cost=Decimal("0.000000"),
+        writing_cost=Decimal("0.024030"),
         cost_per_accepted=None,
         second_model=None,
         second_checked=0,
@@ -314,8 +345,13 @@ def test_the_text_says_in_words_what_did_not_happen():
     )
     lines = render_text(nothing).splitlines()
     assert "Accepted exercises: 0" in lines
-    assert "Cost of one accepted exercise: none, as no exercise was accepted" in lines
+    assert "Cost of one accepted exercise, for writing and checking only: none, as no exercise was accepted" in lines
     assert "Second checker: not run on this run's exercises" in lines
+    [part] = [line for line in lines if line.startswith("  second checker")]
+    assert re.split(r"  +", part.strip()) == [
+        "second checker (not run): its blind solves of the accepted exercises",
+        "0.000000",
+    ]
     solved = render_text(replace(HAND, second_disagreed=())).splitlines()
     assert f"Second checker: {SECOND} checked 11 accepted exercises and solved every one" in solved
     no_failure = render_text(replace(HAND, themes=(HAND.themes[0],))).splitlines()
@@ -340,7 +376,8 @@ def test_the_json_is_json():
     }
     assert data["tokens"]["write"] == {"input_tokens": 2100, "output_tokens": 700, "cached_tokens": 1600}
     assert data["cost"] == {"draft": "0.012500", "write": "0.015750", "solve": "0.008280"}
-    assert (data["total_cost"], data["cost_per_accepted"]) == ("0.036530", "0.0034")
+    assert (data["total_cost"], data["cost_per_accepted"]) == ("0.036530", "0.0021")
+    assert (data["notes_cost"], data["second_cost"], data["writing_cost"]) == ("0.012500", "0.001080", "0.022950")
     assert (data["second_model"], data["second_checked"]) == (SECOND, 11)
     assert data["second_disagreed"] == ["ai-pilot-1-7", "ai-pilot-1-12"]
     none = to_json(replace(HAND, cost_per_accepted=None, second_model=None))
@@ -481,6 +518,42 @@ async def test_a_client_that_would_ask_another_model_is_refused_before_any_call(
     with pytest.raises(ValueError, match=SECOND):
         await second_check(pool, ai, RUN, SECOND, clock)
     assert ai.calls == [] and await rechecks(pool) == []
+
+
+@pytest.mark.parametrize("step", sorted(OWN_STEPS))
+async def test_the_second_checker_refuses_a_model_that_wrote_or_checked_the_run(pool, content, step):
+    await given_order(pool, content, THEME, "accepted")
+    async with pool.connection() as conn:
+        await record_spend(conn, RUN, Spend(step, SECOND, USAGE, cost_usd(USAGE, SECOND)), T0)
+    ai = AnsweringAi(Solver(pool), model=SECOND)
+    with pytest.raises(ValueError, match=f"'{SECOND}' wrote or checked the run '{RUN}'"):
+        await second_check(pool, ai, RUN, SECOND, clock)
+    assert ai.calls == [] and await rechecks(pool) == []
+
+
+async def test_a_model_whose_only_spend_is_blind_solves_may_go_on_as_the_second_checker(pool, content):
+    given = await given_order(pool, content, THEME, "accepted")
+    async with pool.connection() as conn:  # spend of its own, paid by a second check that stopped before a verdict
+        await record_spend(conn, RUN, Spend(Step.SOLVE, SECOND, USAGE, cost_usd(USAGE, SECOND)), T0)
+        await record_spend(conn, "pilot-0", Spend(Step.WRITE, SECOND, USAGE, cost_usd(USAGE, SECOND)), T0)
+    ai = AnsweringAi(Solver(pool), model=SECOND)
+    assert await second_check(pool, ai, RUN, SECOND, clock) == FINISHED  # another run's writing does not count
+    assert await rechecks(pool) == [(given.key, SECOND, "solve", True, "")]
+
+
+async def test_a_model_that_wrote_or_checked_the_run_is_not_its_second_checker(pool, content):
+    anna = await given_order(pool, content, THEME, "accepted", name="Anna")
+    assert anna.exercise_id is not None
+    async with pool.connection() as conn:
+        for step, model in [(Step.WRITE, FIRST), (Step.SOLVE, FIRST), (Step.PAIRWISE, FIRST), (Step.SOLVE, SECOND)]:
+            await record_spend(conn, RUN, Spend(step, model, USAGE, cost_usd(USAGE, model)), T0)
+        await record_recheck(conn, anna.exercise_id, SECOND, "solve", True, "", T0)
+        # a later re-check by the run's own checker, such as one of a learner's report, is no second opinion
+        await record_recheck(conn, anna.exercise_id, FIRST, "solve", False, "picked another", T0 + timedelta(hours=1))
+    report = await report_of(pool)
+    assert second_of(report) == (SECOND, 1, ())
+    assert report.second_cost == cost_usd(USAGE, SECOND)  # its spend alone, not the run's own solves
+    assert report.writing_cost == cost_usd(USAGE, FIRST) * 3
 
 
 async def test_the_report_shows_the_second_model_that_checked_last(pool, content):
