@@ -50,7 +50,7 @@ class _Shape(NamedTuple):
     full_sentence: str
     right: str
     wrong: tuple[str, str, str]  # the first ``options - 1`` are taken
-    translation_ru: str
+    translation_ru: str | None  # given at A0 and A1; None for pick_meaning, whose translation would be its answer
     gloss: str
 
 
@@ -92,7 +92,7 @@ _SHAPES = {
         "She walks to work. — Она ходит на работу пешком.",
         "Она ходит на работу пешком.",
         ("Она идёт на работу сейчас.", "Она ходила на работу пешком.", "Она любит гулять."),
-        "Она ходит на работу пешком.",
+        None,
         "walk — ходить пешком",
     ),
 }
@@ -100,7 +100,8 @@ _SHAPES = {
 
 def draft_for(order: Order, info: ThemeInfo) -> CandidateDraft:
     """A draft that passes the free checks for ``order`` on the theme of ``info``: the right option first, then a
-    wrong option on each of the order's mistakes in turn; a translation at A0 and A1 only, and a gloss."""
+    wrong option on each of the order's mistakes in turn; a translation at A0 and A1 only and never for pick_meaning,
+    and a gloss."""
     shape = _SHAPES[order.kind]
     right = OptionDraft(
         text=shape.right,

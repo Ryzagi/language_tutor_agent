@@ -150,6 +150,15 @@ def test_the_translation_is_asked_for_at_a1_and_forbidden_at_b1(content):
     assert "the remark and the right reply" in reply  # a reply is translated with the remark it answers
 
 
+def test_an_exercise_that_asks_for_a_meaning_has_no_translation_at_any_level(content):
+    """Ruled 2026-12-09: a pick_meaning exercise's options are the Russian meanings, so a translation is its answer."""
+    for level in (Level.A0, Level.A1, Level.B1):
+        info = info_with_notes(content, THEME, level=level)
+        prompt = write_prompt(order_for(info, ExerciseKind.PICK_MEANING), info)
+        assert FORBIDDEN in prompt and ASKED not in prompt and "pick_meaning" in prompt, level
+    assert "pick_meaning" in FAULT_ADVICE["translation"]
+
+
 def test_the_long_dash_is_forbidden_in_english():
     assert all(f'"{dash}"' in WRITE_INSTRUCTIONS for dash in LONG_DASHES)
     assert "English text never holds a long dash" in WRITE_INSTRUCTIONS

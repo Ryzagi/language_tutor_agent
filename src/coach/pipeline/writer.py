@@ -108,8 +108,11 @@ _TRANSLATED: Mapping[ExerciseKind, str] = MappingProxyType(  # what translation_
             'the remark and the right reply together, as a short dialogue on one line, such as "— Ты играешь каждый'
             ' день? — Нет, только по пятницам."'
         ),
-        ExerciseKind.PICK_MEANING: "the English sentence",
     }
+)
+_NO_MEANING_TRANSLATION = (  # ruled 2026-12-09
+    "translation_ru: null. A pick_meaning exercise has no translation at any level: its options are the Russian"
+    " meanings, so a translation would give the answer away."
 )
 
 _MEDICINE = (
@@ -164,8 +167,9 @@ FAULT_ADVICE: Mapping[str, str] = MappingProxyType(  # each code of the free che
             f" explanation line at most {LIMITS['why']}."
         ),
         "translation": (
-            "The translation did not fit the level: at A0 and A1 translation_ru is the Russian translation the prompt"
-            f" asks for, at most {LIMITS['translation']} characters; from A2 it is null."
+            "The translation did not fit the exercise: at A0 and A1 translation_ru is the Russian translation the"
+            f" prompt asks for, at most {LIMITS['translation']} characters; from A2, and in a pick_meaning exercise at"
+            " every level, it is null."
         ),
         "gloss": (
             "The gloss was not in its format: give null, or the English word, a space, a long dash, a space and its"
@@ -264,7 +268,7 @@ where a mistake comes from, but it stays an English line: most of its letters ar
   Each explanation line is at most {LIMITS["why"]} characters and stands on its own under its option. Since the \
 options are mixed, a line never points to another option by its place or letter, and it explains the language, not \
 the learner's choice.
-- translation_ru: as the prompt says for the theme's level.
+- translation_ru: as the prompt says for this exercise.
 - gloss: the one word above the learner's level with its meaning, written as word — значение: the English word, a \
 space, a long dash, a space and its meaning in Russian, such as "shortcut — короткий путь"; at most \
 {LIMITS["gloss"]} characters. null when the exercise has no such word.
@@ -289,8 +293,8 @@ without any of them.
 def write_prompt(order: Order, info: ThemeInfo, avoid: Sequence[str] = (), feedback: Sequence[str] = ()) -> str:
     """What the writer is told about ``order`` on the theme of ``info``: the theme and its rule card, the kind's rule
     and the number of options, the ordered mistakes and no others, the variants both Englishes allow, the contrast
-    forms for a contrast order only, the interest and the translation the level asks for; then the sentences in
-    ``avoid`` and the reasons in ``feedback``, if any, a fault code of ``FAULT_ADVICE`` with its advice.
+    forms for a contrast order only, the interest and the translation the level and the kind ask for; then the
+    sentences in ``avoid`` and the reasons in ``feedback``, if any, a fault code of ``FAULT_ADVICE`` with its advice.
 
     Raises ValueError for an order the theme's notes cannot serve: a theme without notes or another theme than the
     order's, a mistake the notes do not hold, or a contrast order when the notes name no contrast form."""
@@ -409,6 +413,8 @@ def _contrast_lines(forms: tuple[str, ...]) -> list[str]:
 
 
 def _translation_line(kind: ExerciseKind, level: Level) -> str:
+    if kind is ExerciseKind.PICK_MEANING:
+        return _NO_MEANING_TRANSLATION
     if level > Level.A1:
         return "translation_ru: null. From A2 on the learner gets no translation."
     return (

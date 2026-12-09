@@ -9,6 +9,7 @@ import pytest
 from coach.content.demo import demo_exercises, demo_themes
 from coach.content.model import Exercise, ExerciseKind
 from coach.engine.levels import Level
+from coach.pipeline import free_checks
 from coach.pipeline.candidate import GAP, CandidateDraft, OptionDraft, normalise
 from coach.pipeline.free_checks import CODES, LIMITS, faults
 from coach.pipeline.orders import Order
@@ -127,6 +128,16 @@ def test_the_codes_the_module_lists_are_the_table_s_in_its_order():
     assert CODES == TABLE
 
 
+@pytest.mark.parametrize("codes", [CODES[:-1], (*CODES, "new-rule"), (CODES[1], CODES[0], *CODES[2:])])
+def test_rules_and_codes_that_drift_apart_stop_every_check(content, monkeypatch, codes):
+    """A rule judged without its code in CODES, or a code without its rule, would reach the writer without advice."""
+    monkeypatch.setattr(free_checks, "CODES", codes)
+    info = info_with_notes(content, EASY)
+    order = order_for(info)
+    with pytest.raises(RuntimeError, match="CODES"):
+        faults(order, draft_for(order, info), info, set())
+
+
 def test_an_english_explanation_may_quote_russian_but_not_be_russian(content):
     """Ruled 2026-12-09: an English line may quote the Russian word a mistake comes from, as the demo pack does; it
     must still have more Latin letters than Cyrillic ones, and never holds a long dash."""
@@ -162,6 +173,17 @@ def test_a_draft_at_a0_needs_its_translation_and_one_at_b1_must_not_have_one(con
     assert faults(order, translated, b1_at_a1, set()) == []  # the theme's level decides: A1 is the last with one
     assert faults(order, translated, b1_at_a2, set()) == ["translation"]
     assert faults(order, good, b1_at_a2, set()) == []
+
+
+@pytest.mark.parametrize("theme_id", ["a0-to-be", EASY, THEME])
+def test_an_exercise_that_asks_for_a_meaning_has_no_translation_at_any_level(content, theme_id):
+    """Ruled 2026-12-09: a pick_meaning exercise's options are the Russian meanings, so a translation is its answer."""
+    info = info_with_notes(content, theme_id)
+    order = order_for(info, MEANING)
+    good = draft_for(order, info)
+    assert good.translation_ru is None and faults(order, good, info, set()) == []
+    translated = changed(good, translation_ru="Она ходит на работу пешком.")
+    assert faults(order, translated, info, set()) == ["translation"]
 
 
 def test_a_sentence_already_in_stock_is_a_duplicate_whatever_its_case_and_final_stop(content):

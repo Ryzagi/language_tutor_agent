@@ -59,9 +59,12 @@ def faults(order: Order, draft: CandidateDraft, info: ThemeInfo, taken: Collecti
       English line, which may quote a Russian word (ruled 2026-12-09).
     - dash: a text without Cyrillic, and any why_en, holds no long dash.
     - length: the sentence, the options and the explanation lines are within ``LIMITS``.
-    - translation: at A0 and A1 a Russian translation within ``LIMITS``; from A2 none.
+    - translation: at A0 and A1 a Russian translation within ``LIMITS``; from A2 none. A pick_meaning exercise has none
+      at any level: its options are the Russian meanings, so a translation would be its answer (ruled 2026-12-09).
     - gloss: none, or "word — значение" within ``LIMITS``.
-    - duplicate: the normalised full sentence is not in ``taken``."""
+    - duplicate: the normalised full sentence is not in ``taken``.
+
+    Raises RuntimeError when the rules judged here and ``CODES`` have drifted apart."""
     right = [o for o in draft.options if o.right]
     holds = {
         "empty": all(text.strip() for text in (draft.sentence, draft.full_sentence, *_option_lines(draft.options))),
@@ -74,11 +77,13 @@ def faults(order: Order, draft: CandidateDraft, info: ThemeInfo, taken: Collecti
         "script": _script_holds(order.kind, draft),
         "dash": _dash_holds(draft),
         "length": _length_holds(order.kind, draft),
-        "translation": _translation_holds(info.theme.level, draft.translation_ru),
+        "translation": _translation_holds(order.kind, info.theme.level, draft.translation_ru),
         "gloss": _gloss_holds(draft.gloss),
         "duplicate": normalise(draft.full_sentence) not in taken,
     }
-    return [code for code in CODES if not holds[code]]
+    if tuple(holds) != CODES:  # a rule added or dropped here without CODES would reach the writer without its advice
+        raise RuntimeError(f"faults judges {tuple(holds)}, but CODES lists {CODES}")
+    return [code for code, held in holds.items() if not held]
 
 
 def _cyrillic(text: str) -> int:
@@ -145,8 +150,8 @@ def _length_holds(kind: ExerciseKind, draft: CandidateDraft) -> bool:
     )
 
 
-def _translation_holds(level: Level, translation: str | None) -> bool:
-    if level > Level.A1:
+def _translation_holds(kind: ExerciseKind, level: Level, translation: str | None) -> bool:
+    if kind is ExerciseKind.PICK_MEANING or level > Level.A1:
         return translation is None
     return translation is not None and _cyrillic(translation) > 0 and len(translation) <= LIMITS["translation"]
 
