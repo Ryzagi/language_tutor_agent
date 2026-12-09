@@ -1,6 +1,6 @@
 """The adapter from ``Ai`` to OpenAI's Responses API, and the one module that imports ``openai``. A call asks the step's
-model, at the step's reasoning effort, for an answer in the strict JSON schema of the pydantic schema asked for, and
-reads back the answer and the tokens it was billed.
+model, at the step's reasoning effort (the writing's may be chosen for a client), for an answer in the strict JSON
+schema of the pydantic schema asked for, and reads back the answer and the tokens it was billed.
 
 The SDK only sends the schema; this module reads the answer itself, so that an answer that arrived and was billed but
 cannot be used (a refusal, a cut-off answer, nothing or something that does not fit the schema) still says what it
@@ -11,7 +11,7 @@ quote the request."""
 import logging
 from collections.abc import Mapping
 from types import MappingProxyType
-from typing import Any, cast
+from typing import Any, cast, get_args
 
 import openai
 from openai.types.responses import Response
@@ -26,7 +26,20 @@ log = logging.getLogger(__name__)
 # SDK explicitly, so an OPENAI_BASE_URL in the environment cannot send the key anywhere else.
 BASE_URL = "https://api.openai.com/v1"
 
-# The reasoning effort each step asks for: writing gets more thought than checking.
+
+def _strings(form: object) -> frozenset[str]:
+    """The strings a type allows: the values of every ``Literal`` in it, however deeply it is nested."""
+    if isinstance(form, str):
+        return frozenset({form})
+    return frozenset().union(*(_strings(arg) for arg in get_args(form)))
+
+
+# The reasoning efforts a request may ask for, read from the type the installed SDK gives ``reasoning.effort``
+# (openai/types/shared/reasoning_effort.py), so that they follow the SDK as it is updated.
+EFFORTS: frozenset[str] = _strings(ReasoningEffort)
+
+# The reasoning effort each step asks for: writing gets more thought than checking. A client may be given another for
+# writing (``OpenAiClient``'s ``write_effort``).
 EFFORT: Mapping[Step, str] = MappingProxyType(
     {
         Step.DRAFT: "medium",
@@ -53,18 +66,31 @@ class OpenAiClient:
         *,
         writer_model: str,
         checker_model: str,
+        write_effort: str | None = None,
         http_client: Any | None = None,
         timeout: float = 600.0,
         max_retries: int = 2,
     ) -> None:
-        """``http_client`` is an ``httpx2.AsyncClient`` to send through (a test's mock transport); None: the SDK's
-        own. ``timeout`` is in seconds: the SDK's own default, since a writer call that thinks at length can take
-        minutes, and a call cut off by it may still be billed. ``max_retries`` is how often the SDK itself retries a
-        call that failed in a way a retry may mend, after its own back-off, before the error reaches the caller."""
+        """``write_effort`` is the reasoning effort of ``Step.WRITE``, one of ``EFFORTS``; None: ``EFFORT``'s. Every
+        other step keeps its own. Raises ValueError, before anything is built, for an effort the SDK does not know.
+
+        ``http_client`` is an ``httpx2.AsyncClient`` to send through (a test's mock transport); None: the SDK's own.
+        ``timeout`` is in seconds, the longest a call waits for its answer: the SDK's own default, since a writer call
+        that thinks at length can take minutes, and a call cut off by it may still be billed. Connecting waits no
+        longer than the SDK's own default allows, a few seconds, so an address that cannot be reached fails fast.
+        ``max_retries`` is how often the SDK itself retries a call that failed in a way a retry may mend, after its own
+        back-off, before the error reaches the caller."""
+        if write_effort is not None and write_effort not in EFFORTS:
+            raise ValueError(
+                f"the reasoning effort {write_effort!r} is not one the OpenAI SDK knows: {', '.join(sorted(EFFORTS))}"
+            )
         self._writer_model = writer_model
         self._checker_model = checker_model
+        self._effort = {**EFFORT, Step.WRITE: EFFORT[Step.WRITE] if write_effort is None else write_effort}
+        # as the SDK builds its own default (openai/_constants.py): ``timeout`` for each phase but the connection's
+        timeouts = openai.Timeout(timeout, connect=openai.DEFAULT_TIMEOUT.connect)
         self._client = openai.AsyncOpenAI(
-            api_key=api_key, base_url=BASE_URL, timeout=timeout, max_retries=max_retries, http_client=http_client
+            api_key=api_key, base_url=BASE_URL, timeout=timeouts, max_retries=max_retries, http_client=http_client
         )
 
     def __repr__(self) -> str:
@@ -85,7 +111,7 @@ class OpenAiClient:
                 input=prompt,
                 text_format=schema,  # sent as a JSON schema with strict true
                 parse_as=None,  # the SDK does not read the answer: when its own read fails, its error loses the usage
-                reasoning={"effort": cast(ReasoningEffort, EFFORT[step])},
+                reasoning={"effort": cast(ReasoningEffort, self._effort[step])},
             )
         except openai.APIError as error:
             if isinstance(error, openai.APITimeoutError):

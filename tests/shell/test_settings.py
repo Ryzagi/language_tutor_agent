@@ -19,6 +19,7 @@ def test_every_value_is_read_from_the_mapping_given():
         "COACH_OPENAI_CONTENT_KEY": "sk-test-content",
         "COACH_AI_WRITER_MODEL": "writer-x",
         "COACH_AI_CHECKER_MODEL": "checker-y",
+        "COACH_AI_WRITE_EFFORT": "low",
     }
     assert Settings.from_env(env) == Settings(
         TOKEN,
@@ -30,6 +31,7 @@ def test_every_value_is_read_from_the_mapping_given():
         openai_content_key="sk-test-content",
         ai_writer_model="writer-x",
         ai_checker_model="checker-y",
+        ai_write_effort="low",
     )
 
 
@@ -43,6 +45,12 @@ def test_no_content_key_and_gpt_5_4_for_both_models_by_default(value):
     settings = Settings.from_env({**GOOD, **({} if value is None else dict.fromkeys(names, value))})
     assert settings.openai_content_key is None
     assert settings.ai_writer_model == settings.ai_checker_model == "gpt-5.4"
+
+
+@pytest.mark.parametrize("value", [None, ""])  # an empty value counts as unset
+def test_no_write_effort_by_default(value):
+    env = {**GOOD, **({} if value is None else {"COACH_AI_WRITE_EFFORT": value})}
+    assert Settings.from_env(env).ai_write_effort is None  # the adapter's own effort for writing is kept
 
 
 @pytest.mark.parametrize("value", [None, ""])  # an empty value counts as unset

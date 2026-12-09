@@ -42,7 +42,7 @@ TOKEN = "123456:TEST"
 PASSWORD = "s3cret-pw"
 REMOTE = f"postgresql://coach:{PASSWORD}@db.example.invalid:5432/postgres"
 NOWHERE = f"postgresql://coach_owner:{PASSWORD}@127.0.0.1:1/never"  # local, and never reached: refused before
-NO_LIMIT = "no --max-usd: only the OpenAI project's own limit stops this run"
+NO_LIMIT = "no --max-usd and no --max-tokens: only the OpenAI project's own limit stops this run"
 RIGHT = "walks"  # the right option of every fill_gap draft of ``draft_for``
 NAMES = ("Anna", "Boris", "Clara", "Denis", "Elena", "Fedor")  # each sets a draft in a sentence of its own
 CALLS = 8  # the calls of an attempt accepted at a B1 fill_gap order: write, 2 solves, 3 pairwise, explain, safety
@@ -65,19 +65,22 @@ def fair(call: Call) -> BaseModel:
 
 class FakeClient(AnsweringAi):
     """Stands in for ``OpenAiClient``, built as the command builds one: the writer steps ask ``writer_model``, the
-    others ``checker_model``, and ``closed`` says whether the command closed it."""
+    others ``checker_model``; ``write_effort`` is the writer's effort it was given, and ``closed`` says whether the
+    command closed it."""
 
     def __init__(
         self,
         api_key: str,
         writer_model: str,
         checker_model: str,
+        write_effort: str,
         answers: Callable[[Call], BaseModel | Exception],
         usage: Usage,
     ) -> None:
         super().__init__(answers, usage=usage, model=checker_model)
         self.api_key = api_key
         self.writer_model = writer_model
+        self.write_effort = write_effort
         self.closed = False
 
     def model_for(self, step: Step) -> str:
@@ -118,11 +121,11 @@ class Clients:
         self.failing = failing or {}
         self.built: list[FakeClient] = []
 
-    def __call__(self, api_key: str, *, writer_model: str, checker_model: str) -> FakeClient:
+    def __call__(self, api_key: str, *, writer_model: str, checker_model: str, write_effort: str) -> FakeClient:
         usage = self.usage.get(checker_model, USAGE)
         failure = self.failing.get(checker_model)
         answers = self.answers if failure is None else (lambda call: failure)
-        client = FakeClient(api_key, writer_model, checker_model, answers, usage)
+        client = FakeClient(api_key, writer_model, checker_model, write_effort, answers, usage)
         self.built.append(client)
         return client
 
@@ -268,6 +271,34 @@ def test_a_positive_amount_with_at_most_two_decimals_is_a_limit(capsys, value):
     assert ran.code == 1 and "COACH_OPENAI_CONTENT_KEY" in ran.err  # it got past the flags to the settings
 
 
+@pytest.mark.parametrize("value", ["0", "-5", "1.5", "abc"])
+def test_a_token_limit_that_is_not_a_positive_whole_number_is_refused(capsys, value):
+    err = usage_error(capsys, [*args(), "--max-tokens", value])
+    assert "--max-tokens" in err
+
+
+@pytest.mark.parametrize("value", ["1", "250000"])
+def test_a_positive_whole_number_is_a_token_limit(capsys, value):
+    ran = refused(capsys, [*args(), "--max-tokens", value], settings(NOWHERE, COACH_OPENAI_CONTENT_KEY=""))
+    assert ran.code == 1 and "COACH_OPENAI_CONTENT_KEY" in ran.err  # it got past the flags to the settings
+
+
+@pytest.mark.parametrize(
+    "more, changes, named",
+    [
+        (("--write-effort", "extreme"), {}, "--write-effort"),
+        ((), {"COACH_AI_WRITE_EFFORT": "extreme"}, "COACH_AI_WRITE_EFFORT"),
+        (("--write-effort", "extreme"), {"COACH_AI_WRITE_EFFORT": "low"}, "--write-effort"),
+    ],
+    ids=["the-flag", "the-setting", "the-flag-over-a-good-setting"],
+)
+def test_an_unknown_write_effort_is_refused_before_any_call(capsys, monkeypatch, more, changes, named):
+    monkeypatch.setattr(pilot, "open_pool", never)  # refused before the database too
+    ran = refused(capsys, [*args(), *more], settings(NOWHERE, **changes))
+    assert ran.code == 2 and named in ran.err and "'extreme'" in ran.err and "medium" in ran.err  # the ones it knows
+    assert len(ran.err.splitlines()) == 1 and ran.out == ""
+
+
 @pytest.mark.parametrize("name", ["Pilot", "a b", "x~1", "a" * 31, ""])
 def test_a_run_name_that_cannot_be_part_of_a_key_is_refused(capsys, name):
     err = usage_error(capsys, args(run=name))
@@ -389,7 +420,7 @@ async def test_a_run_prints_the_report_and_writes_it_as_json(pool, info, tmp_pat
     ran = await command(capsys, [*args(report=path), "--max-usd", "5"], settings(dsn_of(pool)), clients)
     assert ran.code == 0, ran.err
     async with pool.connection() as conn:
-        report = await build_report(conn, RUN, themes=(THEME,))
+        report = await build_report(conn, RUN, themes=(THEME,), write_effort="medium")  # the default
     assert ran.out == render_text(report)  # stdout holds the report and nothing else
     assert THEME in ran.out
     assert report_at(path) == json.loads(json.dumps(to_json(report)))
@@ -412,6 +443,26 @@ async def test_the_report_goes_to_pilot_run_json_in_the_working_directory(pool, 
     assert (line["theme_id"], line["orders"], line["notes"]) == (THEME, 0, True)
 
 
+@pytest.mark.parametrize(
+    "more, changes, effort",
+    [
+        ((), {}, "medium"),
+        ((), {"COACH_AI_WRITE_EFFORT": "high"}, "high"),
+        (("--write-effort", "low"), {"COACH_AI_WRITE_EFFORT": "high"}, "low"),
+    ],
+    ids=["the-default", "the-setting", "the-flag-over-the-setting"],
+)
+async def test_the_report_names_the_writer_s_effort(pool, info, tmp_path, capsys, more, changes, effort):
+    path = tmp_path / "report.json"
+    clients = Clients(drafts(info)[:1])
+    argv = [*args(report=path, per_theme=1), "--second-checker", SECOND, *more]
+    ran = await command(capsys, argv, settings(dsn_of(pool), **changes), clients)
+    assert ran.code == 0, ran.err
+    assert [client.write_effort for client in clients.built] == [effort, effort]  # the run's client, the second's
+    assert report_at(path)["write_effort"] == effort
+    assert f"Writer's reasoning effort in this command: {effort}" in ran.out.splitlines()
+
+
 async def test_a_run_that_stops_at_the_limit_exits_3_and_still_reports(pool, info, tmp_path, capsys):
     first, second, *_ = drafts(info)
     path = tmp_path / "report.json"
@@ -429,6 +480,24 @@ async def test_a_run_that_stops_at_the_limit_exits_3_and_still_reports(pool, inf
     assert again.code == 0, again.err
     assert await statuses(pool) == ["done", "done"]
     assert report_at(path)["themes"][0]["accepted"] == 2
+
+
+async def test_a_run_that_stops_at_the_token_limit_exits_3_and_says_so(pool, info, tmp_path, capsys):
+    first, second, *_ = drafts(info)
+    path = tmp_path / "report.json"
+    # ten calls of 150 tokens, at 0.001 USD each: the token limit is reached first
+    limited = [*args(report=path), "--parallel", "1", "--max-tokens", "1500", "--max-usd", "5"]
+    clients = Clients([first, second])
+    ran = await command(capsys, limited, settings(dsn_of(pool)), clients)
+    assert ran.code == 3
+    assert len(clients.steps()) == 10  # the first order, then the second's WRITE and first SOLVE
+    assert await statuses(pool) == ["done", "open"]
+    [line] = report_at(path)["themes"]
+    assert (line["accepted"], line["open"]) == (1, 1)
+    assert NO_LIMIT not in ran.err
+    last = ran.err.splitlines()[-1]
+    assert last.startswith(f"run {RUN} stopped at the limit of 1500 tokens that --max-tokens set;")
+    assert "same command" in last and "USD" not in last  # the limit in money was not reached
 
 
 async def test_a_run_that_openai_stops_for_quota_exits_3_and_still_reports(pool, info, tmp_path, capsys):
@@ -503,6 +572,23 @@ async def test_the_second_checker_spends_what_is_left_of_the_limit(pool, info, t
     assert len(second.calls) == 1
     last = ran.err.splitlines()[-1]
     assert SECOND in last and "limit" in last and "same command" in last
+    assert await rows(pool, "select id from coach.recheck") == []
+
+
+@pytest.mark.parametrize(("limit", "calls"), [("1300", 1), ("1200", 0), ("1100", 0)], ids=["some", "none", "below"])
+async def test_the_second_checker_gets_what_is_left_of_the_tokens(pool, info, tmp_path, capsys, limit, calls):
+    # The run's eight calls use 1200 tokens, its last one started at 1050, under each limit: the second checker has 100
+    # tokens left, none, or less than none. One of its calls uses 150, so it makes one call or none and stops; with a
+    # limit of its own it would have made both of its exercise's.
+    clients = Clients(drafts(info)[:1])
+    argv = [*args(report=tmp_path / "r.json", per_theme=1), "--max-tokens", limit, "--second-checker", SECOND]
+    ran = await command(capsys, argv, settings(dsn_of(pool)), clients)
+    assert ran.code == 3
+    run_client, second = clients.built
+    assert len(run_client.calls) == CALLS and len(second.calls) == calls
+    assert NO_LIMIT not in ran.err  # a token limit alone is a limit
+    last = ran.err.splitlines()[-1]
+    assert last.startswith(f"the second checker {SECOND} stopped at the limit of {limit} tokens that --max-tokens set;")
     assert await rows(pool, "select id from coach.recheck") == []
 
 

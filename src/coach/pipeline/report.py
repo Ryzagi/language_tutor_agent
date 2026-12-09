@@ -1,6 +1,8 @@
 """The pilot's report, read from what a run stored: what became of the orders on each theme and of each kind of
 exercise, and what failed their attempts, the tokens and the cost of every step, what one accepted exercise cost, and
-what the second checker found. These numbers are the reason the pilot is run: they replace the design's assumed ones.
+what the second checker found; and, from the command, the writer's reasoning effort it ran with, so that two runs can be
+compared from their reports alone. These numbers are the reason the pilot is run: they replace the design's assumed
+ones.
 
 Money is exact: the costs ``coach.ai_spend`` holds are summed as ``Decimal``s, never as floats. ``render_text`` is
 the report as its owner reads it in a terminal, ``to_json`` the same report as JSON-native data."""
@@ -98,10 +100,12 @@ class Report:
     second_model: str | None  # the second checker's model, when it ran
     second_checked: int
     second_disagreed: tuple[str, ...]  # the keys of the exercises the second model did not solve
+    write_effort: str | None = None  # the writer's reasoning effort in the command that reports; None: not given
 
 
-async def build_report(conn: Conn, run: str, themes: Sequence[str] = ()) -> Report:
-    """The report of ``run``.
+async def build_report(conn: Conn, run: str, themes: Sequence[str] = (), write_effort: str | None = None) -> Report:
+    """The report of ``run``. ``write_effort`` is the writer's reasoning effort in the command that reports, which
+    nothing stores: an earlier command of the same run may have had another.
 
     It has a line for every theme the run has orders on and for every theme of ``themes`` (the plan's: a theme the run
     skipped, or one a notes-only run drafted notes for, has no orders and is still listed), each once, in map order; a
@@ -158,18 +162,22 @@ async def build_report(conn: Conn, run: str, themes: Sequence[str] = ()) -> Repo
         second_model=model,
         second_checked=checked,
         second_disagreed=disagreed,
+        write_effort=write_effort,
     )
 
 
 def render_text(report: Report) -> str:
-    """The report as its owner reads it in a terminal, in plain words: a line for every theme, then for every kind of
-    exercise, the failed attempts by what failed them, the tokens and the cost of every step, the cost in its three
-    parts and in all, with the line that says the costs shown are an upper estimate, and the cost of one accepted
-    exercise, for writing and checking only."""
+    """The report as its owner reads it in a terminal, in plain words: the writer's reasoning effort when the report
+    has it, a line for every theme, then for every kind of exercise, the failed attempts by what failed them, the
+    tokens and the cost of every step, the cost in its three parts and in all, with the line that says the costs shown
+    are an upper estimate, and the cost of one accepted exercise, for writing and checking only."""
     failures: Counter[str] = Counter()
     for line in report.themes:
         failures.update(line.failures)
-    out = [f"Pilot run {report.run}", ""]
+    out = [f"Pilot run {report.run}"]
+    if report.write_effort is not None:
+        out.append(f"Writer's reasoning effort in this command: {report.write_effort}")
+    out.append("")
     if report.themes:
         out += _theme_table(report.themes)
     else:
@@ -211,6 +219,7 @@ def to_json(report: Report) -> dict[str, Any]:
     text's table of tokens and cost by step, row for row; ``tokens`` and ``cost`` are those of each step as stored."""
     return {
         "run": report.run,
+        "write_effort": report.write_effort,
         "themes": [
             {
                 "theme_id": line.theme_id,

@@ -478,6 +478,21 @@ def test_the_json_is_json():
     assert none["cost_per_accepted"] is None and none["second_model"] is None
 
 
+def test_the_writer_s_effort_is_said_when_the_report_is_given_it():
+    lines = render_text(replace(HAND, write_effort="low")).splitlines()
+    assert lines[:3] == [f"Pilot run {RUN}", "Writer's reasoning effort in this command: low", ""]
+    assert to_json(replace(HAND, write_effort="low"))["write_effort"] == "low"
+    assert HAND.write_effort is None  # a report built with no effort, as only a test builds one, says none
+    assert not any("effort" in line for line in render_text(HAND).splitlines())
+    assert to_json(HAND)["write_effort"] is None
+
+
+async def test_build_report_takes_the_effort_the_command_ran_with(pool, content):
+    async with pool.connection() as conn:
+        assert (await build_report(conn, RUN, write_effort="high")).write_effort == "high"
+        assert (await build_report(conn, RUN)).write_effort is None
+
+
 @pytest.mark.parametrize("second", [True, False], ids=["with-a-second-checker", "without"])
 def test_the_json_has_the_step_table_as_the_text_shows_it(second):
     report = HAND if second else replace(HAND, second_model=None, second_cost=Decimal(0), second_tokens=Usage())

@@ -7,6 +7,7 @@ import logging
 import traceback
 
 import httpx2
+import openai
 import pytest
 from openai.types import ErrorObject
 from openai.types.responses import (
@@ -21,7 +22,7 @@ from openai.types.responses.response_usage import InputTokensDetails, OutputToke
 from pydantic import BaseModel
 
 from coach.ai.api import AiError, AiOutOfQuota, AiRefused, Step, Usage
-from coach.ai.openai_client import BASE_URL, EFFORT, OpenAiClient
+from coach.ai.openai_client import BASE_URL, EFFORT, EFFORTS, OpenAiClient
 from coach.pipeline.checks import Flags
 
 KEY = "sk-test-SECRET"
@@ -77,12 +78,12 @@ def failure(
 
 @pytest.fixture
 async def serve():
-    """``serve(*answers)``: a client and the list of the requests it sent. A mock transport records each request and
-    answers it with the next of ``answers``, raising it when it is an exception. The SDK makes no retry, so no test
-    waits on its back-off. Every client is closed after the test."""
+    """``serve(*answers, **options)``: a client built with ``options`` too, and the list of the requests it sent. A
+    mock transport records each request and answers it with the next of ``answers``, raising it when it is an
+    exception. The SDK makes no retry, so no test waits on its back-off. Every client is closed after the test."""
     clients = []
 
-    def serve(*answers):
+    def serve(*answers, **options):
         requests = []
 
         def handle(request):
@@ -93,7 +94,9 @@ async def serve():
             return reply
 
         http = httpx2.AsyncClient(transport=httpx2.MockTransport(handle))
-        client = OpenAiClient(KEY, writer_model="writer-x", checker_model="checker-y", http_client=http, max_retries=0)
+        client = OpenAiClient(
+            KEY, writer_model="writer-x", checker_model="checker-y", http_client=http, max_retries=0, **options
+        )
         clients.append(client)
         return client, requests
 
@@ -153,6 +156,27 @@ async def test_a_check_call_goes_to_the_checker_model(serve):
     }
 
 
+async def test_the_write_step_uses_the_effort_it_was_given_and_other_steps_keep_theirs(serve):
+    client, requests = serve(*[answer(message(text('{"text": "hello"}'))) for _ in Step], write_effort="low")
+    for step in Step:
+        await client.ask(step, "Do it.", "Now.", Note)
+    sent = {step: json.loads(request.content)["reasoning"] for step, request in zip(Step, requests, strict=True)}
+    assert sent == {step: {"effort": "low" if step is Step.WRITE else EFFORT[step]} for step in Step}
+    assert EFFORT[Step.WRITE] == "medium"  # left as it was, for a client built without an effort of its own
+
+
+@pytest.mark.parametrize("effort", ["extreme", "", "Medium"])
+def test_an_effort_the_sdk_does_not_know_is_refused(effort):
+    with pytest.raises(ValueError, match=repr(effort)):
+        OpenAiClient(KEY, writer_model="writer-x", checker_model="checker-y", write_effort=effort)
+
+
+def test_the_efforts_are_the_sdk_s_and_hold_every_step_s_own():
+    assert EFFORTS and all(isinstance(effort, str) for effort in EFFORTS)
+    assert {"low", "medium", "high"} <= EFFORTS
+    assert set(EFFORT.values()) <= EFFORTS  # an SDK that dropped one of them fails here, not at a paid call
+
+
 async def test_the_reply_is_parsed_and_its_usage_mapped(serve):
     client, _ = serve(answer(THOUGHT, message(text('{"text": "hello"}'))))
     reply = await client.ask(Step.WRITE, "Write a note.", "About cats.", Note)
@@ -179,11 +203,13 @@ async def test_the_request_goes_to_openai_whatever_the_environment_names(serve, 
     assert requests[0].url.host == "api.openai.com"
 
 
-async def test_the_sdk_s_own_timeout_is_the_default(serve):
+async def test_the_connect_timeout_is_short_and_the_read_timeout_long(serve):
     client, requests = serve(answer(message(text('{"text": "hello"}'))))
     await client.ask(Step.WRITE, "Write a note.", "About cats.", Note)
-    assert requests[0].extensions["timeout"]["read"] == 600.0  # a long writer call is not cut off at two minutes
+    timeout = requests[0].extensions["timeout"]
+    assert timeout["read"] == 600.0  # a long writer call is not cut off at two minutes
     assert requests[0].headers["x-stainless-read-timeout"] == "600.0"
+    assert timeout["connect"] == openai.DEFAULT_TIMEOUT.connect <= 10  # an unreachable host fails within seconds
 
 
 async def test_a_bad_request_is_an_error_that_a_retry_would_not_mend(serve):

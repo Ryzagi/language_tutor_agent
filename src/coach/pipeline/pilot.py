@@ -13,14 +13,14 @@ while an AI call is awaited.
 ``second_check`` then has a second model blind-solve every exercise the run accepted, each verdict stored as it comes,
 so that it too stops and goes on as a run does.
 
-``python -m coach.pipeline.pilot --themes ID[,ID...] --per-theme N [--max-usd X] [--run NAME] [--interests I[,I...]]
-[--notes-only] [--parallel N] [--second-checker MODEL] [--report PATH] [--allow-remote]`` (``main``) carries out such a
-plan on the database ``COACH_DATABASE_URL`` names, through the OpenAI clients its settings name, read from the process
-environment over a ``.env`` in the working directory: the one place where real money is spent. Every call's cost is
-stored under the run's name, and the report is printed and written as JSON at the end when the run finished, stopped
-or ended on an error from OpenAI, or when the second checker was refused once the run had finished. A plan the run
-cannot carry out ends the command with one line and no report; any other error ends it with its traceback and no
-report."""
+``python -m coach.pipeline.pilot --themes ID[,ID...] --per-theme N [--max-usd X] [--max-tokens N] [--run NAME]
+[--interests I[,I...]] [--notes-only] [--parallel N] [--write-effort EFFORT] [--second-checker MODEL] [--report PATH]
+[--allow-remote]`` (``main``) carries out such a plan on the database ``COACH_DATABASE_URL`` names, through the OpenAI
+clients its settings name, read from the process environment over a ``.env`` in the working directory: the one place
+where real money is spent. Every call's cost is stored under the run's name, and the report is printed and written as
+JSON at the end when the run finished, stopped or ended on an error from OpenAI, or when the second checker was refused
+once the run had finished. A plan the run cannot carry out ends the command with one line and no report; any other
+error ends it with its traceback and no report."""
 
 import argparse
 import asyncio
@@ -31,7 +31,7 @@ import random
 import re
 import sys
 from collections import deque
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from contextlib import AsyncExitStack
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -44,7 +44,7 @@ from psycopg.conninfo import conninfo_to_dict
 
 from coach.ai.api import Ai, AiError, AiOutOfQuota, AiRefused, Step
 from coach.ai.meter import BudgetReached, Meter, Spend
-from coach.ai.openai_client import OpenAiClient
+from coach.ai.openai_client import EFFORT, EFFORTS, OpenAiClient
 from coach.ai.prices import PRICES
 from coach.content.load import LOCAL_HOSTS
 from coach.content.model import INTERESTS, Content, Exercise, ExerciseKind, WriterNotes
@@ -494,31 +494,33 @@ def _order_seed(seed: int, order_id: int) -> int:
 # The command
 
 ENV_FILE = Path(".env")
-NO_LIMIT = "no --max-usd: only the OpenAI project's own limit stops this run"
+NO_LIMIT = "no --max-usd and no --max-tokens: only the OpenAI project's own limit stops this run"
 PRICES_FILE = "src/coach/ai/prices.py"
 EXIT_FAILED = 1  # a setting is missing, or OpenAI answered with an error that is not a stop
 EXIT_REFUSED = 2  # what was asked cannot be carried out, and nothing was asked of OpenAI for it
-EXIT_STOPPED = 3  # the limit or OpenAI's quota stopped it; the same command continues it
+EXIT_STOPPED = 3  # a limit or OpenAI's quota stopped it; the same command continues it
 _AMOUNT = re.compile(r"[0-9]+(\.[0-9]{1,2})?")
+_WHOLE = re.compile(r"[0-9]+")
 
 
 def main(argv: list[str], *, env: Mapping[str, str] | None = None, client: Callable[..., Ai] | None = None) -> int:
     """The command of the module's docstring; returns its exit code. 0: everything finished. ``EXIT_STOPPED``: the run,
-    or its second check, stopped at the limit or for OpenAI's quota. ``EXIT_FAILED``: a setting is missing, or OpenAI
+    or its second check, stopped at a limit or for OpenAI's quota. ``EXIT_FAILED``: a setting is missing, or OpenAI
     answered with another error. ``EXIT_REFUSED``: what was asked cannot be carried out (and argparse's own refusals).
 
     Before any call it refuses, each with one line on stderr and no report: settings it cannot read, a database on
     another machine without ``--allow-remote``, no content key, a model without a price in ``PRICES``, a second
-    checker that writes or checks the run itself, a ``--report`` whose folder does not exist, and a plan the run
-    cannot carry out (a ``PlanError`` from ``run_pilot``). Once the run has begun, the report is printed on stdout and
-    written as JSON at ``--report`` when the run (and its second check) finished, stopped, or ended on an error from
-    OpenAI, and when ``second_check`` refused a second checker that wrote or checked the run (``EXIT_REFUSED``); one
-    line on stderr says why it did not finish. Any other error is raised, with its traceback and no report: what the
-    run stored stays, and the same command continues it.
+    checker that writes or checks the run itself, a writer's reasoning effort the SDK does not know (``--write-effort``,
+    else ``COACH_AI_WRITE_EFFORT``), a ``--report`` whose folder does not exist, and a plan the run cannot carry out (a
+    ``PlanError`` from ``run_pilot``). Once the run has begun, the report is printed on stdout and written as JSON at
+    ``--report`` when the run (and its second check) finished, stopped, or ended on an error from OpenAI, and when
+    ``second_check`` refused a second checker that wrote or checked the run (``EXIT_REFUSED``); one line on stderr says
+    why it did not finish. Any other error is raised, with its traceback and no report: what the run stored stays, and
+    the same command continues it.
 
     ``env`` given: the settings come from it alone, and no ``.env`` is opened. ``client`` builds the OpenAI clients,
-    called as ``OpenAiClient`` (the default) is, with the content key and the writer and checker models; a test's fake
-    takes its place."""
+    called as ``OpenAiClient`` (the default) is, with the content key, the writer and checker models and the writer's
+    effort; a test's fake takes its place."""
     args = _parser().parse_args(argv)
     if env is None:
         env = {**(read_env_file(ENV_FILE) if ENV_FILE.exists() else {}), **os.environ}
@@ -548,18 +550,57 @@ def main(argv: list[str], *, env: Mapping[str, str] | None = None, client: Calla
             EXIT_REFUSED,
             f"--second-checker {second} writes or checks the run itself: a second opinion needs another model",
         )
+    effort, named = settings.ai_write_effort, "COACH_AI_WRITE_EFFORT"
+    if args.write_effort is not None:  # the flag wins over the setting
+        effort, named = args.write_effort, "--write-effort"
+    if effort is not None and effort not in EFFORTS:
+        return _end(
+            EXIT_REFUSED,
+            f"{named} names the reasoning effort {effort!r}, which the OpenAI SDK does not know: it knows"
+            f" {', '.join(sorted(EFFORTS))}",
+        )
     report_path: Path = args.report if args.report is not None else Path(f"pilot-{args.run}.json")
     if not report_path.parent.is_dir():
         return _end(
             EXIT_REFUSED, f"--report {report_path} cannot be written: the folder {report_path.parent} is missing"
         )
-    if args.max_usd is None:
+    limits = _Limits(args.max_usd, args.max_tokens)
+    if limits.usd is None and limits.tokens is None:
         print(NO_LIMIT, file=sys.stderr)
     plan = PilotPlan(
         args.run, args.themes, args.per_theme, args.interests, parallel=args.parallel, notes_only=args.notes_only
     )
     make = OpenAiClient if client is None else client
-    return asyncio.run(_command(plan, settings, key, make, limit=args.max_usd, second=second, report_path=report_path))
+    write_effort = EFFORT[Step.WRITE] if effort is None else effort
+    return asyncio.run(
+        _command(
+            plan, settings, key, make, limits=limits, write_effort=write_effort, second=second, report_path=report_path
+        )
+    )
+
+
+@dataclass(frozen=True)
+class _Limits:
+    """The command's limits, ``--max-usd`` and ``--max-tokens``; None: not given."""
+
+    usd: Decimal | None
+    tokens: int | None
+
+    def left(self, meter: Meter) -> "_Limits":
+        """What is left of each limit once ``meter`` has counted its calls: zero or below once it reached it."""
+        return _Limits(
+            None if self.usd is None else self.usd - meter.spent,
+            None if self.tokens is None else self.tokens - meter.tokens,
+        )
+
+    def reached(self, *meters: Meter) -> list[str]:
+        """Each limit the calls ``meters`` counted have reached together, named as the command's line names it."""
+        named = []
+        if self.usd is not None and sum((meter.spent for meter in meters), Decimal(0)) >= self.usd:
+            named.append(f"the limit of {self.usd} USD that --max-usd set")
+        if self.tokens is not None and sum(meter.tokens for meter in meters) >= self.tokens:
+            named.append(f"the limit of {self.tokens} tokens that --max-tokens set")
+        return named
 
 
 async def _command(
@@ -568,17 +609,18 @@ async def _command(
     key: str,
     make: Callable[..., Ai],
     *,
-    limit: Decimal | None,
+    limits: _Limits,
+    write_effort: str,
     second: str | None,
     report_path: Path,
 ) -> int:
-    """Carry out ``plan`` and then, when it finished, the second check by ``second``, the two under one ``limit``; then
-    print and write the report. Returns the exit code (see ``main``).
+    """Carry out ``plan`` and then, when it finished, the second check by ``second``, the two under the same
+    ``limits``; then print and write the report, which names ``write_effort``. Returns the exit code (see ``main``).
 
-    Each phase asks through a client of its own, built by ``make`` and behind a ``Meter`` that stores every spend under
-    the run's name, each in its own short transaction: the report's totals, the second checker's cost and its guard
-    against a model of the run all read it. The second checker's meter has what the run left of ``limit``. The clients
-    and the pool are closed on every way out."""
+    Each phase asks through a client of its own, built by ``make`` with the writer's effort ``write_effort``, and
+    behind a ``Meter`` that stores every spend under the run's name, each in its own short transaction: the report's
+    totals, the second checker's cost and its guard against a model of the run all read it. The second checker's meter
+    has what the run left of each limit. The clients and the pool are closed on every way out."""
     async with AsyncExitStack() as stack:
         pool = await open_pool(settings.database_url)
         stack.push_async_callback(pool.close)
@@ -597,44 +639,44 @@ async def _command(
                 )
                 raise
 
-        def metered(writer_model: str, checker_model: str, cap: Decimal | None) -> Meter:
-            built = make(key, writer_model=writer_model, checker_model=checker_model)
+        def metered(writer_model: str, checker_model: str, caps: _Limits) -> Meter:
+            built = make(key, writer_model=writer_model, checker_model=checker_model, write_effort=write_effort)
             stack.push_async_callback(_close, built)
-            return Meter(built, cap, record)
+            return Meter(built, caps.usd, record, caps.tokens)
 
-        meter = metered(settings.ai_writer_model, settings.ai_checker_model, limit)
+        meter = metered(settings.ai_writer_model, settings.ai_checker_model, limits)
         try:
-            code, why = _outcome(f"run {plan.run}", await run_pilot(pool, meter, plan, _now), limit)
+            ended = await run_pilot(pool, meter, plan, _now)
+            code, why = _outcome(f"run {plan.run}", ended, limits.reached(meter))
         except PlanError as refused:
             return _end(EXIT_REFUSED, f"the pilot cannot carry out this plan: {refused}")
         except AiError as error:
             code, why = _failed(f"run {plan.run}", error)
         if code == 0 and second is not None:
             who = f"the second checker {second}"
-            left = None if limit is None else limit - meter.spent
+            checker = metered(second, second, limits.left(meter))
             try:
-                code, why = _outcome(
-                    who, await second_check(pool, metered(second, second, left), plan.run, second, _now), limit
-                )
+                ended = await second_check(pool, checker, plan.run, second, _now)
+                code, why = _outcome(who, ended, limits.reached(meter, checker))
             except PlanError as refused:
                 code, why = EXIT_REFUSED, f"{who} cannot check this run: {refused}"
             except AiError as error:
                 code, why = _failed(who, error)
         async with pool.connection() as conn:
-            report = await build_report(conn, plan.run, themes=plan.themes)
+            report = await build_report(conn, plan.run, themes=plan.themes, write_effort=write_effort)
     print(render_text(report), end="")  # first, so that a --report that cannot be written still leaves it shown
     report_path.write_text(json.dumps(to_json(report), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"the report as JSON: {report_path}", file=sys.stderr)
     return code if why is None else _end(code, why)
 
 
-def _outcome(who: str, ended: str, limit: Decimal | None) -> tuple[int, str | None]:
+def _outcome(who: str, ended: str, reached: Sequence[str]) -> tuple[int, str | None]:
     """The exit code for ``who``, the run or the second checker, ending as ``ended``, and the line that says why it did
-    not finish."""
+    not finish; a stop at the limits names those ``reached`` (see ``_Limits.reached``)."""
     if ended == FINISHED:
         return 0, None
     if ended == BUDGET:
-        why = f"{who} stopped at the limit of {limit} USD that --max-usd set; the same command continues it"
+        why = f"{who} stopped at {' and at '.join(reached)}; the same command continues it"
         return EXIT_STOPPED, why + ", and may spend that much again"
     return (
         EXIT_STOPPED,
@@ -677,6 +719,12 @@ def _parser() -> argparse.ArgumentParser:
         "--max-usd", type=_amount, metavar="X", help="stop once this command has spent X USD (default: no limit)"
     )
     parser.add_argument(
+        "--max-tokens",
+        type=_tokens,
+        metavar="N",
+        help="stop once this command's calls have used N tokens, input and output (default: no limit)",
+    )
+    parser.add_argument(
         "--run",
         type=_run_name,
         default="pilot",
@@ -697,6 +745,12 @@ def _parser() -> argparse.ArgumentParser:
         "--parallel", type=int, default=4, metavar="N", help="orders written at the same time (default %(default)s)"
     )
     parser.add_argument(
+        "--write-effort",
+        metavar="EFFORT",
+        help=f"the writer's reasoning effort, one of {', '.join(sorted(EFFORTS))}"
+        f" (default COACH_AI_WRITE_EFFORT, else {EFFORT[Step.WRITE]})",
+    )
+    parser.add_argument(
         "--second-checker", metavar="MODEL", help="then have MODEL blind-solve every exercise the run accepted"
     )
     parser.add_argument("--report", type=Path, metavar="PATH", help="the JSON report's file (default pilot-<run>.json)")
@@ -711,6 +765,13 @@ def _amount(text: str) -> Decimal:
             f"a positive amount of USD with at most two decimals, such as 5 or 2.50, is needed, not {text!r}"
         )
     return Decimal(text)
+
+
+def _tokens(text: str) -> int:
+    """``--max-tokens``: a positive whole number of tokens."""
+    if _WHOLE.fullmatch(text) is None or int(text) <= 0:
+        raise argparse.ArgumentTypeError(f"a positive whole number of tokens, such as 250000, is needed, not {text!r}")
+    return int(text)
 
 
 def _names(text: str) -> tuple[str, ...]:

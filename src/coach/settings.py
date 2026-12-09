@@ -28,6 +28,7 @@ class Settings:
     openai_content_key: str | None = field(default=None, repr=False)  # the content project's key (§20)
     ai_writer_model: str = DEFAULT_AI_MODEL
     ai_checker_model: str = DEFAULT_AI_MODEL
+    ai_write_effort: str | None = None  # the writer's reasoning effort; None: the adapter's own (the pilot checks it)
 
     @classmethod
     def from_env(cls, env: Mapping[str, str]) -> "Settings":
@@ -45,6 +46,7 @@ class Settings:
             openai_content_key=_optional(env, "COACH_OPENAI_CONTENT_KEY"),
             ai_writer_model=_optional(env, "COACH_AI_WRITER_MODEL") or DEFAULT_AI_MODEL,
             ai_checker_model=_optional(env, "COACH_AI_CHECKER_MODEL") or DEFAULT_AI_MODEL,
+            ai_write_effort=_optional(env, "COACH_AI_WRITE_EFFORT"),
         )
 
 

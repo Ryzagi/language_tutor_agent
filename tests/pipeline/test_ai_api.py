@@ -89,7 +89,7 @@ async def test_a_meter_without_a_limit_counts_and_never_refuses():
     meter = Meter(ai, on_spend=on_spend)
     replies = [await meter.ask(Step.SOLVE, "i", "p", Note) for _ in range(3)]
     assert [reply.parsed.text for reply in replies] == ["a", "b", "c"]
-    assert meter.spent == Decimal("7.50") and len(ai.calls) == 3
+    assert meter.spent == Decimal("7.50") and meter.tokens == 3_000_000 and len(ai.calls) == 3
     assert spends == [Spend(Step.SOLVE, "gpt-5.4", Usage(1_000_000, 0), Decimal("2.50"))] * 3
     assert meter.model_for(Step.SOLVE) == "gpt-5.4"
 
@@ -135,6 +135,57 @@ async def test_a_limit_between_two_calls_is_passed_by_one_call_and_no_more():
     with pytest.raises(BudgetReached):
         await meter.ask(Step.WRITE, "i", "p", Note)
     assert len(ai.calls) == 2
+
+
+async def test_a_token_limit_refuses_once_it_is_reached():
+    ai = ScriptedAi(usage=Usage(100, 50))  # 150 tokens a call
+    ai.push(Step.WRITE, Note(text="a"), Note(text="b"), Note(text="c"))
+    meter = Meter(ai, limit_tokens=300)
+    await meter.ask(Step.WRITE, "i", "p", Note)
+    await meter.ask(Step.WRITE, "i", "p", Note)
+    assert meter.tokens == 300
+    with pytest.raises(BudgetReached):
+        await meter.ask(Step.WRITE, "i", "p", Note)
+    assert len(ai.calls) == 2  # the third call never started
+
+
+async def test_cached_input_tokens_count():
+    ai = ScriptedAi(usage=Usage(100, 50, cached_tokens=90))
+    ai.push(Step.SOLVE, Note(text="a"))
+    meter = Meter(ai)
+    await meter.ask(Step.SOLVE, "i", "p", Note)
+    assert meter.tokens == 150  # the 90 cached tokens are 90 of the 100 input tokens: counted once, not left out
+
+
+@pytest.mark.parametrize(
+    ("limit_usd", "limit_tokens", "said"),
+    [
+        (Decimal("0.0005"), 1_000_000, "the limit of 0.0005 USD is reached"),
+        (Decimal(100), 100, "the limit of 100 tokens is reached"),
+    ],
+    ids=["the-money", "the-tokens"],
+)
+async def test_either_limit_stops_the_meter_and_the_error_says_which(limit_usd, limit_tokens, said):
+    ai = ScriptedAi(usage=Usage(100, 50))  # 150 tokens and 0.001 USD a call
+    ai.push(Step.WRITE, Note(text="a"), Note(text="b"))
+    meter = Meter(ai, limit_usd, limit_tokens=limit_tokens)
+    await meter.ask(Step.WRITE, "i", "p", Note)
+    with pytest.raises(BudgetReached) as raised:
+        await meter.ask(Step.WRITE, "i", "p", Note)
+    assert str(raised.value).startswith(said)
+    assert len(ai.calls) == 1
+
+
+async def test_a_billed_failure_counts_its_tokens():
+    ai = ScriptedAi()
+    ai.push(Step.EXPLAIN, AiRefused("no", usage=Usage(100, 50)), AiError("server error", retryable=True))
+    meter = Meter(ai, limit_tokens=1000)
+    with pytest.raises(AiRefused):
+        await meter.ask(Step.EXPLAIN, "i", "p", Note)
+    assert meter.tokens == 150
+    with pytest.raises(AiError):
+        await meter.ask(Step.EXPLAIN, "i", "p", Note)
+    assert meter.tokens == 150  # a failure that was not billed counts no token
 
 
 async def test_a_model_without_a_price_stops_the_meter_before_the_call():

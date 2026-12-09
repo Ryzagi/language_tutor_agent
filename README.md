@@ -37,6 +37,7 @@ The entry points read these variables through `Settings.from_env`:
 | `COACH_OPENAI_CONTENT_KEY` | The OpenAI API key of the content project, the one the exercise writer spends from. | No. Needed only by the pilot command |
 | `COACH_AI_WRITER_MODEL` | The OpenAI model that drafts a theme's notes and writes the exercises. | No, default `gpt-5.4` |
 | `COACH_AI_CHECKER_MODEL` | The OpenAI model for every other step: it audits the notes and checks each exercise. | No, default `gpt-5.4` |
+| `COACH_AI_WRITE_EFFORT` | The reasoning effort the writer model writes each exercise at, one the installed OpenAI SDK knows, such as `low`, `medium` or `high`. The pilot's `--write-effort` wins over it. | No, default `medium` |
 
 With both webhook variables set, the web process receives Telegram's updates by webhook; with neither, it takes them
 by long polling. One without the other stops it at start-up with an error naming the one missing.
@@ -93,21 +94,31 @@ exercise that passes them all joins the stock the bot serves at once; an order w
 
 ```bash
 PYTHONPATH=src uv run python -m coach.pipeline.pilot --themes a2-past-simple,a2-comparatives --per-theme 10 \
-  --max-usd 5 --run a2-first --interests general,tech --second-checker gpt-5.4-mini
+  --max-tokens 250000 --max-usd 5 --run a2-first --interests general,tech --second-checker gpt-5.4-mini
 ```
 
 - **It spends real money** on the OpenAI account of `COACH_OPENAI_CONTENT_KEY`. With `--max-usd X` (a positive amount
-  with at most two decimals) it starts no call once the command has spent X USD, so it never spends more than X plus
-  the calls already in flight. Without `--max-usd` it says so on stderr and runs until the OpenAI project's own limit
-  stops it. Every call is counted at the list price in `src/coach/ai/prices.py` and stored in the database under the
-  run's name; a model without a price there is refused before any call.
-- `--max-usd` counts what one command spends, so running the command again may spend that much again.
-- A run stopped either way, at `--max-usd` or because OpenAI answers that the quota is used up, ends with exit code 3
-  and still prints its report; **the same command continues it**. What was finished is never paid for again, but the
-  attempts in flight when it stopped (up to `--parallel` of them) are paid for again. An error from OpenAI that is no
-  stop (a refused key, the service down) ends it with exit code 1, the report still written; once that is mended, the
-  same command continues the run too. A stop or an error while a theme's notes are being settled stores nothing of
-  them, so the next run starts that theme's notes again and pays for them again.
+  with at most two decimals) it starts no call once the command has spent X USD, and with `--max-tokens N` (a positive
+  whole number) none once the command's calls have used N tokens; given both, whichever is reached first stops it. So
+  it never goes past a limit by more than the calls already in flight. Without either it says so on stderr and runs
+  until the OpenAI project's own limit stops it. Every call is counted at the list price in `src/coach/ai/prices.py`
+  and stored in the database under the run's name; a model without a price there is refused before any call.
+- `--max-tokens` counts the input and output tokens of every call OpenAI billed, a refused or cut-off answer too. The
+  output tokens hold the model's reasoning, and a cached input token counts once, as an input token.
+- `--max-usd` and `--max-tokens` count what one command spends, so running the command again may spend that much
+  again.
+- A run stopped at `--max-usd` or `--max-tokens` (the line on stderr says which), or because OpenAI answers that the
+  quota is used up, ends with exit code 3 and still prints its report; **the same command continues it**. What was
+  finished is never paid for again, but the attempts in flight when it stopped (up to `--parallel` of them) are paid
+  for again. An error from OpenAI that is no stop (a refused key, the service down) ends it with exit code 1, the
+  report still written; once that is mended, the same command continues the run too. A stop or an error while a
+  theme's notes are being settled stores nothing of them, so the next run starts that theme's notes again and pays for
+  them again.
+- `--write-effort EFFORT` is the reasoning effort the writer model writes each exercise at, and wins over
+  `COACH_AI_WRITE_EFFORT`; without either it is `medium`. It must be one the installed OpenAI SDK knows, such as
+  `low`, `medium` or `high`, or the command is refused before any call. Writing is most of a run's cost, as the model
+  reasons at length before each exercise: a lower effort costs less, and the reports of two runs that differ only in
+  it show what the thinking buys. Drafting and auditing the notes, and every check, keep their own effort.
 - Settling a theme's notes takes at most a draft, three audits and two revisions, a call each; a draft or a revision
   whose answer is faulty is asked for once more. Notes already stored are not settled again, except notes whose audit
   never ran and notes stored with a doubt about one of their mistakes (as notes stored before runs settled notes may
@@ -122,13 +133,15 @@ PYTHONPATH=src uv run python -m coach.pipeline.pilot --themes a2-past-simple,a2-
   run one level per run name.
 - `--second-checker MODEL`, once the run has finished, has a second model blind-solve every exercise the run accepted,
   through a client of its own: what the same model checking its own writing misses. It must be another model than the
-  writer's and the checker's, and it spends from what is left of `--max-usd`.
+  writer's and the checker's, and it spends from what is left of `--max-usd` and of `--max-tokens`.
 - The report is printed on stdout and written as JSON to `--report` (default `pilot-<run>.json` in the working
-  directory, which git ignores): what became of the orders and what failed the attempts, in a table by theme and
-  another by exercise kind, the tokens and cost of every step, and the cost in three parts (notes, writing and
-  checking, the second checker). `cost_per_accepted` is the cost of writing and checking alone, shared among the
-  accepted exercises: the notes are paid once for a theme, and the second checker runs only in the pilot. Every cost
-  is an upper estimate: cached input tokens are counted at the full input price, though OpenAI bills them for less.
+  directory, which git ignores): the writer's reasoning effort in this command (`write_effort`), what became of the
+  orders and what failed the attempts, in a table by theme and another by exercise kind, the tokens and cost of every
+  step, and the cost in three parts (notes, writing and checking, the second checker). The effort is the command's
+  own, so a run continued at another effort reports the last one. `cost_per_accepted` is the cost of writing and
+  checking alone, shared among the accepted exercises: the notes are paid once for a theme, and the second checker
+  runs only in the pilot. Every cost is an upper estimate: cached input tokens are counted at the full input price,
+  though OpenAI bills them for less.
 - It writes to the database of `COACH_DATABASE_URL` and refuses any host other than `127.0.0.1` or `localhost` unless
   it is given `--allow-remote`. It reads its settings as the other entry points do, so `COACH_BOT_TOKEN` must be set
   too, though it sends nothing to Telegram.
@@ -136,10 +149,11 @@ PYTHONPATH=src uv run python -m coach.pipeline.pilot --themes a2-past-simple,a2-
   hides only the exercises it loaded itself.
 - Exit codes: 0, everything finished; 1, a setting is missing or OpenAI answered with an error; 2, refused before any
   call, with one line and no report (a flag it cannot read, another machine's database, a model without a price, a
-  second checker that is the writer or the checker, a `--report` whose folder does not exist, a theme or an interest
-  it does not know), or a second checker refused once the run has finished because it wrote or checked this run
-  before, with the run's report written; 3, stopped at `--max-usd` or by OpenAI's quota. Any other error ends it with
-  its traceback and no report; what the run stored stays, and the same command continues it.
+  reasoning effort the SDK does not know, a second checker that is the writer or the checker, a `--report` whose folder
+  does not exist, a theme or an interest it does not know), or a second checker refused once the run has finished
+  because it wrote or checked this run before, with the run's report written; 3, stopped at `--max-usd`, at
+  `--max-tokens` or by OpenAI's quota. Any other error ends it with its traceback and no report; what the run stored
+  stays, and the same command continues it.
 
 ## Supabase
 
