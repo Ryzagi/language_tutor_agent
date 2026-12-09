@@ -1,8 +1,10 @@
 """The demo pack: realistic exercises and placement questions for a try-out in Telegram, on the fixture's map.
 
-Seven writers wrote them as JSON, one file per writer in ``demo_data/``, named by the levels it holds. The files are
-read relative to this module, so the loader works from any working directory. ``tests/shell/test_demo.py`` holds the
-rules every file keeps."""
+Seven writers wrote them as JSON, one file per writer in ``demo_data/``, named by the levels it holds: 20 exercises a
+theme. Two starter files, ``starter_chatting.json`` and ``starter_marvel_rivals.json``, add two exercises a theme in
+the interest each is named for and no placement question; their names sort after the writers' files, so their exercises
+are numbered after the writers' and no key of those changes. The files are read relative to this module, so the loader
+works from any working directory. ``tests/shell/test_demo.py`` holds the rules every file keeps."""
 
 import json
 from collections import Counter

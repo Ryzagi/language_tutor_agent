@@ -1,0 +1,1931 @@
+{
+  "exercises": [
+    {
+      "theme": "a0-to-be",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Here ___ new photo of my cat!",
+      "full": "Here is a new photo of my cat!",
+      "options": [
+        {
+          "text": "is",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Is на месте, но перед одним новым предметом нужен артикль: is a new photo.",
+          "en": "Is is right, but one new thing needs an article: is a new photo."
+        },
+        {
+          "text": "is a",
+          "right": true,
+          "tag": null,
+          "ru": "Фото одно, поэтому is, а перед одним новым предметом нужен артикль a.",
+          "en": "One photo takes is, and one new thing needs the article a."
+        },
+        {
+          "text": "a",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «Вот новое фото» обходится без глагола, но в английском is не пропускают.",
+          "en": "Russian «Вот новое фото» has no verb, but English cannot drop is."
+        }
+      ],
+      "translation_ru": "Вот новое фото моего кота!",
+      "gloss": null
+    },
+    {
+      "theme": "a0-to-be",
+      "kind": "pick_word",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Who ___ on the phone? Is it Dima?",
+      "full": "Who is that on the phone? Is it Dima?",
+      "options": [
+        {
+          "text": "is that",
+          "right": true,
+          "tag": null,
+          "ru": "В вопросе с who глагол is стоит перед that: Who is that?",
+          "en": "In a question with who, is comes before that: Who is that?"
+        },
+        {
+          "text": "that is",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "В вопросе is ставят перед подлежащим, а не после него, как в утверждении.",
+          "en": "In a question is goes before the subject, not after it as in a statement."
+        },
+        {
+          "text": "that",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «Кто это?» без глагола, но в английском вопросе нужен is.",
+          "en": "Russian «Кто это?» has no verb, but the English question needs is."
+        }
+      ],
+      "translation_ru": "Кто это звонит? Это Дима?",
+      "gloss": null
+    },
+    {
+      "theme": "a0-a-an",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Kira is ___ friend from Spain.",
+      "full": "Kira is an online friend from Spain.",
+      "options": [
+        {
+          "text": "a online",
+          "right": false,
+          "tag": "a-for-an",
+          "ru": "Online начинается с гласного звука, поэтому перед ним an, а не a.",
+          "en": "Online starts with a vowel sound, so it takes an, not a."
+        },
+        {
+          "text": "online",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одним человеком нужен артикль; по-русски его нет, но в английском без него нельзя.",
+          "en": "One person needs an article; Russian has none, but English does."
+        },
+        {
+          "text": "an online",
+          "right": true,
+          "tag": null,
+          "ru": "Подруга одна, и online начинается с гласного звука, поэтому an.",
+          "en": "One friend, and online starts with a vowel sound, so an."
+        }
+      ],
+      "translation_ru": "Кира — моя онлайн-подруга из Испании.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-a-an",
+      "kind": "pick_word",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Can I ask you ___ quick question? It's about the party.",
+      "full": "Can I ask you a quick question? It's about the party.",
+      "options": [
+        {
+          "text": "an",
+          "right": false,
+          "tag": "a-for-an",
+          "ru": "An ставят перед гласным звуком, а quick начинается с согласного: a quick question.",
+          "en": "An goes before a vowel sound; quick starts with a consonant: a quick question."
+        },
+        {
+          "text": "the",
+          "right": false,
+          "tag": "the-for-a",
+          "ru": "The — для того, о чём уже знают, а этот вопрос новый, поэтому a.",
+          "en": "The is for something already known; this question is new, so a."
+        },
+        {
+          "text": "a",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос новый и один, а quick начинается с согласного звука: a.",
+          "en": "The question is new and one, and quick starts with a consonant sound: a."
+        }
+      ],
+      "translation_ru": "Можно быстрый вопрос? Он про вечеринку.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-plural-s",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "What's new in the group chat?",
+      "full": "Five new messages and a photo.",
+      "options": [
+        {
+          "text": "Five new message and a photo.",
+          "right": false,
+          "tag": "no-plural-s",
+          "ru": "После five сообщений больше одного, поэтому нужно -s: messages.",
+          "en": "After five there is more than one message, so it needs -s: messages."
+        },
+        {
+          "text": "Five new messages and a photo.",
+          "right": true,
+          "tag": null,
+          "ru": "Сообщений пять, поэтому messages, а фото одно: a photo.",
+          "en": "Five messages, so messages, and one photo: a photo."
+        },
+        {
+          "text": "Five new messages and photo.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одним фото нужен артикль a; по-русски его нет.",
+          "en": "One photo needs the article a, though Russian has none."
+        }
+      ],
+      "translation_ru": "— Что нового в общем чате? — Пять новых сообщений и фото.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-plural-s",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как сказать: «У меня новый телефон и два новых приложения для чата»?",
+      "full": "I have a new phone and two new chat apps.",
+      "options": [
+        {
+          "text": "I have new phone and two new chat apps.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одним телефоном нужен артикль: a new phone.",
+          "en": "One phone needs an article: a new phone."
+        },
+        {
+          "text": "I have a new phone and two new chat apps.",
+          "right": true,
+          "tag": null,
+          "ru": "Телефон один, поэтому a new phone, а приложений два, поэтому apps.",
+          "en": "One phone, so a new phone, and two apps, so apps."
+        },
+        {
+          "text": "I have a new phone and two new chat app.",
+          "right": false,
+          "tag": "no-plural-s",
+          "ru": "После two нужно -s: two apps.",
+          "en": "After two the word needs -s: two apps."
+        }
+      ],
+      "translation_ru": "У меня новый телефон и два новых приложения для чата.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-present-simple",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Ira always ___ with a lot of emojis.",
+      "full": "Ira always writes with a lot of emojis.",
+      "options": [
+        {
+          "text": "write",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Ира — это she, а после she к глаголу добавляется -s: writes.",
+          "en": "Ira is she, and after she the verb takes -s: writes."
+        },
+        {
+          "text": "writing",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "Форма с -ing не стоит без is; о привычке с always нужен Present Simple: writes.",
+          "en": "An -ing form cannot stand without is; a habit with always needs the Present Simple: writes."
+        },
+        {
+          "text": "writes",
+          "right": true,
+          "tag": null,
+          "ru": "Always говорит о привычке, а Ира — это she, поэтому writes.",
+          "en": "Always shows a habit, and Ira is she, so writes."
+        }
+      ],
+      "translation_ru": "Ира всегда пишет с кучей эмодзи.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-present-simple",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Does Nastya know about the party?",
+      "full": "Yes, she knows. It's in the group chat.",
+      "options": [
+        {
+          "text": "Yes, she knows. It's in the group chat.",
+          "right": true,
+          "tag": null,
+          "ru": "После she глагол получает -s: knows, а it's — это it is.",
+          "en": "After she the verb takes -s: knows, and it's is it is."
+        },
+        {
+          "text": "Yes, she know. It's in the group chat.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "После she к глаголу добавляется -s: she knows.",
+          "en": "After she the verb takes -s: she knows."
+        },
+        {
+          "text": "Yes, she knows. It in the group chat.",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «это в чате» без глагола, но в английском нужен is: it's.",
+          "en": "Russian «это в чате» has no verb, but English needs is: it's."
+        }
+      ],
+      "translation_ru": "— Настя знает про вечеринку? — Да, знает. Это написано в общем чате.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-do-questions",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Why ___ in the chat? Is she OK?",
+      "full": "Why doesn't Nina write in the chat? Is she OK?",
+      "options": [
+        {
+          "text": "doesn't Nina write",
+          "right": true,
+          "tag": null,
+          "ru": "В вопросе doesn't стоит перед подлежащим Nina, а write — без -s.",
+          "en": "In a question doesn't comes before the subject Nina, and write has no -s."
+        },
+        {
+          "text": "Nina doesn't write",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "Русский вопрос строится интонацией, а в английском doesn't ставят перед Nina.",
+          "en": "Russian asks with intonation, but English puts doesn't before Nina."
+        },
+        {
+          "text": "don't Nina write",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Нина — это she, поэтому doesn't, а не don't.",
+          "en": "Nina is she, so doesn't, not don't."
+        }
+      ],
+      "translation_ru": "Почему Нина не пишет в чат? С ней всё хорошо?",
+      "gloss": null
+    },
+    {
+      "theme": "a1-do-questions",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как спросить: «Где твой брат находит такие смешные стикеры?»",
+      "full": "Where does your brother find such funny stickers?",
+      "options": [
+        {
+          "text": "Where your brother finds such funny stickers?",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Без does это утверждение, а не вопрос; русский вопрос строится интонацией, английский — через does.",
+          "en": "Without does this is a statement; Russian asks with intonation, English needs does."
+        },
+        {
+          "text": "Where do your brother find such funny stickers?",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Брат — это he, поэтому does, а не do.",
+          "en": "Brother is he, so does, not do."
+        },
+        {
+          "text": "Where does your brother find such funny stickers?",
+          "right": true,
+          "tag": null,
+          "ru": "Брат — это he, поэтому does, а после него глагол без -s: find.",
+          "en": "Brother is he, so does, and after it the verb has no -s: find."
+        }
+      ],
+      "translation_ru": "Где твой брат находит такие смешные стикеры?",
+      "gloss": null
+    },
+    {
+      "theme": "a1-the",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "What's ___ of your new flat? I want to visit you.",
+      "full": "What's the address of your new flat? I want to visit you.",
+      "options": [
+        {
+          "text": "an address",
+          "right": false,
+          "tag": "the-for-a",
+          "ru": "У квартиры один конкретный адрес, поэтому the, а не an.",
+          "en": "The flat has one particular address, so the, not an."
+        },
+        {
+          "text": "the address",
+          "right": true,
+          "tag": null,
+          "ru": "Адрес у квартиры один, и ясно, о каком речь: the.",
+          "en": "The flat has one address, and it is clear which one: the."
+        },
+        {
+          "text": "address",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одним предметом нужен артикль; по-русски «какой адрес» без него.",
+          "en": "One thing needs an article, though Russian has none."
+        }
+      ],
+      "translation_ru": "Какой адрес у твоей новой квартиры? Хочу к тебе в гости.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-the",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как сказать: «Посмотри последнее сообщение в чате»?",
+      "full": "Look at the last message in the chat.",
+      "options": [
+        {
+          "text": "Look at last message in the chat.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед last в значении «последний» нужен the; по-русски артикля нет.",
+          "en": "Last meaning the final one needs the, though Russian has no article."
+        },
+        {
+          "text": "Look at a last message in the chat.",
+          "right": false,
+          "tag": "the-for-a",
+          "ru": "Последнее сообщение может быть только одно, поэтому the, а не a.",
+          "en": "There can be only one last message, so the, not a."
+        },
+        {
+          "text": "Look at the last message in the chat.",
+          "right": true,
+          "tag": null,
+          "ru": "Последнее сообщение одно, поэтому the last message.",
+          "en": "There is only one last message, so the last message."
+        }
+      ],
+      "translation_ru": "Посмотри последнее сообщение в чате.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-there-is",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Today ___ three new people in our group chat.",
+      "full": "Today there are three new people in our group chat.",
+      "options": [
+        {
+          "text": "have",
+          "right": false,
+          "tag": "have-for-there",
+          "ru": "Русское «в чате есть» тянет к have, но о том, что где-то есть, говорят there are.",
+          "en": "Russian «в чате есть» pulls toward have, but to say something is somewhere, use there are."
+        },
+        {
+          "text": "there",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "Без are фраза неполная: there are, а не просто there.",
+          "en": "Without are the sentence is not complete: there are, not just there."
+        },
+        {
+          "text": "there are",
+          "right": true,
+          "tag": null,
+          "ru": "Людей трое, поэтому there are: так говорят, что что-то где-то есть.",
+          "en": "Three people, so there are: this says that something is somewhere."
+        }
+      ],
+      "translation_ru": "Сегодня в нашем общем чате три новых человека.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-there-is",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как спросить: «Сколько стикеров в этом наборе?»",
+      "full": "How many stickers are there in this pack?",
+      "options": [
+        {
+          "text": "How many stickers are there in this pack?",
+          "right": true,
+          "tag": null,
+          "ru": "После how many stickers в вопросе идёт are there.",
+          "en": "After how many stickers the question goes on with are there."
+        },
+        {
+          "text": "How many stickers there are in this pack?",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "В вопросе are ставят перед there: are there.",
+          "en": "In a question are goes before there: are there."
+        },
+        {
+          "text": "How many stickers have in this pack?",
+          "right": false,
+          "tag": "have-for-there",
+          "ru": "Русское «в наборе есть» тянет к have, но нужно are there.",
+          "en": "Russian «в наборе есть» pulls toward have, but English needs are there."
+        }
+      ],
+      "translation_ru": "Сколько стикеров в этом наборе?",
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-simple",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Zoe ___ me a funny photo an hour ago.",
+      "full": "Zoe sent me a funny photo an hour ago.",
+      "options": [
+        {
+          "text": "has sent",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "С ago Present Perfect не ставят: время названо и прошло, нужно sent.",
+          "en": "Ago does not go with the Present Perfect: the time is named and over, so sent."
+        },
+        {
+          "text": "sended",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Send — неправильный глагол, его прошедшая форма sent, а не sended.",
+          "en": "Send is irregular: its past form is sent, not sended."
+        },
+        {
+          "text": "sent",
+          "right": true,
+          "tag": null,
+          "ru": "An hour ago — законченное время в прошлом, поэтому Past Simple: sent.",
+          "en": "An hour ago is a finished past time, so the Past Simple: sent."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-simple",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Why are you so tired today?",
+      "full": "Last night I chatted with Gleb until two.",
+      "options": [
+        {
+          "text": "Last night I chat with Gleb until two.",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Last night — прошлое, поэтому нужна форма прошедшего времени: chatted.",
+          "en": "Last night is in the past, so the verb needs its past form: chatted."
+        },
+        {
+          "text": "Last night I chatted with Gleb until two.",
+          "right": true,
+          "tag": null,
+          "ru": "Last night — законченное время, поэтому Past Simple: chatted.",
+          "en": "Last night is a finished time, so the Past Simple: chatted."
+        },
+        {
+          "text": "Last night I have chatted with Gleb until two.",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "С last night Present Perfect не ставят: нужно chatted.",
+          "en": "Last night does not go with the Present Perfect: use chatted."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-questions",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "What time ___ to bed last night? You replied at 3 a.m.!",
+      "full": "What time did you go to bed last night? You replied at 3 a.m.!",
+      "options": [
+        {
+          "text": "you went",
+          "right": false,
+          "tag": "no-do",
+          "ru": "В вопросе о прошлом нужен did; без него это утверждение, а не вопрос.",
+          "en": "A question about the past needs did; without it this is a statement, not a question."
+        },
+        {
+          "text": "did you go",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос о прошлом: did перед you, а go в базовой форме.",
+          "en": "A past question: did before you, and go in the base form."
+        },
+        {
+          "text": "did you went",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После did глагол в базовой форме: go, а не went.",
+          "en": "After did the verb is in the base form: go, not went."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-questions",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Did Masha reply to your message?",
+      "full": "No, she didn't. Maybe she's busy.",
+      "options": [
+        {
+          "text": "No, she wasn't. Maybe she's busy.",
+          "right": false,
+          "tag": "no-do",
+          "ru": "На вопрос с did коротко отвечают тоже с did: No, she didn't.",
+          "en": "A question with did gets a short answer with did: No, she didn't."
+        },
+        {
+          "text": "No, she doesn't. Maybe she's busy.",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Вопрос о прошлом, поэтому в ответе didn't, а не doesn't.",
+          "en": "The question is about the past, so the answer uses didn't, not doesn't."
+        },
+        {
+          "text": "No, she didn't. Maybe she's busy.",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос задан с did, поэтому короткий ответ — she didn't.",
+          "en": "The question uses did, so the short answer is she didn't."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-comparatives",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Video calls on my new phone ___ than on my old one.",
+      "full": "Video calls on my new phone are better than on my old one.",
+      "options": [
+        {
+          "text": "better",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «звонки лучше» без глагола, но в английском нужен are.",
+          "en": "Russian «звонки лучше» has no verb, but English needs are."
+        },
+        {
+          "text": "are more good",
+          "right": false,
+          "tag": "more-er",
+          "ru": "У good особая форма сравнения: better, а не more good.",
+          "en": "Good has its own comparative: better, not more good."
+        },
+        {
+          "text": "are better",
+          "right": true,
+          "tag": null,
+          "ru": "Звонков много, поэтому are, а good сравнивается через better.",
+          "en": "Calls is plural, so are, and good becomes better."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-comparatives",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Why does your sister always answer first in the chat?",
+      "full": "She types faster than all of us.",
+      "options": [
+        {
+          "text": "She types faster than all of us.",
+          "right": true,
+          "tag": null,
+          "ru": "She — значит types с -s, а fast — короткое слово: faster.",
+          "en": "She takes types with -s, and fast is short: faster."
+        },
+        {
+          "text": "She types more fast than all of us.",
+          "right": false,
+          "tag": "more-er",
+          "ru": "Fast — короткое слово, поэтому faster, а не more fast.",
+          "en": "Fast is a short word, so faster, not more fast."
+        },
+        {
+          "text": "She type faster than all of us.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "После she к глаголу добавляется -s: types.",
+          "en": "After she the verb takes -s: types."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-time-prepositions",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Our group video call ___ Friday at eight.",
+      "full": "Our group video call is on Friday at eight.",
+      "options": [
+        {
+          "text": "is on",
+          "right": true,
+          "tag": null,
+          "ru": "Friday — день, а перед днями ставят on; звонок один, поэтому is.",
+          "en": "Friday is a day, and days take on; there is one call, so is."
+        },
+        {
+          "text": "on",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «созвон в пятницу» без глагола, но в английском нужен is.",
+          "en": "Russian «созвон в пятницу» has no verb, but English needs is."
+        },
+        {
+          "text": "is in",
+          "right": false,
+          "tag": "in-for-on",
+          "ru": "Русское «в пятницу» тянет к in, но перед днём недели ставят on.",
+          "en": "Russian «в пятницу» pulls toward in, but a day of the week takes on."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-time-prepositions",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как сказать: «Я напишу тебе утром»?",
+      "full": "I'll text you in the morning.",
+      "options": [
+        {
+          "text": "I'll text you at the morning.",
+          "right": false,
+          "tag": "in-for-on",
+          "ru": "At — для точного времени, а части дня идут с in: in the morning.",
+          "en": "At is for a clock time; parts of the day take in: in the morning."
+        },
+        {
+          "text": "I'll text you in the morning.",
+          "right": true,
+          "tag": null,
+          "ru": "Части дня идут с in и артиклем: in the morning.",
+          "en": "Parts of the day take in with the article: in the morning."
+        },
+        {
+          "text": "I'll text you in morning.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "В выражении in the morning нужен артикль the.",
+          "en": "The phrase in the morning needs the article the."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-present-perfect",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Vera ___ me three voice messages today, but I can't listen to them at work.",
+      "full": "Vera has sent me three voice messages today, but I can't listen to them at work.",
+      "options": [
+        {
+          "text": "sends",
+          "right": false,
+          "tag": "ps-for-pp",
+          "ru": "Today ещё идёт, и результат есть сейчас, поэтому нужен Present Perfect: has sent.",
+          "en": "Today is not over and the result is there now, so the Present Perfect is needed: has sent."
+        },
+        {
+          "text": "has sent",
+          "right": true,
+          "tag": null,
+          "ru": "Сообщения пришли сегодня, и день ещё идёт: has sent, ведь Vera — это she.",
+          "en": "The messages came today, and the day is not over: has sent, since Vera is she."
+        },
+        {
+          "text": "have sent",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Vera — это she, а с she нужно has, а не have.",
+          "en": "Vera is she, and she takes has, not have."
+        },
+        {
+          "text": "has sended",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Send — неправильный глагол: третья форма sent, а не sended.",
+          "en": "Send is irregular: its past participle is sent, not sended."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-present-perfect",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как сказать: «С 2020 года Лена держит в нашем чате одну и ту же аватарку»?",
+      "full": "Since 2020, Lena has kept the same profile picture in our chat.",
+      "options": [
+        {
+          "text": "Since 2020, Lena have kept the same profile picture in our chat.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Lena — это she, поэтому has kept, а не have kept.",
+          "en": "Lena is she, so has kept, not have kept."
+        },
+        {
+          "text": "Since 2020, Lena has keeped the same profile picture in our chat.",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Keep — неправильный глагол: третья форма kept, а не keeped.",
+          "en": "Keep is irregular: its past participle is kept, not keeped."
+        },
+        {
+          "text": "Since 2020, Lena keeps the same profile picture in our chat.",
+          "right": false,
+          "tag": "ps-for-pp",
+          "ru": "Русское «держит» тянет к Present Simple, но с since и периодом до сейчас нужен Present Perfect.",
+          "en": "Russian «держит» pulls toward the Present Simple, but since and a period up to now need the Present Perfect."
+        },
+        {
+          "text": "Since 2020, Lena has kept the same profile picture in our chat.",
+          "right": true,
+          "tag": null,
+          "ru": "Аватарка та же с 2020 года и до сих пор: since требует Present Perfect, has kept.",
+          "en": "The same picture from 2020 until now: since needs the Present Perfect, has kept."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-perfect-or-past",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как сказать: «Я отправил Мие фото вчера вечером, а она до сих пор не ответила»?",
+      "full": "I sent Mia a photo last night, and she still hasn't replied.",
+      "options": [
+        {
+          "text": "I sent Mia photo last night, and she still hasn't replied.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одним фото нужен артикль: a photo.",
+          "en": "One photo needs an article: a photo."
+        },
+        {
+          "text": "I sent Mia a photo last night, and she still hasn't replied.",
+          "right": true,
+          "tag": null,
+          "ru": "Last night — законченное время, поэтому sent; «до сих пор не ответила» — hasn't replied.",
+          "en": "Last night is a finished time, so sent; still not replied up to now is hasn't replied."
+        },
+        {
+          "text": "I have sent Mia a photo last night, and she still hasn't replied.",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "С last night Present Perfect не ставят: время названо и закончилось, нужно sent.",
+          "en": "Last night is a named, finished time, so the Present Perfect does not fit: sent."
+        },
+        {
+          "text": "I sended Mia a photo last night, and she still hasn't replied.",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Send — неправильный глагол: прошедшая форма sent, а не sended.",
+          "en": "Send is irregular: its past form is sent, not sended."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-perfect-or-past",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Did Oleg call you yesterday?",
+      "full": "Yes, he did. We talked for an hour.",
+      "options": [
+        {
+          "text": "Yes, he has. We talked for an hour.",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "Вопрос о вчерашнем дне, а с законченным временем Present Perfect не ставят: he did.",
+          "en": "The question is about yesterday, a finished time, so not the Present Perfect: he did."
+        },
+        {
+          "text": "Yes, he did. We talk for an hour.",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Разговор был вчера, поэтому нужна форма прошедшего: talked.",
+          "en": "The talk was yesterday, so the verb needs its past form: talked."
+        },
+        {
+          "text": "Yes, he was. We talked for an hour.",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Вопрос задан с did, поэтому короткий ответ тоже с did: he did.",
+          "en": "The question uses did, so the short answer uses did too: he did."
+        },
+        {
+          "text": "Yes, he did. We talked for an hour.",
+          "right": true,
+          "tag": null,
+          "ru": "Yesterday — законченное время: ответ he did и Past Simple talked.",
+          "en": "Yesterday is a finished time: the answer is he did, and talked is the Past Simple."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-first-conditional",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "If my phone ___ before our call, I'll join from my laptop.",
+      "full": "If my phone dies before our call, I'll join from my laptop.",
+      "options": [
+        {
+          "text": "will die",
+          "right": false,
+          "tag": "will-after-if",
+          "ru": "Русское «если сядет» — будущее, но после if ставят настоящее время: dies.",
+          "en": "Russian uses the future here, but after if English uses the present: dies."
+        },
+        {
+          "text": "dies",
+          "right": true,
+          "tag": null,
+          "ru": "После if — настоящее время, а phone — это it: dies.",
+          "en": "After if the present is used, and phone is it: dies."
+        },
+        {
+          "text": "would die",
+          "right": false,
+          "tag": "would-in-if",
+          "ru": "Would не ставят в часть с if; о реальном будущем там нужно dies.",
+          "en": "Would does not go in the if part; for a real future it takes dies."
+        },
+        {
+          "text": "die",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Телефон — это it, поэтому к глаголу нужно -s: dies.",
+          "en": "Phone is it, so the verb needs -s: dies."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "die — здесь: разрядиться (о телефоне)"
+    },
+    {
+      "theme": "b1-first-conditional",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Can we talk tonight?",
+      "full": "Sure, if I'm not too tired, I'll call you.",
+      "options": [
+        {
+          "text": "Sure, if I wouldn't be too tired, I'll call you.",
+          "right": false,
+          "tag": "would-in-if",
+          "ru": "Would не ставят в часть с if; для реального будущего там нужно настоящее время: I'm not.",
+          "en": "Would does not go in the if part; for a real future it takes the present: I'm not."
+        },
+        {
+          "text": "Sure, if I won't be too tired, I'll call you.",
+          "right": false,
+          "tag": "will-after-if",
+          "ru": "Русское «если не буду» тянет к will, но после if ставят настоящее время: if I'm not.",
+          "en": "Russian uses the future here, but after if English uses the present: if I'm not."
+        },
+        {
+          "text": "Sure, if I not too tired, I'll call you.",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "Без am фраза неполная: tired — состояние, нужно I'm not.",
+          "en": "Without am the clause is not complete: tired is a state, so I'm not."
+        },
+        {
+          "text": "Sure, if I'm not too tired, I'll call you.",
+          "right": true,
+          "tag": null,
+          "ru": "После if — настоящее время (I'm not), а will — в другой части: I'll call.",
+          "en": "After if the present is used (I'm not), and will goes in the other part: I'll call."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-passive",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "The photos from Rita's party ___ to the group chat last night.",
+      "full": "The photos from Rita's party were sent to the group chat last night.",
+      "options": [
+        {
+          "text": "sent",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "Фото не отправляли сами себя: в пассиве нужен be, were sent.",
+          "en": "The photos did not send anything: the passive needs be, were sent."
+        },
+        {
+          "text": "were sent",
+          "right": true,
+          "tag": null,
+          "ru": "Фото отправил кто-то другой, это пассив: were + третья форма sent.",
+          "en": "Someone else sent the photos, so it is the passive: were + past participle sent."
+        },
+        {
+          "text": "have been sent",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "С last night Present Perfect не ставят: нужно were sent.",
+          "en": "Last night is a finished time, so not the Present Perfect: were sent."
+        },
+        {
+          "text": "were send",
+          "right": false,
+          "tag": "past-form",
+          "ru": "В пассиве после were нужна третья форма: sent, а не send.",
+          "en": "In the passive, were needs the past participle: sent, not send."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-passive",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как сказать: «Наш общий чат создали три года назад»?",
+      "full": "Our group chat was created three years ago.",
+      "options": [
+        {
+          "text": "Our group chat has been created three years ago.",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "С ago Present Perfect не ставят: нужно was created.",
+          "en": "Ago does not go with the Present Perfect: use was created."
+        },
+        {
+          "text": "Our group chat was create three years ago.",
+          "right": false,
+          "tag": "past-form",
+          "ru": "В пассиве после was нужна третья форма: created.",
+          "en": "In the passive, was needs the past participle: created."
+        },
+        {
+          "text": "Our group chat was created three years ago.",
+          "right": true,
+          "tag": null,
+          "ru": "Чат создал кто-то, и было это давно: пассив в прошлом, was created.",
+          "en": "Someone created the chat in the past: the past passive, was created."
+        },
+        {
+          "text": "Our group chat created three years ago.",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "По-русски «чат создали» без be, но в английском пассиве нужен was.",
+          "en": "Russian has no be here, but the English passive needs was."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-used-to",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "When we were at school, Ilya and I ___ notes in class; now we just text.",
+      "full": "When we were at school, Ilya and I used to pass notes in class; now we just text.",
+      "options": [
+        {
+          "text": "pass",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Речь о школьных годах, это прошлое: настоящее время pass здесь не подходит.",
+          "en": "This is about school years, the past: the present form pass does not fit."
+        },
+        {
+          "text": "have passed",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "When we were at school — законченное время, Present Perfect с ним не ставят.",
+          "en": "When we were at school is a finished time, so the Present Perfect does not fit."
+        },
+        {
+          "text": "used to pass",
+          "right": true,
+          "tag": null,
+          "ru": "Привычка из прошлого, которой больше нет (now we just text): used to pass.",
+          "en": "A past habit that is gone now (now we just text): used to pass."
+        },
+        {
+          "text": "use to pass",
+          "right": false,
+          "tag": "used-to-now",
+          "ru": "В утверждении форма всегда used to, с -d на конце.",
+          "en": "In a statement the form is always used to, with -d."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-used-to",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Who is Ksenia in your group chat?",
+      "full": "We used to be in the same class years ago.",
+      "options": [
+        {
+          "text": "We used to in the same class years ago.",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "Про состояние в прошлом говорят used to be; без be фраза неполная.",
+          "en": "A past state is used to be; without be the sentence is not complete."
+        },
+        {
+          "text": "We used to be in the same class years ago.",
+          "right": true,
+          "tag": null,
+          "ru": "Это было раньше, а теперь нет: used to be.",
+          "en": "It was true before but not now: used to be."
+        },
+        {
+          "text": "We use to be in the same class years ago.",
+          "right": false,
+          "tag": "used-to-now",
+          "ru": "В утверждении о прошлом форма used to, с -d.",
+          "en": "In a statement about the past the form is used to, with -d."
+        },
+        {
+          "text": "We have been in the same class years ago.",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "С years ago Present Perfect не ставят: нужно used to be.",
+          "en": "Years ago does not go with the Present Perfect: use used to be."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-verb-patterns",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "These days Mila ___ voice messages instead of texts.",
+      "full": "These days Mila keeps sending voice messages instead of texts.",
+      "options": [
+        {
+          "text": "keeps to send",
+          "right": false,
+          "tag": "to-after-enjoy",
+          "ru": "После keep в значении «продолжать» идёт -ing, а не to: keeps sending.",
+          "en": "Keep meaning continue is followed by -ing, not to: keeps sending."
+        },
+        {
+          "text": "used to send",
+          "right": false,
+          "tag": "used-to-now",
+          "ru": "These days — это сейчас, а used to говорит только о прошлом.",
+          "en": "These days means now, but used to is only about the past."
+        },
+        {
+          "text": "keeps sending",
+          "right": true,
+          "tag": null,
+          "ru": "Keep в значении «всё время» требует -ing, а Mila — это she: keeps sending.",
+          "en": "Keep meaning again and again takes -ing, and Mila is she: keeps sending."
+        },
+        {
+          "text": "keep sending",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Mila — это she, поэтому к глаголу нужно -s: keeps.",
+          "en": "Mila is she, so the verb needs -s: keeps."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-verb-patterns",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Should we call Dima or just text him?",
+      "full": "Let's text. Dima avoids talking on the phone.",
+      "options": [
+        {
+          "text": "Let's text. Dima avoid talking on the phone.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Dima — это he, поэтому к глаголу нужно -s: avoids.",
+          "en": "Dima is he, so the verb needs -s: avoids."
+        },
+        {
+          "text": "Let's text. Dima avoids talking on the phone.",
+          "right": true,
+          "tag": null,
+          "ru": "После avoid идёт -ing: avoids talking.",
+          "en": "Avoid is followed by -ing: avoids talking."
+        },
+        {
+          "text": "Let's text. Dima used to avoid talking on the phone.",
+          "right": false,
+          "tag": "used-to-now",
+          "ru": "Used to значит, что сейчас уже не так; а совет писать говорит о том, что сейчас.",
+          "en": "Used to means it is no longer true, but the advice to text is about now."
+        },
+        {
+          "text": "Let's text. Dima avoids to talk on the phone.",
+          "right": false,
+          "tag": "to-after-enjoy",
+          "ru": "Русский инфинитив тянет к to, но после avoid нужно -ing: avoids talking.",
+          "en": "The Russian infinitive pulls toward to, but avoid takes -ing: avoids talking."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-relative-clauses",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "I have a friend ___ in Canada, so we chat at strange hours.",
+      "full": "I have a friend who lives in Canada, so we chat at strange hours.",
+      "options": [
+        {
+          "text": "who living",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "Без is форма с -ing не работает; здесь нужно who lives.",
+          "en": "Without is the -ing form does not work; this needs who lives."
+        },
+        {
+          "text": "who live",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Who здесь заменяет a friend, то есть he или she, поэтому lives с -s.",
+          "en": "Who stands for a friend, he or she, so lives with -s."
+        },
+        {
+          "text": "which lives",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "Which — о вещах, а друг — человек, поэтому who.",
+          "en": "Which is for things, and a friend is a person, so who."
+        },
+        {
+          "text": "who lives",
+          "right": true,
+          "tag": null,
+          "ru": "Who — о людях, а после него глагол с -s, ведь друг один: who lives.",
+          "en": "Who is for people, and the verb after it takes -s for one friend: who lives."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-relative-clauses",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Who is Gosha?",
+      "full": "He's the guy whose cat always joins our video calls.",
+      "options": [
+        {
+          "text": "He's the guy whose cat always joins our video calls.",
+          "right": true,
+          "tag": null,
+          "ru": "Whose значит «чей, у которого»: the guy whose cat.",
+          "en": "Whose shows belonging: the guy whose cat."
+        },
+        {
+          "text": "He's the guy who's cat always joins our video calls.",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "Who's — это who is, а здесь нужно «у которого»: whose.",
+          "en": "Who's means who is; this needs whose."
+        },
+        {
+          "text": "He the guy whose cat always joins our video calls.",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «Он — тот парень» без глагола, но в английском нужен is: he's.",
+          "en": "Russian has no verb here, but English needs is: he's."
+        },
+        {
+          "text": "He's the guy whose cat always join our video calls.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Кот один, это it, поэтому к глаголу нужно -s: joins.",
+          "en": "One cat is it, so the verb needs -s: joins."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b2-third-conditional",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "If you ___ me in the group chat, I would have come to the party.",
+      "full": "If you had told me in the group chat, I would have come to the party.",
+      "options": [
+        {
+          "text": "would have told",
+          "right": false,
+          "tag": "would-in-if",
+          "ru": "Would не ставят в часть с if, хотя по-русски «бы» есть в обеих частях: had told.",
+          "en": "Would does not go in the if part, although Russian has «бы» in both: had told."
+        },
+        {
+          "text": "had told",
+          "right": true,
+          "tag": null,
+          "ru": "Прошлое, которое уже не изменить: в части с if — had + третья форма, had told.",
+          "en": "A past that cannot change: the if part takes had + past participle, had told."
+        },
+        {
+          "text": "will tell",
+          "right": false,
+          "tag": "will-after-if",
+          "ru": "Will после if не ставят, а здесь речь о прошлом: had told.",
+          "en": "Will does not go after if, and this is about the past: had told."
+        },
+        {
+          "text": "have told",
+          "right": false,
+          "tag": "mixed-tense",
+          "ru": "Present Perfect не передаёт нереальное прошлое; в части с if нужно had told.",
+          "en": "The Present Perfect cannot show an unreal past; the if part needs had told."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b2-third-conditional",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Why didn't you join the call yesterday?",
+      "full": "If I had known about it, I would have joined.",
+      "options": [
+        {
+          "text": "If I will know about it, I would have joined.",
+          "right": false,
+          "tag": "will-after-if",
+          "ru": "Will после if не ставят, а речь о прошлом: had known.",
+          "en": "Will does not go after if, and this is about the past: had known."
+        },
+        {
+          "text": "If I have known about it, I would have joined.",
+          "right": false,
+          "tag": "mixed-tense",
+          "ru": "Present Perfect не передаёт нереальное прошлое; в части с if нужно had known.",
+          "en": "The Present Perfect cannot show an unreal past; the if part needs had known."
+        },
+        {
+          "text": "If I would have known about it, I would have joined.",
+          "right": false,
+          "tag": "would-in-if",
+          "ru": "Would не ставят в часть с if, даже когда по-русски «если бы я знал».",
+          "en": "Would does not go in the if part, even when Russian says «если бы я знал»."
+        },
+        {
+          "text": "If I had known about it, I would have joined.",
+          "right": true,
+          "tag": null,
+          "ru": "Не знал вчера и не присоединился: had known в части с if, would have joined в другой.",
+          "en": "Did not know yesterday and did not join: had known in the if part, would have joined in the other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b2-reported-speech",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Kai asked me why ___ late for the call yesterday.",
+      "full": "Kai asked me why I was late for the call yesterday.",
+      "options": [
+        {
+          "text": "I have been",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "Звонок был вчера, это законченное время: Present Perfect здесь не подходит, нужно I was.",
+          "en": "The call was yesterday, a finished time: the Present Perfect does not fit, so I was."
+        },
+        {
+          "text": "I am",
+          "right": false,
+          "tag": "no-backshift",
+          "ru": "После asked время сдвигается назад: am становится was, хотя по-русски «почему я опаздываю».",
+          "en": "After asked the tense moves back: am becomes was, although Russian keeps the present."
+        },
+        {
+          "text": "was I",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "В пересказанном вопросе порядок слов как в утверждении: why I was.",
+          "en": "A reported question keeps statement word order: why I was."
+        },
+        {
+          "text": "I was",
+          "right": true,
+          "tag": null,
+          "ru": "Пересказанный вопрос: прямой порядок слов и время на шаг назад, why I was.",
+          "en": "A reported question: statement word order and the tense moved back, why I was."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b2-reported-speech",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как сказать: «Вчера во время звонка Ира спросила, где я»?",
+      "full": "During the call yesterday, Ira asked me where I was.",
+      "options": [
+        {
+          "text": "During the call yesterday, Ira asked me where I was.",
+          "right": true,
+          "tag": null,
+          "ru": "В пересказанном вопросе прямой порядок слов, а «где я» сдвигается в where I was.",
+          "en": "A reported question keeps statement order, and «где я» moves back to where I was."
+        },
+        {
+          "text": "During the call yesterday, Ira asked me where I am.",
+          "right": false,
+          "tag": "no-backshift",
+          "ru": "Звонок был вчера, поэтому после asked am сдвигается в was, хотя по-русски «где я».",
+          "en": "The call was yesterday, so after asked am moves back to was, though Russian keeps «где я»."
+        },
+        {
+          "text": "During the call yesterday, Ira has asked me where I was.",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "С yesterday Present Perfect не ставят: нужно asked.",
+          "en": "Yesterday does not go with the Present Perfect: use asked."
+        },
+        {
+          "text": "During the call yesterday, Ira asked me where was I.",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "В пересказанном вопросе порядок слов прямой: where I was, а не where was I.",
+          "en": "A reported question keeps statement word order: where I was, not where was I."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b2-wish",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Is Vika OK? She left the group chat.",
+      "full": "She's fine. She just wishes she hadn't sent that angry message.",
+      "options": [
+        {
+          "text": "She's fine. She just wishes she hasn't sent that angry message.",
+          "right": false,
+          "tag": "wish-present",
+          "ru": "Сожаление о прошлом после wish передают через had + третья форма: hadn't sent.",
+          "en": "A regret about the past after wish takes had + past participle: hadn't sent."
+        },
+        {
+          "text": "She's fine. She just wishes she hadn't sent that angry message.",
+          "right": true,
+          "tag": null,
+          "ru": "Жалеет о том, что уже сделала: wish + had + третья форма, hadn't sent.",
+          "en": "She regrets something already done: wish + had + past participle, hadn't sent."
+        },
+        {
+          "text": "She's fine. She just wish she hadn't sent that angry message.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Vika — это she, поэтому к wish нужно -es: wishes.",
+          "en": "Vika is she, so wish needs -es: wishes."
+        },
+        {
+          "text": "She's fine. She just wishes she wouldn't have sent that angry message.",
+          "right": false,
+          "tag": "would-in-if",
+          "ru": "Would после wish о прошлом не ставят: нужно hadn't sent.",
+          "en": "Would does not go after wish about the past: use hadn't sent."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b2-wish",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как сказать: «Мой брат жалеет, что не сохранил наши старые переписки»?",
+      "full": "My brother wishes he had saved our old chats.",
+      "options": [
+        {
+          "text": "My brother wishes he would have saved our old chats.",
+          "right": false,
+          "tag": "would-in-if",
+          "ru": "Would после wish о прошлом не ставят, хотя по-русски хочется сказать «бы»: had saved.",
+          "en": "Would does not go after wish about the past, though Russian suggests «бы»: had saved."
+        },
+        {
+          "text": "My brother wish he had saved our old chats.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Брат — это he, поэтому к wish нужно -es: wishes.",
+          "en": "Brother is he, so wish needs -es: wishes."
+        },
+        {
+          "text": "My brother wishes he has saved our old chats.",
+          "right": false,
+          "tag": "wish-present",
+          "ru": "Сожаление о прошлом после wish передают через had + третья форма: had saved.",
+          "en": "A regret about the past after wish takes had + past participle: had saved."
+        },
+        {
+          "text": "My brother wishes he had saved our old chats.",
+          "right": true,
+          "tag": null,
+          "ru": "Сожаление о прошлом: wish + had + третья форма, had saved.",
+          "en": "A regret about the past: wish + had + past participle, had saved."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b2-general-articles",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как сказать: «Прости, сон для меня важнее чатов, поэтому последнее сообщение я пропустила»?",
+      "full": "Sorry, sleep matters more to me than chats, so I missed the last message.",
+      "options": [
+        {
+          "text": "Sorry, sleep matters more to me than chats, so I missed a last message.",
+          "right": false,
+          "tag": "the-for-a",
+          "ru": "Последнее сообщение может быть только одно, поэтому the last, а не a.",
+          "en": "There can be only one last message, so the last, not a."
+        },
+        {
+          "text": "Sorry, the sleep matters more to me than chats, so I missed the last message.",
+          "right": false,
+          "tag": "the-general",
+          "ru": "О сне вообще говорят без артикля: sleep matters.",
+          "en": "Sleep in general takes no article: sleep matters."
+        },
+        {
+          "text": "Sorry, sleep matters more to me than chats, so I missed the last message.",
+          "right": true,
+          "tag": null,
+          "ru": "Сон вообще — без артикля, а последнее сообщение одно: the last message.",
+          "en": "Sleep in general takes no article, and there is one last message: the last message."
+        },
+        {
+          "text": "Sorry, sleep matters more to me than chats, so I missed last message.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед last в значении «последний» нужен the.",
+          "en": "Last meaning the final one needs the."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b2-general-articles",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Why do you never call? You always text.",
+      "full": "Honestly, texting is easier, and the time difference is huge.",
+      "options": [
+        {
+          "text": "Honestly, texting is easier, and the time difference is huge.",
+          "right": true,
+          "tag": null,
+          "ru": "Переписка вообще — без артикля, а разница во времени между нами конкретная: the.",
+          "en": "Texting in general takes no article, and the time difference between us is a particular one: the."
+        },
+        {
+          "text": "Honestly, the texting is easier, and the time difference is huge.",
+          "right": false,
+          "tag": "the-general",
+          "ru": "О переписке вообще говорят без артикля: texting is easier.",
+          "en": "Texting in general takes no article: texting is easier."
+        },
+        {
+          "text": "Honestly, texting is easier, and a time difference is huge.",
+          "right": false,
+          "tag": "the-for-a",
+          "ru": "Речь о конкретной разнице во времени между нами, поэтому the, а не a.",
+          "en": "This is the particular time difference between us, so the, not a."
+        },
+        {
+          "text": "Honestly, texting is easier, and time difference is huge.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед конкретной разницей во времени нужен артикль the.",
+          "en": "A particular time difference needs the article the."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Not until Anya called ___ that my phone was on silent.",
+      "full": "Not until Anya called did I notice that my phone was on silent.",
+      "options": [
+        {
+          "text": "did I notice",
+          "right": true,
+          "tag": null,
+          "ru": "После not until порядок слов как в вопросе: did I, а глагол в базовой форме.",
+          "en": "After not until the word order is like a question: did I, with the base form."
+        },
+        {
+          "text": "did I noticed",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После did глагол в базовой форме: notice, а не noticed.",
+          "en": "After did the verb is in the base form: notice, not noticed."
+        },
+        {
+          "text": "have I noticed",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "Аня уже позвонила, это законченное прошлое: нужно did I notice.",
+          "en": "Anya's call is a finished past event, so it needs did I notice."
+        },
+        {
+          "text": "I noticed",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Фраза начинается с not until, поэтому нужен вопросительный порядок: did I notice.",
+          "en": "The sentence starts with not until, so it needs question order: did I notice."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как сказать: «Если бы я знал, что ты не спишь, я бы позвонил»?",
+      "full": "Had I known you were awake, I would have called.",
+      "options": [
+        {
+          "text": "Had I knew you were awake, I would have called.",
+          "right": false,
+          "tag": "past-form",
+          "ru": "После had нужна третья форма: known, а knew — это Past Simple.",
+          "en": "After had you need the past participle known; knew is the Past Simple."
+        },
+        {
+          "text": "I had known you were awake, I would have called.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Без if условие строится с инверсией: had встаёт перед I.",
+          "en": "Without if, the condition needs inversion: had comes before I."
+        },
+        {
+          "text": "Would I have known you were awake, I would have called.",
+          "right": false,
+          "tag": "would-in-if",
+          "ru": "Would не ставят в условие, даже с инверсией: Had I known.",
+          "en": "Would does not go in the condition, even with inversion: Had I known."
+        },
+        {
+          "text": "Had I known you were awake, I would have called.",
+          "right": true,
+          "tag": null,
+          "ru": "Had I known заменяет If I had known: had встаёт перед подлежащим.",
+          "en": "Had I known replaces If I had known: had comes before the subject."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-mixed-conditionals",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Sorry for the silence! If I ___ my charger with me this morning, my phone wouldn't be dead now.",
+      "full": "Sorry for the silence! If I had taken my charger with me this morning, my phone wouldn't be dead now.",
+      "options": [
+        {
+          "text": "had took",
+          "right": false,
+          "tag": "past-form",
+          "ru": "После had нужна третья форма: taken, а took — это Past Simple.",
+          "en": "After had you need the past participle taken; took is the Past Simple."
+        },
+        {
+          "text": "would have taken",
+          "right": false,
+          "tag": "would-in-if",
+          "ru": "Would не ставят в часть с if, хотя по-русски «бы» есть в обеих частях.",
+          "en": "Would does not go in the if part, although Russian has «бы» in both."
+        },
+        {
+          "text": "took",
+          "right": false,
+          "tag": "mixed-tense",
+          "ru": "Утро уже прошло, поэтому в условии нужно had taken, а не Past Simple.",
+          "en": "This morning is over, so the condition needs had taken, not the Past Simple."
+        },
+        {
+          "text": "had taken",
+          "right": true,
+          "tag": null,
+          "ru": "Условие в прошлом (this morning), результат сейчас (now): had taken и wouldn't be.",
+          "en": "A past condition (this morning) with a present result (now): had taken and wouldn't be."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-mixed-conditionals",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Can you send me the photos from our trip again?",
+      "full": "If I hadn't broken my phone, I would still have them.",
+      "options": [
+        {
+          "text": "If I hadn't broken my phone, I would still have them.",
+          "right": true,
+          "tag": null,
+          "ru": "Телефон разбит в прошлом (hadn't broken), а результат сейчас (would still have).",
+          "en": "The phone broke in the past (hadn't broken), and the result is now (would still have)."
+        },
+        {
+          "text": "If I hadn't broke my phone, I would still have them.",
+          "right": false,
+          "tag": "past-form",
+          "ru": "После had нужна третья форма: broken, а broke — это Past Simple.",
+          "en": "After had you need the past participle broken; broke is the Past Simple."
+        },
+        {
+          "text": "If I didn't break my phone, I would still have them.",
+          "right": false,
+          "tag": "mixed-tense",
+          "ru": "Телефон разбит в прошлом, поэтому в условии нужно hadn't broken, а не Past Simple.",
+          "en": "The phone broke in the past, so the condition needs hadn't broken, not the Past Simple."
+        },
+        {
+          "text": "If I wouldn't have broken my phone, I would still have them.",
+          "right": false,
+          "tag": "would-in-if",
+          "ru": "Would не ставят в часть с if; русское «если бы» здесь передаётся через hadn't broken.",
+          "en": "Would does not go in the if part; Russian «если бы» becomes hadn't broken here."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-cleft",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "You look puzzled. Is everything OK?",
+      "full": "Yes, but what I don't get is why Marat changed his number.",
+      "options": [
+        {
+          "text": "Yes, but what I don't get is why Marat changed his number.",
+          "right": true,
+          "tag": null,
+          "ru": "What … is выделяет главное, а после why — прямой порядок слов: why Marat changed.",
+          "en": "What … is puts the focus on the main point, and why takes statement order: why Marat changed."
+        },
+        {
+          "text": "Yes, but which I don't get is why Marat changed his number.",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "Which относится к уже названному предмету, а здесь его нет: нужно What.",
+          "en": "Which refers to a noun already named, and there is none here: What is needed."
+        },
+        {
+          "text": "Yes, but what I don't get is why did Marat change his number.",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "После is why идёт не вопрос, а часть предложения: прямой порядок, why Marat changed.",
+          "en": "After is why comes part of a sentence, not a question: statement order, why Marat changed."
+        },
+        {
+          "text": "Yes, but what I don't get, it is why Marat changed his number.",
+          "right": false,
+          "tag": "no-is-cleft",
+          "ru": "После What … сразу идёт is, без it: русское «так это» на it не переводится.",
+          "en": "What … is followed directly by is, with no it: Russian «так это» is not it."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-cleft",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как сказать: «Все мемы в нашем чате постит именно Соня»?",
+      "full": "It's Sonya who posts all the memes in our chat.",
+      "options": [
+        {
+          "text": "It Sonya who posts all the memes in our chat.",
+          "right": false,
+          "tag": "no-is-cleft",
+          "ru": "В выделении с it нужен is: It's Sonya who.",
+          "en": "A cleft with it needs is: It's Sonya who."
+        },
+        {
+          "text": "It's Sonya who post all the memes in our chat.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Who здесь заменяет Sonya, то есть she, поэтому posts с -s.",
+          "en": "Who stands for Sonya, she, so posts with -s."
+        },
+        {
+          "text": "It's Sonya what posts all the memes in our chat.",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "Русское «что» тянет к what, но после выделенного человека нужно who или that.",
+          "en": "Russian «что» pulls toward what, but after a person in focus use who or that."
+        },
+        {
+          "text": "It's Sonya who posts all the memes in our chat.",
+          "right": true,
+          "tag": null,
+          "ru": "«Именно Соня» — это It's Sonya who, а глагол после who с -s: posts.",
+          "en": "«Именно Соня» is It's Sonya who, and the verb after who takes -s: posts."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c2-subjunctive",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как сказать: «Админ потребовал, чтобы все старые сообщения удалили»?",
+      "full": "The admin demanded that all old messages be deleted.",
+      "options": [
+        {
+          "text": "The admin demanded all old messages to be deleted.",
+          "right": false,
+          "tag": "to-after-enjoy",
+          "ru": "После demand не ставят «кого-то + to»: нужно demanded that … be deleted.",
+          "en": "Demand does not take an object + to: it needs demanded that … be deleted."
+        },
+        {
+          "text": "The admin demanded that all old messages be deleted.",
+          "right": true,
+          "tag": null,
+          "ru": "После demand that — базовая форма для всех лиц, в пассиве be deleted.",
+          "en": "After demand that the base form is used for every subject: in the passive, be deleted."
+        },
+        {
+          "text": "The admin demanded that all old messages deleted.",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "Сообщения удаляет кто-то другой, поэтому нужен пассив с be: be deleted.",
+          "en": "Someone else deletes the messages, so the passive needs be: be deleted."
+        },
+        {
+          "text": "The admin demanded that all old messages would be deleted.",
+          "right": false,
+          "tag": "should-subj",
+          "ru": "После demand that would не ставят: нужна базовая форма, be deleted.",
+          "en": "Would does not follow demand that: it needs the base form, be deleted."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c2-subjunctive",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Should we move our class chat to a new app?",
+      "full": "Yes, but I'd propose that everyone be told about it first.",
+      "options": [
+        {
+          "text": "Yes, but I'd propose that everyone would be told about it first.",
+          "right": false,
+          "tag": "should-subj",
+          "ru": "После propose that would не ставят: нужна базовая форма, be told.",
+          "en": "Would does not follow propose that: it needs the base form, be told."
+        },
+        {
+          "text": "Yes, but I'd propose everyone to be told about it first.",
+          "right": false,
+          "tag": "to-after-enjoy",
+          "ru": "После propose не ставят «кого-то + to»: нужно propose that everyone be told.",
+          "en": "Propose does not take an object + to: it needs propose that everyone be told."
+        },
+        {
+          "text": "Yes, but I'd propose that everyone be told about it first.",
+          "right": true,
+          "tag": null,
+          "ru": "После propose that — базовая форма для всех лиц, в пассиве be told.",
+          "en": "After propose that the base form is used for every subject: in the passive, be told."
+        },
+        {
+          "text": "Yes, but I'd propose that everyone told about it first.",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "Всем сообщает кто-то другой, поэтому нужен пассив с be: be told.",
+          "en": "Someone else tells everyone, so the passive needs be: be told."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    }
+  ],
+  "placement": []
+}

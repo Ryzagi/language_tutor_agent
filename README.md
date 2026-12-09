@@ -71,9 +71,10 @@ webhook off.
 
 The loader takes exactly one of two packs. Both hold the same 26 themes from A0 to C2, with the same map and rule cards.
 
-- `--demo` loads the demo pack (`src/coach/content/demo_data/`): 20 realistic exercises for every theme and three
-  placement questions for every theme below C2. Use it to try the bot in Telegram. `tests/shell/test_demo.py` checks
-  the rules every exercise keeps, so run it after editing the pack.
+- `--demo` loads the demo pack (`src/coach/content/demo_data/`): 24 realistic exercises for every theme, 20 by its
+  writers and four from the starter files (two set in Marvel Rivals, two in chatting online), and three placement
+  questions for every theme below C2. Use it to try the bot in Telegram. `tests/shell/test_demo.py` checks the rules
+  every exercise keeps, so run it after editing the pack.
 - `python -m coach.content.load --fixture` loads synthetic content for the tests. Every exercise names its theme and
   shows which option is right, so any path can be walked by hand, and its texts hold `<`, `>` and `&`, so a screen that
   forgets to escape them fails its test. It is not for learners.

@@ -1,6 +1,8 @@
-"""The demo pack: realistic exercises for a try-out in Telegram, written by seven writers as JSON files. Every rule the
+"""The demo pack: realistic exercises for a try-out in Telegram, written by seven writers as JSON files, and the first
+exercises for Marvel Rivals and for chatting, two starter files written to the AI writer's rules. Every rule the
 writers' checker enforced is checked here, on the files and on the content built from them, so these tests now guard
-the data. The pack keeps the fixture's map, loads after it, serves every theme and renders as HTML Telegram accepts."""
+the data; the starter files keep the rules of their own set as well. The pack keeps the fixture's map, loads after it,
+serves every theme and renders as HTML Telegram accepts."""
 
 import json
 import os
@@ -30,6 +32,9 @@ from tests.shell.telegram_html import assert_telegram_html
 
 SRC = Path(__file__).resolve().parents[2] / "src"
 FILES = sorted(demo.DATA.glob("*.json"))
+STARTER_INTERESTS = ("chatting", "marvel_rivals")  # the interests the writers left out, in the order of their files
+STARTER_FILES = [demo.DATA / f"starter_{interest}.json" for interest in STARTER_INTERESTS]
+WRITER_FILES = [path for path in FILES if path not in STARTER_FILES]  # one per writer, named by the levels it holds
 THEMES, FAMILIES = demo_themes()
 EXERCISES = demo_exercises(THEMES)
 PLACEMENT = demo_placement(THEMES)
@@ -43,6 +48,23 @@ EX_KEYS = {"theme", "kind", "interest", "contrast", "sentence", "full", "options
 OPT_KEYS = {"text", "right", "tag", "ru", "en"}
 PL_KEYS = {"theme", "sentence", "options"}
 PER_THEME, PLACEMENT_PER_THEME, BUTTON = 20, 3, 20
+STARTERS_PER_INTEREST = 2  # a theme's exercises in each starter file, numbered after the writers' PER_THEME
+WRITTEN = {theme_id: xs[:PER_THEME] for theme_id, xs in BY_THEME.items()}  # the writers' files sort first
+STARTERS = {theme_id: xs[PER_THEME:] for theme_id, xs in BY_THEME.items()}
+# The themes whose writers' tags cannot give each wrong option of a starter exercise a tag of its own, and the tags of
+# easier themes their starter exercises borrow for it, each a real mistake in its sentence: a2-comparatives and
+# a2-time-prepositions have one tag for two wrong options, b1-verb-patterns, b1-relative-clauses,
+# c1-mixed-conditionals and c1-cleft two for three; c1-inversion has three, but did-past belongs to the inversion
+# after a negative word and would-in-if to the inverted condition, which never meet in one sentence.
+BORROWED: dict[str, set[str]] = {
+    "a2-comparatives": {"be-omitted", "no-third-s"},
+    "a2-time-prepositions": {"be-omitted", "no-article", "no-third-s"},
+    "b1-verb-patterns": {"no-third-s", "past-form"},
+    "b1-relative-clauses": {"no-third-s"},
+    "c1-inversion": {"past-form", "pp-past-time"},
+    "c1-mixed-conditionals": {"past-form"},
+    "c1-cleft": {"no-third-s", "q-word-order"},
+}
 GAP = "___"
 GAP_KINDS = (ExerciseKind.FILL_GAP, ExerciseKind.PICK_WORD)
 LOW = (Level.A0, Level.A1, Level.A2)
@@ -77,7 +99,8 @@ def raw(part: str) -> list[dict]:
 
 
 def test_the_files_have_the_writers_shape():
-    assert len(FILES) == 7  # one per writer
+    assert len(WRITER_FILES) == 7  # one per writer
+    assert FILES == WRITER_FILES + STARTER_FILES  # the starter files sort last, so the writers' keep their keys
     themes_of = []
     for path in FILES:
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -90,15 +113,27 @@ def test_the_files_have_the_writers_shape():
             assert all(set(o) == OPT_KEYS and isinstance(o["right"], bool) for o in item["options"]), (path.name, item)
         sentences = Counter(item["sentence"] for item in data["exercises"])
         assert [s for s, n in sentences.items() if n > 1] == [], path.name
-        themes_of.append({item["theme"] for item in data["exercises"] + data["placement"]})
+        if path in WRITER_FILES:
+            themes_of.append({item["theme"] for item in data["exercises"] + data["placement"]})
     assert sum(map(len, themes_of)) == len(set().union(*themes_of)) == 26  # every theme written by one writer
+
+
+def test_each_starter_file_holds_two_exercises_a_theme_in_its_interest_and_no_placement():
+    for path, interest in zip(STARTER_FILES, STARTER_INTERESTS, strict=True):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        assert data["placement"] == [], path.name
+        assert {item["interest"] for item in data["exercises"]} == {interest}, path.name
+        themes = [item["theme"] for item in data["exercises"]]
+        assert Counter(themes) == dict.fromkeys(INFO, STARTERS_PER_INTEREST), path.name
+        assert list(dict.fromkeys(themes)) == list(INFO), path.name  # in map order
+    assert not [e.key for xs in WRITTEN.values() for e in xs if e.interest in STARTER_INTERESTS]
 
 
 @pytest.mark.parametrize("theme_id", list(INFO))
 def test_every_exercise_follows_the_checkers_rules(theme_id):
+    """Every exercise keeps the checker's rules for one exercise; the writers' set of the theme keeps its limits too."""
     level = INFO[theme_id].theme.level
-    items = BY_THEME[theme_id]
-    for e in items:
+    for e in BY_THEME[theme_id]:
         where = e.key
         assert e.interest in INTERESTS and isinstance(e.contrast, bool), where
         assert text_ok(e.sentence, 220) and text_ok(e.full_sentence, 260), where
@@ -113,6 +148,7 @@ def test_every_exercise_follows_the_checkers_rules(theme_id):
         else:
             assert e.translation_ru is None, where
         assert e.gloss is None or (text_ok(e.gloss, 80) and " — " in e.gloss), where
+    items = WRITTEN[theme_id]
     assert len(items) == PER_THEME
     kinds = Counter(e.kind for e in items)
     assert len(kinds) >= 3 and max(kinds.values()) <= 10, kinds
@@ -124,6 +160,50 @@ def test_every_exercise_follows_the_checkers_rules(theme_id):
         assert sum(len(e.options) == 3 for e in items) >= 10
     assert sum(e.gloss is not None for e in items) <= 4
     assert max(Counter(right_at(e.options) for e in items).values()) <= 9
+
+
+@pytest.mark.parametrize("theme_id", list(INFO))
+def test_the_starter_exercises_of_a_theme_keep_to_what_its_writers_used(theme_id):
+    """Two starter exercises in each interest, in kinds the writers used on the theme and at least two of them; as many
+    options as the pipeline gives the level; each wrong option on a tag of its own, one the writers' wrong options
+    carry or one the theme borrows (see BORROWED); no contrast."""
+    level = INFO[theme_id].theme.level
+    written, starters = WRITTEN[theme_id], STARTERS[theme_id]
+    assert Counter(e.interest for e in starters) == dict.fromkeys(STARTER_INTERESTS, STARTERS_PER_INTEREST)
+    kinds = {e.kind for e in written}
+    assert {e.kind for e in starters} <= kinds and len({e.kind for e in starters}) >= min(2, len(kinds))
+    allowed = {o.tag for e in written for o in e.options if not o.right} | BORROWED.get(theme_id, set())
+    for e in starters:
+        wrong = [o.tag for o in e.options if not o.right]
+        assert len(e.options) == (3 if level <= Level.A2 else 4), e.key
+        assert len(set(wrong)) == len(wrong) and set(wrong) <= allowed, (e.key, wrong)
+        assert not e.contrast, e.key
+    used = {o.tag for e in starters for o in e.options if not o.right}
+    assert BORROWED.get(theme_id, set()) <= used  # no borrowed tag stays in the table unused
+
+
+def test_a_borrowed_tag_belongs_to_a_theme_no_harder_and_is_new_to_the_writers_set():
+    owner = {tag: info.theme for info in THEMES for tag in info.theme.tags}
+    for theme_id, tags in BORROWED.items():
+        written = {o.tag for e in WRITTEN[theme_id] for o in e.options if not o.right}
+        for tag in tags:
+            assert owner[tag].level <= INFO[theme_id].theme.level and tag not in written, (theme_id, tag)
+
+
+def test_the_writers_exercises_keep_the_keys_they_had_before_the_starter_files():
+    """Numbered alone, as the pack was before the starter files, the writers' 520 exercises get the keys they have in
+    the whole pack: a changed key would make a load treat a stored exercise as a new one."""
+    counts: Counter[str] = Counter()
+    alone = []
+    for path in WRITER_FILES:
+        for item in json.loads(path.read_text(encoding="utf-8"))["exercises"]:
+            counts[item["theme"]] += 1
+            alone.append((f"demo-{item['theme']}-{counts[item['theme']]:02d}", item["theme"], item["sentence"]))
+    assert len(alone) == 26 * PER_THEME == 520
+    assert [(e.key, e.theme_id, e.sentence) for xs in WRITTEN.values() for e in xs] == sorted(
+        alone, key=lambda row: list(INFO).index(row[1])
+    )
+    assert [(e.key, e.theme_id, e.sentence) for e in EXERCISES[: len(alone)]] == alone
 
 
 @pytest.mark.parametrize("theme_id", list(INFO))
@@ -140,7 +220,8 @@ def test_every_placement_question_follows_the_checkers_rules(theme_id):
 
 def test_the_exercises_are_the_files_in_the_content_model():
     items = raw("exercises")
-    assert len(items) == len(EXERCISES) == 26 * PER_THEME
+    per_theme = PER_THEME + STARTERS_PER_INTEREST * len(STARTER_INTERESTS)
+    assert len(items) == len(EXERCISES) == 26 * per_theme == 624
     made = {(e.theme_id, e.sentence): e for e in EXERCISES}
     for item in items:
         e = made[item["theme"], item["sentence"]]
@@ -157,7 +238,7 @@ def test_the_exercises_are_the_files_in_the_content_model():
         assert e.term_en == INFO[e.theme_id].title_en
     for theme_id, xs in BY_THEME.items():  # numbered in file order within the theme
         assert [e.sentence for e in xs] == [item["sentence"] for item in items if item["theme"] == theme_id]
-        assert [e.key for e in xs] == [f"demo-{theme_id}-{n:02d}" for n in range(1, PER_THEME + 1)]
+        assert [e.key for e in xs] == [f"demo-{theme_id}-{n:02d}" for n in range(1, per_theme + 1)]
 
 
 def test_the_placement_questions_take_the_fixtures_item_ids():

@@ -146,7 +146,7 @@ export IMAGE="$(cat running-image)"
 docker compose run --rm web python -m coach.content.load --demo --allow-remote
 ```
 
-This stores the demo pack (26 themes, 20 realistic exercises each, and the placement questions) as the next content
+This stores the demo pack (26 themes, 24 realistic exercises each, and the placement questions) as the next content
 version of the Supabase database. A load replaces the content: every theme the pack does not hold is retired and
 every exercise it leaves out is hidden. `--allow-remote` is needed because the database is not on this machine.
 

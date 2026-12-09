@@ -1,0 +1,1931 @@
+{
+  "exercises": [
+    {
+      "theme": "a0-to-be",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как сказать: «Мой брат — хороший игрок в Marvel Rivals»?",
+      "full": "My brother is a good Marvel Rivals player.",
+      "options": [
+        {
+          "text": "My brother a good Marvel Rivals player.",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "Русское тире заменяет глагол, но в английском is пропускать нельзя.",
+          "en": "The Russian dash stands for the verb, but English cannot drop is."
+        },
+        {
+          "text": "My brother is good Marvel Rivals player.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одним игроком нужен артикль: is a good player.",
+          "en": "One player needs an article: is a good player."
+        },
+        {
+          "text": "My brother is a good Marvel Rivals player.",
+          "right": true,
+          "tag": null,
+          "ru": "Брат — это he, поэтому is, и перед одним игроком нужен артикль a.",
+          "en": "Brother is he, so is, and one player needs the article a."
+        }
+      ],
+      "translation_ru": "Мой брат — хороший игрок в Marvel Rivals.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-to-be",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Why ___ so late? The match is at six!",
+      "full": "Why are you so late? The match is at six!",
+      "options": [
+        {
+          "text": "you are",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "В вопросе с why глагол are встаёт перед you, а не после.",
+          "en": "In a question with why, are comes before you, not after it."
+        },
+        {
+          "text": "are you",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос с to be: why, затем are, затем you.",
+          "en": "A question with to be: why, then are, then you."
+        },
+        {
+          "text": "you",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «Почему ты так поздно?» без глагола, но в английском нужен are.",
+          "en": "Russian «Почему ты так поздно?» has no verb, but English needs are."
+        }
+      ],
+      "translation_ru": "Почему ты так поздно? Матч в шесть!",
+      "gloss": null
+    },
+    {
+      "theme": "a0-a-an",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "There is ___ in the game this weekend.",
+      "full": "There is an event in the game this weekend.",
+      "options": [
+        {
+          "text": "an event",
+          "right": true,
+          "tag": null,
+          "ru": "Событие одно и названо впервые, а event начинается с гласного звука: an.",
+          "en": "One event, mentioned for the first time, and event starts with a vowel sound: an."
+        },
+        {
+          "text": "a event",
+          "right": false,
+          "tag": "a-for-an",
+          "ru": "Event начинается с гласного звука, поэтому an, а не a.",
+          "en": "Event starts with a vowel sound, so an, not a."
+        },
+        {
+          "text": "event",
+          "right": false,
+          "tag": "no-article",
+          "ru": "После there is перед одним предметом нужен артикль; по-русски его нет.",
+          "en": "After there is, one thing needs an article, though Russian has none."
+        }
+      ],
+      "translation_ru": "В игре на этих выходных ивент.",
+      "gloss": "event — событие, ивент"
+    },
+    {
+      "theme": "a0-a-an",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Who is Luna Snow?",
+      "full": "She is a hero in Marvel Rivals.",
+      "options": [
+        {
+          "text": "She is the hero in Marvel Rivals.",
+          "right": false,
+          "tag": "the-for-a",
+          "ru": "Героев в игре много, поэтому a; the значило бы, что она единственная.",
+          "en": "The game has many heroes, so a; the would mean she is the only one."
+        },
+        {
+          "text": "She is hero in Marvel Rivals.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одним героем нужен артикль; по-русски «она героиня» без него.",
+          "en": "One hero needs an article, though Russian has none."
+        },
+        {
+          "text": "She is a hero in Marvel Rivals.",
+          "right": true,
+          "tag": null,
+          "ru": "Она одна из многих героев игры, поэтому a hero.",
+          "en": "She is one of many heroes in the game, so a hero."
+        }
+      ],
+      "translation_ru": "— Кто такая Луна Сноу? — Это героиня Marvel Rivals.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-plural-s",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как сказать: «У меня два любимых героя и любимая карта»?",
+      "full": "I have two favourite heroes and a favourite map.",
+      "options": [
+        {
+          "text": "I have two favourite heroes and a favourite map.",
+          "right": true,
+          "tag": null,
+          "ru": "Героев два, поэтому heroes, а карта одна: a favourite map.",
+          "en": "Two heroes, so heroes, and one map: a favourite map."
+        },
+        {
+          "text": "I have two favourite hero and a favourite map.",
+          "right": false,
+          "tag": "no-plural-s",
+          "ru": "После two нужно окончание: hero становится heroes.",
+          "en": "After two the word needs an ending: hero becomes heroes."
+        },
+        {
+          "text": "I have two favourite heroes and favourite map.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одной картой нужен артикль a.",
+          "en": "One map needs the article a."
+        }
+      ],
+      "translation_ru": "У меня два любимых героя и любимая карта.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-plural-s",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Are you free tonight?",
+      "full": "No, I have a match with two friends.",
+      "options": [
+        {
+          "text": "No, I have match with two friends.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одним матчем нужен артикль: a match.",
+          "en": "One match needs an article: a match."
+        },
+        {
+          "text": "No, I have a match with two friend.",
+          "right": false,
+          "tag": "no-plural-s",
+          "ru": "Друзей двое, поэтому friends, с -s.",
+          "en": "There are two friends, so friends, with -s."
+        },
+        {
+          "text": "No, I have a match with two friends.",
+          "right": true,
+          "tag": null,
+          "ru": "Матч один, поэтому a match, а друзей двое: friends.",
+          "en": "One match, so a match, and two friends: friends."
+        }
+      ],
+      "translation_ru": "— Ты свободен сегодня вечером? — Нет, у меня матч с двумя друзьями.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-present-simple",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "My dad ___ Marvel Rivals, but he watches my matches.",
+      "full": "My dad doesn't play Marvel Rivals, but he watches my matches.",
+      "options": [
+        {
+          "text": "not plays",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Отрицание в Present Simple строится через doesn't, одного not мало.",
+          "en": "A negative in the Present Simple needs doesn't; not alone is not enough."
+        },
+        {
+          "text": "don't play",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Папа — это he, а с he нужно doesn't, а не don't.",
+          "en": "Dad is he, and he takes doesn't, not don't."
+        },
+        {
+          "text": "doesn't play",
+          "right": true,
+          "tag": null,
+          "ru": "Папа — это he, поэтому отрицание doesn't, а глагол play без -s.",
+          "en": "Dad is he, so the negative is doesn't, and play has no -s."
+        }
+      ],
+      "translation_ru": "Мой папа не играет в Marvel Rivals, но смотрит мои матчи.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-present-simple",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как сказать: «Мой друг играет в Marvel Rivals на старом ноутбуке»?",
+      "full": "My friend plays Marvel Rivals on an old laptop.",
+      "options": [
+        {
+          "text": "My friend play Marvel Rivals on an old laptop.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Друг — это he, поэтому к глаголу нужно -s: plays.",
+          "en": "Friend is he, so the verb needs -s: plays."
+        },
+        {
+          "text": "My friend plays Marvel Rivals on old laptop.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одним ноутбуком нужен артикль: an old laptop.",
+          "en": "One laptop needs an article: an old laptop."
+        },
+        {
+          "text": "My friend plays Marvel Rivals on an old laptop.",
+          "right": true,
+          "tag": null,
+          "ru": "Друг — это he, поэтому plays, и перед одним ноутбуком an old.",
+          "en": "Friend is he, so plays, and one laptop takes an old."
+        }
+      ],
+      "translation_ru": "Мой друг играет в Marvel Rivals на старом ноутбуке.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-do-questions",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Which hero ___ Kira usually play?",
+      "full": "Which hero does Kira usually play?",
+      "options": [
+        {
+          "text": "is",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Play — глагол действия, поэтому вопрос строится с does, а не с is.",
+          "en": "Play is an action verb, so the question uses does, not is."
+        },
+        {
+          "text": "does",
+          "right": true,
+          "tag": null,
+          "ru": "Кира — это she, поэтому вопрос с does, а play остаётся без -s.",
+          "en": "Kira is she, so the question takes does, and play stays without -s."
+        },
+        {
+          "text": "do",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "С she нужно does, а do — для I, you, we и they.",
+          "en": "She takes does; do is for I, you, we and they."
+        }
+      ],
+      "translation_ru": "За какого героя обычно играет Кира?",
+      "gloss": null
+    },
+    {
+      "theme": "a1-do-questions",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "I play Marvel Rivals every evening.",
+      "full": "Cool! Which heroes do you play?",
+      "options": [
+        {
+          "text": "Cool! Which heroes you do play?",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "В вопросе do ставят перед you, а не после него.",
+          "en": "In a question do goes before you, not after it."
+        },
+        {
+          "text": "Cool! Which heroes do you play?",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос в Present Simple: which heroes, затем do, затем you.",
+          "en": "A Present Simple question: which heroes, then do, then you."
+        },
+        {
+          "text": "Cool! Which heroes you play?",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Без do это не вопрос: в Present Simple нужен помощник do.",
+          "en": "Without do this is not a question: the Present Simple needs do."
+        }
+      ],
+      "translation_ru": "— Я играю в Marvel Rivals каждый вечер. — Круто! За каких героев ты играешь?",
+      "gloss": null
+    },
+    {
+      "theme": "a1-the",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Alina is ___ player in our Marvel Rivals group.",
+      "full": "Alina is the best player in our Marvel Rivals group.",
+      "options": [
+        {
+          "text": "the best",
+          "right": true,
+          "tag": null,
+          "ru": "Лучший игрок может быть только один, поэтому the best.",
+          "en": "There can be only one best player, so the best."
+        },
+        {
+          "text": "a best",
+          "right": false,
+          "tag": "the-for-a",
+          "ru": "A — для одного из многих, а лучший один: the best.",
+          "en": "A is for one of many, but there is only one best: the best."
+        },
+        {
+          "text": "best",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед best всегда нужен the; по-русски «лучший игрок» без артикля.",
+          "en": "Best always needs the, though Russian has no article."
+        }
+      ],
+      "translation_ru": "Алина — лучший игрок в нашей компании в Marvel Rivals.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-the",
+      "kind": "pick_word",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Let's play on ___ map again! It was fun.",
+      "full": "Let's play on the same map again! It was fun.",
+      "options": [
+        {
+          "text": "same",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед same всегда нужен артикль the: the same map.",
+          "en": "Same always needs the: the same map."
+        },
+        {
+          "text": "the same",
+          "right": true,
+          "tag": null,
+          "ru": "Та же самая карта одна и известна обоим: the same.",
+          "en": "The same map is one map both people know: the same."
+        },
+        {
+          "text": "a same",
+          "right": false,
+          "tag": "the-for-a",
+          "ru": "Same не сочетается с a: «та же» — всегда the same.",
+          "en": "Same never goes with a: it is always the same."
+        }
+      ],
+      "translation_ru": "Давай снова сыграем на той же карте! Было весело.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-there-is",
+      "kind": "pick_word",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "We can't play: ___ no free computers at the club.",
+      "full": "We can't play: there are no free computers at the club.",
+      "options": [
+        {
+          "text": "it is",
+          "right": false,
+          "tag": "have-for-there",
+          "ru": "It is не говорит, что чего-то где-то нет; для этого нужно there are.",
+          "en": "It is does not say what is or is not somewhere; that needs there are."
+        },
+        {
+          "text": "there are",
+          "right": true,
+          "tag": null,
+          "ru": "Компьютеров много, поэтому there are no: в клубе их нет.",
+          "en": "Computers is plural, so there are no: the club has none."
+        },
+        {
+          "text": "there",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "Без are фраза неполная: there are no free computers.",
+          "en": "Without are the sentence is not complete: there are no free computers."
+        }
+      ],
+      "translation_ru": "Мы не можем поиграть: в клубе нет свободных компьютеров.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-there-is",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Artem's new laptop ___ a big screen, so Marvel Rivals looks amazing on it.",
+      "full": "Artem's new laptop has a big screen, so Marvel Rivals looks amazing on it.",
+      "options": [
+        {
+          "text": "there is",
+          "right": false,
+          "tag": "have-for-there",
+          "ru": "Когда есть владелец, laptop, говорят has, а there is — для места.",
+          "en": "When there is an owner, the laptop, use has; there is is for places."
+        },
+        {
+          "text": "has",
+          "right": true,
+          "tag": null,
+          "ru": "У ноутбука есть экран: ноутбук — это it, поэтому has.",
+          "en": "The laptop owns the screen: laptop is it, so has."
+        },
+        {
+          "text": "have",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Ноутбук — это it, а с it нужно has, а не have.",
+          "en": "Laptop is it, and it takes has, not have."
+        }
+      ],
+      "translation_ru": "У нового ноутбука Артёма большой экран, поэтому Marvel Rivals на нём выглядит потрясающе.",
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-simple",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Last Saturday my brother ___ me how to play Groot.",
+      "full": "Last Saturday my brother taught me how to play Groot.",
+      "options": [
+        {
+          "text": "taught",
+          "right": true,
+          "tag": null,
+          "ru": "Last Saturday — прошлое, а teach — неправильный глагол: taught.",
+          "en": "Last Saturday is in the past, and teach is irregular: taught."
+        },
+        {
+          "text": "has taught",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "Last Saturday — законченное время, с ним Present Perfect не ставят.",
+          "en": "Last Saturday is a finished time, so the Present Perfect does not fit."
+        },
+        {
+          "text": "teached",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Teach — неправильный глагол, прошедшая форма taught, а не teached.",
+          "en": "Teach is irregular: its past form is taught, not teached."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-simple",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как сказать: «Вчера мы не выиграли ни одного матча, но было весело»?",
+      "full": "Yesterday we didn't win a single match, but it was fun.",
+      "options": [
+        {
+          "text": "Yesterday we not won a single match, but it was fun.",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Отрицание в Past Simple строится через didn't, одного not мало.",
+          "en": "A negative in the Past Simple needs didn't; not alone is not enough."
+        },
+        {
+          "text": "Yesterday we didn't win a single match, but it was fun.",
+          "right": true,
+          "tag": null,
+          "ru": "Отрицание в прошлом — didn't, а после него глагол в базовой форме: win.",
+          "en": "A past negative uses didn't, and the verb after it is in the base form: win."
+        },
+        {
+          "text": "Yesterday we didn't won a single match, but it was fun.",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После didn't глагол стоит в базовой форме: прошедшее уже показано в did.",
+          "en": "After didn't the verb is in the base form: did already shows the past."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-questions",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как спросить: «Каким героем ты играл вчера?»",
+      "full": "Which hero did you play yesterday?",
+      "options": [
+        {
+          "text": "Which hero did you play yesterday?",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос о прошлом: did перед you, а play в базовой форме.",
+          "en": "A past question: did before you, and play in the base form."
+        },
+        {
+          "text": "Which hero you played yesterday?",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Без did это утверждение, а не вопрос: нужно which hero did you play.",
+          "en": "Without did this is a statement, not a question: which hero did you play."
+        },
+        {
+          "text": "Which hero did you played yesterday?",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После did глагол в базовой форме: play, а не played.",
+          "en": "After did the verb is in the base form: play, not played."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-questions",
+      "kind": "pick_meaning",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Nikita didn't join our match last night.",
+      "full": "Nikita didn't join our match last night. — Вчера вечером Никита не зашёл к нам в матч.",
+      "options": [
+        {
+          "text": "Вчера вечером Никита зашёл к нам в матч.",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Didn't — это отрицание: Никита как раз не зашёл.",
+          "en": "Didn't makes the sentence negative: Nikita did not join."
+        },
+        {
+          "text": "Никита не заходит к нам в матчи по вечерам.",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Did и last night говорят об одном вчерашнем вечере, а не о привычке.",
+          "en": "Did and last night are about one evening in the past, not a habit."
+        },
+        {
+          "text": "Вчера вечером Никита не зашёл к нам в матч.",
+          "right": true,
+          "tag": null,
+          "ru": "Didn't join — «не зашёл», а last night — «вчера вечером».",
+          "en": "Didn't join means he did not come in, and last night says when."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-comparatives",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Matches with friends ___ than matches with strangers.",
+      "full": "Matches with friends are easier than matches with strangers.",
+      "options": [
+        {
+          "text": "are easier",
+          "right": true,
+          "tag": null,
+          "ru": "Матчей много, поэтому are, а easy — короткое слово: easier.",
+          "en": "Matches is plural, so are, and easy is short: easier."
+        },
+        {
+          "text": "are more easy",
+          "right": false,
+          "tag": "more-er",
+          "ru": "Easy — короткое слово, поэтому easier, а не more easy.",
+          "en": "Easy is a short word, so easier, not more easy."
+        },
+        {
+          "text": "easier",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «матчи проще» без глагола, но в английском нужен are.",
+          "en": "Russian «матчи проще» has no verb, but English needs are."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-comparatives",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как сказать: «Мой брат играет намного лучше меня»?",
+      "full": "My brother plays much better than me.",
+      "options": [
+        {
+          "text": "My brother play much better than me.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Брат — это he, поэтому к глаголу нужно -s: plays.",
+          "en": "Brother is he, so the verb needs -s: plays."
+        },
+        {
+          "text": "My brother plays much more better than me.",
+          "right": false,
+          "tag": "more-er",
+          "ru": "Better уже сравнение, more перед ним лишнее.",
+          "en": "Better is already a comparative, so more before it is extra."
+        },
+        {
+          "text": "My brother plays much better than me.",
+          "right": true,
+          "tag": null,
+          "ru": "Well сравнивается через better, а much усиливает сравнение.",
+          "en": "Well becomes better, and much makes the difference bigger."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-time-prepositions",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "When is your next match?",
+      "full": "It's at 7:30, after dinner.",
+      "options": [
+        {
+          "text": "It's on 7:30, after dinner.",
+          "right": false,
+          "tag": "in-for-on",
+          "ru": "On — для дней и дат, а время по часам идёт с at.",
+          "en": "On is for days and dates; a clock time takes at."
+        },
+        {
+          "text": "It at 7:30, after dinner.",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «он в 7:30» без глагола, но в английском нужен is: it's.",
+          "en": "Russian «он в 7:30» has no verb, but English needs is: it's."
+        },
+        {
+          "text": "It's at 7:30, after dinner.",
+          "right": true,
+          "tag": null,
+          "ru": "Точное время по часам идёт с at: at 7:30.",
+          "en": "An exact clock time takes at: at 7:30."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-time-prepositions",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как сказать: «Моя сестра играет по субботам утром»?",
+      "full": "My sister plays on Saturday mornings.",
+      "options": [
+        {
+          "text": "My sister plays in Saturday mornings.",
+          "right": false,
+          "tag": "in-for-on",
+          "ru": "Morning тянет к in, но с названием дня нужен on: on Saturday mornings.",
+          "en": "Morning suggests in, but with a day name you use on: on Saturday mornings."
+        },
+        {
+          "text": "My sister plays on Saturday mornings.",
+          "right": true,
+          "tag": null,
+          "ru": "Утро субботы — часть названного дня, поэтому on.",
+          "en": "Saturday morning is part of a named day, so on."
+        },
+        {
+          "text": "My sister play on Saturday mornings.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Сестра — это she, поэтому к глаголу нужно -s: plays.",
+          "en": "Sister is she, so the verb needs -s: plays."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-present-perfect",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Max and I ___ each other since our first match together.",
+      "full": "Max and I have known each other since our first match together.",
+      "options": [
+        {
+          "text": "have known",
+          "right": true,
+          "tag": null,
+          "ru": "Знакомы с первого матча и до сих пор: since требует Present Perfect, have known.",
+          "en": "Known each other from the first match until now: since needs the Present Perfect, have known."
+        },
+        {
+          "text": "know",
+          "right": false,
+          "tag": "ps-for-pp",
+          "ru": "Русское «знаем друг друга с» тянет к Present Simple, но со since нужен Present Perfect.",
+          "en": "Russian uses the present here, but since needs the Present Perfect."
+        },
+        {
+          "text": "have knew",
+          "right": false,
+          "tag": "past-form",
+          "ru": "После have нужна третья форма: known, а knew — это Past Simple.",
+          "en": "After have you need the past participle known; knew is the Past Simple."
+        },
+        {
+          "text": "has known",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Max and I — это we, а с we нужно have, а не has.",
+          "en": "Max and I is we, and we takes have, not has."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-present-perfect",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Have you ever played as Hela?",
+      "full": "Yes, I have. I played her a lot last season.",
+      "options": [
+        {
+          "text": "Yes, I has. I played her a lot last season.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Has — только для he, she и it; с I нужно have.",
+          "en": "Has is only for he, she and it; I takes have."
+        },
+        {
+          "text": "Yes, I have. I play her a lot last season.",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Last season — прошлое, поэтому нужна форма прошедшего: played.",
+          "en": "Last season is in the past, so the verb needs its past form: played."
+        },
+        {
+          "text": "Yes, I have. I have played her a lot last season.",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "С last season Present Perfect не ставят: сезон закончился, нужно played.",
+          "en": "Last season is over, so the Present Perfect does not fit: use played."
+        },
+        {
+          "text": "Yes, I have. I played her a lot last season.",
+          "right": true,
+          "tag": null,
+          "ru": "На вопрос с ever отвечают I have, а про прошлый сезон — played.",
+          "en": "A question with ever gets I have, and last season takes played."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-perfect-or-past",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как спросить: «Когда ты купил этот скин?»",
+      "full": "When did you buy this skin?",
+      "options": [
+        {
+          "text": "When did you buy this skin?",
+          "right": true,
+          "tag": null,
+          "ru": "When спрашивает о моменте в прошлом, поэтому Past Simple: did you buy.",
+          "en": "When asks about a point in the past, so the Past Simple: did you buy."
+        },
+        {
+          "text": "When have you bought this skin?",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "С when Present Perfect не ставят: вопрос о законченном моменте, нужно did you buy.",
+          "en": "When does not go with the Present Perfect: it asks about a finished moment, so did you buy."
+        },
+        {
+          "text": "When did you bought this skin?",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После did глагол в базовой форме: buy, а не bought.",
+          "en": "After did the verb is in the base form: buy, not bought."
+        },
+        {
+          "text": "When you bought this skin?",
+          "right": false,
+          "tag": "no-do",
+          "ru": "В вопросе о прошлом нужен did; без него это не вопрос.",
+          "en": "A question about the past needs did; without it this is not a question."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "skin — облик героя в игре"
+    },
+    {
+      "theme": "b1-perfect-or-past",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Has Denis played with you today?",
+      "full": "Yes, we played two matches an hour ago.",
+      "options": [
+        {
+          "text": "Yes, we play two matches an hour ago.",
+          "right": false,
+          "tag": "past-form",
+          "ru": "An hour ago — прошлое, поэтому нужна форма прошедшего: played.",
+          "en": "An hour ago is in the past, so the verb needs its past form: played."
+        },
+        {
+          "text": "Yes, we played two matches hour ago.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "В выражении an hour ago нужен артикль: an hour.",
+          "en": "The phrase an hour ago needs the article: an hour."
+        },
+        {
+          "text": "Yes, we played two matches an hour ago.",
+          "right": true,
+          "tag": null,
+          "ru": "Ago называет законченное время, поэтому Past Simple: played.",
+          "en": "Ago names a finished time, so the Past Simple: played."
+        },
+        {
+          "text": "Yes, we have played two matches an hour ago.",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "С ago Present Perfect не ставят, даже если вопрос был с has: нужно played.",
+          "en": "Ago does not go with the Present Perfect, even after a question with has: use played."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-first-conditional",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как сказать: «Если Лео выиграет этот матч, он поднимется до Платины»?",
+      "full": "If Leo wins this match, he'll get to Platinum.",
+      "options": [
+        {
+          "text": "If Leo would win this match, he'll get to Platinum.",
+          "right": false,
+          "tag": "would-in-if",
+          "ru": "Would не ставят в часть с if; о реальном будущем там нужно wins.",
+          "en": "Would does not go in the if part; for a real future it takes wins."
+        },
+        {
+          "text": "If Leo wins this match, he'll get to Platinum.",
+          "right": true,
+          "tag": null,
+          "ru": "После if — настоящее время (wins, ведь Leo — это he), а will — в другой части.",
+          "en": "After if the present is used (wins, since Leo is he), and will goes in the other part."
+        },
+        {
+          "text": "If Leo win this match, he'll get to Platinum.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Leo — это he, поэтому к глаголу нужно -s: wins.",
+          "en": "Leo is he, so the verb needs -s: wins."
+        },
+        {
+          "text": "If Leo will win this match, he'll get to Platinum.",
+          "right": false,
+          "tag": "will-after-if",
+          "ru": "Русское «если выиграет» — будущее, но после if ставят настоящее время: wins.",
+          "en": "Russian uses the future here, but after if English uses the present: wins."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Platinum — Платина, ранг в игре"
+    },
+    {
+      "theme": "b1-first-conditional",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "If the next fight ___ badly, I'll switch to Mantis.",
+      "full": "If the next fight goes badly, I'll switch to Mantis.",
+      "options": [
+        {
+          "text": "goes",
+          "right": true,
+          "tag": null,
+          "ru": "После if — настоящее время, а fight — это it: goes.",
+          "en": "After if the present is used, and fight is it: goes."
+        },
+        {
+          "text": "will go",
+          "right": false,
+          "tag": "will-after-if",
+          "ru": "Русское «если пойдёт плохо» — будущее, но после if ставят настоящее время: goes.",
+          "en": "Russian uses the future here, but after if English uses the present: goes."
+        },
+        {
+          "text": "go",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Бой — это it, поэтому к глаголу нужно -s: goes.",
+          "en": "Fight is it, so the verb needs -s: goes."
+        },
+        {
+          "text": "would go",
+          "right": false,
+          "tag": "would-in-if",
+          "ru": "Would не ставят в часть с if; о реальном будущем там нужно goes.",
+          "en": "Would does not go in the if part; for a real future it takes goes."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-passive",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Tim ___ by our healer two seconds before the end of the fight.",
+      "full": "Tim was saved by our healer two seconds before the end of the fight.",
+      "options": [
+        {
+          "text": "has been saved",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "Бой уже закончился, и момент назван, поэтому не Present Perfect, а was saved.",
+          "en": "The fight is over and the moment is named, so not the Present Perfect: was saved."
+        },
+        {
+          "text": "saved",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "Тим не спасал, его спасли: в пассиве нужен be, was saved.",
+          "en": "Tim did not save anyone; he was saved: the passive needs be, was saved."
+        },
+        {
+          "text": "was save",
+          "right": false,
+          "tag": "past-form",
+          "ru": "В пассиве после was нужна третья форма: saved.",
+          "en": "In the passive, was needs the past participle: saved."
+        },
+        {
+          "text": "was saved",
+          "right": true,
+          "tag": null,
+          "ru": "Тима спас хилер, на это указывает by: пассив в прошлом, was saved.",
+          "en": "The healer saved Tim, as by shows: the past passive, was saved."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "healer — хилер, лечит команду"
+    },
+    {
+      "theme": "b1-passive",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Why can't you play today?",
+      "full": "My PC was sent to a repair shop on Friday.",
+      "options": [
+        {
+          "text": "My PC was sent to a repair shop on Friday.",
+          "right": true,
+          "tag": null,
+          "ru": "Компьютер отправили, это пассив: was sent; перед днём — on Friday.",
+          "en": "Someone sent the PC, so the passive: was sent; a day takes on: on Friday."
+        },
+        {
+          "text": "My PC sent to a repair shop on Friday.",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "Компьютер сам ничего не отправлял: в пассиве нужен was.",
+          "en": "The PC did not send anything: the passive needs was."
+        },
+        {
+          "text": "My PC was sent to a repair shop in Friday.",
+          "right": false,
+          "tag": "in-for-on",
+          "ru": "Русское «в пятницу» тянет к in, но перед днём недели ставят on.",
+          "en": "Russian «в пятницу» pulls toward in, but a day of the week takes on."
+        },
+        {
+          "text": "My PC has been sent to a repair shop on Friday.",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "С on Friday — законченным временем — Present Perfect не ставят: was sent.",
+          "en": "On Friday is a finished time, so not the Present Perfect: was sent."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-used-to",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "When I started playing, I ___ scared of ranked matches, but now I love them.",
+      "full": "When I started playing, I used to be scared of ranked matches, but now I love them.",
+      "options": [
+        {
+          "text": "used to",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "Scared — состояние, а не глагол, поэтому нужно used to be.",
+          "en": "Scared is a state, not a verb, so it needs used to be."
+        },
+        {
+          "text": "have been",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "When I started playing — законченное время, Present Perfect с ним не ставят.",
+          "en": "When I started playing is a finished time, so the Present Perfect does not fit."
+        },
+        {
+          "text": "use to be",
+          "right": false,
+          "tag": "used-to-now",
+          "ru": "В утверждении форма used to, с -d на конце.",
+          "en": "In a statement the form is used to, with -d."
+        },
+        {
+          "text": "used to be",
+          "right": true,
+          "tag": null,
+          "ru": "Раньше боялся, а теперь нет (but now I love them): used to be.",
+          "en": "Scared before but not now (but now I love them): used to be."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "ranked matches — рейтинговые матчи"
+    },
+    {
+      "theme": "b1-used-to",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Were you always this good at Marvel Rivals?",
+      "full": "No way! When I started, I used to lose almost every match.",
+      "options": [
+        {
+          "text": "No way! When I started, I used to lose almost every match.",
+          "right": true,
+          "tag": null,
+          "ru": "Привычка из прошлого, которой больше нет: used to lose.",
+          "en": "A past habit that is gone now: used to lose."
+        },
+        {
+          "text": "No way! When I started, I have lost almost every match.",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "When I started — законченное время, Present Perfect с ним не ставят.",
+          "en": "When I started is a finished time, so the Present Perfect does not fit."
+        },
+        {
+          "text": "No way! When I started, I used to lost almost every match.",
+          "right": false,
+          "tag": "past-form",
+          "ru": "После used to глагол в базовой форме: lose, а не lost.",
+          "en": "After used to the verb is in the base form: lose, not lost."
+        },
+        {
+          "text": "No way! When I started, I use to lose almost every match.",
+          "right": false,
+          "tag": "used-to-now",
+          "ru": "В утверждении о прошлом форма used to, с -d.",
+          "en": "In a statement about the past the form is used to, with -d."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-verb-patterns",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Why does Pasha always play Groot?",
+      "full": "He enjoys protecting the team.",
+      "options": [
+        {
+          "text": "He enjoys to protect the team.",
+          "right": false,
+          "tag": "to-after-enjoy",
+          "ru": "Русский инфинитив тянет к to, но после enjoy нужно -ing: enjoys protecting.",
+          "en": "The Russian infinitive pulls toward to, but enjoy takes -ing: enjoys protecting."
+        },
+        {
+          "text": "He used to enjoy protecting the team.",
+          "right": false,
+          "tag": "used-to-now",
+          "ru": "Used to — о прошлом, а вопрос о том, почему он играет так сейчас.",
+          "en": "Used to is about the past, but the question is about why he plays this way now."
+        },
+        {
+          "text": "He enjoy protecting the team.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Pasha — это he, поэтому к глаголу нужно -s: enjoys.",
+          "en": "Pasha is he, so the verb needs -s: enjoys."
+        },
+        {
+          "text": "He enjoys protecting the team.",
+          "right": true,
+          "tag": null,
+          "ru": "После enjoy идёт -ing: enjoys protecting.",
+          "en": "Enjoy is followed by -ing: enjoys protecting."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-verb-patterns",
+      "kind": "pick_word",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Last night Max ___ to play one more match, but his mum said no.",
+      "full": "Last night Max wanted to play one more match, but his mum said no.",
+      "options": [
+        {
+          "text": "want",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Last night — прошлое, поэтому нужна форма прошедшего: wanted.",
+          "en": "Last night is in the past, so the verb needs its past form: wanted."
+        },
+        {
+          "text": "wanted",
+          "right": true,
+          "tag": null,
+          "ru": "После want идёт to + глагол: wanted to play.",
+          "en": "Want is followed by to + verb: wanted to play."
+        },
+        {
+          "text": "used to want",
+          "right": false,
+          "tag": "used-to-now",
+          "ru": "Used to — о привычке, а last night — один вечер.",
+          "en": "Used to is for a habit, but last night is one evening."
+        },
+        {
+          "text": "enjoyed",
+          "right": false,
+          "tag": "to-after-enjoy",
+          "ru": "После enjoy идёт -ing, а не to + глагол.",
+          "en": "Enjoy is followed by -ing, not to + verb."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-relative-clauses",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как сказать: «Герой, которого Даша выбирает чаще всего, — Шторм»?",
+      "full": "The hero that Dasha picks most often is Storm.",
+      "options": [
+        {
+          "text": "The hero that Dasha picks most often Storm.",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "Русское тире заменяет глагол, но в английском нужен is: is Storm.",
+          "en": "The Russian dash stands for the verb, but English needs is: is Storm."
+        },
+        {
+          "text": "The hero what Dasha picks most often is Storm.",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "Русское «которого» тянет к what, но после существительного нужно that или who.",
+          "en": "Russian «которого» pulls toward what, but after a noun use that or who."
+        },
+        {
+          "text": "The hero that Dasha picks most often is Storm.",
+          "right": true,
+          "tag": null,
+          "ru": "That после hero вводит часть «которого выбирает Даша», а дальше нужен is.",
+          "en": "That after hero starts the part about Dasha's choice, and then is follows."
+        },
+        {
+          "text": "The hero that Dasha pick most often is Storm.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Dasha — это she, поэтому к глаголу нужно -s: picks.",
+          "en": "Dasha is she, so the verb needs -s: picks."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-relative-clauses",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Who taught you to play Venom?",
+      "full": "A girl from my class who streams every evening.",
+      "options": [
+        {
+          "text": "A girl from my class who stream every evening.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Who здесь заменяет a girl, то есть she, поэтому streams с -s.",
+          "en": "Who stands for a girl, she, so streams with -s."
+        },
+        {
+          "text": "A girl from my class who streams every evening.",
+          "right": true,
+          "tag": null,
+          "ru": "Who — о людях, а после него глагол с -s: who streams.",
+          "en": "Who is for people, and the verb after it takes -s: who streams."
+        },
+        {
+          "text": "A girl from my class who streaming every evening.",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "Без is форма с -ing не работает; здесь нужно who streams.",
+          "en": "Without is the -ing form does not work; this needs who streams."
+        },
+        {
+          "text": "A girl from my class which streams every evening.",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "Which — о вещах, а девушка — человек, поэтому who.",
+          "en": "Which is for things, and a girl is a person, so who."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "stream — вести трансляцию игры"
+    },
+    {
+      "theme": "b2-third-conditional",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "If our healer ___ alive, we would have won that fight.",
+      "full": "If our healer had stayed alive, we would have won that fight.",
+      "options": [
+        {
+          "text": "had stayed",
+          "right": true,
+          "tag": null,
+          "ru": "Хилер не выжил, бой проигран: в части с if нужно had stayed.",
+          "en": "The healer did not survive and the fight was lost: the if part needs had stayed."
+        },
+        {
+          "text": "has stayed",
+          "right": false,
+          "tag": "mixed-tense",
+          "ru": "Present Perfect не передаёт нереальное прошлое; нужно had stayed.",
+          "en": "The Present Perfect cannot show an unreal past; it needs had stayed."
+        },
+        {
+          "text": "would have stayed",
+          "right": false,
+          "tag": "would-in-if",
+          "ru": "Would не ставят в часть с if, хотя по-русски «бы» есть в обеих частях.",
+          "en": "Would does not go in the if part, although Russian has «бы» in both."
+        },
+        {
+          "text": "will stay",
+          "right": false,
+          "tag": "will-after-if",
+          "ru": "Will после if не ставят, а бой уже прошёл: had stayed.",
+          "en": "Will does not go after if, and the fight is over: had stayed."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "healer — хилер, лечит команду"
+    },
+    {
+      "theme": "b2-third-conditional",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как сказать: «Если бы мы взяли второго хилера, мы бы выиграли вчерашний матч»?",
+      "full": "If we had picked a second healer, we would have won yesterday's match.",
+      "options": [
+        {
+          "text": "If we had picked a second healer, we would win yesterday's match.",
+          "right": false,
+          "tag": "mixed-tense",
+          "ru": "Матч был вчера, поэтому в результате нужно would have won, а не would win.",
+          "en": "The match was yesterday, so the result needs would have won, not would win."
+        },
+        {
+          "text": "If we will pick a second healer, we would have won yesterday's match.",
+          "right": false,
+          "tag": "will-after-if",
+          "ru": "Will после if не ставят, а речь о вчерашнем матче: had picked.",
+          "en": "Will does not go after if, and this is about yesterday's match: had picked."
+        },
+        {
+          "text": "If we had picked a second healer, we would have won yesterday's match.",
+          "right": true,
+          "tag": null,
+          "ru": "Прошлое, которое уже не изменить: had picked и would have won.",
+          "en": "A past that cannot change: had picked and would have won."
+        },
+        {
+          "text": "If we would have picked a second healer, we would have won yesterday's match.",
+          "right": false,
+          "tag": "would-in-if",
+          "ru": "Would не ставят в часть с if, хотя по-русски «бы» есть в обеих частях.",
+          "en": "Would does not go in the if part, although Russian has «бы» in both."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "healer — хилер, лечит команду"
+    },
+    {
+      "theme": "b2-reported-speech",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как сказать: «Перед вчерашним матчем Егор спросил, каким героем я буду играть»?",
+      "full": "Before yesterday's match, Egor asked me which hero I would play.",
+      "options": [
+        {
+          "text": "Before yesterday's match, Egor has asked me which hero I would play.",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "Вчерашний матч — законченное время, Present Perfect с ним не ставят: asked.",
+          "en": "Yesterday's match is a finished time, so not the Present Perfect: asked."
+        },
+        {
+          "text": "Before yesterday's match, Egor asked me which hero would I play.",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "В пересказанном вопросе порядок слов прямой: which hero I would play.",
+          "en": "A reported question keeps statement word order: which hero I would play."
+        },
+        {
+          "text": "Before yesterday's match, Egor asked me which hero I will play.",
+          "right": false,
+          "tag": "no-backshift",
+          "ru": "Матч уже прошёл, поэтому will после asked сдвигается в would, хотя по-русски «буду».",
+          "en": "The match is over, so will moves back to would after asked, though Russian says «буду»."
+        },
+        {
+          "text": "Before yesterday's match, Egor asked me which hero I would play.",
+          "right": true,
+          "tag": null,
+          "ru": "«Will you play…?» в пересказе становится which hero I would play, с прямым порядком слов.",
+          "en": "Which hero will you play? becomes which hero I would play, with statement word order."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b2-reported-speech",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "During last night's match, Kostya asked us why ___ voice chat.",
+      "full": "During last night's match, Kostya asked us why we weren't using voice chat.",
+      "options": [
+        {
+          "text": "weren't we using",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "В пересказанном вопросе порядок слов как в утверждении: why we weren't using.",
+          "en": "A reported question keeps statement word order: why we weren't using."
+        },
+        {
+          "text": "we weren't using",
+          "right": true,
+          "tag": null,
+          "ru": "«Why aren't you using…?» в пересказе: прямой порядок слов и aren't сдвигается в weren't.",
+          "en": "Why aren't you using? is reported with statement order, and aren't moves back to weren't."
+        },
+        {
+          "text": "we haven't used",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "Матч был вчера вечером, это законченное время: Present Perfect не подходит.",
+          "en": "The match was last night, a finished time: the Present Perfect does not fit."
+        },
+        {
+          "text": "we aren't using",
+          "right": false,
+          "tag": "no-backshift",
+          "ru": "Матч уже прошёл, поэтому после asked aren't сдвигается в weren't.",
+          "en": "The match is over, so after asked aren't moves back to weren't."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b2-wish",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как сказать: «Наш капитан жалеет, что мы мало тренировались перед турниром»?",
+      "full": "Our captain wishes we had trained more before the tournament.",
+      "options": [
+        {
+          "text": "Our captain wishes we had trained more before the tournament.",
+          "right": true,
+          "tag": null,
+          "ru": "Сожаление о прошлом: wish + had + третья форма, had trained.",
+          "en": "A regret about the past: wish + had + past participle, had trained."
+        },
+        {
+          "text": "Our captain wishes we would have trained more before the tournament.",
+          "right": false,
+          "tag": "would-in-if",
+          "ru": "Would после wish о прошлом не ставят: нужно had trained.",
+          "en": "Would does not go after wish about the past: use had trained."
+        },
+        {
+          "text": "Our captain wish we had trained more before the tournament.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Капитан — это he или she, поэтому к wish нужно -es: wishes.",
+          "en": "The captain is he or she, so wish needs -es: wishes."
+        },
+        {
+          "text": "Our captain wishes we have trained more before the tournament.",
+          "right": false,
+          "tag": "wish-present",
+          "ru": "Тренировки уже в прошлом, поэтому после wish нужно had trained.",
+          "en": "The training is in the past, so wish needs had trained."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b2-wish",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Why is Roma so quiet tonight?",
+      "full": "He wishes he hadn't left the last match so early.",
+      "options": [
+        {
+          "text": "He wish he hadn't left the last match so early.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Roma — это he, поэтому к wish нужно -es: wishes.",
+          "en": "Roma is he, so wish needs -es: wishes."
+        },
+        {
+          "text": "He wishes he hasn't left the last match so early.",
+          "right": false,
+          "tag": "wish-present",
+          "ru": "Матч уже прошёл, поэтому после wish нужно hadn't left.",
+          "en": "The match is over, so wish needs hadn't left."
+        },
+        {
+          "text": "He wishes he wouldn't have left the last match so early.",
+          "right": false,
+          "tag": "would-in-if",
+          "ru": "Would после wish о прошлом не ставят: нужно hadn't left.",
+          "en": "Would does not go after wish about the past: use hadn't left."
+        },
+        {
+          "text": "He wishes he hadn't left the last match so early.",
+          "right": true,
+          "tag": null,
+          "ru": "Жалеет о том, что уже сделал: wish + had + третья форма, hadn't left.",
+          "en": "He regrets something already done: wish + had + past participle, hadn't left."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b2-general-articles",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как сказать: «Терпение важно в рейтинговых матчах, особенно в последнем раунде»?",
+      "full": "Patience is important in ranked matches, especially in the last round.",
+      "options": [
+        {
+          "text": "Patience is important in ranked matches, especially in a last round.",
+          "right": false,
+          "tag": "the-for-a",
+          "ru": "Последний раунд в матче один, поэтому the last round, а не a.",
+          "en": "A match has only one last round, so the last round, not a."
+        },
+        {
+          "text": "Patience is important in ranked matches, especially in last round.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед last в значении «последний» нужен the.",
+          "en": "Last meaning the final one needs the."
+        },
+        {
+          "text": "The patience is important in ranked matches, especially in the last round.",
+          "right": false,
+          "tag": "the-general",
+          "ru": "Терпение вообще — абстрактное понятие, оно идёт без артикля: patience.",
+          "en": "Patience in general is an abstract idea and takes no article."
+        },
+        {
+          "text": "Patience is important in ranked matches, especially in the last round.",
+          "right": true,
+          "tag": null,
+          "ru": "Терпение вообще — без артикля, а последний раунд один: the last round.",
+          "en": "Patience in general takes no article, and there is one last round: the last round."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "ranked matches — рейтинговые матчи"
+    },
+    {
+      "theme": "b2-general-articles",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Any advice for a new player?",
+      "full": "Remember that practice beats talent, and play the same hero for a week.",
+      "options": [
+        {
+          "text": "Remember that the practice beats talent, and play the same hero for a week.",
+          "right": false,
+          "tag": "the-general",
+          "ru": "Практика вообще — абстрактное понятие, оно идёт без артикля: practice.",
+          "en": "Practice in general is an abstract idea and takes no article."
+        },
+        {
+          "text": "Remember that practice beats talent, and play the same hero for a week.",
+          "right": true,
+          "tag": null,
+          "ru": "Практика и талант вообще — без артикля, а «тот же самый» — всегда the same.",
+          "en": "Practice and talent in general take no article, and same always takes the."
+        },
+        {
+          "text": "Remember that practice beats talent, and play a same hero for a week.",
+          "right": false,
+          "tag": "the-for-a",
+          "ru": "Same не сочетается с a: всегда the same.",
+          "en": "Same never goes with a: it is always the same."
+        },
+        {
+          "text": "Remember that practice beats talent, and play same hero for a week.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед same нужен артикль the: the same hero.",
+          "en": "Same needs the article the: the same hero."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Not once ___ in yesterday's match: my team protected me the whole time.",
+      "full": "Not once did I die in yesterday's match: my team protected me the whole time.",
+      "options": [
+        {
+          "text": "I died",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Фраза начинается с not once, поэтому нужен вопросительный порядок: did I die.",
+          "en": "The sentence starts with not once, so it needs question order: did I die."
+        },
+        {
+          "text": "did I die",
+          "right": true,
+          "tag": null,
+          "ru": "После not once порядок слов как в вопросе: did I, а die в базовой форме.",
+          "en": "After not once the word order is like a question: did I, with die in the base form."
+        },
+        {
+          "text": "have I died",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "Вчерашний матч — законченное время, Present Perfect с ним не ставят: did I die.",
+          "en": "Yesterday's match is a finished time, so not the Present Perfect: did I die."
+        },
+        {
+          "text": "did I died",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После did глагол в базовой форме: die, а не died.",
+          "en": "After did the verb is in the base form: die, not died."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Why didn't you play with us last night?",
+      "full": "Had you written to me, I would have joined.",
+      "options": [
+        {
+          "text": "You had written to me, I would have joined.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Без if условие строится с инверсией: Had you written.",
+          "en": "Without if, the condition needs inversion: Had you written."
+        },
+        {
+          "text": "Had you wrote to me, I would have joined.",
+          "right": false,
+          "tag": "past-form",
+          "ru": "После had нужна третья форма: written, а wrote — это Past Simple.",
+          "en": "After had you need the past participle written; wrote is the Past Simple."
+        },
+        {
+          "text": "Had you written to me, I would have joined.",
+          "right": true,
+          "tag": null,
+          "ru": "Had you written заменяет If you had written: had встаёт перед подлежащим.",
+          "en": "Had you written replaces If you had written: had comes before the subject."
+        },
+        {
+          "text": "Would you have written to me, I would have joined.",
+          "right": false,
+          "tag": "would-in-if",
+          "ru": "Would не ставят в условие, даже с инверсией: Had you written.",
+          "en": "Would does not go in the condition, even with inversion: Had you written."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-mixed-conditionals",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как сказать: «Если бы я не потратил все деньги на скины в прошлом месяце, у меня сейчас была бы новая мышка»?",
+      "full": "If I hadn't spent all my money on skins last month, I'd have a new mouse now.",
+      "options": [
+        {
+          "text": "If I wouldn't have spent all my money on skins last month, I'd have a new mouse now.",
+          "right": false,
+          "tag": "would-in-if",
+          "ru": "Would не ставят в часть с if, хотя по-русски «бы» есть в обеих частях: hadn't spent.",
+          "en": "Would does not go in the if part, although Russian has «бы» in both: hadn't spent."
+        },
+        {
+          "text": "If I hadn't spent all my money on skins last month, I'd have a new mouse now.",
+          "right": true,
+          "tag": null,
+          "ru": "Условие в прошлом (last month), результат сейчас (now): hadn't spent и I'd have.",
+          "en": "A past condition (last month) with a present result (now): hadn't spent and I'd have."
+        },
+        {
+          "text": "If I hadn't spended all my money on skins last month, I'd have a new mouse now.",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Spend — неправильный глагол: третья форма spent, а не spended.",
+          "en": "Spend is irregular: its past participle is spent, not spended."
+        },
+        {
+          "text": "If I didn't spend all my money on skins last month, I'd have a new mouse now.",
+          "right": false,
+          "tag": "mixed-tense",
+          "ru": "Last month — прошлое, поэтому в условии нужно hadn't spent, а не Past Simple.",
+          "en": "Last month is the past, so the condition needs hadn't spent, not the Past Simple."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "skin — облик героя в игре"
+    },
+    {
+      "theme": "c1-mixed-conditionals",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Why didn't you try Magik yesterday?",
+      "full": "If I weren't so scared of new heroes, I would have given her a try.",
+      "options": [
+        {
+          "text": "If I am not so scared of new heroes, I would have given her a try.",
+          "right": false,
+          "tag": "mixed-tense",
+          "ru": "Am — реальное настоящее, а условие нереальное: нужно weren't.",
+          "en": "Am is a real present, but the condition is unreal: it needs weren't."
+        },
+        {
+          "text": "If I wouldn't be so scared of new heroes, I would have given her a try.",
+          "right": false,
+          "tag": "would-in-if",
+          "ru": "Would не ставят в часть с if: русское «если бы я не боялся» передаётся через weren't.",
+          "en": "Would does not go in the if part: Russian «если бы я не боялся» becomes weren't."
+        },
+        {
+          "text": "If I weren't so scared of new heroes, I would have given her a try.",
+          "right": true,
+          "tag": null,
+          "ru": "Страх есть и сейчас (weren't), а попробовать можно было вчера (would have given).",
+          "en": "The fear is still there now (weren't), and the try would have been yesterday (would have given)."
+        },
+        {
+          "text": "If I weren't so scared of new heroes, I would have gave her a try.",
+          "right": false,
+          "tag": "past-form",
+          "ru": "После would have нужна третья форма: given, а gave — это Past Simple.",
+          "en": "After would have you need the past participle given; gave is the Past Simple."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-cleft",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Stas has lost five matches in a row.",
+      "full": "I know. What he needs is a long break from ranked.",
+      "options": [
+        {
+          "text": "I know. What he needs, it is a long break from ranked.",
+          "right": false,
+          "tag": "no-is-cleft",
+          "ru": "После What … сразу идёт is, без it: What he needs is.",
+          "en": "What … is followed directly by is, with no it: What he needs is."
+        },
+        {
+          "text": "I know. What he need is a long break from ranked.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "He — значит к глаголу нужно -s: needs.",
+          "en": "He takes a verb with -s: needs."
+        },
+        {
+          "text": "I know. What he needs is a long break from ranked.",
+          "right": true,
+          "tag": null,
+          "ru": "What he needs is выделяет главное: ему нужен перерыв.",
+          "en": "What he needs is puts the focus on the main point: he needs a break."
+        },
+        {
+          "text": "I know. Which he needs is a long break from ranked.",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "Which относится к уже названному предмету, а здесь его нет: нужно What.",
+          "en": "Which refers to a noun already named, and there is none here: What is needed."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "ranked — рейтинговые матчи"
+    },
+    {
+      "theme": "c1-cleft",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как сказать: «Что я хочу знать, так это когда выйдет новый сезон»?",
+      "full": "What I want to know is when the new season comes out.",
+      "options": [
+        {
+          "text": "What I want to know is when the new season comes out.",
+          "right": true,
+          "tag": null,
+          "ru": "What … is выделяет главное, а после when — прямой порядок слов: when the new season comes out.",
+          "en": "What … is puts the focus on the main point, and when takes statement order."
+        },
+        {
+          "text": "What I want to know when the new season comes out.",
+          "right": false,
+          "tag": "no-is-cleft",
+          "ru": "В выделении с What нужен is: What I want to know is.",
+          "en": "A What cleft needs is: What I want to know is."
+        },
+        {
+          "text": "What I want to know is when does the new season come out.",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "После is when идёт не вопрос, а часть предложения: прямой порядок, без does.",
+          "en": "After is when comes part of a sentence, not a question: statement order, no does."
+        },
+        {
+          "text": "Which I want to know is when the new season comes out.",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "Which относится к уже названному предмету, а здесь его нет: нужно What.",
+          "en": "Which refers to a noun already named, and there is none here: What is needed."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c2-subjunctive",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как сказать: «Капитан предложил, чтобы каждой команде дали пять минут на разминку»?",
+      "full": "The captain proposed that each team be given five minutes to warm up.",
+      "options": [
+        {
+          "text": "The captain proposed that each team be given five minutes to warm up.",
+          "right": true,
+          "tag": null,
+          "ru": "После propose that — базовая форма для всех лиц, в пассиве be given.",
+          "en": "After propose that the base form is used for every subject: in the passive, be given."
+        },
+        {
+          "text": "The captain proposed that each team would be given five minutes to warm up.",
+          "right": false,
+          "tag": "should-subj",
+          "ru": "После propose that would не ставят: нужна базовая форма, be given.",
+          "en": "Would does not follow propose that: it needs the base form, be given."
+        },
+        {
+          "text": "The captain proposed each team to be given five minutes to warm up.",
+          "right": false,
+          "tag": "to-after-enjoy",
+          "ru": "После propose не ставят «кого-то + to»: нужно proposed that each team be given.",
+          "en": "Propose does not take an object + to: it needs proposed that each team be given."
+        },
+        {
+          "text": "The captain proposed that each team given five minutes to warm up.",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "Минуты даёт кто-то другой, поэтому нужен пассив с be: be given.",
+          "en": "Someone else gives the minutes, so the passive needs be: be given."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c2-subjunctive",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Our final kept crashing yesterday.",
+      "full": "Then we should demand that it be rescheduled.",
+      "options": [
+        {
+          "text": "Then we should demand it to be rescheduled.",
+          "right": false,
+          "tag": "to-after-enjoy",
+          "ru": "После demand не ставят «что-то + to»: нужно demand that it be rescheduled.",
+          "en": "Demand does not take an object + to: it needs demand that it be rescheduled."
+        },
+        {
+          "text": "Then we should demand that it rescheduled.",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "Финал переносит кто-то другой, поэтому нужен пассив с be: be rescheduled.",
+          "en": "Someone else reschedules the final, so the passive needs be: be rescheduled."
+        },
+        {
+          "text": "Then we should demand that it would be rescheduled.",
+          "right": false,
+          "tag": "should-subj",
+          "ru": "После demand that would не ставят: нужна базовая форма, be rescheduled.",
+          "en": "Would does not follow demand that: it needs the base form, be rescheduled."
+        },
+        {
+          "text": "Then we should demand that it be rescheduled.",
+          "right": true,
+          "tag": null,
+          "ru": "После demand that — базовая форма для всех лиц, в пассиве be rescheduled.",
+          "en": "After demand that the base form is used for every subject: in the passive, be rescheduled."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "reschedule — перенести на другое время"
+    }
+  ],
+  "placement": []
+}
