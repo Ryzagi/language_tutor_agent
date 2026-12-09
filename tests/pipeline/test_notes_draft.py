@@ -184,6 +184,18 @@ def test_the_instructions_name_every_rule_the_drafter_must_keep():
         assert fact in DRAFT_INSTRUCTIONS, fact
 
 
+def test_the_drafter_is_told_not_to_list_one_mistake_once_for_each_subject():
+    [side_by_side] = [rule for rule in DRAFT_INSTRUCTIONS.split("\n- ") if "stand side by side" in rule]
+    for fact in [
+        "each wrong for its own reason alone in one and the same sentence",  # why the mistakes must fit one sentence
+        "arises only with one subject or one word",
+        "the one mistake that covers every such case",
+        "the wrong form of be for the subject",
+        "not once for each subject or word",
+    ]:
+        assert fact in side_by_side, fact
+
+
 def test_the_instructions_say_what_a_contrast_entry_is():
     described = DRAFT_INSTRUCTIONS.split("\ncontrast: ")[1].split("\n\n")[0]  # the field's paragraph
     for fact in [

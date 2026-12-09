@@ -40,6 +40,14 @@ CHECKLIST: tuple[tuple[str, str], ...] = (  # (item id, the question): the audit
         ),
     ),
     (
+        "together",
+        (
+            "Can the mistakes share a sentence: can any two of them (up to A2) or any three (from B1) be the wrong"
+            " options of one exercise, each wrong for its own reason alone? Name a mistake that arises only with a"
+            " subject or a word that another mistake rules out."
+        ),
+    ),
+    (
         "owner",
         (
             "Does a tag of an easier theme, listed in the prompt, name this very mistake, so that the mistake should"

@@ -32,20 +32,35 @@ def with_notes(content: Content, theme_id: str, notes: WriterNotes) -> Content:
     return replace(content, themes={**content.themes, theme_id: replace(content.themes[theme_id], notes=notes)})
 
 
-def test_the_checklist_is_the_nine_fixed_items():
+def test_the_checklist_has_ten_items_with_different_ids():
     assert ITEMS == [
         "level",
         "narrow",
         "mistake-real",
         "right-right",
         "tag-fit",
+        "together",
         "owner",
         "both-fine",
         "card",
         "russian",
     ]
-    assert all(question.endswith("?") for _item, question in CHECKLIST)
+    assert len(set(ITEMS)) == len(ITEMS) == 10
+    assert all("?" in question for _item, question in CHECKLIST)  # each asks; together's then says what to name
     assert OTHER == "other" and OTHER not in ITEMS
+
+
+def test_the_checklist_asks_whether_the_mistakes_can_share_a_sentence(content):
+    question = dict(CHECKLIST)["together"]
+    for fact in [
+        "share a sentence",
+        "any two of them (up to A2) or any three (from B1)",  # as many as an exercise has wrong options
+        "each wrong for its own reason alone",
+        "a subject or a word that another mistake rules out",
+    ]:
+        assert fact in question, fact
+    lines = audit_prompt(content, THEME, notes_for(content, THEME)).splitlines()
+    assert f"- together: {question}" in lines and "Level: B1" in lines  # the level the question turns on is shown
 
 
 def test_the_prompt_holds_the_whole_checklist_and_every_mistake(content):
@@ -179,6 +194,13 @@ async def test_an_item_outside_the_checklist_is_kept_as_other(content):
         Doubt(OTHER, "ps-for-pp: what_en", "Recieved is misspelt."),
         Doubt("card", "rule card: trap", "The trap is not among the mistakes."),
     )
+
+
+async def test_a_together_doubt_is_kept_under_its_item(content):
+    why = "ps-for-pp arises only with a subject that be-omitted rules out, so no exercise can offer both."
+    ai = ScriptedAi()
+    ai.push(Step.AUDIT, AuditReply(doubts=[DoubtDraft(item="together", where="ps-for-pp", why=why)]))
+    assert await audit_notes(ai, content, THEME, notes_for(content, THEME)) == (Doubt("together", "ps-for-pp", why),)
 
 
 @pytest.mark.parametrize(

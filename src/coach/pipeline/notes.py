@@ -122,7 +122,9 @@ again and again. Not invented, rare or merely possible ones.
 confusion with a neighbouring form (choosing that form where this theme's form is needed), never an invented mistake.
 - Each mistake is a wrong choice that a learner who has not yet mastered the theme might well pick, made at the \
 point the theme tests. Two or three different mistakes must be able to stand side by side as the wrong options of one \
-exercise, next to the right form.
+exercise, next to the right form, each wrong for its own reason alone in one and the same sentence. So a mistake that \
+arises only with one subject or one word is listed as the one mistake that covers every such case (for example, the \
+wrong form of be for the subject), not once for each subject or word.
 - Every wrong example is wrong in both American and British English, in speech and in writing, and not merely \
 informal or less usual. A form that is correct in either is never a mistake: it goes under both_fine.
 - Every right example is correct and natural English.
