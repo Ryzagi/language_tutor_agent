@@ -771,36 +771,36 @@
       "kind": "pick_sentence",
       "interest": "chatting",
       "contrast": false,
-      "sentence": "Как сказать: «Лена хранит все наши переписки с 2020 года»?",
-      "full": "Lena has kept all our chats since 2020.",
+      "sentence": "Как сказать: «С 2020 года Лена держит в нашем чате одну и ту же аватарку»?",
+      "full": "Since 2020, Lena has kept the same profile picture in our chat.",
       "options": [
         {
-          "text": "Lena have kept all our chats since 2020.",
+          "text": "Since 2020, Lena have kept the same profile picture in our chat.",
           "right": false,
           "tag": "no-third-s",
           "ru": "Lena — это she, поэтому has kept, а не have kept.",
           "en": "Lena is she, so has kept, not have kept."
         },
         {
-          "text": "Lena has keeped all our chats since 2020.",
+          "text": "Since 2020, Lena has keeped the same profile picture in our chat.",
           "right": false,
           "tag": "past-form",
           "ru": "Keep — неправильный глагол: третья форма kept, а не keeped.",
           "en": "Keep is irregular: its past participle is kept, not keeped."
         },
         {
-          "text": "Lena keeps all our chats since 2020.",
+          "text": "Since 2020, Lena keeps the same profile picture in our chat.",
           "right": false,
           "tag": "ps-for-pp",
-          "ru": "С since и периодом до сейчас нужен Present Perfect, а не Present Simple, хотя по-русски «хранит».",
-          "en": "Since and a period up to now need the Present Perfect, not the Present Simple, though Russian says «хранит»."
+          "ru": "Русское «держит» тянет к Present Simple, но с since и периодом до сейчас нужен Present Perfect.",
+          "en": "Russian «держит» pulls toward the Present Simple, but since and a period up to now need the Present Perfect."
         },
         {
-          "text": "Lena has kept all our chats since 2020.",
+          "text": "Since 2020, Lena has kept the same profile picture in our chat.",
           "right": true,
           "tag": null,
-          "ru": "С 2020 года и до сих пор: since требует Present Perfect, has kept.",
-          "en": "From 2020 until now: since needs the Present Perfect, has kept."
+          "ru": "Аватарка та же с 2020 года и до сих пор: since требует Present Perfect, has kept.",
+          "en": "The same picture from 2020 until now: since needs the Present Perfect, has kept."
         }
       ],
       "translation_ru": null,
@@ -891,40 +891,40 @@
       "kind": "fill_gap",
       "interest": "chatting",
       "contrast": false,
-      "sentence": "If Polina ___ my message tonight, I'll call her.",
-      "full": "If Polina doesn't answer my message tonight, I'll call her.",
+      "sentence": "If my phone ___ before our call, I'll join from my laptop.",
+      "full": "If my phone dies before our call, I'll join from my laptop.",
       "options": [
         {
-          "text": "won't answer",
+          "text": "will die",
           "right": false,
           "tag": "will-after-if",
-          "ru": "Русское «если не ответит» — будущее, но после if ставят настоящее время: doesn't answer.",
-          "en": "Russian uses the future here, but after if English uses the present: doesn't answer."
+          "ru": "Русское «если сядет» — будущее, но после if ставят настоящее время: dies.",
+          "en": "Russian uses the future here, but after if English uses the present: dies."
         },
         {
-          "text": "doesn't answer",
+          "text": "dies",
           "right": true,
           "tag": null,
-          "ru": "После if — настоящее время, а Polina — это she: doesn't answer.",
-          "en": "After if the present is used, and Polina is she: doesn't answer."
+          "ru": "После if — настоящее время, а phone — это it: dies.",
+          "en": "After if the present is used, and phone is it: dies."
         },
         {
-          "text": "not answers",
+          "text": "would die",
           "right": false,
-          "tag": "no-do",
-          "ru": "Отрицание в Present Simple строится через doesn't, одного not мало.",
-          "en": "A negative in the Present Simple needs doesn't; not alone is not enough."
+          "tag": "would-in-if",
+          "ru": "Would не ставят в часть с if; о реальном будущем там нужно dies.",
+          "en": "Would does not go in the if part; for a real future it takes dies."
         },
         {
-          "text": "don't answer",
+          "text": "die",
           "right": false,
           "tag": "no-third-s",
-          "ru": "Polina — это she, а с she нужно doesn't, а не don't.",
-          "en": "Polina is she, and she takes doesn't, not don't."
+          "ru": "Телефон — это it, поэтому к глаголу нужно -s: dies.",
+          "en": "Phone is it, so the verb needs -s: dies."
         }
       ],
       "translation_ru": null,
-      "gloss": null
+      "gloss": "die — здесь: разрядиться (о телефоне)"
     },
     {
       "theme": "b1-first-conditional",
