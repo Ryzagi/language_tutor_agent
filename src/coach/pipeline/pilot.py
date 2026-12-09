@@ -18,18 +18,18 @@ from datetime import datetime
 from functools import partial
 from typing import Any
 
-from coach.ai.api import Ai, AiOutOfQuota
+from coach.ai.api import Ai, AiOutOfQuota, AiRefused
 from coach.ai.meter import BudgetReached
-from coach.content.model import INTERESTS, Content, WriterNotes
-from coach.pipeline.audit import audit_notes
+from coach.content.model import INTERESTS, Content, Doubt, WriterNotes
+from coach.pipeline.audit import OTHER, audit_notes
 from coach.pipeline.candidate import normalise, to_exercise
 from coach.pipeline.notes import DraftError, draft_notes
 from coach.pipeline.orders import plan_orders
 from coach.pipeline.run import Attempt, fulfil
 from coach.pipeline.writer import notes_serving
 from coach.store.content import load_content
-from coach.store.db import Conn, Pool
-from coach.store.notes import NotesError, set_doubts, set_notes, usable_tags
+from coach.store.db import Pool
+from coach.store.notes import NotesError, audit_pending, set_doubts, set_notes, usable_tags
 from coach.store.pipeline import (
     StoredOrder,
     add_exercise,
@@ -47,6 +47,11 @@ BUDGET = "budget"  # the run's own limit was reached
 QUOTA = "quota"  # OpenAI answered that the account or project has no quota left
 _STOPPED = {BUDGET: "the run's own limit is reached", QUOTA: "OpenAI says the account or project has no quota left"}
 _DUPLICATE = "duplicate"  # the free checks' code for a sentence in stock
+AUDIT_REFUSED = Doubt(  # stored in place of the audit's doubts when the auditor refuses: the audit informs, never gates
+    OTHER,
+    "audit",
+    "The auditor refused to answer, so these notes were not audited. Read them yourself before you rely on them.",
+)
 
 
 @dataclass(frozen=True)
@@ -70,10 +75,9 @@ async def run_pilot(pool: Pool, ai: Ai, plan: PilotPlan, clock: Callable[[], dat
        drafted, stored and audited, its doubts stored. Each theme is drafted from the content as the run's last
        ``set_notes`` returned it, so a tag one theme has just added is a listed tag for the next. A theme whose notes
        cannot be had (``DraftError``, or ``NotesError`` when the map changed under the draft) is skipped, with one
-       warning.
-       The audit still has to run for notes whose doubts are null: ``set_notes`` stores notes with their doubts null,
-       and ``set_doubts`` stores the audit's doubts as a list, empty when it doubts nothing; so such notes were stored
-       by a run that stopped before their audit was stored, and they are audited without being drafted again.
+       warning. Notes stored by a run that stopped before their audit was stored (``audit_pending``) are audited
+       without being drafted again. The audit informs the owner and never holds the theme back: when the auditor
+       refuses, ``AUDIT_REFUSED`` is stored in place of its doubts, with one warning, and the run goes on.
     2. With ``notes_only``, the next theme.
     3. Orders. A run without orders on the theme plans ``per_theme`` of them and opens them; one that has them never
        plans them again.
@@ -145,12 +149,12 @@ class _Pilot:
 
     async def notes(self, content: Content, theme_id: str) -> Content | None:
         """The content with the theme's notes in place and audited (see ``run_pilot``, step 1); None when they cannot
-        be had. ``BudgetReached`` and every ``AiError`` other than a drafter's refusal pass through."""
+        be had. ``BudgetReached`` and every ``AiError`` other than a refusal pass through."""
         notes = content.themes[theme_id].notes
         if notes is not None and not _stale(content, theme_id, notes):
             async with self.pool.connection() as conn:
-                unaudited = await _unaudited(conn, theme_id)
-            if unaudited:
+                pending = await audit_pending(conn, theme_id)
+            if pending:
                 await self._audit(content, theme_id)
             return content
         if notes is not None:
@@ -167,13 +171,20 @@ class _Pilot:
         return content
 
     async def _audit(self, content: Content, theme_id: str) -> None:
-        """Audit the theme's notes as ``content`` holds them, and store the doubts."""
+        """Audit the theme's notes as ``content`` holds them, and store the doubts: ``AUDIT_REFUSED`` alone when the
+        auditor refuses."""
         notes = content.themes[theme_id].notes
         assert notes is not None, "only notes are audited"
-        doubts = await audit_notes(self.ai, content, theme_id, notes)
+        try:
+            doubts: tuple[Doubt, ...] = await audit_notes(self.ai, content, theme_id, notes)
+        except AiRefused as refusal:
+            self.say(
+                logging.WARNING, theme_id, "the auditor refused (%s); a doubt says the notes were not audited", refusal
+            )
+            doubts = (AUDIT_REFUSED,)
         async with self.pool.connection() as conn:
             await set_doubts(conn, theme_id, doubts, self.clock())
-        self.say(logging.INFO, theme_id, "notes audited: %d doubts", len(doubts))
+        self.say(logging.INFO, theme_id, "the audit's doubts stored: %d", len(doubts))
 
 
 class _Writing:
@@ -290,16 +301,6 @@ def _stale(content: Content, theme_id: str, notes: WriterNotes) -> bool:
     removed it."""
     usable = usable_tags(content, theme_id)
     return any(mistake.tag not in usable for mistake in notes.mistakes)
-
-
-async def _unaudited(conn: Conn, theme_id: str) -> bool:
-    """Whether the theme has notes whose audit has not been stored: notes whose doubts are null (see ``run_pilot``)."""
-    row = await (
-        await conn.execute(
-            "select notes is not null and doubts is null as unaudited from coach.theme where id = %s", (theme_id,)
-        )
-    ).fetchone()
-    return row is not None and bool(row["unaudited"])
 
 
 def _order_seed(seed: int, order_id: int) -> int:

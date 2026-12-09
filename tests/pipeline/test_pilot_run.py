@@ -15,7 +15,7 @@ import pytest
 from pydantic import BaseModel
 
 from coach import devdb
-from coach.ai.api import AiError, AiOutOfQuota, Reply, Step, T
+from coach.ai.api import AiError, AiOutOfQuota, AiRefused, Reply, Step, T
 from coach.ai.meter import BudgetReached, Meter
 from coach.ai.prices import cost_usd
 from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
@@ -25,7 +25,7 @@ from coach.pipeline.audit import AuditReply, DoubtDraft
 from coach.pipeline.candidate import CandidateDraft, to_exercise
 from coach.pipeline.checks import Fit, Flags, Pick, Safe
 from coach.pipeline.notes import ContrastDraft, MistakeDraft, NotesDraft
-from coach.pipeline.pilot import BUDGET, FINISHED, QUOTA, PilotPlan, run_pilot
+from coach.pipeline.pilot import AUDIT_REFUSED, BUDGET, FINISHED, QUOTA, PilotPlan, run_pilot
 from coach.store.content import get_exercise, load_content, replace_content
 from coach.store.db import Conn, Pool, open_pool
 from coach.store.notes import set_doubts, set_notes
@@ -567,13 +567,26 @@ async def test_an_order_the_notes_no_longer_serve_is_flagged_without_a_call(pool
     assert warning.startswith(f"run {RUN}, theme {THEME}: order {stale.id} ") and "no-third-s" in warning
 
 
-async def test_a_stop_during_the_audit_keeps_the_notes_and_the_next_run_audits_them(pool, content):
+@pytest.mark.parametrize(
+    "error, result",
+    [(AiOutOfQuota("the quota is used up"), QUOTA), (AiError("the provider is busy", retryable=True), None)],
+    ids=["quota", "error"],
+)
+async def test_a_stop_or_an_error_during_the_audit_keeps_the_notes_and_the_next_run_audits_them(
+    pool, content, error, result
+):
     notes = notes_for(content, THEME)
     ai = Fair()
     ai.push(Step.DRAFT, as_draft(notes))
-    ai.push(Step.AUDIT, AiOutOfQuota("the quota is used up"))
-    assert await run_pilot(pool, ai, plan(notes_only=True), clock) == QUOTA
-    assert (await stored_theme(pool)).notes == notes
+    ai.push(Step.AUDIT, error)
+    if result is None:  # only a refusal leaves a doubt in place of the audit
+        with pytest.raises(AiError) as raised:
+            await run_pilot(pool, ai, plan(notes_only=True), clock)
+        assert raised.value is error
+    else:
+        assert await run_pilot(pool, ai, plan(notes_only=True), clock) == result
+    stopped = await stored_theme(pool)
+    assert stopped.notes == notes and stopped.doubts == ()
     again = Fair()
     again.push(Step.AUDIT, audit_reply())
     assert await run_pilot(pool, again, plan(notes_only=True), clock) == FINISHED
@@ -583,6 +596,30 @@ async def test_a_stop_during_the_audit_keeps_the_notes_and_the_next_run_audits_t
     assert last.calls == []  # an audit that doubted nothing is an audit done
     stored = await stored_theme(pool)
     assert stored.notes == notes and stored.doubts == ()
+
+
+async def test_a_refusing_auditor_leaves_a_doubt_and_the_run_goes_on(pool, content, monkeypatch, caplog):
+    caplog.set_level(logging.INFO, logger=LOGGER)
+    known_orders(monkeypatch)
+    notes = notes_for(content, THEME)
+    [draft] = drafts(info_with_notes(content, THEME), 1)
+    ai = Fair()
+    ai.push(Step.DRAFT, as_draft(notes))
+    ai.push(Step.AUDIT, AiRefused("the model refused"))
+    ai.push(Step.WRITE, draft)
+    assert await run_pilot(pool, ai, plan(per_theme=1), clock) == FINISHED
+    assert steps(ai) == [Step.DRAFT, Step.AUDIT, *PASSING]  # the theme's orders are written all the same
+    stored = await stored_theme(pool)
+    assert stored.notes == notes and stored.doubts == (AUDIT_REFUSED,)
+    assert (AUDIT_REFUSED.item, AUDIT_REFUSED.where) == ("other", "audit")
+    assert "refused" in AUDIT_REFUSED.why and "not audited" in AUDIT_REFUSED.why
+    assert not any(dash in AUDIT_REFUSED.why for dash in ("—", "–"))
+    [warning] = pilot_lines(caplog, logging.WARNING)
+    assert warning.startswith(f"run {RUN}, theme {THEME}: the auditor refused")
+    assert [stored.status for stored in await orders(pool)] == ["done"]
+    again = Fair()
+    assert await run_pilot(pool, again, plan(per_theme=1), clock) == FINISHED
+    assert again.calls == []  # the refusal stands as the audit: no AUDIT call on every run
 
 
 async def test_a_limit_reached_before_the_notes_stores_nothing(pool, content):

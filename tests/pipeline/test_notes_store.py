@@ -12,7 +12,15 @@ from coach.content.fixture import fixture_exercises, fixture_placement, fixture_
 from coach.content.model import Content, Contrast, Doubt, ThemeInfo, WriterNotes
 from coach.store.content import load_content, replace_content
 from coach.store.db import Conn
-from coach.store.notes import MAX_TAG_CHARS, MISTAKES, NotesError, set_doubts, set_notes, usable_tags
+from coach.store.notes import (
+    MAX_TAG_CHARS,
+    MISTAKES,
+    NotesError,
+    audit_pending,
+    set_doubts,
+    set_notes,
+    usable_tags,
+)
 from tests.pipeline.samples import notes_for
 from tests.shell.conftest import FIXTURE_PER_THEME, T0, make_learner
 
@@ -259,6 +267,22 @@ async def test_setting_notes_again_clears_the_doubts(pool, content):
         doubts = await one(conn, "select doubts from coach.theme where id = %s", THEME)
     assert stored.themes[THEME].notes == replace(notes, tests="Which tense a finished action takes.")
     assert stored.themes[THEME].doubts == () and doubts is None
+
+
+async def test_notes_await_their_audit_until_doubts_are_stored_even_none(pool, content):
+    notes = notes_for(content, THEME)
+    async with pool.connection() as conn:
+        without_notes = await audit_pending(conn, THEME)
+        unknown = await audit_pending(conn, "zz-no-such-theme")
+        await set_notes(conn, THEME, notes, {}, T0)
+        noted = await audit_pending(conn, THEME)
+        await set_doubts(conn, THEME, (), T0)
+        audited = await audit_pending(conn, THEME)  # an audit that doubted nothing is an audit stored
+        await set_notes(conn, THEME, replace(notes, tests="Which tense a finished action takes."), {}, T0)
+        noted_again = await audit_pending(conn, THEME)
+        others = [await audit_pending(conn, theme_id) for theme_id in content.tmap.themes if theme_id != THEME]
+    assert (without_notes, unknown, noted, audited, noted_again) == (False, False, True, False, True)
+    assert not any(others)
 
 
 @pytest.mark.parametrize("theme_id", [THEME, "zz-no-such-theme"], ids=["theme-without-notes", "no-such-theme"])

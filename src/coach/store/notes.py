@@ -86,6 +86,18 @@ async def set_doubts(conn: Conn, theme_id: str, doubts: Sequence[Doubt], now: da
         raise NotesError(f"theme {theme_id!r} has no notes, so there is nothing to doubt")
 
 
+async def audit_pending(conn: Conn, theme_id: str) -> bool:
+    """Whether the theme ``theme_id`` has notes whose doubts were never stored: ``set_notes`` stores notes with no
+    doubts at all, and ``set_doubts`` stores them as a list, empty when the audit doubts nothing; so these notes still
+    await their audit. False for a theme without notes and for one the store does not hold."""
+    row = await (
+        await conn.execute(
+            "select notes is not null and doubts is null as pending from coach.theme where id = %s", (theme_id,)
+        )
+    ).fetchone()
+    return row is not None and bool(row["pending"])
+
+
 def _check(content: Content, theme_id: str, notes: WriterNotes, new_tags: Mapping[str, str]) -> None:
     if theme_id not in content.tmap.themes:
         raise NotesError(f"theme {theme_id!r} is not a live theme")
