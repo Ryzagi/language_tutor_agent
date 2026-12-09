@@ -16,14 +16,33 @@ def test_every_value_is_read_from_the_mapping_given():
         "COACH_WEBHOOK_SECRET": "hush_hush",
         "COACH_ADMIN_CHAT_ID": "-1001",
         "COACH_BETA_LIMIT": "50",
+        "COACH_OPENAI_CONTENT_KEY": "sk-test-content",
+        "COACH_AI_WRITER_MODEL": "writer-x",
+        "COACH_AI_CHECKER_MODEL": "checker-y",
     }
     assert Settings.from_env(env) == Settings(
-        TOKEN, SESSION_POOLER, "https://bot.example/telegram", "hush_hush", -1001, 50
+        TOKEN,
+        SESSION_POOLER,
+        "https://bot.example/telegram",
+        "hush_hush",
+        -1001,
+        50,
+        openai_content_key="sk-test-content",
+        ai_writer_model="writer-x",
+        ai_checker_model="checker-y",
     )
 
 
 def test_the_optional_values_have_defaults():
     assert Settings.from_env(GOOD) == Settings(TOKEN, SESSION_POOLER, None, None, None, 200)  # beta limit 200
+
+
+@pytest.mark.parametrize("value", [None, ""])  # an empty value counts as unset
+def test_no_content_key_and_gpt_5_4_for_both_models_by_default(value):
+    names = ("COACH_OPENAI_CONTENT_KEY", "COACH_AI_WRITER_MODEL", "COACH_AI_CHECKER_MODEL")
+    settings = Settings.from_env({**GOOD, **({} if value is None else dict.fromkeys(names, value))})
+    assert settings.openai_content_key is None
+    assert settings.ai_writer_model == settings.ai_checker_model == "gpt-5.4"
 
 
 @pytest.mark.parametrize("value", [None, ""])  # an empty value counts as unset
@@ -62,8 +81,10 @@ def test_a_bad_number_is_named(name, value):
 
 
 def test_secrets_stay_out_of_the_repr():
-    text = repr(Settings.from_env({**GOOD, "COACH_WEBHOOK_SECRET": "hush_hush"}))
+    env = {**GOOD, "COACH_WEBHOOK_SECRET": "hush_hush", "COACH_OPENAI_CONTENT_KEY": "sk-test-SECRET"}
+    text = repr(Settings.from_env(env))
     assert "TEST-TOKEN" not in text and ":pw@" not in text and "hush_hush" not in text
+    assert "sk-test-SECRET" not in text
 
 
 def test_read_env_file(tmp_path: Path):

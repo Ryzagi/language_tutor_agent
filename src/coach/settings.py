@@ -10,6 +10,7 @@ from psycopg.conninfo import conninfo_to_dict
 
 TRANSACTION_POOLER_PORT = "6543"
 DEFAULT_BETA_LIMIT = 200
+DEFAULT_AI_MODEL = "gpt-5.4"
 
 
 class SettingsError(ValueError):
@@ -24,6 +25,9 @@ class Settings:
     webhook_secret: str | None = field(default=None, repr=False)
     admin_chat_id: int | None = None
     beta_limit: int = DEFAULT_BETA_LIMIT
+    openai_content_key: str | None = field(default=None, repr=False)  # the content project's key (§20)
+    ai_writer_model: str = DEFAULT_AI_MODEL
+    ai_checker_model: str = DEFAULT_AI_MODEL
 
     @classmethod
     def from_env(cls, env: Mapping[str, str]) -> "Settings":
@@ -38,6 +42,9 @@ class Settings:
             webhook_secret=_optional(env, "COACH_WEBHOOK_SECRET"),
             admin_chat_id=_number(env, "COACH_ADMIN_CHAT_ID"),
             beta_limit=DEFAULT_BETA_LIMIT if beta_limit is None else beta_limit,
+            openai_content_key=_optional(env, "COACH_OPENAI_CONTENT_KEY"),
+            ai_writer_model=_optional(env, "COACH_AI_WRITER_MODEL") or DEFAULT_AI_MODEL,
+            ai_checker_model=_optional(env, "COACH_AI_CHECKER_MODEL") or DEFAULT_AI_MODEL,
         )
 
 

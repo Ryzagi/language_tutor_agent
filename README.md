@@ -33,6 +33,9 @@ The entry points read these variables through `Settings.from_env`:
 | `COACH_WEBHOOK_SECRET` | The secret Telegram sends back with every update: 1 to 256 characters from `A-Z a-z 0-9 _ -`. | Web process: both or neither |
 | `COACH_ADMIN_CHAT_ID` | The chat that receives admin messages. | No |
 | `COACH_BETA_LIMIT` | The closed-beta limit. Once that many learners exist, `/start` refuses new users. | No, default 200 |
+| `COACH_OPENAI_CONTENT_KEY` | The OpenAI API key of the content project, the one the exercise writer spends from. | No. Needed only by the pilot command |
+| `COACH_AI_WRITER_MODEL` | The OpenAI model that drafts a theme's notes and writes the exercises. | No, default `gpt-5.4` |
+| `COACH_AI_CHECKER_MODEL` | The OpenAI model for every other step: it audits the notes and checks each exercise. | No, default `gpt-5.4` |
 
 With both webhook variables set, the web process receives Telegram's updates by webhook; with neither, it takes them
 by long polling. One without the other stops it at start-up with an error naming the one missing.
