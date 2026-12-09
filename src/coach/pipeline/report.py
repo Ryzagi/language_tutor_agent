@@ -72,6 +72,7 @@ class Report:
     total_cost: Decimal
     notes_cost: Decimal  # the DRAFT and AUDIT steps: paid once for a theme
     second_cost: Decimal  # the second checker's calls: the spend of `second_model`
+    second_tokens: Usage  # the tokens of those calls, all of them blind solves, inside tokens["solve"]
     writing_cost: Decimal  # the rest: writing and checking the orders
     cost_per_accepted: Decimal | None  # writing_cost for one accepted exercise; None when nothing was accepted
     second_model: str | None  # the second checker's model, when it ran
@@ -91,10 +92,10 @@ async def build_report(conn: Conn, run: str, themes: Sequence[str] = ()) -> Repo
 
     The tokens and the cost are summed by step over every call the run paid for: the notes' drafting and audit, the
     writing and the checks, and the second checker's calls; ``total_cost`` is their sum. It is told apart in three
-    parts: ``notes_cost``, the spend of ``NOTES_STEPS``; ``second_cost``, the spend of the second checker's model; and
-    ``writing_cost``, the rest. The cost of one accepted exercise is ``writing_cost`` shared among the run's accepted
-    exercises, rounded up to ``PER_ACCEPTED_STEP``: the notes are paid once for a theme, and a second checker is only
-    run in the pilot.
+    parts: ``notes_cost``, the spend of ``NOTES_STEPS``; ``second_cost``, the spend of the second checker's model, whose
+    tokens are ``second_tokens``; and ``writing_cost``, the rest. The cost of one accepted exercise is ``writing_cost``
+    shared among the run's accepted exercises, rounded up to ``PER_ACCEPTED_STEP``: the notes are paid once for a
+    theme, and a second checker is only run in the pilot.
 
     The second checker is a model that re-checked the run's exercises and neither wrote nor checked the run (it has no
     spend in a step of ``OWN_STEPS``); when more than one did, the one whose re-checks are the latest. Its numbers count
@@ -110,16 +111,14 @@ async def build_report(conn: Conn, run: str, themes: Sequence[str] = ()) -> Repo
     cost: dict[str, Decimal] = {}
     for row in spend:
         step = row["step"]
-        used = Usage(
-            input_tokens=row["input_tokens"], output_tokens=row["output_tokens"], cached_tokens=row["cached_tokens"]
-        )
-        tokens[step] = tokens.get(step, Usage()) + used
+        tokens[step] = tokens.get(step, Usage()) + _used(row)
         cost[step] = cost.get(step, Decimal(0)) + row["cost_usd"]
     own = {row["model"] for row in spend if row["step"] in _OWN}
     model, checked, disagreed = _second([row for row in rechecks if row["model"] not in own])
+    seconds = [row for row in spend if model is not None and row["model"] == model]
     total = _spent(spend)
     notes = _spent(row for row in spend if row["step"] in _NOTES)
-    second = _spent(row for row in spend if model is not None and row["model"] == model)
+    second = _spent(seconds)
     writing = total - notes - second
     accepted = sum(line.accepted for line in lines)
     return Report(
@@ -130,6 +129,7 @@ async def build_report(conn: Conn, run: str, themes: Sequence[str] = ()) -> Repo
         total_cost=total,
         notes_cost=notes,
         second_cost=second,
+        second_tokens=sum((_used(row) for row in seconds), Usage()),
         writing_cost=writing,
         cost_per_accepted=_share(writing, accepted) if accepted else None,
         second_model=model,
@@ -194,23 +194,25 @@ def to_json(report: Report) -> dict[str, Any]:
             }
             for line in report.themes
         ],
-        "tokens": {
-            step: {
-                "input_tokens": usage.input_tokens,
-                "output_tokens": usage.output_tokens,
-                "cached_tokens": usage.cached_tokens,
-            }
-            for step, usage in report.tokens.items()
-        },
+        "tokens": {step: _usage_json(usage) for step, usage in report.tokens.items()},
         "cost": {step: str(cost) for step, cost in report.cost.items()},
         "total_cost": str(report.total_cost),
         "notes_cost": str(report.notes_cost),
         "second_cost": str(report.second_cost),
+        "second_tokens": _usage_json(report.second_tokens),
         "writing_cost": str(report.writing_cost),
         "cost_per_accepted": None if report.cost_per_accepted is None else str(report.cost_per_accepted),
         "second_model": report.second_model,
         "second_checked": report.second_checked,
         "second_disagreed": list(report.second_disagreed),
+    }
+
+
+def _usage_json(usage: Usage) -> dict[str, int]:
+    return {
+        "input_tokens": usage.input_tokens,
+        "output_tokens": usage.output_tokens,
+        "cached_tokens": usage.cached_tokens,
     }
 
 
@@ -251,8 +253,8 @@ def _line(info: ThemeInfo, statuses: Counter[str], attempts: int, failed: Counte
 
 
 def _map_place(info: ThemeInfo) -> tuple[int, int, str]:
-    """Where the theme stands in the map: by level, then by its order in the level. A retired theme keeps its place,
-    and the id settles a place two themes share."""
+    """Where the theme stands in the map: by level, then by its order in the level. ``load_content`` reads a retired
+    theme with the order 0, so it comes first in its level; the id settles a place two themes share."""
     return info.theme.level, info.theme.order, info.theme.id
 
 
@@ -278,6 +280,22 @@ def _ordered(counts: Counter[str]) -> Mapping[str, int]:
 def _rank(known: Sequence[str], name: str) -> tuple[int, str]:
     """Where ``name`` stands among ``known``; a name not known comes after them all, in alphabetical order."""
     return (known.index(name), "") if name in known else (len(known), name)
+
+
+def _used(row: Mapping[str, Any]) -> Usage:
+    """The tokens of a row of spend."""
+    return Usage(
+        input_tokens=row["input_tokens"], output_tokens=row["output_tokens"], cached_tokens=row["cached_tokens"]
+    )
+
+
+def _less(usage: Usage, part: Usage) -> Usage:
+    """``usage`` without ``part``, a part of it."""
+    return Usage(
+        usage.input_tokens - part.input_tokens,
+        usage.output_tokens - part.output_tokens,
+        usage.cached_tokens - part.cached_tokens,
+    )
 
 
 def _spent(spend: Iterable[Mapping[str, Any]]) -> Decimal:
@@ -330,31 +348,36 @@ def _theme_table(lines: Sequence[ThemeLine]) -> list[str]:
 
 
 def _step_table(report: Report) -> list[str]:
+    """The tokens and the cost of every step, then of all steps together. With a second checker, its blind solves
+    have a row of their own under the run's own, so the rows still add up to the last one."""
+    rows: list[list[str]] = []
+    for step, usage in report.tokens.items():
+        cost = report.cost[step]
+        if step == Step.SOLVE.value and report.second_model is not None:
+            second = report.second_tokens
+            rows.append(_step_row(step, _less(usage, second), cost - report.second_cost))
+            rows.append(_step_row(f"solve, second checker ({report.second_model})", second, report.second_cost))
+        else:
+            rows.append(_step_row(step, usage, cost))
+    rows.append(_step_row("all steps", sum(report.tokens.values(), Usage()), report.total_cost))
     header = ["step", "input tokens", "of them cached", "output tokens", "cost in USD"]
-    rows = [
-        [step, str(usage.input_tokens), str(usage.cached_tokens), str(usage.output_tokens), f"{report.cost[step]:.6f}"]
-        for step, usage in report.tokens.items()
-    ]
-    whole = sum(report.tokens.values(), Usage())
-    rows.append(
-        [
-            "all steps",
-            str(whole.input_tokens),
-            str(whole.cached_tokens),
-            str(whole.output_tokens),
-            f"{report.total_cost:.6f}",
-        ]
-    )
     return ["Tokens and cost, by step:", *_table(header, rows, "<>>>>")]
+
+
+def _step_row(name: str, usage: Usage, cost: Decimal) -> list[str]:
+    return [name, str(usage.input_tokens), str(usage.cached_tokens), str(usage.output_tokens), f"{cost:.6f}"]
 
 
 def _money_lines(report: Report) -> list[str]:
     """The run's cost in its three parts and in all, each with what it pays for."""
-    second = "not run" if report.second_model is None else report.second_model
+    if report.second_model is None:
+        second = "second checker: no verdict stored, so any spend of one is in writing and checking"
+    else:
+        second = f"second checker ({report.second_model}): its blind solves of the accepted exercises"
     parts = [
         ("notes: drafting and auditing the themes' notes, paid once for a theme", report.notes_cost),
         ("writing and checking: the writer's attempts at the orders and their checks", report.writing_cost),
-        (f"second checker ({second}): its blind solves of the accepted exercises", report.second_cost),
+        (second, report.second_cost),
         ("total: every call of the run", report.total_cost),
     ]
     table = _table(["", ""], [[part, f"{cost:.6f}"] for part, cost in parts], "<>")[1:]
@@ -364,7 +387,7 @@ def _money_lines(report: Report) -> list[str]:
 def _second_line(report: Report) -> str:
     model, checked, missed = report.second_model, report.second_checked, report.second_disagreed
     if model is None:
-        return "Second checker: not run on this run's exercises"
+        return "Second checker: no verdict stored on this run's exercises"
     said = f"Second checker: {model} checked {checked} accepted exercises and "
     if not missed:
         return said + "solved every one"

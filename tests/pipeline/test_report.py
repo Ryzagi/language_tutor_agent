@@ -196,10 +196,18 @@ async def test_cost_and_tokens_are_summed_by_step_and_per_accepted_exercise(pool
     assert report.cost_per_accepted == Decimal("0.0077")
     money = (*report.cost.values(), report.total_cost, report.notes_cost, report.second_cost, report.writing_cost)
     assert all(isinstance(cost, Decimal) for cost in money)
+    assert report.second_tokens == Usage(1200, 40)
     data = json.loads(json.dumps(to_json(report)))  # the sums the database gives are JSON-native too
     assert data["tokens"]["write"] == {"input_tokens": 2100, "output_tokens": 700, "cached_tokens": 1600}
     assert (data["total_cost"], data["cost_per_accepted"]) == ("0.043280", "0.0077")
     assert (data["notes_cost"], data["second_cost"], data["writing_cost"]) == ("0.019250", "0.001080", "0.022950")
+    assert data["second_tokens"] == {"input_tokens": 1200, "output_tokens": 40, "cached_tokens": 0}
+    rows = step_rows(render_text(report))
+    assert list(rows) == ["draft", "audit", "write", "solve", f"solve, second checker ({SECOND})", "all steps"]
+    assert rows["solve"] == ["2400", "0", "80", "0.007200"]  # the run's own two blind solves
+    assert rows[f"solve, second checker ({SECOND})"] == ["1200", "0", "40", "0.001080"]
+    both = zip(rows["solve"], rows[f"solve, second checker ({SECOND})"], strict=True)
+    assert [Decimal(own) + Decimal(second) for own, second in both] == [3600, 0, 120, Decimal("0.00828")]
 
 
 async def test_nothing_accepted_gives_no_cost_per_exercise(pool, content):
@@ -209,6 +217,7 @@ async def test_nothing_accepted_gives_no_cost_per_exercise(pool, content):
     report = await report_of(pool)
     assert report.total_cost == Decimal("0.001") and report.cost_per_accepted is None
     assert (report.notes_cost, report.second_cost, report.writing_cost) == (0, 0, Decimal("0.001"))  # no second checker
+    assert report.second_tokens == Usage()
     assert "no exercise was accepted" in render_text(report)
     empty = await report_of(pool, "no-such-run")
     assert (empty.themes, empty.tokens, empty.cost, empty.total_cost) == ((), {}, {}, Decimal(0))
@@ -261,6 +270,7 @@ HAND = Report(  # a report made by hand
     total_cost=Decimal("0.036530"),
     notes_cost=Decimal("0.012500"),
     second_cost=Decimal("0.001080"),
+    second_tokens=Usage(1200, 40),
     writing_cost=Decimal("0.022950"),
     cost_per_accepted=Decimal("0.0021"),  # 0.022950 / 11, rounded up
     second_model=SECOND,
@@ -281,6 +291,21 @@ def right(header: str, row: str, name: str) -> str:
     end = header.index(name) + len(name)
     assert end == len(row) or row[end] == " ", (name, row)
     return row[:end].split(" ")[-1]
+
+
+STEP_COLUMNS = ("input tokens", "of them cached", "output tokens", "cost in USD")
+
+
+def step_rows(text: str) -> dict[str, list[str]]:
+    """The rows of the text's table of tokens and cost by step, in order: each row's name -> its cells under
+    ``STEP_COLUMNS``."""
+    lines = text.splitlines()
+    start = next(number for number, line in enumerate(lines) if line.startswith("step "))
+    header, rows = lines[start], lines[start + 1 :]
+    return {
+        left(header, row, "step"): [right(header, row, column) for column in STEP_COLUMNS]
+        for row in rows[: rows.index("")]
+    }
 
 
 def test_the_text_has_a_line_for_every_theme_and_the_totals():
@@ -306,16 +331,15 @@ def test_the_text_has_a_line_for_every_theme_and_the_totals():
         ["explain", "1"],
         ["refused", "1"],
     ]
-    [steps] = [line for line in lines if line.startswith("step ")]
-    for step, numbers in [
-        ("draft", ["2000", "0", "500", "0.012500"]),
-        ("write", ["2100", "1600", "700", "0.015750"]),
-        ("solve", ["3600", "0", "120", "0.008280"]),
-        ("all steps", ["7700", "1600", "1320", "0.036530"]),
-    ]:
-        [row] = [line for line in lines if line.startswith(f"{step} ")]
-        names = ["input tokens", "of them cached", "output tokens", "cost in USD"]
-        assert [right(steps, row, name) for name in names] == numbers, step
+    rows = step_rows(text)
+    assert rows == {
+        "draft": ["2000", "0", "500", "0.012500"],
+        "write": ["2100", "1600", "700", "0.015750"],
+        "solve": ["2400", "0", "80", "0.007200"],  # the run's own blind solves
+        f"solve, second checker ({SECOND})": ["1200", "0", "40", "0.001080"],  # told apart by its model
+        "all steps": ["7700", "1600", "1320", "0.036530"],
+    }
+    assert list(rows) == ["draft", "write", "solve", f"solve, second checker ({SECOND})", "all steps"]
     start = lines.index("Cost in USD:")
     parts = lines[start + 1 : start + 5]
     assert [re.split(r"  +", part.strip()) for part in parts] == [
@@ -337,21 +361,26 @@ def test_the_text_says_in_words_what_did_not_happen():
         HAND,
         themes=(ThemeLine("c2-subjunctive", "C2", 1, 0, 1, 0, 3, {"solve": 3}, 0, True),),
         second_cost=Decimal("0.000000"),
+        second_tokens=Usage(),
         writing_cost=Decimal("0.024030"),
         cost_per_accepted=None,
         second_model=None,
         second_checked=0,
         second_disagreed=(),
     )
-    lines = render_text(nothing).splitlines()
+    text = render_text(nothing)
+    lines = text.splitlines()
     assert "Accepted exercises: 0" in lines
     assert "Cost of one accepted exercise, for writing and checking only: none, as no exercise was accepted" in lines
-    assert "Second checker: not run on this run's exercises" in lines
+    # true too after a second check that stopped before its first verdict: its spend is then in writing and checking
+    assert "Second checker: no verdict stored on this run's exercises" in lines
     [part] = [line for line in lines if line.startswith("  second checker")]
     assert re.split(r"  +", part.strip()) == [
-        "second checker (not run): its blind solves of the accepted exercises",
+        "second checker: no verdict stored, so any spend of one is in writing and checking",
         "0.000000",
     ]
+    assert list(step_rows(text)) == ["draft", "write", "solve", "all steps"]  # one solve row
+    assert step_rows(text)["solve"] == ["3600", "0", "120", "0.008280"]
     solved = render_text(replace(HAND, second_disagreed=())).splitlines()
     assert f"Second checker: {SECOND} checked 11 accepted exercises and solved every one" in solved
     no_failure = render_text(replace(HAND, themes=(HAND.themes[0],))).splitlines()
@@ -378,6 +407,7 @@ def test_the_json_is_json():
     assert data["cost"] == {"draft": "0.012500", "write": "0.015750", "solve": "0.008280"}
     assert (data["total_cost"], data["cost_per_accepted"]) == ("0.036530", "0.0021")
     assert (data["notes_cost"], data["second_cost"], data["writing_cost"]) == ("0.012500", "0.001080", "0.022950")
+    assert data["second_tokens"] == {"input_tokens": 1200, "output_tokens": 40, "cached_tokens": 0}
     assert (data["second_model"], data["second_checked"]) == (SECOND, 11)
     assert data["second_disagreed"] == ["ai-pilot-1-7", "ai-pilot-1-12"]
     none = to_json(replace(HAND, cost_per_accepted=None, second_model=None))
@@ -553,6 +583,7 @@ async def test_a_model_that_wrote_or_checked_the_run_is_not_its_second_checker(p
     report = await report_of(pool)
     assert second_of(report) == (SECOND, 1, ())
     assert report.second_cost == cost_usd(USAGE, SECOND)  # its spend alone, not the run's own solves
+    assert report.second_tokens == USAGE
     assert report.writing_cost == cost_usd(USAGE, FIRST) * 3
 
 
