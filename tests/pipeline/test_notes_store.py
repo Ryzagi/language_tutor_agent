@@ -10,6 +10,7 @@ import pytest
 
 from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
 from coach.content.model import Content, Contrast, Doubt, ThemeInfo, WriterNotes
+from coach.store import notes as notes_store
 from coach.store.content import load_content, replace_content
 from coach.store.db import Conn
 from coach.store.notes import (
@@ -19,6 +20,7 @@ from coach.store.notes import (
     audit_pending,
     set_doubts,
     set_notes,
+    store_settled,
     usable_tags,
 )
 from tests.pipeline.samples import notes_for
@@ -30,6 +32,7 @@ LAST_THEME = "c2-subjunctive"  # the last theme of the map, and no theme's prere
 NEW_TAG = "pp-since-for"
 LONG_TAG = "pp-" + "x" * (MAX_TAG_CHARS - 2)  # one character too many
 UID = 1001
+CARD_DOUBT = Doubt("card", "rule card: trap", "The trap is not among the mistakes.")
 
 Case = tuple[str, WriterNotes, Mapping[str, str]]  # the theme, its notes, the new tags
 
@@ -283,6 +286,55 @@ async def test_notes_await_their_audit_until_doubts_are_stored_even_none(pool, c
         others = [await audit_pending(conn, theme_id) for theme_id in content.tmap.themes if theme_id != THEME]
     assert (without_notes, unknown, noted, audited, noted_again) == (False, False, True, False, True)
     assert not any(others)
+
+
+@pytest.mark.parametrize("doubts", [(), (CARD_DOUBT,)], ids=["no-doubts", "a-doubt"])
+async def test_settled_notes_and_their_doubts_are_stored_together(pool, content, doubts):
+    notes = with_tags(notes_for(content, THEME), NEW_TAG)
+    later = T0 + timedelta(hours=1)
+    async with pool.connection() as conn:
+        stored = await store_settled(conn, THEME, notes, {NEW_TAG: "tense"}, doubts, later)
+        again = await load_content(conn)
+        pending = await audit_pending(conn, THEME)
+        notes_at = await one(conn, "select notes_at from coach.theme where id = %s", THEME)
+    assert stored == again  # the content as stored, its doubts included
+    assert again.themes[THEME].notes == notes and again.themes[THEME].doubts == doubts
+    assert again.tmap.owner(NEW_TAG) == THEME and again.map_version == content.map_version + 1
+    assert not pending  # stored doubts, even none, are an audit stored
+    assert notes_at == later
+
+
+async def stored_before(conn: Conn, content: Content) -> Content:
+    """Store the notes of THEME with a doubt, as an earlier run would have; the content as stored."""
+    await set_notes(conn, THEME, notes_for(content, THEME), {}, T0)
+    await set_doubts(conn, THEME, (CARD_DOUBT,), T0)
+    return await load_content(conn)
+
+
+async def test_nothing_is_stored_when_the_notes_are_refused(pool, content):
+    _theme_id, refused, new_tags = adding(content, HIGHER_TAG)
+    async with pool.connection() as conn:
+        before = await stored_before(conn, content)
+        with pytest.raises(NotesError, match="owned by 'b2-third-conditional'"):
+            await store_settled(conn, THEME, refused, new_tags, (), T0 + timedelta(hours=1))
+        after = await load_content(conn)
+        notes_at = await one(conn, "select notes_at from coach.theme where id = %s", THEME)
+    assert after == before  # neither the notes nor their doubts changed
+    assert after.themes[THEME].doubts == (CARD_DOUBT,) and notes_at == T0
+
+
+async def test_settled_notes_are_not_stored_without_their_doubts(pool, content, monkeypatch):
+    def failing(*args: Any) -> Any:
+        raise RuntimeError("the doubts could not be written")
+
+    monkeypatch.setattr(notes_store, "set_doubts", failing)
+    notes = with_tags(notes_for(content, THEME), NEW_TAG)
+    async with pool.connection() as conn:
+        before = await stored_before(conn, content)
+        with pytest.raises(RuntimeError):
+            await store_settled(conn, THEME, notes, {NEW_TAG: "tense"}, (), T0 + timedelta(hours=1))
+        after = await load_content(conn)
+    assert after == before and NEW_TAG not in after.tmap.families  # one transaction: the notes and their new tag too
 
 
 @pytest.mark.parametrize("theme_id", [THEME, "zz-no-such-theme"], ids=["theme-without-notes", "no-such-theme"])

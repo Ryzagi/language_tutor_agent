@@ -83,11 +83,13 @@ out. The loader refuses any database host other than `127.0.0.1` or `localhost` 
 ## Writing exercises with AI (the pilot)
 
 `python -m coach.pipeline.pilot` writes exercises with OpenAI's models for the themes it is given, one theme after
-another. A theme without writer notes first gets them: the writer model drafts them and the checker model audits them,
-and its doubts are stored for you to read. Then `--per-theme` exercises are ordered on the theme, and the writer writes
-each order, up to three attempts, `--parallel` orders at a time. Every attempt passes free checks, then the checker's
-blind solve, its judgement of each wrong option, its reading of the explanations and a safety check. An exercise that
-passes them all joins the stock the bot serves at once; an order whose three attempts failed is flagged.
+another. A theme's writer notes are settled first, with no step of yours: the writer model drafts them when the theme
+has none, the checker model audits them, the writer model revises them from the audit's doubts and the checker audits
+them again, at most twice, and a mistake the audit still doubts is then left out. Only then are the notes stored, with
+the doubts that stand, which are kept for you to read. Then `--per-theme` exercises are ordered on the theme, and the
+writer writes each order, up to three attempts, `--parallel` orders at a time. Every attempt passes free checks, then
+the checker's blind solve, its judgement of each wrong option, its reading of the explanations and a safety check. An
+exercise that passes them all joins the stock the bot serves at once; an order whose three attempts failed is flagged.
 
 ```bash
 PYTHONPATH=src uv run python -m coach.pipeline.pilot --themes a2-past-simple,a2-comparatives --per-theme 10 \
@@ -104,8 +106,16 @@ PYTHONPATH=src uv run python -m coach.pipeline.pilot --themes a2-past-simple,a2-
   and still prints its report; **the same command continues it**. What was finished is never paid for again, but the
   attempts in flight when it stopped (up to `--parallel` of them) are paid for again. An error from OpenAI that is no
   stop (a refused key, the service down) ends it with exit code 1, the report still written; once that is mended, the
-  same command continues the run too.
-- `--notes-only` drafts and audits the themes' notes and writes no exercise: the cheap first look.
+  same command continues the run too. A stop or an error while a theme's notes are being settled stores nothing of
+  them, so the next run starts that theme's notes again and pays for them again.
+- Settling a theme's notes takes at most a draft, three audits and two revisions, a call each; a draft or a revision
+  whose answer is faulty is asked for once more. Notes already stored are not settled again, except notes whose audit
+  never ran and notes stored with a doubt about one of their mistakes (as notes stored before runs settled notes may
+  be), which are settled once.
+- When the audit still doubts so many mistakes that fewer than three would be left, the notes are stored whole with a
+  doubt that says so, and no exercise is written from them: the theme is skipped, with a warning, by every run until a
+  content load takes away a tag the notes name and they are drafted again.
+- `--notes-only` settles the themes' notes and writes no exercise: the cheap first look.
 - `--run NAME` (default `pilot`; lowercase letters, digits and hyphens, at most 30 characters, as it becomes part of
   the exercises' keys) names the run, and **the same name continues a run**: each theme's orders are planned once.
   Never run the same run name twice at the same time. Cost is recorded per run, not per theme, so to compare levels,

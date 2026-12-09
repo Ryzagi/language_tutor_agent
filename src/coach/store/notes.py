@@ -86,6 +86,19 @@ async def set_doubts(conn: Conn, theme_id: str, doubts: Sequence[Doubt], now: da
         raise NotesError(f"theme {theme_id!r} has no notes, so there is nothing to doubt")
 
 
+async def store_settled(
+    conn: Conn, theme_id: str, notes: WriterNotes, new_tags: Mapping[str, str], doubts: Sequence[Doubt], now: datetime
+) -> Content:
+    """Store settled notes and the doubts that stand about them in one transaction: ``notes`` and ``new_tags`` as
+    ``set_notes`` stores them, then ``doubts`` as ``set_doubts`` does, so the notes are never stored without their
+    doubts, nor await an audit they had. Return the content as stored, these doubts included. Raises ``NotesError`` as
+    ``set_notes`` does; nothing is written then, and the notes and doubts stored before stay."""
+    async with conn.transaction():
+        await set_notes(conn, theme_id, notes, new_tags, now)
+        await set_doubts(conn, theme_id, doubts, now)
+        return await load_content(conn)
+
+
 async def audit_pending(conn: Conn, theme_id: str) -> bool:
     """Whether the theme ``theme_id`` has notes whose doubts were never stored: ``set_notes`` stores notes with no
     doubts at all, and ``set_doubts`` stores them as a list, empty when the audit doubts nothing; so these notes still

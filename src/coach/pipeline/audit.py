@@ -1,5 +1,6 @@
 """The second step of the pipeline: a checker model audits a theme's writer notes and its rule card against a fixed
-checklist and lists what it doubts, so that the owner's review starts from the doubtful items. What comes out can be
+checklist and lists what it doubts. The doubts are acted on: the notes are revised from them, and a mistake still
+doubted after that is left out (``settle_notes``); the doubts that stand are kept for the record. What comes out can be
 stored by ``set_doubts`` as it is."""
 
 from collections.abc import Mapping
@@ -104,8 +105,8 @@ British English differ.
 An English course that a Telegram bot teaches to Russian-speaking learners, from A0 (the very first steps) to C2, is \
 written with AI. For each theme of the course, another model has written the writer notes from which the theme's \
 exercises are written. You audit one theme's notes and its rule card against a fixed checklist, and list what you \
-doubt. The course's owner reads your list before he reviews the theme himself. He is not a professional teacher: your \
-doubts show him where to look, so that his time goes to what may be wrong.
+doubt. Your doubts are acted on: the notes are revised where a doubt points and audited again, and a mistake you still \
+doubt in the end is left out of them. The doubts that stand are kept for the record, for the course's owner to read.
 
 The prompt gives the checklist, then the theme: its English and Russian titles, its level, its rule card (the short \
 rule the learner reads, in Russian), every tag it may use and its writer notes.

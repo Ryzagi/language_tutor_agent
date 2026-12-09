@@ -1,12 +1,14 @@
-"""The pilot run: the pipeline driven for a list of themes, one theme after another. A theme first gets its writer
-notes, drafted and audited, when it has none or when a load has since taken away a tag they name; then the run's orders
-on it are planned, once, and every open one is written and checked, a few side by side, each accepted exercise joining
-the stock as it is accepted.
+"""The pilot run: the pipeline driven for a list of themes, one theme after another. A theme's writer notes are first
+settled, with no human step: drafted when it has none or when a load has since taken away a tag they name, audited,
+revised from the audit's doubts, and stored without the mistakes the audit still doubts (``settle_notes``). Then the
+run's orders on it are planned, once, and every open one is written and checked, a few side by side, each accepted
+exercise joining the stock as it is accepted.
 
-Everything is stored as it happens: the notes and their doubts, the orders, each attempt as it ends, each exercise with
-its order's closing. So a run can be stopped at any moment, by its own limit, by OpenAI's quota or by a crash, and
-running the same plan again goes on from what was stored without paying again for what was stored. No database
-connection is held while an AI call is awaited.
+Everything is stored as it happens: a theme's settled notes with their doubts, the orders, each attempt as it ends, each
+exercise with its order's closing. So a run can be stopped at any moment, by its own limit, by OpenAI's quota or by a
+crash, and running the same plan again goes on from what was stored without paying again for what was stored; the
+calls of a theme's notes that were cut off before the notes were stored are paid again. No database connection is held
+while an AI call is awaited.
 
 ``second_check`` then has a second model blind-solve every exercise the run accepted, each verdict stored as it comes,
 so that it too stops and goes on as a run does.
@@ -45,20 +47,19 @@ from coach.ai.meter import BudgetReached, Meter, Spend
 from coach.ai.openai_client import OpenAiClient
 from coach.ai.prices import PRICES
 from coach.content.load import LOCAL_HOSTS
-from coach.content.model import INTERESTS, Content, Doubt, Exercise, ExerciseKind, WriterNotes
-from coach.pipeline.audit import audit_notes
+from coach.content.model import INTERESTS, Content, Exercise, ExerciseKind, WriterNotes
 from coach.pipeline.candidate import CandidateDraft, stock_key, stock_text, to_exercise
 from coach.pipeline.checks import blind_solve
-from coach.pipeline.notes import DraftError, draft_notes
+from coach.pipeline.notes import DraftError, doubted_tags, draft_notes
 from coach.pipeline.orders import plan_orders
 from coach.pipeline.report import build_report, render_text, to_json
 from coach.pipeline.run import Attempt, Lesson, fulfil, lesson
-from coach.pipeline.settle import AUDIT_REFUSED
+from coach.pipeline.settle import AUDIT_REFUSED, UNSETTLED, Settled, settle_notes
 from coach.pipeline.writer import REFUSED, notes_serving
 from coach.settings import Settings, SettingsError, read_env_file
 from coach.store.content import get_exercise, load_content
 from coach.store.db import Pool, open_pool
-from coach.store.notes import NotesError, audit_pending, set_doubts, set_notes, usable_tags
+from coach.store.notes import NotesError, audit_pending, store_settled, usable_tags
 from coach.store.pipeline import (
     OWN_STEPS,
     SOLVE_RECHECK,
@@ -92,7 +93,7 @@ class PilotPlan:
     per_theme: int  # orders planned for each theme
     interests: tuple[str, ...] = ("general",)
     parallel: int = 4  # (default) orders written at the same time
-    notes_only: bool = False  # draft and audit the notes, write nothing
+    notes_only: bool = False  # settle the notes, write nothing
     seed: int = 1
 
 
@@ -118,26 +119,45 @@ async def run_pilot(pool: Pool, ai: Ai, plan: PilotPlan, clock: Callable[[], dat
 
     For each theme, in the plan's order:
 
-    1. Notes. A theme without notes, or whose notes name a tag it may no longer use (``usable_tags``), gets them
-       drafted, stored and audited, its doubts stored. Each theme is drafted from the content as the run's last
-       ``set_notes`` returned it, so a tag one theme has just added is a listed tag for the next. A theme whose notes
-       cannot be had (``DraftError``, or ``NotesError`` when the map changed under the draft) is skipped, with one
-       warning. Notes stored by a run that stopped before their audit was stored (``audit_pending``) are audited
-       without being drafted again. The audit informs the owner and never holds the theme back: when the auditor
-       refuses, ``AUDIT_REFUSED`` is stored in place of its doubts, with one warning, and the run goes on.
-    2. With ``notes_only``, the next theme.
-    3. Orders. A run without orders on the theme plans ``per_theme`` of them and opens them; one that has them never
+    1. Notes. The theme's notes are settled (``settle_notes``: audited, revised from the audit's doubts and audited
+       again, at most ``REVISIONS`` times, and a mistake the audit still doubts left out) and then stored with the
+       doubts that stand, in one transaction (``store_settled``), before anything is written from them. The first of
+       these cases that applies to the theme decides:
+
+       - No notes, or notes that name a tag the theme may no longer use (``usable_tags``): they are drafted
+         (``draft_notes``) and settled. Nothing is stored before they are settled, so the map gets only the new tags of
+         the mistakes that stay.
+       - Notes stored with no doubts at all, whose audit never ran (``audit_pending``): they are settled from a first
+         audit.
+       - Notes with a stored doubt about a mistake they still hold (``doubted_tags``), unless ``UNSETTLED`` is among
+         their doubts: they are settled from the stored doubts, which take the place of the first audit. This is how
+         notes stored before runs settled notes are settled, once.
+       - Any other notes are used as they are, with no call.
+
+       One info line says how many revisions were made, how many doubts were stored and which mistakes were left out.
+       Each theme is settled from the content as the run's last store returned it, so a tag one theme has just added
+       is a listed tag for the next. A theme whose notes cannot be had (``DraftError``, or ``NotesError`` when the map
+       changed under the notes) is skipped, with one warning, and nothing of it is stored. An auditor that refuses ends
+       the settling with ``AUDIT_REFUSED`` in place of the doubts: the notes are stored and used as they stand, with
+       one warning.
+    2. A theme whose stored doubts hold ``UNSETTLED`` (the audit doubts so many of its mistakes that too few would be
+       left, so the notes were stored whole and are not used) is skipped, with one warning: no order is planned or
+       written for it, and an open one is left as it is. Its notes are drafted again only once they name a tag the
+       theme may no longer use.
+    3. With ``notes_only``, the next theme.
+    4. Orders. A run without orders on the theme plans ``per_theme`` of them and opens them; one that has them never
        plans them again.
-    4. Writing. Every open order of the theme is fulfilled, at most ``parallel`` at a time, its attempts numbered on
+    5. Writing. Every open order of the theme is fulfilled, at most ``parallel`` at a time, its attempts numbered on
        from those it has had, each stored as it ends (see ``_Writing``). An order continued from a stored attempt
-       starts from that attempt's ``lesson``. An open order its theme's notes cannot serve (they were drafted again
-       since it was planned) is closed as flagged without a call.
+       starts from that attempt's ``lesson``. An open order its theme's notes cannot serve (they were drafted or
+       settled again since it was planned) is closed as flagged without a call.
 
     ``BudgetReached`` or ``AiOutOfQuota`` ends the run quietly: no new order starts, the orders in flight finish or
     meet the same stop, what they finish is stored, and the first stop seen names the result. Any other exception ends
     the run by being raised, after the orders in flight have finished or failed: the first one an order raised, even
     when a stop was seen too; each later one is logged as a warning, by its class. What was stored stays, and running
-    the same plan again goes on from it.
+    the same plan again goes on from it. A stop or an error while a theme's notes are being drafted or settled ends the
+    run the same way, before anything of them is stored, so the next run starts that theme's notes again.
 
     Raises PlanError, a ValueError, before any call, for a plan that cannot be carried out: a run name that cannot be
     part of an exercise's key (``check_run_name``), a theme that is not a live theme, a negative ``per_theme``, a
@@ -156,6 +176,14 @@ async def run_pilot(pool: Pool, ai: Ai, plan: PilotPlan, clock: Callable[[], dat
         if noted is None:
             continue
         content = noted
+        if UNSETTLED in content.themes[theme_id].doubts:
+            pilot.say(
+                logging.WARNING,
+                theme_id,
+                "no exercise is written from its notes: the audit still doubts too many of their mistakes, and they"
+                " are drafted again only once a load takes away a tag they name",
+            )
+            continue
         if plan.notes_only:
             continue
         stop = await _Writing(pilot, content, theme_id).write()
@@ -257,43 +285,53 @@ class _Pilot:
         return stop
 
     async def notes(self, content: Content, theme_id: str) -> Content | None:
-        """The content with the theme's notes in place and audited (see ``run_pilot``, step 1); None when they cannot
-        be had. ``BudgetReached`` and every ``AiError`` other than a refusal pass through."""
-        notes = content.themes[theme_id].notes
-        if notes is not None and not _stale(content, theme_id, notes):
+        """The content with the theme's notes settled and stored (see ``run_pilot``, step 1); None when they cannot be
+        had. ``BudgetReached`` and every ``AiError`` other than a refusal pass through, and nothing of the theme is
+        stored then."""
+        info = content.themes[theme_id]
+        notes = info.notes
+        if notes is None or _stale(content, theme_id, notes):
+            if notes is not None:
+                self.say(logging.INFO, theme_id, "its notes name a tag it may no longer use, so they are drafted again")
+            try:
+                drafted, new_tags = await draft_notes(self.ai, content, theme_id)
+            except DraftError as error:
+                self.say(logging.WARNING, theme_id, "skipped, as its notes cannot be had: %s", error)
+                return None
+            settled = await settle_notes(self.ai, content, theme_id, drafted, new_tags)
+        else:
             async with self.pool.connection() as conn:
                 pending = await audit_pending(conn, theme_id)
-            if pending:
-                await self._audit(content, theme_id)
-            return content
-        if notes is not None:
-            self.say(logging.INFO, theme_id, "its notes name a tag it may no longer use, so they are drafted again")
+            if pending:  # stored, but their audit never was
+                settled = await settle_notes(self.ai, content, theme_id, notes, {})
+            elif doubted_tags(notes, info.doubts) and UNSETTLED not in info.doubts:
+                settled = await settle_notes(self.ai, content, theme_id, notes, {}, info.doubts)
+            else:
+                return content
+        return await self._store(theme_id, settled)
+
+    async def _store(self, theme_id: str, settled: Settled) -> Content | None:
+        """Store the theme's settled notes with their doubts, and return the content as stored; None, with a warning,
+        when the map changed under the notes (``NotesError``) and they were not stored."""
         try:
-            drafted, new_tags = await draft_notes(self.ai, content, theme_id)
             async with self.pool.connection() as conn:
-                content = await set_notes(conn, theme_id, drafted, new_tags, self.clock())
-        except (DraftError, NotesError) as error:
+                stored = await store_settled(
+                    conn, theme_id, settled.notes, settled.new_tags, settled.doubts, self.clock()
+                )
+        except NotesError as error:
             self.say(logging.WARNING, theme_id, "skipped, as its notes cannot be had: %s", error)
             return None
-        self.say(logging.INFO, theme_id, "notes drafted and stored, bringing %d new tags", len(new_tags))
-        await self._audit(content, theme_id)
-        return content
-
-    async def _audit(self, content: Content, theme_id: str) -> None:
-        """Audit the theme's notes as ``content`` holds them, and store the doubts: ``AUDIT_REFUSED`` alone when the
-        auditor refuses."""
-        notes = content.themes[theme_id].notes
-        assert notes is not None, "only notes are audited"
-        try:
-            doubts: tuple[Doubt, ...] = await audit_notes(self.ai, content, theme_id, notes)
-        except AiRefused as refusal:
-            self.say(
-                logging.WARNING, theme_id, "the auditor refused (%s); a doubt says the notes were not audited", refusal
-            )
-            doubts = (AUDIT_REFUSED,)
-        async with self.pool.connection() as conn:
-            await set_doubts(conn, theme_id, doubts, self.clock())
-        self.say(logging.INFO, theme_id, "the audit's doubts stored: %d", len(doubts))
+        if AUDIT_REFUSED in settled.doubts:
+            self.say(logging.WARNING, theme_id, "the auditor refused; a doubt says the notes were not audited")
+        self.say(
+            logging.INFO,
+            theme_id,
+            "notes settled and stored (revisions: %d, doubts stored: %d, mistakes left out: %s)",
+            settled.revisions,
+            len(settled.doubts),
+            ", ".join(settled.dropped) or "none",
+        )
+        return stored
 
 
 class _Writing:
@@ -652,7 +690,9 @@ def _parser() -> argparse.ArgumentParser:
         metavar="I[,I...]",
         help="the interests the exercises are set in (default general)",
     )
-    parser.add_argument("--notes-only", action="store_true", help="draft and audit the themes' notes, write nothing")
+    parser.add_argument(
+        "--notes-only", action="store_true", help="settle the themes' notes (draft, audit, revise) and write nothing"
+    )
     parser.add_argument(
         "--parallel", type=int, default=4, metavar="N", help="orders written at the same time (default %(default)s)"
     )

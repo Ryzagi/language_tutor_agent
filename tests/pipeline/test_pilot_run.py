@@ -4,7 +4,7 @@ happens, and a run stopped by its limit, by OpenAI's quota or by an error contin
 import logging
 import re
 import uuid
-from collections.abc import AsyncIterator, Mapping, Sequence
+from collections.abc import AsyncIterator, Awaitable, Callable, Mapping, Sequence
 from contextlib import asynccontextmanager
 from dataclasses import replace
 from datetime import datetime
@@ -26,6 +26,7 @@ from coach.pipeline.candidate import CandidateDraft, to_exercise
 from coach.pipeline.checks import Fit, Flags, Pick, Safe
 from coach.pipeline.notes import ContrastDraft, MistakeDraft, NotesDraft
 from coach.pipeline.pilot import AUDIT_REFUSED, BUDGET, FINISHED, QUOTA, PilotPlan, run_pilot
+from coach.pipeline.settle import REVISIONS, UNSETTLED
 from coach.store.content import get_exercise, load_content, replace_content
 from coach.store.db import Conn, Pool, open_pool
 from coach.store.notes import set_doubts, set_notes
@@ -179,16 +180,53 @@ def audit_reply(*doubts: Doubt) -> AuditReply:
     return AuditReply(doubts=[DoubtDraft(item=d.item, where=d.where, why=d.why) for d in doubts])
 
 
-DOUBT = Doubt("right-right", "ps-for-pp: right", "It may sound unnatural.")
+DOUBT = Doubt("right-right", "ps-for-pp: right", "It may sound unnatural.")  # about a mistake of THEME's notes
+CARD_DOUBT = Doubt("card", "rule card: trap", "The trap is not among the mistakes.")  # no revision can act on it
+NEW_TAGS = {NEW_TAG: "tense"}
 
 
-async def given_notes(pool: Pool, theme_id: str = THEME) -> ThemeInfo:
-    """Store the notes of ``notes_for`` for the theme, audited with no doubts; the theme as stored."""
+def grown(notes: WriterNotes) -> WriterNotes:
+    """``notes`` with a fifth mistake, on NEW_TAG: one can be left out and enough are left."""
+    return replace(notes, mistakes=(*notes.mistakes, replace(notes.mistakes[0], tag=NEW_TAG)))
+
+
+def changed(notes: WriterNotes, tag: str, **fields: str) -> WriterNotes:
+    """``notes`` with ``fields`` of the mistake on ``tag`` changed, as a revision changes them."""
+    return replace(notes, mistakes=tuple(replace(m, **fields) if m.tag == tag else m for m in notes.mistakes))
+
+
+def doubt_on(notes: WriterNotes, number: int) -> Doubt:
+    """A doubt about the wrong example of the mistake ``number`` (from 0) of ``notes``."""
+    return Doubt("mistake-real", f"{notes.mistakes[number].tag}: wrong", "It may be correct in British English.")
+
+
+async def given_notes(pool: Pool, theme_id: str = THEME, doubts: Sequence[Doubt] = ()) -> ThemeInfo:
+    """Store the notes of ``notes_for`` for the theme, audited with ``doubts``, none by default; the theme as
+    stored."""
     async with pool.connection() as conn:
         content = await load_content(conn)
         stored = await set_notes(conn, theme_id, notes_for(content, theme_id), {}, T0)
-        await set_doubts(conn, theme_id, (), T0)
+        await set_doubts(conn, theme_id, doubts, T0)
     return stored.themes[theme_id]
+
+
+class Watched(Fair):
+    """A ``Fair`` that awaits ``before(step)`` before it answers each call: a look at the database while the run waits
+    for an answer, or a change made to it meanwhile."""
+
+    def __init__(self, before: Callable[[Step], Awaitable[None]]) -> None:
+        super().__init__()
+        self.before = before
+
+    async def ask(self, step: Step, instructions: str, prompt: str, schema: type[T]) -> Reply[T]:
+        await self.before(step)
+        return await super().ask(step, instructions, prompt, schema)
+
+
+def settled_line(caplog: pytest.LogCaptureFixture) -> str:
+    """The one info line the run gives about the theme's notes once they are settled."""
+    [line] = [line for line in pilot_lines(caplog) if "notes settled" in line]
+    return line
 
 
 async def load_without(conn: Conn, theme_id: str) -> Content:
@@ -310,18 +348,230 @@ async def test_a_theme_without_notes_is_drafted_and_audited_first(pool, content,
     [draft] = drafts(info_with_notes(content, THEME), 1)
     ai = Fair()
     ai.push(Step.DRAFT, as_draft(notes))
-    ai.push(Step.AUDIT, audit_reply(DOUBT))
+    ai.push(Step.AUDIT, audit_reply(CARD_DOUBT))  # a doubt no revision can act on: it is stored with the notes
     ai.push(Step.WRITE, draft)
     assert await run_pilot(pool, ai, plan(per_theme=1), clock) == FINISHED
     assert steps(ai) == [Step.DRAFT, Step.AUDIT, *PASSING]
     stored = await stored_theme(pool)
-    assert stored.notes == notes and stored.doubts == (DOUBT,)
+    assert stored.notes == notes and stored.doubts == (CARD_DOUBT,)
     assert [order.status for order in await orders(pool)] == ["done"]
     lines = pilot_lines(caplog)
     assert lines and all(f"run {RUN}, theme {THEME}: " in line for line in lines)
     said = [text for call in ai.calls for text in (call.prompt, call.instructions)]
-    shown = [draft.sentence, draft.full_sentence, notes.tests, DOUBT.why, *said]
+    shown = [draft.sentence, draft.full_sentence, notes.tests, CARD_DOUBT.why, *said]
     assert not any(text in line for text in shown for line in lines)  # no prompt and no reply is logged
+
+
+async def test_a_new_theme_s_notes_are_settled_before_they_are_stored(pool, content, caplog):
+    caplog.set_level(logging.INFO, logger=LOGGER)
+    drafted = grown(notes_for(content, THEME))
+    doubt = doubt_on(drafted, 1)
+    revised = changed(drafted, drafted.mistakes[1].tag, wrong="She have gone there yesterday.")
+    seen: list[tuple[bool, int]] = []
+
+    async def look(step: Step) -> None:
+        [row] = await rows(
+            pool,
+            "select t.notes is null as unstored, m.map_version from coach.theme t, coach.content_meta m where t.id = %s",
+            THEME,
+        )
+        seen.append((row["unstored"], row["map_version"]))
+
+    ai = Watched(look)
+    ai.push(Step.DRAFT, as_draft(drafted, NEW_TAGS), as_draft(revised, NEW_TAGS))
+    ai.push(Step.AUDIT, audit_reply(doubt), audit_reply())
+    assert await run_pilot(pool, ai, plan(notes_only=True), clock) == FINISHED
+    assert steps(ai) == [Step.DRAFT, Step.AUDIT, Step.DRAFT, Step.AUDIT]
+    assert seen == [(True, content.map_version)] * 4  # nothing was stored while the notes were being settled
+    async with pool.connection() as conn:
+        after = await load_content(conn)
+    assert after.themes[THEME].notes == revised and after.themes[THEME].doubts == ()
+    assert after.map_version == content.map_version + 1 and after.tmap.owner(NEW_TAG) == THEME  # the map rose once
+    expected = "notes settled and stored (revisions: 1, doubts stored: 0, mistakes left out: none)"
+    assert settled_line(caplog) == f"run {RUN}, theme {THEME}: {expected}"
+    said = [text for call in ai.calls for text in (call.prompt, call.instructions)]
+    shown = [doubt.why, revised.tests, *(mistake.wrong for mistake in revised.mistakes), *said]
+    assert not any(text in line for text in shown for line in pilot_lines(caplog))
+
+
+async def test_a_mistake_left_out_is_never_ordered(pool, content, caplog):
+    caplog.set_level(logging.INFO, logger=LOGGER)
+    drafted = grown(notes_for(content, THEME))
+    doubt = Doubt("together", NEW_TAG, "It arises only with a subject another mistake rules out.")
+    ai = Fair()
+    ai.push(Step.DRAFT, *[as_draft(drafted, NEW_TAGS)] * (1 + REVISIONS))  # the revisions mend nothing
+    ai.push(Step.AUDIT, *[audit_reply(doubt)] * (1 + REVISIONS))
+    ai.push(Step.WRITE, AiOutOfQuota("the quota is used up"))  # the run stops once the theme's orders are planned
+    assert await run_pilot(pool, ai, plan(per_theme=4), clock) == QUOTA  # the orders as plan_orders deals them
+    kept = [mistake.tag for mistake in drafted.mistakes if mistake.tag != NEW_TAG]
+    async with pool.connection() as conn:
+        after = await load_content(conn)
+    notes = after.themes[THEME].notes
+    assert notes is not None and [mistake.tag for mistake in notes.mistakes] == kept
+    assert after.themes[THEME].doubts == (doubt,)  # the doubt that stood is kept for the record
+    assert NEW_TAG not in after.tmap.families and after.map_version == content.map_version  # its new tag never came in
+    planned = await orders(pool)
+    assert len(planned) == 4
+    assert {tag for stored in planned for tag in stored.order.mistakes} == set(kept)  # every other mistake is dealt
+    expected = f"notes settled and stored (revisions: {REVISIONS}, doubts stored: 1, mistakes left out: {NEW_TAG})"
+    assert settled_line(caplog) == f"run {RUN}, theme {THEME}: {expected}"
+
+
+@pytest.mark.parametrize("mended", [True, False], ids=["mended", "left-out"])
+async def test_stored_notes_with_a_mistake_doubt_are_settled_once(pool, content, mended):
+    notes = notes_for(content, THEME)
+    await given_notes(pool, doubts=(DOUBT, CARD_DOUBT))  # audited before a run settled notes
+    revised = changed(notes, "ps-for-pp", right="She has walked there every day.")
+    ai = Fair()
+    if mended:
+        ai.push(Step.DRAFT, as_draft(revised))
+        ai.push(Step.AUDIT, audit_reply(CARD_DOUBT))
+        expected = (revised, (CARD_DOUBT,))
+    else:  # the doubt stands after both revisions, so its mistake is left out with its contrast entry
+        ai.push(Step.DRAFT, *[as_draft(revised)] * REVISIONS)
+        ai.push(Step.AUDIT, *[audit_reply(DOUBT)] * REVISIONS)
+        left = replace(revised, mistakes=revised.mistakes[1:], contrast=())
+        expected = (left, (DOUBT,))
+    assert await run_pilot(pool, ai, plan(notes_only=True), clock) == FINISHED
+    assert steps(ai)[:2] == [Step.DRAFT, Step.AUDIT]  # the stored doubts save the first audit
+    assert DOUBT.why in ai.calls[0].prompt and CARD_DOUBT.why not in ai.calls[0].prompt
+    stored = await stored_theme(pool)
+    assert (stored.notes, stored.doubts) == expected
+    again = Fair()
+    assert await run_pilot(pool, again, plan(notes_only=True), clock) == FINISHED
+    assert again.calls == []  # settled once: what stands now is kept for the record
+
+
+@pytest.mark.parametrize(
+    "doubts",
+    [
+        (CARD_DOUBT, Doubt("narrow", "theme", "The theme spreads over two forms.")),
+        (Doubt("narrow", "tests", "The tests name two choices."),),  # about a field, not a mistake
+        (Doubt("mistake-real", "pp-left-out: wrong", "It is correct in British English."),),  # a mistake left out
+        (AUDIT_REFUSED,),
+    ],
+    ids=["card-and-theme", "field", "mistake-left-out", "audit-refused"],
+)
+async def test_stored_notes_with_only_card_doubts_are_used_as_they_are(pool, monkeypatch, doubts):
+    info = await given_notes(pool, doubts=doubts)
+    known_orders(monkeypatch)
+    [draft] = drafts(info, 1)
+    ai = Fair()
+    ai.push(Step.WRITE, draft)
+    assert await run_pilot(pool, ai, plan(per_theme=1), clock) == FINISHED
+    assert steps(ai) == PASSING  # no DRAFT and no AUDIT
+    stored = await stored_theme(pool)
+    assert (stored.notes, stored.doubts) == (info.notes, doubts)
+
+
+async def test_an_unsettled_theme_is_skipped_without_a_call_and_the_next_theme_runs(pool, monkeypatch, caplog):
+    caplog.set_level(logging.INFO, logger=LOGGER)
+    unsettled = await given_notes(pool, doubts=(DOUBT, UNSETTLED))
+    async with pool.connection() as conn:  # opened by an earlier run of the same name
+        [waiting] = await open_orders(conn, RUN, [order_for(unsettled)], T0)
+    info = await given_notes(pool, NEXT_THEME)
+    known_orders(monkeypatch)
+    ai = Fair()
+    ai.push(Step.WRITE, *drafts(info, 2))
+    assert await run_pilot(pool, ai, plan(themes=(THEME, NEXT_THEME)), clock) == FINISHED
+    assert steps(ai) == PASSING * 2  # no notes call, though a doubt is about a mistake, and the next theme written
+    [warning] = pilot_lines(caplog, logging.WARNING)
+    assert warning.startswith(f"run {RUN}, theme {THEME}: ")
+    left, *written_next = await orders(pool)
+    assert left == waiting  # neither written nor closed
+    assert [(stored.order.theme_id, stored.status) for stored in written_next] == [(NEXT_THEME, "done")] * 2
+    stored = await stored_theme(pool)
+    assert (stored.notes, stored.doubts) == (unsettled.notes, (DOUBT, UNSETTLED))
+
+
+async def test_notes_too_doubted_to_use_are_stored_and_never_settled_again(pool, content, caplog):
+    caplog.set_level(logging.INFO, logger=LOGGER)
+    notes = notes_for(content, THEME)  # four mistakes, so two left out would leave too few
+    doubts = (doubt_on(notes, 0), Doubt("both-fine", notes.mistakes[1].tag, "American English allows it."))
+    ai = Fair()
+    ai.push(Step.DRAFT, *[as_draft(notes)] * (1 + REVISIONS))
+    ai.push(Step.AUDIT, *[audit_reply(*doubts)] * (1 + REVISIONS))
+    assert await run_pilot(pool, ai, plan(), clock) == FINISHED
+    stored = await stored_theme(pool)
+    assert (stored.notes, stored.doubts) == (notes, (*doubts, UNSETTLED))  # stored whole, so as not to pay again
+    assert await orders(pool) == []  # and no order is planned from them
+    [warning] = pilot_lines(caplog, logging.WARNING)
+    assert warning.startswith(f"run {RUN}, theme {THEME}: ")
+    again = Fair()
+    assert await run_pilot(pool, again, plan(), clock) == FINISHED
+    assert again.calls == [] and await orders(pool) == []
+
+
+@pytest.mark.parametrize(
+    "error, result",
+    [
+        (AiOutOfQuota("the quota is used up"), QUOTA),
+        (BudgetReached("the limit of 1 USD is reached"), BUDGET),
+        (AiError("the provider is busy", retryable=True), None),  # raised
+    ],
+    ids=["quota", "budget", "error"],
+)
+@pytest.mark.parametrize("second", [True, False], ids=["second-audit", "first-audit"])
+async def test_a_stop_during_the_notes_stores_nothing_of_that_theme(pool, content, error, result, second):
+    drafted = grown(notes_for(content, THEME))
+    revised = changed(drafted, drafted.mistakes[1].tag, wrong="She have gone there yesterday.")
+    ai = Fair()
+    ai.push(Step.DRAFT, as_draft(drafted, NEW_TAGS), as_draft(revised, NEW_TAGS))
+    ai.push(Step.AUDIT, *([audit_reply(doubt_on(drafted, 1)), error] if second else [error]))
+    if result is None:
+        with pytest.raises(AiError) as raised:
+            await run_pilot(pool, ai, plan(notes_only=True), clock)
+        assert raised.value is error
+    else:
+        assert await run_pilot(pool, ai, plan(notes_only=True), clock) == result
+    assert steps(ai) == ([Step.DRAFT, Step.AUDIT, Step.DRAFT, Step.AUDIT] if second else [Step.DRAFT, Step.AUDIT])
+    async with pool.connection() as conn:
+        after = await load_content(conn)
+    assert after.themes[THEME].notes is None and after.themes[THEME].doubts == ()
+    assert NEW_TAG not in after.tmap.families and after.map_version == content.map_version
+    again = Fair()
+    again.push(Step.DRAFT, as_draft(drafted, NEW_TAGS))
+    again.push(Step.AUDIT, audit_reply())
+    assert await run_pilot(pool, again, plan(notes_only=True), clock) == FINISHED
+    assert steps(again) == [Step.DRAFT, Step.AUDIT]  # the theme's notes start again
+    assert (await stored_theme(pool)).notes == drafted
+
+
+async def test_notes_whose_audit_never_ran_are_settled_without_a_draft(pool, content):
+    notes = notes_for(content, THEME)
+    async with pool.connection() as conn:  # stored by a run that stopped before their audit was stored
+        await set_notes(conn, THEME, notes, {}, T0)
+    revised = changed(notes, notes.mistakes[1].tag, wrong="She have gone there yesterday.")
+    ai = Fair()
+    ai.push(Step.AUDIT, audit_reply(doubt_on(notes, 1)), audit_reply())
+    ai.push(Step.DRAFT, as_draft(revised))
+    assert await run_pilot(pool, ai, plan(notes_only=True), clock) == FINISHED
+    assert steps(ai) == [Step.AUDIT, Step.DRAFT, Step.AUDIT]  # notes stored with no doubts at all are not audited yet
+    stored = await stored_theme(pool)
+    assert (stored.notes, stored.doubts) == (revised, ())
+    last = Fair()
+    assert await run_pilot(pool, last, plan(notes_only=True), clock) == FINISHED
+    assert last.calls == []  # an audit that doubted nothing is an audit done
+
+
+async def test_notes_the_map_changed_under_are_skipped_and_nothing_is_stored(pool, content, caplog):
+    caplog.set_level(logging.INFO, logger=LOGGER)
+    notes = notes_for(content, THEME)
+    on_gone = replace(notes, mistakes=(*notes.mistakes[:-1], replace(notes.mistakes[-1], tag=GONE_TAG)))
+
+    async def retire(step: Step) -> None:
+        if step is Step.AUDIT:  # a load meanwhile takes the tag away
+            async with pool.connection() as conn:
+                await load_without(conn, GONE_THEME)
+
+    ai = Watched(retire)
+    ai.push(Step.DRAFT, as_draft(on_gone))
+    ai.push(Step.AUDIT, audit_reply())
+    assert await run_pilot(pool, ai, plan(notes_only=True), clock) == FINISHED
+    assert steps(ai) == [Step.DRAFT, Step.AUDIT]
+    [warning] = pilot_lines(caplog, logging.WARNING)
+    assert warning.startswith(f"run {RUN}, theme {THEME}: skipped") and GONE_TAG in warning
+    assert (await stored_theme(pool)).notes is None
 
 
 async def test_notes_only_writes_nothing(pool, content):
@@ -333,6 +583,22 @@ async def test_notes_only_writes_nothing(pool, content):
     assert steps(ai) == [Step.DRAFT, Step.AUDIT]
     assert await orders(pool) == []
     assert (await stored_theme(pool)).notes == notes
+
+
+async def test_notes_only_settles_and_writes_nothing(pool, content):
+    await given_notes(pool, NEXT_THEME, doubts=(doubt_on(notes_for(content, NEXT_THEME), 0),))
+    drafted, stored_next = notes_for(content, THEME), notes_for(content, NEXT_THEME)
+    revised = changed(drafted, drafted.mistakes[1].tag, wrong="She have gone there yesterday.")
+    revised_next = changed(stored_next, stored_next.mistakes[0].tag, wrong="He has gone there yesterday.")
+    ai = Fair()
+    ai.push(Step.DRAFT, as_draft(drafted), as_draft(revised), as_draft(revised_next))
+    ai.push(Step.AUDIT, audit_reply(doubt_on(drafted, 1)), audit_reply(), audit_reply())
+    assert await run_pilot(pool, ai, plan(themes=(THEME, NEXT_THEME), notes_only=True), clock) == FINISHED
+    # a new theme drafted and settled, then stored notes with a doubt about a mistake settled from it
+    assert steps(ai) == [Step.DRAFT, Step.AUDIT, Step.DRAFT, Step.AUDIT, Step.DRAFT, Step.AUDIT]
+    assert await orders(pool) == [] and await stock(pool) == []
+    assert (await stored_theme(pool)).notes == revised
+    assert (await stored_theme(pool, NEXT_THEME)).notes == revised_next
 
 
 async def test_a_theme_whose_notes_cannot_be_drafted_is_skipped_and_the_next_one_runs(
@@ -370,22 +636,23 @@ async def test_the_second_theme_is_drafted_with_the_first_one_s_new_tag_listed(p
     assert (await stored_theme(pool, NEXT_THEME)).notes == notes_for(content, NEXT_THEME)
 
 
-async def test_notes_that_name_a_tag_the_map_no_longer_has_are_drafted_again(pool, content):
+@pytest.mark.parametrize("doubts", [(), (DOUBT, UNSETTLED)], ids=["settled", "unsettled"])
+async def test_notes_that_name_a_tag_the_map_no_longer_has_are_drafted_again(pool, content, doubts):
     notes = notes_for(content, THEME)
     stale = replace(notes, mistakes=(*notes.mistakes[:-1], replace(notes.mistakes[-1], tag=GONE_TAG)))
     async with pool.connection() as conn:
         await set_notes(conn, THEME, stale, {}, T0)
-        await set_doubts(conn, THEME, (), T0)
+        await set_doubts(conn, THEME, doubts, T0)
         after = await load_without(conn, GONE_THEME)
     assert GONE_TAG not in after.tmap.families and after.themes[THEME].notes == stale
     fresh = notes_for(after, THEME)
     ai = Fair()
     ai.push(Step.DRAFT, as_draft(fresh))
-    ai.push(Step.AUDIT, audit_reply(DOUBT))
+    ai.push(Step.AUDIT, audit_reply(CARD_DOUBT))
     assert await run_pilot(pool, ai, plan(notes_only=True), clock) == FINISHED
-    assert steps(ai) == [Step.DRAFT, Step.AUDIT]
+    assert steps(ai) == [Step.DRAFT, Step.AUDIT]  # stale notes are drafted again, unsettled ones too
     stored = await stored_theme(pool)
-    assert stored.notes == fresh != stale and stored.doubts == (DOUBT,)
+    assert stored.notes == fresh != stale and stored.doubts == (CARD_DOUBT,)
 
 
 @pytest.mark.parametrize("theme_id", ["zz-no-such-theme", GONE_THEME])
@@ -641,37 +908,6 @@ async def test_an_order_the_notes_no_longer_serve_is_flagged_without_a_call(pool
     assert await orders(pool) == [replace(stale, status="flagged")]
     [warning] = pilot_lines(caplog, logging.WARNING)
     assert warning.startswith(f"run {RUN}, theme {THEME}: order {stale.id} ") and "no-third-s" in warning
-
-
-@pytest.mark.parametrize(
-    "error, result",
-    [(AiOutOfQuota("the quota is used up"), QUOTA), (AiError("the provider is busy", retryable=True), None)],
-    ids=["quota", "error"],
-)
-async def test_a_stop_or_an_error_during_the_audit_keeps_the_notes_and_the_next_run_audits_them(
-    pool, content, error, result
-):
-    notes = notes_for(content, THEME)
-    ai = Fair()
-    ai.push(Step.DRAFT, as_draft(notes))
-    ai.push(Step.AUDIT, error)
-    if result is None:  # only a refusal leaves a doubt in place of the audit
-        with pytest.raises(AiError) as raised:
-            await run_pilot(pool, ai, plan(notes_only=True), clock)
-        assert raised.value is error
-    else:
-        assert await run_pilot(pool, ai, plan(notes_only=True), clock) == result
-    stopped = await stored_theme(pool)
-    assert stopped.notes == notes and stopped.doubts == ()
-    again = Fair()
-    again.push(Step.AUDIT, audit_reply())
-    assert await run_pilot(pool, again, plan(notes_only=True), clock) == FINISHED
-    assert steps(again) == [Step.AUDIT]  # notes stored with no doubts at all are notes not yet audited
-    last = Fair()
-    assert await run_pilot(pool, last, plan(notes_only=True), clock) == FINISHED
-    assert last.calls == []  # an audit that doubted nothing is an audit done
-    stored = await stored_theme(pool)
-    assert stored.notes == notes and stored.doubts == ()
 
 
 async def test_a_refusing_auditor_leaves_a_doubt_and_the_run_goes_on(pool, content, monkeypatch, caplog):

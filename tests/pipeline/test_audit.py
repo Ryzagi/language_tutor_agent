@@ -183,6 +183,14 @@ def test_the_instructions_name_the_items_the_reply_and_the_empty_list():
         assert fact in AUDIT_INSTRUCTIONS, fact
 
 
+def test_the_auditor_is_told_what_becomes_of_its_doubts():
+    told = next(line for line in AUDIT_INSTRUCTIONS.split("\n\n") if "Your doubts are acted on" in line)
+    for fact in ["revised where a doubt points", "audited again", "left out", "kept for the record"]:
+        assert fact in told, fact
+    assert "before he reviews the theme" not in AUDIT_INSTRUCTIONS  # the owner no longer reads them before they count
+    assert not any(dash in AUDIT_INSTRUCTIONS for dash in ("—", "–"))
+
+
 def test_the_auditor_is_told_the_tag_rules_the_drafter_was_given():
     for rule in [
         "as it shows in this theme's sentences",
