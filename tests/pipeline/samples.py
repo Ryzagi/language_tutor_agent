@@ -1,6 +1,9 @@
 """Ready-made inputs for the pipeline's tests, built on the fixture content."""
 
-from coach.content.model import Content, Mistake, ThemeType, WriterNotes
+from dataclasses import replace
+from typing import Any
+
+from coach.content.model import Content, Mistake, ThemeInfo, ThemeType, WriterNotes
 from coach.store.notes import MISTAKES, usable_tags
 
 
@@ -16,6 +19,15 @@ def notes_for(content: Content, theme_id: str) -> WriterNotes:
         ("the past simple",),
         ("I got / I have gotten",),
     )
+
+
+def info_with_notes(content: Content, theme_id: str, **changes: Any) -> ThemeInfo:
+    """The live theme ``theme_id`` holding the notes of ``notes_for``: ``changes`` replace fields of those notes, and
+    ``level`` replaces the theme's level."""
+    info = content.themes[theme_id]
+    level = changes.pop("level", info.theme.level)
+    notes = replace(notes_for(content, theme_id), **changes)
+    return replace(info, theme=replace(info.theme, level=level), notes=notes)
 
 
 def _mistake(tag: str, n: int) -> Mistake:
