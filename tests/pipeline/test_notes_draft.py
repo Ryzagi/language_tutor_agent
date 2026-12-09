@@ -1,0 +1,282 @@
+"""The AI drafts a theme's writer notes: what the drafter is told, what is sent back to it, and what comes out."""
+
+from collections.abc import Callable
+from dataclasses import replace
+
+import pytest
+
+from coach.ai.api import AiOutOfQuota, AiRefused, Step
+from coach.content.model import Content, Mistake, ThemeType, WriterNotes
+from coach.engine.themes import build_map
+from coach.pipeline.notes import (
+    DRAFT_ATTEMPTS,
+    DRAFT_INSTRUCTIONS,
+    DraftError,
+    MistakeDraft,
+    NotesDraft,
+    draft_faults,
+    draft_notes,
+    draft_prompt,
+)
+from coach.store.notes import MAX_TAG_CHARS, MISTAKES, set_notes, usable_tags
+from tests.pipeline.fake_ai import ScriptedAi
+from tests.pipeline.samples import notes_for
+from tests.shell.conftest import T0
+
+THEME = "b1-present-perfect"  # B1; owns "ps-for-pp" (family "tense"); its prerequisite is a2-past-simple
+NEW_TAG = "pp-new-tag"
+FAMILY = "tense"
+HIGHER_TAG = "would-in-if"  # owned by b2-third-conditional, above B1
+NO_PATTERN = "b1-perfect-or-past"  # its rule card has no pattern
+LAST_THEME = "c2-subjunctive"  # no theme's prerequisite
+LONG_DASHES = ("—", "–")
+
+
+def good_draft(content: Content) -> NotesDraft:
+    """A draft draft_faults passes: three mistakes on usable tags, then one on NEW_TAG of FAMILY."""
+    notes = notes_for(content, THEME)
+    listed = [
+        MistakeDraft(
+            tag=m.tag,
+            family=None,
+            what_ru=m.what_ru,
+            what_en=m.what_en,
+            wrong=m.wrong,
+            right=m.right,
+            from_russian=m.from_russian,
+        )
+        for m in notes.mistakes[:3]
+    ]
+    new = listed[0].model_copy(update={"tag": NEW_TAG, "family": FAMILY, "from_russian": None})
+    return NotesDraft(
+        type=ThemeType.GRAMMAR,
+        tests=notes.tests,
+        mistakes=[*listed, new],
+        contrast=list(notes.contrast),
+        both_fine=list(notes.both_fine),
+    )
+
+
+def faulty_draft(content: Content) -> NotesDraft:
+    """The good draft with its new tag given a family the map does not have."""
+    return spoil_mistake(good_draft(content), 3, family="no-such-family")
+
+
+def spoil_mistake(draft: NotesDraft, index: int, **changes: object) -> NotesDraft:
+    mistakes = list(draft.mistakes)
+    mistakes[index] = mistakes[index].model_copy(update=changes)
+    return draft.model_copy(update={"mistakes": mistakes})
+
+
+def with_mistakes(draft: NotesDraft, mistakes: list[MistakeDraft]) -> NotesDraft:
+    return draft.model_copy(update={"mistakes": mistakes})
+
+
+def nine_mistakes(draft: NotesDraft) -> NotesDraft:
+    extra = [draft.mistakes[3].model_copy(update={"tag": f"pp-new-{n}"}) for n in range(MISTAKES[1] + 1 - 4)]
+    return with_mistakes(draft, [*draft.mistakes, *extra])
+
+
+SPOILED: dict[str, tuple[str, Callable[[NotesDraft], NotesDraft]]] = {  # what the fault line says, and the spoil
+    "two-mistakes": ("hold 2 mistakes", lambda d: with_mistakes(d, d.mistakes[:2])),
+    "nine-mistakes": ("hold 9 mistakes", nine_mistakes),
+    "same-tag-twice": ("'ps-for-pp' is on 2 mistakes", lambda d: with_mistakes(d, [*d.mistakes, d.mistakes[0]])),
+    "unknown-tag-without-family": ("not a listed tag", lambda d: spoil_mistake(d, 3, family=None)),
+    "tag-of-a-higher-theme": ("above this theme's level", lambda d: spoil_mistake(d, 3, tag=HIGHER_TAG, family=None)),
+    "tag-of-a-higher-theme-given-a-family": ("above this theme's level", lambda d: spoil_mistake(d, 3, tag=HIGHER_TAG)),
+    "new-tag-unknown-family": (
+        "'no-such-family', which is not",
+        lambda d: spoil_mistake(d, 3, family="no-such-family"),
+    ),
+    "new-tag-badly-named": ("joined by hyphens", lambda d: spoil_mistake(d, 3, tag="PP_new")),
+    "new-tag-too-long": (f"at most {MAX_TAG_CHARS}", lambda d: spoil_mistake(d, 3, tag="pp-" + "x" * MAX_TAG_CHARS)),
+    "listed-tag-given-a-family": ("must be null", lambda d: spoil_mistake(d, 0, family=FAMILY)),
+    "long-dash-in-an-example": ("long dash", lambda d: spoil_mistake(d, 1, wrong="She go there — every day.")),
+    "empty-text": ("is empty", lambda d: spoil_mistake(d, 2, what_ru="  ")),
+}
+
+ENGLISH: dict[str, Callable[[NotesDraft, str], NotesDraft]] = {  # each English text, given a long dash
+    "tests": lambda d, dash: d.model_copy(update={"tests": f"Whether {dash} or not."}),
+    "what_en": lambda d, dash: spoil_mistake(d, 0, what_en=f"The past simple {dash} for the perfect."),
+    "wrong": lambda d, dash: spoil_mistake(d, 0, wrong=f"I was in London {dash} once."),
+    "right": lambda d, dash: spoil_mistake(d, 0, right=f"I have been to London {dash} once."),
+    "contrast": lambda d, dash: d.model_copy(update={"contrast": [*d.contrast, f"the past {dash} simple"]}),
+    "both_fine": lambda d, dash: d.model_copy(update={"both_fine": [f"I got {dash} I have gotten"]}),
+}
+
+
+def test_the_prompt_holds_what_the_drafter_needs(content):
+    prompt = draft_prompt(content, THEME)
+    info = content.themes[THEME]
+    assert info.title_en in prompt and info.theme.level.label in prompt
+    assert all(example.replace("*", "") in prompt.replace("*", "") for example in info.rule_card_ru.examples)
+    assert all(tag in prompt for tag in usable_tags(content, THEME))
+    assert all(family in prompt for family in set(content.tmap.families.values()))
+
+
+def test_the_prompt_holds_the_whole_rule_card_the_prerequisites_and_each_tag_s_owner(content):
+    prompt = draft_prompt(content, THEME)
+    info = content.themes[THEME]
+    card = info.rule_card_ru
+    assert info.title_ru in prompt
+    assert card.summary in prompt and card.pattern is not None and card.pattern in prompt
+    assert card.trap is not None and card.trap in prompt
+    assert all(content.themes[p].title_en in prompt for p in info.theme.prerequisites)
+    for tag, family in usable_tags(content, THEME).items():
+        line = next(line for line in prompt.splitlines() if f"{tag} " in line)
+        owner = content.tmap.owner(tag)
+        assert owner is not None and family in line
+        assert content.themes[owner].title_en in line or (owner == THEME and "this theme" in line)
+    assert HIGHER_TAG not in prompt
+
+
+def test_a_listed_tag_says_what_mistake_it_names_when_its_theme_has_notes(content):
+    owner = content.tmap.owner("be-omitted")
+    assert owner is not None and owner != THEME
+    notes = notes_for(content, owner)
+    named = next(mistake.what_en for mistake in notes.mistakes if mistake.tag == "be-omitted")
+    assert named not in draft_prompt(content, THEME)
+    content = replace(content, themes={**content.themes, owner: replace(content.themes[owner], notes=notes)})
+    prompt = draft_prompt(content, THEME)
+    assert named in next(line for line in prompt.splitlines() if "be-omitted " in line)
+
+
+def test_a_rule_card_without_a_pattern_shows_no_empty_line(content):
+    assert content.themes[NO_PATTERN].rule_card_ru.pattern is None
+    assert "None" not in draft_prompt(content, NO_PATTERN)
+
+
+def test_the_instructions_name_every_rule_the_drafter_must_keep():
+    for fact in [
+        "multiple-choice",
+        "Russian-speaking",
+        f"{MISTAKES[0]} to {MISTAKES[1]}",
+        "American",
+        "British",
+        "15 to 20",
+        "hyphens",
+        str(MAX_TAG_CHARS),
+        *LONG_DASHES,
+        *ThemeType,
+        *NotesDraft.model_fields,
+        *MistakeDraft.model_fields,
+    ]:
+        assert fact in DRAFT_INSTRUCTIONS, fact
+
+
+def test_feedback_is_passed_on_under_its_own_heading(content):
+    plain = draft_prompt(content, THEME)
+    sent_back = draft_prompt(content, THEME, ["the first fault", "the second fault"])
+    assert sent_back.startswith(plain)
+    assert "the first fault" in sent_back and "the second fault" in sent_back
+    assert "previous" in sent_back[len(plain) :] and "previous" not in plain
+
+
+def test_a_good_draft_has_no_faults(content):
+    assert draft_faults(content, THEME, good_draft(content)) == []
+
+
+@pytest.mark.parametrize("fault", list(SPOILED))
+def test_each_fault_is_named(content, fault):
+    says, spoil = SPOILED[fault]
+    faults = draft_faults(content, THEME, spoil(good_draft(content)))
+    assert len(faults) == 1 and says in faults[0], faults
+
+
+@pytest.mark.parametrize("dash", LONG_DASHES)
+@pytest.mark.parametrize("field", list(ENGLISH))
+def test_a_long_dash_in_english_text_is_a_fault(content, field, dash):
+    faults = draft_faults(content, THEME, ENGLISH[field](good_draft(content), dash))
+    assert len(faults) == 1 and "long dash" in faults[0] and field in faults[0], faults
+
+
+def test_russian_text_may_hold_a_long_dash(content):
+    draft = spoil_mistake(good_draft(content), 1, what_ru="Ошибка — не та форма.", from_russian="В русском – иначе.")
+    assert draft_faults(content, THEME, draft) == []
+
+
+def test_several_faults_come_back_one_line_each(content):
+    draft = spoil_mistake(faulty_draft(content), 0, right="")
+    assert len(draft_faults(content, THEME, draft)) == 2
+
+
+async def test_a_good_draft_becomes_notes_and_new_tags(content):
+    draft = good_draft(content)
+    ai = ScriptedAi()
+    ai.push(Step.DRAFT, draft)
+    notes, new_tags = await draft_notes(ai, content, THEME)
+    expected = tuple(Mistake(m.tag, m.what_ru, m.what_en, m.wrong, m.right, m.from_russian) for m in draft.mistakes)
+    assert notes == WriterNotes(draft.type, draft.tests, expected, tuple(draft.contrast), tuple(draft.both_fine))
+    assert new_tags == {NEW_TAG: FAMILY}
+    [call] = ai.calls
+    assert call.step == Step.DRAFT and call.schema is NotesDraft
+    assert call.instructions == DRAFT_INSTRUCTIONS and call.prompt == draft_prompt(content, THEME)
+
+
+async def test_a_faulty_draft_is_sent_back_once_with_its_faults(content):
+    faults = draft_faults(content, THEME, faulty_draft(content))
+    assert faults
+    ai = ScriptedAi()
+    ai.push(Step.DRAFT, faulty_draft(content), good_draft(content))
+    notes, new_tags = await draft_notes(ai, content, THEME)
+    assert len(ai.calls) == 2 and all(call.step == Step.DRAFT for call in ai.calls)
+    assert ai.calls[0].prompt == draft_prompt(content, THEME)
+    assert ai.calls[1].prompt == draft_prompt(content, THEME, faults)
+    assert all(fault in ai.calls[1].prompt for fault in faults)
+    assert new_tags == {NEW_TAG: FAMILY} and len(notes.mistakes) == 4
+
+
+async def test_two_faulty_drafts_give_up(content):
+    ai = ScriptedAi()
+    last = spoil_mistake(good_draft(content), 0, wrong="")
+    ai.push(Step.DRAFT, faulty_draft(content), last)
+    with pytest.raises(DraftError) as raised:
+        await draft_notes(ai, content, THEME)
+    assert len(ai.calls) == DRAFT_ATTEMPTS
+    assert THEME in str(raised.value)
+    assert all(fault in str(raised.value) for fault in draft_faults(content, THEME, last))
+
+
+async def test_a_refusal_counts_as_a_faulty_draft(content):
+    ai = ScriptedAi()
+    ai.push(Step.DRAFT, AiRefused("the answer does not fit NotesDraft"), good_draft(content))
+    notes, new_tags = await draft_notes(ai, content, THEME)
+    assert len(ai.calls) == 2 and "the answer does not fit NotesDraft" in ai.calls[1].prompt
+    assert new_tags == {NEW_TAG: FAMILY} and len(notes.mistakes) == 4
+
+
+async def test_two_refusals_give_up(content):
+    ai = ScriptedAi()
+    ai.push(Step.DRAFT, AiRefused("the model refused"), AiRefused("the model refused"))
+    with pytest.raises(DraftError, match="the model refused"):
+        await draft_notes(ai, content, THEME)
+    assert len(ai.calls) == DRAFT_ATTEMPTS
+
+
+async def test_another_ai_error_passes_through_at_once(content):
+    ai = ScriptedAi()
+    ai.push(Step.DRAFT, AiOutOfQuota("insufficient quota"))
+    with pytest.raises(AiOutOfQuota):
+        await draft_notes(ai, content, THEME)
+    assert len(ai.calls) == 1
+
+
+@pytest.mark.parametrize("theme_id", ["zz-no-such-theme", LAST_THEME])
+async def test_a_theme_that_is_not_live_is_refused_before_any_call(content, theme_id):
+    if theme_id == LAST_THEME:  # retire it
+        live = [theme for theme in content.tmap.themes.values() if theme.id != LAST_THEME]
+        themes = {**content.themes, LAST_THEME: replace(content.themes[LAST_THEME], retired=True)}
+        content = replace(content, tmap=build_map(live, content.tmap.families), themes=themes)
+    ai = ScriptedAi()
+    with pytest.raises(KeyError):
+        await draft_notes(ai, content, theme_id)
+    assert ai.calls == []
+
+
+async def test_what_is_drafted_can_be_stored(pool, content):
+    ai = ScriptedAi()
+    ai.push(Step.DRAFT, good_draft(content))
+    notes, new_tags = await draft_notes(ai, content, THEME)
+    async with pool.connection() as conn:
+        stored = await set_notes(conn, THEME, notes, new_tags, T0)  # a NotesError would fail the test
+    assert stored.themes[THEME].notes == notes and stored.tmap.owner(NEW_TAG) == THEME
