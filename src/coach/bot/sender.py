@@ -18,7 +18,7 @@ from aiogram import Bot
 from aiogram.exceptions import TelegramBadRequest, TelegramForbiddenError, TelegramRetryAfter
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message
 
-from coach.flow.out import Edit, Out, Screen, Send, Toast
+from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.store import learners, stock
 from coach.store.db import Pool
 
@@ -175,6 +175,11 @@ def _keyboard(screen: Screen) -> InlineKeyboardMarkup | None:
     """The screen's buttons, or ``None`` when it has none: an edit without a keyboard drops the old one."""
     if not screen.rows:
         return None
-    return InlineKeyboardMarkup(
-        inline_keyboard=[[InlineKeyboardButton(text=b.text, callback_data=b.data) for b in row] for row in screen.rows]
-    )
+    return InlineKeyboardMarkup(inline_keyboard=[[_key(b) for b in row] for row in screen.rows])
+
+
+def _key(button: Button) -> InlineKeyboardButton:
+    """A link button opens its URL; any other sends its callback data."""
+    if button.url is not None:
+        return InlineKeyboardButton(text=button.text, url=button.url)
+    return InlineKeyboardButton(text=button.text, callback_data=button.data)

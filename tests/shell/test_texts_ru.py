@@ -42,6 +42,12 @@ def test_every_text_is_a_non_empty_string_and_toasts_fit_telegram():
         ("COUNTER_DOWN", {"bar", "counter", "top"}),
         ("COUNTER_HELD", {"bar", "counter", "top"}),
         ("BUTTON_GAMES_PICKED", {"n"}),
+        ("FRIENDS_LINE", {"place", "name", "days", "streak", "today"}),
+        ("FRIENDS_YOU", {"name"}),
+        ("FRIENDS_MORE", {"n"}),
+        ("FRIENDS_LINK", {"link"}),
+        ("FRIENDS_JOINED", {"name"}),
+        ("FRIENDS_ADDED", {"name"}),
     ],
 )
 def test_templates_take_their_named_fields(name, fields):

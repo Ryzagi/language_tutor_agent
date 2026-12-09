@@ -28,11 +28,11 @@ from coach.render.callbacks import Ans, Next
 from coach.settings import Settings, SettingsError
 from coach.store import outbox
 from coach.web.app import create_app
-from tests.shell.conftest import T0, RecordingSession, make_learner
+from tests.shell.conftest import BOT_USERNAME, T0, RecordingSession, make_learner
 
 SECRET = "s3cret_token-OK"
 URL = "https://coach.example/telegram"
-BOT = {"id": 123456, "is_bot": True, "first_name": "Coach"}
+BOT = {"id": 123456, "is_bot": True, "first_name": "Coach", "username": BOT_USERNAME}
 TOKEN = "123456:TEST"
 ALLOWED = ["message", "callback_query", "my_chat_member"]
 
@@ -170,6 +170,7 @@ async def test_start_up_sets_the_webhook_once_and_shut_down_leaves_it(pool):
     assert any(isinstance(c, SetMyCommands) for c in session.calls)
     assert not any(isinstance(c, DeleteWebhook) for c in session.calls)  # §20: not removed at shutdown
     assert app.state.drain_task.done()
+    assert [type(c) for c in session.calls].count(GetMe) == 1 and app.state.deps.bot_username == BOT_USERNAME
 
 
 @pytest.mark.parametrize(
@@ -285,8 +286,9 @@ async def test_without_a_webhook_start_up_keeps_the_waiting_updates_and_starts_p
         [(dp, bots, kwargs)] = polled.calls
         [bot] = bots
         assert dp is app.state.dp and bot is app.state.bot
-    assert [type(c) for c in startup] == [DeleteWebhook, SetMyCommands]
-    assert startup[0].drop_pending_updates is False
+    assert [type(c) for c in startup] == [GetMe, DeleteWebhook, SetMyCommands]  # getMe: the bot's username
+    assert app.state.deps.bot_username == BOT_USERNAME
+    assert startup[1].drop_pending_updates is False
     assert (kwargs["allowed_updates"], kwargs["handle_signals"], kwargs["close_bot_session"]) == (ALLOWED, False, False)
     assert not any(isinstance(c, SetWebhook) for c in session.calls)
 

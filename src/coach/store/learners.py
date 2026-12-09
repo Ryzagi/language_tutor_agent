@@ -83,6 +83,12 @@ class Learner:  # one field per column of coach.learner, in column order
     quiet: bool
     blocked_at: datetime | None
     last_placement_at: datetime | None
+    name: str | None  # his Telegram first name, shown to his friends
+    invite_code: str | None  # made the first time he opens the friends screen
+    invited_by: int | None  # the learner whose link brought him into the bot
+    invite_rewarded: bool  # this and the next two are for the invite reward and the friend nudge, still to come
+    pending_freezes: int
+    friend_nudge_day: int
 
 
 @dataclass(frozen=True)

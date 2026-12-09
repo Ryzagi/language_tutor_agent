@@ -2,6 +2,7 @@
 database cloned from it for every test, reached as the owner role, which is no superuser."""
 
 import asyncio
+import itertools
 import json
 import uuid
 from collections.abc import AsyncGenerator, AsyncIterator, Coroutine, Iterator
@@ -15,8 +16,8 @@ import pytest
 from aiogram import Bot
 from aiogram.client.session.base import BaseSession
 from aiogram.exceptions import TelegramAPIError
-from aiogram.methods import EditMessageText, SendMessage, TelegramMethod
-from aiogram.types import Message, Update
+from aiogram.methods import EditMessageText, GetMe, SendMessage, TelegramMethod
+from aiogram.types import BotFullInfo, Message, Update
 from psycopg import sql
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
@@ -152,11 +153,22 @@ async def make_learner(
         return tx.learner
 
 
+BOT_USERNAME = "CoachTestBot"  # the bot's username in every test: no test asks Telegram for it
+# getMe's answer: the bot, with every capability aiogram's BotFullInfo requires set to false
+BOT_INFO = {
+    **{n: False for n, f in BotFullInfo.model_fields.items() if f.is_required() and f.annotation is bool},
+    "id": 123456,
+    "is_bot": True,
+    "first_name": "Coach",
+    "username": BOT_USERNAME,
+}
+
+
 # Task 19
 class RecordingSession(BaseSession):
     """A fake Bot API behind aiogram's real response parsing and error mapping. Records every call; sendMessage
-    answers a Message whose id counts up from 1 and carries the chat and text; every other method answers True.
-    fail() queues an error for the next call of one method."""
+    answers a Message whose id counts up from 1 and carries the chat and text; getMe answers the bot with its username;
+    every other method answers True. fail() queues an error for the next call of one method."""
 
     def __init__(self) -> None:
         super().__init__()
@@ -182,6 +194,8 @@ class RecordingSession(BaseSession):
                 "text": method.text,
             }
             status, body = 200, {"ok": True, "result": message}
+        elif isinstance(method, GetMe):
+            status, body = 200, {"ok": True, "result": BOT_INFO}
         else:
             status, body = 200, {"ok": True, "result": True}
         try:
@@ -253,16 +267,20 @@ def _chat(user_id: int) -> dict[str, Any]:
     return {"id": user_id, "type": "private"}
 
 
-def _user(user_id: int) -> dict[str, Any]:
-    return {"id": user_id, "is_bot": False, "first_name": "Learner", "language_code": "ru"}
+def _user(user_id: int, first_name: str = "Learner") -> dict[str, Any]:
+    return {"id": user_id, "is_bot": False, "first_name": first_name, "language_code": "ru"}
 
 
 def _buttons(markup: Any) -> list[str]:
-    return [] if markup is None else [b.callback_data for row in markup.inline_keyboard for b in row]
+    """The callback data of each button, row by row; a link button's URL in its place."""
+    if markup is None:
+        return []
+    return [b.url if b.callback_data is None else b.callback_data for row in markup.inline_keyboard for b in row]
 
 
 class Harness:
-    """The real dispatcher, handlers and Sender over a RecordingSession, with a settable clock and fake sleep."""
+    """The real dispatcher, handlers and Sender over a RecordingSession, with a settable clock and fake sleep. Its bot
+    is named ``BOT_USERNAME``, and its seeds count up from 1."""
 
     def __init__(self, pool: AsyncConnectionPool, contents: ContentCache, content: Content) -> None:
         self.pool, self.contents, self.content = pool, contents, content
@@ -272,7 +290,15 @@ class Harness:
         self.clock = Clock(T0)
         sender = Sender(pool, clock=self.clock, sleep=self.time.sleep, monotonic=self.time.monotonic)
         settings = Settings(bot_token=TOKEN, database_url="postgresql://unused")
-        self.deps = Deps(pool=pool, contents=contents, sender=sender, clock=self.clock, settings=settings)
+        self.deps = Deps(
+            pool=pool,
+            contents=contents,
+            sender=sender,
+            clock=self.clock,
+            settings=settings,
+            bot_username=BOT_USERNAME,
+            seeds=itertools.count(1).__next__,
+        )
         self.dp = build_dispatcher(self.deps)
         self._update_id = 0
         self._own_message_id = 1_000_000  # his own messages, numbered apart from the bot's
@@ -289,20 +315,22 @@ class Harness:
         await self.dp.feed_update(self.bot, update)
         return self.session.calls[start:]
 
-    async def say(self, user_id: int, text: str) -> list[TelegramMethod[Any]]:
+    async def say(self, user_id: int, text: str, *, first_name: str = "Learner") -> list[TelegramMethod[Any]]:
         self._own_message_id += 1
         message: dict[str, Any] = {
             "message_id": self._own_message_id,
             "date": self._date(),
             "chat": _chat(user_id),
-            "from": _user(user_id),
+            "from": _user(user_id, first_name),
             "text": text,
         }
         if text.startswith("/"):
             message["entities"] = [{"type": "bot_command", "offset": 0, "length": len(text.split()[0])}]
         return await self.feed({"message": message})
 
-    async def tap(self, user_id: int, data: str, *, message_id: int) -> list[TelegramMethod[Any]]:
+    async def tap(
+        self, user_id: int, data: str, *, message_id: int, first_name: str = "Learner"
+    ) -> list[TelegramMethod[Any]]:
         texts = {s.message_id: s.text for s in self.chat(user_id)}
         message = {
             "message_id": message_id,
@@ -313,7 +341,7 @@ class Harness:
         }
         query = {
             "id": f"q{self._update_id + 1}",
-            "from": _user(user_id),
+            "from": _user(user_id, first_name),
             "chat_instance": f"c{user_id}",
             "data": data,
             "message": message,

@@ -109,7 +109,7 @@ async def test_help_carries_the_credits_button_and_credits_answer_it(pool, conte
     button = Button(texts_ru.HELP_BUTTON_CREDITS, CREDITS)
     assert await shown(pool, contents, screens.help) == [Send(Screen(texts_ru.HELP, rows=((button,),)))]
     assert await shown(pool, contents, screens.credits) == [Send(Screen(texts_ru.CREDITS))]
-    assert all(command in texts_ru.HELP for command in ("/today", "/plan", "/stats", "/profile"))
+    assert all(command in texts_ru.HELP for command in ("/today", "/plan", "/stats", "/profile", "/friends"))
 
 
 async def test_plan_stats_help_and_credits_through_the_bot(harness):

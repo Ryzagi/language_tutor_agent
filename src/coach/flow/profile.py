@@ -266,6 +266,7 @@ def _profile_screen(tx: LearnerTx) -> Screen:
         _button(texts_ru.PROFILE_BUTTON_RETAKE, "retake", "1"),
         _button(texts_ru.PROFILE_BUTTON_LANG, "lang", _MENU),
         _button(texts_ru.PROFILE_BUTTON_FINISHED, "fin", _MENU),
+        Button(texts_ru.PROFILE_BUTTON_FRIENDS, Misc(k="friends", v="1").pack()),  # the friends screen, as /friends
         *resume,
         Button(texts_ru.PROFILE_BUTTON_DELETE, Misc(k="del", v="ask").pack()),
     ]

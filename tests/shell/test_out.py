@@ -15,6 +15,15 @@ def test_sends_survive_the_outbox_json():
     assert type(back[1].screen.rows) is tuple and type(back[1].screen.rows[0]) is tuple
 
 
+def test_a_link_button_survives_the_outbox_json_and_rows_stored_before_links_still_load():
+    sends = [Send(Screen("share", ((Button("Share", url="https://t.me/share/url?url=x"), Button("B", "b:1")),)))]
+    data = sends_to_json(sends)
+    assert sends_from_json(json.loads(json.dumps(data))) == tuple(sends)
+    assert data[0]["rows"][0][1] == {"text": "B", "data": "b:1"}  # a callback button is stored as it always was
+    old = [{"text": "q", "rows": [[{"text": "A", "data": "a:7:0"}]], "sent_serial": None, "marks": {}}]
+    assert sends_from_json(old) == (Send(Screen("q", ((Button("A", "a:7:0"),),))),)
+
+
 def test_a_long_text_is_cut_at_the_last_full_line_that_fits():
     lines = [f"{i:03d} " + "x" * 46 for i in range(200)]  # 50 characters each
     assert Screen("\n".join(lines)).text == "\n".join(lines[:80])  # 80 lines: 4,079 characters; 81: 4,130

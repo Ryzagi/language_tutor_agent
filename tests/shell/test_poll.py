@@ -2,13 +2,13 @@ import asyncio
 from datetime import timedelta
 
 from aiogram import Dispatcher
-from aiogram.methods import DeleteWebhook, SendMessage, SetMyCommands
+from aiogram.methods import DeleteWebhook, GetMe, SendMessage, SetMyCommands
 
 from coach.bot import poll
 from coach.flow.out import Screen, Send
 from coach.settings import Settings
 from coach.store import outbox
-from tests.shell.conftest import T0, RecordingSession, make_learner
+from tests.shell.conftest import BOT_USERNAME, T0, RecordingSession, make_learner
 
 
 async def test_poll_main_drops_the_webhook_registers_the_commands_and_polls(pool, monkeypatch):
@@ -20,10 +20,19 @@ async def test_poll_main_drops_the_webhook_registers_the_commands_and_polls(pool
     monkeypatch.setattr(Dispatcher, "start_polling", start_polling)
     session = RecordingSession()
     await poll.main(Settings(bot_token="123456:TEST", database_url=pool.conninfo), session=session, clock=lambda: T0)
-    delete, commands = session.calls[:2]
+    me, delete, commands = session.calls[:3]
+    assert isinstance(me, GetMe)  # the bot's username, which invite links name
     assert isinstance(delete, DeleteWebhook) and delete.drop_pending_updates is False
     assert isinstance(commands, SetMyCommands)
-    assert [c.command for c in commands.commands] == ["start", "today", "plan", "stats", "profile", "help"]  # §17
+    assert [c.command for c in commands.commands] == [
+        "start",
+        "today",
+        "plan",
+        "stats",
+        "profile",
+        "friends",
+        "help",
+    ]  # §17, and the friends screen (2026-12-10)
     [(dp, bots, kwargs)] = polled
     assert bots[0].session is session
     assert kwargs["allowed_updates"] == ["message", "callback_query", "my_chat_member"]
@@ -55,3 +64,22 @@ async def test_poll_main_also_drains_the_outbox(pool, content, monkeypatch):
     session = RecordingSession()
     await poll.main(Settings(bot_token="123456:TEST", database_url=pool.conninfo), session=session, clock=lambda: T0)
     assert [(c.chat_id, c.text) for c in session.calls if isinstance(c, SendMessage)] == [(1001, "hello")]
+
+
+async def test_poll_main_hands_the_bot_s_username_to_the_handlers(pool, monkeypatch):
+    async def start_polling(self, *bots, **kwargs):
+        pass
+
+    built = []
+    real_build = poll.build_dispatcher
+
+    def build(deps):
+        built.append(deps)
+        return real_build(deps)
+
+    monkeypatch.setattr(Dispatcher, "start_polling", start_polling)
+    monkeypatch.setattr(poll, "build_dispatcher", build)
+    await poll.main(Settings(bot_token="123456:TEST", database_url=pool.conninfo), session=RecordingSession())
+    [deps] = built
+    assert deps.bot_username == BOT_USERNAME
+    assert deps.seeds() != deps.seeds()  # fresh randomness for each code: a repeat is one chance in 2**64
