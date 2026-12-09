@@ -4,7 +4,12 @@ reads it back, and a ``ContentCache`` keeps one process's copy, reloaded only wh
 Nothing is ever deleted that a learner may still hold: a theme left out is retired, an exercise left out is hidden, and
 an exercise a learner was sent is never changed in place (its new version is stored under ``<key>~<version>``). A
 theme's writer notes and their doubts are written by ``coach.store.notes``; a load leaves them as they are, and keeps
-the tags the notes added to the map while their theme is live and the load does not name them."""
+the tags the notes added to the map while their theme is live and the load does not name them.
+
+A load manages only the exercises loads stored (origin 'load'). An exercise the content pipeline stored (origin
+'pipeline', written by ``coach.store.pipeline``) is never hidden, replaced or re-keyed by a load, and a load that names
+its key is refused. One on a theme a load retires stays live, and is not served while the map does not hold the
+theme."""
 
 from collections.abc import Mapping, Sequence
 from dataclasses import replace
@@ -41,16 +46,17 @@ MAX_CARD = 600  # the characters a rule card holds in all
 _CURRENT_EXERCISES = (
     "select distinct on (split_part(key, '~', 1)) split_part(key, '~', 1) as base, id, theme_id, kind, interest,"
     " contrast, tags, families, status, body"
-    " from coach.exercise order by split_part(key, '~', 1), id desc"
+    " from coach.exercise where origin = 'load' order by split_part(key, '~', 1), id desc"
 )
+_PIPELINE_KEYS = "select key from coach.exercise where origin = 'pipeline' and key = any(%s::text[]) order by key"
 _SENT_EXISTS = "select to_regclass('coach.sent') is not null as present"
 _SENT_IDS = "select distinct exercise_id from coach.sent where exercise_id = any(%s::bigint[])"
 _REPORT_EXISTS = "select to_regclass('coach.report') is not null as present"
 _REPORTED_IDS = "select distinct exercise_id from coach.report where exercise_id = any(%s::bigint[])"
 _INSERT_EXERCISE = (
-    "insert into coach.exercise (key, theme_id, kind, interest, contrast, tags, families, body)"
+    "insert into coach.exercise (key, theme_id, kind, interest, contrast, tags, families, body, origin)"
     " values (%(key)s, %(theme_id)s, %(kind)s, %(interest)s, %(contrast)s, %(tags)s::text[], %(families)s::text[],"
-    " %(body)s)"
+    " %(body)s, 'load')"
 )
 _UPDATE_EXERCISE = (
     "update coach.exercise set theme_id = %(theme_id)s, kind = %(kind)s, interest = %(interest)s,"
@@ -84,15 +90,17 @@ async def replace_content(
     now: datetime,
 ) -> Content:
     """Store this content as the next version, in one transaction, and return it as stored. A tag that writer notes
-    added stays in the map while its theme is live in this content and this content does not name the same tag.
-    Raises ``MapError`` for a map ``build_map`` refuses and ``ContentError`` for content the store refuses; either way
-    nothing is written."""
+    added stays in the map while its theme is live in this content and this content does not name the same tag. The
+    exercises are compared with, and replace, only those loads stored: the pipeline's stay as they are.
+    Raises ``MapError`` for a map ``build_map`` refuses and ``ContentError`` for content the store refuses, such as an
+    exercise with the key of one the pipeline stored; either way nothing is written."""
     async with conn.transaction():
         meta = (await _rows(conn, "select version, map_version from coach.content_meta for update"))[0]
         version = meta["version"] + 1
         tmap, kept = await _map_keeping_notes_tags(conn, themes, families)
         stored = await _rows(conn, "select id, level, retired from coach.theme")
         _check(themes, exercises, placement, {row["id"]: Level(row["level"]) for row in stored})
+        await _check_keys_free(conn, exercises)
         retired_before = {row["id"] for row in stored if row["retired"]}
         await _write_themes(conn, themes, tmap, kept)
         await _write_placement(conn, placement)
@@ -212,6 +220,19 @@ def _check(
             )
 
 
+async def _check_keys_free(conn: Conn, exercises: Sequence[Exercise]) -> None:
+    """Raises ``ContentError`` for an exercise of the load with the key of an exercise the pipeline stored: a load
+    never replaces, hides or re-keys one of those, and two exercises never share a key. Neither kind of key holds
+    ``VERSION_MARK``, so the keys are compared whole."""
+    by_key = {exercise.key: exercise for exercise in exercises}
+    taken = await _rows(conn, _PIPELINE_KEYS, (list(by_key),))
+    if taken:
+        exercise = by_key[taken[0]["key"]]
+        raise ContentError(
+            f"exercise {exercise.key!r} of theme {exercise.theme_id!r} has the key of an exercise the pipeline stored"
+        )
+
+
 async def _map_keeping_notes_tags(
     conn: Conn, themes: Sequence[ThemeInfo], families: Mapping[str, str]
 ) -> tuple[ThemeMap, set[str]]:
@@ -258,7 +279,10 @@ async def _write_themes(conn: Conn, themes: Sequence[ThemeInfo], tmap: ThemeMap,
         (list(tmap.themes),),
     )
     retired_ids = [row["id"] for row in retired]
-    await conn.execute("update coach.exercise set status = 'hidden' where theme_id = any(%s::text[])", (retired_ids,))
+    await conn.execute(  # the pipeline's exercises stay live, unserved while the map does not hold their theme
+        "update coach.exercise set status = 'hidden' where origin = 'load' and theme_id = any(%s::text[])",
+        (retired_ids,),
+    )
     await conn.execute("delete from coach.placement_item where theme_id = any(%s::text[])", (retired_ids,))
     await conn.execute("delete from coach.tag where tag <> all(%s::text[])", (sorted(kept),))
     async with conn.cursor() as cur:
@@ -301,7 +325,7 @@ async def _write_exercises(
     version: int,
 ) -> None:
     """Insert new exercises, change unsent ones in place, store a sent one's change as a new version, and hide every
-    live exercise the input leaves out."""
+    live exercise of a load the input leaves out; the pipeline's exercises are neither read nor written."""
     current = {row["base"]: row for row in await _rows(conn, _CURRENT_EXERCISES)}
     current_ids = [row["id"] for row in current.values()]
     sent = await _named_ids(conn, _SENT_EXISTS, _SENT_IDS, current_ids)
@@ -330,7 +354,7 @@ async def _write_exercises(
         await cur.executemany(_INSERT_EXERCISE, [{**insert, "body": Jsonb(insert["body"])} for insert in inserts])
     await conn.execute(
         "update coach.exercise set status = 'hidden'"
-        " where status = 'live' and split_part(key, '~', 1) <> all(%s::text[])",
+        " where status = 'live' and origin = 'load' and split_part(key, '~', 1) <> all(%s::text[])",
         ([exercise.key for exercise in exercises],),
     )
 
