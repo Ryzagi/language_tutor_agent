@@ -4,7 +4,8 @@ database cloned from it for every test.
 Every pipeline test is also kept from what would spend real money or touch the live database, whatever its code or the
 code under test does: the pilot command's ``.env`` is a file that does not exist under the test's temporary folder,
 which is the working directory too; no ``COACH_`` variable of the process environment is seen; and building the real
-OpenAI client fails the test."""
+OpenAI client through the pilot command (``pilot.OpenAiClient``) fails the test. The adapter's own tests build the
+client from its module, on a mock transport and a made-up key."""
 
 import os
 from collections.abc import Iterator

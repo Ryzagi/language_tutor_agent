@@ -1,6 +1,6 @@
-"""The pilot's report, read from what a run stored: what became of the orders on each theme and what failed their
-attempts, the tokens and the cost of every step, what one accepted exercise cost, and what the second checker found.
-These numbers are the reason the pilot is run: they replace the design's assumed ones.
+"""The pilot's report, read from what a run stored: what became of the orders on each theme and of each kind of
+exercise, and what failed their attempts, the tokens and the cost of every step, what one accepted exercise cost, and
+what the second checker found. These numbers are the reason the pilot is run: they replace the design's assumed ones.
 
 Money is exact: the costs ``coach.ai_spend`` holds are summed as ``Decimal``s, never as floats. ``render_text`` is
 the report as its owner reads it in a terminal, ``to_json`` the same report as JSON-native data."""
@@ -13,7 +13,7 @@ from types import MappingProxyType
 from typing import Any
 
 from coach.ai.api import Step, Usage
-from coach.content.model import Content, ThemeInfo
+from coach.content.model import Content, ExerciseKind, ThemeInfo
 from coach.pipeline.free_checks import CODES
 from coach.pipeline.writer import REFUSED
 from coach.store.content import load_content
@@ -21,17 +21,23 @@ from coach.store.db import Conn
 from coach.store.pipeline import COST_STEP, OWN_STEPS, SOLVE_RECHECK
 
 PER_ACCEPTED_STEP = Decimal("0.0001")  # the cost of one accepted exercise is rounded up to this
+# under the cost: a cached input token is billed below the input price, and coach.ai.prices counts it at the full one
+UPPER_ESTIMATE = "Cached input tokens are counted at the full input price, so the costs shown are an upper estimate."
 NOTES_STEPS = frozenset({Step.DRAFT, Step.AUDIT})  # the notes' drafting and audit: paid once for a theme
 _FREE = "free:"  # put before a free check's fault code, where the failures are counted
 _PAID_CHECKS = ("solve", "pairwise", "explain", "safety")  # the checks' names, in the order an attempt meets them
 _FAILURES = (*(_FREE + code for code in CODES), *_PAID_CHECKS, REFUSED)  # the order failures are listed in
 _STEPS = tuple(step.value for step in Step)  # the order steps are listed in: that of a run
+_KINDS = tuple(kind.value for kind in ExerciseKind)  # the order kinds are listed in
 _OWN = frozenset(step.value for step in OWN_STEPS)
 _NOTES = frozenset(step.value for step in NOTES_STEPS)
 
-_ORDERS = "select theme_id, status, count(*) as orders from coach.write_order where run = %s group by theme_id, status"
+_ORDERS = (
+    "select theme_id, kind, status, count(*) as orders from coach.write_order where run = %s"
+    " group by theme_id, kind, status"
+)
 _ATTEMPTS = (
-    "select o.theme_id, a.accepted, a.faults, a.verdicts from coach.write_attempt a"
+    "select o.theme_id, o.kind, a.accepted, a.faults, a.verdicts from coach.write_attempt a"
     " join coach.write_order o on o.id = a.order_id where o.run = %s"
 )
 _SPEND = (
@@ -64,9 +70,23 @@ class ThemeLine:
 
 
 @dataclass(frozen=True)
+class KindLine:
+    """What a run did on one kind of exercise, over all its themes: counted as a theme's line is."""
+
+    kind: str  # the kind's value, such as "fill_gap"
+    orders: int
+    accepted: int
+    flagged: int
+    open: int
+    attempts: int
+    failures: Mapping[str, int]
+
+
+@dataclass(frozen=True)
 class Report:
     run: str
     themes: tuple[ThemeLine, ...]  # in map order
+    kinds: tuple[KindLine, ...]  # one for each kind the run has orders of, in the order of ``ExerciseKind``
     tokens: Mapping[str, Usage]  # by step
     cost: Mapping[str, Decimal]  # by step, USD
     total_cost: Decimal
@@ -85,10 +105,11 @@ async def build_report(conn: Conn, run: str, themes: Sequence[str] = ()) -> Repo
 
     It has a line for every theme the run has orders on and for every theme of ``themes`` (the plan's: a theme the run
     skipped, or one a notes-only run drafted notes for, has no orders and is still listed), each once, in map order; a
-    theme of ``themes`` the content does not hold is left out. A failed attempt counts under what failed it: each of
-    its free checks' codes as ``free:<code>`` (``free:duplicate`` too, for a draft whose sentence another order of the
-    run took meanwhile), or the paid check that failed it, or ``refused`` when the writer or that check refused. An
-    accepted attempt counts nowhere.
+    theme of ``themes`` the content does not hold is left out. It has a line for every kind of exercise the run has
+    orders of, over all their themes, in the order of ``ExerciseKind``. A failed attempt counts under what failed it:
+    each of its free checks' codes as ``free:<code>`` (``free:duplicate`` too, for a draft whose sentence another order
+    of the run took meanwhile), or the paid check that failed it, or ``refused`` when the writer or that check refused.
+    An accepted attempt counts nowhere.
 
     The tokens and the cost are summed by step over every call the run paid for: the notes' drafting and audit, the
     writing and the checks, and the second checker's calls; ``total_cost`` is their sum. It is told apart in three
@@ -106,6 +127,7 @@ async def build_report(conn: Conn, run: str, themes: Sequence[str] = ()) -> Repo
     spend = await _rows(conn, _SPEND, (run,))
     rechecks = await _rows(conn, _RECHECKS, (run, SOLVE_RECHECK))
     lines = _theme_lines(content, orders, attempts, themes)
+    kinds = _kind_lines(orders, attempts)
     spend.sort(key=lambda row: _rank(_STEPS, row["step"]))
     tokens: dict[str, Usage] = {}
     cost: dict[str, Decimal] = {}
@@ -124,6 +146,7 @@ async def build_report(conn: Conn, run: str, themes: Sequence[str] = ()) -> Repo
     return Report(
         run=run,
         themes=lines,
+        kinds=kinds,
         tokens=MappingProxyType(tokens),
         cost=MappingProxyType(cost),
         total_cost=total,
@@ -139,9 +162,10 @@ async def build_report(conn: Conn, run: str, themes: Sequence[str] = ()) -> Repo
 
 
 def render_text(report: Report) -> str:
-    """The report as its owner reads it in a terminal, in plain words: a line for every theme, then the failed
-    attempts by what failed them, the tokens and the cost of every step, the cost in its three parts and in all, and
-    the cost of one accepted exercise, for writing and checking only."""
+    """The report as its owner reads it in a terminal, in plain words: a line for every theme, then for every kind of
+    exercise, the failed attempts by what failed them, the tokens and the cost of every step, the cost in its three
+    parts and in all, with the line that says the costs shown are an upper estimate, and the cost of one accepted
+    exercise, for writing and checking only."""
     failures: Counter[str] = Counter()
     for line in report.themes:
         failures.update(line.failures)
@@ -151,6 +175,11 @@ def render_text(report: Report) -> str:
     else:
         out.append("Themes: none, as the run has no orders and the plan named no theme")
     out.append("")
+    if report.kinds:
+        out += _kind_table(report.kinds)
+    else:
+        out.append("Kinds of exercise: none, as the run has no orders")
+    out.append("")
     if failures:
         out.append("Failed attempts, by what failed them (an attempt with two free faults counts under both):")
         rows = [[cause, str(count)] for cause, count in _ordered(failures).items()]
@@ -158,8 +187,9 @@ def render_text(report: Report) -> str:
     else:
         out.append("Failed attempts: none")
     out.append("")
-    if report.tokens:
-        out += _step_table(report)
+    steps = _step_rows(report)
+    if steps:
+        out += _step_table(steps)
     else:
         out.append("AI calls: none were paid for")
     accepted = sum(line.accepted for line in report.themes)
@@ -167,6 +197,7 @@ def render_text(report: Report) -> str:
     out += [
         "",
         *_money_lines(report),
+        UPPER_ESTIMATE,
         f"Accepted exercises: {accepted}",
         "Cost of one accepted exercise, for writing and checking only: "
         + ("none, as no exercise was accepted" if per is None else f"{per} USD, rounded up"),
@@ -176,7 +207,8 @@ def render_text(report: Report) -> str:
 
 
 def to_json(report: Report) -> dict[str, Any]:
-    """The report as JSON-native data: every amount of money a string, so that no digit is lost."""
+    """The report as JSON-native data: every amount of money a string, so that no digit is lost. ``steps`` is the
+    text's table of tokens and cost by step, row for row; ``tokens`` and ``cost`` are those of each step as stored."""
     return {
         "run": report.run,
         "themes": [
@@ -194,6 +226,19 @@ def to_json(report: Report) -> dict[str, Any]:
             }
             for line in report.themes
         ],
+        "kinds": [
+            {
+                "kind": line.kind,
+                "orders": line.orders,
+                "accepted": line.accepted,
+                "flagged": line.flagged,
+                "open": line.open,
+                "attempts": line.attempts,
+                "failures": dict(line.failures),
+            }
+            for line in report.kinds
+        ],
+        "steps": [{"step": name, **_usage_json(usage), "cost": _usd(cost)} for name, usage, cost in _step_rows(report)],
         "tokens": {step: _usage_json(usage) for step, usage in report.tokens.items()},
         "cost": {step: str(cost) for step, cost in report.cost.items()},
         "total_cost": str(report.total_cost),
@@ -249,6 +294,31 @@ def _line(info: ThemeInfo, statuses: Counter[str], attempts: int, failed: Counte
         failures=_ordered(failed),
         doubts=len(info.doubts),
         notes=info.notes is not None,
+    )
+
+
+def _kind_lines(orders: Iterable[Mapping[str, Any]], attempts: Iterable[Mapping[str, Any]]) -> tuple[KindLine, ...]:
+    """A line for each kind the run has orders of, in the order of ``ExerciseKind``."""
+    statuses: dict[str, Counter[str]] = {}
+    for row in orders:
+        statuses.setdefault(row["kind"], Counter())[row["status"]] += row["orders"]
+    tried: Counter[str] = Counter()
+    failed: dict[str, Counter[str]] = {}
+    for row in attempts:
+        tried[row["kind"]] += 1
+        if not row["accepted"]:
+            failed.setdefault(row["kind"], Counter()).update(_failed_on(row["faults"], row["verdicts"]))
+    return tuple(
+        KindLine(
+            kind=kind,
+            orders=sum(statuses[kind].values()),
+            accepted=statuses[kind]["done"],
+            flagged=statuses[kind]["flagged"],
+            open=statuses[kind]["open"],
+            attempts=tried[kind],
+            failures=_ordered(failed.get(kind, Counter())),
+        )
+        for kind in sorted(statuses, key=lambda kind: _rank(_KINDS, kind))
     )
 
 
@@ -347,25 +417,55 @@ def _theme_table(lines: Sequence[ThemeLine]) -> list[str]:
     ]
 
 
-def _step_table(report: Report) -> list[str]:
-    """The tokens and the cost of every step, then of all steps together. With a second checker, its blind solves
-    have a row of their own under the run's own, so the rows still add up to the last one."""
-    rows: list[list[str]] = []
+def _kind_table(lines: Sequence[KindLine]) -> list[str]:
+    header = ["kind", "orders", "accepted", "flagged", "open", "attempts", "failures by check"]
+    rows = [
+        [
+            line.kind,
+            *(str(n) for n in (line.orders, line.accepted, line.flagged, line.open, line.attempts)),
+            ", ".join(f"{cause} {count}" for cause, count in line.failures.items()),
+        ]
+        for line in lines
+    ]
+    return [
+        "Kinds of exercise, over all the themes:",
+        *_table(header, rows, "<>>>>><"),
+        "  the columns are those of the themes' table, counted over the orders of each kind",
+    ]
+
+
+def _step_rows(report: Report) -> list[tuple[str, Usage, Decimal]]:
+    """The rows of the table of tokens and cost by step: each step's name, tokens and cost, then all steps together;
+    none when nothing was paid for. With a second checker, its blind solves have a row of their own under the run's
+    own, so the rows still add up to the last one."""
+    if not report.tokens:
+        return []
+    rows: list[tuple[str, Usage, Decimal]] = []
     for step, usage in report.tokens.items():
         cost = report.cost[step]
         if step == Step.SOLVE.value and report.second_model is not None:
             second = report.second_tokens
-            rows.append(_step_row(step, _less(usage, second), cost - report.second_cost))
-            rows.append(_step_row(f"solve, second checker ({report.second_model})", second, report.second_cost))
+            rows.append((step, _less(usage, second), cost - report.second_cost))
+            rows.append((f"solve, second checker ({report.second_model})", second, report.second_cost))
         else:
-            rows.append(_step_row(step, usage, cost))
-    rows.append(_step_row("all steps", sum(report.tokens.values(), Usage()), report.total_cost))
+            rows.append((step, usage, cost))
+    rows.append(("all steps", sum(report.tokens.values(), Usage()), report.total_cost))
+    return rows
+
+
+def _step_table(rows: Sequence[tuple[str, Usage, Decimal]]) -> list[str]:
+    """The table of ``rows``, those of ``_step_rows``."""
+    cells = [
+        [name, str(usage.input_tokens), str(usage.cached_tokens), str(usage.output_tokens), _usd(cost)]
+        for name, usage, cost in rows
+    ]
     header = ["step", "input tokens", "of them cached", "output tokens", "cost in USD"]
-    return ["Tokens and cost, by step:", *_table(header, rows, "<>>>>")]
+    return ["Tokens and cost, by step:", *_table(header, cells, "<>>>>")]
 
 
-def _step_row(name: str, usage: Usage, cost: Decimal) -> list[str]:
-    return [name, str(usage.input_tokens), str(usage.cached_tokens), str(usage.output_tokens), f"{cost:.6f}"]
+def _usd(cost: Decimal) -> str:
+    """``cost`` as a table shows it, to the millionth of a dollar."""
+    return f"{cost:.6f}"
 
 
 def _money_lines(report: Report) -> list[str]:
@@ -380,7 +480,7 @@ def _money_lines(report: Report) -> list[str]:
         (second, report.second_cost),
         ("total: every call of the run", report.total_cost),
     ]
-    table = _table(["", ""], [[part, f"{cost:.6f}"] for part, cost in parts], "<>")[1:]
+    table = _table(["", ""], [[part, _usd(cost)] for part, cost in parts], "<>")[1:]
     return ["Cost in USD:", *("  " + line for line in table)]
 
 

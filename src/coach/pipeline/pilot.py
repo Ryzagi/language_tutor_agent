@@ -16,7 +16,9 @@ so that it too stops and goes on as a run does.
 plan on the database ``COACH_DATABASE_URL`` names, through the OpenAI clients its settings name, read from the process
 environment over a ``.env`` in the working directory: the one place where real money is spent. Every call's cost is
 stored under the run's name, and the report is printed and written as JSON at the end when the run finished, stopped
-or ended on an error from OpenAI; any other error ends the command with its traceback and no report."""
+or ended on an error from OpenAI, or when the second checker was refused once the run had finished. A plan the run
+cannot carry out ends the command with one line and no report; any other error ends it with its traceback and no
+report."""
 
 import argparse
 import asyncio
@@ -359,7 +361,7 @@ class _Writing:
             except Exception as error:
                 if self.error is None:
                     self.error = error
-                else:  # only the first is raised; a later one is logged by its class, since its message may hold a secret
+                else:  # only the first is raised; a later one is logged by its class: its message may hold a secret
                     self.pilot.say(
                         logging.WARNING,
                         self.theme_id,
@@ -471,12 +473,14 @@ def main(argv: list[str], *, env: Mapping[str, str] | None = None, client: Calla
     or its second check, stopped at the limit or for OpenAI's quota. ``EXIT_FAILED``: a setting is missing, or OpenAI
     answered with another error. ``EXIT_REFUSED``: what was asked cannot be carried out (and argparse's own refusals).
 
-    Before any call it refuses, each with one line on stderr: settings it cannot read, a database on another machine
-    without ``--allow-remote``, no content key, a model without a price in ``PRICES``, a second checker that writes or
-    checks the run itself, and a ``--report`` whose folder does not exist. Once the run has begun, the report is
-    printed on stdout and written as JSON at ``--report`` when the run (and its second check) finished, stopped, or
-    ended on an error from OpenAI, and one line on stderr says why it did not finish. Any other error is raised, with
-    no report: what the run stored stays, and the same command continues it.
+    Before any call it refuses, each with one line on stderr and no report: settings it cannot read, a database on
+    another machine without ``--allow-remote``, no content key, a model without a price in ``PRICES``, a second
+    checker that writes or checks the run itself, a ``--report`` whose folder does not exist, and a plan the run
+    cannot carry out (a ``PlanError`` from ``run_pilot``). Once the run has begun, the report is printed on stdout and
+    written as JSON at ``--report`` when the run (and its second check) finished, stopped, or ended on an error from
+    OpenAI, and when ``second_check`` refused a second checker that wrote or checked the run (``EXIT_REFUSED``); one
+    line on stderr says why it did not finish. Any other error is raised, with its traceback and no report: what the
+    run stored stays, and the same command continues it.
 
     ``env`` given: the settings come from it alone, and no ``.env`` is opened. ``client`` builds the OpenAI clients,
     called as ``OpenAiClient`` (the default) is, with the content key and the writer and checker models; a test's fake

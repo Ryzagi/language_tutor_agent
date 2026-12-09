@@ -131,9 +131,9 @@ option.
 tags and the tags owned by the other themes of its level or below, each with its family, the theme that owns it and, \
 when that theme's notes say it, the mistake it names. In the checklist, an easier theme is any of these other themes.
 - The notes were written by these rules. When a mistake is the very mistake that a listed tag of another theme names, \
-as it shows in this theme's sentences, the mistake carries that tag. When no listed tag names the mistake, it carries \
-a tag of this theme's own, even when an easier theme teaches the form the mistake gets wrong: that is right, and not a \
-doubt. A tag is never reused for a mistake that only shares its family with it.
+as it shows in this theme's sentences, the mistake carries that tag. When no listed tag of another theme names the \
+mistake, it carries a tag of this theme's own, even when an easier theme teaches the form the mistake gets wrong: that \
+is right, and not a doubt. A tag is never reused for a mistake that only shares its family with it.
 - An owner doubt is about a mistake that carries one of this theme's own tags while a listed tag of another theme \
 names this very mistake; its why names that tag. Sharing a family or a form with another theme's tag is not enough.
 - For tag-fit, judge a tag by its name and, for another theme's tag, against the mistake the list says it names, when \

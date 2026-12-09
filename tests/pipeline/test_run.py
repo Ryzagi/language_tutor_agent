@@ -494,6 +494,28 @@ async def test_a_draft_lost_to_another_order_at_the_last_attempt_flags_the_order
     assert result.draft is None
 
 
+async def test_the_right_option_in_the_middle_is_the_one_every_check_holds_the_others_to(content):
+    info, order, draft, _ai = sample(content)
+    right, *wrong = draft.options
+    middle = draft.model_copy(update={"options": [wrong[0], wrong[1], right, wrong[2]]})
+    assert faults(order, middle, info, set()) == []
+    ai = Checker(right.text)  # the fair checker picks the right text wherever it is shown
+    queue(ai, middle)
+    result = await fulfil(ai, order, info, set(), seed=1)
+    assert result.draft == middle and result.attempts[0].accepted
+    pairs = [call.prompt for call in ai.calls if call.step is Step.PAIRWISE]
+    for prompt, other in zip(pairs, wrong, strict=True):  # the right text set against each of the other three
+        assert prompt in {
+            pair_prompt(order.kind, middle.sentence, a, b)
+            for a, b in ((right.text, other.text), (other.text, right.text))
+        }
+    ai = Checker(right.text)
+    queue(ai, middle, "pairwise", Fit(fits="both"))
+    queue(ai, middle)
+    result = await fulfil(ai, order, info, set(), seed=1)
+    assert result.attempts[0].verdicts[-1].detail == f'the judge said both "{right.text}" and "{wrong[0].text}" fit'
+
+
 async def test_a_re_run_with_the_same_arguments_repeats_its_calls(content):
     info, order, draft, _ai = sample(content)
     runs = []

@@ -17,6 +17,7 @@ import pytest
 from psycopg.conninfo import make_conninfo
 from pydantic import BaseModel
 
+from coach.ai import openai_client
 from coach.ai.api import WRITER_STEPS, AiError, AiOutOfQuota, Step, Usage
 from coach.ai.prices import cost_usd
 from coach.content.model import Content, ThemeInfo
@@ -243,12 +244,13 @@ def report_at(path: Path) -> dict[str, Any]:
 # The guard every pipeline test runs under (tests/pipeline/conftest.py)
 
 
-def test_no_test_can_reach_the_real_env_or_the_real_client(tmp_path):
+def test_no_test_can_reach_the_real_env_or_build_the_real_client_through_the_pilot(tmp_path):
     assert pilot.ENV_FILE.is_relative_to(tmp_path) and not pilot.ENV_FILE.exists()
     assert Path.cwd() == tmp_path  # where a ``.env`` named by a relative path would be looked for
     assert not [name for name in os.environ if name.startswith("COACH_")]
     with pytest.raises(AssertionError, match="real OpenAI client"):
         pilot.OpenAiClient(KEY, writer_model=MODEL, checker_model=MODEL)
+    assert pilot.OpenAiClient is not openai_client.OpenAiClient  # the adapter's own tests build it on a mock transport
 
 
 # Refused before anything

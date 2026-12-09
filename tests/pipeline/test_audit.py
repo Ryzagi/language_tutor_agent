@@ -136,6 +136,10 @@ def test_the_auditor_is_told_the_tag_rules_the_drafter_was_given():
         assert rule in AUDIT_INSTRUCTIONS and rule in DRAFT_INSTRUCTIONS, rule
     tag_fit = next(line for line in AUDIT_INSTRUCTIONS.splitlines() if line.startswith("- For tag-fit"))
     assert "contrast entry" in tag_fit  # a contrast form tied to the wrong mistake is a tag-fit doubt
+    # the list holds this theme's own tags too, so a mistake gets one of them when no other theme's tag names it
+    assert "When no listed tag of another theme names the mistake, it carries a tag of this theme's own" in (
+        AUDIT_INSTRUCTIONS
+    )
 
 
 async def test_doubts_come_back_as_they_were_given(content):

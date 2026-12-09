@@ -14,12 +14,12 @@ from pydantic import BaseModel
 from coach.ai.api import AiOutOfQuota, AiRefused, Step, Usage
 from coach.ai.meter import Meter, Spend
 from coach.ai.prices import cost_usd
-from coach.content.model import Content, Doubt
+from coach.content.model import Content, Doubt, ExerciseKind
 from coach.engine.levels import Level
 from coach.pipeline.candidate import CandidateDraft, to_exercise
 from coach.pipeline.checks import Pick, Verdict, blind_solve
 from coach.pipeline.pilot import BUDGET, FINISHED, QUOTA, second_check
-from coach.pipeline.report import Report, ThemeLine, build_report, render_text, to_json
+from coach.pipeline.report import KindLine, Report, ThemeLine, build_report, render_text, to_json
 from coach.pipeline.run import Attempt
 from coach.pipeline.writer import REFUSED
 from coach.store.content import get_exercise
@@ -47,6 +47,7 @@ CHECKS = ("solve", "pairwise", "explain", "safety")
 PASSED = tuple(Verdict(check, True, "", Usage()) for check in CHECKS)
 DOUBT = Doubt("right-right", "ps-for-pp: right", "It may sound unnatural.")
 LONG_DASHES = ("—", "–")
+UPPER = "Cached input tokens are counted at the full input price, so the costs shown are an upper estimate."
 
 
 def clock() -> datetime:
@@ -85,12 +86,13 @@ async def given_order(
     flagged: bool = False,
     run: str = RUN,
     name: str = "She",
+    kind: ExerciseKind = ExerciseKind.FILL_GAP,
 ) -> Given:
-    """An order of ``run`` on ``theme_id`` stored with ``attempts`` (see ``attempt``), its draft set in a sentence about
-    ``name``: closed as done with its exercise in stock when the last attempt is accepted, as flagged when ``flagged``,
-    and left open otherwise."""
+    """An order of ``run`` on ``theme_id`` for an exercise of ``kind``, stored with ``attempts`` (see ``attempt``), its
+    draft set in a sentence about ``name``: closed as done with its exercise in stock when the last attempt is
+    accepted, as flagged when ``flagged``, and left open otherwise."""
     info = info_with_notes(content, theme_id)
-    order = order_for(info)
+    order = order_for(info, kind)
     draft = draft_for(order, info)
     draft = draft.model_copy(
         update={field: getattr(draft, field).replace("She", name, 1) for field in ("sentence", "full_sentence")}
@@ -154,6 +156,27 @@ async def test_refusals_lost_sentences_and_every_free_fault_are_counted(pool, co
     # in the order an attempt meets them: the free checks' codes in their own order, the paid checks, refusals
     assert list(line.failures) == ["free:dash", "free:length", "free:duplicate", "safety", "refused"]
     assert (line.notes, line.doubts) == (False, 0)
+
+
+async def test_the_report_counts_orders_attempts_and_failures_by_kind(pool, content):
+    reply, meaning = ExerciseKind.PICK_REPLY, ExerciseKind.PICK_MEANING
+    await given_order(pool, content, THEME, "free:dash", "solve", "accepted")
+    await given_order(pool, content, "a2-past-simple", "accepted", name="Anna")  # each kind over every theme
+    await given_order(pool, content, THEME, "pairwise", "refused", kind=reply, flagged=True)
+    await given_order(pool, content, THEME, "explain", kind=meaning)  # still open
+    await given_order(pool, content, THEME, "accepted", kind=reply, run="pilot-0", name="Boris")  # another run's
+    report = await report_of(pool)
+    assert report.kinds == (  # the kinds the run has orders of, in the order of ExerciseKind
+        KindLine(
+            "fill_gap", orders=2, accepted=2, flagged=0, open=0, attempts=4, failures={"free:dash": 1, "solve": 1}
+        ),
+        KindLine(
+            "pick_reply", orders=1, accepted=0, flagged=1, open=0, attempts=2, failures={"pairwise": 1, "refused": 1}
+        ),
+        KindLine("pick_meaning", orders=1, accepted=0, flagged=0, open=1, attempts=1, failures={"explain": 1}),
+    )
+    assert sum(line.orders for line in report.kinds) == sum(line.orders for line in report.themes) == 4
+    assert (await report_of(pool, "no-such-run")).kinds == ()
 
 
 async def test_cost_and_tokens_are_summed_by_step_and_per_accepted_exercise(pool, content):
@@ -265,6 +288,10 @@ HAND = Report(  # a report made by hand
         ThemeLine("b1-perfect-or-past", "B1", 12, 9, 2, 1, 15, {"free:length": 2, "explain": 1, "refused": 1}, 0, True),
         ThemeLine("c2-subjunctive", "C2", 0, 0, 0, 0, 0, {}, 0, False),
     ),
+    kinds=(
+        KindLine("fill_gap", 10, 7, 2, 1, 14, {"free:dash": 1, "free:length": 2, "solve": 2}),
+        KindLine("pick_reply", 5, 4, 1, 0, 7, {"pairwise": 1, "explain": 1, "refused": 1}),
+    ),
     tokens={"draft": Usage(2000, 500), "write": Usage(2100, 700, 1600), "solve": Usage(3600, 120)},
     cost={"draft": Decimal("0.012500"), "write": Decimal("0.015750"), "solve": Decimal("0.008280")},
     total_cost=Decimal("0.036530"),
@@ -349,11 +376,27 @@ def test_the_text_has_a_line_for_every_theme_and_the_totals():
         ["total: every call of the run", "0.036530"],
     ]
     assert len({len(part) for part in parts}) == 1  # the amounts aligned on the right
+    assert lines[start + 5] == UPPER  # cached input is not priced lower, so nothing shown is an underestimate
     assert "Accepted exercises: 11" in lines
     assert "Cost of one accepted exercise, for writing and checking only: 0.0021 USD, rounded up" in lines
     [second] = [line for line in lines if line.startswith("Second checker")]
     assert SECOND in second and "11 " in second and "2:" in second and "ai-pilot-1-7, ai-pilot-1-12" in second
     assert not any(dash in text for dash in LONG_DASHES)
+
+
+def test_the_text_has_a_line_for_every_kind_after_the_themes():
+    lines = render_text(HAND).splitlines()
+    [header] = [line for line in lines if line.startswith("kind ")]
+    assert lines.index("Themes, in map order:") < lines.index(header) < lines.index(UPPER)
+    assert lines[lines.index(header) - 1].startswith("Kinds of exercise")
+    for kind in HAND.kinds:
+        [row] = [line for line in lines if line.startswith(f"{kind.kind} ")]
+        for name in ("orders", "accepted", "flagged", "open", "attempts"):
+            assert right(header, row, name) == str(getattr(kind, name)), name
+        assert left(header, row, "failures by check") == ", ".join(f"{c} {n}" for c, n in kind.failures.items())
+    none = render_text(replace(HAND, kinds=())).splitlines()
+    assert "Kinds of exercise: none, as the run has no orders" in none
+    assert not any(line.startswith("kind ") for line in none)
 
 
 def test_the_text_says_in_words_what_did_not_happen():
@@ -410,9 +453,45 @@ def test_the_json_is_json():
     assert data["second_tokens"] == {"input_tokens": 1200, "output_tokens": 40, "cached_tokens": 0}
     assert (data["second_model"], data["second_checked"]) == (SECOND, 11)
     assert data["second_disagreed"] == ["ai-pilot-1-7", "ai-pilot-1-12"]
+    assert data["kinds"] == [
+        {
+            "kind": "fill_gap",
+            "orders": 10,
+            "accepted": 7,
+            "flagged": 2,
+            "open": 1,
+            "attempts": 14,
+            "failures": {"free:dash": 1, "free:length": 2, "solve": 2},
+        },
+        {
+            "kind": "pick_reply",
+            "orders": 5,
+            "accepted": 4,
+            "flagged": 1,
+            "open": 0,
+            "attempts": 7,
+            "failures": {"pairwise": 1, "explain": 1, "refused": 1},
+        },
+    ]
     none = to_json(replace(HAND, cost_per_accepted=None, second_model=None))
     assert json.loads(json.dumps(none)) == none
     assert none["cost_per_accepted"] is None and none["second_model"] is None
+
+
+@pytest.mark.parametrize("second", [True, False], ids=["with-a-second-checker", "without"])
+def test_the_json_has_the_step_table_as_the_text_shows_it(second):
+    report = HAND if second else replace(HAND, second_model=None, second_cost=Decimal(0), second_tokens=Usage())
+    data = json.loads(json.dumps(to_json(report)))
+    shown = step_rows(render_text(report))
+    steps = data["steps"]
+    assert [row["step"] for row in steps] == list(shown)  # the same rows, in the same order
+    for row in steps:
+        cells = [str(row[field]) for field in ("input_tokens", "cached_tokens", "output_tokens")]
+        assert [*cells, row["cost"]] == shown[row["step"]], row
+    assert (f"solve, second checker ({SECOND})" in shown) is second
+    assert data["tokens"]["solve"] == {"input_tokens": 3600, "output_tokens": 120, "cached_tokens": 0}  # as it was
+    assert data["cost"]["solve"] == "0.008280"
+    assert to_json(replace(HAND, tokens={}, cost={}))["steps"] == []  # nothing was paid for
 
 
 class Solver:
