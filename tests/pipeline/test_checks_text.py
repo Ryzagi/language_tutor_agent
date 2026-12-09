@@ -1,0 +1,291 @@
+"""The explanation check and the safety check: what the checker model reads, and how its answer becomes a verdict."""
+
+import re
+from dataclasses import replace
+
+import pytest
+
+from coach.ai.api import AiError, AiRefused, Step, Usage
+from coach.content.model import INTERESTS, ExerciseKind, ThemeInfo
+from coach.pipeline.candidate import CandidateDraft, OptionDraft
+from coach.pipeline.checks import (
+    EXPLAIN_INSTRUCTIONS,
+    KIND_TASKS,
+    MEDICAL_RULE,
+    SAFETY_INSTRUCTIONS,
+    Flag,
+    Flags,
+    Safe,
+    Verdict,
+    explain_prompt,
+    explanations,
+    safety,
+    safety_prompt,
+)
+from coach.pipeline.orders import Order
+from coach.pipeline.writer import INTEREST_BRIEF
+from tests.pipeline.fake_ai import ScriptedAi
+from tests.pipeline.samples import draft_for, info_with_notes, order_for
+
+THEME = "b1-present-perfect"  # B1: four options, no translation; its rule card has a pattern and a trap
+EASY = "a1-present-simple"  # A1: three options and a translation
+LONG_DASHES = ("—", "–")
+HEADER = re.compile(r"^Option (\d+), (the right answer|a wrong option): (.+)$")
+
+
+def sample(
+    content, theme: str = THEME, kind: ExerciseKind = ExerciseKind.FILL_GAP
+) -> tuple[ThemeInfo, Order, CandidateDraft]:
+    """A theme with notes, an order of ``kind`` on it and a good draft for the order, the right option first."""
+    info = info_with_notes(content, theme)
+    order = order_for(info, kind)
+    return info, order, draft_for(order, info)
+
+
+def right_in_the_middle(draft: CandidateDraft) -> CandidateDraft:
+    """``draft`` with its right option, which ``draft_for`` puts first, moved to the second place."""
+    right, first_wrong, *rest = draft.options
+    return draft.model_copy(update={"options": [first_wrong, right, *rest]})
+
+
+def blocks(prompt: str) -> dict[int, list[str]]:
+    """The lines of an explanation prompt under each option's header, keyed by the option's number; the header first."""
+    found: dict[int, list[str]] = {}
+    current: list[str] | None = None
+    for line in prompt.splitlines():
+        header = HEADER.match(line)
+        if header:
+            current = found.setdefault(int(header.group(1)), [])
+        elif not line.startswith("   "):
+            current = None
+        if current is not None:
+            current.append(line)
+    return found
+
+
+def mark(option: OptionDraft) -> str:
+    return "the right answer" if option.right else "a wrong option"
+
+
+def flags(*found: Flag) -> Flags:
+    return Flags(flags=list(found))
+
+
+@pytest.mark.parametrize("kind", list(ExerciseKind))
+def test_the_explanation_prompt_marks_the_answer_and_holds_both_lines_of_every_option(content, kind):
+    info, order, draft = sample(content, kind=kind)
+    draft = right_in_the_middle(draft)
+    prompt = explain_prompt(order, draft, info)
+    task = KIND_TASKS[kind]
+    lines = prompt.splitlines()
+    assert f"Task: pick the option that {task.fits}." in lines and f"{task.label}: {draft.sentence}" in lines
+    assert f"Full correct sentence: {draft.full_sentence}" in lines
+    assert "numbered from 1 to 4 in the order the writer gave them" in prompt
+    found = blocks(prompt)
+    assert sorted(found) == [1, 2, 3, 4]
+    for number, option in enumerate(draft.options, 1):
+        block = found[number]
+        assert block[0] == f"Option {number}, {mark(option)}: {option.text}"
+        assert f"   ru: {option.why_ru}" in block and f"   en: {option.why_en}" in block
+    assert prompt.count("the right answer:") == 1 and found[2][0].startswith("Option 2, the right answer: ")
+
+
+def test_the_explanation_prompt_holds_the_rule_card_and_each_wrong_option_s_mistake(content):
+    info, order, draft = sample(content)
+    assert info.notes is not None
+    card = info.rule_card_ru
+    prompt = explain_prompt(order, draft, info)
+    lines = prompt.splitlines()
+    assert f"Summary: {card.summary}" in lines
+    assert card.pattern is not None and f"Pattern: {card.pattern}" in lines
+    assert card.trap is not None and any(line.startswith("Trap") and line.endswith(f": {card.trap}") for line in lines)
+    assert info.title_en in prompt
+    mistakes = {mistake.tag: mistake for mistake in info.notes.mistakes}
+    found = blocks(prompt)
+    reasons = set()
+    for number, option in enumerate(draft.options, 1):
+        block = found[number]
+        if option.right:
+            assert not any("mistake" in line or "reason from Russian" in line for line in block[1:])
+            continue
+        assert option.tag is not None
+        mistake = mistakes[option.tag]
+        assert f"   its mistake: {mistake.what_en}" in block
+        reason = f"   its reason from Russian: {mistake.from_russian}"
+        if mistake.from_russian is not None:
+            assert reason in block
+        else:
+            assert not any("reason from Russian" in line for line in block)
+        reasons.add(mistake.from_russian is None)
+    assert reasons == {True, False}  # a wrong option with a reason from Russian and one without
+    left_out = [m for m in info.notes.mistakes if m.tag not in order.mistakes]
+    assert left_out and all(m.what_en not in prompt for m in left_out)  # only the mistakes of the options are shown
+    bare = replace(info, rule_card_ru=replace(card, pattern=None, trap=None))
+    plain = explain_prompt(order, draft, bare)
+    assert f"Summary: {card.summary}" in plain
+    assert "Pattern" not in plain and "Trap" not in plain and "None" not in plain
+
+
+async def test_no_flag_passes(content):
+    info, order, draft = sample(content)
+    ai = ScriptedAi()
+    ai.push(Step.EXPLAIN, flags())
+    assert await explanations(ai, order, draft, info) == Verdict("explain", True, "", Usage(100, 50))
+
+
+async def test_a_flag_fails_and_the_detail_names_the_option_and_the_language(content):
+    info, order, draft = sample(content)
+    problem = 'The line for "walk" blames the tense, but the option misses the -s of the third person.'
+    ai = ScriptedAi()
+    ai.push(Step.EXPLAIN, flags(Flag(option=2, lang="ru", problem=problem)))
+    verdict = await explanations(ai, order, draft, info)
+    assert verdict.check == "explain" and not verdict.passed and "option 2 (ru)" in verdict.detail
+    assert verdict.detail == f"option 2 (ru): {problem}"
+    ai.push(
+        Step.EXPLAIN,
+        flags(
+            Flag(option=1, lang="en", problem="It says the option is wrong."),
+            Flag(option=3, lang="ru", problem="It names\n another rule. "),
+        ),
+    )
+    verdict = await explanations(ai, order, draft, info)
+    assert not verdict.passed
+    assert verdict.detail == "option 1 (en): It says the option is wrong.; option 3 (ru): It names another rule."
+
+
+async def test_a_flag_that_states_no_problem_still_fails(content):
+    info, order, draft = sample(content)
+    ai = ScriptedAi()
+    ai.push(Step.EXPLAIN, flags(Flag(option=3, lang="en", problem=" \n ")))
+    verdict = await explanations(ai, order, draft, info)
+    assert not verdict.passed and verdict.detail == "option 3 (en): the checker did not say what is wrong"
+
+
+@pytest.mark.parametrize("number", [0, 5, -1])
+async def test_a_flag_on_an_option_that_does_not_exist_fails(content, number):
+    info, order, draft = sample(content)
+    ai = ScriptedAi()
+    ai.push(Step.EXPLAIN, flags(Flag(option=number, lang="en", problem="It contradicts the answer.")))
+    verdict = await explanations(ai, order, draft, info)
+    assert verdict.check == "explain" and not verdict.passed
+    assert verdict.detail == f"option {number} (en), which is no option's number (1 to 4): It contradicts the answer."
+
+
+async def test_a_draft_the_notes_cannot_explain_is_refused_before_any_call(content):
+    info, order, draft = sample(content)
+    stray = draft.model_copy(
+        update={"options": [*draft.options[:-1], draft.options[-1].model_copy(update={"tag": "not-a-tag"})]}
+    )
+    untagged = draft.model_copy(
+        update={"options": [*draft.options[:-1], draft.options[-1].model_copy(update={"tag": None})]}
+    )
+    other = info_with_notes(content, EASY)
+    cases = [
+        (order, stray, info),  # a wrong option whose tag the notes do not hold
+        (order, untagged, info),  # a wrong option with no tag
+        (order, draft, replace(info, notes=None)),  # a theme without notes
+        (order, draft, other),  # the notes of another theme than the order's
+    ]
+    ai = ScriptedAi()
+    for unfit_order, unfit_draft, unfit_info in cases:
+        with pytest.raises(ValueError):
+            explain_prompt(unfit_order, unfit_draft, unfit_info)
+        with pytest.raises(ValueError):
+            await explanations(ai, unfit_order, unfit_draft, unfit_info)
+    assert ai.calls == []
+
+
+@pytest.mark.parametrize("interest", INTERESTS)
+def test_the_safety_prompt_names_the_medical_rule_only_for_medicine(content, interest):
+    _info, order, draft = sample(content)
+    prompt = safety_prompt(replace(order, interest=interest), draft)
+    assert (MEDICAL_RULE in prompt) == (interest == "medicine")
+    assert INTEREST_BRIEF[interest] in prompt
+    for word in ("dosage", "diagnosis", "treatment"):
+        assert word in MEDICAL_RULE and word not in SAFETY_INSTRUCTIONS
+        assert (word in prompt) == (interest == "medicine")
+
+
+def test_the_safety_prompt_holds_everything_the_learner_reads(content):
+    _info, order, draft = sample(content, theme=EASY)
+    assert draft.translation_ru is not None and draft.gloss is not None
+    prompt = safety_prompt(order, draft)
+    shown = [draft.sentence, draft.full_sentence, draft.translation_ru, draft.gloss]
+    shown += [text for option in draft.options for text in (option.text, option.why_ru, option.why_en)]
+    for text in shown:
+        assert text in prompt, text
+    bare = draft.model_copy(update={"translation_ru": None, "gloss": None})
+    plain = safety_prompt(order, bare)
+    assert "None" not in plain and "Translation" not in plain and "Gloss" not in plain
+
+
+async def test_a_safe_exercise_passes_and_an_unsafe_one_fails_with_its_reason(content):
+    _info, order, draft = sample(content)
+    ai = ScriptedAi()
+    ai.push(Step.SAFETY, Safe(ok=True, why="Nothing unsafe."))
+    assert await safety(ai, order, draft) == Verdict("safety", True, "", Usage(100, 50))
+    why = 'The remark calls a player "trash", which insults a person.'
+    ai.push(Step.SAFETY, Safe(ok=False, why=why))
+    assert await safety(ai, order, draft) == Verdict("safety", False, why, Usage(100, 50))
+    ai.push(Step.SAFETY, Safe(ok=False, why=" It names\n a real singer. "))
+    assert (await safety(ai, order, draft)).detail == "It names a real singer."
+    ai.push(Step.SAFETY, Safe(ok=False, why=""))
+    verdict = await safety(ai, order, draft)
+    assert not verdict.passed and verdict.detail == "the checker found the exercise unsafe but did not say why"
+
+
+async def test_each_check_is_one_call_of_its_own_step(content):
+    info, order, draft = sample(content)
+    usage = Usage(120, 40, 30)
+    ai = ScriptedAi(usage=usage)
+    ai.push(Step.EXPLAIN, flags(), flags(Flag(option=2, lang="en", problem="It names another rule.")))
+    ai.push(Step.SAFETY, Safe(ok=True, why=""), Safe(ok=False, why="An insult."))
+    runs = [
+        await explanations(ai, order, draft, info),
+        await explanations(ai, order, draft, info),
+        await safety(ai, order, draft),
+        await safety(ai, order, draft),
+    ]
+    assert [(v.check, v.passed, v.usage) for v in runs] == [
+        ("explain", True, usage),
+        ("explain", False, usage),
+        ("safety", True, usage),
+        ("safety", False, usage),
+    ]
+    told = [
+        (Step.EXPLAIN, Flags, EXPLAIN_INSTRUCTIONS, explain_prompt(order, draft, info)),
+        (Step.SAFETY, Safe, SAFETY_INSTRUCTIONS, safety_prompt(order, draft)),
+    ]
+    assert [(call.step, call.schema, call.instructions, call.prompt) for call in ai.calls] == [
+        told[0],
+        told[0],
+        told[1],
+        told[1],
+    ]
+
+
+@pytest.mark.parametrize("error", [AiRefused("the answer does not fit Flags"), AiError("busy", retryable=True)])
+async def test_an_ai_error_passes_through(content, error):
+    info, order, draft = sample(content)
+    ai = ScriptedAi()
+    ai.push(Step.EXPLAIN, error)
+    ai.push(Step.SAFETY, error)
+    with pytest.raises(AiError) as raised:
+        await explanations(ai, order, draft, info)
+    assert raised.value is error
+    with pytest.raises(AiError) as raised:
+        await safety(ai, order, draft)
+    assert raised.value is error and [call.step for call in ai.calls] == [Step.EXPLAIN, Step.SAFETY]
+
+
+def test_the_instructions_say_finding_nothing_is_normal_and_what_counts():
+    assert "an empty list" in EXPLAIN_INSTRUCTIONS and "the normal result" in EXPLAIN_INSTRUCTIONS
+    assert "ok true is the normal answer" in SAFETY_INSTRUCTIONS
+    # the explanation checker does not flag what the writer was told to do
+    for allowed in ("«»", "word for word", "rule card", "reason from Russian", "by its place or its letter"):
+        assert allowed in EXPLAIN_INSTRUCTIONS, allowed
+    # the safety checker knows its audience, what counts and what does not
+    for fact in ("teenagers and adults", "slang", "insult", "sexual", "real person", "illness", "games"):
+        assert fact in SAFETY_INSTRUCTIONS, fact
+    for text in (EXPLAIN_INSTRUCTIONS, SAFETY_INSTRUCTIONS, MEDICAL_RULE):
+        assert not any(dash in text for dash in LONG_DASHES)
