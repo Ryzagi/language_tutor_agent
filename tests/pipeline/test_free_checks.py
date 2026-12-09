@@ -1,7 +1,9 @@
 """The checks that cost nothing: a good draft of each kind passes them, every way of spoiling one is found and named by
 its code, and they agree with the demo pack, whose exercises are the definition of each kind the screens render."""
 
+from collections import Counter
 from collections.abc import Callable
+from dataclasses import replace
 from typing import Any
 
 import pytest
@@ -242,6 +244,32 @@ def written(exercise: Exercise) -> tuple[Order, CandidateDraft]:
         gloss=exercise.gloss,
     )
     return order, draft
+
+
+STARTER_INTERESTS = ("chatting", "marvel_rivals")  # the demo pack's starter files, written by hand to these rules
+
+
+def test_every_starter_exercise_of_the_demo_pack_passes_every_free_check():
+    """The first exercises for Marvel Rivals and for chatting follow the writer's rules, so each passes every free check
+    as the draft of the order it answers, with as many options as its level asks for and the rest of the pack as the
+    stock, so that none repeats an exercise already there."""
+    themes, _families = demo_themes()
+    infos = {info.theme.id: info for info in themes}
+    exercises = demo_exercises(themes)
+    starters = [exercise for exercise in exercises if exercise.interest in STARTER_INTERESTS]
+    assert len(starters) == 26 * 2 * len(STARTER_INTERESTS)
+    keys = Counter(stock_key(exercise.kind, exercise.sentence, exercise.full_sentence) for exercise in exercises)
+    failed = []
+    for exercise in starters:
+        info = infos[exercise.theme_id]
+        order, draft = written(exercise)
+        order = replace(order, options=3 if info.theme.level <= Level.A2 else 4)
+        own = stock_key(exercise.kind, exercise.sentence, exercise.full_sentence)
+        taken = {key for key, n in keys.items() if n > (1 if key == own else 0)}  # the pack without this exercise
+        codes = faults(order, draft, info, taken)
+        if codes:
+            failed.append((exercise.key, codes))
+    assert failed == []
 
 
 def test_every_exercise_of_the_demo_pack_has_the_shape_of_its_kind():
