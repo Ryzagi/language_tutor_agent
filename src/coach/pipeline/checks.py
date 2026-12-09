@@ -142,22 +142,23 @@ async def blind_solve(
     """The blind solve: two ``Step.SOLVE`` calls, each with ``solve_prompt``, the first showing ``options`` in an
     order mixed by ``seed`` and the second in the reverse of that order, so that the right option, the one at index
     ``right`` of ``options``, stands at a different number in the two. It passes only when both picks are the right
-    option and neither says that more than one option fits; a pick of no option's number fails. Errors from the AI
-    pass through, a refusal too: the caller decides what it means. Raises ValueError, before any call, for fewer than
-    two options or a ``right`` that is not an index of ``options``."""
+    option and neither says that more than one option fits; a pick of no option's number fails. A first pick that
+    fails ends the check without the second call, so that nothing more is paid for; the usage is that of the calls
+    made. Errors from the AI pass through, a refusal too: the caller decides what it means. Raises ValueError, before
+    any call, for fewer than two options or a ``right`` that is not an index of ``options``."""
     if len(options) < 2:
         raise ValueError(f"a blind solve needs two options or more, not {len(options)}")
     if not 0 <= right < len(options):
         raise ValueError(f"the right option is given as {right}, which is no index of the {len(options)} options")
-    usage, faults = Usage(), []
+    usage = Usage()
     for name, order in zip(_ROUNDS, _shown_orders(len(options), right, seed), strict=True):
         shown = [options[index] for index in order]
         reply = await ai.ask(Step.SOLVE, SOLVE_INSTRUCTIONS, solve_prompt(kind, sentence, shown), Pick)
         usage += reply.usage
         fault = _pick_fault(reply.parsed, order, options, right)
         if fault:
-            faults.append(f"in the {name} {fault}")
-    return Verdict("solve", not faults, "; ".join(faults), usage)
+            return Verdict("solve", False, f"in the {name} {fault}", usage)
+    return Verdict("solve", True, "", usage)
 
 
 def pair_prompt(kind: ExerciseKind, sentence: str, first: str, second: str) -> str:
@@ -182,23 +183,23 @@ async def pairwise(ai: Ai, kind: ExerciseKind, sentence: str, right: str, wrong:
     """The pairwise check: one ``Step.PAIRWISE`` call with ``pair_prompt`` for each option of ``wrong``, in turn, set
     against ``right``. The right option is shown first in every other call, starting on the side ``seed`` decides, so
     that a judge leaning to one side cannot pass by it. It passes only when every call names the side that holds the
-    right option; the detail of a failure names each wrong option that fits and what the judge said. Errors from the
-    AI pass through, a refusal too. Raises ValueError, before any call, when ``wrong`` is empty."""
+    right option. The first call that fails ends the check, and the wrong options after it are not asked about, so
+    that nothing more is paid for; the detail names that wrong option and what the judge said, and the usage is that
+    of the calls made. Errors from the AI pass through, a refusal too. Raises ValueError, before any call, when
+    ``wrong`` is empty."""
     if not wrong:
         raise ValueError("a pairwise check needs a wrong option to set against the right one")
     start = random.Random(seed).randrange(2)
-    usage, faults = Usage(), []
+    usage = Usage()
     for index, other in enumerate(wrong):
         right_first = (start + index) % 2 == 0
         first, second = (right, other) if right_first else (other, right)
         reply = await ai.ask(Step.PAIRWISE, PAIR_INSTRUCTIONS, pair_prompt(kind, sentence, first, second), Fit)
         usage += reply.usage
-        fits = reply.parsed.fits
-        if fits == "both":
-            faults.append(f'the judge said both "{right}" and "{other}" fit')
-        elif fits != ("first" if right_first else "second"):
-            faults.append(f'the judge said "{other}" fits, not "{right}"')
-    return Verdict("pairwise", not faults, "; ".join(faults), usage)
+        fault = _fit_fault(reply.parsed, "first" if right_first else "second", right, other)
+        if fault:
+            return Verdict("pairwise", False, fault, usage)
+    return Verdict("pairwise", True, "", usage)
 
 
 def _shown_orders(count: int, right: int, seed: int) -> tuple[list[int], list[int]]:
@@ -227,3 +228,11 @@ def _pick_fault(pick: Pick, order: Sequence[int], options: Sequence[str], right:
         also = ", and said more than one option fits" if more else ""
         return f'the solver picked "{options[picked]}", not "{options[right]}"{also}'
     return f'the solver picked "{options[right]}" but said more than one option fits' if more else ""
+
+
+def _fit_fault(fit: Fit, right_side: str, right: str, other: str) -> str:
+    """What is wrong with ``fit``, the judge's answer on ``right``, shown on ``right_side``, set against ``other``; ""
+    when it named the right option's side alone."""
+    if fit.fits == "both":
+        return f'the judge said both "{right}" and "{other}" fit'
+    return "" if fit.fits == right_side else f'the judge said "{other}" fits, not "{right}"'
