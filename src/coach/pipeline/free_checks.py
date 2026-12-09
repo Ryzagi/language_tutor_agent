@@ -9,7 +9,7 @@ from types import MappingProxyType
 
 from coach.content.model import ExerciseKind, ThemeInfo
 from coach.engine.levels import Level
-from coach.pipeline.candidate import GAP, CandidateDraft, OptionDraft, normalise
+from coach.pipeline.candidate import GAP, CandidateDraft, OptionDraft, normalise, stock_key
 from coach.pipeline.orders import Order
 
 # (default) the most characters a text may hold: a sentence; an option on a button (fill_gap and pick_word); an option
@@ -17,6 +17,7 @@ from coach.pipeline.orders import Order
 LIMITS: Mapping[str, int] = MappingProxyType(
     {"sentence": 160, "button": 20, "long_option": 90, "why": 240, "gloss": 80, "translation": 200}
 )
+DUPLICATE = "duplicate"  # the code of a draft whose exercise is in stock already
 CODES: tuple[str, ...] = (  # every fault code ``faults`` can return, in the order of its rules
     "empty",
     "options-count",
@@ -30,7 +31,7 @@ CODES: tuple[str, ...] = (  # every fault code ``faults`` can return, in the ord
     "length",
     "translation",
     "gloss",
-    "duplicate",
+    DUPLICATE,
 )
 _GAP_KINDS = frozenset({ExerciseKind.FILL_GAP, ExerciseKind.PICK_WORD})
 _MEANING = " — "  # between a pick_meaning sentence and its meaning, and between a glossed word and its meaning
@@ -42,8 +43,8 @@ _UNDERSCORES = re.compile("_+")  # a run of any length counts as a gap, so a gap
 
 def faults(order: Order, draft: CandidateDraft, info: ThemeInfo, taken: Collection[str]) -> list[str]:
     """The codes of every rule ``draft`` breaks as the exercise ``order`` asks for on the theme of ``info``, in the
-    order of the rules below, which is that of ``CODES``; empty when it breaks none. ``taken`` holds the sentences in
-    stock, normalised.
+    order of the rules below, which is that of ``CODES``; empty when it breaks none. ``taken`` holds the
+    ``stock_key`` of every exercise in stock.
 
     - empty: no sentence, full sentence, option text or explanation line is blank.
     - options-count: as many options as the order asks for.
@@ -61,8 +62,9 @@ def faults(order: Order, draft: CandidateDraft, info: ThemeInfo, taken: Collecti
     - length: the sentence, the options and the explanation lines are within ``LIMITS``.
     - translation: at A0 and A1 a Russian translation within ``LIMITS``; from A2 none. A pick_meaning exercise has none
       at any level: its options are the Russian meanings, so a translation would be its answer (ruled 2026-12-09).
-    - gloss: none, or "word — значение" within ``LIMITS``.
-    - duplicate: the normalised full sentence is not in ``taken``.
+    - gloss: none, or "word — значение" within ``LIMITS``, with no long dash in its English word.
+    - duplicate: the draft's ``stock_key`` is not in ``taken``: its normalised full sentence, and for pick_reply its
+      remark with the reply.
 
     Raises RuntimeError when the rules judged here and ``CODES`` have drifted apart."""
     right = [o for o in draft.options if o.right]
@@ -79,7 +81,7 @@ def faults(order: Order, draft: CandidateDraft, info: ThemeInfo, taken: Collecti
         "length": _length_holds(order.kind, draft),
         "translation": _translation_holds(order.kind, info.theme.level, draft.translation_ru),
         "gloss": _gloss_holds(draft.gloss),
-        "duplicate": normalise(draft.full_sentence) not in taken,
+        DUPLICATE: stock_key(order.kind, draft.sentence, draft.full_sentence) not in taken,
     }
     if tuple(holds) != CODES:  # a rule added or dropped here without CODES would reach the writer without its advice
         raise RuntimeError(f"faults judges {tuple(holds)}, but CODES lists {CODES}")
@@ -164,6 +166,7 @@ def _gloss_holds(gloss: str | None) -> bool:
         gloss.count(_MEANING) == 1
         and len(_LATIN.findall(word)) > 0
         and not _cyrillic(word)
+        and not any(dash in word for dash in _LONG_DASHES)  # English text; the Russian meaning may hold one
         and _cyrillic(meaning) > 0
         and len(gloss) <= LIMITS["gloss"]
     )

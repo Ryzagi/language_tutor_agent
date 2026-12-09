@@ -153,14 +153,18 @@ never invent a family, and when none fits well take the closest.
 - English text never holds a long dash, "{_LONG_DASHES[0]}" or "{_LONG_DASHES[1]}": not in tests, what_en, wrong, \
 right, a contrast form or both_fine. Use {_DASH_INSTEAD} instead. Russian text may hold them.
 - Plain text only: no Markdown, no asterisks, no numbering inside a field.
-- When the prompt ends with problems found in an earlier draft of these notes, write the notes again and avoid every \
-one of them.
+- When the prompt ends with problems found in an earlier draft of these notes, shown after that draft when one came \
+back, write the notes again and avoid every one of them.
 """
 
 
-def draft_prompt(content: Content, theme_id: str, feedback: Sequence[str] = ()) -> str:
-    """What the drafter is told about the live theme ``theme_id``, then the problems in ``feedback``, if any. Raises
-    KeyError for a theme that is not a live theme of the content."""
+def draft_prompt(
+    content: Content, theme_id: str, feedback: Sequence[str] = (), previous: NotesDraft | None = None
+) -> str:
+    """What the drafter is told about the live theme ``theme_id``, then the problems in ``feedback``, if any. With
+    problems, ``previous``, the draft they were found in, is shown before them as its compact JSON, and the problems'
+    numbers are said to count its entries in that order. Raises KeyError for a theme that is not a live theme of the
+    content."""
     info = _live(content, theme_id)
     theme, card = info.theme, info.rule_card_ru
     prerequisites = [content.themes[p] for p in theme.prerequisites]
@@ -188,11 +192,22 @@ def draft_prompt(content: Content, theme_id: str, feedback: Sequence[str] = ()) 
         *(f"- {family}" for family in sorted(set(content.tmap.families.values()))),
     ]
     if feedback:
-        lines += [
-            "",
-            "Problems found in the previous draft of these notes; write the notes again without any of them:",
-            *(f"- {fault}" for fault in feedback),
-        ]
+        if previous is None:
+            lines += [
+                "",
+                "Problems found in the previous draft of these notes; write the notes again without any of them:",
+            ]
+        else:
+            lines += [
+                "",
+                "The previous draft of these notes:",
+                previous.model_dump_json(),
+                (
+                    "Problems found in it, in which mistakes and entries are numbered from 1 in their list, in the"
+                    " order above; write the notes again without any of them:"
+                ),
+            ]
+        lines += [f"- {fault}" for fault in feedback]
     return "\n".join(lines)
 
 
@@ -251,17 +266,19 @@ def draft_faults(content: Content, theme_id: str, draft: NotesDraft) -> list[str
 
 async def draft_notes(ai: Ai, content: Content, theme_id: str) -> tuple[WriterNotes, dict[str, str]]:
     """The AI's notes for the live theme ``theme_id``, and the new tags they bring into the map (tag -> family). A
-    draft with faults, or a refusal, is followed by one more draft told what was wrong; ``DraftError`` when that one is
-    faulty too. Any other ``AiError`` passes through. Raises KeyError for a theme that is not live, before any call."""
+    draft with faults, or a refusal, is followed by one more draft told what was wrong, and shown the faulty draft;
+    ``DraftError`` when that one is faulty too. Any other ``AiError`` passes through. Raises KeyError for a theme that
+    is not live, before any call."""
     faults: list[str] = []
+    previous: NotesDraft | None = None
     for _attempt in range(DRAFT_ATTEMPTS):
-        prompt = draft_prompt(content, theme_id, faults)
+        prompt = draft_prompt(content, theme_id, faults, previous)
         try:
             reply = await ai.ask(Step.DRAFT, DRAFT_INSTRUCTIONS, prompt, NotesDraft)
         except AiRefused as refused:
-            faults = [f"no usable notes came back ({refused})"]
+            faults, previous = [f"no usable notes came back ({refused})"], None
             continue
-        draft = reply.parsed
+        draft = previous = reply.parsed
         faults = draft_faults(content, theme_id, draft)
         if not faults:
             return _notes(draft), {m.tag: m.family for m in draft.mistakes if m.family is not None}

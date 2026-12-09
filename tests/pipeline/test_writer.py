@@ -263,6 +263,27 @@ def test_sentences_to_avoid_and_feedback_are_passed_on(content):
     assert "already written" not in write_prompt(order, info, feedback=feedback)
 
 
+def test_the_feedback_shows_the_previous_draft_before_the_reasons(content):
+    info = info_with_notes(content, EASY)
+    order = order_for(info)
+    previous = draft_for(order, info)
+    reason = "The explain check failed: option 2 (en): It names another rule."
+    plain = write_prompt(order, info, feedback=[reason])
+    shown = write_prompt(order, info, feedback=[reason], previous=previous)
+    before = write_prompt(order, info)
+    assert plain.startswith(before) and shown.startswith(before)
+    tail = shown[len(before) :].splitlines()
+    compact = previous.model_dump_json()
+    assert compact in tail and CandidateDraft.model_validate_json(compact) == previous
+    assert "\n" not in compact and "Она каждый день" in compact  # one line, its Russian as it is written
+    numbered = next(line for line in tail if "from 1" in line)
+    assert tail.index(compact) < tail.index(numbered) < tail.index(f"- {reason}")  # the draft, then the reasons
+    assert "the order above" in numbered and "option" in numbered
+    assert compact not in plain and "from 1" not in plain[len(before) :]  # after a refusal, there is no draft
+    assert write_prompt(order, info, previous=previous) == before  # a draft alone, with no reason, is not shown
+    assert "after its draft" in WRITE_INSTRUCTIONS
+
+
 def test_a_fault_code_in_the_feedback_comes_with_its_advice_and_other_lines_as_they_are(content):
     info = info_with_notes(content, THEME)
     other = "solve: the solver picked 'ate' both times"
@@ -297,12 +318,13 @@ async def test_write_asks_the_writer_step_for_a_candidate(content):
     draft = draft_for(order, info)
     ai = ScriptedAi(usage=Usage(300, 120, 40), model="gpt-writer")
     ai.push(Step.WRITE, draft)
-    reply = await write(ai, order, info, ["I have never been to Paris."], ["full"])
+    reply = await write(ai, order, info, ["I have never been to Paris."], ["full"], previous=draft)
     assert reply == Reply(draft, Usage(300, 120, 40), "gpt-writer") and reply.parsed is draft
     [call] = ai.calls
     assert call.step == Step.WRITE and call.schema is CandidateDraft
     assert call.instructions == WRITE_INSTRUCTIONS
-    assert call.prompt == write_prompt(order, info, ["I have never been to Paris."], ["full"])
+    assert call.prompt == write_prompt(order, info, ["I have never been to Paris."], ["full"], draft)
+    assert draft.model_dump_json() in call.prompt
 
 
 @pytest.mark.parametrize(

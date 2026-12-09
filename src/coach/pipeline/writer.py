@@ -177,8 +177,8 @@ FAULT_ADVICE: Mapping[str, str] = MappingProxyType(  # each code of the free che
             f" then its meaning in Russian, with no other long dash and at most {LIMITS['gloss']} characters."
         ),
         "duplicate": (
-            "The full sentence is already an exercise in stock: write a new sentence in another situation, not a"
-            " variant of the same one."
+            "The exercise repeats one in stock: write a new sentence in another situation, not a variant of the same"
+            " one."
         ),
         REFUSED: (
             "The previous attempt gave no usable answer: write a plain, safe exercise that follows the order, in the"
@@ -287,17 +287,24 @@ gloss and of a pick_meaning full sentence is part of their format.
 - No text is empty. Plain text only: no Markdown.
 - When the prompt lists sentences already written on this theme, repeat none of them and write none closely like \
 them.
-- When the prompt ends with the reasons the previous attempt at this exercise failed, write the exercise again \
-without any of them.
+- When the prompt ends with the reasons the previous attempt at this exercise failed, shown after its draft when it \
+gave one, write the exercise again without any of them.
 """
 
 
-def write_prompt(order: Order, info: ThemeInfo, avoid: Sequence[str] = (), feedback: Sequence[str] = ()) -> str:
+def write_prompt(
+    order: Order,
+    info: ThemeInfo,
+    avoid: Sequence[str] = (),
+    feedback: Sequence[str] = (),
+    previous: CandidateDraft | None = None,
+) -> str:
     """What the writer is told about ``order`` on the theme of ``info``: the theme and its rule card, the kind's rule
     and the number of options, the ordered mistakes and no others, the variants both Englishes allow, for a contrast
     order the contrast entries whose tags it holds and no others, the interest and the translation the level and the
     kind ask for; then the sentences in ``avoid`` and the reasons in ``feedback``, if any, a fault code of
-    ``FAULT_ADVICE`` with its advice.
+    ``FAULT_ADVICE`` with its advice. With reasons, ``previous``, the draft of the attempt they are about, is shown
+    before them as its compact JSON, and the reasons' option numbers are said to count its options in that order.
 
     Raises ValueError for an order the theme's notes cannot serve (see ``notes_serving``)."""
     notes = notes_serving(order, info)
@@ -341,24 +348,40 @@ def write_prompt(order: Order, info: ThemeInfo, avoid: Sequence[str] = (), feedb
             *(f"- {sentence}" for sentence in avoid),
         ]
     if feedback:
-        lines += [
-            "",
-            (
-                "The previous attempt at this exercise failed for these reasons; write the exercise again without any"
-                " of them:"
-            ),
-            *(f"- {_reason(line)}" for line in feedback),
-        ]
+        if previous is None:
+            lines += [
+                "",
+                (
+                    "The previous attempt at this exercise failed for these reasons; write the exercise again without"
+                    " any of them:"
+                ),
+            ]
+        else:
+            lines += [
+                "",
+                "The previous attempt at this exercise gave this draft:",
+                previous.model_dump_json(),
+                (
+                    "It failed for these reasons, in which an option's number counts the draft's options from 1 in the"
+                    " order above; write the exercise again without any of them:"
+                ),
+            ]
+        lines += [f"- {_reason(line)}" for line in feedback]
     return "\n".join(lines)
 
 
 async def write(
-    ai: Ai, order: Order, info: ThemeInfo, avoid: Sequence[str] = (), feedback: Sequence[str] = ()
+    ai: Ai,
+    order: Order,
+    info: ThemeInfo,
+    avoid: Sequence[str] = (),
+    feedback: Sequence[str] = (),
+    previous: CandidateDraft | None = None,
 ) -> Reply[CandidateDraft]:
     """The writer's candidate for ``order`` on the theme of ``info``, as the AI answered it: one ``Step.WRITE`` call
     with ``WRITE_INSTRUCTIONS`` and ``write_prompt``. Errors from the AI pass through, a refusal too: the caller
     decides what it means. Raises ValueError, before any call, for an order the theme's notes cannot serve."""
-    prompt = write_prompt(order, info, avoid, feedback)
+    prompt = write_prompt(order, info, avoid, feedback, previous)
     return await ai.ask(Step.WRITE, WRITE_INSTRUCTIONS, prompt, CandidateDraft)
 
 

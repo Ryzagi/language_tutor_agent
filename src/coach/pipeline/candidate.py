@@ -5,7 +5,7 @@ import random
 
 from pydantic import BaseModel
 
-from coach.content.model import Exercise, Option, ThemeInfo
+from coach.content.model import Exercise, ExerciseKind, Option, ThemeInfo
 from coach.pipeline.orders import Order
 
 GAP = "___"  # the gap in the sentence of a fill_gap or pick_word exercise: exactly three underscores
@@ -35,6 +35,19 @@ def normalise(text: str) -> str:
     if normal.endswith(_FINAL_STOPS):
         normal = normal[:-1].rstrip()
     return normal
+
+
+def stock_text(kind: ExerciseKind, sentence: str, full_sentence: str) -> str:
+    """What tells an exercise of ``kind`` from the others in stock, as it is written: its full sentence; for pick_reply,
+    whose full sentence is the reply alone, the remark, a space and the reply, since one reply answers many remarks."""
+    return f"{sentence} {full_sentence}" if kind is ExerciseKind.PICK_REPLY else full_sentence
+
+
+def stock_key(kind: ExerciseKind, sentence: str, full_sentence: str) -> str:
+    """``stock_text`` normalised: two exercises with the same key are the same exercise. The free checks' duplicate
+    rule and the pilot, keying the exercises in stock and checking a draft at its acceptance, all use this key, so that
+    they never disagree."""
+    return normalise(stock_text(kind, sentence, full_sentence))
 
 
 def to_exercise(order: Order, draft: CandidateDraft, info: ThemeInfo, key: str, seed: int) -> Exercise:

@@ -9,8 +9,8 @@ from pydantic import BaseModel
 
 from coach.ai.api import AiError, AiOutOfQuota, AiRefused, Reply, Step, T, Usage
 from coach.ai.meter import BudgetReached
-from coach.content.model import ThemeInfo
-from coach.pipeline.candidate import CandidateDraft, normalise
+from coach.content.model import ExerciseKind, ThemeInfo
+from coach.pipeline.candidate import CandidateDraft, stock_key
 from coach.pipeline.checks import (
     Fit,
     Flag,
@@ -23,9 +23,9 @@ from coach.pipeline.checks import (
     safety_prompt,
     solve_prompt,
 )
-from coach.pipeline.free_checks import faults
+from coach.pipeline.free_checks import DUPLICATE, faults
 from coach.pipeline.orders import Order
-from coach.pipeline.run import MAX_ATTEMPTS, Attempt, Result, fulfil
+from coach.pipeline.run import MAX_ATTEMPTS, Attempt, Lesson, Result, fulfil, lesson
 from coach.pipeline.writer import REFUSED, write_prompt
 from tests.pipeline.fake_ai import USAGE, ScriptedAi
 from tests.pipeline.samples import draft_for, info_with_notes, order_for
@@ -105,7 +105,7 @@ def queue(ai: ScriptedAi, draft: CandidateDraft, failing: str | None = None, rep
     passing: dict[str, list[BaseModel | Exception]] = {
         "solve": [FAIR, FAIR],
         "pairwise": [FAIR] * (len(draft.options) - 1),
-        "explain": [Flags(flags=[])],
+        "explain": [Flags(flags=[], translation=None, gloss=None)],
         "safety": [Safe(ok=True, why="")],
     }
     ai.push(Step.WRITE, draft)
@@ -129,7 +129,7 @@ def failure(check: str, draft: CandidateDraft) -> tuple[BaseModel, str]:
         "solve": (Pick(choice=0, more_than_one_fits=False), "in the first order the solver found no option that fits"),
         "pairwise": (Fit(fits="both"), f'the judge said both "{right}" and "{first_wrong}" fit'),
         "explain": (
-            Flags(flags=[Flag(option=2, lang="en", problem="It names another rule.")]),
+            Flags(flags=[Flag(option=2, lang="en", problem="It names another rule.")], translation=None, gloss=None),
             "option 2 (en): It names another rule.",
         ),
         "safety": (Safe(ok=False, why="It calls a player trash."), "It calls a player trash."),
@@ -210,7 +210,7 @@ async def test_a_free_fault_costs_no_check_and_goes_back_to_the_writer(content):
     first, second = result.attempts
     assert "one-right" in first.faults and first.faults == tuple(faults(order, bad, info, set()))
     assert first == Attempt(1, bad, first.faults, (), USAGE, False)
-    assert written(ai)[1] == write_prompt(order, info, feedback=first.faults)
+    assert written(ai)[1] == write_prompt(order, info, feedback=first.faults, previous=bad)  # it sees what it mends
     assert any(line.startswith("- one-right: ") for line in written(ai)[1].splitlines())
     assert second.number == 2 and second.accepted and result.draft == draft
 
@@ -250,7 +250,7 @@ async def test_a_failed_check_is_fed_back_with_its_detail(content, check):
     assert all(verdict.passed for verdict in first.verdicts[:-1])
     assert first.verdicts[-1] == Verdict(check, False, detail, USAGE)
     assert first.faults == () and not first.accepted and first.usage == billed(len(failing(check)))
-    assert written(ai)[1] == write_prompt(order, info, feedback=[failed(check, detail)])
+    assert written(ai)[1] == write_prompt(order, info, feedback=[failed(check, detail)], previous=draft)
     assert f"- {failed(check, detail)}" in written(ai)[1].splitlines()
     assert result.attempts[1].accepted and result.draft == draft
 
@@ -269,9 +269,9 @@ async def test_three_failed_attempts_flag_the_order(content):
     assert not any(attempt.accepted for attempt in result.attempts)
     assert steps(ai).count(Step.WRITE) == 3
     assert steps(ai) == [Step.WRITE, *failing("solve"), *failing("safety")]
-    # only the last failure goes back to the writer, not the whole history
-    assert written(ai)[2] == write_prompt(order, info, feedback=[failed("solve", solve_detail)])
-    assert "one-right" not in written(ai)[2]
+    # only the last failure goes back to the writer, with its draft, not the whole history
+    assert written(ai)[2] == write_prompt(order, info, feedback=[failed("solve", solve_detail)], previous=draft)
+    assert "one-right" not in written(ai)[2] and two_right(draft).model_dump_json() not in written(ai)[2]
 
 
 async def test_each_attempt_is_reported_before_the_next_starts(content):
@@ -320,7 +320,7 @@ async def test_a_refusing_writer_is_a_failed_attempt(content, usage):
     assert steps(ai) == [Step.WRITE, *PASSING]  # no check after a refusal
     assert REFUSED == "refused"
     assert result.attempts[0] == Attempt(1, None, (REFUSED,), (), usage or Usage(), False)
-    assert written(ai)[1] == write_prompt(order, info, feedback=[REFUSED])
+    assert written(ai)[1] == write_prompt(order, info, feedback=[REFUSED])  # there is no draft to show
     assert result.attempts[1].accepted and result.draft == draft
 
 
@@ -337,7 +337,7 @@ async def test_a_refusing_checker_is_a_failed_check_not_a_pass(content, check, u
     assert first.verdicts[-1] == Verdict(check, False, REFUSED, usage or Usage())
     assert not first.accepted and first.draft == draft and first.faults == ()
     assert first.usage == billed(len(failing(check)) - 1) + (usage or Usage())
-    assert written(ai)[1] == write_prompt(order, info, feedback=[failed(check, REFUSED)])
+    assert written(ai)[1] == write_prompt(order, info, feedback=[failed(check, REFUSED)], previous=draft)
     assert result.attempts[1].accepted and result.draft == draft
 
 
@@ -380,18 +380,118 @@ async def test_the_budget_stop_passes_through(content, check):
     await raised_in_attempt_2(content, check, BudgetReached("the limit of 1 USD is reached: 1.2 USD spent"))
 
 
-async def test_a_duplicate_of_a_taken_sentence_is_a_free_fault(content):
+async def test_a_duplicate_of_a_taken_sentence_is_a_free_fault_and_the_next_writer_is_told_which(content):
     info, order, draft, ai = sample(content)
     other = elsewhere(draft)
     ai.push(Step.WRITE, draft)
     queue(ai, other)
-    taken = {normalise(draft.full_sentence), normalise("She has never been to Kazan.")}
+    taken = {stock_key(order.kind, draft.sentence, draft.full_sentence), stock_key(order.kind, "", "She has gone.")}
     result = await fulfil(ai, order, info, taken, seed=1)
     first, second = result.attempts
-    assert first == Attempt(1, draft, ("duplicate",), (), USAGE, False)
+    assert first == Attempt(1, draft, (DUPLICATE,), (), USAGE, False)
     assert steps(ai) == [Step.WRITE, *PASSING]
-    assert written(ai)[1] == write_prompt(order, info, feedback=["duplicate"])
+    named = f"In stock already: {draft.full_sentence}"  # even when it is older than the sentences the writer is shown
+    assert written(ai)[1] == write_prompt(order, info, feedback=[DUPLICATE, named], previous=draft)
+    assert f"- {named}" in written(ai)[1].splitlines()
     assert second.accepted and result.draft == other
+
+
+@pytest.mark.parametrize(
+    "kind, named",
+    [
+        (ExerciseKind.FILL_GAP, "She walks to work every day."),
+        (ExerciseKind.PICK_REPLY, "Do you walk to work? Yes, I do."),
+    ],
+)
+def test_a_lesson_tells_the_next_writer_why_the_attempt_failed_and_what_it_wrote(content, kind, named):
+    info = info_with_notes(content, THEME)
+    order = order_for(info, kind)
+    draft = draft_for(order, info)
+    verdicts = (Verdict("solve", True, "", USAGE), Verdict("pairwise", False, "both fit", USAGE))
+    assert lesson(order, Attempt(1, None, (REFUSED,), (), Usage(), False)) == Lesson((REFUSED,), None)
+    assert lesson(order, Attempt(2, draft, ("tags", "gap"), (), USAGE, False)) == Lesson(("tags", "gap"), draft)
+    assert lesson(order, Attempt(2, draft, (), verdicts, USAGE, False)) == Lesson(
+        (failed("pairwise", "both fit"),), draft
+    )
+    found = Attempt(3, draft, ("dash", DUPLICATE), (), USAGE, False)
+    assert lesson(order, found) == Lesson(("dash", DUPLICATE, f"In stock already: {named}"), draft)  # as written
+    lost = Attempt(3, draft, (DUPLICATE,), verdicts[:1], USAGE, False)  # another order claimed it first
+    assert lesson(order, lost) == Lesson((DUPLICATE, f"In stock already: {named}"), draft)
+
+
+async def test_every_writer_of_the_order_is_given_the_sentences_to_avoid(content):
+    info, order, draft, ai = sample(content)
+    avoid = ["She has lost her keys again.", "Do you walk to work? Yes, I do."]
+    ai.push(Step.WRITE, two_right(draft))
+    queue(ai, draft)
+    result = await fulfil(ai, order, info, set(), seed=1, avoid=avoid)
+    told = lesson(order, result.attempts[0])
+    assert told.previous == two_right(draft) and "one-right" in told.feedback
+    assert written(ai) == [write_prompt(order, info, avoid), write_prompt(order, info, avoid, *told)]
+
+
+async def test_the_first_attempt_starts_from_the_lesson_given(content):
+    info, order, draft, ai = sample(content)
+    stored = Attempt(1, two_right(draft), ("one-right",), (), Usage(), False)  # an attempt of an earlier run
+    told = lesson(order, stored)
+    queue(ai, draft)
+    result = await fulfil(ai, order, info, set(), seed=1, done=1, feedback=told.feedback, previous=told.previous)
+    assert written(ai) == [write_prompt(order, info, feedback=("one-right",), previous=two_right(draft))]
+    assert [(attempt.number, attempt.accepted) for attempt in result.attempts] == [(2, True)]
+
+
+class Claims:
+    """A ``claim`` that answers ``answers`` in turn, and keeps each draft it was asked about with the number of calls
+    made by then."""
+
+    def __init__(self, ai: ScriptedAi, *answers: bool) -> None:
+        self.ai = ai
+        self.answers = list(answers)
+        self.asked: list[tuple[CandidateDraft, int]] = []
+
+    def __call__(self, draft: CandidateDraft) -> bool:
+        self.asked.append((draft, len(self.ai.calls)))
+        return self.answers.pop(0)
+
+
+async def test_a_draft_is_claimed_once_after_every_check_has_passed(content):
+    info, order, draft, ai = sample(content)
+    ai.push(Step.WRITE, two_right(draft))  # free faults: no claim
+    queue(ai, draft, "safety", failure("safety", draft)[0])  # a failed check: no claim
+    queue(ai, draft)
+    claims = Claims(ai, True)
+    result = await fulfil(ai, order, info, set(), seed=1, claim=claims)
+    assert claims.asked == [(draft, len(ai.calls))]  # once, after the last check's call
+    assert steps(ai)[-len(PASSING) :] == PASSING and result.draft == draft
+    assert result.attempts[-1] == Attempt(3, draft, (), result.attempts[-1].verdicts, billed(len(PASSING)), True)
+
+
+async def test_a_draft_another_order_claimed_first_fails_its_attempt_and_the_order_goes_on(content):
+    info, order, draft, ai = sample(content)
+    other = elsewhere(draft)
+    queue(ai, draft)
+    queue(ai, other)
+    reports = Reports(ai)
+    claims = Claims(ai, False, True)
+    result = await fulfil(ai, order, info, set(), seed=1, claim=claims, on_attempt=reports)
+    assert steps(ai) == PASSING * 2
+    first, second = result.attempts
+    assert [check.check for check in first.verdicts] == list(CHECKS) and all(v.passed for v in first.verdicts)
+    assert first == Attempt(1, draft, (DUPLICATE,), first.verdicts, billed(len(PASSING)), False)  # its checks kept
+    assert reports.numbers == [1, 2] and [attempt for attempt, _calls in reports.seen] == [first, second]
+    told = lesson(order, first)
+    assert told == Lesson((DUPLICATE, f"In stock already: {draft.full_sentence}"), draft)
+    assert written(ai)[1] == write_prompt(order, info, feedback=told.feedback, previous=draft)
+    assert second.accepted and result.draft == other and [d for d, _calls in claims.asked] == [draft, other]
+
+
+async def test_a_draft_lost_to_another_order_at_the_last_attempt_flags_the_order(content):
+    info, order, draft, ai = sample(content)
+    queue(ai, draft)
+    result = await fulfil(ai, order, info, set(), seed=1, done=MAX_ATTEMPTS - 1, claim=lambda _draft: False)
+    [attempt] = result.attempts
+    assert (attempt.number, attempt.faults, attempt.accepted) == (MAX_ATTEMPTS, (DUPLICATE,), False)
+    assert result.draft is None
 
 
 async def test_a_re_run_with_the_same_arguments_repeats_its_calls(content):

@@ -205,6 +205,23 @@ def test_feedback_is_passed_on_under_its_own_heading(content):
     assert "previous" in sent_back[len(plain) :] and "previous" not in plain
 
 
+def test_the_feedback_shows_the_previous_draft_before_its_problems(content):
+    plain = draft_prompt(content, THEME)
+    previous = faulty_draft(content)
+    faults = draft_faults(content, THEME, previous)
+    shown = draft_prompt(content, THEME, faults, previous)
+    assert shown.startswith(plain)
+    tail = shown[len(plain) :].splitlines()
+    compact = previous.model_dump_json()
+    assert compact in tail and NotesDraft.model_validate_json(compact) == previous and "\n" not in compact
+    numbered = next(line for line in tail if "from 1" in line)
+    assert tail.index(compact) < tail.index(numbered) < tail.index(f"- {faults[0]}")  # the draft, then its problems
+    assert faults[0].startswith("mistake 4 ") and "mistake" in numbered and "the order above" in numbered
+    assert compact not in draft_prompt(content, THEME, faults)
+    assert draft_prompt(content, THEME, previous=previous) == plain  # a draft alone, with no problem, is not shown
+    assert "after that draft" in DRAFT_INSTRUCTIONS
+
+
 def test_a_good_draft_has_no_faults(content):
     assert draft_faults(content, THEME, good_draft(content)) == []
 
@@ -263,8 +280,9 @@ async def test_a_faulty_draft_is_sent_back_once_with_its_faults(content):
     notes, new_tags = await draft_notes(ai, content, THEME)
     assert len(ai.calls) == 2 and all(call.step == Step.DRAFT for call in ai.calls)
     assert ai.calls[0].prompt == draft_prompt(content, THEME)
-    assert ai.calls[1].prompt == draft_prompt(content, THEME, faults)
+    assert ai.calls[1].prompt == draft_prompt(content, THEME, faults, faulty_draft(content))
     assert all(fault in ai.calls[1].prompt for fault in faults)
+    assert faulty_draft(content).model_dump_json() in ai.calls[1].prompt  # the retry sees the draft it mends
     assert new_tags == {NEW_TAG: FAMILY} and len(notes.mistakes) == 4
 
 
@@ -284,6 +302,9 @@ async def test_a_refusal_counts_as_a_faulty_draft(content):
     ai.push(Step.DRAFT, AiRefused("the answer does not fit NotesDraft"), good_draft(content))
     notes, new_tags = await draft_notes(ai, content, THEME)
     assert len(ai.calls) == 2 and "the answer does not fit NotesDraft" in ai.calls[1].prompt
+    assert ai.calls[1].prompt == draft_prompt(
+        content, THEME, ["no usable notes came back (the answer does not fit NotesDraft)"]
+    )
     assert new_tags == {NEW_TAG: FAMILY} and len(notes.mistakes) == 4
 
 

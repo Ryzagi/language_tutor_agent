@@ -1,22 +1,25 @@
 """One order, through to an exercise or a flag. An attempt is the writer's candidate and the checks on it, in the order
 of their cost: the free checks, then the blind solve, the pairwise check, the explanation check and the safety check
 (§14 steps 3 to 7). The first failure ends the attempt, so nothing after it is paid for, and goes back to the writer
-of the next attempt. An attempt is accepted only when every check has run and passed; an order whose attempts have all
-failed is flagged. A refusal is a failure, never a pass: a check that cannot give a verdict has failed."""
+of the next attempt with the draft that failed. An attempt is accepted only when every check has run and passed and
+the draft is claimed; an order whose attempts have all failed is flagged. A refusal is a failure, never a pass: a
+check that cannot give a verdict has failed."""
 
 import random
-from collections.abc import Awaitable, Callable, Collection
+from collections.abc import Awaitable, Callable, Collection, Sequence
 from dataclasses import dataclass
+from typing import NamedTuple
 
 from coach.ai.api import Ai, AiRefused, Usage
 from coach.content.model import ThemeInfo
-from coach.pipeline.candidate import CandidateDraft
+from coach.pipeline.candidate import CandidateDraft, stock_text
 from coach.pipeline.checks import Verdict, blind_solve, explanations, pairwise, safety
-from coach.pipeline.free_checks import faults
+from coach.pipeline.free_checks import DUPLICATE, faults
 from coach.pipeline.orders import Order
 from coach.pipeline.writer import REFUSED, write
 
 MAX_ATTEMPTS = 3  # §14: after 3 failed attempts for one order, the theme and kind are flagged
+IN_STOCK = "In stock already: "  # put before the exercise a duplicate repeats, as written, in the next writer's reasons
 
 
 @dataclass(frozen=True)
@@ -40,6 +43,13 @@ class Result:
     draft: CandidateDraft | None  # the accepted draft; None when the order is flagged
 
 
+class Lesson(NamedTuple):
+    """What the writer of an order's next attempt is told about a failed attempt (see ``lesson``)."""
+
+    feedback: tuple[str, ...]  # why it failed
+    previous: CandidateDraft | None  # its draft; None when the writer refused
+
+
 async def fulfil(
     ai: Ai,
     order: Order,
@@ -48,18 +58,29 @@ async def fulfil(
     seed: int,
     *,
     done: int = 0,
+    avoid: Sequence[str] = (),
+    feedback: Sequence[str] = (),
+    previous: CandidateDraft | None = None,
+    claim: Callable[[CandidateDraft], bool] | None = None,
     on_attempt: Callable[[Attempt], Awaitable[None]] | None = None,
 ) -> Result:
     """Attempt ``order`` on the theme of ``info`` until an attempt is accepted or the order has had ``MAX_ATTEMPTS``.
 
     ``done`` is the number of attempts the order already had: numbering goes on from ``done + 1``, and an order with
-    none left makes no call. ``taken`` holds the sentences in stock, normalised, for the free checks' duplicate rule;
-    the writer is given no sentences to avoid. An attempt calls the writer, runs the free checks, then each paid check
-    in turn (``blind_solve``, ``pairwise``, ``explanations``, ``safety``), and ends at the first failure: free faults,
-    a refusal or a failed verdict. The next attempt's writer is told that failure alone: the fault codes, ``REFUSED``,
-    or a line naming the failed check and its detail. The blind solve and the pairwise check of each attempt mix the
-    options by seeds drawn from ``seed`` and the attempt's number, so another attempt shows them another order and a
-    re-run, a resumed one too, shows the same.
+    none left makes no call. ``taken`` holds the ``stock_key`` of every exercise in stock, for the free checks'
+    duplicate rule; every writer is given ``avoid``, the sentences already written that it is to repeat none of. An
+    attempt calls the writer, runs the free checks, then each paid check in turn (``blind_solve``, ``pairwise``,
+    ``explanations``, ``safety``), and ends at the first failure: free faults, a refusal or a failed verdict. The next
+    attempt's writer is told that failure alone, its ``lesson``: the failed draft, and the fault codes, ``REFUSED``, or
+    a line naming the failed check and its detail. The first attempt's writer is told ``feedback`` and ``previous``,
+    such as the ``lesson`` of the last attempt an order continued from a stored one had. The blind solve and the
+    pairwise check of each attempt mix the options by seeds drawn from ``seed`` and the attempt's number, so another
+    attempt shows them another order and a re-run, a resumed one too, shows the same.
+
+    ``claim`` is called once, with no await between its call and the attempt's end, for a draft that passed every
+    check; when it returns False, as when another order took the same exercise while this one was being checked, the
+    attempt fails on ``DUPLICATE`` with its verdicts kept, like a draft found in stock, and the order goes on to its
+    next attempt. With no ``claim``, a draft that passed every check is accepted.
 
     A refusal (``AiRefused``) fails the attempt: the writer's gives no draft and the fault ``REFUSED``, a check's a
     failed verdict of that check with the detail ``REFUSED``; the usage the refusal carries counts in the attempt's.
@@ -69,16 +90,31 @@ async def fulfil(
     if done < 0:
         raise ValueError(f"the number of attempts an order has had must not be negative, and is {done}")
     attempts: list[Attempt] = []
-    feedback: tuple[str, ...] = ()
+    told = Lesson(tuple(feedback), previous)
     for number in range(done + 1, MAX_ATTEMPTS + 1):
-        attempt = await _attempt(ai, order, info, taken, number, _check_seeds(seed, number), feedback)
+        attempt = await _attempt(ai, order, info, taken, number, _check_seeds(seed, number), avoid, told, claim)
         attempts.append(attempt)
         if on_attempt is not None:
             await on_attempt(attempt)
         if attempt.accepted:
             return Result(order, tuple(attempts), attempt.draft)
-        feedback = _feedback(attempt)
+        told = lesson(order, attempt)
     return Result(order, tuple(attempts), None)
+
+
+def lesson(order: Order, attempt: Attempt) -> Lesson:
+    """What the writer of the next attempt at ``order`` is told about ``attempt``, a failed one: its draft, and why it
+    failed. That is its fault codes, which the writer's prompt gives with their advice, followed for a ``DUPLICATE``
+    by the exercise in stock it repeats, as written after ``IN_STOCK``, so that the writer knows what to move away
+    from; or a line naming the check that failed and its detail. ``fulfil`` tells it between attempts, and the pilot
+    tells it to the first attempt of an order continued from its last stored attempt, so that the two never differ."""
+    if attempt.faults:
+        named: tuple[str, ...] = ()
+        if DUPLICATE in attempt.faults and attempt.draft is not None:
+            named = (IN_STOCK + stock_text(order.kind, attempt.draft.sentence, attempt.draft.full_sentence),)
+        return Lesson((*attempt.faults, *named), attempt.draft)
+    failed = attempt.verdicts[-1]
+    return Lesson((f"The {failed.check} check failed: {failed.detail}",), attempt.draft)
 
 
 async def _attempt(
@@ -88,11 +124,14 @@ async def _attempt(
     taken: Collection[str],
     number: int,
     seeds: tuple[int, int],
-    feedback: tuple[str, ...],
+    avoid: Sequence[str],
+    told: Lesson,
+    claim: Callable[[CandidateDraft], bool] | None,
 ) -> Attempt:
-    """Attempt ``number``: the writer, told ``feedback``, then the checks in turn, up to the first failure."""
+    """Attempt ``number``: the writer, given ``avoid`` and told ``told``, then the checks in turn, up to the first
+    failure, then ``claim`` for a draft that passed them all."""
     try:
-        reply = await write(ai, order, info, feedback=feedback)
+        reply = await write(ai, order, info, avoid, told.feedback, told.previous)
     except AiRefused as refusal:
         return Attempt(number, None, (REFUSED,), (), _billed(refusal), False)
     draft, usage = reply.parsed, reply.usage
@@ -109,6 +148,8 @@ async def _attempt(
         usage += verdict.usage
         if not verdict.passed:
             return Attempt(number, draft, (), tuple(verdicts), usage, False)
+    if claim is not None and not claim(draft):
+        return Attempt(number, draft, (DUPLICATE,), tuple(verdicts), usage, False)
     return Attempt(number, draft, (), tuple(verdicts), usage, True)
 
 
@@ -140,12 +181,3 @@ def _check_seeds(seed: int, number: int) -> tuple[int, int]:
 def _billed(refusal: AiRefused) -> Usage:
     """What ``refusal`` was billed, when it says so."""
     return refusal.usage if refusal.usage is not None else Usage()
-
-
-def _feedback(attempt: Attempt) -> tuple[str, ...]:
-    """What the writer of the next attempt is told about ``attempt``, a failed one: its fault codes, which the writer's
-    prompt gives with their advice, or a line naming the check that failed and its detail."""
-    if attempt.faults:
-        return attempt.faults
-    failed = attempt.verdicts[-1]
-    return (f"The {failed.check} check failed: {failed.detail}",)

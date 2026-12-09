@@ -76,7 +76,7 @@ def fair(call: Call) -> BaseModel:
     if call.step is Step.PAIRWISE:
         return Fit(fits="first" if f"first: {RIGHT}" in call.prompt.splitlines() else "second")
     if call.step is Step.EXPLAIN:
-        return Flags(flags=[])
+        return Flags(flags=[], translation=None, gloss=None)
     assert call.step is Step.SAFETY, call.step
     return Safe(ok=True, why="")
 
@@ -247,6 +247,37 @@ async def fresh_pool(pg_template: devdb.Cluster) -> AsyncIterator[Pool]:
 
 def pilot_lines(caplog: pytest.LogCaptureFixture, level: int = logging.INFO) -> list[str]:
     return [record.getMessage() for record in caplog.records if record.name == LOGGER and record.levelno >= level]
+
+
+def written(ai: ScriptedAi | AnsweringAi) -> list[str]:
+    """The prompts of the WRITE calls, in order."""
+    return [call.prompt for call in ai.calls if call.step is Step.WRITE]
+
+
+def avoided(prompt: str) -> list[str]:
+    """The sentences a writer's prompt lists for it to avoid, in order."""
+    lines = prompt.splitlines()
+    starts = [number for number, line in enumerate(lines) if line.startswith("Sentences already written")]
+    if not starts:
+        return []
+    listed = []
+    for line in lines[starts[0] + 1 :]:
+        if not line.startswith("- "):
+            break
+        listed.append(line.removeprefix("- "))
+    return listed
+
+
+async def stocked_of_kind(pool: Pool, kind: str) -> list[str]:
+    """The full sentences of the theme's exercises of ``kind`` stored before the run, the newest first."""
+    found = await rows(
+        pool,
+        "select kind, body ->> 'full_sentence' as full_sentence from coach.exercise"
+        " where theme_id = %s and origin = 'load' order by id desc",
+        THEME,
+    )
+    assert {row["kind"] for row in found} - {kind}  # the theme holds other kinds too, which are left out
+    return [row["full_sentence"] for row in found if row["kind"] == kind]
 
 
 async def test_a_theme_with_notes_gets_its_exercises(pool, monkeypatch):
@@ -483,6 +514,9 @@ async def test_an_order_that_failed_twice_before_gets_one_more_attempt(pool, mon
     again.push(Step.WRITE, draft if third_good else two_right(draft))
     assert await run_pilot(pool, again, plan(per_theme=1), clock) == FINISHED
     assert steps(again) == (PASSING if third_good else [Step.WRITE])
+    # the third attempt is told what its last stored attempt taught, as the one the quota cut off was told
+    assert written(again)[0] == written(ai)[-1]
+    assert two_right(draft).model_dump_json() in written(again)[0] and "- one-right: " in written(again)[0]
     [after] = await orders(pool)
     assert (after.status, after.attempts) == (status, 3)
     assert [row["accepted"] for row in await attempts(pool, stored.id)] == [False, False, third_good]
@@ -515,6 +549,32 @@ async def test_the_second_exercise_may_not_repeat_the_first(pool, monkeypatch):
     _done, rewritten = await orders(pool)
     assert [row["faults"] for row in await attempts(pool, rewritten.id)] == [["duplicate"], []]
     assert [row["full_sentence"] for row in await stock(pool)] == [first.full_sentence, second.full_sentence]
+    assert avoided(written(ai)[1])[0] == first.full_sentence  # its writer was shown the sentence to avoid
+    assert f"- In stock already: {first.full_sentence}" in written(ai)[2].splitlines()
+
+
+async def test_each_writer_is_shown_the_theme_s_exercises_of_its_kind_the_newest_first(pool, monkeypatch):
+    info = await given_notes(pool)
+    known_orders(monkeypatch)
+    first, second = drafts(info, 2)
+    ai = Fair()
+    ai.push(Step.WRITE, first, second)
+    assert await run_pilot(pool, ai, plan(), clock) == FINISHED
+    fill_gaps = await stocked_of_kind(pool, "fill_gap")
+    assert [avoided(prompt) for prompt in written(ai)] == [fill_gaps, [first.full_sentence, *fill_gaps]]
+
+
+async def test_a_writer_is_shown_at_most_the_newest_of_them(pool, monkeypatch):
+    info = await given_notes(pool)
+    known_orders(monkeypatch)
+    monkeypatch.setattr(pilot, "AVOID_MOST", 2)
+    first, second = drafts(info, 2)
+    ai = Fair()
+    ai.push(Step.WRITE, first, second)
+    assert await run_pilot(pool, ai, plan(), clock) == FINISHED
+    fill_gaps = await stocked_of_kind(pool, "fill_gap")
+    # what this run accepted is the newest
+    assert [avoided(prompt) for prompt in written(ai)] == [fill_gaps[:2], [first.full_sentence, fill_gaps[0]]]
 
 
 async def test_a_sentence_another_run_stored_is_taken_too(pool, monkeypatch):
@@ -551,6 +611,22 @@ async def test_an_error_keeps_what_was_recorded_and_is_raised(pool, monkeypatch)
     assert steps(again) == PASSING
     assert [row["number"] for row in await attempts(pool, waiting.id)] == [1, 2]
     assert [stored.status for stored in await orders(pool)] == ["done", "done"]
+    assert written(again)[0] == written(ai)[-1]  # told what the attempt the error cut off was told
+
+
+async def test_every_error_of_orders_side_by_side_is_seen(pool, monkeypatch, caplog):
+    caplog.set_level(logging.INFO, logger=LOGGER)
+    info = await given_notes(pool)
+    known_orders(monkeypatch)
+    first = AiError("the provider is busy", retryable=True)
+    later = RuntimeError("words of the error, which stay out of the log")
+    ai = AnsweringAi(SideBySide(info, [first, later]))
+    with pytest.raises(AiError) as raised:
+        await run_pilot(pool, ai, plan(per_theme=4, parallel=2), clock)
+    assert raised.value is first  # the first error is raised
+    [warning] = pilot_lines(caplog, logging.WARNING)  # each later one is logged by its class
+    assert warning.startswith(f"run {RUN}, theme {THEME}: ") and "RuntimeError" in warning
+    assert "words of the error" not in caplog.text
 
 
 async def test_an_order_the_notes_no_longer_serve_is_flagged_without_a_call(pool, monkeypatch, caplog):
@@ -683,15 +759,17 @@ async def test_the_first_stop_seen_names_the_result(pool, monkeypatch, first, th
     assert [(stored.status, stored.attempts) for stored in await orders(pool)] == [("open", 0)] * 4
 
 
-async def test_an_accepted_draft_another_order_took_meanwhile_is_not_stored(pool, monkeypatch):
+async def test_a_draft_another_order_took_meanwhile_is_not_stored_and_its_order_goes_on(pool, monkeypatch):
     info = await given_notes(pool)
     known_orders(monkeypatch)
-    [draft] = drafts(info, 1)
-    ai = AnsweringAi(SideBySide(info, [draft, draft]))  # both pass the free checks before either is accepted
+    draft, _second, third = drafts(info, 3)
+    ai = AnsweringAi(SideBySide(info, [draft, draft]))  # both pass every check before either is accepted
     assert await run_pilot(pool, ai, plan(parallel=2), clock) == FINISHED
-    assert steps(ai) == [step for step in PASSING for _order in range(2)]  # side by side, call for call
+    side_by_side = [step for step in PASSING for _order in range(2)]  # call for call
+    assert steps(ai) == [*side_by_side, *PASSING]  # then the order that lost makes its next attempt
     done, lost = await orders(pool)
-    assert (done.status, lost.status, lost.attempts) == ("done", "flagged", 1)
-    [attempt] = await attempts(pool, lost.id)
-    assert (attempt["faults"], attempt["accepted"]) == (["duplicate"], False)
-    assert [row["full_sentence"] for row in await stock(pool)] == [draft.full_sentence]
+    assert (done.status, done.attempts, lost.status, lost.attempts) == ("done", 1, "done", 2)
+    lost_attempts = await attempts(pool, lost.id)
+    assert [(row["faults"], row["accepted"]) for row in lost_attempts] == [(["duplicate"], False), ([], True)]
+    assert [row["full_sentence"] for row in await stock(pool)] == [draft.full_sentence, third.full_sentence]
+    assert f"- In stock already: {draft.full_sentence}" in written(ai)[2].splitlines()  # told which one it lost

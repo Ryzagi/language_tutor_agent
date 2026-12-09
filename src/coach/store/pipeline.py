@@ -11,10 +11,11 @@ from decimal import ROUND_CEILING, Decimal
 
 from psycopg.types.json import Jsonb
 
-from coach.ai.api import Step
+from coach.ai.api import Step, Usage
 from coach.ai.meter import Spend
 from coach.content.model import Exercise, ExerciseKind
-from coach.pipeline.candidate import normalise
+from coach.pipeline.candidate import CandidateDraft
+from coach.pipeline.checks import Verdict
 from coach.pipeline.orders import Order
 from coach.pipeline.run import Attempt
 from coach.store.content import VERSION_MARK, ContentError, _exercise_columns
@@ -40,6 +41,14 @@ _RUN_ORDERS = (
 _INSERT_ATTEMPT = (
     "insert into coach.write_attempt (order_id, number, draft, faults, verdicts, accepted, at)"
     " values (%s, %s, %s, %s::text[], %s, %s, %s)"
+)
+_LAST_ATTEMPT = (
+    "select number, draft, faults, verdicts, accepted from coach.write_attempt where order_id = %s"
+    " order by number desc limit 1"
+)
+_TAKEN = (
+    "select kind, body ->> 'sentence' as sentence, body ->> 'full_sentence' as full_sentence from coach.exercise"
+    " where theme_id = %s order by id desc"
 )
 _CLOSE_ORDER = (
     "update coach.write_order set status = %s, exercise_id = %s where id = %s and status = 'open' returning id"
@@ -72,6 +81,15 @@ class StoredOrder:
     order: Order
     status: str  # "open", "done" or "flagged"
     attempts: int  # how many it has had
+
+
+@dataclass(frozen=True)
+class Stocked:
+    """An exercise in stock, as written: what tells it from the others (see ``stock_text`` and ``stock_key``)."""
+
+    kind: ExerciseKind
+    sentence: str
+    full_sentence: str
 
 
 async def open_orders(conn: Conn, run: str, orders: Sequence[Order], now: datetime) -> list[StoredOrder]:
@@ -133,6 +151,18 @@ async def record_attempt(conn: Conn, order_id: int, attempt: Attempt, now: datet
     )
 
 
+async def last_attempt(conn: Conn, order_id: int) -> Attempt | None:
+    """The attempt of the order ``order_id`` with the highest number, as ``record_attempt`` stored it: its number,
+    draft, faults, verdicts and whether it was accepted. Its usage and its verdicts' usage are not stored, so they come
+    back as none (``Usage()``). None when the order has had no attempt."""
+    row = await (await conn.execute(_LAST_ATTEMPT, (order_id,))).fetchone()
+    if row is None:
+        return None
+    draft = None if row["draft"] is None else CandidateDraft.model_validate(row["draft"])
+    verdicts = tuple(Verdict(v["check"], v["passed"], v["detail"], Usage()) for v in row["verdicts"])
+    return Attempt(row["number"], draft, tuple(row["faults"]), verdicts, Usage(), row["accepted"])
+
+
 async def close_order(conn: Conn, order_id: int, exercise_id: int | None) -> None:
     """Close the open order ``order_id``: "done" with the exercise it gave, or "flagged" when ``exercise_id`` is None.
     Raises ValueError when no open order has this id, so an order closes once and keeps how it closed."""
@@ -164,15 +194,11 @@ async def add_exercise(conn: Conn, exercise: Exercise, families: Mapping[str, st
     return exercise_id
 
 
-async def taken_sentences(conn: Conn, theme_id: str) -> set[str]:
-    """The full sentence of every exercise of the theme, live or hidden, whoever stored it, normalised as the free
-    checks compare sentences."""
-    found = await (
-        await conn.execute(
-            "select body ->> 'full_sentence' as full_sentence from coach.exercise where theme_id = %s", (theme_id,)
-        )
-    ).fetchall()
-    return {normalise(row["full_sentence"]) for row in found}
+async def taken_sentences(conn: Conn, theme_id: str) -> list[Stocked]:
+    """Every exercise of the theme, live or hidden, whoever stored it, the newest first, as written: the duplicate rule
+    compares their ``stock_key``s, and a writer is shown those of its order's kind to avoid."""
+    found = await (await conn.execute(_TAKEN, (theme_id,))).fetchall()
+    return [Stocked(ExerciseKind(row["kind"]), row["sentence"], row["full_sentence"]) for row in found]
 
 
 async def record_spend(conn: Conn, run: str, spend: Spend, now: datetime) -> None:

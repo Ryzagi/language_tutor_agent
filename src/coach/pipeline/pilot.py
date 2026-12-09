@@ -29,7 +29,7 @@ import sys
 from collections import deque
 from collections.abc import Callable, Mapping
 from contextlib import AsyncExitStack
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
 from functools import partial
@@ -43,14 +43,14 @@ from coach.ai.meter import BudgetReached, Meter, Spend
 from coach.ai.openai_client import OpenAiClient
 from coach.ai.prices import PRICES
 from coach.content.load import LOCAL_HOSTS
-from coach.content.model import INTERESTS, Content, Doubt, Exercise, WriterNotes
+from coach.content.model import INTERESTS, Content, Doubt, Exercise, ExerciseKind, WriterNotes
 from coach.pipeline.audit import OTHER, audit_notes
-from coach.pipeline.candidate import normalise, to_exercise
+from coach.pipeline.candidate import CandidateDraft, stock_key, stock_text, to_exercise
 from coach.pipeline.checks import blind_solve
 from coach.pipeline.notes import DraftError, draft_notes
 from coach.pipeline.orders import plan_orders
 from coach.pipeline.report import build_report, render_text, to_json
-from coach.pipeline.run import Attempt, fulfil
+from coach.pipeline.run import Attempt, Lesson, fulfil, lesson
 from coach.pipeline.writer import REFUSED, notes_serving
 from coach.settings import Settings, SettingsError, read_env_file
 from coach.store.content import get_exercise, load_content
@@ -63,6 +63,7 @@ from coach.store.pipeline import (
     add_exercise,
     awaiting_recheck,
     close_order,
+    last_attempt,
     open_orders,
     record_attempt,
     record_recheck,
@@ -78,7 +79,7 @@ FINISHED = "finished"
 BUDGET = "budget"  # the run's own limit was reached
 QUOTA = "quota"  # OpenAI answered that the account or project has no quota left
 _STOPPED = {BUDGET: "the run's own limit is reached", QUOTA: "OpenAI says the account or project has no quota left"}
-_DUPLICATE = "duplicate"  # the free checks' code for a sentence in stock
+AVOID_MOST = 40  # (default) the most exercises in stock an order's writer is shown, to repeat none of them
 AUDIT_REFUSED = Doubt(  # stored in place of the audit's doubts when the auditor refuses: the audit informs, never gates
     OTHER,
     "audit",
@@ -130,13 +131,15 @@ async def run_pilot(pool: Pool, ai: Ai, plan: PilotPlan, clock: Callable[[], dat
     3. Orders. A run without orders on the theme plans ``per_theme`` of them and opens them; one that has them never
        plans them again.
     4. Writing. Every open order of the theme is fulfilled, at most ``parallel`` at a time, its attempts numbered on
-       from those it has had, each stored as it ends (see ``_Writing``). An open order its theme's notes cannot serve
-       (they were drafted again since it was planned) is closed as flagged without a call.
+       from those it has had, each stored as it ends (see ``_Writing``). An order continued from a stored attempt
+       starts from that attempt's ``lesson``. An open order its theme's notes cannot serve (they were drafted again
+       since it was planned) is closed as flagged without a call.
 
     ``BudgetReached`` or ``AiOutOfQuota`` ends the run quietly: no new order starts, the orders in flight finish or
     meet the same stop, what they finish is stored, and the first stop seen names the result. Any other exception ends
     the run by being raised, after the orders in flight have finished or failed: the first one an order raised, even
-    when a stop was seen too. What was stored stays, and running the same plan again goes on from it.
+    when a stop was seen too; each later one is logged as a warning, by its class. What was stored stays, and running
+    the same plan again goes on from it.
 
     Raises PlanError, a ValueError, before any call, for a plan that cannot be carried out: a run name that cannot be
     part of an exercise's key (``check_run_name``), a theme that is not a live theme, a negative ``per_theme``, a
@@ -300,11 +303,15 @@ class _Writing:
 
     An attempt is stored as it ends, in its own transaction, so before the next attempt's writer call. An accepted one
     is stored in one transaction with what becomes of it: its exercise, keyed ``ai-<run>-<order id>`` and its options
-    mixed by ``seed + order id``, joins the stock and the order is closed as done. The duplicate rule sees the theme's
-    stored sentences and those accepted earlier in this run: an accepted draft's sentence is looked up and taken in one
-    step no other order can come between. When another order took it while this one was being checked, the draft does
-    not join the stock: the attempt is stored as failed on ``duplicate`` and the order is closed as flagged, in one
-    transaction. An order whose attempts have all failed is closed as flagged."""
+    mixed by ``seed + order id``, joins the stock and the order is closed as done. The duplicate rule sees the
+    ``stock_key`` of every exercise of the theme in stock and of those accepted earlier in this run. A draft that
+    passed every check is claimed, its key looked up and taken in one step no other order can come between; when
+    another order took it while this one was being checked, the attempt fails on ``duplicate``, is stored as any failed
+    attempt is, and the order goes on to its next attempt. An order whose attempts have all failed is closed as
+    flagged.
+
+    Each order's writer is shown the theme's exercises of the order's kind as written (``stock_text``), the newest
+    first, those accepted earlier in this run being the newest, at most ``AVOID_MOST`` of them."""
 
     def __init__(self, pilot: _Pilot, content: Content, theme_id: str) -> None:
         """``content`` holds the theme's notes; its map's families are those of the exercises stored."""
@@ -312,13 +319,15 @@ class _Writing:
         self.theme_id = theme_id
         self.info = content.themes[theme_id]
         self.families = content.tmap.families
-        self.taken: set[str] = set()  # normalised
+        self.taken: set[str] = set()  # the stock_key of every exercise of the theme, stored or accepted in this run
+        self.written: dict[ExerciseKind, list[str]] = {}  # those exercises of each kind as written, the newest first
         self.stop: str | None = None
         self.error: Exception | None = None
 
     async def write(self) -> str | None:
         """Write the theme's open orders, planning them first when the run has none on it. Returns the stop that ended
-        the writing, None when every order was written; raises the first error an order raised."""
+        the writing, None when every order was written; raises the first error an order raised and logs each later
+        one."""
         plan = self.pilot.plan
         async with self.pilot.pool.connection() as conn:
             stored = await run_orders(conn, plan.run, self.theme_id)
@@ -326,7 +335,10 @@ class _Writing:
                 orders = plan_orders(self.info, plan.per_theme, plan.interests, plan.seed)
                 stored = await open_orders(conn, plan.run, orders, self.pilot.clock())
                 self.pilot.say(logging.INFO, self.theme_id, "%d orders planned", len(stored))
-            self.taken = await taken_sentences(conn, self.theme_id)
+            stocked = await taken_sentences(conn, self.theme_id)
+        for each in stocked:
+            self.taken.add(stock_key(each.kind, each.sentence, each.full_sentence))
+            self.written.setdefault(each.kind, []).append(stock_text(each.kind, each.sentence, each.full_sentence))
         waiting = deque(order for order in stored if order.status == "open")
         writers = [self._writer(waiting) for _ in range(min(plan.parallel, len(waiting)))]
         await asyncio.gather(*writers, return_exceptions=True)  # each writer keeps its own error in self.error
@@ -347,6 +359,13 @@ class _Writing:
             except Exception as error:
                 if self.error is None:
                     self.error = error
+                else:  # only the first is raised; a later one is logged by its class, since its message may hold a secret
+                    self.pilot.say(
+                        logging.WARNING,
+                        self.theme_id,
+                        "another order ended on an error too, %s; only the first error is raised",
+                        type(error).__name__,
+                    )
                 raise
 
     def _stopped(self, stop: str) -> None:
@@ -364,6 +383,7 @@ class _Writing:
                 logging.WARNING, self.theme_id, "order %d closed as flagged without a call: %s", stored.id, unserved
             )
             return
+        told = await self._last_lesson(stored)
         result = await fulfil(
             pilot.ai,
             stored.order,
@@ -371,6 +391,10 @@ class _Writing:
             self.taken,
             _order_seed(pilot.plan.seed, stored.id),
             done=stored.attempts,
+            avoid=tuple(self.written.get(stored.order.kind, ())[:AVOID_MOST]),
+            feedback=told.feedback,
+            previous=told.previous,
+            claim=partial(self._claim, stored),
             on_attempt=partial(self._store, stored),
         )
         if result.draft is None:
@@ -378,6 +402,29 @@ class _Writing:
                 await close_order(conn, stored.id, None)
             had = stored.attempts + len(result.attempts)
             pilot.say(logging.INFO, self.theme_id, "order %d flagged after %d failed attempts", stored.id, had)
+
+    async def _last_lesson(self, stored: StoredOrder) -> Lesson:
+        """What the first writer of ``stored`` is told: the ``lesson`` of its last stored attempt, nothing when it had
+        none."""
+        last = None
+        if stored.attempts:
+            async with self.pilot.pool.connection() as conn:
+                last = await last_attempt(conn, stored.id)
+        return Lesson((), None) if last is None else lesson(stored.order, last)
+
+    def _claim(self, stored: StoredOrder, draft: CandidateDraft) -> bool:
+        """Take the exercise of ``draft``, a draft of ``stored`` that passed every check, for this order: False when
+        another order took it meanwhile. Synchronous, so that no other order comes between the look and the take."""
+        kind = stored.order.kind
+        key = stock_key(kind, draft.sentence, draft.full_sentence)
+        if key in self.taken:
+            self.pilot.say(
+                logging.INFO, self.theme_id, "order %d: another order took its exercise meanwhile", stored.id
+            )
+            return False
+        self.taken.add(key)
+        self.written.setdefault(kind, []).insert(0, stock_text(kind, draft.sentence, draft.full_sentence))
+        return True
 
     async def _store(self, stored: StoredOrder, attempt: Attempt) -> None:
         """Store ``attempt`` at its order, and with an accepted one what becomes of it (see the class)."""
@@ -387,15 +434,6 @@ class _Writing:
                 await record_attempt(conn, stored.id, attempt, now)
             return
         assert attempt.draft is not None, "an accepted attempt has its draft"
-        sentence = normalise(attempt.draft.full_sentence)
-        taken = sentence in self.taken
-        self.taken.add(sentence)  # with no await since the look, so no other order came between
-        if taken:
-            async with pilot.pool.connection() as conn, conn.transaction():
-                await record_attempt(conn, stored.id, replace(attempt, faults=(_DUPLICATE,), accepted=False), now)
-                await close_order(conn, stored.id, None)
-            pilot.say(logging.INFO, self.theme_id, "order %d flagged: another order took its sentence", stored.id)
-            return
         key = f"ai-{pilot.plan.run}-{stored.id}"
         exercise = to_exercise(stored.order, attempt.draft, self.info, key, pilot.plan.seed + stored.id)
         async with pilot.pool.connection() as conn, conn.transaction():

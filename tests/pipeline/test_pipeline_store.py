@@ -23,7 +23,7 @@ from coach.content.model import Content, Exercise, ExerciseKind, ThemeInfo
 from coach.engine.levels import Level
 from coach.engine.notebook import ExerciseRequest, Purpose
 from coach.engine.session import new_notebook
-from coach.pipeline.candidate import normalise, to_exercise
+from coach.pipeline.candidate import to_exercise
 from coach.pipeline.checks import Verdict
 from coach.pipeline.run import Attempt
 from coach.pipeline.writer import REFUSED
@@ -33,9 +33,11 @@ from coach.store.db import Conn
 from coach.store.learners import learner_tx
 from coach.store.pipeline import (
     OWN_STEPS,
+    Stocked,
     add_exercise,
     awaiting_recheck,
     close_order,
+    last_attempt,
     open_orders,
     record_attempt,
     record_recheck,
@@ -307,21 +309,54 @@ async def test_a_load_that_names_a_key_the_pipeline_holds_is_refused_and_writes_
         assert await rows(conn, everything) == rows_before
 
 
-async def test_taken_sentences_are_normalised_and_include_hidden_exercises(pool, content):
+async def test_taken_sentences_are_the_theme_s_exercises_as_written_the_newest_first(pool, content):
     exercise = replace(written(content), full_sentence="  She  WALKS to work\tevery day!  ")
+    reply = replace(
+        written(content, key="w-3"), kind=ExerciseKind.PICK_REPLY, sentence="Do you walk?", full_sentence="Yes, I do."
+    )
     themes, _ = fixture_themes()
     fixture = [e for e in fixture_exercises(themes, per_theme=FIXTURE_PER_THEME) if e.theme_id == THEME]
     async with pool.connection() as conn:
         exercise_id = await add_exercise(conn, exercise, content.tmap.families)
         await add_exercise(conn, written(content, OTHER_THEME, key="w-2"), content.tmap.families)
+        await add_exercise(conn, reply, content.tmap.families)
         await conn.execute(
             "update coach.exercise set status = 'hidden' where key = %s or id = %s", (fixture[0].key, exercise_id)
         )
         taken = await taken_sentences(conn, THEME)
         none = await taken_sentences(conn, "zz-no-such-theme")
-    assert taken == {normalise(e.full_sentence) for e in fixture} | {"she walks to work every day"}
-    assert normalise(fixture[0].full_sentence) in taken  # hidden, and still taken
-    assert none == set()
+    newest_first = [reply, exercise, *reversed(fixture)]  # hidden ones too, and not normalised
+    assert taken == [Stocked(e.kind, e.sentence, e.full_sentence) for e in newest_first]
+    assert taken[1].full_sentence == "  She  WALKS to work\tevery day!  "
+    assert none == []
+
+
+async def test_an_order_s_last_attempt_comes_back_as_it_was_stored(pool, content):
+    info = info_with_notes(content, THEME)
+    order = order_for(info)
+    draft = draft_for(order, info)
+    verdicts = (Verdict("solve", True, "", Usage(900, 40)), Verdict("pairwise", False, "both fit «here»", Usage(50, 5)))
+    attempts = [
+        Attempt(1, None, (REFUSED,), (), Usage(70, 0), False),
+        Attempt(2, draft, (), verdicts, Usage(950, 45), False),
+        Attempt(3, draft, ("tags", "duplicate"), (), Usage(10, 5), False),
+    ]
+    async with pool.connection() as conn:
+        first, second = await open_orders(conn, RUN, [order, order], T0)
+        none = await last_attempt(conn, first.id)
+        lasts = []
+        for attempt in attempts:
+            await record_attempt(conn, first.id, attempt, T0)
+            lasts.append(await last_attempt(conn, first.id))
+        await record_attempt(conn, second.id, replace(attempts[0], number=1), T0)  # another order's attempt
+        assert await last_attempt(conn, first.id) == lasts[-1]
+    assert none is None
+    unbilled = tuple(replace(verdict, usage=Usage()) for verdict in verdicts)  # usage is not stored
+    assert lasts == [
+        Attempt(1, None, (REFUSED,), (), Usage(), False),
+        Attempt(2, draft, (), unbilled, Usage(), False),
+        Attempt(3, draft, ("tags", "duplicate"), (), Usage(), False),
+    ]
 
 
 async def test_spend_and_rechecks_are_recorded(pool, content):

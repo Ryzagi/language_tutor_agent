@@ -57,7 +57,7 @@ def fair(call: Call) -> BaseModel:
     if call.step is Step.PAIRWISE:
         return Fit(fits="first" if f"first: {RIGHT}" in call.prompt.splitlines() else "second")
     if call.step is Step.EXPLAIN:
-        return Flags(flags=[])
+        return Flags(flags=[], translation=None, gloss=None)
     assert call.step is Step.SAFETY, call.step
     return Safe(ok=True, why="")
 

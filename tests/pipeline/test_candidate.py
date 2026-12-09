@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from coach.content.model import ExerciseKind
-from coach.pipeline.candidate import normalise, to_exercise
+from coach.pipeline.candidate import normalise, stock_key, stock_text, to_exercise
 from tests.pipeline.samples import draft_for, info_with_notes, order_for
 
 EASY = "a1-present-simple"  # A1: three options
@@ -32,6 +32,18 @@ SRC = Path(__file__).resolve().parents[2] / "src"
 )
 def test_normalise_casefolds_collapses_spaces_and_drops_one_final_stop(text, normal):
     assert normalise(text) == normal
+
+
+def test_a_reply_is_kept_apart_by_its_remark_and_every_other_kind_by_its_full_sentence():
+    reply = ExerciseKind.PICK_REPLY
+    assert stock_text(reply, "Did you see it?", "Yes, I did.") == "Did you see it? Yes, I did."
+    assert stock_key(reply, "Did you see it?", "Yes, I did.") == "did you see it? yes, i did"
+    assert stock_key(reply, " did you SEE it? ", "Yes, I did") == stock_key(reply, "Did you see it?", "Yes, I did.")
+    assert stock_key(reply, "Did you call her?", "Yes, I did.") != stock_key(reply, "Did you see it?", "Yes, I did.")
+    for kind in [kind for kind in ExerciseKind if kind is not reply]:
+        assert stock_text(kind, "She ___ there.", "She lives there.") == "She lives there.", kind
+        assert stock_key(kind, "She ___ there.", "She lives there.") == normalise("She lives there."), kind
+        assert stock_key(kind, "Она живёт там?", "She lives there.") == stock_key(kind, "", "SHE LIVES THERE"), kind
 
 
 @pytest.mark.parametrize("kind", list(ExerciseKind))

@@ -22,6 +22,7 @@ from pydantic import BaseModel
 
 from coach.ai.api import AiError, AiOutOfQuota, AiRefused, Step, Usage
 from coach.ai.openai_client import BASE_URL, EFFORT, OpenAiClient
+from coach.pipeline.checks import Flags
 
 KEY = "sk-test-SECRET"
 
@@ -118,6 +119,20 @@ async def test_a_write_call_goes_to_the_writer_model_with_a_strict_schema(serve)
     schema = output_format["schema"]
     assert schema["properties"]["text"]["type"] == "string"
     assert schema["required"] == ["text"] and schema["additionalProperties"] is False
+
+
+async def test_the_explanation_checker_s_reply_is_a_strict_schema_with_its_nullable_fields_required(serve):
+    client, requests = serve(answer(message(text('{"flags": [], "translation": null, "gloss": "Here it means x."}'))))
+    reply = await client.ask(Step.EXPLAIN, "Check it.", "An exercise.", Flags)
+    assert reply.parsed == Flags(flags=[], translation=None, gloss="Here it means x.")
+    output_format = json.loads(requests[0].content)["text"]["format"]
+    schema = output_format["schema"]
+    assert output_format["strict"] is True and schema["additionalProperties"] is False
+    assert schema["required"] == ["flags", "translation", "gloss"]
+    for field in ("translation", "gloss"):
+        assert schema["properties"][field]["anyOf"] == [{"type": "string"}, {"type": "null"}], field
+    flag = schema["$defs"]["Flag"]
+    assert flag["required"] == ["option", "lang", "problem"] and flag["additionalProperties"] is False
 
 
 async def test_a_check_call_goes_to_the_checker_model(serve):

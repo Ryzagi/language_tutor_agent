@@ -10,7 +10,7 @@ from coach.content.demo import demo_exercises, demo_themes
 from coach.content.model import Exercise, ExerciseKind
 from coach.engine.levels import Level
 from coach.pipeline import free_checks
-from coach.pipeline.candidate import GAP, CandidateDraft, OptionDraft, normalise
+from coach.pipeline.candidate import GAP, CandidateDraft, OptionDraft, normalise, stock_key
 from coach.pipeline.free_checks import CODES, LIMITS, faults
 from coach.pipeline.orders import Order
 from tests.pipeline.samples import draft_for, info_with_notes, order_for
@@ -105,6 +105,8 @@ SPOILS: list[tuple[str, ExerciseKind, Callable[[CandidateDraft], CandidateDraft]
     ("gloss", FILL, lambda d: changed(d, gloss="ходить — пешком"), ()),
     ("gloss", FILL, lambda d: changed(d, gloss="walk — on foot"), ("dash",)),  # no Cyrillic, so no long dash either
     ("gloss", FILL, lambda d: changed(d, gloss="walk — ходить — идти"), ()),
+    ("gloss", FILL, lambda d: changed(d, gloss="walk – stroll — ходить"), ()),  # a long dash in its English half
+    ("gloss", FILL, lambda d: changed(d, gloss="walk—stroll — ходить"), ()),
     ("gloss", FILL, lambda d: changed(d, gloss="walk — " + "ходить " * 12), ()),
     ("duplicate", FILL, lambda d: in_both(d, "She", "He"), ()),
 ]
@@ -195,6 +197,18 @@ def test_a_sentence_already_in_stock_is_a_duplicate_whatever_its_case_and_final_
         assert faults(order, draft, info, {normalise(stocked)}) == ["duplicate"], stocked
     assert faults(order, draft, info, {normalise("She walks to work every day today.")}) == []
     assert faults(order, draft, info, {normalise("She walked to work every day.")}) == []
+
+
+def test_a_reply_in_stock_is_a_duplicate_only_with_its_own_remark(content):
+    info = info_with_notes(content, EASY)
+    order = order_for(info, REPLY)
+    draft = draft_for(order, info)
+    assert (draft.sentence, draft.full_sentence) == ("Do you walk to work?", "Yes, I do.")
+    assert faults(order, draft, info, {normalise("Yes, I do.")}) == []  # the reply alone, as another kind keys it
+    assert faults(order, draft, info, {stock_key(REPLY, "Do you like tea?", "Yes, I do.")}) == []  # another remark
+    assert faults(order, draft, info, {stock_key(REPLY, "do you WALK to work?", "Yes, I do")}) == ["duplicate"]
+    sentence = order_for(info, SENTENCE)  # every other kind is kept apart by its full sentence alone
+    assert faults(sentence, draft_for(sentence, info), info, {normalise("She walks to work")}) == ["duplicate"]
 
 
 def test_several_faults_come_back_together_in_the_table_s_order(content):

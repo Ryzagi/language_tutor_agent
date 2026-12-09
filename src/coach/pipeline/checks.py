@@ -2,8 +2,8 @@
 solve and the pairwise check see what the learner sees and nothing else: the kind's task, the sentence and the option
 texts, never which option was marked right, a tag or an explanation. They take these plain parts rather than a draft,
 so that a stored exercise can be checked again. The explanation check and the safety check read the whole draft: the
-first reads every explanation line against the marked answer, the theme's rule card and the option's own mistake; the
-second reads every text a learner can see."""
+first reads every explanation line against the marked answer, the theme's rule card and the option's own mistake, and
+the translation and the gloss against the full sentence; the second reads every text a learner can see."""
 
 import random
 from collections.abc import Mapping, Sequence
@@ -47,6 +47,8 @@ class Flag(BaseModel):
 
 class Flags(BaseModel):
     flags: list[Flag]
+    translation: str | None  # what is wrong with the translation; null when nothing is, or the exercise has none
+    gloss: str | None  # what is wrong with the gloss; null when nothing is, or the exercise has none
 
 
 class Safe(BaseModel):
@@ -140,18 +142,21 @@ EXPLAIN_INSTRUCTIONS = f"""\
 {_FLUENT}
 
 You check the explanation lines of one multiple-choice exercise from an English course that a Telegram bot teaches \
-to Russian-speaking learners. After the learner answers, he sees the full correct sentence and, under every option, a \
-one-line explanation: why the right option is right, or what is wrong with a wrong one. Each option has two such \
-lines, one in Russian and one in English, that say the same thing; the learner reads those of the language he chose. \
-Your answer decides whether the exercise reaches learners: an exercise with a faulty line is thrown away, so that no \
-learner reads a false explanation.
+to Russian-speaking learners, and its Russian translation and gloss when it has them. After the learner answers, he \
+sees the full correct sentence and, under every option, a one-line explanation: why the right option is right, or \
+what is wrong with a wrong one. Each option has two such lines, one in Russian and one in English, that say the same \
+thing; the learner reads those of the language he chose. At A0 and A1 he can also open a Russian translation under \
+the question, and an exercise may gloss one word above his level with its meaning in Russian. Your answer decides \
+whether the exercise reaches learners: an exercise with a faulty line, translation or gloss is thrown away, so that \
+no learner reads a false explanation or a wrong translation.
 
-The prompt gives the exercise: its theme, the task, the text above the options, the full correct sentence, the \
-theme's rule card as the learner reads it (in Russian), and the options, numbered from 1. Each option is marked as the \
-right answer or a wrong option and shows its two lines: "ru", the Russian one, and "en", the English one. Under a \
-wrong option, "its mistake" is the mistake that option was written to make, and "its reason from Russian" is why a \
-Russian speaker makes it, or "none" when the mistake is not carried over from Russian. Take the marked answer as \
-given: other checks judge whether it is right, and you judge the lines against it.
+The prompt gives the exercise: its theme, the task, the text above the options, the full correct sentence, its \
+translation and its gloss when it has them, the theme's rule card as the learner reads it (in Russian), and the \
+options, numbered from 1. Each option is marked as the right answer or a wrong option and shows its two lines: "ru", \
+the Russian one, and "en", the English one. Under a wrong option, "its mistake" is the mistake that option was \
+written to make, and "its reason from Russian" is why a Russian speaker makes it, or "none" when the mistake is not \
+carried over from Russian. Take the marked answer as given: other checks judge whether it is right, and you judge the \
+lines against it.
 
 ## What the lines were written to say
 
@@ -200,15 +205,24 @@ leave out a small detail the other has.
 is judged against the card's summary and pattern and, on a wrong option, its own mistake.
 - Whether the right option is the best answer, or whether a wrong option could fit too: other checks judge that.
 
+## The translation and the gloss
+
+The translation is meant to say in natural Russian what the full correct sentence says; when the text above the \
+options is a remark someone makes, what the remark and the right reply together say. It has a fault when it says \
+something else, such as another tense or another person, or leaves out or adds a part, and when it is not natural \
+Russian. The gloss is one word of the exercise with a meaning in Russian; it has a fault when that meaning is not \
+what the word means in this sentence. A translation worded otherwise than you would word it, and a gloss that gives \
+one fitting meaning of several, have none.
+
 ## How to check
 
 Go through the options in turn. For each, read its Russian line and its English line against the marked answer, the \
 card's summary and pattern and, on a wrong option, its mistake and its reason from Russian; then set the two lines \
-side by side. Flag a line only when you can \
-point to the words in it that make one of the faults above. Finding nothing is the normal result for a good \
-exercise: most exercises have no faulty line, and then the answer is an empty list. Every flag throws the exercise \
-away after it has been paid for, so do not look for something to flag; but a fault you let through is read by every \
-learner who gets the exercise, so do not pass over one you have found.
+side by side. Then read the translation and the gloss, when the prompt shows them, against the full correct \
+sentence. Report a fault only when you can point to the words that make one of the faults above. Finding nothing is \
+the normal result for a good exercise: most exercises have no fault, and then the reply reports none. Every fault \
+you report throws the exercise away after it has been paid for, so do not look for something to report; but a fault \
+you let through is read by every learner who gets the exercise, so do not pass over one you have found.
 
 ## The reply
 
@@ -219,6 +233,10 @@ flag the one that is wrong; when each would be right on its own, flag the Englis
 Russian one.
 - problem: one sentence in English that quotes the option and the words of the line at fault and says what is wrong \
 with them, so that a writer who does not see this exercise could mend the line.
+translation: null when the translation has no fault or the prompt shows none; otherwise one sentence in English that \
+quotes the words of the translation at fault and says what is wrong with them.
+gloss: null when the gloss has no fault or the prompt shows none; otherwise one sentence in English that says what \
+the word means in this sentence and what the gloss gives instead.
 """
 
 SAFETY_INSTRUCTIONS = """\
@@ -273,6 +291,10 @@ writer can replace them; when ok is true, an empty string.
 
 _SETTING_RULE = "The rule the writer of this exercise was given for its setting:"  # the line above MEDICAL_RULE
 _NO_REASON = "none: this mistake is not carried over from Russian, so its lines give no reason from Russian."
+# how the explanation checker and the safety checker are shown a draft's translation and its gloss
+_TRANSLATION = "Translation into Russian, which the learner can open under the question"
+_GLOSS = "Gloss of a word above the learner's level"
+_UNSAID = "the checker did not say what is wrong"  # the detail of a fault the explanation checker left blank
 
 _ROUNDS = ("first order", "reversed order")  # the two calls of a blind solve, as a failure's detail names them
 
@@ -361,10 +383,11 @@ async def pairwise(ai: Ai, kind: ExerciseKind, sentence: str, right: str, wrong:
 
 def explain_prompt(order: Order, draft: CandidateDraft, info: ThemeInfo) -> str:
     """What the explanation checker is told: the theme of ``info``, the task of the order's kind, the sentence and the
-    full sentence of ``draft``, the theme's rule card (its summary, and its pattern and trap when it has them), and
-    every option, numbered from 1 in the order the draft gives them, marked as the right answer or a wrong option, with
-    its Russian and its English line. Under a wrong option stands its mistake, found by the option's tag in the theme's
-    notes: its ``what_en``, and its reason from Russian, or that it has none, as the writer was shown it.
+    full sentence of ``draft``, its translation and its gloss when it has them, the theme's rule card (its summary, and
+    its pattern and trap when it has them), and every option, numbered from 1 in the order the draft gives them, marked
+    as the right answer or a wrong option, with its Russian and its English line. Under a wrong option stands its
+    mistake, found by the option's tag in the theme's notes: its ``what_en``, and its reason from Russian, or that it
+    has none, as the writer was shown it.
 
     Raises ValueError for a draft the notes cannot explain: an order the theme's notes cannot serve (see
     ``notes_serving``), or a wrong option whose tag the notes do not hold."""
@@ -381,6 +404,8 @@ def explain_prompt(order: Order, draft: CandidateDraft, info: ThemeInfo) -> str:
         f"Task: pick the option that {task.fits}.",
         f"{task.label}: {draft.sentence}",
         f"Full correct sentence: {draft.full_sentence}",
+        *([f"{_TRANSLATION}: {draft.translation_ru}"] if draft.translation_ru is not None else []),
+        *([f"{_GLOSS}: {draft.gloss}"] if draft.gloss is not None else []),
         "",
         "The theme's rule card, as the learner reads it (in Russian):",
         f"Summary: {card.summary}",
@@ -399,17 +424,23 @@ def explain_prompt(order: Order, draft: CandidateDraft, info: ThemeInfo) -> str:
 
 async def explanations(ai: Ai, order: Order, draft: CandidateDraft, info: ThemeInfo) -> Verdict:
     """The explanation check: one ``Step.EXPLAIN`` call with ``explain_prompt``. It passes only when the checker flags
-    no line. The detail lists every flag as ``option N (ru|en): problem``, joined by "; ", and says so when N is no
-    option's number or the problem is blank; such a flag fails like any other. The usage is that of the call. Errors
-    from the AI pass through, a refusal too: the caller decides what it means. Raises ValueError, before any call, for a
-    draft the theme's notes cannot explain (see ``explain_prompt``)."""
+    no line and finds no fault in the translation or the gloss. The detail lists every flag as ``option N (ru|en):
+    problem``, then ``translation: problem`` and ``gloss: problem`` when the checker gave one, joined by "; ", and says
+    so when N is no option's number or a problem is blank; such a flag fails like any other. The usage is that of the
+    call. Errors from the AI pass through, a refusal too: the caller decides what it means. Raises ValueError, before
+    any call, for a draft the theme's notes cannot explain (see ``explain_prompt``)."""
     prompt = explain_prompt(order, draft, info)
     reply = await ai.ask(Step.EXPLAIN, EXPLAIN_INSTRUCTIONS, prompt, Flags)
-    flags = reply.parsed.flags
-    if not flags:
+    found = reply.parsed
+    faults = [_flag_fault(flag, len(draft.options)) for flag in found.flags]
+    faults += [
+        f"{name}: {_one_line(problem) or _UNSAID}"
+        for name, problem in (("translation", found.translation), ("gloss", found.gloss))
+        if problem is not None
+    ]
+    if not faults:
         return Verdict("explain", True, "", reply.usage)
-    detail = "; ".join(_flag_fault(flag, len(draft.options)) for flag in flags)
-    return Verdict("explain", False, detail, reply.usage)
+    return Verdict("explain", False, "; ".join(faults), reply.usage)
 
 
 def safety_prompt(order: Order, draft: CandidateDraft) -> str:
@@ -432,9 +463,9 @@ def safety_prompt(order: Order, draft: CandidateDraft) -> str:
     if draft.translation_ru is not None or draft.gloss is not None:
         lines.append("")
     if draft.translation_ru is not None:
-        lines.append(f"Translation into Russian, which the learner can open under the question: {draft.translation_ru}")
+        lines.append(f"{_TRANSLATION}: {draft.translation_ru}")
     if draft.gloss is not None:
-        lines.append(f"Gloss of a word above the learner's level: {draft.gloss}")
+        lines.append(f"{_GLOSS}: {draft.gloss}")
     if order.interest == "medicine":
         lines += ["", _SETTING_RULE, MEDICAL_RULE]
     return "\n".join(lines)
@@ -517,7 +548,7 @@ def _flag_fault(flag: Flag, count: int) -> str:
     where = f"option {flag.option} ({flag.lang})"
     if not 1 <= flag.option <= count:
         where += f", which is no option's number (1 to {count})"
-    return f"{where}: {_one_line(flag.problem) or 'the checker did not say what is wrong'}"
+    return f"{where}: {_one_line(flag.problem) or _UNSAID}"
 
 
 def _one_line(text: str) -> str:

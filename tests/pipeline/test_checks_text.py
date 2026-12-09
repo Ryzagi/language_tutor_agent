@@ -66,8 +66,8 @@ def mark(option: OptionDraft) -> str:
     return "the right answer" if option.right else "a wrong option"
 
 
-def flags(*found: Flag) -> Flags:
-    return Flags(flags=list(found))
+def flags(*found: Flag, translation: str | None = None, gloss: str | None = None) -> Flags:
+    return Flags(flags=list(found), translation=translation, gloss=gloss)
 
 
 @pytest.mark.parametrize("kind", list(ExerciseKind))
@@ -130,11 +130,64 @@ def test_the_explanation_prompt_holds_the_rule_card_and_each_wrong_option_s_mist
     assert "Pattern" not in plain and "Trap" not in plain and "None" not in plain
 
 
+TRANSLATION = "Translation into Russian, which the learner can open under the question: "
+GLOSS = "Gloss of a word above the learner's level: "
+
+
+@pytest.mark.parametrize("kind", [ExerciseKind.FILL_GAP, ExerciseKind.PICK_REPLY])
+def test_the_explanation_prompt_shows_the_translation_and_the_gloss_when_the_draft_has_them(content, kind):
+    info, order, draft = sample(content, theme=EASY, kind=kind)
+    b1_info, b1_order, b1 = sample(content, kind=kind)
+    assert draft.translation_ru is not None and draft.gloss is not None and b1.translation_ru is None
+    lines = explain_prompt(order, draft, info).splitlines()
+    full = lines.index(f"Full correct sentence: {draft.full_sentence}")
+    assert lines[full + 1 : full + 3] == [TRANSLATION + draft.translation_ru, GLOSS + draft.gloss]
+    shown = explain_prompt(b1_order, b1, b1_info)
+    assert TRANSLATION not in shown and GLOSS + b1.gloss in shown  # from A2 on, the gloss alone
+    bare = explain_prompt(order, draft.model_copy(update={"translation_ru": None, "gloss": None}), info)
+    assert "Translation" not in bare and "Gloss" not in bare and "None" not in bare
+
+
+def test_the_checker_is_told_what_makes_a_translation_or_a_gloss_wrong():
+    for fact in [
+        "what the full correct sentence says",
+        "the remark and the right reply together",
+        "natural Russian",
+        "what the word means in this sentence",
+        "translation: null",
+        "gloss: null",
+    ]:
+        assert fact in EXPLAIN_INSTRUCTIONS, fact
+    assert set(Flags.model_fields) == {"flags", "translation", "gloss"}
+
+
 async def test_no_flag_passes(content):
     info, order, draft = sample(content)
     ai = ScriptedAi()
     ai.push(Step.EXPLAIN, flags())
     assert await explanations(ai, order, draft, info) == Verdict("explain", True, "", Usage(100, 50))
+
+
+async def test_a_wrong_translation_or_gloss_fails_and_the_detail_says_which(content):
+    info, order, draft = sample(content, theme=EASY)
+    wrong = "It says that she runs to work, not that she walks."
+    meaning = "Here walk means to go on foot, not to stroll."
+    ai = ScriptedAi()
+    ai.push(
+        Step.EXPLAIN,
+        flags(translation=wrong),
+        flags(gloss=f" {meaning}\n"),
+        flags(Flag(option=2, lang="en", problem="It names another rule."), translation=wrong, gloss=meaning),
+        flags(translation=" "),
+    )
+    details = [(await explanations(ai, order, draft, info)) for _ in range(4)]
+    assert not any(verdict.passed for verdict in details)
+    assert [verdict.detail for verdict in details] == [
+        f"translation: {wrong}",
+        f"gloss: {meaning}",
+        f"option 2 (en): It names another rule.; translation: {wrong}; gloss: {meaning}",
+        "translation: the checker did not say what is wrong",
+    ]
 
 
 async def test_a_flag_fails_and_the_detail_names_the_option_and_the_language(content):
