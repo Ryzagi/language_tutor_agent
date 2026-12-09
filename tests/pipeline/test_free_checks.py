@@ -10,7 +10,7 @@ from coach.content.demo import demo_exercises, demo_themes
 from coach.content.model import Exercise, ExerciseKind
 from coach.engine.levels import Level
 from coach.pipeline.candidate import GAP, CandidateDraft, OptionDraft, normalise
-from coach.pipeline.free_checks import LIMITS, faults
+from coach.pipeline.free_checks import CODES, LIMITS, faults
 from coach.pipeline.orders import Order
 from tests.pipeline.samples import draft_for, info_with_notes, order_for
 
@@ -121,6 +121,10 @@ def test_each_fault_is_found_and_named(content, code, kind, spoil, also):
 
 def test_every_code_of_the_table_has_a_spoil():
     assert {code for code, *_rest in SPOILS} == set(TABLE)
+
+
+def test_the_codes_the_module_lists_are_the_table_s_in_its_order():
+    assert CODES == TABLE
 
 
 def test_an_english_explanation_may_quote_russian_but_not_be_russian(content):

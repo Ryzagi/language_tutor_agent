@@ -17,6 +17,21 @@ from coach.pipeline.orders import Order
 LIMITS: Mapping[str, int] = MappingProxyType(
     {"sentence": 160, "button": 20, "long_option": 90, "why": 240, "gloss": 80, "translation": 200}
 )
+CODES: tuple[str, ...] = (  # every fault code ``faults`` can return, in the order of its rules
+    "empty",
+    "options-count",
+    "one-right",
+    "distinct",
+    "tags",
+    "gap",
+    "full",
+    "script",
+    "dash",
+    "length",
+    "translation",
+    "gloss",
+    "duplicate",
+)
 _GAP_KINDS = frozenset({ExerciseKind.FILL_GAP, ExerciseKind.PICK_WORD})
 _MEANING = " — "  # between a pick_meaning sentence and its meaning, and between a glossed word and its meaning
 _LONG_DASHES = ("—", "–")  # never in English text (founder, 2026-12-08)
@@ -27,7 +42,8 @@ _UNDERSCORES = re.compile("_+")  # a run of any length counts as a gap, so a gap
 
 def faults(order: Order, draft: CandidateDraft, info: ThemeInfo, taken: Collection[str]) -> list[str]:
     """The codes of every rule ``draft`` breaks as the exercise ``order`` asks for on the theme of ``info``, in the
-    order of the rules below; empty when it breaks none. ``taken`` holds the sentences in stock, normalised.
+    order of the rules below, which is that of ``CODES``; empty when it breaks none. ``taken`` holds the sentences in
+    stock, normalised.
 
     - empty: no sentence, full sentence, option text or explanation line is blank.
     - options-count: as many options as the order asks for.
@@ -62,7 +78,7 @@ def faults(order: Order, draft: CandidateDraft, info: ThemeInfo, taken: Collecti
         "gloss": _gloss_holds(draft.gloss),
         "duplicate": normalise(draft.full_sentence) not in taken,
     }
-    return [code for code, held in holds.items() if not held]
+    return [code for code in CODES if not holds[code]]
 
 
 def _cyrillic(text: str) -> int:

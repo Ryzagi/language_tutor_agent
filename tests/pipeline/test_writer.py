@@ -1,0 +1,274 @@
+"""The writer turns an order into a candidate exercise: what it is told, and the one call that asks for it."""
+
+from collections.abc import Sequence
+from dataclasses import replace
+
+import pytest
+
+from coach.ai.api import AiError, AiRefused, Reply, Step, Usage
+from coach.content.model import INTERESTS, ExerciseKind, ThemeInfo
+from coach.engine.levels import Level
+from coach.pipeline.candidate import GAP, CandidateDraft, OptionDraft
+from coach.pipeline.free_checks import CODES, LIMITS
+from coach.pipeline.orders import Order
+from coach.pipeline.writer import (
+    BOTH_FINE_RULE,
+    FAULT_ADVICE,
+    INTEREST_BRIEF,
+    KIND_RULES,
+    WRITE_INSTRUCTIONS,
+    write,
+    write_prompt,
+)
+from tests.pipeline.fake_ai import ScriptedAi
+from tests.pipeline.samples import draft_for, info_with_notes, notes_for, order_for
+
+EASY = "a1-present-simple"  # A1: three options and a translation
+THEME = "b1-present-perfect"  # B1: four options and no translation; its rule card has a pattern and a trap
+NO_PATTERN = "b1-perfect-or-past"  # its rule card has no pattern
+GAP_KINDS = (ExerciseKind.FILL_GAP, ExerciseKind.PICK_WORD)
+LONG_DASHES = ("—", "–")
+ASKED = "translation_ru: the Russian translation of"
+FORBIDDEN = "translation_ru: null"
+
+
+def told(order: Order, info: ThemeInfo, avoid: Sequence[str] = (), feedback: Sequence[str] = ()) -> str:
+    """Everything the writer reads for ``order``: the instructions, then the prompt."""
+    return WRITE_INSTRUCTIONS + "\n" + write_prompt(order, info, avoid, feedback)
+
+
+def test_the_prompt_holds_the_ordered_mistakes_and_not_the_others(content):
+    notes = notes_for(content, THEME)
+    mistakes = tuple(  # each reason from Russian its own, so that one left out could be told from those ordered
+        m if m.from_russian is None else replace(m, from_russian=f"В русском «{m.tag}» устроено иначе.")
+        for m in notes.mistakes
+    )
+    info = info_with_notes(content, THEME, mistakes=mistakes)
+    left_out = mistakes[1]
+    ordered = (mistakes[0], *mistakes[2:])
+    assert left_out.from_russian is not None and {m.from_russian is None for m in ordered} == {True, False}
+    order = order_for(info, mistakes=tuple(m.tag for m in ordered))
+    prompt = write_prompt(order, info)
+    lines = prompt.splitlines()
+    for number, mistake in enumerate(ordered, 1):
+        assert f"{number}. tag: {mistake.tag}" in lines
+        assert all(text in prompt for text in (mistake.what_en, mistake.what_ru, mistake.wrong, mistake.right))
+        assert mistake.from_russian is None or mistake.from_russian in prompt
+    for text in (left_out.tag, left_out.what_ru, left_out.what_en, left_out.wrong, left_out.right):
+        assert text not in told(order, info), text
+    assert left_out.from_russian not in told(order, info)
+
+
+def test_a_mistake_not_carried_over_from_russian_is_given_no_russian_reason(content):
+    info = info_with_notes(content, THEME)
+    assert info.notes is not None and info.notes.mistakes[0].from_russian is None
+    prompt = write_prompt(order_for(info), info)
+    assert "not carried over from Russian" in prompt and "None" not in prompt
+
+
+@pytest.mark.parametrize("kind", list(ExerciseKind))
+def test_the_prompt_holds_the_theme_the_kind_and_the_number_of_options(content, kind):
+    info = info_with_notes(content, THEME)
+    assert info.notes is not None
+    order = order_for(info, kind)
+    prompt = write_prompt(order, info)
+    lines = prompt.splitlines()
+    assert f"Theme: {info.title_en}" in lines and "Level: B1" in prompt and "Russian speaker" in prompt
+    assert info.notes.tests in prompt
+    assert f"Kind: {kind}" in lines and KIND_RULES[kind] in prompt
+    assert not any(rule in prompt for other, rule in KIND_RULES.items() if other != kind)
+    assert any(line.startswith("Options: 4,") for line in lines)
+    easy = info_with_notes(content, EASY)
+    assert any(line.startswith("Options: 3,") for line in write_prompt(order_for(easy, kind), easy).splitlines())
+
+
+def test_the_prompt_holds_the_rule_card_s_rule_and_not_its_trap(content):
+    info = info_with_notes(content, THEME)
+    card = info.rule_card_ru
+    prompt = write_prompt(order_for(info), info)
+    assert card.summary in prompt and card.pattern is not None and card.pattern in prompt
+    assert card.trap is not None and card.trap not in prompt  # the trap may be a mistake that was not ordered
+    bare = info_with_notes(content, NO_PATTERN)
+    assert bare.rule_card_ru.pattern is None
+    plain = write_prompt(order_for(bare), bare)
+    assert "Pattern:" not in plain and "None" not in plain
+
+
+def test_american_and_british_forms_are_protected(content):
+    variants = ("I got / I have gotten", "at the weekend / on the weekend (British / American)")
+    info = info_with_notes(content, THEME, both_fine=variants)
+    lines = write_prompt(order_for(info), info).splitlines()
+    assert BOTH_FINE_RULE in WRITE_INSTRUCTIONS
+    assert all(f"- {variant}" in lines for variant in variants)
+    bare = info_with_notes(content, THEME, both_fine=())
+    assert "the notes name none" in write_prompt(order_for(bare), bare)
+
+
+def test_a_contrast_order_names_the_contrast_forms_and_another_order_does_not(content):
+    forms = ("the past continuous", "used to + verb")
+    info = info_with_notes(content, THEME, contrast=forms)
+    contrast = write_prompt(order_for(info, contrast=True), info)
+    assert all(f"- {form}" in contrast.splitlines() for form in forms) and "Contrast:" in contrast
+    plain = told(order_for(info), info)
+    assert not any(form in plain for form in forms) and "Contrast:" not in plain
+
+
+@pytest.mark.parametrize("interest", INTERESTS)
+def test_the_interest_is_briefed(content, interest):
+    info = info_with_notes(content, THEME)
+    assert f"Interest: {INTEREST_BRIEF[interest]}." in write_prompt(order_for(info, interest=interest), info)
+
+
+def test_up_to_a2_the_interest_shows_its_everyday_side(content):
+    for level, everyday in [(Level.A0, True), (Level.A1, True), (Level.A2, True), (Level.B1, False), (Level.C2, False)]:
+        info = info_with_notes(content, THEME, level=level)
+        assert ("everyday side" in told(order_for(info, interest="lol"), info)) is everyday, level
+    assert "slang" in WRITE_INSTRUCTIONS and "specialist terms" in WRITE_INSTRUCTIONS
+
+
+def test_medicine_states_nothing_medical_as_fact(content):
+    info = info_with_notes(content, THEME)
+    for interest in INTERESTS:
+        text = told(order_for(info, interest=interest), info)
+        assert ("dosage" in text) is (interest == "medicine"), interest
+    prompt = write_prompt(order_for(info, interest="medicine"), info)
+    assert all(word in prompt for word in ("diagnosis", "treatment", "as fact"))
+
+
+def test_the_translation_is_asked_for_at_a1_and_forbidden_at_b1(content):
+    a1 = info_with_notes(content, EASY)
+    b1 = info_with_notes(content, THEME)
+    assert (a1.theme.level, b1.theme.level) == (Level.A1, Level.B1)
+    asked = write_prompt(order_for(a1), a1)
+    assert ASKED in asked and FORBIDDEN not in asked and f"at most {LIMITS['translation']} characters" in asked
+    forbidden = write_prompt(order_for(b1), b1)
+    assert FORBIDDEN in forbidden and ASKED not in forbidden
+    for level, translated in [(Level.A0, True), (Level.A2, False)]:  # the theme's level decides: A1 is the last
+        info = info_with_notes(content, THEME, level=level)
+        assert (ASKED in write_prompt(order_for(info), info)) is translated, level
+    reply = write_prompt(order_for(a1, ExerciseKind.PICK_REPLY), a1)
+    assert "the remark and the right reply" in reply  # a reply is translated with the remark it answers
+
+
+def test_the_long_dash_is_forbidden_in_english():
+    assert all(f'"{dash}"' in WRITE_INSTRUCTIONS for dash in LONG_DASHES)
+    assert "English text never holds a long dash" in WRITE_INSTRUCTIONS
+
+
+def test_the_writer_is_told_every_rule_the_free_checks_hold(content):
+    """What the free checks refuse, the writer was told: the instructions and the kind's rule state each rule."""
+    easy = info_with_notes(content, EASY)
+    everything = told(order_for(easy), easy) + "".join(KIND_RULES.values())
+    assert all(f"at most {limit} characters" in everything for limit in LIMITS.values())
+    for kind, rule in KIND_RULES.items():
+        assert "full_sentence" in rule and "character for character" in rule, kind
+        gap = kind in GAP_KINDS
+        assert (GAP in rule) is gap and ("no gap and no underscore" in rule) is not gap, kind
+        assert f"at most {LIMITS['button'] if gap else LIMITS['long_option']} characters" in rule, kind
+    assert " — " in KIND_RULES[ExerciseKind.PICK_MEANING]
+    for fact in [
+        "Russian-speaking",
+        "Cyrillic",
+        "Latin",
+        "«",
+        "blind",
+        "exactly one wrong option",
+        "letter case",
+        "word — значение",
+        *CandidateDraft.model_fields,
+        *OptionDraft.model_fields,
+    ]:
+        assert fact in WRITE_INSTRUCTIONS, fact
+
+
+def test_sentences_to_avoid_and_feedback_are_passed_on(content):
+    info = info_with_notes(content, THEME)
+    order = order_for(info)
+    plain = write_prompt(order, info)
+    avoid = ["She has lost her keys again.", "I have never been to Paris."]
+    feedback = ["the solver picked 'ate' both times", "pairwise: 'have ate' fits as well as 'have eaten'"]
+    sent_back = write_prompt(order, info, avoid, feedback)
+    assert sent_back.startswith(plain)
+    tail = sent_back[len(plain) :].splitlines()
+    assert all(f"- {line}" in tail for line in [*avoid, *feedback])
+    for heading, given in [("already written", avoid), ("previous attempt", feedback)]:
+        assert heading in "\n".join(tail) and heading not in plain, heading
+    assert "previous attempt" not in write_prompt(order, info, avoid=avoid)
+    assert "already written" not in write_prompt(order, info, feedback=feedback)
+
+
+def test_a_fault_code_in_the_feedback_comes_with_its_advice_and_other_lines_as_they_are(content):
+    info = info_with_notes(content, THEME)
+    other = "solve: the solver picked 'ate' both times"
+    lines = write_prompt(order_for(info), info, feedback=[*FAULT_ADVICE, other]).splitlines()
+    assert all(f"- {code}: {advice}" in lines for code, advice in FAULT_ADVICE.items())
+    assert f"- {other}" in lines
+    assert not any(f"- {code}" in lines for code in FAULT_ADVICE)  # never a bare code
+
+
+def test_every_fault_code_of_the_free_checks_has_its_advice():
+    assert set(FAULT_ADVICE) == {*CODES, "refused"}
+    for code, advice in FAULT_ADVICE.items():
+        assert advice[0].isupper() and advice.endswith(".") and "\n" not in advice, code
+
+
+def test_every_interest_and_every_kind_has_its_line():
+    assert dict(INTEREST_BRIEF) == {
+        "general": "everyday life",
+        "lol": "the game League of Legends",
+        "overwatch": "the game Overwatch",
+        "medicine": "medicine and health care",
+        "tech": "software and tech work",
+        "interviews": "job interviews",
+    }
+    assert set(INTEREST_BRIEF) == set(INTERESTS)
+    assert set(KIND_RULES) == set(ExerciseKind)
+
+
+async def test_write_asks_the_writer_step_for_a_candidate(content):
+    info = info_with_notes(content, THEME)
+    order = order_for(info)
+    draft = draft_for(order, info)
+    ai = ScriptedAi(usage=Usage(300, 120, 40), model="gpt-writer")
+    ai.push(Step.WRITE, draft)
+    reply = await write(ai, order, info, ["I have never been to Paris."], ["full"])
+    assert reply == Reply(draft, Usage(300, 120, 40), "gpt-writer") and reply.parsed is draft
+    [call] = ai.calls
+    assert call.step == Step.WRITE and call.schema is CandidateDraft
+    assert call.instructions == WRITE_INSTRUCTIONS
+    assert call.prompt == write_prompt(order, info, ["I have never been to Paris."], ["full"])
+
+
+@pytest.mark.parametrize(
+    "error", [AiRefused("the answer does not fit CandidateDraft"), AiError("busy", retryable=True)]
+)
+async def test_an_ai_error_passes_through(content, error):
+    info = info_with_notes(content, THEME)
+    ai = ScriptedAi()
+    ai.push(Step.WRITE, error)
+    with pytest.raises(AiError) as raised:
+        await write(ai, order_for(info), info)
+    assert raised.value is error and len(ai.calls) == 1
+
+
+UNFIT = {
+    "a theme without notes": lambda info, order: (replace(info, notes=None), order),
+    "another theme": lambda info, order: (info, replace(order, theme_id="a1-present-simple")),
+    "a mistake the notes do not hold": lambda info, order: (info, replace(order, mistakes=("no-such-tag",))),
+    "a contrast with no contrast form": lambda info, order: (
+        replace(info, notes=replace(info.notes, contrast=())),
+        replace(order, contrast=True),
+    ),
+}
+
+
+@pytest.mark.parametrize("unfit", list(UNFIT))
+async def test_an_order_the_notes_cannot_serve_is_refused_before_any_call(content, unfit):
+    info = info_with_notes(content, THEME)
+    info, order = UNFIT[unfit](info, order_for(info))
+    with pytest.raises(ValueError, match=THEME):
+        write_prompt(order, info)
+    ai = ScriptedAi()
+    with pytest.raises(ValueError):
+        await write(ai, order, info)
+    assert ai.calls == []
