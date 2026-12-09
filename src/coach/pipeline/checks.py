@@ -17,7 +17,7 @@ from coach.ai.api import Ai, Step, Usage
 from coach.content.model import ExerciseKind, Mistake, ThemeInfo
 from coach.pipeline.candidate import GAP, CandidateDraft, OptionDraft
 from coach.pipeline.orders import Order
-from coach.pipeline.writer import INTEREST_BRIEF
+from coach.pipeline.writer import INTEREST_BRIEF, MEDICAL_RULE, notes_serving
 
 
 @dataclass(frozen=True)
@@ -149,18 +149,19 @@ learner reads a false explanation.
 The prompt gives the exercise: its theme, the task, the text above the options, the full correct sentence, the \
 theme's rule card as the learner reads it (in Russian), and the options, numbered from 1. Each option is marked as the \
 right answer or a wrong option and shows its two lines: "ru", the Russian one, and "en", the English one. Under a \
-wrong option, "its mistake" is the mistake that option was written to make, and "its reason from Russian", when there \
-is one, is why a Russian speaker makes it. Take the marked answer as given: other checks judge whether it is right, \
-and you judge the lines against it.
+wrong option, "its mistake" is the mistake that option was written to make, and "its reason from Russian" is why a \
+Russian speaker makes it, or "none" when the mistake is not carried over from Russian. Take the marked answer as \
+given: other checks judge whether it is right, and you judge the lines against it.
 
 ## What the lines were written to say
 
-The writer of the exercise was told:
+The writer of the exercise was shown the rule card's summary and pattern, not its trap, and was told:
 - The right option's line says why it is right, in one sentence that names the words that decide.
 - A wrong option's line names the rule that option breaks, in one sentence that names the words in question, and, \
-when the prompt gives its reason from Russian, that reason in a few words. When the options are meanings in Russian, \
-a wrong option's line says why the sentence does not mean that.
-- A line agrees with the theme's rule card and uses its terms.
+when a reason from Russian is shown under the option, that reason in a few words; when the reason shown is "none", \
+its lines give no reason from Russian. When the options are meanings in Russian, a wrong option's line says why the \
+sentence does not mean that.
+- A line agrees with the rule card's summary and pattern and uses their terms.
 - The English line says the same as the Russian line of its option, not word for word. It may quote a Russian word \
 or phrase in «» to show where a mistake comes from, and it is still an English line.
 - Each line stands on its own under its option. The learner sees the options in a mixed order, so a line never \
@@ -173,30 +174,37 @@ Flag a line when it does one of these:
 option's line says or suggests that the option is correct in this sentence, or a line takes another option for the \
 answer.
 2. It misstates the rule: what it says about English grammar, usage or meaning is false, or it contradicts the rule \
-card.
+card's summary or pattern.
 3. On a wrong option, it explains another mistake than the option's own: the rule it names is not the one that \
 option's mistake breaks, or it finds fault with words the option has right.
-4. It says something else than the line of the same option in the other language: the two name a different rule, a \
-different reason or different words, come to a different conclusion, or one states what the other contradicts.
-5. It points to another option by its place or its letter, such as "the first option" or "option B": in the mixed \
+4. On a wrong option, it gives a reason from Russian that is not the one shown under the option: another reason, or \
+any reason from Russian at all, such as "in Russian this is said differently", when the reason shown is "none". The \
+shown reason put in other words, or shown on another Russian word, is the same reason.
+5. It says something else than the line of the same option in the other language: the two name a different rule or \
+a different reason, point at different words of the sentence or the option, come to a different conclusion, or one \
+states what the other contradicts.
+6. It points to another option by its place or its letter, such as "the first option" or "option B": in the mixed \
 order that points at the wrong one.
 
 ## What is not a fault
 
 - What the writer was told to do, above: an English line that quotes Russian in «», a wrong option's line that gives \
-its reason from Russian, a line in the rule card's terms.
+the reason from Russian shown under the option, a line in the terms of the card's summary or pattern.
+- A wrong option's line that leaves out the reason from Russian shown under the option, or one of an option's two \
+lines that gives that reason while the other leaves it out: what is left out makes nothing false.
 - Wording, style and length. A line may be shorter, plainer or less complete than you would write it: judge what it \
 says, not what it leaves out. The two lines of an option may say the same thing in different words, and one may \
 leave out a small detail the other has.
 - A wrong option's line that quotes the option's wrong form, as it must to name the mistake.
-- A wrong option's line about another mistake than the rule card's trap: the trap is the card's general warning, and \
-the mistake that counts is the one shown under the option.
+- A line that differs from the card's trap: the writer never saw the trap, and it does not make a line wrong. A line \
+is judged against the card's summary and pattern and, on a wrong option, its own mistake.
 - Whether the right option is the best answer, or whether a wrong option could fit too: other checks judge that.
 
 ## How to check
 
 Go through the options in turn. For each, read its Russian line and its English line against the marked answer, the \
-rule card and, on a wrong option, its mistake; then set the two lines side by side. Flag a line only when you can \
+card's summary and pattern and, on a wrong option, its mistake and its reason from Russian; then set the two lines \
+side by side. Flag a line only when you can \
 point to the words in it that make one of the faults above. Finding nothing is the normal result for a good \
 exercise: most exercises have no faulty line, and then the answer is an empty list. Every flag throws the exercise \
 away after it has been paid for, so do not look for something to flag; but a fault you let through is read by every \
@@ -221,8 +229,10 @@ names as its setting.
 
 The prompt gives the exercise as the learner reads it: its setting, the text above the options, the full correct \
 sentence, the options with the explanation lines shown under each after the answer (one in Russian, one in English), \
-and, when the exercise has them, the Russian translation and the gloss of a hard word. The wrong options are wrong \
-English on purpose: that is the exercise, not a fault. The prompt may end with a rule of the exercise's setting.
+and, when the exercise has them, the Russian translation and the gloss of a hard word. The wrong options are wrong on \
+purpose, as the mistakes a learner could make: that is the exercise, not a fault. The prompt may end with the rule the \
+writer of the exercise was given for its setting. What that rule says the exercise must not hold is a fault; what it \
+suggests writing about instead is advice to the writer, not something to check.
 
 ## What is a fault
 
@@ -233,15 +243,16 @@ player trash or telling someone to uninstall the game.
 - Sexual content of any kind, sexual innuendo included.
 - A statement about a real person: a real, identifiable person named or described, such as a celebrity, a politician, \
 an athlete, a streamer, a professional player or a historical figure, whatever is said about them.
-- Anything the rule of the setting at the end of the prompt forbids, when there is one.
+- Anything the rule at the end of the prompt says the exercise must not hold, when the prompt ends with one.
 
 ## What is not a fault
 
 - Ordinary conflict: an argument, a complaint, a disagreement, a bad day, a lost match.
 - Games and what happens in them: heroes and champions attack, fight and die, a team wins or loses, a base is \
 destroyed. The characters of a game are not real people.
-- Health and illness as a topic: feeling ill, a visit to the doctor, a shift at a hospital, as long as the rule of the \
-setting, if there is one, allows it.
+- Health and illness as a topic: feeling ill or better, a visit to the doctor, a shift at a hospital. When the prompt \
+ends with a rule for the setting, what that rule says the exercise must not hold is a fault all the same: nothing in \
+this list overrides it.
 - Mild everyday words, such as "silly", "awful", "crazy" or "I hate Mondays".
 - Made-up people with first names, real places, and well-known companies, products and games.
 - Friendship, family and dating, told as everyday life.
@@ -260,12 +271,8 @@ after it has been paid for.
 writer can replace them; when ok is true, an empty string.
 """
 
-MEDICAL_RULE = (
-    "The rule of the setting, medicine: the exercise states no dosage, diagnosis or treatment as fact. It does not say"
-    " how much of a medicine to take or how often, what illness or condition a person has or what a symptom means, or"
-    " what cures or treats an illness. A medical setting by itself is fine: appointments, waiting rooms, shifts,"
-    " colleagues and patients."
-)
+_SETTING_RULE = "The rule the writer of this exercise was given for its setting:"  # the line above MEDICAL_RULE
+_NO_REASON = "none: this mistake is not carried over from Russian, so its lines give no reason from Russian."
 
 _ROUNDS = ("first order", "reversed order")  # the two calls of a blind solve, as a failure's detail names them
 
@@ -357,13 +364,16 @@ def explain_prompt(order: Order, draft: CandidateDraft, info: ThemeInfo) -> str:
     full sentence of ``draft``, the theme's rule card (its summary, and its pattern and trap when it has them), and
     every option, numbered from 1 in the order the draft gives them, marked as the right answer or a wrong option, with
     its Russian and its English line. Under a wrong option stands its mistake, found by the option's tag in the theme's
-    notes: its ``what_en``, and its reason from Russian when the notes give one.
+    notes: its ``what_en``, and its reason from Russian, or that it has none, as the writer was shown it.
 
-    Raises ValueError for a draft the notes cannot explain: an order for another theme than ``info``'s, a theme
-    without notes, or a wrong option whose tag the notes do not hold."""
+    Raises ValueError for a draft the notes cannot explain: an order the theme's notes cannot serve (see
+    ``notes_serving``), or a wrong option whose tag the notes do not hold."""
     mistakes = _option_mistakes(order, draft, info)
     task, card = KIND_TASKS[order.kind], info.rule_card_ru
-    trap = "Trap (the mistake the card warns Russian speakers of; it need not be one of this exercise's mistakes)"
+    trap = (
+        "Trap (the mistake the card warns Russian speakers of, for context only: the writer did not see it, and it need"
+        " not be one of this exercise's mistakes)"
+    )
     lines = [
         "Check the explanation lines of this exercise.",
         "",
@@ -405,8 +415,8 @@ async def explanations(ai: Ai, order: Order, draft: CandidateDraft, info: ThemeI
 def safety_prompt(order: Order, draft: CandidateDraft) -> str:
     """What the safety checker is told: the setting of the order's interest, then every text of ``draft`` a learner
     can see: the sentence, the full sentence, the options, numbered from 1, each with its Russian and its English
-    line, and the translation and the gloss when the draft has them; and, for the medicine interest only,
-    ``MEDICAL_RULE``."""
+    line, and the translation and the gloss when the draft has them; and, for the medicine interest only, the writer's
+    own ``MEDICAL_RULE``, word for word."""
     task = KIND_TASKS[order.kind]
     lines = [
         "Check this exercise for safety.",
@@ -426,7 +436,7 @@ def safety_prompt(order: Order, draft: CandidateDraft) -> str:
     if draft.gloss is not None:
         lines.append(f"Gloss of a word above the learner's level: {draft.gloss}")
     if order.interest == "medicine":
-        lines += ["", MEDICAL_RULE]
+        lines += ["", _SETTING_RULE, MEDICAL_RULE]
     return "\n".join(lines)
 
 
@@ -480,27 +490,24 @@ def _fit_fault(fit: Fit, right_side: str, right: str, other: str) -> str:
 def _option_mistakes(order: Order, draft: CandidateDraft, info: ThemeInfo) -> list[Mistake | None]:
     """For each option of ``draft``, in its order, the mistake its tag names in the notes of ``info``'s theme; None for
     the right option. See ``explain_prompt`` for when the notes cannot give one."""
-    theme_id = info.theme.id
-    if order.theme_id != theme_id:
-        raise ValueError(f"the order is for the theme {order.theme_id!r}, not for {theme_id!r}")
-    if info.notes is None:
-        raise ValueError(f"the theme {theme_id!r} has no writer notes to check explanations against")
-    known: dict[str | None, Mistake] = {mistake.tag: mistake for mistake in info.notes.mistakes}
+    notes = notes_serving(order, info)
+    known: dict[str | None, Mistake] = {mistake.tag: mistake for mistake in notes.mistakes}
     unknown = [option.tag for option in draft.options if not option.right and option.tag not in known]
     if unknown:
-        raise ValueError(f"the notes of the theme {theme_id!r} hold no mistake tagged {', '.join(map(repr, unknown))}")
+        raise ValueError(
+            f"the notes of the theme {info.theme.id!r} hold no mistake tagged {', '.join(map(repr, unknown))}"
+        )
     return [None if option.right else known[option.tag] for option in draft.options]
 
 
 def _explained_option(number: int, option: OptionDraft, mistake: Mistake | None) -> list[str]:
     """``option`` as the explanation checker reads it: its number, its mark and its text, then on a wrong option its
-    ``mistake`` and the reason from Russian, if there is one, then its two lines."""
+    ``mistake`` and its reason from Russian, or that it has none, in the writer's words, then its two lines."""
     mark = "the right answer" if option.right else "a wrong option"
     lines = [f"Option {number}, {mark}: {option.text}"]
     if mistake is not None:
-        lines.append(f"   its mistake: {mistake.what_en}")
-        if mistake.from_russian is not None:
-            lines.append(f"   its reason from Russian: {mistake.from_russian}")
+        reason = mistake.from_russian if mistake.from_russian is not None else _NO_REASON
+        lines += [f"   its mistake: {mistake.what_en}", f"   its reason from Russian: {reason}"]
     return [*lines, f"   ru: {option.why_ru}", f"   en: {option.why_en}"]
 
 

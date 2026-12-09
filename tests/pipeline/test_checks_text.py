@@ -11,7 +11,6 @@ from coach.pipeline.candidate import CandidateDraft, OptionDraft
 from coach.pipeline.checks import (
     EXPLAIN_INSTRUCTIONS,
     KIND_TASKS,
-    MEDICAL_RULE,
     SAFETY_INSTRUCTIONS,
     Flag,
     Flags,
@@ -23,7 +22,7 @@ from coach.pipeline.checks import (
     safety_prompt,
 )
 from coach.pipeline.orders import Order
-from coach.pipeline.writer import INTEREST_BRIEF
+from coach.pipeline.writer import INTEREST_BRIEF, MEDICAL_RULE, write_prompt
 from tests.pipeline.fake_ai import ScriptedAi
 from tests.pipeline.samples import draft_for, info_with_notes, order_for
 
@@ -102,7 +101,9 @@ def test_the_explanation_prompt_holds_the_rule_card_and_each_wrong_option_s_mist
     assert info.title_en in prompt
     mistakes = {mistake.tag: mistake for mistake in info.notes.mistakes}
     found = blocks(prompt)
-    reasons = set()
+    # the writer's prompt gives each mistake's reason from Russian, or says it has none: the checker reads the same words
+    writer_reasons = re.findall(r"^   reason from Russian: (.+)$", write_prompt(order, info), flags=re.MULTILINE)
+    reasons = []
     for number, option in enumerate(draft.options, 1):
         block = found[number]
         if option.right:
@@ -111,13 +112,16 @@ def test_the_explanation_prompt_holds_the_rule_card_and_each_wrong_option_s_mist
         assert option.tag is not None
         mistake = mistakes[option.tag]
         assert f"   its mistake: {mistake.what_en}" in block
-        reason = f"   its reason from Russian: {mistake.from_russian}"
+        [reason] = [
+            line.removeprefix("   its reason from Russian: ") for line in block if "reason from Russian" in line
+        ]
         if mistake.from_russian is not None:
-            assert reason in block
+            assert reason == mistake.from_russian
         else:
-            assert not any("reason from Russian" in line for line in block)
-        reasons.add(mistake.from_russian is None)
-    assert reasons == {True, False}  # a wrong option with a reason from Russian and one without
+            assert reason.startswith("none: ") and "not carried over from Russian" in reason
+        reasons.append(reason)
+    assert reasons == writer_reasons  # the draft gives its wrong options in the order's order: word for word
+    assert {mistakes[tag].from_russian is None for tag in order.mistakes} == {True, False}  # both cases are seen
     left_out = [m for m in info.notes.mistakes if m.tag not in order.mistakes]
     assert left_out and all(m.what_en not in prompt for m in left_out)  # only the mistakes of the options are shown
     bare = replace(info, rule_card_ru=replace(card, pattern=None, trap=None))
@@ -180,11 +184,14 @@ async def test_a_draft_the_notes_cannot_explain_is_refused_before_any_call(conte
         update={"options": [*draft.options[:-1], draft.options[-1].model_copy(update={"tag": None})]}
     )
     other = info_with_notes(content, EASY)
+    assert info.notes is not None
     cases = [
         (order, stray, info),  # a wrong option whose tag the notes do not hold
         (order, untagged, info),  # a wrong option with no tag
         (order, draft, replace(info, notes=None)),  # a theme without notes
         (order, draft, other),  # the notes of another theme than the order's
+        (replace(order, mistakes=("not-a-tag", *order.mistakes[1:])), draft, info),  # an order the notes cannot serve
+        (replace(order, contrast=True), draft, replace(info, notes=replace(info.notes, contrast=()))),  # nor this one
     ]
     ai = ScriptedAi()
     for unfit_order, unfit_draft, unfit_info in cases:
@@ -192,14 +199,20 @@ async def test_a_draft_the_notes_cannot_explain_is_refused_before_any_call(conte
             explain_prompt(unfit_order, unfit_draft, unfit_info)
         with pytest.raises(ValueError):
             await explanations(ai, unfit_order, unfit_draft, unfit_info)
+        if unfit_draft is draft:  # the order itself is unfit: the writer refuses it with the same guard
+            with pytest.raises(ValueError):
+                write_prompt(unfit_order, unfit_info)
     assert ai.calls == []
 
 
 @pytest.mark.parametrize("interest", INTERESTS)
 def test_the_safety_prompt_names_the_medical_rule_only_for_medicine(content, interest):
-    _info, order, draft = sample(content)
-    prompt = safety_prompt(replace(order, interest=interest), draft)
+    info, order, draft = sample(content)
+    order = replace(order, interest=interest)
+    prompt = safety_prompt(order, draft)
     assert (MEDICAL_RULE in prompt) == (interest == "medicine")
+    assert (MEDICAL_RULE in write_prompt(order, info)) == (interest == "medicine")  # the writer's rule, word for word
+    assert MEDICAL_RULE not in SAFETY_INSTRUCTIONS
     assert INTEREST_BRIEF[interest] in prompt
     for word in ("dosage", "diagnosis", "treatment"):
         assert word in MEDICAL_RULE and word not in SAFETY_INSTRUCTIONS
@@ -284,8 +297,14 @@ def test_the_instructions_say_finding_nothing_is_normal_and_what_counts():
     # the explanation checker does not flag what the writer was told to do
     for allowed in ("«»", "word for word", "rule card", "reason from Russian", "by its place or its letter"):
         assert allowed in EXPLAIN_INSTRUCTIONS, allowed
+    # nor holds a line to what the writer never saw, and a reason from Russian where the notes give none is a fault
+    assert "the writer never saw the trap" in EXPLAIN_INSTRUCTIONS
+    assert 'Russian at all, such as "in Russian this is said differently", when the reason shown is "none"' in (
+        EXPLAIN_INSTRUCTIONS
+    )
     # the safety checker knows its audience, what counts and what does not
     for fact in ("teenagers and adults", "slang", "insult", "sexual", "real person", "illness", "games"):
         assert fact in SAFETY_INSTRUCTIONS, fact
+    assert "wrong on purpose" in SAFETY_INSTRUCTIONS and "wrong English on purpose" not in SAFETY_INSTRUCTIONS
     for text in (EXPLAIN_INSTRUCTIONS, SAFETY_INSTRUCTIONS, MEDICAL_RULE):
         assert not any(dash in text for dash in LONG_DASHES)

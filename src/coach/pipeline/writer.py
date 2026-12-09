@@ -26,6 +26,13 @@ INTEREST_BRIEF: Mapping[str, str] = MappingProxyType(
         "interviews": "job interviews",
     }
 )
+# what the medicine interest may not hold: the writer's prompt and the safety checker's prompt both print it, so that
+# the checker holds an exercise to the rule its writer was given, word for word
+MEDICAL_RULE = (
+    "Medicine: nothing in the exercise states a dosage, a diagnosis or a treatment as fact: not how much of a medicine"
+    " to take, not what illness someone has, not what cures it. Build the situation around the people and the work"
+    " instead, such as appointments, waiting rooms, shifts, colleagues and patients."
+)
 
 _DASH_INSTEAD = "a comma, a semicolon, a colon or parentheses"  # not a spaced hyphen: that is the long dash again
 REFUSED = "refused"  # the feedback line of an attempt the writer declined or answered with nothing usable
@@ -113,12 +120,6 @@ _TRANSLATED: Mapping[ExerciseKind, str] = MappingProxyType(  # what translation_
 _NO_MEANING_TRANSLATION = (  # ruled 2026-12-09
     "translation_ru: null. A pick_meaning exercise has no translation at any level: its options are the Russian"
     " meanings, so a translation would give the answer away."
-)
-
-_MEDICINE = (
-    "Medicine: nothing in the exercise states a dosage, a diagnosis or a treatment as fact: not how much of a medicine"
-    " to take, not what illness someone has, not what cures it. Build the situation around the people and the work"
-    " instead, such as appointments, waiting rooms, shifts, colleagues and patients."
 )
 
 FAULT_ADVICE: Mapping[str, str] = MappingProxyType(  # each code of the free checks, and a refusal -> what to do
@@ -298,10 +299,8 @@ def write_prompt(order: Order, info: ThemeInfo, avoid: Sequence[str] = (), feedb
     kind ask for; then the sentences in ``avoid`` and the reasons in ``feedback``, if any, a fault code of
     ``FAULT_ADVICE`` with its advice.
 
-    Raises ValueError for an order the theme's notes cannot serve: a theme without notes or another theme than the
-    order's, a mistake the notes do not hold, or a contrast order none of whose mistakes is a contrast entry's tag or
-    that names a contrast entry with an empty form."""
-    notes = _notes_serving(order, info)
+    Raises ValueError for an order the theme's notes cannot serve (see ``notes_serving``)."""
+    notes = notes_serving(order, info)
     mistakes = {mistake.tag: mistake for mistake in notes.mistakes}
     level, card = info.theme.level, info.rule_card_ru
     lines = [
@@ -331,7 +330,7 @@ def write_prompt(order: Order, info: ThemeInfo, avoid: Sequence[str] = (), feedb
             if level <= Level.A2
             else []
         ),
-        *([_MEDICINE] if order.interest == "medicine" else []),
+        *([MEDICAL_RULE] if order.interest == "medicine" else []),
         "",
         _translation_line(order.kind, level),
     ]
@@ -363,8 +362,11 @@ async def write(
     return await ai.ask(Step.WRITE, WRITE_INSTRUCTIONS, prompt, CandidateDraft)
 
 
-def _notes_serving(order: Order, info: ThemeInfo) -> WriterNotes:
-    """The notes of ``info``'s theme, when they can serve ``order``; see ``write_prompt`` for when they cannot."""
+def notes_serving(order: Order, info: ThemeInfo) -> WriterNotes:
+    """The notes of ``info``'s theme, when they can serve ``order``: the writer writes from them, and the explanation
+    check reads its draft against them. Raises ValueError for an order they cannot serve: a theme without notes or
+    another theme than the order's, a mistake the notes do not hold, or a contrast order none of whose mistakes is a
+    contrast entry's tag or that names a contrast entry with an empty form."""
     theme_id = info.theme.id
     if order.theme_id != theme_id:
         raise ValueError(f"the order is for the theme {order.theme_id!r}, not for {theme_id!r}")
