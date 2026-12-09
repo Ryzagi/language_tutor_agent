@@ -44,7 +44,7 @@ from coach.store.pipeline import (
     record_spend,
     run_orders,
     spend_models,
-    taken_sentences,
+    stocked_exercises,
 )
 from tests.pipeline.samples import draft_for, info_with_notes, order_for
 from tests.shell.conftest import FIXTURE_PER_THEME, MIGRATIONS, T0, admin, make_learner
@@ -309,7 +309,7 @@ async def test_a_load_that_names_a_key_the_pipeline_holds_is_refused_and_writes_
         assert await rows(conn, everything) == rows_before
 
 
-async def test_taken_sentences_are_the_theme_s_exercises_as_written_the_newest_first(pool, content):
+async def test_the_stocked_exercises_are_the_theme_s_exercises_as_written_the_newest_first(pool, content):
     exercise = replace(written(content), full_sentence="  She  WALKS to work\tevery day!  ")
     reply = replace(
         written(content, key="w-3"), kind=ExerciseKind.PICK_REPLY, sentence="Do you walk?", full_sentence="Yes, I do."
@@ -323,8 +323,8 @@ async def test_taken_sentences_are_the_theme_s_exercises_as_written_the_newest_f
         await conn.execute(
             "update coach.exercise set status = 'hidden' where key = %s or id = %s", (fixture[0].key, exercise_id)
         )
-        taken = await taken_sentences(conn, THEME)
-        none = await taken_sentences(conn, "zz-no-such-theme")
+        taken = await stocked_exercises(conn, THEME)
+        none = await stocked_exercises(conn, "zz-no-such-theme")
     newest_first = [reply, exercise, *reversed(fixture)]  # hidden ones too, and not normalised
     assert taken == [Stocked(e.kind, e.sentence, e.full_sentence) for e in newest_first]
     assert taken[1].full_sentence == "  She  WALKS to work\tevery day!  "

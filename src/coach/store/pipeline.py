@@ -46,7 +46,7 @@ _LAST_ATTEMPT = (
     "select number, draft, faults, verdicts, accepted from coach.write_attempt where order_id = %s"
     " order by number desc limit 1"
 )
-_TAKEN = (
+_STOCKED = (
     "select kind, body ->> 'sentence' as sentence, body ->> 'full_sentence' as full_sentence from coach.exercise"
     " where theme_id = %s order by id desc"
 )
@@ -194,10 +194,12 @@ async def add_exercise(conn: Conn, exercise: Exercise, families: Mapping[str, st
     return exercise_id
 
 
-async def taken_sentences(conn: Conn, theme_id: str) -> list[Stocked]:
-    """Every exercise of the theme, live or hidden, whoever stored it, the newest first, as written: the duplicate rule
-    compares their ``stock_key``s, and a writer is shown those of its order's kind to avoid."""
-    found = await (await conn.execute(_TAKEN, (theme_id,))).fetchall()
+async def stocked_exercises(conn: Conn, theme_id: str) -> list[Stocked]:
+    """One ``Stocked`` for every exercise of the theme ``theme_id``, live or hidden, whoever stored it: its kind, its
+    sentence and its full sentence as they are stored, not normalised; the newest first, by id from the highest down;
+    empty for a theme with none. The duplicate rule compares their ``stock_key``s, and a writer is shown those of its
+    order's kind to avoid."""
+    found = await (await conn.execute(_STOCKED, (theme_id,))).fetchall()
     return [Stocked(ExerciseKind(row["kind"]), row["sentence"], row["full_sentence"]) for row in found]
 
 

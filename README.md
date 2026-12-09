@@ -113,10 +113,11 @@ PYTHONPATH=src uv run python -m coach.pipeline.pilot --themes a2-past-simple,a2-
   through a client of its own: what the same model checking its own writing misses. It must be another model than the
   writer's and the checker's, and it spends from what is left of `--max-usd`.
 - The report is printed on stdout and written as JSON to `--report` (default `pilot-<run>.json` in the working
-  directory, which git ignores): what became of each theme's orders, what failed the attempts, the tokens and cost of
-  every step, and the cost in three parts (notes, writing and checking, the second checker). `cost_per_accepted` is
-  the cost of writing and checking alone, shared among the accepted exercises: the notes are paid once for a theme,
-  and the second checker runs only in the pilot.
+  directory, which git ignores): what became of the orders and what failed the attempts, in a table by theme and
+  another by exercise kind, the tokens and cost of every step, and the cost in three parts (notes, writing and
+  checking, the second checker). `cost_per_accepted` is the cost of writing and checking alone, shared among the
+  accepted exercises: the notes are paid once for a theme, and the second checker runs only in the pilot. Every cost
+  is an upper estimate: cached input tokens are counted at the full input price, though OpenAI bills them for less.
 - It writes to the database of `COACH_DATABASE_URL` and refuses any host other than `127.0.0.1` or `localhost` unless
   it is given `--allow-remote`. It reads its settings as the other entry points do, so `COACH_BOT_TOKEN` must be set
   too, though it sends nothing to Telegram.

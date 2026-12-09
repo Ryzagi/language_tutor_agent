@@ -216,8 +216,8 @@ sentence is already in use. Every rule of this check is stated here or in the pr
 - A second model solves it blind, twice, with the options in different orders. It must pick the right option both \
 times and find no second option that fits.
 - The right option is set against each wrong option in turn, and the exercise fails when a wrong one fits too.
-- A model reads every explanation line against the answer and the rule, and checks that the Russian and the English \
-line of each option say the same.
+- A model reads every explanation line against the answer and the rule, checks that the Russian and the English line \
+of each option say the same, and reads the translation and the gloss against the sentence.
 - A safety check.
 
 ## A good exercise

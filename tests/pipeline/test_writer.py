@@ -247,6 +247,11 @@ def test_the_writer_is_told_every_rule_the_free_checks_hold(content):
         assert fact in WRITE_INSTRUCTIONS, fact
 
 
+def test_the_writer_is_told_that_the_explanation_check_reads_the_translation_and_the_gloss():
+    explained = next(line for line in WRITE_INSTRUCTIONS.splitlines() if line.startswith("- A model reads every"))
+    assert "explanation line" in explained and "the translation and the gloss against the sentence" in explained
+
+
 def test_sentences_to_avoid_and_feedback_are_passed_on(content):
     info = info_with_notes(content, THEME)
     order = order_for(info)

@@ -72,7 +72,7 @@ from coach.store.pipeline import (
     record_spend,
     run_orders,
     spend_models,
-    taken_sentences,
+    stocked_exercises,
 )
 
 log = logging.getLogger(__name__)
@@ -337,7 +337,7 @@ class _Writing:
                 orders = plan_orders(self.info, plan.per_theme, plan.interests, plan.seed)
                 stored = await open_orders(conn, plan.run, orders, self.pilot.clock())
                 self.pilot.say(logging.INFO, self.theme_id, "%d orders planned", len(stored))
-            stocked = await taken_sentences(conn, self.theme_id)
+            stocked = await stocked_exercises(conn, self.theme_id)
         for each in stocked:
             self.taken.add(stock_key(each.kind, each.sentence, each.full_sentence))
             self.written.setdefault(each.kind, []).append(stock_text(each.kind, each.sentence, each.full_sentence))
