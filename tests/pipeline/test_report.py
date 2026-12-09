@@ -370,7 +370,7 @@ def test_the_text_has_a_line_for_every_theme_and_the_totals():
     start = lines.index("Cost in USD:")
     parts = lines[start + 1 : start + 5]
     assert [re.split(r"  +", part.strip()) for part in parts] == [
-        ["notes: drafting and auditing the themes' notes, paid once for a theme", "0.012500"],
+        ["notes: drafting, auditing and revising the themes' notes", "0.012500"],
         ["writing and checking: the writer's attempts at the orders and their checks", "0.022950"],
         [f"second checker ({SECOND}): its blind solves of the accepted exercises", "0.001080"],
         ["total: every call of the run", "0.036530"],

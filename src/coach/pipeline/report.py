@@ -25,7 +25,7 @@ from coach.store.pipeline import COST_STEP, OWN_STEPS, SOLVE_RECHECK
 PER_ACCEPTED_STEP = Decimal("0.0001")  # the cost of one accepted exercise is rounded up to this
 # under the cost: a cached input token is billed below the input price, and coach.ai.prices counts it at the full one
 UPPER_ESTIMATE = "Cached input tokens are counted at the full input price, so the costs shown are an upper estimate."
-NOTES_STEPS = frozenset({Step.DRAFT, Step.AUDIT})  # the notes' drafting and audit: paid once for a theme
+NOTES_STEPS = frozenset({Step.DRAFT, Step.AUDIT})  # drafting, auditing and revising the themes' notes
 _FREE = "free:"  # put before a free check's fault code, where the failures are counted
 _PAID_CHECKS = ("solve", "pairwise", "explain", "safety")  # the checks' names, in the order an attempt meets them
 _FAILURES = (*(_FREE + code for code in CODES), *_PAID_CHECKS, REFUSED)  # the order failures are listed in
@@ -92,7 +92,7 @@ class Report:
     tokens: Mapping[str, Usage]  # by step
     cost: Mapping[str, Decimal]  # by step, USD
     total_cost: Decimal
-    notes_cost: Decimal  # the DRAFT and AUDIT steps: paid once for a theme
+    notes_cost: Decimal  # the DRAFT and AUDIT steps: drafting, auditing and revising the themes' notes
     second_cost: Decimal  # the second checker's calls: the spend of `second_model`
     second_tokens: Usage  # the tokens of those calls, all of them blind solves, inside tokens["solve"]
     writing_cost: Decimal  # the rest: writing and checking the orders
@@ -119,8 +119,8 @@ async def build_report(conn: Conn, run: str, themes: Sequence[str] = (), write_e
     writing and the checks, and the second checker's calls; ``total_cost`` is their sum. It is told apart in three
     parts: ``notes_cost``, the spend of ``NOTES_STEPS``; ``second_cost``, the spend of the second checker's model, whose
     tokens are ``second_tokens``; and ``writing_cost``, the rest. The cost of one accepted exercise is ``writing_cost``
-    shared among the run's accepted exercises, rounded up to ``PER_ACCEPTED_STEP``: the notes are paid once for a
-    theme, and a second checker is only run in the pilot.
+    shared among the run's accepted exercises, rounded up to ``PER_ACCEPTED_STEP``: the notes are paid for a theme,
+    not for an exercise, and a second checker is only run in the pilot.
 
     The second checker is a model that re-checked the run's exercises and neither wrote nor checked the run (it has no
     spend in a step of ``OWN_STEPS``); when more than one did, the one whose re-checks are the latest. Its numbers count
@@ -484,7 +484,7 @@ def _money_lines(report: Report) -> list[str]:
     else:
         second = f"second checker ({report.second_model}): its blind solves of the accepted exercises"
     parts = [
-        ("notes: drafting and auditing the themes' notes, paid once for a theme", report.notes_cost),
+        ("notes: drafting, auditing and revising the themes' notes", report.notes_cost),
         ("writing and checking: the writer's attempts at the orders and their checks", report.writing_cost),
         (second, report.second_cost),
         ("total: every call of the run", report.total_cost),

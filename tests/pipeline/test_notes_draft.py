@@ -8,6 +8,7 @@ import pytest
 from coach.ai.api import AiOutOfQuota, AiRefused, Step
 from coach.content.model import Content, Contrast, Doubt, Mistake, ThemeType, WriterNotes
 from coach.engine.themes import build_map
+from coach.pipeline.audit import audit_prompt
 from coach.pipeline.notes import (
     DRAFT_ATTEMPTS,
     DRAFT_INSTRUCTIONS,
@@ -69,6 +70,11 @@ def notes_of(draft: NotesDraft) -> WriterNotes:
         tuple(Contrast(entry.form, entry.tag) for entry in draft.contrast),
         tuple(draft.both_fine),
     )
+
+
+def holding(content: Content, notes: WriterNotes) -> Content:
+    """The content with ``notes`` stored on THEME, as ``set_notes`` would return it but for their new tags."""
+    return replace(content, themes={**content.themes, THEME: replace(content.themes[THEME], notes=notes)})
 
 
 def faulty_draft(content: Content) -> NotesDraft:
@@ -394,8 +400,8 @@ def test_the_revise_prompt_holds_the_notes_the_doubts_and_the_theme(content):
         Doubt("card", "rule card: trap", "The trap is not among the mistakes."),
     ]
     prompt = revise_prompt(content, THEME, notes, new_tags, doubts)
-    plain = draft_prompt(content, THEME)
-    assert prompt.startswith(plain)  # the theme, as a first draft gets it
+    plain = draft_prompt(holding(content, notes), THEME)
+    assert prompt.startswith(plain)  # the theme, as a first draft gets it, its own tags described by these notes
     lines = prompt[len(plain) :].splitlines()
     assert draft.model_dump_json() in lines  # the notes as they stand, in the reply's shape: NEW_TAG with its family
     for doubt in doubts[:2]:
@@ -416,6 +422,42 @@ def test_the_revise_prompt_holds_the_notes_the_doubts_and_the_theme(content):
     numbered = next(line for line in tail if "from 1" in line)
     assert tail.index(previous.model_dump_json()) < tail.index(numbered) < tail.index(f"- {faults[0]}")
     assert tail[-1] == f"- {faults[-1]}"
+
+
+def test_the_reviser_may_leave_an_own_tag_without_its_mistake_and_never_reuses_a_doubted_tag(content):
+    """The instructions ask for a mistake on each of the theme's own tags; the revise prompt settles the case of a
+    doubted mistake that carries one."""
+    notes = notes_of(good_draft(content))
+    own = notes.mistakes[0].tag
+    assert content.tmap.owner(own) == THEME
+    assert "the notes hold a mistake for each of them" in DRAFT_INSTRUCTIONS  # the rule the prompt makes way in
+    doubt = Doubt("mistake-real", f"{own}: wrong", "The wrong example is correct in some reading.")
+    lines = revise_prompt(content, THEME, notes, {NEW_TAG: FAMILY}, [doubt]).splitlines()
+    [rule] = [line for line in lines if "own tags" in line]
+    for fact in [
+        "Your instructions ask for a mistake on each of the theme's own tags",
+        "an own tag whose mistake you give another tag, replace or leave out may be left without one",
+        "takes a tag that names it, a listed one or a new one, never the doubted mistake's tag",
+    ]:
+        assert fact in rule, fact
+
+
+def test_the_reviser_sees_the_own_tags_described_as_the_auditor_does(content):
+    """On a second round the stored notes are older than those under revision: both models see the latter."""
+    stored = notes_for(content, THEME)
+    own = stored.mistakes[0].tag
+    assert content.tmap.owner(own) == THEME
+    first = replace(stored.mistakes[0], what_en="The revised description.")
+    revised = replace(stored, mistakes=(first, *stored.mistakes[1:]))
+    content = holding(content, stored)
+    doubt = Doubt("narrow", "tests", "The tests name two choices.")
+    lines = revise_prompt(content, THEME, revised, {}, [doubt]).splitlines()
+    line = next(line for line in lines if line.startswith(f"- {own} "))
+    assert line.endswith(": The revised description.") and stored.mistakes[0].what_en not in line
+    tags = lines[lines.index("Tags this theme may use, with the family of each and the theme that owns it:") + 1 :]
+    tags = tags[: tags.index("")]
+    assert own in {tag.split()[1] for tag in tags}
+    assert all(tag in audit_prompt(content, THEME, revised).splitlines() for tag in tags)
 
 
 async def test_a_revised_draft_can_be_stored(pool, content):

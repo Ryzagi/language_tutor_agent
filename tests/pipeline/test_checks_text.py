@@ -283,7 +283,7 @@ def test_the_safety_check_prints_the_writer_s_own_rule_about_real_names():
     assert REAL_NAMES_RULE in section(SAFETY_INSTRUCTIONS, "What is a fault")
     assert SAFETY_INSTRUCTIONS.count(REAL_NAMES_RULE) == 1
     assert vars(checks)["REAL_NAMES_RULE"] is REAL_NAMES_RULE  # imported from the writer, not a copy
-    for words in ("negative", "private life", "mouth", "out of date"):  # what it forbids, said nowhere else
+    for words in ("negative", "private life", "mouth", "can change"):  # what it forbids, said nowhere else
         assert SAFETY_INSTRUCTIONS.count(words) == 1, words
     assert "whatever is said about them" not in SAFETY_INSTRUCTIONS
 

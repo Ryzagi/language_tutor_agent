@@ -42,10 +42,11 @@ REAL_NAMES_RULE = (
     "Real people, teams, places, events, companies and products may be named in every interest, when what is said"
     " about them is neutral or positive, such as meeting or watching a player, visiting a city, liking a product or"
     " being a fan of a team. Nothing negative is said about a real person or group, nothing about a real person's"
-    " private life, and no words are put into a real person's mouth. Nor does the exercise state a fact about anything"
-    " real it names that a learner could take for true information or that can go out of date, such as a score, a"
-    " title, an age or a result: such a fact may be wrong, or become wrong in the years the exercise is served. The"
-    " people who speak and act in the exercise are still made-up people with first names."
+    " private life, and no words are put into a real person's mouth. Nor does the exercise state a fact about a real"
+    " person, team or event that can change or that a learner would take for true information, such as a score, a"
+    " result, a title, an age or a ranking: such a fact may be wrong, or become wrong in the years the exercise is"
+    " served. How a game is played, its characters, roles and maps, and what is commonly known about a place or a"
+    " product may be stated. Whoever speaks or acts in the exercise is made up, not a real person."
 )
 
 _DASH_INSTEAD = "a comma, a semicolon, a colon or parentheses"  # not a spaced hyphen: that is the long dash again

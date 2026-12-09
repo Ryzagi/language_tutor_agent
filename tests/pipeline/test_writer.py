@@ -192,12 +192,26 @@ def test_the_writer_is_told_the_rule_about_real_names():
 
 
 def test_the_rule_names_what_stays_forbidden():
-    for words in ("negative", "private life", "mouth", "out of date"):
+    for words in ("negative", "private life", "mouth", "can change"):
         assert REAL_NAMES_RULE.count(words) == 1, words
-    assert all(fact in REAL_NAMES_RULE for fact in ("a score", "a title", "an age", "a result"))
+    assert all(fact in REAL_NAMES_RULE for fact in ("a score", "a result", "a title", "an age", "a ranking"))
     assert "neutral or positive" in REAL_NAMES_RULE and "every interest" in REAL_NAMES_RULE
-    assert "made-up people with first names" in REAL_NAMES_RULE  # who speaks and acts in an exercise
     assert not any(dash in REAL_NAMES_RULE for dash in LONG_DASHES)
+
+
+def test_the_rule_on_facts_is_about_real_people_teams_and_events_alone():
+    """Ruled 2026-12-09, after the review: "In Overwatch, Mercy heals her team" and "We visited Paris" are fine."""
+    assert "a fact about a real person, team or event" in REAL_NAMES_RULE
+    assert "a fact about anything real" not in REAL_NAMES_RULE
+    [allowed] = [sentence for sentence in REAL_NAMES_RULE.split(". ") if sentence.startswith("How a game is played")]
+    for fact in ["its characters, roles and maps", "what is commonly known about a place or a product"]:
+        assert fact in allowed, fact
+
+
+def test_whoever_speaks_or_acts_is_made_up_with_or_without_a_first_name():
+    """The coach of "My coach said I should rest" is made up, though he has no first name: the exercise is fine."""
+    assert REAL_NAMES_RULE.endswith("Whoever speaks or acts in the exercise is made up, not a real person.")
+    assert "first name" not in REAL_NAMES_RULE
 
 
 def test_the_translation_is_asked_for_at_a1_and_forbidden_at_b1(content):

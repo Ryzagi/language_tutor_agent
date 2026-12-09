@@ -191,6 +191,29 @@ def test_the_auditor_is_told_what_becomes_of_its_doubts():
     assert not any(dash in AUDIT_INSTRUCTIONS for dash in ("—", "–"))
 
 
+def test_the_auditor_raises_a_doubt_it_believes_and_names_every_fault_it_finds():
+    [rule] = [line for line in AUDIT_INSTRUCTIONS.splitlines() if line.startswith("- A doubt is ")]
+    for fact in [
+        "with no one to weigh them first",  # no person reads a doubt before it is acted on
+        "when you believe the point is wrong, not when you are merely unsure of it",
+        "acted on as if you were sure",
+        "a fault you believe is there is always named",  # not tipped into silence
+    ]:
+        assert fact in rule, fact
+    for gone in ["the owner checks every doubt", "say so in why", "costs the owner time"]:
+        assert gone not in AUDIT_INSTRUCTIONS, gone
+    [empty] = [line for line in AUDIT_INSTRUCTIONS.splitlines() if "nothing is doubtful" in line]
+    assert "the right answer is an empty list" in empty and "costs a revision of the notes" in empty
+
+
+def test_the_auditor_is_told_where_a_together_doubt_points():
+    """A together doubt under "theme" would be neither mended nor left out."""
+    [where] = [line for line in AUDIT_INSTRUCTIONS.splitlines() if line.startswith("- where: ")]
+    assert where.endswith(
+        "For a together doubt, it is the tag of the mistake that cannot share a sentence with the others."
+    )
+
+
 def test_the_auditor_is_told_the_tag_rules_the_drafter_was_given():
     for rule in [
         "as it shows in this theme's sentences",

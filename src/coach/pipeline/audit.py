@@ -4,14 +4,13 @@ doubted after that is left out (``settle_notes``); the doubts that stand are kep
 stored by ``set_doubts`` as it is."""
 
 from collections.abc import Mapping
-from dataclasses import replace
 from types import MappingProxyType
 
 from pydantic import BaseModel
 
 from coach.ai.api import Ai, Step
 from coach.content.model import Content, Doubt, Mistake, WriterNotes
-from coach.pipeline.notes import tag_lines
+from coach.pipeline.notes import holding, tag_lines
 
 CHECKLIST: tuple[tuple[str, str], ...] = (  # (item id, the question): the audit's fixed checklist
     (
@@ -160,12 +159,14 @@ it concerns.
 - American and British English are equals: a form that is correct in either of them, in speech or in writing, is \
 correct.
 - A doubt is a concrete reason to think that something is wrong: a statement you believe is false, an example you \
-believe is incorrect or unnatural, a tag that names another mistake. It need not be a certainty, since the owner \
-checks every doubt; when you are unsure, say so in why. A different way of saying the same thing, a matter of style \
-or a change you would merely prefer is not a doubt.
+believe is incorrect or unnatural, a tag that names another mistake. Your doubts are acted on as they stand, with no \
+one to weigh them first, so raise a doubt when you believe the point is wrong, not when you are merely unsure of it: \
+a doubt you are unsure of is acted on as if you were sure, and can cost the notes a sound mistake. But a fault you \
+believe is there is always named, since one you let pass reaches every exercise of the theme. A different way of \
+saying the same thing, a matter of style or a change you would merely prefer is not a doubt.
 - Report each problem once, under the question it answers best.
 - Notes in which nothing is doubtful are a normal result, and for them the right answer is an empty list. Do not \
-search for something to report: each doubt costs the owner time, and an invented one hides the real ones.
+search for something to report: each doubt costs a revision of the notes, and an invented one hides the real ones.
 
 ## The reply
 
@@ -176,7 +177,8 @@ covers.
 - where: what the doubt is about: a mistake's tag exactly as written, followed by a colon and the field when the \
 doubt concerns one field of it (for example much-for-many: wrong); one of the fields type, tests, contrast or \
 both_fine; rule card, followed by a colon and the part (summary, pattern, examples or trap) when the doubt concerns \
-one part of it; or theme, when it concerns the theme as a whole.
+one part of it; or theme, when it concerns the theme as a whole. For a together doubt, it is the tag of the mistake \
+that cannot share a sentence with the others.
 - why: in English, one to three sentences: what is wrong and why, quoting the words in question, and what would be \
 right when you know it.
 
@@ -213,7 +215,7 @@ def audit_prompt(
             "Tags this theme may use, with the family of each, the theme that owns it and, when that theme's notes say"
             " it, the mistake it names:"
         ),
-        *tag_lines(_holding(content, theme_id, notes), theme_id, new_tags),
+        *tag_lines(holding(content, theme_id, notes), theme_id, new_tags),
         "",
         "Writer notes:",
         f"type: {notes.type}",
@@ -237,11 +239,6 @@ async def audit_notes(
     prompt = audit_prompt(content, theme_id, notes, new_tags)
     reply = await ai.ask(Step.AUDIT, AUDIT_INSTRUCTIONS, prompt, AuditReply)
     return tuple(Doubt(_item(draft.item), draft.where, draft.why) for draft in reply.parsed.doubts)
-
-
-def _holding(content: Content, theme_id: str, notes: WriterNotes) -> Content:
-    """``content`` with ``notes`` on the theme ``theme_id``, as storing them would leave it, but for their new tags."""
-    return replace(content, themes={**content.themes, theme_id: replace(content.themes[theme_id], notes=notes)})
 
 
 def _item(named: str) -> str:

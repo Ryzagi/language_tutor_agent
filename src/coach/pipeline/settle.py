@@ -10,7 +10,7 @@ from dataclasses import dataclass, replace
 from coach.ai.api import Ai, AiRefused
 from coach.content.model import Content, Doubt, WriterNotes
 from coach.pipeline.audit import OTHER, audit_notes
-from coach.pipeline.notes import DraftError, doubted_tags, mendable, revise_notes
+from coach.pipeline.notes import DraftError, doubted_tags, mendable, revise_notes, unread
 from coach.store.notes import MISTAKES
 
 log = logging.getLogger(__name__)
@@ -65,13 +65,18 @@ async def settle_notes(
 
     An auditor that refuses, at any audit, ends the settling: the notes stand as they are, with ``AUDIT_REFUSED`` alone
     for doubts, and are usable. ``BudgetReached`` and every other ``AiError`` pass through, and nothing is returned.
-    Raises KeyError for a theme that is not live, before any call."""
+    Raises KeyError for a theme that is not live, before any call.
+
+    A doubt whose where names nothing (``unread``) is acted on by no step. However the settling ends, one warning then
+    lists the where of every such doubt, given or audited, in the order they came: their where alone."""
     if theme_id not in content.tmap.themes:  # a retired theme's notes are not revised, so not audited either
         raise KeyError(theme_id)
     tags = dict(new_tags)
     revisions = 0
+    ignored: list[Doubt] = []
     try:
         found = tuple(doubts) if doubts is not None else await audit_notes(ai, content, theme_id, notes, tags)
+        ignored += unread(notes, found)
         while mendable(notes, found) and revisions < REVISIONS:
             try:
                 notes, tags = await revise_notes(ai, content, theme_id, notes, tags, found)
@@ -82,8 +87,17 @@ async def settle_notes(
                 break
             revisions += 1
             found = await audit_notes(ai, content, theme_id, notes, tags)
+            ignored += unread(notes, found)
     except AiRefused:  # the auditor's: a refused revision counts as a faulty draft and ends in DraftError
         return Settled(notes, tags, (AUDIT_REFUSED,), (), revisions, True)
+    finally:
+        if ignored:
+            log.warning(
+                "theme %s: doubts not acted on, as their where names no mistake, no field, nor the rule card or the"
+                " theme: %s",
+                theme_id,
+                "; ".join(repr(doubt.where) for doubt in ignored),
+            )
     return _left_out(notes, tags, found, revisions)
 
 

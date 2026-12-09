@@ -10,8 +10,9 @@ stores the learners and sends the day's notifications. The design lives in `docs
 A new learner's `/start` walks him through onboarding in this order: the greeting, the language he learns (English;
 Spanish, German and French are shown as coming soon, and each tap on one is logged as a `language_wanted` event), the
 topics of his sentences (the games behind one button), his level (from zero, a level he names, or a ten-question
-placement test), then the setup: how many questions a day, his time zone and his daily time. Picking the time ends onboarding: the closing message, then his first session at once
-(the rule card of his first theme and the first of three questions). No question is sent before that.
+placement test), then the setup: how many questions a day, his time zone and his daily time. Picking the time ends
+onboarding: the closing message, then his first session at once (the rule card of his first theme and the first of
+three questions). No question is sent before that.
 
 ## Requirements
 
@@ -105,7 +106,10 @@ PYTHONPATH=src uv run python -m coach.pipeline.pilot --themes a2-past-simple,a2-
   until the OpenAI project's own limit stops it. Every call is counted at the list price in `src/coach/ai/prices.py`
   and stored in the database under the run's name; a model without a price there is refused before any call.
 - `--max-tokens` counts the input and output tokens of every call OpenAI billed, a refused or cut-off answer too. The
-  output tokens hold the model's reasoning, and a cached input token counts once, as an input token.
+  output tokens hold the model's reasoning, and a cached input token counts once, as an input token. The calls in
+  flight when the limit is reached still finish and count, and with `--parallel 4` and a writer call of 10 to 15
+  thousand tokens they can pass it by tens of thousands. So set `--max-tokens` below the day's allowance, and use a
+  small `--parallel` when the budget is tight.
 - `--max-usd` and `--max-tokens` count what one command spends, so running the command again may spend that much
   again.
 - A run stopped at `--max-usd` or `--max-tokens` (the line on stderr says which), or because OpenAI answers that the
@@ -117,7 +121,8 @@ PYTHONPATH=src uv run python -m coach.pipeline.pilot --themes a2-past-simple,a2-
   them again.
 - `--write-effort EFFORT` is the reasoning effort the writer model writes each exercise at, and wins over
   `COACH_AI_WRITE_EFFORT`; without either it is `medium`. It must be one the installed OpenAI SDK knows, such as
-  `low`, `medium` or `high`, or the command is refused before any call. Writing is most of a run's cost, as the model
+  `low`, `medium` or `high`, or the command is refused before any call; a value the SDK lists but the model itself
+  refuses fails at the first write call, after the notes were paid for. Writing is most of a run's cost, as the model
   reasons at length before each exercise: a lower effort costs less, and the reports of two runs that differ only in
   it show what the thinking buys. Drafting and auditing the notes, and every check, keep their own effort.
 - Settling a theme's notes takes at most a draft, three audits and two revisions, a call each; a draft or a revision
@@ -140,9 +145,9 @@ PYTHONPATH=src uv run python -m coach.pipeline.pilot --themes a2-past-simple,a2-
   orders and what failed the attempts, in a table by theme and another by exercise kind, the tokens and cost of every
   step, and the cost in three parts (notes, writing and checking, the second checker). The effort is the command's
   own, so a run continued at another effort reports the last one. `cost_per_accepted` is the cost of writing and
-  checking alone, shared among the accepted exercises: the notes are paid once for a theme, and the second checker
-  runs only in the pilot. Every cost is an upper estimate: cached input tokens are counted at the full input price,
-  though OpenAI bills them for less.
+  checking alone, shared among the accepted exercises: the notes' cost (drafting, auditing and revising the themes'
+  notes) is paid for a theme, not for an exercise, and the second checker runs only in the pilot. Every cost is an
+  upper estimate: cached input tokens are counted at the full input price, though OpenAI bills them for less.
 - It writes to the database of `COACH_DATABASE_URL` and refuses any host other than `127.0.0.1` or `localhost` unless
   it is given `--allow-remote`. It reads its settings as the other entry points do, so `COACH_BOT_TOKEN` must be set
   too, though it sends nothing to Telegram.

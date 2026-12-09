@@ -1,6 +1,7 @@
 """A theme's notes are settled before exercises are written from them: revised from the audit's doubts and audited
 again, at most ``REVISIONS`` times, and a mistake the audit still doubts is then left out."""
 
+import logging
 from collections.abc import Mapping
 from dataclasses import replace
 
@@ -39,6 +40,7 @@ THEME = "b1-present-perfect"  # B1; owns "ps-for-pp" (family "tense")
 NEW_TAG = "pp-new-tag"  # a tag the notes bring into the map: not stored
 FAMILY = "tense"
 LONG_DASHES = ("—", "–")
+LOGGER = "coach.pipeline.settle"
 
 
 def start(content: Content) -> tuple[WriterNotes, dict[str, str]]:
@@ -90,6 +92,10 @@ def steps(ai: ScriptedAi) -> list[Step]:
     return [call.step for call in ai.calls]
 
 
+def warnings(caplog: pytest.LogCaptureFixture) -> list[str]:
+    return [r.getMessage() for r in caplog.records if r.name == LOGGER and r.levelno >= logging.WARNING]
+
+
 def test_a_doubt_is_about_a_mistake_when_its_where_starts_with_the_tag(content):
     notes, _new_tags = start(content)
     second, third = notes.mistakes[1].tag, notes.mistakes[2].tag
@@ -130,6 +136,97 @@ def test_card_and_theme_doubts_are_not_mendable_and_field_doubts_are(content):
     doubts = [card, *fields[:2], card_trap, about_a_mistake, theme, *fields[2:], elsewhere, AUDIT_REFUSED, UNSETTLED]
     assert mendable(notes, doubts) == (*fields[:2], about_a_mistake, *fields[2:])
     assert mendable(notes, [card, card_trap, theme, elsewhere, AUDIT_REFUSED, UNSETTLED]) == ()
+
+
+def test_a_tag_in_a_where_is_read_in_any_case_and_inside_quotes(content):
+    notes, _new_tags = start(content)
+    first, second, third = (mistake.tag for mistake in notes.mistakes[:3])
+    about = [
+        Doubt("tag-fit", f"{second.capitalize()}: wrong", "Written as Much-for-many: wrong."),
+        Doubt("level", f'"{third}"', "A quoted tag."),
+        Doubt("russian", f"'{NEW_TAG.upper()}': from_russian", "A quoted tag in capitals, then its field."),
+        Doubt("right-right", f'"{first}: right"', "The whole where quoted."),
+    ]
+    assert doubted_tags(notes, about) == {first, second, third, NEW_TAG}  # the tags as the notes write them
+    assert mendable(notes, about) == tuple(about)
+    named_nothing = [
+        Doubt("together", "mistake 2", "The second mistake cannot share a sentence with the others."),
+        Doubt("level", f'"{second}-more": wrong', "A longer tag that starts with the tag, quoted."),
+        Doubt("owner", "'Would-In-If'", "A tag the notes do not hold, quoted."),
+    ]
+    assert doubted_tags(notes, named_nothing) == frozenset() and mendable(notes, named_nothing) == ()
+
+
+def test_a_field_in_a_where_is_read_in_any_case_with_a_hyphen_for_its_underscore(content):
+    notes, _new_tags = start(content)
+    fields = [
+        Doubt("both-fine", "both-fine", "The entry is not correct in British English."),
+        Doubt("both-fine", "Both_Fine: entry 1", "It is correct in American English."),
+        Doubt("narrow", '"TESTS"', "The tests name two choices."),
+        Doubt("tag-fit", "Contrast: the past simple", "The entry is tied to the wrong mistake."),
+    ]
+    assert mendable(notes, fields) == tuple(fields) and doubted_tags(notes, fields) == frozenset()
+    elsewhere = [
+        Doubt("card", "Rule card: trap", "The trap is not among the mistakes."),
+        Doubt("narrow", '"Theme"', "The theme spreads over two forms."),
+        Doubt("level", "mistakes: 2", "No field has that name."),
+    ]
+    assert mendable(notes, elsewhere) == () and doubted_tags(notes, elsewhere) == frozenset()
+
+
+async def test_one_warning_lists_the_doubts_whose_where_names_nothing(content, caplog):
+    caplog.set_level(logging.WARNING, logger=LOGGER)
+    notes, new_tags = start(content)
+    unread = [
+        Doubt("together", "mistake 2", "The second mistake cannot share a sentence with the others."),
+        Doubt("owner", "would-in-if: wrong", "A tag the notes do not hold."),
+    ]
+    read = [
+        Doubt("card", "Rule card: trap", "The trap is not among the mistakes."),
+        Doubt("narrow", "THEME", "The theme spreads over two forms."),
+    ]
+    doubts = (unread[0], *read, unread[1])
+    ai = ScriptedAi()
+    ai.push(Step.AUDIT, audited(*doubts))
+    assert await settle_notes(ai, content, THEME, notes, new_tags) == Settled(notes, new_tags, doubts, (), 0, True)
+    [warning] = warnings(caplog)
+    assert THEME in warning and all(repr(doubt.where) in warning for doubt in unread)
+    assert not any(repr(doubt.where) in warning for doubt in read)
+    assert not any(doubt.why in warning for doubt in doubts)  # the where alone: no prompt, no reply body
+
+    caplog.clear()
+    clean = ScriptedAi()
+    clean.push(Step.AUDIT, audited(*read))
+    await settle_notes(clean, content, THEME, notes, new_tags)
+    assert warnings(caplog) == []
+
+
+async def test_the_one_warning_covers_every_audit_of_the_settling(content, caplog):
+    caplog.set_level(logging.WARNING, logger=LOGGER)
+    notes, new_tags = start(content)
+    first = Doubt("level", "mistake 2", "The first audit's doubt that names no mistake.")
+    second = Doubt("level", "mistake 3", "The second audit's doubt that names no mistake.")
+    mended = Doubt("narrow", "Tests", "The tests name two choices.")
+    ai = ScriptedAi()
+    ai.push(Step.AUDIT, audited(first, mended), audited(second))
+    ai.push(Step.DRAFT, draft_of(notes, new_tags))
+    settled = await settle_notes(ai, content, THEME, notes, new_tags)
+    assert steps(ai) == [Step.AUDIT, Step.DRAFT, Step.AUDIT] and settled.doubts == (second,)
+    revision = ai.calls[1].prompt  # shows the doubts a revision can act on, and no other
+    assert mended.why in revision and first.why not in revision
+    [warning] = warnings(caplog)
+    assert repr(first.where) in warning and repr(second.where) in warning
+
+
+async def test_a_mistake_doubted_in_capitals_and_quotes_is_left_out(content):
+    notes, new_tags = start(content)
+    doubt = Doubt("together", f'"{NEW_TAG.upper()}"', "It arises only with a subject another mistake rules out.")
+    ai = ScriptedAi()
+    ai.push(Step.AUDIT, *[audited(doubt)] * (REVISIONS + 1))
+    ai.push(Step.DRAFT, *[draft_of(notes, new_tags)] * REVISIONS)
+    settled = await settle_notes(ai, content, THEME, notes, new_tags)
+    left = replace(without(notes, NEW_TAG), contrast=(notes.contrast[0],))
+    assert settled == Settled(left, {}, (doubt,), (NEW_TAG,), REVISIONS, True)
 
 
 async def test_notes_nobody_doubts_are_settled_with_one_audit(content):

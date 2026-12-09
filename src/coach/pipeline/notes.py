@@ -2,8 +2,10 @@
 draft is checked against the map before it is taken, and a faulty one is sent back once with what is wrong with it;
 what comes out can be stored by ``set_notes`` as it is."""
 
+import string
 from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
+from dataclasses import replace
 from types import MappingProxyType
 
 from pydantic import BaseModel
@@ -16,6 +18,8 @@ DRAFT_ATTEMPTS = 2  # a first draft, and one more with the first one's faults
 _LONG_DASHES = ("—", "–")  # never in English text (founder, 2026-12-08)
 _DASH_INSTEAD = "a comma, a colon or parentheses"  # not a spaced hyphen: that is the long dash again
 _FIELDS = frozenset({"type", "tests", "contrast", "both_fine"})  # the fields of the notes a doubt's where may name
+_ELSEWHERE = frozenset({"rule card", "theme"})  # what else a doubt's where may name: the map's, not the notes'
+_AROUND = string.whitespace + "\"'`“”‘’«»"  # what may stand around what a doubt's where names, and is not part of it
 
 
 class MistakeDraft(BaseModel):
@@ -183,13 +187,14 @@ def revise_prompt(
     feedback: Sequence[str] = (),
     previous: NotesDraft | None = None,
 ) -> str:
-    """What the reviser is told: the live theme ``theme_id`` as ``draft_prompt`` tells a first draft; ``notes`` as they
-    stand, as the compact JSON of a draft, each of ``new_tags`` (the tags they bring into the map, tag -> family) with
-    its family; the doubts of ``doubts`` a revision can act on (``mendable``), each with its item, where and why; and
-    how to mend them. Then the problems in ``feedback``, if any, about ``previous``, an earlier draft of this revision,
-    as ``draft_prompt`` shows them. Raises KeyError for a theme that is not a live theme of the content."""
+    """What the reviser is told: the live theme ``theme_id`` as ``draft_prompt`` tells a first draft, but with the
+    theme's own tags described by ``notes``, as the auditor sees them (``holding``); ``notes`` as they stand, as the
+    compact JSON of a draft, each of ``new_tags`` (the tags they bring into the map, tag -> family) with its family; the
+    doubts of ``doubts`` a revision can act on (``mendable``), each with its item, where and why; and how to mend them.
+    Then the problems in ``feedback``, if any, about ``previous``, an earlier draft of this revision, as
+    ``draft_prompt`` shows them. Raises KeyError for a theme that is not a live theme of the content."""
     lines = [
-        *_theme_lines(content, theme_id),
+        *_theme_lines(holding(content, theme_id, notes), theme_id),
         "",
         (
             "These are the notes as they stand, in the format of your reply. A tag the list of tags above does not"
@@ -227,6 +232,11 @@ def revise_prompt(
             "- Leaving a mistake out is the right answer when it cannot be mended and no other common mistake can take"
             f" its place: never invent one. The notes keep at least {MISTAKES[0]} mistakes, so where leaving one out"
             " would leave fewer, replace it. A contrast entry on the tag of a mistake that is left out goes with it."
+        ),
+        (
+            "- Your instructions ask for a mistake on each of the theme's own tags, but in a revision an own tag whose"
+            " mistake you give another tag, replace or leave out may be left without one. A mistake that replaces a"
+            " doubted one takes a tag that names it, a listed one or a new one, never the doubted mistake's tag."
         ),
         *_kept_lines(_undoubted(notes, doubts)),
         "- The rule card and the theme are not yours to change: mend the notes alone.",
@@ -297,20 +307,35 @@ def tag_lines(content: Content, theme_id: str, new_tags: Mapping[str, str] = Map
     return listed + [_tag_line(content, theme_id, tag, family, new=True) for tag, family in new_tags.items()]
 
 
+def holding(content: Content, theme_id: str, notes: WriterNotes) -> Content:
+    """``content`` with ``notes`` on the theme ``theme_id``, as storing them would leave it, but for their new tags.
+    Raises KeyError for a theme the content does not hold."""
+    return replace(content, themes={**content.themes, theme_id: replace(content.themes[theme_id], notes=notes)})
+
+
 def doubted_tags(notes: WriterNotes, doubts: Sequence[Doubt]) -> frozenset[str]:
     """The tags of the mistakes of ``notes`` that one of ``doubts`` is about. A doubt is about a mistake when the text
-    of its where before the first colon, stripped of spaces, is that mistake's tag; nothing else makes it one, not a
-    tag its why names."""
-    tags = {mistake.tag for mistake in notes.mistakes}
-    return frozenset(subject for doubt in doubts if (subject := _subject(doubt)) in tags)
+    of its where before the first colon, without the spaces and quotes around it, is that mistake's tag in any letter
+    case; nothing else makes it one, not a tag its why names."""
+    tags = _tags(notes)
+    return frozenset(tags[subject] for doubt in doubts if (subject := _subject(doubt)) in tags)
 
 
 def mendable(notes: WriterNotes, doubts: Sequence[Doubt]) -> tuple[Doubt, ...]:
     """The doubts of ``doubts`` a revision of ``notes`` can act on, in their order: those about a mistake of the notes
-    (see ``doubted_tags``), and those about the field type, tests, contrast or both_fine. Not those about the rule card
-    or the theme as a whole, which belong to the map, nor any other."""
-    tags = {mistake.tag for mistake in notes.mistakes}
-    return tuple(doubt for doubt in doubts if _subject(doubt) in tags or _subject(doubt) in _FIELDS)
+    (see ``doubted_tags``), and those about the field type, tests, contrast or both_fine, whose name is read as a tag
+    is, with "-" and "_" alike. Not those about the rule card or the theme as a whole, which belong to the map, nor
+    any other."""
+    tags = _tags(notes)
+    return tuple(doubt for doubt in doubts if _subject(doubt) in tags or _field(doubt))
+
+
+def unread(notes: WriterNotes, doubts: Sequence[Doubt]) -> tuple[Doubt, ...]:
+    """The doubts of ``doubts`` whose where names nothing a doubt about ``notes`` may be about, in their order: no
+    mistake of the notes and no field of them (see ``mendable``), and neither the rule card nor the theme. Nothing acts
+    on such a doubt."""
+    read = {*mendable(notes, doubts), *(doubt for doubt in doubts if _subject(doubt) in _ELSEWHERE)}
+    return tuple(doubt for doubt in doubts if doubt not in read)
 
 
 def draft_faults(content: Content, theme_id: str, draft: NotesDraft) -> list[str]:
@@ -462,8 +487,19 @@ def _tag_line(content: Content, theme_id: str, tag: str, family: str, *, new: bo
 
 
 def _subject(doubt: Doubt) -> str:
-    """What ``doubt`` is about: the text of its where before the first colon, stripped of spaces."""
-    return doubt.where.split(":", 1)[0].strip()
+    """What ``doubt`` is about: the text of its where before the first colon, without the spaces and quotes around
+    it, in lower case."""
+    return doubt.where.split(":", 1)[0].strip(_AROUND).lower()
+
+
+def _field(doubt: Doubt) -> bool:
+    """Whether ``doubt`` is about a field of the notes, named with "-" or "_" alike."""
+    return _subject(doubt).replace("-", "_") in _FIELDS
+
+
+def _tags(notes: WriterNotes) -> dict[str, str]:
+    """The tag of each mistake of ``notes``, under the lower case ``_subject`` compares it in."""
+    return {mistake.tag.lower(): mistake.tag for mistake in notes.mistakes}
 
 
 def _doubt_lines(doubt: Doubt) -> list[str]:
