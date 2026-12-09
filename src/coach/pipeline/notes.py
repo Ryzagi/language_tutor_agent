@@ -8,7 +8,7 @@ from collections.abc import Sequence
 from pydantic import BaseModel
 
 from coach.ai.api import Ai, AiRefused, Step
-from coach.content.model import Content, Mistake, ThemeInfo, ThemeType, WriterNotes
+from coach.content.model import Content, Contrast, Mistake, ThemeInfo, ThemeType, WriterNotes
 from coach.store.notes import MAX_TAG_CHARS, MISTAKES, TAG_NAME, usable_tags
 
 DRAFT_ATTEMPTS = 2  # a first draft, and one more with the first one's faults
@@ -26,11 +26,16 @@ class MistakeDraft(BaseModel):
     from_russian: str | None
 
 
+class ContrastDraft(BaseModel):
+    form: str
+    tag: str  # the tag of the draft's mistake that puts this form in the place of the theme's
+
+
 class NotesDraft(BaseModel):
     type: ThemeType
     tests: str
     mistakes: list[MistakeDraft]
-    contrast: list[str]
+    contrast: list[ContrastDraft]
     both_fine: list[str]
 
 
@@ -63,8 +68,8 @@ statement in them reaches every exercise of the theme.
 ## The theme stays narrow
 
 A learner must be able to master the theme in 15 to 20 answers. Keep tests, the mistakes and every example to the \
-core point that the theme's title and rule card define. Forms the theme borders on go under contrast; they do not \
-widen the theme.
+core point that the theme's title and rule card define. Forms the theme borders on go under contrast, a field \
+described below; they do not widen the theme.
 
 ## The fields
 
@@ -94,9 +99,14 @@ mistakes: {MISTAKES[0]} to {MISTAKES[1]} mistakes, the most frequent first. Each
 over from Russian (for example, Russian has no articles, and drops "to be" in the present). null when it is not \
 carried over from Russian, such as a wrong irregular form or an English rule applied too widely.
 
-contrast: the forms this theme is most often confused with, which an exercise can set against it, each as a short \
-name in English, such as "the past simple" or "there is / there are". Only forms a learner at this level has met. An \
-empty list when there are none.
+contrast: the forms this theme is most often confused with, which an exercise can set against it. Only forms a \
+learner at this level has met. An empty list when there are none. Each entry has:
+- form: the form, as a short name in English, such as "the past simple" or "there is / there are".
+- tag: the tag of the mistake in your list that puts this form where the theme's form is needed, written exactly as \
+on that mistake. An exercise that sets the theme against the form offers the form as that mistake's wrong option, so \
+the tag must name the very mistake that makes it.
+A form that no mistake in your list puts where the theme's form is needed is not a contrast entry: add that mistake \
+when it is a real, common one, or else leave the form out. Each tag is on one entry at most.
 
 both_fine: variants at the point this theme tests that are correct in American English or in British English, or in \
 both, where a writer or a checker might take one of them for a mistake. Each entry is one line in English naming the \
@@ -141,7 +151,7 @@ never invent a family, and when none fits well take the closest.
 
 - what_ru and from_russian are in Russian; every other text is in English.
 - English text never holds a long dash, "{_LONG_DASHES[0]}" or "{_LONG_DASHES[1]}": not in tests, what_en, wrong, \
-right, contrast or both_fine. Use {_DASH_INSTEAD} instead. Russian text may hold them.
+right, a contrast form or both_fine. Use {_DASH_INSTEAD} instead. Russian text may hold them.
 - Plain text only: no Markdown, no asterisks, no numbering inside a field.
 - When the prompt ends with problems found in an earlier draft of these notes, write the notes again and avoid every \
 one of them.
@@ -219,9 +229,23 @@ def draft_faults(content: Content, theme_id: str, draft: NotesDraft) -> list[str
         faults += _text_faults(f"{where}: right", mistake.right, english=True)
         if mistake.from_russian is not None:
             faults += _text_faults(f"{where}: from_russian", mistake.from_russian, english=False)
-    for field, entries in (("contrast", draft.contrast), ("both_fine", draft.both_fine)):
-        for number, entry in enumerate(entries, 1):
-            faults += _text_faults(f"{field} entry {number}", entry, english=True)
+    faults += [
+        f"the tag {tag!r} is on {count} contrast entries; each entry needs the tag of a mistake of its own"
+        for tag, count in Counter(entry.tag for entry in draft.contrast).items()
+        if count > 1
+    ]
+    tags = {mistake.tag for mistake in draft.mistakes}
+    for number, entry in enumerate(draft.contrast, 1):
+        where = f"contrast entry {number}"
+        if entry.tag not in tags:
+            faults.append(
+                f"{where}: the tag {entry.tag!r} is on none of the mistakes; give the tag of the mistake that puts this"
+                " form where the theme's form is needed, add that mistake when it is a real, common one, or else leave"
+                " the form out"
+            )
+        faults += _text_faults(f"{where}: form", entry.form, english=True)
+    for number, variant in enumerate(draft.both_fine, 1):
+        faults += _text_faults(f"both_fine entry {number}", variant, english=True)
     return faults
 
 
@@ -314,6 +338,6 @@ def _notes(draft: NotesDraft) -> WriterNotes:
         draft.type,
         draft.tests,
         tuple(Mistake(m.tag, m.what_ru, m.what_en, m.wrong, m.right, m.from_russian) for m in draft.mistakes),
-        tuple(draft.contrast),
+        tuple(Contrast(entry.form, entry.tag) for entry in draft.contrast),
         tuple(draft.both_fine),
     )

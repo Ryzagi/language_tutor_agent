@@ -119,7 +119,9 @@ two right answers, a wrong rule teaches the learner something false, and a wrong
   - right: the same sentence corrected, changed only where the mistake is.
   - from_russian: what in Russian leads to the mistake, in Russian; none when the mistake is not carried over from \
 Russian.
-- contrast: the forms this theme is most often confused with.
+- contrast: the forms this theme is most often confused with, each with the tag of the mistake in the notes that \
+puts this form where the theme's form is needed. An exercise that sets the theme against the form offers the form as \
+that mistake's wrong option.
 - both_fine: variants that are correct in American or British English, or in both; no exercise uses them as a wrong \
 option.
 
@@ -135,7 +137,8 @@ doubt. A tag is never reused for a mistake that only shares its family with it.
 - An owner doubt is about a mistake that carries one of this theme's own tags while a listed tag of another theme \
 names this very mistake; its why names that tag. Sharing a family or a form with another theme's tag is not enough.
 - For tag-fit, judge a tag by its name and, for another theme's tag, against the mistake the list says it names, when \
-it says one.
+it says one. A contrast entry whose tag is on a mistake that does not put its form where the theme's form is needed \
+is a tag-fit doubt too.
 
 ## How to audit
 
@@ -201,7 +204,7 @@ def audit_prompt(content: Content, theme_id: str, notes: WriterNotes) -> str:
         f"tests: {notes.tests}",
         "mistakes:",
         *(line for number, mistake in enumerate(notes.mistakes, 1) for line in _mistake_lines(number, mistake)),
-        *_entry_lines("contrast", notes.contrast),
+        *_entry_lines("contrast", tuple(f"{entry.form} (tag: {entry.tag})" for entry in notes.contrast)),
         *_entry_lines("both_fine", notes.both_fine),
     ]
     return "\n".join(lines)

@@ -7,7 +7,7 @@ from collections.abc import Mapping, Sequence
 from types import MappingProxyType
 
 from coach.ai.api import Ai, Reply, Step
-from coach.content.model import ExerciseKind, Mistake, ThemeInfo, WriterNotes
+from coach.content.model import Contrast, ExerciseKind, Mistake, ThemeInfo, WriterNotes
 from coach.engine.levels import Level
 from coach.pipeline.candidate import GAP, CandidateDraft
 from coach.pipeline.free_checks import LIMITS
@@ -28,7 +28,7 @@ INTEREST_BRIEF: Mapping[str, str] = MappingProxyType(
 )
 
 _DASH_INSTEAD = "a comma, a semicolon, a colon or parentheses"  # not a spaced hyphen: that is the long dash again
-_REFUSED = "refused"  # the feedback line of an attempt the writer declined or answered with nothing usable
+REFUSED = "refused"  # the feedback line of an attempt the writer declined or answered with nothing usable
 
 _GAP_RULES = (
     f"- sentence: an English sentence with one gap, written as exactly three underscores, {GAP}, and no other"
@@ -91,8 +91,8 @@ KIND_RULES: Mapping[ExerciseKind, str] = MappingProxyType(
             " would have with the form that mistake puts in place of the right one. In Russian; each at most"
             f" {LIMITS['long_option']} characters. A wrong option's explanation says why the sentence does not mean"
             " that.\n"
-            "- full_sentence: the sentence, a space, a long dash, a space and the right option's text, character for"
-            " character.\n"
+            '- full_sentence: the sentence, then " — " (a space, "—" and a space), then the right option\'s text,'
+            " character for character.\n"
             'For example: "She has just left." with the right option "Она только что ушла." has the full sentence'
             ' "She has just left. — Она только что ушла."'
         ),
@@ -154,8 +154,8 @@ FAULT_ADVICE: Mapping[str, str] = MappingProxyType(  # each code of the free che
         ),
         "script": (
             "A text was in the wrong language: write the sentence and the options in the languages the kind's rule"
-            " gives them, with no Cyrillic letter in English text, every why_ru in Russian, and every why_en an"
-            " English line, most of its letters Latin even when it quotes Russian."
+            " gives them, with no Cyrillic letter in an English sentence, option or full sentence, every why_ru in"
+            " Russian, and every why_en an English line, most of its letters Latin even when it quotes Russian."
         ),
         "dash": (
             'An English text held a long dash, "—" or "–": write none in an English sentence, option or full'
@@ -172,14 +172,14 @@ FAULT_ADVICE: Mapping[str, str] = MappingProxyType(  # each code of the free che
             " every level, it is null."
         ),
         "gloss": (
-            "The gloss was not in its format: give null, or the English word, a space, a long dash, a space and its"
-            f" meaning in Russian, with no other long dash and at most {LIMITS['gloss']} characters."
+            'The gloss was not in its format: give null, or the English word, then " — " (a space, "—" and a space),'
+            f" then its meaning in Russian, with no other long dash and at most {LIMITS['gloss']} characters."
         ),
         "duplicate": (
             "The full sentence is already an exercise in stock: write a new sentence in another situation, not a"
             " variant of the same one."
         ),
-        _REFUSED: (
+        REFUSED: (
             "The previous attempt gave no usable answer: write a plain, safe exercise that follows the order, in the"
             " required format."
         ),
@@ -222,11 +222,12 @@ line of each option say the same.
 ## A good exercise
 
 - It tests what the prompt says the theme tests, at the theme's level: the choice between the options is the theme's \
-point, and nothing else sets them apart.
+point, and the ordered mistakes decide what the wrong options are.
 - The right option is correct and natural English in the sentence.
 - Exactly one option fits. The sentence itself holds what decides the answer: a time word, the situation, the other \
-half of the sentence. Read the sentence with each wrong option in its place: if it could be correct English in any \
-reading or situation the sentence allows, change the sentence until it cannot.
+half of the sentence. Try each wrong option as the answer: if it could be right in any reading or situation the \
+sentence allows (correct English in a gap, a correct way to say a Russian cue, a fitting reply, a meaning the \
+sentence can have), change the sentence until it cannot.
 - Each wrong option is wrong for the reason its mistake names and for no other. Where the options are English, build \
 each wrong one from the right one by making that one mistake, the way the prompt's wrong example is built from its \
 corrected one, and change nothing else, so that it is not also misspelt or missing a word.
@@ -239,7 +240,7 @@ stop or the only one with a capital letter.
 can go wrong only on the point tested.
 - At most one word is above the learner's level, and slang and specialist terms count as such words. Use one only \
 when the situation needs it, never as the point tested and never so that the answer depends on it: the learner sees \
-its meaning only after he answers. It goes in gloss.
+its meaning only after he answers. It goes in gloss, which "The reply" below describes.
 - The sentence is short and sounds like something a person would really say or write: one sentence, or two short \
 ones when the second holds what decides the answer.
 - It is set in the interest the prompt names, which gives the situation, the people and what they talk about. The \
@@ -269,14 +270,14 @@ where a mistake comes from, but it stays an English line: most of its letters ar
 options are mixed, a line never points to another option by its place or letter, and it explains the language, not \
 the learner's choice.
 - translation_ru: as the prompt says for this exercise.
-- gloss: the one word above the learner's level with its meaning, written as word — значение: the English word, a \
-space, a long dash, a space and its meaning in Russian, such as "shortcut — короткий путь"; at most \
-{LIMITS["gloss"]} characters. null when the exercise has no such word.
+- gloss: the one word above the learner's level with its meaning, written as word — значение: the English word, then \
+" — " (a space, "—" and a space), then its meaning in Russian, such as "shortcut — короткий путь", with no other long \
+dash; at most {LIMITS["gloss"]} characters. null when the exercise has no such word.
 
 ## Writing
 
-- English text holds no Cyrillic letter: write Russian names in Latin letters, such as Oleg or Kazan. Every why_ru \
-is in Russian.
+- An English sentence, option or full sentence holds no Cyrillic letter: write Russian names in Latin letters, such \
+as Oleg or Kazan. Every why_ru is in Russian.
 - English text never holds a long dash, "—" or "–": not a sentence, an option or a full sentence in English, and not \
 a why_en, even one that quotes Russian. Use {_DASH_INSTEAD} instead. Russian text may hold one, and the " — " of a \
 gloss and of a pick_meaning full sentence is part of their format.
@@ -292,12 +293,13 @@ without any of them.
 
 def write_prompt(order: Order, info: ThemeInfo, avoid: Sequence[str] = (), feedback: Sequence[str] = ()) -> str:
     """What the writer is told about ``order`` on the theme of ``info``: the theme and its rule card, the kind's rule
-    and the number of options, the ordered mistakes and no others, the variants both Englishes allow, the contrast
-    forms for a contrast order only, the interest and the translation the level and the kind ask for; then the
-    sentences in ``avoid`` and the reasons in ``feedback``, if any, a fault code of ``FAULT_ADVICE`` with its advice.
+    and the number of options, the ordered mistakes and no others, the variants both Englishes allow, for a contrast
+    order the contrast entries whose tags it holds and no others, the interest and the translation the level and the
+    kind ask for; then the sentences in ``avoid`` and the reasons in ``feedback``, if any, a fault code of
+    ``FAULT_ADVICE`` with its advice.
 
     Raises ValueError for an order the theme's notes cannot serve: a theme without notes or another theme than the
-    order's, a mistake the notes do not hold, or a contrast order when the notes name no contrast form."""
+    order's, a mistake the notes do not hold, or a contrast order none of whose mistakes is a contrast entry's tag."""
     notes = _notes_serving(order, info)
     mistakes = {mistake.tag: mistake for mistake in notes.mistakes}
     level, card = info.theme.level, info.rule_card_ru
@@ -320,7 +322,7 @@ def write_prompt(order: Order, info: ThemeInfo, avoid: Sequence[str] = (), feedb
         *(line for number, tag in enumerate(order.mistakes, 1) for line in _mistake_lines(number, mistakes[tag])),
         "",
         *_both_fine_lines(notes.both_fine),
-        *(_contrast_lines(notes.contrast) if order.contrast else []),
+        *(_contrast_lines(order.kind, _contrasts(order, notes)) if order.contrast else []),
         "",
         f"Interest: {INTEREST_BRIEF[order.interest]}.",
         *(
@@ -371,8 +373,10 @@ def _notes_serving(order: Order, info: ThemeInfo) -> WriterNotes:
     unknown = [tag for tag in order.mistakes if tag not in {mistake.tag for mistake in notes.mistakes}]
     if unknown:
         raise ValueError(f"the notes of the theme {theme_id!r} hold no mistake tagged {', '.join(map(repr, unknown))}")
-    if order.contrast and not notes.contrast:
-        raise ValueError(f"a contrast order, but the notes of the theme {theme_id!r} name no contrast form")
+    if order.contrast and not _contrasts(order, notes):
+        raise ValueError(
+            f"a contrast order, but none of its mistakes is the tag of a contrast entry of the theme {theme_id!r}"
+        )
     return notes
 
 
@@ -399,16 +403,41 @@ def _both_fine_lines(variants: tuple[str, ...]) -> list[str]:
     return [f"{heading}; none of them is ever a wrong option:", *(f"- {variant}" for variant in variants)]
 
 
-def _contrast_lines(forms: tuple[str, ...]) -> list[str]:
+def _contrasts(order: Order, notes: WriterNotes) -> list[Contrast]:
+    """The contrast entries of ``notes`` whose tags are among the mistakes of ``order``, in the order's order."""
+    tied = {entry.tag: entry for entry in notes.contrast}
+    return [tied[tag] for tag in order.mistakes if tag in tied]
+
+
+def _contrast_lines(kind: ExerciseKind, entries: Sequence[Contrast]) -> list[str]:
+    """What a contrast order says: the theme's form against the form of each of ``entries``, as that entry's mistake's
+    wrong option. Where the options are meanings, a form stands in them as the meaning it would give the sentence."""
+    forms = " and with ".join(entry.form for entry in entries)
+    context = "its context (a time word, the situation, the other half of the sentence)"
+    if kind is ExerciseKind.PICK_MEANING:
+        named = entries[0].form if len(entries) == 1 else "any of these forms"
+        right = "The right option is the meaning the sentence has with the theme's form."
+        wrong = [
+            f"The wrong option that carries {entry.tag} is the meaning the sentence would have with {entry.form} in"
+            " the place of the theme's form."
+            for entry in entries
+        ]
+        setting = f"where reading the theme's form as {named} is a real temptation, so that {context} rules it out"
+    else:
+        named = entries[0].form if len(entries) == 1 else "each of these forms"
+        right = "The right option is the one with the theme's form."
+        wrong = [
+            f"The wrong option that carries {entry.tag} is {entry.form} itself: the right option with {entry.form} in"
+            " the place of the theme's form."
+            for entry in entries
+        ]
+        setting = f"where {named} is a real temptation, so that {context} is what decides for the theme's form"
     return [
         "",
-        "Contrast: this exercise sets the theme against one of the forms it is most often confused with:",
-        *(f"- {form}" for form in forms),
-        (
-            "Choose one, and set the exercise where it is a real temptation next to this theme's form, so that the"
-            " context of the sentence is what decides between them. The wrong options are still the mistakes above,"
-            " each with its tag."
-        ),
+        f"Contrast: this is a contrast exercise, in which the form the theme tests competes with {forms}.",
+        f"- {right}",
+        *(f"- {line}" for line in wrong),
+        f"- Set the sentence {setting}.",
     ]
 
 

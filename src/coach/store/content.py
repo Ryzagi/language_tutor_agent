@@ -16,6 +16,7 @@ from psycopg.types.json import Jsonb
 
 from coach.content.model import (
     Content,
+    Contrast,
     Doubt,
     Exercise,
     ExerciseKind,
@@ -410,9 +411,8 @@ def _notes(row: Mapping[str, Any]) -> WriterNotes | None:
         Mistake(m["tag"], m["what_ru"], m["what_en"], m["wrong"], m["right"], m["from_russian"])
         for m in data["mistakes"]
     )
-    return WriterNotes(
-        ThemeType(data["type"]), data["tests"], mistakes, tuple(data["contrast"]), tuple(data["both_fine"])
-    )
+    contrast = tuple(Contrast(c["form"], c["tag"]) for c in data["contrast"])
+    return WriterNotes(ThemeType(data["type"]), data["tests"], mistakes, contrast, tuple(data["both_fine"]))
 
 
 def _card_fault(card: RuleCard) -> str:

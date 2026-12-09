@@ -44,13 +44,19 @@ def plan_orders(info: ThemeInfo, count: int, interests: Sequence[str], seed: int
     The kinds take turns in the order of ``KINDS_FOR``, so no kind comes twice in a row; at A0 to A2, once
     ``count // PICK_SENTENCE_SHARE`` orders are pick_sentence, its turn goes to the kind after it. The interests take
     turns. The theme's mistake tags are dealt lap by lap, each lap a fresh shuffle, and each order takes the next
-    ``options - 1`` of them: no order holds a tag twice, over the list any two mistakes are used a number of times that
-    differs by at most one, and which mistakes meet in one order changes from lap to lap. Every ``CONTRAST_EVERY``-th
-    order is a contrast when the notes name a contrast form. The seed sets where the kinds start and how the laps are
-    shuffled.
+    ``options - 1`` of them: no order holds a tag twice, over the dealing any two mistakes are used a number of times
+    that differs by at most one, and which mistakes meet in one order changes from lap to lap.
+
+    Every ``CONTRAST_EVERY``-th order is a contrast when the notes hold a contrast entry, and it holds the tag of one,
+    so that the writer can make that mistake's wrong option the contrast form. The entries take turns, and the tag of
+    the entry whose turn it is takes the place of the last tag dealt to an order that holds no entry's tag (see
+    ``_contrasts``). A contrast order moves at most one use from one tag to another, so over the finished list any two
+    mistakes are used a number of times that differs by at most one plus twice the number of contrast orders. The seed
+    sets where the kinds start, how the laps are shuffled and which entry has the first turn.
 
     Raises ValueError for a theme without notes, no interests, an interest that is not one of ``INTERESTS``, a negative
-    ``count``, or notes with fewer different tags than an order has wrong options."""
+    ``count``, notes with fewer different tags than an order has wrong options, or a contrast entry whose tag is on
+    none of the notes' mistakes."""
     notes = info.notes
     if notes is None:
         raise ValueError(f"the theme {info.theme.id!r} has no writer notes to plan orders from")
@@ -70,11 +76,20 @@ def plan_orders(info: ThemeInfo, count: int, interests: Sequence[str], seed: int
             f"the notes of the theme {info.theme.id!r} hold {len(tags)} different mistake tags, fewer than the {wrong}"
             f" wrong options of an order at {info.theme.level.label}"
         )
+    tied = [entry.tag for entry in notes.contrast]
+    strays = [tag for tag in tied if tag not in tags]
+    if strays:
+        raise ValueError(
+            f"the notes of the theme {info.theme.id!r} tie a contrast entry to {', '.join(map(repr, strays))}, which"
+            " none of their mistakes carries"
+        )
     kinds = KINDS_FOR[notes.type]
     rng = random.Random(seed)
     first_kind = rng.randrange(len(kinds))
     sentences = count // PICK_SENTENCE_SHARE if easy else count  # from B1, as many as take their turn
     hands = _deal(tags, wrong, count, rng)
+    if tied:  # drawn after the dealing, which stays the same with entries or without
+        hands = _contrasts(hands, tied, rng.randrange(len(tied)))
     return [
         Order(
             info.theme.id,
@@ -82,7 +97,7 @@ def plan_orders(info: ThemeInfo, count: int, interests: Sequence[str], seed: int
             interests[n % len(interests)],
             options,
             hands[n],
-            bool(notes.contrast) and (n + 1) % CONTRAST_EVERY == 0,
+            bool(tied) and (n + 1) % CONTRAST_EVERY == 0,
         )
         for n, kind in enumerate(_kinds(kinds, first_kind, count, sentences))
     ]
@@ -116,6 +131,23 @@ def _deal(tags: Sequence[str], wrong: int, count: int, rng: random.Random) -> li
         fresh = [tag for tag in lap if tag not in held][: wrong - len(held)]
         line += fresh + [tag for tag in lap if tag not in fresh]
     return [tuple(line[n * wrong : (n + 1) * wrong]) for n in range(count)]
+
+
+def _contrasts(hands: Sequence[tuple[str, ...]], tied: Sequence[str], first: int) -> list[tuple[str, ...]]:
+    """``hands`` with every ``CONTRAST_EVERY``-th one holding one of the ``tied`` tags, those of the contrast entries.
+    The entries take turns, beginning with ``tied[first]``. A hand that holds the tag whose turn it is keeps it, and the
+    turn passes on; a hand that holds none of the tags takes that tag in place of its last one, and the turn passes on;
+    a hand that holds only another entry's tag is left as it is, and the turn stays for the next contrast."""
+    contrasted = list(hands)
+    turn = first
+    for n in range(CONTRAST_EVERY - 1, len(hands), CONTRAST_EVERY):
+        hand, tag = hands[n], tied[turn % len(tied)]
+        if tag in hand:
+            turn += 1
+        elif not any(other in hand for other in tied):
+            contrasted[n] = (*hand[:-1], tag)  # not in the hand, so the hand's tags still differ
+            turn += 1
+    return contrasted
 
 
 def _check_kinds(table: Mapping[ThemeType, tuple[ExerciseKind, ...]]) -> None:

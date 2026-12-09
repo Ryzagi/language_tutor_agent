@@ -16,7 +16,7 @@ from typing import Any
 
 import pytest
 
-from coach.content.model import Content, ExerciseKind, ThemeInfo, ThemeType
+from coach.content.model import Content, Contrast, ExerciseKind, ThemeInfo, ThemeType
 from coach.engine.levels import Level
 from coach.pipeline import orders as orders_module
 from coach.pipeline.orders import CONTRAST_EVERY, KINDS_FOR, PICK_SENTENCE_SHARE, Order, plan_orders
@@ -29,28 +29,45 @@ SRC = Path(__file__).resolve().parents[2] / "src"
 COUNTS = range(31)  # every count from none to past several laps of any notes' mistakes and any kind cycle
 SEEDS = range(8)
 ONE = ["general"]
+CONTRASTS = range(1, 4)  # the numbers of contrast entries the sweeps of contrast orders try
 
 
-def with_mistakes(content: Content, number: int, **changes: Any) -> ThemeInfo:
-    """THEME with notes holding ``number`` mistakes, on the tags it may use, in map order; ``changes`` as for
-    ``info_with_notes``."""
+def with_mistakes(content: Content, number: int, contrasts: int = 0, **changes: Any) -> ThemeInfo:
+    """THEME with notes holding ``number`` mistakes, on the tags it may use, in map order, and ``contrasts`` contrast
+    entries, tied to the first mistakes; ``changes`` as for ``info_with_notes``."""
     sample = notes_for(content, THEME).mistakes[0]
     tags = list(usable_tags(content, THEME))[:number]
     assert len(tags) == number
-    return info_with_notes(content, THEME, mistakes=tuple(replace(sample, tag=tag) for tag in tags), **changes)
+    mistakes = tuple(replace(sample, tag=tag) for tag in tags)
+    entries = tuple(Contrast(f"form {n}", tag) for n, tag in enumerate(tags[:contrasts], 1))
+    return info_with_notes(content, THEME, mistakes=mistakes, contrast=entries, **changes)
 
 
-def every_plan(content: Content) -> Iterator[tuple[str, ThemeInfo, int, list[Order]]]:
-    """The plans for notes of every allowed number of mistakes at every level, over every count and seed, each with a
-    line that says which plan it is, the notes' theme and the count asked for."""
+def without_contrast(info: ThemeInfo) -> ThemeInfo:
+    assert info.notes is not None
+    return replace(info, notes=replace(info.notes, contrast=()))
+
+
+def every_plan(content: Content, contrasts: int = 0) -> Iterator[tuple[str, ThemeInfo, int, int, list[Order]]]:
+    """The plans for notes of every allowed number of mistakes, with ``contrasts`` contrast entries, at every level,
+    over every count and seed, each with a line that says which plan it is, the notes' theme, the count asked for and
+    the seed."""
     fewest, most = MISTAKES
     for number in range(fewest, most + 1):
         for level in Level:
-            info = with_mistakes(content, number, level=level)
+            info = with_mistakes(content, number, contrasts, level=level)
             for count in COUNTS:
                 for seed in SEEDS:
-                    where = f"{number} mistakes, {level.label}, {count} orders, seed {seed}"
-                    yield where, info, count, plan_orders(info, count, ONE, seed)
+                    where = (
+                        f"{number} mistakes, {contrasts} contrast entries, {level.label}, {count} orders, seed {seed}"
+                    )
+                    yield where, info, count, seed, plan_orders(info, count, ONE, seed)
+
+
+def contrast_plans(content: Content) -> Iterator[tuple[str, ThemeInfo, int, int, list[Order]]]:
+    """The plans of ``every_plan`` for notes holding each number of contrast entries in ``CONTRASTS``."""
+    for contrasts in CONTRASTS:
+        yield from every_plan(content, contrasts)
 
 
 def import_copy(path: Path, source: str) -> None:
@@ -70,7 +87,7 @@ def test_orders_carry_the_theme_and_the_right_number_of_different_mistakes(conte
         assert order.theme_id == THEME
         assert len(set(order.mistakes)) == len(order.mistakes) == order.options - 1
         assert set(order.mistakes) <= tags
-    for where, shaped, count, orders in every_plan(content):
+    for where, shaped, count, _seed, orders in every_plan(content):
         tags = {mistake.tag for mistake in shaped.notes.mistakes}
         assert len(orders) == count, where
         assert all(len(set(o.mistakes)) == len(o.mistakes) == o.options - 1 for o in orders), where
@@ -84,11 +101,12 @@ def test_three_options_up_to_a2_and_four_from_b1(content, level, options):
 
 
 def test_every_mistake_is_used_about_as_often_as_any_other(content):
-    info = info_with_notes(content, THEME)
+    """The dealing, seen in notes without a contrast entry: a contrast order may change it (see the contrast tests)."""
+    info = info_with_notes(content, THEME, contrast=())
     used = Counter(tag for order in plan_orders(info, 20, ONE, seed=5) for tag in order.mistakes)
     times = [used[mistake.tag] for mistake in info.notes.mistakes]
     assert max(times) - min(times) <= 1
-    for where, shaped, _count, orders in every_plan(content):
+    for where, shaped, _count, _seed, orders in every_plan(content):
         assert all(len(set(order.mistakes)) == len(order.mistakes) for order in orders), where  # no tag twice
         used = Counter(tag for order in orders for tag in order.mistakes)
         times = [used[mistake.tag] for mistake in shaped.notes.mistakes]  # a mistake never used counts 0
@@ -176,6 +194,52 @@ def test_every_fourth_order_is_a_contrast_only_when_the_notes_name_one(content):
             assert not any(order.contrast for order in plan_orders(unnamed, count, ONE, seed))
 
 
+def test_every_contrast_order_holds_a_contrast_entry_s_tag(content):
+    info = info_with_notes(content, THEME)
+    [entry] = info.notes.contrast
+    assert all(entry.tag in order.mistakes for order in plan_orders(info, 12, ONE, seed=4) if order.contrast)
+    for where, shaped, count, _seed, orders in contrast_plans(content):
+        tied = {entry.tag for entry in shaped.notes.contrast}
+        assert [order.contrast for order in orders] == [n % CONTRAST_EVERY == 0 for n in range(1, count + 1)], where
+        assert all(tied & set(order.mistakes) for order in orders if order.contrast), where
+
+
+def test_contrast_entries_take_turns(content):
+    # two wrong options of six mistakes: a contrast order's hand often holds neither entry's tag
+    info = with_mistakes(content, 6, contrasts=2, level=Level.A1)
+    tied = [entry.tag for entry in info.notes.contrast]
+    first: set[str] = set()
+    for seed in SEEDS:
+        contrasted = [order.mistakes for order in plan_orders(info, 16, ONE, seed) if order.contrast]
+        assert len(contrasted) == 4
+        assert all(any(tag in hand for hand in contrasted) for tag in tied), f"seed {seed}: {contrasted}"
+        first |= set(tied) & set(contrasted[0])
+    assert first == set(tied)  # the seed sets which entry the turns begin with
+
+
+def test_an_order_s_tags_still_differ_after_the_replacement(content):
+    replaced = 0
+    for where, shaped, count, seed, orders in contrast_plans(content):
+        tags = {mistake.tag for mistake in shaped.notes.mistakes}
+        assert all(len(set(o.mistakes)) == len(o.mistakes) == o.options - 1 for o in orders), where
+        assert all(set(o.mistakes) <= tags for o in orders), where
+        dealt = plan_orders(without_contrast(shaped), count, ONE, seed)  # the same dealing, with nothing replaced
+        for order, before in zip(orders, dealt, strict=True):
+            assert order.mistakes[:-1] == before.mistakes[:-1], where  # only the last tag dealt may give way
+            assert order.contrast or order.mistakes == before.mistakes, where
+            replaced += order.mistakes != before.mistakes
+    assert replaced > 0  # the sweep holds orders whose last tag gave way
+
+
+def test_the_balance_holds_within_one_plus_twice_the_contrast_orders(content):
+    """The dealing differs by at most one, and a contrast order moves at most one use from one tag to another, which
+    widens the gap between two tags by at most two."""
+    for where, shaped, _count, _seed, orders in contrast_plans(content):
+        used = Counter(tag for order in orders for tag in order.mistakes)
+        times = [used[mistake.tag] for mistake in shaped.notes.mistakes]  # a mistake never used counts 0
+        assert max(times) - min(times) <= 1 + 2 * sum(order.contrast for order in orders), where
+
+
 def test_the_same_seed_gives_the_same_orders_and_another_seed_others(content):
     info = info_with_notes(content, THEME)
     interests = ["general", "tech"]
@@ -209,17 +273,22 @@ def test_the_orders_do_not_depend_on_the_process(content, tmp_path):
         assert done.stdout.decode().strip() == expected
 
 
-@pytest.mark.parametrize("case", ["no-notes", "no-interests", "unknown-interest", "negative-count", "too-few-tags"])
+@pytest.mark.parametrize(
+    "case",
+    ["no-notes", "no-interests", "unknown-interest", "negative-count", "too-few-tags", "contrast-tag-not-a-mistake"],
+)
 def test_what_cannot_be_planned_is_refused(content, case):
     info = info_with_notes(content, THEME)  # B1: an order has three wrong options
     first, second, third, *_rest = info.notes.mistakes
     two_tags = (first, second, replace(third, tag=first.tag))  # three mistakes, but only two different tags
+    stray = (Contrast("the past simple", "no-such-tag"),)  # a contrast order would hold a tag the notes do not hold
     planned, count, interests, says = {
         "no-notes": (replace(info, notes=None), 4, ONE, "no writer notes"),
         "no-interests": (info, 4, [], "interest"),
         "unknown-interest": (info, 4, ["general", "cooking"], "cooking"),
         "negative-count": (info, -1, ONE, "negative"),
         "too-few-tags": (replace(info, notes=replace(info.notes, mistakes=two_tags)), 4, ONE, "2 different"),
+        "contrast-tag-not-a-mistake": (replace(info, notes=replace(info.notes, contrast=stray)), 4, ONE, "no-such-tag"),
     }[case]
     with pytest.raises(ValueError, match=says):
         plan_orders(planned, count, interests, seed=0)

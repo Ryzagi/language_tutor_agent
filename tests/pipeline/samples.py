@@ -3,7 +3,7 @@
 from dataclasses import replace
 from typing import Any, NamedTuple
 
-from coach.content.model import Content, ExerciseKind, Mistake, ThemeInfo, ThemeType, WriterNotes
+from coach.content.model import Content, Contrast, ExerciseKind, Mistake, ThemeInfo, ThemeType, WriterNotes
 from coach.engine.levels import Level
 from coach.pipeline.candidate import CandidateDraft, OptionDraft
 from coach.pipeline.orders import Order
@@ -12,14 +12,15 @@ from coach.store.notes import MISTAKES, usable_tags
 
 def notes_for(content: Content, theme_id: str) -> WriterNotes:
     """Valid notes for the live theme ``theme_id``: a mistake on each of its own tags, then on the other usable tags in
-    map order, one more mistake than the fewest, so a test can drop one and still hold valid notes."""
+    map order, one more mistake than the fewest, so a test can drop one other than the first and still hold valid notes;
+    and one contrast entry, tied to the first mistake."""
     own = content.tmap.get(theme_id).tags
     tags = [*own, *(tag for tag in usable_tags(content, theme_id) if tag not in own)][: MISTAKES[0] + 1]
     return WriterNotes(
         ThemeType.GRAMMAR,
         f"Whether the learner picks the form the theme {theme_id} teaches.",
         tuple(_mistake(tag, n) for n, tag in enumerate(tags)),
-        ("the past simple",),
+        (Contrast("the past simple", tags[0]),),
         ("I got / I have gotten",),
     )
 
@@ -36,7 +37,8 @@ def info_with_notes(content: Content, theme_id: str, **changes: Any) -> ThemeInf
 def order_for(info: ThemeInfo, kind: ExerciseKind = ExerciseKind.FILL_GAP, **changes: Any) -> Order:
     """An order of ``kind`` on the theme of ``info``, which holds notes, shaped as ``plan_orders`` shapes one: three
     options up to A2 and four from B1, the wrong ones on the first different tags of the notes, set in "general", no
-    contrast; ``changes`` replace its fields."""
+    contrast; ``changes`` replace its fields. The first tag is that of the contrast entry of ``notes_for``, so the
+    order made a contrast order can serve as one."""
     assert info.notes is not None
     options = 3 if info.theme.level <= Level.A2 else 4
     tags = tuple(dict.fromkeys(mistake.tag for mistake in info.notes.mistakes))[: options - 1]

@@ -2,7 +2,9 @@
 field names, and read back by ``load_content``.
 
 ``set_notes`` keeps the notes consistent with the map: every mistake names a tag the theme may use (its own, or one a
-live theme of its level or lower owns), or a new tag the notes bring into the map, owned by the theme."""
+live theme of its level or lower owns), or a new tag the notes bring into the map, owned by the theme. It keeps them
+consistent in themselves too: each contrast entry names the tag of one of the notes' mistakes, and no other entry names
+that tag."""
 
 import re
 from collections.abc import Mapping, Sequence
@@ -45,7 +47,7 @@ async def set_notes(
     before, and bring ``new_tags`` (tag -> family) into the map, owned by the theme, in one transaction; return the
     content as stored. A new tag raises the map version, with a snapshot of the new map, as a content load does, and the
     content version by one; a later load keeps it (origin 'notes'). Raises ``NotesError`` for notes the map cannot
-    hold; nothing is written then."""
+    hold, or whose contrast entries do not each name a mistake of their own; nothing is written then."""
     async with conn.transaction():
         # Held to the commit, as a content load holds it, so a load and new tags are stored one after the other.
         meta = (
@@ -95,6 +97,16 @@ def _check(content: Content, theme_id: str, notes: WriterNotes, new_tags: Mappin
         if mistake.tag in seen:
             raise NotesError(f"the notes of theme {theme_id!r} name the tag {mistake.tag!r} twice")
         seen.add(mistake.tag)
+    tied: set[str] = set()
+    for entry in notes.contrast:
+        if entry.tag not in seen:
+            raise NotesError(
+                f"the contrast entry {entry.form!r} of theme {theme_id!r} names the tag {entry.tag!r}, which none of"
+                " its mistakes carries"
+            )
+        if entry.tag in tied:
+            raise NotesError(f"the notes of theme {theme_id!r} tie two contrast entries to the tag {entry.tag!r}")
+        tied.add(entry.tag)
     families = set(content.tmap.families.values())
     for tag, family in new_tags.items():
         if tag in content.tmap.families:

@@ -6,7 +6,7 @@ from dataclasses import replace
 import pytest
 
 from coach.ai.api import AiError, AiRefused, Step
-from coach.content.model import Content, Doubt, WriterNotes
+from coach.content.model import Content, Contrast, Doubt, WriterNotes
 from coach.pipeline.audit import (
     AUDIT_INSTRUCTIONS,
     CHECKLIST,
@@ -71,7 +71,16 @@ def test_the_prompt_holds_the_theme_the_whole_rule_card_and_the_rest_of_the_note
     assert card.summary in prompt and card.pattern is not None and card.pattern in prompt
     assert all(example in prompt for example in card.examples)
     assert "type: grammar" in lines and notes.tests in prompt
-    assert all(entry in prompt for entry in (*notes.contrast, *notes.both_fine))
+    assert all(text in prompt for text in (*(entry.form for entry in notes.contrast), *notes.both_fine))
+
+
+def test_the_prompt_shows_each_contrast_form_with_its_tag(content):
+    notes = notes_for(content, THEME)
+    first, second, *_rest = (mistake.tag for mistake in notes.mistakes)
+    entries = (Contrast("the past simple", first), Contrast("there is / there are", second))
+    lines = audit_prompt(content, THEME, replace(notes, contrast=entries)).splitlines()
+    shown = lines[lines.index("contrast:") + 1 :][:3]
+    assert shown == [f"- the past simple (tag: {first})", f"- there is / there are (tag: {second})", "both_fine:"]
 
 
 def test_the_prompt_lists_every_tag_the_theme_may_use_with_its_owner(content):
@@ -122,8 +131,11 @@ def test_the_auditor_is_told_the_tag_rules_the_drafter_was_given():
     for rule in [
         "as it shows in this theme's sentences",
         "even when an easier theme teaches the form the mistake gets",
+        "puts this form where the theme's form is needed",  # what ties a contrast entry to its mistake
     ]:
         assert rule in AUDIT_INSTRUCTIONS and rule in DRAFT_INSTRUCTIONS, rule
+    tag_fit = next(line for line in AUDIT_INSTRUCTIONS.splitlines() if line.startswith("- For tag-fit"))
+    assert "contrast entry" in tag_fit  # a contrast form tied to the wrong mistake is a tag-fit doubt
 
 
 async def test_doubts_come_back_as_they_were_given(content):

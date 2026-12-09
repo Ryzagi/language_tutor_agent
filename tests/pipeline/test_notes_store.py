@@ -9,7 +9,7 @@ from typing import Any
 import pytest
 
 from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
-from coach.content.model import Content, Doubt, ThemeInfo, WriterNotes
+from coach.content.model import Content, Contrast, Doubt, ThemeInfo, WriterNotes
 from coach.store.content import load_content, replace_content
 from coach.store.db import Conn
 from coach.store.notes import MAX_TAG_CHARS, MISTAKES, NotesError, set_doubts, set_notes, usable_tags
@@ -44,6 +44,18 @@ def counting(content: Content, count: int) -> Case:
     return THEME, replace(notes, mistakes=tuple(replace(notes.mistakes[0], tag=tag) for tag in tags)), {}
 
 
+def contrasting(content: Content, *tags: str) -> Case:
+    """The theme's notes with a contrast entry tied to each of ``tags``."""
+    entries = tuple(Contrast(f"form {n}", tag) for n, tag in enumerate(tags, 1))
+    return THEME, replace(notes_for(content, THEME), contrast=entries), {}
+
+
+def unused_tag(content: Content) -> str:
+    """A tag the theme may use that none of its sample notes' mistakes carries."""
+    carried = {mistake.tag for mistake in notes_for(content, THEME).mistakes}
+    return next(tag for tag in usable_tags(content, THEME) if tag not in carried)
+
+
 REFUSED: dict[str, tuple[str, Callable[[Content], Case]]] = {  # what the error says, and the case
     "unknown-tag": ("'pp-nowhere', which is not a tag of the map", lambda c: adding(c, "pp-nowhere")),
     "tag-of-a-higher-theme": ("owned by 'b2-third-conditional'", lambda c: adding(c, HIGHER_TAG)),
@@ -55,6 +67,11 @@ REFUSED: dict[str, tuple[str, Callable[[Content], Case]]] = {  # what the error 
     "two-mistakes": ("hold 2 mistakes", lambda c: counting(c, MISTAKES[0] - 1)),
     "nine-mistakes": ("hold 9 mistakes", lambda c: counting(c, MISTAKES[1] + 1)),
     "same-tag-twice": ("'ps-for-pp' twice", lambda c: adding(c, "ps-for-pp")),
+    "contrast-tag-not-a-mistake": ("which none of its mistakes carries", lambda c: contrasting(c, unused_tag(c))),
+    "two-contrasts-one-tag": (
+        "two contrast entries to the tag 'ps-for-pp'",
+        lambda c: contrasting(c, "ps-for-pp", "ps-for-pp"),
+    ),
     "retired-theme": ("not a live theme", lambda c: (LAST_THEME, notes_for(c, LAST_THEME), {})),
     "no-such-theme": ("not a live theme", lambda c: ("zz-no-such-theme", notes_for(c, THEME), {})),
 }
@@ -110,6 +127,20 @@ async def test_notes_are_stored_and_read_back_with_the_content(pool, content):
     assert again.map_version == content.map_version  # no new tag, no new map
     assert again.version == content.version
     assert notes_at == T0
+
+
+async def test_contrast_entries_are_stored_and_read_back_with_their_tags(pool, content):
+    notes = notes_for(content, THEME)
+    first, _second, third, *_rest = (mistake.tag for mistake in notes.mistakes)
+    entries = (Contrast("the past simple", first), Contrast("the present simple", third))
+    notes = replace(notes, contrast=entries)
+    async with pool.connection() as conn:
+        stored = await set_notes(conn, THEME, notes, {}, T0)
+        again = await load_content(conn)
+        kept = await one(conn, "select notes -> 'contrast' from coach.theme where id = %s", THEME)
+    assert stored.themes[THEME].notes == notes == again.themes[THEME].notes
+    assert again.themes[THEME].notes.contrast == entries
+    assert kept == [{"form": "the past simple", "tag": first}, {"form": "the present simple", "tag": third}]
 
 
 async def test_a_new_tag_joins_the_map_under_the_theme_and_raises_the_map_version(pool, content):

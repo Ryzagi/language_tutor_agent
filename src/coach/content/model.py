@@ -74,13 +74,22 @@ class Mistake:
 
 
 @dataclass(frozen=True)
+class Contrast:
+    """A form a theme gets confused with, tied to the mistake that makes it: a contrast exercise offers the form as
+    that mistake's wrong option."""
+
+    form: str  # a form this theme gets confused with, as a short English noun phrase ("the past simple")
+    tag: str  # the tag of the listed mistake that puts this form in the place of the theme's
+
+
+@dataclass(frozen=True)
 class WriterNotes:
     """What a writer of exercises needs to know about a theme."""
 
     type: ThemeType
     tests: str  # what exactly an exercise on this theme tests, in English
     mistakes: tuple[Mistake, ...]  # 3 to 8, their tags all different
-    contrast: tuple[str, ...]  # the forms this theme gets confused with
+    contrast: tuple[Contrast, ...]  # the forms this theme gets confused with, each on a mistake of its own
     both_fine: tuple[str, ...]  # variants correct in American or British English: never a wrong option
 
 

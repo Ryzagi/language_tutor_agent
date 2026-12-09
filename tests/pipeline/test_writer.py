@@ -6,7 +6,7 @@ from dataclasses import replace
 import pytest
 
 from coach.ai.api import AiError, AiRefused, Reply, Step, Usage
-from coach.content.model import INTERESTS, ExerciseKind, ThemeInfo
+from coach.content.model import INTERESTS, Contrast, ExerciseKind, ThemeInfo
 from coach.engine.levels import Level
 from coach.pipeline.candidate import GAP, CandidateDraft, OptionDraft
 from coach.pipeline.free_checks import CODES, LIMITS
@@ -16,6 +16,7 @@ from coach.pipeline.writer import (
     FAULT_ADVICE,
     INTEREST_BRIEF,
     KIND_RULES,
+    REFUSED,
     WRITE_INSTRUCTIONS,
     write,
     write_prompt,
@@ -104,13 +105,48 @@ def test_american_and_british_forms_are_protected(content):
     assert "the notes name none" in write_prompt(order_for(bare), bare)
 
 
-def test_a_contrast_order_names_the_contrast_forms_and_another_order_does_not(content):
-    forms = ("the past continuous", "used to + verb")
-    info = info_with_notes(content, THEME, contrast=forms)
-    contrast = write_prompt(order_for(info, contrast=True), info)
-    assert all(f"- {form}" in contrast.splitlines() for form in forms) and "Contrast:" in contrast
+def test_a_contrast_order_names_the_form_of_its_ordered_mistake_and_no_other(content):
+    ordered, *_middle, left_out = (mistake.tag for mistake in notes_for(content, THEME).mistakes)
+    entries = (Contrast("the past continuous", ordered), Contrast("used to + verb", left_out))
+    info = info_with_notes(content, THEME, contrast=entries)
+    order = order_for(info, contrast=True)
+    assert ordered in order.mistakes and left_out not in order.mistakes
+    prompt = write_prompt(order, info)
+    assert "Contrast: this is a contrast exercise" in prompt
+    assert "The right option is the one with the theme's form." in prompt
+    assert f"The wrong option that carries {ordered} is the past continuous itself" in prompt
+    assert "used to + verb" not in told(order, info)
+    both = write_prompt(order_for(info, contrast=True, mistakes=(ordered, left_out, order.mistakes[1])), info)
+    assert all(f"The wrong option that carries {entry.tag} is {entry.form} itself" in both for entry in entries)
+
+
+def test_a_contrast_order_asking_for_a_meaning_sets_meanings_against_each_other(content):
+    info = info_with_notes(content, THEME)
+    [entry] = info.notes.contrast
+    prompt = write_prompt(order_for(info, ExerciseKind.PICK_MEANING, contrast=True), info)
+    assert f"The wrong option that carries {entry.tag} is the meaning the sentence would have with" in prompt
+    assert f"{entry.form} itself" not in prompt and "The right option is the meaning" in prompt
+
+
+def test_an_order_that_is_not_a_contrast_gets_no_contrast_block(content):
+    info = info_with_notes(content, THEME, contrast=(Contrast("the past continuous", "ps-for-pp"),))
     plain = told(order_for(info), info)
-    assert not any(form in plain for form in forms) and "Contrast:" not in plain
+    assert "ps-for-pp" in order_for(info).mistakes
+    assert "the past continuous" not in plain and "Contrast:" not in plain
+
+
+async def test_a_contrast_order_without_a_contrast_mistake_is_refused(content):
+    info = info_with_notes(content, THEME)
+    [entry] = info.notes.contrast
+    order = order_for(info, contrast=True, mistakes=tuple(m.tag for m in info.notes.mistakes if m.tag != entry.tag))
+    assert len(order.mistakes) == order.options - 1
+    with pytest.raises(ValueError, match=THEME):
+        write_prompt(order, info)
+    ai = ScriptedAi()
+    with pytest.raises(ValueError):
+        await write(ai, order, info)
+    assert ai.calls == []
+    assert write_prompt(replace(order, contrast=False), info)  # the same mistakes serve an order that is no contrast
 
 
 @pytest.mark.parametrize("interest", INTERESTS)
@@ -162,6 +198,16 @@ def test_an_exercise_that_asks_for_a_meaning_has_no_translation_at_any_level(con
 def test_the_long_dash_is_forbidden_in_english():
     assert all(f'"{dash}"' in WRITE_INSTRUCTIONS for dash in LONG_DASHES)
     assert "English text never holds a long dash" in WRITE_INSTRUCTIONS
+
+
+def test_the_format_dash_is_written_as_the_character():
+    """The checks take only " — ", while "a long dash" is "—" or "–": the formats name the character itself."""
+    gloss = next(line for line in WRITE_INSTRUCTIONS.splitlines() if line.startswith("- gloss:"))
+    meaning = KIND_RULES[ExerciseKind.PICK_MEANING].splitlines()
+    full = next(line for line in meaning if line.startswith("- full_sentence:"))
+    for rule in (gloss, full, FAULT_ADVICE["gloss"]):
+        assert '" — "' in rule and "a long dash" not in rule, rule
+    assert "no other long dash" in gloss and "no other long dash" in FAULT_ADVICE["gloss"]
 
 
 def test_the_writer_is_told_every_rule_the_free_checks_hold(content):
@@ -216,7 +262,7 @@ def test_a_fault_code_in_the_feedback_comes_with_its_advice_and_other_lines_as_t
 
 
 def test_every_fault_code_of_the_free_checks_has_its_advice():
-    assert set(FAULT_ADVICE) == {*CODES, "refused"}
+    assert set(FAULT_ADVICE) == {*CODES, REFUSED} and REFUSED == "refused"
     for code, advice in FAULT_ADVICE.items():
         assert advice[0].isupper() and advice.endswith(".") and "\n" not in advice, code
 

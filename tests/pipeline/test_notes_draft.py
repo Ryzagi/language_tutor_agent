@@ -6,11 +6,12 @@ from dataclasses import replace
 import pytest
 
 from coach.ai.api import AiOutOfQuota, AiRefused, Step
-from coach.content.model import Content, Mistake, ThemeType, WriterNotes
+from coach.content.model import Content, Contrast, Mistake, ThemeType, WriterNotes
 from coach.engine.themes import build_map
 from coach.pipeline.notes import (
     DRAFT_ATTEMPTS,
     DRAFT_INSTRUCTIONS,
+    ContrastDraft,
     DraftError,
     MistakeDraft,
     NotesDraft,
@@ -52,7 +53,7 @@ def good_draft(content: Content) -> NotesDraft:
         type=ThemeType.GRAMMAR,
         tests=notes.tests,
         mistakes=[*listed, new],
-        contrast=list(notes.contrast),
+        contrast=[ContrastDraft(form=entry.form, tag=entry.tag) for entry in notes.contrast],
         both_fine=list(notes.both_fine),
     )
 
@@ -66,6 +67,16 @@ def spoil_mistake(draft: NotesDraft, index: int, **changes: object) -> NotesDraf
     mistakes = list(draft.mistakes)
     mistakes[index] = mistakes[index].model_copy(update=changes)
     return draft.model_copy(update={"mistakes": mistakes})
+
+
+def spoil_contrast(draft: NotesDraft, index: int, **changes: object) -> NotesDraft:
+    entries = list(draft.contrast)
+    entries[index] = entries[index].model_copy(update=changes)
+    return draft.model_copy(update={"contrast": entries})
+
+
+def another_contrast(draft: NotesDraft, form: str, tag: str) -> NotesDraft:
+    return draft.model_copy(update={"contrast": [*draft.contrast, ContrastDraft(form=form, tag=tag)]})
 
 
 def with_mistakes(draft: NotesDraft, mistakes: list[MistakeDraft]) -> NotesDraft:
@@ -93,6 +104,13 @@ SPOILED: dict[str, tuple[str, Callable[[NotesDraft], NotesDraft]]] = {  # what t
     "listed-tag-given-a-family": ("must be null", lambda d: spoil_mistake(d, 0, family=FAMILY)),
     "long-dash-in-an-example": ("long dash", lambda d: spoil_mistake(d, 1, wrong="She go there — every day.")),
     "empty-text": ("is empty", lambda d: spoil_mistake(d, 2, what_ru="  ")),
+    "contrast-tag-not-a-mistake": ("is on none of the mistakes", lambda d: spoil_contrast(d, 0, tag="pp-nowhere")),
+    "two-contrasts-one-tag": (
+        "'ps-for-pp' is on 2 contrast entries",
+        lambda d: another_contrast(d, "the past continuous", "ps-for-pp"),
+    ),
+    "long-dash-in-a-contrast-form": ("long dash", lambda d: spoil_contrast(d, 0, form="the past — simple")),
+    "empty-contrast-form": ("is empty", lambda d: spoil_contrast(d, 0, form=" ")),
 }
 
 ENGLISH: dict[str, Callable[[NotesDraft, str], NotesDraft]] = {  # each English text, given a long dash
@@ -100,7 +118,7 @@ ENGLISH: dict[str, Callable[[NotesDraft, str], NotesDraft]] = {  # each English 
     "what_en": lambda d, dash: spoil_mistake(d, 0, what_en=f"The past simple {dash} for the perfect."),
     "wrong": lambda d, dash: spoil_mistake(d, 0, wrong=f"I was in London {dash} once."),
     "right": lambda d, dash: spoil_mistake(d, 0, right=f"I have been to London {dash} once."),
-    "contrast": lambda d, dash: d.model_copy(update={"contrast": [*d.contrast, f"the past {dash} simple"]}),
+    "contrast": lambda d, dash: spoil_contrast(d, 0, form=f"the past {dash} simple"),
     "both_fine": lambda d, dash: d.model_copy(update={"both_fine": [f"I got {dash} I have gotten"]}),
 }
 
@@ -166,6 +184,19 @@ def test_the_instructions_name_every_rule_the_drafter_must_keep():
         assert fact in DRAFT_INSTRUCTIONS, fact
 
 
+def test_the_instructions_say_what_a_contrast_entry_is():
+    described = DRAFT_INSTRUCTIONS.split("\ncontrast: ")[1].split("\n\n")[0]  # the field's paragraph
+    for fact in [
+        *(f"- {field}: " for field in ContrastDraft.model_fields),
+        "the tag of the mistake",
+        "puts this form where the theme's form is needed",
+        "is not a contrast entry",
+        "add that mistake",
+        "leave the form out",
+    ]:
+        assert fact in described, fact
+
+
 def test_feedback_is_passed_on_under_its_own_heading(content):
     plain = draft_prompt(content, THEME)
     sent_back = draft_prompt(content, THEME, ["the first fault", "the second fault"])
@@ -215,7 +246,9 @@ async def test_a_good_draft_becomes_notes_and_new_tags(content):
     ai.push(Step.DRAFT, draft)
     notes, new_tags = await draft_notes(ai, content, THEME)
     expected = tuple(Mistake(m.tag, m.what_ru, m.what_en, m.wrong, m.right, m.from_russian) for m in draft.mistakes)
-    assert notes == WriterNotes(draft.type, draft.tests, expected, tuple(draft.contrast), tuple(draft.both_fine))
+    entries = tuple(Contrast(entry.form, entry.tag) for entry in draft.contrast)
+    assert entries == (Contrast("the past simple", "ps-for-pp"),)
+    assert notes == WriterNotes(draft.type, draft.tests, expected, entries, tuple(draft.both_fine))
     assert new_tags == {NEW_TAG: FAMILY}
     [call] = ai.calls
     assert call.step == Step.DRAFT and call.schema is NotesDraft
@@ -289,3 +322,15 @@ async def test_what_is_drafted_can_be_stored(pool, content):
     async with pool.connection() as conn:
         stored = await set_notes(conn, THEME, notes, new_tags, T0)  # a NotesError would fail the test
     assert stored.themes[THEME].notes == notes and stored.tmap.owner(NEW_TAG) == THEME
+
+
+async def test_drafted_contrast_entries_can_be_stored(pool, content):
+    draft = another_contrast(good_draft(content), "the present simple", NEW_TAG)  # a new mistake may make one too
+    assert draft_faults(content, THEME, draft) == []
+    ai = ScriptedAi()
+    ai.push(Step.DRAFT, draft)
+    notes, new_tags = await draft_notes(ai, content, THEME)
+    async with pool.connection() as conn:
+        stored = await set_notes(conn, THEME, notes, new_tags, T0)  # a NotesError would fail the test
+    entries = (Contrast("the past simple", "ps-for-pp"), Contrast("the present simple", NEW_TAG))
+    assert notes.contrast == entries and stored.themes[THEME].notes == notes
