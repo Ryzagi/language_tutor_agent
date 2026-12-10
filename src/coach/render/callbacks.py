@@ -80,3 +80,11 @@ class Prof(CallbackData, prefix="pf"):
 class Misc(CallbackData, prefix="x"):
     k: str
     v: str
+
+
+class Fr(CallbackData, prefix="fr"):
+    """The friends screen's controls: ``menu``, ``back`` and ``link`` with 0; ``rm`` with a friend's learner id;
+    ``nudge`` with 1 to turn his friends' nudges on, 0 off."""
+
+    k: str
+    v: int

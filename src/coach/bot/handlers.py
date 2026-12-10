@@ -20,6 +20,7 @@ from coach.render.callbacks import (
     Ans,
     Down,
     Easy,
+    Fr,
     Hard,
     Later,
     Misc,
@@ -198,7 +199,8 @@ def build_router(deps: "Deps") -> Router:
 
     async def on_start(message: Message, bot: Bot, command: CommandObject) -> None:
         """/start: a stranger is signed up and greeted; anyone else gets his current step again. Its payload may be
-        another learner's invite (``friends``): it connects a stranger only once he is signed up."""
+        another learner's invite (``friends``): it connects a stranger only once he is signed up, and the one line it
+        may bring comes first."""
         assert message.from_user is not None  # private chats only
         now, user, payload = deps.clock(), message.from_user, command.args
         async with learner_tx(deps.pool, deps.contents, user.id, now) as tx:
@@ -213,7 +215,7 @@ def build_router(deps: "Deps") -> Router:
                 if created is not None:
                     learner_id = created.learner.id
                     outs = await onboarding.start(created, now, new=True)
-                    await friends.signed_up(created, now, user.first_name, payload)
+                    outs = await friends.signed_up(created, now, user.first_name, payload) + outs  # its line first
             if created is None:  # full: the count is taken inside the sign-up, so two strangers cannot share a place
                 await deps.sender.deliver(bot, message.chat.id, 0, [Send(Screen(texts_ru.REPLY_BETA_FULL))])
                 return
@@ -231,6 +233,26 @@ def build_router(deps: "Deps") -> Router:
     async def on_friends_tap(query: CallbackQuery, callback_data: Misc, bot: Bot) -> None:
         """The profile's Friends button: the same screen as /friends, as a new message."""
         await _tap(deps, bot, query, _friends(query.from_user.first_name))
+
+    async def on_fr(query: CallbackQuery, callback_data: Fr, bot: Bot) -> None:
+        """The friends screen's controls, at any step as /friends, edited into the tapped message."""
+        message_id = query.message.message_id if query.message is not None else None
+        first_name, key, value = query.from_user.first_name, callback_data.k, callback_data.v
+        await _tap(
+            deps,
+            bot,
+            query,
+            lambda tx, now: friends.choose(
+                tx,
+                now,
+                first_name,
+                key,
+                value,
+                message_id=message_id,
+                bot_username=deps.bot_username,
+                seeds=deps.seeds,
+            ),
+        )
 
     async def on_today(message: Message, bot: Bot) -> None:
         await _say(deps, bot, message, _today)
@@ -326,6 +348,7 @@ def build_router(deps: "Deps") -> Router:
     router.callback_query.register(on_english, Misc.filter(F.k == "en"))
     router.callback_query.register(on_del, Misc.filter(F.k == "del"))
     router.callback_query.register(on_friends_tap, Misc.filter(F.k == "friends"))
+    router.callback_query.register(on_fr, Fr.filter())
     router.message.register(on_start, CommandStart())
     router.message.register(on_today, Command("today"))
     router.message.register(on_plan, Command("plan"))

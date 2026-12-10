@@ -6,7 +6,9 @@ a streak and the days he completed.
 No transaction here ever waits for another learner's row. A learner's own transaction holds his row ``for no key
 update`` from its start (``learners.learner_tx``); every lock on another learner's row is taken ``skip locked``, so a row
 held by his own transaction, or being deleted, is passed over instead of waited for, and each later statement on that
-row (its update, the foreign key of a notice queued for him or of a friendship) is covered by the lock already held."""
+row (its update, the foreign key of a notice queued for him or of a friendship) is covered by the lock already held.
+A friendship's two rows are written and deleted the lower id's first, by whoever makes or ends it, so two transactions
+on one friendship meet at its first row and the one that waits there holds no row of it."""
 
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -27,7 +29,18 @@ _BEFRIEND = (
     " values (%(low)s, %(high)s, %(at)s), (%(high)s, %(low)s, %(at)s)"
     " on conflict do nothing"
 )
+_UNFRIEND = "delete from coach.friend where learner_id = %s and friend_id = %s"
+# key share, as for a code's owner: his deletion takes his row for update before its cascade deletes his friendships
+# in an order of its own; so it waits for this transaction instead of crossing it, and while it runs his row is
+# passed over
+_KEEP = "select id from coach.learner where id = %s for key share skip locked"
 _FRIEND_IDS = "select friend_id from coach.friend where learner_id = %s order by friend_id"
+_FRIENDS_OF = (
+    "select l.id, l.name, l.day from coach.friend f join coach.learner l on l.id = f.friend_id"
+    " where f.learner_id = %s order by l.id"
+)
+_IS_FRIEND = "select exists (select from coach.friend where learner_id = %s and friend_id = %s) as yes"
+_FRIEND_COUNT = "select count(*) as n from coach.friend where learner_id = %s"
 _STANDINGS = """
 select l.id as learner_id, l.name, l.day, l.next_boundary_at,
        coalesce((n.body #>> '{streak,current}')::int, 0) as streak,
@@ -45,10 +58,10 @@ _COMPLETED_DAYS = (
 )
 _HOLD = "select id, name, day from coach.learner where id = %s for no key update skip locked"
 _RAISE_PENDING = "update coach.learner set pending_freezes = pending_freezes + 1 where id = %s"
-# a friend a finished day may nudge: through the start flow, neither blocked, quiet nor paused, his current day still
-# running and not completed, and not nudged on it yet
+# a friend a finished day may nudge: his friends' nudges on, through the start flow, neither blocked, quiet nor
+# paused, his current day still running and not completed, and not nudged on it yet
 _NUDGEABLE = """
-    l.onboarding_step = 'done' and l.blocked_at is null and not l.quiet and l.zone is not null
+    l.friend_nudges and l.onboarding_step = 'done' and l.blocked_at is null and not l.quiet and l.zone is not null
     and l.next_boundary_at > %(now)s and l.friend_nudge_day <> l.day
     and not coalesce((n.body ->> 'paused')::boolean, false)
     and not exists (select 1 from coach.event e
@@ -151,9 +164,45 @@ async def befriend(conn: Conn, a: int, b: int, at: datetime) -> bool:
     return cursor.rowcount > 0
 
 
+async def keep(conn: Conn, learner_id: int) -> bool:
+    """Hold another learner's row against his deletion until this transaction ends, without waiting: False while his
+    deletion, or a change of his invite code, holds it this instant, or when he is gone. His own transaction does not
+    stop it."""
+    return await (await conn.execute(_KEEP, (learner_id,))).fetchone() is not None
+
+
+async def unfriend(conn: Conn, a: int, b: int) -> bool:
+    """End the friendship of ``a`` and ``b``: its two rows deleted, the lower id's first, as ``befriend`` writes them;
+    False, with nothing changed, when they are not friends. The other learner's row is held first (``keep``)."""
+    low, high = sorted((a, b))
+    first = await conn.execute(_UNFRIEND, (low, high))
+    second = await conn.execute(_UNFRIEND, (high, low))
+    return first.rowcount + second.rowcount > 0
+
+
 async def friend_ids(conn: Conn, learner_id: int) -> list[int]:
     """The ids of his friends, in id order."""
     return [row["friend_id"] for row in await (await conn.execute(_FRIEND_IDS, (learner_id,))).fetchall()]
+
+
+async def friends_of(conn: Conn, learner_id: int) -> list[Peer]:
+    """His friends, in id order, read without a lock."""
+    rows = await (await conn.execute(_FRIENDS_OF, (learner_id,))).fetchall()
+    return [Peer(row["id"], row["name"], row["day"]) for row in rows]
+
+
+async def is_friend(conn: Conn, learner_id: int, friend_id: int) -> bool:
+    """``friend_id`` is one of his friends."""
+    row = await (await conn.execute(_IS_FRIEND, (learner_id, friend_id))).fetchone()
+    assert row is not None
+    return bool(row["yes"])
+
+
+async def friend_count(conn: Conn, learner_id: int) -> int:
+    """How many friends he has."""
+    row = await (await conn.execute(_FRIEND_COUNT, (learner_id,))).fetchone()
+    assert row is not None
+    return int(row["n"])
 
 
 async def standings(conn: Conn, learner_ids: Sequence[int], since: datetime) -> list[Standing]:

@@ -451,13 +451,34 @@ FRIENDS_RULES = "<i>Здесь считаются закрытые дни, а н
 FRIENDS_LINK = "Твоя ссылка для друзей:\n{link}"
 BUTTON_FRIENDS_SHARE = "📨 Позвать друга"
 FRIENDS_SHARE_TEXT = "Тренирую английский по паре вопросов в день. Давай вместе: будем видеть серии друг друга."
-FRIENDS_JOINED = "🎉 {name} пришёл по твоей ссылке. Теперь вы видите серии друг друга в /friends"
+FRIENDS_JOINED = (
+    "🎉 {name} пришёл по твоей ссылке. Теперь вы видите серии друг друга в /friends. Убрать из друзей можно там же."
+)
 FRIENDS_ADDED = "🤝 Теперь вы с {name} друзья. Серии друг друга видно в /friends"
 
 # Friends: the invite reward and the nudge (2026-12-10). Never a word of a broken streak or a missed day.
 
-FRIENDS_CONNECTED = "🤝 {name} теперь у тебя в друзьях. Ваши серии видны в /friends"
+FRIENDS_CONNECTED = "🤝 {name} теперь у тебя в друзьях. Ваши серии видны в /friends. Убрать из друзей можно там же."
 FRIENDS_REWARD_BOTH = "🥶 За твои три дня ты и {name} получили по заморозке серии."
 FRIENDS_REWARD_FRIEND = "🥶 За твои три дня {name} получил заморозку серии, а у тебя их и так полный запас."
 FRIENDS_REWARD_NOTICE = "🥶 {name} закрыл третий день. Вам обоим по заморозке серии."
 FRIENDS_NUDGE = "👋 {name} уже закрыл день. Твои вопросы ждут."
+
+# Friends: the learner's controls and the limit (2026-12-10)
+
+BUTTON_FRIENDS_MANAGE = "Управлять"
+FRIENDS_MANAGE = "👥 <b>Управление друзьями</b>\nНажми на друга, чтобы убрать его из друзей. Он об этом не узнает."
+FRIENDS_MANAGE_NONE = "👥 <b>Управление друзьями</b>\nДрузей пока нет."
+FRIENDS_MANAGE_NOTE = (
+    "<i>Сигналы — это сообщения о том, что друг уже закрыл день. После смены ссылки старая перестанет работать, "
+    "а друзья останутся.</i>"
+)
+BUTTON_FRIENDS_REMOVE = "✕ {name}"
+BUTTON_FRIENDS_NUDGES_ON = "Сигналы от друзей: вкл"
+BUTTON_FRIENDS_NUDGES_OFF = "Сигналы от друзей: выкл"
+BUTTON_FRIENDS_NEW_LINK = "Сменить ссылку"
+BUTTON_FRIENDS_BACK = "‹ Назад"
+TOAST_FRIENDS_NEW_LINK = "Готово, ссылка новая. Старая больше не работает."
+TOAST_FRIENDS_BUSY = "Не получилось, нажми ещё раз через секунду."
+FRIENDS_FULL_THEIRS = "У него уже слишком много друзей"
+FRIENDS_FULL_MINE = "У тебя уже слишком много друзей: убери кого-нибудь в /friends"

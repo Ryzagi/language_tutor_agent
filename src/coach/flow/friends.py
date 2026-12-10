@@ -1,28 +1,39 @@
-"""Friends (2026-12-10): the invite link, what opening it does, the friends screen with the weekly board, and what a
-completed day does for friends: the freeze an invited friend's third day gives him and his inviter, and the nudge.
+"""Friends (2026-12-10): the invite link, what opening it does, the friends screen with the weekly board and its
+controls, and what a completed day does for friends: the freeze an invited friend's third day gives him and his
+inviter, and the nudge.
 
 A learner's link is ``https://t.me/<bot>?start=ref_<code>``; his code is made the first time he opens the friends
 screen. A stranger who signs up by it was invited by the code's owner: the two are friends at once, and the owner is
 told by one notice through the outbox. A learner who opens another's link becomes his friend without being invited,
 and the link's owner is told the same way. His own code, a code nobody holds and any other payload change nothing and
-say nothing. His name for his friends is his Telegram first name, kept on every /start and every opening of the screen.
+say nothing. A link opened while its owner, or the one who opens it, has ``FRIENDS_MOST`` friends makes no friendship,
+and the one who opened it is told so in one line; a stranger is still signed up, invited by nobody. His name for his
+friends is his Telegram first name, kept on every /start and every opening or tap of the screen.
 
 The board ranks him and his friends by the learner-days each completed this week, from Monday 00:00 on his own clock
 (UTC while he has no zone), then by streak, then by name. A friend is shown by his name, streak and days only: nothing
 here reads a level, a theme or an answer. He always sees his own line: below the first ``BOARD_SIZE`` at his real place
-when he is not among them. Names are escaped in the text; the share button carries a URL, not HTML.
+when he is not among them. Names are escaped in the text; the share button carries a URL, not HTML. A name that could
+advertise (``advertises``) reaches no other learner: ``shown_name`` puts "Друг" in its place in every text one learner's
+name is shown or sent to another; he sees his own as it is.
+
+Under the board, "Управлять" opens his controls in the same message: a button per friend that ends the friendship both
+ways without telling the other, the toggle of his friends' nudges, and a new link at once, the old one then a code
+nobody holds, his friends kept. A tap that does not fit what he has now is an old button and changes nothing.
 
 The third learner-day an invited learner completes gives him one freeze in his own transaction, and his inviter one
 more ``pending_freezes`` with a notice through the outbox: the inviter's notebook takes it in his own next transaction
-(``learners.learner_tx``). Each learner-day he completes nudges each friend who has not completed his own, once a
-friend's day, by day on his own clock only, through the outbox. No message here speaks of a broken streak or a missed
-day. A write to another learner's row never waits for him (``store.friends``): a friend whose own transaction is
-running is not nudged, and while the inviter's is, the reward waits for the next learner-day he completes."""
+(``learners.learner_tx``). Each learner-day he completes nudges each friend who has not completed his own and has not
+turned friends' nudges off, once a friend's day, by day on his own clock only, through the outbox. No message here
+speaks of a broken streak or a missed day. A write to another learner's row never waits for him (``store.friends``): a
+friend whose own transaction is running is not nudged, and while the inviter's is, the reward waits for the next
+learner-day he completes."""
 
 import html
 import random
 import re
 import string
+import unicodedata
 from collections.abc import Callable
 from dataclasses import replace
 from datetime import UTC, datetime, time, timedelta
@@ -30,8 +41,9 @@ from urllib.parse import quote, urlencode
 from zoneinfo import ZoneInfo
 
 from coach.engine.streak import give_freeze
-from coach.flow.out import Button, Out, Screen, Send
+from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import texts_ru
+from coach.render.callbacks import Fr
 from coach.store import friends, outbox
 from coach.store.friends import Peer, Standing
 from coach.store.learners import LearnerTx
@@ -42,12 +54,18 @@ WEEK_DAYS = 7  # the most learner-days a week counts
 REWARD_DAYS = 3  # the completed learner-days of an invited learner that give him and his inviter a freeze
 NUDGE_MOST = 20  # the friends one completed day nudges at most
 NUDGE_FROM, NUDGE_UNTIL = time(9, 0), time(22, 0)  # on the friend's own clock: no nudge outside these hours
+FRIENDS_MOST = 50  # the friends a learner may have
 _ALPHABET = string.ascii_lowercase + string.digits
 _PAYLOAD = re.compile(rf"ref_([a-z0-9]{{{CODE_LENGTH}}})")
 _NAME_LENGTH = 32
 _CODE_DRAWS = 5  # one code taken already is one chance in 36**8 per learner: five draws never all fail
 _NOTICE_KEPT = timedelta(hours=24)  # how long a notice to a friend may wait in the outbox; a nudge is kept less
 _SHARE = "https://t.me/share/url"
+# a link, an address or a domain (a dot directly followed by two letters or more), matched on the casefolded name
+_ADVERTISING = re.compile(r"http|www\.|t\.me|@|\.[^\W\d_]{2}")
+_BREAKS = frozenset({"Cc", "Zl", "Zp"})  # control characters (line feeds among them) and line and paragraph separators
+_INVISIBLE = "Cf"  # format characters: zero-width spaces and joiners, direction marks
+_MANAGE, _BACK, _NEW_LINK = Fr(k="menu", v=0).pack(), Fr(k="back", v=0).pack(), Fr(k="link", v=0).pack()
 
 
 def invite_code(seed: int) -> str:
@@ -81,6 +99,23 @@ def clean_name(first_name: str | None) -> str | None:
     return name or None
 
 
+def advertises(name: str) -> bool:
+    """A name that could carry an advertisement or an address to another learner: one holding ``http``, ``www.``,
+    ``t.me``, ``@`` or a dot directly followed by two or more letters (a domain), in any letter case, or any control
+    character or line break. Read as it shows: its compatibility forms folded first (a full-width ``＠`` is an ``@``),
+    its invisible format characters dropped (a zero-width space does not hide a domain)."""
+    if any(unicodedata.category(c) in _BREAKS for c in name):
+        return True
+    shown = "".join(c for c in unicodedata.normalize("NFKC", name) if unicodedata.category(c) != _INVISIBLE)
+    return _ADVERTISING.search(shown.casefold()) is not None
+
+
+def shown_name(name: str | None) -> str:
+    """A learner's name as any other learner sees it, plain: "Друг" when he has none or when it advertises. Every text
+    that shows or sends one learner's name to another takes it from here."""
+    return texts_ru.FRIENDS_NO_NAME if name is None or advertises(name) else name
+
+
 def note_name(tx: LearnerTx, first_name: str | None) -> None:
     """Keep his Telegram first name as his name for his friends; one with nothing in it keeps the name he has."""
     name = clean_name(first_name)
@@ -88,27 +123,39 @@ def note_name(tx: LearnerTx, first_name: str | None) -> None:
         tx.update(name=name)
 
 
-async def signed_up(tx: LearnerTx, now: datetime, first_name: str | None, payload: str | None) -> None:
+async def signed_up(tx: LearnerTx, now: datetime, first_name: str | None, payload: str | None) -> list[Out]:
     """A stranger just signed up by /start with ``payload``: his name kept; with another learner's invite code he was
-    invited by that learner, the two are friends at once, and the inviter gets one notice through the outbox."""
+    invited by that learner, the two are friends at once, and the inviter gets one notice through the outbox. When the
+    inviter has ``FRIENDS_MOST`` friends already, he is invited by nobody and connected to nobody, and told so in one
+    line; otherwise he is told nothing here."""
     note_name(tx, first_name)
     owner = await _owner(tx, payload)
     if owner is None:
-        return
+        return []
+    full = await _full(tx, owner)
+    if full is not None:
+        return [Send(Screen(full))]
     tx.update(invited_by=owner.id)
     await friends.befriend(tx.conn, tx.learner.id, owner.id, now)
     tx.event("friend_added", friend_id=owner.id, invited=True)
     await _notify(tx, owner, texts_ru.FRIENDS_JOINED.format(name=_name(tx.learner.name)), now + _NOTICE_KEPT)
+    return []
 
 
 async def start(tx: LearnerTx, now: datetime, first_name: str | None, payload: str | None) -> list[Out]:
     """/start with ``payload`` from a learner: his name kept; another learner's invite code makes the two friends,
-    when they are not yet: he is told in one line, and the link's owner by one notice through the outbox. He was not
-    invited into the bot, so ``invited_by`` stays."""
+    when they are not yet: he is told in one line, and the link's owner by one notice through the outbox. When either
+    has ``FRIENDS_MOST`` friends already, no friendship is made and he is told so in one line. He was not invited into
+    the bot, so ``invited_by`` stays."""
     note_name(tx, first_name)
     owner = await _owner(tx, payload)
-    if owner is None or not await friends.befriend(tx.conn, tx.learner.id, owner.id, now):
+    if owner is None or await friends.is_friend(tx.conn, tx.learner.id, owner.id):
         return []
+    full = await _full(tx, owner)
+    if full is not None:
+        return [Send(Screen(full))]
+    if not await friends.befriend(tx.conn, tx.learner.id, owner.id, now):
+        return []  # made at this very instant by the owner, who opened his link
     tx.event("friend_added", friend_id=owner.id, invited=False)
     await _notify(tx, owner, texts_ru.FRIENDS_CONNECTED.format(name=_name(tx.learner.name)), now + _NOTICE_KEPT)
     return [Send(Screen(texts_ru.FRIENDS_ADDED.format(name=_name(owner.name))))]
@@ -118,14 +165,40 @@ async def show(
     tx: LearnerTx, now: datetime, first_name: str | None, *, bot_username: str, seeds: Callable[[], int]
 ) -> list[Out]:
     """/friends and the profile's button, at any step: his name kept, his code made the first time from ``seeds``,
-    then the board with his invite link under it, or, while he has no friends, the invitation; either way the button
-    that shares the link."""
+    then the friends screen as a new message."""
     note_name(tx, first_name)
-    link = invite_link(bot_username, await _code(tx, seeds))
-    ids = await friends.friend_ids(tx.conn, tx.learner.id)
-    blocks = [await _board(tx, now, ids), texts_ru.FRIENDS_RULES] if ids else [texts_ru.FRIENDS_NONE]
-    text = "\n\n".join([*blocks, texts_ru.FRIENDS_LINK.format(link=link)])
-    return [Send(Screen(text, ((Button(texts_ru.BUTTON_FRIENDS_SHARE, url=_share_url(link)),),)))]
+    return [Send(await _screen(tx, now, bot_username, seeds))]
+
+
+async def choose(
+    tx: LearnerTx,
+    now: datetime,
+    first_name: str | None,
+    key: str,
+    value: int,
+    *,
+    message_id: int | None,
+    bot_username: str,
+    seeds: Callable[[], int],
+) -> list[Out]:
+    """His tap on the friends control ``key``/``value`` in the message ``message_id``, at any step, as /friends: his
+    name kept, then his controls, the friends screen again, a friend removed, his friends' nudges turned on or off, or
+    a new link. Any other tap is an old button."""
+    note_name(tx, first_name)
+    if (key, value) == ("menu", 0):
+        return [_in_place(await _manage_screen(tx), message_id)]
+    if (key, value) == ("back", 0):
+        return [_in_place(await _screen(tx, now, bot_username, seeds), message_id)]
+    if key == "rm":
+        return await _remove(tx, value, message_id)
+    if key == "nudge" and value in (0, 1):
+        return await _nudges(tx, value == 1, message_id)
+    if (key, value) == ("link", 0):
+        await _draw_code(tx, seeds)
+        tx.event("invite_code_changed")
+        screen = await _screen(tx, now, bot_username, seeds)
+        return [_in_place(screen, message_id), Toast(texts_ru.TOAST_FRIENDS_NEW_LINK)]
+    return _old()
 
 
 async def day_completed(tx: LearnerTx) -> list[Out]:
@@ -195,12 +268,91 @@ def _awake(now: datetime, zone: str) -> bool:
     return NUDGE_FROM <= now.astimezone(ZoneInfo(zone)).time() < NUDGE_UNTIL
 
 
+async def _full(tx: LearnerTx, owner: Peer) -> str | None:
+    """The line telling him that opening ``owner``'s link makes no friendship, when the owner or he himself has
+    ``FRIENDS_MOST`` friends already: the owner's first, since no friend he removes would help; None while both have
+    room. Counted as committed: links opened by two learners at the same instant are each counted without the other."""
+    if await friends.friend_count(tx.conn, owner.id) >= FRIENDS_MOST:
+        return texts_ru.FRIENDS_FULL_THEIRS
+    if await friends.friend_count(tx.conn, tx.learner.id) >= FRIENDS_MOST:
+        return texts_ru.FRIENDS_FULL_MINE
+    return None
+
+
+async def _screen(tx: LearnerTx, now: datetime, bot_username: str, seeds: Callable[[], int]) -> Screen:
+    """The friends screen: the board with his invite link under it, or, while he has no friends, the invitation;
+    either way the button that shares the link and the one that opens his controls. His code is made the first time."""
+    link = invite_link(bot_username, await _code(tx, seeds))
+    ids = await friends.friend_ids(tx.conn, tx.learner.id)
+    blocks = [await _board(tx, now, ids), texts_ru.FRIENDS_RULES] if ids else [texts_ru.FRIENDS_NONE]
+    text = "\n\n".join([*blocks, texts_ru.FRIENDS_LINK.format(link=link)])
+    share = Button(texts_ru.BUTTON_FRIENDS_SHARE, url=_share_url(link))
+    return Screen(text, ((share,), (Button(texts_ru.BUTTON_FRIENDS_MANAGE, _MANAGE),)))
+
+
+async def _manage_screen(tx: LearnerTx) -> Screen:
+    """His controls: a button per friend, by the name he sees then by id, the toggle of his friends' nudges showing how
+    they are set, the new link, and back to the friends screen. A label is plain text, not HTML: names are not
+    escaped there."""
+    peers = await friends.friends_of(tx.conn, tx.learner.id)
+    listed = sorted(peers, key=lambda peer: (shown_name(peer.name).casefold(), peer.id))
+    rows = [
+        (Button(texts_ru.BUTTON_FRIENDS_REMOVE.format(name=shown_name(peer.name)), Fr(k="rm", v=peer.id).pack()),)
+        for peer in listed
+    ]
+    on = tx.learner.friend_nudges
+    label = texts_ru.BUTTON_FRIENDS_NUDGES_ON if on else texts_ru.BUTTON_FRIENDS_NUDGES_OFF
+    toggle = Button(label, Fr(k="nudge", v=0 if on else 1).pack())  # the tap sets the other state
+    controls = (
+        (toggle,),
+        (Button(texts_ru.BUTTON_FRIENDS_NEW_LINK, _NEW_LINK),),
+        (Button(texts_ru.BUTTON_FRIENDS_BACK, _BACK),),
+    )
+    title = texts_ru.FRIENDS_MANAGE if listed else texts_ru.FRIENDS_MANAGE_NONE
+    return Screen(f"{title}\n\n{texts_ru.FRIENDS_MANAGE_NOTE}", (*rows, *controls))
+
+
+async def _remove(tx: LearnerTx, friend_id: int, message_id: int | None) -> list[Out]:
+    """The friendship with ``friend_id`` ended both ways and his list drawn again; the friend is not told. An id that
+    is not one of his friends' is an old button. A friend's row held this instant for his deletion, or for a change of
+    his link, is not waited for: nothing changes, and he is asked to tap again."""
+    me = tx.learner.id
+    if not await friends.is_friend(tx.conn, me, friend_id):
+        return _old()
+    if not await friends.keep(tx.conn, friend_id):
+        return [Toast(texts_ru.TOAST_FRIENDS_BUSY)]
+    if await friends.unfriend(tx.conn, me, friend_id):
+        tx.event("friend_removed", friend_id=friend_id)
+    return [_in_place(await _manage_screen(tx), message_id)]
+
+
+async def _nudges(tx: LearnerTx, on: bool, message_id: int | None) -> list[Out]:
+    """His friends' nudges turned ``on`` or off, and his controls drawn again; a tap that would change nothing is an
+    old button."""
+    if tx.learner.friend_nudges == on:
+        return _old()
+    tx.update(friend_nudges=on)
+    tx.event("friend_nudges", on=on)
+    return [_in_place(await _manage_screen(tx), message_id)]
+
+
+def _in_place(screen: Screen, message_id: int | None) -> Out:
+    """``screen`` edited into the tapped message, or sent when that message is out of reach."""
+    return Send(screen) if message_id is None else Edit(message_id, screen)
+
+
+def _old() -> list[Out]:
+    return [Toast(texts_ru.TOAST_OLD_BUTTON)]
+
+
 async def _board(tx: LearnerTx, now: datetime, friend_ids: list[int]) -> str:
     """The board under its title: a line for him and for each friend, best first, the first ``BOARD_SIZE`` of them,
     then his own at his real place when he is not among them, and how many more there are."""
     me = tx.learner.id
     stored = await friends.standings(tx.conn, [me, *friend_ids], week_start(now, tx.learner.zone))
-    ranked = sorted((_own(tx, s) if s.learner_id == me else s for s in stored), key=_rank)
+    ranked = sorted(
+        (_own(tx, s) if s.learner_id == me else s for s in stored), key=lambda s: _rank(s, you=s.learner_id == me)
+    )
     lines = [_line(place, s, now, you=s.learner_id == me) for place, s in enumerate(ranked[:BOARD_SIZE], start=1)]
     hidden = len(ranked) - BOARD_SIZE
     mine = next(place for place, s in enumerate(ranked, start=1) if s.learner_id == me)
@@ -221,12 +373,18 @@ async def _owner(tx: LearnerTx, payload: str | None) -> Peer | None:
 
 
 async def _code(tx: LearnerTx, seeds: Callable[[], int]) -> str:
-    """His invite code, made the first time: a code another learner holds already is drawn again."""
+    """His invite code, made the first time."""
     if tx.learner.invite_code is not None:
         return tx.learner.invite_code
+    return await _draw_code(tx, seeds)
+
+
+async def _draw_code(tx: LearnerTx, seeds: Callable[[], int]) -> str:
+    """A new invite code for him, in place of the one he has, if any: a code another learner holds, or his own, is
+    drawn again."""
     for _ in range(_CODE_DRAWS):
         code = invite_code(seeds())
-        if await friends.claim_code(tx.conn, tx.learner.id, code):
+        if code != tx.learner.invite_code and await friends.claim_code(tx.conn, tx.learner.id, code):
             tx.update(invite_code=code)
             return code
     raise RuntimeError(f"every one of {_CODE_DRAWS} invite codes drawn is taken: the seeds repeat")
@@ -254,22 +412,23 @@ def _streak(standing: Standing) -> int:
     return standing.streak + (1 if standing.day_completed else 0)
 
 
-def _shown(name: str | None) -> str:
-    return name or texts_ru.FRIENDS_NO_NAME
+def _plain(standing: Standing, *, you: bool) -> str:
+    """A name on the board, plain: his own as it is, to him alone; anyone else's as ``shown_name`` gives it."""
+    return (standing.name or texts_ru.FRIENDS_NO_NAME) if you else shown_name(standing.name)
 
 
 def _name(name: str | None) -> str:
-    """A name as a message carries it: escaped."""
-    return html.escape(_shown(name))
+    """Another learner's name as a message carries it: ``shown_name``, escaped."""
+    return html.escape(shown_name(name))
 
 
-def _rank(standing: Standing) -> tuple[int, int, str, int]:
-    """Most days this week first, then the longest streak, then by name; the id settles the rest."""
-    return (-_days(standing), -_streak(standing), _shown(standing.name).casefold(), standing.learner_id)
+def _rank(standing: Standing, *, you: bool) -> tuple[int, int, str, int]:
+    """Most days this week first, then the longest streak, then by the name shown; the id settles the rest."""
+    return (-_days(standing), -_streak(standing), _plain(standing, you=you).casefold(), standing.learner_id)
 
 
 def _line(place: int, standing: Standing, now: datetime, *, you: bool) -> str:
-    name = _name(standing.name)
+    name = html.escape(_plain(standing, you=you))
     return texts_ru.FRIENDS_LINE.format(
         place=place,
         name=texts_ru.FRIENDS_YOU.format(name=name) if you else name,

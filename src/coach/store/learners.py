@@ -95,6 +95,7 @@ class Learner:  # one field per column of coach.learner, in column order
     invite_rewarded: bool  # his third completed day gave him and his inviter their freezes
     pending_freezes: int  # freezes his invited friends' third days gave him, not in his notebook yet
     friend_nudge_day: int  # his learner-day on which a friend's finished day last nudged him
+    friend_nudges: bool  # a friend's finished day may nudge him; he can turn it off on the friends screen
 
 
 @dataclass(frozen=True)

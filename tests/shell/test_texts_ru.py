@@ -53,6 +53,7 @@ def test_every_text_is_a_non_empty_string_and_toasts_fit_telegram():
         ("FRIENDS_REWARD_FRIEND", {"name"}),
         ("FRIENDS_REWARD_NOTICE", {"name"}),
         ("FRIENDS_NUDGE", {"name"}),
+        ("BUTTON_FRIENDS_REMOVE", {"name"}),
     ],
 )
 def test_templates_take_their_named_fields(name, fields):
