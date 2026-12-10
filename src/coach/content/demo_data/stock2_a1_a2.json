@@ -38,7 +38,7 @@
       "kind": "pick_reply",
       "interest": "lol",
       "contrast": false,
-      "sentence": "Why are you so quiet in our League game tonight?",
+      "sentence": "Why are you so quiet tonight? You always talk a lot in League!",
       "full": "Sorry, my little sister is sleeping in the next room.",
       "options": [
         {
@@ -63,7 +63,7 @@
           "en": "There is only one next room, and both people know which: the next room."
         }
       ],
-      "translation_ru": "— Почему ты сегодня такой тихий в нашей игре в League? — Прости, младшая сестра спит в соседней комнате.",
+      "translation_ru": "— Почему ты сегодня такой тихий? Ты же всегда много болтаешь в League! — Прости, младшая сестра спит в соседней комнате.",
       "gloss": null
     },
     {
@@ -170,32 +170,32 @@
       "kind": "fill_gap",
       "interest": "chatting",
       "contrast": false,
-      "sentence": "Can you call me back? ___ is very bad here.",
-      "full": "Can you call me back? The connection is very bad here.",
+      "sentence": "Can you call me back? I think ___ is bad here.",
+      "full": "Can you call me back? I think the connection is bad here.",
       "options": [
         {
-          "text": "A connection",
+          "text": "a connection",
           "right": false,
           "tag": "the-for-a",
           "ru": "Речь о связи, по которой мы сейчас говорим: ясно, о какой, поэтому the.",
           "en": "This is the connection we are using right now; it is clear which one, so the."
         },
         {
-          "text": "The connection",
+          "text": "the connection",
           "right": true,
           "tag": null,
           "ru": "Связь — та самая, по которой идёт этот звонок, она ясна из ситуации: the.",
           "en": "It is the connection of this call, clear from the situation: the."
         },
         {
-          "text": "Connection",
+          "text": "connection",
           "right": false,
           "tag": "no-article",
-          "ru": "Перед одним предметом нужен артикль; по-русски «связь плохая» без него, но в английском так нельзя.",
+          "ru": "Перед одним предметом нужен артикль; по-русски «плохая связь» без него, но в английском так нельзя.",
           "en": "One thing needs an article; Russian has none here, but English does."
         }
       ],
-      "translation_ru": "Можешь мне перезвонить? Здесь очень плохая связь.",
+      "translation_ru": "Можешь перезвонить? Кажется, здесь плохая связь.",
       "gloss": null
     },
     {
@@ -224,7 +224,7 @@
           "text": "Who is boy in your new profile photo?",
           "right": false,
           "tag": "no-article",
-          "ru": "Перед одним человеком нужен артикль; по-русски «этот мальчик» без него, но в английском нужен the.",
+          "ru": "Перед одним человеком нужен артикль; по-русски «мальчик» стоит без него, но в английском нужен the.",
           "en": "One person needs an article; Russian has none, but English needs the."
         }
       ],
@@ -283,8 +283,8 @@
           "text": "have",
           "right": false,
           "tag": "have-for-there",
-          "ru": "Русское «есть» тянет к have, но здесь никто ничего не «имеет»: о том, что где-то что-то есть, говорят there is.",
-          "en": "Russian «есть» pulls toward have, but nobody owns anything here; for something being somewhere, use there is."
+          "ru": "Русское «есть» тянет к have, но у have здесь нет подлежащего: on this map — это место. Можно сказать this map has one lane, но после on this map нужно there is.",
+          "en": "Russian «есть» pulls toward have, but have has no subject here: on this map is a place. You can say this map has one lane, but after on this map you need there is."
         },
         {
           "text": "there",
@@ -302,32 +302,32 @@
       "kind": "pick_sentence",
       "interest": "lol",
       "contrast": false,
-      "sentence": "Как сказать: «В League много простых чемпионов для новичков»?",
-      "full": "In League there are a lot of easy champions for new players.",
+      "sentence": "Как спросить: «В ARAM есть джунгли?»",
+      "full": "Is there a jungle in ARAM?",
       "options": [
         {
-          "text": "In League have a lot of easy champions for new players.",
+          "text": "Are there a jungle in ARAM?",
           "right": false,
           "tag": "have-for-there",
-          "ru": "Русское «есть» тянет к have, но у have здесь нет подлежащего; нужно there are.",
-          "en": "Russian «есть» pulls toward have, but have has no subject here; you need there are."
+          "ru": "Jungle — одно слово в единственном числе, поэтому is there, а не are there.",
+          "en": "Jungle is singular, so is there, not are there."
         },
         {
-          "text": "In League a lot of easy champions for new players.",
+          "text": "Have a jungle in ARAM?",
           "right": false,
-          "tag": "be-omitted",
-          "ru": "В русском глагол можно опустить, а в английском фраза без него не работает: нужно there are.",
-          "en": "Russian can drop the verb, but English needs one: there are."
+          "tag": "have-for-there",
+          "ru": "Русское «есть» тянет к have, но у have здесь нет подлежащего. Можно спросить Does ARAM have a jungle?, а без подлежащего нужно is there.",
+          "en": "Russian «есть» pulls toward have, but have has no subject here. You can ask Does ARAM have a jungle?, but without a subject use is there."
         },
         {
-          "text": "In League there are a lot of easy champions for new players.",
+          "text": "Is there a jungle in ARAM?",
           "right": true,
           "tag": null,
-          "ru": "Чемпионов много, поэтому there are: так говорят, что в игре что-то есть.",
-          "en": "There are many champions, so there are: this says what is in the game."
+          "ru": "Спрашиваем, есть ли что-то где-то: is there + a + существительное.",
+          "en": "To ask whether something is somewhere: is there + a + noun."
         }
       ],
-      "translation_ru": "В League много простых чемпионов для новичков.",
+      "translation_ru": "В ARAM есть джунгли?",
       "gloss": null
     },
     {
@@ -365,65 +365,65 @@
     },
     {
       "theme": "a1-there-is",
-      "kind": "pick_reply",
+      "kind": "pick_word",
       "interest": "overwatch",
       "contrast": false,
-      "sentence": "Why can't we start our Overwatch match?",
-      "full": "In our team there are only four players.",
+      "sentence": "There ___ any healers on our team, so I'll play Mercy.",
+      "full": "There aren't any healers on our team, so I'll play Mercy.",
       "options": [
         {
-          "text": "In our team there are only four players.",
+          "text": "aren't",
           "right": true,
           "tag": null,
-          "ru": "Игроков несколько, поэтому there are: так говорят, сколько кого-то где-то есть.",
-          "en": "Players is plural, so there are: this says how many people are somewhere."
+          "ru": "Хилов несколько, поэтому отрицание во множественном числе: there aren't any.",
+          "en": "Healers is plural, so the negative is there aren't any."
         },
         {
-          "text": "In our team have only four players.",
+          "text": "isn't",
           "right": false,
           "tag": "have-for-there",
-          "ru": "Русское «есть» тянет к have, но у have здесь нет подлежащего; нужно there are.",
-          "en": "Russian «есть» pulls toward have, but have has no subject here; you need there are."
+          "ru": "Isn't — для одного предмета, а healers — множественное число: aren't.",
+          "en": "Isn't is for one thing; healers is plural, so aren't."
         },
         {
-          "text": "In our team only four players.",
+          "text": "haven't",
           "right": false,
-          "tag": "be-omitted",
-          "ru": "По-русски «в команде только четыре игрока» без глагола, но в английском нужно there are.",
-          "en": "Russian needs no verb here, but English needs there are."
+          "tag": "have-for-there",
+          "ru": "Русское «у нас нет» тянет к haven't, но после there нужен глагол be: there aren't.",
+          "en": "Russian «у нас нет» pulls toward haven't, but there takes be: there aren't."
         }
       ],
-      "translation_ru": "— Почему мы не можем начать наш матч в Overwatch? — В нашей команде только четыре игрока.",
+      "translation_ru": "В нашей команде нет хилов, так что я возьму Мерси.",
       "gloss": null
     },
     {
       "theme": "a1-there-is",
-      "kind": "pick_word",
+      "kind": "fill_gap",
       "interest": "marvel_rivals",
       "contrast": false,
-      "sentence": "In Marvel Rivals ___ a shark hero. His name is Jeff!",
-      "full": "In Marvel Rivals there is a shark hero. His name is Jeff!",
+      "sentence": "___ a shark hero in Marvel Rivals. His name is Jeff!",
+      "full": "There is a shark hero in Marvel Rivals. His name is Jeff!",
       "options": [
         {
-          "text": "have",
+          "text": "Have",
           "right": false,
           "tag": "have-for-there",
-          "ru": "Русское «есть» тянет к have, но здесь некому «иметь»: о том, что в игре что-то есть, говорят there is.",
-          "en": "Russian «есть» pulls toward have, but there is no owner here; to say what is in a game, use there is."
+          "ru": "Русское «есть» тянет к have, но у have здесь нет подлежащего. Можно сказать Marvel Rivals has a shark hero, но без подлежащего нужно there is.",
+          "en": "Russian «есть» pulls toward have, but have has no subject here. You can say Marvel Rivals has a shark hero, but without a subject use there is."
         },
         {
-          "text": "there is",
+          "text": "There is",
           "right": true,
           "tag": null,
           "ru": "Герой один, поэтому there is + a: так говорят, что в игре что-то есть.",
           "en": "There is one hero, so there is + a: this says that something is in the game."
         },
         {
-          "text": "there",
+          "text": "There are",
           "right": false,
-          "tag": "be-omitted",
-          "ru": "Одного there мало: без is в предложении нет глагола.",
-          "en": "There alone is not enough: without is the sentence has no verb."
+          "tag": "have-for-there",
+          "ru": "Герой один, поэтому there is; there are — для нескольких предметов.",
+          "en": "There is one hero, so there is; there are is for more than one."
         }
       ],
       "translation_ru": "В Marvel Rivals есть герой-акула. Его зовут Джефф!",
@@ -435,24 +435,24 @@
       "interest": "chatting",
       "contrast": false,
       "sentence": "Why were you offline all weekend?",
-      "full": "In my grandma's village there is no internet.",
+      "full": "There is no internet in my grandma's village.",
       "options": [
         {
-          "text": "In my grandma's village have no internet.",
+          "text": "There are no internet in my grandma's village.",
           "right": false,
           "tag": "have-for-there",
-          "ru": "Русское «нет интернета» тянет к have no, но у have здесь нет подлежащего; нужно there is no.",
-          "en": "Russian pulls toward have no, but have has no subject here; you need there is no."
+          "ru": "Internet не считается по штукам, поэтому there is no, а не there are no.",
+          "en": "Internet cannot be counted, so there is no, not there are no."
         },
         {
-          "text": "In my grandma's village no internet.",
+          "text": "Is no internet in my grandma's village.",
           "right": false,
-          "tag": "be-omitted",
-          "ru": "По-русски «в деревне нет интернета» без глагола, но в английском нужно there is no.",
-          "en": "Russian needs no verb here, but English needs there is no."
+          "tag": "have-for-there",
+          "ru": "Без there фраза не работает: чтобы сказать, что чего-то где-то нет, нужно there is no, а не просто is no.",
+          "en": "Without there the sentence does not work: to say something is not somewhere, use there is no, not just is no."
         },
         {
-          "text": "In my grandma's village there is no internet.",
+          "text": "There is no internet in my grandma's village.",
           "right": true,
           "tag": null,
           "ru": "Чтобы сказать, что чего-то где-то нет, говорят there is no + существительное.",
@@ -464,35 +464,35 @@
     },
     {
       "theme": "a1-there-is",
-      "kind": "fill_gap",
+      "kind": "pick_reply",
       "interest": "chatting",
       "contrast": false,
-      "sentence": "In our town ___ a new gaming club. Let's go on Saturday!",
-      "full": "In our town there is a new gaming club. Let's go on Saturday!",
+      "sentence": "Come to my place! We're watching a film.",
+      "full": "Great! Is there any pizza?",
       "options": [
         {
-          "text": "have",
+          "text": "Great! There is any pizza?",
           "right": false,
-          "tag": "have-for-there",
-          "ru": "Русское «у нас есть» тянет к have, но здесь нет подлежащего: нужно there is.",
-          "en": "Russian «у нас есть» pulls toward have, but there is no subject here: you need there is."
+          "tag": "q-word-order",
+          "ru": "В вопросе is выходит вперёд: is there any pizza? Одной интонации, как в русском, мало.",
+          "en": "In a question is comes first: is there any pizza? Intonation alone, as in Russian, is not enough."
         },
         {
-          "text": "there",
-          "right": false,
-          "tag": "be-omitted",
-          "ru": "После there нужен глагол: there is a new gaming club.",
-          "en": "There needs a verb after it: there is a new gaming club."
-        },
-        {
-          "text": "there is",
+          "text": "Great! Is there any pizza?",
           "right": true,
           "tag": null,
-          "ru": "Клуб один, и о нём говорят впервые, поэтому there is + a.",
-          "en": "One club, mentioned for the first time, so there is + a."
+          "ru": "Спрашиваем, есть ли что-то: is there any + существительное.",
+          "en": "To ask whether something is there: is there any + noun."
+        },
+        {
+          "text": "Great! Are there any pizza?",
+          "right": false,
+          "tag": "have-for-there",
+          "ru": "Pizza здесь не считается по штукам, поэтому is there, а не are there.",
+          "en": "Pizza is not counted here, so is there, not are there."
         }
       ],
-      "translation_ru": "В нашем городе есть новый компьютерный клуб. Давай сходим в субботу!",
+      "translation_ru": "— Приходи ко мне! Мы смотрим фильм. — Отлично! А пицца есть?",
       "gloss": null
     },
     {
@@ -599,8 +599,8 @@
       "kind": "fill_gap",
       "interest": "overwatch",
       "contrast": false,
-      "sentence": "Our tank ___ ten minutes ago, so we lost the match.",
-      "full": "Our tank left ten minutes ago, so we lost the match.",
+      "sentence": "Our tank ___ in the first minute, so we lost the match.",
+      "full": "Our tank left in the first minute, so we lost the match.",
       "options": [
         {
           "text": "leaved",
@@ -613,15 +613,15 @@
           "text": "has left",
           "right": false,
           "tag": "pp-past-time",
-          "ru": "С ago Present Perfect не ставят: время названо и прошло, нужен Past Simple.",
-          "en": "Ago does not go with Present Perfect: the time is named and over, so Past Simple."
+          "ru": "Время названо (in the first minute), и матч уже закончился, поэтому нужен Past Simple, а не Present Perfect.",
+          "en": "The time is named (in the first minute) and the match is over, so Past Simple, not Present Perfect."
         },
         {
           "text": "left",
           "right": true,
           "tag": null,
-          "ru": "Ten minutes ago — законченное прошлое, а leave — неправильный глагол: left.",
-          "en": "Ten minutes ago is finished past, and leave is irregular: left."
+          "ru": "Время в прошлом названо, а leave — неправильный глагол: left.",
+          "en": "A past time is named, and leave is irregular: left."
         }
       ],
       "translation_ru": null,
@@ -1061,29 +1061,29 @@
       "kind": "fill_gap",
       "interest": "lol",
       "contrast": false,
-      "sentence": "For me, mid ___ than top, so I always play top.",
+      "sentence": "For me, mid is ___ than top, so I always play top.",
       "full": "For me, mid is harder than top, so I always play top.",
       "options": [
         {
-          "text": "is harder",
+          "text": "harder",
           "right": true,
           "tag": null,
-          "ru": "Hard — короткое слово, поэтому harder, а перед ним нужен is.",
-          "en": "Hard is a short word, so harder, and it needs is before it."
+          "ru": "Hard — короткое слово, поэтому сравнение через -er: harder.",
+          "en": "Hard is a short word, so its comparative takes -er: harder."
         },
         {
-          "text": "harder",
-          "right": false,
-          "tag": "be-omitted",
-          "ru": "По-русски «мид сложнее» без глагола, но в английском нужен is.",
-          "en": "Russian «мид сложнее» has no verb, but English needs is."
-        },
-        {
-          "text": "is more hard",
+          "text": "more hard",
           "right": false,
           "tag": "more-er",
           "ru": "Hard — короткое прилагательное, его сравнивают через -er: harder, а не more hard.",
           "en": "Hard is short, so it takes -er: harder, not more hard."
+        },
+        {
+          "text": "more harder",
+          "right": false,
+          "tag": "more-er",
+          "ru": "Здесь смешаны оба способа: -er уже есть, more лишнее.",
+          "en": "This mixes both ways; with -er, more is not needed."
         }
       ],
       "translation_ru": null,
@@ -1127,29 +1127,29 @@
       "kind": "fill_gap",
       "interest": "overwatch",
       "contrast": false,
-      "sentence": "Our new Overwatch team ___ than the old one: we win almost every game.",
-      "full": "Our new Overwatch team is stronger than the old one: we win almost every game.",
+      "sentence": "Vika plays Reinhardt now, and our team is much ___.",
+      "full": "Vika plays Reinhardt now, and our team is much stronger.",
       "options": [
         {
-          "text": "stronger",
-          "right": false,
-          "tag": "be-omitted",
-          "ru": "По-русски «команда сильнее» без глагола, но в английском нужен is.",
-          "en": "Russian «команда сильнее» has no verb, but English needs is."
-        },
-        {
-          "text": "is more strong",
+          "text": "more strong",
           "right": false,
           "tag": "more-er",
           "ru": "Strong — короткое слово, поэтому stronger, а не more strong.",
           "en": "Strong is a short word, so stronger, not more strong."
         },
         {
-          "text": "is stronger",
+          "text": "more stronger",
+          "right": false,
+          "tag": "more-er",
+          "ru": "Stronger уже сравнение, more перед ним лишнее.",
+          "en": "Stronger is already a comparative, so more before it is extra."
+        },
+        {
+          "text": "stronger",
           "right": true,
           "tag": null,
-          "ru": "Strong — короткое прилагательное: stronger than, а перед ним is.",
-          "en": "Strong is a short adjective: stronger than, with is before it."
+          "ru": "Strong — короткое прилагательное, поэтому -er: much stronger.",
+          "en": "Strong is a short adjective, so it takes -er: much stronger."
         }
       ],
       "translation_ru": null,
@@ -1167,15 +1167,8 @@
           "text": "Great! Overwatch runs much faster now.",
           "right": true,
           "tag": null,
-          "ru": "Fast — короткое слово: faster, а Overwatch — это it, поэтому runs с -s.",
-          "en": "Fast is short: faster, and Overwatch is an it, so runs with -s."
-        },
-        {
-          "text": "Great! Overwatch run much faster now.",
-          "right": false,
-          "tag": "no-third-s",
-          "ru": "Overwatch — это it, а после it к глаголу добавляется -s: runs.",
-          "en": "Overwatch is an it, and after it the verb takes -s: runs."
+          "ru": "Fast — короткое слово, поэтому faster: much faster.",
+          "en": "Fast is a short word, so faster: much faster."
         },
         {
           "text": "Great! Overwatch runs much more fast now.",
@@ -1183,6 +1176,13 @@
           "tag": "more-er",
           "ru": "Fast — короткое слово, его сравнивают через -er: faster, а не more fast.",
           "en": "Fast is short, so it takes -er: faster, not more fast."
+        },
+        {
+          "text": "Great! Overwatch runs much more faster now.",
+          "right": false,
+          "tag": "more-er",
+          "ru": "Faster уже сравнение, more перед ним лишнее.",
+          "en": "Faster is already a comparative, so more before it is extra."
         }
       ],
       "translation_ru": null,
@@ -1193,29 +1193,29 @@
       "kind": "fill_gap",
       "interest": "marvel_rivals",
       "contrast": false,
-      "sentence": "The new Marvel Rivals map ___ than the old ones. I love it!",
-      "full": "The new Marvel Rivals map is more beautiful than the old ones. I love it!",
+      "sentence": "I love Tokyo 2099. It's ___ than the other maps!",
+      "full": "I love Tokyo 2099. It's more beautiful than the other maps!",
       "options": [
         {
-          "text": "more beautiful",
-          "right": false,
-          "tag": "be-omitted",
-          "ru": "По-русски «карта красивее» без глагола, но в английском нужен is.",
-          "en": "Russian «карта красивее» has no verb, but English needs is."
-        },
-        {
-          "text": "is more beautiful",
-          "right": true,
-          "tag": null,
-          "ru": "Beautiful — длинное слово, поэтому more beautiful, а перед ним is.",
-          "en": "Beautiful is a long word, so more beautiful, with is before it."
-        },
-        {
-          "text": "is beautifuller",
+          "text": "beautifuller",
           "right": false,
           "tag": "more-er",
           "ru": "Beautiful — длинное слово, к нему не добавляют -er, а ставят more.",
           "en": "Beautiful is long, so it takes more, not -er."
+        },
+        {
+          "text": "more beautiful",
+          "right": true,
+          "tag": null,
+          "ru": "Beautiful — длинное слово, поэтому more beautiful than.",
+          "en": "Beautiful is a long word, so more beautiful than."
+        },
+        {
+          "text": "the most beautiful",
+          "right": false,
+          "tag": "more-er",
+          "ru": "The most beautiful — «самая красивая» из всех, а с than сравнивают с другими: more beautiful.",
+          "en": "The most beautiful is for the top one of all; with than you need more beautiful."
         }
       ],
       "translation_ru": null,
@@ -1226,29 +1226,29 @@
       "kind": "fill_gap",
       "interest": "chatting",
       "contrast": false,
-      "sentence": "Voice messages ___ than texts, so I send them all the time.",
+      "sentence": "Voice messages are ___ than texts, so I send them all the time.",
       "full": "Voice messages are quicker than texts, so I send them all the time.",
       "options": [
         {
-          "text": "quicker",
-          "right": false,
-          "tag": "be-omitted",
-          "ru": "По-русски «голосовые быстрее» без глагола, но в английском нужен are.",
-          "en": "Russian «голосовые быстрее» has no verb, but English needs are."
-        },
-        {
-          "text": "are more quick",
+          "text": "more quick",
           "right": false,
           "tag": "more-er",
           "ru": "Quick — короткое слово, поэтому quicker, а не more quick.",
           "en": "Quick is a short word, so quicker, not more quick."
         },
         {
-          "text": "are quicker",
+          "text": "more quicker",
+          "right": false,
+          "tag": "more-er",
+          "ru": "Quicker уже сравнение, more перед ним лишнее.",
+          "en": "Quicker is already a comparative, so more before it is extra."
+        },
+        {
+          "text": "quicker",
           "right": true,
           "tag": null,
-          "ru": "Сообщений много, поэтому are, а quick — короткое слово: quicker.",
-          "en": "Messages is plural, so are, and quick is short: quicker."
+          "ru": "Quick — короткое слово, поэтому -er: quicker than.",
+          "en": "Quick is a short word, so it takes -er: quicker than."
         }
       ],
       "translation_ru": null,
@@ -1259,29 +1259,29 @@
       "kind": "pick_sentence",
       "interest": "chatting",
       "contrast": false,
-      "sentence": "Как сказать: «Моя мама пишет сообщения длиннее, чем я»?",
-      "full": "My mum writes longer messages than me.",
+      "sentence": "Как сказать: «Моя мама пишет сообщения гораздо длиннее, чем я»?",
+      "full": "My mum writes much longer messages than me.",
       "options": [
         {
-          "text": "My mum writes longer messages than me.",
+          "text": "My mum writes much longer messages than me.",
           "right": true,
           "tag": null,
           "ru": "Long — короткое слово: longer, а мама — это she, поэтому writes с -s.",
-          "en": "Long is short: longer, and mum is a she, so writes with -s."
+          "en": "Long is a short word: longer, and mum is a she, so writes with -s."
         },
         {
-          "text": "My mum write longer messages than me.",
+          "text": "My mum write much longer messages than me.",
           "right": false,
           "tag": "no-third-s",
           "ru": "Мама — это she, а после she к глаголу добавляется -s: writes.",
           "en": "Mum is a she, and after she the verb takes -s: writes."
         },
         {
-          "text": "My mum writes more long messages than me.",
+          "text": "My mum writes much more long messages than me.",
           "right": false,
           "tag": "more-er",
-          "ru": "Long — короткое слово, поэтому longer, а не more long.",
-          "en": "Long is a short word, so longer, not more long."
+          "ru": "Long — короткое слово, поэтому much longer, а не much more long.",
+          "en": "Long is a short word, so much longer, not much more long."
         }
       ],
       "translation_ru": null,
@@ -1296,11 +1296,11 @@
       "full": "My new backpack is heavier than the old one.",
       "options": [
         {
-          "text": "My new backpack heavier than the old one.",
+          "text": "My new backpack is more heavy than the old one.",
           "right": false,
-          "tag": "be-omitted",
-          "ru": "По-русски «рюкзак тяжелее» без глагола, но в английском нужен is.",
-          "en": "Russian «рюкзак тяжелее» has no verb, but English needs is."
+          "tag": "more-er",
+          "ru": "Heavy — короткое слово, его сравнивают через -er: heavier, а не more heavy.",
+          "en": "Heavy is short, so it takes -er: heavier, not more heavy."
         },
         {
           "text": "My new backpack is heavier than the old one.",
@@ -1310,11 +1310,11 @@
           "en": "Heavy is a short word ending in -y: the y becomes i before -er: heavier."
         },
         {
-          "text": "My new backpack is more heavy than the old one.",
+          "text": "My new backpack is more heavier than the old one.",
           "right": false,
           "tag": "more-er",
-          "ru": "Heavy — короткое слово, его сравнивают через -er: heavier, а не more heavy.",
-          "en": "Heavy is short, so it takes -er: heavier, not more heavy."
+          "ru": "Heavier уже сравнение, more перед ним лишнее.",
+          "en": "Heavier is already a comparative, so more before it is extra."
         }
       ],
       "translation_ru": null,
@@ -1369,18 +1369,18 @@
           "en": "A day of the week takes on: on Friday."
         },
         {
-          "text": "It on Friday at four.",
-          "right": false,
-          "tag": "be-omitted",
-          "ru": "По-русски «он в пятницу» без глагола, но в английском нужен is: it's.",
-          "en": "Russian «он в пятницу» has no verb, but English needs is: it's."
-        },
-        {
           "text": "It's in Friday at four.",
           "right": false,
           "tag": "in-for-on",
           "ru": "Русское «в пятницу» тянет к in, но перед днём недели ставят on.",
           "en": "Russian «в пятницу» pulls toward in, but a day of the week takes on."
+        },
+        {
+          "text": "It's at Friday at four.",
+          "right": false,
+          "tag": "in-for-on",
+          "ru": "At — для точного времени, а Friday — день недели: on Friday.",
+          "en": "At is for a clock time; Friday is a day, so on Friday."
         }
       ],
       "translation_ru": null,
@@ -1395,11 +1395,11 @@
       "full": "My girlfriend watches Overwatch tournaments on Sundays.",
       "options": [
         {
-          "text": "My girlfriend watch Overwatch tournaments on Sundays.",
+          "text": "My girlfriend watches Overwatch tournaments at Sundays.",
           "right": false,
-          "tag": "no-third-s",
-          "ru": "Девушка — это she, а после she к глаголу добавляется -es: watches.",
-          "en": "Girlfriend is a she, and after she the verb takes -es: watches."
+          "tag": "in-for-on",
+          "ru": "At — для точного времени, а с днями недели ставят on: on Sundays.",
+          "en": "At is for clock times; days of the week take on: on Sundays."
         },
         {
           "text": "My girlfriend watches Overwatch tournaments in Sundays.",
@@ -1424,29 +1424,29 @@
       "kind": "pick_word",
       "interest": "overwatch",
       "contrast": false,
-      "sentence": "Dima's Overwatch tournament ___ May, so he plays every day now.",
+      "sentence": "Dima's Overwatch tournament is ___ May, so he plays every day now.",
       "full": "Dima's Overwatch tournament is in May, so he plays every day now.",
       "options": [
         {
-          "text": "is in",
+          "text": "in",
           "right": true,
           "tag": null,
-          "ru": "Месяцы идут с in: in May, а перед ним нужен is.",
-          "en": "Months take in: in May, with is before it."
+          "ru": "Месяцы идут с in: in May.",
+          "en": "Months take in: in May."
         },
         {
-          "text": "in",
-          "right": false,
-          "tag": "be-omitted",
-          "ru": "По-русски «турнир в мае» без глагола, но в английском нужен is.",
-          "en": "Russian «турнир в мае» has no verb, but English needs is."
-        },
-        {
-          "text": "is on",
+          "text": "on",
           "right": false,
           "tag": "in-for-on",
           "ru": "On — для дней и дат, а месяц идёт с in.",
           "en": "On is for days and dates; a month takes in."
+        },
+        {
+          "text": "at",
+          "right": false,
+          "tag": "in-for-on",
+          "ru": "At — для точного времени, а месяц идёт с in.",
+          "en": "At is for a clock time; a month takes in."
         }
       ],
       "translation_ru": null,
@@ -1457,29 +1457,29 @@
       "kind": "fill_gap",
       "interest": "marvel_rivals",
       "contrast": false,
-      "sentence": "Our Marvel Rivals stream ___ seven tonight. Come and watch!",
-      "full": "Our Marvel Rivals stream is at seven tonight. Come and watch!",
+      "sentence": "I usually play Marvel Rivals ___ night, when my kids are asleep.",
+      "full": "I usually play Marvel Rivals at night, when my kids are asleep.",
       "options": [
         {
-          "text": "at",
-          "right": false,
-          "tag": "be-omitted",
-          "ru": "По-русски «стрим в семь» без глагола, но в английском нужен is.",
-          "en": "Russian «стрим в семь» has no verb, but English needs is."
-        },
-        {
-          "text": "is at",
-          "right": true,
-          "tag": null,
-          "ru": "Точное время по часам идёт с at: at seven, а перед ним нужен is.",
-          "en": "A clock time takes at: at seven, with is before it."
-        },
-        {
-          "text": "is in",
+          "text": "in",
           "right": false,
           "tag": "in-for-on",
-          "ru": "Русское «в семь» тянет к in, но с точным временем ставят at.",
-          "en": "Russian «в семь» pulls toward in, but a clock time takes at."
+          "ru": "По аналогии с in the morning тянет к in, но «ночью» — это at night.",
+          "en": "In the morning suggests in, but at night is a fixed phrase."
+        },
+        {
+          "text": "at",
+          "right": true,
+          "tag": null,
+          "ru": "At night — устойчивое выражение: «ночью».",
+          "en": "At night is a fixed phrase: during the night."
+        },
+        {
+          "text": "on",
+          "right": false,
+          "tag": "in-for-on",
+          "ru": "On — для дней и дат, а «ночью» — это at night.",
+          "en": "On is for days and dates; for the time of night, say at night."
         }
       ],
       "translation_ru": null,
@@ -1527,11 +1527,11 @@
       "full": "She comes back in July. Let's all meet then!",
       "options": [
         {
-          "text": "She come back in July. Let's all meet then!",
+          "text": "She comes back at July. Let's all meet then!",
           "right": false,
-          "tag": "no-third-s",
-          "ru": "После she к глаголу добавляется -s: comes.",
-          "en": "After she the verb takes -s: comes."
+          "tag": "in-for-on",
+          "ru": "At — для точного времени, а месяц идёт с in.",
+          "en": "At is for a clock time; a month takes in."
         },
         {
           "text": "She comes back in July. Let's all meet then!",
@@ -1567,18 +1567,18 @@
           "en": "A clock time takes at: at six o'clock."
         },
         {
-          "text": "My dad get up at six o'clock.",
-          "right": false,
-          "tag": "no-third-s",
-          "ru": "Папа — это he, а после he к глаголу добавляется -s: gets.",
-          "en": "Dad is a he, and after he the verb takes -s: gets."
-        },
-        {
           "text": "My dad gets up in six o'clock.",
           "right": false,
           "tag": "in-for-on",
           "ru": "Русское «в шесть часов» тянет к in, но с точным временем ставят at.",
           "en": "Russian «в шесть часов» pulls toward in, but a clock time takes at."
+        },
+        {
+          "text": "My dad gets up on six o'clock.",
+          "right": false,
+          "tag": "in-for-on",
+          "ru": "On — для дней и дат, а время по часам идёт с at.",
+          "en": "On is for days and dates; a clock time takes at."
         }
       ],
       "translation_ru": null,
