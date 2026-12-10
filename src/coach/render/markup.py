@@ -11,6 +11,8 @@ FILLED, EMPTY = "▰", "▱"  # the cells of a progress bar
 _GAP = re.compile(r"_{3,}")  # a gap in a sentence: three or more underscores
 _SHOWN_GAP = "<b>_____</b>"
 _MARKED = re.compile(r"\*([^*]+)\*")  # words between a pair of asterisks in a rule card's example
+# a Russian cue: a lead-in, a colon, and what to say in quotation marks, with or without a question mark after them
+_CUE = re.compile(r"^([А-ЯЁ][^«»\n]*?):\s*«(.+)»\s*\??$", re.DOTALL)
 
 
 def bar(filled: int, total: int) -> str:
@@ -19,7 +21,13 @@ def bar(filled: int, total: int) -> str:
 
 
 def sentence(text: str) -> str:
-    """A sentence to answer: escaped, each gap shown as five bold underscores."""
+    """A sentence to answer: escaped, each gap shown as five bold underscores. A Russian cue that holds what to say in
+    quotation marks, such as «Как сказать: «…»?», is shown as its lead-in with the colon and, on a new line, what to
+    say in bold and without the quotation marks (founder, 2026-12-10)."""
+    cue = _CUE.match(text)
+    if cue:
+        lead, said = cue.groups()
+        return f"{html.escape(lead)}:\n<b>{html.escape(said)}</b>"
     return _GAP.sub(_SHOWN_GAP, html.escape(text))
 
 

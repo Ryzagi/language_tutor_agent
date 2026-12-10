@@ -28,6 +28,41 @@ def test_a_sentence_is_escaped_and_each_gap_is_five_bold_underscores(given, show
     assert_telegram_html(shown)
 
 
+@pytest.mark.parametrize(
+    "given, shown",
+    [
+        (  # the question mark after the quotation marks belonged to the lead-in and goes with them
+            "Как сказать: «Тимур сломал наушники, поэтому играл без звука»?",
+            "Как сказать:\n<b>Тимур сломал наушники, поэтому играл без звука</b>",
+        ),
+        ("Как спросить: «Какой у тебя ник в League?»", "Как спросить:\n<b>Какой у тебя ник в League?</b>"),
+        (  # a lead-in may say where it is said
+            "Как написать в новости: «Жители призывают не вырубать деревья»?",
+            "Как написать в новости:\n<b>Жители призывают не вырубать деревья</b>",
+        ),
+        (  # quotation marks inside what is said stay; the text is escaped once
+            "Как сказать: «Он сказал: «Tom & <I>»»?",
+            "Как сказать:\n<b>Он сказал: «Tom &amp; &lt;I&gt;»</b>",
+        ),
+    ],
+)
+def test_a_russian_cue_is_its_lead_in_and_on_a_new_line_what_to_say_in_bold_without_quotation_marks(given, shown):
+    assert markup.sentence(given) == shown
+    assert_telegram_html(shown)
+
+
+@pytest.mark.parametrize(
+    "given, shown",
+    [
+        ("He said «hello» and ___.", "He said «hello» and <b>_____</b>."),  # English that only holds quotation marks
+        ("Как сказать: Тимур сломал наушники?", "Как сказать: Тимур сломал наушники?"),  # nothing in quotation marks
+        ("«Как дела?»", "«Как дела?»"),  # no lead-in
+    ],
+)
+def test_a_sentence_that_is_no_cue_is_shown_as_any_sentence(given, shown):
+    assert markup.sentence(given) == shown
+
+
 def test_the_correct_sentence_underlines_the_words_that_fill_the_one_gap():
     shown = markup.correct_sentence("I ___ here & <now>.", "I have <lived> here & <now>.", "have <lived>")
     assert shown == "<b>I <u>have &lt;lived&gt;</u> here &amp; &lt;now&gt;.</b>"
