@@ -70,6 +70,7 @@ STARTERS = {theme_id: xs[PER_THEME:FIRST_STOCK] for theme_id, xs in BY_THEME.ite
 # interest as its table here counts; the next series adds its own table.
 SERIES_INTERESTS: dict[str, dict[str, int]] = {
     "stock2": {"lol": 2, "overwatch": 2, "marvel_rivals": 1, "chatting": 2, "general": 1},
+    "stock3": {"lol": 1, "overwatch": 1, "marvel_rivals": 2, "chatting": 1, "general": 3},
 }
 WHOLE_SERIES = {"stock2"}  # the series whose files are all in the pack; one being written is added when it is merged
 # The themes whose writers' tags cannot give each wrong option of a starter exercise a tag of its own, and the tags of
