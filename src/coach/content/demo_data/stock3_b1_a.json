@@ -485,11 +485,11 @@
           "en": "Last month is over, and has been does not go with a finished time."
         },
         {
-          "text": "last year",
+          "text": "two weeks ago",
           "right": false,
           "tag": "pp-past-time",
-          "ru": "Прошлый год закончился, а с законченным временем Present Perfect не ставят.",
-          "en": "Last year is over, and a finished time does not go with the Present Perfect."
+          "ru": "Ago («назад») указывает на законченное время, а с ним Present Perfect не ставят.",
+          "en": "Ago points to a finished time, and the Present Perfect does not go with it."
         }
       ],
       "translation_ru": null,
@@ -980,11 +980,11 @@
           "en": "Someone makes the cakes by hand, and who does not matter: the present passive, are plus made (make, made, made)."
         },
         {
-          "text": "are maked",
+          "text": "made",
           "right": false,
-          "tag": "past-form",
-          "ru": "Make — неправильный глагол, его третья форма made, а не maked.",
-          "en": "Make is irregular: its past participle is made, not maked."
+          "tag": "passive-no-be",
+          "ru": "Без are пассива нет: в русском «торты сделаны вручную» обходится без «быть», а в английском be нужен — are made.",
+          "en": "Without are there is no passive: Russian needs no verb here, but English needs be: are made."
         }
       ],
       "translation_ru": null,
@@ -996,24 +996,24 @@
       "interest": "general",
       "contrast": false,
       "sentence": "Can I pay in cash?",
-      "full": "Sorry, cash isn't accepted here. Only cards.",
+      "full": "Sorry, cash isn't accepted here. Cards only.",
       "options": [
         {
-          "text": "Sorry, cash isn't accepted here. Only cards.",
+          "text": "Sorry, cash isn't accepted here. Cards only.",
           "right": true,
           "tag": null,
-          "ru": "Наличные принимает магазин, сами они ничего не принимают: пассив в настоящем, в отрицании isn't + третья форма accepted.",
-          "en": "The shop accepts cash; cash accepts nothing itself: the present passive, with the negative isn't plus accepted."
+          "ru": "Наличные — то, что принимают, а не тот, кто принимает: пассив в настоящем, в отрицании isn't + третья форма accepted.",
+          "en": "Cash is what gets accepted, not what does the accepting: the present passive, with the negative isn't plus accepted."
         },
         {
-          "text": "Sorry, cash doesn't accept here. Only cards.",
+          "text": "Sorry, cash doesn't accept here. Cards only.",
           "right": false,
           "tag": "passive-no-be",
           "ru": "Русское «наличные не принимают» обходится без be, но cash сам ничего не принимает: нужен пассив isn't accepted.",
           "en": "Russian has no be here, but cash accepts nothing itself: you need the passive isn't accepted."
         },
         {
-          "text": "Sorry, cash isn't accept here. Only cards.",
+          "text": "Sorry, cash isn't accept here. Cards only.",
           "right": false,
           "tag": "past-form",
           "ru": "После isn't в пассиве нужна третья форма accepted, а не базовая accept.",
