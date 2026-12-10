@@ -233,8 +233,8 @@ def stock_faults(
 def free_faults(theme_id: str, exercises: Sequence[Exercise], first: int) -> list[tuple[str, list[str]]]:
     """The free checks of the bot's own writer (``free_checks.faults``) on the theme's ``exercises`` from the ``first``
     on, as (key, codes) for each that breaks one: each exercise as the draft of the order it answers (``written``),
-    with as many options as the pipeline gives the level, and as the stock the theme's other exercises, as the pilot
-    keys a theme's stock for the duplicate rule.
+    with 3 options at A0 to A2 and 3 or 4 above, and as the stock the theme's other exercises, as the pilot keys a
+    theme's stock for the duplicate rule.
 
     No rule is left out, as none is foreign to a hand-written exercise; but as the order is the one the exercise
     answers, "tags" holds here only that the right option has none (``stock_faults`` holds which tags the wrong ones
@@ -244,7 +244,8 @@ def free_faults(theme_id: str, exercises: Sequence[Exercise], first: int) -> lis
     found = []
     for n in range(first, len(exercises)):
         order, draft = written(exercises[n])
-        order = replace(order, options=3 if info.theme.level <= Level.A2 else 4)
+        most = 3 if info.theme.level <= Level.A2 else 4  # above A2 a hand-written exercise may also have 3
+        order = replace(order, options=min(max(len(exercises[n].options), 3), most))
         codes = faults(order, draft, info, {*keys[:n], *keys[n + 1 :]})
         if codes:
             found.append((exercises[n].key, codes))
