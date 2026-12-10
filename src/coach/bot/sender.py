@@ -18,7 +18,7 @@ from aiogram import Bot
 from aiogram.exceptions import TelegramBadRequest, TelegramForbiddenError, TelegramRetryAfter
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message
 
-from coach.flow.out import Edit, Out, Screen, Send, Toast
+from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.store import learners, stock
 from coach.store.db import Pool
 
@@ -163,9 +163,13 @@ def _messages(outs: Sequence[Out], *, tapped: bool) -> Iterator[Send | Edit]:
 
 
 async def _call(bot: Bot, chat_id: int, out: Send | Edit) -> Message | bool:
+    """One message: a silent send goes without sound, any other as Telegram's default has it."""
     keyboard = _keyboard(out.screen)
     if isinstance(out, Send):
-        return await bot.send_message(chat_id, out.screen.text, parse_mode="HTML", reply_markup=keyboard)
+        silent = True if out.silent else None
+        return await bot.send_message(
+            chat_id, out.screen.text, parse_mode="HTML", reply_markup=keyboard, disable_notification=silent
+        )
     return await bot.edit_message_text(
         text=out.screen.text, chat_id=chat_id, message_id=out.message_id, parse_mode="HTML", reply_markup=keyboard
     )
@@ -175,6 +179,11 @@ def _keyboard(screen: Screen) -> InlineKeyboardMarkup | None:
     """The screen's buttons, or ``None`` when it has none: an edit without a keyboard drops the old one."""
     if not screen.rows:
         return None
-    return InlineKeyboardMarkup(
-        inline_keyboard=[[InlineKeyboardButton(text=b.text, callback_data=b.data) for b in row] for row in screen.rows]
-    )
+    return InlineKeyboardMarkup(inline_keyboard=[[_key(b) for b in row] for row in screen.rows])
+
+
+def _key(button: Button) -> InlineKeyboardButton:
+    """A link button opens its URL; any other sends its callback data."""
+    if button.url is not None:
+        return InlineKeyboardButton(text=button.text, url=button.url)
+    return InlineKeyboardButton(text=button.text, callback_data=button.data)

@@ -34,7 +34,7 @@ from aiogram.types import Update
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 
-from coach.bot.app import ALLOWED_UPDATES, Deps, build_dispatcher, set_commands
+from coach.bot.app import ALLOWED_UPDATES, Deps, bot_username, build_dispatcher, set_commands, system_seed
 from coach.bot.sender import Sender
 from coach.settings import Settings, SettingsError, read_env_file
 from coach.store import outbox
@@ -74,7 +74,13 @@ def create_app(
         bot = Bot(settings.bot_token, session=session, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
         try:
             deps = Deps(
-                pool=pool, contents=ContentCache(), sender=Sender(pool, clock=now), clock=now, settings=settings
+                pool=pool,
+                contents=ContentCache(),
+                sender=Sender(pool, clock=now),
+                clock=now,
+                settings=settings,
+                bot_username=await bot_username(bot),
+                seeds=system_seed,
             )
             dp = build_dispatcher(deps)
             if webhook:

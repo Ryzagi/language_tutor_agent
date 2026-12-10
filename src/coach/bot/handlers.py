@@ -10,16 +10,17 @@ from typing import TYPE_CHECKING, Any
 from aiogram import Bot, F, Router
 from aiogram.enums import ChatMemberStatus
 from aiogram.exceptions import TelegramAPIError
-from aiogram.filters import Command, CommandStart
+from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import CallbackQuery, ChatMemberUpdated, Message
 
-from coach.flow import account, controls, daily, onboarding, placement, profile, reports, screens
+from coach.flow import account, controls, daily, friends, onboarding, placement, profile, reports, screens
 from coach.flow.out import Out, Screen, Send, Toast
 from coach.render import texts_ru
 from coach.render.callbacks import (
     Ans,
     Down,
     Easy,
+    Fr,
     Hard,
     Later,
     Misc,
@@ -196,24 +197,62 @@ def build_router(deps: "Deps") -> Router:
             lambda tx, now: _control(tx, now, controls.pass_choice, callback_data.th, callback_data.v == 1),
         )
 
-    async def on_start(message: Message, bot: Bot) -> None:
-        """/start: a stranger is signed up and greeted; anyone else gets his current step again."""
+    async def on_start(message: Message, bot: Bot, command: CommandObject) -> None:
+        """/start: a stranger is signed up and greeted; anyone else gets his current step again. Its payload may be
+        another learner's invite (``friends``): it connects a stranger only once he is signed up, and the one line it
+        may bring comes first."""
         assert message.from_user is not None  # private chats only
-        now, user = deps.clock(), message.from_user
+        now, user, payload = deps.clock(), message.from_user, command.args
         async with learner_tx(deps.pool, deps.contents, user.id, now) as tx:
             if tx is not None:
                 learner_id = tx.learner.id
-                outs = await daily.enter(tx, now) + await onboarding.start(tx, now, new=False)
+                entered = await daily.enter(tx, now)
+                outs = await friends.start(tx, now, user.first_name, payload)  # the one line comes first
+                outs += entered + await onboarding.start(tx, now, new=False)
         if tx is None:  # a stranger: signed up unless the closed beta is full (§21)
             new = NewLearner(message.chat.id, user.language_code, limit=deps.settings.beta_limit)
             async with learner_tx(deps.pool, deps.contents, user.id, now, create=new) as created:
                 if created is not None:
                     learner_id = created.learner.id
                     outs = await onboarding.start(created, now, new=True)
+                    outs = await friends.signed_up(created, now, user.first_name, payload) + outs  # its line first
             if created is None:  # full: the count is taken inside the sign-up, so two strangers cannot share a place
                 await deps.sender.deliver(bot, message.chat.id, 0, [Send(Screen(texts_ru.REPLY_BETA_FULL))])
                 return
         await deps.sender.deliver(bot, message.chat.id, learner_id, outs)  # after the commit
+
+    def _friends(first_name: str | None) -> Flow:
+        """The friends screen, his Telegram first name kept as his name."""
+        return lambda tx, now: friends.show(tx, now, first_name, bot_username=deps.bot_username, seeds=deps.seeds)
+
+    async def on_friends(message: Message, bot: Bot) -> None:
+        """/friends works at any step."""
+        first_name = message.from_user.first_name if message.from_user is not None else None
+        await _say(deps, bot, message, _friends(first_name))
+
+    async def on_friends_tap(query: CallbackQuery, callback_data: Misc, bot: Bot) -> None:
+        """The profile's Friends button: the same screen as /friends, as a new message."""
+        await _tap(deps, bot, query, _friends(query.from_user.first_name))
+
+    async def on_fr(query: CallbackQuery, callback_data: Fr, bot: Bot) -> None:
+        """The friends screen's controls, at any step as /friends, edited into the tapped message."""
+        message_id = query.message.message_id if query.message is not None else None
+        first_name, key, value = query.from_user.first_name, callback_data.k, callback_data.v
+        await _tap(
+            deps,
+            bot,
+            query,
+            lambda tx, now: friends.choose(
+                tx,
+                now,
+                first_name,
+                key,
+                value,
+                message_id=message_id,
+                bot_username=deps.bot_username,
+                seeds=deps.seeds,
+            ),
+        )
 
     async def on_today(message: Message, bot: Bot) -> None:
         await _say(deps, bot, message, _today)
@@ -308,12 +347,15 @@ def build_router(deps: "Deps") -> Router:
     router.callback_query.register(on_missed, Misc.filter(F.k == "missed"))
     router.callback_query.register(on_english, Misc.filter(F.k == "en"))
     router.callback_query.register(on_del, Misc.filter(F.k == "del"))
+    router.callback_query.register(on_friends_tap, Misc.filter(F.k == "friends"))
+    router.callback_query.register(on_fr, Fr.filter())
     router.message.register(on_start, CommandStart())
     router.message.register(on_today, Command("today"))
     router.message.register(on_plan, Command("plan"))
     router.message.register(on_stats, Command("stats"))
     router.message.register(on_help, Command("help"))
     router.message.register(on_profile, Command("profile"))
+    router.message.register(on_friends, Command("friends"))
     router.my_chat_member.register(on_member)
     typed = Router(name="typed")  # after the router's own handlers, so any command wins over typed text
     typed.message.register(on_text)

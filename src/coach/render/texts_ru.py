@@ -281,6 +281,7 @@ HELP = (
     "• /plan — план тем и кнопки «Я это знаю»\n"
     "• /stats — частые ошибки за две недели\n"
     "• /profile — профиль и настройки\n"
+    "• /friends — друзья и их серии\n"
     "• /help — эта справка\n\n"
     "«Не знаю» — честный ответ, выбирай его смело. Если с упражнением что-то не так, нажми «Сообщить о проблеме».\n\n"
     "Это не полный курс английского, а ежедневная практика, которая помогает закрепить грамматику. "
@@ -434,3 +435,57 @@ BUTTON_GAMES = "Игры ›"
 BUTTON_GAMES_PICKED = "Игры · {n} ›"
 BUTTON_GAMES_BACK = "‹ Назад"
 ONB_GAMES = "🎮 <b>О каких играх будут предложения?</b>"
+
+# Friends (2026-12-10)
+
+CMD_FRIENDS = "Друзья и их серии"
+PROFILE_BUTTON_FRIENDS = "Друзья"
+FRIENDS_NONE = "👥 <b>Друзья</b>\nВместе держать серию проще. Позови друга: вы будете видеть серии друг друга."
+FRIENDS_BOARD_TITLE = "👥 <b>Друзья на этой неделе</b>"
+FRIENDS_LINE = "{place}. {name}: <b>{days} из 7</b> дн. · 🥵 {streak}{today}"
+FRIENDS_YOU = "<b>{name} (ты)</b>"
+FRIENDS_TODAY = " · ✅ сегодня"
+FRIENDS_NO_NAME = "Друг"
+FRIENDS_MORE = "и ещё {n}"
+FRIENDS_RULES = "<i>Здесь считаются закрытые дни, а не уровень.\nКаждый понедельник неделя начинается заново.</i>"
+FRIENDS_LINK = "Твоя ссылка для друзей:\n{link}"
+BUTTON_FRIENDS_SHARE = "📨 Позвать друга"
+FRIENDS_SHARE_TEXT = "Тренирую английский по паре вопросов в день. Давай вместе: будем видеть серии друг друга."
+# A friend's name is never declined and nothing after it agrees with it: every text reads the same for a man and a
+# woman (2026-12-10).
+FRIENDS_JOINED = (
+    "🎉 По твоей ссылке пришёл новый друг: {name}. Теперь вы видите серии друг друга в /friends. "
+    "Убрать из друзей можно там же."
+)
+# to the one who opened a link; the link's owner hears the same (FRIENDS_CONNECTED) and, not having chosen it, how to
+# undo it
+FRIENDS_ADDED = "🤝 {name} теперь у тебя в друзьях. Ваши серии видны в /friends."
+
+# Friends: the invite reward and the nudge (2026-12-10). Never a word of a broken streak or a missed day.
+
+FRIENDS_CONNECTED = "🤝 {name} теперь у тебя в друзьях. Ваши серии видны в /friends. Убрать из друзей можно там же."
+FRIENDS_REWARD_BOTH = "🥶 За твои три дня ты и {name} получили по заморозке серии."
+FRIENDS_REWARD_FRIEND = "🥶 За твои три дня {name} получает заморозку серии, а у тебя их и так полный запас."
+# to the inviter, of his own freeze alone: it is true whether or not he holds the most already
+FRIENDS_REWARD_NOTICE = "🥶 {name}: третий день закрыт. Тебе заморозка серии, если запас ещё не полный."
+FRIENDS_NUDGE = "👋 {name}: день уже закрыт. Твои вопросы ждут."
+
+# Friends: the learner's controls and the limit (2026-12-10)
+
+BUTTON_FRIENDS_MANAGE = "Управлять"
+FRIENDS_MANAGE = "👥 <b>Управление друзьями</b>\nНажми на имя, чтобы убрать из друзей. Друг об этом не узнает."
+FRIENDS_MANAGE_NONE = "👥 <b>Управление друзьями</b>\nДрузей пока нет."
+# what closes the door to a removed friend who still holds the link: no text promises he can never come back
+FRIENDS_MANAGE_NOTE = (
+    "<i>Сигналы — это сообщения о том, что друг уже закрыл день. Если ссылка попала к чужим, смени её: "
+    "по старой больше никто не придёт, а друзья останутся.</i>"
+)
+BUTTON_FRIENDS_REMOVE = "✕ {name}"
+BUTTON_FRIENDS_NUDGES_ON = "Сигналы от друзей: вкл"
+BUTTON_FRIENDS_NUDGES_OFF = "Сигналы от друзей: выкл"
+BUTTON_FRIENDS_NEW_LINK = "Сменить ссылку"
+BUTTON_FRIENDS_BACK = "‹ Назад"
+TOAST_FRIENDS_NEW_LINK = "Готово, ссылка новая. Старая больше не работает."
+TOAST_FRIENDS_BUSY = "Не получилось, нажми ещё раз через секунду."
+FRIENDS_FULL_THEIRS = "В этом списке друзей уже нет места"
+FRIENDS_FULL_MINE = "У тебя уже слишком много друзей: убери кого-нибудь в /friends"

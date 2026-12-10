@@ -27,8 +27,9 @@ log = logging.getLogger(__name__)
 PRIORITY: Mapping[str, int] = {"question": 1, "notice": 2, "reminder": 3}
 
 _INSERT = (
-    "insert into coach.outbox (learner_id, kind, priority, payload, learner_day, serial, due_at, expires_at)"
-    " values (%s, %s, %s, %s, %s, %s, %s, %s)"
+    "insert into coach.outbox"
+    " (learner_id, kind, priority, payload, learner_day, serial, due_at, expires_at, about_learner)"
+    " values (%s, %s, %s, %s, %s, %s, %s, %s, %s)"
 )
 _DROP = """
 update coach.outbox o
@@ -96,12 +97,14 @@ async def enqueue(
     due_at: datetime,
     expires_at: datetime,
     serial: int | None = None,
+    about: int | None = None,
 ) -> None:
-    """Queue ``sends`` for him as one row of ``kind``; it commits with the caller's transaction. An unknown kind:
-    ValueError."""
+    """Queue ``sends`` for him as one row of ``kind``; it commits with the caller's transaction. ``about`` is the other
+    learner the row names, if any: deleting that learner deletes the row, sent or not. An unknown kind: ValueError."""
     if kind not in PRIORITY:
         raise ValueError(f"an outbox row is one of {', '.join(PRIORITY)}, not {kind!r}")
-    params = (learner_id, kind, PRIORITY[kind], Jsonb(sends_to_json(sends)), learner_day, serial, due_at, expires_at)
+    payload = Jsonb(sends_to_json(sends))
+    params = (learner_id, kind, PRIORITY[kind], payload, learner_day, serial, due_at, expires_at, about)
     await conn.execute(_INSERT, params)
 
 
@@ -163,6 +166,8 @@ def _must_not_go(row: Mapping[str, Any], now: datetime) -> bool:
 
 
 def _outbox_row(row: Mapping[str, Any]) -> OutboxRow:
+    """A claimed row by the columns it names: the claim reads ``o.*``, so any other column, ``about_learner`` among
+    them, is passed over."""
     return OutboxRow(
         id=row["id"],
         learner_id=row["learner_id"],

@@ -1,6 +1,7 @@
 """The dispatcher: the learner's handlers, then a catch-all that answers any other tap as an old button. No errors
 handler: a handler's exception leaves ``feed_update`` for the webhook route or the poller to deal with."""
 
+import secrets
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
@@ -26,6 +27,21 @@ class Deps:
     sender: Sender
     clock: Callable[[], datetime]
     settings: Settings
+    bot_username: str  # read from Telegram at start-up (``bot_username``): invite links name it
+    seeds: Callable[[], int]  # a fresh seed on each call, for the invite codes; ``system_seed`` in production
+
+
+def system_seed() -> int:
+    """A seed from the system's own randomness, so no one can foresee the invite codes drawn from it."""
+    return secrets.randbits(64)
+
+
+async def bot_username(bot: Bot) -> str:
+    """The bot's username, asked of Telegram once; every bot has one, and an invite link cannot do without it."""
+    me = await bot.me()
+    if me.username is None:
+        raise RuntimeError("Telegram gave the bot no username, so no invite link can name it")
+    return me.username
 
 
 def build_dispatcher(deps: Deps) -> Dispatcher:
@@ -50,6 +66,7 @@ async def set_commands(bot: Bot) -> None:
         ("plan", texts_ru.CMD_PLAN),
         ("stats", texts_ru.CMD_STATS),
         ("profile", texts_ru.CMD_PROFILE),
+        ("friends", texts_ru.CMD_FRIENDS),
         ("help", texts_ru.CMD_HELP),
     ]
     await bot.set_my_commands([BotCommand(command=command, description=text) for command, text in commands])

@@ -17,7 +17,7 @@ from aiogram.client.default import DefaultBotProperties
 from aiogram.client.session.base import BaseSession
 from aiogram.enums import ParseMode
 
-from coach.bot.app import ALLOWED_UPDATES, Deps, build_dispatcher, set_commands
+from coach.bot.app import ALLOWED_UPDATES, Deps, bot_username, build_dispatcher, set_commands, system_seed
 from coach.bot.sender import Sender
 from coach.settings import Settings, read_env_file
 from coach.store import outbox
@@ -45,7 +45,15 @@ async def main(
     pool = await open_pool(settings.database_url)
     bot = Bot(settings.bot_token, session=session, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     try:
-        deps = Deps(pool=pool, contents=ContentCache(), sender=Sender(pool, clock=now), clock=now, settings=settings)
+        deps = Deps(
+            pool=pool,
+            contents=ContentCache(),
+            sender=Sender(pool, clock=now),
+            clock=now,
+            settings=settings,
+            bot_username=await bot_username(bot),
+            seeds=system_seed,
+        )
         dp = build_dispatcher(deps)
         await bot.delete_webhook(drop_pending_updates=False)
         await set_commands(bot)

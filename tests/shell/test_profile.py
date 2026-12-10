@@ -58,8 +58,14 @@ async def test_show_lists_every_item(pool, content, contents, paused, pending):
     async with learner_tx(pool, contents, TG, T0) as tx:
         (menu,) = await profile.show(tx)
     items = [("int", "menu"), ("q", "menu"), ("time", "menu"), ("tz", "p1"), ("lvl", "menu"), ("retake", "1")]
-    items += [("lang", "menu"), ("fin", "menu"), *([("pause", "0")] if paused else [])]  # §17: no pause, its end
-    assert datas(menu) == [*(Prof(k=k, v=v).pack() for k, v in items), Misc(k="del", v="ask").pack()]  # §17
+    items += [("lang", "menu"), ("fin", "menu")]
+    resume = [Prof(k="pause", v="0").pack()] if paused else []  # §17: no pause, its end
+    assert datas(menu) == [
+        *(Prof(k=k, v=v).pack() for k, v in items),
+        Misc(k="friends", v="1").pack(),  # the friends screen (2026-12-10)
+        *resume,
+        Misc(k="del", v="ask").pack(),  # §17
+    ]
     assert (texts_ru.PROFILE_PENDING.format(n=5) in menu.screen.text) is (pending == 5)
     assert (texts_ru.PROFILE_PAUSED_LINE in menu.screen.text) is paused
 

@@ -69,7 +69,8 @@ def _cut_line(line: str) -> str:
 @dataclass(frozen=True)
 class Button:
     text: str
-    data: str
+    data: str = ""  # the callback data a tap sends
+    url: str | None = None  # a link button opens this instead and sends nothing
 
 
 @dataclass(frozen=True)
@@ -87,6 +88,7 @@ class Send:
     screen: Screen
     sent_serial: int | None = None  # record the message id on this sent row
     marks: Mapping[str, int] = field(default_factory=dict)  # learners.mark_shown(**marks) once Telegram accepted it
+    silent: bool = False  # sent without sound (Telegram's disable_notification): a friend's notice wakes nobody
 
 
 @dataclass(frozen=True)
@@ -104,28 +106,45 @@ Out = Send | Edit | Toast
 
 
 def sends_to_json(sends: Sequence[Send]) -> list[dict[str, Any]]:
-    """The JSON form of ``sends``, as the outbox stores them."""
-    return [
-        {
-            "text": send.screen.text,
-            "rows": [[{"text": button.text, "data": button.data} for button in row] for row in send.screen.rows],
-            "sent_serial": send.sent_serial,
-            "marks": dict(send.marks),
-        }
-        for send in sends
-    ]
+    """The JSON form of ``sends``, as the outbox stores them; a button's URL only when it has one, and ``silent`` only
+    on a silent send, so every other send is stored as it always was."""
+    return [_send_to_json(send) for send in sends]
 
 
 def sends_from_json(data: Sequence[Mapping[str, Any]]) -> tuple[Send, ...]:
-    """The sends ``sends_to_json`` wrote, rows rebuilt as tuples of tuples."""
+    """The sends ``sends_to_json`` wrote, rows rebuilt as tuples of tuples; a button stored without a URL has none, and
+    a send stored without ``silent``, as every row queued before sends could be silent, goes with sound."""
     return tuple(
         Send(
             Screen(
                 item["text"],
-                tuple(tuple(Button(button["text"], button["data"]) for button in row) for row in item["rows"]),
+                tuple(
+                    tuple(Button(button["text"], button["data"], button.get("url")) for button in row)
+                    for row in item["rows"]
+                ),
             ),
             sent_serial=item["sent_serial"],
             marks=dict(item["marks"]),
+            silent=bool(item.get("silent", False)),
         )
         for item in data
     )
+
+
+def _send_to_json(send: Send) -> dict[str, Any]:
+    stored = {
+        "text": send.screen.text,
+        "rows": [[_button_to_json(button) for button in row] for row in send.screen.rows],
+        "sent_serial": send.sent_serial,
+        "marks": dict(send.marks),
+    }
+    if send.silent:
+        stored["silent"] = True
+    return stored
+
+
+def _button_to_json(button: Button) -> dict[str, str]:
+    stored = {"text": button.text, "data": button.data}
+    if button.url is not None:
+        stored["url"] = button.url
+    return stored

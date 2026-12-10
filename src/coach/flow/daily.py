@@ -27,7 +27,7 @@ from coach.engine.notebook import Answer, ExerciseRequest, Notebook, Outcome, Pu
 from coach.engine.requests import KIND_FOR
 from coach.engine.rules import RULES
 from coach.engine.session import extras_later, extras_now, next_request, record_answer, skip_open
-from coach.flow import days
+from coach.flow import days, friends
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import cards, markup, texts_ru
 from coach.render.callbacks import Misc, More
@@ -368,10 +368,13 @@ def _counter_line(nb: Notebook, theme_id: str, before: int | None, after: int | 
 
 async def day_end(tx: LearnerTx) -> list[Out]:
     """The day's end once the planned set is used up: the day card, marked shown on his day once Telegram has
-    accepted it, then the level offer that still stands. Logs the day completed."""
+    accepted it, the line on his invite's reward when the day brings it, then the level offer that still stands. Logs
+    the day completed, and does what a completed day does for his friends (``friends.day_completed``) before the card
+    is drawn, so a freeze it gives him shows on the card."""
     nb = _nb(tx)
     tx.event("day_completed", day=nb.day)
-    return [Send(cards.day_card(tx), marks={"day_card_day": nb.day}), *cards.standing_offer(tx)]
+    told = await friends.day_completed(tx)
+    return [Send(cards.day_card(tx), marks={"day_card_day": nb.day}), *told, *cards.standing_offer(tx)]
 
 
 def _next_time(tx: LearnerTx) -> str:
