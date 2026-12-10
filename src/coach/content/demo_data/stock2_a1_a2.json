@@ -1,0 +1,1589 @@
+{
+  "exercises": [
+    {
+      "theme": "a1-the",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "We have two new players: a boy from Kazan and a girl from Minsk. ___ plays mid.",
+      "full": "We have two new players: a boy from Kazan and a girl from Minsk. The girl plays mid.",
+      "options": [
+        {
+          "text": "The girl",
+          "right": true,
+          "tag": null,
+          "ru": "Девушку уже упомянули, и ясно, о ком речь, поэтому the.",
+          "en": "The girl was already mentioned, so we know who she is: the."
+        },
+        {
+          "text": "A girl",
+          "right": false,
+          "tag": "the-for-a",
+          "ru": "A — для первого упоминания, а эту девушку уже назвали: теперь она знакомая, значит, the.",
+          "en": "A is for the first mention; this girl is already known now, so the."
+        },
+        {
+          "text": "Girl",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одним человеком нужен артикль; в русском артиклей нет, поэтому его легко пропустить.",
+          "en": "One person needs an article; Russian has none, so it is easy to drop."
+        }
+      ],
+      "translation_ru": "У нас два новых игрока: парень из Казани и девушка из Минска. Девушка играет на миде.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-the",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Why are you so quiet in our League game tonight?",
+      "full": "Sorry, my little sister is sleeping in the next room.",
+      "options": [
+        {
+          "text": "Sorry, my little sister is sleeping in a next room.",
+          "right": false,
+          "tag": "the-for-a",
+          "ru": "A — для одной из многих, а соседняя комната тут одна, и ясно, какая: с next нужен the.",
+          "en": "A is for one of many; there is one next room here, and it is clear which: next takes the."
+        },
+        {
+          "text": "Sorry, my little sister is sleeping in next room.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед next room нужен артикль; по-русски «в соседней комнате» без него, но в английском так нельзя.",
+          "en": "Next room needs an article; Russian has none here, but English does."
+        },
+        {
+          "text": "Sorry, my little sister is sleeping in the next room.",
+          "right": true,
+          "tag": null,
+          "ru": "Соседняя комната одна, и обоим ясно, о какой речь: the next room.",
+          "en": "There is only one next room, and both people know which: the next room."
+        }
+      ],
+      "translation_ru": "— Почему ты сегодня такой тихий в нашей игре в League? — Прости, младшая сестра спит в соседней комнате.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-the",
+      "kind": "pick_word",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Ilios is my favourite Overwatch map. I love ___ there!",
+      "full": "Ilios is my favourite Overwatch map. I love the sea there!",
+      "options": [
+        {
+          "text": "a sea",
+          "right": false,
+          "tag": "the-for-a",
+          "ru": "A — для одного из многих, а море на этой карте одно и знакомо обоим: the sea.",
+          "en": "A is for one of many; the sea on this map is one known thing: the sea."
+        },
+        {
+          "text": "the sea",
+          "right": true,
+          "tag": null,
+          "ru": "Море на этой карте одно, и ясно, о каком речь, поэтому the.",
+          "en": "The map has one sea, and it is clear which one, so the."
+        },
+        {
+          "text": "sea",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед sea нужен артикль; по-русски «море» без него, но в английском так нельзя.",
+          "en": "Sea needs an article here, even though Russian has none."
+        }
+      ],
+      "translation_ru": "Илиос — моя любимая карта в Overwatch. Мне там очень нравится море!",
+      "gloss": null
+    },
+    {
+      "theme": "a1-the",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "In Overwatch I have friends from all over ___.",
+      "full": "In Overwatch I have friends from all over the world.",
+      "options": [
+        {
+          "text": "the world",
+          "right": true,
+          "tag": null,
+          "ru": "Мир один, как солнце или луна, поэтому the world.",
+          "en": "There is only one world, like the sun or the moon, so the world."
+        },
+        {
+          "text": "a world",
+          "right": false,
+          "tag": "the-for-a",
+          "ru": "A — для одного из многих, а мир у нас один: the world.",
+          "en": "A is for one of many, but there is only one world: the world."
+        },
+        {
+          "text": "world",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед world нужен the; по-русски «со всего мира» без артикля, но в английском так нельзя.",
+          "en": "World needs the, even though Russian has no article here."
+        }
+      ],
+      "translation_ru": "В Overwatch у меня есть друзья со всего мира.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-the",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Look, ___ in Marvel Rivals has a new Storm skin!",
+      "full": "Look, the shop in Marvel Rivals has a new Storm skin!",
+      "options": [
+        {
+          "text": "a shop",
+          "right": false,
+          "tag": "the-for-a",
+          "ru": "Магазин в игре один, и обоим ясно, о каком речь, поэтому the, а не a.",
+          "en": "The game has one shop, and both people know which, so the, not a."
+        },
+        {
+          "text": "shop",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одним предметом нужен артикль; по-русски «в магазине» без него, но в английском так нельзя.",
+          "en": "One thing needs an article; Russian has none here, but English does."
+        },
+        {
+          "text": "the shop",
+          "right": true,
+          "tag": null,
+          "ru": "Магазин в Marvel Rivals один и понятен из ситуации, поэтому the shop.",
+          "en": "Marvel Rivals has one shop, clear from the situation, so the shop."
+        }
+      ],
+      "translation_ru": "Смотри, в магазине Marvel Rivals новый скин для Шторм!",
+      "gloss": null
+    },
+    {
+      "theme": "a1-the",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Can you call me back? ___ is very bad here.",
+      "full": "Can you call me back? The connection is very bad here.",
+      "options": [
+        {
+          "text": "A connection",
+          "right": false,
+          "tag": "the-for-a",
+          "ru": "Речь о связи, по которой мы сейчас говорим: ясно, о какой, поэтому the.",
+          "en": "This is the connection we are using right now; it is clear which one, so the."
+        },
+        {
+          "text": "The connection",
+          "right": true,
+          "tag": null,
+          "ru": "Связь — та самая, по которой идёт этот звонок, она ясна из ситуации: the.",
+          "en": "It is the connection of this call, clear from the situation: the."
+        },
+        {
+          "text": "Connection",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одним предметом нужен артикль; по-русски «связь плохая» без него, но в английском так нельзя.",
+          "en": "One thing needs an article; Russian has none here, but English does."
+        }
+      ],
+      "translation_ru": "Можешь мне перезвонить? Здесь очень плохая связь.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-the",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как спросить: «Кто этот мальчик на твоей новой аватарке?»",
+      "full": "Who is the boy in your new profile photo?",
+      "options": [
+        {
+          "text": "Who is the boy in your new profile photo?",
+          "right": true,
+          "tag": null,
+          "ru": "Мальчик на фото один, и понятно, о ком речь: the boy.",
+          "en": "There is one boy in the photo, and it is clear who: the boy."
+        },
+        {
+          "text": "Who is a boy in your new profile photo?",
+          "right": false,
+          "tag": "the-for-a",
+          "ru": "A — для одного из многих, а здесь речь о конкретном мальчике с фото: the.",
+          "en": "A is for one of many; here it is one particular boy in the photo: the."
+        },
+        {
+          "text": "Who is boy in your new profile photo?",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одним человеком нужен артикль; по-русски «этот мальчик» без него, но в английском нужен the.",
+          "en": "One person needs an article; Russian has none, but English needs the."
+        }
+      ],
+      "translation_ru": "Кто этот мальчик на твоей новой аватарке?",
+      "gloss": null
+    },
+    {
+      "theme": "a1-the",
+      "kind": "pick_word",
+      "interest": "general",
+      "contrast": false,
+      "sentence": "My computer is on, but ___ is black. What can I do?",
+      "full": "My computer is on, but the screen is black. What can I do?",
+      "options": [
+        {
+          "text": "screen",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одним предметом нужен артикль; по-русски «экран чёрный» без него, но в английском так нельзя.",
+          "en": "One thing needs an article; Russian has none here, but English does."
+        },
+        {
+          "text": "the screen",
+          "right": true,
+          "tag": null,
+          "ru": "Речь об экране этого компьютера: он один и ясен из ситуации, поэтому the.",
+          "en": "It is the screen of this computer: one and clear from the situation, so the."
+        },
+        {
+          "text": "a screen",
+          "right": false,
+          "tag": "the-for-a",
+          "ru": "A — для одного из многих, а у компьютера один экран, и ясно, какой: the.",
+          "en": "A is for one of many; the computer has one screen, and it is clear which: the."
+        }
+      ],
+      "translation_ru": "Компьютер включён, но экран чёрный. Что мне делать?",
+      "gloss": null
+    },
+    {
+      "theme": "a1-there-is",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "On this map ___ only one lane, so the games are short.",
+      "full": "On this map there is only one lane, so the games are short.",
+      "options": [
+        {
+          "text": "there is",
+          "right": true,
+          "tag": null,
+          "ru": "Линия одна, поэтому there is: так говорят, что что-то где-то есть.",
+          "en": "There is one lane, so there is: this says that something is somewhere."
+        },
+        {
+          "text": "have",
+          "right": false,
+          "tag": "have-for-there",
+          "ru": "Русское «есть» тянет к have, но здесь никто ничего не «имеет»: о том, что где-то что-то есть, говорят there is.",
+          "en": "Russian «есть» pulls toward have, but nobody owns anything here; for something being somewhere, use there is."
+        },
+        {
+          "text": "there",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "Без is фраза неполная: нужно there is, а не просто there.",
+          "en": "Without is the sentence is not complete: there is, not just there."
+        }
+      ],
+      "translation_ru": "На этой карте только одна линия, поэтому игры короткие.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-there-is",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как сказать: «В League много простых чемпионов для новичков»?",
+      "full": "In League there are a lot of easy champions for new players.",
+      "options": [
+        {
+          "text": "In League have a lot of easy champions for new players.",
+          "right": false,
+          "tag": "have-for-there",
+          "ru": "Русское «есть» тянет к have, но у have здесь нет подлежащего; нужно there are.",
+          "en": "Russian «есть» pulls toward have, but have has no subject here; you need there are."
+        },
+        {
+          "text": "In League a lot of easy champions for new players.",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "В русском глагол можно опустить, а в английском фраза без него не работает: нужно there are.",
+          "en": "Russian can drop the verb, but English needs one: there are."
+        },
+        {
+          "text": "In League there are a lot of easy champions for new players.",
+          "right": true,
+          "tag": null,
+          "ru": "Чемпионов много, поэтому there are: так говорят, что в игре что-то есть.",
+          "en": "There are many champions, so there are: this says what is in the game."
+        }
+      ],
+      "translation_ru": "В League много простых чемпионов для новичков.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-there-is",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "How many heroes ___ in Overwatch now?",
+      "full": "How many heroes are there in Overwatch now?",
+      "options": [
+        {
+          "text": "there are",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "В вопросе are ставят перед there: how many heroes are there.",
+          "en": "In a question are goes before there: how many heroes are there."
+        },
+        {
+          "text": "are there",
+          "right": true,
+          "tag": null,
+          "ru": "Героев много, поэтому are, а в вопросе are стоит перед there.",
+          "en": "Heroes is plural, so are, and in a question are comes before there."
+        },
+        {
+          "text": "have",
+          "right": false,
+          "tag": "have-for-there",
+          "ru": "Русское «есть» тянет к have, но без подлежащего have не работает; нужно are there.",
+          "en": "Russian «есть» pulls toward have, but with no subject have does not work; you need are there."
+        }
+      ],
+      "translation_ru": "Сколько сейчас героев в Overwatch?",
+      "gloss": null
+    },
+    {
+      "theme": "a1-there-is",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Why can't we start our Overwatch match?",
+      "full": "In our team there are only four players.",
+      "options": [
+        {
+          "text": "In our team there are only four players.",
+          "right": true,
+          "tag": null,
+          "ru": "Игроков несколько, поэтому there are: так говорят, сколько кого-то где-то есть.",
+          "en": "Players is plural, so there are: this says how many people are somewhere."
+        },
+        {
+          "text": "In our team have only four players.",
+          "right": false,
+          "tag": "have-for-there",
+          "ru": "Русское «есть» тянет к have, но у have здесь нет подлежащего; нужно there are.",
+          "en": "Russian «есть» pulls toward have, but have has no subject here; you need there are."
+        },
+        {
+          "text": "In our team only four players.",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «в команде только четыре игрока» без глагола, но в английском нужно there are.",
+          "en": "Russian needs no verb here, but English needs there are."
+        }
+      ],
+      "translation_ru": "— Почему мы не можем начать наш матч в Overwatch? — В нашей команде только четыре игрока.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-there-is",
+      "kind": "pick_word",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "In Marvel Rivals ___ a shark hero. His name is Jeff!",
+      "full": "In Marvel Rivals there is a shark hero. His name is Jeff!",
+      "options": [
+        {
+          "text": "have",
+          "right": false,
+          "tag": "have-for-there",
+          "ru": "Русское «есть» тянет к have, но здесь некому «иметь»: о том, что в игре что-то есть, говорят there is.",
+          "en": "Russian «есть» pulls toward have, but there is no owner here; to say what is in a game, use there is."
+        },
+        {
+          "text": "there is",
+          "right": true,
+          "tag": null,
+          "ru": "Герой один, поэтому there is + a: так говорят, что в игре что-то есть.",
+          "en": "There is one hero, so there is + a: this says that something is in the game."
+        },
+        {
+          "text": "there",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "Одного there мало: без is в предложении нет глагола.",
+          "en": "There alone is not enough: without is the sentence has no verb."
+        }
+      ],
+      "translation_ru": "В Marvel Rivals есть герой-акула. Его зовут Джефф!",
+      "gloss": null
+    },
+    {
+      "theme": "a1-there-is",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Why were you offline all weekend?",
+      "full": "In my grandma's village there is no internet.",
+      "options": [
+        {
+          "text": "In my grandma's village have no internet.",
+          "right": false,
+          "tag": "have-for-there",
+          "ru": "Русское «нет интернета» тянет к have no, но у have здесь нет подлежащего; нужно there is no.",
+          "en": "Russian pulls toward have no, but have has no subject here; you need there is no."
+        },
+        {
+          "text": "In my grandma's village no internet.",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «в деревне нет интернета» без глагола, но в английском нужно there is no.",
+          "en": "Russian needs no verb here, but English needs there is no."
+        },
+        {
+          "text": "In my grandma's village there is no internet.",
+          "right": true,
+          "tag": null,
+          "ru": "Чтобы сказать, что чего-то где-то нет, говорят there is no + существительное.",
+          "en": "To say that something is not somewhere, use there is no + noun."
+        }
+      ],
+      "translation_ru": "— Почему тебя не было в сети все выходные? — В бабушкиной деревне нет интернета.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-there-is",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "In our town ___ a new gaming club. Let's go on Saturday!",
+      "full": "In our town there is a new gaming club. Let's go on Saturday!",
+      "options": [
+        {
+          "text": "have",
+          "right": false,
+          "tag": "have-for-there",
+          "ru": "Русское «у нас есть» тянет к have, но здесь нет подлежащего: нужно there is.",
+          "en": "Russian «у нас есть» pulls toward have, but there is no subject here: you need there is."
+        },
+        {
+          "text": "there",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "После there нужен глагол: there is a new gaming club.",
+          "en": "There needs a verb after it: there is a new gaming club."
+        },
+        {
+          "text": "there is",
+          "right": true,
+          "tag": null,
+          "ru": "Клуб один, и о нём говорят впервые, поэтому there is + a.",
+          "en": "One club, mentioned for the first time, so there is + a."
+        }
+      ],
+      "translation_ru": "В нашем городе есть новый компьютерный клуб. Давай сходим в субботу!",
+      "gloss": null
+    },
+    {
+      "theme": "a1-there-is",
+      "kind": "fill_gap",
+      "interest": "general",
+      "contrast": false,
+      "sentence": "How many students ___ in your English class?",
+      "full": "How many students are there in your English class?",
+      "options": [
+        {
+          "text": "are there",
+          "right": true,
+          "tag": null,
+          "ru": "Студентов несколько, поэтому are, а в вопросе are стоит перед there.",
+          "en": "Students is plural, so are, and in a question are comes before there."
+        },
+        {
+          "text": "have",
+          "right": false,
+          "tag": "have-for-there",
+          "ru": "Русское «есть» тянет к have, но без подлежащего have не работает: нужно are there.",
+          "en": "Russian «есть» pulls toward have, but with no subject have does not work: are there."
+        },
+        {
+          "text": "there are",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "Русский вопрос строится интонацией, а в английском are выходит вперёд: are there.",
+          "en": "Russian asks with intonation, but in English are comes first: are there."
+        }
+      ],
+      "translation_ru": "Сколько студентов в твоей группе по английскому?",
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-simple",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Last night I ___ Jinx for the first time. She's so fun!",
+      "full": "Last night I tried Jinx for the first time. She's so fun!",
+      "options": [
+        {
+          "text": "try",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Last night говорит о прошлом, а try — настоящее время: нужна форма tried.",
+          "en": "Last night points to the past, but try is present: you need tried."
+        },
+        {
+          "text": "tried",
+          "right": true,
+          "tag": null,
+          "ru": "Last night — законченное время в прошлом, поэтому Past Simple: try — tried.",
+          "en": "Last night is a finished past time, so Past Simple: try becomes tried."
+        },
+        {
+          "text": "have tried",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "С last night Present Perfect не ставят: время названо и уже прошло.",
+          "en": "Present Perfect does not go with last night: the time is named and over."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-simple",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как сказать: «Вчера я не купил новый скин для Ари: он был слишком дорогой»?",
+      "full": "I didn't buy the new Ahri skin yesterday. It was too expensive.",
+      "options": [
+        {
+          "text": "I didn't buy the new Ahri skin yesterday. It was too expensive.",
+          "right": true,
+          "tag": null,
+          "ru": "Отрицание в прошлом: didn't + базовая форма buy.",
+          "en": "A past negative: didn't plus the base form buy."
+        },
+        {
+          "text": "I didn't bought the new Ahri skin yesterday. It was too expensive.",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После didn't глагол стоит в базовой форме: прошедшее уже показал did, поэтому buy, а не bought.",
+          "en": "After didn't the verb is in the base form; did already shows the past, so buy, not bought."
+        },
+        {
+          "text": "I not bought the new Ahri skin yesterday. It was too expensive.",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Русское «не купил» тянет к одному not, но отрицание в прошлом строится с didn't.",
+          "en": "Russian suggests not alone, but a past negative needs didn't."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-simple",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Our tank ___ ten minutes ago, so we lost the match.",
+      "full": "Our tank left ten minutes ago, so we lost the match.",
+      "options": [
+        {
+          "text": "leaved",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Leave — неправильный глагол, -ed к нему не добавляют: leave — left.",
+          "en": "Leave is irregular and does not take -ed: leave, left."
+        },
+        {
+          "text": "has left",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "С ago Present Perfect не ставят: время названо и прошло, нужен Past Simple.",
+          "en": "Ago does not go with Present Perfect: the time is named and over, so Past Simple."
+        },
+        {
+          "text": "left",
+          "right": true,
+          "tag": null,
+          "ru": "Ten minutes ago — законченное прошлое, а leave — неправильный глагол: left.",
+          "en": "Ten minutes ago is finished past, and leave is irregular: left."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-simple",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Where were you last night? We waited for you in Overwatch.",
+      "full": "Sorry, I fell asleep at nine!",
+      "options": [
+        {
+          "text": "Sorry, I fell asleep at nine!",
+          "right": true,
+          "tag": null,
+          "ru": "Речь о вчерашнем вечере, а fall — неправильный глагол: fell.",
+          "en": "This is about last night, and fall is irregular: fell."
+        },
+        {
+          "text": "Sorry, I falled asleep at nine!",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Fall — неправильный глагол, -ed к нему не добавляют: fall — fell.",
+          "en": "Fall is irregular and does not take -ed: fall, fell."
+        },
+        {
+          "text": "Sorry, I have fallen asleep at nine!",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "At nine — точное время вчера вечером, а с названным временем в прошлом Present Perfect не ставят.",
+          "en": "At nine is a named time last night, and Present Perfect does not go with a named past time."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-simple",
+      "kind": "pick_word",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "My friend Kenji ___ me Marvel Rivals last summer, and now I play it every day.",
+      "full": "My friend Kenji showed me Marvel Rivals last summer, and now I play it every day.",
+      "options": [
+        {
+          "text": "shown",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Shown — третья форма, она нужна после have; в Past Simple — showed.",
+          "en": "Shown is the third form used after have; Past Simple is showed."
+        },
+        {
+          "text": "showed",
+          "right": true,
+          "tag": null,
+          "ru": "Last summer — законченное прошлое: show — showed.",
+          "en": "Last summer is finished past: show becomes showed."
+        },
+        {
+          "text": "has shown",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "С last summer Present Perfect не ставят: время названо и закончилось.",
+          "en": "Present Perfect does not go with last summer: the time is named and over."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-simple",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Sorry, I ___ your call last night. My phone was in my bag.",
+      "full": "Sorry, I didn't hear your call last night. My phone was in my bag.",
+      "options": [
+        {
+          "text": "didn't heard",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После didn't глагол в базовой форме: hear, а не heard.",
+          "en": "After didn't the verb is in the base form: hear, not heard."
+        },
+        {
+          "text": "not heard",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Русское «не услышал» тянет к одному not, но отрицание в прошлом строится с didn't.",
+          "en": "Russian suggests not alone, but a past negative needs didn't."
+        },
+        {
+          "text": "didn't hear",
+          "right": true,
+          "tag": null,
+          "ru": "Отрицание в прошлом: didn't + базовая форма hear.",
+          "en": "A past negative: didn't plus the base form hear."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-simple",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Are you still at work?",
+      "full": "No, I came home an hour ago.",
+      "options": [
+        {
+          "text": "No, I come home an hour ago.",
+          "right": false,
+          "tag": "past-form",
+          "ru": "An hour ago — прошлое, поэтому нужна форма came, а не come.",
+          "en": "An hour ago is past, so you need came, not come."
+        },
+        {
+          "text": "No, I came home an hour ago.",
+          "right": true,
+          "tag": null,
+          "ru": "An hour ago — законченное время, а come — неправильный глагол: came.",
+          "en": "An hour ago is finished time, and come is irregular: came."
+        },
+        {
+          "text": "No, I have come home an hour ago.",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "С ago Present Perfect не ставят: время названо, нужен Past Simple.",
+          "en": "Ago does not go with Present Perfect: the time is named, so Past Simple."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-simple",
+      "kind": "pick_sentence",
+      "interest": "general",
+      "contrast": false,
+      "sentence": "Как сказать: «Мой дедушка построил этот дом в 1975 году»?",
+      "full": "My grandfather built this house in 1975.",
+      "options": [
+        {
+          "text": "My grandfather built this house in 1975.",
+          "right": true,
+          "tag": null,
+          "ru": "1975 год — законченное прошлое, а build — неправильный глагол: built.",
+          "en": "1975 is finished past, and build is irregular: built."
+        },
+        {
+          "text": "My grandfather builded this house in 1975.",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Build — неправильный глагол, -ed к нему не добавляют: build — built.",
+          "en": "Build is irregular and does not take -ed: build, built."
+        },
+        {
+          "text": "My grandfather has built this house in 1975.",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "С in 1975 Present Perfect не ставят: год назван и закончился.",
+          "en": "Present Perfect does not go with in 1975: the year is named and over."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-questions",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "What rank ___ in League last season?",
+      "full": "What rank did you get in League last season?",
+      "options": [
+        {
+          "text": "did you get",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос о прошлом: did, потом you и базовая форма get.",
+          "en": "A past question: did, then you and the base form get."
+        },
+        {
+          "text": "you got",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Без did это порядок утверждения, как в русском; в вопросе о прошлом нужен did.",
+          "en": "Without did this is statement order, as in Russian; a past question needs did."
+        },
+        {
+          "text": "did you got",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Did уже показывает прошлое, поэтому глагол в базовой форме: get, а не got.",
+          "en": "Did already shows the past, so the verb is in the base form: get, not got."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-questions",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как спросить: «Ты смотрел вчера финал по League?»",
+      "full": "Did you watch the League final yesterday?",
+      "options": [
+        {
+          "text": "Did you watched the League final yesterday?",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После did глагол в базовой форме: watch, а не watched.",
+          "en": "After did the verb is in the base form: watch, not watched."
+        },
+        {
+          "text": "Did you watch the League final yesterday?",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос о вчерашнем дне: did + you + базовая форма watch.",
+          "en": "A question about yesterday: did, you, the base form watch."
+        },
+        {
+          "text": "Do you watch the League final yesterday?",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Do — помощник настоящего времени, а yesterday — прошлое: нужен did.",
+          "en": "Do is for the present, but yesterday is past: you need did."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-questions",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как спросить: «Почему ты взял Мерси в прошлом матче?»",
+      "full": "Why did you pick Mercy in the last match?",
+      "options": [
+        {
+          "text": "Why you picked Mercy in the last match?",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Без did вопрос строится по-русски, интонацией; после why нужен did.",
+          "en": "Without did this is a Russian-style question; after why you need did."
+        },
+        {
+          "text": "Why did you picked Mercy in the last match?",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После did глагол в базовой форме: pick, а не picked.",
+          "en": "After did the verb is in the base form: pick, not picked."
+        },
+        {
+          "text": "Why did you pick Mercy in the last match?",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос о прошлом: why + did + you + базовая форма pick.",
+          "en": "A past question: why, did, you, the base form pick."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-questions",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "___ the new Overwatch map last night? Is it fun?",
+      "full": "Did you try the new Overwatch map last night? Is it fun?",
+      "options": [
+        {
+          "text": "Do you try",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Do — помощник настоящего времени, а last night — прошлое: нужен did.",
+          "en": "Do is for the present, but last night is past: you need did."
+        },
+        {
+          "text": "Did you try",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос о вчерашнем вечере: did + you + базовая форма try.",
+          "en": "A question about last night: did, you, the base form try."
+        },
+        {
+          "text": "Did you tried",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Did уже показывает прошлое, поэтому tried меняется на try.",
+          "en": "Did already shows the past, so tried becomes try."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-questions",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "When ___ playing Marvel Rivals? You're really good!",
+      "full": "When did you start playing Marvel Rivals? You're really good!",
+      "options": [
+        {
+          "text": "you started",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Без did это утверждение, а не вопрос: после when нужен did.",
+          "en": "Without did this is a statement, not a question: after when you need did."
+        },
+        {
+          "text": "did you started",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После did глагол в базовой форме: start, а не started.",
+          "en": "After did the verb is in the base form: start, not started."
+        },
+        {
+          "text": "did you start",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос о прошлом: when + did + you + базовая форма start.",
+          "en": "A past question: when, did, you, the base form start."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-questions",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Were you online last night?",
+      "full": "No, I wasn't. I went to bed early.",
+      "options": [
+        {
+          "text": "No, I wasn't. I went to bed early.",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос задан с were, поэтому и короткий ответ с to be: No, I wasn't.",
+          "en": "The question uses were, so the short answer uses be too: no, I wasn't."
+        },
+        {
+          "text": "No, I didn't. I went to bed early.",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "Did не заменяет глагол to be: на вопрос с were отвечают I wasn't.",
+          "en": "Did cannot replace be: a question with were gets the answer I wasn't."
+        },
+        {
+          "text": "No, I'm not. I went to bed early.",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Вопрос о прошлом вечере, а I'm not — настоящее время: нужно I wasn't.",
+          "en": "The question is about last night, but I'm not is present: you need I wasn't."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-questions",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "What ___ at the party last Saturday? Tell me everything!",
+      "full": "What did you do at the party last Saturday? Tell me everything!",
+      "options": [
+        {
+          "text": "you did",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Без did это порядок утверждения, как в русском; в вопросе нужен did: what did you do.",
+          "en": "Without did this is statement order, as in Russian; the question needs did: what did you do."
+        },
+        {
+          "text": "did you do",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос о прошлом: what + did + you + базовая форма do.",
+          "en": "A past question: what, did, you, the base form do."
+        },
+        {
+          "text": "did you did",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Прошлое уже показал did, поэтому второй глагол в базовой форме: do, а не did.",
+          "en": "Did already shows the past, so the second verb is the base form: do, not did."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-past-questions",
+      "kind": "pick_word",
+      "interest": "general",
+      "contrast": false,
+      "sentence": "How ___ your exam yesterday?",
+      "full": "How was your exam yesterday?",
+      "options": [
+        {
+          "text": "was",
+          "right": true,
+          "tag": null,
+          "ru": "Другого глагола здесь нет, поэтому вопрос строится с to be в прошлом: how was.",
+          "en": "There is no other verb here, so the question uses past be: how was."
+        },
+        {
+          "text": "did",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "Did нужен вместе с другим глаголом, а здесь его нет: нужен to be, how was your exam.",
+          "en": "Did needs another verb with it, and there is none here: use be, how was your exam."
+        },
+        {
+          "text": "is",
+          "right": false,
+          "tag": "past-form",
+          "ru": "Is — настоящее время, а экзамен был вчера: нужно was.",
+          "en": "Is is present, but the exam was yesterday: you need was."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-comparatives",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "For me, mid ___ than top, so I always play top.",
+      "full": "For me, mid is harder than top, so I always play top.",
+      "options": [
+        {
+          "text": "is harder",
+          "right": true,
+          "tag": null,
+          "ru": "Hard — короткое слово, поэтому harder, а перед ним нужен is.",
+          "en": "Hard is a short word, so harder, and it needs is before it."
+        },
+        {
+          "text": "harder",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «мид сложнее» без глагола, но в английском нужен is.",
+          "en": "Russian «мид сложнее» has no verb, but English needs is."
+        },
+        {
+          "text": "is more hard",
+          "right": false,
+          "tag": "more-er",
+          "ru": "Hard — короткое прилагательное, его сравнивают через -er: harder, а не more hard.",
+          "en": "Hard is short, so it takes -er: harder, not more hard."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-comparatives",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Who should play jungle today, you or Artem?",
+      "full": "Artem. He knows the map better than me.",
+      "options": [
+        {
+          "text": "Artem. He know the map better than me.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "После he к глаголу добавляется -s: knows.",
+          "en": "After he the verb takes -s: knows."
+        },
+        {
+          "text": "Artem. He knows the map better than me.",
+          "right": true,
+          "tag": null,
+          "ru": "Well сравнивается особой формой better, а после he — knows с -s.",
+          "en": "Well has a special comparative, better, and he takes knows with -s."
+        },
+        {
+          "text": "Artem. He knows the map more better than me.",
+          "right": false,
+          "tag": "more-er",
+          "ru": "Better уже сравнение, more перед ним лишнее.",
+          "en": "Better is already a comparative, so more before it is extra."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-comparatives",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Our new Overwatch team ___ than the old one: we win almost every game.",
+      "full": "Our new Overwatch team is stronger than the old one: we win almost every game.",
+      "options": [
+        {
+          "text": "stronger",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «команда сильнее» без глагола, но в английском нужен is.",
+          "en": "Russian «команда сильнее» has no verb, but English needs is."
+        },
+        {
+          "text": "is more strong",
+          "right": false,
+          "tag": "more-er",
+          "ru": "Strong — короткое слово, поэтому stronger, а не more strong.",
+          "en": "Strong is a short word, so stronger, not more strong."
+        },
+        {
+          "text": "is stronger",
+          "right": true,
+          "tag": null,
+          "ru": "Strong — короткое прилагательное: stronger than, а перед ним is.",
+          "en": "Strong is a short adjective: stronger than, with is before it."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-comparatives",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "How is your new PC?",
+      "full": "Great! Overwatch runs much faster now.",
+      "options": [
+        {
+          "text": "Great! Overwatch runs much faster now.",
+          "right": true,
+          "tag": null,
+          "ru": "Fast — короткое слово: faster, а Overwatch — это it, поэтому runs с -s.",
+          "en": "Fast is short: faster, and Overwatch is an it, so runs with -s."
+        },
+        {
+          "text": "Great! Overwatch run much faster now.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Overwatch — это it, а после it к глаголу добавляется -s: runs.",
+          "en": "Overwatch is an it, and after it the verb takes -s: runs."
+        },
+        {
+          "text": "Great! Overwatch runs much more fast now.",
+          "right": false,
+          "tag": "more-er",
+          "ru": "Fast — короткое слово, его сравнивают через -er: faster, а не more fast.",
+          "en": "Fast is short, so it takes -er: faster, not more fast."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-comparatives",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "The new Marvel Rivals map ___ than the old ones. I love it!",
+      "full": "The new Marvel Rivals map is more beautiful than the old ones. I love it!",
+      "options": [
+        {
+          "text": "more beautiful",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «карта красивее» без глагола, но в английском нужен is.",
+          "en": "Russian «карта красивее» has no verb, but English needs is."
+        },
+        {
+          "text": "is more beautiful",
+          "right": true,
+          "tag": null,
+          "ru": "Beautiful — длинное слово, поэтому more beautiful, а перед ним is.",
+          "en": "Beautiful is a long word, so more beautiful, with is before it."
+        },
+        {
+          "text": "is beautifuller",
+          "right": false,
+          "tag": "more-er",
+          "ru": "Beautiful — длинное слово, к нему не добавляют -er, а ставят more.",
+          "en": "Beautiful is long, so it takes more, not -er."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-comparatives",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Voice messages ___ than texts, so I send them all the time.",
+      "full": "Voice messages are quicker than texts, so I send them all the time.",
+      "options": [
+        {
+          "text": "quicker",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «голосовые быстрее» без глагола, но в английском нужен are.",
+          "en": "Russian «голосовые быстрее» has no verb, but English needs are."
+        },
+        {
+          "text": "are more quick",
+          "right": false,
+          "tag": "more-er",
+          "ru": "Quick — короткое слово, поэтому quicker, а не more quick.",
+          "en": "Quick is a short word, so quicker, not more quick."
+        },
+        {
+          "text": "are quicker",
+          "right": true,
+          "tag": null,
+          "ru": "Сообщений много, поэтому are, а quick — короткое слово: quicker.",
+          "en": "Messages is plural, so are, and quick is short: quicker."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-comparatives",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как сказать: «Моя мама пишет сообщения длиннее, чем я»?",
+      "full": "My mum writes longer messages than me.",
+      "options": [
+        {
+          "text": "My mum writes longer messages than me.",
+          "right": true,
+          "tag": null,
+          "ru": "Long — короткое слово: longer, а мама — это she, поэтому writes с -s.",
+          "en": "Long is short: longer, and mum is a she, so writes with -s."
+        },
+        {
+          "text": "My mum write longer messages than me.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Мама — это she, а после she к глаголу добавляется -s: writes.",
+          "en": "Mum is a she, and after she the verb takes -s: writes."
+        },
+        {
+          "text": "My mum writes more long messages than me.",
+          "right": false,
+          "tag": "more-er",
+          "ru": "Long — короткое слово, поэтому longer, а не more long.",
+          "en": "Long is a short word, so longer, not more long."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-comparatives",
+      "kind": "pick_sentence",
+      "interest": "general",
+      "contrast": false,
+      "sentence": "Как сказать: «Мой новый рюкзак тяжелее старого»?",
+      "full": "My new backpack is heavier than the old one.",
+      "options": [
+        {
+          "text": "My new backpack heavier than the old one.",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «рюкзак тяжелее» без глагола, но в английском нужен is.",
+          "en": "Russian «рюкзак тяжелее» has no verb, but English needs is."
+        },
+        {
+          "text": "My new backpack is heavier than the old one.",
+          "right": true,
+          "tag": null,
+          "ru": "Heavy — короткое слово на -y: y меняется на i, и добавляется -er: heavier.",
+          "en": "Heavy is a short word ending in -y: the y becomes i before -er: heavier."
+        },
+        {
+          "text": "My new backpack is more heavy than the old one.",
+          "right": false,
+          "tag": "more-er",
+          "ru": "Heavy — короткое слово, его сравнивают через -er: heavier, а не more heavy.",
+          "en": "Heavy is short, so it takes -er: heavier, not more heavy."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-time-prepositions",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "My brother plays League ___ morning, before school.",
+      "full": "My brother plays League in the morning, before school.",
+      "options": [
+        {
+          "text": "at the",
+          "right": false,
+          "tag": "in-for-on",
+          "ru": "At — для точного времени, а части дня идут с in: in the morning.",
+          "en": "At is for a clock time; parts of the day take in: in the morning."
+        },
+        {
+          "text": "in the",
+          "right": true,
+          "tag": null,
+          "ru": "Части дня идут с in и артиклем the: in the morning.",
+          "en": "Parts of the day take in with the: in the morning."
+        },
+        {
+          "text": "in",
+          "right": false,
+          "tag": "no-article",
+          "ru": "В выражении in the morning нужен артикль the; по-русски «утром» обходится без него.",
+          "en": "The phrase in the morning needs the, though Russian «утром» has none."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-time-prepositions",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "When is the League tournament at your university?",
+      "full": "It's on Friday at four.",
+      "options": [
+        {
+          "text": "It's on Friday at four.",
+          "right": true,
+          "tag": null,
+          "ru": "Перед днём недели ставят on: on Friday.",
+          "en": "A day of the week takes on: on Friday."
+        },
+        {
+          "text": "It on Friday at four.",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «он в пятницу» без глагола, но в английском нужен is: it's.",
+          "en": "Russian «он в пятницу» has no verb, but English needs is: it's."
+        },
+        {
+          "text": "It's in Friday at four.",
+          "right": false,
+          "tag": "in-for-on",
+          "ru": "Русское «в пятницу» тянет к in, но перед днём недели ставят on.",
+          "en": "Russian «в пятницу» pulls toward in, but a day of the week takes on."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-time-prepositions",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как сказать: «Моя девушка смотрит турниры по Overwatch по воскресеньям»?",
+      "full": "My girlfriend watches Overwatch tournaments on Sundays.",
+      "options": [
+        {
+          "text": "My girlfriend watch Overwatch tournaments on Sundays.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Девушка — это she, а после she к глаголу добавляется -es: watches.",
+          "en": "Girlfriend is a she, and after she the verb takes -es: watches."
+        },
+        {
+          "text": "My girlfriend watches Overwatch tournaments in Sundays.",
+          "right": false,
+          "tag": "in-for-on",
+          "ru": "In — для месяцев и лет, а с днями недели ставят on: on Sundays.",
+          "en": "In is for months and years; days of the week take on: on Sundays."
+        },
+        {
+          "text": "My girlfriend watches Overwatch tournaments on Sundays.",
+          "right": true,
+          "tag": null,
+          "ru": "С днями недели ставят on: on Sundays — «по воскресеньям».",
+          "en": "Days of the week take on: on Sundays means every Sunday."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-time-prepositions",
+      "kind": "pick_word",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Dima's Overwatch tournament ___ May, so he plays every day now.",
+      "full": "Dima's Overwatch tournament is in May, so he plays every day now.",
+      "options": [
+        {
+          "text": "is in",
+          "right": true,
+          "tag": null,
+          "ru": "Месяцы идут с in: in May, а перед ним нужен is.",
+          "en": "Months take in: in May, with is before it."
+        },
+        {
+          "text": "in",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «турнир в мае» без глагола, но в английском нужен is.",
+          "en": "Russian «турнир в мае» has no verb, but English needs is."
+        },
+        {
+          "text": "is on",
+          "right": false,
+          "tag": "in-for-on",
+          "ru": "On — для дней и дат, а месяц идёт с in.",
+          "en": "On is for days and dates; a month takes in."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-time-prepositions",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Our Marvel Rivals stream ___ seven tonight. Come and watch!",
+      "full": "Our Marvel Rivals stream is at seven tonight. Come and watch!",
+      "options": [
+        {
+          "text": "at",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «стрим в семь» без глагола, но в английском нужен is.",
+          "en": "Russian «стрим в семь» has no verb, but English needs is."
+        },
+        {
+          "text": "is at",
+          "right": true,
+          "tag": null,
+          "ru": "Точное время по часам идёт с at: at seven, а перед ним нужен is.",
+          "en": "A clock time takes at: at seven, with is before it."
+        },
+        {
+          "text": "is in",
+          "right": false,
+          "tag": "in-for-on",
+          "ru": "Русское «в семь» тянет к in, но с точным временем ставят at.",
+          "en": "Russian «в семь» pulls toward in, but a clock time takes at."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-time-prepositions",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Can we call now?",
+      "full": "Sorry, I'm at work. Let's talk in the evening.",
+      "options": [
+        {
+          "text": "Sorry, I'm at work. Let's talk in evening.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "В выражении in the evening нужен артикль the; по-русски «вечером» обходится без него.",
+          "en": "The phrase in the evening needs the, though Russian «вечером» has none."
+        },
+        {
+          "text": "Sorry, I'm at work. Let's talk at the evening.",
+          "right": false,
+          "tag": "in-for-on",
+          "ru": "At — для точного времени, а части дня идут с in: in the evening.",
+          "en": "At is for a clock time; parts of the day take in: in the evening."
+        },
+        {
+          "text": "Sorry, I'm at work. Let's talk in the evening.",
+          "right": true,
+          "tag": null,
+          "ru": "Части дня идут с in и артиклем: in the evening.",
+          "en": "Parts of the day take in with the article: in the evening."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-time-prepositions",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "When does Maria come back from Canada?",
+      "full": "She comes back in July. Let's all meet then!",
+      "options": [
+        {
+          "text": "She come back in July. Let's all meet then!",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "После she к глаголу добавляется -s: comes.",
+          "en": "After she the verb takes -s: comes."
+        },
+        {
+          "text": "She comes back in July. Let's all meet then!",
+          "right": true,
+          "tag": null,
+          "ru": "Месяцы идут с in: in July.",
+          "en": "Months take in: in July."
+        },
+        {
+          "text": "She comes back on July. Let's all meet then!",
+          "right": false,
+          "tag": "in-for-on",
+          "ru": "On — для дней и дат, а месяц идёт с in.",
+          "en": "On is for days and dates; a month takes in."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-time-prepositions",
+      "kind": "pick_sentence",
+      "interest": "general",
+      "contrast": false,
+      "sentence": "Как сказать: «Мой папа встаёт в шесть часов»?",
+      "full": "My dad gets up at six o'clock.",
+      "options": [
+        {
+          "text": "My dad gets up at six o'clock.",
+          "right": true,
+          "tag": null,
+          "ru": "Точное время по часам идёт с at: at six o'clock.",
+          "en": "A clock time takes at: at six o'clock."
+        },
+        {
+          "text": "My dad get up at six o'clock.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Папа — это he, а после he к глаголу добавляется -s: gets.",
+          "en": "Dad is a he, and after he the verb takes -s: gets."
+        },
+        {
+          "text": "My dad gets up in six o'clock.",
+          "right": false,
+          "tag": "in-for-on",
+          "ru": "Русское «в шесть часов» тянет к in, но с точным временем ставят at.",
+          "en": "Russian «в шесть часов» pulls toward in, but a clock time takes at."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    }
+  ],
+  "placement": []
+}
