@@ -9,13 +9,12 @@ from typing import Any
 import pytest
 
 from coach.content.demo import demo_exercises, demo_themes
-from coach.content.model import Exercise, ExerciseKind
+from coach.content.model import ExerciseKind
 from coach.engine.levels import Level
 from coach.pipeline import free_checks
-from coach.pipeline.candidate import GAP, CandidateDraft, OptionDraft, normalise, stock_key
+from coach.pipeline.candidate import GAP, CandidateDraft, normalise, stock_key
 from coach.pipeline.free_checks import CODES, LIMITS, faults
-from coach.pipeline.orders import Order
-from tests.pipeline.samples import draft_for, info_with_notes, order_for
+from tests.pipeline.samples import draft_for, info_with_notes, order_for, written
 
 EASY = "a1-present-simple"  # A1: three options and a translation
 THEME = "b1-present-perfect"  # B1: four options and no translation
@@ -222,31 +221,8 @@ def test_several_faults_come_back_together_in_the_table_s_order(content):
     assert faults(order, draft, info, STOCK) == ["empty", "tags", "dash", "length", "translation", "gloss", "duplicate"]
 
 
-def written(exercise: Exercise) -> tuple[Order, CandidateDraft]:
-    """A demo exercise as the writer would have handed it back, with the order it answers: its own kind, interest,
-    contrast and number of options, and the tags of its wrong options."""
-    order = Order(
-        exercise.theme_id,
-        exercise.kind,
-        exercise.interest,
-        len(exercise.options),
-        tuple(o.tag for o in exercise.options if o.tag is not None),
-        exercise.contrast,
-    )
-    options = [
-        OptionDraft(text=o.text, right=o.right, tag=o.tag, why_ru=o.why_ru, why_en=o.why_en) for o in exercise.options
-    ]
-    draft = CandidateDraft(
-        sentence=exercise.sentence,
-        full_sentence=exercise.full_sentence,
-        options=options,
-        translation_ru=exercise.translation_ru,
-        gloss=exercise.gloss,
-    )
-    return order, draft
-
-
 STARTER_INTERESTS = ("chatting", "marvel_rivals")  # the demo pack's starter files, written by hand to these rules
+STARTER_NUMBERS = range(21, 25)  # their exercises of a theme: after the writers' 20, before the stock files' (n >= 25)
 
 
 def test_every_starter_exercise_of_the_demo_pack_passes_every_free_check():
@@ -256,8 +232,9 @@ def test_every_starter_exercise_of_the_demo_pack_passes_every_free_check():
     themes, _families = demo_themes()
     infos = {info.theme.id: info for info in themes}
     exercises = demo_exercises(themes)
-    starters = [exercise for exercise in exercises if exercise.interest in STARTER_INTERESTS]
+    starters = [exercise for exercise in exercises if int(exercise.key.rsplit("-", 1)[1]) in STARTER_NUMBERS]
     assert len(starters) == 26 * 2 * len(STARTER_INTERESTS)
+    assert {exercise.interest for exercise in starters} == set(STARTER_INTERESTS)
     keys = Counter(stock_key(exercise.kind, exercise.sentence, exercise.full_sentence) for exercise in exercises)
     failed = []
     for exercise in starters:

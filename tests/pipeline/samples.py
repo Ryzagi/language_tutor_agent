@@ -3,7 +3,7 @@
 from dataclasses import replace
 from typing import Any, NamedTuple
 
-from coach.content.model import Content, Contrast, ExerciseKind, Mistake, ThemeInfo, ThemeType, WriterNotes
+from coach.content.model import Content, Contrast, Exercise, ExerciseKind, Mistake, ThemeInfo, ThemeType, WriterNotes
 from coach.engine.levels import Level
 from coach.pipeline.candidate import CandidateDraft, OptionDraft
 from coach.pipeline.orders import Order
@@ -129,6 +129,30 @@ def draft_for(order: Order, info: ThemeInfo) -> CandidateDraft:
         translation_ru=shape.translation_ru if info.theme.level <= Level.A1 else None,
         gloss=shape.gloss,
     )
+
+
+def written(exercise: Exercise) -> tuple[Order, CandidateDraft]:
+    """A demo exercise as the writer would have handed it back, with the order it answers: its own kind, interest,
+    contrast and number of options, and the tags of its wrong options."""
+    order = Order(
+        exercise.theme_id,
+        exercise.kind,
+        exercise.interest,
+        len(exercise.options),
+        tuple(o.tag for o in exercise.options if o.tag is not None),
+        exercise.contrast,
+    )
+    options = [
+        OptionDraft(text=o.text, right=o.right, tag=o.tag, why_ru=o.why_ru, why_en=o.why_en) for o in exercise.options
+    ]
+    draft = CandidateDraft(
+        sentence=exercise.sentence,
+        full_sentence=exercise.full_sentence,
+        options=options,
+        translation_ru=exercise.translation_ru,
+        gloss=exercise.gloss,
+    )
+    return order, draft
 
 
 def _mistake(tag: str, n: int) -> Mistake:
