@@ -19,6 +19,25 @@ class ExerciseKind(StrEnum):
 
 GAMES: tuple[str, ...] = ("lol", "overwatch", "marvel_rivals")  # the interests behind the one Games button
 INTERESTS: tuple[str, ...] = ("general", *GAMES, "chatting", "medicine", "tech", "interviews")
+# The families a mistake's tag may belong to, in this order.
+FAMILIES: tuple[str, ...] = (
+    "articles",
+    "be",
+    "auxiliary-do",
+    "agreement",
+    "tense",
+    "word-order",
+    "prepositions",
+    "noun-forms",
+    "comparison",
+    "verb-patterns",
+    "clauses",
+    "literal",
+    "pronouns",
+    "modals",
+    "word-choice",
+)
+MAIN_SLOT = "main"  # the slot of a mistake whose notes name none
 
 
 @dataclass(frozen=True)
@@ -72,6 +91,7 @@ class Mistake:
     wrong: str  # a short English example of the mistake
     right: str  # the same example, correct
     from_russian: str | None  # why a Russian speaker makes it, in Russian; None when it is not carried over
+    slot: str = MAIN_SLOT  # the mistakes one exercise may offer together share a slot
 
 
 @dataclass(frozen=True)
