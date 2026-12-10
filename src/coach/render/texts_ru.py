@@ -451,23 +451,27 @@ FRIENDS_RULES = "<i>Здесь считаются закрытые дни, а н
 FRIENDS_LINK = "Твоя ссылка для друзей:\n{link}"
 BUTTON_FRIENDS_SHARE = "📨 Позвать друга"
 FRIENDS_SHARE_TEXT = "Тренирую английский по паре вопросов в день. Давай вместе: будем видеть серии друг друга."
+# A friend's name is never declined and nothing after it agrees with it: every text reads the same for a man and a
+# woman (2026-12-10).
 FRIENDS_JOINED = (
-    "🎉 {name} пришёл по твоей ссылке. Теперь вы видите серии друг друга в /friends. Убрать из друзей можно там же."
+    "🎉 По твоей ссылке пришёл новый друг: {name}. Теперь вы видите серии друг друга в /friends. "
+    "Убрать из друзей можно там же."
 )
-FRIENDS_ADDED = "🤝 Теперь вы с {name} друзья. Серии друг друга видно в /friends"
+FRIENDS_ADDED = "🤝 {name} теперь у тебя в друзьях. Серии друг друга видно в /friends"
 
 # Friends: the invite reward and the nudge (2026-12-10). Never a word of a broken streak or a missed day.
 
 FRIENDS_CONNECTED = "🤝 {name} теперь у тебя в друзьях. Ваши серии видны в /friends. Убрать из друзей можно там же."
 FRIENDS_REWARD_BOTH = "🥶 За твои три дня ты и {name} получили по заморозке серии."
-FRIENDS_REWARD_FRIEND = "🥶 За твои три дня {name} получил заморозку серии, а у тебя их и так полный запас."
-FRIENDS_REWARD_NOTICE = "🥶 {name} закрыл третий день. Вам обоим по заморозке серии."
-FRIENDS_NUDGE = "👋 {name} уже закрыл день. Твои вопросы ждут."
+FRIENDS_REWARD_FRIEND = "🥶 За твои три дня {name} получает заморозку серии, а у тебя их и так полный запас."
+# to the inviter, of his own freeze alone: it is true whether or not he holds the most already
+FRIENDS_REWARD_NOTICE = "🥶 {name}: третий день закрыт. Тебе заморозка серии, если запас ещё не полный."
+FRIENDS_NUDGE = "👋 {name}: день уже закрыт. Твои вопросы ждут."
 
 # Friends: the learner's controls and the limit (2026-12-10)
 
 BUTTON_FRIENDS_MANAGE = "Управлять"
-FRIENDS_MANAGE = "👥 <b>Управление друзьями</b>\nНажми на друга, чтобы убрать его из друзей. Он об этом не узнает."
+FRIENDS_MANAGE = "👥 <b>Управление друзьями</b>\nНажми на имя, чтобы убрать из друзей. Друг об этом не узнает."
 FRIENDS_MANAGE_NONE = "👥 <b>Управление друзьями</b>\nДрузей пока нет."
 FRIENDS_MANAGE_NOTE = (
     "<i>Сигналы — это сообщения о том, что друг уже закрыл день. После смены ссылки старая перестанет работать, "
@@ -480,5 +484,5 @@ BUTTON_FRIENDS_NEW_LINK = "Сменить ссылку"
 BUTTON_FRIENDS_BACK = "‹ Назад"
 TOAST_FRIENDS_NEW_LINK = "Готово, ссылка новая. Старая больше не работает."
 TOAST_FRIENDS_BUSY = "Не получилось, нажми ещё раз через секунду."
-FRIENDS_FULL_THEIRS = "У него уже слишком много друзей"
+FRIENDS_FULL_THEIRS = "В этом списке друзей уже нет места"
 FRIENDS_FULL_MINE = "У тебя уже слишком много друзей: убери кого-нибудь в /friends"

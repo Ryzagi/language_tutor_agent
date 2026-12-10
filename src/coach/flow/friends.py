@@ -5,10 +5,17 @@ inviter, and the nudge.
 A learner's link is ``https://t.me/<bot>?start=ref_<code>``; his code is made the first time he opens the friends
 screen. A stranger who signs up by it was invited by the code's owner: the two are friends at once, and the owner is
 told by one notice through the outbox. A learner who opens another's link becomes his friend without being invited,
-and the link's owner is told the same way. His own code, a code nobody holds and any other payload change nothing and
-say nothing. A link opened while its owner, or the one who opens it, has ``FRIENDS_MOST`` friends makes no friendship,
-and the one who opened it is told so in one line; a stranger is still signed up, invited by nobody. His name for his
-friends is his Telegram first name, kept on every /start and every opening or tap of the screen.
+and the link's owner is told the same way; unless the owner removed him: then nothing happens and nothing is said. His
+own code, a code nobody holds and any other payload change nothing and say nothing. A link opened while its owner, or
+the one who opens it, has ``FRIENDS_MOST`` friends makes no friendship, and the one who opened it is told so in one
+line; a stranger is still signed up, invited by nobody. His name for his friends is his Telegram first name, kept on
+every /start and every opening or tap of the screen, without a format or control character (``clean_name``).
+
+A notice to another learner (he has a new friend, or a friend he invited brought him a freeze) goes through the outbox
+due at once and without sound, whatever the hour on his clock: it wakes nobody and holds back nothing queued for him.
+None is queued for a learner who blocked the bot or went quiet: he finds his friends on his board when he is back.
+Every message that names one learner to another is queued as being about him, so deleting his data deletes it from
+every other learner's outbox, sent or not.
 
 The board ranks him and his friends by the learner-days each completed this week, from Monday 00:00 on his own clock
 (UTC while he has no zone), then by streak, then by name. A friend is shown by his name, streak and days only: nothing
@@ -19,15 +26,17 @@ name is shown or sent to another; he sees his own as it is.
 
 Under the board, "Управлять" opens his controls in the same message: a button per friend that ends the friendship both
 ways without telling the other, the toggle of his friends' nudges, and a new link at once, the old one then a code
-nobody holds, his friends kept. A tap that does not fit what he has now is an old button and changes nothing.
+nobody holds, his friends kept. A tap that does not fit what he has now is an old button and changes nothing. A removal
+is remembered: the removed friend's opening of his link connects nobody, while his own opening of the removed friend's
+link forgets it and makes them friends again.
 
 The third learner-day an invited learner completes gives him one freeze in his own transaction, and his inviter one
-more ``pending_freezes`` with a notice through the outbox: the inviter's notebook takes it in his own next transaction
-(``learners.learner_tx``). Each learner-day he completes nudges each friend who has not completed his own and has not
-turned friends' nudges off, once a friend's day, by day on his own clock only, through the outbox. No message here
-speaks of a broken streak or a missed day. A write to another learner's row never waits for him (``store.friends``): a
-friend whose own transaction is running is not nudged, and while the inviter's is, the reward waits for the next
-learner-day he completes."""
+more ``pending_freezes`` with a notice through the outbox, while the two are friends: the inviter's notebook takes it
+in his own next transaction (``learners.learner_tx``). Each learner-day he completes nudges each friend who has not
+completed his own and has not turned friends' nudges off, once a friend's day, by day on his own clock only, through
+the outbox, with sound. No message here speaks of a broken streak or a missed day. A write to another learner's row
+never waits for him (``store.friends``): a friend whose own transaction is running is not nudged, and while the
+inviter's is, the reward waits for the next learner-day he completes."""
 
 import html
 import random
@@ -61,10 +70,12 @@ _NAME_LENGTH = 32
 _CODE_DRAWS = 5  # one code taken already is one chance in 36**8 per learner: five draws never all fail
 _NOTICE_KEPT = timedelta(hours=24)  # how long a notice to a friend may wait in the outbox; a nudge is kept less
 _SHARE = "https://t.me/share/url"
-# a link, an address or a domain (a dot directly followed by two letters or more), matched on the casefolded name
-_ADVERTISING = re.compile(r"http|www\.|t\.me|@|\.[^\W\d_]{2}")
+_DOT = "[.。]"  # a full stop or an ideographic one; a full-width and a half-width one are folded to these first
+# a link, an address or a domain, matched on the casefolded name: a dot directly followed by two letters or more, or a
+# dot with spaces on both sides between a letter or digit and two letters or more ("spam . ru")
+_ADVERTISING = re.compile(rf"http|www{_DOT}|t{_DOT}me|@|{_DOT}[^\W\d_]{{2}}|\w\s+{_DOT}\s+[^\W\d_]{{2}}")
 _BREAKS = frozenset({"Cc", "Zl", "Zp"})  # control characters (line feeds among them) and line and paragraph separators
-_INVISIBLE = "Cf"  # format characters: zero-width spaces and joiners, direction marks
+_INVISIBLE = "Cf"  # format characters: zero-width spaces and joiners, direction marks and overrides
 _MANAGE, _BACK, _NEW_LINK = Fr(k="menu", v=0).pack(), Fr(k="back", v=0).pack(), Fr(k="link", v=0).pack()
 
 
@@ -93,17 +104,27 @@ def week_start(now: datetime, zone: str | None) -> datetime:
 
 
 def clean_name(first_name: str | None) -> str | None:
-    """A Telegram first name as his friends see it: its spaces collapsed, at most 32 characters, trimmed; None when
-    nothing is left."""
-    name = " ".join((first_name or "").split())[:_NAME_LENGTH].strip()
+    """A Telegram first name as his friends see it: every format character (a zero-width space, a direction mark or
+    override) and every control character dropped, so none reaches any screen; its spaces collapsed, line breaks and
+    tabs among them; at most 32 characters, trimmed; None when nothing is left."""
+    shown = "".join(c for c in first_name or "" if not _hidden(c))
+    name = " ".join(shown.split())[:_NAME_LENGTH].strip()
     return name or None
+
+
+def _hidden(c: str) -> bool:
+    """A format character, or a control character that is not a space: a space of any kind is collapsed instead."""
+    category = unicodedata.category(c)
+    return category == _INVISIBLE or (category == "Cc" and not c.isspace())
 
 
 def advertises(name: str) -> bool:
     """A name that could carry an advertisement or an address to another learner: one holding ``http``, ``www.``,
-    ``t.me``, ``@`` or a dot directly followed by two or more letters (a domain), in any letter case, or any control
+    ``t.me``, ``@``, a dot directly followed by two or more letters (a domain), or a dot with spaces on both sides
+    between two parts of a domain, in any letter case, a dot being a full stop or an ideographic one; or any control
     character or line break. Read as it shows: its compatibility forms folded first (a full-width ``＠`` is an ``@``),
-    its invisible format characters dropped (a zero-width space does not hide a domain)."""
+    its invisible format characters dropped (a zero-width space does not hide a domain). It catches an address, not
+    every advertisement: a name that advertises in plain words is not this filter's to find."""
     if any(unicodedata.category(c) in _BREAKS for c in name):
         return True
     shown = "".join(c for c in unicodedata.normalize("NFKC", name) if unicodedata.category(c) != _INVISIBLE)
@@ -138,26 +159,29 @@ async def signed_up(tx: LearnerTx, now: datetime, first_name: str | None, payloa
     tx.update(invited_by=owner.id)
     await friends.befriend(tx.conn, tx.learner.id, owner.id, now)
     tx.event("friend_added", friend_id=owner.id, invited=True)
-    await _notify(tx, owner, texts_ru.FRIENDS_JOINED.format(name=_name(tx.learner.name)), now + _NOTICE_KEPT)
+    await _notice(tx, owner, texts_ru.FRIENDS_JOINED.format(name=_name(tx.learner.name)))
     return []
 
 
 async def start(tx: LearnerTx, now: datetime, first_name: str | None, payload: str | None) -> list[Out]:
     """/start with ``payload`` from a learner: his name kept; another learner's invite code makes the two friends,
-    when they are not yet: he is told in one line, and the link's owner by one notice through the outbox. When either
-    has ``FRIENDS_MOST`` friends already, no friendship is made and he is told so in one line. He was not invited into
-    the bot, so ``invited_by`` stays."""
+    when they are not yet: he is told in one line, and the link's owner by one notice through the outbox. A link whose
+    owner removed him changes nothing and says nothing; his own opening of the link of a friend he removed has him
+    back, the removal forgotten. When either has ``FRIENDS_MOST`` friends already, no friendship is made and he is told
+    so in one line. He was not invited into the bot, so ``invited_by`` stays."""
     note_name(tx, first_name)
+    me = tx.learner.id
     owner = await _owner(tx, payload)
-    if owner is None or await friends.is_friend(tx.conn, tx.learner.id, owner.id):
+    if owner is None or await friends.is_friend(tx.conn, me, owner.id) or await friends.removed(tx.conn, owner.id, me):
         return []
     full = await _full(tx, owner)
     if full is not None:
         return [Send(Screen(full))]
-    if not await friends.befriend(tx.conn, tx.learner.id, owner.id, now):
+    await friends.forget_removed(tx.conn, me, owner.id)  # he wants him back
+    if not await friends.befriend(tx.conn, me, owner.id, now):
         return []  # made at this very instant by the owner, who opened his link
     tx.event("friend_added", friend_id=owner.id, invited=False)
-    await _notify(tx, owner, texts_ru.FRIENDS_CONNECTED.format(name=_name(tx.learner.name)), now + _NOTICE_KEPT)
+    await _notice(tx, owner, texts_ru.FRIENDS_CONNECTED.format(name=_name(tx.learner.name)))
     return [Send(Screen(texts_ru.FRIENDS_ADDED.format(name=_name(owner.name))))]
 
 
@@ -218,14 +242,17 @@ async def day_completed(tx: LearnerTx) -> list[Out]:
 async def _reward(tx: LearnerTx, completed: int) -> list[Out]:
     """His invite's reward, once, from his ``REWARD_DAYS``-th completed learner-day on: one freeze for him here, one
     more pending on his inviter's row and a notice queued for the inviter, and the line telling him. Nothing for a
-    learner nobody invited, or whose inviter deleted his data. While the inviter's own transaction holds his row, it
-    is not waited for: the reward waits for the next learner-day he completes."""
+    learner nobody invited, whose inviter deleted his data, or who is not his inviter's friend now, one of the two
+    having removed the other: the reward waits for a learner-day he completes while they are friends. While the
+    inviter's own transaction holds his row, it is not waited for: the reward waits for the next learner-day he
+    completes."""
     nb, inviter_id = tx.nb, tx.learner.invited_by
     assert nb is not None
     if inviter_id is None or tx.learner.invite_rewarded or completed < REWARD_DAYS:
         return []
     inviter = await friends.hold(tx.conn, inviter_id)
-    if inviter is None:
+    # asked under the inviter's lock: no transaction of his can end the friendship between here and the commit
+    if inviter is None or not await friends.is_friend(tx.conn, tx.learner.id, inviter.id):
         return []
     streak, added = give_freeze(nb.streak)
     if added:
@@ -234,8 +261,7 @@ async def _reward(tx: LearnerTx, completed: int) -> list[Out]:
     tx.update(invite_rewarded=True)  # in the transaction that gives the freeze: never twice, whatever is retried
     tx.event("invite_rewarded", inviter_id=inviter.id, freeze_added=added)
     await friends.add_pending_freeze(tx.conn, inviter.id)
-    notice = texts_ru.FRIENDS_REWARD_NOTICE.format(name=_name(tx.learner.name))
-    await _notify(tx, inviter, notice, tx.now + _NOTICE_KEPT)
+    await _notice(tx, inviter, texts_ru.FRIENDS_REWARD_NOTICE.format(name=_name(tx.learner.name)))
     line = texts_ru.FRIENDS_REWARD_BOTH if added else texts_ru.FRIENDS_REWARD_FRIEND
     return [Send(Screen(line.format(name=_name(inviter.name))))]
 
@@ -244,23 +270,40 @@ async def _nudge(tx: LearnerTx) -> None:
     """One message to each friend who may be nudged (``friends.nudge_candidates``) and whose clock reads from
     ``NUDGE_FROM`` to ``NUDGE_UNTIL``, the first ``NUDGE_MOST`` by id, each marked nudged on his day so no other
     friend's finish nudges him again that day. A friend outside those hours is not nudged and nothing is kept for
-    later. The nudge is kept in the outbox until his day ends: after it, it would speak of a day that is over."""
+    later. The nudge goes with sound, and is kept in the outbox until his day ends: after it, it would speak of a day
+    that is over."""
     now = tx.now
     candidates = await friends.nudge_candidates(tx.conn, tx.learner.id, now)
     chosen = [c.learner_id for c in candidates if _awake(now, c.zone)][:NUDGE_MOST]
     nudged = await friends.claim_nudges(tx.conn, chosen, now)
     text = texts_ru.FRIENDS_NUDGE.format(name=_name(tx.learner.name))
     for friend in nudged:  # in id order
-        await _notify(tx, Peer(friend.learner_id, None, friend.day), text, friend.next_boundary_at)
+        await _queue(tx, friend.learner_id, friend.day, Send(Screen(text)), friend.next_boundary_at)
     if nudged:
         tx.event("friends_nudged", friend_ids=[friend.learner_id for friend in nudged])
 
 
-async def _notify(tx: LearnerTx, peer: Peer, text: str, expires_at: datetime) -> None:
-    """Queue ``text`` for another learner as a notice due now, on his learner-day; his row is held by this
-    transaction already (``friends.code_owner``, ``friends.hold``, ``friends.claim_nudges``), so this never waits."""
-    send = Send(Screen(text))
-    await outbox.enqueue(tx.conn, peer.id, "notice", [send], learner_day=peer.day, due_at=tx.now, expires_at=expires_at)
+async def _notice(tx: LearnerTx, peer: Peer, text: str) -> None:
+    """``text``, which names him, to another learner as a notice without sound, kept ``_NOTICE_KEPT``; nothing for a
+    learner who is away (he blocked the bot or went quiet)."""
+    if not peer.away:
+        await _queue(tx, peer.id, peer.day, Send(Screen(text), silent=True), tx.now + _NOTICE_KEPT)
+
+
+async def _queue(tx: LearnerTx, learner_id: int, day: int, send: Send, expires_at: datetime) -> None:
+    """``send``, which names him, queued for another learner as a notice due now on his learner-day ``day``, as being
+    about him: deleting him deletes it. Both rows it refers to are held by this transaction already, his own and the
+    other's (``friends.code_owner``, ``friends.hold``, ``friends.claim_nudges``), so this never waits."""
+    await outbox.enqueue(
+        tx.conn,
+        learner_id,
+        "notice",
+        [send],
+        learner_day=day,
+        due_at=tx.now,
+        expires_at=expires_at,
+        about=tx.learner.id,
+    )
 
 
 def _awake(now: datetime, zone: str) -> bool:
@@ -313,9 +356,9 @@ async def _manage_screen(tx: LearnerTx) -> Screen:
 
 
 async def _remove(tx: LearnerTx, friend_id: int, message_id: int | None) -> list[Out]:
-    """The friendship with ``friend_id`` ended both ways and his list drawn again; the friend is not told. An id that
-    is not one of his friends' is an old button. A friend's row held this instant for his deletion, or for a change of
-    his link, is not waited for: nothing changes, and he is asked to tap again."""
+    """The friendship with ``friend_id`` ended both ways, the removal remembered, and his list drawn again; the friend
+    is not told. An id that is not one of his friends' is an old button. A friend's row held this instant for his
+    deletion, or for a change of his link, is not waited for: nothing changes, and he is asked to tap again."""
     me = tx.learner.id
     if not await friends.is_friend(tx.conn, me, friend_id):
         return _old()
@@ -323,6 +366,7 @@ async def _remove(tx: LearnerTx, friend_id: int, message_id: int | None) -> list
         return [Toast(texts_ru.TOAST_FRIENDS_BUSY)]
     if await friends.unfriend(tx.conn, me, friend_id):
         tx.event("friend_removed", friend_id=friend_id)
+    await friends.remember_removed(tx.conn, me, friend_id, tx.now)  # also when the friend removed him this instant
     return [_in_place(await _manage_screen(tx), message_id)]
 
 

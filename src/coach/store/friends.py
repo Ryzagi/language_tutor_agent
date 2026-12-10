@@ -1,14 +1,16 @@
-"""Friends (2026-12-10): the friendships, each stored as two rows, one each way; the invite codes; where a learner
-stands for the weekly board; the learner-days he completed; and the writes one learner's transaction makes to another's
-row: the freeze his invite earned, and the nudge. Nothing here reads a level, a theme or an answer: a friend is a name,
-a streak and the days he completed.
+"""Friends (2026-12-10): the friendships, each stored as two rows, one each way; the removals each learner made,
+remembered; the invite codes; where a learner stands for the weekly board; the learner-days he completed; and the
+writes one learner's transaction makes to another's row: the freeze his invite earned, and the nudge. Nothing here
+reads a level, a theme or an answer: a friend is a name, a streak and the days he completed.
 
 No transaction here ever waits for another learner's row. A learner's own transaction holds his row ``for no key
 update`` from its start (``learners.learner_tx``); every lock on another learner's row is taken ``skip locked``, so a row
 held by his own transaction, or being deleted, is passed over instead of waited for, and each later statement on that
 row (its update, the foreign key of a notice queued for him or of a friendship) is covered by the lock already held.
 A friendship's two rows are written and deleted the lower id's first, by whoever makes or ends it, so two transactions
-on one friendship meet at its first row and the one that waits there holds no row of it."""
+on one friendship meet at its first row and the one that waits there holds no row of it. A removal is one row, the
+remover's: written and deleted only in his own transactions, which run one after the other, so none of them waits there
+for another learner's."""
 
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -18,9 +20,11 @@ import psycopg
 
 from coach.store.db import Conn
 
+# another learner as a ``Peer``: away while he has blocked the bot or gone quiet
+_PEER = "id, name, day, blocked_at is not null or quiet as away"
 # key share is enough to refer to him, and conflicts with nothing but his deletion: a code whose owner is being
 # deleted is a code nobody holds
-_CODE_OWNER = "select id, name, day from coach.learner where invite_code = %s for key share skip locked"
+_CODE_OWNER = f"select {_PEER} from coach.learner where invite_code = %s for key share skip locked"
 _SET_CODE = "update coach.learner set invite_code = %s where id = %s"
 # the lower id's row first, whoever makes the friendship: two transactions making the same one both start with the
 # same row, so the second waits there holding no row of it, and no cycle can close
@@ -30,14 +34,20 @@ _BEFRIEND = (
     " on conflict do nothing"
 )
 _UNFRIEND = "delete from coach.friend where learner_id = %s and friend_id = %s"
+_REMEMBER_REMOVED = (
+    "insert into coach.friend_removed (learner_id, removed_id, at) values (%s, %s, %s)"
+    " on conflict (learner_id, removed_id) do update set at = excluded.at"
+)
+_FORGET_REMOVED = "delete from coach.friend_removed where learner_id = %s and removed_id = %s"
+_REMOVED = "select exists (select from coach.friend_removed where learner_id = %s and removed_id = %s) as yes"
 # key share, as for a code's owner: his deletion takes his row for update before its cascade deletes his friendships
 # in an order of its own; so it waits for this transaction instead of crossing it, and while it runs his row is
 # passed over
 _KEEP = "select id from coach.learner where id = %s for key share skip locked"
 _FRIEND_IDS = "select friend_id from coach.friend where learner_id = %s order by friend_id"
 _FRIENDS_OF = (
-    "select l.id, l.name, l.day from coach.friend f join coach.learner l on l.id = f.friend_id"
-    " where f.learner_id = %s order by l.id"
+    f"select {_PEER} from coach.learner"
+    " where id in (select friend_id from coach.friend where learner_id = %s) order by id"
 )
 _IS_FRIEND = "select exists (select from coach.friend where learner_id = %s and friend_id = %s) as yes"
 _FRIEND_COUNT = "select count(*) as n from coach.friend where learner_id = %s"
@@ -56,7 +66,7 @@ select l.id as learner_id, l.name, l.day, l.next_boundary_at,
 _COMPLETED_DAYS = (
     "select distinct (data ->> 'day')::int as day from coach.event where learner_id = %s and kind = 'day_completed'"
 )
-_HOLD = "select id, name, day from coach.learner where id = %s for no key update skip locked"
+_HOLD = f"select {_PEER} from coach.learner where id = %s for no key update skip locked"
 _RAISE_PENDING = "update coach.learner set pending_freezes = pending_freezes + 1 where id = %s"
 # a friend a finished day may nudge: his friends' nudges on, through the start flow, neither blocked, quiet nor
 # paused, his current day still running and not completed, and not nudged on it yet
@@ -91,11 +101,13 @@ returning c.id as learner_id, c.day, c.next_boundary_at
 
 @dataclass(frozen=True)
 class Peer:
-    """Another learner, as one learner's transaction reads him: his id, his name and his current learner-day."""
+    """Another learner, as one learner's transaction reads him: his id, his name, his current learner-day, and whether
+    he is away: he blocked the bot or went quiet."""
 
     id: int
     name: str | None
     day: int
+    away: bool
 
 
 @dataclass(frozen=True)
@@ -143,7 +155,7 @@ async def code_owner(conn: Conn, code: str) -> Peer | None:
     """The learner whose invite code is ``code``, his row then held against deletion until this transaction ends; None
     when nobody holds it, or while its owner is being deleted. Never waits."""
     row = await (await conn.execute(_CODE_OWNER, (code,))).fetchone()
-    return None if row is None else Peer(row["id"], row["name"], row["day"])
+    return None if row is None else Peer(**row)
 
 
 async def claim_code(conn: Conn, learner_id: int, code: str) -> bool:
@@ -180,6 +192,24 @@ async def unfriend(conn: Conn, a: int, b: int) -> bool:
     return first.rowcount + second.rowcount > 0
 
 
+async def remember_removed(conn: Conn, learner_id: int, removed_id: int, at: datetime) -> None:
+    """Remember that ``learner_id`` removed ``removed_id`` from his friends at ``at``: written in the remover's own
+    transaction, with the removed one's row held (``keep``)."""
+    await conn.execute(_REMEMBER_REMOVED, (learner_id, removed_id, at))
+
+
+async def forget_removed(conn: Conn, learner_id: int, removed_id: int) -> None:
+    """Forget that ``learner_id`` removed ``removed_id``, if he did: in the remover's own transaction."""
+    await conn.execute(_FORGET_REMOVED, (learner_id, removed_id))
+
+
+async def removed(conn: Conn, learner_id: int, removed_id: int) -> bool:
+    """``learner_id`` removed ``removed_id`` from his friends and has not had him back since."""
+    row = await (await conn.execute(_REMOVED, (learner_id, removed_id))).fetchone()
+    assert row is not None
+    return bool(row["yes"])
+
+
 async def friend_ids(conn: Conn, learner_id: int) -> list[int]:
     """The ids of his friends, in id order."""
     return [row["friend_id"] for row in await (await conn.execute(_FRIEND_IDS, (learner_id,))).fetchall()]
@@ -188,7 +218,7 @@ async def friend_ids(conn: Conn, learner_id: int) -> list[int]:
 async def friends_of(conn: Conn, learner_id: int) -> list[Peer]:
     """His friends, in id order, read without a lock."""
     rows = await (await conn.execute(_FRIENDS_OF, (learner_id,))).fetchall()
-    return [Peer(row["id"], row["name"], row["day"]) for row in rows]
+    return [Peer(**row) for row in rows]
 
 
 async def is_friend(conn: Conn, learner_id: int, friend_id: int) -> bool:
@@ -221,7 +251,7 @@ async def hold(conn: Conn, learner_id: int) -> Peer | None:
     """Lock another learner's row for this transaction's writes to it, without waiting: None when his own
     transaction, or anyone else, holds it this instant, or when he is gone."""
     row = await (await conn.execute(_HOLD, (learner_id,))).fetchone()
-    return None if row is None else Peer(row["id"], row["name"], row["day"])
+    return None if row is None else Peer(**row)
 
 
 async def add_pending_freeze(conn: Conn, learner_id: int) -> None:

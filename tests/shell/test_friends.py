@@ -6,6 +6,8 @@ advertise, which no other learner sees.
 
 import asyncio
 import html
+import re
+import unicodedata
 import uuid
 from collections.abc import Iterator
 from dataclasses import replace
@@ -33,7 +35,7 @@ from coach.flow import friends as friends_flow
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import texts_ru
 from coach.render.callbacks import Fr, Misc
-from coach.store import friends
+from coach.store import friends, outbox
 from coach.store.content import ContentCache
 from coach.store.learners import Learner, by_id_tx, learner_tx
 from tests.shell.conftest import BOT_USERNAME, MIGRATIONS, T0, TOKEN, RecordingSession, admin, make_learner
@@ -309,6 +311,32 @@ def test_a_name_is_trimmed_and_cut_to_32_characters(first_name, name):
     assert friends_flow.clean_name(first_name) == name
 
 
+@pytest.mark.parametrize(
+    "first_name, name",
+    [
+        ("Bob\N{RIGHT-TO-LEFT OVERRIDE}evil", "Bobevil"),  # it would reorder the rest of the line
+        ("\N{LEFT-TO-RIGHT ISOLATE}Аня\N{POP DIRECTIONAL ISOLATE}", "Аня"),  # direction isolates
+        ("А\N{ZERO WIDTH SPACE}ня\N{ZERO WIDTH NON-JOINER}\N{ZERO WIDTH JOINER}", "Аня"),
+        ("Ann\N{SOFT HYPHEN}Marie", "AnnMarie"),
+        ("\N{ZERO WIDTH NO-BREAK SPACE}Bob", "Bob"),  # a byte order mark
+        ("Bob\x07\x00\x7f\x85", "Bob"),  # control characters
+        ("Bob\N{LINE SEPARATOR}Smith\x1fX", "Bob Smith X"),  # a line separator and a unit separator are spaces
+        ("\N{ZERO WIDTH SPACE}" * 40 + "Аня", "Аня"),  # dropped before the cut: the 32 characters are ones that show
+        ("\N{RIGHT-TO-LEFT OVERRIDE}\N{ZERO WIDTH SPACE}\x07", None),  # nothing that shows: no name
+        ("👨\N{ZERO WIDTH JOINER}👩\N{ZERO WIDTH JOINER}👧 Семья", "👨👩👧 Семья"),  # the emoji joiner goes too
+    ],
+)
+def test_a_stored_name_holds_no_format_or_control_character(first_name, name):
+    assert friends_flow.clean_name(first_name) == name
+    assert not [c for c in name or "" if unicodedata.category(c) in ("Cf", "Cc")]
+
+
+async def test_a_right_to_left_override_in_a_telegram_name_reaches_nobody(harness):
+    first_name = "Bob\N{RIGHT-TO-LEFT OVERRIDE}\N{LEFT-TO-RIGHT ISOLATE}moc.ecivres\N{ZERO WIDTH SPACE}"
+    await harness.say(FRIEND, "/start", first_name=first_name)
+    assert (await learner(harness.pool, FRIEND))["name"] == "Bobmoc.ecivres"
+
+
 ADVERTISING = [
     "Bob http",
     "HTTPS bob",
@@ -335,6 +363,13 @@ ADVERTISING = [
     "＠bob",  # a full-width @ is an @
     "ｗｗｗ．bob",
     "shop\u200b.\u200bru",  # a zero-width space does not hide a domain
+    "spam\u3002ru",  # an ideographic full stop
+    "spam\uff61ru",  # a half-width one
+    "spam\uff0eru",  # a full-width one
+    "spam . ru",  # a dot with spaces around it, between two parts of a domain
+    "SPAM \u3002 RU",
+    "spam  .  ru",
+    "spam1 . ru",
 ]
 ORDINARY = [
     "Аня",
@@ -353,6 +388,10 @@ ORDINARY = [
     "Ли_.",
     "👨‍👩‍👧 Семья",
     "Боб & Ко",
+    "О'Нил",
+    "Анна .",  # a dot with spaces around it, but no domain after it
+    "J . R.",
+    "Анна. Мария",  # a space after the dot only, as after an initial
 ]
 
 
@@ -396,7 +435,8 @@ async def test_a_stranger_with_a_good_code_is_signed_up_connected_both_ways_and_
     assert await links(harness.pool) == {(inviter.id, new["id"]), (new["id"], inviter.id)}
     joined = texts_ru.FRIENDS_JOINED.format(name="Боб")
     assert joined == (
-        "🎉 Боб пришёл по твоей ссылке. Теперь вы видите серии друг друга в /friends. Убрать из друзей можно там же."
+        "🎉 По твоей ссылке пришёл новый друг: Боб. Теперь вы видите серии друг друга в /friends. "
+        "Убрать из друзей можно там же."
     )
     assert await notices(harness.pool, inviter.id) == [joined]
     assert await notices(harness.pool, new["id"]) == []
@@ -446,7 +486,7 @@ async def test_an_existing_learner_with_another_s_code_becomes_a_friend_without_
     harness.clock.advance(MINUTE)
     said = texts(await harness.say(FRIEND, f"/start ref_{code}", first_name="Ян & Ко"))
     added = texts_ru.FRIENDS_ADDED.format(name="Learner")
-    assert added == "🤝 Теперь вы с Learner друзья. Серии друг друга видно в /friends"
+    assert added == "🤝 Learner теперь у тебя в друзьях. Серии друг друга видно в /friends"
     assert said == [added, *await usual_start(harness, FRIEND)]  # one line, then his usual /start
     assert await links(harness.pool) == {(owner.id, other.id), (other.id, owner.id)}
     assert (await learner(harness.pool, FRIEND))["invited_by"] is None  # he was not invited into the bot
@@ -749,7 +789,7 @@ async def test_an_invited_learner_s_third_day_gives_him_and_his_inviter_a_freeze
     assert (await learner(pool, INVITER))["pending_freezes"] == 1
     assert (await streak_of(pool, INVITER)).freezes == 1  # her notebook is not touched from his transaction
     notice = texts_ru.FRIENDS_REWARD_NOTICE.format(name="Боб")
-    assert notice == "🥶 Боб закрыл третий день. Вам обоим по заморозке серии."
+    assert notice == "🥶 Боб: третий день закрыт. Тебе заморозка серии, если запас ещё не полный."
     assert await notices(pool, inviter.id) == [notice]
     [queued] = await rows(pool, "select kind, learner_day, due_at, expires_at from coach.outbox")
     assert queued == {"kind": "notice", "learner_day": 5, "due_at": T0, "expires_at": T0 + timedelta(hours=24)}
@@ -774,7 +814,7 @@ async def test_a_day_logged_complete_twice_counts_once(pool, content, contents):
 async def test_a_holder_of_two_freezes_gets_no_third_and_hears_that_his_friend_got_one(pool, content, contents):
     inviter, _ = await invited_pair(pool, content, freezes=2)
     line = texts_ru.FRIENDS_REWARD_FRIEND.format(name="Аня")
-    assert line == "🥶 За твои три дня Аня получил заморозку серии, а у тебя их и так полный запас."
+    assert line == "🥶 За твои три дня Аня получает заморозку серии, а у тебя их и так полный запас."
     assert under_card(await ends(pool, contents, UID, 3)) == [line]
     assert (await streak_of(pool, UID)).freezes == 2
     assert (await learner(pool, UID))["invite_rewarded"] is True
@@ -921,7 +961,7 @@ async def test_a_finished_day_nudges_each_friend_who_has_not_finished_his(pool, 
     stranger = await make_learner(pool, content, tg_user_id=2003, nb=notebook(content, day=7), now=NOON)
     assert under_card(await ends(pool, contents, UID, 10, now=NOON)) == []  # nothing for him to read about it
     nudge = texts_ru.FRIENDS_NUDGE.format(name="Боб")
-    assert nudge == "👋 Боб уже закрыл день. Твои вопросы ждут."
+    assert nudge == "👋 Боб: день уже закрыт. Твои вопросы ждут."
     assert await notices(pool, waiting.id) == [nudge]
     assert await notices(pool, done.id) == await notices(pool, stranger.id) == []
     assert (await learner(pool, 2001))["friend_nudge_day"] == 7
@@ -1012,6 +1052,51 @@ def test_no_message_between_friends_reads_as_blame():
         assert "!" not in text and "🔥" not in text and "❄" not in text, name
 
 
+FRIENDS_TEXTS = sorted(n for n in vars(texts_ru) if n.startswith(("FRIENDS_", "BUTTON_FRIENDS_", "TOAST_FRIENDS_")))
+NAMED = [
+    "FRIENDS_LINE",
+    "FRIENDS_YOU",
+    "FRIENDS_JOINED",
+    "FRIENDS_ADDED",
+    "FRIENDS_CONNECTED",
+    "FRIENDS_REWARD_BOTH",
+    "FRIENDS_REWARD_FRIEND",
+    "FRIENDS_REWARD_NOTICE",
+    "FRIENDS_NUDGE",
+    "BUTTON_FRIENDS_REMOVE",
+]
+# a masculine past tense (закрыл, пришёл, закрылся) and masculine short forms (приглашён, закрыт, готов): words
+# that agree with a man's name and not with a woman's
+MASCULINE_ENDINGS = ("л", "лся", "ён", "ыт", "ов")
+HE = {"он", "его", "него", "ему", "нему", "им", "ним", "нём"}  # "he" in any case
+
+
+def test_the_texts_that_carry_a_name_are_the_ones_listed():
+    assert [n for n in FRIENDS_TEXTS if "{name}" in getattr(texts_ru, n)] == sorted(NAMED)
+
+
+@pytest.mark.parametrize("name", NAMED)
+def test_a_text_after_a_friend_s_name_reads_the_same_for_a_man_and_a_woman(name):
+    text = getattr(texts_ru, name)
+    [clause] = [c for c in re.split(r"[.:;,!?\n]", text) if "{name}" in c]  # what agrees with the name
+    words = re.findall(r"\w+", clause.replace("{name}", " ").lower())
+    assert [w for w in words if w.endswith(MASCULINE_ENDINGS)] == [], name
+    # a name is never declined: no preposition that would need it in another case comes right before it
+    assert re.search(r"(?i)\b(с|со|у|к|ко|о|об|от|для|без|про|при)\s+\{name\}", text) is None, name
+
+
+@pytest.mark.parametrize("name", FRIENDS_TEXTS)
+def test_no_friends_text_says_he(name):
+    words = set(re.findall(r"\w+", getattr(texts_ru, name).lower()))
+    assert not words & HE, name
+
+
+def test_the_inviter_s_notice_speaks_of_his_own_freeze_alone():
+    notice = texts_ru.FRIENDS_REWARD_NOTICE.lower()
+    assert "обоим" not in notice and "вам" not in notice.split() and "по заморозке" not in notice
+    assert "тебе" in notice.split()
+
+
 # The controls: a friend removed, friends' nudges off, a new link
 
 
@@ -1027,7 +1112,7 @@ async def test_the_manage_screen_lists_his_friends_by_name_then_the_toggle_the_n
         await befriend(pool, me.id, friend.id)
     [screen] = await control(pool, contents, UID)
     text = (
-        "👥 <b>Управление друзьями</b>\nНажми на друга, чтобы убрать его из друзей. Он об этом не узнает.\n\n"
+        "👥 <b>Управление друзьями</b>\nНажми на имя, чтобы убрать из друзей. Друг об этом не узнает.\n\n"
         "<i>Сигналы — это сообщения о том, что друг уже закрыл день. После смены ссылки старая перестанет работать, "
         "а друзья останутся.</i>"
     )
@@ -1091,10 +1176,9 @@ async def test_a_removed_friend_leaves_both_boards_at_once_and_is_told_nothing(h
         line(1, "Боб", 0, 0, you=True),
         line(2, "Ева", 0, 0),
     ]
-    harness.clock.advance(MINUTE)  # he comes back only by the link again
-    said = texts(await harness.say(FRIEND, f"/start ref_{(await learner(pool, UID))['invite_code']}"))
-    assert said[0] == texts_ru.FRIENDS_ADDED.format(name="Влад")
-    assert (bob.id, me.id) in await links(pool)
+    assert await rows(pool, "select learner_id, removed_id from coach.friend_removed") == [
+        {"learner_id": me.id, "removed_id": bob.id}  # the removal is remembered
+    ]
 
 
 @pytest.mark.parametrize("whom", ["his friend's friend", "nobody", "himself", "removed already"])
@@ -1267,6 +1351,185 @@ async def test_a_new_link_is_never_the_one_he_has(pool, content, contents):
     assert len(events) == 1
 
 
+# A removal is remembered
+
+
+async def test_a_removed_friend_who_opens_the_remover_s_link_again_changes_nothing_and_hears_nothing(harness):
+    pool = harness.pool
+    me = await make_learner(pool, harness.content, name="Влад", invite_code="vlad0001")
+    bob = await make_learner(pool, harness.content, tg_user_id=FRIEND, name="Боб")
+    await befriend(pool, me.id, bob.id)
+    await control(pool, harness.contents, UID, "rm", bob.id, now=T0)  # Влад removes him
+    removed = await rows(pool, "select * from coach.friend_removed")
+    assert [(r["learner_id"], r["removed_id"], r["at"]) for r in removed] == [(me.id, bob.id, T0)]
+    mine = await learner(pool, UID)
+    await harness.say(FRIEND, "/start", first_name="Боб")  # his first question of the day, served
+    harness.clock.advance(MINUTE)
+    said = texts(await harness.say(FRIEND, "/start ref_vlad0001", first_name="Боб"))
+    assert said == await usual_start(harness, FRIEND)  # his usual /start, and nothing more
+    assert await links(pool) == set()
+    assert await rows(pool, "select * from coach.friend_removed") == removed
+    assert await rows(pool, "select id from coach.outbox") == []
+    assert await rows(pool, "select id from coach.event where kind = 'friend_added'") == []
+    assert await learner(pool, UID) == mine
+    async with learner_tx(pool, harness.contents, FRIEND, NOON) as tx:  # a stranger to the bot no more: no line
+        assert tx is not None
+        assert await friends_flow.start(tx, NOON, None, "ref_vlad0001") == []
+
+
+async def test_the_remover_who_opens_the_removed_friend_s_link_has_him_back(harness):
+    pool = harness.pool
+    me = await make_learner(pool, harness.content, name="Влад")
+    bob = await make_learner(pool, harness.content, tg_user_id=FRIEND, name="Боб", invite_code="bob00001")
+    await befriend(pool, me.id, bob.id)
+    await control(pool, harness.contents, UID, "rm", bob.id, now=T0)
+    await harness.say(UID, "/start", first_name="Влад")
+    harness.clock.advance(MINUTE)
+    said = texts(await harness.say(UID, "/start ref_bob00001", first_name="Влад"))
+    assert said == [texts_ru.FRIENDS_ADDED.format(name="Боб"), *await usual_start(harness, UID)]
+    assert await links(pool) == {(me.id, bob.id), (bob.id, me.id)}
+    assert await rows(pool, "select * from coach.friend_removed") == []  # he wanted him back: the removal is gone
+    assert await notices(pool, bob.id) == [texts_ru.FRIENDS_CONNECTED.format(name="Влад")]
+    await control(pool, harness.contents, UID, "rm", bob.id, now=NOON)  # and he may remove him again
+    assert await rows(pool, "select learner_id, removed_id, at from coach.friend_removed") == [
+        {"learner_id": me.id, "removed_id": bob.id, "at": NOON}
+    ]
+
+
+@pytest.mark.parametrize("remover", ["inviter", "invited"])
+async def test_an_invited_learner_s_third_day_after_a_removal_gives_nothing_to_either(pool, content, contents, remover):
+    inviter, invited = await invited_pair(pool, content)
+    remover_uid, other = (INVITER, invited) if remover == "inviter" else (UID, inviter)
+    await control(pool, contents, remover_uid, "rm", other.id, now=T0)
+    assert under_card(await ends(pool, contents, UID, 3)) == []
+    assert ((await streak_of(pool, UID)).freezes, (await learner(pool, UID))["invite_rewarded"]) == (1, False)
+    assert (await learner(pool, INVITER))["pending_freezes"] == 0
+    assert await rows(pool, "select id from coach.outbox") == []  # nothing tells the inviter about him
+    assert await rows(pool, "select id from coach.event where kind = 'invite_rewarded'") == []
+    # the remover opens the other's link: friends again, and the next completed day brings the reward after all
+    async with pool.connection() as conn:
+        await conn.execute("update coach.learner set invite_code = 'other001' where id = %s", (other.id,))
+    async with learner_tx(pool, contents, remover_uid, T0) as tx:
+        assert tx is not None
+        await friends_flow.start(tx, T0, None, "ref_other001")
+    assert len(await links(pool)) == 2
+    assert under_card(await ends(pool, contents, UID, 4)) == [texts_ru.FRIENDS_REWARD_BOTH.format(name="Аня")]
+    assert (await learner(pool, INVITER))["pending_freezes"] == 1
+
+
+# Notices to another learner: without sound, never to one who is away, gone with the one they name
+
+
+async def test_the_three_notices_go_without_sound_and_the_nudge_with_it(harness):
+    pool, content = harness.pool, harness.content
+    harness.clock.set(NOON)
+    anya = await make_learner(
+        pool, content, tg_user_id=INVITER, nb=notebook(content, day=5), now=NOON, name="Аня", invite_code="anya0001"
+    )
+    bob = await make_learner(pool, content, nb=notebook(content, day=3), now=NOON, name="Боб", invited_by=anya.id)
+    await befriend(pool, anya.id, bob.id)
+    await completed(pool, bob.id, (T0 - timedelta(days=2), 1), (T0 - timedelta(days=1), 2))
+    await ends(pool, harness.contents, UID, 3, now=NOON)  # the reward's notice, then the nudge: she has not finished
+    await make_learner(pool, content, tg_user_id=OTHER, now=NOON)
+    await harness.say(OTHER, "/start ref_anya0001", first_name="Ян")  # a learner already: connected
+    await harness.say(FRIEND, "/start ref_anya0001", first_name="Ева")  # a stranger: invited
+    yan, eva = (await learner(pool, OTHER))["id"], (await learner(pool, FRIEND))["id"]
+    expected = [
+        (texts_ru.FRIENDS_REWARD_NOTICE.format(name="Боб"), True, bob.id),
+        (texts_ru.FRIENDS_NUDGE.format(name="Боб"), False, bob.id),
+        (texts_ru.FRIENDS_CONNECTED.format(name="Ян"), True, yan),
+        (texts_ru.FRIENDS_JOINED.format(name="Ева"), True, eva),
+    ]
+    queued = await rows(
+        pool, "select payload, about_learner from coach.outbox where learner_id = %s order by id", anya.id
+    )
+    assert [(r["payload"][0]["text"], r["payload"][0].get("silent", False), r["about_learner"]) for r in queued] == (
+        expected
+    )
+    start = len(harness.calls)
+    assert await harness.drain() == 4
+    sent = [c for c in harness.calls[start:] if isinstance(c, SendMessage)]
+    assert [(c.chat_id, c.text, c.disable_notification) for c in sent] == [
+        (INVITER, text, True if silent else None) for text, silent, _ in expected
+    ]
+
+
+async def test_an_outbox_row_queued_before_sends_could_be_silent_still_loads_and_goes_with_sound(harness):
+    me = await make_learner(harness.pool, harness.content)
+    old = [{"text": "🤝 Ян теперь у тебя в друзьях.", "rows": [], "sent_serial": None, "marks": {}}]
+    async with harness.pool.connection() as conn:  # as the code before this change wrote it: no flag, nobody named
+        await conn.execute(
+            "insert into coach.outbox (learner_id, kind, priority, payload, learner_day, due_at, expires_at)"
+            " values (%s, 'notice', 2, %s, %s, %s, %s)",
+            (me.id, Jsonb(old), me.day, T0, T0 + timedelta(hours=24)),
+        )
+    start = len(harness.calls)
+    assert await harness.drain() == 1
+    [sent] = [c for c in harness.calls[start:] if isinstance(c, SendMessage)]
+    assert (sent.chat_id, sent.text, sent.disable_notification) == (UID, old[0]["text"], None)
+
+
+@pytest.mark.parametrize("columns", [{"quiet": True}, {"blocked_at": T0}], ids=["quiet", "blocked"])
+async def test_a_quiet_or_blocked_learner_gets_no_notice_and_finds_his_friends_on_his_board(harness, columns):
+    pool, content = harness.pool, harness.content
+    harness.clock.set(NOON)
+    anya = await make_learner(
+        pool,
+        content,
+        tg_user_id=INVITER,
+        nb=notebook(content, day=5),
+        now=NOON,
+        name="Аня",
+        invite_code="anya0001",
+        **columns,
+    )
+    bob = await make_learner(pool, content, nb=notebook(content, day=3), now=NOON, name="Боб", invited_by=anya.id)
+    await befriend(pool, anya.id, bob.id)
+    await completed(pool, bob.id, (T0 - timedelta(days=2), 1), (T0 - timedelta(days=1), 2))
+    rewarded = under_card(await ends(pool, harness.contents, UID, 3, now=NOON))
+    assert rewarded == [texts_ru.FRIENDS_REWARD_BOTH.format(name="Аня")]  # the reward is his and hers all the same
+    assert (await learner(pool, INVITER))["pending_freezes"] == 1
+    await make_learner(pool, content, tg_user_id=OTHER, now=NOON)
+    await harness.say(OTHER, "/start ref_anya0001", first_name="Ян")
+    await harness.say(FRIEND, "/start ref_anya0001", first_name="Ева")
+    assert await rows(pool, "select id from coach.outbox") == []  # no notice, and no nudge
+    assert len(await links(pool)) == 6
+    assert len(board(await opened(harness, INVITER, first_name="Аня"))) == 4  # Боб, Ян and Ева, and she
+
+
+async def test_deleting_his_data_deletes_every_message_naming_him_in_others_queues_sent_or_not(harness):
+    pool, content = harness.pool, harness.content
+    harness.clock.set(NOON)
+    anya = await make_learner(
+        pool, content, tg_user_id=INVITER, nb=notebook(content, day=5), now=NOON, name="Аня", invite_code="anya0001"
+    )
+    bob = await make_learner(pool, content, nb=notebook(content, day=3), now=NOON, name="Боб", invited_by=anya.id)
+    await befriend(pool, anya.id, bob.id)
+    await completed(pool, bob.id, (T0 - timedelta(days=2), 1), (T0 - timedelta(days=1), 2))
+    await ends(pool, harness.contents, UID, 3, now=NOON)  # to Аня: the reward's notice and the nudge, naming him
+    assert await outbox.drain_once(pool, harness.bot, harness.deps.sender, NOON) == 1  # the notice sent, the nudge not
+    await make_learner(pool, content, tg_user_id=OTHER, now=NOON)
+    await harness.say(OTHER, "/start ref_anya0001", first_name="Ян")  # a notice naming Ян
+    async with pool.connection() as conn:  # and one naming nobody
+        own = [Send(Screen("own"))]
+        await outbox.enqueue(conn, anya.id, "notice", own, learner_day=5, due_at=NOON, expires_at=NOON + MINUTE)
+    yan = (await learner(pool, OTHER))["id"]
+    hers = "select * from coach.outbox where learner_id = %s order by id"
+    before = await rows(pool, hers, anya.id)
+    assert [(r["about_learner"], r["sent_at"] is not None) for r in before] == [
+        (bob.id, True),
+        (bob.id, False),
+        (yan, False),
+        (None, False),
+    ]
+    her_row = await learner(pool, INVITER)
+    await harness.tap(UID, Misc(k="del", v="yes").pack(), message_id=1)
+    assert await rows(pool, "select id from coach.learner where id = %s", bob.id) == []
+    assert await rows(pool, hers, anya.id) == before[2:]  # nothing else of hers changed
+    assert await learner(pool, INVITER) == her_row
+    assert not [r for r in await rows(pool, "select payload::text as p from coach.outbox") if "Боб" in r["p"]]
+
+
 # Names that advertise
 
 SOME_ADVERTISING = ["Bob http", "WWW.bob", "t.me/bob", "@Bob", "Bob.Shop", "Bob\x07"]
@@ -1370,7 +1633,7 @@ async def test_at_fifty_friends_his_link_connects_nobody_more_and_the_opener_is_
     await harness.say(OTHER, "/start")
     harness.clock.advance(MINUTE)
     said = texts(await harness.say(OTHER, f"/start ref_{code}"))
-    assert texts_ru.FRIENDS_FULL_THEIRS == "У него уже слишком много друзей"
+    assert texts_ru.FRIENDS_FULL_THEIRS == "В этом списке друзей уже нет места"
     assert said == [texts_ru.FRIENDS_FULL_THEIRS, *await usual_start(harness, OTHER)]
     # a stranger is signed up as usual, told the same line, and connected to nobody
     said = texts(await harness.say(3004, f"/start ref_{code}", first_name="Ян"))
@@ -1557,7 +1820,8 @@ def before_friends(pg_template: devdb.Cluster, tmp_path: Path) -> Iterator[str]:
     admin(pg_template, f"drop database {name} with (force)")
 
 
-def test_the_migration_keeps_every_learner_as_he_was_and_rewrites_no_row(before_friends):
+def test_the_migration_keeps_every_learner_and_every_queued_message_as_they_were_and_rewrites_no_row(before_friends):
+    files = "select pg_relation_filenode('coach.learner') as learner, pg_relation_filenode('coach.outbox') as outbox"
     with psycopg.connect(before_friends, row_factory=dict_row) as conn:
         conn.execute(
             "insert into coach.learner (tg_user_id, chat_id, created_at, onboarding_step, zone, day, quiet)"
@@ -1569,19 +1833,30 @@ def test_the_migration_keeps_every_learner_as_he_was_and_rewrites_no_row(before_
             " select id, %s, 'day_completed', '{\"day\": 3}' from coach.learner where tg_user_id = 11",
             (T0,),
         )
+        payload = Jsonb([{"text": "q", "rows": [[{"text": "A", "data": "a:7:0"}]], "sent_serial": 7, "marks": {}}])
+        conn.execute(
+            "insert into coach.outbox (learner_id, kind, priority, payload, learner_day, serial, due_at, expires_at,"
+            " sent_at) select id, 'question', 1, %s, 4, 7, %s, %s, s from coach.learner, unnest(array[null, %s::timestamptz]) s"
+            " where tg_user_id = 11",
+            (payload, T0, T0 + timedelta(hours=1), T0),
+        )
         before = conn.execute("select * from coach.learner order by id").fetchall()
-        file_before = conn.execute("select pg_relation_filenode('coach.learner') as f").fetchone()
+        queued_before = conn.execute("select * from coach.outbox order by id").fetchall()
+        files_before = conn.execute(files).fetchone()
     later = sorted(path.name for path in MIGRATIONS.glob("*.sql") if path.name > FRIENDS_MIGRATION)
     assert devdb.apply_migrations(before_friends, MIGRATIONS) == [FRIENDS_MIGRATION, *later]
     with psycopg.connect(before_friends, row_factory=dict_row) as conn:
         after = conn.execute("select * from coach.learner order by id").fetchall()
-        file_after = conn.execute("select pg_relation_filenode('coach.learner') as f").fetchone()
+        queued_after = conn.execute("select * from coach.outbox order by id").fetchall()
+        files_after = conn.execute(files).fetchone()
         friend_rows = conn.execute("select count(*) as n from coach.friend").fetchone()
+        removed_rows = conn.execute("select count(*) as n from coach.friend_removed").fetchone()
         events = conn.execute("select count(*) as n from coach.event").fetchone()
-    assert file_after == file_before  # the table was not rewritten
+    assert files_after == files_before  # neither table was rewritten
     assert after == [{**row, **NEW_COLUMNS} for row in before]
     assert [row["friend_nudges"] for row in after] == [True, True]  # every learner there already gets friends' nudges
-    assert (friend_rows, events) == ({"n": 0}, {"n": 1})
+    assert len(queued_after) == 2 and queued_after == [{**row, "about_learner": None} for row in queued_before]
+    assert (friend_rows, removed_rows, events) == ({"n": 0}, {"n": 0}, {"n": 1})
 
 
 async def test_a_friendship_is_two_rows_never_with_himself(pool, content):

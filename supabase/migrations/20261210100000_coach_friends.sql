@@ -26,10 +26,29 @@ create table coach.friend (
 );
 create index friend_friend on coach.friend (friend_id);
 
+-- A removal is remembered: learner_id removed removed_id from his friends at ``at``. The removed one's opening of the
+-- remover's link then connects nobody; the remover's own opening of the removed one's link deletes the row and makes
+-- them friends again. Written and deleted only in the remover's own transactions; deleting either learner deletes it.
+create table coach.friend_removed (
+  learner_id bigint not null references coach.learner on delete cascade,
+  removed_id bigint not null references coach.learner on delete cascade,
+  at         timestamptz not null,
+  primary key (learner_id, removed_id),
+  constraint friend_removed_not_self check (learner_id <> removed_id)
+);
+create index friend_removed_removed on coach.friend_removed (removed_id);
+
+-- An outbox row that names another learner (a friend's notice or nudge) says whom: deleting that learner deletes it,
+-- sent or not, so his name leaves every other learner's queue with him. Nullable without a default: adding it
+-- rewrites no row, and every row queued so far names nobody.
+alter table coach.outbox add column about_learner bigint references coach.learner on delete cascade;
+create index outbox_about on coach.outbox (about_learner) where about_learner is not null;
+
 -- The weekly board counts each person's completed days since a moment, and asks whether his current day is one.
 create index event_day_completed on coach.event (learner_id, at) where kind = 'day_completed';
 
 alter table coach.friend enable row level security;
+alter table coach.friend_removed enable row level security;
 
 revoke all on all tables in schema coach from anon, authenticated, service_role;
 revoke all on all sequences in schema coach from anon, authenticated, service_role;

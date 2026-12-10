@@ -163,9 +163,13 @@ def _messages(outs: Sequence[Out], *, tapped: bool) -> Iterator[Send | Edit]:
 
 
 async def _call(bot: Bot, chat_id: int, out: Send | Edit) -> Message | bool:
+    """One message: a silent send goes without sound, any other as Telegram's default has it."""
     keyboard = _keyboard(out.screen)
     if isinstance(out, Send):
-        return await bot.send_message(chat_id, out.screen.text, parse_mode="HTML", reply_markup=keyboard)
+        silent = True if out.silent else None
+        return await bot.send_message(
+            chat_id, out.screen.text, parse_mode="HTML", reply_markup=keyboard, disable_notification=silent
+        )
     return await bot.edit_message_text(
         text=out.screen.text, chat_id=chat_id, message_id=out.message_id, parse_mode="HTML", reply_markup=keyboard
     )

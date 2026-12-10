@@ -109,6 +109,12 @@ async def test_a_link_button_opens_its_url_and_sends_no_data(bot, session, sende
     assert (next_.text, next_.url, next_.callback_data) == ("Next", None, "n")
 
 
+async def test_a_silent_send_goes_without_sound_and_any_other_as_before(bot, session, sender):
+    sends = [Send(Screen("joined"), silent=True), Send(Screen("nudge"))]
+    assert await sender.deliver(bot, CHAT, 0, sends, background=True) is True
+    assert [(c.text, c.disable_notification) for c in session.calls] == [("joined", True), ("nudge", None)]
+
+
 async def test_a_query_too_old_is_swallowed_and_the_edit_still_goes(bot, session, sender):
     session.fail("answerCallbackQuery", 400, TOO_OLD)  # a redelivered tap: Telegram refuses the old query
     assert await sender.deliver(bot, CHAT, 0, [Edit(5, screen("explained"))], callback_query_id="q1") is True
