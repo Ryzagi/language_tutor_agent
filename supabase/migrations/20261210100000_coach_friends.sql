@@ -1,8 +1,10 @@
 -- Friends (2026-12-10): a learner invites friends with a link and sees their streaks on a weekly board.
 -- name is his Telegram first name, shown to his friends; invite_code is made the first time he opens the friends
--- screen; invited_by is the learner whose link brought him into the bot. invite_rewarded, pending_freezes and
--- friend_nudge_day are for the reward and the nudge that come next. Each new column is nullable or has a constant
--- default, so adding it rewrites no row, and every learner stored so far keeps his values.
+-- screen; invited_by is the learner whose link brought him into the bot. invite_rewarded says his third completed day
+-- gave him and his inviter their freezes; pending_freezes are freezes so given to him that his own next transaction
+-- puts in his notebook; friend_nudge_day is his learner-day on which a friend's finished day last nudged him. Each new
+-- column is nullable or has a constant default, so adding it rewrites no row, and every learner stored so far keeps
+-- his values.
 alter table coach.learner
   add column name             text,
   add column invite_code      text unique,

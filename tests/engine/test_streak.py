@@ -1,7 +1,10 @@
+from dataclasses import replace
+
 import pytest
 
 from coach.engine.notebook import Streak
-from coach.engine.streak import close_day
+from coach.engine.rules import RULES
+from coach.engine.streak import close_day, give_freeze
 
 
 @pytest.mark.parametrize(
@@ -31,3 +34,23 @@ def test_a_completed_day(before, day, after):
 )
 def test_a_missed_day(before, paused, expected):
     assert close_day(before, completed=False, day=12, paused=paused) == expected
+
+
+@pytest.mark.parametrize(
+    "before, after, added",
+    [
+        (Streak(0, 0, 0), Streak(0, 0, 1), True),  # even with no streak yet
+        (Streak(3, 9, 0), Streak(3, 9, 1), True),
+        (Streak(3, 9, 1), Streak(3, 9, 2), True),  # up to the most held
+        (Streak(3, 9, 2), Streak(3, 9, 2), False),  # at the most held: nothing added, nothing raised
+    ],
+    ids=["none-yet", "none-held", "one-held", "cap"],
+)
+def test_a_freeze_given(before, after, added):  # friends, 2026-12-10: the invite reward
+    assert give_freeze(before) == (after, added)
+
+
+def test_a_freeze_given_follows_the_rules_cap():
+    three = replace(RULES, max_freezes=3)
+    assert give_freeze(Streak(1, 1, 2), rules=three) == (Streak(1, 1, 3), True)
+    assert give_freeze(Streak(1, 1, 3), rules=three) == (Streak(1, 1, 3), False)

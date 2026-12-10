@@ -1,6 +1,12 @@
-"""Friends (2026-12-10): the friendships, each stored as two rows, one each way; the invite codes; and where a learner
-stands for the weekly board. Nothing here reads a level, a theme or an answer: a friend is a name, a streak and the
-days he completed."""
+"""Friends (2026-12-10): the friendships, each stored as two rows, one each way; the invite codes; where a learner
+stands for the weekly board; the learner-days he completed; and the writes one learner's transaction makes to another's
+row: the freeze his invite earned, and the nudge. Nothing here reads a level, a theme or an answer: a friend is a name,
+a streak and the days he completed.
+
+No transaction here ever waits for another learner's row. A learner's own transaction holds his row ``for no key
+update`` from its start (``learners.learner_tx``); every lock on another learner's row is taken ``skip locked``, so a row
+held by his own transaction, or being deleted, is passed over instead of waited for, and each later statement on that
+row (its update, the foreign key of a notice queued for him or of a friendship) is covered by the lock already held."""
 
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -10,10 +16,15 @@ import psycopg
 
 from coach.store.db import Conn
 
-_CODE_OWNER = "select id, name, day from coach.learner where invite_code = %s"
+# key share is enough to refer to him, and conflicts with nothing but his deletion: a code whose owner is being
+# deleted is a code nobody holds
+_CODE_OWNER = "select id, name, day from coach.learner where invite_code = %s for key share skip locked"
 _SET_CODE = "update coach.learner set invite_code = %s where id = %s"
+# the lower id's row first, whoever makes the friendship: two transactions making the same one both start with the
+# same row, so the second waits there holding no row of it, and no cycle can close
 _BEFRIEND = (
-    "insert into coach.friend (learner_id, friend_id, since) values (%(a)s, %(b)s, %(at)s), (%(b)s, %(a)s, %(at)s)"
+    "insert into coach.friend (learner_id, friend_id, since)"
+    " values (%(low)s, %(high)s, %(at)s), (%(high)s, %(low)s, %(at)s)"
     " on conflict do nothing"
 )
 _FRIEND_IDS = "select friend_id from coach.friend where learner_id = %s order by friend_id"
@@ -29,11 +40,45 @@ select l.id as learner_id, l.name, l.day, l.next_boundary_at,
  where l.id = any(%(ids)s)
  order by l.id
 """
+_COMPLETED_DAYS = (
+    "select distinct (data ->> 'day')::int as day from coach.event where learner_id = %s and kind = 'day_completed'"
+)
+_HOLD = "select id, name, day from coach.learner where id = %s for no key update skip locked"
+_RAISE_PENDING = "update coach.learner set pending_freezes = pending_freezes + 1 where id = %s"
+# a friend a finished day may nudge: through the start flow, neither blocked, quiet nor paused, his current day still
+# running and not completed, and not nudged on it yet
+_NUDGEABLE = """
+    l.onboarding_step = 'done' and l.blocked_at is null and not l.quiet and l.zone is not null
+    and l.next_boundary_at > %(now)s and l.friend_nudge_day <> l.day
+    and not coalesce((n.body ->> 'paused')::boolean, false)
+    and not exists (select 1 from coach.event e
+                     where e.learner_id = l.id and e.kind = 'day_completed' and (e.data ->> 'day')::int = l.day)
+"""
+_NUDGE_CANDIDATES = f"""
+select l.id as learner_id, l.zone
+  from coach.friend f
+  join coach.learner l on l.id = f.friend_id
+  join coach.notebook n on n.learner_id = l.id
+ where f.learner_id = %(me)s and {_NUDGEABLE}
+ order by l.id
+"""
+# each chosen friend's row locked in id order and passed over while another transaction holds it; checked again
+# under the lock, then marked nudged on his day
+_CLAIM_NUDGES = f"""
+update coach.learner c set friend_nudge_day = c.day
+ where c.id in (select l.id
+                  from coach.learner l
+                  join coach.notebook n on n.learner_id = l.id
+                 where l.id = any(%(ids)s) and {_NUDGEABLE}
+                 order by l.id
+                   for no key update of l skip locked)
+returning c.id as learner_id, c.day, c.next_boundary_at
+"""
 
 
 @dataclass(frozen=True)
-class CodeOwner:
-    """The learner an invite code belongs to."""
+class Peer:
+    """Another learner, as one learner's transaction reads him: his id, his name and his current learner-day."""
 
     id: int
     name: str | None
@@ -64,10 +109,28 @@ class Standing:
         return self.day_completed and self.next_boundary_at is not None and now < self.next_boundary_at
 
 
-async def code_owner(conn: Conn, code: str) -> CodeOwner | None:
-    """The learner whose invite code is ``code``, or None."""
+@dataclass(frozen=True)
+class Candidate:
+    """A friend a finished day may nudge, with his time zone."""
+
+    learner_id: int
+    zone: str
+
+
+@dataclass(frozen=True)
+class Nudged:
+    """A friend just marked nudged on his current learner-day, which ends at ``next_boundary_at``."""
+
+    learner_id: int
+    day: int
+    next_boundary_at: datetime
+
+
+async def code_owner(conn: Conn, code: str) -> Peer | None:
+    """The learner whose invite code is ``code``, his row then held against deletion until this transaction ends; None
+    when nobody holds it, or while its owner is being deleted. Never waits."""
     row = await (await conn.execute(_CODE_OWNER, (code,))).fetchone()
-    return None if row is None else CodeOwner(row["id"], row["name"], row["day"])
+    return None if row is None else Peer(row["id"], row["name"], row["day"])
 
 
 async def claim_code(conn: Conn, learner_id: int, code: str) -> bool:
@@ -81,8 +144,10 @@ async def claim_code(conn: Conn, learner_id: int, code: str) -> bool:
 
 
 async def befriend(conn: Conn, a: int, b: int, at: datetime) -> bool:
-    """Make ``a`` and ``b`` friends since ``at``, one row each way; False, with nothing changed, when they are already."""
-    cursor = await conn.execute(_BEFRIEND, {"a": a, "b": b, "at": at})
+    """Make ``a`` and ``b`` friends since ``at``, one row each way, the lower id's row first; False, with nothing
+    changed, when they are already."""
+    low, high = sorted((a, b))
+    cursor = await conn.execute(_BEFRIEND, {"low": low, "high": high, "at": at})
     return cursor.rowcount > 0
 
 
@@ -96,3 +161,35 @@ async def standings(conn: Conn, learner_ids: Sequence[int], since: datetime) -> 
     id with no learner is left out. A learner-day logged complete twice counts once."""
     rows = await (await conn.execute(_STANDINGS, {"ids": list(learner_ids), "since": since})).fetchall()
     return [Standing(**row) for row in rows]
+
+
+async def completed_days(conn: Conn, learner_id: int) -> set[int]:
+    """The learner-days he completed, as committed: a day logged twice is one day."""
+    return {row["day"] for row in await (await conn.execute(_COMPLETED_DAYS, (learner_id,))).fetchall()}
+
+
+async def hold(conn: Conn, learner_id: int) -> Peer | None:
+    """Lock another learner's row for this transaction's writes to it, without waiting: None when his own
+    transaction, or anyone else, holds it this instant, or when he is gone."""
+    row = await (await conn.execute(_HOLD, (learner_id,))).fetchone()
+    return None if row is None else Peer(row["id"], row["name"], row["day"])
+
+
+async def add_pending_freeze(conn: Conn, learner_id: int) -> None:
+    """One more freeze waiting on his row for his own next transaction; his row must be held (``hold``)."""
+    await conn.execute(_RAISE_PENDING, (learner_id,))
+
+
+async def nudge_candidates(conn: Conn, learner_id: int, now: datetime) -> list[Candidate]:
+    """His friends a finished day may nudge at ``now``, in id order, read without a lock."""
+    rows = await (await conn.execute(_NUDGE_CANDIDATES, {"me": learner_id, "now": now})).fetchall()
+    return [Candidate(row["learner_id"], row["zone"]) for row in rows]
+
+
+async def claim_nudges(conn: Conn, learner_ids: Sequence[int], now: datetime) -> list[Nudged]:
+    """Mark these friends nudged on their current learner-days, in id order, each checked again under his row's lock;
+    a friend whose row another transaction holds, or who may no longer be nudged, is left out. Never waits."""
+    if not learner_ids:
+        return []
+    rows = await (await conn.execute(_CLAIM_NUDGES, {"ids": list(learner_ids), "now": now})).fetchall()
+    return sorted((Nudged(**row) for row in rows), key=lambda nudged: nudged.learner_id)

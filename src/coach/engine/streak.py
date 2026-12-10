@@ -1,4 +1,4 @@
-"""The learner's streak: closing a day grows it, spends a freeze on it, or breaks it."""
+"""The learner's streak: closing a day grows it, spends a freeze on it, or breaks it; a freeze can also be given."""
 
 from dataclasses import replace
 
@@ -22,3 +22,11 @@ def close_day(s: Streak, *, completed: bool, day: int, paused: bool, rules: Rule
     if s.freezes > 0:
         return replace(s, freezes=s.freezes - 1), True, False
     return replace(s, current=0), False, s.current > 0
+
+
+def give_freeze(s: Streak, *, rules: Rules = RULES) -> tuple[Streak, bool]:
+    """``s`` given one freeze, with whether it was really added: a streak holding ``max_freezes`` already stays as it
+    is. Nothing else of the streak changes."""
+    if s.freezes >= rules.max_freezes:
+        return s, False
+    return replace(s, freezes=s.freezes + 1), True

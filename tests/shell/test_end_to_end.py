@@ -2,7 +2,7 @@
 
 import logging
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import timedelta
 from typing import Any
 
@@ -14,6 +14,7 @@ from coach.engine.codec import notebook_from_json, notebook_to_json
 from coach.engine.levels import Level
 from coach.engine.notebook import PASSED_STATES, Answer, AnswerKind, DayState, Outcome, Purpose, ThemeState
 from coach.engine.session import next_request
+from coach.engine.streak import give_freeze
 from coach.flow.days import first_boundary
 from coach.render import texts_ru
 from coach.render.callbacks import Ans
@@ -42,6 +43,7 @@ REPLAY: dict[str, Any] = {  # each logged call, replayed from its name and argum
     "set_paused": lambda nb, m, a: session.set_paused(nb, a["paused"]),
     "set_level": lambda nb, m, a: session.set_level(nb, m, Level(a["level"]))[0],
     "set_repeat": lambda nb, m, a: session.set_repeat(nb, a["theme_id"], a["repeat"]),
+    "give_freeze": lambda nb, m, a: replace(nb, streak=give_freeze(nb.streak)[0]),  # friends: the invite reward
     "record_answer": lambda nb, m, a: session.record_answer(
         nb,
         m,

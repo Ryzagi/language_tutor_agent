@@ -453,3 +453,11 @@ BUTTON_FRIENDS_SHARE = "📨 Позвать друга"
 FRIENDS_SHARE_TEXT = "Тренирую английский по паре вопросов в день. Давай вместе: будем видеть серии друг друга."
 FRIENDS_JOINED = "🎉 {name} пришёл по твоей ссылке. Теперь вы видите серии друг друга в /friends"
 FRIENDS_ADDED = "🤝 Теперь вы с {name} друзья. Серии друг друга видно в /friends"
+
+# Friends: the invite reward and the nudge (2026-12-10). Never a word of a broken streak or a missed day.
+
+FRIENDS_CONNECTED = "🤝 {name} теперь у тебя в друзьях. Ваши серии видны в /friends"
+FRIENDS_REWARD_BOTH = "🥶 За твои три дня ты и {name} получили по заморозке серии."
+FRIENDS_REWARD_FRIEND = "🥶 За твои три дня {name} получил заморозку серии, а у тебя их и так полный запас."
+FRIENDS_REWARD_NOTICE = "🥶 {name} закрыл третий день. Вам обоим по заморозке серии."
+FRIENDS_NUDGE = "👋 {name} уже закрыл день. Твои вопросы ждут."

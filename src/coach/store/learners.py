@@ -1,5 +1,10 @@
 """Learners and the per-learner transaction: ``learner_tx`` locks the learner row, loads his notebook (adopting a newer
-theme map), and on a clean exit writes back only what changed, with the engine calls and events it logged."""
+theme map and taking the freezes his invited friends left him), and on a clean exit writes back only what changed, with
+the engine calls and events it logged.
+
+The row is locked ``for no key update``: his own transactions still run one after the other, while another learner's
+transaction may insert a row that refers to his (a friendship, a notice queued for him) without waiting for his. Only
+deleting him, or giving him his invite code, takes the stronger lock, until that transaction ends."""
 
 import dataclasses
 from collections.abc import AsyncIterator
@@ -16,11 +21,12 @@ from coach.engine.adopt import adopt_map
 from coach.engine.codec import CODEC_VERSION, notebook_from_json, notebook_to_json
 from coach.engine.levels import Level
 from coach.engine.notebook import Notebook
+from coach.engine.streak import give_freeze
 from coach.store.content import ContentCache, ContentError
 from coach.store.db import Conn, Pool
 
-_BY_TG_USER = "select * from coach.learner where tg_user_id = %s for update"
-_BY_ID = "select * from coach.learner where id = %s for update"
+_BY_TG_USER = "select * from coach.learner where tg_user_id = %s for no key update"
+_BY_ID = "select * from coach.learner where id = %s for no key update"
 _CREATE = (
     "insert into coach.learner (tg_user_id, chat_id, language_code, created_at) values (%s, %s, %s, %s)"
     " on conflict (tg_user_id) do nothing"
@@ -86,9 +92,9 @@ class Learner:  # one field per column of coach.learner, in column order
     name: str | None  # his Telegram first name, shown to his friends
     invite_code: str | None  # made the first time he opens the friends screen
     invited_by: int | None  # the learner whose link brought him into the bot
-    invite_rewarded: bool  # this and the next two are for the invite reward and the friend nudge, still to come
-    pending_freezes: int
-    friend_nudge_day: int
+    invite_rewarded: bool  # his third completed day gave him and his inviter their freezes
+    pending_freezes: int  # freezes his invited friends' third days gave him, not in his notebook yet
+    friend_nudge_day: int  # his learner-day on which a friend's finished day last nudged him
 
 
 @dataclass(frozen=True)
@@ -226,6 +232,7 @@ async def _transaction(
         tx = LearnerTx(conn, content, now, learner, loaded)
         if adopted_from is not None:
             tx.call("adopt_map", from_map_version=adopted_from)
+        _take_pending_freezes(tx)
         yield tx
         if tx._deleted:
             await conn.execute("delete from coach.learner where id = %s", (learner.id,))
@@ -243,6 +250,26 @@ async def _transaction(
                 await cur.executemany(
                     _INSERT_EVENT, [(learner.id, now, kind, Jsonb(data)) for kind, data in tx._events]
                 )
+
+
+def _take_pending_freezes(tx: LearnerTx) -> None:
+    """The freezes his invited friends' third days left on his row turned into real ones, each through ``give_freeze``
+    and logged when it was added; one that does not fit, since he holds the most already, is lost without a word. Kept
+    on his row while he has no notebook. Every transaction of his opens here, so none can miss them; the friend's
+    transaction that raised them never touches his notebook."""
+    pending = tx.learner.pending_freezes
+    if pending <= 0 or tx.nb is None:
+        return
+    streak, added = tx.nb.streak, 0
+    for _ in range(pending):
+        streak, given = give_freeze(streak)
+        if given:
+            tx.call("give_freeze")
+            added += 1
+    if added:
+        tx.nb = dataclasses.replace(tx.nb, streak=streak)
+    tx.update(pending_freezes=0)
+    tx.event("invite_freezes", pending=pending, added=added)
 
 
 def _learner(row: dict[str, Any]) -> Learner:

@@ -48,6 +48,11 @@ def test_every_text_is_a_non_empty_string_and_toasts_fit_telegram():
         ("FRIENDS_LINK", {"link"}),
         ("FRIENDS_JOINED", {"name"}),
         ("FRIENDS_ADDED", {"name"}),
+        ("FRIENDS_CONNECTED", {"name"}),
+        ("FRIENDS_REWARD_BOTH", {"name"}),
+        ("FRIENDS_REWARD_FRIEND", {"name"}),
+        ("FRIENDS_REWARD_NOTICE", {"name"}),
+        ("FRIENDS_NUDGE", {"name"}),
     ],
 )
 def test_templates_take_their_named_fields(name, fields):
@@ -84,6 +89,9 @@ def test_the_recurring_action_buttons_lead_with_one_emoji(name):
         ("STREAK_NOTE_BROKEN", "🥵"),
         ("DAY_CARD_FREEZES", "🥶"),
         ("STREAK_NOTE_FREEZE", "🥶"),
+        ("FRIENDS_REWARD_BOTH", "🥶"),
+        ("FRIENDS_REWARD_FRIEND", "🥶"),
+        ("FRIENDS_REWARD_NOTICE", "🥶"),
     ],
 )
 def test_the_streak_and_the_freezes_have_their_own_signs(name, sign):  # founder, 2026-12-08

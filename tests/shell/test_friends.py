@@ -1,5 +1,8 @@
-"""Friends (2026-12-10): the invite link, becoming friends by it, and the friends screen with the weekly board."""
+"""Friends (2026-12-10): the invite link, becoming friends by it, the friends screen with the weekly board, the freeze
+an invited friend's third day gives both, and the nudge a finished day sends the friends who have not finished theirs.
+"""
 
+import asyncio
 import html
 import uuid
 from collections.abc import Iterator
@@ -18,18 +21,27 @@ from psycopg.types.json import Jsonb
 
 from coach import devdb
 from coach.bot.app import set_commands
+from coach.content.model import Content
+from coach.engine.codec import notebook_from_json
 from coach.engine.levels import Level
-from coach.engine.notebook import Streak, TagHit
+from coach.engine.notebook import Notebook, Streak, TagHit
 from coach.engine.session import new_notebook
+from coach.flow import daily
 from coach.flow import friends as friends_flow
+from coach.flow.out import Out, Send
 from coach.render import texts_ru
 from coach.render.callbacks import Misc
 from coach.store import friends
-from coach.store.learners import Learner, learner_tx
+from coach.store.content import ContentCache
+from coach.store.learners import Learner, by_id_tx, learner_tx
 from tests.shell.conftest import BOT_USERNAME, MIGRATIONS, T0, TOKEN, RecordingSession, admin, make_learner
 from tests.shell.telegram_html import assert_telegram_html
 
 UID, FRIEND, OTHER = 1001, 2002, 3003
+INVITER = 4004
+NOON = datetime(2026, 12, 9, 11, 0, tzinfo=UTC)  # 12:00 in Berlin, where every friend made here lives
+BLAME = ("сорв", "пропуст", "потеря")  # a broken streak, a missed day, a loss: never in a friend's message
+SETTLED = 10  # seconds: a transaction that should never wait is given this long before the test calls it stuck
 FRIENDS_TAP = Misc(k="friends", v="1").pack()
 WED = datetime(2026, 12, 9, 10, 0, tzinfo=UTC)  # a Wednesday: the week began on Monday 7 December
 MONDAY, TUESDAY = datetime(2026, 12, 7, 12, 0, tzinfo=UTC), datetime(2026, 12, 8, 12, 0, tzinfo=UTC)
@@ -123,6 +135,74 @@ def board(text: str) -> list[str]:
 async def opened(harness: Any, uid: int = UID, **kwargs: Any) -> str:
     await harness.say(uid, "/friends", **kwargs)
     return harness.last(uid).text
+
+
+def notebook(content: Content, *, day: int, freezes: int = 1, **changes: Any) -> Notebook:
+    """A B1 notebook on learner-day ``day`` holding ``freezes`` freezes, with ``changes``."""
+    nb = new_notebook(Level.B1, content.tmap)
+    return replace(nb, day=day, streak=Streak(day - 1, day - 1, freezes), **changes)
+
+
+async def ends(pool: Any, contents: ContentCache, uid: int, day: int, now: datetime = T0) -> list[Out]:
+    """His learner-day ``day`` ends with its planned set answered: what ``daily.day_end`` gives him."""
+    async with learner_tx(pool, contents, uid, now) as tx:
+        assert tx is not None and tx.nb is not None
+        tx.nb = replace(tx.nb, day=day, today=replace(tx.nb.today, served_main=3, answered=3))
+        return await daily.day_end(tx)
+
+
+def under_card(outs: list[Out]) -> list[str]:
+    """The texts of the messages a day's end sends after its card."""
+    card, *rest = [o.screen.text for o in outs if isinstance(o, Send)]
+    assert card.startswith(texts_ru.DAY_CARD_TITLE)
+    return rest
+
+
+async def streak_of(pool: Any, uid: int) -> Streak:
+    [row] = await rows(
+        pool,
+        "select n.body from coach.notebook n join coach.learner l on l.id = n.learner_id where l.tg_user_id = %s",
+        uid,
+    )
+    return notebook_from_json(row["body"]).streak
+
+
+async def invited_pair(
+    pool: Any, content: Content, *, freezes: int = 1, inviter_freezes: int = 1, done: tuple[int, ...] = (1, 2)
+) -> tuple[Learner, Learner]:
+    """Аня, and Боб whom she invited, friends since; he is on his learner-day 3 with the days ``done`` logged
+    complete."""
+    inviter = await make_learner(
+        pool, content, tg_user_id=INVITER, nb=notebook(content, day=5, freezes=inviter_freezes), name="Аня"
+    )
+    invited = await make_learner(
+        pool, content, nb=notebook(content, day=3, freezes=freezes), name="Боб", invited_by=inviter.id
+    )
+    await befriend(pool, inviter.id, invited.id)
+    await completed(pool, invited.id, *((T0 - timedelta(days=4 - day), day) for day in done))
+    return inviter, invited
+
+
+async def finisher(pool: Any, content: Content, uid: int = UID, *, now: datetime = NOON, **columns: Any) -> Learner:
+    """Боб, on his learner-day 10, made at ``now``: ``ends`` closes it."""
+    columns = {"name": "Боб", **columns}
+    return await make_learner(pool, content, tg_user_id=uid, nb=notebook(content, day=10), now=now, **columns)
+
+
+async def friend_of(
+    pool: Any,
+    content: Content,
+    of: Learner,
+    uid: int,
+    *,
+    now: datetime = NOON,
+    nb: Notebook | None = None,
+    **columns: Any,
+) -> Learner:
+    """A learner in Berlin on his learner-day 7, made at ``now``, who has not finished it; a friend of ``of``."""
+    made = await make_learner(pool, content, tg_user_id=uid, nb=nb or notebook(content, day=7), now=now, **columns)
+    await befriend(pool, of.id, made.id)
+    return made
 
 
 # The pieces
@@ -251,15 +331,21 @@ async def test_an_existing_learner_with_another_s_code_becomes_a_friend_without_
     owner = await make_learner(harness.pool, harness.content)
     code = await code_of(harness, UID)  # opened as "Learner"
     other = await make_learner(harness.pool, harness.content, tg_user_id=FRIEND)
-    await harness.say(FRIEND, "/start")
+    await harness.say(FRIEND, "/start", first_name="Ян & Ко")
     harness.clock.advance(MINUTE)
-    said = texts(await harness.say(FRIEND, f"/start ref_{code}"))
+    said = texts(await harness.say(FRIEND, f"/start ref_{code}", first_name="Ян & Ко"))
     added = texts_ru.FRIENDS_ADDED.format(name="Learner")
     assert added == "🤝 Теперь вы с Learner друзья. Серии друг друга видно в /friends"
     assert said == [added, *await usual_start(harness, FRIEND)]  # one line, then his usual /start
     assert await links(harness.pool) == {(owner.id, other.id), (other.id, owner.id)}
     assert (await learner(harness.pool, FRIEND))["invited_by"] is None  # he was not invited into the bot
-    assert await notices(harness.pool, owner.id) == []
+    told = texts_ru.FRIENDS_CONNECTED.format(name="Ян &amp; Ко")  # the link's owner is told too, the name escaped
+    assert texts_ru.FRIENDS_CONNECTED.format(name="Ян") == "🤝 Ян теперь у тебя в друзьях. Ваши серии видны в /friends"
+    assert await notices(harness.pool, owner.id) == [told]
+    assert await notices(harness.pool, other.id) == []
+    before = len(harness.chat(UID))
+    assert await harness.drain() == 1
+    assert [s.text for s in harness.chat(UID)[before:]] == [told]
 
 
 async def test_opening_the_same_link_twice_changes_nothing(harness):
@@ -279,7 +365,10 @@ async def test_opening_the_same_link_twice_changes_nothing(harness):
     assert said == await usual_start(harness, OTHER)  # no line the second time
     assert len(await links(harness.pool)) == 4
     assert (await learner(harness.pool, OTHER))["invited_by"] is None
-    assert len(await notices(harness.pool, inviter.id)) == 1
+    assert await notices(harness.pool, inviter.id) == [  # one notice for each, none for the second opening
+        texts_ru.FRIENDS_JOINED.format(name="Боб"),
+        texts_ru.FRIENDS_CONNECTED.format(name="Learner"),
+    ]
 
 
 async def test_a_stranger_turned_away_by_the_full_beta_is_connected_to_nobody(harness):
@@ -461,6 +550,30 @@ async def test_the_board_shows_the_top_twenty_and_how_many_more(harness):
     ]
 
 
+@pytest.mark.parametrize("ahead, more", [(20, []), (22, [texts_ru.FRIENDS_MORE.format(n=2)])])
+async def test_his_own_line_follows_the_twenty_shown_with_his_real_place(harness, ahead, more):
+    harness.clock.set(WED)
+    me = await person(harness, UID, "Влад")  # no day this week: below every friend
+    async with harness.pool.connection() as conn:
+        made = await (
+            await conn.execute(
+                "insert into coach.learner (tg_user_id, chat_id, created_at, name)"
+                " select g, g, %s, 'F' || lpad((g - 5000)::text, 2, '0') from generate_series(5001, %s) g"
+                " returning id",
+                (WED, 5000 + ahead),
+            )
+        ).fetchall()
+        for row in made:
+            await friends.befriend(conn, me.id, row["id"], WED)
+    for row in made:
+        await completed(harness.pool, row["id"], (MONDAY, 1))
+    assert board(await opened(harness, first_name="Влад")) == [
+        *(line(n, f"F{n:02d}", 1, 0) for n in range(1, 21)),
+        line(ahead + 1, "Влад", 0, 0, you=True),
+        *more,  # the others not shown, he not among them
+    ]
+
+
 async def test_nothing_of_a_friend_s_level_themes_or_mistakes_is_shown(harness):
     harness.clock.set(WED)
     tmap = harness.content.tmap
@@ -506,6 +619,368 @@ async def test_deleting_his_data_removes_his_friendships_both_ways_and_who_he_in
     assert (await learner(harness.pool, OTHER))["invited_by"] is None  # set null: his own row stays
     assert (await learner(harness.pool, UID))["invite_code"] is not None
     assert texts_ru.FRIENDS_NONE in await opened(harness)
+
+
+# The invite reward
+
+
+async def test_an_invited_learner_s_third_day_gives_him_and_his_inviter_a_freeze_once(pool, content, contents):
+    inviter, invited = await invited_pair(pool, content, done=(1,))
+    assert under_card(await ends(pool, contents, UID, 2)) == []  # his second day: nothing yet
+    assert (await learner(pool, INVITER))["pending_freezes"] == 0
+    assert under_card(await ends(pool, contents, UID, 3)) == [texts_ru.FRIENDS_REWARD_BOTH.format(name="Аня")]
+    assert texts_ru.FRIENDS_REWARD_BOTH.format(name="Аня") == "🥶 За твои три дня ты и Аня получили по заморозке серии."
+    assert (await streak_of(pool, UID)).freezes == 2
+    assert (await learner(pool, UID))["invite_rewarded"] is True
+    assert (await learner(pool, INVITER))["pending_freezes"] == 1
+    assert (await streak_of(pool, INVITER)).freezes == 1  # her notebook is not touched from his transaction
+    notice = texts_ru.FRIENDS_REWARD_NOTICE.format(name="Боб")
+    assert notice == "🥶 Боб закрыл третий день. Вам обоим по заморозке серии."
+    assert await notices(pool, inviter.id) == [notice]
+    [queued] = await rows(pool, "select kind, learner_day, due_at, expires_at from coach.outbox")
+    assert queued == {"kind": "notice", "learner_day": 5, "due_at": T0, "expires_at": T0 + timedelta(hours=24)}
+    assert under_card(await ends(pool, contents, UID, 3)) == []  # the same day's end again, its card lost: once
+    assert under_card(await ends(pool, contents, UID, 4)) == []  # the fourth day: nothing more
+    assert (await streak_of(pool, UID)).freezes == 2
+    assert (await learner(pool, INVITER))["pending_freezes"] == 1
+    assert await notices(pool, inviter.id) == [notice]
+    calls = await rows(pool, "select name from coach.engine_call where learner_id = %s order by seq", invited.id)
+    assert [c["name"] for c in calls] == ["give_freeze"]
+
+
+async def test_a_day_logged_complete_twice_counts_once(pool, content, contents):
+    inviter, invited = await invited_pair(pool, content, done=(1,))
+    await completed(pool, invited.id, (T0 - timedelta(hours=1), 1))  # day 1 again
+    assert under_card(await ends(pool, contents, UID, 2)) == []
+    assert (await learner(pool, UID))["invite_rewarded"] is False
+    assert await notices(pool, inviter.id) == []
+    assert under_card(await ends(pool, contents, UID, 3)) == [texts_ru.FRIENDS_REWARD_BOTH.format(name="Аня")]
+
+
+async def test_a_holder_of_two_freezes_gets_no_third_and_hears_that_his_friend_got_one(pool, content, contents):
+    inviter, _ = await invited_pair(pool, content, freezes=2)
+    line = texts_ru.FRIENDS_REWARD_FRIEND.format(name="Аня")
+    assert line == "🥶 За твои три дня Аня получил заморозку серии, а у тебя их и так полный запас."
+    assert under_card(await ends(pool, contents, UID, 3)) == [line]
+    assert (await streak_of(pool, UID)).freezes == 2
+    assert (await learner(pool, UID))["invite_rewarded"] is True
+    assert (await learner(pool, INVITER))["pending_freezes"] == 1
+    assert await notices(pool, inviter.id) == [texts_ru.FRIENDS_REWARD_NOTICE.format(name="Боб")]
+
+
+async def test_the_reward_line_comes_under_his_day_card_and_the_inviter_s_freeze_with_her_next_action(harness):
+    pool, content = harness.pool, harness.content
+    inviter = await make_learner(pool, content, tg_user_id=INVITER, name="Аня")  # holds no freeze
+    nb = notebook(content, day=3)
+    nb = replace(nb, today=replace(nb.today, served_main=2, answered=2))  # one planned question left
+    invited = await make_learner(pool, content, nb=nb, name="Боб", invited_by=inviter.id)
+    await befriend(pool, inviter.id, invited.id)
+    await completed(pool, invited.id, (T0 - timedelta(days=2), 1), (T0 - timedelta(days=1), 2))
+    await harness.say(UID, "/today", first_name="Боб")
+    question = harness.last(UID)
+    [dont_know] = [b for b in question.buttons if b.startswith("a:") and b.endswith(":9")]
+    await harness.tap(UID, dont_know, message_id=question.message_id, first_name="Боб")
+    card, line = harness.chat(UID)[-2:]
+    assert texts_ru.DAY_CARD_FREEZES.format(freezes=2) in card.text  # the card counts the freeze just given
+    assert (line.text, line.buttons) == (texts_ru.FRIENDS_REWARD_BOTH.format(name="Аня"), [])
+    before = len(harness.chat(INVITER))
+    assert await harness.drain() == 1  # 07:00 in Berlin: too early for a nudge, so her notice alone
+    assert [s.text for s in harness.chat(INVITER)[before:]] == [texts_ru.FRIENDS_REWARD_NOTICE.format(name="Боб")]
+    assert ((await streak_of(pool, INVITER)).freezes, (await learner(pool, INVITER))["pending_freezes"]) == (0, 1)
+    await harness.say(INVITER, "/help", first_name="Аня")  # any action of hers
+    assert ((await streak_of(pool, INVITER)).freezes, (await learner(pool, INVITER))["pending_freezes"]) == (1, 0)
+
+
+async def _say_help(harness: Any) -> None:
+    await harness.say(INVITER, "/help")
+
+
+async def _block(harness: Any) -> None:
+    await harness.member(INVITER, "kicked")
+
+
+async def _worker(harness: Any) -> None:
+    [row] = await rows(harness.pool, "select id from coach.learner where tg_user_id = %s", INVITER)
+    async with by_id_tx(harness.pool, harness.contents, row["id"], harness.clock()) as tx:
+        assert tx is not None
+
+
+@pytest.mark.parametrize("action", [_say_help, _block, _worker], ids=["help", "block", "worker"])
+@pytest.mark.parametrize("held, pending, after", [(0, 1, 1), (1, 1, 2), (0, 3, 2), (2, 1, 2)])
+async def test_pending_freezes_become_real_ones_whatever_opens_his_next_transaction(
+    harness, action, held, pending, after
+):
+    await make_learner(
+        harness.pool, harness.content, tg_user_id=INVITER, nb=notebook(harness.content, day=5, freezes=held)
+    )
+    async with harness.pool.connection() as conn:
+        await conn.execute("update coach.learner set pending_freezes = %s where tg_user_id = %s", (pending, INVITER))
+    await action(harness)
+    assert (
+        (await streak_of(harness.pool, INVITER)).freezes,
+        (await learner(harness.pool, INVITER))["pending_freezes"],
+    ) == (
+        after,
+        0,  # a freeze that does not fit is lost, and nothing is said
+    )
+    calls = await rows(harness.pool, "select name from coach.engine_call where name = 'give_freeze'")
+    assert len(calls) == after - held  # each freeze added is logged, so the log alone rebuilds the notebook
+
+
+async def test_an_inviter_without_a_notebook_keeps_his_freeze_until_he_has_one(harness):
+    await harness.say(INVITER, "/start")  # a stranger, signed up: his notebook comes later
+    async with harness.pool.connection() as conn:
+        await conn.execute("update coach.learner set pending_freezes = 1 where tg_user_id = %s", (INVITER,))
+    await harness.say(INVITER, "/help")
+    assert (await learner(harness.pool, INVITER))["pending_freezes"] == 1
+
+
+async def test_an_invited_learner_whose_inviter_deleted_his_data_gets_nothing(harness):
+    pool, content, contents = harness.pool, harness.content, harness.contents
+    await invited_pair(pool, content)
+    await harness.tap(INVITER, Misc(k="del", v="yes").pack(), message_id=1)
+    assert (await learner(pool, UID))["invited_by"] is None
+    assert under_card(await ends(pool, contents, UID, 3)) == []
+    assert ((await streak_of(pool, UID)).freezes, (await learner(pool, UID))["invite_rewarded"]) == (1, False)
+    assert await rows(pool, "select id from coach.outbox") == []
+
+
+async def test_a_learner_who_was_not_invited_gets_nothing(pool, content, contents):
+    friend = await make_learner(pool, content, tg_user_id=INVITER, nb=notebook(content, day=5), name="Аня")
+    me = await make_learner(pool, content, nb=notebook(content, day=3), name="Боб")
+    await befriend(pool, friend.id, me.id)
+    await completed(pool, me.id, (T0 - timedelta(days=2), 1), (T0 - timedelta(days=1), 2))
+    assert under_card(await ends(pool, contents, UID, 3)) == []
+    assert (await streak_of(pool, UID)).freezes == 1
+    assert ((await learner(pool, UID))["invite_rewarded"], (await learner(pool, INVITER))["pending_freezes"]) == (
+        False,
+        0,
+    )
+    assert await rows(pool, "select id from coach.outbox") == []
+
+
+async def test_while_the_inviter_s_own_action_runs_the_reward_waits_for_the_next_completed_day(pool, content, contents):
+    inviter, _ = await invited_pair(pool, content)
+    async with learner_tx(pool, contents, INVITER, T0) as busy:
+        assert busy is not None  # her row is held by her own transaction: his never waits for it
+        third = await asyncio.wait_for(ends(pool, contents, UID, 3), SETTLED)
+    assert under_card(third) == []
+    assert ((await learner(pool, UID))["invite_rewarded"], (await learner(pool, INVITER))["pending_freezes"]) == (
+        False,
+        0,
+    )
+    assert (await streak_of(pool, UID)).freezes == 1
+    assert under_card(await ends(pool, contents, UID, 4)) == [texts_ru.FRIENDS_REWARD_BOTH.format(name="Аня")]
+    assert (await learner(pool, INVITER))["pending_freezes"] == 1
+    assert await notices(pool, inviter.id) == [texts_ru.FRIENDS_REWARD_NOTICE.format(name="Боб")]
+
+
+async def test_names_in_the_reward_and_the_nudge_are_escaped(pool, content, contents):
+    inviter = await make_learner(
+        pool, content, tg_user_id=INVITER, nb=notebook(content, day=5), now=NOON, name="<i>Аня</i>"
+    )
+    invited = await make_learner(
+        pool, content, nb=notebook(content, day=3), now=NOON, name="Боб & Ко", invited_by=inviter.id
+    )
+    await befriend(pool, inviter.id, invited.id)
+    await completed(pool, invited.id, (T0 - timedelta(days=2), 1), (T0 - timedelta(days=1), 2))
+    waiting = await friend_of(pool, content, invited, OTHER)
+    line = texts_ru.FRIENDS_REWARD_BOTH.format(name="&lt;i&gt;Аня&lt;/i&gt;")
+    assert under_card(await ends(pool, contents, UID, 3, now=NOON)) == [line]
+    assert await notices(pool, inviter.id) == [
+        texts_ru.FRIENDS_REWARD_NOTICE.format(name="Боб &amp; Ко"),
+        texts_ru.FRIENDS_NUDGE.format(name="Боб &amp; Ко"),  # she has not finished her day either
+    ]
+    assert await notices(pool, waiting.id) == [texts_ru.FRIENDS_NUDGE.format(name="Боб &amp; Ко")]
+    for text in (line, *await notices(pool, inviter.id)):
+        assert_telegram_html(text)
+
+
+# The nudge
+
+
+async def test_a_finished_day_nudges_each_friend_who_has_not_finished_his(pool, content, contents):
+    me = await finisher(pool, content)
+    waiting = await friend_of(pool, content, me, 2001)
+    done = await friend_of(pool, content, me, 2002)
+    await completed(pool, done.id, (NOON - timedelta(hours=1), 7))  # his learner-day 7: finished already
+    stranger = await make_learner(pool, content, tg_user_id=2003, nb=notebook(content, day=7), now=NOON)
+    assert under_card(await ends(pool, contents, UID, 10, now=NOON)) == []  # nothing for him to read about it
+    nudge = texts_ru.FRIENDS_NUDGE.format(name="Боб")
+    assert nudge == "👋 Боб уже закрыл день. Твои вопросы ждут."
+    assert await notices(pool, waiting.id) == [nudge]
+    assert await notices(pool, done.id) == await notices(pool, stranger.id) == []
+    assert (await learner(pool, 2001))["friend_nudge_day"] == 7
+    assert (await learner(pool, 2002))["friend_nudge_day"] == 0
+    [queued] = await rows(pool, "select kind, learner_day, due_at, expires_at from coach.outbox")
+    # it goes as a notice, and it is worthless once his day is over: kept until his next boundary
+    assert queued == {"kind": "notice", "learner_day": 7, "due_at": NOON, "expires_at": waiting.next_boundary_at}
+
+
+async def test_a_friend_is_nudged_once_a_day_however_many_friends_finish(pool, content, contents):
+    names = {UID: "Боб", 2001: "Ева", 2002: "Ян"}
+    made = [await finisher(pool, content, uid, name=name) for uid, name in names.items()]
+    waiting = await friend_of(pool, content, made[0], 3003)
+    for other in made[1:]:
+        await befriend(pool, other.id, waiting.id)
+    for uid in names:
+        await ends(pool, contents, uid, 10, now=NOON)
+    assert await notices(pool, waiting.id) == [texts_ru.FRIENDS_NUDGE.format(name="Боб")]
+    async with pool.connection() as conn:  # his next learner-day: a friend's finish may nudge him again
+        await conn.execute("update coach.learner set day = 8 where id = %s", (waiting.id,))
+    await ends(pool, contents, 2001, 11, now=NOON + timedelta(hours=1))
+    assert await notices(pool, waiting.id) == [
+        texts_ru.FRIENDS_NUDGE.format(name="Боб"),
+        texts_ru.FRIENDS_NUDGE.format(name="Ева"),
+    ]
+
+
+@pytest.mark.parametrize(
+    "now, nudged",
+    [
+        (datetime(2026, 12, 9, 2, 0, tzinfo=UTC), False),  # 03:00 in Berlin
+        (datetime(2026, 12, 9, 7, 59, tzinfo=UTC), False),  # 08:59
+        (datetime(2026, 12, 9, 8, 0, tzinfo=UTC), True),  # 09:00
+        (NOON, True),  # 12:00
+        (datetime(2026, 12, 9, 20, 59, tzinfo=UTC), True),  # 21:59
+        (datetime(2026, 12, 9, 21, 0, tzinfo=UTC), False),  # 22:00
+        (datetime(2026, 12, 9, 22, 0, tzinfo=UTC), False),  # 23:00
+    ],
+)
+async def test_a_friend_is_nudged_only_from_nine_to_ten_in_the_evening_on_his_own_clock(
+    pool, content, contents, now, nudged
+):
+    me = await finisher(pool, content, now=now, zone="America/New_York")  # his clock does not matter
+    waiting = await friend_of(pool, content, me, 2001, now=now)
+    await ends(pool, contents, UID, 10, now=now)
+    assert await notices(pool, waiting.id) == ([texts_ru.FRIENDS_NUDGE.format(name="Боб")] if nudged else [])
+    assert (await learner(pool, 2001))["friend_nudge_day"] == (7 if nudged else 0)  # nothing is kept for later
+
+
+@pytest.mark.parametrize(
+    "columns",
+    [
+        {"blocked_at": T0},
+        {"quiet": True},
+        {"onboarding_step": "zone"},  # his notebook is made, his setup not finished
+        {"onboarding_step": "interests", "zone": None, "local_time": None, "next_boundary_at": None},
+        {"paused": True},  # in his notebook: no questions come while he is paused
+        {"next_boundary_at": NOON - timedelta(minutes=1)},  # his day is over, the next not opened yet
+        {"friend_nudge_day": 7},  # nudged today already
+    ],
+    ids=["blocked", "quiet", "in-setup", "not-started", "paused", "day-over", "nudged-today"],
+)
+async def test_no_nudge_to_a_friend_who_cannot_or_should_not_answer_now(pool, content, contents, columns):
+    me = await finisher(pool, content)
+    columns = dict(columns)
+    nb = notebook(content, day=7, paused=columns.pop("paused", False))
+    held = await friend_of(pool, content, me, 2001, nb=nb, **columns)
+    assert under_card(await ends(pool, contents, UID, 10, now=NOON)) == []
+    assert await notices(pool, held.id) == []
+    assert (await learner(pool, 2001))["friend_nudge_day"] == columns.get("friend_nudge_day", 0)
+
+
+async def test_one_finished_day_nudges_at_most_twenty_friends(pool, content, contents):
+    me = await finisher(pool, content)
+    made = [await friend_of(pool, content, me, 5001 + n) for n in range(22)]
+    await ends(pool, contents, UID, 10, now=NOON)
+    nudged = await rows(pool, "select learner_id from coach.outbox order by learner_id")
+    assert [row["learner_id"] for row in nudged] == [friend.id for friend in made[:20]]  # the first twenty by id
+
+
+def test_no_message_between_friends_reads_as_blame():
+    names = [n for n in vars(texts_ru) if n.startswith("FRIENDS_")]
+    assert {"FRIENDS_NUDGE", "FRIENDS_REWARD_BOTH", "FRIENDS_REWARD_NOTICE", "FRIENDS_CONNECTED"} <= set(names)
+    for name in names:
+        text = getattr(texts_ru, name).lower()
+        assert not [word for word in BLAME if word in text], name
+        assert "!" not in text and "🔥" not in text and "❄" not in text, name
+
+
+# Nobody waits for another learner's transaction
+
+
+async def test_a_friend_whose_own_action_is_running_is_not_nudged_and_not_waited_for(pool, content, contents):
+    me = await finisher(pool, content)
+    busy = await friend_of(pool, content, me, 2001)
+    free = await friend_of(pool, content, me, 2002)
+    async with learner_tx(pool, contents, 2001, NOON) as tx:
+        assert tx is not None  # he is answering this very moment
+        await asyncio.wait_for(ends(pool, contents, UID, 10, now=NOON), SETTLED)
+    assert await notices(pool, busy.id) == []
+    assert await notices(pool, free.id) == [texts_ru.FRIENDS_NUDGE.format(name="Боб")]
+
+
+async def test_two_friends_finishing_their_days_at_the_same_instant_do_not_deadlock(pool, content, contents):
+    one = await finisher(pool, content, UID)
+    two = await finisher(pool, content, 2001, name="Ева")
+    await befriend(pool, one.id, two.id)
+    inside = {UID: asyncio.Event(), 2001: asyncio.Event()}
+
+    async def finish(uid: int, other: int) -> list[Out]:
+        async with learner_tx(pool, contents, uid, NOON) as tx:
+            assert tx is not None and tx.nb is not None
+            inside[uid].set()
+            await inside[other].wait()  # each holds his own row before either ends his day
+            tx.nb = replace(tx.nb, today=replace(tx.nb.today, served_main=3, answered=3))
+            return await daily.day_end(tx)
+
+    ended = await asyncio.wait_for(asyncio.gather(finish(UID, 2001), finish(2001, UID)), SETTLED)
+    assert [under_card(outs) for outs in ended] == [[], []]
+    assert await rows(pool, "select id from coach.outbox") == []  # each was busy finishing: neither is nudged
+
+
+async def test_two_learners_opening_each_other_s_links_at_the_same_instant_become_friends_once(harness):
+    a = await make_learner(harness.pool, harness.content)
+    code_a = await code_of(harness, UID)
+    b = await make_learner(harness.pool, harness.content, tg_user_id=FRIEND)
+    code_b = await code_of(harness, FRIEND)
+    inside = {UID: asyncio.Event(), FRIEND: asyncio.Event()}
+
+    async def open_link(uid: int, other: int, code: str) -> list[Out]:
+        async with learner_tx(harness.pool, harness.contents, uid, T0) as tx:
+            assert tx is not None
+            inside[uid].set()
+            await inside[other].wait()  # each holds his own row before either opens the other's link
+            return await friends_flow.start(tx, T0, "Learner", f"ref_{code}")
+
+    said = await asyncio.wait_for(
+        asyncio.gather(open_link(UID, FRIEND, code_b), open_link(FRIEND, UID, code_a)), SETTLED
+    )
+    assert await links(harness.pool) == {(a.id, b.id), (b.id, a.id)}
+    assert sorted(len(outs) for outs in said) == [0, 1]  # the first made the friendship; the second found it made
+    told = [*await notices(harness.pool, a.id), *await notices(harness.pool, b.id)]
+    assert told == [texts_ru.FRIENDS_CONNECTED.format(name="Learner")]
+
+
+async def test_befriend_writes_the_lower_id_s_row_first_so_two_makers_of_one_friendship_wait_and_never_deadlock(
+    pool, content
+):
+    low = await make_learner(pool, content)
+    high = await make_learner(pool, content, tg_user_id=FRIEND)
+    assert low.id < high.id
+
+    async def make() -> bool:
+        async with pool.connection() as conn, conn.transaction():
+            return await friends.befriend(conn, high.id, low.id, T0)
+
+    async with pool.connection() as other, other.transaction():
+        # another maker of the same friendship has written his first row, the lower id's, and not committed
+        await other.execute(
+            "insert into coach.friend (learner_id, friend_id, since) values (%s, %s, %s)", (low.id, high.id, T0)
+        )
+        making = asyncio.create_task(make())
+        for _ in range(1000):  # each poll is a database round trip; no sleeping
+            if (await rows(pool, "select count(*) as n from pg_locks where not granted"))[0]["n"]:
+                break
+        else:
+            raise AssertionError("befriend never waited for the other maker's first row")
+        # his second row is free: the waiting maker holds no row of this friendship, so nothing can close a cycle
+        await other.execute(
+            "insert into coach.friend (learner_id, friend_id, since) values (%s, %s, %s)", (high.id, low.id, T0)
+        )
+    assert await asyncio.wait_for(making, SETTLED) is False  # made already by the other
+    assert await links(pool) == {(low.id, high.id), (high.id, low.id)}
 
 
 # The migration
