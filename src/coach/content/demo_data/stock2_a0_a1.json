@@ -1,0 +1,1325 @@
+{
+  "exercises": [
+    {
+      "theme": "a0-to-be",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "My cousin ___ great jungler in League.",
+      "full": "My cousin is a great jungler in League.",
+      "options": [
+        {
+          "text": "is a",
+          "right": true,
+          "tag": null,
+          "ru": "My cousin — это один человек, поэтому is, а перед одним игроком нужен артикль a.",
+          "en": "My cousin is one person, so is, and one player needs the article a."
+        },
+        {
+          "text": "is",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Is на месте, но перед одним игроком нужен артикль: is a great jungler.",
+          "en": "Is is right, but one player needs an article: is a great jungler."
+        },
+        {
+          "text": "a",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «брат — отличный лесник» без глагола, но в английском is не пропускают.",
+          "en": "Russian has no verb here, but English cannot drop is."
+        }
+      ],
+      "translation_ru": "Мой двоюродный брат — отличный лесник в League.",
+      "gloss": "jungler — лесник (роль в League of Legends)"
+    },
+    {
+      "theme": "a0-to-be",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как спросить: «Какой у тебя ник в League?»",
+      "full": "What is your League username?",
+      "options": [
+        {
+          "text": "What your League username is?",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "В вопросе is встаёт перед подлежащим your League username, а не в конец, как в утверждении.",
+          "en": "In a question is comes before the subject your League username, not at the end as in a statement."
+        },
+        {
+          "text": "What your League username?",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «Какой у тебя ник?» без глагола, но английскому вопросу нужен is.",
+          "en": "Russian «Какой у тебя ник?» has no verb, but the English question needs is."
+        },
+        {
+          "text": "What is your League username?",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос с to be: what, затем is, затем подлежащее your League username.",
+          "en": "A question with to be: what, then is, then the subject your League username."
+        }
+      ],
+      "translation_ru": "Какой у тебя ник в League?",
+      "gloss": null
+    },
+    {
+      "theme": "a0-to-be",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Who ___? He is very good!",
+      "full": "Who is that Genji? He is very good!",
+      "options": [
+        {
+          "text": "that Genji is",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "В вопросе is ставят перед подлежащим: who is that Genji, а не who that Genji is.",
+          "en": "In a question is comes before the subject: who is that Genji, not who that Genji is."
+        },
+        {
+          "text": "is that Genji",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос с who: сначала is, потом подлежащее that Genji.",
+          "en": "A question with who: first is, then the subject that Genji."
+        },
+        {
+          "text": "that Genji",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «Кто этот Гэндзи?» без глагола, но в английском вопросе нужен is.",
+          "en": "Russian «Кто этот Гэндзи?» has no verb, but the English question needs is."
+        }
+      ],
+      "translation_ru": "Кто этот Гэндзи? Он очень хорошо играет!",
+      "gloss": null
+    },
+    {
+      "theme": "a0-to-be",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Is your brother a tank in Overwatch?",
+      "full": "No, he is a healer.",
+      "options": [
+        {
+          "text": "No, he is a healer.",
+          "right": true,
+          "tag": null,
+          "ru": "Брат — это he, поэтому is, а перед healer нужен артикль a, как a tank в вопросе.",
+          "en": "Brother is he, so is, and healer needs the article a, like a tank in the question."
+        },
+        {
+          "text": "No, he a healer.",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «он хилер» без глагола, но в английском is пропускать нельзя.",
+          "en": "Russian «он хилер» has no verb, but English cannot drop is."
+        },
+        {
+          "text": "No, he is healer.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Is на месте, но перед healer нужен артикль: he is a healer, как a tank в вопросе.",
+          "en": "Is is right, but healer needs an article: he is a healer, like a tank in the question."
+        }
+      ],
+      "translation_ru": "— Твой брат в Overwatch танк? — Нет, он хилер.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-to-be",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как сказать: «Marvel Rivals для меня новая игра»?",
+      "full": "Marvel Rivals is a new game for me.",
+      "options": [
+        {
+          "text": "Marvel Rivals a new game for me.",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "В русской фразе нет глагола, но в английском is обязателен: Marvel Rivals is.",
+          "en": "The Russian sentence has no verb, but English must have is: Marvel Rivals is."
+        },
+        {
+          "text": "Marvel Rivals is a new game for me.",
+          "right": true,
+          "tag": null,
+          "ru": "Игра одна, это it, поэтому is, а перед одной новой игрой нужен артикль a.",
+          "en": "The game is it, so is, and one new game needs the article a."
+        },
+        {
+          "text": "Marvel Rivals is new game for me.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Is на месте, но перед одной игрой нужен артикль, даже с прилагательным: a new game.",
+          "en": "Is is right, but one game needs an article, even with an adjective: a new game."
+        }
+      ],
+      "translation_ru": "Marvel Rivals для меня новая игра.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-to-be",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Where ___? We are all online.",
+      "full": "Where are you? We are all online.",
+      "options": [
+        {
+          "text": "you are",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "В вопросе are ставят перед you, а не после него, как в утверждении.",
+          "en": "In a question are goes before you, not after it as in a statement."
+        },
+        {
+          "text": "you",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «Ты где?» без глагола, но в английском вопросе нужен are.",
+          "en": "Russian «Ты где?» has no verb, but the English question needs are."
+        },
+        {
+          "text": "are you",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос с to be: where, затем are, затем you.",
+          "en": "A question with to be: where, then are, then you."
+        }
+      ],
+      "translation_ru": "Ты где? Мы все уже в сети.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-to-be",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Who is this Vera in our group chat?",
+      "full": "She is a friend from work.",
+      "options": [
+        {
+          "text": "She is friend from work.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Is на месте, но перед одной подругой нужен артикль: a friend.",
+          "en": "Is is right, but one friend needs an article: a friend."
+        },
+        {
+          "text": "She is a friend from work.",
+          "right": true,
+          "tag": null,
+          "ru": "Вера — это she, поэтому is, а перед одним человеком нужен артикль a: a friend.",
+          "en": "Vera is she, so is, and one person needs the article a: a friend."
+        },
+        {
+          "text": "She a friend from work.",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «Она подруга с работы» без глагола, но в английском нужен is.",
+          "en": "Russian has no verb here, but English needs is."
+        }
+      ],
+      "translation_ru": "— Кто эта Вера в нашем общем чате? — Это подруга с работы.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-to-be",
+      "kind": "fill_gap",
+      "interest": "general",
+      "contrast": false,
+      "sentence": "Excuse me, where ___?",
+      "full": "Excuse me, where is the bus stop?",
+      "options": [
+        {
+          "text": "is the bus stop",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос с where: сначала is, потом подлежащее the bus stop.",
+          "en": "A question with where: first is, then the subject the bus stop."
+        },
+        {
+          "text": "the bus stop is",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "В вопросе is встаёт перед the bus stop, а не в конец, как в утверждении.",
+          "en": "In a question is comes before the bus stop, not at the end as in a statement."
+        },
+        {
+          "text": "the bus stop",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "По-русски «Где остановка?» без глагола, но в английском вопросе нужен is.",
+          "en": "Russian «Где остановка?» has no verb, but the English question needs is."
+        }
+      ],
+      "translation_ru": "Извините, где автобусная остановка?",
+      "gloss": null
+    },
+    {
+      "theme": "a0-a-an",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "I play League for ___ every evening.",
+      "full": "I play League for an hour every evening.",
+      "options": [
+        {
+          "text": "an hour",
+          "right": true,
+          "tag": null,
+          "ru": "В hour буква h не читается, слово начинается с гласного звука, поэтому an.",
+          "en": "The h in hour is silent, so the word starts with a vowel sound and takes an."
+        },
+        {
+          "text": "a hour",
+          "right": false,
+          "tag": "a-for-an",
+          "ru": "Hour звучит как «ауэ», с гласного звука, а перед гласным звуком ставят an, а не a.",
+          "en": "Hour starts with a vowel sound, and before a vowel sound we use an, not a."
+        },
+        {
+          "text": "hour",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Час один, и перед ним нужен артикль; в русском его нет, поэтому его легко забыть.",
+          "en": "One hour needs an article; Russian has none, so it is easy to forget."
+        }
+      ],
+      "translation_ru": "Я играю в League по часу каждый вечер.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-a-an",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Is League easy for new players?",
+      "full": "No, it is not an easy game.",
+      "options": [
+        {
+          "text": "No, it is not easy game.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одной игрой, даже с прилагательным, нужен артикль: an easy game.",
+          "en": "One game needs an article, even with an adjective: an easy game."
+        },
+        {
+          "text": "No, it is not an easy game.",
+          "right": true,
+          "tag": null,
+          "ru": "Игра одна, поэтому нужен артикль, а easy начинается с гласного звука, поэтому an.",
+          "en": "One game needs an article, and easy starts with a vowel sound, so an."
+        },
+        {
+          "text": "No, it is not a easy game.",
+          "right": false,
+          "tag": "a-for-an",
+          "ru": "Артикль выбирают по следующему слову: easy начинается с гласного звука, поэтому an.",
+          "en": "The article depends on the next word: easy starts with a vowel sound, so an."
+        }
+      ],
+      "translation_ru": "— League простая игра для новичков? — Нет, это непростая игра.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-a-an",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "We need ___ for Overwatch tonight.",
+      "full": "We need an extra player for Overwatch tonight.",
+      "options": [
+        {
+          "text": "a extra player",
+          "right": false,
+          "tag": "a-for-an",
+          "ru": "Артикль выбирают по следующему слову: extra начинается с гласного звука, поэтому an, а не a.",
+          "en": "The article depends on the next word: extra starts with a vowel sound, so an, not a."
+        },
+        {
+          "text": "extra player",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Игрок один, и перед ним нужен артикль, даже с прилагательным: an extra player.",
+          "en": "One player needs an article, even with an adjective: an extra player."
+        },
+        {
+          "text": "an extra player",
+          "right": true,
+          "tag": null,
+          "ru": "Нужен один игрок, а extra начинается с гласного звука, поэтому an.",
+          "en": "We need one player, and extra starts with a vowel sound, so an."
+        }
+      ],
+      "translation_ru": "Сегодня вечером нам нужен ещё один игрок для Overwatch.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-a-an",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Let's play Overwatch tonight!",
+      "full": "Sorry, I have an exam tomorrow.",
+      "options": [
+        {
+          "text": "Sorry, I have an exam tomorrow.",
+          "right": true,
+          "tag": null,
+          "ru": "Экзамен один, а exam начинается с гласного звука, поэтому an.",
+          "en": "One exam, and exam starts with a vowel sound, so an."
+        },
+        {
+          "text": "Sorry, I have exam tomorrow.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одним экзаменом нужен артикль; по-русски «у меня экзамен» без него, но в английском так нельзя.",
+          "en": "One exam needs an article; Russian has none here, but English does."
+        },
+        {
+          "text": "Sorry, I have a exam tomorrow.",
+          "right": false,
+          "tag": "a-for-an",
+          "ru": "Exam начинается с гласного звука, поэтому an, а не a.",
+          "en": "Exam starts with a vowel sound, so an, not a."
+        }
+      ],
+      "translation_ru": "— Давай сыграем в Overwatch сегодня вечером! — Извини, у меня завтра экзамен.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-a-an",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "I am ___, so my favourite hero is Wolverine.",
+      "full": "I am an X-Men fan, so my favourite hero is Wolverine.",
+      "options": [
+        {
+          "text": "a X-Men fan",
+          "right": false,
+          "tag": "a-for-an",
+          "ru": "X — согласная буква, но читается «экс», с гласного звука, поэтому нужно an.",
+          "en": "X is a consonant letter, but it is said «eks», with a vowel sound, so it takes an."
+        },
+        {
+          "text": "an X-Men fan",
+          "right": true,
+          "tag": null,
+          "ru": "X читается «экс», с гласного звука, поэтому an X-Men fan.",
+          "en": "X is said «eks», with a vowel sound, so an X-Men fan."
+        },
+        {
+          "text": "X-Men fan",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одним фанатом нужен артикль; по-русски «я фанат» без него, а в английском так нельзя.",
+          "en": "One fan needs an article; Russian says «я фанат» with none, but English cannot."
+        }
+      ],
+      "translation_ru": "Я фанат Людей Икс, поэтому мой любимый герой — Росомаха.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-a-an",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Ha-ha, this is ___ meme, but I love it!",
+      "full": "Ha-ha, this is an old meme, but I love it!",
+      "options": [
+        {
+          "text": "old",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Мем один, и перед ним нужен артикль, даже если есть прилагательное: an old meme.",
+          "en": "One meme needs an article, even with an adjective: an old meme."
+        },
+        {
+          "text": "a old",
+          "right": false,
+          "tag": "a-for-an",
+          "ru": "Meme начинается с согласного, но перед ним стоит old, а это гласный звук: нужно an.",
+          "en": "Meme starts with a consonant, but old comes first and starts with a vowel sound, so an."
+        },
+        {
+          "text": "an old",
+          "right": true,
+          "tag": null,
+          "ru": "Мем один, а old начинается с гласного звука, поэтому an.",
+          "en": "One meme, and old starts with a vowel sound, so an."
+        }
+      ],
+      "translation_ru": "Ха-ха, это старый мем, но я его обожаю!",
+      "gloss": null
+    },
+    {
+      "theme": "a0-a-an",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "What is in this photo?",
+      "full": "It is an elephant at the zoo!",
+      "options": [
+        {
+          "text": "It is an elephant at the zoo!",
+          "right": true,
+          "tag": null,
+          "ru": "Слон один, а elephant начинается с гласного звука, поэтому an.",
+          "en": "One elephant, and elephant starts with a vowel sound, so an."
+        },
+        {
+          "text": "It is a elephant at the zoo!",
+          "right": false,
+          "tag": "a-for-an",
+          "ru": "Elephant начинается с гласного звука, поэтому an, а не a.",
+          "en": "Elephant starts with a vowel sound, so an, not a."
+        },
+        {
+          "text": "It is elephant at the zoo!",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одним слоном нужен артикль; по-русски «это слон» без него, а в английском так нельзя.",
+          "en": "One elephant needs an article; Russian says «это слон» with none, but English cannot."
+        }
+      ],
+      "translation_ru": "— Что на этом фото? — Это слон в зоопарке!",
+      "gloss": null
+    },
+    {
+      "theme": "a0-a-an",
+      "kind": "pick_word",
+      "interest": "general",
+      "contrast": false,
+      "sentence": "I have ___ brother, Misha.",
+      "full": "I have an older brother, Misha.",
+      "options": [
+        {
+          "text": "older",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одним братом нужен артикль, даже с прилагательным: an older brother.",
+          "en": "One brother needs an article, even with an adjective: an older brother."
+        },
+        {
+          "text": "an older",
+          "right": true,
+          "tag": null,
+          "ru": "Брат один, а older начинается с гласного звука, поэтому an.",
+          "en": "One brother, and older starts with a vowel sound, so an."
+        },
+        {
+          "text": "a older",
+          "right": false,
+          "tag": "a-for-an",
+          "ru": "Артикль смотрит на следующее слово: older начинается с гласного звука, поэтому an, а не a.",
+          "en": "The article looks at the next word: older starts with a vowel sound, so an, not a."
+        }
+      ],
+      "translation_ru": "У меня есть старший брат, Миша.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-plural-s",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "What are your plans for tonight?",
+      "full": "Two games of League, then a movie.",
+      "options": [
+        {
+          "text": "Two games of League, then a movie.",
+          "right": true,
+          "tag": null,
+          "ru": "Игр две, поэтому games с -s, а фильм один: a movie.",
+          "en": "Two games, so games with -s, and one movie: a movie."
+        },
+        {
+          "text": "Two game of League, then a movie.",
+          "right": false,
+          "tag": "no-plural-s",
+          "ru": "После two нужно множественное число: two games.",
+          "en": "After two we need the plural: two games."
+        },
+        {
+          "text": "Two games of League, then movie.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Фильм один, и перед ним нужен артикль a; по-русски его нет.",
+          "en": "One movie needs the article a, though Russian has none."
+        }
+      ],
+      "translation_ru": "— Какие планы на вечер? — Две игры в League, потом фильм.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-plural-s",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как сказать: «В нашей команде по League пять игроков и тренер»?",
+      "full": "Our League team has five players and a coach.",
+      "options": [
+        {
+          "text": "Our League team has five player and a coach.",
+          "right": false,
+          "tag": "no-plural-s",
+          "ru": "После five нужно окончание -s: five players. Число не отменяет окончание.",
+          "en": "After five the noun needs -s: five players. A number does not replace the ending."
+        },
+        {
+          "text": "Our League team has five players and a coach.",
+          "right": true,
+          "tag": null,
+          "ru": "Игроков пять, поэтому players с -s, а тренер один: a coach.",
+          "en": "Five players, so players with -s, and one coach: a coach."
+        },
+        {
+          "text": "Our League team has five players and coach.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Тренер один, и перед ним нужен артикль a, хотя в русском его нет.",
+          "en": "There is one coach, so it needs the article a, though Russian has none."
+        }
+      ],
+      "translation_ru": "В нашей команде по League пять игроков и тренер.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-plural-s",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Can we start the match?",
+      "full": "No, we need a tank and two healers.",
+      "options": [
+        {
+          "text": "No, we need tank and two healers.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Танк один, и перед ним нужен артикль a; по-русски «нужен танк» без него.",
+          "en": "One tank needs the article a; Russian has none here."
+        },
+        {
+          "text": "No, we need a tank and two healer.",
+          "right": false,
+          "tag": "no-plural-s",
+          "ru": "После two нужно множественное число: two healers.",
+          "en": "After two we need the plural: two healers."
+        },
+        {
+          "text": "No, we need a tank and two healers.",
+          "right": true,
+          "tag": null,
+          "ru": "Танк один, поэтому a tank, а хилеров два, поэтому healers с -s.",
+          "en": "One tank, so a tank, and two healers, so healers with -s."
+        }
+      ],
+      "translation_ru": "— Можем начинать матч? — Нет, нам нужны танк и два хилера.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-plural-s",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как сказать: «У нас матч в Overwatch через два часа»?",
+      "full": "We have an Overwatch match in two hours.",
+      "options": [
+        {
+          "text": "We have an Overwatch match in two hours.",
+          "right": true,
+          "tag": null,
+          "ru": "Матч один, поэтому an Overwatch match, а часа два, поэтому hours с -s.",
+          "en": "One match, so an Overwatch match, and two hours, so hours with -s."
+        },
+        {
+          "text": "We have an Overwatch match in two hour.",
+          "right": false,
+          "tag": "no-plural-s",
+          "ru": "После two нужно окончание -s: two hours.",
+          "en": "After two the noun needs -s: two hours."
+        },
+        {
+          "text": "We have Overwatch match in two hours.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Матч один, и перед ним нужен артикль: an Overwatch match.",
+          "en": "One match needs an article: an Overwatch match."
+        }
+      ],
+      "translation_ru": "У нас матч в Overwatch через два часа.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-plural-s",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Do you play Marvel Rivals alone?",
+      "full": "No, with a friend and his two sisters.",
+      "options": [
+        {
+          "text": "No, with friend and his two sisters.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Друг один, и перед ним нужен артикль a; в русском его нет.",
+          "en": "One friend needs the article a; Russian has none."
+        },
+        {
+          "text": "No, with a friend and his two sisters.",
+          "right": true,
+          "tag": null,
+          "ru": "Друг один, поэтому a friend, а сестёр две, поэтому sisters с -s.",
+          "en": "One friend, so a friend, and two sisters, so sisters with -s."
+        },
+        {
+          "text": "No, with a friend and his two sister.",
+          "right": false,
+          "tag": "no-plural-s",
+          "ru": "После two нужно множественное число: two sisters.",
+          "en": "After two we need the plural: two sisters."
+        }
+      ],
+      "translation_ru": "— Ты играешь в Marvel Rivals один? — Нет, с другом и двумя его сёстрами.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-plural-s",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как сказать: «Пришли мне фото и два видео с вечеринки»?",
+      "full": "Send me a photo and two videos from the party.",
+      "options": [
+        {
+          "text": "Send me a photo and two video from the party.",
+          "right": false,
+          "tag": "no-plural-s",
+          "ru": "После two нужно окончание -s: two videos, хотя по-русски «два видео» не меняется.",
+          "en": "After two the noun needs -s: two videos, though the Russian word does not change."
+        },
+        {
+          "text": "Send me photo and two videos from the party.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Фото одно, и перед ним нужен артикль a, хотя в русском его нет.",
+          "en": "One photo needs the article a, though Russian has none."
+        },
+        {
+          "text": "Send me a photo and two videos from the party.",
+          "right": true,
+          "tag": null,
+          "ru": "Фото одно, поэтому a photo, а видео два, поэтому videos с -s.",
+          "en": "One photo, so a photo, and two videos, so videos with -s."
+        }
+      ],
+      "translation_ru": "Пришли мне фото и два видео с вечеринки.",
+      "gloss": null
+    },
+    {
+      "theme": "a0-plural-s",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Are you close?",
+      "full": "I am on a bus. See you in ten minutes!",
+      "options": [
+        {
+          "text": "I am on a bus. See you in ten minutes!",
+          "right": true,
+          "tag": null,
+          "ru": "Автобус один, поэтому a bus, а минут десять, поэтому minutes с -s.",
+          "en": "One bus, so a bus, and ten minutes, so minutes with -s."
+        },
+        {
+          "text": "I am on a bus. See you in ten minute!",
+          "right": false,
+          "tag": "no-plural-s",
+          "ru": "После ten нужно множественное число: ten minutes.",
+          "en": "After ten we need the plural: ten minutes."
+        },
+        {
+          "text": "I am on bus. See you in ten minutes!",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Перед одним автобусом нужен артикль: on a bus. По-русски «в автобусе» без него.",
+          "en": "One bus needs an article: on a bus. Russian has none here."
+        }
+      ],
+      "translation_ru": "— Ты уже рядом? — Я в автобусе. Увидимся через десять минут!",
+      "gloss": null
+    },
+    {
+      "theme": "a0-plural-s",
+      "kind": "pick_sentence",
+      "interest": "general",
+      "contrast": false,
+      "sentence": "Как сказать: «Я работаю в кафе два дня в неделю»?",
+      "full": "I work in a cafe two days a week.",
+      "options": [
+        {
+          "text": "I work in cafe two days a week.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Кафе одно, и перед ним нужен артикль: in a cafe. По-русски «в кафе» без него.",
+          "en": "One cafe needs an article: in a cafe. Russian has none here."
+        },
+        {
+          "text": "I work in a cafe two days a week.",
+          "right": true,
+          "tag": null,
+          "ru": "Кафе одно, поэтому a cafe, а дней два, поэтому days с -s.",
+          "en": "One cafe, so a cafe, and two days, so days with -s."
+        },
+        {
+          "text": "I work in a cafe two day a week.",
+          "right": false,
+          "tag": "no-plural-s",
+          "ru": "После two нужно множественное число: two days.",
+          "en": "After two we need the plural: two days."
+        }
+      ],
+      "translation_ru": "Я работаю в кафе два дня в неделю.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-present-simple",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Dima always ___ support in League.",
+      "full": "Dima always plays support in League.",
+      "options": [
+        {
+          "text": "plays",
+          "right": true,
+          "tag": null,
+          "ru": "Always говорит о привычке, а Дима — это he, поэтому plays.",
+          "en": "Always shows a habit, and Dima is he, so plays."
+        },
+        {
+          "text": "play",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "После he (Dima) к глаголу добавляется -s: plays.",
+          "en": "After he (Dima) the verb takes -s: plays."
+        },
+        {
+          "text": "playing",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "Форма на -ing без is не бывает сказуемым, а о привычке с always говорят plays.",
+          "en": "An -ing form cannot be the verb without is; for a habit with always we say plays."
+        }
+      ],
+      "translation_ru": "Дима всегда играет на саппорте в League.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-present-simple",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как сказать: «Каждую субботу моя сестра смотрит матч по League»?",
+      "full": "Every Saturday my sister watches a League match.",
+      "options": [
+        {
+          "text": "Every Saturday my sister watch a League match.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "После she (my sister) нужно окончание: watch становится watches.",
+          "en": "After she (my sister) the verb needs an ending: watch becomes watches."
+        },
+        {
+          "text": "Every Saturday my sister watches a League match.",
+          "right": true,
+          "tag": null,
+          "ru": "Сестра — это she, поэтому watches, с -es после ch; матч один: a League match.",
+          "en": "Sister is she, so watches, with -es after ch; one match: a League match."
+        },
+        {
+          "text": "Every Saturday my sister watches League match.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Матч один, и перед ним нужен артикль a, хотя в русском его нет.",
+          "en": "One match needs the article a, though Russian has none."
+        }
+      ],
+      "translation_ru": "Каждую субботу моя сестра смотрит матч по League.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-present-simple",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Our tank ___ in first, and we follow him.",
+      "full": "Our tank goes in first, and we follow him.",
+      "options": [
+        {
+          "text": "go",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "После he (our tank) к глаголу нужно окончание: goes.",
+          "en": "After he (our tank) the verb needs an ending: goes."
+        },
+        {
+          "text": "going",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "Форма на -ing без is не бывает сказуемым; здесь нужен Present Simple: our tank goes.",
+          "en": "An -ing form cannot be the verb without is; here we need the Present Simple: our tank goes."
+        },
+        {
+          "text": "goes",
+          "right": true,
+          "tag": null,
+          "ru": "Наш танк — это he, а go после he превращается в goes, с -es.",
+          "en": "Our tank is he, and after he go becomes goes, with -es."
+        }
+      ],
+      "translation_ru": "Наш танк заходит первым, а мы идём за ним.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-present-simple",
+      "kind": "pick_word",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Paolo ___ speak English, but he plays Overwatch very well.",
+      "full": "Paolo doesn't speak English, but he plays Overwatch very well.",
+      "options": [
+        {
+          "text": "doesn't",
+          "right": true,
+          "tag": null,
+          "ru": "Паоло — это he, поэтому отрицание doesn't, а speak после него без -s.",
+          "en": "Paolo is he, so the negative is doesn't, and speak after it has no -s."
+        },
+        {
+          "text": "not",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Русское «не говорит» тянет просто поставить not, но в Present Simple нужен помощник: doesn't speak.",
+          "en": "Russian just adds «не», but the Present Simple needs a helper: doesn't speak."
+        },
+        {
+          "text": "don't",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Для he нужно doesn't, а не don't: -s переходит в помощник.",
+          "en": "He takes doesn't, not don't: the -s moves to the helper."
+        }
+      ],
+      "translation_ru": "Паоло не говорит по-английски, но очень хорошо играет в Overwatch.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-present-simple",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Is Alex good at Marvel Rivals?",
+      "full": "Yes, he wins a lot.",
+      "options": [
+        {
+          "text": "Yes, he win a lot.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "После he к глаголу добавляется -s: he wins.",
+          "en": "After he the verb takes -s: he wins."
+        },
+        {
+          "text": "Yes, he wins a lot.",
+          "right": true,
+          "tag": null,
+          "ru": "О том, что бывает обычно, говорят в Present Simple, а после he — wins.",
+          "en": "What usually happens takes the Present Simple, and after he it is wins."
+        },
+        {
+          "text": "Yes, he winning a lot.",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "Форма на -ing без is не бывает сказуемым; о том, что бывает обычно, говорят he wins.",
+          "en": "An -ing form cannot be the verb without is; for what usually happens we say he wins."
+        }
+      ],
+      "translation_ru": "— Алекс хорошо играет в Marvel Rivals? — Да, он часто побеждает.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-present-simple",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "My grandpa ___ voice messages, not texts.",
+      "full": "My grandpa sends voice messages, not texts.",
+      "options": [
+        {
+          "text": "sending",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "Форма на -ing без is не бывает сказуемым; о том, как дедушка обычно пишет, говорят sends.",
+          "en": "An -ing form cannot be the verb without is; for what grandpa usually does we say sends."
+        },
+        {
+          "text": "send",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "После he (my grandpa) к глаголу нужно -s: sends.",
+          "en": "After he (my grandpa) the verb needs -s: sends."
+        },
+        {
+          "text": "sends",
+          "right": true,
+          "tag": null,
+          "ru": "Дедушка — это he, а о привычке говорят в Present Simple: sends, с -s.",
+          "en": "Grandpa is he, and a habit takes the Present Simple: sends, with -s."
+        }
+      ],
+      "translation_ru": "Мой дедушка присылает голосовые сообщения, а не текстовые.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-present-simple",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Why is Nadia offline?",
+      "full": "She has a guitar lesson on Saturdays.",
+      "options": [
+        {
+          "text": "She has a guitar lesson on Saturdays.",
+          "right": true,
+          "tag": null,
+          "ru": "После she have превращается в has, а перед одним уроком нужен a.",
+          "en": "After she have becomes has, and one lesson needs a."
+        },
+        {
+          "text": "She have a guitar lesson on Saturdays.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "После she глагол have меняется на has.",
+          "en": "After she the verb have becomes has."
+        },
+        {
+          "text": "She has guitar lesson on Saturdays.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Урок один, и перед ним нужен артикль: a guitar lesson.",
+          "en": "One lesson needs an article: a guitar lesson."
+        }
+      ],
+      "translation_ru": "— Почему Надя не в сети? — По субботам у неё урок гитары.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-present-simple",
+      "kind": "pick_sentence",
+      "interest": "general",
+      "contrast": false,
+      "sentence": "Как сказать: «Мой папа ездит на старой машине»?",
+      "full": "My dad drives an old car.",
+      "options": [
+        {
+          "text": "My dad drives old car.",
+          "right": false,
+          "tag": "no-article",
+          "ru": "Машина одна, и перед ней нужен артикль an, даже с прилагательным.",
+          "en": "One car needs the article an, even with an adjective."
+        },
+        {
+          "text": "My dad drives an old car.",
+          "right": true,
+          "tag": null,
+          "ru": "Папа — это he, поэтому drives с -s; машина одна, а old начинается с гласного: an old car.",
+          "en": "Dad is he, so drives with -s; one car, and old starts with a vowel sound: an old car."
+        },
+        {
+          "text": "My dad drive an old car.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "После he (my dad) к глаголу добавляется -s: drives.",
+          "en": "After he (my dad) the verb takes -s: drives."
+        }
+      ],
+      "translation_ru": "Мой папа ездит на старой машине.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-do-questions",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "What time ___ online? We want to play League.",
+      "full": "What time does Max go online? We want to play League.",
+      "options": [
+        {
+          "text": "does Max go",
+          "right": true,
+          "tag": null,
+          "ru": "Max — это he, поэтому вопрос с does, а go после него без -s.",
+          "en": "Max is he, so the question takes does, and go after it has no -s."
+        },
+        {
+          "text": "Max goes",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Без does это вопрос только интонацией, как по-русски; после what time нужен does.",
+          "en": "Without does it is a question by intonation only, as in Russian; after what time you need does."
+        },
+        {
+          "text": "do Max go",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Max — это he, а с he нужен does, а не do.",
+          "en": "Max is he, and he takes does, not do."
+        }
+      ],
+      "translation_ru": "Во сколько Макс заходит в сеть? Мы хотим поиграть в League.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-do-questions",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "I play League every day.",
+      "full": "Wow! When do you sleep?",
+      "options": [
+        {
+          "text": "Wow! When you sleep?",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Без do получается русский вопрос интонацией; после when нужен do.",
+          "en": "Without do it is a question by intonation only; after when you need do."
+        },
+        {
+          "text": "Wow! When do you sleep?",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос в Present Simple: when, затем do, затем you и глагол.",
+          "en": "A Present Simple question: when, then do, then you and the verb."
+        },
+        {
+          "text": "Wow! When you do sleep?",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "Do ставят перед подлежащим you, а не после него.",
+          "en": "Do goes before the subject you, not after it."
+        }
+      ],
+      "translation_ru": "— Я играю в League каждый день. — Ого! А когда ты спишь?",
+      "gloss": null
+    },
+    {
+      "theme": "a1-do-questions",
+      "kind": "pick_word",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "___ Anna play tank or healer in Overwatch?",
+      "full": "Does Anna play tank or healer in Overwatch?",
+      "options": [
+        {
+          "text": "Is",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Is — это to be, а с обычным глаголом play вопрос строится через does.",
+          "en": "Is is a form of to be; with a normal verb like play the question uses does."
+        },
+        {
+          "text": "Do",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Do — для I, you, we и they, а для she нужен does.",
+          "en": "Do is for I, you, we and they; she takes does."
+        },
+        {
+          "text": "Does",
+          "right": true,
+          "tag": null,
+          "ru": "Анна — это she, а play — обычный глагол, поэтому вопрос начинается с does.",
+          "en": "Anna is she, and play is a normal verb, so the question starts with does."
+        }
+      ],
+      "translation_ru": "Анна играет в Overwatch за танка или за хилера?",
+      "gloss": null
+    },
+    {
+      "theme": "a1-do-questions",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как спросить: «Каких героев в Overwatch любит твой друг?»",
+      "full": "Which Overwatch heroes does your friend like?",
+      "options": [
+        {
+          "text": "Which Overwatch heroes does your friend like?",
+          "right": true,
+          "tag": null,
+          "ru": "Which heroes, затем does, подлежащее your friend и глагол like без -s.",
+          "en": "Which heroes, then does, the subject your friend and like without -s."
+        },
+        {
+          "text": "Which Overwatch heroes your friend likes?",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Так вопрос звучит по-русски, интонацией; в английском нужен does перед your friend.",
+          "en": "This is a question by intonation only; English needs does before your friend."
+        },
+        {
+          "text": "Which Overwatch heroes do your friend like?",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Друг — это he, поэтому does, а не do.",
+          "en": "Your friend is he, so does, not do."
+        }
+      ],
+      "translation_ru": "Каких героев в Overwatch любит твой друг?",
+      "gloss": null
+    },
+    {
+      "theme": "a1-do-questions",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "What ___ think of Marvel Rivals?",
+      "full": "What do you think of Marvel Rivals?",
+      "options": [
+        {
+          "text": "you",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Без do это вопрос только интонацией, как по-русски; в английском нужен do.",
+          "en": "Without do it is a question by intonation only, as in Russian; English needs do."
+        },
+        {
+          "text": "do you",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос в Present Simple: what, затем do, затем you и глагол think.",
+          "en": "A Present Simple question: what, then do, then you and the verb think."
+        },
+        {
+          "text": "you do",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "Do стоит перед подлежащим you, а не после него.",
+          "en": "Do goes before the subject you, not after it."
+        }
+      ],
+      "translation_ru": "Что ты думаешь о Marvel Rivals?",
+      "gloss": null
+    },
+    {
+      "theme": "a1-do-questions",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "My mum ___ how to send stickers.",
+      "full": "My mum doesn't know how to send stickers.",
+      "options": [
+        {
+          "text": "not knows",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Одного not мало: в Present Simple отрицание строится с помощником, doesn't know. Русское «не знает» тянет к not.",
+          "en": "Not alone is not enough: a Present Simple negative needs a helper, doesn't know."
+        },
+        {
+          "text": "don't know",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Мама — это she, а с she нужно doesn't, а не don't.",
+          "en": "Mum is she, and she takes doesn't, not don't."
+        },
+        {
+          "text": "doesn't know",
+          "right": true,
+          "tag": null,
+          "ru": "Мама — это she, поэтому doesn't, а know после него без -s.",
+          "en": "Mum is she, so doesn't, and know after it has no -s."
+        }
+      ],
+      "translation_ru": "Моя мама не знает, как отправлять стикеры.",
+      "gloss": null
+    },
+    {
+      "theme": "a1-do-questions",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "My cousin Tanya is in our chat now.",
+      "full": "Cool! Where does she live?",
+      "options": [
+        {
+          "text": "Cool! Where does she live?",
+          "right": true,
+          "tag": null,
+          "ru": "Таня — это she, поэтому does, а live после него без -s.",
+          "en": "Tanya is she, so does, and live after it has no -s."
+        },
+        {
+          "text": "Cool! Where she lives?",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Без does это вопрос только интонацией; после where нужен does.",
+          "en": "Without does it is a question by intonation only; after where you need does."
+        },
+        {
+          "text": "Cool! Where do she live?",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Для she нужен does, а не do.",
+          "en": "She takes does, not do."
+        }
+      ],
+      "translation_ru": "— Моя двоюродная сестра Таня теперь в нашем чате. — Круто! А где она живёт?",
+      "gloss": null
+    },
+    {
+      "theme": "a1-do-questions",
+      "kind": "pick_sentence",
+      "interest": "general",
+      "contrast": false,
+      "sentence": "Как спросить: «Сколько стоит этот билет?»",
+      "full": "How much does this ticket cost?",
+      "options": [
+        {
+          "text": "How much this ticket costs?",
+          "right": false,
+          "tag": "no-do",
+          "ru": "Так вопрос звучит по-русски, интонацией; после how much нужен does.",
+          "en": "This is a question by intonation only; after how much English needs does."
+        },
+        {
+          "text": "How much does this ticket cost?",
+          "right": true,
+          "tag": null,
+          "ru": "Билет — это it, поэтому does, а cost после него без -s.",
+          "en": "The ticket is it, so does, and cost after it has no -s."
+        },
+        {
+          "text": "How much do this ticket cost?",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "This ticket — это it, а для it нужен does, а не do.",
+          "en": "This ticket is it, and it takes does, not do."
+        }
+      ],
+      "translation_ru": "Сколько стоит этот билет?",
+      "gloss": null
+    }
+  ],
+  "placement": []
+}
