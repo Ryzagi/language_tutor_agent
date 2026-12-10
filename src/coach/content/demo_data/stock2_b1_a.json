@@ -5,40 +5,33 @@
       "kind": "fill_gap",
       "interest": "lol",
       "contrast": false,
-      "sentence": "Careful! Nobody ___ the enemy jungler since level two.",
-      "full": "Careful! Nobody has seen the enemy jungler since level two.",
+      "sentence": "We ___ a single tower since the start of the game!",
+      "full": "We haven't taken a single tower since the start of the game!",
       "options": [
         {
-          "text": "saw",
+          "text": "didn't take",
           "right": false,
           "tag": "ps-for-pp",
-          "ru": "Past Simple — для законченного прошлого, а since level two тянется до сейчас: нужно has seen.",
-          "en": "The Past Simple is for a finished past, but since level two runs up to now: has seen."
+          "ru": "Игра ещё идёт, а Past Simple — для законченного времени; с since нужно haven't taken.",
+          "en": "The game is still on, and the Past Simple is for a finished time; since needs haven't taken."
         },
         {
-          "text": "has seen",
-          "right": true,
-          "tag": null,
-          "ru": "Со второго уровня и до сих пор его никто не видел: since требует Present Perfect, has seen.",
-          "en": "Nobody has seen him from level two until now: since needs the Present Perfect, has seen."
-        },
-        {
-          "text": "have seen",
-          "right": false,
-          "tag": "no-third-s",
-          "ru": "Nobody — как he или she: после него has, а не have.",
-          "en": "Nobody works like he or she, so it takes has, not have."
-        },
-        {
-          "text": "has saw",
+          "text": "haven't took",
           "right": false,
           "tag": "past-form",
-          "ru": "После has нужна третья форма seen, а saw — это Past Simple.",
-          "en": "After has you need the past participle seen; saw is the Past Simple."
+          "ru": "После have нужна третья форма taken, а took — это Past Simple.",
+          "en": "After have you need the past participle taken; took is the Past Simple."
+        },
+        {
+          "text": "haven't taken",
+          "right": true,
+          "tag": null,
+          "ru": "С начала игры и до сих пор — период до сейчас: since требует Present Perfect, haven't taken.",
+          "en": "From the start of the game until now: since needs the Present Perfect, haven't taken."
         }
       ],
       "translation_ru": null,
-      "gloss": "jungler — лесник, игрок в лесу в League of Legends"
+      "gloss": null
     },
     {
       "theme": "b1-present-perfect",
@@ -48,6 +41,13 @@
       "sentence": "Do you know Sveta, our new support?",
       "full": "Sure, we've been friends for years. We met at a tournament in 2018.",
       "options": [
+        {
+          "text": "Sure, we've been friends for years. We met at a tournament in 2018.",
+          "right": true,
+          "tag": null,
+          "ru": "Дружба длится до сих пор — we've been friends, а знакомство было в 2018 году — met.",
+          "en": "The friendship still goes on, so we've been friends; the meeting was in 2018, so met."
+        },
         {
           "text": "Sure, we are friends for years. We met at a tournament in 2018.",
           "right": false,
@@ -61,20 +61,6 @@
           "tag": "pp-past-time",
           "ru": "In 2018 — названное законченное время, с ним Present Perfect не ставят: we met.",
           "en": "In 2018 is a named, finished time, so the Present Perfect does not fit: we met."
-        },
-        {
-          "text": "Sure, we've been friends for years. We meet at a tournament in 2018.",
-          "right": false,
-          "tag": "past-form",
-          "ru": "Знакомство было в 2018 году, поэтому нужна форма прошедшего met, а не meet.",
-          "en": "The meeting was in 2018, so the verb needs its past form met, not meet."
-        },
-        {
-          "text": "Sure, we've been friends for years. We met at a tournament in 2018.",
-          "right": true,
-          "tag": null,
-          "ru": "Дружба длится до сих пор — we've been friends, а знакомство было в 2018 году — met.",
-          "en": "The friendship still goes on, so we've been friends; the meeting was in 2018, so met."
         }
       ],
       "translation_ru": null,
@@ -85,36 +71,29 @@
       "kind": "fill_gap",
       "interest": "overwatch",
       "contrast": false,
-      "sentence": "This is the first time Emma ___ Reinhardt, so be patient with her.",
-      "full": "This is the first time Emma has played Reinhardt, so be patient with her.",
+      "sentence": "Lena ___ our main tank for two years now.",
+      "full": "Lena has been our main tank for two years now.",
       "options": [
         {
-          "text": "has played",
-          "right": true,
-          "tag": null,
-          "ru": "После this is the first time нужен Present Perfect, а Emma — это she: has played.",
-          "en": "This is the first time needs the Present Perfect, and Emma is she: has played."
-        },
-        {
-          "text": "played",
+          "text": "is",
           "right": false,
           "tag": "ps-for-pp",
-          "ru": "Past Simple здесь не подходит: после this is the first time ставят Present Perfect.",
-          "en": "The Past Simple does not fit here: this is the first time takes the Present Perfect."
+          "ru": "Русское «Лена — наш танк уже два года» тянет к настоящему времени, но for ... now требует Present Perfect.",
+          "en": "Russian uses the present here, but for ... now needs the Present Perfect: has been."
         },
         {
-          "text": "have played",
+          "text": "has been",
+          "right": true,
+          "tag": null,
+          "ru": "For two years now — два года и до сих пор, поэтому Present Perfect: has been.",
+          "en": "For two years now means up to today, so the Present Perfect: has been."
+        },
+        {
+          "text": "have been",
           "right": false,
           "tag": "no-third-s",
-          "ru": "Emma — это she, а с she нужно has, а не have.",
-          "en": "Emma is she, and she takes has, not have."
-        },
-        {
-          "text": "has play",
-          "right": false,
-          "tag": "past-form",
-          "ru": "После has нужна третья форма played, с окончанием -ed.",
-          "en": "After has you need the past participle played, with -ed."
+          "ru": "Lena — это she, а с she нужно has, а не have.",
+          "en": "Lena is she, and she takes has, not have."
         }
       ],
       "translation_ru": null,
@@ -143,18 +122,18 @@
           "en": "Timur is he, so has, not have."
         },
         {
-          "text": "Timur has gone from Silver to Platinum since the start of the season.",
-          "right": true,
-          "tag": null,
-          "ru": "Since the start of the season — период до сейчас, поэтому Present Perfect: has gone.",
-          "en": "Since the start of the season is a period up to now, so the Present Perfect: has gone."
-        },
-        {
           "text": "Timur has went from Silver to Platinum since the start of the season.",
           "right": false,
           "tag": "past-form",
           "ru": "После has нужна третья форма gone, а went — это Past Simple.",
           "en": "After has you need the past participle gone; went is the Past Simple."
+        },
+        {
+          "text": "Timur has gone from Silver to Platinum since the start of the season.",
+          "right": true,
+          "tag": null,
+          "ru": "Since the start of the season — период до сейчас, поэтому Present Perfect: has gone.",
+          "en": "Since the start of the season is a period up to now, so the Present Perfect: has gone."
         }
       ],
       "translation_ru": null,
@@ -169,13 +148,6 @@
       "full": "He's played him since the game came out.",
       "options": [
         {
-          "text": "He's played him since the game came out.",
-          "right": true,
-          "tag": null,
-          "ru": "Диего играет за него с выхода игры и до сих пор: since требует Present Perfect, he's played.",
-          "en": "He started when the game came out and still plays him: since needs the Present Perfect, he's played."
-        },
-        {
           "text": "He plays him since the game came out.",
           "right": false,
           "tag": "ps-for-pp",
@@ -183,18 +155,18 @@
           "en": "Russian uses the present here, but since needs the Present Perfect: he's played."
         },
         {
+          "text": "He's played him since the game came out.",
+          "right": true,
+          "tag": null,
+          "ru": "Диего играет за него с выхода игры и до сих пор: since требует Present Perfect, he's played.",
+          "en": "He started when the game came out and still plays him: since needs the Present Perfect, he's played."
+        },
+        {
           "text": "He have played him since the game came out.",
           "right": false,
           "tag": "no-third-s",
           "ru": "С he нужно has (he's), а не have.",
           "en": "He takes has (he's), not have."
-        },
-        {
-          "text": "He's played him since the game come out.",
-          "right": false,
-          "tag": "past-form",
-          "ru": "Игра вышла в прошлом, поэтому нужна форма прошедшего came, а не come.",
-          "en": "The game came out in the past, so the verb needs its past form came, not come."
         }
       ],
       "translation_ru": null,
@@ -249,6 +221,13 @@
       "full": "Yes, she has. She saw it on our video call yesterday.",
       "options": [
         {
+          "text": "Yes, she has. She saw it on our video call yesterday.",
+          "right": true,
+          "tag": null,
+          "ru": "На вопрос с has отвечают she has, а про вчерашний звонок — Past Simple: saw.",
+          "en": "A has question gets she has, and yesterday's call takes the Past Simple: saw."
+        },
+        {
           "text": "Yes, she have. She saw it on our video call yesterday.",
           "right": false,
           "tag": "no-third-s",
@@ -261,20 +240,6 @@
           "tag": "pp-past-time",
           "ru": "Yesterday — законченное время, с ним Present Perfect не ставят: she saw.",
           "en": "Yesterday is a finished time, so the Present Perfect does not fit: she saw."
-        },
-        {
-          "text": "Yes, she has. She sees it on our video call yesterday.",
-          "right": false,
-          "tag": "past-form",
-          "ru": "Звонок был вчера, поэтому нужна форма прошедшего saw, а не sees.",
-          "en": "The call was yesterday, so the verb needs its past form saw, not sees."
-        },
-        {
-          "text": "Yes, she has. She saw it on our video call yesterday.",
-          "right": true,
-          "tag": null,
-          "ru": "На вопрос с has отвечают she has, а про вчерашний звонок — Past Simple: saw.",
-          "en": "A has question gets she has, and yesterday's call takes the Past Simple: saw."
         }
       ],
       "translation_ru": null,
@@ -282,39 +247,32 @@
     },
     {
       "theme": "b1-present-perfect",
-      "kind": "fill_gap",
+      "kind": "pick_sentence",
       "interest": "general",
       "contrast": false,
-      "sentence": "My granddad ___ the same car for twenty years now.",
-      "full": "My granddad has driven the same car for twenty years now.",
+      "sentence": "Как сказать: «Мои родители женаты уже тридцать лет. Они познакомились в Казани в девяностые»?",
+      "full": "My parents have been married for thirty years now. They met in Kazan in the nineties.",
       "options": [
         {
-          "text": "drove",
+          "text": "My parents are married for thirty years now. They met in Kazan in the nineties.",
           "right": false,
           "tag": "ps-for-pp",
-          "ru": "Past Simple значит, что всё в прошлом, а дедушка ездит на этой машине и сейчас: has driven.",
-          "en": "The Past Simple means it is over, but he still drives that car: has driven."
+          "ru": "Русское «женаты уже тридцать лет» тянет к настоящему времени, но for ... now требует Present Perfect.",
+          "en": "Russian uses the present here, but for ... now needs the Present Perfect: have been married."
         },
         {
-          "text": "has driven",
+          "text": "My parents have been married for thirty years now. They've met in Kazan in the nineties.",
+          "right": false,
+          "tag": "pp-past-time",
+          "ru": "In the nineties — законченное время, с ним Present Perfect не ставят: they met.",
+          "en": "The nineties are a finished time, so the Present Perfect does not fit: they met."
+        },
+        {
+          "text": "My parents have been married for thirty years now. They met in Kazan in the nineties.",
           "right": true,
           "tag": null,
-          "ru": "For twenty years now — двадцать лет и до сих пор, поэтому Present Perfect: has driven.",
-          "en": "For twenty years now means up to today, so the Present Perfect: has driven."
-        },
-        {
-          "text": "have driven",
-          "right": false,
-          "tag": "no-third-s",
-          "ru": "My granddad — это he, поэтому has, а не have.",
-          "en": "My granddad is he, so has, not have."
-        },
-        {
-          "text": "has drove",
-          "right": false,
-          "tag": "past-form",
-          "ru": "После has нужна третья форма driven, а drove — это Past Simple.",
-          "en": "After has you need the past participle driven; drove is the Past Simple."
+          "ru": "Брак длится до сих пор — have been married, а знакомство было в девяностые — met.",
+          "en": "The marriage still goes on, so have been married; they met in the nineties, a finished time, so met."
         }
       ],
       "translation_ru": null,
@@ -366,31 +324,31 @@
       "interest": "lol",
       "contrast": false,
       "sentence": "Who taught you to play jungle?",
-      "full": "My cousin. We played together every day when I was a kid.",
+      "full": "My cousin taught me when I was a kid.",
       "options": [
         {
-          "text": "My cousin. We played together every day when I was a kid.",
+          "text": "My cousin taught me when I was a kid.",
           "right": true,
           "tag": null,
-          "ru": "When I was a kid — законченное время, поэтому Past Simple: played.",
-          "en": "When I was a kid is a finished time, so the Past Simple: played."
+          "ru": "When I was a kid — законченное время, поэтому Past Simple: taught.",
+          "en": "When I was a kid is a finished time, so the Past Simple: taught."
         },
         {
-          "text": "My cousin. We've played together every day when I was a kid.",
+          "text": "My cousin has taught me when I was a kid.",
           "right": false,
           "tag": "pp-past-time",
-          "ru": "Детство закончилось, и с when I was a kid Present Perfect не ставят: we played.",
-          "en": "Childhood is over, so when I was a kid does not go with the Present Perfect: we played."
+          "ru": "Детство закончилось, и с when I was a kid Present Perfect не ставят: taught.",
+          "en": "Childhood is over, so when I was a kid does not go with the Present Perfect: taught."
         },
         {
-          "text": "My cousin. We play together every day when I was a kid.",
+          "text": "My cousin teached me when I was a kid.",
           "right": false,
           "tag": "past-form",
-          "ru": "Речь о детстве, поэтому нужна форма прошедшего played, а не play.",
-          "en": "This is about childhood, so the verb needs its past form played, not play."
+          "ru": "Teach — неправильный глагол: прошедшая форма taught, а не teached.",
+          "en": "Teach is irregular: its past form is taught, not teached."
         },
         {
-          "text": "My cousin. We played together every day when I was kid.",
+          "text": "My cousin taught me when I was kid.",
           "right": false,
           "tag": "no-article",
           "ru": "Перед kid нужен артикль: when I was a kid.",
@@ -421,13 +379,6 @@
           "tag": "no-third-s",
           "ru": "Marco — это he, а с he нужно hasn't, а не haven't.",
           "en": "Marco is he, and he takes hasn't, not haven't."
-        },
-        {
-          "text": "hasn't die",
-          "right": false,
-          "tag": "past-form",
-          "ru": "После has нужна третья форма died, с окончанием -d.",
-          "en": "After has you need the past participle died, with -d."
         },
         {
           "text": "hasn't died",
@@ -501,13 +452,6 @@
           "tag": null,
           "ru": "Last winter — законченное время: started; since — период до сейчас: I've played.",
           "en": "Last winter is a finished time, so started; since runs up to now, so I've played."
-        },
-        {
-          "text": "I started last winter, and I played almost every day since.",
-          "right": false,
-          "tag": "ps-for-pp",
-          "ru": "Since в конце значит «с тех пор и до сейчас», а с ним нужен Present Perfect: I've played.",
-          "en": "Since at the end means from then until now, and it needs the Present Perfect: I've played."
         },
         {
           "text": "I start last winter, and I've played almost every day since.",
@@ -748,13 +692,6 @@
           "tag": "no-do",
           "ru": "Отрицанию в настоящем времени нужен помощник do: don't take.",
           "en": "A negative in the present needs the helper do: don't take."
-        },
-        {
-          "text": "If we wouldn't take this point, we'll lose the match.",
-          "right": false,
-          "tag": "would-in-if",
-          "ru": "Would не ставят в часть с if; о реальном будущем там нужно don't take.",
-          "en": "Would does not go in the if part; for a real future it takes don't take."
         }
       ],
       "translation_ru": null,
@@ -774,13 +711,6 @@
           "tag": "will-after-if",
           "ru": "После as soon as will не ставят, хотя по-русски «как только зайдёт» — будущее.",
           "en": "No will after as soon as, even though Russian uses the future here."
-        },
-        {
-          "text": "would join",
-          "right": false,
-          "tag": "would-in-if",
-          "ru": "Would не ставят после as soon as; о реальном будущем там нужно joins.",
-          "en": "Would does not go after as soon as; for a real future it takes joins."
         },
         {
           "text": "join",
@@ -863,13 +793,6 @@
           "en": "After if use the present, and the call is it: keeps."
         },
         {
-          "text": "would keep",
-          "right": false,
-          "tag": "would-in-if",
-          "ru": "Would не ставят в часть с if; о реальной ситуации там нужно keeps.",
-          "en": "Would does not go in the if part; a real situation takes keeps."
-        },
-        {
           "text": "keep",
           "right": false,
           "tag": "no-third-s",
@@ -908,13 +831,6 @@
           "tag": null,
           "ru": "После when о будущем, как и после if, — настоящее время: Grisha gets back.",
           "en": "After when about the future, as after if, use the present: Grisha gets back."
-        },
-        {
-          "text": "When Grisha would get back from his trip, we'll all meet on Discord.",
-          "right": false,
-          "tag": "would-in-if",
-          "ru": "Would не ставят после when о реальном будущем; там нужно gets back.",
-          "en": "Would does not go after when about a real future; it takes gets back."
         }
       ],
       "translation_ru": null,
@@ -1009,11 +925,11 @@
       "full": "I wasn't invited to play in the League tournament.",
       "options": [
         {
-          "text": "I didn't invited to play in the League tournament.",
+          "text": "I not invited to play in the League tournament.",
           "right": false,
-          "tag": "did-past",
-          "ru": "После didn't не ставят форму на -ed, а пассив строят с be: I wasn't invited.",
-          "en": "After didn't the verb never takes -ed, and the passive is built with be: I wasn't invited."
+          "tag": "passive-no-be",
+          "ru": "По-русски «меня не позвали» обходится без be, но английскому пассиву нужен was: I wasn't invited.",
+          "en": "Russian has no be here, but the English passive needs was: I wasn't invited."
         },
         {
           "text": "I wasn't invited to play in the League tournament.",
@@ -1021,13 +937,6 @@
           "tag": null,
           "ru": "Приглашают другие, а не я сам, поэтому пассив: wasn't + третья форма invited.",
           "en": "Others do the inviting, not me, so it is the passive: wasn't + invited."
-        },
-        {
-          "text": "I not invited to play in the League tournament.",
-          "right": false,
-          "tag": "passive-no-be",
-          "ru": "По-русски «меня не позвали» обходится без be, но английскому пассиву нужен was: I wasn't invited.",
-          "en": "Russian has no be here, but the English passive needs was: I wasn't invited."
         },
         {
           "text": "I wasn't invite to play in the League tournament.",
@@ -1166,35 +1075,28 @@
       "interest": "chatting",
       "contrast": false,
       "sentence": "Where can I find the link to the stream?",
-      "full": "It was posted in our group chat on Monday.",
+      "full": "It's pinned at the top of our group chat.",
       "options": [
         {
-          "text": "It was posted in our group chat on Monday.",
+          "text": "It's pinned at the top of our group chat.",
           "right": true,
           "tag": null,
-          "ru": "Ссылку кто-то выложил, это пассив: was posted; перед днём недели — on.",
-          "en": "Someone posted the link, so the passive: was posted; a day of the week takes on."
+          "ru": "Ссылку кто-то закрепил, а она сама ничего не делала: пассив, is + третья форма pinned.",
+          "en": "Someone pinned the link, and the link did nothing itself: the passive, is + pinned."
         },
         {
-          "text": "It posted in our group chat on Monday.",
+          "text": "It pinned at the top of our group chat.",
           "right": false,
           "tag": "passive-no-be",
-          "ru": "Ссылка сама ничего не выкладывала: в пассиве нужен be, was posted.",
-          "en": "The link did not post anything: the passive needs be, was posted."
+          "ru": "Без is выходит, что ссылка сама что-то закрепила; в пассиве нужен be: it's pinned.",
+          "en": "Without is, the link did the pinning; the passive needs be: it's pinned."
         },
         {
-          "text": "It was post in our group chat on Monday.",
+          "text": "It's pin at the top of our group chat.",
           "right": false,
           "tag": "past-form",
-          "ru": "После was нужна третья форма posted, с окончанием -ed.",
-          "en": "After was you need the past participle posted, with -ed."
-        },
-        {
-          "text": "It was posted in our group chat in Monday.",
-          "right": false,
-          "tag": "in-for-on",
-          "ru": "Русское «в понедельник» тянет к in, но перед днём недели ставят on.",
-          "en": "Russian «в понедельник» pulls toward in, but a day of the week takes on."
+          "ru": "После is нужна третья форма pinned, с окончанием -ed.",
+          "en": "After is you need the past participle pinned, with -ed."
         }
       ],
       "translation_ru": null,
@@ -1223,18 +1125,11 @@
           "en": "Take is irregular: its past participle is taken; took is the Past Simple."
         },
         {
-          "text": "When has this photo been taken?",
-          "right": false,
-          "tag": "pp-past-time",
-          "ru": "С when Present Perfect не ставят: вопрос о моменте в прошлом, нужно was taken.",
-          "en": "When does not go with the Present Perfect: it asks about a past moment, so was taken."
-        },
-        {
           "text": "When was this photo taken?",
           "right": true,
           "tag": null,
-          "ru": "Фото сделал кто-то, это пассив: was + третья форма taken; when спрашивает о моменте в прошлом.",
-          "en": "Someone took the photo, so the passive: was + taken; when asks about a moment in the past."
+          "ru": "Фото сделал кто-то, это пассив: was + третья форма taken; в вопросе was идёт перед this photo.",
+          "en": "Someone took the photo, so the passive: was + taken; in a question was comes before this photo."
         }
       ],
       "translation_ru": null,
@@ -1245,36 +1140,29 @@
       "kind": "fill_gap",
       "interest": "general",
       "contrast": false,
-      "sentence": "These trees ___ by my grandfather fifty years ago.",
-      "full": "These trees were planted by my grandfather fifty years ago.",
+      "sentence": "The little shop on our street ___ by two sisters.",
+      "full": "The little shop on our street is run by two sisters.",
       "options": [
         {
-          "text": "planted",
+          "text": "runs",
           "right": false,
           "tag": "passive-no-be",
-          "ru": "Без were выходит, что деревья сами что-то посадили; в пассиве нужен be: were planted.",
-          "en": "Without were, the trees did the planting; the passive needs be: were planted."
+          "ru": "Без is выходит, что магазин сам чем-то управляет; в пассиве нужен be: is run.",
+          "en": "Without is, the shop does the running; the passive needs be: is run."
         },
         {
-          "text": "were plant",
+          "text": "is ran",
           "right": false,
           "tag": "past-form",
-          "ru": "После were нужна третья форма planted, а не базовая plant.",
-          "en": "After were you need the past participle planted, not plant."
+          "ru": "Run — неправильный глагол: третья форма run, а ran — это Past Simple.",
+          "en": "Run is irregular: its past participle is run; ran is the Past Simple."
         },
         {
-          "text": "were planted",
+          "text": "is run",
           "right": true,
           "tag": null,
-          "ru": "Деревья посадил дедушка, на это указывает by: пассив в прошлом, were + третья форма planted.",
-          "en": "Grandfather planted the trees, as by shows: the past passive, were + planted."
-        },
-        {
-          "text": "have been planted",
-          "right": false,
-          "tag": "pp-past-time",
-          "ru": "С ago Present Perfect не ставят: время названо и закончилось, нужно were planted.",
-          "en": "Ago names a finished time, so not the Present Perfect: were planted."
+          "ru": "Магазином управляют две сестры, на это указывает by: пассив, is + третья форма run.",
+          "en": "Two sisters run the shop, as by shows: the passive, is + run."
         }
       ],
       "translation_ru": null,
