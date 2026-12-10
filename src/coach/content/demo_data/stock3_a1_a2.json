@@ -64,39 +64,39 @@
         }
       ],
       "translation_ru": "— Я сегодня получил два новых скина на Мерси: чёрный и розовый. — Круто! Покажи розовый!",
-      "gloss": null
+      "gloss": "skin — скин, облик героя в игре"
     },
     {
       "theme": "a1-the",
       "kind": "pick_word",
       "interest": "marvel_rivals",
       "contrast": false,
-      "sentence": "What's ___ of the tree hero in Marvel Rivals?",
-      "full": "What's the name of the tree hero in Marvel Rivals?",
+      "sentence": "Our Groot is in ___ of the map. Let's go and help him!",
+      "full": "Our Groot is in the middle of the map. Let's go and help him!",
       "options": [
         {
-          "text": "a name",
+          "text": "a middle",
           "right": false,
           "tag": "the-for-a",
-          "ru": "A — для одного из многих, а имя у героя одно: the name.",
-          "en": "A is for one of many; the hero has only one name: the name."
+          "ru": "A — для одного из многих, а середина у карты одна: the middle.",
+          "en": "A is for one of many, but the map has only one middle: the middle."
         },
         {
-          "text": "the name",
+          "text": "the middle",
           "right": true,
           "tag": null,
-          "ru": "У героя одно имя, и ясно, о каком речь: the name of the tree hero.",
-          "en": "The hero has one name, and it is clear which: the name of the tree hero."
+          "ru": "Середина у карты одна, и обоим игрокам ясно, о какой речь: in the middle of the map.",
+          "en": "The map has one middle, and both players know which: in the middle of the map."
         },
         {
-          "text": "name",
+          "text": "middle",
           "right": false,
           "tag": "no-article",
-          "ru": "Перед name нужен артикль; по-русски «как зовут» обходится без него, но в английском нужен the.",
-          "en": "Name needs an article; Russian needs none here, but English needs the."
+          "ru": "Перед middle нужен the; по-русски «посередине карты» без артикля, но в английском так нельзя.",
+          "en": "Middle needs the; Russian has no article here, but English does."
         }
       ],
-      "translation_ru": "Как зовут героя-дерево в Marvel Rivals?",
+      "translation_ru": "Наш Грут посередине карты. Пошли ему поможем!",
       "gloss": null
     },
     {
@@ -210,14 +210,14 @@
           "text": "a bill",
           "right": false,
           "tag": "the-for-a",
-          "ru": "A — для одного из многих, а здесь конкретный счёт за наш обед: the bill.",
+          "ru": "A — для одного из многих, а здесь наш счёт, и ясно, о каком речь: the bill.",
           "en": "A is for one of many; here it is the one bill for our meal: the bill."
         },
         {
           "text": "the bill",
           "right": true,
           "tag": null,
-          "ru": "Речь о счёте за наш обед: он один и ясен из ситуации, поэтому the.",
+          "ru": "Речь о нашем счёте: он один и ясен из ситуации, поэтому the.",
           "en": "It is the bill for our meal: one and clear from the situation, so the."
         },
         {
@@ -335,15 +335,15 @@
       "kind": "fill_gap",
       "interest": "marvel_rivals",
       "contrast": false,
-      "sentence": "Marco plays Marvel Rivals in his room. ___ three screens on his desk!",
-      "full": "Marco plays Marvel Rivals in his room. There are three screens on his desk!",
+      "sentence": "___ Marvel Rivals posters all over my brother's room!",
+      "full": "There are Marvel Rivals posters all over my brother's room!",
       "options": [
         {
           "text": "Have",
           "right": false,
           "tag": "have-for-there",
-          "ru": "Русское «у него есть» тянет к have, но у have здесь нет подлежащего. Можно сказать He has three screens, а без подлежащего нужно there are.",
-          "en": "Russian «у него есть» pulls toward have, but have has no subject here. You can say He has three screens; without a subject, use there are."
+          "ru": "Русское «у брата» тянет к have, но у have здесь нет подлежащего. Можно сказать My brother has posters, а без подлежащего нужно there are.",
+          "en": "Russian «у брата» pulls toward have, but have has no subject here. You can say My brother has posters; without a subject, use there are."
         },
         {
           "text": "Are",
@@ -356,11 +356,11 @@
           "text": "There are",
           "right": true,
           "tag": null,
-          "ru": "Экранов несколько, поэтому there are: так говорят, что на столе что-то есть.",
-          "en": "There are several screens, so there are: it says what is on the desk."
+          "ru": "Постеров много, поэтому there are: так говорят, что где-то что-то есть.",
+          "en": "There are many posters, so there are: it says that something is in a place."
         }
       ],
-      "translation_ru": "Марко играет в Marvel Rivals у себя в комнате. У него на столе три экрана!",
+      "translation_ru": "В комнате у брата везде постеры Marvel Rivals!",
       "gloss": null
     },
     {
@@ -492,7 +492,7 @@
           "en": "Russian «у нас» pulls toward have, but have has no subject here: there are."
         }
       ],
-      "translation_ru": "Нас в квартире пятеро, поэтому ванная никогда не свободна!",
+      "translation_ru": "Нас в квартире пятеро, так что ванная вечно занята!",
       "gloss": null
     },
     {
@@ -599,8 +599,8 @@
       "kind": "pick_word",
       "interest": "marvel_rivals",
       "contrast": false,
-      "sentence": "My little sister ___ Spider-Man for her first match. She loves him!",
-      "full": "My little sister chose Spider-Man for her first match. She loves him!",
+      "sentence": "My little sister ___ Spider-Man again. She loves him!",
+      "full": "My little sister chose Spider-Man again. She loves him!",
       "options": [
         {
           "text": "choosed",
@@ -719,8 +719,8 @@
           "text": "cries",
           "right": false,
           "tag": "past-form",
-          "ru": "Фильм был в прошлом (was), поэтому и папа плакал в прошлом: cried.",
-          "en": "The film was in the past (was), so the crying was too: cried."
+          "ru": "Речь о прошлом (was), значит, и папа плакал тогда же: cried, а не cries.",
+          "en": "The sentence is about the past (was), so the crying was in the past too: cried, not cries."
         }
       ],
       "translation_ru": null,
@@ -731,8 +731,8 @@
       "kind": "pick_word",
       "interest": "general",
       "contrast": false,
-      "sentence": "The taxi ___ 900 roubles, so I took the metro home.",
-      "full": "The taxi cost 900 roubles, so I took the metro home.",
+      "sentence": "The taxi home ___ 900 roubles! Next time I'll take the metro.",
+      "full": "The taxi home cost 900 roubles! Next time I'll take the metro.",
       "options": [
         {
           "text": "cost",
@@ -864,24 +864,24 @@
       "interest": "marvel_rivals",
       "contrast": false,
       "sentence": "So, did you win in the end?",
-      "full": "Yes, we did! Our Hulk was amazing.",
+      "full": "Yes, we did! I played Hulk this time.",
       "options": [
         {
-          "text": "Yes, we did! Our Hulk was amazing.",
+          "text": "Yes, we did! I played Hulk this time.",
           "right": true,
           "tag": null,
           "ru": "На вопрос с did коротко отвечают тоже с did: yes, we did.",
           "en": "A question with did gets a short answer with did: yes, we did."
         },
         {
-          "text": "Yes, we were! Our Hulk was amazing.",
+          "text": "Yes, we were! I played Hulk this time.",
           "right": false,
           "tag": "no-do",
           "ru": "Вопрос задан с did, поэтому и короткий ответ с did: yes, we did, а не we were.",
           "en": "The question uses did, so the short answer uses did too: yes, we did, not we were."
         },
         {
-          "text": "Yes, we do! Our Hulk was amazing.",
+          "text": "Yes, we do! I played Hulk this time.",
           "right": false,
           "tag": "past-form",
           "ru": "Do — для настоящего, а матч уже прошёл: короткий ответ о прошлом — yes, we did.",
@@ -1072,11 +1072,11 @@
           "en": "Serious is a long word, so its comparative takes more: more serious."
         },
         {
-          "text": "seriouser",
+          "text": "serious",
           "right": false,
           "tag": "more-er",
-          "ru": "Serious — длинное слово, к нему не добавляют -er, а ставят more.",
-          "en": "Serious is long, so it takes more, not -er."
+          "ru": "Serious — просто «серьёзный», это ещё не сравнение. С than нужна форма сравнения: more serious.",
+          "en": "Serious alone does not compare; with than you need the comparative: more serious."
         },
         {
           "text": "more seriouser",
@@ -1171,11 +1171,11 @@
           "en": "Difficult is a long word, so more difficult than."
         },
         {
-          "text": "difficulter",
+          "text": "difficult",
           "right": false,
           "tag": "more-er",
-          "ru": "Difficult — длинное слово, к нему не добавляют -er, а ставят more.",
-          "en": "Difficult is long, so it takes more, not -er."
+          "ru": "Difficult — просто «трудный», это ещё не сравнение. С than нужна форма сравнения: more difficult.",
+          "en": "Difficult alone does not compare; with than you need the comparative: more difficult."
         },
         {
           "text": "the most difficult",
@@ -1292,15 +1292,15 @@
       "kind": "fill_gap",
       "interest": "general",
       "contrast": false,
-      "sentence": "These shoes are ___ than my old ones. I can walk in them all day!",
-      "full": "These shoes are more comfortable than my old ones. I can walk in them all day!",
+      "sentence": "These shoes are ___ than they look. I can walk in them all day!",
+      "full": "These shoes are more comfortable than they look. I can walk in them all day!",
       "options": [
         {
-          "text": "comfortabler",
+          "text": "the most comfortable",
           "right": false,
           "tag": "more-er",
-          "ru": "Comfortable — длинное слово, к нему не добавляют -er, а ставят more.",
-          "en": "Comfortable is long, so it takes more, not -er."
+          "ru": "The most comfortable — «самые удобные» из всех, а с than сравнивают две вещи: more comfortable.",
+          "en": "The most comfortable is for the top one of all; with than you compare two things: more comfortable."
         },
         {
           "text": "more comfortabler",
@@ -1391,29 +1391,29 @@
       "kind": "fill_gap",
       "interest": "marvel_rivals",
       "contrast": false,
-      "sentence": "I play Marvel Rivals all day ___ my day off.",
-      "full": "I play Marvel Rivals all day on my day off.",
+      "sentence": "What do you want to do ___ your day off? Marvel Rivals all day?",
+      "full": "What do you want to do on your day off? Marvel Rivals all day?",
       "options": [
         {
           "text": "in",
           "right": false,
           "tag": "in-for-on",
-          "ru": "Русское «в выходной» тянет к in, но перед днём ставят on: on my day off.",
-          "en": "Russian «в выходной» pulls toward in, but a day takes on: on my day off."
+          "ru": "Русское «в выходной» тянет к in, но перед днём ставят on: on your day off.",
+          "en": "Russian «в выходной» pulls toward in, but a day takes on: on your day off."
         },
         {
           "text": "on",
           "right": true,
           "tag": null,
-          "ru": "Перед конкретным днём ставят on: on my day off — «в мой выходной».",
-          "en": "A particular day takes on: on my day off."
+          "ru": "Перед конкретным днём ставят on: on your day off — «в твой выходной».",
+          "en": "A particular day takes on: on your day off."
         },
         {
           "text": "at",
           "right": false,
           "tag": "in-for-on",
-          "ru": "At — для точного времени, а выходной — это день: on my day off.",
-          "en": "At is for a clock time; a day off is a day: on my day off."
+          "ru": "At — для точного времени, а выходной — это день: on your day off.",
+          "en": "At is for a clock time; a day off is a day: on your day off."
         }
       ],
       "translation_ru": null,
