@@ -5,7 +5,7 @@
    "kind": "pick_reply",
    "interest": "lol",
    "contrast": false,
-   "sentence": "You don't play jungle anymore?",
+   "sentence": "You don't play ranked anymore?",
    "full": "No. I used to love it, but now it just stresses me out.",
    "options": [
     {
@@ -31,36 +31,36 @@
     }
    ],
    "translation_ru": null,
-   "gloss": "jungle — «лес», роль в League of Legends"
+   "gloss": "ranked — рейтинговые игры"
   },
   {
    "theme": "b1-used-to",
    "kind": "fill_gap",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "Last year my brother ___ to a big Overwatch tournament, and he still talks about it.",
-   "full": "Last year my brother went to a big Overwatch tournament, and he still talks about it.",
+   "sentence": "I ___ losing, but after five years of Overwatch I just laugh and queue again.",
+   "full": "I used to hate losing, but after five years of Overwatch I just laugh and queue again.",
    "options": [
     {
-     "text": "went",
+     "text": "used to hate",
      "right": true,
      "tag": null,
-     "ru": "Одна поездка в прошлом году — это Past Simple: went.",
-     "en": "One trip last year is the Past Simple: went."
+     "ru": "Раньше проигрыши бесили, а теперь нет: used to hate. Used to бывает и с глаголами состояния: hate, know, like.",
+     "en": "Losing made you angry before, but not now: used to hate. Used to works with state verbs too: hate, know, like."
     },
     {
-     "text": "used to go",
+     "text": "am used to hate",
      "right": false,
      "tag": "used-to-now",
-     "ru": "Used to — о том, что повторялось раньше, а здесь одна поездка на один турнир: went.",
-     "en": "Used to is for things that happened again and again; this was one trip to one tournament: went."
+     "ru": "Am used to — это «я привык» (о настоящем), и после него не ставят простую форму; «раньше ненавидел» — used to hate.",
+     "en": "Am used to means I am accustomed to (about now) and is not followed by the base form; hated before is used to hate."
     },
     {
-     "text": "has been",
+     "text": "was used to hate",
      "right": false,
-     "tag": "pp-past-time",
-     "ru": "С last year Present Perfect не ставят: это законченное время, нужно went.",
-     "en": "Last year is a finished time, so the Present Perfect does not fit: went."
+     "tag": "used-to-now",
+     "ru": "Was used to — это «привык к», и после него не ставят простую форму; «раньше ненавидел» — used to hate.",
+     "en": "Was used to means was accustomed to and is not followed by the base form; hated before is used to hate."
     }
    ],
    "translation_ru": null,
@@ -71,25 +71,25 @@
    "kind": "pick_sentence",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Как сказать: «Сейчас я обычно играю за Мантис, а раньше играл только за танков»?",
-   "full": "These days I usually play Mantis, but I used to play only tanks.",
+   "sentence": "Как сказать: «Сейчас я обычно играю за Луну Сноу, а раньше играл только за танков»?",
+   "full": "These days I usually play Luna Snow, but I used to play only tanks.",
    "options": [
     {
-     "text": "These days I use to play Mantis, but I used to play only tanks.",
+     "text": "These days I use to play Luna Snow, but I used to play only tanks.",
      "right": false,
      "tag": "used-to-now",
      "ru": "Use to не значит «обычно»: о привычке сейчас говорят I usually play.",
      "en": "Use to does not mean usually: for a habit now, say I usually play."
     },
     {
-     "text": "These days I used to play Mantis, but I used to play only tanks.",
+     "text": "These days I used to play Luna Snow, but I used to play only tanks.",
      "right": false,
      "tag": "used-to-now",
      "ru": "Used to — только о прошлом, а these days — о том, что сейчас: I usually play.",
      "en": "Used to is only about the past, and these days is about now: I usually play."
     },
     {
-     "text": "These days I usually play Mantis, but I used to play only tanks.",
+     "text": "These days I usually play Luna Snow, but I used to play only tanks.",
      "right": true,
      "tag": null,
      "ru": "О том, что сейчас, — Present Simple с usually, а о том, что было раньше и прошло, — used to play.",
@@ -104,29 +104,29 @@
    "kind": "pick_word",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "When I was new to the game, I ___ pick Jeff in every match.",
-   "full": "When I was new to the game, I used to pick Jeff in every match.",
+   "sentence": "You used to play on console, ___? Your Hawkeye on PC is insane!",
+   "full": "You used to play on console, didn't you? Your Hawkeye on PC is insane!",
    "options": [
     {
-     "text": "used to",
+     "text": "don't you",
+     "right": false,
+     "tag": "used-to-now",
+     "ru": "Used to — только о прошлом, поэтому в хвостике не don't, а did: didn't you?",
+     "en": "Used to is only about the past, so the tag is not don't but did: didn't you?"
+    },
+    {
+     "text": "weren't you",
+     "right": false,
+     "tag": "used-to-now",
+     "ru": "Used to — не форма глагола be, поэтому в хвостике не weren't: used to play, didn't you?",
+     "en": "Used to is not a form of be, so the tag is not weren't: used to play, didn't you?"
+    },
+    {
+     "text": "didn't you",
      "right": true,
      "tag": null,
-     "ru": "Так было раньше, когда ты только начинал, а теперь нет: used to pick.",
-     "en": "That was true when you were new, but not now: used to pick."
-    },
-    {
-     "text": "usually",
-     "right": false,
-     "tag": "used-to-now",
-     "ru": "Usually pick — о том, что ты делаешь сейчас, а речь о прошлом (when I was new): used to pick.",
-     "en": "Usually pick is about what you do now, but this is about the past (when I was new): used to pick."
-    },
-    {
-     "text": "use to",
-     "right": false,
-     "tag": "used-to-now",
-     "ru": "В утверждении о прошлом нужна форма used, с -d на конце: used to pick.",
-     "en": "A statement about the past needs used, with -d: used to pick."
+     "ru": "Used to — прошедшее время, поэтому хвостик строят с did: used to play, didn't you?",
+     "en": "Used to is a past form, so the question tag takes did: used to play, didn't you?"
     }
    ],
    "translation_ru": null,
@@ -141,11 +141,11 @@
    "full": "Love it! I used to have the same one at school.",
    "options": [
     {
-     "text": "Love it! I use to have the same one at school.",
-     "right": false,
-     "tag": "used-to-now",
-     "ru": "В утверждении о прошлом нужна форма used, с -d на конце: I used to have.",
-     "en": "A statement about the past needs used, with -d: I used to have."
+     "text": "Love it! I used to have the same one at school.",
+     "right": true,
+     "tag": null,
+     "ru": "Такая стрижка была у тебя раньше, в школе, а теперь нет: used to have.",
+     "en": "You had that haircut before, at school, but not now: used to have."
     },
     {
      "text": "Love it! I used to having the same one at school.",
@@ -155,11 +155,11 @@
      "en": "Used to takes the base form of the verb, not -ing: used to have."
     },
     {
-     "text": "Love it! I used to have the same one at school.",
-     "right": true,
-     "tag": null,
-     "ru": "Такая стрижка была у тебя раньше, в школе, а теперь нет: used to have.",
-     "en": "You had that haircut before, at school, but not now: used to have."
+     "text": "Love it! I used to had the same one at school.",
+     "right": false,
+     "tag": "used-to-now",
+     "ru": "После used to глагол стоит в простой форме, а не в прошедшей: used to have.",
+     "en": "After used to, the verb stays in its base form, not the past form: used to have."
     }
    ],
    "translation_ru": null,
@@ -295,7 +295,7 @@
     }
    ],
    "translation_ru": null,
-   "gloss": "Clash — турнир в League of Legends для команд из пяти друзей"
+   "gloss": "Clash — турнир в League of Legends для команд из пяти игроков"
   },
   {
    "theme": "b1-verb-patterns",
@@ -335,29 +335,29 @@
    "kind": "fill_gap",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Thanks for ___ me in that last fight, Luna! I was almost dead.",
-   "full": "Thanks for healing me in that last fight, Luna! I was almost dead.",
+   "sentence": "Since I moved to Canada, I really miss ___ Marvel Rivals with my old team.",
+   "full": "Since I moved to Canada, I really miss playing Marvel Rivals with my old team.",
    "options": [
     {
-     "text": "to heal",
+     "text": "to play",
      "right": false,
      "tag": "to-after-enjoy",
-     "ru": "После предлога for не ставят to + глагол, нужно -ing: thanks for healing.",
-     "en": "After the preposition for, use -ing, not to + verb: thanks for healing."
+     "ru": "После miss не ставят to + глагол, нужно -ing: miss playing.",
+     "en": "Miss is not followed by to + verb; it needs -ing: miss playing."
     },
     {
-     "text": "heal",
+     "text": "play",
      "right": false,
      "tag": "to-after-enjoy",
-     "ru": "После предлога for глагол не стоит в простой форме, нужно -ing: healing.",
-     "en": "After the preposition for, the verb cannot be in its base form; it needs -ing: healing."
+     "ru": "После miss глагол не стоит в простой форме, нужно -ing: miss playing.",
+     "en": "After miss, the verb cannot be in its base form; it needs -ing: miss playing."
     },
     {
-     "text": "healing",
+     "text": "playing",
      "right": true,
      "tag": null,
-     "ru": "После предлога, в том числе после for, глагол идёт с -ing: thanks for healing.",
-     "en": "After a preposition, for included, a verb takes -ing: thanks for healing."
+     "ru": "Miss в значении «скучать по» требует -ing: miss playing — скучаю по нашим играм.",
+     "en": "Miss, meaning feel sad that you no longer do something, takes -ing: miss playing."
     }
    ],
    "translation_ru": null,
@@ -448,8 +448,8 @@
      "text": "We're thinking to rent a house by the sea.",
      "right": false,
      "tag": "to-after-enjoy",
-     "ru": "Think не сочетается с to + глагол, хотя по-русски «думаем снять»: нужно thinking about renting.",
-     "en": "Think does not take to + verb, even though Russian says «думаем снять»: say thinking about renting."
+     "ru": "Когда think значит «обдумывать план», после него не ставят to + глагол, хотя по-русски «думаем снять»: нужно thinking about renting.",
+     "en": "When think means considering a plan, it does not take to + verb, even though Russian says «думаем снять»: say thinking about renting."
     },
     {
      "text": "We're thinking about renting a house by the sea.",
@@ -570,11 +570,11 @@
    "full": "Last night we had a Widowmaker whose aim was unreal. She hit every single shot.",
    "options": [
     {
-     "text": "who her",
+     "text": "who",
      "right": false,
      "tag": "what-for-which",
-     "ru": "«У которой меткость» — это whose aim: whose заменяет сразу и «которая», и «её».",
-     "en": "Whose aim already means her aim: whose stands for both who and her."
+     "ru": "Who не показывает принадлежность: «у которой меткость» — это whose aim.",
+     "en": "Who does not show belonging: the one with that aim is whose aim."
     },
     {
      "text": "whose",
@@ -584,11 +584,11 @@
      "en": "Whose shows belonging: a Widowmaker whose aim, the one with that aim."
     },
     {
-     "text": "that her",
+     "text": "who's",
      "right": false,
      "tag": "what-for-which",
-     "ru": "That her так не говорят: «у которой меткость» — это whose aim.",
-     "en": "That her is not English here: the one with that aim is whose aim."
+     "ru": "Who's — это who is: звучит как whose, но не значит «чей»; «у которой меткость» — whose aim.",
+     "en": "Who's means who is; it sounds like whose but does not show belonging: whose aim."
     }
    ],
    "translation_ru": null,
@@ -629,43 +629,43 @@
   },
   {
    "theme": "b1-relative-clauses",
-   "kind": "pick_reply",
+   "kind": "fill_gap",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Why do you always pick Groot?",
-   "full": "He's the only hero that I can play well.",
+   "sentence": "Lev, ___ only started playing in May, is already our best Strategist.",
+   "full": "Lev, who only started playing in May, is already our best Strategist.",
    "options": [
     {
-     "text": "He's the only hero that I can play well.",
+     "text": "who",
      "right": true,
      "tag": null,
-     "ru": "That подходит и для людей, и для вещей: the only hero that I can play well.",
-     "en": "That works for people and things alike: the only hero that I can play well."
+     "ru": "Who — о людях; после запятой, когда просто добавляешь сведения о Льве, ставят who.",
+     "en": "Who is for people; after a comma, when you just add a fact about Lev, use who."
     },
     {
-     "text": "He's the only hero what I can play well.",
+     "text": "which",
      "right": false,
      "tag": "what-for-which",
-     "ru": "What не ставят после существительного: после the only hero нужно that.",
-     "en": "What does not follow a noun: after the only hero, use that."
+     "ru": "Which — о вещах, а Лев — человек: Lev, who only started.",
+     "en": "Which is for things, and Lev is a person: Lev, who only started."
     },
     {
-     "text": "He's the only hero that I can play him well.",
+     "text": "what",
      "right": false,
      "tag": "what-for-which",
-     "ru": "That уже заменяет героя, поэтому him в конце лишнее: that I can play well.",
-     "en": "That already stands for the hero, so him at the end is extra: that I can play well."
+     "ru": "What не ставят после имени или существительного; о человеке говорят who.",
+     "en": "What does not follow a name or a noun; for a person, use who."
     }
    ],
    "translation_ru": null,
-   "gloss": null
+   "gloss": "Strategist — класс героев поддержки в Marvel Rivals"
   },
   {
    "theme": "b1-relative-clauses",
    "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Who's that in your profile photo?",
+   "sentence": "Who's that with you in the beach photo?",
    "full": "That's Masha, the friend I went to Italy with.",
    "options": [
     {
@@ -686,8 +686,8 @@
      "text": "That's Masha, the friend I went to Italy with.",
      "right": true,
      "tag": null,
-     "ru": "«С которой» здесь можно сказать так: the friend I went to Italy with, с предлогом в конце; можно и who или that.",
-     "en": "With whom can be said like this: the friend I went to Italy with, the preposition at the end; who or that fit too."
+     "ru": "«С которой» по-английски — предлог в конце: the friend I went to Italy with. Who или that здесь можно добавить, а можно и не ставить.",
+     "en": "English puts the preposition at the end: the friend I went to Italy with. Who or that can be added here or left out."
     }
    ],
    "translation_ru": null,
@@ -728,32 +728,32 @@
   },
   {
    "theme": "b1-relative-clauses",
-   "kind": "fill_gap",
+   "kind": "pick_word",
    "interest": "general",
    "contrast": false,
-   "sentence": "My flight was cancelled, ___ meant I had to sleep at the airport.",
-   "full": "My flight was cancelled, which meant I had to sleep at the airport.",
+   "sentence": "We need a sofa ___ turns into a bed, because my parents are coming to stay.",
+   "full": "We need a sofa which turns into a bed, because my parents are coming to stay.",
    "options": [
-    {
-     "text": "which",
-     "right": true,
-     "tag": null,
-     "ru": "Which после запятой может относиться ко всему, что сказано до неё: рейс отменили, и это значило…",
-     "en": "After a comma, which can stand for the whole idea before it: the flight was cancelled, and that meant..."
-    },
     {
      "text": "what",
      "right": false,
      "tag": "what-for-which",
-     "ru": "What не ставят после запятой вместо «что»: о всём сказанном до неё говорят which.",
-     "en": "What cannot follow a comma to mean and that; for the whole idea before the comma, use which."
+     "ru": "What не ставят после существительного: после sofa нужно which или that.",
+     "en": "What does not follow a noun: after sofa, use which or that."
     },
     {
-     "text": "that",
+     "text": "which",
+     "right": true,
+     "tag": null,
+     "ru": "Which — о вещах: a sofa which turns into a bed; можно и that.",
+     "en": "Which is for things: a sofa which turns into a bed; that is right too."
+    },
+    {
+     "text": "who",
      "right": false,
      "tag": "what-for-which",
-     "ru": "После запятой that не ставят: о всём сказанном до неё говорят which.",
-     "en": "That is not used after a comma like this; for the whole idea before it, use which."
+     "ru": "Who — о людях, а диван — вещь: which или that.",
+     "en": "Who is for people, and a sofa is a thing: which or that."
     }
    ],
    "translation_ru": null,
@@ -827,32 +827,32 @@
   },
   {
    "theme": "b2-reported-speech",
-   "kind": "fill_gap",
+   "kind": "pick_reply",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "Our Reinhardt said he ___ tank all the time, but it was clearly his first game.",
-   "full": "Our Reinhardt said he played tank all the time, but it was clearly his first game.",
+   "sentence": "Why did you all run back in the final fight yesterday?",
+   "full": "Our Mercy said there were two enemies behind us.",
    "options": [
     {
-     "text": "plays",
+     "text": "Our Mercy said there are two enemies behind us.",
      "right": false,
      "tag": "no-backshift",
-     "ru": "Его слова оказались неправдой, поэтому после said настоящее время не остаётся: plays сдвигается в played.",
-     "en": "His words turned out to be false, so the present cannot stay after said: plays moves back to played."
+     "ru": "Тот бой был вчера, и врагов за спиной давно нет: после said there are сдвигается в there were.",
+     "en": "That fight was yesterday, and the enemies are long gone: after said, there are moves back to there were."
     },
     {
-     "text": "played",
+     "text": "Our Mercy told there were two enemies behind us.",
+     "right": false,
+     "tag": "no-backshift",
+     "ru": "После told нужно сказать, кому: told us; без этого — said.",
+     "en": "Told needs a person after it, told us; without one, use said."
+    },
+    {
+     "text": "Our Mercy said there were two enemies behind us.",
      "right": true,
      "tag": null,
-     "ru": "«I play tank all the time» после said становится played, тем более что это оказалось неправдой.",
-     "en": "I play tank all the time becomes played after said, all the more as it turned out to be false."
-    },
-    {
-     "text": "has played",
-     "right": false,
-     "tag": "no-backshift",
-     "ru": "Он сказал «I play tank all the time», и после said play сдвигается в played, а не в has played.",
-     "en": "He said I play tank all the time, and after said play moves back to played, not to has played."
+     "ru": "«There are two enemies behind us» после said становится there were: тот момент уже прошёл.",
+     "en": "There are two enemies behind us becomes there were after said: that moment is over."
     }
    ],
    "translation_ru": null,
@@ -863,36 +863,29 @@
    "kind": "pick_sentence",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Как сказать: «Вчера Лиза спросила, сколько я заплатил за свой скин на Локи»?",
-   "full": "Yesterday Liza asked me how much I'd paid for my Loki skin.",
+   "sentence": "Как сказать: «Вчера наш Халк опоздал на матч. Он сказал, что стоит в пробке»?",
+   "full": "Our Hulk was late for the match yesterday. He said he was stuck in traffic.",
    "options": [
     {
-     "text": "Yesterday Liza asked me how much had I paid for my Loki skin.",
-     "right": false,
-     "tag": "q-word-order",
-     "ru": "В пересказанном вопросе порядок слов как в утверждении: how much I'd paid.",
-     "en": "A reported question keeps statement word order: how much I'd paid."
-    },
-    {
-     "text": "Yesterday Liza asked me how much I'd paid for my Loki skin.",
-     "right": true,
-     "tag": null,
-     "ru": "«How much did you pay?» в пересказе: прямой порядок слов и время на шаг назад, I'd paid (I had paid).",
-     "en": "How much did you pay? is reported with statement word order and the tense moved back: I'd paid (I had paid)."
-    },
-    {
-     "text": "Yesterday Liza asked me how much did I pay for my Loki skin.",
-     "right": false,
-     "tag": "q-word-order",
-     "ru": "В пересказанном вопросе нет did, а порядок слов как в утверждении: how much I'd paid.",
-     "en": "A reported question has no did and keeps statement word order: how much I'd paid."
-    },
-    {
-     "text": "Yesterday Liza asked me how much I pay for my Loki skin.",
+     "text": "Our Hulk was late for the match yesterday. He said he is stuck in traffic.",
      "right": false,
      "tag": "no-backshift",
-     "ru": "Скин купили в прошлом, а после asked время ещё и сдвигается: не I pay, а I'd paid.",
-     "en": "The skin was bought in the past, and after asked the tense moves back too: not I pay but I'd paid."
+     "ru": "Это было вчера, и в пробке он давно не стоит: после said is сдвигается в was.",
+     "en": "That was yesterday, and he is long out of the traffic: after said, is moves back to was."
+    },
+    {
+     "text": "Our Hulk was late for the match yesterday. He said he was stuck in traffic.",
+     "right": true,
+     "tag": null,
+     "ru": "«I'm stuck in traffic» после said становится he was stuck: тот момент уже прошёл.",
+     "en": "I'm stuck in traffic becomes he was stuck after said: that moment is over."
+    },
+    {
+     "text": "Our Hulk was late for the match yesterday. He said he has been stuck in traffic.",
+     "right": false,
+     "tag": "no-backshift",
+     "ru": "Он сказал «I'm stuck in traffic», и после said is сдвигается в was, а не в has been.",
+     "en": "He said I'm stuck in traffic, and after said, is moves back to was, not to has been."
     }
    ],
    "translation_ru": null,
@@ -903,15 +896,15 @@
    "kind": "fill_gap",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Aiko said she ___ stream our Marvel Rivals match, but her internet went down.",
-   "full": "Aiko said she was going to stream our Marvel Rivals match, but her internet went down.",
+   "sentence": "Aiko said she ___ play Storm with us, but her internet went down.",
+   "full": "Aiko said she was going to play Storm with us, but her internet went down.",
    "options": [
     {
      "text": "was going to",
      "right": true,
      "tag": null,
-     "ru": "«I'm going to stream» после said становится was going to: собиралась, но не вышло.",
-     "en": "I'm going to stream becomes was going to after said: she planned to, but it did not happen."
+     "ru": "«I'm going to play Storm» после said становится was going to: собиралась, но не вышло.",
+     "en": "I'm going to play Storm becomes was going to after said: she planned to, but it did not happen."
     },
     {
      "text": "is going to",
@@ -924,8 +917,8 @@
      "text": "will",
      "right": false,
      "tag": "no-backshift",
-     "ru": "Стрим должен был быть в прошлом, поэтому will после said не остаётся: время сдвигается назад.",
-     "en": "The stream was meant to happen in the past, so will cannot stay after said: the tense moves back."
+     "ru": "Та игра уже прошла, поэтому will после said не остаётся: время сдвигается назад.",
+     "en": "That game is already over, so will cannot stay after said: the tense moves back."
     }
    ],
    "translation_ru": null,
@@ -936,29 +929,29 @@
    "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Why did you leave the party so early?",
-   "full": "My mum told me to be home by eleven.",
+   "sentence": "Why didn't Lena come to the cinema on Friday?",
+   "full": "On Thursday she told me she had an exam the next day.",
    "options": [
     {
-     "text": "My mum said me to be home by eleven.",
+     "text": "On Thursday she told me she had an exam tomorrow.",
      "right": false,
      "tag": "no-backshift",
-     "ru": "После say не ставят того, кому сказали; указание пересказывают через told me to.",
-     "en": "Say does not take the listener directly; an instruction is reported with told me to."
+     "ru": "Tomorrow считают от сегодняшнего дня, а Лена говорила в четверг: при пересказе — the next day.",
+     "en": "Tomorrow counts from today, but Lena spoke on Thursday: in reported speech it becomes the next day."
     },
     {
-     "text": "My mum told me be home by eleven.",
+     "text": "On Thursday she told me she has an exam the next day.",
      "right": false,
      "tag": "no-backshift",
-     "ru": "Указание пересказывают так: told + кто-то + to + глагол, и без to нельзя: told me to be.",
-     "en": "An instruction is reported as told + person + to + verb, and to cannot be left out: told me to be."
+     "ru": "Экзамен уже прошёл, поэтому после told has сдвигается в had.",
+     "en": "The exam is over, so after told, has moves back to had."
     },
     {
-     "text": "My mum told me to be home by eleven.",
+     "text": "On Thursday she told me she had an exam the next day.",
      "right": true,
      "tag": null,
-     "ru": "«Be home by eleven!» в пересказе: told me to be home.",
-     "en": "Be home by eleven! is reported as told me to be home."
+     "ru": "«I have an exam tomorrow» при пересказе: has становится had, а tomorrow — the next day.",
+     "en": "I have an exam tomorrow is reported with had for have and the next day for tomorrow."
     }
    ],
    "translation_ru": null,
@@ -1035,29 +1028,29 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Why are you taking the bus? Where's your new car?",
-   "full": "At the garage! The seller said it worked perfectly, but it broke down after a week.",
+   "sentence": "Why did you take a taxi home last night?",
+   "full": "When I got to the station, they said the last train had already left.",
    "options": [
     {
-     "text": "At the garage! The seller said it works perfectly, but it broke down after a week.",
+     "text": "When I got to the station, they said me the last train had already left.",
      "right": false,
      "tag": "no-backshift",
-     "ru": "Машина сломалась, значит, слова продавца уже неправда: после said works сдвигается в worked.",
-     "en": "The car broke down, so the seller's words are no longer true: after said, works moves back to worked."
+     "ru": "После say не ставят того, кому сказали: they told me или they said.",
+     "en": "Say does not take the listener directly: they told me, or they said."
     },
     {
-     "text": "At the garage! The seller said it is working perfectly, but it broke down after a week.",
-     "right": false,
-     "tag": "no-backshift",
-     "ru": "Машина уже сломалась, поэтому is working после said не подходит: время сдвигается назад.",
-     "en": "The car has broken down, so is working cannot stay after said: the tense moves back."
-    },
-    {
-     "text": "At the garage! The seller said it worked perfectly, but it broke down after a week.",
+     "text": "When I got to the station, they said the last train had already left.",
      "right": true,
      "tag": null,
-     "ru": "«It works perfectly» после said становится worked.",
-     "en": "It works perfectly becomes worked after said."
+     "ru": "«The last train has already left» после said становится had already left.",
+     "en": "The last train has already left becomes had already left after said."
+    },
+    {
+     "text": "When I got to the station, they said the last train has already left.",
+     "right": false,
+     "tag": "no-backshift",
+     "ru": "Это было вчера на вокзале, поэтому после said has already left сдвигается в had already left.",
+     "en": "That was last night at the station, so after said, has already left moves back to had already left."
     }
    ],
    "translation_ru": null,
@@ -1079,22 +1072,22 @@
      "en": "Esports in general takes no article; the here is just a habit."
     },
     {
-     "text": "I love esports, but I missed Worlds final this year because of work.",
+     "text": "I love esports, but I missed the Worlds final this year because of a work.",
      "right": false,
-     "tag": "no-article",
-     "ru": "Финал конкретный, этого года, поэтому нужен the: the Worlds final.",
-     "en": "This is one particular final, this year's, so it needs the: the Worlds final."
+     "tag": "the-general",
+     "ru": "Work в значении «работа, занятость» неисчисляемое и идёт без артикля: because of work.",
+     "en": "Work, meaning your job, is uncountable and takes no article: because of work."
     },
     {
      "text": "I love esports, but I missed the Worlds final this year because of work.",
      "right": true,
      "tag": null,
-     "ru": "Киберспорт вообще — без артикля, а финал конкретный, этого года: the Worlds final.",
-     "en": "Esports in general takes no article, and the final is a particular one, this year's: the Worlds final."
+     "ru": "Киберспорт вообще и работа как занятость — без артикля, а финал конкретный, этого года: the Worlds final.",
+     "en": "Esports in general and work as your job take no article, and the final is a particular one, this year's: the Worlds final."
     }
    ],
    "translation_ru": null,
-   "gloss": null
+   "gloss": "Worlds — чемпионат мира по League of Legends"
   },
   {
    "theme": "b2-general-articles",
@@ -1148,8 +1141,8 @@
      "text": "Sure, most players there don't take it too seriously.",
      "right": true,
      "tag": null,
-     "ru": "Большинство игроков вообще — most players, без артикля.",
-     "en": "Most players, meaning most of them in general, takes no article."
+     "ru": "«Большинство игроков» — это most players, без артикля; можно сказать и most of the players.",
+     "en": "Most players, meaning the larger part of them, takes no article; most of the players is right too."
     },
     {
      "text": "Sure, the most of the players there don't take it too seriously.",
@@ -1200,29 +1193,29 @@
    "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Why do you never pick up the phone?",
-   "full": "Honestly, I prefer voice messages to calls.",
+   "sentence": "Do you like talking on the phone?",
+   "full": "Not really. I prefer voice messages to calls.",
    "options": [
     {
-     "text": "Honestly, I prefer voice messages to calls.",
+     "text": "Not really. I prefer voice messages to calls.",
      "right": true,
      "tag": null,
      "ru": "Голосовые и звонки здесь — вообще, а не какие-то конкретные, поэтому без артикля.",
      "en": "Voice messages and calls in general take no article."
     },
     {
-     "text": "Honestly, I prefer the voice messages to calls.",
+     "text": "Not really. I prefer the voice messages to calls.",
      "right": false,
      "tag": "the-general",
      "ru": "О голосовых сообщениях вообще артикль не ставят; the здесь — по привычке.",
      "en": "Voice messages in general take no article; the here is just a habit."
     },
     {
-     "text": "Honestly, I prefer voice messages to the calls.",
+     "text": "Not really. I prefer voice messages to the calls.",
      "right": false,
      "tag": "the-general",
-     "ru": "О звонках вообще артикль не ставят; the calls значило бы какие-то конкретные звонки.",
-     "en": "Calls in general take no article; the calls would mean some particular calls."
+     "ru": "О звонках вообще артикль не ставят: to calls; the здесь — по привычке.",
+     "en": "Calls in general take no article: to calls; the here is just a habit."
     }
    ],
    "translation_ru": null,
@@ -1233,25 +1226,25 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Я боюсь летать, поэтому в Сочи мы едем на поезде»?",
-   "full": "I'm afraid of flying, so we're going to Sochi by train.",
+   "sentence": "Как сказать: «Я боюсь самолётов, поэтому в Сочи мы едем на поезде»?",
+   "full": "I'm afraid of planes, so we're going to Sochi by train.",
    "options": [
     {
-     "text": "I'm afraid of the flying, so we're going to Sochi by train.",
+     "text": "I'm afraid of the planes, so we're going to Sochi by train.",
      "right": false,
      "tag": "the-general",
-     "ru": "О полётах вообще артикль не ставят: afraid of flying.",
-     "en": "Flying in general takes no article: afraid of flying."
+     "ru": "О самолётах вообще артикль не ставят: afraid of planes; the здесь — по привычке.",
+     "en": "Planes in general take no article: afraid of planes; the here is just a habit."
     },
     {
-     "text": "I'm afraid of flying, so we're going to Sochi by train.",
+     "text": "I'm afraid of planes, so we're going to Sochi by train.",
      "right": true,
      "tag": null,
-     "ru": "Полёты вообще — без артикля, и by + транспорт тоже без него: by train.",
-     "en": "Flying in general takes no article, and neither does by + transport: by train."
+     "ru": "Самолёты вообще — без артикля, и by + транспорт тоже без него: by train.",
+     "en": "Planes in general take no article, and neither does by + transport: by train."
     },
     {
-     "text": "I'm afraid of flying, so we're going to Sochi by the train.",
+     "text": "I'm afraid of planes, so we're going to Sochi by the train.",
      "right": false,
      "tag": "the-general",
      "ru": "После by транспорт идёт без артикля: by train, by bus, by car.",
@@ -1266,29 +1259,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «По субботам мы с папой играем в теннис, а потом обедаем в кафе»?",
-   "full": "On Saturdays Dad and I play tennis and then have lunch at a cafe.",
+   "sentence": "Как сказать: «Бабушка всё время говорит, что цены растут быстрее пенсий»?",
+   "full": "Grandma always says that prices go up faster than pensions.",
    "options": [
     {
-     "text": "On Saturdays Dad and I play the tennis and then have lunch at a cafe.",
+     "text": "Grandma always says that the prices go up faster than pensions.",
      "right": false,
      "tag": "the-general",
-     "ru": "Виды спорта идут без артикля: play tennis.",
-     "en": "Sports take no article: play tennis."
+     "ru": "О ценах вообще артикль не ставят: prices go up; the здесь — по привычке.",
+     "en": "Prices in general take no article: prices go up; the here is just a habit."
     },
     {
-     "text": "On Saturdays Dad and I play tennis and then have the lunch at a cafe.",
+     "text": "Grandma always says that prices go up faster than the pensions.",
      "right": false,
      "tag": "the-general",
-     "ru": "Приёмы пищи в общем смысле идут без артикля: have lunch.",
-     "en": "Meals in general take no article: have lunch."
+     "ru": "О пенсиях вообще артикль не ставят: faster than pensions.",
+     "en": "Pensions in general take no article: faster than pensions."
     },
     {
-     "text": "On Saturdays Dad and I play tennis and then have lunch at a cafe.",
+     "text": "Grandma always says that prices go up faster than pensions.",
      "right": true,
      "tag": null,
-     "ru": "Спорт и приёмы пищи — без артикля: play tennis, have lunch.",
-     "en": "Sports and meals take no article: play tennis, have lunch."
+     "ru": "Цены и пенсии здесь — вообще, а не какие-то конкретные, поэтому без артикля.",
+     "en": "Prices and pensions in general take no article."
     }
    ],
    "translation_ru": null,
