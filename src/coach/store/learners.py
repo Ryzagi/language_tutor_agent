@@ -274,9 +274,12 @@ def _take_pending_freezes(tx: LearnerTx) -> None:
 
 
 def _learner(row: dict[str, Any]) -> Learner:
-    level = row["declared_level"]
+    """His row as a ``Learner``, from the columns it has fields for: a column a migration added before the code that
+    knows it is left out, so the old code still runs on the new table. A column it needs and the row lacks: KeyError."""
+    values = {f.name: row[f.name] for f in dataclasses.fields(Learner)}
+    level = values["declared_level"]
     return Learner(
-        **{**row, "interests": tuple(row["interests"]), "declared_level": None if level is None else Level(level)}
+        **{**values, "interests": tuple(values["interests"]), "declared_level": None if level is None else Level(level)}
     )
 
 

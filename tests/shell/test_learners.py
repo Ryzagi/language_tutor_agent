@@ -14,7 +14,7 @@ from coach.engine.notebook import Answer, AnswerKind, Outcome
 from coach.engine.session import begin_day, new_notebook, next_request, record_answer, set_paused
 from coach.engine.themes import Theme
 from coach.store.content import ContentCache, ContentError, replace_content
-from coach.store.learners import Learner, NewLearner, by_id_tx, count, learner_tx, mark_shown
+from coach.store.learners import Learner, NewLearner, _learner, by_id_tx, count, learner_tx, mark_shown
 from tests.shell.conftest import T0, make_learner
 
 
@@ -63,6 +63,22 @@ async def test_a_learner_has_one_field_per_column_in_order(pool):
         " where table_schema = 'coach' and table_name = 'learner' order by ordinal_position",
     )
     assert [f.name for f in fields(Learner)] == [c["column_name"] for c in columns]
+
+
+async def test_a_column_the_code_does_not_know_leaves_the_learner_as_it_is(pool, content):
+    # A migration lands minutes before the code that knows its columns, and stays when that code fails to start.
+    learner = await make_learner(pool, content, declared_level=3, interests=["tech", "general"])
+    (row,) = await rows(pool, "select * from coach.learner where id = %s", learner.id)
+    assert_same(_learner({**row, "zz_future": "from a newer migration"}), learner)
+    assert_same(_learner(row), learner)
+
+
+async def test_a_column_the_learner_needs_and_the_row_lacks_still_fails(pool, content):
+    learner = await make_learner(pool, content)
+    (row,) = await rows(pool, "select * from coach.learner where id = %s", learner.id)
+    del row["quiet"]
+    with pytest.raises(KeyError, match="quiet"):
+        _learner({**row, "zz_future": None})
 
 
 async def test_make_learner_gives_a_learner_ready_for_the_daily_loop(pool, content, contents):

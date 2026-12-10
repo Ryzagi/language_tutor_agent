@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 from aiogram.methods import AnswerCallbackQuery, EditMessageText, SendMessage
+from psycopg import sql
 
 from coach.content.model import GAMES, INTERESTS
 from coach.engine.codec import notebook_from_json, notebook_to_json
@@ -799,3 +800,44 @@ async def test_the_follow_up_button_shows_his_step_again(harness, taps):
     await tap(harness, Misc(k="cont", v="1").pack())  # the button of the 24-hour follow-up (§7)
     again = harness.last(UID)
     assert again.message_id != step.message_id and (again.text, again.buttons) == (step.text, step.buttons)
+
+
+async def add_unknown_column(pool, *tables):
+    """The column zz_future on each of ``tables`` of schema coach, as a migration of a newer version adds one."""
+    async with pool.connection() as conn:
+        for table in tables:
+            await conn.execute(
+                sql.SQL("alter table {} add column zz_future text").format(sql.Identifier("coach", table))
+            )
+
+
+async def test_a_column_the_code_does_not_know_on_the_learner_changes_nothing_from_start_to_an_answer(harness):
+    # A push applies its migrations minutes before its code starts, and a deploy that fails keeps the old code on them.
+    await add_unknown_column(harness.pool, "learner")
+    await level_path(harness, "beginner")  # /start, then a tap for each step
+    await settle(harness)
+    await answer_right(harness)
+    assert await served(harness.pool) == [(1, "main", True)]
+    row = await learner(harness.pool)
+    assert (row["onboarding_step"], row["zz_future"]) == ("done", None)
+
+
+async def test_a_column_the_code_does_not_know_on_every_table_changes_nothing_through_two_days(harness):
+    async with harness.pool.connection() as conn:
+        found = await (
+            await conn.execute(
+                "select table_name from information_schema.tables"
+                " where table_schema = 'coach' and table_type = 'BASE TABLE'"
+            )
+        ).fetchall()
+    tables = [r["table_name"] for r in found]
+    assert {"learner", "notebook", "placement_run", "sent", "outbox"} <= set(tables)
+    await add_unknown_column(harness.pool, *tables)
+    await level_path(harness, "test")  # the placement too
+    await settle(harness)
+    await answer_right(harness)
+    harness.clock.set((await learner(harness.pool))["next_boundary_at"])
+    assert (await harness.tick()).questions == 1  # the worker, then the outbox
+    assert await harness.drain() == 1
+    await answer_right(harness)
+    assert [answered for _, _, answered in await served(harness.pool)] == [True, True]
