@@ -71,29 +71,29 @@
    "kind": "fill_gap",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "Kirill ___ really bad at Widowmaker, but now he hits almost every shot.",
+   "sentence": "Kirill used to be really bad at Widowmaker, but now he ___ almost every shot.",
    "full": "Kirill used to be really bad at Widowmaker, but now he hits almost every shot.",
    "options": [
     {
-     "text": "used to be",
+     "text": "hits",
      "right": true,
      "tag": null,
-     "ru": "Раньше он играл плохо, а теперь нет (but now he hits): used to be bad.",
-     "en": "He was bad before but not now (but now he hits): used to be bad."
+     "ru": "Now — это сейчас, а о том, что сейчас, говорят в настоящем времени: he hits.",
+     "en": "Now is about the present, and the present takes the plain present form: he hits."
     },
     {
-     "text": "used to",
-     "right": false,
-     "tag": "be-omitted",
-     "ru": "Bad — состояние, а не глагол, поэтому после used to нужно be: used to be bad.",
-     "en": "Bad is a state, not a verb, so used to needs be: used to be bad."
-    },
-    {
-     "text": "use to be",
+     "text": "used to hit",
      "right": false,
      "tag": "used-to-now",
-     "ru": "В утверждении о прошлом нужна форма used, с -d на конце.",
-     "en": "A statement about the past needs used, with -d."
+     "ru": "Used to — только о прошлом, а now — это сейчас: he hits.",
+     "en": "Used to is only for the past, and now means the present: he hits."
+    },
+    {
+     "text": "uses to hit",
+     "right": false,
+     "tag": "used-to-now",
+     "ru": "У used to нет формы настоящего времени: о том, что сейчас, говорят просто he hits.",
+     "en": "Used to has no present form: for now, just say he hits."
     }
    ],
    "translation_ru": null,
@@ -145,7 +145,7 @@
      "right": false,
      "tag": "used-to-now",
      "ru": "Was used to — это «привык к», и после него не ставят простую форму; «раньше думал» — used to think.",
-     "en": "Was used to means was familiar with and does not take the base form; thought before is used to think."
+     "en": "Was used to means was accustomed to and is not followed by the base form; to say you thought so before, use used to think."
     },
     {
      "text": "use to think",
@@ -192,7 +192,7 @@
      "right": false,
      "tag": "used-to-now",
      "ru": "Were used to — это «привыкли к», а здесь «раньше звонили»: used to call.",
-     "en": "Were used to means were familiar with; here you mean you did it before: used to call."
+     "en": "Were used to means were accustomed to; here you mean you did it before: used to call."
     }
    ],
    "translation_ru": null,
@@ -211,7 +211,7 @@
      "right": false,
      "tag": "used-to-now",
      "ru": "Wasn't used to — это «не привык к», и после него не ставят простую форму; «раньше не нравились» — didn't use to like.",
-     "en": "Wasn't used to means wasn't familiar with and does not take the base form; for not before, say didn't use to like."
+     "en": "Wasn't used to means wasn't accustomed to and is not followed by the base form; to say you did not like them before, use didn't use to like."
     },
     {
      "text": "I started last month. I didn't use to like them at all.",
@@ -240,18 +240,18 @@
    "full": "Our street used to be really quiet, but last year three new cafes opened.",
    "options": [
     {
-     "text": "Our street used to really quiet, but last year three new cafes opened.",
+     "text": "Our street used to be really quiet, but last year three new cafes used to open.",
      "right": false,
-     "tag": "be-omitted",
-     "ru": "Quiet — состояние, а не глагол, поэтому после used to нужно be: used to be quiet.",
-     "en": "Quiet is a state, not a verb, so used to needs be: used to be quiet."
+     "tag": "used-to-now",
+     "ru": "Used to — о том, что повторялось или длилось, а кафе открылись один раз, в прошлом году: opened.",
+     "en": "Used to is for something repeated or lasting; the cafes opened once, last year: opened."
     },
     {
      "text": "Our street used to be really quiet, but last year three new cafes opened.",
      "right": true,
      "tag": null,
-     "ru": "Раньше было тихо, а теперь нет: used to be quiet; кафе открылись в прошлом году: opened.",
-     "en": "It was quiet before but not now: used to be quiet; the cafes opened last year: opened."
+     "ru": "Тишина длилась раньше, а теперь её нет: used to be quiet; а кафе открылись один раз: opened.",
+     "en": "The quiet lasted before but not now: used to be quiet; the cafes opened once: opened."
     },
     {
      "text": "Our street use to be really quiet, but last year three new cafes opened.",
@@ -259,13 +259,6 @@
      "tag": "used-to-now",
      "ru": "В утверждении о прошлом нужна форма used, с -d на конце.",
      "en": "A statement about the past needs used, with -d."
-    },
-    {
-     "text": "Our street used to be really quiet, but last year three new cafes have opened.",
-     "right": false,
-     "tag": "pp-past-time",
-     "ru": "Last year — законченное время, Present Perfect с ним не ставят: opened.",
-     "en": "Last year is a finished time, so the Present Perfect does not fit: opened."
     }
    ],
    "translation_ru": null,
@@ -276,8 +269,8 @@
    "kind": "pick_word",
    "interest": "lol",
    "contrast": false,
-   "sentence": "These days my brother ___ to play anything except Yasuo.",
-   "full": "These days my brother refuses to play anything except Yasuo.",
+   "sentence": "These days my brother ___ to play ranked without me.",
+   "full": "These days my brother refuses to play ranked without me.",
    "options": [
     {
      "text": "avoids",
@@ -409,28 +402,28 @@
    "interest": "marvel_rivals",
    "contrast": false,
    "sentence": "We keep losing. What should we do?",
-   "full": "Rita suggests swapping Hulk for Groot in the next match.",
+   "full": "I suggest swapping Hulk for Groot next match.",
    "options": [
     {
-     "text": "Rita suggest swapping Hulk for Groot in the next match.",
-     "right": false,
-     "tag": "no-third-s",
-     "ru": "Rita — это she, поэтому к глаголу нужно -s: suggests.",
-     "en": "Rita is she, so the verb needs -s: suggests."
-    },
-    {
-     "text": "Rita suggests to swap Hulk for Groot in the next match.",
+     "text": "I suggest you to swap Hulk for Groot next match.",
      "right": false,
      "tag": "to-after-enjoy",
-     "ru": "Русское «предлагает поменять» тянет к to, но после suggest нужно -ing: suggests swapping.",
-     "en": "The Russian infinitive pulls toward to, but suggest takes -ing: suggests swapping."
+     "ru": "После suggest не ставят «кого-то + to»: suggest swapping или suggest you swap.",
+     "en": "Suggest does not take a person + to: say suggest swapping or suggest you swap."
     },
     {
-     "text": "Rita suggests swapping Hulk for Groot in the next match.",
+     "text": "I suggest to swap Hulk for Groot next match.",
+     "right": false,
+     "tag": "to-after-enjoy",
+     "ru": "Русское «предлагаю поменять» тянет к to, но после suggest нужно -ing: suggest swapping.",
+     "en": "The Russian infinitive pulls toward to, but suggest takes -ing: suggest swapping."
+    },
+    {
+     "text": "I suggest swapping Hulk for Groot next match.",
      "right": true,
      "tag": null,
-     "ru": "После suggest идёт -ing: suggests swapping, с -s после she.",
-     "en": "Suggest is followed by -ing: suggests swapping, with -s for she."
+     "ru": "После suggest идёт -ing: suggest swapping.",
+     "en": "Suggest is followed by -ing: suggest swapping."
     }
    ],
    "translation_ru": null,
@@ -594,8 +587,8 @@
      "text": "that works",
      "right": true,
      "tag": null,
-     "ru": "That — о вещах: a build that works.",
-     "en": "That works for things: a build that works."
+     "ru": "That подходит и для вещей, и для людей: a build that works.",
+     "en": "That works for things and people alike: a build that works."
     },
     {
      "text": "who works",
@@ -606,7 +599,7 @@
     }
    ],
    "translation_ru": null,
-   "gloss": "build — сборка предметов для героя"
+   "gloss": "build — сборка предметов на чемпиона"
   },
   {
    "theme": "b1-relative-clauses",
@@ -647,28 +640,28 @@
    "interest": "overwatch",
    "contrast": false,
    "sentence": "Which map do you like most?",
-   "full": "King's Row. It's a map that works for almost every hero.",
+   "full": "King's Row. It's the map that I know best.",
    "options": [
     {
-     "text": "King's Row. It's a map what works for almost every hero.",
+     "text": "King's Row. It's the map what I know best.",
      "right": false,
      "tag": "what-for-which",
      "ru": "What не ставят после существительного; после map нужно that или which.",
      "en": "What does not follow a noun; after map, use that or which."
     },
     {
-     "text": "King's Row. It's a map who works for almost every hero.",
+     "text": "King's Row. It's the map that I know it best.",
      "right": false,
      "tag": "what-for-which",
-     "ru": "Who — о людях, а карта — вещь: нужно that или which.",
-     "en": "Who is for people, and a map is a thing: use that or which."
+     "ru": "That уже заменяет map, поэтому it после know не повторяют.",
+     "en": "That already stands for the map, so it is not repeated after know."
     },
     {
-     "text": "King's Row. It's a map that works for almost every hero.",
+     "text": "King's Row. It's the map that I know best.",
      "right": true,
      "tag": null,
-     "ru": "That — о вещах: a map that works.",
-     "en": "That works for things: a map that works."
+     "ru": "That подходит и для вещей, и для людей: the map that I know best.",
+     "en": "That works for things and people alike: the map that I know best."
     }
    ],
    "translation_ru": null,
@@ -683,18 +676,11 @@
    "full": "Jeff is a cute shark that everyone loves.",
    "options": [
     {
-     "text": "Jeff a cute shark that everyone loves.",
-     "right": false,
-     "tag": "be-omitted",
-     "ru": "Русское тире заменяет глагол, но в английском нужен is: Jeff is.",
-     "en": "The Russian dash stands for the verb, but English needs is: Jeff is."
-    },
-    {
      "text": "Jeff is a cute shark what everyone loves.",
      "right": false,
      "tag": "what-for-which",
-     "ru": "Русское «которую» тянет к what, но после существительного нужно that.",
-     "en": "The Russian «которую» pulls toward what, but after a noun use that."
+     "ru": "What не ставят после существительного; после shark нужно that или which.",
+     "en": "What does not follow a noun; after shark, use that or which."
     },
     {
      "text": "Jeff is a cute shark that everyone love.",
@@ -708,7 +694,7 @@
      "right": true,
      "tag": null,
      "ru": "That после shark начинает часть «которую все любят», а everyone требует -s: loves.",
-     "en": "That after shark starts the part about everyone's love, and everyone takes -s: loves."
+     "en": "That starts the description of the shark, and everyone takes -s: loves."
     }
    ],
    "translation_ru": null,
@@ -759,15 +745,15 @@
      "text": "I love the memes what Vova sends on Fridays.",
      "right": false,
      "tag": "what-for-which",
-     "ru": "Русское «которые» тянет к what, но после существительного нужно that или which.",
-     "en": "The Russian «которые» pulls toward what, but after a noun use that or which."
+     "ru": "What не ставят после существительного; после memes нужно that или which.",
+     "en": "What does not follow a noun; after memes, use that or which."
     },
     {
      "text": "I love the memes that Vova sends on Fridays.",
      "right": true,
      "tag": null,
-     "ru": "That — о вещах: the memes that Vova sends; Vova — he, поэтому sends с -s.",
-     "en": "That works for things: the memes that Vova sends; Vova is he, so sends takes -s."
+     "ru": "That подходит и для вещей, и для людей: the memes that Vova sends; Vova — he, поэтому sends с -s.",
+     "en": "That works for things and people alike: the memes that Vova sends; Vova is he, so sends takes -s."
     },
     {
      "text": "I love the memes that Vova send on Fridays.",
@@ -785,25 +771,25 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "The bakery ___ at six sells the best bread in town.",
-   "full": "The bakery that opens at six sells the best bread in town.",
+   "sentence": "The bakery ___ near my office last month sells amazing bread.",
+   "full": "The bakery that opened near my office last month sells amazing bread.",
    "options": [
     {
-     "text": "who opens",
+     "text": "who opened",
      "right": false,
      "tag": "what-for-which",
-     "ru": "Who — о людях, а пекарня — место, то есть вещь: that или which.",
-     "en": "Who is for people, and a bakery is a place, a thing: use that or which."
+     "ru": "Who — о людях, а пекарня — не человек: нужно that или which.",
+     "en": "Who is for people, and a bakery is not a person: use that or which."
     },
     {
-     "text": "that opens",
+     "text": "that opened",
      "right": true,
      "tag": null,
-     "ru": "That — о вещах: the bakery that opens.",
-     "en": "That works for things: the bakery that opens."
+     "ru": "That подходит и для вещей, и для людей: the bakery that opened.",
+     "en": "That works for things and people alike: the bakery that opened."
     },
     {
-     "text": "what opens",
+     "text": "what opened",
      "right": false,
      "tag": "what-for-which",
      "ru": "What не ставят после существительного; после bakery нужно that или which.",
@@ -884,29 +870,29 @@
    "kind": "fill_gap",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "During Friday's match, Vika asked me why ___ Mercy instead of Ana.",
-   "full": "During Friday's match, Vika asked me why I was playing Mercy instead of Ana.",
+   "sentence": "During Friday's match, Vika ___ to Ana.",
+   "full": "During Friday's match, Vika told me to switch to Ana.",
    "options": [
     {
-     "text": "I am playing",
+     "text": "said me to switch",
      "right": false,
      "tag": "no-backshift",
-     "ru": "Матч уже прошёл, поэтому после asked am playing сдвигается в was playing.",
-     "en": "The match is over, so after asked am playing moves back to was playing."
+     "ru": "После say не ставят me сразу; «сказала мне» — это told me.",
+     "en": "Say is not followed directly by me; to tell someone to do something, use told me."
     },
     {
-     "text": "I was playing",
+     "text": "told me to switch",
      "right": true,
      "tag": null,
-     "ru": "«Why are you playing Mercy?» в пересказе: прямой порядок слов и was playing.",
-     "en": "Why are you playing Mercy? is reported with statement word order and was playing."
+     "ru": "Просьбу пересказывают так: told me to + глагол — сказала мне переключиться.",
+     "en": "A reported request is told me to + verb: told me to switch."
     },
     {
-     "text": "was I playing",
+     "text": "told me switch",
      "right": false,
-     "tag": "q-word-order",
-     "ru": "В пересказанном вопросе порядок слов прямой: why I was playing, а не why was I.",
-     "en": "A reported question keeps statement word order: why I was playing, not why was I."
+     "tag": "no-backshift",
+     "ru": "После told me перед глаголом нужно to: told me to switch.",
+     "en": "After told me the verb needs to: told me to switch."
     }
    ],
    "translation_ru": null,
@@ -917,29 +903,29 @@
    "kind": "pick_sentence",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "Как сказать: «Вчера после матча Макс спросил, всё ли у меня в порядке, потому что я не сказал ни слова»?",
-   "full": "Yesterday after the match, Max asked me if I was OK, because I didn't say a word.",
+   "sentence": "Как сказать: «Вчера во время матча Макс спросил, не сплю ли я, потому что я не сказал ни слова»?",
+   "full": "Yesterday during the match, Max asked me if I was asleep, because I didn't say a word.",
    "options": [
     {
-     "text": "Yesterday after the match, Max asked me if I am OK, because I didn't say a word.",
+     "text": "Yesterday during the match, Max asked me if I am asleep, because I didn't say a word.",
      "right": false,
      "tag": "no-backshift",
-     "ru": "Это было вчера после матча, поэтому после asked am сдвигается в was, хотя по-русски «всё ли в порядке».",
-     "en": "That was yesterday after the match, so after asked am moves back to was."
+     "ru": "Это было вчера во время матча, а сейчас ты не спишь: после asked am сдвигается в was.",
+     "en": "That was yesterday during the match, and you are not asleep now: after asked am moves back to was."
     },
     {
-     "text": "Yesterday after the match, Max has asked me if I was OK, because I didn't say a word.",
+     "text": "Yesterday during the match, Max has asked me if I was asleep, because I didn't say a word.",
      "right": false,
      "tag": "pp-past-time",
      "ru": "С yesterday Present Perfect не ставят: нужно asked.",
      "en": "Yesterday does not go with the Present Perfect: use asked."
     },
     {
-     "text": "Yesterday after the match, Max asked me if I was OK, because I didn't say a word.",
+     "text": "Yesterday during the match, Max asked me if I was asleep, because I didn't say a word.",
      "right": true,
      "tag": null,
-     "ru": "«Are you OK?» в пересказе: if и время на шаг назад, if I was OK.",
-     "en": "Are you OK? is reported with if and the tense moved back: if I was OK."
+     "ru": "«Are you asleep?» в пересказе: if и время на шаг назад, if I was asleep.",
+     "en": "Are you asleep? is reported with if and the tense moved back: if I was asleep."
     }
    ],
    "translation_ru": null,
@@ -1050,28 +1036,28 @@
    "interest": "general",
    "contrast": false,
    "sentence": "How was your party?",
-   "full": "Fun! But the man next door said he couldn't sleep and asked when we were finishing.",
+   "full": "Fun! But the man next door came over and asked if we could turn the music down.",
    "options": [
     {
-     "text": "Fun! But the man next door said he couldn't sleep and asked when we were finishing.",
+     "text": "Fun! But the man next door came over and asked if we could turn the music down.",
      "right": true,
      "tag": null,
-     "ru": "«I can't sleep» после said становится couldn't sleep, а вопрос пересказан с прямым порядком слов.",
-     "en": "I can't sleep becomes couldn't sleep after said, and the question keeps statement word order."
+     "ru": "«Can you turn the music down?» в пересказе: if, прямой порядок слов, а can сдвигается в could.",
+     "en": "Can you turn the music down? is reported with if, statement word order, and can moved back to could."
     },
     {
-     "text": "Fun! But the man next door said he couldn't sleep and asked when were we finishing.",
+     "text": "Fun! But the man next door came over and asked if could we turn the music down.",
      "right": false,
      "tag": "q-word-order",
-     "ru": "В пересказанном вопросе порядок слов как в утверждении: when we were finishing.",
-     "en": "A reported question keeps statement word order: when we were finishing."
+     "ru": "В пересказанном вопросе порядок слов как в утверждении: if we could turn.",
+     "en": "A reported question keeps statement word order: if we could turn."
     },
     {
-     "text": "Fun! But the man next door said he can't sleep and asked when we were finishing.",
+     "text": "Fun! But the man next door came over and asked if we can turn the music down.",
      "right": false,
      "tag": "no-backshift",
-     "ru": "Вечеринка уже закончилась, поэтому после said can't сдвигается в couldn't.",
-     "en": "The party is over, so after said can't moves back to couldn't."
+     "ru": "Вечеринка уже закончилась, поэтому после asked can сдвигается в could.",
+     "en": "The party is over, so after asked can moves back to could."
     }
    ],
    "translation_ru": null,
@@ -1178,32 +1164,32 @@
   },
   {
    "theme": "b2-general-articles",
-   "kind": "fill_gap",
+   "kind": "pick_reply",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "To play Reinhardt well, you need ___ more than aim.",
-   "full": "To play Reinhardt well, you need patience more than aim.",
+   "sentence": "Any tips for playing Reinhardt?",
+   "full": "You need patience more than speed.",
    "options": [
     {
-     "text": "the patience",
+     "text": "You need the patience more than speed.",
      "right": false,
      "tag": "the-general",
      "ru": "О терпении вообще, как о качестве, артикль не нужен; the здесь — по привычке.",
      "en": "Patience as a general quality takes no article; the here is just a habit."
     },
     {
-     "text": "patience",
+     "text": "You need patience more than speed.",
      "right": true,
      "tag": null,
-     "ru": "Терпение вообще, как качество, — без артикля, так же как aim.",
-     "en": "Patience as a general quality takes no article, just like aim."
+     "ru": "Терпение и скорость здесь — вообще, как качества, поэтому без артикля.",
+     "en": "Patience and speed are general qualities here, so they take no article."
     },
     {
-     "text": "a patience",
+     "text": "You need patience more than the speed.",
      "right": false,
      "tag": "the-general",
-     "ru": "Patience — неисчисляемое, a с ним не ставят, а о качестве вообще говорят без артикля.",
-     "en": "Patience is uncountable, so it never takes a; as a general quality it takes no article."
+     "ru": "О скорости вообще артикль не нужен; the здесь — по привычке.",
+     "en": "Speed in general takes no article; the here is just a habit."
     }
    ],
    "translation_ru": null,
@@ -1236,7 +1222,7 @@
      "right": false,
      "tag": "no-article",
      "ru": "Перед coolest, «самый крутой», нужен the: the coolest hero.",
-     "en": "Coolest, the most cool, needs the: the coolest hero."
+     "en": "A superlative like coolest needs the: the coolest hero."
     }
    ],
    "translation_ru": null,
@@ -1248,28 +1234,28 @@
    "interest": "chatting",
    "contrast": false,
    "sentence": "You've started learning Korean?!",
-   "full": "Yes! I love K-pop, and Korean sounds so beautiful.",
+   "full": "Yes! I love K-pop, and Korean is such a beautiful language.",
    "options": [
     {
-     "text": "Yes! I love the K-pop, and Korean sounds so beautiful.",
+     "text": "Yes! I love the K-pop, and Korean is such a beautiful language.",
      "right": false,
      "tag": "the-general",
-     "ru": "О k-pop вообще, как о музыке, артикль не ставят; the здесь — по привычке.",
+     "ru": "О K-pop вообще, как о музыке, артикль не ставят; the здесь — по привычке.",
      "en": "K-pop as a kind of music takes no article; the here is just a habit."
     },
     {
-     "text": "Yes! I love K-pop, and Korean sounds so beautiful.",
+     "text": "Yes! I love K-pop, and Korean is such a beautiful language.",
      "right": true,
      "tag": null,
      "ru": "K-pop и корейский язык здесь — вообще, поэтому оба без артикля.",
      "en": "K-pop and the Korean language are general here, so both take no article."
     },
     {
-     "text": "Yes! I love K-pop, and the Korean sounds so beautiful.",
+     "text": "Yes! I love K-pop, and the Korean is such a beautiful language.",
      "right": false,
      "tag": "the-general",
-     "ru": "Названия языков идут без артикля, а the Korean звучало бы как «этот кореец».",
-     "en": "Languages take no article; the Korean would sound like a Korean person."
+     "ru": "Названия языков идут без артикля: Korean, а не the Korean.",
+     "en": "Names of languages take no article: Korean, not the Korean."
     }
    ],
    "translation_ru": null,
@@ -1277,28 +1263,28 @@
   },
   {
    "theme": "b2-general-articles",
-   "kind": "fill_gap",
+   "kind": "pick_sentence",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Sorry, I'm terrible at ___, so I can't help you with your homework.",
-   "full": "Sorry, I'm terrible at physics, so I can't help you with your homework.",
+   "sentence": "Как сказать: «Прости, в физике я полный ноль. Спроси Диму, он хорошо знает естественные науки»?",
+   "full": "Sorry, I'm terrible at physics. Ask Dima, he's good at science.",
    "options": [
     {
-     "text": "physics",
+     "text": "Sorry, I'm terrible at physics. Ask Dima, he's good at science.",
      "right": true,
      "tag": null,
-     "ru": "Физика как учебный предмет — без артикля: terrible at physics.",
-     "en": "Physics as a school subject takes no article: terrible at physics."
+     "ru": "Физика и наука здесь — вообще, как предметы, поэтому без артикля.",
+     "en": "Physics and science are general here, as subjects, so they take no article."
     },
     {
-     "text": "a physics",
+     "text": "Sorry, I'm terrible at physics. Ask Dima, he's good at the science.",
      "right": false,
      "tag": "the-general",
-     "ru": "Физику как предмет не считают по одному, поэтому a здесь не ставят.",
-     "en": "Physics as a subject cannot be counted, so a does not fit."
+     "ru": "О науке вообще артикль не нужен; the здесь — по привычке.",
+     "en": "Science in general takes no article; the here is just a habit."
     },
     {
-     "text": "the physics",
+     "text": "Sorry, I'm terrible at the physics. Ask Dima, he's good at science.",
      "right": false,
      "tag": "the-general",
      "ru": "Учебные предметы идут без артикля; the здесь — по привычке.",
@@ -1314,28 +1300,28 @@
    "interest": "general",
    "contrast": false,
    "sentence": "Why do you always walk to work?",
-   "full": "Walking is good for you, and honestly it's the fastest way to get there.",
+   "full": "Walking is good for you, and honestly it saves money.",
    "options": [
     {
-     "text": "The walking is good for you, and honestly it's the fastest way to get there.",
+     "text": "The walking is good for you, and honestly it saves money.",
      "right": false,
      "tag": "the-general",
      "ru": "О ходьбе вообще артикль не нужен; the здесь — по привычке.",
      "en": "Walking in general takes no article; the here is just a habit."
     },
     {
-     "text": "Walking is good for you, and honestly it's the fastest way to get there.",
+     "text": "Walking is good for you, and honestly it saves money.",
      "right": true,
      "tag": null,
-     "ru": "Ходьба вообще — без артикля, а самый быстрый путь один: the fastest way.",
-     "en": "Walking in general takes no article, and only one way is the fastest: the fastest way."
+     "ru": "Ходьба и деньги здесь — вообще, поэтому без артикля.",
+     "en": "Walking and money are general here, so they take no article."
     },
     {
-     "text": "Walking is good for you, and honestly it's fastest way to get there.",
+     "text": "Walking is good for you, and honestly it saves the money.",
      "right": false,
-     "tag": "no-article",
-     "ru": "Перед fastest, «самый быстрый», нужен the: the fastest way.",
-     "en": "Fastest, the most fast, needs the: the fastest way."
+     "tag": "the-general",
+     "ru": "О деньгах вообще артикль не нужен; the здесь — по привычке.",
+     "en": "Money in general takes no article; the here is just a habit."
     }
    ],
    "translation_ru": null,
