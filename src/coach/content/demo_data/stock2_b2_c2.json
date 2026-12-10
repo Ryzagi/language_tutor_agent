@@ -104,29 +104,29 @@
       "kind": "pick_sentence",
       "interest": "overwatch",
       "contrast": false,
-      "sentence": "Как сказать: «Если бы мы составили план, мы бы не проиграли вчера на Кингс Роу»?",
-      "full": "If we had made a plan, we wouldn't have lost on King's Row yesterday.",
+      "sentence": "Как сказать: «Если бы мы составили план, мы бы не ругались вчера на Кингс Роу»?",
+      "full": "If we had made a plan, we wouldn't have argued on King's Row yesterday.",
       "options": [
         {
-          "text": "If we would have made a plan, we wouldn't have lost on King's Row yesterday.",
+          "text": "If we would have made a plan, we wouldn't have argued on King's Row yesterday.",
           "right": false,
           "tag": "would-in-if",
           "ru": "Would не ставят в часть с if, хотя по-русски «бы» есть в обеих частях: had made.",
           "en": "Would does not go in the if part, although Russian has «бы» in both parts: had made."
         },
         {
-          "text": "If we had made a plan, we wouldn't have lost on King's Row yesterday.",
+          "text": "If we had made a plan, we wouldn't have argued on King's Row yesterday.",
           "right": true,
           "tag": null,
-          "ru": "Had made в части с if и wouldn't have lost в другой: вчерашний матч уже не переиграть.",
-          "en": "Had made in the if part and wouldn't have lost in the other: yesterday's match cannot be replayed."
+          "ru": "Had made в части с if и wouldn't have argued в другой: вчерашний матч уже прошёл.",
+          "en": "Had made in the if part and wouldn't have argued in the other: yesterday's match is over."
         },
         {
-          "text": "If we had made a plan, we wouldn't lose on King's Row yesterday.",
+          "text": "If we had made a plan, we wouldn't argue on King's Row yesterday.",
           "right": false,
           "tag": "mixed-tense",
-          "ru": "Матч был вчера, поэтому в результате нужно wouldn't have lost, а не wouldn't lose.",
-          "en": "The match was yesterday, so the result needs wouldn't have lost, not wouldn't lose."
+          "ru": "Ругались вчера, поэтому в результате нужно wouldn't have argued, а не wouldn't argue.",
+          "en": "The arguing was yesterday, so the result needs wouldn't have argued, not wouldn't argue."
         }
       ],
       "translation_ru": null,
@@ -137,29 +137,29 @@
       "kind": "fill_gap",
       "interest": "marvel_rivals",
       "contrast": false,
-      "sentence": "If I hadn't jumped in alone as Magik, we ___ that fight.",
-      "full": "If I hadn't jumped in alone as Magik, we wouldn't have lost that fight.",
+      "sentence": "If I ___ how much fun Jeff was, I would have tried him months ago.",
+      "full": "If I had known how much fun Jeff was, I would have tried him months ago.",
       "options": [
         {
-          "text": "hadn't lost",
-          "right": false,
-          "tag": "would-in-if",
-          "ru": "Hadn't + третья форма — для части с if; в результате нужно wouldn't have lost.",
-          "en": "Hadn't + past participle is for the if part; the result needs wouldn't have lost."
-        },
-        {
-          "text": "wouldn't lose",
+          "text": "have known",
           "right": false,
           "tag": "mixed-tense",
-          "ru": "Wouldn't lose — о настоящем, а тот бой уже прошёл: нужно wouldn't have lost.",
-          "en": "Wouldn't lose is about now, but that fight is over: it needs wouldn't have lost."
+          "ru": "Present Perfect не передаёт нереальное прошлое; в части с if нужно had known.",
+          "en": "The Present Perfect cannot show an unreal past; the if part needs had known."
         },
         {
-          "text": "wouldn't have lost",
+          "text": "would have known",
+          "right": false,
+          "tag": "would-in-if",
+          "ru": "Would не ставят в часть с if, хотя по-русски «бы» есть в обеих частях: had known.",
+          "en": "Would does not go in the if part, although Russian has «бы» in both parts: had known."
+        },
+        {
+          "text": "had known",
           "right": true,
           "tag": null,
-          "ru": "Бой уже проигран: результат в прошлом — wouldn't have + третья форма, wouldn't have lost.",
-          "en": "The fight is already lost: a past result takes wouldn't have + past participle, wouldn't have lost."
+          "ru": "Я этого не знал и долго не пробовал Джеффа, это уже прошлое: в части с if нужно had known.",
+          "en": "You did not know and did not try Jeff for months, which is past: the if part needs had known."
         }
       ],
       "translation_ru": null,
@@ -170,29 +170,29 @@
       "kind": "fill_gap",
       "interest": "chatting",
       "contrast": false,
-      "sentence": "Oops, wrong chat! If I ___ which chat I was in, I wouldn't have sent my shopping list to the whole team.",
-      "full": "Oops, wrong chat! If I had checked which chat I was in, I wouldn't have sent my shopping list to the whole team.",
+      "sentence": "Oops, wrong chat! If I ___ more carefully, I wouldn't have sent my shopping list to the whole team.",
+      "full": "Oops, wrong chat! If I had looked more carefully, I wouldn't have sent my shopping list to the whole team.",
       "options": [
         {
-          "text": "have checked",
+          "text": "have looked",
           "right": false,
           "tag": "mixed-tense",
-          "ru": "Present Perfect не передаёт нереальное прошлое; в части с if нужно had checked.",
-          "en": "The Present Perfect cannot show an unreal past; the if part needs had checked."
+          "ru": "Present Perfect не передаёт нереальное прошлое; в части с if нужно had looked.",
+          "en": "The Present Perfect cannot show an unreal past; the if part needs had looked."
         },
         {
-          "text": "had checked",
+          "text": "had looked",
           "right": true,
           "tag": null,
-          "ru": "Список уже ушёл не туда: в части с if о прошлом нужно had + третья форма, had checked.",
-          "en": "The list has already gone to the wrong chat: the if part about the past takes had checked."
+          "ru": "Список уже ушёл не туда: в части с if о прошлом нужно had + третья форма, had looked.",
+          "en": "The list has already gone to the wrong chat: the if part about the past takes had looked."
         },
         {
-          "text": "would have checked",
+          "text": "would have looked",
           "right": false,
           "tag": "would-in-if",
-          "ru": "Would не ставят в часть с if, хотя по-русски «бы» есть в обеих частях: had checked.",
-          "en": "Would does not go in the if part, although Russian has «бы» in both parts: had checked."
+          "ru": "Would не ставят в часть с if, хотя по-русски «бы» есть в обеих частях: had looked.",
+          "en": "Would does not go in the if part, although Russian has «бы» in both parts: had looked."
         }
       ],
       "translation_ru": null,
@@ -203,7 +203,7 @@
       "kind": "pick_reply",
       "interest": "chatting",
       "contrast": false,
-      "sentence": "You missed Dasha's stream last night! She played for six hours.",
+      "sentence": "You missed the end of Dasha's stream last night! She played for six hours.",
       "full": "I know! If my internet hadn't died at nine, I would have stayed till the end.",
       "options": [
         {
@@ -408,29 +408,29 @@
       "kind": "pick_reply",
       "interest": "marvel_rivals",
       "contrast": false,
-      "sentence": "So close! We lost the last fight by a second.",
-      "full": "If only I hadn't wasted my ult on their Groot!",
+      "sentence": "Your Groot is amazing! Why don't you play ranked with us?",
+      "full": "If only I had the time! I work until nine most days.",
       "options": [
         {
-          "text": "If only I wouldn't have wasted my ult on their Groot!",
-          "right": false,
-          "tag": "would-in-if",
-          "ru": "Would после if only о прошлом не ставят, как и в части с if: нужно hadn't wasted.",
-          "en": "Would does not follow if only about the past, just as in an if part: use hadn't wasted."
-        },
-        {
-          "text": "If only I hadn't wasted my ult on their Groot!",
-          "right": true,
-          "tag": null,
-          "ru": "If only + had + третья форма — сожаление о прошлом, как I wish, только эмоциональнее: ульта уже потрачена.",
-          "en": "If only + had + past participle is a regret about the past, like I wish but stronger: the ult is already wasted."
-        },
-        {
-          "text": "If only I haven't wasted my ult on their Groot!",
+          "text": "If only I will have the time! I work until nine most days.",
           "right": false,
           "tag": "wish-present",
-          "ru": "Have + третья форма после if only не ставят; о прошлом, которое не изменить, нужно hadn't wasted.",
-          "en": "If only does not take have + past participle; for a past you cannot change, use hadn't wasted."
+          "ru": "Will после if only не ставят: о том, чего нет сейчас, говорит прошедшая форма had.",
+          "en": "Will does not follow if only; the past form had shows what is missing now."
+        },
+        {
+          "text": "If only I had the time! I work until nine most days.",
+          "right": true,
+          "tag": null,
+          "ru": "If only + прошедшая форма — о том, чего хочется сейчас, но нет: времени нет, отсюда had.",
+          "en": "If only + a past form is about something you want now but do not have: there is no time, so had."
+        },
+        {
+          "text": "If only I have the time! I work until nine most days.",
+          "right": false,
+          "tag": "wish-present",
+          "ru": "После if only о настоящем нужна прошедшая форма had, а не have: времени нет сейчас.",
+          "en": "If only about now takes the past form had, not have: the time is missing now."
         }
       ],
       "translation_ru": null,
@@ -507,29 +507,29 @@
       "kind": "fill_gap",
       "interest": "general",
       "contrast": false,
-      "sentence": "If only we ___ the tickets earlier! Now they cost twice as much.",
-      "full": "If only we had bought the tickets earlier! Now they cost twice as much.",
+      "sentence": "I wish I ___ closer to the office. I spend two hours a day on the metro.",
+      "full": "I wish I lived closer to the office. I spend two hours a day on the metro.",
       "options": [
         {
-          "text": "had bought",
+          "text": "lived",
           "right": true,
           "tag": null,
-          "ru": "Билеты не купили вовремя, это уже прошлое: if only + had + третья форма, had bought.",
-          "en": "The tickets were not bought in time, which is past: if only + had + past participle, had bought."
+          "ru": "Живу далеко сейчас, а хочется иначе: wish + прошедшая форма, lived.",
+          "en": "You live far away now and want it to be different: wish + the past form, lived."
         },
         {
-          "text": "would have bought",
-          "right": false,
-          "tag": "would-in-if",
-          "ru": "Would после if only о прошлом не ставят, как и в части с if: нужно had bought.",
-          "en": "Would does not follow if only about the past, just as in an if part: use had bought."
-        },
-        {
-          "text": "have bought",
+          "text": "would live",
           "right": false,
           "tag": "wish-present",
-          "ru": "Have + третья форма после if only не ставят; о прошлом, которое не изменить, нужно had bought.",
-          "en": "If only does not take have + past participle; for a past you cannot change, use had bought."
+          "ru": "Would после wish о себе не ставят: о том, что есть сейчас, говорит прошедшая форма lived.",
+          "en": "Would does not follow wish about yourself: the past form lived is about now."
+        },
+        {
+          "text": "live",
+          "right": false,
+          "tag": "wish-present",
+          "ru": "После wish о настоящем нужна прошедшая форма lived; русское «хотел бы жить» тянет к настоящему времени.",
+          "en": "A wish about now takes the past form lived; the Russian «хотел бы жить» pulls towards the present."
         }
       ],
       "translation_ru": null,
@@ -613,8 +613,8 @@
       "kind": "fill_gap",
       "interest": "overwatch",
       "contrast": false,
-      "sentence": "Never in all my years of casting Overwatch ___ a comeback like that!",
-      "full": "Never in all my years of casting Overwatch have I seen a comeback like that!",
+      "sentence": "Never in all my years of commentating on Overwatch ___ a comeback like that!",
+      "full": "Never in all my years of commentating on Overwatch have I seen a comeback like that!",
       "options": [
         {
           "text": "I have seen",
@@ -687,24 +687,24 @@
       "interest": "marvel_rivals",
       "contrast": false,
       "sentence": "Why were you all screaming in voice chat?",
-      "full": "Little did we know their Jeff was hiding behind us the whole time.",
+      "full": "We thought we were safe. Little did we know their Jeff was hiding right behind us.",
       "options": [
         {
-          "text": "Little did we know their Jeff was hiding behind us the whole time.",
+          "text": "We thought we were safe. Little did we know their Jeff was hiding right behind us.",
           "right": true,
           "tag": null,
           "ru": "Little в начале значит «и не подозревали», дальше порядок как в вопросе: did we know.",
           "en": "Little at the start means «had no idea», and question order follows: did we know."
         },
         {
-          "text": "Little did we knew their Jeff was hiding behind us the whole time.",
+          "text": "We thought we were safe. Little did we knew their Jeff was hiding right behind us.",
           "right": false,
           "tag": "did-past",
           "ru": "После did глагол не ставят в прошедшую форму: did we knew — двойное прошедшее.",
           "en": "After did, the verb never takes a past form; did we knew is a double past."
         },
         {
-          "text": "Little we knew their Jeff was hiding behind us the whole time.",
+          "text": "We thought we were safe. Little we knew their Jeff was hiding right behind us.",
           "right": false,
           "tag": "no-inversion",
           "ru": "После little в начале нужен порядок как в вопросе: did we know.",
@@ -719,36 +719,36 @@
       "kind": "pick_reply",
       "interest": "chatting",
       "contrast": false,
-      "sentence": "How was your first week at the new job?",
-      "full": "Tiring! Not once did I leave the office before eight last week.",
+      "sentence": "Back from Sochi? How was it?",
+      "full": "Rainy! Not once did we see the sun the whole time we were there.",
       "options": [
         {
-          "text": "Tiring! Not once I left the office before eight last week.",
+          "text": "Rainy! Not once we saw the sun the whole time we were there.",
           "right": false,
           "tag": "no-inversion",
-          "ru": "Фраза начинается с not once, поэтому нужен вопросительный порядок: did I leave.",
-          "en": "The sentence starts with not once, so it needs question order: did I leave."
+          "ru": "Фраза начинается с not once, поэтому нужен вопросительный порядок: did we see.",
+          "en": "The sentence starts with not once, so it needs question order: did we see."
         },
         {
-          "text": "Tiring! Not once have I left the office before eight last week.",
+          "text": "Rainy! Not once have we seen the sun the whole time we were there.",
           "right": false,
           "tag": "pp-past-time",
-          "ru": "Last week — законченное время, Present Perfect с ним не ставят: did I leave.",
-          "en": "Last week is a finished time, so not the Present Perfect: did I leave."
+          "ru": "Поездка уже закончилась (we were there), это законченное время: did we see, а не have we seen.",
+          "en": "The trip is over (we were there), a finished time: did we see, not have we seen."
         },
         {
-          "text": "Tiring! Not once did I leave the office before eight last week.",
+          "text": "Rainy! Not once did we see the sun the whole time we were there.",
           "right": true,
           "tag": null,
-          "ru": "После not once («ни разу») порядок слов как в вопросе: did I, а leave в базовой форме.",
-          "en": "After not once the word order is like a question: did I, with leave in the base form."
+          "ru": "После not once («ни разу») порядок слов как в вопросе: did we, а see в базовой форме.",
+          "en": "After not once the word order is like a question: did we, with see in the base form."
         },
         {
-          "text": "Tiring! Not once did I left the office before eight last week.",
+          "text": "Rainy! Not once did we saw the sun the whole time we were there.",
           "right": false,
           "tag": "did-past",
-          "ru": "После did глагол в базовой форме: leave, а не left.",
-          "en": "After did the verb is in the base form: leave, not left."
+          "ru": "После did глагол в базовой форме: see, а не saw.",
+          "en": "After did the verb is in the base form: see, not saw."
         }
       ],
       "translation_ru": null,
@@ -905,29 +905,29 @@
       "kind": "fill_gap",
       "interest": "overwatch",
       "contrast": false,
-      "sentence": "If our tank ___ so stubborn, he would have switched heroes in yesterday's match.",
-      "full": "If our tank weren't so stubborn, he would have switched heroes in yesterday's match.",
+      "sentence": "If our tank ___ how to play Winston, he would have switched to him in yesterday's match.",
+      "full": "If our tank knew how to play Winston, he would have switched to him in yesterday's match.",
       "options": [
         {
-          "text": "weren't",
+          "text": "knew",
           "right": true,
           "tag": null,
-          "ru": "Упрямство — черта и сейчас (weren't), а сменить героя можно было вчера (would have switched).",
-          "en": "Stubbornness is a present trait (weren't), and the switch could have happened yesterday (would have switched)."
+          "ru": "Играть за Уинстона он не умеет и сейчас (knew), а сменить героя можно было вчера (would have switched).",
+          "en": "He still cannot play Winston (knew), and the switch could have happened yesterday (would have switched)."
         },
         {
-          "text": "wouldn't be",
+          "text": "would know",
           "right": false,
           "tag": "would-in-if",
-          "ru": "Would не ставят в часть с if: русское «если бы он не был» передаётся через weren't.",
-          "en": "Would does not go in the if part: the Russian «если бы он не был» becomes weren't."
+          "ru": "Would не ставят в часть с if: русское «если бы он умел» передаётся через knew.",
+          "en": "Would does not go in the if part: the Russian «если бы он умел» becomes knew."
         },
         {
-          "text": "isn't",
+          "text": "knows",
           "right": false,
           "tag": "mixed-tense",
-          "ru": "Isn't — реальное настоящее, а условие нереальное: танк как раз упрямый, нужно weren't.",
-          "en": "Isn't is a real present, but the condition is unreal: the tank is stubborn, so weren't is needed."
+          "ru": "Knows — реальное настоящее, а условие нереальное: за Уинстона он играть не умеет, нужно knew.",
+          "en": "Knows is a real present, but the condition is unreal: he cannot play Winston, so knew is needed."
         }
       ],
       "translation_ru": null,
@@ -938,8 +938,8 @@
       "kind": "fill_gap",
       "interest": "overwatch",
       "contrast": false,
-      "sentence": "If Leo weren't so shy, he ___ up when he saw their Sombra yesterday.",
-      "full": "If Leo weren't so shy, he would have spoken up when he saw their Sombra yesterday.",
+      "sentence": "If Leo had a mic, he ___ up when he saw their Sombra yesterday.",
+      "full": "If Leo had a mic, he would have spoken up when he saw their Sombra yesterday.",
       "options": [
         {
           "text": "would speak",
@@ -959,8 +959,8 @@
           "text": "would have spoken",
           "right": true,
           "tag": null,
-          "ru": "Стеснительность — черта и сейчас (weren't), а Сомбру он видел вчера: would have spoken.",
-          "en": "Shyness is a present trait (weren't), and he saw the Sombra yesterday: would have spoken."
+          "ru": "Микрофона у Лео нет и сейчас (had), а Сомбру он видел вчера: would have spoken.",
+          "en": "Leo still has no mic (had), and he saw the Sombra yesterday: would have spoken."
         }
       ],
       "translation_ru": null,
@@ -1044,7 +1044,7 @@
       "kind": "pick_sentence",
       "interest": "chatting",
       "contrast": false,
-      "sentence": "Как сказать: «Если бы я не спал так крепко, я бы проснулся к нашему созвону сегодня утром»?",
+      "sentence": "Как сказать: «Если бы у меня не было такого крепкого сна, я бы проснулся к нашему созвону сегодня утром»?",
       "full": "If I weren't such a heavy sleeper, I would have woken up for our call this morning.",
       "options": [
         {
@@ -1444,8 +1444,8 @@
           "text": "I suggest Misha to play mid in tomorrow's final.",
           "right": false,
           "tag": "to-after-enjoy",
-          "ru": "Русский инфинитив тянет к to, но suggest не сочетается с «кого-то + to»: нужно suggest that Misha play.",
-          "en": "The Russian infinitive pulls towards to, but suggest never takes someone + to: suggest that Misha play."
+          "ru": "Suggest не строится, как want или ask, с «кого-то + to»: нужно suggest that Misha play.",
+          "en": "Suggest does not work like want or ask with someone + to: it needs suggest that Misha play."
         },
         {
           "text": "I suggest that Misha play mid in tomorrow's final.",
@@ -1463,7 +1463,7 @@
       "kind": "pick_reply",
       "interest": "lol",
       "contrast": false,
-      "sentence": "Our ADC and our support are both ill, and the semi-final is tomorrow.",
+      "sentence": "Two of our players are ill, and our League semi-final is tomorrow.",
       "full": "Then we should insist that the match be postponed.",
       "options": [
         {
@@ -1484,8 +1484,8 @@
           "text": "Then we should insist the match to be postponed.",
           "right": false,
           "tag": "to-after-enjoy",
-          "ru": "Русский инфинитив тянет к to, но insist не сочетается с «что-то + to»: нужно insist that the match be postponed.",
-          "en": "The Russian infinitive pulls towards to, but insist never takes an object + to: insist that the match be postponed."
+          "ru": "Insist не строится, как want или ask, с «что-то + to»: нужно insist that the match be postponed.",
+          "en": "Insist does not work like want or ask with an object + to: it needs insist that the match be postponed."
         },
         {
           "text": "Then we should insist that the match postponed.",
@@ -1569,36 +1569,36 @@
       "kind": "pick_reply",
       "interest": "marvel_rivals",
       "contrast": false,
-      "sentence": "Why is our whole team writing to the cup admins?",
-      "full": "We're demanding that Jeff the Land Shark be allowed in the final.",
+      "sentence": "A lot of teams said our Marvel Rivals final started too late in the evening.",
+      "full": "Then I'll propose that next year's final be held in the afternoon.",
       "options": [
         {
-          "text": "We're demanding that Jeff the Land Shark would be allowed in the final.",
+          "text": "Then I'll propose that next year's final were held in the afternoon.",
           "right": false,
           "tag": "should-subj",
-          "ru": "После demand that would не ставят, хотя русское «чтобы» похоже на «бы»: нужна базовая форма be.",
-          "en": "Would does not follow demand that, even though Russian «чтобы» looks like «бы»: use the base form be."
+          "ru": "Were — форма для wish и нереального if, а после propose that нужна базовая форма be.",
+          "en": "Were belongs after wish and in an unreal if; propose that needs the base form be."
         },
         {
-          "text": "We're demanding that Jeff the Land Shark allowed in the final.",
+          "text": "Then I'll propose that next year's final held in the afternoon.",
           "right": false,
           "tag": "passive-no-be",
-          "ru": "Разрешают админы, а не Джефф, поэтому нужен пассив с be: be allowed.",
-          "en": "The admins do the allowing, not Jeff, so the passive needs be: be allowed."
+          "ru": "Финал проводят люди, а не он сам себя, поэтому нужен пассив с be: be held.",
+          "en": "People hold the final, it does not hold itself, so the passive needs be: be held."
         },
         {
-          "text": "We're demanding Jeff the Land Shark to be allowed in the final.",
+          "text": "Then I'll propose next year's final to be held in the afternoon.",
           "right": false,
           "tag": "to-after-enjoy",
-          "ru": "После demand не ставят «кого-то + to»: нужно demanding that Jeff be allowed.",
-          "en": "Demand does not take someone + to: it needs demanding that Jeff be allowed."
+          "ru": "Propose не строится, как want или ask, с «что-то + to»: нужно propose that the final be held.",
+          "en": "Propose does not work like want or ask with an object + to: it needs propose that the final be held."
         },
         {
-          "text": "We're demanding that Jeff the Land Shark be allowed in the final.",
+          "text": "Then I'll propose that next year's final be held in the afternoon.",
           "right": true,
           "tag": null,
-          "ru": "После demand that — базовая форма для всех лиц, в пассиве be allowed.",
-          "en": "After demand that the base form is used for every subject: in the passive, be allowed."
+          "ru": "После propose that — базовая форма для всех лиц, в пассиве be held: финал проводят организаторы.",
+          "en": "After propose that the base form is used for every subject: in the passive, be held."
         }
       ],
       "translation_ru": null,
