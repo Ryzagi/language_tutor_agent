@@ -72,7 +72,10 @@ SERIES_INTERESTS: dict[str, dict[str, int]] = {
     "stock2": {"lol": 2, "overwatch": 2, "marvel_rivals": 1, "chatting": 2, "general": 1},
     "stock3": {"lol": 1, "overwatch": 1, "marvel_rivals": 2, "chatting": 1, "general": 3},
 }
-WHOLE_SERIES = {"stock2"}  # the series whose files are all in the pack; one being written is added when it is merged
+WHOLE_SERIES = {
+    "stock2",
+    "stock3",
+}  # the series whose files are all in the pack; one being written is added when it is merged
 # The themes whose writers' tags cannot give each wrong option of a starter exercise a tag of its own, and the tags of
 # easier themes their starter exercises borrow for it, each a real mistake in its sentence (a stock exercise may borrow
 # them too): a2-comparatives and a2-time-prepositions have one tag for two wrong options, b1-verb-patterns,
