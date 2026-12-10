@@ -23,11 +23,11 @@
      "en": "This was true while you shared a computer, but not now: used to take."
     },
     {
-     "text": "have taken",
+     "text": "used to taking",
      "right": false,
-     "tag": "pp-past-time",
-     "ru": "When we shared a computer — законченное время, Present Perfect с ним не ставят.",
-     "en": "When we shared a computer is a finished time, so the Present Perfect does not fit."
+     "tag": "used-to-now",
+     "ru": "После used to о прошлой привычке идёт простая форма глагола, а не -ing: used to take.",
+     "en": "Used to for a past habit takes the base form, not -ing: used to take."
     }
    ],
    "translation_ru": null,
@@ -56,18 +56,11 @@
      "en": "In a statement about the past the form is used to, with -d."
     },
     {
-     "text": "No, I used to be a mid player, but last year I switch to support.",
-     "right": false,
-     "tag": "past-form",
-     "ru": "Last year — прошлое, поэтому нужна форма прошедшего времени: switched.",
-     "en": "Last year is in the past, so the verb needs its past form: switched."
-    },
-    {
      "text": "No, I used to be a mid player, but last year I switched to support.",
      "right": true,
      "tag": null,
-     "ru": "Раньше играл на миде, а теперь нет: used to be; а роль сменил в прошлом году: switched.",
-     "en": "You played mid before but not now: used to be; the switch was last year: switched."
+     "ru": "Раньше ты играл на миде, а теперь нет: used to be a mid player.",
+     "en": "You played mid before but not now: used to be a mid player."
     }
    ],
    "translation_ru": null,
@@ -115,11 +108,11 @@
    "full": "Sasha and I used to play Overwatch every evening, but last year I started a new job.",
    "options": [
     {
-     "text": "Sasha and I used to play Overwatch every evening, but last year I start a new job.",
+     "text": "Sasha and I used to playing Overwatch every evening, but last year I started a new job.",
      "right": false,
-     "tag": "past-form",
-     "ru": "Last year — прошлое, поэтому нужна форма прошедшего времени: started, а не start.",
-     "en": "Last year is in the past, so the verb needs its past form: started, not start."
+     "tag": "used-to-now",
+     "ru": "После used to о прошлой привычке идёт простая форма глагола, а не -ing: used to play.",
+     "en": "Used to for a past habit takes the base form, not -ing: used to play."
     },
     {
      "text": "Sasha and I use to play Overwatch every evening, but last year I started a new job.",
@@ -132,15 +125,8 @@
      "text": "Sasha and I used to play Overwatch every evening, but last year I started a new job.",
      "right": true,
      "tag": null,
-     "ru": "Привычка была раньше, а теперь её нет: used to play; работа — одно событие в прошлом году: started.",
-     "en": "A habit that is gone now: used to play; the new job is one event last year: started."
-    },
-    {
-     "text": "Sasha and I used to play Overwatch every evening, but last year I have started a new job.",
-     "right": false,
-     "tag": "pp-past-time",
-     "ru": "Last year — законченное время, Present Perfect с ним не ставят: started.",
-     "en": "Last year is a finished time, so the Present Perfect does not fit: started."
+     "ru": "Раньше вы играли каждый вечер, а теперь нет: used to play.",
+     "en": "You played every evening before, but not now: used to play."
     }
    ],
    "translation_ru": null,
@@ -155,11 +141,11 @@
    "full": "When I was new to the game, I used to think Strategists were boring, but now I only play Mantis.",
    "options": [
     {
-     "text": "have thought",
+     "text": "was used to think",
      "right": false,
-     "tag": "pp-past-time",
-     "ru": "When I was new to the game — законченное время, Present Perfect с ним не ставят.",
-     "en": "When I was new to the game is a finished time, so the Present Perfect does not fit."
+     "tag": "used-to-now",
+     "ru": "Was used to — это «привык к», и после него не ставят простую форму; «раньше думал» — used to think.",
+     "en": "Was used to means was familiar with and does not take the base form; thought before is used to think."
     },
     {
      "text": "use to think",
@@ -202,11 +188,11 @@
      "en": "In a statement about the past the form is used to, with -d."
     },
     {
-     "text": "have called",
+     "text": "were used to call",
      "right": false,
-     "tag": "pp-past-time",
-     "ru": "Время до общего чата закончилось, поэтому Present Perfect здесь не ставят.",
-     "en": "The time before the group chat is over, so the Present Perfect does not fit."
+     "tag": "used-to-now",
+     "ru": "Were used to — это «привыкли к», а здесь «раньше звонили»: used to call.",
+     "en": "Were used to means were familiar with; here you mean you did it before: used to call."
     }
    ],
    "translation_ru": null,
@@ -221,25 +207,18 @@
    "full": "I started last month. I didn't use to like them at all.",
    "options": [
     {
-     "text": "I have started last month. I didn't use to like them at all.",
+     "text": "I started last month. I wasn't used to like them at all.",
      "right": false,
-     "tag": "pp-past-time",
-     "ru": "Last month — законченное время, Present Perfect с ним не ставят: started.",
-     "en": "Last month is a finished time, so the Present Perfect does not fit: started."
+     "tag": "used-to-now",
+     "ru": "Wasn't used to — это «не привык к», и после него не ставят простую форму; «раньше не нравились» — didn't use to like.",
+     "en": "Wasn't used to means wasn't familiar with and does not take the base form; for not before, say didn't use to like."
     },
     {
      "text": "I started last month. I didn't use to like them at all.",
      "right": true,
      "tag": null,
-     "ru": "Раньше не нравились, а теперь нравятся: didn't use to like; а начал ты в прошлом месяце: started.",
-     "en": "You didn't like them before, but now you do: didn't use to like; you began last month: started."
-    },
-    {
-     "text": "I start last month. I didn't use to like them at all.",
-     "right": false,
-     "tag": "past-form",
-     "ru": "Last month — прошлое, поэтому нужна форма прошедшего времени: started.",
-     "en": "Last month is in the past, so the verb needs its past form: started."
+     "ru": "Раньше они тебе не нравились, а теперь нравятся: didn't use to like.",
+     "en": "You didn't like them before, but now you do: didn't use to like."
     },
     {
      "text": "I started last month. I don't use to like them at all.",
@@ -308,13 +287,6 @@
      "en": "Avoid is followed by -ing, not to + verb: it would be avoids playing."
     },
     {
-     "text": "used",
-     "right": false,
-     "tag": "used-to-now",
-     "ru": "These days — это сейчас, а used to говорит только о прошлом.",
-     "en": "These days means now, but used to is only about the past."
-    },
-    {
      "text": "refuses",
      "right": true,
      "tag": null,
@@ -374,11 +346,11 @@
    "full": "Last night, after three losses on King's Row, we decided to take a break.",
    "options": [
     {
-     "text": "decide to take",
+     "text": "decided take",
      "right": false,
-     "tag": "past-form",
-     "ru": "Last night — прошлое, поэтому нужна форма прошедшего времени: decided.",
-     "en": "Last night is in the past, so the verb needs its past form: decided."
+     "tag": "to-after-enjoy",
+     "ru": "Между decided и следующим глаголом нужна частица to: decided to take.",
+     "en": "Decided needs to before the next verb: decided to take."
     },
     {
      "text": "decided to take",
@@ -421,18 +393,11 @@
      "en": "The Russian infinitive pulls toward to, but avoid takes -ing: avoids using."
     },
     {
-     "text": "Lev avoids using his mic, so yesterday we type in the chat for the whole match.",
-     "right": false,
-     "tag": "past-form",
-     "ru": "Yesterday — прошлое, поэтому нужна форма прошедшего времени: typed.",
-     "en": "Yesterday is in the past, so the verb needs its past form: typed."
-    },
-    {
      "text": "Lev avoids using his mic, so yesterday we typed in the chat for the whole match.",
      "right": true,
      "tag": null,
-     "ru": "После avoid идёт -ing: avoids using; а переписывались вы вчера: typed.",
-     "en": "Avoid is followed by -ing: avoids using; the typing was yesterday: typed."
+     "ru": "После avoid идёт -ing: avoids using, с -s после he.",
+     "en": "Avoid is followed by -ing: avoids using, with -s for he."
     }
    ],
    "translation_ru": null,
@@ -476,29 +441,29 @@
    "kind": "fill_gap",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Yesterday I ___ me the photos from our trip.",
-   "full": "Yesterday I asked Ivan to send me the photos from our trip.",
+   "sentence": "I hope ___ you all at Lena's party on Saturday!",
+   "full": "I hope to see you all at Lena's party on Saturday!",
    "options": [
     {
-     "text": "asked Ivan to send",
-     "right": true,
-     "tag": null,
-     "ru": "Ask + кто-то + to + глагол: asked Ivan to send — попросил Ивана прислать.",
-     "en": "Ask + person + to + verb: asked Ivan to send."
-    },
-    {
-     "text": "asked Ivan send",
+     "text": "seeing",
      "right": false,
      "tag": "to-after-enjoy",
-     "ru": "Между asked Ivan и следующим глаголом нужна частица to: asked Ivan to send.",
-     "en": "Asked Ivan needs to before the next verb: asked Ivan to send."
+     "ru": "После hope не ставят -ing, нужно to + глагол: hope to see.",
+     "en": "Hope does not take -ing; it needs to + verb: hope to see."
     },
     {
-     "text": "ask Ivan to send",
+     "text": "see",
      "right": false,
-     "tag": "past-form",
-     "ru": "Yesterday — прошлое, поэтому нужна форма прошедшего времени: asked.",
-     "en": "Yesterday is in the past, so the verb needs its past form: asked."
+     "tag": "to-after-enjoy",
+     "ru": "Между hope и следующим глаголом нужна частица to: hope to see.",
+     "en": "Hope needs to before the next verb: hope to see."
+    },
+    {
+     "text": "to see",
+     "right": true,
+     "tag": null,
+     "ru": "После hope идёт to + глагол: hope to see — надеюсь увидеть.",
+     "en": "Hope is followed by to + verb: hope to see."
     }
    ],
    "translation_ru": null,
@@ -527,13 +492,6 @@
      "en": "Consider is followed by -ing, not to + verb: it would be considered calling."
     },
     {
-     "text": "used",
-     "right": false,
-     "tag": "used-to-now",
-     "ru": "Used to — о том, что повторялось много раз, а last night — один вечер.",
-     "en": "Used to is for things repeated many times; last night is one evening."
-    },
-    {
      "text": "promise",
      "right": false,
      "tag": "past-form",
@@ -553,18 +511,18 @@
    "full": "Grandpa enjoys fixing old radios, so last weekend I brought him one.",
    "options": [
     {
-     "text": "Grandpa enjoy fixing old radios, so last weekend I brought him one.",
+     "text": "Grandpa enjoys fix old radios, so last weekend I brought him one.",
      "right": false,
-     "tag": "no-third-s",
-     "ru": "Grandpa — это he, поэтому к глаголу нужно -s: enjoys.",
-     "en": "Grandpa is he, so the verb needs -s: enjoys."
+     "tag": "to-after-enjoy",
+     "ru": "После enjoy глагол не стоит в простой форме, нужно -ing: enjoys fixing.",
+     "en": "Enjoy cannot take the base form of a verb; it needs -ing: enjoys fixing."
     },
     {
      "text": "Grandpa enjoys fixing old radios, so last weekend I brought him one.",
      "right": true,
      "tag": null,
-     "ru": "После enjoy идёт -ing: enjoys fixing; а привёз ты его в прошлые выходные: brought.",
-     "en": "Enjoy is followed by -ing: enjoys fixing; the visit was last weekend: brought."
+     "ru": "После enjoy идёт -ing: enjoys fixing — любит чинить.",
+     "en": "Enjoy is followed by -ing: enjoys fixing."
     },
     {
      "text": "Grandpa enjoys to fix old radios, so last weekend I brought him one.",
@@ -572,13 +530,6 @@
      "tag": "to-after-enjoy",
      "ru": "Русское «любит чинить» тянет к to, но после enjoy нужно -ing: enjoys fixing.",
      "en": "The Russian infinitive pulls toward to, but enjoy takes -ing: enjoys fixing."
-    },
-    {
-     "text": "Grandpa enjoys fixing old radios, so last weekend I bring him one.",
-     "right": false,
-     "tag": "past-form",
-     "ru": "Last weekend — прошлое, поэтому нужна форма прошедшего времени: brought, а не bring.",
-     "en": "Last weekend is in the past, so the verb needs its past form: brought, not bring."
     }
    ],
    "translation_ru": null,
@@ -607,11 +558,11 @@
      "en": "The Russian dash stands for the verb, but English needs is: my brother is the guy."
     },
     {
-     "text": "My brother is the guy who only play Teemo.",
+     "text": "My brother is the guy what only plays Teemo.",
      "right": false,
-     "tag": "no-third-s",
-     "ru": "Who здесь заменяет the guy, то есть he, поэтому plays с -s.",
-     "en": "Who stands for the guy, he, so plays takes -s."
+     "tag": "what-for-which",
+     "ru": "What не ставят после существительного; о человеке говорят who.",
+     "en": "What does not follow a noun; for a person, use who."
     },
     {
      "text": "My brother is the guy which only plays Teemo.",
@@ -643,15 +594,15 @@
      "text": "that works",
      "right": true,
      "tag": null,
-     "ru": "That — о вещах: a build that works; глагол с -s, ведь сборка одна.",
-     "en": "That works for things: a build that works, with -s for one build."
+     "ru": "That — о вещах: a build that works.",
+     "en": "That works for things: a build that works."
     },
     {
-     "text": "that work",
+     "text": "who works",
      "right": false,
-     "tag": "no-third-s",
-     "ru": "That здесь заменяет a build, то есть it, поэтому works с -s.",
-     "en": "That stands for a build, it, so works takes -s."
+     "tag": "what-for-which",
+     "ru": "Who — о людях, а сборка — вещь: нужно that или which.",
+     "en": "Who is for people, and a build is a thing: use that or which."
     }
    ],
    "translation_ru": null,
@@ -699,11 +650,11 @@
    "full": "King's Row. It's a map that works for almost every hero.",
    "options": [
     {
-     "text": "King's Row. It's a map that work for almost every hero.",
+     "text": "King's Row. It's a map what works for almost every hero.",
      "right": false,
-     "tag": "no-third-s",
-     "ru": "That здесь заменяет a map, то есть it, поэтому works с -s.",
-     "en": "That stands for a map, it, so works takes -s."
+     "tag": "what-for-which",
+     "ru": "What не ставят после существительного; после map нужно that или which.",
+     "en": "What does not follow a noun; after map, use that or which."
     },
     {
      "text": "King's Row. It's a map who works for almost every hero.",
@@ -716,8 +667,8 @@
      "text": "King's Row. It's a map that works for almost every hero.",
      "right": true,
      "tag": null,
-     "ru": "That — о вещах: a map that works; глагол с -s, ведь карта одна.",
-     "en": "That works for things: a map that works, with -s for one map."
+     "ru": "That — о вещах: a map that works.",
+     "en": "That works for things: a map that works."
     }
    ],
    "translation_ru": null,
@@ -772,11 +723,18 @@
    "full": "A friend who studies photography.",
    "options": [
     {
+     "text": "A friend what studies photography.",
+     "right": false,
+     "tag": "what-for-which",
+     "ru": "What не ставят после существительного; о человеке говорят who.",
+     "en": "What does not follow a noun; for a person, use who."
+    },
+    {
      "text": "A friend who studies photography.",
      "right": true,
      "tag": null,
-     "ru": "Who — о людях: a friend who studies; глагол с -s, ведь друг один.",
-     "en": "Who is for people: a friend who studies, with -s for one friend."
+     "ru": "Who — о людях: a friend who studies.",
+     "en": "Who is for people: a friend who studies."
     },
     {
      "text": "A friend which studies photography.",
@@ -784,13 +742,6 @@
      "tag": "what-for-which",
      "ru": "Which — о вещах, а друг — человек, поэтому who.",
      "en": "Which is for things, and a friend is a person, so who."
-    },
-    {
-     "text": "A friend who study photography.",
-     "right": false,
-     "tag": "no-third-s",
-     "ru": "Who здесь заменяет a friend, то есть he или she, поэтому studies с -s.",
-     "en": "Who stands for a friend, he or she, so studies takes -s."
     }
    ],
    "translation_ru": null,
@@ -845,18 +796,18 @@
      "en": "Who is for people, and a bakery is a place, a thing: use that or which."
     },
     {
-     "text": "that open",
-     "right": false,
-     "tag": "no-third-s",
-     "ru": "That здесь заменяет the bakery, то есть it, поэтому opens с -s.",
-     "en": "That stands for the bakery, it, so opens takes -s."
-    },
-    {
      "text": "that opens",
      "right": true,
      "tag": null,
-     "ru": "That — о вещах: the bakery that opens; глагол с -s, ведь пекарня одна.",
-     "en": "That works for things: the bakery that opens, with -s for one bakery."
+     "ru": "That — о вещах: the bakery that opens.",
+     "en": "That works for things: the bakery that opens."
+    },
+    {
+     "text": "what opens",
+     "right": false,
+     "tag": "what-for-which",
+     "ru": "What не ставят после существительного; после bakery нужно that или which.",
+     "en": "What does not follow a noun; after bakery, use that or which."
     }
    ],
    "translation_ru": null,
@@ -1010,11 +961,11 @@
      "en": "I will play Mantis becomes would play after said."
     },
     {
-     "text": "On Saturday Roma has said he would play Mantis, but in the end he picked Hulk.",
+     "text": "On Saturday Roma said he is going to play Mantis, but in the end he picked Hulk.",
      "right": false,
-     "tag": "pp-past-time",
-     "ru": "On Saturday — законченное время, Present Perfect с ним не ставят: said.",
-     "en": "On Saturday is a finished time, so the Present Perfect does not fit: said."
+     "tag": "no-backshift",
+     "ru": "Матч уже прошёл, поэтому после said нужен сдвиг: would play (или was going to play).",
+     "en": "The match is over, so after said the tense moves back: would play (or was going to play)."
     },
     {
      "text": "On Saturday Roma said he will play Mantis, but in the end he picked Hulk.",
@@ -1182,13 +1133,6 @@
      "en": "Comebacks in general take no article; the here is just a habit."
     },
     {
-     "text": "I believe in comebacks, so I fight until a very end.",
-     "right": false,
-     "tag": "the-for-a",
-     "ru": "Самый конец у игры один, поэтому the very end, а не a.",
-     "en": "A game has only one very end, so the, not a."
-    },
-    {
      "text": "I believe in comebacks, so I fight until very end.",
      "right": false,
      "tag": "no-article",
@@ -1215,13 +1159,6 @@
      "en": "Rest meaning the others needs the: the rest of the team."
     },
     {
-     "text": "Good aim is useless if you don't stay with a rest of the team.",
-     "right": false,
-     "tag": "the-for-a",
-     "ru": "Остальная часть команды одна, поэтому the rest, а не a.",
-     "en": "There is only one rest of the team, so the rest, not a."
-    },
-    {
      "text": "The good aim is useless if you don't stay with the rest of the team.",
      "right": false,
      "tag": "the-general",
@@ -1241,39 +1178,32 @@
   },
   {
    "theme": "b2-general-articles",
-   "kind": "pick_reply",
+   "kind": "fill_gap",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "Any tips for playing Reinhardt?",
-   "full": "Play with confidence, and don't hold your shield up the whole time.",
+   "sentence": "To play Reinhardt well, you need ___ more than aim.",
+   "full": "To play Reinhardt well, you need patience more than aim.",
    "options": [
     {
-     "text": "Play with confidence, and don't hold your shield up a whole time.",
-     "right": false,
-     "tag": "the-for-a",
-     "ru": "В значении «всё время» говорят только the whole time, a здесь не ставят.",
-     "en": "Meaning all the time, it is only the whole time; a does not fit."
-    },
-    {
-     "text": "Play with confidence, and don't hold your shield up the whole time.",
-     "right": true,
-     "tag": null,
-     "ru": "With confidence — об уверенности вообще, без артикля, а «всё время» — это the whole time.",
-     "en": "With confidence is about confidence in general, no article, and all the time is the whole time."
-    },
-    {
-     "text": "Play with the confidence, and don't hold your shield up the whole time.",
+     "text": "the patience",
      "right": false,
      "tag": "the-general",
-     "ru": "Уверенность здесь — вообще, как понятие, поэтому with confidence без артикля.",
-     "en": "Confidence here is a general idea, so with confidence takes no article."
+     "ru": "О терпении вообще, как о качестве, артикль не нужен; the здесь — по привычке.",
+     "en": "Patience as a general quality takes no article; the here is just a habit."
     },
     {
-     "text": "Play with confidence, and don't hold your shield up whole time.",
+     "text": "patience",
+     "right": true,
+     "tag": null,
+     "ru": "Терпение вообще, как качество, — без артикля, так же как aim.",
+     "en": "Patience as a general quality takes no article, just like aim."
+    },
+    {
+     "text": "a patience",
      "right": false,
-     "tag": "no-article",
-     "ru": "Перед whole time нужен артикль the: the whole time.",
-     "en": "Whole time needs the article the: the whole time."
+     "tag": "the-general",
+     "ru": "Patience — неисчисляемое, a с ним не ставят, а о качестве вообще говорят без артикля.",
+     "en": "Patience is uncountable, so it never takes a; as a general quality it takes no article."
     }
    ],
    "translation_ru": null,
@@ -1307,13 +1237,6 @@
      "tag": "no-article",
      "ru": "Перед coolest, «самый крутой», нужен the: the coolest hero.",
      "en": "Coolest, the most cool, needs the: the coolest hero."
-    },
-    {
-     "text": "I hate spiders, but Spider-Man is a coolest hero in the game.",
-     "right": false,
-     "tag": "the-for-a",
-     "ru": "Самый крутой герой может быть только один, поэтому the, а не a.",
-     "en": "Only one hero can be the coolest, so the, not a."
     }
    ],
    "translation_ru": null,
@@ -1324,36 +1247,29 @@
    "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Movie night at mine on Friday?",
-   "full": "Sure! But I don't drink coffee at night, so I'll fall asleep before the end.",
+   "sentence": "You've started learning Korean?!",
+   "full": "Yes! I love K-pop, and Korean sounds so beautiful.",
    "options": [
     {
-     "text": "Sure! But I don't drink the coffee at night, so I'll fall asleep before the end.",
+     "text": "Yes! I love the K-pop, and Korean sounds so beautiful.",
      "right": false,
      "tag": "the-general",
-     "ru": "О кофе вообще артикль не нужен; the coffee значило бы какой-то конкретный кофе.",
-     "en": "Coffee in general takes no article; the coffee would mean some particular coffee."
+     "ru": "О k-pop вообще, как о музыке, артикль не ставят; the здесь — по привычке.",
+     "en": "K-pop as a kind of music takes no article; the here is just a habit."
     },
     {
-     "text": "Sure! But I don't drink coffee at night, so I'll fall asleep before an end.",
-     "right": false,
-     "tag": "the-for-a",
-     "ru": "Конец у фильма один, поэтому the end, а не an.",
-     "en": "A film has only one end, so the end, not an."
-    },
-    {
-     "text": "Sure! But I don't drink coffee at night, so I'll fall asleep before end.",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Перед end в значении «конец фильма» нужен the: before the end.",
-     "en": "End meaning the end of the film needs the: before the end."
-    },
-    {
-     "text": "Sure! But I don't drink coffee at night, so I'll fall asleep before the end.",
+     "text": "Yes! I love K-pop, and Korean sounds so beautiful.",
      "right": true,
      "tag": null,
-     "ru": "Кофе вообще — без артикля, а конец фильма конкретный: the end.",
-     "en": "Coffee in general takes no article, and the end of the film is a particular moment: the end."
+     "ru": "K-pop и корейский язык здесь — вообще, поэтому оба без артикля.",
+     "en": "K-pop and the Korean language are general here, so both take no article."
+    },
+    {
+     "text": "Yes! I love K-pop, and the Korean sounds so beautiful.",
+     "right": false,
+     "tag": "the-general",
+     "ru": "Названия языков идут без артикля, а the Korean звучало бы как «этот кореец».",
+     "en": "Languages take no article; the Korean would sound like a Korean person."
     }
    ],
    "translation_ru": null,
@@ -1361,39 +1277,32 @@
   },
   {
    "theme": "b2-general-articles",
-   "kind": "pick_sentence",
+   "kind": "fill_gap",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Как сказать: «Прости, в физике я полный ноль, так что последнюю задачу тебе придётся решать без меня»?",
-   "full": "Sorry, I'm terrible at physics, so you'll have to do the last problem without me.",
+   "sentence": "Sorry, I'm terrible at ___, so I can't help you with your homework.",
+   "full": "Sorry, I'm terrible at physics, so I can't help you with your homework.",
    "options": [
     {
-     "text": "Sorry, I'm terrible at physics, so you'll have to do the last problem without me.",
+     "text": "physics",
      "right": true,
      "tag": null,
-     "ru": "Физика как предмет — без артикля, а последняя задача конкретная: the last problem.",
-     "en": "Physics as a subject takes no article, and the last problem is a particular one: the last problem."
+     "ru": "Физика как учебный предмет — без артикля: terrible at physics.",
+     "en": "Physics as a school subject takes no article: terrible at physics."
     },
     {
-     "text": "Sorry, I'm terrible at physics, so you'll have to do last problem without me.",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Перед last в значении «последний» нужен the: the last problem.",
-     "en": "Last meaning the final one needs the: the last problem."
-    },
-    {
-     "text": "Sorry, I'm terrible at the physics, so you'll have to do the last problem without me.",
+     "text": "a physics",
      "right": false,
      "tag": "the-general",
-     "ru": "Учебные предметы идут без артикля: terrible at physics.",
-     "en": "School subjects take no article: terrible at physics."
+     "ru": "Физику как предмет не считают по одному, поэтому a здесь не ставят.",
+     "en": "Physics as a subject cannot be counted, so a does not fit."
     },
     {
-     "text": "Sorry, I'm terrible at physics, so you'll have to do a last problem without me.",
+     "text": "the physics",
      "right": false,
-     "tag": "the-for-a",
-     "ru": "Последняя задача одна, поэтому the last, а не a.",
-     "en": "There is only one last problem, so the last, not a."
+     "tag": "the-general",
+     "ru": "Учебные предметы идут без артикля; the здесь — по привычке.",
+     "en": "School subjects take no article; the here is just a habit."
     }
    ],
    "translation_ru": null,
@@ -1407,13 +1316,6 @@
    "sentence": "Why do you always walk to work?",
    "full": "Walking is good for you, and honestly it's the fastest way to get there.",
    "options": [
-    {
-     "text": "Walking is good for you, and honestly it's a fastest way to get there.",
-     "right": false,
-     "tag": "the-for-a",
-     "ru": "Самый быстрый путь может быть только один, поэтому the, а не a.",
-     "en": "Only one way can be the fastest, so the, not a."
-    },
     {
      "text": "The walking is good for you, and honestly it's the fastest way to get there.",
      "right": false,
