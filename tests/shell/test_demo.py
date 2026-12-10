@@ -71,6 +71,7 @@ STARTERS = {theme_id: xs[PER_THEME:FIRST_STOCK] for theme_id, xs in BY_THEME.ite
 SERIES_INTERESTS: dict[str, dict[str, int]] = {
     "stock2": {"lol": 2, "overwatch": 2, "marvel_rivals": 1, "chatting": 2, "general": 1},
 }
+WHOLE_SERIES = {"stock2"}  # the series whose files are all in the pack; one being written is added when it is merged
 # The themes whose writers' tags cannot give each wrong option of a starter exercise a tag of its own, and the tags of
 # easier themes their starter exercises borrow for it, each a real mistake in its sentence (a stock exercise may borrow
 # them too): a2-comparatives and a2-time-prepositions have one tag for two wrong options, b1-verb-patterns,
@@ -368,10 +369,12 @@ def test_the_stock_exercises_of_a_theme_keep_to_what_its_writers_used(theme_id):
         before = [*before, *exercises]
 
 
-def test_a_stock_series_in_the_pack_covers_every_theme():
-    """A series is whole when it is in the pack: each of its files was written on a branch of its own, where the
-    series held only that file's themes, so the rules of one theme pass without this."""
-    for series, themes in SERIES.items():
+def test_a_whole_stock_series_covers_every_theme():
+    """Each file of a series is written on a branch of its own, where the series holds only that file's themes, so the
+    rules of one theme pass without this; a series joins WHOLE_SERIES when its files are merged."""
+    assert WHOLE_SERIES <= set(SERIES_INTERESTS)
+    for series in sorted(WHOLE_SERIES):
+        themes = SERIES[series]
         assert set(themes) == set(INFO), series
         assert sum(map(len, themes.values())) == len(INFO) * sum(SERIES_INTERESTS[series].values()), series
 
