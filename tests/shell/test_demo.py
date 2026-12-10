@@ -703,6 +703,15 @@ def test_the_loader_refuses_a_remote_database_for_the_demo_too(tmp_path):
     assert done.returncode == 2 and "--allow-remote" in done.stderr  # refused before any connection
 
 
+def test_no_right_sentence_says_a_word_twice_in_a_row():
+    """A blind solver's find (2026-12-10): a gap that left its noun in the sentence while every option repeated it gave
+    "Can we have the bill bill, please?", and the rule that the full sentence is the sentence with the right option in
+    it held all the same. "had had" and "that that" are English."""
+    twice = re.compile(r"\b([A-Za-z']+)\s+\1\b", re.IGNORECASE)
+    found = [(e.key, m.group(0)) for e in EXERCISES if (m := twice.search(e.full_sentence))]
+    assert [(key, words) for key, words in found if words.lower() not in ("had had", "that that")] == []
+
+
 def test_no_english_sentence_or_option_holds_a_long_dash():
     """The founder's eye (2026-12-08): a long dash inside an English sentence looks wrong in a question. Russian text
     keeps its dashes, so a text with Cyrillic letters (a cue, a meaning, a sentence with its translation) is left
