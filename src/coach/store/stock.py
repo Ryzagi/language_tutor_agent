@@ -44,7 +44,10 @@ _INSERT = (
     "insert into coach.sent (learner_id, serial, exercise_id, learner_day, purpose, request, sent_at)"
     " values (%s, %s, %s, %s, %s, %s, %s)"
 )
-_GET = "select * from coach.sent where learner_id = %s and serial = %s"
+_GET = (
+    "select serial, exercise_id, purpose, request, learner_day, message_id, sent_at, answered_at, option_index, outcome,"
+    " counter_before, counter_after, expired from coach.sent where learner_id = %s and serial = %s"
+)
 _ANSWER = (
     "update coach.sent set answered_at = %s, option_index = %s, outcome = %s, late = %s, counter_before = %s,"
     " counter_after = %s where learner_id = %s and serial = %s and answered_at is null and not expired returning serial"

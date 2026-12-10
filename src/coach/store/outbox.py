@@ -59,9 +59,10 @@ with claimed as (
               order by c.priority, c.due_at, c.id
               limit %(limit)s
                 for update skip locked)
-    returning o.*
+    returning o.id, o.learner_id, o.kind, o.priority, o.payload, o.serial, o.due_at, o.expires_at, o.attempts
 )
-select claimed.*, l.chat_id, l.blocked_at is not null as blocked,
+select claimed.id, claimed.learner_id, claimed.kind, claimed.payload, claimed.serial, claimed.expires_at,
+       claimed.attempts, l.chat_id, l.blocked_at is not null as blocked,
        coalesce(s.answered_at is not null or s.expired, false) as closed
   from claimed
   join coach.learner l on l.id = claimed.learner_id
@@ -166,8 +167,7 @@ def _must_not_go(row: Mapping[str, Any], now: datetime) -> bool:
 
 
 def _outbox_row(row: Mapping[str, Any]) -> OutboxRow:
-    """A claimed row by the columns it names: the claim reads ``o.*``, so any other column, ``about_learner`` among
-    them, is passed over."""
+    """A claimed row as the drain sends it, from the columns the claim names."""
     return OutboxRow(
         id=row["id"],
         learner_id=row["learner_id"],

@@ -25,8 +25,6 @@ from coach.engine.streak import give_freeze
 from coach.store.content import ContentCache, ContentError
 from coach.store.db import Conn, Pool
 
-_BY_TG_USER = "select * from coach.learner where tg_user_id = %s for no key update"
-_BY_ID = "select * from coach.learner where id = %s for no key update"
 _CREATE = (
     "insert into coach.learner (tg_user_id, chat_id, language_code, created_at) values (%s, %s, %s, %s)"
     " on conflict (tg_user_id) do nothing"
@@ -96,6 +94,13 @@ class Learner:  # one field per column of coach.learner, in column order
     pending_freezes: int  # freezes his invited friends' third days gave him, not in his notebook yet
     friend_nudge_day: int  # his learner-day on which a friend's finished day last nudged him
     friend_nudges: bool  # a friend's finished day may nudge him; he can turn it off on the friends screen
+
+
+# His row by the columns his fields name, never by a star: psycopg prepares a query on a connection after a few runs,
+# and Postgres refuses a prepared plan whose result columns changed, as a star's do when a migration adds a column.
+_COLUMNS = sql.SQL(", ").join(sql.Identifier(f.name) for f in dataclasses.fields(Learner))
+_BY_TG_USER = sql.SQL("select {} from coach.learner where tg_user_id = %s for no key update").format(_COLUMNS)
+_BY_ID = sql.SQL("select {} from coach.learner where id = %s for no key update").format(_COLUMNS)
 
 
 @dataclass(frozen=True)
@@ -192,7 +197,7 @@ async def mark_shown(pool: Pool, learner_id: int, **days: int) -> None:
 
 @asynccontextmanager
 async def _transaction(
-    pool: Pool, contents: ContentCache, select: str, key: int, now: datetime, create: NewLearner | None
+    pool: Pool, contents: ContentCache, select: sql.Composed, key: int, now: datetime, create: NewLearner | None
 ) -> AsyncIterator[LearnerTx | None]:
     async with pool.connection() as conn, conn.transaction():
         content = await contents.get(conn)
