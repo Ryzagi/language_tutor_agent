@@ -29,6 +29,8 @@ create index friend_friend on coach.friend (friend_id);
 -- A removal is remembered: learner_id removed removed_id from his friends at ``at``. The removed one's opening of the
 -- remover's link then connects nobody; the remover's own opening of the removed one's link deletes the row and makes
 -- them friends again. Written and deleted only in the remover's own transactions; deleting either learner deletes it.
+-- Keyed by learner id on purpose, so a deleted learner leaves no trace: one who signs up again by the old link is a new
+-- learner, and connected; what stops him is the remover's change of his link.
 create table coach.friend_removed (
   learner_id bigint not null references coach.learner on delete cascade,
   removed_id bigint not null references coach.learner on delete cascade,

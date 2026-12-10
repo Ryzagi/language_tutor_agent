@@ -457,7 +457,9 @@ FRIENDS_JOINED = (
     "🎉 По твоей ссылке пришёл новый друг: {name}. Теперь вы видите серии друг друга в /friends. "
     "Убрать из друзей можно там же."
 )
-FRIENDS_ADDED = "🤝 {name} теперь у тебя в друзьях. Серии друг друга видно в /friends"
+# to the one who opened a link; the link's owner hears the same (FRIENDS_CONNECTED) and, not having chosen it, how to
+# undo it
+FRIENDS_ADDED = "🤝 {name} теперь у тебя в друзьях. Ваши серии видны в /friends."
 
 # Friends: the invite reward and the nudge (2026-12-10). Never a word of a broken streak or a missed day.
 
@@ -473,9 +475,10 @@ FRIENDS_NUDGE = "👋 {name}: день уже закрыт. Твои вопро�
 BUTTON_FRIENDS_MANAGE = "Управлять"
 FRIENDS_MANAGE = "👥 <b>Управление друзьями</b>\nНажми на имя, чтобы убрать из друзей. Друг об этом не узнает."
 FRIENDS_MANAGE_NONE = "👥 <b>Управление друзьями</b>\nДрузей пока нет."
+# what closes the door to a removed friend who still holds the link: no text promises he can never come back
 FRIENDS_MANAGE_NOTE = (
-    "<i>Сигналы — это сообщения о том, что друг уже закрыл день. После смены ссылки старая перестанет работать, "
-    "а друзья останутся.</i>"
+    "<i>Сигналы — это сообщения о том, что друг уже закрыл день. Если ссылка попала к чужим, смени её: "
+    "по старой больше никто не придёт, а друзья останутся.</i>"
 )
 BUTTON_FRIENDS_REMOVE = "✕ {name}"
 BUTTON_FRIENDS_NUDGES_ON = "Сигналы от друзей: вкл"

@@ -63,6 +63,7 @@ NEW_COLUMNS = {
 }
 MANAGE, BACK, NEW_LINK = Fr(k="menu", v=0).pack(), Fr(k="back", v=0).pack(), Fr(k="link", v=0).pack()
 HIDDEN = "Друг"  # the name another learner sees for a name that advertises
+ZWJ, ZWNJ = "\N{ZERO WIDTH JOINER}", "\N{ZERO WIDTH NON-JOINER}"  # the two format characters a stored name keeps
 MOST = 50  # the friends a learner may have
 
 
@@ -316,19 +317,40 @@ def test_a_name_is_trimmed_and_cut_to_32_characters(first_name, name):
     [
         ("Bob\N{RIGHT-TO-LEFT OVERRIDE}evil", "Bobevil"),  # it would reorder the rest of the line
         ("\N{LEFT-TO-RIGHT ISOLATE}Аня\N{POP DIRECTIONAL ISOLATE}", "Аня"),  # direction isolates
-        ("А\N{ZERO WIDTH SPACE}ня\N{ZERO WIDTH NON-JOINER}\N{ZERO WIDTH JOINER}", "Аня"),
+        ("\N{LEFT-TO-RIGHT MARK}Bob\N{ZERO WIDTH SPACE}", "Bob"),  # a direction mark and a zero-width space
         ("Ann\N{SOFT HYPHEN}Marie", "AnnMarie"),
         ("\N{ZERO WIDTH NO-BREAK SPACE}Bob", "Bob"),  # a byte order mark
         ("Bob\x07\x00\x7f\x85", "Bob"),  # control characters
         ("Bob\N{LINE SEPARATOR}Smith\x1fX", "Bob Smith X"),  # a line separator and a unit separator are spaces
         ("\N{ZERO WIDTH SPACE}" * 40 + "Аня", "Аня"),  # dropped before the cut: the 32 characters are ones that show
         ("\N{RIGHT-TO-LEFT OVERRIDE}\N{ZERO WIDTH SPACE}\x07", None),  # nothing that shows: no name
-        ("👨\N{ZERO WIDTH JOINER}👩\N{ZERO WIDTH JOINER}👧 Семья", "👨👩👧 Семья"),  # the emoji joiner goes too
+        (" \N{ZERO WIDTH JOINER}\N{ZERO WIDTH NON-JOINER} ", None),  # the joiners alone show nothing either
     ],
 )
-def test_a_stored_name_holds_no_format_or_control_character(first_name, name):
+def test_a_stored_name_holds_no_format_or_control_character_but_the_two_joiners(first_name, name):
     assert friends_flow.clean_name(first_name) == name
-    assert not [c for c in name or "" if unicodedata.category(c) in ("Cf", "Cc")]
+    kept = [c for c in name or "" if unicodedata.category(c) in ("Cf", "Cc")]
+    assert not [c for c in kept if c not in (ZWJ, ZWNJ)]
+
+
+@pytest.mark.parametrize(
+    "first_name",
+    [
+        "👨\N{ZERO WIDTH JOINER}👩\N{ZERO WIDTH JOINER}👧 Семья",  # a family: three emoji joined into one
+        "🏳\N{VARIATION SELECTOR-16}\N{ZERO WIDTH JOINER}🌈 Ли",
+        "می\N{ZERO WIDTH NON-JOINER}خواهم",  # a script that needs the non-joiner to be spelled right
+        "क्\N{ZERO WIDTH JOINER}ष",
+    ],
+)
+def test_a_name_keeps_its_joiners_and_is_stored_whole(first_name):
+    assert friends_flow.clean_name(first_name) == first_name
+    assert friends_flow.shown_name(first_name) == first_name
+
+
+def test_a_domain_split_by_joiners_is_stored_with_them_and_still_shown_as_a_friend():
+    stored = friends_flow.clean_name(f"spam{ZWJ}.{ZWJ}ru")
+    assert stored == f"spam{ZWJ}.{ZWJ}ru"
+    assert friends_flow.shown_name(stored) == HIDDEN
 
 
 async def test_a_right_to_left_override_in_a_telegram_name_reaches_nobody(harness):
@@ -363,6 +385,8 @@ ADVERTISING = [
     "＠bob",  # a full-width @ is an @
     "ｗｗｗ．bob",
     "shop\u200b.\u200bru",  # a zero-width space does not hide a domain
+    "spam\N{ZERO WIDTH JOINER}.\N{ZERO WIDTH JOINER}ru",  # nor do the joiners a stored name keeps
+    "spam\N{ZERO WIDTH NON-JOINER}.ru",
     "spam\u3002ru",  # an ideographic full stop
     "spam\uff61ru",  # a half-width one
     "spam\uff0eru",  # a full-width one
@@ -486,7 +510,9 @@ async def test_an_existing_learner_with_another_s_code_becomes_a_friend_without_
     harness.clock.advance(MINUTE)
     said = texts(await harness.say(FRIEND, f"/start ref_{code}", first_name="Ян & Ко"))
     added = texts_ru.FRIENDS_ADDED.format(name="Learner")
-    assert added == "🤝 Learner теперь у тебя в друзьях. Серии друг друга видно в /friends"
+    assert added == "🤝 Learner теперь у тебя в друзьях. Ваши серии видны в /friends."
+    # the two sides of one friendship read the same; the link's owner, who did not choose it, also hears how to undo it
+    assert texts_ru.FRIENDS_CONNECTED == texts_ru.FRIENDS_ADDED + " Убрать из друзей можно там же."
     assert said == [added, *await usual_start(harness, FRIEND)]  # one line, then his usual /start
     assert await links(harness.pool) == {(owner.id, other.id), (other.id, owner.id)}
     assert (await learner(harness.pool, FRIEND))["invited_by"] is None  # he was not invited into the bot
@@ -1113,8 +1139,8 @@ async def test_the_manage_screen_lists_his_friends_by_name_then_the_toggle_the_n
     [screen] = await control(pool, contents, UID)
     text = (
         "👥 <b>Управление друзьями</b>\nНажми на имя, чтобы убрать из друзей. Друг об этом не узнает.\n\n"
-        "<i>Сигналы — это сообщения о том, что друг уже закрыл день. После смены ссылки старая перестанет работать, "
-        "а друзья останутся.</i>"
+        "<i>Сигналы — это сообщения о том, что друг уже закрыл день. Если ссылка попала к чужим, смени её: "
+        "по старой больше никто не придёт, а друзья останутся.</i>"
     )
     toggle = "Сигналы от друзей: вкл" if on else "Сигналы от друзей: выкл"
     assert screen == Edit(
@@ -1394,6 +1420,39 @@ async def test_the_remover_who_opens_the_removed_friend_s_link_has_him_back(harn
     assert await rows(pool, "select learner_id, removed_id, at from coach.friend_removed") == [
         {"learner_id": me.id, "removed_id": bob.id, "at": NOON}
     ]
+
+
+async def test_known_a_removed_friend_who_deletes_his_data_comes_back_by_the_old_link_until_it_is_changed(harness):
+    """A removal is kept by learner id, and deleting his data leaves nothing of his: signed up again, he is a new
+    learner, and the old link connects him. What closes it is the link change the manage screen tells of."""
+    pool = harness.pool
+    me = await make_learner(pool, harness.content, name="Влад", invite_code="vlad0001")
+    await harness.say(FRIEND, "/start ref_vlad0001", first_name="Боб")
+    first = await learner(pool, FRIEND)
+    await control(pool, harness.contents, UID, "rm", first["id"], now=T0)  # Влад removes him
+    await harness.tap(FRIEND, Misc(k="del", v="yes").pack(), message_id=1)  # he deletes his data
+    assert await rows(pool, "select * from coach.friend_removed") == []  # nothing of his is kept
+    await harness.say(FRIEND, "/start ref_vlad0001", first_name="Боб")  # and signs up again by the old link
+    again = await learner(pool, FRIEND)
+    assert again["id"] != first["id"] and again["invited_by"] == me.id
+    assert await links(pool) == {(me.id, again["id"]), (again["id"], me.id)}  # connected: the residual way back
+    assert (await notices(pool, me.id))[-1] == texts_ru.FRIENDS_JOINED.format(name="Боб")
+    assert "смени её" in texts_ru.FRIENDS_MANAGE_NOTE  # Влад is told what closes it
+    await control(pool, harness.contents, UID, "rm", again["id"], now=T0)
+    await control(pool, harness.contents, UID, "link", now=T0)  # Влад changes his link
+    await harness.tap(FRIEND, Misc(k="del", v="yes").pack(), message_id=1)
+    told = await notices(pool, me.id)
+    await harness.say(FRIEND, "/start ref_vlad0001", first_name="Боб")
+    assert harness.last(FRIEND).text == texts_ru.ONB_GREETING  # signed up as usual
+    assert (await learner(pool, FRIEND))["invited_by"] is None
+    assert await links(pool) == set()  # the old link connects nobody
+    assert await notices(pool, me.id) == told
+
+
+def test_no_friends_text_promises_a_removed_friend_never_comes_back():
+    for name in FRIENDS_TEXTS:
+        text = getattr(texts_ru, name).lower()
+        assert not [word for word in ("никогда", "навсегда") if word in text], name
 
 
 @pytest.mark.parametrize("remover", ["inviter", "invited"])

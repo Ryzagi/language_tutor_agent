@@ -9,7 +9,8 @@ and the link's owner is told the same way; unless the owner removed him: then no
 own code, a code nobody holds and any other payload change nothing and say nothing. A link opened while its owner, or
 the one who opens it, has ``FRIENDS_MOST`` friends makes no friendship, and the one who opened it is told so in one
 line; a stranger is still signed up, invited by nobody. His name for his friends is his Telegram first name, kept on
-every /start and every opening or tap of the screen, without a format or control character (``clean_name``).
+every /start and every opening or tap of the screen, without a control character or any format character but the two
+joiners (``clean_name``).
 
 A notice to another learner (he has a new friend, or a friend he invited brought him a freeze) goes through the outbox
 due at once and without sound, whatever the hour on his clock: it wakes nobody and holds back nothing queued for him.
@@ -28,7 +29,8 @@ Under the board, "Управлять" opens his controls in the same message: a 
 ways without telling the other, the toggle of his friends' nudges, and a new link at once, the old one then a code
 nobody holds, his friends kept. A tap that does not fit what he has now is an old button and changes nothing. A removal
 is remembered: the removed friend's opening of his link connects nobody, while his own opening of the removed friend's
-link forgets it and makes them friends again.
+link forgets it and makes them friends again. It is kept by learner id, so a removed friend who deletes his data and
+signs up again by the old link is a new learner, and connected; the controls tell him that a new link stops that.
 
 The third learner-day an invited learner completes gives him one freeze in his own transaction, and his inviter one
 more ``pending_freezes`` with a notice through the outbox, while the two are friends: the inviter's notebook takes it
@@ -76,6 +78,9 @@ _DOT = "[.。]"  # a full stop or an ideographic one; a full-width and a half-wi
 _ADVERTISING = re.compile(rf"http|www{_DOT}|t{_DOT}me|@|{_DOT}[^\W\d_]{{2}}|\w\s+{_DOT}\s+[^\W\d_]{{2}}")
 _BREAKS = frozenset({"Cc", "Zl", "Zp"})  # control characters (line feeds among them) and line and paragraph separators
 _INVISIBLE = "Cf"  # format characters: zero-width spaces and joiners, direction marks and overrides
+# the format characters a stored name keeps: they join emoji into one (a family, a rainbow flag) and spell some
+# scripts right, and they reorder nothing
+_JOINERS = frozenset({"\N{ZERO WIDTH JOINER}", "\N{ZERO WIDTH NON-JOINER}"})
 _MANAGE, _BACK, _NEW_LINK = Fr(k="menu", v=0).pack(), Fr(k="back", v=0).pack(), Fr(k="link", v=0).pack()
 
 
@@ -104,18 +109,20 @@ def week_start(now: datetime, zone: str | None) -> datetime:
 
 
 def clean_name(first_name: str | None) -> str | None:
-    """A Telegram first name as his friends see it: every format character (a zero-width space, a direction mark or
-    override) and every control character dropped, so none reaches any screen; its spaces collapsed, line breaks and
-    tabs among them; at most 32 characters, trimmed; None when nothing is left."""
+    """A Telegram first name as his friends see it: every format character but the two joiners (a zero-width space, a
+    direction mark or override) and every control character dropped, so none reaches any screen; its spaces
+    collapsed, line breaks and tabs among them; at most 32 characters, trimmed; None when nothing that shows is
+    left."""
     shown = "".join(c for c in first_name or "" if not _hidden(c))
     name = " ".join(shown.split())[:_NAME_LENGTH].strip()
-    return name or None
+    return name if "".join(c for c in name if c not in _JOINERS).strip() else None
 
 
 def _hidden(c: str) -> bool:
-    """A format character, or a control character that is not a space: a space of any kind is collapsed instead."""
+    """A format character other than the two joiners, or a control character that is not a space: a space of any kind
+    is collapsed instead."""
     category = unicodedata.category(c)
-    return category == _INVISIBLE or (category == "Cc" and not c.isspace())
+    return (category == _INVISIBLE and c not in _JOINERS) or (category == "Cc" and not c.isspace())
 
 
 def advertises(name: str) -> bool:
@@ -123,8 +130,9 @@ def advertises(name: str) -> bool:
     ``t.me``, ``@``, a dot directly followed by two or more letters (a domain), or a dot with spaces on both sides
     between two parts of a domain, in any letter case, a dot being a full stop or an ideographic one; or any control
     character or line break. Read as it shows: its compatibility forms folded first (a full-width ``＠`` is an ``@``),
-    its invisible format characters dropped (a zero-width space does not hide a domain). It catches an address, not
-    every advertisement: a name that advertises in plain words is not this filter's to find."""
+    its invisible format characters dropped, the joiners a stored name keeps among them (a zero-width space or joiner
+    does not hide a domain). It catches an address, not every advertisement: a name that advertises in plain words is
+    not this filter's to find."""
     if any(unicodedata.category(c) in _BREAKS for c in name):
         return True
     shown = "".join(c for c in unicodedata.normalize("NFKC", name) if unicodedata.category(c) != _INVISIBLE)
