@@ -190,10 +190,11 @@ def stock_faults(
     them all. ``before`` holds the theme's exercises numbered before them: the writers' PER_THEME, the starters' and
     those of earlier series.
 
-    Each keeps to what the theme's writers used, as a starter exercise does: a kind they used ("kind"); as many options
-    as the pipeline gives the level, 3 at A0 to A2 and 4 above ("options"); each wrong option on a tag of its own, one
-    the writers' or the starters' wrong options carry or one the theme borrows, see BORROWED ("tags"); no contrast
-    ("contrast"). The series holds as many exercises of each interest as ``interests`` counts ("interests"); at least
+    Each keeps to what the theme's writers used, as a starter exercise does: a kind they used ("kind"); 3 options at
+    A0 to A2, and 3 or 4 above ("options"); each wrong option on a tag of its own, one the writers' or the starters'
+    wrong options carry or one the theme borrows, see BORROWED ("tags"); no contrast ("contrast"). Four options were
+    the rule above A2 at first, as the pipeline gives them; but a theme with three usable tags then has one shape for
+    every exercise (each a reported question, each a passive), so a writer may leave a tag out (2026-12-10). The series holds as many exercises of each interest as ``interests`` counts ("interests"); at least
     two kinds, or the one the writers used, and none in more than half the series ("kinds"); the right option at no
     place in more than half of it ("right-place"). Nothing is written twice: no exercise of the series has the sentence
     or the full sentence of another exercise of the theme, one numbered before it or one of the series ("repeat")."""
@@ -207,7 +208,7 @@ def stock_faults(
         wrong = [o.tag for o in e.options if not o.right]
         if e.kind not in kinds:
             found.append(("kind", f"{e.key}: {e.kind}"))
-        if len(e.options) != (3 if level <= Level.A2 else 4):
+        if len(e.options) not in ((3,) if level <= Level.A2 else (3, 4)):
             found.append(("options", e.key))
         if len(set(wrong)) != len(wrong) or not set(wrong) <= allowed:
             found.append(("tags", f"{e.key}: {wrong}"))
