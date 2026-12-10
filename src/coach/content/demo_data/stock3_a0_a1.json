@@ -104,32 +104,32 @@
    "kind": "pick_sentence",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Как сказать: «Мой брат не фанат Marvel, но эта игра ему нравится»?",
-   "full": "My brother isn't a Marvel fan, but he likes this game.",
+   "sentence": "Как сказать: «Мой папа не геймер, но Marvel Rivals ему нравится»?",
+   "full": "My dad isn't a gamer, but he likes Marvel Rivals.",
    "options": [
     {
-     "text": "My brother isn't a Marvel fan, but he likes this game.",
+     "text": "My dad isn't a gamer, but he likes Marvel Rivals.",
      "right": true,
      "tag": null,
-     "ru": "Брат — это he, поэтому is, в отрицании isn't; а перед одним фанатом — артикль a.",
-     "en": "My brother is he, so is, and the negative is isn't; one fan takes the article a."
+     "ru": "Папа — это he, а с he нужно is; в отрицании — isn't, то есть is not.",
+     "en": "My dad is he, and he takes is; the negative is isn't, that is, is not."
     },
     {
-     "text": "My brother not a Marvel fan, but he likes this game.",
+     "text": "My dad not a gamer, but he likes Marvel Rivals.",
      "right": false,
      "tag": "be-omitted",
-     "ru": "По-русски «брат не фанат» без глагола, но в английском нужен is: isn't.",
-     "en": "Russian «брат не фанат» has no verb, but English needs is: isn't."
+     "ru": "По-русски «папа не геймер» без глагола, но в английском перед not нужен is: isn't.",
+     "en": "Russian «папа не геймер» has no verb, but English needs is before not: isn't."
     },
     {
-     "text": "My brother isn't Marvel fan, but he likes this game.",
+     "text": "My dad aren't a gamer, but he likes Marvel Rivals.",
      "right": false,
-     "tag": "no-article",
-     "ru": "Isn't на месте, но перед одним фанатом нужен артикль: a Marvel fan.",
-     "en": "Isn't is right, but one fan needs an article: a Marvel fan."
+     "tag": "be-omitted",
+     "ru": "Aren't — для you, we и they, а папа — это he, поэтому isn't.",
+     "en": "Aren't is for you, we and they; my dad is he, so isn't."
     }
    ],
-   "translation_ru": "Мой брат не фанат Marvel, но эта игра ему нравится.",
+   "translation_ru": "Мой папа не геймер, но Marvel Rivals ему нравится.",
    "gloss": null
   },
   {
@@ -181,11 +181,11 @@
      "en": "Is is for one thing; these shoes are they, so are."
     },
     {
-     "text": "cost",
+     "text": "do",
      "right": false,
      "tag": "be-omitted",
-     "ru": "Русское «сколько стоят» тянет к cost, но так по-английски не спрашивают: How much are these shoes?",
-     "en": "Russian «сколько стоят» pulls towards cost, but English does not ask it this way: How much are these shoes?"
+     "ru": "Do нужен, когда в вопросе есть обычный глагол: How much do these shoes cost? Здесь его нет, поэтому are.",
+     "en": "Do is for a question with a normal verb: How much do these shoes cost? There is none here, so are."
     },
     {
      "text": "are",
@@ -269,33 +269,33 @@
    "kind": "fill_gap",
    "interest": "lol",
    "contrast": false,
-   "sentence": "It's ___ game, so no new champions, please!",
-   "full": "It's an important game, so no new champions, please!",
+   "sentence": "Let's watch ___ match tonight!",
+   "full": "Let's watch an LCK match tonight!",
    "options": [
     {
-     "text": "an important",
+     "text": "an LCK",
      "right": true,
      "tag": null,
-     "ru": "Игра одна, поэтому нужен артикль, а important начинается с гласного звука: an important game.",
-     "en": "It is one game, so it needs an article, and important starts with a vowel sound: an important game."
+     "ru": "Матч один, поэтому нужен артикль; LCK читается «эл-си-кей», с гласного звука, поэтому an.",
+     "en": "It is one match, so it needs an article; LCK is read el-see-kay, with a vowel sound first, so an."
     },
     {
-     "text": "a important",
+     "text": "a LCK",
      "right": false,
      "tag": "a-for-an",
-     "ru": "A ставят перед согласным звуком, а important начинается с гласного: нужно an.",
-     "en": "A goes before a consonant sound; important starts with a vowel sound, so an."
+     "ru": "L — согласная буква, но читается «эл», с гласного звука, поэтому an, а не a.",
+     "en": "L is a consonant letter, but it is read el, with a vowel sound first, so an, not a."
     },
     {
-     "text": "important",
+     "text": "LCK",
      "right": false,
      "tag": "no-article",
-     "ru": "В русском артикля нет, но в английском перед одной игрой он нужен: an important game.",
-     "en": "Russian has no article, but in English one game needs one: an important game."
+     "ru": "В русском артикля нет, но в английском перед одним матчем он нужен: an LCK match.",
+     "en": "Russian has no article, but in English one match needs one: an LCK match."
     }
    ],
-   "translation_ru": "Это важная игра, так что никаких новых чемпионов, пожалуйста!",
-   "gloss": "champion — герой в League of Legends"
+   "translation_ru": "Давай вечером посмотрим матч LCK!",
+   "gloss": "LCK — корейская лига League of Legends"
   },
   {
    "theme": "a0-a-an",
@@ -401,32 +401,32 @@
    "kind": "pick_word",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Haha, it's ___ photo of me! Please delete it.",
-   "full": "Haha, it's an ugly photo of me! Please delete it.",
+   "sentence": "Pizza or sushi? I'm still waiting for ___!",
+   "full": "Pizza or sushi? I'm still waiting for an answer!",
    "options": [
     {
-     "text": "a ugly",
+     "text": "a answer",
      "right": false,
      "tag": "a-for-an",
-     "ru": "Ugly начинается с гласного звука, поэтому an, а не a.",
-     "en": "Ugly starts with a vowel sound, so an, not a."
+     "ru": "Answer начинается с гласного звука, поэтому an, а не a.",
+     "en": "Answer starts with a vowel sound, so an, not a."
     },
     {
-     "text": "ugly",
+     "text": "answer",
      "right": false,
      "tag": "no-article",
-     "ru": "Перед одним фото нужен артикль, и он стоит перед прилагательным: an ugly photo.",
-     "en": "One photo needs an article, and it goes before the adjective: an ugly photo."
+     "ru": "По-русски «жду ответа» без артикля, но в английском перед одним ответом он нужен: an answer.",
+     "en": "Russian has no article here, but in English one answer needs one: an answer."
     },
     {
-     "text": "an ugly",
+     "text": "an answer",
      "right": true,
      "tag": null,
-     "ru": "Фото одно, а ugly начинается с гласного звука: an ugly photo.",
-     "en": "It is one photo, and ugly starts with a vowel sound: an ugly photo."
+     "ru": "Ответ один, поэтому нужен артикль, а answer начинается с гласного звука: an answer.",
+     "en": "It is one answer, so it needs an article, and answer starts with a vowel sound: an answer."
     }
    ],
-   "translation_ru": "Ха-ха, это страшное фото со мной! Удали его, пожалуйста.",
+   "translation_ru": "Пицца или суши? Я всё ещё жду ответа!",
    "gloss": null
   },
   {
@@ -566,32 +566,32 @@
    "kind": "fill_gap",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "My favourite Overwatch maps are in real ___, like Busan.",
-   "full": "My favourite Overwatch maps are in real cities, like Busan.",
+   "sentence": "Let's make some ___ for our Overwatch night!",
+   "full": "Let's make some sandwiches for our Overwatch night!",
    "options": [
     {
-     "text": "citys",
+     "text": "sandwichs",
      "right": false,
      "tag": "no-plural-s",
-     "ru": "Если перед -y стоит согласная, y меняется на i и добавляется -es: cities.",
-     "en": "When a consonant comes before -y, y becomes i and you add -es: cities."
+     "ru": "После -ch добавляют не -s, а -es: sandwiches.",
+     "en": "After -ch you add -es, not -s: sandwiches."
     },
     {
-     "text": "city",
+     "text": "sandwich",
      "right": false,
      "tag": "no-plural-s",
-     "ru": "Карты в разных городах, их несколько, поэтому нужно множественное число: cities.",
-     "en": "The maps are in different cities, more than one, so the noun is plural: cities."
+     "ru": "После some исчисляемое слово стоит во множественном числе: some sandwiches.",
+     "en": "After some, a countable noun is plural: some sandwiches."
     },
     {
-     "text": "cities",
+     "text": "sandwiches",
      "right": true,
      "tag": null,
-     "ru": "Городов несколько; в city перед -y согласная t, поэтому y меняется на i: cities.",
-     "en": "There is more than one city; city has a consonant, t, before -y, so y becomes i: cities."
+     "ru": "После some нужно множественное число, а sandwich кончается на -ch, поэтому -es: sandwiches.",
+     "en": "After some the noun is plural, and sandwich ends in -ch, so it takes -es: sandwiches."
     }
    ],
-   "translation_ru": "Мои любимые карты в Overwatch — в настоящих городах, например в Пусане.",
+   "translation_ru": "Давай наделаем бутербродов к нашему вечеру с Overwatch!",
    "gloss": null
   },
   {
@@ -599,32 +599,32 @@
    "kind": "pick_reply",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Do you play Marvel Rivals every day?",
-   "full": "No, only two days a week.",
+   "sentence": "Who do you play Marvel Rivals with?",
+   "full": "With two women from work. They're great!",
    "options": [
     {
-     "text": "No, only two day a week.",
+     "text": "With two woman from work. They're great!",
      "right": false,
      "tag": "no-plural-s",
-     "ru": "После two слово стоит во множественном числе: two days.",
-     "en": "After two the noun is plural: two days."
+     "ru": "После two нужно множественное число, а у woman оно особое: women.",
+     "en": "After two the noun is plural, and woman has a special plural: women."
     },
     {
-     "text": "No, only two days a week.",
+     "text": "With two women from work. They're great!",
      "right": true,
      "tag": null,
-     "ru": "После two нужно множественное число; в day перед -y гласная a, поэтому просто -s: days.",
-     "en": "After two the noun is plural; day has a vowel, a, before -y, so just add -s: days."
+     "ru": "Woman — особое слово: одна — woman, несколько — women.",
+     "en": "Woman is a special word: one woman, two or more women."
     },
     {
-     "text": "No, only two daies a week.",
+     "text": "With two womans from work. They're great!",
      "right": false,
      "tag": "no-plural-s",
-     "ru": "Y меняется на i только после согласной, а в day перед -y гласная a: days.",
-     "en": "Y becomes i only after a consonant; day has a vowel, a, before -y: days."
+     "ru": "У woman множественное число не с -s, а особое: one woman, two women.",
+     "en": "Woman does not take -s in the plural; it is special: one woman, two women."
     }
    ],
-   "translation_ru": "— Ты играешь в Marvel Rivals каждый день? — Нет, только два дня в неделю.",
+   "translation_ru": "— С кем ты играешь в Marvel Rivals? — С двумя женщинами с работы. Они классные!",
    "gloss": null
   },
   {
@@ -732,28 +732,28 @@
    "interest": "general",
    "contrast": false,
    "sentence": "Do you have children?",
-   "full": "Yes, three: two boys and a girl.",
+   "full": "Yes, three kids: two boys and a girl.",
    "options": [
     {
-     "text": "Yes, three: two boys and a girl.",
+     "text": "Yes, three kids: two boys and a girl.",
      "right": true,
      "tag": null,
-     "ru": "После two нужно множественное число; в boy перед -y гласная o, поэтому просто -s: boys.",
-     "en": "After two the noun is plural; boy has a vowel, o, before -y, so just add -s: boys."
+     "ru": "После three и two нужно множественное число: three kids, two boys. В boy перед -y гласная o, поэтому просто -s.",
+     "en": "After three and two the noun is plural: three kids, two boys. Boy has a vowel, o, before -y, so just add -s."
     },
     {
-     "text": "Yes, three: two boy and a girl.",
+     "text": "Yes, three kids: two boy and a girl.",
      "right": false,
      "tag": "no-plural-s",
      "ru": "После two слово стоит во множественном числе: two boys.",
      "en": "After two the noun is plural: two boys."
     },
     {
-     "text": "Yes, three: two boies and a girl.",
+     "text": "Yes, three kid: two boys and a girl.",
      "right": false,
      "tag": "no-plural-s",
-     "ru": "Y меняется на i только после согласной, а в boy перед -y гласная o: boys.",
-     "en": "Y becomes i only after a consonant; boy has a vowel, o, before -y: boys."
+     "ru": "После three слово стоит во множественном числе: three kids.",
+     "en": "After three the noun is plural: three kids."
     }
    ],
    "translation_ru": "— У тебя есть дети? — Да, трое: два мальчика и девочка.",
@@ -815,15 +815,15 @@
      "en": "Kirill is he, so -s; buy has a vowel, u, before -y, so just add -s: buys."
     },
     {
-     "text": "buies",
+     "text": "buying",
      "right": false,
-     "tag": "no-third-s",
-     "ru": "Y меняется на i только после согласной, а в buy перед -y гласная u: buys.",
-     "en": "Y becomes i only after a consonant; buy has a vowel, u, before -y: buys."
+     "tag": "be-omitted",
+     "ru": "Форма с -ing не стоит в предложении одна; о привычке говорят в Present Simple: buys.",
+     "en": "An -ing form cannot stand alone here; for a habit, use the Present Simple: buys."
     }
    ],
-   "translation_ru": "Кирилл покупает каждый новый облик для Ари.",
-   "gloss": "skin — облик, внешний вид героя в игре"
+   "translation_ru": "Кирилл покупает каждый новый скин на Ари.",
+   "gloss": "skin — скин, облик героя в игре"
   },
   {
    "theme": "a1-present-simple",
@@ -1002,7 +1002,7 @@
      "text": "leaves",
      "right": true,
      "tag": null,
-     "ru": "Расписание — это Present Simple, а автобус — это it, поэтому -s: leaves.",
+     "ru": "О расписании говорят в Present Simple, а автобус — это it, поэтому -s: leaves.",
      "en": "A timetable takes the Present Simple, and the bus is it, so -s: leaves."
     },
     {
@@ -1091,36 +1091,36 @@
   },
   {
    "theme": "a1-do-questions",
-   "kind": "pick_word",
+   "kind": "fill_gap",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "___ you need a healer? I can play Mercy.",
-   "full": "Do you need a healer? I can play Mercy.",
+   "sentence": "How long ___ take to find a match as DPS?",
+   "full": "How long does it take to find a match as DPS?",
    "options": [
     {
-     "text": "Are",
+     "text": "is it",
      "right": false,
      "tag": "no-do",
-     "ru": "Are — это to be, а need — обычный глагол, поэтому вопрос строится через do.",
-     "en": "Are is a form of to be; need is a normal verb, so the question uses do."
+     "ru": "Is — это to be, а take — обычный глагол, поэтому вопрос строится через does: does it take.",
+     "en": "Is is a form of to be; take is a normal verb, so the question uses does: does it take."
     },
     {
-     "text": "Does",
+     "text": "it does",
      "right": false,
-     "tag": "no-third-s",
-     "ru": "Does — только для he, she и it, а с you нужно do.",
-     "en": "Does is only for he, she and it; you takes do."
+     "tag": "q-word-order",
+     "ru": "В вопросе does стоит перед подлежащим it, а не после него: How long does it take?",
+     "en": "In a question does comes before the subject it, not after it: How long does it take?"
     },
     {
-     "text": "Do",
+     "text": "does it",
      "right": true,
      "tag": null,
-     "ru": "Need — обычный глагол, поэтому вопрос строится через do, а с you нужно именно do.",
-     "en": "Need is a normal verb, so the question uses do, and you takes do."
+     "ru": "Подлежащее it, поэтому does; после how long идут does, it и глагол take без -s.",
+     "en": "The subject is it, so does; after how long come does, it and take without -s."
     }
    ],
-   "translation_ru": "Вам нужен хилер? Могу сыграть за Мерси.",
-   "gloss": "healer — герой, который лечит команду"
+   "translation_ru": "Сколько времени нужно, чтобы найти матч за DPS?",
+   "gloss": "DPS — герой, который наносит урон"
   },
   {
    "theme": "a1-do-questions",
@@ -1174,8 +1174,8 @@
      "text": "not",
      "right": false,
      "tag": "no-do",
-     "ru": "Одного not мало: в Present Simple отрицание строится с помощником, doesn't say. Русское «не говорит» тянет к not.",
-     "en": "Not alone is not enough: a Present Simple negative needs a helper, doesn't say."
+     "ru": "Русское «не говорит» тянет к not, но одного not мало: в Present Simple отрицание строится с помощником, doesn't say.",
+     "en": "Russian «не говорит» pulls towards not, but not alone is not enough: a Present Simple negative needs a helper, doesn't say."
     },
     {
      "text": "don't",
@@ -1289,35 +1289,35 @@
   },
   {
    "theme": "a1-do-questions",
-   "kind": "pick_reply",
+   "kind": "pick_word",
    "interest": "general",
    "contrast": false,
-   "sentence": "Do your parents use Telegram?",
-   "full": "No, they don't. They just call me.",
+   "sentence": "How many languages ___ speak?",
+   "full": "How many languages does your teacher speak?",
    "options": [
     {
-     "text": "No, they aren't. They just call me.",
+     "text": "your teacher does",
      "right": false,
-     "tag": "no-do",
-     "ru": "Aren't отвечает на вопросы с are, а этот вопрос с do: No, they don't.",
-     "en": "Aren't answers questions with are; this question has do: No, they don't."
+     "tag": "q-word-order",
+     "ru": "В вопросе does стоит перед подлежащим: does your teacher speak, а не your teacher does.",
+     "en": "In a question does comes before the subject: does your teacher speak, not your teacher does."
     },
     {
-     "text": "No, they doesn't. They just call me.",
+     "text": "do your teacher",
      "right": false,
      "tag": "no-third-s",
-     "ru": "Doesn't — только для he, she и it, а с they нужно don't.",
-     "en": "Doesn't is only for he, she and it; they takes don't."
+     "ru": "Учитель — это he или she, поэтому does, а не do.",
+     "en": "Your teacher is he or she, so does, not do."
     },
     {
-     "text": "No, they don't. They just call me.",
+     "text": "does your teacher",
      "right": true,
      "tag": null,
-     "ru": "На вопрос с do отвечают тоже с do: No, they don't.",
-     "en": "A question with do gets a short answer with do: No, they don't."
+     "ru": "Учитель — это he или she, поэтому does; после how many languages идут does, подлежащее и глагол speak без -s.",
+     "en": "Your teacher is he or she, so does; after how many languages come does, the subject and speak without -s."
     }
    ],
-   "translation_ru": "— Твои родители пользуются Telegram? — Нет. Они мне просто звонят.",
+   "translation_ru": "На скольких языках говорит твой учитель?",
    "gloss": null
   }
  ],
