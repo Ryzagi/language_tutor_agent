@@ -19,7 +19,7 @@
           "text": "might not have died",
           "right": true,
           "tag": null,
-          "ru": "Игра уже прошла, смертей не вернуть: результат в прошлом — might not have + третья форма, might not have died.",
+          "ru": "Игра уже прошла, и этого не изменить: результат в прошлом — might not have + третья форма, might not have died.",
           "en": "The game is over and the deaths happened: a past result takes might not have + past participle."
         },
         {
@@ -39,10 +39,10 @@
       "interest": "overwatch",
       "contrast": false,
       "sentence": "If Ana hadn't put their Reinhardt to sleep, we could have lost the point.",
-      "full": "If Ana hadn't put their Reinhardt to sleep, we could have lost the point. — Ана усыпила их Райнхардта, иначе мы могли потерять точку.",
+      "full": "If Ana hadn't put their Reinhardt to sleep, we could have lost the point. — Ана усыпила их Райнхардта, а то мы могли бы потерять точку.",
       "options": [
         {
-          "text": "Ана усыпила их Райнхардта, иначе мы могли потерять точку.",
+          "text": "Ана усыпила их Райнхардта, а то мы могли бы потерять точку.",
           "right": true,
           "tag": null,
           "ru": "Hadn't put — условие, которого не было: Ана на деле усыпила Райнхардта, а could have lost — риск, который не сбылся.",
@@ -92,8 +92,8 @@
           "text": "Not at all! I would never have guessed if you hadn't told me.",
           "right": true,
           "tag": null,
-          "ru": "Тебе ведь сказали заранее: would never have guessed в результате и hadn't told после if — о прошлом, которое не изменить.",
-          "en": "You were told beforehand: would never have guessed in the result and hadn't told after if, about a past you cannot change."
+          "ru": "Друг сам только что сказал, что это была первая игра на Локи: would never have guessed в результате и hadn't told после if — о прошлом, которое не изменить.",
+          "en": "Your friend has just said it was the first time: would never have guessed in the result and hadn't told after if, about a past you cannot change."
         }
       ],
       "translation_ru": null,
@@ -177,8 +177,8 @@
           "text": "If we would have been told about the deadline sooner, we could have planned better.",
           "right": false,
           "tag": "would-in-if",
-          "ru": "Would не ставят в часть с if, и в пассиве тоже: had been told.",
-          "en": "Would does not go in the if part, in the passive too: had been told."
+          "ru": "Would не ставят в часть с if, даже в пассиве: had been told.",
+          "en": "Would does not go in the if part, even in the passive: had been told."
         },
         {
           "text": "If we have been told about the deadline sooner, we could have planned better.",
@@ -254,11 +254,11 @@
           "en": "Would does not go in the if part: use if you had stayed."
         },
         {
-          "text": "Wow! If you had stayed at home, you might never meet him.",
+          "text": "Wow! If you have stayed at home, you might never have met him.",
           "right": false,
           "tag": "mixed-tense",
-          "ru": "Might never meet — о настоящем или будущем, а знакомство уже случилось на вечеринке: нужно might never have met.",
-          "en": "Might never meet is about now or the future, but you already met at the party: use might never have met."
+          "ru": "Present Perfect не передаёт нереальное прошлое: в части с if нужно had stayed.",
+          "en": "The Present Perfect cannot show an unreal past: the if part needs had stayed."
         }
       ],
       "translation_ru": null,
@@ -372,11 +372,11 @@
       "full": "You missed it! I wish you could have seen it: our Jeff swallowed half their team!",
       "options": [
         {
-          "text": "could see",
+          "text": "have seen",
           "right": false,
           "tag": "wish-present",
-          "ru": "Could see — о настоящем, а момент уже прошёл: нужно could have seen.",
-          "en": "Could see is about now, but the moment is over: use could have seen."
+          "ru": "Have + третья форма после wish не ставят; о прошлом, которое уже не изменить, нужно could have seen.",
+          "en": "Wish does not take have + past participle; for a past you cannot change, use could have seen."
         },
         {
           "text": "could have seen",
@@ -533,22 +533,22 @@
       "kind": "fill_gap",
       "interest": "lol",
       "contrast": false,
-      "sentence": "What a comeback! Only by stealing Baron ___ back into the game.",
-      "full": "What a comeback! Only by stealing Baron did they get back into the game.",
+      "sentence": "They were far behind after twenty minutes, and only by stealing Baron ___ back into the game.",
+      "full": "They were far behind after twenty minutes, and only by stealing Baron did they get back into the game.",
       "options": [
         {
           "text": "did they get",
           "right": true,
           "tag": null,
-          "ru": "Only by в начале — дальше порядок как в вопросе: did they get, а глагол в базовой форме.",
-          "en": "With only by at the start, question order follows: did they get, with the verb in the base form."
+          "ru": "Only by в начале части — дальше порядок как в вопросе: did they get, а глагол в базовой форме.",
+          "en": "With only by at the start of the clause, question order follows: did they get, with the verb in the base form."
         },
         {
           "text": "they got",
           "right": false,
           "tag": "no-inversion",
-          "ru": "После only by в начале нужен порядок как в вопросе: did they get, а не they got.",
-          "en": "After only by at the start, use question order: did they get, not they got."
+          "ru": "После only by в начале части нужен порядок как в вопросе: did they get, а не they got.",
+          "en": "After only by at the start of the clause, use question order: did they get, not they got."
         },
         {
           "text": "did they got",
@@ -639,8 +639,8 @@
       "kind": "fill_gap",
       "interest": "marvel_rivals",
       "contrast": false,
-      "sentence": "___ for their Mantis, this fight would be over already!",
-      "full": "Were it not for their Mantis, this fight would be over already!",
+      "sentence": "Thank you for an amazing season, everyone. ___ for our Mantis and Luna Snow, we would never have made the playoffs.",
+      "full": "Thank you for an amazing season, everyone. Were it not for our Mantis and Luna Snow, we would never have made the playoffs.",
       "options": [
         {
           "text": "Were it not",
@@ -851,8 +851,8 @@
           "text": "Badly. If I had watched a guide first, I might know what I'm doing.",
           "right": true,
           "tag": null,
-          "ru": "Гайд не посмотрен раньше (had watched), а толку нет сейчас (what I'm doing): прошлое условие, настоящий результат — might know.",
-          "en": "No guide was watched before (had watched), and you are lost now (what I'm doing): a past condition, a present result, might know."
+          "ru": "Гайда перед игрой не было (had watched), а разобраться не выходит сейчас (what I'm doing): прошлое условие, настоящий результат — might know.",
+          "en": "You did not watch a guide first (had watched), and you are lost now (what I'm doing): a past condition and a present result, might know."
         },
         {
           "text": "Badly. If I had watched a guide first, I might have known what I'm doing.",
@@ -917,8 +917,8 @@
           "text": "can aim",
           "right": false,
           "tag": "mixed-tense",
-          "ru": "Can aim — для реального условия, а здесь нереальное: так целиться не получается, нужно could aim.",
-          "en": "Can aim is for a real condition; this one is unreal, as you cannot aim like that: could aim."
+          "ru": "Can aim — для реального условия, а здесь нереальное: целиться как друг у тебя не получается, нужно could aim.",
+          "en": "Can aim is for a real condition; this one is unreal, as you cannot aim like your friend: could aim."
         },
         {
           "text": "would aim",
@@ -931,8 +931,8 @@
           "text": "could aim",
           "right": true,
           "tag": null,
-          "ru": "Так целиться ты не умеешь ни тогда, ни сейчас: could aim — нереальное настоящее, а выбор в прошлом — would have picked.",
-          "en": "You cannot aim like that, then or now: could aim is an unreal present, and the past choice is would have picked."
+          "ru": "Целиться как друг ты не умеешь ни тогда, ни сейчас: could aim — нереальное настоящее, а выбор героя был в прошлом — would have picked.",
+          "en": "You cannot aim like your friend, then or now: could aim is an unreal present, and the past choice takes would have picked."
         }
       ],
       "translation_ru": null,
@@ -980,11 +980,11 @@
       "full": "If I'd learned to drive when Dad offered, I could drive us to the lake tomorrow.",
       "options": [
         {
-          "text": "could have driven",
+          "text": "will drive",
           "right": false,
           "tag": "mixed-tense",
-          "ru": "Поездка завтра (tomorrow), поэтому не could have driven, а could drive.",
-          "en": "The trip is tomorrow, so not could have driven but could drive."
+          "ru": "Will — для реального будущего, а водить ты не умеешь, и поездка за рулём нереальна: нужно could drive.",
+          "en": "Will is for a real future, but you cannot drive, so the result is unreal: use could drive."
         },
         {
           "text": "could drive",
@@ -1013,11 +1013,11 @@
       "full": "I can't. If I hadn't used up all my days off, I would come with you.",
       "options": [
         {
-          "text": "I can't. If I hadn't used up all my days off, I would have come with you.",
+          "text": "I can't. If I hadn't used up all my days off, I will come with you.",
           "right": false,
           "tag": "mixed-tense",
-          "ru": "Поездка ещё впереди, в июне, поэтому would come, а не would have come.",
-          "en": "The trip is still ahead, in June, so would come, not would have come."
+          "ru": "Will — для реального будущего, а поехать ты не можешь: в нереальном результате нужно would come.",
+          "en": "Will is for a real future, but you cannot go: an unreal result needs would come."
         },
         {
           "text": "I can't. If I wouldn't have used up all my days off, I would come with you.",
@@ -1115,7 +1115,7 @@
       "kind": "pick_sentence",
       "interest": "overwatch",
       "contrast": false,
-      "sentence": "Как спросить: «Это ты всё время сбивал меня с карты за Лусио?»",
+      "sentence": "Как спросить: «Это ты всё время скидывал меня с карты за Лусио?»",
       "full": "Was it you who kept knocking me off the map as Lúcio?",
       "options": [
         {
@@ -1374,8 +1374,8 @@
       "kind": "fill_gap",
       "interest": "lol",
       "contrast": false,
-      "sentence": "Our support is ill, so we kindly ask that Kenji ___ to replace him in tomorrow's match.",
-      "full": "Our support is ill, so we kindly ask that Kenji be allowed to replace him in tomorrow's match.",
+      "sentence": "Our support is away on a work trip, so we kindly ask that Kenji ___ to replace him in Sunday's match.",
+      "full": "Our support is away on a work trip, so we kindly ask that Kenji be allowed to replace him in Sunday's match.",
       "options": [
         {
           "text": "allowed",
@@ -1454,33 +1454,33 @@
       "kind": "pick_word",
       "interest": "marvel_rivals",
       "contrast": false,
-      "sentence": "The admins ___ that every team include at least one Strategist.",
-      "full": "The admins recommend that every team include at least one Strategist.",
+      "sentence": "Many Marvel Rivals guides ___ that a new player learn one hero well before trying others.",
+      "full": "Many Marvel Rivals guides recommend that a new player learn one hero well before trying others.",
       "options": [
         {
-          "text": "say",
+          "text": "hope",
           "right": false,
           "tag": "should-subj",
-          "ru": "Say that просто передаёт слова, после него нужно includes; базовая форма include идёт после recommend.",
-          "en": "Say that just reports words and needs includes; the base form include follows recommend."
+          "ru": "Hope that выражает надежду, и после него идёт обычное время, learns; базовая форма learn идёт после recommend.",
+          "en": "Hope that expresses a hope and takes an ordinary tense, learns; the base form learn follows recommend."
         },
         {
           "text": "recommend",
           "right": true,
           "tag": null,
-          "ru": "Recommend that + базовая форма для всех лиц: every team include, без -s, как в правилах и советах.",
-          "en": "Recommend that takes the base form for every subject: every team include, no -s, as in rules and advice."
+          "ru": "Recommend that + базовая форма для всех лиц: a new player learn, без -s, — так дают совет.",
+          "en": "Recommend that takes the base form for every subject: a new player learn, no -s, as in advice."
         },
         {
           "text": "want",
           "right": false,
           "tag": "to-after-enjoy",
-          "ru": "Want не строится с that: нужно want every team to include; include без to идёт после recommend that.",
-          "en": "Want does not take that: it needs want every team to include; include without to follows recommend that."
+          "ru": "Want не строится с that: нужно want a new player to learn; learn без to идёт после recommend that.",
+          "en": "Want does not take that: it needs want a new player to learn; learn without to follows recommend that."
         }
       ],
       "translation_ru": null,
-      "gloss": "Strategist — стратег, роль лекаря в Marvel Rivals"
+      "gloss": null
     },
     {
       "theme": "c2-subjunctive",
@@ -1527,29 +1527,29 @@
       "kind": "fill_gap",
       "interest": "chatting",
       "contrast": false,
-      "sentence": "Got Lucia's invite? She requests that every guest ___ something green, haha.",
-      "full": "Got Lucia's invite? She requests that every guest wear something green, haha.",
+      "sentence": "Got Lucia's invite? She insists that every guest ___ something green, haha.",
+      "full": "Got Lucia's invite? She insists that every guest wear something green, haha.",
       "options": [
         {
           "text": "wore",
           "right": false,
           "tag": "should-subj",
-          "ru": "Прошедшую форму после request that не ставят, хотя по-русски «чтобы надели»: нужно wear.",
-          "en": "Request that does not take a past form, even though Russian uses one after «чтобы»: use wear."
+          "ru": "Когда insist that выражает требование, прошедшую форму не ставят, хотя по-русски «чтобы надели»: нужно wear.",
+          "en": "When insist that makes a demand, it does not take a past form, even though Russian uses one after «чтобы»: use wear."
         },
         {
           "text": "wear",
           "right": true,
           "tag": null,
-          "ru": "После request that — базовая форма для всех лиц: every guest wear, без -s.",
-          "en": "After request that, the base form is used for every subject: every guest wear, no -s."
+          "ru": "После insist that — базовая форма для всех лиц: every guest wear, без -s.",
+          "en": "After insist that, the base form is used for every subject: every guest wear, no -s."
         },
         {
           "text": "would wear",
           "right": false,
           "tag": "should-subj",
-          "ru": "Would после request that не ставят, хотя русское «чтобы» похоже на «бы»: нужно wear.",
-          "en": "Would does not follow request that, even though Russian «чтобы» looks like «бы»: use wear."
+          "ru": "Would после insist that не ставят, хотя русское «чтобы» похоже на «бы»: нужно wear.",
+          "en": "Would does not follow insist that, even though Russian «чтобы» looks like «бы»: use wear."
         }
       ],
       "translation_ru": null,
@@ -1560,32 +1560,32 @@
       "kind": "pick_sentence",
       "interest": "general",
       "contrast": false,
-      "sentence": "Как написать в новости: «Жители призывают, чтобы деревья в старом парке не вырубали»?",
-      "full": "Residents urge that the trees in the old park not be cut down.",
+      "sentence": "Как написать в новости: «Жители призывают не вырубать деревья в старом парке»?",
+      "full": "Residents are urging that the trees in the old park not be cut down.",
       "options": [
         {
-          "text": "Residents urge that the trees in the old park not be cut down.",
+          "text": "Residents are urging that the trees in the old park not be cut down.",
           "right": true,
           "tag": null,
           "ru": "После urge that — базовая форма: в отрицании просто not, в пассиве not be cut down.",
           "en": "After urge that comes the base form: the negative is just not, and the passive is not be cut down."
         },
         {
-          "text": "Residents urge that the trees in the old park not cut down.",
+          "text": "Residents are urging that the trees in the old park not cut down.",
           "right": false,
           "tag": "passive-no-be",
           "ru": "Деревья рубят люди, а не сами деревья, поэтому нужен пассив с be: not be cut down.",
           "en": "People cut the trees down, the trees do not do it, so the passive needs be: not be cut down."
         },
         {
-          "text": "Residents urge that the trees in the old park wouldn't be cut down.",
+          "text": "Residents are urging that the trees in the old park wouldn't be cut down.",
           "right": false,
           "tag": "should-subj",
           "ru": "Would после urge that не ставят, хотя русское «чтобы» похоже на «бы»: нужно not be cut down.",
           "en": "Would does not follow urge that, even though Russian «чтобы» looks like «бы»: use not be cut down."
         },
         {
-          "text": "Residents urge that the trees in the old park don't be cut down.",
+          "text": "Residents are urging that the trees in the old park don't be cut down.",
           "right": false,
           "tag": "should-subj",
           "ru": "В отрицании после urge that do не нужен: просто not + базовая форма, not be.",
@@ -1600,36 +1600,36 @@
       "kind": "fill_gap",
       "interest": "general",
       "contrast": false,
-      "sentence": "It is essential that the applicant ___ present in person at the interview.",
-      "full": "It is essential that the applicant be present in person at the interview.",
+      "sentence": "Because of the new security checks, we advise that each passenger ___ at the airport three hours before departure.",
+      "full": "Because of the new security checks, we advise that each passenger arrive at the airport three hours before departure.",
       "options": [
         {
-          "text": "will be",
+          "text": "will arrive",
           "right": false,
           "tag": "should-subj",
-          "ru": "Will после It is essential that не ставят: нужна базовая форма be.",
-          "en": "Will does not follow It is essential that: the base form be is needed."
+          "ru": "Will после advise that в совете не ставят: нужна базовая форма arrive.",
+          "en": "Will does not follow advise that when it gives advice: the base form arrive is needed."
         },
         {
-          "text": "was",
+          "text": "arrived",
           "right": false,
           "tag": "should-subj",
-          "ru": "Прошедшую форму после It is essential that не ставят, хотя по-русски «чтобы присутствовал»: нужно be.",
-          "en": "It is essential that does not take a past form, even though Russian uses one after «чтобы»: use be."
+          "ru": "Прошедшую форму после advise that не ставят, хотя по-русски «чтобы приехал»: нужно arrive.",
+          "en": "Advise that does not take a past form, even though Russian uses one after «чтобы»: use arrive."
         },
         {
-          "text": "be",
+          "text": "arrive",
           "right": true,
           "tag": null,
-          "ru": "После It is essential that — базовая форма be для всех лиц: the applicant be.",
-          "en": "After It is essential that, the base form be is used for every subject: the applicant be."
+          "ru": "После advise that в совете — базовая форма для всех лиц: each passenger arrive, без -s.",
+          "en": "After advise that, giving advice, the base form is used for every subject: each passenger arrive, no -s."
         },
         {
-          "text": "to be",
+          "text": "to arrive",
           "right": false,
           "tag": "should-subj",
-          "ru": "После that идут подлежащее и глагол без to: the applicant be.",
-          "en": "After that come a subject and a verb without to: the applicant be."
+          "ru": "После that идут подлежащее и глагол без to: each passenger arrive; с to было бы advise each passenger to arrive.",
+          "en": "After that come a subject and a verb without to: each passenger arrive; with to it would be advise each passenger to arrive."
         }
       ],
       "translation_ru": null,
