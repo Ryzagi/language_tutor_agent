@@ -26,7 +26,7 @@
           "text": "haven't taken",
           "right": true,
           "tag": null,
-          "ru": "С начала игры и до сих пор — период до сейчас: since требует Present Perfect, haven't taken.",
+          "ru": "С начала игры и до сих пор ни одной башни: период ещё идёт, поэтому с since нужен Present Perfect: haven't taken.",
           "en": "From the start of the game until now: since needs the Present Perfect, haven't taken."
         }
       ],
@@ -52,7 +52,7 @@
           "text": "Sure, we are friends for years. We met at a tournament in 2018.",
           "right": false,
           "tag": "ps-for-pp",
-          "ru": "Русское «дружим много лет» тянет к настоящему времени, но о периоде до сейчас с for говорят в Present Perfect.",
+          "ru": "Русское «дружим много лет» тянет к настоящему времени, но дружба началась раньше и длится до сих пор: с for нужен Present Perfect.",
           "en": "Russian uses the present here, but a period up to now with for needs the Present Perfect: we've been friends."
         },
         {
@@ -132,8 +132,8 @@
           "text": "Timur has gone from Silver to Platinum since the start of the season.",
           "right": true,
           "tag": null,
-          "ru": "Since the start of the season — период до сейчас, поэтому Present Perfect: has gone.",
-          "en": "Since the start of the season is a period up to now, so the Present Perfect: has gone."
+          "ru": "Сезон начался раньше и ещё идёт, поэтому с since нужен Present Perfect: has gone.",
+          "en": "The season started earlier and is still going, so since needs the Present Perfect: has gone."
         }
       ],
       "translation_ru": null,
@@ -198,8 +198,8 @@
           "text": "hasn't written",
           "right": true,
           "tag": null,
-          "ru": "С пятницы и до сих пор — это период до сейчас: since требует Present Perfect, hasn't written.",
-          "en": "From Friday until now is a period up to now: since needs the Present Perfect, hasn't written."
+          "ru": "С пятницы и до сих пор Катя молчит: период ещё идёт, поэтому с since нужен Present Perfect: hasn't written.",
+          "en": "Katya has been silent from Friday until now, so since needs the Present Perfect: hasn't written."
         },
         {
           "text": "hasn't wrote",
@@ -250,29 +250,29 @@
       "kind": "pick_sentence",
       "interest": "general",
       "contrast": false,
-      "sentence": "Как сказать: «Мои родители женаты уже тридцать лет. Они познакомились в Казани в девяностые»?",
-      "full": "My parents have been married for thirty years now. They met in Kazan in the nineties.",
+      "sentence": "Как спросить: «Сколько ты уже живёшь в Казани?»",
+      "full": "How long have you lived in Kazan?",
       "options": [
         {
-          "text": "My parents are married for thirty years now. They met in Kazan in the nineties.",
+          "text": "How long do you live in Kazan?",
           "right": false,
           "tag": "ps-for-pp",
-          "ru": "Русское «женаты уже тридцать лет» тянет к настоящему времени, но for ... now требует Present Perfect.",
-          "en": "Russian uses the present here, but for ... now needs the Present Perfect: have been married."
+          "ru": "Русское «живёшь» тянет к настоящему времени, но о том, что началось раньше и длится до сих пор, спрашивают в Present Perfect.",
+          "en": "Russian uses the present here, but a question about what started earlier and still goes on needs the Present Perfect."
         },
         {
-          "text": "My parents have been married for thirty years now. They've met in Kazan in the nineties.",
+          "text": "How long did you live in Kazan?",
           "right": false,
-          "tag": "pp-past-time",
-          "ru": "In the nineties — законченное время, с ним Present Perfect не ставят: they met.",
-          "en": "The nineties are a finished time, so the Present Perfect does not fit: they met."
+          "tag": "ps-for-pp",
+          "ru": "Past Simple спрашивает о том, что уже закончилось, а человек живёт в Казани и сейчас: have lived.",
+          "en": "The Past Simple asks about something that is over, but you still live in Kazan: have lived."
         },
         {
-          "text": "My parents have been married for thirty years now. They met in Kazan in the nineties.",
+          "text": "How long have you lived in Kazan?",
           "right": true,
           "tag": null,
-          "ru": "Брак длится до сих пор — have been married, а знакомство было в девяностые — met.",
-          "en": "The marriage still goes on, so have been married; they met in the nineties, a finished time, so met."
+          "ru": "Человек жил в Казани раньше и живёт сейчас, а спрашивают, сколько это длится: how long + have + lived.",
+          "en": "You started living there earlier and still live there, so ask how long with have + lived."
         }
       ],
       "translation_ru": null,
@@ -363,29 +363,29 @@
       "kind": "fill_gap",
       "interest": "overwatch",
       "contrast": false,
-      "sentence": "Wow, Marco ___ once since the start of the match!",
-      "full": "Wow, Marco hasn't died once since the start of the match!",
+      "sentence": "Our Mercy ___ the match five minutes ago, so we're playing four against five.",
+      "full": "Our Mercy left the match five minutes ago, so we're playing four against five.",
       "options": [
         {
-          "text": "didn't die",
+          "text": "has left",
           "right": false,
-          "tag": "ps-for-pp",
-          "ru": "Матч ещё идёт, а Past Simple — для законченного времени; с since нужно hasn't died.",
-          "en": "The match is still on, and the Past Simple is for a finished time; since needs hasn't died."
+          "tag": "pp-past-time",
+          "ru": "Результат виден сейчас, но ago называет законченное время, а с ним Present Perfect не ставят: left.",
+          "en": "The result shows now, but ago names a finished time, so not the Present Perfect: left."
         },
         {
-          "text": "haven't died",
+          "text": "leaved",
           "right": false,
-          "tag": "no-third-s",
-          "ru": "Marco — это he, а с he нужно hasn't, а не haven't.",
-          "en": "Marco is he, and he takes hasn't, not haven't."
+          "tag": "past-form",
+          "ru": "Leave — неправильный глагол: прошедшая форма left, а не leaved.",
+          "en": "Leave is irregular: its past form is left, not leaved."
         },
         {
-          "text": "hasn't died",
+          "text": "left",
           "right": true,
           "tag": null,
-          "ru": "С начала матча и до сих пор — период до сейчас: since требует Present Perfect, hasn't died.",
-          "en": "From the start of the match until now: since needs the Present Perfect, hasn't died."
+          "ru": "Five minutes ago — законченное время, поэтому Past Simple: left, хотя результат виден и сейчас.",
+          "en": "Five minutes ago is a finished time, so the Past Simple: left, even though the result shows now."
         }
       ],
       "translation_ru": null,
@@ -450,7 +450,7 @@
           "text": "I started last winter, and I've played almost every day since.",
           "right": true,
           "tag": null,
-          "ru": "Last winter — законченное время: started; since — период до сейчас: I've played.",
+          "ru": "Last winter — законченное время: started; since в конце значит «с тех пор и до сих пор»: I've played.",
           "en": "Last winter is a finished time, so started; since runs up to now, so I've played."
         },
         {
@@ -550,35 +550,35 @@
       "interest": "general",
       "contrast": false,
       "sentence": "You look tired.",
-      "full": "I didn't sleep well last night.",
+      "full": "I've had three exams so far this week, and I slept only four hours last night.",
       "options": [
         {
-          "text": "I haven't slept well last night.",
+          "text": "I had three exams so far this week, and I slept only four hours last night.",
+          "right": false,
+          "tag": "ps-for-pp",
+          "ru": "So far значит «пока что, к этому моменту»: неделя ещё идёт, и с so far нужен Present Perfect: I've had.",
+          "en": "So far means up to this moment: the week is still going, and so far needs the Present Perfect: I've had."
+        },
+        {
+          "text": "I've had three exams so far this week, and I've slept only four hours last night.",
           "right": false,
           "tag": "pp-past-time",
-          "ru": "С last night Present Perfect не ставят: ночь прошла, нужно didn't sleep.",
-          "en": "Last night is over, so not the Present Perfect: didn't sleep."
+          "ru": "С last night Present Perfect не ставят: ночь закончилась, нужно slept.",
+          "en": "Last night is over, so not the Present Perfect: slept."
         },
         {
-          "text": "I didn't slept well last night.",
-          "right": false,
-          "tag": "did-past",
-          "ru": "После didn't глагол в базовой форме: sleep, а не slept.",
-          "en": "After didn't the verb is in the base form: sleep, not slept."
-        },
-        {
-          "text": "I didn't sleep well last night.",
+          "text": "I've had three exams so far this week, and I slept only four hours last night.",
           "right": true,
           "tag": null,
-          "ru": "Last night — законченное время, поэтому Past Simple: didn't sleep.",
-          "en": "Last night is a finished time, so the Past Simple: didn't sleep."
+          "ru": "Неделя ещё идёт — so far this week, поэтому I've had; last night закончилась, поэтому slept.",
+          "en": "The week is still going, so far this week, so I've had; last night is over, so slept."
         },
         {
-          "text": "I not slept well last night.",
+          "text": "I've had three exams so far this week, and I sleep only four hours last night.",
           "right": false,
-          "tag": "no-do",
-          "ru": "В отрицании о прошлом нужен did: I didn't sleep, а не просто not.",
-          "en": "A negative about the past needs did: I didn't sleep, not just not."
+          "tag": "past-form",
+          "ru": "Это было прошлой ночью, поэтому нужна форма прошедшего slept, а не sleep.",
+          "en": "It was last night, so the verb needs its past form slept, not sleep."
         }
       ],
       "translation_ru": null,
@@ -629,36 +629,36 @@
       "kind": "pick_reply",
       "interest": "lol",
       "contrast": false,
-      "sentence": "Are you playing League with us tonight?",
-      "full": "Yes, if Misha is free. We need a fifth player.",
+      "sentence": "How's bot lane going?",
+      "full": "Not great. We'll lose it unless our jungler comes to help.",
       "options": [
         {
-          "text": "Yes, if Misha will be free. We need a fifth player.",
+          "text": "Not great. We'll lose it unless our jungler will come to help.",
           "right": false,
           "tag": "will-after-if",
-          "ru": "Русское «если Миша будет свободен» тянет к will, но после if ставят настоящее время: is free.",
-          "en": "Russian uses the future here, but after if English uses the present: is free."
+          "ru": "Русское «если лесник не придёт» — будущее, но после unless, как после if, will не ставят: comes.",
+          "en": "Russian uses the future here, but unless, like if, takes no will: comes."
         },
         {
-          "text": "Yes, if Misha free. We need a fifth player.",
+          "text": "Not great. We'll lose it unless our jungler come to help.",
           "right": false,
-          "tag": "be-omitted",
-          "ru": "Free — не глагол, поэтому нужен is: if Misha is free.",
-          "en": "Free is not a verb, so you need is: if Misha is free."
+          "tag": "no-third-s",
+          "ru": "Jungler — это he, поэтому к глаголу нужно -s: comes.",
+          "en": "The jungler is he, so the verb needs -s: comes."
         },
         {
-          "text": "Yes, if Misha is free. We need a fifth player.",
+          "text": "Not great. We'll lose it unless our jungler comes to help.",
           "right": true,
           "tag": null,
-          "ru": "После if — настоящее время: Misha is free, хотя речь о сегодняшнем вечере.",
-          "en": "After if use the present: Misha is free, even though it is about tonight."
+          "ru": "Unless значит «если не», и после него, как после if, — настоящее время: our jungler (he) comes.",
+          "en": "Unless means if not, and like if it takes the present: our jungler is he, so comes."
         },
         {
-          "text": "Yes, if Misha would be free. We need a fifth player.",
+          "text": "Not great. We'll lose it unless our jungler would come to help.",
           "right": false,
           "tag": "would-in-if",
-          "ru": "Would не ставят в часть с if; о реальном плане там нужно is free.",
-          "en": "Would does not go in the if part; a real plan takes is free."
+          "ru": "Would не ставят после unless; о реальном будущем там нужно comes.",
+          "en": "Would does not go after unless; for a real future it takes comes."
         }
       ],
       "translation_ru": null,
@@ -982,8 +982,8 @@
           "text": "Overwatch tournaments at our club are held in Saturdays.",
           "right": false,
           "tag": "in-for-on",
-          "ru": "Русское «по субботам» тянет к in, но перед днями недели ставят on.",
-          "en": "Russian pulls toward in here, but days of the week take on."
+          "ru": "Русское «в субботу» тянет к in, но перед днями недели ставят on, и «по субботам» — тоже on Saturdays.",
+          "en": "Russian «в субботу» pulls toward in, but days of the week take on, so «по субботам» is on Saturdays too."
         }
       ],
       "translation_ru": null,
@@ -1034,8 +1034,8 @@
       "kind": "fill_gap",
       "interest": "marvel_rivals",
       "contrast": false,
-      "sentence": "Jeff the Land Shark ___ in every match I played yesterday.",
-      "full": "Jeff the Land Shark was picked in every match I played yesterday.",
+      "sentence": "Jeff the Land Shark ___ in every single match yesterday.",
+      "full": "Jeff the Land Shark was picked in every single match yesterday.",
       "options": [
         {
           "text": "picked",
