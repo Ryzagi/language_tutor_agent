@@ -190,10 +190,11 @@ def stock_faults(
     them all. ``before`` holds the theme's exercises numbered before them: the writers' PER_THEME, the starters' and
     those of earlier series.
 
-    Each keeps to what the theme's writers used, as a starter exercise does: a kind they used ("kind"); as many options
-    as the pipeline gives the level, 3 at A0 to A2 and 4 above ("options"); each wrong option on a tag of its own, one
-    the writers' or the starters' wrong options carry or one the theme borrows, see BORROWED ("tags"); no contrast
-    ("contrast"). The series holds as many exercises of each interest as ``interests`` counts ("interests"); at least
+    Each keeps to what the theme's writers used, as a starter exercise does: a kind they used ("kind"); 3 options at
+    A0 to A2, and 3 or 4 above ("options"); each wrong option on a tag of its own, one the writers' or the starters'
+    wrong options carry or one the theme borrows, see BORROWED ("tags"); no contrast ("contrast"). Four options were
+    the rule above A2 at first, as the pipeline gives them; but a theme with three usable tags then has one shape for
+    every exercise (each a reported question, each a passive), so a writer may leave a tag out (2026-12-10). The series holds as many exercises of each interest as ``interests`` counts ("interests"); at least
     two kinds, or the one the writers used, and none in more than half the series ("kinds"); the right option at no
     place in more than half of it ("right-place"). Nothing is written twice: no exercise of the series has the sentence
     or the full sentence of another exercise of the theme, one numbered before it or one of the series ("repeat")."""
@@ -207,7 +208,7 @@ def stock_faults(
         wrong = [o.tag for o in e.options if not o.right]
         if e.kind not in kinds:
             found.append(("kind", f"{e.key}: {e.kind}"))
-        if len(e.options) != (3 if level <= Level.A2 else 4):
+        if len(e.options) not in ((3,) if level <= Level.A2 else (3, 4)):
             found.append(("options", e.key))
         if len(set(wrong)) != len(wrong) or not set(wrong) <= allowed:
             found.append(("tags", f"{e.key}: {wrong}"))
@@ -232,8 +233,8 @@ def stock_faults(
 def free_faults(theme_id: str, exercises: Sequence[Exercise], first: int) -> list[tuple[str, list[str]]]:
     """The free checks of the bot's own writer (``free_checks.faults``) on the theme's ``exercises`` from the ``first``
     on, as (key, codes) for each that breaks one: each exercise as the draft of the order it answers (``written``),
-    with as many options as the pipeline gives the level, and as the stock the theme's other exercises, as the pilot
-    keys a theme's stock for the duplicate rule.
+    with 3 options at A0 to A2 and 3 or 4 above, and as the stock the theme's other exercises, as the pilot keys a
+    theme's stock for the duplicate rule.
 
     No rule is left out, as none is foreign to a hand-written exercise; but as the order is the one the exercise
     answers, "tags" holds here only that the right option has none (``stock_faults`` holds which tags the wrong ones
@@ -243,7 +244,8 @@ def free_faults(theme_id: str, exercises: Sequence[Exercise], first: int) -> lis
     found = []
     for n in range(first, len(exercises)):
         order, draft = written(exercises[n])
-        order = replace(order, options=3 if info.theme.level <= Level.A2 else 4)
+        most = 3 if info.theme.level <= Level.A2 else 4  # above A2 a hand-written exercise may also have 3
+        order = replace(order, options=min(max(len(exercises[n].options), 3), most))
         codes = faults(order, draft, info, {*keys[:n], *keys[n + 1 :]})
         if codes:
             found.append((exercises[n].key, codes))
