@@ -191,10 +191,13 @@ def stock_faults(
     those of earlier series.
 
     Each keeps to what the theme's writers used, as a starter exercise does: a kind they used ("kind"); 3 options at
-    A0 to A2, and 3 or 4 above ("options"); each wrong option on a tag of its own, one the writers' or the starters'
-    wrong options carry or one the theme borrows, see BORROWED ("tags"); no contrast ("contrast"). Four options were
-    the rule above A2 at first, as the pipeline gives them; but a theme with three usable tags then has one shape for
-    every exercise (each a reported question, each a passive), so a writer may leave a tag out (2026-12-10). The series holds as many exercises of each interest as ``interests`` counts ("interests"); at least
+    A0 to A2, and 3 or 4 above ("options"); each wrong option on a tag the writers' or the starters' wrong options
+    carry or one the theme borrows, see BORROWED ("tags"); no contrast ("contrast"). At first a stock exercise was held
+    to the starters' rule, four options above A2 and each wrong option on a tag of its own; but the map's tags are
+    coarse, and a theme with one tag of its own then drags a second theme's mistake into every sentence (an article
+    into each plural), and one with three has one shape for every exercise (each a reported question, each a passive).
+    So, as in the writers' files, two wrong options may be two forms of one tag's mistake, and a tag may be left out
+    (2026-12-10). That the wrong options are different mistakes, each a real one, is for the readers to judge. The series holds as many exercises of each interest as ``interests`` counts ("interests"); at least
     two kinds, or the one the writers used, and none in more than half the series ("kinds"); the right option at no
     place in more than half of it ("right-place"). Nothing is written twice: no exercise of the series has the sentence
     or the full sentence of another exercise of the theme, one numbered before it or one of the series ("repeat")."""
@@ -210,7 +213,7 @@ def stock_faults(
             found.append(("kind", f"{e.key}: {e.kind}"))
         if len(e.options) not in ((3,) if level <= Level.A2 else (3, 4)):
             found.append(("options", e.key))
-        if len(set(wrong)) != len(wrong) or not set(wrong) <= allowed:
+        if not set(wrong) <= allowed:
             found.append(("tags", f"{e.key}: {wrong}"))
         if e.contrast:
             found.append(("contrast", e.key))
@@ -438,7 +441,7 @@ NO_PICK_WORD = [
         (spoiled(5, full_sentence=GOOD[4].full_sentence), SAMPLE_BEFORE, {"repeat"}),
         (spoiled(6, sentence=GOOD[1].sentence.lower().removesuffix(".")), SAMPLE_BEFORE, {"repeat"}),
         (retagged(1, OTHER_TAG), SAMPLE_BEFORE, {"tags"}),
-        (retagged(1, SAMPLE_TAGS[0], SAMPLE_TAGS[0]), SAMPLE_BEFORE, {"tags"}),
+        (retagged(1, SAMPLE_TAGS[0], SAMPLE_TAGS[0]), SAMPLE_BEFORE, set()),
         (spoiled(4, options=(*GOOD[4].options, FOURTH)), SAMPLE_BEFORE, {"options"}),
         (spoiled(7, contrast=True), SAMPLE_BEFORE, {"contrast"}),
         ([replace(e, kind=ExerciseKind.FILL_GAP) for e in GOOD], SAMPLE_BEFORE, {"kinds"}),
