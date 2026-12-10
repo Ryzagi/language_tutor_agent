@@ -368,6 +368,14 @@ def test_the_stock_exercises_of_a_theme_keep_to_what_its_writers_used(theme_id):
         before = [*before, *exercises]
 
 
+def test_a_stock_series_in_the_pack_covers_every_theme():
+    """A series is whole when it is in the pack: each of its files was written on a branch of its own, where the
+    series held only that file's themes, so the rules of one theme pass without this."""
+    for series, themes in SERIES.items():
+        assert set(themes) == set(INFO), series
+        assert sum(map(len, themes.values())) == len(INFO) * sum(SERIES_INTERESTS[series].values()), series
+
+
 @pytest.mark.parametrize("theme_id", list(INFO))
 def test_every_stock_exercise_passes_the_free_checks_of_the_bots_own_writer(theme_id):
     """As the starter exercises do (``tests/pipeline/test_free_checks.py``): see ``free_faults``."""
