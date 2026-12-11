@@ -839,32 +839,32 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "We called a doctor this morning. ___ says Tim must stay in bed.",
-   "full": "We called a doctor this morning. The doctor says Tim must stay in bed.",
+   "sentence": "We called a doctor this morning, and ___ says Tim must stay in bed.",
+   "full": "We called a doctor this morning, and the doctor says Tim must stay in bed.",
    "options": [
     {
-     "text": "A doctor",
+     "text": "a doctor",
      "right": false,
      "tag": "the-for-a",
      "ru": "Врача уже упомянули, это тот самый врач, поэтому the, а не a.",
      "en": "The doctor was already mentioned, so it is the doctor, not a doctor."
     },
     {
-     "text": "The doctor",
+     "text": "the doctor",
      "right": true,
      "tag": null,
      "ru": "Второе упоминание того же врача — the.",
      "en": "The second mention of the same doctor takes the."
     },
     {
-     "text": "Doctor",
+     "text": "doctor",
      "right": false,
      "tag": "no-article",
      "ru": "Перед одним человеком или предметом нужен артикль; по-русски «врач говорит» без него, но в английском так нельзя.",
      "en": "One person or thing needs an article, even though Russian has none."
     }
    ],
-   "translation_ru": "Утром мы вызвали врача. Врач говорит, что Тиму нужно лежать в постели.",
+   "translation_ru": "Утром мы вызвали врача, и врач говорит, что Тиму нужно лежать в постели.",
    "gloss": null
   },
   {
@@ -1256,32 +1256,32 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "Thank you for coming. ___ will take about an hour.",
-   "full": "Thank you for coming. The interview will take about an hour.",
+   "sentence": "Thank you for coming. As you know, ___ will take about an hour.",
+   "full": "Thank you for coming. As you know, the interview will take about an hour.",
    "options": [
     {
-     "text": "The interview",
+     "text": "the interview",
      "right": true,
      "tag": null,
      "ru": "Речь о собеседовании, которое идёт прямо сейчас, — оно ясно из ситуации: the.",
      "en": "It is the interview happening right now, clear from the situation: the."
     },
     {
-     "text": "An interview",
+     "text": "an interview",
      "right": false,
      "tag": "the-for-a",
      "ru": "An — для одного из многих, а здесь известно, о каком собеседовании речь, поэтому the.",
      "en": "An is for one of many; here both know which interview, so the."
     },
     {
-     "text": "Interview",
+     "text": "interview",
      "right": false,
      "tag": "no-article",
      "ru": "Перед одним предметом нужен артикль; по-русски «собеседование» без него, но в английском так нельзя.",
      "en": "A single countable noun needs an article in English."
     }
    ],
-   "translation_ru": "Спасибо, что пришли. Собеседование займёт около часа.",
+   "translation_ru": "Спасибо, что пришли. Как вы знаете, собеседование займёт около часа.",
    "gloss": null
   },
   {
@@ -1783,11 +1783,11 @@
      "en": "Without there the sentence does not work, and people is plural: there are."
     },
     {
-     "text": "There is too many people online.",
+     "text": "They are too many people online.",
      "right": false,
      "tag": "have-for-there",
-     "ru": "People — это много людей, поэтому are, а не is.",
-     "en": "People is plural, so are, not is."
+     "ru": "They — «они», а здесь нужно сказать, что онлайн много людей: there are. They и there легко спутать на слух.",
+     "en": "They means those people; to say that many people are online, use there are. They and there sound alike."
     },
     {
      "text": "There are too many people online.",
