@@ -341,7 +341,7 @@ def test_the_command_prints_a_themes_entry_for_the_writers():
     done = run_course("a1-object-pronouns")
     assert done.returncode == 0, done.stderr
     entry = json.loads(done.stdout)
-    assert (entry["id"], entry["level"], entry["live"]) == ("a1-object-pronouns", "A1", False)
+    assert (entry["id"], entry["level"], entry["live"]) == ("a1-object-pronouns", "A1", True)  # live since stock5
     assert entry["rule_card"]["examples"] and [m["tag"] for m in entry["notes"]["mistakes"]] == [
         "subject-for-object",
         "his-for-him",
@@ -377,7 +377,7 @@ def test_the_command_lists_every_theme_in_map_order_marked_live_or_not():
     assert {theme_id for theme_id, mark in marks.items() if mark == "live"} == live_ids()
     assert lines[0].split()[:4] == ["a0-to-be", "A0", "1", "live"]
     assert lines[1].split()[:4] == ["a0-pronouns-it", "A0", "2", "live"]  # gone live with its first stock
-    assert lines[17].split()[:4] == ["a1-object-pronouns", "A1", "18", "not-live"]
+    assert lines[35].split()[:4] == ["a1-take-photo", "A1", "36", "not-live"]
 
 
 def test_the_pack_data_is_read_relative_to_the_module():

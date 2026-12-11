@@ -545,6 +545,20 @@ GONE_LIVE: tuple[str, ...] = (
     "a0-place-prepositions",
     "a0-imperative",
     "a0-can",
+    "a1-object-pronouns",
+    "a1-possessive-s",
+    "a1-irregular-plurals",
+    "a1-be-or-verb",
+    "a1-be-or-do",
+    "a1-short-answers",
+    "a1-have-questions",
+    "a1-frequency-adverbs",
+    "a1-like-doing",
+    "a1-object-it",
+    "a1-word-order-very-much",
+    "a1-want-to",
+    "a1-requests",
+    "a1-suggestions",
 )
 
 
