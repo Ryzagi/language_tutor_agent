@@ -145,17 +145,23 @@ async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_
 
 
 async def typed(tx: LearnerTx, now: datetime, text: str) -> list[Out]:
-    """His own topic, typed after he tapped it: its first 40 characters replace any he typed before. On the interests
-    step the interests screen comes again."""
+    """His own topic, typed after he tapped it, kept as ``keep_topic`` keeps it. On the interests step the interests
+    screen comes again."""
+    keep_topic(tx, text)
+    tx.update(onboarding_at=now)
+    if tx.learner.onboarding_step != "interests":
+        return []
+    return [Send(_screen(tx.learner, now))]
+
+
+def keep_topic(tx: LearnerTx, text: str) -> None:
+    """His own topic, typed after he tapped it here or in the profile: its first 40 characters, without the spaces
+    around it, replace any he typed before, it joins his interests, and it is no longer asked for."""
     tx.update(
         custom_interest=text.strip()[:_CUSTOM_LENGTH],
         interests=_ordered({*tx.learner.interests, _CUSTOM}),
         waiting_for=None,
-        onboarding_at=now,
     )
-    if tx.learner.onboarding_step != "interests":
-        return []
-    return [Send(_screen(tx.learner, now))]
 
 
 async def begin_setup(

@@ -103,8 +103,11 @@ async def _onboarded(tx: LearnerTx, now: datetime, screen: Callable[[LearnerTx],
 
 
 async def _typed(tx: LearnerTx, now: datetime, text: str | None) -> list[Out]:
-    """Anything typed that no command takes: his own topic while he is asked for one, else the use-buttons reply."""
+    """Anything typed that no command takes: his own topic while he is asked for one, in onboarding or in the profile,
+    else the use-buttons reply."""
     if tx.learner.waiting_for == "custom_interest" and text is not None:
+        if tx.learner.onboarding_step == "done":
+            return await profile.typed(tx, now, text)
         return await onboarding.typed(tx, now, text)
     return [Toast(texts_ru.REPLY_USE_BUTTONS)]
 

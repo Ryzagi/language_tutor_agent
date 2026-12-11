@@ -2,24 +2,27 @@
 field names, and read back by ``load_content``.
 
 ``set_notes`` keeps the notes consistent with the map: every mistake names a tag the theme may use (its own, or one a
-live theme of its level or lower owns), or a new tag the notes bring into the map, owned by the theme. It keeps them
-consistent in themselves too: each contrast entry names a form and the tag of one of the notes' mistakes, and no other
-entry names that tag."""
+live theme of its level or lower owns), or a new tag the notes bring into the map, owned by the theme, of one of the
+``FAMILIES``. It keeps them consistent in themselves too: each contrast entry names a form and the tag of one of the
+notes' mistakes, and no other entry names that tag; and the mistakes one exercise may offer together share a slot, of
+which at least one holds ``SLOT_FEWEST`` or more mistakes."""
 
 import re
+from collections import Counter
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict
 from datetime import datetime
 
 from psycopg.types.json import Jsonb
 
-from coach.content.model import Content, Doubt, WriterNotes
+from coach.content.model import FAMILIES, Content, Doubt, WriterNotes
 from coach.engine.levels import Level
 from coach.store.content import _snapshot_if_changed, load_content
 from coach.store.db import Conn
 
-MISTAKES = (3, 8)  # the fewest and the most mistakes in a theme's notes
-TAG_NAME = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")  # at most MAX_TAG_CHARS characters
+MISTAKES = (2, 8)  # the fewest and the most mistakes in a theme's notes
+SLOT_FEWEST = 2  # the fewest mistakes of a slot an exercise can be written from; the notes need one such slot
+TAG_NAME = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")  # at most MAX_TAG_CHARS characters; a slot's label is named so too
 MAX_TAG_CHARS = 40
 
 
@@ -134,7 +137,18 @@ def _check(content: Content, theme_id: str, notes: WriterNotes, new_tags: Mappin
         if entry.tag in tied:
             raise NotesError(f"the notes of theme {theme_id!r} tie two contrast entries to the tag {entry.tag!r}")
         tied.add(entry.tag)
-    families = set(content.tmap.families.values())
+    slots = Counter(mistake.slot for mistake in notes.mistakes)
+    for slot in slots:
+        if not TAG_NAME.fullmatch(slot) or len(slot) > MAX_TAG_CHARS:
+            raise NotesError(
+                f"the slot {slot!r} of theme {theme_id!r} is not lowercase words and digits joined by hyphens,"
+                f" at most {MAX_TAG_CHARS} characters"
+            )
+    if max(slots.values()) < SLOT_FEWEST:
+        raise NotesError(
+            f"no slot of the notes of theme {theme_id!r} holds {SLOT_FEWEST} or more mistakes, so no exercise can offer"
+            " them together"
+        )
     for tag, family in new_tags.items():
         if tag in content.tmap.families:
             raise NotesError(f"the new tag {tag!r} of theme {theme_id!r} is already a tag of the map")
@@ -143,8 +157,10 @@ def _check(content: Content, theme_id: str, notes: WriterNotes, new_tags: Mappin
                 f"the new tag {tag!r} of theme {theme_id!r} is not lowercase words and digits joined by hyphens,"
                 f" at most {MAX_TAG_CHARS} characters"
             )
-        if family not in families:
-            raise NotesError(f"the new tag {tag!r} of theme {theme_id!r} has the family {family!r}, unknown to the map")
+        if family not in FAMILIES:
+            raise NotesError(
+                f"the new tag {tag!r} of theme {theme_id!r} has the family {family!r}, which is not a family of mistakes"
+            )
         if tag not in seen:
             raise NotesError(f"the new tag {tag!r} of theme {theme_id!r} is given, but no mistake names it")
     usable = usable_tags(content, theme_id)

@@ -2,7 +2,11 @@
 the one row per exercise sent to him that records his answer, or that the question expired.
 
 A sent row means seen: an exercise is never reserved twice for one learner, whether he answered it, it expired or it
-is still open, and the database itself refuses a second row for one exercise."""
+is still open, and the database itself refuses a second row for one exercise.
+
+An exercise written for an own topic (its interest is the topic's key) is served only on the turn of his own topic, and
+only to a learner whose own topic now has that key: the built-in interests and that one key are all a reservation may
+take, so one learner's topic never reaches another."""
 
 from dataclasses import dataclass
 from datetime import datetime
@@ -10,25 +14,28 @@ from datetime import datetime
 from psycopg.types.json import Jsonb
 
 from coach.content.model import INTERESTS, Exercise
+from coach.content.topics import topic_key
 from coach.engine import codec
 from coach.engine.notebook import ExerciseRequest, Outcome, Purpose
 from coach.store.content import get_exercise
 from coach.store.db import Pool
-from coach.store.learners import LearnerTx
+from coach.store.learners import Learner, LearnerTx
+from coach.store.topics import CUSTOM
 
 _GENERAL = "general"
 _TURN_TAKING = frozenset({Purpose.MAIN, Purpose.EXTRA, Purpose.ONE_MORE})  # the purposes that move his interest turn
 
 # The order is the soft preferences (contrast kept longest, prefer_tag given up first), then the interest rung (his
-# interest for this turn, then general, then any other built-in one), then the lowest id. No lock on exercise rows:
-# learner_tx holds his row, which serialises his reservations, and other learners may share an exercise.
+# interest for this turn, then general, then any other built-in one), then the lowest id. Only built-in interests are
+# taken, and on his own topic's turn his topic's key too (own), which is then the turn's interest. No lock on exercise
+# rows: learner_tx holds his row, which serialises his reservations, and other learners may share an exercise.
 _PICK = """
 select e.id
 from coach.exercise e
 where e.status = 'live'
   and e.lang = %(lang)s
   and e.theme_id = any(%(themes)s::text[])
-  and e.interest = any(%(built_in)s::text[])
+  and (e.interest = any(%(built_in)s::text[]) or e.interest = %(own)s::text)
   and (%(family)s::text is null or %(family)s::text = any(e.families))
   and (%(avoid_kind)s::text is null or e.kind <> %(avoid_kind)s::text)
   and not exists (select 1 from coach.sent s where s.learner_id = %(learner)s and s.exercise_id = e.id)
@@ -77,23 +84,26 @@ class SentExercise:
 
 async def reserve(tx: LearnerTx, req: ExerciseRequest) -> SentExercise | None:
     """Pick one live exercise for ``req`` that he was never sent and never reported, and write its row under
-    ``req.serial``; None when nothing fits. A main, extra or one-more reservation moves his interest turn on."""
+    ``req.serial``; None when nothing fits. A main, extra or one-more reservation moves his interest turn on. On his own
+    topic's turn his topic's exercises come first; on any other turn they are never taken."""
     nb = tx.nb
     assert nb is not None, "a learner is sent exercises only once he has a notebook"
     if req.purpose is Purpose.FOCUS:
         themes = [theme.id for theme in tx.content.tmap.themes.values() if theme.level <= nb.level]
     else:
         themes = [req.theme_id]
+    turn, own = _turn(tx.learner)
     params = {
         "lang": tx.learner.lang,
         "themes": themes,
         "built_in": list(INTERESTS),
+        "own": own,
         "family": req.family,
         "avoid_kind": req.avoid_kind,
         "learner": tx.learner.id,
         "contrast": req.contrast,
         "prefer_tag": req.prefer_tag,
-        "turn": _turn(tx.learner.interests, tx.learner.interest_cursor),
+        "turn": turn,
     }
     row = await (await tx.conn.execute(_PICK, params)).fetchone()
     if row is None:
@@ -170,10 +180,15 @@ async def set_message_id(pool: Pool, learner_id: int, serial: int, message_id: i
         await conn.execute(_MESSAGE_ID, (message_id, learner_id, serial))
 
 
-def _turn(interests: tuple[str, ...], cursor: int) -> str:
-    """His interest for this turn; none, or a custom one (served as general until there is content for it), is
-    general."""
+def _turn(learner: Learner) -> tuple[str, str | None]:
+    """His interest for this turn, and his own topic's key when this is his own topic's turn (None on any other). On
+    that turn the key is the turn's interest too, so his topic's exercises come before general ones. No interest, his
+    own topic's turn while his topic has no key, or an interest the coach does not know is general."""
+    interests = learner.interests
     if not interests:
-        return _GENERAL
-    interest = interests[cursor % len(interests)]
-    return interest if interest in INTERESTS else _GENERAL
+        return _GENERAL, None
+    interest = interests[learner.interest_cursor % len(interests)]
+    if interest in INTERESTS:
+        return interest, None
+    key = topic_key(learner.custom_interest) if interest == CUSTOM else None
+    return (key, key) if key is not None else (_GENERAL, None)

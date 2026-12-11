@@ -83,6 +83,36 @@ The loader takes exactly one of two packs. Both hold the same 26 themes from A0 
 Real content comes with plan 3. Loading a pack retires every theme it does not hold and hides every exercise it leaves
 out. The loader refuses any database host other than `127.0.0.1` or `localhost` unless it is given `--allow-remote`.
 
+## Hand-written notes
+
+`python -m coach.content.notes_load` stores a hand-written notes file as the writer notes of the themes it names.
+
+```bash
+PYTHONPATH=src uv run python -m coach.content.notes_load --file notes.json --dry-run   # what a load would do
+PYTHONPATH=src uv run python -m coach.content.notes_load --file notes.json
+```
+
+- The file is a JSON list with an object for each theme, in the shape of the map's cards: `id`, `notes` (`tests`,
+  `mistakes`, `contrast`, `both_fine`) and, for a theme that is not grammar, `type`. Each mistake gives its `tag`, its
+  `family` (one of the fifteen `FAMILIES` of `src/coach/content/model.py`), its `owner` (`"this"`, or the id of the
+  theme whose tag it is), its texts and, when it is not in the main slot, its `slot`. A rule card, titles, a level and
+  `doubts` in the file are for people and are not read: a `TAKES OVER` line in `doubts` moves no tag.
+- The notes are stored as settled (audited, with no doubt standing), so the pilot writes from them as they are and
+  never drafts them again. A theme's notes hold 2 to 8 mistakes. The mistakes one exercise may offer together share a
+  slot, and at least one slot holds two or more.
+- A tag whose owner is `"this"` is new unless the map holds it, and then the map must give it to this theme. A tag
+  whose owner is another theme must be that theme's in the map, or a new tag of a theme before it in the file, in map
+  order. A tag keeps its family.
+- All or nothing: a theme the database does not hold or has retired, an unknown family, a tag whose owner or family
+  is not the map's, or notes the store refuses: the whole file is refused, nothing is written, and the line on stderr
+  names the theme and the field.
+- Loading the same file again says `unchanged` for every theme and writes nothing. `--dry-run` does the whole load and
+  rolls it back.
+- It refuses any database host other than `127.0.0.1` or `localhost` unless it is given `--allow-remote`, before it
+  connects. Exit codes: 0, loaded; 1, a missing setting, or a file it cannot read or refuses; 2, another machine's
+  database without `--allow-remote`.
+- A later `python -m coach.content.load` keeps the notes and the tags they brought into the map.
+
 ## Writing exercises with AI (the pilot)
 
 `python -m coach.pipeline.pilot` writes exercises with OpenAI's models for the themes it is given, one theme after
@@ -129,7 +159,7 @@ PYTHONPATH=src uv run python -m coach.pipeline.pilot --themes a2-past-simple,a2-
   whose answer is faulty is asked for once more. Notes already stored are not settled again, except notes whose audit
   never ran and notes stored with a doubt about one of their mistakes (as notes stored before runs settled notes may
   be), which are settled once.
-- When the audit still doubts so many mistakes that fewer than three would be left, the notes are stored whole with a
+- When the audit still doubts so many mistakes that fewer than two would be left, the notes are stored whole with a
   doubt that says so, and no exercise is written from them: the theme is skipped, with a warning, by every run until a
   content load takes away a tag the notes name and they are drafted again.
 - `--notes-only` settles the themes' notes and writes no exercise: the cheap first look.

@@ -109,7 +109,7 @@ class WriterNotes:
 
     type: ThemeType
     tests: str  # what exactly an exercise on this theme tests, in English
-    mistakes: tuple[Mistake, ...]  # 3 to 8, their tags all different
+    mistakes: tuple[Mistake, ...]  # 2 to 8, their tags all different (MISTAKES of coach.store.notes)
     contrast: tuple[Contrast, ...]  # the forms this theme gets confused with, each on a mistake of its own
     both_fine: tuple[str, ...]  # variants correct in American or British English: never a wrong option
 

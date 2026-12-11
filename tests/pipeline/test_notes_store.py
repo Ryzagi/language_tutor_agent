@@ -9,13 +9,14 @@ from typing import Any
 import pytest
 
 from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
-from coach.content.model import Content, Contrast, Doubt, ThemeInfo, WriterNotes
+from coach.content.model import FAMILIES, MAIN_SLOT, Content, Contrast, Doubt, ThemeInfo, WriterNotes
 from coach.store import notes as notes_store
 from coach.store.content import load_content, replace_content
 from coach.store.db import Conn
 from coach.store.notes import (
     MAX_TAG_CHARS,
     MISTAKES,
+    SLOT_FEWEST,
     NotesError,
     audit_pending,
     set_doubts,
@@ -55,6 +56,13 @@ def counting(content: Content, count: int) -> Case:
     return THEME, replace(notes, mistakes=tuple(replace(notes.mistakes[0], tag=tag) for tag in tags)), {}
 
 
+def slotted(content: Content, *slots: str) -> Case:
+    """The theme's notes with one mistake in each of ``slots``, in turn, on different usable tags."""
+    _theme_id, notes, new_tags = counting(content, len(slots))
+    mistakes = tuple(replace(mistake, slot=slot) for mistake, slot in zip(notes.mistakes, slots, strict=True))
+    return THEME, replace(notes, mistakes=mistakes, contrast=()), new_tags
+
+
 def contrasting(content: Content, *tags: str) -> Case:
     """The theme's notes with a contrast entry tied to each of ``tags``."""
     entries = tuple(Contrast(f"form {n}", tag) for n, tag in enumerate(tags, 1))
@@ -75,9 +83,18 @@ REFUSED: dict[str, tuple[str, Callable[[Content], Case]]] = {  # what the error 
     "new-tag-badly-named": ("joined by hyphens", lambda c: adding(c, "PP_since", "tense")),
     "new-tag-too-long": (f"at most {MAX_TAG_CHARS} characters", lambda c: adding(c, LONG_TAG, "tense")),
     "new-tag-unused": ("no mistake names it", lambda c: (THEME, notes_for(c, THEME), {NEW_TAG: "tense"})),
-    "two-mistakes": ("hold 2 mistakes", lambda c: counting(c, MISTAKES[0] - 1)),
+    "too-few-mistakes": (f"hold {MISTAKES[0] - 1} mistakes", lambda c: counting(c, MISTAKES[0] - 1)),
     "nine-mistakes": ("hold 9 mistakes", lambda c: counting(c, MISTAKES[1] + 1)),
     "same-tag-twice": ("'ps-for-pp' twice", lambda c: adding(c, "ps-for-pp")),
+    "every-slot-one-mistake": (
+        f"no slot of the notes of theme {THEME!r} holds {SLOT_FEWEST}",
+        lambda c: slotted(c, "question", "answer", "at-time"),
+    ),
+    "slot-badly-named": ("the slot 'Main Slot'", lambda c: slotted(c, "Main Slot", "Main Slot")),
+    "slot-too-long": (
+        f"at most {MAX_TAG_CHARS} characters",
+        lambda c: slotted(c, "s" * (MAX_TAG_CHARS + 1), "s" * (MAX_TAG_CHARS + 1)),
+    ),
     "contrast-tag-not-a-mistake": ("which none of its mistakes carries", lambda c: contrasting(c, unused_tag(c))),
     "two-contrasts-one-tag": (
         "two contrast entries to the tag 'ps-for-pp'",
@@ -142,6 +159,58 @@ async def test_notes_are_stored_and_read_back_with_the_content(pool, content):
     assert again.map_version == content.map_version  # no new tag, no new map
     assert again.version == content.version
     assert notes_at == T0
+
+
+async def test_notes_of_the_fewest_mistakes_are_stored(pool, content):
+    assert MISTAKES == (2, 8)
+    _theme_id, counted, _new_tags = counting(content, MISTAKES[0])
+    notes = replace(counted, contrast=())  # the sample's contrast entry is on a tag these two mistakes do not carry
+    async with pool.connection() as conn:
+        stored = await set_notes(conn, THEME, notes, {}, T0)
+    assert stored.themes[THEME].notes == notes and len(notes.mistakes) == 2
+
+
+async def test_slots_are_stored_and_read_back(pool, content):
+    _theme_id, notes, _new_tags = slotted(content, "question", "question", "answer", "answer", "at-time")
+    async with pool.connection() as conn:
+        stored = await set_notes(conn, THEME, notes, {}, T0)
+        again = await load_content(conn)
+        kept = await one(conn, "select notes -> 'mistakes' -> 4 ->> 'slot' from coach.theme where id = %s", THEME)
+    assert stored.themes[THEME].notes == notes == again.themes[THEME].notes
+    assert [m.slot for m in again.themes[THEME].notes.mistakes] == [
+        "question",
+        "question",
+        "answer",
+        "answer",
+        "at-time",
+    ]
+    assert kept == "at-time"
+
+
+async def test_notes_stored_before_slots_read_as_the_main_slot(pool, content):
+    notes = notes_for(content, THEME)
+    async with pool.connection() as conn:
+        await set_notes(conn, THEME, notes, {}, T0)
+        await conn.execute(  # as notes stored before a mistake had a slot: no "slot" key, or a null one
+            "update coach.theme set notes = jsonb_set(notes, '{mistakes}', (select jsonb_agg(case when n = 1"
+            " then m || '{\"slot\": null}' else m - 'slot' end order by n)"
+            " from jsonb_array_elements(notes -> 'mistakes') with ordinality as e(m, n))) where id = %s",
+            (THEME,),
+        )
+        slots = await one(conn, "select notes -> 'mistakes' -> 1 ? 'slot' from coach.theme where id = %s", THEME)
+        again = await load_content(conn)
+    assert slots is False
+    assert again.themes[THEME].notes == notes
+    assert {mistake.slot for mistake in again.themes[THEME].notes.mistakes} == {MAIN_SLOT}
+
+
+async def test_a_new_tag_may_take_any_family_of_mistakes_even_one_the_map_does_not_hold_yet(pool, content):
+    family = "modals"
+    assert family in FAMILIES and family not in set(content.tmap.families.values())
+    theme_id, notes, new_tags = adding(content, NEW_TAG, family)
+    async with pool.connection() as conn:
+        stored = await set_notes(conn, theme_id, notes, new_tags, T0)
+    assert stored.tmap.family(NEW_TAG) == family and stored.tmap.owner(NEW_TAG) == THEME
 
 
 async def test_contrast_entries_are_stored_and_read_back_with_their_tags(pool, content):

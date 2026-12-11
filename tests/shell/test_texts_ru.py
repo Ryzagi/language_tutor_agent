@@ -54,10 +54,17 @@ def test_every_text_is_a_non_empty_string_and_toasts_fit_telegram():
         ("FRIENDS_REWARD_NOTICE", {"name"}),
         ("FRIENDS_NUDGE", {"name"}),
         ("BUTTON_FRIENDS_REMOVE", {"name"}),
+        ("TOPIC_REJECTED", {"topic"}),
     ],
 )
 def test_templates_take_their_named_fields(name, fields):
     assert {f for _, f, _, _ in string.Formatter().parse(getattr(texts_ru, name)) if f} == fields
+
+
+def test_the_rejected_topic_notice_is_the_founder_s_wording():
+    assert texts_ru.TOPIC_REJECTED == (
+        "Тему «{topic}» я не смогу взять для предложений, поэтому они будут на общие темы."
+    )
 
 
 TAGS = re.compile(r"</?(b|i|u|s|code|pre|tg-spoiler|blockquote( expandable)?)>")

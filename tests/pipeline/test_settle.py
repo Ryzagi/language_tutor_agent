@@ -279,15 +279,32 @@ async def test_a_mistake_whose_doubt_stands_is_left_out_with_its_contrast_and_ne
     settled = await settle_notes(ai, content, THEME, notes, new_tags)
     left = replace(without(notes, NEW_TAG), contrast=(notes.contrast[0],))
     assert settled == Settled(left, {}, (doubt, card), (NEW_TAG,), REVISIONS, True)
-    assert len(settled.notes.mistakes) == MISTAKES[0]
+    assert len(settled.notes.mistakes) == len(notes.mistakes) - 1
+
+
+async def test_mistakes_are_left_out_down_to_the_fewest(content):
+    notes, new_tags = start(content)
+    assert MISTAKES[0] == 2 and len(notes.mistakes) == 4
+    first, second, *kept = (mistake.tag for mistake in notes.mistakes)
+    doubts = (
+        Doubt("mistake-real", first, "Nobody says it."),
+        Doubt("both-fine", second, "American English allows it."),
+    )
+    ai = ScriptedAi()
+    ai.push(Step.AUDIT, *[audited(*doubts)] * (REVISIONS + 1))
+    ai.push(Step.DRAFT, *[draft_of(notes, new_tags)] * REVISIONS)
+    settled = await settle_notes(ai, content, THEME, notes, new_tags)
+    assert settled.usable and settled.dropped == (first, second) and UNSETTLED not in settled.doubts
+    assert [mistake.tag for mistake in settled.notes.mistakes] == kept and len(kept) == MISTAKES[0]
 
 
 async def test_too_few_mistakes_left_marks_the_notes_unsettled_and_keeps_them_whole(content):
     notes, new_tags = start(content)
-    first, second = (mistake.tag for mistake in notes.mistakes[:2])
-    doubts = (
+    first, second, third = (mistake.tag for mistake in notes.mistakes[:3])
+    doubts = (  # one mistake would be left, fewer than the fewest
         Doubt("mistake-real", f"{first}: wrong", "The wrong example is correct."),
         Doubt("both-fine", second, "American English allows it."),
+        Doubt("tag-fit", third, "The tag names another mistake."),
     )
     ai = ScriptedAi()
     ai.push(Step.AUDIT, *[audited(*doubts)] * (REVISIONS + 1))

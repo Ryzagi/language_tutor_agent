@@ -1,3 +1,4 @@
+import html
 from dataclasses import replace
 from datetime import UTC, datetime, time, timedelta
 from typing import Any
@@ -6,6 +7,7 @@ import pytest
 from aiogram.methods import AnswerCallbackQuery
 
 from coach.content.model import INTERESTS, Content
+from coach.content.topics import topic_key
 from coach.engine.effects import LevelChanged, ThemePassed
 from coach.engine.levels import Level
 from coach.engine.notebook import Notebook, ThemeState, with_progress
@@ -96,13 +98,17 @@ def toggle(name: str, chosen: set[str]) -> tuple[str, str]:
     return (texts_ru.ONB_PICKED.format(label=label) if name in chosen else label), Prof(k="int", v=name).pack()
 
 
-def interests_rows(chosen: set[str], games: str = texts_ru.BUTTON_GAMES) -> list[list[tuple[str, str]]]:
-    """The profile's interests screen: the games behind one button reading ``games``, then the way back to the
-    profile."""
+def interests_rows(
+    chosen: set[str], games: str = texts_ru.BUTTON_GAMES, *, topic: bool = False
+) -> list[list[tuple[str, str]]]:
+    """The profile's interests screen: the games behind one button reading ``games``, his own topic (marked when he
+    has one), then the way back to the profile."""
+    custom = texts_ru.ONB_PICKED.format(label=texts_ru.INTEREST_CUSTOM) if topic else texts_ru.INTEREST_CUSTOM
     return [
         [toggle("general", chosen), (games, Prof(k="int", v="games").pack())],
         [toggle("chatting", chosen), toggle("medicine", chosen)],
         [toggle("tech", chosen), toggle("interviews", chosen)],
+        [(custom, Prof(k="int", v="custom").pack())],
         [(texts_ru.PROFILE_BUTTON_BACK, BACK)],
     ]
 
@@ -150,6 +156,71 @@ async def test_the_profile_has_the_games_behind_one_button_and_one_interest_alwa
     assert f"<b>{texts_ru.INTEREST_MARVEL_RIVALS}</b>" in shown.screen.text
 
 
+async def test_the_interests_screen_offers_his_own_topic_and_names_it(pool, content, contents):
+    await make_learner(pool, content, interests=["general", "custom"], custom_interest="<b>Dota</b> & co")
+    (menu,), _ = await act(pool, contents, T0, profile.choose, "int", "menu")
+    assert rows(menu) == interests_rows({"general"}, topic=True)
+    named = texts_ru.ONB_CUSTOM_LINE.format(custom="&lt;b&gt;Dota&lt;/b&gt; &amp; co")
+    assert menu.screen.text == f"{texts_ru.PROFILE_INTERESTS}\n\n{named}"
+
+
+async def test_his_own_topic_is_asked_for_as_onboarding_asks_and_another_tap_drops_the_question(
+    pool, content, contents
+):
+    await make_learner(pool, content, interests=["general"])
+    outs, tx = await act(pool, contents, T0, profile.choose, "int", "custom")
+    assert outs == [Send(Screen(texts_ru.ONB_CUSTOM_PROMPT))]
+    assert (tx.learner.waiting_for, tx.learner.custom_interest, tx.learner.interests) == (
+        "custom_interest",
+        None,
+        ("general",),
+    )
+    _, tx = await act(pool, contents, T0, profile.choose, "int", "menu")
+    assert tx.learner.waiting_for is None  # as in onboarding: a tap on anything else stops waiting for the topic
+
+
+async def stored_learner(harness):
+    async with learner_tx(harness.pool, harness.contents, TG, harness.clock()) as tx:
+        assert tx is not None
+        return tx.learner
+
+
+async def ask_for_his_topic(harness) -> None:
+    """Through the bot: /profile, its interests screen, then his own topic."""
+    await harness.say(TG, "/profile")
+    await harness.tap(TG, Prof(k="int", v="menu").pack(), message_id=harness.last(TG).message_id)
+    await harness.tap(TG, Prof(k="int", v="custom").pack(), message_id=harness.last(TG).message_id)
+    assert harness.last(TG).text == texts_ru.ONB_CUSTOM_PROMPT
+
+
+async def test_he_sets_his_own_topic_in_the_profile_kept_to_40_characters_and_escaped(harness):
+    await make_learner(harness.pool, harness.content, interests=["lol", "tech"])
+    await ask_for_his_topic(harness)
+    typed = "<b>Dota</b> & " + "x" * 50
+    await harness.say(TG, typed)
+    learner = await stored_learner(harness)
+    assert (learner.custom_interest, learner.interests, learner.waiting_for) == (
+        typed[:40],
+        ("lol", "tech", "custom"),
+        None,
+    )
+    shown = harness.last(TG)  # the interests screen again, his topic named above it and marked
+    assert shown.text.startswith(texts_ru.PROFILE_INTERESTS)
+    assert html.escape(typed[:40]) in shown.text and "<b>Dota" not in shown.text
+    assert Prof(k="int", v="custom").pack() in shown.buttons and BACK in shown.buttons
+
+
+async def test_a_new_topic_replaces_his_topic_and_its_key_and_keeps_his_other_interests(harness):
+    await make_learner(harness.pool, harness.content, interests=["lol", "tech", "custom"], custom_interest="Dota 2")
+    await ask_for_his_topic(harness)
+    await harness.say(TG, "  Chess openings  ")
+    learner = await stored_learner(harness)
+    assert (learner.custom_interest, learner.interests) == ("Chess openings", ("lol", "tech", "custom"))
+    assert topic_key(learner.custom_interest) == topic_key("chess openings") != topic_key("Dota 2")
+    await harness.say(TG, "Poker")  # no longer asked for: a typed text changes nothing
+    assert (await stored_learner(harness)).custom_interest == "Chess openings"
+
+
 async def test_questions_a_day_apply_from_tomorrow(pool, content, contents):
     await make_learner(pool, content)
     (menu,), _ = await act(pool, contents, T0, profile.choose, "q", "menu")
@@ -185,7 +256,7 @@ async def test_the_time_grid_has_every_half_hour(pool, content, contents):
 
 @pytest.mark.parametrize(
     "key, value",
-    [("tz", "Mars/Olympus"), ("time", "2530"), ("q", "7"), ("int", "chess"), ("int", "custom"), ("nope", "1")],
+    [("tz", "Mars/Olympus"), ("time", "2530"), ("q", "7"), ("int", "chess"), ("nope", "1")],
 )
 async def test_a_tap_with_an_unknown_value_is_an_old_button(pool, content, contents, key, value):
     learner = await make_learner(pool, content)

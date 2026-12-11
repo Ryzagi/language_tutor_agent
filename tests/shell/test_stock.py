@@ -6,7 +6,8 @@ import psycopg
 import pytest
 
 from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
-from coach.content.model import Content
+from coach.content.model import INTERESTS, Content
+from coach.content.topics import topic_key
 from coach.engine.levels import Level
 from coach.engine.notebook import ExerciseRequest, Outcome, Purpose, SideKind
 from coach.store import stock
@@ -282,3 +283,220 @@ async def test_replace_content_never_changes_a_sent_exercise_in_place(pool, cont
             await conn.execute("select key from coach.exercise where key like %s", (sent.exercise.key + "~%",))
         ).fetchall()
     assert [row["key"] for row in versions] == [keys[1]]
+
+
+DOTA, CHESS = "Dota 2", "Chess"  # two own topics: Dota 2's exercises are staged, Chess has none
+DOTA_KEY, CHESS_KEY = topic_key(DOTA), topic_key(CHESS)
+
+
+@pytest.mark.parametrize(
+    "interests, custom, specs, order",
+    [
+        # on his own topic's turn: his topic's exercises, then general, then any built-in interest
+        (["custom"], DOTA, [{"interest": "lol"}, {"interest": "general"}, {"interest": DOTA_KEY}], [2, 1, 0]),
+        # the soft preferences still come first, then the rung (a contrast request here)
+        (["custom"], DOTA, [{"interest": DOTA_KEY}, {"contrast": True}], [1, 0]),
+        # the same topic typed another way is the same topic, so its learner is served its exercises
+        (["custom"], " dota  2 ", [{"interest": "general"}, {"interest": DOTA_KEY}], [1, 0]),
+        # another learner's topic is never served, even when nothing else is left
+        (["custom"], CHESS, [{"interest": DOTA_KEY}, {"interest": "general"}], [1]),
+        (["custom"], CHESS, [{"interest": DOTA_KEY}], []),
+        # a learner without a topic, or whose topic is not among his interests, never gets one
+        (["general"], None, [{"interest": DOTA_KEY}, {"interest": "lol"}], [1]),
+        (["lol"], DOTA, [{"interest": DOTA_KEY}], []),
+        # a topic with no key (nothing left of it once normalised) is served as general
+        (["custom"], "!!!", [{"interest": "lol"}, {"interest": "general"}, {"interest": DOTA_KEY}], [1, 0]),
+    ],
+)
+async def test_an_own_topic_s_exercises_go_only_to_its_learners_on_its_turn(
+    pool, content, contents, interests, custom, specs, order
+):
+    await make_learner(pool, content, interests=interests, custom_interest=custom)
+    ids = await stage(pool, theme(content), *specs)
+    fields = {"contrast": True} if any(spec.get("contrast") for spec in specs) else {}
+    assert await in_tx(pool, contents, lambda tx: drain(tx, theme(content), **fields)) == [ids[i] for i in order]
+
+
+async def test_on_a_built_in_turn_his_topic_s_exercises_wait_for_its_own_turn(pool, content, contents):
+    await make_learner(pool, content, interests=["lol", "custom"], custom_interest=DOTA)
+    t = theme(content)
+    [topic] = await stage(pool, t, {"interest": DOTA_KEY})
+
+    async def go(tx):
+        served = [await stock.reserve(tx, req(t, 1)), await stock.reserve(tx, req(t, 2, Purpose.REVIEW))]
+        cursor = tx.learner.interest_cursor  # nothing served, so the turn stays the lol turn
+        tx.update(interest_cursor=1)  # his own topic's turn
+        served.append(await stock.reserve(tx, req(t, 3, Purpose.REVIEW)))
+        return [sent and sent.exercise.id for sent in served], cursor
+
+    assert await in_tx(pool, contents, go) == ([None, None, topic], 0)
+
+
+async def test_after_he_changes_his_topic_the_old_topic_s_exercises_stop(pool, content, contents):
+    learner = await make_learner(pool, content, interests=["custom"], custom_interest=DOTA)
+    t = theme(content)
+    ids = await stage(pool, t, {"interest": DOTA_KEY}, {"interest": DOTA_KEY}, {"interest": CHESS_KEY})
+    first = await in_tx(pool, contents, lambda tx: stock.reserve(tx, req(t, 1)))
+    async with pool.connection() as conn:
+        await conn.execute("update coach.learner set custom_interest = %s where id = %s", (CHESS, learner.id))
+
+    async def rest(tx):
+        return [sent and sent.exercise.id for sent in [await stock.reserve(tx, req(t, n)) for n in (2, 3)]]
+
+    assert first.exercise.id == ids[0]
+    assert await in_tx(pool, contents, rest) == [ids[2], None]  # the second Dota 2 exercise is no longer his
+
+
+# The query reserve ran before own topics (2026-12-10), word for word, and its turn: the proof that serving is unchanged
+# for a learner whose own topic has nothing to serve him.
+_PICK_BEFORE = """
+select e.id
+from coach.exercise e
+where e.status = 'live'
+  and e.lang = %(lang)s
+  and e.theme_id = any(%(themes)s::text[])
+  and e.interest = any(%(built_in)s::text[])
+  and (%(family)s::text is null or %(family)s::text = any(e.families))
+  and (%(avoid_kind)s::text is null or e.kind <> %(avoid_kind)s::text)
+  and not exists (select 1 from coach.sent s where s.learner_id = %(learner)s and s.exercise_id = e.id)
+  and not exists (select 1 from coach.report r where r.learner_id = %(learner)s and r.exercise_id = e.id)
+order by
+  e.contrast <> %(contrast)s,
+  case when %(prefer_tag)s::text is not null and %(prefer_tag)s::text = any(e.tags) then 0 else 1 end,
+  case when e.interest = %(turn)s then 0 when e.interest = 'general' then 1 else 2 end,
+  e.id
+limit 1
+"""
+
+
+def turn_before(interests: tuple[str, ...], cursor: int) -> str:
+    if not interests:
+        return "general"
+    interest = interests[cursor % len(interests)]
+    return interest if interest in INTERESTS else "general"
+
+
+async def picked_before(tx, request: ExerciseRequest) -> int | None:
+    """The exercise the query before own topics picks for ``request`` in his present state."""
+    nb, learner = tx.nb, tx.learner
+    if request.purpose is Purpose.FOCUS:
+        themes = [t.id for t in tx.content.tmap.themes.values() if t.level <= nb.level]
+    else:
+        themes = [request.theme_id]
+    params = {
+        "lang": learner.lang,
+        "themes": themes,
+        "built_in": list(INTERESTS),
+        "family": request.family,
+        "avoid_kind": request.avoid_kind,
+        "learner": learner.id,
+        "contrast": request.contrast,
+        "prefer_tag": request.prefer_tag,
+        "turn": turn_before(learner.interests, learner.interest_cursor),
+    }
+    row = await (await tx.conn.execute(_PICK_BEFORE, params)).fetchone()
+    return None if row is None else row["id"]
+
+
+SWEEP = [  # the stock of one theme: every built-in rung, an unknown interest, Dota 2's exercises, the preferences
+    {"interest": "general"},
+    {"interest": DOTA_KEY},
+    {"interest": "lol", "contrast": True},
+    {"interest": "tech", "tags": [TAG]},
+    {"interest": "medicine", "kind": "pick_word"},
+    {"interest": DOTA_KEY, "contrast": True, "tags": [TAG]},
+    {"interest": "knitting"},
+    {"interest": "general", "contrast": True, "families": [FAMILY]},
+    {"interest": "chatting", "kind": "pick_word", "families": [FAMILY]},
+    {"interest": "lol"},
+    {"interest": DOTA_KEY, "kind": "pick_word"},
+    {"interest": "interviews", "tags": [TAG], "families": [FAMILY]},
+]
+DOTA_IN_SWEEP = (1, 5, 10)
+
+
+def sweep_requests(theme_id: str) -> list[ExerciseRequest]:
+    shapes: list[dict[str, Any]] = [
+        {"purpose": Purpose.MAIN},
+        {"purpose": Purpose.EXTRA, "avoid_kind": "fill_gap"},
+        {"purpose": Purpose.REVIEW, "contrast": True},
+        {"purpose": Purpose.ONE_MORE, "prefer_tag": TAG},
+        {"purpose": Purpose.SPOT_CHECK},
+        {"purpose": Purpose.MAIN, "contrast": True, "prefer_tag": TAG},
+        {"purpose": Purpose.FOCUS, "family": FAMILY, "side_kind": SideKind.FOCUS},
+    ]
+    return [
+        ExerciseRequest("" if shape["purpose"] is Purpose.FOCUS else theme_id, serial=n, **shape)
+        for n, shape in enumerate(shapes * 3, 1)
+    ]
+
+
+async def staged_sweep(pool, content: Content) -> list[int]:
+    """The sweep's stock on the B1 theme, and an A2 theme whose live exercises all carry FAMILY, for the focus
+    requests."""
+    ids = await stage(pool, theme(content), *SWEEP)
+    async with pool.connection() as conn:
+        await conn.execute(
+            "update coach.exercise set families = %s::text[] where theme_id = %s and status = 'live'",
+            ([FAMILY], content.tmap.at(Level.A2)[0].id),
+        )
+    return ids
+
+
+@pytest.mark.parametrize(
+    "interests, custom, cursor",
+    [
+        ([], None, 0),
+        (["general"], None, 0),
+        (["lol", "tech"], None, 1),
+        (["marvel_rivals", "medicine", "chatting"], None, 2),
+        (["lol", "overwatch", "marvel_rivals", "interviews"], None, 0),
+        (["general", "custom"], None, 0),  # "custom" among his interests but no text: general, as before
+        (["tech", "custom"], CHESS, 0),  # a topic with nothing written for it: as before
+        (["custom"], CHESS, 3),
+        (["lol", "knitting"], None, 1),  # an interest the coach does not know: general, as before
+    ],
+)
+async def test_serving_is_unchanged_for_a_learner_whose_own_topic_has_nothing_to_serve(
+    pool, content, contents, interests, custom, cursor
+):
+    """For the same state, reserve picks the exercise the query before own topics picked, request after request, for a
+    learner without a topic or whose topic has no exercise; the stock holds Dota 2's, which he is never served."""
+    await make_learner(pool, content, interests=interests, custom_interest=custom, interest_cursor=cursor)
+    ids = await staged_sweep(pool, content)
+
+    async def go(tx):
+        compared = []
+        for request in sweep_requests(theme(content)):
+            before = await picked_before(tx, request)
+            sent = await stock.reserve(tx, request)
+            compared.append((before, sent and sent.exercise.id))
+        return compared
+
+    compared = await in_tx(pool, contents, go)
+    assert all(before == now for before, now in compared), compared
+    served = {now for _, now in compared if now is not None}
+    assert served.isdisjoint(ids[i] for i in DOTA_IN_SWEEP)
+    assert len(served & set(ids)) >= 6 and any(now is None for _, now in compared)  # the stock, then nothing fits
+
+
+async def test_with_his_own_topic_s_exercises_only_its_turns_change(pool, content, contents):
+    """A learner whose topic has exercises: every pick on a built-in turn is the one before own topics; his topic's
+    exercises are served on its turns alone."""
+    await make_learner(pool, content, interests=["lol", "custom"], custom_interest=DOTA)
+    ids = await staged_sweep(pool, content)
+
+    async def go(tx):
+        compared = []
+        for request in sweep_requests(theme(content)):
+            own_turn = tx.learner.interests[tx.learner.interest_cursor % 2] == "custom"
+            before = await picked_before(tx, request)
+            sent = await stock.reserve(tx, request)
+            compared.append((own_turn, before, sent and sent.exercise.id))
+        return compared
+
+    compared = await in_tx(pool, contents, go)
+    assert all(before == now for own_turn, before, now in compared if not own_turn), compared
+    dota = {ids[i] for i in DOTA_IN_SWEEP}
+    assert dota <= {now for own_turn, _, now in compared if own_turn}
+    assert dota.isdisjoint(now for own_turn, _, now in compared if not own_turn)

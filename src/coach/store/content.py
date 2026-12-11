@@ -20,6 +20,7 @@ from typing import Any
 from psycopg.types.json import Jsonb
 
 from coach.content.model import (
+    MAIN_SLOT,
     Content,
     Contrast,
     Doubt,
@@ -427,12 +428,15 @@ def _theme_info(row: Mapping[str, Any], tags: list[str]) -> ThemeInfo:
 
 
 def _notes(row: Mapping[str, Any]) -> WriterNotes | None:
-    """The theme's writer notes as ``coach.store.notes`` stores them, or None while it has none."""
+    """The theme's writer notes as ``coach.store.notes`` stores them, or None while it has none. A mistake stored before
+    mistakes had slots is in ``MAIN_SLOT``."""
     data = row["notes"]
     if data is None:
         return None
     mistakes = tuple(
-        Mistake(m["tag"], m["what_ru"], m["what_en"], m["wrong"], m["right"], m["from_russian"])
+        Mistake(
+            m["tag"], m["what_ru"], m["what_en"], m["wrong"], m["right"], m["from_russian"], m.get("slot") or MAIN_SLOT
+        )
         for m in data["mistakes"]
     )
     contrast = tuple(Contrast(c["form"], c["tag"]) for c in data["contrast"])

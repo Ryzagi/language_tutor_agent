@@ -29,7 +29,7 @@ from coach.pipeline.pilot import AUDIT_REFUSED, BUDGET, FINISHED, QUOTA, PilotPl
 from coach.pipeline.settle import REVISIONS, UNSETTLED
 from coach.store.content import get_exercise, load_content, replace_content
 from coach.store.db import Conn, Pool, open_pool
-from coach.store.notes import set_doubts, set_notes
+from coach.store.notes import MISTAKES, set_doubts, set_notes
 from coach.store.pipeline import StoredOrder, open_orders, run_orders
 from tests.pipeline.fake_ai import USAGE, AnsweringAi, Call, ScriptedAi
 from tests.pipeline.samples import draft_for, info_with_notes, notes_for, order_for
@@ -608,14 +608,14 @@ async def test_a_theme_whose_notes_cannot_be_drafted_is_skipped_and_the_next_one
     info = await given_notes(pool, NEXT_THEME)
     known_orders(monkeypatch)
     notes = notes_for(content, THEME)
-    faulty = as_draft(replace(notes, mistakes=notes.mistakes[:2]))  # too few mistakes
+    faulty = as_draft(replace(notes, mistakes=notes.mistakes[: MISTAKES[0] - 1]))  # too few mistakes
     ai = Fair()
     ai.push(Step.DRAFT, faulty, faulty)
     ai.push(Step.WRITE, *drafts(info, 2))
     assert await run_pilot(pool, ai, plan(themes=(THEME, NEXT_THEME)), clock) == FINISHED
     assert steps(ai) == [Step.DRAFT, Step.DRAFT, *PASSING * 2]
     [warning] = pilot_lines(caplog, logging.WARNING)
-    assert warning.startswith(f"run {RUN}, theme {THEME}: ") and "hold 2 mistakes" in warning
+    assert warning.startswith(f"run {RUN}, theme {THEME}: ") and f"hold {MISTAKES[0] - 1} mistakes" in warning
     assert {stored.order.theme_id for stored in await orders(pool)} == {NEXT_THEME}
     assert [row["theme_id"] for row in await stock(pool)] == [NEXT_THEME] * 2
     assert (await stored_theme(pool)).notes is None

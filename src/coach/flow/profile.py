@@ -22,6 +22,7 @@ from coach.flow import daily, days
 from coach.flow import placement as placement_flow
 from coach.flow.onboarding import (
     _CITIES,
+    _CUSTOM,
     _GAMES_BUTTON,
     _GRID,
     _GRID_PER_ROW,
@@ -30,6 +31,7 @@ from coach.flow.onboarding import (
     _PAGES,
     _QUESTIONS,
     _TIMES,
+    _WAITING_CUSTOM,
     _ZONES_PER_PAGE,
     ZONES,
     _games_rows,
@@ -37,8 +39,10 @@ from coach.flow.onboarding import (
     _interest_buttons,
     _ordered,
     _pairs,
+    _picked,
     _questions_label,
     _zone_label,
+    keep_topic,
 )
 from coach.flow.out import Button, Out, Screen, Send, Toast
 from coach.render import texts_ru
@@ -67,7 +71,10 @@ async def show(tx: LearnerTx) -> list[Out]:
 
 
 async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_id: int | None = None) -> list[Out]:
-    """His tap on the profile button ``key``/``value`` in the message ``message_id``."""
+    """His tap on the profile button ``key``/``value`` in the message ``message_id``. Any tap but his own topic's stops
+    waiting for the topic he was asked for, as in onboarding."""
+    if (key, value) != ("int", _CUSTOM):
+        tx.update(waiting_for=None)
     if (key, value) == ("menu", "1"):
         return [_in_place(_profile_screen(tx), message_id)]
     if key == "int":
@@ -91,6 +98,13 @@ async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_
     return _old()
 
 
+async def typed(tx: LearnerTx, now: datetime, text: str) -> list[Out]:
+    """His own topic, typed after he tapped it on the interests screen: kept as onboarding keeps it, in place of the
+    one before, and the interests screen comes again."""
+    keep_topic(tx, text)
+    return [Send(_interests_screen(tx.learner))]
+
+
 async def missed_choice(tx: LearnerTx, now: datetime, choice: str) -> list[Out]:
     """His choice on the three-missed-days notice: a pause, the time screen or the questions-a-day screen."""
     tap = _MISSED.get(choice)
@@ -108,8 +122,11 @@ async def english_offer(tx: LearnerTx, now: datetime, accept: bool) -> list[Out]
 
 
 def _interest(tx: LearnerTx, value: str, message_id: int | None) -> list[Out]:
-    """The interests screen or the games, or one interest switched on or off in the list it sits in; the last one
-    stays."""
+    """The interests screen or the games, his own topic asked for as onboarding asks for it, or one interest switched
+    on or off in the list it sits in; the last one stays."""
+    if value == _CUSTOM:
+        tx.update(waiting_for=_WAITING_CUSTOM)
+        return [Send(Screen(texts_ru.ONB_CUSTOM_PROMPT))]
     if value not in (_MENU, _GAMES_BUTTON):
         if value not in INTERESTS:
             return _old()
@@ -281,12 +298,13 @@ def _interest_label(learner: Learner, name: str) -> str:
 
 
 def _interests_screen(learner: Learner) -> Screen:
-    """The built-in interests two to a row with the games behind one button, as in onboarding, each picked one marked;
-    his own topic is named above them."""
+    """The built-in interests two to a row with the games behind one button, then his own topic, as in onboarding,
+    each picked one marked; his own topic is named above them."""
     parts = [texts_ru.PROFILE_INTERESTS]
     if learner.custom_interest is not None:
         parts.append(texts_ru.ONB_CUSTOM_LINE.format(custom=html.escape(learner.custom_interest)))
-    return _sub_screen("\n\n".join(parts), list(_pairs(_interest_buttons(learner, _interest_button))))
+    custom = _interest_button(_picked(texts_ru.INTEREST_CUSTOM, learner.custom_interest is not None), _CUSTOM)
+    return _sub_screen("\n\n".join(parts), [*_pairs(_interest_buttons(learner, _interest_button)), (custom,)])
 
 
 def _games_screen(learner: Learner) -> Screen:
