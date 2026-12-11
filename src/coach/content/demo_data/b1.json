@@ -38,15 +38,15 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": true,
-   "sentence": "I ___ three cups of coffee today, and it's only ten o'clock.",
-   "full": "I have drunk three cups of coffee today, and it's only ten o'clock.",
+   "sentence": "I ___ three cups of coffee since breakfast, and it's only ten o'clock.",
+   "full": "I have drunk three cups of coffee since breakfast, and it's only ten o'clock.",
    "options": [
     {
      "text": "drank",
      "right": false,
      "tag": "ps-for-pp",
-     "ru": "День ещё не закончился, а Past Simple — для закрытого времени; русское «выпил» тянет к drank.",
-     "en": "Today is not over yet, and Past Simple is for a finished time."
+     "ru": "Since breakfast — время с завтрака до сих пор, а Past Simple — для закрытого времени; русское «выпил» тянет к drank.",
+     "en": "Since breakfast runs up to now, and Past Simple is for a finished time; the Russian «выпил» pulls towards drank."
     },
     {
      "text": "have drank",
@@ -59,8 +59,8 @@
      "text": "have drunk",
      "right": true,
      "tag": null,
-     "ru": "Today — период, который ещё идёт, поэтому Present Perfect: have + третья форма drunk.",
-     "en": "Today is still going, so Present Perfect: have + the third form drunk."
+     "ru": "Since breakfast — период, который длится до сих пор, поэтому Present Perfect: have + третья форма drunk.",
+     "en": "Since breakfast runs up to now, so Present Perfect: have + the third form drunk."
     }
    ],
    "translation_ru": null,
@@ -104,22 +104,22 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": true,
-   "sentence": "Our server ___ twice this week, so we're still looking for the bug.",
-   "full": "Our server has crashed twice this week, so we're still looking for the bug.",
+   "sentence": "Our server ___ twice since Friday, so we're still looking for the bug.",
+   "full": "Our server has crashed twice since Friday, so we're still looking for the bug.",
    "options": [
     {
      "text": "crashed",
      "right": false,
      "tag": "ps-for-pp",
-     "ru": "This week ещё идёт, а Past Simple — для времени, которое уже закончилось.",
-     "en": "This week is still going, and Past Simple is for a finished time."
+     "ru": "Since Friday — время с пятницы до сих пор, а Past Simple — для времени, которое уже закончилось.",
+     "en": "Since Friday runs up to now, and Past Simple is for a finished time."
     },
     {
      "text": "has crashed",
      "right": true,
      "tag": null,
-     "ru": "Неделя ещё не закончилась, поэтому Present Perfect: has + третья форма crashed.",
-     "en": "The week is not over yet, so Present Perfect: has + the third form crashed."
+     "ru": "С пятницы и до сих пор — время ещё идёт, поэтому Present Perfect: has + третья форма crashed.",
+     "en": "From Friday up to now the time is still going, so Present Perfect: has + the third form crashed."
     },
     {
      "text": "have crashed",
@@ -309,29 +309,29 @@
    "kind": "fill_gap",
    "interest": "overwatch",
    "contrast": true,
-   "sentence": "I ___ Overwatch every evening this week, and my rank hasn't changed at all.",
-   "full": "I have played Overwatch every evening this week, and my rank hasn't changed at all.",
+   "sentence": "I ___ Overwatch every evening since Monday, and my rank hasn't changed at all.",
+   "full": "I have played Overwatch every evening since Monday, and my rank hasn't changed at all.",
    "options": [
     {
      "text": "have played",
      "right": true,
      "tag": null,
-     "ru": "This week ещё идёт, поэтому Present Perfect: have + третья форма played.",
-     "en": "This week is still going, so Present Perfect: have + played."
+     "ru": "Since Monday — с понедельника до сих пор, поэтому Present Perfect: have + третья форма played.",
+     "en": "Since Monday runs up to now, so Present Perfect: have + played."
     },
     {
      "text": "played",
      "right": false,
      "tag": "ps-for-pp",
-     "ru": "Past Simple — для закрытого периода, а эта неделя ещё не закончилась.",
-     "en": "Past Simple is for a closed period, and this week is not over."
+     "ru": "Past Simple — для закрытого периода, а since Monday тянется до сих пор.",
+     "en": "Past Simple is for a closed period, and since Monday runs up to now."
     },
     {
      "text": "play",
      "right": false,
-     "tag": "pp-past-time",
-     "ru": "Русское «играю всю неделю» тянет к настоящему времени, но о периоде до сегодня говорят в Present Perfect.",
-     "en": "For a period that runs up to now, English uses Present Perfect, not the present."
+     "tag": "ps-for-pp",
+     "ru": "Русское «играю с понедельника» тянет к настоящему времени, но о периоде до сих пор говорят в Present Perfect.",
+     "en": "The Russian «играю с понедельника» pulls towards the present, but for a period that runs up to now English uses Present Perfect."
     }
    ],
    "translation_ru": null,
@@ -2335,11 +2335,11 @@
    "full": "Did you use to work with clients in your last job?",
    "options": [
     {
-     "text": "Did you used to",
+     "text": "Have you used to",
      "right": false,
-     "tag": "did-past",
-     "ru": "После did глагол стоит в базовой форме: use, а не used.",
-     "en": "After did the verb is in the base form: use, not used."
+     "tag": "pp-past-time",
+     "ru": "У used to нет формы Present Perfect, а прошлая работа уже закончилась: вопрос строят с did.",
+     "en": "Used to has no Present Perfect form, and your last job is over: the question takes did."
     },
     {
      "text": "Do you use to",
@@ -2352,8 +2352,8 @@
      "text": "Did you use to",
      "right": true,
      "tag": null,
-     "ru": "Вопрос о прошлой привычке: did + use to, без -d после did.",
-     "en": "A question about a past habit: did + use to, with no -d after did."
+     "ru": "Вопрос о прошлой привычке: did + you + use to + глагол.",
+     "en": "A question about a past habit: did + you + use to + verb."
     }
    ],
    "translation_ru": null,
@@ -2401,11 +2401,11 @@
    "full": "I didn't use to like vegetables.",
    "options": [
     {
-     "text": "I didn't used to like vegetables.",
+     "text": "I didn't use to liked vegetables.",
      "right": false,
-     "tag": "did-past",
-     "ru": "После didn't глагол стоит в базовой форме: use, а не used.",
-     "en": "After didn't the verb is in the base form: use, not used."
+     "tag": "past-form",
+     "ru": "Прошлое уже показывает didn't, а после use to глагол стоит в базовой форме: like, а не liked.",
+     "en": "Didn't already shows the past, and after use to the verb is in the base form: like, not liked."
     },
     {
      "text": "I didn't use to like vegetables.",
@@ -2613,11 +2613,11 @@
      "en": "Use to is only about the past, so the negative is didn't use to."
     },
     {
-     "text": "didn't used",
+     "text": "wasn't used",
      "right": false,
-     "tag": "did-past",
-     "ru": "После didn't глагол стоит в базовой форме: use, а не used.",
-     "en": "After didn't the verb is in the base form: use, not used."
+     "tag": "used-to-now",
+     "ru": "Was used to значит «привыкла», и после него нужна форма на -ing; о том, чего раньше не было, а теперь есть, говорят didn't use to.",
+     "en": "Be used to means be accustomed to and takes -ing; for what was not true before but is now, say didn't use to."
     },
     {
      "text": "didn't use",

@@ -64,10 +64,10 @@ _ROWS = (
         "Артикли a & an",
         "A & an",
         RuleCard(
-            "Перед одним предметом, о котором говорят впервые, ставь a или an. An — перед гласным звуком, a — перед"
-            " согласным звуком.",
+            "Перед одним предметом, о котором говорят впервые, и перед профессией ставь a или an. An — перед гласным"
+            " звуком, a — перед согласным звуком.",
             "an + гласный звук · a + согласный звук",
-            ("*an* apple, *an* hour", "*a* cat, *a* university"),
+            ("*an* apple, *an* hour", "*a* cat, *a* university", "She is *an* engineer."),
             "В русском артиклей нет, поэтому их легко забыть («I have cat») или поставить a вместо an.",
         ),
     ),
@@ -97,8 +97,9 @@ _ROWS = (
         "Present Simple: -s после he, she & it",
         "Present Simple: -s after he, she & it",
         RuleCard(
-            "Present Simple — для привычек и того, что верно всегда. После he, she и it к глаголу добавляется -s.",
-            "he / she / it + глагол + -s",
+            "Present Simple — для привычек и того, что верно всегда. После he, she и it к глаголу добавляется -s или"
+            " -es.",
+            "he / she / it + глагол + -s (-es: goes, watches; have → has)",
             ("She *works* here.", "He *likes* tea.", "It *rains* a lot."),
             "«He work» — окончание легко потерять, ведь в других лицах его нет.",
         ),
@@ -116,7 +117,8 @@ _ROWS = (
             "В вопросах и отрицаниях Present Simple нужен помощник do или does. После does глагол идёт без -s.",
             "do / does (+ not) + глагол без -s",
             ("*Do* you like coffee?", "*Does* she work here?", "I *don't* know."),
-            "Русский вопрос строится интонацией, поэтому тянет сказать «You like coffee?» или «Where you live?».",
+            "В русском вопросе и отрицании нет помощника, поэтому тянет сказать «Where you live?» или «He not like"
+            " coffee».",
         ),
     ),
     _Row(
@@ -149,7 +151,7 @@ _ROWS = (
             "There is и there are говорят, что что-то где-то есть.",
             "there is + один предмет · there are + несколько",
             ("*There is* a cafe near my house.", "*There are* two chairs in the room."),
-            "Русское «у нас есть» тянет к have — «Near my house have a cafe» так не говорят.",
+            "Русское «есть» тянет к have — «Near my house have a cafe» так не говорят.",
         ),
     ),
     _Row(
@@ -165,7 +167,7 @@ _ROWS = (
             "Past Simple — для законченных действий в прошлом. Правильные глаголы получают -ed, неправильные надо"
             " знать.",
             "глагол + -ed · или неправильная форма",
-            ("*worked*, *played*", "go — *went*, see — *saw*, buy — *bought*"),
+            ("*worked*, *played*", "go → *went*, see → *saw*, buy → *bought*"),
             "«I goed» или «Yesterday I go» — форма прошедшего времени обязательна.",
         ),
     ),
@@ -179,7 +181,8 @@ _ROWS = (
         "Вопросы о прошлом: did & базовая форма",
         "Past questions: did & the base form",
         RuleCard(
-            "В вопросах и отрицаниях о прошлом нужен did, а глагол остаётся в базовой форме.",
+            "В вопросах и отрицаниях о прошлом с обычным глаголом нужен did, а сам глагол остаётся в базовой форме. С"
+            " was и were did не ставят.",
             "did (+ not) + базовая форма",
             ("*Did* you *see* it?", "I *didn't go*.", "Where *did* she *work*?"),
             "Двойное прошедшее — «Did you saw?» или «I didn't went».",
@@ -195,9 +198,9 @@ _ROWS = (
         "Сравнение: bigger & more interesting",
         "Comparatives: bigger & more interesting",
         RuleCard(
-            "Короткие прилагательные сравнивают через -er, длинные — через more.",
+            "Короткие прилагательные сравнивают через -er, длинные — через more. У good и bad свои формы.",
             "короткое + -er · more + длинное",
-            ("*bigger*, *faster*, *cheaper*", "*more interesting*, *more expensive*"),
+            ("*bigger*, *faster*, *cheaper*", "*more interesting*, *more expensive*", "good → *better*, bad → *worse*"),
             "Смешать оба способа — «more bigger».",
         ),
     ),
@@ -227,10 +230,11 @@ _ROWS = (
         "Present Perfect: опыт & результат",
         "Present Perfect: experience & results",
         RuleCard(
-            "Present Perfect связывает прошлое с настоящим: опыт за жизнь и результат, который виден сейчас.",
+            "Present Perfect связывает прошлое с настоящим: опыт за жизнь, результат, который виден сейчас, и то, что"
+            " длится до сих пор (since, for).",
             "have / has + третья форма",
-            ("I *have been* to London.", "She *has lost* her keys."),
-            "В русском одно прошедшее время, поэтому тянет сказать «I was in London» там, где речь об опыте.",
+            ("I *have been* to London.", "She *has lost* her keys.", "I *haven't seen* him since Monday."),
+            "В русском одно прошедшее время, поэтому с since тянет к Past Simple: «I didn't see him since Monday».",
         ),
     ),
     _Row(
@@ -243,11 +247,13 @@ _ROWS = (
         "Present Perfect & Past Simple со словами времени",
         "Present Perfect & Past Simple with time words",
         RuleCard(
-            "Если время названо и оно закончилось — yesterday, last year, in 2019, ago, — нужен Past Simple. Если"
-            " период ещё идёт — today, this week — или время не важно, часто нужен Present Perfect.",
+            "Если названо законченное время — yesterday, last year, in 2019, ago, вопрос when, — нужен Past Simple. С"
+            " since и for, когда действие длится до сих пор, нужен Present Perfect. С today и this week годятся обе"
+            " формы.",
             None,
-            ("I *saw* him yesterday.", "I *have seen* him today."),
-            "«I have seen him yesterday».",
+            ("I *saw* him yesterday.", "I *haven't seen* him since Monday."),
+            "В русском одно прошедшее время, и have тянет оставить даже при законченном времени: «I have seen him"
+            " yesterday».",
         ),
     ),
     _Row(
@@ -376,7 +382,7 @@ _ROWS = (
             "I wish + прошедшее время — о том, чего хочется сейчас, но нет.",
             "I wish + прошедшее время",
             ("I wish I *knew* the answer.", "I wish I *had* more time."),
-            "Русское «хотел бы» тянет к настоящему времени — «I wish I know».",
+            "Русское «жаль, что я не знаю» тянет к настоящему времени — «I wish I know».",
         ),
     ),
     _Row(
@@ -389,7 +395,8 @@ _ROWS = (
         "Без артикля: общее & абстрактное",
         "Zero article: general & abstract nouns",
         RuleCard(
-            "Когда говоришь о чём-то вообще — о понятиях, веществах, людях или вещах в целом, — артикль не нужен.",
+            "Когда говоришь о чём-то вообще — о понятиях, веществах, о людях или вещах во множественном числе, —"
+            " артикль не нужен. Если слово уточнено, нужен the: the history of Russia.",
             None,
             ("*Life* is short.", "I like *music*.", "*Dogs* are loyal."),
             "Поставить the по привычке — «The life is short».",
@@ -405,7 +412,8 @@ _ROWS = (
         "Инверсия: never & not only",
         "Inversion: never & not only",
         RuleCard(
-            "Если фраза начинается с never, rarely, not only или little, дальше порядок слов как в вопросе.",
+            "Если never, rarely, not only или little в начале фразы относятся ко всему действию, дальше порядок слов"
+            " как в вопросе.",
             "never / not only + вспомогательный глагол + подлежащее",
             ("Never *have I* seen such a mess.", "Not only *did he* lie, he also left."),
             "Оставить обычный порядок — «Never I have seen».",
@@ -425,7 +433,7 @@ _ROWS = (
             " результатом.",
             None,
             ("If I *had studied* medicine, I *would be* a doctor now.", "If I *were* braver, I *would have said* it."),
-            "Взять для обеих частей одно время по шаблону.",
+            "Поставить would have, хотя результат сейчас: «If I had studied medicine, I would have been a doctor now».",
         ),
     ),
     _Row(
@@ -454,7 +462,8 @@ _ROWS = (
         "Сослагательное после suggest & insist",
         "Subjunctive after suggest & insist",
         RuleCard(
-            "После suggest, insist, recommend или demand + that глагол стоит в базовой форме для всех лиц.",
+            "Когда suggest, insist, recommend или demand + that выражают совет или требование, глагол стоит в базовой"
+            " форме для всех лиц. Верно и should + глагол, а в британском английском — и обычное время.",
             "suggest / insist that + подлежащее + базовая форма",
             ("I suggest he *be* on time.", "They insisted that she *leave*."),
             "Русское «чтобы» тянет к прошедшему времени — «I suggest he was on time».",

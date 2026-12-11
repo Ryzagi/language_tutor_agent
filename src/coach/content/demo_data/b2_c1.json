@@ -12,8 +12,8 @@
      "text": "know",
      "right": false,
      "tag": "wish-present",
-     "ru": "После wish о настоящем нужна прошедшая форма knew; русское «хотел бы знать» тянет к настоящему времени.",
-     "en": "A wish about now takes the past form knew; the Russian «хотел бы знать» pulls towards the present."
+     "ru": "После wish о настоящем нужна прошедшая форма knew; русское «жаль, что я не знаю» стоит в настоящем времени и тянет к know.",
+     "en": "A wish about now takes the past form knew; the Russian «жаль, что я не знаю» is in the present and pulls towards know."
     },
     {
      "text": "knew",
@@ -78,7 +78,7 @@
      "text": "has",
      "right": false,
      "tag": "wish-present",
-     "ru": "После wish о настоящем нужна прошедшая форма had, а не has; русское «хотелось бы» тянет к настоящему.",
+     "ru": "После wish о настоящем нужна прошедшая форма had, а не has; русское «жаль, что у ноутбука мало памяти» стоит в настоящем времени и тянет к has.",
      "en": "A wish about now takes the past form had, not has; Russian pulls towards the present."
     },
     {
@@ -203,22 +203,22 @@
    "kind": "pick_reply",
    "interest": "lol",
    "contrast": false,
-   "sentence": "We lost again. Nobody on our team ever uses voice chat.",
+   "sentence": "We lost again. Nobody on our team ever uses the chat.",
    "full": "I know. I wish they used it more.",
    "options": [
     {
      "text": "I know. I wish they use it more.",
      "right": false,
      "tag": "wish-present",
-     "ru": "После wish о настоящем нужна прошедшая форма used; русское «хотел бы, чтобы» тянет к настоящему.",
-     "en": "A wish about now takes the past form used; Russian pulls towards the present."
+     "ru": "После wish о настоящем настоящее время не ставят: нужно used, а о чужом поведении, которое раздражает, можно и would use. Русское «жаль, что они им так редко пользуются» тянет к use.",
+     "en": "After a wish about now the present does not fit: say used, or would use for other people's annoying habits; Russian pulls towards the present."
     },
     {
      "text": "I know. I wish they will use it more.",
      "right": false,
      "tag": "wish-present",
-     "ru": "Will после wish не ставят: нужна прошедшая форма used.",
-     "en": "Wish is not followed by will; use the past form used."
+     "ru": "Will после wish не ставят. О том, что сейчас не так, говорят прошедшей формой used; а о чужом поведении, которое раздражает, можно сказать и would use: I wish they would use it more.",
+     "en": "Wish is not followed by will. For something that is not so now, use the past form used; for other people's annoying behaviour, would use also works: I wish they would use it more."
     },
     {
      "text": "I know. I wish they used it more.",
@@ -415,7 +415,7 @@
      "text": "doesn't hurt",
      "right": false,
      "tag": "wish-present",
-     "ru": "После wish о настоящем нужна прошедшая форма didn't hurt; русское «хотелось бы» тянет к настоящему.",
+     "ru": "После wish о настоящем нужна прошедшая форма didn't hurt; русское «жаль, что спина так болит» стоит в настоящем времени и тянет к doesn't hurt.",
      "en": "A wish about now takes the past form didn't hurt; Russian pulls towards the present."
     },
     {
@@ -1254,29 +1254,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": true,
-   "sentence": "Как сказать: «Вода в этом озере очень холодная»?",
-   "full": "The water in this lake is very cold.",
+   "sentence": "Как сказать: «Вода в этом озере сегодня очень холодная»?",
+   "full": "The water in this lake is very cold today.",
    "options": [
     {
-     "text": "Water in this lake is very cold.",
+     "text": "Water in this lake is very cold today.",
      "right": false,
      "tag": "no-article",
-     "ru": "Вода здесь конкретная — в этом озере, поэтому нужен the.",
-     "en": "This is particular water, in this lake, so it needs the."
+     "ru": "Речь не о воде вообще, а о воде в этом озере сегодня; она конкретная, поэтому нужен the.",
+     "en": "This is not water in general but the water in this lake today, so it needs the."
     },
     {
-     "text": "A water in this lake is very cold.",
+     "text": "A water in this lake is very cold today.",
      "right": false,
      "tag": "the-general",
-     "ru": "Water — неисчисляемое, a с ним не ставят.",
-     "en": "Water is uncountable and never takes a."
+     "ru": "Вода в озере — вещество, она неисчисляемая, поэтому a не ставят: a water значит «бутылка или стакан воды», а не вода в озере.",
+     "en": "The water in a lake is a substance and uncountable, so no a: a water means a bottle or glass of water, not lake water."
     },
     {
-     "text": "The water in this lake is very cold.",
+     "text": "The water in this lake is very cold today.",
      "right": true,
      "tag": null,
-     "ru": "Вода конкретная, в этом озере, — поэтому the; о воде вообще сказали бы без артикля.",
-     "en": "The water is in one particular lake, so the; water in general would take no article."
+     "ru": "Вода конкретная, в этом озере и сегодня, — поэтому the; о воде вообще сказали бы без артикля.",
+     "en": "This is the water in one lake on one day, so the; water in general would take no article."
     }
    ],
    "translation_ru": null,
