@@ -92,8 +92,8 @@
      "text": "Masha, your tea is ready. Is on the table.",
      "right": false,
      "tag": "it-left-out",
-     "ru": "Во втором предложении нет подлежащего. По-русски можно «На столе», а в английском нужно It is.",
-     "en": "The second sentence has no subject. Russian can say «На столе», but English needs It is."
+     "ru": "Во втором предложении перед is нет подлежащего. По-русски «он» можно опустить, а в английском перед is нужно it: It is on the table.",
+     "en": "The second sentence has no subject before is. Russian can leave out «он», but English needs it before is: It is on the table."
     }
    ],
    "translation_ru": "Маша, твой чай готов. Он на столе.",
@@ -158,8 +158,8 @@
      "text": "Oh no! Is very easy.",
      "right": false,
      "tag": "it-left-out",
-     "ru": "Нет подлежащего it. По-русски можно «Очень простой», а в английском нужно It is.",
-     "en": "The subject it is missing. Russian can say «Очень простой», but English needs It is."
+     "ru": "Перед is нет подлежащего. По-русски «он» можно опустить, а в английском перед is нужно it: It is very easy.",
+     "en": "There is no subject before is. Russian can leave out «он», but English needs it before is: It is very easy."
     }
    ],
    "translation_ru": "— Мой пароль — 12345. — О нет! Он очень простой.",
@@ -184,8 +184,8 @@
      "text": "Is",
      "right": false,
      "tag": "it-left-out",
-     "ru": "Нет подлежащего she. По-русски можно «Очень занята», а в английском нужно She is.",
-     "en": "The subject she is missing. Russian can say «Очень занята», but English needs She is."
+     "ru": "Перед is нет подлежащего. По-русски «она» можно опустить, а в английском перед is нужно she: She is very busy.",
+     "en": "There is no subject before is. Russian can leave out «она», but English needs she before is: She is very busy."
     },
     {
      "text": "She",
@@ -224,8 +224,8 @@
      "text": "Is great, thanks!",
      "right": false,
      "tag": "it-left-out",
-     "ru": "Нет подлежащего it. По-русски можно «Отличная, спасибо», а в английском нужно It is great.",
-     "en": "The subject it is missing. Russian can say «Отличная, спасибо», but English needs It is great."
+     "ru": "Перед is нет подлежащего. По-русски «она» можно опустить, а в английском перед is нужно it: It is great.",
+     "en": "There is no subject before is. Russian can leave out «она», but English needs it before is: It is great."
     }
    ],
    "translation_ru": "— Как твоя новая работа? — Она отличная, спасибо!",
@@ -236,32 +236,32 @@
    "kind": "pick_sentence",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "Как сказать: «Моё собеседование завтра. Оно в десять»?",
-   "full": "My interview is tomorrow. It is at ten.",
+   "sentence": "Как сказать: «Моё собеседование? Оно завтра, в десять»?",
+   "full": "My interview? It is tomorrow, at ten.",
    "options": [
     {
-     "text": "My interview is tomorrow. Is at ten.",
+     "text": "My interview? Is tomorrow, at ten.",
      "right": false,
      "tag": "it-left-out",
-     "ru": "Во втором предложении нет подлежащего. По-русски можно «В десять», а в английском нужно It is at ten.",
-     "en": "The second sentence has no subject. Russian can say «В десять», but English needs It is at ten."
+     "ru": "Перед is нет подлежащего. По-русски «оно» можно опустить, а в английском перед is нужно it: It is tomorrow.",
+     "en": "There is no subject before is. Russian can leave out «оно», but English needs it before is: It is tomorrow."
     },
     {
-     "text": "My interview is tomorrow. It at ten.",
+     "text": "My interview? It tomorrow, at ten.",
      "right": false,
      "tag": "be-omitted",
-     "ru": "После it пропущен is. По-русски «оно в десять» без глагола, а в английском нужно it is.",
-     "en": "The verb is missing after it. Russian «оно в десять» has no verb, but English needs it is."
+     "ru": "После it пропущен is. По-русски «оно завтра» без глагола, а в английском нужно it is.",
+     "en": "The verb is missing after it. Russian «оно завтра» has no verb, but English needs it is."
     },
     {
-     "text": "My interview is tomorrow. It is at ten.",
+     "text": "My interview? It is tomorrow, at ten.",
      "right": true,
      "tag": null,
-     "ru": "Собеседование — не человек, поэтому it, а после it идёт is: It is at ten.",
-     "en": "An interview is not a person, so it, followed by is: It is at ten."
+     "ru": "Собеседование — не человек, поэтому it, а после it идёт is: It is tomorrow.",
+     "en": "An interview is not a person, so it, followed by is: It is tomorrow."
     }
    ],
-   "translation_ru": "Моё собеседование завтра. Оно в десять.",
+   "translation_ru": "Моё собеседование? Оно завтра, в десять.",
    "gloss": null
   },
   {
@@ -302,32 +302,32 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Ivan, I am hungry. Where is the pizza?",
-   "full": "It is in the fridge.",
+   "sentence": "Ivan, I am so hungry!",
+   "full": "Me too! The pizza is ready. It is in the kitchen.",
    "options": [
     {
-     "text": "She is in the fridge.",
+     "text": "Me too! The pizza is ready. She is in the kitchen.",
      "right": false,
      "tag": "he-she-for-thing",
-     "ru": "По-русски пицца «она», но she говорят о человеке. О пицце говорят it: It is in the fridge.",
-     "en": "Russian calls pizza «она», but she is used for a person. Pizza is it: It is in the fridge."
+     "ru": "По-русски пицца «она», но she говорят о человеке. О пицце говорят it: It is in the kitchen.",
+     "en": "Russian calls pizza «она», but she is used for a person. Pizza is it: It is in the kitchen."
     },
     {
-     "text": "It is in the fridge.",
+     "text": "Me too! The pizza is ready. It is in the kitchen.",
      "right": true,
      "tag": null,
-     "ru": "Пицца — не человек, поэтому it, а после it нужно is: It is in the fridge.",
-     "en": "Pizza is not a person, so it, followed by is: It is in the fridge."
+     "ru": "Пицца — не человек, поэтому it, а после it нужно is: It is in the kitchen.",
+     "en": "Pizza is not a person, so it, followed by is: It is in the kitchen."
     },
     {
-     "text": "It in the fridge.",
+     "text": "Me too! The pizza is ready. It in the kitchen.",
      "right": false,
      "tag": "be-omitted",
-     "ru": "После it пропущен is. По-русски «она в холодильнике» без глагола, а в английском нужно it is.",
-     "en": "The verb is missing after it. Russian «она в холодильнике» has no verb, but English needs it is."
+     "ru": "После it пропущен is. По-русски «она на кухне» без глагола, а в английском нужно it is.",
+     "en": "The verb is missing after it. Russian «она на кухне» has no verb, but English needs it is."
     }
    ],
-   "translation_ru": "— Иван, я голоден. Где пицца? — Она в холодильнике.",
+   "translation_ru": "— Иван, я такой голодный! — Я тоже! Пицца готова. Она на кухне.",
    "gloss": null
   },
   {
@@ -375,8 +375,8 @@
      "text": "Is over there.",
      "right": false,
      "tag": "it-left-out",
-     "ru": "Нет подлежащего it. По-русски можно просто «Вон там», а в английском нужно It is over there.",
-     "en": "The subject it is missing. Russian can just say «Вон там», but English needs It is over there."
+     "ru": "Перед is нет подлежащего. По-русски «она» можно опустить, а в английском перед is нужно it: It is over there.",
+     "en": "There is no subject before is. Russian can leave out «она», but English needs it before is: It is over there."
     },
     {
      "text": "It is over there.",
@@ -481,8 +481,8 @@
      "text": "Is in room 5.",
      "right": false,
      "tag": "it-left-out",
-     "ru": "Нет подлежащего she. По-русски можно «В пятом кабинете», а в английском нужно She is.",
-     "en": "The subject she is missing. Russian can say «В пятом кабинете», but English needs She is."
+     "ru": "Перед is нет подлежащего. По-русски «она» можно опустить, а в английском перед is нужно she: She is in room 5.",
+     "en": "There is no subject before is. Russian can leave out «она», but English needs she before is: She is in room 5."
     },
     {
      "text": "She in room 5.",
@@ -507,8 +507,8 @@
      "text": "Is",
      "right": false,
      "tag": "it-left-out",
-     "ru": "Нет подлежащего it. По-русски можно «Очень быстрый», а в английском нужно It is.",
-     "en": "The subject it is missing. Russian can say «Очень быстрый», but English needs It is."
+     "ru": "Перед is нет подлежащего. По-русски «он» можно опустить, а в английском перед is нужно it: It is really fast.",
+     "en": "There is no subject before is. Russian can leave out «он», but English needs it before is: It is really fast."
     },
     {
      "text": "It is",
@@ -547,8 +547,8 @@
      "text": "Thank you! Is important for my job.",
      "right": false,
      "tag": "it-left-out",
-     "ru": "Нет подлежащего it. По-русски можно «Важен для работы», а в английском нужно It is.",
-     "en": "The subject it is missing. Russian can say «Важен для работы», but English needs It is."
+     "ru": "Перед is нет подлежащего. По-русски «он» можно опустить, а в английском перед is нужно it: It is important.",
+     "en": "There is no subject before is. Russian can leave out «он», but English needs it before is: It is important."
     },
     {
      "text": "Thank you! He is important for my job.",
@@ -566,32 +566,32 @@
    "kind": "pick_sentence",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Как сказать: «Вечеринка в субботу. Она у меня дома»?",
-   "full": "The party is on Saturday. It is at my place.",
+   "sentence": "Как сказать: «Я в кафе с Леной. Она сегодня очень весёлая»?",
+   "full": "I am at the cafe with Lena. She is very happy today.",
    "options": [
     {
-     "text": "The party is on Saturday. It is at my place.",
+     "text": "I am at the cafe with Lena. She is very happy today.",
      "right": true,
      "tag": null,
-     "ru": "Вечеринка — не человек, поэтому it, а после it идёт is: It is at my place.",
-     "en": "A party is not a person, so it, followed by is: It is at my place."
+     "ru": "Лена — женское имя, это she, а после she нужен is: She is very happy.",
+     "en": "Lena is a woman's name, so she, followed by is: She is very happy."
     },
     {
-     "text": "The party is on Saturday. Is at my place.",
+     "text": "I am at the cafe with Lena. Is very happy today.",
      "right": false,
      "tag": "it-left-out",
-     "ru": "Во втором предложении нет подлежащего. По-русски можно «У меня дома», а в английском нужно It is.",
-     "en": "The second sentence has no subject. Russian can say «У меня дома», but English needs It is."
+     "ru": "Во втором предложении перед is нет подлежащего. По-русски «она» можно опустить, а в английском перед is нужно she: She is very happy.",
+     "en": "The second sentence has no subject before is. Russian can leave out «она», but English needs she before is: She is very happy."
     },
     {
-     "text": "The party is on Saturday. It at my place.",
+     "text": "I am at the cafe with Lena. She very happy today.",
      "right": false,
      "tag": "be-omitted",
-     "ru": "После it пропущен is. По-русски «она у меня дома» без глагола, а в английском нужно it is.",
-     "en": "The verb is missing after it. Russian «она у меня дома» has no verb, but English needs it is."
+     "ru": "После she пропущен is. По-русски «она весёлая» без глагола, а в английском нужно she is.",
+     "en": "The verb is missing after she. Russian «она весёлая» has no verb, but English needs she is."
     }
    ],
-   "translation_ru": "Вечеринка в субботу. Она у меня дома.",
+   "translation_ru": "Я в кафе с Леной. Она сегодня очень весёлая.",
    "gloss": null
   },
   {
@@ -606,8 +606,8 @@
      "text": "Are fine, thanks.",
      "right": false,
      "tag": "it-left-out",
-     "ru": "Нет подлежащего they. По-русски можно ответить без «они», а в английском нужно They are.",
-     "en": "The subject they is missing. Russian can answer without «они», but English needs They are."
+     "ru": "Перед are нет подлежащего. По-русски «они» можно опустить, а в английском перед are нужно they: They are fine.",
+     "en": "There is no subject before are. Russian can leave out «они», but English needs they before are: They are fine."
     },
     {
      "text": "They fine, thanks.",
@@ -639,8 +639,8 @@
      "text": "The new map is big. Is very beautiful.",
      "right": false,
      "tag": "it-left-out",
-     "ru": "Во втором предложении нет подлежащего. По-русски можно «Очень красивая», а в английском нужно It is.",
-     "en": "The second sentence has no subject. Russian can say «Очень красивая», but English needs It is."
+     "ru": "Во втором предложении перед is нет подлежащего. По-русски «она» можно опустить, а в английском перед is нужно it: It is very beautiful.",
+     "en": "The second sentence has no subject before is. Russian can leave out «она», but English needs it before is: It is very beautiful."
     },
     {
      "text": "The new map is big. She is very beautiful.",
@@ -679,8 +679,8 @@
      "text": "Thanks! Is from my trip.",
      "right": false,
      "tag": "it-left-out",
-     "ru": "Нет подлежащего it. По-русски можно «Из поездки», а в английском нужно It is.",
-     "en": "The subject it is missing. Russian can say «Из поездки», but English needs It is."
+     "ru": "Перед is нет подлежащего. По-русски «оно» можно опустить, а в английском перед is нужно it: It is from my trip.",
+     "en": "There is no subject before is. Russian can leave out «оно», but English needs it before is: It is from my trip."
     },
     {
      "text": "Thanks! It from my trip.",
@@ -712,8 +712,8 @@
      "text": "Is",
      "right": false,
      "tag": "it-left-out",
-     "ru": "Нет подлежащего he. По-русски можно «Очень хорош», а в английском нужно He is.",
-     "en": "The subject he is missing. Russian can say «Очень хорош», but English needs He is."
+     "ru": "Перед is нет подлежащего. По-русски «он» можно опустить, а в английском перед is нужно he: He is really good.",
+     "en": "There is no subject before is. Russian can leave out «он», but English needs he before is: He is really good."
     },
     {
      "text": "He",
@@ -778,8 +778,8 @@
      "text": "Is in the garden.",
      "right": false,
      "tag": "it-left-out",
-     "ru": "Нет подлежащего he. По-русски можно «В саду», а в английском нужно He is.",
-     "en": "The subject he is missing. Russian can say «В саду», but English needs He is."
+     "ru": "Перед is нет подлежащего. По-русски «он» можно опустить, а в английском перед is нужно he: He is in the garden.",
+     "en": "There is no subject before is. Russian can leave out «он», but English needs he before is: He is in the garden."
     },
     {
      "text": "He is in the garden.",
@@ -827,36 +827,36 @@
   },
   {
    "theme": "a0-this-these",
-   "kind": "pick_reply",
+   "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "My bag is so old!",
-   "full": "Those bags are on sale!",
+   "sentence": "Как сказать: «О, это мой автобус! Пока!»?",
+   "full": "Oh, this is my bus! Bye!",
    "options": [
     {
-     "text": "Those bags are on sale!",
+     "text": "Oh, this is my bus! Bye!",
      "right": true,
      "tag": null,
-     "ru": "Сумок несколько, поэтому those bags с -s и глагол are.",
-     "en": "There are several bags, so those bags with -s, and the verb are."
+     "ru": "Автобус один, поэтому this, а после this идёт is: this is my bus.",
+     "en": "One bus, so this, followed by is: this is my bus."
     },
     {
-     "text": "Those bag are on sale!",
+     "text": "Oh, these are my bus! Bye!",
      "right": false,
-     "tag": "no-plural-s",
-     "ru": "После those слово стоит во множественном числе: bags, с -s.",
-     "en": "After those the noun is plural: bags, with -s."
+     "tag": "this-for-these",
+     "ru": "These are говорят о нескольких, а автобус один, поэтому this is.",
+     "en": "For several things we say these are; there is one bus, so this is."
     },
     {
-     "text": "Those bags is on sale!",
+     "text": "Oh, these is my bus! Bye!",
      "right": false,
-     "tag": "is-for-are",
-     "ru": "Those bags — это несколько сумок, поэтому are, а не is.",
-     "en": "Those bags means several bags, so are, not is."
+     "tag": "this-for-these",
+     "ru": "These — о нескольких, а автобус один: this is. This и these легко спутать на слух.",
+     "en": "For several things we say these; one bus needs this: this is. This and these sound alike to a Russian ear."
     }
    ],
-   "translation_ru": "— Моя сумка такая старая! — Вон те сумки со скидкой!",
-   "gloss": "on sale — со скидкой"
+   "translation_ru": "О, это мой автобус! Пока!",
+   "gloss": null
   },
   {
    "theme": "a0-this-these",
@@ -1035,8 +1035,8 @@
      "text": "these is",
      "right": false,
      "tag": "is-for-are",
-     "ru": "Сестёр несколько, это they, поэтому these are, а не these is.",
-     "en": "There are several sisters, they, so these are, not these is."
+     "ru": "Сестёр несколько, а после these нужен are, а не is: these are my sisters.",
+     "en": "There are several sisters, and after these comes are, not is: these are my sisters."
     },
     {
      "text": "these are",
@@ -1079,11 +1079,11 @@
      "en": "After these the noun is plural: pancakes, with -s."
     },
     {
-     "text": "These pancakes is for you.",
+     "text": "This pancakes are for you.",
      "right": false,
-     "tag": "is-for-are",
-     "ru": "These pancakes — это несколько блинов, поэтому are, а не is.",
-     "en": "These pancakes means several pancakes, so are, not is."
+     "tag": "this-for-these",
+     "ru": "This говорят об одном предмете, а блинов несколько: these pancakes.",
+     "en": "For one thing we say this; there are several pancakes: these pancakes."
     }
    ],
    "translation_ru": "— Я такой голодный! — Эти блинчики для тебя.",
@@ -1161,24 +1161,24 @@
    "interest": "medicine",
    "contrast": false,
    "sentence": "Doctor, ___ patient is in room 2.",
-   "full": "Doctor, This patient is in room 2.",
+   "full": "Doctor, this patient is in room 2.",
    "options": [
     {
-     "text": "These",
+     "text": "these",
      "right": false,
      "tag": "this-for-these",
      "ru": "These говорят о нескольких людях, а пациент один: this patient.",
      "en": "For several people we say these; here there is one patient: this patient."
     },
     {
-     "text": "Those",
+     "text": "those",
      "right": false,
      "tag": "this-for-these",
      "ru": "Those говорят о нескольких людях, а пациент один: this patient.",
      "en": "For several people we say those; here there is one patient: this patient."
     },
     {
-     "text": "This",
+     "text": "this",
      "right": true,
      "tag": null,
      "ru": "Пациент один, поэтому this, и глагол is: this patient is.",
@@ -1277,11 +1277,11 @@
      "en": "After these the noun is plural: headphones, with -s."
     },
     {
-     "text": "These headphones is only twenty dollars.",
+     "text": "This headphones are only twenty dollars.",
      "right": false,
-     "tag": "is-for-are",
-     "ru": "These headphones — это they, несколько вещей, поэтому are, а не is.",
-     "en": "These headphones means they, several things, so are, not is."
+     "tag": "this-for-these",
+     "ru": "This говорят об одном предмете, а headphones — множественное число, как «наушники»: these headphones.",
+     "en": "For one thing we say this, but headphones is plural, like Russian «наушники»: these headphones."
     }
    ],
    "translation_ru": "— Мои наушники сломались. — Вот эти наушники стоят всего двадцать долларов.",
@@ -1454,35 +1454,35 @@
   },
   {
    "theme": "a0-this-these",
-   "kind": "pick_sentence",
+   "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Те старые дома теперь музеи»?",
-   "full": "Those old houses are museums now.",
+   "sentence": "What a beautiful old street!",
+   "full": "Yes, and that house is a museum now.",
    "options": [
     {
-     "text": "Those old houses is museums now.",
+     "text": "Yes, and those house is a museum now.",
      "right": false,
-     "tag": "is-for-are",
-     "ru": "Those old houses — это несколько домов, поэтому are, а не is.",
-     "en": "Those old houses means several houses, so are, not is."
+     "tag": "this-for-these",
+     "ru": "Those говорят о нескольких, а дом один: that house.",
+     "en": "For several things we say those; there is one house: that house."
     },
     {
-     "text": "Those old house are museums now.",
+     "text": "Yes, and these house is a museum now.",
      "right": false,
-     "tag": "no-plural-s",
-     "ru": "После those слово стоит во множественном числе: houses, с -s.",
-     "en": "After those the noun is plural: houses, with -s."
+     "tag": "this-for-these",
+     "ru": "These говорят о нескольких, а дом один: that house.",
+     "en": "For several things we say these; there is one house: that house."
     },
     {
-     "text": "Those old houses are museums now.",
+     "text": "Yes, and that house is a museum now.",
      "right": true,
      "tag": null,
-     "ru": "Домов несколько: those old houses с -s и глагол are.",
-     "en": "Several houses: those old houses with -s, and the verb are."
+     "ru": "Дом один и стоит дальше, поэтому that house и глагол is.",
+     "en": "One house, and it is over there, so that house, and the verb is."
     }
    ],
-   "translation_ru": "Те старые дома теперь музеи.",
+   "translation_ru": "— Какая красивая старая улица! — Да, а тот дом теперь музей.",
    "gloss": null
   },
   {
