@@ -13,6 +13,7 @@ import psycopg
 import pytest
 
 from coach.content import notes_load
+from coach.content.course import course_themes
 from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
 from coach.content.model import MAIN_SLOT, Contrast, Mistake, ThemeType, WriterNotes
 from coach.content.notes_load import NotesFileError, load_notes, main, parse_notes_file
@@ -341,6 +342,16 @@ def test_a_remote_database_is_refused_before_any_connection(dsn, monkeypatch, ca
     absent = tmp_path / "absent.json"  # not even read
     assert main(["--file", str(absent)], env={"COACH_DATABASE_URL": dsn}) == notes_load.EXIT_REMOTE == 2
     assert "--allow-remote" in capsys.readouterr().err
+    assert main(["--pack"], env={"COACH_DATABASE_URL": dsn}) == notes_load.EXIT_REMOTE
+    assert "--allow-remote" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("args", [[], ["--pack", "--file", "notes.json"]], ids=["neither", "both"])
+def test_the_notes_come_from_a_file_or_from_the_pack(args, monkeypatch, capsys):
+    monkeypatch.setattr(psycopg.AsyncConnection, "connect", no_connection)
+    with pytest.raises(SystemExit) as refused:
+        main(args, env={"COACH_DATABASE_URL": "postgresql://u@127.0.0.1/x"})
+    assert refused.value.code == 2 and "--file" in capsys.readouterr().err
 
 
 def test_a_missing_or_malformed_database_url_is_refused_and_never_printed(monkeypatch, capsys, tmp_path):
@@ -363,10 +374,12 @@ def test_a_file_that_cannot_be_read_is_refused_before_any_connection(monkeypatch
         assert "cannot read the notes file" in capsys.readouterr().err
 
 
-def run_loader(cwd: Path, *args: str, **env: str) -> subprocess.CompletedProcess[str]:
-    """The loader as a developer runs it, from a folder with no .env, given only these variables."""
+def run_loader(
+    cwd: Path, *args: str, module: str = "coach.content.notes_load", **env: str
+) -> subprocess.CompletedProcess[str]:
+    """The loader (or ``module``) as a developer runs it, from a folder with no .env, given only these variables."""
     return subprocess.run(
-        [sys.executable, "-m", "coach.content.notes_load", *args],
+        [sys.executable, "-m", module, *args],
         cwd=cwd,
         env={"PATH": os.environ["PATH"], "PYTHONPATH": str(SRC), **env},
         capture_output=True,
@@ -407,3 +420,25 @@ async def test_the_command_loads_a_file_after_a_dry_run_and_refuses_a_faulty_one
         (),
         (),
     )
+
+
+async def test_the_command_stores_the_notes_of_the_packs_live_themes_after_the_content_and_once(pool, tmp_path):
+    """``--pack``: after the demo pack's content, the notes of each of its live themes, from the course pack; run again,
+    it writes nothing."""
+    loaded = run_loader(tmp_path, "--demo", module="coach.content.load", COACH_DATABASE_URL=pool.conninfo)
+    assert loaded.returncode == 0, loaded.stderr
+    async with pool.connection() as conn:
+        live = list((await load_content(conn)).tmap.themes)
+    done = run_loader(tmp_path, "--pack", COACH_DATABASE_URL=pool.conninfo)
+    async with pool.connection() as conn:
+        stored = await load_content(conn)
+        before = await state(conn)
+    again = run_loader(tmp_path, "--pack", COACH_DATABASE_URL=pool.conninfo)
+    async with pool.connection() as conn:
+        assert await state(conn) == before
+    assert done.returncode == 0, done.stderr
+    assert done.stdout.splitlines()[-1] == f"{len(live)} themes stored, 0 unchanged"
+    pack = {theme.id: theme for theme in course_themes()}
+    for theme_id in live:
+        assert stored.themes[theme_id].notes == pack[theme_id].notes and stored.themes[theme_id].doubts == ()
+    assert again.returncode == 0 and again.stdout.splitlines()[-1] == f"0 themes stored, {len(live)} unchanged"

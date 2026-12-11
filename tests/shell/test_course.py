@@ -3,18 +3,26 @@ rule cards and writer's notes, and the rules that make a theme live and give the
 
 Every rule card and every theme's notes pass the store's own checks; each tag has one family and one true owner; the
 pack with every theme live builds a valid map. A case where the written content breaks one of these is a finding for
-the founder, not content to rewrite here: it is listed below with its reason, and skipped by exactly that list."""
+the founder, not content to rewrite here: it is listed with its reason and skipped by exactly that list. The only such
+cases are the four tags of ``TWO_TRUE_OWNERS`` (``coach.content.course``), which says who stands in for now.
+
+A load of the pack, with no new stock or with a first series that makes a theme live, is shown on a database holding
+the content the bot has now: the fixture's map with natural titles, the same exercises, and the 26's notes."""
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 from collections import defaultdict
+from collections.abc import Iterator
+from dataclasses import replace
 from pathlib import Path
+from typing import Any
 
 import pytest
 
-from coach.content import course
+from coach.content import course, demo
 from coach.content.course import (
     LIVE_STOCK,
     TWO_TRUE_OWNERS,
@@ -27,14 +35,22 @@ from coach.content.course import (
     owner_claims,
     true_owners,
 )
+from coach.content.demo import demo_exercises, demo_placement, demo_themes
 from coach.content.fixture import fixture_themes
 from coach.content.model import FAMILIES as FAMILY_NAMES
 from coach.content.model import Content
-from coach.content.notes_load import parse_notes_file
+from coach.content.notes_load import load_notes, pack_notes, parse_notes_file
+from coach.engine.codec import notebook_from_json
 from coach.engine.levels import Level
+from coach.engine.notebook import Answer, AnswerKind, Notebook, Outcome, TagHit, ThemeState, progress_of
+from coach.engine.session import new_notebook, next_request, record_answer
 from coach.engine.themes import build_map
-from coach.store.content import _card_fault
+from coach.store.content import _card_fault, load_content, replace_content
+from coach.store.db import Conn, Pool
+from coach.store.learners import learner_tx
 from coach.store.notes import _check as notes_fault
+from tests.shell import first_stock
+from tests.shell.conftest import T0, make_learner
 
 SRC = Path(__file__).resolve().parents[2] / "src"
 PACK = {theme.id: theme for theme in course_themes()}
@@ -43,14 +59,8 @@ FIXTURE_INFO = {info.theme.id: info for info in FIXTURE}
 NEW = [theme_id for theme_id, theme in PACK.items() if theme.card is not None]
 ALL = frozenset(PACK)
 ONLY_26 = frozenset(FIXTURE_INFO)
-
-# The findings: what the written content breaks, each with its reason. A card or notes the store refuses would be
-# listed in CARD_FAULTS or NOTES_FAULTS; none is. The tags whose writers name two true owners are TWO_TRUE_OWNERS of
-# coach.content.course, which says who stands in for now. Where the effective-owner rule, with only the 26 live, does
-# not give the owner the live notes name, the tag would be in OWNER_STAND_INS; it gives it for every tag.
-CARD_FAULTS: dict[str, str] = {}
-NOTES_FAULTS: dict[str, str] = {}
-OWNER_STAND_INS: dict[str, str] = {}
+NEW_THEME = first_stock.THEME  # A1; its prerequisite a0-pronouns-it is not live; it owns dative-to once live
+LATER = T0.replace(hour=9)
 
 
 def content_of(live: frozenset[str]) -> Content:
@@ -73,8 +83,6 @@ def test_the_pack_holds_the_26_and_the_137_new_themes_of_a0_to_b1_in_map_order()
 
 @pytest.mark.parametrize("theme_id", NEW)
 def test_every_new_themes_rule_card_passes_the_stores_check(theme_id):
-    if theme_id in CARD_FAULTS:
-        pytest.skip(CARD_FAULTS[theme_id])
     card = PACK[theme_id].card
     assert card is not None and _card_fault(card.rule_card_ru) == ""
     assert card.title_ru.strip() and card.title_en.strip()
@@ -82,8 +90,6 @@ def test_every_new_themes_rule_card_passes_the_stores_check(theme_id):
 
 @pytest.mark.parametrize("theme_id", list(PACK))
 def test_every_themes_notes_pass_the_stores_check_with_every_theme_live(theme_id):
-    if theme_id in NOTES_FAULTS:
-        pytest.skip(NOTES_FAULTS[theme_id])
     notes_fault(content_of(ALL), theme_id, PACK[theme_id].notes, {})
 
 
@@ -146,8 +152,6 @@ def test_with_only_the_26_live_the_effective_owners_are_those_the_live_notes_nam
     effective = effective_owners(ONLY_26)
     for theme_id in ONLY_26:
         for tag, named in PACK[theme_id].owners.items():
-            if tag in OWNER_STAND_INS:
-                continue
             assert effective[tag] == named, (theme_id, tag)
 
 
@@ -277,3 +281,201 @@ def test_the_pack_data_is_read_relative_to_the_module():
         "b1.json",
         "b2_c2.json",
     ]
+
+
+@pytest.fixture
+def data_folder(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
+    """``demo.DATA`` moved to a copy of the pack's files that hold exercises of the 26 only: the demo pack with no new
+    stock, as the bot has it now, to which a test may add a stock file."""
+    folder = tmp_path / "demo_data"
+    folder.mkdir()
+    for path in demo.DATA.glob("*.json"):
+        if all(item["theme"] in ONLY_26 for item in json.loads(path.read_text(encoding="utf-8"))["exercises"]):
+            shutil.copy(path, folder / path.name)
+    monkeypatch.setattr(demo, "DATA", folder)
+    yield folder
+
+
+def add_first_series(folder: Path) -> None:
+    """A first stock series of NEW_THEME, its 24 exercises, as a stock file of the pack."""
+    data = {"exercises": first_stock.first_series(), "placement": []}
+    (folder / first_stock.SERIES_FILE).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+
+async def load_present(conn: Conn, *, with_notes: bool) -> Content:
+    """The content the bot holds now: the fixture's map with natural titles, the demo files' exercises and placement
+    questions, and, ``with_notes``, the 26's notes as ``notes_load --file live-notes.json`` stores them (the pack's
+    notes of the 26 are that file's, and their owners its owners)."""
+    themes = [
+        replace(info, title_ru=info.title_ru.replace(" & ", " и "), title_en=info.title_en.replace(" & ", " and "))
+        for info in FIXTURE
+    ]
+    await replace_content(conn, themes, FIXTURE_FAMILIES, demo_exercises(themes), demo_placement(themes), T0)
+    if with_notes:
+        await load_notes(conn, parse_notes_file(notes_entries(ONLY_26), await load_content(conn)), T0, dry_run=False)
+    return await load_content(conn)
+
+
+async def load_pack(conn: Conn) -> tuple[Content, list[str]]:
+    """The demo pack loaded as ``python -m coach.content.load --demo`` loads it, then its notes as
+    ``python -m coach.content.notes_load --pack`` stores them; the content as stored, and the notes' lines."""
+    themes, families = demo_themes()
+    await replace_content(conn, themes, families, demo_exercises(themes), demo_placement(themes), LATER)
+    lines = await load_notes(conn, parse_notes_file(pack_notes(), await load_content(conn)), LATER, dry_run=False)
+    return await load_content(conn), lines
+
+
+LEVELS = (Level.A0, Level.A1, Level.A2, Level.B1, Level.B2)
+
+
+async def make_learners(pool: Pool, content: Content) -> dict[int, Level]:
+    """A learner at each of LEVELS (Telegram ids from 1001), each with one wrong answer on his first theme."""
+    made = {}
+    for n, level in enumerate(LEVELS, start=1001):
+        nb = new_notebook(level, content.tmap)
+        nb, request = next_request(nb, content.tmap)
+        assert request is not None
+        tag = content.tmap.get(request.theme_id).tags[0]
+        answer = Answer(request.theme_id, AnswerKind.MAIN, Outcome.WRONG, chosen_tag=tag, exercise_kind="fill_gap")
+        nb, _ = record_answer(nb, content.tmap, replace(answer, serial=request.serial))
+        await make_learner(pool, content, tg_user_id=n, nb=nb)
+        made[n] = level
+    return made
+
+
+async def rows(pool: Pool, query: str) -> list[dict[str, Any]]:
+    async with pool.connection() as conn:
+        return await (await conn.execute(query)).fetchall()
+
+
+async def stored(pool: Pool) -> dict[str, Any]:
+    """What a load may change, but the content version: the themes, tags, exercises, placement, snapshots, notebooks
+    and the map version."""
+    return {
+        "themes": await rows(pool, "select * from coach.theme order by id"),
+        "tags": await rows(pool, "select tag, family, theme_id, origin from coach.tag order by tag"),
+        "exercises": await rows(
+            pool, "select key, status, theme_id, tags, families, body from coach.exercise order by key"
+        ),
+        "placement": await rows(pool, "select * from coach.placement_item order by id"),
+        "snapshots": await rows(pool, "select map_version, themes, families from coach.map_snapshot order by 1"),
+        "notebooks": await rows(pool, "select learner_id, body, map_version from coach.notebook order by 1"),
+        "map_version": (await rows(pool, "select map_version from coach.content_meta"))[0]["map_version"],
+    }
+
+
+async def open_each(pool: Pool, contents: Any, learners: dict[int, Level]) -> dict[Level, Notebook]:
+    """Each learner's notebook as his next transaction holds it, the map adopted."""
+    held = {}
+    for tg_user_id, level in learners.items():
+        async with learner_tx(pool, contents, tg_user_id, LATER) as tx:
+            assert tx is not None and tx.nb is not None
+            held[level] = tx.nb
+    return held
+
+
+@pytest.mark.parametrize("with_notes", [True, False], ids=["the-26s-notes-loaded", "no-notes-loaded"])
+async def test_with_no_new_stock_a_load_changes_the_26s_order_and_prerequisites_and_no_notebook(
+    pool, contents, data_folder, with_notes
+):
+    """With no new stock the pack is the 26, with the same exercises under the same keys. Its load raises the map
+    version, as the 26 take the course's order and prerequisites (and, if the notes were never loaded, the notes'
+    tags); every learner's notebook adopts the new map as it is."""
+    themes, _families = demo_themes()
+    assert [info.theme.id for info in themes] == [theme_id for theme_id in PACK if theme_id in ONLY_26]
+    course_map = {info.theme.id: info.theme for info in live_themes(ONLY_26)[0]}
+    async with pool.connection() as conn:
+        present = await load_present(conn, with_notes=with_notes)
+    learners = await make_learners(pool, present)
+    before = await stored(pool)
+    async with pool.connection() as conn:
+        loaded, lines = await load_pack(conn)
+    after = await stored(pool)
+    assert lines == [f"{t}: {'unchanged' if with_notes else 'stored'}" for t in PACK if t in ONLY_26]
+    assert after["exercises"] == before["exercises"] and after["placement"] == before["placement"]
+    assert after["notebooks"] == before["notebooks"]  # untouched until each learner's next transaction
+    assert loaded.map_version == present.map_version + 1
+    for theme_id in ONLY_26:
+        old, new = present.tmap.get(theme_id), loaded.tmap.get(theme_id)
+        assert (new.level, new.risk) == (old.level, old.risk)
+        assert (new.order, new.prerequisites) == (course_map[theme_id].order, course_map[theme_id].prerequisites)
+        assert set(old.tags) <= set(new.tags) and (new.tags == old.tags or not with_notes)
+    assert (dict(loaded.tmap.families) == dict(present.tmap.families)) is with_notes
+    held = await open_each(pool, contents, learners)
+    adopted = await stored(pool)
+    assert [row["body"] for row in adopted["notebooks"]] == [row["body"] for row in before["notebooks"]]
+    assert {row["map_version"] for row in adopted["notebooks"]} == {loaded.map_version}
+    assert sorted(notebook_from_json(row["body"]).level for row in adopted["notebooks"]) == sorted(held)
+
+
+async def test_a_first_series_makes_its_theme_live_for_learners_below_at_and_above_its_level(
+    pool, contents, data_folder
+):
+    async with pool.connection() as conn:
+        present = await load_present(conn, with_notes=True)
+    learners = await make_learners(pool, present)
+    add_first_series(data_folder)
+    themes, _families = demo_themes()
+    info = {i.theme.id: i for i in themes}
+    assert set(info) == ONLY_26 | {NEW_THEME}
+    new, card = info[NEW_THEME], PACK[NEW_THEME].card
+    assert card is not None
+    assert (new.title_ru, new.title_en, new.rule_card_ru, new.theme.risk) == (
+        card.title_ru,
+        card.title_en,
+        card.rule_card_ru,
+        card.risk,
+    )
+    assert (new.theme.level, new.theme.order) == (Level.A1, PACK[NEW_THEME].order)
+    assert PACK[NEW_THEME].prerequisites == ("a0-pronouns-it",)  # not live: its own prerequisite stands in
+    assert new.theme.prerequisites == ("a0-to-be",)
+    assert info["b1-relative-clauses"].theme.prerequisites == ("a1-present-simple", NEW_THEME)
+    assert new.theme.tags == ("dative-to", "his-for-him", "subject-for-object")
+    assert "dative-to" not in info["b2-reported-speech"].theme.tags
+    exercises = demo_exercises(themes)
+    assert [e.key for e in exercises if e.theme_id == NEW_THEME] == [f"demo-{NEW_THEME}-{n:02d}" for n in range(1, 25)]
+    assert not [q for q in demo_placement(themes) if q.item.theme_id == NEW_THEME]  # never placed
+    async with pool.connection() as conn:
+        loaded, lines = await load_pack(conn)
+    assert loaded.map_version == present.map_version + 1 and loaded.tmap.owner("dative-to") == NEW_THEME
+    assert loaded.themes[NEW_THEME].notes == PACK[NEW_THEME].notes and loaded.themes[NEW_THEME].doubts == ()
+    assert lines == [f"{t}: {'stored' if t == NEW_THEME else 'unchanged'}" for t in PACK if t in info]
+    held = await open_each(pool, contents, learners)
+    assert {level: progress_of(nb, NEW_THEME).state for level, nb in held.items()} == {
+        Level.A0: ThemeState.IN_PLAN,
+        Level.A1: ThemeState.IN_PLAN,
+        Level.A2: ThemeState.ASSUMED_KNOWN,
+        Level.B1: ThemeState.ASSUMED_KNOWN,
+        Level.B2: ThemeState.ASSUMED_KNOWN,
+    }
+    before = await stored(pool)
+    async with pool.connection() as conn:
+        again, lines = await load_pack(conn)
+    assert await stored(pool) == before and again.map_version == loaded.map_version  # the same pack changes nothing
+    assert lines == [f"{t}: unchanged" for t in PACK if t in info]
+
+
+async def test_a_tag_moves_to_its_true_owner_and_a_learner_holding_hits_on_it_goes_on(pool, contents, data_folder):
+    async with pool.connection() as conn:
+        present = await load_present(conn, with_notes=True)
+    assert present.tmap.owner("dative-to") == "b2-reported-speech"
+    family = present.tmap.family("dative-to")
+    assert family is not None
+    nb = new_notebook(Level.B2, present.tmap)
+    hits = (TagHit("dative-to", family, "b2-reported-speech", "b2-reported-speech", nb.day),) * 2
+    await make_learner(pool, present, tg_user_id=2001, nb=replace(nb, tag_hits=hits))
+    add_first_series(data_folder)
+    async with pool.connection() as conn:
+        loaded, _lines = await load_pack(conn)
+    async with learner_tx(pool, contents, 2001, LATER) as tx:
+        assert tx is not None and tx.nb is not None and tx.nb.tag_hits == hits
+        nb, request = next_request(tx.nb, tx.content.tmap)
+        assert request is not None
+        answer = Answer(
+            request.theme_id, AnswerKind.MAIN, Outcome.WRONG, chosen_tag="dative-to", exercise_kind="fill_gap"
+        )
+        nb, _ = record_answer(nb, tx.content.tmap, replace(answer, serial=request.serial))
+        tx.nb = nb
+    assert nb.tag_hits == (*hits, TagHit("dative-to", family, NEW_THEME, request.theme_id, nb.day))
+    async with learner_tx(pool, contents, 2001, LATER) as tx:
+        assert tx is not None and tx.nb == nb and tx.content.map_version == loaded.map_version

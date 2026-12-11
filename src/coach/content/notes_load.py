@@ -1,6 +1,6 @@
-"""``python -m coach.content.notes_load --file PATH [--dry-run] [--allow-remote]``: store the writer notes of a
-hand-written notes file as the settled notes of the themes it names, in the database ``COACH_DATABASE_URL`` names, read
-from the process environment over a ``.env`` in the working directory.
+"""``python -m coach.content.notes_load (--file PATH | --pack) [--dry-run] [--allow-remote]``: store the writer notes
+of a hand-written notes file, or those of the course pack, as the settled notes of the themes it names, in the database
+``COACH_DATABASE_URL`` names, read from the process environment over a ``.env`` in the working directory.
 
 The file is a JSON list with an object for each theme, in the shape of the map's cards: its ``id``, its ``notes``
 (``tests``, ``mistakes``, ``contrast``, ``both_fine``) and, when it is not grammar, its ``type``. Each mistake gives its
@@ -8,6 +8,11 @@ The file is a JSON list with an object for each theme, in the shape of the map's
 its texts and, when it shares no slot with the theme's main mistakes, its ``slot``. Whatever else an entry holds (its
 rule card, its titles and level, its ``doubts``, ``TAKES OVER`` lines among them) is for people and is not read: the
 theme's place, titles and rule card stay as stored.
+
+``--pack`` stores, in place of a file, the notes of every theme the demo pack holds live (``coach.content.course``:
+the fixture's 26, and each new theme with its ``LIVE_STOCK`` exercises), each mistake's owner its tag's effective
+owner. They name the live map's themes and tags, so the content is loaded first (``python -m coach.content.load
+--demo``).
 
 The notes are stored as audited, with no doubt standing, so the pilot writes from them as they are. The file is stored
 whole or not at all, in one transaction: an entry naming a theme the database does not hold or has retired, an unknown
@@ -35,6 +40,8 @@ import psycopg
 from psycopg.conninfo import conninfo_to_dict
 from psycopg.rows import dict_row
 
+from coach.content.course import live_ids, notes_entries
+from coach.content.demo import demo_counts
 from coach.content.load import LOCAL_HOSTS
 from coach.content.model import FAMILIES, MAIN_SLOT, Content, Contrast, Mistake, ThemeType, WriterNotes
 from coach.settings import read_env_file
@@ -128,6 +135,12 @@ async def load_notes(conn: Conn, entries: Sequence[NotesEntry], now: datetime, *
     return lines
 
 
+def pack_notes() -> list[dict[str, Any]]:
+    """The notes of the live themes of the course pack as the entries of a notes file, in map order: the themes the
+    demo pack holds live, each mistake's owner its tag's effective owner."""
+    return notes_entries(live_ids(demo_counts()))
+
+
 def main(argv: list[str], *, env: Mapping[str, str] | None = None) -> int:
     """The command of the module's docstring; returns its exit code: 0, the file was loaded (or, with ``--dry-run``,
     would load); ``EXIT_REFUSED``, ``COACH_DATABASE_URL`` is missing or unreadable, or the file cannot be read or is
@@ -146,10 +159,13 @@ def main(argv: list[str], *, env: Mapping[str, str] | None = None) -> int:
         return _end(EXIT_REFUSED, "COACH_DATABASE_URL is not a connection string psycopg can read")
     if host not in LOCAL_HOSTS and not args.allow_remote:
         return _end(EXIT_REMOTE, f"refusing to load notes into {host}: pass --allow-remote")
-    try:
-        data = json.loads(Path(args.file).read_text(encoding="utf-8"))
-    except (OSError, ValueError) as error:
-        return _end(EXIT_REFUSED, f"cannot read the notes file {args.file}: {error}")
+    if args.pack:
+        data: Any = pack_notes()
+    else:
+        try:
+            data = json.loads(Path(args.file).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as error:
+            return _end(EXIT_REFUSED, f"cannot read the notes file {args.file}: {error}")
     try:
         lines = asyncio.run(_load(dsn, data, datetime.now(UTC), dry_run=args.dry_run))
     except (NotesFileError, NotesError) as error:
@@ -175,7 +191,9 @@ def _parser() -> argparse.ArgumentParser:
         prog="python -m coach.content.notes_load",
         description="Store a notes file's notes as the themes' settled notes.",
     )
-    parser.add_argument("--file", required=True, help="the notes file: a JSON list of themes with their notes")
+    notes = parser.add_mutually_exclusive_group(required=True)
+    notes.add_argument("--file", help="the notes file: a JSON list of themes with their notes")
+    notes.add_argument("--pack", action="store_true", help="the notes of every live theme of the course pack")
     parser.add_argument("--dry-run", action="store_true", help="check and store the file, then roll it all back")
     parser.add_argument("--allow-remote", action="store_true", help="allow a database host other than this machine")
     return parser
