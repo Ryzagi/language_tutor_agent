@@ -1032,7 +1032,7 @@
      "text": "final",
      "right": false,
      "tag": "no-article",
-     "ru": "Перед одним предметом нужен артикль; по-русски «финал» без него, но в английском так нельзя.",
+     "ru": "Final — исчисляемое слово в единственном числе, и перед ним нужен артикль; по-русски «финал» без него, но в английском так нельзя.",
      "en": "A single countable noun needs an article, even though Russian has none."
     }
    ],
@@ -1117,33 +1117,33 @@
    "kind": "fill_gap",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "Sorry, I can't play tonight: ___ is very slow.",
-   "full": "Sorry, I can't play tonight: the internet is very slow.",
+   "sentence": "I found this Overwatch guide on ___. Is it good?",
+   "full": "I found this Overwatch guide on the internet. Is it good?",
    "options": [
     {
-     "text": "a internet",
+     "text": "internet",
      "right": false,
-     "tag": "a-for-an",
-     "ru": "Перед гласным звуком было бы an, а не a; но и an тут не подходит: интернет один на всех, поэтому the.",
-     "en": "Before a vowel sound it would be an, not a; but there is one internet for everyone, so the."
+     "tag": "no-article",
+     "ru": "По-русски «в интернете» без артикля, но в английском перед internet нужен the: интернет один на всех.",
+     "en": "Russian has no article here, but in English internet needs the: there is only one."
     },
     {
      "text": "an internet",
      "right": false,
      "tag": "the-for-a",
-     "ru": "A и an — для одного из многих, а интернет один: the internet.",
+     "ru": "A и an — для одного из многих, а интернет один: on the internet.",
      "en": "A and an are for one of many; there is only one internet."
     },
     {
      "text": "the internet",
      "right": true,
      "tag": null,
-     "ru": "Интернет — единственный в своём роде, как the sun: the internet.",
-     "en": "The internet is one of a kind, like the sun: the internet."
+     "ru": "Интернет — единственный в своём роде, как the sun: on the internet.",
+     "en": "The internet is one of a kind, like the sun: on the internet."
     }
    ],
-   "translation_ru": "Прости, сегодня не смогу играть: интернет очень медленный.",
-   "gloss": null
+   "translation_ru": "Я нашёл этот гайд по Overwatch в интернете. Он хороший?",
+   "gloss": "guide — гайд"
   },
   {
    "theme": "a1-the",
@@ -1277,8 +1277,8 @@
      "text": "interview",
      "right": false,
      "tag": "no-article",
-     "ru": "Перед одним предметом нужен артикль; по-русски «собеседование» без него, но в английском так нельзя.",
-     "en": "A single countable noun needs an article in English."
+     "ru": "Interview — исчисляемое слово в единственном числе, и перед ним нужен артикль; по-русски «собеседование» без него, но в английском так нельзя.",
+     "en": "Interview is a singular countable noun, so it needs an article, even though Russian has none."
     }
    ],
    "translation_ru": "Спасибо, что пришли. Как вы знаете, собеседование займёт около часа.",
@@ -1772,15 +1772,15 @@
      "text": "There have too many people online.",
      "right": false,
      "tag": "have-for-there",
-     "ru": "С there не бывает have; русское «есть» тянет к have, но чтобы сказать, что где-то много людей, нужно there are.",
-     "en": "There does not go with have; to say that many people are somewhere, use there are."
+     "ru": "Чтобы сказать, что что-то где-то есть, после there ставят be, а не have: there are. Русское «есть» тянет к have, но здесь нужен оборот there are.",
+     "en": "To say that something is somewhere, there goes with be, not have: there are. The Russian «есть» pulls towards have."
     },
     {
-     "text": "Is too many people online.",
+     "text": "Are too many people online.",
      "right": false,
      "tag": "have-for-there",
-     "ru": "Без there фраза не работает, а people — множественное число: there are.",
-     "en": "Without there the sentence does not work, and people is plural: there are."
+     "ru": "Без there фраза не работает: по-русски «слишком много людей онлайн» обходится без него, но в английском нужно there are.",
+     "en": "Without there the sentence does not work: to say that many people are online, use there are."
     },
     {
      "text": "They are too many people online.",
@@ -1846,7 +1846,7 @@
      "right": false,
      "tag": "have-for-there",
      "ru": "Без there фраза не работает: русское «у врача очередь» обходится без него, но в английском нужно there is.",
-     "en": "Without there the sentence does not work: to say that a queue exists, use there is."
+     "en": "Without there the sentence does not work: the Russian «у врача очередь» has no such word, but English needs there is."
     },
     {
      "text": "There is",
