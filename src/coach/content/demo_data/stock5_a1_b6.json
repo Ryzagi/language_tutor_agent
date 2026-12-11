@@ -592,7 +592,7 @@
     }
    ],
    "translation_ru": "— Моя сестра теперь играет с нами за Луну Сноу. — Круто! Как часто она играет?",
-   "gloss": null
+   "gloss": "Luna Snow — героиня в Marvel Rivals"
   },
   {
    "theme": "a1-how-questions",
@@ -995,32 +995,32 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "The new hospital has five ___ beds.",
-   "full": "The new hospital has five hundred beds.",
+   "sentence": "A visit to this doctor costs two ___ roubles.",
+   "full": "A visit to this doctor costs two thousand roubles.",
    "options": [
     {
-     "text": "hundreds",
-     "right": false,
-     "tag": "hundred-with-s",
-     "ru": "После числа five слово hundred стоит без -s: five hundred beds.",
-     "en": "After the number five, hundred takes no -s: five hundred beds."
-    },
-    {
-     "text": "hundred of",
+     "text": "thousand of",
      "right": false,
      "tag": "number-with-of",
-     "ru": "Между числом и существительным of не ставят: five hundred beds, без of.",
-     "en": "No of goes between a number and the noun: five hundred beds, without of."
+     "ru": "«Рублей» по-русски в родительном падеже, но в английском после числа of не ставят: two thousand roubles.",
+     "en": "Russian «рублей» is in the genitive, but English puts no of after a number: two thousand roubles."
     },
     {
-     "text": "hundred",
+     "text": "thousands",
+     "right": false,
+     "tag": "hundred-with-s",
+     "ru": "Thousands с -s бывает только без числа впереди. После two нужно thousand: two thousand roubles.",
+     "en": "Thousands with -s comes only with no number before it. After two use thousand: two thousand roubles."
+    },
+    {
+     "text": "thousand",
      "right": true,
      "tag": null,
-     "ru": "После five слово hundred не меняется и идёт прямо перед beds: five hundred beds.",
-     "en": "After five, hundred does not change and goes straight before beds: five hundred beds."
+     "ru": "Цену с числом говорят так: two thousand roubles, без -s и без of.",
+     "en": "A price with a number is said like this: two thousand roubles, with no -s and no of."
     }
    ],
-   "translation_ru": "В новой больнице пятьсот коек.",
+   "translation_ru": "Приём у этого врача стоит две тысячи рублей.",
    "gloss": null
   },
   {
@@ -1061,32 +1061,32 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "The company has four ___ workers in three cities.",
-   "full": "The company has four thousand workers in three cities.",
+   "sentence": "Four ___ people work for our company in three cities.",
+   "full": "Four hundred people work for our company in three cities.",
    "options": [
     {
-     "text": "thousand",
+     "text": "hundred",
      "right": true,
      "tag": null,
-     "ru": "После four слово thousand без -s и без of: four thousand workers.",
-     "en": "After four, thousand has no -s and no of: four thousand workers."
+     "ru": "После four слово hundred не меняется: four hundred people, без -s и без of.",
+     "en": "After four, hundred does not change: four hundred people, with no -s and no of."
     },
     {
-     "text": "thousand of",
+     "text": "hundred of",
      "right": false,
      "tag": "number-with-of",
-     "ru": "В «четыре тысячи сотрудников» по-русски родительный падеж, но в английском после числа of не ставят.",
-     "en": "Russian «четыре тысячи сотрудников» uses the genitive, but English puts no of after a number."
+     "ru": "Между числом и people of не ставят: four hundred people.",
+     "en": "No of goes between the number and people: four hundred people."
     },
     {
-     "text": "thousands",
+     "text": "hundreds",
      "right": false,
      "tag": "hundred-with-s",
-     "ru": "После four слово thousand не получает -s, хотя по-русски «тысячи»: four thousand workers.",
-     "en": "After four, thousand takes no -s, though Russian says «тысячи»: four thousand workers."
+     "ru": "Hundreds с -s — это «сотни» без числа впереди. После four нужно hundred.",
+     "en": "Hundreds with -s means «сотни» with no number before it. After four use hundred."
     }
    ],
-   "translation_ru": "В компании четыре тысячи сотрудников в трёх городах.",
+   "translation_ru": "В нашей компании в трёх городах работают четыреста человек.",
    "gloss": null
   },
   {
@@ -1108,8 +1108,8 @@
      "text": "Yes, we see about hundred patients a day.",
      "right": false,
      "tag": "no-article",
-     "ru": "Перед hundred без числа нужен a: about a hundred. По-русски «сто» обходится без «одна», отсюда ошибка.",
-     "en": "Hundred with no number before it needs a: about a hundred. Russian «сто» needs no «одна», hence the slip."
+     "ru": "Перед hundred без числа нужен a: about a hundred. По-русски перед «сто» ничего не ставят, отсюда ошибка.",
+     "en": "Hundred with no number before it needs a: about a hundred. Russian puts nothing before «сто», hence the slip."
     },
     {
      "text": "Yes, we see about a hundred of patients a day.",
@@ -1167,8 +1167,8 @@
      "text": "My little brother asks me hundred questions a day!",
      "right": false,
      "tag": "no-article",
-     "ru": "«Сто вопросов» — a hundred questions: перед hundred нужен a, хотя по-русски «одна» не говорят.",
-     "en": "«Сто вопросов» is a hundred questions: hundred needs a, though Russian says no «одна»."
+     "ru": "«Сто вопросов» — a hundred questions: по-русски перед «сто» ничего не ставят, а в английском перед hundred нужен a.",
+     "en": "«Сто вопросов» is a hundred questions: Russian puts nothing before «сто», but English needs a before hundred."
     },
     {
      "text": "My little brother asks me a hundred questions a day!",
@@ -1219,7 +1219,7 @@
     }
    ],
    "translation_ru": "Мой друг стримит League, и каждый вечер его смотрят двести человек.",
-   "gloss": "streams — ведёт трансляции игры"
+   "gloss": "streams League — стримит League of Legends, ведёт трансляции игры"
   },
   {
    "theme": "a1-numbers-dates",
@@ -1306,8 +1306,8 @@
      "text": "This book has hundred recipes.",
      "right": false,
      "tag": "no-article",
-     "ru": "«Сто» по-английски a hundred: в русском «одна» не нужна, а в английском нужен a.",
-     "en": "«Сто» in English is a hundred: Russian needs no «одна» here, but English needs a."
+     "ru": "«Сто» по-английски a hundred: в русском перед «сто» ничего не ставят, а в английском нужен a.",
+     "en": "«Сто» in English is a hundred: Russian puts nothing before «сто», but English needs a."
     },
     {
      "text": "This book has a hundred recipes.",
@@ -1359,31 +1359,31 @@
    "interest": "tech",
    "contrast": false,
    "sentence": "Is your new website popular?",
-   "full": "Yes! A thousand people visit it every day.",
+   "full": "Yes! About a thousand people visit it every day.",
    "options": [
     {
-     "text": "Yes! A thousand people visit it every day.",
+     "text": "Yes! About a thousand people visit it every day.",
      "right": true,
      "tag": null,
-     "ru": "«Тысяча человек» — a thousand people: a перед thousand, без of.",
-     "en": "«Тысяча человек» is a thousand people: a before thousand, no of."
+     "ru": "«Около тысячи человек» — about a thousand people: a перед thousand, без of.",
+     "en": "«Около тысячи человек» is about a thousand people: a before thousand, no of."
     },
     {
-     "text": "Yes! A thousand of people visit it every day.",
+     "text": "Yes! About a thousand of people visit it every day.",
      "right": false,
      "tag": "number-with-of",
      "ru": "После a thousand of не ставят: a thousand people. Of бывает в thousands of без числа.",
      "en": "No of goes after a thousand: a thousand people. Of goes in thousands of with no number."
     },
     {
-     "text": "Yes! Thousand people visit it every day.",
+     "text": "Yes! About thousand people visit it every day.",
      "right": false,
      "tag": "no-article",
-     "ru": "Перед thousand нужен a (или one): a thousand people.",
-     "en": "Thousand needs a (or one) before it: a thousand people."
+     "ru": "Перед thousand нужен a (или one): about a thousand people.",
+     "en": "Thousand needs a (or one) before it: about a thousand people."
     }
    ],
-   "translation_ru": "— Твой новый сайт популярный? — Да! Его каждый день посещает тысяча человек.",
+   "translation_ru": "— Твой новый сайт популярный? — Да! Его каждый день посещает около тысячи человек.",
    "gloss": null
   },
   {
@@ -1490,32 +1490,32 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Is this hotel big?",
-   "full": "Yes, it has eight hundred rooms!",
+   "sentence": "This flat is great! How much is it?",
+   "full": "It costs nine million roubles.",
    "options": [
     {
-     "text": "Yes, it has eight hundred of rooms!",
+     "text": "It costs nine million of roubles.",
      "right": false,
      "tag": "number-with-of",
-     "ru": "Между eight hundred и rooms of не ставят: eight hundred rooms.",
-     "en": "No of goes between eight hundred and rooms: eight hundred rooms."
+     "ru": "Между nine million и roubles of не ставят, хотя «рублей» по-русски в родительном падеже.",
+     "en": "No of goes between nine million and roubles, though Russian «рублей» is in the genitive."
     },
     {
-     "text": "Yes, it has eight hundreds rooms!",
+     "text": "It costs nine millions roubles.",
      "right": false,
      "tag": "hundred-with-s",
-     "ru": "После числа eight слово hundred не получает -s: eight hundred rooms.",
-     "en": "After the number eight, hundred takes no -s: eight hundred rooms."
+     "ru": "«Девять миллионов» по-русски во множественном числе, а в английском после nine — million без -s.",
+     "en": "Russian «девять миллионов» is plural, but in English after nine it is million with no -s."
     },
     {
-     "text": "Yes, it has eight hundred rooms!",
+     "text": "It costs nine million roubles.",
      "right": true,
      "tag": null,
-     "ru": "После eight слово hundred не меняется и стоит прямо перед rooms.",
-     "en": "After eight, hundred does not change and stands right before rooms."
+     "ru": "После nine слово million без -s и без of: nine million roubles.",
+     "en": "After nine, million has no -s and no of: nine million roubles."
     }
    ],
-   "translation_ru": "— Этот отель большой? — Да, в нём восемьсот номеров!",
+   "translation_ru": "— Отличная квартира! Сколько она стоит? — Она стоит девять миллионов рублей.",
    "gloss": null
   },
   {
@@ -1523,33 +1523,33 @@
    "kind": "pick_reply",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "Nice Genji skin! Do you have many skins?",
-   "full": "Yes, I have three hundred skins.",
+   "sentence": "Do a lot of people play Overwatch?",
+   "full": "Sure! Millions of people play it.",
    "options": [
     {
-     "text": "Yes, I have three hundred skins.",
+     "text": "Sure! Millions of people play it.",
      "right": true,
      "tag": null,
-     "ru": "После three слово hundred без -s и без of: three hundred skins.",
-     "en": "After three, hundred has no -s and no of: three hundred skins."
+     "ru": "Числа перед million нет, поэтому нужны и -s, и of: millions of people.",
+     "en": "There is no number before million, so it takes both -s and of: millions of people."
     },
     {
-     "text": "Yes, I have three hundreds skins.",
+     "text": "Sure! Million of people play it.",
      "right": false,
      "tag": "hundred-with-s",
-     "ru": "Hundreds с -s бывает только без числа впереди. После three — hundred: three hundred skins.",
-     "en": "Hundreds with -s comes only with no number before it. After three it is hundred: three hundred skins."
+     "ru": "Million без -s ставят после числа (two million). Без числа — millions of people.",
+     "en": "Million without -s goes after a number (two million). With no number it is millions of people."
     },
     {
-     "text": "Yes, I have three hundred of skins.",
+     "text": "Sure! Millions people play it.",
      "right": false,
      "tag": "number-with-of",
-     "ru": "В «триста скинов» по-русски родительный падеж, но в английском после числа of не ставят.",
-     "en": "Russian uses the genitive in «триста скинов», but English puts no of after a number."
+     "ru": "«Миллионы людей» по-английски с of: millions of people, а не millions people.",
+     "en": "«Миллионы людей» takes of in English: millions of people, not millions people."
     }
    ],
-   "translation_ru": "— Классный скин на Гэндзи! У тебя много скинов? — Да, у меня триста скинов.",
-   "gloss": "skin — облик героя в игре"
+   "translation_ru": "— В Overwatch много кто играет? — Конечно! В него играют миллионы людей.",
+   "gloss": null
   },
   {
    "theme": "a1-numbers-dates",
