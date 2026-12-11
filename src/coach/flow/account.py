@@ -6,6 +6,7 @@ from coach.flow.out import Button, Out, Screen, Send, Toast
 from coach.render import texts_ru
 from coach.render.callbacks import Misc
 from coach.store.learners import LearnerTx
+from coach.store.topics import forget_own_topic
 
 
 async def delete(tx: LearnerTx, now: datetime, step: str) -> list[Out]:
@@ -18,6 +19,7 @@ async def delete(tx: LearnerTx, now: datetime, step: str) -> list[Out]:
     if step == "no":
         return [Toast(texts_ru.TOAST_DELETE_KEPT)]
     if step == "yes":
+        await forget_own_topic(tx)  # his own topic loses what he typed, unless another learner has it
         tx.delete()
         return [Send(Screen(texts_ru.DELETE_DONE))]
     return [Toast(texts_ru.TOAST_OLD_BUTTON)]

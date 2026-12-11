@@ -4,7 +4,8 @@ the safety check (§14 steps 3 to 7, with the sense check before them). The firs
 after it is paid for, and goes back to the writer of the next attempt with the draft that failed. An attempt is
 accepted only when every check has run and passed and the draft is claimed; an order whose attempts have all failed is
 flagged. A refusal is a failure, never a pass: a check that cannot give a verdict has failed. A writer that answers that
-the order's topic does not fit (``unfit``) ends the order at once, with no check: no other attempt is made."""
+the order's topic does not fit (``unfit``) ends the order at once, with no check: no other attempt is made. So does an
+error from the AI, for a caller that asks for it (the night does, so that one order's error does not end its run)."""
 
 import random
 from collections.abc import Awaitable, Callable, Collection, Mapping, Sequence
@@ -12,7 +13,7 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import NamedTuple
 
-from coach.ai.api import Ai, AiRefused, Step, Usage
+from coach.ai.api import Ai, AiError, AiOutOfQuota, AiRefused, Step, Usage
 from coach.content.model import ThemeInfo
 from coach.pipeline.candidate import CandidateDraft, stock_text
 from coach.pipeline.checks import SOLVE_CALLS, Verdict, blind_solve, explanations, pairwise, safety, sense
@@ -22,6 +23,7 @@ from coach.pipeline.writer import REFUSED, UNFIT, write
 
 MAX_ATTEMPTS = 3  # §14: after 3 failed attempts for one order, the theme and kind are flagged
 IN_STOCK = "In stock already: "  # put before the exercise a duplicate repeats, as written, in the next writer's reasons
+AI_ERROR = "error"  # the fault of an attempt an error from the AI cut off, for a caller that ends the order on it
 
 
 @dataclass(frozen=True)
@@ -30,7 +32,7 @@ class Attempt:
 
     number: int  # counting from 1 over the order's whole life
     draft: CandidateDraft | None  # None when the writer refused
-    faults: tuple[str, ...]  # the free checks' codes, or ("refused",), or ("unfit",)
+    faults: tuple[str, ...]  # the free checks' codes, or ("refused",), ("unfit",) or ("error",)
     verdicts: tuple[Verdict, ...]  # of the AI checks that ran, in order
     usage: Usage  # of the writer and every check of this attempt
     accepted: bool
@@ -44,6 +46,7 @@ class Result:
     attempts: tuple[Attempt, ...]  # the attempts made by this call
     draft: CandidateDraft | None  # the accepted draft; None when the order is flagged
     unfit: bool = False  # the writer answered that the order's topic does not fit, which ended the order
+    error: bool = False  # an error from the AI ended the order (only with ``errors_end_order``)
 
 
 class Lesson(NamedTuple):
@@ -66,6 +69,7 @@ async def fulfil(
     previous: CandidateDraft | None = None,
     claim: Callable[[CandidateDraft], bool] | None = None,
     on_attempt: Callable[[Attempt], Awaitable[None]] | None = None,
+    errors_end_order: bool = False,
 ) -> Result:
     """Attempt ``order`` on the theme of ``info`` until an attempt is accepted or the order has had ``MAX_ATTEMPTS``.
 
@@ -91,13 +95,17 @@ async def fulfil(
     failed verdict of that check with the detail ``REFUSED``; the usage the refusal carries counts in the attempt's.
     ``on_attempt`` is awaited after every attempt, before the next one starts. Any other ``AiError``, ``BudgetReached``
     and a ValueError from the writer, such as for an order the theme's notes cannot serve, pass through, and the
-    attempt in progress is not reported. Raises ValueError, before any call, for a negative ``done``."""
+    attempt in progress is not reported. With ``errors_end_order``, an ``AiError`` other than ``AiOutOfQuota`` from the
+    writer or a check ends the attempt instead, failed on ``AI_ERROR``, with the draft and the verdicts it had and the
+    usage the error carries; it is reported, ``Result.error`` is true, and no other attempt is made. Raises
+    ValueError, before any call, for a negative ``done``."""
     if done < 0:
         raise ValueError(f"the number of attempts an order has had must not be negative, and is {done}")
     attempts: list[Attempt] = []
     told = Lesson(tuple(feedback), previous)
     for number in range(done + 1, MAX_ATTEMPTS + 1):
-        attempt = await _attempt(ai, order, info, taken, number, _check_seeds(seed, number), avoid, told, claim)
+        seeds = _check_seeds(seed, number)
+        attempt = await _attempt(ai, order, info, taken, number, seeds, avoid, told, claim, errors_end_order)
         attempts.append(attempt)
         if on_attempt is not None:
             await on_attempt(attempt)
@@ -105,6 +113,8 @@ async def fulfil(
             return Result(order, tuple(attempts), attempt.draft)
         if attempt.faults == (UNFIT,):
             return Result(order, tuple(attempts), None, unfit=True)
+        if attempt.faults == (AI_ERROR,):
+            return Result(order, tuple(attempts), None, error=True)
         told = lesson(order, attempt)
     return Result(order, tuple(attempts), None)
 
@@ -117,10 +127,12 @@ def lesson(order: Order, attempt: Attempt) -> Lesson:
     and the night tell it to the first attempt of an order continued from its last stored attempt, so that the two
     never differ.
 
-    Raises ValueError for an attempt the writer answered ``UNFIT``: that answer ends its order, which is closed and
-    never continued, so no writer is ever told a bare "unfit"."""
-    if attempt.faults == (UNFIT,):
-        raise ValueError("an attempt answered unfit ends its order: there is no next attempt to tell about it")
+    Raises ValueError for an attempt the writer answered ``UNFIT``, or an error cut off (``AI_ERROR``): either ends its
+    order, which is closed and never continued, so no writer is ever told a bare "unfit" or "error"."""
+    if attempt.faults in ((UNFIT,), (AI_ERROR,)):
+        raise ValueError(
+            f"an attempt that failed on {attempt.faults[0]} ends its order: there is no next attempt to tell about it"
+        )
     if attempt.faults:
         named: tuple[str, ...] = ()
         if DUPLICATE in attempt.faults and attempt.draft is not None:
@@ -140,13 +152,19 @@ async def _attempt(
     avoid: Sequence[str],
     told: Lesson,
     claim: Callable[[CandidateDraft], bool] | None,
+    errors_end_order: bool,
 ) -> Attempt:
     """Attempt ``number``: the writer, given ``avoid`` and told ``told``, then the checks in turn, up to the first
-    failure, then ``claim`` for a draft that passed them all."""
+    failure, then ``claim`` for a draft that passed them all. With ``errors_end_order``, an ``AiError`` other than
+    ``AiOutOfQuota`` fails the attempt on ``AI_ERROR`` (see ``fulfil``)."""
     try:
         reply = await write(ai, order, info, avoid, told.feedback, told.previous)
     except AiRefused as refusal:
         return Attempt(number, None, (REFUSED,), (), _billed(refusal), False)
+    except AiError as error:
+        if not errors_end_order or isinstance(error, AiOutOfQuota):
+            raise
+        return Attempt(number, None, (AI_ERROR,), (), _billed(error), False)
     draft, usage = reply.parsed, reply.usage
     if draft.unfit is not None and draft.unfit.strip():  # the writer says the topic does not fit: nothing to check
         return Attempt(number, draft, (UNFIT,), (), usage, False)
@@ -159,6 +177,10 @@ async def _attempt(
             verdict = await check()
         except AiRefused as refusal:
             verdict = Verdict(name, False, REFUSED, _billed(refusal))
+        except AiError as error:
+            if not errors_end_order or isinstance(error, AiOutOfQuota):
+                raise
+            return Attempt(number, draft, (AI_ERROR,), tuple(verdicts), usage + _billed(error), False)
         verdicts.append(verdict)
         usage += verdict.usage
         if not verdict.passed:
@@ -211,6 +233,6 @@ def _check_seeds(seed: int, number: int) -> tuple[int, int]:
     return draw.getrandbits(64), draw.getrandbits(64)
 
 
-def _billed(refusal: AiRefused) -> Usage:
-    """What ``refusal`` was billed, when it says so."""
-    return refusal.usage if refusal.usage is not None else Usage()
+def _billed(error: AiError) -> Usage:
+    """What ``error``, a refusal or another error from the AI, was billed, when it says so."""
+    return error.usage if error.usage is not None else Usage()

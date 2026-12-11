@@ -308,6 +308,38 @@ async def test_afford_looks_at_several_calls_at_once_and_holds_nothing():
     assert meter.pool_tokens == {"writer": 150, "checker": 0}
 
 
+async def test_a_hold_keeps_an_attempt_s_reserve_so_its_checks_are_never_refused_after_its_draft_was_paid():
+    # The writer's call uses far more than its reserve: without the hold, the check after it could not start.
+    ai = ScriptedAi(usage=Usage(9_000, 0))
+    ai.push(Step.WRITE, Note(text="w"))
+    ai.push(Step.SOLVE, Note(text="s1"), Note(text="s2"))
+    meter = Meter(ai, limit_tokens=1_200, reserve={Step.WRITE: 1_000, Step.SOLVE: 100})
+    held = meter.hold({Step.WRITE: 1, Step.SOLVE: 2}, "an attempt")  # 1200 of 1200
+    await meter.ask(Step.WRITE, "i", "p", Note, held=held)
+    await meter.ask(Step.SOLVE, "i", "p", Note, held=held)  # 9000 used, over the limit: held for it all the same
+    await meter.ask(Step.SOLVE, "i", "p", Note, held=held)
+    assert meter.tokens == 27_000 and [call.step for call in ai.calls] == [Step.WRITE, Step.SOLVE, Step.SOLVE]
+    held.release()
+    with pytest.raises(BudgetReached):  # beyond the hold, the limit applies again
+        await meter.ask(Step.SOLVE, "i", "p", Note, held=held)
+
+
+async def test_a_hold_is_refused_as_a_whole_and_while_held_it_keeps_other_calls_out():
+    ai = ScriptedAi(usage=Usage(10, 0))
+    ai.push(Step.SOLVE, Note(text="s1"))
+    meter = Meter(ai, limit_tokens=1_000, reserve={Step.WRITE: 800, Step.SOLVE: 300})
+    with pytest.raises(BudgetReached):
+        meter.hold({Step.WRITE: 1, Step.SOLVE: 1}, "an attempt")  # 1100 could cross 1000: nothing is held
+    held = meter.hold({Step.WRITE: 1}, "an attempt")
+    with pytest.raises(BudgetReached) as raised:
+        await meter.ask(Step.SOLVE, "i", "p", Note)  # another call: 800 kept for the hold, and 300 more is too much
+    assert "800 more kept for the calls in flight" in str(raised.value)
+    held.release()
+    held.release()  # once is enough: nothing is freed twice
+    await meter.ask(Step.SOLVE, "i", "p", Note)
+    assert len(ai.calls) == 1
+
+
 @pytest.mark.parametrize(
     "limits, pool_of",
     [

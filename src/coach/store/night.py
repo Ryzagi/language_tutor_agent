@@ -51,6 +51,22 @@ from coach.write_order
 where left(interest, 4) = 'own-'
 group by interest, theme_id
 """
+# Each pair of own topic and theme whose last %(last)s closed orders, over all runs, were all closed without an
+# exercise (flagged or unfit), with when the last of them ended: its last attempt, or its creation when it had none.
+_FAILING = """
+with closed as (
+  select o.interest, o.theme_id, o.status,
+    coalesce((select max(a.at) from coach.write_attempt a where a.order_id = o.id), o.created_at) as ended,
+    row_number() over (partition by o.interest, o.theme_id order by o.id desc) as back
+  from coach.write_order o
+  where left(o.interest, 4) = 'own-' and o.status <> 'open'
+)
+select interest, theme_id, max(ended) as ended
+from closed
+where back <= %(last)s
+group by interest, theme_id
+having count(*) = %(last)s and bool_and(status in ('flagged', 'unfit'))
+"""
 # The open orders of the nights, a pair's or a run's, oldest first, with the attempts each has had.
 _OPEN = """
 select o.id, o.run, o.theme_id, o.kind, o.interest, o.options, o.mistakes, o.contrast, o.status,
@@ -132,6 +148,14 @@ async def pair_nights(conn: Conn, run: str) -> dict[tuple[str, str], PairNight]:
     params = {"run": run, "prefix": NIGHT_PREFIX, "prefix_length": len(NIGHT_PREFIX)}
     found = await (await conn.execute(_PAIRS, params)).fetchall()
     return {(row["interest"], row["theme_id"]): PairNight(row["tonight"], row["failed"], row["open"]) for row in found}
+
+
+async def failing_pairs(conn: Conn, last: int) -> dict[tuple[str, str], datetime]:
+    """The pairs (own topic's key, theme id) whose ``last`` closed orders, the newest by id over all runs, were all
+    closed without an exercise, flagged or unfit; each with when the last of them ended (its last attempt, or its
+    creation when it had none). A pair with fewer closed orders is not among them."""
+    found = await (await conn.execute(_FAILING, {"last": last})).fetchall()
+    return {(row["interest"], row["theme_id"]): row["ended"] for row in found}
 
 
 async def open_night_orders(

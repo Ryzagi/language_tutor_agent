@@ -51,6 +51,8 @@ async def _tap(deps: "Deps", bot: Bot, query: CallbackQuery, flow: Flow) -> None
                 outs: list[Out] = [Toast(texts_ru.TOAST_PRESS_START)]
                 chat_id, learner_id = query.from_user.id, 0
             else:
+                if tx.learner.onboarding_step == "done" and tx.learner.waiting_for is not None:
+                    tx.update(waiting_for=None)  # any tap of his ends the wait for his topic; its own tap asks again
                 outs = await daily.enter(tx, now) + await flow(tx, now)
                 chat_id, learner_id = tx.learner.chat_id, tx.learner.id
     except Exception:

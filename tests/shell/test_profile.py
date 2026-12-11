@@ -15,7 +15,7 @@ from coach.engine.reviews import drop, start_reviews
 from coach.engine.rules import RULES
 from coach.engine.session import new_notebook
 from coach.flow import daily, profile
-from coach.flow.out import Edit, Out, Screen, Send, Toast
+from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import cards, texts_ru
 from coach.render.callbacks import Misc, Plc, Prof
 from coach.store import placement_runs
@@ -169,7 +169,9 @@ async def test_his_own_topic_is_asked_for_as_onboarding_asks_and_another_tap_dro
 ):
     await make_learner(pool, content, interests=["general"])
     outs, tx = await act(pool, contents, T0, profile.choose, "int", "custom")
-    assert outs == [Send(Screen(texts_ru.ONB_CUSTOM_PROMPT))]
+    back = Button(texts_ru.BUTTON_TOPIC_BACK, Prof(k="int", v="menu").pack())
+    assert outs == [Send(Screen(texts_ru.ONB_CUSTOM_PROMPT, rows=((back,),)))]
+    assert texts_ru.BUTTON_TOPIC_BACK == "‹ Назад"
     assert (tx.learner.waiting_for, tx.learner.custom_interest, tx.learner.interests) == (
         "custom_interest",
         None,
@@ -208,6 +210,36 @@ async def test_he_sets_his_own_topic_in_the_profile_kept_to_40_characters_and_es
     assert shown.text.startswith(texts_ru.PROFILE_INTERESTS)
     assert html.escape(typed[:40]) in shown.text and "<b>Dota" not in shown.text
     assert Prof(k="int", v="custom").pack() in shown.buttons and BACK in shown.buttons
+
+
+async def test_back_from_the_topic_step_ends_the_wait_and_shows_the_interests_again(harness):
+    await make_learner(harness.pool, harness.content, interests=["lol", "tech"])
+    await ask_for_his_topic(harness)
+    prompt = harness.last(TG)
+    await harness.tap(TG, Prof(k="int", v="menu").pack(), message_id=prompt.message_id)
+    assert harness.last(TG).text.startswith(texts_ru.PROFILE_INTERESTS)
+    assert (await stored_learner(harness)).waiting_for is None
+    await harness.say(TG, "Poker")  # no longer asked for
+    assert (await stored_learner(harness)).custom_interest is None
+
+
+async def test_any_other_tap_of_his_ends_the_wait_for_his_topic(harness):
+    await make_learner(harness.pool, harness.content, interests=["lol", "tech"])
+    await ask_for_his_topic(harness)
+    await harness.tap(TG, Misc(k="del", v="no").pack(), message_id=harness.last(TG).message_id)  # not a profile tap
+    assert (await stored_learner(harness)).waiting_for is None
+    await harness.say(TG, "Poker")
+    assert (await stored_learner(harness)).custom_interest is None
+
+
+async def test_his_next_question_ends_the_wait_for_his_topic(harness):
+    await make_learner(harness.pool, harness.content, tg_user_id=TG, chat_id=TG, interests=["lol", "tech"])
+    await ask_for_his_topic(harness)
+    harness.clock.advance(timedelta(days=1))  # past his boundary: the worker sends the day's first question
+    assert (await harness.tick()).questions == 1
+    assert (await stored_learner(harness)).waiting_for is None
+    await harness.say(TG, "Poker")
+    assert (await stored_learner(harness)).custom_interest is None
 
 
 async def test_a_new_topic_replaces_his_topic_and_its_key_and_keeps_his_other_interests(harness):

@@ -5,17 +5,20 @@
 -- An own topic, shared by every learner whose typed topic has the same normal form. key is 'own-' and 16 hex digits of
 -- the normal form's SHA-256, and is the interest of the exercises and orders written for it; norm is the normal form;
 -- text is the cleaned spelling the prompts quote. The screening sets verdict, medical, reason, run and screened_at
--- once, before the topic's first order.
+-- once, before the topic's first order; screen_errors counts the screenings an error from the AI cut off, and the
+-- third such error rejects the topic with the reason 'error'. When the last learner who had the topic deletes his
+-- data, text and reason are emptied and norm becomes the key: the row stays, since exercises are stored under its key.
 create table coach.topic (
-  key         text primary key,
-  norm        text not null unique,
-  text        text not null,
-  verdict     text,                                  -- null until screened, then 'ok' or 'rejected'
-  medical     boolean not null default false,
-  reason      text,
-  run         text,
-  created_at  timestamptz not null,
-  screened_at timestamptz
+  key           text primary key,
+  norm          text not null unique,
+  text          text not null,
+  verdict       text,                                -- null until screened, then 'ok' or 'rejected'
+  medical       boolean not null default false,
+  reason        text,
+  run           text,
+  created_at    timestamptz not null,
+  screened_at   timestamptz,
+  screen_errors smallint not null default 0
 );
 
 -- A learner was told once that his topic was rejected: the "told once" record. Deleting the learner deletes it.

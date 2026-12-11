@@ -6,12 +6,14 @@ from typing import Any
 from aiogram.methods import AnswerCallbackQuery
 from psycopg.types.json import Jsonb
 
+from coach.content.topics import normalise_topic, quoted_text, topic_key
 from coach.engine import placement
 from coach.engine.codec import placement_to_json
 from coach.flow.out import Screen, Send
 from coach.render import texts_ru
 from coach.render.callbacks import Ans, Misc, Report
 from coach.store import outbox
+from coach.store.topics import ensure_topics
 from tests.shell.conftest import T0, make_learner
 
 ASK, YES, NO = (Misc(k="del", v=v).pack() for v in ("ask", "yes", "no"))
@@ -59,6 +61,55 @@ async def test_ask_shows_yes_and_no_and_no_keeps_everything(harness):
     assert "7" in texts_ru.DELETE_CONFIRM  # backups and logs keep his data up to 7 more days (§17)
     assert toasts(await harness.tap(1001, NO, message_id=confirm.message_id)) == [texts_ru.TOAST_DELETE_KEPT]
     assert (await rows_of(harness.pool, learner.id))["notebook"] == 1
+
+
+DOTA = "Dota 2"
+
+
+async def store_screened_topic(pool: Any) -> None:
+    """His topic as a night stores it once screened: rejected, with a reason that quotes it."""
+    async with pool.connection() as conn:
+        await conn.execute(
+            "insert into coach.topic (key, norm, text, verdict, reason, run, created_at, screened_at)"
+            " values (%s, %s, %s, 'rejected', 'It names Dota 2.', 'night-20261207', %s, %s)",
+            (topic_key(DOTA), normalise_topic(DOTA), quoted_text(DOTA), T0, T0),
+        )
+
+
+async def topic(pool: Any) -> dict[str, Any]:
+    [row] = await fetch(pool, "select key, norm, text, reason, verdict from coach.topic")
+    return row
+
+
+async def test_the_last_holder_of_a_topic_who_deletes_his_data_takes_what_he_typed_with_him(harness):
+    await make_learner(harness.pool, harness.content, interests=["general", "custom"], custom_interest="  dota 2 ")
+    await make_learner(harness.pool, harness.content, tg_user_id=1002, custom_interest="Chess")  # another topic
+    await store_screened_topic(harness.pool)
+    await harness.say(1001, "/profile")
+    await harness.tap(1001, YES, message_id=harness.last(1001).message_id)
+    key = topic_key(DOTA)
+    # the key stays, as exercises are stored under it, and so does the verdict; what he typed goes
+    assert await topic(harness.pool) == {"key": key, "norm": key, "text": "", "reason": None, "verdict": "rejected"}
+    async with harness.pool.connection() as conn:  # someone types the topic later: it is filled again
+        await ensure_topics(conn, ["DOTA 2"], T0)
+    assert await topic(harness.pool) == {
+        "key": key,
+        "norm": normalise_topic(DOTA),
+        "text": "DOTA 2",
+        "reason": None,
+        "verdict": "rejected",
+    }
+
+
+async def test_a_topic_another_learner_still_has_keeps_its_text(harness):
+    await make_learner(harness.pool, harness.content, interests=["general", "custom"], custom_interest="Dota 2")
+    await make_learner(harness.pool, harness.content, tg_user_id=1002, custom_interest="DOTA  2")  # the same topic
+    await store_screened_topic(harness.pool)
+    before = await topic(harness.pool)
+    await harness.say(1001, "/profile")
+    await harness.tap(1001, YES, message_id=harness.last(1001).message_id)
+    assert await learner_ids(harness.pool, 1001) == []
+    assert await topic(harness.pool) == before
 
 
 async def test_yes_deletes_all_his_rows_even_when_the_tap_crosses_a_day_boundary(harness):

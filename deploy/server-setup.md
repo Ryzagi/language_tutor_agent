@@ -267,7 +267,7 @@ webhook as it starts, keeping the updates that were waiting.
 
 The worker can have OpenAI write, each night from 00:10 UTC, exercises set in the topics learners typed themselves
 (the README's "Writing each night for learners' own topics" says how). **It stays off until `.env` holds the key and
-the limits below**: without them the worker builds no OpenAI client and writes nothing for it, and its log says
+the night's limit below**: without them the worker builds no OpenAI client and writes nothing for it, and its log says
 `the night's writing is off` with the reason.
 
 As the deploy user (`sudo -iu deploy`, then `cd ~/pocket-coach && nano .env`), add these lines:
@@ -275,20 +275,32 @@ As the deploy user (`sudo -iu deploy`, then `cd ~/pocket-coach && nano .env`), a
 ```bash
 # The OpenAI key of the content project: the night spends from it.
 COACH_OPENAI_CONTENT_KEY='sk-...'
-# The writer's limit for a night, in tokens: the large models' free pool (gpt-5.4 writes).
+# The night's limit, in tokens: at or below the large models' free pool for a day.
 COACH_NIGHT_TOKENS='250000'
-# The checks on a small model, with a limit of their own: the small models' free pool.
-COACH_AI_CHECKER_MODEL='gpt-5.4-mini'
-COACH_NIGHT_CHECK_TOKENS='2500000'
 ```
 
-- `COACH_NIGHT_TOKENS` limits the writer model's calls in a night, `COACH_NIGHT_CHECK_TOKENS` the checker model's
-  (the screening of each topic and the checks of each exercise). Set each at or below what OpenAI gives the project
-  free each day for that kind of model; the OpenAI project's own spending limit stays the real stop.
-- Without `COACH_AI_CHECKER_MODEL` the checks use the writer's model, `gpt-5.4`; every call then counts against
-  `COACH_NIGHT_TOKENS` and `COACH_NIGHT_CHECK_TOKENS` is not needed. With a checker model of its own, both limits must
-  be above 0, or the night stays off.
-- Setting either limit to `0` (or removing the key) turns the night off again.
+- The checks use the writer's model, `gpt-5.4`, unless `COACH_AI_CHECKER_MODEL` names another; leave it so. With one
+  model every call of the night (writing, the screening of each topic, the checks of each exercise) counts against
+  `COACH_NIGHT_TOKENS`, and `COACH_NIGHT_CHECK_TOKENS` is not used: setting it to `0` does not turn the night off.
+- To turn the night off again, set `COACH_NIGHT_TOKENS` to `0` (or remove the key). The OpenAI project's own spending
+  limit stays the real stop either way.
+- **The checks on a small model, later, and only after a calibration.** Set a small checker model (such as
+  `gpt-5.4-mini`, whose free pool is far larger) only once the calibration command has shown that it catches what the
+  large model catches, check by check. Run it on the server with its own limit (it spends real tokens, from the small
+  models' pool):
+
+  ```bash
+  docker compose run --rm worker python -m coach.pipeline.calibrate --checker gpt-5.4-mini --good 20 \
+    --max-tokens 200000 --allow-remote
+  ```
+
+  Then, if it does, add both lines: with a checker model of its own the checks count against their own limit, which
+  must then be above 0, or the night stays off.
+
+  ```bash
+  COACH_AI_CHECKER_MODEL='gpt-5.4-mini'
+  COACH_NIGHT_CHECK_TOKENS='2500000'
+  ```
 
 Then create the containers again so that they read it:
 

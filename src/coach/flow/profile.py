@@ -124,9 +124,10 @@ async def english_offer(tx: LearnerTx, now: datetime, accept: bool) -> list[Out]
 def _interest(tx: LearnerTx, value: str, message_id: int | None) -> list[Out]:
     """The interests screen or the games, his own topic asked for as onboarding asks for it, or one interest switched
     on or off in the list it sits in; the last one stays."""
-    if value == _CUSTOM:
+    if value == _CUSTOM:  # asked with a way back: that tap, as any other of his, stops waiting for the topic
         tx.update(waiting_for=_WAITING_CUSTOM)
-        return [Send(Screen(texts_ru.ONB_CUSTOM_PROMPT))]
+        back = _button(texts_ru.BUTTON_TOPIC_BACK, "int", _MENU)
+        return [Send(Screen(texts_ru.ONB_CUSTOM_PROMPT, rows=((back,),)))]
     if value not in (_MENU, _GAMES_BUTTON):
         if value not in INTERESTS:
             return _old()

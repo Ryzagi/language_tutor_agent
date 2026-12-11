@@ -63,6 +63,13 @@ OWN_TOPIC_LINE = (
     " instead of inside the topic. If the topic is unclear, or no natural sentence at this level can be set in it, do"
     " not force one: answer that the topic does not fit, with the reason in one line."
 )
+# What no exercise in a learner's own topic brings in, whatever the topic, since the learners include teenagers: the
+# screening rejects a topic about any of them, and the writer and the safety check of an own-topic order are held to
+# the same words.
+NOT_FOR_TEENAGERS = "current politics, war, religion, gambling, alcohol or drugs"
+OWN_TOPIC_LIMITS = (
+    f"Whatever the topic, the exercise does not bring in {NOT_FOR_TEENAGERS}: the learners include teenagers."
+)
 # What makes a sentence make sense, in the founder's approved words (2026-12-10): the writer's instructions and the
 # sense checker's instructions both print them, word for word, so that the checker holds an exercise to them.
 SENSE_RULES: tuple[str, ...] = (
@@ -434,14 +441,17 @@ async def write(
 def interest_lines(order: Order, level: Level) -> list[str]:
     """What the writer is told of the order's interest, for a theme at ``level``: for a built-in interest, its
     ``INTEREST_BRIEF``; for a learner's own topic (``order.topic``), ``OWN_TOPIC_LINE`` with the topic's
-    ``quoted_text``. Then, at A0 to A2, ``EVERYDAY_LINE``; then, for the medicine interest or a topic the screening
-    found medical, ``MEDICAL_RULE``.
+    ``quoted_text``, then ``OWN_TOPIC_LIMITS``. Then, at A0 to A2, ``EVERYDAY_LINE``; then, for the medicine interest
+    or a topic the screening found medical, ``MEDICAL_RULE``.
 
     Raises ValueError for an order whose interest is no built-in one and that names no own topic, an own topic whose
     key is not the order's interest, and an own topic of which ``quoted_text`` leaves nothing: such a topic is never
     quoted as an empty «»."""
     topic = quoted_topic(order)
-    lines = [f"Interest: {INTEREST_BRIEF[order.interest]}." if topic is None else OWN_TOPIC_LINE.format(topic=topic)]
+    if topic is None:
+        lines = [f"Interest: {INTEREST_BRIEF[order.interest]}."]
+    else:
+        lines = [OWN_TOPIC_LINE.format(topic=topic), OWN_TOPIC_LIMITS]
     if level <= Level.A2:
         lines.append(EVERYDAY_LINE)
     if is_medical(order):

@@ -32,13 +32,15 @@ from coach.pipeline.orders import Order
 from coach.pipeline.writer import (
     INTEREST_BRIEF,
     MEDICAL_RULE,
+    NOT_FOR_TEENAGERS,
+    OWN_TOPIC_LIMITS,
     OWN_TOPIC_LINE,
     REAL_NAMES_RULE,
     SENSE_RULES,
     setting_line,
     write_prompt,
 )
-from tests.pipeline.fake_ai import SENSIBLE, ScriptedAi
+from tests.pipeline.fake_ai import SENSIBLE, USAGE, ScriptedAi
 from tests.pipeline.samples import draft_for, info_with_notes, order_for
 
 THEME = "b1-present-perfect"  # B1: four options, no translation; its rule card has a pattern and a trap
@@ -483,6 +485,20 @@ async def test_the_sense_check_passes_only_a_natural_sentence_with_nothing_force
     assert all(call.prompt == sense_prompt(order, draft) for call in ai.calls)
 
 
+@pytest.mark.parametrize("blank", ["", " ", "\n\t "])
+async def test_a_blank_forced_quote_is_no_quote(content, blank):
+    _info, order, draft = sample(content)
+    ai = ScriptedAi()
+    ai.push(
+        Step.SENSE,
+        Sense(natural=True, forced=blank, why=""),
+        Sense(natural=False, forced=blank, why="Nobody says this."),
+    )
+    passed, failed = [await sense(ai, order, draft) for _ in range(2)]
+    assert passed == Verdict("sense", True, "", USAGE)
+    assert failed == Verdict("sense", False, "the sentence does not make sense as it stands: Nobody says this.", USAGE)
+
+
 @pytest.mark.parametrize("error", [AiRefused("the answer does not fit Sense"), AiError("busy", retryable=True)])
 async def test_an_ai_error_of_the_sense_check_passes_through_for_the_run_to_judge(content, error):
     _info, order, draft = sample(content)
@@ -513,12 +529,21 @@ def test_an_own_topic_is_the_setting_of_its_checks_quoted_as_data(content):
     assert OWN_TOPIC_LINE.split("«", 1)[0] not in safety_prompt(mine, draft)
 
 
+def test_the_safety_check_of_an_own_topic_holds_it_to_what_the_screening_keeps_out_for_teenagers(content):
+    _info, order, draft = sample(content)
+    topic = own("Dota 2")
+    tail = safety_prompt(replace(order, interest=topic.key, topic=topic), draft).splitlines()[-3:]
+    assert tail == ["", "The rule the writer of this exercise was given for its setting:", OWN_TOPIC_LIMITS]
+    assert NOT_FOR_TEENAGERS not in safety_prompt(order, draft)  # a built-in interest: no such rule
+
+
 def test_a_topic_screened_medical_gets_the_medical_rule_in_the_safety_prompt(content):
     _info, order, draft = sample(content)
     for medical in (True, False):
         topic = own("стоматология", medical=medical)
         prompt = safety_prompt(replace(order, interest=topic.key, topic=topic), draft)
         assert (MEDICAL_RULE in prompt) is medical
+        assert prompt.splitlines()[-1] == (MEDICAL_RULE if medical else OWN_TOPIC_LIMITS)
 
 
 def test_the_safety_list_is_one_text_the_safety_check_prints():

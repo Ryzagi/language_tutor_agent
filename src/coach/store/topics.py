@@ -21,6 +21,8 @@ log = logging.getLogger(__name__)
 CUSTOM = "custom"  # the interest of his own topic among his interests (as onboarding stores it)
 OK, REJECTED = "ok", "rejected"  # a screened topic's verdict
 RETIRED_AFTER = 2  # the unfit orders after which a pair of topic and theme gets no more orders
+SCREEN_ERRORS = 3  # the screenings an error from the AI cut off after which a topic is rejected, with the reason ERROR
+ERROR = "error"  # the reason of a topic rejected for the errors its screenings met
 
 # The topic's text when it is rejected and he was not told yet; the insert marks him told, in the same statement.
 _UNTOLD = """
@@ -48,6 +50,8 @@ where l.onboarding_step = 'done'
 order by l.id
 """
 _ENSURE = "insert into coach.topic (key, norm, text, created_at) values (%s, %s, %s, %s) on conflict do nothing"
+# A topic forgotten when its last learner deleted his data (text '') is filled again by the next learner who types it.
+_REFILL = "update coach.topic set norm = %s, text = %s where key = %s and text = ''"
 _TOPICS = "select key, text, verdict, medical from coach.topic where key = any(%s::text[]) order by key"
 _SCREENED = (
     "update coach.topic set verdict = %(verdict)s, medical = %(medical)s, reason = %(reason)s, run = %(run)s,"
@@ -55,6 +59,20 @@ _SCREENED = (
 )
 # For each (learner, topic key, theme): the live exercises of that topic on that theme in the language he learns that
 # he was never sent and never reported, as a reservation would count them.
+# A screening an error cut off: counted, and the count's last one rejects the topic with the reason ERROR.
+_SCREEN_ERROR = """
+update coach.topic set
+  screen_errors = screen_errors + 1,
+  verdict = case when screen_errors + 1 >= %(most)s then 'rejected' end,
+  reason = case when screen_errors + 1 >= %(most)s then %(error)s end,
+  run = case when screen_errors + 1 >= %(most)s then %(run)s end,
+  screened_at = case when screen_errors + 1 >= %(most)s then %(now)s end
+where key = %(key)s and verdict is null
+returning screen_errors
+"""
+# What a topic keeps once no learner has it: its key, under which exercises are stored, and its verdict.
+_FORGET = "update coach.topic set text = '', reason = null, norm = key where key = %s"
+_HOLDERS = "select custom_interest from coach.learner where id <> %s and custom_interest is not null"
 _UNSEEN = """
 select w.learner_id, w.key, w.theme_id,
   (select count(*) from coach.exercise e
@@ -93,15 +111,33 @@ class Topic:
 
 
 async def untold_rejection(tx: LearnerTx) -> str | None:
-    """The text of his own topic, as the prompts quote it, when the screening rejected it and he was not told so yet;
-    he is then marked told, at ``tx.now``. None when his own topic is not among his interests, has no key, is not
+    """His own topic in his own spelling, as the prompts would quote it (``quoted_text`` of what he typed), when the
+    screening rejected it and he was not told so yet; he is then marked told, at ``tx.now``. Another learner who typed
+    the same topic first may have spelt it otherwise: his own spelling is the one he is shown, and the stored one only
+    when nothing of his is left to quote. None when his own topic is not among his interests, has no key, is not
     rejected (screened ok or not screened yet), or he was told before."""
     learner = tx.learner
     key = topic_key(learner.custom_interest)
-    if key is None or CUSTOM not in learner.interests:
+    if key is None or learner.custom_interest is None or CUSTOM not in learner.interests:
         return None
     row = await (await tx.conn.execute(_UNTOLD, {"key": key, "learner": learner.id, "now": tx.now})).fetchone()
-    return None if row is None else str(row["text"])
+    if row is None:
+        return None
+    return quoted_text(learner.custom_interest) or str(row["text"]) or None
+
+
+async def forget_own_topic(tx: LearnerTx) -> None:
+    """Before his data is deleted: when no other learner has his own topic (typed so that it has the same key), the
+    topic loses what he typed. Its text and the screening's reason are emptied and its normal form becomes its key; the
+    row stays, since exercises are stored under its key, with its verdict. ``ensure_topics`` fills it again when
+    someone types the topic later. Another learner who has it keeps it as it is."""
+    key = topic_key(tx.learner.custom_interest)
+    if key is None:
+        return
+    others = await (await tx.conn.execute(_HOLDERS, (tx.learner.id,))).fetchall()
+    if any(topic_key(row["custom_interest"]) == key for row in others):
+        return
+    await tx.conn.execute(_FORGET, (key,))
 
 
 async def eligible(conn: Conn, since: datetime) -> list[Eligible]:
@@ -125,8 +161,9 @@ async def eligible(conn: Conn, since: datetime) -> list[Eligible]:
 
 async def ensure_topics(conn: Conn, texts: Iterable[str], now: datetime) -> None:
     """Store a topic for each of ``texts`` that has a key and something ``quoted_text`` keeps, unless the store holds
-    one of the same key already: its key, its normal form and its ``quoted_text``, unscreened. A text of which
-    ``quoted_text`` leaves nothing gets no topic, so it is never screened nor written for."""
+    one of the same key already: its key, its normal form and its ``quoted_text``, unscreened. A topic the store holds
+    with no text, forgotten when its last learner deleted his data, gets this text and normal form again. A text of
+    which ``quoted_text`` leaves nothing gets no topic, so it is never screened nor written for."""
     rows = {}
     for text in texts:
         key, quoted = topic_key(text), quoted_text(text)
@@ -134,6 +171,7 @@ async def ensure_topics(conn: Conn, texts: Iterable[str], now: datetime) -> None
             rows[key] = (key, normalise_topic(text), quoted, now)
     if rows:
         async with conn.cursor() as cur:
+            await cur.executemany(_REFILL, [(norm, quoted, key) for key, norm, quoted, _ in rows.values()])
             await cur.executemany(_ENSURE, list(rows.values()))
 
 
@@ -159,6 +197,15 @@ async def record_screening(conn: Conn, key: str, ok: bool, medical: bool, reason
         "now": now,
     }
     return await (await conn.execute(_SCREENED, params)).fetchone() is not None
+
+
+async def record_screen_error(conn: Conn, key: str, run: str, now: datetime) -> int:
+    """Count a screening of the topic ``key`` that an error from the AI cut off, and return how many it has had; at
+    ``SCREEN_ERRORS`` the topic is rejected, with the reason ``ERROR``, by ``run`` at ``now``. 0, and nothing changed,
+    for a topic screened already or one the store does not hold."""
+    params = {"key": key, "most": SCREEN_ERRORS, "error": ERROR, "run": run, "now": now}
+    row = await (await conn.execute(_SCREEN_ERROR, params)).fetchone()
+    return 0 if row is None else int(row["screen_errors"])
 
 
 async def unseen(conn: Conn, wanted: Sequence[tuple[int, str, str]]) -> dict[tuple[int, str, str], int]:

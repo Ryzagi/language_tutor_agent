@@ -435,6 +435,7 @@ INTEREST_CHATTING = "Общение"
 BUTTON_GAMES = "Игры ›"
 BUTTON_GAMES_PICKED = "Игры · {n} ›"
 BUTTON_GAMES_BACK = "‹ Назад"
+BUTTON_TOPIC_BACK = "‹ Назад"  # under the profile's question for his own topic: back to the interests, not asked
 ONB_GAMES = "🎮 <b>О каких играх будут предложения?</b>"
 
 # Friends (2026-12-10)

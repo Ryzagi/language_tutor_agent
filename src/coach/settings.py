@@ -1,12 +1,15 @@
 """The shell's settings, read from a mapping of environment variables that the entry point builds: the process
 environment over an optional ``.env`` file. Nothing here reads ``os.environ``."""
 
+import logging
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import psycopg
 from psycopg.conninfo import conninfo_to_dict
+
+log = logging.getLogger(__name__)
 
 TRANSACTION_POOLER_PORT = "6543"
 DEFAULT_BETA_LIMIT = 200
@@ -94,13 +97,20 @@ def _number(env: Mapping[str, str], name: str) -> int | None:
 
 
 def _count(env: Mapping[str, str], name: str) -> int:
-    """A whole number of 0 or more; 0 when it is not set."""
-    value = _number(env, name)
+    """A whole number of 0 or more; 0 when it is not set. A value that is none is read as 0 too, with one warning that
+    names the setting and not its value: these settings turn the night's writing on, and a typo in one must leave it
+    off rather than stop the bot and the worker at start-up."""
+    value = _optional(env, name)
     if value is None:
         return 0
-    if value < 0:
-        raise SettingsError(f"{name} must be a whole number of 0 or more, not {value}")
-    return value
+    try:
+        number = int(value)
+    except ValueError:
+        number = -1
+    if number < 0:
+        log.warning("%s is not a whole number of 0 or more, so it is read as 0: the night's writing is off", name)
+        return 0
+    return number
 
 
 def _refuse_the_transaction_pooler(url: str) -> None:

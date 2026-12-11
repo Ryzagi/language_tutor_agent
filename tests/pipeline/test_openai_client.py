@@ -243,6 +243,17 @@ async def test_the_connect_timeout_is_short_and_the_read_timeout_long(serve):
     assert timeout["connect"] == openai.DEFAULT_TIMEOUT.connect <= 10  # an unreachable host fails within seconds
 
 
+async def test_the_checks_may_wait_less_than_the_writer(serve):
+    reply = answer(message(text('{"text": "hello"}')))
+    client, requests = serve(reply, reply, reply, timeout=300.0, check_timeout=180.0)
+    await client.ask(Step.WRITE, "Write a note.", "About cats.", Note)
+    await client.ask(Step.SOLVE, "Solve it.", "About cats.", Note)
+    await client.ask(Step.DRAFT, "Draft notes.", "About cats.", Note)
+    reads = [request.extensions["timeout"]["read"] for request in requests]
+    assert reads == [300.0, 180.0, 300.0]  # the writer steps wait for the writer's timeout, every other the checks'
+    assert all(r.extensions["timeout"]["connect"] == openai.DEFAULT_TIMEOUT.connect for r in requests)
+
+
 async def test_a_bad_request_is_an_error_that_a_retry_would_not_mend(serve):
     client, _ = serve(failure(400, "invalid_request_error", None))
     with pytest.raises(AiError) as raised:

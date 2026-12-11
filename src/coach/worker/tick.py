@@ -12,6 +12,8 @@ from dataclasses import dataclass, fields
 from datetime import UTC, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
+import psycopg
+
 from coach.engine.session import next_request
 from coach.flow import daily, days
 from coach.flow.out import Button, Screen, Send
@@ -138,7 +140,7 @@ async def _first_question(tx: LearnerTx, now: datetime) -> Counter[str]:
                 await _enqueue(tx, "question", sends, nb.day, now, serial=sent.serial)
                 queued = True
                 counted["questions"] += 1
-                rejected = await untold_rejection(tx)
+                rejected = await _untold_rejection(tx)
                 if rejected is not None:
                     notice = Screen(texts_ru.TOPIC_REJECTED.format(topic=html.escape(rejected)))
                     await _enqueue(tx, "notice", [Send(notice)], nb.day, now)
@@ -155,6 +157,19 @@ async def _first_question(tx: LearnerTx, now: datetime) -> Counter[str]:
     if not queued:
         tx.update(notified_day=nb.day, notified_at=None)  # handled with no question: no reminder today
     return counted
+
+
+async def _untold_rejection(tx: LearnerTx) -> str | None:
+    """``untold_rejection`` under a savepoint: a database error there is logged, by its class, and loses the notice
+    alone, never the question queued before it in the same transaction."""
+    try:
+        async with tx.conn.transaction():
+            return await untold_rejection(tx)
+    except psycopg.Error as error:
+        log.warning(
+            "the rejected-topic notice of learner %s could not be read, %s", tx.learner.id, type(error).__name__
+        )
+        return None
 
 
 async def _reminder(tx: LearnerTx, now: datetime) -> Counter[str]:

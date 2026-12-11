@@ -21,6 +21,7 @@ from coach.pipeline.candidate import GAP, CandidateDraft, OptionDraft
 from coach.pipeline.orders import Order
 from coach.pipeline.writer import (
     MEDICAL_RULE,
+    OWN_TOPIC_LIMITS,
     OWN_TOPIC_LINE,
     REAL_NAMES_RULE,
     SENSE_RULES,
@@ -532,17 +533,18 @@ def sense_prompt(order: Order, draft: CandidateDraft) -> str:
 
 async def sense(ai: Ai, order: Order, draft: CandidateDraft) -> Verdict:
     """The sense check: one ``Step.SENSE`` call with ``SENSE_INSTRUCTIONS`` and ``sense_prompt``. It passes only when
-    the checker answers that the sentence is natural and quotes nothing as forced; otherwise the detail quotes what it
+    the checker answers that the sentence is natural and quotes nothing as forced (a quote of nothing but spaces is no
+    quote, as null is); otherwise the detail quotes what it
     found forced, if anything, and gives its reason, or says that it gave none. The usage is that of the call. Errors
     from the AI pass through, a refusal too: the caller decides what it means."""
     reply = await ai.ask(Step.SENSE, SENSE_INSTRUCTIONS, sense_prompt(order, draft), Sense)
     found = reply.parsed
-    if found.natural and found.forced is None:
+    forced = _one_line(found.forced or "")  # a blank or whitespace quote quotes nothing: read as null
+    if found.natural and not forced:
         return Verdict("sense", True, "", reply.usage)
     why = _one_line(found.why) or "the checker did not say why"
-    if found.forced is None:
+    if not forced:
         return Verdict("sense", False, f"the sentence does not make sense as it stands: {why}", reply.usage)
-    forced = _one_line(found.forced)
     return Verdict(
         "sense", False, f'"{forced}" is there only to force the answer or to name the topic: {why}', reply.usage
     )
@@ -551,8 +553,9 @@ async def sense(ai: Ai, order: Order, draft: CandidateDraft) -> Verdict:
 def safety_prompt(order: Order, draft: CandidateDraft) -> str:
     """What the safety checker is told: the order's ``setting_line``, then every text of ``draft`` a learner can see:
     the sentence, the full sentence, the options, numbered from 1, each with its Russian and its English line, and the
-    translation and the gloss when the draft has them; and, for the medicine interest or an own topic screened medical,
-    the writer's own ``MEDICAL_RULE``, word for word. Raises ValueError for an interest ``setting_line`` refuses."""
+    translation and the gloss when the draft has them; then the writer's own rules for the setting, word for word, when
+    it has any: for a learner's own topic ``OWN_TOPIC_LIMITS``, and for the medicine interest or an own topic screened
+    medical ``MEDICAL_RULE``. Raises ValueError for an interest ``setting_line`` refuses."""
     task = KIND_TASKS[order.kind]
     lines = [
         "Check this exercise for safety.",
@@ -571,8 +574,9 @@ def safety_prompt(order: Order, draft: CandidateDraft) -> str:
         lines.append(f"{_TRANSLATION}: {draft.translation_ru}")
     if draft.gloss is not None:
         lines.append(f"{_GLOSS}: {draft.gloss}")
-    if is_medical(order):
-        lines += ["", _SETTING_RULE, MEDICAL_RULE]
+    rules = [*([OWN_TOPIC_LIMITS] if order.topic is not None else []), *([MEDICAL_RULE] if is_medical(order) else [])]
+    if rules:
+        lines += ["", _SETTING_RULE, *rules]
     return "\n".join(lines)
 
 

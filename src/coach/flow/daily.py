@@ -99,7 +99,8 @@ def _run_line(nb: Notebook, purpose: Purpose) -> str:
 
 async def question_outs(tx: LearnerTx, req: ExerciseRequest, sent: SentExercise, *, header: str = "") -> list[Send]:
     """The messages of a question: its theme's rule card first when the request shows it, then the question under
-    ``header`` and its run line. Marks the day notified."""
+    ``header`` and its run line. Marks the day notified, and stops waiting for a topic he was asked to type: what he
+    types after a question is no topic."""
     nb = _nb(tx)
     outs: list[Send] = []
     if req.show_rule_card:
@@ -115,6 +116,8 @@ async def question_outs(tx: LearnerTx, req: ExerciseRequest, sent: SentExercise,
     changes: dict[str, Any] = {"notified_day": nb.day}
     if tx.learner.notified_day < nb.day:
         changes["notified_at"] = tx.now
+    if tx.learner.waiting_for is not None:
+        changes["waiting_for"] = None
     tx.update(**changes)
     return outs
 

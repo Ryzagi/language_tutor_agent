@@ -28,7 +28,7 @@ from coach.pipeline.checks import (
 )
 from coach.pipeline.free_checks import DUPLICATE, faults
 from coach.pipeline.orders import Order
-from coach.pipeline.run import MAX_ATTEMPTS, Attempt, Lesson, Result, fulfil, lesson
+from coach.pipeline.run import AI_ERROR, MAX_ATTEMPTS, Attempt, Lesson, Result, fulfil, lesson
 from coach.pipeline.writer import REFUSED, UNFIT, shown_draft, write_prompt
 from tests.pipeline.fake_ai import SENSIBLE, USAGE, ScriptedAi
 from tests.pipeline.samples import draft_for, info_with_notes, order_for
@@ -614,6 +614,40 @@ async def test_an_unfit_answer_ends_the_order_even_with_a_draft_that_breaks_ever
     result = await fulfil(ai, order, info, set(), seed=1)
     assert result.unfit and [attempt.faults for attempt in result.attempts] == [(UNFIT,)]
     assert steps(ai) == [Step.WRITE]
+
+
+async def test_an_ai_error_of_the_writer_ends_the_order_when_errors_end_it(content):
+    info, order, _draft, ai = sample(content)
+    ai.push(Step.WRITE, AiError("BadRequestError 400", retryable=False, usage=Usage(5, 0)))
+    reports = Reports(ai)
+    result = await fulfil(ai, order, info, set(), seed=1, done=1, on_attempt=reports, errors_end_order=True)
+    assert steps(ai) == [Step.WRITE]
+    assert result == Result(order, (Attempt(2, None, (AI_ERROR,), (), Usage(5, 0), False),), None, error=True)
+    assert reports.numbers == [2] and AI_ERROR == "error"
+
+
+async def test_an_ai_error_of_a_check_ends_the_order_with_its_draft_and_the_verdicts_so_far(content):
+    info, order, draft, ai = sample(content)
+    queue(ai, draft, "pairwise", AiError("APITimeoutError", retryable=True))
+    result = await fulfil(ai, order, info, set(), seed=1, errors_end_order=True)
+    assert steps(ai) == failing("pairwise")
+    [attempt] = result.attempts
+    assert (attempt.draft, attempt.faults, attempt.accepted, result.error) == (draft, (AI_ERROR,), False, True)
+    assert [verdict.check for verdict in attempt.verdicts] == ["sense", "solve"]
+    assert attempt.usage == Usage(100 * 4, 50 * 4)  # the writer, the sense check and the two solves
+    with pytest.raises(ValueError, match="error"):
+        lesson(order, attempt)  # an order an error ended is closed, never continued
+
+
+@pytest.mark.parametrize("errors_end_order", [True, False])
+async def test_an_exhausted_quota_and_without_the_flag_any_ai_error_pass_through(content, errors_end_order):
+    info, order, draft, ai = sample(content)
+    error = AiOutOfQuota("insufficient_quota") if errors_end_order else AiError("busy", retryable=True)
+    queue(ai, draft, "solve", error)
+    reports = Reports(ai)
+    with pytest.raises(AiError) as raised:
+        await fulfil(ai, order, info, set(), seed=1, on_attempt=reports, errors_end_order=errors_end_order)
+    assert raised.value is error and reports.seen == []
 
 
 @pytest.mark.parametrize("blank", ["", "  \n "])

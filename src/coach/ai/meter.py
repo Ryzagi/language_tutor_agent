@@ -132,16 +132,36 @@ class Meter:
                     name,
                 )
 
-    async def ask(self, step: Step, instructions: str, prompt: str, schema: type[T]) -> Reply[T]:
+    def hold(self, calls: Mapping[Step, int], what: str = "these calls") -> "Hold":
+        """Keep the reserves of every call of ``calls`` (step -> how many) free until they are made under the hold or
+        it is released: ``BudgetReached`` (as ``afford`` raises it, nothing held) unless the limits allow them all now.
+        A call made under the hold (``ask``'s ``held``) starts whatever the tokens counted meanwhile, since its reserve
+        is kept already: so a run that holds an attempt's calls before its first is never refused a later one."""
+        self.afford(calls, what)
+        for step, count in calls.items():
+            for name in self._counted_in(step):
+                self._held[name] += count * self._reserve.get(step, 0)
+        return Hold(self, calls)
+
+    async def ask(
+        self, step: Step, instructions: str, prompt: str, schema: type[T], *, held: "Hold | None" = None
+    ) -> Reply[T]:
         """Ask the inner ``Ai``. ``BudgetReached`` when a limit refuses the call (see ``afford``) and ``UnknownPrice``
-        when the step's model has no price, both before the call. While the call is in flight its reserve is held. An
-        ``AiError`` of the call passes through, charged first when it carries the usage it was billed."""
-        self.afford({step: 1}, f"a {step} call")
+        when the step's model has no price, both before the call. While the call is in flight its reserve is held. A
+        call made under ``held`` with a call of its step left there is not refused by a token limit: it takes that
+        call's reserve from the hold. An ``AiError`` of the call passes through, charged first when it carries the
+        usage it was billed."""
+        covered = held is not None and held.covers(step)
+        self.afford({} if covered else {step: 1}, f"a {step} call")  # covered: the limit in money alone
         model = self._ai.model_for(step)
         price_of(model)  # a model without a price is refused before its call costs anything
-        names, held = self._counted_in(step), self._reserve.get(step, 0)
-        for name in names:
-            self._held[name] += held
+        names, reserve = self._counted_in(step), self._reserve.get(step, 0)
+        if covered:
+            assert held is not None
+            held.take(step)  # its reserve, held already, is now this call's, freed when it ends
+        else:
+            for name in names:
+                self._held[name] += reserve
         try:
             try:
                 reply = await self._ai.ask(step, instructions, prompt, schema)
@@ -153,7 +173,7 @@ class Meter:
             return reply
         finally:
             for name in names:
-                self._held[name] -= held
+                self._held[name] -= reserve
 
     def _counted_in(self, step: Step) -> list[str]:
         """The token limits a call of ``step`` counts against: ``TOKENS`` when there is one, and its pool's."""
@@ -169,6 +189,11 @@ class Meter:
     def _used(self, name: str) -> int:
         return self.tokens if name == TOKENS else self.pool_tokens[name]
 
+    def _free(self, step: Step, count: int) -> None:
+        """Free the reserves of ``count`` calls of ``step`` held for calls that will not be made."""
+        for name in self._counted_in(step):
+            self._held[name] -= count * self._reserve.get(step, 0)
+
     async def _charge(self, step: Step, model: str, usage: Usage) -> None:
         cost = cost_usd(usage, model)
         tokens = usage.input_tokens + usage.output_tokens  # cached_tokens is a part of input_tokens
@@ -178,3 +203,28 @@ class Meter:
             self.pool_tokens[self._pool_of(step)] += tokens
         if self._on_spend is not None:
             await self._on_spend(Spend(step, model, usage, cost))
+
+
+class Hold:
+    """The reserves ``Meter.hold`` keeps for calls to come: each call made under it takes one, and ``release`` frees
+    those left, once."""
+
+    def __init__(self, meter: Meter, calls: Mapping[Step, int]) -> None:
+        self._meter = meter
+        self._left: Counter[Step] = Counter({step: count for step, count in calls.items() if count > 0})
+
+    def covers(self, step: Step) -> bool:
+        """Whether a call of ``step`` is left under the hold."""
+        return self._left[step] > 0
+
+    def take(self, step: Step) -> None:
+        """One call of ``step`` is made under the hold: its reserve is that call's now, no longer the hold's."""
+        assert self.covers(step), "a call takes only a reserve the hold has left"
+        self._left[step] -= 1
+
+    def release(self) -> None:
+        """Free the reserves of the calls not made under the hold; a second release frees nothing."""
+        for step, count in self._left.items():
+            if count > 0:
+                self._meter._free(step, count)
+        self._left.clear()

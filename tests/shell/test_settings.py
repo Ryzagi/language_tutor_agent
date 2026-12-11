@@ -52,9 +52,12 @@ def test_the_night_has_no_tokens_by_default(value):
 
 @pytest.mark.parametrize("name", ["COACH_NIGHT_TOKENS", "COACH_NIGHT_CHECK_TOKENS"])
 @pytest.mark.parametrize("value", ["-1", "250k", "1.5"])
-def test_a_night_limit_that_is_not_a_whole_number_of_0_or_more_is_named(name, value):
-    with pytest.raises(SettingsError, match=name):
-        Settings.from_env({**GOOD, name: value})
+def test_a_malformed_night_limit_is_read_as_0_which_is_off_with_one_warning(name, value, caplog):
+    """It must not stop the bot and the worker at start-up: the night stays off, and the log names the setting."""
+    settings = Settings.from_env({**GOOD, name: value})
+    assert (settings.night_tokens, settings.night_check_tokens) == (0, 0)
+    [record] = [r for r in caplog.records if r.name == "coach.settings"]
+    assert record.levelname == "WARNING" and name in record.getMessage() and value not in record.getMessage()
 
 
 @pytest.mark.parametrize("value", [None, ""])  # an empty value counts as unset

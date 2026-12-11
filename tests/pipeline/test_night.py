@@ -17,7 +17,7 @@ from psycopg.types.json import Jsonb
 from pydantic import BaseModel
 
 from coach.ai import openai_client
-from coach.ai.api import WRITER_STEPS, AiOutOfQuota, Step, Usage
+from coach.ai.api import WRITER_STEPS, AiError, AiOutOfQuota, Step, Usage
 from coach.content.model import Content, ThemeInfo
 from coach.content.topics import OwnTopic, normalise_topic, quoted_text, topic_key
 from coach.engine.levels import Level
@@ -49,7 +49,7 @@ from coach.pipeline.screen import TopicVerdict
 from coach.settings import Settings
 from coach.store.content import load_content
 from coach.store.db import Pool
-from coach.store.night import claim_night, end_night, renew_lease, run_tokens
+from coach.store.night import claim_night, end_night, failing_pairs, renew_lease, run_tokens
 from coach.store.notes import set_doubts, set_notes
 from coach.store.pipeline import add_exercise
 from coach.store.topics import retired_pairs
@@ -87,14 +87,14 @@ class Crash(BaseException):
     """The process dies in the middle of a call: nothing after it runs, and the night is not ended."""
 
 
-def fair(call: Call) -> BaseModel:
-    """A fair checker's answer to a check of a draft whose right option is ``RIGHT``."""
+def fair(call: Call, right: str = RIGHT) -> BaseModel:
+    """A fair checker's answer to a check of a draft whose right option is ``right``."""
     if call.step is Step.SOLVE:
         shown = re.findall(r"^(\d+)\. (.+)$", call.prompt, flags=re.MULTILINE)
-        [number] = [int(number) for number, text in shown if text == RIGHT]
+        [number] = [int(number) for number, text in shown if text == right]
         return Pick(choice=number, more_than_one_fits=False)
     if call.step is Step.PAIRWISE:
-        return Fit(fits="first" if f"first: {RIGHT}" in call.prompt.splitlines() else "second")
+        return Fit(fits="first" if f"first: {right}" in call.prompt.splitlines() else "second")
     if call.step is Step.EXPLAIN:
         return Flags(flags=[], translation=None, gloss=None)
     assert call.step is Step.SAFETY, call.step
@@ -103,13 +103,14 @@ def fair(call: Call) -> BaseModel:
 
 class Answers:
     """The answers of a night: the n-th WRITE call gets ``writes[n]``, or a good draft set in a name of its own once
-    they are used up; a SCREEN call ``screen``; every check a fair checker's. ``before(call)`` is called first."""
+    they are used up; a SCREEN call ``screen``, or what ``screen(call)`` gives when it is a function; every check a
+    fair checker's, who knows the right option of the last draft written. ``before(call)`` is called first."""
 
     def __init__(
         self,
         info: ThemeInfo,
         writes: Sequence[CandidateDraft | BaseException] = (),
-        screen: BaseModel | BaseException = OK_TOPIC,
+        screen: BaseModel | BaseException | Callable[[Call], Any] = OK_TOPIC,
         before: Callable[[Call], None] | None = None,
     ) -> None:
         good = draft_for(order_for(info), info)
@@ -117,19 +118,22 @@ class Answers:
         self.written = 0
         self.screen = screen
         self.before = before
+        self.right = RIGHT
 
     def __call__(self, call: Call) -> Any:
         if self.before is not None:
             self.before(call)
         if call.step is Step.SCREEN:
-            return self.screen
+            return self.screen(call) if callable(self.screen) else self.screen
         if call.step is Step.WRITE:
             self.written += 1
             reply = self.writes[self.written - 1]
             if isinstance(reply, BaseException) and not isinstance(reply, Exception):
                 raise reply  # a crash, raised from inside the call
+            if isinstance(reply, CandidateDraft):
+                self.right = next((option.text for option in reply.options if option.right), RIGHT)
             return reply
-        return fair(call)
+        return fair(call, self.right)
 
 
 class Fake(AnsweringAi):
@@ -714,6 +718,308 @@ async def test_any_other_error_ends_the_night_as_error_logged_by_its_class_alone
     assert "SECRET" not in caplog.text and "Dota" not in caplog.text
 
 
+# Errors from the AI, one pair at a time
+
+BAD_REQUEST = "BadRequestError 400"
+
+
+async def topic_row(pool: Pool, text: str) -> dict[str, Any]:
+    [row] = await rows(pool, "select verdict, reason, screen_errors from coach.topic where key = %s", topic_key(text))
+    return row
+
+
+async def test_a_topic_whose_screening_meets_an_error_is_skipped_and_the_others_are_written(
+    pool, content, monkeypatch, caplog
+):
+    """Night after night the first topic's screening meets an error: the second topic is written all the same, and the
+    third error rejects the first, with the reason "error"."""
+    info = await given_notes(pool, THEME)
+    known_orders(monkeypatch)
+    monkeypatch.setattr(night, "ENOUGH", 1)
+    later = NIGHT + 3 * DAY
+    await learner(pool, content, 1001, topic=DOTA, answered=later)  # its key comes first: it is picked first
+    await learner(pool, content, 1002, topic=CHESS, answered=later)
+    assert topic_key(DOTA) < topic_key(CHESS)
+
+    def screening(call: Call) -> Any:
+        return AiError(BAD_REQUEST, retryable=False) if "«Dota 2»" in call.prompt else OK_TOPIC
+
+    first = Fake(Answers(info, screen=screening))
+    assert await write_night(pool, first) == FINISHED
+    assert steps(first) == [Step.SCREEN, Step.SCREEN, *ACCEPTED]  # Dota 2 skipped for the night, Chess written
+    assert [order["interest"] for order in await orders(pool)] == [topic_key(CHESS)]
+    assert await topic_row(pool, DOTA) == {"verdict": None, "reason": None, "screen_errors": 1}
+    assert "met an error, AiError (1 so far)" in caplog.text
+    for night_number, count in [(1, 2), (2, 3)]:
+        again = Fake(Answers(info, screen=screening))
+        assert await write_night(pool, again, clock=lambda n=night_number: NIGHT + n * DAY) == FINISHED
+        assert steps(again) == [Step.SCREEN]
+        assert (await topic_row(pool, DOTA))["screen_errors"] == count
+    assert await topic_row(pool, DOTA) == {"verdict": "rejected", "reason": "error", "screen_errors": 3}
+    last = Fake(Answers(info, screen=screening))
+    assert await write_night(pool, last, clock=lambda: later) == FINISHED
+    assert last.calls == []  # rejected: no screening, no order
+
+
+@pytest.mark.parametrize("where", [Step.WRITE, Step.SOLVE])
+async def test_an_error_of_the_writer_or_a_check_fails_its_order_and_the_night_goes_on(
+    pool, content, monkeypatch, where
+):
+    info = await given_notes(pool, THEME)
+    known_orders(monkeypatch)
+    monkeypatch.setattr(night, "ENOUGH", 1)
+    await learner(pool, content, 1001, topic=DOTA)
+    await learner(pool, content, 1002, topic=CHESS)
+    await screened(pool, DOTA, "ok")
+    await screened(pool, CHESS, "ok")
+    failed = []
+
+    def first_call_fails(call: Call) -> None:
+        if call.step is where and not failed:
+            failed.append(call)
+            raise AiError("APITimeoutError", retryable=True)
+
+    ai = Fake(Answers(info, before=first_call_fails))
+    assert await write_night(pool, ai) == FINISHED
+    stored = await orders(pool)
+    assert [(order["interest"], order["status"]) for order in stored] == [
+        (topic_key(DOTA), "flagged"),  # its one attempt failed on the error: a failed order of the pair
+        (topic_key(CHESS), "done"),
+    ]
+    [attempt] = await rows(
+        pool,
+        "select number, faults, draft is null as no_draft from coach.write_attempt where order_id = %s",
+        stored[0]["id"],
+    )
+    assert (attempt["number"], attempt["faults"], attempt["no_draft"]) == (1, ["error"], where is Step.WRITE)
+    report = (await night_row(pool))["report"]
+    assert report["kinds"][0]["failures"] == {"error": 1}
+
+
+async def test_three_errors_in_a_row_end_the_night_as_error(pool, content, monkeypatch, caplog):
+    info = await given_notes(pool, THEME)
+    known_orders(monkeypatch)
+    await learner(pool, content, 1001)
+    await screened(pool, DOTA, "ok")
+    error = AiError("InternalServerError 500", retryable=True)
+    ai = Fake(Answers(info, writes=[error, error, error, error]))
+    assert await write_night(pool, ai) == ERROR
+    assert steps(ai) == [Step.WRITE] * 3
+    assert (await night_row(pool))["ended"] == ERROR
+    assert "3 errors from the AI with no exercise accepted between them" in caplog.text
+
+
+async def test_an_accepted_exercise_starts_the_count_of_errors_again(pool, content, monkeypatch):
+    info = await given_notes(pool, THEME)
+    known_orders(monkeypatch)
+    await learner(pool, content, 1001, topic=DOTA)
+    await learner(pool, content, 1002, topic=CHESS)
+    await screened(pool, DOTA, "ok")
+    await screened(pool, CHESS, "ok")
+    error = AiError("InternalServerError 500", retryable=True)
+    good = draft_for(order_for(info), info)
+    ai = Fake(Answers(info, writes=[error, error, set_in(good, "Petr"), error, error]))
+    assert await write_night(pool, ai) == FINISHED  # never three errors in a row: each run of two ends accepted
+    assert [order["status"] for order in await orders(pool)] == [
+        "flagged",
+        "flagged",
+        "done",
+        "flagged",
+        "flagged",
+        "done",
+    ]
+
+
+# Fewer orders for a pair that keeps failing
+
+
+async def test_a_pair_gets_at_most_three_orders_a_night_and_then_cools_down_for_a_week(pool, content, monkeypatch):
+    info = await given_notes(pool, THEME)
+    known_orders(monkeypatch)
+    await learner(pool, content, 1001, answered=NIGHT + 8 * DAY)
+    await screened(pool, DOTA, "ok")
+    good = draft_for(order_for(info), info)
+    failing = [two_right(good)] * 12  # every attempt fails its free checks
+
+    first = Fake(Answers(info, writes=failing))
+    assert await write_night(pool, first) == FINISHED
+    assert steps(first) == [Step.WRITE] * 9  # three orders of three attempts, not ten orders
+    assert [order["status"] for order in await orders(pool)] == ["flagged"] * 3
+    for day in (1, 6):  # its last three orders all failed: none for seven days after the last of them
+        cooled = Fake(Answers(info, writes=failing))
+        assert await write_night(pool, cooled, clock=lambda d=day: NIGHT + d * DAY) == FINISHED
+        assert cooled.calls == [], day
+    monkeypatch.setattr(night, "ENOUGH", 1)  # one exercise is enough now
+    week = Fake(Answers(info))
+    assert await write_night(pool, week, clock=lambda: NIGHT + 7 * DAY) == FINISHED
+    assert steps(week) == ACCEPTED
+    assert [order["status"] for order in await orders(pool)] == ["flagged"] * 3 + ["done"]
+
+
+async def test_failing_pairs_are_those_whose_last_three_closed_orders_all_failed(pool, content):
+    info = await given_notes(pool, THEME)
+    mistakes = list(order_for(info).mistakes)
+    a, b, c = "own-aaaaaaaaaaaaaaaa", "own-bbbbbbbbbbbbbbbb", "own-cccccccccccccccc"
+    async with pool.connection() as conn:
+        for interest, status, at in [
+            (a, "flagged", NIGHT),
+            (a, "unfit", NIGHT + DAY),
+            (a, "flagged", NIGHT + 2 * DAY),  # a: its last three all failed, the last on day 2
+            (b, "flagged", NIGHT),
+            (b, "done", NIGHT),
+            (b, "flagged", NIGHT),
+            (b, "flagged", NIGHT),  # b: a done one among its last three
+            (c, "flagged", NIGHT),
+            (c, "flagged", NIGHT),
+            (c, "open", NIGHT),  # c: two closed only
+        ]:
+            await conn.execute(
+                "insert into coach.write_order (run, theme_id, kind, interest, options, mistakes, contrast, status,"
+                " created_at) values ('night-20261201', %s, 'fill_gap', %s, 4, %s, false, %s, %s)",
+                (THEME, interest, mistakes, status, at),
+            )
+        assert await failing_pairs(conn, 3) == {(a, THEME): NIGHT + 2 * DAY}
+
+
+# The reserve of an attempt
+
+
+async def test_an_attempt_holds_its_reserve_so_no_check_is_refused_after_its_draft_was_paid(pool, content, monkeypatch):
+    """Each call uses 5500 tokens, more than a check's reserve: the eight checks still run within one attempt held for
+    46000, where the last of them, checked call by call, could not have started."""
+    info = await given_notes(pool, THEME)
+    known_orders(monkeypatch)
+    await learner(pool, content, 1001)
+    await screened(pool, DOTA, "ok")
+    ai = Fake(Answers(info), usage=Usage(5_000, 500))
+    assert await write_night(pool, ai, writer=46_000) == BUDGET
+    assert steps(ai) == ACCEPTED
+    assert [order["status"] for order in await orders(pool)] == ["done"]
+
+
+async def test_what_a_failed_attempt_did_not_use_is_free_for_the_next(pool, content, monkeypatch):
+    """One model and 46300 tokens: each attempt holds 46000 and fails at its free checks after its writer's 150; the
+    next attempt holds again (the third at 300 + 46000) only because the last one's unused reserve was freed. The next
+    order could not be paid."""
+    info = await given_notes(pool, THEME)
+    known_orders(monkeypatch)
+    await learner(pool, content, 1001)
+    await screened(pool, DOTA, "ok")
+    good = draft_for(order_for(info), info)
+    ai = Fake(Answers(info, writes=[two_right(good)] * 3))
+    assert await write_night(pool, ai, writer=46_300) == BUDGET
+    assert steps(ai) == [Step.WRITE] * 3
+    assert [order["status"] for order in await orders(pool)] == ["flagged"]
+
+
+# Orders as the night really deals them
+
+
+async def test_an_order_of_three_options_from_a_slot_of_two_mistakes_is_written_and_accepted(
+    pool, content, monkeypatch
+):
+    monkeypatch.setattr(night, "ENOUGH", 1)
+    async with pool.connection() as conn:
+        stored = await load_content(conn)
+        notes = notes_for(stored, THEME)
+        two = replace(notes, mistakes=notes.mistakes[:2])
+        await set_notes(conn, THEME, two, {}, T0)
+        await set_doubts(conn, THEME, (), T0)
+        info = (await load_content(conn)).themes[THEME]
+    await learner(pool, content, 1001)
+    await screened(pool, DOTA, "ok")
+    dota = OwnTopic(topic_key(DOTA), DOTA, False)
+    order = next_order(info, dota.key, 0, _pair_seed(1, dota.key, THEME), dota)
+    assert order.options == 3 and len(order.mistakes) == 2  # B1, but a slot of two gives three options
+    ai = Fake(Answers(info, writes=[set_in(draft_for(order, info), "Petr")]))
+    assert await write_night(pool, ai) == FINISHED
+    assert steps(ai) == [
+        Step.WRITE,
+        Step.SENSE,
+        Step.SOLVE,
+        Step.SOLVE,
+        Step.PAIRWISE,  # one for each of the two wrong options
+        Step.PAIRWISE,
+        Step.EXPLAIN,
+        Step.SAFETY,
+    ]
+    [stored] = await orders(pool)
+    assert (stored["kind"], tuple(stored["mistakes"]), stored["status"]) == (order.kind.value, order.mistakes, "done")
+    [exercise] = await rows(pool, "select body from coach.exercise where id = %s", stored["exercise_id"])
+    assert len(exercise["body"]["options"]) == 3
+
+
+async def test_a_contrast_order_is_written_and_accepted(pool, content, monkeypatch):
+    monkeypatch.setattr(night, "ENOUGH", 1)
+    info = await given_notes(pool, THEME)
+    await learner(pool, content, 1001)
+    await screened(pool, DOTA, "ok")
+    dota = OwnTopic(topic_key(DOTA), DOTA, False)
+    async with pool.connection() as conn:  # three orders the pair had on an earlier night: the next is number 3
+        for _ in range(3):
+            await conn.execute(
+                "insert into coach.write_order (run, theme_id, kind, interest, options, mistakes, contrast, status,"
+                " created_at) values ('night-20261201', %s, 'fill_gap', %s, 4, %s, false, 'done', %s)",
+                (THEME, dota.key, list(order_for(info).mistakes), NIGHT - 9 * DAY),
+            )
+    order = next_order(info, dota.key, 3, _pair_seed(1, dota.key, THEME), dota)
+    assert order.contrast
+    ai = Fake(Answers(info, writes=[set_in(draft_for(order, info), "Petr")]))
+    assert await write_night(pool, ai) == FINISHED
+    assert steps(ai) == [
+        Step.WRITE,
+        Step.SENSE,
+        Step.SOLVE,
+        Step.SOLVE,
+        *[Step.PAIRWISE] * (order.options - 1),
+        Step.EXPLAIN,
+        Step.SAFETY,
+    ]
+    [tonight] = [row for row in await orders(pool) if row["run"] == RUN]
+    assert (tonight["kind"], tuple(tonight["mistakes"]), tonight["status"]) == (
+        order.kind.value,
+        order.mistakes,
+        "done",
+    )
+    assert "Contrast: this is a contrast exercise" in ai.calls[0].prompt
+    [exercise] = await rows(pool, "select contrast from coach.exercise where id = %s", tonight["exercise_id"])
+    assert exercise["contrast"] is True
+
+
+# Who counts
+
+
+async def test_blocked_learners_and_learners_in_onboarding_get_nothing(pool, content):
+    info = await given_notes(pool, THEME)
+    blocked = await learner(pool, content, 1001)
+    onboarding = await learner(pool, content, 1002, topic=CHESS)
+    async with pool.connection() as conn:
+        await conn.execute("update coach.learner set blocked_at = %s where id = %s", (T0, blocked))
+        await conn.execute("update coach.learner set onboarding_step = 'zone' where id = %s", (onboarding,))
+    ai = Fake(Answers(info))
+    assert await write_night(pool, ai) == FINISHED
+    assert ai.calls == [] and await rows(pool, "select key from coach.topic") == []
+
+
+async def test_learners_who_share_a_topic_get_its_exercises_on_each_of_their_active_themes(pool, content, monkeypatch):
+    info = await given_notes(pool, THEME, OTHER)
+    async with pool.connection() as conn:
+        other = (await load_content(conn)).themes[OTHER]
+    known_orders(monkeypatch)
+    monkeypatch.setattr(night, "ENOUGH", 1)
+    await learner(pool, content, 1001, topic="Dota 2", themes=(THEME,))
+    await learner(pool, content, 1002, topic="dota 2", themes=(OTHER,))
+    # (key, OTHER) comes first: its theme's id sorts first
+    writes = [set_in(draft_for(order_for(other), other), "Petr"), set_in(draft_for(order_for(info), info), "Olga")]
+    ai = Fake(Answers(info, writes=writes))
+    assert await write_night(pool, ai) == FINISHED
+    assert steps(ai) == [Step.SCREEN, *ACCEPTED, *ACCEPTED]  # one topic, screened once
+    assert [(order["interest"], order["theme_id"], order["status"]) for order in await orders(pool)] == [
+        (topic_key(DOTA), OTHER, "done"),
+        (topic_key(DOTA), THEME, "done"),
+    ]
+
+
 # Off, and the worker's starter
 
 
@@ -881,13 +1187,17 @@ async def test_the_command_writes_tonight_s_night_once(pool, content, monkeypatc
     monkeypatch.setattr(night, "_now", lambda: NIGHT)
     built: list[Fake] = []
 
-    def client(key: str, *, writer_model: str, checker_model: str, write_effort: str) -> Fake:
-        assert (key, writer_model, checker_model, write_effort) == (
-            "sk-test-content-key-never-shown",
-            WRITER,
-            WRITER,
-            "medium",
-        )
+    def client(key: str, **options: Any) -> Fake:
+        assert key == "sk-test-content-key-never-shown"
+        # no retry, and a check waits less than the writer: a hung call is not sent again unseen while the lease lapses
+        assert options == {
+            "writer_model": WRITER,
+            "checker_model": WRITER,
+            "write_effort": "medium",
+            "timeout": 300.0,
+            "check_timeout": 180.0,
+            "max_retries": 0,
+        }
         built.append(Fake(Answers(info)))
         return built[-1]
 

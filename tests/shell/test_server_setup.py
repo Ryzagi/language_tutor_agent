@@ -17,12 +17,17 @@ def test_nothing_the_deploy_user_types_needs_sudo() -> None:
 def test_the_guide_says_what_turns_the_night_on_and_that_it_stays_off_without_it() -> None:
     text = GUIDE.read_text(encoding="utf-8")
     section = text[text.index("## 9. Later: the night's writing") :]
-    for name in (
-        "COACH_OPENAI_CONTENT_KEY",
-        "COACH_NIGHT_TOKENS",
-        "COACH_NIGHT_CHECK_TOKENS",
-        "COACH_AI_CHECKER_MODEL",
-    ):
-        assert f"{name}='" in section, name
-    assert "It stays off until `.env` holds the key and\nthe limits below" in section
+    turn_on = section.split("```bash\n", 1)[1].split("```", 1)[0]  # the first lines it gives: what turns it on
+    assert "COACH_OPENAI_CONTENT_KEY='" in turn_on and "COACH_NIGHT_TOKENS='" in turn_on
+    assert "COACH_AI_CHECKER_MODEL" not in turn_on and "COACH_NIGHT_CHECK_TOKENS" not in turn_on  # the default model
+    assert "It stays off until `.env` holds the key and\nthe night's limit below" in section
+    assert "setting it to `0` does not turn the night off" in section  # with one model the checkers' limit is unused
     assert "docker compose up -d --force-recreate" in section
+
+
+def test_the_guide_sets_a_small_checker_model_only_after_the_calibration() -> None:
+    text = GUIDE.read_text(encoding="utf-8")
+    section = text[text.index("## 9. Later: the night's writing") :]
+    calibration = section.index("python -m coach.pipeline.calibrate --checker gpt-5.4-mini")
+    assert calibration < section.index("COACH_AI_CHECKER_MODEL='gpt-5.4-mini'")
+    assert "only once the calibration command has shown that it catches what the\n  large model catches" in section

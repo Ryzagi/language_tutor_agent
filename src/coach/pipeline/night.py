@@ -16,26 +16,33 @@ How a night goes (``run_night``):
 - **Its limits.** The spend of the run is read back by model from ``coach.ai_spend`` and counted against each model's
   pool, so a night started again the same date spends only what is left. The ``Meter`` keeps ``RESERVE`` free under
   each pool's limit: no call starts that could cross the limit of its pool, and no attempt (a writer's draft with its
-  checks) starts unless the pools can pay for all of its calls. A screening is one call of the checkers' pool.
+  checks) starts unless the pools can pay for all of its calls, whose reserves it then holds to its end, so that no
+  check is refused after its draft was paid for. A screening is one call of the checkers' pool.
 - **Whom it writes for.** Learners past onboarding, not blocked, with their own topic among their interests, who
   answered at least once in the last ``ACTIVE_DAYS`` days. Each pair of a topic (learners whose topics have one normal
   form share it) and an active theme of one of its learners is dealt orders, when the theme is live, has writer notes
   an order can be dealt from, and no ``UNSETTLED`` doubt, and the pair is not retired (two orders answered unfit).
+  A pair gets at most ``MOST_TONIGHT`` orders a night, and none for ``COOLDOWN`` after the last of ``COOL_AFTER``
+  orders in a row closed without an exercise (flagged or unfit, over all nights).
 - **Fairness.** One order at a time goes to the pair with the least unseen stock: the fewest live exercises of the
   topic on the theme that one of its learners was never sent, plus the pair's orders that failed tonight; ties go to
   the pair with fewer orders tonight, then by key, then by theme. A pair that has ``ENOUGH`` gets no order; when no
   pair is below it, the night has ``FINISHED``. A learner gets whatever was accepted for his topic, with no minimum.
 - **Screening.** A topic is screened once, before its first order; a rejected topic gets no order, ever (the learner is
   told by the serving side). A learner's text reaches a prompt only through ``quoted_text``; a topic of which it leaves
-  nothing is neither screened nor written for.
+  nothing is neither screened nor written for. A screening an error from the AI cut off is counted on the topic,
+  which is skipped for the rest of the night; its third such error rejects it, with the reason "error".
 - **Writing.** The open orders of tonight's run are finished first. A picked pair's open order of an earlier night is
   finished before a new one is dealt; a new one is ``next_order`` number k of the pair, k being its orders so far.
   Each attempt is stored as it ends; an accepted exercise is stored with its order's closing, keyed
   ``ai-<run>-<order id>`` and with the topic's key as its interest; an attempt answered unfit is stored with its
-  order's closing as ``unfit``, so it is never continued.
+  order's closing as ``unfit``, so it is never continued. An error from the AI in the writer's call or a check (other
+  than OpenAI's quota) fails its attempt with the fault ``AI_ERROR``, stored with its order's closing as flagged, and
+  the night goes on with the next pair.
 - **Its end.** ``FINISHED``, ``BUDGET`` (a pool cannot pay for the next call or attempt), ``QUOTA`` (OpenAI says the
-  quota is used up), ``LATE`` (the UTC date changed: no attempt starts after midnight) or ``ERROR`` (anything else,
-  logged by its class only, since an error's text may hold a key or a learner's text). At every end the report, by
+  quota is used up), ``LATE`` (the UTC date changed: no attempt starts after midnight) or ``ERROR``: ``ERRORS_IN_ROW``
+  errors from the AI with no exercise accepted between them, or any other error, logged by its class only, since an
+  error's text may hold a key or a learner's text. At every end the report, by
   interest and with both pools' spend and limits, is logged and stored with the end in ``coach.night_run``.
 
 ``NightStarter`` starts the night from the worker's loop, at or after ``NIGHT_START`` UTC, once per UTC date;
@@ -56,8 +63,8 @@ from typing import Any, Protocol, TypeVar
 
 from psycopg.conninfo import conninfo_to_dict
 
-from coach.ai.api import Ai, AiOutOfQuota, Reply, Step, T
-from coach.ai.meter import RESERVE, BudgetReached, Meter, Spend
+from coach.ai.api import Ai, AiError, AiOutOfQuota, Reply, Step, T
+from coach.ai.meter import RESERVE, BudgetReached, Hold, Meter, Spend
 from coach.ai.openai_client import EFFORT, EFFORTS, OpenAiClient
 from coach.ai.prices import PRICES
 from coach.content.load import LOCAL_HOSTS
@@ -66,7 +73,7 @@ from coach.content.topics import OwnTopic, quoted_text, topic_key
 from coach.pipeline.candidate import stock_key, stock_text, to_exercise
 from coach.pipeline.orders import Order, next_order
 from coach.pipeline.report import build_report, render_text, to_json
-from coach.pipeline.run import Attempt, Lesson, attempt_calls, fulfil, lesson
+from coach.pipeline.run import AI_ERROR, Attempt, Lesson, attempt_calls, fulfil, lesson
 from coach.pipeline.screen import screen_topic
 from coach.pipeline.settle import UNSETTLED
 from coach.pipeline.writer import UNFIT, notes_serving, quoted_topic
@@ -79,6 +86,7 @@ from coach.store.night import (
     PairNight,
     claim_night,
     end_night,
+    failing_pairs,
     night_ended,
     open_night_orders,
     pair_nights,
@@ -103,6 +111,7 @@ from coach.store.topics import (
     eligible,
     ensure_topics,
     pair_orders,
+    record_screen_error,
     record_screening,
     retired_pairs,
     topics,
@@ -117,6 +126,12 @@ LEASE = timedelta(minutes=15)  # how long a night's lease holds without being re
 RETRY = timedelta(minutes=5)  # after BUSY, or a job that failed before it could end its night, the next try
 ACTIVE_DAYS = 3  # a learner counts while he answered at least once in this many days
 ENOUGH = 10  # a pair with this many unseen exercises (with tonight's failed orders) gets no order
+MOST_TONIGHT = 3  # the most orders a pair gets in one night
+COOL_AFTER = 3  # a pair whose last orders this many all closed without an exercise cools down...
+COOLDOWN = timedelta(days=7)  # ...for this long after the last of them
+ERRORS_IN_ROW = 3  # errors from the AI with no exercise accepted between them that end the night as ERROR
+WRITE_TIMEOUT = 300.0  # seconds the night's client waits for a writer's answer, with no retry...
+CHECK_TIMEOUT = 180.0  # ...and for a check's or a screening's, so that a hung call is not sent again unseen
 AVOID_MOST = 40  # the most exercises in stock an order's writer is shown, to repeat none of them
 WRITER, CHECKER = "writer", "checker"  # the pools of tokens: the writer's model's and the checkers' model's
 NIGHT_TITLE = "Night run"
@@ -244,6 +259,8 @@ class _Night:
         self.held = held  # the instant the lease runs to, as this process last wrote it
         self.clock, self.seed = clock, seed
         self.meter = Meter(ai)  # replaced in ``write`` by the one with what is left of each pool
+        self.skipped: set[str] = set()  # the topics whose screening met an error tonight: no order for them tonight
+        self.errors = 0  # errors from the AI since the last exercise accepted
 
     def late(self) -> bool:
         return self.clock().astimezone(UTC).date() != self.day
@@ -276,6 +293,8 @@ class _Night:
                     return LATE
                 await self._renew()
                 await self._continue(waiting, content)
+                if self.errors >= ERRORS_IN_ROW:
+                    return self._too_many_errors()
             while True:
                 if self.late():
                     return LATE
@@ -285,8 +304,10 @@ class _Night:
                     return FINISHED
                 if pair.topic.verdict is None:
                     await self._screen(pair.topic)
-                    continue
-                await self._order(pair, content)
+                else:
+                    await self._order(pair, content)
+                if self.errors >= ERRORS_IN_ROW:
+                    return self._too_many_errors()
         except BudgetReached as reached:
             log.info("night %s: %s", self.run, reached)
             return BUDGET
@@ -294,6 +315,10 @@ class _Night:
             return QUOTA
         except _Late:
             return LATE
+
+    def _too_many_errors(self) -> str:
+        log.error("night %s: %d errors from the AI with no exercise accepted between them", self.run, self.errors)
+        return ERROR
 
     async def end(self, ended: str) -> None:
         """Log the report and store it with ``ended``. A report that cannot be built is stored as none; a failure to
@@ -372,14 +397,20 @@ class _Night:
             known = await topics(conn, {key for key, _ in learners_of})
             retired = await retired_pairs(conn)
             nights = await pair_nights(conn, self.run)
+            failing = await failing_pairs(conn, COOL_AFTER)
             wanted = [(learner, key, theme) for (key, theme), ids in learners_of.items() for learner in ids]
             counts = await unseen(conn, wanted)
+        now = self.clock()
         ranked = []
         for (key, theme_id), ids in learners_of.items():
             topic = known.get(key)
-            if topic is None or topic.verdict == REJECTED or not quoted_text(topic.text) or (key, theme_id) in retired:
+            if topic is None or topic.verdict == REJECTED or not quoted_text(topic.text) or key in self.skipped:
                 continue
+            if (key, theme_id) in retired or now < failing.get((key, theme_id), now - COOLDOWN) + COOLDOWN:
+                continue  # retired, or cooling down after its last orders all failed
             night = nights.get((key, theme_id), PairNight(0, 0, 0))
+            if night.tonight >= MOST_TONIGHT:
+                continue
             need = min(counts.get((learner, key, theme_id), 0) for learner in ids) + night.failed
             if need < ENOUGH:
                 ranked.append(((need, night.tonight, key, theme_id), _Pair(key, theme_id, topic)))
@@ -388,10 +419,30 @@ class _Night:
     async def _screen(self, topic: Topic) -> None:
         """Screen ``topic`` once, through the meter, and store its verdict; its text and the reason are never
         logged."""
-        verdict, _ = await screen_topic(self.meter, topic.text)
+        try:
+            verdict, _ = await screen_topic(self.meter, topic.text)
+        except AiError as error:
+            if isinstance(error, AiOutOfQuota):
+                raise
+            await self._screen_failed(topic, error)
+            return
         async with self.pool.connection() as conn:
             await record_screening(conn, topic.key, verdict.ok, verdict.medical, verdict.why, self.run, self.clock())
         log.info("night %s: the topic %s was screened: %s", self.run, topic.key, OK if verdict.ok else REJECTED)
+
+    async def _screen_failed(self, topic: Topic, error: AiError) -> None:
+        """Count the error on ``topic``, which is skipped for the rest of the night, and rejected at its third."""
+        async with self.pool.connection() as conn:
+            count = await record_screen_error(conn, topic.key, self.run, self.clock())
+        self.skipped.add(topic.key)
+        self.errors += 1
+        log.warning(
+            "night %s: the screening of the topic %s met an error, %s (%d so far)",
+            self.run,
+            topic.key,
+            type(error).__name__,
+            count,
+        )
 
     async def _order(self, pair: _Pair, content: Content) -> None:
         """Finish the pair's oldest open order of a night, or deal it a new one when the pools can pay for an
@@ -426,7 +477,8 @@ class _Night:
 
     async def _write(self, run: str, stored: StoredOrder, order: Order, info: ThemeInfo, content: Content) -> None:
         """Fulfil ``stored``, an open order of ``run`` whose ``order`` names its topic, as the pilot does: each attempt
-        stored as it ends, an accepted exercise with the order's closing, an unfit one with its closing as unfit."""
+        stored as it ends, an accepted exercise with the order's closing, an unfit one with its closing as unfit, and
+        one an error from the AI cut off with its closing as flagged, counted among the night's errors in a row."""
         try:
             notes_serving(order, info)
             quoted_topic(order)
@@ -437,9 +489,9 @@ class _Night:
         if stored.attempts:
             async with self.pool.connection() as conn:
                 last = await last_attempt(conn, stored.id)
-        if last is not None and last.faults == (UNFIT,):  # an unfit order is closed, never continued
+        if last is not None and last.faults in ((UNFIT,), (AI_ERROR,)):  # such an order is closed, never continued
             async with self.pool.connection() as conn:
-                await close_order(conn, stored.id, None, unfit=True)
+                await close_order(conn, stored.id, None, unfit=last.faults == (UNFIT,))
             return
         told = Lesson((), None) if last is None else lesson(order, last)
         async with self.pool.connection() as conn:
@@ -448,19 +500,29 @@ class _Night:
         avoid = [
             stock_text(each.kind, each.sentence, each.full_sentence) for each in stocked if each.kind is order.kind
         ]
-        result = await fulfil(
-            _Gate(self, attempt_calls(order)),
-            order,
-            info,
-            taken,
-            random.Random(f"{self.seed}:{stored.id}").getrandbits(64),
-            done=stored.attempts,
-            avoid=tuple(avoid[:AVOID_MOST]),
-            feedback=told.feedback,
-            previous=told.previous,
-            on_attempt=partial(self._store, run, stored, order, info, content.tmap.families),
-        )
-        if result.draft is None and not result.unfit:
+        gate = _Gate(self, attempt_calls(order))
+        try:
+            result = await fulfil(
+                gate,
+                order,
+                info,
+                taken,
+                random.Random(f"{self.seed}:{stored.id}").getrandbits(64),
+                done=stored.attempts,
+                avoid=tuple(avoid[:AVOID_MOST]),
+                feedback=told.feedback,
+                previous=told.previous,
+                on_attempt=partial(self._store, run, stored, order, info, content.tmap.families),
+                errors_end_order=True,
+            )
+        finally:
+            gate.release()
+        if result.error:
+            self.errors += 1
+            log.warning("night %s: order %d flagged: an error from the AI ended it", self.run, stored.id)
+        elif result.draft is not None:
+            self.errors = 0
+        elif not result.unfit:
             async with self.pool.connection() as conn:
                 await close_order(conn, stored.id, None)
             log.info("night %s: order %d flagged", self.run, stored.id)
@@ -475,12 +537,12 @@ class _Night:
         attempt: Attempt,
     ) -> None:
         """Store ``attempt`` at ``stored``, and in the same transaction what becomes of the order: closed as unfit,
-        or done with its exercise."""
+        flagged when an error from the AI cut the attempt off, or done with its exercise."""
         now = self.clock()
         async with self.pool.connection() as conn, conn.transaction():
             await record_attempt(conn, stored.id, attempt, now)
-            if attempt.faults == (UNFIT,):
-                await close_order(conn, stored.id, None, unfit=True)
+            if attempt.faults in ((UNFIT,), (AI_ERROR,)):
+                await close_order(conn, stored.id, None, unfit=attempt.faults == (UNFIT,))
             elif attempt.accepted:
                 assert attempt.draft is not None, "an accepted attempt has its draft"
                 exercise = to_exercise(order, attempt.draft, info, f"ai-{run}-{stored.id}", self.seed + stored.id)
@@ -498,21 +560,31 @@ class _Night:
 
 class _Gate:
     """The night's meter as the attempts at one order see it: a writer's call opens an attempt, so it starts only
-    before midnight UTC and when the pools can pay for every call the attempt may make (``attempt_calls``)."""
+    before midnight UTC and when the pools can pay for every call the attempt may make (``attempt_calls``). Their
+    reserves are then held for the attempt's calls until the next attempt opens or the gate is released, so that no
+    check is refused for want of tokens once its draft was paid for."""
 
     def __init__(self, night: _Night, calls: Mapping[Step, int]) -> None:
         self.night = night
         self.calls = calls
+        self.held: Hold | None = None
 
     def model_for(self, step: Step) -> str:
         return self.night.meter.model_for(step)
 
     async def ask(self, step: Step, instructions: str, prompt: str, schema: type[T]) -> Reply[T]:
         if step is Step.WRITE:
+            self.release()  # the attempt before, if any, has ended
             if self.night.late():
                 raise _Late
-            self.night.meter.afford(self.calls, "an attempt")
-        return await self.night.meter.ask(step, instructions, prompt, schema)
+            self.held = self.night.meter.hold(self.calls, "an attempt")
+        return await self.night.meter.ask(step, instructions, prompt, schema, held=self.held)
+
+    def release(self) -> None:
+        """Free what the attempt in hand did not use."""
+        if self.held is not None:
+            self.held.release()
+            self.held = None
 
 
 def _writable_themes(content: Content) -> dict[str, ThemeInfo]:
@@ -674,6 +746,9 @@ def _client(settings: Settings, make: Callable[..., Ai]) -> Ai:
         writer_model=settings.ai_writer_model,
         checker_model=settings.ai_checker_model,
         write_effort=settings.ai_write_effort or EFFORT[Step.WRITE],
+        timeout=WRITE_TIMEOUT,
+        check_timeout=CHECK_TIMEOUT,
+        max_retries=0,
     )
 
 

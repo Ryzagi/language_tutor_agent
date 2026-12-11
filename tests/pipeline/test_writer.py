@@ -9,9 +9,11 @@ from coach.ai.api import AiError, AiRefused, Reply, Step, Usage
 from coach.content.model import INTERESTS, Contrast, ExerciseKind, ThemeInfo
 from coach.content.topics import OwnTopic, quoted_text, topic_key
 from coach.engine.levels import Level
+from coach.pipeline import screen
 from coach.pipeline.candidate import GAP, CandidateDraft, OptionDraft
 from coach.pipeline.free_checks import CODES, LIMITS
 from coach.pipeline.orders import Order
+from coach.pipeline.screen import SCREEN_INSTRUCTIONS
 from coach.pipeline.writer import (
     BOTH_FINE_RULE,
     EVERYDAY_LINE,
@@ -19,6 +21,8 @@ from coach.pipeline.writer import (
     INTEREST_BRIEF,
     KIND_RULES,
     MEDICAL_RULE,
+    NOT_FOR_TEENAGERS,
+    OWN_TOPIC_LIMITS,
     OWN_TOPIC_LINE,
     REAL_NAMES_RULE,
     REFUSED,
@@ -489,7 +493,17 @@ def test_an_own_topic_is_briefed_by_the_approved_line_and_by_no_built_in_interes
     assert not any(f"Interest: {brief}." in prompt for brief in INTEREST_BRIEF.values())
     assert EVERYDAY_LINE not in lines and MEDICAL_RULE not in prompt  # B1, and not medical
     built_in = write_prompt(order_for(info, kind), info).splitlines()
-    assert [line for line in lines if line not in built_in] == [OWN_TOPIC_LINE.format(topic="Dota 2")]
+    assert [line for line in lines if line not in built_in] == [OWN_TOPIC_LINE.format(topic="Dota 2"), OWN_TOPIC_LIMITS]
+    assert NOT_FOR_TEENAGERS not in "\n".join(built_in)  # a built-in interest has no such line
+
+
+def test_an_own_topic_keeps_out_what_the_screening_keeps_out_for_teenagers():
+    assert OWN_TOPIC_LIMITS == (
+        "Whatever the topic, the exercise does not bring in current politics, war, religion, gambling, alcohol or"
+        " drugs: the learners include teenagers."
+    )
+    assert NOT_FOR_TEENAGERS in OWN_TOPIC_LIMITS and NOT_FOR_TEENAGERS in SCREEN_INSTRUCTIONS
+    assert vars(screen)["NOT_FOR_TEENAGERS"] is NOT_FOR_TEENAGERS  # one constant, imported, not a copy
 
 
 def test_an_own_topic_shows_its_everyday_side_up_to_a2_and_a_medical_one_the_medical_rule(content):
@@ -498,8 +512,9 @@ def test_an_own_topic_shows_its_everyday_side_up_to_a2_and_a_medical_one_the_med
         assert (EVERYDAY_LINE in write_prompt(own_order(info, own("Dota 2")), info).splitlines()) is everyday, level
     info = info_with_notes(content, THEME)
     line = OWN_TOPIC_LINE.format(topic="стоматология")
-    assert interest_lines(own_order(info, own("стоматология", medical=True)), Level.B1) == [line, MEDICAL_RULE]
-    assert interest_lines(own_order(info, own("стоматология")), Level.A1) == [line, EVERYDAY_LINE]
+    medical = interest_lines(own_order(info, own("стоматология", medical=True)), Level.B1)
+    assert medical == [line, OWN_TOPIC_LIMITS, MEDICAL_RULE]
+    assert interest_lines(own_order(info, own("стоматология")), Level.A1) == [line, OWN_TOPIC_LIMITS, EVERYDAY_LINE]
 
 
 def test_a_built_in_interest_is_briefed_as_it_always_was(content):

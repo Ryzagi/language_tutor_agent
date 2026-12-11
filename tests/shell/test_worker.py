@@ -5,6 +5,7 @@ from datetime import UTC, datetime, time, timedelta
 import pytest
 
 import coach.worker.main as worker_main
+import coach.worker.tick as tick_module
 from coach.content.topics import normalise_topic, quoted_text, topic_key
 from coach.engine.levels import Level
 from coach.engine.notebook import Streak
@@ -101,9 +102,25 @@ async def test_a_rejected_topic_is_told_once_after_the_days_question(pool, conte
     assert await tick(pool, contents, B1 + DAY) == replace(NOTHING, advanced=1, questions=1)  # the next day: none
     question, notice, again = await queued(pool, lr.id)
     assert (question["kind"], notice["kind"], again["kind"]) == ("question", "notice", "question")
-    assert list(notice["sends"]) == [Send(Screen(texts_ru.TOPIC_REJECTED.format(topic="Казино &amp; покер")))]
+    # in his own spelling, as a prompt would quote it and HTML-escaped; not that of whoever typed the topic first
+    assert list(notice["sends"]) == [Send(Screen(texts_ru.TOPIC_REJECTED.format(topic="казино &amp; ПОКЕР")))]
     assert (notice["learner_day"], notice["due_at"], notice["expires_at"]) == (2, B1, B1 + DAY)
     assert await notices_told(pool, lr.id) == [(topic_key(REJECTED_TOPIC), B1)]
+
+
+async def test_a_failure_of_the_rejection_notice_never_takes_his_question_with_it(
+    pool, content, contents, monkeypatch, caplog
+):
+    lr = await make_learner(pool, content, notified_day=1, interests=["custom"], custom_interest=REJECTED_TOPIC)
+    await store_topic(pool, REJECTED_TOPIC, "rejected")
+
+    async def broken(tx):
+        await tx.conn.execute("select 1 / 0")  # fails inside the learner's transaction
+
+    monkeypatch.setattr(tick_module, "untold_rejection", broken)
+    assert await tick(pool, contents, B1) == replace(NOTHING, advanced=1, questions=1)
+    assert [row["kind"] for row in await queued(pool, lr.id)] == ["question"]  # committed, without the notice
+    assert "could not be read, DivisionByZero" in caplog.text
 
 
 @pytest.mark.parametrize("verdict", ["ok", None, "no row"])

@@ -250,10 +250,13 @@ written at night. The code is `src/coach/pipeline/night.py`.
   large models (such as `gpt-5.4`), one far larger for the small ones (such as `gpt-5.4-mini`). The writer's calls
   draw on the writer model's pool, limited by `COACH_NIGHT_TOKENS`; the screening and the checks draw on the checker
   model's, limited by `COACH_NIGHT_CHECK_TOKENS`. With one model for both, every call counts against
-  `COACH_NIGHT_TOKENS` and the second setting is not used. No call starts that could cross its pool's limit (each
-  call keeps its reserve free, as the pilot's `--max-tokens` does), and no attempt (a writer's draft with all its
-  checks) starts unless both pools can pay for every call it may make: no draft is paid for without its checks. The
-  OpenAI project's own limit stays the real stop.
+  `COACH_NIGHT_TOKENS` and the second setting is not used (so its 0 does not turn the night off). No call starts that
+  could cross its pool's limit (each call keeps its reserve free, as the pilot's `--max-tokens` does), and no attempt
+  (a writer's draft with all its checks) starts unless both pools can pay for every call it may make; the attempt then
+  holds those reserves to its end, so no check is refused once its draft was paid for. The OpenAI project's own limit
+  stays the real stop. Keep the checks on the writer's model until the calibration (above) has shown that a small one
+  catches what it catches. The night's client makes no retry and waits at most 300 seconds for a writer's answer and
+  180 for a check's, so a hung call is not sent again unseen.
 - **When.** The worker starts the night at 00:10 UTC or after, once per UTC date, beside its ticks, which it never
   stops. The night of a date is the run `night-YYYYMMDD`: its orders, attempts and spend are stored under that name,
   and `coach.night_run` holds its lease, how it ended and its report. One process writes at a time: another start
@@ -264,18 +267,27 @@ written at night. The code is `src/coach/pipeline/night.py`.
   least once in the last 3 days. Learners whose topics are the same once case, spaces and end punctuation are set
   aside share one topic, and its exercises. Each topic is screened once, by the checker model, before its first order:
   a rejected topic (such as gambling, politics, a private person, or instructions to the model) gets no exercise, and
-  the learner is told once. A learner's text reaches a prompt only cleaned and quoted as data, at most 40 characters.
+  the learner is told once, in his own spelling. A learner's text reaches a prompt only cleaned and quoted as data, at
+  most 40 characters. When the last learner who has a topic deletes his data, the topic keeps its key (its exercises
+  are stored under it) and its verdict, but loses what he typed, until someone types it again.
 - **What.** Orders go one at a time to the pair of topic and active theme with the least unseen stock (the fewest
-  exercises one of its learners has not seen, plus the pair's orders that failed tonight); a pair with 10 gets none.
-  The theme must be live, with writer notes and no `UNSETTLED` doubt: the night never drafts or audits notes. The
-  writer may answer that an order is unfit (the topic does not fit, or its mistakes cannot all be wrong in one natural
-  sentence): that order is closed as `unfit` after that one call, and a pair with two unfit orders gets no more. An
-  accepted exercise joins the stock at once, with the topic's key as its interest, and is served only to learners whose
-  topic has that key, on their topic's turn. A learner gets whatever was accepted for his topic: no minimum.
+  exercises one of its learners has not seen, plus the pair's orders that failed tonight); a pair with 10 gets none,
+  and no pair gets more than 3 orders a night. The theme must be live, with writer notes and no `UNSETTLED` doubt: the
+  night never drafts or audits notes. The writer may answer that an order is unfit (the topic does not fit, or its
+  mistakes cannot all be wrong in one natural sentence): that order is closed as `unfit` after that one call, and a
+  pair with two unfit orders gets no more. A pair whose last 3 orders, over all nights, all closed without an exercise
+  gets none for 7 days after the last of them. Whatever the topic, the writer is told not to bring in current
+  politics, war, religion, gambling, alcohol or drugs, and the safety check holds it to that. An accepted exercise
+  joins the stock at once, with the topic's key as its interest, and is served only to learners whose topic has that
+  key, on their topic's turn. A learner gets whatever was accepted for his topic: no minimum.
+- **Errors from OpenAI** (a request it refuses, a server error, a timeout) cost one pair, not the night: a screening
+  that meets one is counted on the topic, which is skipped until the next night and rejected (reason `error`) at its
+  third; a writer's or a check's ends its order as flagged, its attempt stored with the fault `error`, and the night
+  goes on with the next pair. Three such errors with no exercise accepted between them end the night as `error`.
 - **How a night ends**: `finished` (no pair needs an exercise), `budget` (a pool cannot pay for the next call or
   attempt; the log names the pool), `quota` (OpenAI says the quota is used up), `late` (the UTC date changed: no
-  attempt starts after midnight) or `error` (anything else; logged by the error's class only, since its text may hold
-  a key or a learner's text). Each end logs the night's report (by theme, kind and topic, with each pool's spend and
+  attempt starts after midnight) or `error` (three errors from OpenAI in a row, or anything else, such as the
+  database; logged by the error's class only, since its text may hold a key or a learner's text). Each end logs the night's report (by theme, kind and topic, with each pool's spend and
   limit) and stores it as JSON in `coach.night_run`. A night that failed before it could end (the database could not be
   reached) is tried again 5 minutes later.
 - `python -m coach.pipeline.night [--allow-remote]` runs tonight's night once, by hand, with the same settings, and

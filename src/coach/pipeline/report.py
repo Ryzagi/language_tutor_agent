@@ -17,6 +17,7 @@ from typing import Any
 from coach.ai.api import Step, Usage
 from coach.content.model import INTERESTS, Content, ExerciseKind, ThemeInfo
 from coach.pipeline.free_checks import CODES
+from coach.pipeline.run import AI_ERROR
 from coach.pipeline.writer import REFUSED, UNFIT
 from coach.store.content import load_content
 from coach.store.db import Conn
@@ -29,7 +30,13 @@ NOTES_STEPS = frozenset({Step.DRAFT, Step.AUDIT})  # drafting, auditing and revi
 _FREE = "free:"  # put before a free check's fault code, where the failures are counted
 # the checks' names, in the order an attempt meets them
 _PAID_CHECKS = ("sense", "solve", "pairwise", "explain", "safety")
-_FAILURES = (*(_FREE + code for code in CODES), *_PAID_CHECKS, REFUSED, UNFIT)  # the order failures are listed in
+_FAILURES = (
+    *(_FREE + code for code in CODES),
+    *_PAID_CHECKS,
+    REFUSED,
+    UNFIT,
+    AI_ERROR,
+)  # the order failures are listed in
 _STEPS = tuple(step.value for step in Step)  # the order steps are listed in: that of a run
 _KINDS = tuple(kind.value for kind in ExerciseKind)  # the order kinds are listed in
 _OWN = frozenset(step.value for step in OWN_STEPS)
@@ -68,7 +75,7 @@ class ThemeLine:
     flagged: int  # orders closed without an exercise: flagged, or ended by the writer's "unfit"
     open: int  # orders not finished yet
     attempts: int  # at all the theme's orders
-    # "free:<code>", "sense", "solve", "pairwise", "explain", "safety", "refused", "unfit" -> failed attempts
+    # "free:<code>", "sense", "solve", "pairwise", "explain", "safety", "refused", "unfit", "error" -> failed attempts
     failures: Mapping[str, int]
     doubts: int  # the audit's doubts about the theme's notes
     notes: bool  # the theme has writer notes
@@ -415,9 +422,9 @@ def _map_place(info: ThemeInfo) -> tuple[int, int, str]:
 def _failed_on(faults: Sequence[str], verdicts: Sequence[Mapping[str, Any]]) -> list[str]:
     """What failed an attempt stored with ``faults`` and ``verdicts`` (``{check, passed, detail}``), as the failures
     are counted: ``refused`` for the writer's refusal, ``unfit`` for the writer's answer that the topic does not fit,
-    each free fault's code, or the paid check whose verdict failed it, ``refused`` when that check refused. An attempt
-    with neither counts nowhere."""
-    if list(faults) in ([REFUSED], [UNFIT]):
+    ``error`` for an error from the AI that cut the attempt off (the night's), each free fault's code, or the paid check
+    whose verdict failed it, ``refused`` when that check refused. An attempt with neither counts nowhere."""
+    if list(faults) in ([REFUSED], [UNFIT], [AI_ERROR]):
         return list(faults)
     if faults:
         return [_FREE + code for code in faults]
