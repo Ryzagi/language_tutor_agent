@@ -665,33 +665,33 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": true,
-   "sentence": "Pavel can't log in again. He's at his desk. Can you help ___?",
-   "full": "Pavel can't log in again. He's at his desk. Can you help him?",
+   "sentence": "I can't get online here. Tell ___ the Wi-Fi password, please.",
+   "full": "I can't get online here. Tell me the Wi-Fi password, please.",
    "options": [
     {
-     "text": "he",
+     "text": "I",
      "right": false,
      "tag": "subject-for-object",
-     "ru": "He верно перед глаголом, как в He's at his desk. После help нужна форма him.",
-     "en": "He is right before a verb, as in He's at his desk. After help, use him."
+     "ru": "I верно перед глаголом, как в I can't get online. После tell нужна форма me.",
+     "en": "I is right before a verb, as in I can't get online. After tell, use me."
     },
     {
-     "text": "him",
+     "text": "me",
      "right": true,
      "tag": null,
-     "ru": "В He's at his desk он подлежащее, а после help нужна форма him: help him.",
-     "en": "In He's at his desk he is the subject, but after help we use him: help him."
+     "ru": "В I can't get online I подлежащее, а после tell нужна форма me: tell me the password.",
+     "en": "In I can't get online, I is the subject, but after tell we use me: tell me the password."
     },
     {
-     "text": "to him",
+     "text": "to me",
      "right": false,
      "tag": "dative-to",
-     "ru": "После help to не ставят, хотя по-русски «помоги ему»: help him.",
-     "en": "No to goes after help, even with Russian «помоги ему»: help him."
+     "ru": "«Скажи мне» по-русски «кому?», но tell берёт me без to: tell me.",
+     "en": "«Скажи мне» answers «to whom?» in Russian, but tell takes me with no to: tell me."
     }
    ],
-   "translation_ru": "Павел опять не может войти в систему. Он у себя за столом. Можешь ему помочь?",
-   "gloss": "log in — войти в систему"
+   "translation_ru": "Я не могу тут выйти в интернет. Скажи мне, пожалуйста, пароль от вайфая.",
+   "gloss": null
   },
   {
    "theme": "a1-object-pronouns",
@@ -797,29 +797,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Sorry, this is ___ seat. That's his bag.",
+   "sentence": "Sorry, this is ___. That's his bag.",
    "full": "Sorry, this is Kostya's seat. That's his bag.",
    "options": [
     {
-     "text": "Kostya's",
+     "text": "Kostya's seat",
      "right": true,
      "tag": null,
-     "ru": "Чьё место, показывает 's после имени: Kostya's seat, место Кости.",
-     "en": "The 's after the name shows whose seat it is: Kostya's seat."
+     "ru": "Чьё место, показывает имя с 's перед вещью: Kostya's seat, место Кости.",
+     "en": "The name with 's before the thing shows whose seat it is: Kostya's seat."
     },
     {
-     "text": "Kostya",
+     "text": "the seat of Kostya",
+     "right": false,
+     "tag": "of-for-s",
+     "ru": "По-русски хозяин стоит после: «место Кости». По-английски он стоит первым, с 's: Kostya's seat.",
+     "en": "In Russian the owner comes last: «место Кости». In English the owner comes first, with 's: Kostya's seat."
+    },
+    {
+     "text": "Kostya seat",
      "right": false,
      "tag": "possessive-s-omitted",
      "ru": "Имя без 's не говорит, чьё это место. Нужно Kostya's seat.",
      "en": "A name without 's does not say whose seat it is. It must be Kostya's seat."
-    },
-    {
-     "text": "the Kostya's",
-     "right": false,
-     "tag": "the-before-name-s",
-     "ru": "Перед именем с 's не ставят the: 's уже показывает, чьё место.",
-     "en": "No the before a name with 's: the 's already shows whose seat it is."
     }
    ],
    "translation_ru": "Извините, это место Кости. Это его сумка.",
@@ -838,7 +838,7 @@
      "right": false,
      "tag": "of-for-s",
      "ru": "В «куртка Диего» хозяин стоит после вещи, и его тянет перевести через of. Но о вещи человека говорят Diego's jacket.",
-     "en": "In «куртка Диего» the owner comes after the thing, which pulls toward of. But a person's thing is Diego's jacket."
+     "en": "In «куртка Диего» the owner comes after the thing, which pulls toward of. But for a person's thing, English says Diego's jacket."
     },
     {
      "text": "Is this Diego's jacket?",
@@ -871,7 +871,7 @@
      "right": false,
      "tag": "of-for-s",
      "ru": "«Велосипед Игоря» не переводят через of: о вещи человека говорят Igor's bike.",
-     "en": "«Велосипед Игоря» is not said with of: a person's thing is Igor's bike."
+     "en": "«Велосипед Игоря» is not said with of: for a person's thing, English says Igor's bike."
     },
     {
      "text": "Igor bike",
@@ -904,7 +904,7 @@
      "right": false,
      "tag": "of-for-s",
      "ru": "О вещи человека не говорят the cup of Kenji: хозяин с 's идёт первым, Kenji's cup.",
-     "en": "A person's thing is not the cup of Kenji: the owner with 's comes first, Kenji's cup."
+     "en": "For a person's thing, English does not say the cup of Kenji: the owner with 's comes first, Kenji's cup."
     },
     {
      "text": "No, that's Kenji's cup.",
@@ -929,25 +929,25 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "The new printer is in ___ office.",
+   "sentence": "The new printer is in ___.",
    "full": "The new printer is in Sergey's office.",
    "options": [
     {
-     "text": "Sergey's",
+     "text": "Sergey's office",
      "right": true,
      "tag": null,
      "ru": "Кабинет Сергея: Sergey's office, имя с 's перед словом office.",
      "en": "Sergey's office: the name with 's before the word office."
     },
     {
-     "text": "Sergey",
+     "text": "the office of Sergey",
      "right": false,
-     "tag": "possessive-s-omitted",
-     "ru": "Sergey office без 's не говорит, что кабинет его. Нужно Sergey's office.",
-     "en": "Sergey office without 's does not say the office is his. It must be Sergey's office."
+     "tag": "of-for-s",
+     "ru": "«Кабинет Сергея» не переводят через of: о кабинете человека говорят Sergey's office.",
+     "en": "«Кабинет Сергея» is not said with of: for a person's office, English says Sergey's office."
     },
     {
-     "text": "the Sergey's",
+     "text": "the Sergey's office",
      "right": false,
      "tag": "the-before-name-s",
      "ru": "The перед Sergey's лишний: имя с 's уже делает предмет определённым.",
@@ -1043,7 +1043,7 @@
      "right": false,
      "tag": "of-for-s",
      "ru": "«Лекарство моей мамы» тянет к of, но о вещи человека говорят my mum's medicine.",
-     "en": "«Лекарство моей мамы» pulls toward of, but a person's thing is my mum's medicine."
+     "en": "«Лекарство моей мамы» pulls toward of, but for a person's thing, English says my mum's medicine."
     },
     {
      "text": "Hi! I'm here for my mum medicine.",
@@ -1053,7 +1053,7 @@
      "en": "Without 's you cannot see whose medicine it is: it must be my mum's medicine."
     }
    ],
-   "translation_ru": "— Здравствуйте! Чем могу помочь? — Здравствуйте! Я за лекарством моей мамы.",
+   "translation_ru": "— Здравствуйте! Чем могу помочь? — Здравствуйте! Я за маминым лекарством.",
    "gloss": null
   },
   {
@@ -1069,7 +1069,7 @@
      "right": false,
      "tag": "of-for-s",
      "ru": "О машине человека не говорят the car of Emma: нужно Emma's car.",
-     "en": "A person's car is not the car of Emma: it is Emma's car."
+     "en": "For a person's car, English does not say the car of Emma: it is Emma's car."
     },
     {
      "text": "the Emma's car",
@@ -1127,29 +1127,29 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "You can sit at ___ desk today. She's on holiday.",
+   "sentence": "You can sit at ___ today. She's on holiday.",
    "full": "You can sit at Dana's desk today. She's on holiday.",
    "options": [
     {
-     "text": "Dana's",
-     "right": true,
-     "tag": null,
-     "ru": "Стол Даны: Dana's desk, 's после имени.",
-     "en": "Dana's desk: 's after the name."
-    },
-    {
-     "text": "Dana",
+     "text": "the desk of Dana",
      "right": false,
-     "tag": "possessive-s-omitted",
-     "ru": "Без 's Dana desk не говорит, чей стол. Нужно Dana's desk.",
-     "en": "Without 's, Dana desk does not say whose desk it is. It must be Dana's desk."
+     "tag": "of-for-s",
+     "ru": "О столе человека не говорят the desk of Dana: говорят Dana's desk.",
+     "en": "For a person's desk, English does not say the desk of Dana: it says Dana's desk."
     },
     {
-     "text": "the Dana's",
+     "text": "the Dana's desk",
      "right": false,
      "tag": "the-before-name-s",
      "ru": "Перед именем с 's артикль не нужен: at Dana's desk, без the.",
      "en": "A name with 's takes no article: at Dana's desk, no the."
+    },
+    {
+     "text": "Dana's desk",
+     "right": true,
+     "tag": null,
+     "ru": "Стол Даны: Dana's desk, 's после имени.",
+     "en": "Dana's desk: 's after the name."
     }
    ],
    "translation_ru": "Сегодня можешь сесть за стол Даны. Она в отпуске.",
@@ -1193,29 +1193,29 @@
    "kind": "fill_gap",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Party at ___ flat on Saturday! Can you come?",
+   "sentence": "Party at ___ on Saturday! Can you come?",
    "full": "Party at Zhenya's flat on Saturday! Can you come?",
    "options": [
     {
-     "text": "Zhenya",
+     "text": "Zhenya flat",
      "right": false,
      "tag": "possessive-s-omitted",
      "ru": "Zhenya flat без 's не значит «квартира Жени». Нужно Zhenya's flat.",
      "en": "Zhenya flat without 's does not mean the flat is Zhenya's. It must be Zhenya's flat."
     },
     {
-     "text": "Zhenya's",
+     "text": "Zhenya's flat",
      "right": true,
      "tag": null,
      "ru": "Квартира Жени: Zhenya's flat, 's после имени.",
      "en": "Zhenya's flat: 's after the name."
     },
     {
-     "text": "the Zhenya's",
+     "text": "the flat of Zhenya",
      "right": false,
-     "tag": "the-before-name-s",
-     "ru": "The перед Zhenya's лишний: с именем и 's артикля нет.",
-     "en": "The is extra before Zhenya's: a name with 's has no article."
+     "tag": "of-for-s",
+     "ru": "«В квартире Жени» тянет к of, но о квартире человека говорят Zhenya's flat.",
+     "en": "«В квартире Жени» pulls toward of, but for a person's flat, English says Zhenya's flat."
     }
    ],
    "translation_ru": "Вечеринка в квартире Жени в субботу! Придёшь?",
@@ -1234,7 +1234,7 @@
      "right": false,
      "tag": "of-for-s",
      "ru": "«На телефоне брата» тянет к of, но о вещи человека говорят my brother's phone.",
-     "en": "«На телефоне брата» pulls toward of, but a person's thing is my brother's phone."
+     "en": "«На телефоне брата» pulls toward of, but for a person's thing, English says my brother's phone."
     },
     {
      "text": "Sorry, they're on my brother phone.",
@@ -1307,7 +1307,7 @@
      "right": false,
      "tag": "of-for-s",
      "ru": "Русское «ноутбук Тимура» тянет к of, но о вещи человека говорят Timur's laptop.",
-     "en": "Russian «ноутбук Тимура» pulls toward of, but a person's thing is Timur's laptop."
+     "en": "Russian «ноутбук Тимура» pulls toward of, but for a person's thing, English says Timur's laptop."
     },
     {
      "text": "Timur laptop is broken again.",
@@ -1395,11 +1395,11 @@
    "full": "Oh, Vitya's cat is here again!",
    "options": [
     {
-     "text": "Oh, the cat of Vitya is here again!",
+     "text": "Oh, Vitya cat is here again!",
      "right": false,
-     "tag": "of-for-s",
-     "ru": "Кот человека по-английски Vitya's cat, а не the cat of Vitya.",
-     "en": "A person's cat is Vitya's cat in English, not the cat of Vitya."
+     "tag": "possessive-s-omitted",
+     "ru": "Без 's Vitya cat не говорит, чей кот. Нужно Vitya's cat.",
+     "en": "Without 's, Vitya cat does not say whose cat it is. It must be Vitya's cat."
     },
     {
      "text": "Oh, the Vitya's cat is here again!",
@@ -1464,15 +1464,15 @@
      "text": "This is a photo of the garden of Anya.",
      "right": false,
      "tag": "of-for-s",
-     "ru": "Of после photo верно, но сад Ани по-английски Anya's garden, а не the garden of Anya.",
-     "en": "Of after photo is right, but Anya's garden is not the garden of Anya."
+     "ru": "Of после photo верно, но о саде человека говорят Anya's garden, а не the garden of Anya.",
+     "en": "Of after photo is right, but for a person's garden, English says Anya's garden, not the garden of Anya."
     },
     {
      "text": "This is a photo of Anya's garden.",
      "right": true,
      "tag": null,
-     "ru": "A photo of верно: тут of идёт со словом photo. А сад человека это Anya's garden.",
-     "en": "A photo of is right: here of goes with photo. A person's garden is Anya's garden."
+     "ru": "A photo of верно: тут of идёт со словом photo. А о саде человека говорят Anya's garden.",
+     "en": "A photo of is right: here of goes with photo. For a person's garden, English says Anya's garden."
     },
     {
      "text": "This is a photo of the Anya's garden.",
@@ -1504,8 +1504,8 @@
      "text": "Thanks! It's the watch of my grandpa.",
      "right": false,
      "tag": "of-for-s",
-     "ru": "Часы человека по-английски my grandpa's watch. The watch of my grandpa так не говорят.",
-     "en": "A person's watch is my grandpa's watch. English does not say the watch of my grandpa."
+     "ru": "О часах человека говорят my grandpa's watch. The watch of my grandpa так не говорят.",
+     "en": "For a person's watch, English says my grandpa's watch. It does not say the watch of my grandpa."
     },
     {
      "text": "Thanks! It's my grandpa watch.",
