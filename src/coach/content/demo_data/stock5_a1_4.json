@@ -273,11 +273,11 @@
    "full": "My old laptop does not have a camera. I use my phone for video calls.",
    "options": [
     {
-     "text": "is not have",
+     "text": "not have",
      "right": false,
-     "tag": "be-for-do",
-     "ru": "Is not ставят перед прилагательным, существительным или местом (It is not new). Отрицание have строят через does not.",
-     "en": "Is not goes before an adjective, a noun or a place (It is not new). The negative of have takes does not."
+     "tag": "no-do",
+     "ru": "«В ноутбуке нет камеры» по-русски без помощника, но в английском перед not нужен does: does not have.",
+     "en": "Russian «в ноутбуке нет камеры» has no helper, but English needs does before not: does not have."
     },
     {
      "text": "does not has",
@@ -731,32 +731,32 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «У вас есть номер на сегодня? У нас нет брони»?",
-   "full": "Do you have a room for tonight? We don't have a booking.",
+   "sentence": "Как спросить: «Паспорт у тебя с собой? А у Маши?»",
+   "full": "Do you have your passport? Does Masha have hers?",
    "options": [
     {
-     "text": "Do you have a room for tonight? We don't have a booking.",
+     "text": "Do you have your passport? Does Masha have hers?",
      "right": true,
      "tag": null,
-     "ru": "Have ведёт себя как обычный глагол: вопрос с do (Do you have), отрицание с don't (We don't have).",
-     "en": "Have works like a normal verb: the question takes do (Do you have), the negative takes don't (We don't have)."
+     "ru": "С you вопрос строят через do (Do you have), с Masha, то есть she, через does, и после does идёт have.",
+     "en": "With you the question takes do (Do you have), with Masha, that is she, it takes does, and after does comes have."
     },
     {
-     "text": "Do you have a room for tonight? We not have a booking.",
+     "text": "Do you have your passport? Does Masha has hers?",
      "right": false,
-     "tag": "no-do",
-     "ru": "Вопрос верный, но в отрицании не хватает помощника do: нужно We don't have a booking.",
-     "en": "The question is right, but the negative lacks the helper do: it is We don't have a booking."
+     "tag": "has-after-does",
+     "ru": "Первый вопрос верный, но после does глагол без -s: Does Masha have hers? -s уже есть в does.",
+     "en": "The first question is right, but after does the verb takes no -s: Does Masha have hers? The -s is already in does."
     },
     {
-     "text": "Are you have a room for tonight? We don't have a booking.",
+     "text": "Are you have your passport? Does Masha have hers?",
      "right": false,
      "tag": "be-for-do",
-     "ru": "Are you…? ставят с прилагательным, существительным или местом (Are you open?). Есть ли что-то, спрашивают с do.",
-     "en": "Are you…? goes with an adjective, a noun or a place (Are you open?). To ask if someone has something, use do."
+     "ru": "Are you…? ставят с прилагательным, существительным или местом (Are you ready?). Есть ли что-то, спрашивают с do.",
+     "en": "Are you…? goes with an adjective, a noun or a place (Are you ready?). To ask if someone has something, use do."
     }
    ],
-   "translation_ru": "У вас есть номер на сегодня? У нас нет брони.",
+   "translation_ru": "Паспорт у тебя с собой? А у Маши?",
    "gloss": null
   },
   {
@@ -995,32 +995,32 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "We ___ our bikes in winter.",
-   "full": "We never ride our bikes in winter.",
+   "sentence": "We ___ our bikes to work in summer.",
+   "full": "We usually ride our bikes to work in summer.",
    "options": [
     {
-     "text": "never ride",
+     "text": "usually ride",
      "right": true,
      "tag": null,
-     "ru": "Never стоит перед глаголом ride, а отрицание уже внутри never, поэтому без don't.",
-     "en": "Never goes before the verb ride, and the negative is already inside never, so no don't."
+     "ru": "Usually стоит перед глаголом ride, а our bikes идут сразу после него: we usually ride our bikes.",
+     "en": "Usually goes before the verb ride, and our bikes come right after it: we usually ride our bikes."
     },
     {
-     "text": "ride never",
+     "text": "ride usually",
      "right": false,
      "tag": "frequency-adverb-after-verb",
-     "ru": "Never не ставят между ride и тем, что после него (our bikes): we never ride our bikes.",
-     "en": "Never does not go between ride and what follows it (our bikes): we never ride our bikes."
+     "ru": "Между ride и our bikes наречию не место: в английском usually идёт перед глаголом.",
+     "en": "Usually has no place between ride and our bikes: in English it goes before the verb."
     },
     {
-     "text": "never don't ride",
+     "text": "are usually ride",
      "right": false,
-     "tag": "never-with-not",
-     "ru": "В «никогда не катаемся» два отрицания, а в английском хватает never: don't лишний.",
-     "en": "Russian «никогда не катаемся» has two negatives, but in English never is enough: don't is extra."
+     "tag": "be-before-verb",
+     "ru": "Are перед ride лишний: ride — обычный глагол, и we usually ride обходится без are.",
+     "en": "Are before ride is extra: ride is a normal verb, and we usually ride needs no are."
     }
    ],
-   "translation_ru": "Зимой мы никогда не катаемся на велосипедах.",
+   "translation_ru": "Летом мы обычно ездим на работу на велосипедах.",
    "gloss": null
   },
   {
@@ -1326,31 +1326,31 @@
    "interest": "marvel_rivals",
    "contrast": false,
    "sentence": "Why does Max always play Venom?",
-   "full": "He loves tanks. He never picks healers.",
+   "full": "He's a big Venom fan. He never picks healers.",
    "options": [
     {
-     "text": "He loves tanks. He never pick healers.",
+     "text": "He's a big Venom fan. He never pick healers.",
      "right": false,
      "tag": "no-third-s",
-     "ru": "He loves — с -s, и с never так же: he never picks.",
-     "en": "He loves takes -s, and so does a verb after never: he never picks."
+     "ru": "Never стоит между he и глаголом, но -s у глагола остаётся: he never picks.",
+     "en": "Never stands between he and the verb, but the verb keeps its -s: he never picks."
     },
     {
-     "text": "He loves tanks. He never doesn't pick healers.",
+     "text": "He's a big Venom fan. He never doesn't pick healers.",
      "right": false,
      "tag": "never-with-not",
      "ru": "В английском у глагола одно отрицание: never уже есть, и doesn't к нему не добавляют. He never picks.",
      "en": "In English a verb takes one negative: never is already there, so doesn't is not added. He never picks."
     },
     {
-     "text": "He loves tanks. He never picks healers.",
+     "text": "He's a big Venom fan. He never picks healers.",
      "right": true,
      "tag": null,
-     "ru": "Never стоит перед глаголом без not, а после he — picks с -s, как и loves.",
-     "en": "Never goes before the verb with no not, and he takes picks, with -s, like loves."
+     "ru": "He, never, picks: наречие перед глаголом, без not, а у picks есть -s.",
+     "en": "He, never, picks: the adverb before the verb, no not, and picks has its -s."
     }
    ],
-   "translation_ru": "— Почему Макс всегда играет за Венома? — Он обожает танков. Он никогда не берёт хилеров.",
+   "translation_ru": "— Почему Макс всегда играет за Венома? — Он большой фанат Венома. Он никогда не берёт хилеров.",
    "gloss": "healer — хилер, герой, который лечит команду"
   },
   {
@@ -1358,8 +1358,8 @@
    "kind": "fill_gap",
    "interest": "lol",
    "contrast": false,
-   "sentence": "Dima ___ support. He only plays mid.",
-   "full": "Dima never plays support. He only plays mid.",
+   "sentence": "Dima ___ support. He only plays Yasuo.",
+   "full": "Dima never plays support. He only plays Yasuo.",
    "options": [
     {
      "text": "plays never",
@@ -1379,12 +1379,12 @@
      "text": "never play",
      "right": false,
      "tag": "no-third-s",
-     "ru": "Dima — это he, поэтому plays с -s, как в He only plays mid. Never перед глаголом -s не отменяет.",
-     "en": "Dima is he, so plays takes -s, as in He only plays mid. Never before the verb does not cancel the -s."
+     "ru": "Dima — это he, поэтому plays с -s, как в He only plays Yasuo. Never перед глаголом -s не отменяет.",
+     "en": "Dima is he, so plays takes -s, as in He only plays Yasuo. Never before the verb does not cancel the -s."
     }
    ],
-   "translation_ru": "Дима никогда не играет на саппорте. Он играет только на миде.",
-   "gloss": "mid — центральная линия на карте"
+   "translation_ru": "Дима никогда не играет на саппорте. Он играет только за Ясуо.",
+   "gloss": "support — саппорт, роль игрока, который помогает команде"
   },
   {
    "theme": "a1-frequency-adverbs",
@@ -1491,31 +1491,31 @@
    "interest": "general",
    "contrast": false,
    "sentence": "Your English is so good!",
-   "full": "Thanks! I never watch films in Russian.",
+   "full": "Thanks! I often watch films in English.",
    "options": [
     {
-     "text": "Thanks! I never watch films in Russian.",
+     "text": "Thanks! I often watch films in English.",
      "right": true,
      "tag": null,
-     "ru": "Never ставят перед основным глаголом: never watch films. Отрицание уже внутри never.",
-     "en": "Never goes before the main verb: never watch films. The negative is already inside never."
+     "ru": "Often стоит перед глаголом watch, а films сразу за ним: I often watch films.",
+     "en": "Often goes before the verb watch, and films come right after it: I often watch films."
     },
     {
-     "text": "Thanks! I watch never films in Russian.",
+     "text": "Thanks! I watch often films in English.",
      "right": false,
      "tag": "frequency-adverb-after-verb",
-     "ru": "Never не ставят между watch и films: в английском оно стоит перед глаголом, I never watch films.",
-     "en": "Never does not go between watch and films: in English it stands before the verb, I never watch films."
+     "ru": "По-русски можно «смотрю часто фильмы», а в английском often ставят перед watch: I often watch films.",
+     "en": "Russian can say «смотрю часто фильмы», but English puts often before watch: I often watch films."
     },
     {
-     "text": "Thanks! I never don't watch films in Russian.",
+     "text": "Thanks! I am often watch films in English.",
      "right": false,
-     "tag": "never-with-not",
-     "ru": "В «никогда не смотрю» два отрицания, а в английском never работает один: I never watch.",
-     "en": "Russian «никогда не смотрю» has two negatives, but in English never works alone: I never watch."
+     "tag": "be-before-verb",
+     "ru": "Am нужен перед прилагательным, как в I'm happy, но не перед обычным глаголом watch: I often watch.",
+     "en": "Am is for an adjective, as in I'm happy, but not for a normal verb like watch: I often watch."
     }
    ],
-   "translation_ru": "— У тебя такой хороший английский! — Спасибо! Я никогда не смотрю фильмы на русском.",
+   "translation_ru": "— У тебя такой хороший английский! — Спасибо! Я часто смотрю фильмы на английском.",
    "gloss": null
   },
   {
@@ -1530,8 +1530,8 @@
      "text": "Sorry, I am usually see my parents on Sundays.",
      "right": false,
      "tag": "be-before-verb",
-     "ru": "Am ставят перед прилагательным, как в Are you free?, а see — обычный глагол: I usually see, без am.",
-     "en": "Am goes before an adjective, as in Are you free?, but see is a normal verb: I usually see, with no am."
+     "ru": "Am, is и are ставят перед прилагательным, как в Are you free?, а see — обычный глагол: I usually see, без am.",
+     "en": "Am, is and are go before an adjective, as in Are you free?, but see is a normal verb: I usually see, with no am."
     },
     {
      "text": "Sorry, I see usually my parents on Sundays.",
