@@ -1326,31 +1326,31 @@
    "interest": "interviews",
    "contrast": false,
    "sentence": "Is the office in the centre? Do you have parking?",
-   "full": "No, it isn't, and yes, we do.",
+   "full": "Yes, it is, but no, we don't.",
    "options": [
     {
-     "text": "No, it isn't, and yes, we do.",
+     "text": "Yes, it is, but no, we don't.",
      "right": true,
      "tag": null,
-     "ru": "Is the office…? — отвечают с is: No, it isn't. Do you have…? — отвечают с do: yes, we do.",
-     "en": "Is the office…? is answered with is: No, it isn't. Do you have…? is answered with do: yes, we do."
+     "ru": "Is the office…? — отвечают с is и в конце не сокращают: Yes, it is. Do you have…? — отвечают с do: no, we don't.",
+     "en": "Is the office…? is answered with is, in full at the end: Yes, it is. Do you have…? is answered with do: no, we don't."
     },
     {
-     "text": "No, it doesn't, and yes, we do.",
+     "text": "Yes, it's, but no, we don't.",
      "right": false,
-     "tag": "do-for-be",
-     "ru": "Первый вопрос с is, а не с does: Is the office in the centre? Значит, No, it isn't.",
-     "en": "The first question has is, not does: Is the office in the centre? So it is No, it isn't."
+     "tag": "contraction-at-end",
+     "ru": "В конце короткого ответа is не сокращают: Yes, it is, а не Yes, it's.",
+     "en": "At the end of a short answer, is stays in full: Yes, it is, not Yes, it's."
     },
     {
-     "text": "No, it isn't, and yes, we are.",
+     "text": "Yes, it is, but no, we aren't.",
      "right": false,
      "tag": "be-for-do",
-     "ru": "Второй вопрос с do: Do you have parking? На него отвечают yes, we do, а не yes, we are.",
-     "en": "The second question has do: Do you have parking? Its answer is yes, we do, not yes, we are."
+     "ru": "Второй вопрос с do: Do you have parking? На него отвечают no, we don't, а не no, we aren't.",
+     "en": "The second question has do: Do you have parking? Its answer is no, we don't, not no, we aren't."
     }
    ],
-   "translation_ru": "— Офис в центре? У вас есть парковка? — Нет, не в центре. А парковка есть.",
+   "translation_ru": "— Офис в центре? У вас есть парковка? — Да, в центре. А парковки нет.",
    "gloss": null
   },
   {
