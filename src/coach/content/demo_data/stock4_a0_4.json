@@ -38,32 +38,32 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Вера дома с братом»?",
-   "full": "Vera is at home with her brother.",
+   "sentence": "Как сказать: «Смотри, это фото брата»?",
+   "full": "Look, this is a photo of my brother!",
    "options": [
     {
-     "text": "Vera is at home with his brother.",
+     "text": "Look, this is a photo of his brother!",
      "right": false,
      "tag": "his-her-by-thing",
-     "ru": "His — когда хозяин мужчина. Брат — он, но это брат Веры, поэтому her brother.",
-     "en": "His is for a man owner. The brother is a he, but he is Vera's brother, so her brother."
+     "ru": "His — когда хозяин другой мужчина. Брат — он, но это твой брат, поэтому my.",
+     "en": "His is for another man as the owner. The brother is a he, but he is your own brother, so my."
     },
     {
-     "text": "Vera is at home with brother.",
+     "text": "Look, this is a photo of brother!",
      "right": false,
      "tag": "possessive-omitted",
-     "ru": "По-русски «с братом» говорят без «своим», а в английском her не пропускают: with her brother.",
-     "en": "Russian says «с братом» with no «своим», but English does not leave her out: with her brother."
+     "ru": "По-русски «фото брата» говорят без «моего», а в английском my не пропускают: a photo of my brother.",
+     "en": "Russian says «фото брата» with no «моего», but English does not leave my out: a photo of my brother."
     },
     {
-     "text": "Vera is at home with her brother.",
+     "text": "Look, this is a photo of my brother!",
      "right": true,
      "tag": null,
-     "ru": "Чей брат? Веры, а она женщина, поэтому her brother. И her не пропускают, хотя по-русски просто «с братом».",
-     "en": "Whose brother? Vera's, and she is a woman, so her brother. English keeps her, though Russian says just «с братом»."
+     "ru": "Брат твой, ты говоришь о себе: I → my, поэтому my brother. И my не пропускают.",
+     "en": "He is your own brother, and you speak of yourself: I → my, so my brother. English does not leave my out."
     }
    ],
-   "translation_ru": "Вера дома с братом.",
+   "translation_ru": "Смотри, это фото брата!",
    "gloss": null
   },
   {
@@ -342,8 +342,8 @@
      "text": "No, she is in a meeting with his boss.",
      "right": false,
      "tag": "his-her-by-thing",
-     "ru": "His — когда хозяин мужчина. Начальник — он, но это начальник Лены, поэтому her boss.",
-     "en": "His is for a man owner. The boss is a he, but he is Lena's boss, so her boss."
+     "ru": "His — когда хозяин мужчина. По-русски «начальник» — он, но это начальник Лены, поэтому her boss.",
+     "en": "His is for a man owner. Russian «начальник» is masculine, but this is Lena's boss, so her boss."
     },
     {
      "text": "No, she is in a meeting with her boss.",
@@ -521,8 +521,8 @@
      "text": "Pavel and Olya are at home, and their son is at school.",
      "right": true,
      "tag": null,
-     "ru": "Хозяев двое, Павел и Оля, поэтому their son.",
-     "en": "There are two owners, Pavel and Olya, so their son."
+     "ru": "Чей сын? Павла и Оли, их двое, поэтому their son.",
+     "en": "Whose son? Pavel and Olya's: there are two of them, so their son."
     }
    ],
    "translation_ru": "Павел и Оля дома, а их сын в школе.",
@@ -632,33 +632,33 @@
    "kind": "pick_sentence",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Как сказать: «Кирилл и Дима сегодня у нас танки, а их мама — хилер»?",
-   "full": "Kirill and Dima are our tanks today, and their mum is our healer.",
+   "sentence": "Как сказать: «Света, а парень сегодня с нами? Он отлично играет за Венома»?",
+   "full": "Sveta, is your boyfriend with us today? He is a great Venom player.",
    "options": [
     {
-     "text": "Kirill and Dima are our tanks today, and her mum is our healer.",
+     "text": "Sveta, is his boyfriend with us today? He is a great Venom player.",
      "right": false,
      "tag": "his-her-by-thing",
-     "ru": "Her — когда хозяин одна женщина. Мама — она, но это мама Кирилла и Димы, поэтому their.",
-     "en": "Her is for one woman owner. The mum is a she, but she is Kirill and Dima's mum, so their."
+     "ru": "His — когда хозяин мужчина. По-русски «парень» — он, но это парень Светы, а ты говоришь с ней, поэтому your.",
+     "en": "His is for a man owner. Russian «парень» is masculine, but he is Sveta's boyfriend and you talk to her, so your."
     },
     {
-     "text": "Kirill and Dima are our tanks today, and their mum is our healer.",
+     "text": "Sveta, is your boyfriend with us today? He is a great Venom player.",
      "right": true,
      "tag": null,
-     "ru": "Чья мама? Кирилла и Димы, их двое, поэтому their mum. Мама — она, но выбирают по хозяину.",
-     "en": "Whose mum? Kirill and Dima's: there are two of them, so their mum. The mum is a she, but the owner decides."
+     "ru": "Ты спрашиваешь Свету о её парне: you → your, поэтому your boyfriend. И your не пропускают.",
+     "en": "You ask Sveta about her boyfriend: you → your, so your boyfriend. English does not leave your out."
     },
     {
-     "text": "Kirill and Dima are our tanks today, and them mum is our healer.",
+     "text": "Sveta, is boyfriend with us today? He is a great Venom player.",
      "right": false,
-     "tag": "him-for-his",
-     "ru": "Them не говорит, чья это мама: «их мама» — their mum. Русское «их» значит и them, и their.",
-     "en": "Them does not say whose: «их мама» is their mum. Russian «их» means both them and their."
+     "tag": "possessive-omitted",
+     "ru": "По-русски спрашивают «А парень с нами?» без «твой», а в английском your не пропускают: your boyfriend.",
+     "en": "Russian asks «А парень с нами?» with no «твой», but English does not leave your out: your boyfriend."
     }
    ],
-   "translation_ru": "Кирилл и Дима сегодня у нас танки, а их мама — хилер.",
-   "gloss": "tank, healer — роли: кто принимает урон и кто лечит команду"
+   "translation_ru": "Света, а парень сегодня с нами? Он отлично играет за Венома.",
+   "gloss": "Venom player — тот, кто играет за героя Venom"
   },
   {
    "theme": "a0-possessive-adjectives",
@@ -672,15 +672,15 @@
      "text": "Yes, but his wife is at work.",
      "right": true,
      "tag": null,
-     "ru": "Чья жена? Пабло, а он мужчина, поэтому his wife. И his не пропускают.",
-     "en": "Whose wife? Pablo's, and he is a man, so his wife. English does not leave his out."
+     "ru": "Чья жена? Пабло, а он мужчина, поэтому his wife. Жена — она, но выбирают по хозяину. И his не пропускают.",
+     "en": "Whose wife? Pablo's, and he is a man, so his wife. The wife is a she, but the owner decides. English keeps his."
     },
     {
-     "text": "Yes, but him wife is at work.",
+     "text": "Yes, but her wife is at work.",
      "right": false,
-     "tag": "him-for-his",
-     "ru": "Him не говорит, чья это жена: «его жена» — his wife. Русское «его» значит и him, и his.",
-     "en": "Him does not say whose: «его жена» is his wife. Russian «его» means both him and his."
+     "tag": "his-her-by-thing",
+     "ru": "Her — когда хозяин женщина. Жена — она, но это жена Пабло, поэтому his.",
+     "en": "Her is for a woman owner. The wife is a she, but she is Pablo's wife, so his."
     },
     {
      "text": "Yes, but wife is at work.",
@@ -698,32 +698,32 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Who is at the door?",
-   "full": "It's Sergey and Lida with their son.",
+   "sentence": "Good evening! Welcome!",
+   "full": "Good evening! Where is our table, please?",
    "options": [
     {
-     "text": "It's Sergey and Lida with them son.",
+     "text": "Good evening! Where is his table, please?",
      "right": false,
-     "tag": "him-for-his",
-     "ru": "Them не говорит, чей это сын: «их сын» — their son. Русское «их» значит и them, и their.",
-     "en": "Them does not say whose: «их сын» is their son. Russian «их» means both them and their."
+     "tag": "his-her-by-thing",
+     "ru": "His — когда хозяин мужчина. По-русски «столик» — он, но это ваш столик, поэтому our.",
+     "en": "His is for a man owner. Russian «столик» is masculine, but it is your group's table, so our."
     },
     {
-     "text": "It's Sergey and Lida with son.",
+     "text": "Good evening! Where is table, please?",
      "right": false,
      "tag": "possessive-omitted",
-     "ru": "По-русски «Сергей и Лида с сыном» без «своим», а в английском their не пропускают: with their son.",
-     "en": "Russian says «с сыном» with no «своим», but English does not leave their out: with their son."
+     "ru": "По-русски можно спросить «А где столик?», а в английском our не пропускают: Where is our table?",
+     "en": "Russian can ask «А где столик?», but English does not leave our out: Where is our table?"
     },
     {
-     "text": "It's Sergey and Lida with their son.",
+     "text": "Good evening! Where is our table, please?",
      "right": true,
      "tag": null,
-     "ru": "Чей сын? Сергея и Лиды, их двое, поэтому their son. И their не пропускают.",
-     "en": "Whose son? Sergey and Lida's: there are two of them, so their son. English does not leave their out."
+     "ru": "Столик для тебя и тех, кто с тобой, и ты говоришь за всех: we → our, поэтому our table.",
+     "en": "The table is for you and the people with you, and you speak for all of you: we → our, so our table."
     }
    ],
-   "translation_ru": "— Кто там? — Это Сергей и Лида с сыном.",
+   "translation_ru": "— Добрый вечер! Добро пожаловать! — Добрый вечер! Где наш столик?",
    "gloss": null
   },
   {
@@ -764,32 +764,32 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Is Nadia a teacher?",
-   "full": "Yes, and her son is a teacher too.",
+   "sentence": "Hi, Anton! How are you?",
+   "full": "Fine, thanks! How is your sister?",
    "options": [
     {
-     "text": "Yes, and her son is a teacher too.",
+     "text": "Fine, thanks! How is your sister?",
      "right": true,
      "tag": null,
-     "ru": "Чей сын? Нади, а она женщина, поэтому her son. И her не пропускают.",
-     "en": "Whose son? Nadia's, and she is a woman, so her son. English does not leave her out."
+     "ru": "Ты спрашиваешь собеседника о его сестре: you → your, поэтому your sister. И your не пропускают.",
+     "en": "You ask the person you talk to about their sister: you → your, so your sister. English does not leave your out."
     },
     {
-     "text": "Yes, and his son is a teacher too.",
+     "text": "Fine, thanks! How is her sister?",
      "right": false,
      "tag": "his-her-by-thing",
-     "ru": "His — когда хозяин мужчина. Сын — он, но это сын Нади, поэтому her son.",
-     "en": "His is for a man owner. The son is a he, but he is Nadia's son, so her son."
+     "ru": "Her — когда хозяин женщина, о которой говорят. Сестра — она, но это сестра собеседника, поэтому your.",
+     "en": "Her is for a woman owner you talk about. The sister is a she, but she is the sister of the person you talk to, so your."
     },
     {
-     "text": "Yes, and son is a teacher too.",
+     "text": "Fine, thanks! How is sister?",
      "right": false,
      "tag": "possessive-omitted",
-     "ru": "По-русски можно сказать «и сын тоже учитель», а в английском her не пропускают: her son is a teacher too.",
-     "en": "Russian can say «и сын тоже учитель», but English does not leave her out: her son is a teacher too."
+     "ru": "По-русски спрашивают просто «Как сестра?», а в английском your не пропускают: How is your sister?",
+     "en": "Russian asks just «Как сестра?», but English does not leave your out: How is your sister?"
     }
    ],
-   "translation_ru": "— Надя учитель? — Да, и сын у неё тоже учитель.",
+   "translation_ru": "— Привет, Антон! Как дела? — Хорошо, спасибо! Как сестра?",
    "gloss": null
   },
   {
@@ -1358,32 +1358,32 @@
    "kind": "pick_reply",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "Welcome to the team! Where are you from?",
-   "full": "Thank you! I'm from Belarus.",
+   "sentence": "Where are your clients from?",
+   "full": "They are from India.",
    "options": [
     {
-     "text": "Thank you! I'm from Belarus.",
+     "text": "They are from India.",
      "right": true,
      "tag": null,
-     "ru": "Чтобы сказать, откуда кто-то, нужны from и страна: I'm from Belarus — «я из Беларуси».",
-     "en": "To say where someone or something is from, use from and a country: I'm from Belarus."
+     "ru": "Чтобы сказать, откуда кто-то, нужны from и страна: They are from India — «они из Индии».",
+     "en": "To say where someone or something is from, use from and a country: They are from India."
     },
     {
-     "text": "Thank you! I from Belarus.",
+     "text": "They are from Indian.",
      "right": false,
-     "tag": "be-omitted",
-     "ru": "По-русски «Я из Беларуси» без глагола, а в английском нужен am: I'm from Belarus.",
-     "en": "Russian has no verb here, but English needs am: I'm from Belarus."
+     "tag": "nationality-after-from",
+     "ru": "Indian — национальность, «индиец», а после from ставят страну: They are from India.",
+     "en": "Indian is a nationality word, but after from comes a country: They are from India."
     },
     {
-     "text": "Thank you! I'm Belarus.",
+     "text": "They are India.",
      "right": false,
      "tag": "country-after-be",
-     "ru": "Belarus — страна, «Беларусь», а страну ставят после from: I'm from Belarus.",
-     "en": "Belarus is a country, and a country comes after from: I'm from Belarus."
+     "ru": "India — страна, «Индия», а страну ставят после from: They are from India.",
+     "en": "India is a country, and a country comes after from: They are from India."
     }
    ],
-   "translation_ru": "— Добро пожаловать в команду! Откуда ты? — Спасибо! Я из Беларуси.",
+   "translation_ru": "— Откуда ваши клиенты? — Они из Индии.",
    "gloss": null
   },
   {
@@ -1490,7 +1490,7 @@
    "kind": "pick_reply",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "Is Lúcio from Spain?",
+   "sentence": "Is Lúcio from Portugal?",
    "full": "No, he is Brazilian.",
    "options": [
     {
@@ -1515,7 +1515,7 @@
      "en": "After am, is or are with no from comes a nationality word: he is Brazilian."
     }
    ],
-   "translation_ru": "— Лусио из Испании? — Нет, он бразилец.",
+   "translation_ru": "— Лусио из Португалии? — Нет, он бразилец.",
    "gloss": null
   },
   {
