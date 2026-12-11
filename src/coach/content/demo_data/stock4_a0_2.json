@@ -38,8 +38,8 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Masha ___ at home. She is at the gym.",
-   "full": "Masha isn't at home. She is at the gym.",
+   "sentence": "Sorry, Masha ___ at home right now.",
+   "full": "Sorry, Masha isn't at home right now.",
    "options": [
     {
      "text": "isn't",
@@ -63,7 +63,7 @@
      "en": "Doesn't goes before a normal verb; at home is a place, and a place takes is: isn't at home."
     }
    ],
-   "translation_ru": "Маши нет дома. Она в спортзале.",
+   "translation_ru": "Извините, Маши сейчас нет дома.",
    "gloss": null
   },
   {
@@ -765,31 +765,31 @@
    "interest": "marvel_rivals",
    "contrast": false,
    "sentence": "Wow, your Groot is so good!",
-   "full": "Thanks, but I'm not very good. It's my first week.",
+   "full": "Oh, I'm not very good. It's my first week!",
    "options": [
     {
-     "text": "Thanks, but I don't very good. It's my first week.",
+     "text": "Oh, I don't very good. It's my first week!",
      "right": false,
      "tag": "do-for-be",
      "ru": "Don't ставят перед обычным глаголом, а very good — прилагательное. С ним нужен am: I'm not very good.",
      "en": "Don't goes before a normal verb; very good is an adjective, so it takes am: I'm not very good."
     },
     {
-     "text": "Thanks, but I'm not very good. It's my first week.",
+     "text": "Oh, I'm not very good. It's my first week!",
      "right": true,
      "tag": null,
      "ru": "Good (хороший) — прилагательное, поэтому с I нужно am, и not после него: I'm not very good.",
      "en": "Good is an adjective, so I takes am with not after it: I'm not very good."
     },
     {
-     "text": "Thanks, but I not very good. It's my first week.",
+     "text": "Oh, I not very good. It's my first week!",
      "right": false,
      "tag": "be-omitted",
      "ru": "Без am фраза неполная: в английском перед not нужен am, I'm not very good.",
      "en": "Without am the sentence is not complete: English needs am before not, I'm not very good."
     }
    ],
-   "translation_ru": "— Ого, ты так круто играешь за Грута! — Спасибо, но я играю не очень. Это моя первая неделя.",
+   "translation_ru": "— Ого, ты так круто играешь за Грута! — Ой, да я играю не очень. Это моя первая неделя!",
    "gloss": null
   },
   {
@@ -830,65 +830,32 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Excuse me, ___ the train to Kazan?",
-   "full": "Excuse me, is this the train to Kazan?",
-   "options": [
-    {
-     "text": "is this",
-     "right": true,
-     "tag": null,
-     "ru": "В вопросе is встаёт первым, перед this: is this the train…?",
-     "en": "In a question is comes first, before this: is this the train...?"
-    },
-    {
-     "text": "this is",
-     "right": false,
-     "tag": "be-question-order",
-     "ru": "Это порядок утверждения: по-русски вопрос задают голосом, а по-английски так звучит удивление. В обычном вопросе is ставят перед this.",
-     "en": "This is statement order: Russian asks with the voice alone, but in English this sounds like surprise. A plain question puts is before this."
-    },
-    {
-     "text": "does this",
-     "right": false,
-     "tag": "do-for-be",
-     "ru": "Does нужен в вопросе с обычным глаголом, а the train — существительное, с ним нужен is: is this.",
-     "en": "Does is for a question with a normal verb; the train is a noun, so it takes is: is this."
-    }
-   ],
-   "translation_ru": "Извините, это поезд до Казани?",
-   "gloss": null
-  },
-  {
-   "theme": "a0-to-be-questions",
-   "kind": "fill_gap",
-   "interest": "general",
-   "contrast": false,
-   "sentence": "___ the museums far from the hotel?",
-   "full": "Are the museums far from the hotel?",
+   "sentence": "___ the museum far from the hotel?",
+   "full": "Is the museum far from the hotel?",
    "options": [
     {
      "text": "Is",
-     "right": false,
-     "tag": "is-for-are",
-     "ru": "Is — для одного (he, she, it), а museums — это несколько, поэтому Are.",
-     "en": "Is is for one (he, she, it); museums are more than one, so Are."
+     "right": true,
+     "tag": null,
+     "ru": "Музей один, это it, поэтому Is, и в вопросе он стоит первым.",
+     "en": "One museum is it, so Is, and in a question it comes first."
     },
     {
      "text": "Are",
-     "right": true,
-     "tag": null,
-     "ru": "Museums с -s — это they, поэтому Are, и в вопросе он стоит первым.",
-     "en": "Museums with -s are they, so Are, and in a question it comes first."
+     "right": false,
+     "tag": "is-for-are",
+     "ru": "Are — для you, we, they и нескольких предметов, а музей один, поэтому Is.",
+     "en": "Are is for you, we, they and more than one thing; there is one museum, so Is."
     },
     {
-     "text": "Do",
+     "text": "Does",
      "right": false,
      "tag": "do-for-be",
-     "ru": "Do ставят в вопросе с обычным глаголом, а far (далеко) — не глагол, поэтому Are.",
-     "en": "Do is for a question with a normal verb; far is not a verb, so Are."
+     "ru": "Does ставят в вопросе с обычным глаголом, а far (далеко) — не глагол, поэтому Is.",
+     "en": "Does is for a question with a normal verb; far is not a verb, so Is."
     }
    ],
-   "translation_ru": "Музеи далеко от гостиницы?",
+   "translation_ru": "Музей далеко от гостиницы?",
    "gloss": null
   },
   {
@@ -896,29 +863,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Excuse me, ___ your bags?",
+   "sentence": "Excuse me, ___ these your bags?",
    "full": "Excuse me, are these your bags?",
    "options": [
     {
-     "text": "is these",
+     "text": "is",
      "right": false,
      "tag": "is-for-are",
-     "ru": "Is — для одного (this, he, she, it), а с these нужно are: are these.",
-     "en": "Is is for one (this, he, she, it); these takes are: are these."
+     "ru": "Is — для одного (this, he, she, it), а с these нужно are.",
+     "en": "Is is for one (this, he, she, it); these takes are."
     },
     {
-     "text": "these are",
-     "right": false,
-     "tag": "be-question-order",
-     "ru": "Это порядок утверждения: по-русски вопрос задают голосом, а по-английски так звучит удивление. В обычном вопросе are ставят перед these.",
-     "en": "This is statement order: Russian asks with the voice alone, but in English this sounds like surprise. A plain question puts are before these."
-    },
-    {
-     "text": "are these",
+     "text": "are",
      "right": true,
      "tag": null,
      "ru": "These — несколько предметов, поэтому are, и в вопросе are стоит перед these.",
      "en": "These means more than one thing, so are, and in a question are comes before these."
+    },
+    {
+     "text": "do",
+     "right": false,
+     "tag": "do-for-be",
+     "ru": "Do нужен в вопросе с обычным глаголом, а your bags — существительное, с ним нужен are.",
+     "en": "Do is for a question with a normal verb; your bags is a noun, so it takes are."
     }
    ],
    "translation_ru": "Извините, это ваши сумки?",
@@ -962,32 +929,65 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Hello, ___ at home? It's me, Misha.",
-   "full": "Hello, is Tanya at home? It's me, Misha.",
+   "sentence": "That girl is so nice. ___ she your sister?",
+   "full": "That girl is so nice. Is she your sister?",
    "options": [
     {
-     "text": "is Tanya",
-     "right": true,
-     "tag": null,
-     "ru": "Таня — это she, поэтому is, и в вопросе is стоит перед Tanya.",
-     "en": "Tanya is she, so is, and in a question is comes before Tanya."
-    },
-    {
-     "text": "does Tanya",
+     "text": "Does",
      "right": false,
      "tag": "do-for-be",
-     "ru": "Does нужен в вопросе с обычным глаголом, а at home — это место, с ним нужен is: is Tanya.",
-     "en": "Does is for a question with a normal verb; at home is a place, so it takes is: is Tanya."
+     "ru": "Does нужен в вопросе с обычным глаголом, а your sister — существительное, с ним нужен is.",
+     "en": "Does is for a question with a normal verb; your sister is a noun, so it takes is."
     },
     {
-     "text": "Tanya is",
+     "text": "Are",
      "right": false,
-     "tag": "be-question-order",
-     "ru": "Это порядок утверждения: по-русски вопрос задают голосом, а по-английски так звучит удивление. В обычном вопросе is ставят перед Tanya.",
-     "en": "This is statement order: Russian asks with the voice alone, but in English this sounds like surprise. A plain question puts is before Tanya."
+     "tag": "is-for-are",
+     "ru": "Are — для you, we и they, а с she нужно is.",
+     "en": "Are is for you, we and they; she takes is."
+    },
+    {
+     "text": "Is",
+     "right": true,
+     "tag": null,
+     "ru": "She — один человек, поэтому is, и в вопросе is стоит перед she: Is she…?",
+     "en": "She is one person, so is, and in a question is comes before she: Is she...?"
     }
    ],
-   "translation_ru": "Алло, Таня дома? Это я, Миша.",
+   "translation_ru": "Эта девушка такая милая. Она твоя сестра?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-to-be-questions",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Your brother is very quiet today. ___ he OK?",
+   "full": "Your brother is very quiet today. Is he OK?",
+   "options": [
+    {
+     "text": "Are",
+     "right": false,
+     "tag": "is-for-are",
+     "ru": "Are — для you, we и they, а с he нужно is.",
+     "en": "Are is for you, we and they; he takes is."
+    },
+    {
+     "text": "Is",
+     "right": true,
+     "tag": null,
+     "ru": "He — один человек, поэтому is, и в вопросе is стоит перед he.",
+     "en": "He is one person, so is, and in a question is comes before he."
+    },
+    {
+     "text": "Does",
+     "right": false,
+     "tag": "do-for-be",
+     "ru": "Does нужен в вопросе с обычным глаголом, а OK — не глагол, поэтому Is he OK?",
+     "en": "Does is for a question with a normal verb; OK is not a verb, so Is he OK?"
+    }
+   ],
+   "translation_ru": "Твой брат сегодня очень тихий. Он в порядке?",
    "gloss": null
   },
   {
@@ -995,32 +995,32 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "Hello, ___ the IT department?",
-   "full": "Hello, is this the IT department?",
+   "sentence": "Your laptop is very slow. ___ it old?",
+   "full": "Your laptop is very slow. Is it old?",
    "options": [
     {
-     "text": "is this",
+     "text": "Is",
      "right": true,
      "tag": null,
-     "ru": "В вопросе is встаёт первым, перед this: is this the IT department?",
-     "en": "In a question is comes first, before this: is this the IT department?"
+     "ru": "Ноутбук — это it, а с it нужно is; в вопросе is стоит перед it.",
+     "en": "A laptop is it, and it takes is; in a question is comes before it."
     },
     {
-     "text": "does this",
+     "text": "Does",
      "right": false,
      "tag": "do-for-be",
-     "ru": "Does нужен в вопросе с обычным глаголом, а the IT department — существительное, с ним нужен is.",
-     "en": "Does is for a question with a normal verb; the IT department is a noun, so it takes is."
+     "ru": "Does нужен в вопросе с обычным глаголом, а old (старый) — прилагательное, с ним нужен is.",
+     "en": "Does is for a question with a normal verb; old is an adjective, so it takes is."
     },
     {
-     "text": "this is",
+     "text": "Are",
      "right": false,
-     "tag": "be-question-order",
-     "ru": "Это порядок утверждения: по-русски вопрос задают голосом, а по-английски так звучит удивление. В обычном вопросе is ставят перед this.",
-     "en": "This is statement order: Russian asks with the voice alone, but in English this sounds like surprise. A plain question puts is before this."
+     "tag": "is-for-are",
+     "ru": "Are — для you, we и they, а с it нужно is.",
+     "en": "Are is for you, we and they; it takes is."
     }
    ],
-   "translation_ru": "Алло, это IT-отдел?",
+   "translation_ru": "Твой ноутбук очень медленный. Он старый?",
    "gloss": null
   },
   {
@@ -1028,29 +1028,29 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Sorry, ___ all here for Doctor Smirnova?",
+   "sentence": "Sorry, ___ you all here for Doctor Smirnova?",
    "full": "Sorry, are you all here for Doctor Smirnova?",
    "options": [
     {
-     "text": "you are",
+     "text": "do",
      "right": false,
-     "tag": "be-question-order",
-     "ru": "Это порядок утверждения: по-русски вопрос задают голосом, а по-английски так звучит удивление. В обычном вопросе are ставят перед you.",
-     "en": "This is statement order: Russian asks with the voice alone, but in English this sounds like surprise. A plain question puts are before you."
+     "tag": "do-for-be",
+     "ru": "Do нужен в вопросе с обычным глаголом, а here for Doctor Smirnova говорит, где вы и к кому. С местом нужен are.",
+     "en": "Do is for a question with a normal verb; here for Doctor Smirnova says where you are, so it takes are."
     },
     {
-     "text": "are you",
-     "right": true,
-     "tag": null,
-     "ru": "С you всегда are, и в вопросе are стоит перед you.",
-     "en": "You always takes are, and in a question are comes before you."
-    },
-    {
-     "text": "is you",
+     "text": "is",
      "right": false,
      "tag": "is-for-are",
      "ru": "Is — для he, she и it, а с you всегда are: are you.",
      "en": "Is is for he, she and it; you always takes are: are you."
+    },
+    {
+     "text": "are",
+     "right": true,
+     "tag": null,
+     "ru": "С you всегда are, и в вопросе are стоит перед you.",
+     "en": "You always takes are, and in a question are comes before you."
     }
    ],
    "translation_ru": "Простите, вы все к доктору Смирновой?",
@@ -1061,32 +1061,32 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "___ your new colleagues nice?",
-   "full": "Are your new colleagues nice?",
+   "sentence": "___ your new boss nice?",
+   "full": "Is your new boss nice?",
    "options": [
     {
-     "text": "Is",
+     "text": "Are",
      "right": false,
      "tag": "is-for-are",
-     "ru": "Is — для одного (he, she, it), а colleagues — это несколько, поэтому Are.",
-     "en": "Is is for one (he, she, it); colleagues are more than one, so Are."
+     "ru": "Are — для you, we, they и нескольких людей, а начальник один, поэтому Is.",
+     "en": "Are is for you, we, they and more than one person; there is one boss, so Is."
     },
     {
-     "text": "Do",
-     "right": false,
-     "tag": "do-for-be",
-     "ru": "Do ставят в вопросе с обычным глаголом, а nice (приятный) — прилагательное, поэтому Are.",
-     "en": "Do is for a question with a normal verb; nice is an adjective, so Are."
-    },
-    {
-     "text": "Are",
+     "text": "Is",
      "right": true,
      "tag": null,
-     "ru": "Colleagues с -s — это they, поэтому Are, и в вопросе он стоит первым.",
-     "en": "Colleagues with -s are they, so Are, and in a question it comes first."
+     "ru": "Начальник один, это he или she, поэтому Is, и он стоит первым.",
+     "en": "Your boss is one person, he or she, so Is, and it comes first."
+    },
+    {
+     "text": "Does",
+     "right": false,
+     "tag": "do-for-be",
+     "ru": "Does нужен в вопросе с обычным глаголом, а nice (приятный) — прилагательное, поэтому Is.",
+     "en": "Does is for a question with a normal verb; nice is an adjective, so Is."
     }
    ],
-   "translation_ru": "Твои новые коллеги хорошие?",
+   "translation_ru": "Твой новый начальник хороший?",
    "gloss": null
   },
   {
@@ -1094,25 +1094,25 @@
    "kind": "fill_gap",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Hi, Lena! ___ free tonight?",
+   "sentence": "Hi, Lena! ___ you free tonight?",
    "full": "Hi, Lena! Are you free tonight?",
    "options": [
     {
-     "text": "You are",
-     "right": false,
-     "tag": "be-question-order",
-     "ru": "Это порядок утверждения: по-русски вопрос задают голосом, а по-английски так звучит удивление. В обычном вопросе are ставят перед you.",
-     "en": "This is statement order: Russian asks with the voice alone, but in English this sounds like surprise. A plain question puts are before you."
-    },
-    {
-     "text": "Are you",
+     "text": "Are",
      "right": true,
      "tag": null,
      "ru": "С you нужно are, и в вопросе are стоит первым, перед you.",
      "en": "You takes are, and in a question are comes first, before you."
     },
     {
-     "text": "Do you",
+     "text": "Is",
+     "right": false,
+     "tag": "is-for-are",
+     "ru": "Is — для he, she и it, а с you всегда are.",
+     "en": "Is is for he, she and it; you always takes are."
+    },
+    {
+     "text": "Do",
      "right": false,
      "tag": "do-for-be",
      "ru": "Do нужен в вопросе с обычным глаголом, а free (свободна) — прилагательное, с ним нужен are.",
@@ -1131,18 +1131,18 @@
    "full": "Guys, are you ready? I'm Luna Snow today.",
    "options": [
     {
-     "text": "are",
-     "right": true,
-     "tag": null,
-     "ru": "С you всегда are, и в вопросе are стоит первым: are you ready?",
-     "en": "You always takes are, and in a question are comes first: are you ready?"
-    },
-    {
      "text": "is",
      "right": false,
      "tag": "is-for-are",
      "ru": "Is — для he, she и it, а с you всегда are.",
      "en": "Is is for he, she and it; you always takes are."
+    },
+    {
+     "text": "are",
+     "right": true,
+     "tag": null,
+     "ru": "С you всегда are, и в вопросе are стоит первым: are you ready?",
+     "en": "You always takes are, and in a question are comes first: are you ready?"
     },
     {
      "text": "do",
@@ -1160,65 +1160,131 @@
    "kind": "fill_gap",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "___ Reinhardt and Winston tanks?",
-   "full": "Are Reinhardt and Winston tanks?",
+   "sentence": "___ Reinhardt a tank?",
+   "full": "Is Reinhardt a tank?",
    "options": [
     {
-     "text": "Do",
+     "text": "Does",
      "right": false,
      "tag": "do-for-be",
-     "ru": "Do нужен в вопросе с обычным глаголом, а tanks — существительное, с ним нужен are.",
-     "en": "Do is for a question with a normal verb; tanks is a noun, so it takes are."
+     "ru": "Does нужен в вопросе с обычным глаголом, а a tank — существительное, с ним нужен is.",
+     "en": "Does is for a question with a normal verb; a tank is a noun, so it takes is."
     },
     {
      "text": "Are",
-     "right": true,
-     "tag": null,
-     "ru": "Райнхардт и Уинстон — это двое, they, поэтому Are, и он стоит первым.",
-     "en": "Reinhardt and Winston are two, they, so Are, and it comes first."
+     "right": false,
+     "tag": "is-for-are",
+     "ru": "Are — для you, we, they и нескольких, а Райнхардт один, поэтому Is.",
+     "en": "Are is for you, we, they and more than one; Reinhardt is one hero, so Is."
     },
     {
      "text": "Is",
-     "right": false,
-     "tag": "is-for-are",
-     "ru": "Is — для одного (he, she, it), а здесь двое, поэтому Are.",
-     "en": "Is is for one (he, she, it); here there are two, so Are."
+     "right": true,
+     "tag": null,
+     "ru": "Райнхардт — один герой, he, поэтому Is, и он стоит первым.",
+     "en": "Reinhardt is one hero, he, so Is, and it comes first."
     }
    ],
-   "translation_ru": "Райнхардт и Уинстон — танки?",
-   "gloss": "tanks — танки, герои, которые принимают урон на себя"
+   "translation_ru": "Райнхардт — танк?",
+   "gloss": "tank — танк, герой, который принимает урон на себя"
   },
   {
    "theme": "a0-to-be-questions",
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как спросить: «Извините, это ваша собака?»",
-   "full": "Excuse me, is this your dog?",
+   "sentence": "Как написать вопрос для опроса сотрудников: «Вы довольны своей работой?»",
+   "full": "Are you happy with your job?",
    "options": [
     {
-     "text": "Excuse me, does this your dog?",
-     "right": false,
-     "tag": "do-for-be",
-     "ru": "Does нужен в вопросе с обычным глаголом, а your dog — существительное, с ним нужен is.",
-     "en": "Does is for a question with a normal verb; your dog is a noun, so it takes is."
-    },
-    {
-     "text": "Excuse me, this is your dog?",
+     "text": "You are happy with your job?",
      "right": false,
      "tag": "be-question-order",
-     "ru": "Это порядок утверждения: по-русски вопрос задают голосом, а по-английски так звучит удивление. В обычном вопросе is ставят перед this.",
-     "en": "This is statement order: Russian asks with the voice alone, but in English this sounds like surprise. A plain question puts is before this."
+     "ru": "По-русски вопрос задают голосом, не меняя порядка слов, но в письменном вопросе опроса по-английски are ставят первым: Are you happy…?",
+     "en": "Russian asks with the voice alone, but a written English question in a survey puts are first: Are you happy…?"
     },
     {
-     "text": "Excuse me, is this your dog?",
+     "text": "Are you are happy with your job?",
+     "right": false,
+     "tag": "be-doubled-in-question",
+     "ru": "Are уже стоит первым, поэтому после you его не повторяют: Are you happy with your job?",
+     "en": "Are already comes first, so it is not repeated after you: Are you happy with your job?"
+    },
+    {
+     "text": "Are you happy with your job?",
      "right": true,
      "tag": null,
-     "ru": "В вопросе is ставят первым, перед this: is this your dog?",
-     "en": "In a question is comes first, before this: is this your dog?"
+     "ru": "В вопросе are ставят первым, перед you: Are you happy with your job?",
+     "en": "In a question are comes first, before you: Are you happy with your job?"
     }
    ],
-   "translation_ru": "Извините, это ваша собака?",
+   "translation_ru": "Вы довольны своей работой?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-to-be-questions",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как написать вопрос в анкете для пациентов: «Это ваш первый визит?»",
+   "full": "Is this your first visit?",
+   "options": [
+    {
+     "text": "Is this your first visit?",
+     "right": true,
+     "tag": null,
+     "ru": "В вопросе is ставят первым, перед this: Is this your first visit?",
+     "en": "In a question is comes first, before this: Is this your first visit?"
+    },
+    {
+     "text": "Is this is your first visit?",
+     "right": false,
+     "tag": "be-doubled-in-question",
+     "ru": "Is уже стоит первым, поэтому после this его не повторяют: Is this your first visit?",
+     "en": "Is already comes first, so it is not repeated after this: Is this your first visit?"
+    },
+    {
+     "text": "This is your first visit?",
+     "right": false,
+     "tag": "be-question-order",
+     "ru": "По-русски вопрос задают голосом, не меняя порядка слов, но в письменном вопросе анкеты по-английски is ставят первым: Is this…?",
+     "en": "Russian asks with the voice alone, but a written English question in a form puts is first: Is this…?"
+    }
+   ],
+   "translation_ru": "Это ваш первый визит?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-to-be-questions",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Как написать вопрос в анкете для работы: «Вы студент университета?»",
+   "full": "Are you a university student?",
+   "options": [
+    {
+     "text": "Do you a university student?",
+     "right": false,
+     "tag": "do-for-be",
+     "ru": "Do нужен в вопросе с обычным глаголом, а a student — существительное, с ним нужен are.",
+     "en": "Do is for a question with a normal verb; a student is a noun, so it takes are."
+    },
+    {
+     "text": "Are you a university student?",
+     "right": true,
+     "tag": null,
+     "ru": "С you нужно are, и в вопросе are стоит первым: Are you a university student?",
+     "en": "You takes are, and in a question are comes first: Are you a university student?"
+    },
+    {
+     "text": "You are a university student?",
+     "right": false,
+     "tag": "be-question-order",
+     "ru": "По-русски вопрос задают голосом, не меняя порядка слов, но в письменном вопросе анкеты по-английски are ставят первым: Are you…?",
+     "en": "Russian asks with the voice alone, but a written English question in a form puts are first: Are you…?"
+    }
+   ],
+   "translation_ru": "Вы студент университета?",
    "gloss": null
   },
   {
@@ -1230,18 +1296,11 @@
    "full": "Excuse me, are these seats free?",
    "options": [
     {
-     "text": "Excuse me, these seats are free?",
+     "text": "Excuse me, do these seats free?",
      "right": false,
-     "tag": "be-question-order",
-     "ru": "Это порядок утверждения: по-русски вопрос задают голосом, а по-английски так звучит удивление. В обычном вопросе are ставят перед these seats.",
-     "en": "This is statement order: Russian asks with the voice alone, but in English this sounds like surprise. A plain question puts are before these seats."
-    },
-    {
-     "text": "Excuse me, are these seats free?",
-     "right": true,
-     "tag": null,
-     "ru": "Seats — несколько мест, they, поэтому are, и в вопросе are стоит перед these seats.",
-     "en": "Seats are more than one, they, so are, and in a question are comes before these seats."
+     "tag": "do-for-be",
+     "ru": "Do нужен в вопросе с обычным глаголом, а free (свободный) — прилагательное, с ним нужен are.",
+     "en": "Do is for a question with a normal verb; free is an adjective, so it takes are."
     },
     {
      "text": "Excuse me, is these seats free?",
@@ -1249,75 +1308,16 @@
      "tag": "is-for-are",
      "ru": "Is — для одного (this, he, she, it), а these seats — это they, поэтому are.",
      "en": "Is is for one (this, he, she, it); these seats are they, so are."
+    },
+    {
+     "text": "Excuse me, are these seats free?",
+     "right": true,
+     "tag": null,
+     "ru": "Seats — несколько мест, they, поэтому are, и в вопросе are стоит перед these seats.",
+     "en": "Seats are more than one, they, so are, and in a question are comes before these seats."
     }
    ],
    "translation_ru": "Извините, эти места свободны?",
-   "gloss": null
-  },
-  {
-   "theme": "a0-to-be-questions",
-   "kind": "pick_sentence",
-   "interest": "tech",
-   "contrast": false,
-   "sentence": "Как спросить: «Здравствуйте! Этот ноутбук новый?»",
-   "full": "Hello! Is this laptop new?",
-   "options": [
-    {
-     "text": "Hello! Is this laptop new?",
-     "right": true,
-     "tag": null,
-     "ru": "Ноутбук один, это it, поэтому is, и в вопросе is стоит перед this laptop.",
-     "en": "One laptop is it, so is, and in a question is comes before this laptop."
-    },
-    {
-     "text": "Hello! This laptop is new?",
-     "right": false,
-     "tag": "be-question-order",
-     "ru": "Это порядок утверждения: по-русски вопрос задают голосом, а по-английски так звучит удивление. В обычном вопросе is ставят перед this laptop.",
-     "en": "This is statement order: Russian asks with the voice alone, but in English this sounds like surprise. A plain question puts is before this laptop."
-    },
-    {
-     "text": "Hello! Does this laptop new?",
-     "right": false,
-     "tag": "do-for-be",
-     "ru": "Does нужен в вопросе с обычным глаголом, а new (новый) — прилагательное, с ним нужен is.",
-     "en": "Does is for a question with a normal verb; new is an adjective, so it takes is."
-    }
-   ],
-   "translation_ru": "Здравствуйте! Этот ноутбук новый?",
-   "gloss": null
-  },
-  {
-   "theme": "a0-to-be-questions",
-   "kind": "pick_sentence",
-   "interest": "interviews",
-   "contrast": false,
-   "sentence": "Как спросить: «Здравствуйте, я на собеседование. Я в нужном месте?»",
-   "full": "Hello, I'm here for an interview. Am I in the right place?",
-   "options": [
-    {
-     "text": "Hello, I'm here for an interview. Do I in the right place?",
-     "right": false,
-     "tag": "do-for-be",
-     "ru": "Do нужен в вопросе с обычным глаголом, а in the right place — это место, с ним нужен am.",
-     "en": "Do is for a question with a normal verb; in the right place is a place, so it takes am."
-    },
-    {
-     "text": "Hello, I'm here for an interview. Am I in the right place?",
-     "right": true,
-     "tag": null,
-     "ru": "С I нужно am, и в вопросе am стоит первым, перед I: Am I in the right place?",
-     "en": "I takes am, and in a question am comes first, before I: Am I in the right place?"
-    },
-    {
-     "text": "Hello, I'm here for an interview. I am in the right place?",
-     "right": false,
-     "tag": "be-question-order",
-     "ru": "Это порядок утверждения: по-русски вопрос задают голосом, а по-английски так звучит удивление. В обычном вопросе am ставят перед I.",
-     "en": "This is statement order: Russian asks with the voice alone, but in English this sounds like surprise. A plain question puts am before I."
-    }
-   ],
-   "translation_ru": "Здравствуйте, я на собеседование. Я в нужном месте?",
    "gloss": null
   },
   {
@@ -1328,6 +1328,13 @@
    "sentence": "Как спросить: «Гарен и Эш подходят новичкам?»",
    "full": "Are Garen and Ashe good for new players?",
    "options": [
+    {
+     "text": "Are Garen and Ashe good for new players?",
+     "right": true,
+     "tag": null,
+     "ru": "Гарен и Эш — двое, they, поэтому are. «Подходят» здесь — это are good for, и are стоит первым.",
+     "en": "Garen and Ashe are two, they, so are. Here «подходят» is are good for, and are comes first."
+    },
     {
      "text": "Is Garen and Ashe good for new players?",
      "right": false,
@@ -1341,13 +1348,6 @@
      "tag": "do-for-be",
      "ru": "По-русски «подходят» — глагол, но в английском это be good for, поэтому вопрос начинают с are, а не с do.",
      "en": "Russian «подходят» is a verb, but English says be good for, so the question starts with are, not do."
-    },
-    {
-     "text": "Are Garen and Ashe good for new players?",
-     "right": true,
-     "tag": null,
-     "ru": "Гарен и Эш — двое, they, поэтому are. «Подходят» здесь — это are good for, и are стоит первым.",
-     "en": "Garen and Ashe are two, they, so are. Here «подходят» is are good for, and are comes first."
     }
    ],
    "translation_ru": "Гарен и Эш подходят новичкам?",
@@ -1376,11 +1376,11 @@
      "en": "They takes are, and in a question are comes first: Are they in Madrid?"
     },
     {
-     "text": "Oh, nice! Do they in Madrid?",
+     "text": "Oh, nice! Are they are in Madrid?",
      "right": false,
-     "tag": "do-for-be",
-     "ru": "Do нужен в вопросе с обычным глаголом, а in Madrid — это место, с ним нужен are.",
-     "en": "Do is for a question with a normal verb; in Madrid is a place, so it takes are."
+     "tag": "be-doubled-in-question",
+     "ru": "Are уже стоит первым, поэтому после they его не повторяют: Are they in Madrid?",
+     "en": "Are already comes first, so it is not repeated after they: Are they in Madrid?"
     }
    ],
    "translation_ru": "— Мои родители сейчас в Испании. — О, здорово! Они в Мадриде?",
@@ -1402,11 +1402,11 @@
      "en": "Rooms are more than one, they, so are, and in a question are comes before our rooms."
     },
     {
-     "text": "Good evening! Our rooms are ready?",
+     "text": "Good evening! Do our rooms ready?",
      "right": false,
-     "tag": "be-question-order",
-     "ru": "Это порядок утверждения: по-русски вопрос задают голосом, а по-английски так звучит удивление. В обычном вопросе are ставят перед our rooms.",
-     "en": "This is statement order: Russian asks with the voice alone, but in English this sounds like surprise. A plain question puts are before our rooms."
+     "tag": "do-for-be",
+     "ru": "Do нужен в вопросе с обычным глаголом, а ready (готовый) — прилагательное, с ним нужен are.",
+     "en": "Do is for a question with a normal verb; ready is an adjective, so it takes are."
     },
     {
      "text": "Good evening! Is our rooms ready?",
@@ -1424,65 +1424,32 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": true,
-   "sentence": "Aisha and Tom are at home today.",
-   "full": "Oh no! Are they ill?",
+   "sentence": "Aisha and Tom aren't at school today.",
+   "full": "Oh! Are they ill?",
    "options": [
     {
-     "text": "Oh no! Do they ill?",
+     "text": "Oh! Do they ill?",
      "right": false,
      "tag": "do-for-be",
      "ru": "По-русски «болеют» — глагол, но в английском это be ill, поэтому Are they, а не Do they.",
      "en": "Russian «болеют» is a verb, but English says be ill, so Are they, not Do they."
     },
     {
-     "text": "Oh no! Is they ill?",
+     "text": "Oh! Is they ill?",
      "right": false,
      "tag": "is-for-are",
      "ru": "Is — для одного (he, she, it), а с they нужно are.",
      "en": "Is is for one (he, she, it); they takes are."
     },
     {
-     "text": "Oh no! Are they ill?",
+     "text": "Oh! Are they ill?",
      "right": true,
      "tag": null,
      "ru": "Ill (больной) — прилагательное, поэтому вопрос строят с are: с they это Are they ill?",
      "en": "Ill is an adjective, so the question takes are: with they it is Are they ill?"
     }
    ],
-   "translation_ru": "— Аиша и Том сегодня дома. — Ой! Они болеют?",
-   "gloss": null
-  },
-  {
-   "theme": "a0-to-be-questions",
-   "kind": "pick_reply",
-   "interest": "medicine",
-   "contrast": false,
-   "sentence": "Good morning, City Clinic.",
-   "full": "Good morning! Are you open on Saturday?",
-   "options": [
-    {
-     "text": "Good morning! Is you open on Saturday?",
-     "right": false,
-     "tag": "is-for-are",
-     "ru": "Is — для he, she и it, а с you всегда are, даже когда you — это вся клиника.",
-     "en": "Is is for he, she and it; you always takes are, even when you means the whole clinic."
-    },
-    {
-     "text": "Good morning! You are open on Saturday?",
-     "right": false,
-     "tag": "be-question-order",
-     "ru": "Это порядок утверждения: по-русски вопрос задают голосом, а по-английски так звучит удивление. В обычном вопросе are ставят перед you.",
-     "en": "This is statement order: Russian asks with the voice alone, but in English this sounds like surprise. A plain question puts are before you."
-    },
-    {
-     "text": "Good morning! Are you open on Saturday?",
-     "right": true,
-     "tag": null,
-     "ru": "С you всегда are, и в вопросе are стоит первым: Are you open?",
-     "en": "You always takes are, and in a question are comes first: Are you open?"
-    }
-   ],
-   "translation_ru": "— Доброе утро, Городская клиника. — Доброе утро! Вы работаете в субботу?",
+   "translation_ru": "— Аиши и Тома сегодня нет в школе. — Ой! Они болеют?",
    "gloss": null
   },
   {
@@ -1490,32 +1457,32 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "I'm at the market.",
-   "full": "Great! Are the strawberries good today?",
+   "sentence": "Here is the list for the trip.",
+   "full": "Great! Am I on the list?",
    "options": [
     {
-     "text": "Great! Do the strawberries good today?",
+     "text": "Great! Am I am on the list?",
+     "right": false,
+     "tag": "be-doubled-in-question",
+     "ru": "Am уже стоит первым, поэтому после I его не повторяют: Am I on the list?",
+     "en": "Am already comes first, so it is not repeated after I: Am I on the list?"
+    },
+    {
+     "text": "Great! Do I on the list?",
      "right": false,
      "tag": "do-for-be",
-     "ru": "Do нужен в вопросе с обычным глаголом, а good — прилагательное, с ним нужен are.",
-     "en": "Do is for a question with a normal verb; good is an adjective, so it takes are."
+     "ru": "Do нужен в вопросе с обычным глаголом, а здесь его нет, только on the list (в списке), поэтому am.",
+     "en": "Do is for a question with a normal verb; there is none here, only on the list, so am."
     },
     {
-     "text": "Great! Are the strawberries good today?",
+     "text": "Great! Am I on the list?",
      "right": true,
      "tag": null,
-     "ru": "Strawberries с -s — это they, поэтому are, и в вопросе are стоит первым.",
-     "en": "Strawberries with -s are they, so are, and in a question are comes first."
-    },
-    {
-     "text": "Great! Is the strawberries good today?",
-     "right": false,
-     "tag": "is-for-are",
-     "ru": "Is — для одного, а strawberries с -s — это they, поэтому are, хотя по-русски «клубника» в единственном числе.",
-     "en": "Is is for one; strawberries with -s are they, so are, even though Russian «клубника» is singular."
+     "ru": "С I нужно am, и в вопросе am стоит первым, перед I: Am I on the list?",
+     "en": "I takes am, and in a question am comes first, before I: Am I on the list?"
     }
    ],
-   "translation_ru": "— Я на рынке. — Отлично! Клубника сегодня хорошая?",
+   "translation_ru": "— Вот список на поездку. — Отлично! Я в списке?",
    "gloss": null
   },
   {
@@ -1523,33 +1490,33 @@
    "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "These are my new kittens!",
-   "full": "So cute! Are they boys or girls?",
+   "sentence": "Our quiz for Friday is almost ready. Question 10 is for you!",
+   "full": "OK! Is a tomato a fruit? Yes / No",
    "options": [
     {
-     "text": "So cute! Are they boys or girls?",
+     "text": "OK! A tomato is a fruit? Yes / No",
+     "right": false,
+     "tag": "be-question-order",
+     "ru": "По-русски вопрос задают голосом, не меняя порядка слов, но в письменном вопросе викторины по-английски is ставят первым: Is a tomato…?",
+     "en": "Russian asks with the voice alone, but a written English question in a quiz puts is first: Is a tomato…?"
+    },
+    {
+     "text": "OK! Is a tomato a fruit? Yes / No",
      "right": true,
      "tag": null,
-     "ru": "С they нужно are, и в вопросе are стоит первым: Are they…?",
-     "en": "They takes are, and in a question are comes first: Are they...?"
+     "ru": "Помидор один, это it, поэтому is, и в вопросе is стоит перед a tomato.",
+     "en": "A tomato is one thing, it, so is, and in a question is comes before a tomato."
     },
     {
-     "text": "So cute! Is they boys or girls?",
+     "text": "OK! Is a tomato is a fruit? Yes / No",
      "right": false,
-     "tag": "is-for-are",
-     "ru": "Is — для одного (he, she, it), а с they нужно are.",
-     "en": "Is is for one (he, she, it); they takes are."
-    },
-    {
-     "text": "So cute! Do they boys or girls?",
-     "right": false,
-     "tag": "do-for-be",
-     "ru": "Do нужен в вопросе с обычным глаголом, а boys or girls — существительные, с ними нужен are.",
-     "en": "Do is for a question with a normal verb; boys or girls are nouns, so they take are."
+     "tag": "be-doubled-in-question",
+     "ru": "Is уже стоит первым, поэтому после a tomato его не повторяют: Is a tomato a fruit?",
+     "en": "Is already comes first, so it is not repeated after a tomato: Is a tomato a fruit?"
     }
    ],
-   "translation_ru": "— Это мои новые котята! — Какие милые! Это мальчики или девочки?",
-   "gloss": "kittens — котята"
+   "translation_ru": "— Наша викторина на пятницу почти готова. Десятый вопрос для тебя! — Хорошо! Помидор — это фрукт? Да / Нет",
+   "gloss": null
   },
   {
    "theme": "a0-to-be-questions",
@@ -1560,18 +1527,18 @@
    "full": "Yes! Are they free?",
    "options": [
     {
-     "text": "Yes! Do they free?",
-     "right": false,
-     "tag": "do-for-be",
-     "ru": "Do нужен в вопросе с обычным глаголом, а free (бесплатный) — прилагательное, с ним нужен are.",
-     "en": "Do is for a question with a normal verb; free is an adjective, so it takes are."
-    },
-    {
      "text": "Yes! Are they free?",
      "right": true,
      "tag": null,
      "ru": "Skins — это they, а с they нужно are; в вопросе are стоит первым.",
      "en": "Skins are they, and they takes are; in a question are comes first."
+    },
+    {
+     "text": "Yes! Are they are free?",
+     "right": false,
+     "tag": "be-doubled-in-question",
+     "ru": "Are уже стоит первым, поэтому после they его не повторяют: Are they free?",
+     "en": "Are already comes first, so it is not repeated after they: Are they free?"
     },
     {
      "text": "Yes! Is they free?",
@@ -1583,6 +1550,39 @@
    ],
    "translation_ru": "— Ого, какие крутые новые скины! — Да! Они бесплатные?",
    "gloss": "skins — скины, облики героев"
+  },
+  {
+   "theme": "a0-to-be-questions",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Hi, Sam! Your camera is off.",
+   "full": "Oh! Am I on mute too?",
+   "options": [
+    {
+     "text": "Oh! Do I on mute too?",
+     "right": false,
+     "tag": "do-for-be",
+     "ru": "Do нужен в вопросе с обычным глаголом, а on mute — это состояние, а не действие, с ним нужен am.",
+     "en": "Do is for a question with a normal verb; on mute is a state, not an action, so it takes am."
+    },
+    {
+     "text": "Oh! Am I on mute too?",
+     "right": true,
+     "tag": null,
+     "ru": "С I нужно am, и в вопросе am стоит первым: Am I on mute?",
+     "en": "I takes am, and in a question am comes first: Am I on mute?"
+    },
+    {
+     "text": "Oh! Am I am on mute too?",
+     "right": false,
+     "tag": "be-doubled-in-question",
+     "ru": "Am уже стоит первым, поэтому после I его не повторяют: Am I on mute?",
+     "en": "Am already comes first, so it is not repeated after I: Am I on mute?"
+    }
+   ],
+   "translation_ru": "— Привет, Сэм! У тебя выключена камера. — Ой! А микрофон у меня тоже выключен?",
+   "gloss": "on mute — с выключенным микрофоном"
   }
  ],
  "placement": []
