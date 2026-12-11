@@ -191,6 +191,39 @@ PYTHONPATH=src uv run python -m coach.pipeline.pilot --themes a2-past-simple,a2-
   `--max-tokens` or by OpenAI's quota. Any other error ends it with its traceback and no report; what the run stored
   stays, and the same command continues it.
 
+## Calibrating a checker model
+
+`python -m coach.pipeline.calibrate` asks a checker model the paid checks (sense, solve, pairwise, explain, safety)
+over exercises whose verdict is known, so that you can decide, check by check, whether a smaller model can take the
+place of the one that checks today.
+
+```bash
+PYTHONPATH=src uv run python -m coach.pipeline.calibrate --checker gpt-5.4-mini --good 20 --max-tokens 200000
+```
+
+- **It spends real tokens** on the OpenAI account of `COACH_OPENAI_CONTENT_KEY`, every call asking `--checker MODEL`;
+  without `--checker` it does nothing. With `--max-tokens N` it starts no call once its calls have used N tokens, input
+  and output; without it, it says so on stderr and only the OpenAI project's own limit stops it. Its tokens count
+  against the free pool of MODEL's kind for the day, the same pool a writing night's checks draw on.
+- The good set: `--good N` (default 20) hand-checked exercises of the stock, the live ones a content load stored, one
+  of each level in turn from A0 up, picked by a fixed seed, so that two calibrations ask about the same ones. Every
+  check should pass them. The bad set: every stored draft a paid check failed, asked again of that check alone, which
+  should fail it again, and every exercise the pipeline stored that is hidden now (only a person hides one), asked of
+  every check, some of which should fail it. A draft failed by a refusal or by the free checks is left out. The two
+  sets are asked about in turn, so a calibration stopped at its limit still has both.
+- It prints a table with a line for each check: the good ones it passed out of those it ran on, the bad ones it
+  caught again out of the drafts that check failed before, the items it could not run on (the explanation check needs
+  the theme's notes to hold the exercise's mistakes) and its tokens; then how many hidden exercises some check caught;
+  then every disagreement with what is known (a good exercise a check failed, with the model's reason; a draft its
+  check now passes, with what the stored verdict said; a hidden exercise every check passed); then what could not run.
+- It writes nothing but the spend of its calls, stored under the run name `calibrate` with the model's name, and it
+  reads the database of `COACH_DATABASE_URL`, refusing any host other than `127.0.0.1` or `localhost` unless it is
+  given `--allow-remote`. `COACH_BOT_TOKEN` must be set too, as for the other entry points.
+- Exit codes: 0, every item was asked about; 1, a setting is missing or OpenAI answered with an error, what was found
+  so far still printed; 2, refused before any call (a flag it cannot read, no `--checker`, another machine's
+  database, a model without a price in `src/coach/ai/prices.py`); 3, stopped at `--max-tokens` or by OpenAI's quota,
+  what was found so far still printed.
+
 ## Supabase
 
 `COACH_DATABASE_URL` must be the **session pooler**, copied from the Connect dialog:
