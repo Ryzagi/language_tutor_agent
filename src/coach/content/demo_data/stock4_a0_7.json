@@ -72,31 +72,31 @@
    "interest": "general",
    "contrast": false,
    "sentence": "Sorry, my English is bad.",
-   "full": "Don't be sorry! It's very good.",
+   "full": "Don't say that! It's very good.",
    "options": [
     {
-     "text": "Not be sorry! It's very good.",
+     "text": "Not say that! It's very good.",
      "right": false,
      "tag": "not-for-dont",
-     "ru": "Запрет не начинают с not: нужно don't, Don't be sorry.",
-     "en": "A negative order does not start with not; it needs don't: Don't be sorry."
+     "ru": "Запрет не начинают с not: «не говори» по-английски Don't say.",
+     "en": "A negative order does not start with not: «не говори» is Don't say."
     },
     {
-     "text": "Don't sorry! It's very good.",
+     "text": "No say that! It's very good.",
      "right": false,
-     "tag": "be-omitted",
-     "ru": "Sorry не глагол, а прилагательное, и после don't нужен be. «Не извиняйся» по-русски глагол, а в английском Don't be sorry.",
-     "en": "Sorry is an adjective, not a verb, so don't needs be. Russian uses a verb here, English says Don't be sorry."
+     "tag": "no-for-dont",
+     "ru": "No не ставят перед say: запрет начинается с don't, Don't say that.",
+     "en": "No cannot stand before the verb say: a negative order starts with don't, Don't say that."
     },
     {
-     "text": "Don't be sorry! It's very good.",
+     "text": "Don't say that! It's very good.",
      "right": true,
      "tag": null,
-     "ru": "Sorry — прилагательное, поэтому в запрете нужен be: Don't be sorry.",
-     "en": "Sorry is an adjective, so the negative order needs be: Don't be sorry."
+     "ru": "Запрет начинается с don't, а за ним глагол: Don't say that.",
+     "en": "A negative order starts with don't, then the verb: Don't say that."
     }
    ],
-   "translation_ru": "— Извини, у меня плохой английский. — Не извиняйся! Он очень хороший.",
+   "translation_ru": "— Извини, у меня плохой английский. — Не говори так! Он очень хороший.",
    "gloss": null
   },
   {
@@ -138,31 +138,31 @@
    "interest": "medicine",
    "contrast": false,
    "sentence": "I'm very nervous, doctor.",
-   "full": "Sit down, please, and don't be nervous.",
+   "full": "Don't worry. Sit down, please.",
    "options": [
     {
-     "text": "Sit down, please, and don't be nervous.",
+     "text": "Don't worry. Sit down, please.",
      "right": true,
      "tag": null,
-     "ru": "Nervous — прилагательное, поэтому после don't нужен be: don't be nervous.",
-     "en": "Nervous is an adjective, so don't needs be: don't be nervous."
+     "ru": "Worry — глагол «волноваться», поэтому просто don't + глагол, без be: Don't worry.",
+     "en": "Worry is a verb, so it is just don't plus the verb, with no be: Don't worry."
     },
     {
-     "text": "Sit down, please, and don't nervous.",
+     "text": "Don't be worry. Sit down, please.",
      "right": false,
-     "tag": "be-omitted",
-     "ru": "Nervous не глагол, а прилагательное: без be нельзя. «Не волнуйтесь» по-русски глагол, а в английском don't be nervous.",
-     "en": "Nervous is an adjective, not a verb, so be must stay. Russian uses a verb here, English says don't be nervous."
+     "tag": "dont-be-verb",
+     "ru": "Перед глаголом worry be не ставят: Don't worry. Be нужен только перед прилагательным: Don't be nervous.",
+     "en": "Worry is a verb, so it takes no be: Don't worry. Be goes only before an adjective: Don't be nervous."
     },
     {
-     "text": "Sit down, please, and not be nervous.",
+     "text": "Not worry. Sit down, please.",
      "right": false,
      "tag": "not-for-dont",
-     "ru": "Запрет строят с don't, а не с not: don't be nervous.",
-     "en": "A negative order is made with don't, not with not: don't be nervous."
+     "ru": "Запрет не начинают с not: «не волнуйтесь» по-английски Don't worry.",
+     "en": "A negative order does not start with not: «не волнуйтесь» is Don't worry."
     }
    ],
-   "translation_ru": "— Доктор, я очень волнуюсь. — Садитесь, пожалуйста, и не волнуйтесь.",
+   "translation_ru": "— Доктор, я очень волнуюсь. — Не волнуйтесь. Садитесь, пожалуйста.",
    "gloss": null
   },
   {
@@ -203,7 +203,7 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Не бойся! Не убегай, он хороший пёс»?",
+   "sentence": "Как сказать: «Не бойся! Не беги, он хороший пёс»?",
    "full": "Don't be afraid! Don't run, he is a good dog.",
    "options": [
     {
@@ -228,7 +228,7 @@
      "en": "Before the adjective afraid you need be: Don't be afraid. Before the verb run it is just don't: Don't run."
     }
    ],
-   "translation_ru": "Не бойся! Не убегай, он хороший пёс.",
+   "translation_ru": "Не бойся! Не беги, он хороший пёс.",
    "gloss": null
   },
   {
@@ -302,65 +302,65 @@
    "kind": "pick_reply",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Who is our healer today?",
-   "full": "Me! Don't go far from me.",
+   "sentence": "Ugh, Spider-Man is so fast!",
+   "full": "Don't follow him! Stay with the team.",
    "options": [
     {
-     "text": "Me! No go far from me.",
+     "text": "No follow him! Stay with the team.",
      "right": false,
      "tag": "no-for-dont",
-     "ru": "No не ставят перед go: запрет начинается с don't, Don't go far.",
-     "en": "No cannot stand before the verb go: a negative order starts with don't, Don't go far."
+     "ru": "No не ставят перед follow: запрет начинается с don't, Don't follow.",
+     "en": "No cannot stand before the verb follow: a negative order starts with don't, Don't follow."
     },
     {
-     "text": "Me! Not go far from me.",
+     "text": "Not follow him! Stay with the team.",
      "right": false,
      "tag": "not-for-dont",
-     "ru": "Not не начинает запрет: «не уходи» по-английски Don't go.",
-     "en": "Not does not start a negative order: «не уходи» is Don't go."
+     "ru": "Not не начинает запрет: «не гонись» по-английски Don't follow.",
+     "en": "Not does not start a negative order: «не гонись» is Don't follow."
     },
     {
-     "text": "Me! Don't go far from me.",
+     "text": "Don't follow him! Stay with the team.",
      "right": true,
      "tag": null,
-     "ru": "Запрет начинается с don't, а за ним глагол: Don't go far from me.",
-     "en": "A negative order starts with don't, then the verb: Don't go far from me."
+     "ru": "Запрет начинается с don't, а за ним глагол: Don't follow him.",
+     "en": "A negative order starts with don't, then the verb: Don't follow him."
     }
    ],
-   "translation_ru": "— Кто у нас сегодня хилер? — Я! Не уходи от меня далеко.",
-   "gloss": "healer — хилер, лечит команду"
+   "translation_ru": "— Блин, Человек-паук такой быстрый! — Не гонись за ним! Держись команды.",
+   "gloss": null
   },
   {
    "theme": "a0-imperative",
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "It's only an interview. ___ so nervous!",
-   "full": "It's only an interview. Don't be so nervous!",
+   "sentence": "A hard question? ___ panic. Take a minute and think.",
+   "full": "A hard question? Don't panic. Take a minute and think.",
    "options": [
     {
-     "text": "Don't be",
+     "text": "Don't",
      "right": true,
      "tag": null,
-     "ru": "Nervous — прилагательное, а перед прилагательным в запрете нужен be: Don't be so nervous.",
-     "en": "Nervous is an adjective, and before an adjective a negative order needs be: Don't be so nervous."
+     "ru": "Panic здесь глагол «паниковать», поэтому просто don't + глагол, без be: Don't panic.",
+     "en": "Here panic is a verb, so it is just don't plus the verb, with no be: Don't panic."
     },
     {
-     "text": "Don't",
+     "text": "Don't be",
      "right": false,
-     "tag": "be-omitted",
-     "ru": "Nervous не глагол, а прилагательное: без be нельзя. «Не нервничай» по-русски глагол, а в английском Don't be so nervous.",
-     "en": "Nervous is an adjective, not a verb, so be must stay. Russian uses a verb here, English says Don't be so nervous."
+     "tag": "dont-be-verb",
+     "ru": "Перед глаголом panic be не ставят: Don't panic. Be нужен только перед прилагательным: Don't be nervous.",
+     "en": "Panic is a verb here, so it takes no be: Don't panic. Be goes only before an adjective: Don't be nervous."
     },
     {
-     "text": "Not be",
+     "text": "Not",
      "right": false,
      "tag": "not-for-dont",
-     "ru": "Запрет не начинают с not: «не» в «не нервничай» здесь переводится как don't, Don't be so nervous.",
-     "en": "A negative order does not start with not: the Russian «не» is don't here, Don't be so nervous."
+     "ru": "Запрет не начинают с not: «не паникуй» по-английски Don't panic.",
+     "en": "A negative order does not start with not: «не паникуй» is Don't panic."
     }
    ],
-   "translation_ru": "Это всего лишь собеседование. Не нервничай так!",
+   "translation_ru": "Трудный вопрос? Не паникуй. Возьми минуту и подумай.",
    "gloss": null
   },
   {
@@ -368,32 +368,32 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Не кричи и не груби сестре»?",
-   "full": "Don't shout, and don't be rude to your sister!",
+   "sentence": "Как сказать: «Не кричи на сестру»?",
+   "full": "Don't shout at your sister!",
    "options": [
     {
-     "text": "Don't shout, and don't rude to your sister!",
+     "text": "Don't be shout at your sister!",
      "right": false,
-     "tag": "be-omitted",
-     "ru": "Rude не глагол, без be нельзя. «Не груби» по-русски глагол, а в английском don't be rude.",
-     "en": "Rude is not a verb, so be must stay. Russian uses a verb here, English says don't be rude."
+     "tag": "dont-be-verb",
+     "ru": "Перед глаголом shout be не ставят: Don't shout. Be нужен только перед прилагательным: Don't be rude.",
+     "en": "Shout is a verb, so it takes no be: Don't shout. Be goes only before an adjective: Don't be rude."
     },
     {
-     "text": "Don't shout, and don't be rude to your sister!",
+     "text": "Don't shout at your sister!",
      "right": true,
      "tag": null,
-     "ru": "Перед глаголом shout просто don't: Don't shout. Rude — прилагательное «грубый», перед ним нужен be: don't be rude.",
-     "en": "Before the verb shout it is just don't: Don't shout. Rude is an adjective, so it needs be: don't be rude."
+     "ru": "Shout — глагол «кричать», поэтому просто don't + глагол: Don't shout.",
+     "en": "Shout is a verb, so it is just don't plus the verb: Don't shout."
     },
     {
-     "text": "No shout, and don't be rude to your sister!",
+     "text": "No shout at your sister!",
      "right": false,
      "tag": "no-for-dont",
      "ru": "No не ставят перед shout: запрет начинается с don't, Don't shout.",
      "en": "No cannot stand before the verb shout: a negative order starts with don't, Don't shout."
     }
    ],
-   "translation_ru": "Не кричи и не груби сестре!",
+   "translation_ru": "Не кричи на сестру!",
    "gloss": null
   },
   {
@@ -402,31 +402,31 @@
    "interest": "general",
    "contrast": false,
    "sentence": "My best friend is in Moscow now. I'm so sad!",
-   "full": "Don't be sad! Call her tonight.",
+   "full": "Don't cry! Call her tonight.",
    "options": [
     {
-     "text": "Don't be sad! Call her tonight.",
+     "text": "Don't cry! Call her tonight.",
      "right": true,
      "tag": null,
-     "ru": "Sad — прилагательное, поэтому после don't нужен be: Don't be sad.",
-     "en": "Sad is an adjective, so don't needs be: Don't be sad."
+     "ru": "Cry — глагол «плакать», поэтому просто don't + глагол, без be: Don't cry.",
+     "en": "Cry is a verb, so it is just don't plus the verb, with no be: Don't cry."
     },
     {
-     "text": "Not be sad! Call her tonight.",
+     "text": "Don't be cry! Call her tonight.",
      "right": false,
-     "tag": "not-for-dont",
-     "ru": "Запрет не начинают с not: «не» в «не грусти» здесь переводится как don't, Don't be sad.",
-     "en": "A negative order does not start with not: the Russian «не» is don't here, Don't be sad."
+     "tag": "dont-be-verb",
+     "ru": "Перед глаголом cry be не ставят: Don't cry. Be нужен только перед прилагательным: Don't be sad.",
+     "en": "Cry is a verb, so it takes no be: Don't cry. Be goes only before an adjective: Don't be sad."
     },
     {
-     "text": "Don't sad! Call her tonight.",
+     "text": "No cry! Call her tonight.",
      "right": false,
-     "tag": "be-omitted",
-     "ru": "Sad не глагол, а прилагательное: без be нельзя. «Не грусти» по-русски глагол, а в английском Don't be sad.",
-     "en": "Sad is an adjective, not a verb, so be must stay. Russian uses a verb here, English says Don't be sad."
+     "tag": "no-for-dont",
+     "ru": "No не ставят перед cry: запрет начинается с don't, Don't cry.",
+     "en": "No cannot stand before the verb cry: a negative order starts with don't, Don't cry."
     }
    ],
-   "translation_ru": "— Моя лучшая подруга теперь в Москве. Мне так грустно! — Не грусти! Позвони ей вечером.",
+   "translation_ru": "— Моя лучшая подруга теперь в Москве. Мне так грустно! — Не плачь! Позвони ей вечером.",
    "gloss": null
   },
   {
@@ -492,8 +492,8 @@
      "en": "Angry is an adjective, not a verb, so be must stay. Russian uses a verb here, English says don't be angry."
     }
    ],
-   "translation_ru": "— Блин, вражеский Ясуо такой сильный! — Эй, не злись. Не дерись с ним один на один!",
-   "gloss": null
+   "translation_ru": "— Блин, вражеский Ясуо такой сильный! — Эй, не злись. Не дерись с ним в одиночку!",
+   "gloss": "the enemy Yasuo — Ясуо из команды противника"
   },
   {
    "theme": "a0-imperative",
@@ -665,32 +665,32 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Hurry up! ___ late for the bus!",
-   "full": "Hurry up! Don't be late for the bus!",
+   "sentence": "Come on, ___ so slow! The bus is here.",
+   "full": "Come on, don't be so slow! The bus is here.",
    "options": [
     {
-     "text": "Not be",
+     "text": "not be",
      "right": false,
      "tag": "not-for-dont",
-     "ru": "Запрет не начинают с not: «не» в «не опоздай» здесь переводится как don't, Don't be late.",
-     "en": "A negative order does not start with not: the Russian «не» is don't here, Don't be late."
+     "ru": "Запрет не начинают с not: «не» в «не копайся» здесь переводится как don't, don't be so slow.",
+     "en": "A negative order does not start with not: the Russian «не» is don't here, don't be so slow."
     },
     {
-     "text": "Don't",
+     "text": "don't",
      "right": false,
      "tag": "be-omitted",
-     "ru": "Late не глагол, а прилагательное: без be нельзя. «Не опоздай» по-русски глагол, а в английском Don't be late.",
-     "en": "Late is an adjective, not a verb, so be must stay. Russian uses a verb here, English says Don't be late."
+     "ru": "Без be нельзя: slow здесь прилагательное «медленный», а не глагол. «Не копайся» по-русски глагол, а в английском don't be so slow.",
+     "en": "Be must stay: here slow is an adjective, not a verb. Russian uses a verb here, English says don't be so slow."
     },
     {
-     "text": "Don't be",
+     "text": "don't be",
      "right": true,
      "tag": null,
-     "ru": "Late — прилагательное «поздний», а перед прилагательным в запрете нужен be: Don't be late.",
-     "en": "Late is an adjective, and before an adjective a negative order needs be: Don't be late."
+     "ru": "Slow здесь прилагательное «медленный», а перед прилагательным в запрете нужен be: don't be so slow.",
+     "en": "Here slow is an adjective, and before an adjective a negative order needs be: don't be so slow."
     }
    ],
-   "translation_ru": "Быстрее! Не опоздай на автобус!",
+   "translation_ru": "Ну же, не копайся! Автобус уже здесь.",
    "gloss": null
   },
   {
@@ -698,32 +698,32 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Не шуми так, уже поздно»?",
-   "full": "Don't be so loud. It's late.",
+   "sentence": "Как сказать: «Не звони ему, уже поздно»?",
+   "full": "Don't call him. It's late.",
    "options": [
     {
-     "text": "Don't be so loud. It's late.",
+     "text": "Don't call him. It's late.",
      "right": true,
      "tag": null,
-     "ru": "Loud — прилагательное «громкий», поэтому после don't нужен be: Don't be so loud.",
-     "en": "Loud is an adjective, so don't needs be: Don't be so loud."
+     "ru": "Запрет начинается с don't, а за ним глагол: Don't call him.",
+     "en": "A negative order starts with don't, then the verb: Don't call him."
     },
     {
-     "text": "Don't so loud. It's late.",
-     "right": false,
-     "tag": "be-omitted",
-     "ru": "Loud не глагол, без be нельзя. «Не шуми» по-русски глагол, а в английском Don't be so loud.",
-     "en": "Loud is not a verb, so be must stay. Russian uses a verb here, English says Don't be so loud."
-    },
-    {
-     "text": "Not be so loud. It's late.",
+     "text": "Not call him. It's late.",
      "right": false,
      "tag": "not-for-dont",
-     "ru": "Запрет не начинают с not: «не» здесь переводится как don't, Don't be so loud.",
-     "en": "A negative order does not start with not: the Russian «не» is don't here, Don't be so loud."
+     "ru": "Запрет не начинают с not: «не звони» по-английски Don't call.",
+     "en": "A negative order does not start with not: «не звони» is Don't call."
+    },
+    {
+     "text": "No call him. It's late.",
+     "right": false,
+     "tag": "no-for-dont",
+     "ru": "No не ставят перед call: запрет начинается с don't, Don't call him.",
+     "en": "No cannot stand before the verb call: a negative order starts with don't, Don't call him."
     }
    ],
-   "translation_ru": "Не шуми так, уже поздно.",
+   "translation_ru": "Не звони ему, уже поздно.",
    "gloss": null
   },
   {
@@ -764,32 +764,32 @@
    "kind": "fill_gap",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Hulk, ___ jump in alone! Wait for us.",
-   "full": "Hulk, don't jump in alone! Wait for us.",
+   "sentence": "Wait for Magneto! ___ go in alone.",
+   "full": "Wait for Magneto! Don't go in alone.",
    "options": [
     {
-     "text": "not",
-     "right": false,
-     "tag": "not-for-dont",
-     "ru": "Not не начинает запрет: «не прыгай» по-английски don't jump.",
-     "en": "Not does not start a negative order: «не прыгай» is don't jump."
-    },
-    {
-     "text": "don't",
-     "right": true,
-     "tag": null,
-     "ru": "Запрет начинается с don't, а за ним глагол: don't jump in.",
-     "en": "A negative order starts with don't, then the verb: don't jump in."
-    },
-    {
-     "text": "no",
+     "text": "No",
      "right": false,
      "tag": "no-for-dont",
-     "ru": "No не ставят перед jump: запрет начинается с don't, don't jump in.",
-     "en": "No cannot stand before the verb jump: a negative order starts with don't, don't jump in."
+     "ru": "No не ставят перед go: запрет начинается с don't, Don't go in.",
+     "en": "No cannot stand before the verb go: a negative order starts with don't, Don't go in."
+    },
+    {
+     "text": "Don't",
+     "right": true,
+     "tag": null,
+     "ru": "Go — глагол, поэтому просто don't + глагол, без be: Don't go in alone.",
+     "en": "Go is a verb, so it is just don't plus the verb, with no be: Don't go in alone."
+    },
+    {
+     "text": "Don't be",
+     "right": false,
+     "tag": "dont-be-verb",
+     "ru": "Перед глаголом go be не ставят: Don't go. Be нужен только перед прилагательным: Don't be late.",
+     "en": "Go is a verb, so it takes no be: Don't go. Be goes only before an adjective: Don't be late."
     }
    ],
-   "translation_ru": "Халк, не прыгай туда один! Подожди нас.",
+   "translation_ru": "Подожди Магнето! Не заходи туда один.",
    "gloss": null
   },
   {
@@ -797,32 +797,32 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Sorry, my parents ___ speak English.",
-   "full": "Sorry, my parents can't speak English.",
+   "sentence": "My sister ___ speak three languages.",
+   "full": "My sister can speak three languages.",
    "options": [
     {
-     "text": "not can",
+     "text": "is can",
      "right": false,
-     "tag": "not-before-can",
-     "ru": "Not не ставят перед can: отрицание — can't. По-русски «не» стоит перед глаголом, а в английском can't.",
-     "en": "Not does not go before can; the negative is can't. Russian puts «не» before the verb, English says can't."
+     "tag": "be-with-can",
+     "ru": "Перед can не ставят is: can сам глагол, и он одинаков для всех, she can speak.",
+     "en": "Is does not go before can: can is a verb itself and the same for everyone, she can speak."
     },
     {
-     "text": "can't",
+     "text": "can",
      "right": true,
      "tag": null,
-     "ru": "Can для всех одинаков, отрицание — can't, а глагол идёт сразу за ним: they can't speak.",
-     "en": "Can is the same for everyone; the negative is can't, with the verb right after it: they can't speak."
+     "ru": "Can для всех одинаков, а глагол идёт сразу за ним, без to: she can speak.",
+     "en": "Can is the same for everyone, and the verb comes right after it with no to: she can speak."
     },
     {
-     "text": "don't can",
+     "text": "can to",
      "right": false,
-     "tag": "do-with-can",
-     "ru": "С can не нужен don't: он сам даёт отрицание, they can't speak.",
-     "en": "Can needs no don't; it makes its own negative: they can't speak."
+     "tag": "can-with-to",
+     "ru": "После can глагол идёт без to: can speak. «Говорить» похоже на to speak, но после can to не ставят.",
+     "en": "After can the verb has no to: can speak. Russian «говорить» feels like to speak, but can takes no to."
     }
    ],
-   "translation_ru": "Извини, мои родители не говорят по-английски.",
+   "translation_ru": "Моя сестра говорит на трёх языках.",
    "gloss": null
   },
   {
@@ -962,32 +962,32 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Anna ___ come to the party. She is sick.",
-   "full": "Anna can't come to the party. She is sick.",
+   "sentence": "Anna ___ hear you. Her headphones are on.",
+   "full": "Anna can't hear you. Her headphones are on.",
    "options": [
     {
      "text": "not can",
      "right": false,
      "tag": "not-before-can",
-     "ru": "Not перед can не ставят: отрицание — can't, Anna can't come.",
-     "en": "Not does not go before can: the negative is can't, Anna can't come."
+     "ru": "Not перед can не ставят: отрицание — can't, Anna can't hear.",
+     "en": "Not does not go before can: the negative is can't, Anna can't hear."
     },
     {
      "text": "can't to",
      "right": false,
      "tag": "can-with-to",
-     "ru": "После can't глагол идёт без to: can't come. «Прийти» похоже на to come, но после can to не ставят.",
-     "en": "After can't the verb has no to: can't come. Russian «прийти» feels like to come, but can takes no to."
+     "ru": "После can't глагол идёт без to: can't hear. «Слышать» похоже на to hear, но после can to не ставят.",
+     "en": "After can't the verb has no to: can't hear. Russian «слышать» feels like to hear, but can takes no to."
     },
     {
      "text": "can't",
      "right": true,
      "tag": null,
-     "ru": "Can для всех одинаков, отрицание — can't, и глагол идёт сразу, без to: Anna can't come.",
-     "en": "Can is the same for everyone; the negative is can't, and the verb follows with no to: Anna can't come."
+     "ru": "Can для всех одинаков, отрицание — can't, и глагол идёт сразу, без to: Anna can't hear you.",
+     "en": "Can is the same for everyone; the negative is can't, and the verb follows with no to: Anna can't hear you."
     }
    ],
-   "translation_ru": "Аня не сможет прийти на вечеринку. Она болеет.",
+   "translation_ru": "Аня тебя не слышит. Она в наушниках.",
    "gloss": null
   },
   {
@@ -1046,11 +1046,11 @@
      "en": "Can needs no do; can itself starts the question: Can you wait?"
     },
     {
-     "text": "On the bus! Can you to wait ten minutes?",
+     "text": "On the bus! Are you can wait ten minutes?",
      "right": false,
-     "tag": "can-with-to",
-     "ru": "После can глагол идёт без to: Can you wait? «Подождать» похоже на to wait, но после can to не ставят.",
-     "en": "After can the verb has no to: Can you wait? Russian «подождать» feels like to wait, but can takes no to."
+     "tag": "be-with-can",
+     "ru": "Перед can не ставят are: can сам начинает вопрос, Can you wait?",
+     "en": "Are does not go before can: can itself starts the question, Can you wait?"
     }
    ],
    "translation_ru": "— Я сейчас в кафе. Ты где? — В автобусе! Можешь подождать десять минут?",
@@ -1061,32 +1061,32 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "My grandma ___ see without her glasses.",
-   "full": "My grandma can't see without her glasses.",
+   "sentence": "We ___ see the sea from our window!",
+   "full": "We can see the sea from our window!",
    "options": [
     {
-     "text": "not can",
+     "text": "are can",
      "right": false,
-     "tag": "not-before-can",
-     "ru": "Not не ставят перед can: отрицание — can't, she can't see.",
-     "en": "Not does not go before can: the negative is can't, she can't see."
+     "tag": "be-with-can",
+     "ru": "Перед can не ставят are: can сам глагол, we can see.",
+     "en": "Are does not go before can: can is a verb itself, we can see."
     },
     {
-     "text": "can't to",
+     "text": "can to",
      "right": false,
      "tag": "can-with-to",
-     "ru": "После can't глагол идёт без to: can't see.",
-     "en": "After can't the verb has no to: can't see."
+     "ru": "После can глагол идёт без to: can see. «Видеть» похоже на to see, но после can to не ставят.",
+     "en": "After can the verb has no to: can see. Russian «видеть» feels like to see, but can takes no to."
     },
     {
-     "text": "can't",
+     "text": "can",
      "right": true,
      "tag": null,
-     "ru": "Can для всех одинаков, отрицание — can't, и глагол без to: she can't see.",
-     "en": "Can is the same for everyone; the negative is can't, and the verb has no to: she can't see."
+     "ru": "После can сразу идёт глагол, без to и без are: we can see the sea.",
+     "en": "Can is followed right away by the verb, with no to and no are: we can see the sea."
     }
    ],
-   "translation_ru": "Моя бабушка не видит без очков.",
+   "translation_ru": "Из нашего окна видно море!",
    "gloss": null
   },
   {
@@ -1127,32 +1127,32 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "I ___ start on Monday. Is Wednesday OK?",
-   "full": "I can't start on Monday. Is Wednesday OK?",
+   "sentence": "I ___ start next Monday. Is that OK?",
+   "full": "I can start next Monday. Is that OK?",
    "options": [
     {
-     "text": "can't",
+     "text": "can",
      "right": true,
      "tag": null,
-     "ru": "Отрицание — can't, а глагол идёт сразу, без to: I can't start.",
-     "en": "The negative is can't, and the verb follows with no to: I can't start."
+     "ru": "После can сразу идёт глагол, без to и без am: I can start.",
+     "en": "Can is followed right away by the verb, with no to and no am: I can start."
     },
     {
-     "text": "not can",
+     "text": "am can",
      "right": false,
-     "tag": "not-before-can",
-     "ru": "Not не ставят перед can: отрицание — can't, I can't start.",
-     "en": "Not does not go before can: the negative is can't, I can't start."
+     "tag": "be-with-can",
+     "ru": "Перед can не ставят am: can сам глагол, I can start.",
+     "en": "Am does not go before can: can is a verb itself, I can start."
     },
     {
-     "text": "can't to",
+     "text": "can to",
      "right": false,
      "tag": "can-with-to",
-     "ru": "После can't глагол без to: can't start.",
-     "en": "After can't the verb has no to: can't start."
+     "ru": "После can глагол идёт без to: can start. «Начать» похоже на to start, но после can to не ставят.",
+     "en": "After can the verb has no to: can start. Russian «начать» feels like to start, but can takes no to."
     }
    ],
-   "translation_ru": "Я не могу начать в понедельник. Среда подойдёт?",
+   "translation_ru": "Я могу выйти на работу в следующий понедельник. Вам так удобно?",
    "gloss": null
   },
   {
@@ -1193,32 +1193,32 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Sorry, the cafe is full.",
-   "full": "Can we sit outside?",
+   "sentence": "Dinner is at six. Is that OK?",
+   "full": "We can't come at six, but we can come at seven.",
    "options": [
     {
-     "text": "Can we sit outside?",
+     "text": "We can't come at six, but we can come at seven.",
      "right": true,
      "tag": null,
-     "ru": "Вопрос начинается с can, без do, а глагол идёт без to: Can we sit outside?",
-     "en": "The question starts with can, with no do, and the verb has no to: Can we sit outside?"
+     "ru": "Отрицание — can't, а в утверждении просто can + глагол, без are: we can come.",
+     "en": "The negative is can't, and the positive is just can plus the verb, with no are: we can come."
     },
     {
-     "text": "Do we can sit outside?",
+     "text": "We not can come at six, but we can come at seven.",
      "right": false,
-     "tag": "do-with-can",
-     "ru": "С can не нужен do: can сам начинает вопрос, Can we sit?",
-     "en": "Can needs no do; can itself starts the question: Can we sit?"
+     "tag": "not-before-can",
+     "ru": "Not не ставят перед can: «не можем» — это can't, we can't come.",
+     "en": "Not does not go before can: «не можем» is can't, we can't come."
     },
     {
-     "text": "Can we to sit outside?",
+     "text": "We can't come at six, but we are can come at seven.",
      "right": false,
-     "tag": "can-with-to",
-     "ru": "После can глагол идёт без to: Can we sit? «Сесть» похоже на to sit, но после can to не ставят.",
-     "en": "After can the verb has no to: Can we sit? Russian «сесть» feels like to sit, but can takes no to."
+     "tag": "be-with-can",
+     "ru": "Перед can не ставят are: can сам глагол, we can come.",
+     "en": "Are does not go before can: can is a verb itself, we can come."
     }
    ],
-   "translation_ru": "— Извините, кафе заполнено. — А можно нам сесть на улице?",
+   "translation_ru": "— Ужин в шесть. Вам удобно? — В шесть мы не можем прийти, но можем в семь.",
    "gloss": null
   },
   {
@@ -1226,32 +1226,32 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Tim is only two. He ___ read.",
-   "full": "Tim is only two. He can't read.",
+   "sentence": "Tim is only four, but he ___ read!",
+   "full": "Tim is only four, but he can read!",
    "options": [
     {
-     "text": "not can",
+     "text": "is can",
      "right": false,
-     "tag": "not-before-can",
-     "ru": "Not не ставят перед can: отрицание — can't, he can't read.",
-     "en": "Not does not go before can: the negative is can't, he can't read."
+     "tag": "be-with-can",
+     "ru": "Перед can не ставят is: can сам глагол, и он одинаков для всех, he can read.",
+     "en": "Is does not go before can: can is a verb itself and the same for everyone, he can read."
     },
     {
-     "text": "can't",
+     "text": "can",
      "right": true,
      "tag": null,
-     "ru": "Can для всех одинаков, и с he отрицание тоже can't: he can't read.",
-     "en": "Can is the same for everyone, so with he the negative is can't too: he can't read."
+     "ru": "Can для всех одинаков, и с he тоже просто can + глагол: he can read.",
+     "en": "Can is the same for everyone, so with he it is also just can plus the verb: he can read."
     },
     {
-     "text": "can't to",
+     "text": "can to",
      "right": false,
      "tag": "can-with-to",
-     "ru": "После can't глагол идёт без to: can't read. «Читать» похоже на to read, но после can to не ставят.",
-     "en": "After can't the verb has no to: can't read. Russian «читать» feels like to read, but can takes no to."
+     "ru": "После can глагол идёт без to: can read. «Читать» похоже на to read, но после can to не ставят.",
+     "en": "After can the verb has no to: can read. Russian «читать» feels like to read, but can takes no to."
     }
    ],
-   "translation_ru": "Тиму всего два года. Он не умеет читать.",
+   "translation_ru": "Тиму всего четыре, но он умеет читать!",
    "gloss": null
   },
   {
@@ -1391,32 +1391,32 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Sorry, the doctor ___ see you today. Please come tomorrow.",
-   "full": "Sorry, the doctor can't see you today. Please come tomorrow.",
+   "sentence": "The doctor ___ see you now. Please come in.",
+   "full": "The doctor can see you now. Please come in.",
    "options": [
     {
-     "text": "can't",
+     "text": "can",
      "right": true,
      "tag": null,
-     "ru": "Can для всех одинаков, отрицание — can't, и глагол без to: the doctor can't see you.",
-     "en": "Can is the same for everyone; the negative is can't, and the verb has no to: the doctor can't see you."
+     "ru": "Can для всех одинаков, а глагол идёт сразу за ним, без to: the doctor can see you.",
+     "en": "Can is the same for everyone, and the verb comes right after it with no to: the doctor can see you."
     },
     {
-     "text": "can't to",
+     "text": "can to",
      "right": false,
      "tag": "can-with-to",
-     "ru": "После can't глагол идёт без to: can't see.",
-     "en": "After can't the verb has no to: can't see."
+     "ru": "После can глагол идёт без to: can see.",
+     "en": "After can the verb has no to: can see."
     },
     {
-     "text": "not can",
+     "text": "is can",
      "right": false,
-     "tag": "not-before-can",
-     "ru": "Not не ставят перед can: отрицание — can't, the doctor can't see you.",
-     "en": "Not does not go before can: the negative is can't, the doctor can't see you."
+     "tag": "be-with-can",
+     "ru": "Перед can не ставят is: can сам глагол, the doctor can see you.",
+     "en": "Is does not go before can: can is a verb itself, the doctor can see you."
     }
    ],
-   "translation_ru": "Извините, врач не сможет принять вас сегодня. Приходите завтра, пожалуйста.",
+   "translation_ru": "Врач может принять вас сейчас. Проходите, пожалуйста.",
    "gloss": null
   },
   {
@@ -1523,32 +1523,32 @@
    "kind": "pick_reply",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "This is my first match as Groot.",
-   "full": "Cool! Can you make a wall for us?",
+   "sentence": "What can Groot do?",
+   "full": "He can make walls. Try him!",
    "options": [
     {
-     "text": "Cool! Do you can make a wall for us?",
+     "text": "He is can make walls. Try him!",
      "right": false,
-     "tag": "do-with-can",
-     "ru": "С can не нужен do: can сам начинает вопрос, Can you make a wall?",
-     "en": "Can needs no do; can itself starts the question: Can you make a wall?"
+     "tag": "be-with-can",
+     "ru": "Перед can не ставят is: can сам глагол, he can make.",
+     "en": "Is does not go before can: can is a verb itself, he can make."
     },
     {
-     "text": "Cool! Can you make a wall for us?",
+     "text": "He can make walls. Try him!",
      "right": true,
      "tag": null,
-     "ru": "Вопрос начинается с can, без do, а глагол идёт без to: Can you make a wall?",
-     "en": "The question starts with can, with no do, and the verb has no to: Can you make a wall?"
+     "ru": "Can для всех одинаков, а глагол идёт сразу за ним, без to: he can make walls.",
+     "en": "Can is the same for everyone, and the verb comes right after it with no to: he can make walls."
     },
     {
-     "text": "Cool! Can you to make a wall for us?",
+     "text": "He can to make walls. Try him!",
      "right": false,
      "tag": "can-with-to",
-     "ru": "После can глагол идёт без to: Can you make? «Поставить» — неопределённая форма, но после can to не ставят.",
-     "en": "After can the verb has no to: Can you make? Russian «поставить» is an infinitive, but after can there is no to."
+     "ru": "После can глагол идёт без to: can make. «Ставить» — неопределённая форма, но после can to не ставят.",
+     "en": "After can the verb has no to: can make. Russian «ставить» is an infinitive, but after can there is no to."
     }
    ],
-   "translation_ru": "— Это мой первый матч за Грута. — Круто! Можешь поставить нам стену?",
+   "translation_ru": "— Что умеет Грут? — Он умеет ставить стены. Попробуй за него сыграть!",
    "gloss": null
   },
   {
