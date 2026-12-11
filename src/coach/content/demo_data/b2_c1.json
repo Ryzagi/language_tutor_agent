@@ -1254,29 +1254,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": true,
-   "sentence": "Как сказать: «Вода в этом озере очень холодная»?",
-   "full": "The water in this lake is very cold.",
+   "sentence": "Как сказать: «Вода в этом озере сегодня очень холодная»?",
+   "full": "The water in this lake is very cold today.",
    "options": [
     {
-     "text": "Water in this lake is very cold.",
+     "text": "Water in this lake is very cold today.",
      "right": false,
      "tag": "no-article",
-     "ru": "Вода здесь конкретная — в этом озере, поэтому нужен the.",
-     "en": "This is particular water, in this lake, so it needs the."
+     "ru": "Речь не о воде вообще, а о воде в этом озере сегодня; она конкретная, поэтому нужен the.",
+     "en": "This is not water in general but the water in this lake today, so it needs the."
     },
     {
-     "text": "A water in this lake is very cold.",
+     "text": "A water in this lake is very cold today.",
      "right": false,
      "tag": "the-general",
      "ru": "Water — неисчисляемое, a с ним не ставят.",
      "en": "Water is uncountable and never takes a."
     },
     {
-     "text": "The water in this lake is very cold.",
+     "text": "The water in this lake is very cold today.",
      "right": true,
      "tag": null,
-     "ru": "Вода конкретная, в этом озере, — поэтому the; о воде вообще сказали бы без артикля.",
-     "en": "The water is in one particular lake, so the; water in general would take no article."
+     "ru": "Вода конкретная, в этом озере и сегодня, — поэтому the; о воде вообще сказали бы без артикля.",
+     "en": "This is the water in one lake on one day, so the; water in general would take no article."
     }
    ],
    "translation_ru": null,

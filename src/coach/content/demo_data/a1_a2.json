@@ -115,11 +115,11 @@
    "full": "Does your sister speak English?",
    "options": [
     {
-     "text": "Your sister speaks English?",
+     "text": "Do your sister speak English?",
      "right": false,
-     "tag": "no-do",
-     "ru": "Так вопрос задают по-русски, интонацией; в английском нужен does в начале.",
-     "en": "This is a question by intonation, as in Russian; English needs does at the start."
+     "tag": "no-third-s",
+     "ru": "Сестра — это she, поэтому в вопросе нужен does, а не do.",
+     "en": "Your sister is she, so the question takes does, not do."
     },
     {
      "text": "Does your sister speaks English?",
@@ -1011,32 +1011,32 @@
    "kind": "pick_word",
    "interest": "lol",
    "contrast": false,
-   "sentence": "___ is on Sunday. Do you want to watch it with me?",
-   "full": "The final is on Sunday. Do you want to watch it with me?",
+   "sentence": "I think ___ is on Sunday. Do you want to watch it with me?",
+   "full": "I think the final is on Sunday. Do you want to watch it with me?",
    "options": [
     {
-     "text": "The final",
+     "text": "the final",
      "right": true,
      "tag": null,
      "ru": "Финал турнира один, и оба понимают, о каком речь: the.",
      "en": "A tournament has one final, and both people know which: the."
     },
     {
-     "text": "A final",
+     "text": "a final",
      "right": false,
      "tag": "the-for-a",
      "ru": "A — для одного из многих, а финал один, поэтому the.",
      "en": "A is for one of many; there is only one final, so the."
     },
     {
-     "text": "Final",
+     "text": "final",
      "right": false,
      "tag": "no-article",
      "ru": "Перед одним предметом нужен артикль; по-русски «финал» без него, но в английском так нельзя.",
      "en": "A single countable noun needs an article, even though Russian has none."
     }
    ],
-   "translation_ru": "Финал в воскресенье. Хочешь посмотреть его со мной?",
+   "translation_ru": "Кажется, финал в воскресенье. Хочешь посмотреть его со мной?",
    "gloss": null
   },
   {
@@ -1121,11 +1121,11 @@
    "full": "Sorry, I can't play tonight: the internet is very slow.",
    "options": [
     {
-     "text": "internet",
+     "text": "a internet",
      "right": false,
-     "tag": "no-article",
-     "ru": "Интернет один на всех, поэтому с ним всегда the; русское «интернет» без артикля тянет его пропустить.",
-     "en": "There is one internet for everyone, so it always takes the."
+     "tag": "a-for-an",
+     "ru": "Перед гласным звуком было бы an, а не a; но и an тут не подходит: интернет один на всех, поэтому the.",
+     "en": "Before a vowel sound it would be an, not a; but there is one internet for everyone, so the."
     },
     {
      "text": "an internet",
@@ -1524,11 +1524,11 @@
    "full": "Excuse me, is there a pharmacy in this hospital?",
    "options": [
     {
-     "text": "there is",
+     "text": "are there",
      "right": false,
-     "tag": "q-word-order",
-     "ru": "В вопросе is выходит вперёд: is there; русский вопрос строится интонацией, а английский — порядком слов.",
-     "en": "In a question is comes first: is there; English questions change the word order."
+     "tag": "have-for-there",
+     "ru": "Аптека одна, a pharmacy, поэтому is there, а не are there.",
+     "en": "A pharmacy is one thing, so is there, not are there."
     },
     {
      "text": "is there",
@@ -1769,11 +1769,11 @@
    "full": "There are too many people online.",
    "options": [
     {
-     "text": "It has too many people online.",
+     "text": "There have too many people online.",
      "right": false,
      "tag": "have-for-there",
-     "ru": "Это калька с «у неё слишком много людей»; чтобы сказать, что где-то много людей, нужно there are.",
-     "en": "This copies Russian; to say people are somewhere, use there are."
+     "ru": "С there не бывает have; русское «есть» тянет к have, но чтобы сказать, что где-то много людей, нужно there are.",
+     "en": "There does not go with have; to say that many people are somewhere, use there are."
     },
     {
      "text": "Is too many people online.",
@@ -1838,25 +1838,25 @@
    "kind": "pick_word",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "___ is a long queue at the doctor's today.",
+   "sentence": "___ a long queue at the doctor's today.",
    "full": "There is a long queue at the doctor's today.",
    "options": [
     {
-     "text": "It",
+     "text": "Is",
      "right": false,
      "tag": "have-for-there",
-     "ru": "It is говорит о чём-то известном («это очередь»); чтобы сказать, что очередь есть, нужно there.",
-     "en": "It is talks about a known thing; to say that a queue exists, use there."
+     "ru": "Без there фраза не работает: русское «у врача очередь» обходится без него, но в английском нужно there is.",
+     "en": "Without there the sentence does not work: to say that a queue exists, use there is."
     },
     {
-     "text": "There",
+     "text": "There is",
      "right": true,
      "tag": null,
      "ru": "There is сообщает, что что-то где-то есть: there is a long queue.",
      "en": "There is says that something exists somewhere: there is a long queue."
     },
     {
-     "text": "Here",
+     "text": "Here is",
      "right": false,
      "tag": "have-for-there",
      "ru": "Here — «здесь», место; оборот «что-то есть» строится только с there.",
