@@ -86,7 +86,7 @@
     "trap": "Сумка по-русски «она», телефон «он», и тянет сказать «My bag is new. She is red». О вещи говорят it."
    },
    "notes": {
-    "tests": "Choosing it, not he or she, for a thing just named, and keeping it as the subject before is.",
+    "tests": "Choosing it, not he or she, for a thing just named, and keeping the subject pronoun (it, or he, she or they) before is or are.",
     "mistakes": [
      {
       "tag": "he-she-for-thing",
@@ -102,11 +102,11 @@
       "tag": "it-left-out",
       "family": "pronouns",
       "owner": "a0-pronouns-it",
-      "what_ru": "Пропускает it и начинает фразу с is.",
-      "what_en": "Leaves out the subject it and starts the sentence with is.",
+      "what_ru": "Пропускает подлежащее it (или he, she, they) и начинает фразу с is или are.",
+      "what_en": "Leaves out the subject pronoun (it, or he, she or they) and starts the sentence with is or are.",
       "wrong": "My bag is new. Is red.",
       "right": "My bag is new. It is red.",
-      "from_russian": "По-русски можно сказать «Сумка новая. Красная.» без «она», и подлежащее теряется."
+      "from_russian": "По-русски подлежащее, которое уже ясно, можно не повторять: «Сумка новая. Красная.», «Это мой брат. Врач.», и в английском оно теряется."
      },
      {
       "tag": "be-omitted",
@@ -132,7 +132,9 @@
     ]
    },
    "cautions": [
-    "Keep to things. A pet or another animal is often he or she in English, so an animal is never the noun that decides between it and he or she."
+    "Never let an animal decide between it and he or she: a pet is often he or she in English. The nouns are things, or people where he or she is the right answer.",
+    "he-she-for-thing stands only where the thing alone can be meant: no person of that sex is named in the sentence or just before it.",
+    "it-left-out stands only at the start of a new sentence or a reply, and the option keeps is or are (Is red., Is at work.). Never after and or but inside one sentence, where English may drop a repeated subject (Our flat is old, but is very nice.), and never a reply with neither the pronoun nor the verb (At work.), which is right English."
    ]
   },
   {
@@ -261,11 +263,11 @@
       "tag": "this-for-these",
       "family": "pronouns",
       "owner": "a0-this-these",
-      "what_ru": "Говорит this is или that is о нескольких предметах или людях.",
-      "what_en": "Uses this is or that is for several things or people.",
+      "what_ru": "Путает this и these: говорит this is или that is о нескольких предметах или людях, а these или those об одном.",
+      "what_en": "Confuses this and these: uses this is or that is for several things or people, or these or those for one.",
       "wrong": "This is my friends.",
       "right": "These are my friends.",
-      "from_russian": "Русское «это» не меняется: «Это мой друг» и «Это мои друзья»."
+      "from_russian": "Русское «это» не меняется: «Это мой друг» и «Это мои друзья». А this и these для русского уха звучат почти одинаково, и их путают в обе стороны."
      },
      {
       "tag": "is-for-are",
@@ -298,7 +300,11 @@
     "both_fine": [
      "this or that for one thing when nothing in the sentence says near or far (Who is this? / Who is that? on the phone)"
     ]
-   }
+   },
+   "cautions": [
+    "Build the these-for-this side of this-for-these (These is my bag., These are my bag.) on a noun that is singular in Russian too (сумка, телефон); never on money or a watch (деньги and часы are plural in Russian): their number is the ground of later themes.",
+    "Near and far are not tested: where one thing is the answer, That is never a wrong option (___ bag is new.: This / These / Those)."
+   ]
   },
   {
    "id": "a0-to-be-negative",
@@ -386,7 +392,7 @@
      "*Is she* at home?",
      "*Are* your parents here?"
     ],
-    "trap": "По-русски вопрос задают голосом: «Вы учитель?». Но «You are a teacher?» звучит как удивление, а обычный вопрос: Are you a teacher? И не начинай с do: «Do you ready?»."
+    "trap": "По-русски вопрос задают голосом: «Вы учитель?». А «You are a teacher?» звучит как переспрос или удивление; обычный вопрос: Are you a teacher? Is и are не повторяют: не «Is this is your bag?». И не начинай с do: «Do you ready?»."
    },
    "notes": {
     "tests": "Putting am, is or are first, before the subject, to ask a plain yes/no question, and choosing the form that matches the subject.",
@@ -395,10 +401,11 @@
       "tag": "be-question-order",
       "family": "word-order",
       "owner": "a0-to-be-questions",
-      "what_ru": "Оставляет порядок слов утверждения и задаёт вопрос одной интонацией.",
-      "what_en": "Keeps statement word order and makes the question with the voice alone.",
-      "wrong": "Excuse me, you are a teacher here?",
-      "right": "Excuse me, are you a teacher here?",
+      "slot": "form",
+      "what_ru": "Задаёт обычный вопрос «да или нет» в порядке утверждения (you are вместо are you), например в анкете или опросе.",
+      "what_en": "Keeps statement order (you are instead of are you) in a plain yes/no question, such as the question of a form or a survey.",
+      "wrong": "A form asks: You are a student? Yes / No",
+      "right": "A form asks: Are you a student? Yes / No",
       "from_russian": "По-русски вопрос задают голосом, не меняя порядка слов: «Вы здесь учитель?»."
      },
      {
@@ -415,10 +422,20 @@
       "tag": "is-for-are",
       "family": "agreement",
       "owner": "a0-to-be",
-      "what_ru": "Ставит is перед you, we, they или словом во множественном числе.",
-      "what_en": "Uses is before you, we, they or a plural noun.",
+      "what_ru": "Путает is и are в начале вопроса: is перед you, we, they или словом во множественном числе, are перед he, she, it или словом в единственном.",
+      "what_en": "Confuses is and are at the start of the question: is before you, we, they or a plural noun, or are before he, she, it or a singular noun.",
       "wrong": "Is your parents at home?",
       "right": "Are your parents at home?",
+      "from_russian": null
+     },
+     {
+      "tag": "be-doubled-in-question",
+      "family": "word-order",
+      "owner": "a0-to-be-questions",
+      "what_ru": "Ставит am, is или are первым и повторяет его после подлежащего.",
+      "what_en": "Puts am, is or are first and repeats it after the subject.",
+      "wrong": "Is this is your bag?",
+      "right": "Is this your bag?",
       "from_russian": null
      }
     ],
@@ -430,9 +447,14 @@
     ],
     "both_fine": [
      "You ready? / Are you ready? (casual speech drops are)",
-     "You're a teacher? / So you're a teacher? (statement order with a rising voice checks what one already thinks or shows surprise; set be-question-order only in a plain first question such as Excuse me, ___ a teacher here?)"
+     "You're a teacher? / So you're a teacher? / This is the train to Kazan? (statement order with a rising voice is a normal checking or surprised question in speech and in chat: set be-question-order only in the written question of a form, a survey or a quiz; see the cautions)"
     ]
-   }
+   },
+   "cautions": [
+    "be-question-order stands only in the whole-sentence kinds (pick_sentence, pick_reply), and only as the written question of a form, a survey or a quiz that the cue or the remark names (Как написать вопрос в анкете: «Вы студент?»), in about four of the 24. Everywhere else (speech, chat, a phone call, a question about something in view, booked, announced or just said) \"You are a teacher?\" or \"This is the train to Kazan?\" is a normal checking or surprised question and is never a wrong option.",
+    "is-for-are runs both ways here (Is your parents...?, Are she...?), so a one-word gap may hold Is, Are and Do or Does with any subject. Never build it on family, team, group or class, which British English may follow with are.",
+    "be-doubled-in-question repeats the verb after the subject (Is this is your bag?, Are you are ready?). It stands in the whole-sentence kinds: a gap never holds the subject."
+   ]
   },
   {
    "id": "a0-question-words",
@@ -454,10 +476,10 @@
      "*How are* you?",
      "*Who is* that man?"
     ],
-    "trap": "«Где он?» тянет сказать «Where he?» или «Where he is?». Нужно Where is he? А имя спрашивают с what: не «How is your name?»."
+    "trap": "«Где он?» тянет сказать «Where he?» или «Where he is?». Нужно Where is he? А имя и слово спрашивают с what: What is your name?, What is this in English?, а не «How is…?»."
    },
    "notes": {
-    "tests": "Putting the question word first, then is or are, then the subject, and asking for a name with what, not how.",
+    "tests": "Putting the question word first, then is or are to match the subject, then the subject, and asking for a name or a word with what, not how.",
     "mistakes": [
      {
       "tag": "wh-be-order",
@@ -483,25 +505,40 @@
       "tag": "how-for-what",
       "family": "word-choice",
       "owner": "a0-question-words",
-      "slot": "name",
-      "what_ru": "Спрашивает имя через how.",
-      "what_en": "Asks for a name with how instead of what.",
+      "what_ru": "Спрашивает имя или слово через how: How is your name?, How is this in English?",
+      "what_en": "Asks for a name or a word with how instead of what (How is your name?, How is this in English?).",
       "wrong": "How is your name?",
       "right": "What is your name?",
-      "from_russian": "Русское «Как тебя зовут?» начинается с «как», и его переводят how."
+      "from_russian": "Русские «Как тебя зовут?» и «Как это по-английски?» начинаются с «как», и его переводят how."
+     },
+     {
+      "tag": "is-for-are",
+      "family": "agreement",
+      "owner": "a0-to-be",
+      "what_ru": "Путает is и are после вопросительного слова: is перед словом во множественном числе, are перед словом в единственном.",
+      "what_en": "Confuses is and are after the question word: is before a plural subject, or are before a singular one.",
+      "wrong": "Where is my keys?",
+      "right": "Where are my keys?",
+      "from_russian": null
      }
     ],
     "contrast": [
      {
-      "form": "how for a name",
+      "form": "how for a name or a word",
       "tag": "how-for-what"
      }
     ],
     "both_fine": [
      "What's your name? / What is your name?",
-     "Where's Anna? / Where is Anna?"
+     "Where's Anna? / Where is Anna?",
+     "Where's my keys? / What's these? (a contracted 's before a plural is heard in casual speech): build is-for-are with a full is (Where is my keys?)"
     ]
-   }
+   },
+   "cautions": [
+    "how-for-what only where the question asks for a name or a word (How is your name?, How is this in English?): How is your dog? or How is your new job? is right English, asking how someone or something is.",
+    "how-for-what may stand in any exercise, not only the contrast ones, in about eight of the 24. In a gap it goes with be-omitted or is-for-are (___ your name?: What is / How is / What); beside wh-be-order it stands only in the whole-sentence kinds.",
+    "An is-for-are option keeps the full verb (Where is my keys?, How are your mum?): Where's my keys? is heard from native speakers. Never build it on family, team or group."
+   ]
   },
   {
    "id": "a0-please-thanks",
@@ -572,11 +609,11 @@
       "family": "literal",
       "owner": "a0-please-thanks",
       "slot": "sorry-reply",
-      "what_ru": "Отвечает на sorry словом nothing.",
-      "what_en": "Answers sorry with Nothing, a word-for-word Russian reply.",
+      "what_ru": "Отвечает на sorry дословным «Ничего» или «Ничего страшного»: Nothing, Nothing terrible.",
+      "what_en": "Answers sorry with Nothing or Nothing terrible, word-for-word Russian replies.",
       "wrong": "Sorry! Nothing.",
       "right": "Sorry! That's OK.",
-      "from_russian": "Это дословный перевод русского «Ничего» в ответ на извинение."
+      "from_russian": "Это дословный перевод русских «Ничего» и «Ничего страшного» в ответ на извинение."
      }
     ],
     "contrast": [
@@ -592,7 +629,11 @@
      "Sorry, … / Excuse me, … to get someone's attention (British English uses both)",
      "It's nothing. / It was nothing. (to thanks for a favour) and Never mind. (to sorry, above all British) are right, so never wrong options"
     ]
-   }
+   },
+   "cautions": [
+    "Never make Please a wrong option after Oh, or before it was nothing, it's my job or don't mention it: Oh, please! It was nothing. is a right reply to thanks or praise. A lone Please. as the reply to thanks is wrong.",
+    "Here, please (from Вот, пожалуйста) is a second form of please-when-handing, and Nothing terrible a second form of nothing-for-thats-ok: a gap on handing or on sorry may offer both forms of its one mistake."
+   ]
   },
   {
    "id": "a0-possessive-adjectives",
@@ -610,7 +651,7 @@
     "pattern": "I → my · you → your · he → his · she → her · we → our · they → their",
     "examples": [
      "Tom is with *his* sister.",
-     "Anna loves *her* job.",
+     "Anna is with *her* brother.",
      "*Their* house is big."
     ],
     "trap": "Русское «свою» не говорит, чья сестра, и выбирают по предмету: «Tom is with her sister». А «его» путают с him: «him sister»."
@@ -622,8 +663,8 @@
       "tag": "his-her-by-thing",
       "family": "pronouns",
       "owner": "a0-possessive-adjectives",
-      "what_ru": "Выбирает his или her по предмету, а не по хозяину.",
-      "what_en": "Chooses his or her by the thing owned, not by the owner.",
+      "what_ru": "Выбирает his или her по предмету, а не по хозяину, в том числе там, где нужно their.",
+      "what_en": "Chooses his or her by the thing owned, not by the owner, also where their is needed.",
       "wrong": "Tom is at home with her sister.",
       "right": "Tom is at home with his sister.",
       "from_russian": "Русские «свой» и «мой» меняются по предмету («со своей сестрой», «моя сестра»), и кажется, что сестре нужно her."
@@ -656,9 +697,14 @@
      }
     ],
     "both_fine": [
-     "his or her for someone other than the subject when the context names that person (Tom and Anna are here. Tom is with her sister.): set his-her-by-thing only where the subject is the one person named"
+     "his or her for someone other than the subject when the context names that person (Tom and Anna are here. Tom is with her sister.): set his-her-by-thing only where nobody its wrong his or her could mean is named: one owner (Tom is with ___ sister.) or owners all of the other sex (Tom and Max are with ___ sister.)"
     ]
-   }
+   },
+   "cautions": [
+    "Never build possessive-omitted on mum, mom, dad, grandma or grandpa: I'm at home with Mum is right English, where the word is used as a name.",
+    "his-her-by-thing also gives their a gap: Tom and Max are with ___ sister. (their / her / them). The wrong his or her must have nobody to point to: no one of its sex is named.",
+    "Explain possessive-omitted by English needing the word, never by an unclear owner: the owner is clear, which is why Russian leaves the word out."
+   ]
   },
   {
    "id": "a0-from-country",
@@ -730,7 +776,10 @@
      "I'm Russian. / I'm a Russian. (the second is less usual but correct)",
      "Where are you from? / Where do you come from?"
     ]
-   }
+   },
+   "cautions": [
+    "be-omitted only in a statement (I from Spain.): a question with are dropped (You from Germany?) is normal casual speech, never a wrong option."
+   ]
   },
   {
    "id": "a0-be-age-feelings",
@@ -800,7 +849,8 @@
     ]
    },
    "cautions": [
-    "\"I'm 20 years\", without old, is heard but is not standard: it is neither a wrong option nor a right one. Write \"I'm 20\" or \"I'm 20 years old\"."
+    "\"I'm 20 years\", without old, is heard but is not standard: it is neither a wrong option nor a right one. Write \"I'm 20\" or \"I'm 20 years old\".",
+    "me-for-i only where Russian says мне: age (мне 20) and cold, hot, sad, scared or better (мне холодно, жарко, грустно, страшно, лучше). Never with hungry, tired or ready, which Russian says with я."
    ]
   },
   {
@@ -895,17 +945,17 @@
     "trap": "После he и she забывают has: «He have a dog». И am перед have не ставят: «I am have a car» так не говорят."
    },
    "notes": {
-    "tests": "Using have or has to say what someone owns, with has after he, she, it or one person's name.",
+    "tests": "Using have or has to say what someone owns: has after he, she, it or one person's name, have after I, you, we, they or a plural subject.",
     "mistakes": [
      {
       "tag": "have-for-has",
       "family": "agreement",
       "owner": "a0-have",
-      "what_ru": "Ставит have после he, she, it или имени одного человека.",
-      "what_en": "Uses have after he, she, it or one person's name.",
+      "what_ru": "Путает have и has: have после he, she, it или имени одного человека, has после I, you, we, they или слова во множественном числе.",
+      "what_en": "Confuses have and has: have after he, she, it or one person's name, or has after I, you, we, they or a plural subject.",
       "wrong": "He have a dog.",
       "right": "He has a dog.",
-      "from_russian": "Русское «есть» одно для всех: «у меня есть», «у него есть», и особая форма не нужна."
+      "from_russian": "Русское «есть» одно для всех: «у меня есть», «у него есть», «у них есть», и выбирать форму по тому, у кого есть, непривычно."
      },
      {
       "tag": "be-with-have",
@@ -939,7 +989,11 @@
      "I have a car. / I've got a car.",
      "She has a cat. / She's got a cat."
     ]
-   }
+   },
+   "cautions": [
+    "have-for-has runs both ways: have after he or she, and has after I, you, we, they or a plural (My parents has a car.), so a gap may have have as its right answer (have / has / are have).",
+    "Never build have-for-has on family, team, group or company: My family have a dog is British English."
+   ]
   },
   {
    "id": "a0-place-prepositions",
@@ -959,27 +1013,27 @@
      "Who is *in* the photo?",
      "The bank is *near* my house."
     ],
-    "trap": "«На фото», «на картинке», «на небе» тянут к on, а нужно in: in the photo, in the sky. И «недалеко от» не даёт from: near my house."
+    "trap": "«На фото», «на кухне», «на небе» тянут к on, а нужно in: in the photo, in the kitchen, in the sky. А «в интернете» по-английски on the internet. И «недалеко от» не даёт from: near my house."
    },
    "notes": {
-    "tests": "Choosing in, on, under, next to or near for where a thing is, above all in, not on or at, for what is in a photo, a picture or the sky, and near with no from.",
+    "tests": "Choosing in, on, under, next to or near for where a thing is: above all in, not on or at, for what is in a photo, a picture, the kitchen or the sky, on, not in, for what is on the internet, and near with no from.",
     "mistakes": [
      {
       "tag": "on-for-in-place",
       "family": "prepositions",
       "owner": "a0-place-prepositions",
-      "what_ru": "Ставит on там, где по-русски «на», а по-английски in: in the photo, in the sky.",
-      "what_en": "Uses on where Russian says on but English has in (in the photo, in the sky).",
+      "what_ru": "Ставит on там, где по-русски «на», а по-английски in: in the photo, in the kitchen, in the sky.",
+      "what_en": "Uses on where Russian says на but English has in (in the photo, in the kitchen, in the sky).",
       "wrong": "My mom is on the photo.",
       "right": "My mom is in the photo.",
-      "from_russian": "По-русски «на фото», «на картинке», «на небе», и «на» переводят on."
+      "from_russian": "По-русски «на фото», «на кухне», «на небе», и «на» переводят on."
      },
      {
       "tag": "at-for-in-place",
       "family": "prepositions",
       "owner": "a0-place-prepositions",
-      "what_ru": "Ставит at вместо in: at the photo, at the picture.",
-      "what_en": "Uses at instead of in for what is in a photo or a picture.",
+      "what_ru": "Ставит at вместо in там, где по-русски «на»: at the photo, at the kitchen.",
+      "what_en": "Uses at instead of in where Russian says на: for what is in a photo, a picture or the kitchen.",
       "wrong": "My mom is at the photo.",
       "right": "My mom is in the photo.",
       "from_russian": null
@@ -1004,6 +1058,17 @@
       "wrong": "The bank is near from my house.",
       "right": "The bank is near my house.",
       "from_russian": "Русское «недалеко от дома» переводят по словам, и «от» становится from."
+     },
+     {
+      "tag": "in-for-on-online",
+      "family": "prepositions",
+      "owner": "a0-place-prepositions",
+      "slot": "on-right",
+      "what_ru": "Ставит in там, где по-русски «в», а по-английски on: on the internet, on Instagram.",
+      "what_en": "Uses in where Russian says в but English has on (on the internet, on Instagram).",
+      "wrong": "My photo is in the internet.",
+      "right": "My photo is on the internet.",
+      "from_russian": "По-русски «в интернете», «в инстаграме», и «в» переводят in."
      }
     ],
     "contrast": [
@@ -1023,7 +1088,9 @@
     ]
    },
    "cautions": [
-    "Under and next to are in the rule card but have no mistake of their own in the notes: they may be the right answer or stand in the sentence, with the wrong options made from the notes' mistakes only."
+    "Under and next to are in the rule card but have no mistake of their own in the notes: they may be the right answer or stand in the sentence, with the wrong options made from the notes' mistakes only.",
+    "on-for-in-place and at-for-in-place only where Russian says на and English in: a photo, a picture, a painting, the kitchen, the sky (at-for-in-place not with the sky). Never the street, a field, a tree, a screen, a map, a page or a balcony, where on is right or both are.",
+    "in-for-on-online only for something posted online: a photo, a video or a post on the internet or on Instagram. Never a phone, a laptop, an app, a chat, a game or a server, where in is right too (in my phone, in the app, in the chat)."
    ]
   },
   {
@@ -1094,7 +1161,9 @@
     ]
    },
    "cautions": [
-    "\"No running!\", \"No smoking\" and other signs of that shape are correct English and are never a wrong option. The mistake is no before a verb in a sentence said to a person (\"No run here!\")."
+    "\"No running!\", \"No smoking\" and other signs of that shape are correct English and are never a wrong option. The mistake is no before a verb in a sentence said to a person (\"No run here!\").",
+    "not-for-dont only before a verb (Not run!): Not now!, Not here! and Not so loud! are right English.",
+    "no-for-dont before an action verb (No run here!), not before be: few learners would choose No be sad."
    ]
   },
   {
@@ -1166,7 +1235,10 @@
      "can't / cannot",
      "Can I …? / May I …? to ask for permission"
     ]
-   }
+   },
+   "cautions": [
+    "Build do-with-can on do and don't (Do you can swim?, I don't can swim): does and doesn't are forms the learner has not met as right ones."
+   ]
   }
  ]
 }
