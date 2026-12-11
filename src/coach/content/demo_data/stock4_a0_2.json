@@ -38,32 +38,32 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Sorry, Masha ___ at home right now.",
-   "full": "Sorry, Masha isn't at home right now.",
+   "sentence": "Anna ___ my girlfriend. She is my sister!",
+   "full": "Anna isn't my girlfriend. She is my sister!",
    "options": [
     {
      "text": "isn't",
      "right": true,
      "tag": null,
-     "ru": "Маша — это she, а с she нужно is. Not ставят после is: isn't, то есть is not.",
-     "en": "Masha is she, and she takes is. Not goes after is: isn't, that is, is not."
+     "ru": "Анна — это she, а с she нужно is. Not ставят после is: isn't, то есть is not.",
+     "en": "Anna is she, and she takes is. Not goes after is: isn't, that is, is not."
     },
     {
      "text": "not",
      "right": false,
      "tag": "be-omitted",
-     "ru": "По-русски «Маши нет дома» без глагола «быть», но в английском перед not нужен is: isn't.",
-     "en": "Russian «Маши нет дома» has no verb be, but English needs is before not: isn't."
+     "ru": "По-русски «Анна не моя девушка» без глагола «быть», но в английском перед not нужен is: isn't.",
+     "en": "Russian «Анна не моя девушка» has no verb be, but English needs is before not: isn't."
     },
     {
      "text": "doesn't",
      "right": false,
      "tag": "do-for-be",
-     "ru": "Doesn't ставят перед обычным глаголом, а at home — это место. С местом нужен is: isn't at home.",
-     "en": "Doesn't goes before a normal verb; at home is a place, and a place takes is: isn't at home."
+     "ru": "Doesn't ставят перед обычным глаголом, а my girlfriend — существительное. С ним нужен is: isn't.",
+     "en": "Doesn't goes before a normal verb; my girlfriend is a noun, so it takes is: isn't."
     }
    ],
-   "translation_ru": "Извините, Маши сейчас нет дома.",
+   "translation_ru": "Анна не моя девушка. Она моя сестра!",
    "gloss": null
   },
   {
@@ -837,8 +837,8 @@
      "text": "Is",
      "right": true,
      "tag": null,
-     "ru": "Музей один, это it, поэтому Is, и в вопросе он стоит первым.",
-     "en": "One museum is it, so Is, and in a question it comes first."
+     "ru": "Музей один, это it, а с it нужно is; в вопросе Is стоит первым, перед the museum.",
+     "en": "The museum is one thing, it, and it takes is; in a question Is comes first, before the museum."
     },
     {
      "text": "Are",
@@ -929,8 +929,8 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "That girl is so nice. ___ she your sister?",
-   "full": "That girl is so nice. Is she your sister?",
+   "sentence": "___ she your sister or your friend?",
+   "full": "Is she your sister or your friend?",
    "options": [
     {
      "text": "Does",
@@ -954,7 +954,7 @@
      "en": "She is one person, so is, and in a question is comes before she: Is she...?"
     }
    ],
-   "translation_ru": "Эта девушка такая милая. Она твоя сестра?",
+   "translation_ru": "Она твоя сестра или подруга?",
    "gloss": null
   },
   {
@@ -1075,8 +1075,8 @@
      "text": "Is",
      "right": true,
      "tag": null,
-     "ru": "Начальник один, это he или she, поэтому Is, и он стоит первым.",
-     "en": "Your boss is one person, he or she, so Is, and it comes first."
+     "ru": "Начальник один, это he или she, поэтому is; в вопросе Is стоит первым, перед your new boss.",
+     "en": "Your boss is one person, he or she, so is; in a question Is comes first, before your new boss."
     },
     {
      "text": "Does",
@@ -1181,8 +1181,8 @@
      "text": "Is",
      "right": true,
      "tag": null,
-     "ru": "Райнхардт — один герой, he, поэтому Is, и он стоит первым.",
-     "en": "Reinhardt is one hero, he, so Is, and it comes first."
+     "ru": "Райнхардт — один герой, he, поэтому is; в вопросе Is стоит первым, перед Reinhardt.",
+     "en": "Reinhardt is one hero, he, so is; in a question Is comes first, before Reinhardt."
     }
    ],
    "translation_ru": "Райнхардт — танк?",
@@ -1193,7 +1193,7 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как написать вопрос для опроса сотрудников: «Вы довольны своей работой?»",
+   "sentence": "В опросе для сотрудников первый вопрос такой: «Вы довольны своей работой?» Как его написать?",
    "full": "Are you happy with your job?",
    "options": [
     {
@@ -1292,32 +1292,32 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как спросить: «Извините, эти места свободны?»",
-   "full": "Excuse me, are these seats free?",
+   "sentence": "Как спросить: «Извините, это место свободно?»",
+   "full": "Excuse me, is this seat free?",
    "options": [
     {
-     "text": "Excuse me, do these seats free?",
+     "text": "Excuse me, does this seat free?",
      "right": false,
      "tag": "do-for-be",
-     "ru": "Do нужен в вопросе с обычным глаголом, а free (свободный) — прилагательное, с ним нужен are.",
-     "en": "Do is for a question with a normal verb; free is an adjective, so it takes are."
+     "ru": "Does нужен в вопросе с обычным глаголом, а free (свободный) — прилагательное, с ним нужен is.",
+     "en": "Does is for a question with a normal verb; free is an adjective, so it takes is."
     },
     {
-     "text": "Excuse me, is these seats free?",
+     "text": "Excuse me, are this seat free?",
      "right": false,
      "tag": "is-for-are",
-     "ru": "Is — для одного (this, he, she, it), а these seats — это they, поэтому are.",
-     "en": "Is is for one (this, he, she, it); these seats are they, so are."
+     "ru": "Are — для you, we, they и нескольких предметов, а this seat — одно место, поэтому is.",
+     "en": "Are is for you, we, they and more than one thing; this seat is one place, so is."
     },
     {
-     "text": "Excuse me, are these seats free?",
+     "text": "Excuse me, is this seat free?",
      "right": true,
      "tag": null,
-     "ru": "Seats — несколько мест, they, поэтому are, и в вопросе are стоит перед these seats.",
-     "en": "Seats are more than one, they, so are, and in a question are comes before these seats."
+     "ru": "This seat — одно место, it, поэтому is, и в вопросе is стоит перед this seat.",
+     "en": "This seat is one place, it, so is, and in a question is comes before this seat."
     }
    ],
-   "translation_ru": "Извините, эти места свободны?",
+   "translation_ru": "Извините, это место свободно?",
    "gloss": null
   },
   {
@@ -1490,32 +1490,32 @@
    "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Our quiz for Friday is almost ready. Question 10 is for you!",
-   "full": "OK! Is a tomato a fruit? Yes / No",
+   "sentence": "Our quiz for Friday is almost ready. Question 10 is still empty!",
+   "full": "OK, question 10: Is a tomato a fruit? Yes / No",
    "options": [
     {
-     "text": "OK! A tomato is a fruit? Yes / No",
+     "text": "OK, question 10: A tomato is a fruit? Yes / No",
      "right": false,
      "tag": "be-question-order",
      "ru": "По-русски вопрос задают голосом, не меняя порядка слов, но в письменном вопросе викторины по-английски is ставят первым: Is a tomato…?",
      "en": "Russian asks with the voice alone, but a written English question in a quiz puts is first: Is a tomato…?"
     },
     {
-     "text": "OK! Is a tomato a fruit? Yes / No",
+     "text": "OK, question 10: Is a tomato a fruit? Yes / No",
      "right": true,
      "tag": null,
      "ru": "Помидор один, это it, поэтому is, и в вопросе is стоит перед a tomato.",
      "en": "A tomato is one thing, it, so is, and in a question is comes before a tomato."
     },
     {
-     "text": "OK! Is a tomato is a fruit? Yes / No",
+     "text": "OK, question 10: Is a tomato is a fruit? Yes / No",
      "right": false,
      "tag": "be-doubled-in-question",
      "ru": "Is уже стоит первым, поэтому после a tomato его не повторяют: Is a tomato a fruit?",
      "en": "Is already comes first, so it is not repeated after a tomato: Is a tomato a fruit?"
     }
    ],
-   "translation_ru": "— Наша викторина на пятницу почти готова. Десятый вопрос для тебя! — Хорошо! Помидор — это фрукт? Да / Нет",
+   "translation_ru": "— Наша викторина на пятницу почти готова. Десятый вопрос ещё пустой! — Хорошо, десятый вопрос: Помидор — это фрукт? Да / Нет",
    "gloss": null
   },
   {
