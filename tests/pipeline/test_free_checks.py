@@ -9,6 +9,7 @@ from typing import Any
 import pytest
 
 from coach.content.demo import demo_exercises, demo_themes
+from coach.content.fixture import fixture_themes
 from coach.content.model import ExerciseKind
 from coach.engine.levels import Level
 from coach.pipeline import free_checks
@@ -232,8 +233,13 @@ def test_every_starter_exercise_of_the_demo_pack_passes_every_free_check():
     themes, _families = demo_themes()
     infos = {info.theme.id: info for info in themes}
     exercises = demo_exercises(themes)
-    starters = [exercise for exercise in exercises if int(exercise.key.rsplit("-", 1)[1]) in STARTER_NUMBERS]
-    assert len(starters) == 26 * 2 * len(STARTER_INTERESTS)
+    first = {info.theme.id for info in fixture_themes()[0]}  # the 26 themes the starter files were written for
+    starters = [
+        exercise
+        for exercise in exercises
+        if exercise.theme_id in first and int(exercise.key.rsplit("-", 1)[1]) in STARTER_NUMBERS
+    ]
+    assert len(starters) == len(first) * 2 * len(STARTER_INTERESTS)
     assert {exercise.interest for exercise in starters} == set(STARTER_INTERESTS)
     keys = Counter(stock_key(exercise.kind, exercise.sentence, exercise.full_sentence) for exercise in exercises)
     failed = []

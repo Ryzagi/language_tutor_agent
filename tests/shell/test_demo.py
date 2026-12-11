@@ -528,7 +528,22 @@ def test_the_first_stock_of_each_new_theme_keeps_the_rules_of_its_series():
 
 # The new themes that have gone live, in the order they went live: the pack's list (course_data/live.json), pinned
 # here. A theme on it is never taken off; with each series that makes themes live, they are added there and here.
-GONE_LIVE: tuple[str, ...] = ()
+GONE_LIVE: tuple[str, ...] = (
+    "a0-pronouns-it",
+    "a0-this-these",
+    "a0-to-be-negative",
+    "a0-to-be-questions",
+    "a0-question-words",
+    "a0-please-thanks",
+    "a0-possessive-adjectives",
+    "a0-from-country",
+    "a0-be-age-feelings",
+    "a0-it-weather-time",
+    "a0-have",
+    "a0-place-prepositions",
+    "a0-imperative",
+    "a0-can",
+)
 
 
 def test_the_list_of_new_themes_gone_live_only_grows():
