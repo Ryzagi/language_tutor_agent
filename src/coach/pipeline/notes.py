@@ -11,7 +11,7 @@ from types import MappingProxyType
 from pydantic import BaseModel
 
 from coach.ai.api import Ai, AiRefused, Step
-from coach.content.model import Content, Contrast, Doubt, Mistake, ThemeInfo, ThemeType, WriterNotes
+from coach.content.model import FAMILIES, Content, Contrast, Doubt, Mistake, ThemeInfo, ThemeType, WriterNotes
 from coach.store.notes import MAX_TAG_CHARS, MISTAKES, TAG_NAME, usable_tags
 
 DRAFT_ATTEMPTS = 2  # a first draft, and one more with the first one's faults
@@ -272,7 +272,7 @@ def _theme_lines(content: Content, theme_id: str) -> list[str]:
         *tag_lines(content, theme_id),
         "",
         "Families of mistakes (a new tag takes one of these, written as here):",
-        *(f"- {family}" for family in sorted(set(content.tmap.families.values()))),
+        *(f"- {family}" for family in FAMILIES),
     ]
 
 
@@ -344,7 +344,7 @@ def draft_faults(content: Content, theme_id: str, draft: NotesDraft) -> list[str
     text holds a long dash. Raises KeyError for a theme that is not a live theme of the content."""
     _live(content, theme_id)
     usable = usable_tags(content, theme_id)
-    families = set(content.tmap.families.values())
+    families = set(FAMILIES)
     faults: list[str] = []
     fewest, most = MISTAKES
     if not fewest <= len(draft.mistakes) <= most:
@@ -542,7 +542,7 @@ def _as_draft(notes: WriterNotes, new_tags: Mapping[str, str]) -> NotesDraft:
 
 def _tag_faults(content: Content, usable: dict[str, str], families: set[str], mistake: MistakeDraft) -> list[str]:
     """What ``set_notes`` would refuse in the mistake's tag and family: a listed tag is taken with no family; any
-    other tag of the map, not at all; a new tag, when it is well named and its family is one of the map's."""
+    other tag of the map, not at all; a new tag, when it is well named and its family is one of ``families``."""
     tag, family = mistake.tag, mistake.family
     if tag in usable:
         if family is None:

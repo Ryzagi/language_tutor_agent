@@ -55,6 +55,8 @@ def every_plan(content: Content, contrasts: int = 0) -> Iterator[tuple[str, Them
     fewest, most = MISTAKES
     for number in range(fewest, most + 1):
         for level in Level:
+            if number < (2 if level <= Level.A2 else 3):  # fewer than an order's wrong options: plan_orders refuses
+                continue
             info = with_mistakes(content, number, contrasts, level=level)
             for count in COUNTS:
                 for seed in SEEDS:

@@ -6,7 +6,7 @@ from dataclasses import replace
 import pytest
 
 from coach.ai.api import AiOutOfQuota, AiRefused, Step
-from coach.content.model import Content, Contrast, Doubt, Mistake, ThemeType, WriterNotes
+from coach.content.model import FAMILIES, Content, Contrast, Doubt, Mistake, ThemeType, WriterNotes
 from coach.engine.themes import build_map
 from coach.pipeline.audit import audit_prompt
 from coach.pipeline.notes import (
@@ -108,7 +108,10 @@ def nine_mistakes(draft: NotesDraft) -> NotesDraft:
 
 
 SPOILED: dict[str, tuple[str, Callable[[NotesDraft], NotesDraft]]] = {  # what the fault line says, and the spoil
-    "two-mistakes": ("hold 2 mistakes", lambda d: with_mistakes(d, d.mistakes[:2])),
+    "too-few-mistakes": (
+        f"hold {MISTAKES[0] - 1} mistakes",
+        lambda d: with_mistakes(d, d.mistakes[: MISTAKES[0] - 1]),
+    ),
     "nine-mistakes": ("hold 9 mistakes", nine_mistakes),
     "same-tag-twice": ("'ps-for-pp' is on 2 mistakes", lambda d: with_mistakes(d, [*d.mistakes, d.mistakes[0]])),
     "unknown-tag-without-family": ("not a listed tag", lambda d: spoil_mistake(d, 3, family=None)),
@@ -176,6 +179,20 @@ def test_a_listed_tag_says_what_mistake_it_names_when_its_theme_has_notes(conten
     content = replace(content, themes={**content.themes, owner: replace(content.themes[owner], notes=notes)})
     prompt = draft_prompt(content, THEME)
     assert named in next(line for line in prompt.splitlines() if line.startswith("- be-omitted "))
+
+
+def test_the_drafter_is_given_every_family_of_mistakes_and_two_to_eight_mistakes(content):
+    lines = draft_prompt(content, THEME).splitlines()
+    at = lines.index("Families of mistakes (a new tag takes one of these, written as here):")
+    assert lines[at + 1 :] == [f"- {family}" for family in FAMILIES]  # those the map holds no tag of yet too
+    assert "mistakes: 2 to 8 mistakes, the most frequent first." in DRAFT_INSTRUCTIONS
+    assert "When fewer than 2 common mistakes exist" in DRAFT_INSTRUCTIONS
+
+
+def test_a_new_tag_may_take_a_family_the_map_holds_no_tag_of_yet(content):
+    family = "word-choice"
+    assert family in FAMILIES and family not in set(content.tmap.families.values())
+    assert draft_faults(content, THEME, spoil_mistake(good_draft(content), 3, family=family)) == []
 
 
 def test_a_rule_card_without_a_pattern_shows_no_empty_line(content):
