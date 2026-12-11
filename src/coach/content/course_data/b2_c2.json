@@ -1,0 +1,694 @@
+{
+ "themes": [
+  {
+   "id": "b2-reported-speech",
+   "level": "B2",
+   "order": 163,
+   "prerequisites": [
+    "a2-say-tell",
+    "b1-past-perfect",
+    "b1-perfect-or-past"
+   ],
+   "type": "grammar",
+   "notes": {
+    "tests": "Moving the tense one step back (am to was, will to would, can to could, has done to had done) when reporting after said or told what someone said about a situation that is over, with tell + listener and say without one.",
+    "mistakes": [
+     {
+      "tag": "no-backshift",
+      "family": "tense",
+      "owner": "b2-reported-speech",
+      "what_ru": "Оставляет время прямой речи после said или told, хотя ситуация уже в прошлом: is, will, can вместо was, would, could.",
+      "what_en": "Keeps the tense of the original words after said or told although the situation is over: is, will, can instead of was, would, could.",
+      "wrong": "Last night Tom said he is tired, so he went to bed early.",
+      "right": "Last night Tom said he was tired, so he went to bed early.",
+      "from_russian": "В русском пересказе время остаётся тем же, что в прямой речи: «Он сказал, что поможет», «сказал, что живёт в Казани»."
+     },
+     {
+      "tag": "said-me",
+      "family": "word-choice",
+      "owner": "b2-reported-speech",
+      "what_ru": "Ставит said прямо перед тем, кому говорят, вместо told.",
+      "what_en": "Uses said with the listener straight after it, where told is needed.",
+      "wrong": "Last night Tom said me he was tired.",
+      "right": "Last night Tom told me he was tired.",
+      "from_russian": "«Сказал мне»: в русском один глагол и с тем, кому говорят, и без него, и его переводят как said."
+     },
+     {
+      "tag": "dative-to",
+      "family": "prepositions",
+      "owner": "b2-reported-speech",
+      "what_ru": "Ставит to между told и тем, кому сказали.",
+      "what_en": "Puts to between told and the listener.",
+      "wrong": "Last night Tom told to me he was tired.",
+      "right": "Last night Tom told me he was tired.",
+      "from_russian": "«Сказал мне»: дательный падеж передают предлогом to."
+     },
+     {
+      "tag": "told-that",
+      "family": "word-choice",
+      "owner": "b2-reported-speech",
+      "slot": "say-right",
+      "what_ru": "Ставит told без того, кому сказали, где нужно said.",
+      "what_en": "Uses told with no listener after it, where said is needed.",
+      "wrong": "Last night Tom told he was tired.",
+      "right": "Last night Tom said he was tired.",
+      "from_russian": "«Сказал, что устал» по-русски обходится без того, кому сказали, и told ставят как любое «сказал»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the tense of the original words",
+      "tag": "no-backshift"
+     },
+     {
+      "form": "say with a listener after it",
+      "tag": "said-me"
+     },
+     {
+      "form": "tell with no listener after it",
+      "tag": "told-that"
+     }
+    ],
+    "both_fine": [
+     "She said she lives in Kazan. / She said she lived in Kazan. (the tense may stay when the fact is still true: no-backshift needs a situation that is over, as in last night … so he went to bed early)",
+     "He says he's tired. (after a present reporting verb nothing moves back)",
+     "She said she saw it. / She said she had seen it. (the past simple may stay or become the past perfect: never offer saw as a wrong option there)",
+     "He said (that) he was tired. (that may be left out)",
+     "She said to me that she was tired. / She told me that she was tired.",
+     "He said we must leave. / He said we had to leave.",
+     "He said he would come. (would, could, should, might and ought to do not change)",
+     "The teacher said the Earth goes round the Sun. / … went round the Sun. (a general truth may keep its tense)"
+    ]
+   },
+   "owners_later": {
+    "said-me": "a2-say-tell",
+    "dative-to": "a1-object-pronouns",
+    "told-that": "a2-say-tell"
+   }
+  },
+  {
+   "id": "b2-third-conditional",
+   "level": "B2",
+   "order": 166,
+   "prerequisites": [
+    "b1-second-conditional",
+    "b1-past-perfect"
+   ],
+   "type": "grammar",
+   "notes": {
+    "tests": "Using if + had + past participle with would have + past participle for an imagined different past.",
+    "mistakes": [
+     {
+      "tag": "would-in-if",
+      "family": "tense",
+      "owner": "b2-third-conditional",
+      "what_ru": "Ставит would have в часть с if.",
+      "what_en": "Puts would have in the if-part.",
+      "wrong": "If I would have known, I would have come.",
+      "right": "If I had known, I would have come.",
+      "from_russian": "Русское «бы» стоит в обеих частях: «Если бы я знал, я бы пришёл»."
+     },
+     {
+      "tag": "if-past-for-had",
+      "family": "tense",
+      "owner": "b2-third-conditional",
+      "what_ru": "Ставит в часть с if Past Simple вместо had + третья форма.",
+      "what_en": "Uses the past simple in the if-part instead of had + past participle.",
+      "wrong": "We missed the train. If we left home earlier, we wouldn't have missed it.",
+      "right": "We missed the train. If we had left home earlier, we wouldn't have missed it.",
+      "from_russian": "«Если бы мы вышли раньше»: русская форма с «бы» прошедшая («вышли»), и её переводят Past Simple, как во втором условном."
+     },
+     {
+      "tag": "if-have-for-had",
+      "family": "tense",
+      "owner": "b2-third-conditional",
+      "what_ru": "Ставит в часть с if have + третья форма вместо had.",
+      "what_en": "Uses have + past participle in the if-part instead of had + past participle.",
+      "wrong": "We missed the train. If we have left home earlier, we wouldn't have missed it.",
+      "right": "We missed the train. If we had left home earlier, we wouldn't have missed it.",
+      "from_russian": null
+     },
+     {
+      "tag": "would-for-would-have",
+      "family": "tense",
+      "owner": "b2-third-conditional",
+      "slot": "result",
+      "what_ru": "Ставит в часть без if would + глагол вместо would have + третья форма, хотя результат в прошлом.",
+      "what_en": "Uses would + base form instead of would have + past participle for a result in the past.",
+      "wrong": "If you had told me, I would come to your party last Saturday.",
+      "right": "If you had told me, I would have come to your party last Saturday.",
+      "from_russian": "«Я бы пришёл» по-русски говорят одинаково о настоящем и о прошлом, и would have не ставят."
+     },
+     {
+      "tag": "had-for-would-have",
+      "family": "tense",
+      "owner": "b2-third-conditional",
+      "slot": "result",
+      "what_ru": "Ставит в часть без if had + третья форма вместо would have + третья форма.",
+      "what_en": "Uses had + past participle in the part without if instead of would have + past participle.",
+      "wrong": "If you had told me, I had come to your party last Saturday.",
+      "right": "If you had told me, I would have come to your party last Saturday.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the second conditional's if + past simple",
+      "tag": "if-past-for-had"
+     },
+     {
+      "form": "the present perfect",
+      "tag": "if-have-for-had"
+     },
+     {
+      "form": "the second conditional's would + base form",
+      "tag": "would-for-would-have"
+     }
+    ],
+    "both_fine": [
+     "If you'd told me, I would have / could have / might have helped. (could have and might have are correct in the other part)",
+     "If I'd known, I'd have come. (I'd is I had in the if-part and I would in the other)",
+     "Had I known, I would have come. (formal, without if: correct)",
+     "If I had taken that job, I would live in Berlin now. (a present result makes a correct mixed conditional: would-for-would-have needs a past time in the result, such as last Saturday)",
+     "If I knew French, I would have translated it for you. (a present state in the if-part with a past result is a correct mixed conditional: if-past-for-had needs an action verb and one past event)",
+     "I wouldn't have come. / I would never have come.",
+     "«Если бы мы вышли раньше…» / If we left earlier, we wouldn't miss the train. (Russian «если бы» does not mark time: in a translation exercise the Russian must name a past time, such as вчера or в тот раз, or the second conditional is right too)"
+    ]
+   }
+  },
+  {
+   "id": "b2-wish",
+   "level": "B2",
+   "order": 168,
+   "prerequisites": [
+    "b1-second-conditional"
+   ],
+   "type": "grammar",
+   "notes": {
+    "tests": "Using wish + past simple, were or could for a present situation the speaker would like to be different, and hope + present for something that may still happen.",
+    "mistakes": [
+     {
+      "tag": "wish-present",
+      "family": "tense",
+      "owner": "b2-wish",
+      "what_ru": "Ставит после wish настоящее время вместо прошедшего: know, have, can вместо knew, had, could.",
+      "what_en": "Uses the present after wish for a present situation instead of the past: know, have, can instead of knew, had, could.",
+      "wrong": "I wish I know the answer.",
+      "right": "I wish I knew the answer.",
+      "from_russian": "«Жаль, что я не знаю ответа»: в русском здесь настоящее время, и его переносят после wish."
+     },
+     {
+      "tag": "would-after-wish-state",
+      "family": "tense",
+      "owner": "b2-wish",
+      "what_ru": "Ставит после I wish I would + глагол состояния вместо прошедшего времени.",
+      "what_en": "Uses would + a state verb after I wish I instead of the past simple.",
+      "wrong": "I wish I would live closer to the sea.",
+      "right": "I wish I lived closer to the sea.",
+      "from_russian": "«Хотел бы я жить у моря»: русское «бы» переводят как would."
+     },
+     {
+      "tag": "will-after-wish",
+      "family": "tense",
+      "owner": "b2-wish",
+      "what_ru": "Ставит will после wish о том, чего нет сейчас.",
+      "what_en": "Uses will after wish for a present situation, where the past simple or were is needed.",
+      "wrong": "I wish I will be taller.",
+      "right": "I wish I were taller.",
+      "from_russian": null
+     },
+     {
+      "tag": "wish-for-hope",
+      "family": "word-choice",
+      "owner": "b2-wish",
+      "slot": "hope-right",
+      "what_ru": "Ставит wish о том, что ещё может случиться, где нужно hope.",
+      "what_en": "Uses wish for something that may still happen, where hope is needed.",
+      "wrong": "I wish you feel better soon.",
+      "right": "I hope you feel better soon.",
+      "from_russian": "«Желаю тебе поскорее поправиться»: русское «желать» переводят как wish."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the present simple after wish",
+      "tag": "wish-present"
+     },
+     {
+      "form": "would after wish",
+      "tag": "would-after-wish-state"
+     },
+     {
+      "form": "hope",
+      "tag": "wish-for-hope"
+     }
+    ],
+    "both_fine": [
+     "I wish I were taller. / I wish I was taller. (was is usual in speech; both correct)",
+     "If only I had more time! / I wish I had more time.",
+     "I wish I could swim. / I wish I was able to swim.",
+     "I hope you pass. / I hope you'll pass. (hope + present or will: both correct)",
+     "I wish you good luck. / I wish you a happy birthday. (wish + person + noun is correct)",
+     "I wish it would stop raining. / I wish you would stop. (wish + would for a change someone else may make is correct and taught by b2-wish-past: never offer it as a wrong option)",
+     "I wish I had gone. (a past regret, correct and taught by b2-wish-past: never offer it as a wrong option)",
+     "I wish to speak to the manager. (wish + to = want, formal: correct)"
+    ]
+   }
+  },
+  {
+   "id": "b2-general-articles",
+   "level": "B2",
+   "order": 181,
+   "prerequisites": [
+    "a1-the",
+    "a2-zero-article-general"
+   ],
+   "type": "grammar",
+   "notes": {
+    "tests": "Using no article with an abstract noun meant in general (life, love, nature, history, happiness), and the once a phrase or a clause makes it specific (the history of Russia, the life he led).",
+    "mistakes": [
+     {
+      "tag": "the-general",
+      "family": "articles",
+      "owner": "b2-general-articles",
+      "what_ru": "Ставит the перед отвлечённым существительным, когда речь о нём вообще: the life, the nature, the history.",
+      "what_en": "Puts the before an abstract noun meant in general (the life, the nature, the history).",
+      "wrong": "The life is short.",
+      "right": "Life is short.",
+      "from_russian": "В русском артиклей нет, и «жизнь» в «жизнь коротка» ничем не отличается от «жизнь, которую он прожил»; the ставят по привычке."
+     },
+     {
+      "tag": "a-with-uncountable",
+      "family": "noun-forms",
+      "owner": "b2-general-articles",
+      "what_ru": "Ставит a перед неисчисляемым отвлечённым существительным: a happiness, a patience.",
+      "what_en": "Puts a before an uncountable abstract noun (a happiness, a patience).",
+      "wrong": "Money doesn't bring a happiness.",
+      "right": "Money doesn't bring happiness.",
+      "from_russian": null
+     },
+     {
+      "tag": "no-the-specified",
+      "family": "articles",
+      "owner": "b2-general-articles",
+      "slot": "the-right",
+      "what_ru": "Не ставит the, хотя отвлечённое существительное уточнено фразой с of или придаточным: history of Russia.",
+      "what_en": "Leaves out the before an abstract noun made specific by an of-phrase or a clause (history of Russia, life he led).",
+      "wrong": "History of Russia is long and complicated.",
+      "right": "The history of Russia is long and complicated.",
+      "from_russian": "«История России»: в русском артиклей нет, и слово, которое в общих фразах стоит без артикля («история»), оставляют без него и здесь."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the for something both speakers know",
+      "tag": "the-general"
+     },
+     {
+      "form": "the zero article before a noun a phrase has made specific",
+      "tag": "no-the-specified"
+     }
+    ],
+    "both_fine": [
+     "Russian history / the history of Russia (both correct: an adjective before the noun keeps it general)",
+     "the music at the party, the life he led, the love of my life (the is correct once a phrase, a clause or the situation makes the noun specific)",
+     "a love of music, a good knowledge of English, a life of adventure (a is correct with an abstract noun that a describing phrase makes one kind of it)",
+     "the environment, the economy, the past, the future, the weather, the internet and the countryside take the even in a general sense: never offer them as the-general",
+     "Dogs are loyal. / A dog is loyal. / The dog is a loyal animal. (all correct for a whole kind)",
+     "Life in a big city is stressful. / Water in this region is scarce. (a phrase that keeps the noun general takes no the: no-the-specified needs an of-phrase or a clause that picks out one case, as in the history of Russia, the life he led)",
+     "a happy life, a great love, a great success, an interesting experience, a good education (these nouns have countable senses: a-with-uncountable needs a noun with none, such as happiness, patience, advice or health)"
+    ]
+   },
+   "owners_later": {
+    "a-with-uncountable": "a1-uncountable-basic"
+   }
+  },
+  {
+   "id": "c1-inversion",
+   "level": "C1",
+   "order": 203,
+   "prerequisites": [
+    "b1-present-perfect",
+    "a2-past-questions"
+   ],
+   "type": "grammar",
+   "notes": {
+    "tests": "Using question word order (an auxiliary before the subject) after never, rarely, seldom, little, not only and not once at the start of a sentence.",
+    "mistakes": [
+     {
+      "tag": "no-inversion",
+      "family": "word-order",
+      "owner": "c1-inversion",
+      "what_ru": "После never, rarely, not only или little в начале фразы оставляет обычный порядок слов.",
+      "what_en": "Keeps statement word order after never, rarely, not only or little at the start of a sentence.",
+      "wrong": "Never I have seen such a long queue.",
+      "right": "Never have I seen such a long queue.",
+      "from_russian": "«Никогда я не видел такой очереди»: в русском после «никогда» порядок слов не меняется."
+     },
+     {
+      "tag": "did-past",
+      "family": "auxiliary-do",
+      "owner": "a2-past-questions",
+      "what_ru": "Ставит после did прошедшую форму глагола: did he lied.",
+      "what_en": "Uses a past form of the main verb after did (did he lied).",
+      "wrong": "Not only did he lied, he also left early.",
+      "right": "Not only did he lie, he also left early.",
+      "from_russian": "В русском прошедшее время видно по самому глаголу («соврал»), и его ставят в прошедшем и после did."
+     },
+     {
+      "tag": "full-verb-inverted",
+      "family": "word-order",
+      "owner": "c1-inversion",
+      "what_ru": "Ставит перед подлежащим сам смысловой глагол вместо do, does или did.",
+      "what_en": "Moves the main verb before the subject instead of adding do, does or did.",
+      "wrong": "Rarely eat we out these days.",
+      "right": "Rarely do we eat out these days.",
+      "from_russian": "«Редко ходим мы куда-нибудь»: в русском глагол может стоять перед подлежащим, и вперёд выносят сам глагол."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "statement word order",
+      "tag": "no-inversion"
+     }
+    ],
+    "both_fine": [
+     "I have never seen such a mess. / Never have I seen such a mess. (with never inside the sentence the plain order is correct, only less emphatic: never offer it as a wrong option)",
+     "Never have I seen … / Never did I see … (the present perfect for experience up to now, the past simple for a finished time)",
+     "Rarely is he late. (be goes before the subject by itself, with no do)",
+     "Not only did he lie, but he also left. / Not only did he lie, he also left.",
+     "Never give up! (an order keeps the plain order)",
+     "Not only Anna but also her brother came. / Little money was left. (not only or little that belongs to the subject: no inversion)",
+     "We rarely eat out. / Seldom do we eat out."
+    ]
+   }
+  },
+  {
+   "id": "c1-mixed-conditionals",
+   "level": "C1",
+   "order": 205,
+   "prerequisites": [
+    "b2-third-conditional"
+   ],
+   "type": "grammar",
+   "notes": {
+    "tests": "Combining a past condition with a present result (if I had …, I would be … now) or a present condition with a past result (if I were …, I would have …).",
+    "mistakes": [
+     {
+      "tag": "if-past-for-had",
+      "family": "tense",
+      "owner": "b2-third-conditional",
+      "what_ru": "Ставит в часть с if Past Simple вместо had + третья форма, хотя условие в прошлом.",
+      "what_en": "Uses the past simple in the if-part instead of had + past participle for a past condition.",
+      "wrong": "If I didn't spend all my savings last year, I would have a car now.",
+      "right": "If I hadn't spent all my savings last year, I would have a car now.",
+      "from_russian": "«Если бы я не потратил»: русская форма с «бы» прошедшая, и её переводят Past Simple."
+     },
+     {
+      "tag": "would-in-if",
+      "family": "tense",
+      "owner": "b2-third-conditional",
+      "what_ru": "Ставит would или would have в часть с if.",
+      "what_en": "Puts would or would have in the if-part.",
+      "wrong": "If I wouldn't have spent all my savings last year, I would have a car now.",
+      "right": "If I hadn't spent all my savings last year, I would have a car now.",
+      "from_russian": "Русское «бы» стоит в обеих частях: «Если бы я не потратил…, у меня была бы машина»."
+     },
+     {
+      "tag": "if-have-for-had",
+      "family": "tense",
+      "owner": "b2-third-conditional",
+      "what_ru": "Ставит в часть с if have + третья форма вместо had.",
+      "what_en": "Uses have + past participle in the if-part instead of had + past participle.",
+      "wrong": "If I haven't spent all my savings last year, I would have a car now.",
+      "right": "If I hadn't spent all my savings last year, I would have a car now.",
+      "from_russian": null
+     },
+     {
+      "tag": "mixed-tense",
+      "family": "tense",
+      "owner": "c1-mixed-conditionals",
+      "slot": "result-now",
+      "what_ru": "Ставит would have + третья форма о результате, который есть сейчас.",
+      "what_en": "Uses would have + past participle for a result in the present.",
+      "wrong": "If I had studied medicine, I would have been a doctor now.",
+      "right": "If I had studied medicine, I would be a doctor now.",
+      "from_russian": "«Я был бы сейчас врачом»: русское «был бы» прошедшее по форме, и для настоящего результата берут would have been."
+     },
+     {
+      "tag": "will-for-would",
+      "family": "tense",
+      "owner": "c1-mixed-conditionals",
+      "slot": "result-now",
+      "what_ru": "Ставит will вместо would в части без if.",
+      "what_en": "Uses will instead of would in the part without if.",
+      "wrong": "If our tank hadn't left yesterday's match, we will be a rank higher now.",
+      "right": "If our tank hadn't left yesterday's match, we would be a rank higher now.",
+      "from_russian": null
+     },
+     {
+      "tag": "would-for-would-have",
+      "family": "tense",
+      "owner": "b2-third-conditional",
+      "slot": "result-past",
+      "what_ru": "Ставит would + глагол вместо would have + третья форма, хотя результат в прошлом.",
+      "what_en": "Uses would + base form instead of would have + past participle for a result in the past.",
+      "wrong": "If I weren't so careless, I wouldn't delete the file yesterday.",
+      "right": "If I weren't so careless, I wouldn't have deleted the file yesterday.",
+      "from_russian": "«Я бы не удалил» по-русски говорят одинаково о настоящем и о прошлом, и would have не ставят."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the third conditional's would have + past participle",
+      "tag": "mixed-tense"
+     },
+     {
+      "form": "the second conditional's would + base form",
+      "tag": "would-for-would-have"
+     },
+     {
+      "form": "the second conditional's if + past simple",
+      "tag": "if-past-for-had"
+     }
+    ],
+    "both_fine": [
+     "If I had taken the job, I would live in Berlin now. / … I would be living in Berlin now.",
+     "If I weren't so careless, I wouldn't have deleted it. / If I hadn't been so careless, I wouldn't have deleted it. (the second is a plain third conditional about that moment and is correct: never offer it as a wrong option)",
+     "If I were braver… / If I was braver…",
+     "I would be / I could be / I might be a doctor now. (could and might are correct in the result)",
+     "If I had taken the job, I would have moved to Berlin. (a past result makes a plain third conditional: mixed-tense needs now or another present word in the result)",
+     "If it hadn't been for Liza… / But for Liza…",
+     "If Anna spoke Spanish, she would have helped us in Madrid. / If Anna had spoken Spanish, she would have helped us in Madrid. (a lasting state may take the past simple or had + past participle: if-past-for-had needs one past action with a past time, such as spend all my savings last year)"
+    ]
+   },
+   "owners_later": {
+    "will-for-would": "b1-second-conditional"
+   }
+  },
+  {
+   "id": "c1-cleft",
+   "level": "C1",
+   "order": 208,
+   "prerequisites": [
+    "b1-relative-clauses"
+   ],
+   "type": "grammar",
+   "notes": {
+    "tests": "Putting the important part in focus with What … is/was … or It is/was … who/that …, with be kept and nothing added between the two parts.",
+    "mistakes": [
+     {
+      "tag": "no-is-cleft",
+      "family": "clauses",
+      "owner": "c1-cleft",
+      "what_ru": "Пропускает is или was в выделении: «What I need time», «It Sonya who posts».",
+      "what_en": "Leaves out is or was in a cleft (What I need time; It Sonya who posts).",
+      "wrong": "What I need a long weekend.",
+      "right": "What I need is a long weekend.",
+      "from_russian": "В русском между частями ставят тире без глагола («Что мне нужно — длинные выходные»), и is теряют."
+     },
+     {
+      "tag": "what-clause-it-is",
+      "family": "literal",
+      "owner": "c1-cleft",
+      "what_ru": "Ставит после части с what лишнее it или this: «What I need, it is…».",
+      "what_en": "Adds it or this after the what-part, copying the Russian for so this is.",
+      "wrong": "What I need, it is a long weekend.",
+      "right": "What I need is a long weekend.",
+      "from_russian": "«Что мне нужно, так это длинные выходные»: «так это» переводят как it is."
+     },
+     {
+      "tag": "what-for-which",
+      "family": "clauses",
+      "owner": "b1-relative-clauses",
+      "what_ru": "Ставит what после all, everything или the thing вместо that или ничего.",
+      "what_en": "Uses what after all, everything or the thing, where that or nothing is needed.",
+      "wrong": "All what I need is a long weekend.",
+      "right": "All I need is a long weekend.",
+      "from_russian": "«Всё, что мне нужно»: «что» переводят как what."
+     },
+     {
+      "tag": "this-for-cleft-it",
+      "family": "pronouns",
+      "owner": "c1-cleft",
+      "slot": "it-cleft",
+      "what_ru": "Начинает выделение с this вместо it.",
+      "what_en": "Starts an it-cleft with this instead of it.",
+      "wrong": "This was in Kazan that we first met.",
+      "right": "It was in Kazan that we first met.",
+      "from_russian": "«Это в Казани мы познакомились»: русское «это» переводят как this."
+     },
+     {
+      "tag": "it-left-out",
+      "family": "pronouns",
+      "owner": "c1-cleft",
+      "slot": "it-cleft",
+      "what_ru": "Пропускает it в начале выделения и начинает с was.",
+      "what_en": "Leaves out it at the start of an it-cleft and starts with was.",
+      "wrong": "Was in Kazan that we first met.",
+      "right": "It was in Kazan that we first met.",
+      "from_russian": "«Именно в Казани мы познакомились»: подлежащего здесь в русском нет, и it теряют."
+     },
+     {
+      "tag": "which-for-person",
+      "family": "clauses",
+      "owner": "b1-relative-clauses",
+      "slot": "who-right",
+      "what_ru": "Ставит which после человека в выделении вместо who или that.",
+      "what_en": "Uses which after a person in an it-cleft, where who or that is needed.",
+      "wrong": "It was my grandmother which taught me to cook.",
+      "right": "It was my grandmother who taught me to cook.",
+      "from_russian": "Русское «который» годится и для людей, и для вещей, и его переводят одним словом which."
+     },
+     {
+      "tag": "direct-question-order",
+      "family": "word-order",
+      "owner": "c1-cleft",
+      "slot": "focus-question",
+      "what_ru": "После is ставит порядок слов прямого вопроса: «is why did he leave».",
+      "what_en": "Keeps direct question order, with do or be before the subject, in the wh-part after is.",
+      "wrong": "What I don't understand is why did he leave.",
+      "right": "What I don't understand is why he left.",
+      "from_russian": "В русском косвенный вопрос звучит так же, как прямой («почему он ушёл»), и в английский переносят готовый прямой вопрос why did he leave."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "this, as in the Russian «это»",
+      "tag": "this-for-cleft-it"
+     },
+     {
+      "form": "what after a noun, as in a relative clause",
+      "tag": "what-for-which"
+     }
+    ],
+    "both_fine": [
+     "It was Anna who called. / It was Anna that called.",
+     "It's these pills that give me headaches. / It's these pills which give me headaches. (that is usual; which is possible for a thing)",
+     "What we need is more players. / What we need are more players.",
+     "What she did was call the police. / What she did was to call the police.",
+     "It was me who told him. / It was I who told him. (the second is formal)",
+     "What I need is time. / Time is what I need.",
+     "All I need is rest. / All that I need is rest. / The thing I need is rest. / The thing that I need is rest.",
+     "It was in 2010 that I moved here. / It was in 2010 when I moved here. / It was in Kazan where we first met. (when after a time phrase and where after a place phrase are common in speech: never offer them as wrong options; when after a when-clause, It was only when he left when I understood, is wrong)"
+    ]
+   },
+   "owners_later": {
+    "it-left-out": "a0-pronouns-it",
+    "direct-question-order": "b1-indirect-questions"
+   }
+  },
+  {
+   "id": "c2-subjunctive",
+   "level": "C2",
+   "order": 226,
+   "prerequisites": [
+    "b1-want-someone-to",
+    "b1-verb-patterns"
+   ],
+   "type": "grammar",
+   "notes": {
+    "tests": "Using the base form for every person (that he be, that she leave) in a that-clause after suggest, insist, demand, recommend and it is essential or vital.",
+    "mistakes": [
+     {
+      "tag": "should-subj",
+      "family": "verb-patterns",
+      "owner": "c2-subjunctive",
+      "what_ru": "Ставит в части с that прошедшую форму (was, left) после suggest, insist, demand или it is essential в настоящем времени.",
+      "what_en": "Uses a past form (was, left) in the that-clause after a present-tense suggest, insist, demand or it is essential.",
+      "wrong": "I suggest that Oleg was in charge of tomorrow's call.",
+      "right": "I suggest that Oleg be in charge of tomorrow's call.",
+      "from_russian": "«Предлагаю, чтобы Олег был главным»: после «чтобы» в русском стоит прошедшая форма («был»)."
+     },
+     {
+      "tag": "would-after-suggest",
+      "family": "modals",
+      "owner": "c2-subjunctive",
+      "what_ru": "Ставит would в часть с that после suggest, insist, demand или it is essential.",
+      "what_en": "Uses would + verb in the that-clause after suggest, insist, demand or it is essential.",
+      "wrong": "I suggest that Oleg would be in charge of tomorrow's call.",
+      "right": "I suggest that Oleg be in charge of tomorrow's call.",
+      "from_russian": "В «чтобы» слышится «бы», и его переводят как would."
+     },
+     {
+      "tag": "suggest-object-to",
+      "family": "verb-patterns",
+      "owner": "c2-subjunctive",
+      "what_ru": "Строит suggest, insist, demand или propose как want: глагол + кого + to + глагол.",
+      "what_en": "Uses suggest, insist, demand or propose + object + to-infinitive, as after want.",
+      "wrong": "I suggest Oleg to be in charge of tomorrow's call.",
+      "right": "I suggest that Oleg be in charge of tomorrow's call.",
+      "from_russian": "«Предлагаю Олегу провести созвон»: после «предлагаю» стоит кому + инфинитив, и это переводят как suggest Oleg to."
+     },
+     {
+      "tag": "to-in-that-clause",
+      "family": "verb-patterns",
+      "owner": "c2-subjunctive",
+      "what_ru": "Ставит to перед глаголом в части с that.",
+      "what_en": "Puts to before the verb in the that-clause.",
+      "wrong": "It is vital that the patient to stay calm.",
+      "right": "It is vital that the patient stay calm.",
+      "from_russian": null
+     },
+     {
+      "tag": "passive-no-be",
+      "family": "be",
+      "owner": "b1-passive",
+      "what_ru": "Пропускает be перед третьей формой в части с that.",
+      "what_en": "Leaves out be before the past participle in a passive that-clause.",
+      "wrong": "The admin demands that all old messages deleted.",
+      "right": "The admin demands that all old messages be deleted.",
+      "from_russian": "«Требует, чтобы старые сообщения удалили»: в русском здесь нет «быть», и be теряют."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the past tense, as after the Russian «чтобы»",
+      "tag": "should-subj"
+     },
+     {
+      "form": "object + to-infinitive, as after want",
+      "tag": "suggest-object-to"
+     },
+     {
+      "form": "would",
+      "tag": "would-after-suggest"
+     }
+    ],
+    "both_fine": [
+     "I suggest that he be on time. / I suggest that he should be on time. / I suggest that he is on time. (should + verb and, in British English, the present are correct: never offer them as wrong options)",
+     "It is essential that she be there. / … that she should be there. / … that she is there.",
+     "I suggest leaving early. (suggest + -ing is correct)",
+     "The rules require every team to have six players. / We ask everyone to arrive early. (require, ask, urge, order and advise take an object + to: correct)",
+     "I recommend you to see a doctor. (used in British English: never offer recommend as suggest-object-to)",
+     "It is important for her to be told. (for + object + to is correct)",
+     "She insists that he is innocent. (insist = claim, about a fact: the present is correct)",
+     "She insisted that he leave. / She insisted that he should leave. (after a past main verb a past form can be a British indicative or a fact, so should-subj needs a present main verb)",
+     "that he not be late / that he should not be late",
+     "that visitors not use flash / that visitors should not use flash / that visitors do not use flash (the last is British: never offer do not + verb as a wrong option)",
+     "I demand to see the manager. / He proposed to leave early. (demand and propose + to with no object are correct)"
+    ]
+   }
+  }
+ ]
+}

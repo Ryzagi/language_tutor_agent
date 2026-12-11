@@ -1,0 +1,3851 @@
+{
+ "themes": [
+  {
+   "id": "a2-past-simple",
+   "level": "A2",
+   "order": 60,
+   "prerequisites": [
+    "a1-present-simple",
+    "a1-was-were"
+   ],
+   "type": "grammar",
+   "notes": {
+    "tests": "Choosing the past simple form of a regular (-ed) or a common irregular verb for a finished action in a statement about the past, instead of the present form, -ed on an irregular verb, the past participle or was + the verb.",
+    "mistakes": [
+     {
+      "tag": "past-form",
+      "family": "tense",
+      "owner": "a2-past-simple",
+      "what_ru": "Делает неправильный глагол правильным: добавляет -ed вместо его особой формы.",
+      "what_en": "Adds -ed to an irregular verb instead of using its own past form.",
+      "wrong": "We goed to Sochi last summer.",
+      "right": "We went to Sochi last summer.",
+      "from_russian": null
+     },
+     {
+      "tag": "present-for-past",
+      "family": "tense",
+      "owner": "a2-past-simple",
+      "what_ru": "Ставит настоящее время вместо прошедшего, когда речь о законченном действии в прошлом.",
+      "what_en": "Uses the present form instead of the past simple for a finished action in the past.",
+      "wrong": "Last summer we go to Sochi.",
+      "right": "Last summer we went to Sochi.",
+      "from_russian": null
+     },
+     {
+      "tag": "was-before-verb",
+      "family": "be",
+      "owner": "a2-past-simple",
+      "what_ru": "Ставит was или were перед глаголом в начальной форме, как знак прошедшего времени.",
+      "what_en": "Puts was or were before a verb in its base form, as a sign of the past.",
+      "wrong": "I was see Oleg on the metro yesterday.",
+      "right": "I saw Oleg on the metro yesterday.",
+      "from_russian": null
+     },
+     {
+      "tag": "participle-for-past",
+      "family": "tense",
+      "owner": "a2-past-simple",
+      "what_ru": "Ставит третью форму глагола вместо второй: written вместо wrote, broken вместо broke.",
+      "what_en": "Uses the past participle (written, broken, chosen) instead of the past simple form.",
+      "wrong": "My grandma written me a long letter last month.",
+      "right": "My grandma wrote me a long letter last month.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the present simple",
+      "tag": "present-for-past"
+     }
+    ],
+    "both_fine": [
+     "learned / learnt, dreamed / dreamt, burned / burnt, spelled / spelt, smelled / smelt, spilled / spilt, leaped / leapt (both right; the -t forms are mostly British): never offer either as past-form",
+     "dived / dove, sneaked / snuck, fitted / fit, lighted / lit (both are right in American English or in both varieties): never build past-form on these verbs",
+     "sank / sunk, shrank / shrunk, sprang / sprung (dictionaries list both past forms): never build participle-for-past on these verbs",
+     "So yesterday I'm walking home and I see Oleg... (the present in a story told aloud is casual English): build present-for-past in a plain answer or report",
+     "I was going home. / I was born in Kazan. (was + an -ing form and was + born are right: was-before-verb is was + the base form)",
+     "I didn't go. / I did not go."
+    ]
+   }
+  },
+  {
+   "id": "a2-time-prepositions",
+   "level": "A2",
+   "order": 61,
+   "prerequisites": [
+    "a1-telling-time"
+   ],
+   "type": "grammar",
+   "notes": {
+    "tests": "Choosing at for clock times, on for days and dates, in for months, years, seasons and the parts of the day (in the morning), and no preposition before last, next or this.",
+    "mistakes": [
+     {
+      "tag": "in-for-on",
+      "family": "prepositions",
+      "owner": "a2-time-prepositions",
+      "what_ru": "Ставит in перед днём недели или датой.",
+      "what_en": "Uses in before a day of the week or a date, where on is needed.",
+      "wrong": "We met in Monday.",
+      "right": "We met on Monday.",
+      "from_russian": "По-русски «в понедельник», «в мой день рождения» — с «в», и его переводят как in."
+     },
+     {
+      "tag": "at-for-on-day",
+      "family": "prepositions",
+      "owner": "a2-time-prepositions",
+      "what_ru": "Ставит at перед днём недели или датой.",
+      "what_en": "Uses at before a day of the week or a date, where on is needed.",
+      "wrong": "We met at Monday.",
+      "right": "We met on Monday.",
+      "from_russian": null
+     },
+     {
+      "tag": "in-for-at-clock",
+      "family": "prepositions",
+      "owner": "a2-time-prepositions",
+      "slot": "at-right",
+      "what_ru": "Ставит in перед временем на часах.",
+      "what_en": "Puts in before a clock time.",
+      "wrong": "The film starts in eight o'clock.",
+      "right": "The film starts at eight o'clock.",
+      "from_russian": "По-русски «в восемь часов» — с «в», и его переводят как in."
+     },
+     {
+      "tag": "on-for-at-clock",
+      "family": "prepositions",
+      "owner": "a2-time-prepositions",
+      "slot": "at-right",
+      "what_ru": "Ставит on перед временем на часах.",
+      "what_en": "Puts on before a clock time.",
+      "wrong": "The film starts on eight o'clock.",
+      "right": "The film starts at eight o'clock.",
+      "from_russian": null
+     },
+     {
+      "tag": "on-for-in-time",
+      "family": "prepositions",
+      "owner": "a2-time-prepositions",
+      "slot": "in-right",
+      "what_ru": "Ставит on перед месяцем, годом, временем года или частью дня.",
+      "what_en": "Uses on before a month, a year, a season or a part of the day, where in is needed.",
+      "wrong": "I was born on May.",
+      "right": "I was born in May.",
+      "from_russian": null
+     },
+     {
+      "tag": "at-for-in-time",
+      "family": "prepositions",
+      "owner": "a2-time-prepositions",
+      "slot": "in-right",
+      "what_ru": "Ставит at перед месяцем, годом, временем года или частью дня.",
+      "what_en": "Uses at before a month, a year, a season or a part of the day, where in is needed.",
+      "wrong": "I was born at May.",
+      "right": "I was born in May.",
+      "from_russian": null
+     },
+     {
+      "tag": "part-of-day-no-the",
+      "family": "articles",
+      "owner": "a2-time-prepositions",
+      "slot": "in-right",
+      "what_ru": "Пропускает the в in the morning, in the afternoon, in the evening.",
+      "what_en": "Leaves out the in in the morning, in the afternoon or in the evening.",
+      "wrong": "I'll call you in evening.",
+      "right": "I'll call you in the evening.",
+      "from_russian": "По-русски «утром», «вечером» — одно слово, без предлога и без артикля."
+     },
+     {
+      "tag": "prep-before-last",
+      "family": "prepositions",
+      "owner": "a2-time-prepositions",
+      "slot": "no-preposition",
+      "what_ru": "Ставит in или on перед last, next или this: in last year, on next week, in this morning.",
+      "what_en": "Puts in or on before last, next or this.",
+      "wrong": "We moved here in last year.",
+      "right": "We moved here last year.",
+      "from_russian": "По-русски здесь есть предлог: «в прошлом году», «на следующей неделе», «в эту субботу»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "in or on before last, next or this",
+      "tag": "prep-before-last"
+     }
+    ],
+    "both_fine": [
+     "on Monday / Monday, on March 14 / March 14 (American speech often drops on before a day or a date): never offer the bare day as a wrong option",
+     "at the weekend (British) / on the weekend (American) / over the weekend: never build a mistake on weekend",
+     "at Christmas, at Easter, at New Year (British, for the holiday period) / on Christmas Day, on New Year's Eve (a single day takes on): never build at-for-on-day on holidays",
+     "at night / in the night (in the night is right for one particular night)",
+     "in summer / in the summer, in winter / in the winter (both right)",
+     "on Monday morning, on a cold evening, on the morning of May 5th (on is right when the part of the day belongs to a day or is described)",
+     "in the mornings / mornings (American: I work mornings)",
+     "at lunch / at lunchtime / during lunch (all right)",
+     "last Monday / on Monday (both right for a Monday just past); on next Monday is heard in speech: build prep-before-last with week, month, year or this morning",
+     "in two days, in ten minutes (in for a time from now: right, not taught here)"
+    ]
+   },
+   "owners_later": {
+    "prep-before-last": "a2-past-time-words",
+    "in-for-at-clock": "a1-telling-time"
+   }
+  },
+  {
+   "id": "a2-past-time-words",
+   "level": "A2",
+   "order": 62,
+   "prerequisites": [
+    "a2-past-simple",
+    "a2-time-prepositions"
+   ],
+   "type": "grammar",
+   "title_ru": "Yesterday, last week, two days ago",
+   "title_en": "Past time words: last week, two days ago",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Last week, next year, this morning, two days ago сами отвечают на вопрос «когда?», поэтому предлог и артикль перед ними не нужны. Ago («назад») идёт после срока.",
+    "pattern": "last week · this morning · two days ago · last night",
+    "examples": [
+     "I saw him *last week*.",
+     "We moved here *two years ago*.",
+     "She called *this morning*."
+    ],
+    "trap": "«На прошлой неделе» и «в прошлом году» тянут к предлогу: «on last week», «in last year»."
+   },
+   "notes": {
+    "tests": "Whether the learner uses a time phrase with last, next or this (last week, next year, this morning) with no preposition and no article, puts ago after the length of time (two days ago), and says last night rather than yesterday night.",
+    "mistakes": [
+     {
+      "tag": "prep-before-last",
+      "family": "prepositions",
+      "owner": "a2-past-time-words",
+      "slot": "last",
+      "what_ru": "Ставит in или on перед last, next или this: on last week, in last year.",
+      "what_en": "Puts in or on before last, next or this.",
+      "wrong": "I saw him on last week.",
+      "right": "I saw him last week.",
+      "from_russian": "В русском здесь есть предлог: «на прошлой неделе», «в прошлом году», и его переводят как on или in."
+     },
+     {
+      "tag": "the-before-last",
+      "family": "articles",
+      "owner": "a2-past-time-words",
+      "slot": "last",
+      "what_ru": "Ставит the перед last, когда говорит о прошлой неделе, прошлом месяце или прошлом годе: the last week.",
+      "what_en": "Puts the before last in a phrase meaning the previous week, month or year.",
+      "wrong": "I saw him the last week.",
+      "right": "I saw him last week.",
+      "from_russian": null
+     },
+     {
+      "tag": "ago-before-period",
+      "family": "word-order",
+      "owner": "a2-past-time-words",
+      "slot": "ago",
+      "what_ru": "Ставит ago перед сроком, а не после него: ago two days.",
+      "what_en": "Puts ago before the length of time instead of after it.",
+      "wrong": "I saw him ago two days.",
+      "right": "I saw him two days ago.",
+      "from_russian": null
+     },
+     {
+      "tag": "yesterday-night",
+      "family": "word-choice",
+      "owner": "a2-past-time-words",
+      "slot": "last",
+      "what_ru": "Говорит yesterday night вместо last night.",
+      "what_en": "Says yesterday night instead of last night.",
+      "wrong": "I saw him yesterday night.",
+      "right": "I saw him last night.",
+      "from_russian": "В русском «вчера» сочетается с любой частью суток («вчера вечером», «вчера ночью»), а в английском о прошлой ночи говорят last night."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "on or in before a day, a month or a year (on Monday, in May)",
+      "tag": "prep-before-last"
+     },
+     {
+      "form": "the last meaning the final one (the last day of the trip)",
+      "tag": "the-before-last"
+     }
+    ],
+    "both_fine": [
+     "last Monday / on Monday (both right for a Monday just past)",
+     "yesterday morning, yesterday afternoon, yesterday evening (all right; only the night is last night)",
+     "in the last week / in the past year (meaning the days or months up to now: right, so never offer it as the wrong option for last week or last year)",
+     "two days ago / two days back (back is informal but right)",
+     "the last week / the last few days (the days up to now, as in I've been busy the last week: right; build the-before-last only with one past event, such as I saw him or she called)"
+    ]
+   }
+  },
+  {
+   "id": "a2-past-questions",
+   "level": "A2",
+   "order": 63,
+   "prerequisites": [
+    "a2-past-simple",
+    "a1-do-questions"
+   ],
+   "type": "grammar",
+   "notes": {
+    "tests": "Using did with the base form in past simple questions and negatives: no past form after did, no question with a question word or negative without did, and not do, does, was or were in its place before a full verb.",
+    "mistakes": [
+     {
+      "tag": "did-past",
+      "family": "auxiliary-do",
+      "owner": "a2-past-questions",
+      "what_ru": "После did или didn't ставит глагол в прошедшей форме.",
+      "what_en": "Puts the past form of the verb after did or didn't.",
+      "wrong": "Did you saw my message?",
+      "right": "Did you see my message?",
+      "from_russian": "В русском прошедшее время видно в самом глаголе («Ты видел?»), поэтому его оставляют и после did."
+     },
+     {
+      "tag": "no-did",
+      "family": "auxiliary-do",
+      "owner": "a2-past-questions",
+      "what_ru": "Строит вопрос с вопросительным словом или отрицание о прошлом без did, оставляя глагол в прошедшей форме.",
+      "what_en": "Makes a question with a question word, or a negative, about the past without did, keeping the past form on the verb.",
+      "wrong": "Why you left your last job?",
+      "right": "Why did you leave your last job?",
+      "from_russian": "В русском вопрос и отрицание о прошлом строят без вспомогательного глагола: «Почему ты ушёл?», «Я не видел»."
+     },
+     {
+      "tag": "present-helper-past",
+      "family": "tense",
+      "owner": "a2-past-questions",
+      "what_ru": "В вопросе или отрицании о прошлом ставит do, does или don't вместо did.",
+      "what_en": "Uses the present helper do, does or don't instead of did in a question or a negative about the past.",
+      "wrong": "Do you see the match yesterday?",
+      "right": "Did you see the match yesterday?",
+      "from_russian": null
+     },
+     {
+      "tag": "was-for-did",
+      "family": "auxiliary-do",
+      "owner": "a2-past-questions",
+      "what_ru": "Ставит was или were вместо did перед глаголом в начальной форме.",
+      "what_en": "Uses was or were instead of did before a verb in its base form.",
+      "wrong": "Were you see the match yesterday?",
+      "right": "Did you see the match yesterday?",
+      "from_russian": "В русском вопросе о прошлом («Ты видел матч?») вспомогательного глагола нет, и на его место ставят знакомое was или were."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "do or does, the present helper",
+      "tag": "present-helper-past"
+     },
+     {
+      "form": "was or were before a full verb",
+      "tag": "was-for-did"
+     }
+    ],
+    "both_fine": [
+     "You saw it? (a statement asked with a rising voice is casual spoken English): build no-did in a question with a question word or in a negative",
+     "Who called you? / What happened? (a question about the subject has no did: right)",
+     "Were you born in Kazan? / Were you sleeping? (was or were with born or with an -ing form is right)",
+     "I didn't see it. / I did not see it.",
+     "Didn't you get my message? / Did you not get my message? (both right)"
+    ]
+   },
+   "owners_later": {
+    "was-for-did": "a2-was-or-did"
+   }
+  },
+  {
+   "id": "a2-was-or-did",
+   "level": "A2",
+   "order": 64,
+   "prerequisites": [
+    "a2-past-questions",
+    "a1-be-or-do"
+   ],
+   "type": "grammar",
+   "title_ru": "Were you или did you",
+   "title_en": "Were you or did you",
+   "risk": "high",
+   "rule_card": {
+    "summary": "В вопросе и отрицании о прошлом помощника выбирают по тому, что идёт дальше: перед прилагательным, существительным или местом — was / were, перед глаголом в базовой форме (see, like) — did.",
+    "pattern": "was / were + tired, at home · did + see, like",
+    "examples": [
+     "*Were* you tired?",
+     "*Did* you see the game?",
+     "I *wasn't* at home.",
+     "I *didn't* like it."
+    ],
+    "trap": "Помощников путают: «Did you tired?», «Were you see him?», «I wasn't like it»."
+   },
+   "notes": {
+    "tests": "Whether the learner chooses was or were before an adjective, a noun or a place, and did before the base form of a verb (see, like), in a question or a negative about the past.",
+    "mistakes": [
+     {
+      "tag": "did-for-was",
+      "family": "auxiliary-do",
+      "owner": "a2-was-or-did",
+      "slot": "was-right",
+      "what_ru": "Ставит did перед прилагательным, существительным или местом, где нужен was или were: Did you tired?",
+      "what_en": "Uses did before an adjective, a noun or a place, where was or were is needed.",
+      "wrong": "Did you tired after the game?",
+      "right": "Were you tired after the game?",
+      "from_russian": "В русском вопросе о прошлом помощника нет («Ты устал?»), и did ставят как общий знак вопроса о прошлом."
+     },
+     {
+      "tag": "was-for-did",
+      "family": "auxiliary-do",
+      "owner": "a2-was-or-did",
+      "slot": "did-right",
+      "what_ru": "Ставит was или were перед обычным глаголом, где нужен did: Were you see?",
+      "what_en": "Uses was or were before an ordinary verb, where did is needed.",
+      "wrong": "Were you see the game?",
+      "right": "Did you see the game?",
+      "from_russian": "В русском вопросе «Ты видел?» помощника нет, и was кажется общим знаком прошедшего для любого глагола."
+     },
+     {
+      "tag": "did-past",
+      "family": "auxiliary-do",
+      "owner": "a2-past-questions",
+      "slot": "did-right",
+      "what_ru": "После did ставит прошедшую форму глагола: Did you saw.",
+      "what_en": "Puts a past form after did.",
+      "wrong": "Did you saw the game?",
+      "right": "Did you see the game?",
+      "from_russian": "В русском прошедшее время видно в самом глаголе («видел»), поэтому его оставляют и после did."
+     },
+     {
+      "tag": "present-helper-past",
+      "family": "tense",
+      "owner": "a2-was-or-did",
+      "slot": "did-right",
+      "what_ru": "В вопросе или отрицании о прошлом ставит помощника настоящего времени: do, does, am, is, are.",
+      "what_en": "Uses a present helper (do, does, am, is, are) in a question or a negative about the past.",
+      "wrong": "Do you see the game yesterday?",
+      "right": "Did you see the game yesterday?",
+      "from_russian": null
+     },
+     {
+      "tag": "did-with-was",
+      "family": "auxiliary-do",
+      "owner": "a1-was-were",
+      "slot": "was-right",
+      "what_ru": "Ставит did вместе с was или were: Did you were tired?",
+      "what_en": "Uses did together with was or were.",
+      "wrong": "Did you were tired after the game?",
+      "right": "Were you tired after the game?",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "did before an adjective or a place",
+      "tag": "did-for-was"
+     },
+     {
+      "form": "was or were before an ordinary verb",
+      "tag": "was-for-did"
+     },
+     {
+      "form": "the present helpers do, does, am, is, are",
+      "tag": "present-helper-past"
+     }
+    ],
+    "both_fine": [
+     "You were tired? / Were you tired? (a statement with a rising voice is a normal question in speech: never offer it as the wrong option)",
+     "Weren't you at home? / Were you not at home? (both right)"
+    ]
+   }
+  },
+  {
+   "id": "a2-could-past",
+   "level": "A2",
+   "order": 65,
+   "prerequisites": [
+    "a0-can",
+    "a2-past-questions"
+   ],
+   "type": "grammar",
+   "title_ru": "Could: мог и умел в прошлом",
+   "title_en": "Could and couldn't for the past",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Could — прошедшее время от can: «мог, умел». Couldn't — «не мог». После них глагол в базовой форме, без to, и did тут не нужен.",
+    "pattern": "could / couldn't + глагол",
+    "examples": [
+     "When I was five, I *could swim*.",
+     "I *couldn't sleep* last night.",
+     "He *couldn't find* his keys."
+    ],
+    "trap": "«Не мог» строят как обычный глагол — «I didn't can sleep» — или оставляют can: «I can't sleep last night»."
+   },
+   "notes": {
+    "tests": "Whether the learner uses could for a general ability in the past and couldn't for something that did not work out, with the base form after it, no did and no to.",
+    "mistakes": [
+     {
+      "tag": "did-with-can",
+      "family": "auxiliary-do",
+      "owner": "a2-could-past",
+      "what_ru": "Строит прошедшее от can через did: I didn't can, Did you can?",
+      "what_en": "Builds the past of can with did: I didn't can, Did you can?",
+      "wrong": "I didn't can sleep last night.",
+      "right": "I couldn't sleep last night.",
+      "from_russian": "«Мочь» в русском — обычный глагол со своим прошедшим временем («не мог»), поэтому can строят как обычный глагол, через did."
+     },
+     {
+      "tag": "can-for-could",
+      "family": "modals",
+      "owner": "a2-could-past",
+      "what_ru": "Оставляет can или can't, хотя речь о прошлом.",
+      "what_en": "Keeps can or can't when talking about the past.",
+      "wrong": "I can't sleep last night.",
+      "right": "I couldn't sleep last night.",
+      "from_russian": null
+     },
+     {
+      "tag": "can-with-to",
+      "family": "modals",
+      "owner": "a0-can",
+      "what_ru": "Ставит to после could: couldn't to sleep.",
+      "what_en": "Puts to after could.",
+      "wrong": "I couldn't to sleep last night.",
+      "right": "I couldn't sleep last night.",
+      "from_russian": "После «не мог» в русском идёт инфинитив («не мог уснуть»), а русский инфинитив привыкли переводить с to."
+     },
+     {
+      "tag": "could-past-form",
+      "family": "modals",
+      "owner": "a2-could-past",
+      "what_ru": "После could ставит прошедшую форму глагола: couldn't slept.",
+      "what_en": "Puts a past form after could.",
+      "wrong": "I couldn't slept last night.",
+      "right": "I couldn't sleep last night.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "can and can't",
+      "tag": "can-for-could"
+     },
+     {
+      "form": "didn't + verb",
+      "tag": "did-with-can"
+     }
+    ],
+    "both_fine": [
+     "I couldn't open it. / I wasn't able to open it. (both right)",
+     "When I was five, I could swim. / When I was five, I was able to swim. (both right)"
+    ]
+   }
+  },
+  {
+   "id": "a2-past-continuous",
+   "level": "A2",
+   "order": 66,
+   "prerequisites": [
+    "a2-past-simple",
+    "a1-present-continuous"
+   ],
+   "type": "grammar",
+   "title_ru": "Past Continuous: I was working",
+   "title_en": "Past continuous: I was working",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Past Continuous — о действии, которое было в процессе в какой-то момент прошлого: в десять вечера я как раз ещё смотрел телевизор.",
+    "pattern": "was / were + глагол-ing",
+    "examples": [
+     "At ten o'clock last night I *was* still *watching* TV.",
+     "This time yesterday we *were flying* to Rome.",
+     "What *were* you *doing* at eight?"
+    ],
+    "trap": "Русское «смотрел» — и процесс, и факт, поэтому тянет сказать «At ten o'clock last night I still watched TV» вместо «I was still watching TV»."
+   },
+   "notes": {
+    "tests": "Whether the learner uses was or were with the -ing form for an action that was in progress at a given moment in the past (at ten o'clock, this time yesterday).",
+    "mistakes": [
+     {
+      "tag": "ps-for-past-cont",
+      "family": "tense",
+      "owner": "a2-past-continuous",
+      "what_ru": "Ставит Past Simple там, где действие было в процессе в тот момент.",
+      "what_en": "Uses the past simple for an action that was in progress at that moment.",
+      "wrong": "At ten o'clock last night I still watched TV.",
+      "right": "At ten o'clock last night I was still watching TV.",
+      "from_russian": "В русском одно прошедшее «смотрел» говорит и о процессе, и о факте, поэтому берут Past Simple."
+     },
+     {
+      "tag": "continuous-no-be",
+      "family": "be",
+      "owner": "a1-present-continuous",
+      "what_ru": "Пропускает was или were перед формой на -ing.",
+      "what_en": "Leaves out was or were before the -ing form.",
+      "wrong": "At ten o'clock last night I still watching TV.",
+      "right": "At ten o'clock last night I was still watching TV.",
+      "from_russian": "В русском прошедшее время — одно слово («смотрел»), без «был», поэтому was кажется лишним."
+     },
+     {
+      "tag": "continuous-no-ing",
+      "family": "tense",
+      "owner": "a1-present-continuous",
+      "what_ru": "Ставит was или were (am, is, are), но оставляет глагол без -ing: was watch.",
+      "what_en": "Uses a form of be with the base form of the verb, leaving off -ing.",
+      "wrong": "At ten o'clock last night I was still watch TV.",
+      "right": "At ten o'clock last night I was still watching TV.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the past simple",
+      "tag": "ps-for-past-cont"
+     }
+    ],
+    "both_fine": [
+     "At eight I had dinner. / At eight I was having dinner. (the first says dinner began at eight: both right, so a bare clock time does not make the past simple wrong; use still or this time yesterday)",
+     "I was working all day. / I worked all day. (both right)",
+     "What did you do at eight? / What were you doing at eight? (both right: never offer did ... do as the wrong option in a question)"
+    ]
+   }
+  },
+  {
+   "id": "a2-past-simple-or-continuous",
+   "level": "A2",
+   "order": 67,
+   "prerequisites": [
+    "a2-past-continuous"
+   ],
+   "type": "grammar",
+   "title_ru": "Was doing или did: when и while",
+   "title_en": "Past simple or continuous: when and while",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Длинное действие-фон ставь в Past Continuous, а короткое событие, которое его прервало, — в Past Simple. Фон часто вводит while, событие — when.",
+    "pattern": "was / were + -ing … when + Past Simple",
+    "examples": [
+     "I *was walking* home when it *started* to rain.",
+     "While we *were having* dinner, the phone *rang*."
+    ],
+    "trap": "Фон переводят простым прошедшим: «I watched TV when suddenly the lights went out» вместо «I was watching TV»."
+   },
+   "notes": {
+    "tests": "Whether the learner puts the longer background action in the past continuous and the short action that interrupts it in the past simple, in a sentence with when or while.",
+    "mistakes": [
+     {
+      "tag": "ps-for-past-cont",
+      "family": "tense",
+      "owner": "a2-past-continuous",
+      "slot": "background",
+      "what_ru": "Ставит длинное действие-фон в Past Simple: watched вместо was watching.",
+      "what_en": "Puts the background action in the past simple.",
+      "wrong": "I watched TV when suddenly the lights went out.",
+      "right": "I was watching TV when suddenly the lights went out.",
+      "from_russian": "Русское «смотрел» говорит и о процессе, и о факте, поэтому фон переводят Past Simple."
+     },
+     {
+      "tag": "pc-for-interruption",
+      "family": "tense",
+      "owner": "a2-past-simple-or-continuous",
+      "slot": "interruption",
+      "what_ru": "Ставит короткое событие, которое прервало фон, в Past Continuous.",
+      "what_en": "Puts the short interrupting action in the past continuous.",
+      "wrong": "I was watching TV when suddenly the lights were going out.",
+      "right": "I was watching TV when suddenly the lights went out.",
+      "from_russian": null
+     },
+     {
+      "tag": "continuous-no-ing",
+      "family": "tense",
+      "owner": "a1-present-continuous",
+      "slot": "background",
+      "what_ru": "Ставит was или were, но оставляет глагол без -ing: was watch.",
+      "what_en": "Uses was or were with the base form of the verb, leaving off -ing.",
+      "wrong": "I was watch TV when suddenly the lights went out.",
+      "right": "I was watching TV when suddenly the lights went out.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the past simple for the background",
+      "tag": "ps-for-past-cont"
+     },
+     {
+      "form": "the past continuous for the interruption",
+      "tag": "pc-for-interruption"
+     }
+    ],
+    "both_fine": [
+     "When I was walking home, it started to rain. / While I was walking home, it started to rain. (both right)",
+     "While I walked home, it started to rain. (while with the past simple for a background is possible, though less usual: never offer it as the wrong option; test the background in a main clause before when, with suddenly or another clear interruption)",
+     "While I was cooking, he was watching TV. / While I cooked, he watched TV. (two long actions side by side: both right)",
+     "When the phone rang, I answered it. (two short actions one after the other: both in the past simple, right)",
+     "I was walking home when it was starting to rain / getting dark. (start, begin and get + adjective make a natural second background: build pc-for-interruption from a short event such as rang, went out, fell or came in)"
+    ]
+   }
+  },
+  {
+   "id": "a2-sequencing",
+   "level": "A2",
+   "order": 68,
+   "prerequisites": [
+    "a2-past-simple"
+   ],
+   "type": "usage",
+   "title_ru": "First, then, after that, finally: порядок событий",
+   "title_en": "First, then, after that, finally",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Чтобы рассказать по порядку, ставь в начало: first — сначала, then или after that — потом, finally — в конце. В начале предложения вместо одного after говорят after that или afterwards.",
+    "pattern": "first → then / after that → finally",
+    "examples": [
+     "*First*, wash the rice.",
+     "*After that*, cook it for ten minutes.",
+     "*Finally*, add some salt."
+    ],
+    "trap": "«Сначала» и «наконец» тянут к at first и at last, но они значат «поначалу» и «наконец-то»: в рецепте «At first, wash the rice» не говорят."
+   },
+   "notes": {
+    "tests": "Whether the learner orders the steps of a story or of instructions with first, then, after that, afterwards and finally, rather than at first, at last or in the end, which mean something else.",
+    "mistakes": [
+     {
+      "tag": "at-first-for-first",
+      "family": "word-choice",
+      "owner": "a2-sequencing",
+      "slot": "first-step",
+      "what_ru": "Вводит первый шаг словами at first вместо first.",
+      "what_en": "Uses at first instead of first for the first step.",
+      "wrong": "At first, wash the rice. After that, cook it. Finally, add salt.",
+      "right": "First, wash the rice. After that, cook it. Finally, add salt.",
+      "from_russian": "Русское «сначала» значит и «первым делом», и «поначалу», а at first значит только «поначалу, а потом всё изменилось»."
+     },
+     {
+      "tag": "at-last-for-finally",
+      "family": "word-choice",
+      "owner": "a2-sequencing",
+      "slot": "last-step",
+      "what_ru": "Вводит последний шаг словами at last вместо finally.",
+      "what_en": "Uses at last instead of finally for the last step.",
+      "wrong": "First, wash the rice. After that, cook it. At last, add salt.",
+      "right": "First, wash the rice. After that, cook it. Finally, add salt.",
+      "from_russian": "Русское «наконец» значит и «в последнюю очередь», и «наконец-то», а at last значит только «наконец-то, после долгого ожидания»."
+     },
+     {
+      "tag": "in-the-end-for-finally",
+      "family": "word-choice",
+      "owner": "a2-sequencing",
+      "slot": "last-step",
+      "what_ru": "Вводит последний шаг словами in the end вместо finally.",
+      "what_en": "Uses in the end instead of finally for the last step.",
+      "wrong": "First, wash the rice. After that, cook it. In the end, add salt.",
+      "right": "First, wash the rice. After that, cook it. Finally, add salt.",
+      "from_russian": "«В конце добавь соль» — «в конце» переводят in the end, а in the end значит «в итоге, в конце концов»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "at first (in the beginning, before a change)",
+      "tag": "at-first-for-first"
+     },
+     {
+      "form": "at last (after a long wait)",
+      "tag": "at-last-for-finally"
+     },
+     {
+      "form": "in the end (in the long run, after all)",
+      "tag": "in-the-end-for-finally"
+     }
+    ],
+    "both_fine": [
+     "First / Firstly (both introduce the first step or point)",
+     "Then / After that / Afterwards / Afterward / Next (all introduce the next step; afterward is American)",
+     "Finally we got home. / At last we got home. (in a story after a long wait both are right)",
+     "We went for a walk after. (after at the end of a sentence is informal but right)",
+     "After, we went to a cafe. (after at the start of a sentence is common in casual American speech: never offer it as the wrong option)"
+    ]
+   }
+  },
+  {
+   "id": "a2-stative-verbs",
+   "level": "A2",
+   "order": 69,
+   "prerequisites": [
+    "a1-simple-or-continuous"
+   ],
+   "type": "grammar",
+   "title_ru": "Know, like, want без -ing",
+   "title_en": "Stative verbs: know, like, want without -ing",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Know, like, want, need, understand, believe — глаголы состояния, а не действия. Даже когда речь о «сейчас», они стоят в простой форме, без -ing.",
+    "pattern": "I know · she knows (а не is knowing)",
+    "examples": [
+     "I *know* the answer.",
+     "Do you *understand* me?",
+     "She *wants* a new phone."
+    ],
+    "trap": "Выучив am / is + -ing для «сейчас», ставят его и к этим глаголам: «She is knowing the answer»."
+   },
+   "notes": {
+    "tests": "Whether the learner keeps a verb of state (know, like, want, need, understand, believe, belong) in the present simple when talking about now, instead of the present continuous.",
+    "mistakes": [
+     {
+      "tag": "stative-ing",
+      "family": "tense",
+      "owner": "a2-stative-verbs",
+      "what_ru": "Ставит глагол состояния в форму am / is / are + -ing: is knowing.",
+      "what_en": "Puts a verb of state in the present continuous.",
+      "wrong": "She is knowing the answer.",
+      "right": "She knows the answer.",
+      "from_russian": null
+     },
+     {
+      "tag": "be-before-verb",
+      "family": "be",
+      "owner": "a1-be-or-verb",
+      "what_ru": "Ставит am, is или are перед обычным глаголом без -ing: is know.",
+      "what_en": "Puts am, is or are before an ordinary verb.",
+      "wrong": "She is know the answer.",
+      "right": "She knows the answer.",
+      "from_russian": null
+     },
+     {
+      "tag": "no-third-s",
+      "family": "agreement",
+      "owner": "a1-present-simple",
+      "what_ru": "Оставляет глагол без -s после he, she или it.",
+      "what_en": "Leaves off -s after he, she or it.",
+      "wrong": "She know the answer.",
+      "right": "She knows the answer.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the present continuous",
+      "tag": "stative-ing"
+     }
+    ],
+    "both_fine": [
+     "I'm loving it. / I'm liking it so far. (informal but used: never offer like or love in -ing as the wrong option)",
+     "I'm thinking about it. / I think so. (think means consider in the first: both right)",
+     "I'm having lunch. / I have a car. (have means eat in the first: both right)",
+     "I'm wanting, I'm needing (heard in some British, Irish and American speech: build the wrong -ing option from know, believe, belong or mean)",
+     "I'm understanding it better now. / I'm not understanding this. (a change in progress, and casual American speech: right)"
+    ]
+   }
+  },
+  {
+   "id": "a2-will-future",
+   "level": "A2",
+   "order": 70,
+   "prerequisites": [
+    "a1-going-to"
+   ],
+   "type": "grammar",
+   "title_ru": "Will: решения, обещания, прогнозы",
+   "title_en": "Will: decisions, promises, predictions",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Will + глагол — когда решаешь что-то прямо сейчас, предлагаешь помощь, обещаешь или предсказываешь. После will глагол в базовой форме, без to.",
+    "pattern": "will ('ll) + глагол",
+    "examples": [
+     "Your bag looks heavy. I*'ll help* you.",
+     "I *will call* you tomorrow.",
+     "I think it *will rain*."
+    ],
+    "trap": "«Я помогу» по форме похоже на настоящее время, поэтому тянет сказать «I help you» вместо «I'll help you»."
+   },
+   "notes": {
+    "tests": "Whether the learner uses will with the base form for a decision made at the moment of speaking, an offer, a promise or a prediction, instead of the present simple.",
+    "mistakes": [
+     {
+      "tag": "present-for-will",
+      "family": "tense",
+      "owner": "a2-will-future",
+      "what_ru": "Предлагает, обещает или решает в Present Simple: I help you.",
+      "what_en": "Uses the present simple for an offer, a promise or a decision made now.",
+      "wrong": "Your bag looks heavy. I help you.",
+      "right": "Your bag looks heavy. I'll help you.",
+      "from_russian": "«Помогу», «позвоню» — совершенный вид: форма как у настоящего времени, а смысл будущий, поэтому её переводят Present Simple."
+     },
+     {
+      "tag": "can-with-to",
+      "family": "modals",
+      "owner": "a0-can",
+      "what_ru": "Ставит to после will: will to help.",
+      "what_en": "Puts to after will.",
+      "wrong": "Your bag looks heavy. I will to help you.",
+      "right": "Your bag looks heavy. I will help you.",
+      "from_russian": "Русский инфинитив («буду помогать») привыкли переводить с to и ставят его после will."
+     },
+     {
+      "tag": "will-be-base",
+      "family": "modals",
+      "owner": "a2-will-future",
+      "what_ru": "Ставит be между will и глаголом: will be help.",
+      "what_en": "Puts be between will and the verb.",
+      "wrong": "Your bag looks heavy. I will be help you.",
+      "right": "Your bag looks heavy. I will help you.",
+      "from_russian": "Will запоминают как «буду», поэтому «буду помогать» переводят will be help."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the present simple",
+      "tag": "present-for-will"
+     }
+    ],
+    "both_fine": [
+     "I'll help you. / I will help you. (both right)",
+     "It will rain tomorrow. / It's going to rain tomorrow. (a prediction: both right; never offer going to as the wrong option in this theme)",
+     "I'll call you tomorrow. / I'm going to call you tomorrow. (both right)",
+     "Shall I help you? / I'll help you. (both right for an offer)"
+    ]
+   }
+  },
+  {
+   "id": "a2-future-arrangements",
+   "level": "A2",
+   "order": 71,
+   "prerequisites": [
+    "a2-will-future",
+    "a1-present-continuous"
+   ],
+   "type": "grammar",
+   "title_ru": "I'm meeting him tomorrow: договорённости",
+   "title_en": "Present continuous for arrangements",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "О том, что уже договорено на будущее (встреча, билеты, запись к врачу), говорят am / is / are + -ing и называют время: tonight, on Friday.",
+    "pattern": "am / is / are + глагол-ing + когда",
+    "examples": [
+     "I*'m meeting* Anna tonight.",
+     "What *are* you *doing* on Saturday?",
+     "We*'re flying* to Rome on Monday."
+    ],
+    "trap": "«Что ты делаешь завтра?» в русском — настоящее время, поэтому тянет сказать «What do you do tomorrow?» вместо «What are you doing tomorrow?»."
+   },
+   "notes": {
+    "tests": "Whether the learner uses the present continuous with a future time for an arrangement already made with other people, above all in questions such as What are you doing tonight?",
+    "mistakes": [
+     {
+      "tag": "ps-for-arrangement",
+      "family": "tense",
+      "owner": "a2-future-arrangements",
+      "what_ru": "Говорит или спрашивает о договорённости в Present Simple: What do you do tomorrow?",
+      "what_en": "Uses the present simple for an arrangement.",
+      "wrong": "What do you do tomorrow evening?",
+      "right": "What are you doing tomorrow evening?",
+      "from_russian": "В русском о том, что уже решено на будущее, говорят настоящим временем («Что ты делаешь завтра?»), и его переводят Present Simple."
+     },
+     {
+      "tag": "q-word-order",
+      "family": "word-order",
+      "owner": "a1-do-questions",
+      "what_ru": "Оставляет в вопросе порядок слов утверждения: What you are doing?",
+      "what_en": "Keeps statement word order in the question.",
+      "wrong": "What you are doing tomorrow evening?",
+      "right": "What are you doing tomorrow evening?",
+      "from_russian": "В русском вопрос не меняет порядок слов («Что ты делаешь?»), поэтому are оставляют после you."
+     },
+     {
+      "tag": "continuous-no-ing",
+      "family": "tense",
+      "owner": "a1-present-continuous",
+      "what_ru": "Ставит am, is или are, но оставляет глагол без -ing: are you do.",
+      "what_en": "Uses am, is or are with the base form of the verb, leaving off -ing.",
+      "wrong": "What are you do tomorrow evening?",
+      "right": "What are you doing tomorrow evening?",
+      "from_russian": null
+     },
+     {
+      "tag": "continuous-no-be",
+      "family": "be",
+      "owner": "a1-present-continuous",
+      "slot": "statement",
+      "what_ru": "Пропускает am, is или are перед -ing: I meeting Anna.",
+      "what_en": "Leaves out am, is or are before the -ing form.",
+      "wrong": "I meeting Anna tonight.",
+      "right": "I'm meeting Anna tonight.",
+      "from_russian": "В русском «Я встречаюсь» — один глагол, без «быть», поэтому am кажется лишним."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the present simple",
+      "tag": "ps-for-arrangement"
+     }
+    ],
+    "both_fine": [
+     "I'm meeting Anna tonight. / I'm going to meet Anna tonight. / I'll meet Anna tonight. (all right; only the present simple is wrong for a personal arrangement)",
+     "The train leaves at six. / We fly to Rome on Monday. (the present simple is right for a timetable or a fixed travel plan, so a statement in the present simple is a fair wrong option only when the plan is clearly a meeting with people; a question like What are you doing tonight? is safest)",
+     "What you doing tonight? (dropping are in a question is casual speech: never offer it as the wrong option)",
+     "What do we do tomorrow? (asking about a schedule or what to do next: right; build the ps-for-arrangement question with you, about the other person's own plans)"
+    ]
+   }
+  },
+  {
+   "id": "a2-there-was-will-be",
+   "level": "A2",
+   "order": 72,
+   "prerequisites": [
+    "a1-there-is",
+    "a1-was-were",
+    "a2-will-future"
+   ],
+   "type": "grammar",
+   "title_ru": "There was, there will be",
+   "title_en": "There was, there were, there will be",
+   "risk": "high",
+   "rule_card": {
+    "summary": "There was, there were — «был, были», there will be — «будет»: так говорят, что что-то было или будет где-то. There нужен и здесь, хотя в русском такого слова нет.",
+    "pattern": "there was + один · there were + несколько · there will be",
+    "examples": [
+     "*There was* a cafe here.",
+     "*There were* many people at the party.",
+     "*There will be* a test tomorrow."
+    ],
+    "trap": "«Думаю, будет контрольная» тянет к «I think will be a test», без there."
+   },
+   "notes": {
+    "tests": "Whether the learner uses there was, there were and there will be, with there in its place, to say that something existed in the past or will exist.",
+    "mistakes": [
+     {
+      "tag": "there-dropped",
+      "family": "literal",
+      "owner": "a1-there-or-it",
+      "what_ru": "Пропускает there: will be a test, was a storm.",
+      "what_en": "Leaves out there.",
+      "wrong": "I think will be a test tomorrow.",
+      "right": "I think there will be a test tomorrow.",
+      "from_russian": "В русском «Будет контрольная», «Был шторм» начинаются прямо с глагола, без слова на месте there."
+     },
+     {
+      "tag": "be-omitted",
+      "family": "be",
+      "owner": "a0-to-be",
+      "what_ru": "Пропускает be после will: there will a test.",
+      "what_en": "Leaves out be after will.",
+      "wrong": "I think there will a test tomorrow.",
+      "right": "I think there will be a test tomorrow.",
+      "from_russian": "«Будет» — одно слово, и will принимают за него целиком, поэтому be кажется лишним."
+     },
+     {
+      "tag": "there-be-order",
+      "family": "word-order",
+      "owner": "a2-there-was-will-be",
+      "what_ru": "В вопросе ставит there после be: Will be there…?",
+      "what_en": "In a question puts there after be instead of before it.",
+      "wrong": "Will be there a test tomorrow?",
+      "right": "Will there be a test tomorrow?",
+      "from_russian": "В русском вопрос «Будет контрольная?» строится без перестановки, и will be держат вместе, как одно «будет»."
+     },
+     {
+      "tag": "have-for-there",
+      "family": "literal",
+      "owner": "a1-there-is",
+      "slot": "place-first",
+      "what_ru": "Говорит о том, что где-то было, через had: Near my school had a park.",
+      "what_en": "Uses had instead of there was to say that something existed somewhere.",
+      "wrong": "Near my school had a big park.",
+      "right": "Near my school there was a big park.",
+      "from_russian": "В русском о наличии говорят через «у» («У школы был парк»), и это переводят глаголом have."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "a sentence without there (will be…, was…)",
+      "tag": "there-dropped"
+     }
+    ],
+    "both_fine": [
+     "There's going to be a test tomorrow. / There will be a test tomorrow. (both right)",
+     "There were a lot of people. / There was a lot of people. (a singular verb before a plural noun is heard in casual speech: never offer was before a plural noun as the wrong option)",
+     "Near my school was a big park. (a place first and then was is literary but right, so never offer the missing there as the wrong option after a place at the start)"
+    ]
+   }
+  },
+  {
+   "id": "a2-zero-conditional",
+   "level": "A2",
+   "order": 73,
+   "prerequisites": [
+    "a1-present-simple"
+   ],
+   "type": "grammar",
+   "title_ru": "Нулевое условное: if you heat ice, it melts",
+   "title_en": "Zero conditional: if you heat ice, it melts",
+   "risk": "low",
+   "rule_card": {
+    "summary": "Нулевое условное — о том, что происходит всегда, если выполнено условие: законы природы, привычные правила. В обеих частях — Present Simple.",
+    "pattern": "if / when + Present Simple, Present Simple",
+    "examples": [
+     "If you *drop* an egg, it *breaks*.",
+     "If I *drink* coffee at night, I *don't sleep*.",
+     "When it *rains*, the streets *get* wet."
+    ],
+    "trap": "«Если уронить яйцо» тянет к «If drop an egg», без подлежащего, а «если уронишь» — к will после if: «If you will drop an egg»."
+   },
+   "notes": {
+    "tests": "Whether the learner uses the present simple, with a subject, in the if or when part and the present simple in the other part for something that always happens when the condition is met.",
+    "mistakes": [
+     {
+      "tag": "will-in-if-fact",
+      "family": "tense",
+      "owner": "a2-zero-conditional",
+      "slot": "if-part",
+      "what_ru": "Ставит will после if в правиле, которое верно всегда.",
+      "what_en": "Puts will after if in a general truth.",
+      "wrong": "If you will drop an egg, it breaks.",
+      "right": "If you drop an egg, it breaks.",
+      "from_russian": "В русском после «если» можно будущее время («если ты уронишь яйцо»), и его переводят will."
+     },
+     {
+      "tag": "if-no-subject",
+      "family": "literal",
+      "owner": "a2-zero-conditional",
+      "slot": "if-part",
+      "what_ru": "Пропускает подлежащее после if: If drop an egg.",
+      "what_en": "Leaves out the subject after if.",
+      "wrong": "If drop an egg, it breaks.",
+      "right": "If you drop an egg, it breaks.",
+      "from_russian": "В русском после «если» может стоять один инфинитив без подлежащего («если уронить яйцо»)."
+     },
+     {
+      "tag": "no-third-s",
+      "family": "agreement",
+      "owner": "a1-present-simple",
+      "slot": "result",
+      "what_ru": "Оставляет глагол без -s после he, she, it или существительного в единственном числе.",
+      "what_en": "Leaves off -s after he, she, it or a singular noun.",
+      "wrong": "If you drop an egg, it break.",
+      "right": "If you drop an egg, it breaks.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "will after if",
+      "tag": "will-in-if-fact"
+     }
+    ],
+    "both_fine": [
+     "If you drop an egg, it breaks. / If you drop an egg, it will break. (both right)",
+     "If you drop an egg… / When you drop an egg… (both right for something that always happens)",
+     "If you drop an egg, it breaks. / An egg breaks if you drop it. (either part may come first)",
+     "If you will eat so much sugar, you'll get fat. (stressed will meaning insist on is British: build the will-in-if-fact option on a fact about things, such as an egg, ice or water, not on a habit someone is blamed for)"
+    ]
+   }
+  },
+  {
+   "id": "a2-subject-questions",
+   "level": "A2",
+   "order": 74,
+   "prerequisites": [
+    "a2-past-questions"
+   ],
+   "type": "grammar",
+   "title_ru": "Who called? Вопрос к подлежащему",
+   "title_en": "Subject questions: Who called?",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Если спрашиваешь, КТО или ЧТО сделал, who или what сами стоят на месте подлежащего. Do, does и did не нужны: глагол идёт сразу, как в утверждении.",
+    "pattern": "who / what + глагол",
+    "examples": [
+     "*Who called* you?",
+     "*What happened* at the party?",
+     "*Who lives* in this house?"
+    ],
+    "trap": "Выучив did, ставят его и сюда: «What did happen?», а к happen добавляют was: «What was happened?»."
+   },
+   "notes": {
+    "tests": "Whether the learner asks about the subject with who or what followed directly by the verb in the past simple or the present simple, without do, does or did.",
+    "mistakes": [
+     {
+      "tag": "did-in-subject-q",
+      "family": "auxiliary-do",
+      "owner": "a2-subject-questions",
+      "what_ru": "Ставит did, do или does в вопрос к подлежащему: What did happen?",
+      "what_en": "Puts did, do or does into a question about the subject.",
+      "wrong": "What did happen at the party?",
+      "right": "What happened at the party?",
+      "from_russian": null
+     },
+     {
+      "tag": "was-happened",
+      "family": "be",
+      "owner": "a2-subject-questions",
+      "what_ru": "Ставит was перед happened, как будто это пассив: What was happened?",
+      "what_en": "Puts was before happened, as if it were passive.",
+      "wrong": "What was happened at the party?",
+      "right": "What happened at the party?",
+      "from_russian": null
+     },
+     {
+      "tag": "past-form",
+      "family": "tense",
+      "owner": "a2-past-simple",
+      "what_ru": "Без did оставляет глагол в базовой форме вместо прошедшей: What happen?",
+      "what_en": "Leaves the verb in the base form instead of the past simple.",
+      "wrong": "What happen at the party?",
+      "right": "What happened at the party?",
+      "from_russian": null
+     },
+     {
+      "tag": "no-third-s",
+      "family": "agreement",
+      "owner": "a1-present-simple",
+      "slot": "present",
+      "what_ru": "Оставляет глагол без -s после who в настоящем времени: Who live here?",
+      "what_en": "Leaves off -s after who in the present simple.",
+      "wrong": "Who live in this house?",
+      "right": "Who lives in this house?",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "questions about the object with did (Who did you call?)",
+      "tag": "did-in-subject-q"
+     }
+    ],
+    "both_fine": [
+     "So what did happen? / Who did call you, then? (stressed did after a denial is right: set the question as a plain first question, where did is wrong)",
+     "Who called you? / Who rang you? (rang is British)"
+    ]
+   }
+  },
+  {
+   "id": "a2-word-questions",
+   "level": "A2",
+   "order": 75,
+   "prerequisites": [
+    "a2-subject-questions"
+   ],
+   "type": "set_phrases",
+   "title_ru": "What does it mean? Как спросить о слове",
+   "title_en": "Asking about words: What does it mean?",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Чтобы спросить о слове, бери готовые вопросы: What does X mean? — что значит; What is it called? — как это называется; How do you say X in English? — как это по-английски.",
+    "pattern": null,
+    "examples": [
+     "*What does* 'cheers' *mean*?",
+     "*What is* this *called* in English?",
+     "*How do you say* 'thank you' in Spanish?"
+    ],
+    "trap": "Вопросы переводят по словам: «What means X?», «How is it called?», «How will it be in English?»."
+   },
+   "notes": {
+    "tests": "Whether the learner asks about a word with the fixed questions What does X mean?, What is it called?, How do you say X in English? and How do you spell it?, instead of a word-for-word Russian question.",
+    "mistakes": [
+     {
+      "tag": "what-means",
+      "family": "auxiliary-do",
+      "owner": "a2-word-questions",
+      "what_ru": "Спрашивает о значении без does: What means X?",
+      "what_en": "Asks about a meaning without does, putting means straight after what.",
+      "wrong": "What means 'cheers'?",
+      "right": "What does 'cheers' mean?",
+      "from_russian": "В русском «Что значит X?» глагол идёт сразу после «что», и этот порядок переносят."
+     },
+     {
+      "tag": "how-is-it-called",
+      "family": "literal",
+      "owner": "a2-word-questions",
+      "slot": "name",
+      "what_ru": "Спрашивает How is it called? вместо What is it called?",
+      "what_en": "Asks How is it called? instead of What is it called?",
+      "wrong": "How is it called in English?",
+      "right": "What is it called in English?",
+      "from_russian": "«Как это называется?» — «как» переводят how."
+     },
+     {
+      "tag": "how-will-be-in",
+      "family": "literal",
+      "owner": "a2-word-questions",
+      "slot": "name",
+      "what_ru": "Переводит «Как это будет по-английски?» по словам: How will it be in English?",
+      "what_en": "Translates the Russian question word for word as How will it be in English?",
+      "wrong": "How will it be in English?",
+      "right": "How do you say it in English?",
+      "from_russian": "«Как это будет по-английски?» — «будет» переводят will be."
+     },
+     {
+      "tag": "q-word-order",
+      "family": "word-order",
+      "owner": "a1-do-questions",
+      "what_ru": "Оставляет в вопросе порядок слов утверждения: What it means?",
+      "what_en": "Keeps statement word order in the question.",
+      "wrong": "What it means?",
+      "right": "What does it mean?",
+      "from_russian": "В русском вопрос не меняет порядок слов («Что это значит?»)."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "how in place of what",
+      "tag": "how-is-it-called"
+     }
+    ],
+    "both_fine": [
+     "What's the English for this? / What is this in English? / How do you say this in English? (all right)",
+     "How do you spell it? / How is it spelled? / How is it spelt? (all right; spelt is British)",
+     "What do you call this in English? / What is this called in English? (both right)",
+     "What does 'cheers' mean? / What is the meaning of 'cheers'? (both right)",
+     "What means the same as 'big'? Large. (a subject question asking which word has a meaning: right; build what-means only with the unknown word as X, as in What does 'cheers' mean?)"
+    ]
+   }
+  },
+  {
+   "id": "a2-what-like",
+   "level": "A2",
+   "order": 76,
+   "prerequisites": [
+    "a1-do-questions",
+    "a1-like-doing"
+   ],
+   "type": "usage",
+   "title_ru": "What is she like? Какая она?",
+   "title_en": "What is she like? or How is she?",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "What is she like? — «Какая она?»: просят описать характер или внешность. How is she? — «Как она?»: о здоровье и настроении. What does she like? — «Что ей нравится?».",
+    "pattern": "What is he like? · How is he? · What does he like?",
+    "examples": [
+     "*What is* your brother *like*? He's tall and kind.",
+     "*How is* your mum? She's fine, thanks.",
+     "*What does* she *like*? She likes jazz."
+    ],
+    "trap": "«Какой он?» тянет к «How is he?», но на него отвечают «He's fine», а не «He's tall and kind»."
+   },
+   "notes": {
+    "tests": "Whether the learner asks What is X like? for a description of a person, How is X? for health or mood, and What does X like? for what someone likes, choosing by the answer that follows.",
+    "mistakes": [
+     {
+      "tag": "how-for-what-like",
+      "family": "literal",
+      "owner": "a2-what-like",
+      "slot": "description",
+      "what_ru": "Просит описать человека вопросом How is he?",
+      "what_en": "Uses How is he? to ask for a description of a person.",
+      "wrong": "A: How is your brother? B: He's tall and kind.",
+      "right": "A: What is your brother like? B: He's tall and kind.",
+      "from_russian": "«Какой он?» похоже на «Как он?», и «какой» переводят how."
+     },
+     {
+      "tag": "does-for-is-like",
+      "family": "word-choice",
+      "owner": "a2-what-like",
+      "slot": "description",
+      "what_ru": "Просит описать человека вопросом What does he like?, который спрашивает о вкусах.",
+      "what_en": "Asks What does he like? where a description is wanted.",
+      "wrong": "A: What does your brother like? B: He's tall and kind.",
+      "right": "A: What is your brother like? B: He's tall and kind.",
+      "from_russian": null
+     },
+     {
+      "tag": "is-for-does-like",
+      "family": "word-choice",
+      "owner": "a2-what-like",
+      "slot": "likes",
+      "what_ru": "Спрашивает о вкусах вопросом What is he like?, который просит описать человека.",
+      "what_en": "Asks What is he like? where the question is about his tastes.",
+      "wrong": "A: What is your brother like? B: He likes football and pizza.",
+      "right": "A: What does your brother like? B: He likes football and pizza.",
+      "from_russian": null
+     },
+     {
+      "tag": "q-word-order",
+      "family": "word-order",
+      "owner": "a1-do-questions",
+      "slot": "description",
+      "what_ru": "Оставляет в вопросе порядок слов утверждения: What your brother is like?",
+      "what_en": "Keeps statement word order in the question.",
+      "wrong": "A: What your brother is like? B: He's tall and kind.",
+      "right": "A: What is your brother like? B: He's tall and kind.",
+      "from_russian": "В русском вопрос не меняет порядок слов («Какой твой брат?»)."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "How is he? (health and mood)",
+      "tag": "how-for-what-like"
+     },
+     {
+      "form": "What does he like? (what he likes)",
+      "tag": "does-for-is-like"
+     },
+     {
+      "form": "What is he like? (a description)",
+      "tag": "is-for-does-like"
+     }
+    ],
+    "both_fine": [
+     "How was the film? / What was the film like? (about a film, a trip or a job both ask for an opinion: never offer How… as the wrong option about a thing or an event)",
+     "How's your new boss? She's really nice. (How is X? asks for an opinion of someone new: build how-for-what-like with a family member or an old friend and an answer with looks in it, such as He's tall and kind)",
+     "What's he like? / What is he like? (both right)"
+    ]
+   }
+  },
+  {
+   "id": "a2-short-replies",
+   "level": "A2",
+   "order": 77,
+   "prerequisites": [
+    "a1-short-answers",
+    "a1-want-to"
+   ],
+   "type": "usage",
+   "title_ru": "Короткие ответы: I think so, I'd love to",
+   "title_en": "Short replies: I think so, I'd love to",
+   "risk": "high",
+   "rule_card": {
+    "summary": "В коротком ответе одно слово заменяет всю мысль: so или not — после think, hope, be afraid (I think so, I hope not), to — после want, love, would like (I'd love to).",
+    "pattern": "I think so · I hope not · I'd love to",
+    "examples": [
+     "Is it far? I don't *think so*.",
+     "Will it rain? I *hope not*.",
+     "Come with us! I'd *love to*."
+    ],
+    "trap": "«Думаю, да» и «Не думаю» переводят по словам — «I think yes», «I don't think», — а в «I'd love to» теряют to: «I'd love»."
+   },
+   "notes": {
+    "tests": "Whether the learner ends a short reply with so or not after think, hope and be afraid, and with to after want, love and would like, as in I think so, I hope not and I'd love to.",
+    "mistakes": [
+     {
+      "tag": "yes-for-so",
+      "family": "literal",
+      "owner": "a2-short-replies",
+      "slot": "so-not",
+      "what_ru": "Ставит yes или no вместо so или not: I think yes, I hope no.",
+      "what_en": "Uses yes or no instead of so or not after think, hope or be afraid.",
+      "wrong": "A: Will it rain tomorrow? B: I think yes.",
+      "right": "A: Will it rain tomorrow? B: I think so.",
+      "from_russian": "«Думаю, да», «Надеюсь, что нет» — в русском здесь стоят «да» и «нет»."
+     },
+     {
+      "tag": "so-dropped",
+      "family": "literal",
+      "owner": "a2-short-replies",
+      "slot": "so-not",
+      "what_ru": "Оставляет think или hope без so: I don't think.",
+      "what_en": "Leaves out so after think or hope.",
+      "wrong": "A: Will it rain tomorrow? B: I don't think.",
+      "right": "A: Will it rain tomorrow? B: I don't think so.",
+      "from_russian": "«Не думаю», «Надеюсь» — в русском глагол может стоять один, без «так»."
+     },
+     {
+      "tag": "reply-no-to",
+      "family": "verb-patterns",
+      "owner": "a2-short-replies",
+      "slot": "to",
+      "what_ru": "Обрывает ответ после want, love или would like без to: I'd love.",
+      "what_en": "Leaves out to after want, love or would like at the end of a reply.",
+      "wrong": "A: Would you like to come with us? B: Yes, I'd love.",
+      "right": "A: Would you like to come with us? B: Yes, I'd love to.",
+      "from_russian": "«С удовольствием!», «Хочу!» — в русском ответ может закончиться глаголом или наречием, без слова, которое заменяет действие."
+     },
+     {
+      "tag": "dont-hope-so",
+      "family": "word-order",
+      "owner": "a2-short-replies",
+      "slot": "so-not",
+      "what_ru": "Строит отрицание с hope как с think: I don't hope so вместо I hope not.",
+      "what_en": "Says I don't hope so instead of I hope not.",
+      "wrong": "A: Will it rain tomorrow? B: I don't hope so.",
+      "right": "A: Will it rain tomorrow? B: I hope not.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "yes and no",
+      "tag": "yes-for-so"
+     }
+    ],
+    "both_fine": [
+     "I don't think so. / I think not. (both right; the second is formal)",
+     "I'm afraid so. / I'm afraid not. (both right)",
+     "I'll try. / I'll try to. (both right)",
+     "If you want. / If you want to. (both right)",
+     "Yes, I'd love to. / Yes, please. / I'd like that. (all right)"
+    ]
+   }
+  },
+  {
+   "id": "a2-comparatives",
+   "level": "A2",
+   "order": 78,
+   "prerequisites": [],
+   "type": "grammar",
+   "notes": {
+    "tests": "Forming a comparative before than: -er for a one-syllable adjective, more for a long one, never both, and better and worse for good and bad.",
+    "mistakes": [
+     {
+      "tag": "more-er",
+      "family": "comparison",
+      "owner": "a2-comparatives",
+      "what_ru": "Ставит more перед прилагательным, которое уже кончается на -er.",
+      "what_en": "Puts more before an adjective that already ends in -er.",
+      "wrong": "My new flat is more bigger than the old one.",
+      "right": "My new flat is bigger than the old one.",
+      "from_russian": "В русском есть оба способа, «более высокий» и «выше», и в разговорной речи их тоже смешивают: «более лучше»."
+     },
+     {
+      "tag": "more-with-short-adj",
+      "family": "comparison",
+      "owner": "a2-comparatives",
+      "what_ru": "Ставит more перед коротким прилагательным, которое сравнивают через -er.",
+      "what_en": "Uses more with a one-syllable adjective that takes -er.",
+      "wrong": "My new flat is more big than the old one.",
+      "right": "My new flat is bigger than the old one.",
+      "from_russian": "В русском «более» ставят перед любым прилагательным («более новый», «более дешёвый»), и more переносят на короткие слова."
+     },
+     {
+      "tag": "superlative-for-comparative",
+      "family": "comparison",
+      "owner": "a2-comparatives",
+      "what_ru": "Ставит превосходную степень (the tallest, the most...) там, где сравнивают двоих и дальше идёт than.",
+      "what_en": "Uses the superlative (the tallest, the most...) where two things are compared with than.",
+      "wrong": "Masha is the tallest than her mum.",
+      "right": "Masha is taller than her mum.",
+      "from_russian": null
+     },
+     {
+      "tag": "er-with-long-adj",
+      "family": "comparison",
+      "owner": "a2-comparatives",
+      "slot": "long",
+      "what_ru": "Добавляет -er к длинному прилагательному вместо more.",
+      "what_en": "Adds -er to a long adjective instead of using more.",
+      "wrong": "This film is interestinger than the book.",
+      "right": "This film is more interesting than the book.",
+      "from_russian": "В русском суффикс сравнения есть и у длинных слов («интереснее», «красивее»), поэтому -er добавляют к любому прилагательному."
+     },
+     {
+      "tag": "positive-for-comparative",
+      "family": "comparison",
+      "owner": "a2-comparatives",
+      "slot": "long",
+      "what_ru": "Оставляет прилагательное в начальной форме перед than.",
+      "what_en": "Leaves the adjective in its plain form before than.",
+      "wrong": "This film is interesting than the book.",
+      "right": "This film is more interesting than the book.",
+      "from_russian": null
+     },
+     {
+      "tag": "good-bad-regular",
+      "family": "comparison",
+      "owner": "a2-comparatives",
+      "slot": "irregular",
+      "what_ru": "Сравнивает good и bad через more или -er вместо better и worse.",
+      "what_en": "Uses more or -er with good or bad instead of better or worse.",
+      "wrong": "This phone is more good than my old one.",
+      "right": "This phone is better than my old one.",
+      "from_russian": "В русском «более хороший» тоже говорят, и more good кажется прямым переводом."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the superlative (the tallest)",
+      "tag": "superlative-for-comparative"
+     },
+     {
+      "form": "the plain adjective before than",
+      "tag": "positive-for-comparative"
+     }
+    ],
+    "both_fine": [
+     "cleverer / more clever, friendlier / more friendly, simpler / more simple, quieter / more quiet, narrower / more narrow, politer / more polite (two-syllable adjectives that take either): never use them for more-with-short-adj or er-with-long-adj",
+     "happier / more happy, easier / more easy, heavier / more heavy, busier / more busy, funnier / more funny (two-syllable adjectives in -y: -er is usual, but more is heard): build more-with-short-adj on one-syllable adjectives such as big, cheap, fast, old, tall or long",
+     "more fun, more real (these take more: right)",
+     "more sad than angry, more lazy than stupid (more before an adjective when two qualities of one thing are compared: right)",
+     "It does more good than harm. (good as a noun takes more: right)",
+     "further / farther (both right for distance)",
+     "older / elder (elder only before a noun: my elder sister)",
+     "than me / than I am (both right)",
+     "louder / more loudly, slower / more slowly, quicker / more quickly (after a verb both are right)"
+    ]
+   }
+  },
+  {
+   "id": "a2-much-bigger",
+   "level": "A2",
+   "order": 79,
+   "prerequisites": [
+    "a2-comparatives"
+   ],
+   "type": "grammar",
+   "title_ru": "Much bigger, a bit cheaper",
+   "title_en": "Much bigger, a bit cheaper",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Чтобы сказать «гораздо» или «немного» со сравнительной степенью, ставь much, far, a lot или a bit, a little, slightly. Very здесь нельзя, как и по-русски не говорят «очень дешевле».",
+    "pattern": "much / far / a lot · a bit / slightly + cheaper",
+    "examples": [
+     "This phone is *much cheaper*.",
+     "Today is *a bit warmer* than yesterday.",
+     "The book is *a lot more interesting* than the film."
+    ],
+    "trap": "«Гораздо больше» хочется сказать через very: «very bigger», «very more expensive». Нужно much bigger."
+   },
+   "notes": {
+    "tests": "Whether the learner strengthens or softens a comparative with much, far, a lot, a bit, a little or slightly, and not with very.",
+    "mistakes": [
+     {
+      "tag": "very-comparative",
+      "family": "comparison",
+      "owner": "a2-much-bigger",
+      "what_ru": "Ставит very перед сравнительной степенью: very cheaper.",
+      "what_en": "Puts very before a comparative.",
+      "wrong": "This phone is very cheaper than that one.",
+      "right": "This phone is much cheaper than that one.",
+      "from_russian": null
+     },
+     {
+      "tag": "more-er",
+      "family": "comparison",
+      "owner": "a2-comparatives",
+      "what_ru": "Добавляет more к форме на -er: much more cheaper.",
+      "what_en": "Puts more before a comparative that already ends in -er.",
+      "wrong": "This phone is much more cheaper than that one.",
+      "right": "This phone is much cheaper than that one.",
+      "from_russian": null
+     },
+     {
+      "tag": "a-lot-of-comparative",
+      "family": "comparison",
+      "owner": "a2-much-bigger",
+      "what_ru": "Ставит a lot of перед сравнительной степенью: a lot of cheaper.",
+      "what_en": "Uses a lot of instead of a lot before a comparative.",
+      "wrong": "This phone is a lot of cheaper than that one.",
+      "right": "This phone is a lot cheaper than that one.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "very + adjective (very cheap)",
+      "tag": "very-comparative"
+     }
+    ],
+    "both_fine": [
+     "much / far / a lot / a bit / a little / slightly cheaper (all right)",
+     "very much cheaper / much cheaper (very much before a comparative is right)",
+     "lots cheaper / way cheaper (informal but right)",
+     "even cheaper (right; even is not tested here)"
+    ]
+   }
+  },
+  {
+   "id": "a2-superlatives",
+   "level": "A2",
+   "order": 80,
+   "prerequisites": [
+    "a2-comparatives",
+    "a1-the"
+   ],
+   "type": "grammar",
+   "title_ru": "The biggest, the most interesting",
+   "title_en": "Superlatives: the biggest, the most interesting",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Превосходная степень — «самый». Короткие прилагательные получают the + -est, длинные — the most. Место, семью или класс после неё вводит in: in the world, in my family.",
+    "pattern": "the + -est · the most + длинное · in + место",
+    "examples": [
+     "It's *the tallest* building *in* the world.",
+     "Who is *the oldest in* your family?",
+     "It's *the most interesting* film this year."
+    ],
+    "trap": "«Самый высокий» превращается в «the most tall» или теряет the, а «лучший игрок мира» даёт «the best player of the world»."
+   },
+   "notes": {
+    "tests": "Whether the learner forms a superlative with the and -est or with the most, and puts in before the place or group it is compared within.",
+    "mistakes": [
+     {
+      "tag": "superlative-no-the",
+      "family": "articles",
+      "owner": "a2-superlatives",
+      "what_ru": "Пропускает the перед превосходной степенью.",
+      "what_en": "Leaves out the before a superlative.",
+      "wrong": "It's tallest building in the world.",
+      "right": "It's the tallest building in the world.",
+      "from_russian": "В русском артиклей нет, и перед «самый высокий» ничего не ставят."
+     },
+     {
+      "tag": "most-with-short-adj",
+      "family": "comparison",
+      "owner": "a2-superlatives",
+      "what_ru": "Строит превосходную степень короткого прилагательного через most: the most tall.",
+      "what_en": "Uses most with a short adjective that takes -est.",
+      "wrong": "It's the most tall building in the world.",
+      "right": "It's the tallest building in the world.",
+      "from_russian": "«Самый» ставят перед любым прилагательным, и его переводят most."
+     },
+     {
+      "tag": "most-and-est",
+      "family": "comparison",
+      "owner": "a2-superlatives",
+      "what_ru": "Ставит и most, и -est: the most tallest.",
+      "what_en": "Uses both most and -est.",
+      "wrong": "It's the most tallest building in the world.",
+      "right": "It's the tallest building in the world.",
+      "from_russian": null
+     },
+     {
+      "tag": "of-for-in-superlative",
+      "family": "prepositions",
+      "owner": "a2-superlatives",
+      "what_ru": "Вводит место после превосходной степени через of: the tallest of the world.",
+      "what_en": "Uses of instead of in before the place or group.",
+      "wrong": "It's the tallest building of the world.",
+      "right": "It's the tallest building in the world.",
+      "from_russian": "В русском место часто стоит в родительном падеже («самый высокий дом города», «лучший игрок мира»), и его переводят через of."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "most before a short adjective",
+      "tag": "most-with-short-adj"
+     },
+     {
+      "form": "of after a superlative",
+      "tag": "of-for-in-superlative"
+     }
+    ],
+    "both_fine": [
+     "the best day of my life / the best film of the year (of before a period of time, and in of all or of us, is right)",
+     "the cleverest / the most clever, the friendliest / the most friendly, the simplest / the most simple (some two-syllable adjectives take either: never use them for the most-with-short-adj mistake)",
+     "the biggest city in Russia / Russia's biggest city (both right)",
+     "Which one is cheapest? / Which one is the cheapest? (with no noun after it, the may go: test the with a noun after the superlative)",
+     "the tallest of my friends / the best player of the tournament / the largest city of Japan (of before a plural group or an event, and before a country in formal writing, is right: build of-for-in-superlative with in the world)"
+    ]
+   }
+  },
+  {
+   "id": "a2-as-as-same",
+   "level": "A2",
+   "order": 81,
+   "prerequisites": [
+    "a2-comparatives"
+   ],
+   "type": "grammar",
+   "title_ru": "As big as, the same as",
+   "title_en": "As big as, the same as",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Чтобы сказать, что вещи равны, ставь as + прилагательное + as или the same as. Not as … as — «не такой … как». Второе слово здесь — as, а не like и не than.",
+    "pattern": "as big as · not as big as · the same as",
+    "examples": [
+     "My bag is *as heavy as* yours.",
+     "Tea is *not as expensive as* coffee.",
+     "Her phone is *the same as* mine."
+    ],
+    "trap": "Русское «такой же, как» тянет к like: «as heavy like», «the same like»."
+   },
+   "notes": {
+    "tests": "Whether the learner compares equal things with as + adjective + as, not as + adjective + as and the same as, keeping the adjective in its plain form and using as, not like or than.",
+    "mistakes": [
+     {
+      "tag": "like-for-as-equal",
+      "family": "comparison",
+      "owner": "a2-as-as-same",
+      "what_ru": "Ставит like вместо второго as или после the same: as heavy like, the same like.",
+      "what_en": "Uses like instead of the second as, or after the same.",
+      "wrong": "My bag is as heavy like yours.",
+      "right": "My bag is as heavy as yours.",
+      "from_russian": "«Такой же, как» — «как» привыкли переводить like."
+     },
+     {
+      "tag": "than-in-as-as",
+      "family": "comparison",
+      "owner": "a2-as-as-same",
+      "what_ru": "Ставит than вместо второго as: as heavy than.",
+      "what_en": "Uses than instead of the second as.",
+      "wrong": "My bag is as heavy than yours.",
+      "right": "My bag is as heavy as yours.",
+      "from_russian": null
+     },
+     {
+      "tag": "er-in-as-as",
+      "family": "comparison",
+      "owner": "a2-as-as-same",
+      "what_ru": "Ставит между as и as сравнительную степень: as heavier as.",
+      "what_en": "Puts a comparative between as and as.",
+      "wrong": "My bag is as heavier as yours.",
+      "right": "My bag is as heavy as yours.",
+      "from_russian": null
+     },
+     {
+      "tag": "same-no-the",
+      "family": "articles",
+      "owner": "a2-as-as-same",
+      "slot": "same",
+      "what_ru": "Говорит same as без the.",
+      "what_en": "Leaves out the before same.",
+      "wrong": "My phone is same as yours.",
+      "right": "My phone is the same as yours.",
+      "from_russian": "В русском перед «такой же» ничего не ставят: артиклей нет."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "like (similar to)",
+      "tag": "like-for-as-equal"
+     },
+     {
+      "form": "the comparative with than",
+      "tag": "than-in-as-as"
+     }
+    ],
+    "both_fine": [
+     "not as big as / not so big as (both right)",
+     "as tall as me / as tall as I am (both right)",
+     "Her phone is like mine. (like alone, meaning similar, is right: like is wrong only after as + adjective or after the same)"
+    ]
+   }
+  },
+  {
+   "id": "a2-adverbs-manner",
+   "level": "A2",
+   "order": 82,
+   "prerequisites": [
+    "a1-present-simple"
+   ],
+   "type": "grammar",
+   "title_ru": "Quickly, well: как делать",
+   "title_en": "Adverbs of manner: quickly, well",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Чтобы сказать, КАК что-то делают, нужно наречие: обычно прилагательное + -ly (careful → carefully). Особые: good → well, а fast и hard не меняются. Прилагательное описывает предмет: a careful driver.",
+    "pattern": "глагол (+ объект) + наречие · good → well · fast, hard",
+    "examples": [
+     "He drives *carefully*.",
+     "She speaks English *well*.",
+     "He runs very *fast*."
+    ],
+    "trap": "Наречие строят неверно: «She does her homework careful», «He runs fastly», а «хорошо говорит по-английски» дает «speaks well English»."
+   },
+   "notes": {
+    "tests": "Whether the learner uses an adverb of manner (carefully, quickly, well, fast, hard) after a verb and its object to say how something is done, and an adjective before a noun.",
+    "mistakes": [
+     {
+      "tag": "adjective-for-adverb",
+      "family": "word-choice",
+      "owner": "a2-adverbs-manner",
+      "what_ru": "Ставит прилагательное вместо наречия, когда говорит, как что-то делают: does it careful.",
+      "what_en": "Uses an adjective instead of an adverb to say how something is done.",
+      "wrong": "She does her homework careful.",
+      "right": "She does her homework carefully.",
+      "from_russian": null
+     },
+     {
+      "tag": "adverb-before-object",
+      "family": "word-order",
+      "owner": "a1-word-order-very-much",
+      "what_ru": "Ставит наречие между глаголом и объектом: speaks well English.",
+      "what_en": "Puts the adverb between the verb and its object.",
+      "wrong": "She speaks well English.",
+      "right": "She speaks English well.",
+      "from_russian": "В русском «хорошо говорит по-английски» наречие стоит рядом с глаголом, и этот порядок переносят."
+     },
+     {
+      "tag": "fastly",
+      "family": "word-choice",
+      "owner": "a2-adverbs-manner",
+      "slot": "fast",
+      "what_ru": "Добавляет -ly к fast: fastly.",
+      "what_en": "Adds -ly to fast, which has no -ly form.",
+      "wrong": "He runs fastly.",
+      "right": "He runs fast.",
+      "from_russian": null
+     },
+     {
+      "tag": "adverb-for-adjective",
+      "family": "word-choice",
+      "owner": "a2-adverbs-manner",
+      "slot": "before-noun",
+      "what_ru": "Ставит наречие перед существительным вместо прилагательного: a carefully driver.",
+      "what_en": "Uses an adverb instead of an adjective before a noun.",
+      "wrong": "He is a carefully driver.",
+      "right": "He is a careful driver.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the adjective (careful, quick)",
+      "tag": "adjective-for-adverb"
+     },
+     {
+      "form": "the -ly adverb before a noun",
+      "tag": "adverb-for-adjective"
+     }
+    ],
+    "both_fine": [
+     "good as an adverb (I slept good, He plays good) is common in informal American speech: never offer good as the wrong option for well",
+     "Drive slow. / Drive slowly. Come quick. / Come quickly. (the short form is informal but right: never offer slow, quick or loud as the wrong option)",
+     "She came home happy. (an adjective about the person, not the action: right)",
+     "He works hard. (hard is the adverb; hardly means almost not and is not tested here)",
+     "Drive safe. / Drive careful. (heard in everyday speech after drive) and You spelled it wrong. / Do it right. (standard): never offer safe, careful, right or wrong as the wrong option after drive, spell or do"
+    ]
+   }
+  },
+  {
+   "id": "a2-look-feel-adjective",
+   "level": "A2",
+   "order": 83,
+   "prerequisites": [
+    "a2-adverbs-manner"
+   ],
+   "type": "grammar",
+   "title_ru": "You look tired: глагол + прилагательное",
+   "title_en": "Look, feel, sound + adjective",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "После look, feel, sound, smell, taste и seem ставь прилагательное, а не наречие: речь о том, какой предмет или человек. Перед существительным нужен like: look like his dad.",
+    "pattern": "look / sound / smell + прилагательное · look like + существительное",
+    "examples": [
+     "You *look tired*.",
+     "This soup *smells good*.",
+     "He *looks like* his dad."
+    ],
+    "trap": "«Выглядишь грустно» тянет к наречию: «You look sadly». А like нужен только перед существительным, не «You look like sad»."
+   },
+   "notes": {
+    "tests": "Whether the learner puts an adjective, not an adverb and not like + adjective, after look, feel, sound, smell, taste and seem, keeping like for a noun (look like his dad).",
+    "mistakes": [
+     {
+      "tag": "adverb-after-linking",
+      "family": "word-choice",
+      "owner": "a2-look-feel-adjective",
+      "what_ru": "Ставит наречие после look, feel, sound, smell, taste или seem: look sadly.",
+      "what_en": "Puts an adverb after look, feel, sound, smell, taste or seem.",
+      "wrong": "You look sadly today.",
+      "right": "You look sad today.",
+      "from_russian": "В русском после этих глаголов стоит слово на -о («выглядишь грустно», «пахнет вкусно»), и его переводят наречием."
+     },
+     {
+      "tag": "like-before-adjective",
+      "family": "prepositions",
+      "owner": "a2-look-feel-adjective",
+      "what_ru": "Ставит like перед прилагательным: look like sad.",
+      "what_en": "Puts like before an adjective after look or sound.",
+      "wrong": "You look like sad today.",
+      "right": "You look sad today.",
+      "from_russian": null
+     },
+     {
+      "tag": "look-as-for-like",
+      "family": "prepositions",
+      "owner": "a2-look-feel-adjective",
+      "slot": "noun",
+      "what_ru": "Перед существительным ставит as вместо like: looks as his dad.",
+      "what_en": "Uses as instead of like before a noun after look.",
+      "wrong": "He looks as his dad.",
+      "right": "He looks like his dad.",
+      "from_russian": "«Выглядит как отец» — «как» переводят as."
+     },
+     {
+      "tag": "be-before-verb",
+      "family": "be",
+      "owner": "a1-be-or-verb",
+      "what_ru": "Ставит am, is или are перед look, feel и другими обычными глаголами: are look.",
+      "what_en": "Puts am, is or are before look, feel or another ordinary verb.",
+      "wrong": "You are look sad today.",
+      "right": "You look sad today.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the adverb (sadly, nicely)",
+      "tag": "adverb-after-linking"
+     },
+     {
+      "form": "look like + noun",
+      "tag": "like-before-adjective"
+     }
+    ],
+    "both_fine": [
+     "You look well. (well is an adjective here, meaning healthy: right)",
+     "I feel good. / I feel well. (both right)",
+     "I feel bad. / I feel badly. (badly is common in American speech for regret: never offer it as the wrong option)",
+     "You look tired. / You're looking tired. (both right)",
+     "He looks a fool. / He looks like a fool. (look + noun without like is British: right)",
+     "It smells like fish. / It smells of fish. (both right)",
+     "She looked sadly at the photo. / He tasted the soup carefully. (look at, taste and feel as actions take an adverb: build adverb-after-linking only where the verb says how someone or something seems, with no at and no object)"
+    ]
+   }
+  },
+  {
+   "id": "a2-ed-ing-adjectives",
+   "level": "A2",
+   "order": 84,
+   "prerequisites": [
+    "a0-be-age-feelings",
+    "a1-present-continuous"
+   ],
+   "type": "usage",
+   "title_ru": "Bored или boring",
+   "title_en": "-ed or -ing: bored or boring",
+   "risk": "high",
+   "rule_card": {
+    "summary": "-ed — что чувствует человек: I'm bored, «мне скучно». -ing — что вызывает это чувство: The film is boring, «фильм скучный».",
+    "pattern": "человек + -ed · то, что вызывает чувство, + -ing",
+    "examples": [
+     "I'm *bored*.",
+     "This film is *boring*.",
+     "I'm *interested* in history."
+    ],
+    "trap": "«Мне скучно» превращается в «I'm boring», а это значит «я скучный»."
+   },
+   "notes": {
+    "tests": "Whether the learner chooses the -ed adjective for how a person feels and the -ing adjective for what causes the feeling (bored or boring, interested or interesting, tired or tiring, excited or exciting).",
+    "mistakes": [
+     {
+      "tag": "ing-for-ed",
+      "family": "word-choice",
+      "owner": "a2-ed-ing-adjectives",
+      "slot": "feeling",
+      "what_ru": "О чувстве человека говорит формой на -ing: I'm boring вместо I'm bored.",
+      "what_en": "Uses the -ing form for how a person feels.",
+      "wrong": "I'm interesting in history.",
+      "right": "I'm interested in history.",
+      "from_russian": "В русском «мне интересно» и «интересный» звучат похоже, и чувство связывают с формой на -ing."
+     },
+     {
+      "tag": "no-ed-ing",
+      "family": "word-choice",
+      "owner": "a2-ed-ing-adjectives",
+      "slot": "feeling",
+      "what_ru": "Ставит основу без -ed или -ing: I'm interest in.",
+      "what_en": "Uses the bare word without -ed or -ing.",
+      "wrong": "I'm interest in history.",
+      "right": "I'm interested in history.",
+      "from_russian": null
+     },
+     {
+      "tag": "be-omitted",
+      "family": "be",
+      "owner": "a0-to-be",
+      "slot": "feeling",
+      "what_ru": "Пропускает am, is или are, принимая interested за глагол.",
+      "what_en": "Leaves out be, treating interested as a verb.",
+      "wrong": "I interested in history.",
+      "right": "I'm interested in history.",
+      "from_russian": "«Я интересуюсь историей» — в русском это глагол, и am кажется лишним."
+     },
+     {
+      "tag": "ed-for-ing",
+      "family": "word-choice",
+      "owner": "a2-ed-ing-adjectives",
+      "slot": "cause",
+      "what_ru": "О том, что вызывает чувство, говорит формой на -ed: The film was bored.",
+      "what_en": "Uses the -ed form for what causes the feeling.",
+      "wrong": "The film was very bored.",
+      "right": "The film was very boring.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the -ing adjective (boring, interesting)",
+      "tag": "ing-for-ed"
+     },
+     {
+      "form": "the -ed adjective (bored, interested)",
+      "tag": "ed-for-ing"
+     }
+    ],
+    "both_fine": [
+     "bored with / bored of / bored by (all used; bored of is informal)",
+     "I'm tiring of this game. (tire is a verb here: right, so avoid tired or tiring before of)",
+     "He is boring. (right when it means he is a dull person: give a context that shows a feeling, as in I'm interested in history or I'm bored, let's go out)"
+    ]
+   }
+  },
+  {
+   "id": "a2-a-few-a-little",
+   "level": "A2",
+   "order": 85,
+   "prerequisites": [
+    "a1-much-many"
+   ],
+   "type": "grammar",
+   "title_ru": "A few или few, a little или little",
+   "title_en": "A few or few, a little or little",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "A few — «несколько», с исчисляемыми во множественном числе; a little — «немного», с неисчисляемыми. Без a — few, little — значит «мало, не хватает».",
+    "pattern": "a few friends · a little time · few / little = мало",
+    "examples": [
+     "I have *a few* friends here.",
+     "I have *a little* time, so I can help you.",
+     "He has *few* friends, so he's often alone."
+    ],
+    "trap": "«I have little time, so I can help you» значит «времени мало, поэтому помогу»: нужно a little. А с людьми — a few, не «a little friends»."
+   },
+   "notes": {
+    "tests": "Whether the learner uses a few with plural countable nouns and a little with uncountable nouns to mean some, and few or little without a to mean not enough.",
+    "mistakes": [
+     {
+      "tag": "a-dropped-few-little",
+      "family": "noun-forms",
+      "owner": "a2-a-few-a-little",
+      "slot": "uncountable",
+      "what_ru": "Пропускает a и меняет смысл: little time («мало») вместо a little time («немного»).",
+      "what_en": "Drops a, so that little or few means not enough where some is meant.",
+      "wrong": "I have little time, so I can help you.",
+      "right": "I have a little time, so I can help you.",
+      "from_russian": "В русском «немного» и «мало» — разные слова, а в английском разница в одном артикле, которого в русском нет."
+     },
+     {
+      "tag": "little-for-few",
+      "family": "noun-forms",
+      "owner": "a2-a-few-a-little",
+      "slot": "countable",
+      "what_ru": "Ставит a little перед существительным во множественном числе: a little friends.",
+      "what_en": "Uses a little with a plural noun.",
+      "wrong": "I have a little friends here.",
+      "right": "I have a few friends here.",
+      "from_russian": "Русское «немного» одно и для друзей, и для времени."
+     },
+     {
+      "tag": "no-plural-s",
+      "family": "noun-forms",
+      "owner": "a0-plural-s",
+      "slot": "countable",
+      "what_ru": "После a few оставляет существительное в единственном числе.",
+      "what_en": "Leaves the noun after a few without -s.",
+      "wrong": "I have a few friend here.",
+      "right": "I have a few friends here.",
+      "from_russian": null
+     },
+     {
+      "tag": "few-for-little",
+      "family": "noun-forms",
+      "owner": "a2-a-few-a-little",
+      "slot": "uncountable",
+      "what_ru": "Ставит a few перед неисчисляемым существительным: a few time.",
+      "what_en": "Uses a few with an uncountable noun.",
+      "wrong": "I have a few time, so I can help you.",
+      "right": "I have a little time, so I can help you.",
+      "from_russian": "Русское «немного» одно и для времени, и для друзей."
+     },
+     {
+      "tag": "few-little-of",
+      "family": "prepositions",
+      "owner": "a2-a-few-a-little",
+      "slot": "countable",
+      "what_ru": "Ставит of после a few или a little перед существительным: a few of friends.",
+      "what_en": "Puts of after a few or a little before a noun.",
+      "wrong": "I have a few of friends here.",
+      "right": "I have a few friends here.",
+      "from_russian": "«Несколько друзей», «немного времени» — родительный падеж, который переводят через of."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "few and little without a (not enough)",
+      "tag": "a-dropped-few-little"
+     },
+     {
+      "form": "a little (with uncountable nouns)",
+      "tag": "little-for-few"
+     },
+     {
+      "form": "a few (with plural nouns)",
+      "tag": "few-for-little"
+     }
+    ],
+    "both_fine": [
+     "a few of my friends / a few of them (of before my, the, these or a pronoun is right)",
+     "a little time / a bit of time (both right)",
+     "We only have a little time. / We have little time. (when time is short both are possible: never offer a little as the wrong option where little is right)",
+     "little time / not much time (both mean not enough; not much is more usual in speech)"
+    ]
+   }
+  },
+  {
+   "id": "a2-too-enough",
+   "level": "A2",
+   "order": 86,
+   "prerequisites": [
+    "a1-much-many"
+   ],
+   "type": "grammar",
+   "title_ru": "Too и enough",
+   "title_en": "Too and enough",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Too значит «слишком»: настолько, что это мешает. Too ставят перед прилагательным, а enough («достаточно») после него.",
+    "pattern": "too + прилагательное · прилагательное + enough · enough + существительное",
+    "examples": [
+     "This tea is *too hot* to drink.",
+     "He isn't *old enough* to drive.",
+     "We don't have *enough chairs*."
+    ],
+    "trap": "«Достаточно взрослый» тянет к «enough old» вместо old enough. А «слишком» подменяют на very или too much: «very hot to drink», «too much expensive»."
+   },
+   "notes": {
+    "tests": "Putting too before an adjective and enough after it but before a noun (too hot, old enough, enough chairs), and using too, not too much, before an adjective, and not very when to + verb follows (too hot to drink).",
+    "mistakes": [
+     {
+      "tag": "enough-before-adjective",
+      "family": "word-order",
+      "owner": "a2-too-enough",
+      "slot": "enough-adjective",
+      "what_ru": "Ставит enough перед прилагательным: enough old вместо old enough.",
+      "what_en": "Puts enough before the adjective instead of after it.",
+      "wrong": "He isn't enough old to drive.",
+      "right": "He isn't old enough to drive.",
+      "from_russian": "В русском «достаточно» стоит перед прилагательным: «достаточно взрослый»."
+     },
+     {
+      "tag": "very-for-too",
+      "family": "word-choice",
+      "owner": "a2-too-enough",
+      "slot": "too-right",
+      "what_ru": "Ставит very вместо too перед прилагательным, за которым идёт to + глагол.",
+      "what_en": "Uses very instead of too before an adjective followed by to + verb.",
+      "wrong": "This tea is very hot to drink.",
+      "right": "This tea is too hot to drink.",
+      "from_russian": "По-русски в разговоре говорят и «Чай очень горячий, пить невозможно», и это «очень» переносят туда, где в английском нужно too."
+     },
+     {
+      "tag": "too-much-before-adjective",
+      "family": "word-choice",
+      "owner": "a2-too-enough",
+      "slot": "too-right",
+      "what_ru": "Ставит too much перед прилагательным вместо одного too.",
+      "what_en": "Uses too much instead of too before an adjective.",
+      "wrong": "This phone is too much expensive for me.",
+      "right": "This phone is too expensive for me.",
+      "from_russian": "Русское «слишком» одно и перед прилагательным, и само по себе («это уже слишком» = that's too much), поэтому too much ставят и перед прилагательным."
+     },
+     {
+      "tag": "enough-of-before-noun",
+      "family": "literal",
+      "owner": "a2-too-enough",
+      "slot": "enough-noun",
+      "what_ru": "Ставит of между enough и существительным: enough of chairs.",
+      "what_en": "Puts of between enough and a noun.",
+      "wrong": "We don't have enough of chairs.",
+      "right": "We don't have enough chairs.",
+      "from_russian": "«Достаточно стульев»: родительный падеж «стульев» передают через of, как в a lot of."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "very before an adjective",
+      "tag": "very-for-too"
+     },
+     {
+      "form": "too much before a noun (too much sugar)",
+      "tag": "too-much-before-adjective"
+     }
+    ],
+    "both_fine": [
+     "very + adjective + to be (He's very young to be a boss: young for a boss) is English: very is wrong only when to + verb says what cannot be done",
+     "too + adjective + for + -ing (too cold for swimming) and too + adjective + to (too cold to swim): both English",
+     "not big enough / too small: both English for the same problem",
+     "enough of + the, my or a pronoun (enough of the cake, enough of them) is English"
+    ]
+   }
+  },
+  {
+   "id": "a2-zero-article-general",
+   "level": "A2",
+   "order": 87,
+   "prerequisites": [
+    "a1-the",
+    "a1-uncountable-basic"
+   ],
+   "type": "grammar",
+   "title_ru": "Без артикля о вещах вообще: I like music",
+   "title_en": "No article for things in general: I like music",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Когда говоришь о чём-то вообще (о музыке, о кошках, о людях), существительное во множественном числе или неисчисляемое идёт без артикля.",
+    "pattern": "без артикля: cats, music, people",
+    "examples": [
+     "I like *cats*, but I don't have one.",
+     "*Music* helps me relax.",
+     "*Coffee* is expensive here."
+    ],
+    "trap": "Выучив the, его ставят и в общие фразы: «I like the cats», хотя речь о кошках вообще. Тянет и к «I like cat»."
+   },
+   "notes": {
+    "tests": "Using a plural or uncountable noun with no article to talk about things or people in general (I like cats, Music helps me relax, Coffee is expensive here).",
+    "mistakes": [
+     {
+      "tag": "the-for-general-noun",
+      "family": "articles",
+      "owner": "a2-zero-article-general",
+      "what_ru": "Ставит the перед существительным во множественном числе или неисчисляемым, когда речь о вещах вообще.",
+      "what_en": "Puts the before a plural or uncountable noun that means things in general.",
+      "wrong": "I like the cats, but I don't have one.",
+      "right": "I like cats, but I don't have one.",
+      "from_russian": null
+     },
+     {
+      "tag": "singular-for-general-plural",
+      "family": "noun-forms",
+      "owner": "a2-zero-article-general",
+      "what_ru": "Говорит о вещах вообще одним голым существительным в единственном числе: cat вместо cats.",
+      "what_en": "Uses a bare singular countable noun instead of the plural to talk about a whole kind.",
+      "wrong": "I like cat, but I don't have one.",
+      "right": "I like cats, but I don't have one.",
+      "from_russian": "В русском артиклей нет, а обобщать можно и единственным числом («Кошка любит тепло»), поэтому голое cat кажется нормальным."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the for something both speakers know",
+      "tag": "the-for-general-noun"
+     }
+    ],
+    "both_fine": [
+     "Cats are clever animals / A cat is a clever animal / The cat is a clever animal: all English for a whole kind; only the + plural or the + uncountable for things in general is wrong",
+     "the + noun made specific by a phrase or the situation (the music in this film, the cats next door) is right",
+     "food words used as uncountable (I like chicken, I like fish) are English",
+     "the news, the weather, the sea, the internet, the radio keep the even in general statements (I read the news, I love the sea): never offer them with the as a wrong option",
+     "the English language / English: both English; the English with a plural verb means the people of England"
+    ]
+   }
+  },
+  {
+   "id": "a2-one-negative",
+   "level": "A2",
+   "order": 88,
+   "prerequisites": [
+    "a1-some-any",
+    "a1-do-questions"
+   ],
+   "type": "grammar",
+   "title_ru": "Одно отрицание: nobody, nothing, no",
+   "title_en": "One negative: nobody, nothing, no",
+   "risk": "high",
+   "rule_card": {
+    "summary": "В английском в предложении одно отрицание: либо слово с no (nobody, nothing, no), либо not с any (anybody, anything, any).",
+    "pattern": "no / nobody / nothing + глагол без not · not + any / anybody / anything",
+    "examples": [
+     "*Nobody* called me.",
+     "I *don't* know *anything* about it.",
+     "There is *no* milk in the fridge."
+    ],
+    "trap": "В русском отрицаний два: «Я ничего не знаю», «нет никакого молока». Отсюда «I don't know nothing» и «There is no any milk»."
+   },
+   "notes": {
+    "tests": "Keeping one negative in a sentence: no, nobody or nothing with a positive verb (Nobody called me, There is no milk, I know nothing), or not with any, anybody or anything (I don't know anything).",
+    "mistakes": [
+     {
+      "tag": "not-with-no-word",
+      "family": "literal",
+      "owner": "a2-one-negative",
+      "what_ru": "Ставит после глагола с not ещё и nothing, nobody или no: don't know nothing.",
+      "what_en": "Uses nothing, nobody or no after a verb that already has not.",
+      "wrong": "I don't know nothing about it.",
+      "right": "I don't know anything about it.",
+      "from_russian": "В русском отрицание повторяется: «Я ничего не знаю», «Никто не пришёл», и оба отрицания переносят в английский."
+     },
+     {
+      "tag": "no-word-subject-with-not",
+      "family": "literal",
+      "owner": "a2-one-negative",
+      "slot": "subject",
+      "what_ru": "Ставит not к глаголу после nobody или nothing в начале фразы: Nobody didn't call.",
+      "what_en": "Makes the verb negative after nobody or nothing as the subject.",
+      "wrong": "Nobody didn't call me.",
+      "right": "Nobody called me.",
+      "from_russian": "«Никто не позвонил»: в русском после «никто» глагол всё равно стоит с «не»."
+     },
+     {
+      "tag": "no-any",
+      "family": "pronouns",
+      "owner": "a1-some-any",
+      "slot": "no-right",
+      "what_ru": "Ставит no и any рядом: no any milk.",
+      "what_en": "Puts any after no (no any milk).",
+      "wrong": "There is no any milk in the fridge.",
+      "right": "There is no milk in the fridge.",
+      "from_russian": "«Нет никакого молока» переводят по словам: no значит «нет», any значит «никакого»."
+     },
+     {
+      "tag": "any-as-negative",
+      "family": "pronouns",
+      "owner": "a2-one-negative",
+      "what_ru": "Ставит any, anybody или anything без not, как будто они сами значат «никакой», «никто», «ничего».",
+      "what_en": "Uses any, anybody or anything with a positive verb as if it meant no, nobody or nothing.",
+      "wrong": "I know anything about it.",
+      "right": "I know nothing about it.",
+      "from_russian": "Русское «ничего» соответствует и anything («Я ничего не знаю» = I don't know anything), и nothing (ответ «Ничего»), поэтому anything ставят там, где нужно nothing."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "not with a no-word (don't know nothing)",
+      "tag": "not-with-no-word"
+     },
+     {
+      "form": "any after no",
+      "tag": "no-any"
+     }
+    ],
+    "both_fine": [
+     "I know nothing / I don't know anything; There is no milk / There isn't any milk: both English",
+     "I haven't any money (British, a little formal) is English: never a wrong option",
+     "I haven't got any money / I don't have any money: both English"
+    ]
+   }
+  },
+  {
+   "id": "a2-also-too-either",
+   "level": "A2",
+   "order": 89,
+   "prerequisites": [
+    "a1-frequency-adverbs",
+    "a1-do-questions"
+   ],
+   "type": "usage",
+   "title_ru": "Also, too, either: тоже",
+   "title_en": "Also, too and either",
+   "risk": "high",
+   "rule_card": {
+    "summary": "«Тоже» по-английски: also перед глаголом (но после am, is, are), too в конце утвердительной фразы, either в конце отрицательной.",
+    "pattern": "also + глагол · …, too · not …, either",
+    "examples": [
+     "I *also* like jazz.",
+     "She speaks French *too*.",
+     "I don't eat meat *either*."
+    ],
+    "trap": "Русское «тоже» одно на все случаи, поэтому говорят «I don't eat meat too» или «I like also jazz»."
+   },
+   "notes": {
+    "tests": "Choosing either, not too or also, at the end of a negative sentence and too, not either, at the end of a positive one, and putting also before the main verb, not between the verb and its object.",
+    "mistakes": [
+     {
+      "tag": "too-in-negative",
+      "family": "word-choice",
+      "owner": "a2-also-too-either",
+      "slot": "either-right",
+      "what_ru": "Ставит too в конце отрицательной фразы вместо either.",
+      "what_en": "Uses too at the end of a negative sentence instead of either.",
+      "wrong": "I don't eat meat too.",
+      "right": "I don't eat meat either.",
+      "from_russian": "Русское «тоже» одно и для утвердительной, и для отрицательной фразы: «Я тоже ем мясо», «Я тоже не ем мясо»."
+     },
+     {
+      "tag": "also-after-verb",
+      "family": "word-order",
+      "owner": "a2-also-too-either",
+      "slot": "also-position",
+      "what_ru": "Ставит also после глагола, перед дополнением: like also jazz.",
+      "what_en": "Puts also between the main verb and its object instead of before the verb.",
+      "wrong": "I like also jazz.",
+      "right": "I also like jazz.",
+      "from_russian": "В русском «также» может стоять после глагола: «Я люблю также джаз»."
+     },
+     {
+      "tag": "also-for-either",
+      "family": "word-choice",
+      "owner": "a2-also-too-either",
+      "slot": "either-right",
+      "what_ru": "Ставит also в конце отрицательной фразы вместо either.",
+      "what_en": "Uses also at the end of a negative sentence instead of either.",
+      "wrong": "I don't eat meat also.",
+      "right": "I don't eat meat either.",
+      "from_russian": "Also запоминают как «тоже», а русское «тоже» не меняется в отрицательной фразе."
+     },
+     {
+      "tag": "either-in-positive",
+      "family": "word-choice",
+      "owner": "a2-also-too-either",
+      "slot": "too-right",
+      "what_ru": "Ставит either в конце утвердительной фразы вместо too.",
+      "what_en": "Uses either at the end of a positive sentence instead of too.",
+      "wrong": "She speaks French either.",
+      "right": "She speaks French too.",
+      "from_russian": "Выучив either как «тоже», его ставят везде, ведь русское «тоже» одно для утвердительной и отрицательной фразы."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "too at the end of a positive sentence",
+      "tag": "too-in-negative"
+     },
+     {
+      "form": "also before the verb",
+      "tag": "also-for-either"
+     }
+    ],
+    "both_fine": [
+     "also at the end of a positive sentence (I like it also) is informal but English, especially American",
+     "too after the subject (I too like jazz) is a little formal but English",
+     "I also don't eat meat / I don't eat meat either: both English",
+     "Me neither / Me either (American speech): both English"
+    ]
+   }
+  },
+  {
+   "id": "a2-reflexive",
+   "level": "A2",
+   "order": 90,
+   "prerequisites": [
+    "a1-object-pronouns"
+   ],
+   "type": "grammar",
+   "title_ru": "Myself, и где «себя» не нужно",
+   "title_en": "Myself, yourself, and when English drops them",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Myself, yourself, himself и другие значат «себя»: человек делает что-то сам с собой. Но после feel перед прилагательным «себя» не переводят.",
+    "pattern": "myself · yourself · himself / herself · ourselves · themselves",
+    "examples": [
+     "I *cut myself* yesterday.",
+     "Did you *hurt yourself*?",
+     "Now I *feel* fine."
+    ],
+    "trap": "«Чувствую себя хорошо» тянет к «I feel myself fine», а «порезался» к «I cut» без myself или к «I cut me»."
+   },
+   "notes": {
+    "tests": "Using a -self pronoun when the subject does something to himself (cut myself, hurt yourself), and no -self pronoun after feel before an adjective (I feel fine).",
+    "mistakes": [
+     {
+      "tag": "reflexive-dropped",
+      "family": "pronouns",
+      "owner": "a2-reflexive",
+      "what_ru": "Теряет myself после глагола, которому нужно дополнение: I cut вместо I cut myself.",
+      "what_en": "Leaves out the -self pronoun after a verb such as cut or hurt that needs an object.",
+      "wrong": "I cut while I was cooking.",
+      "right": "I cut myself while I was cooking.",
+      "from_russian": "В русском «себя» прячется в «-ся»: «порезался», «ушибся», и отдельного слова нет."
+     },
+     {
+      "tag": "object-for-reflexive",
+      "family": "pronouns",
+      "owner": "a2-reflexive",
+      "what_ru": "Ставит me, him, her вместо myself, himself, herself, когда человек делает что-то с собой.",
+      "what_en": "Uses an object pronoun (me, him, her) where the subject acts on itself.",
+      "wrong": "I cut me while I was cooking.",
+      "right": "I cut myself while I was cooking.",
+      "from_russian": null
+     },
+     {
+      "tag": "reflexive-after-feel",
+      "family": "literal",
+      "owner": "a2-reflexive",
+      "slot": "feel",
+      "what_ru": "Ставит myself после feel перед прилагательным: I feel myself fine.",
+      "what_en": "Puts a -self pronoun after feel before an adjective.",
+      "wrong": "Now I feel myself fine.",
+      "right": "Now I feel fine.",
+      "from_russian": "«Чувствую себя хорошо» переводят по словам: «себя» становится myself."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "object pronouns me, him, her",
+      "tag": "object-for-reflexive"
+     }
+    ],
+    "both_fine": [
+     "I don't feel myself today (= I don't feel well, an idiom) is English: feel + -self is wrong only before an adjective",
+     "wash yourself, dress yourself, shave yourself are English, only less usual than wash, get dressed, shave: never wrong options",
+     "Did you enjoy yourself? / Did you enjoy it?: both English"
+    ]
+   }
+  },
+  {
+   "id": "a2-two-objects",
+   "level": "A2",
+   "order": 91,
+   "prerequisites": [
+    "a1-object-pronouns"
+   ],
+   "type": "grammar",
+   "title_ru": "Give me the book, give it to me",
+   "title_en": "Two objects: give me the book, give it to me",
+   "risk": "high",
+   "rule_card": {
+    "summary": "После give, send, show, buy есть два порядка: сначала кому (без предлога), потом что, или сначала что, потом кому: с to после give, send, show и с for после buy, make, get.",
+    "pattern": "give + кому + что · give + что + to + кому · buy + что + for + кому",
+    "examples": [
+     "Give *me the book*.",
+     "Give *the book to me*.",
+     "I bought *a present for my mum*."
+    ],
+    "trap": "Русский падеж («маме») тянет к лишнему предлогу или к русскому порядку: «I bought for my mum a present», «a present to my mum», «I gave the keys my brother»."
+   },
+   "notes": {
+    "tests": "Ordering two objects after give, send, show, bring and buy: the person first with no preposition, or the thing first with to (give, send, show, bring) or for (buy, make, get) before the person.",
+    "mistakes": [
+     {
+      "tag": "prep-before-first-object",
+      "family": "word-order",
+      "owner": "a2-two-objects",
+      "what_ru": "Ставит to или for перед человеком, который идёт сразу после глагола: bought for my mum a present.",
+      "what_en": "Puts to or for before the person when the person comes straight after the verb.",
+      "wrong": "I bought for my mum a present.",
+      "right": "I bought my mum a present.",
+      "from_russian": "«Кому» привыкли передавать предлогом to или for, а порядок слов оставляют русский: «Купил маме подарок»."
+     },
+     {
+      "tag": "to-for-for",
+      "family": "prepositions",
+      "owner": "a2-two-objects",
+      "what_ru": "Ставит to вместо for перед человеком после buy, make, get.",
+      "what_en": "Uses to instead of for before the person after buy, make or get.",
+      "wrong": "I bought a present to my mum.",
+      "right": "I bought a present for my mum.",
+      "from_russian": "Русский дательный падеж («маме») привыкли переводить через to, а после buy нужен for."
+     },
+     {
+      "tag": "no-prep-after-thing",
+      "family": "prepositions",
+      "owner": "a2-two-objects",
+      "what_ru": "Теряет to или for, когда вещь стоит перед человеком: gave the keys my brother.",
+      "what_en": "Leaves out to or for when the thing comes before the person.",
+      "wrong": "I gave the keys my brother.",
+      "right": "I gave the keys to my brother.",
+      "from_russian": "В русском «кому» видно по окончанию («брату»), и предлог не нужен: «Отдал ключи брату»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "to with buy (a present to her)",
+      "tag": "to-for-for"
+     }
+    ],
+    "both_fine": [
+     "Give me the book / Give the book to me; I bought her a present / I bought a present for her: both orders are English",
+     "Give me it / Give it me (British speech) and Give it to me: never use the order of a pronoun thing as a wrong option",
+     "bring, send, show + to: Send it to me / Send me the photo: both English"
+    ]
+   }
+  },
+  {
+   "id": "a2-have-to",
+   "level": "A2",
+   "order": 92,
+   "prerequisites": [
+    "a1-want-to",
+    "a1-do-questions"
+   ],
+   "type": "grammar",
+   "title_ru": "Have to: нужно и приходится",
+   "title_en": "Have to: obligation",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Have to значит «надо», «приходится». После he, she, it будет has to, в прошлом had to, а глагол после to не меняется.",
+    "pattern": "have / has / had to + глагол",
+    "examples": [
+     "I *have to* get up at six.",
+     "She *has to* work on Saturdays.",
+     "We *had to* wait an hour."
+    ],
+    "trap": "Теряют to («She has get up»), оставляют have после he и she («She have to work») или меняют глагол: «She has to works»."
+   },
+   "notes": {
+    "tests": "Using have to or has to with the base form to say that something is necessary, with has to after he, she and it, had to for the past and did + have to in past questions.",
+    "mistakes": [
+     {
+      "tag": "have-without-to",
+      "family": "modals",
+      "owner": "a2-have-to",
+      "what_ru": "Теряет to после have, has или had: has get up.",
+      "what_en": "Leaves out to after have, has or had.",
+      "wrong": "She has get up at six every day.",
+      "right": "She has to get up at six every day.",
+      "from_russian": "«Надо встать»: русский инфинитив одно слово, и to легко потерять."
+     },
+     {
+      "tag": "no-third-s",
+      "family": "agreement",
+      "owner": "a1-present-simple",
+      "what_ru": "Оставляет have после he, she, it вместо has.",
+      "what_en": "Uses have instead of has after he, she or it.",
+      "wrong": "She have to get up at six every day.",
+      "right": "She has to get up at six every day.",
+      "from_russian": "Русское «надо» не меняется по лицам («мне надо», «ей надо»), поэтому has забывают."
+     },
+     {
+      "tag": "verb-form-after-have-to",
+      "family": "modals",
+      "owner": "a2-have-to",
+      "what_ru": "Меняет глагол после have to: has to gets, had to went.",
+      "what_en": "Changes the verb after have to (has to gets, had to went) instead of using the base form.",
+      "wrong": "She has to gets up at six every day.",
+      "right": "She has to get up at six every day.",
+      "from_russian": null
+     },
+     {
+      "tag": "past-form",
+      "family": "tense",
+      "owner": "a2-past-simple",
+      "slot": "past",
+      "what_ru": "Оставляет have to или has to, когда речь о прошлом, вместо had to.",
+      "what_en": "Uses have to or has to for the past instead of had to.",
+      "wrong": "Yesterday she has to work late.",
+      "right": "Yesterday she had to work late.",
+      "from_russian": "В «вчера надо было» само «надо» не меняется, время показывает «было», поэтому has to оставляют как есть."
+     },
+     {
+      "tag": "did-past",
+      "family": "auxiliary-do",
+      "owner": "a2-past-questions",
+      "slot": "past-question",
+      "what_ru": "Ставит had после did в вопросе: Did you had to…?",
+      "what_en": "Uses had instead of have after did in a past question.",
+      "wrong": "Did you had to work yesterday?",
+      "right": "Did you have to work yesterday?",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "have for owning (She has a car)",
+      "tag": "have-without-to"
+     }
+    ],
+    "both_fine": [
+     "I have to go / I've got to go / I must go / I need to go: all English for a personal duty",
+     "She has to / She's got to: both English",
+     "Do you have to work? / Have you got to work?: both English"
+    ]
+   }
+  },
+  {
+   "id": "a2-should",
+   "level": "A2",
+   "order": 93,
+   "prerequisites": [
+    "a0-can"
+   ],
+   "type": "grammar",
+   "title_ru": "Should: совет",
+   "title_en": "Should: advice",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Should значит «стоит», «следует»: так дают совет и спрашивают совета. После should глагол без to и без -s, а вопрос и отрицание строятся без do.",
+    "pattern": "should / shouldn't + глагол · Should I…?",
+    "examples": [
+     "You *should see* a doctor.",
+     "You *shouldn't eat* so late.",
+     "*Should* I *call* him?"
+    ],
+    "trap": "С should обращаются как с обычным глаголом: «You should to rest», «She doesn't should eat so late», «She should eats more»."
+   },
+   "notes": {
+    "tests": "Using should and shouldn't with the base form, with no to, no -s and no do, to give or ask for advice.",
+    "mistakes": [
+     {
+      "tag": "should-with-to",
+      "family": "modals",
+      "owner": "a2-should",
+      "what_ru": "Ставит to после should или shouldn't.",
+      "what_en": "Puts to after should or shouldn't.",
+      "wrong": "She shouldn't to eat so late.",
+      "right": "She shouldn't eat so late.",
+      "from_russian": "«Не стоит есть»: русский инфинитив привыкли переводить как to + глагол."
+     },
+     {
+      "tag": "do-with-can",
+      "family": "auxiliary-do",
+      "owner": "a0-can",
+      "what_ru": "Строит отрицание или вопрос с should через do: doesn't should, Do I should.",
+      "what_en": "Uses do, does or did with should in a negative or a question.",
+      "wrong": "She doesn't should eat so late.",
+      "right": "She shouldn't eat so late.",
+      "from_russian": null
+     },
+     {
+      "tag": "s-after-modal",
+      "family": "modals",
+      "owner": "a2-should",
+      "what_ru": "Добавляет -s к глаголу после should, когда подлежащее he, she, it.",
+      "what_en": "Adds -s to the verb after should when the subject is he, she or it.",
+      "wrong": "She shouldn't eats so late.",
+      "right": "She shouldn't eat so late.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "need to, have to (with to)",
+      "tag": "should-with-to"
+     },
+     {
+      "form": "do and does in questions and negatives",
+      "tag": "do-with-can"
+     }
+    ],
+    "both_fine": [
+     "You should see a doctor / You ought to see a doctor / You'd better see a doctor: all English",
+     "must for strong advice (You must try this cake) is English: never a wrong option for should",
+     "Should I call him? / Do you think I should call him?: both English"
+    ]
+   }
+  },
+  {
+   "id": "a2-must",
+   "level": "A2",
+   "order": 94,
+   "prerequisites": [
+    "a2-should",
+    "a2-have-to"
+   ],
+   "type": "grammar",
+   "title_ru": "Must и mustn't: правила",
+   "title_en": "Must and mustn't: rules",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Must значит «должен», «обязательно»: для правил и того, что ты сам считаешь нужным. Mustn't значит «нельзя». Прошедшего времени у must нет: вместо него had to.",
+    "pattern": "must / mustn't + глагол · прошлое: had to",
+    "examples": [
+     "You *must stop* at a red light.",
+     "You *mustn't smoke* here.",
+     "I *had to stay* at home yesterday."
+    ],
+    "trap": "«Должен» тянет к «I must to go» и «You don't must smoke», а «должен был» к «I must stay at home yesterday»."
+   },
+   "notes": {
+    "tests": "Using must and mustn't with the base form, with no to and no do, for rules and strong duty, and had to instead of must for the past.",
+    "mistakes": [
+     {
+      "tag": "can-with-to",
+      "family": "modals",
+      "owner": "a0-can",
+      "what_ru": "Ставит to после must или mustn't.",
+      "what_en": "Puts to after must or mustn't.",
+      "wrong": "You must to stop at a red light.",
+      "right": "You must stop at a red light.",
+      "from_russian": "«Должен остановиться»: русский инфинитив привыкли переводить как to + глагол."
+     },
+     {
+      "tag": "do-with-can",
+      "family": "auxiliary-do",
+      "owner": "a0-can",
+      "what_ru": "Строит отрицание или вопрос с must через do: don't must, Do I must.",
+      "what_en": "Uses do, does or did with must in a negative or a question.",
+      "wrong": "You don't must smoke here.",
+      "right": "You mustn't smoke here.",
+      "from_russian": null
+     },
+     {
+      "tag": "must-for-past",
+      "family": "tense",
+      "owner": "a2-must",
+      "slot": "past",
+      "what_ru": "Говорит о прошлом через must вместо had to.",
+      "what_en": "Uses must for a past duty instead of had to.",
+      "wrong": "I must stay at home yesterday.",
+      "right": "I had to stay at home yesterday.",
+      "from_russian": "Русское «должен» есть и в прошлом («должен был»), а у must прошедшей формы нет."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "don't or doesn't before a verb",
+      "tag": "do-with-can"
+     },
+     {
+      "form": "the present must for a past duty",
+      "tag": "must-for-past"
+     }
+    ],
+    "both_fine": [
+     "I must go / I have to go / I've got to go: all English for a personal duty",
+     "Must I…? / Do I have to…?: both English (Must I is a little formal)"
+    ]
+   }
+  },
+  {
+   "id": "a2-it-is-easy-to",
+   "level": "A2",
+   "order": 95,
+   "prerequisites": [
+    "a0-it-weather-time",
+    "a1-want-to"
+   ],
+   "type": "grammar",
+   "title_ru": "It's easy to learn: оценка действия",
+   "title_en": "It's easy to…: it + adjective + to",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Чтобы оценить действие («легко», «трудно», «интересно»), начинают с it: It's easy to… Или подлежащим делают само действие с -ing.",
+    "pattern": "It's + прилагательное + to + глагол · глагол-ing + is + прилагательное",
+    "examples": [
+     "*It's easy to* cook rice.",
+     "*It's hard to* learn English.",
+     "*Learning* English is fun."
+    ],
+    "trap": "«Трудно учить английский» обходится без подлежащего, поэтому пишут «Is hard to learn English», «This is hard to learn English» или «Learn English is hard»."
+   },
+   "notes": {
+    "tests": "Judging an action with it is + adjective + to + verb (It's hard to learn English) or with an -ing subject (Learning English is hard), with it as the subject and to before the verb.",
+    "mistakes": [
+     {
+      "tag": "it-left-out",
+      "family": "pronouns",
+      "owner": "a0-pronouns-it",
+      "what_ru": "Теряет it в начале: Is hard to learn English.",
+      "what_en": "Leaves out it before is + adjective + to + verb.",
+      "wrong": "Is hard to learn English.",
+      "right": "It's hard to learn English.",
+      "from_russian": "В русском «Трудно учить английский» нет подлежащего, и it кажется лишним."
+     },
+     {
+      "tag": "this-for-empty-it",
+      "family": "pronouns",
+      "owner": "a2-it-is-easy-to",
+      "what_ru": "Начинает с this или that вместо it: This is hard to learn English.",
+      "what_en": "Uses this or that instead of it before is + adjective + to + verb.",
+      "wrong": "This is hard to learn English.",
+      "right": "It's hard to learn English.",
+      "from_russian": "Русское «Это трудно» тянет к this вместо it."
+     },
+     {
+      "tag": "adjective-without-to",
+      "family": "verb-patterns",
+      "owner": "a2-it-is-easy-to",
+      "what_ru": "Теряет to между прилагательным и глаголом: It's hard learn English.",
+      "what_en": "Leaves out to between the adjective and the verb.",
+      "wrong": "It's hard learn English.",
+      "right": "It's hard to learn English.",
+      "from_russian": "Русский инфинитив «учить» одно слово, без всякого to."
+     },
+     {
+      "tag": "bare-verb-subject",
+      "family": "verb-patterns",
+      "owner": "a2-it-is-easy-to",
+      "slot": "ing-subject",
+      "what_ru": "Делает подлежащим глагол без -ing: Learn English is hard.",
+      "what_en": "Uses the base form of a verb as the subject instead of the -ing form.",
+      "wrong": "Learn English is hard.",
+      "right": "Learning English is hard.",
+      "from_russian": "В русском подлежащим бывает инфинитив («Учить английский трудно»), и его переводят голым глаголом."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "this or that as the subject",
+      "tag": "this-for-empty-it"
+     }
+    ],
+    "both_fine": [
+     "To learn English is hard (formal, rarer) is English: never a wrong option",
+     "It's hard to learn English / Learning English is hard / English is hard to learn: all English",
+     "This is hard to learn (this = a thing, and no object after the verb) is English: this is wrong only when the verb has its own object"
+    ]
+   }
+  },
+  {
+   "id": "a2-to-for-purpose",
+   "level": "A2",
+   "order": 96,
+   "prerequisites": [
+    "a1-want-to"
+   ],
+   "type": "grammar",
+   "title_ru": "To: зачем, «чтобы»",
+   "title_en": "To for purpose: I came to help",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Чтобы сказать, зачем что-то делают («чтобы купить»), ставь to + глагол. For ставят только перед существительным: for milk.",
+    "pattern": "to + глагол · for + существительное",
+    "examples": [
+     "I went to the shop *to buy* milk.",
+     "I went to the shop *for* milk.",
+     "She called *to say* sorry."
+    ],
+    "trap": "«Чтобы» и «для того чтобы» тянут к for: «for buy», «for to buy» или «for buying»."
+   },
+   "notes": {
+    "tests": "Using to + verb, not for + verb, for to or for + -ing, to say why someone does something (I went out to buy milk), and for only before a noun (I went out for milk).",
+    "mistakes": [
+     {
+      "tag": "for-instead-of-to",
+      "family": "verb-patterns",
+      "owner": "a2-to-for-purpose",
+      "what_ru": "Ставит for перед глаголом вместо to: for buy.",
+      "what_en": "Puts for before a verb instead of to.",
+      "wrong": "I went to the shop for buy milk.",
+      "right": "I went to the shop to buy milk.",
+      "from_russian": "«Чтобы купить» понимают как «для того чтобы купить», а «для» по-английски for."
+     },
+     {
+      "tag": "for-to-purpose",
+      "family": "verb-patterns",
+      "owner": "a2-to-for-purpose",
+      "what_ru": "Ставит for перед to: for to buy.",
+      "what_en": "Puts for in front of to + verb.",
+      "wrong": "I went to the shop for to buy milk.",
+      "right": "I went to the shop to buy milk.",
+      "from_russian": "«Для того чтобы» переводят по частям: «для» как for, «чтобы купить» как to buy."
+     },
+     {
+      "tag": "for-ing-purpose",
+      "family": "verb-patterns",
+      "owner": "a2-to-for-purpose",
+      "what_ru": "Говорит, зачем человек что-то сделал, через for + -ing: for buying.",
+      "what_en": "Uses for + -ing to say why a person does something.",
+      "wrong": "I went to the shop for buying milk.",
+      "right": "I went to the shop to buy milk.",
+      "from_russian": "Русское «для покупки молока» строится с существительным, и его передают через for + -ing."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "for + noun (for milk)",
+      "tag": "for-instead-of-to"
+     }
+    ],
+    "both_fine": [
+     "for + -ing for what a thing is used for (a knife for cutting bread, a bag for carrying books) is English",
+     "I went out for milk / I went out to buy milk: both English",
+     "in order to buy (formal), go and buy, go buy (American speech): all English"
+    ]
+   }
+  },
+  {
+   "id": "a2-one-ones",
+   "level": "A2",
+   "order": 97,
+   "prerequisites": [
+    "a1-the",
+    "a0-plural-s"
+   ],
+   "type": "grammar",
+   "title_ru": "One и ones: the red one",
+   "title_en": "One and ones: the red one",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Чтобы не повторять существительное, после прилагательного ставят one (об одном предмете) или ones (о нескольких).",
+    "pattern": "a / the + прилагательное + one · the + прилагательное + ones",
+    "examples": [
+     "My phone is old. I want *a new one*.",
+     "Not these shoes, *the black ones*.",
+     "Which bag? *The big one*."
+    ],
+    "trap": "В русском прилагательное стоит само («Хочу новый»), поэтому говорят «I want a new» или «I want new one». Путают и число: «a new ones»."
+   },
+   "notes": {
+    "tests": "Putting one after a or the + adjective for one thing and ones for several (a new one, the black ones), instead of leaving the adjective alone.",
+    "mistakes": [
+     {
+      "tag": "adjective-without-one",
+      "family": "literal",
+      "owner": "a2-one-ones",
+      "what_ru": "Оставляет прилагательное без one или ones: a new, the big.",
+      "what_en": "Leaves the adjective on its own without one or ones.",
+      "wrong": "My phone is old. I want a new.",
+      "right": "My phone is old. I want a new one.",
+      "from_russian": "В русском прилагательное может стоять без существительного: «Хочу новый», «Дай большую»."
+     },
+     {
+      "tag": "one-ones-number",
+      "family": "pronouns",
+      "owner": "a2-one-ones",
+      "what_ru": "Путает one и ones: ones об одном предмете или one о нескольких.",
+      "what_en": "Uses ones for one thing or one for several things.",
+      "wrong": "My phone is old. I want a new ones.",
+      "right": "My phone is old. I want a new one.",
+      "from_russian": null
+     },
+     {
+      "tag": "no-article",
+      "family": "articles",
+      "owner": "a0-a-an",
+      "what_ru": "Теряет a перед прилагательным с one: new one вместо a new one.",
+      "what_en": "Leaves out a before adjective + one.",
+      "wrong": "My phone is old. I want new one.",
+      "right": "My phone is old. I want a new one.",
+      "from_russian": "В русском артиклей нет: «Хочу новый»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the adjective alone (the big)",
+      "tag": "adjective-without-one"
+     }
+    ],
+    "both_fine": [
+     "Colours in a choice between colours (the red or the blue?) and superlatives (I'll take the cheapest) can stand without one: never wrong options; test with adjectives such as new, old, big, small, cheap",
+     "this, that, which without one (I'll take this, Which do you want?) is English",
+     "the other one / the other: both English"
+    ]
+   }
+  },
+  {
+   "id": "a2-other-another",
+   "level": "A2",
+   "order": 98,
+   "prerequisites": [
+    "a1-the",
+    "a2-one-ones"
+   ],
+   "type": "grammar",
+   "title_ru": "Another, other, the other, others",
+   "title_en": "Another, other, the other and others",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Another: «ещё один» или «другой» о чём-то одном. Other: «другие» перед множественным числом, others: «другие» без существительного. The other: второй из двух.",
+    "pattern": "another + один предмет · other + несколько · the other",
+    "examples": [
+     "Can I have *another* coffee?",
+     "Ask *other* students.",
+     "One is black, and *the other* is white."
+    ],
+    "trap": "«Ещё один» тянет к «an other» и «other cup», «другие» к «others people», а «другой» из двух теряет the: «other is white»."
+   },
+   "notes": {
+    "tests": "Choosing another before one thing (another cup of tea), other before a plural noun (other people), others with no noun after it and the other for the second of two.",
+    "mistakes": [
+     {
+      "tag": "an-other",
+      "family": "pronouns",
+      "owner": "a2-other-another",
+      "slot": "another-right",
+      "what_ru": "Пишет an other двумя словами вместо another.",
+      "what_en": "Writes an other as two words instead of another.",
+      "wrong": "Can I have an other cup of tea?",
+      "right": "Can I have another cup of tea?",
+      "from_russian": null
+     },
+     {
+      "tag": "other-for-another",
+      "family": "pronouns",
+      "owner": "a2-other-another",
+      "slot": "another-right",
+      "what_ru": "Ставит other без a перед одним предметом вместо another.",
+      "what_en": "Uses other instead of another before a singular noun.",
+      "wrong": "Can I have other cup of tea?",
+      "right": "Can I have another cup of tea?",
+      "from_russian": "В русском «другой кофе», «ещё один кофе» обходятся без артикля, и a внутри another не замечают."
+     },
+     {
+      "tag": "others-before-noun",
+      "family": "pronouns",
+      "owner": "a2-other-another",
+      "slot": "other-right",
+      "what_ru": "Добавляет -s к other перед существительным: others people.",
+      "what_en": "Adds -s to other before a plural noun.",
+      "wrong": "Ask others students.",
+      "right": "Ask other students.",
+      "from_russian": "Русское «другие» стоит во множественном числе, и к other добавляют -s, как к существительному."
+     },
+     {
+      "tag": "another-with-plural",
+      "family": "pronouns",
+      "owner": "a2-other-another",
+      "slot": "other-right",
+      "what_ru": "Ставит another перед множественным числом вместо other.",
+      "what_en": "Uses another before a plural noun instead of other.",
+      "wrong": "Ask another students.",
+      "right": "Ask other students.",
+      "from_russian": "«Другие» и «другой» по-русски одно слово, и another, выученное как «другой», ставят и перед множественным числом."
+     },
+     {
+      "tag": "other-without-the",
+      "family": "articles",
+      "owner": "a2-other-another",
+      "slot": "the-other",
+      "what_ru": "Теряет the перед other, когда речь о втором из двух.",
+      "what_en": "Leaves out the before other for the second of two.",
+      "wrong": "One is black, and other is white.",
+      "right": "One is black, and the other is white.",
+      "from_russian": "В русском «одна чёрная, другая белая» обходится без артикля."
+     },
+     {
+      "tag": "other-for-others",
+      "family": "pronouns",
+      "owner": "a2-other-another",
+      "slot": "others-right",
+      "what_ru": "Ставит other без -s, когда существительного после него нет: other like coffee.",
+      "what_en": "Uses other instead of others when no noun follows.",
+      "wrong": "Some people like tea, and other like coffee.",
+      "right": "Some people like tea, and others like coffee.",
+      "from_russian": "Русское «другие» не меняется от того, есть ли после него существительное, а в английском без существительного нужно others."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "other without a (other cup)",
+      "tag": "other-for-another"
+     },
+     {
+      "form": "others with -s (others people)",
+      "tag": "others-before-noun"
+     }
+    ],
+    "both_fine": [
+     "another + number + plural (another two days, another ten minutes) is English",
+     "the other one / the other: both English",
+     "other + uncountable noun (other music) is English"
+    ]
+   }
+  },
+  {
+   "id": "a2-place-prepositions-2",
+   "level": "A2",
+   "order": 99,
+   "prerequisites": [
+    "a0-place-prepositions"
+   ],
+   "type": "grammar",
+   "title_ru": "Перед и за: in front of и behind",
+   "title_en": "In front of and behind",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "In front of значит «перед», behind значит «за», «позади». После in front нужен of, после behind его нет.",
+    "pattern": "in front of + место · behind + место",
+    "examples": [
+     "The car is *in front of* the house.",
+     "The garden is *behind* the house.",
+     "Wait for me *in front of* the cinema."
+    ],
+    "trap": "«Перед домом» тянет к «before the house»; of после in front теряют («in front the house») или по аналогии ставят после behind: «behind of the house»."
+   },
+   "notes": {
+    "tests": "Choosing in front of (with of) and behind (with no of) to say where something is, instead of before, in front without of, or behind of.",
+    "mistakes": [
+     {
+      "tag": "before-for-in-front-of",
+      "family": "prepositions",
+      "owner": "a2-place-prepositions-2",
+      "slot": "in-front-right",
+      "what_ru": "Ставит before вместо in front of, когда речь о месте.",
+      "what_en": "Uses before instead of in front of for a place.",
+      "wrong": "The car is before the house.",
+      "right": "The car is in front of the house.",
+      "from_russian": "Русское «перед» одно и для времени («перед уроком»), и для места («перед домом»), а для места в английском нужно in front of."
+     },
+     {
+      "tag": "in-front-without-of",
+      "family": "prepositions",
+      "owner": "a2-place-prepositions-2",
+      "slot": "in-front-right",
+      "what_ru": "Теряет of после in front: in front the house.",
+      "what_en": "Leaves out of after in front.",
+      "wrong": "The car is in front the house.",
+      "right": "The car is in front of the house.",
+      "from_russian": "Русское «перед» одно слово, а in front of три, и of кажется лишним."
+     },
+     {
+      "tag": "behind-of",
+      "family": "prepositions",
+      "owner": "a2-place-prepositions-2",
+      "slot": "behind-right",
+      "what_ru": "Ставит of после behind: behind of the house.",
+      "what_en": "Puts of after behind.",
+      "wrong": "The garden is behind of the house.",
+      "right": "The garden is behind the house.",
+      "from_russian": "По аналогии с in front of, а русское «позади дома» с родительным падежом тоже тянет к of."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "before for time (before lunch)",
+      "tag": "before-for-in-front-of"
+     }
+    ],
+    "both_fine": [
+     "in the front of (inside, at the front part: in the front of the bus) is English with another meaning",
+     "opposite / across from (American) / opposite to: all English",
+     "between for more than two when each is named or for sharing (between the three of us) is English",
+     "before for order along a route (the stop just before the bridge, turn left just before the bank) is English: never a wrong option there"
+    ]
+   }
+  },
+  {
+   "id": "a2-movement-prepositions",
+   "level": "A2",
+   "order": 100,
+   "prerequisites": [
+    "a2-place-prepositions-2",
+    "a1-go-home"
+   ],
+   "type": "grammar",
+   "title_ru": "Через: across, through, over",
+   "title_en": "Across, through and over",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Русское «через» по-английски разное: across значит по поверхности с одной стороны на другую (дорога, мост), through значит сквозь (дверь, окно), over значит поверх (стена).",
+    "pattern": "across the road · through the window · over the wall",
+    "examples": [
+     "We walked *across* the road.",
+     "The cat came in *through* the window.",
+     "He climbed *over* the wall."
+    ],
+    "trap": "«Через» одно на всё, поэтому говорят «through the road», «across the window» или «climbed through the wall»."
+   },
+   "notes": {
+    "tests": "Choosing across for crossing a road, a street or a bridge, through for passing inside something (a door, a window, a crowd) and over for going above something (a wall), where Russian has one word for all three; each exercise sets two of the three in one sentence (He climbed over the wall and walked across the road), and each wrong option gets one of them wrong.",
+    "mistakes": [
+     {
+      "tag": "through-for-across",
+      "family": "prepositions",
+      "owner": "a2-movement-prepositions",
+      "what_ru": "Ставит through вместо across, когда переходят дорогу, улицу, мост.",
+      "what_en": "Uses through instead of across for crossing a road, a street or a bridge.",
+      "wrong": "We walked through the road.",
+      "right": "We walked across the road.",
+      "from_russian": "Русское «через» одно и для «через дорогу», и для «через окно»."
+     },
+     {
+      "tag": "across-for-through",
+      "family": "prepositions",
+      "owner": "a2-movement-prepositions",
+      "what_ru": "Ставит across вместо through, когда проходят сквозь дверь, окно, толпу.",
+      "what_en": "Uses across instead of through for passing inside a door, a window or a crowd.",
+      "wrong": "The cat came in across the window.",
+      "right": "The cat came in through the window.",
+      "from_russian": "Русское «через» одно и для «через окно», и для «через дорогу»."
+     },
+     {
+      "tag": "through-for-over",
+      "family": "prepositions",
+      "owner": "a2-movement-prepositions",
+      "what_ru": "Ставит through вместо over, когда перелезают или перепрыгивают через стену.",
+      "what_en": "Uses through instead of over for climbing or jumping above something.",
+      "wrong": "He climbed through the wall.",
+      "right": "He climbed over the wall.",
+      "from_russian": "«Перелез через стену»: «через» переводят как through."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "through for an inside space",
+      "tag": "through-for-across"
+     },
+     {
+      "form": "across for a surface",
+      "tag": "across-for-through"
+     }
+    ],
+    "both_fine": [
+     "across or through a park, a field or a forest: both English",
+     "over the road / across the road (British: the shop over the road), over the bridge / across the bridge: both English",
+     "in after a verb of movement (walk in the room, get in the car) and out the door (American) are English: never wrong options for into and out of"
+    ]
+   }
+  },
+  {
+   "id": "a2-no-article-phrases",
+   "level": "A2",
+   "order": 101,
+   "prerequisites": [
+    "a1-the"
+   ],
+   "type": "usage",
+   "title_ru": "Без артикля: go to bed, have lunch, watch TV",
+   "title_en": "Fixed phrases: go to bed, have lunch, watch TV",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "В привычных фразах go to bed, go to work, have breakfast, at night артикля нет. А в listen to the radio и go to the cinema нужен the. Их запоминают целиком.",
+    "pattern": null,
+    "examples": [
+     "I *go to bed* at eleven.",
+     "We *have lunch* at one.",
+     "I *listen to the radio* in the car."
+    ],
+    "trap": "Выучив артикли, их ставят и сюда: «go to the bed», «have a breakfast». А в «listen to the radio» the, наоборот, теряют."
+   },
+   "notes": {
+    "tests": "Using no article in everyday fixed phrases (go to bed, go to work, have breakfast, have lunch, at night) and the in listen to the radio and go to the cinema.",
+    "mistakes": [
+     {
+      "tag": "the-in-set-phrase",
+      "family": "articles",
+      "owner": "a2-no-article-phrases",
+      "what_ru": "Ставит the во фразу, где артикля нет: go to the bed, have the breakfast, at the night.",
+      "what_en": "Puts the into a fixed phrase that takes no article.",
+      "wrong": "I go to the bed at eleven.",
+      "right": "I go to bed at eleven.",
+      "from_russian": null
+     },
+     {
+      "tag": "a-before-meal",
+      "family": "articles",
+      "owner": "a2-no-article-phrases",
+      "what_ru": "Ставит a перед едой в have breakfast, have lunch, have dinner.",
+      "what_en": "Puts a before the meal in have breakfast, have lunch or have dinner.",
+      "wrong": "I have a breakfast at seven every day.",
+      "right": "I have breakfast at seven every day.",
+      "from_russian": null
+     },
+     {
+      "tag": "no-the-radio-cinema",
+      "family": "articles",
+      "owner": "a2-no-article-phrases",
+      "slot": "the-right",
+      "what_ru": "Теряет the в listen to the radio и go to the cinema.",
+      "what_en": "Leaves out the in listen to the radio or go to the cinema.",
+      "wrong": "I listen to radio in the car.",
+      "right": "I listen to the radio in the car.",
+      "from_russian": "В русском артиклей нет: «слушаю радио», «иду в кино»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the for a thing both speakers know",
+      "tag": "the-in-set-phrase"
+     }
+    ],
+    "both_fine": [
+     "watch TV / watch the TV (British speech): never use watch the TV as a wrong option",
+     "a + adjective + meal (a big breakfast, a quick lunch) is English",
+     "go to the cinema (British) / go to the movies (American)",
+     "in hospital (British) / in the hospital (American); go to the bed (walk up to the piece of furniture) is English in another meaning, so use sentences about sleep",
+     "a lunch or a dinner as an event (I have a lunch with a client at one) is English"
+    ]
+   }
+  },
+  {
+   "id": "a2-it-takes",
+   "level": "A2",
+   "order": 102,
+   "prerequisites": [
+    "a1-how-questions",
+    "a0-it-weather-time"
+   ],
+   "type": "usage",
+   "title_ru": "It takes an hour, I spend an hour: время на дело",
+   "title_en": "It takes an hour, I spend an hour doing",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Сколько времени нужно на дело: It takes (me) an hour to… Как человек тратит время: I spend an hour + глагол с -ing.",
+    "pattern": "It takes (me) + время + to + глагол · spend + время + глагол-ing",
+    "examples": [
+     "*It takes me* an hour *to get* to work.",
+     "*How long does it take*?",
+     "I *spend* an hour *cooking* every day."
+    ],
+    "trap": "«Нужен час, чтобы доехать» дает «It needs an hour» или «for get there», а «трачу час на уроки» дает «I spend an hour for homework» или «to do homework»."
+   },
+   "notes": {
+    "tests": "Saying how long something needs with it takes (me) + time + to + verb and asking How long does it take?, and saying how a person uses time with spend + time + -ing or spend + time + on + noun.",
+    "mistakes": [
+     {
+      "tag": "it-needs-for-takes",
+      "family": "word-choice",
+      "owner": "a2-it-takes",
+      "slot": "takes",
+      "what_ru": "Говорит it needs вместо it takes о времени на дело.",
+      "what_en": "Uses it needs instead of it takes to say how long something needs.",
+      "wrong": "It needs an hour to get to work.",
+      "right": "It takes an hour to get to work.",
+      "from_russian": "«Нужен час, чтобы доехать»: русское «нужно» переводят как need."
+     },
+     {
+      "tag": "for-instead-of-to",
+      "family": "verb-patterns",
+      "owner": "a2-to-for-purpose",
+      "slot": "takes",
+      "what_ru": "Ставит for перед глаголом вместо to: for get.",
+      "what_en": "Puts for before a verb instead of to.",
+      "wrong": "It takes me an hour for get to work.",
+      "right": "It takes me an hour to get to work.",
+      "from_russian": "«Чтобы доехать» понимают как «для того чтобы доехать», а «для» по-английски for."
+     },
+     {
+      "tag": "spend-time-to",
+      "family": "verb-patterns",
+      "owner": "a2-it-takes",
+      "slot": "spend",
+      "what_ru": "Ставит to + глагол после spend + время вместо -ing.",
+      "what_en": "Uses to + verb after spend + time instead of the -ing form.",
+      "wrong": "I spend an hour to get to work.",
+      "right": "I spend an hour getting to work.",
+      "from_russian": "Русское «трачу час, чтобы доехать» передают через to + глагол."
+     },
+     {
+      "tag": "spend-time-for",
+      "family": "prepositions",
+      "owner": "a2-it-takes",
+      "slot": "spend",
+      "what_ru": "Ставит for после spend + время: for homework, for doing homework.",
+      "what_en": "Uses for after spend + time (for homework, for doing homework) instead of on + noun or the -ing form.",
+      "wrong": "I spend two hours for homework.",
+      "right": "I spend two hours on homework.",
+      "from_russian": "В «трачу два часа на уроки» «на» значит «для чего», и его переводят как for."
+     },
+     {
+      "tag": "q-word-order",
+      "family": "word-order",
+      "owner": "a1-do-questions",
+      "slot": "question",
+      "what_ru": "Строит вопрос How long без does: How long it takes?",
+      "what_en": "Leaves out does and keeps statement order in How long does it take?",
+      "wrong": "How long it takes to get to work?",
+      "right": "How long does it take to get to work?",
+      "from_russian": "«Сколько времени занимает дорога?»: русский вопрос строится без вспомогательного глагола."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "need (I need an hour)",
+      "tag": "it-needs-for-takes"
+     }
+    ],
+    "both_fine": [
+     "I need an hour to get to work / It takes me an hour to get to work: both English",
+     "a person as the subject of take (She takes an hour to get ready) is English",
+     "It takes an hour for me to get there / It takes me an hour to get there: both English",
+     "spend two hours on homework / spend two hours doing homework: both English",
+     "How long does it take? / How much time does it take?: both English, never a wrong option"
+    ]
+   }
+  },
+  {
+   "id": "a2-make-do",
+   "level": "A2",
+   "order": 103,
+   "prerequisites": [],
+   "type": "collocations",
+   "title_ru": "Make или do: бытовые сочетания",
+   "title_en": "Make or do: everyday phrases",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Make: когда в результате появляется что-то (ошибка, выбор). Do: когда выполняешь дело или работу (уроки, покупки, уборку). Сочетания запоминают целиком.",
+    "pattern": "make + то, что появляется · do + дело, работа",
+    "examples": [
+     "I often *make* mistakes.",
+     "I can't *make* a choice.",
+     "I *do* my homework after dinner.",
+     "We *do the shopping* on Saturdays."
+    ],
+    "trap": "Русское «делать» одно на make и do, поэтому говорят «do a mistake» и «make homework»."
+   },
+   "notes": {
+    "tests": "Choosing make in make a mistake and make a choice, and do in do homework, do the shopping and do the cleaning.",
+    "mistakes": [
+     {
+      "tag": "do-for-make",
+      "family": "word-choice",
+      "owner": "a2-make-do",
+      "slot": "make-right",
+      "what_ru": "Ставит do вместо make с ошибкой или выбором: do a mistake, do a choice.",
+      "what_en": "Uses do instead of make with a mistake or a choice.",
+      "wrong": "I did a lot of mistakes in the test.",
+      "right": "I made a lot of mistakes in the test.",
+      "from_russian": "По-русски «сделать ошибку», «сделать выбор», а «делать» привыкли переводить как do."
+     },
+     {
+      "tag": "no-article",
+      "family": "articles",
+      "owner": "a0-a-an",
+      "slot": "make-right",
+      "what_ru": "Теряет a в make a mistake: made mistake.",
+      "what_en": "Leaves out a in make a mistake.",
+      "wrong": "I made mistake in the first word.",
+      "right": "I made a mistake in the first word.",
+      "from_russian": "В русском артиклей нет: «сделал ошибку»."
+     },
+     {
+      "tag": "make-for-do",
+      "family": "word-choice",
+      "owner": "a2-make-do",
+      "slot": "do-right",
+      "what_ru": "Ставит make вместо do с делом или работой: make homework, make the shopping, make the cleaning.",
+      "what_en": "Uses make instead of do with a task or a job (homework, the shopping, the cleaning).",
+      "wrong": "I make my homework after dinner.",
+      "right": "I do my homework after dinner.",
+      "from_russian": "«Делать уроки», «делать покупки», «делать уборку»: русское «делать» одно на make и do, и выбирают make."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "do for tasks and work",
+      "tag": "do-for-make"
+     },
+     {
+      "form": "make for things that you create",
+      "tag": "make-for-do"
+     }
+    ],
+    "both_fine": [
+     "make or do + a meal or a drink in informal speech (Let's do lunch, I'll do the coffee, I'll do dinner tonight): never a wrong option against make breakfast or make coffee",
+     "make a call / do a call (business speech): never a wrong option",
+     "do the cleaning / clean the house; do the dishes (American) / do the washing-up (British) / wash the dishes: all English"
+    ]
+   }
+  },
+  {
+   "id": "a2-say-tell",
+   "level": "A2",
+   "order": 104,
+   "prerequisites": [
+    "a1-object-pronouns",
+    "a2-past-simple"
+   ],
+   "type": "usage",
+   "title_ru": "Say или tell",
+   "title_en": "Say or tell",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Tell: когда сразу после глагола называешь, кому (tell me, told her), и в tell a story, tell the truth. Say: когда кому не называешь или ставишь to (said that…, say it to me).",
+    "pattern": "tell + кому · say + что · say + что + to + кому",
+    "examples": [
+     "She *told me* the news.",
+     "He *said* that he was tired.",
+     "Can you *tell* us a story?"
+    ],
+    "trap": "«Сказал мне» тянет к «said me» и «told to me», а «сказал, что» к «told that»."
+   },
+   "notes": {
+    "tests": "Choosing tell with the listener straight after it (told me) and in tell the truth, a lie, a story or a joke, and say with no listener or with to before him (said that, said it to me).",
+    "mistakes": [
+     {
+      "tag": "said-me",
+      "family": "word-choice",
+      "owner": "a2-say-tell",
+      "slot": "tell-right",
+      "what_ru": "Ставит say с тем, кому говорят, сразу после глагола: said me.",
+      "what_en": "Uses say with the listener straight after it instead of tell.",
+      "wrong": "He said me that he was tired.",
+      "right": "He told me that he was tired.",
+      "from_russian": "В «сказал мне» «мне» стоит без предлога, и say, самое частое «сказать», получает его так же."
+     },
+     {
+      "tag": "dative-to",
+      "family": "prepositions",
+      "owner": "a1-object-pronouns",
+      "slot": "tell-right",
+      "what_ru": "Ставит to между tell и тем, кому говорят: told to me.",
+      "what_en": "Puts to between tell and the listener.",
+      "wrong": "He told to me that he was tired.",
+      "right": "He told me that he was tired.",
+      "from_russian": "Русский дательный падеж «мне» привыкли переводить как to me."
+     },
+     {
+      "tag": "told-that",
+      "family": "word-choice",
+      "owner": "a2-say-tell",
+      "slot": "say-right",
+      "what_ru": "Ставит tell перед that, не назвав, кому сказали: told that.",
+      "what_en": "Uses tell before that with no listener, where say is needed.",
+      "wrong": "He told that he was tired.",
+      "right": "He said that he was tired.",
+      "from_russian": "«Сказал, что…» по-русски обходится без «кому», а told перед that требует, кому сказали."
+     },
+     {
+      "tag": "say-the-truth",
+      "family": "word-choice",
+      "owner": "a2-say-tell",
+      "slot": "story",
+      "what_ru": "Ставит say с правдой, ложью, историей или шуткой: say the truth вместо tell the truth.",
+      "what_en": "Uses say instead of tell with the truth, a lie, a story or a joke.",
+      "wrong": "He never says the truth.",
+      "right": "He never tells the truth.",
+      "from_russian": "«Сказать правду», «сказать неправду» строятся с «сказать», а «сказать» обычно переводят как say."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "say (said me)",
+      "tag": "said-me"
+     },
+     {
+      "form": "tell (told that)",
+      "tag": "told-that"
+     }
+    ],
+    "both_fine": [
+     "He said to me that… / He told me that…: both English",
+     "Say hello to her / Tell her hello (American speech): both English",
+     "tell + it + to + person (He told it to me, Tell the story to Anna) is English: to is wrong only straight after tell"
+    ]
+   }
+  },
+  {
+   "id": "a2-teach-learn-lend-borrow",
+   "level": "A2",
+   "order": 105,
+   "prerequisites": [
+    "a1-object-pronouns"
+   ],
+   "type": "usage",
+   "title_ru": "Teach или learn, lend или borrow",
+   "title_en": "Teach or learn, lend or borrow",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Teach: учить кого-то; learn: учиться самому. Lend: дать на время; borrow: взять на время. Выбирай по тому, кто даёт и кто получает.",
+    "pattern": "teach / lend + кому · learn / borrow + from + у кого",
+    "examples": [
+     "My dad *taught* me to swim.",
+     "Can you *lend* me your pen?",
+     "Can I *borrow* your pen?"
+    ],
+    "trap": "Русские «учить» и «одолжить» работают в обе стороны, поэтому говорят «He learned me to swim» и «Can you borrow me your pen?»."
+   },
+   "notes": {
+    "tests": "Choosing teach for the one who gives knowledge and learn for the one who gets it, and lend for the one who gives a thing for a time and borrow for the one who gets it.",
+    "mistakes": [
+     {
+      "tag": "learn-for-teach",
+      "family": "word-choice",
+      "owner": "a2-teach-learn-lend-borrow",
+      "slot": "teach-right",
+      "what_ru": "Ставит learn вместо teach, когда учат кого-то другого: learned me.",
+      "what_en": "Uses learn instead of teach for giving knowledge to someone.",
+      "wrong": "My dad learned me to swim.",
+      "right": "My dad taught me to swim.",
+      "from_russian": "Русское «учить» значит и «учиться самому» («учу английский»), и «обучать кого-то» («учил меня плавать»)."
+     },
+     {
+      "tag": "past-form",
+      "family": "tense",
+      "owner": "a2-past-simple",
+      "slot": "teach-right",
+      "what_ru": "Образует прошедшее от teach по правилу: teached вместо taught.",
+      "what_en": "Forms the past of teach with -ed (teached) instead of taught.",
+      "wrong": "My dad teached me to swim.",
+      "right": "My dad taught me to swim.",
+      "from_russian": null
+     },
+     {
+      "tag": "borrow-for-lend",
+      "family": "word-choice",
+      "owner": "a2-teach-learn-lend-borrow",
+      "slot": "lend-right",
+      "what_ru": "Ставит borrow вместо lend, когда просят дать на время: borrow me.",
+      "what_en": "Uses borrow instead of lend for giving something for a time.",
+      "wrong": "Can you borrow me your pen?",
+      "right": "Can you lend me your pen?",
+      "from_russian": "Русское «одолжить» значит и «дать на время», и «взять на время»."
+     },
+     {
+      "tag": "prep-before-first-object",
+      "family": "word-order",
+      "owner": "a2-two-objects",
+      "slot": "lend-right",
+      "what_ru": "Ставит to перед тем, кому одалживают, сразу после lend: lend to me your pen.",
+      "what_en": "Puts to before the person who comes straight after lend.",
+      "wrong": "Can you lend to me your pen?",
+      "right": "Can you lend me your pen?",
+      "from_russian": "«Кому» привыкли передавать предлогом to, а порядок слов оставляют русский: «Одолжи мне ручку»."
+     },
+     {
+      "tag": "lend-for-borrow",
+      "family": "word-choice",
+      "owner": "a2-teach-learn-lend-borrow",
+      "slot": "borrow-right",
+      "what_ru": "Ставит lend вместо borrow, когда хотят взять на время: Can I lend your pen?",
+      "what_en": "Uses lend instead of borrow for getting something for a time.",
+      "wrong": "Can I lend your pen?",
+      "right": "Can I borrow your pen?",
+      "from_russian": "«Можно одолжить твою ручку?» и «Одолжи мне ручку»: одно «одолжить» для обеих сторон."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "learn (study yourself)",
+      "tag": "learn-for-teach"
+     },
+     {
+      "form": "lend (give for a time)",
+      "tag": "borrow-for-lend"
+     }
+    ],
+    "both_fine": [
+     "Can you loan me ten dollars? (American) / Can you lend me ten dollars?: both English",
+     "Can I borrow your pen? / Can you lend me your pen?: both right, the subject changes",
+     "learn from someone / be taught by someone: both English"
+    ]
+   }
+  },
+  {
+   "id": "a2-come-go-bring-take",
+   "level": "A2",
+   "order": 106,
+   "prerequisites": [
+    "a1-go-home",
+    "a1-present-continuous"
+   ],
+   "type": "usage",
+   "title_ru": "Come или go, bring или take",
+   "title_en": "Come or go, bring or take",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Come и bring: движение к тому, кто говорит или слушает («иди сюда», «принеси»). Go и take: движение от него («уходи», «отнеси»).",
+    "pattern": "come / bring: сюда · go / take: туда",
+    "examples": [
+     "*Come* here, please!",
+     "Wait for me! I'm *coming*!",
+     "*Bring* me some water.",
+     "*Take* the plates to the kitchen."
+    ],
+    "trap": "«Иди сюда» и «Иду!» переводят как «Go here» и «I'm going!», а «принеси» путают с take: «Take me some water»."
+   },
+   "notes": {
+    "tests": "Choosing come and bring for movement towards the speaker (come here, I'm coming, bring me), and go and take for movement away from him.",
+    "mistakes": [
+     {
+      "tag": "go-here",
+      "family": "word-choice",
+      "owner": "a2-come-go-bring-take",
+      "slot": "come-right",
+      "what_ru": "Зовёт к себе через go: Go here.",
+      "what_en": "Uses go instead of come to call someone to the speaker.",
+      "wrong": "Go here, please! I want to show you something.",
+      "right": "Come here, please! I want to show you something.",
+      "from_russian": "Русское «иди» значит и come, и go: «Иди сюда» и «Иди домой»."
+     },
+     {
+      "tag": "going-for-coming",
+      "family": "word-choice",
+      "owner": "a2-come-go-bring-take",
+      "slot": "coming-reply",
+      "what_ru": "Отвечает на зов I'm going вместо I'm coming.",
+      "what_en": "Answers a call with I'm going instead of I'm coming.",
+      "wrong": "Mum: Dinner is ready! Tom: OK, I'm going!",
+      "right": "Mum: Dinner is ready! Tom: OK, I'm coming!",
+      "from_russian": "Русское «Иду!» в ответ на зов переводят по словам: «иду» как going."
+     },
+     {
+      "tag": "take-for-bring",
+      "family": "word-choice",
+      "owner": "a2-come-go-bring-take",
+      "slot": "bring-right",
+      "what_ru": "Ставит take вместо bring, когда вещь несут к говорящему: take me.",
+      "what_en": "Uses take instead of bring for carrying something to the speaker.",
+      "wrong": "Can you take me some water?",
+      "right": "Can you bring me some water?",
+      "from_russian": "«Принеси» и «отнеси» в русском отличаются только приставкой, и take, знакомое как «взять», ставят вместо bring."
+     },
+     {
+      "tag": "prep-before-first-object",
+      "family": "word-order",
+      "owner": "a2-two-objects",
+      "slot": "bring-right",
+      "what_ru": "Ставит to перед тем, кому приносят, сразу после bring: bring to me some water.",
+      "what_en": "Puts to before the person who comes straight after bring.",
+      "wrong": "Can you bring to me some water?",
+      "right": "Can you bring me some water?",
+      "from_russian": "«Кому» привыкли передавать предлогом to, а порядок слов оставляют русский: «Принеси мне воды»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "go (away from here)",
+      "tag": "go-here"
+     },
+     {
+      "form": "take (away from here)",
+      "tag": "take-for-bring"
+     }
+    ],
+    "both_fine": [
+     "bring or take from a neutral point of view, and bring for take in American speech (I'll bring the salad to the party / I'll take the salad to the party): never a wrong option",
+     "Are you coming to the party? / Are you going to the party?: both English",
+     "come or go to the listener's place (I'll come to your house / I'll go to your house): never a wrong option"
+    ]
+   }
+  }
+ ]
+}

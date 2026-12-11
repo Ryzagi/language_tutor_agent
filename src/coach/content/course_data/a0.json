@@ -1,0 +1,1160 @@
+{
+ "themes": [
+  {
+   "id": "a0-to-be",
+   "level": "A0",
+   "order": 1,
+   "prerequisites": [],
+   "type": "grammar",
+   "notes": {
+    "tests": "Choosing am, is or are to match the subject and keeping it, never leaving it out, before a noun, an adjective or a place in a statement.",
+    "mistakes": [
+     {
+      "tag": "be-omitted",
+      "family": "be",
+      "owner": "a0-to-be",
+      "what_ru": "Пропускает am, is или are перед существительным, прилагательным или местом.",
+      "what_en": "Leaves out am, is or are before a noun, an adjective or a place.",
+      "wrong": "My sister a doctor.",
+      "right": "My sister is a doctor.",
+      "from_russian": "В русском настоящем времени глагол «быть» не говорят: «Сестра — врач», «Мы дома», «Я голоден»."
+     },
+     {
+      "tag": "is-for-are",
+      "family": "agreement",
+      "owner": "a0-to-be",
+      "what_ru": "Ставит is после they, we, you, двух имён или слова во множественном числе.",
+      "what_en": "Uses is after they, we, you, two names joined by and, or a plural noun.",
+      "wrong": "My friends is at home.",
+      "right": "My friends are at home.",
+      "from_russian": null
+     },
+     {
+      "tag": "are-for-is",
+      "family": "agreement",
+      "owner": "a0-to-be",
+      "slot": "is-right",
+      "what_ru": "Ставит are после he, she, it или слова в единственном числе.",
+      "what_en": "Uses are after he, she, it or a singular noun.",
+      "wrong": "My phone are very old.",
+      "right": "My phone is very old.",
+      "from_russian": null
+     },
+     {
+      "tag": "is-for-am",
+      "family": "agreement",
+      "owner": "a0-to-be",
+      "slot": "am-right",
+      "what_ru": "Ставит is после I вместо am.",
+      "what_en": "Uses is after I instead of am.",
+      "wrong": "I is very tired.",
+      "right": "I am very tired.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [],
+    "both_fine": [
+     "I'm / I am, she's / she is, they're / they are (contractions are right)",
+     "She isn't at home. / She's not at home.",
+     "You ready? / Are you ready? (casual speech drops are at the start of a question: never offer it as be-omitted; build be-omitted in a statement)",
+     "My family is / My family are, the team is / the team are (British English often puts are after a group noun): never build is-for-are or are-for-is on family, team, group, class or company",
+     "Where's my keys? / There's two cafes here. (a contracted 's before a plural is common in casual speech): never offer it as a wrong option; build is-for-are with a full is after the subject (My keys is...)",
+     "I'm home. / I'm at home. (both right)",
+     "Me too. / Not me. (a short reply with no verb is right)"
+    ]
+   }
+  },
+  {
+   "id": "a0-pronouns-it",
+   "level": "A0",
+   "order": 2,
+   "prerequisites": [
+    "a0-to-be"
+   ],
+   "type": "grammar",
+   "title_ru": "He, she и it: люди и предметы",
+   "title_en": "He, she and it: people and things",
+   "risk": "high",
+   "rule_card": {
+    "summary": "О человеке говорят he (он) или she (она), а о вещи всегда it, даже если по-русски она «он» или «она». И it не пропускают.",
+    "pattern": "человек → he / she · вещь → it · несколько → they",
+    "examples": [
+     "My bag is new. *It* is red.",
+     "Where is my phone? *It* is here.",
+     "Tom is my friend. *He* is a doctor."
+    ],
+    "trap": "Сумка по-русски «она», телефон «он», и тянет сказать «My bag is new. She is red». О вещи говорят it."
+   },
+   "notes": {
+    "tests": "Choosing it, not he or she, for a thing just named, and keeping it as the subject before is.",
+    "mistakes": [
+     {
+      "tag": "he-she-for-thing",
+      "family": "pronouns",
+      "owner": "a0-pronouns-it",
+      "what_ru": "Называет вещь he или she по роду русского слова.",
+      "what_en": "Uses he or she for a thing, following the gender of the Russian word.",
+      "wrong": "My bag is new. She is red.",
+      "right": "My bag is new. It is red.",
+      "from_russian": "В русском у вещей есть род: сумка «она», телефон «он», и местоимение берут по роду."
+     },
+     {
+      "tag": "it-left-out",
+      "family": "pronouns",
+      "owner": "a0-pronouns-it",
+      "what_ru": "Пропускает it и начинает фразу с is.",
+      "what_en": "Leaves out the subject it and starts the sentence with is.",
+      "wrong": "My bag is new. Is red.",
+      "right": "My bag is new. It is red.",
+      "from_russian": "По-русски можно сказать «Сумка новая. Красная.» без «она», и подлежащее теряется."
+     },
+     {
+      "tag": "be-omitted",
+      "family": "be",
+      "owner": "a0-to-be",
+      "what_ru": "Пропускает is после it.",
+      "what_en": "Leaves out is after it.",
+      "wrong": "My bag is new. It red.",
+      "right": "My bag is new. It is red.",
+      "from_russian": "В русском настоящем времени глагол «быть» не говорят: «Она красная»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "he or she",
+      "tag": "he-she-for-thing"
+     }
+    ],
+    "both_fine": [
+     "he or she for a pet whose sex the speaker knows (My dog is old. He is ten.)",
+     "It's red. / It is red.",
+     "she for a ship, a car or a country (old-fashioned or fond, but heard): never build he-she-for-thing on these nouns"
+    ]
+   }
+  },
+  {
+   "id": "a0-a-an",
+   "level": "A0",
+   "order": 3,
+   "prerequisites": [],
+   "type": "grammar",
+   "notes": {
+    "tests": "Putting a or an before a singular countable noun mentioned for the first time or naming a job, and choosing an before a vowel sound and a before a consonant sound (an hour, a university).",
+    "mistakes": [
+     {
+      "tag": "a-for-an",
+      "family": "articles",
+      "owner": "a0-a-an",
+      "what_ru": "Ставит a перед гласным звуком вместо an.",
+      "what_en": "Uses a before a vowel sound instead of an.",
+      "wrong": "My mum is a English teacher.",
+      "right": "My mum is an English teacher.",
+      "from_russian": null
+     },
+     {
+      "tag": "no-article",
+      "family": "articles",
+      "owner": "a0-a-an",
+      "what_ru": "Не ставит a или an перед предметом в единственном числе, который называют впервые, или перед профессией.",
+      "what_en": "Leaves out a or an before a singular countable noun mentioned for the first time or naming a job.",
+      "wrong": "My mum is English teacher.",
+      "right": "My mum is an English teacher.",
+      "from_russian": "В русском артиклей нет: «Мама — учитель английского», «У меня есть кошка»."
+     },
+     {
+      "tag": "an-for-a",
+      "family": "articles",
+      "owner": "a0-a-an",
+      "slot": "a-right",
+      "what_ru": "Ставит an перед согласным звуком, обычно в слове с гласной буквы в начале: university, useful, one.",
+      "what_en": "Uses an before a consonant sound, usually in a word spelt with a vowel letter (university, useful, one-room).",
+      "wrong": "There is an university near my house.",
+      "right": "There is a university near my house.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [],
+    "both_fine": [
+     "a herb (British) / an herb (American)",
+     "a hotel / an hotel, a historic / an historic (an before h is old-fashioned British, but heard): never build a-for-an or an-for-a on these words",
+     "an X-ray, an MP3 file, an LCK match, a USB cable (a or an follows the sound of the letter's name, not the letter: right)",
+     "Nice car! / Good idea! (an exclamation with no verb may drop a): build no-article in a full sentence",
+     "She is head of IT. / He became captain of the team. (a role only one person holds may go without a): build no-article on ordinary jobs such as doctor, teacher, engineer or driver",
+     "I'm the doctor here. / Close the door. (the is right whenever both speakers know which one): never offer the as a wrong option here; the against a is a1-the's ground"
+    ]
+   }
+  },
+  {
+   "id": "a0-plural-s",
+   "level": "A0",
+   "order": 4,
+   "prerequisites": [],
+   "type": "grammar",
+   "notes": {
+    "tests": "Adding -s, or -es (-ies, -ves) where the spelling needs it, to a countable noun after a number or another word meaning more than one.",
+    "mistakes": [
+     {
+      "tag": "no-plural-s",
+      "family": "noun-forms",
+      "owner": "a0-plural-s",
+      "what_ru": "Оставляет существительное без -s после числа или другого слова со значением «больше одного».",
+      "what_en": "Leaves a countable noun without -s after a number or another word meaning more than one.",
+      "wrong": "I have two cat.",
+      "right": "I have two cats.",
+      "from_russian": "После «два», «три», «четыре» и «двадцать один» русское слово стоит в единственном числе: «два кота», «двадцать один год»."
+     },
+     {
+      "tag": "s-for-es",
+      "family": "noun-forms",
+      "owner": "a0-plural-s",
+      "what_ru": "Добавляет просто -s там, где пишется -es: после s, x, ch, sh, после согласной + y (-ies), в knife и life (-ves), в tomatoes и potatoes.",
+      "what_en": "Adds a plain -s where the plural is spelt -es: after s, x, ch or sh, after a consonant + y (-ies), in knife and life (-ves), and in tomatoes and potatoes.",
+      "wrong": "I need three boxs for my books.",
+      "right": "I need three boxes for my books.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the singular after a number",
+      "tag": "no-plural-s"
+     }
+    ],
+    "both_fine": [
+     "zeros / zeroes, mosquitos / mosquitoes, volcanos / volcanoes, scarfs / scarves, hoofs / hooves (both plurals are accepted): never build s-for-es on these words",
+     "photos, videos, pianos, radios, kilos, roofs, chefs (these take a plain -s: right)",
+     "people / persons (persons is formal, in rules and signs); peoples is right for nations, so it is never the wrong option for people",
+     "a two-hour match, a ten-minute walk, a five-year-old boy (a number inside a describing word before a noun takes no -s: right)",
+     "two coffees, two waters (cups or bottles when ordering: right)"
+    ]
+   }
+  },
+  {
+   "id": "a0-this-these",
+   "level": "A0",
+   "order": 5,
+   "prerequisites": [
+    "a0-to-be",
+    "a0-plural-s"
+   ],
+   "type": "grammar",
+   "title_ru": "This, that, these и those",
+   "title_en": "This, that, these and those",
+   "risk": "high",
+   "rule_card": {
+    "summary": "This и that говорят об одном предмете, с is; these и those о нескольких, с are. This и these про то, что рядом, that и those про то, что дальше.",
+    "pattern": "this / that + is · these / those + are",
+    "examples": [
+     "*This is* my bag.",
+     "*These are* my friends.",
+     "*Those* shoes *are* nice."
+    ],
+    "trap": "«Это мои друзья» хочется сказать «This is my friends». О нескольких говорят These are my friends."
+   },
+   "notes": {
+    "tests": "Choosing these or those with are for several things or people, and this or that with is for one.",
+    "mistakes": [
+     {
+      "tag": "this-for-these",
+      "family": "pronouns",
+      "owner": "a0-this-these",
+      "what_ru": "Говорит this is или that is о нескольких предметах или людях.",
+      "what_en": "Uses this is or that is for several things or people.",
+      "wrong": "This is my friends.",
+      "right": "These are my friends.",
+      "from_russian": "Русское «это» не меняется: «Это мой друг» и «Это мои друзья»."
+     },
+     {
+      "tag": "is-for-are",
+      "family": "agreement",
+      "owner": "a0-this-these",
+      "what_ru": "Ставит is после these, those или другого подлежащего во множественном числе.",
+      "what_en": "Uses is after these, those or another plural subject.",
+      "wrong": "These is my friends.",
+      "right": "These are my friends.",
+      "from_russian": null
+     },
+     {
+      "tag": "no-plural-s",
+      "family": "noun-forms",
+      "owner": "a0-plural-s",
+      "slot": "noun",
+      "what_ru": "Оставляет слово после these или those без -s.",
+      "what_en": "Leaves the noun after these or those without -s.",
+      "wrong": "These are my book.",
+      "right": "These are my books.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "this is for several things",
+      "tag": "this-for-these"
+     }
+    ],
+    "both_fine": [
+     "this or that for one thing when nothing in the sentence says near or far (Who is this? / Who is that? on the phone)"
+    ]
+   }
+  },
+  {
+   "id": "a0-to-be-negative",
+   "level": "A0",
+   "order": 6,
+   "prerequisites": [
+    "a0-to-be"
+   ],
+   "type": "grammar",
+   "title_ru": "Отрицание с to be: I'm not, isn't, aren't",
+   "title_en": "Negatives with be: I'm not, isn't, aren't",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Чтобы сказать «не», ставь not после am, is или are. Do здесь не нужен.",
+    "pattern": "I am not · he / she / it is not (isn't) · we / you / they are not (aren't)",
+    "examples": [
+     "I *am not* tired.",
+     "She *isn't* at home.",
+     "They *aren't* students."
+    ],
+    "trap": "«Я не устал» тянет сказать «I not tired» или «I don't tired». Not ставят после am: I am not tired."
+   },
+   "notes": {
+    "tests": "Making a sentence with am, is or are negative by putting not right after the verb, with no do.",
+    "mistakes": [
+     {
+      "tag": "be-omitted",
+      "family": "be",
+      "owner": "a0-to-be",
+      "what_ru": "Ставит not без am, is или are.",
+      "what_en": "Uses not with no am, is or are.",
+      "wrong": "I not tired.",
+      "right": "I am not tired.",
+      "from_russian": "В русском «Я не устал» нет глагола «быть», есть только «не»."
+     },
+     {
+      "tag": "do-for-be",
+      "family": "auxiliary-do",
+      "owner": "a0-to-be-negative",
+      "what_ru": "Строит вопрос или отрицание с do, does, don't или doesn't перед прилагательным, существительным или местом.",
+      "what_en": "Uses do, does, don't or doesn't instead of a form of be before an adjective, a noun or a place.",
+      "wrong": "I don't tired.",
+      "right": "I am not tired.",
+      "from_russian": null
+     },
+     {
+      "tag": "is-for-are",
+      "family": "agreement",
+      "owner": "a0-this-these",
+      "what_ru": "Ставит isn't после they, we, you или слова во множественном числе.",
+      "what_en": "Uses isn't after they, we, you or a plural noun.",
+      "wrong": "They isn't at home.",
+      "right": "They aren't at home.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "don't and doesn't",
+      "tag": "do-for-be"
+     }
+    ],
+    "both_fine": [
+     "She isn't at home. / She's not at home.",
+     "They aren't students. / They're not students."
+    ]
+   }
+  },
+  {
+   "id": "a0-to-be-questions",
+   "level": "A0",
+   "order": 7,
+   "prerequisites": [
+    "a0-to-be"
+   ],
+   "type": "grammar",
+   "title_ru": "Вопросы с to be: Are you…? Is she…?",
+   "title_en": "Questions with be: Are you…? Is she…?",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Чтобы спросить «да или нет», поставь am, is или are первым, перед тем, о ком спрашиваешь.",
+    "pattern": "Am I…? · Is he / she / it…? · Are you / we / they…?",
+    "examples": [
+     "*Are you* ready?",
+     "*Is she* at home?",
+     "*Are* your parents here?"
+    ],
+    "trap": "По-русски вопрос задают голосом: «Вы учитель?». Но «You are a teacher?» звучит как удивление, а обычный вопрос: Are you a teacher? И не начинай с do: «Do you ready?»."
+   },
+   "notes": {
+    "tests": "Putting am, is or are first, before the subject, to ask a plain yes/no question, and choosing the form that matches the subject.",
+    "mistakes": [
+     {
+      "tag": "be-question-order",
+      "family": "word-order",
+      "owner": "a0-to-be-questions",
+      "what_ru": "Оставляет порядок слов утверждения и задаёт вопрос одной интонацией.",
+      "what_en": "Keeps statement word order and makes the question with the voice alone.",
+      "wrong": "Excuse me, you are a teacher here?",
+      "right": "Excuse me, are you a teacher here?",
+      "from_russian": "По-русски вопрос задают голосом, не меняя порядка слов: «Вы здесь учитель?»."
+     },
+     {
+      "tag": "do-for-be",
+      "family": "auxiliary-do",
+      "owner": "a0-to-be-negative",
+      "what_ru": "Начинает вопрос с do или does перед прилагательным, существительным или местом.",
+      "what_en": "Starts the question with do or does where am, is or are is needed.",
+      "wrong": "Do you ready?",
+      "right": "Are you ready?",
+      "from_russian": null
+     },
+     {
+      "tag": "is-for-are",
+      "family": "agreement",
+      "owner": "a0-this-these",
+      "what_ru": "Ставит is перед you, we, they или словом во множественном числе.",
+      "what_en": "Uses is before you, we, they or a plural noun.",
+      "wrong": "Is your parents at home?",
+      "right": "Are your parents at home?",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "do and does",
+      "tag": "do-for-be"
+     }
+    ],
+    "both_fine": [
+     "You ready? / Are you ready? (casual speech drops are)",
+     "You're a teacher? / So you're a teacher? (statement order with a rising voice checks what one already thinks or shows surprise; set be-question-order only in a plain first question such as Excuse me, ___ a teacher here?)"
+    ]
+   }
+  },
+  {
+   "id": "a0-question-words",
+   "level": "A0",
+   "order": 8,
+   "prerequisites": [
+    "a0-to-be-questions"
+   ],
+   "type": "grammar",
+   "title_ru": "Вопросы с what, where, who и how",
+   "title_en": "What, where, who and how with be",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Вопросительное слово ставят первым, за ним is или are, и только потом того, о ком спрашивают. «Как тебя зовут?» по-английски: What is your name?",
+    "pattern": "where / what / who / how + is / are + подлежащее",
+    "examples": [
+     "*Where is* he?",
+     "*What is* your name?",
+     "*How are* you?",
+     "*Who is* that man?"
+    ],
+    "trap": "«Где он?» тянет сказать «Where he?» или «Where he is?». Нужно Where is he? А имя спрашивают с what: не «How is your name?»."
+   },
+   "notes": {
+    "tests": "Putting the question word first, then is or are, then the subject, and asking for a name with what, not how.",
+    "mistakes": [
+     {
+      "tag": "wh-be-order",
+      "family": "word-order",
+      "owner": "a0-question-words",
+      "what_ru": "Ставит is или are после подлежащего, как в утверждении.",
+      "what_en": "Puts is or are after the subject, as in a statement.",
+      "wrong": "Where he is?",
+      "right": "Where is he?",
+      "from_russian": "В русском «Где он?» слова стоят как в утверждении, и is ставят туда же, где в He is here."
+     },
+     {
+      "tag": "be-omitted",
+      "family": "be",
+      "owner": "a0-to-be",
+      "what_ru": "Пропускает is или are после вопросительного слова.",
+      "what_en": "Leaves out is or are after the question word.",
+      "wrong": "Where he?",
+      "right": "Where is he?",
+      "from_russian": "В русском «Где он?» нет глагола «быть»."
+     },
+     {
+      "tag": "how-for-what",
+      "family": "word-choice",
+      "owner": "a0-question-words",
+      "slot": "name",
+      "what_ru": "Спрашивает имя через how.",
+      "what_en": "Asks for a name with how instead of what.",
+      "wrong": "How is your name?",
+      "right": "What is your name?",
+      "from_russian": "Русское «Как тебя зовут?» начинается с «как», и его переводят how."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "how for a name",
+      "tag": "how-for-what"
+     }
+    ],
+    "both_fine": [
+     "What's your name? / What is your name?",
+     "Where's Anna? / Where is Anna?"
+    ]
+   }
+  },
+  {
+   "id": "a0-please-thanks",
+   "level": "A0",
+   "order": 9,
+   "prerequisites": [],
+   "type": "set_phrases",
+   "title_ru": "Please, thank you и sorry",
+   "title_en": "Please, thank you and sorry",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Русское «пожалуйста» по-английски разное: please, когда просишь; You're welcome в ответ на thank you; Here you are, когда что-то даёшь. На sorry отвечают That's OK.",
+    "pattern": null,
+    "examples": [
+     "A coffee, *please*.",
+     "Thank you! *You're welcome.*",
+     "*Here you are.*",
+     "Sorry! *That's OK.*"
+    ],
+    "trap": "На «спасибо» тянет ответить «Please» или «For nothing» (от «не за что»). Нужно You're welcome."
+   },
+   "notes": {
+    "tests": "Choosing the reply to thank you (You're welcome), the words for handing something over (Here you are) and the reply to sorry (That's OK), where Russian uses one polite word for several of them or a word-for-word reply.",
+    "mistakes": [
+     {
+      "tag": "please-for-welcome",
+      "family": "word-choice",
+      "owner": "a0-please-thanks",
+      "what_ru": "Отвечает на спасибо словом please.",
+      "what_en": "Answers thank you with please.",
+      "wrong": "Thank you! Please.",
+      "right": "Thank you! You're welcome.",
+      "from_russian": "Русское «пожалуйста» значит и просьбу, и ответ на «спасибо»."
+     },
+     {
+      "tag": "for-nothing",
+      "family": "literal",
+      "owner": "a0-please-thanks",
+      "what_ru": "Отвечает на спасибо дословным «не за что»: For nothing.",
+      "what_en": "Answers thank you with For nothing, a word-for-word Russian reply.",
+      "wrong": "Thank you! For nothing.",
+      "right": "Thank you! You're welcome.",
+      "from_russian": "Это дословный перевод русского «Не за что»."
+     },
+     {
+      "tag": "be-omitted",
+      "family": "be",
+      "owner": "a0-to-be",
+      "what_ru": "Пропускает 're (are) в You're welcome.",
+      "what_en": "Leaves out 're (are) in You're welcome.",
+      "wrong": "Thank you! You welcome.",
+      "right": "Thank you! You're welcome.",
+      "from_russian": null
+     },
+     {
+      "tag": "please-when-handing",
+      "family": "word-choice",
+      "owner": "a0-please-thanks",
+      "slot": "handing",
+      "what_ru": "Говорит please, когда что-то даёт.",
+      "what_en": "Says please when handing something over, instead of Here you are.",
+      "wrong": "Your coffee. Please.",
+      "right": "Your coffee. Here you are.",
+      "from_russian": "Русское «пожалуйста» говорят и тогда, когда что-то протягивают."
+     },
+     {
+      "tag": "nothing-for-thats-ok",
+      "family": "literal",
+      "owner": "a0-please-thanks",
+      "slot": "sorry-reply",
+      "what_ru": "Отвечает на sorry словом nothing.",
+      "what_en": "Answers sorry with Nothing, a word-for-word Russian reply.",
+      "wrong": "Sorry! Nothing.",
+      "right": "Sorry! That's OK.",
+      "from_russian": "Это дословный перевод русского «Ничего» в ответ на извинение."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "please",
+      "tag": "please-for-welcome"
+     }
+    ],
+    "both_fine": [
+     "You're welcome. / No problem. / Not at all. / Sure. (American) as replies to thanks",
+     "Here you are. / Here you go.",
+     "That's OK. / That's all right. / No problem. / Don't worry. as replies to sorry",
+     "Sorry, … / Excuse me, … to get someone's attention (British English uses both)",
+     "It's nothing. / It was nothing. (to thanks for a favour) and Never mind. (to sorry, above all British) are right, so never wrong options"
+    ]
+   }
+  },
+  {
+   "id": "a0-possessive-adjectives",
+   "level": "A0",
+   "order": 10,
+   "prerequisites": [
+    "a0-pronouns-it"
+   ],
+   "type": "grammar",
+   "title_ru": "My, your, his, her: чьё это",
+   "title_en": "My, your, his and her",
+   "risk": "high",
+   "rule_card": {
+    "summary": "My, your, his, her, our, their показывают, чей предмет. Выбирают по хозяину: his, если хозяин мужчина, her, если женщина, their, если их несколько.",
+    "pattern": "I → my · you → your · he → his · she → her · we → our · they → their",
+    "examples": [
+     "Tom is with *his* sister.",
+     "Anna loves *her* job.",
+     "*Their* house is big."
+    ],
+    "trap": "Русское «свою» не говорит, чья сестра, и выбирают по предмету: «Tom is with her sister». А «его» путают с him: «him sister»."
+   },
+   "notes": {
+    "tests": "Choosing my, your, his, her, our or their by the owner, before a noun.",
+    "mistakes": [
+     {
+      "tag": "his-her-by-thing",
+      "family": "pronouns",
+      "owner": "a0-possessive-adjectives",
+      "what_ru": "Выбирает his или her по предмету, а не по хозяину.",
+      "what_en": "Chooses his or her by the thing owned, not by the owner.",
+      "wrong": "Tom is at home with her sister.",
+      "right": "Tom is at home with his sister.",
+      "from_russian": "Русские «свой» и «мой» меняются по предмету («со своей сестрой», «моя сестра»), и кажется, что сестре нужно her."
+     },
+     {
+      "tag": "him-for-his",
+      "family": "pronouns",
+      "owner": "a0-possessive-adjectives",
+      "what_ru": "Ставит him или them вместо his или their.",
+      "what_en": "Uses him or them instead of his or their before a noun.",
+      "wrong": "Tom is at home with him sister.",
+      "right": "Tom is at home with his sister.",
+      "from_russian": "Русское «его» значит и him, и his, а «их» значит и them, и their."
+     },
+     {
+      "tag": "possessive-omitted",
+      "family": "pronouns",
+      "owner": "a0-possessive-adjectives",
+      "what_ru": "Пропускает my, his, her там, где по-русски «свой» не говорят.",
+      "what_en": "Leaves out the possessive where Russian leaves it out.",
+      "wrong": "Tom is at home with sister.",
+      "right": "Tom is at home with his sister.",
+      "from_russian": "По-русски говорят «Том дома с сестрой» без «своей», и в английском слово теряется."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "him and them",
+      "tag": "him-for-his"
+     }
+    ],
+    "both_fine": [
+     "his or her for someone other than the subject when the context names that person (Tom and Anna are here. Tom is with her sister.): set his-her-by-thing only where the subject is the one person named"
+    ]
+   }
+  },
+  {
+   "id": "a0-from-country",
+   "level": "A0",
+   "order": 11,
+   "prerequisites": [
+    "a0-to-be"
+   ],
+   "type": "usage",
+   "title_ru": "Страны и национальности: from Russia, Russian",
+   "title_en": "Countries and nationalities: from Spain, Spanish",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "После from ставят страну: I am from Spain. После am, is, are без from ставят национальность: I am Spanish.",
+    "pattern": "I am from + страна · I am + национальность",
+    "examples": [
+     "I *am from* Russia.",
+     "I *am* Russian.",
+     "Marco *is from* Italy. He *is* Italian."
+    ],
+    "trap": "«Я из России» и «Я русский» смешивают: «I am Russia» или «I am from Russian». Страна идёт после from, национальность без него."
+   },
+   "notes": {
+    "tests": "Choosing a country after from and a nationality word after am, is or are without from.",
+    "mistakes": [
+     {
+      "tag": "country-after-be",
+      "family": "word-choice",
+      "owner": "a0-from-country",
+      "what_ru": "Ставит название страны после am, is без from.",
+      "what_en": "Puts a country's name after be with no from.",
+      "wrong": "I am Russia.",
+      "right": "I am Russian.",
+      "from_russian": null
+     },
+     {
+      "tag": "nationality-after-from",
+      "family": "word-choice",
+      "owner": "a0-from-country",
+      "what_ru": "Ставит национальность после from.",
+      "what_en": "Puts a nationality word after from.",
+      "wrong": "I am from Russian.",
+      "right": "I am from Russia.",
+      "from_russian": null
+     },
+     {
+      "tag": "be-omitted",
+      "family": "be",
+      "owner": "a0-to-be",
+      "what_ru": "Пропускает am, is или are перед from.",
+      "what_en": "Leaves out am, is or are before from.",
+      "wrong": "I from Russia.",
+      "right": "I am from Russia.",
+      "from_russian": "В русском «Я из России» нет глагола «быть»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the country's name after be",
+      "tag": "country-after-be"
+     },
+     {
+      "form": "the nationality word after from",
+      "tag": "nationality-after-from"
+     }
+    ],
+    "both_fine": [
+     "I'm Russian. / I'm from Russia.",
+     "I'm Russian. / I'm a Russian. (the second is less usual but correct)",
+     "Where are you from? / Where do you come from?"
+    ]
+   }
+  },
+  {
+   "id": "a0-be-age-feelings",
+   "level": "A0",
+   "order": 12,
+   "prerequisites": [
+    "a0-to-be"
+   ],
+   "type": "usage",
+   "title_ru": "Мне 20, мне холодно: be для возраста и состояний",
+   "title_en": "Be for age and feelings: I'm 20, I'm cold",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Возраст и состояния (холодно, жарко, голоден, устал) говорят через am, is, are: I am 20, I am cold.",
+    "pattern": "I am + возраст · I am + cold, hungry, tired",
+    "examples": [
+     "I *am* 20.",
+     "She *is* ten years old.",
+     "We *are* hungry.",
+     "*Are* you cold?"
+    ],
+    "trap": "«Мне 20 лет» и «Мне холодно» тянут к «I have 20 years» и «Me is cold». Говорят I am 20 и I am cold."
+   },
+   "notes": {
+    "tests": "Using I am, she is and so on for age and for states like cold, hot, hungry and tired.",
+    "mistakes": [
+     {
+      "tag": "have-for-age",
+      "family": "literal",
+      "owner": "a0-be-age-feelings",
+      "what_ru": "Говорит о возрасте через have и years.",
+      "what_en": "Gives age with have and years.",
+      "wrong": "I have 20 years.",
+      "right": "I am 20 years old.",
+      "from_russian": "Во фразе «Мне 20 лет» нет ни «я», ни глагола, и её собирают из знакомых слов: I, have, years."
+     },
+     {
+      "tag": "me-for-i",
+      "family": "pronouns",
+      "owner": "a0-be-age-feelings",
+      "what_ru": "Начинает с me, как русское «мне», вместо I am.",
+      "what_en": "Starts with me, as the Russian sentence starts with the word for to me, instead of I am.",
+      "wrong": "Me is cold.",
+      "right": "I am cold.",
+      "from_russian": "«Мне холодно» и «мне 20 лет» начинаются с «мне», и его переводят me."
+     },
+     {
+      "tag": "be-omitted",
+      "family": "be",
+      "owner": "a0-to-be",
+      "what_ru": "Пропускает am, is или are перед возрастом или состоянием.",
+      "what_en": "Leaves out am, is or are before an age or a state.",
+      "wrong": "I hungry.",
+      "right": "I am hungry.",
+      "from_russian": "В русском «Я голоден» нет глагола «быть»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "have with years",
+      "tag": "have-for-age"
+     }
+    ],
+    "both_fine": [
+     "I'm 20. / I'm 20 years old.",
+     "I'm cold. / I feel cold."
+    ]
+   }
+  },
+  {
+   "id": "a0-it-weather-time",
+   "level": "A0",
+   "order": 13,
+   "prerequisites": [
+    "a0-to-be"
+   ],
+   "type": "grammar",
+   "title_ru": "It как подлежащее: It's cold. It's late.",
+   "title_en": "It as the subject: It's cold. It's late.",
+   "risk": "high",
+   "rule_card": {
+    "summary": "О погоде, времени и расстоянии говорят через it is: It's cold. It's late. В русском тут нет подлежащего, а в английском без it нельзя.",
+    "pattern": "It is + cold / late / five o'clock / far",
+    "examples": [
+     "*It's* cold today.",
+     "*It's* five o'clock.",
+     "*It's* very late.",
+     "Is *it* far?"
+    ],
+    "trap": "«Холодно» и «Здесь холодно» тянут к «Is cold» и «Here is cold». Нужно It's cold и It's cold here."
+   },
+   "notes": {
+    "tests": "Putting it as the subject, with is, in sentences about the weather, the time and distance.",
+    "mistakes": [
+     {
+      "tag": "it-left-out",
+      "family": "pronouns",
+      "owner": "a0-pronouns-it",
+      "what_ru": "Начинает с is без it.",
+      "what_en": "Leaves out it and starts the sentence with is.",
+      "wrong": "Is cold today.",
+      "right": "It is cold today.",
+      "from_russian": "В русском «Сегодня холодно» нет подлежащего."
+     },
+     {
+      "tag": "adverb-as-subject",
+      "family": "literal",
+      "owner": "a0-it-weather-time",
+      "what_ru": "Ставит here или now на место подлежащего вместо it.",
+      "what_en": "Puts here or now in the subject's place instead of it.",
+      "wrong": "Here is cold.",
+      "right": "It is cold here.",
+      "from_russian": "«Здесь холодно» и «Сейчас пять часов» начинаются со слова места или времени, и его делают подлежащим."
+     },
+     {
+      "tag": "be-omitted",
+      "family": "be",
+      "owner": "a0-to-be",
+      "what_ru": "Пропускает is после it.",
+      "what_en": "Leaves out is after it.",
+      "wrong": "It cold today.",
+      "right": "It is cold today.",
+      "from_russian": "В русском настоящем времени глагол «быть» не говорят."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "here or now as the subject",
+      "tag": "adverb-as-subject"
+     }
+    ],
+    "both_fine": [
+     "It's Monday today. / Today is Monday.",
+     "It's cold today. / Today is cold.",
+     "It's five. / It's five o'clock.",
+     "Here is fine. / Here is good. (choosing a place, here is the subject): build adverb-as-subject only on weather and time words such as cold, hot, late"
+    ]
+   }
+  },
+  {
+   "id": "a0-have",
+   "level": "A0",
+   "order": 14,
+   "prerequisites": [
+    "a0-pronouns-it"
+   ],
+   "type": "grammar",
+   "title_ru": "Have и has: у меня есть",
+   "title_en": "Have and has: I have a car",
+   "risk": "high",
+   "rule_card": {
+    "summary": "«У меня есть» по-английски I have: тот, у кого есть, стоит первым. После he, she, it нужна форма has.",
+    "pattern": "I / you / we / they have · he / she / it has",
+    "examples": [
+     "I *have* a car.",
+     "She *has* two cats.",
+     "We *have* a big flat."
+    ],
+    "trap": "После he и she забывают has: «He have a dog». И am перед have не ставят: «I am have a car» так не говорят."
+   },
+   "notes": {
+    "tests": "Using have or has to say what someone owns, with has after he, she, it or one person's name.",
+    "mistakes": [
+     {
+      "tag": "have-for-has",
+      "family": "agreement",
+      "owner": "a0-have",
+      "what_ru": "Ставит have после he, she, it или имени одного человека.",
+      "what_en": "Uses have after he, she, it or one person's name.",
+      "wrong": "He have a dog.",
+      "right": "He has a dog.",
+      "from_russian": "Русское «есть» одно для всех: «у меня есть», «у него есть», и особая форма не нужна."
+     },
+     {
+      "tag": "be-with-have",
+      "family": "be",
+      "owner": "a0-have",
+      "what_ru": "Ставит am, is или are перед have.",
+      "what_en": "Puts am, is or are before have.",
+      "wrong": "I am have a car.",
+      "right": "I have a car.",
+      "from_russian": null
+     },
+     {
+      "tag": "no-article",
+      "family": "articles",
+      "owner": "a0-a-an",
+      "slot": "article",
+      "what_ru": "Пропускает a перед предметом после have.",
+      "what_en": "Leaves out a before a singular noun after have.",
+      "wrong": "I have car.",
+      "right": "I have a car.",
+      "from_russian": "В русском артиклей нет: «У меня есть машина»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "have after he or she",
+      "tag": "have-for-has"
+     }
+    ],
+    "both_fine": [
+     "I have a car. / I've got a car.",
+     "She has a cat. / She's got a cat."
+    ]
+   }
+  },
+  {
+   "id": "a0-place-prepositions",
+   "level": "A0",
+   "order": 15,
+   "prerequisites": [],
+   "type": "grammar",
+   "title_ru": "In, on, under, next to: где предмет",
+   "title_en": "In, on, under and next to",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "In значит «внутри», on «на поверхности», under «под», next to «рядом», near «недалеко». Русское «на» не всегда on: на фото по-английски in the photo.",
+    "pattern": "in · on · under · next to · near",
+    "examples": [
+     "The cat is *in* the box.",
+     "My phone is *on* the table.",
+     "Who is *in* the photo?",
+     "The bank is *near* my house."
+    ],
+    "trap": "«На фото», «на картинке», «на небе» тянут к on, а нужно in: in the photo, in the sky. И «недалеко от» не даёт from: near my house."
+   },
+   "notes": {
+    "tests": "Choosing in, on, under, next to or near for where a thing is, above all in, not on or at, for what is in a photo, a picture or the sky, and near with no from.",
+    "mistakes": [
+     {
+      "tag": "on-for-in-place",
+      "family": "prepositions",
+      "owner": "a0-place-prepositions",
+      "what_ru": "Ставит on там, где по-русски «на», а по-английски in: in the photo, in the sky.",
+      "what_en": "Uses on where Russian says on but English has in (in the photo, in the sky).",
+      "wrong": "My mom is on the photo.",
+      "right": "My mom is in the photo.",
+      "from_russian": "По-русски «на фото», «на картинке», «на небе», и «на» переводят on."
+     },
+     {
+      "tag": "at-for-in-place",
+      "family": "prepositions",
+      "owner": "a0-place-prepositions",
+      "what_ru": "Ставит at вместо in: at the photo, at the picture.",
+      "what_en": "Uses at instead of in for what is in a photo or a picture.",
+      "wrong": "My mom is at the photo.",
+      "right": "My mom is in the photo.",
+      "from_russian": null
+     },
+     {
+      "tag": "be-omitted",
+      "family": "be",
+      "owner": "a0-to-be",
+      "what_ru": "Пропускает is или are перед предлогом места.",
+      "what_en": "Leaves out is or are before a place.",
+      "wrong": "My mom in the photo.",
+      "right": "My mom is in the photo.",
+      "from_russian": "В русском «Мама на фото» нет глагола «быть»."
+     },
+     {
+      "tag": "near-from",
+      "family": "prepositions",
+      "owner": "a0-place-prepositions",
+      "slot": "near",
+      "what_ru": "Ставит from после near.",
+      "what_en": "Puts from after near.",
+      "wrong": "The bank is near from my house.",
+      "right": "The bank is near my house.",
+      "from_russian": "Русское «недалеко от дома» переводят по словам, и «от» становится from."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "on",
+      "tag": "on-for-in-place"
+     },
+     {
+      "form": "at",
+      "tag": "at-for-in-place"
+     }
+    ],
+    "both_fine": [
+     "in the street / on the street",
+     "on the chair / in the chair (an armchair)",
+     "near my house / near to my house / close to my house"
+    ]
+   }
+  },
+  {
+   "id": "a0-imperative",
+   "level": "A0",
+   "order": 16,
+   "prerequisites": [],
+   "type": "grammar",
+   "title_ru": "Просьбы и команды: Sit down! Don't run!",
+   "title_en": "Imperatives: Sit down! Don't run!",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Просьба или команда начинается с глагола: Sit down! Запрет начинается с don't: Don't run! Перед прилагательным нужен be: Don't be late!",
+    "pattern": "глагол… · don't + глагол… · don't be + прилагательное",
+    "examples": [
+     "*Sit down*, please.",
+     "*Don't run*!",
+     "*Don't be* late!",
+     "*Open* the window."
+    ],
+    "trap": "«Не бегай!» тянет сказать «Not run!». Нужно Don't run! А «Не опаздывай!» это Don't be late!, не «Don't late!»."
+   },
+   "notes": {
+    "tests": "Using don't with the base form to tell someone not to do something, and don't be before an adjective.",
+    "mistakes": [
+     {
+      "tag": "not-for-dont",
+      "family": "auxiliary-do",
+      "owner": "a0-imperative",
+      "what_ru": "Начинает запрет с not вместо don't.",
+      "what_en": "Starts a negative order with not instead of don't.",
+      "wrong": "Not run!",
+      "right": "Don't run!",
+      "from_russian": "В «Не бегай!» есть только «не», и его переводят not."
+     },
+     {
+      "tag": "no-for-dont",
+      "family": "auxiliary-do",
+      "owner": "a0-imperative",
+      "what_ru": "Начинает запрет с no вместо don't.",
+      "what_en": "Starts a negative order with no instead of don't.",
+      "wrong": "No run!",
+      "right": "Don't run!",
+      "from_russian": null
+     },
+     {
+      "tag": "be-omitted",
+      "family": "be",
+      "owner": "a0-to-be",
+      "what_ru": "Пропускает be после don't перед прилагательным.",
+      "what_en": "Leaves out be after don't before an adjective.",
+      "wrong": "Don't late!",
+      "right": "Don't be late!",
+      "from_russian": "«Не опаздывай», «Не бойся» по-русски глаголы, и be в английском кажется лишним."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "not",
+      "tag": "not-for-dont"
+     }
+    ],
+    "both_fine": [
+     "Don't run! / Do not run!",
+     "Sit down, please. / Please sit down.",
+     "No running! (a sign uses no + -ing) / Don't run!",
+     "Be quiet! / Quiet!"
+    ]
+   }
+  },
+  {
+   "id": "a0-can",
+   "level": "A0",
+   "order": 17,
+   "prerequisites": [
+    "a0-to-be-questions"
+   ],
+   "type": "grammar",
+   "title_ru": "Can: умею и могу",
+   "title_en": "Can: I can swim",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Can значит «могу» и «умею». После can сразу идёт глагол, без to, и can для всех одинаково. Вопрос: Can you…?, отрицание: can't.",
+    "pattern": "can / can't + глагол · Can you + глагол?",
+    "examples": [
+     "I *can swim*.",
+     "She *can't drive*.",
+     "*Can* you *help* me?"
+    ],
+    "trap": "«Я умею плавать» тянет к «I can to swim», а вопрос к «Do you can swim?». После can нет ни to, ни do."
+   },
+   "notes": {
+    "tests": "Using can or can't with the bare verb, with no to and no do.",
+    "mistakes": [
+     {
+      "tag": "can-with-to",
+      "family": "modals",
+      "owner": "a0-can",
+      "what_ru": "Ставит to после can.",
+      "what_en": "Puts to after can.",
+      "wrong": "I can to swim.",
+      "right": "I can swim.",
+      "from_russian": "«Умею плавать»: «плавать» — неопределённая форма, а её учат вместе с to."
+     },
+     {
+      "tag": "do-with-can",
+      "family": "auxiliary-do",
+      "owner": "a0-can",
+      "what_ru": "Строит вопрос или отрицание с can через do или does.",
+      "what_en": "Uses do or does with can in a question or a negative.",
+      "wrong": "Do you can swim?",
+      "right": "Can you swim?",
+      "from_russian": null
+     },
+     {
+      "tag": "not-before-can",
+      "family": "word-order",
+      "owner": "a0-can",
+      "what_ru": "Ставит not перед can вместо can't.",
+      "what_en": "Puts not before can instead of using can't.",
+      "wrong": "I not can swim.",
+      "right": "I can't swim.",
+      "from_russian": "В «Я не умею плавать» «не» стоит перед глаголом, и not ставят перед can."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "to before the verb",
+      "tag": "can-with-to"
+     },
+     {
+      "form": "do or does",
+      "tag": "do-with-can"
+     }
+    ],
+    "both_fine": [
+     "can't / cannot",
+     "Can I …? / May I …? to ask for permission"
+    ]
+   }
+  }
+ ]
+}
