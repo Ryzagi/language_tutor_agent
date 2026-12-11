@@ -45,7 +45,9 @@ NOWHERE = f"postgresql://coach_owner:{PASSWORD}@127.0.0.1:1/never"  # local, and
 NO_LIMIT = "no --max-usd and no --max-tokens: only the OpenAI project's own limit stops this run"
 RIGHT = "walks"  # the right option of every fill_gap draft of ``draft_for``
 NAMES = ("Anna", "Boris", "Clara", "Denis", "Elena", "Fedor")  # each sets a draft in a sentence of its own
-CALLS = 8  # the calls of an attempt accepted at a B1 fill_gap order: write, 2 solves, 3 pairwise, explain, safety
+CALLS = (
+    9  # the calls of an attempt accepted at a B1 fill_gap order: write, sense, 2 solves, 3 pairwise, explain, safety
+)
 # A call of a client the tests build costs USAGE at its model's price: 0.001 USD at MODEL, 0.0003 at SECOND.
 
 
@@ -406,6 +408,7 @@ async def test_a_run_without_a_limit_says_so_and_runs(pool, info, tmp_path, caps
     assert ran.err.splitlines()[0] == NO_LIMIT
     assert await spend(pool) == {
         ("write", MODEL): 2,
+        ("sense", MODEL): 2,
         ("solve", MODEL): 4,
         ("pairwise", MODEL): 6,
         ("explain", MODEL): 2,
@@ -575,9 +578,9 @@ async def test_the_second_checker_spends_what_is_left_of_the_limit(pool, info, t
     assert await rows(pool, "select id from coach.recheck") == []
 
 
-@pytest.mark.parametrize(("limit", "calls"), [("1300", 1), ("1200", 0), ("1100", 0)], ids=["some", "none", "below"])
+@pytest.mark.parametrize(("limit", "calls"), [("1450", 1), ("1350", 0), ("1250", 0)], ids=["some", "none", "below"])
 async def test_the_second_checker_gets_what_is_left_of_the_tokens(pool, info, tmp_path, capsys, limit, calls):
-    # The run's eight calls use 1200 tokens, its last one started at 1050, under each limit: the second checker has 100
+    # The run's nine calls use 1350 tokens, its last one started at 1200, under each limit: the second checker has 100
     # tokens left, none, or less than none. One of its calls uses 150, so it makes one call or none and stops; with a
     # limit of its own it would have made both of its exercise's.
     clients = Clients(drafts(info)[:1])

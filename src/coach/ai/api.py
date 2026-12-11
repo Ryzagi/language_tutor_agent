@@ -18,7 +18,9 @@ class Step(StrEnum):
 
     DRAFT = "draft"
     AUDIT = "audit"
+    SCREEN = "screen"  # an own topic, before its first order: may exercises be set in it
     WRITE = "write"
+    SENSE = "sense"  # does the sentence make sense by itself, with nothing there only to force the answer
     SOLVE = "solve"
     PAIRWISE = "pairwise"
     EXPLAIN = "explain"

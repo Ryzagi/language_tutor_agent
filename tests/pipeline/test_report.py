@@ -15,13 +15,14 @@ from coach.ai.api import AiOutOfQuota, AiRefused, Step, Usage
 from coach.ai.meter import Meter, Spend
 from coach.ai.prices import cost_usd
 from coach.content.model import Content, Doubt, ExerciseKind
+from coach.content.topics import topic_key
 from coach.engine.levels import Level
 from coach.pipeline.candidate import CandidateDraft, to_exercise
 from coach.pipeline.checks import Pick, Verdict, blind_solve
 from coach.pipeline.pilot import BUDGET, FINISHED, QUOTA, second_check
-from coach.pipeline.report import KindLine, Report, ThemeLine, build_report, render_text, to_json
+from coach.pipeline.report import InterestLine, KindLine, Report, ThemeLine, build_report, render_text, to_json
 from coach.pipeline.run import Attempt
-from coach.pipeline.writer import REFUSED
+from coach.pipeline.writer import REFUSED, UNFIT
 from coach.store.content import get_exercise
 from coach.store.db import Pool
 from coach.store.notes import set_doubts, set_notes
@@ -43,8 +44,27 @@ THEME = "b1-present-perfect"  # B1: an order has four options
 FIRST = "gpt-5.4"  # the run's own checker
 SECOND = "gpt-5.4-mini"  # the second checker
 RIGHT = "walks"  # the right option of every fill_gap draft of ``draft_for``
-CHECKS = ("solve", "pairwise", "explain", "safety")
+CHECKS = ("sense", "solve", "pairwise", "explain", "safety")
 PASSED = tuple(Verdict(check, True, "", Usage()) for check in CHECKS)
+# the keys of the pilot's JSON report, as they were before reports could be built by interest
+PILOT_JSON = [
+    "run",
+    "write_effort",
+    "themes",
+    "kinds",
+    "steps",
+    "tokens",
+    "cost",
+    "total_cost",
+    "notes_cost",
+    "second_cost",
+    "second_tokens",
+    "writing_cost",
+    "cost_per_accepted",
+    "second_model",
+    "second_checked",
+    "second_disagreed",
+]
 DOUBT = Doubt("right-right", "ps-for-pp: right", "It may sound unnatural.")
 LONG_DASHES = ("—", "–")
 UPPER = "Cached input tokens are counted at the full input price, so the costs shown are an upper estimate."
@@ -56,12 +76,15 @@ def clock() -> datetime:
 
 def attempt(number: int, draft: CandidateDraft, how: str) -> Attempt:
     """Attempt ``number`` at an order, as the run stores it, written ``how``: "accepted"; "refused", the writer refused;
-    "free:<code>+<code>", the free checks found these faults; "lost", accepted but its sentence taken by another order
-    meanwhile; "<check>", that paid check failed; "<check> refused", that paid check refused."""
+    "unfit", the writer answered that the topic does not fit; "free:<code>+<code>", the free checks found these faults;
+    "lost", accepted but its sentence taken by another order meanwhile; "<check>", that paid check failed; "<check>
+    refused", that paid check refused."""
     if how == "accepted":
         return Attempt(number, draft, (), PASSED, Usage(), True)
     if how == "refused":
         return Attempt(number, None, (REFUSED,), (), Usage(), False)
+    if how == "unfit":
+        return Attempt(number, draft.model_copy(update={"unfit": "No natural sentence."}), (UNFIT,), (), Usage(), False)
     if how.startswith("free:"):
         return Attempt(number, draft, tuple(how.removeprefix("free:").split("+")), (), Usage(), False)
     if how == "lost":
@@ -87,12 +110,14 @@ async def given_order(
     run: str = RUN,
     name: str = "She",
     kind: ExerciseKind = ExerciseKind.FILL_GAP,
+    interest: str = "general",
 ) -> Given:
-    """An order of ``run`` on ``theme_id`` for an exercise of ``kind``, stored with ``attempts`` (see ``attempt``), its
-    draft set in a sentence about ``name``: closed as done with its exercise in stock when the last attempt is
-    accepted, as flagged when ``flagged``, and left open otherwise."""
+    """An order of ``run`` on ``theme_id`` for an exercise of ``kind`` in ``interest``, stored with ``attempts`` (see
+    ``attempt``), its draft set in a sentence about ``name``: closed as done with its exercise in stock when the last
+    attempt is accepted, as flagged when ``flagged``, as unfit, the way the night closes it, when the last attempt is
+    "unfit", and left open otherwise."""
     info = info_with_notes(content, theme_id)
-    order = order_for(info, kind)
+    order = order_for(info, kind, interest=interest)
     draft = draft_for(order, info)
     draft = draft.model_copy(
         update={field: getattr(draft, field).replace("She", name, 1) for field in ("sentence", "full_sentence")}
@@ -110,6 +135,8 @@ async def given_order(
             await close_order(conn, stored.id, exercise_id)
         elif flagged:
             await close_order(conn, stored.id, None)
+        elif attempts[-1:] == ("unfit",):
+            await conn.execute("update coach.write_order set status = 'unfit' where id = %s", (stored.id,))
     return Given(stored.id, key, exercise_id)
 
 
@@ -156,6 +183,64 @@ async def test_refusals_lost_sentences_and_every_free_fault_are_counted(pool, co
     # in the order an attempt meets them: the free checks' codes in their own order, the paid checks, refusals
     assert list(line.failures) == ["free:dash", "free:length", "free:duplicate", "safety", "refused"]
     assert (line.notes, line.doubts) == (False, 0)
+
+
+async def test_a_failed_sense_check_and_an_unfit_answer_are_counted_and_an_unfit_order_counts_as_flagged(pool, content):
+    await given_order(pool, content, THEME, "sense", "accepted")
+    await given_order(pool, content, THEME, "free:dash", "unfit", name="Anna")
+    await given_order(pool, content, THEME, "sense refused", "solve", flagged=True, name="Boris")
+    report = await report_of(pool)
+    [line] = report.themes
+    assert (line.orders, line.accepted, line.flagged, line.open, line.attempts) == (3, 1, 2, 0, 6)
+    assert line.failures == {"free:dash": 1, "sense": 1, "solve": 1, "refused": 1, "unfit": 1}
+    assert list(line.failures) == [
+        "free:dash",
+        "sense",
+        "solve",
+        "refused",
+        "unfit",
+    ]  # the sense check before the solve
+    [kind] = report.kinds
+    assert (kind.flagged, kind.failures) == (2, line.failures)
+
+
+async def test_the_report_by_interest_has_a_line_for_each_interest_and_only_when_asked_for(pool, content):
+    dota = topic_key("Dota 2")
+    assert dota is not None
+    await given_order(pool, content, THEME, "accepted", interest="lol")
+    await given_order(pool, content, THEME, "sense", interest=dota, name="Anna")  # still open
+    await given_order(pool, content, THEME, "unfit", interest=dota, name="Boris")
+    await given_order(pool, content, THEME, "solve", "accepted", name="Clara")
+    await given_order(pool, content, THEME, "accepted", interest=dota, run="pilot-0", name="Denis")  # another run's
+    plain = await report_of(pool)
+    async with pool.connection() as conn:
+        by = await build_report(conn, RUN, by_interest=True)
+    assert plain.interests == () and replace(by, interests=()) == plain
+    assert by.interests == (  # the built-in interests in the order of INTERESTS, then the own topics' keys
+        InterestLine("general", orders=1, accepted=1, flagged=0, open=0, attempts=2, failures={"solve": 1}),
+        InterestLine("lol", orders=1, accepted=1, flagged=0, open=0, attempts=1, failures={}),
+        InterestLine(dota, orders=2, accepted=0, flagged=1, open=1, attempts=2, failures={"sense": 1, "unfit": 1}),
+    )
+    text = render_text(by)
+    assert "Interests, over all the themes (an own topic by its key):" in text
+    assert any(line.startswith(dota) and line.endswith("sense 1, unfit 1") for line in text.splitlines())
+    assert "Interests" not in render_text(plain)
+    data = json.loads(json.dumps(to_json(by)))
+    assert list(data) == [*PILOT_JSON[:4], "interests", *PILOT_JSON[4:]]
+    assert data["interests"][2] == {
+        "interest": dota,
+        "orders": 2,
+        "accepted": 0,
+        "flagged": 1,
+        "open": 1,
+        "attempts": 2,
+        "failures": {"sense": 1, "unfit": 1},
+    }
+    assert {name: value for name, value in data.items() if name != "interests"} == to_json(plain)
+
+
+def test_the_pilot_s_json_keeps_its_shape():
+    assert list(to_json(HAND)) == PILOT_JSON  # no "interests": the pilot's report is not built by interest
 
 
 async def test_the_report_counts_orders_attempts_and_failures_by_kind(pool, content):

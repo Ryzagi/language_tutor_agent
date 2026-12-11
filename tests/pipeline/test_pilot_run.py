@@ -27,11 +27,12 @@ from coach.pipeline.checks import Fit, Flags, Pick, Safe
 from coach.pipeline.notes import ContrastDraft, MistakeDraft, NotesDraft
 from coach.pipeline.pilot import AUDIT_REFUSED, BUDGET, FINISHED, QUOTA, PilotPlan, run_pilot
 from coach.pipeline.settle import REVISIONS, UNSETTLED
+from coach.pipeline.writer import shown_draft
 from coach.store.content import get_exercise, load_content, replace_content
 from coach.store.db import Conn, Pool, open_pool
 from coach.store.notes import MISTAKES, set_doubts, set_notes
 from coach.store.pipeline import StoredOrder, open_orders, run_orders
-from tests.pipeline.fake_ai import USAGE, AnsweringAi, Call, ScriptedAi
+from tests.pipeline.fake_ai import SENSIBLE, USAGE, AnsweringAi, Call, ScriptedAi
 from tests.pipeline.samples import draft_for, info_with_notes, notes_for, order_for
 from tests.shell.conftest import FIXTURE_PER_THEME, T0, TEMPLATE, admin
 
@@ -44,9 +45,10 @@ RUN = "pilot-1"
 LOGGER = "coach.pipeline.pilot"
 RIGHT = "walks"  # the right option of every fill_gap draft of ``draft_for``
 NAMES = ("Anna", "Boris", "Clara", "Denis")  # each sets a draft in a sentence of its own
-CHECKS = (Step.SOLVE, Step.PAIRWISE, Step.EXPLAIN, Step.SAFETY)
+CHECKS = (Step.SENSE, Step.SOLVE, Step.PAIRWISE, Step.EXPLAIN, Step.SAFETY)
 PASSING = [  # the calls of an attempt accepted at a B1 fill_gap order
     Step.WRITE,
+    Step.SENSE,
     Step.SOLVE,
     Step.SOLVE,
     Step.PAIRWISE,
@@ -68,8 +70,10 @@ def plan(**changes: Any) -> PilotPlan:
 
 def fair(call: Call) -> BaseModel:
     """A fair checker's answer to ``call``, a check of a draft whose right option is ``RIGHT``: the solver picks it
-    wherever the prompt shows it, the pairwise judge names its side, and the explanation and safety checkers find
+    wherever the prompt shows it, the pairwise judge names its side, and the sense, explanation and safety checkers find
     nothing wrong."""
+    if call.step is Step.SENSE:
+        return SENSIBLE
     if call.step is Step.SOLVE:
         shown = re.findall(r"^(\d+)\. (.+)$", call.prompt, flags=re.MULTILINE)
         [number] = [int(number) for number, text in shown if text == RIGHT]
@@ -772,6 +776,21 @@ async def test_a_stopped_run_continued_does_what_an_unstopped_one_does_on_a_fres
     assert stocks[0] == stocks[1] and len(stocks[0]) == 2  # the same keys, and the options mixed the same way
 
 
+async def test_an_unfit_answer_flags_the_pilot_s_order_after_the_writer_s_call_alone(pool, monkeypatch):
+    """The writer is told to answer unfit only for a learner's own topic, which the pilot never orders; if it does all
+    the same, the order ends there, with no check paid for, and the pilot closes it as flagged."""
+    info = await given_notes(pool)
+    known_orders(monkeypatch)
+    [draft] = drafts(info, 1)
+    ai = Fair()
+    ai.push(Step.WRITE, draft.model_copy(update={"unfit": "No natural sentence fits."}))
+    assert await run_pilot(pool, ai, plan(per_theme=1), clock) == FINISHED
+    assert steps(ai) == [Step.WRITE]
+    [stored] = await orders(pool)
+    assert (stored.status, stored.attempts) == ("flagged", 1)
+    assert [(row["faults"], row["accepted"]) for row in await attempts(pool, stored.id)] == [(["unfit"], False)]
+
+
 @pytest.mark.parametrize("third_good, status", [(True, "done"), (False, "flagged")])
 async def test_an_order_that_failed_twice_before_gets_one_more_attempt(pool, monkeypatch, third_good, status):
     info = await given_notes(pool)
@@ -788,7 +807,7 @@ async def test_an_order_that_failed_twice_before_gets_one_more_attempt(pool, mon
     assert steps(again) == (PASSING if third_good else [Step.WRITE])
     # the third attempt is told what its last stored attempt taught, as the one the quota cut off was told
     assert written(again)[0] == written(ai)[-1]
-    assert two_right(draft).model_dump_json() in written(again)[0] and "- one-right: " in written(again)[0]
+    assert shown_draft(two_right(draft)) in written(again)[0] and "- one-right: " in written(again)[0]
     [after] = await orders(pool)
     assert (after.status, after.attempts) == (status, 3)
     assert [row["accepted"] for row in await attempts(pool, stored.id)] == [False, False, third_good]

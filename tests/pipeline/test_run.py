@@ -12,28 +12,32 @@ from coach.ai.meter import BudgetReached
 from coach.content.model import ExerciseKind, ThemeInfo
 from coach.pipeline.candidate import CandidateDraft, stock_key
 from coach.pipeline.checks import (
+    SENSE_INSTRUCTIONS,
     Fit,
     Flag,
     Flags,
     Pick,
     Safe,
+    Sense,
     Verdict,
     explain_prompt,
     pair_prompt,
     safety_prompt,
+    sense_prompt,
     solve_prompt,
 )
 from coach.pipeline.free_checks import DUPLICATE, faults
 from coach.pipeline.orders import Order
 from coach.pipeline.run import MAX_ATTEMPTS, Attempt, Lesson, Result, fulfil, lesson
-from coach.pipeline.writer import REFUSED, write_prompt
-from tests.pipeline.fake_ai import USAGE, ScriptedAi
+from coach.pipeline.writer import REFUSED, UNFIT, shown_draft, write_prompt
+from tests.pipeline.fake_ai import SENSIBLE, USAGE, ScriptedAi
 from tests.pipeline.samples import draft_for, info_with_notes, order_for
 
 THEME = "b1-present-perfect"  # B1: four options, so three pairwise calls
 SEEDS = range(20)
-CHECKS = ("solve", "pairwise", "explain", "safety")  # the paid checks, in the order an attempt runs them
+CHECKS = ("sense", "solve", "pairwise", "explain", "safety")  # the paid checks, in the order an attempt runs them
 CALLS = {  # a paid check -> the calls it makes on a four-option draft that passes it
+    "sense": [Step.SENSE],
     "solve": [Step.SOLVE] * 2,
     "pairwise": [Step.PAIRWISE] * 3,
     "explain": [Step.EXPLAIN],
@@ -103,6 +107,7 @@ def queue(ai: ScriptedAi, draft: CandidateDraft, failing: str | None = None, rep
     """Queue one attempt: ``draft``, then the answers that pass each check in turn up to ``failing``, whose first call
     gets ``reply``, and nothing after it."""
     passing: dict[str, list[BaseModel | Exception]] = {
+        "sense": [SENSIBLE],
         "solve": [FAIR, FAIR],
         "pairwise": [FAIR] * (len(draft.options) - 1),
         "explain": [Flags(flags=[], translation=None, gloss=None)],
@@ -126,6 +131,13 @@ def failure(check: str, draft: CandidateDraft) -> tuple[BaseModel, str]:
     """A first answer that fails ``check`` on ``draft`` whatever the seed, and the detail of the verdict it gives."""
     right, first_wrong = draft.options[0].text, draft.options[1].text
     return {
+        "sense": (
+            Sense(natural=True, forced=" but I'm in\n the menu now", why="It only rules out another option."),
+            (
+                '"but I\'m in the menu now" is there only to force the answer or to name the topic: It only rules out'
+                " another option."
+            ),
+        ),
         "solve": (Pick(choice=0, more_than_one_fits=False), "in the first order the solver found no option that fits"),
         "pairwise": (Fit(fits="both"), f'the judge said both "{right}" and "{first_wrong}" fit'),
         "explain": (
@@ -180,24 +192,28 @@ async def test_a_good_candidate_is_accepted_on_the_first_attempt(content):
     queue(ai, draft)
     result = await fulfil(ai, order, info, set(), seed=1)
     assert steps(ai) == PASSING
+    assert PASSING[:2] == [Step.WRITE, Step.SENSE]  # the sense check first, the cheapest of the paid checks
     verdicts = (
+        Verdict("sense", True, "", USAGE),
         Verdict("solve", True, "", billed(2)),
         Verdict("pairwise", True, "", billed(3)),
         Verdict("explain", True, "", USAGE),
         Verdict("safety", True, "", USAGE),
     )
-    assert result == Result(order, (Attempt(1, draft, (), verdicts, billed(8), True),), draft)
+    assert result == Result(order, (Attempt(1, draft, (), verdicts, billed(9), True),), draft)
+    assert not result.unfit
     assert written(ai) == [write_prompt(order, info)]  # no sentences to avoid and no feedback
+    assert (ai.calls[1].instructions, ai.calls[1].prompt) == (SENSE_INSTRUCTIONS, sense_prompt(order, draft))
     right, *wrong = [option.text for option in draft.options]
-    for call in ai.calls[1:3]:  # the solver is shown the draft's sentence and its options, mixed
+    for call in ai.calls[2:4]:  # the solver is shown the draft's sentence and its options, mixed
         texts = [text for _number, text in shown(call.prompt)]
         assert call.prompt == solve_prompt(order.kind, draft.sentence, texts)
         assert sorted(texts) == sorted([right, *wrong])
-    for call, other in zip(ai.calls[3:6], wrong, strict=True):  # the right option against each wrong one in turn
+    for call, other in zip(ai.calls[4:7], wrong, strict=True):  # the right option against each wrong one in turn
         sides = (pair_prompt(order.kind, draft.sentence, a, b) for a, b in ((right, other), (other, right)))
         assert call.prompt in set(sides)
-    assert ai.calls[6].prompt == explain_prompt(order, draft, info)
-    assert ai.calls[7].prompt == safety_prompt(order, draft)
+    assert ai.calls[7].prompt == explain_prompt(order, draft, info)
+    assert ai.calls[8].prompt == safety_prompt(order, draft)
 
 
 async def test_a_free_fault_costs_no_check_and_goes_back_to_the_writer(content):
@@ -226,14 +242,16 @@ async def test_a_failed_solve_stops_the_attempt_before_the_pairwise_check(conten
     picks = SOLVE_FAILURES[when]
     info, order, draft, ai = sample(content)
     ai.push(Step.WRITE, draft)
+    ai.push(Step.SENSE, SENSIBLE)
     ai.push(Step.SOLVE, *picks)
     queue(ai, draft)
     result = await fulfil(ai, order, info, set(), seed=1)
-    assert steps(ai) == [Step.WRITE, *[Step.SOLVE] * len(picks), *PASSING]
+    assert steps(ai) == [Step.WRITE, Step.SENSE, *[Step.SOLVE] * len(picks), *PASSING]
     first = result.attempts[0]
-    [verdict] = first.verdicts
+    sensible, verdict = first.verdicts
+    assert sensible == Verdict("sense", True, "", USAGE)
     assert verdict.check == "solve" and not verdict.passed and verdict.usage == billed(len(picks))
-    assert first == Attempt(1, draft, (), (verdict,), billed(1 + len(picks)), False)
+    assert first == Attempt(1, draft, (), (sensible, verdict), billed(2 + len(picks)), False)
     assert result.attempts[1].accepted and result.draft == draft
 
 
@@ -271,7 +289,8 @@ async def test_three_failed_attempts_flag_the_order(content):
     assert steps(ai) == [Step.WRITE, *failing("solve"), *failing("safety")]
     # only the last failure goes back to the writer, with its draft, not the whole history
     assert written(ai)[2] == write_prompt(order, info, feedback=[failed("solve", solve_detail)], previous=draft)
-    assert "one-right" not in written(ai)[2] and two_right(draft).model_dump_json() not in written(ai)[2]
+    assert "one-right" not in written(ai)[2] and shown_draft(two_right(draft)) not in written(ai)[2]
+    assert shown_draft(two_right(draft)) in written(ai)[1]  # as the second attempt was shown it
 
 
 async def test_each_attempt_is_reported_before_the_next_starts(content):
@@ -538,7 +557,7 @@ async def test_each_attempt_mixes_the_options_its_own_way_resumed_or_not(content
         await fulfil(full, order, info, set(), seed=seed)
         made = len(failing("explain")) - 1  # the checks' calls of attempt 1
         first, second = checked(full)[:made], checked(full)[made:]
-        mixed += first[:5] != second[:5]  # the same draft, shown to the solver and the judge
+        mixed += first[1:6] != second[1:6]  # the same draft, shown to the solver and the judge after the sense check
         resumed = Checker(draft.options[0].text)  # attempt 2 alone, resumed: it is shown what it was shown above
         queue(resumed, draft)
         await fulfil(resumed, order, info, set(), seed=seed, done=1)
@@ -553,7 +572,7 @@ async def test_the_seed_decides_how_the_options_are_mixed(content):
         ai = Checker(draft.options[0].text)
         queue(ai, draft)
         await fulfil(ai, order, info, set(), seed=seed)
-        prompts.add(ai.calls[1].prompt)
+        prompts.add(ai.calls[2].prompt)  # the first solve, after the sense check
     assert len(prompts) > 1
 
 
@@ -564,6 +583,56 @@ async def test_an_order_the_notes_cannot_serve_is_refused_before_any_call(conten
     with pytest.raises(ValueError):
         await fulfil(ai, unknown, info, set(), seed=1, on_attempt=reports)
     assert ai.calls == [] and reports.seen == []
+
+
+def unfit(
+    draft: CandidateDraft, why: str = "The topic is a city's bus timetable, not something people talk in."
+) -> CandidateDraft:
+    """``draft`` as the writer answers when the order's topic does not fit: ``unfit`` holds the reason."""
+    return draft.model_copy(update={"unfit": why})
+
+
+@pytest.mark.parametrize("done", [0, 1, 2])
+async def test_an_unfit_answer_ends_the_order_with_one_writer_call_and_no_check(content, done):
+    info, order, draft, ai = sample(content)
+    answer = unfit(draft)
+    ai.push(Step.WRITE, answer)
+    queue(ai, draft)  # never asked: the order ends at the unfit answer
+    reports = Reports(ai)
+    result = await fulfil(ai, order, info, set(), seed=1, done=done, on_attempt=reports)
+    assert steps(ai) == [Step.WRITE]  # no free check could fail it into another attempt, and no paid check runs
+    assert result == Result(order, (Attempt(done + 1, answer, (UNFIT,), (), USAGE, False),), None, unfit=True)
+    assert reports.numbers == [done + 1]  # reported, so that it is stored before the order is closed
+    assert UNFIT == "unfit"
+
+
+async def test_an_unfit_answer_ends_the_order_even_with_a_draft_that_breaks_every_free_rule(content):
+    info, order, _draft, ai = sample(content)
+    empty = CandidateDraft(sentence="", full_sentence="", options=[], translation_ru=None, gloss=None, unfit="Unclear.")
+    assert faults(order, empty, info, set())  # the free checks would fault it: unfit is read before them
+    ai.push(Step.WRITE, empty)
+    result = await fulfil(ai, order, info, set(), seed=1)
+    assert result.unfit and [attempt.faults for attempt in result.attempts] == [(UNFIT,)]
+    assert steps(ai) == [Step.WRITE]
+
+
+@pytest.mark.parametrize("blank", ["", "  \n "])
+async def test_a_blank_unfit_is_no_answer_that_the_topic_does_not_fit(content, blank):
+    info, order, draft, ai = sample(content)
+    queue(ai, unfit(draft, blank))
+    result = await fulfil(ai, order, info, set(), seed=1)
+    assert steps(ai) == PASSING and result.attempts[0].accepted and not result.unfit
+
+
+async def test_a_sentence_the_sense_checker_finds_unnatural_fails_before_the_solve(content):
+    info, order, draft, ai = sample(content)
+    queue(ai, draft, "sense", Sense(natural=False, forced=None, why=" Nobody\n says this. "))
+    queue(ai, draft)
+    result = await fulfil(ai, order, info, set(), seed=1)
+    assert steps(ai) == [Step.WRITE, Step.SENSE, *PASSING]  # nothing after the failed sense check
+    detail = "the sentence does not make sense as it stands: Nobody says this."
+    assert result.attempts[0].verdicts == (Verdict("sense", False, detail, USAGE),)
+    assert f"- {failed('sense', detail)}" in written(ai)[1].splitlines()
 
 
 @pytest.mark.parametrize("done", [-1, -3])

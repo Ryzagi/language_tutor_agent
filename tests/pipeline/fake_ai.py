@@ -8,8 +8,10 @@ from dataclasses import dataclass
 from pydantic import BaseModel
 
 from coach.ai.api import Reply, Step, T, Usage
+from coach.pipeline.checks import Sense
 
 USAGE = Usage(100, 50)  # what every call of a ScriptedAi uses unless it is given another
+SENSIBLE = Sense(natural=True, forced=None, why="")  # the sense checker's answer to a sentence that makes sense
 
 
 @dataclass(frozen=True)
@@ -52,17 +54,22 @@ class ScriptedAi:
 
 class AnsweringAi:
     """An ``Ai`` for tests whose reply to each call is ``answer(call)``, so that calls made side by side get the same
-    replies in whatever order they come. A call gives way to the other tasks once before it is answered, as a call over
-    the network would, so calls made side by side interleave; nothing sleeps. An exception answered is raised, and a
-    reply that does not fit the schema asked for raises a ``TypeError``. Every call is recorded in ``calls``, a failed
-    one too."""
+    replies in whatever order they come; a SENSE call is answered ``sense`` instead, ``SENSIBLE`` by default, unless
+    ``sense`` is None. A call gives way to the other tasks once before it is answered, as a call over the network
+    would, so calls made side by side interleave; nothing sleeps. An exception answered is raised, and a reply that does
+    not fit the schema asked for raises a ``TypeError``. Every call is recorded in ``calls``, a failed one too."""
 
     def __init__(
-        self, answer: Callable[[Call], BaseModel | Exception], usage: Usage = USAGE, model: str = "gpt-5.4"
+        self,
+        answer: Callable[[Call], BaseModel | Exception],
+        usage: Usage = USAGE,
+        model: str = "gpt-5.4",
+        sense: BaseModel | Exception | None = SENSIBLE,
     ) -> None:
         self.answer = answer
         self.usage = usage
         self.model = model
+        self.sense = sense
         self.calls: list[Call] = []
 
     def model_for(self, step: Step) -> str:
@@ -72,7 +79,7 @@ class AnsweringAi:
         call = Call(step, instructions, prompt, schema)
         self.calls.append(call)
         await asyncio.sleep(0)
-        reply = self.answer(call)
+        reply = self.sense if step is Step.SENSE and self.sense is not None else self.answer(call)
         if isinstance(reply, Exception):
             raise reply
         if not isinstance(reply, schema):

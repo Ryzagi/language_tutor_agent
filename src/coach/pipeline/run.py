@@ -1,9 +1,10 @@
 """One order, through to an exercise or a flag. An attempt is the writer's candidate and the checks on it, in the order
-of their cost: the free checks, then the blind solve, the pairwise check, the explanation check and the safety check
-(§14 steps 3 to 7). The first failure ends the attempt, so nothing after it is paid for, and goes back to the writer
-of the next attempt with the draft that failed. An attempt is accepted only when every check has run and passed and
-the draft is claimed; an order whose attempts have all failed is flagged. A refusal is a failure, never a pass: a
-check that cannot give a verdict has failed."""
+of their cost: the free checks, then the sense check, the blind solve, the pairwise check, the explanation check and
+the safety check (§14 steps 3 to 7, with the sense check before them). The first failure ends the attempt, so nothing
+after it is paid for, and goes back to the writer of the next attempt with the draft that failed. An attempt is
+accepted only when every check has run and passed and the draft is claimed; an order whose attempts have all failed is
+flagged. A refusal is a failure, never a pass: a check that cannot give a verdict has failed. A writer that answers that
+the order's topic does not fit (``unfit``) ends the order at once, with no check: no other attempt is made."""
 
 import random
 from collections.abc import Awaitable, Callable, Collection, Sequence
@@ -13,10 +14,10 @@ from typing import NamedTuple
 from coach.ai.api import Ai, AiRefused, Usage
 from coach.content.model import ThemeInfo
 from coach.pipeline.candidate import CandidateDraft, stock_text
-from coach.pipeline.checks import Verdict, blind_solve, explanations, pairwise, safety
+from coach.pipeline.checks import Verdict, blind_solve, explanations, pairwise, safety, sense
 from coach.pipeline.free_checks import DUPLICATE, faults
 from coach.pipeline.orders import Order
-from coach.pipeline.writer import REFUSED, write
+from coach.pipeline.writer import REFUSED, UNFIT, write
 
 MAX_ATTEMPTS = 3  # §14: after 3 failed attempts for one order, the theme and kind are flagged
 IN_STOCK = "In stock already: "  # put before the exercise a duplicate repeats, as written, in the next writer's reasons
@@ -28,7 +29,7 @@ class Attempt:
 
     number: int  # counting from 1 over the order's whole life
     draft: CandidateDraft | None  # None when the writer refused
-    faults: tuple[str, ...]  # the free checks' codes, or ("refused",)
+    faults: tuple[str, ...]  # the free checks' codes, or ("refused",), or ("unfit",)
     verdicts: tuple[Verdict, ...]  # of the AI checks that ran, in order
     usage: Usage  # of the writer and every check of this attempt
     accepted: bool
@@ -41,6 +42,7 @@ class Result:
     order: Order
     attempts: tuple[Attempt, ...]  # the attempts made by this call
     draft: CandidateDraft | None  # the accepted draft; None when the order is flagged
+    unfit: bool = False  # the writer answered that the order's topic does not fit, which ended the order
 
 
 class Lesson(NamedTuple):
@@ -69,8 +71,10 @@ async def fulfil(
     ``done`` is the number of attempts the order already had: numbering goes on from ``done + 1``, and an order with
     none left makes no call. ``taken`` holds the ``stock_key`` of every exercise in stock, for the free checks'
     duplicate rule; every writer is given ``avoid``, the sentences already written that it is to repeat none of. An
-    attempt calls the writer, runs the free checks, then each paid check in turn (``blind_solve``, ``pairwise``,
-    ``explanations``, ``safety``), and ends at the first failure: free faults, a refusal or a failed verdict. The next
+    attempt calls the writer, runs the free checks, then each paid check in turn (``sense``, ``blind_solve``,
+    ``pairwise``, ``explanations``, ``safety``), and ends at the first failure: free faults, a refusal or a failed
+    verdict. A draft whose ``unfit`` holds more than spaces ends the order instead, before any check: its attempt fails
+    on ``UNFIT``, is reported, and ``Result.unfit`` is true; no other attempt is made. The next
     attempt's writer is told that failure alone, its ``lesson``: the failed draft, and the fault codes, ``REFUSED``, or
     a line naming the failed check and its detail. The first attempt's writer is told ``feedback`` and ``previous``,
     such as the ``lesson`` of the last attempt an order continued from a stored one had. The blind solve and the
@@ -98,6 +102,8 @@ async def fulfil(
             await on_attempt(attempt)
         if attempt.accepted:
             return Result(order, tuple(attempts), attempt.draft)
+        if attempt.faults == (UNFIT,):
+            return Result(order, tuple(attempts), None, unfit=True)
         told = lesson(order, attempt)
     return Result(order, tuple(attempts), None)
 
@@ -135,6 +141,8 @@ async def _attempt(
     except AiRefused as refusal:
         return Attempt(number, None, (REFUSED,), (), _billed(refusal), False)
     draft, usage = reply.parsed, reply.usage
+    if draft.unfit is not None and draft.unfit.strip():  # the writer says the topic does not fit: nothing to check
+        return Attempt(number, draft, (UNFIT,), (), usage, False)
     found = tuple(faults(order, draft, info, taken))
     if found:  # the paid checks rely on what the free ones hold, such as exactly one option marked right
         return Attempt(number, draft, found, (), usage, False)
@@ -157,13 +165,15 @@ def _paid_checks(
     ai: Ai, order: Order, info: ThemeInfo, draft: CandidateDraft, seeds: tuple[int, int]
 ) -> list[tuple[str, Callable[[], Awaitable[Verdict]]]]:
     """The paid checks of ``draft``, a draft that passed the free checks, in the order they run: each with the name its
-    verdict gives it, and a call that starts it, so that none is started before its turn. The blind solve and the
-    pairwise check see the sentence and the option texts alone; ``seeds`` mix their options."""
+    verdict gives it, and a call that starts it, so that none is started before its turn. The sense check comes first,
+    as the cheapest way to throw away a forced sentence. The blind solve and the pairwise check see the sentence and
+    the option texts alone; ``seeds`` mix their options."""
     solve_seed, pair_seed = seeds
     texts = [option.text for option in draft.options]
     [right] = [index for index, option in enumerate(draft.options) if option.right]
     wrong = [option.text for option in draft.options if not option.right]
     return [
+        ("sense", lambda: sense(ai, order, draft)),
         ("solve", lambda: blind_solve(ai, order.kind, draft.sentence, texts, right, solve_seed)),
         ("pairwise", lambda: pairwise(ai, order.kind, draft.sentence, texts[right], wrong, pair_seed)),
         ("explain", lambda: explanations(ai, order, draft, info)),

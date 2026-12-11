@@ -15,9 +15,9 @@ from types import MappingProxyType
 from typing import Any
 
 from coach.ai.api import Step, Usage
-from coach.content.model import Content, ExerciseKind, ThemeInfo
+from coach.content.model import INTERESTS, Content, ExerciseKind, ThemeInfo
 from coach.pipeline.free_checks import CODES
-from coach.pipeline.writer import REFUSED
+from coach.pipeline.writer import REFUSED, UNFIT
 from coach.store.content import load_content
 from coach.store.db import Conn
 from coach.store.pipeline import COST_STEP, OWN_STEPS, SOLVE_RECHECK
@@ -27,19 +27,21 @@ PER_ACCEPTED_STEP = Decimal("0.0001")  # the cost of one accepted exercise is ro
 UPPER_ESTIMATE = "Cached input tokens are counted at the full input price, so the costs shown are an upper estimate."
 NOTES_STEPS = frozenset({Step.DRAFT, Step.AUDIT})  # drafting, auditing and revising the themes' notes
 _FREE = "free:"  # put before a free check's fault code, where the failures are counted
-_PAID_CHECKS = ("solve", "pairwise", "explain", "safety")  # the checks' names, in the order an attempt meets them
-_FAILURES = (*(_FREE + code for code in CODES), *_PAID_CHECKS, REFUSED)  # the order failures are listed in
+# the checks' names, in the order an attempt meets them
+_PAID_CHECKS = ("sense", "solve", "pairwise", "explain", "safety")
+_FAILURES = (*(_FREE + code for code in CODES), *_PAID_CHECKS, REFUSED, UNFIT)  # the order failures are listed in
 _STEPS = tuple(step.value for step in Step)  # the order steps are listed in: that of a run
 _KINDS = tuple(kind.value for kind in ExerciseKind)  # the order kinds are listed in
 _OWN = frozenset(step.value for step in OWN_STEPS)
 _NOTES = frozenset(step.value for step in NOTES_STEPS)
+_CLOSED_EMPTY = ("flagged", "unfit")  # the statuses of an order closed without an exercise, counted as flagged
 
 _ORDERS = (
-    "select theme_id, kind, status, count(*) as orders from coach.write_order where run = %s"
-    " group by theme_id, kind, status"
+    "select theme_id, kind, interest, status, count(*) as orders from coach.write_order where run = %s"
+    " group by theme_id, kind, interest, status"
 )
 _ATTEMPTS = (
-    "select o.theme_id, o.kind, a.accepted, a.faults, a.verdicts from coach.write_attempt a"
+    "select o.theme_id, o.kind, o.interest, a.accepted, a.faults, a.verdicts from coach.write_attempt a"
     " join coach.write_order o on o.id = a.order_id where o.run = %s"
 )
 _SPEND = (
@@ -63,10 +65,11 @@ class ThemeLine:
     level: str  # the level's label
     orders: int
     accepted: int  # orders done: their exercise joined the stock
-    flagged: int  # orders closed without an exercise
+    flagged: int  # orders closed without an exercise: flagged, or ended by the writer's "unfit"
     open: int  # orders not finished yet
     attempts: int  # at all the theme's orders
-    failures: Mapping[str, int]  # "free:<code>", "solve", "pairwise", "explain", "safety", "refused" -> failed attempts
+    # "free:<code>", "sense", "solve", "pairwise", "explain", "safety", "refused", "unfit" -> failed attempts
+    failures: Mapping[str, int]
     doubts: int  # the audit's doubts about the theme's notes
     notes: bool  # the theme has writer notes
 
@@ -76,6 +79,20 @@ class KindLine:
     """What a run did on one kind of exercise, over all its themes: counted as a theme's line is."""
 
     kind: str  # the kind's value, such as "fill_gap"
+    orders: int
+    accepted: int
+    flagged: int
+    open: int
+    attempts: int
+    failures: Mapping[str, int]
+
+
+@dataclass(frozen=True)
+class InterestLine:
+    """What a run did in one interest, a built-in one or an own topic's key, over all its themes and kinds: counted as
+    a theme's line is."""
+
+    interest: str
     orders: int
     accepted: int
     flagged: int
@@ -101,19 +118,26 @@ class Report:
     second_checked: int
     second_disagreed: tuple[str, ...]  # the keys of the exercises the second model did not solve
     write_effort: str | None = None  # the writer's reasoning effort in the command that reports; None: not given
+    # one for each interest the run has orders in, built-in ones in the order of INTERESTS, then own topics' keys in
+    # alphabetical order; only when the report was asked for by interest
+    interests: tuple[InterestLine, ...] = ()
 
 
-async def build_report(conn: Conn, run: str, themes: Sequence[str] = (), write_effort: str | None = None) -> Report:
+async def build_report(
+    conn: Conn, run: str, themes: Sequence[str] = (), write_effort: str | None = None, *, by_interest: bool = False
+) -> Report:
     """The report of ``run``. ``write_effort`` is the writer's reasoning effort in the command that reports, which
-    nothing stores: an earlier command of the same run may have had another.
+    nothing stores: an earlier command of the same run may have had another. With ``by_interest``, it also has a line
+    for every interest the run has orders in, counted as a kind's line is; without it, it has none.
 
     It has a line for every theme the run has orders on and for every theme of ``themes`` (the plan's: a theme the run
     skipped, or one a notes-only run drafted notes for, has no orders and is still listed), each once, in map order; a
     theme of ``themes`` the content does not hold is left out. It has a line for every kind of exercise the run has
     orders of, over all their themes, in the order of ``ExerciseKind``. A failed attempt counts under what failed it:
     each of its free checks' codes as ``free:<code>`` (``free:duplicate`` too, for a draft whose sentence another order
-    of the run took meanwhile), or the paid check that failed it, or ``refused`` when the writer or that check refused.
-    An accepted attempt counts nowhere.
+    of the run took meanwhile), or the paid check that failed it, or ``refused`` when the writer or that check refused,
+    or ``unfit`` when the writer answered that the order's topic does not fit. An accepted attempt counts nowhere. An
+    order closed as ``unfit`` counts as flagged.
 
     The tokens and the cost are summed by step over every call the run paid for: the notes' drafting and audit, the
     writing and the checks, and the second checker's calls; ``total_cost`` is their sum. It is told apart in three
@@ -163,6 +187,7 @@ async def build_report(conn: Conn, run: str, themes: Sequence[str] = (), write_e
         second_checked=checked,
         second_disagreed=disagreed,
         write_effort=write_effort,
+        interests=_interest_lines(orders, attempts) if by_interest else (),
     )
 
 
@@ -188,6 +213,8 @@ def render_text(report: Report) -> str:
     else:
         out.append("Kinds of exercise: none, as the run has no orders")
     out.append("")
+    if report.interests:
+        out += [*_interest_table(report.interests), ""]
     if failures:
         out.append("Failed attempts, by what failed them (an attempt with two free faults counts under both):")
         rows = [[cause, str(count)] for cause, count in _ordered(failures).items()]
@@ -216,7 +243,20 @@ def render_text(report: Report) -> str:
 
 def to_json(report: Report) -> dict[str, Any]:
     """The report as JSON-native data: every amount of money a string, so that no digit is lost. ``steps`` is the
-    text's table of tokens and cost by step, row for row; ``tokens`` and ``cost`` are those of each step as stored."""
+    text's table of tokens and cost by step, row for row; ``tokens`` and ``cost`` are those of each step as stored.
+    ``interests`` is there only when the report has lines by interest, so that a report without them keeps its shape."""
+    by_interest = [
+        {
+            "interest": line.interest,
+            "orders": line.orders,
+            "accepted": line.accepted,
+            "flagged": line.flagged,
+            "open": line.open,
+            "attempts": line.attempts,
+            "failures": dict(line.failures),
+        }
+        for line in report.interests
+    ]
     return {
         "run": report.run,
         "write_effort": report.write_effort,
@@ -247,6 +287,7 @@ def to_json(report: Report) -> dict[str, Any]:
             }
             for line in report.kinds
         ],
+        **({"interests": by_interest} if by_interest else {}),
         "steps": [{"step": name, **_usage_json(usage), "cost": _usd(cost)} for name, usage, cost in _step_rows(report)],
         "tokens": {step: _usage_json(usage) for step, usage in report.tokens.items()},
         "cost": {step: str(cost) for step, cost in report.cost.items()},
@@ -297,7 +338,7 @@ def _line(info: ThemeInfo, statuses: Counter[str], attempts: int, failed: Counte
         level=info.theme.level.label,
         orders=sum(statuses.values()),
         accepted=statuses["done"],
-        flagged=statuses["flagged"],
+        flagged=_flagged(statuses),
         open=statuses["open"],
         attempts=attempts,
         failures=_ordered(failed),
@@ -322,13 +363,46 @@ def _kind_lines(orders: Iterable[Mapping[str, Any]], attempts: Iterable[Mapping[
             kind=kind,
             orders=sum(statuses[kind].values()),
             accepted=statuses[kind]["done"],
-            flagged=statuses[kind]["flagged"],
+            flagged=_flagged(statuses[kind]),
             open=statuses[kind]["open"],
             attempts=tried[kind],
             failures=_ordered(failed.get(kind, Counter())),
         )
         for kind in sorted(statuses, key=lambda kind: _rank(_KINDS, kind))
     )
+
+
+def _interest_lines(
+    orders: Iterable[Mapping[str, Any]], attempts: Iterable[Mapping[str, Any]]
+) -> tuple[InterestLine, ...]:
+    """A line for each interest the run has orders in: the built-in ones in the order of ``INTERESTS``, then the own
+    topics' keys in alphabetical order."""
+    statuses: dict[str, Counter[str]] = {}
+    for row in orders:
+        statuses.setdefault(row["interest"], Counter())[row["status"]] += row["orders"]
+    tried: Counter[str] = Counter()
+    failed: dict[str, Counter[str]] = {}
+    for row in attempts:
+        tried[row["interest"]] += 1
+        if not row["accepted"]:
+            failed.setdefault(row["interest"], Counter()).update(_failed_on(row["faults"], row["verdicts"]))
+    return tuple(
+        InterestLine(
+            interest=interest,
+            orders=sum(statuses[interest].values()),
+            accepted=statuses[interest]["done"],
+            flagged=_flagged(statuses[interest]),
+            open=statuses[interest]["open"],
+            attempts=tried[interest],
+            failures=_ordered(failed.get(interest, Counter())),
+        )
+        for interest in sorted(statuses, key=lambda interest: _rank(INTERESTS, interest))
+    )
+
+
+def _flagged(statuses: Counter[str]) -> int:
+    """The orders of ``statuses`` closed without an exercise: flagged, or ended by the writer's ``unfit``."""
+    return sum(statuses[status] for status in _CLOSED_EMPTY)
 
 
 def _map_place(info: ThemeInfo) -> tuple[int, int, str]:
@@ -339,10 +413,11 @@ def _map_place(info: ThemeInfo) -> tuple[int, int, str]:
 
 def _failed_on(faults: Sequence[str], verdicts: Sequence[Mapping[str, Any]]) -> list[str]:
     """What failed an attempt stored with ``faults`` and ``verdicts`` (``{check, passed, detail}``), as the failures
-    are counted: ``refused`` for the writer's refusal, each free fault's code, or the paid check whose verdict failed
-    it, ``refused`` when that check refused. An attempt with neither counts nowhere."""
-    if list(faults) == [REFUSED]:
-        return [REFUSED]
+    are counted: ``refused`` for the writer's refusal, ``unfit`` for the writer's answer that the topic does not fit,
+    each free fault's code, or the paid check whose verdict failed it, ``refused`` when that check refused. An attempt
+    with neither counts nowhere."""
+    if list(faults) in ([REFUSED], [UNFIT]):
+        return list(faults)
     if faults:
         return [_FREE + code for code in faults]
     failed = [verdict for verdict in verdicts if not verdict["passed"]]
@@ -440,6 +515,23 @@ def _kind_table(lines: Sequence[KindLine]) -> list[str]:
         "Kinds of exercise, over all the themes:",
         *_table(header, rows, "<>>>>><"),
         "  the columns are those of the themes' table, counted over the orders of each kind",
+    ]
+
+
+def _interest_table(lines: Sequence[InterestLine]) -> list[str]:
+    header = ["interest", "orders", "accepted", "flagged", "open", "attempts", "failures by check"]
+    rows = [
+        [
+            line.interest,
+            *(str(n) for n in (line.orders, line.accepted, line.flagged, line.open, line.attempts)),
+            ", ".join(f"{cause} {count}" for cause, count in line.failures.items()),
+        ]
+        for line in lines
+    ]
+    return [
+        "Interests, over all the themes (an own topic by its key):",
+        *_table(header, rows, "<>>>>><"),
+        "  the columns are those of the themes' table, counted over the orders of each interest",
     ]
 
 

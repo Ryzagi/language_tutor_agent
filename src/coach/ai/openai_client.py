@@ -44,7 +44,9 @@ EFFORT: Mapping[Step, str] = MappingProxyType(
     {
         Step.DRAFT: "medium",
         Step.AUDIT: "medium",
+        Step.SCREEN: "low",
         Step.WRITE: "medium",
+        Step.SENSE: "low",
         Step.SOLVE: "low",
         Step.PAIRWISE: "low",
         Step.EXPLAIN: "low",

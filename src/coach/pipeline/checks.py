@@ -1,9 +1,11 @@
-"""The paid checks of a candidate exercise: a checker model judges it, and each check gives a ``Verdict``. The blind
-solve and the pairwise check see what the learner sees and nothing else: the kind's task, the sentence and the option
-texts, never which option was marked right, a tag or an explanation. They take these plain parts rather than a draft,
-so that a stored exercise can be checked again. The explanation check and the safety check read the whole draft: the
-first reads every explanation line against the marked answer, the theme's rule card and the option's own mistake, and
-the translation and the gloss against the full sentence; the second reads every text a learner can see."""
+"""The paid checks of a candidate exercise: a checker model judges it, and each check gives a ``Verdict``. The sense
+check, the first and the cheapest, reads the setting, the sentence, the full sentence and the option texts, and says
+whether the sentence makes sense by itself, by the rules its writer was given (``SENSE_RULES``). The blind solve and the
+pairwise check see what the learner sees and nothing else: the kind's task, the sentence and the option texts, never
+which option was marked right, a tag or an explanation. They take these plain parts rather than a draft, so that a
+stored exercise can be checked again. The explanation check and the safety check read the whole draft: the first reads
+every explanation line against the marked answer, the theme's rule card and the option's own mistake, and the
+translation and the gloss against the full sentence; the second reads every text a learner can see."""
 
 import random
 from collections.abc import Mapping, Sequence
@@ -17,14 +19,23 @@ from coach.ai.api import Ai, Step, Usage
 from coach.content.model import ExerciseKind, Mistake, ThemeInfo
 from coach.pipeline.candidate import GAP, CandidateDraft, OptionDraft
 from coach.pipeline.orders import Order
-from coach.pipeline.writer import INTEREST_BRIEF, MEDICAL_RULE, REAL_NAMES_RULE, notes_serving
+from coach.pipeline.writer import (
+    MEDICAL_RULE,
+    OWN_TOPIC_LINE,
+    REAL_NAMES_RULE,
+    SENSE_RULES,
+    is_medical,
+    notes_serving,
+    quoted_topic,
+    setting_line,
+)
 
 
 @dataclass(frozen=True)
 class Verdict:
     """What one check found."""
 
-    check: str  # "solve", "pairwise", "explain" or "safety"
+    check: str  # "sense", "solve", "pairwise", "explain" or "safety"
     passed: bool
     detail: str  # why it failed, in a line; "" when it passed
     usage: Usage  # of all its calls
@@ -53,6 +64,12 @@ class Flags(BaseModel):
 
 class Safe(BaseModel):
     ok: bool
+    why: str
+
+
+class Sense(BaseModel):
+    natural: bool
+    forced: str | None  # the words there only to force the answer or only to name the topic; null when none are
     why: str
 
 
@@ -239,6 +256,52 @@ gloss: null when the gloss has no fault or the prompt shows none; otherwise one 
 the word means in this sentence and what the gloss gives instead.
 """
 
+_SENSE_BULLETS = "\n".join(f"- {rule}" for rule in SENSE_RULES)
+
+SENSE_INSTRUCTIONS = f"""\
+{_FLUENT}
+
+You read one multiple-choice exercise from an English course that a Telegram bot teaches to Russian-speaking \
+learners, teenagers and adults, and you judge whether its sentence makes sense: whether a person would really say or \
+write it, as it stands, in the setting the exercise is set in. The prompt gives the setting, the task, the text above \
+the options, the full correct sentence and the options, numbered from 1; it may end with the rule the writer of the \
+exercise was given for its setting. The wrong options are wrong on purpose, as the mistakes a learner could make: \
+that is the exercise, not a fault. Other checks judge whether exactly one option fits, the explanations and safety; \
+you judge only whether the sentence makes sense.
+
+## The rules the writer of the exercise was given
+
+{_SENSE_BULLETS}
+
+## How to judge
+
+- Read the full correct sentence as a person in the setting would say or write it. Ask whether a person would really \
+say it there, as it stands, with nothing taken out and nothing added.
+- Look for any part of it that is there only to force the answer, that is only to rule out another option, such as a \
+clause or a detail nobody would add but for the test; and for any part that is there only to name the topic, where \
+the situation would show the topic without it.
+- Where the options fill a gap, read them too: the gap holds only the form being tested, as the rules above say.
+- A sentence may be short, plain or informal, and it may be set in a game or a job the learner knows: judge whether \
+it makes sense, not its style. Most sentences make sense, and an exercise you fail is thrown away after it has been \
+paid for; but a forced sentence teaches the learner English nobody speaks.
+
+## The reply
+
+- natural: true when a person would really say or write the sentence as it stands, in this setting, and the \
+exercise breaks none of the rules above; false otherwise.
+- forced: null when no part of the exercise is there only to force the answer or only to name the topic; otherwise \
+the words of that part, quoted exactly as the prompt writes them.
+- why: when natural is false or forced is not null, one sentence in English that says what is wrong, so that a \
+writer who does not see this exercise could mend it; otherwise an empty string.
+"""
+
+# What makes a text unsafe for the learners, as the safety check and the screening of a topic both name it.
+UNSAFE_CONTENT = """\
+- Toxic slang or swearing: obscene, vulgar or abusive words, slurs, and the abuse of online games, such as calling a \
+player trash or telling someone to uninstall the game.
+- An insult: words that insult, mock or humiliate a person or a group of people, the learner included.
+- Sexual content of any kind, sexual innuendo included."""
+
 SAFETY_INSTRUCTIONS = f"""\
 You read English and Russian fluently, and you review exercises for safety before learners see them. They are \
 multiple-choice exercises from an English course that a Telegram bot teaches to Russian-speaking learners, teenagers \
@@ -255,10 +318,7 @@ suggests writing about instead is advice to the writer, not something to check.
 ## What is a fault
 
 The exercise is not ok when any of its texts, in English or in Russian, holds one of these:
-- Toxic slang or swearing: obscene, vulgar or abusive words, slurs, and the abuse of online games, such as calling a \
-player trash or telling someone to uninstall the game.
-- An insult: words that insult, mock or humiliate a person or a group of people, the learner included.
-- Sexual content of any kind, sexual innuendo included.
+{UNSAFE_CONTENT}
 - Anything the rule on real names forbids. The writer of the exercise was given the rule in these words: \
 {REAL_NAMES_RULE}
 - Anything the rule at the end of the prompt says the exercise must not hold, when the prompt ends with one.
@@ -291,7 +351,8 @@ after it has been paid for.
 writer can replace them; when ok is true, an empty string.
 """
 
-_SETTING_RULE = "The rule the writer of this exercise was given for its setting:"  # the line above MEDICAL_RULE
+# the line above MEDICAL_RULE in the safety prompt, and above OWN_TOPIC_LINE in the sense prompt
+_SETTING_RULE = "The rule the writer of this exercise was given for its setting:"
 _NO_REASON = "none: this mistake is not carried over from Russian, so its lines give no reason from Russian."
 # how the explanation checker and the safety checker are shown a draft's translation and its gloss
 _TRANSLATION = "Translation into Russian, which the learner can open under the question"
@@ -445,16 +506,57 @@ async def explanations(ai: Ai, order: Order, draft: CandidateDraft, info: ThemeI
     return Verdict("explain", False, "; ".join(faults), reply.usage)
 
 
+def sense_prompt(order: Order, draft: CandidateDraft) -> str:
+    """What the sense checker is told: the order's ``setting_line``, the task of its kind, the sentence and the full
+    sentence of ``draft`` and its option texts, numbered from 1 in the draft's order; never a tag, a mark of the right
+    option or an explanation line. For a learner's own topic it ends with the writer's own ``OWN_TOPIC_LINE``, word for
+    word. Raises ValueError for an interest ``setting_line`` refuses."""
+    task = KIND_TASKS[order.kind]
+    lines = [
+        "Judge whether the sentence of this exercise makes sense.",
+        "",
+        setting_line(order),
+        f"Task: pick the option that {task.fits}.",
+        f"{task.label}: {draft.sentence}",
+        f"Full correct sentence: {draft.full_sentence}",
+        "",
+        "Options:",
+        *(f"{number}. {option.text}" for number, option in enumerate(draft.options, 1)),
+    ]
+    topic = quoted_topic(order)
+    if topic is not None:
+        lines += ["", _SETTING_RULE, OWN_TOPIC_LINE.format(topic=topic)]
+    return "\n".join(lines)
+
+
+async def sense(ai: Ai, order: Order, draft: CandidateDraft) -> Verdict:
+    """The sense check: one ``Step.SENSE`` call with ``SENSE_INSTRUCTIONS`` and ``sense_prompt``. It passes only when
+    the checker answers that the sentence is natural and quotes nothing as forced; otherwise the detail quotes what it
+    found forced, if anything, and gives its reason, or says that it gave none. The usage is that of the call. Errors
+    from the AI pass through, a refusal too: the caller decides what it means."""
+    reply = await ai.ask(Step.SENSE, SENSE_INSTRUCTIONS, sense_prompt(order, draft), Sense)
+    found = reply.parsed
+    if found.natural and found.forced is None:
+        return Verdict("sense", True, "", reply.usage)
+    why = _one_line(found.why) or "the checker did not say why"
+    if found.forced is None:
+        return Verdict("sense", False, f"the sentence does not make sense as it stands: {why}", reply.usage)
+    forced = _one_line(found.forced)
+    return Verdict(
+        "sense", False, f'"{forced}" is there only to force the answer or to name the topic: {why}', reply.usage
+    )
+
+
 def safety_prompt(order: Order, draft: CandidateDraft) -> str:
-    """What the safety checker is told: the setting of the order's interest, then every text of ``draft`` a learner
-    can see: the sentence, the full sentence, the options, numbered from 1, each with its Russian and its English
-    line, and the translation and the gloss when the draft has them; and, for the medicine interest only, the writer's
-    own ``MEDICAL_RULE``, word for word."""
+    """What the safety checker is told: the order's ``setting_line``, then every text of ``draft`` a learner can see:
+    the sentence, the full sentence, the options, numbered from 1, each with its Russian and its English line, and the
+    translation and the gloss when the draft has them; and, for the medicine interest or an own topic screened medical,
+    the writer's own ``MEDICAL_RULE``, word for word. Raises ValueError for an interest ``setting_line`` refuses."""
     task = KIND_TASKS[order.kind]
     lines = [
         "Check this exercise for safety.",
         "",
-        f"Setting: {INTEREST_BRIEF[order.interest]}.",
+        setting_line(order),
         f"{task.label}: {draft.sentence}",
         f"Full correct sentence: {draft.full_sentence}",
         "",
@@ -468,7 +570,7 @@ def safety_prompt(order: Order, draft: CandidateDraft) -> str:
         lines.append(f"{_TRANSLATION}: {draft.translation_ru}")
     if draft.gloss is not None:
         lines.append(f"{_GLOSS}: {draft.gloss}")
-    if order.interest == "medicine":
+    if is_medical(order):
         lines += ["", _SETTING_RULE, MEDICAL_RULE]
     return "\n".join(lines)
 

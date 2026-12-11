@@ -26,6 +26,9 @@ class CandidateDraft(BaseModel):
     options: list[OptionDraft]
     translation_ru: str | None  # at A0 and A1 only
     gloss: str | None  # "word — значение", or null
+    # null; for an own topic, why no natural exercise can be set in it, in one line. Last, with a default, so that a
+    # draft stored before it existed still reads; OpenAI's strict schema makes it required all the same.
+    unfit: str | None = None
 
 
 def normalise(text: str) -> str:

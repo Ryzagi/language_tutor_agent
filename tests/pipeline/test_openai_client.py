@@ -9,6 +9,7 @@ import traceback
 import httpx2
 import openai
 import pytest
+from openai.lib._pydantic import to_strict_json_schema
 from openai.types import ErrorObject
 from openai.types.responses import (
     Response,
@@ -23,7 +24,9 @@ from pydantic import BaseModel
 
 from coach.ai.api import AiError, AiOutOfQuota, AiRefused, Step, Usage
 from coach.ai.openai_client import BASE_URL, EFFORT, EFFORTS, OpenAiClient
-from coach.pipeline.checks import Flags
+from coach.pipeline.candidate import CandidateDraft
+from coach.pipeline.checks import Flags, Sense
+from coach.pipeline.screen import TopicVerdict
 
 KEY = "sk-test-SECRET"
 
@@ -138,6 +141,31 @@ async def test_the_explanation_checker_s_reply_is_a_strict_schema_with_its_nulla
     assert flag["required"] == ["option", "lang", "problem"] and flag["additionalProperties"] is False
 
 
+def test_the_writer_s_unfit_is_nullable_and_required_in_the_strict_schema():
+    """Strict structured output takes no optional field: the SDK's own strict schema of the draft keeps ``unfit``
+    required, nullable, and with no default, though pydantic gives it one so that a stored draft without it reads."""
+    schema = to_strict_json_schema(CandidateDraft)
+    assert schema["required"] == list(CandidateDraft.model_fields) and schema["required"][-1] == "unfit"
+    assert schema["properties"]["unfit"] == {"anyOf": [{"type": "string"}, {"type": "null"}], "title": "Unfit"}
+    assert schema["additionalProperties"] is False
+    for model in (Sense, TopicVerdict):  # the new checks' replies: every field required, forced nullable
+        strict = to_strict_json_schema(model)
+        assert strict["required"] == list(model.model_fields) and strict["additionalProperties"] is False
+    assert to_strict_json_schema(Sense)["properties"]["forced"]["anyOf"] == [{"type": "string"}, {"type": "null"}]
+
+
+async def test_the_draft_is_asked_for_with_unfit_and_read_back_with_it(serve):
+    reply_text = (
+        '{"sentence": "", "full_sentence": "", "options": [], "translation_ru": null, "gloss": null,'
+        ' "unfit": "The topic is a bus timetable."}'
+    )
+    client, requests = serve(answer(message(text(reply_text))))
+    reply = await client.ask(Step.WRITE, "Write it.", "An order.", CandidateDraft)
+    assert reply.parsed.unfit == "The topic is a bus timetable."
+    schema = json.loads(requests[0].content)["text"]["format"]["schema"]
+    assert "unfit" in schema["required"] and "default" not in schema["properties"]["unfit"]
+
+
 async def test_a_check_call_goes_to_the_checker_model(serve):
     client, requests = serve(answer(message(text('{"text": "fine"}'))))
     await client.ask(Step.SOLVE, "Solve it.", "One plus one.", Note)
@@ -148,12 +176,15 @@ async def test_a_check_call_goes_to_the_checker_model(serve):
     assert dict(EFFORT) == {
         Step.DRAFT: "medium",
         Step.AUDIT: "medium",
+        Step.SCREEN: "low",
         Step.WRITE: "medium",
+        Step.SENSE: "low",
         Step.SOLVE: "low",
         Step.PAIRWISE: "low",
         Step.EXPLAIN: "low",
         Step.SAFETY: "low",
     }
+    assert set(EFFORT) == set(Step)  # every step, so that no call asks for an effort no one chose
 
 
 async def test_the_write_step_uses_the_effort_it_was_given_and_other_steps_keep_theirs(serve):
