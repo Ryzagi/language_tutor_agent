@@ -315,8 +315,9 @@ def first_stock_faults(
     exercise may add the tag of a contrast entry from another slot, while the whole-sentence kinds (pick_sentence,
     pick_reply, pick_meaning) may take them from different slots, which is where a mistake alone in its slot is tested
     ("slot"). The series: as many exercises of each interest as ``interests`` counts ("interests"); kinds the theme's
-    type is written in (``KINDS_FOR``), at least three different ones when the type has three or more, else two, and
-    none in more than KIND_MOST exercises ("kinds"); the right option at no place in more than half of it
+    type is written in (``KINDS_FOR``), at least two different ones (a third only where it fits the theme: a forced
+    pick_meaning was the one exercise a reader threw out of a1-suggestions), and none in more than KIND_MOST exercises
+    ("kinds"); the right option at no place in more than half of it
     ("right-place"); each mistake of the notes on a wrong option of at least COVERAGE exercises ("coverage");
     CONTRASTS contrast exercises when the notes hold a contrast entry and none when they hold none, each with a wrong
     option on a contrast entry's tag ("contrast"); nothing written twice ("repeat"). The text limits, the dash, the
@@ -348,7 +349,7 @@ def first_stock_faults(
         found.append(("interests", str(dict(counted))))
     kinds = KINDS_FOR[theme.notes.type]
     used = Counter(e.kind for e in series)
-    if not set(used) <= set(kinds) or len(used) < min(3, len(kinds)) or max(used.values(), default=0) > KIND_MOST:
+    if not set(used) <= set(kinds) or len(used) < min(2, len(kinds)) or max(used.values(), default=0) > KIND_MOST:
         found.append(("kinds", str({kind.value: n for kind, n in used.items()})))
     places = Counter(right_at(e.options) for e in series)
     if max(places.values(), default=0) > half:
@@ -806,7 +807,7 @@ SENTENCES = range(1, 24, 3)  # its pick_sentence ones
         (NEW_GOOD, NEW_THEME, set()),
         (new_spoiled({22: {"interest": "general"}}), NEW_THEME, {"interests"}),
         (new_spoiled({n: {"kind": WORD} for n in REPLIES}), NEW_THEME, {"kinds"}),  # passed
-        (new_spoiled({n: {"kind": FILL if n < 12 else SENTENCE} for n in REPLIES}), NEW_THEME, {"kinds"}),
+        (new_spoiled({n: {"kind": FILL if n < 12 else SENTENCE} for n in REPLIES}), NEW_THEME, set()),  # refused
         (new_spoiled({n: {"kind": SENTENCE} for n in (3, 9, 12, 15, 21)}), NEW_THEME, {"kinds"}),  # passed
         (new_spoiled({n: {"kind": FILL} for n in (1, 4, 7, 10, 13)}), NEW_THEME, {"kinds"}),
         (
