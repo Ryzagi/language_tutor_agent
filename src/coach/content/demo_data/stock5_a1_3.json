@@ -467,32 +467,32 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Can you come to the cinema with us on Friday?",
-   "full": "Sorry, I'm not free on Friday. What about Saturday?",
+   "sentence": "Excuse me, can I order now?",
+   "full": "Sorry, I'm not a waiter! Ask the man at the bar.",
    "options": [
     {
-     "text": "Sorry, I not free on Friday. What about Saturday?",
+     "text": "Sorry, I not a waiter! Ask the man at the bar.",
      "right": false,
      "tag": "be-omitted",
-     "ru": "Пропущен am: в «я не свободен» нет глагола, а в английском нужен am: I'm not free.",
-     "en": "Am is missing: «я не свободен» has no verb, but English needs am: I'm not free."
+     "ru": "Пропущен am: в «я не официант» глагола нет, а в английском перед not нужен am: I'm not a waiter.",
+     "en": "Am is missing: «я не официант» has no verb, but English needs am before not: I'm not a waiter."
     },
     {
-     "text": "Sorry, I'm not free on Friday. What about Saturday?",
+     "text": "Sorry, I'm not a waiter! Ask the man at the bar.",
      "right": true,
      "tag": null,
-     "ru": "Free — прилагательное, поэтому в отрицании нужен am: I'm not free.",
-     "en": "Free is an adjective, so the negative takes am: I'm not free."
+     "ru": "A waiter — существительное, обычного глагола нет, поэтому в отрицании нужен am: I'm not a waiter.",
+     "en": "A waiter is a noun and there is no full verb, so the negative takes am: I'm not a waiter."
     },
     {
-     "text": "Sorry, I don't free on Friday. What about Saturday?",
+     "text": "Sorry, I don't a waiter! Ask the man at the bar.",
      "right": false,
      "tag": "do-for-be",
-     "ru": "Free — не глагол, а прилагательное, и don't перед ним не ставят: I'm not free.",
-     "en": "Free is not a verb but an adjective, so don't does not go before it: I'm not free."
+     "ru": "Don't ставят перед обычным глаголом, а a waiter — существительное. Нужен am: I'm not a waiter.",
+     "en": "Don't goes before a full verb, but a waiter is a noun. It needs am: I'm not a waiter."
     }
    ],
-   "translation_ru": "— Можешь пойти с нами в кино в пятницу? — Извини, в пятницу я не свободен. Может, в субботу?",
+   "translation_ru": "— Извините, можно сделать заказ? — Простите, я не официант! Спросите у мужчины за стойкой.",
    "gloss": null
   },
   {
@@ -698,32 +698,32 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как спросить в отеле: «Завтрак бесплатный? Во сколько он начинается?»",
-   "full": "Is breakfast free? What time does it start?",
+   "sentence": "Как спросить: «Они твои друзья? Они с тобой работают?»",
+   "full": "Are they your friends? Do they work with you?",
    "options": [
     {
-     "text": "Is breakfast free? What time is it start?",
+     "text": "Are they your friends? Are they work with you?",
      "right": false,
      "tag": "be-for-do",
-     "ru": "Start — обычный глагол, поэтому в вопросе нужен does, а не is: What time does it start?",
-     "en": "Start is a full verb, so the question takes does, not is: What time does it start?"
+     "ru": "Work — обычный глагол, поэтому вопрос строят с do, а не с are: Do they work with you?",
+     "en": "Work is a full verb, so the question takes do, not are: Do they work with you?"
     },
     {
-     "text": "Is breakfast free? What time does it start?",
+     "text": "Are they your friends? Do they work with you?",
      "right": true,
      "tag": null,
-     "ru": "Free — прилагательное, поэтому Is breakfast free? Start — обычный глагол, поэтому What time does it start?",
-     "en": "Free is an adjective, so Is breakfast free? Start is a full verb, so What time does it start?"
+     "ru": "Your friends — существительное, поэтому Are they your friends? Work — обычный глагол, поэтому Do they work?",
+     "en": "Your friends is a noun, so Are they your friends? Work is a full verb, so Do they work?"
     },
     {
-     "text": "Does breakfast free? What time does it start?",
+     "text": "Do they your friends? Do they work with you?",
      "right": false,
      "tag": "do-for-be",
-     "ru": "Free — прилагательное, не глагол, и does перед ним не нужен. Нужен is: Is breakfast free?",
-     "en": "Free is an adjective, not a verb, so does does not fit here. It needs is: Is breakfast free?"
+     "ru": "Дальше существительное (your friends), обычного глагола нет, и do тут не нужен. Нужен are: Are they your friends?",
+     "en": "A noun follows (your friends) and there is no full verb, so do does not fit. It needs are: Are they your friends?"
     }
    ],
-   "translation_ru": "Завтрак бесплатный? Во сколько он начинается?",
+   "translation_ru": "Они твои друзья? Они с тобой работают?",
    "gloss": null
   },
   {
@@ -1292,65 +1292,65 @@
    "kind": "pick_reply",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Are you on duty tonight?",
-   "full": "Yes, I am. Until eight in the morning.",
+   "sentence": "Is your grandpa in pain? Does he sleep well?",
+   "full": "No, he isn't, and yes, he does.",
    "options": [
     {
-     "text": "Yes, I do. Until eight in the morning.",
+     "text": "No, he doesn't, and yes, he does.",
      "right": false,
      "tag": "do-for-be",
-     "ru": "Do подходит к вопросу с do, а здесь Are you on duty? Поэтому Yes, I am.",
-     "en": "Do fits a question with do, but here it is Are you on duty? So it is Yes, I am."
+     "ru": "Первый вопрос с is, а не с does: Is your grandpa in pain? Поэтому No, he isn't.",
+     "en": "The first question has is, not does: Is your grandpa in pain? So it is No, he isn't."
     },
     {
-     "text": "Yes, I'm. Until eight in the morning.",
+     "text": "No, he isn't, and yes, he do.",
      "right": false,
-     "tag": "contraction-at-end",
-     "ru": "I'm не заканчивает короткий ответ: после сокращения должно быть ещё слово. Нужно Yes, I am.",
-     "en": "I'm does not end a short answer: a contraction needs another word after it. It should be Yes, I am."
+     "tag": "no-third-s",
+     "ru": "После he нужен does, а не do: yes, he does.",
+     "en": "After he the form is does, not do: yes, he does."
     },
     {
-     "text": "Yes, I am. Until eight in the morning.",
+     "text": "No, he isn't, and yes, he does.",
      "right": true,
      "tag": null,
-     "ru": "Вопрос с are, поэтому ответ Yes, I am, и am в конце не сокращают.",
-     "en": "The question has are, so the answer is Yes, I am, and am is not contracted at the end."
+     "ru": "На вопрос с is отвечают с is: No, he isn't. На вопрос с does отвечают с does: yes, he does.",
+     "en": "A question with is gets is: No, he isn't. A question with does gets does: yes, he does."
     }
    ],
-   "translation_ru": "— Ты сегодня дежуришь ночью? — Да. До восьми утра.",
-   "gloss": "on duty — на дежурстве"
+   "translation_ru": "— У вашего дедушки что-нибудь болит? Он хорошо спит? — Нет, не болит. И да, спит хорошо.",
+   "gloss": null
   },
   {
    "theme": "a1-short-answers",
    "kind": "pick_reply",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "Thank you! Is Monday OK for a second interview?",
-   "full": "Yes, it is. What time?",
+   "sentence": "Is the office in the centre? Do you have parking?",
+   "full": "No, it isn't, and yes, we do.",
    "options": [
     {
-     "text": "Yes, it is. What time?",
+     "text": "No, it isn't, and yes, we do.",
      "right": true,
      "tag": null,
-     "ru": "Вопрос с is, значит, ответ Yes, it is, с полной формой в конце.",
-     "en": "The question has is, so the answer is Yes, it is, with the full form at the end."
+     "ru": "Is the office…? — отвечают с is: No, it isn't. Do you have…? — отвечают с do: yes, we do.",
+     "en": "Is the office…? is answered with is: No, it isn't. Do you have…? is answered with do: yes, we do."
     },
     {
-     "text": "Yes, it does. What time?",
+     "text": "No, it doesn't, and yes, we do.",
      "right": false,
      "tag": "do-for-be",
-     "ru": "Does отвечает на вопрос с does, а здесь Is Monday OK? Нужно Yes, it is.",
-     "en": "Does answers a question with does, but here it is Is Monday OK? It should be Yes, it is."
+     "ru": "Первый вопрос с is, а не с does: Is the office in the centre? Значит, No, it isn't.",
+     "en": "The first question has is, not does: Is the office in the centre? So it is No, it isn't."
     },
     {
-     "text": "Yes, it's. What time?",
+     "text": "No, it isn't, and yes, we are.",
      "right": false,
-     "tag": "contraction-at-end",
-     "ru": "It's в конце короткого ответа не говорят: нужна полная форма, Yes, it is.",
-     "en": "It's is not used at the end of a short answer: it needs the full form, Yes, it is."
+     "tag": "be-for-do",
+     "ru": "Второй вопрос с do: Do you have parking? На него отвечают yes, we do, а не yes, we are.",
+     "en": "The second question has do: Do you have parking? Its answer is yes, we do, not yes, we are."
     }
    ],
-   "translation_ru": "— Спасибо! Понедельник подходит для второго собеседования? — Да. Во сколько?",
+   "translation_ru": "— Офис в центре? У вас есть парковка? — Нет, не в центре. А парковка есть.",
    "gloss": null
   },
   {
@@ -1424,32 +1424,32 @@
    "kind": "pick_reply",
    "interest": "lol",
    "contrast": false,
-   "sentence": "Is this your first ranked game?",
-   "full": "Yes, it is. I'm a bit nervous.",
+   "sentence": "Are your friends online? Do you want a ranked game?",
+   "full": "No, they aren't, and yes, I do!",
    "options": [
     {
-     "text": "Yes, it is. I'm a bit nervous.",
+     "text": "No, they aren't, and yes, I do!",
      "right": true,
      "tag": null,
-     "ru": "Вопрос с is, поэтому ответ Yes, it is, и is в конце остаётся полным.",
-     "en": "The question has is, so the answer is Yes, it is, and is stays in full at the end."
+     "ru": "Каждому вопросу свой помощник: на Are your friends…? — No, they aren't, на Do you want…? — yes, I do.",
+     "en": "Each question gets its own helper: Are your friends…? gets No, they aren't, and Do you want…? gets yes, I do."
     },
     {
-     "text": "Yes, it's. I'm a bit nervous.",
-     "right": false,
-     "tag": "contraction-at-end",
-     "ru": "Сокращение it's не ставят последним словом короткого ответа: нужна полная форма, Yes, it is.",
-     "en": "The contraction it's is never the last word of a short answer: it needs the full form, Yes, it is."
-    },
-    {
-     "text": "Yes, it does. I'm a bit nervous.",
+     "text": "No, they don't, and yes, I do!",
      "right": false,
      "tag": "do-for-be",
-     "ru": "Вопрос с is, а не с does: Is this your first ranked game? Поэтому Yes, it is.",
-     "en": "The question has is, not does: Is this your first ranked game? So it is Yes, it is."
+     "ru": "Первый вопрос с are, а не с do: Are your friends online? Нужно No, they aren't.",
+     "en": "The first question has are, not do: Are your friends online? It should be No, they aren't."
+    },
+    {
+     "text": "No, they aren't, and yes, I want!",
+     "right": false,
+     "tag": "main-verb-short-answer",
+     "ru": "«Да, хочу» не переводят как yes, I want: want без дополнения не стоит. Нужно yes, I do.",
+     "en": "«Да, хочу» is not yes, I want: want cannot stand without an object. It should be yes, I do."
     }
    ],
-   "translation_ru": "— Это твоя первая рейтинговая игра? — Да. Я немного волнуюсь.",
+   "translation_ru": "— Твои друзья онлайн? Хочешь рейтинговую игру? — Нет, не онлайн. И да, хочу!",
    "gloss": "ranked — рейтинговый (матч)"
   },
   {
