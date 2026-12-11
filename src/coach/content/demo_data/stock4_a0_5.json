@@ -38,32 +38,32 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Liza is so quiet today. Is she OK?",
-   "full": "She's tired. She's only four.",
+   "sentence": "Is Liza in bed already?",
+   "full": "Yes, she's tired. She's only four.",
    "options": [
     {
-     "text": "She tired. She's only four.",
+     "text": "Yes, she tired. She's only four.",
      "right": false,
      "tag": "be-omitted",
-     "ru": "Пропущен is: tired не глагол, а слово-состояние, и перед ним нужен is: She's tired.",
-     "en": "The verb is missing: tired is not a verb but a state word, so it needs is: She's tired."
+     "ru": "Пропущен is: tired не глагол, а слово-состояние, и перед ним нужен is: she's tired.",
+     "en": "The verb is missing: tired is not a verb but a state word, so it needs is: she's tired."
     },
     {
-     "text": "She's tired. She has only four years.",
+     "text": "Yes, she's tired. She has only four years.",
      "right": false,
      "tag": "have-for-age",
      "ru": "Возраст не говорят через have: «Ей всего четыре» по-английски She's only four.",
      "en": "Age is not given with have: «Ей всего четыре» in English is She's only four."
     },
     {
-     "text": "She's tired. She's only four.",
+     "text": "Yes, she's tired. She's only four.",
      "right": true,
      "tag": null,
-     "ru": "Состояние и возраст говорят через is: She's tired. She's only four.",
-     "en": "Both the state and the age go with is: She's tired. She's only four."
+     "ru": "Состояние и возраст говорят через is: she's tired, she's only four.",
+     "en": "Both the state and the age go with is: she's tired, she's only four."
     }
    ],
-   "translation_ru": "— Лиза сегодня такая тихая. Она в порядке? — Она устала. Ей всего четыре.",
+   "translation_ru": "— Лиза уже в кровати? — Да, она устала. Ей всего четыре.",
    "gloss": null
   },
   {
@@ -269,32 +269,32 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "___ 20, and my brother is 22.",
-   "full": "I'm 20, and my brother is 22.",
+   "sentence": "___ so cold! Is the window open?",
+   "full": "I'm so cold! Is the window open?",
    "options": [
     {
      "text": "Me is",
      "right": false,
      "tag": "me-for-i",
-     "ru": "«Мне 20» начинается с «мне», но подлежащее тут I, и с ним am: I'm 20.",
-     "en": "«Мне 20» starts with «мне», but the subject here is I, with am: I'm 20."
+     "ru": "«Мне холодно» начинается с «мне», но подлежащее тут I, и с ним am: I'm cold.",
+     "en": "«Мне холодно» starts with «мне», but the subject here is I, with am: I'm cold."
     },
     {
      "text": "I'm",
      "right": true,
      "tag": null,
-     "ru": "Возраст говорят через am и is: I'm 20, my brother is 22. Подлежащее I, а не me.",
-     "en": "Age is given with am and is: I'm 20, my brother is 22. The subject is I, not me."
+     "ru": "«Мне холодно» по-английски I'm cold: подлежащее I, глагол am.",
+     "en": "«Мне холодно» in English is I'm cold: the subject I with the verb am."
     },
     {
-     "text": "I have",
+     "text": "I",
      "right": false,
-     "tag": "have-for-age",
-     "ru": "Возраст не говорят через have: «Мне 20» по-английски I'm 20, как и my brother is 22.",
-     "en": "Age is not given with have: «Мне 20» in English is I'm 20, just like my brother is 22."
+     "tag": "be-omitted",
+     "ru": "Пропущен am: cold не глагол, и перед ним нужен am: I'm cold.",
+     "en": "The verb is missing: cold is not a verb, so it needs am before it: I'm cold."
     }
    ],
-   "translation_ru": "Мне 20, а моему брату 22.",
+   "translation_ru": "Мне так холодно! Окно открыто?",
    "gloss": null
   },
   {
@@ -533,33 +533,33 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "___ 23, and this is my first job interview.",
-   "full": "I'm 23, and this is my first job interview.",
+   "sentence": "My interview is at ten, and ___ so scared!",
+   "full": "My interview is at ten, and I'm so scared!",
    "options": [
     {
-     "text": "I have",
-     "right": false,
-     "tag": "have-for-age",
-     "ru": "Возраст не говорят через have: «Мне 23» по-английски I'm 23, а не I have 23.",
-     "en": "Age is not given with have: «Мне 23» in English is I'm 23, not I have 23."
-    },
-    {
-     "text": "Me is",
+     "text": "me is",
      "right": false,
      "tag": "me-for-i",
-     "ru": "«Мне 23» начинается с «мне», но подлежащее тут I, и с ним am: I'm 23.",
-     "en": "«Мне 23» starts with «мне», but the subject here is I, with am: I'm 23."
+     "ru": "«Мне страшно» начинается с «мне», но подлежащее тут I, и с ним am: I'm scared.",
+     "en": "«Мне страшно» starts with «мне», but the subject here is I, with am: I'm scared."
+    },
+    {
+     "text": "I",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Пропущен am: scared тут не глагол, а слово-состояние, и перед ним нужен am: I'm scared.",
+     "en": "The verb is missing: scared is a state word here, not a verb, so it needs am: I'm scared."
     },
     {
      "text": "I'm",
      "right": true,
      "tag": null,
-     "ru": "Возраст говорят через am: I'm 23. Подлежащее I, а не me, и глагол am, а не have.",
-     "en": "Age is given with am: I'm 23. The subject is I, not me, and the verb is am, not have."
+     "ru": "«Мне страшно» по-английски I'm scared: подлежащее I, глагол am.",
+     "en": "«Мне страшно» in English is I'm scared: the subject I with the verb am."
     }
    ],
-   "translation_ru": "Мне 23, и это моё первое собеседование.",
-   "gloss": null
+   "translation_ru": "Моё собеседование в десять, и мне так страшно!",
+   "gloss": "scared — испуганный"
   },
   {
    "theme": "a0-be-age-feelings",
@@ -698,32 +698,32 @@
    "kind": "fill_gap",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "___ 40, but Iron Man is still my favourite hero!",
-   "full": "I'm 40, but Iron Man is still my favourite hero!",
+   "sentence": "No more Rivals tonight? ___ so sad!",
+   "full": "No more Rivals tonight? I'm so sad!",
    "options": [
-    {
-     "text": "I have",
-     "right": false,
-     "tag": "have-for-age",
-     "ru": "Возраст не говорят через have: «Мне 40» по-английски I'm 40, а не I have 40.",
-     "en": "Age is not given with have: «Мне 40» in English is I'm 40, not I have 40."
-    },
     {
      "text": "Me is",
      "right": false,
      "tag": "me-for-i",
-     "ru": "«Мне 40» начинается с «мне», но подлежащее тут I, и с ним am: I'm 40.",
-     "en": "«Мне 40» starts with «мне», but the subject here is I, with am: I'm 40."
+     "ru": "«Мне грустно» начинается с «мне», но подлежащее тут I, и с ним am: I'm sad.",
+     "en": "«Мне грустно» starts with «мне», but the subject here is I, with am: I'm sad."
+    },
+    {
+     "text": "I",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Пропущен am: sad не глагол, и перед ним нужен am: I'm sad.",
+     "en": "The verb is missing: sad is not a verb, so it needs am before it: I'm sad."
     },
     {
      "text": "I'm",
      "right": true,
      "tag": null,
-     "ru": "Возраст говорят через am: I'm 40. Подлежащее I, а не me, и глагол am, а не have.",
-     "en": "Age is given with am: I'm 40. The subject is I, not me, and the verb is am, not have."
+     "ru": "«Мне грустно» по-английски I'm sad: подлежащее I, глагол am.",
+     "en": "«Мне грустно» in English is I'm sad: the subject I with the verb am."
     }
    ],
-   "translation_ru": "Мне 40, но Железный человек всё ещё мой любимый герой!",
+   "translation_ru": "Сегодня больше никаких Rivals? Мне так грустно!",
    "gloss": null
   },
   {
@@ -796,33 +796,33 @@
    "theme": "a0-it-weather-time",
    "kind": "fill_gap",
    "interest": "general",
-   "contrast": true,
-   "sentence": "___ ten o'clock. Where is Pasha?",
-   "full": "It's ten o'clock. Where is Pasha?",
+   "contrast": false,
+   "sentence": "Brr! ___ so cold at this bus stop!",
+   "full": "Brr! It's so cold at this bus stop!",
    "options": [
     {
      "text": "Now is",
      "right": false,
      "tag": "adverb-as-subject",
-     "ru": "Now не ставят на место подлежащего: «Сейчас десять часов» по-английски It's ten o'clock.",
-     "en": "Now does not take the subject's place: «Сейчас десять часов» in English is It's ten o'clock."
+     "ru": "Now не ставят на место подлежащего: «Сейчас так холодно» по-английски It's so cold.",
+     "en": "Now does not take the subject's place: «Сейчас так холодно» in English is It's so cold."
     },
     {
      "text": "It's",
      "right": true,
      "tag": null,
-     "ru": "Время говорят через it is: It's ten o'clock. Подлежащее it, а не now.",
-     "en": "Time is told with it is: It's ten o'clock. The subject is it, not now."
+     "ru": "О погоде говорят через it is: It's so cold. Подлежащее it, а не now.",
+     "en": "Weather is described with it is: It's so cold. The subject is it, not now."
     },
     {
      "text": "Is",
      "right": false,
      "tag": "it-left-out",
-     "ru": "Пропущено it: в английском у is должно быть подлежащее, и о времени это it: It's ten o'clock.",
-     "en": "The subject it is missing: in English is needs a subject, and for the time that subject is it: It's ten o'clock."
+     "ru": "Пропущено it: в «Так холодно» нет подлежащего, а в английском без it нельзя: It's so cold.",
+     "en": "The subject it is missing: «Так холодно» has no subject, but English needs it: It's so cold."
     }
    ],
-   "translation_ru": "Сейчас десять часов. Где Паша?",
+   "translation_ru": "Брр! Так холодно на этой остановке!",
    "gloss": null
   },
   {
@@ -831,31 +831,31 @@
    "interest": "general",
    "contrast": false,
    "sentence": "How is the weather in Moscow?",
-   "full": "It's very cold today.",
+   "full": "It's minus 20 now!",
    "options": [
     {
-     "text": "It's very cold today.",
+     "text": "It's minus 20 now!",
      "right": true,
      "tag": null,
-     "ru": "О погоде говорят через it is: It's very cold today.",
-     "en": "Weather is described with it is: It's very cold today."
+     "ru": "О погоде говорят через it is: It's minus 20 now. Подлежащее it, а now стоит в конце.",
+     "en": "Weather is described with it is: It's minus 20 now. The subject is it, and now goes at the end."
     },
     {
-     "text": "Is very cold today.",
+     "text": "Now is minus 20!",
      "right": false,
-     "tag": "it-left-out",
-     "ru": "Пропущено it: в «Сегодня очень холодно» нет подлежащего, а в английском без it нельзя: It's very cold today.",
-     "en": "The subject it is missing: «Сегодня очень холодно» has no subject, but English needs it: It's very cold today."
+     "tag": "adverb-as-subject",
+     "ru": "Now не ставят на место подлежащего: «Сейчас минус 20» по-английски It's minus 20 now.",
+     "en": "Now does not take the subject's place: «Сейчас минус 20» in English is It's minus 20 now."
     },
     {
-     "text": "It very cold today.",
+     "text": "It minus 20 now!",
      "right": false,
      "tag": "be-omitted",
-     "ru": "Пропущен is: в русском «быть» в настоящем времени не говорят, а в английском нужен is: It's very cold.",
-     "en": "The verb is missing: Russian leaves out «быть» in the present, but English needs is: It's very cold."
+     "ru": "Пропущен is: в «Сейчас минус 20» нет глагола, а в английском нужен is: It's minus 20 now.",
+     "en": "The verb is missing: «Сейчас минус 20» has no verb, but English needs is: It's minus 20 now."
     }
    ],
-   "translation_ru": "— Как погода в Москве? — Сегодня очень холодно.",
+   "translation_ru": "— Как погода в Москве? — Сейчас минус 20!",
    "gloss": null
   },
   {
@@ -943,8 +943,8 @@
      "text": "No, it not far from here.",
      "right": false,
      "tag": "be-omitted",
-     "ru": "Пропущен is: not ставят после is, а сам is не пропускают: it's not far.",
-     "en": "The verb is missing: not goes after is, and is itself stays: it's not far."
+     "ru": "Пропущен is: в «Недалеко» нет глагола, а в английском нужен is, и not стоит после него: it's not far.",
+     "en": "The verb is missing: «Недалеко» has no verb, but English needs is, and not comes after it: it's not far."
     },
     {
      "text": "No, it's not far from here.",
@@ -995,32 +995,32 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «На улице тепло и солнечно»?",
-   "full": "It's warm and sunny outside.",
+   "sentence": "Как сказать: «Сейчас на улице тепло и солнечно»?",
+   "full": "It's warm and sunny outside now.",
    "options": [
     {
-     "text": "Is warm and sunny outside.",
+     "text": "Is warm and sunny outside now.",
      "right": false,
      "tag": "it-left-out",
-     "ru": "Пропущено it: в «На улице тепло» нет подлежащего, а в английском без it нельзя: It's warm and sunny.",
-     "en": "The subject it is missing: «На улице тепло» has no subject, but English needs it: It's warm and sunny."
+     "ru": "Пропущено it: в «На улице тепло» нет подлежащего, а в английском без it нельзя: It's warm.",
+     "en": "The subject it is missing: «На улице тепло» has no subject, but English needs it: It's warm."
     },
     {
-     "text": "It's warm and sunny outside.",
+     "text": "It's warm and sunny outside now.",
      "right": true,
      "tag": null,
-     "ru": "О погоде говорят через it is: It's warm and sunny outside.",
-     "en": "Weather is described with it is: It's warm and sunny outside."
+     "ru": "О погоде говорят через it is: It's warm and sunny outside now. Подлежащее it, а now в конце.",
+     "en": "Weather is described with it is: It's warm and sunny outside now. The subject is it, and now goes at the end."
     },
     {
-     "text": "It warm and sunny outside.",
+     "text": "Now is warm and sunny outside.",
      "right": false,
-     "tag": "be-omitted",
-     "ru": "Пропущен is: в русском «быть» в настоящем времени не говорят, а в английском нужен is: It's warm.",
-     "en": "The verb is missing: Russian leaves out «быть» in the present, but English needs is: It's warm."
+     "tag": "adverb-as-subject",
+     "ru": "Now не ставят на место подлежащего: «Сейчас тепло» по-английски It's warm now.",
+     "en": "Now does not take the subject's place: «Сейчас тепло» in English is It's warm now."
     }
    ],
-   "translation_ru": "На улице тепло и солнечно.",
+   "translation_ru": "Сейчас на улице тепло и солнечно.",
    "gloss": null
   },
   {
@@ -1061,32 +1061,32 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Wow, ___ so warm today!",
-   "full": "Wow, it's so warm today!",
+   "sentence": "Wow, ___ so warm! Spring is here!",
+   "full": "Wow, it's so warm! Spring is here!",
    "options": [
     {
-     "text": "it",
+     "text": "is",
      "right": false,
-     "tag": "be-omitted",
-     "ru": "Пропущен is: в «Сегодня так тепло» нет глагола, а в английском нужен is: it's so warm.",
-     "en": "The verb is missing: «Сегодня так тепло» has no verb, but English needs is: it's so warm."
+     "tag": "it-left-out",
+     "ru": "Пропущено it: в «Как тепло» нет подлежащего, а в английском без it нельзя: it's so warm.",
+     "en": "The subject it is missing: «Как тепло» has no subject, but English needs it: it's so warm."
     },
     {
      "text": "it's",
      "right": true,
      "tag": null,
-     "ru": "О погоде говорят через it is: it's so warm today.",
-     "en": "Weather is described with it is: it's so warm today."
+     "ru": "О погоде говорят через it is: it's so warm. Подлежащее it, а не now.",
+     "en": "Weather is described with it is: it's so warm. The subject is it, not now."
     },
     {
-     "text": "is",
+     "text": "now is",
      "right": false,
-     "tag": "it-left-out",
-     "ru": "Пропущено it: в «Сегодня так тепло» нет подлежащего, а в английском без it нельзя: it's so warm.",
-     "en": "The subject it is missing: «Сегодня так тепло» has no subject, but English needs it: it's so warm."
+     "tag": "adverb-as-subject",
+     "ru": "Now не ставят на место подлежащего: «Сейчас так тепло» по-английски it's so warm.",
+     "en": "Now does not take the subject's place: «Сейчас так тепло» in English is it's so warm."
     }
    ],
-   "translation_ru": "Ого, как сегодня тепло!",
+   "translation_ru": "Ого, как тепло! Весна пришла!",
    "gloss": null
   },
   {
@@ -1292,39 +1292,39 @@
    "kind": "pick_reply",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Is the doctor here?",
-   "full": "Not yet. It's very early.",
+   "sentence": "Is the pharmacy near here?",
+   "full": "Yes, it's only two minutes.",
    "options": [
     {
-     "text": "Not yet. Now is very early.",
+     "text": "Yes, is only two minutes.",
      "right": false,
-     "tag": "adverb-as-subject",
-     "ru": "Now не ставят на место подлежащего: «Сейчас очень рано» по-английски It's very early.",
-     "en": "Now does not take the subject's place: «Сейчас очень рано» in English is It's very early."
+     "tag": "it-left-out",
+     "ru": "Пропущено it: в английском у is должно быть подлежащее, и о расстоянии это it: it's only two minutes.",
+     "en": "The subject it is missing: in English is needs a subject, and for distance that subject is it: it's only two minutes."
     },
     {
-     "text": "Not yet. It very early.",
+     "text": "Yes, it only two minutes.",
      "right": false,
      "tag": "be-omitted",
-     "ru": "Пропущен is: в «Очень рано» нет глагола, а в английском нужен is: It's very early.",
-     "en": "The verb is missing: «Очень рано» has no verb, but English needs is: It's very early."
+     "ru": "Пропущен is: в «Всего две минуты» нет глагола, а в английском нужен is: it's only two minutes.",
+     "en": "The verb is missing: «Всего две минуты» has no verb, but English needs is: it's only two minutes."
     },
     {
-     "text": "Not yet. It's very early.",
+     "text": "Yes, it's only two minutes.",
      "right": true,
      "tag": null,
-     "ru": "О времени говорят через it is: It's very early.",
-     "en": "Time is told with it is: It's very early."
+     "ru": "О расстоянии говорят через it is: it's only two minutes.",
+     "en": "Distance is told with it is: it's only two minutes."
     }
    ],
-   "translation_ru": "— Врач уже здесь? — Ещё нет. Сейчас очень рано.",
+   "translation_ru": "— Аптека где-то рядом? — Да, всего две минуты.",
    "gloss": null
   },
   {
    "theme": "a0-it-weather-time",
    "kind": "fill_gap",
    "interest": "interviews",
-   "contrast": false,
+   "contrast": true,
    "sentence": "___ 9:50, and the interview is at ten!",
    "full": "It's 9:50, and the interview is at ten!",
    "options": [
@@ -1391,32 +1391,32 @@
    "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "How is Turkey?",
-   "full": "Great! It's very hot here.",
+   "sentence": "Is it far from your flat to the university?",
+   "full": "Yes, it's very far, an hour by bus.",
    "options": [
     {
-     "text": "Great! Is very hot here.",
+     "text": "Yes, is very far, an hour by bus.",
      "right": false,
      "tag": "it-left-out",
-     "ru": "Пропущено it: в «Здесь очень жарко» нет подлежащего, а в английском без it нельзя: It's very hot here.",
-     "en": "The subject it is missing: «Здесь очень жарко» has no subject, but English needs it: It's very hot here."
+     "ru": "Пропущено it: в «Очень далеко» нет подлежащего, а в английском без it нельзя: it's very far.",
+     "en": "The subject it is missing: «Очень далеко» has no subject, but English needs it: it's very far."
     },
     {
-     "text": "Great! Here is very hot.",
+     "text": "Yes, it very far, an hour by bus.",
      "right": false,
-     "tag": "adverb-as-subject",
-     "ru": "«Здесь жарко» начинается с «здесь», но в фразах о погоде here не ставят на место подлежащего: It's very hot here.",
-     "en": "«Здесь жарко» starts with «здесь», but in weather sentences here does not take the subject's place: It's very hot here."
+     "tag": "be-omitted",
+     "ru": "Пропущен is: в «Очень далеко» нет глагола, а в английском нужен is: it's very far.",
+     "en": "The verb is missing: «Очень далеко» has no verb, but English needs is: it's very far."
     },
     {
-     "text": "Great! It's very hot here.",
+     "text": "Yes, it's very far, an hour by bus.",
      "right": true,
      "tag": null,
-     "ru": "О погоде говорят через it is, а here стоит в конце: It's very hot here.",
-     "en": "Weather is described with it is, and here goes at the end: It's very hot here."
+     "ru": "О расстоянии говорят через it is: it's very far.",
+     "en": "Distance is told with it is: it's very far."
     }
    ],
-   "translation_ru": "— Как там Турция? — Отлично! Здесь очень жарко.",
+   "translation_ru": "— От твоей квартиры до универа далеко? — Да, очень далеко, час на автобусе.",
    "gloss": null
   },
   {
@@ -1523,29 +1523,29 @@
    "kind": "fill_gap",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "What? ___ only nine o'clock! One more match!",
-   "full": "What? It's only nine o'clock! One more match!",
+   "sentence": "What? ___ only nine! One more match!",
+   "full": "What? It's only nine! One more match!",
    "options": [
     {
      "text": "Is",
      "right": false,
      "tag": "it-left-out",
-     "ru": "Пропущено it: в английском у is должно быть подлежащее, и о времени это it: It's only nine o'clock.",
-     "en": "The subject it is missing: in English is needs a subject, and for the time that subject is it: It's only nine o'clock."
+     "ru": "Пропущено it: в английском у is должно быть подлежащее, и о времени это it: It's only nine.",
+     "en": "The subject it is missing: in English is needs a subject, and for the time that subject is it: It's only nine."
     },
     {
      "text": "It's",
      "right": true,
      "tag": null,
-     "ru": "Время говорят через it is: It's only nine o'clock.",
-     "en": "Time is told with it is: It's only nine o'clock."
+     "ru": "Время говорят через it is: It's only nine. Подлежащее it, а не now.",
+     "en": "Time is told with it is: It's only nine. The subject is it, not now."
     },
     {
-     "text": "It",
+     "text": "Now is",
      "right": false,
-     "tag": "be-omitted",
-     "ru": "Пропущен is: в «Только девять» нет глагола, а в английском нужен is: It's only nine o'clock.",
-     "en": "The verb is missing: «Только девять» has no verb, but English needs is: It's only nine o'clock."
+     "tag": "adverb-as-subject",
+     "ru": "Now не ставят на место подлежащего: «Сейчас только девять» по-английски It's only nine.",
+     "en": "Now does not take the subject's place: «Сейчас только девять» in English is It's only nine."
     }
    ],
    "translation_ru": "Что? Сейчас только девять! Ещё один матч!",
@@ -1556,33 +1556,33 @@
    "kind": "pick_reply",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Ready for the next match?",
-   "full": "Sorry, it's 2 a.m. here!",
+   "sentence": "Your mic is so noisy!",
+   "full": "Sorry, it's so hot here. The fan is on.",
    "options": [
     {
-     "text": "Sorry, it's 2 a.m. here!",
+     "text": "Sorry, it's so hot here. The fan is on.",
      "right": true,
      "tag": null,
-     "ru": "Время говорят через it is, а here стоит в конце: it's 2 a.m. here.",
-     "en": "Time is told with it is, and here goes at the end: it's 2 a.m. here."
+     "ru": "О погоде и жаре говорят через it is, а here стоит в конце: it's so hot here.",
+     "en": "Weather and heat are described with it is, and here goes at the end: it's so hot here."
     },
     {
-     "text": "Sorry, here is 2 a.m.!",
+     "text": "Sorry, here is so hot. The fan is on.",
      "right": false,
      "tag": "adverb-as-subject",
-     "ru": "«У меня тут два часа ночи» тянет начать с here, но here не ставят на место подлежащего: it's 2 a.m. here.",
-     "en": "«У меня тут два часа ночи» tempts you to start with here, but here does not take the subject's place: it's 2 a.m. here."
+     "ru": "«Здесь жарко» начинается с «здесь», но в фразах о погоде here не ставят на место подлежащего: it's so hot here.",
+     "en": "«Здесь жарко» starts with «здесь», but in weather sentences here does not take the subject's place: it's so hot here."
     },
     {
-     "text": "Sorry, it 2 a.m. here!",
+     "text": "Sorry, it so hot here. The fan is on.",
      "right": false,
      "tag": "be-omitted",
-     "ru": "Пропущен is: в «Тут два часа ночи» нет глагола, а в английском нужен is: it's 2 a.m. here.",
-     "en": "The verb is missing: «Тут два часа ночи» has no verb, but English needs is: it's 2 a.m. here."
+     "ru": "Пропущен is: в «Здесь так жарко» нет глагола, а в английском нужен is: it's so hot here.",
+     "en": "The verb is missing: «Здесь так жарко» has no verb, but English needs is: it's so hot here."
     }
    ],
-   "translation_ru": "— Готов к следующему матчу? — Извини, у меня тут два часа ночи!",
-   "gloss": "a.m. — до полудня: 2 a.m. значит два часа ночи"
+   "translation_ru": "— У тебя так шумит микрофон! — Извини, у меня тут так жарко. Вентилятор включён.",
+   "gloss": null
   }
  ],
  "placement": []
