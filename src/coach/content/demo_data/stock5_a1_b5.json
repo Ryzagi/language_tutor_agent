@@ -1,0 +1,1589 @@
+{
+ "exercises": [
+  {
+   "theme": "a1-some-any",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Don't run! There ___ water on the floor.",
+   "full": "Don't run! There is some water on the floor.",
+   "options": [
+    {
+     "text": "is some",
+     "right": true,
+     "tag": null,
+     "ru": "Предложение утвердительное, поэтому some. Water неисчисляемое, и глагол в единственном числе: is.",
+     "en": "The sentence is positive, so it takes some. Water is uncountable, so the verb is singular: is."
+    },
+    {
+     "text": "are some",
+     "right": false,
+     "tag": "uncountable-plural-verb",
+     "ru": "Water — неисчисляемое слово, глагол при нём в единственном числе: is some water. Some не делает его множественным.",
+     "en": "Water is uncountable, so its verb is singular: is some water. Some does not make it plural."
+    },
+    {
+     "text": "is any",
+     "right": false,
+     "tag": "any-in-positive",
+     "ru": "В утвердительном предложении после there is в значении «немного» ставят some, а не any.",
+     "en": "In a positive sentence after there is, a little is some, not any."
+    }
+   ],
+   "translation_ru": "Не бегай! На полу вода.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Дома нет хлеба, но есть рис»?",
+   "full": "There isn't any bread at home, but there is some rice.",
+   "options": [
+    {
+     "text": "There isn't any bread at home, but there is any rice.",
+     "right": false,
+     "tag": "any-in-positive",
+     "ru": "Вторая половина утвердительная («есть рис»), поэтому some rice, а не any.",
+     "en": "The second half is positive («есть рис»), so some rice, not any."
+    },
+    {
+     "text": "There isn't any bread at home, but there are some rice.",
+     "right": false,
+     "tag": "uncountable-plural-verb",
+     "ru": "Rice — неисчисляемое слово, поэтому there is some rice, а не are.",
+     "en": "Rice is uncountable, so there is some rice, not are."
+    },
+    {
+     "text": "There isn't any bread at home, but there is some rice.",
+     "right": true,
+     "tag": null,
+     "ru": "В отрицании («нет хлеба») any, в утверждении («есть рис») some; rice неисчисляемое, поэтому is.",
+     "en": "The negative half takes any, the positive half takes some; rice is uncountable, so is."
+    }
+   ],
+   "translation_ru": "Дома нет хлеба, но есть рис.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "You can make a sandwich. There ___ cheese in the fridge.",
+   "full": "You can make a sandwich. There is some cheese in the fridge.",
+   "options": [
+    {
+     "text": "is any",
+     "right": false,
+     "tag": "any-in-positive",
+     "ru": "По-русски «в холодильнике есть сыр» — без отдельного слова, но в утвердительном предложении нужно some, а не any.",
+     "en": "Russian says «есть сыр» with no extra word, but a positive sentence needs some here, not any."
+    },
+    {
+     "text": "is some",
+     "right": true,
+     "tag": null,
+     "ru": "Сыр в холодильнике есть: это утверждение, значит some; cheese неисчисляемое, поэтому is.",
+     "en": "This says there is cheese, a positive statement, so some; cheese is uncountable, so is."
+    },
+    {
+     "text": "are some",
+     "right": false,
+     "tag": "uncountable-plural-verb",
+     "ru": "Cheese неисчисляемое: с ним is, а не are, даже после some.",
+     "en": "Cheese is uncountable: it takes is, not are, even after some."
+    }
+   ],
+   "translation_ru": "Можешь сделать бутерброд. В холодильнике есть сыр.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Look at your T-shirt!",
+   "full": "Oh no! There's some chocolate on it.",
+   "options": [
+    {
+     "text": "Oh no! There's any chocolate on it.",
+     "right": false,
+     "tag": "any-in-positive",
+     "ru": "Это утверждение, а в значении «немного» в утвердительном предложении нужно some.",
+     "en": "This is a positive statement, and a little in a positive sentence is some."
+    },
+    {
+     "text": "Oh no! There's some chocolate on it.",
+     "right": true,
+     "tag": null,
+     "ru": "Утверждение, поэтому some; chocolate здесь неисчисляемое, поэтому there's (there is).",
+     "en": "A positive statement takes some; chocolate is uncountable here, so there's (there is)."
+    },
+    {
+     "text": "Oh no! There are some chocolate on it.",
+     "right": false,
+     "tag": "uncountable-plural-verb",
+     "ru": "Chocolate здесь неисчисляемое слово: there is (there's), а не there are.",
+     "en": "Chocolate is uncountable here: there is (there's), not there are."
+    }
+   ],
+   "translation_ru": "— Посмотри на свою футболку! — Ой, нет! На ней шоколад.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "You look tired, Dr Sokolov. There ___ coffee in the staff room.",
+   "full": "You look tired, Dr Sokolov. There is some coffee in the staff room.",
+   "options": [
+    {
+     "text": "are some",
+     "right": false,
+     "tag": "uncountable-plural-verb",
+     "ru": "Coffee здесь неисчисляемое слово, поэтому глагол в единственном числе: is some coffee.",
+     "en": "Coffee is uncountable here, so the verb is singular: is some coffee."
+    },
+    {
+     "text": "is any",
+     "right": false,
+     "tag": "any-in-positive",
+     "ru": "Any в значении «немного» в утвердительное предложение не ставят: There is some coffee.",
+     "en": "Any does not mean a little in a positive sentence: There is some coffee."
+    },
+    {
+     "text": "is some",
+     "right": true,
+     "tag": null,
+     "ru": "Утвердительное предложение с неисчисляемым coffee: is some.",
+     "en": "A positive sentence with uncountable coffee: is some."
+    }
+   ],
+   "translation_ru": "Вы выглядите уставшим, доктор Соколов. В комнате для персонала есть кофе.",
+   "gloss": "staff room — комната для персонала"
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "I can't make pancakes. There ___ milk.",
+   "full": "I can't make pancakes. There isn't any milk.",
+   "options": [
+    {
+     "text": "isn't some",
+     "right": false,
+     "tag": "some-in-negative",
+     "ru": "В отрицании после isn't ставят any, а не some. По-русски тут просто «молока нет», поэтому легко выбрать наугад.",
+     "en": "After isn't, in a negative, it is any, not some. Russian just says «молока нет», so it is easy to guess wrong."
+    },
+    {
+     "text": "is no any",
+     "right": false,
+     "tag": "no-any",
+     "ru": "No и any вместе не ставят. «Нет никакого молока» по словам не переводят: There isn't any milk.",
+     "en": "No and any never go together. Do not translate «нет никакого» word for word: There isn't any milk."
+    },
+    {
+     "text": "isn't any",
+     "right": true,
+     "tag": null,
+     "ru": "Молока нет: это отрицание, а в отрицании нужно any.",
+     "en": "There is no milk: a negative, and a negative takes any."
+    }
+   ],
+   "translation_ru": "Я не могу сделать блины. Молока нет.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Is it cold in Moscow now?",
+   "full": "Yes! There's some snow outside.",
+   "options": [
+    {
+     "text": "Yes! There's some snow outside.",
+     "right": true,
+     "tag": null,
+     "ru": "Снег есть: это утверждение, поэтому some; snow неисчисляемое, значит is (there's).",
+     "en": "There is snow, a positive statement, so some; snow is uncountable, so is (there's)."
+    },
+    {
+     "text": "Yes! There are some snow outside.",
+     "right": false,
+     "tag": "uncountable-plural-verb",
+     "ru": "Snow — неисчисляемое слово: there's, а не there are.",
+     "en": "Snow is an uncountable noun: there's, not there are."
+    },
+    {
+     "text": "Yes! There's any snow outside.",
+     "right": false,
+     "tag": "any-in-positive",
+     "ru": "Any ставят в отрицаниях и вопросах, а «на улице есть снег» — утверждение, тут нужно some.",
+     "en": "Any goes in negatives and questions; «на улице есть снег» is positive, so it needs some."
+    }
+   ],
+   "translation_ru": "— В Москве сейчас холодно? — Да! На улице снег.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "This cafe is nice, but there ___ Wi-Fi.",
+   "full": "This cafe is nice, but there isn't any Wi-Fi.",
+   "options": [
+    {
+     "text": "isn't any",
+     "right": true,
+     "tag": null,
+     "ru": "Isn't делает предложение отрицанием, поэтому any.",
+     "en": "Isn't makes the sentence negative, so any."
+    },
+    {
+     "text": "isn't some",
+     "right": false,
+     "tag": "some-in-negative",
+     "ru": "Some — для утвердительных предложений; после isn't нужно any.",
+     "en": "Some is for positive sentences; after isn't you need any."
+    },
+    {
+     "text": "is no any",
+     "right": false,
+     "tag": "no-any",
+     "ru": "Слово no уже делает предложение отрицанием, any к нему не добавляют. Правильно: isn't any.",
+     "en": "No already makes the sentence negative; any is not added to it. Say isn't any."
+    }
+   ],
+   "translation_ru": "Это кафе хорошее, но здесь нет вай-фая.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «В нашем городке нет музеев, но есть хорошие кафе»?",
+   "full": "There aren't any museums in our town, but there are some nice cafes.",
+   "options": [
+    {
+     "text": "There aren't any museums in our town, but there are some nice cafes.",
+     "right": true,
+     "tag": null,
+     "ru": "Aren't any — в отрицательной половине, are some — в утвердительной.",
+     "en": "Aren't any in the negative half, are some in the positive half."
+    },
+    {
+     "text": "There aren't some museums in our town, but there are some nice cafes.",
+     "right": false,
+     "tag": "some-in-negative",
+     "ru": "Первая половина — отрицание (aren't), а в отрицании нужно any: aren't any museums.",
+     "en": "The first half is negative, aren't, and a negative takes any: aren't any museums."
+    },
+    {
+     "text": "There aren't any museums in our town, but there are any nice cafes.",
+     "right": false,
+     "tag": "any-in-positive",
+     "ru": "«Есть хорошие кафе» — утверждение, тут нужно some: there are some nice cafes.",
+     "en": "«Есть хорошие кафе» is a positive statement, so it needs some: there are some nice cafes."
+    }
+   ],
+   "translation_ru": "В нашем городке нет музеев, но есть хорошие кафе.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Let's take a taxi. There ___ buses after midnight.",
+   "full": "Let's take a taxi. There aren't any buses after midnight.",
+   "options": [
+    {
+     "text": "are no any",
+     "right": false,
+     "tag": "no-any",
+     "ru": "Русское «нет никаких автобусов» тянет к no any, но в английском no и any вместе не ставят: aren't any.",
+     "en": "Russian «нет никаких» suggests no any, but English never puts no and any together: aren't any."
+    },
+    {
+     "text": "aren't any",
+     "right": true,
+     "tag": null,
+     "ru": "Отрицание aren't с множественным числом buses: нужно any.",
+     "en": "A negative, aren't, with plural buses: any is needed."
+    },
+    {
+     "text": "aren't some",
+     "right": false,
+     "tag": "some-in-negative",
+     "ru": "После aren't some не ставят: в отрицании нужно any.",
+     "en": "Some does not follow aren't: a negative takes any."
+    }
+   ],
+   "translation_ru": "Давай возьмём такси. После полуночи автобусов нет.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Who's our healer today?",
+   "full": "We don't have any healers. I can play Mantis!",
+   "options": [
+    {
+     "text": "We don't have some healers. I can play Mantis!",
+     "right": false,
+     "tag": "some-in-negative",
+     "ru": "В отрицании с don't have нужно any: don't have any healers.",
+     "en": "A negative with don't have needs any: don't have any healers."
+    },
+    {
+     "text": "We have no any healers. I can play Mantis!",
+     "right": false,
+     "tag": "no-any",
+     "ru": "No any — перевод «нет никаких» по словам; после no слово any не ставят.",
+     "en": "No any copies «нет никаких» word for word; after no, any is not used."
+    },
+    {
+     "text": "We don't have any healers. I can play Mantis!",
+     "right": true,
+     "tag": null,
+     "ru": "Хилов нет: это отрицание с don't have, поэтому any.",
+     "en": "There are no healers: a negative with don't have, so any."
+    }
+   ],
+   "translation_ru": "— Кто у нас сегодня хил? — У нас нет хилов. Я могу сыграть за Мантис!",
+   "gloss": "healer — хил, тот, кто лечит команду"
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Sorry, there ___ jobs for designers at the moment.",
+   "full": "Sorry, there aren't any jobs for designers at the moment.",
+   "options": [
+    {
+     "text": "aren't some",
+     "right": false,
+     "tag": "some-in-negative",
+     "ru": "В отрицании (aren't) нужно any, а не some: по-русски тут просто «вакансий нет».",
+     "en": "In a negative, aren't, it is any, not some; Russian just says «вакансий нет»."
+    },
+    {
+     "text": "aren't any",
+     "right": true,
+     "tag": null,
+     "ru": "Вакансий нет: это отрицание, поэтому aren't any.",
+     "en": "There are no jobs: a negative, so aren't any."
+    },
+    {
+     "text": "are no any",
+     "right": false,
+     "tag": "no-any",
+     "ru": "Либо no, либо not … any, но не оба сразу: are no any — ошибка.",
+     "en": "Use either no or not ... any, never both: are no any is wrong."
+    }
+   ],
+   "translation_ru": "Извините, сейчас нет вакансий для дизайнеров.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Сегодня нет горячей воды»?",
+   "full": "There isn't any hot water today.",
+   "options": [
+    {
+     "text": "There aren't any hot water today.",
+     "right": false,
+     "tag": "uncountable-plural-verb",
+     "ru": "Water неисчисляемое: there isn't, а не there aren't.",
+     "en": "Water is uncountable: there isn't, not there aren't."
+    },
+    {
+     "text": "There isn't any hot water today.",
+     "right": true,
+     "tag": null,
+     "ru": "Неисчисляемое water — isn't, а в отрицании any.",
+     "en": "Uncountable water takes isn't, and a negative takes any."
+    },
+    {
+     "text": "There isn't some hot water today.",
+     "right": false,
+     "tag": "some-in-negative",
+     "ru": "Some в отрицание не ставят: русское «воды нет» обходится без такого слова, но по-английски нужно any.",
+     "en": "Some does not go in a negative: Russian «воды нет» has no such word, but English needs any."
+    }
+   ],
+   "translation_ru": "Сегодня нет горячей воды.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "I ___ tips for Tracer. I only play Mercy.",
+   "full": "I don't have any tips for Tracer. I only play Mercy.",
+   "options": [
+    {
+     "text": "have no any",
+     "right": false,
+     "tag": "no-any",
+     "ru": "No и any вместе не ставят: «нет никаких советов» — это don't have any.",
+     "en": "No and any never go together: «нет никаких советов» is don't have any."
+    },
+    {
+     "text": "don't have some",
+     "right": false,
+     "tag": "some-in-negative",
+     "ru": "После don't have нужно any, а не some: это отрицание.",
+     "en": "After don't have, use any, not some: it is a negative."
+    },
+    {
+     "text": "don't have any",
+     "right": true,
+     "tag": null,
+     "ru": "Отрицание don't have, поэтому any.",
+     "en": "A negative, don't have, so any."
+    }
+   ],
+   "translation_ru": "У меня нет советов по Трейсер. Я играю только за Ангела.",
+   "gloss": "tip — совет"
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Как сказать: «У меня нет опыта работы, но есть хорошие идеи»?",
+   "full": "I don't have any work experience, but I have some good ideas.",
+   "options": [
+    {
+     "text": "I don't have any work experience, but I have any good ideas.",
+     "right": false,
+     "tag": "any-in-positive",
+     "ru": "Вторая половина утвердительная (I have), значит some good ideas.",
+     "en": "The second half is positive, I have, so some good ideas."
+    },
+    {
+     "text": "I don't have some work experience, but I have some good ideas.",
+     "right": false,
+     "tag": "some-in-negative",
+     "ru": "После don't have ставят any: don't have any work experience.",
+     "en": "After don't have, use any: don't have any work experience."
+    },
+    {
+     "text": "I don't have any work experience, but I have some good ideas.",
+     "right": true,
+     "tag": null,
+     "ru": "Don't have any — в отрицании, have some — в утверждении.",
+     "en": "Don't have any in the negative, have some in the positive."
+    }
+   ],
+   "translation_ru": "У меня нет опыта работы, но есть хорошие идеи.",
+   "gloss": "experience — опыт"
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "I want to buy boots, but I ___ gold.",
+   "full": "I want to buy boots, but I don't have any gold.",
+   "options": [
+    {
+     "text": "don't have any",
+     "right": true,
+     "tag": null,
+     "ru": "Золота нет: отрицание с don't have, поэтому any.",
+     "en": "No gold: a negative with don't have, so any."
+    },
+    {
+     "text": "have no any",
+     "right": false,
+     "tag": "no-any",
+     "ru": "Have no any — дословный перевод «нет никакого». Нужно don't have any gold (или have no gold).",
+     "en": "Have no any copies Russian «нет никакого» word for word. Say don't have any gold (or have no gold)."
+    },
+    {
+     "text": "don't have some",
+     "right": false,
+     "tag": "some-in-negative",
+     "ru": "Some в отрицании после don't have не ставят, нужно any.",
+     "en": "Some does not go in a negative after don't have; it needs any."
+    }
+   ],
+   "translation_ru": "Я хочу купить сапоги, но у меня нет золота.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Can you pay for lunch today?",
+   "full": "I can't. There isn't any money on my card.",
+   "options": [
+    {
+     "text": "I can't. There isn't any money on my card.",
+     "right": true,
+     "tag": null,
+     "ru": "Money неисчисляемое, поэтому isn't; это отрицание, поэтому any.",
+     "en": "Money is uncountable, so isn't; it is a negative, so any."
+    },
+    {
+     "text": "I can't. There is no any money on my card.",
+     "right": false,
+     "tag": "no-any",
+     "ru": "No и any вместе не ставят: there isn't any money (или there is no money).",
+     "en": "No and any never go together: there isn't any money (or there is no money)."
+    },
+    {
+     "text": "I can't. There aren't any money on my card.",
+     "right": false,
+     "tag": "uncountable-plural-verb",
+     "ru": "«Деньги» по-русски во множественном числе, но money неисчисляемое: there isn't, а не aren't.",
+     "en": "Russian «деньги» is plural, but money is uncountable: there isn't, not aren't."
+    }
+   ],
+   "translation_ru": "— Можешь заплатить сегодня за обед? — Не могу. На карте нет денег.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "My brother ___ plans for the weekend. Let's invite him!",
+   "full": "My brother doesn't have any plans for the weekend. Let's invite him!",
+   "options": [
+    {
+     "text": "doesn't have some",
+     "right": false,
+     "tag": "some-in-negative",
+     "ru": "Doesn't have делает предложение отрицанием, а в отрицании any. Русское «у него нет планов» не подсказывает, и some ставят наугад.",
+     "en": "Doesn't have makes a negative, and a negative takes any. Russian «у него нет планов» gives no clue, so some is a guess."
+    },
+    {
+     "text": "doesn't have any",
+     "right": true,
+     "tag": null,
+     "ru": "Doesn't have — отрицание, значит any.",
+     "en": "Doesn't have is a negative, so any."
+    },
+    {
+     "text": "has no any",
+     "right": false,
+     "tag": "no-any",
+     "ru": "В has no any лишнее слово: no уже значит «никаких». Нужно doesn't have any.",
+     "en": "Has no any has one word too many: no already means not any. Say doesn't have any."
+    }
+   ],
+   "translation_ru": "У моего брата нет планов на выходные. Давай его позовём!",
+   "gloss": null
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «В этом приложении нет рекламы»?",
+   "full": "This app doesn't have any ads.",
+   "options": [
+    {
+     "text": "This app doesn't have any ads.",
+     "right": true,
+     "tag": null,
+     "ru": "Doesn't have — отрицание, поэтому any ads.",
+     "en": "Doesn't have is a negative, so any ads."
+    },
+    {
+     "text": "This app has no any ads.",
+     "right": false,
+     "tag": "no-any",
+     "ru": "Has no any — это «нет никакой рекламы» по словам. По-английски либо no, либо not … any.",
+     "en": "Has no any is «нет никакой рекламы» word for word. English takes either no or not ... any."
+    },
+    {
+     "text": "This app doesn't have some ads.",
+     "right": false,
+     "tag": "some-in-negative",
+     "ru": "Some в отрицании после doesn't have не ставят: нужно any.",
+     "en": "Some is not used in a negative after doesn't have: it must be any."
+    }
+   ],
+   "translation_ru": "В этом приложении нет рекламы.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "My daughter loves Groot, but she ___ skins for him.",
+   "full": "My daughter loves Groot, but she doesn't have any skins for him.",
+   "options": [
+    {
+     "text": "has no any",
+     "right": false,
+     "tag": "no-any",
+     "ru": "No и any рядом не стоят: «нет никаких скинов» — doesn't have any skins.",
+     "en": "No and any do not stand together: «нет никаких скинов» is doesn't have any skins."
+    },
+    {
+     "text": "doesn't have any",
+     "right": true,
+     "tag": null,
+     "ru": "Это отрицание (doesn't have), поэтому any перед skins.",
+     "en": "This is a negative, doesn't have, so any before skins."
+    },
+    {
+     "text": "doesn't have some",
+     "right": false,
+     "tag": "some-in-negative",
+     "ru": "В отрицании some не ставят: doesn't have any.",
+     "en": "Some does not go in a negative: doesn't have any."
+    }
+   ],
+   "translation_ru": "Моя дочь обожает Грута, но у неё нет для него скинов.",
+   "gloss": "skin — внешний вид героя в игре"
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Nurse, can I have some juice, please?",
+   "full": "Sorry, there isn't any juice. Is water OK?",
+   "options": [
+    {
+     "text": "Sorry, there aren't any juice. Is water OK?",
+     "right": false,
+     "tag": "uncountable-plural-verb",
+     "ru": "Juice неисчисляемое: с ним isn't, а не aren't.",
+     "en": "Juice is uncountable: it takes isn't, not aren't."
+    },
+    {
+     "text": "Sorry, there isn't any juice. Is water OK?",
+     "right": true,
+     "tag": null,
+     "ru": "В отрицании any, а с неисчисляемым juice нужно isn't.",
+     "en": "A negative takes any, and uncountable juice takes isn't."
+    },
+    {
+     "text": "Sorry, there is no any juice. Is water OK?",
+     "right": false,
+     "tag": "no-any",
+     "ru": "No уже значит «нет», any рядом с ним лишнее: there isn't any juice.",
+     "en": "No already means not any, so any next to it is extra: there isn't any juice."
+    }
+   ],
+   "translation_ru": "— Сестра, можно мне сока, пожалуйста? — Извините, сока нет. Вода подойдёт?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Want to watch a film tonight? There ___ popcorn at my place!",
+   "full": "Want to watch a film tonight? There is some popcorn at my place!",
+   "options": [
+    {
+     "text": "is some",
+     "right": true,
+     "tag": null,
+     "ru": "Попкорн есть: это утверждение, поэтому some; popcorn неисчисляемое, отсюда is.",
+     "en": "You say there is popcorn, a positive statement, so some; popcorn is uncountable, hence is."
+    },
+    {
+     "text": "is any",
+     "right": false,
+     "tag": "any-in-positive",
+     "ru": "Any ставят в отрицаниях и вопросах, а здесь утверждение: there is some popcorn.",
+     "en": "Any goes in negatives and questions; this is a positive statement: there is some popcorn."
+    },
+    {
+     "text": "are some",
+     "right": false,
+     "tag": "uncountable-plural-verb",
+     "ru": "Popcorn — одно неисчисляемое слово, хотя зёрен много: is, а не are.",
+     "en": "Popcorn is one uncountable noun, though it has many pieces: is, not are."
+    }
+   ],
+   "translation_ru": "Хочешь вечером посмотреть фильм? У меня дома есть попкорн!",
+   "gloss": null
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Do you have a pen?",
+   "full": "I don't have any pens, but I have some pencils.",
+   "options": [
+    {
+     "text": "I don't have any pens, but I have some pencils.",
+     "right": true,
+     "tag": null,
+     "ru": "Ручек нет — any после don't have; карандаши есть — some после have.",
+     "en": "No pens: any after don't have; there are pencils: some after have."
+    },
+    {
+     "text": "I don't have any pens, but I have any pencils.",
+     "right": false,
+     "tag": "any-in-positive",
+     "ru": "«Есть карандаши» — утверждение, тут нужно some pencils, а не any.",
+     "en": "«Есть карандаши» is positive, so some pencils, not any."
+    },
+    {
+     "text": "I have no any pens, but I have some pencils.",
+     "right": false,
+     "tag": "no-any",
+     "ru": "No и any — два слова отрицания на одно место: «никаких ручек нет» — это don't have any pens (или have no pens).",
+     "en": "No and any are two negative words for one place: «никаких ручек нет» is don't have any pens (or have no pens)."
+    }
+   ],
+   "translation_ru": "— У тебя есть ручка? — Ручек у меня нет, но есть карандаши.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-some-any",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "I need to write about London for school.",
+   "full": "There's some good information on this website.",
+   "options": [
+    {
+     "text": "There are some good information on this website.",
+     "right": false,
+     "tag": "uncountable-plural-verb",
+     "ru": "Information неисчисляемое слово: there is (there's), а не there are.",
+     "en": "Information is uncountable: there is (there's), not there are."
+    },
+    {
+     "text": "There's any good information on this website.",
+     "right": false,
+     "tag": "any-in-positive",
+     "ru": "Предложение утвердительное, поэтому some, а не any: any — для отрицаний и вопросов.",
+     "en": "The sentence is positive, so some, not any: any is for negatives and questions."
+    },
+    {
+     "text": "There's some good information on this website.",
+     "right": true,
+     "tag": null,
+     "ru": "Information неисчисляемое, поэтому is; утверждение, поэтому some.",
+     "en": "Information is uncountable, so is; a positive statement, so some."
+    }
+   ],
+   "translation_ru": "— Мне нужно написать про Лондон для школы. — На этом сайте есть хорошая информация.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "It's a small village. Not ___ tourists come here.",
+   "full": "It's a small village. Not many tourists come here.",
+   "options": [
+    {
+     "text": "much",
+     "right": false,
+     "tag": "much-for-many",
+     "ru": "Tourists — множественное число, а с ним many. Much — для неисчисляемых слов, хотя по-русски «много» одно на всё.",
+     "en": "Tourists is plural, and plural nouns take many. Much is for uncountable nouns, though Russian has one «много» for both."
+    },
+    {
+     "text": "many",
+     "right": true,
+     "tag": null,
+     "ru": "Tourists во множественном числе, поэтому not many.",
+     "en": "Tourists is plural, so not many."
+    },
+    {
+     "text": "many of",
+     "right": false,
+     "tag": "many-of",
+     "ru": "Of после many ставят только перед the, my, these и т. п.: many of the tourists. Перед просто tourists — many.",
+     "en": "Of follows many only before the, my, these and so on: many of the tourists. Before plain tourists: many."
+    }
+   ],
+   "translation_ru": "Это маленькая деревня. Туристов сюда приезжает немного.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «У моего сына много игрушек, но мало книг»?",
+   "full": "My son has a lot of toys, but not many books.",
+   "options": [
+    {
+     "text": "My son has a lot toys, but not many books.",
+     "right": false,
+     "tag": "a-lot-no-of",
+     "ru": "Перед toys нужно a lot of: of здесь не пропускают, хотя по-русски «много игрушек» без предлога.",
+     "en": "Before toys you need a lot of: the of stays, though Russian «много игрушек» has no preposition."
+    },
+    {
+     "text": "My son has a lot of toys, but not many books.",
+     "right": true,
+     "tag": null,
+     "ru": "A lot of toys — в утвердительной части, not many books — множественное число в отрицании.",
+     "en": "A lot of toys in the positive part; not many books, a plural noun in the negative."
+    },
+    {
+     "text": "My son has a lot of toys, but not much books.",
+     "right": false,
+     "tag": "much-for-many",
+     "ru": "Books — множественное число, поэтому many: not many books.",
+     "en": "Books is plural, so many: not many books."
+    }
+   ],
+   "translation_ru": "У моего сына много игрушек, но мало книг.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Good news: there aren't ___ bugs in the new version.",
+   "full": "Good news: there aren't many bugs in the new version.",
+   "options": [
+    {
+     "text": "many of",
+     "right": false,
+     "tag": "many-of",
+     "ru": "Many of нужно только перед the или my: many of the bugs. Перед bugs без the — просто many.",
+     "en": "Many of is only for before the or my: many of the bugs. Before bugs with no the, just many."
+    },
+    {
+     "text": "much",
+     "right": false,
+     "tag": "much-for-many",
+     "ru": "Much ставят перед неисчисляемыми словами, а bugs — множественное число: many bugs.",
+     "en": "Much goes before uncountable nouns, but bugs is plural: many bugs."
+    },
+    {
+     "text": "many",
+     "right": true,
+     "tag": null,
+     "ru": "Bugs — множественное число, поэтому many.",
+     "en": "Bugs is a plural noun, so many."
+    }
+   ],
+   "translation_ru": "Хорошая новость: в новой версии немного багов.",
+   "gloss": "bug — ошибка в программе"
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Is Monday a busy day at your clinic?",
+   "full": "Not really. We don't see many patients on Mondays.",
+   "options": [
+    {
+     "text": "Not really. We don't see many of patients on Mondays.",
+     "right": false,
+     "tag": "many-of",
+     "ru": "Перед patients без the of не нужен: many patients.",
+     "en": "With no the before patients, there is no of: many patients."
+    },
+    {
+     "text": "Not really. We don't see many patients on Mondays.",
+     "right": true,
+     "tag": null,
+     "ru": "Patients — множественное число, в отрицании с ним many.",
+     "en": "Patients is plural, and in a negative it takes many."
+    },
+    {
+     "text": "Not really. We don't see much patients on Mondays.",
+     "right": false,
+     "tag": "much-for-many",
+     "ru": "Пациентов можно посчитать, поэтому many; much — для неисчисляемых слов.",
+     "en": "Patients can be counted, so many; much is for uncountable nouns."
+    }
+   ],
+   "translation_ru": "— В понедельник у вас в клинике много работы? — Не очень. По понедельникам у нас немного пациентов.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "I don't drink ___ coffee in the evening.",
+   "full": "I don't drink much coffee in the evening.",
+   "options": [
+    {
+     "text": "many",
+     "right": false,
+     "tag": "many-for-much",
+     "ru": "Coffee неисчисляемое, а many ставят только с множественным числом. Нужно much coffee.",
+     "en": "Coffee is uncountable, and many goes only with plural nouns. Say much coffee."
+    },
+    {
+     "text": "much",
+     "right": true,
+     "tag": null,
+     "ru": "Coffee — неисчисляемое слово, в отрицании с ним much.",
+     "en": "Coffee is uncountable, and in a negative it takes much."
+    },
+    {
+     "text": "a lot",
+     "right": false,
+     "tag": "a-lot-no-of",
+     "ru": "Перед существительным нужно a lot of: «много кофе» по-русски без предлога, а по-английски с of.",
+     "en": "Before a noun it is a lot of: Russian «много кофе» has no preposition, but English needs of."
+    }
+   ],
+   "translation_ru": "Вечером я не пью много кофе.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как спросить: «Сколько у нас гостей и сколько нужно еды?»",
+   "full": "How many guests do we have, and how much food do we need?",
+   "options": [
+    {
+     "text": "How many guests do we have, and how much food do we need?",
+     "right": true,
+     "tag": null,
+     "ru": "Гостей можно посчитать, поэтому How many; food неисчисляемое, поэтому how much.",
+     "en": "Guests can be counted, so How many; food is uncountable, so how much."
+    },
+    {
+     "text": "How much guests do we have, and how much food do we need?",
+     "right": false,
+     "tag": "much-for-many",
+     "ru": "Guests — множественное число, поэтому How many, а не How much.",
+     "en": "Guests is plural, so How many, not How much."
+    },
+    {
+     "text": "How many guests do we have, and how many food do we need?",
+     "right": false,
+     "tag": "many-for-much",
+     "ru": "Food неисчисляемое: how much food. Русское «сколько» одно на всё, а в английском их два.",
+     "en": "Food is uncountable: how much food. Russian has one «сколько», English has two."
+    }
+   ],
+   "translation_ru": "Сколько у нас гостей и сколько нужно еды?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Our clinic is small, so there isn't ___ space in the waiting room.",
+   "full": "Our clinic is small, so there isn't much space in the waiting room.",
+   "options": [
+    {
+     "text": "a lot",
+     "right": false,
+     "tag": "a-lot-no-of",
+     "ru": "Перед space нужно a lot of, а не просто a lot: русское «много места» обходится без предлога.",
+     "en": "Before space you need a lot of, not just a lot: Russian «много места» has no preposition."
+    },
+    {
+     "text": "much",
+     "right": true,
+     "tag": null,
+     "ru": "Space здесь неисчисляемое, а в отрицании с ним much.",
+     "en": "Space is uncountable here, and in a negative it takes much."
+    },
+    {
+     "text": "many",
+     "right": false,
+     "tag": "many-for-much",
+     "ru": "Many — только для множественного числа, а space здесь неисчисляемое: much space.",
+     "en": "Many is only for plural nouns, and space is uncountable here: much space."
+    }
+   ],
+   "translation_ru": "Наша клиника маленькая, поэтому в зоне ожидания мало места.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "I'm new to this game, so I don't know ___ heroes.",
+   "full": "I'm new to this game, so I don't know many heroes.",
+   "options": [
+    {
+     "text": "much",
+     "right": false,
+     "tag": "much-for-many",
+     "ru": "Героев можно посчитать, поэтому many, а не much, хотя по-русски «много» одно на всё.",
+     "en": "Heroes can be counted, so many, not much, though Russian uses one «много» for both."
+    },
+    {
+     "text": "many of",
+     "right": false,
+     "tag": "many-of",
+     "ru": "Many of ставят перед the, my или them, а перед heroes без the — просто many.",
+     "en": "Many of goes before the, my or them; before heroes with no the, just many."
+    },
+    {
+     "text": "many",
+     "right": true,
+     "tag": null,
+     "ru": "Heroes — множественное число, в отрицании с ним many.",
+     "en": "Heroes is plural, and in a negative it takes many."
+    }
+   ],
+   "translation_ru": "Я новичок в этой игре, поэтому знаю немного героев.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "How's your first day?",
+   "full": "Good! I have a lot of new colleagues, but I don't remember many names.",
+   "options": [
+    {
+     "text": "Good! I have a lot of new colleagues, but I don't remember many names.",
+     "right": true,
+     "tag": null,
+     "ru": "A lot of — перед colleagues в утверждении; names во множественном числе, в отрицании — many.",
+     "en": "A lot of before colleagues in the positive part; names is plural, so many in the negative."
+    },
+    {
+     "text": "Good! I have a lot new colleagues, but I don't remember many names.",
+     "right": false,
+     "tag": "a-lot-no-of",
+     "ru": "Перед new colleagues нужен a lot of, а не a lot.",
+     "en": "Before new colleagues it is a lot of, not a lot."
+    },
+    {
+     "text": "Good! I have a lot of new colleagues, but I don't remember many of names.",
+     "right": false,
+     "tag": "many-of",
+     "ru": "Перед names без the of не ставят: many names.",
+     "en": "With no the before names, of is not used: many names."
+    }
+   ],
+   "translation_ru": "— Как твой первый день? — Хорошо! У меня много новых коллег, но я помню мало имён.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "My grandma puts ___ sugar in her tea.",
+   "full": "My grandma puts a lot of sugar in her tea.",
+   "options": [
+    {
+     "text": "a lot of",
+     "right": true,
+     "tag": null,
+     "ru": "В утвердительном предложении проще всего a lot of: он подходит и к неисчисляемому sugar.",
+     "en": "In a positive sentence a lot of is the easy choice, and it fits uncountable sugar."
+    },
+    {
+     "text": "many",
+     "right": false,
+     "tag": "many-for-much",
+     "ru": "Sugar неисчисляемое, а many ставят только перед множественным числом.",
+     "en": "Sugar is uncountable, and many goes only before plural nouns."
+    },
+    {
+     "text": "a lot",
+     "right": false,
+     "tag": "a-lot-no-of",
+     "ru": "Без of нельзя: a lot of sugar. По-русски «много сахара» без предлога.",
+     "en": "It needs of: a lot of sugar. Russian «много сахара» has no preposition."
+    }
+   ],
+   "translation_ru": "Бабушка кладёт в чай много сахара.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как спросить: «Ты знаешь много песен на английском?»",
+   "full": "Do you know many songs in English?",
+   "options": [
+    {
+     "text": "Do you know many of songs in English?",
+     "right": false,
+     "tag": "many-of",
+     "ru": "Of после many ставят только перед the, my или these. Перед songs — просто many.",
+     "en": "Of follows many only before the, my or these. Before songs, just many."
+    },
+    {
+     "text": "Do you know much songs in English?",
+     "right": false,
+     "tag": "much-for-many",
+     "ru": "Песни можно посчитать, поэтому many; much — для неисчисляемых слов.",
+     "en": "Songs can be counted, so many; much is for uncountable nouns."
+    },
+    {
+     "text": "Do you know many songs in English?",
+     "right": true,
+     "tag": null,
+     "ru": "Songs — множественное число, и в вопросе с ним many.",
+     "en": "Songs is plural, and in a question it takes many."
+    }
+   ],
+   "translation_ru": "Ты знаешь много песен на английском?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Sorry, I can't hear you. There's ___ noise here.",
+   "full": "Sorry, I can't hear you. There's a lot of noise here.",
+   "options": [
+    {
+     "text": "many",
+     "right": false,
+     "tag": "many-for-much",
+     "ru": "Noise здесь неисчисляемое: many с ним не ставят, нужно a lot of.",
+     "en": "Noise is uncountable here: many does not go with it; say a lot of."
+    },
+    {
+     "text": "a lot",
+     "right": false,
+     "tag": "a-lot-no-of",
+     "ru": "A lot перед существительным требует of: a lot of noise.",
+     "en": "A lot before a noun needs of: a lot of noise."
+    },
+    {
+     "text": "a lot of",
+     "right": true,
+     "tag": null,
+     "ru": "Утвердительное предложение и неисчисляемое noise: a lot of.",
+     "en": "A positive sentence and uncountable noise: a lot of."
+    }
+   ],
+   "translation_ru": "Извини, я тебя не слышу. Здесь много шума.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "How's your new gym?",
+   "full": "Great! It has a lot of classes, and there aren't many people in the mornings.",
+   "options": [
+    {
+     "text": "Great! It has a lot classes, and there aren't many people in the mornings.",
+     "right": false,
+     "tag": "a-lot-no-of",
+     "ru": "Of в a lot of не пропускают: a lot of classes.",
+     "en": "The of in a lot of is not dropped: a lot of classes."
+    },
+    {
+     "text": "Great! It has a lot of classes, and there aren't many of people in the mornings.",
+     "right": false,
+     "tag": "many-of",
+     "ru": "Many of нужно перед the или my; перед people — просто many.",
+     "en": "Many of is for before the or my; before people, just many."
+    },
+    {
+     "text": "Great! It has a lot of classes, and there aren't many people in the mornings.",
+     "right": true,
+     "tag": null,
+     "ru": "A lot of classes — в утверждении, aren't many people — множественное число в отрицании.",
+     "en": "A lot of classes in the positive part; aren't many people, a plural noun in the negative."
+    }
+   ],
+   "translation_ru": "— Как твой новый спортзал? — Отлично! Там много занятий, а по утрам мало людей.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "How ___ do you need for the trip?",
+   "full": "How much money do you need for the trip?",
+   "options": [
+    {
+     "text": "much money",
+     "right": true,
+     "tag": null,
+     "ru": "Money неисчисляемое: How much, и money без -s.",
+     "en": "Money is uncountable: How much, and money with no -s."
+    },
+    {
+     "text": "many money",
+     "right": false,
+     "tag": "many-for-much",
+     "ru": "«Сколько» по-русски одно на всё, но money неисчисляемое, поэтому How much, а не How many.",
+     "en": "Russian has one «сколько», but money is uncountable, so How much, not How many."
+    },
+    {
+     "text": "much moneys",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "«Деньги» по-русски во множественном числе, но у money нет -s.",
+     "en": "Russian «деньги» is plural, but money never takes -s."
+    }
+   ],
+   "translation_ru": "Сколько денег тебе нужно на поездку?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «Этой игре нужно много памяти»?",
+   "full": "This game needs a lot of memory.",
+   "options": [
+    {
+     "text": "This game needs many memory.",
+     "right": false,
+     "tag": "many-for-much",
+     "ru": "Memory здесь неисчисляемое слово, поэтому many с ним не ставят: a lot of memory.",
+     "en": "Memory is uncountable here, so many does not go with it: a lot of memory."
+    },
+    {
+     "text": "This game needs a lot of memory.",
+     "right": true,
+     "tag": null,
+     "ru": "Memory неисчисляемое, а в утверждении проще всего a lot of.",
+     "en": "Memory is uncountable, and in a positive sentence the plain choice is a lot of."
+    },
+    {
+     "text": "This game needs a lot memory.",
+     "right": false,
+     "tag": "a-lot-no-of",
+     "ru": "A lot перед существительным без of не ставят: a lot of memory.",
+     "en": "A lot does not stand before a noun without of: a lot of memory."
+    }
+   ],
+   "translation_ru": "Этой игре нужно много памяти.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "I don't have ___ today. Can I play football?",
+   "full": "I don't have much homework today. Can I play football?",
+   "options": [
+    {
+     "text": "much homeworks",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "Homework неисчисляемое, -s к нему не добавляют.",
+     "en": "Homework is uncountable; it never takes -s."
+    },
+    {
+     "text": "much homework",
+     "right": true,
+     "tag": null,
+     "ru": "Homework неисчисляемое, поэтому much и без -s.",
+     "en": "Homework is uncountable, so much and no -s."
+    },
+    {
+     "text": "many homework",
+     "right": false,
+     "tag": "many-for-much",
+     "ru": "Many — для множественного числа, а homework неисчисляемое: much homework.",
+     "en": "Many is for plural nouns, but homework is uncountable: much homework."
+    }
+   ],
+   "translation_ru": "У меня сегодня мало домашнего задания. Можно поиграть в футбол?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Is this map hard?",
+   "full": "A bit. There aren't many places to hide.",
+   "options": [
+    {
+     "text": "A bit. There aren't much places to hide.",
+     "right": false,
+     "tag": "much-for-many",
+     "ru": "Места можно посчитать, поэтому many: aren't many places.",
+     "en": "Places can be counted, so many: aren't many places."
+    },
+    {
+     "text": "A bit. There aren't many places to hide.",
+     "right": true,
+     "tag": null,
+     "ru": "Places — множественное число, в отрицании с ним many.",
+     "en": "Places is plural; in a negative it takes many."
+    },
+    {
+     "text": "A bit. There aren't many of places to hide.",
+     "right": false,
+     "tag": "many-of",
+     "ru": "Of после many нужен только перед the, my и т. п.: many of the places.",
+     "en": "Of after many is only needed before the, my and so on: many of the places."
+    }
+   ],
+   "translation_ru": "— Эта карта сложная? — Немного. На ней мало мест, где можно спрятаться.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "There's ___ travel in this job. Is that OK?",
+   "full": "There's a lot of travel in this job. Is that OK?",
+   "options": [
+    {
+     "text": "a lot of",
+     "right": true,
+     "tag": null,
+     "ru": "Travel здесь неисчисляемое, а в утвердительном предложении проще всего a lot of.",
+     "en": "Travel is uncountable here, and in a positive sentence a lot of is the easy choice."
+    },
+    {
+     "text": "a lot",
+     "right": false,
+     "tag": "a-lot-no-of",
+     "ru": "Перед travel нужно a lot of: of не пропускают.",
+     "en": "Before travel you need a lot of: the of stays."
+    },
+    {
+     "text": "many",
+     "right": false,
+     "tag": "many-for-much",
+     "ru": "Travel неисчисляемое, хотя по-русски «много поездок»: many с ним не ставят.",
+     "en": "Travel is uncountable, though Russian says «много поездок»: many does not go with it."
+    }
+   ],
+   "translation_ru": "В этой работе много поездок. Вас это устраивает?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «В нашей школе мало учителей и мало денег»?",
+   "full": "Our school doesn't have many teachers or much money.",
+   "options": [
+    {
+     "text": "Our school doesn't have many teachers or much money.",
+     "right": true,
+     "tag": null,
+     "ru": "Teachers во множественном числе — many, money неисчисляемое — much.",
+     "en": "Plural teachers takes many, uncountable money takes much."
+    },
+    {
+     "text": "Our school doesn't have many teachers or many money.",
+     "right": false,
+     "tag": "many-for-much",
+     "ru": "Money неисчисляемое, хотя «деньги» по-русски во множественном числе: much money.",
+     "en": "Money is uncountable, though Russian «деньги» is plural: much money."
+    },
+    {
+     "text": "Our school doesn't have much teachers or much money.",
+     "right": false,
+     "tag": "much-for-many",
+     "ru": "Teachers — множественное число, с ним many, а не much.",
+     "en": "Teachers is plural; it takes many, not much."
+    }
+   ],
+   "translation_ru": "В нашей школе мало учителей и мало денег.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Our teacher always gives us ___ on Fridays.",
+   "full": "Our teacher always gives us a lot of homework on Fridays.",
+   "options": [
+    {
+     "text": "a lot homework",
+     "right": false,
+     "tag": "a-lot-no-of",
+     "ru": "В a lot of нельзя пропускать of, хотя по-русски «много домашки» без предлога.",
+     "en": "Do not drop of from a lot of, though Russian «много домашки» has no preposition."
+    },
+    {
+     "text": "a lot of homeworks",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "Homework не бывает во множественном числе: a lot of homework.",
+     "en": "Homework has no plural: a lot of homework."
+    },
+    {
+     "text": "a lot of homework",
+     "right": true,
+     "tag": null,
+     "ru": "Утверждение с неисчисляемым homework: a lot of и без -s.",
+     "en": "A positive statement with uncountable homework: a lot of, and no -s."
+    }
+   ],
+   "translation_ru": "По пятницам учитель всегда задаёт нам много домашнего задания.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "pick_reply",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Do you like playing jungle?",
+   "full": "Yes, but it takes a lot of practice.",
+   "options": [
+    {
+     "text": "Yes, but it takes a lot of practice.",
+     "right": true,
+     "tag": null,
+     "ru": "Practice здесь неисчисляемое, и в утвердительном предложении обычно говорят a lot of.",
+     "en": "Practice is uncountable here, and in a positive sentence a lot of is the usual choice."
+    },
+    {
+     "text": "Yes, but it takes many practice.",
+     "right": false,
+     "tag": "many-for-much",
+     "ru": "Practice неисчисляемое: «много практики» — это a lot of practice, а не many.",
+     "en": "Practice is uncountable: «много практики» is a lot of practice, not many."
+    },
+    {
+     "text": "Yes, but it takes a lot practice.",
+     "right": false,
+     "tag": "a-lot-no-of",
+     "ru": "Перед practice нужно a lot of: of не пропускают.",
+     "en": "Before practice you need a lot of: the of stays."
+    }
+   ],
+   "translation_ru": "— Тебе нравится играть в лесу? — Да, но для этого нужно много практики.",
+   "gloss": "jungle — лес, роль лесника в игре"
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Good headphones cost ___.",
+   "full": "Good headphones cost a lot of money.",
+   "options": [
+    {
+     "text": "a lot of money",
+     "right": true,
+     "tag": null,
+     "ru": "Money неисчисляемое: a lot of money, без -s.",
+     "en": "Money is uncountable: a lot of money, with no -s."
+    },
+    {
+     "text": "a lot money",
+     "right": false,
+     "tag": "a-lot-no-of",
+     "ru": "Перед money нужно a lot of; of не пропускают.",
+     "en": "Before money you need a lot of; the of cannot be left out."
+    },
+    {
+     "text": "a lot of moneys",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "У money не бывает -s, хотя по-русски «деньги» во множественном числе.",
+     "en": "Money never takes -s, even though Russian «деньги» is plural."
+    }
+   ],
+   "translation_ru": "Хорошие наушники стоят много денег.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "pick_reply",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Do you stream your Overwatch games?",
+   "full": "Yes, but not many people watch.",
+   "options": [
+    {
+     "text": "Yes, but not many of people watch.",
+     "right": false,
+     "tag": "many-of",
+     "ru": "Перед people без the of не ставят: not many people.",
+     "en": "With no the before people, of is not used: not many people."
+    },
+    {
+     "text": "Yes, but not much people watch.",
+     "right": false,
+     "tag": "much-for-many",
+     "ru": "People — множественное число: not many people. Much — для неисчисляемых.",
+     "en": "People is plural: not many people. Much is for uncountable nouns."
+    },
+    {
+     "text": "Yes, but not many people watch.",
+     "right": true,
+     "tag": null,
+     "ru": "People — множественное число, поэтому not many.",
+     "en": "People is plural, so not many."
+    }
+   ],
+   "translation_ru": "— Ты стримишь свои игры в Overwatch? — Да, но смотрят немногие.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-much-many",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Is your new flat OK?",
+   "full": "It's nice, but there isn't much light. It doesn't have many windows.",
+   "options": [
+    {
+     "text": "It's nice, but there isn't much light. It doesn't have many windows.",
+     "right": true,
+     "tag": null,
+     "ru": "Light неисчисляемое — isn't much; windows во множественном числе — many.",
+     "en": "Light is uncountable: isn't much; windows is plural: many."
+    },
+    {
+     "text": "It's nice, but there isn't many light. It doesn't have many windows.",
+     "right": false,
+     "tag": "many-for-much",
+     "ru": "Light здесь неисчисляемое: much light, а не many.",
+     "en": "Light is uncountable here: much light, not many."
+    },
+    {
+     "text": "It's nice, but there isn't much light. It doesn't have many of windows.",
+     "right": false,
+     "tag": "many-of",
+     "ru": "Many of — только перед the, my и т. п.; перед windows просто many.",
+     "en": "Many of is only before the, my and so on; before windows, just many."
+    }
+   ],
+   "translation_ru": "— Твоя новая квартира нормальная? — Хорошая, но в ней мало света. Окон немного.",
+   "gloss": null
+  }
+ ],
+ "placement": []
+}
