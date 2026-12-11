@@ -7,14 +7,18 @@ from the founder's sources by ``docs/superpowers/content/tools/build_course_data
 file (``coach.content.notes_load``): each mistake with its ``family`` and the ``owner`` its writer named. A new theme
 also gives its ``title_ru``, ``title_en``, ``risk`` and ``rule_card``; the 26 keep theirs in ``fixture.py``, the one
 place their cards are corrected. One of the 26 may give ``owners_later``: a tag its notes name as owned by a live theme
-for now, and the theme that owns it once that theme is live.
+for now, and the theme that owns it once that theme is live. A theme may give ``cautions``, lines for the writers of
+its exercises, which only this module's command shows.
 
-A theme is live when it is one of the fixture's 26, or when the demo pack holds at least ``LIVE_STOCK`` exercises of
-it. The live themes make the map the bot teaches:
+A theme is live when it is one of the fixture's 26, or when it is on the pack's list of new themes gone live,
+``course_data/live.json`` (``{"live": [...]}``), kept by hand: a theme goes on it, in a commit of its own series, once
+the demo pack holds its first ``LIVE_STOCK`` exercises, and never comes off. The live themes make the map the bot
+teaches:
 
-- a live theme's prerequisites are its own, each one that is not live replaced by its live prerequisites, transitively;
-- a tag's true owner is the theme its writers name, or the one ``owners_later`` names; its effective owner is its true
-  owner while that theme is live, else the lowest live theme (level, then order) whose notes name the tag;
+- a live theme's prerequisites are its own, each one that is not live replaced by its live prerequisites,
+  transitively, and then each one another of them already reaches through live prerequisites left out;
+- a tag's true owner is the one theme its writers name, or the one ``owners_later`` names; its effective owner is its
+  true owner while that theme is live, else the lowest live theme (level, then order) whose notes name the tag;
 - a live theme's tags are the fixture's tags it has and every tag it effectively owns, each of the family its notes give.
 
 ``python -m coach.content.course THEME_ID`` prints a theme's entry as JSON, for the writers of its exercises;
@@ -38,18 +42,8 @@ from coach.engine.levels import Level
 from coach.engine.themes import Risk, Theme
 
 DATA = Path(__file__).resolve().with_name("course_data")
-LIVE_STOCK = 24  # the exercises of a new theme the demo pack must hold for the theme to be live
-# The tags whose writers name two true owners: a new theme's card names the tag its own, and the live notes of one of
-# the 26 take it over (a TAKES OVER line among their doubts, which are not shipped). Until the founder settles each, the
-# live theme stands in as the true owner, so the tag stays where learners have it now.
-TWO_TRUE_OWNERS: Mapping[str, str] = MappingProxyType(
-    {
-        "is-for-are": "a0-to-be",  # a0-this-these's card names it its own
-        "there-dropped": "a1-there-is",  # a1-there-or-it's card
-        "present-helper-past": "a2-past-questions",  # a2-was-or-did's card
-        "object-first-active": "b1-passive",  # b1-by-with's card
-    }
-)
+LIVE_FILE = DATA / "live.json"  # the new themes gone live, in the order they went live
+LIVE_STOCK = 24  # the exercises of a new theme the demo pack holds before the theme goes on the list of LIVE_FILE
 _LEVELS = {level.label: level for level in Level}
 
 
@@ -83,8 +77,17 @@ class CourseTheme:
 @cache
 def _entries() -> tuple[Mapping[str, Any], ...]:
     """The pack's raw entries in map order."""
-    entries = [entry for path in sorted(DATA.glob("*.json")) for entry in _read(path)["themes"]]
+    paths = [path for path in sorted(DATA.glob("*.json")) if path.name != LIVE_FILE.name]
+    entries = [entry for path in paths for entry in _read(path)["themes"]]
     return tuple(sorted(entries, key=lambda entry: (_LEVELS[entry["level"]], entry["order"])))
+
+
+def _entry(theme_id: str) -> Mapping[str, Any]:
+    """The raw entry of ``theme_id``; raises KeyError for a theme the pack does not hold."""
+    for entry in _entries():
+        if entry["id"] == theme_id:
+            return entry
+    raise KeyError(theme_id)
 
 
 def _read(path: Path) -> Any:
@@ -104,8 +107,7 @@ def _by_id() -> Mapping[str, CourseTheme]:
 
 def owner_claims() -> dict[str, set[str]]:
     """Each tag the notes name -> the themes its writers name as its true owner: a mistake's owner, or, for a mistake
-    of one of the 26 whose tag its ``owners_later`` names, the theme named there. One theme for every tag but those of
-    ``TWO_TRUE_OWNERS``."""
+    of one of the 26 whose tag its ``owners_later`` names, the theme named there. One theme for every tag."""
     claims: dict[str, set[str]] = defaultdict(set)
     for theme in course_themes():
         for tag, owner in theme.owners.items():
@@ -117,30 +119,31 @@ def owner_claims() -> dict[str, set[str]]:
 def _true_owners() -> Mapping[str, str]:
     owners = {}
     for tag, claimed in owner_claims().items():
-        if tag in TWO_TRUE_OWNERS:
-            owners[tag] = TWO_TRUE_OWNERS[tag]
-        elif len(claimed) == 1:
-            owners[tag] = next(iter(claimed))
-        else:
+        if len(claimed) != 1:
             raise CourseError(f"tag {tag!r} has two true owners: {sorted(claimed)}")
+        owners[tag] = next(iter(claimed))
     return MappingProxyType(owners)
 
 
 def true_owners() -> dict[str, str]:
     """Each tag the notes name -> its true owner, the theme that owns it once live; raises ``CourseError`` for a tag
-    whose writers name two, unless ``TWO_TRUE_OWNERS`` names its stand-in."""
+    whose writers name two."""
     return dict(_true_owners())
 
 
-def live_ids(counts: Mapping[str, int]) -> frozenset[str]:
-    """The live themes, given how many exercises of each theme the demo pack holds: the fixture's 26, and each new
-    theme with at least ``LIVE_STOCK``. Raises ``CourseError`` for a count of a theme the pack does not hold."""
-    unknown = sorted(set(counts) - set(_by_id()))
-    if unknown:
-        raise CourseError(f"exercises of themes the course does not hold: {unknown}")
-    return frozenset(
-        theme.id for theme in course_themes() if theme.card is None or counts.get(theme.id, 0) >= LIVE_STOCK
-    )
+def gone_live() -> tuple[str, ...]:
+    """The new themes gone live, as the pack lists them in ``LIVE_FILE``, in the order they went live."""
+    return tuple(_read(LIVE_FILE)["live"])
+
+
+def live_ids() -> frozenset[str]:
+    """The live themes: the fixture's 26 and the new themes gone live. Raises ``CourseError`` for a listed theme that
+    is not a new theme of the pack, or one listed twice."""
+    listed = gone_live()
+    wrong = [t for t in listed if t not in _by_id() or _by_id()[t].card is None or listed.count(t) > 1]
+    if wrong:
+        raise CourseError(f"{LIVE_FILE.name} lists {wrong}, which are not new themes of the course listed once")
+    return frozenset(theme.id for theme in course_themes() if theme.card is None or theme.id in listed)
 
 
 def effective_owners(live: Collection[str]) -> dict[str, str]:
@@ -157,10 +160,10 @@ def effective_owners(live: Collection[str]) -> dict[str, str]:
 
 
 def live_themes(live: Collection[str]) -> tuple[list[ThemeInfo], dict[str, str]]:
-    """The live themes in map order, with the families of their tags. A theme takes its level, order and closed
-    prerequisites from the pack; one of the 26 its titles, risk and rule card from the fixture, a new one from the
-    pack; and its tags are its fixture tags and every tag it effectively owns, sorted. Raises ``CourseError`` for a
-    live set without every one of the 26 or with a theme the pack does not hold."""
+    """The live themes in map order, with the families of their tags. A theme takes its level and order from the pack,
+    and its prerequisites as ``_prerequisites`` gives them; one of the 26 its titles, risk and rule card from the
+    fixture, a new one from the pack; and its tags are its fixture tags and every tag it effectively owns, sorted.
+    Raises ``CourseError`` for a live set without every one of the 26 or with a theme the pack does not hold."""
     effective = effective_owners(live)
     fixture, fixture_families = fixture_themes()
     by_fixture = {info.theme.id: info for info in fixture}
@@ -168,6 +171,7 @@ def live_themes(live: Collection[str]) -> tuple[list[ThemeInfo], dict[str, str]]
     for tag, owner in effective.items():
         owned[owner].add(tag)
     families = {tag: family for theme in course_themes() for tag, family in theme.families.items()}
+    prerequisites_of = _prerequisites(live)
     infos = []
     for theme in course_themes():
         if theme.id not in live:
@@ -180,7 +184,7 @@ def live_themes(live: Collection[str]) -> tuple[list[ThemeInfo], dict[str, str]]
         else:
             risk, title_ru, title_en = theme.card.risk, theme.card.title_ru, theme.card.title_en
             card = theme.card.rule_card_ru
-        prerequisites = _closed(theme.prerequisites, live)
+        prerequisites = prerequisites_of[theme.id]
         infos.append(
             ThemeInfo(Theme(theme.id, theme.level, theme.order, prerequisites, risk, tags), title_ru, title_en, card)
         )
@@ -206,6 +210,26 @@ def _check_live(live: Collection[str]) -> None:
     unknown = sorted(set(live) - set(_by_id()))
     if missing or unknown:
         raise CourseError(f"a live set needs every one of the 26 and only themes of the course: {missing} {unknown}")
+
+
+def _prerequisites(live: Collection[str]) -> dict[str, tuple[str, ...]]:
+    """Each live theme's prerequisites, closed over the themes that are not live, without one another of them already
+    reaches through live prerequisites: a stuck learner gets an urgent check on each prerequisite of his theme."""
+    closed = {theme.id: _closed(theme.prerequisites, live) for theme in course_themes() if theme.id in live}
+    reached: dict[str, set[str]] = {}
+
+    def reach(theme_id: str) -> set[str]:
+        """Every live theme ``theme_id`` reaches through live prerequisites, itself left out."""
+        if theme_id not in reached:
+            reached[theme_id] = set()
+            for prerequisite in closed[theme_id]:
+                reached[theme_id] |= {prerequisite, *reach(prerequisite)}
+        return reached[theme_id]
+
+    return {
+        theme_id: tuple(p for p in own if not any(p in reach(q) for q in own if q != p))
+        for theme_id, own in closed.items()
+    }
 
 
 def _closed(prerequisites: tuple[str, ...], live: Collection[str]) -> tuple[str, ...]:
@@ -277,17 +301,23 @@ def main(argv: list[str]) -> int:
     shown.add_argument("--order", action="store_true", help="print every theme in map order, live or not")
     args = parser.parse_args(argv)
     counts = demo_counts()
-    live = live_ids(counts)
+    live = live_ids()
     if args.order:
         for theme in course_themes():
             mark = "live" if theme.id in live else "not-live"
             print(f"{theme.id} {theme.level.label} {theme.order} {mark} {counts.get(theme.id, 0)} exercises")
         return 0
-    entry = next((entry for entry in _entries() if entry["id"] == args.theme), None)
-    if entry is None:
+    try:
+        entry = _entry(args.theme)
+    except KeyError:
         print(f"the course holds no theme {args.theme!r}", file=sys.stderr)
         return 1
-    shown_entry = {**entry, "live": entry["id"] in live, "exercises": counts.get(entry["id"], 0)}
+    shown_entry = {
+        **entry,
+        "live": entry["id"] in live,
+        "exercises": counts.get(entry["id"], 0),
+        "cautions": list(entry.get("cautions", [])),
+    }
     if "rule_card" not in entry:  # one of the 26: its titles, risk and card as the demo pack shows them
         info = {info.theme.id: info for info in demo_themes()[0]}[entry["id"]]
         card = info.rule_card_ru

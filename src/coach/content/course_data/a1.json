@@ -199,7 +199,7 @@
      {
       "tag": "is-for-are",
       "family": "agreement",
-      "owner": "a0-this-these",
+      "owner": "a0-to-be",
       "slot": "verb",
       "what_ru": "Ставит is после people, children или men.",
       "what_en": "Uses is after people, children or another irregular plural.",
@@ -221,83 +221,9 @@
    }
   },
   {
-   "id": "a1-the",
-   "level": "A1",
-   "order": 21,
-   "prerequisites": [
-    "a0-a-an"
-   ],
-   "type": "grammar",
-   "notes": {
-    "tests": "Choosing the for a thing both speakers can identify (mentioned before, the only one, or clear from the situation) instead of a or no article, and keeping a for a thing mentioned for the first time.",
-    "mistakes": [
-     {
-      "tag": "a-for-the",
-      "family": "articles",
-      "owner": "a1-the",
-      "what_ru": "Ставит a или an перед предметом, который знаком обоим: о нём уже говорили, он один или ясно, о каком речь.",
-      "what_en": "Uses a or an where the is needed: the thing was mentioned before, is the only one, or is clear from the situation.",
-      "wrong": "Look at a moon! It's so big tonight.",
-      "right": "Look at the moon! It's so big tonight.",
-      "from_russian": "В русском артиклей нет, и то, что предмет один или уже знаком, ничем не отмечают: «Посмотри на луну»."
-     },
-     {
-      "tag": "the-left-out",
-      "family": "articles",
-      "owner": "a1-the",
-      "what_ru": "Не ставит the перед предметом, который знаком обоим.",
-      "what_en": "Leaves out the before a thing both speakers can identify.",
-      "wrong": "Can you close door, please?",
-      "right": "Can you close the door, please?",
-      "from_russian": "В русском артиклей нет: «Закрой, пожалуйста, дверь»."
-     },
-     {
-      "tag": "the-for-a",
-      "family": "articles",
-      "owner": "a1-the",
-      "slot": "a-right",
-      "what_ru": "Ставит the перед предметом, о котором говорят впервые.",
-      "what_en": "Uses the before a thing mentioned for the first time, where a is needed.",
-      "wrong": "Do you have a pet? Yes, I have the cat.",
-      "right": "Do you have a pet? Yes, I have a cat.",
-      "from_russian": "В русском артиклей нет, и разницу между «какой-то» и «тот самый» перед словом обычно не показывают."
-     },
-     {
-      "tag": "no-article",
-      "family": "articles",
-      "owner": "a0-a-an",
-      "slot": "a-right",
-      "what_ru": "Не ставит a перед предметом, о котором говорят впервые.",
-      "what_en": "Leaves out a before a singular noun mentioned for the first time.",
-      "wrong": "Do you have a pet? Yes, I have cat.",
-      "right": "Do you have a pet? Yes, I have a cat.",
-      "from_russian": "В русском артиклей нет: «Да, у меня есть кошка»."
-     }
-    ],
-    "contrast": [
-     {
-      "form": "a or an before a thing both speakers know",
-      "tag": "a-for-the"
-     },
-     {
-      "form": "no article before a thing both speakers know",
-      "tag": "the-left-out"
-     }
-    ],
-    "both_fine": [
-     "a full moon, a new moon (the moon with a word for how it looks takes a: right)",
-     "We don't have internet at home. / Wi-Fi is slow here. (internet and Wi-Fi as a service often go without the): never offer them as the-left-out",
-     "watch TV (no article) / turn off the TV (the set)",
-     "in hospital, at university (British) / in the hospital, at the university (American)",
-     "I'm going to the doctor. / I'm going to a doctor. (both right): build exercises where the sentence itself shows which thing is meant (named before, the only one, or in the same room)",
-     "Final's on Sunday! / The final's on Sunday! (a chat message may drop the at its very start): build the-left-out after a verb or a preposition, inside the sentence"
-    ]
-   }
-  },
-  {
    "id": "a1-present-simple",
    "level": "A1",
-   "order": 22,
+   "order": 21,
    "prerequisites": [
     "a0-to-be"
    ],
@@ -392,7 +318,7 @@
   {
    "id": "a1-be-or-verb",
    "level": "A1",
-   "order": 23,
+   "order": 22,
    "prerequisites": [
     "a1-present-simple",
     "a0-to-be"
@@ -462,7 +388,7 @@
   {
    "id": "a1-do-questions",
    "level": "A1",
-   "order": 24,
+   "order": 23,
    "prerequisites": [
     "a1-present-simple"
    ],
@@ -569,7 +495,7 @@
   {
    "id": "a1-be-or-do",
    "level": "A1",
-   "order": 25,
+   "order": 24,
    "prerequisites": [
     "a1-do-questions",
     "a0-to-be-questions"
@@ -644,7 +570,7 @@
   {
    "id": "a1-short-answers",
    "level": "A1",
-   "order": 26,
+   "order": 25,
    "prerequisites": [
     "a1-be-or-do"
    ],
@@ -723,7 +649,7 @@
   {
    "id": "a1-have-questions",
    "level": "A1",
-   "order": 27,
+   "order": 26,
    "prerequisites": [
     "a0-have",
     "a1-do-questions"
@@ -787,6 +713,80 @@
      "I don't have a car. / I haven't got a car.",
      "Have you a car? / I haven't a car. (old-fashioned British, but correct)",
      "You have a pen? (statement order with a rising voice is casual spoken English: set no-do only in negatives, as in I not have a car)"
+    ]
+   }
+  },
+  {
+   "id": "a1-the",
+   "level": "A1",
+   "order": 27,
+   "prerequisites": [
+    "a0-a-an"
+   ],
+   "type": "grammar",
+   "notes": {
+    "tests": "Choosing the for a thing both speakers can identify (mentioned before, the only one, or clear from the situation) instead of a or no article, and keeping a for a thing mentioned for the first time.",
+    "mistakes": [
+     {
+      "tag": "a-for-the",
+      "family": "articles",
+      "owner": "a1-the",
+      "what_ru": "Ставит a или an перед предметом, который знаком обоим: о нём уже говорили, он один или ясно, о каком речь.",
+      "what_en": "Uses a or an where the is needed: the thing was mentioned before, is the only one, or is clear from the situation.",
+      "wrong": "Look at a moon! It's so big tonight.",
+      "right": "Look at the moon! It's so big tonight.",
+      "from_russian": "В русском артиклей нет, и то, что предмет один или уже знаком, ничем не отмечают: «Посмотри на луну»."
+     },
+     {
+      "tag": "the-left-out",
+      "family": "articles",
+      "owner": "a1-the",
+      "what_ru": "Не ставит the перед предметом, который знаком обоим.",
+      "what_en": "Leaves out the before a thing both speakers can identify.",
+      "wrong": "Can you close door, please?",
+      "right": "Can you close the door, please?",
+      "from_russian": "В русском артиклей нет: «Закрой, пожалуйста, дверь»."
+     },
+     {
+      "tag": "the-for-a",
+      "family": "articles",
+      "owner": "a1-the",
+      "slot": "a-right",
+      "what_ru": "Ставит the перед предметом, о котором говорят впервые.",
+      "what_en": "Uses the before a thing mentioned for the first time, where a is needed.",
+      "wrong": "Do you have a pet? Yes, I have the cat.",
+      "right": "Do you have a pet? Yes, I have a cat.",
+      "from_russian": "В русском артиклей нет, и разницу между «какой-то» и «тот самый» перед словом обычно не показывают."
+     },
+     {
+      "tag": "no-article",
+      "family": "articles",
+      "owner": "a0-a-an",
+      "slot": "a-right",
+      "what_ru": "Не ставит a перед предметом, о котором говорят впервые.",
+      "what_en": "Leaves out a before a singular noun mentioned for the first time.",
+      "wrong": "Do you have a pet? Yes, I have cat.",
+      "right": "Do you have a pet? Yes, I have a cat.",
+      "from_russian": "В русском артиклей нет: «Да, у меня есть кошка»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "a or an before a thing both speakers know",
+      "tag": "a-for-the"
+     },
+     {
+      "form": "no article before a thing both speakers know",
+      "tag": "the-left-out"
+     }
+    ],
+    "both_fine": [
+     "a full moon, a new moon (the moon with a word for how it looks takes a: right)",
+     "We don't have internet at home. / Wi-Fi is slow here. (internet and Wi-Fi as a service often go without the): never offer them as the-left-out",
+     "watch TV (no article) / turn off the TV (the set)",
+     "in hospital, at university (British) / in the hospital, at the university (American)",
+     "I'm going to the doctor. / I'm going to a doctor. (both right): build exercises where the sentence itself shows which thing is meant (named before, the only one, or in the same room)",
+     "Final's on Sunday! / The final's on Sunday! (a chat message may drop the at its very start): build the-left-out after a verb or a preposition, inside the sentence"
     ]
    }
   },
@@ -1973,7 +1973,7 @@
      {
       "tag": "there-dropped",
       "family": "literal",
-      "owner": "a1-there-or-it",
+      "owner": "a1-there-is",
       "slot": "start",
       "what_ru": "Пропускает there и начинает с is.",
       "what_en": "Leaves out there and starts with is.",

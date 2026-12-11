@@ -24,16 +24,17 @@ from typing import Any, NamedTuple
 import pytest
 
 from coach.content import demo
-from coach.content.course import LIVE_STOCK, CourseTheme, course_themes, live_themes
-from coach.content.demo import demo_exercises, demo_placement, demo_themes
+from coach.content.course import LIVE_STOCK, CourseTheme, course_themes, gone_live, live_themes
+from coach.content.demo import demo_counts, demo_exercises, demo_placement, demo_themes
 from coach.content.fixture import fixture_placement, fixture_themes
-from coach.content.model import INTERESTS, Exercise, ExerciseKind, Option, PlacementQuestion, ThemeInfo
+from coach.content.model import INTERESTS, Exercise, ExerciseKind, Option, PlacementQuestion, ThemeInfo, ThemeType
 from coach.engine.levels import Level
 from coach.engine.notebook import ExerciseRequest, Purpose
 from coach.engine.themes import build_map
 from coach.flow import placement
 from coach.pipeline.candidate import normalise, stock_key
 from coach.pipeline.free_checks import faults
+from coach.pipeline.orders import KINDS_FOR
 from coach.render import markup, texts_ru
 from coach.render.exercise import explanation_screen, question_screen
 from coach.store import stock
@@ -89,7 +90,7 @@ class SeriesRule(NamedTuple):
     interests: Mapping[str, int]  # how many of them in each interest
 
 
-# The first stock of a new theme: its LIVE_STOCK, half of them general.
+# The first stock of a new theme: its LIVE_STOCK, half of them general, after which the theme goes live.
 FIRST_STOCK_INTERESTS = {
     "general": 12,
     "tech": 2,
@@ -100,8 +101,9 @@ FIRST_STOCK_INTERESTS = {
     "lol": 1,
     "overwatch": 1,
 }
-# A series of the fixture's 26 keeps the rules of ``stock_faults``; a series of new themes those of
-# ``first_stock_faults``. The next series adds its own table here.
+# A series of the fixture's 26 keeps the rules of ``stock_faults``; a series of new themes, each theme's first stock,
+# those of ``first_stock_faults``, which hold for a theme's first LIVE_STOCK only: a later series of a new theme gets
+# its own entry here and rules of its own. The next series adds its own table here.
 SERIES_RULES: dict[str, SeriesRule] = {
     "stock2": SeriesRule(False, 8, {"lol": 2, "overwatch": 2, "marvel_rivals": 1, "chatting": 2, "general": 1}),
     "stock3": SeriesRule(False, 8, {"lol": 1, "overwatch": 1, "marvel_rivals": 2, "chatting": 1, "general": 3}),
@@ -294,27 +296,30 @@ def repeats(before: Sequence[Exercise], series: Sequence[Exercise]) -> list[tupl
     return found
 
 
-FILL_GAP_MOST = 12  # the fill_gap exercises a new theme's first stock may hold
+KIND_MOST = 12  # the exercises of one kind a new theme's first stock may hold
 CONTRASTS = 4  # the contrast exercises of a first stock whose theme's notes hold a contrast entry
-COVERAGE = (3, 14)  # the fewest and the most exercises of a first stock that carry each mistake of the notes
+COVERAGE = 3  # the fewest exercises of a first stock that carry each mistake of the notes on a wrong option
 
 
 def first_stock_faults(
     theme: CourseTheme, interests: Mapping[str, int], before: Sequence[Exercise], series: Sequence[Exercise]
 ) -> list[tuple[str, str]]:
-    """The rules the first stock of a new theme of the course, ``series``, breaks, each as (rule, where); empty when it
-    keeps them all. They follow the theme's notes in the course pack, as the writers' guide does; ``before`` holds the
-    theme's exercises numbered before them, none for a first stock.
+    """The rules the first stock of a new theme of the course, its first LIVE_STOCK exercises ``series``, breaks, each
+    as (rule, where); empty when it keeps them all. They follow the theme's notes in the course pack, as the writers'
+    guide does; ``before`` holds the theme's exercises numbered before them, none for a first stock.
 
     Each exercise: 3 options at A0 to A2 and 3 or 4 from B1, exactly one right ("options"); the right option without a
-    tag and each wrong one on a tag of the notes' mistakes ("tags"); the wrong options all in one slot of the notes,
-    where two may carry the same tag (two forms of one mistake), and a contrast exercise may add the tag of a contrast
-    entry from another slot ("slot"). The series: as many exercises of each interest as ``interests`` counts
-    ("interests"); at least three kinds and fill_gap at most FILL_GAP_MOST times ("kinds"); the right option at no
-    place in more than half of it ("right-place"); each mistake of the notes on a wrong option of COVERAGE exercises
-    ("coverage"); CONTRASTS contrast exercises when the notes hold a contrast entry and none when they hold none, each
-    with a wrong option on a contrast entry's tag ("contrast"); nothing written twice ("repeat"). The text limits, the
-    dash, the translation by level and the rest of a single exercise's shape are the checker's rules
+    tag and each wrong one on a tag of the notes' mistakes, where two may carry the same tag, two forms of one mistake
+    ("tags"); in a gap kind (fill_gap, pick_word) the wrong options all in one slot of the notes, but that a contrast
+    exercise may add the tag of a contrast entry from another slot, while the whole-sentence kinds (pick_sentence,
+    pick_reply, pick_meaning) may take them from different slots, which is where a mistake alone in its slot is tested
+    ("slot"). The series: as many exercises of each interest as ``interests`` counts ("interests"); kinds the theme's
+    type is written in (``KINDS_FOR``), at least three different ones when the type has three or more, else two, and
+    none in more than KIND_MOST exercises ("kinds"); the right option at no place in more than half of it
+    ("right-place"); each mistake of the notes on a wrong option of at least COVERAGE exercises ("coverage");
+    CONTRASTS contrast exercises when the notes hold a contrast entry and none when they hold none, each with a wrong
+    option on a contrast entry's tag ("contrast"); nothing written twice ("repeat"). The text limits, the dash, the
+    translation by level and the rest of a single exercise's shape are the checker's rules
     (``test_every_exercise_follows_the_checkers_rules``) and the free checks (``free_faults``)."""
     slot_of = {m.tag: m.slot for m in theme.notes.mistakes}
     contrast_tags = {c.tag for c in theme.notes.contrast}
@@ -328,24 +333,29 @@ def first_stock_faults(
         if any(o.tag is not None for o in right) or not set(wrong) <= set(slot_of):
             found.append(("tags", f"{e.key}: {wrong}"))
         known = [tag for tag in wrong if tag in slot_of]
-        if len({slot_of[tag] for tag in known}) > 1 and not (
-            e.contrast and any(len({slot_of[t] for t in known if t != tag}) <= 1 for tag in set(known) & contrast_tags)
+        if (
+            e.kind in GAP_KINDS
+            and len({slot_of[tag] for tag in known}) > 1
+            and not (
+                e.contrast
+                and any(len({slot_of[t] for t in known if t != tag}) <= 1 for tag in set(known) & contrast_tags)
+            )
         ):
             found.append(("slot", f"{e.key}: {wrong}"))
     counted = Counter(e.interest for e in series)
     if counted != interests:
         found.append(("interests", str(dict(counted))))
+    kinds = KINDS_FOR[theme.notes.type]
     used = Counter(e.kind for e in series)
-    if len(used) < 3 or used[ExerciseKind.FILL_GAP] > FILL_GAP_MOST:
+    if not set(used) <= set(kinds) or len(used) < min(3, len(kinds)) or max(used.values(), default=0) > KIND_MOST:
         found.append(("kinds", str({kind.value: n for kind, n in used.items()})))
     places = Counter(right_at(e.options) for e in series)
     if max(places.values(), default=0) > half:
         found.append(("right-place", str(dict(places))))
-    fewest, most = COVERAGE
     carried = Counter(tag for e in series for tag in {o.tag for o in e.options if not o.right})
-    off = {tag: carried[tag] for tag in slot_of if not fewest <= carried[tag] <= most}
-    if off:
-        found.append(("coverage", str(off)))
+    few = {tag: carried[tag] for tag in slot_of if carried[tag] < COVERAGE}
+    if few:
+        found.append(("coverage", str(few)))
     contrasts = [e for e in series if e.contrast]
     if len(contrasts) != (CONTRASTS if contrast_tags else 0):
         found.append(("contrast", f"{len(contrasts)} contrast exercises"))
@@ -495,22 +505,51 @@ def test_the_stock_exercises_of_a_theme_keep_to_what_its_writers_used(theme_id):
 
 
 def test_the_first_stock_of_each_new_theme_keeps_the_rules_of_its_series():
-    """A new theme's exercises are all stock, from its first; each series that holds it keeps the rules of
-    ``first_stock_faults`` with its table's interests: the first, a series of LIVE_STOCK a theme, makes it live. None is
-    in the pack yet: ``test_the_first_stock_rules_bite`` shows the rules on a series written in the tests."""
-    found = {}
+    """A new theme's exercises are all stock, from its first; the first series that holds it, one of new themes,
+    keeps the rules of ``first_stock_faults`` on its first LIVE_STOCK. A later series of a new theme has no rules yet,
+    so none may hold one: it gets its own entry in SERIES_RULES and rules of its own first. None is in the pack yet:
+    ``test_the_first_stock_rules_bite`` shows the rules on a series written in the tests."""
+    found: dict[tuple[str, str], Any] = {}
     for theme_id in NEW_IDS:
-        before: list[Exercise] = []
-        for series, themes in SERIES.items():
-            exercises = themes.get(theme_id, [])
-            if exercises:
-                rule = SERIES_RULES[series]
-                faults_found = first_stock_faults(PACK[theme_id], rule.interests, before, exercises)
-                if faults_found:
-                    found[theme_id, series] = faults_found
-            before = [*before, *exercises]
-        assert len(BY_THEME.get(theme_id, [])) == len(before), theme_id  # every exercise of it is a stock one
+        holding = [series for series, themes in SERIES.items() if themes.get(theme_id)]
+        for series in holding[1:]:
+            found[theme_id, series] = "a later series of a new theme: give it its own entry and rules in SERIES_RULES"
+        if holding:
+            first = holding[0]
+            faults_found = first_stock_faults(
+                PACK[theme_id], SERIES_RULES[first].interests, [], SERIES[first][theme_id]
+            )
+            if faults_found:
+                found[theme_id, first] = faults_found
+        in_stock = sum(len(SERIES[series][theme_id]) for series in holding)
+        assert len(BY_THEME.get(theme_id, [])) == in_stock, theme_id  # every exercise of it is a stock one
     assert found == {}
+
+
+# The new themes that have gone live, in the order they went live: the pack's list (course_data/live.json), pinned
+# here. A theme on it is never taken off; with each series that makes themes live, they are added there and here.
+GONE_LIVE: tuple[str, ...] = ()
+
+
+def test_the_list_of_new_themes_gone_live_only_grows():
+    assert gone_live() == GONE_LIVE, (
+        "a theme on src/coach/content/course_data/live.json is never taken off it; a theme added there is added to"
+        " GONE_LIVE in this test too"
+    )
+    assert set(INFO) == set(FIXTURE_IDS) | set(GONE_LIVE)
+
+
+def test_a_new_theme_is_on_the_list_of_themes_gone_live_once_its_first_stock_is_in():
+    """The list, not a count, makes a new theme live: each theme on it has its LIVE_STOCK exercises, and each new
+    theme with them is on it."""
+    counts = demo_counts()
+    short = {theme_id: counts.get(theme_id, 0) for theme_id in gone_live() if counts.get(theme_id, 0) < LIVE_STOCK}
+    assert short == {}, f"themes gone live hold fewer than {LIVE_STOCK} exercises"
+    waiting = [t for t in NEW_IDS if counts.get(t, 0) >= LIVE_STOCK and t not in gone_live()]
+    assert waiting == [], (
+        f"{waiting} hold their first {LIVE_STOCK} exercises: add them to the end of the list in"
+        " src/coach/content/course_data/live.json (and to GONE_LIVE in this test) to make them live"
+    )
 
 
 def test_a_whole_stock_series_covers_every_theme():
@@ -683,9 +722,10 @@ def test_the_free_checks_bite_on_a_stock_series():
 
 
 # An in-memory first series of a new theme (tests/shell/first_stock.py), which shows that the first stock rules bite
-# before any such file exists. Its exercise n, counted from 0: kind fill_gap, pick_word, pick_reply by n % 3; the
-# four contrast ones (0, 6, 12, 18) on both main mistakes; dative-to twice in 3, 9, 15, 19, 22 and 23; one main
-# mistake twice in the others, subject-for-object in 1, 4, 7, 10, 13, 16, 20, his-for-him in the rest.
+# before any such file exists. Its exercise n, counted from 0: kind fill_gap, pick_sentence, pick_reply by n % 3 (the
+# kinds of a grammar theme); the four contrast ones (0, 6, 12, 18) on both main mistakes; dative-to twice in 3, 9, 15,
+# 19, 22 and 23; one main mistake twice in the others, subject-for-object in 1, 4, 7, 10, 13, 16, 20, his-for-him in
+# the rest. A case the rules before 2026-12-11 judged otherwise says so: "refused" a good set, "passed" a bad one.
 NEW_THEME = PACK[first_stock.THEME]
 NEW_TABLE = SERIES_RULES["stock4"].interests
 
@@ -728,7 +768,11 @@ def right_first(e: Exercise) -> dict[str, Any]:
 
 SFO, HFH, DAT = "subject-for-object", "his-for-him", "dative-to"
 NO_CONTRAST = replace(NEW_THEME, notes=replace(NEW_THEME.notes, contrast=()))
+COLLOCATIONS = replace(NEW_THEME, notes=replace(NEW_THEME.notes, type=ThemeType.COLLOCATIONS))  # pick_word, fill_gap
 EXTRA = Option("hers", False, HFH, "Ошибка: hers здесь не подходит.", "Wrong: hers does not fit here.")
+FILL, WORD, SENTENCE = ExerciseKind.FILL_GAP, ExerciseKind.PICK_WORD, ExerciseKind.PICK_SENTENCE
+REPLIES = range(2, 24, 3)  # the pick_reply exercises of NEW_GOOD
+SENTENCES = range(1, 24, 3)  # its pick_sentence ones
 
 
 @pytest.mark.parametrize(
@@ -736,8 +780,17 @@ EXTRA = Option("hers", False, HFH, "Ошибка: hers здесь не подх�
     [
         (NEW_GOOD, NEW_THEME, set()),
         (new_spoiled({22: {"interest": "general"}}), NEW_THEME, {"interests"}),
-        (new_spoiled({n: {"kind": ExerciseKind.PICK_WORD} for n in range(2, 24, 3)}), NEW_THEME, {"kinds"}),
-        (new_spoiled({n: {"kind": ExerciseKind.FILL_GAP} for n in range(1, 15, 3)}), NEW_THEME, {"kinds"}),
+        (new_spoiled({n: {"kind": WORD} for n in REPLIES}), NEW_THEME, {"kinds"}),  # passed
+        (new_spoiled({n: {"kind": FILL if n < 12 else SENTENCE} for n in REPLIES}), NEW_THEME, {"kinds"}),
+        (new_spoiled({n: {"kind": SENTENCE} for n in (3, 9, 12, 15, 21)}), NEW_THEME, {"kinds"}),  # passed
+        (new_spoiled({n: {"kind": FILL} for n in (1, 4, 7, 10, 13)}), NEW_THEME, {"kinds"}),
+        (
+            new_spoiled(
+                {n: {"kind": FILL if n < 12 else WORD} for n in REPLIES} | {n: {"kind": WORD} for n in SENTENCES}
+            ),
+            COLLOCATIONS,
+            set(),  # refused
+        ),
         (new_spoiled({0: {"options": (*NEW_GOOD[0].options, EXTRA)}}), NEW_THEME, {"options"}),
         (
             new_spoiled({1: {"options": tuple(replace(o, right=True, tag=None) for o in NEW_GOOD[1].options)}}),
@@ -751,7 +804,8 @@ EXTRA = Option("hers", False, HFH, "Ошибка: hers здесь не подх�
             NEW_THEME,
             {"tags"},
         ),
-        (new_spoiled({1: wrong_on(1, SFO, DAT)}), NEW_THEME, {"slot"}),
+        (new_spoiled({3: wrong_on(3, SFO, DAT)}), NEW_THEME, {"slot"}),
+        (new_spoiled({1: wrong_on(1, SFO, DAT), 2: wrong_on(2, HFH, DAT)}), NEW_THEME, set()),  # refused
         (new_spoiled({0: wrong_on(0, SFO, DAT)}), NEW_THEME, set()),
         (
             new_spoiled({3: wrong_on(3, SFO, SFO), 9: wrong_on(9, SFO, SFO), 15: wrong_on(15, HFH, HFH)}),
@@ -763,7 +817,7 @@ EXTRA = Option("hers", False, HFH, "Ошибка: hers здесь не подх�
             NEW_THEME,
             {"coverage"},
         ),
-        (new_spoiled({n: wrong_on(n, SFO, SFO) for n in (2, 5, 8, 11)}), NEW_THEME, {"coverage"}),
+        (new_spoiled({n: wrong_on(n, SFO, SFO) for n in (2, 5, 8, 11)}), NEW_THEME, set()),  # refused
         (new_spoiled({1: {"contrast": True}}), NEW_THEME, {"contrast"}),
         (new_spoiled({0: {"contrast": False}, 3: {"contrast": True}}), NEW_THEME, {"contrast"}),
         (NEW_GOOD, NO_CONTRAST, {"contrast"}),
@@ -772,15 +826,19 @@ EXTRA = Option("hers", False, HFH, "Ошибка: hers здесь не подх�
     ids=[
         "good",
         "an-interest-too-many",
-        "two-kinds",
+        "a-kind-its-type-is-not-written-in",
+        "two-kinds-of-three",
+        "pick-sentence-thirteen-times",
         "fill-gap-thirteen-times",
+        "a-collocations-theme-in-its-two-kinds",
         "a-fourth-option-at-a1",
         "three-right-options",
         "the-right-option-at-one-place",
         "a-tag-not-of-the-notes",
         "a-right-option-with-a-tag",
-        "two-slots",
-        "a-contrast-exercise-adds-its-contrast-tag",
+        "two-slots-in-a-gap-kind",
+        "two-slots-in-whole-sentence-kinds",
+        "a-contrast-gap-exercise-adds-its-contrast-tag",
         "a-mistake-alone-in-its-slot-in-three",
         "a-mistake-in-two",
         "a-mistake-in-fifteen",
@@ -841,15 +899,12 @@ def test_every_placement_question_follows_the_checkers_rules(theme_id):
 
 def test_the_exercises_are_the_files_in_the_content_model():
     """Every exercise of the files is on a theme of the course and becomes an exercise of the content model; those of
-    the live themes are the pack's, the others wait for their theme's LIVE_STOCK."""
+    the live themes are the pack's, the others wait until their theme goes live."""
     items = raw("exercises")
     assert {item["theme"] for item in items} <= set(PACK)
     in_stock = sum(len(xs) for themes in SERIES.values() for xs in themes.values())
     assert len(items) == len(ALL_EXERCISES) == 26 * FIRST_STOCK + in_stock == 624 + in_stock
     assert EXERCISES == [e for e in ALL_EXERCISES if e.theme_id in INFO]
-    assert {e.theme_id for e in ALL_EXERCISES if e.theme_id not in INFO} == {
-        theme_id for theme_id in NEW_IDS if 0 < len(BY_THEME.get(theme_id, [])) < LIVE_STOCK
-    }
     made = {(e.theme_id, e.sentence): e for e in ALL_EXERCISES}
     for item in items:
         e = made[item["theme"], item["sentence"]]

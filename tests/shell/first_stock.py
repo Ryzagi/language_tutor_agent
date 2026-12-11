@@ -15,7 +15,7 @@ INTERESTS = (
     "lol",
     "overwatch",
 )
-KINDS = ("fill_gap", "pick_word", "pick_reply")
+KINDS = ("fill_gap", "pick_sentence", "pick_reply")  # the kinds of a grammar theme (KINDS_FOR), 8 of each
 # The wrong options' mistakes, exercise by exercise: both main mistakes, one of them twice, or dative-to twice (its own
 # slot). Each main mistake is in 11 exercises, dative-to in 6; the four "both" exercises are the contrast ones.
 SHAPES = ("both", "sfo", "hfh", "dat", "sfo", "hfh") * 3 + ("both", "dat", "sfo", "hfh", "dat", "dat")
@@ -49,6 +49,14 @@ def item(n: int) -> dict[str, Any]:
             texts = [f"I gave {word} the key on day {n}." for word in (right, *wrong)]
         else:
             texts = [f"Yes, I saw {word} there on day {n}." for word in (right, *wrong)]
+        full = texts[0]
+    elif kind == "pick_sentence":
+        if shape == "dat":
+            sentence = f"Скажи, что в день {n} ты дал Тому ключ."
+            texts = [f"I gave {word} the key on day {n}." for word in (right, *wrong)]
+        else:
+            sentence = f"Скажи, что в день {n} ты много помог Тому."
+            texts = [f"I helped {word} a lot on day {n}." for word in (right, *wrong)]
         full = texts[0]
     else:
         verb = "gave ___ the key" if shape == "dat" else "helped ___ a lot"

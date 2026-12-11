@@ -9,9 +9,8 @@ its texts and, when it shares no slot with the theme's main mistakes, its ``slot
 rule card, its titles and level, its ``doubts``, ``TAKES OVER`` lines among them) is for people and is not read: the
 theme's place, titles and rule card stay as stored.
 
-``--pack`` stores, in place of a file, the notes of every theme the demo pack holds live (``coach.content.course``:
-the fixture's 26, and each new theme with its ``LIVE_STOCK`` exercises), each mistake's owner its tag's effective
-owner. They name the live map's themes and tags, so the content is loaded first (``python -m coach.content.load
+``--pack`` stores, in place of a file, the notes of every live theme of the course pack (``coach.content.course``: the
+fixture's 26, and each new theme on its list of themes gone live), each mistake's owner its tag's effective owner. They name the live map's themes and tags, so the content is loaded first (``python -m coach.content.load
 --demo``).
 
 The notes are stored as audited, with no doubt standing, so the pilot writes from them as they are. The file is stored
@@ -41,7 +40,6 @@ from psycopg.conninfo import conninfo_to_dict
 from psycopg.rows import dict_row
 
 from coach.content.course import live_ids, notes_entries
-from coach.content.demo import demo_counts
 from coach.content.load import LOCAL_HOSTS
 from coach.content.model import FAMILIES, MAIN_SLOT, Content, Contrast, Mistake, ThemeType, WriterNotes
 from coach.settings import read_env_file
@@ -136,9 +134,9 @@ async def load_notes(conn: Conn, entries: Sequence[NotesEntry], now: datetime, *
 
 
 def pack_notes() -> list[dict[str, Any]]:
-    """The notes of the live themes of the course pack as the entries of a notes file, in map order: the themes the
-    demo pack holds live, each mistake's owner its tag's effective owner."""
-    return notes_entries(live_ids(demo_counts()))
+    """The notes of the live themes of the course pack as the entries of a notes file, in map order, each mistake's
+    owner its tag's effective owner."""
+    return notes_entries(live_ids())
 
 
 def main(argv: list[str], *, env: Mapping[str, str] | None = None) -> int:

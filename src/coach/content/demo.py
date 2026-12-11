@@ -1,6 +1,6 @@
 """The demo pack: realistic exercises and placement questions for a try-out in Telegram, on the course's map
-(``coach.content.course``): the fixture's 26 themes, and each new theme of the course once the files hold its
-``LIVE_STOCK`` exercises.
+(``coach.content.course``): the fixture's 26 themes, and each new theme of the course on its list of themes gone live,
+which a theme joins once the files hold its first ``LIVE_STOCK`` exercises.
 
 Seven writers wrote them as JSON, one file per writer in ``demo_data/``, named by the levels it holds: 20 exercises a
 theme of the 26. Two starter files, ``starter_chatting.json`` and ``starter_marvel_rivals.json``, add two exercises a
@@ -36,10 +36,10 @@ def demo_counts() -> Counter[str]:
 
 def demo_themes() -> tuple[list[ThemeInfo], dict[str, str]]:
     """The live themes of the course pack (``coach.content.course``) in map order, and the family of each of their
-    tags: the fixture's 26, with its rule cards, and each new theme the files hold at least ``LIVE_STOCK`` exercises
-    of. The titles are natural: the fixture's " & ", there to catch a screen that forgets ``html.escape``, reads " и "
-    in Russian and " and " in English."""
-    themes, families = live_themes(live_ids(demo_counts()))
+    tags: the fixture's 26, with its rule cards, and each new theme the course lists as gone live. The titles are
+    natural: the fixture's " & ", there to catch a screen that forgets ``html.escape``, reads " и " in Russian and
+    " and " in English."""
+    themes, families = live_themes(live_ids())
     natural = [
         replace(info, title_ru=info.title_ru.replace(" & ", " и "), title_en=info.title_en.replace(" & ", " and "))
         for info in themes
