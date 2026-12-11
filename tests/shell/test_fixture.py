@@ -1,3 +1,4 @@
+import re
 from collections import Counter, defaultdict
 
 from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
@@ -13,6 +14,7 @@ TMAP = build_map([t.theme for t in THEMES], FAMILIES)  # raises MapError if the 
 LEVEL = {t.theme.id: t.theme.level for t in THEMES}
 EXERCISES = fixture_exercises(THEMES, per_theme=12)
 BELOW_C2 = [t.theme.id for t in THEMES if t.theme.level < Level.C2]
+CYRILLIC = re.compile("[а-яё]", re.IGNORECASE)
 
 
 def owner_level(tag: str | None) -> Level:
@@ -46,6 +48,16 @@ def test_the_map_has_the_shape_the_flows_need():
         assert all(e.count("*") >= 2 and e.count("*") % 2 == 0 for e in card.examples)  # the form taught is marked
         assert "&" in t.title_ru and "&" in t.title_en  # a screen that forgets html.escape fails
         assert list(t.theme.tags) == sorted(t.theme.tags)  # the store gives tags back sorted
+
+
+def test_a_rule_card_is_russian_and_its_examples_english_with_no_long_dash():
+    """The founder's eye (2026-12-08) holds on a card too: an example is English, and a long dash between English words
+    looks wrong there, as in a question (a2-past-simple's "go — went" read "go → went" from 2026-12-11). The summary and
+    the trap, which say what is true of English and of Russian, are Russian."""
+    for t in THEMES:
+        card = t.rule_card_ru
+        assert not [e for e in card.examples if "—" in e or "–" in e or CYRILLIC.search(e)], t.theme.id
+        assert CYRILLIC.search(card.summary) and CYRILLIC.search(card.trap or ""), t.theme.id
 
 
 def test_every_exercise_follows_the_stock_rules():  # §8, §14
