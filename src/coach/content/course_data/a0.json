@@ -1114,7 +1114,7 @@
     "trap": "«Не бегай!» тянет сказать «Not run!». Нужно Don't run! А «Не опаздывай!» это Don't be late!, не «Don't late!»."
    },
    "notes": {
-    "tests": "Using don't with the base form to tell someone not to do something, and don't be before an adjective.",
+    "tests": "Using don't with the base form to tell someone not to do something, and don't be before an adjective, with no be before a verb.",
     "mistakes": [
      {
       "tag": "not-for-dont",
@@ -1145,6 +1145,16 @@
       "wrong": "Don't late!",
       "right": "Don't be late!",
       "from_russian": "«Не опаздывай», «Не бойся» по-русски глаголы, и be в английском кажется лишним."
+     },
+     {
+      "tag": "dont-be-verb",
+      "family": "be",
+      "owner": "a0-imperative",
+      "what_ru": "Ставит be после don't перед глаголом.",
+      "what_en": "Puts be after don't before a verb.",
+      "wrong": "Don't be worry!",
+      "right": "Don't worry!",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -1163,7 +1173,8 @@
    "cautions": [
     "\"No running!\", \"No smoking\" and other signs of that shape are correct English and are never a wrong option. The mistake is no before a verb in a sentence said to a person (\"No run here!\").",
     "not-for-dont only before a verb (Not run!): Not now!, Not here! and Not so loud! are right English.",
-    "no-for-dont before an action verb (No run here!), not before be: few learners would choose No be sad."
+    "no-for-dont before an action verb (No run here!), not before be: few learners would choose No be sad.",
+    "dont-be-verb only before a plain verb (Don't be worry!, Don't be cry!, Don't be go!). Don't be scared, Don't be late, Don't be tired are right English: never offer them as wrong. It gives a gap on a verb a wrong option that is longer than the right one (___ about it!: Don't worry / Don't be worry / Not worry)."
    ]
   },
   {
@@ -1188,7 +1199,7 @@
     "trap": "«Я умею плавать» тянет к «I can to swim», а вопрос к «Do you can swim?». После can нет ни to, ни do."
    },
    "notes": {
-    "tests": "Using can or can't with the bare verb, with no to and no do.",
+    "tests": "Using can or can't with the bare verb, with no to, no do and no am, is or are before can.",
     "mistakes": [
      {
       "tag": "can-with-to",
@@ -1219,6 +1230,16 @@
       "wrong": "I not can swim.",
       "right": "I can't swim.",
       "from_russian": "В «Я не умею плавать» «не» стоит перед глаголом, и not ставят перед can."
+     },
+     {
+      "tag": "be-with-can",
+      "family": "be",
+      "owner": "a0-can",
+      "what_ru": "Ставит am, is или are перед can.",
+      "what_en": "Puts am, is or are before can.",
+      "wrong": "I am can swim.",
+      "right": "I can swim.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -1237,7 +1258,8 @@
     ]
    },
    "cautions": [
-    "Build do-with-can on do and don't (Do you can swim?, I don't can swim): does and doesn't are forms the learner has not met as right ones."
+    "Build do-with-can on do and don't (Do you can swim?, I don't can swim): does and doesn't are forms the learner has not met as right ones.",
+    "be-with-can (I am can swim., She is can cook.) gives a positive sentence its second wrong option beside can-with-to, so a gap may have can as its right answer (She ___ speak English.: can / can to / is can). About half of the theme's gaps have can right, and positive can is the right answer in at least eight of the 24."
    ]
   }
  ]
