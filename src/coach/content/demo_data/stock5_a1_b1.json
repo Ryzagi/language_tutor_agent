@@ -599,32 +599,32 @@
    "kind": "pick_word",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Are you free on Thursday? We ___ volleyball at seven. Come with us!",
-   "full": "Are you free on Thursday? We play volleyball at seven. Come with us!",
+   "sentence": "Let's ___ camping by the lake on Saturday! Who wants to come?",
+   "full": "Let's go camping by the lake on Saturday! Who wants to come?",
    "options": [
     {
-     "text": "play the",
-     "right": false,
-     "tag": "play-the-sport",
-     "ru": "Перед названием игры the не ставят: play volleyball. The бывает перед инструментом.",
-     "en": "No the before a game: play volleyball. The goes before an instrument."
-    },
-    {
-     "text": "go",
+     "text": "do",
      "right": false,
      "tag": "play-go-do-mixed",
-     "ru": "Go идёт с занятием на -ing (go swimming), а волейбол — игра: play volleyball.",
-     "en": "Go goes with an activity in -ing (go swimming), but volleyball is a game: play volleyball."
+     "ru": "Do — для занятий вроде йоги и карате, а у camping есть -ing, с ним go: let's go camping.",
+     "en": "Do is for activities like yoga and karate, but camping has -ing, so it takes go: let's go camping."
     },
     {
      "text": "play",
+     "right": false,
+     "tag": "play-go-do-mixed",
+     "ru": "Поход — не игра, поэтому не play: let's go camping.",
+     "en": "Camping is not a game, so not play: let's go camping."
+    },
+    {
+     "text": "go",
      "right": true,
      "tag": null,
-     "ru": "Волейбол — игра с мячом, поэтому play, и сразу название игры: we play volleyball.",
-     "en": "Volleyball is a ball game, so play, with the game right after it: we play volleyball."
+     "ru": "Camping — занятие на -ing, а с такими занятиями берут go: let's go camping.",
+     "en": "Camping is an activity in -ing, and such activities take go: let's go camping."
     }
    ],
-   "translation_ru": "Ты свободен в четверг? Мы играем в волейбол в семь. Приходи!",
+   "translation_ru": "Давайте в субботу съездим в поход на озеро! Кто хочет с нами?",
    "gloss": null
   },
   {
@@ -698,33 +698,33 @@
    "kind": "fill_gap",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Our tank is always calm in a match. He ___ chess a lot.",
-   "full": "Our tank is always calm in a match. He plays chess a lot.",
+   "sentence": "I always play Groot, and I love forests in real life too. I ___ hiking every Sunday.",
+   "full": "I always play Groot, and I love forests in real life too. I go hiking every Sunday.",
    "options": [
     {
-     "text": "plays in",
+     "text": "play",
      "right": false,
-     "tag": "play-with-preposition",
-     "ru": "По-русски «играет в шахматы», но в английском после play предлога нет: plays chess.",
-     "en": "Russian says «играет в шахматы», but English has no preposition after play: plays chess."
+     "tag": "play-go-do-mixed",
+     "ru": "За Грута играют (play Groot), но поход не игра: I go hiking.",
+     "en": "You play Groot, but hiking is not a game: I go hiking."
     },
     {
-     "text": "plays the",
+     "text": "do",
      "right": false,
-     "tag": "play-the-sport",
-     "ru": "The перед названием игры лишний: plays chess. С the говорят об инструменте: plays the piano.",
-     "en": "The is extra before the name of a game: plays chess. The goes with an instrument: plays the piano."
+     "tag": "play-go-do-mixed",
+     "ru": "Do берут для занятий без -ing, как do yoga, а у hiking есть -ing: I go hiking.",
+     "en": "Do is for activities with no -ing, like do yoga, but hiking has -ing: I go hiking."
     },
     {
-     "text": "plays",
+     "text": "go",
      "right": true,
      "tag": null,
-     "ru": "Шахматы — игра: plays chess, без предлога и без the. После he глагол с -s.",
-     "en": "Chess is a game: plays chess, with no preposition and no the. After he the verb takes -s."
+     "ru": "Hiking — занятие на -ing, поэтому go: I go hiking. Play остаётся для героя: play Groot.",
+     "en": "Hiking is an activity in -ing, so go: I go hiking. Play stays with the hero: play Groot."
     }
    ],
-   "translation_ru": "Наш танк всегда спокоен в матче. Он много играет в шахматы.",
-   "gloss": "tank — танк, герой, который принимает урон на себя"
+   "translation_ru": "Я всегда играю за Грута, и в жизни я тоже люблю лес. Каждое воскресенье я хожу в походы.",
+   "gloss": "Groot — Грут, герой игры, говорящее дерево"
   },
   {
    "theme": "a1-play-go-do",
@@ -764,32 +764,32 @@
    "kind": "fill_gap",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "On Sundays, my Overwatch friends and I ___ basketball.",
-   "full": "On Sundays, my Overwatch friends and I play basketball.",
+   "sentence": "Every August I forget about Overwatch and ___ camping in the forest.",
+   "full": "Every August I forget about Overwatch and go camping in the forest.",
    "options": [
     {
-     "text": "go",
+     "text": "play",
      "right": false,
      "tag": "play-go-do-mixed",
-     "ru": "Go ставят перед занятием на -ing, как в go swimming, а баскетбол — игра: play basketball.",
-     "en": "Go comes before an activity in -ing, as in go swimming, but basketball is a game: play basketball."
+     "ru": "Play — для игр, как Overwatch, а поход не игра: go camping.",
+     "en": "Play is for games like Overwatch, but camping is not a game: go camping."
     },
     {
-     "text": "play",
+     "text": "go",
      "right": true,
      "tag": null,
-     "ru": "С игрой с мячом play идёт без предлога: my friends and I play basketball.",
-     "en": "A ball game takes play with no preposition: my friends and I play basketball."
+     "ru": "Camping оканчивается на -ing, и с таким занятием нужен go: go camping.",
+     "en": "Camping ends in -ing, and an activity like that takes go: go camping."
     },
     {
-     "text": "play in",
+     "text": "do",
      "right": false,
-     "tag": "play-with-preposition",
-     "ru": "In лишний: «играть в баскетбол» по-английски play basketball, без предлога.",
-     "en": "The in is extra: «играть в баскетбол» is play basketball, with no preposition."
+     "tag": "play-go-do-mixed",
+     "ru": "Do подходит к йоге или карате, а camping с -ing, поэтому go camping.",
+     "en": "Do fits yoga or karate, but camping has -ing, so go camping."
     }
    ],
-   "translation_ru": "По воскресеньям мы с друзьями из Overwatch играем в баскетбол.",
+   "translation_ru": "Каждый август я забываю про Overwatch и езжу в поход в лес.",
    "gloss": null
   },
   {
@@ -805,7 +805,7 @@
      "right": true,
      "tag": null,
      "ru": "«Сфотографировать» по-английски take a photo: глагол take и a перед одним фото.",
-     "en": "To get a photo of someone is take a photo: the verb take, and a before one photo."
+     "en": "«Сфотографировать» in English is take a photo: the verb take, and a before one photo."
     },
     {
      "text": "make a",
@@ -1366,7 +1366,7 @@
      "right": false,
      "tag": "make-for-take",
      "ru": "Фото по-английски не make, хоть по-русски и «делают фото»: takes a photo.",
-     "en": "A photo is not make in English, though Russian «делает фото»: takes a photo."
+     "en": "A photo is not make in English, though Russian says «делает фото»: takes a photo."
     },
     {
      "text": "takes a",
@@ -1380,7 +1380,7 @@
      "right": false,
      "tag": "no-article",
      "ru": "Фото одно, без a нельзя: takes a photo.",
-     "en": "It is one photo, so a cannot go: takes a photo."
+     "en": "It is one photo, so a cannot be left out: takes a photo."
     }
    ],
    "translation_ru": "В первый день Мария из отдела кадров фотографирует тебя для пропуска.",
@@ -1413,7 +1413,7 @@
      "right": false,
      "tag": "make-for-take",
      "ru": "«Фотографирует» по-английски не makes a photo, а takes a photo.",
-     "en": "To get a photo in English is not makes a photo but takes a photo."
+     "en": "«Фотографирует» in English is not makes a photo but takes a photo."
     }
    ],
    "translation_ru": "Какое фото? Мама фотографирует каждые пять минут!",
