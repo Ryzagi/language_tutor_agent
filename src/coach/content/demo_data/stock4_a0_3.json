@@ -1,0 +1,1589 @@
+{
+ "exercises": [
+  {
+   "theme": "a0-question-words",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Mum, where ___? They aren't in my bag.",
+   "full": "Mum, where are my keys? They aren't in my bag.",
+   "options": [
+    {
+     "text": "are my keys",
+     "right": true,
+     "tag": null,
+     "ru": "Ключей несколько, поэтому are, и are стоит перед my keys: Where are my keys?",
+     "en": "There are several keys, so are, and are comes before my keys: Where are my keys?"
+    },
+    {
+     "text": "is my keys",
+     "right": false,
+     "tag": "is-for-are",
+     "ru": "Is — для одного предмета, а ключей несколько: нужно are, where are my keys?",
+     "en": "Is goes with one thing, but there are several keys: where are my keys?"
+    },
+    {
+     "text": "my keys are",
+     "right": false,
+     "tag": "wh-be-order",
+     "ru": "В вопросе are ставят перед my keys. Порядок my keys are — для утверждения: My keys are here.",
+     "en": "In a question are goes before my keys. Putting my keys first is the order of a statement: My keys are here."
+    }
+   ],
+   "translation_ru": "Мам, где мои ключи? В сумке их нет.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "My dad is ill today.",
+   "full": "Oh no! How is he?",
+   "options": [
+    {
+     "text": "Oh no! How he is?",
+     "right": false,
+     "tag": "wh-be-order",
+     "ru": "В вопросе is ставят перед he: How is he? Порядок he is — как в утверждении.",
+     "en": "In a question is goes before he: How is he? Putting he first is the order of a statement."
+    },
+    {
+     "text": "Oh no! How he?",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Без is вопрос неполный: в русском «Как он?» глагола нет, а в английском is нужен.",
+     "en": "Without is the question is not complete: Russian «Как он?» has no verb, but English needs is."
+    },
+    {
+     "text": "Oh no! How is he?",
+     "right": true,
+     "tag": null,
+     "ru": "How, затем is, затем he: так спрашивают, как человек себя чувствует.",
+     "en": "How, then is, then he: this is how you ask how someone is."
+    }
+   ],
+   "translation_ru": "— Папа сегодня болеет. — Ой! Как он?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Hi, I'm Maria. ___ your name?",
+   "full": "Hi, I'm Maria. What is your name?",
+   "options": [
+    {
+     "text": "How is",
+     "right": false,
+     "tag": "how-for-what",
+     "ru": "Имя спрашивают с what: What is your name? How здесь — дословное «как» из «Как тебя зовут?».",
+     "en": "A name is asked with what: What is your name? How here is a word-for-word copy of «Как тебя зовут?»."
+    },
+    {
+     "text": "What",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "После what нужен is: What is your name? В русском глагола тут нет, а в английском он обязателен.",
+     "en": "What needs is after it: What is your name? Russian has no verb here, but English must have one."
+    },
+    {
+     "text": "What is",
+     "right": true,
+     "tag": null,
+     "ru": "Имя спрашивают с what, и сразу за ним идёт is: What is your name?",
+     "en": "A name is asked with what, with is right after it: What is your name?"
+    }
+   ],
+   "translation_ru": "Привет, я Мария. Как тебя зовут?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как спросить: «Как твои родители?»",
+   "full": "How are your parents?",
+   "options": [
+    {
+     "text": "How are your parents?",
+     "right": true,
+     "tag": null,
+     "ru": "Родителей двое, поэтому are, и are стоит сразу после how.",
+     "en": "Parents are more than one person, so are, and are comes right after how."
+    },
+    {
+     "text": "How is your parents?",
+     "right": false,
+     "tag": "is-for-are",
+     "ru": "Is — для одного, а родителей двое: нужно are, How are your parents?",
+     "en": "Is goes with one person, but parents are more than one: How are your parents?"
+    },
+    {
+     "text": "How your parents?",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Без are вопрос неполный: в русском «Как родители?» глагола нет, а в английском нужен are.",
+     "en": "Without are the question is not complete: Russian «Как родители?» has no verb, but English needs are."
+    }
+   ],
+   "translation_ru": "Как твои родители?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Sorry, ___ these in English?",
+   "full": "Sorry, what are these in English?",
+   "options": [
+    {
+     "text": "how are",
+     "right": false,
+     "tag": "how-for-what",
+     "ru": "Слово спрашивают с what: what are these in English? How — дословное «как» из «Как это по-английски?».",
+     "en": "A word is asked with what: what are these in English? How copies «как» from «Как это по-английски?» word for word."
+    },
+    {
+     "text": "what is",
+     "right": false,
+     "tag": "is-for-are",
+     "ru": "These — несколько вещей, поэтому are, а не is: what are these in English?",
+     "en": "These means several things, so are, not is: what are these in English?"
+    },
+    {
+     "text": "what are",
+     "right": true,
+     "tag": null,
+     "ru": "Слово спрашивают с what, а these — несколько вещей, поэтому are.",
+     "en": "A word is asked with what, and these means several things, so are."
+    }
+   ],
+   "translation_ru": "Простите, как это по-английски?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Happy birthday! This is for you.",
+   "full": "Thank you! What is it?",
+   "options": [
+    {
+     "text": "Thank you! What it is?",
+     "right": false,
+     "tag": "wh-be-order",
+     "ru": "В вопросе is ставят перед it: What is it? Порядок it is — как в утверждении.",
+     "en": "In a question is goes before it: What is it? Putting it first is the order of a statement."
+    },
+    {
+     "text": "Thank you! What is it?",
+     "right": true,
+     "tag": null,
+     "ru": "What, затем is, затем it: так спрашивают «Что это?».",
+     "en": "What, then is, then it: this is how you ask what a thing is."
+    },
+    {
+     "text": "Thank you! What it?",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Без is вопрос неполный: в русском «Что это?» глагола нет, а в английском is нужен.",
+     "en": "Without is the question is not complete: Russian «Что это?» has no verb, but English needs is."
+    }
+   ],
+   "translation_ru": "— С днём рождения! Это тебе. — Спасибо! А что это?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Hi, Oleg! ___ your mum?",
+   "full": "Hi, Oleg! How is your mum?",
+   "options": [
+    {
+     "text": "How is",
+     "right": true,
+     "tag": null,
+     "ru": "Мама одна, это she, поэтому is: How is your mum?",
+     "en": "Your mum is one person, she, so is: How is your mum?"
+    },
+    {
+     "text": "How are",
+     "right": false,
+     "tag": "is-for-are",
+     "ru": "Are идёт с you и со множественным числом: How are you? А мама одна: How is your mum?",
+     "en": "Are goes with you and with plurals: How are you? Your mum is one person: How is your mum?"
+    },
+    {
+     "text": "How",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Без is вопрос неполный: в русском «Как мама?» глагола нет, а в английском нужен is.",
+     "en": "Without is the question is not complete: Russian «Как мама?» has no verb, but English needs is."
+    }
+   ],
+   "translation_ru": "Привет, Олег! Как твоя мама?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как спросить: «Как его зовут?»",
+   "full": "What is his name?",
+   "options": [
+    {
+     "text": "How is his name?",
+     "right": false,
+     "tag": "how-for-what",
+     "ru": "Имя спрашивают с what, а не с how. How — дословное «как» из «Как его зовут?».",
+     "en": "A name is asked with what, not how. How copies «как» from «Как его зовут?» word for word."
+    },
+    {
+     "text": "What is his name?",
+     "right": true,
+     "tag": null,
+     "ru": "Имя спрашивают с what, за ним is, потом his name.",
+     "en": "A name is asked with what, then is, then his name."
+    },
+    {
+     "text": "What his name is?",
+     "right": false,
+     "tag": "wh-be-order",
+     "ru": "В вопросе is ставят перед his name, а не в конец, как в утверждении.",
+     "en": "In a question is goes before his name, not at the end as in a statement."
+    }
+   ],
+   "translation_ru": "Как его зовут?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Hello? Sorry, who ___?",
+   "full": "Hello? Sorry, who is this?",
+   "options": [
+    {
+     "text": "this is",
+     "right": false,
+     "tag": "wh-be-order",
+     "ru": "В вопросе is ставят перед this. This is — начало утверждения: This is Anna.",
+     "en": "In a question is goes before this. This is starts a statement: This is Anna."
+    },
+    {
+     "text": "is this",
+     "right": true,
+     "tag": null,
+     "ru": "Who, затем is, затем this: так по телефону спрашивают, кто звонит.",
+     "en": "Who, then is, then this: this is how you ask on the phone who is calling."
+    },
+    {
+     "text": "this",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Без is вопрос неполный: в русском «Кто это?» глагола нет, а в английском is нужен.",
+     "en": "Without is the question is not complete: Russian «Кто это?» has no verb, but English needs is."
+    }
+   ],
+   "translation_ru": "Алло! Простите, а кто это?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "This is a photo of my class.",
+   "full": "Nice! And who are those two boys?",
+   "options": [
+    {
+     "text": "Nice! And who are those two boys?",
+     "right": true,
+     "tag": null,
+     "ru": "Мальчиков двое, поэтому are, и are стоит перед those two boys.",
+     "en": "There are two boys, so are, and are comes before those two boys."
+    },
+    {
+     "text": "Nice! And who is those two boys?",
+     "right": false,
+     "tag": "is-for-are",
+     "ru": "Is — для одного человека, а мальчиков двое: нужно are.",
+     "en": "Is goes with one person, but there are two boys, so are."
+    },
+    {
+     "text": "Nice! And who those two boys?",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Без are вопрос неполный: в русском «Кто эти мальчики?» глагола нет, а в английском нужен are.",
+     "en": "Without are the question is not complete: Russian «Кто эти мальчики?» has no verb, but English needs are."
+    }
+   ],
+   "translation_ru": "— Это фото моего класса. — Здорово! А кто эти два мальчика?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Excuse me, where ___? I'm not from here.",
+   "full": "Excuse me, where is the station? I'm not from here.",
+   "options": [
+    {
+     "text": "the station",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Без is вопрос неполный: в русском «Где вокзал?» глагола нет, а в английском нужен is.",
+     "en": "Without is the question is not complete: Russian «Где вокзал?» has no verb, but English needs is."
+    },
+    {
+     "text": "the station is",
+     "right": false,
+     "tag": "wh-be-order",
+     "ru": "В вопросе is ставят перед the station. Порядок the station is — для утверждения: The station is near here.",
+     "en": "In a question is goes before the station. Putting the station first is the order of a statement: The station is near here."
+    },
+    {
+     "text": "is the station",
+     "right": true,
+     "tag": null,
+     "ru": "Where, затем is, затем the station: так спрашивают дорогу.",
+     "en": "Where, then is, then the station: this is how you ask the way."
+    }
+   ],
+   "translation_ru": "Извините, где вокзал? Я не местный.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Good. Any questions?",
+   "full": "Yes! What is 'pirog' in English?",
+   "options": [
+    {
+     "text": "Yes! How is 'pirog' in English?",
+     "right": false,
+     "tag": "how-for-what",
+     "ru": "Слово спрашивают с what, а не с how: how здесь — дословное «как» из «Как по-английски...?».",
+     "en": "A word is asked with what, not how: how here copies «как» from «Как по-английски...?» word for word."
+    },
+    {
+     "text": "Yes! What is 'pirog' in English?",
+     "right": true,
+     "tag": null,
+     "ru": "Слово спрашивают с what, за ним is: What is 'pirog' in English?",
+     "en": "A word is asked with what, with is after it: What is 'pirog' in English?"
+    },
+    {
+     "text": "Yes! What 'pirog' is in English?",
+     "right": false,
+     "tag": "wh-be-order",
+     "ru": "В вопросе is ставят перед 'pirog', а не после, как в утверждении.",
+     "en": "In a question is goes before 'pirog', not after it as in a statement."
+    }
+   ],
+   "translation_ru": "— Хорошо. Есть вопросы? — Да! Как по-английски «пирог»?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "The Wi-Fi here is free.",
+   "full": "So what is the password?",
+   "options": [
+    {
+     "text": "So what the password is?",
+     "right": false,
+     "tag": "wh-be-order",
+     "ru": "В вопросе is ставят перед the password, а не в конец, как в утверждении.",
+     "en": "In a question is goes before the password, not at the end as in a statement."
+    },
+    {
+     "text": "So what the password?",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Без is вопрос неполный: в русском «Какой пароль?» глагола нет, а в английском нужен is.",
+     "en": "Without is the question is not complete: Russian «Какой пароль?» has no verb, but English needs is."
+    },
+    {
+     "text": "So what is the password?",
+     "right": true,
+     "tag": null,
+     "ru": "What, затем is, затем the password: так спрашивают пароль.",
+     "en": "What, then is, then the password: this is how you ask for the password."
+    }
+   ],
+   "translation_ru": "— Здесь бесплатный вайфай. — А какой тогда пароль?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "How ___? Are they fast?",
+   "full": "How are the new laptops? Are they fast?",
+   "options": [
+    {
+     "text": "are the new laptops",
+     "right": true,
+     "tag": null,
+     "ru": "Ноутбуков несколько, поэтому are, и are стоит перед the new laptops.",
+     "en": "There are several laptops, so are, and are comes before the new laptops."
+    },
+    {
+     "text": "is the new laptops",
+     "right": false,
+     "tag": "is-for-are",
+     "ru": "Is — для одного предмета, а ноутбуков несколько: нужно are.",
+     "en": "Is goes with one thing, but there are several laptops, so are."
+    },
+    {
+     "text": "the new laptops are",
+     "right": false,
+     "tag": "wh-be-order",
+     "ru": "Are ставят перед the new laptops, а не после, как в утверждении.",
+     "en": "Are goes before the new laptops, not after them as in a statement."
+    }
+   ],
+   "translation_ru": "Как новые ноутбуки? Быстрые?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": true,
+   "sentence": "Hello, I'm a new patient.",
+   "full": "What is your surname, please?",
+   "options": [
+    {
+     "text": "How is your surname, please?",
+     "right": false,
+     "tag": "how-for-what",
+     "ru": "Фамилию, как и имя, спрашивают с what. How — дословное «как» из «Как ваша фамилия?».",
+     "en": "A surname, like a name, is asked with what. How copies «как» from «Как ваша фамилия?» word for word."
+    },
+    {
+     "text": "What is your surname, please?",
+     "right": true,
+     "tag": null,
+     "ru": "Фамилию спрашивают с what, за ним is: What is your surname?",
+     "en": "A surname is asked with what, with is after it: What is your surname?"
+    },
+    {
+     "text": "What your surname is, please?",
+     "right": false,
+     "tag": "wh-be-order",
+     "ru": "В вопросе is ставят перед your surname, а не после, как в утверждении.",
+     "en": "In a question is goes before your surname, not after it as in a statement."
+    }
+   ],
+   "translation_ru": "— Здравствуйте, я новый пациент. — Как ваша фамилия?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Where ___ today? His room is empty.",
+   "full": "Where is Doctor Petrov today? His room is empty.",
+   "options": [
+    {
+     "text": "Doctor Petrov is",
+     "right": false,
+     "tag": "wh-be-order",
+     "ru": "В вопросе is ставят перед Doctor Petrov, а не после, как в утверждении.",
+     "en": "In a question is goes before Doctor Petrov, not after him as in a statement."
+    },
+    {
+     "text": "Doctor Petrov",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Без is вопрос неполный: в русском «Где доктор Петров?» глагола нет, а в английском нужен is.",
+     "en": "Without is the question is not complete: Russian «Где доктор Петров?» has no verb, but English needs is."
+    },
+    {
+     "text": "is Doctor Petrov",
+     "right": true,
+     "tag": null,
+     "ru": "Where, затем is, затем Doctor Petrov: вопросительное слово первым, за ним is.",
+     "en": "Where, then is, then Doctor Petrov: the question word first, is after it."
+    }
+   ],
+   "translation_ru": "Где сегодня доктор Петров? В его кабинете никого нет.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Your interview is at ten tomorrow.",
+   "full": "OK, thank you. And where is your office?",
+   "options": [
+    {
+     "text": "OK, thank you. And where is your office?",
+     "right": true,
+     "tag": null,
+     "ru": "Where, затем is, затем your office: так спрашивают, где что находится.",
+     "en": "Where, then is, then your office: this is how you ask where something is."
+    },
+    {
+     "text": "OK, thank you. And where your office is?",
+     "right": false,
+     "tag": "wh-be-order",
+     "ru": "В вопросе is ставят перед your office, а не в конец, как в утверждении.",
+     "en": "In a question is goes before your office, not at the end as in a statement."
+    },
+    {
+     "text": "OK, thank you. And where your office?",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Без is вопрос неполный: в русском «Где ваш офис?» глагола нет, а в английском нужен is.",
+     "en": "Without is the question is not complete: Russian «Где ваш офис?» has no verb, but English needs is."
+    }
+   ],
+   "translation_ru": "— Ваше собеседование завтра в десять. — Хорошо, спасибо. А где ваш офис?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Who ___? Are they here for the interview too?",
+   "full": "Who are those people? Are they here for the interview too?",
+   "options": [
+    {
+     "text": "those people are",
+     "right": false,
+     "tag": "wh-be-order",
+     "ru": "В вопросе are ставят перед those people, а не после, как в утверждении.",
+     "en": "In a question are goes before those people, not after them as in a statement."
+    },
+    {
+     "text": "are those people",
+     "right": true,
+     "tag": null,
+     "ru": "People — это несколько человек, поэтому are, и are стоит перед those people.",
+     "en": "People means several persons, so are, and are comes before those people."
+    },
+    {
+     "text": "is those people",
+     "right": false,
+     "tag": "is-for-are",
+     "ru": "Is — для одного человека, а people — несколько: нужно are.",
+     "en": "Is goes with one person, but people means several, so are."
+    }
+   ],
+   "translation_ru": "Кто эти люди? Они тоже на собеседование?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": true,
+   "sentence": "I'm at the cinema with a girl from my class!",
+   "full": "Wow! What is her name? Is she nice?",
+   "options": [
+    {
+     "text": "Wow! What is her name? Is she nice?",
+     "right": true,
+     "tag": null,
+     "ru": "Имя спрашивают с what, за ним is: What is her name?",
+     "en": "A name is asked with what, with is after it: What is her name?"
+    },
+    {
+     "text": "Wow! How is her name? Is she nice?",
+     "right": false,
+     "tag": "how-for-what",
+     "ru": "Имя спрашивают с what: What is her name? How — дословное «как» из «Как её зовут?».",
+     "en": "A name is asked with what: What is her name? How copies «как» from «Как её зовут?» word for word."
+    },
+    {
+     "text": "Wow! What her name? Is she nice?",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Без is вопрос неполный: после what нужен is, What is her name?",
+     "en": "Without is the question is not complete: what needs is after it, What is her name?"
+    }
+   ],
+   "translation_ru": "— Я в кино с девочкой из моего класса! — Ого! А как её зовут? Она хорошая?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "My new flat is so big!",
+   "full": "Where is it? Near the park?",
+   "options": [
+    {
+     "text": "Where it is? Near the park?",
+     "right": false,
+     "tag": "wh-be-order",
+     "ru": "В вопросе is ставят перед it: Where is it? Порядок it is — как в утверждении.",
+     "en": "In a question is goes before it: Where is it? Putting it first is the order of a statement."
+    },
+    {
+     "text": "Where it? Near the park?",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Без is вопрос неполный: в русском «Где она?» глагола нет, а в английском нужен is.",
+     "en": "Without is the question is not complete: Russian «Где она?» has no verb, but English needs is."
+    },
+    {
+     "text": "Where is it? Near the park?",
+     "right": true,
+     "tag": null,
+     "ru": "Where, затем is, затем it: квартира — это it, и is стоит перед it.",
+     "en": "Where, then is, then it: the flat is it, and is comes before it."
+    }
+   ],
+   "translation_ru": "— Моя новая квартира такая большая! — А где она? Рядом с парком?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Marvel Rivals is my favourite game!",
+   "full": "Cool! Who are your favourite heroes?",
+   "options": [
+    {
+     "text": "Cool! Who your favourite heroes are?",
+     "right": false,
+     "tag": "wh-be-order",
+     "ru": "Are ставят перед your favourite heroes, а не в конец, как в утверждении.",
+     "en": "Are goes before your favourite heroes, not at the end as in a statement."
+    },
+    {
+     "text": "Cool! Who are your favourite heroes?",
+     "right": true,
+     "tag": null,
+     "ru": "Heroes — несколько героев, поэтому are, и are стоит сразу после who.",
+     "en": "Heroes means more than one, so are, and are comes right after who."
+    },
+    {
+     "text": "Cool! Who is your favourite heroes?",
+     "right": false,
+     "tag": "is-for-are",
+     "ru": "Is — для одного, а heroes — несколько: нужно are.",
+     "en": "Is goes with one, but heroes means several, so are."
+    }
+   ],
+   "translation_ru": "— Marvel Rivals — моя любимая игра! — Круто! А кто твои любимые герои?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "I'm online now! Are you?",
+   "full": "Yes! What is your name in the game?",
+   "options": [
+    {
+     "text": "Yes! What is your name in the game?",
+     "right": true,
+     "tag": null,
+     "ru": "Имя спрашивают с what, за ним is: What is your name in the game?",
+     "en": "A name is asked with what, with is after it: What is your name in the game?"
+    },
+    {
+     "text": "Yes! How is your name in the game?",
+     "right": false,
+     "tag": "how-for-what",
+     "ru": "Имя спрашивают с what. How — дословное «как» из «Как тебя зовут в игре?».",
+     "en": "A name is asked with what. How copies «как» from «Как тебя зовут в игре?» word for word."
+    },
+    {
+     "text": "Yes! What your name in the game?",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Без is вопрос неполный: после what нужен is, What is your name?",
+     "en": "Without is the question is not complete: what needs is after it, What is your name?"
+    }
+   ],
+   "translation_ru": "— Я сейчас в сети! А ты? — Да! Как тебя зовут в игре?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "What ___? It's so cool!",
+   "full": "What is that skin? It's so cool!",
+   "options": [
+    {
+     "text": "that skin is",
+     "right": false,
+     "tag": "wh-be-order",
+     "ru": "В вопросе is ставят перед that skin, а не после, как в утверждении.",
+     "en": "In a question is goes before that skin, not after it as in a statement."
+    },
+    {
+     "text": "that skin",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Без is вопрос неполный: в русском «Что это за скин?» глагола нет, а в английском нужен is.",
+     "en": "Without is the question is not complete: Russian «Что это за скин?» has no verb, but English needs is."
+    },
+    {
+     "text": "is that skin",
+     "right": true,
+     "tag": null,
+     "ru": "What, затем is, затем that skin: вопросительное слово первым, за ним is.",
+     "en": "What, then is, then that skin: the question word first, is after it."
+    }
+   ],
+   "translation_ru": "Что это за скин? Он такой классный!",
+   "gloss": "skin — внешний вид героя в игре"
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "pick_sentence",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Как спросить: «Кто сегодня наш танк?»",
+   "full": "Who is our tank today?",
+   "options": [
+    {
+     "text": "Who our tank is today?",
+     "right": false,
+     "tag": "wh-be-order",
+     "ru": "Is ставят перед our tank, а не после, как в утверждении.",
+     "en": "Is goes before our tank, not after it as in a statement."
+    },
+    {
+     "text": "Who is our tank today?",
+     "right": true,
+     "tag": null,
+     "ru": "Who, затем is, затем our tank: вопросительное слово первым, за ним is.",
+     "en": "Who, then is, then our tank: the question word first, is after it."
+    },
+    {
+     "text": "Who our tank today?",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Без is вопрос неполный: в русском «Кто наш танк?» глагола нет, а в английском нужен is.",
+     "en": "Without is the question is not complete: Russian «Кто наш танк?» has no verb, but English needs is."
+    }
+   ],
+   "translation_ru": "Кто сегодня наш танк?",
+   "gloss": "tank — герой, который принимает удары на себя"
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Thank you for the flowers! They're beautiful.",
+   "full": "You're welcome!",
+   "options": [
+    {
+     "text": "Please!",
+     "right": false,
+     "tag": "please-for-welcome",
+     "ru": "Please говорят, когда просишь. На thank you отвечают You're welcome, хотя по-русски тут тоже «пожалуйста».",
+     "en": "Please is for asking. The reply to thank you is You're welcome, though Russian says «пожалуйста» here too."
+    },
+    {
+     "text": "You're welcome!",
+     "right": true,
+     "tag": null,
+     "ru": "На thank you отвечают You're welcome, по-русски «пожалуйста» или «не за что».",
+     "en": "The reply to thank you is You're welcome, Russian «пожалуйста» or «не за что»."
+    },
+    {
+     "text": "For nothing!",
+     "right": false,
+     "tag": "for-nothing",
+     "ru": "For nothing — дословный перевод «Не за что», так по-английски не отвечают. Нужно You're welcome.",
+     "en": "For nothing is a word-for-word copy of «Не за что»; English does not say it. Say You're welcome."
+    }
+   ],
+   "translation_ru": "— Спасибо за цветы! Они прекрасные. — Не за что!",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Your bag, please.",
+   "full": "Here you are.",
+   "options": [
+    {
+     "text": "Here you are.",
+     "right": true,
+     "tag": null,
+     "ru": "Когда что-то даёшь, говорят Here you are, по-русски «вот, пожалуйста».",
+     "en": "When you hand something over, you say Here you are, Russian «вот, пожалуйста»."
+    },
+    {
+     "text": "Please.",
+     "right": false,
+     "tag": "please-when-handing",
+     "ru": "Please говорят, когда просишь: Your bag, please. Отдавая сумку, говорят Here you are.",
+     "en": "Please is for asking: Your bag, please. Handing the bag over, you say Here you are."
+    },
+    {
+     "text": "Here, please.",
+     "right": false,
+     "tag": "please-when-handing",
+     "ru": "Это калька с «Вот, пожалуйста». Когда что-то даёшь, говорят Here you are, без please.",
+     "en": "This copies Russian «Вот, пожалуйста». When you hand something over, you say Here you are, with no please."
+    }
+   ],
+   "translation_ru": "— Вашу сумку, пожалуйста. — Вот, пожалуйста.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "\"Lena, your soup is great! Thank you!\" \"___, Grandma!\"",
+   "full": "\"Lena, your soup is great! Thank you!\" \"You're welcome, Grandma!\"",
+   "options": [
+    {
+     "text": "Please",
+     "right": false,
+     "tag": "please-for-welcome",
+     "ru": "Please — это просьба. На thank you отвечают You're welcome, хотя по-русски тут «пожалуйста».",
+     "en": "Please is a request. The reply to thank you is You're welcome, though Russian says «пожалуйста» here."
+    },
+    {
+     "text": "You welcome",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Пропущено 're, то есть are: правильно You're welcome, you are welcome.",
+     "en": "The 're, that is are, is missing: it is You're welcome, you are welcome."
+    },
+    {
+     "text": "You're welcome",
+     "right": true,
+     "tag": null,
+     "ru": "Бабушка говорит thank you, а на thank you отвечают You're welcome.",
+     "en": "Grandma says thank you, and the reply to thank you is You're welcome."
+    }
+   ],
+   "translation_ru": "— Лена, суп просто чудесный! Спасибо! — Не за что, бабушка!",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_meaning",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Good morning. Passport, please.",
+   "full": "Good morning. Passport, please. — Доброе утро. Покажите, пожалуйста, паспорт.",
+   "options": [
+    {
+     "text": "Доброе утро. Вот, пожалуйста, мой паспорт.",
+     "right": false,
+     "tag": "please-when-handing",
+     "ru": "Отдавая свой паспорт, говорят Here you are, а не please. Passport, please — это просьба показать паспорт.",
+     "en": "Handing over your own passport, you say Here you are, not please. Passport, please asks to see the passport."
+    },
+    {
+     "text": "Доброе утро. Покажите, пожалуйста, паспорт.",
+     "right": true,
+     "tag": null,
+     "ru": "Please делает фразу просьбой: так просят показать паспорт. Отдавая паспорт, говорят Here you are.",
+     "en": "Please makes it a request: this is how you ask to see a passport. Handing one over, you say Here you are."
+    },
+    {
+     "text": "Доброе утро. Вот, пожалуйста, ваш паспорт.",
+     "right": false,
+     "tag": "please-when-handing",
+     "ru": "Возвращая паспорт, сказали бы Here you are. Please здесь — это просьба, а не «вот, пожалуйста».",
+     "en": "Giving a passport back, you would say Here you are. Please here is a request, not handing something over."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "\"Thank you! My bags are so heavy!\" \"___, Mrs Green!\"",
+   "full": "\"Thank you! My bags are so heavy!\" \"You're welcome, Mrs Green!\"",
+   "options": [
+    {
+     "text": "You're welcome",
+     "right": true,
+     "tag": null,
+     "ru": "Миссис Грин благодарит, а на thank you отвечают You're welcome.",
+     "en": "Mrs Green says thank you, and the reply to thank you is You're welcome."
+    },
+    {
+     "text": "For nothing",
+     "right": false,
+     "tag": "for-nothing",
+     "ru": "For nothing — дословно «не за что», но так по-английски не отвечают. Нужно You're welcome.",
+     "en": "For nothing copies «не за что» word for word, but English does not say it. Say You're welcome."
+    },
+    {
+     "text": "You welcome",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Без 're фраза неполная: You're welcome — это you are welcome.",
+     "en": "Without 're the phrase is not complete: You're welcome is you are welcome."
+    }
+   ],
+   "translation_ru": "— Спасибо! Сумки такие тяжёлые! — Не за что, миссис Грин!",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Sorry I'm late! And thanks for the coffee.",
+   "full": "That's OK! You're welcome.",
+   "options": [
+    {
+     "text": "Nothing! You're welcome.",
+     "right": false,
+     "tag": "nothing-for-thats-ok",
+     "ru": "Nothing — дословное «ничего», но на sorry так не отвечают. Нужно That's OK.",
+     "en": "Nothing copies «ничего» word for word, but it is not a reply to sorry. Say That's OK."
+    },
+    {
+     "text": "That's OK! Please.",
+     "right": false,
+     "tag": "please-for-welcome",
+     "ru": "На thanks отвечают You're welcome, а не please: please говорят, когда просишь.",
+     "en": "The reply to thanks is You're welcome, not please: please is for asking."
+    },
+    {
+     "text": "That's OK! You're welcome.",
+     "right": true,
+     "tag": null,
+     "ru": "На sorry отвечают That's OK, а на thanks — You're welcome.",
+     "en": "The reply to sorry is That's OK, and the reply to thanks is You're welcome."
+    }
+   ],
+   "translation_ru": "— Прости за опоздание! И спасибо за кофе. — Ничего страшного! Не за что.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "One cappuccino for Anna? ___.",
+   "full": "One cappuccino for Anna? Here you are.",
+   "options": [
+    {
+     "text": "Here, please",
+     "right": false,
+     "tag": "please-when-handing",
+     "ru": "Это калька с «Вот, пожалуйста». Отдавая кофе, говорят Here you are, без please.",
+     "en": "This copies Russian «Вот, пожалуйста». Handing over a coffee, you say Here you are, with no please."
+    },
+    {
+     "text": "Here you are",
+     "right": true,
+     "tag": null,
+     "ru": "Бариста отдаёт кофе, а когда что-то даёшь, говорят Here you are.",
+     "en": "The barista is handing over the coffee, and when you hand something over, you say Here you are."
+    },
+    {
+     "text": "Please",
+     "right": false,
+     "tag": "please-when-handing",
+     "ru": "Please говорят, когда просишь, а не когда даёшь. Отдавая кофе, говорят Here you are.",
+     "en": "Please is for asking, not for giving. Handing over a coffee, you say Here you are."
+    }
+   ],
+   "translation_ru": "Капучино для Анны? Вот, пожалуйста.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Thanks for the tea! Oh, and the sugar, please.",
+   "full": "You're welcome. Here you are.",
+   "options": [
+    {
+     "text": "You're welcome. Here you are.",
+     "right": true,
+     "tag": null,
+     "ru": "На thanks отвечают You're welcome, а подавая сахар, говорят Here you are.",
+     "en": "The reply to thanks is You're welcome, and handing over the sugar, you say Here you are."
+    },
+    {
+     "text": "Please. Here you are.",
+     "right": false,
+     "tag": "please-for-welcome",
+     "ru": "На thanks отвечают You're welcome, а не please. Please — это просьба, как в the sugar, please.",
+     "en": "The reply to thanks is You're welcome, not please. Please is for asking, as in the sugar, please."
+    },
+    {
+     "text": "You're welcome. Please.",
+     "right": false,
+     "tag": "please-when-handing",
+     "ru": "Подавая сахар, говорят Here you are, а не please. Please — это просьба.",
+     "en": "Handing over the sugar, you say Here you are, not please. Please is for asking."
+    }
+   ],
+   "translation_ru": "— Спасибо за чай! Ой, и сахар, пожалуйста. — Не за что. Вот, держи.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "___. Your room is number five.",
+   "full": "Here you are. Your room is number five.",
+   "options": [
+    {
+     "text": "Please",
+     "right": false,
+     "tag": "please-when-handing",
+     "ru": "Please — это просьба. Отдавая ключ от номера, говорят Here you are.",
+     "en": "Please is for asking. Handing over a room key, you say Here you are."
+    },
+    {
+     "text": "Here, please",
+     "right": false,
+     "tag": "please-when-handing",
+     "ru": "Это калька с «Вот, пожалуйста». Когда что-то даёшь, говорят Here you are, без please.",
+     "en": "This copies Russian «Вот, пожалуйста». When you hand something over, you say Here you are, with no please."
+    },
+    {
+     "text": "Here you are",
+     "right": true,
+     "tag": null,
+     "ru": "Администратор отдаёт ключ, а когда что-то даёшь, говорят Here you are.",
+     "en": "The receptionist is handing over the key, and when you hand something over, you say Here you are."
+    }
+   ],
+   "translation_ru": "Вот, пожалуйста. Ваш номер пятый.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Sorry! Our ball is in your garden.",
+   "full": "That's OK. Here you are.",
+   "options": [
+    {
+     "text": "Nothing. Here you are.",
+     "right": false,
+     "tag": "nothing-for-thats-ok",
+     "ru": "Nothing — калька с «Ничего». На sorry отвечают That's OK.",
+     "en": "Nothing copies Russian «Ничего». The reply to sorry is That's OK."
+    },
+    {
+     "text": "That's OK. Here you are.",
+     "right": true,
+     "tag": null,
+     "ru": "На sorry отвечают That's OK, а отдавая мяч, говорят Here you are.",
+     "en": "The reply to sorry is That's OK, and handing back the ball, you say Here you are."
+    },
+    {
+     "text": "That's OK. Please.",
+     "right": false,
+     "tag": "please-when-handing",
+     "ru": "Отдавая мяч, говорят Here you are. Please говорят, когда просишь, а не когда даёшь.",
+     "en": "Handing back the ball, you say Here you are. Please is for asking, not for giving."
+    }
+   ],
+   "translation_ru": "— Простите! Наш мяч у вас в саду. — Ничего страшного. Вот, держите.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_meaning",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Two tickets, please.",
+   "full": "Two tickets, please. — Дайте, пожалуйста, два билета.",
+   "options": [
+    {
+     "text": "Вот, пожалуйста, наши два билета.",
+     "right": false,
+     "tag": "please-when-handing",
+     "ru": "Показывая свои билеты, говорят Here you are, а не please. Two tickets, please — это просьба.",
+     "en": "Showing your own tickets, you say Here you are, not please. Two tickets, please is a request."
+    },
+    {
+     "text": "Вот, пожалуйста, ваши два билета.",
+     "right": false,
+     "tag": "please-when-handing",
+     "ru": "Кассир, отдавая билеты, сказал бы Here you are. Please здесь — просьба продать билеты.",
+     "en": "A cashier handing tickets over would say Here you are. In this sentence, please is a request to buy tickets."
+    },
+    {
+     "text": "Дайте, пожалуйста, два билета.",
+     "right": true,
+     "tag": null,
+     "ru": "Please делает фразу просьбой: так покупают билеты. Отдавая билеты, говорят Here you are.",
+     "en": "Please makes it a request: this is how you buy tickets. Handing tickets over, you say Here you are."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Sorry, Mum! I'm late again.",
+   "full": "That's OK. Your dinner is on the table.",
+   "options": [
+    {
+     "text": "That's OK. Your dinner is on the table.",
+     "right": true,
+     "tag": null,
+     "ru": "На sorry отвечают That's OK, по-русски «ничего страшного».",
+     "en": "The reply to sorry is That's OK, Russian «ничего страшного»."
+    },
+    {
+     "text": "Nothing. Your dinner is on the table.",
+     "right": false,
+     "tag": "nothing-for-thats-ok",
+     "ru": "Nothing — дословное «ничего», но на sorry так не отвечают. Нужно That's OK.",
+     "en": "Nothing copies «ничего» word for word, but it is not a reply to sorry. Say That's OK."
+    },
+    {
+     "text": "Nothing terrible. Your dinner is on the table.",
+     "right": false,
+     "tag": "nothing-for-thats-ok",
+     "ru": "Nothing terrible — калька с «Ничего страшного», так по-английски не говорят. На sorry отвечают That's OK.",
+     "en": "Nothing terrible copies «Ничего страшного»; English does not say it. The reply to sorry is That's OK."
+    }
+   ],
+   "translation_ru": "— Прости, мам! Я опять поздно. — Ничего страшного. Ужин на столе.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Thanks for the laptop, Oleg! And the charger?",
+   "full": "You're welcome, Anna. Here you are.",
+   "options": [
+    {
+     "text": "For nothing, Anna. Here you are.",
+     "right": false,
+     "tag": "for-nothing",
+     "ru": "For nothing — дословный перевод «Не за что», так по-английски не отвечают. На thanks отвечают You're welcome.",
+     "en": "For nothing is a word-for-word copy of «Не за что»; English does not say it. The reply to thanks is You're welcome."
+    },
+    {
+     "text": "You're welcome, Anna. Here you are.",
+     "right": true,
+     "tag": null,
+     "ru": "На thanks отвечают You're welcome, а отдавая зарядку, говорят Here you are.",
+     "en": "The reply to thanks is You're welcome, and handing over the charger, you say Here you are."
+    },
+    {
+     "text": "You're welcome, Anna. Please.",
+     "right": false,
+     "tag": "please-when-handing",
+     "ru": "Отдавая зарядку, говорят Here you are, а не please: please — это просьба.",
+     "en": "Handing over the charger, you say Here you are, not please: please is for asking."
+    }
+   ],
+   "translation_ru": "— Спасибо за ноутбук, Олег! А зарядка? — Не за что, Анна. Вот, держи.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": true,
+   "sentence": "Thanks, Dan! My printer is OK now.",
+   "full": "You're welcome, Lena!",
+   "options": [
+    {
+     "text": "For nothing, Lena!",
+     "right": false,
+     "tag": "for-nothing",
+     "ru": "For nothing — дословный перевод «Не за что», так по-английски не отвечают. На thanks отвечают You're welcome.",
+     "en": "For nothing is a word-for-word copy of «Не за что»; English does not say it. The reply to thanks is You're welcome."
+    },
+    {
+     "text": "Please, Lena!",
+     "right": false,
+     "tag": "please-for-welcome",
+     "ru": "Please — это просьба. На thanks отвечают You're welcome, хотя по-русски тут «пожалуйста».",
+     "en": "Please is a request. The reply to thanks is You're welcome, though Russian says «пожалуйста» here."
+    },
+    {
+     "text": "You're welcome, Lena!",
+     "right": true,
+     "tag": null,
+     "ru": "Лена благодарит, а на thanks отвечают You're welcome.",
+     "en": "Lena says thanks, and the reply to thanks is You're welcome."
+    }
+   ],
+   "translation_ru": "— Спасибо, Дэн! Принтер снова работает. — Не за что, Лена!",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_word",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "\"Thank you, nurse!\" \"Oh, ___! It's my job.\"",
+   "full": "\"Thank you, nurse!\" \"Oh, you're welcome! It's my job.\"",
+   "options": [
+    {
+     "text": "you're welcome",
+     "right": true,
+     "tag": null,
+     "ru": "На thank you отвечают You're welcome, по-русски «пожалуйста» или «не за что».",
+     "en": "The reply to thank you is You're welcome, Russian «пожалуйста» or «не за что»."
+    },
+    {
+     "text": "for nothing",
+     "right": false,
+     "tag": "for-nothing",
+     "ru": "For nothing — дословный перевод «Не за что», так по-английски не отвечают. Нужно you're welcome.",
+     "en": "For nothing is a word-for-word copy of «Не за что»; English does not say it. Say you're welcome."
+    },
+    {
+     "text": "you welcome",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Пропущено 're, то есть are: правильно you're welcome, you are welcome.",
+     "en": "The 're, that is are, is missing: it is you're welcome, you are welcome."
+    }
+   ],
+   "translation_ru": "— Спасибо, сестра! — Ой, пожалуйста! Это моя работа.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Oh, my glasses, please! And thank you, doctor.",
+   "full": "Here you are. You're welcome!",
+   "options": [
+    {
+     "text": "Here you are. You welcome!",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Пропущено 're, то есть are: правильно You're welcome, you are welcome.",
+     "en": "The 're, that is are, is missing: it is You're welcome, you are welcome."
+    },
+    {
+     "text": "Here you are. You're welcome!",
+     "right": true,
+     "tag": null,
+     "ru": "Отдавая очки, говорят Here you are, а на thank you отвечают You're welcome.",
+     "en": "Handing back the glasses, you say Here you are, and the reply to thank you is You're welcome."
+    },
+    {
+     "text": "Here, please. You're welcome!",
+     "right": false,
+     "tag": "please-when-handing",
+     "ru": "Это калька с «Вот, пожалуйста». Отдавая очки, говорят Here you are, без please.",
+     "en": "This copies Russian «Вот, пожалуйста». Handing back the glasses, you say Here you are, with no please."
+    }
+   ],
+   "translation_ru": "— Ой, мои очки, пожалуйста! И спасибо, доктор. — Вот, держите. Не за что!",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Sorry I'm late! Your CV, please.",
+   "full": "That's OK, Mr Brown. Here you are.",
+   "options": [
+    {
+     "text": "Nothing terrible, Mr Brown. Here you are.",
+     "right": false,
+     "tag": "nothing-for-thats-ok",
+     "ru": "Nothing terrible — калька с «Ничего страшного», так по-английски не говорят. На sorry отвечают That's OK.",
+     "en": "Nothing terrible copies «Ничего страшного»; English does not say it. The reply to sorry is That's OK."
+    },
+    {
+     "text": "That's OK, Mr Brown. Here, please.",
+     "right": false,
+     "tag": "please-when-handing",
+     "ru": "Это калька с «Вот, пожалуйста». Отдавая резюме, говорят Here you are, без please.",
+     "en": "This copies Russian «Вот, пожалуйста». Handing over your CV, you say Here you are, with no please."
+    },
+    {
+     "text": "That's OK, Mr Brown. Here you are.",
+     "right": true,
+     "tag": null,
+     "ru": "На sorry отвечают That's OK, а отдавая резюме, говорят Here you are.",
+     "en": "The reply to sorry is That's OK, and handing over your CV, you say Here you are."
+    }
+   ],
+   "translation_ru": "— Простите за опоздание! Ваше резюме, пожалуйста. — Ничего страшного, мистер Браун. Вот, пожалуйста.",
+   "gloss": "CV — резюме"
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_word",
+   "interest": "interviews",
+   "contrast": true,
+   "sentence": "\"Kate, thank you so much!\" \"___, Max. Good luck at the interview!\"",
+   "full": "\"Kate, thank you so much!\" \"You're welcome, Max. Good luck at the interview!\"",
+   "options": [
+    {
+     "text": "You're welcome",
+     "right": true,
+     "tag": null,
+     "ru": "Макс благодарит, а на thank you отвечают You're welcome.",
+     "en": "Max says thank you, and the reply to thank you is You're welcome."
+    },
+    {
+     "text": "You welcome",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Пропущено 're, то есть are: правильно You're welcome, you are welcome.",
+     "en": "The 're, that is are, is missing: it is You're welcome, you are welcome."
+    },
+    {
+     "text": "Please",
+     "right": false,
+     "tag": "please-for-welcome",
+     "ru": "Please говорят, когда просишь. На thank you отвечают You're welcome, хотя по-русски тут «пожалуйста».",
+     "en": "Please is for asking. The reply to thank you is You're welcome, though Russian says «пожалуйста» here."
+    }
+   ],
+   "translation_ru": "— Кейт, огромное спасибо! — Не за что, Макс. Удачи на собеседовании!",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_word",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "\"Wow, the photos are so cool! Thank you!\" \"___!\"",
+   "full": "\"Wow, the photos are so cool! Thank you!\" \"You're welcome!\"",
+   "options": [
+    {
+     "text": "You welcome",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Пропущено 're, то есть are: правильно You're welcome, you are welcome.",
+     "en": "The 're, that is are, is missing: it is You're welcome, you are welcome."
+    },
+    {
+     "text": "You're welcome",
+     "right": true,
+     "tag": null,
+     "ru": "Друг благодарит за фото, а на thanks отвечают You're welcome.",
+     "en": "Your friend says thanks for the photos, and the reply to thanks is You're welcome."
+    },
+    {
+     "text": "Please",
+     "right": false,
+     "tag": "please-for-welcome",
+     "ru": "Please — это просьба. На thanks отвечают You're welcome, хотя по-русски тут «пожалуйста».",
+     "en": "Please is a request. The reply to thanks is You're welcome, though Russian says «пожалуйста» here."
+    }
+   ],
+   "translation_ru": "— Ого, фотки такие классные! Спасибо! — Не за что!",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Sorry, wrong chat!",
+   "full": "That's OK, haha.",
+   "options": [
+    {
+     "text": "Nothing, haha.",
+     "right": false,
+     "tag": "nothing-for-thats-ok",
+     "ru": "Nothing — дословное «ничего», но на sorry так не отвечают. Нужно That's OK.",
+     "en": "Nothing copies «ничего» word for word, but it is not a reply to sorry. Say That's OK."
+    },
+    {
+     "text": "Nothing terrible, haha.",
+     "right": false,
+     "tag": "nothing-for-thats-ok",
+     "ru": "Nothing terrible — калька с «Ничего страшного», так по-английски не говорят. На sorry отвечают That's OK.",
+     "en": "Nothing terrible copies «Ничего страшного»; English does not say it. The reply to sorry is That's OK."
+    },
+    {
+     "text": "That's OK, haha.",
+     "right": true,
+     "tag": null,
+     "ru": "Друг извиняется, а на sorry отвечают That's OK, по-русски «ничего страшного».",
+     "en": "Your friend says sorry, and the reply to sorry is That's OK, Russian «ничего страшного»."
+    }
+   ],
+   "translation_ru": "— Ой, извини, не тот чат! — Ничего страшного, ха-ха.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Sorry, my fault! And thanks for the heals.",
+   "full": "That's OK, Hulk! You're welcome.",
+   "options": [
+    {
+     "text": "That's OK, Hulk! You're welcome.",
+     "right": true,
+     "tag": null,
+     "ru": "На sorry отвечают That's OK, а на thanks — You're welcome.",
+     "en": "The reply to sorry is That's OK, and the reply to thanks is You're welcome."
+    },
+    {
+     "text": "Nothing terrible, Hulk! You're welcome.",
+     "right": false,
+     "tag": "nothing-for-thats-ok",
+     "ru": "Nothing terrible — калька с «Ничего страшного», так по-английски не говорят. На sorry отвечают That's OK.",
+     "en": "Nothing terrible copies «Ничего страшного»; English does not say it. The reply to sorry is That's OK."
+    },
+    {
+     "text": "That's OK, Hulk! For nothing.",
+     "right": false,
+     "tag": "for-nothing",
+     "ru": "For nothing — дословный перевод «Не за что», так по-английски не отвечают. На thanks отвечают You're welcome.",
+     "en": "For nothing is a word-for-word copy of «Не за что»; English does not say it. The reply to thanks is You're welcome."
+    }
+   ],
+   "translation_ru": "— Прости, моя ошибка! И спасибо за хил. — Ничего страшного, Халк! Не за что.",
+   "gloss": "heals — лечение, которое даёт союзник в игре"
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_word",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "\"Sorry, Groot! I'm so slow today.\" \"___! It's only one match.\"",
+   "full": "\"Sorry, Groot! I'm so slow today.\" \"That's OK! It's only one match.\"",
+   "options": [
+    {
+     "text": "Nothing",
+     "right": false,
+     "tag": "nothing-for-thats-ok",
+     "ru": "Nothing — дословное «ничего», но на sorry так не отвечают. Нужно That's OK.",
+     "en": "Nothing copies «ничего» word for word, but it is not a reply to sorry. Say That's OK."
+    },
+    {
+     "text": "Nothing terrible",
+     "right": false,
+     "tag": "nothing-for-thats-ok",
+     "ru": "Nothing terrible — калька с «Ничего страшного», так по-английски не говорят. На sorry отвечают That's OK.",
+     "en": "Nothing terrible copies «Ничего страшного»; English does not say it. The reply to sorry is That's OK."
+    },
+    {
+     "text": "That's OK",
+     "right": true,
+     "tag": null,
+     "ru": "Тебе говорят sorry, а на sorry отвечают That's OK, по-русски «ничего страшного».",
+     "en": "Someone says sorry to you, and the reply to sorry is That's OK, Russian «ничего страшного»."
+    }
+   ],
+   "translation_ru": "— Прости, Грут! Я сегодня такой медленный. — Ничего страшного! Это всего один матч.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_word",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "\"Lux, thank you! Great help.\" \"___! Good game.\"",
+   "full": "\"Lux, thank you! Great help.\" \"You're welcome! Good game.\"",
+   "options": [
+    {
+     "text": "Please",
+     "right": false,
+     "tag": "please-for-welcome",
+     "ru": "Please говорят, когда просишь. На thank you отвечают You're welcome, хотя по-русски тут «пожалуйста».",
+     "en": "Please is for asking. The reply to thank you is You're welcome, though Russian says «пожалуйста» here."
+    },
+    {
+     "text": "You're welcome",
+     "right": true,
+     "tag": null,
+     "ru": "Тебя благодарят, а на thank you отвечают You're welcome.",
+     "en": "Someone says thank you to you, and the reply to thank you is You're welcome."
+    },
+    {
+     "text": "For nothing",
+     "right": false,
+     "tag": "for-nothing",
+     "ru": "For nothing — дословный перевод «Не за что», так по-английски не отвечают. Нужно You're welcome.",
+     "en": "For nothing is a word-for-word copy of «Не за что»; English does not say it. Say You're welcome."
+    }
+   ],
+   "translation_ru": "— Люкс, спасибо! Ты очень помогла. — Не за что! Хорошая игра.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_word",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "\"Thank you, Mercy!\" \"___! And thanks for the shield!\"",
+   "full": "\"Thank you, Mercy!\" \"No problem! And thanks for the shield!\"",
+   "options": [
+    {
+     "text": "No problem",
+     "right": true,
+     "tag": null,
+     "ru": "На thank you отвечают You're welcome или, как здесь, No problem.",
+     "en": "The reply to thank you is You're welcome or, as here, No problem."
+    },
+    {
+     "text": "Please",
+     "right": false,
+     "tag": "please-for-welcome",
+     "ru": "Please — это просьба. На thank you отвечают No problem или You're welcome, хотя по-русски тут «пожалуйста».",
+     "en": "Please is a request. The reply to thank you is No problem or You're welcome, though Russian says «пожалуйста»."
+    },
+    {
+     "text": "For nothing",
+     "right": false,
+     "tag": "for-nothing",
+     "ru": "For nothing — дословный перевод «Не за что», так по-английски не отвечают. Нужно No problem или You're welcome.",
+     "en": "For nothing is a word-for-word copy of «Не за что»; English does not say it. Say No problem or You're welcome."
+    }
+   ],
+   "translation_ru": "— Спасибо, Мерси! — Не за что! И тебе спасибо за щит!",
+   "gloss": "shield — щит, которым танк закрывает команду"
+  }
+ ],
+ "placement": []
+}
