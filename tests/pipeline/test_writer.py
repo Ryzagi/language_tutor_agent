@@ -23,8 +23,7 @@ from coach.pipeline.writer import (
     write_prompt,
 )
 from tests.pipeline.fake_ai import ScriptedAi
-from tests.pipeline.samples import draft_for, info_with_notes, order_for
-from tests.pipeline.spare_mistake import with_spare_mistakes
+from tests.pipeline.samples import draft_for, info_with_notes, notes_for, order_for
 
 EASY = "a1-present-simple"  # A1: three options and a translation
 THEME = "b1-present-perfect"  # B1: four options and no translation; its rule card has a pattern and a trap
@@ -41,9 +40,10 @@ def told(order: Order, info: ThemeInfo, avoid: Sequence[str] = (), feedback: Seq
 
 
 def test_the_prompt_holds_the_ordered_mistakes_and_not_the_others(content):
+    notes = notes_for(content, THEME)
     mistakes = tuple(  # each reason from Russian its own, so that one left out could be told from those ordered
         m if m.from_russian is None else replace(m, from_russian=f"В русском «{m.tag}» устроено иначе.")
-        for m in with_spare_mistakes(content, THEME)
+        for m in notes.mistakes
     )
     info = info_with_notes(content, THEME, mistakes=mistakes)
     left_out = mistakes[1]
@@ -107,10 +107,9 @@ def test_american_and_british_forms_are_protected(content):
 
 
 def test_a_contrast_order_names_the_form_of_its_ordered_mistake_and_no_other(content):
-    mistakes = with_spare_mistakes(content, THEME)
-    ordered, *_middle, left_out = (mistake.tag for mistake in mistakes)
+    ordered, *_middle, left_out = (mistake.tag for mistake in notes_for(content, THEME).mistakes)
     entries = (Contrast("the past continuous", ordered), Contrast("used to + verb", left_out))
-    info = info_with_notes(content, THEME, mistakes=mistakes, contrast=entries)
+    info = info_with_notes(content, THEME, contrast=entries)
     order = order_for(info, contrast=True)
     assert ordered in order.mistakes and left_out not in order.mistakes
     prompt = write_prompt(order, info)
@@ -149,7 +148,7 @@ def test_an_order_that_is_not_a_contrast_gets_no_contrast_block(content):
 
 
 async def test_a_contrast_order_without_a_contrast_mistake_is_refused(content):
-    info = info_with_notes(content, THEME, mistakes=with_spare_mistakes(content, THEME))
+    info = info_with_notes(content, THEME)
     [entry] = info.notes.contrast
     order = order_for(info, contrast=True, mistakes=tuple(m.tag for m in info.notes.mistakes if m.tag != entry.tag))
     assert len(order.mistakes) == order.options - 1

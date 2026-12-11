@@ -81,9 +81,7 @@ def every_plan(content: Content, contrasts: int = 0) -> Iterator[tuple[str, Them
     is, the notes' theme, the count asked for and the seed."""
     _fewest, most = MISTAKES
     for number in range(SLOT_FEWEST, most + 1):
-        for level in Level:
-            if number < (2 if level <= Level.A2 else 3):  # fewer than an order's wrong options: plan_orders refuses
-                continue
+        for level in Level:  # from B1 too, two mistakes give orders of three options
             info = with_mistakes(content, number, contrasts, level=level)
             for count in COUNTS:
                 for seed in SEEDS:

@@ -12,10 +12,11 @@ from coach.store.notes import MISTAKES, usable_tags
 
 def notes_for(content: Content, theme_id: str) -> WriterNotes:
     """Valid notes for the live theme ``theme_id``: a mistake on each of its own tags, then on the other usable tags in
-    map order, one more mistake than the fewest, so a test can drop one other than the first and still hold valid notes;
-    and one contrast entry, tied to the first mistake."""
+    map order, two more mistakes than the fewest: four, one more than an order from B1 takes, so a test can leave one
+    out of an order, or drop one other than the first and still hold valid notes; and one contrast entry, tied to the
+    first mistake. All in one slot, ``MAIN_SLOT``, as notes stored before slots existed read."""
     own = content.tmap.get(theme_id).tags
-    tags = [*own, *(tag for tag in usable_tags(content, theme_id) if tag not in own)][: MISTAKES[0] + 1]
+    tags = [*own, *(tag for tag in usable_tags(content, theme_id) if tag not in own)][: MISTAKES[0] + 2]
     return WriterNotes(
         ThemeType.GRAMMAR,
         f"Whether the learner picks the form the theme {theme_id} teaches.",

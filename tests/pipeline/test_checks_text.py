@@ -26,7 +26,6 @@ from coach.pipeline.orders import Order
 from coach.pipeline.writer import INTEREST_BRIEF, MEDICAL_RULE, REAL_NAMES_RULE, write_prompt
 from tests.pipeline.fake_ai import ScriptedAi
 from tests.pipeline.samples import draft_for, info_with_notes, order_for
-from tests.pipeline.spare_mistake import with_spare_mistakes
 
 THEME = "b1-present-perfect"  # B1: four options, no translation; its rule card has a pattern and a trap
 EASY = "a1-present-simple"  # A1: three options and a translation
@@ -97,9 +96,7 @@ def test_the_explanation_prompt_marks_the_answer_and_holds_both_lines_of_every_o
 
 
 def test_the_explanation_prompt_holds_the_rule_card_and_each_wrong_option_s_mistake(content):
-    info = info_with_notes(content, THEME, mistakes=with_spare_mistakes(content, THEME))  # one is left out of the order
-    order = order_for(info)
-    draft = draft_for(order, info)
+    info, order, draft = sample(content)
     assert info.notes is not None
     card = info.rule_card_ru
     prompt = explain_prompt(order, draft, info)

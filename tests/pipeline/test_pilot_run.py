@@ -486,8 +486,13 @@ async def test_an_unsettled_theme_is_skipped_without_a_call_and_the_next_theme_r
 
 async def test_notes_too_doubted_to_use_are_stored_and_never_settled_again(pool, content, caplog):
     caplog.set_level(logging.INFO, logger=LOGGER)
-    notes = notes_for(content, THEME)  # four mistakes, so two left out would leave too few
-    doubts = (doubt_on(notes, 0), Doubt("both-fine", notes.mistakes[1].tag, "American English allows it."))
+    notes = notes_for(content, THEME)  # four mistakes, so three left out would leave fewer than the fewest, two
+    assert len(notes.mistakes) - 3 < MISTAKES[0]
+    doubts = (
+        doubt_on(notes, 0),
+        Doubt("both-fine", notes.mistakes[1].tag, "American English allows it."),
+        doubt_on(notes, 2),
+    )
     ai = Fair()
     ai.push(Step.DRAFT, *[as_draft(notes)] * (1 + REVISIONS))
     ai.push(Step.AUDIT, *[audit_reply(*doubts)] * (1 + REVISIONS))
