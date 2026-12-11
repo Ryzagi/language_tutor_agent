@@ -16,7 +16,7 @@
     "pattern": "I → me · he → him · she → her · we → us · they → them",
     "examples": [
      "Call *me* tonight.",
-     "I see *him* every day.",
+     "I can see *him*.",
      "This is for *them*.",
      "Can you help *us*?"
     ],
@@ -49,7 +49,6 @@
       "tag": "dative-to",
       "family": "prepositions",
       "owner": "a1-object-pronouns",
-      "slot": "dative",
       "what_ru": "Ставит to перед me, him, her после help, tell или phone.",
       "what_en": "Puts to before the object of help, tell or phone.",
       "wrong": "Can you help to me?",
@@ -72,7 +71,15 @@
      "Me too. / So do I.",
      "He's taller than me. / He's taller than I am."
     ]
-   }
+   },
+   "cautions": [
+    "The learner has not met the present simple (a1-present-simple comes three themes later): build sentences on be, can, have, the imperative and prepositions (Call me tonight., Can you see him?, This is for them., Come with us.), never on I see him every day.",
+    "dative-to now shares the main slot, so a gap after help, tell or phone may have me, her or us as the key (Can you help ___?: us / we / to us); his-for-him reaches only him and them.",
+    "dative-to only straight after help, tell or phone (help to me, tell to him the news). Never after write, say, talk, speak, listen, explain, give, show, send, call or thank, where to is right in some frame (write to me, give it to me, call to me, thanks to them).",
+    "subject-for-object never after than or as, never after be (It's me / It is I), never as a one-word reply (Who's there? Me.) and never in a pair joined by and (for you and me), where native speakers also use I.",
+    "his-for-him with his only where no thing has just been named that his could stand for (Your car is nice, but I like his. is right English); their is always safe.",
+    "It and you have no mistake: they stand in the sentences, never as the key."
+   ]
   },
   {
    "id": "a1-possessive-s",
@@ -91,7 +98,7 @@
     "examples": [
      "This is *Anna's* bag.",
      "*My brother's* car is red.",
-     "I like *Tom's* dog."
+     "Where is *Tom's* phone?"
     ],
     "trap": "«Сумка Анны» переводят по словам: «the bag of Anna». Так не говорят: Anna's bag."
    },
@@ -140,7 +147,13 @@
      "the end of the film / the film's end (with things, of is normal)",
      "Boris's car / Boris' car (after a name ending in -s both are right)"
     ]
-   }
+   },
+   "cautions": [
+    "The learner has not met the present simple (a1-present-simple comes two themes later): build on be, have, can and questions with where or is (This is Anna's bag., Where is Tom's phone?, My sister's room is big.).",
+    "of-for-s only on a thing a person owns or uses (bag, car, phone, room, dog) with a short owner (the bag of Anna). Never on a name, a photo, a picture, a story or a friend (the name of your dog, a photo of Anna, a friend of Anna are right English), and never with a long owner.",
+    "possessive-s-omitted only on a first name or a family word before the thing (Anna bag, my brother car); never on a job or group word (doctor, teacher, kids, girls), where a noun before a noun can be right.",
+    "the-before-name-s only before a first name (the Anna's bag): the before a job or a family word with 's is right (the teacher's car, the boy's ball)."
+   ]
   },
   {
    "id": "a1-irregular-plurals",
@@ -218,7 +231,13 @@
      "persons (formal, in rules and signs) / people",
      "peoples is right for nations (the peoples of Europe), so it is never a wrong option for people"
     ]
-   }
+   },
+   "cautions": [
+    "The learner has not met the present simple (a1-present-simple comes next): build on be, have and can (I have two children., These men are my friends., Are the children at home?).",
+    "s-on-irregular never on person (persons is formal English) and double-plural never on people (peoples is right for nations): a gap on people has only no-plural-s, so people is a key only in the whole-sentence kinds, beside is-for-are.",
+    "foot only as the body part: six foot tall and a six-foot man are right English.",
+    "is-for-are is alone in its slot: it stands in pick_sentence and pick_reply beside a main-slot mistake in the noun (These men are my friends. / These mans are my friends. / These men is my friends.)."
+   ]
   },
   {
    "id": "a1-present-simple",
@@ -383,7 +402,14 @@
      "I'm living in Moscow now. (the present continuous is a different, correct form)",
      "We're agreed. (formal British for We agree)"
     ]
-   }
+   },
+   "cautions": [
+    "do and does are not taught yet (a1-do-questions comes next): no negative or question with a full verb (I don't agree, Do you live here?); questions and negatives only with am, is or are.",
+    "be-before-verb never on a word that is also an adjective, a preposition or a job (like, live, open, close, clean, free, cook, guide), where be + the word is right English (She is like her mum., The shop is open., I'm live in Moscow. said by a TV reporter). Build it on agree, work, know, want, need, speak, understand.",
+    "be-before-verb may keep the -s after he, she or it (She is works in a bank.), so that the right answer is not the only form with -s in a gap (works / is works / work).",
+    "be-omitted is alone in its slot and leaves a word out: whole-sentence kinds only, in a statement with its subject (I tired., She at home.), never a question (You tired? is casual speech) and never a one-word reply (Tired.).",
+    "no-third-s never on family, team, group or company."
+   ]
   },
   {
    "id": "a1-do-questions",
@@ -548,6 +574,17 @@
       "wrong": "Do you tired?",
       "right": "Are you tired?",
       "from_russian": null
+     },
+     {
+      "tag": "be-omitted",
+      "family": "be",
+      "owner": "a0-to-be",
+      "slot": "be-right",
+      "what_ru": "Ставит not без am, is или are перед прилагательным, существительным или местом.",
+      "what_en": "Uses not with no am, is or are before an adjective, a noun or a place.",
+      "wrong": "I not hungry.",
+      "right": "I'm not hungry.",
+      "from_russian": "В «Я не голоден» есть только «не», а глагола «быть» в настоящем времени нет."
      }
     ],
     "contrast": [
@@ -565,7 +602,14 @@
      "I don't like tea. / I do not like tea.",
      "You like tea? (statement order with a rising voice is casual spoken English: set no-do only in negatives, as in I not like tea)"
     ]
-   }
+   },
+   "cautions": [
+    "be-for-do only as be + the base form (Are you like tea?, She isn't eat meat.): be + -ing is the present continuous and right (Are you working today?), be + like before a person is right (Are you like your dad?), and never on open, close, free, clean or live, which are also adjectives.",
+    "no-do only in negatives (I not like tea.): a yes/no question without do is casual spoken English.",
+    "be-omitted (new here) only in a negative with its subject (I not hungry., She not at home.), where its option fills the gap (___ hungry.: I'm not / I don't / I not). Never in a question (You hungry?) and never a bare Not hungry.",
+    "do-for-be with an adjective, a noun or a place (Do you tired?, She doesn't at home.), never before feel or look (Do you feel tired? is right).",
+    "Questions have one wrong option of their slot in a gap: put them in the whole-sentence kinds, as two questions together where needed (Are you hungry? Do you want a sandwich?)."
+   ]
   },
   {
    "id": "a1-short-answers",
@@ -631,6 +675,17 @@
       "wrong": "Are you ready? Yes, I'm.",
       "right": "Are you ready? Yes, I am.",
       "from_russian": null
+     },
+     {
+      "tag": "do-for-be",
+      "family": "auxiliary-do",
+      "owner": "a0-to-be-negative",
+      "slot": "be-question",
+      "what_ru": "Отвечает do или does на вопрос с am, is или are.",
+      "what_en": "Answers a question with am, is or are using do or does.",
+      "wrong": "Are you ready? Yes, I do.",
+      "right": "Are you ready? Yes, I am.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -644,7 +699,14 @@
      "No, she isn't. / No, she's not.",
      "Yes, I do. / Yes, I like it. (a full answer is right; main-verb-short-answer is only the bare verb, Yes, I like)"
     ]
-   }
+   },
+   "cautions": [
+    "main-verb-short-answer only with a verb that needs an object (like, love, want, need, use; Yes, I like.). Never with a verb that can stand alone (understand, agree, remember, know, see, work, live, cook, swim, drive, smoke), where Yes, I understand. is right, and never with have (Yes, I have. is heard in British English).",
+    "contraction-at-end only in a yes answer (Yes, I'm., Yes, she's.): No, I'm not., No, she's not. and No, she isn't. are right.",
+    "do-for-be (new here) answers a be question with do or does (Are you ready? Yes, I do.; Is she at home? No, she doesn't.): with contraction-at-end it gives yes answers to be questions a gap (Are you ready? Yes, ___.: I am / I'm / I do).",
+    "Questions with can have no mistake in the notes: can stands in the sentences, never as the key.",
+    "no-third-s never on family, team, group or company."
+   ]
   },
   {
    "id": "a1-have-questions",
@@ -714,7 +776,13 @@
      "Have you a car? / I haven't a car. (old-fashioned British, but correct)",
      "You have a pen? (statement order with a rising voice is casual spoken English: set no-do only in negatives, as in I not have a car)"
     ]
-   }
+   },
+   "cautions": [
+    "A gap on have alone has only one wrong option (has): let the gap hold the helper and have together (She ___ a car.: doesn't have / doesn't has / isn't have), or (I ___ a car.: don't have / am not have / not have).",
+    "no-do only in negatives (I not have a car.): You have a pen? is casual speech, and Have you a car? and I haven't a car are old British English: never options.",
+    "be-for-do as be + have (Are you have a pen?, I am not have a car.), never be + having (Are you having lunch? is right).",
+    "has-after-does only after does or doesn't, never after do or don't (I don't has is a slip nobody makes)."
+   ]
   },
   {
    "id": "a1-the",
@@ -844,6 +912,16 @@
       "wrong": "She always go to work by bus.",
       "right": "She always goes to work by bus.",
       "from_russian": null
+     },
+     {
+      "tag": "be-before-verb",
+      "family": "be",
+      "owner": "a1-be-or-verb",
+      "what_ru": "Ставит am, is или are перед наречием и обычным глаголом, как в He is always late.",
+      "what_en": "Puts am, is or are before the adverb and a full verb, as in He is always late.",
+      "wrong": "I am always drink tea.",
+      "right": "I always drink tea.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -858,7 +936,14 @@
      "He is always late. / He always IS late (said with stress)",
      "We often go there. / We go there often."
     ]
-   }
+   },
+   "cautions": [
+    "frequency-adverb-after-verb only between the verb and its object (I drink always tea., She eats never meat.). Never at the end of the sentence, where often, sometimes and usually may stand, never at the start, where sometimes and usually may stand, and never between the verb and a place (I go often to the gym is heard).",
+    "never-with-not as never + don't or doesn't (I never don't eat meat.); I don't never is a dialect form, never an option.",
+    "be-before-verb (new here) as am, is or are before the adverb and a base or -s verb (I am always drink tea., She is usually goes by bus.), never with -ing (He's always losing his keys. is right English). It gives I, you, we and they with always, usually or often a second wrong option.",
+    "The place after am, is or are (He is always late.) has no mistake, since He always is late is said with stress: be sentences stand in the context, never as the key.",
+    "no-third-s never on family, team, group or company."
+   ]
   },
   {
    "id": "a1-like-doing",
@@ -936,7 +1021,14 @@
      "I like swimming. / I like to swim.",
      "I love cooking. / I love to cook."
     ]
-   }
+   },
+   "cautions": [
+    "like-bare-verb never on a verb that is also a noun used without a or the (dance, travel, work, sleep, fish, drink, rest, study): I love dance. and I like travel. are right English. Build it on swim, read, cook, draw, sing, ride, run, or play + a game.",
+    "be-before-verb never before like + a person, an animal or a thing, where is like means «похож» (She is like her mum., It is like football.): build it on love or hate, or on like before an -ing form (I am like swimming.).",
+    "liker-as-object only with a thing that cannot like anyone (a film, a song, a city, a dish, a game): This film likes me. Never with a person or an animal (Anna likes me. is right English with another meaning). It is alone in its slot: whole-sentence kinds, mostly pick_sentence, whose Russian cue says who likes what.",
+    "to + verb after like, love or hate is right (I like to swim.): never an option.",
+    "no-third-s never on family, team, group or company."
+   ]
   },
   {
    "id": "a1-object-it",
@@ -1008,7 +1100,14 @@
      "Do you like it? Yes, I do. / Yes, I like it.",
      "I like it. / I like it a lot."
     ]
-   }
+   },
+   "cautions": [
+    "object-dropped leaves a word out: it stands in the whole-sentence kinds, or in a gap that holds the verb too, beside be-before-verb (Nice bag! I ___.: love it / am love it / love).",
+    "object-dropped never as the reply to a yes/no question (Yes, I like. is main-verb-short-answer of a1-short-answers) and never after a verb that can stand alone (I see., I know., I understand., I agree.).",
+    "be-before-verb on love, hate, want or need (I am want it.), never on like: I'm like it reads as «я похож».",
+    "he-she-for-thing only where no person of that sex is named in the sentence or just before it; never on an animal, a car, a boat or a country, which some speakers call he or she. A gap on the pronoun alone may offer both forms (I like ___.: it / her / him).",
+    "Them (shoes, keys, headphones) has no he-she-for-thing form, so it is a key mostly in the whole-sentence kinds, beside object-dropped and be-before-verb."
+   ]
   },
   {
    "id": "a1-word-order-very-much",
@@ -1092,7 +1191,13 @@
      "She speaks English well. / She speaks good English.",
      "I like it a lot. / I like it very much."
     ]
-   }
+   },
+   "cautions": [
+    "adverb-before-object only with a short object (tea, it, this game, English); never a long one, where English may put very much before it (I like very much the way she sings. is heard).",
+    "With a lot, never an object that a lot of could take (I like a lot tea. reads as a lot of tea): use it, a person or this game (We love a lot this game.).",
+    "adverb-before-verb only with well before speak, cook, sing, play, draw or swim; never before know, remember, understand or imagine (I well remember is literary English). It is alone in its slot: whole-sentence kinds, beside adverb-before-object (She speaks English well. / She speaks well English. / She well speaks English.).",
+    "object-dropped keeps very much and the verb (Yes, I like very much.): Yes, very much. and Yes, a lot. are right replies, never options."
+   ]
   },
   {
    "id": "a1-want-to",
@@ -1174,7 +1279,12 @@
      "Try to come early. / Try and come early. (both are English; the second is informal)",
      "I want to go. / I need to go. (both right; they differ in meaning, not in form)"
     ]
-   }
+   },
+   "cautions": [
+    "want-with-ing only with a person as the subject, and never after try (try doing is right English for «попробуй») or after need with a thing as the subject (My car needs washing. is right).",
+    "want-no-to never as need not or needn't + verb (You needn't come. is right British English).",
+    "no-third-s never on family, team, group or company; would like takes no -s, so no-third-s and third-s-after-to stand only with want, need or try."
+   ]
   },
   {
    "id": "a1-requests",
@@ -1250,7 +1360,13 @@
      "Would you like some tea? / Do you want some tea? (both offer; the first is more polite)",
      "Give me a coffee, please. / I want a coffee. (blunt, but not wrong English: never a wrong option)"
     ]
-   }
+   },
+   "cautions": [
+    "may-you only in a question asking someone to do something (May you help me, please?): May you be happy! is a right wish.",
+    "like-for-would-like only where like cannot be read as liking in general: a request with please, a number or a size (I like a large latte, please.), or an offer with some (Do you like some tea?). Never before to + verb (I like to pay by card. is right English about a habit).",
+    "like-for-would-like is alone in its slot: it stands in pick_reply and pick_meaning (I'd like a tea. read as «Я люблю чай»). A pick_reply that needs a second wrong option from the main slot takes a two-part reply (Hi! I'd like a latte, please. Can I pay by card?).",
+    "can-with-to after can, could, Can I or Could I (Could you to help me?, Can I to have a tea?)."
+   ]
   },
   {
    "id": "a1-suggestions",
@@ -1302,8 +1418,8 @@
       "family": "verb-patterns",
       "owner": "a1-suggestions",
       "slot": "how-about",
-      "what_ru": "Ставит после how about глагол без -ing.",
-      "what_en": "Puts the base form after how about instead of the -ing form.",
+      "what_ru": "Ставит после how about глагол без -ing: начальную форму или to + глагол (How about go…?, How about to go…?).",
+      "what_en": "Puts the base form or to + the base form after how about instead of the -ing form (How about go…?, How about to go…?).",
       "wrong": "How about go to the cinema?",
       "right": "How about going to the cinema?",
       "from_russian": "Русское «Как насчёт того, чтобы пойти в кино?» строится с инфинитивом."
@@ -1337,7 +1453,13 @@
      "Let's go. / Let us go. (the second is formal)",
      "Why don't we go to the park? (also a suggestion, correct)"
     ]
-   }
+   },
+   "cautions": [
+    "how-about-base now has two forms, the base form and to + the base form (How about go…?, How about to go…?): a gap on how about may offer both (How about ___ to the cinema?: going / go / to go). How about we go…? is right.",
+    "lets-we only as Let's we (Let us go is right English).",
+    "do-i-for-shall-i only for an offer to do something for the listener now (Do I open the window?), never a question about a habit or a fact (Do I need a ticket? is right); Should I…? is right too.",
+    "do-i-for-shall-i is alone in its slot: whole-sentence kinds, often a two-part reply with let's (Let's stay in. Shall I make some tea?)."
+   ]
   },
   {
    "id": "a1-play-go-do",
@@ -1411,7 +1533,12 @@
      "go to football, go to swimming, do swimming (British, for a regular class or club): never offer go to or do as the wrong option before a sport",
      "do gymnastics, do karate, do judo"
     ]
-   }
+   },
+   "cautions": [
+    "play-with-preposition only before the name of a game or an instrument (play in football, play on the guitar). Never before a team, a match, a final, a tournament, a league or a place (play in a team, play in the park are right), and never with a video game where in can mean inside the game (I play support in Overwatch. is right).",
+    "play-the-sport only before the name of a sport or a board game (the football, the chess); never before game, match or ball (play the game is right).",
+    "Instruments and go + -ing have at most one sure wrong option (play on the guitar; do swimming and go to swimming are British for a class): they stand in the sentence beside the gap, not as its key. play-go-do-mixed goes on do + an activity, where a gap may offer both of its forms (I ___ yoga.: do / play / go)."
+   ]
   },
   {
    "id": "a1-take-photo",
@@ -1433,14 +1560,14 @@
     "trap": "Русские «сделать фото» и «пить таблетку» дают «make a photo» и «drink a pill»."
    },
    "notes": {
-    "tests": "Choosing take, not make or drink, in the fixed pairs take a photo, take a picture, take a break and take a pill or medicine.",
+    "tests": "Choosing take, not make or drink, in the fixed pairs take a photo, take a picture, take a selfie, take a screenshot, take a break and take a pill or medicine.",
     "mistakes": [
      {
       "tag": "make-for-take",
       "family": "word-choice",
       "owner": "a1-take-photo",
-      "what_ru": "Говорит make вместо take: make a photo, make a break.",
-      "what_en": "Uses make instead of take: make a photo, make a break.",
+      "what_ru": "Говорит make вместо take: make a photo, make a selfie, make a screenshot, make a break.",
+      "what_en": "Uses make instead of take: make a photo, make a selfie, make a screenshot, make a break.",
       "wrong": "Can you make a photo of us?",
       "right": "Can you take a photo of us?",
       "from_russian": "Русские «сделать фото» и «сделать перерыв» тянут к make, ведь «делать» привыкли переводить как make."
@@ -1485,7 +1612,13 @@
      "do a photo shoot (a professional session)",
      "do a photo, do a quick photo (heard in casual speech): never a wrong option"
     ]
-   }
+   },
+   "cautions": [
+    "make-for-take on a photo, a selfie, a screenshot or a break (make a photo, make a break); never on a picture (make a picture can mean draw or film one) and never before for (make a break for the door means run).",
+    "no-article only before a singular photo, selfie, screenshot, break or pill (take photo): take photos, take pills and take medicine are right. Its option keeps the verb, so the gap holds the verb and a (Can you ___ photo of us?: take a / make a / take).",
+    "drink-for-take only on a pill or a tablet; a liquid medicine may be drunk. It is alone in its slot and the theme has only gap kinds, so it stands in the contrast exercises (drink is a contrast entry, and a contrast gap may add its tag to another slot), with no-article as the other wrong option (She ___ pill every morning.: takes a / drinks a / takes), in three of the four.",
+    "Vary take's form so the key is not the same word in every gap: take, takes, taking after how about, to take after want or need (How about ___ break?: taking a / making a / taking)."
+   ]
   },
   {
    "id": "a1-people-suffixes",
@@ -1513,6 +1646,7 @@
       "tag": "er-overused",
       "family": "word-choice",
       "owner": "a1-people-suffixes",
+      "slot": "other-ending",
       "what_ru": "Добавляет -er туда, где нужно другое окончание или никакого: cooker вместо cook.",
       "what_en": "Adds -er where the word takes another ending or none: cooker for cook.",
       "wrong": "My dad is a good cooker.",
@@ -1533,7 +1667,6 @@
       "tag": "russian-person-ending",
       "family": "literal",
       "owner": "a1-people-suffixes",
-      "slot": "russian-word",
       "what_ru": "Оставляет русское окончание: footballist, musicant, politic.",
       "what_en": "Keeps the Russian ending: footballist, musicant, politic.",
       "wrong": "He is a famous footballist.",
@@ -1556,7 +1689,13 @@
      "cook / chef (a chef is the cook in a restaurant)",
      "artist / painter"
     ]
-   }
+   },
+   "cautions": [
+    "russian-person-ending now shares the main slot with no-article (He is ___.: a programmer / a programmist / programmer). Build it on football, hockey or tennis player (footballist, hockeyist, tennisist), programmer (programmist), musician (musicant), politician (politic), electrician (electric) and photographer (photograph); footballer is right and never an option.",
+    "er-overused now has a slot of its own and the theme has only gap kinds, so it stands in the contrast exercises (cooker is a contrast entry, and a contrast gap may add its tag to another slot), with no-article as the other wrong option (My dad is ___.: a good cook / a good cooker / good cook), in three of the four. Build it on cook.",
+    "no-article only before one person's job after is or am (He is programmer.); They are programmers. needs no a.",
+    "Teacher, driver, actor, doctor and artist have no Russian slip: they stand in the sentences, not as keys."
+   ]
   },
   {
    "id": "a1-small-talk",
@@ -1606,7 +1745,6 @@
       "tag": "me-too-for-you-too",
       "family": "word-choice",
       "owner": "a1-small-talk",
-      "slot": "wish",
       "what_ru": "Отвечает на пожелание Me too вместо You too.",
       "what_en": "Answers a good wish with me too instead of you too.",
       "wrong": "Have a nice day! Thanks, me too!",
@@ -1630,7 +1768,12 @@
      "Nice to meet you too. / Likewise. / You too.",
      "Me too, in reply to Nice to meet you (heard in casual speech): never a wrong option there"
     ]
-   }
+   },
+   "cautions": [
+    "me-too-for-you-too now shares the main slot: only after a good wish said to the listener (Have a nice day!, Have a good weekend!, Good luck!, Enjoy your meal!), beside a calque (Thanks, mutually!) or a reply to another greeting (Fine, thanks!). After Nice to meet you, Me too is heard: never an option there.",
+    "russian-reply-calque: Normal or Normally after How are you?, Mutually after Nice to meet you or a wish. Not bad, OK and So-so are right English and never options.",
+    "reply-to-other-greeting: the wrong reply fits only another greeting (Nice to meet you too after How are you?, Fine, thanks after Have a nice day!); Thanks! alone is a right reply to a wish."
+   ]
   },
   {
    "id": "a1-connectors",
@@ -1730,7 +1873,14 @@
      "I'm from Moscow, and he's from Kazan. / I'm from Moscow, but he's from Kazan. (both fine when two things are set side by side)",
      "Why? Because I'm tired. (a short answer that starts with because is right)"
     ]
-   }
+   },
+   "cautions": [
+    "so-for-because and because-for-so give a sentence that is grammatical with a wrong meaning: make the reason and the result plain (I'm hungry, ___ I'm making a sandwich.), so that only one option makes sense; never two facts that could each cause the other.",
+    "but-without-contrast only where nothing is compared: introducing someone after yourself (My name is Anna, and this is my brother Tom.). Never where the two parts differ in the same respect (I'm from Moscow, and he's from Kazan.; She likes tea, and he likes coffee.), where but is right too.",
+    "because-of-clause keeps a whole clause after because of (because of I'm tired); because of + a noun is right (because of the rain).",
+    "double-and only before two single words (I like and tea and coffee.); both … and is right.",
+    "Only because can be the key of a gap (the other slots hold one mistake each): keep fill_gap to about seven and vary where the reason stands (after the result, at the start, as the reply to Why?); so, and and the both-words sentences are keys in the whole-sentence kinds."
+   ]
   },
   {
    "id": "a1-everybody-is",
@@ -1780,12 +1930,11 @@
       "tag": "be-before-verb",
       "family": "be",
       "owner": "a1-be-or-verb",
-      "slot": "verb",
-      "what_ru": "Ставит is перед обычным глаголом: Everybody is agree.",
-      "what_en": "Puts is before a full verb: everybody is agree.",
+      "what_ru": "Ставит is перед обычным глаголом: Everybody is agree, Everyone is know.",
+      "what_en": "Puts is before a full verb such as agree, know or like: everybody is agree.",
       "wrong": "Everybody is agree.",
       "right": "Everybody agrees.",
-      "from_russian": "Русское «все согласны» похоже на прилагательное, и перед agree ставят is."
+      "from_russian": "Русское «все согласны» строится с прилагательным, как «все готовы», поэтому перед agree ставят is, а по той же привычке и перед know или like."
      }
     ],
     "contrast": [
@@ -1799,7 +1948,14 @@
      "Everybody has their own phone. (their after everybody is right)",
      "We are all here. / Everybody is here."
     ]
-   }
+   },
+   "cautions": [
+    "be-before-verb now shares the main slot: in a gap it stands with everybody-plural-verb on a full verb (Everyone ___ Anna.: knows / know / is know). be-omitted never stands in a gap, and never beside be-before-verb in one exercise.",
+    "A gap's key is a full verb with -s (knows, likes, wants, agrees, needs); is and has are keys in the whole-sentence kinds (Everybody is here. / Everybody are here. / Everybody here.).",
+    "Never offer is have or is has: that is a0-have's mistake, not in these notes. Test has in the whole-sentence kinds, where the other wrong option drops is in the other half (Everybody is busy and nobody has time.).",
+    "be-omitted only in a statement (Everybody here.): Everybody here? and Everyone ready? are normal casual questions, and everybody here can be the subject of a verb that follows (Everybody here knows Anna).",
+    "The learner has not met there is, the present continuous or the past: no There is, no Everybody is waiting."
+   ]
   },
   {
    "id": "a1-there-is",
@@ -2002,6 +2158,17 @@
       "wrong": "There is a cafe near my house. Is very nice.",
       "right": "There is a cafe near my house. It is very nice.",
       "from_russian": "Русское «Рядом есть кафе. Очень уютное» обходится без подлежащего."
+     },
+     {
+      "tag": "he-she-for-thing",
+      "family": "pronouns",
+      "owner": "a0-pronouns-it",
+      "slot": "it-right",
+      "what_ru": "Говорит he или she о предмете, который только что назвали, по роду русского слова.",
+      "what_en": "Uses he or she for a thing just named, by the gender of the Russian word.",
+      "wrong": "There is a park near my house. He is very big.",
+      "right": "There is a park near my house. It is very big.",
+      "from_russian": "По-русски парк — «он», а машина — «она»: «Рядом есть парк. Он очень большой»."
      }
     ],
     "contrast": [
@@ -2026,7 +2193,15 @@
      "in my street (British) / on my street (American)",
      "In my street is a small shop. (a place first, then is: rare but English; never offer it as the wrong option)"
     ]
-   }
+   },
+   "cautions": [
+    "In it-right items the words after the gap are an adjective, a place or a time (It is very big., It is near the station.), never a noun phrase: There is a nice place. and There's my bus! are right English.",
+    "Build it-for-there and have-for-there with the place before the gap (In my street ___ a small shop.), never at the start of the sentence or in a question, where It is a shop can point at a thing.",
+    "he-she-for-thing only on a thing whose Russian word is masculine or feminine (a park, a car, a square, a bag), never an animal, and with no man or woman named in the sentence or just before it.",
+    "it-for-there takes one thing (In my street it is a small shop.). With two or more things there are is the key only in the whole-sentence kinds, against have-for-there and there-dropped.",
+    "In there-right gaps the key is the longest option (there is / it is / have): give about half the gaps to it-right (It / There / He), where it is not.",
+    "No some, any, much or many (taught next), no present continuous, no past."
+   ]
   },
   {
    "id": "a1-uncountable-basic",
@@ -2051,7 +2226,7 @@
     "trap": "«Деньги» по-русски во множественном числе, а хлеб можно посчитать, поэтому пишут «money are» и «a bread»."
    },
    "notes": {
-    "tests": "Using everyday uncountable nouns (water, bread, money, milk, rice, music, homework) with no a, no -s and a singular verb.",
+    "tests": "Using everyday uncountable nouns (water, bread, money, milk, rice, music, homework) with no a, no -s and a singular verb, while a countable noun beside them keeps a or an.",
     "mistakes": [
      {
       "tag": "a-with-uncountable",
@@ -2082,6 +2257,17 @@
       "wrong": "Your money are on the table.",
       "right": "Your money is on the table.",
       "from_russian": "Русское «деньги лежат» — множественное число."
+     },
+     {
+      "tag": "no-article",
+      "family": "articles",
+      "owner": "a0-a-an",
+      "slot": "countable",
+      "what_ru": "Теряет a или an перед исчисляемым словом рядом с неисчисляемым.",
+      "what_en": "Leaves out a or an before a countable noun next to an uncountable one.",
+      "wrong": "I have homework and test tomorrow.",
+      "right": "I have homework and a test tomorrow.",
+      "from_russian": "В русском артиклей нет: «Завтра у меня домашнее задание и контрольная»."
      }
     ],
     "contrast": [
@@ -2099,7 +2285,14 @@
      "breads, cheeses, wines (kinds of them, in a shop or on a menu)",
      "some bread / a piece of bread / a loaf of bread"
     ]
-   }
+   },
+   "cautions": [
+    "Use each mistake on the nouns where Russian speakers really make it: a-with-uncountable on bread and homework (a bread, a homework); uncountable-plural-s on homework and money; uncountable-plural-verb on money (money are). Never a or -s on water, milk, coffee, tea or juice (a water, two coffees are right when ordering), and never on rice or music (nobody says a rice or musics): those nouns stand as keys only against a mistake in another part of the sentence.",
+    "a-with-uncountable never where a kind is meant: Lavash is a bread from Armenia. is right.",
+    "no-article stands only in the whole-sentence kinds, on a countable noun beside an uncountable one (I have homework and a test tomorrow.), and only on nouns that cannot be uncountable there: a test, a ticket, a sandwich, a banana, a bottle, a problem. Never egg, chicken, cake, pizza or fish, and never at the start of a chat message or in a list.",
+    "uncountable-plural-verb has no partner in a gap: test it in the whole-sentence kinds beside a-with-uncountable or no-article in the other part of the sentence (Money is a problem for a student. / Money are a problem... / Money is problem...).",
+    "The learner has not met some, any, much, many or a lot of (taught next): no some bread, no a lot of money. No present continuous, no past."
+   ]
   },
   {
    "id": "a1-some-any",
@@ -2152,11 +2345,11 @@
       "tag": "uncountable-plural-verb",
       "family": "agreement",
       "owner": "a1-uncountable-basic",
-      "slot": "any-right",
+      "slot": "some-right",
       "what_ru": "Ставит aren't или are перед неисчисляемым словом.",
       "what_en": "Uses are or aren't before an uncountable noun.",
-      "wrong": "There aren't any milk in the fridge.",
-      "right": "There isn't any milk in the fridge.",
+      "wrong": "There are some milk in the fridge.",
+      "right": "There is some milk in the fridge.",
       "from_russian": null
      },
      {
@@ -2188,7 +2381,15 @@
      "I haven't got any money. / I don't have any money. / I haven't any money. (British, formal)",
      "Take any seat. (any meaning it does not matter which is right in a positive sentence)"
     ]
-   }
+   },
+   "cautions": [
+    "uncountable-plural-verb now sits with any-in-positive: a some-right gap holds the verb with the quantifier (There ___ milk in the fridge.: is some / is any / are some). In the whole-sentence kinds it may also stand in a negative (There aren't any milk in the fridge.).",
+    "any-right gaps hold some-in-negative and no-any (There ___ milk.: isn't any / isn't some / is no any; I ___ money.: don't have any / don't have some / have no any).",
+    "any-in-positive only after have or there is or there are, where any cannot mean it does not matter which (I have any friends here.): Take any seat. and Any bus goes there. are right.",
+    "some-in-negative only after there isn't, there aren't and don't have, where some can only mean none at all. Never with like, know or need: I don't like some of his songs is right (certain ones).",
+    "Never test some against any in a question or an offer (both_fine). Some before a plural noun (I have some friends) is a key in the whole-sentence kinds, best in two halves (We don't have any milk, but we have some juice.), where some-in-negative and any-in-positive each spoil one half.",
+    "No much, many or a lot of (taught next), no present continuous, no past."
+   ]
   },
   {
    "id": "a1-much-many",
@@ -2229,12 +2430,12 @@
       "tag": "a-lot-no-of",
       "family": "prepositions",
       "owner": "a1-much-many",
-      "slot": "plural",
+      "slot": "uncountable",
       "what_ru": "Пропускает of в a lot of перед существительным.",
       "what_en": "Leaves out of in a lot of before a noun.",
-      "wrong": "There are a lot people here.",
-      "right": "There are a lot of people here.",
-      "from_russian": "Русское «много людей» обходится без предлога."
+      "wrong": "We have a lot time.",
+      "right": "We have a lot of time.",
+      "from_russian": "Русское «много времени» обходится без предлога."
      },
      {
       "tag": "many-of",
@@ -2290,7 +2491,14 @@
      "I have many friends. / I have a lot of friends.",
      "many of my friends, many of the people (of before my or the is right)"
     ]
-   }
+   },
+   "cautions": [
+    "a-lot-no-of now sits with the uncountable mistakes: in a gap before an uncountable noun it stands with many-for-much (I don't have ___ time.: much / many / a lot; We have ___ time.: a lot of / a lot / many). A lot of before a plural noun is a key in the whole-sentence kinds, best in two halves (There are a lot of people here, but there aren't many cafes. / ...a lot people here... / ...there aren't much cafes.).",
+    "Following both_fine, much is never a wrong option in a positive sentence: much-for-many stands in negatives and questions (There aren't much people here., How much people work here?).",
+    "uncountable-plural-s only on money and homework, in a gap that holds the quantifier with the noun (How ___ do you need?: much money / many money / much moneys).",
+    "many-of never before the, my, these or them (many of my friends is right) and never after How (How many of brothers is nobody's mistake).",
+    "a-lot-no-of never at the end of a sentence or before a comparative: I like it a lot. and a lot better are right."
+   ]
   },
   {
    "id": "a1-how-questions",
@@ -2315,7 +2523,7 @@
     "trap": "«Сколько тебе лет?» переводят по словам: «How many years are you?», а нужно How old are you?"
    },
    "notes": {
-    "tests": "Asking about age, height, distance, length and frequency with how + adjective or adverb (How old, How tall, How far, How long, How often) rather than how many or how much, and about the owner with whose.",
+    "tests": "Asking about age, height, distance, length and frequency with how + adjective or adverb (How old, How tall, How far, How long, How often) rather than how many or how much, with does after How often or How far when the subject is he, she or one person or thing, and about the owner with whose.",
     "mistakes": [
      {
       "tag": "how-many-for-how-adjective",
@@ -2357,6 +2565,28 @@
       "wrong": "Who bag is this?",
       "right": "Whose bag is this?",
       "from_russian": null
+     },
+     {
+      "tag": "be-for-do",
+      "family": "auxiliary-do",
+      "owner": "a1-be-or-do",
+      "slot": "helper",
+      "what_ru": "Ставит is или are вместо does или do в вопросе с how often или how far.",
+      "what_en": "Uses is or are instead of does or do in a question with how often or how far.",
+      "wrong": "How often is your sister go to the gym?",
+      "right": "How often does your sister go to the gym?",
+      "from_russian": "В русском вопросе «Как часто твоя сестра ходит в зал?» нет помощника, и вместо does ставят знакомое is."
+     },
+     {
+      "tag": "no-third-s",
+      "family": "agreement",
+      "owner": "a1-present-simple",
+      "slot": "helper",
+      "what_ru": "Ставит do вместо does после how often или how far, когда подлежащее — he, she или один человек.",
+      "what_en": "Uses do instead of does after how often or how far when the subject is he, she or one person.",
+      "wrong": "How often do your sister go to the gym?",
+      "right": "How often does your sister go to the gym?",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -2375,7 +2605,14 @@
      "How often do you play? / How many times a week do you play?",
      "Whose bag is this? / Whose is this bag?"
     ]
-   }
+   },
+   "cautions": [
+    "how-many-for-how-adjective only for age (How many years are you?, How many years is your laptop?). How many times a week...?, How many kilometres...? and How many hours...? are right English, and How much is it to the station? asks the price.",
+    "The gaps hold the helper of a How often, How far or How much question with he, she or one person or thing as the subject (How often ___ your sister go to the gym?: does / is / do). Keep them to about five, with different how-words, verbs and subjects; How old, How tall, How far ... is and Whose are keys in the whole-sentence kinds, where q-word-order, be-omitted and who-for-whose stand.",
+    "q-word-order only in a plain question that an answer follows: How tall you are! and How old you look! are right exclamations.",
+    "be-omitted only in a full question with a subject (How old your brother?). who-for-whose offers Who, never Who's, which sounds like whose.",
+    "The learner has not met the present continuous or the past: no How long are you staying?, no How old was he?"
+   ]
   },
   {
    "id": "a1-numbers-dates",
@@ -2389,24 +2626,25 @@
    "title_en": "Big numbers: two hundred, five thousand",
    "risk": "medium",
    "rule_card": {
-    "summary": "После числа hundred, thousand и million не получают -s и не берут of: two hundred people. Одна сотня — a hundred.",
+    "summary": "После числа hundred, thousand и million не получают -s и не берут of: two hundred people. Без числа нужны и -s, и of: hundreds of people. Одна сотня — a hundred.",
     "pattern": "two hundred · five thousand · a million",
     "examples": [
      "*Two hundred* people live here.",
      "It costs *five thousand* roubles.",
-     "I have *a hundred* photos."
+     "I have *a hundred* photos.",
+     "*Thousands of* fans watch his stream."
     ],
     "trap": "Русские «три тысячи» и «пять миллионов» стоят во множественном числе, поэтому пишут «three thousands» и «five millions»."
    },
    "notes": {
-    "tests": "Saying hundred, thousand and million after a number with no -s and no of, and a hundred or a thousand with a.",
+    "tests": "Saying hundred, thousand and million after a number with no -s and no of (two hundred people), hundreds of and thousands of with -s and of when no number comes before them, and a hundred or a thousand with a.",
     "mistakes": [
      {
       "tag": "hundred-with-s",
       "family": "noun-forms",
       "owner": "a1-numbers-dates",
-      "what_ru": "Добавляет -s к hundred, thousand или million после числа.",
-      "what_en": "Adds -s to hundred, thousand or million after a number.",
+      "what_ru": "Добавляет -s к hundred, thousand или million после числа (five thousands) или теряет его в hundreds of и thousands of без числа (thousand of people).",
+      "what_en": "Adds -s to hundred, thousand or million after a number, or leaves it off in hundreds of or thousands of with no number before it.",
       "wrong": "It costs five thousands roubles.",
       "right": "It costs five thousand roubles.",
       "from_russian": "Русские «пять тысяч» и «три миллиона» стоят во множественном числе."
@@ -2415,8 +2653,8 @@
       "tag": "number-with-of",
       "family": "prepositions",
       "owner": "a1-numbers-dates",
-      "what_ru": "Ставит of между числом и существительным.",
-      "what_en": "Puts of between the number and the noun.",
+      "what_ru": "Ставит of между числом и существительным (five thousand of roubles) или теряет его в hundreds of и thousands of без числа (thousands people).",
+      "what_en": "Puts of between a number and the noun, or leaves it out in hundreds of or thousands of with no number before it.",
       "wrong": "It costs five thousand of roubles.",
       "right": "It costs five thousand roubles.",
       "from_russian": "В «пять тысяч рублей» второе слово стоит в родительном падеже, а его привыкли передавать через of."
@@ -2447,7 +2685,14 @@
      "two hundred and fifty / two hundred fifty (British and American)",
      "hundreds of people, thousands of roubles (with no number before it, -s and of are right)"
     ]
-   }
+   },
+   "cautions": [
+    "hundred-with-s and number-with-of now run both ways: after a number no -s and no of (five thousand roubles), with no number before them -s and of (thousands of people). A gap may hold the whole group: It costs five ___ roubles.: thousand / thousands / thousand of; ___ people come here every summer.: Thousands of / Thousand of / Thousands. Give the two directions about half the gaps each.",
+    "number-with-of never before the, my, these or them: two hundred of them and three thousand of the fans are right.",
+    "no-article only in the whole-sentence kinds (I have hundred photos on my phone.); a hundred and one hundred are both right.",
+    "Write the numbers in words in the options (two hundred), never in figures. No dates and no ordinal numbers: this theme does not teach them.",
+    "No present continuous and no past (it cost is past)."
+   ]
   },
   {
    "id": "a1-telling-time",
@@ -2511,11 +2756,11 @@
       "family": "literal",
       "owner": "a1-telling-time",
       "slot": "half-past",
-      "what_ru": "Называет в half past следующий час, как в «полшестого».",
-      "what_en": "Names the next hour after half past, as the Russian half hour does.",
+      "what_ru": "Называет в half past или a quarter past следующий час, как в «полшестого» и «четверть шестого».",
+      "what_en": "Names the next hour after half past or a quarter past, as the Russian half hour and quarter hour do.",
       "wrong": "5:30 is half past six.",
       "right": "5:30 is half past five.",
-      "from_russian": "Русское «полшестого» называет следующий час, а half past называет час, который уже прошёл."
+      "from_russian": "Русские «полшестого» и «четверть шестого» называют следующий час, а half past и a quarter past называют час, который уже прошёл."
      },
      {
       "tag": "in-for-at-clock",
@@ -2547,7 +2792,16 @@
      "It's five. / It's five o'clock.",
      "How much time do we have? (asks how long, correct)"
     ]
-   }
+   },
+   "cautions": [
+    "q-word-order only in a direct question (Excuse me, what time it is?): Do you know what time it is? and Can you tell me what time it is? are right.",
+    "how-much-time-calque only as a question about the clock: How much time do we have? and How much time is left? ask how long and are right.",
+    "in-for-at-clock only before a clock time (in nine o'clock, in half past six): in ten minutes, in an hour and in the morning are right.",
+    "hours-for-oclock only for a time on the clock (It's five hours.): for five hours and five hours ago are right.",
+    "half-past-next-hour now also covers a quarter past and ten or twenty past (четверть шестого is a quarter past five, not six). The exercise must fix the time: digits in the remark (My train is at 5:15.) or the Russian of a pick_meaning option.",
+    "pick_word gaps work only on the question (Excuse me, ___?: what time is it / how much time is it / what time it is): about four of them, with different openings. The at, answer and half past mistakes stand in pick_reply and pick_meaning.",
+    "Never offer half five, quarter after or quarter of as wrong (both_fine). No present continuous and no past."
+   ]
   },
   {
    "id": "a1-at-home-work",
@@ -2607,7 +2861,6 @@
       "tag": "in-home",
       "family": "prepositions",
       "owner": "a1-at-home-work",
-      "slot": "home",
       "what_ru": "Говорит in home вместо at home.",
       "what_en": "Says in home instead of at home.",
       "wrong": "I am in home now.",
@@ -2632,7 +2885,15 @@
      "in work (British: having a job)",
      "at the station / in the station (inside the building); at the school (a particular building, as a meeting place)"
     ]
-   }
+   },
+   "cautions": [
+    "in-home now shares the main slot: a gap on home holds at / in / at the; a gap on work, the station or the bus stop holds at / on / at the.",
+    "the-with-home-work only on home and work: at the school, at the station and at the bus stop are right.",
+    "on-for-at on work, the station and the bus stop; never on school, and never on the platform or the train, where on is right. in-home only on home: in work is British for having a job.",
+    "be-omitted only in a full statement with a subject (She at work now.): the reply At work. and the question You at home? are normal.",
+    "Never offer home alone as a wrong option beside at home: I'm home. is right.",
+    "The learner has not met the present continuous or the past: no I'm working at home."
+   ]
   },
   {
    "id": "a1-go-home",
@@ -2719,7 +2980,14 @@
      "go to my home, go to Anna's house (with a word before home, to is right)",
      "I'm going home. / I go home. (both right; the tense is not tested here)"
     ]
-   }
+   },
+   "cautions": [
+    "go-without-to stands in a gap only when the gap holds the verb with its to (I ___ work at eight.: go to / go / go on), never a gap that holds to alone, whose option would be empty.",
+    "go-without-to never before an -ing word or before home, abroad, downstairs or upstairs (go shopping and go home are right).",
+    "on-for-to only with work, school, a lesson, a concert or a party: go on holiday, go on a trip and go on a date are right.",
+    "to-before-home and at-for-direction only after go, come and get, never after arrive (arrive at home is heard).",
+    "The learner has not met the present continuous or going to: no I'm going home. Use the present simple, imperatives, can, want to and let's."
+   ]
   },
   {
    "id": "a1-transport-prepositions",
@@ -2760,11 +3028,11 @@
       "tag": "on-with-car",
       "family": "prepositions",
       "owner": "a1-transport-prepositions",
-      "what_ru": "Ставит on перед car или taxi, как в «на машине».",
-      "what_en": "Puts on before car or taxi, as the Russian phrase does.",
+      "what_ru": "Переводит «на машине», «на автобусе» как on car, on bus там, где нужно by car, by bus.",
+      "what_en": "Says on car or on bus, from the Russian на, where by car or by bus is right.",
       "wrong": "I go to work on car.",
       "right": "I go to work by car.",
-      "from_russian": "Русские «на машине» и «на такси» переводят предлог в предлог."
+      "from_russian": "Русские «на машине», «на такси» и «на автобусе» переводят предлог в предлог."
      },
      {
       "tag": "no-article",
@@ -2794,7 +3062,15 @@
      "on the bus / on a bus, in the car / in my car",
      "in the train, in the bus (heard for being inside, mostly in British English): never offer in as the wrong option with a bus or a train"
     ]
-   }
+   },
+   "cautions": [
+    "on-with-car now also covers on bus and on train (from на автобусе, на поезде), always with no article and where by is the key (I go to work ___ bus.: by / on / by the). On the bus and on the train are right for where someone is.",
+    "by-with-the only after go, come or travel: by the bus can be right as next to the bus (I'm waiting by the bus).",
+    "Never offer in as wrong with a bus or a train (both_fine), on with a car (on the car is on its roof), or by with where someone is now.",
+    "no-article only in a full sentence with a subject and a verb (She's in car now.): a chat message or a reply that starts with the phrase may drop the article.",
+    "on foot has no mistake of its own (by foot is right): it stands only in the sentence or in a reply, never as the tested form.",
+    "The learner has not met the present continuous: no I'm going by bus. Use I go, I usually go, can and want to."
+   ]
   },
   {
    "id": "a1-listen-to",
@@ -2867,7 +3143,14 @@
      "think about it / think of it",
      "wait for me / wait for me here"
     ]
-   }
+   },
+   "cautions": [
+    "verb-preposition-dropped stands in a gap only when the gap holds the verb with its preposition (___ this photo!: Look at / Look / Look on) or the verb, the preposition and a pronoun (listen to him / listen him / listen to he; wait for us / wait us / wait for we), never a gap that holds the preposition alone.",
+    "calque-verb-preposition in a gap only as look on. Ask about help stands only in the whole-sentence kinds, where the cue shows a request: Can I ask about a room? asks for information and is right.",
+    "verb-preposition-dropped on ask only before the thing asked for (ask help, ask the bill): before the person no preposition is right (ask the teacher, ask him).",
+    "Never where listen or look is an exclamation before a comma or a stop (Look, this is my cat. / Listen! It's our song.), and never look on the bright side.",
+    "The learner has not met the present continuous: no I'm listening to music, no I'm waiting for you. Use the present simple, imperatives, can and want to."
+   ]
   },
   {
    "id": "a1-see-look-watch",
@@ -2969,7 +3252,15 @@
      "Look! / See? (in speech)",
      "watch the sky, watch the birds (following something that moves is right)"
     ]
-   }
+   },
+   "cautions": [
+    "see-for-watch only with TV or a habit (I see TV every evening., I see his streams every day.): Did you see the match? and see a film are right.",
+    "look-for-watch offers a bare look (I look TV.), never look at the TV, which is right when someone turns his eyes to the set.",
+    "verb-preposition-dropped in a gap only when the gap holds look with at (___ this photo!: Look at / Watch / Look), and never where Look! is an exclamation before a comma or a stop.",
+    "look-for-see has no partner in a gap: test see in the whole-sentence kinds, in two halves where another mistake spoils the other half (Look at the sky! Can you see the stars?).",
+    "In watch gaps the key is the longest option (watch / look / see): put about half the gaps on look at, where it is not.",
+    "The learner has not met the present continuous: no I'm watching TV."
+   ]
   },
   {
    "id": "a1-possessive-pronouns",
@@ -3048,7 +3339,13 @@
      "Which bag is yours? The red one is mine. / My one is the red one. (my one is British and informal)",
      "Is this yours? / Is this your bag?"
     ]
-   }
+   },
+   "cautions": [
+    "object-for-possessive only with a thing as the subject (This bag is them., The red car is him.): It's him. and That's them. are right, meaning the person.",
+    "my-for-mine with her only where a thing is the subject (This bag is her.): This is her. means the person.",
+    "Only theirs has two wrong options in a gap (their, them). Keep the gaps to about four, on theirs; test mine, yours, his, hers and ours in the whole-sentence kinds, best in two halves (This is my bag, and that one is yours. / This is mine bag, and... / ...and that one is your.).",
+    "The learner has not met the present continuous or the past."
+   ]
   },
   {
    "id": "a1-present-continuous",
@@ -3120,7 +3417,14 @@
      "She isn't working. / She's not working.",
      "What you doing? (casual speech): never a wrong option"
     ]
-   }
+   },
+   "cautions": [
+    "continuous-no-be may stand in a gap that holds be with the -ing form (I ___ now.: am reading / reading / am read). It keeps the subject in front, and never stands in a question (What you doing? is casual speech) or in a reply or chat line with no subject (Just working., Reading, you?).",
+    "In statement gaps the key is the longest option, since both slips drop something: put about half the gaps on negatives, where do-for-be-continuous makes a longer wrong option (She ___ today.: isn't working / doesn't working / isn't work).",
+    "Questions (What are you doing?) are keys in the whole-sentence kinds, against do-for-be-continuous and continuous-no-ing.",
+    "Never build on know, like, want, need, have (as own), see or hear: their -ing forms are the ground of a2-stative-verbs.",
+    "No going to and no past."
+   ]
   },
   {
    "id": "a1-simple-or-continuous",
@@ -3179,6 +3483,17 @@
       "wrong": "She is speaking three languages.",
       "right": "She speaks three languages.",
       "from_russian": "Русское «она говорит на трёх языках» одно и для «умеет», и для «сейчас говорит»."
+     },
+     {
+      "tag": "be-before-verb",
+      "family": "be",
+      "owner": "a1-be-or-verb",
+      "slot": "simple-right",
+      "what_ru": "Ставит am, is или are перед глаголом без -ing, говоря о привычке или факте: She is speak.",
+      "what_en": "Puts am, is or are before a plain verb for a habit or a fact: she is speak.",
+      "wrong": "She is speak three languages.",
+      "right": "She speaks three languages.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -3197,7 +3512,14 @@
      "He's always losing his keys. (continuous with always for an annoying habit is right)",
      "This week I'm walking to work every day. (continuous with every day for a short, temporary time is right)"
     ]
-   }
+   },
+   "cautions": [
+    "be-before-verb gives the simple-right gaps their second wrong option (My dad ___ to work every day.: walks / is walking / is walk).",
+    "continuous-for-habit only with a fact or a long-term habit that cannot be a temporary arrangement: speaks three languages, cats sleep a lot, the shop opens at nine. Never with live, work, stay or wear, never with these days, this week or now, never with every day alone (This week I'm walking to work every day is right), and never with usually or always before a point in time (I'm usually sleeping at six is right).",
+    "simple-for-now only where something is happening at the moment of speaking and the verb is not an ability or a state: never know, like, want, need, have (as own), see or hear (I know now. is right).",
+    "continuous-no-be keeps the subject and never stands in a question or in a chat line without a subject.",
+    "No going to and no past."
+   ]
   },
   {
    "id": "a1-going-to",
@@ -3279,7 +3601,15 @@
      "gonna (speech only; never written as an option)",
      "I'm going to buy a phone. / I'll buy a phone. (will is right for a decision made now or a prediction, and is taught at A2): never offer will as the wrong option"
     ]
-   }
+   },
+   "cautions": [
+    "present-for-plan only for a personal decision with no timetable, and the sentence shows the decision (I want a new phone, so...). Never with fly, leave, start, arrive, open or close, where the present simple is right for a timetable (Our flight leaves at six.).",
+    "present-for-plan never on a prediction from what can be seen (Look at the sky!): use the other three mistakes there.",
+    "continuous-no-be keeps the subject (I going to visit my grandma.): Going to visit Mum on Sunday. in a chat and You going to the party? are casual and right.",
+    "going-to-not-base only before a verb: going to the cinema is right (to with a place).",
+    "A gap may hold the whole form (I ___ a new phone next week.: am going to buy / going to buy / buy) or the part after going (I'm going ___ my grandma.: to visit / visit / to visiting).",
+    "Never offer will or the present continuous as wrong (both_fine). No past."
+   ]
   },
   {
    "id": "a1-was-were",
@@ -3310,7 +3640,6 @@
       "tag": "was-for-were",
       "family": "agreement",
       "owner": "a1-was-were",
-      "slot": "were-right",
       "what_ru": "Ставит was после you, we, they или существительного во множественном числе.",
       "what_en": "Uses was after you, we, they or a plural noun.",
       "wrong": "Where was you yesterday?",
@@ -3321,7 +3650,6 @@
       "tag": "did-with-was",
       "family": "auxiliary-do",
       "owner": "a1-was-were",
-      "slot": "were-right",
       "what_ru": "Строит вопрос или отрицание с was или were через did.",
       "what_en": "Makes a question or a negative with was or were using did.",
       "wrong": "Where did you were yesterday?",
@@ -3332,7 +3660,7 @@
       "tag": "q-word-order",
       "family": "word-order",
       "owner": "a1-do-questions",
-      "slot": "were-right",
+      "slot": "word-order",
       "what_ru": "Оставляет порядок слов утверждения в вопросе с вопросительным словом.",
       "what_en": "Keeps the order of a statement in a question with a question word.",
       "wrong": "Where you were yesterday?",
@@ -3343,7 +3671,6 @@
       "tag": "were-for-was",
       "family": "agreement",
       "owner": "a1-was-were",
-      "slot": "was-right",
       "what_ru": "Ставит were после I, he, she, it.",
       "what_en": "Uses were after I, he, she or it.",
       "wrong": "I were very tired yesterday.",
@@ -3370,7 +3697,14 @@
      "I wasn't at home. / I was not at home.",
      "If I were you (a fixed phrase, right; not taught here)"
     ]
-   }
+   },
+   "cautions": [
+    "The three was and were mistakes now share one slot: a gap whose key is weren't holds was-for-were and did-with-was (They ___ at school.: weren't / wasn't / didn't were); a gap whose key is wasn't holds were-for-was and did-with-was (I ___ at home.: wasn't / weren't / didn't was). Never was-for-were beside were-for-was.",
+    "Positive statements and questions have only one wrong word in a gap: put them in the whole-sentence kinds (Where were you yesterday? / Where was you yesterday? / Where did you were yesterday? / Where you were yesterday?), and keep the gaps for negatives.",
+    "Never build was-for-were on there was (There was two people is casual speech) or were-for-was after if or wish (If I were you is right).",
+    "q-word-order only with a question word (Where you were yesterday?): You were at home? is a normal spoken question.",
+    "The learner has not met the past of any other verb: a sentence holds no past form but was and were (no went, saw, had)."
+   ]
   },
   {
    "id": "a1-was-born",
@@ -3451,7 +3785,14 @@
      "I was born in 1995. / I was born in the year 1995.",
      "Where were you born? / Where are you from? (different questions; both right)"
     ]
-   }
+   },
+   "cautions": [
+    "am-born only about a person alive now (My parents are born in Kazan.): Lots of babies are born in summer. is right.",
+    "In pick_word a gap may hold the whole form (I ___ in 1995.: was born / born / am born; Where ___ you born?: were / did / are).",
+    "did-for-were-born only in a question (Where did you born?).",
+    "Time and place: in with a year and in with a city or a country. No on with a date, and never a wrong option on the preposition (in and on with time are a2-time-prepositions' ground).",
+    "The learner has not met the past of other verbs: no past form but was and were."
+   ]
   }
  ]
 }

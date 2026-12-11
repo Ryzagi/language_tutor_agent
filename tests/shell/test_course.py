@@ -347,8 +347,8 @@ def test_the_command_prints_a_themes_entry_for_the_writers():
         "his-for-him",
         "dative-to",
     ]
-    assert entry["notes"]["mistakes"][2]["slot"] == "dative" and entry["notes"]["contrast"]
-    assert entry["cautions"] == []
+    assert entry["notes"]["mistakes"][0].get("slot", "main") == "main" and entry["notes"]["contrast"]
+    assert all(isinstance(line, str) for line in entry["cautions"])  # for the writers of exercises only
     live = json.loads(run_course("a0-to-be").stdout)
     assert live["live"] is True and live["rule_card"]["summary"] == FIXTURE_INFO["a0-to-be"].rule_card_ru.summary
     assert live["title_en"] == "To be: am, is and are"  # as the demo shows it

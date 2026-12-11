@@ -741,7 +741,16 @@ def test_the_free_checks_bite_on_a_stock_series():
 # kinds of a grammar theme); the four contrast ones (0, 6, 12, 18) on both main mistakes; dative-to twice in 3, 9, 15,
 # 19, 22 and 23; one main mistake twice in the others, subject-for-object in 1, 4, 7, 10, 13, 16, 20, his-for-him in
 # the rest. A case the rules before 2026-12-11 judged otherwise says so: "refused" a good set, "passed" a bad one.
-NEW_THEME = PACK[first_stock.THEME]
+
+
+def as_the_series_was_written_for(theme: CourseTheme) -> CourseTheme:
+    """The sample theme with ``dative-to`` in a slot of its own, as its notes stood when the tests' series was written:
+    the pack's notes may be revised, and the rules are shown on a theme that has a mistake alone in a slot."""
+    mistakes = tuple(replace(m, slot="dative") if m.tag == "dative-to" else m for m in theme.notes.mistakes)
+    return replace(theme, notes=replace(theme.notes, mistakes=mistakes))
+
+
+NEW_THEME = as_the_series_was_written_for(PACK[first_stock.THEME])
 NEW_TABLE = SERIES_RULES["stock4"].interests
 
 
