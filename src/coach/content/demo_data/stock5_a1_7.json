@@ -1,0 +1,1589 @@
+{
+ "exercises": [
+  {
+   "theme": "a1-requests",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Hello! May I come in?",
+   "full": "Yes, of course! Could you close the door, please?",
+   "options": [
+    {
+     "text": "Yes, of course! May you close the door, please?",
+     "right": false,
+     "tag": "may-you",
+     "ru": "Можно сказать May I come in?, но не May you close…? Просьба к другому: Could you или Can you.",
+     "en": "May I come in? is fine, but May you close…? is not English. To ask another person, use Could you or Can you."
+    },
+    {
+     "text": "Yes, of course! Could you to close the door, please?",
+     "right": false,
+     "tag": "can-with-to",
+     "ru": "После could глагол идёт без to: Could you close.",
+     "en": "After could the verb comes without to: Could you close."
+    },
+    {
+     "text": "Yes, of course! Could you close the door, please?",
+     "right": true,
+     "tag": null,
+     "ru": "May I…? спрашивает разрешения для себя, а просьба к другому начинается с Could you: «Закройте, пожалуйста, дверь».",
+     "en": "May I…? asks permission for yourself; a request to another person starts with Could you: close the door, please."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Можно войти? — Да, конечно! Закройте, пожалуйста, дверь.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Sorry, ___ say that again? The music is very loud.",
+   "full": "Sorry, could you say that again? The music is very loud.",
+   "options": [
+    {
+     "text": "could you",
+     "right": true,
+     "tag": null,
+     "ru": "Could you + глагол — вежливая просьба повторить: «не могли бы вы повторить?».",
+     "en": "Could you + verb is a polite way to ask someone to say it again."
+    },
+    {
+     "text": "may you",
+     "right": false,
+     "tag": "may-you",
+     "ru": "Так не просят: may не строит просьбу с you. Нужно could you или can you.",
+     "en": "English does not make a request with may you. Say could you or can you."
+    },
+    {
+     "text": "could you to",
+     "right": false,
+     "tag": "can-with-to",
+     "ru": "После could сразу идёт глагол, без to: could you say.",
+     "en": "After could the verb follows straight away, with no to: could you say."
+    }
+   ],
+   "translation_ru": "Простите, не могли бы вы повторить? Музыка очень громкая.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_meaning",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "I'd like these red roses, please.",
+   "full": "I'd like these red roses, please. — Мне, пожалуйста, вот эти красные розы.",
+   "options": [
+    {
+     "text": "Я люблю красные розы.",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "Это было бы I like red roses. 'd — это would: I'd like просит, а не рассказывает, что ты любишь.",
+     "en": "That would be I like red roses. 'd is would: I'd like asks for something, it does not say what you love."
+    },
+    {
+     "text": "Мне, пожалуйста, вот эти красные розы.",
+     "right": true,
+     "tag": null,
+     "ru": "I'd like с please — вежливая просьба в магазине: так покупают цветы.",
+     "en": "I'd like with please is a polite request in a shop: this is how you buy the flowers."
+    },
+    {
+     "text": "Мне нравятся эти красные розы.",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "Так читается like без would. Но покупатель не хвалит розы: I'd like… please значит «дайте мне их».",
+     "en": "That reads like without would. The buyer is not praising the roses: I'd like… please means «give me these»."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Good morning! What can I get you?",
+   "full": "Hi! I'd like six of these croissants, please. Can I have a box?",
+   "options": [
+    {
+     "text": "Hi! I like six of these croissants, please. Can I have a box?",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "I like значит «мне нравится вообще», это не заказ. Заказывают с would: I'd like six of these croissants.",
+     "en": "I like says what you enjoy in general; it does not order. To order, use would: I'd like six of these croissants."
+    },
+    {
+     "text": "Hi! I'd like six of these croissants, please. Can I have a box?",
+     "right": true,
+     "tag": null,
+     "ru": "I'd like — вежливый заказ, а Can I have…? — «можно мне…?»: так просят коробку.",
+     "en": "I'd like orders politely, and Can I have…? asks for something: here, a box."
+    },
+    {
+     "text": "Hi! I'd like six of these croissants, please. Can I to have a box?",
+     "right": false,
+     "tag": "can-with-to",
+     "ru": "В Can I have… нет to: после can сразу идёт глагол.",
+     "en": "Can I have… has no to: the verb follows can directly."
+    }
+   ],
+   "translation_ru": "— Доброе утро! Что вам предложить? — Здравствуйте! Мне, пожалуйста, шесть вот этих круассанов. Можно коробку?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_word",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Mercy, ___ heal me? I'm on the left.",
+   "full": "Mercy, can you heal me? I'm on the left.",
+   "options": [
+    {
+     "text": "may you",
+     "right": false,
+     "tag": "may-you",
+     "ru": "May не просит другого что-то сделать: may you здесь ошибка. Нужно can you или could you.",
+     "en": "May does not ask another person to do something: may you is wrong here. Say can you or could you."
+    },
+    {
+     "text": "can you to",
+     "right": false,
+     "tag": "can-with-to",
+     "ru": "После can глагол идёт без to: can you heal.",
+     "en": "After can the verb has no to: can you heal."
+    },
+    {
+     "text": "can you",
+     "right": true,
+     "tag": null,
+     "ru": "Can you + глагол — обычная просьба к товарищу: «можешь меня подлечить?».",
+     "en": "Can you + verb is the usual way to ask a teammate to do something: heal you."
+    }
+   ],
+   "translation_ru": "Мерси, можешь меня подлечить? Я слева.",
+   "gloss": "heal — лечить"
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "I think my code is ready now.",
+   "full": "Great! Can you show it to me?",
+   "options": [
+    {
+     "text": "Great! Can you show it to me?",
+     "right": true,
+     "tag": null,
+     "ru": "Can you + глагол — просьба к коллеге: «покажешь мне?».",
+     "en": "Can you + verb asks a colleague to do something: show it to you."
+    },
+    {
+     "text": "Great! May you show it to me?",
+     "right": false,
+     "tag": "may-you",
+     "ru": "В просьбе бывают can и could, а may с you — нет. Нужно Can you show…",
+     "en": "Can and could make a request; may with you does not. Say Can you show…"
+    },
+    {
+     "text": "Great! Can you to show it to me?",
+     "right": false,
+     "tag": "can-with-to",
+     "ru": "Русское «можешь показать» тянет к to, но после can его нет: Can you show.",
+     "en": "Russian «можешь показать» pulls towards to, but can takes none: Can you show."
+    }
+   ],
+   "translation_ru": "— Кажется, мой код уже готов. — Отлично! Покажешь мне?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_meaning",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Would you like some soup, Misha?",
+   "full": "Would you like some soup, Misha? — Миша, хочешь супа?",
+   "options": [
+    {
+     "text": "Миша, хочешь супа?",
+     "right": true,
+     "tag": null,
+     "ru": "Would you like…? — предложение: «хочешь…?». Так угощают.",
+     "en": "Would you like…? is an offer, Russian «хочешь…?»: this is how you offer food."
+    },
+    {
+     "text": "Миша, ты любишь суп?",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "Это был бы вопрос Do you like soup? А Would you like…? не спрашивает о вкусах, а предлагает.",
+     "en": "That would be Do you like soup? Would you like…? does not ask about tastes; it offers."
+    },
+    {
+     "text": "Миша, тебе нравится этот суп?",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "Так спросили бы Do you like this soup? С would это предложение налить супа, а не вопрос о мнении.",
+     "en": "That would be Do you like this soup? With would, it offers you some soup; it does not ask your opinion."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Good morning! Here is a form for new patients.",
+   "full": "OK, thanks. Could you give me a pen, please?",
+   "options": [
+    {
+     "text": "OK, thanks. May you give me a pen, please?",
+     "right": false,
+     "tag": "may-you",
+     "ru": "May I — это «можно мне?», но «можете?» — не May you, а Could you или Can you.",
+     "en": "May I is «можно мне?», but «можете?» is not May you: it is Could you or Can you."
+    },
+    {
+     "text": "OK, thanks. Could you give me a pen, please?",
+     "right": true,
+     "tag": null,
+     "ru": "Could you…? — вежливая просьба: «не могли бы вы дать мне ручку?».",
+     "en": "Could you…? is a polite request: give you a pen."
+    },
+    {
+     "text": "OK, thanks. Could you to give me a pen, please?",
+     "right": false,
+     "tag": "can-with-to",
+     "ru": "Could, как и can, не берёт to: Could you give.",
+     "en": "Like can, could takes no to: Could you give."
+    }
+   ],
+   "translation_ru": "— Доброе утро! Вот анкета для новых пациентов. — Хорошо, спасибо. Не могли бы вы дать мне ручку?",
+   "gloss": "form — анкета, бланк"
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Good morning! Next, please.",
+   "full": "Hello! Can I have a ticket to Kazan? I'd like a window seat, please.",
+   "options": [
+    {
+     "text": "Hello! Can I to have a ticket to Kazan? I'd like a window seat, please.",
+     "right": false,
+     "tag": "can-with-to",
+     "ru": "После Can I частицу to не ставят: Can I have.",
+     "en": "There is no to after Can I: Can I have."
+    },
+    {
+     "text": "Hello! Can I have a ticket to Kazan? I like a window seat, please.",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "I like — «мне нравится», а тут просьба. Просят с would: I'd like a window seat.",
+     "en": "I like means you enjoy it, but this is a request. Ask with would: I'd like a window seat."
+    },
+    {
+     "text": "Hello! Can I have a ticket to Kazan? I'd like a window seat, please.",
+     "right": true,
+     "tag": null,
+     "ru": "Can I have…? — «можно мне билет?», а I'd like… please — вежливая просьба о месте у окна.",
+     "en": "Can I have…? asks for a ticket, and I'd like… please politely asks for a window seat."
+    }
+   ],
+   "translation_ru": "— Доброе утро! Следующий, пожалуйста. — Здравствуйте! Можно билет до Казани? Мне место у окна, пожалуйста.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Excuse me, may I sit here? ___ move your bag, please?",
+   "full": "Excuse me, may I sit here? Could you move your bag, please?",
+   "options": [
+    {
+     "text": "May you",
+     "right": false,
+     "tag": "may-you",
+     "ru": "May I — можно, а May you — нет: просьбу к другому начинают с Could you или Can you.",
+     "en": "May I is fine, but May you is not: ask another person with Could you or Can you."
+    },
+    {
+     "text": "Could you",
+     "right": true,
+     "tag": null,
+     "ru": "May I — просьба для себя, а к другому человеку обращаются с Could you: «не могли бы вы убрать сумку?».",
+     "en": "May I asks for yourself; to ask another person, use Could you: move your bag."
+    },
+    {
+     "text": "Could you to",
+     "right": false,
+     "tag": "can-with-to",
+     "ru": "To после could лишний: Could you move.",
+     "en": "The to after could is extra: Could you move."
+    }
+   ],
+   "translation_ru": "Простите, можно здесь сесть? Не могли бы вы убрать сумку?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "I'm at the shop now. Do you want something?",
+   "full": "Could you get me some apples? Thanks!",
+   "options": [
+    {
+     "text": "May you get me some apples? Thanks!",
+     "right": false,
+     "tag": "may-you",
+     "ru": "Друга просят Could you или Can you. May you…? — калька с «можешь…?», так не говорят.",
+     "en": "Ask a friend with Could you or Can you. May you…? copies «можешь…?»; English does not say it."
+    },
+    {
+     "text": "Could you to get me some apples? Thanks!",
+     "right": false,
+     "tag": "can-with-to",
+     "ru": "После could не нужен to: Could you get.",
+     "en": "No to is needed after could: Could you get."
+    },
+    {
+     "text": "Could you get me some apples? Thanks!",
+     "right": true,
+     "tag": null,
+     "ru": "Could you…? — просьба к другу: «купишь мне яблок?».",
+     "en": "Could you…? asks your friend to do something: get you some apples."
+    }
+   ],
+   "translation_ru": "— Я сейчас в магазине. Хочешь что-нибудь? — Купишь мне яблок? Спасибо!",
+   "gloss": null
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_meaning",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "I'd like to play Mantis this time. Would you like to try Groot?",
+   "full": "I'd like to play Mantis this time. Would you like to try Groot? — В этот раз я хочу сыграть за Мантис. А ты хочешь попробовать Грута?",
+   "options": [
+    {
+     "text": "В этот раз я хочу сыграть за Мантис. А ты хочешь попробовать Грута?",
+     "right": true,
+     "tag": null,
+     "ru": "I'd like to… — «я бы хотел»: речь об этой игре. Would you like to…? — предложение: «хочешь попробовать?».",
+     "en": "I'd like to… says what you want this game, and Would you like to…? offers: do you want to try Groot?"
+    },
+    {
+     "text": "Я люблю играть за Мантис. А ты хочешь попробовать Грута?",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "«Люблю играть» — это I like playing. 'd — это would: игрок говорит, за кого хочет сыграть сейчас.",
+     "en": "«Love playing» would be I like playing. 'd is would: the player says who he wants to play this time."
+    },
+    {
+     "text": "В этот раз я хочу сыграть за Мантис. А ты любишь играть за Грута?",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "Это был бы вопрос Do you like playing Groot? А Would you like to try…? предлагает сыграть за него.",
+     "en": "That would be Do you like playing Groot? Would you like to try…? offers you a chance to play him."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Are you ready to order?",
+   "full": "Yes, I'd like the fish soup, please. Could you bring some bread too?",
+   "options": [
+    {
+     "text": "Yes, I like the fish soup, please. Could you bring some bread too?",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "I like — «я люблю», это не заказ. Заказывают с would: I'd like the fish soup.",
+     "en": "I like means you enjoy it; it does not order. To order, use would: I'd like the fish soup."
+    },
+    {
+     "text": "Yes, I'd like the fish soup, please. Could you bring some bread too?",
+     "right": true,
+     "tag": null,
+     "ru": "I'd like — вежливый заказ, а Could you…? — просьба к официанту.",
+     "en": "I'd like orders politely, and Could you…? asks the waiter to do something."
+    },
+    {
+     "text": "Yes, I'd like the fish soup, please. May you bring some bread too?",
+     "right": false,
+     "tag": "may-you",
+     "ru": "Официанта просят Could you или Can you; вопроса May you…? в английском нет.",
+     "en": "Ask the waiter with Could you or Can you; English has no May you…? request."
+    }
+   ],
+   "translation_ru": "— Вы готовы сделать заказ? — Да, мне, пожалуйста, рыбный суп. И принесите ещё хлеба, пожалуйста.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_word",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "___ wait for me, Ahri? I'm almost there.",
+   "full": "Can you wait for me, Ahri? I'm almost there.",
+   "options": [
+    {
+     "text": "Can you",
+     "right": true,
+     "tag": null,
+     "ru": "Can you…? — самая обычная просьба к другу или к игроку в команде: «подождёшь меня?».",
+     "en": "Can you…? is the everyday way to ask a friend or a teammate to do something: wait for you."
+    },
+    {
+     "text": "May you",
+     "right": false,
+     "tag": "may-you",
+     "ru": "С you просят через can или could. May you wait…? — ошибка: may так не работает.",
+     "en": "With you, ask with can or could. May you wait…? is wrong: may does not work that way."
+    },
+    {
+     "text": "Can you to",
+     "right": false,
+     "tag": "can-with-to",
+     "ru": "Can не берёт to: Can you wait.",
+     "en": "Can takes no to: Can you wait."
+    }
+   ],
+   "translation_ru": "Ари, подождёшь меня? Я почти на месте.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Hello, City Clinic. How can I help you?",
+   "full": "Hello! I'd like an appointment with Dr Lee, please. Can I come tomorrow?",
+   "options": [
+    {
+     "text": "Hello! I'd like an appointment with Dr Lee, please. Can I come tomorrow?",
+     "right": true,
+     "tag": null,
+     "ru": "I'd like… please — вежливая просьба записать тебя, а Can I come…? — «можно прийти?».",
+     "en": "I'd like… please politely asks for an appointment, and Can I come…? asks if you may come."
+    },
+    {
+     "text": "Hello! I like an appointment with Dr Lee, please. Can I come tomorrow?",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "Без would выходит «мне нравится запись к врачу». Просят с would: I'd like an appointment.",
+     "en": "Without would it says you enjoy an appointment. Ask with would: I'd like an appointment."
+    },
+    {
+     "text": "Hello! I'd like an appointment with Dr Lee, please. Can I to come tomorrow?",
+     "right": false,
+     "tag": "can-with-to",
+     "ru": "После Can I глагол идёт без to: Can I come.",
+     "en": "After Can I the verb comes without to: Can I come."
+    }
+   ],
+   "translation_ru": "— Здравствуйте, городская поликлиника. Чем могу помочь? — Здравствуйте! Я бы хотела записаться к доктору Ли. Можно прийти завтра?",
+   "gloss": "appointment — запись на приём"
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_meaning",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "I'd like to buy a new laptop. Would you like my old one?",
+   "full": "I'd like to buy a new laptop. Would you like my old one? — Я хочу купить новый ноутбук. Хочешь мой старый?",
+   "options": [
+    {
+     "text": "Я люблю покупать новые ноутбуки. Хочешь мой старый?",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "«Люблю покупать» — это I like buying. 'd — это would: речь об одной покупке, а не о привычке.",
+     "en": "«Love buying» would be I like buying. 'd is would: it is about one purchase, not a habit."
+    },
+    {
+     "text": "Я хочу купить новый ноутбук. Тебе нравится мой старый?",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "Так звучал бы вопрос Do you like my old one? А с would это предложение взять ноутбук себе.",
+     "en": "That would be Do you like my old one? With would, it offers you the laptop."
+    },
+    {
+     "text": "Я хочу купить новый ноутбук. Хочешь мой старый?",
+     "right": true,
+     "tag": null,
+     "ru": "I'd like to… — «я бы хотел», а Would you like…? — предложение: друг отдаёт свой старый ноутбук.",
+     "en": "I'd like to… says what you want, and Would you like…? offers: your friend is giving you his old laptop."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Look, we don't have a healer this game.",
+   "full": "Oh no! Could you play one, Ilya?",
+   "options": [
+    {
+     "text": "Oh no! May you play one, Ilya?",
+     "right": false,
+     "tag": "may-you",
+     "ru": "«Можешь сыграть?» по-английски Could you play?, а May you play? — ошибка.",
+     "en": "«Можешь сыграть?» is Could you play? in English; May you play? is a mistake."
+    },
+    {
+     "text": "Oh no! Could you play one, Ilya?",
+     "right": true,
+     "tag": null,
+     "ru": "Could you…? — вежливая просьба к товарищу по команде: «сыграешь хилом?».",
+     "en": "Could you…? politely asks a teammate to do something: play a healer."
+    },
+    {
+     "text": "Oh no! Could you to play one, Ilya?",
+     "right": false,
+     "tag": "can-with-to",
+     "ru": "To после could не нужен: Could you play.",
+     "en": "Could needs no to after it: Could you play."
+    }
+   ],
+   "translation_ru": "— Слушай, у нас в этой игре нет хила. — Ой! Илья, сыграешь хилом?",
+   "gloss": "healer — тот, кто лечит команду (хил)"
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_meaning",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Would you like the photos from our trip? I have a lot.",
+   "full": "Would you like the photos from our trip? I have a lot. — Хочешь фотки из нашей поездки? У меня их много.",
+   "options": [
+    {
+     "text": "Тебе нравятся фотки из нашей поездки? У меня их много.",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "Это был бы вопрос Do you like the photos? В Would you like…? есть would: это предложение.",
+     "en": "That would be Do you like the photos? Would you like…? has would: it is an offer."
+    },
+    {
+     "text": "Хочешь фотки из нашей поездки? У меня их много.",
+     "right": true,
+     "tag": null,
+     "ru": "Would you like…? — предложение: друг предлагает прислать фото.",
+     "en": "Would you like…? is an offer: your friend offers to send you the photos."
+    },
+    {
+     "text": "Ты любишь фотки из поездок? У меня их много.",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "Так звучал бы общий вопрос о вкусах: Do you like photos? Would you like…? предлагает фото тебе.",
+     "en": "That would be a general question about taste: Do you like photos? Would you like…? offers them to you."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "You can start on Monday at nine. Is that OK?",
+   "full": "Yes, great! Could you send me the address, please?",
+   "options": [
+    {
+     "text": "Yes, great! May you send me the address, please?",
+     "right": false,
+     "tag": "may-you",
+     "ru": "Просьбу к собеседнику не строят с may: May you…? — ошибка. Нужно Could you или Can you.",
+     "en": "A request to the person you speak to is not made with may: May you…? is wrong. Say Could you or Can you."
+    },
+    {
+     "text": "Yes, great! Could you to send me the address, please?",
+     "right": false,
+     "tag": "can-with-to",
+     "ru": "Could you send — без to: глагол сразу после could.",
+     "en": "Could you send, with no to: the verb comes right after could."
+    },
+    {
+     "text": "Yes, great! Could you send me the address, please?",
+     "right": true,
+     "tag": null,
+     "ru": "Could you…? — вежливая просьба: «пришлите, пожалуйста, адрес».",
+     "en": "Could you…? politely asks for something: send you the address."
+    }
+   ],
+   "translation_ru": "— Вы можете выйти в понедельник к девяти. Вам удобно? — Да, отлично! Пришлите мне, пожалуйста, адрес.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_meaning",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "My son would like an ice cream, please.",
+   "full": "My son would like an ice cream, please. — Моему сыну, пожалуйста, мороженое.",
+   "options": [
+    {
+     "text": "Мой сын любит мороженое.",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "Это было бы My son likes ice cream. Would like — «хотел бы», а с please это заказ.",
+     "en": "That would be My son likes ice cream. Would like means «хотел бы», and with please it orders."
+    },
+    {
+     "text": "Моему сыну нравится это мороженое.",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "Так читается like без would. А would like… please — просьба продать мороженое.",
+     "en": "That reads like without would. Would like… please asks to buy an ice cream."
+    },
+    {
+     "text": "Моему сыну, пожалуйста, мороженое.",
+     "right": true,
+     "tag": null,
+     "ru": "Would like с please — вежливая просьба: так заказывают для другого человека.",
+     "en": "Would like with please is a polite request: this is how you order for someone else."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Hello! Mr Lee is in a meeting. Please wait here.",
+   "full": "OK, thank you. Could you tell him I'm here?",
+   "options": [
+    {
+     "text": "OK, thank you. Could you tell him I'm here?",
+     "right": true,
+     "tag": null,
+     "ru": "Could you…? — вежливая просьба: «передайте ему, что я пришёл».",
+     "en": "Could you…? is a polite request: tell him you are here."
+    },
+    {
+     "text": "OK, thank you. May you tell him I'm here?",
+     "right": false,
+     "tag": "may-you",
+     "ru": "Из May I («можно?») не получается «можете?»: May you…? по-английски не просьба. Нужно Could you.",
+     "en": "May I («можно?») does not give «можете?»: May you…? is not an English request. Say Could you."
+    },
+    {
+     "text": "OK, thank you. Could you to tell him I'm here?",
+     "right": false,
+     "tag": "can-with-to",
+     "ru": "Could you tell — без to, так же как после can.",
+     "en": "Could you tell, with no to, just as after can."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! У мистера Ли встреча. Подождите, пожалуйста, здесь. — Хорошо, спасибо. Не могли бы вы сказать ему, что я пришёл?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_meaning",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "We'd like a room with a balcony, please.",
+   "full": "We'd like a room with a balcony, please. — Нам, пожалуйста, номер с балконом.",
+   "options": [
+    {
+     "text": "Нам, пожалуйста, номер с балконом.",
+     "right": true,
+     "tag": null,
+     "ru": "We'd like… — «мы бы хотели»: с please так просят номер в гостинице.",
+     "en": "We'd like… means «we would like»: with please it asks for a room at a hotel."
+    },
+    {
+     "text": "Мы любим номера с балконом.",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "Это было бы We like rooms with a balcony. 'd — это would: гости просят номер, а не рассказывают о вкусах.",
+     "en": "That would be We like rooms with a balcony. 'd is would: the guests ask for a room, they do not talk about tastes."
+    },
+    {
+     "text": "Нам нравится этот номер с балконом.",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "Это like без would: We like this room. А We'd like a room… please — просьба дать номер.",
+     "en": "That is like without would: We like this room. We'd like a room… please asks to be given one."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Hi! Sorry, I'm a bit late.",
+   "full": "That's OK! Can I take your coat? Would you like some tea?",
+   "options": [
+    {
+     "text": "That's OK! Can I to take your coat? Would you like some tea?",
+     "right": false,
+     "tag": "can-with-to",
+     "ru": "После Can I не ставят to: Can I take.",
+     "en": "No to after Can I: Can I take."
+    },
+    {
+     "text": "That's OK! Can I take your coat? Would you like some tea?",
+     "right": true,
+     "tag": null,
+     "ru": "Can I take…? — «давай возьму твою куртку», а Would you like…? — предложение: «хочешь чаю?».",
+     "en": "Can I take…? offers to take the coat, and Would you like…? offers tea."
+    },
+    {
+     "text": "That's OK! Can I take your coat? Do you like some tea?",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "Do you like…? спрашивает, что гостю нравится вообще. Чай предлагают с would: Would you like some tea?",
+     "en": "Do you like…? asks what the guest enjoys in general. To offer tea, use would: Would you like some tea?"
+    }
+   ],
+   "translation_ru": "— Привет! Прости, я немного опоздал. — Ничего страшного! Можно твою куртку? Хочешь чаю?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-requests",
+   "kind": "pick_meaning",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Would you like my umbrella? I don't need it.",
+   "full": "Would you like my umbrella? I don't need it. — Хочешь мой зонт? Мне он не нужен.",
+   "options": [
+    {
+     "text": "Тебе нравится мой зонт? Мне он не нужен.",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "Это Do you like my umbrella? — вопрос о вкусе. А с would это предложение отдать зонт.",
+     "en": "That is Do you like my umbrella?, a question about taste. With would, it offers the umbrella."
+    },
+    {
+     "text": "Ты любишь зонты? Мне он не нужен.",
+     "right": false,
+     "tag": "like-for-would-like",
+     "ru": "Так звучал бы общий вопрос Do you like umbrellas? Would you like…? предлагает, а не спрашивает о вкусах.",
+     "en": "That would be the general question Do you like umbrellas? Would you like…? offers; it does not ask about tastes."
+    },
+    {
+     "text": "Хочешь мой зонт? Мне он не нужен.",
+     "right": true,
+     "tag": null,
+     "ru": "Would you like…? — предложение: «хочешь, возьми мой зонт».",
+     "en": "Would you like…? is an offer: take my umbrella if you want it."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "I can't find my keys. Let's ___ under the sofa.",
+   "full": "I can't find my keys. Let's look under the sofa.",
+   "options": [
+    {
+     "text": "look",
+     "right": true,
+     "tag": null,
+     "ru": "После let's сразу идёт глагол в начальной форме: let's look, «давай поищем».",
+     "en": "After let's comes the base form of the verb straight away: let's look."
+    },
+    {
+     "text": "to look",
+     "right": false,
+     "tag": "lets-with-to",
+     "ru": "После let's частица to не нужна: let's look, а не let's to look.",
+     "en": "No to after let's: let's look, not let's to look."
+    },
+    {
+     "text": "we look",
+     "right": false,
+     "tag": "lets-we",
+     "ru": "В let's уже есть «нас»: 's — это us. Второе we лишнее.",
+     "en": "Let's already holds us: 's is us. A second we is extra."
+    }
+   ],
+   "translation_ru": "Не могу найти ключи. Давай поищем под диваном.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Oh, this box is so heavy!",
+   "full": "Shall I help you with it? Let's put it on the table.",
+   "options": [
+    {
+     "text": "Do I help you with it? Let's put it on the table.",
+     "right": false,
+     "tag": "do-i-for-shall-i",
+     "ru": "Do I help…? — обычный вопрос о факте, а помощь предлагают так: Shall I help you?",
+     "en": "Do I help…? is an ordinary question about a fact. To offer help, say Shall I help you?"
+    },
+    {
+     "text": "Shall I help you with it? Let's we put it on the table.",
+     "right": false,
+     "tag": "lets-we",
+     "ru": "Let's — это let us, «нас» уже есть. We после let's лишнее.",
+     "en": "Let's is let us, so us is already there. We after let's is extra."
+    },
+    {
+     "text": "Shall I help you with it? Let's put it on the table.",
+     "right": true,
+     "tag": null,
+     "ru": "Shall I…? — предложение помощи: «тебе помочь?», а let's + глагол — «давай поставим».",
+     "en": "Shall I…? offers help, and let's + verb suggests doing something together: put it on the table."
+    }
+   ],
+   "translation_ru": "— Ох, какая тяжёлая коробка! — Тебе помочь? Давай поставим её на стол.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "I don't want to cook tonight. Let's ___ a pizza.",
+   "full": "I don't want to cook tonight. Let's order a pizza.",
+   "options": [
+    {
+     "text": "to order",
+     "right": false,
+     "tag": "lets-with-to",
+     "ru": "To нужен после want (want to cook), но не после let's: let's order.",
+     "en": "To goes after want (want to cook), not after let's: let's order."
+    },
+    {
+     "text": "order",
+     "right": true,
+     "tag": null,
+     "ru": "После want идёт to + глагол, а после let's глагол без to: let's order.",
+     "en": "After want comes to + verb, but after let's the verb has no to: let's order."
+    },
+    {
+     "text": "we order",
+     "right": false,
+     "tag": "lets-we",
+     "ru": "'s в let's и есть «нас», поэтому let's we order повторяет «мы» дважды.",
+     "en": "The 's in let's already means us, so let's we order says «we» twice."
+    }
+   ],
+   "translation_ru": "Не хочу сегодня готовить. Давай закажем пиццу.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "My phone is so slow today!",
+   "full": "How about restarting it? Shall I have a look?",
+   "options": [
+    {
+     "text": "How about restarting it? Shall I have a look?",
+     "right": true,
+     "tag": null,
+     "ru": "How about + -ing — предложение: «может, перезагрузить?», а Shall I…? — «давай я посмотрю?».",
+     "en": "How about + -ing makes a suggestion, and Shall I…? offers to look at the phone yourself."
+    },
+    {
+     "text": "How about to restart it? Shall I have a look?",
+     "right": false,
+     "tag": "how-about-base",
+     "ru": "После how about не ставят to + глагол, хотя по-русски «чтобы перезагрузить». Нужно restarting.",
+     "en": "How about is not followed by to + verb, though Russian says «чтобы перезагрузить». Use restarting."
+    },
+    {
+     "text": "How about restarting it? Do I have a look?",
+     "right": false,
+     "tag": "do-i-for-shall-i",
+     "ru": "Do I have a look? — не предложение, а странный вопрос о себе. Предлагают так: Shall I have a look?",
+     "en": "Do I have a look? is not an offer, just an odd question about yourself. The offer is Shall I have a look?"
+    }
+   ],
+   "translation_ru": "— У меня сегодня телефон так тормозит! — Может, перезагрузить его? Давай я посмотрю?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "How about ___ to the lake this weekend?",
+   "full": "How about going to the lake this weekend?",
+   "options": [
+    {
+     "text": "go",
+     "right": false,
+     "tag": "how-about-base",
+     "ru": "После how about не бывает начальной формы: нужно -ing, how about going.",
+     "en": "How about is not followed by the base form: use -ing, how about going."
+    },
+    {
+     "text": "to go",
+     "right": false,
+     "tag": "how-about-base",
+     "ru": "Русское «как насчёт того, чтобы поехать» тянет к to go, но после how about нужно -ing: going.",
+     "en": "Russian «как насчёт того, чтобы поехать» pulls towards to go, but how about takes -ing: going."
+    },
+    {
+     "text": "going",
+     "right": true,
+     "tag": null,
+     "ru": "После how about глагол берёт -ing: how about going, «может, поедем?».",
+     "en": "After how about the verb takes -ing: how about going."
+    }
+   ],
+   "translation_ru": "Может, поедем на озеро на выходных?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "The words in this letter are so small.",
+   "full": "Shall I read it for you? Let's sit down here.",
+   "options": [
+    {
+     "text": "Do I read it for you? Let's sit down here.",
+     "right": false,
+     "tag": "do-i-for-shall-i",
+     "ru": "«Вам прочитать?» обходится без особого слова, но Do I read…? — вопрос о факте. Предложение: Shall I read…?",
+     "en": "Russian «Вам прочитать?» needs no special word, but Do I read…? asks about a fact. The offer is Shall I read…?"
+    },
+    {
+     "text": "Shall I read it for you? Let's sit down here.",
+     "right": true,
+     "tag": null,
+     "ru": "Shall I…? предлагает помощь: «давайте я вам прочитаю?», а let's sit — «давайте сядем».",
+     "en": "Shall I…? offers to read it for them, and let's sit suggests sitting down together."
+    },
+    {
+     "text": "Shall I read it for you? Let's to sit down here.",
+     "right": false,
+     "tag": "lets-with-to",
+     "ru": "После let's глагол идёт без to: let's sit.",
+     "en": "After let's the verb has no to: let's sit."
+    }
+   ],
+   "translation_ru": "— В этом письме такие мелкие буквы. — Давайте я вам прочитаю? Давайте сядем вот здесь.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_word",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Exams are over! Let's ___ on Saturday!",
+   "full": "Exams are over! Let's celebrate on Saturday!",
+   "options": [
+    {
+     "text": "to celebrate",
+     "right": false,
+     "tag": "lets-with-to",
+     "ru": "Let's не берёт to, хотя «отпраздновать» хочется перевести с to: let's celebrate.",
+     "en": "Let's takes no to, though Russian «отпраздновать» feels like to celebrate: let's celebrate."
+    },
+    {
+     "text": "we celebrate",
+     "right": false,
+     "tag": "lets-we",
+     "ru": "Let's уже значит «давай мы»: we после него повторяет «нас».",
+     "en": "Let's already means «let us»: we after it repeats us."
+    },
+    {
+     "text": "celebrate",
+     "right": true,
+     "tag": null,
+     "ru": "Let's + глагол без to: let's celebrate, «давай отпразднуем».",
+     "en": "Let's + the verb without to: let's celebrate."
+    }
+   ],
+   "translation_ru": "Экзамены закончились! Давай отпразднуем в субботу!",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "I have ten more patients today, and I'm so tired.",
+   "full": "Let's have a short break. Shall I get you a coffee?",
+   "options": [
+    {
+     "text": "Let's have a short break. Shall I get you a coffee?",
+     "right": true,
+     "tag": null,
+     "ru": "Let's + глагол — «давай сделаем перерыв», а Shall I…? — «принести тебе кофе?».",
+     "en": "Let's + verb suggests a break together, and Shall I…? offers to get a coffee."
+    },
+    {
+     "text": "Let's to have a short break. Shall I get you a coffee?",
+     "right": false,
+     "tag": "lets-with-to",
+     "ru": "Let's to have — ошибка: после let's глагол идёт без to.",
+     "en": "Let's to have is wrong: after let's the verb comes without to."
+    },
+    {
+     "text": "Let's have a short break. Do I get you a coffee?",
+     "right": false,
+     "tag": "do-i-for-shall-i",
+     "ru": "Предлагают с Shall I: «тебе принести?». Do I get you…? ничего не предлагает.",
+     "en": "To offer a coffee, say Shall I get you…? Do I get you…? offers nothing."
+    }
+   ],
+   "translation_ru": "— У меня сегодня ещё десять пациентов, и я так устала. — Давай сделаем небольшой перерыв. Принести тебе кофе?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_word",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Doctor, Mr Smith is late again. How about ___ him?",
+   "full": "Doctor, Mr Smith is late again. How about calling him?",
+   "options": [
+    {
+     "text": "call",
+     "right": false,
+     "tag": "how-about-base",
+     "ru": "Call без -ing после how about — ошибка: нужно calling.",
+     "en": "Call without -ing after how about is wrong: use calling."
+    },
+    {
+     "text": "calling",
+     "right": true,
+     "tag": null,
+     "ru": "How about + -ing: how about calling him, «может, позвонить ему?».",
+     "en": "How about + -ing: how about calling him?"
+    },
+    {
+     "text": "to call",
+     "right": false,
+     "tag": "how-about-base",
+     "ru": "How about to call — калька с «как насчёт того, чтобы позвонить». После how about нужен -ing: calling.",
+     "en": "How about to call copies «как насчёт того, чтобы позвонить». How about takes -ing: calling."
+    }
+   ],
+   "translation_ru": "Доктор, мистер Смит опять опаздывает. Может, позвонить ему?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_meaning",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "It's dark in here. Shall I turn on the light?",
+   "full": "It's dark in here. Shall I turn on the light? — Здесь темно. Давай я включу свет?",
+   "options": [
+    {
+     "text": "Здесь темно. Давай я включу свет?",
+     "right": true,
+     "tag": null,
+     "ru": "Shall I…? — предложение: «давай я включу?». Так предлагают сделать что-то для другого.",
+     "en": "Shall I…? is an offer: let me turn it on. It offers to do something for the other person."
+    },
+    {
+     "text": "Здесь темно. Я включаю свет?",
+     "right": false,
+     "tag": "do-i-for-shall-i",
+     "ru": "Так читался бы вопрос с do: Do I turn on the light? — о факте. Shall I…? не спрашивает о факте, а предлагает.",
+     "en": "That is how a do-question would read: Do I turn on the light? asks about a fact. Shall I…? offers instead."
+    },
+    {
+     "text": "Здесь темно. Я должен включить свет?",
+     "right": false,
+     "tag": "do-i-for-shall-i",
+     "ru": "Это был бы вопрос с do о долге: Do I have to turn on…? А Shall I…? — предложение, а не вопрос, обязан ли ты.",
+     "en": "That would be a do-question about duty: Do I have to turn on…? Shall I…? is an offer; it does not ask what you must do."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_word",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Their Luna Snow is alone. Let's ___ her first.",
+   "full": "Their Luna Snow is alone. Let's attack her first.",
+   "options": [
+    {
+     "text": "to attack",
+     "right": false,
+     "tag": "lets-with-to",
+     "ru": "To после let's не ставят: let's attack.",
+     "en": "Let's is not followed by to: let's attack."
+    },
+    {
+     "text": "we attack",
+     "right": false,
+     "tag": "lets-we",
+     "ru": "Let's we — ошибка: в let's уже есть us. Русское «давайте мы» сюда не переносится.",
+     "en": "Let's we is wrong: let's already holds us. Russian «давайте мы» does not carry over."
+    },
+    {
+     "text": "attack",
+     "right": true,
+     "tag": null,
+     "ru": "Let's attack — «давай атакуем»: после let's глагол в начальной форме.",
+     "en": "Let's attack: after let's the verb is in the base form."
+    }
+   ],
+   "translation_ru": "Их Луна Сноу одна. Давай атакуем её первой.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "I'm so bored today!",
+   "full": "Me too! How about meeting in the park at five?",
+   "options": [
+    {
+     "text": "Me too! How about meet in the park at five?",
+     "right": false,
+     "tag": "how-about-base",
+     "ru": "Meet без -ing после how about не ставят: how about meeting.",
+     "en": "Meet without -ing does not follow how about: how about meeting."
+    },
+    {
+     "text": "Me too! How about to meet in the park at five?",
+     "right": false,
+     "tag": "how-about-base",
+     "ru": "To meet — из «чтобы встретиться», но how about не берёт to: нужно meeting.",
+     "en": "To meet comes from «чтобы встретиться», but how about takes no to: use meeting."
+    },
+    {
+     "text": "Me too! How about meeting in the park at five?",
+     "right": true,
+     "tag": null,
+     "ru": "How about + -ing — предложение: «может, встретимся в парке?».",
+     "en": "How about + -ing makes a suggestion: meeting in the park."
+    }
+   ],
+   "translation_ru": "— Мне сегодня так скучно! — Мне тоже! Может, встретимся в парке в пять?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "It's Mum's birthday on Friday. How about ___ her a cake?",
+   "full": "It's Mum's birthday on Friday. How about baking her a cake?",
+   "options": [
+    {
+     "text": "baking",
+     "right": true,
+     "tag": null,
+     "ru": "How about baking — «может, испечём?»: после how about глагол с -ing.",
+     "en": "How about baking: after how about the verb takes -ing."
+    },
+    {
+     "text": "bake",
+     "right": false,
+     "tag": "how-about-base",
+     "ru": "Bake без -ing после how about — ошибка. Нужно baking.",
+     "en": "Bake without -ing after how about is wrong. Use baking."
+    },
+    {
+     "text": "to bake",
+     "right": false,
+     "tag": "how-about-base",
+     "ru": "После how about не ставят to + глагол, хотя по-русски «чтобы испечь». Нужно baking.",
+     "en": "How about is not followed by to + verb, though Russian says «чтобы испечь». Use baking."
+    }
+   ],
+   "translation_ru": "В пятницу у мамы день рождения. Может, испечём ей торт?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "It's my first day, and I'm a bit nervous.",
+   "full": "How about having lunch with us? Shall I show you the office?",
+   "options": [
+    {
+     "text": "How about to have lunch with us? Shall I show you the office?",
+     "right": false,
+     "tag": "how-about-base",
+     "ru": "После how about нужен глагол с -ing: having, а не to have.",
+     "en": "How about needs the -ing form: having, not to have."
+    },
+    {
+     "text": "How about having lunch with us? Shall I show you the office?",
+     "right": true,
+     "tag": null,
+     "ru": "How about + -ing — приглашение: «может, пообедаешь с нами?», а Shall I…? — «тебе показать офис?».",
+     "en": "How about + -ing invites: have lunch with us. Shall I…? offers to show the office."
+    },
+    {
+     "text": "How about having lunch with us? Do I show you the office?",
+     "right": false,
+     "tag": "do-i-for-shall-i",
+     "ru": "Do I show you…? так не предлагают: это вопрос о факте. Предложение: Shall I show you…?",
+     "en": "Do I show you…? is not how you offer; it asks about a fact. The offer is Shall I show you…?"
+    }
+   ],
+   "translation_ru": "— У меня первый день, и я немного волнуюсь. — Может, пообедаешь с нами? Тебе показать офис?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_word",
+   "interest": "tech",
+   "contrast": true,
+   "sentence": "We need to finish the app by Friday. Let's ___ on it together.",
+   "full": "We need to finish the app by Friday. Let's work on it together.",
+   "options": [
+    {
+     "text": "work",
+     "right": true,
+     "tag": null,
+     "ru": "Need берёт to (need to finish), а let's — нет: let's work.",
+     "en": "Need takes to (need to finish), but let's does not: let's work."
+    },
+    {
+     "text": "to work",
+     "right": false,
+     "tag": "lets-with-to",
+     "ru": "To здесь из need to, но после let's он не нужен: let's work.",
+     "en": "The to comes from need to, but let's needs none: let's work."
+    },
+    {
+     "text": "we work",
+     "right": false,
+     "tag": "lets-we",
+     "ru": "We не нужно: 's в let's — это уже us, «нас».",
+     "en": "We is not needed: the 's in let's is already us."
+    }
+   ],
+   "translation_ru": "Нам нужно закончить приложение к пятнице. Давай поработаем над ним вместе.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_reply",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "I'm new to League. It's so hard!",
+   "full": "Let's play together! Shall I find you an easy champion?",
+   "options": [
+    {
+     "text": "Let's to play together! Shall I find you an easy champion?",
+     "right": false,
+     "tag": "lets-with-to",
+     "ru": "Let's to play — лишнее to: после let's глагол в начальной форме.",
+     "en": "Let's to play has an extra to: let's takes the base form."
+    },
+    {
+     "text": "Let's play together! Do I find you an easy champion?",
+     "right": false,
+     "tag": "do-i-for-shall-i",
+     "ru": "Помощь не предлагают вопросом с do: Do I find…? — ошибка. Нужно Shall I find…?",
+     "en": "Help is not offered with a do-question: Do I find…? is wrong. Say Shall I find…?"
+    },
+    {
+     "text": "Let's play together! Shall I find you an easy champion?",
+     "right": true,
+     "tag": null,
+     "ru": "Let's play — «давай играть вместе», а Shall I…? предлагает найти другу простого чемпиона.",
+     "en": "Let's play suggests playing together, and Shall I…? offers to find your friend an easy champion."
+    }
+   ],
+   "translation_ru": "— Я новичок в League. Это так сложно! — Давай играть вместе! Найти тебе простого чемпиона?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "The kitchen is so dirty. How about ___ it together?",
+   "full": "The kitchen is so dirty. How about cleaning it together?",
+   "options": [
+    {
+     "text": "clean",
+     "right": false,
+     "tag": "how-about-base",
+     "ru": "Clean — начальная форма, а после how about нужно cleaning.",
+     "en": "Clean is the base form, but how about needs cleaning."
+    },
+    {
+     "text": "to clean",
+     "right": false,
+     "tag": "how-about-base",
+     "ru": "To clean после how about — ошибка из «как насчёт того, чтобы убрать». Нужно cleaning.",
+     "en": "To clean after how about is a mistake from «как насчёт того, чтобы убрать». Use cleaning."
+    },
+    {
+     "text": "cleaning",
+     "right": true,
+     "tag": null,
+     "ru": "How about cleaning: после how about — форма на -ing.",
+     "en": "How about cleaning: how about takes the -ing form."
+    }
+   ],
+   "translation_ru": "На кухне так грязно. Может, уберём её вместе?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Do you know a good place for dinner?",
+   "full": "Yes! How about trying the Thai place on Green Street? Shall I send you the address?",
+   "options": [
+    {
+     "text": "Yes! How about try the Thai place on Green Street? Shall I send you the address?",
+     "right": false,
+     "tag": "how-about-base",
+     "ru": "Try без -ing после how about — ошибка: how about trying.",
+     "en": "Try without -ing after how about is wrong: how about trying."
+    },
+    {
+     "text": "Yes! How about trying the Thai place on Green Street? Shall I send you the address?",
+     "right": true,
+     "tag": null,
+     "ru": "How about trying… — «может, попробуем?», а Shall I send…? — «прислать тебе адрес?».",
+     "en": "How about trying… suggests the place, and Shall I send…? offers to send the address."
+    },
+    {
+     "text": "Yes! How about trying the Thai place on Green Street? Do I send you the address?",
+     "right": false,
+     "tag": "do-i-for-shall-i",
+     "ru": "В реплике вопрос с do, но Do I send…? не предлагает помощь, а спрашивает о факте. Нужно Shall I send…?",
+     "en": "The remark is a do-question, but Do I send…? offers nothing; it asks about a fact. Say Shall I send…?"
+    }
+   ],
+   "translation_ru": "— Знаешь хорошее место для ужина? — Да! Может, попробуем тайское кафе на Грин-стрит? Прислать тебе адрес?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_word",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Let's ___ behind Reinhardt. He has a big shield.",
+   "full": "Let's stay behind Reinhardt. He has a big shield.",
+   "options": [
+    {
+     "text": "to stay",
+     "right": false,
+     "tag": "lets-with-to",
+     "ru": "To после let's не ставят: let's stay.",
+     "en": "No to after let's: let's stay."
+    },
+    {
+     "text": "stay",
+     "right": true,
+     "tag": null,
+     "ru": "После let's глагол идёт сразу, без to и без we: let's stay.",
+     "en": "After let's the verb comes straight away, with no to and no we: let's stay."
+    },
+    {
+     "text": "we stay",
+     "right": false,
+     "tag": "lets-we",
+     "ru": "We лишнее: let's уже включает «нас», это let us.",
+     "en": "We is extra: let's already includes us, it is let us."
+    }
+   ],
+   "translation_ru": "Давай держаться за Райнхардтом. У него большой щит.",
+   "gloss": "shield — щит"
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Good game! I want to play more.",
+   "full": "Sure! How about playing one more? Let's invite Sasha.",
+   "options": [
+    {
+     "text": "Sure! How about playing one more? Let's invite Sasha.",
+     "right": true,
+     "tag": null,
+     "ru": "How about playing — «может, ещё одну?», а let's invite — «давай позовём Сашу».",
+     "en": "How about playing suggests one more game, and let's invite suggests asking Sasha to join."
+    },
+    {
+     "text": "Sure! How about play one more? Let's invite Sasha.",
+     "right": false,
+     "tag": "how-about-base",
+     "ru": "После how about глагол play нужен с -ing: playing.",
+     "en": "After how about, play needs -ing: playing."
+    },
+    {
+     "text": "Sure! How about playing one more? Let's we invite Sasha.",
+     "right": false,
+     "tag": "lets-we",
+     "ru": "Let's we — двойное «мы»: 's уже значит us.",
+     "en": "Let's we says «we» twice: 's already means us."
+    }
+   ],
+   "translation_ru": "— Хорошая игра! Хочу ещё поиграть. — Конечно! Может, ещё одну? Давай позовём Сашу.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_word",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "How about ___ about the company before the interview?",
+   "full": "How about reading about the company before the interview?",
+   "options": [
+    {
+     "text": "reading",
+     "right": true,
+     "tag": null,
+     "ru": "После how about — -ing: how about reading, «может, почитаешь?».",
+     "en": "How about takes -ing: how about reading."
+    },
+    {
+     "text": "read",
+     "right": false,
+     "tag": "how-about-base",
+     "ru": "Read в начальной форме здесь не подходит: после how about нужно reading.",
+     "en": "The base form read does not fit here: how about needs reading."
+    },
+    {
+     "text": "to read",
+     "right": false,
+     "tag": "how-about-base",
+     "ru": "To read — перевод «чтобы почитать», но how about не берёт to. Нужно reading.",
+     "en": "To read translates «чтобы почитать», but how about takes no to. Use reading."
+    }
+   ],
+   "translation_ru": "Может, почитаешь о компании перед собеседованием?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "What can we do with the kids on Sunday?",
+   "full": "How about visiting the zoo?",
+   "options": [
+    {
+     "text": "How about visit the zoo?",
+     "right": false,
+     "tag": "how-about-base",
+     "ru": "Visit без -ing после how about — ошибка: how about visiting.",
+     "en": "Visit without -ing after how about is wrong: how about visiting."
+    },
+    {
+     "text": "How about visiting the zoo?",
+     "right": true,
+     "tag": null,
+     "ru": "How about + -ing — предложение: «может, сходим в зоопарк?».",
+     "en": "How about + -ing makes a suggestion: visiting the zoo."
+    },
+    {
+     "text": "How about to visit the zoo?",
+     "right": false,
+     "tag": "how-about-base",
+     "ru": "«Как насчёт того, чтобы сходить» тянет к to visit, но после how about нужен -ing: visiting.",
+     "en": "«Как насчёт того, чтобы сходить» pulls towards to visit, but how about takes -ing: visiting."
+    }
+   ],
+   "translation_ru": "— Чем можно заняться с детьми в воскресенье? — Может, сходим в зоопарк?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "It's very late. How about ___ a taxi home?",
+   "full": "It's very late. How about taking a taxi home?",
+   "options": [
+    {
+     "text": "take",
+     "right": false,
+     "tag": "how-about-base",
+     "ru": "После how about глагол take берёт -ing: taking.",
+     "en": "After how about, take needs -ing: taking."
+    },
+    {
+     "text": "taking",
+     "right": true,
+     "tag": null,
+     "ru": "How about taking a taxi — «может, возьмём такси?»: после how about глагол на -ing.",
+     "en": "How about taking a taxi: after how about the verb ends in -ing."
+    },
+    {
+     "text": "to take",
+     "right": false,
+     "tag": "how-about-base",
+     "ru": "To take после how about — ошибка, хоть по-русски и «чтобы взять». Нужно taking.",
+     "en": "To take after how about is wrong, though Russian says «чтобы взять». Use taking."
+    }
+   ],
+   "translation_ru": "Уже очень поздно. Может, возьмём такси до дома?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-suggestions",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "I can't do my homework. I don't understand it.",
+   "full": "Shall I explain it to you? Let's do the first one together.",
+   "options": [
+    {
+     "text": "Shall I explain it to you? Let's do the first one together.",
+     "right": true,
+     "tag": null,
+     "ru": "Shall I…? — «тебе объяснить?», а let's do — «давай сделаем».",
+     "en": "Shall I…? offers to explain, and let's do suggests doing it together."
+    },
+    {
+     "text": "Do I explain it to you? Let's do the first one together.",
+     "right": false,
+     "tag": "do-i-for-shall-i",
+     "ru": "«Тебе объяснить?» по-английски Shall I explain…?, а не вопрос с do.",
+     "en": "«Тебе объяснить?» in English is Shall I explain…?, not a do-question."
+    },
+    {
+     "text": "Shall I explain it to you? Let's we do the first one together.",
+     "right": false,
+     "tag": "lets-we",
+     "ru": "В let's уже есть us: let's do, без we.",
+     "en": "Let's already holds us: let's do, with no we."
+    }
+   ],
+   "translation_ru": "— Не могу сделать домашку. Я её не понимаю. — Тебе объяснить? Давай сделаем первое задание вместе.",
+   "gloss": null
+  }
+ ],
+ "placement": []
+}
