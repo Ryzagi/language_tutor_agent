@@ -698,33 +698,33 @@
    "kind": "pick_reply",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "Where are Anna and Pavel?",
-   "full": "They have an interview now.",
+   "sentence": "Are the new candidates good?",
+   "full": "Yes! They have great CVs.",
    "options": [
     {
-     "text": "They are have an interview now.",
+     "text": "Yes! They has great CVs.",
+     "right": false,
+     "tag": "have-for-has",
+     "ru": "Has — только после he, she, it, а кандидаты — это they, поэтому have.",
+     "en": "Has goes only after he, she and it; the candidates are they, so have."
+    },
+    {
+     "text": "Yes! They are have great CVs.",
      "right": false,
      "tag": "be-with-have",
-     "ru": "Are перед have не ставят: «у них есть» — это просто they have.",
-     "en": "No are goes before have: «у них есть» is just they have."
+     "ru": "Are перед have не ставят: просто They have great CVs.",
+     "en": "No are goes before have: just they have great CVs."
     },
     {
-     "text": "They have interview now.",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Собеседование одно, и перед ним нужен артикль: an interview, с an перед гласным звуком.",
-     "en": "One interview needs an article: an interview, with an before a vowel sound."
-    },
-    {
-     "text": "They have an interview now.",
+     "text": "Yes! They have great CVs.",
      "right": true,
      "tag": null,
-     "ru": "С they нужна форма have, без are, а перед interview — артикль an.",
-     "en": "They takes have, with no are, and interview takes the article an."
+     "ru": "Кандидаты — это they, а после they нужна форма have, без are.",
+     "en": "The candidates are they, and after they the form is have, with no are."
     }
    ],
-   "translation_ru": "— Где Анна и Павел? — У них сейчас собеседование.",
-   "gloss": null
+   "translation_ru": "— Новые кандидаты хорошие? — Да! У них отличные резюме.",
+   "gloss": "CV — резюме"
   },
   {
    "theme": "a0-have",
@@ -794,35 +794,35 @@
   },
   {
    "theme": "a0-place-prepositions",
-   "kind": "fill_gap",
+   "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Is that you ___ the photo? You're so little here!",
-   "full": "Is that you in the photo? You're so little here!",
+   "sentence": "Your cake is so beautiful!",
+   "full": "Thanks! The recipe is on the internet.",
    "options": [
     {
-     "text": "on",
+     "text": "Thanks! The recipe on the internet.",
      "right": false,
-     "tag": "on-for-in-place",
-     "ru": "По-русски «на фото», но по-английски in the photo, а не on.",
-     "en": "Russian says «на фото», but English says in the photo, not on."
+     "tag": "be-omitted",
+     "ru": "По-русски «Рецепт в интернете» без глагола, но в английском перед местом нужен is.",
+     "en": "Russian has no verb here, but English needs is before a place: is on the internet."
     },
     {
-     "text": "in",
+     "text": "Thanks! The recipe is on the internet.",
      "right": true,
      "tag": null,
-     "ru": "Тот, кто на снимке, по-английски in the photo, хотя по-русски «на фото».",
-     "en": "Who a photo shows is in the photo, though Russian says «на фото»."
+     "ru": "«В интернете» по-английски on the internet, и перед местом стоит is.",
+     "en": "In English it is on the internet, with on, and is comes before the place."
     },
     {
-     "text": "at",
+     "text": "Thanks! The recipe is in the internet.",
      "right": false,
-     "tag": "at-for-in-place",
-     "ru": "At здесь не подходит: at бывает в look at the photo («смотреть на фото»), а кто на фото — in the photo.",
-     "en": "At does not fit here: it goes in look at the photo, but who a photo shows is in the photo."
+     "tag": "in-for-on-online",
+     "ru": "По-русски «в интернете», но по-английски on the internet, а не in.",
+     "en": "Russian says «в интернете», but English says on the internet, not in."
     }
    ],
-   "translation_ru": "Это ты на фото? Ты тут такой маленький!",
+   "translation_ru": "— Какой красивый торт! — Спасибо! Рецепт есть в интернете.",
    "gloss": null
   },
   {
@@ -1124,35 +1124,35 @@
   },
   {
    "theme": "a0-place-prepositions",
-   "kind": "fill_gap",
+   "kind": "pick_sentence",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "Welcome! The coffee machine is ___ the kitchen.",
-   "full": "Welcome! The coffee machine is in the kitchen.",
+   "sentence": "Как сказать: «Я дизайнер. Мои работы есть в инстаграме»?",
+   "full": "I'm a designer. My work is on Instagram.",
    "options": [
     {
-     "text": "in",
+     "text": "I'm a designer. My work is on Instagram.",
      "right": true,
      "tag": null,
-     "ru": "Кухня — комната, поэтому in the kitchen, хотя по-русски «на кухне».",
-     "en": "A kitchen is a room, so in the kitchen, though Russian says «на кухне»."
+     "ru": "То, что выложено в сети, — on: on Instagram; перед местом нужен is.",
+     "en": "What is posted online is on it: on Instagram; is comes before the place."
     },
     {
-     "text": "on",
+     "text": "I'm a designer. My work is in Instagram.",
      "right": false,
-     "tag": "on-for-in-place",
-     "ru": "По-русски «на кухне», но по-английски in the kitchen, а не on.",
-     "en": "Russian says «на кухне», but English says in the kitchen, not on."
+     "tag": "in-for-on-online",
+     "ru": "По-русски «в инстаграме», но то, что выложено в сети, по-английски on Instagram.",
+     "en": "Russian says «в инстаграме», but what is posted online is on Instagram in English."
     },
     {
-     "text": "at",
+     "text": "I'm a designer. My work on Instagram.",
      "right": false,
-     "tag": "at-for-in-place",
-     "ru": "At не подходит: кухня — комната, и то, что в ней, по-английски in the kitchen.",
-     "en": "At does not fit: a kitchen is a room, and what is there is in the kitchen."
+     "tag": "be-omitted",
+     "ru": "По-русски «Мои работы в инстаграме» без глагола, но в английском перед местом нужен is.",
+     "en": "Russian has no verb here, but English needs is before a place: is on Instagram."
     }
    ],
-   "translation_ru": "Добро пожаловать! Кофемашина на кухне.",
+   "translation_ru": "Я дизайнер. Мои работы есть в инстаграме.",
    "gloss": null
   },
   {
@@ -1292,22 +1292,22 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": true,
-   "sentence": "Your keys? They're ___ the kitchen, on the table.",
-   "full": "Your keys? They're in the kitchen, on the table.",
+   "sentence": "Your keys? They're ___ the kitchen.",
+   "full": "Your keys? They're in the kitchen.",
    "options": [
     {
      "text": "on",
      "right": false,
      "tag": "on-for-in-place",
-     "ru": "On верно в on the table, но кухня — комната: in the kitchen, хотя по-русски «на кухне».",
-     "en": "On is right in on the table, but a kitchen is a room: in the kitchen, though Russian says «на кухне»."
+     "ru": "По-русски «на кухне», но кухня — комната, и по-английски in the kitchen, а не on.",
+     "en": "Russian says «на кухне», but a kitchen is a room, so English says in the kitchen, not on."
     },
     {
      "text": "in",
      "right": true,
      "tag": null,
-     "ru": "Кухня — комната, поэтому in the kitchen, а стол — поверхность, поэтому on the table.",
-     "en": "A kitchen is a room, so in the kitchen; a table is a surface, so on the table."
+     "ru": "Кухня — комната, поэтому in the kitchen, хотя по-русски «на кухне».",
+     "en": "A kitchen is a room, so in the kitchen, though Russian says «на кухне»."
     },
     {
      "text": "at",
@@ -1317,7 +1317,7 @@
      "en": "At does not fit: «на кухне» is in the kitchen in English."
     }
    ],
-   "translation_ru": "Твои ключи? Они на кухне, на столе.",
+   "translation_ru": "Твои ключи? Они на кухне.",
    "gloss": null
   },
   {
@@ -1358,32 +1358,32 @@
    "kind": "pick_sentence",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Как сказать: «Клиника недалеко от моего офиса»?",
-   "full": "The clinic is near my office.",
+   "sentence": "Как сказать: «Часы работы клиники — в интернете»?",
+   "full": "The clinic hours are on the internet.",
    "options": [
     {
-     "text": "The clinic is near my office.",
-     "right": true,
-     "tag": null,
-     "ru": "Near значит «недалеко от», и from после него не нужен; перед местом стоит is.",
-     "en": "Near means not far from and takes no from; is comes before the place."
-    },
-    {
-     "text": "The clinic is near from my office.",
+     "text": "The clinic hours are in the internet.",
      "right": false,
-     "tag": "near-from",
-     "ru": "После near не ставят from: near my office. Русское «недалеко от» тянет к from.",
-     "en": "Near takes no from: near my office. Russian «недалеко от» makes people add it."
+     "tag": "in-for-on-online",
+     "ru": "По-русски «в интернете», но по-английски on the internet, а не in.",
+     "en": "Russian says «в интернете», but English says on the internet, not in."
     },
     {
-     "text": "The clinic near my office.",
+     "text": "The clinic hours on the internet.",
      "right": false,
      "tag": "be-omitted",
-     "ru": "По-русски «Клиника недалеко» без глагола, но в английском перед местом нужен is.",
-     "en": "Russian has no verb here, but English needs is before a place: is near my office."
+     "ru": "По-русски «Часы работы — в интернете» без глагола, но в английском перед местом нужен are.",
+     "en": "Russian has no verb here, but English needs are before a place: are on the internet."
+    },
+    {
+     "text": "The clinic hours are on the internet.",
+     "right": true,
+     "tag": null,
+     "ru": "«В интернете» по-английски on the internet, а перед местом нужен are.",
+     "en": "In English it is on the internet, with on, and are comes before the place."
     }
    ],
-   "translation_ru": "Клиника недалеко от моего офиса.",
+   "translation_ru": "Часы работы клиники — в интернете.",
    "gloss": null
   },
   {
@@ -1417,7 +1417,7 @@
     }
    ],
    "translation_ru": "— Где Фарра? — В небе!",
-   "gloss": null
+   "gloss": "Pharah — героиня Overwatch, которая летает"
   },
   {
    "theme": "a0-place-prepositions",
@@ -1523,32 +1523,32 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Его дом недалеко от озера»?",
-   "full": "His house is near a lake.",
+   "sentence": "Как сказать: «Ты на фото в инстаграме»?",
+   "full": "You're in a photo on Instagram.",
    "options": [
     {
-     "text": "His house near a lake.",
+     "text": "You're on a photo on Instagram.",
      "right": false,
-     "tag": "be-omitted",
-     "ru": "По-русски «Его дом недалеко» без глагола, но в английском перед местом нужен is.",
-     "en": "Russian has no verb here, but English needs is before a place: is near a lake."
+     "tag": "on-for-in-place",
+     "ru": "On верно в on Instagram, но кто на снимке — in a photo, хотя по-русски «на фото».",
+     "en": "On is right in on Instagram, but who a photo shows is in it: in a photo."
     },
     {
-     "text": "His house is near a lake.",
+     "text": "You're in a photo on Instagram.",
      "right": true,
      "tag": null,
-     "ru": "Near значит «недалеко от», и from после него не нужен; перед местом стоит is.",
-     "en": "Near means not far from and takes no from; is comes before the place."
+     "ru": "Кто на снимке — in a photo, а то, что выложено в сети, — on Instagram.",
+     "en": "Who a photo shows is in the photo, and what is posted online is on Instagram."
     },
     {
-     "text": "His house is near from a lake.",
+     "text": "You're in a photo in Instagram.",
      "right": false,
-     "tag": "near-from",
-     "ru": "После near не ставят from: near a lake. Русское «недалеко от» тянет к from.",
-     "en": "Near takes no from: near a lake. Russian «недалеко от» makes people add it."
+     "tag": "in-for-on-online",
+     "ru": "In верно в in a photo, но то, что выложено в сети, — on Instagram, хотя по-русски «в инстаграме».",
+     "en": "In is right in in a photo, but what is posted online is on Instagram, though Russian says «в»."
     }
    ],
-   "translation_ru": "Его дом недалеко от озера.",
+   "translation_ru": "Ты на фото в инстаграме.",
    "gloss": null
   },
   {
