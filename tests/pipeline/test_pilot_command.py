@@ -249,13 +249,14 @@ def report_at(path: Path) -> dict[str, Any]:
 # The guard every pipeline test runs under (tests/pipeline/conftest.py)
 
 
-def test_no_test_can_reach_the_real_env_or_build_the_real_client_through_the_pilot(tmp_path):
+def test_no_test_can_reach_the_real_env_or_build_the_real_client_through_the_pilot(tmp_path, no_real_env_or_client):
     assert pilot.ENV_FILE.is_relative_to(tmp_path) and not pilot.ENV_FILE.exists()
     assert Path.cwd() == tmp_path  # where a ``.env`` named by a relative path would be looked for
     assert not [name for name in os.environ if name.startswith("COACH_")]
     with pytest.raises(AssertionError, match="real OpenAI client"):
         pilot.OpenAiClient(KEY, writer_model=MODEL, checker_model=MODEL)
     assert pilot.OpenAiClient is not openai_client.OpenAiClient  # the adapter's own tests build it on a mock transport
+    no_real_env_or_client.clear()  # tried on purpose here
 
 
 # Refused before anything
@@ -488,18 +489,20 @@ async def test_a_run_that_stops_at_the_limit_exits_3_and_still_reports(pool, inf
 async def test_a_run_that_stops_at_the_token_limit_exits_3_and_says_so(pool, info, tmp_path, capsys):
     first, second, *_ = drafts(info)
     path = tmp_path / "report.json"
-    # ten calls of 150 tokens, at 0.001 USD each: the token limit is reached first
-    limited = [*args(report=path), "--parallel", "1", "--max-tokens", "1500", "--max-usd", "5"]
+    # Calls of 150 tokens, at 0.001 USD each. The first order's nine calls use 1350 tokens, each starting with its
+    # reserve under the limit; the second order's writer is not started, since its reserve of 16000 could take the
+    # command past 17000. The limit in money is far.
+    limited = [*args(report=path), "--parallel", "1", "--max-tokens", "17000", "--max-usd", "5"]
     clients = Clients([first, second])
     ran = await command(capsys, limited, settings(dsn_of(pool)), clients)
     assert ran.code == 3
-    assert len(clients.steps()) == 10  # the first order, then the second's WRITE and first SOLVE
+    assert len(clients.steps()) == CALLS  # the first order, and nothing of the second
     assert await statuses(pool) == ["done", "open"]
     [line] = report_at(path)["themes"]
-    assert (line["accepted"], line["open"]) == (1, 1)
+    assert (line["accepted"], line["open"], line["attempts"]) == (1, 1, 1)
     assert NO_LIMIT not in ran.err
     last = ran.err.splitlines()[-1]
-    assert last.startswith(f"run {RUN} stopped at the limit of 1500 tokens that --max-tokens set;")
+    assert last.startswith(f"run {RUN} stopped at the limit of 17000 tokens that --max-tokens set;")
     assert "same command" in last and "USD" not in last  # the limit in money was not reached
 
 
@@ -578,12 +581,17 @@ async def test_the_second_checker_spends_what_is_left_of_the_limit(pool, info, t
     assert await rows(pool, "select id from coach.recheck") == []
 
 
-@pytest.mark.parametrize(("limit", "calls"), [("1450", 1), ("1350", 0), ("1250", 0)], ids=["some", "none", "below"])
-async def test_the_second_checker_gets_what_is_left_of_the_tokens(pool, info, tmp_path, capsys, limit, calls):
-    # The run's nine calls use 1350 tokens, its last one started at 1200, under each limit: the second checker has 100
-    # tokens left, none, or less than none. One of its calls uses 150, so it makes one call or none and stops; with a
-    # limit of its own it would have made both of its exercise's.
-    clients = Clients(drafts(info)[:1])
+@pytest.mark.parametrize(
+    ("limit", "used", "calls"),
+    [("17550", Usage(1000, 500), 1), ("16000", Usage(1000, 500), 0), ("44000", Usage(4000, 1000), 0)],
+    ids=["some", "none", "below"],
+)
+async def test_the_second_checker_gets_what_is_left_of_the_tokens(pool, info, tmp_path, capsys, limit, used, calls):
+    # The run's nine calls each start with their reserve under the limit and use 13500 tokens (1500 each), or 45000
+    # (5000 each, more than a check's reserve). The second checker has 4050 tokens left, 2500, or less than none. A
+    # solve keeps 4000 free and its calls use 150, so it makes one call, or none, and stops; with a limit of its own
+    # it would have made both of its exercise's.
+    clients = Clients(drafts(info)[:1], usage={MODEL: used})
     argv = [*args(report=tmp_path / "r.json", per_theme=1), "--max-tokens", limit, "--second-checker", SECOND]
     ran = await command(capsys, argv, settings(dsn_of(pool)), clients)
     assert ran.code == 3

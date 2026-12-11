@@ -25,13 +25,23 @@ from coach.pipeline.audit import AuditReply, DoubtDraft
 from coach.pipeline.candidate import CandidateDraft, to_exercise
 from coach.pipeline.checks import Fit, Flags, Pick, Safe
 from coach.pipeline.notes import ContrastDraft, MistakeDraft, NotesDraft
-from coach.pipeline.pilot import AUDIT_REFUSED, BUDGET, FINISHED, QUOTA, PilotPlan, run_pilot
+from coach.pipeline.pilot import (
+    AUDIT_REFUSED,
+    BUDGET,
+    FINISHED,
+    QUOTA,
+    PilotPlan,
+    PlanError,
+    check_run_name,
+    run_pilot,
+)
+from coach.pipeline.run import Attempt, lesson
 from coach.pipeline.settle import REVISIONS, UNSETTLED
-from coach.pipeline.writer import shown_draft
+from coach.pipeline.writer import UNFIT, shown_draft
 from coach.store.content import get_exercise, load_content, replace_content
 from coach.store.db import Conn, Pool, open_pool
 from coach.store.notes import MISTAKES, set_doubts, set_notes
-from coach.store.pipeline import StoredOrder, open_orders, run_orders
+from coach.store.pipeline import StoredOrder, open_orders, record_attempt, run_orders
 from tests.pipeline.fake_ai import SENSIBLE, USAGE, AnsweringAi, Call, ScriptedAi
 from tests.pipeline.samples import draft_for, info_with_notes, notes_for, order_for
 from tests.shell.conftest import FIXTURE_PER_THEME, T0, TEMPLATE, admin
@@ -777,8 +787,8 @@ async def test_a_stopped_run_continued_does_what_an_unstopped_one_does_on_a_fres
 
 
 async def test_an_unfit_answer_flags_the_pilot_s_order_after_the_writer_s_call_alone(pool, monkeypatch):
-    """The writer is told to answer unfit only for a learner's own topic, which the pilot never orders; if it does all
-    the same, the order ends there, with no check paid for, and the pilot closes it as flagged."""
+    """The writer may answer unfit for any order, when the ordered mistakes cannot all be wrong in one natural
+    sentence: the order ends there, with no check paid for, and the pilot closes it as flagged."""
     info = await given_notes(pool)
     known_orders(monkeypatch)
     [draft] = drafts(info, 1)
@@ -789,6 +799,31 @@ async def test_an_unfit_answer_flags_the_pilot_s_order_after_the_writer_s_call_a
     [stored] = await orders(pool)
     assert (stored.status, stored.attempts) == ("flagged", 1)
     assert [(row["faults"], row["accepted"]) for row in await attempts(pool, stored.id)] == [(["unfit"], False)]
+
+
+async def test_an_open_order_whose_last_attempt_was_unfit_is_closed_and_never_resumed(pool, monkeypatch):
+    """An unfit attempt is stored with its order's closing, so only an order stored before that rule can be open after
+    one; such an order is closed as flagged without a call, and no writer is ever told a bare "unfit"."""
+    info = await given_notes(pool)
+    known_orders(monkeypatch)
+    [draft] = drafts(info, 1)
+    async with pool.connection() as conn:
+        [stored] = await open_orders(conn, RUN, [order_for(info)], T0)
+        unfit = Attempt(1, draft.model_copy(update={"unfit": "No natural sentence."}), (UNFIT,), (), USAGE, False)
+        await record_attempt(conn, stored.id, unfit, T0)
+    ai = Fair()
+    assert await run_pilot(pool, ai, plan(per_theme=1), clock) == FINISHED
+    assert ai.calls == []
+    [closed] = await orders(pool)
+    assert (closed.status, closed.attempts) == ("flagged", 1)
+    with pytest.raises(ValueError, match="unfit"):
+        lesson(order_for(info), unfit)
+
+
+def test_a_pilot_run_may_not_take_a_night_s_name():
+    with pytest.raises(PlanError, match="night-"):
+        check_run_name("night-20261211")
+    assert check_run_name("nightly-1") == "nightly-1"
 
 
 @pytest.mark.parametrize("third_good, status", [(True, "done"), (False, "flagged")])

@@ -380,15 +380,19 @@ async def test_the_command_reports_and_writes_nothing_but_its_spend(pool, conten
 async def test_the_token_limit_stops_it_and_what_it_found_is_still_printed(pool, capsys):
     clients = Clients(pool)
     clients.items = await sets(pool, 3)
-    # every call uses 150 tokens: the third call starts at 300, below 400, and the fourth is refused
+    # every call uses 150 tokens: the first, a sense check, starts with its reserve of 4000 under the limit; the
+    # second, a solve, is refused, since 150 and its reserve of 4000 could cross 4100
     ran = await command(
-        capsys, ["--checker", MODEL, "--good", "3", "--max-tokens", "400"], settings(dsn_of(pool)), clients
+        capsys, ["--checker", MODEL, "--good", "3", "--max-tokens", "4100"], settings(dsn_of(pool)), clients
     )
     assert ran.code == EXIT_STOPPED
     [client] = clients.built
-    assert len(client.calls) == 3 and client.closed
-    assert len(await rows(pool, "select id from coach.ai_spend")) == 3
-    assert "The calibration stopped before the end, as the limit of 400 tokens is reached" in ran.out
+    assert [call.step for call in client.calls] == [Step.SENSE] and client.closed
+    assert len(await rows(pool, "select id from coach.ai_spend")) == 1
+    assert (
+        "The calibration stopped before the end, as the limit of 4100 tokens could be crossed: 150 tokens used and a"
+        " solve call may use 4000" in ran.out
+    )
     assert ran.err.splitlines()[-1].startswith("the calibration stopped before the end")
 
 
@@ -432,6 +436,8 @@ def test_a_flag_it_cannot_read_is_refused(capsys, flag):
     assert exited.value.code == 2
 
 
-def test_the_real_client_is_never_built_by_a_test():
+def test_the_real_client_is_never_built_by_a_test(no_real_env_or_client):
     with pytest.raises(AssertionError, match="real OpenAI client"):
         calibrate_module.OpenAiClient(KEY, writer_model=MODEL, checker_model=MODEL)
+    assert no_real_env_or_client == ["OpenAiClient"]  # recorded too, which would fail a test that caught the error
+    no_real_env_or_client.clear()  # tried on purpose here

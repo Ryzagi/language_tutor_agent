@@ -79,7 +79,7 @@ class StoredOrder:
 
     id: int
     order: Order
-    status: str  # "open", "done" or "flagged"
+    status: str  # "open", "done", "flagged" or "unfit"
     attempts: int  # how many it has had
 
 
@@ -163,10 +163,14 @@ async def last_attempt(conn: Conn, order_id: int) -> Attempt | None:
     return Attempt(row["number"], draft, tuple(row["faults"]), verdicts, Usage(), row["accepted"])
 
 
-async def close_order(conn: Conn, order_id: int, exercise_id: int | None) -> None:
-    """Close the open order ``order_id``: "done" with the exercise it gave, or "flagged" when ``exercise_id`` is None.
-    Raises ValueError when no open order has this id, so an order closes once and keeps how it closed."""
-    status = "flagged" if exercise_id is None else "done"
+async def close_order(conn: Conn, order_id: int, exercise_id: int | None, *, unfit: bool = False) -> None:
+    """Close the open order ``order_id``: "done" with the exercise it gave, or "flagged" when ``exercise_id`` is None;
+    with ``unfit``, "unfit": the writer answered that it cannot be written, as the night closes such an order. Raises
+    ValueError when no open order has this id, so an order closes once and keeps how it closed, and for an exercise
+    given with ``unfit``."""
+    if unfit and exercise_id is not None:
+        raise ValueError(f"order {order_id} cannot be closed as unfit with an exercise")
+    status = "unfit" if unfit else "flagged" if exercise_id is None else "done"
     closed = await (await conn.execute(_CLOSE_ORDER, (status, exercise_id, order_id))).fetchone()
     if closed is None:
         raise ValueError(f"order {order_id} is not open, so it cannot be closed")

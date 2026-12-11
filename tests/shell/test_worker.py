@@ -11,6 +11,7 @@ from coach.engine.notebook import Streak
 from coach.engine.session import new_notebook, next_request, set_paused
 from coach.flow import daily, days
 from coach.flow.out import Button, Screen, Send, sends_from_json
+from coach.pipeline import night
 from coach.render import texts_ru
 from coach.render.callbacks import Ans, Misc
 from coach.render.exercise import rule_card_screen
@@ -376,6 +377,97 @@ async def test_run_goes_on_after_a_tick_that_failed(pool, monkeypatch):
     monkeypatch.setattr(worker_main, "tick", flaky)
     await run(Settings(bot_token="123456:TEST", database_url=pool.conninfo), clock=lambda: B1, sleep=sleep, ticks=2)
     assert seen == [B1, B1]
+
+
+# The night's writing, started from the worker
+
+NIGHT = utc(2026, 12, 11, 0, 10)  # 00:10 UTC
+
+
+async def no_sleep(seconds):
+    pass
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [{}, {"openai_content_key": "sk-test-never-used"}, {"night_tokens": 250_000}],
+    ids=["nothing-set", "no-tokens", "no-key"],
+)
+async def test_with_the_night_off_the_worker_builds_no_client_and_reads_and_writes_nothing_of_it(pool, changes):
+    settings = Settings(bot_token="123456:TEST", database_url=pool.conninfo, **changes)
+    times = iter([NIGHT, NIGHT + MIN, NIGHT + HOUR, NIGHT + HOUR])
+    await run(settings, clock=lambda: next(times), sleep=no_sleep, ticks=2)
+    # night.OpenAiClient fails the test if it is built (conftest.py); and the night stored nothing
+    async with pool.connection() as conn:
+        for table in ("night_run", "topic", "write_order", "ai_spend"):
+            assert await (await conn.execute(f"select count(*) as n from coach.{table}")).fetchone() == {"n": 0}
+
+
+class FakeStarter:
+    """Stands in for the night's starter: records each poke and its closing."""
+
+    def __init__(self) -> None:
+        self.pokes: list[datetime] = []
+        self.closed = False
+
+    def poke(self, now):
+        self.pokes.append(now)
+
+    async def aclose(self):
+        self.closed = True
+
+
+async def test_the_worker_pokes_the_night_after_every_tick_and_closes_it(pool):
+    starter = FakeStarter()
+    made = []
+
+    def factory(settings, pool_, clock):
+        made.append((settings, clock))
+        return starter
+
+    times = iter([B1, B1 + MIN, B1 + 2 * MIN, B1 + 3 * MIN])
+    settings = Settings(bot_token="123456:TEST", database_url=pool.conninfo)
+    await run(settings, clock=lambda: next(times), sleep=no_sleep, ticks=2, night=factory)
+    assert starter.pokes == [B1 + MIN, B1 + 3 * MIN] and starter.closed  # each tick at its own instant, then a poke
+    assert [each for each, _ in made] == [settings]
+
+
+async def test_the_worker_starts_the_night_once_at_or_after_00_10_and_a_failed_night_stops_no_tick(
+    pool, monkeypatch, caplog
+):
+    started = []
+
+    async def failing(pool_, ai, writer, checker, clock, *, seed=1):
+        started.append(clock())
+        raise RuntimeError("sk-proj-SECRET")
+
+    def factory(settings, pool_, clock):
+        return night.NightStarter(pool_, lambda: "ai", 1, 1, clock, job=failing)
+
+    ticked = []
+
+    async def counted(pool_, contents, now):
+        ticked.append(now)
+        await asyncio.sleep(0)  # the night started after the last tick has its turn before the next
+        return NOTHING
+
+    monkeypatch.setattr(worker_main, "tick", counted)
+    now = [NIGHT - 2 * MIN]
+
+    def clock():
+        return now[0]
+
+    async def sleep(seconds):
+        now[0] += MIN
+        await asyncio.sleep(0)
+
+    settings = Settings(bot_token="123456:TEST", database_url=pool.conninfo)
+    await run(settings, clock=clock, sleep=sleep, ticks=6, night=factory)
+    assert len(ticked) == 6  # every tick ran, before and after the failed night, from 00:08 to 00:13
+    # started once, by the poke at 00:10 (its job reads the clock once the worker has slept), not again within the
+    # retry's five minutes
+    assert len(started) == 1 and NIGHT <= started[0] < NIGHT + night.RETRY
+    assert "the night's job failed, RuntimeError" in caplog.text and "SECRET" not in caplog.text
 
 
 async def test_the_harness_ticks_at_its_clock(harness):

@@ -1,15 +1,16 @@
 """The interface to an AI, its list prices and the money meter in front of it; the scripted fake the pipeline's tests
 use in its place."""
 
+import asyncio
 from decimal import Decimal
 
 import pytest
 from pydantic import BaseModel
 
 from coach.ai.api import WRITER_STEPS, AiError, AiOutOfQuota, AiRefused, Reply, Step, Usage
-from coach.ai.meter import BudgetReached, Meter, Spend
+from coach.ai.meter import RESERVE, TOKENS, BudgetReached, Meter, Spend
 from coach.ai.prices import UnknownPrice, cost_usd
-from tests.pipeline.fake_ai import Call, ScriptedAi
+from tests.pipeline.fake_ai import AnsweringAi, Call, ScriptedAi
 
 
 class Note(BaseModel):
@@ -211,3 +212,112 @@ async def test_the_scripted_ai_answers_in_order_and_fails_on_an_unexpected_call(
     ai.push(Step.SAFETY, Note(text="not a verdict"))
     with pytest.raises(TypeError, match="Verdict"):
         await ai.ask(Step.SAFETY, "i", "p", Verdict)
+
+
+# The reserve and the pools
+
+
+def test_the_reserve_covers_every_step():
+    assert set(RESERVE) == set(Step) and all(tokens > 0 for tokens in RESERVE.values())
+
+
+async def test_with_a_reserve_no_call_starts_that_could_cross_the_token_limit():
+    ai = ScriptedAi(usage=Usage(100, 50))  # 150 tokens a call
+    ai.push(Step.WRITE, Note(text="a"), Note(text="b"))
+    ai.push(Step.SOLVE, Note(text="c"), Note(text="d"))
+    meter = Meter(ai, limit_tokens=900, reserve={Step.WRITE: 800, Step.SOLVE: 100})
+    await meter.ask(Step.WRITE, "i", "p", Note)  # 0 + 800 <= 900
+    with pytest.raises(BudgetReached) as raised:
+        await meter.ask(Step.WRITE, "i", "p", Note)  # 150 + 800 > 900: it could cross the limit
+    assert str(raised.value) == "the limit of 900 tokens could be crossed: 150 tokens used and a write call may use 800"
+    assert raised.value.limit == TOKENS and meter.refused == {TOKENS}
+    await meter.ask(Step.SOLVE, "i", "p", Note)  # a smaller call still fits: 150 + 100 <= 900
+    assert len(ai.calls) == 2 and meter.tokens == 300
+
+
+async def test_a_limit_the_reserve_reaches_exactly_lets_the_call_start():
+    ai = ScriptedAi(usage=Usage(100, 50))
+    ai.push(Step.WRITE, Note(text="a"))
+    meter = Meter(ai, limit_tokens=800, reserve={Step.WRITE: 800})
+    await meter.ask(Step.WRITE, "i", "p", Note)
+    assert meter.tokens == 150
+
+
+async def test_calls_in_flight_hold_their_reserve_so_together_they_cannot_cross_the_limit():
+    ai = AnsweringAi(lambda call: Note(text="a"))  # gives way once before it answers: the calls interleave
+    meter = Meter(ai, limit_tokens=2_000, reserve={Step.WRITE: 800})
+    replies = await asyncio.gather(*(meter.ask(Step.WRITE, "i", "p", Note) for _ in range(3)), return_exceptions=True)
+    assert [isinstance(reply, BudgetReached) for reply in replies] == [False, False, True]
+    assert str(replies[2]) == (
+        "the limit of 2000 tokens could be crossed: 0 tokens used, 1600 more kept for the calls in flight, and a write"
+        " call may use 800"
+    )
+    assert len(ai.calls) == 2  # without the reserves held, all three would have started at 0 tokens
+
+
+async def test_each_pool_has_its_own_limit_and_a_call_counts_against_its_step_s_pool():
+    ai = ScriptedAi(usage=Usage(100, 50))
+    ai.push(Step.WRITE, Note(text="w1"), Note(text="w2"))
+    ai.push(Step.SOLVE, Note(text="s1"), Note(text="s2"), Note(text="s3"))
+    pools = {"writer": 1_000, "checker": 400}
+    meter = Meter(ai, limits=pools, pool_of=lambda step: "writer" if step is Step.WRITE else "checker")
+    await meter.ask(Step.SOLVE, "i", "p", Note)
+    await meter.ask(Step.SOLVE, "i", "p", Note)
+    await meter.ask(Step.SOLVE, "i", "p", Note)  # 300 of the checker's 400: not reached yet
+    with pytest.raises(BudgetReached) as raised:
+        await meter.ask(Step.SOLVE, "i", "p", Note)
+    assert str(raised.value) == "the checker pool's limit of 400 tokens is reached: 450 tokens used"
+    assert raised.value.limit == "checker" and meter.refused == {"checker"}
+    await meter.ask(Step.WRITE, "i", "p", Note)  # the writer's pool is untouched by the checks
+    assert meter.pool_tokens == {"writer": 150, "checker": 450} and meter.tokens == 600
+
+
+async def test_a_pool_s_reserve_refuses_a_call_its_own_pool_could_not_pay():
+    ai = ScriptedAi(usage=Usage(100, 50))
+    ai.push(Step.WRITE, Note(text="w"))
+    meter = Meter(
+        ai,
+        limits={"writer": 20_000, "checker": 3_000},
+        pool_of=lambda step: "writer" if step is Step.WRITE else "checker",
+        reserve=RESERVE,
+    )
+    with pytest.raises(BudgetReached) as raised:
+        await meter.ask(Step.SOLVE, "i", "p", Note)
+    assert raised.value.limit == "checker" and "a solve call may use 4000" in str(raised.value)
+    await meter.ask(Step.WRITE, "i", "p", Note)
+    assert [call.step for call in ai.calls] == [Step.WRITE]
+
+
+async def test_afford_looks_at_several_calls_at_once_and_holds_nothing():
+    ai = ScriptedAi(usage=Usage(100, 50))
+    ai.push(Step.WRITE, Note(text="w"))
+    meter = Meter(
+        ai,
+        limits={"writer": 20_000, "checker": 20_000},
+        pool_of=lambda step: "writer" if step is Step.WRITE else "checker",
+        reserve=RESERVE,
+    )
+    attempt = {Step.WRITE: 1, Step.SENSE: 1, Step.SOLVE: 2, Step.PAIRWISE: 3, Step.EXPLAIN: 1, Step.SAFETY: 1}
+    with pytest.raises(BudgetReached) as raised:
+        meter.afford(attempt, "an attempt")  # its checks need 30000 of the checker's 20000
+    assert str(raised.value) == (
+        "the checker pool's limit of 20000 tokens could be crossed: 0 tokens used and an attempt may use 30000"
+    )
+    meter.afford({Step.WRITE: 1, Step.SOLVE: 5})  # 16000 and 20000: both fit
+    await meter.ask(Step.WRITE, "i", "p", Note)  # afford held nothing
+    assert meter.pool_tokens == {"writer": 150, "checker": 0}
+
+
+@pytest.mark.parametrize(
+    "limits, pool_of",
+    [
+        ({"writer": 1}, None),
+        (None, lambda step: "writer"),
+        ({"writer": 1}, lambda step: "writer" if step is Step.WRITE else "checker"),
+        ({"tokens": 1}, lambda step: "tokens"),
+    ],
+    ids=["no-pool-of", "no-limits", "a-pool-without-a-limit", "a-pool-named-tokens"],
+)
+def test_limits_by_pool_that_cannot_be_kept_are_refused(limits, pool_of):
+    with pytest.raises(ValueError):
+        Meter(ScriptedAi(), limits=limits, pool_of=pool_of)

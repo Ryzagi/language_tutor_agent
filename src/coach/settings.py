@@ -29,6 +29,10 @@ class Settings:
     ai_writer_model: str = DEFAULT_AI_MODEL
     ai_checker_model: str = DEFAULT_AI_MODEL
     ai_write_effort: str | None = None  # the writer's reasoning effort; None: the adapter's own (the pilot checks it)
+    # The night's limits in tokens: the writer model's pool, and the checker model's when it is another model. The
+    # night's writing is off while the first is 0, or the second with two models (coach.pipeline.night).
+    night_tokens: int = 0
+    night_check_tokens: int = 0
 
     @classmethod
     def from_env(cls, env: Mapping[str, str]) -> "Settings":
@@ -47,6 +51,8 @@ class Settings:
             ai_writer_model=_optional(env, "COACH_AI_WRITER_MODEL") or DEFAULT_AI_MODEL,
             ai_checker_model=_optional(env, "COACH_AI_CHECKER_MODEL") or DEFAULT_AI_MODEL,
             ai_write_effort=_optional(env, "COACH_AI_WRITE_EFFORT"),
+            night_tokens=_count(env, "COACH_NIGHT_TOKENS"),
+            night_check_tokens=_count(env, "COACH_NIGHT_CHECK_TOKENS"),
         )
 
 
@@ -85,6 +91,16 @@ def _number(env: Mapping[str, str], name: str) -> int | None:
         return int(value)
     except ValueError:
         raise SettingsError(f"{name} must be a whole number, not {value!r}") from None
+
+
+def _count(env: Mapping[str, str], name: str) -> int:
+    """A whole number of 0 or more; 0 when it is not set."""
+    value = _number(env, name)
+    if value is None:
+        return 0
+    if value < 0:
+        raise SettingsError(f"{name} must be a whole number of 0 or more, not {value}")
+    return value
 
 
 def _refuse_the_transaction_pooler(url: str) -> None:

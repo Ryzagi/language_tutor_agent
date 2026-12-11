@@ -262,3 +262,42 @@ start, and its log names the one missing.
 
 Emptying the two lines again (`''`) and creating the containers again goes back to polling: the bot deletes its
 webhook as it starts, keeping the updates that were waiting.
+
+## 9. Later: the night's writing for learners' own topics
+
+The worker can have OpenAI write, each night from 00:10 UTC, exercises set in the topics learners typed themselves
+(the README's "Writing each night for learners' own topics" says how). **It stays off until `.env` holds the key and
+the limits below**: without them the worker builds no OpenAI client and writes nothing for it, and its log says
+`the night's writing is off` with the reason.
+
+As the deploy user (`sudo -iu deploy`, then `cd ~/pocket-coach && nano .env`), add these lines:
+
+```bash
+# The OpenAI key of the content project: the night spends from it.
+COACH_OPENAI_CONTENT_KEY='sk-...'
+# The writer's limit for a night, in tokens: the large models' free pool (gpt-5.4 writes).
+COACH_NIGHT_TOKENS='250000'
+# The checks on a small model, with a limit of their own: the small models' free pool.
+COACH_AI_CHECKER_MODEL='gpt-5.4-mini'
+COACH_NIGHT_CHECK_TOKENS='2500000'
+```
+
+- `COACH_NIGHT_TOKENS` limits the writer model's calls in a night, `COACH_NIGHT_CHECK_TOKENS` the checker model's
+  (the screening of each topic and the checks of each exercise). Set each at or below what OpenAI gives the project
+  free each day for that kind of model; the OpenAI project's own spending limit stays the real stop.
+- Without `COACH_AI_CHECKER_MODEL` the checks use the writer's model, `gpt-5.4`; every call then counts against
+  `COACH_NIGHT_TOKENS` and `COACH_NIGHT_CHECK_TOKENS` is not needed. With a checker model of its own, both limits must
+  be above 0, or the night stays off.
+- Setting either limit to `0` (or removing the key) turns the night off again.
+
+Then create the containers again so that they read it:
+
+```bash
+export IMAGE="$(cat running-image)"
+docker compose up -d --force-recreate
+```
+
+The worker's log says, at each night's end, how it ended (`finished`, `budget`, `quota`, `late` or `error`) with the
+night's report, including what each pool spent: `docker compose logs --tail 200 worker`. To run tonight's night once
+by hand (it does nothing when it has ended already, or while the worker is writing it):
+`docker compose run --rm worker python -m coach.pipeline.night --allow-remote`.

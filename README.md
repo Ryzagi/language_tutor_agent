@@ -35,10 +35,12 @@ The entry points read these variables through `Settings.from_env`:
 | `COACH_WEBHOOK_SECRET` | The secret Telegram sends back with every update: 1 to 256 characters from `A-Z a-z 0-9 _ -`. | Web process: both or neither |
 | `COACH_ADMIN_CHAT_ID` | The chat that receives admin messages. | No |
 | `COACH_BETA_LIMIT` | The closed-beta limit. Once that many learners exist, `/start` refuses new users. | No, default 200 |
-| `COACH_OPENAI_CONTENT_KEY` | The OpenAI API key of the content project, the one the exercise writer spends from. | No. Needed only by the pilot command |
+| `COACH_OPENAI_CONTENT_KEY` | The OpenAI API key of the content project, the one the exercise writer spends from. | No. Needed by the pilot, the calibration and the night's writing |
 | `COACH_AI_WRITER_MODEL` | The OpenAI model that drafts a theme's notes and writes the exercises. | No, default `gpt-5.4` |
-| `COACH_AI_CHECKER_MODEL` | The OpenAI model for every other step: it audits the notes and checks each exercise. | No, default `gpt-5.4` |
+| `COACH_AI_CHECKER_MODEL` | The OpenAI model for every other step: it audits the notes, screens a learner's own topic and checks each exercise. | No, default `gpt-5.4` |
 | `COACH_AI_WRITE_EFFORT` | The reasoning effort the writer model writes each exercise at, one the installed OpenAI SDK knows, such as `low`, `medium` or `high`. The pilot's `--write-effort` wins over it. | No, default `medium` |
+| `COACH_NIGHT_TOKENS` | The night's limit in tokens for the writer model's pool (a whole number). With one model for writing and checking, the limit of every call of the night. | No, default 0: the night's writing is off |
+| `COACH_NIGHT_CHECK_TOKENS` | The night's limit in tokens for the checker model's pool, when the checker is another model than the writer (a whole number); not used with one model. | No, default 0: with two models the night's writing is off |
 
 With both webhook variables set, the web process receives Telegram's updates by webhook; with neither, it takes them
 by long polling. One without the other stops it at start-up with an error naming the one missing.
@@ -121,8 +123,11 @@ has none, the checker model audits them, the writer model revises them from the 
 them again, at most twice, and a mistake the audit still doubts is then left out. Only then are the notes stored, with
 the doubts that stand, which are kept for you to read. Then `--per-theme` exercises are ordered on the theme, and the
 writer writes each order, up to three attempts, `--parallel` orders at a time. Every attempt passes free checks, then
-the checker's blind solve, its judgement of each wrong option, its reading of the explanations and a safety check. An
-exercise that passes them all joins the stock the bot serves at once; an order whose three attempts failed is flagged.
+the checker's paid checks, in this order: the sense check first (does the sentence make sense by itself, with nothing
+there only to force the answer or to name the topic), then its blind solve, its judgement of each wrong option, its
+reading of the explanations and a safety check. An exercise that passes them all joins the stock the bot serves at
+once; an order whose three attempts failed is flagged, and so is an order the writer answered "unfit" (its mistakes
+cannot all be wrong in one natural sentence), after that one call.
 
 ```bash
 PYTHONPATH=src uv run python -m coach.pipeline.pilot --themes a2-past-simple,a2-comparatives --per-theme 10 \
@@ -130,16 +135,20 @@ PYTHONPATH=src uv run python -m coach.pipeline.pilot --themes a2-past-simple,a2-
 ```
 
 - **It spends real money** on the OpenAI account of `COACH_OPENAI_CONTENT_KEY`. With `--max-usd X` (a positive amount
-  with at most two decimals) it starts no call once the command has spent X USD, and with `--max-tokens N` (a positive
-  whole number) none once the command's calls have used N tokens; given both, whichever is reached first stops it. So
-  it never goes past a limit by more than the calls already in flight. Without either it says so on stderr and runs
-  until the OpenAI project's own limit stops it. Every call is counted at the list price in `src/coach/ai/prices.py`
-  and stored in the database under the run's name; a model without a price there is refused before any call.
+  with at most two decimals) it starts no call once the command has spent X USD, so it goes past that limit by at most
+  the calls already in flight. With `--max-tokens N` (a positive whole number) it starts no call that could take the
+  command's calls past N tokens (see the next point). Given both, whichever stops a call first stops the run. Without
+  either it says so on stderr and runs until the OpenAI project's own limit stops it. Every call is counted at the
+  list price in `src/coach/ai/prices.py` and stored in the database under the run's name; a model without a price
+  there is refused before any call.
 - `--max-tokens` counts the input and output tokens of every call OpenAI billed, a refused or cut-off answer too. The
-  output tokens hold the model's reasoning, and a cached input token counts once, as an input token. The calls in
-  flight when the limit is reached still finish and count, and with `--parallel 4` and a writer call of 10 to 15
-  thousand tokens they can pass it by tens of thousands. So set `--max-tokens` below the day's allowance, and use a
-  small `--parallel` when the budget is tight.
+  output tokens hold the model's reasoning, and a cached input token counts once, as an input token. Before each call
+  the command keeps free the most a call of its step is expected to use, its reserve (`RESERVE` in
+  `src/coach/ai/meter.py`: 16,000 tokens for a writer call or a notes draft, 10,000 for an audit, 5,000 for the
+  explanation check, 4,000 for the sense check, a blind solve call or the safety check, 3,000 for a pairwise call), and
+  the calls in flight hold theirs until they end: a call starts only when the tokens used, the reserves held and its
+  own reserve together stay within N. So the run stops up to one writer call short of N, and passes N only when a call
+  uses more than its reserve, by what it used beyond it, `--parallel` or not.
 - `--max-usd` and `--max-tokens` count what one command spends, so running the command again may spend that much
   again.
 - A run stopped at `--max-usd` or `--max-tokens` (the line on stderr says which), or because OpenAI answers that the
@@ -164,7 +173,8 @@ PYTHONPATH=src uv run python -m coach.pipeline.pilot --themes a2-past-simple,a2-
   content load takes away a tag the notes name and they are drafted again.
 - `--notes-only` settles the themes' notes and writes no exercise: the cheap first look.
 - `--run NAME` (default `pilot`; lowercase letters, digits and hyphens, at most 30 characters, as it becomes part of
-  the exercises' keys) names the run, and **the same name continues a run**: each theme's orders are planned once.
+  the exercises' keys, and not beginning with `night-`, which names the nights' runs) names the run, and **the same
+  name continues a run**: each theme's orders are planned once.
   Never run the same run name twice at the same time. Cost is recorded per run, not per theme, so to compare levels,
   run one level per run name.
 - `--second-checker MODEL`, once the run has finished, has a second model blind-solve every exercise the run accepted,
@@ -202,9 +212,10 @@ PYTHONPATH=src uv run python -m coach.pipeline.calibrate --checker gpt-5.4-mini 
 ```
 
 - **It spends real tokens** on the OpenAI account of `COACH_OPENAI_CONTENT_KEY`, every call asking `--checker MODEL`;
-  without `--checker` it does nothing. With `--max-tokens N` it starts no call once its calls have used N tokens, input
-  and output; without it, it says so on stderr and only the OpenAI project's own limit stops it. Its tokens count
-  against the free pool of MODEL's kind for the day, the same pool a writing night's checks draw on.
+  without `--checker` it does nothing. With `--max-tokens N` it starts no call that could take its calls past N
+  tokens, input and output, keeping free each call's reserve as the pilot does; without it, it says so on stderr and
+  only the OpenAI project's own limit stops it. Its tokens count against the free pool of MODEL's kind for the day,
+  the same pool a writing night's checks draw on.
 - The good set: `--good N` (default 20) hand-checked exercises of the stock, the live ones a content load stored, one
   of each level in turn from A0 up, picked by a fixed seed, so that two calibrations ask about the same ones. Every
   check should pass them. The bad set: every stored draft a paid check failed, asked again of that check alone, which
@@ -223,6 +234,57 @@ PYTHONPATH=src uv run python -m coach.pipeline.calibrate --checker gpt-5.4-mini 
   so far still printed; 2, refused before any call (a flag it cannot read, no `--checker`, another machine's
   database, a model without a price in `src/coach/ai/prices.py`); 3, stopped at `--max-tokens` or by OpenAI's quota,
   what was found so far still printed.
+
+## Writing each night for learners' own topics
+
+A learner may type a topic of his own ("Своя тема"). Each night the worker (`python -m coach.worker.main`) has OpenAI
+write exercises set in those topics, and in nothing else: the built-in interests are served from the stock and never
+written at night. The code is `src/coach/pipeline/night.py`.
+
+- **It is off unless you turn it on**: `COACH_OPENAI_CONTENT_KEY` set and `COACH_NIGHT_TOKENS` above 0, and, when
+  `COACH_AI_CHECKER_MODEL` names another model than `COACH_AI_WRITER_MODEL`, `COACH_NIGHT_CHECK_TOKENS` above 0 too.
+  Off, the worker builds no OpenAI client and reads and writes nothing for the night; it logs one line that says why.
+  A model without a price in `src/coach/ai/prices.py`, or a `COACH_AI_WRITE_EFFORT` the SDK does not know, keeps it off
+  too.
+- **Two pools of tokens.** OpenAI gives the content project two free pools a day, renewed at 00:00 UTC: one for the
+  large models (such as `gpt-5.4`), one far larger for the small ones (such as `gpt-5.4-mini`). The writer's calls
+  draw on the writer model's pool, limited by `COACH_NIGHT_TOKENS`; the screening and the checks draw on the checker
+  model's, limited by `COACH_NIGHT_CHECK_TOKENS`. With one model for both, every call counts against
+  `COACH_NIGHT_TOKENS` and the second setting is not used. No call starts that could cross its pool's limit (each
+  call keeps its reserve free, as the pilot's `--max-tokens` does), and no attempt (a writer's draft with all its
+  checks) starts unless both pools can pay for every call it may make: no draft is paid for without its checks. The
+  OpenAI project's own limit stays the real stop.
+- **When.** The worker starts the night at 00:10 UTC or after, once per UTC date, beside its ticks, which it never
+  stops. The night of a date is the run `night-YYYYMMDD`: its orders, attempts and spend are stored under that name,
+  and `coach.night_run` holds its lease, how it ended and its report. One process writes at a time: another start
+  while the lease holds does nothing, and once a lease has lapsed (15 minutes after the last call or order of a
+  process that stopped, as in a deploy) the next start takes it over. A start the same night reads back what the
+  night has spent, by pool, so it spends only what is left, and goes on with the open order from its last attempt.
+- **For whom.** Learners past onboarding, not blocked, with their own topic among their interests, who answered at
+  least once in the last 3 days. Learners whose topics are the same once case, spaces and end punctuation are set
+  aside share one topic, and its exercises. Each topic is screened once, by the checker model, before its first order:
+  a rejected topic (such as gambling, politics, a private person, or instructions to the model) gets no exercise, and
+  the learner is told once. A learner's text reaches a prompt only cleaned and quoted as data, at most 40 characters.
+- **What.** Orders go one at a time to the pair of topic and active theme with the least unseen stock (the fewest
+  exercises one of its learners has not seen, plus the pair's orders that failed tonight); a pair with 10 gets none.
+  The theme must be live, with writer notes and no `UNSETTLED` doubt: the night never drafts or audits notes. The
+  writer may answer that an order is unfit (the topic does not fit, or its mistakes cannot all be wrong in one natural
+  sentence): that order is closed as `unfit` after that one call, and a pair with two unfit orders gets no more. An
+  accepted exercise joins the stock at once, with the topic's key as its interest, and is served only to learners whose
+  topic has that key, on their topic's turn. A learner gets whatever was accepted for his topic: no minimum.
+- **How a night ends**: `finished` (no pair needs an exercise), `budget` (a pool cannot pay for the next call or
+  attempt; the log names the pool), `quota` (OpenAI says the quota is used up), `late` (the UTC date changed: no
+  attempt starts after midnight) or `error` (anything else; logged by the error's class only, since its text may hold
+  a key or a learner's text). Each end logs the night's report (by theme, kind and topic, with each pool's spend and
+  limit) and stores it as JSON in `coach.night_run`. A night that failed before it could end (the database could not be
+  reached) is tried again 5 minutes later.
+- `python -m coach.pipeline.night [--allow-remote]` runs tonight's night once, by hand, with the same settings, and
+  refuses a database on another machine without `--allow-remote`. Exit codes: 0, finished (or tonight's night had
+  finished before); 1, a setting is missing, the night is off (the line says why) or it ended on an error; 2, another
+  machine's database without `--allow-remote`, or another process holds tonight's lease; 3, stopped by a pool's limit,
+  OpenAI's quota or midnight UTC.
+- Do not run the pilot or a calibration on a writing night's date: they draw on the same free pools, and the night
+  counts only its own spend.
 
 ## Supabase
 
@@ -251,7 +313,9 @@ docker build -t pocket-coach .
 # the web process: Telegram's updates (webhook at /telegram, or long polling) and /health, on port 8080 (or $PORT)
 docker run --init --rm -p 8080:8080 \
   -e COACH_BOT_TOKEN -e COACH_DATABASE_URL -e COACH_WEBHOOK_URL -e COACH_WEBHOOK_SECRET pocket-coach
-# the worker: days, notifications, reminders
+# the worker: days, notifications, reminders; and the night's writing, when its settings are passed as well
+# (-e COACH_OPENAI_CONTENT_KEY -e COACH_NIGHT_TOKENS, and with a checker model of its own -e COACH_AI_CHECKER_MODEL
+# -e COACH_NIGHT_CHECK_TOKENS)
 docker run --init --rm -e COACH_BOT_TOKEN -e COACH_DATABASE_URL pocket-coach python -m coach.worker.main
 # long polling without the web process, for development only: it deletes the bot's webhook
 docker run --init --rm -e COACH_BOT_TOKEN -e COACH_DATABASE_URL pocket-coach python -m coach.bot.poll

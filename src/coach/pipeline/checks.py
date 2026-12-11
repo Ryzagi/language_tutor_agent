@@ -360,6 +360,7 @@ _GLOSS = "Gloss of a word above the learner's level"
 _UNSAID = "the checker did not say what is wrong"  # the detail of a fault the explanation checker left blank
 
 _ROUNDS = ("first order", "reversed order")  # the two calls of a blind solve, as a failure's detail names them
+SOLVE_CALLS = len(_ROUNDS)  # the most calls one blind solve makes
 
 
 def solve_prompt(kind: ExerciseKind, sentence: str, options: Sequence[str]) -> str:

@@ -191,15 +191,16 @@ async def build_report(
     )
 
 
-def render_text(report: Report) -> str:
-    """The report as its owner reads it in a terminal, in plain words: the writer's reasoning effort when the report
-    has it, a line for every theme, then for every kind of exercise, the failed attempts by what failed them, the
-    tokens and the cost of every step, the cost in its three parts and in all, with the line that says the costs shown
-    are an upper estimate, and the cost of one accepted exercise, for writing and checking only."""
+def render_text(report: Report, title: str = "Pilot run") -> str:
+    """The report as its owner reads it in a terminal, in plain words, under ``title`` and the run's name: the
+    writer's reasoning effort when the report has it, a line for every theme, then for every kind of exercise, the
+    failed attempts by what failed them, the tokens and the cost of every step, the cost in its three parts and in all,
+    with the line that says the costs shown are an upper estimate, and the cost of one accepted exercise, for writing
+    and checking only."""
     failures: Counter[str] = Counter()
     for line in report.themes:
         failures.update(line.failures)
-    out = [f"Pilot run {report.run}"]
+    out = [f"{title} {report.run}"]
     if report.write_effort is not None:
         out.append(f"Writer's reasoning effort in this command: {report.write_effort}")
     out.append("")

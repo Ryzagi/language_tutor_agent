@@ -472,8 +472,11 @@ def test_the_writer_is_told_of_the_sense_check_and_when_to_answer_unfit():
     [check] = [line for line in WRITE_INSTRUCTIONS.splitlines() if line.startswith("- A model reads the sentence")]
     assert "make sense by itself" in check and "force the answer" in check and "name the topic" in check
     [reply] = [line for line in section(WRITE_INSTRUCTIONS, "The reply").splitlines() if line.startswith("- unfit:")]
-    assert reply.startswith("- unfit: null, except under the interest line of a learner's own topic")
-    assert "the reason, in one line" in reply and UNFIT == "unfit"
+    # allowed for every order, for either reason its instructions name (ruled 2026-12-11)
+    assert reply.startswith("- unfit: null when you write the exercise. For any order, answer instead with the reason")
+    assert "when the topic does not fit" in reply and "the interest line of a learner's own topic" in reply
+    assert "the ordered mistakes cannot all be wrong in one natural sentence" in reply
+    assert "except" not in reply and "the reason, in one line" in reply and UNFIT == "unfit"
 
 
 @pytest.mark.parametrize("kind", list(ExerciseKind))

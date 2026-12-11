@@ -321,9 +321,9 @@ the learner's choice.
 - gloss: the one word above the learner's level with its meaning, written as word — значение: the English word, then \
 " — " (a space, "—" and a space), then its meaning in Russian, such as "shortcut — короткий путь", with no other long \
 dash; at most {LIMITS["gloss"]} characters. null when the exercise has no such word.
-- unfit: null, except under the interest line of a learner's own topic, when that line tells you to answer that the \
-topic does not fit: then the reason, in one line. Such an exercise is not used, so give its other fields as short as \
-the format allows.
+- unfit: null when you write the exercise. For any order, answer instead with the reason, in one line, when the \
+topic does not fit, as the interest line of a learner's own topic says, or when the ordered mistakes cannot all be \
+wrong in one natural sentence. Such an exercise is not used, so give its other fields as short as the format allows.
 
 ## Writing
 

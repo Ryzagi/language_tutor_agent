@@ -7,14 +7,15 @@ flagged. A refusal is a failure, never a pass: a check that cannot give a verdic
 the order's topic does not fit (``unfit``) ends the order at once, with no check: no other attempt is made."""
 
 import random
-from collections.abc import Awaitable, Callable, Collection, Sequence
+from collections.abc import Awaitable, Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass
+from types import MappingProxyType
 from typing import NamedTuple
 
-from coach.ai.api import Ai, AiRefused, Usage
+from coach.ai.api import Ai, AiRefused, Step, Usage
 from coach.content.model import ThemeInfo
 from coach.pipeline.candidate import CandidateDraft, stock_text
-from coach.pipeline.checks import Verdict, blind_solve, explanations, pairwise, safety, sense
+from coach.pipeline.checks import SOLVE_CALLS, Verdict, blind_solve, explanations, pairwise, safety, sense
 from coach.pipeline.free_checks import DUPLICATE, faults
 from coach.pipeline.orders import Order
 from coach.pipeline.writer import REFUSED, UNFIT, write
@@ -113,7 +114,13 @@ def lesson(order: Order, attempt: Attempt) -> Lesson:
     failed. That is its fault codes, which the writer's prompt gives with their advice, followed for a ``DUPLICATE``
     by the exercise in stock it repeats, as written after ``IN_STOCK``, so that the writer knows what to move away
     from; or a line naming the check that failed and its detail. ``fulfil`` tells it between attempts, and the pilot
-    tells it to the first attempt of an order continued from its last stored attempt, so that the two never differ."""
+    and the night tell it to the first attempt of an order continued from its last stored attempt, so that the two
+    never differ.
+
+    Raises ValueError for an attempt the writer answered ``UNFIT``: that answer ends its order, which is closed and
+    never continued, so no writer is ever told a bare "unfit"."""
+    if attempt.faults == (UNFIT,):
+        raise ValueError("an attempt answered unfit ends its order: there is no next attempt to tell about it")
     if attempt.faults:
         named: tuple[str, ...] = ()
         if DUPLICATE in attempt.faults and attempt.draft is not None:
@@ -159,6 +166,22 @@ async def _attempt(
     if claim is not None and not claim(draft):
         return Attempt(number, draft, (DUPLICATE,), tuple(verdicts), usage, False)
     return Attempt(number, draft, (), tuple(verdicts), usage, True)
+
+
+def attempt_calls(order: Order) -> Mapping[Step, int]:
+    """The most AI calls one attempt at ``order`` makes, by step: the writer's, then every paid check's, each check
+    running to its end: the sense check, the blind solve's two, one pairwise call for each wrong option, the
+    explanation check and the safety check. What an attempt may cost is their reserves together."""
+    return MappingProxyType(
+        {
+            Step.WRITE: 1,
+            Step.SENSE: 1,
+            Step.SOLVE: SOLVE_CALLS,
+            Step.PAIRWISE: order.options - 1,
+            Step.EXPLAIN: 1,
+            Step.SAFETY: 1,
+        }
+    )
 
 
 def _paid_checks(

@@ -43,7 +43,7 @@ from typing import Any
 from psycopg.conninfo import conninfo_to_dict
 
 from coach.ai.api import Ai, AiError, AiOutOfQuota, AiRefused, Step
-from coach.ai.meter import BudgetReached, Meter, Spend
+from coach.ai.meter import RESERVE, TOKENS, USD, BudgetReached, Meter, Spend
 from coach.ai.openai_client import EFFORT, EFFORTS, OpenAiClient
 from coach.ai.prices import PRICES
 from coach.content.load import LOCAL_HOSTS
@@ -55,10 +55,11 @@ from coach.pipeline.orders import plan_orders
 from coach.pipeline.report import build_report, render_text, to_json
 from coach.pipeline.run import Attempt, Lesson, fulfil, lesson
 from coach.pipeline.settle import AUDIT_REFUSED, UNSETTLED, Settled, settle_notes
-from coach.pipeline.writer import REFUSED, notes_serving
+from coach.pipeline.writer import REFUSED, UNFIT, notes_serving
 from coach.settings import Settings, SettingsError, read_env_file
 from coach.store.content import get_exercise, load_content
 from coach.store.db import Pool, open_pool
+from coach.store.night import NIGHT_PREFIX
 from coach.store.notes import NotesError, audit_pending, store_settled, usable_tags
 from coach.store.pipeline import (
     OWN_STEPS,
@@ -107,9 +108,12 @@ _RUN_NAME = re.compile(r"[a-z0-9-]{1,30}")
 
 def check_run_name(run: str) -> str:
     """``run`` when it can name a run: 1 to 30 lowercase letters, digits and hyphens, since it becomes part of the key
-    of every exercise the run stores (``ai-<run>-<order id>``). Raises PlanError for any other name."""
+    of every exercise the run stores (``ai-<run>-<order id>``), and not beginning with ``NIGHT_PREFIX``, since the
+    nights' runs are named so and read their spend back by name. Raises PlanError for any other name."""
     if _RUN_NAME.fullmatch(run) is None:
         raise PlanError(f"a run's name is 1 to 30 lowercase letters, digits and hyphens, not {run!r}")
+    if run.startswith(NIGHT_PREFIX):
+        raise PlanError(f"a run's name may not begin with {NIGHT_PREFIX!r}, which names the nights' runs: {run!r}")
     return run
 
 
@@ -150,7 +154,9 @@ async def run_pilot(pool: Pool, ai: Ai, plan: PilotPlan, clock: Callable[[], dat
     5. Writing. Every open order of the theme is fulfilled, at most ``parallel`` at a time, its attempts numbered on
        from those it has had, each stored as it ends (see ``_Writing``). An order continued from a stored attempt
        starts from that attempt's ``lesson``. An open order its theme's notes cannot serve (they were drafted or
-       settled again since it was planned) is closed as flagged without a call.
+       settled again since it was planned), and one whose last stored attempt is the writer's ``UNFIT`` (which an
+       order is closed with, so only an order stored before that rule can be open after it), are closed as flagged
+       without a call.
 
     ``BudgetReached`` or ``AiOutOfQuota`` ends the run quietly: no new order starts, the orders in flight finish or
     meet the same stop, what they finish is stored, and the first stop seen names the result. Any other exception ends
@@ -344,7 +350,8 @@ class _Writing:
     passed every check is claimed, its key looked up and taken in one step no other order can come between; when
     another order took it while this one was being checked, the attempt fails on ``duplicate``, is stored as any failed
     attempt is, and the order goes on to its next attempt. An order whose attempts have all failed is closed as
-    flagged.
+    flagged. An attempt the writer answered ``UNFIT`` is stored in one transaction with the order's closing as
+    flagged, so that an unfit order is never continued.
 
     Each order's writer is shown the theme's exercises of the order's kind as written (``stock_text``), the newest
     first, those accepted earlier in this run being the newest, at most ``AVOID_MOST`` of them."""
@@ -419,7 +426,13 @@ class _Writing:
                 logging.WARNING, self.theme_id, "order %d closed as flagged without a call: %s", stored.id, unserved
             )
             return
-        told = await self._last_lesson(stored)
+        last = await self._last_attempt(stored)
+        if last is not None and last.faults == (UNFIT,):
+            async with pilot.pool.connection() as conn:
+                await close_order(conn, stored.id, None)
+            pilot.say(logging.INFO, self.theme_id, "order %d, answered unfit, closed as flagged", stored.id)
+            return
+        told = Lesson((), None) if last is None else lesson(stored.order, last)
         result = await fulfil(
             pilot.ai,
             stored.order,
@@ -433,20 +446,20 @@ class _Writing:
             claim=partial(self._claim, stored),
             on_attempt=partial(self._store, stored),
         )
-        if result.draft is None:
+        if result.unfit:  # closed with its attempt
+            pilot.say(logging.INFO, self.theme_id, "order %d flagged: the writer answered unfit", stored.id)
+        elif result.draft is None:
             async with pilot.pool.connection() as conn:
                 await close_order(conn, stored.id, None)
             had = stored.attempts + len(result.attempts)
             pilot.say(logging.INFO, self.theme_id, "order %d flagged after %d failed attempts", stored.id, had)
 
-    async def _last_lesson(self, stored: StoredOrder) -> Lesson:
-        """What the first writer of ``stored`` is told: the ``lesson`` of its last stored attempt, nothing when it had
-        none."""
-        last = None
-        if stored.attempts:
-            async with self.pilot.pool.connection() as conn:
-                last = await last_attempt(conn, stored.id)
-        return Lesson((), None) if last is None else lesson(stored.order, last)
+    async def _last_attempt(self, stored: StoredOrder) -> Attempt | None:
+        """The last stored attempt of ``stored``, whose ``lesson`` its first writer is told; None when it had none."""
+        if not stored.attempts:
+            return None
+        async with self.pilot.pool.connection() as conn:
+            return await last_attempt(conn, stored.id)
 
     def _claim(self, stored: StoredOrder, draft: CandidateDraft) -> bool:
         """Take the exercise of ``draft``, a draft of ``stored`` that passed every check, for this order: False when
@@ -465,6 +478,11 @@ class _Writing:
     async def _store(self, stored: StoredOrder, attempt: Attempt) -> None:
         """Store ``attempt`` at its order, and with an accepted one what becomes of it (see the class)."""
         pilot, now = self.pilot, self.pilot.clock()
+        if attempt.faults == (UNFIT,):
+            async with pilot.pool.connection() as conn, conn.transaction():
+                await record_attempt(conn, stored.id, attempt, now)
+                await close_order(conn, stored.id, None)
+            return
         if not attempt.accepted:
             async with pilot.pool.connection() as conn:
                 await record_attempt(conn, stored.id, attempt, now)
@@ -594,11 +612,13 @@ class _Limits:
         )
 
     def reached(self, *meters: Meter) -> list[str]:
-        """Each limit the calls ``meters`` counted have reached together, named as the command's line names it."""
+        """Each of these limits that refused a call of ``meters``, named as the command's line names it: the limit in
+        tokens refuses a call before it could be crossed, so it may stop the command short of the tokens it names."""
+        refused = set().union(*(meter.refused for meter in meters))
         named = []
-        if self.usd is not None and sum((meter.spent for meter in meters), Decimal(0)) >= self.usd:
+        if self.usd is not None and USD in refused:
             named.append(f"the limit of {self.usd} USD that --max-usd set")
-        if self.tokens is not None and sum(meter.tokens for meter in meters) >= self.tokens:
+        if self.tokens is not None and TOKENS in refused:
             named.append(f"the limit of {self.tokens} tokens that --max-tokens set")
         return named
 
@@ -619,7 +639,8 @@ async def _command(
 
     Each phase asks through a client of its own, built by ``make`` with the writer's effort ``write_effort``, and
     behind a ``Meter`` that stores every spend under the run's name, each in its own short transaction: the report's
-    totals, the second checker's cost and its guard against a model of the run all read it. The second checker's meter
+    totals, the second checker's cost and its guard against a model of the run all read it. Each meter keeps
+    ``RESERVE`` free under the limit in tokens, so it starts no call that could cross it. The second checker's meter
     has what the run left of each limit. The clients and the pool are closed on every way out."""
     async with AsyncExitStack() as stack:
         pool = await open_pool(settings.database_url)
@@ -642,7 +663,7 @@ async def _command(
         def metered(writer_model: str, checker_model: str, caps: _Limits) -> Meter:
             built = make(key, writer_model=writer_model, checker_model=checker_model, write_effort=write_effort)
             stack.push_async_callback(_close, built)
-            return Meter(built, caps.usd, record, caps.tokens)
+            return Meter(built, caps.usd, record, caps.tokens, reserve=RESERVE)
 
         meter = metered(settings.ai_writer_model, settings.ai_checker_model, limits)
         try:
@@ -722,7 +743,7 @@ def _parser() -> argparse.ArgumentParser:
         "--max-tokens",
         type=_tokens,
         metavar="N",
-        help="stop once this command's calls have used N tokens, input and output (default: no limit)",
+        help="start no call that could take this command's calls past N tokens, input and output (default: no limit)",
     )
     parser.add_argument(
         "--run",

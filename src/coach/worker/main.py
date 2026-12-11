@@ -1,5 +1,7 @@
 """The worker: a tick every 20 seconds, each queueing the learners' notifications in the outbox, which the web process
-drains. A tick that failed is logged and the next one runs as usual.
+drains. A tick that failed is logged and the next one runs as usual. After each tick the night's writing is poked
+(``coach.pipeline.night``): from 00:10 UTC it writes, once a night, exercises for the learners' own topics, beside the
+ticks, which it never stops; it is off unless its settings turn it on.
 
 Run with ``PYTHONPATH=src python -m coach.worker.main``; the settings come from the environment over ``.env``."""
 
@@ -10,14 +12,17 @@ from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
+from coach.pipeline.night import NightStarter, night_starter
 from coach.settings import Settings, read_env_file
 from coach.store.content import ContentCache
-from coach.store.db import open_pool
+from coach.store.db import Pool, open_pool
 from coach.worker.tick import tick
 
 log = logging.getLogger(__name__)
 
 TICK_EVERY_SECONDS = 20
+
+NightFactory = Callable[[Settings, Pool, Callable[[], datetime]], NightStarter | None]
 
 
 async def run(
@@ -26,11 +31,16 @@ async def run(
     clock: Callable[[], datetime],
     sleep: Callable[[float], Awaitable[None]],
     ticks: int | None = None,
+    night: NightFactory = night_starter,
 ) -> None:
-    """Tick at ``clock()`` every ``TICK_EVERY_SECONDS``; after ``ticks`` ticks when given, else for ever."""
+    """Tick at ``clock()`` every ``TICK_EVERY_SECONDS``; after ``ticks`` ticks when given, else for ever. ``night``
+    builds the night's starter from the settings, the pool and the clock, or gives None when the night is off; the
+    starter is poked at ``clock()`` after every tick, and closed, with any night it is running, on the way out."""
     pool = await open_pool(settings.database_url)
     contents = ContentCache()
+    starter: NightStarter | None = None
     try:
+        starter = night(settings, pool, clock)
         done = 0
         while True:
             try:
@@ -39,12 +49,18 @@ async def run(
                 log.exception("the tick failed")
             else:
                 log.info("tick: %s", stats)
+            if starter is not None:
+                starter.poke(clock())
             done += 1
             if ticks is not None and done >= ticks:
                 return
             await sleep(TICK_EVERY_SECONDS)
     finally:
-        await pool.close()
+        try:
+            if starter is not None:
+                await starter.aclose()
+        finally:
+            await pool.close()
 
 
 if __name__ == "__main__":

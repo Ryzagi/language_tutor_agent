@@ -34,6 +34,7 @@ from coach.engine.levels import Level
 from coach.engine.notebook import Notebook
 from coach.engine.schedule import next_notification
 from coach.engine.session import new_notebook
+from coach.pipeline import night
 from coach.settings import Settings
 from coach.store import outbox
 from coach.store.content import ContentCache, load_content, replace_content
@@ -46,6 +47,23 @@ MIGRATIONS = Path(__file__).resolve().parents[2] / "supabase" / "migrations"
 TEMPLATE = "coach_template"
 FIXTURE_PER_THEME = 12
 R = TypeVar("R")
+
+
+@pytest.fixture(autouse=True)
+def no_real_night_client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+    """The worker's night builds its OpenAI client through ``night.OpenAiClient``: in every shell test, building it
+    raises and fails the test, even when the night catches what it raised, and the night's command has no ``.env`` to
+    read, whatever the settings say."""
+    built: list[str] = []
+
+    def no_real_client(*args: Any, **kwargs: Any) -> Any:
+        built.append("OpenAiClient")
+        raise AssertionError("a test built the real OpenAI client")
+
+    monkeypatch.setattr(night, "OpenAiClient", no_real_client)
+    monkeypatch.setattr(night, "ENV_FILE", tmp_path / "absent" / ".env")
+    yield
+    assert not built, "a test built the real OpenAI client"
 
 
 def admin(cluster: devdb.Cluster, statement: str) -> None:

@@ -34,7 +34,7 @@ from typing import Any
 from psycopg.conninfo import conninfo_to_dict
 
 from coach.ai.api import Ai, AiError, AiOutOfQuota, AiRefused, Usage
-from coach.ai.meter import BudgetReached, Meter, Spend
+from coach.ai.meter import RESERVE, BudgetReached, Meter, Spend
 from coach.ai.openai_client import OpenAiClient
 from coach.ai.prices import PRICES
 from coach.content.load import LOCAL_HOSTS
@@ -426,8 +426,9 @@ def main(argv: list[str], *, env: Mapping[str, str] | None = None, client: Calla
 
 
 async def _command(dsn: str, key: str, make: Callable[..., Ai], model: str, good: int, max_tokens: int | None) -> int:
-    """Read the two sets, ask the model about them behind a ``Meter`` that stores each call's spend under ``RUN``,
-    print what it found and return the exit code. The client and the pool are closed on every way out."""
+    """Read the two sets, ask the model about them behind a ``Meter`` that stores each call's spend under ``RUN`` and
+    keeps ``RESERVE`` free under ``max_tokens``, so that it starts no call that could cross it; print what it found
+    and return the exit code. The client and the pool are closed on every way out."""
     pool = await open_pool(dsn)
     try:
         async with pool.connection() as conn:
@@ -435,7 +436,7 @@ async def _command(dsn: str, key: str, make: Callable[..., Ai], model: str, good
             items = await labelled_sets(conn, good)
         built = make(key, writer_model=model, checker_model=model)
         try:
-            meter = Meter(built, None, _recorder(pool), max_tokens)
+            meter = Meter(built, None, _recorder(pool), max_tokens, reserve=RESERVE)
             calibration = await calibrate(meter, items, content, model)
         finally:
             aclose = getattr(built, "aclose", None)
@@ -483,7 +484,7 @@ def _parser() -> argparse.ArgumentParser:
         "--max-tokens",
         type=_tokens,
         metavar="N",
-        help="start no call once the calls have used N tokens, input and output (default: no limit)",
+        help="start no call that could take the calls past N tokens, input and output (default: no limit)",
     )
     parser.add_argument("--allow-remote", action="store_true", help="allow a database host other than this machine")
     return parser

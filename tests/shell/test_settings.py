@@ -20,6 +20,8 @@ def test_every_value_is_read_from_the_mapping_given():
         "COACH_AI_WRITER_MODEL": "writer-x",
         "COACH_AI_CHECKER_MODEL": "checker-y",
         "COACH_AI_WRITE_EFFORT": "low",
+        "COACH_NIGHT_TOKENS": "250000",
+        "COACH_NIGHT_CHECK_TOKENS": "2500000",
     }
     assert Settings.from_env(env) == Settings(
         TOKEN,
@@ -32,11 +34,27 @@ def test_every_value_is_read_from_the_mapping_given():
         ai_writer_model="writer-x",
         ai_checker_model="checker-y",
         ai_write_effort="low",
+        night_tokens=250_000,
+        night_check_tokens=2_500_000,
     )
 
 
 def test_the_optional_values_have_defaults():
     assert Settings.from_env(GOOD) == Settings(TOKEN, SESSION_POOLER, None, None, None, 200)  # beta limit 200
+
+
+@pytest.mark.parametrize("value", [None, ""])  # an empty value counts as unset
+def test_the_night_has_no_tokens_by_default(value):
+    names = ("COACH_NIGHT_TOKENS", "COACH_NIGHT_CHECK_TOKENS")
+    settings = Settings.from_env({**GOOD, **({} if value is None else dict.fromkeys(names, value))})
+    assert (settings.night_tokens, settings.night_check_tokens) == (0, 0)
+
+
+@pytest.mark.parametrize("name", ["COACH_NIGHT_TOKENS", "COACH_NIGHT_CHECK_TOKENS"])
+@pytest.mark.parametrize("value", ["-1", "250k", "1.5"])
+def test_a_night_limit_that_is_not_a_whole_number_of_0_or_more_is_named(name, value):
+    with pytest.raises(SettingsError, match=name):
+        Settings.from_env({**GOOD, name: value})
 
 
 @pytest.mark.parametrize("value", [None, ""])  # an empty value counts as unset
