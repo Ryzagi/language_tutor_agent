@@ -2,6 +2,72 @@
  "exercises": [
   {
    "theme": "a1-people-suffixes",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "My sister is a bus driver, and her husband is ___. He works from home.",
+   "full": "My sister is a bus driver, and her husband is a programmer. He works from home.",
+   "options": [
+    {
+     "text": "a programmist",
+     "right": false,
+     "tag": "russian-person-ending",
+     "ru": "Programmist — это русское «программист» с английским звуком. По-английски — programmer.",
+     "en": "Programmist is Russian «программист» made to sound English. The English word is programmer."
+    },
+    {
+     "text": "a programmer",
+     "right": true,
+     "tag": null,
+     "ru": "Программист — programmer: program + -er. Перед профессией мужа нужен a, как в a bus driver.",
+     "en": "A programmer writes programs: program + -er. Her husband's job needs a, as in a bus driver."
+    },
+    {
+     "text": "programmer",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Пропущен a: her husband is a programmer. Перед профессией одного человека он обязателен.",
+     "en": "The a is missing: her husband is a programmer. One person's job always takes it."
+    }
+   ],
+   "translation_ru": "Моя сестра — водитель автобуса, а её муж — программист. Он работает из дома.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-people-suffixes",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "\"Your dad has three guitars! Is he ___?\" \"No, he's a teacher. Music is his hobby.\"",
+   "full": "\"Your dad has three guitars! Is he a musician?\" \"No, he's a teacher. Music is his hobby.\"",
+   "options": [
+    {
+     "text": "a musician",
+     "right": true,
+     "tag": null,
+     "ru": "Музыкант — musician: music + -ian. В вопросе тоже нужен a: Is he a musician?",
+     "en": "A person who plays music is a musician: music + -ian. The question needs a too."
+    },
+    {
+     "text": "a musicant",
+     "right": false,
+     "tag": "russian-person-ending",
+     "ru": "Musicant — это русское «музыкант». В английском окончание -ian: musician.",
+     "en": "Musicant is Russian «музыкант». The English ending is -ian: musician."
+    },
+    {
+     "text": "musician",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Без a вопрос о профессии не строят: Is he a musician?",
+     "en": "A question about a job does not go without a: Is he a musician?"
+    }
+   ],
+   "translation_ru": "— У твоего папы три гитары! Он музыкант? — Нет, он учитель. Музыка — его хобби.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-people-suffixes",
    "kind": "fill_gap",
    "interest": "general",
    "contrast": true,
@@ -31,270 +97,6 @@
     }
    ],
    "translation_ru": "Дедушкины блины самые вкусные. Он отличный повар!",
-   "gloss": null
-  },
-  {
-   "theme": "a1-people-suffixes",
-   "kind": "pick_word",
-   "interest": "general",
-   "contrast": true,
-   "sentence": "Is your uncle ___? His fish soup is amazing!",
-   "full": "Is your uncle a cook? His fish soup is amazing!",
-   "options": [
-    {
-     "text": "cook",
-     "right": false,
-     "tag": "no-article",
-     "ru": "В вопросе о профессии одного человека a тоже нужен: Is your uncle a cook?",
-     "en": "A question about one person's job needs a too: Is your uncle a cook?"
-    },
-    {
-     "text": "a cooker",
-     "right": false,
-     "tag": "er-overused",
-     "ru": "Cooker с -er — это не повар, а плита. Повар — cook, без окончания.",
-     "en": "Cooker with -er is not a person but a stove. The person is a cook, with no ending."
-    },
-    {
-     "text": "a cook",
-     "right": true,
-     "tag": null,
-     "ru": "Повар по-английски cook: у этого слова нет окончания. Перед ним a, ведь дядя один.",
-     "en": "The word is just cook, with no ending, and a goes before it: the uncle is one person."
-    }
-   ],
-   "translation_ru": "Твой дядя повар? Его рыбный суп просто потрясающий!",
-   "gloss": null
-  },
-  {
-   "theme": "a1-people-suffixes",
-   "kind": "fill_gap",
-   "interest": "interviews",
-   "contrast": true,
-   "sentence": "I'm ___, and I'd like to work in your café.",
-   "full": "I'm a cook, and I'd like to work in your café.",
-   "options": [
-    {
-     "text": "a cook",
-     "right": true,
-     "tag": null,
-     "ru": "О своей работе говорят I'm a cook: слово cook без окончания и a перед ним.",
-     "en": "To name your job, say I'm a cook: cook with no ending, and a before it."
-    },
-    {
-     "text": "cook",
-     "right": false,
-     "tag": "no-article",
-     "ru": "После I'm профессия идёт с a: I'm a cook. По-русски «Я повар» без артикля, отсюда ошибка.",
-     "en": "After I'm, a job comes with a: I'm a cook. Russian says «Я повар» with no article, hence the slip."
-    },
-    {
-     "text": "a cooker",
-     "right": false,
-     "tag": "er-overused",
-     "ru": "-er здесь лишнее: a cooker — это кухонная плита. Повар — a cook.",
-     "en": "The -er is wrong here: a cooker is a kitchen stove. The person is a cook."
-    }
-   ],
-   "translation_ru": "Я повар, и я хотел бы работать в вашем кафе.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-people-suffixes",
-   "kind": "fill_gap",
-   "interest": "general",
-   "contrast": true,
-   "sentence": "Mila takes photos at weddings. She is ___.",
-   "full": "Mila takes photos at weddings. She is a photographer.",
-   "options": [
-    {
-     "text": "a photograph",
-     "right": false,
-     "tag": "russian-person-ending",
-     "ru": "A photograph — это сам снимок. Русское «фотограф» звучит так же, но человек — photographer, с -er.",
-     "en": "A photograph is the picture itself. It sounds like Russian «фотограф», but the person is a photographer, with -er."
-    },
-    {
-     "text": "photographer",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Мила одна, и перед её профессией нужен a: She is a photographer.",
-     "en": "Mila is one person, so her job needs a: She is a photographer."
-    },
-    {
-     "text": "a photographer",
-     "right": true,
-     "tag": null,
-     "ru": "Кто фотографирует, тот photographer: photograph + -er. И a перед профессией.",
-     "en": "Someone who takes photos is a photographer: photograph + -er, with a before the job."
-    }
-   ],
-   "translation_ru": "Мила фотографирует на свадьбах. Она фотограф.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-people-suffixes",
-   "kind": "pick_word",
-   "interest": "general",
-   "contrast": false,
-   "sentence": "My brother is ___. He works from home.",
-   "full": "My brother is a programmer. He works from home.",
-   "options": [
-    {
-     "text": "a programmist",
-     "right": false,
-     "tag": "russian-person-ending",
-     "ru": "Programmist — это русское «программист» с английским звуком. По-английски — programmer.",
-     "en": "Programmist is Russian «программист» made to sound English. The English word is programmer."
-    },
-    {
-     "text": "a programmer",
-     "right": true,
-     "tag": null,
-     "ru": "Программист — programmer: program + -er. Перед профессией брата нужен a.",
-     "en": "A programmer writes programs: program + -er. Your brother's job needs a in front."
-    },
-    {
-     "text": "programmer",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Пропущен a: My brother is a programmer. Перед профессией одного человека он обязателен.",
-     "en": "The a is missing: My brother is a programmer. One person's job always takes it."
-    }
-   ],
-   "translation_ru": "Мой брат программист. Он работает из дома.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-people-suffixes",
-   "kind": "fill_gap",
-   "interest": "general",
-   "contrast": false,
-   "sentence": "Your dad has three guitars! Is he ___?",
-   "full": "Your dad has three guitars! Is he a musician?",
-   "options": [
-    {
-     "text": "a musician",
-     "right": true,
-     "tag": null,
-     "ru": "Музыкант — musician: music + -ian. В вопросе тоже нужен a: Is he a musician?",
-     "en": "A person who plays music is a musician: music + -ian. The question needs a too."
-    },
-    {
-     "text": "a musicant",
-     "right": false,
-     "tag": "russian-person-ending",
-     "ru": "Musicant — это русское «музыкант». В английском окончание -ian: musician.",
-     "en": "Musicant is Russian «музыкант». The English ending is -ian: musician."
-    },
-    {
-     "text": "musician",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Без a вопрос о профессии не строят: Is he a musician?",
-     "en": "A question about a job does not go without a: Is he a musician?"
-    }
-   ],
-   "translation_ru": "У твоего папы три гитары! Он музыкант?",
-   "gloss": null
-  },
-  {
-   "theme": "a1-people-suffixes",
-   "kind": "pick_word",
-   "interest": "general",
-   "contrast": false,
-   "sentence": "Her mum is an actor, and her dad is ___. They're on TV a lot!",
-   "full": "Her mum is an actor, and her dad is a politician. They're on TV a lot!",
-   "options": [
-    {
-     "text": "politician",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Как и an actor, эта профессия идёт с артиклем: her dad is a politician.",
-     "en": "Like an actor, this job needs an article: her dad is a politician."
-    },
-    {
-     "text": "a politic",
-     "right": false,
-     "tag": "russian-person-ending",
-     "ru": "Politic не называет человека: это русское «политик» без английского окончания. Нужно politician.",
-     "en": "Politic does not name a person: it is Russian «политик» without the English ending. Say politician."
-    },
-    {
-     "text": "a politician",
-     "right": true,
-     "tag": null,
-     "ru": "Политик — politician, слово с окончанием -ian. Перед ним артикль a, как перед actor артикль an.",
-     "en": "A person in politics is a politician, a word with -ian. It takes the article a, just as actor takes an."
-    }
-   ],
-   "translation_ru": "Её мама актриса, а папа политик. Их часто показывают по телевизору!",
-   "gloss": null
-  },
-  {
-   "theme": "a1-people-suffixes",
-   "kind": "fill_gap",
-   "interest": "general",
-   "contrast": false,
-   "sentence": "Mr Orlov is ___ in our town. He wants a new park by the river.",
-   "full": "Mr Orlov is a politician in our town. He wants a new park by the river.",
-   "options": [
-    {
-     "text": "a politic",
-     "right": false,
-     "tag": "russian-person-ending",
-     "ru": "Русское «политик» по-английски не politic, а politician, с -ian.",
-     "en": "Russian «политик» is not politic in English but politician, with -ian."
-    },
-    {
-     "text": "a politician",
-     "right": true,
-     "tag": null,
-     "ru": "Politician — человек в политике: окончание -ian, как в musician. И a перед ним.",
-     "en": "A politician works in politics: the ending is -ian, as in musician, with a in front."
-    },
-    {
-     "text": "politician",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Мистер Орлов один, поэтому a politician: с a.",
-     "en": "Mr Orlov is one person, so it is a politician, with a."
-    }
-   ],
-   "translation_ru": "Господин Орлов — политик в нашем городе. Он хочет новый парк у реки.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-people-suffixes",
-   "kind": "pick_word",
-   "interest": "general",
-   "contrast": false,
-   "sentence": "I'm ___, and my camera is always in my bag.",
-   "full": "I'm a photographer, and my camera is always in my bag.",
-   "options": [
-    {
-     "text": "a photographer",
-     "right": true,
-     "tag": null,
-     "ru": "Фотограф — photographer, с -er. После I'm перед профессией нужен a.",
-     "en": "Photographer ends in -er. After I'm, a job takes a: I'm a photographer."
-    },
-    {
-     "text": "photographer",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Пропущен a: I'm a photographer. Профессия одного человека без a не стоит.",
-     "en": "The a is missing: I'm a photographer. One person's job does not stand without it."
-    },
-    {
-     "text": "a photograph",
-     "right": false,
-     "tag": "russian-person-ending",
-     "ru": "A photograph — это фотография, а не человек. «Фотограф» — photographer.",
-     "en": "A photograph is a picture, not a person. Russian «фотограф» is photographer."
-    }
-   ],
-   "translation_ru": "Я фотограф, и фотоаппарат всегда у меня в сумке.",
    "gloss": null
   },
   {
@@ -335,6 +137,105 @@
    "kind": "pick_word",
    "interest": "general",
    "contrast": false,
+   "sentence": "Her mum is an actor, and her dad is ___. They're on TV a lot!",
+   "full": "Her mum is an actor, and her dad is a politician. They're on TV a lot!",
+   "options": [
+    {
+     "text": "politician",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Как и an actor, эта профессия идёт с артиклем: her dad is a politician.",
+     "en": "Like an actor, this job needs an article: her dad is a politician."
+    },
+    {
+     "text": "a politic",
+     "right": false,
+     "tag": "russian-person-ending",
+     "ru": "Politic не называет человека: это русское «политик» без английского окончания. Нужно politician.",
+     "en": "Politic does not name a person: it is Russian «политик» without the English ending. Say politician."
+    },
+    {
+     "text": "a politician",
+     "right": true,
+     "tag": null,
+     "ru": "Политик — politician, слово с окончанием -ian. Перед ним артикль a, как перед actor артикль an.",
+     "en": "A person in politics is a politician, a word with -ian. It takes the article a, just as actor takes an."
+    }
+   ],
+   "translation_ru": "Её мама актриса, а папа политик. Их часто показывают по телевизору!",
+   "gloss": null
+  },
+  {
+   "theme": "a1-people-suffixes",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "\"Who's the guy with the guitar in your photo?\" \"My cousin Tim. He's ___.\"",
+   "full": "\"Who's the guy with the guitar in your photo?\" \"My cousin Tim. He's a musician.\"",
+   "options": [
+    {
+     "text": "a musician",
+     "right": true,
+     "tag": null,
+     "ru": "Музыкант — musician, с -ian от music. Тим один, поэтому a.",
+     "en": "A musician is music + -ian. Tim is one person, so a."
+    },
+    {
+     "text": "musician",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Пропущен a: He's a musician. Перед профессией одного человека он нужен.",
+     "en": "The a is missing: He's a musician. One person's job needs it."
+    },
+    {
+     "text": "a musicant",
+     "right": false,
+     "tag": "russian-person-ending",
+     "ru": "Musicant — это русское «музыкант». По-английски — musician.",
+     "en": "Musicant is Russian «музыкант». In English it is musician."
+    }
+   ],
+   "translation_ru": "— Кто этот парень с гитарой на твоём фото? — Мой двоюродный брат Тим. Он музыкант.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-people-suffixes",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "I'm ___, not an artist! I can't draw your logo.",
+   "full": "I'm a programmer, not an artist! I can't draw your logo.",
+   "options": [
+    {
+     "text": "programmer",
+     "right": false,
+     "tag": "no-article",
+     "ru": "После I'm перед профессией ставят a: I'm a programmer.",
+     "en": "After I'm, a job takes a: I'm a programmer."
+    },
+    {
+     "text": "a programmer",
+     "right": true,
+     "tag": null,
+     "ru": "Программист — programmer, с -er от program. После I'm нужен a.",
+     "en": "Programmer is program + -er. After I'm, use a."
+    },
+    {
+     "text": "a programmist",
+     "right": false,
+     "tag": "russian-person-ending",
+     "ru": "Programmist — это «программист» по-русски. Английское слово — programmer, с -er.",
+     "en": "Programmist is the Russian word «программист». The English one is programmer, with -er."
+    }
+   ],
+   "translation_ru": "Я программист, а не художник! Я не могу нарисовать твой логотип.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-people-suffixes",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": false,
    "sentence": "\"Why is your brother so big?\" \"He's ___!\"",
    "full": "\"Why is your brother so big?\" \"He's a hockey player!\"",
    "options": [
@@ -367,165 +268,33 @@
    "theme": "a1-people-suffixes",
    "kind": "fill_gap",
    "interest": "general",
-   "contrast": false,
-   "sentence": "Vera wants to play at Wimbledon one day. She's ___.",
-   "full": "Vera wants to play at Wimbledon one day. She's a tennis player.",
+   "contrast": true,
+   "sentence": "\"Is Mila an artist?\" \"No, she's ___. She takes photos at weddings.\"",
+   "full": "\"Is Mila an artist?\" \"No, she's a photographer. She takes photos at weddings.\"",
    "options": [
     {
-     "text": "a tennis player",
-     "right": true,
-     "tag": null,
-     "ru": "Теннисистка — tennis player, «игрок в теннис». Перед ним a.",
-     "en": "Someone who plays tennis is a tennis player, with a."
-    },
-    {
-     "text": "a tennisist",
+     "text": "a photograph",
      "right": false,
      "tag": "russian-person-ending",
-     "ru": "Tennisist — это русское «теннисист». По-английски — tennis player.",
-     "en": "Tennisist is Russian «теннисист». In English it is tennis player."
+     "ru": "A photograph — это сам снимок. Русское «фотограф» звучит так же, но человек — photographer, с -er.",
+     "en": "A photograph is the picture itself. It sounds like Russian «фотограф», but the person is a photographer, with -er."
     },
     {
-     "text": "tennis player",
+     "text": "photographer",
      "right": false,
      "tag": "no-article",
-     "ru": "Вера одна, поэтому a tennis player, с a.",
-     "en": "Vera is one person, so it is a tennis player, with a."
-    }
-   ],
-   "translation_ru": "Вера хочет когда-нибудь сыграть на Уимблдоне. Она теннисистка.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-people-suffixes",
-   "kind": "pick_word",
-   "interest": "general",
-   "contrast": false,
-   "sentence": "My neighbour is ___. He plays the drums every evening!",
-   "full": "My neighbour is a musician. He plays the drums every evening!",
-   "options": [
-    {
-     "text": "musician",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Сосед — один человек, и перед его занятием нужен a: a musician.",
-     "en": "The neighbour is one person, and his job needs a: a musician."
+     "ru": "Мила одна, и перед её профессией нужен a: she's a photographer.",
+     "en": "Mila is one person, so her job needs a: she's a photographer."
     },
     {
-     "text": "a musicant",
-     "right": false,
-     "tag": "russian-person-ending",
-     "ru": "Musicant пришло из русского «музыкант». Английское слово кончается на -ian: musician.",
-     "en": "Musicant comes from Russian «музыкант». The English word ends in -ian: musician."
-    },
-    {
-     "text": "a musician",
+     "text": "a photographer",
      "right": true,
      "tag": null,
-     "ru": "Кто играет музыку, тот musician: music + -ian. И a перед ним.",
-     "en": "Someone who plays music is a musician: music + -ian, with a."
+     "ru": "Кто фотографирует, тот photographer: photograph + -er. И a перед профессией.",
+     "en": "Someone who takes photos is a photographer: photograph + -er, with a before the job."
     }
    ],
-   "translation_ru": "Мой сосед музыкант. Он каждый вечер играет на барабанах!",
-   "gloss": null
-  },
-  {
-   "theme": "a1-people-suffixes",
-   "kind": "fill_gap",
-   "interest": "tech",
-   "contrast": false,
-   "sentence": "I'm ___, but I can't fix your printer!",
-   "full": "I'm a programmer, but I can't fix your printer!",
-   "options": [
-    {
-     "text": "programmer",
-     "right": false,
-     "tag": "no-article",
-     "ru": "После I'm перед профессией ставят a: I'm a programmer.",
-     "en": "After I'm, a job takes a: I'm a programmer."
-    },
-    {
-     "text": "a programmer",
-     "right": true,
-     "tag": null,
-     "ru": "Программист — programmer, с -er от program. После I'm нужен a.",
-     "en": "Programmer is program + -er. After I'm, use a."
-    },
-    {
-     "text": "a programmist",
-     "right": false,
-     "tag": "russian-person-ending",
-     "ru": "Programmist — это «программист» по-русски. Английское слово — programmer, с -er.",
-     "en": "Programmist is the Russian word «программист». The English one is programmer, with -er."
-    }
-   ],
-   "translation_ru": "Я программист, но починить твой принтер не могу!",
-   "gloss": null
-  },
-  {
-   "theme": "a1-people-suffixes",
-   "kind": "pick_word",
-   "interest": "tech",
-   "contrast": false,
-   "sentence": "Sveta is ___. She makes apps for banks.",
-   "full": "Sveta is a programmer. She makes apps for banks.",
-   "options": [
-    {
-     "text": "a programmer",
-     "right": true,
-     "tag": null,
-     "ru": "Кто пишет программы и приложения, тот programmer. Света одна, поэтому a.",
-     "en": "Someone who writes programs and apps is a programmer. Sveta is one person, so a."
-    },
-    {
-     "text": "a programmist",
-     "right": false,
-     "tag": "russian-person-ending",
-     "ru": "В английском нет слова programmist: это русское «программист». Нужно programmer.",
-     "en": "English has no word programmist: it is Russian «программист». Say programmer."
-    },
-    {
-     "text": "programmer",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Пропущен a перед профессией: Sveta is a programmer.",
-     "en": "The a before the job is missing: Sveta is a programmer."
-    }
-   ],
-   "translation_ru": "Света программистка. Она делает приложения для банков.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-people-suffixes",
-   "kind": "fill_gap",
-   "interest": "medicine",
-   "contrast": false,
-   "sentence": "\"Nurse, the light in my room doesn't work.\" \"I can call Oleg. He's ___.\"",
-   "full": "\"Nurse, the light in my room doesn't work.\" \"I can call Oleg. He's an electrician.\"",
-   "options": [
-    {
-     "text": "electrician",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Перед профессией нужен артикль, а перед гласным звуком это an: He's an electrician.",
-     "en": "A job needs an article, and before a vowel sound it is an: He's an electrician."
-    },
-    {
-     "text": "an electric",
-     "right": false,
-     "tag": "russian-person-ending",
-     "ru": "Electric — прилагательное «электрический» (an electric car). Электрик — electrician.",
-     "en": "Electric is an adjective, as in an electric car. The person is an electrician."
-    },
-    {
-     "text": "an electrician",
-     "right": true,
-     "tag": null,
-     "ru": "Электрик — electrician: electric + -ian. Перед гласным звуком — an.",
-     "en": "The person who fixes lights is an electrician: electric + -ian, with an before the vowel."
-    }
-   ],
-   "translation_ru": "— Сестра, у меня в палате не работает свет. — Я могу позвать Олега. Он электрик.",
+   "translation_ru": "— Мила художница? — Нет, она фотограф. Она фотографирует на свадьбах.",
    "gloss": null
   },
   {
@@ -564,6 +333,138 @@
   {
    "theme": "a1-people-suffixes",
    "kind": "pick_word",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "My neighbour is ___. He plays the drums every evening!",
+   "full": "My neighbour is a musician. He plays the drums every evening!",
+   "options": [
+    {
+     "text": "musician",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Сосед — один человек, и перед его занятием нужен a: a musician.",
+     "en": "The neighbour is one person, and his job needs a: a musician."
+    },
+    {
+     "text": "a musicant",
+     "right": false,
+     "tag": "russian-person-ending",
+     "ru": "Musicant пришло из русского «музыкант». Английское слово кончается на -ian: musician.",
+     "en": "Musicant comes from Russian «музыкант». The English word ends in -ian: musician."
+    },
+    {
+     "text": "a musician",
+     "right": true,
+     "tag": null,
+     "ru": "Кто играет музыку, тот musician: music + -ian. И a перед ним.",
+     "en": "Someone who plays music is a musician: music + -ian, with a."
+    }
+   ],
+   "translation_ru": "Мой сосед музыкант. Он каждый вечер играет на барабанах!",
+   "gloss": null
+  },
+  {
+   "theme": "a1-people-suffixes",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "\"Is your uncle a teacher?\" \"No, he's ___. Try his fish soup!\"",
+   "full": "\"Is your uncle a teacher?\" \"No, he's a cook. Try his fish soup!\"",
+   "options": [
+    {
+     "text": "cook",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Как a teacher в вопросе, повар тоже идёт с a: No, he's a cook.",
+     "en": "Like a teacher in the question, cook takes a too: No, he's a cook."
+    },
+    {
+     "text": "a cooker",
+     "right": false,
+     "tag": "er-overused",
+     "ru": "Cooker с -er — это не повар, а плита. Повар — cook, без окончания.",
+     "en": "Cooker with -er is not a person but a stove. The person is a cook, with no ending."
+    },
+    {
+     "text": "a cook",
+     "right": true,
+     "tag": null,
+     "ru": "Повар по-английски cook: у этого слова нет окончания. Перед ним a, ведь дядя один.",
+     "en": "The word is just cook, with no ending, and a goes before it: the uncle is one person."
+    }
+   ],
+   "translation_ru": "— Твой дядя учитель? — Нет, он повар. Попробуй его рыбный суп!",
+   "gloss": null
+  },
+  {
+   "theme": "a1-people-suffixes",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "\"Nurse, the light in my room doesn't work.\" \"I can call Oleg. He's ___.\"",
+   "full": "\"Nurse, the light in my room doesn't work.\" \"I can call Oleg. He's an electrician.\"",
+   "options": [
+    {
+     "text": "electrician",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Перед профессией нужен артикль, а перед гласным звуком это an: He's an electrician.",
+     "en": "A job needs an article, and before a vowel sound it is an: He's an electrician."
+    },
+    {
+     "text": "an electric",
+     "right": false,
+     "tag": "russian-person-ending",
+     "ru": "Electric — прилагательное «электрический» (an electric car). Электрик — electrician.",
+     "en": "Electric is an adjective, as in an electric car. The person is an electrician."
+    },
+    {
+     "text": "an electrician",
+     "right": true,
+     "tag": null,
+     "ru": "Электрик — electrician: electric + -ian. Перед гласным звуком — an.",
+     "en": "The person who fixes lights is an electrician: electric + -ian, with an before the vowel."
+    }
+   ],
+   "translation_ru": "— Сестра, у меня в палате не работает свет. — Я могу позвать Олега. Он электрик.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-people-suffixes",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Vera's dad is a taxi driver, and Vera is ___. She wants to play at Wimbledon one day.",
+   "full": "Vera's dad is a taxi driver, and Vera is a tennis player. She wants to play at Wimbledon one day.",
+   "options": [
+    {
+     "text": "a tennis player",
+     "right": true,
+     "tag": null,
+     "ru": "Теннисистка — tennis player, «игрок в теннис». Перед ним a.",
+     "en": "Someone who plays tennis is a tennis player, with a."
+    },
+    {
+     "text": "a tennisist",
+     "right": false,
+     "tag": "russian-person-ending",
+     "ru": "Tennisist — это русское «теннисист». По-английски — tennis player.",
+     "en": "Tennisist is Russian «теннисист». In English it is tennis player."
+    },
+    {
+     "text": "tennis player",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Вера одна, поэтому a tennis player, с a.",
+     "en": "Vera is one person, so it is a tennis player, with a."
+    }
+   ],
+   "translation_ru": "Папа Веры — таксист, а Вера — теннисистка. Она хочет когда-нибудь сыграть на Уимблдоне.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-people-suffixes",
+   "kind": "pick_word",
    "interest": "interviews",
    "contrast": false,
    "sentence": "\"Tell me about yourself.\" \"I'm ___ from Kazan, and I make websites.\"",
@@ -597,34 +498,34 @@
   {
    "theme": "a1-people-suffixes",
    "kind": "fill_gap",
-   "interest": "chatting",
+   "interest": "general",
    "contrast": false,
-   "sentence": "\"Who's the guy with the guitar in your photo?\" \"My cousin Tim. He's ___.\"",
-   "full": "\"Who's the guy with the guitar in your photo?\" \"My cousin Tim. He's a musician.\"",
+   "sentence": "Mr Orlov is ___ in our town. He wants a new park by the river.",
+   "full": "Mr Orlov is a politician in our town. He wants a new park by the river.",
    "options": [
     {
-     "text": "a musician",
-     "right": true,
-     "tag": null,
-     "ru": "Музыкант — musician, с -ian от music. Тим один, поэтому a.",
-     "en": "A musician is music + -ian. Tim is one person, so a."
-    },
-    {
-     "text": "musician",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Пропущен a: He's a musician. Перед профессией одного человека он нужен.",
-     "en": "The a is missing: He's a musician. One person's job needs it."
-    },
-    {
-     "text": "a musicant",
+     "text": "a politic",
      "right": false,
      "tag": "russian-person-ending",
-     "ru": "Musicant — это русское «музыкант». По-английски — musician.",
-     "en": "Musicant is Russian «музыкант». In English it is musician."
+     "ru": "Русское «политик» по-английски не politic, а politician, с -ian.",
+     "en": "Russian «политик» is not politic in English but politician, with -ian."
+    },
+    {
+     "text": "a politician",
+     "right": true,
+     "tag": null,
+     "ru": "Politician — человек в политике: окончание -ian, как в musician. И a перед ним.",
+     "en": "A politician works in politics: the ending is -ian, as in musician, with a in front."
+    },
+    {
+     "text": "politician",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Мистер Орлов один, поэтому a politician: с a.",
+     "en": "Mr Orlov is one person, so it is a politician, with a."
     }
    ],
-   "translation_ru": "— Кто этот парень с гитарой на твоём фото? — Мой двоюродный брат Тим. Он музыкант.",
+   "translation_ru": "Господин Орлов — политик в нашем городе. Он хочет новый парк у реки.",
    "gloss": null
   },
   {
@@ -663,6 +564,39 @@
   {
    "theme": "a1-people-suffixes",
    "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": true,
+   "sentence": "I'm ___, and I'd like to work in your café.",
+   "full": "I'm a cook, and I'd like to work in your café.",
+   "options": [
+    {
+     "text": "a cook",
+     "right": true,
+     "tag": null,
+     "ru": "О своей работе говорят I'm a cook: слово cook без окончания и a перед ним.",
+     "en": "To name your job, say I'm a cook: cook with no ending, and a before it."
+    },
+    {
+     "text": "cook",
+     "right": false,
+     "tag": "no-article",
+     "ru": "После I'm профессия идёт с a: I'm a cook. По-русски «Я повар» без артикля, отсюда ошибка.",
+     "en": "After I'm, a job comes with a: I'm a cook. Russian says «Я повар» with no article, hence the slip."
+    },
+    {
+     "text": "a cooker",
+     "right": false,
+     "tag": "er-overused",
+     "ru": "-er здесь лишнее: a cooker — это кухонная плита. Повар — a cook.",
+     "en": "The -er is wrong here: a cooker is a kitchen stove. The person is a cook."
+    }
+   ],
+   "translation_ru": "Я повар, и я хотел бы работать в вашем кафе.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-people-suffixes",
+   "kind": "fill_gap",
    "interest": "marvel_rivals",
    "contrast": false,
    "sentence": "Our Thor is ___ in real life, and he can fix any lamp!",
@@ -691,6 +625,39 @@
     }
    ],
    "translation_ru": "Наш Тор в жизни электрик и может починить любую лампу!",
+   "gloss": null
+  },
+  {
+   "theme": "a1-people-suffixes",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "I'm ___, and my camera is always in my bag.",
+   "full": "I'm a photographer, and my camera is always in my bag.",
+   "options": [
+    {
+     "text": "a photographer",
+     "right": true,
+     "tag": null,
+     "ru": "Фотограф — photographer, с -er. После I'm перед профессией нужен a.",
+     "en": "Photographer ends in -er. After I'm, a job takes a: I'm a photographer."
+    },
+    {
+     "text": "photographer",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Пропущен a: I'm a photographer. Профессия одного человека без a не стоит.",
+     "en": "The a is missing: I'm a photographer. One person's job does not stand without it."
+    },
+    {
+     "text": "a photograph",
+     "right": false,
+     "tag": "russian-person-ending",
+     "ru": "A photograph — это фотография, а не человек. «Фотограф» — photographer.",
+     "en": "A photograph is a picture, not a person. Russian «фотограф» is photographer."
+    }
+   ],
+   "translation_ru": "Я фотограф, и фотоаппарат всегда у меня в сумке.",
    "gloss": null
   },
   {
@@ -728,39 +695,6 @@
   },
   {
    "theme": "a1-people-suffixes",
-   "kind": "pick_word",
-   "interest": "lol",
-   "contrast": false,
-   "sentence": "\"You play Sona a lot!\" \"Of course! I'm ___ in real life.\"",
-   "full": "\"You play Sona a lot!\" \"Of course! I'm a musician in real life.\"",
-   "options": [
-    {
-     "text": "musician",
-     "right": false,
-     "tag": "no-article",
-     "ru": "После I'm нужен a: I'm a musician. Без артикля профессию одного человека не называют.",
-     "en": "After I'm you need a: I'm a musician. One person's job is not named without an article."
-    },
-    {
-     "text": "a musician",
-     "right": true,
-     "tag": null,
-     "ru": "Музыкант — musician, с -ian, и a перед ним: I'm a musician.",
-     "en": "A musician is music + -ian, with a in front: I'm a musician."
-    },
-    {
-     "text": "a musicant",
-     "right": false,
-     "tag": "russian-person-ending",
-     "ru": "Musicant — это «музыкант» с русским окончанием. Нужно musician.",
-     "en": "Musicant keeps the Russian ending of «музыкант». Say musician."
-    }
-   ],
-   "translation_ru": "— Ты часто играешь за Сону! — Конечно! В жизни я музыкант.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-people-suffixes",
    "kind": "fill_gap",
    "interest": "overwatch",
    "contrast": false,
@@ -791,6 +725,72 @@
    ],
    "translation_ru": "— Ана, у тебя такой хороший микрофон! — Спасибо! Я музыкант. Это мой рабочий микрофон.",
    "gloss": "mic — микрофон"
+  },
+  {
+   "theme": "a1-people-suffixes",
+   "kind": "pick_word",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Sveta is ___. She makes apps for banks.",
+   "full": "Sveta is a programmer. She makes apps for banks.",
+   "options": [
+    {
+     "text": "a programmer",
+     "right": true,
+     "tag": null,
+     "ru": "Кто пишет программы и приложения, тот programmer. Света одна, поэтому a.",
+     "en": "Someone who writes programs and apps is a programmer. Sveta is one person, so a."
+    },
+    {
+     "text": "a programmist",
+     "right": false,
+     "tag": "russian-person-ending",
+     "ru": "В английском нет слова programmist: это русское «программист». Нужно programmer.",
+     "en": "English has no word programmist: it is Russian «программист». Say programmer."
+    },
+    {
+     "text": "programmer",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Пропущен a перед профессией: Sveta is a programmer.",
+     "en": "The a before the job is missing: Sveta is a programmer."
+    }
+   ],
+   "translation_ru": "Света программистка. Она делает приложения для банков.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-people-suffixes",
+   "kind": "pick_word",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "\"You play Sona a lot!\" \"Of course! I'm ___ in real life.\"",
+   "full": "\"You play Sona a lot!\" \"Of course! I'm a musician in real life.\"",
+   "options": [
+    {
+     "text": "musician",
+     "right": false,
+     "tag": "no-article",
+     "ru": "После I'm нужен a: I'm a musician. Без артикля профессию одного человека не называют.",
+     "en": "After I'm you need a: I'm a musician. One person's job is not named without an article."
+    },
+    {
+     "text": "a musician",
+     "right": true,
+     "tag": null,
+     "ru": "Музыкант — musician, с -ian, и a перед ним: I'm a musician.",
+     "en": "A musician is music + -ian, with a in front: I'm a musician."
+    },
+    {
+     "text": "a musicant",
+     "right": false,
+     "tag": "russian-person-ending",
+     "ru": "Musicant — это «музыкант» с русским окончанием. Нужно musician.",
+     "en": "Musicant keeps the Russian ending of «музыкант». Say musician."
+    }
+   ],
+   "translation_ru": "— Ты часто играешь за Сону! — Конечно! В жизни я музыкант.",
+   "gloss": null
   },
   {
    "theme": "a1-small-talk",
@@ -829,138 +829,6 @@
    "theme": "a1-small-talk",
    "kind": "pick_word",
    "interest": "general",
-   "contrast": true,
-   "sentence": "\"Hi! You're Nadia's brother, right? How are you?\" \"___! Yes, I'm Dan.\"",
-   "full": "\"Hi! You're Nadia's brother, right? How are you?\" \"Good, thanks! Yes, I'm Dan.\"",
-   "options": [
-    {
-     "text": "Good, thanks",
-     "right": true,
-     "tag": null,
-     "ru": "Вопрос — How are you?, а ответ на него — Good, thanks: «Хорошо, спасибо».",
-     "en": "The question is How are you?, and Good, thanks answers it."
-    },
-    {
-     "text": "Nice to meet you too",
-     "right": false,
-     "tag": "reply-to-other-greeting",
-     "ru": "Это ответ на Nice to meet you, но его никто не сказал: спросили How are you?. Too здесь не к чему.",
-     "en": "This answers Nice to meet you, but nobody said it: the question was How are you? Too has nothing to go back to."
-    },
-    {
-     "text": "Normal, thanks",
-     "right": false,
-     "tag": "russian-reply-calque",
-     "ru": "Normal — перевод русского «нормально» слово в слово. По-английски говорят Good или Fine, thanks.",
-     "en": "Normal is Russian «нормально» word for word. English says Good or Fine, thanks."
-    }
-   ],
-   "translation_ru": "— Привет! Ты брат Нади, да? Как дела? — Хорошо, спасибо! Да, я Дэн.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-small-talk",
-   "kind": "pick_word",
-   "interest": "general",
-   "contrast": false,
-   "sentence": "\"Nice to meet you, Ahmed! Come in, please.\" \"___, Mrs Sokolova.\"",
-   "full": "\"Nice to meet you, Ahmed! Come in, please.\" \"Nice to meet you too, Mrs Sokolova.\"",
-   "options": [
-    {
-     "text": "Fine, thanks",
-     "right": false,
-     "tag": "reply-to-other-greeting",
-     "ru": "Fine, thanks отвечает на How are you?. Миссис Соколова сказала Nice to meet you, а на это отвечают Nice to meet you too.",
-     "en": "Fine, thanks answers How are you? Mrs Sokolova said Nice to meet you, which takes Nice to meet you too."
-    },
-    {
-     "text": "Mutually",
-     "right": false,
-     "tag": "russian-reply-calque",
-     "ru": "Mutually — дословное «взаимно». По-английски так не отвечают: говорят Nice to meet you too.",
-     "en": "Mutually is a word-for-word «взаимно». English does not reply that way: say Nice to meet you too."
-    },
-    {
-     "text": "Nice to meet you too",
-     "right": true,
-     "tag": null,
-     "ru": "На Nice to meet you отвечают Nice to meet you too: «Мне тоже очень приятно».",
-     "en": "Nice to meet you is answered with Nice to meet you too."
-    }
-   ],
-   "translation_ru": "— Приятно познакомиться, Ахмед! Проходи, пожалуйста. — Мне тоже очень приятно, миссис Соколова.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-small-talk",
-   "kind": "pick_word",
-   "interest": "interviews",
-   "contrast": false,
-   "sentence": "\"Good morning! I'm Irina, the office manager. Nice to meet you.\" \"___. I'm Artem Belov.\"",
-   "full": "\"Good morning! I'm Irina, the office manager. Nice to meet you.\" \"Nice to meet you too. I'm Artem Belov.\"",
-   "options": [
-    {
-     "text": "Mutually",
-     "right": false,
-     "tag": "russian-reply-calque",
-     "ru": "«Взаимно» дословно — mutually, но в ответ на Nice to meet you так не говорят. Нужно Nice to meet you too.",
-     "en": "«Взаимно» word for word is mutually, but nobody answers Nice to meet you with it. Say Nice to meet you too."
-    },
-    {
-     "text": "Nice to meet you too",
-     "right": true,
-     "tag": null,
-     "ru": "Ирина говорит Nice to meet you, и вежливый ответ — Nice to meet you too.",
-     "en": "Irina says Nice to meet you, and the polite answer is Nice to meet you too."
-    },
-    {
-     "text": "Good, thank you",
-     "right": false,
-     "tag": "reply-to-other-greeting",
-     "ru": "Good, thank you — ответ на How are you?, а Ирина ни о чём не спрашивала: она сказала Nice to meet you.",
-     "en": "Good, thank you answers How are you?, but Irina asked nothing: she said Nice to meet you."
-    }
-   ],
-   "translation_ru": "— Доброе утро! Я Ирина, офис-менеджер. Приятно познакомиться. — Мне тоже. Я Артём Белов.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-small-talk",
-   "kind": "pick_word",
-   "interest": "medicine",
-   "contrast": false,
-   "sentence": "\"Dr Ivanov, this is Olga, our new nurse.\" \"Nice to meet you, Olga!\" \"___, doctor.\"",
-   "full": "\"Dr Ivanov, this is Olga, our new nurse.\" \"Nice to meet you, Olga!\" \"Nice to meet you too, doctor.\"",
-   "options": [
-    {
-     "text": "Nice to meet you too",
-     "right": true,
-     "tag": null,
-     "ru": "Доктор говорит Nice to meet you, и Ольга отвечает Nice to meet you too.",
-     "en": "The doctor says Nice to meet you, and Olga answers Nice to meet you too."
-    },
-    {
-     "text": "Fine, thank you",
-     "right": false,
-     "tag": "reply-to-other-greeting",
-     "ru": "Fine, thank you — ответ на How are you?. Доктор сказал Nice to meet you, а не спросил, как дела.",
-     "en": "Fine, thank you answers How are you? The doctor said Nice to meet you; he did not ask how she is."
-    },
-    {
-     "text": "Mutually",
-     "right": false,
-     "tag": "russian-reply-calque",
-     "ru": "Mutually — это русское «взаимно», переведённое по слову. На Nice to meet you так не отвечают.",
-     "en": "Mutually is Russian «взаимно» translated word by word. It does not answer Nice to meet you."
-    }
-   ],
-   "translation_ru": "— Доктор Иванов, это Ольга, наша новая медсестра. — Приятно познакомиться, Ольга! — Мне тоже, доктор.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-small-talk",
-   "kind": "pick_word",
-   "interest": "general",
    "contrast": false,
    "sentence": "\"Bye, Diego! Have a good weekend!\" \"Thanks, ___!\"",
    "full": "\"Bye, Diego! Have a good weekend!\" \"Thanks, you too!\"",
@@ -969,8 +837,8 @@
      "text": "me too",
      "right": false,
      "tag": "me-too-for-you-too",
-     "ru": "Me too — «я тоже». Так можно ответить на Nice to meet you, но на пожелание отвечают you too.",
-     "en": "Me too means I also. It can follow Nice to meet you, but a wish takes you too."
+     "ru": "Me too значит «я тоже», а пожелание так не возвращают. Хороших выходных желают в ответ: you too.",
+     "en": "Me too means I also; it does not return a wish. Wish a good weekend back: you too."
     },
     {
      "text": "mutually",
@@ -988,6 +856,39 @@
     }
    ],
    "translation_ru": "— Пока, Диего! Хороших выходных! — Спасибо, и тебе!",
+   "gloss": null
+  },
+  {
+   "theme": "a1-small-talk",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Oh, you're Lisa's boyfriend! Nice to meet you!",
+   "full": "Nice to meet you too! Lisa talks about you a lot.",
+   "options": [
+    {
+     "text": "Fine, thanks! Lisa talks about you a lot.",
+     "right": false,
+     "tag": "reply-to-other-greeting",
+     "ru": "Fine, thanks — ответ на How are you?, а тебе сказали Nice to meet you.",
+     "en": "Fine, thanks answers How are you?, but you heard Nice to meet you."
+    },
+    {
+     "text": "Mutually! Lisa talks about you a lot.",
+     "right": false,
+     "tag": "russian-reply-calque",
+     "ru": "Mutually — это русское «взаимно» английскими словами, а на Nice to meet you так не отвечают.",
+     "en": "Mutually is Russian «взаимно» in English words, and it is not a reply to Nice to meet you."
+    },
+    {
+     "text": "Nice to meet you too! Lisa talks about you a lot.",
+     "right": true,
+     "tag": null,
+     "ru": "Nice to meet you too — «Мне тоже приятно»: так отвечают на Nice to meet you.",
+     "en": "Nice to meet you too is the reply to Nice to meet you."
+    }
+   ],
+   "translation_ru": "— О, ты парень Лизы! Приятно познакомиться! — Мне тоже! Лиза много о тебе рассказывает.",
    "gloss": null
   },
   {
@@ -1021,6 +922,39 @@
     }
    ],
    "translation_ru": "— Экзамен завтра в девять. Удачи! — И тебе! Увидимся там.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-small-talk",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "So you're Kirill! Come in! How are you?",
+   "full": "Fine, thank you! These flowers are for you.",
+   "options": [
+    {
+     "text": "Nice to meet you too! These flowers are for you.",
+     "right": false,
+     "tag": "reply-to-other-greeting",
+     "ru": "Nice to meet you too отвечает на Nice to meet you, а тут спросили How are you?.",
+     "en": "Nice to meet you too answers Nice to meet you, but the question here is How are you?"
+    },
+    {
+     "text": "Fine, thank you! These flowers are for you.",
+     "right": true,
+     "tag": null,
+     "ru": "На How are you? отвечают Fine, thank you, а потом можно отдать цветы.",
+     "en": "How are you? is answered with Fine, thank you, and then come the flowers."
+    },
+    {
+     "text": "Normal, thank you! These flowers are for you.",
+     "right": false,
+     "tag": "russian-reply-calque",
+     "ru": "Normal — дословное «нормально». По-английски так на How are you? не отвечают.",
+     "en": "Normal is «нормально» word for word. It is not an English answer to How are you?"
+    }
+   ],
+   "translation_ru": "— Так ты Кирилл! Проходи! Как дела? — Хорошо, спасибо! Эти цветы вам.",
    "gloss": null
   },
   {
@@ -1061,65 +995,65 @@
    "kind": "pick_word",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "\"My shift is over. Have a good evening, Zara!\" \"___! See you tomorrow.\"",
-   "full": "\"My shift is over. Have a good evening, Zara!\" \"Thanks, you too! See you tomorrow.\"",
+   "sentence": "\"Dr Ivanov, this is Olga, our new nurse.\" \"Nice to meet you, Olga!\" \"___, doctor.\"",
+   "full": "\"Dr Ivanov, this is Olga, our new nurse.\" \"Nice to meet you, Olga!\" \"Nice to meet you too, doctor.\"",
    "options": [
     {
-     "text": "Fine, thanks",
-     "right": false,
-     "tag": "reply-to-other-greeting",
-     "ru": "Fine, thanks отвечает на How are you?, а коллега желает хорошего вечера. На пожелание отвечают Thanks, you too.",
-     "en": "Fine, thanks answers How are you?, but your colleague wishes you a good evening. A wish takes Thanks, you too."
-    },
-    {
-     "text": "Thanks, me too",
-     "right": false,
-     "tag": "me-too-for-you-too",
-     "ru": "Me too — «я тоже», так пожелание не возвращают. Нужно you too: «и тебе».",
-     "en": "Me too means I also, which does not return a wish. Say you too."
-    },
-    {
-     "text": "Thanks, you too",
+     "text": "Nice to meet you too",
      "right": true,
      "tag": null,
-     "ru": "Have a good evening! — пожелание, и вечер желают в ответ: Thanks, you too!",
-     "en": "Have a good evening! is a wish, and you wish it back: Thanks, you too!"
+     "ru": "Доктор говорит Nice to meet you, и Ольга отвечает Nice to meet you too.",
+     "en": "The doctor says Nice to meet you, and Olga answers Nice to meet you too."
+    },
+    {
+     "text": "Fine, thank you",
+     "right": false,
+     "tag": "reply-to-other-greeting",
+     "ru": "Fine, thank you — ответ на How are you?. Доктор сказал Nice to meet you, а не спросил, как дела.",
+     "en": "Fine, thank you answers How are you? The doctor said Nice to meet you; he did not ask how she is."
+    },
+    {
+     "text": "Mutually",
+     "right": false,
+     "tag": "russian-reply-calque",
+     "ru": "Mutually — это русское «взаимно», переведённое по слову. На Nice to meet you так не отвечают.",
+     "en": "Mutually is Russian «взаимно» translated word by word. It does not answer Nice to meet you."
     }
    ],
-   "translation_ru": "— Моя смена закончилась. Хорошего вечера, Зара! — Спасибо, и тебе! До завтра.",
-   "gloss": "shift — смена"
+   "translation_ru": "— Доктор Иванов, это Ольга, наша новая медсестра. — Приятно познакомиться, Ольга! — Мне тоже, доктор.",
+   "gloss": null
   },
   {
    "theme": "a1-small-talk",
-   "kind": "pick_word",
-   "interest": "general",
-   "contrast": true,
-   "sentence": "\"Here are your tickets. Have a nice day!\" \"___!\"",
-   "full": "\"Here are your tickets. Have a nice day!\" \"You too!\"",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Great game, Hulk! Have a good night!",
+   "full": "Thanks, you too! Let's play again tomorrow.",
    "options": [
     {
-     "text": "Fine, thanks",
+     "text": "Fine, thanks! Let's play again tomorrow.",
      "right": false,
      "tag": "reply-to-other-greeting",
-     "ru": "Fine, thanks — ответ на How are you?. Кассир желает хорошего дня, и отвечают You too!",
-     "en": "Fine, thanks answers How are you? The cashier wishes you a nice day, so the answer is You too!"
+     "ru": "Fine, thanks отвечает на How are you?, а тебе желают хорошей ночи.",
+     "en": "Fine, thanks answers How are you?, but this is a wish for a good night."
     },
     {
-     "text": "You too",
+     "text": "Thanks, you too! Let's play again tomorrow.",
      "right": true,
      "tag": null,
-     "ru": "Have a nice day! — пожелание, и его возвращают: You too!",
-     "en": "Have a nice day! is a wish, and you return it: You too!"
+     "ru": "Have a good night! — пожелание, и его возвращают: Thanks, you too!",
+     "en": "Have a good night! is a wish, and you return it: Thanks, you too!"
     },
     {
-     "text": "Me too",
+     "text": "Thanks, me too! Let's play again tomorrow.",
      "right": false,
      "tag": "me-too-for-you-too",
-     "ru": "Me too значит «я тоже», а после пожелания это бессмысленно. Нужно You too!",
-     "en": "Me too means I also, which makes no sense after a wish. Say You too!"
+     "ru": "Me too значит «я тоже», а пожелание возвращают словами you too.",
+     "en": "Me too means I also; a wish is returned with you too."
     }
    ],
-   "translation_ru": "— Вот ваши билеты. Хорошего дня! — И вам!",
+   "translation_ru": "— Отличная игра, Халк! Спокойной ночи! — Спасибо, и тебе! Давай завтра ещё сыграем.",
    "gloss": null
   },
   {
@@ -1158,6 +1092,72 @@
   {
    "theme": "a1-small-talk",
    "kind": "pick_word",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "\"Here are your tickets. Have a nice day!\" \"___!\"",
+   "full": "\"Here are your tickets. Have a nice day!\" \"You too!\"",
+   "options": [
+    {
+     "text": "Fine, thanks",
+     "right": false,
+     "tag": "reply-to-other-greeting",
+     "ru": "Fine, thanks — ответ на How are you?. Кассир желает хорошего дня, и отвечают You too!",
+     "en": "Fine, thanks answers How are you? The cashier wishes you a nice day, so the answer is You too!"
+    },
+    {
+     "text": "You too",
+     "right": true,
+     "tag": null,
+     "ru": "Have a nice day! — пожелание, и его возвращают: You too!",
+     "en": "Have a nice day! is a wish, and you return it: You too!"
+    },
+    {
+     "text": "Me too",
+     "right": false,
+     "tag": "me-too-for-you-too",
+     "ru": "Me too значит «я тоже», а после пожелания это бессмысленно. Нужно You too!",
+     "en": "Me too means I also, which makes no sense after a wish. Say You too!"
+    }
+   ],
+   "translation_ru": "— Вот ваши билеты. Хорошего дня! — И вам!",
+   "gloss": null
+  },
+  {
+   "theme": "a1-small-talk",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Welcome to our team, Kate! Nice to meet you!",
+   "full": "Nice to meet you too! I can play Mantis or Rocket.",
+   "options": [
+    {
+     "text": "Nice to meet you too! I can play Mantis or Rocket.",
+     "right": true,
+     "tag": null,
+     "ru": "Команда говорит Nice to meet you, и Кейт отвечает Nice to meet you too.",
+     "en": "The team says Nice to meet you, and Kate answers Nice to meet you too."
+    },
+    {
+     "text": "Fine, thanks! I can play Mantis or Rocket.",
+     "right": false,
+     "tag": "reply-to-other-greeting",
+     "ru": "Fine, thanks отвечает на How are you?, а Кейт не спрашивали, как дела.",
+     "en": "Fine, thanks answers How are you?, but nobody asked Kate how she is."
+    },
+    {
+     "text": "Mutually! I can play Mantis or Rocket.",
+     "right": false,
+     "tag": "russian-reply-calque",
+     "ru": "Mutually — русское «взаимно», переведённое по слову. Так по-английски не отвечают.",
+     "en": "Mutually is Russian «взаимно» translated word by word. English does not answer like that."
+    }
+   ],
+   "translation_ru": "— Добро пожаловать в команду, Кейт! Приятно познакомиться! — Мне тоже! Я могу играть за Мантис или Ракету.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-small-talk",
+   "kind": "pick_word",
    "interest": "overwatch",
    "contrast": false,
    "sentence": "\"Hi, team! Good luck, have fun!\" \"___! I'm on Mercy today.\"",
@@ -1186,39 +1186,6 @@
     }
    ],
    "translation_ru": "— Всем привет! Удачи и хорошей игры! — И тебе! Я сегодня за Ангела.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-small-talk",
-   "kind": "pick_reply",
-   "interest": "general",
-   "contrast": false,
-   "sentence": "So you're Kirill! Come in! How are you?",
-   "full": "Fine, thank you! These flowers are for you.",
-   "options": [
-    {
-     "text": "Nice to meet you too! These flowers are for you.",
-     "right": false,
-     "tag": "reply-to-other-greeting",
-     "ru": "Nice to meet you too отвечает на Nice to meet you, а тут спросили How are you?.",
-     "en": "Nice to meet you too answers Nice to meet you, but the question here is How are you?"
-    },
-    {
-     "text": "Fine, thank you! These flowers are for you.",
-     "right": true,
-     "tag": null,
-     "ru": "На How are you? отвечают Fine, thank you, а потом можно отдать цветы.",
-     "en": "How are you? is answered with Fine, thank you, and then come the flowers."
-    },
-    {
-     "text": "Normal, thank you! These flowers are for you.",
-     "right": false,
-     "tag": "russian-reply-calque",
-     "ru": "Normal — дословное «нормально». По-английски так на How are you? не отвечают.",
-     "en": "Normal is «нормально» word for word. It is not an English answer to How are you?"
-    }
-   ],
-   "translation_ru": "— Так ты Кирилл! Проходи! Как дела? — Хорошо, спасибо! Эти цветы вам.",
    "gloss": null
   },
   {
@@ -1258,66 +1225,66 @@
    "theme": "a1-small-talk",
    "kind": "pick_reply",
    "interest": "general",
-   "contrast": false,
-   "sentence": "Hello! I'm Sam, your driver today. How are you?",
-   "full": "Fine, thanks! To the airport, please.",
+   "contrast": true,
+   "sentence": "Dinner is ready! Enjoy your meal, everyone!",
+   "full": "Thanks, Mum! You too!",
    "options": [
     {
-     "text": "Fine, thanks! To the airport, please.",
-     "right": true,
-     "tag": null,
-     "ru": "Водитель спросил How are you?: отвечают Fine, thanks и говорят, куда ехать.",
-     "en": "The driver asked How are you?, so you say Fine, thanks and then where to go."
+     "text": "Thanks, Mum! Me too!",
+     "right": false,
+     "tag": "me-too-for-you-too",
+     "ru": "Мама тоже ест, но Me too — «я тоже», а не пожелание. Ей желают в ответ: You too!",
+     "en": "Mum eats too, but Me too means I also; it is not a wish. Wish it back to her: You too!"
     },
     {
-     "text": "Normal, thanks! To the airport, please.",
+     "text": "Thanks, Mum! Mutually!",
      "right": false,
      "tag": "russian-reply-calque",
-     "ru": "Normal — это русское «нормально» по-английски. Так не говорят, нужно Fine.",
-     "en": "Normal is Russian «нормально» put into English. Nobody says it; use Fine."
+     "ru": "«Взаимно» в ответ на Enjoy your meal по-английски не mutually: так не говорят.",
+     "en": "Mutually is «взаимно» word for word. English does not answer Enjoy your meal with it."
     },
     {
-     "text": "Nice to meet you too! To the airport, please.",
-     "right": false,
-     "tag": "reply-to-other-greeting",
-     "ru": "Сэм назвал себя и спросил How are you?, а Nice to meet you не говорил, так что too не к месту.",
-     "en": "Sam gave his name and asked How are you?; he did not say Nice to meet you, so too does not fit."
+     "text": "Thanks, Mum! You too!",
+     "right": true,
+     "tag": null,
+     "ru": "Мама ужинает со всеми, поэтому ей отвечают You too!: «И тебе приятного аппетита!».",
+     "en": "Mum eats with everyone, so the answer to her wish is You too!"
     }
    ],
-   "translation_ru": "— Здравствуйте! Я Сэм, сегодня я ваш водитель. Как ваши дела? — Хорошо, спасибо! В аэропорт, пожалуйста.",
+   "translation_ru": "— Ужин готов! Всем приятного аппетита! — Спасибо, мам! И тебе!",
    "gloss": null
   },
   {
    "theme": "a1-small-talk",
-   "kind": "pick_reply",
-   "interest": "chatting",
+   "kind": "pick_word",
+   "interest": "general",
    "contrast": false,
-   "sentence": "Hey! How are you? Are you free on Saturday?",
-   "full": "Good, thanks! Yes, I'm free. Why?",
+   "sentence": "\"Nice to meet you, Ahmed! Come in, please.\" \"___, Mrs Sokolova.\"",
+   "full": "\"Nice to meet you, Ahmed! Come in, please.\" \"Nice to meet you too, Mrs Sokolova.\"",
    "options": [
     {
-     "text": "Normally, thanks! Yes, I'm free. Why?",
+     "text": "Fine, thanks",
      "right": false,
-     "tag": "russian-reply-calque",
-     "ru": "Normally говорит, как что-то делают, а о своих делах так не отвечают. Русское «нормально» тут не переводят: говорят Good.",
-     "en": "Normally says how something is done; it does not answer How are you? Russian «нормально» is not translated here: say Good."
+     "tag": "reply-to-other-greeting",
+     "ru": "Fine, thanks отвечает на How are you?. Миссис Соколова сказала Nice to meet you, а на это отвечают Nice to meet you too.",
+     "en": "Fine, thanks answers How are you? Mrs Sokolova said Nice to meet you, which takes Nice to meet you too."
     },
     {
-     "text": "Good, thanks! Yes, I'm free. Why?",
+     "text": "Mutually",
+     "right": false,
+     "tag": "russian-reply-calque",
+     "ru": "Mutually — дословное «взаимно». По-английски так не отвечают: говорят Nice to meet you too.",
+     "en": "Mutually is a word-for-word «взаимно». English does not reply that way: say Nice to meet you too."
+    },
+    {
+     "text": "Nice to meet you too",
      "right": true,
      "tag": null,
-     "ru": "Good, thanks — простой ответ другу на How are you?.",
-     "en": "Good, thanks is a simple answer to a friend's How are you?"
-    },
-    {
-     "text": "Normal, thanks! Yes, I'm free. Why?",
-     "right": false,
-     "tag": "russian-reply-calque",
-     "ru": "Normal — дословное «нормально», по-английски так о делах не говорят. Нужно Good.",
-     "en": "Normal is «нормально» word for word; English does not answer How are you? with it. Say Good."
+     "ru": "На Nice to meet you отвечают Nice to meet you too: «Мне тоже очень приятно».",
+     "en": "Nice to meet you is answered with Nice to meet you too."
     }
    ],
-   "translation_ru": "— Привет! Как дела? Ты свободен в субботу? — Хорошо, спасибо! Да, свободен. А что?",
+   "translation_ru": "— Приятно познакомиться, Ахмед! Проходи, пожалуйста. — Мне тоже очень приятно, миссис Соколова.",
    "gloss": null
   },
   {
@@ -1325,66 +1292,99 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Oh, you're Lisa's boyfriend! Nice to meet you!",
-   "full": "Nice to meet you too! Lisa talks about you a lot.",
+   "sentence": "Happy New Year, Dasha!",
+   "full": "You too, Misha! Here's a little present for you.",
    "options": [
     {
-     "text": "Fine, thanks! Lisa talks about you a lot.",
-     "right": false,
-     "tag": "reply-to-other-greeting",
-     "ru": "Fine, thanks — ответ на How are you?, а тебе сказали Nice to meet you.",
-     "en": "Fine, thanks answers How are you?, but you heard Nice to meet you."
-    },
-    {
-     "text": "Mutually! Lisa talks about you a lot.",
-     "right": false,
-     "tag": "russian-reply-calque",
-     "ru": "Mutually — это русское «взаимно» английскими словами, а на Nice to meet you так не отвечают.",
-     "en": "Mutually is Russian «взаимно» in English words, and it is not a reply to Nice to meet you."
-    },
-    {
-     "text": "Nice to meet you too! Lisa talks about you a lot.",
+     "text": "You too, Misha! Here's a little present for you.",
      "right": true,
      "tag": null,
-     "ru": "Nice to meet you too — «Мне тоже приятно»: так отвечают на Nice to meet you.",
-     "en": "Nice to meet you too is the reply to Nice to meet you."
+     "ru": "На Happy New Year! можно ответить You too!: «И тебя тоже!».",
+     "en": "Happy New Year! can be answered with You too!"
+    },
+    {
+     "text": "Mutually, Misha! Here's a little present for you.",
+     "right": false,
+     "tag": "russian-reply-calque",
+     "ru": "«Взаимно!» на поздравление по-английски не говорят: mutually так не используют. Нужно You too!",
+     "en": "Russian «Взаимно!» does not become mutually: English never answers a wish with it. Say You too!"
+    },
+    {
+     "text": "Me too, Misha! Here's a little present for you.",
+     "right": false,
+     "tag": "me-too-for-you-too",
+     "ru": "Me too — «я тоже», а не поздравление в ответ. Нужно You too!",
+     "en": "Me too means I also, not a wish in return. Say You too!"
     }
    ],
-   "translation_ru": "— О, ты парень Лизы! Приятно познакомиться! — Мне тоже! Лиза много о тебе рассказывает.",
+   "translation_ru": "— С Новым годом, Даша! — И тебя, Миша! Вот тебе маленький подарок.",
    "gloss": null
   },
   {
    "theme": "a1-small-talk",
    "kind": "pick_reply",
-   "interest": "marvel_rivals",
+   "interest": "lol",
    "contrast": false,
-   "sentence": "Welcome to our team, Kate! Nice to meet you!",
-   "full": "Nice to meet you too! I can play Mantis or Rocket.",
+   "sentence": "Hey, Rita! How are you? Do you want to play Jinx again?",
+   "full": "Great, thanks! Yes, I love her.",
    "options": [
     {
-     "text": "Nice to meet you too! I can play Mantis or Rocket.",
+     "text": "Great, thanks! Yes, I love her.",
      "right": true,
      "tag": null,
-     "ru": "Команда говорит Nice to meet you, и Кейт отвечает Nice to meet you too.",
-     "en": "The team says Nice to meet you, and Kate answers Nice to meet you too."
+     "ru": "Great, thanks — «Отлично, спасибо»: живой ответ на How are you?.",
+     "en": "Great, thanks is a lively answer to How are you?"
     },
     {
-     "text": "Fine, thanks! I can play Mantis or Rocket.",
-     "right": false,
-     "tag": "reply-to-other-greeting",
-     "ru": "Fine, thanks отвечает на How are you?, а Кейт не спрашивали, как дела.",
-     "en": "Fine, thanks answers How are you?, but nobody asked Kate how she is."
-    },
-    {
-     "text": "Mutually! I can play Mantis or Rocket.",
+     "text": "Normally, thanks! Yes, I love her.",
      "right": false,
      "tag": "russian-reply-calque",
-     "ru": "Mutually — русское «взаимно», переведённое по слову. Так по-английски не отвечают.",
-     "en": "Mutually is Russian «взаимно» translated word by word. English does not answer like that."
+     "ru": "Normally — наречие: «обычно», «как положено». На How are you? так не отвечают.",
+     "en": "Normally is an adverb: usually, or in the normal way. It does not answer How are you?"
+    },
+    {
+     "text": "Normal, thanks! Yes, I love her.",
+     "right": false,
+     "tag": "russian-reply-calque",
+     "ru": "Normal — перевод «нормально» слово в слово, по-английски так не отвечают. Можно Great или Fine.",
+     "en": "Normal is «нормально» word for word; English does not answer that way. Say Great or Fine."
     }
    ],
-   "translation_ru": "— Добро пожаловать в команду, Кейт! Приятно познакомиться! — Мне тоже! Я могу играть за Мантис или Ракету.",
+   "translation_ru": "— Привет, Рита! Как дела? Хочешь снова играть за Джинкс? — Отлично, спасибо! Да, я её обожаю.",
    "gloss": null
+  },
+  {
+   "theme": "a1-small-talk",
+   "kind": "pick_word",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "\"My shift is over. Have a good evening, Zara!\" \"___! See you tomorrow.\"",
+   "full": "\"My shift is over. Have a good evening, Zara!\" \"Thanks, you too! See you tomorrow.\"",
+   "options": [
+    {
+     "text": "Fine, thanks",
+     "right": false,
+     "tag": "reply-to-other-greeting",
+     "ru": "Fine, thanks отвечает на How are you?, а коллега желает хорошего вечера. На пожелание отвечают Thanks, you too.",
+     "en": "Fine, thanks answers How are you?, but your colleague wishes you a good evening. A wish takes Thanks, you too."
+    },
+    {
+     "text": "Thanks, me too",
+     "right": false,
+     "tag": "me-too-for-you-too",
+     "ru": "Me too — «я тоже», так пожелание не возвращают. Нужно you too: «и тебе».",
+     "en": "Me too means I also, which does not return a wish. Say you too."
+    },
+    {
+     "text": "Thanks, you too",
+     "right": true,
+     "tag": null,
+     "ru": "Have a good evening! — пожелание, и вечер желают в ответ: Thanks, you too!",
+     "en": "Have a good evening! is a wish, and you wish it back: Thanks, you too!"
+    }
+   ],
+   "translation_ru": "— Моя смена закончилась. Хорошего вечера, Зара! — Спасибо, и тебе! До завтра.",
+   "gloss": "shift — смена"
   },
   {
    "theme": "a1-small-talk",
@@ -1417,6 +1417,39 @@
     }
    ],
    "translation_ru": "— Всем здравствуйте! Я мисс Хилл, ваша новая учительница английского. Приятно познакомиться! — Нам тоже очень приятно, мисс Хилл!",
+   "gloss": null
+  },
+  {
+   "theme": "a1-small-talk",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "\"Hi! You're Nadia's brother, right? How are you?\" \"___! Yes, I'm Dan.\"",
+   "full": "\"Hi! You're Nadia's brother, right? How are you?\" \"Good, thanks! Yes, I'm Dan.\"",
+   "options": [
+    {
+     "text": "Good, thanks",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос — How are you?, а ответ на него — Good, thanks: «Хорошо, спасибо».",
+     "en": "The question is How are you?, and Good, thanks answers it."
+    },
+    {
+     "text": "Nice to meet you too",
+     "right": false,
+     "tag": "reply-to-other-greeting",
+     "ru": "Это ответ на Nice to meet you, но его никто не сказал: спросили How are you?. Too здесь не к чему.",
+     "en": "This answers Nice to meet you, but nobody said it: the question was How are you? Too has nothing to go back to."
+    },
+    {
+     "text": "Normal, thanks",
+     "right": false,
+     "tag": "russian-reply-calque",
+     "ru": "Normal — перевод русского «нормально» слово в слово. По-английски говорят Good или Fine, thanks.",
+     "en": "Normal is Russian «нормально» word for word. English says Good or Fine, thanks."
+    }
+   ],
+   "translation_ru": "— Привет! Ты брат Нади, да? Как дела? — Хорошо, спасибо! Да, я Дэн.",
    "gloss": null
   },
   {
@@ -1455,133 +1488,100 @@
   {
    "theme": "a1-small-talk",
    "kind": "pick_reply",
-   "interest": "lol",
+   "interest": "general",
    "contrast": false,
-   "sentence": "Hey, Rita! How are you? Do you want to play Jinx again?",
-   "full": "Great, thanks! Yes, I love her.",
+   "sentence": "Hello! I'm Sam, your driver today. How are you?",
+   "full": "Fine, thanks! To the airport, please.",
    "options": [
     {
-     "text": "Great, thanks! Yes, I love her.",
+     "text": "Fine, thanks! To the airport, please.",
      "right": true,
      "tag": null,
-     "ru": "Great, thanks — «Отлично, спасибо»: живой ответ на How are you?.",
-     "en": "Great, thanks is a lively answer to How are you?"
+     "ru": "Водитель спросил How are you?: отвечают Fine, thanks и говорят, куда ехать.",
+     "en": "The driver asked How are you?, so you say Fine, thanks and then where to go."
     },
     {
-     "text": "Normally, thanks! Yes, I love her.",
+     "text": "Normal, thanks! To the airport, please.",
      "right": false,
      "tag": "russian-reply-calque",
-     "ru": "Normally — наречие: «обычно», «как положено». На How are you? так не отвечают.",
-     "en": "Normally is an adverb: usually, or in the normal way. It does not answer How are you?"
+     "ru": "Normal — это русское «нормально» по-английски. Так не говорят, нужно Fine.",
+     "en": "Normal is Russian «нормально» put into English. Nobody says it; use Fine."
     },
     {
-     "text": "Normal, thanks! Yes, I love her.",
-     "right": false,
-     "tag": "russian-reply-calque",
-     "ru": "Normal — перевод «нормально» слово в слово, по-английски так не отвечают. Можно Great или Fine.",
-     "en": "Normal is «нормально» word for word; English does not answer that way. Say Great or Fine."
-    }
-   ],
-   "translation_ru": "— Привет, Рита! Как дела? Хочешь снова играть за Джинкс? — Отлично, спасибо! Да, я её обожаю.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-small-talk",
-   "kind": "pick_reply",
-   "interest": "marvel_rivals",
-   "contrast": false,
-   "sentence": "Great game, Hulk! Have a good night!",
-   "full": "Thanks, you too! Let's play again tomorrow.",
-   "options": [
-    {
-     "text": "Fine, thanks! Let's play again tomorrow.",
+     "text": "Nice to meet you too! To the airport, please.",
      "right": false,
      "tag": "reply-to-other-greeting",
-     "ru": "Fine, thanks отвечает на How are you?, а тебе желают хорошей ночи.",
-     "en": "Fine, thanks answers How are you?, but this is a wish for a good night."
-    },
-    {
-     "text": "Thanks, you too! Let's play again tomorrow.",
-     "right": true,
-     "tag": null,
-     "ru": "Have a good night! — пожелание, и его возвращают: Thanks, you too!",
-     "en": "Have a good night! is a wish, and you return it: Thanks, you too!"
-    },
-    {
-     "text": "Thanks, me too! Let's play again tomorrow.",
-     "right": false,
-     "tag": "me-too-for-you-too",
-     "ru": "Me too значит «я тоже», а пожелание возвращают словами you too.",
-     "en": "Me too means I also; a wish is returned with you too."
+     "ru": "Сэм назвал себя и спросил How are you?, а Nice to meet you не говорил, так что too не к месту.",
+     "en": "Sam gave his name and asked How are you?; he did not say Nice to meet you, so too does not fit."
     }
    ],
-   "translation_ru": "— Отличная игра, Халк! Спокойной ночи! — Спасибо, и тебе! Давай завтра ещё сыграем.",
+   "translation_ru": "— Здравствуйте! Я Сэм, сегодня я ваш водитель. Как ваши дела? — Хорошо, спасибо! В аэропорт, пожалуйста.",
    "gloss": null
   },
   {
    "theme": "a1-small-talk",
-   "kind": "pick_reply",
-   "interest": "general",
-   "contrast": true,
-   "sentence": "Dinner is ready! Enjoy your meal, everyone!",
-   "full": "Thanks, Mum! You too!",
-   "options": [
-    {
-     "text": "Thanks, Mum! Me too!",
-     "right": false,
-     "tag": "me-too-for-you-too",
-     "ru": "Мама тоже ест, но Me too — «я тоже», а не пожелание. Ей желают в ответ: You too!",
-     "en": "Mum eats too, but Me too means I also; it is not a wish. Wish it back to her: You too!"
-    },
-    {
-     "text": "Thanks, Mum! Mutually!",
-     "right": false,
-     "tag": "russian-reply-calque",
-     "ru": "«Взаимно» в ответ на Enjoy your meal по-английски не mutually: так не говорят.",
-     "en": "Mutually is «взаимно» word for word. English does not answer Enjoy your meal with it."
-    },
-    {
-     "text": "Thanks, Mum! You too!",
-     "right": true,
-     "tag": null,
-     "ru": "Мама ужинает со всеми, поэтому ей отвечают You too!: «И тебе приятного аппетита!».",
-     "en": "Mum eats with everyone, so the answer to her wish is You too!"
-    }
-   ],
-   "translation_ru": "— Ужин готов! Всем приятного аппетита! — Спасибо, мам! И тебе!",
-   "gloss": null
-  },
-  {
-   "theme": "a1-small-talk",
-   "kind": "pick_reply",
-   "interest": "general",
+   "kind": "pick_word",
+   "interest": "interviews",
    "contrast": false,
-   "sentence": "Happy New Year, Dasha!",
-   "full": "You too, Misha! Here's a little present for you.",
+   "sentence": "\"Good morning! I'm Irina, the office manager. Nice to meet you.\" \"___. I'm Artem Belov.\"",
+   "full": "\"Good morning! I'm Irina, the office manager. Nice to meet you.\" \"Nice to meet you too. I'm Artem Belov.\"",
    "options": [
     {
-     "text": "You too, Misha! Here's a little present for you.",
-     "right": true,
-     "tag": null,
-     "ru": "На Happy New Year! можно ответить You too!: «И тебя тоже!».",
-     "en": "Happy New Year! can be answered with You too!"
-    },
-    {
-     "text": "Mutually, Misha! Here's a little present for you.",
+     "text": "Mutually",
      "right": false,
      "tag": "russian-reply-calque",
-     "ru": "«Взаимно!» на поздравление по-английски не говорят: mutually так не используют. Нужно You too!",
-     "en": "Russian «Взаимно!» does not become mutually: English never answers a wish with it. Say You too!"
+     "ru": "«Взаимно» дословно — mutually, но в ответ на Nice to meet you так не говорят. Нужно Nice to meet you too.",
+     "en": "«Взаимно» word for word is mutually, but nobody answers Nice to meet you with it. Say Nice to meet you too."
     },
     {
-     "text": "Me too, Misha! Here's a little present for you.",
+     "text": "Nice to meet you too",
+     "right": true,
+     "tag": null,
+     "ru": "Ирина говорит Nice to meet you, и вежливый ответ — Nice to meet you too.",
+     "en": "Irina says Nice to meet you, and the polite answer is Nice to meet you too."
+    },
+    {
+     "text": "Good, thank you",
      "right": false,
-     "tag": "me-too-for-you-too",
-     "ru": "Me too — «я тоже», а не поздравление в ответ. Нужно You too!",
-     "en": "Me too means I also, not a wish in return. Say You too!"
+     "tag": "reply-to-other-greeting",
+     "ru": "Good, thank you — ответ на How are you?, а Ирина ни о чём не спрашивала: она сказала Nice to meet you.",
+     "en": "Good, thank you answers How are you?, but Irina asked nothing: she said Nice to meet you."
     }
    ],
-   "translation_ru": "— С Новым годом, Даша! — И тебя, Миша! Вот тебе маленький подарок.",
+   "translation_ru": "— Доброе утро! Я Ирина, офис-менеджер. Приятно познакомиться. — Мне тоже. Я Артём Белов.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-small-talk",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Hey! How are you? Are you free on Saturday?",
+   "full": "Good, thanks! Yes, I'm free. Why?",
+   "options": [
+    {
+     "text": "Normally, thanks! Yes, I'm free. Why?",
+     "right": false,
+     "tag": "russian-reply-calque",
+     "ru": "Normally говорит, как что-то делают, а о своих делах так не отвечают. Русское «нормально» тут не переводят: говорят Good.",
+     "en": "Normally says how something is done; it does not answer How are you? Russian «нормально» is not translated here: say Good."
+    },
+    {
+     "text": "Good, thanks! Yes, I'm free. Why?",
+     "right": true,
+     "tag": null,
+     "ru": "Good, thanks — простой ответ другу на How are you?.",
+     "en": "Good, thanks is a simple answer to a friend's How are you?"
+    },
+    {
+     "text": "Normal, thanks! Yes, I'm free. Why?",
+     "right": false,
+     "tag": "russian-reply-calque",
+     "ru": "Normal — дословное «нормально», по-английски так о делах не говорят. Нужно Good.",
+     "en": "Normal is «нормально» word for word; English does not answer How are you? with it. Say Good."
+    }
+   ],
+   "translation_ru": "— Привет! Как дела? Ты свободен в субботу? — Хорошо, спасибо! Да, свободен. А что?",
    "gloss": null
   }
  ],
