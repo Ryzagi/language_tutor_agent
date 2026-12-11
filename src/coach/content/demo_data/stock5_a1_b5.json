@@ -26,8 +26,8 @@
      "text": "is any",
      "right": false,
      "tag": "any-in-positive",
-     "ru": "В утвердительном предложении после there is в значении «немного» ставят some, а не any.",
-     "en": "In a positive sentence after there is, a little is some, not any."
+     "ru": "В утвердительном предложении после there is ставят some, а не any.",
+     "en": "In a positive sentence after there is, use some, not any."
     }
    ],
    "translation_ru": "Не бегай! На полу вода.",
@@ -111,8 +111,8 @@
      "text": "Oh no! There's any chocolate on it.",
      "right": false,
      "tag": "any-in-positive",
-     "ru": "Это утверждение, а в значении «немного» в утвердительном предложении нужно some.",
-     "en": "This is a positive statement, and a little in a positive sentence is some."
+     "ru": "Это утверждение, поэтому нужно some, а не any.",
+     "en": "This is a positive statement, so it takes some, not any."
     },
     {
      "text": "Oh no! There's some chocolate on it.",
@@ -203,32 +203,32 @@
    "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Is it cold in Moscow now?",
-   "full": "Yes! There's some snow outside.",
+   "sentence": "Do you have any photos of your cat?",
+   "full": "I don't have any photos, but I have some videos!",
    "options": [
     {
-     "text": "Yes! There's some snow outside.",
+     "text": "I have no any photos, but I have some videos!",
+     "right": false,
+     "tag": "no-any",
+     "ru": "No any — это «никаких фото нет» по словам. Нужно don't have any photos (или have no photos).",
+     "en": "No any copies «никаких фото нет» word for word. Say don't have any photos (or have no photos)."
+    },
+    {
+     "text": "I don't have any photos, but I have some videos!",
      "right": true,
      "tag": null,
-     "ru": "Снег есть: это утверждение, поэтому some; snow неисчисляемое, значит is (there's).",
-     "en": "There is snow, a positive statement, so some; snow is uncountable, so is (there's)."
+     "ru": "В отрицательной половине (don't have) — any, в утвердительной (I have) — some.",
+     "en": "In the negative half, don't have, use any; in the positive half, I have, use some."
     },
     {
-     "text": "Yes! There are some snow outside.",
-     "right": false,
-     "tag": "uncountable-plural-verb",
-     "ru": "Snow — неисчисляемое слово: there's, а не there are.",
-     "en": "Snow is an uncountable noun: there's, not there are."
-    },
-    {
-     "text": "Yes! There's any snow outside.",
+     "text": "I don't have any photos, but I have any videos!",
      "right": false,
      "tag": "any-in-positive",
-     "ru": "Any ставят в отрицаниях и вопросах, а «на улице есть снег» — утверждение, тут нужно some.",
-     "en": "Any goes in negatives and questions; «на улице есть снег» is positive, so it needs some."
+     "ru": "«Видео есть» — утверждение, а в утвердительном предложении нужно some videos, не any.",
+     "en": "«Видео есть» is a positive statement, and a positive sentence needs some videos, not any."
     }
    ],
-   "translation_ru": "— В Москве сейчас холодно? — Да! На улице снег.",
+   "translation_ru": "— У тебя есть фото твоего кота? — Фото нет, но есть видео!",
    "gloss": null
   },
   {
@@ -236,32 +236,32 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "This cafe is nice, but there ___ Wi-Fi.",
-   "full": "This cafe is nice, but there isn't any Wi-Fi.",
+   "sentence": "This cafe is nice, but it ___ Wi-Fi.",
+   "full": "This cafe is nice, but it doesn't have any Wi-Fi.",
    "options": [
     {
-     "text": "isn't any",
+     "text": "doesn't have any",
      "right": true,
      "tag": null,
-     "ru": "Isn't делает предложение отрицанием, поэтому any.",
-     "en": "Isn't makes the sentence negative, so any."
+     "ru": "Doesn't have делает предложение отрицанием, поэтому any.",
+     "en": "Doesn't have makes the sentence negative, so any."
     },
     {
-     "text": "isn't some",
+     "text": "doesn't have some",
      "right": false,
      "tag": "some-in-negative",
-     "ru": "Some — для утвердительных предложений; после isn't нужно any.",
-     "en": "Some is for positive sentences; after isn't you need any."
+     "ru": "Some — для утвердительных предложений; после doesn't have нужно any.",
+     "en": "Some is for positive sentences; after doesn't have you need any."
     },
     {
-     "text": "is no any",
+     "text": "has no any",
      "right": false,
      "tag": "no-any",
-     "ru": "Слово no уже делает предложение отрицанием, any к нему не добавляют. Правильно: isn't any.",
-     "en": "No already makes the sentence negative; any is not added to it. Say isn't any."
+     "ru": "Слово no уже делает предложение отрицанием, any к нему не добавляют: doesn't have any (или has no Wi-Fi).",
+     "en": "No already makes the sentence negative; any is not added to it: doesn't have any (or has no Wi-Fi)."
     }
    ],
-   "translation_ru": "Это кафе хорошее, но здесь нет вай-фая.",
+   "translation_ru": "Это кафе хорошее, но в нём нет вай-фая.",
    "gloss": null
   },
   {
@@ -368,32 +368,32 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "Sorry, there ___ jobs for designers at the moment.",
-   "full": "Sorry, there aren't any jobs for designers at the moment.",
+   "sentence": "Sorry, we ___ jobs for designers. We only need programmers.",
+   "full": "Sorry, we don't have any jobs for designers. We only need programmers.",
    "options": [
     {
-     "text": "aren't some",
+     "text": "don't have some",
      "right": false,
      "tag": "some-in-negative",
-     "ru": "В отрицании (aren't) нужно any, а не some: по-русски тут просто «вакансий нет».",
-     "en": "In a negative, aren't, it is any, not some; Russian just says «вакансий нет»."
+     "ru": "В отрицании (don't have) нужно any, а не some: по-русски тут просто «вакансий нет».",
+     "en": "In a negative, don't have, it is any, not some; Russian just says «вакансий нет»."
     },
     {
-     "text": "aren't any",
+     "text": "don't have any",
      "right": true,
      "tag": null,
-     "ru": "Вакансий нет: это отрицание, поэтому aren't any.",
-     "en": "There are no jobs: a negative, so aren't any."
+     "ru": "Вакансий для дизайнеров нет: это отрицание, поэтому don't have any.",
+     "en": "There are no jobs for designers: a negative, so don't have any."
     },
     {
-     "text": "are no any",
+     "text": "have no any",
      "right": false,
      "tag": "no-any",
-     "ru": "Либо no, либо not … any, но не оба сразу: are no any — ошибка.",
-     "en": "Use either no or not ... any, never both: are no any is wrong."
+     "ru": "Либо no, либо not … any, но не оба сразу: have no any — ошибка.",
+     "en": "Use either no or not ... any, never both: have no any is wrong."
     }
    ],
-   "translation_ru": "Извините, сейчас нет вакансий для дизайнеров.",
+   "translation_ru": "Извините, у нас нет вакансий для дизайнеров. Нам нужны только программисты.",
    "gloss": null
   },
   {
@@ -533,32 +533,32 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Can you pay for lunch today?",
-   "full": "I can't. There isn't any money on my card.",
+   "sentence": "Let's have lunch together!",
+   "full": "OK, but there isn't any money on my card. Do you have any cash?",
    "options": [
     {
-     "text": "I can't. There isn't any money on my card.",
+     "text": "OK, but there isn't any money on my card. Do you have any cash?",
      "right": true,
      "tag": null,
      "ru": "Money неисчисляемое, поэтому isn't; это отрицание, поэтому any.",
      "en": "Money is uncountable, so isn't; it is a negative, so any."
     },
     {
-     "text": "I can't. There is no any money on my card.",
+     "text": "OK, but there is no any money on my card. Do you have any cash?",
      "right": false,
      "tag": "no-any",
      "ru": "No и any вместе не ставят: there isn't any money (или there is no money).",
      "en": "No and any never go together: there isn't any money (or there is no money)."
     },
     {
-     "text": "I can't. There aren't any money on my card.",
+     "text": "OK, but there aren't any money on my card. Do you have any cash?",
      "right": false,
      "tag": "uncountable-plural-verb",
      "ru": "«Деньги» по-русски во множественном числе, но money неисчисляемое: there isn't, а не aren't.",
      "en": "Russian «деньги» is plural, but money is uncountable: there isn't, not aren't."
     }
    ],
-   "translation_ru": "— Можешь заплатить сегодня за обед? — Не могу. На карте нет денег.",
+   "translation_ru": "— Давай пообедаем вместе! — Давай, но на карте нет денег. У тебя есть наличные?",
    "gloss": null
   },
   {
@@ -566,15 +566,15 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "My brother ___ plans for the weekend. Let's invite him!",
-   "full": "My brother doesn't have any plans for the weekend. Let's invite him!",
+   "sentence": "Our room ___ towels. Can you bring some, please?",
+   "full": "Our room doesn't have any towels. Can you bring some, please?",
    "options": [
     {
      "text": "doesn't have some",
      "right": false,
      "tag": "some-in-negative",
-     "ru": "Doesn't have делает предложение отрицанием, а в отрицании any. Русское «у него нет планов» не подсказывает, и some ставят наугад.",
-     "en": "Doesn't have makes a negative, and a negative takes any. Russian «у него нет планов» gives no clue, so some is a guess."
+     "ru": "Doesn't have делает предложение отрицанием, а в отрицании any. Русское «в номере нет полотенец» не подсказывает, и some ставят наугад.",
+     "en": "Doesn't have makes a negative, and a negative takes any. Russian «нет полотенец» gives no clue, so some is a guess."
     },
     {
      "text": "doesn't have any",
@@ -591,7 +591,7 @@
      "en": "Has no any has one word too many: no already means not any. Say doesn't have any."
     }
    ],
-   "translation_ru": "У моего брата нет планов на выходные. Давай его позовём!",
+   "translation_ru": "В нашем номере нет полотенец. Можете принести, пожалуйста?",
    "gloss": null
   },
   {
@@ -632,8 +632,8 @@
    "kind": "fill_gap",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "My daughter loves Groot, but she ___ skins for him.",
-   "full": "My daughter loves Groot, but she doesn't have any skins for him.",
+   "sentence": "My daughter loves Groot, but she ___ skins for him, so he always looks the same.",
+   "full": "My daughter loves Groot, but she doesn't have any skins for him, so he always looks the same.",
    "options": [
     {
      "text": "has no any",
@@ -657,7 +657,7 @@
      "en": "Some does not go in a negative: doesn't have any."
     }
    ],
-   "translation_ru": "Моя дочь обожает Грута, но у неё нет для него скинов.",
+   "translation_ru": "Моя дочь обожает Грута, но у неё нет для него скинов, поэтому он всегда выглядит одинаково.",
    "gloss": "skin — внешний вид героя в игре"
   },
   {
@@ -695,35 +695,35 @@
   },
   {
    "theme": "a1-some-any",
-   "kind": "fill_gap",
+   "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Want to watch a film tonight? There ___ popcorn at my place!",
-   "full": "Want to watch a film tonight? There is some popcorn at my place!",
+   "sentence": "What do you want to do this weekend?",
+   "full": "I don't have any ideas. Do you have any plans?",
    "options": [
     {
-     "text": "is some",
+     "text": "I don't have some ideas. Do you have any plans?",
+     "right": false,
+     "tag": "some-in-negative",
+     "ru": "После don't have some не ставят: «идей нет» — это don't have any ideas.",
+     "en": "Some does not follow don't have: «идей нет» is don't have any ideas."
+    },
+    {
+     "text": "I have no any ideas. Do you have any plans?",
+     "right": false,
+     "tag": "no-any",
+     "ru": "Have no any — «нет никаких идей» по словам; правильно don't have any ideas (или have no ideas).",
+     "en": "Have no any is «нет никаких идей» word for word; say don't have any ideas (or have no ideas)."
+    },
+    {
+     "text": "I don't have any ideas. Do you have any plans?",
      "right": true,
      "tag": null,
-     "ru": "Попкорн есть: это утверждение, поэтому some; popcorn неисчисляемое, отсюда is.",
-     "en": "You say there is popcorn, a positive statement, so some; popcorn is uncountable, hence is."
-    },
-    {
-     "text": "is any",
-     "right": false,
-     "tag": "any-in-positive",
-     "ru": "Any ставят в отрицаниях и вопросах, а здесь утверждение: there is some popcorn.",
-     "en": "Any goes in negatives and questions; this is a positive statement: there is some popcorn."
-    },
-    {
-     "text": "are some",
-     "right": false,
-     "tag": "uncountable-plural-verb",
-     "ru": "Popcorn — одно неисчисляемое слово, хотя зёрен много: is, а не are.",
-     "en": "Popcorn is one uncountable noun, though it has many pieces: is, not are."
+     "ru": "Идей нет: это отрицание с don't have, поэтому any.",
+     "en": "No ideas: a negative with don't have, so any."
     }
    ],
-   "translation_ru": "Хочешь вечером посмотреть фильм? У меня дома есть попкорн!",
+   "translation_ru": "— Что хочешь делать в эти выходные? — У меня нет идей. А у тебя есть планы?",
    "gloss": null
   },
   {
