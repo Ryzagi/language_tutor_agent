@@ -1,14 +1,16 @@
 """Orders say what each exercise on a theme must be: its kind, the interest it is set in, how many options it has,
 which of the theme's mistakes go into its wrong options, and whether it contrasts the theme with a form it is confused
-with. Each balance rule is checked on the brief's example and then over many counts, seeds and shapes of notes."""
+with. Each balance rule is checked on the brief's example and then over many counts, seeds and shapes of notes; the
+notes' slots, from which each order takes its mistakes, are checked on notes of several slots."""
 
 import importlib.util
 import os
 import pickle
+import random
 import subprocess
 import sys
 from collections import Counter
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from dataclasses import replace
 from itertools import pairwise
 from pathlib import Path
@@ -16,10 +18,19 @@ from typing import Any
 
 import pytest
 
-from coach.content.model import Content, Contrast, ExerciseKind, ThemeInfo, ThemeType
+from coach.content.model import MAIN_SLOT, Content, Contrast, ExerciseKind, ThemeInfo, ThemeType
+from coach.content.topics import OwnTopic, topic_key
 from coach.engine.levels import Level
 from coach.pipeline import orders as orders_module
-from coach.pipeline.orders import CONTRAST_EVERY, KINDS_FOR, PICK_SENTENCE_SHARE, Order, plan_orders
+from coach.pipeline.orders import (
+    CONTRAST_EVERY,
+    KINDS_FOR,
+    PICK_SENTENCE_SHARE,
+    SLOT_FEWEST,
+    Order,
+    next_order,
+    plan_orders,
+)
 from coach.store.notes import MISTAKES, usable_tags
 from tests.pipeline.samples import info_with_notes, notes_for
 
@@ -30,17 +41,33 @@ COUNTS = range(31)  # every count from none to past several laps of any notes' m
 SEEDS = range(8)
 ONE = ["general"]
 CONTRASTS = range(1, 4)  # the numbers of contrast entries the sweeps of contrast orders try
+ENDLESS = 61  # orders 0 to 60: the sequence a pair of topic and theme is dealt, looked at far past any lap
+DOTA = OwnTopic(topic_key("Dota 2") or "", "Dota 2", medical=False)
 
 
 def with_mistakes(content: Content, number: int, contrasts: int = 0, **changes: Any) -> ThemeInfo:
     """THEME with notes holding ``number`` mistakes, on the tags it may use, in map order, and ``contrasts`` contrast
     entries, tied to the first mistakes; ``changes`` as for ``info_with_notes``."""
+    return with_slots(content, [(MAIN_SLOT, number)], contrasts, **changes)
+
+
+def with_slots(content: Content, slots: Sequence[tuple[str, int]], contrasts: int = 0, **changes: Any) -> ThemeInfo:
+    """THEME with notes whose mistakes, on the tags it may use in map order, fill ``slots`` in turn, each (label, number
+    of mistakes); ``contrasts`` contrast entries, tied to the first mistakes; ``changes`` as for ``info_with_notes``."""
     sample = notes_for(content, THEME).mistakes[0]
+    number = sum(size for _slot, size in slots)
     tags = list(usable_tags(content, THEME))[:number]
     assert len(tags) == number
-    mistakes = tuple(replace(sample, tag=tag) for tag in tags)
+    labels = [slot for slot, size in slots for _ in range(size)]
+    mistakes = tuple(replace(sample, tag=tag, slot=slot) for tag, slot in zip(tags, labels, strict=True))
     entries = tuple(Contrast(f"form {n}", tag) for n, tag in enumerate(tags[:contrasts], 1))
     return info_with_notes(content, THEME, mistakes=mistakes, contrast=entries, **changes)
+
+
+def slot_of(info: ThemeInfo) -> dict[str, str]:
+    """Tag -> the slot of its mistake in the notes of ``info``."""
+    assert info.notes is not None
+    return {mistake.tag: mistake.slot for mistake in info.notes.mistakes}
 
 
 def without_contrast(info: ThemeInfo) -> ThemeInfo:
@@ -49,11 +76,11 @@ def without_contrast(info: ThemeInfo) -> ThemeInfo:
 
 
 def every_plan(content: Content, contrasts: int = 0) -> Iterator[tuple[str, ThemeInfo, int, int, list[Order]]]:
-    """The plans for notes of every allowed number of mistakes, with ``contrasts`` contrast entries, at every level,
-    over every count and seed, each with a line that says which plan it is, the notes' theme, the count asked for and
-    the seed."""
-    fewest, most = MISTAKES
-    for number in range(fewest, most + 1):
+    """The plans for notes of every number of mistakes one slot may be dealt from up to the most notes may hold, with
+    ``contrasts`` contrast entries, at every level, over every count and seed, each with a line that says which plan it
+    is, the notes' theme, the count asked for and the seed."""
+    _fewest, most = MISTAKES
+    for number in range(SLOT_FEWEST, most + 1):
         for level in Level:
             info = with_mistakes(content, number, contrasts, level=level)
             for count in COUNTS:
@@ -282,20 +309,190 @@ def test_the_orders_do_not_depend_on_the_process(content, tmp_path):
 
 @pytest.mark.parametrize(
     "case",
-    ["no-notes", "no-interests", "unknown-interest", "negative-count", "too-few-tags", "contrast-tag-not-a-mistake"],
+    ["no-notes", "no-interests", "unknown-interest", "negative-count", "no-usable-slot", "contrast-tag-not-a-mistake"],
 )
 def test_what_cannot_be_planned_is_refused(content, case):
     info = info_with_notes(content, THEME)  # B1: an order has three wrong options
     first, second, third, *_rest = info.notes.mistakes
-    two_tags = (first, second, replace(third, tag=first.tag))  # three mistakes, but only two different tags
+    alone = (first, replace(second, slot="b"), replace(third, slot="c"))  # three slots of one mistake each
     stray = (Contrast("the past simple", "no-such-tag"),)  # a contrast order would hold a tag the notes do not hold
     planned, count, interests, says = {
         "no-notes": (replace(info, notes=None), 4, ONE, "no writer notes"),
         "no-interests": (info, 4, [], "interest"),
         "unknown-interest": (info, 4, ["general", "cooking"], "cooking"),
         "negative-count": (info, -1, ONE, "negative"),
-        "too-few-tags": (replace(info, notes=replace(info.notes, mistakes=two_tags)), 4, ONE, "2 different"),
+        "no-usable-slot": (replace(info, notes=replace(info.notes, mistakes=alone, contrast=())), 4, ONE, "no slot"),
         "contrast-tag-not-a-mistake": (replace(info, notes=replace(info.notes, contrast=stray)), 4, ONE, "no-such-tag"),
     }[case]
     with pytest.raises(ValueError, match=says):
         plan_orders(planned, count, interests, seed=0)
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "no-notes",
+        "no-usable-slot",
+        "negative-k",
+        "unknown-interest",
+        "topic-key-without-its-topic",
+        "another-topic",
+        "built-in-interest-with-a-topic",
+    ],
+)
+def test_what_next_order_cannot_deal_is_refused(content, case):
+    info = info_with_notes(content, THEME)
+    first, second, *_rest = info.notes.mistakes
+    alone = replace(info, notes=replace(info.notes, mistakes=(first, replace(second, slot="b")), contrast=()))
+    chess = OwnTopic(topic_key("chess") or "", "chess", medical=False)
+    dealt, interest, k, topic, says = {
+        "no-notes": (replace(info, notes=None), "general", 0, None, "no writer notes"),
+        "no-usable-slot": (alone, "general", 0, None, "no slot"),
+        "negative-k": (info, "general", -1, None, "negative"),
+        "unknown-interest": (info, "cooking", 0, None, "cooking"),
+        "topic-key-without-its-topic": (info, DOTA.key, 0, None, DOTA.key),  # a topic's key, but no topic is given
+        "another-topic": (info, DOTA.key, 0, chess, DOTA.key),  # the topic given is another one
+        "built-in-interest-with-a-topic": (info, "general", 0, DOTA, "general"),  # the order would say two things
+    }[case]
+    with pytest.raises(ValueError, match=says):
+        next_order(dealt, interest, k, seed=0, topic=topic)
+
+
+def test_an_own_topic_s_orders_carry_the_topic_and_its_key(content):
+    info = info_with_notes(content, THEME)
+    orders = [next_order(info, DOTA.key, k, seed=4, topic=DOTA) for k in range(12)]
+    assert all(order.interest == DOTA.key and order.topic == DOTA for order in orders)
+    built_in = [next_order(info, "general", k, seed=4) for k in range(12)]
+    assert all(order.topic is None for order in built_in)
+    # the interest only names where an order is set: the same seed deals the same orders for a topic and for "general"
+    assert [replace(order, interest="general", topic=None) for order in orders] == built_in
+
+
+def test_the_sequence_is_endless_and_each_prefix_stays_as_it_was(content):
+    """``next_order`` deals the k-th order of one endless sequence: the orders up to k never change as k grows, and
+    ``plan_orders`` is that sequence's first orders, the interests taking turns."""
+    shapes = [
+        [(MAIN_SLOT, 4)],
+        [(MAIN_SLOT, SLOT_FEWEST)],
+        [("a", 3), ("b", 2), ("c", 1)],
+        [("a", 2), ("b", 2), ("c", 4)],
+    ]
+    for slots in shapes:
+        for level in (Level.A1, Level.B1):
+            info = with_slots(content, slots, contrasts=2, level=level)
+            for seed in range(3):
+                endless = plan_orders(info, ENDLESS, ONE, seed)
+                where = f"{slots}, {level.label}, seed {seed}"
+                assert [next_order(info, "general", k, seed) for k in range(ENDLESS)] == endless, where
+                for count in (0, 1, 7, 30):
+                    assert plan_orders(info, count, ONE, seed) == endless[:count], where
+                interests = ["general", "tech", "lol"]
+                dealt = [next_order(info, interests[n % 3], n, seed) for n in range(20)]
+                assert plan_orders(info, 20, interests, seed) == dealt, where
+
+
+def every_slotted_plan(content: Content, contrasts: int = 0) -> Iterator[tuple[str, ThemeInfo, list[Order]]]:
+    """The first ``ENDLESS`` orders for notes of several shapes of slots, with ``contrasts`` contrast entries, at every
+    level and every seed of ``SEEDS``, each with a line that says which they are."""
+    shapes = [
+        [("a", 3), ("b", 2), ("c", 1)],
+        [("a", 2), ("b", 2)],
+        [("a", 1), ("b", 5), ("c", 2)],
+        [("a", 4), ("b", 4)],
+    ]
+    for slots in shapes:
+        for level in Level:
+            info = with_slots(content, slots, contrasts, level=level)
+            for seed in SEEDS:
+                yield (
+                    f"{slots}, {contrasts} contrast entries, {level.label}, seed {seed}",
+                    info,
+                    plan_orders(info, ENDLESS, ONE, seed),
+                )
+
+
+def test_every_order_takes_its_mistakes_from_one_slot_of_two_or_more(content):
+    for contrasts in (0, 3):
+        for where, info, orders in every_slotted_plan(content, contrasts):
+            slots = slot_of(info)
+            sizes = Counter(slots.values())
+            easy = info.theme.level <= Level.A2
+            for order in orders:
+                [slot] = {slots[tag] for tag in order.mistakes}  # one slot
+                assert sizes[slot] >= SLOT_FEWEST, where  # a slot of one mistake is never dealt from
+                assert len(set(order.mistakes)) == len(order.mistakes) == order.options - 1, where
+                assert order.options == min(3 if easy else 4, sizes[slot] + 1), where
+            used = {slots[tag] for order in orders for tag in order.mistakes}
+            assert used == {slot for slot, size in sizes.items() if size >= SLOT_FEWEST}, where
+
+
+@pytest.mark.parametrize("level", list(Level))
+def test_a_slot_of_two_gives_three_options_at_every_level(content, level):
+    info = with_mistakes(content, SLOT_FEWEST, contrasts=1, level=level)
+    tags = {mistake.tag for mistake in info.notes.mistakes}
+    for seed in SEEDS:
+        orders = plan_orders(info, 30, ONE, seed)
+        assert all(order.options == 3 and set(order.mistakes) == tags for order in orders)
+
+
+def test_slots_take_turns_in_proportion_to_their_size(content):
+    """Each round of turns, as many as the usable slots hold mistakes together, gives each slot as many turns as it
+    holds mistakes, so every prefix of whole rounds uses the slots exactly in proportion to their size."""
+    for where, info, orders in every_slotted_plan(content):
+        slots = slot_of(info)
+        sizes = {slot: size for slot, size in Counter(slots.values()).items() if size >= SLOT_FEWEST}
+        turn = sum(sizes.values())
+        dealt = [slots[order.mistakes[0]] for order in orders]
+        for rounds in range(1, len(dealt) // turn + 1):
+            assert Counter(dealt[: rounds * turn]) == {slot: rounds * size for slot, size in sizes.items()}, where
+
+
+def test_within_a_slot_every_mistake_is_used_about_as_often_as_any_other(content):
+    for where, info, orders in every_slotted_plan(content):
+        slots = slot_of(info)
+        for slot in {slots[order.mistakes[0]] for order in orders}:
+            used = Counter(tag for order in orders for tag in order.mistakes if slots[tag] == slot)
+            times = [used[tag] for tag, its in slots.items() if its == slot]
+            assert max(times) - min(times) <= 1, f"{where}, slot {slot}"
+
+
+def test_a_contrast_order_holds_an_entry_of_its_own_slot_and_every_entry_is_used(content):
+    """Every fourth order is a contrast when its slot holds the tag of a contrast entry; that slot's entries take turns
+    in its contrast orders, so each entry of a slot that is dealt from is used."""
+    for where, info, orders in every_slotted_plan(content, contrasts=4):
+        slots = slot_of(info)
+        sizes = Counter(slots.values())
+        tied = {entry.tag for entry in info.notes.contrast}
+        for number, order in enumerate(orders):
+            slot = slots[order.mistakes[0]]
+            can = number % CONTRAST_EVERY == CONTRAST_EVERY - 1 and any(slots[tag] == slot for tag in tied)
+            assert order.contrast == can, f"{where}, order {number}"
+            assert not order.contrast or tied & set(order.mistakes), f"{where}, order {number}"
+        used = {tag for order in orders if order.contrast for tag in order.mistakes if tag in tied}
+        assert used == {tag for tag in tied if sizes[slots[tag]] >= SLOT_FEWEST}, where
+
+
+def test_pick_sentence_is_at_most_one_in_five_in_every_prefix_up_to_a2(content):
+    for slots in ([(MAIN_SLOT, 4)], [("a", 2), ("b", 3)]):
+        for level in (Level.A0, Level.A1, Level.A2):
+            info = with_slots(content, slots, level=level)
+            for seed in SEEDS:
+                kinds = [order.kind for order in plan_orders(info, ENDLESS, ONE, seed)]
+                for count in range(ENDLESS + 1):
+                    assert kinds[:count].count(ExerciseKind.PICK_SENTENCE) <= count // PICK_SENTENCE_SHARE
+                # its turns are not lost: it falls behind its share by at most the one turn still to come
+                assert kinds.count(ExerciseKind.PICK_SENTENCE) >= ENDLESS // PICK_SENTENCE_SHARE - 1
+                assert all(kind != after for kind, after in pairwise(kinds))
+
+
+def test_notes_without_slots_keep_today_s_kinds_and_contrast_from_b1(content):
+    """Notes stored before slots existed read as one slot, "main": from B1, where pick_sentence takes every turn of
+    its own, the kinds take turns from the place ``Random(seed)`` draws first, as before slots, and every fourth order
+    is a contrast."""
+    info = info_with_notes(content, THEME)
+    kinds = KINDS_FOR[info.notes.type]
+    for seed in SEEDS:
+        first = random.Random(seed).randrange(len(kinds))
+        orders = plan_orders(info, 12, ONE, seed)
+        assert [order.kind for order in orders] == [kinds[(first + n) % len(kinds)] for n in range(12)]
+        assert [order.contrast for order in orders] == [n % CONTRAST_EVERY == CONTRAST_EVERY - 1 for n in range(12)]
