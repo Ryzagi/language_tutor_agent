@@ -177,7 +177,7 @@
      "text": "tooths",
      "right": false,
      "tag": "s-on-irregular",
-     "ru": "Tooth не получает -s, как hands: его множественное число teeth.",
+     "ru": "В отличие от hands, tooth не получает -s: его множественное число teeth.",
      "en": "Tooth does not take -s the way hands does: its plural is teeth."
     },
     {
@@ -191,8 +191,8 @@
      "text": "teeths",
      "right": false,
      "tag": "double-plural",
-     "ru": "Teeth уже форма множественного числа, второе -s ей не нужно.",
-     "en": "Teeth is already the plural form, so a second -s is wrong."
+     "ru": "Teeth уже форма множественного числа, лишнее -s к ней не добавляют.",
+     "en": "Teeth is already the plural form, so an extra -s is wrong."
     }
    ],
    "translation_ru": "Помой руки и почисти зубы!",
@@ -309,8 +309,8 @@
      "text": "foots",
      "right": false,
      "tag": "s-on-irregular",
-     "ru": "Foot не образует множественное число с -s, как legs: правильно feet.",
-     "en": "Foot does not make its plural with -s like legs: the plural is feet."
+     "ru": "В отличие от legs, foot не образует множественное число с -s: правильно feet.",
+     "en": "Unlike legs, foot does not make its plural with -s: the plural is feet."
     },
     {
      "text": "feets",
@@ -389,8 +389,8 @@
      "text": "feets",
      "right": false,
      "tag": "double-plural",
-     "ru": "В feet уже есть значение «больше одной», второе -s не нужно.",
-     "en": "Feet already means more than one, so it needs no second -s."
+     "ru": "В feet уже есть значение «больше одной», лишнее -s к нему не добавляют.",
+     "en": "Feet already means more than one, so it takes no extra -s."
     }
    ],
    "translation_ru": "У меня слишком большие ноги для этих туфель.",
@@ -467,7 +467,7 @@
    "kind": "pick_reply",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Hey, who are Groot and Rocket?",
+   "sentence": "Hey, who are our Groot and Rocket?",
    "full": "My two children! Be nice to them.",
    "options": [
     {
@@ -493,7 +493,7 @@
     }
    ],
    "translation_ru": "— Эй, кто у нас Грут и Ракета? — Двое моих детей! Будьте с ними помягче.",
-   "gloss": null
+   "gloss": "Groot, Rocket — герои Marvel Rivals; здесь: игроки, которые за них играют"
   },
   {
    "theme": "a1-irregular-plurals",
@@ -540,7 +540,7 @@
      "text": "Yes, please. Where are the shoes for mans?",
      "right": false,
      "tag": "s-on-irregular",
-     "ru": "К man не добавляют -s, как к shoes: его множественное число men.",
+     "ru": "В отличие от shoes, к man не добавляют -s: его множественное число men.",
      "en": "Man does not take -s the way shoes does: its plural is men."
     },
     {
@@ -877,7 +877,7 @@
      "text": "My grandpa is 80, and he lives alone.",
      "right": true,
      "tag": null,
-     "ru": "Возраст говорят с is: my grandpa is 80. Live глагол: he lives, с -s и без is.",
+     "ru": "О возрасте говорят с is: my grandpa is 80. Live глагол: he lives, с -s и без is.",
      "en": "Age takes is: my grandpa is 80. Live is a verb: he lives, with -s and no is."
     },
     {
@@ -962,32 +962,32 @@
    "kind": "pick_reply",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "So, tell me about yourself.",
-   "full": "I'm a designer, and I know Figma well.",
+   "sentence": "Our working day starts at eight.",
+   "full": "I understand. I'm OK with that.",
    "options": [
     {
-     "text": "I a designer, and I know Figma well.",
+     "text": "I understand. I OK with that.",
      "right": false,
      "tag": "be-omitted",
-     "ru": "«Я дизайнер» по-русски без глагола, но в английском перед a designer нужен am: I'm a designer.",
-     "en": "Russian «я дизайнер» has no verb, but English needs am before a designer: I'm a designer."
+     "ru": "Перед OK, как перед прилагательным, нужен am: I'm OK with that.",
+     "en": "OK works like an adjective here, so it needs am before it: I'm OK with that."
     },
     {
-     "text": "I'm a designer, and I know Figma well.",
+     "text": "I understand. I'm OK with that.",
      "right": true,
      "tag": null,
-     "ru": "Перед существительным a designer нужен am: I'm. Know глагол, поэтому I know без am.",
-     "en": "The noun a designer needs am: I'm. Know is a verb, so I know, with no am."
+     "ru": "Understand глагол: I understand, без am. OK здесь как прилагательное, перед ним нужен am: I'm OK.",
+     "en": "Understand is a verb: I understand, with no am. OK works as an adjective here, so it needs am: I'm OK."
     },
     {
-     "text": "I'm a designer, and I am know Figma well.",
+     "text": "I am understand. I'm OK with that.",
      "right": false,
      "tag": "be-before-verb",
-     "ru": "Am ставят перед существительным или прилагательным, а не перед глаголом know: I know.",
-     "en": "Am goes before a noun or an adjective, not before the verb know: I know."
+     "ru": "«Понимаю» по-английски I understand: am перед глаголом не ставят.",
+     "en": "«Понимаю» is I understand: am does not go before a verb."
     }
    ],
-   "translation_ru": "— Итак, расскажите о себе. — Я дизайнер и хорошо знаю Figma.",
+   "translation_ru": "— Наш рабочий день начинается в восемь. — Понимаю. Меня это устраивает.",
    "gloss": null
   },
   {
@@ -995,32 +995,32 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Ask Dima. He ___ the way.",
-   "full": "Ask Dima. He knows the way.",
+   "sentence": "Dad ___ with you: the soup needs more salt.",
+   "full": "Dad agrees with you: the soup needs more salt.",
    "options": [
     {
-     "text": "is knows",
+     "text": "is agrees",
      "right": false,
      "tag": "be-before-verb",
-     "ru": "«Он знает» по-английски he knows: is перед глаголом не нужен.",
-     "en": "«Он знает» is he knows: no is goes before the verb."
+     "ru": "Agree не прилагательное, а глагол, поэтому is перед ним не ставят: dad agrees.",
+     "en": "Agree is a verb, not an adjective, so no is goes before it: dad agrees."
     },
     {
-     "text": "know",
+     "text": "agree",
      "right": false,
      "tag": "no-third-s",
-     "ru": "После he к глаголу добавляют -s: knows.",
-     "en": "After he the verb adds -s: knows."
+     "ru": "Dad это he, поэтому у agree окончание -s: agrees.",
+     "en": "Dad is he, so agree takes -s: agrees."
     },
     {
-     "text": "knows",
+     "text": "agrees",
      "right": true,
      "tag": null,
-     "ru": "Know обычный глагол: he knows, без is и с -s.",
-     "en": "Know is a normal verb: he knows, with no is and with -s."
+     "ru": "«Согласен» по-русски похоже на прилагательное, но agree глагол: dad agrees, с -s и без is.",
+     "en": "«Согласен» looks like an adjective, but agree is a verb: dad agrees, with -s and no is."
     }
    ],
-   "translation_ru": "Спроси Диму. Он знает дорогу.",
+   "translation_ru": "Папа с тобой согласен: супу не хватает соли.",
    "gloss": null
   },
   {
@@ -1061,32 +1061,32 @@
    "kind": "pick_sentence",
    "interest": "tech",
    "contrast": false,
-   "sentence": "Как сказать: «Мой брат работает в IT»?",
-   "full": "My brother works in IT.",
+   "sentence": "Как сказать: «Мой начальник со мной согласен: приложение слишком медленное»?",
+   "full": "My boss agrees with me: the app is too slow.",
    "options": [
     {
-     "text": "My brother works in IT.",
+     "text": "My boss agrees with me: the app is too slow.",
      "right": true,
      "tag": null,
-     "ru": "Work обычный глагол: без is, а после my brother (he) с -s.",
-     "en": "Work is a normal verb: no is, and after my brother (he) it takes -s."
+     "ru": "Agree глагол: my boss agrees, с -s и без is. Is стоит только перед прилагательным slow.",
+     "en": "Agree is a verb: my boss agrees, with -s and no is. Is goes only before the adjective slow."
     },
     {
-     "text": "My brother is works in IT.",
+     "text": "My boss is agrees with me: the app is too slow.",
      "right": false,
      "tag": "be-before-verb",
-     "ru": "«Работает» это глагол, is перед ним не нужен: works.",
-     "en": "«Работает» is a verb, so no is goes before it: works."
+     "ru": "«Согласен» похоже на «рад», но agree глагол. Is перед ним лишний: my boss agrees.",
+     "en": "«Согласен» looks like «рад», but agree is a verb, so is before it is wrong: my boss agrees."
     },
     {
-     "text": "My brother work in IT.",
+     "text": "My boss agree with me: the app is too slow.",
      "right": false,
      "tag": "no-third-s",
-     "ru": "My brother это he, поэтому у глагола окончание -s: works.",
-     "en": "My brother is he, so the verb ends in -s: works."
+     "ru": "My boss это he или she, поэтому у agree окончание -s: agrees.",
+     "en": "My boss is he or she, so agree takes -s: agrees."
     }
    ],
-   "translation_ru": "Мой брат работает в IT.",
+   "translation_ru": "Мой начальник со мной согласен: приложение слишком медленное.",
    "gloss": null
   },
   {
