@@ -5,6 +5,7 @@ from datetime import UTC, datetime, time, timedelta
 import pytest
 
 import coach.worker.main as worker_main
+from coach.content.topics import normalise_topic, quoted_text, topic_key
 from coach.engine.levels import Level
 from coach.engine.notebook import Streak
 from coach.engine.session import new_notebook, next_request, set_paused
@@ -66,6 +67,59 @@ async def test_the_boundary_brings_the_days_first_question_under_its_rule_card(p
     assert (row["kind"], row["learner_day"], row["due_at"], row["expires_at"]) == ("question", 2, B1, B1 + DAY)
     after = await learner_row(pool, lr.id)
     assert (after["day"], after["notified_day"], after["notified_at"]) == (2, 2, B1)
+
+
+REJECTED_TOPIC = "Казино & покер"
+
+
+async def store_topic(pool, text, verdict):
+    """The own topic ``text`` as the night stores it once screened with ``verdict`` (None: not screened yet)."""
+    async with pool.connection() as conn:
+        await conn.execute(
+            "insert into coach.topic (key, norm, text, verdict, created_at) values (%s, %s, %s, %s, %s)",
+            (topic_key(text), normalise_topic(text), quoted_text(text), verdict, T0),
+        )
+
+
+async def notices_told(pool, learner_id):
+    async with pool.connection() as conn:
+        rows = await (
+            await conn.execute(
+                "select topic_key, at from coach.topic_notice where learner_id = %s order by topic_key", (learner_id,)
+            )
+        ).fetchall()
+    return [(row["topic_key"], row["at"]) for row in rows]
+
+
+async def test_a_rejected_topic_is_told_once_after_the_days_question(pool, content, contents):
+    lr = await make_learner(
+        pool, content, notified_day=1, interests=["general", "custom"], custom_interest=" казино  &  ПОКЕР "
+    )
+    await store_topic(pool, REJECTED_TOPIC, "rejected")  # the same topic: his own spelling differs
+    assert await tick(pool, contents, B1) == replace(NOTHING, advanced=1, questions=1, notices=1)
+    assert await tick(pool, contents, B1 + DAY) == replace(NOTHING, advanced=1, questions=1)  # the next day: none
+    question, notice, again = await queued(pool, lr.id)
+    assert (question["kind"], notice["kind"], again["kind"]) == ("question", "notice", "question")
+    assert list(notice["sends"]) == [Send(Screen(texts_ru.TOPIC_REJECTED.format(topic="Казино &amp; покер")))]
+    assert (notice["learner_day"], notice["due_at"], notice["expires_at"]) == (2, B1, B1 + DAY)
+    assert await notices_told(pool, lr.id) == [(topic_key(REJECTED_TOPIC), B1)]
+
+
+@pytest.mark.parametrize("verdict", ["ok", None, "no row"])
+async def test_a_topic_that_is_not_rejected_brings_no_notice(pool, content, contents, verdict):
+    lr = await make_learner(pool, content, notified_day=1, interests=["custom"], custom_interest=REJECTED_TOPIC)
+    if verdict != "no row":
+        await store_topic(pool, REJECTED_TOPIC, verdict)
+    assert await tick(pool, contents, B1) == replace(NOTHING, advanced=1, questions=1)
+    assert [row["kind"] for row in await queued(pool, lr.id)] == ["question"]
+    assert await notices_told(pool, lr.id) == []
+
+
+async def test_a_rejected_topic_he_no_longer_has_among_his_interests_brings_no_notice(pool, content, contents):
+    lr = await make_learner(pool, content, notified_day=1, interests=["general"], custom_interest=REJECTED_TOPIC)
+    await store_topic(pool, REJECTED_TOPIC, "rejected")
+    assert await tick(pool, contents, B1) == replace(NOTHING, advanced=1, questions=1)
+    assert await notices_told(pool, lr.id) == []
 
 
 async def test_his_own_tap_after_the_boundary_gets_there_first(pool, content, contents):

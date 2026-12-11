@@ -1,9 +1,10 @@
 """The worker's tick (§17, §20): three passes over the learners, each queueing his messages in the outbox inside his
 own transaction. The day's first question once his boundary has passed, with the missed-days notice and the quiet
-from seven missed days; one reminder a day while the planned set is unfinished; one follow-up 24 hours after he left
+from seven missed days, and once the notice that his own topic was rejected; one reminder a day while the planned set is unfinished; one follow-up 24 hours after he left
 the start flow. Each learner's row is checked again under its lock, so a tick never races his own taps or another
 tick, and one learner's error never stops the pass."""
 
+import html
 import logging
 from collections import Counter
 from collections.abc import Awaitable, Callable
@@ -20,6 +21,7 @@ from coach.store import outbox
 from coach.store.content import ContentCache
 from coach.store.db import Pool
 from coach.store.learners import LearnerTx, by_id_tx
+from coach.store.topics import untold_rejection
 
 log = logging.getLogger(__name__)
 
@@ -69,7 +71,7 @@ _FOLLOWUP_SCREEN = Screen(
 class TickStats:
     advanced: int  # learners whose day moved
     questions: int
-    notices: int  # the missed-days notices and the day cards of days with nothing to serve
+    notices: int  # the missed-days notices, the day cards of days with nothing to serve, the rejected topics
     reminders: int
     followups: int
     quieted: int
@@ -102,8 +104,9 @@ async def tick(pool: Pool, contents: ContentCache, now: datetime) -> TickStats:
 
 async def _first_question(tx: LearnerTx, now: datetime) -> Counter[str]:
     """Open the days his boundary crossed and queue the day's first question, or, when nothing can be served, the day
-    card; the missed-days notice once per silent stretch; quiet from seven missed days. A paused learner's day is
-    marked handled with nothing sent."""
+    card; after the question, once per learner and topic, the notice that his own topic was rejected; the missed-days
+    notice once per silent stretch; quiet from seven missed days. A paused learner's day is marked handled with nothing
+    sent."""
     counted: Counter[str] = Counter()
     learner = tx.learner
     if (
@@ -135,6 +138,11 @@ async def _first_question(tx: LearnerTx, now: datetime) -> Counter[str]:
                 await _enqueue(tx, "question", sends, nb.day, now, serial=sent.serial)
                 queued = True
                 counted["questions"] += 1
+                rejected = await untold_rejection(tx)
+                if rejected is not None:
+                    notice = Screen(texts_ru.TOPIC_REJECTED.format(topic=html.escape(rejected)))
+                    await _enqueue(tx, "notice", [Send(notice)], nb.day, now)
+                    counted["notices"] += 1
             elif tx.learner.day_card_day < nb.day:  # every planned slot was skipped: nothing could be served (§15)
                 card = [o for o in await daily.day_end(tx) if isinstance(o, Send)]
                 await _enqueue(tx, "notice", card, nb.day, now)
