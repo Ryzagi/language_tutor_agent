@@ -45,8 +45,8 @@
      "text": "are visiting",
      "right": true,
      "tag": null,
-     "ru": "Родители уже договорились приехать в воскресенье: are visiting, то есть are и глагол с -ing.",
-     "en": "Your parents have arranged to come on Sunday: are visiting, that is are and the -ing form."
+     "ru": "У родителей уже есть план на воскресенье: are visiting, то есть are и глагол с -ing.",
+     "en": "Your parents already have a plan for Sunday: are visiting, that is are and the -ing form."
     },
     {
      "text": "visiting",
@@ -56,11 +56,11 @@
      "en": "Are is missing: my parents are visiting. Russian «навещают» has no «быть», but English needs are."
     },
     {
-     "text": "are visit",
+     "text": "is visiting",
      "right": false,
-     "tag": "continuous-no-ing",
-     "ru": "После are глагол нужен с -ing: are visiting, а не are visit.",
-     "en": "After are the verb needs -ing: are visiting, not are visit."
+     "tag": "is-for-are",
+     "ru": "Parents — несколько человек, с ними нужен are: my parents are visiting, а не is.",
+     "en": "Parents are more than one person, so they take are: my parents are visiting, not is."
     }
    ],
    "translation_ru": null,
@@ -71,29 +71,29 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Do you want to see a film on Friday?",
-   "full": "Sorry, I can't. I'm looking after my little nephew on Friday.",
+   "sentence": "Are many people going on the school trip tomorrow?",
+   "full": "Yes! Everybody from our class is going.",
    "options": [
     {
-     "text": "Sorry, I can't. I looking after my little nephew on Friday.",
+     "text": "Yes! Everybody from our class are going.",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "«Все едут» по-русски во множественном числе, но после everybody нужен is: everybody is going.",
+     "en": "Russian «все едут» is plural, but everybody takes is: everybody is going."
+    },
+    {
+     "text": "Yes! Everybody from our class going.",
      "right": false,
      "tag": "continuous-no-be",
-     "ru": "Пропущен am: I'm looking after. В «я сижу с племянником» нет «быть», но английскому am нужен.",
-     "en": "Am is missing: I'm looking after. Russian has no «быть» here, but English needs am."
+     "ru": "Пропущен is: everybody from our class is going. Без is глагол с -ing не стоит.",
+     "en": "Is is missing: everybody from our class is going. The -ing form does not stand without is."
     },
     {
-     "text": "Sorry, I can't. I'm look after my little nephew on Friday.",
-     "right": false,
-     "tag": "continuous-no-ing",
-     "ru": "Look без -ing после I'm не стоит: I'm looking after.",
-     "en": "Look cannot follow I'm without -ing: I'm looking after."
-    },
-    {
-     "text": "Sorry, I can't. I'm looking after my little nephew on Friday.",
+     "text": "Yes! Everybody from our class is going.",
      "right": true,
      "tag": null,
-     "ru": "Ты уже договорился с родными посидеть с племянником в пятницу: I'm looking after, то есть am и глагол с -ing.",
-     "en": "You have agreed with your family to look after your nephew on Friday: I'm looking after, am and the -ing form."
+     "ru": "Поездка уже назначена на завтра: everybody is going. После everybody глагол как после одного: is.",
+     "en": "The trip is set for tomorrow: everybody is going. After everybody the verb is singular: is."
     }
    ],
    "translation_ru": null,
@@ -104,29 +104,29 @@
    "kind": "fill_gap",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "I ___ dinner with my cousins tonight, so I'm offline till ten.",
-   "full": "I am having dinner with my cousins tonight, so I'm offline till ten.",
+   "sentence": "My friends ___ a game night on Friday. Want to come?",
+   "full": "My friends are having a game night on Friday. Want to come?",
    "options": [
+    {
+     "text": "is having",
+     "right": false,
+     "tag": "is-for-are",
+     "ru": "Friends — несколько человек, поэтому are, а не is: my friends are having.",
+     "en": "Friends means more than one person, so are, not is: my friends are having."
+    },
     {
      "text": "having",
      "right": false,
      "tag": "continuous-no-be",
-     "ru": "Пропущен am: I am having. В «я ужинаю» нет «быть», а в английском am нужен.",
-     "en": "Am is missing: I am having. Russian «я ужинаю» has no «быть», but English needs am."
+     "ru": "Пропущен are: my friends are having. В «друзья устраивают» нет «быть», а английскому are нужен.",
+     "en": "Are is missing: my friends are having. Russian «устраивают» has no «быть», but English needs are."
     },
     {
-     "text": "am have",
-     "right": false,
-     "tag": "continuous-no-ing",
-     "ru": "Am есть, а -ing нет: нужно am having, не am have.",
-     "en": "Am is there, but -ing is not: it must be am having, not am have."
-    },
-    {
-     "text": "am having",
+     "text": "are having",
      "right": true,
      "tag": null,
-     "ru": "Ужин с родственниками на сегодня уже договорён: am having, то есть am и глагол с -ing.",
-     "en": "Dinner with your cousins tonight is arranged: am having, that is am and the -ing form."
+     "ru": "Вечер игр у друзей уже назначен на пятницу: my friends are having, are для нескольких и глагол с -ing.",
+     "en": "Your friends' game night is set for Friday: my friends are having, are for more than one and the -ing form."
     }
    ],
    "translation_ru": null,
@@ -218,7 +218,7 @@
      "right": true,
      "tag": null,
      "ru": "Ты уже договорился с мастерской забрать ноутбук завтра: I'm picking it up, am и глагол с -ing.",
-     "en": "You have arranged with the shop to collect your laptop tomorrow: I'm picking it up, am and the -ing form."
+     "en": "You and the shop already agreed on tomorrow: I'm picking it up, am and the -ing form."
     },
     {
      "text": "Yes, but I'm pick it up tomorrow.",
@@ -236,29 +236,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "We ___ anywhere this weekend: my grandparents are staying with us.",
-   "full": "We aren't going anywhere this weekend: my grandparents are staying with us.",
+   "sentence": "The kids ___ to football practice tomorrow: the coach is away.",
+   "full": "The kids aren't going to football practice tomorrow: the coach is away.",
    "options": [
     {
      "text": "aren't going",
      "right": true,
      "tag": null,
-     "ru": "На выходные всё уже решено: бабушка с дедушкой гостят у вас. Отрицание: aren't going, то есть aren't и глагол с -ing.",
-     "en": "The weekend is arranged: your grandparents are staying with you. The negative is aren't going: aren't and the -ing form."
+     "ru": "Тренер в отъезде, и дети завтра не идут: the kids aren't going, aren't и глагол с -ing.",
+     "en": "The coach is away, so the kids are not going tomorrow: aren't going, aren't and the -ing form."
     },
     {
      "text": "not going",
      "right": false,
      "tag": "continuous-no-be",
-     "ru": "Пропущен are: we aren't going. В «мы никуда не едем» нет «быть», но без are здесь нельзя.",
-     "en": "Are is missing: we aren't going. Russian «мы никуда не едем» has no «быть», but English needs are."
+     "ru": "Пропущен are: the kids aren't going. В «не идут» нет «быть», но без are здесь нельзя.",
+     "en": "Are is missing: the kids aren't going. Russian «не идут» has no «быть», but English needs are."
     },
     {
-     "text": "aren't go",
+     "text": "isn't going",
      "right": false,
-     "tag": "continuous-no-ing",
-     "ru": "В отрицании глагол тоже с -ing: aren't going, а не aren't go.",
-     "en": "In the negative the verb takes -ing too: aren't going, not aren't go."
+     "tag": "is-for-are",
+     "ru": "Kids — несколько детей, поэтому aren't, а не isn't: the kids aren't going.",
+     "en": "Kids are more than one child, so aren't, not isn't: the kids aren't going."
     }
    ],
    "translation_ru": null,
@@ -369,28 +369,28 @@
    "interest": "tech",
    "contrast": false,
    "sentence": "___ the call with the client tomorrow?",
-   "full": "Are you joining the call with the client tomorrow?",
+   "full": "Is everyone joining the call with the client tomorrow?",
    "options": [
     {
-     "text": "Are you joining",
+     "text": "Is everyone joining",
      "right": true,
      "tag": null,
-     "ru": "Звонок с клиентом уже назначен, и ты спрашиваешь о планах коллеги: Are you joining, are и глагол с -ing.",
-     "en": "The call with the client is arranged, and you ask about your colleague's plans: Are you joining, are and the -ing form."
+     "ru": "Звонок с клиентом уже назначен, и ты спрашиваешь о планах команды: Is everyone joining, is после everyone и глагол с -ing.",
+     "en": "The call with the client is set, and you ask about the team's plans: Is everyone joining, with is for everyone and the -ing form."
     },
     {
-     "text": "Do you join",
+     "text": "Are everyone joining",
      "right": false,
-     "tag": "ps-for-arrangement",
-     "ru": "Do you join — Present Simple, он для того, что бывает регулярно. О звонке, назначенном на завтра: Are you joining?",
-     "en": "Do you join is the present simple, for what happens regularly. For a call set for tomorrow: Are you joining?"
+     "tag": "everybody-plural-verb",
+     "ru": "«Все будут на звонке?» по-русски во множественном, но everyone требует is: Is everyone joining?",
+     "en": "Russian «все» is plural, but everyone takes is: Is everyone joining?"
     },
     {
-     "text": "Are you join",
+     "text": "Is everyone join",
      "right": false,
      "tag": "continuous-no-ing",
-     "ru": "После are you глагол нужен с -ing: Are you joining, а не Are you join.",
-     "en": "After are you the verb needs -ing: Are you joining, not Are you join."
+     "ru": "После is everyone глагол нужен с -ing: joining, а не join.",
+     "en": "After is everyone the verb needs -ing: joining, not join."
     }
    ],
    "translation_ru": null,
@@ -434,29 +434,29 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "Good news: the bank called me back! I ___ their manager on Thursday.",
-   "full": "Good news: the bank called me back! I am meeting their manager on Thursday.",
+   "sentence": "Nobody ___ in the office on Friday, so let's do the interview online.",
+   "full": "Nobody is working in the office on Friday, so let's do the interview online.",
    "options": [
     {
-     "text": "meeting",
+     "text": "are working",
      "right": false,
-     "tag": "continuous-no-be",
-     "ru": "Пропущен am: I am meeting. В «я встречаюсь» нет «быть», но в английском am нужен.",
-     "en": "Am is missing: I am meeting. Russian «я встречаюсь» has no «быть», but English needs am."
+     "tag": "everybody-plural-verb",
+     "ru": "Nobody — как один человек: после него is, а не are. Nobody is working.",
+     "en": "After nobody the verb is singular: nobody is working, not nobody are working."
     },
     {
-     "text": "am meeting",
+     "text": "is working",
      "right": true,
      "tag": null,
-     "ru": "Встреча с менеджером банка уже назначена на четверг: am meeting, am и глагол с -ing.",
-     "en": "The meeting with the bank's manager is set for Thursday: am meeting, am and the -ing form."
+     "ru": "На пятницу уже всё решено, в офисе никого не будет: nobody is working, после nobody is и глагол с -ing.",
+     "en": "Friday is planned, and no one will be in the office: nobody is working, with is after nobody and the -ing form."
     },
     {
-     "text": "am meet",
+     "text": "working",
      "right": false,
-     "tag": "continuous-no-ing",
-     "ru": "После am глагол нужен с -ing: am meeting, а не am meet.",
-     "en": "After am the verb needs -ing: am meeting, not am meet."
+     "tag": "continuous-no-be",
+     "ru": "Пропущен is: nobody is working. Глагол с -ing без is не стоит.",
+     "en": "Is is missing: nobody is working. The -ing form cannot stand without is."
     }
    ],
    "translation_ru": null,
@@ -501,28 +501,28 @@
    "interest": "marvel_rivals",
    "contrast": false,
    "sentence": "Nice game, Groot! Same time tomorrow?",
-   "full": "Not tomorrow. I'm visiting my aunt.",
+   "full": "Sure! Everyone is playing again at nine.",
    "options": [
     {
-     "text": "Not tomorrow. I'm visiting my aunt.",
+     "text": "Sure! Everyone is playing again at nine.",
      "right": true,
      "tag": null,
-     "ru": "Поездка к тёте на завтра уже решена: I'm visiting, am и глагол с -ing.",
-     "en": "The visit to your aunt tomorrow is arranged: I'm visiting, am and the -ing form."
+     "ru": "Завтрашняя игра уже договорена: everyone is playing, после everyone is и глагол с -ing.",
+     "en": "Tomorrow's game is agreed: everyone is playing, with is after everyone and the -ing form."
     },
     {
-     "text": "Not tomorrow. I visiting my aunt.",
+     "text": "Sure! Everyone are playing again at nine.",
      "right": false,
-     "tag": "continuous-no-be",
-     "ru": "Пропущен am: I'm visiting. Перед глаголом с -ing нужен am, хотя в русском «быть» тут нет.",
-     "en": "Am is missing: I'm visiting. The -ing form needs am before it, though Russian has no «быть» here."
+     "tag": "everybody-plural-verb",
+     "ru": "По-русски «все играют», но everyone требует is: everyone is playing.",
+     "en": "Russian says «все играют», but everyone takes is: everyone is playing."
     },
     {
-     "text": "Not tomorrow. I'm visit my aunt.",
+     "text": "Sure! Everyone is play again at nine.",
      "right": false,
      "tag": "continuous-no-ing",
-     "ru": "Am есть, но глагол без -ing: нужно I'm visiting.",
-     "en": "Am is there, but the verb has no -ing: it must be I'm visiting."
+     "ru": "Is есть, а -ing нет: нужно is playing, не is play.",
+     "en": "Is is there, but -ing is not: it must be is playing, not is play."
     }
    ],
    "translation_ru": null,
@@ -555,7 +555,7 @@
      "right": true,
      "tag": null,
      "ru": "Поездка в Казань уже решена, билеты есть: I'm flying on Wednesday, am и глагол с -ing.",
-     "en": "The trip to Kazan is arranged and the tickets are bought: I'm flying on Wednesday, am and the -ing form."
+     "en": "You already bought your ticket to Kazan for Wednesday: I'm flying, am and the -ing form."
     }
    ],
    "translation_ru": null,
@@ -672,8 +672,8 @@
      "text": "Cool! Who are you staying with?",
      "right": true,
      "tag": null,
-     "ru": "Где жить, друг уже договорился с кем-то: Who are you staying with? Are перед you, глагол с -ing.",
-     "en": "Your friend has arranged where to stay: Who are you staying with? Are before you, and the verb takes -ing."
+     "ru": "Друг уже договорился, у кого остановится: Who are you staying with? Are перед you, глагол с -ing.",
+     "en": "Your friend already has a place to stay: Who are you staying with? Are before you, and the verb takes -ing."
     },
     {
      "text": "Cool! Who you are staying with?",
@@ -698,8 +698,8 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "How ___ to the airport tomorrow? I can drive you.",
-   "full": "How are you getting to the airport tomorrow? I can drive you.",
+   "sentence": "How ___ to the airport tomorrow? Is your dad taking you?",
+   "full": "How are you getting to the airport tomorrow? Is your dad taking you?",
    "options": [
     {
      "text": "you are getting",
@@ -713,7 +713,7 @@
      "right": true,
      "tag": null,
      "ru": "Ты спрашиваешь, как друг уже решил добраться до аэропорта: How are you getting, are перед you и -ing.",
-     "en": "You ask how your friend has planned to get to the airport: How are you getting, with are before you and -ing."
+     "en": "You ask about your friend's plan for getting to the airport: How are you getting, with are before you and -ing."
     },
     {
      "text": "are you get",
@@ -742,11 +742,11 @@
      "en": "In a question with where, are comes before your parents. Your parents are spending is statement order, as in Russian."
     },
     {
-     "text": "Where are your parents spend New Year this year?",
+     "text": "Where is your parents spending New Year this year?",
      "right": false,
-     "tag": "continuous-no-ing",
-     "ru": "После are your parents глагол нужен с -ing: spending, а не spend.",
-     "en": "After are your parents the verb needs -ing: spending, not spend."
+     "tag": "is-for-are",
+     "ru": "Parents — несколько человек, поэтому are: Where are your parents spending, а не is.",
+     "en": "Parents are more than one person, so are: Where are your parents spending, not is."
     },
     {
      "text": "Where are your parents spending New Year this year?",
@@ -808,18 +808,18 @@
      "en": "It cannot go without there: but there was a huge queue. Russian «была очередь» has no such word, but English needs there."
     },
     {
-     "text": "there is",
+     "text": "there were",
      "right": false,
-     "tag": "is-for-was",
-     "ru": "There is — о том, что есть сейчас. А очередь была в субботу, это уже прошло: there was.",
-     "en": "There is is for what exists now. The queue was on Saturday and is over: there was."
+     "tag": "were-for-was",
+     "ru": "Очередь одна, поэтому there was; there were — для нескольких.",
+     "en": "It is one queue, so there was; there were is for more than one."
     },
     {
      "text": "there was",
      "right": true,
      "tag": null,
      "ru": "Очередь была в прошлую субботу: there was говорит, что что-то было. There нужен и здесь.",
-     "en": "The queue was last Saturday: there was says that something existed. There is needed here too."
+     "en": "The queue was last Saturday: there was says that something existed. English needs there here too."
     }
    ],
    "translation_ru": null,
@@ -838,7 +838,7 @@
      "right": true,
      "tag": null,
      "ru": "Волны были вчера, и их много: there were — для нескольких в прошлом.",
-     "en": "The waves were yesterday, and there were many: there were, for more than one thing in the past."
+     "en": "Yesterday is the past, and waves are more than one thing: there were."
     },
     {
      "text": "were",
@@ -896,8 +896,8 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "We left the party early because ___ many people.",
-   "full": "We left the party early because there weren't many people.",
+   "sentence": "We left the party early last night because ___ many people.",
+   "full": "We left the party early last night because there weren't many people.",
    "options": [
     {
      "text": "weren't",
@@ -910,8 +910,8 @@
      "text": "there aren't",
      "right": false,
      "tag": "is-for-was",
-     "ru": "There aren't — о том, что сейчас. Вы уже ушли с вечеринки, это прошлое: there weren't.",
-     "en": "There aren't is about now. You already left the party, so it is the past: there weren't."
+     "ru": "There aren't — о том, что сейчас. А вечеринка была вчера вечером и уже прошла: there weren't.",
+     "en": "There aren't is about now. The party was last night and is over: there weren't."
     },
     {
      "text": "there weren't",
@@ -929,15 +929,15 @@
    "kind": "fill_gap",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "The festival was great, but ___ too many people.",
-   "full": "The festival was great, but there were too many people.",
+   "sentence": "The festival on Saturday was great, but ___ too many people.",
+   "full": "The festival on Saturday was great, but there were too many people.",
    "options": [
     {
      "text": "there are",
      "right": false,
      "tag": "is-for-was",
-     "ru": "There are — о настоящем, а фестиваль уже был: there were.",
-     "en": "There are is about now, but the festival is over: there were."
+     "ru": "There are — о настоящем, а фестиваль был в субботу и уже прошёл: there were.",
+     "en": "There are is about now, but the festival was on Saturday and is over: there were."
     },
     {
      "text": "there were",
@@ -962,15 +962,15 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Our doctor was late yesterday because ___ an accident on the bridge.",
-   "full": "Our doctor was late yesterday because there was an accident on the bridge.",
+   "sentence": "Our doctor was late yesterday: ___ an accident on the bridge.",
+   "full": "Our doctor was late yesterday: there was an accident on the bridge.",
    "options": [
     {
      "text": "there was",
      "right": true,
      "tag": null,
-     "ru": "Авария была вчера, одна: there was an accident, так говорят, что что-то было.",
-     "en": "The accident was yesterday, and there was one: there was says that something happened or existed."
+     "ru": "Авария была вчера, и она одна: there was an accident, так говорят, что что-то было.",
+     "en": "The accident was yesterday, and it was one accident: there was says that something happened."
     },
     {
      "text": "there is",
@@ -980,11 +980,11 @@
      "en": "There is is for the present. The accident was yesterday: there was."
     },
     {
-     "text": "was",
+     "text": "there were",
      "right": false,
-     "tag": "there-dropped",
-     "ru": "Без there нельзя: because there was an accident. «Была авария» по-русски без подлежащего, а английскому there нужен.",
-     "en": "You cannot drop there: because there was an accident. Russian «была авария» has no subject, but English needs there."
+     "tag": "were-for-was",
+     "ru": "Авария одна, поэтому there was; there were — для нескольких.",
+     "en": "It is one accident, so there was; there were is for more than one."
     }
    ],
    "translation_ru": null,
@@ -1127,29 +1127,29 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "___ a new version of the app this month?",
-   "full": "Will there be a new version of the app this month?",
+   "sentence": "___ no news about the update on the website last night.",
+   "full": "There was no news about the update on the website last night.",
    "options": [
     {
-     "text": "Will there be",
+     "text": "There was",
      "right": true,
      "tag": null,
-     "ru": "Ты спрашиваешь о будущем: Will there be a new version? Сначала will, затем there, затем be.",
-     "en": "You ask about the future: Will there be a new version? Will, then there, then be."
+     "ru": "News — неисчисляемое и идёт с глаголом как для одного: there was no news. Last night — прошлое.",
+     "en": "News is uncountable and takes a singular verb: there was no news. Last night is the past."
     },
     {
-     "text": "Will there",
+     "text": "There were",
      "right": false,
-     "tag": "be-omitted",
-     "ru": "Will there без be не значит «будет»: нужно Will there be.",
-     "en": "Will there without be does not mean «будет»: it must be Will there be."
+     "tag": "were-for-was",
+     "ru": "«Новостей не было» — по-русски множественное число, но news в английском как одно: there was.",
+     "en": "Russian «новости» is plural, but English news takes a singular verb: there was."
     },
     {
-     "text": "Will be there",
+     "text": "There is",
      "right": false,
-     "tag": "there-be-order",
-     "ru": "There не ставят после be: вопрос — Will there be, как there will be, только will впереди.",
-     "en": "There does not go after be: the question is Will there be, like there will be with will moved to the front."
+     "tag": "is-for-was",
+     "ru": "There is — о настоящем, а last night — прошлое: there was.",
+     "en": "There is is about now, but last night is the past: there was."
     }
    ],
    "translation_ru": null,
@@ -1160,29 +1160,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "___ a bus back after the fireworks?",
-   "full": "Will there be a bus back after the fireworks?",
+   "sentence": "Yesterday ___ no money on my card, so I couldn't buy lunch.",
+   "full": "Yesterday there was no money on my card, so I couldn't buy lunch.",
    "options": [
     {
-     "text": "Will be there",
+     "text": "there were",
      "right": false,
-     "tag": "there-be-order",
-     "ru": "Порядок неверный: в вопросе there встаёт между will и be, Will there be.",
-     "en": "The order is wrong: in a question there goes between will and be, Will there be."
+     "tag": "were-for-was",
+     "ru": "«Денег не было» — по-русски множественное число, но money в английском как одно: there was.",
+     "en": "Russian «деньги» is plural, but English money takes a singular verb: there was."
     },
     {
-     "text": "Will there be",
+     "text": "there was",
      "right": true,
      "tag": null,
-     "ru": "Автобус после салюта — это будущее: Will there be a bus? There сразу после will.",
-     "en": "A bus after the fireworks is in the future: Will there be a bus? There comes right after will."
+     "ru": "Money — неисчисляемое, с ним there was. Yesterday — прошлое.",
+     "en": "Money is uncountable and takes there was. Yesterday is the past."
     },
     {
-     "text": "Will there",
+     "text": "there is",
      "right": false,
-     "tag": "be-omitted",
-     "ru": "Не хватает be: Will there be. Одно will не передаёт «будет».",
-     "en": "Be is lacking: Will there be. Will alone does not give «будет»."
+     "tag": "is-for-was",
+     "ru": "There is говорит о том, что сейчас. Yesterday — прошлое: there was.",
+     "en": "There is talks about now. Yesterday is the past: there was."
     }
    ],
    "translation_ru": null,
@@ -1200,8 +1200,8 @@
      "text": "Near our old flat there was a small cinema. It closed in 2015.",
      "right": true,
      "tag": null,
-     "ru": "Кинотеатр был, а потом закрылся: there was, «был». После места в начале нужно there was.",
-     "en": "The cinema existed and then closed: there was. After a place at the start you need there was."
+     "ru": "Кинотеатр был, а потом закрылся: there was, «был». Когда впереди место, had без подлежащего не годится, говорят there was.",
+     "en": "The cinema existed and then closed: there was. When a place comes first, had has no subject, so English says there was."
     },
     {
      "text": "Near our old flat had a small cinema. It closed in 2015.",
@@ -1227,28 +1227,28 @@
    "interest": "general",
    "contrast": false,
    "sentence": "You look tired. Bad night?",
-   "full": "Yes. Near our house there was a loud concert last night.",
+   "full": "Yes. I couldn't sleep last night because there was a loud party next door.",
    "options": [
     {
-     "text": "Yes. Near our house had a loud concert last night.",
-     "right": false,
-     "tag": "have-for-there",
-     "ru": "У had нет подлежащего: near our house — это место, а не тот, у кого что-то было. О том, что где-то было, говорят there was.",
-     "en": "Had has no subject: near our house is a place, not someone who had something. For what happened somewhere, English says there was."
-    },
-    {
-     "text": "Yes. Near our house there is a loud concert last night.",
+     "text": "Yes. I couldn't sleep last night because there is a loud party next door.",
      "right": false,
      "tag": "is-for-was",
-     "ru": "There is — о настоящем, а last night — прошлое: there was.",
-     "en": "There is is about now, but last night is the past: there was."
+     "ru": "There is говорит о сейчас, но вечеринка была прошлой ночью: there was.",
+     "en": "There is talks about now, but the party was last night: there was."
     },
     {
-     "text": "Yes. Near our house there was a loud concert last night.",
+     "text": "Yes. I couldn't sleep last night because was a loud party next door.",
+     "right": false,
+     "tag": "there-dropped",
+     "ru": "После because нужен there: because there was a loud party. «Была вечеринка» по-русски начинается с глагола, а английскому нужен there.",
+     "en": "After because you need there: because there was a loud party. Russian «была вечеринка» starts with the verb, but English needs there."
+    },
+    {
+     "text": "Yes. I couldn't sleep last night because there was a loud party next door.",
      "right": true,
      "tag": null,
-     "ru": "Концерт был вчера ночью: there was, «был». Last night показывает прошлое.",
-     "en": "The concert was last night: there was. Last night shows the past."
+     "ru": "Вечеринка у соседей была прошлой ночью: because there was, «была», и there на месте.",
+     "en": "The party next door was last night: because there was, with there in its place."
     }
    ],
    "translation_ru": null,
@@ -1313,8 +1313,8 @@
      "text": "In my grandma's village there was only one shop when I was little.",
      "right": true,
      "tag": null,
-     "ru": "When I was little — прошлое: there was only one shop. После места в начале нужно there was.",
-     "en": "When I was little is the past: there was only one shop. After a place at the start you need there was."
+     "ru": "When I was little — прошлое: there was only one shop. Когда впереди место, had без подлежащего не годится, говорят there was.",
+     "en": "When I was little is the past: there was only one shop. When a place comes first, had has no subject, so English says there was."
     }
    ],
    "translation_ru": null,
@@ -1372,8 +1372,8 @@
      "text": "In our town there was a big snowstorm last winter.",
      "right": true,
      "tag": null,
-     "ru": "Метель была прошлой зимой: there was. После места в начале нужно there was.",
-     "en": "The snowstorm was last winter: there was. After a place at the start you need there was."
+     "ru": "Метель была прошлой зимой: there was. Когда впереди место, had без подлежащего не годится, говорят there was.",
+     "en": "The snowstorm was last winter: there was. When a place comes first, had has no subject, so English says there was."
     },
     {
      "text": "In our town there is a big snowstorm last winter.",
@@ -1391,29 +1391,29 @@
    "kind": "pick_reply",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "We're playing with some new people tonight.",
-   "full": "OK! Will there be voice chat?",
+   "sentence": "We really needed you in our match yesterday!",
+   "full": "Sorry! Yesterday there was a family dinner at my grandma's.",
    "options": [
     {
-     "text": "OK! Will there voice chat?",
+     "text": "Sorry! Yesterday there is a family dinner at my grandma's.",
      "right": false,
-     "tag": "be-omitted",
-     "ru": "После there пропущено be: Will there be. Без be нет «будет».",
-     "en": "Be is missing after there: Will there be. Without be there is no «будет»."
+     "tag": "is-for-was",
+     "ru": "There is — о настоящем, а yesterday — прошлое: there was.",
+     "en": "There is is for now, but yesterday is the past: there was."
     },
     {
-     "text": "OK! Will be there voice chat?",
+     "text": "Sorry! Yesterday there were a family dinner at my grandma's.",
      "right": false,
-     "tag": "there-be-order",
-     "ru": "There поставлен после be. В вопросе порядок другой: Will there be.",
-     "en": "There is put after be. In a question the order is Will there be."
+     "tag": "were-for-was",
+     "ru": "Ужин один, поэтому there was; there were — для нескольких.",
+     "en": "It is one dinner, so there was; there were is for more than one."
     },
     {
-     "text": "OK! Will there be voice chat?",
+     "text": "Sorry! Yesterday there was a family dinner at my grandma's.",
      "right": true,
      "tag": null,
-     "ru": "Ты спрашиваешь о том, что будет вечером: Will there be voice chat? Will, there, be.",
-     "en": "You ask about tonight: Will there be voice chat? Will, there, be."
+     "ru": "Ужин был вчера, и он один: there was a family dinner.",
+     "en": "The dinner was yesterday, and it was one event: there was."
     }
    ],
    "translation_ru": null,
@@ -1472,7 +1472,7 @@
      "right": true,
      "tag": null,
      "ru": "Еда будет вечером: I think there will be lots of food, «будет», и there на месте.",
-     "en": "The food will be there tonight: I think there will be lots of food, with there in its place."
+     "en": "The food is for tonight, in the future: I think there will be lots of food, with there in its place."
     },
     {
      "text": "No, I think there will lots of food.",
@@ -1541,11 +1541,11 @@
      "en": "After so you need there: so there was a lot of lag. Was cannot stand here without there."
     },
     {
-     "text": "My internet was bad, so there is a lot of lag.",
+     "text": "My internet was bad, so there were a lot of lag.",
      "right": false,
-     "tag": "is-for-was",
-     "ru": "There is — о настоящем, а речь о вчерашнем вечере: there was.",
-     "en": "There is is about now, but this was last night: there was."
+     "tag": "were-for-was",
+     "ru": "По-русски «были лаги» во множественном, но lag в английском неисчисляемое: there was a lot of lag.",
+     "en": "Russian says «были лаги» in the plural, but English lag is uncountable: there was a lot of lag."
     }
    ],
    "translation_ru": null,
@@ -1553,32 +1553,32 @@
   },
   {
    "theme": "a2-there-was-will-be",
-   "kind": "pick_reply",
+   "kind": "pick_sentence",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Our next match starts in five minutes.",
-   "full": "Will there be time for a quick snack?",
+   "sentence": "Как сказать: «В нашей команде вчера был новый игрок»?",
+   "full": "In our team there was a new player yesterday.",
    "options": [
     {
-     "text": "Will there time for a quick snack?",
+     "text": "In our team had a new player yesterday.",
      "right": false,
-     "tag": "be-omitted",
-     "ru": "Пропущено be: Will there be time. Без be нет «будет».",
-     "en": "Be is missing: Will there be time. Without be there is no «будет»."
+     "tag": "have-for-there",
+     "ru": "«В команде был» тянет к had, но in our team — не подлежащее. О том, что где-то было, говорят there was.",
+     "en": "«В команде был» pulls toward had, but in our team is not a subject. For what existed somewhere, English says there was."
     },
     {
-     "text": "Will there be time for a quick snack?",
+     "text": "In our team there was a new player yesterday.",
      "right": true,
      "tag": null,
-     "ru": "Ты спрашиваешь о ближайших минутах: Will there be time? Will, there, be.",
-     "en": "You ask about the next few minutes: Will there be time? Will, there, be."
+     "ru": "Yesterday — прошлое, игрок один: there was a new player. Had здесь без подлежащего не годится.",
+     "en": "Yesterday is the past, and there is one player: there was a new player. Had has no subject here."
     },
     {
-     "text": "Will be there time for a quick snack?",
+     "text": "In our team there is a new player yesterday.",
      "right": false,
-     "tag": "there-be-order",
-     "ru": "There стоит после be, а в вопросе он идёт сразу после will: Will there be.",
-     "en": "There comes after be here, but in a question it goes right after will: Will there be."
+     "tag": "is-for-was",
+     "ru": "There is — о настоящем, а yesterday — прошлое: there was.",
+     "en": "There is is about the present, but yesterday is the past: there was."
     }
    ],
    "translation_ru": null,
