@@ -5,22 +5,22 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "I ___ a shower when suddenly the water went cold.",
-   "full": "I was taking a shower when suddenly the water went cold.",
+   "sentence": "I ___ a shower when the water stopped.",
+   "full": "I was taking a shower when the water stopped.",
    "options": [
     {
      "text": "took",
      "right": false,
      "tag": "ps-for-past-cont",
-     "ru": "Took — просто факт: «принял душ». А вода остыла, пока душ ещё шёл, поэтому нужен процесс: was taking.",
-     "en": "Took just says the shower happened. The water went cold while it was still going on, so you need the process: was taking."
+     "ru": "Took — «принял душ», как готовый факт. Но вода кончилась, пока ты ещё мылся, поэтому нужен процесс: was taking.",
+     "en": "Took reports the shower as done. But the water stopped while you were still in it, so you need the process: was taking."
     },
     {
      "text": "was taking",
      "right": true,
      "tag": null,
-     "ru": "Душ — длинное действие-фон, а вода вдруг остыла — короткое событие. Фон ставим в Past Continuous: was taking.",
-     "en": "The shower is the long background action; the water suddenly going cold is the short event. The background takes was taking."
+     "ru": "Душ — длинное действие-фон, и его оборвало событие: вода перестала течь. Фон ставим в Past Continuous: was taking.",
+     "en": "The shower is the long background action, and an event cut it short: the water stopped. The background takes was taking."
     },
     {
      "text": "was take",
@@ -71,29 +71,29 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": true,
-   "sentence": "What happened to your glasses?",
-   "full": "I was playing volleyball when suddenly the ball hit me in the face.",
+   "sentence": "What happened to your bike?",
+   "full": "I was riding to school when I hit a tree.",
    "options": [
     {
-     "text": "I played volleyball when suddenly the ball hit me in the face.",
+     "text": "I rode to school when I hit a tree.",
      "right": false,
      "tag": "ps-for-past-cont",
-     "ru": "I played подаёт игру как законченный факт. Но мяч прилетел посреди игры, значит, фон: I was playing.",
-     "en": "I played presents the game as finished. But the ball hit you in the middle of it, so the background is I was playing."
+     "ru": "I rode подаёт поездку как законченный факт. Но дерево оборвало её на полпути, значит, фон: I was riding.",
+     "en": "I rode presents the ride as complete. But the tree stopped it halfway, so the background is I was riding."
     },
     {
-     "text": "I was playing volleyball when suddenly the ball was hitting me in the face.",
+     "text": "I was riding to school when I was hitting a tree.",
      "right": false,
      "tag": "pc-for-interruption",
-     "ru": "Удар мяча — один миг, а не процесс. Событие, которое прервало игру, ставим в Past Simple: the ball hit.",
-     "en": "A ball hits you in one moment; it is not a process. The event that broke into the game is past simple: the ball hit."
+     "ru": "Врезаться в дерево — дело одного мгновения, а не процесс. Событие, которое оборвало поездку, — Past Simple: I hit.",
+     "en": "Hitting a tree takes one moment; it is not a process. The event that ended the ride is past simple: I hit."
     },
     {
-     "text": "I was playing volleyball when suddenly the ball hit me in the face.",
+     "text": "I was riding to school when I hit a tree.",
      "right": true,
      "tag": null,
-     "ru": "Игра — фон в Past Continuous (was playing), а удар мяча — короткое событие в Past Simple (hit).",
-     "en": "The game is the background in the past continuous (was playing); the ball hitting you is the short event in the past simple (hit)."
+     "ru": "Поездка — фон в Past Continuous (was riding), а удар о дерево — короткое событие в Past Simple: hit (прошедшая форма та же, что и начальная).",
+     "en": "The ride is the background in the past continuous (was riding); hitting the tree is the short event in the past simple: hit (its past form is the same as its base form)."
     }
    ],
    "translation_ru": null,
@@ -104,8 +104,8 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "Anton ___ an important email when his laptop suddenly turned off.",
-   "full": "Anton was writing an important email when his laptop suddenly turned off.",
+   "sentence": "Anton ___ an important email when his laptop turned off.",
+   "full": "Anton was writing an important email when his laptop turned off.",
    "options": [
     {
      "text": "was write",
@@ -203,8 +203,8 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "I ___ about my last job when suddenly the video call froze.",
-   "full": "I was talking about my last job when suddenly the video call froze.",
+   "sentence": "I ___ about my last job when the video call froze.",
+   "full": "I was talking about my last job when the video call froze.",
    "options": [
     {
      "text": "talked",
@@ -217,8 +217,8 @@
      "text": "was talking",
      "right": true,
      "tag": null,
-     "ru": "Ты рассказывал о прошлой работе, и тут звонок вдруг завис. Рассказ — фон в Past Continuous: was talking.",
-     "en": "You were telling them about your last job when the call suddenly froze. The telling is the background: was talking."
+     "ru": "Ты рассказывал о прошлой работе, и рассказ оборвался: звонок завис. Рассказ — фон в Past Continuous: was talking.",
+     "en": "You were telling them about your last job when the call froze and cut you off. The telling is the background: was talking."
     },
     {
      "text": "was talk",
@@ -500,15 +500,15 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "The dentist ___ my teeth when suddenly her phone rang.",
-   "full": "The dentist was checking my teeth when suddenly her phone rang.",
+   "sentence": "The dentist ___ my teeth when the lights went out.",
+   "full": "The dentist was checking my teeth when the lights went out.",
    "options": [
     {
      "text": "checked",
      "right": false,
      "tag": "ps-for-past-cont",
-     "ru": "Checked — «осмотрела», как готовый факт. А телефон зазвонил посреди осмотра, поэтому нужен фон: was checking.",
-     "en": "Checked reports the check as done. The phone rang in the middle of it, so you need the background: was checking."
+     "ru": "Checked — «осмотрела», как готовый факт. А свет погас посреди осмотра, поэтому нужен фон: was checking.",
+     "en": "Checked reports the check as done. The lights went out in the middle of it, so you need the background: was checking."
     },
     {
      "text": "was check",
@@ -521,8 +521,8 @@
      "text": "was checking",
      "right": true,
      "tag": null,
-     "ru": "Осмотр шёл, и его вдруг прервал звонок. Длинное действие-фон — was checking, короткое событие — rang.",
-     "en": "The check-up was going on when the phone suddenly rang. The long background is was checking; the short event is rang."
+     "ru": "Осмотр шёл, и его оборвало событие: погас свет. Длинное действие-фон — was checking, короткое событие — went out.",
+     "en": "The check-up was going on when the lights went out and stopped it. The long background is was checking; the short event is went out."
     }
    ],
    "translation_ru": null,
@@ -566,8 +566,8 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": true,
-   "sentence": "The kids ___ a snowman when suddenly our dog ran away with its carrot nose.",
-   "full": "The kids were making a snowman when suddenly our dog ran away with its carrot nose.",
+   "sentence": "The kids ___ a snowman when suddenly our dog ran away with the carrot.",
+   "full": "The kids were making a snowman when suddenly our dog ran away with the carrot.",
    "options": [
     {
      "text": "were make",
@@ -732,28 +732,28 @@
    "interest": "lol",
    "contrast": false,
    "sentence": "Why did you leave in the middle of the game?",
-   "full": "Sorry! I was winning my lane when suddenly my mum turned off the Wi-Fi.",
+   "full": "Sorry! I was winning my lane when my mum turned off the Wi-Fi.",
    "options": [
     {
-     "text": "Sorry! I was win my lane when suddenly my mum turned off the Wi-Fi.",
+     "text": "Sorry! I was win my lane when my mum turned off the Wi-Fi.",
      "right": false,
      "tag": "continuous-no-ing",
      "ru": "Was с глаголом без -ing не работает: нужно was winning.",
      "en": "Was with a verb without -ing does not work: you need was winning."
     },
     {
-     "text": "Sorry! I won my lane when suddenly my mum turned off the Wi-Fi.",
+     "text": "Sorry! I won my lane when my mum turned off the Wi-Fi.",
      "right": false,
      "tag": "ps-for-past-cont",
      "ru": "I won — «выиграл», это итог. Но Wi-Fi выключили посреди игры, значит, фон в процессе: I was winning.",
      "en": "I won gives a result. But the Wi-Fi went off in the middle of the game, so the background is in progress: I was winning."
     },
     {
-     "text": "Sorry! I was winning my lane when suddenly my mum turned off the Wi-Fi.",
+     "text": "Sorry! I was winning my lane when my mum turned off the Wi-Fi.",
      "right": true,
      "tag": null,
-     "ru": "Ты выигрывал линию — фон, а мама вдруг выключила Wi-Fi — событие. Фон в Past Continuous: was winning.",
-     "en": "Winning your lane is the background; your mum suddenly turning off the Wi-Fi is the event. The background: was winning."
+     "ru": "Ты выигрывал линию — фон, а мама выключила Wi-Fi и оборвала игру — событие. Фон в Past Continuous: was winning.",
+     "en": "Winning your lane is the background; your mum turning off the Wi-Fi is the event that ended the game. The background: was winning."
     }
    ],
    "translation_ru": null,
@@ -930,24 +930,24 @@
    "interest": "medicine",
    "contrast": false,
    "sentence": "Is there a way to book an appointment online?",
-   "full": "Sure. First, open the clinic's website. Then choose a doctor. Finally, pick a time.",
+   "full": "Sure. First, go to the clinic's website. Then choose a doctor. Finally, pick a time.",
    "options": [
     {
-     "text": "Sure. First, open the clinic's website. Then choose a doctor. In the end, pick a time.",
+     "text": "Sure. First, go to the clinic's website. Then choose a doctor. In the end, pick a time.",
      "right": false,
      "tag": "in-the-end-for-finally",
      "ru": "In the end — «в итоге», о том, чем всё кончилось. Последний шаг записи вводит Finally.",
      "en": "In the end means «as things turned out». The last step of booking is introduced with Finally."
     },
     {
-     "text": "Sure. First, open the clinic's website. Then choose a doctor. Finally, pick a time.",
+     "text": "Sure. First, go to the clinic's website. Then choose a doctor. Finally, pick a time.",
      "right": true,
      "tag": null,
      "ru": "First вводит первый шаг записи, Finally — последний.",
      "en": "First introduces the first step of booking, and Finally the last one."
     },
     {
-     "text": "Sure. At first, open the clinic's website. Then choose a doctor. Finally, pick a time.",
+     "text": "Sure. At first, go to the clinic's website. Then choose a doctor. Finally, pick a time.",
      "right": false,
      "tag": "at-first-for-first",
      "ru": "«Сначала» здесь — «первым делом», а at first значит «поначалу». Нужно First.",
@@ -962,29 +962,29 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "Before the update, please do two things. ___, save all your files. Then restart your laptop.",
-   "full": "Before the update, please do two things. Firstly, save all your files. Then restart your laptop.",
+   "sentence": "Before the update, save all your files. Then close all your programs. ___, restart your laptop.",
+   "full": "Before the update, save all your files. Then close all your programs. Finally, restart your laptop.",
    "options": [
     {
-     "text": "In the beginning",
+     "text": "At last",
      "right": false,
-     "tag": "at-first-for-first",
-     "ru": "In the beginning — «вначале, когда всё только начиналось». Первый пункт инструкции так не вводят: Firstly.",
-     "en": "In the beginning means «when it all started». It does not introduce the first point of instructions: Firstly."
+     "tag": "at-last-for-finally",
+     "ru": "At last — «наконец-то, после долгого ожидания», а здесь никто ничего не ждал. Последний шаг инструкции: Finally.",
+     "en": "At last means «after a long wait», and nobody is waiting here. The last step of instructions: Finally."
     },
     {
-     "text": "At first",
-     "right": false,
-     "tag": "at-first-for-first",
-     "ru": "At first значит «поначалу», а потом что-то изменилось. Первый пункт вводят Firstly или First.",
-     "en": "At first means «at the start, before something changed». The first point takes Firstly or First."
-    },
-    {
-     "text": "Firstly",
+     "text": "Finally",
      "right": true,
      "tag": null,
-     "ru": "Firstly, как и First, вводит первый пункт: «во-первых, первым делом». В рабочем письме это звучит естественно.",
-     "en": "Firstly, like First, introduces the first point: before anything else. It sounds natural in a work message."
+     "ru": "Перезагрузить ноутбук — последний шаг перед обновлением. Последний шаг вводит Finally.",
+     "en": "Restarting the laptop is the last step before the update. Finally introduces the last step."
+    },
+    {
+     "text": "In the end",
+     "right": false,
+     "tag": "in-the-end-for-finally",
+     "ru": "In the end — «в конце концов, в итоге», о том, чем всё закончилось. Для последнего шага нужно Finally.",
+     "en": "In the end means «after all, as things turned out». The last step needs Finally."
     }
    ],
    "translation_ru": null,
@@ -999,11 +999,11 @@
    "full": "First, come to the front desk. Then meet your team. Finally, get your laptop.",
    "options": [
     {
-     "text": "At the beginning, come to the front desk. Then meet your team. Finally, get your laptop.",
+     "text": "First, come to the front desk. Then meet your team. In the end, get your laptop.",
      "right": false,
-     "tag": "at-first-for-first",
-     "ru": "At the beginning — «в начале» чего-то, например at the beginning of the day. Первый шаг вводят First.",
-     "en": "At the beginning means «at the start of something», as in at the beginning of the day. The first step takes First."
+     "tag": "in-the-end-for-finally",
+     "ru": "In the end — «в итоге, в конце концов», а не «последним шагом». Последний шаг дня вводит Finally.",
+     "en": "In the end means «after all, as things turned out», not «as the last step». The last step of the day takes Finally."
     },
     {
      "text": "First, come to the front desk. Then meet your team. At last, get your laptop.",
@@ -1226,8 +1226,8 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "Thank you for applying. ___, send us your CV. After that, do a short online test.",
-   "full": "Thank you for applying. Firstly, send us your CV. After that, do a short online test.",
+   "sentence": "Do you want to work with us? ___, send us your CV. After that, do a short online test.",
+   "full": "Do you want to work with us? Firstly, send us your CV. After that, do a short online test.",
    "options": [
     {
      "text": "Firstly",
@@ -1259,33 +1259,33 @@
    "kind": "pick_reply",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "I want to learn Jeff. Where do I start?",
-   "full": "First, watch a guide. Then try him in the practice range. Finally, play a match.",
+   "sentence": "Is Marvel Rivals hard to get on PC?",
+   "full": "No! First, open Steam. Then find the game in the store. Finally, install it.",
    "options": [
     {
-     "text": "At first, watch a guide. Then try him in the practice range. Finally, play a match.",
+     "text": "No! At first, open Steam. Then find the game in the store. Finally, install it.",
      "right": false,
      "tag": "at-first-for-first",
-     "ru": "At first — «поначалу»: так говорят о том, что потом стало иначе. Первый шаг совета вводит First.",
-     "en": "At first means «at the start», about something that was different later. The first step of the advice takes First."
+     "ru": "At first — «поначалу»: так говорят о том, что потом стало иначе. Открыть Steam — просто первый шаг: First.",
+     "en": "At first means «at the start», about something that was different later. Opening Steam is just the first step: First."
     },
     {
-     "text": "First, watch a guide. Then try him in the practice range. In the end, play a match.",
+     "text": "No! First, open Steam. Then find the game in the store. In the end, install it.",
      "right": false,
      "tag": "in-the-end-for-finally",
-     "ru": "In the end — «в итоге», о том, чем всё обернулось. Последний шаг совета вводит Finally.",
-     "en": "In the end means «as it turned out». The last step of advice is introduced with Finally."
+     "ru": "In the end — «в итоге», о том, чем всё обернулось. Последний шаг вводит Finally.",
+     "en": "In the end means «as it turned out». The last step is introduced with Finally."
     },
     {
-     "text": "First, watch a guide. Then try him in the practice range. Finally, play a match.",
+     "text": "No! First, open Steam. Then find the game in the store. Finally, install it.",
      "right": true,
      "tag": null,
-     "ru": "Учиться играть за героя — по шагам: First — первый шаг, Finally — последний.",
-     "en": "Learning a hero goes in steps: First for the first one, Finally for the last."
+     "ru": "Поставить игру — это шаги по порядку: First — первый, Finally — последний.",
+     "en": "Getting the game takes steps in order: First for the first one, Finally for the last."
     }
    ],
    "translation_ru": null,
-   "gloss": "practice range — тренировочная площадка в игре"
+   "gloss": null
   },
   {
    "theme": "a2-sequencing",
@@ -1310,11 +1310,11 @@
      "en": "The first step is First, the next is Then, the last is Finally: that is how instructions go in order."
     },
     {
-     "text": "First, download the app. Then sign up. At last, choose your level.",
+     "text": "At the beginning, download the app. Then sign up. Finally, choose your level.",
      "right": false,
-     "tag": "at-last-for-finally",
-     "ru": "At last — «наконец-то, дождались». Выбор уровня — просто последний шаг: Finally.",
-     "en": "At last means «at long last». Choosing your level is just the last step: Finally."
+     "tag": "at-first-for-first",
+     "ru": "At the beginning — «в начале» чего-то (at the beginning of the lesson), а «сначала» тут — «первым делом». Нужно First.",
+     "en": "At the beginning means «at the start of something» (of the lesson), but «сначала» here means «before anything else». Use First."
     }
    ],
    "translation_ru": null,
@@ -1358,33 +1358,33 @@
    "kind": "pick_reply",
    "interest": "lol",
    "contrast": false,
-   "sentence": "I'm new to League. Where do I start?",
-   "full": "First, play the tutorial. Then pick an easy champion. Finally, try a real game.",
+   "sentence": "I want a Lux skin. Where do I buy it?",
+   "full": "First, click Store. Then search for Lux. Finally, choose a skin and click Buy.",
    "options": [
     {
-     "text": "First, play the tutorial. Then pick an easy champion. Finally, try a real game.",
+     "text": "First, click Store. Then search for Lux. Finally, choose a skin and click Buy.",
      "right": true,
      "tag": null,
-     "ru": "Совет по шагам: First говорит, что сделать сначала, Finally — что сделать последним.",
-     "en": "Advice in steps: First says what to do first, Finally what to do last."
+     "ru": "Первый шаг покупки вводит First, последний — Finally.",
+     "en": "First brings in the first step of buying, Finally the last one."
     },
     {
-     "text": "In the beginning, play the tutorial. Then pick an easy champion. Finally, try a real game.",
+     "text": "In the beginning, click Store. Then search for Lux. Finally, choose a skin and click Buy.",
      "right": false,
      "tag": "at-first-for-first",
-     "ru": "In the beginning — «вначале, в начальный период», а здесь нужен первый шаг: First.",
-     "en": "In the beginning means «in the early period»; here you need the first step: First."
+     "ru": "In the beginning — «вначале, в начальный период», а открыть магазин — просто первый шаг: First.",
+     "en": "In the beginning means «in the early period», but opening the store is just the first step: First."
     },
     {
-     "text": "First, play the tutorial. Then pick an easy champion. At last, try a real game.",
+     "text": "First, click Store. Then search for Lux. At last, choose a skin and click Buy.",
      "right": false,
      "tag": "at-last-for-finally",
-     "ru": "At last — «наконец-то», когда долго ждали. Последний совет вводит Finally.",
-     "en": "At last means «at long last», after waiting. The last tip is introduced with Finally."
+     "ru": "At last — «наконец-то», после долгого ожидания. Последний шаг покупки вводит Finally.",
+     "en": "At last means «after a long wait». The last step of buying takes Finally."
     }
    ],
    "translation_ru": null,
-   "gloss": "tutorial — обучение для новичков"
+   "gloss": "skin — облик чемпиона в игре"
   },
   {
    "theme": "a2-sequencing",
@@ -1424,29 +1424,29 @@
    "kind": "pick_reply",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "Any tips for a new Mercy player?",
-   "full": "First, watch streams. Afterwards, try her against bots. Finally, play real matches.",
+   "sentence": "I can't hear you guys! Where's voice chat?",
+   "full": "First, go to Options. After that, choose Sound. Finally, turn on voice chat.",
    "options": [
     {
-     "text": "At first, watch streams. Afterwards, try her against bots. Finally, play real matches.",
+     "text": "At first, go to Options. After that, choose Sound. Finally, turn on voice chat.",
      "right": false,
      "tag": "at-first-for-first",
-     "ru": "«Сначала» хочется сказать at first, но это «поначалу», а не «первым делом». Первый совет: First.",
-     "en": "You may want at first for «сначала», but it means «at the start, before a change». The first tip: First."
+     "ru": "«Сначала» хочется сказать at first, но это «поначалу», а не «первым делом». Открыть Options — разовый первый шаг: First.",
+     "en": "You may want at first for «сначала», but it means «at the start, before a change». Opening Options is a one-off first step: First."
     },
     {
-     "text": "First, watch streams. Afterwards, try her against bots. Finally, play real matches.",
+     "text": "First, go to Options. After that, choose Sound. Finally, turn on voice chat.",
      "right": true,
      "tag": null,
-     "ru": "First — первый совет, Afterwards — следующий, Finally — последний.",
-     "en": "First brings in the first tip, Afterwards the next, Finally the last."
+     "ru": "Настройка по шагам: First — первый шаг, After that — следующий, Finally — последний.",
+     "en": "Settings in steps: First for the first one, After that for the next, Finally for the last."
     },
     {
-     "text": "First, watch streams. Afterwards, try her against bots. In the end, play real matches.",
+     "text": "First, go to Options. After that, choose Sound. In the end, turn on voice chat.",
      "right": false,
      "tag": "in-the-end-for-finally",
-     "ru": "In the end значит «в конце концов, в итоге». Последний совет вводят Finally.",
-     "en": "In the end means «after all, in the long run». The last tip is introduced with Finally."
+     "ru": "In the end значит «в конце концов, в итоге». Последний шаг настройки вводят Finally.",
+     "en": "In the end means «after all, in the long run». The last step of the settings is introduced with Finally."
     }
    ],
    "translation_ru": null,
@@ -1523,15 +1523,15 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "How can I sign up for your yoga class?",
+   "sentence": "How can I join your yoga class?",
    "full": "First, pay online. Then choose a day. Finally, bring your own mat.",
    "options": [
     {
      "text": "First, pay online. Then choose a day. Finally, bring your own mat.",
      "right": true,
      "tag": null,
-     "ru": "Последний шаг записи вводит Finally: «и последнее».",
-     "en": "Finally introduces the last step of signing up: the thing you do last."
+     "ru": "Finally вводит последний шаг: «и последнее».",
+     "en": "Finally introduces the last step: the thing you do last."
     },
     {
      "text": "First, pay online. Then choose a day. At last, bring your own mat.",
@@ -1549,7 +1549,7 @@
     }
    ],
    "translation_ru": null,
-   "gloss": null
+   "gloss": "mat — коврик для йоги"
   },
   {
    "theme": "a2-sequencing",
