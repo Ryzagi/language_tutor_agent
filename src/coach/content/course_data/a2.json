@@ -204,17 +204,17 @@
    "title_en": "Past time words: last week, two days ago",
    "risk": "high",
    "rule_card": {
-    "summary": "Last week, next year, this morning, two days ago сами отвечают на вопрос «когда?», поэтому предлог и артикль перед ними не нужны. Ago («назад») идёт после срока.",
+    "summary": "Last week, next year, this morning, two days ago сами отвечают на вопрос «когда?», поэтому предлог и артикль перед ними не нужны. Ago («назад») ставят после срока: two days ago, a week ago.",
     "pattern": "last week · this morning · two days ago · last night",
     "examples": [
      "I saw him *last week*.",
      "We moved here *two years ago*.",
      "She called *this morning*."
     ],
-    "trap": "«На прошлой неделе» и «в прошлом году» тянут к предлогу: «on last week», «in last year»."
+    "trap": "«На прошлой неделе» и «в прошлом году» тянут к предлогу: «on last week», «in last year». А «сегодня утром» — это this morning, не «today morning»."
    },
    "notes": {
-    "tests": "Whether the learner uses a time phrase with last, next or this (last week, next year, this morning) with no preposition and no article, puts ago after the length of time (two days ago), and says last night rather than yesterday night.",
+    "tests": "Whether the learner uses a time phrase with last, next or this (last week, next year, this morning) with no preposition and no article, puts ago after the length of time and keeps its a (two days ago, a week ago), and says last night and this morning rather than yesterday night and today morning.",
     "mistakes": [
      {
       "tag": "prep-before-last",
@@ -259,6 +259,28 @@
       "wrong": "I saw him yesterday night.",
       "right": "I saw him last night.",
       "from_russian": "В русском «вчера» сочетается с любой частью суток («вчера вечером», «вчера ночью»), а в английском о прошлой ночи говорят last night."
+     },
+     {
+      "tag": "today-for-this",
+      "family": "word-choice",
+      "owner": "a2-past-time-words",
+      "slot": "last",
+      "what_ru": "Говорит today morning, today afternoon или today evening вместо this morning, this afternoon или this evening.",
+      "what_en": "Says today morning, today afternoon or today evening instead of this morning, this afternoon or this evening.",
+      "wrong": "She called today morning.",
+      "right": "She called this morning.",
+      "from_russian": "В русском «сегодня» сочетается с частью суток («сегодня утром», «сегодня вечером»), а в английском о сегодняшнем утре или вечере говорят this morning, this evening."
+     },
+     {
+      "tag": "no-article",
+      "family": "articles",
+      "owner": "a0-a-an",
+      "slot": "ago",
+      "what_ru": "Теряет a или an перед сроком в обороте с ago: week ago вместо a week ago.",
+      "what_en": "Leaves out a or an before the length of time in a phrase with ago.",
+      "wrong": "I bought this phone week ago.",
+      "right": "I bought this phone a week ago.",
+      "from_russian": "В русском артиклей нет: «неделю назад», «час назад»."
      }
     ],
     "contrast": [
@@ -278,7 +300,16 @@
      "two days ago / two days back (back is informal but right)",
      "the last week / the last few days (the days up to now, as in I've been busy the last week: right; build the-before-last only with one past event, such as I saw him or she called)"
     ]
-   }
+   },
+   "cautions": [
+    "The learner has not met did, will or the present continuous for the future yet: use past simple statements, was and were, can and going to (I'm going to see her next week.). Questions only with was or were (Where were you last night?).",
+    "prep-before-last only before last, next or this + week, month, year, summer or winter, and before this + morning, afternoon or evening (on last week, in last year, in next month, in this morning). Never before a day of the week (on last Monday and on next Friday are heard) or before weekend, and never after a verb that takes in or on as a particle: She called in this morning. and I went in last week. are right English.",
+    "the-before-last only with last + month or year (or week), after one finished event (We moved here the last year., She left the last month.). Never the + next (the next day and the next week are right in a story about the past), and never with in (in the last year means the months up to now and is right).",
+    "today-for-this (new) only with morning, afternoon or evening (today morning, today evening): today alone is right (She called today.), and so are tomorrow morning and yesterday evening. With prep-before-last it gives this-gaps two wrong options (I went to the gym ___.: this morning / today morning / in this morning).",
+    "yesterday-night has no partner at last night in a gap: last night stands in the whole-sentence kinds, with a second time phrase in the sentence where it needs another wrong option.",
+    "no-article (new) only with a or an + a length of time before ago (a week ago, an hour ago, a year ago): it gives ago-gaps their second wrong option (I bought it ___.: a week ago / week ago / ago a week), with the key the longest. Two days ago and other numbers have only ago-before-period, so they stand in the whole-sentence kinds.",
+    "In last and this gaps the key is the shortest option, since both slips add a word: put about a third of the gaps on a or an + ago."
+   ]
   },
   {
    "id": "a2-past-questions",
@@ -419,8 +450,8 @@
       "family": "tense",
       "owner": "a2-past-questions",
       "slot": "did-right",
-      "what_ru": "В вопросе или отрицании о прошлом ставит помощника настоящего времени: do, does, am, is, are.",
-      "what_en": "Uses a present helper (do, does, am, is, are) in a question or a negative about the past.",
+      "what_ru": "В вопросе или отрицании о прошлом ставит do, does, don't или doesn't вместо did.",
+      "what_en": "Uses do, does, don't or doesn't instead of did in a question or a negative about the past.",
       "wrong": "Do you see the game yesterday?",
       "right": "Did you see the game yesterday?",
       "from_russian": null
@@ -435,6 +466,17 @@
       "wrong": "Did you were tired after the game?",
       "right": "Were you tired after the game?",
       "from_russian": null
+     },
+     {
+      "tag": "is-for-was",
+      "family": "tense",
+      "owner": "a1-was-were",
+      "slot": "was-right",
+      "what_ru": "В вопросе или отрицании о прошлом ставит am, is или are вместо was или were.",
+      "what_en": "Uses am, is or are instead of was or were in a question or a negative about the past.",
+      "wrong": "Are you at home last night?",
+      "right": "Were you at home last night?",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -447,7 +489,7 @@
       "tag": "was-for-did"
      },
      {
-      "form": "the present helpers do, does, am, is, are",
+      "form": "the present helpers do and does",
       "tag": "present-helper-past"
      }
     ],
@@ -455,7 +497,16 @@
      "You were tired? / Were you tired? (a statement with a rising voice is a normal question in speech: never offer it as the wrong option)",
      "Weren't you at home? / Were you not at home? (both right)"
     ]
-   }
+   },
+   "cautions": [
+    "is-for-was (new) only where the sentence names a past time (last night, yesterday, on Saturday, an hour ago); it gives was-right gaps a second wrong option (___ you at home last night?: Were / Did / Are; She ___ at work yesterday.: wasn't / didn't / isn't).",
+    "present-helper-past now names only do, does, don't and doesn't, as its owner a2-past-questions has it, always with a past time in the sentence (Do you see the game yesterday?). Am, is or are where was or were is right carry is-for-was.",
+    "did-for-was only before an adjective, a noun or a place that cannot be read as a verb (Did you tired?, Did she at home?): never before feel, look, get or become, and never on open, close, clean, dry, free, warm or empty (Did you clean the room? is right).",
+    "was-for-did only before a base verb that cannot follow was or were as an adjective, a participle or a preposition (Were you see the game?, Was she buy it?): never like (Were you like your dad? means «похож»), live, open, close, clean or free, and never before -ing or born.",
+    "did-with-was stands in a gap only in a negative, where it fills the gap (I ___ at home.: wasn't / didn't / didn't was); in a question (Did you were tired?) it stands in the whole-sentence kinds. did-past stands in a gap only when the gap holds the helper and the verb (I ___ the match.: didn't see / didn't saw / wasn't see). A question gap holds the helper alone (___ you see the game yesterday?: Did / Were / Do).",
+    "did-past only with a verb whose past form differs from its base (saw, went, bought, took): never put, cut, hit, let or read.",
+    "No was or were + -ing yet: the past continuous comes two themes later."
+   ]
   },
   {
    "id": "a2-could-past",
@@ -537,7 +588,15 @@
      "I couldn't open it. / I wasn't able to open it. (both right)",
      "When I was five, I could swim. / When I was five, I was able to swim. (both right)"
     ]
-   }
+   },
+   "cautions": [
+    "can-for-could only where the sentence puts the whole action in the past (last night, yesterday, when I was five, as a child): I lost my keys yesterday and I still can't find them. is right.",
+    "Never a request or an offer: Could you help me? and Could I have the bill? are polite questions about now, met at A1, and Can you...? is right there too. Questions on this theme ask about a past ability (Could you swim when you were five?).",
+    "A positive could only for a general ability (When I was six, I could read.) or with see, hear or smell (I could see the sea from my room.): never build a right answer on one success on one occasion.",
+    "did-with-can only in negatives and questions (I didn't can sleep., Did you can swim?); a positive statement never has did. Never Did alone as an option in a question gap (Did you swim when you were five? is right): its questions stand in the whole-sentence kinds.",
+    "A gap holding could alone has only can as a wrong option in a positive statement: there the gap holds could with its verb (I ___ when I was six.: could swim / can swim / could to swim) or the verb after could (swim / to swim / swam). In negatives it may hold the modal alone (I ___ sleep last night.: couldn't / can't / didn't can).",
+    "could-past-form never on a verb whose past is the same as its base (put, cut, hit, read)."
+   ]
   },
   {
    "id": "a2-past-continuous",
@@ -562,7 +621,7 @@
     "trap": "Русское «смотрел» — и процесс, и факт, поэтому тянет сказать «At ten o'clock last night I still watched TV» вместо «I was still watching TV»."
    },
    "notes": {
-    "tests": "Whether the learner uses was or were with the -ing form for an action that was in progress at a given moment in the past (at ten o'clock, this time yesterday).",
+    "tests": "Whether the learner uses was or were with the -ing form for an action that was in progress at a given moment in the past (at ten o'clock, this time yesterday), in statements, negatives and questions.",
     "mistakes": [
      {
       "tag": "ps-for-past-cont",
@@ -593,6 +652,16 @@
       "wrong": "At ten o'clock last night I was still watch TV.",
       "right": "At ten o'clock last night I was still watching TV.",
       "from_russian": null
+     },
+     {
+      "tag": "do-for-be-continuous",
+      "family": "auxiliary-do",
+      "owner": "a1-present-continuous",
+      "what_ru": "В вопросе или отрицании с -ing ставит did вместо was или were: What did you doing?",
+      "what_en": "Uses did instead of was or were with the -ing form in a question or a negative.",
+      "wrong": "What did you doing at eight?",
+      "right": "What were you doing at eight?",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -606,7 +675,14 @@
      "I was working all day. / I worked all day. (both right)",
      "What did you do at eight? / What were you doing at eight? (both right: never offer did ... do as the wrong option in a question)"
     ]
-   }
+   },
+   "cautions": [
+    "ps-for-past-cont only in a positive statement about a long action (watch, sleep, work, drive, cook, play, wait, fly) at a moment named by still, this time yesterday or at that moment (At ten last night I was still working.). Never a short event (arrive, start, call, leave), where the past simple is right at a clock time; never a question or a negative (What did you do at eight? is right); never after a contrast, where still means anyway (I was tired, but I still watched the film. is right).",
+    "do-for-be-continuous (new) puts did for was or were before -ing, in questions and negatives (What did you doing at eight?, I didn't sleeping at midnight.). It gives negatives a gap (I ___ at midnight.: wasn't sleeping / didn't sleeping / wasn't sleep) and questions a second wrong option in the whole-sentence kinds (What were you doing at eight? / What did you doing at eight? / What were you do at eight?).",
+    "continuous-no-be keeps its subject (At ten I still watching TV.) and never stands in a question (What you doing? is casual speech) or in a reply with no subject (Just working.).",
+    "In positive gaps the key is the longest option, since every slip there drops something: put about half the items on negatives and questions.",
+    "Not yet when or while with the past simple (the next theme): mark the moment with a clock time, this time yesterday or at that moment. No know, want, like or need in -ing."
+   ]
   },
   {
    "id": "a2-past-simple-or-continuous",
@@ -649,8 +725,8 @@
       "slot": "interruption",
       "what_ru": "Ставит короткое событие, которое прервало фон, в Past Continuous.",
       "what_en": "Puts the short interrupting action in the past continuous.",
-      "wrong": "I was watching TV when suddenly the lights were going out.",
-      "right": "I was watching TV when suddenly the lights went out.",
+      "wrong": "I was washing the dishes when I was breaking a glass.",
+      "right": "I was washing the dishes when I broke a glass.",
       "from_russian": null
      },
      {
@@ -662,6 +738,17 @@
       "what_en": "Uses was or were with the base form of the verb, leaving off -ing.",
       "wrong": "I was watch TV when suddenly the lights went out.",
       "right": "I was watching TV when suddenly the lights went out.",
+      "from_russian": null
+     },
+     {
+      "tag": "was-before-verb",
+      "family": "be",
+      "owner": "a2-past-simple",
+      "slot": "interruption",
+      "what_ru": "Ставит was или were перед базовой формой глагола в коротком событии: when I was break a glass.",
+      "what_en": "Puts was or were before the base form of the verb for the short action that interrupts.",
+      "wrong": "I was washing the dishes when I was break a glass.",
+      "right": "I was washing the dishes when I broke a glass.",
       "from_russian": null
      }
     ],
@@ -682,7 +769,14 @@
      "When the phone rang, I answered it. (two short actions one after the other: both in the past simple, right)",
      "I was walking home when it was starting to rain / getting dark. (start, begin and get + adjective make a natural second background: build pc-for-interruption from a short event such as rang, went out, fell or came in)"
     ]
-   }
+   },
+   "cautions": [
+    "Test the background (ps-for-past-cont, continuous-no-ing) in a main clause before when, with suddenly before the interruption (I ___ dinner when suddenly the phone rang.: was cooking / cooked / was cook). Never after while, where the past simple can stand (While I walked home, it started to rain.).",
+    "pc-for-interruption only with an event of one moment that cannot be read as going on (broke, dropped, cut, found, lost, hit, saw): never ring, rain, shout, cry, fall, arrive, come in, start or get dark, which can be going on (Suddenly everyone was shouting. is right).",
+    "was-before-verb (new) puts was or were before the base form of the short event; with pc-for-interruption it gives interruption gaps (I was carrying the cups when I ___ one.: dropped / was dropping / was drop), where the key is the shortest. Never on a verb whose base form can follow was as an adjective or a participle (cut, hit, put, open, close, clean).",
+    "In background gaps the key is the longest option and in interruption gaps the shortest: give each about half the gaps.",
+    "Never build on two short events in a row (When the phone rang, I answered it.) or two long actions side by side (While I was cooking, he was watching TV.), where both forms can be right."
+   ]
   },
   {
    "id": "a2-sequencing",
@@ -706,18 +800,18 @@
     "trap": "«Сначала» и «наконец» тянут к at first и at last, но они значат «поначалу» и «наконец-то»: в рецепте «At first, wash the rice» не говорят."
    },
    "notes": {
-    "tests": "Whether the learner orders the steps of a story or of instructions with first, then, after that, afterwards and finally, rather than at first, at last or in the end, which mean something else.",
+    "tests": "Whether the learner orders the steps of a story or of instructions with first, then, after that, afterwards and finally, rather than at first, in the beginning, at last or in the end, which mean something else.",
     "mistakes": [
      {
       "tag": "at-first-for-first",
       "family": "word-choice",
       "owner": "a2-sequencing",
       "slot": "first-step",
-      "what_ru": "Вводит первый шаг словами at first вместо first.",
-      "what_en": "Uses at first instead of first for the first step.",
+      "what_ru": "Вводит первый шаг словами at first, in the beginning или at the beginning вместо first.",
+      "what_en": "Uses at first, in the beginning or at the beginning instead of first for the first step.",
       "wrong": "At first, wash the rice. After that, cook it. Finally, add salt.",
       "right": "First, wash the rice. After that, cook it. Finally, add salt.",
-      "from_russian": "Русское «сначала» значит и «первым делом», и «поначалу», а at first значит только «поначалу, а потом всё изменилось»."
+      "from_russian": "Русские «сначала» и «вначале» значат и «первым делом», и «поначалу», а at first, in the beginning и at the beginning значат только «поначалу»."
      },
      {
       "tag": "at-last-for-finally",
@@ -763,7 +857,13 @@
      "We went for a walk after. (after at the end of a sentence is informal but right)",
      "After, we went to a cafe. (after at the start of a sentence is common in casual American speech: never offer it as the wrong option)"
     ]
-   }
+   },
+   "cautions": [
+    "All three mistakes only in instructions, steps someone is told to follow (a recipe, the way to a place, setting up an app or a game, signing up for a course), each step an imperative: never in a story about the past, where At last we got home. and In the end we took a taxi. are right, and At first can be right for a start that later changed.",
+    "at-first-for-first now also covers in the beginning and at the beginning (from «вначале»): a first-step gap may offer two of its forms (___, wash the rice.: First / At first / In the beginning).",
+    "Never offer After alone as wrong (After, we went to a cafe. is casual American English), though the card advises after that. Then, After that, Afterwards and Next stand only in context: no mistake reaches the middle step.",
+    "The key of every gap is the one-word form, the shortest option or as short as the shortest: keep the gaps to about ten (half First or Firstly, half Finally); the rest go into pick_reply on how-to questions answered in steps, with about four pick_sentence."
+   ]
   },
   {
    "id": "a2-stative-verbs",
@@ -833,7 +933,14 @@
      "I'm wanting, I'm needing (heard in some British, Irish and American speech: build the wrong -ing option from know, believe, belong or mean)",
      "I'm understanding it better now. / I'm not understanding this. (a change in progress, and casual American speech: right)"
     ]
-   }
+   },
+   "cautions": [
+    "stative-ing only on know, believe, belong, mean (with a word or a sign as the subject), seem and depend (She is knowing the answer., This bag is belonging to me.). Never on like, love, want, need, understand, prefer, hate, think, have, see, hear, feel, look, taste, smell, cost or remember, whose -ing forms are heard or right in another meaning, and never with these days or more and more (a change in progress).",
+    "be-before-verb never on like (She is like her mum. means «похожа») or on mean (That is mean. is an adjective). With want, need and understand, which take no -ing option here, a gap has be-before-verb and no-third-s (She ___ a new phone.: wants / is want / want).",
+    "no-third-s never on family, team, group or company.",
+    "Questions stand in the whole-sentence kinds (What does this word mean? / What is this word meaning? / What is this word mean?), never with understand (Are you understanding me? is heard).",
+    "Present tense only; put now, right now or at the moment in about half the sentences, so that the -ing form tempts."
+   ]
   },
   {
    "id": "a2-will-future",
@@ -902,7 +1009,14 @@
      "I'll call you tomorrow. / I'm going to call you tomorrow. (both right)",
      "Shall I help you? / I'll help you. (both right for an offer)"
     ]
-   }
+   },
+   "cautions": [
+    "present-for-will only for an offer, a promise or a decision made while speaking (Your bag looks heavy. I help you.; I'm cold. I close the window.): never a prediction, never a timetable (The film starts at eight. is right), and never a question (Do you help me? is a right question about a habit). Predictions take the other two mistakes.",
+    "will-be-base only before a verb with its object or a verb that cannot follow be as a noun or an adjective (will be call her, will be carry it): I'll be fine, I'll be late, I'll be there and I'll be at home are right, and so is be + -ing (I'll be waiting.).",
+    "can-with-to after will or won't (I will to help you., I won't to tell anyone.).",
+    "A gap may hold will alone (I ___ call you tomorrow.: will / will to / will be), where the key is the shortest, or will with its verb (will call / call / will to call), where it is not: use both, and won't in about a quarter of the items.",
+    "Never offer going to, Shall I or the present continuous as wrong (both_fine). No when or if clauses about the future (B1)."
+   ]
   },
   {
    "id": "a2-future-arrangements",
@@ -963,7 +1077,6 @@
       "tag": "continuous-no-be",
       "family": "be",
       "owner": "a1-present-continuous",
-      "slot": "statement",
       "what_ru": "Пропускает am, is или are перед -ing: I meeting Anna.",
       "what_en": "Leaves out am, is or are before the -ing form.",
       "wrong": "I meeting Anna tonight.",
@@ -983,7 +1096,14 @@
      "What you doing tonight? (dropping are in a question is casual speech: never offer it as the wrong option)",
      "What do we do tomorrow? (asking about a schedule or what to do next: right; build the ps-for-arrangement question with you, about the other person's own plans)"
     ]
-   }
+   },
+   "cautions": [
+    "continuous-no-be (moved to main) only in statements, with its subject (I meeting Anna tonight.): never in a question (What you doing tonight? is casual speech). With continuous-no-ing it gives statement gaps (I ___ Anna tonight.: am meeting / meeting / am meet).",
+    "ps-for-arrangement only in a question with you about the other person's own plans with other people (What do you do tomorrow evening?): a statement in the present simple can be an itinerary (On Monday I fly to Rome and meet the client.), What do we do tomorrow? asks about a schedule, and never with fly, leave, arrive, start or open, where a timetable makes the present simple right.",
+    "q-word-order only with a question word (What you are doing tonight?).",
+    "A question gap may hold the helper, the subject and the verb (What ___ on Saturday?: are you doing / do you do / you are doing), since the order is part of what is tested; vary the question word (what, where, who, what time).",
+    "Never offer will, going to or the present simple for a timetable as wrong (both_fine)."
+   ]
   },
   {
    "id": "a2-there-was-will-be",
@@ -1042,6 +1162,16 @@
       "from_russian": "В русском вопрос «Будет контрольная?» строится без перестановки, и will be держат вместе, как одно «будет»."
      },
      {
+      "tag": "is-for-was",
+      "family": "tense",
+      "owner": "a1-was-were",
+      "what_ru": "Говорит о прошлом с there is или there are вместо there was или there were.",
+      "what_en": "Uses there is or there are instead of there was or there were about the past.",
+      "wrong": "Ten years ago there is a cinema near my house.",
+      "right": "Ten years ago there was a cinema near my house.",
+      "from_russian": null
+     },
+     {
       "tag": "have-for-there",
       "family": "literal",
       "owner": "a1-there-is",
@@ -1064,7 +1194,15 @@
      "There were a lot of people. / There was a lot of people. (a singular verb before a plural noun is heard in casual speech: never offer was before a plural noun as the wrong option)",
      "Near my school was a big park. (a place first and then was is literary but right, so never offer the missing there as the wrong option after a place at the start)"
     ]
-   }
+   },
+   "cautions": [
+    "there-dropped only inside a sentence, after I think, because, so or but (I think will be a test tomorrow., We stayed at home because was a storm.): never at the very start, where a chat drops a first word, and never after a place or a time at the start (Near my school was a big park. is literary English, and Tomorrow will be a hard day. has tomorrow as its subject).",
+    "is-for-was (new) only where the sentence names a past time and the thing is over (an accident, a party, a cinema that closed): The train was late yesterday because ___ an accident.: there was / was / there is. It gives there were its gaps too (I think ___ two accidents on our street last week.: there were / were / there are).",
+    "be-omitted (there will a test) and there-be-order (Will be there a test?) only with will; a question gap holds Will there be (___ a test tomorrow?: Will there be / Will be there / Will there). Past questions stay out: Were many people there? is right and Was there many people? is casual.",
+    "have-for-there only after a place at the start, with no owner who could have the thing (Near my school had a big park.; My school had a big park. is right): it stands in the whole-sentence kinds, beside is-for-was or be-omitted in the same sentence.",
+    "Never was before a plural (There was a lot of people. is casual) and never it for there (It was a big storm. is right about the weather).",
+    "In there will be gaps the key is the longest, since both slips drop a word: put about half the gaps on there was and there were with is-for-was."
+   ]
   },
   {
    "id": "a2-zero-conditional",
@@ -1116,9 +1254,9 @@
       "tag": "no-third-s",
       "family": "agreement",
       "owner": "a1-present-simple",
-      "slot": "result",
-      "what_ru": "Оставляет глагол без -s после he, she, it или существительного в единственном числе.",
-      "what_en": "Leaves off -s after he, she, it or a singular noun.",
+      "slot": "if-part",
+      "what_ru": "Оставляет глагол без -s после he, she, it или существительного в единственном числе, в любой из двух частей.",
+      "what_en": "Leaves off -s after he, she, it or a singular noun, in either part.",
       "wrong": "If you drop an egg, it break.",
       "right": "If you drop an egg, it breaks.",
       "from_russian": null
@@ -1136,7 +1274,13 @@
      "If you drop an egg, it breaks. / An egg breaks if you drop it. (either part may come first)",
      "If you will eat so much sugar, you'll get fat. (stressed will meaning insist on is British: build the will-in-if-fact option on a fact about things, such as an egg, ice or water, not on a habit someone is blamed for)"
     ]
-   }
+   },
+   "cautions": [
+    "no-third-s (moved to the if-part slot) stands in either part. In a gap it goes in the if part with will-in-if-fact, with a thing or he, she or it as the subject (If ice ___ warm, it melts.: gets / will get / get); in the other part it is the only wrong option (it will melt is right), so there it stands only in the whole-sentence kinds. With I or you in the if part a gap has one wrong option: put those in the whole-sentence kinds.",
+    "will-in-if-fact only on a fact about things (an egg, ice, water, a phone battery, plants): never a habit someone is blamed for (If you will eat so much sugar... is British), never if you will as a polite request (If you will follow me, please.), and never will in the other part (If you drop an egg, it will break. is right).",
+    "if-no-subject only as if + the base form (If drop an egg, it breaks.): If dropped, an egg breaks. and If heated, ice melts. are right. It leaves a word out, so it stands only in the whole-sentence kinds.",
+    "Facts and fixed habits that always follow, with the present simple in both parts: no one-off plans (If it rains tomorrow, we'll stay at home. is B1), and in medicine no claim about what a drug does."
+   ]
   },
   {
    "id": "a2-subject-questions",
@@ -1183,7 +1327,7 @@
       "from_russian": null
      },
      {
-      "tag": "past-form",
+      "tag": "present-for-past",
       "family": "tense",
       "owner": "a2-past-simple",
       "what_ru": "Без did оставляет глагол в базовой форме вместо прошедшей: What happen?",
@@ -1196,7 +1340,6 @@
       "tag": "no-third-s",
       "family": "agreement",
       "owner": "a1-present-simple",
-      "slot": "present",
       "what_ru": "Оставляет глагол без -s после who в настоящем времени: Who live here?",
       "what_en": "Leaves off -s after who in the present simple.",
       "wrong": "Who live in this house?",
@@ -1214,7 +1357,15 @@
      "So what did happen? / Who did call you, then? (stressed did after a denial is right: set the question as a plain first question, where did is wrong)",
      "Who called you? / Who rang you? (rang is British)"
     ]
-   }
+   },
+   "cautions": [
+    "did-in-subject-q only in a plain first question (What did happen at the party?, Who did call you?): after so, then or a denial the stressed did is right (So what did happen?). Its present form is does (Who does live here?), with the same limit.",
+    "was-happened only with happen.",
+    "present-for-past (now the tag of What happen?) is the base form with no past ending in a past question (Who call you yesterday?). Never offer the -s form as wrong: Who calls you? is a right present question.",
+    "no-third-s (moved to main) only in present questions (Who live in this house?), where with did-in-subject-q it gives a gap (Who ___ in this house?: lives / does live / live); was-happened and present-for-past only in past ones (What ___ at the party?: happened / did happen / was happened).",
+    "A contrast item sets the object question with did (Who did you call?) as a whole option in pick_sentence or pick_reply, in a situation that makes plain someone called the speaker.",
+    "No passive: was + a past participle is a slip here, never a right answer."
+   ]
   },
   {
    "id": "a2-word-questions",
@@ -1238,7 +1389,7 @@
     "trap": "Вопросы переводят по словам: «What means X?», «How is it called?», «How will it be in English?»."
    },
    "notes": {
-    "tests": "Whether the learner asks about a word with the fixed questions What does X mean?, What is it called?, How do you say X in English? and How do you spell it?, instead of a word-for-word Russian question.",
+    "tests": "Whether the learner asks about a word with the fixed questions What does X mean?, What is it called? (What do you call it?), How do you say X in English? and How do you spell it?, instead of a word-for-word Russian question.",
     "mistakes": [
      {
       "tag": "what-means",
@@ -1255,8 +1406,8 @@
       "family": "literal",
       "owner": "a2-word-questions",
       "slot": "name",
-      "what_ru": "Спрашивает How is it called? вместо What is it called?",
-      "what_en": "Asks How is it called? instead of What is it called?",
+      "what_ru": "Спрашивает о названии с how вместо what: How is it called?, How do you call it?",
+      "what_en": "Asks for a name with how instead of what: How is it called? or How do you call it?",
       "wrong": "How is it called in English?",
       "right": "What is it called in English?",
       "from_russian": "«Как это называется?» — «как» переводят how."
@@ -1296,7 +1447,15 @@
      "What does 'cheers' mean? / What is the meaning of 'cheers'? (both right)",
      "What means the same as 'big'? Large. (a subject question asking which word has a meaning: right; build what-means only with the unknown word as X, as in What does 'cheers' mean?)"
     ]
-   }
+   },
+   "cautions": [
+    "how-is-it-called now also covers How do you call it? (from «Как это называется?»). Pairings: What is it called? against How is it called? and How will it be?; What do you call it? against How do you call it? and How is it called?; How do you say X? against How will X be? and How is X called?",
+    "q-word-order only in a direct question (What it means?): I don't know what it means. and Can you tell me what it means? are right.",
+    "what-means only with the unknown word or sign as X (What means 'cheers'?): What means the same as 'big'? is right.",
+    "how-will-be-in only with in English, in Spanish and so on: How will it be? alone asks about the future and is right.",
+    "How do you spell it? has no mistake: it stands only in context. Never offer What's the English for this?, What is this in English?, What do you call this?, How is it spelled? or What is the meaning of X? as wrong (both_fine).",
+    "pick_word options stay within 20 characters: use it or this as X there (Sorry, ___?: what does it mean / what means it / what it means); longer words go into pick_reply."
+   ]
   },
   {
    "id": "a2-what-like",
@@ -1352,8 +1511,8 @@
       "slot": "likes",
       "what_ru": "Спрашивает о вкусах вопросом What is he like?, который просит описать человека.",
       "what_en": "Asks What is he like? where the question is about his tastes.",
-      "wrong": "A: What is your brother like? B: He likes football and pizza.",
-      "right": "A: What does your brother like? B: He likes football and pizza.",
+      "wrong": "A: What is your brother like? B: Football and pizza.",
+      "right": "A: What does your brother like? B: Football and pizza.",
       "from_russian": null
      },
      {
@@ -1366,6 +1525,17 @@
       "wrong": "A: What your brother is like? B: He's tall and kind.",
       "right": "A: What is your brother like? B: He's tall and kind.",
       "from_russian": "В русском вопрос не меняет порядок слов («Какой твой брат?»)."
+     },
+     {
+      "tag": "no-third-s",
+      "family": "agreement",
+      "owner": "a1-present-simple",
+      "slot": "likes",
+      "what_ru": "Ставит do вместо does после he, she или существительного в единственном числе: What do your sister like?",
+      "what_en": "Uses do instead of does after he, she or a singular noun.",
+      "wrong": "A: What do your sister like? B: Cats and pizza.",
+      "right": "A: What does your sister like? B: Cats and pizza.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -1387,7 +1557,15 @@
      "How's your new boss? She's really nice. (How is X? asks for an opinion of someone new: build how-for-what-like with a family member or an old friend and an answer with looks in it, such as He's tall and kind)",
      "What's he like? / What is he like? (both right)"
     ]
-   }
+   },
+   "cautions": [
+    "In a gap before like the options are the question word with be or do (___ your brother like? He's tall and kind.: What is / How is / What does): How is there gives How is your brother like?, the blend Russian speakers make, under how-for-what-like.",
+    "how-for-what-like and does-for-is-like only before an answer of adjectives about looks or character, about a family member or an old friend (He's tall and kind., She's quiet but funny.): How's your new boss? She's really nice. is right.",
+    "is-for-does-like only before an answer that names things (Cats and pizza., Old films, mostly.): He likes football and pizza. can describe a person too, so it would fit What is he like? as well.",
+    "no-third-s (new) gives likes gaps their second wrong option, with he, she or a singular noun (What ___ your sister like? Cats and pizza.: does / is / do). With you, they or a plural the likes question stands only in context.",
+    "q-word-order only in a full question (What your brother is like?), in the whole-sentence kinds.",
+    "Keep to people: about a film, a trip or a city How was it? and What was it like? both ask for an opinion. How is X? about health has no mistake, so it is never the key; it stands only as a wrong option (how-for-what-like) and in context. No look like (not taught)."
+   ]
   },
   {
    "id": "a2-short-replies",
@@ -1472,7 +1650,15 @@
      "If you want. / If you want to. (both right)",
      "Yes, I'd love to. / Yes, please. / I'd like that. (all right)"
     ]
-   }
+   },
+   "cautions": [
+    "A gap holds the verb with so or not (I ___.: think so / think yes / think; hope not / don't hope so / hope no; don't think so / don't think / think no), never so or not alone, whose option would be empty.",
+    "yes-for-so only with think, hope and be afraid and with no comma (I think yes., I hope no., I'm afraid yes.): I think, yes, ... with a pause is heard.",
+    "so-dropped only with think and hope (I don't think., I hope.): never I'm afraid. (it means «мне страшно») and never guess or suppose (I guess. is heard).",
+    "reply-no-to only after an invitation or an offer to do something (Would you like to come?, Do you want to join us?), with love, like or want (Yes, I'd love., Yes, I want.): never after if or try (If you want. and I'll try. are right), and never where a thing is offered (Would you like a coffee? I'd love one.).",
+    "reply-no-to is alone in its slot: it stands in replies of two parts with a so-not mistake in the other part (Are you coming to Anna's party? I hope so! I'd love to.), in about four items.",
+    "Never offer I think not, Yes, please or I'd like that as wrong (both_fine)."
+   ]
   },
   {
    "id": "a2-comparatives",
@@ -1637,7 +1823,14 @@
      "lots cheaper / way cheaper (informal but right)",
      "even cheaper (right; even is not tested here)"
     ]
-   }
+   },
+   "cautions": [
+    "very-comparative is very alone before a comparative (very cheaper, very more expensive). Never offer very much, so much, far, even, way or lots before a comparative as a wrong option: all of them are right (both_fine).",
+    "a-lot-of-comparative only where no noun follows the comparative (This phone is a lot of cheaper than that one.): before a plural or uncountable noun a lot of is right (They sell a lot of cheaper phones.). Its option may stand in a gap whose key is much or far as well as a lot (much / very / a lot of), since a lot of is the learner's word for много.",
+    "more-er only on adjectives that take -er (much more cheaper, a bit more bigger). With a long adjective the gap holds only the word before more (The book is ___ more interesting than the film.: much / very / a lot of), so no option runs past 20 characters.",
+    "more-er and a-lot-of-comparative add a word and very-comparative does not, so the key is never the longest and is the shortest whenever very is left out: put very in about two thirds of the exercises, and use a bit, a lot, a little and slightly as keys as often as much and far.",
+    "The learner knows comparatives but not superlatives or as ... as (taught next): no the best, no as big as, no present perfect."
+   ]
   },
   {
    "id": "a2-superlatives",
@@ -1695,9 +1888,20 @@
       "from_russian": null
      },
      {
+      "tag": "est-with-long-adj",
+      "family": "comparison",
+      "owner": "a2-superlatives",
+      "what_ru": "Добавляет -est к длинному прилагательному вместо the most: the expensivest.",
+      "what_en": "Adds -est to a long adjective instead of using the most.",
+      "wrong": "It's the expensivest restaurant in town.",
+      "right": "It's the most expensive restaurant in town.",
+      "from_russian": "В русском у длинных прилагательных тоже есть форма с суффиксом («интереснейший», «красивейший»), поэтому -est добавляют к любому прилагательному."
+     },
+     {
       "tag": "of-for-in-superlative",
       "family": "prepositions",
       "owner": "a2-superlatives",
+      "slot": "place",
       "what_ru": "Вводит место после превосходной степени через of: the tallest of the world.",
       "what_en": "Uses of instead of in before the place or group.",
       "wrong": "It's the tallest building of the world.",
@@ -1722,7 +1926,16 @@
      "Which one is cheapest? / Which one is the cheapest? (with no noun after it, the may go: test the with a noun after the superlative)",
      "the tallest of my friends / the best player of the tournament / the largest city of Japan (of before a plural group or an event, and before a country in formal writing, is right: build of-for-in-superlative with in the world)"
     ]
-   }
+   },
+   "cautions": [
+    "est-with-long-adj (new) is the mirror of most-with-short-adj: a gap whose key is the most + a long adjective holds it with superlative-no-the (It's ___ hotel in town.: the most expensive / most expensive / the expensivest). Never most-with-short-adj and est-with-long-adj in one exercise. Give about a third of the keys to the most + a long adjective.",
+    "est-with-long-adj only on adjectives of three syllables or more (expensive, beautiful, interesting, popular, dangerous, difficult, comfortable). most-with-short-adj only on one-syllable adjectives that take -est (tall, big, cheap, old, young, fast, long, small, nice, hot, cold); never on fun, real, right or wrong, never on -ed adjectives (tired, bored, scared), and never on the two-syllable words that take either form (both_fine).",
+    "most-and-est on short adjectives and on good and bad (the most tallest, the most best).",
+    "superlative-no-the only before a noun (It's tallest building in the world.). Never with a possessive in front (my best friend and Russia's biggest city are right) and never with no noun after the superlative (Which one is cheapest? is right).",
+    "of-for-in-superlative now has its own slot and never stands in a gap: test it in the whole-sentence kinds beside a mistake of form (It's the tallest building in the world. / It's the tallest building of the world. / It's the most tall building in the world.).",
+    "of-for-in-superlative only before the world, a shop, a street or town (the cheapest phone in the shop, the best pizza in town). Never before a family, a class or a team, where of the group is heard (the youngest of the family), and never before a plural group, a period of time, an event or a named country or city (the tallest of my friends, the best day of my life, the largest city of Japan are right).",
+    "The learner has not met the present perfect: no the best film I've ever seen. Use in + a place, this year or of my life."
+   ]
   },
   {
    "id": "a2-as-as-same",
@@ -1782,7 +1995,6 @@
       "tag": "same-no-the",
       "family": "articles",
       "owner": "a2-as-as-same",
-      "slot": "same",
       "what_ru": "Говорит same as без the.",
       "what_en": "Leaves out the before same.",
       "wrong": "My phone is same as yours.",
@@ -1805,7 +2017,15 @@
      "as tall as me / as tall as I am (both right)",
      "Her phone is like mine. (like alone, meaning similar, is right: like is wrong only after as + adjective or after the same)"
     ]
-   }
+   },
+   "cautions": [
+    "same-no-the now shares the main slot: in a gap it stands only with like-for-as-equal (Her phone is ___ mine.: the same as / same as / the same like). than-in-as-as and er-in-as-as stand only in as ... as items. Give about a third of the gaps to the same as, with nouns as well (the same age as, the same size as).",
+    "Let an as ... as gap hold as + adjective + as (as old as / as old like / as older as), so that the keys differ by adjective; never a gap on the second as alone, whose key would be as every time.",
+    "same-no-the only inside a full sentence (I'm same age as you.): Same as yesterday. and Same here. at the start of a reply are normal speech.",
+    "like-for-as-equal only after as + adjective or after the same: like alone meaning similar is right (Her phone is like mine.), and so is look like.",
+    "not as ... as is a key too (Tea isn't as expensive as coffee.); never offer not so ... as as wrong (both_fine).",
+    "Each as ... as mistake is two or three letters longer than the key but never a word longer: vary the adjectives, use more + a long adjective for er-in-as-as (as more expensive as), and let the same as gaps, where same-no-the is shorter, break the pattern."
+   ]
   },
   {
    "id": "a2-adverbs-manner",
@@ -1855,7 +2075,6 @@
       "tag": "fastly",
       "family": "word-choice",
       "owner": "a2-adverbs-manner",
-      "slot": "fast",
       "what_ru": "Добавляет -ly к fast: fastly.",
       "what_en": "Adds -ly to fast, which has no -ly form.",
       "wrong": "He runs fastly.",
@@ -1891,7 +2110,15 @@
      "He works hard. (hard is the adverb; hardly means almost not and is not tested here)",
      "Drive safe. / Drive careful. (heard in everyday speech after drive) and You spelled it wrong. / Do it right. (standard): never offer safe, careful, right or wrong as the wrong option after drive, spell or do"
     ]
-   }
+   },
+   "cautions": [
+    "fastly now shares the main slot. A gap has two wrong options only when it holds the object with the adverb: adjective-for-adverb with adverb-before-object (She speaks ___.: English fluently / fluently English / English fluent) or fastly with adverb-before-object (She finished ___.: the test fast / fast the test / the test fastly). Never adjective-for-adverb beside fastly.",
+    "adjective-for-adverb only on careful, careless, fluent, polite, patient, rude and beautiful. Never on slow, quick, loud, quiet, clear, easy, real, sure, safe, perfect, bad, good, terrible, fair, cheap or direct (heard as adverbs in speech), never on angry, happy, sad, nervous or calm (She came home angry describes her and is right), and never careful after drive or go.",
+    "adverb-before-object only with a short object (English, it, the box, her homework). Never offer the adverb before the verb as a wrong option: She carefully opened the box. is right English.",
+    "well is a key only against adverb-before-object (She speaks English well. / She speaks well English.), never against good (both_fine). hard has no mistake and stands only in the context.",
+    "adverb-for-adjective is alone in its slot: whole-sentence kinds only, as a + -ly word + noun (He is a carefully driver.). Never before another adjective or a participle (a really good driver and a beautifully made table are right).",
+    "look, feel and sound + adjective are taught next: no You look tired. here."
+   ]
   },
   {
    "id": "a2-look-feel-adjective",
@@ -1941,7 +2168,6 @@
       "tag": "look-as-for-like",
       "family": "prepositions",
       "owner": "a2-look-feel-adjective",
-      "slot": "noun",
       "what_ru": "Перед существительным ставит as вместо like: looks as his dad.",
       "what_en": "Uses as instead of like before a noun after look.",
       "wrong": "He looks as his dad.",
@@ -1978,7 +2204,15 @@
      "It smells like fish. / It smells of fish. (both right)",
      "She looked sadly at the photo. / He tasted the soup carefully. (look at, taste and feel as actions take an adverb: build adverb-after-linking only where the verb says how someone or something seems, with no at and no object)"
     ]
-   }
+   },
+   "cautions": [
+    "look-as-for-like now shares the main slot: it stands only with be-before-verb, in a gap that holds the verb with like (He ___ his dad.: looks like / looks as / is look like). Never beside adverb-after-linking or like-before-adjective, whose key is an adjective. Give about a third of the gaps to like + noun.",
+    "In adjective gaps every mistake adds letters or a word, so the key is the shortest option: break it with like + noun gaps, with adjectives that end in -ly (lovely, friendly, lonely), and with well against good after smell or taste (This soup smells ___.: good / well / like good).",
+    "adverb-after-linking only where the verb means seem, with no object and no at (You look sadly today.). Never after look at, taste the soup or feel the bag; never well after look, feel or seem (there it means healthy), and never badly after feel (both_fine).",
+    "like-before-adjective only on adjectives that cannot be nouns (sad, tired, happy, angry, nice, strange, delicious). Never new, fun, crazy or mad (looks like new, sounds like fun and like crazy are right), and never in a voice-chat line, where like can be a filler.",
+    "be-before-verb only with the base form (You are look tired., He is look like his dad.): You're looking tired. is right (both_fine).",
+    "-ed and -ing adjectives are taught next: no bored against boring here."
+   ]
   },
   {
    "id": "a2-ed-ing-adjectives",
@@ -2009,7 +2243,6 @@
       "tag": "ing-for-ed",
       "family": "word-choice",
       "owner": "a2-ed-ing-adjectives",
-      "slot": "feeling",
       "what_ru": "О чувстве человека говорит формой на -ing: I'm boring вместо I'm bored.",
       "what_en": "Uses the -ing form for how a person feels.",
       "wrong": "I'm interesting in history.",
@@ -2020,8 +2253,7 @@
       "tag": "no-ed-ing",
       "family": "word-choice",
       "owner": "a2-ed-ing-adjectives",
-      "slot": "feeling",
-      "what_ru": "Ставит основу без -ed или -ing: I'm interest in.",
+      "what_ru": "Ставит основу без -ed или -ing: I'm interest in, The book was very interest.",
       "what_en": "Uses the bare word without -ed or -ing.",
       "wrong": "I'm interest in history.",
       "right": "I'm interested in history.",
@@ -2031,7 +2263,7 @@
       "tag": "be-omitted",
       "family": "be",
       "owner": "a0-to-be",
-      "slot": "feeling",
+      "slot": "be",
       "what_ru": "Пропускает am, is или are, принимая interested за глагол.",
       "what_en": "Leaves out be, treating interested as a verb.",
       "wrong": "I interested in history.",
@@ -2042,7 +2274,6 @@
       "tag": "ed-for-ing",
       "family": "word-choice",
       "owner": "a2-ed-ing-adjectives",
-      "slot": "cause",
       "what_ru": "О том, что вызывает чувство, говорит формой на -ed: The film was bored.",
       "what_en": "Uses the -ed form for what causes the feeling.",
       "wrong": "The film was very bored.",
@@ -2065,7 +2296,14 @@
      "I'm tiring of this game. (tire is a verb here: right, so avoid tired or tiring before of)",
      "He is boring. (right when it means he is a dull person: give a context that shows a feeling, as in I'm interested in history or I'm bored, let's go out)"
     ]
-   }
+   },
+   "cautions": [
+    "ing-for-ed, no-ed-ing and ed-for-ing now share one slot. A feeling gap holds ing-for-ed and no-ed-ing (I'm ___ in history.: interested / interesting / interest); a cause gap holds ed-for-ing and no-ed-ing (The trip was really ___.: tiring / tired / tire). Never ing-for-ed beside ed-for-ing. Give about half the gaps to each side.",
+    "be-omitted has its own slot now: whole-sentence kinds only, in a statement (I interested in history.), never in a question (You interested? is casual speech).",
+    "On the feeling side the -ing option must be wrong in every reading: keep a word after it that only the -ed form takes (interested in, excited about) or a scene that shows the feeling. Never tired, worried or relaxed after am, is or are (I'm tiring, I'm worrying and I'm relaxing are right as verbs), and never amazing (I'm amazing is right in another sense).",
+    "On the cause side the subject or noun is a thing, an event or an activity (the film, the trip, this game), never a person: He is boring and He is bored are both right. Never relaxed, confused or tired before a noun (a relaxed evening, a confused message and a tired old joke are right).",
+    "no-ed-ing on the cause side never after a or the (a bore, a surprise and a worry are nouns)."
+   ]
   },
   {
    "id": "a2-a-few-a-little",
@@ -2095,7 +2333,6 @@
       "tag": "a-dropped-few-little",
       "family": "noun-forms",
       "owner": "a2-a-few-a-little",
-      "slot": "uncountable",
       "what_ru": "Пропускает a и меняет смысл: little time («мало») вместо a little time («немного»).",
       "what_en": "Drops a, so that little or few means not enough where some is meant.",
       "wrong": "I have little time, so I can help you.",
@@ -2106,7 +2343,6 @@
       "tag": "little-for-few",
       "family": "noun-forms",
       "owner": "a2-a-few-a-little",
-      "slot": "countable",
       "what_ru": "Ставит a little перед существительным во множественном числе: a little friends.",
       "what_en": "Uses a little with a plural noun.",
       "wrong": "I have a little friends here.",
@@ -2117,7 +2353,6 @@
       "tag": "no-plural-s",
       "family": "noun-forms",
       "owner": "a0-plural-s",
-      "slot": "countable",
       "what_ru": "После a few оставляет существительное в единственном числе.",
       "what_en": "Leaves the noun after a few without -s.",
       "wrong": "I have a few friend here.",
@@ -2128,9 +2363,8 @@
       "tag": "few-for-little",
       "family": "noun-forms",
       "owner": "a2-a-few-a-little",
-      "slot": "uncountable",
-      "what_ru": "Ставит a few перед неисчисляемым существительным: a few time.",
-      "what_en": "Uses a few with an uncountable noun.",
+      "what_ru": "Ставит a few или few перед неисчисляемым существительным: a few time.",
+      "what_en": "Uses a few or few with an uncountable noun.",
       "wrong": "I have a few time, so I can help you.",
       "right": "I have a little time, so I can help you.",
       "from_russian": "Русское «немного» одно и для времени, и для друзей."
@@ -2139,7 +2373,6 @@
       "tag": "few-little-of",
       "family": "prepositions",
       "owner": "a2-a-few-a-little",
-      "slot": "countable",
       "what_ru": "Ставит of после a few или a little перед существительным: a few of friends.",
       "what_en": "Puts of after a few or a little before a noun.",
       "wrong": "I have a few of friends here.",
@@ -2167,7 +2400,16 @@
      "We only have a little time. / We have little time. (when time is short both are possible: never offer a little as the wrong option where little is right)",
      "little time / not much time (both mean not enough; not much is more usual in speech)"
     ]
-   }
+   },
+   "cautions": [
+    "The countable and uncountable slots are now one. A gap whose key is a few holds two of little-for-few, no-plural-s, few-little-of and a-dropped-few-little (I have ___ friends here.: a few / a little / a few of); a gap whose key is a little holds two of a-dropped-few-little, few-for-little and few-little-of (I have ___ time, so I can help you.: a little / little / a little of). Never little-for-few beside few-for-little.",
+    "few and little without a are keys only against the noun mistakes (He's often alone because he has ___.: few friends / few friend / few of friends; There's ___ milk left, so let's buy some.: little / few / little of). Never offer a few or a little where few or little is right (both_fine).",
+    "a-dropped-few-little only where the sentence shows that some is meant, not too little (..., so I can help you; ..., so I'm never bored).",
+    "little-for-few always as a little + a plural noun (a little friends): little friends without a means small friends, and a little dog is a small dog, so never offer either as wrong.",
+    "few-little-of only before a bare noun (a few of friends, a little of time): before the, my, these or a pronoun of is right (a few of my friends, a little of the cake).",
+    "a-dropped-few-little and few-for-little make the option shorter, few-little-of and little-for-few longer: mix them so the key is neither always the longest (a little) nor always the shortest (a few).",
+    "too and enough are taught next: none here."
+   ]
   },
   {
    "id": "a2-too-enough",
@@ -2254,7 +2496,15 @@
      "not big enough / too small: both English for the same problem",
      "enough of + the, my or a pronoun (enough of the cake, enough of them) is English"
     ]
-   }
+   },
+   "cautions": [
+    "enough-before-adjective and enough-of-before-noun are each alone in their slots, so enough is a key only in the whole-sentence kinds, best in two halves (It's too cold to swim, and we don't have enough time. / It's very cold to swim, and we don't have enough time. / It's too cold to swim, and we don't have enough of time.). Gaps hold too with its adjective (This tea is ___ to drink.: too hot / very hot / too much hot), the keys differing by adjective and verb; keep them to about six.",
+    "very-for-too only before to + a verb that says what cannot be done, and only with hot, cold, tired, busy, full, ill, dark or far (too tired to walk). Never with easy, hard, difficult, nice, interesting, expensive, cheap, heavy, young, old, early, late or small, where very + adjective + to is right English (very easy to use, very young to drive). Without to + verb very is right.",
+    "too-much-before-adjective never before fun (too much fun is right). much too and far too before an adjective are right (much too expensive): never offer them as wrong.",
+    "enough-before-adjective only with no noun after the adjective (He isn't enough old to drive.): enough good players is right.",
+    "enough-of-before-noun only before a bare noun (enough of chairs); never before the, my or a pronoun (both_fine), and never after had (had enough of means fed up).",
+    "very and the enough order keep the word count, while too much and enough of add a word: use very-for-too and enough-before-adjective in most exercises, so that the key is not always the shortest."
+   ]
   },
   {
    "id": "a2-zero-article-general",
@@ -2279,7 +2529,7 @@
     "trap": "Выучив the, его ставят и в общие фразы: «I like the cats», хотя речь о кошках вообще. Тянет и к «I like cat»."
    },
    "notes": {
-    "tests": "Using a plural or uncountable noun with no article to talk about things or people in general (I like cats, Music helps me relax, Coffee is expensive here).",
+    "tests": "Using a plural or uncountable noun with no article to talk about things or people in general (I like cats, Music helps me relax, Coffee is expensive here), and keeping the where the noun means one particular thing (the music in this film).",
     "mistakes": [
      {
       "tag": "the-for-general-noun",
@@ -2300,6 +2550,17 @@
       "wrong": "I like cat, but I don't have one.",
       "right": "I like cats, but I don't have one.",
       "from_russian": "В русском артиклей нет, а обобщать можно и единственным числом («Кошка любит тепло»), поэтому голое cat кажется нормальным."
+     },
+     {
+      "tag": "the-left-out",
+      "family": "articles",
+      "owner": "a1-the",
+      "slot": "specific",
+      "what_ru": "Не ставит the, когда речь не о вещах вообще, а о конкретной вещи: music in this film.",
+      "what_en": "Leaves out the before a noun that means one particular thing, not things in general.",
+      "wrong": "I like music, but music in this film is too loud.",
+      "right": "I like music, but the music in this film is too loud.",
+      "from_russian": "В русском артиклей нет, и слово «музыка» звучит одинаково, о любой ли музыке речь или о музыке в этом фильме."
      }
     ],
     "contrast": [
@@ -2315,7 +2576,15 @@
      "the news, the weather, the sea, the internet, the radio keep the even in general statements (I read the news, I love the sea): never offer them with the as a wrong option",
      "the English language / English: both English; the English with a plural verb means the people of England"
     ]
-   }
+   },
+   "cautions": [
+    "the-left-out (new here, a1-the's tag) has its own slot: whole-sentence kinds only, best in two halves that set a general noun against a particular one (I like music, but the music in this film is too loud. / I like the music, but the music in this film is too loud. / I like music, but music in this film is too loud.). Give it about five items, so that the is the right answer somewhere.",
+    "the-left-out only where a phrase or the sentence before picks out one particular thing (in this film, in this cafe, next door, on the table, the bread just named). Never a phrase that names a kind (coffee from Brazil and cats with long hair are general) and never here (Coffee is expensive here. is general).",
+    "Gaps hold a plural noun (I like ___, but I don't have one.: cats / the cats / cat). An uncountable noun has only the-for-general-noun against it, so music, coffee and money are keys only in the whole-sentence kinds; never a or -s on music, coffee, water or milk (a1-uncountable-basic).",
+    "singular-for-general-plural never on a noun that can be a food, a material or a field (chicken, fish, cake, pizza, chocolate, fruit, film, art, sport), where the bare singular is right (I like cake.).",
+    "the-for-general-noun never on the sea, the mountains, the beach, the countryside, the cinema, the theatre, the gym, the radio, the internet, the news or the weather (both_fine), and only where the sentence shows that things in general are meant (..., but I don't have one; ... helps me relax).",
+    "No relative clauses (taught at B1): no the cake that I bought."
+   ]
   },
   {
    "id": "a2-one-negative",
@@ -2356,7 +2625,6 @@
       "tag": "no-word-subject-with-not",
       "family": "literal",
       "owner": "a2-one-negative",
-      "slot": "subject",
       "what_ru": "Ставит not к глаголу после nobody или nothing в начале фразы: Nobody didn't call.",
       "what_en": "Makes the verb negative after nobody or nothing as the subject.",
       "wrong": "Nobody didn't call me.",
@@ -2367,7 +2635,6 @@
       "tag": "no-any",
       "family": "pronouns",
       "owner": "a1-some-any",
-      "slot": "no-right",
       "what_ru": "Ставит no и any рядом: no any milk.",
       "what_en": "Puts any after no (no any milk).",
       "wrong": "There is no any milk in the fridge.",
@@ -2400,7 +2667,15 @@
      "I haven't any money (British, a little formal) is English: never a wrong option",
      "I haven't got any money / I don't have any money: both English"
     ]
-   }
+   },
+   "cautions": [
+    "The four mistakes now share one slot. any-as-negative pairs with each of the others: with not-with-no-word (I ___ about it.: don't know anything / don't know nothing / know anything, or know nothing / don't know nothing / know anything), with no-word-subject-with-not (I waited all evening, but ___.: nobody called / nobody didn't call / anybody called) and with no-any (There ___ milk in the fridge.: is no / is no any / is any). no-any also pairs with not-with-no-word (is no / isn't no / is no any). Never no-word-subject-with-not beside not-with-no-word.",
+    "Let the gap hold the verb with its negative word, so the keys vary (don't know anything, know nothing, nobody called, is no) and the key is sometimes the longest option and sometimes the shortest.",
+    "any-as-negative only in a statement whose meaning is clearly none: after know, see, hear, find, have or there is, or as the subject of a past verb after but. Never with can, could or will, never after do, eat, take, ask or like (I eat anything. and Anybody can do it. are right), and never in a question or a line read with a rising voice (Anybody called?).",
+    "no-word-subject-with-not only where the scene shows that no one did it (I waited all evening, but nobody didn't call.): out of context Nobody didn't like it can mean that everybody liked it.",
+    "Double negatives are heard in some dialects and songs: build not-with-no-word in plain statements, never in a quote, a lyric or a game character's line.",
+    "The learner has not met the present perfect: no I haven't seen anybody."
+   ]
   },
   {
    "id": "a2-also-too-either",
@@ -2442,7 +2717,7 @@
       "tag": "also-after-verb",
       "family": "word-order",
       "owner": "a2-also-too-either",
-      "slot": "also-position",
+      "slot": "too-right",
       "what_ru": "Ставит also после глагола, перед дополнением: like also jazz.",
       "what_en": "Puts also between the main verb and its object instead of before the verb.",
       "wrong": "I like also jazz.",
@@ -2488,7 +2763,14 @@
      "I also don't eat meat / I don't eat meat either: both English",
      "Me neither / Me either (American speech): both English"
     ]
-   }
+   },
+   "cautions": [
+    "also-after-verb now shares the too-right slot: in a gap that holds the object with the last word it stands with either-in-positive (She speaks ___.: French too / French either / also French). Its own also + verb items (I also like jazz. / I like also jazz.) stay in the whole-sentence kinds.",
+    "Let either-right gaps hold the object too (I don't eat ___.: meat either / meat too / meat also), so that the option sets differ. About half the gaps on either, half on too.",
+    "too-in-negative and also-for-either only at the end of a negative statement. Never in a question (Don't you want to come too? is right), and never where the sentence ends in too much or too often (I don't like it too much. is right).",
+    "also-after-verb only between a full verb and a short object (like also jazz, speaks also French). After am, is or are (I'm also a student), after a modal (I can also swim) and at the end of a positive sentence (I like it also) also is right: never offer those as wrong.",
+    "either-in-positive only at the end of a positive statement, never before or (either tea or coffee is right). Me too, Me neither and So do I are not taught here: no replies built on them."
+   ]
   },
   {
    "id": "a2-reflexive",
@@ -2518,11 +2800,11 @@
       "tag": "reflexive-dropped",
       "family": "pronouns",
       "owner": "a2-reflexive",
-      "what_ru": "Теряет myself после глагола, которому нужно дополнение: I cut вместо I cut myself.",
-      "what_en": "Leaves out the -self pronoun after a verb such as cut or hurt that needs an object.",
-      "wrong": "I cut while I was cooking.",
-      "right": "I cut myself while I was cooking.",
-      "from_russian": "В русском «себя» прячется в «-ся»: «порезался», «ушибся», и отдельного слова нет."
+      "what_ru": "Теряет -self после глагола, когда человек делает что-то с собой: I cut вместо I cut myself, Did you enjoy? вместо Did you enjoy yourself?",
+      "what_en": "Leaves out the -self pronoun after a verb such as cut, enjoy or introduce when the person does it to himself.",
+      "wrong": "Did you enjoy at the party?",
+      "right": "Did you enjoy yourself at the party?",
+      "from_russian": "В русском «себя» прячется в «-ся»: «порезался», «повеселился», «представился», и отдельного слова нет."
      },
      {
       "tag": "object-for-reflexive",
@@ -2544,6 +2826,17 @@
       "wrong": "Now I feel myself fine.",
       "right": "Now I feel fine.",
       "from_russian": "«Чувствую себя хорошо» переводят по словам: «себя» становится myself."
+     },
+     {
+      "tag": "be-before-verb",
+      "family": "be",
+      "owner": "a1-be-or-verb",
+      "slot": "feel",
+      "what_ru": "Ставит am, is или are перед feel: I am feel better.",
+      "what_en": "Puts am, is or are before feel.",
+      "wrong": "I am feel much better today.",
+      "right": "I feel much better today.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -2557,7 +2850,15 @@
      "wash yourself, dress yourself, shave yourself are English, only less usual than wash, get dressed, shave: never wrong options",
      "Did you enjoy yourself? / Did you enjoy it?: both English"
     ]
-   }
+   },
+   "cautions": [
+    "be-before-verb (new here, a1-be-or-verb's tag) shares the feel slot: a feel gap holds feel / feel myself / am feel (I ___ much better today.), always with the base form (I'm feeling better. is right).",
+    "In main gaps both mistakes make the option shorter (enjoy yourself / enjoy / enjoy you), so the key is the longest there: give about a third of the gaps to feel, where the key is the shortest.",
+    "reflexive-dropped stands in a gap only when the gap holds the verb with its -self pronoun, never a gap on the pronoun alone. Build it on enjoy, introduce and teach (Let me introduce myself., She taught herself to cook.), and on cut only with on + the thing (I cut myself on a broken glass.). Never on hurt or burn (I hurt all over. and I burn easily. are right), and never on wash, dress, shave, relax, worry or meet.",
+    "object-for-reflexive only with I, we or you as the subject (I cut me, We hurt us): with he, she or they the object can be another person and is right (He hurt him in the match.). Never after buy, get, make or find (I got me a new phone is heard in American speech).",
+    "reflexive-after-feel only before an adjective (I feel myself fine.): I don't feel myself today is an idiom (both_fine).",
+    "No emphatic -self (I made it myself, by myself): the card does not teach it, and without it the sentence stays right."
+   ]
   },
   {
    "id": "a2-two-objects",
@@ -2625,7 +2926,15 @@
      "Give me it / Give it me (British speech) and Give it to me: never use the order of a pronoun thing as a wrong option",
      "bring, send, show + to: Send it to me / Send me the photo: both English"
     ]
-   }
+   },
+   "cautions": [
+    "All three mistakes stand together only in a gap that holds both objects (I bought ___ for her birthday.: my mum a present / for my mum a present / a present to my mum; Can you give ___?: me the book / to me the book / the book me). Keep each option within 20 characters, with a short person (me, her, us, my mum, Anna) and a or the + one noun.",
+    "prep-before-first-object only with a short thing (a or the + one noun): with a long thing after the person the order can be right.",
+    "to-for-for only after buy and make (I bought a present to my mum.). Never after bring or get (Bring a chair for me. and Get it to me by Friday. are right), and never with a ticket (a ticket to Paris).",
+    "no-prep-after-thing only with a noun as the thing (I gave the keys my brother.); never it or them before the person (Give it me is British speech, both_fine).",
+    "Never for after give, send or show as a wrong option (Can you send it for me? is right: on my behalf), and never explain, say, describe or suggest, which do not take the person first (that is b1-answer-or-explain-to's mistake).",
+    "Pronoun things (Give it to me.) have no safe second wrong option: they stand in the context, never as the key."
+   ]
   },
   {
    "id": "a2-have-to",
@@ -2650,7 +2959,7 @@
     "trap": "Теряют to («She has get up»), оставляют have после he и she («She have to work») или меняют глагол: «She has to works»."
    },
    "notes": {
-    "tests": "Using have to or has to with the base form to say that something is necessary, with has to after he, she and it, had to for the past and did + have to in past questions.",
+    "tests": "Using have to or has to with the base form to say that something is necessary: have to after I, you, we and they, has to after he, she and it, had to for the past and did + have to in past questions.",
     "mistakes": [
      {
       "tag": "have-without-to",
@@ -2673,6 +2982,16 @@
       "from_russian": "Русское «надо» не меняется по лицам («мне надо», «ей надо»), поэтому has забывают."
      },
      {
+      "tag": "have-for-has",
+      "family": "agreement",
+      "owner": "a0-have",
+      "what_ru": "Ставит has to после I, you, we, they или существительного во множественном числе.",
+      "what_en": "Uses has to instead of have to after I, you, we, they or a plural noun.",
+      "wrong": "My parents has to work on Saturdays.",
+      "right": "My parents have to work on Saturdays.",
+      "from_russian": "Русское «надо» одно для всех лиц («нам надо», «ей надо»), и выбирать между have и has по тому, кому надо, непривычно."
+     },
+     {
       "tag": "verb-form-after-have-to",
       "family": "modals",
       "owner": "a2-have-to",
@@ -2683,10 +3002,9 @@
       "from_russian": null
      },
      {
-      "tag": "past-form",
+      "tag": "present-for-past",
       "family": "tense",
       "owner": "a2-past-simple",
-      "slot": "past",
       "what_ru": "Оставляет have to или has to, когда речь о прошлом, вместо had to.",
       "what_en": "Uses have to or has to for the past instead of had to.",
       "wrong": "Yesterday she has to work late.",
@@ -2716,7 +3034,15 @@
      "She has to / She's got to: both English",
      "Do you have to work? / Have you got to work?: both English"
     ]
-   }
+   },
+   "cautions": [
+    "present-for-past (a2-past-simple's tag; the input called it past-form) and have-for-has (new here, a0-have's tag) now share the main slot. A has to gap holds two of have-without-to, no-third-s and verb-form-after-have-to (She ___ at six.: has to get up / has get up / have to get up); a have to gap holds have-without-to and have-for-has (We ___ leave now.: have to / have / has to); a had to gap holds two of have-without-to, present-for-past and verb-form-after-have-to (Yesterday I ___ late.: had to stay / had stay / have to stay). Never no-third-s beside have-for-has.",
+    "Give about a third of the keys each to has to, have to and had to. did + have to stands in the whole-sentence kinds (Did you have to wait long? / Did you had to wait long? / Did you have wait long?).",
+    "present-for-past only where the sentence names a past time (yesterday, last week, on Monday, two days ago).",
+    "have-without-to never before a verb that is also a noun after have (work, help, cook, call, leave, study), where have + noun is right (I have work at six.): build it on get up, go, wait, finish, buy, stay or take.",
+    "have-for-has and no-third-s never on family, team, group or company (My family have to work is British English).",
+    "Never Have you to...? or Had you to...? (old British forms) and never have got to (both_fine) as wrong options. should and must are taught next: none in the sentences. don't have to only as context, never set against mustn't (b1-mustnt-dont-have-to)."
+   ]
   },
   {
    "id": "a2-should",
@@ -2740,7 +3066,7 @@
     "trap": "С should обращаются как с обычным глаголом: «You should to rest», «She doesn't should eat so late», «She should eats more»."
    },
    "notes": {
-    "tests": "Using should and shouldn't with the base form, with no to, no -s and no do, to give or ask for advice.",
+    "tests": "Using should and shouldn't with the base form, with no to, no -s and no do, to give or ask for advice, with should before the subject in a question (Should I call him?, What should I do?).",
     "mistakes": [
      {
       "tag": "should-with-to",
@@ -2771,6 +3097,16 @@
       "wrong": "She shouldn't eats so late.",
       "right": "She shouldn't eat so late.",
       "from_russian": null
+     },
+     {
+      "tag": "q-word-order",
+      "family": "word-order",
+      "owner": "a1-do-questions",
+      "what_ru": "В вопросе с вопросительным словом оставляет порядок утверждения: What I should do?",
+      "what_en": "Keeps statement order after a question word, with should after the subject: What I should do?",
+      "wrong": "What I should wear to the interview?",
+      "right": "What should I wear to the interview?",
+      "from_russian": "В русском вопросе подлежащее стоит перед глаголом, как в утверждении («Что я должен надеть?»), и should оставляют после подлежащего."
      }
     ],
     "contrast": [
@@ -2788,7 +3124,14 @@
      "must for strong advice (You must try this cake) is English: never a wrong option for should",
      "Should I call him? / Do you think I should call him?: both English"
     ]
-   }
+   },
+   "cautions": [
+    "q-word-order (new here) only in a direct question with a question word (What I should wear?, Where we should go?). Never in a yes/no question (I should call him? is a normal checking question in speech) and never after I don't know, tell me or I wonder (I don't know what I should do. is right English).",
+    "should-with-to, do-with-can and s-after-modal all add something, so in a statement or a negative gap the key is the shortest option. Give about a third of the gaps to questions with a question word, where the gap holds should with the subject (What ___ wear to the interview?: should I / I should / do I should) and the key is not the shortest.",
+    "s-after-modal only after he, she, it or a singular noun (She should eats more fruit.). A positive statement with I, you, we or they has only should-with-to in a gap: build positive gaps on he, she or a name, and test I and you in negatives, questions or the whole-sentence kinds.",
+    "do-with-can as do, does, don't or doesn't with should (She doesn't should eat so late., Do I should call him?), never did: the past of advice (should have called) is a later theme, and no sentence here uses it or the present perfect.",
+    "Never offer must, ought to, had better, need to or have to as a wrong option (both_fine): You need to see a doctor. is right. In a contrast exercise on need to or have to, the wrong option is should to, never need to or have to themselves."
+   ]
   },
   {
    "id": "a2-must",
@@ -2813,7 +3156,7 @@
     "trap": "«Должен» тянет к «I must to go» и «You don't must smoke», а «должен был» к «I must stay at home yesterday»."
    },
    "notes": {
-    "tests": "Using must and mustn't with the base form, with no to and no do, for rules and strong duty, and had to instead of must for the past.",
+    "tests": "Using must and mustn't with the base form, with no to, no -s and no do, for rules and strong duty, and had to, not must or have to, for a duty in the past.",
     "mistakes": [
      {
       "tag": "can-with-to",
@@ -2836,6 +3179,16 @@
       "from_russian": null
      },
      {
+      "tag": "s-after-modal",
+      "family": "modals",
+      "owner": "a2-should",
+      "what_ru": "Добавляет -s к глаголу после must, когда подлежащее he, she, it.",
+      "what_en": "Adds -s to the verb after must when the subject is he, she or it.",
+      "wrong": "He must wears a uniform at work.",
+      "right": "He must wear a uniform at work.",
+      "from_russian": null
+     },
+     {
       "tag": "must-for-past",
       "family": "tense",
       "owner": "a2-must",
@@ -2845,6 +3198,17 @@
       "wrong": "I must stay at home yesterday.",
       "right": "I had to stay at home yesterday.",
       "from_russian": "Русское «должен» есть и в прошлом («должен был»), а у must прошедшей формы нет."
+     },
+     {
+      "tag": "present-for-past",
+      "family": "tense",
+      "owner": "a2-past-simple",
+      "slot": "past",
+      "what_ru": "Говорит о прошлой обязанности через have to или has to вместо had to.",
+      "what_en": "Uses have to or has to for a duty in the past instead of had to.",
+      "wrong": "I have to stay at home yesterday.",
+      "right": "I had to stay at home yesterday.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -2861,7 +3225,15 @@
      "I must go / I have to go / I've got to go: all English for a personal duty",
      "Must I…? / Do I have to…?: both English (Must I is a little formal)"
     ]
-   }
+   },
+   "cautions": [
+    "s-after-modal (new here) gives a positive statement its second wrong option in a gap (He ___ a uniform at work.: must wear / must to wear / must wears): only after he, she, it or a singular noun. With I, you, we or they a positive must has only can-with-to in a gap: test it in the whole-sentence kinds.",
+    "present-for-past (new here) shares the past slot with must-for-past, so a past duty has a gap (Yesterday I ___ stay at home.: had to / must / have to). Both stand only where the sentence names a past time (yesterday, last week, in 2019, when I was a child); without one, must and have to are simply right.",
+    "must-for-past never after said, told or thought (She said that I must be home by ten. is right English) and never beside must have (must have done is a later theme).",
+    "Never offer don't have to, doesn't have to, needn't or have to as a wrong option: they are right English (don't have to with another meaning, the ground of b1-mustnt-dont-have-to). do-with-can is don't must or doesn't must before a verb (You don't must smoke here.), never did.",
+    "must only for rules and duties, never for a guess (You must be tired. is a later theme). Must I...? is formal: keep must in statements and negatives, with no must questions.",
+    "In statement and negative gaps the key is the shortest option, since can-with-to, do-with-can and s-after-modal all add: give about a third of the gaps to the past slot, where the key (had to) is not."
+   ]
   },
   {
    "id": "a2-it-is-easy-to",
@@ -2941,7 +3313,16 @@
      "It's hard to learn English / Learning English is hard / English is hard to learn: all English",
      "This is hard to learn (this = a thing, and no object after the verb) is English: this is wrong only when the verb has its own object"
     ]
-   }
+   },
+   "cautions": [
+    "A gap may hold it and is before the adjective (___ hard to find a flat here.: It is / This is / Is) or it, is, the adjective and to together, so that the key changes with the adjective (___ find a flat here.: It is hard to / Is hard to / It is hard). Write It is, not It's, when Is is an option, and keep each option within 20 characters.",
+    "it-left-out keeps is (Is hard to learn English.). Hard to say., Nice to meet you. and Good to see you. are right English and never options.",
+    "this-for-empty-it only where the verb after to has its own object (This is hard to learn English.) and only with easy, hard, difficult, important, possible or dangerous. This is hard to believe. and That's good to know. are right, with this or that meaning the thing just said.",
+    "adjective-without-to never beside an -ing form: It's hard learning English. and It's fun playing with you. are right English, so no option puts -ing after the adjective.",
+    "bare-verb-subject is alone in its slot: whole-sentence kinds, in two sentences where a main-slot mistake spoils the second (Learning English is fun. It is hard to find time, though. / Learn English is fun... / ...Is hard to find time, though.). Never drop it after and or but inside one sentence, where English may share the subject. To learn English is hard is right (both_fine): never an option.",
+    "Spread the 24 over statements, negatives (It isn't easy to...), questions (Is it easy to...?, with Is easy to...? and Is this easy to...? as wrong options) and the past (It was hard to...).",
+    "At most four gaps hold the adjective inside (It is hard to / Is hard to / It is hard): the other gaps hold only what stands before the adjective."
+   ]
   },
   {
    "id": "a2-to-for-purpose",
@@ -3009,7 +3390,14 @@
      "I went out for milk / I went out to buy milk: both English",
      "in order to buy (formal), go and buy, go buy (American speech): all English"
     ]
-   }
+   },
+   "cautions": [
+    "The key is always to + a verb and always the shortest option, since every mistake puts for in: that is the theme's point, as with a1-want-to. Vary the verb (buy, ask, say, see, find, get, meet, check) and what the person did (went out, called, stayed late, came early, saved money), and pair the mistakes all three ways (for buy / for to buy, for buy / for buying, for to buy / for buying).",
+    "for-instead-of-to never on a verb that is also a noun after for (help, walk, work, drink, swim, chat, run, rest): I came for help., She went out for a walk. and He stayed for a chat. are right English.",
+    "for-ing-purpose only after an action a person does to reach the purpose (I went to the shop for buying milk.). Never after use, need, be for, good for, thanks for, sorry for, famous for, pay for or ready for, and never after a noun (a knife for cutting bread, a room for studying, Thanks for coming are right English).",
+    "for + a noun (I went out for milk.) has no mistake of its own: it stands as the right half of two-part sentences (I went out for milk and stopped at the bank to get some cash.), never as a key.",
+    "Never offer in order to, so that, go and buy or go buy as wrong (both_fine); so that and in order to are b1-so-that-purpose's ground, and a negative purpose (not to forget) is not taught here."
+   ]
   },
   {
    "id": "a2-one-ones",
@@ -3078,7 +3466,14 @@
      "this, that, which without one (I'll take this, Which do you want?) is English",
      "the other one / the other: both English"
     ]
-   }
+   },
+   "cautions": [
+    "adjective-without-one only with new, old, big, small, cheap, good, nice or a comparative (I want a new., the big, a cheaper). Never with a colour or a superlative (the red or the blue?, I'll take the cheapest), never with the first, the last, the next, the same or the other, never with the size of a drink or a dish when ordering (A large, please.), and never as the + an adjective for a group of people (the old, the young).",
+    "no-article only before a singular adjective + one inside a full sentence (I want new one.): plural ones needs no article (I like new ones.), and a reply or a chat line may start without a (New one?).",
+    "one-ones-number only where the sentence fixes the number (a singular noun just named, or a plural noun with are or they). Never build it on a pair noun (shoes, jeans, glasses), where one can mean one pair: use cups, books, apples, phones, chairs.",
+    "In plural gaps the key is the longest option (the new ones / the new / the new one): give about two thirds of the gaps to one, and pair one-ones-number (a new ones, the longer option) with either other mistake there.",
+    "Never offer this, that or which without one as wrong (I'll take this., Which do you want?), nor the other against the other one (both_fine)."
+   ]
   },
   {
    "id": "a2-other-another",
@@ -3161,6 +3556,17 @@
       "from_russian": "В русском «одна чёрная, другая белая» обходится без артикля."
      },
      {
+      "tag": "another-for-the-other",
+      "family": "pronouns",
+      "owner": "a2-other-another",
+      "slot": "the-other",
+      "what_ru": "Ставит another вместо the other, когда речь о втором из двух.",
+      "what_en": "Uses another instead of the other for the second of two.",
+      "wrong": "I have two sisters. One lives in Moscow, and another lives in Kazan.",
+      "right": "I have two sisters. One lives in Moscow, and the other lives in Kazan.",
+      "from_russian": "«Одна живёт в Москве, а другая в Казани»: «другая» переводят как another, выученное как «другой»."
+     },
+     {
       "tag": "other-for-others",
       "family": "pronouns",
       "owner": "a2-other-another",
@@ -3187,7 +3593,14 @@
      "the other one / the other: both English",
      "other + uncountable noun (other music) is English"
     ]
-   }
+   },
+   "cautions": [
+    "another-for-the-other (new here) only where the sentence says there are exactly two (I have two sisters., two bags, my two hands): with three or more, One is black, another is white is right English. With other-without-the it gives the-other gaps (One lives in Moscow, and ___ lives in Kazan.: the other / other / another).",
+    "other-for-another only with no word before other (Can I have other cup of tea?): the other cup, any other day, some other time and no other way are right.",
+    "another-with-plural never before a number: another two days and another ten minutes are right (both_fine).",
+    "other-for-others is alone in its slot: whole-sentence kinds, in sentences where an other-right mistake spoils another part (Some of my friends play games, and others play other sports. / ...and other play other sports. / ...and others play others sports.). Never offer the others or other ones against others: both can be right.",
+    "The gap keys are another, other before a plural noun, and the other: give each about a third of the gaps. The key is the shortest option in other-right gaps and the longest in the-other gaps, so keep the two about equal. One more is not tested: never an option."
+   ]
   },
   {
    "id": "a2-place-prepositions-2",
@@ -3259,7 +3672,14 @@
      "between for more than two when each is named or for sharing (between the three of us) is English",
      "before for order along a route (the stop just before the bridge, turn left just before the bank) is English: never a wrong option there"
     ]
-   }
+   },
+   "cautions": [
+    "Only in front of has two wrong options at its place (in front of / before / in front): it is the key of every gap, so keep the gaps to about five, with different things and places. Behind is a key in the whole-sentence kinds, best in two parts with in front of (There's a bus stop in front of our house and a park behind it.).",
+    "before-for-in-front-of only in a plain statement of where a thing or a building is (The car is before the house.). Never before a person, a judge or an audience (He stood before me. is literary English), never in a queue or a list (She was before me in the queue.), and never along a route (the stop just before the bridge, both_fine).",
+    "in-front-without-of only with a noun or a pronoun after front (in front the house): The car is in front. and Sit in front. are right.",
+    "behind-of is alone in its slot: whole-sentence kinds only, always with the noun or pronoun after of (behind of the house, behind of it).",
+    "Opposite, between, among, above and below have no mistake here: they may stand in a sentence, never as a key or a wrong option. In the front of (inside the front part: in the front of the bus) is right with another meaning: never an option."
+   ]
   },
   {
    "id": "a2-movement-prepositions",
@@ -3332,7 +3752,16 @@
      "over the road / across the road (British: the shop over the road), over the bridge / across the bridge: both English",
      "in after a verb of movement (walk in the room, get in the car) and out the door (American) are English: never wrong options for into and out of"
     ]
-   }
+   },
+   "cautions": [
+    "Write this theme in the whole-sentence kinds only: 12 pick_sentence and 12 pick_reply, no gap. The Russian cue with «через» is the theme's point, so pick_sentence may carry half of it here.",
+    "No gap can hold two of the three mistakes, since each needs another right answer: every item sets two of the three prepositions in one sentence (He climbed over the wall and ran across the road.), and each wrong option gets one of them wrong.",
+    "through-for-across only for crossing a road, a street or a bridge from one side to the other (We walked through the road to the bus stop.): through the streets of a town (along them) is right, and over the road and over the bridge are right British English (both_fine), never options.",
+    "across-for-through only with a door, a window or a tunnel after a verb of movement (The cat came in across the window., We drove across the tunnel.). Never with a crowd (shout across the crowd is right), and never a crack across the window, look across the room, or across a park, a field or a forest, which are right.",
+    "through-for-over only with a wall (He climbed through the wall.): through a fence, a gate or a hedge can mean through a gap in it, and through a puddle or a river can mean in it.",
+    "The over half lives on walls only: keep it to about six items, and spread across and through over roads, streets, bridges, doors, windows and tunnels, with people, pets, a ball and a game character moving.",
+    "into, out of, along, past, up and down have no mistake here (walk in the room and run out the door are heard): they may stand in a sentence, never as the tested form."
+   ]
   },
   {
    "id": "a2-no-article-phrases",
@@ -3403,7 +3832,14 @@
      "in hospital (British) / in the hospital (American); go to the bed (walk up to the piece of furniture) is English in another meaning, so use sentences about sleep",
      "a lunch or a dinner as an event (I have a lunch with a client at one) is English"
     ]
-   }
+   },
+   "cautions": [
+    "Only a meal has two wrong options in a gap (We have ___ at one.: lunch / a lunch / the lunch): keep the gaps to about six, on breakfast, lunch and dinner. Bed, work, night, the radio and the cinema are keys in the whole-sentence kinds, best in two parts (I have breakfast at seven and go to work at eight. / I have a breakfast at seven... / ...and go to the work at eight.).",
+    "the-in-set-phrase only on the everyday phrase, never on a meal or a bed that both speakers know (The breakfast at the hotel was great., Sit on the bed by the window.): with bed, sentences about sleep (I go to bed at eleven.). Never on school or university (go to the school for a meeting is right), and never at home or at work, which are a1-at-home-work's: build work after go to or back from (go to the work, back from the work).",
+    "a-before-meal only on a meal as a daily habit: never with an adjective (a big breakfast, a quick lunch are right) and never on a lunch or a dinner as an event (We're having a dinner for her birthday., a lunch with a client).",
+    "no-the-radio-cinema only in listen to the radio about a person's own listening and in go to the cinema; never on radio as an industry or a medium (Radio is still popular., She works in radio.). It is alone in its slot: whole-sentence kinds, where its wrong option is the shorter one, in about five items, against the meal gaps whose key is the shortest.",
+    "watch TV and watch the TV are both right (both_fine): TV stands in sentences, never as a key. At night and in the night are both right: at the night is the only wrong night option."
+   ]
   },
   {
    "id": "a2-it-takes",
@@ -3442,10 +3878,21 @@
       "from_russian": "«Нужен час, чтобы доехать»: русское «нужно» переводят как need."
      },
      {
+      "tag": "no-third-s",
+      "family": "agreement",
+      "owner": "a1-present-simple",
+      "slot": "takes",
+      "what_ru": "Теряет -s у takes после it: It take me an hour.",
+      "what_en": "Leaves the -s off takes after it.",
+      "wrong": "It take me an hour to get to work.",
+      "right": "It takes me an hour to get to work.",
+      "from_russian": null
+     },
+     {
       "tag": "for-instead-of-to",
       "family": "verb-patterns",
       "owner": "a2-to-for-purpose",
-      "slot": "takes",
+      "slot": "to",
       "what_ru": "Ставит for перед глаголом вместо to: for get.",
       "what_en": "Puts for before a verb instead of to.",
       "wrong": "It takes me an hour for get to work.",
@@ -3499,7 +3946,15 @@
      "spend two hours on homework / spend two hours doing homework: both English",
      "How long does it take? / How much time does it take?: both English, never a wrong option"
     ]
-   }
+   },
+   "cautions": [
+    "no-third-s (new here) gives the takes gap its second wrong option (It ___ me an hour to get to work.: takes / needs / take): only with it in the present. A past sentence (It took me two hours.) has one wrong option there and goes to the whole-sentence kinds.",
+    "it-needs-for-takes only where the time is a person's action (get to work, cook dinner, learn the words, fix the car): The cake needs an hour in the oven. and My phone needs two hours to charge. are right English.",
+    "for-instead-of-to now has a slot of its own (to, before the next verb): it stands in the whole-sentence kinds (It takes me an hour for get to work.), beside a takes or a spend mistake in another part.",
+    "Spend gaps hold the -ing form (I spend an hour ___ every day.: cooking / to cook / for cooking). spend + on + a noun (on homework) has one wrong option (for) and stands in the whole-sentence kinds. spend-time-to and spend-time-for only with time, never with money (spend money to fix the car is right), and never beside an hour for lunch or a break (We have an hour for lunch. is right).",
+    "q-word-order only in a direct question (How long it takes to get there?): Do you know how long it takes? is right. How long does it take? and How much time does it take? are both right (both_fine).",
+    "The key of every takes gap is takes: keep those to about a third of the gaps and give the rest to spend, with different verbs (cooking, reading, playing, driving, doing homework). No present perfect (It has taken me...)."
+   ]
   },
   {
    "id": "a2-make-do",
@@ -3556,6 +4011,17 @@
       "wrong": "I make my homework after dinner.",
       "right": "I do my homework after dinner.",
       "from_russian": "«Делать уроки», «делать покупки», «делать уборку»: русское «делать» одно на make и do, и выбирают make."
+     },
+     {
+      "tag": "no-third-s",
+      "family": "agreement",
+      "owner": "a1-present-simple",
+      "slot": "do-right",
+      "what_ru": "Ставит do вместо does после he, she, it: She do the shopping.",
+      "what_en": "Uses do instead of does after he, she, it or a singular noun.",
+      "wrong": "My mum do the shopping on Saturdays.",
+      "right": "My mum does the shopping on Saturdays.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -3573,7 +4039,14 @@
      "make a call / do a call (business speech): never a wrong option",
      "do the cleaning / clean the house; do the dishes (American) / do the washing-up (British) / wash the dishes: all English"
     ]
-   }
+   },
+   "cautions": [
+    "no-third-s (new here) gives a do gap its second wrong option: only after he, she, it or a singular noun in the present (My mum ___ the shopping on Saturdays.: does / makes / do), never on family, team or company. That set repeats, so keep the do gaps to about a third, over homework, the shopping, the cleaning and housework, with different people.",
+    "make-for-do only where the subject does the task (I make my homework after dinner., She makes the cleaning on Sundays.): a teacher may make homework for a class. Never on a meal or a drink (do lunch and I'll do the coffee are informal English, both_fine), and never on the dishes (make the dishes can mean cook them).",
+    "do-for-make on a mistake or a choice (I did a lot of mistakes., It's hard to do a choice.); make breakfast and make a call have no fair wrong option and are never keys.",
+    "no-article only before a single mistake or choice (I made mistake.): make mistakes, make the same mistake and make the right choice are right without a.",
+    "In make gaps the key is the longest option (made a / did a / made): vary the form (make, makes, made, making, to make) and the noun after the gap (a mistake, a big mistake, a choice, a good choice). No present perfect (I've made a mistake is a B1 form): use the past or the present simple."
+   ]
   },
   {
    "id": "a2-say-tell",
@@ -3660,7 +4133,15 @@
      "Say hello to her / Tell her hello (American speech): both English",
      "tell + it + to + person (He told it to me, Tell the story to Anna) is English: to is wrong only straight after tell"
     ]
-   }
+   },
+   "cautions": [
+    "The gaps live on tell-right, and its two mistakes also stand beside say + to: a gap may have as its key tell with the listener (He ___ me the news.: told / said / told to) or say with to before the listener (What did you ___ her?: say to / tell to / say). Give the two about half the gaps each and vary the form (tell, tells, told, telling, say to, said to).",
+    "told-that and say-the-truth are each alone in their slot: whole-sentence kinds, in two parts where a tell-right mistake spoils the other part (He said that he was tired and told me about his day. / He told that he was tired and... / ...and told to me about his day.).",
+    "say-the-truth only with the truth, a lie or a story (He never says the truth.), never with a joke (say a joke is heard from children).",
+    "dative-to only as tell + to + the listener straight after tell (told to me): tell it to me and tell the story to Anna are right (both_fine), and told to + a verb belongs to a later theme (I was told to wait).",
+    "No tell + someone + to + a verb (She told me to wait is b2-reported-commands) and no reported question. After said that, keep the clause about the past (He said that he was tired), and never let options differ in its tense.",
+    "Say hello to her and Tell her hello are both right (both_fine): never offer one against the other. said-me puts the listener straight after say (He said me that...); He said to me that... is right."
+   ]
   },
   {
    "id": "a2-teach-learn-lend-borrow",
@@ -3757,7 +4238,14 @@
      "Can I borrow your pen? / Can you lend me your pen?: both right, the subject changes",
      "learn from someone / be taught by someone: both English"
     ]
-   }
+   },
+   "cautions": [
+    "teach-right has two wrong options only in the past (My dad ___ me to swim.: taught / learned / teached): keep the teach gaps in the past, and offer learnt (as long as taught) in about half of them, so the key is not always the shortest. A present teach (Can you teach me to cook?) has one wrong option and stands in the whole-sentence kinds.",
+    "lend-right gaps hold lend with its to (Can you ___ me your charger?: lend / borrow / lend to). lend-for-borrow is alone in its slot: borrow is a key in the whole-sentence kinds, best in two parts (Can I borrow your pen? And can you lend me some paper? / Can I lend your pen?... / ...can you borrow me some paper?), where its wrong option is the shorter one.",
+    "learn is never a key: teach for learn (I teach English, said by a student) is right English with another meaning. It stands in the sentence (I learned to swim when I was six.).",
+    "learn-for-teach never as the joke That'll learn you. lend-for-borrow never as Can I lend you...? (lending to the listener is right). prep-before-first-object only as lend + to + the person + the thing (lend to me your pen): lend it to me and lend your car to a friend are right.",
+    "teach + a person + to + a verb only as on the card (teach me to swim, to drive, to cook); otherwise teach + a person + a subject (teach me English, teach kids chess). No how to (a later theme) and no present perfect. loan, learn from and be taught by are right (both_fine): never options."
+   ]
   },
   {
    "id": "a2-come-go-bring-take",
@@ -3795,6 +4283,17 @@
       "wrong": "Go here, please! I want to show you something.",
       "right": "Come here, please! I want to show you something.",
       "from_russian": "Русское «иди» значит и come, и go: «Иди сюда» и «Иди домой»."
+     },
+     {
+      "tag": "to-before-home",
+      "family": "prepositions",
+      "owner": "a1-go-home",
+      "slot": "come-right",
+      "what_ru": "Ставит to перед here после come: come to here.",
+      "what_en": "Puts to before here after come.",
+      "wrong": "Come to here, please! I want to show you something.",
+      "right": "Come here, please! I want to show you something.",
+      "from_russian": null
      },
      {
       "tag": "going-for-coming",
@@ -3845,7 +4344,15 @@
      "Are you coming to the party? / Are you going to the party?: both English",
      "come or go to the listener's place (I'll come to your house / I'll go to your house): never a wrong option"
     ]
-   }
+   },
+   "cautions": [
+    "to-before-home (new here) gives a come gap its second wrong option (___ here, please!: Come / Go / Come to; Can you ___ here for a minute?: come / go / come to). Never with up, down, over or back before to here: come over here and the water came up to here are right.",
+    "go-here only where the speaker calls the listener to where he is and the sentence shows it (Come here! I want to show you something.; I'm in the kitchen. Can you come here?): Go here, said over a map or a screen, is right.",
+    "going-for-coming only as the reply to someone calling the speaker to them (Dinner is ready!, Where are you? We're waiting!): OK, I'm going! is right after Can you go to the shop? It is alone in its slot: pick_reply, as a two-part reply where a mistake of another slot spoils the second part.",
+    "take-for-bring only where the receiver is the speaker or the speaker's place (Can you take me some water?, Take it here, please.): take me home and take me to the station are right, and toward the listener, from a neutral place or in American speech bring and take can both be right (both_fine).",
+    "Go and take have no mistake that puts come or bring in their place: they stand in the sentences (Go to bed!, Take your umbrella.), never as keys. Never offer coming against going in Are you coming to the party? (both_fine).",
+    "prep-before-first-object only as bring + to + the person + the thing (bring to me some water): bring it to me is right. No present perfect (I've brought...)."
+   ]
   }
  ]
 }
