@@ -78,8 +78,8 @@
      "text": "Sorry! It was minus thirty, and I couldn't start the car.",
      "right": true,
      "tag": null,
-     "ru": "Утро уже прошло, поэтому «не смог» — couldn't. Start после него — в базовой форме, без -ed.",
-     "en": "The morning is over, so «не смог» is couldn't. Start after it has its base form, with no -ed."
+     "ru": "Машина не завелась утром, это уже случилось, поэтому «не смог» — couldn't. Start после него — в базовой форме, без -ed.",
+     "en": "The car did not start this morning, and that has already happened, so «не смог» is couldn't. Start after it has its base form, with no -ed."
     },
     {
      "text": "Sorry! It was minus thirty, and I didn't can start the car.",
@@ -731,33 +731,33 @@
    "kind": "pick_reply",
    "interest": "lol",
    "contrast": false,
-   "sentence": "Did you and Artem play last night?",
-   "full": "No, the servers were down, so we couldn't play.",
+   "sentence": "So, how was your first game?",
+   "full": "Fun, but I couldn't find my lane!",
    "options": [
     {
-     "text": "No, the servers were down, so we couldn't to play.",
+     "text": "Fun, but I couldn't to find my lane!",
      "right": false,
      "tag": "can-with-to",
-     "ru": "После couldn't to не нужен: couldn't play. Русское «не смогли поиграть» тянет к to, но could его не берёт.",
-     "en": "No to after couldn't: couldn't play. The Russian «не смогли поиграть» pulls in a to, but could never takes one."
+     "ru": "После couldn't to не нужен: couldn't find. Русское «не мог найти» тянет к to, но could его не берёт.",
+     "en": "No to after couldn't: couldn't find. The Russian «не мог найти» pulls in a to, but could never takes one."
     },
     {
-     "text": "No, the servers were down, so we couldn't play.",
+     "text": "Fun, but I couldn't find my lane!",
      "right": true,
      "tag": null,
-     "ru": "Речь о вчерашнем вечере, поэтому «не смогли» — couldn't. Play идёт сразу за ним.",
-     "en": "This is about last night, so «не смогли» is couldn't. Play comes right after it."
+     "ru": "Игра уже прошла, поэтому «не мог найти» — couldn't. Find идёт сразу за ним.",
+     "en": "The game is over, so «не мог найти» is couldn't. Find comes right after it."
     },
     {
-     "text": "No, the servers were down, so we didn't can play.",
+     "text": "Fun, but I didn't can find my lane!",
      "right": false,
      "tag": "did-with-can",
-     "ru": "Did с can не ставят: «не смогли» — это одно слово couldn't. So we couldn't play.",
-     "en": "Did never goes with can: «не смогли» is one word, couldn't. So we couldn't play."
+     "ru": "Did с can не ставят: «не мог» — это одно слово, couldn't. Fun, but I couldn't find my lane.",
+     "en": "Did never goes with can: «не мог» is one word, couldn't. Fun, but I couldn't find my lane."
     }
    ],
    "translation_ru": null,
-   "gloss": "down — не работали (о серверах)"
+   "gloss": "lane — линия, дорожка на карте"
   },
   {
    "theme": "a2-could-past",
@@ -797,29 +797,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": true,
-   "sentence": "Как сказать: «Вчера в десять вечера мы всё ещё ехали домой из Твери»?",
-   "full": "At ten last night, we were still driving home from Tver.",
+   "sentence": "Как сказать: «Вчера в четыре часа папа всё ещё ехал домой из Твери»?",
+   "full": "Yesterday at four, Dad was still driving home from Tver.",
    "options": [
     {
-     "text": "At ten last night, we still drove home from Tver.",
+     "text": "Yesterday at four, Dad still drove home from Tver.",
      "right": false,
      "tag": "ps-for-past-cont",
-     "ru": "Drove называет поездку как факт, а «всё ещё ехали» в десять — процесс в тот момент: were still driving.",
-     "en": "Drove states the trip as a fact, but at ten the drive was still going on: were still driving."
+     "ru": "Drove называет поездку как факт, а «всё ещё ехал» в четыре — процесс в тот момент: was still driving.",
+     "en": "Drove states the trip as a fact, but at four the drive was still going on: was still driving."
     },
     {
-     "text": "At ten last night, we were still driving home from Tver.",
+     "text": "Yesterday at four, Dad was still driving home from Tver.",
      "right": true,
      "tag": null,
-     "ru": "В десять вечера поездка ещё шла: were still driving. Were — для we, и глагол с -ing.",
-     "en": "At ten the drive was still going on: were still driving. Were goes with we, and the verb takes -ing."
+     "ru": "В четыре часа поездка ещё шла: was still driving. Dad — он, he, поэтому was.",
+     "en": "At four the drive was still going on: was still driving. Dad is he, so it is was."
     },
     {
-     "text": "At ten last night, we still driving home from Tver.",
+     "text": "Yesterday at four, Dad were still driving home from Tver.",
      "right": false,
-     "tag": "continuous-no-be",
-     "ru": "Перед driving нужен were: we were still driving. Русское «ехали» — одно слово, а в английском нужен ещё were.",
-     "en": "Driving needs were before it: we were still driving. Russian «ехали» is one word, but English needs were too."
+     "tag": "were-for-was",
+     "ru": "Dad — один человек, he, а после he нужен was, не were: Dad was still driving.",
+     "en": "Dad is one person, he, and he takes was, not were: Dad was still driving."
     }
    ],
    "translation_ru": null,
@@ -830,29 +830,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Grandma ___ pancakes for everyone at seven this morning.",
-   "full": "Grandma was making pancakes for everyone at seven this morning.",
+   "sentence": "What ___ you doing at the airport on Sunday morning? My sister saw you there.",
+   "full": "What were you doing at the airport on Sunday morning? My sister saw you there.",
    "options": [
     {
-     "text": "was make",
+     "text": "was",
      "right": false,
-     "tag": "continuous-no-ing",
-     "ru": "В Past Continuous после was глагол с -ing: was making, а не was make.",
-     "en": "In the past continuous the verb after was takes -ing: was making, not was make."
+     "tag": "was-for-were",
+     "ru": "После you всегда нужен were, даже когда это один человек: What were you doing?",
+     "en": "You always takes were, even for one person: What were you doing?"
     },
     {
-     "text": "making",
+     "text": "did",
      "right": false,
-     "tag": "continuous-no-be",
-     "ru": "Making в этом времени не стоит без was: Grandma was making. «Пекла» по-русски одно слово, а в английском два.",
-     "en": "In this tense making needs was: Grandma was making. Russian «пекла» is one word, but English needs two."
+     "tag": "do-for-be-continuous",
+     "ru": "С формой на -ing вопрос строят через were, а не через did: What were you doing?",
+     "en": "A question with the -ing form is made with were, not did: What were you doing?"
     },
     {
-     "text": "was making",
+     "text": "were",
      "right": true,
      "tag": null,
-     "ru": "В семь утра бабушка была в процессе, пекла блины: was making. Was — для she, к глаголу -ing.",
-     "en": "At seven Grandma was in the middle of it: was making. Was goes with she, and the verb takes -ing."
+     "ru": "Спрашиваем, что шло в тот момент, в воскресенье утром: were you doing. После you — were.",
+     "en": "This asks what was going on that Sunday morning: were you doing. You takes were."
     }
    ],
    "translation_ru": null,
@@ -900,11 +900,11 @@
    "full": "At 2 a.m. last night, our neighbours were still playing loud music.",
    "options": [
     {
-     "text": "At 2 a.m. last night, our neighbours were still play loud music.",
+     "text": "At 2 a.m. last night, our neighbours was still playing loud music.",
      "right": false,
-     "tag": "continuous-no-ing",
-     "ru": "После were в этом времени глагол с -ing: were still playing, а не were still play.",
-     "en": "After were in this tense the verb takes -ing: were still playing, not were still play."
+     "tag": "was-for-were",
+     "ru": "Neighbours — множественное число, они, а после they нужен were: our neighbours were still playing.",
+     "en": "Neighbours is plural, they, and they takes were: our neighbours were still playing."
     },
     {
      "text": "At 2 a.m. last night, our neighbours were still playing loud music.",
@@ -988,36 +988,36 @@
     }
    ],
    "translation_ru": null,
-   "gloss": null
+   "gloss": "the lights went out — погас свет"
   },
   {
    "theme": "a2-past-continuous",
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как спросить: «Почему малыш плакал в четыре утра?»",
-   "full": "Why was the baby crying at four in the morning?",
+   "sentence": "Как спросить: «Почему малыш плакал сегодня утром в автобусе?»",
+   "full": "Why was the baby crying on the bus this morning?",
    "options": [
     {
-     "text": "Why did the baby crying at four in the morning?",
+     "text": "Why did the baby crying on the bus this morning?",
      "right": false,
      "tag": "do-for-be-continuous",
      "ru": "С формой на -ing вопрос строят через was, а не через did: Why was the baby crying?",
      "en": "A question with the -ing form uses was, not did: Why was the baby crying?"
     },
     {
-     "text": "Why was the baby crying at four in the morning?",
+     "text": "Why was the baby crying on the bus this morning?",
      "right": true,
      "tag": null,
-     "ru": "В четыре утра плач шёл, был в процессе: was crying. В вопросе was встаёт перед the baby.",
-     "en": "At four the crying was going on: was crying. In the question was goes before the baby."
+     "ru": "В автобусе плач шёл, был в процессе: was crying. Малыш один, it, поэтому was, и в вопросе он стоит перед the baby.",
+     "en": "On the bus the crying was going on: was crying. The baby is one, it, so it is was, and in the question was goes first."
     },
     {
-     "text": "Why was the baby cry at four in the morning?",
+     "text": "Why were the baby crying on the bus this morning?",
      "right": false,
-     "tag": "continuous-no-ing",
-     "ru": "В вопросе после was тоже нужна форма на -ing: was the baby crying, а не cry.",
-     "en": "In the question, was still needs the -ing form: was the baby crying, not cry."
+     "tag": "were-for-was",
+     "ru": "The baby — один малыш, it, а после it нужен was, не were: Why was the baby crying?",
+     "en": "The baby is one child, it, and it takes was, not were: Why was the baby crying?"
     }
    ],
    "translation_ru": null,
@@ -1039,11 +1039,11 @@
      "en": "Did does not build the past continuous: the negative here is wasn't laughing."
     },
     {
-     "text": "not laughing",
+     "text": "weren't laughing",
      "right": false,
-     "tag": "continuous-no-be",
-     "ru": "Перед not нужен was: I wasn't laughing. «Не смеялся» по-русски без «был», а в английском was обязателен.",
-     "en": "Not needs was before it: I wasn't laughing. Russian «не смеялся» has no «был», but English needs was."
+     "tag": "were-for-was",
+     "ru": "После I нужен was, а не were: I wasn't laughing. Were — для you, we, they.",
+     "en": "I takes was, not were: I wasn't laughing. Were is for you, we and they."
     },
     {
      "text": "wasn't laughing",
@@ -1160,25 +1160,25 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "What ___ in the garage at midnight? It was so loud!",
-   "full": "What was Ilya doing in the garage at midnight? It was so loud!",
+   "sentence": "What ___ Ilya doing in the garage at five? It was so loud!",
+   "full": "What was Ilya doing in the garage at five? It was so loud!",
    "options": [
     {
-     "text": "was Ilya do",
+     "text": "were",
      "right": false,
-     "tag": "continuous-no-ing",
-     "ru": "В этом времени после was нужен глагол с -ing: was Ilya doing, а не was Ilya do.",
-     "en": "In this tense the verb after was takes -ing: was Ilya doing, not was Ilya do."
+     "tag": "were-for-was",
+     "ru": "Ilya — один человек, he, поэтому was, а не were: What was Ilya doing?",
+     "en": "Ilya is one person, he, so it is was, not were: What was Ilya doing?"
     },
     {
-     "text": "was Ilya doing",
+     "text": "was",
      "right": true,
      "tag": null,
-     "ru": "Спрашиваем, что шло в тот момент, в полночь: was Ilya doing. Was стоит перед Ilya.",
-     "en": "This asks what was going on at midnight: was Ilya doing. Was comes before Ilya."
+     "ru": "Спрашиваем, что шло в тот момент, в пять: was Ilya doing. Was — для he.",
+     "en": "This asks what was going on at five: was Ilya doing. Was goes with he."
     },
     {
-     "text": "did Ilya doing",
+     "text": "did",
      "right": false,
      "tag": "do-for-be-continuous",
      "ru": "С формой на -ing вопрос строят через was, а не did: What was Ilya doing?",
@@ -1193,15 +1193,15 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "The website ___ at ten last night, so I couldn't pay for my order.",
-   "full": "The website wasn't working at ten last night, so I couldn't pay for my order.",
+   "sentence": "The website ___ at lunchtime, so I couldn't pay for my order.",
+   "full": "The website wasn't working at lunchtime, so I couldn't pay for my order.",
    "options": [
     {
      "text": "wasn't working",
      "right": true,
      "tag": null,
-     "ru": "В десять вечера сайт был в таком состоянии, не работал в тот момент: wasn't working.",
-     "en": "At ten the website was down at that moment: wasn't working, that is wasn't plus the -ing form."
+     "ru": "В обед сайт как раз не работал, это было в тот момент: wasn't working. Отрицание — wasn't и глагол с -ing.",
+     "en": "At lunchtime the website was not working right then: wasn't working, that is wasn't plus the -ing form."
     },
     {
      "text": "didn't working",
@@ -1227,28 +1227,28 @@
    "interest": "tech",
    "contrast": false,
    "sentence": "Did you fix that bug in the end?",
-   "full": "Yes, finally! At 1 a.m. I was still testing it.",
+   "full": "Yes, finally! At eight I was still testing it.",
    "options": [
     {
-     "text": "Yes, finally! At 1 a.m. I still testing it.",
+     "text": "Yes, finally! At eight I were still testing it.",
      "right": false,
-     "tag": "continuous-no-be",
-     "ru": "Перед testing нужен was: I was still testing it. В этом времени без was форма на -ing не стоит.",
-     "en": "Testing needs was before it: I was still testing it. In this tense the -ing form needs was."
+     "tag": "were-for-was",
+     "ru": "После I нужен was: I was still testing. Were ставят после you, we, they.",
+     "en": "I takes was: I was still testing. Were goes after you, we and they."
     },
     {
-     "text": "Yes, finally! At 1 a.m. I still tested it.",
+     "text": "Yes, finally! At eight I still tested it.",
      "right": false,
      "tag": "ps-for-past-cont",
-     "ru": "Tested называет факт. А в час ночи проверка ещё шла, была в процессе: was still testing.",
-     "en": "Tested states a fact. At 1 a.m. the testing was still in progress: was still testing."
+     "ru": "Tested называет факт. А в восемь проверка ещё шла, была в процессе: was still testing.",
+     "en": "Tested states a fact. At eight the testing was still in progress: was still testing."
     },
     {
-     "text": "Yes, finally! At 1 a.m. I was still testing it.",
+     "text": "Yes, finally! At eight I was still testing it.",
      "right": true,
      "tag": null,
-     "ru": "В час ночи проверка ещё шла: was still testing. Still стоит между was и глаголом.",
-     "en": "At 1 a.m. the testing was still going on: was still testing. Still goes between was and the verb."
+     "ru": "В восемь проверка ещё шла: was still testing. Was — для I, а still стоит между was и глаголом.",
+     "en": "At eight the testing was still going on: was still testing. Was goes with I, and still goes between was and the verb."
     }
    ],
    "translation_ru": null,
@@ -1259,7 +1259,7 @@
    "kind": "pick_sentence",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Как сказать: «В шесть утра ночная медсестра всё ещё писала отчёт»?",
+   "sentence": "Как сказать: «Сегодня в шесть утра ночная медсестра всё ещё писала отчёт»?",
    "full": "The night nurse was still writing her report at six this morning.",
    "options": [
     {
@@ -1369,11 +1369,11 @@
      "en": "At the start of the interview the shaking was going on: were shaking. Hands means they, so it is were."
     },
     {
-     "text": "Yes, my hands shaking!",
+     "text": "Yes, my hands was shaking!",
      "right": false,
-     "tag": "continuous-no-be",
-     "ru": "Перед shaking нужен were: my hands were shaking. В русском «дрожали» без «были», а в английском were нужен.",
-     "en": "Shaking needs were before it: my hands were shaking. Russian «дрожали» has no «были», but English needs were."
+     "tag": "was-for-were",
+     "ru": "Hands — множественное число, они, а после they нужен were: my hands were shaking.",
+     "en": "Hands is plural, they, and they takes were: my hands were shaking."
     },
     {
      "text": "Yes, my hands were shake!",
@@ -1457,29 +1457,29 @@
    "kind": "pick_reply",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Did you hear Lena on the mic at the end of the match?",
-   "full": "Yes! She was singing, haha.",
+   "sentence": "Lena was so loud on the mic at the end of the match!",
+   "full": "Haha, really? Was she singing?",
    "options": [
     {
-     "text": "Yes! She singing, haha.",
+     "text": "Haha, really? Were she singing?",
      "right": false,
-     "tag": "continuous-no-be",
-     "ru": "Перед singing нужен was: She was singing. «Пела» по-русски одно слово, а в английском нужен ещё was.",
-     "en": "Singing needs was before it: She was singing. Russian «пела» is one word, but English needs was too."
+     "tag": "were-for-was",
+     "ru": "После she нужен was, а не were: Was she singing? Were — для you, we, they.",
+     "en": "She takes was, not were: Was she singing? Were is for you, we and they."
     },
     {
-     "text": "Yes! She was singing, haha.",
+     "text": "Haha, really? Was she singing?",
      "right": true,
      "tag": null,
-     "ru": "В конце матча Лена как раз пела, это шло в тот момент: was singing. Was — для she.",
-     "en": "At the end of the match Lena was singing right then: was singing. Was goes with she."
+     "ru": "Спрашиваешь, что шло в тот момент, в конце матча: was she singing. Was стоит перед she.",
+     "en": "You ask what was going on at the end of the match: was she singing. Was comes before she."
     },
     {
-     "text": "Yes! She was sing, haha.",
+     "text": "Haha, really? Did she singing?",
      "right": false,
-     "tag": "continuous-no-ing",
-     "ru": "После was нужен глагол с -ing: was singing, а не was sing.",
-     "en": "Was needs the -ing form after it: was singing, not was sing."
+     "tag": "do-for-be-continuous",
+     "ru": "Вопрос с формой на -ing строят через was, а не через did: Was she singing?",
+     "en": "A question with an -ing form uses was, not did: Was she singing?"
     }
    ],
    "translation_ru": null,
@@ -1574,11 +1574,11 @@
      "en": "At three you were not watching it: weren't watching. Were goes with we, and the negative is weren't."
     },
     {
-     "text": "Oops, we not watching it. We just forgot to turn it off.",
+     "text": "Oops, we wasn't watching it. We just forgot to turn it off.",
      "right": false,
-     "tag": "continuous-no-be",
-     "ru": "Перед not нужен were: we weren't watching. Русское «не смотрели» без «были», а английскому were нужен.",
-     "en": "Not needs were before it: we weren't watching. Russian «не смотрели» has no «были», but English needs were."
+     "tag": "was-for-were",
+     "ru": "После we нужен were: we weren't watching. Was ставят после I, he, she, it.",
+     "en": "We takes were: we weren't watching. Was goes after I, he, she and it."
     }
    ],
    "translation_ru": null,
