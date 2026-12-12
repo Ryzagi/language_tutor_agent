@@ -584,6 +584,22 @@ GONE_LIVE: tuple[str, ...] = (
     "a1-going-to",
     "a1-was-were",
     "a1-was-born",
+    "a2-past-time-words",
+    "a2-was-or-did",
+    "a2-could-past",
+    "a2-past-continuous",
+    "a2-past-simple-or-continuous",
+    "a2-sequencing",
+    "a2-stative-verbs",
+    "a2-will-future",
+    "a2-future-arrangements",
+    "a2-there-was-will-be",
+    "a2-zero-conditional",
+    "a2-subject-questions",
+    "a2-word-questions",
+    "a2-what-like",
+    "a2-short-replies",
+    "a2-much-bigger",
 )
 
 
