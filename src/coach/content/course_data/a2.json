@@ -2098,7 +2098,7 @@
      "She speaks English *well*.",
      "He runs very *fast*."
     ],
-    "trap": "Наречие строят неверно: «She does her homework careful», «He runs fastly», а «хорошо говорит по-английски» дает «speaks well English»."
+    "trap": "Наречие строят неверно: «She checks her homework careful», «He runs fastly», а «хорошо говорит по-английски» дает «speaks well English»."
    },
    "notes": {
     "tests": "Whether the learner uses an adverb of manner (carefully, quickly, well, fast, hard) after a verb and its object to say how something is done, and an adjective before a noun.",
@@ -2109,8 +2109,8 @@
       "owner": "a2-adverbs-manner",
       "what_ru": "Ставит прилагательное вместо наречия, когда говорит, как что-то делают: does it careful.",
       "what_en": "Uses an adjective instead of an adverb to say how something is done.",
-      "wrong": "She does her homework careful.",
-      "right": "She does her homework carefully.",
+      "wrong": "She checks her homework careful.",
+      "right": "She checks her homework carefully.",
       "from_russian": null
      },
      {
@@ -2210,8 +2210,8 @@
       "tag": "like-before-adjective",
       "family": "prepositions",
       "owner": "a2-look-feel-adjective",
-      "what_ru": "Ставит like перед прилагательным: look like sad.",
-      "what_en": "Puts like before an adjective after look or sound.",
+      "what_ru": "Ставит like перед прилагательным после look, sound, smell или taste: look like sad.",
+      "what_en": "Puts like before an adjective after look, sound, smell or taste.",
       "wrong": "You look like sad today.",
       "right": "You look sad today.",
       "from_russian": null
@@ -2234,6 +2234,16 @@
       "what_en": "Puts am, is or are before look, feel or another ordinary verb.",
       "wrong": "You are look sad today.",
       "right": "You look sad today.",
+      "from_russian": null
+     },
+     {
+      "tag": "no-third-s",
+      "family": "agreement",
+      "owner": "a1-present-simple",
+      "what_ru": "Теряет -s у look, feel, sound, smell или taste после he, she, it: He look sad.",
+      "what_en": "Drops the -s of look, feel, sound, smell or taste after he, she or it.",
+      "wrong": "He look sad today.",
+      "right": "He looks sad today.",
       "from_russian": null
      }
     ],
@@ -2259,7 +2269,7 @@
    },
    "cautions": [
     "look-as-for-like now shares the main slot: it stands only with be-before-verb, in a gap that holds the verb with like (He ___ his dad.: looks like / looks as / is look like). Never beside adverb-after-linking or like-before-adjective, whose key is an adjective. Give about a third of the gaps to like + noun.",
-    "In adjective gaps every mistake adds letters or a word, so the key is the shortest option: break it with like + noun gaps, with adjectives that end in -ly (lovely, friendly, lonely), and with well against good after smell or taste (This soup smells ___.: good / well / like good).",
+    "In adjective gaps every mistake adds letters or a word, so the key is the shortest option: break it with like + noun gaps, with adjectives that end in -ly (lovely, friendly, lonely), and with well against good after smell or taste (This soup smells ___.: good / well / like good). no-third-s (new) is the one slip shorter than the key: with he, she, it or a singular noun it gives a gap a shorter wrong option (She ___ tired today.: looks / look / is look; Your son ___ you.: looks like / look like / looks as). Use it in about a third of the exercises, and spread the verbs: feel, sound, smell and taste as well as look.",
     "adverb-after-linking only where the verb means seem, with no object and no at (You look sadly today.). Never after look at, taste the soup or feel the bag; never well after look, feel or seem (there it means healthy), and never badly after feel (both_fine).",
     "like-before-adjective only on adjectives that cannot be nouns (sad, tired, happy, angry, nice, strange, delicious). Never new, fun, crazy or mad (looks like new, sounds like fun and like crazy are right), and never in a voice-chat line, where like can be a filler.",
     "be-before-verb only with the base form (You are look tired., He is look like his dad.): You're looking tired. is right (both_fine).",
