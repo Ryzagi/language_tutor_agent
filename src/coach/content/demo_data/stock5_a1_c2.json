@@ -38,32 +38,32 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "My sister ___ a lot of concerts.",
-   "full": "My sister goes to a lot of concerts.",
+   "sentence": "Tim leaves home at half past seven and ___ school at eight.",
+   "full": "Tim leaves home at half past seven and gets to school at eight.",
    "options": [
     {
-     "text": "goes",
+     "text": "gets",
      "right": false,
      "tag": "go-without-to",
-     "ru": "Перед местом или событием, как concerts, после goes нужен to: goes to a lot of concerts.",
-     "en": "Before a place or an event like concerts, goes needs to: goes to a lot of concerts."
+     "ru": "После gets перед school нужен to: gets to school. Без to бывает gets home, а со school — нет.",
+     "en": "School needs to after gets: gets to school. Gets home has no to, but school does."
     },
     {
-     "text": "goes on",
+     "text": "gets on",
      "right": false,
      "tag": "on-for-to",
-     "ru": "«Ходит на концерты» — goes to concerts: русское «на» здесь переводится как to, а не on.",
-     "en": "Russian «ходит на концерты» is goes to concerts: here на is to, not on."
+     "ru": "On перед school не ставят: куда добираешься — gets to school.",
+     "en": "School takes to, not on: the place you arrive at is gets to school."
     },
     {
-     "text": "goes to",
+     "text": "gets to",
      "right": true,
      "tag": null,
-     "ru": "Куда ходит — goes to + место: goes to concerts. С -s, потому что my sister — это she.",
-     "en": "Where she goes: goes to + a place, goes to concerts. It has -s because my sister is she."
+     "ru": "Добраться до места — get to + место: gets to school. С -s, потому что Tim — это he.",
+     "en": "Arriving somewhere is get to + the place: gets to school. It has -s because Tim is he."
     }
    ],
-   "translation_ru": "Моя сестра ходит на кучу концертов.",
+   "translation_ru": "Тим выходит из дома в полвосьмого и приходит в школу в восемь.",
    "gloss": null
   },
   {
@@ -500,32 +500,32 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Я ухожу на работу в восемь и прихожу домой в шесть»?",
-   "full": "I go to work at eight and get home at six.",
+   "sentence": "Как сказать: «Я прихожу на работу в семь, поэтому могу уйти домой в четыре»?",
+   "full": "I get to work at seven, so I can go home at four.",
    "options": [
     {
-     "text": "I go to work at eight and get to home at six.",
+     "text": "I get to work at seven, so I can go to home at four.",
      "right": false,
      "tag": "to-before-home",
-     "ru": "Перед work to есть, но перед home его не ставят: get home.",
-     "en": "Work takes to, but home does not: get home."
+     "ru": "Перед work to нужен, а перед home — нет: go home.",
+     "en": "Work takes to, but home does not: go home."
     },
     {
-     "text": "I go work at eight and get home at six.",
+     "text": "I get on work at seven, so I can go home at four.",
      "right": false,
-     "tag": "go-without-to",
-     "ru": "Work, в отличие от home, после go требует to: go to work.",
-     "en": "Unlike home, work needs to after go: go to work."
+     "tag": "on-for-to",
+     "ru": "«Прихожу на работу» — get to work: русское «на» здесь переводится как to.",
+     "en": "Russian «прихожу на работу» is get to work: на is to here."
     },
     {
-     "text": "I go to work at eight and get home at six.",
+     "text": "I get to work at seven, so I can go home at four.",
      "right": true,
      "tag": null,
-     "ru": "Перед work нужен to (go to work), а перед home — нет (get home).",
-     "en": "Work takes to (go to work), but home does not (get home)."
+     "ru": "Куда добираюсь — get to work, с to. Куда иду — go home, без предлога.",
+     "en": "Where I arrive: get to work, with to. Where I go: go home, with no preposition."
     }
    ],
-   "translation_ru": "Я ухожу на работу в восемь и прихожу домой в шесть.",
+   "translation_ru": "Я прихожу на работу в семь, поэтому могу уйти домой в четыре.",
    "gloss": null
   },
   {
@@ -795,138 +795,6 @@
   {
    "theme": "a1-transport-prepositions",
    "kind": "fill_gap",
-   "interest": "general",
-   "contrast": false,
-   "sentence": "My grandma goes to the market ___ bus every Saturday.",
-   "full": "My grandma goes to the market by bus every Saturday.",
-   "options": [
-    {
-     "text": "by",
-     "right": true,
-     "tag": null,
-     "ru": "Чем добирается — by + транспорт без the: by bus.",
-     "en": "How she travels: by + transport with no the, by bus."
-    },
-    {
-     "text": "on",
-     "right": false,
-     "tag": "on-with-car",
-     "ru": "«На автобусе» как способ — by bus. On bus дословно повторяет русское «на».",
-     "en": "«На автобусе» as a way to travel is by bus. On bus copies Russian на."
-    },
-    {
-     "text": "by the",
-     "right": false,
-     "tag": "by-with-the",
-     "ru": "После by артикль не ставят: by bus, а не by the bus.",
-     "en": "By takes no article: by bus, not by the bus."
-    }
-   ],
-   "translation_ru": "Бабушка каждую субботу ездит на рынок на автобусе.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-transport-prepositions",
-   "kind": "fill_gap",
-   "interest": "general",
-   "contrast": false,
-   "sentence": "From the airport, we go to the hotel ___ taxi.",
-   "full": "From the airport, we go to the hotel by taxi.",
-   "options": [
-    {
-     "text": "by a",
-     "right": false,
-     "tag": "by-with-the",
-     "ru": "Между by и taxi ничего не ставят, даже a: by taxi.",
-     "en": "Nothing goes between by and taxi, not even a: by taxi."
-    },
-    {
-     "text": "by",
-     "right": true,
-     "tag": null,
-     "ru": "Способ добраться — by taxi, без артикля.",
-     "en": "The way you travel is by taxi, with no article."
-    },
-    {
-     "text": "on",
-     "right": false,
-     "tag": "on-with-car",
-     "ru": "«На такси» по-английски by taxi; on taxi — перевод слово в слово.",
-     "en": "«На такси» is by taxi in English; on taxi is a word-for-word copy."
-    }
-   ],
-   "translation_ru": "Из аэропорта мы едем в отель на такси.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-transport-prepositions",
-   "kind": "fill_gap",
-   "interest": "interviews",
-   "contrast": false,
-   "sentence": "I usually go to work ___ car. Is there parking here?",
-   "full": "I usually go to work by car. Is there parking here?",
-   "options": [
-    {
-     "text": "on",
-     "right": false,
-     "tag": "on-with-car",
-     "ru": "«На машине» как способ — by car. On car так не говорят.",
-     "en": "«На машине» as a way to travel is by car. English does not say on car."
-    },
-    {
-     "text": "by my",
-     "right": false,
-     "tag": "by-with-the",
-     "ru": "Даже если машина своя, после by нет my: by car.",
-     "en": "Even when it is your own car, by takes no my: by car."
-    },
-    {
-     "text": "by",
-     "right": true,
-     "tag": null,
-     "ru": "Как добираешься — by car: после by ни артикля, ни my.",
-     "en": "How you travel: by car, with no article and no my after by."
-    }
-   ],
-   "translation_ru": "Обычно я езжу на работу на машине. Здесь есть парковка?",
-   "gloss": null
-  },
-  {
-   "theme": "a1-transport-prepositions",
-   "kind": "fill_gap",
-   "interest": "marvel_rivals",
-   "contrast": false,
-   "sentence": "My brother comes to my place ___ car, and we play Rivals all night.",
-   "full": "My brother comes to my place by car, and we play Rivals all night.",
-   "options": [
-    {
-     "text": "by his",
-     "right": false,
-     "tag": "by-with-the",
-     "ru": "His между by и car лишний: by car, даже если машина его.",
-     "en": "His is extra between by and car: by car, even if it is his car."
-    },
-    {
-     "text": "by",
-     "right": true,
-     "tag": null,
-     "ru": "Как приезжает — by car, без his и без артикля.",
-     "en": "How he comes: by car, with no his and no article."
-    },
-    {
-     "text": "on",
-     "right": false,
-     "tag": "on-with-car",
-     "ru": "«На машине» — by car, а не on car: «на» тут не переводится как on.",
-     "en": "«На машине» is by car, not on car: на is not on here."
-    }
-   ],
-   "translation_ru": "Брат приезжает ко мне на машине, и мы всю ночь играем в Rivals.",
-   "gloss": "Rivals — Marvel Rivals, компьютерная игра"
-  },
-  {
-   "theme": "a1-transport-prepositions",
-   "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
    "sentence": "Our nurse visits patients at home, so she goes everywhere ___ car.",
@@ -955,6 +823,39 @@
     }
    ],
    "translation_ru": "Наша медсестра навещает пациентов на дому, поэтому везде ездит на машине.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-transport-prepositions",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": true,
+   "sentence": "Why don't you drive to work?",
+   "full": "There's free Wi-Fi on the train, so I always go by train.",
+   "options": [
+    {
+     "text": "There's free Wi-Fi on the train, so I always go by train.",
+     "right": true,
+     "tag": null,
+     "ru": "Где Wi-Fi — on the train, с the. Как езжу — by train, без него.",
+     "en": "Where the Wi-Fi is: on the train, with the. How I travel: by train, with none."
+    },
+    {
+     "text": "There's free Wi-Fi on train, so I always go by train.",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Где Wi-Fi — on the train: перед train нужен the.",
+     "en": "Where the Wi-Fi is: on the train, train needs the."
+    },
+    {
+     "text": "There's free Wi-Fi on the train, so I always go on train.",
+     "right": false,
+     "tag": "on-with-car",
+     "ru": "On the train — где Wi-Fi, а как ездишь — by train. On train без the так не говорят.",
+     "en": "On the train is where the Wi-Fi is; how you travel is by train. English has no on train."
+    }
+   ],
+   "translation_ru": "— Почему ты не ездишь на работу на машине? — В поезде есть бесплатный Wi-Fi, поэтому я всегда езжу на поезде.",
    "gloss": null
   },
   {
@@ -994,396 +895,99 @@
    "theme": "a1-transport-prepositions",
    "kind": "pick_reply",
    "interest": "general",
-   "contrast": true,
-   "sentence": "Let's fly to Sochi!",
-   "full": "No, let's go by train. We can play cards on the train.",
-   "options": [
-    {
-     "text": "No, let's go by train. We can play cards on train.",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Где играть — on the train: перед train нужен the.",
-     "en": "Where to play is on the train: train needs the."
-    },
-    {
-     "text": "No, let's go by train. We can play cards on the train.",
-     "right": true,
-     "tag": null,
-     "ru": "Как ехать — by train, без the. Где играть — on the train, с the.",
-     "en": "How to travel: by train, no the. Where to play: on the train, with the."
-    },
-    {
-     "text": "No, let's go by the train. We can play cards on the train.",
-     "right": false,
-     "tag": "by-with-the",
-     "ru": "The нужен в on the train, но не после by: go by train.",
-     "en": "The belongs in on the train, but not after by: go by train."
-    }
-   ],
-   "translation_ru": "— Полетели в Сочи! — Нет, давай поедем на поезде. В поезде можно поиграть в карты.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-transport-prepositions",
-   "kind": "pick_sentence",
-   "interest": "general",
-   "contrast": true,
-   "sentence": "Как сказать: «Тимур всегда ездит в Москву на поезде. Он не может сидеть в машине десять часов»?",
-   "full": "Timur always goes to Moscow by train. He can't sit in the car for ten hours.",
-   "options": [
-    {
-     "text": "Timur always goes to Moscow by the train. He can't sit in the car for ten hours.",
-     "right": false,
-     "tag": "by-with-the",
-     "ru": "The ставят в in the car, а после by — нет: goes by train.",
-     "en": "The goes in in the car, but not after by: goes by train."
-    },
-    {
-     "text": "Timur always goes to Moscow by train. He can't sit in the car for ten hours.",
-     "right": true,
-     "tag": null,
-     "ru": "Как ездит — by train, без артикля. Где сидеть — in the car, с the.",
-     "en": "How he travels: by train, no article. Where he sits: in the car, with the."
-    },
-    {
-     "text": "Timur always goes to Moscow by train. He can't sit in car for ten hours.",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Где сидеть — in the car: в английском перед car нужен артикль.",
-     "en": "Where to sit is in the car: English needs an article before car."
-    }
-   ],
-   "translation_ru": "Тимур всегда ездит в Москву на поезде. Он не может сидеть в машине десять часов.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-transport-prepositions",
-   "kind": "pick_sentence",
-   "interest": "chatting",
-   "contrast": false,
-   "sentence": "Как сказать: «Обычно я езжу на машине, но сегодня я в автобусе»?",
-   "full": "I usually go by car, but today I'm on the bus.",
-   "options": [
-    {
-     "text": "I usually go by car, but today I'm on the bus.",
-     "right": true,
-     "tag": null,
-     "ru": "Как обычно езжу — by car. Где я сейчас — on the bus, с the.",
-     "en": "How I usually travel: by car. Where I am now: on the bus, with the."
-    },
-    {
-     "text": "I usually go by my car, but today I'm on the bus.",
-     "right": false,
-     "tag": "by-with-the",
-     "ru": "После by не ставят my, даже про свою машину: by car.",
-     "en": "By takes no my, even for your own car: by car."
-    },
-    {
-     "text": "I usually go by car, but today I'm on bus.",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Где я сейчас — on the bus: без the так не говорят.",
-     "en": "Where I am now is on the bus: bus needs the here."
-    }
-   ],
-   "translation_ru": "Обычно я езжу на машине, но сегодня я в автобусе.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-transport-prepositions",
-   "kind": "pick_sentence",
-   "interest": "medicine",
-   "contrast": false,
-   "sentence": "Как сказать: «Меня укачивает в автобусе, поэтому я всегда езжу на такси»?",
-   "full": "I feel sick on the bus, so I always go by taxi.",
-   "options": [
-    {
-     "text": "I feel sick on bus, so I always go by taxi.",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Где — on the bus: перед bus нужен the, хотя по-русски просто «в автобусе».",
-     "en": "Where is on the bus: bus needs the, though Russian just says «в автобусе»."
-    },
-    {
-     "text": "I feel sick on the bus, so I always go on taxi.",
-     "right": false,
-     "tag": "on-with-car",
-     "ru": "«На такси» как способ — by taxi, а не on taxi.",
-     "en": "«На такси» as a way to travel is by taxi, not on taxi."
-    },
-    {
-     "text": "I feel sick on the bus, so I always go by taxi.",
-     "right": true,
-     "tag": null,
-     "ru": "Где плохо — on the bus, с the. Как езжу — by taxi, без артикля.",
-     "en": "Where I feel sick: on the bus, with the. How I travel: by taxi, no article."
-    }
-   ],
-   "translation_ru": "Меня укачивает в автобусе, поэтому я всегда езжу на такси.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-transport-prepositions",
-   "kind": "pick_reply",
-   "interest": "general",
-   "contrast": false,
-   "sentence": "Where are you? We're all here!",
-   "full": "I'm in a taxi! I never go by bus at night.",
-   "options": [
-    {
-     "text": "I'm in a taxi! I never go by the bus at night.",
-     "right": false,
-     "tag": "by-with-the",
-     "ru": "Как добираешься — by bus: после by артикль не ставят.",
-     "en": "How you travel is by bus: by takes no article."
-    },
-    {
-     "text": "I'm in a taxi! I never go by bus at night.",
-     "right": true,
-     "tag": null,
-     "ru": "Где я — in a taxi, с артиклем. Как езжу — by bus, без него.",
-     "en": "Where I am: in a taxi, with an article. How I travel: by bus, with none."
-    },
-    {
-     "text": "I'm in taxi! I never go by bus at night.",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Где ты сейчас — in a taxi: перед taxi нужен артикль.",
-     "en": "Where you are now is in a taxi: taxi needs an article."
-    }
-   ],
-   "translation_ru": "— Ты где? Мы все уже здесь! — Я в такси! Ночью я никогда не езжу на автобусе.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-transport-prepositions",
-   "kind": "pick_reply",
-   "interest": "general",
-   "contrast": false,
-   "sentence": "I want to call a taxi.",
-   "full": "Don't go by taxi! Dad is in the car outside.",
-   "options": [
-    {
-     "text": "Don't go by taxi! Dad is in car outside.",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Где папа — in the car: перед car нужен the.",
-     "en": "Where Dad is: in the car, car needs the."
-    },
-    {
-     "text": "Don't go by a taxi! Dad is in the car outside.",
-     "right": false,
-     "tag": "by-with-the",
-     "ru": "После by не ставят a: go by taxi.",
-     "en": "By takes no a: go by taxi."
-    },
-    {
-     "text": "Don't go by taxi! Dad is in the car outside.",
-     "right": true,
-     "tag": null,
-     "ru": "Как ехать — by taxi, без артикля. Где папа — in the car, с the.",
-     "en": "How to travel: by taxi, no article. Where Dad is: in the car, with the."
-    }
-   ],
-   "translation_ru": "— Хочу вызвать такси. — Не езжай на такси! Папа в машине у дома.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-transport-prepositions",
-   "kind": "pick_reply",
-   "interest": "tech",
-   "contrast": true,
-   "sentence": "Why don't you drive to work?",
-   "full": "There's free Wi-Fi on the train, so I always go by train.",
-   "options": [
-    {
-     "text": "There's free Wi-Fi on the train, so I always go by train.",
-     "right": true,
-     "tag": null,
-     "ru": "Где Wi-Fi — on the train, с the. Как езжу — by train, без него.",
-     "en": "Where the Wi-Fi is: on the train, with the. How I travel: by train, with none."
-    },
-    {
-     "text": "There's free Wi-Fi on train, so I always go by train.",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Где Wi-Fi — on the train: перед train нужен the.",
-     "en": "Where the Wi-Fi is: on the train, train needs the."
-    },
-    {
-     "text": "There's free Wi-Fi on the train, so I always go on train.",
-     "right": false,
-     "tag": "on-with-car",
-     "ru": "On the train — где Wi-Fi, а как ездишь — by train. On train без the так не говорят.",
-     "en": "On the train is where the Wi-Fi is; how you travel is by train. English has no on train."
-    }
-   ],
-   "translation_ru": "— Почему ты не ездишь на работу на машине? — В поезде есть бесплатный Wi-Fi, поэтому я всегда езжу на поезде.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-transport-prepositions",
-   "kind": "pick_reply",
-   "interest": "general",
-   "contrast": true,
-   "sentence": "Can you drive me to the station?",
-   "full": "Sorry, I'm on the train now. Can you go by taxi?",
-   "options": [
-    {
-     "text": "Sorry, I'm on the train now. Can you go on taxi?",
-     "right": false,
-     "tag": "on-with-car",
-     "ru": "On стоит в on the train, где я, а способ ехать — by taxi.",
-     "en": "On is in on the train, where I am; the way to travel is by taxi."
-    },
-    {
-     "text": "Sorry, I'm on train now. Can you go by taxi?",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Где ты — on the train: train без the тут не стоит.",
-     "en": "Where you are is on the train: train needs the here."
-    },
-    {
-     "text": "Sorry, I'm on the train now. Can you go by taxi?",
-     "right": true,
-     "tag": null,
-     "ru": "Где я — on the train, с the. Как ехать — by taxi, без артикля.",
-     "en": "Where I am: on the train, with the. How to travel: by taxi, no article."
-    }
-   ],
-   "translation_ru": "— Можешь отвезти меня на вокзал? — Извини, я сейчас в поезде. Можешь поехать на такси?",
-   "gloss": null
-  },
-  {
-   "theme": "a1-transport-prepositions",
-   "kind": "pick_reply",
-   "interest": "marvel_rivals",
-   "contrast": false,
-   "sentence": "Where are Kira and Lev? The match starts in five minutes!",
-   "full": "Kira is in a taxi, and Lev is still on the bus.",
-   "options": [
-    {
-     "text": "Kira is in a taxi, and Lev is still on the bus.",
-     "right": true,
-     "tag": null,
-     "ru": "Где кто сейчас — in a taxi, on the bus: артикль нужен в обоих местах.",
-     "en": "Where each one is: in a taxi, on the bus, with an article both times."
-    },
-    {
-     "text": "Kira is in a taxi, and Lev is still on bus.",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Перед bus нужен the: Lev is still on the bus. В русском артикля нет, а в английском он нужен.",
-     "en": "Bus needs the: Lev is still on the bus. Russian has no article, but English needs one."
-    },
-    {
-     "text": "Kira is in taxi, and Lev is still on the bus.",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Перед taxi нужен a: Kira is in a taxi.",
-     "en": "Taxi needs a: Kira is in a taxi."
-    }
-   ],
-   "translation_ru": "— Где Кира и Лев? Матч начинается через пять минут! — Кира в такси, а Лев ещё в автобусе.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-transport-prepositions",
-   "kind": "pick_reply",
-   "interest": "general",
-   "contrast": false,
-   "sentence": "How do you and Oleg get to work?",
-   "full": "He goes by car, but I go by bus.",
-   "options": [
-    {
-     "text": "He goes by car, but I go on bus.",
-     "right": false,
-     "tag": "on-with-car",
-     "ru": "Способ добраться — by bus; on bus повторяет русское «на автобусе» слово в слово.",
-     "en": "The way to travel is by bus; on bus copies Russian «на автобусе» word for word."
-    },
-    {
-     "text": "He goes by car, but I go by bus.",
-     "right": true,
-     "tag": null,
-     "ru": "Как кто ездит — by car, by bus: после by ни артикля, ни his.",
-     "en": "How each one travels: by car, by bus, with no article and no his after by."
-    },
-    {
-     "text": "He goes by his car, but I go by bus.",
-     "right": false,
-     "tag": "by-with-the",
-     "ru": "Даже про его собственную машину говорят by car, без his.",
-     "en": "Even for his own car it is by car, with no his."
-    }
-   ],
-   "translation_ru": "— Как вы с Олегом добираетесь до работы? — Он ездит на машине, а я на автобусе.",
-   "gloss": null
-  },
-  {
-   "theme": "a1-transport-prepositions",
-   "kind": "pick_reply",
-   "interest": "general",
    "contrast": false,
    "sentence": "Is your office far from home?",
-   "full": "No. I go on foot in summer and by car in winter.",
+   "full": "No. I go on foot in summer and by bus in winter.",
    "options": [
     {
-     "text": "No. I go on foot in summer and by my car in winter.",
+     "text": "No. I go on foot in summer and by the bus in winter.",
      "right": false,
      "tag": "by-with-the",
-     "ru": "My после by не нужен, даже когда машина твоя: by car.",
-     "en": "By needs no my, even when the car is yours: by car."
+     "ru": "The после by не нужен: зимой — by bus.",
+     "en": "By needs no the: in winter it is by bus."
     },
     {
-     "text": "No. I go on foot in summer and on car in winter.",
+     "text": "No. I go on foot in summer and on bus in winter.",
      "right": false,
      "tag": "on-with-car",
-     "ru": "On есть в on foot, но машина — by car: on car так не говорят.",
-     "en": "On foot has on, but a car is by car: English has no on car."
+     "ru": "On есть в on foot, но автобус — by bus: on bus так не говорят.",
+     "en": "On foot has on, but a bus is by bus: English has no on bus."
     },
     {
-     "text": "No. I go on foot in summer and by car in winter.",
+     "text": "No. I go on foot in summer and by bus in winter.",
      "right": true,
      "tag": null,
-     "ru": "On foot — «пешком», а машина — by car, без артикля.",
-     "en": "On foot means walking, and a car is by car, with no article."
+     "ru": "On foot — «пешком», а автобус — by bus, без артикля.",
+     "en": "On foot means walking, and a bus is by bus, with no article."
     }
    ],
-   "translation_ru": "— Твой офис далеко от дома? — Нет. Летом я хожу пешком, а зимой езжу на машине.",
+   "translation_ru": "— Твой офис далеко от дома? — Нет. Летом я хожу пешком, а зимой езжу на автобусе.",
    "gloss": null
   },
   {
    "theme": "a1-transport-prepositions",
-   "kind": "pick_sentence",
+   "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Мои родители живут далеко, но каждое лето приезжают к нам на поезде»?",
-   "full": "My parents live far away, but they come to see us by train every summer.",
+   "sentence": "From the airport, we go to the hotel ___ taxi.",
+   "full": "From the airport, we go to the hotel by taxi.",
    "options": [
     {
-     "text": "My parents live far away, but they come to see us by train every summer.",
-     "right": true,
-     "tag": null,
-     "ru": "Как приезжают — by train: by и транспорт без артикля.",
-     "en": "How they come: by train, by and the transport with no article."
-    },
-    {
-     "text": "My parents live far away, but they come to see us by the train every summer.",
+     "text": "by a",
      "right": false,
      "tag": "by-with-the",
-     "ru": "После by the не ставят: by train.",
-     "en": "By takes no the: by train."
+     "ru": "Между by и taxi ничего не ставят, даже a: by taxi.",
+     "en": "Nothing goes between by and taxi, not even a: by taxi."
     },
     {
-     "text": "My parents live far away, but they come to see us on train every summer.",
+     "text": "by",
+     "right": true,
+     "tag": null,
+     "ru": "Способ добраться — by taxi, без артикля.",
+     "en": "The way you travel is by taxi, with no article."
+    },
+    {
+     "text": "on",
      "right": false,
      "tag": "on-with-car",
-     "ru": "«На поезде» как способ — by train. On train повторяет русское «на».",
-     "en": "«На поезде» as a way to travel is by train. On train copies Russian на."
+     "ru": "«На такси» по-английски by taxi; on taxi — перевод слово в слово.",
+     "en": "«На такси» is by taxi in English; on taxi is a word-for-word copy."
     }
    ],
-   "translation_ru": "Мои родители живут далеко, но каждое лето приезжают к нам на поезде.",
+   "translation_ru": "Из аэропорта мы едем в отель на такси.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-transport-prepositions",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Our office is outside the city. Is that OK?",
+   "full": "Yes, I can come by bus. It's only twenty minutes on the bus.",
+   "options": [
+    {
+     "text": "Yes, I can come on bus. It's only twenty minutes on the bus.",
+     "right": false,
+     "tag": "on-with-car",
+     "ru": "On ставят в on the bus, где ты едешь, а способ — by bus.",
+     "en": "On belongs in on the bus, where you sit; the way to travel is by bus."
+    },
+    {
+     "text": "Yes, I can come by bus. It's only twenty minutes on bus.",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Сколько ехать в автобусе — on the bus: перед bus нужен the.",
+     "en": "Time spent on the bus needs the: on the bus."
+    },
+    {
+     "text": "Yes, I can come by bus. It's only twenty minutes on the bus.",
+     "right": true,
+     "tag": null,
+     "ru": "Как добираться — by bus, без артикля. Где сидишь — on the bus, с the.",
+     "en": "How to travel: by bus, no article. Where you sit: on the bus, with the."
+    }
+   ],
+   "translation_ru": "— Наш офис за городом. Это нормально? — Да, я могу ездить на автобусе. Это всего двадцать минут на автобусе.",
    "gloss": null
   },
   {
@@ -1422,34 +1026,298 @@
   {
    "theme": "a1-transport-prepositions",
    "kind": "pick_reply",
-   "interest": "chatting",
+   "interest": "general",
    "contrast": false,
-   "sentence": "Another new umbrella?",
-   "full": "Yes! My old one is on the bus. I go to work by bus every day.",
+   "sentence": "I want to call a taxi.",
+   "full": "Don't go by taxi! Dad is in the car outside.",
    "options": [
     {
-     "text": "Yes! My old one is on the bus. I go to work by the bus every day.",
-     "right": false,
-     "tag": "by-with-the",
-     "ru": "В on the bus the нужен, а после by — нет: go to work by bus.",
-     "en": "On the bus has the, but by does not take it: go to work by bus."
-    },
-    {
-     "text": "Yes! My old one is on the bus. I go to work by bus every day.",
-     "right": true,
-     "tag": null,
-     "ru": "Где старый зонт — on the bus, с the. Как езжу — by bus, без артикля.",
-     "en": "Where the old one is: on the bus, with the. How I travel: by bus, no article."
-    },
-    {
-     "text": "Yes! My old one is on bus. I go to work by bus every day.",
+     "text": "Don't go by taxi! Dad is in car outside.",
      "right": false,
      "tag": "no-article",
-     "ru": "Где остался зонт — on the bus: перед bus нужен the.",
-     "en": "Where the umbrella is: on the bus, bus needs the."
+     "ru": "Где папа — in the car: перед car нужен the.",
+     "en": "Where Dad is: in the car, car needs the."
+    },
+    {
+     "text": "Don't go by a taxi! Dad is in the car outside.",
+     "right": false,
+     "tag": "by-with-the",
+     "ru": "После by не ставят a: go by taxi.",
+     "en": "By takes no a: go by taxi."
+    },
+    {
+     "text": "Don't go by taxi! Dad is in the car outside.",
+     "right": true,
+     "tag": null,
+     "ru": "Как ехать — by taxi, без артикля. Где папа — in the car, с the.",
+     "en": "How to travel: by taxi, no article. Where Dad is: in the car, with the."
     }
    ],
-   "translation_ru": "— Опять новый зонт? — Ага! Мой старый в автобусе. Я каждый день езжу на работу на автобусе.",
+   "translation_ru": "— Хочу вызвать такси. — Не езжай на такси! Папа в машине у дома.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-transport-prepositions",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "My grandma goes to the market ___ bus every Saturday.",
+   "full": "My grandma goes to the market by bus every Saturday.",
+   "options": [
+    {
+     "text": "by",
+     "right": true,
+     "tag": null,
+     "ru": "Чем добирается — by + транспорт без the: by bus.",
+     "en": "How she travels: by + transport with no the, by bus."
+    },
+    {
+     "text": "on",
+     "right": false,
+     "tag": "on-with-car",
+     "ru": "«На автобусе» как способ — by bus. On bus дословно повторяет русское «на».",
+     "en": "«На автобусе» as a way to travel is by bus. On bus copies Russian на."
+    },
+    {
+     "text": "by the",
+     "right": false,
+     "tag": "by-with-the",
+     "ru": "После by артикль не ставят: by bus, а не by the bus.",
+     "en": "By takes no article: by bus, not by the bus."
+    }
+   ],
+   "translation_ru": "Бабушка каждую субботу ездит на рынок на автобусе.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-transport-prepositions",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Can you drive me to the station?",
+   "full": "Sorry, I'm on the train now. Can you go by taxi?",
+   "options": [
+    {
+     "text": "Sorry, I'm on the train now. Can you go on taxi?",
+     "right": false,
+     "tag": "on-with-car",
+     "ru": "On стоит в on the train, где я, а способ ехать — by taxi.",
+     "en": "On is in on the train, where I am; the way to travel is by taxi."
+    },
+    {
+     "text": "Sorry, I'm on train now. Can you go by taxi?",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Где ты — on the train: train без the тут не стоит.",
+     "en": "Where you are is on the train: train needs the here."
+    },
+    {
+     "text": "Sorry, I'm on the train now. Can you go by taxi?",
+     "right": true,
+     "tag": null,
+     "ru": "Где я — on the train, с the. Как ехать — by taxi, без артикля.",
+     "en": "Where I am: on the train, with the. How to travel: by taxi, no article."
+    }
+   ],
+   "translation_ru": "— Можешь отвезти меня на вокзал? — Извини, я сейчас в поезде. Можешь поехать на такси?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-transport-prepositions",
+   "kind": "pick_sentence",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Как сказать: «Обычно я езжу на машине, но сегодня я в автобусе»?",
+   "full": "I usually go by car, but today I'm on the bus.",
+   "options": [
+    {
+     "text": "I usually go by car, but today I'm on the bus.",
+     "right": true,
+     "tag": null,
+     "ru": "Как обычно езжу — by car. Где я сейчас — on the bus, с the.",
+     "en": "How I usually travel: by car. Where I am now: on the bus, with the."
+    },
+    {
+     "text": "I usually go by my car, but today I'm on the bus.",
+     "right": false,
+     "tag": "by-with-the",
+     "ru": "После by не ставят my, даже про свою машину: by car.",
+     "en": "By takes no my, even for your own car: by car."
+    },
+    {
+     "text": "I usually go by car, but today I'm on bus.",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Где я сейчас — on the bus: без the так не говорят.",
+     "en": "Where I am now is on the bus: bus needs the here."
+    }
+   ],
+   "translation_ru": "Обычно я езжу на машине, но сегодня я в автобусе.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-transport-prepositions",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Let's fly to Sochi!",
+   "full": "No, let's go by train. We can play cards on the train.",
+   "options": [
+    {
+     "text": "No, let's go by train. We can play cards on train.",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Где играть — on the train: перед train нужен the.",
+     "en": "Where to play is on the train: train needs the."
+    },
+    {
+     "text": "No, let's go by train. We can play cards on the train.",
+     "right": true,
+     "tag": null,
+     "ru": "Как ехать — by train, без the. Где играть — on the train, с the.",
+     "en": "How to travel: by train, no the. Where to play: on the train, with the."
+    },
+    {
+     "text": "No, let's go by the train. We can play cards on the train.",
+     "right": false,
+     "tag": "by-with-the",
+     "ru": "The нужен в on the train, но не после by: go by train.",
+     "en": "The belongs in on the train, but not after by: go by train."
+    }
+   ],
+   "translation_ru": "— Полетели в Сочи! — Нет, давай поедем на поезде. В поезде можно поиграть в карты.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-transport-prepositions",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как сказать: «Меня укачивает в автобусе, поэтому я всегда езжу на такси»?",
+   "full": "I feel sick on the bus, so I always go by taxi.",
+   "options": [
+    {
+     "text": "I feel sick on bus, so I always go by taxi.",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Где — on the bus: перед bus нужен the, хотя по-русски просто «в автобусе».",
+     "en": "Where is on the bus: bus needs the, though Russian just says «в автобусе»."
+    },
+    {
+     "text": "I feel sick on the bus, so I always go on taxi.",
+     "right": false,
+     "tag": "on-with-car",
+     "ru": "«На такси» как способ — by taxi, а не on taxi.",
+     "en": "«На такси» as a way to travel is by taxi, not on taxi."
+    },
+    {
+     "text": "I feel sick on the bus, so I always go by taxi.",
+     "right": true,
+     "tag": null,
+     "ru": "Где плохо — on the bus, с the. Как езжу — by taxi, без артикля.",
+     "en": "Where I feel sick: on the bus, with the. How I travel: by taxi, no article."
+    }
+   ],
+   "translation_ru": "Меня укачивает в автобусе, поэтому я всегда езжу на такси.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-transport-prepositions",
+   "kind": "pick_reply",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "How do you get to the League final?",
+   "full": "We always go by plane.",
+   "options": [
+    {
+     "text": "We always go on plane.",
+     "right": false,
+     "tag": "on-with-car",
+     "ru": "Летают «на самолёте», но по-английски это by plane, без on.",
+     "en": "Russian says «на самолёте», but English says by plane, with no on."
+    },
+    {
+     "text": "We always go by plane.",
+     "right": true,
+     "tag": null,
+     "ru": "Как добираемся — by plane, без артикля.",
+     "en": "How we travel: by plane, no article."
+    },
+    {
+     "text": "We always go by the plane.",
+     "right": false,
+     "tag": "by-with-the",
+     "ru": "The после by лишний: go by plane.",
+     "en": "The is extra after by: go by plane."
+    }
+   ],
+   "translation_ru": "— Как вы добираетесь на финал по League? — Мы всегда летаем на самолёте.",
+   "gloss": "League — League of Legends, компьютерная игра"
+  },
+  {
+   "theme": "a1-transport-prepositions",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "My brother comes to my place ___ train, and we play Rivals all night.",
+   "full": "My brother comes to my place by train, and we play Rivals all night.",
+   "options": [
+    {
+     "text": "by the",
+     "right": false,
+     "tag": "by-with-the",
+     "ru": "После by артикль не ставят: by train, а не by the train.",
+     "en": "By takes no article: by train, not by the train."
+    },
+    {
+     "text": "by",
+     "right": true,
+     "tag": null,
+     "ru": "Как приезжает — by train, без артикля.",
+     "en": "How he comes: by train, with no article."
+    },
+    {
+     "text": "on",
+     "right": false,
+     "tag": "on-with-car",
+     "ru": "«На поезде» — by train, а не on train: «на» тут не переводится как on.",
+     "en": "«На поезде» is by train, not on train: на is not on here."
+    }
+   ],
+   "translation_ru": "Брат приезжает ко мне на поезде, и мы всю ночь играем в Rivals.",
+   "gloss": "Rivals — Marvel Rivals, компьютерная игра"
+  },
+  {
+   "theme": "a1-transport-prepositions",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Where are Kira and Lev? The match starts in five minutes!",
+   "full": "Kira is in a taxi, and Lev is still on the bus.",
+   "options": [
+    {
+     "text": "Kira is in a taxi, and Lev is still on the bus.",
+     "right": true,
+     "tag": null,
+     "ru": "Где кто сейчас — in a taxi, on the bus: артикль нужен в обоих местах.",
+     "en": "Where each one is: in a taxi, on the bus, with an article both times."
+    },
+    {
+     "text": "Kira is in a taxi, and Lev is still on bus.",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Перед bus нужен the: Lev is still on the bus. В русском артикля нет, а в английском он нужен.",
+     "en": "Bus needs the: Lev is still on the bus. Russian has no article, but English needs one."
+    },
+    {
+     "text": "Kira is in taxi, and Lev is still on the bus.",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Перед taxi нужен a: Kira is in a taxi.",
+     "en": "Taxi needs a: Kira is in a taxi."
+    }
+   ],
+   "translation_ru": "— Где Кира и Лев? Матч начинается через пять минут! — Кира в такси, а Лев ещё в автобусе.",
    "gloss": null
   },
   {
@@ -1488,35 +1356,134 @@
   {
    "theme": "a1-transport-prepositions",
    "kind": "pick_reply",
-   "interest": "lol",
+   "interest": "general",
    "contrast": false,
-   "sentence": "Do you go to the League final every year?",
-   "full": "Yes! We always go by plane.",
+   "sentence": "How do you and Oleg get to work?",
+   "full": "He goes by car, but I go by bus.",
    "options": [
     {
-     "text": "Yes! We always go on plane.",
+     "text": "He goes on car, but I go by bus.",
      "right": false,
      "tag": "on-with-car",
-     "ru": "Летают «на самолёте», но по-английски это by plane, без on.",
-     "en": "Russian says «на самолёте», but English says by plane, with no on."
+     "ru": "Способ добраться — by car; on car повторяет русское «на машине» слово в слово.",
+     "en": "The way to travel is by car; on car copies Russian «на машине» word for word."
     },
     {
-     "text": "Yes! We always go by plane.",
+     "text": "He goes by car, but I go by bus.",
      "right": true,
      "tag": null,
-     "ru": "Как добираемся — by plane, без артикля.",
-     "en": "How we travel: by plane, no article."
+     "ru": "Как кто ездит — by car, by bus: после by артикля нет.",
+     "en": "How each one travels: by car, by bus, with no article after by."
     },
     {
-     "text": "Yes! We always go by the plane.",
+     "text": "He goes by car, but I go by the bus.",
      "right": false,
      "tag": "by-with-the",
-     "ru": "The после by лишний: go by plane.",
-     "en": "The is extra after by: go by plane."
+     "ru": "Как и by car, автобус идёт после by без the: by bus.",
+     "en": "Like by car, the bus comes after by with no the: by bus."
     }
    ],
-   "translation_ru": "— Ты ездишь на финал по League каждый год? — Да! Мы всегда летаем на самолёте.",
-   "gloss": "League — League of Legends, компьютерная игра"
+   "translation_ru": "— Как вы с Олегом добираетесь до работы? — Он ездит на машине, а я на автобусе.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-transport-prepositions",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Мои родители живут далеко, но каждое лето приезжают к нам на поезде»?",
+   "full": "My parents live far away, but they come to see us by train every summer.",
+   "options": [
+    {
+     "text": "My parents live far away, but they come to see us by train every summer.",
+     "right": true,
+     "tag": null,
+     "ru": "Как приезжают — by train: by и транспорт без артикля.",
+     "en": "How they come: by train, by and the transport with no article."
+    },
+    {
+     "text": "My parents live far away, but they come to see us by the train every summer.",
+     "right": false,
+     "tag": "by-with-the",
+     "ru": "После by the не ставят: by train.",
+     "en": "By takes no the: by train."
+    },
+    {
+     "text": "My parents live far away, but they come to see us on train every summer.",
+     "right": false,
+     "tag": "on-with-car",
+     "ru": "«На поезде» как способ — by train. On train повторяет русское «на».",
+     "en": "«На поезде» as a way to travel is by train. On train copies Russian на."
+    }
+   ],
+   "translation_ru": "Мои родители живут далеко, но каждое лето приезжают к нам на поезде.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-transport-prepositions",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Where are you? We're all here!",
+   "full": "I'm in a taxi! I never go by bus at night.",
+   "options": [
+    {
+     "text": "I'm in a taxi! I never go by the bus at night.",
+     "right": false,
+     "tag": "by-with-the",
+     "ru": "Как добираешься — by bus: после by артикль не ставят.",
+     "en": "How you travel is by bus: by takes no article."
+    },
+    {
+     "text": "I'm in a taxi! I never go by bus at night.",
+     "right": true,
+     "tag": null,
+     "ru": "Где я — in a taxi, с артиклем. Как езжу — by bus, без него.",
+     "en": "Where I am: in a taxi, with an article. How I travel: by bus, with none."
+    },
+    {
+     "text": "I'm in taxi! I never go by bus at night.",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Где ты сейчас — in a taxi: перед taxi нужен артикль.",
+     "en": "Where you are now is in a taxi: taxi needs an article."
+    }
+   ],
+   "translation_ru": "— Ты где? Мы все уже здесь! — Я в такси! Ночью я никогда не езжу на автобусе.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-transport-prepositions",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "I usually go to work ___ car. Is there parking here?",
+   "full": "I usually go to work by car. Is there parking here?",
+   "options": [
+    {
+     "text": "on",
+     "right": false,
+     "tag": "on-with-car",
+     "ru": "«На машине» как способ — by car. On car так не говорят.",
+     "en": "«На машине» as a way to travel is by car. English does not say on car."
+    },
+    {
+     "text": "by my",
+     "right": false,
+     "tag": "by-with-the",
+     "ru": "Даже если машина своя, после by нет my: by car.",
+     "en": "Even when it is your own car, by takes no my: by car."
+    },
+    {
+     "text": "by",
+     "right": true,
+     "tag": null,
+     "ru": "Как добираешься — by car: после by ни артикля, ни my.",
+     "en": "How you travel: by car, with no article and no my after by."
+    }
+   ],
+   "translation_ru": "Обычно я езжу на работу на машине. Здесь есть парковка?",
+   "gloss": null
   },
   {
    "theme": "a1-transport-prepositions",
@@ -1524,64 +1491,97 @@
    "interest": "overwatch",
    "contrast": false,
    "sentence": "Can you come to my place for Overwatch night?",
-   "full": "Sure! I can come by bus after work.",
+   "full": "Sure! I can come by taxi after work.",
    "options": [
     {
-     "text": "Sure! I can come by bus after work.",
+     "text": "Sure! I can come by taxi after work.",
      "right": true,
      "tag": null,
-     "ru": "Как приеду — by bus: после by без the.",
-     "en": "How I come: by bus, with no the after by."
+     "ru": "Как приеду — by taxi: после by без артикля.",
+     "en": "How I come: by taxi, with no article after by."
     },
     {
-     "text": "Sure! I can come on bus after work.",
+     "text": "Sure! I can come on taxi after work.",
      "right": false,
      "tag": "on-with-car",
-     "ru": "On bus — это русское «на автобусе», а по-английски приезжают by bus.",
-     "en": "On bus is Russian «на автобусе»; in English you come by bus."
+     "ru": "On taxi — это русское «на такси», а по-английски приезжают by taxi.",
+     "en": "On taxi is Russian «на такси»; in English you come by taxi."
     },
     {
-     "text": "Sure! I can come by the bus after work.",
+     "text": "Sure! I can come by a taxi after work.",
      "right": false,
      "tag": "by-with-the",
-     "ru": "Между by и bus ничего не стоит: come by bus.",
-     "en": "Nothing stands between by and bus: come by bus."
+     "ru": "Между by и taxi ничего не стоит: come by taxi.",
+     "en": "Nothing stands between by and taxi: come by taxi."
     }
    ],
-   "translation_ru": "— Придёшь ко мне на вечер Overwatch? — Конечно! Приеду на автобусе после работы.",
+   "translation_ru": "— Придёшь ко мне на вечер Overwatch? — Конечно! Приеду на такси после работы.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-transport-prepositions",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Тимур всегда ездит в Москву на поезде. Он не может сидеть в машине десять часов»?",
+   "full": "Timur always goes to Moscow by train. He can't sit in the car for ten hours.",
+   "options": [
+    {
+     "text": "Timur always goes to Moscow by the train. He can't sit in the car for ten hours.",
+     "right": false,
+     "tag": "by-with-the",
+     "ru": "The ставят в in the car, а после by — нет: goes by train.",
+     "en": "The goes in in the car, but not after by: goes by train."
+    },
+    {
+     "text": "Timur always goes to Moscow by train. He can't sit in the car for ten hours.",
+     "right": true,
+     "tag": null,
+     "ru": "Как ездит — by train, без артикля. Где сидеть — in the car, с the.",
+     "en": "How he travels: by train, no article. Where he sits: in the car, with the."
+    },
+    {
+     "text": "Timur always goes to Moscow by train. He can't sit in car for ten hours.",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Где сидеть — in the car: в английском перед car нужен артикль.",
+     "en": "Where to sit is in the car: English needs an article before car."
+    }
+   ],
+   "translation_ru": "Тимур всегда ездит в Москву на поезде. Он не может сидеть в машине десять часов.",
    "gloss": null
   },
   {
    "theme": "a1-transport-prepositions",
    "kind": "pick_reply",
-   "interest": "interviews",
+   "interest": "chatting",
    "contrast": false,
-   "sentence": "Our office is outside the city. Is that OK?",
-   "full": "Yes, I can come by train. It's only twenty minutes on the train.",
+   "sentence": "Another new umbrella?",
+   "full": "Yes! I go to work by bus, and I always leave them on the bus.",
    "options": [
     {
-     "text": "Yes, I can come on train. It's only twenty minutes on the train.",
+     "text": "Yes! I go to work by the bus, and I always leave them on the bus.",
      "right": false,
-     "tag": "on-with-car",
-     "ru": "On ставят в on the train, где ты едешь, а способ — by train.",
-     "en": "On belongs in on the train, where you sit; the way to travel is by train."
+     "tag": "by-with-the",
+     "ru": "В on the bus the нужен, а после by — нет: go to work by bus.",
+     "en": "On the bus has the, but by does not take it: go to work by bus."
     },
     {
-     "text": "Yes, I can come by train. It's only twenty minutes on train.",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Сколько ехать в поезде — on the train: перед train нужен the.",
-     "en": "Time spent on the train needs the: on the train."
-    },
-    {
-     "text": "Yes, I can come by train. It's only twenty minutes on the train.",
+     "text": "Yes! I go to work by bus, and I always leave them on the bus.",
      "right": true,
      "tag": null,
-     "ru": "Как добираться — by train, без артикля. Где сидишь — on the train, с the.",
-     "en": "How to travel: by train, no article. Where you sit: on the train, with the."
+     "ru": "Как езжу — by bus, без артикля. Где оставляю зонты — on the bus, с the.",
+     "en": "How I travel: by bus, no article. Where I leave them: on the bus, with the."
+    },
+    {
+     "text": "Yes! I go to work by bus, and I always leave them on bus.",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Где остаются зонты — on the bus: перед bus нужен the.",
+     "en": "Where the umbrellas stay: on the bus, bus needs the."
     }
    ],
-   "translation_ru": "— Наш офис за городом. Это нормально? — Да, я могу ездить на поезде. Это всего двадцать минут на поезде.",
+   "translation_ru": "— Опять новый зонт? — Ага! Я езжу на работу на автобусе и всё время забываю их в автобусе.",
    "gloss": null
   }
  ],
