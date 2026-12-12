@@ -45,7 +45,7 @@
      "text": "don't think so",
      "right": true,
      "tag": null,
-     "ru": "«Думаю, нет» по-английски обычно I don't think so: not встаёт к think, а в конце остаётся so.",
+     "ru": "«Думаю, нет» по-английски обычно I don't think so: отрицание ставят при think, а в конце остаётся so.",
      "en": "«Думаю, нет» is usually I don't think so in English: the not goes with think, and so ends the reply."
     },
     {
@@ -500,29 +500,29 @@
    "kind": "pick_reply",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Will Dr Ivanova be here tomorrow?",
-   "full": "I think so. She usually works on Tuesdays.",
+   "sentence": "Is Dr Belova on holiday? Will she be back next week?",
+   "full": "I'm afraid so. I think so.",
    "options": [
     {
-     "text": "I think so. She usually works on Tuesdays.",
-     "right": true,
-     "tag": null,
-     "ru": "I think so — «думаю, да»: so заменяет «она будет здесь завтра», а вторая фраза объясняет почему.",
-     "en": "I think so means «I think she will»: so stands for «she will be here tomorrow», and the next sentence says why."
-    },
-    {
-     "text": "I think yes. She usually works on Tuesdays.",
+     "text": "I'm afraid yes. I think so.",
      "right": false,
      "tag": "yes-for-so",
-     "ru": "Русское «да» здесь передают не yes, а so: I think so.",
-     "en": "Russian «да» here is not yes in English but so: I think so."
+     "ru": "После I'm afraid «да» передают словом so, а не yes: I'm afraid so. Вторая часть верная.",
+     "en": "After I'm afraid, English says so, not yes: I'm afraid so. The second part is right."
     },
     {
-     "text": "I think. She usually works on Tuesdays.",
+     "text": "I'm afraid so. I think.",
      "right": false,
      "tag": "so-dropped",
-     "ru": "Think без so в ответе не стоит: I think so. So заменяет всю мысль.",
-     "en": "Think does not stand in a reply without so: I think so. So stands for the whole idea."
+     "ru": "Вторая часть обрывается: think в ответе нужно so, I think so. Первая часть верная.",
+     "en": "The second part is cut off: think in a reply needs so, I think so. The first part is right."
+    },
+    {
+     "text": "I'm afraid so. I think so.",
+     "right": true,
+     "tag": null,
+     "ru": "I'm afraid so — «к сожалению, да», она в отпуске; I think so — «думаю, вернётся».",
+     "en": "I'm afraid so means «sadly, yes», she is on holiday; I think so means «I think she will be back»."
     }
    ],
    "translation_ru": null,
@@ -761,32 +761,32 @@
   },
   {
    "theme": "a2-short-replies",
-   "kind": "pick_sentence",
+   "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Не думаю. Он сейчас в Казани»?",
-   "full": "I don't think so. He's in Kazan now.",
+   "sentence": "Is the pool open today? Will it open tomorrow?",
+   "full": "I'm afraid not. I hope so!",
    "options": [
     {
-     "text": "I think no. He's in Kazan now.",
+     "text": "I'm afraid no. I hope so!",
      "right": false,
      "tag": "yes-for-so",
-     "ru": "Think no — по образцу «думаю, нет», но no после think не ставят. «Не думаю» — I don't think so.",
-     "en": "Think no follows «думаю, нет», but no does not go after think. «Не думаю» is I don't think so."
+     "ru": "«Боюсь, что нет» — I'm afraid not: после I'm afraid ставят not, а не no.",
+     "en": "«Боюсь, что нет» is I'm afraid not: I'm afraid takes not, never no."
     },
     {
-     "text": "I don't think so. He's in Kazan now.",
+     "text": "I'm afraid not. I hope so!",
      "right": true,
      "tag": null,
-     "ru": "«Не думаю» — I don't think so: в английском ответе после don't think нужно so.",
-     "en": "«Не думаю» is I don't think so: in an English reply, don't think needs so."
+     "ru": "Сегодня бассейн закрыт — I'm afraid not («боюсь, что нет»), а про завтра — I hope so («надеюсь, что да»).",
+     "en": "It is closed today, so I'm afraid not, «боюсь, что нет»; about tomorrow, I hope so, «надеюсь, что да»."
     },
     {
-     "text": "I don't think. He's in Kazan now.",
+     "text": "I'm afraid not. I hope!",
      "right": false,
      "tag": "so-dropped",
-     "ru": "«Не думаю» по словам — I don't think, но английскому ответу не хватает so: I don't think so.",
-     "en": "Word for word, «не думаю» is I don't think, but the English reply lacks so: I don't think so."
+     "ru": "Hope в конце ответа без so не стоит: I hope so. Первая часть, I'm afraid not, верная.",
+     "en": "Hope does not end a reply without so: I hope so. The first part, I'm afraid not, is right."
     }
    ],
    "translation_ru": null,
@@ -1230,11 +1230,11 @@
    "full": "This bag is a bit more expensive, but it's much nicer.",
    "options": [
     {
-     "text": "This bag is very more expensive, but it's much nicer.",
+     "text": "This bag is a bit more expensive, but it's very nicer.",
      "right": false,
      "tag": "very-comparative",
-     "ru": "Very перед more expensive не ставят, да и значит оно не «немного». «Немного дороже» — a bit more expensive.",
-     "en": "Very does not go before more expensive, and it does not mean «немного» anyway. Say a bit more expensive."
+     "ru": "Very перед nicer не ставят, как по-русски не говорят «очень красивее». «Гораздо красивее» — much nicer.",
+     "en": "Very does not go before nicer, just as Russian has no «очень красивее». «Гораздо красивее» is much nicer."
     },
     {
      "text": "This bag is a bit more expensive, but it's much nicer.",
@@ -1325,29 +1325,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Мой сын уже чуть-чуть выше меня»?",
-   "full": "My son is already slightly taller than me.",
+   "sentence": "Как сказать: «Мой сын уже намного выше меня»?",
+   "full": "My son is already a lot taller than me.",
    "options": [
     {
-     "text": "My son is already slightly more taller than me.",
+     "text": "My son is already a lot more taller than me.",
      "right": false,
      "tag": "more-er",
-     "ru": "Taller уже сравнение (tall + -er), more к нему не добавляют.",
-     "en": "Taller is already a comparative (tall + -er), so more is not added."
+     "ru": "Taller уже сравнение (tall + -er), more к нему не добавляют: a lot taller.",
+     "en": "Taller is already a comparative (tall + -er), so more is not added: a lot taller."
     },
     {
      "text": "My son is already very taller than me.",
      "right": false,
      "tag": "very-comparative",
-     "ru": "Very перед taller не ставят, и «чуть-чуть» оно не значит. Нужно slightly taller.",
-     "en": "Very does not go before taller, and it does not mean «чуть-чуть» anyway. Say slightly taller."
+     "ru": "Very перед taller не ставят, как по-русски не говорят «очень выше». «Намного выше» — a lot taller.",
+     "en": "Very does not go before taller, just as Russian has no «очень выше». «Намного выше» is a lot taller."
     },
     {
-     "text": "My son is already slightly taller than me.",
+     "text": "My son is already a lot taller than me.",
      "right": true,
      "tag": null,
-     "ru": "«Чуть-чуть выше» — slightly taller: slightly смягчает сравнение taller.",
-     "en": "«Чуть-чуть выше» is slightly taller: slightly softens taller."
+     "ru": "«Намного выше» — a lot taller: a lot без of усиливает сравнение taller.",
+     "en": "«Намного выше» is a lot taller: a lot, with no of, makes taller stronger."
     }
    ],
    "translation_ru": null,
