@@ -137,32 +137,32 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "\"Were the tickets expensive?\" \"No, they ___. Just ten euros each.\"",
-   "full": "\"Were the tickets expensive?\" \"No, they weren't. Just ten euros each.\"",
+   "sentence": "My parents ___ here last weekend, so the flat is very clean now.",
+   "full": "My parents were here last weekend, so the flat is very clean now.",
    "options": [
     {
-     "text": "weren't",
+     "text": "are",
+     "right": false,
+     "tag": "is-for-was",
+     "ru": "Last weekend — это прошлое, а are — настоящее время. О прошлом говорят с were: My parents were here.",
+     "en": "Last weekend is the past, and are is the present. For the past, use were: My parents were here."
+    },
+    {
+     "text": "were",
      "right": true,
      "tag": null,
-     "ru": "Tickets — это they, поэтому were. Вопрос был с were, и краткий ответ тоже с ним: No, they weren't.",
-     "en": "Tickets are they, so it is were. The question has were, and so does the short answer: No, they weren't."
+     "ru": "My parents — они, they, а last weekend — прошлое, поэтому were: родители были здесь на выходных.",
+     "en": "My parents are they, and last weekend is the past, so it is were: they were here last weekend."
     },
     {
-     "text": "wasn't",
+     "text": "was",
      "right": false,
      "tag": "was-for-were",
-     "ru": "После they нужен were, а не was: билетов несколько. No, they weren't.",
-     "en": "They takes were, not was: there are several tickets. No, they weren't."
-    },
-    {
-     "text": "didn't",
-     "right": false,
-     "tag": "did-with-was",
-     "ru": "Didn't отвечает на вопрос с did, а здесь вопрос с were. Нужно No, they weren't.",
-     "en": "Didn't answers a question with did, but this question has were. Say: No, they weren't."
+     "ru": "Parents — двое, they, а после they нужен were, а не was: My parents were here.",
+     "en": "Parents are two people, they, and they takes were, not was: My parents were here."
     }
    ],
-   "translation_ru": "— Билеты были дорогие? — Нет. Всего десять евро за штуку.",
+   "translation_ru": "Мои родители были у нас в прошлые выходные, поэтому в квартире сейчас очень чисто.",
    "gloss": null
   },
   {
@@ -269,32 +269,32 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": true,
-   "sentence": "Как сказать: «Извините, нас вчера не было дома»?",
-   "full": "Sorry, we weren't at home yesterday.",
+   "sentence": "Как сказать: «Вчера дети весь день были дома. Было очень холодно»?",
+   "full": "The kids were at home all day yesterday. It was very cold.",
    "options": [
     {
-     "text": "Sorry, we weren't at home yesterday.",
+     "text": "The kids are at home all day yesterday. It was very cold.",
+     "right": false,
+     "tag": "is-for-was",
+     "ru": "Yesterday — прошлое, а are — настоящее время. «Дети были» — the kids were.",
+     "en": "Yesterday is the past, and are is the present. «Дети были» is the kids were."
+    },
+    {
+     "text": "The kids were at home all day yesterday. It was very cold.",
      "right": true,
      "tag": null,
-     "ru": "«Нас не было» — это we weren't: после we нужен were, и отрицание строят без did.",
-     "en": "«Нас не было» is we weren't: we takes were, and the negative needs no did."
+     "ru": "The kids — они, they, а речь о вчерашнем дне, поэтому were: The kids were at home.",
+     "en": "The kids are they, and it is about yesterday, so it is were: The kids were at home."
     },
     {
-     "text": "Sorry, we didn't were at home yesterday.",
-     "right": false,
-     "tag": "did-with-was",
-     "ru": "Did с were не ставят: прошлое уже показывает were. Отрицание — просто weren't.",
-     "en": "Did does not go with were: were already shows the past. The negative is just weren't."
-    },
-    {
-     "text": "Sorry, we wasn't at home yesterday.",
+     "text": "The kids was at home all day yesterday. It was very cold.",
      "right": false,
      "tag": "was-for-were",
-     "ru": "После we нужен were, а не was. Was ставят после I, he, she, it: we weren't.",
-     "en": "We takes were, not was. Was goes after I, he, she and it: we weren't."
+     "ru": "Kids — множественное число, а was ставят только после I, he, she, it. Нужно the kids were.",
+     "en": "Kids is plural, and was is only for I, he, she and it. Say: the kids were."
     }
    ],
-   "translation_ru": "Извините, нас вчера не было дома.",
+   "translation_ru": "Вчера дети весь день были дома. Было очень холодно.",
    "gloss": null
   },
   {
@@ -365,35 +365,35 @@
   },
   {
    "theme": "a1-was-were",
-   "kind": "pick_sentence",
+   "kind": "fill_gap",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Подруга пишет: «Were you two at Vika's party?» Как ответить: «Нет, не были. Малыш болел»?",
-   "full": "No, we weren't. The baby was sick.",
+   "sentence": "Sorry, we ___ at my grandma's last night, and she has no Wi-Fi.",
+   "full": "Sorry, we were at my grandma's last night, and she has no Wi-Fi.",
    "options": [
     {
-     "text": "No, we wasn't. The baby was sick.",
-     "right": false,
-     "tag": "was-for-were",
-     "ru": "После we нужен were: we — это несколько человек. No, we weren't.",
-     "en": "We takes were: we means more than one person. No, we weren't."
-    },
-    {
-     "text": "No, we didn't. The baby was sick.",
-     "right": false,
-     "tag": "did-with-was",
-     "ru": "Вопрос начинается с were, а не с did, поэтому и ответ с were: No, we weren't.",
-     "en": "The question starts with were, not did, so the answer takes were too: No, we weren't."
-    },
-    {
-     "text": "No, we weren't. The baby was sick.",
+     "text": "were",
      "right": true,
      "tag": null,
-     "ru": "You two — вы вдвоём, и отвечаешь ты за двоих, с we. После we нужен were: No, we weren't.",
-     "en": "You two means two people, so you answer with we, and we takes were: No, we weren't."
+     "ru": "We — несколько человек, а last night — прошлое, поэтому were: we were at my grandma's.",
+     "en": "We is more than one person, and last night is the past, so it is were: we were at my grandma's."
+    },
+    {
+     "text": "are",
+     "right": false,
+     "tag": "is-for-was",
+     "ru": "Are — настоящее время, а last night — вчерашний вечер, прошлое. Нужно were.",
+     "en": "Are is the present, but last night is the past. It needs were."
+    },
+    {
+     "text": "was",
+     "right": false,
+     "tag": "was-for-were",
+     "ru": "После we нужен were, а не was: was ставят только после I, he, she, it.",
+     "en": "We takes were, not was: was is only for I, he, she and it."
     }
    ],
-   "translation_ru": "Нет, не были. Малыш болел.",
+   "translation_ru": "Извини, мы вчера вечером были у бабушки, а у неё нет вайфая.",
    "gloss": null
   },
   {
@@ -467,7 +467,7 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "I'm finally home! The queue at the post office was so long.",
+   "sentence": "Sorry I'm late! The queue at the post office was so long.",
    "full": "Oh no! How long were you there?",
    "options": [
     {
@@ -492,7 +492,7 @@
      "en": "You always takes were, even when you ask one person: How long were you there?"
     }
    ],
-   "translation_ru": "— Наконец-то я дома! Очередь на почте была такая длинная. — Ох! И сколько ты там пробыл?",
+   "translation_ru": "— Прости, что опоздал! Очередь на почте была такая длинная. — Ох! И сколько ты там пробыл?",
    "gloss": "queue — очередь"
   },
   {
@@ -563,35 +563,35 @@
   },
   {
    "theme": "a1-was-were",
-   "kind": "pick_reply",
+   "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "We're back from Spain!",
-   "full": "Welcome back! Were the kids OK on the plane?",
+   "sentence": "The weather ___ so nice yesterday! Today it's raining again.",
+   "full": "The weather was so nice yesterday! Today it's raining again.",
    "options": [
     {
-     "text": "Welcome back! Did the kids were OK on the plane?",
-     "right": false,
-     "tag": "did-with-was",
-     "ru": "Вопрос с were не строят через did: прошлое уже есть в were. Were the kids OK on the plane?",
-     "en": "A question with were is not made with did: were already shows the past. Were the kids OK on the plane?"
-    },
-    {
-     "text": "Welcome back! Were the kids OK on the plane?",
+     "text": "was",
      "right": true,
      "tag": null,
-     "ru": "The kids — это they, поэтому were. Для вопроса were просто ставят в начало, без did.",
-     "en": "The kids are they, so it takes were. For the question, were simply goes first, with no did."
+     "ru": "The weather — это it, а yesterday — прошлое, поэтому was: The weather was so nice.",
+     "en": "The weather is it, and yesterday is the past, so it is was: The weather was so nice."
     },
     {
-     "text": "Welcome back! Was the kids OK on the plane?",
+     "text": "is",
      "right": false,
-     "tag": "was-for-were",
-     "ru": "Kids — множественное число, это they, а после they нужен were: Were the kids OK?",
-     "en": "Kids is plural, they, and they takes were: Were the kids OK?"
+     "tag": "is-for-was",
+     "ru": "Is — настоящее время, а yesterday — вчера. О вчерашней погоде говорят с was.",
+     "en": "Is is the present, but yesterday is the past. Yesterday's weather takes was."
+    },
+    {
+     "text": "were",
+     "right": false,
+     "tag": "were-for-was",
+     "ru": "Weather — одно слово, это it, и после него нужен was, а не were.",
+     "en": "Weather is one thing, it, and it takes was, not were."
     }
    ],
-   "translation_ru": "— Мы вернулись из Испании! — С возвращением! Дети нормально перенесли полёт?",
+   "translation_ru": "Вчера была такая хорошая погода! А сегодня опять дождь.",
    "gloss": null
   },
   {
@@ -666,31 +666,31 @@
    "interest": "general",
    "contrast": false,
    "sentence": "Good to see you at work again! How are you?",
-   "full": "Much better, thanks. I wasn't well last week.",
+   "full": "Much better, thanks. I was sick last week.",
    "options": [
     {
-     "text": "Much better, thanks. I wasn't well last week.",
+     "text": "Much better, thanks. I was sick last week.",
      "right": true,
      "tag": null,
-     "ru": "После I нужен was, а отрицание — просто wasn't, без did: I wasn't well.",
-     "en": "I takes was, and the negative is just wasn't, with no did: I wasn't well."
+     "ru": "После I нужен was, а last week — прошлое: I was sick last week.",
+     "en": "I takes was, and last week is the past: I was sick last week."
     },
     {
-     "text": "Much better, thanks. I didn't was well last week.",
+     "text": "Much better, thanks. I am sick last week.",
      "right": false,
-     "tag": "did-with-was",
-     "ru": "Did с was не ставят: чтобы сказать «не был», к was добавляют not: I wasn't well.",
-     "en": "Did does not go with was: to make it negative, add not to was: I wasn't well."
+     "tag": "is-for-was",
+     "ru": "Am — настоящее время, а болел ты на прошлой неделе. О прошлом говорят с was: I was sick.",
+     "en": "Am is the present, but you were sick last week. For the past, use was: I was sick."
     },
     {
-     "text": "Much better, thanks. I weren't well last week.",
+     "text": "Much better, thanks. I were sick last week.",
      "right": false,
      "tag": "were-for-was",
-     "ru": "После I нужен was: I wasn't well. Were ставят после you, we, they.",
-     "en": "I takes was: I wasn't well. Were goes after you, we and they."
+     "ru": "После I нужен was, а не were: I was sick. Were — для you, we, they.",
+     "en": "I takes was, not were: I was sick. Were is for you, we and they."
     }
    ],
-   "translation_ru": "— Рад снова видеть тебя на работе! Как ты? — Намного лучше, спасибо. На прошлой неделе мне было нехорошо.",
+   "translation_ru": "— Рад снова видеть тебя на работе! Как ты? — Намного лучше, спасибо. На прошлой неделе я болел.",
    "gloss": null
   },
   {
@@ -867,11 +867,11 @@
    "full": "Meet my niece Sonya! She was born last week.",
    "options": [
     {
-     "text": "born",
+     "text": "were born",
      "right": false,
-     "tag": "born-no-be",
-     "ru": "Перед born нужен was: She was born last week. По-русски «родилась» — одно слово, а в английском два.",
-     "en": "Born needs was before it: She was born last week. Russian uses one word here, English needs two."
+     "tag": "were-for-was",
+     "ru": "Were born ставят после we, you, they. Соня — одна, she, поэтому was born.",
+     "en": "Were born goes after we, you and they. Sonya is one person, she, so it is was born."
     },
     {
      "text": "is born",
@@ -1050,7 +1050,7 @@
      "right": false,
      "tag": "am-born",
      "ru": "Is — настоящее время. Котёнок уже родился, поэтому нужен was: When was he born?",
-     "en": "Is is the present. The kitten is already born, so it takes was: When was he born?"
+     "en": "Is is the present, but the kitten's birth is in the past, so it takes was: When was he born?"
     }
    ],
    "translation_ru": "Какой милый у тебя котёнок! Когда он родился?",
@@ -1079,15 +1079,15 @@
      "en": "Timur is he, and 2012 is in the past, so it is was born."
     },
     {
-     "text": "born",
+     "text": "were born",
      "right": false,
-     "tag": "born-no-be",
-     "ru": "Перед born нужен was: Timur was born. «Родился» по-английски — два слова, а не одно.",
-     "en": "Born needs was before it: Timur was born. «Родился» is two words in English, not one."
+     "tag": "were-for-was",
+     "ru": "Тимур — один человек, he, а were born — для we, you, they. Нужно was born.",
+     "en": "Timur is one person, he, and were born is for we, you and they. It needs was born."
     }
    ],
    "translation_ru": "Тимур родился в 2012 году, но он так круто играет за Мэджик!",
-   "gloss": null
+   "gloss": "Magik — Мэджик, героиня в игре Marvel Rivals"
   },
   {
    "theme": "a1-was-born",
@@ -1237,11 +1237,11 @@
      "en": "Your birth is in the past, so it is I was born; where you live is now: I live."
     },
     {
-     "text": "Well, I am born in Tula, but I live in Moscow now.",
+     "text": "Well, I were born in Tula, but I live in Moscow now.",
      "right": false,
-     "tag": "am-born",
-     "ru": "I am born звучит как настоящее время. О рождении говорят в прошедшем: I was born in Tula.",
-     "en": "I am born sounds like the present. You talk about your birth in the past: I was born in Tula."
+     "tag": "were-for-was",
+     "ru": "После I нужен was born, а не were born: were — для you, we, they.",
+     "en": "I takes was born, not were born: were is for you, we and they."
     },
     {
      "text": "Well, I born in Tula, but I live in Moscow now.",
@@ -1457,32 +1457,32 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "My parents aren't from Moscow.",
-   "full": "Oh, really? Where were they born?",
+   "sentence": "My mum isn't from Russia.",
+   "full": "Oh, really? Where was she born?",
    "options": [
     {
-     "text": "Oh, really? Where did they born?",
+     "text": "Oh, really? Where is she born?",
      "right": false,
-     "tag": "did-for-were-born",
-     "ru": "«Где они родились?» похоже на обычный вопрос о прошлом, но с born нужен were, а не did.",
-     "en": "«Где они родились?» looks like an ordinary past question, but born takes were, not did."
+     "tag": "am-born",
+     "ru": "Is — настоящее время, а мама уже родилась, это прошлое. Нужно Where was she born?",
+     "en": "Is is the present, but her birth is in the past. Say: Where was she born?"
     },
     {
-     "text": "Oh, really? Where were they born?",
+     "text": "Oh, really? Where was she born?",
      "right": true,
      "tag": null,
-     "ru": "They — родители, поэтому were: Where were they born?",
-     "en": "They means the parents, so it is were: Where were they born?"
+     "ru": "Мама — she, и родилась она в прошлом, поэтому was: Where was she born?",
+     "en": "Your mum is she, and her birth is in the past, so it is was: Where was she born?"
     },
     {
-     "text": "Oh, really? Where was they born?",
+     "text": "Oh, really? Where did she born?",
      "right": false,
-     "tag": "was-for-were",
-     "ru": "После they нужен were, а не was: Where were they born?",
-     "en": "They takes were, not was: Where were they born?"
+     "tag": "did-for-were-born",
+     "ru": "«Где она родилась?» похоже на обычный вопрос с did, но с born did не ставят: Where was she born?",
+     "en": "«Где она родилась?» looks like an ordinary question with did, but born never takes did: Where was she born?"
     }
    ],
-   "translation_ru": "— Мои родители не из Москвы. — Правда? А где они родились?",
+   "translation_ru": "— Моя мама не из России. — Правда? А где она родилась?",
    "gloss": null
   },
   {
@@ -1491,31 +1491,31 @@
    "interest": "general",
    "contrast": false,
    "sentence": "Look, this is my grandpa at twenty!",
-   "full": "He looks just like you! When was he born?",
+   "full": "He looks just like you! Was he born in Moscow?",
    "options": [
     {
-     "text": "He looks just like you! When was he born?",
-     "right": true,
-     "tag": null,
-     "ru": "Дедушка — he, и родился он в прошлом, поэтому was: When was he born?",
-     "en": "Grandpa is he, and his birth is in the past, so it is was: When was he born?"
-    },
-    {
-     "text": "He looks just like you! When is he born?",
+     "text": "He looks just like you! Were he born in Moscow?",
      "right": false,
-     "tag": "am-born",
-     "ru": "Is born — настоящее время, а дедушка родился давно. Нужно When was he born?",
-     "en": "Is born is the present, but grandpa was born long ago. Say: When was he born?"
+     "tag": "were-for-was",
+     "ru": "После he нужен was, а не were: Was he born in Moscow? Were — для you, we, they.",
+     "en": "He takes was, not were: Was he born in Moscow? Were is for you, we and they."
     },
     {
-     "text": "He looks just like you! When did he born?",
+     "text": "He looks just like you! Did he born in Moscow?",
      "right": false,
      "tag": "did-for-were-born",
-     "ru": "Born не идёт с did: о рождении спрашивают через was. When was he born?",
-     "en": "Born does not go with did: you ask about birth with was. When was he born?"
+     "ru": "Вопрос о рождении не строят через did: born идёт после was. Was he born in Moscow?",
+     "en": "A question about birth is not made with did: born comes after was. Was he born in Moscow?"
+    },
+    {
+     "text": "He looks just like you! Was he born in Moscow?",
+     "right": true,
+     "tag": null,
+     "ru": "Дедушка — he, поэтому was. Для вопроса was ставят в начало: Was he born in Moscow?",
+     "en": "Grandpa is he, so it is was. For the question, was goes first: Was he born in Moscow?"
     }
    ],
-   "translation_ru": "— Смотри, это мой дедушка в двадцать лет! — Он так похож на тебя! А когда он родился?",
+   "translation_ru": "— Смотри, это мой дедушка в двадцать лет! — Он так похож на тебя! Он родился в Москве?",
    "gloss": null
   },
   {
@@ -1527,11 +1527,11 @@
    "full": "No way! Who was born first?",
    "options": [
     {
-     "text": "No way! Who did born first?",
+     "text": "No way! Who born first?",
      "right": false,
-     "tag": "did-for-were-born",
-     "ru": "Did с born не ставят: «родился» — это was born. Who was born first?",
-     "en": "Did does not go with born: «родился» is was born. Who was born first?"
+     "tag": "born-no-be",
+     "ru": "Пропущен was: «родился» по-английски — два слова, was born. Who was born first?",
+     "en": "Was is missing: «родился» is two words in English, was born. Who was born first?"
     },
     {
      "text": "No way! Who was born first?",
@@ -1556,32 +1556,32 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "The new family next door speaks Finnish.",
-   "full": "Interesting! Were they born in Finland?",
+   "sentence": "Why does the new family next door speak Finnish?",
+   "full": "They were born in Finland. They're very nice!",
    "options": [
     {
-     "text": "Interesting! Was they born in Finland?",
+     "text": "They was born in Finland. They're very nice!",
      "right": false,
      "tag": "was-for-were",
-     "ru": "После they нужен were, а не was: Were they born in Finland?",
-     "en": "They takes were, not was: Were they born in Finland?"
+     "ru": "После they нужен were, а не was: They were born in Finland.",
+     "en": "They takes were, not was: They were born in Finland."
     },
     {
-     "text": "Interesting! Did they born in Finland?",
+     "text": "They born in Finland. They're very nice!",
      "right": false,
-     "tag": "did-for-were-born",
-     "ru": "Вопрос о рождении строят через were, а не did: Were they born in Finland?",
-     "en": "A question about birth takes were, not did: Were they born in Finland?"
+     "tag": "born-no-be",
+     "ru": "Пропущен were: «они родились» — they were born, без were нельзя.",
+     "en": "Were is missing: «они родились» is they were born; you cannot drop were."
     },
     {
-     "text": "Interesting! Were they born in Finland?",
+     "text": "They were born in Finland. They're very nice!",
      "right": true,
      "tag": null,
-     "ru": "They — соседи, несколько человек, поэтому were: Were they born in Finland?",
-     "en": "They means the neighbours, more than one person, so it is were: Were they born in Finland?"
+     "ru": "They — соседи, несколько человек, поэтому were born: «они родились в Финляндии».",
+     "en": "They means the neighbours, more than one person, so it is were born."
     }
    ],
-   "translation_ru": "— Новые соседи говорят по-фински. — Интересно! Они родились в Финляндии?",
+   "translation_ru": "— Почему новые соседи говорят по-фински? — Они родились в Финляндии. Они очень милые!",
    "gloss": null
   }
  ],
