@@ -71,8 +71,8 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Our patients love Dr Lee because he always ___.",
-   "full": "Our patients love Dr Lee because he always listens to them.",
+   "sentence": "The patients love Dr Lee because he always ___.",
+   "full": "The patients love Dr Lee because he always listens to them.",
    "options": [
     {
      "text": "listens them",
@@ -96,7 +96,7 @@
      "en": "Listen takes to before its object, and after the preposition they becomes them: listens to them."
     }
    ],
-   "translation_ru": "Наши пациенты любят доктора Ли, потому что он всегда их выслушивает.",
+   "translation_ru": "Пациенты любят доктора Ли, потому что он всегда их выслушивает.",
    "gloss": null
   },
   {
@@ -104,8 +104,8 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Our dog is on my bed again. ___!",
-   "full": "Our dog is on my bed again. Look at him!",
+   "sentence": "The dog is on my bed again. ___!",
+   "full": "The dog is on my bed again. Look at him!",
    "options": [
     {
      "text": "Look on him",
@@ -129,7 +129,7 @@
      "en": "Look takes at, and after at it is him, not he: look at him."
     }
    ],
-   "translation_ru": "Наш пёс опять на моей кровати. Посмотри на него!",
+   "translation_ru": "Пёс опять на моей кровати. Посмотри на него!",
    "gloss": null
   },
   {
@@ -191,8 +191,8 @@
      "text": "listen to he",
      "right": false,
      "tag": "subject-for-object",
-     "ru": "He — для того, кто действует сам (He tells stories), а после предлога to нужно him.",
-     "en": "He is for the one who acts (He tells stories); after the preposition to it is him."
+     "ru": "He ставят на место подлежащего (He tells stories), а после предлога to нужно him.",
+     "en": "He stands as the subject (He tells stories); after the preposition to it is him."
     }
    ],
    "translation_ru": "Наш дедушка рассказывает отличные истории. Дети могут слушать его часами.",
@@ -218,7 +218,7 @@
      "right": false,
      "tag": "verb-preposition-dropped",
      "ru": "Без to нельзя: listen перед дополнением всегда берёт to, хотя по-русски «слушаю её».",
-     "en": "To cannot go: listen always takes to before an object, even though Russian says «слушаю её»."
+     "en": "To cannot be left out: listen always takes to before an object, even though Russian says «слушаю её»."
     },
     {
      "text": "listen to her",
@@ -236,8 +236,8 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "Our new laptops are here. ___!",
-   "full": "Our new laptops are here. Look at them!",
+   "sentence": "The new laptops are here. ___!",
+   "full": "The new laptops are here. Look at them!",
    "options": [
     {
      "text": "Look at them",
@@ -261,7 +261,7 @@
      "en": "They is a subject; after the preposition at you need them."
     }
    ],
-   "translation_ru": "Наши новые ноутбуки приехали. Посмотри на них!",
+   "translation_ru": "Новые ноутбуки приехали. Посмотри на них!",
    "gloss": null
   },
   {
@@ -434,32 +434,32 @@
    "kind": "pick_reply",
    "interest": "tech",
    "contrast": false,
-   "sentence": "The app doesn't start, and I don't know why.",
-   "full": "Ask Oleg for help. He knows this app well.",
+   "sentence": "My password doesn't work any more.",
+   "full": "Oleg is at lunch. Wait for him and ask for a new password.",
    "options": [
     {
-     "text": "Ask Oleg about help. He knows this app well.",
+     "text": "Oleg is at lunch. Wait for he and ask for a new password.",
      "right": false,
-     "tag": "calque-verb-preposition",
-     "ru": "«Попроси о помощи» — это не ask about: about нужен, чтобы спросить о чём-то, а просьба идёт с for.",
-     "en": "«Попроси о помощи» is not ask about: about is for questions on a topic, and a request takes for."
+     "tag": "subject-for-object",
+     "ru": "Wait for he путает формы: после предлога for нужно him, как в wait for him.",
+     "en": "Wait for he mixes up the forms: after the preposition for it is him, as in wait for him."
     },
     {
-     "text": "Ask Oleg for help. He knows this app well.",
+     "text": "Oleg is at lunch. Wait for him and ask for a new password.",
      "right": true,
      "tag": null,
-     "ru": "Перед Oleg, тем, кого просят, предлога нет, а перед help, тем, что просят, нужен for.",
-     "en": "No preposition before Oleg, the person asked, but help, the thing asked for, needs for."
+     "ru": "Ждут кого-то с for: wait for him; и то, что просят, тоже идёт после for: ask for a new password.",
+     "en": "You wait for someone: wait for him; and the thing asked for also comes after for: ask for a new password."
     },
     {
-     "text": "Ask Oleg help. He knows this app well.",
+     "text": "Oleg is at lunch. Wait for him and ask a new password.",
      "right": false,
      "tag": "verb-preposition-dropped",
-     "ru": "Перед help нужен for: просят что-то с ask for, ask Oleg for help.",
-     "en": "Help needs for before it: a request is ask for, so ask Oleg for help."
+     "ru": "Пропущен for перед a new password: по-русски «попроси новый пароль», а по-английски ask for.",
+     "en": "For is missing before a new password: Russian says «попроси новый пароль», but English says ask for."
     }
    ],
-   "translation_ru": "— Приложение не запускается, и я не знаю почему. — Попроси Олега о помощи. Он хорошо знает это приложение.",
+   "translation_ru": "— Мой пароль больше не работает. — Олег на обеде. Подожди его и попроси новый пароль.",
    "gloss": null
   },
   {
@@ -764,32 +764,32 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "This box is too heavy for me.",
-   "full": "For me too. Let's ask Dad for help.",
+   "sentence": "Do you want more coffee?",
+   "full": "No, look at the time! Let's ask for the bill.",
    "options": [
     {
-     "text": "For me too. Let's ask Dad for help.",
+     "text": "No, look at the time! Let's ask for the bill.",
      "right": true,
      "tag": null,
-     "ru": "Человека просят без предлога (ask Dad), а перед тем, что хотят получить, ставят for: for help.",
-     "en": "You ask a person directly (ask Dad) and put for before what you want: for help."
+     "ru": "На время смотрят с at: look at the time; а счёт просят с for: ask for the bill.",
+     "en": "You look at the time with at: look at the time; and you ask for the bill with for."
     },
     {
-     "text": "For me too. Let's ask Dad about help.",
+     "text": "No, look on the time! Let's ask for the bill.",
      "right": false,
      "tag": "calque-verb-preposition",
-     "ru": "Ask about значит «спросить о чём-то», а не «попросить о помощи»: нужно ask for help.",
-     "en": "Ask about means to ask a question on a topic, not to request help: say ask for help."
+     "ru": "«Посмотри на время» не переводят через on: с look нужен at, look at the time.",
+     "en": "«Посмотри на время» does not take on: look goes with at, look at the time."
     },
     {
-     "text": "For me too. Let's ask Dad help.",
+     "text": "No, look at the time! Let's ask the bill.",
      "right": false,
      "tag": "verb-preposition-dropped",
-     "ru": "Пропущен for перед help: просят что-то с ask for, ask Dad for help.",
-     "en": "For is missing before help: you ask for a thing, so ask Dad for help."
+     "ru": "Счёт просят с for: по-русски «попросим счёт» без предлога, а по-английски ask for the bill.",
+     "en": "The bill needs for: Russian «попросим счёт» has no preposition, but English says ask for the bill."
     }
    ],
-   "translation_ru": "— Эта коробка слишком тяжёлая для меня. — Для меня тоже. Давай попросим папу о помощи.",
+   "translation_ru": "— Хочешь ещё кофе? — Нет, посмотри на время! Давай попросим счёт.",
    "gloss": null
   },
   {
@@ -830,32 +830,32 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "The kids can ___ TV for an hour after dinner.",
-   "full": "The kids can watch TV for an hour after dinner.",
+   "sentence": "On Sundays, Dad ___ football from two till five.",
+   "full": "On Sundays, Dad watches football from two till five.",
    "options": [
     {
-     "text": "watch",
+     "text": "watches",
      "right": true,
      "tag": null,
-     "ru": "Watch TV — смотреть телевизор: передача идёт, и за ней следят.",
-     "en": "Watch TV: a show goes on, and you follow it."
+     "ru": "Матч идёт, и за ним следят: watch football. С Dad — watches.",
+     "en": "A match goes on and you follow it: watch football. With Dad it is watches."
     },
     {
-     "text": "see",
+     "text": "sees",
      "right": false,
      "tag": "see-for-watch",
-     "ru": "See TV не говорят: see — «увидеть, заметить», а телевизор смотрят — watch.",
-     "en": "People do not say see TV: see is to notice something, and TV is watch."
+     "ru": "See — «увидеть»; три часа следить за игрой, с двух до пяти, — это watch, а не see.",
+     "en": "See is to catch sight of something; following a game from two till five is watch, not see."
     },
     {
-     "text": "look",
+     "text": "looks",
      "right": false,
      "tag": "look-for-watch",
-     "ru": "Look — направить взгляд, а не смотреть передачу: смотреть телевизор — watch TV.",
-     "en": "Look is turning your eyes to something, not following a show: TV takes watch."
+     "ru": "Look — направить взгляд, а футбол смотрят, следят за игрой: watches football.",
+     "en": "Look is turning your eyes; football is something you follow: watches football."
     }
    ],
-   "translation_ru": "Дети могут смотреть телевизор час после ужина.",
+   "translation_ru": "По воскресеньям папа смотрит футбол с двух до пяти.",
    "gloss": null
   },
   {
@@ -929,8 +929,8 @@
    "kind": "fill_gap",
    "interest": "lol",
    "contrast": false,
-   "sentence": "I ___ his streams every evening. He plays Thresh really well.",
-   "full": "I watch his streams every evening. He plays Thresh really well.",
+   "sentence": "I ___ his streams for two hours every evening. He plays Thresh really well.",
+   "full": "I watch his streams for two hours every evening. He plays Thresh really well.",
    "options": [
     {
      "text": "look",
@@ -950,11 +950,11 @@
      "text": "see",
      "right": false,
      "tag": "see-for-watch",
-     "ru": "See значит «увидеть»; если смотришь стримы каждый вечер, это watch.",
-     "en": "See means to catch sight of something; streams every evening take watch."
+     "ru": "See значит «увидеть, заметить»; два часа следить за стримом — это watch.",
+     "en": "See means to catch sight of something; following a stream for two hours is watch."
     }
    ],
-   "translation_ru": "Я смотрю его стримы каждый вечер. Он очень хорошо играет за Треша.",
+   "translation_ru": "Каждый вечер я по два часа смотрю его стримы. Он очень хорошо играет за Треша.",
    "gloss": "Thresh — Треш, чемпион в League of Legends"
   },
   {
@@ -1013,7 +1013,7 @@
      "en": "Russian «посмотри моё резюме» has no preposition, but look needs at before an object."
     },
     {
-     "text": "watch",
+     "text": "watch at",
      "right": false,
      "tag": "watch-for-look",
      "ru": "Watch — следить за тем, что идёт или движется; резюме не фильм, поэтому look at.",
@@ -1028,32 +1028,32 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "___ the new design of our app! Do you like it?",
-   "full": "Look at the new design of our app! Do you like it?",
+   "sentence": "Kim, our tester, ___ every new screen in the app very carefully.",
+   "full": "Kim, our tester, looks at every new screen in the app very carefully.",
    "options": [
     {
-     "text": "Look",
+     "text": "looks",
      "right": false,
      "tag": "verb-preposition-dropped",
-     "ru": "Без at нельзя: перед the new design после look нужен предлог at.",
-     "en": "At cannot go: look needs at before the new design."
+     "ru": "Без at нельзя: перед every new screen после looks нужен предлог at.",
+     "en": "At cannot be left out: looks needs at before every new screen."
     },
     {
-     "text": "Look at",
+     "text": "looks at",
      "right": true,
      "tag": null,
-     "ru": "Дизайн рассматривают, направляют на него взгляд: look at.",
-     "en": "You turn your eyes to a design: look at."
+     "ru": "Экран приложения проверяют глазами, направляют на него взгляд: looks at every new screen.",
+     "en": "You turn your eyes to a screen in an app to check it: looks at every new screen."
     },
     {
-     "text": "Watch at",
+     "text": "watches at",
      "right": false,
      "tag": "watch-for-look",
-     "ru": "Watch говорят о том, что идёт: матч, видео; дизайн просто рассматривают, look at.",
-     "en": "Watch is for things that go on, like a match or a video; a design is something you look at."
+     "ru": "Watch — о том, что идёт, как матч или видео; экран проверяют глазами, это look at.",
+     "en": "Watch is for things that go on, like a match or a video; checking a screen with your eyes is look at."
     }
    ],
-   "translation_ru": "Посмотри на новый дизайн нашего приложения! Тебе нравится?",
+   "translation_ru": "Ким, наш тестировщик, очень внимательно смотрит каждый новый экран в приложении.",
    "gloss": null
   },
   {
@@ -1061,32 +1061,32 @@
    "kind": "fill_gap",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "___ this screenshot. Is Tom angry with me?",
-   "full": "Look at this screenshot. Is Tom angry with me?",
+   "sentence": "Can you ___ this screenshot? Is Tom angry with me?",
+   "full": "Can you look at this screenshot? Is Tom angry with me?",
    "options": [
     {
-     "text": "Watch",
+     "text": "watch at",
      "right": false,
      "tag": "watch-for-look",
      "ru": "Watch — смотреть то, что идёт или движется; скриншот стоит на месте, поэтому look at.",
      "en": "Watch is for something that goes on or moves; a screenshot stays still, so look at."
     },
     {
-     "text": "Look",
+     "text": "look",
      "right": false,
      "tag": "verb-preposition-dropped",
      "ru": "После look перед дополнением нужен at: look at this screenshot.",
      "en": "After look, an object needs at: look at this screenshot."
     },
     {
-     "text": "Look at",
+     "text": "look at",
      "right": true,
      "tag": null,
      "ru": "Скриншот неподвижный, на него направляют взгляд: look at this screenshot.",
      "en": "A screenshot does not move, you turn your eyes to it: look at this screenshot."
     }
    ],
-   "translation_ru": "Посмотри на этот скриншот. Том на меня злится?",
+   "translation_ru": "Можешь посмотреть на этот скриншот? Том на меня злится?",
    "gloss": null
   },
   {
@@ -1325,32 +1325,32 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": true,
-   "sentence": "Как спросить: «Ты смотришь телевизор по утрам?»",
-   "full": "Do you watch TV in the morning?",
+   "sentence": "Как спросить: «Ты правда смотришь сериалы всю ночь?»",
+   "full": "Do you really watch series all night?",
    "options": [
     {
-     "text": "Do you see TV in the morning?",
+     "text": "Do you really see series all night?",
      "right": false,
      "tag": "see-for-watch",
-     "ru": "See — «видеть»; привычку смотреть телевизор передаёт watch, see TV не говорят.",
-     "en": "See means to see; the habit of TV takes watch, and people do not say see TV."
+     "ru": "See — «увидеть»; всю ночь следить за сериалами — это watch, а не see.",
+     "en": "See is to catch sight of something; following series all night is watch, not see."
     },
     {
-     "text": "Do you look TV in the morning?",
+     "text": "Do you really look series all night?",
      "right": false,
      "tag": "look-for-watch",
-     "ru": "Look — направить взгляд на что-то; передачи по телевизору смотрят — watch TV.",
-     "en": "Look is turning your eyes to something; shows on TV take watch: watch TV."
+     "ru": "Look — направить взгляд на что-то; сериалы идут, и их смотрят — watch series.",
+     "en": "Look is turning your eyes to something; series go on, and you watch them."
     },
     {
-     "text": "Do you watch TV in the morning?",
+     "text": "Do you really watch series all night?",
      "right": true,
      "tag": null,
-     "ru": "Телевизор смотрят, следят за тем, что идёт на экране: watch TV.",
-     "en": "TV takes watch: you follow what goes on on the screen."
+     "ru": "Сериалы идут, и за ними следят всю ночь: watch series.",
+     "en": "Series go on, and you follow them all night: watch series."
     }
    ],
-   "translation_ru": "Ты смотришь телевизор по утрам?",
+   "translation_ru": "Ты правда смотришь сериалы всю ночь?",
    "gloss": null
   },
   {
@@ -1391,32 +1391,32 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": true,
-   "sentence": "I love this museum!",
-   "full": "Me too. Look at this picture! It's very old.",
+   "sentence": "Why do you like this museum so much?",
+   "full": "I can look at the old pictures here for hours.",
    "options": [
     {
-     "text": "Me too. Look this picture! It's very old.",
+     "text": "I can look the old pictures here for hours.",
      "right": false,
      "tag": "verb-preposition-dropped",
-     "ru": "После look перед this picture нужен at: без предлога нельзя.",
-     "en": "After look, this picture needs at: it cannot go without the preposition."
+     "ru": "Перед the old pictures после look нужен at: без предлога нельзя.",
+     "en": "After look, the old pictures need at: it cannot go without the preposition."
     },
     {
-     "text": "Me too. Look at this picture! It's very old.",
+     "text": "I can look at the old pictures here for hours.",
      "right": true,
      "tag": null,
-     "ru": "На картину направляют взгляд: look at this picture.",
-     "en": "You turn your eyes to a picture: look at this picture."
+     "ru": "На картины направляют взгляд, хоть часами: look at the old pictures.",
+     "en": "You turn your eyes to pictures, even for hours: look at the old pictures."
     },
     {
-     "text": "Me too. Watch at this picture! It's very old.",
+     "text": "I can watch at the old pictures here for hours.",
      "right": false,
      "tag": "watch-for-look",
-     "ru": "Картина неподвижна: на неё смотрят с look at, а не с watch.",
-     "en": "A picture stays still: you look at it, you do not watch it."
+     "ru": "Картины неподвижны: на них смотрят с look at, а не с watch, сколько бы ни смотрели.",
+     "en": "Pictures stay still: you look at them, not watch them, however long you stand there."
     }
    ],
-   "translation_ru": "— Мне так нравится этот музей! — Мне тоже. Посмотри на эту картину! Она очень старая.",
+   "translation_ru": "— Почему тебе так нравится этот музей? — Я могу часами смотреть здесь на старые картины.",
    "gloss": null
   },
   {
@@ -1457,32 +1457,32 @@
    "kind": "pick_reply",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Why are you so happy?",
-   "full": "Look at my new costume for Moon Knight!",
+   "sentence": "I have a new costume for Moon Knight.",
+   "full": "Cool! Can I look at it?",
    "options": [
     {
-     "text": "Look at my new costume for Moon Knight!",
+     "text": "Cool! Can I look at it?",
      "right": true,
      "tag": null,
-     "ru": "На костюм направляют взгляд: look at my new costume.",
-     "en": "You turn your eyes to a costume: look at my new costume."
+     "ru": "Костюм рассматривают, направляют на него взгляд: look at it.",
+     "en": "You turn your eyes to a costume: look at it."
     },
     {
-     "text": "Look my new costume for Moon Knight!",
+     "text": "Cool! Can I look it?",
      "right": false,
      "tag": "verb-preposition-dropped",
-     "ru": "Перед my new costume нужен at: look без предлога дополнение не берёт.",
-     "en": "My new costume needs at before it: look takes no object without a preposition."
+     "ru": "Перед it после look нужен at: look без предлога дополнение не берёт.",
+     "en": "Look needs at before it: look takes no object without a preposition."
     },
     {
-     "text": "Watch at my new costume for Moon Knight!",
+     "text": "Cool! Can I watch at it?",
      "right": false,
      "tag": "watch-for-look",
      "ru": "Watch — о том, что идёт или движется; на костюм просто смотрят — look at.",
      "en": "Watch is for something that goes on or moves; a costume takes look at."
     }
    ],
-   "translation_ru": "— Почему ты такой довольный? — Посмотри на мой новый костюм для Мун Найта!",
+   "translation_ru": "— У меня новый костюм для Мун Найта. — Круто! Можно на него посмотреть?",
    "gloss": null
   },
   {
@@ -1548,7 +1548,7 @@
      "en": "You turn your eyes to a letter: look at this letter; the words are not in sight: can't see the words."
     }
    ],
-   "translation_ru": "— Бабушка, тебе нужна помощь? — Да. Можешь посмотреть на это письмо? Я не вижу слов.",
+   "translation_ru": "— Бабушка, тебе нужна помощь? — Да. Можешь посмотреть это письмо? Я не вижу слов.",
    "gloss": null
   },
   {
