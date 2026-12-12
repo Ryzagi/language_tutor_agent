@@ -1,0 +1,1589 @@
+{
+ "exercises": [
+  {
+   "theme": "a1-connectors",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Let's stay at home tonight ___ it's very cold outside.",
+   "full": "Let's stay at home tonight because it's very cold outside.",
+   "options": [
+    {
+     "text": "so",
+     "right": false,
+     "tag": "so-for-because",
+     "ru": "So («поэтому») ставят перед следствием, а холод на улице здесь причина того, что мы остаёмся дома. Причину вводит because.",
+     "en": "So («поэтому») comes before a result, but the cold outside is the reason for staying at home. A reason takes because."
+    },
+    {
+     "text": "because",
+     "right": true,
+     "tag": null,
+     "ru": "«На улице очень холодно» — причина, почему лучше остаться дома, а перед причиной ставят because.",
+     "en": "«It's very cold outside» is the reason to stay at home, and a reason comes after because."
+    },
+    {
+     "text": "because of",
+     "right": false,
+     "tag": "because-of-clause",
+     "ru": "Because of ставят перед существительным (because of the cold). Здесь дальше целое предложение it's very cold, поэтому нужно просто because.",
+     "en": "Because of goes before a noun (because of the cold). Here a whole clause follows, it's very cold, so just because is needed."
+    }
+   ],
+   "translation_ru": "Давай сегодня вечером останемся дома, потому что на улице очень холодно.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Do you have a pet?",
+   "full": "Not yet. My kids love cats and dogs, so we want to get one.",
+   "options": [
+    {
+     "text": "Not yet. My kids love cats and dogs, so we want to get one.",
+     "right": true,
+     "tag": null,
+     "ru": "Любовь детей к животным — причина, а желание завести питомца — следствие, поэтому перед ним so. And стоит один раз, между cats и dogs.",
+     "en": "The kids' love of animals is the reason and wanting a pet is the result, so it takes so. And stands once, between cats and dogs."
+    },
+    {
+     "text": "Not yet. My kids love cats and dogs, because we want to get one.",
+     "right": false,
+     "tag": "because-for-so",
+     "ru": "Because вводит причину, а «мы хотим завести» здесь следствие: дети любят животных, поэтому мы хотим питомца. Перед следствием нужно so.",
+     "en": "Because brings in a reason, but wanting a pet is the result here: the kids love animals, so we want one. A result takes so."
+    },
+    {
+     "text": "Not yet. My kids love and cats and dogs, so we want to get one.",
+     "right": false,
+     "tag": "double-and",
+     "ru": "Русское «и кошек, и собак» не переводят двумя and: в английском and стоит только между словами, cats and dogs.",
+     "en": "Russian «и кошек, и собак» does not become two ands: in English and goes only between the words, cats and dogs."
+    }
+   ],
+   "translation_ru": "— У вас есть домашнее животное? — Пока нет. Мои дети любят и кошек, и собак, так что мы хотим кого-нибудь завести.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Как сказать: «Я говорю и по-английски, и по-немецки, поэтому могу работать с вашими клиентами»?",
+   "full": "I speak English and German, so I can work with your clients.",
+   "options": [
+    {
+     "text": "I speak and English and German, so I can work with your clients.",
+     "right": false,
+     "tag": "double-and",
+     "ru": "«И по-английски, и по-немецки» — это English and German: and ставят один раз, между словами, а не перед каждым.",
+     "en": "«И по-английски, и по-немецки» is English and German: and comes once, between the words, not before each one."
+    },
+    {
+     "text": "I speak English and German, because I can work with your clients.",
+     "right": false,
+     "tag": "because-for-so",
+     "ru": "«Поэтому» — это so: знание языков здесь причина, а работа с клиентами следствие. Because значит «потому что» и стоит перед причиной.",
+     "en": "«Поэтому» is so: the languages are the reason and the work with clients is the result. Because means «потому что» and comes before a reason."
+    },
+    {
+     "text": "I speak English and German, so I can work with your clients.",
+     "right": true,
+     "tag": null,
+     "ru": "«Поэтому» перед следствием — это so, а вместо «и…, и…» в английском одно and между English и German.",
+     "en": "«Поэтому» before a result is so, and in place of «и…, и…» English has one and between English and German."
+    }
+   ],
+   "translation_ru": "Я говорю и по-английски, и по-немецки, поэтому могу работать с вашими клиентами.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Good morning! I'm here for the interview.",
+   "full": "Welcome! I'm Mark, and this is Julia. She's our manager, so she wants to meet you.",
+   "options": [
+    {
+     "text": "Welcome! I'm Mark, but this is Julia. She's our manager, so she wants to meet you.",
+     "right": false,
+     "tag": "but-without-contrast",
+     "ru": "But ставят для противопоставления, а здесь ты просто называешь себя, а потом Джулию. Русское «а» в «я Марк, а это Джулия» — это and.",
+     "en": "But is for a contrast, and here you just name yourself and then Julia. Russian «а» in «я Марк, а это Джулия» is and."
+    },
+    {
+     "text": "Welcome! I'm Mark, and this is Julia. She's our manager, because she wants to meet you.",
+     "right": false,
+     "tag": "because-for-so",
+     "ru": "Because вводит причину, но желание познакомиться — не причина её должности, а следствие. Перед следствием нужно so.",
+     "en": "Because brings in a reason, but wanting to meet you is not the reason for her job; it is the result. A result takes so."
+    },
+    {
+     "text": "Welcome! I'm Mark, and this is Julia. She's our manager, so she wants to meet you.",
+     "right": true,
+     "tag": null,
+     "ru": "Себя и потом коллегу представляют через and: ничего не противопоставляется. Должность Джулии — причина, а желание познакомиться — следствие, поэтому so.",
+     "en": "You introduce yourself and then a colleague with and: nothing is contrasted. Julia's job is the reason and wanting to meet you is the result, so it takes so."
+    }
+   ],
+   "translation_ru": "— Доброе утро! Я на собеседование. — Добро пожаловать! Я Марк, а это Джулия. Она наш руководитель, поэтому хочет с вами познакомиться.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "___ my sister lives in Canada, I don't see her often.",
+   "full": "Because my sister lives in Canada, I don't see her often.",
+   "options": [
+    {
+     "text": "Because of",
+     "right": false,
+     "tag": "because-of-clause",
+     "ru": "Because of ставят перед существительным (because of work), а здесь целое предложение: my sister lives in Canada. Перед ним нужно просто because.",
+     "en": "Because of goes before a noun (because of work), but a whole clause follows here: my sister lives in Canada. It needs just because."
+    },
+    {
+     "text": "So",
+     "right": false,
+     "tag": "so-for-because",
+     "ru": "Жизнь сестры в Канаде — причина, а «редко вижу» — следствие. Причину вводит because, даже в начале предложения; so ставят перед следствием.",
+     "en": "Your sister living in Canada is the reason and not seeing her is the result. A reason takes because, even at the start; so goes before a result."
+    },
+    {
+     "text": "Because",
+     "right": true,
+     "tag": null,
+     "ru": "Причина может стоять первой: because my sister lives in Canada, а следствие идёт после запятой.",
+     "en": "The reason can come first: because my sister lives in Canada, and the result follows after the comma."
+    }
+   ],
+   "translation_ru": "Поскольку моя сестра живёт в Канаде, я редко её вижу.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "pick_reply",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "We have no tank. Can you switch?",
+   "full": "Sure! I play tank and support, so it's no problem.",
+   "options": [
+    {
+     "text": "Sure! I play and tank and support, so it's no problem.",
+     "right": false,
+     "tag": "double-and",
+     "ru": "«И за танка, и за саппорта» не переводят двумя and: в английском одно and между словами, tank and support.",
+     "en": "«И за танка, и за саппорта» does not take two ands: English has one and between the words, tank and support."
+    },
+    {
+     "text": "Sure! I play tank and support, so it's no problem.",
+     "right": true,
+     "tag": null,
+     "ru": "Ты играешь обе роли — это причина, а «без проблем» — следствие, поэтому so. Одно and соединяет tank и support.",
+     "en": "Playing both roles is the reason and «no problem» is the result, so it takes so. One and joins tank and support."
+    },
+    {
+     "text": "Sure! I play tank and support, because it's no problem.",
+     "right": false,
+     "tag": "because-for-so",
+     "ru": "Because значит «потому что» и вводит причину, а «без проблем» — следствие того, что ты играешь обе роли. Нужно so.",
+     "en": "Because means «потому что» and brings in a reason, but «no problem» is the result of playing both roles. It needs so."
+    }
+   ],
+   "translation_ru": "— У нас нет танка. Можешь сменить героя? — Конечно! Я играю и за танка, и за саппорта, так что без проблем.",
+   "gloss": "support — саппорт, герой, который лечит и помогает команде"
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как сказать: «Меня зовут Анна, а это мой папа. Он не говорит по-английски, поэтому я здесь с ним»?",
+   "full": "My name is Anna, and this is my dad. He doesn't speak English, so I'm here with him.",
+   "options": [
+    {
+     "text": "My name is Anna, and this is my dad. He doesn't speak English, so I'm here with him.",
+     "right": true,
+     "tag": null,
+     "ru": "«А это мой папа» после своего имени — and: ничего не противопоставляется. «Поэтому» перед следствием — so.",
+     "en": "«А это мой папа» after your own name is and: nothing is contrasted. «Поэтому» before a result is so."
+    },
+    {
+     "text": "My name is Anna, but this is my dad. He doesn't speak English, so I'm here with him.",
+     "right": false,
+     "tag": "but-without-contrast",
+     "ru": "«А» здесь ничего не противопоставляет, а просто добавляет: сначала ты, потом папа. But тут не подходит, нужно and.",
+     "en": "Here «а» does not set anything against anything; it just adds: first you, then your dad. But does not fit, it needs and."
+    },
+    {
+     "text": "My name is Anna, and this is my dad. He doesn't speak English, because I'm here with him.",
+     "right": false,
+     "tag": "because-for-so",
+     "ru": "«Поэтому» — это so, а не because: папа не говорит по-английски, и следствие этого — ты здесь с ним.",
+     "en": "«Поэтому» is so, not because: your dad does not speak English, and the result is that you are here with him."
+    }
+   ],
+   "translation_ru": "Меня зовут Анна, а это мой папа. Он не говорит по-английски, поэтому я здесь с ним.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "We can't test the app today ___ the server doesn't work.",
+   "full": "We can't test the app today because the server doesn't work.",
+   "options": [
+    {
+     "text": "because",
+     "right": true,
+     "tag": null,
+     "ru": "Неработающий сервер — причина, почему нельзя тестировать, а перед причиной стоит because.",
+     "en": "The broken server is the reason you can't test, and a reason comes after because."
+    },
+    {
+     "text": "because of",
+     "right": false,
+     "tag": "because-of-clause",
+     "ru": "После because of идёт существительное (because of the server), а здесь предложение с глаголом: the server doesn't work. Нужно because.",
+     "en": "Because of takes a noun (because of the server), but here a clause with a verb follows: the server doesn't work. It needs because."
+    },
+    {
+     "text": "so",
+     "right": false,
+     "tag": "so-for-because",
+     "ru": "So вводит следствие, а «сервер не работает» здесь причина. «Потому что» и «поэтому» легко спутать: причине нужно because.",
+     "en": "So brings in a result, but the server not working is the reason here. «Потому что» and «поэтому» are easy to mix up: a reason needs because."
+    }
+   ],
+   "translation_ru": "Мы не можем сегодня тестировать приложение, потому что сервер не работает.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": true,
+   "sentence": "Как сказать: «Мой ноутбук медленный, потому что он очень старый, поэтому я хочу новый»?",
+   "full": "My laptop is slow because it's very old, so I want a new one.",
+   "options": [
+    {
+     "text": "My laptop is slow so it's very old, so I want a new one.",
+     "right": false,
+     "tag": "so-for-because",
+     "ru": "«Потому что он очень старый» — причина медленной работы, и перед ней ставят because, а не so.",
+     "en": "«Потому что он очень старый» is the reason the laptop is slow, and a reason takes because, not so."
+    },
+    {
+     "text": "My laptop is slow because it's very old, so I want a new one.",
+     "right": true,
+     "tag": null,
+     "ru": "«Потому что» перед причиной (он старый) — because, «поэтому» перед следствием (хочу новый) — so.",
+     "en": "«Потому что» before the reason (it's old) is because; «поэтому» before the result (I want a new one) is so."
+    },
+    {
+     "text": "My laptop is slow because it's very old, because I want a new one.",
+     "right": false,
+     "tag": "because-for-so",
+     "ru": "«Хочу новый» — следствие, а не причина, поэтому перед ним нужно so («поэтому»), а не второе because.",
+     "en": "«I want a new one» is the result, not a reason, so it takes so («поэтому»), not a second because."
+    }
+   ],
+   "translation_ru": "Мой ноутбук медленный, потому что он очень старый, поэтому я хочу новый.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "pick_reply",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Do you play jungle?",
+   "full": "No, I play mid and top because jungle is hard for new players.",
+   "options": [
+    {
+     "text": "No, I play and mid and top because jungle is hard for new players.",
+     "right": false,
+     "tag": "double-and",
+     "ru": "Перед mid лишнее and: «и на миде, и на топе» по-английски просто mid and top.",
+     "en": "The and before mid is extra: «и на миде, и на топе» is just mid and top in English."
+    },
+    {
+     "text": "No, I play mid and top so jungle is hard for new players.",
+     "right": false,
+     "tag": "so-for-because",
+     "ru": "Лес сложен для новичков сам по себе: это не следствие твоих линий, а причина. Причину вводит because, а so — следствие.",
+     "en": "Jungle is hard for new players on its own: it is not a result of your lanes but the reason. A reason takes because; so brings in a result."
+    },
+    {
+     "text": "No, I play mid and top because jungle is hard for new players.",
+     "right": true,
+     "tag": null,
+     "ru": "«Лес сложный для новичков» — причина, почему ты играешь на других линиях, поэтому because. Одно and стоит между mid и top.",
+     "en": "Jungle being hard for new players is why you play other lanes, so it takes because. One and stands between mid and top."
+    }
+   ],
+   "translation_ru": "— Ты играешь в лесу? — Нет, я играю и на миде, и на топе, потому что лес сложный для новичков.",
+   "gloss": "jungle — лес; играть в лесу значит быть лесником"
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Please wait here ___ the doctor is with a patient.",
+   "full": "Please wait here because the doctor is with a patient.",
+   "options": [
+    {
+     "text": "because",
+     "right": true,
+     "tag": null,
+     "ru": "Ты просишь подождать, а причина — врач с пациентом. Перед причиной ставят because.",
+     "en": "You ask someone to wait, and the reason is that the doctor is with a patient. A reason comes after because."
+    },
+    {
+     "text": "so",
+     "right": false,
+     "tag": "so-for-because",
+     "ru": "Врач занят — это причина, почему нужно подождать. So ставят перед следствием, а перед причиной нужен because.",
+     "en": "The doctor being busy is the reason to wait. So comes before a result; a reason needs because."
+    },
+    {
+     "text": "because of",
+     "right": false,
+     "tag": "because-of-clause",
+     "ru": "Because of стоит перед существительным (because of a patient), а дальше целое предложение: the doctor is with a patient. Нужно because.",
+     "en": "Because of comes before a noun (because of a patient), but a whole clause follows: the doctor is with a patient. It needs because."
+    }
+   ],
+   "translation_ru": "Пожалуйста, подождите здесь, потому что у врача пациент.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Так как этот магазин работает допоздна, я покупаю здесь и молоко, и хлеб»?",
+   "full": "Because this shop is open late, I buy milk and bread here.",
+   "options": [
+    {
+     "text": "Because this shop is open late, I buy milk and bread here.",
+     "right": true,
+     "tag": null,
+     "ru": "Причина может стоять в начале: because this shop is open late. А milk и bread соединяет одно and.",
+     "en": "The reason can come first: because this shop is open late. One and joins milk and bread."
+    },
+    {
+     "text": "Because this shop is open late, I buy and milk and bread here.",
+     "right": false,
+     "tag": "double-and",
+     "ru": "«И молоко, и хлеб» по-английски milk and bread: and ставят только между словами, перед milk его нет.",
+     "en": "«И молоко, и хлеб» is milk and bread in English: and goes only between the words, never before milk."
+    },
+    {
+     "text": "So this shop is open late, I buy milk and bread here.",
+     "right": false,
+     "tag": "so-for-because",
+     "ru": "«Так как» вводит причину, и по-английски это because. So («поэтому») ставят перед следствием, а не перед причиной.",
+     "en": "«Так как» brings in a reason, and in English that is because. So («поэтому») goes before a result, not before a reason."
+    }
+   ],
+   "translation_ru": "Так как этот магазин работает допоздна, я покупаю здесь и молоко, и хлеб.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Nice photo! Who is this?",
+   "full": "This is me, and this is my brother Pasha. It's his wedding, so we're in suits.",
+   "options": [
+    {
+     "text": "This is me, and this is my brother Pasha. It's his wedding, because we're in suits.",
+     "right": false,
+     "tag": "because-for-so",
+     "ru": "Костюмы не причина свадьбы, а её следствие: это свадьба, поэтому мы в костюмах. Перед следствием нужно so.",
+     "en": "The suits are not the reason for the wedding but its result: it's a wedding, so you wear suits. A result takes so."
+    },
+    {
+     "text": "This is me, but this is my brother Pasha. It's his wedding, so we're in suits.",
+     "right": false,
+     "tag": "but-without-contrast",
+     "ru": "Ты просто показываешь, кто есть кто, и ничего не противопоставляешь. «А это мой брат» — это and, а не but.",
+     "en": "You just show who is who and contrast nothing. «А это мой брат» is and, not but."
+    },
+    {
+     "text": "This is me, and this is my brother Pasha. It's his wedding, so we're in suits.",
+     "right": true,
+     "tag": null,
+     "ru": "Себя и брата на фото соединяет and: ничего не противопоставляется. Свадьба — причина, а костюмы — следствие, поэтому so.",
+     "en": "And joins you and your brother in the photo: nothing is contrasted. The wedding is the reason and the suits are the result, so it takes so."
+    }
+   ],
+   "translation_ru": "— Классное фото! Кто это? — Это я, а это мой брат Паша. Это его свадьба, поэтому мы в костюмах.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Бассейн закрыт, потому что сегодня праздник, поэтому мы не можем поплавать»?",
+   "full": "The pool is closed because it's a holiday today, so we can't swim.",
+   "options": [
+    {
+     "text": "The pool is closed because of it's a holiday today, so we can't swim.",
+     "right": false,
+     "tag": "because-of-clause",
+     "ru": "Because of нужен перед существительным (because of the holiday), а it's a holiday today — целое предложение. Перед ним ставят because.",
+     "en": "Because of is needed before a noun (because of the holiday), but it's a holiday today is a whole clause. A clause takes because."
+    },
+    {
+     "text": "The pool is closed because it's a holiday today, because we can't swim.",
+     "right": false,
+     "tag": "because-for-so",
+     "ru": "Второе because делает следствие причиной: выходит, будто бассейн закрыт из-за того, что мы не можем плавать. «Поэтому» — это so.",
+     "en": "The second because turns the result into a reason: as if the pool is closed because we can't swim. «Поэтому» is so."
+    },
+    {
+     "text": "The pool is closed because it's a holiday today, so we can't swim.",
+     "right": true,
+     "tag": null,
+     "ru": "Праздник — причина, поэтому перед ним because; «не можем поплавать» — следствие, поэтому перед ним so.",
+     "en": "The holiday is the reason, so it takes because; not being able to swim is the result, so it takes so."
+    }
+   ],
+   "translation_ru": "Бассейн закрыт, потому что сегодня праздник, поэтому мы не можем поплавать.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Can you come to the café on Saturday?",
+   "full": "Sorry, I can't because my kids have football and swimming. But I'm free on Sunday!",
+   "options": [
+    {
+     "text": "Sorry, I can't so my kids have football and swimming. But I'm free on Sunday!",
+     "right": false,
+     "tag": "so-for-because",
+     "ru": "So ставят перед следствием, а занятия детей — причина, почему ты не можешь прийти. Перед причиной нужен because.",
+     "en": "So goes before a result, but the kids' football and swimming are the reason you can't come. A reason takes because."
+    },
+    {
+     "text": "Sorry, I can't because my kids have football and swimming. But I'm free on Sunday!",
+     "right": true,
+     "tag": null,
+     "ru": "Занятия детей — причина отказа, и перед причиной стоит because. Football и swimming соединяет одно and.",
+     "en": "The kids' classes are the reason you say no, and a reason comes after because. One and joins football and swimming."
+    },
+    {
+     "text": "Sorry, I can't because my kids have and football and swimming. But I'm free on Sunday!",
+     "right": false,
+     "tag": "double-and",
+     "ru": "«И футбол, и плавание» — это football and swimming: and ставят один раз, между двумя словами.",
+     "en": "«И футбол, и плавание» is football and swimming: and comes once, between the two words."
+    }
+   ],
+   "translation_ru": "— Можешь прийти в кафе в субботу? — Извини, не могу, потому что у детей и футбол, и плавание. Но в воскресенье я свободен!",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Саша играет и на гитаре, и на пианино, потому что её мама учитель музыки»?",
+   "full": "Sasha plays guitar and piano because her mum is a music teacher.",
+   "options": [
+    {
+     "text": "Sasha plays and guitar and piano because her mum is a music teacher.",
+     "right": false,
+     "tag": "double-and",
+     "ru": "Двойное «и…, и…» в английском не повторяют: and стоит только между guitar и piano.",
+     "en": "English does not copy the double «и…, и…»: and stands only between guitar and piano."
+    },
+    {
+     "text": "Sasha plays guitar and piano because her mum is a music teacher.",
+     "right": true,
+     "tag": null,
+     "ru": "Работа мамы — причина, поэтому перед ней because. «И на гитаре, и на пианино» — guitar and piano, с одним and.",
+     "en": "Her mum's job is the reason, so it comes after because. «И на гитаре, и на пианино» is guitar and piano, with one and."
+    },
+    {
+     "text": "Sasha plays guitar and piano because of her mum is a music teacher.",
+     "right": false,
+     "tag": "because-of-clause",
+     "ru": "Because of подходит перед существительным (because of her mum), но дальше предложение с is: her mum is a music teacher. Нужно because.",
+     "en": "Because of fits before a noun (because of her mum), but a clause with is follows: her mum is a music teacher. It needs because."
+    }
+   ],
+   "translation_ru": "Саша играет и на гитаре, и на пианино, потому что её мама учитель музыки.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Which heroes do you like?",
+   "full": "I like Rocket and Groot because they're very funny.",
+   "options": [
+    {
+     "text": "I like Rocket and Groot because of they're very funny.",
+     "right": false,
+     "tag": "because-of-clause",
+     "ru": "После because of идёт существительное (because of their jokes), а they're very funny — целое предложение. Перед ним нужно because.",
+     "en": "Because of takes a noun (because of their jokes), but they're very funny is a whole clause. A clause needs because."
+    },
+    {
+     "text": "I like Rocket and Groot because they're very funny.",
+     "right": true,
+     "tag": null,
+     "ru": "«Они очень смешные» — причина, поэтому because, а Rocket и Groot соединяет одно and.",
+     "en": "«They're very funny» is the reason, so it takes because, and one and joins Rocket and Groot."
+    },
+    {
+     "text": "I like and Rocket and Groot because they're very funny.",
+     "right": false,
+     "tag": "double-and",
+     "ru": "«И Ракета, и Грут» по-английски просто Rocket and Groot: перед первым именем and не ставят.",
+     "en": "«И Ракета, и Грут» is just Rocket and Groot in English: no and goes before the first name."
+    }
+   ],
+   "translation_ru": "— Какие герои тебе нравятся? — Мне нравятся Ракета и Грут, потому что они очень смешные.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Any plans for the weekend?",
+   "full": "I want to see Lena and Kostya because they're back from Spain.",
+   "options": [
+    {
+     "text": "I want to see and Lena and Kostya because they're back from Spain.",
+     "right": false,
+     "tag": "double-and",
+     "ru": "«И Лену, и Костю» не переводят по словам: в английском and стоит только между именами, Lena and Kostya.",
+     "en": "«И Лену, и Костю» is not translated word for word: in English and stands only between the names, Lena and Kostya."
+    },
+    {
+     "text": "I want to see Lena and Kostya because of they're back from Spain.",
+     "right": false,
+     "tag": "because-of-clause",
+     "ru": "Because of — это «из-за» перед существительным: because of the trip. Перед they're back from Spain, где есть подлежащее и глагол, нужно because.",
+     "en": "Because of means «из-за» before a noun: because of the trip. Before they're back from Spain, with a subject and a verb, use because."
+    },
+    {
+     "text": "I want to see Lena and Kostya because they're back from Spain.",
+     "right": true,
+     "tag": null,
+     "ru": "Друзья вернулись — это причина, поэтому перед ней because, а Lena и Kostya соединяет одно and.",
+     "en": "Your friends being back is the reason, so it comes after because, and one and joins Lena and Kostya."
+    }
+   ],
+   "translation_ru": "— Есть планы на выходные? — Хочу увидеть Лену и Костю, потому что они вернулись из Испании.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Do you want to play Rivals tonight, or are you busy?",
+   "full": "Sorry, my brother has my PC because his laptop is broken, so I can't.",
+   "options": [
+    {
+     "text": "Sorry, my brother has my PC because of his laptop is broken, so I can't.",
+     "right": false,
+     "tag": "because-of-clause",
+     "ru": "Because of ставят перед существительным (because of his laptop), а his laptop is broken — целое предложение с is. Нужно because.",
+     "en": "Because of goes before a noun (because of his laptop), but his laptop is broken is a whole clause with is. It needs because."
+    },
+    {
+     "text": "Sorry, my brother has my PC because his laptop is broken, so I can't.",
+     "right": true,
+     "tag": null,
+     "ru": "Because объясняет, почему у брата твой компьютер (ноутбук сломан), а so вводит то, что из этого следует: ты не можешь играть.",
+     "en": "Because brings in why your brother has the PC (his laptop is broken), and so brings in what follows for you: you can't play."
+    },
+    {
+     "text": "Sorry, my brother has my PC because his laptop is broken, because I can't.",
+     "right": false,
+     "tag": "because-for-so",
+     "ru": "«Не могу» — следствие, а не причина: ноутбук сломан не потому, что ты не можешь играть. Перед следствием нужно so.",
+     "en": "«I can't» is the result, not a reason: the laptop is not broken because you can't play. A result takes so."
+    }
+   ],
+   "translation_ru": "— Хочешь поиграть сегодня в Rivals или ты занят? — Извини, у брата мой компьютер, потому что его ноутбук сломан, так что не могу.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Мы не ходим в этот ресторан, потому что там очень дорого, но еда там отличная»?",
+   "full": "We don't go to that restaurant because it's very expensive, but the food is great.",
+   "options": [
+    {
+     "text": "We don't go to that restaurant so it's very expensive, but the food is great.",
+     "right": false,
+     "tag": "so-for-because",
+     "ru": "«Потому что» — это because, а so значит «поэтому» и вводит следствие. Высокие цены здесь причина.",
+     "en": "«Потому что» is because, while so means «поэтому» and brings in a result. The high prices are the reason here."
+    },
+    {
+     "text": "We don't go to that restaurant because of it's very expensive, but the food is great.",
+     "right": false,
+     "tag": "because-of-clause",
+     "ru": "Because of нужен перед существительным (because of the prices). Перед it's very expensive, целым предложением, ставят because.",
+     "en": "Because of is used before a noun (because of the prices). Before it's very expensive, a whole clause, use because."
+    },
+    {
+     "text": "We don't go to that restaurant because it's very expensive, but the food is great.",
+     "right": true,
+     "tag": null,
+     "ru": "«Там очень дорого» — причина, а причину вводит because, как русское «потому что».",
+     "en": "«It's very expensive» is the reason, and a reason comes after because, like Russian «потому что»."
+    }
+   ],
+   "translation_ru": "Мы не ходим в этот ресторан, потому что там очень дорого, но еда там отличная.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Why do you always take the bus? ___ I don't have a car.",
+   "full": "Why do you always take the bus? Because I don't have a car.",
+   "options": [
+    {
+     "text": "Because",
+     "right": true,
+     "tag": null,
+     "ru": "На вопрос Why? отвечают с because: «потому что у меня нет машины» — это причина.",
+     "en": "A Why? question is answered with because: not having a car is the reason."
+    },
+    {
+     "text": "Because of",
+     "right": false,
+     "tag": "because-of-clause",
+     "ru": "После because of нужно существительное (because of the traffic), а в I don't have a car есть подлежащее и глагол, поэтому because.",
+     "en": "Because of needs a noun after it (because of the traffic); I don't have a car has a subject and a verb, so it takes because."
+    },
+    {
+     "text": "So",
+     "right": false,
+     "tag": "so-for-because",
+     "ru": "So значит «поэтому» и вводит следствие. Вопрос Why? спрашивает о причине, а её вводит because.",
+     "en": "So means «поэтому» and brings in a result. A Why? question asks for a reason, and a reason takes because."
+    }
+   ],
+   "translation_ru": "Почему ты всегда ездишь на автобусе? Потому что у меня нет машины.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Where are you? The film starts at seven!",
+   "full": "Sorry! I'm late because the metro is closed. Go in without me or wait ten minutes!",
+   "options": [
+    {
+     "text": "Sorry! I'm late because the metro is closed. Go in without me or wait ten minutes!",
+     "right": true,
+     "tag": null,
+     "ru": "Закрытое метро — причина опоздания, поэтому перед ней because.",
+     "en": "The closed metro is why you are late, so it comes after because."
+    },
+    {
+     "text": "Sorry! I'm late so the metro is closed. Go in without me or wait ten minutes!",
+     "right": false,
+     "tag": "so-for-because",
+     "ru": "Закрытое метро — причина, а не следствие опоздания. So ставят перед следствием, а здесь нужен because.",
+     "en": "The closed metro is the reason, not the result of being late. So goes before a result; here it needs because."
+    },
+    {
+     "text": "Sorry! I'm late because of the metro is closed. Go in without me or wait ten minutes!",
+     "right": false,
+     "tag": "because-of-clause",
+     "ru": "Можно сказать because of the metro, но не because of перед целым предложением the metro is closed. С глаголом is нужно because.",
+     "en": "You can say because of the metro, but not because of before a whole clause, the metro is closed. With the verb is, use because."
+    }
+   ],
+   "translation_ru": "— Ты где? Фильм начинается в семь! — Прости! Я опаздываю, потому что метро закрыто. Заходи без меня или подожди десять минут!",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Hello! Is this your first time here?",
+   "full": "Yes! I'm Nadia, and this is my son Misha. He loves tennis and basketball.",
+   "options": [
+    {
+     "text": "Yes! I'm Nadia, but this is my son Misha. He loves tennis and basketball.",
+     "right": false,
+     "tag": "but-without-contrast",
+     "ru": "Русское «а» в «я Надя, а это мой сын» ничего не противопоставляет, а просто добавляет второго человека. Нужно and, не but.",
+     "en": "Russian «а» in «я Надя, а это мой сын» contrasts nothing; it just adds a second person. It needs and, not but."
+    },
+    {
+     "text": "Yes! I'm Nadia, and this is my son Misha. He loves tennis and basketball.",
+     "right": true,
+     "tag": null,
+     "ru": "Себя и сына представляют через and. Два слова, tennis и basketball, соединяет одно and.",
+     "en": "You introduce yourself and your son with and. One and joins the two words, tennis and basketball."
+    },
+    {
+     "text": "Yes! I'm Nadia, and this is my son Misha. He loves and tennis and basketball.",
+     "right": false,
+     "tag": "double-and",
+     "ru": "«И теннис, и баскетбол» — это tennis and basketball: в английском одно and, между словами.",
+     "en": "«И теннис, и баскетбол» is tennis and basketball: English has one and, between the words."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Вы здесь впервые? — Да! Я Надя, а это мой сын Миша. Он любит и теннис, и баскетбол.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-connectors",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Why are you so happy today?",
+   "full": "Because it's my birthday!",
+   "options": [
+    {
+     "text": "So it's my birthday!",
+     "right": false,
+     "tag": "so-for-because",
+     "ru": "So («поэтому») вводит следствие, а день рождения — причина радости. На Why? отвечают с because.",
+     "en": "So («поэтому») brings in a result, but the birthday is the reason you are happy. A Why? question takes because."
+    },
+    {
+     "text": "Because of it's my birthday!",
+     "right": false,
+     "tag": "because-of-clause",
+     "ru": "Because of подходит только перед существительным (because of the party). It's my birthday — предложение с глаголом, перед ним because.",
+     "en": "Because of only fits before a noun (because of the party). It's my birthday is a clause with a verb, so it takes because."
+    },
+    {
+     "text": "Because it's my birthday!",
+     "right": true,
+     "tag": null,
+     "ru": "Ответ на Why? можно начать с because: день рождения — причина радости.",
+     "en": "An answer to Why? can start with because: the birthday is the reason you are happy."
+    }
+   ],
+   "translation_ru": "— Почему ты сегодня такой радостный? — Потому что у меня день рождения!",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "It's a small town, and everybody ___ everybody.",
+   "full": "It's a small town, and everybody knows everybody.",
+   "options": [
+    {
+     "text": "knows",
+     "right": true,
+     "tag": null,
+     "ru": "После everybody глагол в форме для he и she: knows, с -s.",
+     "en": "After everybody the verb takes the form for he and she: knows, with -s."
+    },
+    {
+     "text": "know",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "Everybody — грамматически «один», как he, поэтому know получает -s. Русское «все знают» во множественном числе, отсюда ошибка.",
+     "en": "Everybody is grammatically one person, like he, so know takes -s. Russian «все знают» is plural, and that leads to this slip."
+    },
+    {
+     "text": "is know",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "Know — обычный глагол, is перед ним не ставят. После everybody он просто получает -s: knows.",
+     "en": "Know is a full verb and takes no is before it. After everybody it simply takes -s: knows."
+    }
+   ],
+   "translation_ru": "Это маленький город, и все знают всех.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Why is the house so quiet?",
+   "full": "Everybody is at the beach.",
+   "options": [
+    {
+     "text": "Everybody at the beach.",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "По-русски «все на пляже» без глагола, а в английском перед местом нужен is: Everybody is at the beach.",
+     "en": "Russian «все на пляже» has no verb, but English needs is before a place: Everybody is at the beach."
+    },
+    {
+     "text": "Everybody are at the beach.",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "Are — для we, you и they. Everybody по-английски «один», как he, поэтому is, хотя русское «все» во множественном.",
+     "en": "Are is for we, you and they. Everybody is one in English, like he, so it takes is, though Russian «все» is plural."
+    },
+    {
+     "text": "Everybody is at the beach.",
+     "right": true,
+     "tag": null,
+     "ru": "После everybody нужен is, как после he: Everybody is at the beach.",
+     "en": "Everybody takes is, as he does: Everybody is at the beach."
+    }
+   ],
+   "translation_ru": "— Почему в доме так тихо? — Все на пляже.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Nobody in my family ___ coffee, so we don't have a coffee machine.",
+   "full": "Nobody in my family drinks coffee, so we don't have a coffee machine.",
+   "options": [
+    {
+     "text": "drinks",
+     "right": true,
+     "tag": null,
+     "ru": "Nobody — «никто», грамматически один человек, поэтому глагол с -s: drinks.",
+     "en": "Nobody is grammatically one person, so the verb takes -s: drinks."
+    },
+    {
+     "text": "is drink",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "Is не ставят перед обычным глаголом drink: глагол сам стоит после nobody и получает -s.",
+     "en": "Is does not go before a full verb like drink: the verb follows nobody on its own and takes -s."
+    },
+    {
+     "text": "drink",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "После nobody, как после he, нужен глагол с -s: nobody drinks. Drink без -s подходит к we или they.",
+     "en": "After nobody, as after he, the verb takes -s: nobody drinks. Drink without -s goes with we or they."
+    }
+   ],
+   "translation_ru": "В моей семье никто не пьёт кофе, поэтому у нас нет кофемашины.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Все здесь, так что можем начинать»?",
+   "full": "Everybody is here, so we can start.",
+   "options": [
+    {
+     "text": "Everybody are here, so we can start.",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "Хотя «все» по-русски во множественном, everybody в английском — «один», и с ним is, а не are.",
+     "en": "Though Russian «все» is plural, everybody is one in English, so it takes is, not are."
+    },
+    {
+     "text": "Everybody here, so we can start.",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Русское «все здесь» обходится без глагола, но в английском нужен is: Everybody is here.",
+     "en": "Russian «все здесь» needs no verb, but English needs is: Everybody is here."
+    },
+    {
+     "text": "Everybody is here, so we can start.",
+     "right": true,
+     "tag": null,
+     "ru": "Everybody, как he, берёт is: Everybody is here.",
+     "en": "Everybody, like he, takes is: Everybody is here."
+    }
+   ],
+   "translation_ru": "Все здесь, так что можем начинать.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": true,
+   "sentence": "Nobody in IT ___ in the office on Fridays. We all work from home.",
+   "full": "Nobody in IT works in the office on Fridays. We all work from home.",
+   "options": [
+    {
+     "text": "works",
+     "right": true,
+     "tag": null,
+     "ru": "Nobody — грамматически «один», поэтому works с -s, а we all во второй фразе — множественное: work.",
+     "en": "Nobody is grammatically one, so works has -s, while we all in the second sentence is plural: work."
+    },
+    {
+     "text": "work",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "Work без -s — для we all, как во второй фразе. После nobody глагол как после he: works.",
+     "en": "Work without -s is for we all, as in the second sentence. After nobody the verb is as after he: works."
+    },
+    {
+     "text": "is work",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "Work — обычный глагол, и is перед ним лишний: nobody works.",
+     "en": "Work is a full verb, so is before it is extra: nobody works."
+    }
+   ],
+   "translation_ru": "В IT-отделе по пятницам никто не работает в офисе. Мы все работаем из дома.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "How is your new job at the hospital?",
+   "full": "Hard! Nobody has time for lunch, and everybody is very tired.",
+   "options": [
+    {
+     "text": "Hard! Nobody has time for lunch, and everybody is very tired.",
+     "right": true,
+     "tag": null,
+     "ru": "Nobody и everybody — грамматически «один»: nobody has, everybody is.",
+     "en": "Nobody and everybody are grammatically one: nobody has, everybody is."
+    },
+    {
+     "text": "Hard! Nobody has time for lunch, and everybody very tired.",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Перед прилагательным tired нужен is: everybody is very tired. В русском «все уставшие» связки нет, а в английском без неё нельзя.",
+     "en": "The adjective tired needs is before it: everybody is very tired. Russian «все уставшие» has no linking verb, but English cannot drop it."
+    },
+    {
+     "text": "Hard! Nobody have time for lunch, and everybody is very tired.",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "Have — для we и they. Nobody — «один», как he, поэтому has.",
+     "en": "Have is for we and they. Nobody is one, like he, so it takes has."
+    }
+   ],
+   "translation_ru": "— Как твоя новая работа в больнице? — Тяжело! Ни у кого нет времени на обед, и все очень устали.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Everybody at the clinic ___ at eight in the morning.",
+   "full": "Everybody at the clinic starts at eight in the morning.",
+   "options": [
+    {
+     "text": "is start",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "Is ставят перед прилагательным или местом, а start — глагол. После everybody он получает -s: starts.",
+     "en": "Is goes before an adjective or a place, but start is a verb. After everybody it takes -s: starts."
+    },
+    {
+     "text": "start",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "Русское «все начинают» во множественном числе, но everybody в английском — «один»: starts, с -s.",
+     "en": "Russian «все начинают» is plural, but everybody is one in English: starts, with -s."
+    },
+    {
+     "text": "starts",
+     "right": true,
+     "tag": null,
+     "ru": "Everybody — грамматически «один», поэтому start получает -s, как после he.",
+     "en": "Everybody is grammatically one, so start takes -s, as after he."
+    }
+   ],
+   "translation_ru": "В клинике все начинают работу в восемь утра.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "pick_reply",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Your Mercy is so good!",
+   "full": "Thanks! Everybody says that.",
+   "options": [
+    {
+     "text": "Thanks! Everybody is say that.",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "Say — обычный глагол, is перед ним не нужен: Everybody says that.",
+     "en": "Say is a full verb and needs no is: Everybody says that."
+    },
+    {
+     "text": "Thanks! Everybody says that.",
+     "right": true,
+     "tag": null,
+     "ru": "Everybody, как he, берёт глагол с -s: says.",
+     "en": "Everybody, like he, takes a verb with -s: says."
+    },
+    {
+     "text": "Thanks! Everybody say that.",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "Say без -s — для they. После everybody глагол с -s: says.",
+     "en": "Say without -s is for they. After everybody the verb takes -s: says."
+    }
+   ],
+   "translation_ru": "— Ты так хорошо играешь за Мерси! — Спасибо! Все так говорят.",
+   "gloss": "Mercy — Мерси, героиня поддержки в Overwatch, которая лечит команду"
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Мы так устали. Всем нужен отпуск»?",
+   "full": "We are so tired. Everybody needs a holiday.",
+   "options": [
+    {
+     "text": "We are so tired. Everybody is need a holiday.",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "«Нужен» по-русски похоже на прилагательное, но need в английском глагол, и is перед ним не ставят: everybody needs.",
+     "en": "«Нужен» looks like an adjective in Russian, but need is a verb in English, so is does not go before it: everybody needs."
+    },
+    {
+     "text": "We are so tired. Everybody need a holiday.",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "После we глагол без -s, но после everybody, как после he, нужен -s: needs.",
+     "en": "After we the verb has no -s, but after everybody, as after he, it needs -s: needs."
+    },
+    {
+     "text": "We are so tired. Everybody needs a holiday.",
+     "right": true,
+     "tag": null,
+     "ru": "We — множественное число (we are), а everybody — «один», поэтому needs с -s.",
+     "en": "We is plural (we are), but everybody is one, so needs takes -s."
+    }
+   ],
+   "translation_ru": "Мы так устали. Всем нужен отпуск.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Everybody here ___ jeans, so you don't need a suit.",
+   "full": "Everybody here wears jeans, so you don't need a suit.",
+   "options": [
+    {
+     "text": "wear",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "По-русски «все носят», но everybody — «один», как he, и wear получает -s.",
+     "en": "Russian says «все носят», but everybody is one, like he, so wear takes -s."
+    },
+    {
+     "text": "wears",
+     "right": true,
+     "tag": null,
+     "ru": "После everybody глагол в форме для he: wears, с -s.",
+     "en": "After everybody the verb takes the he form: wears, with -s."
+    },
+    {
+     "text": "is wear",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "Wear — глагол, а не прилагательное, поэтому is перед ним не ставят: everybody wears.",
+     "en": "Wear is a verb, not an adjective, so is does not go before it: everybody wears."
+    }
+   ],
+   "translation_ru": "Здесь все ходят в джинсах, так что костюм вам не нужен.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Is the website OK now?",
+   "full": "Yes, everything works fine now.",
+   "options": [
+    {
+     "text": "Yes, everything work fine now.",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "Work без -s — для I, you, we и they. Everything ведёт себя как it: everything works.",
+     "en": "Work without -s is for I, you, we and they. Everything behaves like it: everything works."
+    },
+    {
+     "text": "Yes, everything works fine now.",
+     "right": true,
+     "tag": null,
+     "ru": "Everything — грамматически «одно», как it, поэтому works с -s.",
+     "en": "Everything is grammatically one, like it, so works takes -s."
+    },
+    {
+     "text": "Yes, everything is work fine now.",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "Is перед глаголом work не ставят: «всё работает» — everything works.",
+     "en": "Is does not go before the verb work: «всё работает» is everything works."
+    }
+   ],
+   "translation_ru": "— Сайт уже в порядке? — Да, теперь всё работает нормально.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "In our group, everybody ___ a break after three matches.",
+   "full": "In our group, everybody takes a break after three matches.",
+   "options": [
+    {
+     "text": "takes",
+     "right": true,
+     "tag": null,
+     "ru": "Подлежащее — everybody, оно как he, поэтому takes с -s.",
+     "en": "The subject is everybody, which works like he, so takes has -s."
+    },
+    {
+     "text": "is take",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "Take — обычный глагол, is перед ним лишний: everybody takes a break.",
+     "en": "Take is a full verb, and is before it is extra: everybody takes a break."
+    },
+    {
+     "text": "take",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "В группе много людей, но подлежащее здесь everybody, а оно «один»: takes, с -s.",
+     "en": "A group has many people, but the subject here is everybody, and it is one: takes, with -s."
+    }
+   ],
+   "translation_ru": "У нас в группе все делают перерыв после трёх матчей.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Все очень голодные, но ни у кого нет денег»?",
+   "full": "Everybody is very hungry, but nobody has money.",
+   "options": [
+    {
+     "text": "Everybody is very hungry, but nobody has money.",
+     "right": true,
+     "tag": null,
+     "ru": "Everybody is и nobody has: после обоих слов глагол стоит в форме для he.",
+     "en": "Everybody is and nobody has: after both words the verb takes the he form."
+    },
+    {
+     "text": "Everybody very hungry, but nobody has money.",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "«Все голодные» по-русски без глагола, а по-английски перед hungry нужен is.",
+     "en": "Russian «все голодные» has no verb, but English needs is before hungry."
+    },
+    {
+     "text": "Everybody is very hungry, but nobody have money.",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "Have без -s — для we и they, а nobody — «один», поэтому has.",
+     "en": "Have is for we and they, but nobody is one, so it takes has."
+    }
+   ],
+   "translation_ru": "Все очень голодные, но ни у кого нет денег.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "How's the party?",
+   "full": "Great! Everybody is in the garden, and everybody loves the music.",
+   "options": [
+    {
+     "text": "Great! Everybody is in the garden, and everybody love the music.",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "Love без -s подходит к they, а второе everybody — «один»: loves.",
+     "en": "Love without -s goes with they, but the second everybody is one: loves."
+    },
+    {
+     "text": "Great! Everybody in the garden, and everybody loves the music.",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Перед местом in the garden нужен is: everybody is in the garden. Русское «все в саду» обходится без глагола, английское нет.",
+     "en": "The place in the garden needs is before it: everybody is in the garden. Russian «все в саду» needs no verb, English does."
+    },
+    {
+     "text": "Great! Everybody is in the garden, and everybody loves the music.",
+     "right": true,
+     "tag": null,
+     "ru": "После everybody — is перед местом и loves с -s: оба глагола в форме для he.",
+     "en": "After everybody comes is before a place and loves with -s: both verbs take the he form."
+    }
+   ],
+   "translation_ru": "— Как вечеринка? — Отлично! Все в саду, и всем очень нравится музыка.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": true,
+   "sentence": "Everyone in the group chat ___ your new photo!",
+   "full": "Everyone in the group chat likes your new photo!",
+   "options": [
+    {
+     "text": "like",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "В групповом чате много людей, но подлежащее — everyone, а оно «один», как he: likes.",
+     "en": "The group chat has many people, but the subject is everyone, which is one, like he: likes."
+    },
+    {
+     "text": "likes",
+     "right": true,
+     "tag": null,
+     "ru": "Everyone — грамматически «один», поэтому like получает -s.",
+     "en": "Everyone is grammatically one, so like takes -s."
+    },
+    {
+     "text": "is like",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "В «всем нравится» нет связки, и в английском её тоже нет: like — глагол, поэтому everyone likes.",
+     "en": "There is no linking verb in «всем нравится», and none in English either: like is a verb, so everyone likes."
+    }
+   ],
+   "translation_ru": "Всем в групповом чате нравится твоё новое фото!",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "What do you like about your job now?",
+   "full": "My team. Everybody has great ideas, and everyone is very kind.",
+   "options": [
+    {
+     "text": "My team. Everybody has great ideas, and everyone very kind.",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Перед прилагательным kind нужен глагол is: everyone is very kind. Русское «все добрые» обходится без него.",
+     "en": "The adjective kind needs the verb is before it: everyone is very kind. Russian «все добрые» does without it."
+    },
+    {
+     "text": "My team. Everybody has great ideas, and everyone is very kind.",
+     "right": true,
+     "tag": null,
+     "ru": "Everybody has и everyone is: оба слова грамматически «один», как he.",
+     "en": "Everybody has and everyone is: both words are grammatically one, like he."
+    },
+    {
+     "text": "My team. Everybody have great ideas, and everyone is very kind.",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "После everybody нужен has, как после he; have — для they.",
+     "en": "After everybody comes has, as after he; have is for they."
+    }
+   ],
+   "translation_ru": "— Что вам нравится в вашей нынешней работе? — Моя команда. У всех отличные идеи, и все очень добрые.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Somebody ___ my chocolate every night! Is it you, Timur?",
+   "full": "Somebody eats my chocolate every night! Is it you, Timur?",
+   "options": [
+    {
+     "text": "eat",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "Eat без -s — для I, you, we и they. Somebody — как he: eats.",
+     "en": "Eat without -s is for I, you, we and they. Somebody is like he: eats."
+    },
+    {
+     "text": "is eat",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "Is не ставят перед обычным глаголом eat: somebody eats.",
+     "en": "Is does not go before a full verb like eat: somebody eats."
+    },
+    {
+     "text": "eats",
+     "right": true,
+     "tag": null,
+     "ru": "Somebody — «кто-то», один человек, поэтому eats с -s.",
+     "en": "Somebody is one person, so eats has -s."
+    }
+   ],
+   "translation_ru": "Кто-то каждую ночь ест мой шоколад! Это ты, Тимур?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "pick_reply",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Do you like playing with Oleg and his friends?",
+   "full": "Yes! Everyone is friendly, and nobody gets angry.",
+   "options": [
+    {
+     "text": "Yes! Everyone is friendly, and nobody gets angry.",
+     "right": true,
+     "tag": null,
+     "ru": "Everyone is и nobody gets: после этих слов глагол стоит в форме для he.",
+     "en": "Everyone is and nobody gets: after these words the verb takes the he form."
+    },
+    {
+     "text": "Yes! Everyone is friendly, and nobody get angry.",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "После nobody, как после he, глагол с -s: nobody gets.",
+     "en": "After nobody, as after he, the verb takes -s: nobody gets."
+    },
+    {
+     "text": "Yes! Everyone friendly, and nobody gets angry.",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "«Все дружелюбные» по-русски без глагола, а по-английски нужен is: Everyone is friendly.",
+     "en": "Russian «все дружелюбные» has no verb, but English needs is: Everyone is friendly."
+    }
+   ],
+   "translation_ru": "— Тебе нравится играть с Олегом и его друзьями? — Да! Все дружелюбные, и никто не злится.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Good idea, Max! Everybody ___ with you.",
+   "full": "Good idea, Max! Everybody agrees with you.",
+   "options": [
+    {
+     "text": "is agree",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "«Согласны» по-русски звучит как «готовы», но agree — глагол, а не прилагательное, и is перед ним не ставят.",
+     "en": "«Согласны» sounds like «готовы» in Russian, but agree is a verb, not an adjective, so it takes no is."
+    },
+    {
+     "text": "agree",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "«Все согласны» по-русски во множественном, но everybody — «один», поэтому agrees.",
+     "en": "Russian «все согласны» is plural, but everybody is one, so it takes agrees."
+    },
+    {
+     "text": "agrees",
+     "right": true,
+     "tag": null,
+     "ru": "Agree — глагол, и после everybody он получает -s: agrees.",
+     "en": "Agree is a verb, and after everybody it takes -s: agrees."
+    }
+   ],
+   "translation_ru": "Отличная идея, Макс! Все с тобой согласны.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "How is your trip to Sochi?",
+   "full": "Wonderful! Everybody is happy with the hotel.",
+   "options": [
+    {
+     "text": "Wonderful! Everybody are happy with the hotel.",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "Are ставят после we и they, а everybody — «один», как he: is.",
+     "en": "Are follows we and they, but everybody is one, like he: is."
+    },
+    {
+     "text": "Wonderful! Everybody is happy with the hotel.",
+     "right": true,
+     "tag": null,
+     "ru": "Перед прилагательным happy нужен глагол, а после everybody это is.",
+     "en": "The adjective happy needs a verb before it, and after everybody that verb is is."
+    },
+    {
+     "text": "Wonderful! Everybody happy with the hotel.",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Happy — прилагательное, и перед ним нужен is: Everybody is happy.",
+     "en": "Happy is an adjective, and it needs is before it: Everybody is happy."
+    }
+   ],
+   "translation_ru": "— Как ваша поездка в Сочи? — Чудесно! Все довольны отелем.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «По воскресеньям никто не готовит, потому что все хотят пиццу»?",
+   "full": "Nobody cooks on Sundays because everybody wants pizza.",
+   "options": [
+    {
+     "text": "Nobody cook on Sundays because everybody wants pizza.",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "После nobody, как после he, глагол с -s: nobody cooks. Cook без -s — для we или they.",
+     "en": "After nobody, as after he, the verb takes -s: nobody cooks. Cook without -s is for we or they."
+    },
+    {
+     "text": "Nobody cooks on Sundays because everybody wants pizza.",
+     "right": true,
+     "tag": null,
+     "ru": "Nobody и everybody — грамматически «один», поэтому оба глагола с -s: cooks, wants.",
+     "en": "Nobody and everybody are grammatically one, so both verbs take -s: cooks, wants."
+    },
+    {
+     "text": "Nobody cooks on Sundays because everybody is want pizza.",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "«Все хотят» — это обычный глагол want, без is: everybody wants. Is ставят перед прилагательным или местом.",
+     "en": "«Все хотят» is the plain verb want, with no is: everybody wants. Is goes before an adjective or a place."
+    }
+   ],
+   "translation_ru": "По воскресеньям никто не готовит, потому что все хотят пиццу.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Everything in this café ___ great.",
+   "full": "Everything in this café tastes great.",
+   "options": [
+    {
+     "text": "tastes",
+     "right": true,
+     "tag": null,
+     "ru": "Для грамматики everything — одно целое, как it, поэтому taste получает -s: tastes.",
+     "en": "Everything counts as one thing, like it, so taste gets -s: tastes."
+    },
+    {
+     "text": "taste",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "После everything, как после it, глагол с -s: tastes, а не taste.",
+     "en": "After everything, as after it, the verb takes -s: tastes, not taste."
+    },
+    {
+     "text": "is taste",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "Taste здесь глагол «быть на вкус», он сам сказуемое, и is ему не нужен: everything tastes great.",
+     "en": "Taste is the verb here, so it needs no is: everything tastes great."
+    }
+   ],
+   "translation_ru": "В этом кафе всё очень вкусное.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Все в автобусе, но у всех ли есть билет?»",
+   "full": "Everyone is on the bus, but does everyone have a ticket?",
+   "options": [
+    {
+     "text": "Everyone on the bus, but does everyone have a ticket?",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "«Все в автобусе» по-русски без глагола, но в английском перед местом нужен is: Everyone is on the bus.",
+     "en": "Russian «все в автобусе» has no verb, but English needs is before a place: Everyone is on the bus."
+    },
+    {
+     "text": "Everyone is on the bus, but do everyone have a ticket?",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "Do — для I, you, we и they. С everyone, как с he, в вопросе нужен does.",
+     "en": "Do goes with I, you, we and they. With everyone, as with he, the question takes does."
+    },
+    {
+     "text": "Everyone is on the bus, but does everyone have a ticket?",
+     "right": true,
+     "tag": null,
+     "ru": "Everyone — «один»: everyone is в утверждении и does everyone have в вопросе.",
+     "en": "Everyone is one: everyone is in the statement and does everyone have in the question."
+    }
+   ],
+   "translation_ru": "Все в автобусе, но у всех ли есть билет?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-everybody-is",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Do you know Kira? She plays Storm.",
+   "full": "Sure! Everybody knows Kira, and nobody plays Storm like her.",
+   "options": [
+    {
+     "text": "Sure! Everybody knows Kira, and nobody play Storm like her.",
+     "right": false,
+     "tag": "everybody-plural-verb",
+     "ru": "Nobody тоже «один», как he, поэтому plays с -s, а не play.",
+     "en": "Nobody is one too, like he, so plays has -s, not play."
+    },
+    {
+     "text": "Sure! Everybody knows Kira, and nobody plays Storm like her.",
+     "right": true,
+     "tag": null,
+     "ru": "После everybody и nobody глагол с -s, как после he: knows, plays.",
+     "en": "After everybody and nobody the verb takes -s, as after he: knows, plays."
+    },
+    {
+     "text": "Sure! Everybody is know Kira, and nobody plays Storm like her.",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "Everybody is know смешивает два способа: либо is + прилагательное, либо глагол с -s. Здесь глагол: everybody knows Kira.",
+     "en": "Everybody is know mixes two patterns: is + an adjective, or a verb with -s. Here it is a verb: everybody knows Kira."
+    }
+   ],
+   "translation_ru": "— Ты знаешь Киру? Она играет за Шторм. — Конечно! Все знают Киру, и никто не играет за Шторм так, как она.",
+   "gloss": "Storm — Шторм, героиня Marvel Rivals"
+  }
+ ],
+ "placement": []
+}
