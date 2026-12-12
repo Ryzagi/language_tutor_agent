@@ -438,11 +438,11 @@
    "full": "No, there's a Marvel Rivals tournament at our club, and it's at twelve.",
    "options": [
     {
-     "text": "No, there's a Marvel Rivals tournament at our club, and is at twelve.",
+     "text": "No, there's a Marvel Rivals tournament at our club, and he's at twelve.",
      "right": false,
-     "tag": "it-left-out",
-     "ru": "Во второй части нет подлежащего. Турнир уже назван, поэтому and it's at twelve.",
-     "en": "The second part has no subject. The tournament is already named, so and it's at twelve."
+     "tag": "he-she-for-thing",
+     "ru": "По-русски турнир — «он», но в английском о вещи или событии говорят it, а he — о мужчине или мальчике: and it's at twelve.",
+     "en": "Russian calls a tournament «он», but in English a thing or an event is it, and he is for a man or a boy: and it's at twelve."
     },
     {
      "text": "No, is a Marvel Rivals tournament at our club, and it's at twelve.",
@@ -683,11 +683,11 @@
      "en": "The printer comes up for the first time: there's. Then we say where it is: it's next to the window."
     },
     {
-     "text": "There's a printer in the hall. Is next to the window.",
+     "text": "There's a printer in the hall. He's next to the window.",
      "right": false,
-     "tag": "it-left-out",
-     "ru": "Во второй фразе нет подлежащего. Принтер уже назван, и перед is нужно it: It's next to the window.",
-     "en": "The second sentence has no subject. The printer is already named, so is needs it: It's next to the window."
+     "tag": "he-she-for-thing",
+     "ru": "По-русски принтер — «он», но в английском о вещи говорят it, а he — о мужчине или мальчике: It's next to the window.",
+     "en": "Russian calls a printer «он», but in English a thing is it, and he is for a man or a boy: It's next to the window."
     }
    ],
    "translation_ru": "— Мне нужно распечатать билет. — В коридоре есть принтер. Он у окна.",
@@ -1314,7 +1314,7 @@
      "right": false,
      "tag": "no-article",
      "ru": "О профессии говорят с a: I'm a nurse. По-русски «я медсестра» без артикля, поэтому его теряют.",
-     "en": "A job takes a: I'm a nurse. Russian «я медсестра» has no article, so it gets lost."
+     "en": "Nurse is countable, and one nurse needs a: I'm a nurse. Russian «я медсестра» has no article, so it gets lost."
     }
    ],
    "translation_ru": "— Кем ты работаешь? — Я медсестра в клинике. Деньги не очень, но я люблю свою работу.",
@@ -1388,35 +1388,35 @@
   },
   {
    "theme": "a1-uncountable-basic",
-   "kind": "fill_gap",
+   "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "My grandpa is a teacher, so he helps me with ___.",
-   "full": "My grandpa is a teacher, so he helps me with history homework.",
+   "sentence": "Как сказать: «Я беру рис на работу в ланч-боксе, а хлеб покупаю там»?",
+   "full": "I take rice to work in a lunch box, and I buy bread there.",
    "options": [
     {
-     "text": "a history homework",
+     "text": "I take rice to work in lunch box, and I buy bread there.",
      "right": false,
-     "tag": "a-with-uncountable",
-     "ru": "Homework не считают штуками, и a history homework — ошибка: нужно history homework.",
-     "en": "Homework is not counted one by one, so a history homework is wrong: it is history homework."
+     "tag": "no-article",
+     "ru": "Rice и bread здесь верны, но lunch box — исчисляемое, и одному ланч-боксу нужен a: in a lunch box.",
+     "en": "Rice and bread are right here, but lunch box is countable, and one lunch box needs a: in a lunch box."
     },
     {
-     "text": "history homework",
+     "text": "I take rice to work in a lunch box, and I buy bread there.",
      "right": true,
      "tag": null,
-     "ru": "History homework неисчисляемое, как любое homework: без a и без -s.",
-     "en": "History homework is uncountable, like any homework: no a and no -s."
+     "ru": "Rice и bread — неисчисляемые, без a. Lunch box исчисляемое: in a lunch box.",
+     "en": "Rice and bread are uncountable, with no a. Lunch box is countable: in a lunch box."
     },
     {
-     "text": "history homeworks",
+     "text": "I take rice to work in a lunch box, and I buy a bread there.",
      "right": false,
-     "tag": "uncountable-plural-s",
-     "ru": "К homework не прибавляют -s, даже когда заданий несколько.",
-     "en": "Homework never adds -s, even when there are several tasks."
+     "tag": "a-with-uncountable",
+     "ru": "По-русски хлеб можно посчитать, но bread, как и rice, неисчисляемое: a перед ним не ставят.",
+     "en": "Russian can count bread, but English bread, like rice, is uncountable: it takes no a."
     }
    ],
-   "translation_ru": "Мой дедушка учитель, поэтому он помогает мне с домашкой по истории.",
+   "translation_ru": "Я беру рис на работу в ланч-боксе, а хлеб покупаю там.",
    "gloss": null
   },
   {
@@ -1431,8 +1431,8 @@
      "text": "It's free! I'm student, and I don't have money.",
      "right": false,
      "tag": "no-article",
-     "ru": "О себе говорят с a: I'm a student. По-русски «я студент» без артикля, отсюда ошибка.",
-     "en": "Talking about yourself takes a: I'm a student. Russian «я студент» has no article, which is where the slip comes from."
+     "ru": "Student — исчисляемое слово, и одному студенту нужен a: I'm a student. По-русски «я студент» без артикля, отсюда ошибка.",
+     "en": "Student is countable, and one student needs a: I'm a student. Russian «я студент» has no article, which is where the slip comes from."
     },
     {
      "text": "It's free! I'm a student, and I don't have moneys.",
@@ -1556,32 +1556,32 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Я всегда делаю домашку под музыку и с чашкой чая»?",
-   "full": "I always do my homework with music and a cup of tea.",
+   "sentence": "Как сказать: «Я всегда делаю домашку под музыку и со стаканом воды»?",
+   "full": "I always do my homework with music and a glass of water.",
    "options": [
     {
-     "text": "I always do my homework with music and a cup of tea.",
+     "text": "I always do my homework with music and a glass of water.",
      "right": true,
      "tag": null,
-     "ru": "Homework и music неисчисляемые: без a и без -s. Cup исчисляемое: a cup of tea.",
-     "en": "Homework and music are uncountable: no a and no -s. Cup is countable: a cup of tea."
+     "ru": "Homework, music и water неисчисляемые: без a и без -s. Glass исчисляемое: a glass of water.",
+     "en": "Homework, music and water are uncountable: no a and no -s. Glass is countable: a glass of water."
     },
     {
-     "text": "I always do my homework with music and cup of tea.",
+     "text": "I always do my homework with music and glass of water.",
      "right": false,
      "tag": "no-article",
-     "ru": "Music без a верно, а cup — исчисляемое, и одной чашке нужен a: a cup of tea.",
-     "en": "Music with no a is right, but cup is countable, and one cup needs a: a cup of tea."
+     "ru": "Music и water без a верны, а glass — исчисляемое, и одному стакану нужен a: a glass of water.",
+     "en": "Music and water with no a are right, but glass is countable, and one glass needs a: a glass of water."
     },
     {
-     "text": "I always do my homeworks with music and a cup of tea.",
+     "text": "I always do my homeworks with music and a glass of water.",
      "right": false,
      "tag": "uncountable-plural-s",
      "ru": "У homework нет множественного числа: -s к нему не добавляют.",
      "en": "Homework has no plural: it never takes -s."
     }
    ],
-   "translation_ru": "Я всегда делаю домашку под музыку и с чашкой чая.",
+   "translation_ru": "Я всегда делаю домашку под музыку и со стаканом воды.",
    "gloss": null
   }
  ],
