@@ -12,15 +12,15 @@
      "text": "very hot",
      "right": false,
      "tag": "very-for-too",
-     "ru": "По-русски говорят «очень жарко, не уснуть», и тянет к very. Но «так жарко, что не уснуть» по-английски — too hot to sleep.",
-     "en": "Russian says «очень жарко, не уснуть», which pulls toward very. But «so hot that I can't sleep» in English is too hot to sleep."
+     "ru": "По-русски говорят «очень жарко, не уснуть», и тянет к very. Но если жара мешает уснуть, по-английски нужно too: too hot to sleep.",
+     "en": "Russian says «очень жарко, не уснуть», and this pulls toward very. But when the heat stops you sleeping, English needs too: too hot to sleep."
     },
     {
      "text": "too hot",
      "right": true,
      "tag": null,
      "ru": "Too hot to sleep: так жарко, что уснуть не получается. «Слишком» перед прилагательным — too.",
-     "en": "Too hot to sleep: so hot that you can't sleep. «Слишком» before an adjective is too."
+     "en": "Too hot to sleep: it is very hot, and you can't sleep. «Слишком» before an adjective is too."
     },
     {
      "text": "too much hot",
@@ -60,7 +60,7 @@
      "right": false,
      "tag": "very-for-too",
      "ru": "Very tired — «очень устал», но не о том, что из-за этого не смог готовить. Это говорит too: too tired to cook.",
-     "en": "Very tired means you were tired, but not that it stopped you cooking. That is what too says: too tired to cook."
+     "en": "Very tired means you were tired. It doesn't say that this stopped you cooking. Too says it: too tired to cook."
     }
    ],
    "translation_ru": null,
@@ -86,14 +86,14 @@
      "right": false,
      "tag": "very-for-too",
      "ru": "Very busy — «очень занят», и только. А что из-за дел сегодня не посмотреть код (to look at), говорит too: too busy.",
-     "en": "Very busy only says you have a lot to do. That it stops you looking at the code today (to look at) is too: too busy."
+     "en": "Very busy only says you have a lot to do. Here the work stops you looking at the code (to look at), and that is too: too busy."
     },
     {
      "text": "too busy",
      "right": true,
      "tag": null,
      "ru": "Too busy to look at: столько дел, что посмотреть код сегодня не выйдет. Too стоит перед прилагательным busy.",
-     "en": "Too busy to look at it: so much to do that you can't look at the code today. Too goes before the adjective busy."
+     "en": "Too busy to look at it: you have a lot to do, and you can't look at the code today. Too goes before the adjective busy."
     }
    ],
    "translation_ru": null,
@@ -112,14 +112,14 @@
      "right": true,
      "tag": null,
      "ru": "Дедушка болел так сильно, что не мог дойти до клиники (to go): too ill. Поэтому врач пришёл к нему сам.",
-     "en": "Grandpa was so ill that he couldn't go to the clinic (to go): too ill. So the doctor came to him."
+     "en": "Grandpa was very ill and couldn't go to the clinic (to go): too ill. So the doctor came to him."
     },
     {
      "text": "very ill",
      "right": false,
      "tag": "very-for-too",
      "ru": "Very ill — «очень болен», но не значит, что он не мог прийти. Что болезнь помешала (to go), выражает too: too ill.",
-     "en": "Very ill says he was badly ill, but not that he couldn't come. That the illness stopped him (to go) is too: too ill."
+     "en": "Very ill says he was badly ill, but not that he couldn't come. Here the illness stopped him going (to go), and that is too: too ill."
     },
     {
      "text": "too much ill",
@@ -159,7 +159,7 @@
      "right": true,
      "tag": null,
      "ru": "Руки замёрзли так, что печатать не получается (to type): too cold. Too перед прилагательным значит «слишком».",
-     "en": "Your hands are so cold that you can't type (to type): too cold. Too before an adjective means «слишком»."
+     "en": "Your hands are very cold, and you can't type (to type): too cold. Too before an adjective means «слишком»."
     }
    ],
    "translation_ru": null,
@@ -236,29 +236,29 @@
    "kind": "pick_sentence",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "Как сказать: «Он достаточно умный, но у него недостаточно опыта»?",
-   "full": "He's smart enough, but he doesn't have enough experience.",
+   "sentence": "Как сказать: «Он достаточно умный, чтобы справиться с работой, но у него недостаточно опыта»?",
+   "full": "He's smart enough to do the job, but he doesn't have enough experience.",
    "options": [
     {
-     "text": "He's smart enough, but he doesn't have enough experience.",
+     "text": "He's smart enough to do the job, but he doesn't have enough experience.",
      "right": true,
      "tag": null,
-     "ru": "Smart enough: прилагательное, потом enough. Enough experience: enough, потом существительное, и of между ними нет.",
-     "en": "Smart enough: the adjective, then enough. Enough experience: enough, then the noun, with no of between them."
+     "ru": "Smart enough to do the job: прилагательное, потом enough, потом to + глагол. Enough experience: enough перед существительным, без of.",
+     "en": "Smart enough to do the job: the adjective, then enough, then to + verb. Enough experience: enough before the noun, with no of."
     },
     {
-     "text": "He's smart enough, but he doesn't have enough of experience.",
+     "text": "He's smart enough to do the job, but he doesn't have enough of experience.",
      "right": false,
      "tag": "enough-of-before-noun",
      "ru": "«Недостаточно опыта» тянет к of, но перед голым существительным его нет: enough experience.",
      "en": "Russian «недостаточно опыта» pulls toward of, but before a bare noun there is none: enough experience."
     },
     {
-     "text": "He's enough smart, but he doesn't have enough experience.",
+     "text": "He's enough smart to do the job, but he doesn't have enough experience.",
      "right": false,
      "tag": "enough-before-adjective",
-     "ru": "С прилагательным enough не ставят вперёд, как в «достаточно умный»: правильно smart enough.",
-     "en": "With an adjective, enough does not go first as in «достаточно умный»: say smart enough."
+     "ru": "Enough относится к прилагательному smart, значит, идёт после него: smart enough to do the job, не как в «достаточно умный».",
+     "en": "Enough goes with the adjective smart, so it comes after it: smart enough to do the job, not in the order of «достаточно умный»."
     }
    ],
    "translation_ru": null,
@@ -376,7 +376,7 @@
      "right": false,
      "tag": "enough-of-before-noun",
      "ru": "Enough of time — лишний of, он из «достаточно времени». Правильно: enough time.",
-     "en": "Enough of time adds an of that comes from Russian «достаточно времени». Say enough time."
+     "en": "Enough of time adds an of. It comes from Russian «достаточно времени». Say enough time."
     },
     {
      "text": "The film is too long, and we don't have enough time.",
@@ -405,25 +405,25 @@
    "full": "It's big enough for us, but it's too far to walk to work.",
    "options": [
     {
-     "text": "It's big enough for us, but it's very far to walk to work.",
+     "text": "It's big enough for us, but it's too much far to walk to work.",
      "right": false,
-     "tag": "very-for-too",
-     "ru": "Very far только говорит, что далеко. Что до работы пешком не дойти, говорит too: too far to walk.",
-     "en": "Very far only says it is a long way. That you can't walk to work is what too says: too far to walk."
+     "tag": "too-much-before-adjective",
+     "ru": "Перед far ставят одно too, без much: too far. Too much говорят о количестве, перед неисчисляемым существительным: too much traffic.",
+     "en": "Before far, use too alone, with no much: too far. Too much is about an amount and goes before an uncountable noun: too much traffic."
     },
     {
      "text": "It's big enough for us, but it's too far to walk to work.",
      "right": true,
      "tag": null,
-     "ru": "Big enough — enough после прилагательного. Too far to walk — так далеко, что пешком не дойти.",
-     "en": "Big enough: enough after the adjective. Too far to walk: so far that you can't walk there."
+     "ru": "Big enough — enough после прилагательного. Too far to walk — до работы далеко, пешком не дойти.",
+     "en": "Big enough: enough after the adjective. Too far to walk: work is a long way off, and you can't walk there."
     },
     {
      "text": "It's enough big for us, but it's too far to walk to work.",
      "right": false,
      "tag": "enough-before-adjective",
-     "ru": "Enough не ставят перед прилагательным: не enough big, а big enough.",
-     "en": "Enough does not go before the adjective: not enough big but big enough."
+     "ru": "Когда enough относится к прилагательному, оно идёт после него: не enough big, а big enough.",
+     "en": "When enough goes with an adjective, it comes after it: not enough big but big enough."
     }
    ],
    "translation_ru": null,
@@ -449,14 +449,14 @@
      "right": false,
      "tag": "very-for-too",
      "ru": "Very full — «очень сыт», и только. А ты сыт настолько, что не двинуться: это too full to move.",
-     "en": "Very full only means you ate a lot. You mean so full that you can't move: that is too full to move."
+     "en": "Very full only means you ate a lot. You mean the food stops you moving: too full to move."
     },
     {
      "text": "Sorry, I ate too much cake. I'm too full to move!",
      "right": true,
      "tag": null,
      "ru": "Too much cake — о количестве торта. Too full to move — так наелся, что не двинуться: перед прилагательным одно too.",
-     "en": "Too much cake is about the amount of cake. Too full to move: so full you can't move, with too alone before the adjective."
+     "en": "Too much cake is about the amount of cake. Too full to move: you ate a lot, and now you can't move. Too stands alone before the adjective."
     }
    ],
    "translation_ru": null,
@@ -475,7 +475,7 @@
      "right": true,
      "tag": null,
      "ru": "Too much work — перед существительным work. Too tired to go — так устал, что никуда не пойдёшь: перед прилагательным одно too.",
-     "en": "Too much work: before the noun work. Too tired to go: so tired you won't go anywhere, with too alone before the adjective."
+     "en": "Too much work: before the noun work. Too tired to go: you are tired, and you won't go anywhere. Too stands alone before the adjective."
     },
     {
      "text": "Not tonight. I had too much work today, and I'm too much tired to go anywhere.",
@@ -489,7 +489,7 @@
      "right": false,
      "tag": "very-for-too",
      "ru": "Very tired говорит только, что ты устал. А что из-за этого никуда не пойдёшь (to go), говорит too: too tired.",
-     "en": "Very tired only says you are tired. That it stops you going anywhere (to go) takes too: too tired."
+     "en": "Very tired only says you are tired. Here it stops you going anywhere (to go), and that takes too: too tired."
     }
    ],
    "translation_ru": null,
@@ -508,14 +508,14 @@
      "right": false,
      "tag": "very-for-too",
      "ru": "В very nice very на месте, а перед cold to swim нет: холод мешает купаться, это too cold.",
-     "en": "Very fits in very nice, but not before cold to swim: the cold stops you swimming, which is too cold."
+     "en": "Very fits in very nice, but not before cold to swim: the cold stops you swimming, and that is too cold."
     },
     {
      "text": "It's very nice, but it's too cold to swim today.",
      "right": true,
      "tag": null,
      "ru": "Very nice просто хвалит озеро. Too cold to swim — так холодно, что купаться нельзя.",
-     "en": "Very nice just praises the lake. Too cold to swim: so cold that you can't swim."
+     "en": "Very nice just praises the lake. Too cold to swim: the water is cold, and you can't swim."
     },
     {
      "text": "It's very nice, but it's too much cold to swim today.",
@@ -548,18 +548,18 @@
      "right": true,
      "tag": null,
      "ru": "Too busy to play — дел столько, что играть некогда. Fast enough — enough после прилагательного.",
-     "en": "Too busy to play: so much to do that there is no time to play. Fast enough: enough after the adjective."
+     "en": "Too busy to play: you have a lot to do and no time to play. Fast enough: enough after the adjective."
     },
     {
      "text": "Sorry, I'm very busy to play, and my internet isn't fast enough anyway.",
      "right": false,
      "tag": "very-for-too",
      "ru": "Very busy — «очень занят», но не «настолько, что не могу играть». Для этого нужно too: too busy to play.",
-     "en": "Very busy means you have a lot on, not that you can't play because of it. For that you need too: too busy to play."
+     "en": "Very busy means you have a lot on. It doesn't say you can't play because of it. For that you need too: too busy to play."
     }
    ],
    "translation_ru": null,
-   "gloss": null
+   "gloss": "healer — хилер, лекарь команды"
   },
   {
    "theme": "a2-too-enough",
@@ -588,7 +588,7 @@
      "right": true,
      "tag": null,
      "ru": "Too dark to take any — так темно, что снять не вышло. Good enough — enough после прилагательного good.",
-     "en": "Too dark to take any: so dark that taking photos didn't work. Good enough: enough after the adjective good."
+     "en": "Too dark to take any: it was dark, and you couldn't take photos. Good enough: enough after the adjective good."
     }
    ],
    "translation_ru": null,
@@ -607,7 +607,7 @@
      "right": true,
      "tag": null,
      "ru": "Too ill to play — болеют так, что играть не могут. Enough people — enough перед существительным, без of.",
-     "en": "Too ill to play: so ill that they can't play. Enough people: enough before the noun, with no of."
+     "en": "Too ill to play: they are ill and can't play. Enough people: enough before the noun, with no of."
     },
     {
      "text": "No, three of our players are too ill to play, and we don't have enough of people.",
@@ -647,14 +647,14 @@
      "right": false,
      "tag": "very-for-too",
      "ru": "Very busy — «очень заняты», но не «так, что перерыв невозможен». Это too: too busy to take a break.",
-     "en": "Very busy means there is a lot to do, not that a break is impossible. That is too: too busy to take a break."
+     "en": "Very busy means there is a lot to do. It doesn't say a break is impossible. Too says it: too busy to take a break."
     },
     {
      "text": "No. We don't have enough nurses today, so everyone is too busy to take a break.",
      "right": true,
      "tag": null,
      "ru": "Enough nurses — без of. Too busy to take a break — так заняты, что перерыв не сделать.",
-     "en": "Enough nurses: no of. Too busy to take a break: so busy that nobody can stop for a break."
+     "en": "Enough nurses: no of. Too busy to take a break: there is a lot of work, and nobody can stop for a break."
     }
    ],
    "translation_ru": null,
@@ -666,28 +666,28 @@
    "interest": "marvel_rivals",
    "contrast": false,
    "sentence": "Do we have six people for tonight?",
-   "full": "Yes, we have enough players. But are we good enough?",
+   "full": "Yes, we have enough players. But are we good enough to win?",
    "options": [
     {
-     "text": "Yes, we have enough players. But are we good enough?",
+     "text": "Yes, we have enough players. But are we good enough to win?",
      "right": true,
      "tag": null,
-     "ru": "Enough players — enough перед существительным. Good enough — после прилагательного, в вопросе тоже.",
-     "en": "Enough players: enough before the noun. Good enough: after the adjective, in a question too."
+     "ru": "Enough players — enough перед существительным. Good enough to win — после прилагательного, потом to + глагол, и в вопросе тоже.",
+     "en": "Enough players: enough before the noun. Good enough to win: enough after the adjective, then to + verb, in a question too."
     },
     {
-     "text": "Yes, we have enough of players. But are we good enough?",
+     "text": "Yes, we have enough of players. But are we good enough to win?",
      "right": false,
      "tag": "enough-of-before-noun",
      "ru": "Enough of players — лишний of. Перед существительным без the или my: enough players.",
      "en": "Enough of players has an extra of. Before a noun with no the or my: enough players."
     },
     {
-     "text": "Yes, we have enough players. But are we enough good?",
+     "text": "Yes, we have enough players. But are we enough good to win?",
      "right": false,
      "tag": "enough-before-adjective",
-     "ru": "В вопросе порядок тот же: enough после прилагательного, good enough, а не enough good.",
-     "en": "A question keeps the same order: enough after the adjective, good enough, not enough good."
+     "ru": "В вопросе порядок тот же: enough после прилагательного, good enough to win, а не enough good.",
+     "en": "A question keeps the same order: enough after the adjective, good enough to win, not enough good."
     }
    ],
    "translation_ru": null,
@@ -705,8 +705,8 @@
      "text": "Not well. My new pillow isn't enough soft, so I didn't get enough sleep.",
      "right": false,
      "tag": "enough-before-adjective",
-     "ru": "Enough soft ставит enough вперёд, а с прилагательным оно идёт после: soft enough. Впереди enough стоит перед существительным: enough sleep.",
-     "en": "Enough soft puts enough first, but with an adjective it goes after: soft enough. Enough goes first with a noun: enough sleep."
+     "ru": "Enough soft — порядок из «достаточно мягкая». С прилагательным enough идёт после него: soft enough. А с существительным — перед ним: enough sleep.",
+     "en": "Enough soft copies «достаточно мягкая». With an adjective, enough comes after it: soft enough. With a noun, it comes before it: enough sleep."
     },
     {
      "text": "Not well. My new pillow isn't soft enough, so I didn't get enough sleep.",
@@ -812,7 +812,7 @@
      "right": false,
      "tag": "the-for-general-noun",
      "ru": "The spiders — какие-то определённые пауки, известные вам обоим. А брат не боится пауков вообще, тут the не нужен.",
-     "en": "The spiders would be particular spiders you both know. Your brother isn't afraid of spiders in general, so no the."
+     "en": "The spiders would mean particular spiders: you both know them. Your brother isn't afraid of spiders in general, so no the."
     },
     {
      "text": "spider",
@@ -838,7 +838,7 @@
      "right": false,
      "tag": "the-for-general-noun",
      "ru": "The animals — определённые животные, о которых вы уже говорили. Их тут нет: речь о животных вообще.",
-     "en": "The animals would mean particular animals you both have in mind. There are none here: this is animals in general."
+     "en": "The animals would mean particular animals, already named. There are none here: this is animals in general."
     },
     {
      "text": "animal",
@@ -885,7 +885,7 @@
      "right": false,
      "tag": "the-for-general-noun",
      "ru": "The clowns — определённые клоуны, например в цирке, где вы сидите. А тут о клоунах вообще, и the не нужен.",
-     "en": "The clowns would be particular clowns, say at a circus you are at. Here it is clowns in general, so no the."
+     "en": "The clowns would be particular clowns, say at a circus with you both there. Here it is clowns in general, so no the."
     }
    ],
    "translation_ru": null,
@@ -911,7 +911,7 @@
      "right": false,
      "tag": "the-for-general-noun",
      "ru": "С the это были бы определённые книги, о которых речь уже шла. А It's cheaper — о том, как ты покупаешь книги вообще.",
-     "en": "With the, these would be particular books already talked about. It's cheaper is about how you buy books in general."
+     "en": "With the, these would be particular books, already talked about. It's cheaper is about buying books in general."
     },
     {
      "text": "book",
@@ -944,14 +944,14 @@
      "right": false,
      "tag": "the-for-general-noun",
      "ru": "The websites — какие-то определённые сайты, известные собеседнику. А тут рассказ о работе вообще.",
-     "en": "The websites would be particular sites the listener knows. This is about your work in general."
+     "en": "The websites would be particular sites: the listener knows them. This is about your work in general."
     },
     {
      "text": "websites",
      "right": true,
      "tag": null,
      "ru": "Ты рассказываешь, чем занимаешься вообще: делаешь сайты. Множественное число без the: websites.",
-     "en": "You are saying what you do in general: you build sites. Plural with no the: websites."
+     "en": "You are talking about your work in general: you build sites. Plural with no the: websites."
     }
    ],
    "translation_ru": null,
@@ -970,7 +970,7 @@
      "right": false,
      "tag": "the-for-general-noun",
      "ru": "The flowers — определённые цветы, которые вы оба видите. А правило больницы — о любых цветах.",
-     "en": "The flowers would be particular flowers you can both see. The hospital rule is about any flowers."
+     "en": "The flowers would be particular flowers in front of you both. The hospital rule is about any flowers."
     },
     {
      "text": "flowers",
@@ -995,29 +995,29 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "I can drive ___, so a delivery job is perfect for me.",
-   "full": "I can drive vans, so a delivery job is perfect for me.",
+   "sentence": "I can drive ___, so I'd like to work as a driver.",
+   "full": "I can drive buses, so I'd like to work as a driver.",
    "options": [
     {
-     "text": "vans",
+     "text": "buses",
      "right": true,
      "tag": null,
-     "ru": "Ты умеешь водить фургоны вообще, любые: vans, множественное число без the.",
-     "en": "You can drive vans in general, any vans: vans, plural with no the."
+     "ru": "Ты умеешь водить автобусы вообще, любые: buses, множественное число без the.",
+     "en": "You can drive buses in general, any buses: buses, plural with no the."
     },
     {
-     "text": "van",
+     "text": "bus",
      "right": false,
      "tag": "singular-for-general-plural",
-     "ru": "Van в единственном числе не стоит без слова перед ним (a van — один фургон). А ты говоришь о фургонах вообще: vans.",
-     "en": "Van in the singular can't stand without a word before it (a van is one van). You are talking about vans in general: vans."
+     "ru": "Bus в единственном числе не стоит без слова перед ним (a bus — один автобус). А ты говоришь об автобусах вообще: buses.",
+     "en": "Bus in the singular can't stand without a word before it (a bus is one bus). You are talking about buses in general: buses."
     },
     {
-     "text": "the vans",
+     "text": "the buses",
      "right": false,
      "tag": "the-for-general-noun",
-     "ru": "The vans — определённые фургоны, например фургоны этой фирмы. А ты рассказываешь, что водишь фургоны вообще.",
-     "en": "The vans would be particular vans, like this company's vans. You are saying you can drive vans in general."
+     "ru": "The buses — определённые автобусы, например автобусы этой фирмы. А ты рассказываешь, что водишь автобусы вообще.",
+     "en": "The buses would be particular buses, like this company's buses. You are saying you can drive buses in general."
     }
    ],
    "translation_ru": null,
@@ -1116,7 +1116,7 @@
      "right": true,
      "tag": null,
      "ru": "The train — поезд, понятный вам обоим. А самолёты ты не любишь вообще: planes, без the.",
-     "en": "The train is a train you both have in mind. Planes you dislike in general: planes, with no the."
+     "en": "The train is one train, and you both know it. Planes you dislike in general: planes, with no the."
     }
    ],
    "translation_ru": null,
@@ -1134,15 +1134,15 @@
      "text": "Not really. I love music, but the music in this cafe is awful.",
      "right": true,
      "tag": null,
-     "ru": "Music без the — музыка вообще. The music in this cafe — та, что играет в этом кафе, конкретная, поэтому с the.",
-     "en": "Music with no the is music in general. The music in this cafe is the music playing here, so it takes the."
+     "ru": "Music без the — музыка вообще. The music in this cafe — та, что играет в этом кафе сейчас, поэтому с the.",
+     "en": "Music with no the is music in general. The music in this cafe is the music here and now, so it takes the."
     },
     {
      "text": "Not really. I love the music, but the music in this cafe is awful.",
      "right": false,
      "tag": "the-for-general-noun",
      "ru": "В первой части речь о музыке вообще, а не о какой-то известной вам: love music, без the.",
-     "en": "In the first part you mean music in general, not some music you both know: love music, with no the."
+     "en": "In the first part you mean music in general, not some particular music: love music, with no the."
     },
     {
      "text": "Not really. I love music, but music in this cafe is awful.",
@@ -1160,29 +1160,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": true,
-   "sentence": "Как сказать: «Кофе помогает мне проснуться, а кофе у нас в офисе очень крепкий»?",
-   "full": "Coffee helps me wake up, and the coffee in our office is very strong.",
+   "sentence": "Как сказать: «Кофе помогает мне проснуться, но кофе в отеле сегодня утром был холодный»?",
+   "full": "Coffee helps me wake up, but the coffee at the hotel this morning was cold.",
    "options": [
     {
-     "text": "The coffee helps me wake up, and the coffee in our office is very strong.",
+     "text": "The coffee helps me wake up, but the coffee at the hotel this morning was cold.",
      "right": false,
      "tag": "the-for-general-noun",
      "ru": "The coffee в начале значило бы какой-то известный вам кофе. А будит кофе вообще: Coffee helps me.",
-     "en": "The coffee at the start would mean some coffee you both know. Coffee in general wakes you up: Coffee helps me."
+     "en": "The coffee at the start would mean some particular coffee. Coffee in general wakes you up: Coffee helps me."
     },
     {
-     "text": "Coffee helps me wake up, and coffee in our office is very strong.",
+     "text": "Coffee helps me wake up, but coffee at the hotel this morning was cold.",
      "right": false,
      "tag": "the-left-out",
-     "ru": "Кофе у вас в офисе — уже не кофе вообще, а конкретный. Перед ним нужен the: the coffee in our office.",
-     "en": "The coffee in your office is not coffee in general but one particular coffee. It needs the: the coffee in our office."
+     "ru": "Кофе в отеле сегодня утром — не кофе вообще, а конкретный: одно место, одно утро. Ему нужен the: the coffee at the hotel this morning.",
+     "en": "Coffee at the hotel this morning is not coffee in general but particular: one place, one morning. It needs the."
     },
     {
-     "text": "Coffee helps me wake up, and the coffee in our office is very strong.",
+     "text": "Coffee helps me wake up, but the coffee at the hotel this morning was cold.",
      "right": true,
      "tag": null,
-     "ru": "Coffee helps me — о кофе вообще, без артикля. The coffee in our office — конкретный, офисный, поэтому the.",
-     "en": "Coffee helps me is about coffee in general, with no article. The coffee in our office is particular, so the."
+     "ru": "Coffee helps me — о кофе вообще, без артикля. The coffee at the hotel this morning — конкретный кофе: в этом отеле, сегодня утром. Поэтому the.",
+     "en": "Coffee helps me is about coffee in general, with no article. The coffee at the hotel this morning is particular: one place, one morning. So the."
     }
    ],
    "translation_ru": null,
@@ -1207,15 +1207,15 @@
      "text": "I love pizza. Sadly, the pizza at that new place was really bad.",
      "right": true,
      "tag": null,
-     "ru": "I love pizza — о пицце вообще, без артикля. The pizza at that new place — та, что была в том месте, с the.",
-     "en": "I love pizza is about pizza in general, with no article. The pizza at that new place is the one you had there, so the."
+     "ru": "I love pizza — о пицце вообще, без артикля. The pizza at that new place — та, что была вчера в том месте, с the.",
+     "en": "I love pizza is about pizza in general, with no article. The pizza at that new place is last night's pizza, so the."
     },
     {
      "text": "I love the pizza. Sadly, the pizza at that new place was really bad.",
      "right": false,
      "tag": "the-for-general-noun",
      "ru": "The pizza в первой фразе — какая-то известная вам пицца. А ты любишь пиццу вообще: I love pizza.",
-     "en": "The pizza in the first sentence would be some pizza you both know. You love pizza in general: I love pizza."
+     "en": "The pizza in the first sentence would be some particular pizza. You love pizza in general: I love pizza."
     }
    ],
    "translation_ru": null,
@@ -1325,29 +1325,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Моя дочь обожает лошадей и знает о них всё»?",
-   "full": "My daughter loves horses and knows everything about them.",
+   "sentence": "Как сказать: «За деньги друзей не купишь»?",
+   "full": "Money can't buy friends.",
    "options": [
     {
-     "text": "My daughter loves horses and knows everything about them.",
+     "text": "Money can't buy friends.",
      "right": true,
      "tag": null,
-     "ru": "Лошади тут вообще, все сразу: horses, множественное число без артикля.",
-     "en": "Horses here means all horses, as a kind: horses, plural with no article."
+     "ru": "Money — деньги вообще, friends — друзья вообще: неисчисляемое слово и множественное число, оба без артикля.",
+     "en": "Money means money in general, and friends means friends in general: an uncountable noun and a plural, both with no article."
     },
     {
-     "text": "My daughter loves horse and knows everything about them.",
+     "text": "Money can't buy friend.",
      "right": false,
      "tag": "singular-for-general-plural",
-     "ru": "Horse — одна лошадь, и без a она тут не стоит. А them показывает, что речь о многих: horses.",
-     "en": "Horse is one horse and can't stand here without a. Them shows you mean many: horses."
+     "ru": "Friend — исчисляемое слово, и без a оно не стоит. О друзьях вообще — friends.",
+     "en": "Friend is a countable word and can't stand without a. For friends in general: friends."
     },
     {
-     "text": "My daughter loves the horses and knows everything about them.",
+     "text": "The money can't buy friends.",
      "right": false,
      "tag": "the-for-general-noun",
-     "ru": "The horses — определённые лошади, например на ферме у бабушки. А дочь любит лошадей вообще.",
-     "en": "The horses would be particular horses, say on grandma's farm. Your daughter loves horses in general."
+     "ru": "The money — какие-то определённые деньги, например твоя зарплата. А тут о деньгах вообще, без the.",
+     "en": "The money would be some particular money, like your pay. This is about money in general, so no the."
     }
    ],
    "translation_ru": null,
@@ -1358,29 +1358,29 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Why did you leave the party so early?",
-   "full": "I don't like big parties. Too many people!",
+   "sentence": "Why don't you get a dog?",
+   "full": "Our flat is tiny, and big dogs need a lot of space.",
    "options": [
     {
-     "text": "I don't like the big parties. Too many people!",
+     "text": "Our flat is tiny, and the big dogs need a lot of space.",
      "right": false,
      "tag": "the-for-general-noun",
-     "ru": "С the это были бы определённые вечеринки. А ты объясняешь, что не любишь любые большие вечеринки.",
-     "en": "With the, these would be particular parties. You are explaining that you don't like any big parties."
+     "ru": "The big dogs — какие-то определённые собаки. А ты говоришь о больших собаках вообще, без the.",
+     "en": "The big dogs would be some particular dogs. You are talking about big dogs in general, so no the."
     },
     {
-     "text": "I don't like big parties. Too many people!",
+     "text": "Our flat is tiny, and big dogs need a lot of space.",
      "right": true,
      "tag": null,
-     "ru": "Big parties — большие вечеринки вообще, любые: множественное число без the.",
-     "en": "Big parties means big parties in general, any of them: plural with no the."
+     "ru": "Big dogs — большие собаки вообще, любые: множественное число без артикля.",
+     "en": "Big dogs means big dogs in general, any big dogs: plural with no article."
     },
     {
-     "text": "I don't like big party. Too many people!",
+     "text": "Our flat is tiny, and big dog needs a lot of space.",
      "right": false,
      "tag": "singular-for-general-plural",
-     "ru": "Big party без a — одна вечеринка, и так не говорят. Тебе не нравятся все большие вечеринки: big parties.",
-     "en": "Big party with no a is one party, and English doesn't say it like that. You don't like any big parties: big parties."
+     "ru": "По-русски «большой собаке нужно много места» говорят обо всех собаках сразу. В английском big dog без a так не стоит: big dogs.",
+     "en": "Russian «большой собаке нужно много места» can mean all big dogs. In English big dog with no a can't stand like this: big dogs."
     }
    ],
    "translation_ru": null,
@@ -1399,7 +1399,7 @@
      "right": false,
      "tag": "singular-for-general-plural",
      "ru": "Free app без a — одно приложение без артикля, так нельзя. Ты не доверяешь любым бесплатным приложениям: free apps.",
-     "en": "Free app with no a is one app with no article, which doesn't work. You don't trust any free apps: free apps."
+     "en": "Free app with no a is one app with no article. English doesn't allow it. You don't trust any free apps: free apps."
     },
     {
      "text": "No, thanks. I don't trust the free apps.",
@@ -1417,7 +1417,7 @@
     }
    ],
    "translation_ru": null,
-   "gloss": null
+   "gloss": "trust — доверять"
   },
   {
    "theme": "a2-zero-article-general",
@@ -1439,14 +1439,14 @@
      "right": false,
      "tag": "the-for-general-noun",
      "ru": "The people — определённые люди, известные вам. А дедушка говорит о людях вообще: people.",
-     "en": "The people would be particular people you both know. Grandpa means people in general: people."
+     "en": "The people would mean one particular group, and you both know it. Grandpa means people in general: people."
     },
     {
      "text": "Grandpa says people don't write letter any more.",
      "right": false,
      "tag": "singular-for-general-plural",
      "ru": "Write letter — одно письмо без a, так не говорят. Люди не пишут писем вообще: letters.",
-     "en": "Write letter has one letter with no a, which English doesn't allow. People don't write letters at all now: letters."
+     "en": "Write letter has one letter with no a. English doesn't allow it. People don't write letters at all now: letters."
     }
    ],
    "translation_ru": null,
@@ -1458,28 +1458,28 @@
    "interest": "lol",
    "contrast": false,
    "sentence": "Why do you always play Yuumi?",
-   "full": "I love cats, and she's a cat!",
+   "full": "Because she's a cat, and cats make everything better!",
    "options": [
     {
-     "text": "I love cat, and she's a cat!",
+     "text": "Because she's a cat, and cat makes everything better!",
      "right": false,
      "tag": "singular-for-general-plural",
-     "ru": "Cat без a — так не говорят. О кошках вообще — cats; a cat во второй части — про одну кошку.",
-     "en": "Cat with no a can't stand here. For cats in general, say cats; a cat in the second part is about one."
+     "ru": "Cat без a — одна кошка, так не говорят. О кошках вообще — cats, а a cat в первой части — про одну.",
+     "en": "Cat with no a is one cat, and English doesn't say it like that. For cats in general: cats; a cat in the first part is about one."
     },
     {
-     "text": "I love cats, and she's a cat!",
+     "text": "Because she's a cat, and cats make everything better!",
      "right": true,
      "tag": null,
-     "ru": "I love cats — о кошках вообще: множественное число без артикля. She's a cat — про одну, с a.",
-     "en": "I love cats is about cats in general: plural with no article. She's a cat is about one cat, with a."
+     "ru": "She's a cat — про одну кошку, с a. Cats make everything better — о кошках вообще: множественное число без артикля.",
+     "en": "She's a cat is about one cat, with a. Cats make everything better is about cats in general: plural with no article."
     },
     {
-     "text": "I love the cats, and she's a cat!",
+     "text": "Because she's a cat, and the cats make everything better!",
      "right": false,
      "tag": "the-for-general-noun",
-     "ru": "The cats — какие-то определённые кошки. А ты любишь кошек вообще: cats.",
-     "en": "The cats would be some particular cats. You love cats in general: cats."
+     "ru": "The cats — какие-то определённые кошки. А тут о кошках вообще: cats.",
+     "en": "The cats would be some particular cats. This is about cats in general: cats."
     }
    ],
    "translation_ru": null,
@@ -1491,24 +1491,24 @@
    "interest": "overwatch",
    "contrast": false,
    "sentence": "Do you play other games?",
-   "full": "Not really. I don't usually like shooters. Overwatch is different.",
+   "full": "Not really. I think shooters are boring, but Overwatch is different.",
    "options": [
     {
-     "text": "Not really. I don't usually like the shooters. Overwatch is different.",
+     "text": "Not really. I think the shooters are boring, but Overwatch is different.",
      "right": false,
      "tag": "the-for-general-noun",
-     "ru": "The shooters — определённые шутеры, о которых вы уже говорили. А тут о шутерах вообще.",
-     "en": "The shooters would be particular shooters you both have in mind. Here it is shooters in general."
+     "ru": "The shooters — какие-то определённые шутеры. А ты говоришь о таких играх вообще: shooters.",
+     "en": "The shooters would be some particular shooters. You mean games of this kind in general: shooters."
     },
     {
-     "text": "Not really. I don't usually like shooter. Overwatch is different.",
+     "text": "Not really. I think shooter is boring, but Overwatch is different.",
      "right": false,
      "tag": "singular-for-general-plural",
-     "ru": "Shooter — одна игра, и без a она тут не стоит. Обо всех таких играх — shooters.",
-     "en": "Shooter is one game and can't stand here without a. For all games of this kind: shooters."
+     "ru": "Shooter без a — одна игра, и так не говорят. О шутерах вообще — shooters.",
+     "en": "Shooter with no a is one game, and English doesn't say it like that. For shooters in general: shooters."
     },
     {
-     "text": "Not really. I don't usually like shooters. Overwatch is different.",
+     "text": "Not really. I think shooters are boring, but Overwatch is different.",
      "right": true,
      "tag": null,
      "ru": "Шутеры тут вообще, как вид игр: shooters, без the.",
@@ -1531,14 +1531,14 @@
      "right": true,
      "tag": null,
      "ru": "Old cameras — старые фотоаппараты вообще, такие ты и собираешь: без the, во множественном числе.",
-     "en": "Old cameras means old cameras in general, the kind you collect: no the, plural."
+     "en": "Old cameras means old cameras in general, the kind for your collection: no the, plural."
     },
     {
      "text": "I collect the old cameras. I have about forty now.",
      "right": false,
      "tag": "the-for-general-noun",
      "ru": "The old cameras — какие-то определённые фотоаппараты, известные собеседнику. А ты собираешь старые фотоаппараты вообще.",
-     "en": "The old cameras would be particular cameras the listener knows. You collect old cameras in general."
+     "en": "The old cameras would be particular cameras: the listener knows them. You collect old cameras in general."
     },
     {
      "text": "I collect old camera. I have about forty now.",
@@ -1556,33 +1556,33 @@
    "kind": "pick_reply",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Want to play a few matches tonight?",
-   "full": "Sure! I like playing with friends more than with strangers.",
+   "sentence": "Why did we lose that match?",
+   "full": "We didn't talk at all, and teamwork wins games.",
    "options": [
     {
-     "text": "Sure! I like playing with the friends more than with strangers.",
+     "text": "We didn't talk at all, and the teamwork wins games.",
      "right": false,
      "tag": "the-for-general-noun",
-     "ru": "The friends — какие-то определённые друзья. А ты сравниваешь друзей вообще с незнакомыми: with friends.",
-     "en": "The friends would be particular friends. You are comparing friends in general with strangers: with friends."
+     "ru": "The teamwork — какая-то определённая командная работа. А тут о ней вообще, как правило игры: teamwork wins games.",
+     "en": "The teamwork would be some particular teamwork. This is about teamwork in general, like a rule: teamwork wins games."
     },
     {
-     "text": "Sure! I like playing with friends more than with strangers.",
+     "text": "We didn't talk at all, and teamwork wins games.",
      "right": true,
      "tag": null,
-     "ru": "Friends и strangers — друзья и незнакомые вообще: оба слова во множественном числе без the.",
-     "en": "Friends and strangers mean friends and strangers in general: both plural with no the."
+     "ru": "Teamwork — неисчисляемое слово о командной игре вообще, без артикля. Games — тоже о матчах вообще.",
+     "en": "Teamwork is an uncountable word for playing as a team in general, with no article. Games also means games in general."
     },
     {
-     "text": "Sure! I like playing with friend more than with strangers.",
+     "text": "We didn't talk at all, and teamwork wins game.",
      "right": false,
      "tag": "singular-for-general-plural",
-     "ru": "Friend — исчисляемое слово, одно без a или my не стоит. Как и strangers, нужно множественное: friends.",
-     "en": "Friend is countable and can't stand alone without a or my. Like strangers, it needs the plural: friends."
+     "ru": "Game — исчисляемое слово, одно без a не стоит. О матчах вообще — games.",
+     "en": "Game is a countable word and can't stand alone without a. For games in general: games."
     }
    ],
    "translation_ru": null,
-   "gloss": "strangers — незнакомые люди"
+   "gloss": "teamwork — командная работа"
   }
  ],
  "placement": []
