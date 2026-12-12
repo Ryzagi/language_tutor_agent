@@ -13,7 +13,7 @@
      "right": true,
      "tag": null,
      "ru": "Отрицание одно: not в don't, а дальше anything. Вместе это и значит «ничего не знаю».",
-     "en": "There is one negative, not in don't, and then anything. Together they mean «ничего не знаю»."
+     "en": "There is one negative: the not in don't. Anything comes after it, and together they mean «ничего не знаю»."
     },
     {
      "text": "don't know nothing",
@@ -39,28 +39,28 @@
    "interest": "general",
    "contrast": false,
    "sentence": "So you're in your new flat! Was the move easy?",
-   "full": "No! Nobody helped me, and I didn't find any boxes.",
+   "full": "No! Nobody helped me, and I didn't have any boxes.",
    "options": [
     {
-     "text": "No! Nobody didn't help me, and I didn't find any boxes.",
+     "text": "No! Nobody didn't help me, and I didn't have any boxes.",
      "right": false,
      "tag": "no-word-subject-with-not",
      "ru": "Nobody уже значит «никто», и didn't после него лишнее, хотя по-русски «никто не помог». Нужно nobody helped.",
      "en": "Nobody already means «никто», so didn't after it is extra, though Russian says «никто не помог». You need nobody helped."
     },
     {
-     "text": "No! Nobody helped me, and I didn't find any boxes.",
+     "text": "No! Nobody helped me, and I didn't have any boxes.",
      "right": true,
      "tag": null,
      "ru": "В каждой половине по одному отрицанию: nobody при helped и not в didn't при any.",
-     "en": "Each half has one negative: nobody with helped, and not in didn't with any."
+     "en": "Each half has one negative: nobody with helped, and the not in didn't with any."
     },
     {
-     "text": "No! Nobody helped me, and I found no any boxes.",
+     "text": "No! Nobody helped me, and I had no any boxes.",
      "right": false,
      "tag": "no-any",
-     "ru": "No any по словам значит «никаких», но no и any рядом не ставят. Нужно didn't find any boxes или found no boxes.",
-     "en": "No any is Russian «никаких» word for word, but no and any do not go together. You need didn't find any boxes, or found no boxes."
+     "ru": "No any по словам значит «никаких», но no и any рядом не ставят. Нужно didn't have any boxes или had no boxes.",
+     "en": "No any is Russian «никаких» word for word, but no and any do not go together. You need didn't have any boxes, or had no boxes."
     }
    ],
    "translation_ru": null,
@@ -112,7 +112,7 @@
      "right": true,
      "tag": null,
      "ru": "Nothing уже отрицание, поэтому changed без didn't. Во второй фразе тоже одно отрицание: not в don't и any.",
-     "en": "Nothing is already negative, so changed has no didn't. The second sentence also has one negative: not in don't, with any."
+     "en": "Nothing is already negative, so changed has no didn't. The second sentence also has one negative: the not in don't, with any after it."
     },
     {
      "text": "No, nothing didn't change. I still don't have any sound.",
@@ -270,28 +270,28 @@
    "interest": "medicine",
    "contrast": false,
    "sentence": "How was your night shift?",
-   "full": "Quiet. Nothing happened, and I didn't see any new patients.",
+   "full": "Quiet. I didn't see any new patients after midnight.",
    "options": [
     {
-     "text": "Quiet. Nothing didn't happen, and I didn't see any new patients.",
+     "text": "Quiet. I didn't see no new patients after midnight.",
      "right": false,
-     "tag": "no-word-subject-with-not",
-     "ru": "Nothing и didn't дают два отрицания в одной половине. По-русски «ничего не случилось», а в английском nothing happened.",
-     "en": "Nothing and didn't are two negatives in one half. Russian says «ничего не случилось», but English says nothing happened."
+     "tag": "not-with-no-word",
+     "ru": "Didn't и no — два отрицания, как в русском «не видел никаких». После didn't нужен any.",
+     "en": "Didn't and no are two negatives, as in Russian «не видел никаких». After didn't you need any."
     },
     {
-     "text": "Quiet. Nothing happened, and I saw no any new patients.",
+     "text": "Quiet. I saw no any new patients after midnight.",
      "right": false,
      "tag": "no-any",
-     "ru": "No и any рядом не стоят: «никаких» по-английски либо no, либо not ... any. Нужно didn't see any new patients.",
-     "en": "No and any never stand together: «никаких» is either no or not ... any. You need didn't see any new patients."
+     "ru": "No и any рядом не ставят: «никаких» по-английски либо no, либо not ... any. Нужно didn't see any или saw no new patients.",
+     "en": "No and any never stand together: «никаких» is either no or not ... any. You need didn't see any, or saw no new patients."
     },
     {
-     "text": "Quiet. Nothing happened, and I didn't see any new patients.",
+     "text": "Quiet. I didn't see any new patients after midnight.",
      "right": true,
      "tag": null,
-     "ru": "Nothing при happened даёт одно отрицание, и didn't при any тоже одно.",
-     "en": "Nothing with happened gives one negative, and didn't with any gives one as well."
+     "ru": "Отрицание одно: not в didn't, а any после него значит «никаких».",
+     "en": "There is one negative: the not in didn't. Any after it means «никаких»."
     }
    ],
    "translation_ru": null,
@@ -383,7 +383,7 @@
      "right": true,
      "tag": null,
      "ru": "Отрицание одно, not в don't, а any после него значит «никаких»: I don't have any cash.",
-     "en": "There is one negative, not in don't, and any after it means «никаких»: I don't have any cash."
+     "en": "There is one negative: the not in don't. Any after it means «никаких»: I don't have any cash."
     },
     {
      "text": "have no any",
@@ -423,7 +423,7 @@
      "right": true,
      "tag": null,
      "ru": "Not в don't здесь единственное отрицание, а any стоит после него: «у меня нет вопросов».",
-     "en": "Not in don't is the only negative here, and any comes after it: «у меня нет вопросов»."
+     "en": "The not in don't is the only negative here, and any comes after it: «у меня нет вопросов»."
     }
    ],
    "translation_ru": null,
@@ -442,7 +442,7 @@
      "right": true,
      "tag": null,
      "ru": "Not в didn't здесь единственное отрицание, а anything после него значит «ничего»: didn't find anything.",
-     "en": "Not in didn't is the only negative here, and anything after it means «ничего»: didn't find anything."
+     "en": "The not in didn't is the only negative here, and anything after it means «ничего»: didn't find anything."
     },
     {
      "text": "didn't find nothing",
@@ -455,8 +455,8 @@
      "text": "found anything",
      "right": false,
      "tag": "any-as-negative",
-     "ru": "Found anything не значит «ничего не нашла»: anything не отрицание, а not тут нет. Нужно didn't find anything.",
-     "en": "Found anything does not mean she found nothing: anything is not negative, and there is no not. You need didn't find anything."
+     "ru": "Found anything не значит «ничего не нашёл»: anything не отрицание, а not тут нет. Нужно didn't find anything.",
+     "en": "Found anything does not mean the doctor found nothing: anything is not negative, and there is no not. You need didn't find anything."
     }
    ],
    "translation_ru": null,
@@ -534,28 +534,28 @@
    "interest": "chatting",
    "contrast": false,
    "sentence": "Why didn't you answer my messages yesterday?",
-   "full": "Sorry, there was no internet on the train.",
+   "full": "Sorry, there wasn't any internet on the train.",
    "options": [
     {
      "text": "Sorry, there wasn't no internet on the train.",
      "right": false,
      "tag": "not-with-no-word",
-     "ru": "Wasn't и no дают двойное отрицание, как в русском «не было никакого». В английском одно: there was no internet.",
-     "en": "Wasn't and no make a double negative, as in Russian «не было никакого». English has one: there was no internet."
+     "ru": "Wasn't и no — двойное отрицание, как в русском «не было никакого». После wasn't нужен any.",
+     "en": "Wasn't and no make a double negative, as in Russian «не было никакого». After wasn't you need any."
     },
     {
-     "text": "Sorry, there was no internet on the train.",
+     "text": "Sorry, there wasn't any internet on the train.",
      "right": true,
      "tag": null,
-     "ru": "Отрицание одно: no перед internet, а was без not.",
-     "en": "There is one negative, no before internet, and was has no not."
+     "ru": "Отрицание одно: not в wasn't, а any после него.",
+     "en": "There is one negative: the not in wasn't, with any after it."
     },
     {
      "text": "Sorry, there was no any internet on the train.",
      "right": false,
      "tag": "no-any",
-     "ru": "После no не ставят any: no уже значит «никакого». There was no internet.",
-     "en": "Any does not follow no: no already means «никакого». There was no internet."
+     "ru": "No any по словам значит «никакого», но no и any вместе не ставят. Нужно wasn't any или was no internet.",
+     "en": "No any is Russian «никакого» word for word, but no and any do not go together. You need wasn't any, or was no internet."
     }
    ],
    "translation_ru": null,
@@ -567,28 +567,28 @@
    "interest": "general",
    "contrast": false,
    "sentence": "Somebody rang the bell. I looked out of the window and ___.",
-   "full": "Somebody rang the bell. I looked out of the window and didn't see anybody.",
+   "full": "Somebody rang the bell. I looked out of the window and saw nobody.",
    "options": [
     {
      "text": "didn't see nobody",
      "right": false,
      "tag": "not-with-no-word",
-     "ru": "Didn't и nobody — два отрицания, как в русском «никого не увидел». В английском после didn't нужен anybody.",
-     "en": "Didn't and nobody are two negatives, as in Russian «никого не увидел». In English didn't takes anybody."
+     "ru": "Didn't и nobody — два отрицания, как в русском «никого не увидел». Одно: saw nobody или didn't see anybody.",
+     "en": "Didn't and nobody are two negatives, as in Russian «никого не увидел». Use one: saw nobody, or didn't see anybody."
     },
     {
      "text": "saw anybody",
      "right": false,
      "tag": "any-as-negative",
-     "ru": "Saw anybody не отрицание: anybody без not не значит «никого». Нужно didn't see anybody.",
-     "en": "Saw anybody is not negative: anybody without not does not mean «никого». You need didn't see anybody."
+     "ru": "Saw anybody не отрицание: anybody без not не значит «никого». Нужно saw nobody.",
+     "en": "Saw anybody is not negative: anybody without not does not mean «никого». You need saw nobody."
     },
     {
-     "text": "didn't see anybody",
+     "text": "saw nobody",
      "right": true,
      "tag": null,
-     "ru": "Отрицание одно, not в didn't, а за ним anybody. Вместе это «никого не увидел».",
-     "en": "One negative, not in didn't, then anybody. Together they mean «никого не увидел»."
+     "ru": "Nobody уже значит «никого», поэтому saw стоит без not: saw nobody.",
+     "en": "Nobody already means «никого», so saw has no not: saw nobody."
     }
    ],
    "translation_ru": null,
@@ -632,29 +632,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Отель был ужасный: ничего не работало, и не было горячей воды»?",
-   "full": "The hotel was terrible. Nothing worked, and there was no hot water.",
+   "sentence": "Как сказать: «Отель был ужасный: в номере не было ни одного полотенца»?",
+   "full": "The hotel was terrible. There weren't any towels in our room.",
    "options": [
     {
-     "text": "The hotel was terrible. Nothing didn't work, and there was no hot water.",
-     "right": false,
-     "tag": "no-word-subject-with-not",
-     "ru": "Nothing уже отрицание, а didn't добавляет второе. «Ничего не работало» — это nothing worked.",
-     "en": "Nothing is already negative, and didn't adds a second one. «Ничего не работало» is nothing worked."
-    },
-    {
-     "text": "The hotel was terrible. Nothing worked, and there was no hot water.",
-     "right": true,
-     "tag": null,
-     "ru": "Nothing при worked и no при hot water: в каждой половине по одному отрицанию.",
-     "en": "Nothing with worked, and no with hot water: each half has one negative."
-    },
-    {
-     "text": "The hotel was terrible. Nothing worked, and there was no any hot water.",
+     "text": "The hotel was terrible. There were no any towels in our room.",
      "right": false,
      "tag": "no-any",
-     "ru": "Any после no не нужен: no уже значит «никакой». There was no hot water.",
-     "en": "Any is not needed after no: no already means «никакой». There was no hot water."
+     "ru": "«Ни одного» не переводят как no any: no и any рядом не ставят. Нужно weren't any или were no towels.",
+     "en": "«Ни одного» is not no any: no and any never go together. You need weren't any, or were no towels."
+    },
+    {
+     "text": "The hotel was terrible. There weren't any towels in our room.",
+     "right": true,
+     "tag": null,
+     "ru": "Отрицание одно: not в weren't, а any после него передаёт «ни одного».",
+     "en": "There is one negative: the not in weren't. Any after it gives «ни одного»."
+    },
+    {
+     "text": "The hotel was terrible. There were any towels in our room.",
+     "right": false,
+     "tag": "any-as-negative",
+     "ru": "There were any towels не отрицание: any без not не значит «ни одного». Нужно there weren't any towels.",
+     "en": "There were any towels is not negative: any without not does not mean «ни одного». You need there weren't any towels."
     }
    ],
    "translation_ru": null,
@@ -706,7 +706,7 @@
      "right": true,
      "tag": null,
      "ru": "Not в didn't даёт одно отрицание, и anybody его не повторяет: «я никого там не знал».",
-     "en": "Not in didn't is the one negative, and anybody does not repeat it: «я никого там не знал»."
+     "en": "The not in didn't is the one negative, and anybody does not repeat it: «я никого там не знал»."
     },
     {
      "text": "didn't know nobody",
@@ -732,10 +732,10 @@
    "interest": "general",
    "contrast": false,
    "sentence": "Как сказать: «Я ничего не знал о собрании. Меня никто не позвал»?",
-   "full": "I didn't know anything about the meeting. Nobody invited me.",
+   "full": "I knew nothing about the meeting. Nobody invited me.",
    "options": [
     {
-     "text": "I didn't know anything about the meeting. Nobody didn't invite me.",
+     "text": "I knew nothing about the meeting. Nobody didn't invite me.",
      "right": false,
      "tag": "no-word-subject-with-not",
      "ru": "Nobody уже значит «никто», поэтому invited без didn't. В nobody didn't invite два отрицания.",
@@ -745,15 +745,15 @@
      "text": "I knew anything about the meeting. Nobody invited me.",
      "right": false,
      "tag": "any-as-negative",
-     "ru": "Knew anything без not не значит «ничего не знал». Нужно didn't know anything.",
-     "en": "Knew anything without not does not mean you knew nothing. You need didn't know anything."
+     "ru": "Knew anything без not не значит «ничего не знал». Нужно knew nothing.",
+     "en": "Knew anything without not does not mean you knew nothing. You need knew nothing."
     },
     {
-     "text": "I didn't know anything about the meeting. Nobody invited me.",
+     "text": "I knew nothing about the meeting. Nobody invited me.",
      "right": true,
      "tag": null,
-     "ru": "«Ничего не знал» — didn't know anything, «никто не позвал» — nobody invited: по одному отрицанию в каждой фразе.",
-     "en": "«Ничего не знал» is didn't know anything, «никто не позвал» is nobody invited: one negative in each sentence."
+     "ru": "«Ничего не знал» — knew nothing: nothing уже отрицание, и knew без not. «Никто не позвал» — nobody invited.",
+     "en": "«Ничего не знал» is knew nothing: nothing is already negative, so knew has no not. «Никто не позвал» is nobody invited."
     }
    ],
    "translation_ru": null,
@@ -779,7 +779,7 @@
      "right": true,
      "tag": null,
      "ru": "Отрицание одно, not в don't, а any после него: «у нас нет сока».",
-     "en": "One negative, not in don't, with any after it: «у нас нет сока»."
+     "en": "There is one negative, the not in don't, and any comes after it: «у нас нет сока»."
     },
     {
      "text": "Sorry, we have any juice. Only water.",
@@ -811,8 +811,8 @@
      "text": "at work too",
      "right": false,
      "tag": "too-in-negative",
-     "ru": "В конце отрицательной фразы «тоже» — это either, а не too. После isn't: at work either.",
-     "en": "At the end of a negative sentence «тоже» is either, not too. After isn't: at work either."
+     "ru": "В конце отрицательной фразы «тоже не» — это either, а не too. После isn't: at work either.",
+     "en": "At the end of a negative sentence «тоже не» is either, not too. After isn't: at work either."
     },
     {
      "text": "at work also",
@@ -897,28 +897,28 @@
    "interest": "medicine",
    "contrast": false,
    "sentence": "Как сказать: «Доктор Иванова работает в больнице, а ещё она пишет книги»?",
-   "full": "Dr Ivanova works at a hospital, and she writes books too.",
+   "full": "Dr Ivanova works at a hospital, and she also writes books.",
    "options": [
     {
-     "text": "Dr Ivanova works at a hospital, and she writes books too.",
+     "text": "Dr Ivanova works at a hospital, and she also writes books.",
      "right": true,
      "tag": null,
-     "ru": "She writes books — утвердительная фраза, и «ещё» в её конце — too.",
-     "en": "She writes books is a positive sentence, so «ещё» at its end is too."
+     "ru": "Also стоит перед глаголом writes: she also writes books.",
+     "en": "Also stands before the verb writes: she also writes books."
     },
     {
      "text": "Dr Ivanova works at a hospital, and she writes books either.",
      "right": false,
      "tag": "either-in-positive",
-     "ru": "Either ставят в конце отрицательной фразы, а she writes — утвердительная. Нужно too.",
-     "en": "Either ends a negative sentence, but she writes is positive. You need too."
+     "ru": "She writes books — утвердительная фраза, и either её не заканчивает. Нужно also перед глаголом или too в конце.",
+     "en": "She writes books is a positive sentence, and either does not end it. You need also before the verb, or too at the end."
     },
     {
      "text": "Dr Ivanova works at a hospital, and she writes also books.",
      "right": false,
      "tag": "also-after-verb",
-     "ru": "Also не ставят между writes и books. Можно she also writes books или she writes books too.",
-     "en": "Also does not go between writes and books. Say she also writes books, or she writes books too."
+     "ru": "Also не ставят между writes и books. Правильно she also writes books.",
+     "en": "Also does not go between writes and books. The right order is she also writes books."
     }
    ],
    "translation_ru": null,
@@ -1035,8 +1035,8 @@
      "text": "No, I can't, and Kostya can't too. We have exams.",
      "right": false,
      "tag": "too-in-negative",
-     "ru": "Can't too — ошибка: в конце отрицательной фразы «тоже» — either. После can't нужен either.",
-     "en": "Can't too is wrong: at the end of a negative sentence «тоже» is either. After can't you need either."
+     "ru": "Can't too — ошибка: «тоже не» в конце фразы — это either. После can't нужен either.",
+     "en": "Can't too is wrong: «тоже не» at the end of a sentence is either. After can't you need either."
     },
     {
      "text": "No, I can't, and Kostya can't also. We have exams.",
@@ -1058,36 +1058,36 @@
   },
   {
    "theme": "a2-also-too-either",
-   "kind": "fill_gap",
+   "kind": "pick_reply",
    "interest": "tech",
    "contrast": false,
-   "sentence": "I didn't get the email, and Ahmed didn't get ___.",
-   "full": "I didn't get the email, and Ahmed didn't get it either.",
+   "sentence": "Did you get the email from Olga?",
+   "full": "No, and Ahmed didn't get it either. I also checked the spam folder.",
    "options": [
     {
-     "text": "it too",
+     "text": "No, and Ahmed didn't get it too. I also checked the spam folder.",
      "right": false,
      "tag": "too-in-negative",
-     "ru": "После didn't get «тоже» в конце — не too, а either: it either.",
-     "en": "After didn't get, «тоже» at the end is not too but either: it either."
+     "ru": "«Тоже не» в конце фразы с didn't — это either, не too: Ahmed didn't get it either.",
+     "en": "«Тоже не» at the end of a sentence with didn't is either, not too: Ahmed didn't get it either."
     },
     {
-     "text": "it either",
+     "text": "No, and Ahmed didn't get it either. I also checked the spam folder.",
      "right": true,
      "tag": null,
-     "ru": "Ahmed didn't get — отрицание, поэтому в конце either: «он тоже не получил».",
-     "en": "Ahmed didn't get is negative, so either goes at the end: «он тоже не получил»."
+     "ru": "Ahmed didn't get — отрицание, поэтому в конце either. А also стоит перед глаголом checked.",
+     "en": "Ahmed didn't get is negative, so either goes at the end. And also stands before the verb checked."
     },
     {
-     "text": "it also",
+     "text": "No, and Ahmed didn't get it either. I checked also the spam folder.",
      "right": false,
-     "tag": "also-for-either",
-     "ru": "Also в конце отрицательной фразы не ставят. Здесь it either.",
-     "en": "Also does not go at the end of a negative sentence. Here it is it either."
+     "tag": "also-after-verb",
+     "ru": "Also не ставят между checked и the spam folder. Правильно I also checked the spam folder.",
+     "en": "Also does not go between checked and the spam folder. The right order is I also checked the spam folder."
     }
    ],
    "translation_ru": null,
-   "gloss": null
+   "gloss": "spam folder — папка «Спам»"
   },
   {
    "theme": "a2-also-too-either",
@@ -1124,32 +1124,32 @@
   },
   {
    "theme": "a2-also-too-either",
-   "kind": "fill_gap",
+   "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "My aunt grows apples, and she grows ___.",
-   "full": "My aunt grows apples, and she grows pears too.",
+   "sentence": "Как сказать: «Моя тётя выращивает яблоки, а ещё она продаёт мёд»?",
+   "full": "My aunt grows apples, and she also sells honey.",
    "options": [
     {
-     "text": "pears either",
-     "right": false,
-     "tag": "either-in-positive",
-     "ru": "Either значит «тоже» в конце только отрицательной фразы, а she grows — утверждение. Нужно too.",
-     "en": "Either means «тоже» at the end of a negative sentence only, and she grows is positive. You need too."
-    },
-    {
-     "text": "also pears",
+     "text": "My aunt grows apples, and she sells also honey.",
      "right": false,
      "tag": "also-after-verb",
-     "ru": "Also стоит перед глаголом (she also grows), а не между grows и pears. Здесь в конце — too.",
-     "en": "Also goes before the verb (she also grows), not between grows and pears. Here, too at the end."
+     "ru": "Also не ставят между глаголом и дополнением: sells also honey. Его место перед глаголом: also sells honey.",
+     "en": "Also does not go between the verb and its object: sells also honey. Its place is before the verb: also sells honey."
     },
     {
-     "text": "pears too",
+     "text": "My aunt grows apples, and she sells honey either.",
+     "right": false,
+     "tag": "either-in-positive",
+     "ru": "Either в значении «тоже» ставят в отрицательной фразе, а she sells honey — утвердительная. Нужно also sells или honey too.",
+     "en": "Either meaning «тоже» goes in a negative sentence, and she sells honey is positive. You need also sells, or honey too."
+    },
+    {
+     "text": "My aunt grows apples, and she also sells honey.",
      "right": true,
      "tag": null,
-     "ru": "Фраза утвердительная: she grows. «Тоже» в конце такой фразы — too.",
-     "en": "The sentence is positive: she grows. «Тоже» at the end of it is too."
+     "ru": "Also стоит перед смысловым глаголом: she also sells. В утвердительной фразе это верный порядок.",
+     "en": "Also stands before the main verb: she also sells. In a positive sentence that is the right order."
     }
    ],
    "translation_ru": null,
@@ -1194,28 +1194,28 @@
    "interest": "overwatch",
    "contrast": false,
    "sentence": "Reinhardt only has a shield, right?",
-   "full": "No, he has a big hammer too.",
+   "full": "No, he also has a big hammer.",
    "options": [
     {
      "text": "No, he has a big hammer either.",
      "right": false,
      "tag": "either-in-positive",
-     "ru": "No здесь ответ на вопрос, а сама фраза he has утвердительная. Either её не заканчивает: too.",
-     "en": "No answers the question, but he has is a positive sentence. Either does not end it: too."
+     "ru": "No здесь ответ на вопрос, а he has a big hammer — утвердительная фраза. Either её не заканчивает: нужно also has или hammer too.",
+     "en": "No answers the question, but he has a big hammer is positive. Either does not end it: you need also has, or hammer too."
     },
     {
      "text": "No, he has also a big hammer.",
      "right": false,
      "tag": "also-after-verb",
-     "ru": "Also не ставят между has и a big hammer. Можно he also has a big hammer.",
-     "en": "Also does not go between has and a big hammer. You can say he also has a big hammer."
+     "ru": "Also не ставят между has и a big hammer. Правильно he also has a big hammer.",
+     "en": "Also does not go between has and a big hammer. The right order is he also has a big hammer."
     },
     {
-     "text": "No, he has a big hammer too.",
+     "text": "No, he also has a big hammer.",
      "right": true,
      "tag": null,
-     "ru": "He has — утвердительная фраза, поэтому «тоже» в конце — too.",
-     "en": "He has is a positive sentence, so «тоже» at the end is too."
+     "ru": "Also стоит перед глаголом has: he also has a big hammer.",
+     "en": "Also stands before the verb has: he also has a big hammer."
     }
    ],
    "translation_ru": null,
@@ -1240,8 +1240,8 @@
      "text": "Black Panther too",
      "right": false,
      "tag": "too-in-negative",
-     "ru": "Здесь I'm not good, а в конце отрицательной фразы «тоже» — either, не too.",
-     "en": "This says I'm not good, and at the end of a negative sentence «тоже» is either, not too."
+     "ru": "Здесь I'm not good, а «тоже не» в конце фразы — это either, не too.",
+     "en": "This says I'm not good, and «тоже не» at the end of a sentence is either, not too."
     },
     {
      "text": "Black Panther also",
@@ -1325,29 +1325,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Мой сын играет в футбол. В теннис он тоже играет»?",
-   "full": "My son plays football. He plays tennis too.",
+   "sentence": "Как сказать: «Мой сын играет в футбол, а ещё он умеет играть в теннис»?",
+   "full": "My son plays football, and he can also play tennis.",
    "options": [
     {
-     "text": "My son plays football. He plays tennis either.",
+     "text": "My son plays football, and he can play tennis either.",
      "right": false,
      "tag": "either-in-positive",
-     "ru": "Either значит «тоже» в конце отрицательной фразы, а в he plays нет not: too.",
-     "en": "Either means «тоже» at the end of a negative sentence, and he plays has no not: too."
+     "ru": "He can play tennis — утверждение, и either его не заканчивает. Нужно can also play или play tennis too.",
+     "en": "He can play tennis is positive, and either does not end it. You need can also play, or play tennis too."
     },
     {
-     "text": "My son plays football. He plays also tennis.",
+     "text": "My son plays football, and he can play also tennis.",
      "right": false,
      "tag": "also-after-verb",
-     "ru": "Also между plays и tennis не ставят. Оно стоит перед глаголом: he also plays tennis.",
-     "en": "Also does not go between plays and tennis. It goes before the verb: he also plays tennis."
+     "ru": "Also не ставят между play и tennis. Его место после can: he can also play.",
+     "en": "Also does not go between play and tennis. Its place is after can: he can also play."
     },
     {
-     "text": "My son plays football. He plays tennis too.",
+     "text": "My son plays football, and he can also play tennis.",
      "right": true,
      "tag": null,
-     "ru": "He plays tennis — утверждение, поэтому «тоже» в конце — too.",
-     "en": "He plays tennis is positive, so «тоже» at the end is too."
+     "ru": "После can also стоит перед смысловым глаголом: he can also play tennis.",
+     "en": "After can, also comes before the main verb: he can also play tennis."
     }
    ],
    "translation_ru": null,
@@ -1490,29 +1490,29 @@
    "kind": "pick_reply",
    "interest": "tech",
    "contrast": false,
-   "sentence": "Who made this website?",
-   "full": "Carlos did. He designed the logo too.",
+   "sentence": "Who is making our new website?",
+   "full": "Carlos is. He's also designing the logo.",
    "options": [
     {
-     "text": "Carlos did. He designed the logo either.",
+     "text": "Carlos is. He's designing the logo either.",
      "right": false,
      "tag": "either-in-positive",
-     "ru": "Either ставят в конце отрицания (He didn't design it either). Здесь утверждение, значит too.",
-     "en": "Either ends a negative (He didn't design it either). This is positive, so too."
+     "ru": "Фраза утвердительная, и either её не заканчивает. Нужно he's also designing или the logo too.",
+     "en": "The sentence is positive, and either does not end it. You need he's also designing, or the logo too."
     },
     {
-     "text": "Carlos did. He designed the logo too.",
+     "text": "Carlos is. He's also designing the logo.",
      "right": true,
      "tag": null,
-     "ru": "He designed — утвердительная фраза, «тоже» в её конце — too.",
-     "en": "He designed is a positive sentence, so «тоже» at its end is too."
+     "ru": "Also стоит после is (he's) и перед designing: he's also designing.",
+     "en": "Also comes after is (he's) and before designing: he's also designing."
     },
     {
-     "text": "Carlos did. He designed also the logo.",
+     "text": "Carlos is. He's designing also the logo.",
      "right": false,
      "tag": "also-after-verb",
-     "ru": "Also не ставят между designed и the logo. Можно he also designed the logo.",
-     "en": "Also does not go between designed and the logo. You can say he also designed the logo."
+     "ru": "Also не ставят между designing и the logo. Правильно he's also designing the logo.",
+     "en": "Also does not go between designing and the logo. The right order is he's also designing the logo."
     }
    ],
    "translation_ru": null,
@@ -1523,29 +1523,29 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Did you only see Paris?",
-   "full": "No, we visited Lyon too. It's a beautiful city.",
+   "sentence": "Where did you go in France?",
+   "full": "Mostly Paris, but we visited Lyon too.",
    "options": [
     {
-     "text": "No, we visited Lyon either. It's a beautiful city.",
+     "text": "Mostly Paris, but we visited Lyon either.",
      "right": false,
      "tag": "either-in-positive",
-     "ru": "No здесь только ответ, а we visited Lyon — утвердительная фраза. Either в её конец не ставят: too.",
-     "en": "No is just the answer, but we visited Lyon is positive. Either does not end it: too."
+     "ru": "We visited Lyon — утвердительная фраза, и either её не заканчивает: too.",
+     "en": "We visited Lyon is a positive sentence, and either does not end it: too."
     },
     {
-     "text": "No, we visited also Lyon. It's a beautiful city.",
+     "text": "Mostly Paris, but we visited also Lyon.",
      "right": false,
      "tag": "also-after-verb",
      "ru": "Also не ставят между visited и Lyon. Правильно we also visited Lyon или we visited Lyon too.",
      "en": "Also does not go between visited and Lyon. Say we also visited Lyon, or we visited Lyon too."
     },
     {
-     "text": "No, we visited Lyon too. It's a beautiful city.",
+     "text": "Mostly Paris, but we visited Lyon too.",
      "right": true,
      "tag": null,
-     "ru": "We visited — утверждение, хоть и после No. «Тоже» в конце — too.",
-     "en": "We visited is positive, even after No. «Тоже» at the end is too."
+     "ru": "We visited Lyon — утверждение, поэтому «тоже» в конце — too.",
+     "en": "We visited Lyon is positive, so «тоже» at the end is too."
     }
    ],
    "translation_ru": null,
