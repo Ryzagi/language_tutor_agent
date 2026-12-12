@@ -170,15 +170,15 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "Don't turn off the laptop. It ___ an update.",
-   "full": "Don't turn off the laptop. It is installing an update.",
+   "sentence": "My laptop is very slow. It ___ an update right now.",
+   "full": "My laptop is very slow. It is installing an update right now.",
    "options": [
     {
      "text": "installs",
      "right": false,
      "tag": "simple-for-now",
-     "ru": "Installs говорит о том, что бывает обычно. Здесь процесс идёт сейчас: it is installing.",
-     "en": "Installs is for what usually happens. Here the process is going on now: it is installing."
+     "ru": "Installs говорит о том, что бывает обычно. Right now показывает, что процесс идёт сейчас: it is installing.",
+     "en": "Installs is for what usually happens. Right now shows the process is going on now: it is installing."
     },
     {
      "text": "installing",
@@ -191,11 +191,11 @@
      "text": "is installing",
      "right": true,
      "tag": null,
-     "ru": "Обновление ставится прямо сейчас, потому и нельзя выключать: is и глагол с -ing.",
-     "en": "The update is going on right now, which is why you can't turn it off: is and the -ing form."
+     "ru": "Right now: обновление ставится в эту минуту, потому ноутбук и тормозит. Нужны is и глагол с -ing.",
+     "en": "Right now: the update is going on this minute, which is why the laptop is slow. It takes is and the -ing form."
     }
    ],
-   "translation_ru": "Не выключай ноутбук. Он устанавливает обновление.",
+   "translation_ru": "Мой ноутбук очень тормозит. Он прямо сейчас устанавливает обновление.",
    "gloss": null
   },
   {
@@ -401,15 +401,15 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Be quiet, please! We ___ a video.",
-   "full": "Be quiet, please! We are recording a video.",
+   "sentence": "We ___ a video for our English class right now. Do you want to be in it?",
+   "full": "We are recording a video for our English class right now. Do you want to be in it?",
    "options": [
     {
      "text": "record",
      "right": false,
      "tag": "simple-for-now",
-     "ru": "We record — Present Simple, он о том, что бывает обычно. Be quiet показывает, что запись идёт сейчас.",
-     "en": "We record is the present simple, for what usually happens. Be quiet shows the recording is going on now."
+     "ru": "We record — Present Simple, он о том, что бывает обычно. Right now говорит, что запись идёт сейчас.",
+     "en": "We record is the present simple, for what usually happens. Right now says the recording is going on now."
     },
     {
      "text": "recording",
@@ -422,11 +422,11 @@
      "text": "are recording",
      "right": true,
      "tag": null,
-     "ru": "Видео записывают прямо сейчас, потому и просят тишины: are и глагол с -ing.",
-     "en": "The recording is going on right now, which is why you must be quiet: are and the -ing form."
+     "ru": "Right now — запись идёт в эту минуту, поэтому are и глагол с -ing: we are recording.",
+     "en": "Right now shows the recording is going on this minute, so are and the -ing form: we are recording."
     }
    ],
-   "translation_ru": "Тише, пожалуйста! Мы записываем видео.",
+   "translation_ru": "Мы прямо сейчас записываем видео для урока английского. Хочешь сняться?",
    "gloss": null
   },
   {
@@ -574,14 +574,14 @@
      "right": false,
      "tag": "simple-for-now",
      "ru": "Makes — о том, что бывает обычно. Запах есть сейчас, значит, и пиццу делают сейчас: Oleg is making.",
-     "en": "Makes is for what usually happens. The smell is here now, so the pizza is being made now: Oleg is making."
+     "en": "Makes is for what usually happens. The smell is here now, so Oleg is making the pizza now: Oleg is making."
     },
     {
      "text": "Oleg is making pizza! He never cooks!",
      "right": true,
      "tag": null,
      "ru": "Пицца готовится сейчас, поэтому is making. Never cooks — о том, что бывает обычно, поэтому Present Simple.",
-     "en": "The pizza is in the making now, so is making. Never cooks is about what usually happens, so the present simple."
+     "en": "Oleg is making the pizza right now, so is making. Never cooks is about what usually happens, so the present simple."
     },
     {
      "text": "Oleg is making pizza! He is never cook!",
@@ -632,32 +632,32 @@
    "kind": "pick_sentence",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Как сказать: «Не заходи, врач разговаривает с пациентом»?",
-   "full": "Don't go in. The doctor is talking to a patient.",
+   "sentence": "Как сказать: «Доктор Иванова сейчас разговаривает с пациентом. Она может вам перезвонить?»",
+   "full": "Dr Ivanova is talking to a patient at the moment. Can she call you back?",
    "options": [
     {
-     "text": "Don't go in. The doctor talks to a patient.",
+     "text": "Dr Ivanova talks to a patient at the moment. Can she call you back?",
      "right": false,
      "tag": "simple-for-now",
-     "ru": "Talks — о том, что врач делает обычно. А здесь врач занят в эту минуту: the doctor is talking.",
-     "en": "Talks is for what the doctor usually does. Here the doctor is busy this minute: the doctor is talking."
+     "ru": "Talks — о том, что врач делает обычно. At the moment говорит о том, что идёт сейчас: Dr Ivanova is talking.",
+     "en": "Talks is for what the doctor usually does. At the moment is about what is going on now: Dr Ivanova is talking."
     },
     {
-     "text": "Don't go in. The doctor talking to a patient.",
+     "text": "Dr Ivanova talking to a patient at the moment. Can she call you back?",
      "right": false,
      "tag": "continuous-no-be",
-     "ru": "Перед talking пропущен is: the doctor is talking. В «врач разговаривает» нет «быть», а в английском он нужен.",
-     "en": "Is is missing before talking: the doctor is talking. Russian «врач разговаривает» has no «быть», but English needs is."
+     "ru": "Перед talking пропущен is: Dr Ivanova is talking. В «разговаривает» нет «быть», а в английском он нужен.",
+     "en": "Is is missing before talking: Dr Ivanova is talking. Russian «разговаривает» has no «быть», but English needs is."
     },
     {
-     "text": "Don't go in. The doctor is talking to a patient.",
+     "text": "Dr Ivanova is talking to a patient at the moment. Can she call you back?",
      "right": true,
      "tag": null,
-     "ru": "Разговор идёт прямо сейчас, поэтому is talking, и заходить нельзя.",
-     "en": "The talk is going on right now, so is talking, and you should not go in."
+     "ru": "Доктор занята прямо во время звонка, и at the moment говорит о том же: is talking, is и глагол с -ing.",
+     "en": "The doctor is busy during this very call, and at the moment says the same: is talking, is and the -ing form."
     }
    ],
-   "translation_ru": "Не заходи, врач разговаривает с пациентом.",
+   "translation_ru": "Доктор Иванова сейчас разговаривает с пациентом. Она может вам перезвонить?",
    "gloss": null
   },
   {
@@ -698,32 +698,32 @@
    "kind": "pick_reply",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Where are you? The match is starting!",
-   "full": "I'm here! I'm choosing a hero.",
+   "sentence": "Are you ready? The match is starting!",
+   "full": "Almost! I'm choosing a hero.",
    "options": [
     {
-     "text": "I'm here! I'm choosing a hero.",
+     "text": "Almost! I'm choosing a hero.",
      "right": true,
      "tag": null,
      "ru": "Ты выбираешь героя прямо сейчас, поэтому I'm choosing: am и глагол с -ing.",
      "en": "You are choosing a hero right now, so I'm choosing: am and the -ing form."
     },
     {
-     "text": "I'm here! I choose a hero.",
+     "text": "Almost! I choose a hero.",
      "right": false,
      "tag": "simple-for-now",
      "ru": "I choose — Present Simple, для того, что бывает обычно. А выбираешь ты в эту минуту: I'm choosing.",
      "en": "I choose is the present simple, for what usually happens. You are choosing this minute: I'm choosing."
     },
     {
-     "text": "I'm here! I choosing a hero.",
+     "text": "Almost! I choosing a hero.",
      "right": false,
      "tag": "continuous-no-be",
      "ru": "Перед choosing пропущен am: I am choosing или I'm choosing.",
      "en": "Am is missing before choosing: I am choosing, or I'm choosing."
     }
    ],
-   "translation_ru": "— Ты где? Матч начинается! — Я тут! Выбираю героя.",
+   "translation_ru": "— Ты готов? Матч начинается! — Почти! Выбираю героя.",
    "gloss": null
   },
   {
@@ -1333,7 +1333,7 @@
      "right": true,
      "tag": null,
      "ru": "В семье ждут малыша, и это уже ясно: she's going to be, глагол be без изменений.",
-     "en": "The family is expecting a baby, and it is already clear: she's going to be, with be as it is."
+     "en": "The family is expecting a baby, and it is already clear: she's going to be, with the plain verb be."
     },
     {
      "text": "I know! She going to be a grandma.",
@@ -1358,8 +1358,8 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Grandma has eggs and milk, so tomorrow she ___ pancakes for us.",
-   "full": "Grandma has eggs and milk, so tomorrow she is going to make pancakes for us.",
+   "sentence": "Grandma says she ___ pancakes for us tomorrow.",
+   "full": "Grandma says she is going to make pancakes for us tomorrow.",
    "options": [
     {
      "text": "makes",
@@ -1383,7 +1383,7 @@
      "en": "Grandma has already decided to make pancakes tomorrow, so it is a plan: is going to make."
     }
    ],
-   "translation_ru": "У бабушки есть яйца и молоко, так что завтра она испечёт нам блины.",
+   "translation_ru": "Бабушка говорит, что завтра испечёт нам блины.",
    "gloss": null
   },
   {
