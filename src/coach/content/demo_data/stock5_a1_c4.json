@@ -5,32 +5,32 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Max and Lena have a cat too. ___ is black, and ours is white.",
-   "full": "Max and Lena have a cat too. Theirs is black, and ours is white.",
+   "sentence": "Sasha and Dina have a new flat. Ours has two bedrooms. How many does ___ have?",
+   "full": "Sasha and Dina have a new flat. Ours has two bedrooms. How many does theirs have?",
    "options": [
     {
-     "text": "Their",
+     "text": "their",
      "right": false,
      "tag": "my-for-mine",
-     "ru": "Their ставят только перед существительным: their cat. Без слова после него нужен theirs: русское «их» одно, а в английском две формы.",
-     "en": "Their goes only before a noun: their cat. With no noun after it, it is theirs. Russian has one «их», English has two forms."
+     "ru": "Their ставят только перед существительным: their flat. Без слова после него нужен theirs: русское «их» одно, а в английском две формы.",
+     "en": "Their goes only before a noun: their flat. With no noun after it, it is theirs. Russian has one «их», English has two forms."
     },
     {
-     "text": "Them",
+     "text": "them",
      "right": false,
      "tag": "object-for-possessive",
-     "ru": "Them — это «их» в смысле «вижу их». А здесь «их» говорит, чья кошка, поэтому Theirs.",
-     "en": "Them is «их» as in «I see them». Here «их» says whose cat it is, so it is Theirs."
+     "ru": "Them — это «их» в смысле «вижу их». А здесь «их» говорит, чья квартира, поэтому theirs.",
+     "en": "Them is «их» as in «I see them». Here «их» says whose flat it is, so it is theirs."
     },
     {
-     "text": "Theirs",
+     "text": "theirs",
      "right": true,
      "tag": null,
-     "ru": "После пропуска сразу is, существительного нет. Значит, нужна форма без слова: Theirs, то есть «их кошка».",
-     "en": "Is follows the gap, with no noun. So it takes the form that stands alone: Theirs, meaning their cat."
+     "ru": "После пропуска сразу have, существительного нет: theirs — «их квартира», слово flat не повторяют.",
+     "en": "Have follows the gap, not a noun: theirs means their flat, so flat is not said again."
     }
    ],
-   "translation_ru": "У Макса и Лены тоже есть кошка. Их кошка чёрная, а наша белая.",
+   "translation_ru": "У Саши и Дины новая квартира. В нашей две спальни. А сколько в их?",
    "gloss": null
   },
   {
@@ -38,32 +38,32 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": true,
-   "sentence": "I sometimes work at my parents' flat. My Wi-Fi is fast, but ___ is really slow.",
-   "full": "I sometimes work at my parents' flat. My Wi-Fi is fast, but theirs is really slow.",
+   "sentence": "Our printer doesn't work. Ask the IT team, maybe ___ works.",
+   "full": "Our printer doesn't work. Ask the IT team, maybe theirs works.",
    "options": [
     {
      "text": "theirs",
      "right": true,
      "tag": null,
-     "ru": "После пропуска нет существительного: theirs заменяет «их вай-фай», и слово Wi-Fi не повторяют.",
-     "en": "No noun follows the gap: theirs stands for their Wi-Fi, so Wi-Fi is not said again."
+     "ru": "После пропуска сразу глагол works, существительного нет: theirs — «их принтер».",
+     "en": "The verb works follows the gap, not a noun: theirs means their printer."
     },
     {
      "text": "their",
      "right": false,
      "tag": "my-for-mine",
-     "ru": "Their нужен перед существительным: their Wi-Fi. Здесь после пропуска сразу is, поэтому нужно theirs.",
-     "en": "Their needs a noun after it: their Wi-Fi. Here is follows the gap, so it takes theirs."
+     "ru": "Their нужен перед существительным: their printer. Без него — theirs.",
+     "en": "Their needs a noun after it: their printer. Without one, it is theirs."
     },
     {
      "text": "them",
      "right": false,
      "tag": "object-for-possessive",
-     "ru": "Them — «их» после глагола: I call them. О том, чей вай-фай, говорят theirs.",
-     "en": "Them is «их» after a verb: I call them. To say whose Wi-Fi it is, use theirs."
+     "ru": "Them — «их» после глагола: ask them. О том, чей принтер, говорят theirs.",
+     "en": "Them is «их» after a verb: ask them. To say whose printer it is, use theirs."
     }
    ],
-   "translation_ru": "Я иногда работаю в квартире у родителей. Мой вай-фай быстрый, а их очень медленный.",
+   "translation_ru": "Наш принтер не работает. Спроси в IT-отделе, может, их принтер работает.",
    "gloss": null
   },
   {
@@ -71,8 +71,8 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Ask Mia and Tom about a good dentist. Ours is OK, but ___ is great.",
-   "full": "Ask Mia and Tom about a good dentist. Ours is OK, but theirs is great.",
+   "sentence": "We need a new dentist. Mia and Tom say ___ is great.",
+   "full": "We need a new dentist. Mia and Tom say theirs is great.",
    "options": [
     {
      "text": "their",
@@ -85,8 +85,8 @@
      "text": "theirs",
      "right": true,
      "tag": null,
-     "ru": "Theirs — «их», когда существительное не повторяют: их зубной врач. После пропуска сразу is.",
-     "en": "Theirs is «их» when the noun is not repeated: their dentist. Is follows the gap."
+     "ru": "Theirs значит «их зубной врач»: слово dentist уже было, его не повторяют.",
+     "en": "Theirs means their dentist: dentist is already said, so it is not repeated."
     },
     {
      "text": "them",
@@ -96,40 +96,40 @@
      "en": "Them answers «whom?»: ask them. Here the question is «whose?», so it is theirs."
     }
    ],
-   "translation_ru": "Спроси у Мии и Тома про хорошего зубного врача. Наш нормальный, а их отличный.",
+   "translation_ru": "Нам нужен новый зубной врач. Мия и Том говорят, что их отличный.",
    "gloss": null
   },
   {
    "theme": "a1-possessive-pronouns",
-   "kind": "fill_gap",
+   "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "We often go to the park with our neighbours. Our kids are seven and nine, and ___ are three and five.",
-   "full": "We often go to the park with our neighbours. Our kids are seven and nine, and theirs are three and five.",
+   "sentence": "Как спросить: «Какая сумка её, а какая твоя?»",
+   "full": "Which bag is hers and which is yours?",
    "options": [
     {
-     "text": "their",
+     "text": "Which bag is her and which is yours?",
      "right": false,
      "tag": "my-for-mine",
-     "ru": "После their должно идти существительное: their kids. Здесь его нет, поэтому theirs.",
-     "en": "Their must have a noun after it: their kids. There is none here, so it is theirs."
+     "ru": "Her ставят перед существительным: her bag. Если слова bag после него нет, нужно hers.",
+     "en": "Her goes before a noun: her bag. With no word bag after it, it is hers."
     },
     {
-     "text": "theirs",
+     "text": "Which bag is hers and which is yours?",
      "right": true,
      "tag": null,
-     "ru": "Theirs значит «их дети»: слово kids уже было, его не повторяют. После пропуска нет существительного.",
-     "en": "Theirs means their kids: kids is already said, so it is not repeated. No noun follows the gap."
+     "ru": "Hers и yours стоят без существительного: слово bag не повторяют.",
+     "en": "Hers and yours stand with no noun after them: bag is not said again."
     },
     {
-     "text": "them",
+     "text": "Which bag is hers and which is your?",
      "right": false,
-     "tag": "object-for-possessive",
-     "ru": "Them — это «их» после глагола или предлога: with them. «Их дети» без слова kids — это theirs.",
-     "en": "Them is «их» after a verb or a preposition: with them. Their kids without the word kids is theirs."
+     "tag": "my-for-mine",
+     "ru": "Your без существительного не ставят: можно your bag или yours.",
+     "en": "Your never stands without a noun: it is your bag, or yours."
     }
    ],
-   "translation_ru": "Мы часто ходим в парк с соседями. Нашим детям семь и девять, а их детям три и пять.",
+   "translation_ru": "Какая сумка её, а какая твоя?",
    "gloss": null
   },
   {
@@ -137,32 +137,32 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "We share this floor with the sales team. Our meeting room is on the left, and ___ is on the right.",
-   "full": "We share this floor with the sales team. Our meeting room is on the left, and theirs is on the right.",
+   "sentence": "We share this floor with the sales team. Is this meeting room ours or ___?",
+   "full": "We share this floor with the sales team. Is this meeting room ours or theirs?",
    "options": [
     {
      "text": "their",
      "right": false,
      "tag": "my-for-mine",
-     "ru": "Their ставят перед существительным: their meeting room. Если существительного нет, нужен theirs.",
-     "en": "Their goes before a noun: their meeting room. With no noun, it is theirs."
+     "ru": "Their ставят перед существительным: their meeting room. В конце вопроса, без слова, нужен theirs.",
+     "en": "Their goes before a noun: their meeting room. At the end of the question, with no noun, it is theirs."
     },
     {
      "text": "them",
      "right": false,
      "tag": "object-for-possessive",
-     "ru": "Them — «их» в смысле «с ними»: we work with them. О том, чья комната, говорят theirs.",
-     "en": "Them is «их» as in «with them»: we work with them. To say whose room it is, use theirs."
+     "ru": "Them — «их» после глагола (I see them) или «них» после предлога (for them). А о том, чья переговорная, говорят theirs.",
+     "en": "Them is «их» after a verb (I see them) or «них» after a preposition (for them). To say whose meeting room it is, use theirs."
     },
     {
      "text": "theirs",
      "right": true,
      "tag": null,
-     "ru": "Theirs — «их переговорная» без повтора meeting room. После пропуска сразу is.",
-     "en": "Theirs means their meeting room, without saying meeting room again. Is follows the gap."
+     "ru": "В конце вопроса нет существительного: theirs — «их (переговорная)».",
+     "en": "No noun follows at the end of the question: theirs means their meeting room."
     }
    ],
-   "translation_ru": "Мы делим этот этаж с отделом продаж. Наша переговорная слева, а их — справа.",
+   "translation_ru": "Мы делим этот этаж с отделом продаж. Эта переговорная наша или их?",
    "gloss": null
   },
   {
@@ -896,25 +896,25 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Please wait here. The doctor ___ your X-ray now.",
+   "sentence": "Please wait here. The doctor ___ at your X-ray now.",
    "full": "Please wait here. The doctor is looking at your X-ray now.",
    "options": [
     {
-     "text": "looking at",
+     "text": "looking",
      "right": false,
      "tag": "continuous-no-be",
      "ru": "Пропущен is: «врач смотрит» по-русски без него, а в английском нужно is looking at.",
      "en": "Is is missing: «врач смотрит» needs no helper in Russian, but English needs is looking at."
     },
     {
-     "text": "is look at",
+     "text": "is look",
      "right": false,
      "tag": "continuous-no-ing",
      "ru": "Is есть, но у look нет -ing. Нужно is looking at.",
      "en": "Is is there, but look has no -ing. It needs is looking at."
     },
     {
-     "text": "is looking at",
+     "text": "is looking",
      "right": true,
      "tag": null,
      "ru": "Now — прямо сейчас, поэтому is и глагол с -ing: is looking at.",
@@ -929,32 +929,32 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Shh! The baby ___.",
-   "full": "Shh! The baby is sleeping.",
+   "sentence": "Shh! The kids ___.",
+   "full": "Shh! The kids are sleeping.",
    "options": [
     {
      "text": "sleeping",
      "right": false,
      "tag": "continuous-no-be",
-     "ru": "Пропущен is: в «спит» нет вспомогательного глагола, а в английском нужно is sleeping.",
-     "en": "Is is missing: «спит» has no helper, but English needs is sleeping."
+     "ru": "Пропущен are: в «спят» нет вспомогательного глагола, а в английском нужно are sleeping.",
+     "en": "Are is missing: «спят» has no helper, but English needs are sleeping."
     },
     {
-     "text": "is sleeping",
+     "text": "are sleeping",
      "right": true,
      "tag": null,
-     "ru": "Малыш спит прямо сейчас: is и глагол с -ing, is sleeping.",
-     "en": "The baby is asleep at this moment: is and the -ing form, is sleeping."
+     "ru": "Дети спят прямо сейчас: kids — это they, поэтому are и глагол с -ing.",
+     "en": "The kids are asleep at this moment: kids is they, so it takes are and the -ing form."
     },
     {
-     "text": "is sleep",
+     "text": "are sleep",
      "right": false,
      "tag": "continuous-no-ing",
-     "ru": "Is есть, но глагол без -ing. Present Continuous требует is sleeping.",
-     "en": "Is is there, but the verb has no -ing. The present continuous needs is sleeping."
+     "ru": "Are есть, но глагол без -ing. Present Continuous требует are sleeping.",
+     "en": "Are is there, but the verb has no -ing. The present continuous needs are sleeping."
     }
    ],
-   "translation_ru": "Тсс! Малыш спит.",
+   "translation_ru": "Тсс! Дети спят.",
    "gloss": null
   },
   {
@@ -1028,32 +1028,32 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "The video ___. Is your internet OK?",
-   "full": "The video isn't loading. Is your internet OK?",
+   "sentence": "Your photos ___. Can you send them again?",
+   "full": "Your photos aren't loading. Can you send them again?",
    "options": [
     {
-     "text": "doesn't loading",
+     "text": "don't loading",
      "right": false,
      "tag": "do-for-be-continuous",
-     "ru": "С -ing не ставят doesn't: Present Continuous строит отрицание через isn't, isn't loading.",
-     "en": "Doesn't does not go with -ing: the present continuous makes its negative with isn't, isn't loading."
+     "ru": "С -ing не ставят don't: Present Continuous строит отрицание через aren't, aren't loading.",
+     "en": "Don't does not go with -ing: the present continuous makes its negative with aren't, aren't loading."
     },
     {
-     "text": "isn't load",
+     "text": "aren't load",
      "right": false,
      "tag": "continuous-no-ing",
-     "ru": "После isn't нужен глагол с -ing: isn't loading, а не isn't load.",
-     "en": "After isn't the verb takes -ing: isn't loading, not isn't load."
+     "ru": "После aren't нужен глагол с -ing: aren't loading, а не aren't load.",
+     "en": "After aren't the verb takes -ing: aren't loading, not aren't load."
     },
     {
-     "text": "isn't loading",
+     "text": "aren't loading",
      "right": true,
      "tag": null,
-     "ru": "Видео не грузится прямо сейчас: isn't и глагол с -ing, isn't loading.",
-     "en": "The video is not loading at this moment: isn't and the -ing form, isn't loading."
+     "ru": "Фото не грузятся прямо сейчас: photos — это they, поэтому aren't и глагол с -ing.",
+     "en": "The photos are not loading at this moment: photos is they, so it takes aren't and the -ing form."
     }
    ],
-   "translation_ru": "Видео не грузится. У тебя интернет нормально работает?",
+   "translation_ru": "Твои фото не загружаются. Можешь отправить их ещё раз?",
    "gloss": null
   },
   {
@@ -1325,32 +1325,32 @@
    "kind": "pick_reply",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Is Sveta with us today?",
-   "full": "No, she isn't playing today. She's at work.",
+   "sentence": "Are Sveta and Pasha with us today?",
+   "full": "No, they aren't playing today. They're at the cinema.",
    "options": [
     {
-     "text": "No, she isn't playing today. She's at work.",
+     "text": "No, they aren't playing today. They're at the cinema.",
      "right": true,
      "tag": null,
-     "ru": "Отрицание в Present Continuous: isn't и глагол с -ing, she isn't playing.",
-     "en": "A present continuous negative: isn't and the -ing form, she isn't playing."
+     "ru": "Отрицание в Present Continuous: с they нужен aren't и глагол с -ing, they aren't playing.",
+     "en": "A present continuous negative: they takes aren't and the -ing form, they aren't playing."
     },
     {
-     "text": "No, she doesn't playing today. She's at work.",
+     "text": "No, they don't playing today. They're at the cinema.",
      "right": false,
      "tag": "do-for-be-continuous",
-     "ru": "Doesn't не сочетается с глаголом на -ing. Нужно she isn't playing.",
-     "en": "Doesn't does not go with an -ing form. It needs she isn't playing."
+     "ru": "Don't не сочетается с глаголом на -ing. Нужно they aren't playing.",
+     "en": "Don't does not go with an -ing form. It needs they aren't playing."
     },
     {
-     "text": "No, she not playing today. She's at work.",
+     "text": "No, they not playing today. They're at the cinema.",
      "right": false,
      "tag": "continuous-no-be",
-     "ru": "Пропущен is: «она не играет» по-русски без него, но в английском нужно she isn't playing.",
-     "en": "Is is missing: Russian needs no helper, but English needs she isn't playing."
+     "ru": "Пропущен are: «они не играют» по-русски без него, но в английском нужно they aren't playing.",
+     "en": "Are is missing: Russian needs no helper, but English needs they aren't playing."
     }
    ],
-   "translation_ru": "— Света сегодня с нами? — Нет, она сегодня не играет. Она на работе.",
+   "translation_ru": "— Света и Паша сегодня с нами? — Нет, они сегодня не играют. Они в кино.",
    "gloss": null
   },
   {
@@ -1391,32 +1391,32 @@
    "kind": "pick_reply",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "Why isn't the payload moving?",
-   "full": "Nobody is pushing it! Come on, team!",
+   "sentence": "Where are you guys?",
+   "full": "We're pushing the payload! Come and help!",
    "options": [
     {
-     "text": "Nobody is pushing it! Come on, team!",
+     "text": "We're pushing the payload! Come and help!",
      "right": true,
      "tag": null,
-     "ru": "Никто не толкает его сейчас: is и глагол с -ing, nobody is pushing.",
-     "en": "Nobody is doing it at this moment: is and the -ing form, nobody is pushing."
+     "ru": "Толкаем прямо сейчас: we're (we are) и глагол с -ing, we're pushing.",
+     "en": "Pushing right now: we're (we are) and the -ing form, we're pushing."
     },
     {
-     "text": "Nobody pushing it! Come on, team!",
+     "text": "We pushing the payload! Come and help!",
      "right": false,
      "tag": "continuous-no-be",
-     "ru": "Пропущен is: после nobody нужно is pushing, одного -ing мало.",
-     "en": "Is is missing: after nobody it needs is pushing, -ing alone is not enough."
+     "ru": "Пропущен are: в «мы толкаем» его нет, а в английском нужно we're pushing.",
+     "en": "Are is missing: «мы толкаем» has none, but English needs we're pushing."
     },
     {
-     "text": "Nobody is push it! Come on, team!",
+     "text": "We're push the payload! Come and help!",
      "right": false,
      "tag": "continuous-no-ing",
-     "ru": "Is есть, но push без -ing: нужно is pushing.",
-     "en": "Is is there, but push has no -ing: it needs is pushing."
+     "ru": "Are есть ('re), но глагол без -ing: нужно we're pushing.",
+     "en": "Are is there ('re), but the verb has no -ing: it needs we're pushing."
     }
    ],
-   "translation_ru": "— Почему груз не едет? — Его никто не толкает! Давайте, команда!",
+   "translation_ru": "— Вы где? — Толкаем груз! Идите помогать!",
    "gloss": "payload — груз, который толкают в игре"
   },
   {
@@ -1424,32 +1424,32 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Where's Dad?",
-   "full": "He's in the garage. He's fixing my bike.",
+   "sentence": "Dad is in the garage again.",
+   "full": "What is he fixing this time?",
    "options": [
     {
-     "text": "He's in the garage. He fixing my bike.",
+     "text": "What does he fixing this time?",
      "right": false,
-     "tag": "continuous-no-be",
-     "ru": "Пропущен is: «он чинит» по-русски без него, а в английском нужно he's fixing.",
-     "en": "Is is missing: «он чинит» has none, but English needs he's fixing."
+     "tag": "do-for-be-continuous",
+     "ru": "Does с глаголом на -ing не ставят. Вопрос в Present Continuous строят с is: What is he fixing?",
+     "en": "Does does not go with an -ing form. A present continuous question takes is: What is he fixing?"
     },
     {
-     "text": "He's in the garage. He's fix my bike.",
+     "text": "What is he fix this time?",
      "right": false,
      "tag": "continuous-no-ing",
-     "ru": "Is есть ('s), но глагол без -ing: нужно he's fixing.",
-     "en": "Is is there ('s), but the verb has no -ing: it needs he's fixing."
+     "ru": "Is есть, но fix без -ing: нужно What is he fixing?",
+     "en": "Is is there, but fix has no -ing: it needs What is he fixing?"
     },
     {
-     "text": "He's in the garage. He's fixing my bike.",
+     "text": "What is he fixing this time?",
      "right": true,
      "tag": null,
-     "ru": "Папа чинит велосипед прямо сейчас: he's (he is) и глагол с -ing.",
-     "en": "Dad is fixing the bike at this moment: he's (he is) and the -ing form."
+     "ru": "Что он чинит сейчас: is перед he и глагол с -ing, What is he fixing?",
+     "en": "What he is fixing now: is before he and the -ing form, What is he fixing?"
     }
    ],
-   "translation_ru": "— Где папа? — В гараже. Чинит мой велосипед.",
+   "translation_ru": "— Папа опять в гараже. — Что он чинит на этот раз?",
    "gloss": null
   },
   {
