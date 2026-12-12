@@ -559,6 +559,18 @@ GONE_LIVE: tuple[str, ...] = (
     "a1-want-to",
     "a1-requests",
     "a1-suggestions",
+    "a1-play-go-do",
+    "a1-take-photo",
+    "a1-people-suffixes",
+    "a1-small-talk",
+    "a1-connectors",
+    "a1-everybody-is",
+    "a1-there-or-it",
+    "a1-uncountable-basic",
+    "a1-some-any",
+    "a1-much-many",
+    "a1-how-questions",
+    "a1-numbers-dates",
 )
 
 
