@@ -137,33 +137,33 @@
    "kind": "pick_word",
    "interest": "tech",
    "contrast": false,
-   "sentence": "\"My screen just says 'Error 404'. ___?\" \"The page isn't there. Your laptop is fine.\"",
-   "full": "\"My screen just says 'Error 404'. What does it mean?\" \"The page isn't there. Your laptop is fine.\"",
+   "sentence": "\"___ in English?\" \"That? It's a power bank. It charges your phone.\"",
+   "full": "\"What do you call it in English?\" \"That? It's a power bank. It charges your phone.\"",
    "options": [
     {
-     "text": "What means it",
+     "text": "How do you call it",
      "right": false,
-     "tag": "what-means",
-     "ru": "Это русский порядок «что значит это». Значение спрашивают с does: What does it mean?",
-     "en": "This is the Russian order «что значит это». A meaning is asked about with does: What does it mean?"
+     "tag": "how-is-it-called",
+     "ru": "How do you call it — «как это называют» слово в слово. О названии спрашивают с what.",
+     "en": "How do you call it is «как это называют» word for word. A name is asked about with what."
     },
     {
-     "text": "What does it mean",
+     "text": "What do you call it",
      "right": true,
      "tag": null,
-     "ru": "Ответ объясняет значение надписи, значит, спросили What does it mean?",
-     "en": "The answer explains what the message means, so the question was What does it mean?"
+     "ru": "Ты показываешь на вещь и спрашиваешь её название: What do you call it in English? — с what.",
+     "en": "You point at a thing and ask for its name: What do you call it in English?, with what."
     },
     {
-     "text": "What it means",
+     "text": "How is it called",
      "right": false,
-     "tag": "q-word-order",
-     "ru": "Порядок it means годится для утверждения, а в вопросе перед it нужен does.",
-     "en": "The order it means is for a statement; a question needs does before it."
+     "tag": "how-is-it-called",
+     "ru": "How is it called повторяет русское «как это называется». По-английски: What is it called? или What do you call it?",
+     "en": "How is it called repeats Russian «как это называется». In English: What is it called? or What do you call it?"
     }
    ],
    "translation_ru": null,
-   "gloss": null
+   "gloss": "power bank — внешний аккумулятор"
   },
   {
    "theme": "a2-word-questions",
@@ -309,8 +309,8 @@
      "text": "How will it be",
      "right": false,
      "tag": "how-will-be-in",
-     "ru": "How will it be in Spanish повторяет «как это будет по-испански». Will говорит о будущем, здесь он не нужен.",
-     "en": "How will it be in Spanish repeats «как это будет по-испански». Will is about the future and does not belong here."
+     "ru": "How will it be in Spanish повторяет «как это будет по-испански». Это «будет» не о будущем: слово по-испански одно и то же сегодня и завтра. Спрашивают What is it in Spanish?",
+     "en": "How will it be in Spanish copies «как это будет по-испански». That «будет» is not about the future: the Spanish word is the same today and tomorrow. Ask What is it in Spanish?"
     },
     {
      "text": "What is it",
@@ -434,66 +434,66 @@
    "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Guys, I'm AFK for five minutes. My pizza is here!",
-   "full": "OK! Wait, what does 'AFK' mean?",
+   "sentence": "I'm in Paris this week! People here are so friendly.",
+   "full": "Lucky you! How do you say 'good night' in French? And how do you spell it?",
    "options": [
     {
-     "text": "OK! Wait, what does 'AFK' mean?",
+     "text": "Lucky you! How do you say 'good night' in French? And how do you spell it?",
      "right": true,
      "tag": null,
-     "ru": "Друг говорит AFK, а ты не знаешь, что это: what does 'AFK' mean?",
-     "en": "Your friend says AFK and you don't know it, so you ask what does 'AFK' mean?"
+     "ru": "How do you say … in French? — «Как сказать … по-французски?»: готовый вопрос о словах на другом языке.",
+     "en": "How do you say ... in French? is the set question for words in another language."
     },
     {
-     "text": "OK! Wait, what means 'AFK'?",
+     "text": "Lucky you! How will 'good night' be in French? And how do you spell it?",
      "right": false,
-     "tag": "what-means",
-     "ru": "Без does получается русский порядок «что значит AFK». Нужно what does 'AFK' mean?",
-     "en": "Without does you get the Russian order «что значит AFK». Say what does 'AFK' mean?"
+     "tag": "how-will-be-in",
+     "ru": "How will … be in French — дословное «как будет по-французски». Это «будет» не о будущем, и по-английски так не спрашивают.",
+     "en": "How will ... be in French copies «как будет по-французски». That «будет» is not about the future, and English does not ask this way."
     },
     {
-     "text": "OK! Wait, what 'AFK' means?",
+     "text": "Lucky you! How is 'good night' called in French? And how do you spell it?",
      "right": false,
-     "tag": "q-word-order",
-     "ru": "Слова стоят как в утверждении: 'AFK' means. Для вопроса нужен does перед 'AFK'.",
-     "en": "The words stand as in a statement, 'AFK' means. A question needs does before 'AFK'."
+     "tag": "how-is-it-called",
+     "ru": "How is … called — русское «как называется» с how. Слова на другом языке спрашивают How do you say …?",
+     "en": "How is ... called is Russian «как называется» with how. Words in another language are asked with How do you say ...?"
     }
    ],
    "translation_ru": null,
-   "gloss": "AFK — away from keyboard, «отошёл от компьютера»"
+   "gloss": null
   },
   {
    "theme": "a2-word-questions",
    "kind": "pick_reply",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "We need one more Vanguard. Can you play one?",
-   "full": "Sure! But what does 'Vanguard' mean?",
+   "sentence": "Can you play a tank this match?",
+   "full": "Sure! What do you call tanks in this game?",
    "options": [
     {
-     "text": "Sure! But what means 'Vanguard'?",
+     "text": "Sure! How do you call tanks in this game?",
      "right": false,
-     "tag": "what-means",
-     "ru": "What means 'Vanguard' копирует «что значит Vanguard». По-английски вопрос о значении идёт с does.",
-     "en": "What means 'Vanguard' copies «что значит Vanguard». In English a question about a meaning takes does."
+     "tag": "how-is-it-called",
+     "ru": "How do you call — дословное «как называют». Название по-английски спрашивают с what: What do you call tanks…?",
+     "en": "How do you call is «как называют» word for word. English asks for a name with what: What do you call tanks...?"
     },
     {
-     "text": "Sure! But what does 'Vanguard' mean?",
+     "text": "Sure! What do you call tanks in this game?",
      "right": true,
      "tag": null,
-     "ru": "Новичок спрашивает о значении слова: what does 'Vanguard' mean? — с does.",
-     "en": "A new player asks what a word means: what does 'Vanguard' mean?, with does."
+     "ru": "Ты спрашиваешь, как в этой игре называют танков: What do you call tanks…? — название спрашивают с what.",
+     "en": "You ask what tanks are called in this game: What do you call tanks...? A name is asked about with what."
     },
     {
-     "text": "Sure! But what 'Vanguard' means?",
+     "text": "Sure! What you call tanks in this game?",
      "right": false,
      "tag": "q-word-order",
-     "ru": "Здесь нет does и остался порядок утверждения. Правильно: what does 'Vanguard' mean?",
-     "en": "There is no does here, and the statement order is left. The right question is what does 'Vanguard' mean?"
+     "ru": "What you call — порядок утверждения без do. В вопросе do стоит перед you: What do you call…?",
+     "en": "What you call is statement order without do. In the question do comes before you: What do you call...?"
     }
    ],
    "translation_ru": null,
-   "gloss": "Vanguard — в Marvel Rivals роль героя, который защищает команду"
+   "gloss": "tank — герой, который защищает команду"
   },
   {
    "theme": "a2-word-questions",
@@ -732,24 +732,24 @@
    "interest": "general",
    "contrast": true,
    "sentence": "This little animal is from Australia. It sleeps most of the day.",
-   "full": "So cute! What's it called?",
+   "full": "So cute! What's it called? And how do you spell it?",
    "options": [
     {
-     "text": "So cute! How is it called?",
+     "text": "So cute! How is it called? And how do you spell it?",
      "right": false,
      "tag": "how-is-it-called",
      "ru": "How is it called — калька с «как он называется». По-английски название спрашивают с what.",
      "en": "How is it called is a copy of «как он называется». In English a name is asked about with what."
     },
     {
-     "text": "So cute! What's it called?",
+     "text": "So cute! What's it called? And how do you spell it?",
      "right": true,
      "tag": null,
-     "ru": "Ты спрашиваешь, как называется зверёк: What's it called? — с what.",
-     "en": "You ask for the animal's name: What's it called?, with what."
+     "ru": "Ты спрашиваешь, как называется зверёк: What's it called? — с what. How do you spell it? — как это пишется.",
+     "en": "You ask for the animal's name: What's it called?, with what. How do you spell it? asks how it is written."
     },
     {
-     "text": "So cute! What it is called?",
+     "text": "So cute! What it is called? And how do you spell it?",
      "right": false,
      "tag": "q-word-order",
      "ru": "What it is called — порядок утверждения. В вопросе is стоит перед it: What is it called? или What's it called?",
@@ -922,7 +922,7 @@
     }
    ],
    "translation_ru": null,
-   "gloss": null
+   "gloss": "strict, fair — строгий, справедливый"
   },
   {
    "theme": "a2-what-like",
@@ -1028,29 +1028,29 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Your son is staying with us for three days. What ___ he like? We have books, games and a TV.",
-   "full": "Your son is staying with us for three days. What does he like? We have books, games and a TV.",
+   "sentence": "Your son is staying here in the hospital for three days. ___ he like? Games? Drawing?",
+   "full": "Your son is staying here in the hospital for three days. What does he like? Games? Drawing?",
    "options": [
     {
-     "text": "is",
+     "text": "What is",
      "right": false,
      "tag": "is-for-does-like",
-     "ru": "What is he like? — «Какой он?», а здесь важно, что ему нравится: книги, игры или телевизор.",
-     "en": "What is he like? asks what kind of boy he is, but here the point is what he likes: books, games or TV."
+     "ru": "What is he like? — «Какой он?». А игры и рисование — не описание мальчика, а то, что ему может нравиться.",
+     "en": "What is he like? asks what kind of boy he is, but games and drawing are not a description: they are things he may like."
     },
     {
-     "text": "does",
+     "text": "What does",
      "right": true,
      "tag": null,
-     "ru": "Медсестра предлагает книги и игры: она спрашивает, что мальчик любит, — What does he like?",
-     "en": "The nurse offers books and games, so she asks what the boy likes: What does he like?"
+     "ru": "В больнице хотят занять мальчика и спрашивают, что он любит: игры, рисование. Это What does he like?",
+     "en": "The hospital staff want to keep the boy busy and ask what he likes, games or drawing: What does he like?"
     },
     {
-     "text": "do",
+     "text": "What do",
      "right": false,
      "tag": "no-third-s",
-     "ru": "После he нужен does: What does he like? Do ставят с I, you, we, they.",
-     "en": "After he the helper is does: What does he like? Do goes with I, you, we and they."
+     "ru": "Do ставят с I, you, we, they, а с he — does: What does he like?",
+     "en": "Do goes with I, you, we and they; with he it is does: What does he like?"
     }
    ],
    "translation_ru": null,
@@ -1190,36 +1190,36 @@
   },
   {
    "theme": "a2-what-like",
-   "kind": "pick_reply",
+   "kind": "fill_gap",
    "interest": "lol",
    "contrast": false,
-   "sentence": "You and Sergei always play bot lane together. What's he like?",
-   "full": "Calm. He never gets angry when we lose.",
+   "sentence": "Sergei was my duo in bot lane for two years. ___ he like? Calm. He never got angry when we lost.",
+   "full": "Sergei was my duo in bot lane for two years. What was he like? Calm. He never got angry when we lost.",
    "options": [
     {
-     "text": "He's OK, thanks. Just a bit tired today.",
+     "text": "How was",
      "right": false,
      "tag": "how-for-what-like",
-     "ru": "Это ответ на How is he?: как он сегодня. А What's he like? просит описать его.",
-     "en": "That answers How is he?, how he is today. What's he like? asks you to describe him."
+     "ru": "How was he like? — смесь русского «как» и like. «Каким он был?» — What was he like?",
+     "en": "How was he like? mixes Russian «как» with like. «Каким он был?» is What was he like?"
     },
     {
-     "text": "Calm. He never gets angry when we lose.",
+     "text": "What was",
      "right": true,
      "tag": null,
-     "ru": "What's he like? — это What is he like?, «Какой он?». Calm и never gets angry описывают Сергея.",
-     "en": "What's he like? is What is he like? Calm and never angry describe Sergei."
+     "ru": "Говорящий сам описывает Сергея: calm, never got angry. Описание в прошлом просят вопросом What was he like?",
+     "en": "The speaker describes Sergei himself: calm, never angry. A description in the past is asked for with What was he like?"
     },
     {
-     "text": "Long games and loud music.",
+     "text": "What did",
      "right": false,
      "tag": "does-for-is-like",
-     "ru": "Long games and loud music — то, что он любит: ответ на What does he like?, а не на What's he like?",
-     "en": "Long games and loud music are what he likes: the answer to What does he like?, not What's he like?"
+     "ru": "What did he like? — «Что ему нравилось?». А дальше говорится не о его вкусах, а о характере.",
+     "en": "What did he like? asks what he enjoyed, but what follows is his character, not his tastes."
     }
    ],
    "translation_ru": null,
-   "gloss": "bot lane — нижняя линия на карте"
+   "gloss": "duo in bot lane — напарник на нижней линии"
   },
   {
    "theme": "a2-what-like",
@@ -1293,24 +1293,24 @@
    "interest": "general",
    "contrast": false,
    "sentence": "My sister is going to live with us for a month.",
-   "full": "Oh, nice! What's she like? Is she tidy?",
+   "full": "Oh, nice! What's she like? Tidy or messy?",
    "options": [
     {
-     "text": "Oh, nice! How is she? Is she tidy?",
+     "text": "Oh, nice! How is she? Tidy or messy?",
      "right": false,
      "tag": "how-for-what-like",
      "ru": "How is she? — «Как она? Как у неё дела?». Чтобы узнать, какая она, спрашивают What's she like?",
      "en": "How is she? asks how she is doing. To find out what she is like, ask What's she like?"
     },
     {
-     "text": "Oh, nice! What's she like? Is she tidy?",
+     "text": "Oh, nice! What's she like? Tidy or messy?",
      "right": true,
      "tag": null,
-     "ru": "Ты спрашиваешь о характере сестры, аккуратная ли она: What's she like? — это What is she like?",
-     "en": "You ask about her character, whether she is tidy: What's she like? is What is she like?"
+     "ru": "Ты спрашиваешь о характере сестры, аккуратная она или нет: What's she like? — это What is she like?",
+     "en": "You ask about her character, tidy or messy: What's she like? is What is she like?"
     },
     {
-     "text": "Oh, nice! What she is like? Is she tidy?",
+     "text": "Oh, nice! What she is like? Tidy or messy?",
      "right": false,
      "tag": "q-word-order",
      "ru": "What she is like — слова стоят как в утверждении. В вопросе is идёт перед she.",
@@ -1318,7 +1318,7 @@
     }
    ],
    "translation_ru": null,
-   "gloss": "tidy — аккуратный"
+   "gloss": "tidy or messy — аккуратная или неряшливая"
   },
   {
    "theme": "a2-what-like",
@@ -1425,24 +1425,24 @@
    "interest": "general",
    "contrast": true,
    "sentence": "Как спросить: «Какая у тебя бабушка? Строгая?»",
-   "full": "What is your grandma like? Is she strict?",
+   "full": "What is your grandma like? Strict?",
    "options": [
     {
-     "text": "How is your grandma? Is she strict?",
+     "text": "How is your grandma? Strict?",
      "right": false,
      "tag": "how-for-what-like",
      "ru": "How is your grandma? — это «Как бабушка? Как её здоровье?». «Какая?» — What is … like?",
      "en": "How is your grandma? asks how she is, her health or mood. «Какая?» is What is ... like?"
     },
     {
-     "text": "What is your grandma like? Is she strict?",
+     "text": "What is your grandma like? Strict?",
      "right": true,
      "tag": null,
      "ru": "«Какая у тебя бабушка?» — вопрос о характере, а его задают так: What is your grandma like?",
      "en": "«Какая у тебя бабушка?» asks about her character, and that is What is your grandma like?"
     },
     {
-     "text": "What your grandma is like? Is she strict?",
+     "text": "What your grandma is like? Strict?",
      "right": false,
      "tag": "q-word-order",
      "ru": "В вопросе is стоит перед your grandma: What is your grandma like? Здесь порядок утверждения.",
