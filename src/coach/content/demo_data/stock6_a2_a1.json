@@ -1160,29 +1160,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "We ___ hungry, so we only had coffee.",
-   "full": "We weren't hungry, so we only had coffee.",
+   "sentence": "I ___ hungry, so I only had coffee.",
+   "full": "I wasn't hungry, so I only had coffee.",
    "options": [
     {
      "text": "didn't",
      "right": false,
      "tag": "did-for-was",
-     "ru": "Didn't — для обычного глагола, а hungry — прилагательное. С ним нужен weren't.",
-     "en": "Didn't is for an ordinary verb, but hungry is an adjective. It needs weren't."
+     "ru": "Didn't — для обычного глагола, а hungry — прилагательное. С ним нужен wasn't.",
+     "en": "Didn't is for an ordinary verb, but hungry is an adjective. It needs wasn't."
     },
     {
-     "text": "weren't",
+     "text": "wasn't",
      "right": true,
      "tag": null,
-     "ru": "Hungry — прилагательное, поэтому с we в прошлом — weren't.",
-     "en": "Hungry is an adjective, so with we in the past it is weren't."
+     "ru": "Hungry — прилагательное, поэтому с I в прошлом — wasn't.",
+     "en": "Hungry is an adjective, so with I in the past it is wasn't."
     },
     {
-     "text": "didn't were",
+     "text": "didn't was",
      "right": false,
      "tag": "did-with-was",
-     "ru": "Did и were вместе не ставят: were сам делает отрицание — weren't.",
-     "en": "Did and were do not go together: were makes the negative by itself, weren't."
+     "ru": "Did и was вместе не ставят: was сам делает отрицание — wasn't.",
+     "en": "Did and was do not go together: was makes the negative by itself, wasn't."
     }
    ],
    "translation_ru": null,
@@ -1226,8 +1226,8 @@
    "kind": "fill_gap",
    "interest": "lol",
    "contrast": false,
-   "sentence": "___ you play Jinx last night? You were so good!",
-   "full": "Did you play Jinx last night? You were so good!",
+   "sentence": "___ you play Jinx last night? Lera says you were so good!",
+   "full": "Did you play Jinx last night? Lera says you were so good!",
    "options": [
     {
      "text": "Did",
@@ -1260,24 +1260,24 @@
    "interest": "tech",
    "contrast": false,
    "sentence": "Here's the new design for the website.",
-   "full": "Thanks! Did you make the buttons bigger?",
+   "full": "Thanks! Did you make the buttons green?",
    "options": [
     {
-     "text": "Thanks! Did you made the buttons bigger?",
+     "text": "Thanks! Did you made the buttons green?",
      "right": false,
      "tag": "did-past",
      "ru": "После did глагол не меняют: make, а не made.",
      "en": "After did the verb does not change: make, not made."
     },
     {
-     "text": "Thanks! Did you make the buttons bigger?",
+     "text": "Thanks! Did you make the buttons green?",
      "right": true,
      "tag": null,
      "ru": "Make — обычный глагол, поэтому вопрос о прошлом с did и базовой формой make.",
      "en": "Make is an ordinary verb, so the past question takes did and the base form make."
     },
     {
-     "text": "Thanks! Were you make the buttons bigger?",
+     "text": "Thanks! Were you make the buttons green?",
      "right": false,
      "tag": "was-for-did",
      "ru": "Were перед глаголом make не ставят: для вопроса с обычным глаголом нужен did.",
