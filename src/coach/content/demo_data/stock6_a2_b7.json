@@ -85,8 +85,8 @@
      "text": "has to sees",
      "right": false,
      "tag": "verb-form-after-have-to",
-     "ru": "Sees с -s здесь лишнее: после to глагол всегда в базовой форме, see.",
-     "en": "Sees with -s is wrong here: after to, the verb is always in its base form, see."
+     "ru": "Sees с -s здесь лишнее: после has to глагол в базовой форме, see.",
+     "en": "Sees with -s is wrong here: after has to, the verb is in its base form, see."
     },
     {
      "text": "have to see",
@@ -389,8 +389,8 @@
      "text": "had to leave",
      "right": true,
      "tag": null,
-     "ru": "This morning уже прошло, поэтому had to, а после to — leave в базовой форме.",
-     "en": "This morning is over, so it is had to, with leave in its base form after to."
+     "ru": "Рейс был в шесть, а выйти из дома надо было ещё раньше, в четыре: это прошлое, поэтому had to, а после to — leave в базовой форме.",
+     "en": "The flight was at six, and you left home even earlier, at four: that is the past, so it is had to, with leave in its base form after to."
     }
    ],
    "translation_ru": null,
@@ -962,29 +962,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Max finds physics really hard, so he ___ his teacher for help.",
-   "full": "Max finds physics really hard, so he should ask his teacher for help.",
+   "sentence": "Max finds physics really hard. ___ his teacher for help?",
+   "full": "Max finds physics really hard. Should he ask his teacher for help?",
    "options": [
     {
-     "text": "should ask",
+     "text": "Should he ask",
      "right": true,
      "tag": null,
-     "ru": "He should ask — «ему стоит попросить»: после should глагол без to и без -s.",
-     "en": "He should ask, «ему стоит попросить»: after should the verb has no to and no -s."
+     "ru": "Вопрос «да/нет» с should: should в начале, потом he, а ask без -s и без does.",
+     "en": "A yes/no question with should: should first, then he, and ask with no -s and no does."
     },
     {
-     "text": "should asks",
+     "text": "Should he asks",
      "right": false,
      "tag": "s-after-modal",
-     "ru": "Asks с -s — ошибка: после should глагол не меняется, и с he тоже.",
-     "en": "Asks with -s is wrong: the verb after should does not change, with he too."
+     "ru": "Asks с -s — ошибка: после should he глагол не меняется, и в вопросе тоже.",
+     "en": "Asks with -s is wrong: after should he the verb does not change, in a question too."
     },
     {
-     "text": "should to ask",
+     "text": "Does he should ask",
      "right": false,
-     "tag": "should-with-to",
-     "ru": "To после should лишнее: should ask, а не should to ask.",
-     "en": "To after should is not needed: should ask, not should to ask."
+     "tag": "do-with-can",
+     "ru": "Does со should не ставят: should сам начинает вопрос. Should he ask…?",
+     "en": "Does does not go with should: should itself starts the question. Should he ask…?"
     }
    ],
    "translation_ru": null,
@@ -1153,7 +1153,7 @@
     }
    ],
    "translation_ru": null,
-   "gloss": "Duelist — дуэлянт, атакующая роль в игре"
+   "gloss": "Duelist, healer — дуэлянт (атакующая роль) и хилер (лечит команду)"
   },
   {
    "theme": "a2-should",
@@ -1490,33 +1490,33 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Вере стоит купить эту куртку. Она ей очень идёт»?",
-   "full": "Vera should buy this jacket. It looks great on her.",
+   "sentence": "Как спросить: «Мне купить эту куртку или подождать распродажи?»",
+   "full": "Should I buy this jacket or wait for the sale?",
    "options": [
     {
-     "text": "Vera should to buy this jacket. It looks great on her.",
+     "text": "Do I should buy this jacket or wait for the sale?",
+     "right": false,
+     "tag": "do-with-can",
+     "ru": "Вопрос «да/нет» с should строят без do: should просто ставят перед I.",
+     "en": "A yes/no question with should needs no do: should simply goes before I."
+    },
+    {
+     "text": "Should I to buy this jacket or wait for the sale?",
      "right": false,
      "tag": "should-with-to",
-     "ru": "После should глагол идёт без to: Vera should buy. «Стоит купить» по-русски — инфинитив, но to тут не нужен.",
-     "en": "After should the verb comes without to: Vera should buy. Russian «стоит купить» has an infinitive, but no to is needed here."
+     "ru": "После Should I глагол без to. «Мне купить?» по-русски — инфинитив, но should не берёт to.",
+     "en": "After Should I the verb has no to. Russian «мне купить?» is an infinitive, but should takes no to."
     },
     {
-     "text": "Vera should buys this jacket. It looks great on her.",
-     "right": false,
-     "tag": "s-after-modal",
-     "ru": "Вера — she, но после should у глагола нет -s: Vera should buy.",
-     "en": "Vera is she, but after should the verb has no -s: Vera should buy."
-    },
-    {
-     "text": "Vera should buy this jacket. It looks great on her.",
+     "text": "Should I buy this jacket or wait for the sale?",
      "right": true,
      "tag": null,
-     "ru": "«Стоит купить» — should buy: should + глагол в базовой форме, без to и без -s.",
-     "en": "«Стоит купить» is should buy: should + the base form, with no to and no -s."
+     "ru": "«Мне купить…?» — Should I buy…?: should в начале вопроса, без do, а buy без to.",
+     "en": "«Мне купить…?» is Should I buy…?: should starts the question, with no do, and buy has no to."
     }
    ],
    "translation_ru": null,
-   "gloss": null
+   "gloss": "sale — распродажа"
   },
   {
    "theme": "a2-should",
