@@ -68,32 +68,32 @@
   },
   {
    "theme": "a2-stative-verbs",
-   "kind": "fill_gap",
+   "kind": "pick_reply",
    "interest": "medicine",
    "contrast": true,
-   "sentence": "Dr Lee is with a patient right now, but she ___ you're here.",
-   "full": "Dr Lee is with a patient right now, but she knows you're here.",
+   "sentence": "Please wait here. The doctor is talking to a patient right now.",
+   "full": "OK. Sorry, what does the sign on the door mean?",
    "options": [
     {
-     "text": "know",
+     "text": "OK. Sorry, what is the sign on the door mean?",
      "right": false,
-     "tag": "no-third-s",
-     "ru": "После she глагол в Present Simple получает -s: she knows.",
-     "en": "After she, a present simple verb takes -s: she knows."
+     "tag": "be-before-verb",
+     "ru": "Is не ставят с обычным глаголом mean: вопрос с ним строят через does.",
+     "en": "Is does not go with an ordinary verb like mean: the question is made with does."
     },
     {
-     "text": "is knowing",
+     "text": "OK. Sorry, what is the sign on the door meaning?",
      "right": false,
      "tag": "stative-ing",
-     "ru": "Right now тянет к is + -ing, но «знать» — состояние, а не действие. Правильно she knows.",
-     "en": "Right now tempts you to use is + -ing, but know is a state, not an action. The right form is she knows."
+     "ru": "Is talking в реплике верно: врач занят делом. Но знак ничего не «делает»: mean — состояние, без is + -ing.",
+     "en": "Is talking in the remark is right: the doctor is busy doing something. But mean about a sign is a state, with no is + -ing."
     },
     {
-     "text": "knows",
+     "text": "OK. Sorry, what does the sign on the door mean?",
      "right": true,
      "tag": null,
-     "ru": "Is with a patient — то, что происходит сейчас, а know — состояние, поэтому простая форма: she knows, с -s.",
-     "en": "Is with a patient tells what is happening now, but know is a state, so the simple form: she knows, with -s."
+     "ru": "Mean о знаке («означать») — глагол состояния, поэтому вопрос в простой форме, с does: what does the sign mean?",
+     "en": "Mean about a sign is a verb of state, so the question is in the simple form, with does: what does the sign mean?"
     }
    ],
    "translation_ru": null,
@@ -368,29 +368,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Ivan and Lena ___ each other from school.",
-   "full": "Ivan and Lena know each other from school.",
+   "sentence": "You can't take them home. These books ___ to the school library.",
+   "full": "You can't take them home. These books belong to the school library.",
    "options": [
     {
-     "text": "know",
+     "text": "belong",
      "right": true,
      "tag": null,
-     "ru": "Know — глагол состояния, поэтому простая форма. Ivan and Lena — это they, -s не нужен: know.",
-     "en": "Know is a verb of state, so the simple form. Ivan and Lena are they, so no -s: know."
+     "ru": "Belong («принадлежать») описывает состояние: простая форма, и после books (they) без -s: belong.",
+     "en": "Belong describes a state: the simple form, with no -s after books (they): belong."
     },
     {
-     "text": "are knowing",
+     "text": "are belonging",
      "right": false,
      "tag": "stative-ing",
-     "ru": "Быть знакомыми — не процесс, а состояние: know не ставят в are + -ing.",
-     "en": "Knowing someone is a state, not a process: know does not take are + -ing."
+     "ru": "Belong не бывает в форме are + -ing: это состояние, а не то, что происходит сейчас.",
+     "en": "Belong does not take are + -ing: it is a state, not something happening now."
     },
     {
-     "text": "are know",
+     "text": "are belong",
      "right": false,
      "tag": "be-before-verb",
-     "ru": "Are перед обычным глаголом без -ing не ставят: they know, без are.",
-     "en": "Are does not go before a plain verb: they know, with no are."
+     "ru": "Are перед belong не ставят: это обычный глагол без -ing, these books belong.",
+     "en": "Are does not go before belong: it is a plain verb, these books belong."
     }
    ],
    "translation_ru": null,
@@ -401,29 +401,29 @@
    "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "My friend from London wrote 'BRB'. What does it mean?",
-   "full": "It means 'be right back'.",
+   "sentence": "Lena wrote 'brb' in our game chat and left.",
+   "full": "Sorry, what does 'brb' mean?",
    "options": [
     {
-     "text": "It's meaning 'be right back'.",
+     "text": "Sorry, what is 'brb' meaning?",
      "right": false,
      "tag": "stative-ing",
-     "ru": "Значение слова — состояние, а не действие, поэтому is + -ing не подходит: it means.",
-     "en": "What a word means is a state, not an action, so is + -ing does not fit: it means."
+     "ru": "Значение слова — состояние, а не действие, поэтому is + -ing не подходит даже в вопросе.",
+     "en": "What a word means is a state, not an action, so is + -ing does not fit, even in a question."
     },
     {
-     "text": "It mean 'be right back'.",
+     "text": "Sorry, what is 'brb' mean?",
      "right": false,
-     "tag": "no-third-s",
-     "ru": "It — это BRB, одно слово, а после it глагол получает -s: it means.",
-     "en": "It is BRB, one word, and after it the verb gets -s: it means."
+     "tag": "be-before-verb",
+     "ru": "Is перед mean не ставят: mean — обычный глагол, и вопрос с ним строят с does.",
+     "en": "Is does not go before mean: it is an ordinary verb, and its question takes does."
     },
     {
-     "text": "It means 'be right back'.",
+     "text": "Sorry, what does 'brb' mean?",
      "right": true,
      "tag": null,
-     "ru": "Mean о слове или сокращении — глагол состояния: it means, с -s после it.",
-     "en": "Mean about a word or a short form is a verb of state: it means, with -s after it."
+     "ru": "Mean о слове или сокращении — глагол состояния: вопрос в простой форме, через does: what does 'brb' mean?",
+     "en": "Mean about a word or a short form is a verb of state: the question is simple, with does: what does 'brb' mean?"
     }
    ],
    "translation_ru": null,
@@ -500,33 +500,33 @@
    "kind": "pick_reply",
    "interest": "lol",
    "contrast": false,
-   "sentence": "Want to play League right now?",
-   "full": "Sure, but I don't know many champions yet.",
+   "sentence": "We still need a support!",
+   "full": "Ask Masha. She wants to play support today.",
    "options": [
     {
-     "text": "Sure, but I'm not know many champions yet.",
+     "text": "Ask Masha. She is want to play support today.",
      "right": false,
      "tag": "be-before-verb",
-     "ru": "Am перед know не ставят: это обычный глагол, и отрицание с ним — через don't.",
-     "en": "Am does not go before know: it is an ordinary verb, and its negative takes don't."
+     "ru": "She is want ставит is перед глаголом без -ing, а так не говорят: «она хочет» — просто she wants.",
+     "en": "She is want puts is before a plain verb, which English does not do: it is just she wants."
     },
     {
-     "text": "Sure, but I don't know many champions yet.",
+     "text": "Ask Masha. She wants to play support today.",
      "right": true,
      "tag": null,
-     "ru": "Know — глагол состояния, поэтому и отрицание в простой форме: I don't know.",
-     "en": "Know is a verb of state, so its negative is in the simple form too: I don't know."
+     "ru": "Want («хотеть») — глагол состояния: простая форма, а после she — с -s: she wants.",
+     "en": "Want is a verb of state: the simple form, with -s after she: she wants."
     },
     {
-     "text": "Sure, but I'm not knowing many champions yet.",
+     "text": "Ask Masha. She want to play support today.",
      "right": false,
-     "tag": "stative-ing",
-     "ru": "«Знать» — состояние, а не процесс, поэтому am not + -ing не подходит: I don't know.",
-     "en": "Knowing is a state, not a process, so am not + -ing does not fit: I don't know."
+     "tag": "no-third-s",
+     "ru": "Masha — это she, а после she глагол want получает -s: wants.",
+     "en": "Masha is she, and after she the verb want takes -s: wants."
     }
    ],
    "translation_ru": null,
-   "gloss": "champion — герой, за которого играют в League"
+   "gloss": "support — игрок поддержки, который помогает команде"
   },
   {
    "theme": "a2-stative-verbs",
