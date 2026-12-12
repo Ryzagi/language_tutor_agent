@@ -571,6 +571,18 @@ GONE_LIVE: tuple[str, ...] = (
     "a1-much-many",
     "a1-how-questions",
     "a1-numbers-dates",
+    "a1-telling-time",
+    "a1-at-home-work",
+    "a1-go-home",
+    "a1-transport-prepositions",
+    "a1-listen-to",
+    "a1-see-look-watch",
+    "a1-possessive-pronouns",
+    "a1-present-continuous",
+    "a1-simple-or-continuous",
+    "a1-going-to",
+    "a1-was-were",
+    "a1-was-born",
 )
 
 
