@@ -104,8 +104,8 @@
    "kind": "pick_word",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Excuse me, ___? There is no clock in my room.",
-   "full": "Excuse me, what time is it? There is no clock in my room.",
+   "sentence": "Nurse, ___? There is no clock in my room.",
+   "full": "Nurse, what time is it? There is no clock in my room.",
    "options": [
     {
      "text": "what time it is",
@@ -129,7 +129,7 @@
      "en": "The patient asks the time on the clock: what time is it? What time asks the clock, and is comes before it."
     }
    ],
-   "translation_ru": "Простите, который час? В моей палате нет часов.",
+   "translation_ru": "Сестра, который час? В моей палате нет часов.",
    "gloss": null
   },
   {
@@ -144,8 +144,8 @@
      "text": "Сколько длится фильм? Я заканчиваю работу в половине седьмого.",
      "right": false,
      "tag": "how-much-time-calque",
-     "ru": "«Сколько длится» спросили бы How long или how much time. What time is the film? спрашивает, во сколько фильм.",
-     "en": "«How long does it last» would be how long or how much time. What time is the film? asks when the film is."
+     "ru": "«Сколько длится фильм?» — это How long is the film? А What time is the film? спрашивает, во сколько фильм.",
+     "en": "«Сколько длится фильм?» is How long is the film? What time is the film? asks when the film is."
     },
     {
      "text": "Во сколько фильм? Я заканчиваю работу в половине седьмого.",
@@ -170,25 +170,25 @@
    "kind": "pick_meaning",
    "interest": "general",
    "contrast": false,
-   "sentence": "What time is the party on Saturday? I have a lesson until half past three.",
-   "full": "What time is the party on Saturday? I have a lesson until half past three. — Во сколько вечеринка в субботу? У меня урок до половины четвёртого.",
+   "sentence": "I have a lesson until half past three. What time is the party on Saturday?",
+   "full": "I have a lesson until half past three. What time is the party on Saturday? — У меня урок до половины четвёртого. Во сколько вечеринка в субботу?",
    "options": [
     {
-     "text": "Во сколько вечеринка в субботу? У меня урок до половины третьего.",
+     "text": "У меня урок до половины третьего. Во сколько вечеринка в субботу?",
      "right": false,
      "tag": "half-past-next-hour",
      "ru": "Половина третьего — 2:30. Half past three — 3:30, «половина четвёртого»: в half past называют прошедший час.",
      "en": "«Половина третьего» is 2:30. Half past three is 3:30, «половина четвёртого»: half past names the hour already passed."
     },
     {
-     "text": "Сколько длится вечеринка в субботу? У меня урок до половины четвёртого.",
+     "text": "У меня урок до половины четвёртого. Сколько длится вечеринка в субботу?",
      "right": false,
      "tag": "how-much-time-calque",
      "ru": "Это был бы вопрос How long is the party? What time спрашивает не длительность, а время на часах: «во сколько».",
      "en": "That would be How long is the party? What time does not ask how long; it asks the clock time, when."
     },
     {
-     "text": "Во сколько вечеринка в субботу? У меня урок до половины четвёртого.",
+     "text": "У меня урок до половины четвёртого. Во сколько вечеринка в субботу?",
      "right": true,
      "tag": null,
      "ru": "What time is the party? — «Во сколько вечеринка?». Half past three — 3:30, по-русски «половина четвёртого».",
@@ -203,25 +203,25 @@
    "kind": "pick_meaning",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "How much time do we have? The café closes at half past ten.",
-   "full": "How much time do we have? The café closes at half past ten. — Сколько у нас времени? Кафе закрывается в половине одиннадцатого.",
+   "sentence": "The café closes at half past ten. How much time do we have?",
+   "full": "The café closes at half past ten. How much time do we have? — Кафе закрывается в половине одиннадцатого. Сколько у нас времени?",
    "options": [
     {
-     "text": "Сколько у нас времени? Кафе закрывается в половине одиннадцатого.",
+     "text": "Кафе закрывается в половине одиннадцатого. Сколько у нас времени?",
      "right": true,
      "tag": null,
      "ru": "How much time do we have? спрашивает, сколько времени у нас в запасе. Half past ten — 10:30, «половина одиннадцатого».",
      "en": "How much time do we have? asks how much time is left. Half past ten is 10:30, Russian «половина одиннадцатого»."
     },
     {
-     "text": "Который час? Кафе закрывается в половине одиннадцатого.",
+     "text": "Кафе закрывается в половине одиннадцатого. Который час?",
      "right": false,
      "tag": "how-much-time-calque",
      "ru": "«Который час?» — это What time is it? А how much time спрашивает не время на часах, а сколько его осталось.",
      "en": "«Который час?» is What time is it? How much time does not ask the clock time; it asks how much time is left."
     },
     {
-     "text": "Сколько у нас времени? Кафе закрывается в половине десятого.",
+     "text": "Кафе закрывается в половине десятого. Сколько у нас времени?",
      "right": false,
      "tag": "half-past-next-hour",
      "ru": "Половина десятого — 9:30, а half past ten — 10:30. Half past называет прошедший час, а русская «половина» — следующий.",
@@ -368,29 +368,29 @@
    "kind": "pick_meaning",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "My shift is twelve hours today. It ends at half past eight.",
-   "full": "My shift is twelve hours today. It ends at half past eight. — Сегодня у меня смена двенадцать часов. Она заканчивается в половине девятого.",
+   "sentence": "Today I work twelve hours at the clinic, until half past eight.",
+   "full": "Today I work twelve hours at the clinic, until half past eight. — Сегодня я работаю в клинике двенадцать часов, до половины девятого.",
    "options": [
     {
-     "text": "Сегодня у меня смена двенадцать часов. Она заканчивается в половине восьмого.",
+     "text": "Сегодня я работаю в клинике двенадцать часов, до половины восьмого.",
      "right": false,
      "tag": "half-past-next-hour",
      "ru": "Половина восьмого — это 7:30. Half past eight — 8:30, «половина девятого»: называют час, который уже прошёл.",
      "en": "«Половина восьмого» is 7:30. Half past eight is 8:30, «половина девятого»: it names the hour that has passed."
     },
     {
-     "text": "Сегодня у меня смена в двенадцать часов. Она заканчивается в половине девятого.",
+     "text": "Сегодня я работаю в клинике в двенадцать часов, до половины девятого.",
      "right": false,
      "tag": "hours-for-oclock",
-     "ru": "Время начала было бы at twelve o'clock. Twelve hours — длительность: смена длится двенадцать часов.",
-     "en": "A start time would be at twelve o'clock. Twelve hours is a length of time: the shift lasts twelve hours."
+     "ru": "Время на часах было бы at twelve o'clock. Twelve hours без at — длительность: работа длится двенадцать часов.",
+     "en": "A clock time would be at twelve o'clock. Twelve hours with no at is a length of time: the work lasts twelve hours."
     },
     {
-     "text": "Сегодня у меня смена двенадцать часов. Она заканчивается в половине девятого.",
+     "text": "Сегодня я работаю в клинике двенадцать часов, до половины девятого.",
      "right": true,
      "tag": null,
-     "ru": "Twelve hours — сколько длится смена, а half past eight — время на часах, 8:30.",
-     "en": "Twelve hours is how long the shift lasts, and half past eight is the clock time, 8:30."
+     "ru": "Twelve hours — сколько длится работа, а half past eight — время на часах, 8:30.",
+     "en": "Twelve hours is how long the work lasts, and half past eight is the clock time, 8:30."
     }
    ],
    "translation_ru": null,
@@ -401,32 +401,32 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Is the bank open now?",
-   "full": "No, it opens at nine o'clock.",
+   "sentence": "The last bus is at 23:30.",
+   "full": "Half past eleven? What time is it now?",
    "options": [
     {
-     "text": "No, it opens in nine o'clock.",
+     "text": "Half past twelve? What time is it now?",
      "right": false,
-     "tag": "in-for-at-clock",
-     "ru": "Перед временем на часах ставят at, а не in: at nine o'clock. In сюда тянет русское «в девять».",
-     "en": "A clock time takes at, not in: at nine o'clock. Russian «в девять» pulls toward in."
+     "tag": "half-past-next-hour",
+     "ru": "23:30 по-русски «половина двенадцатого», но half past называет час, который уже прошёл: half past eleven.",
+     "en": "23:30 is «половина двенадцатого» in Russian, but half past names the hour that has passed: half past eleven."
     },
     {
-     "text": "No, it opens at nine hours.",
+     "text": "Half past eleven? What time it is now?",
      "right": false,
-     "tag": "hours-for-oclock",
-     "ru": "Hours — это длительность, как в «девять часов работы». Время на часах — nine o'clock.",
-     "en": "Hours is a length of time, as in nine hours of work. The time on the clock is nine o'clock."
+     "tag": "q-word-order",
+     "ru": "В вопросе is стоит перед it: What time is it now? It is — порядок утверждения.",
+     "en": "In a question is comes before it: What time is it now? With it before is, the words are in statement order."
     },
     {
-     "text": "No, it opens at nine o'clock.",
+     "text": "Half past eleven? What time is it now?",
      "right": true,
      "tag": null,
-     "ru": "Когда что-то происходит во время на часах, ставят at: at nine o'clock, «в девять часов».",
-     "en": "When something happens at a time on the clock, it takes at: at nine o'clock."
+     "ru": "23:30 — half past eleven, полчаса после одиннадцати. А вопрос о часах — What time is it now?, is перед it.",
+     "en": "23:30 is half past eleven, thirty minutes after eleven. The question is What time is it now?, with is before it."
     }
    ],
-   "translation_ru": "— Банк сейчас открыт? — Нет, он открывается в девять часов.",
+   "translation_ru": "— Последний автобус в 23:30. — В половине двенадцатого? А сейчас который час?",
    "gloss": null
   },
   {
@@ -566,7 +566,7 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "My brother plays in a concert tonight. Want to come?",
+   "sentence": "My brother has a concert tonight. Want to come?",
    "full": "Sure, I'm free at seven o'clock. What time is the concert?",
    "options": [
     {
@@ -591,7 +591,7 @@
      "en": "In a question is goes before the concert: what time is the concert? Otherwise it is statement order."
     }
    ],
-   "translation_ru": "— Мой брат сегодня играет на концерте. Хочешь пойти? — Конечно, я свободен в семь часов. Во сколько концерт?",
+   "translation_ru": "— У моего брата сегодня концерт. Хочешь пойти? — Конечно, я свободен в семь часов. Во сколько концерт?",
    "gloss": null
   },
   {
@@ -764,33 +764,33 @@
    "kind": "pick_reply",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "Can you play tonight? We need a support.",
-   "full": "Sure, after dinner. At nine o'clock?",
+   "sentence": "Good game! One more?",
+   "full": "OK, but what time is it? I get up at six o'clock.",
    "options": [
     {
-     "text": "Sure, after dinner. In nine o'clock?",
+     "text": "OK, but how much time is it? I get up at six o'clock.",
      "right": false,
-     "tag": "in-for-at-clock",
-     "ru": "Время на часах идёт с at: at nine o'clock. In nine o'clock — калька с «в девять часов».",
-     "en": "A clock time takes at: at nine o'clock. In nine o'clock copies Russian «в девять часов»."
+     "tag": "how-much-time-calque",
+     "ru": "How much time спрашивает, сколько что-то длится. Узнать время на часах — what time is it.",
+     "en": "How much time asks how long something lasts. To ask the time on the clock, say what time is it."
     },
     {
-     "text": "Sure, after dinner. At nine o'clock?",
+     "text": "OK, but what time is it? I get up at six o'clock.",
      "right": true,
      "tag": null,
-     "ru": "Предлагаешь время на часах — at nine o'clock, с at и o'clock.",
-     "en": "You suggest a clock time, so it is at nine o'clock, with at and o'clock."
+     "ru": "What time is it? — вопрос о времени на часах, а когда ты встаёшь — at six o'clock, с at.",
+     "en": "What time is it? asks the clock time, and when you get up is at six o'clock, with at."
     },
     {
-     "text": "Sure, after dinner. At nine hours?",
+     "text": "OK, but what time is it? I get up in six o'clock.",
      "right": false,
-     "tag": "hours-for-oclock",
-     "ru": "Hours — это длительность, «девять часов подряд». Время на часах — nine o'clock.",
-     "en": "Hours is a length of time, nine hours in a row. The time on the clock is nine o'clock."
+     "tag": "in-for-at-clock",
+     "ru": "Перед временем на часах — at: I get up at six o'clock. In тянет русское «в шесть».",
+     "en": "A clock time takes at: I get up at six o'clock. Russian «в шесть» pulls toward in."
     }
    ],
-   "translation_ru": "— Можешь сегодня вечером поиграть? Нам нужен саппорт. — Конечно, после ужина. В девять часов?",
-   "gloss": "support — игрок поддержки, лечит команду"
+   "translation_ru": "— Хорошая игра! Ещё одну? — Давай, но который час? Я встаю в шесть часов.",
+   "gloss": null
   },
   {
    "theme": "a1-at-home-work",
@@ -1112,11 +1112,11 @@
      "en": "School, work and home all take at and no the: at school, at work, at home."
     },
     {
-     "text": "The kids are at school, my husband is at work, and I'm in home.",
+     "text": "The kids at school, my husband is at work, and I'm at home.",
      "right": false,
-     "tag": "in-home",
-     "ru": "At school и at work верно, и с home тоже at: at home, а не in home.",
-     "en": "At school and at work are right, and home takes at too: at home, not in home."
+     "tag": "be-omitted",
+     "ru": "В «Дети в школе» глагола нет, а в английском между the kids и at нужен are: the kids are at school.",
+     "en": "Russian «Дети в школе» has no verb, but English needs are between the kids and at: the kids are at school."
     }
    ],
    "translation_ru": "Дети в школе, муж на работе, а я дома.",
@@ -1160,32 +1160,32 @@
    "kind": "pick_sentence",
    "interest": "lol",
    "contrast": false,
-   "sentence": "Как сказать: «Я на работе. Давай сыграем в ARAM вечером»?",
-   "full": "I'm at work. Let's play ARAM in the evening.",
+   "sentence": "Как сказать: «Я в школе, а мой брат дома. Попроси его сыграть с тобой в ARAM!»?",
+   "full": "I'm at school, but my brother is at home. Ask him to play ARAM with you!",
    "options": [
     {
-     "text": "I'm at work. Let's play ARAM in the evening.",
+     "text": "I'm at school, but my brother is at home. Ask him to play ARAM with you!",
      "right": true,
      "tag": null,
-     "ru": "«На работе» — at work, без the и без on.",
-     "en": "«На работе» is at work, with no the and no on."
+     "ru": "«В школе» — at school, «дома» — at home: оба места с at и без the, и в каждой части свой глагол: I'm, is.",
+     "en": "«В школе» is at school and «дома» is at home: both take at and no the, and each half has its verb: I'm, is."
     },
     {
-     "text": "I'm at the work. Let's play ARAM in the evening.",
+     "text": "I at school, but my brother is at home. Ask him to play ARAM with you!",
      "right": false,
-     "tag": "the-with-home-work",
-     "ru": "Перед work в at work the не ставят: I'm at work.",
-     "en": "No the goes before work in at work: I'm at work."
+     "tag": "be-omitted",
+     "ru": "В «Я в школе» глагола нет, а в английском между I и at нужен am: I'm at school.",
+     "en": "Russian «Я в школе» has no verb, but English needs am between I and at: I'm at school."
     },
     {
-     "text": "I'm on work. Let's play ARAM in the evening.",
+     "text": "I'm at school, but my brother is in home. Ask him to play ARAM with you!",
      "right": false,
-     "tag": "on-for-at",
-     "ru": "Русское «на работе» тянет к on, но правильно at work.",
-     "en": "Russian «на работе» pulls toward on, but the right form is at work."
+     "tag": "in-home",
+     "ru": "At school верно, и с home тоже нужен at: my brother is at home. In home так не говорят.",
+     "en": "At school is right, and home takes at too: my brother is at home. English does not say in home."
     }
    ],
-   "translation_ru": "Я на работе. Давай сыграем в ARAM вечером.",
+   "translation_ru": "Я в школе, а мой брат дома. Попроси его сыграть с тобой в ARAM!",
    "gloss": "ARAM — режим игры в League of Legends"
   },
   {
@@ -1292,32 +1292,32 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Is your wife free on Saturday?",
-   "full": "No, she's at work on Saturdays.",
+   "sentence": "Can your son play with us today?",
+   "full": "Sorry, he's at school until four. Meet him at the bus stop then!",
    "options": [
     {
-     "text": "No, she's at the work on Saturdays.",
-     "right": false,
-     "tag": "the-with-home-work",
-     "ru": "Перед work в at work the не ставят: she's at work.",
-     "en": "No the goes before work in at work: she's at work."
-    },
-    {
-     "text": "No, she at work on Saturdays.",
+     "text": "Sorry, he at school until four. Meet him at the bus stop then!",
      "right": false,
      "tag": "be-omitted",
-     "ru": "Без is фраза не полная: she's at work. «Она на работе» в русском обходится без глагола, а в английском нет.",
-     "en": "Without is the sentence is not complete: she's at work. Russian «Она на работе» needs no verb, English does."
+     "ru": "Без is фраза не полная: he's at school. «Он в школе» в русском обходится без глагола, а в английском нет.",
+     "en": "Without is the sentence is not complete: he's at school. Russian «Он в школе» needs no verb, English does."
     },
     {
-     "text": "No, she's at work on Saturdays.",
+     "text": "Sorry, he's at school until four. Meet him at the bus stop then!",
      "right": true,
      "tag": null,
-     "ru": "She's at work: is перед at, и work без the.",
-     "en": "She's at work: is before at, and work with no the."
+     "ru": "He's at school: is перед at, и school без the. Остановка тоже с at: at the bus stop.",
+     "en": "He's at school: is before at, and school with no the. The bus stop takes at too: at the bus stop."
+    },
+    {
+     "text": "Sorry, he's at school until four. Meet him on the bus stop then!",
+     "right": false,
+     "tag": "on-for-at",
+     "ru": "At school верно, но «на остановке» — at the bus stop: on сюда тянет русское «на».",
+     "en": "At school is right, but «на остановке» is at the bus stop: Russian «на» pulls toward on."
     }
    ],
-   "translation_ru": "— Твоя жена свободна в субботу? — Нет, по субботам она на работе.",
+   "translation_ru": "— Твой сын может сегодня поиграть с нами? — Извини, он в школе до четырёх. Встретьте его тогда на остановке!",
    "gloss": null
   },
   {
@@ -1372,8 +1372,8 @@
      "text": "Yes, but I'm at home today, not in the office.",
      "right": true,
      "tag": null,
-     "ru": "Дома — at home, а в офисе — in the office: у каждого места свой предлог.",
-     "en": "Your house is at home, the office is in the office: each place has its own preposition."
+     "ru": "«Дома» — at home, без the, а «в офисе» — in the office.",
+     "en": "«Дома» is at home, with no the, and «в офисе» is in the office."
     },
     {
      "text": "Yes, but I at home today, not in the office.",
@@ -1457,32 +1457,32 @@
    "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Want to go for a walk?",
-   "full": "Not today, sorry. I'm at work all day.",
+   "sentence": "Can I come to your place now?",
+   "full": "Not now, I'm at school, and my mum is at work. Come after four!",
    "options": [
     {
-     "text": "Not today, sorry. I'm at the work all day.",
+     "text": "Not now, I'm at school, and my mum is at the work. Come after four!",
      "right": false,
      "tag": "the-with-home-work",
-     "ru": "В at work артикля нет: I'm at work, не at the work.",
-     "en": "At work has no article: I'm at work, not at the work."
+     "ru": "At school верно, а в at work артикля нет: my mum is at work.",
+     "en": "At school is right, and at work has no article: my mum is at work."
     },
     {
-     "text": "Not today, sorry. I'm at work all day.",
+     "text": "Not now, I'm at school, and my mum is at work. Come after four!",
      "right": true,
      "tag": null,
-     "ru": "«Я на работе» — I'm at work: am, at и work без the.",
-     "en": "«Я на работе» is I'm at work: am, at, and work with no the."
+     "ru": "I'm at school: am перед at. School и work идут без the: at school, at work.",
+     "en": "I'm at school: am before at. School and work take no the: at school, at work."
     },
     {
-     "text": "Not today, sorry. I at work all day.",
+     "text": "Not now, I at school, and my mum is at work. Come after four!",
      "right": false,
      "tag": "be-omitted",
-     "ru": "Без am фраза не полная: I'm at work all day.",
-     "en": "Without am the sentence is not complete: I'm at work all day."
+     "ru": "Без am фраза не полная: I'm at school. В «я в школе» глагола нет, а в английском он нужен.",
+     "en": "Without am the sentence is not complete: I'm at school. Russian «я в школе» has no verb, but English needs one."
     }
    ],
-   "translation_ru": "— Пойдём погуляем? — Сегодня не получится, прости. Я весь день на работе.",
+   "translation_ru": "— Можно я сейчас к тебе зайду? — Не сейчас, я в школе, а мама на работе. Приходи после четырёх!",
    "gloss": null
   },
   {
@@ -1490,7 +1490,7 @@
    "kind": "pick_reply",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Do you play every evening?",
+   "sentence": "Can you play in the evenings?",
    "full": "Yes! I'm at work until six, and at home after that.",
    "options": [
     {
@@ -1515,7 +1515,7 @@
      "en": "Work and home both take at: at work, at home, both with no the."
     }
    ],
-   "translation_ru": "— Ты играешь каждый вечер? — Да! До шести я на работе, а после этого дома.",
+   "translation_ru": "— Ты можешь играть по вечерам? — Да! До шести я на работе, а после этого дома.",
    "gloss": null
   },
   {
@@ -1582,7 +1582,7 @@
     }
    ],
    "translation_ru": "— Мерси, у тебя сегодня такой плохой микрофон! — Прости, я не дома. Это мой старый ноутбук.",
-   "gloss": null
+   "gloss": "Mercy — героиня-лекарь в Overwatch (игрока зовут по герою)"
   }
  ],
  "placement": []
