@@ -141,18 +141,18 @@
    "full": "In the race, we climbed over a high wall and then ran through a long tunnel.",
    "options": [
     {
-     "text": "In the race, we climbed over a high wall and then ran across a long tunnel.",
-     "right": false,
-     "tag": "across-for-through",
-     "ru": "Туннель пробегают внутри, от входа до выхода: through a long tunnel. Across — поперёк, по поверхности.",
-     "en": "You run inside a tunnel, from one end to the other: through a long tunnel. Across is for crossing a surface side to side."
-    },
-    {
      "text": "In the race, we climbed over a high wall and then ran through a long tunnel.",
      "right": true,
      "tag": null,
      "ru": "Стену преодолевают поверху — over a high wall, а туннель внутри, насквозь — through a long tunnel.",
      "en": "You go above a wall, over a high wall, and inside a tunnel, from end to end: through a long tunnel."
+    },
+    {
+     "text": "In the race, we climbed over a high wall and then ran across a long tunnel.",
+     "right": false,
+     "tag": "across-for-through",
+     "ru": "Туннель пробегают внутри, от входа до выхода: through a long tunnel. Across — поперёк, по поверхности.",
+     "en": "You run inside a tunnel, from one end to the other: through a long tunnel. Across is for crossing a surface side to side."
     },
     {
      "text": "In the race, we climbed through a high wall and then ran through a long tunnel.",
@@ -181,18 +181,18 @@
      "en": "A train runs on top of a bridge, from one side to the other: across a long bridge. Through fits only the tunnels."
     },
     {
+     "text": "On the way to the sea, the train goes across a long bridge and through ten tunnels.",
+     "right": true,
+     "tag": null,
+     "ru": "Мост поезд проходит поверху, на другую сторону — across a long bridge; туннели внутри, насквозь — through ten tunnels.",
+     "en": "The train runs on top of the bridge to the other side, across a long bridge, and inside the tunnels: through ten tunnels."
+    },
+    {
      "text": "On the way to the sea, the train goes across a long bridge and across ten tunnels.",
      "right": false,
      "tag": "across-for-through",
      "ru": "Туннель поезд проходит внутри: въезжает с одной стороны, выезжает с другой. Это through ten tunnels.",
      "en": "A train goes inside a tunnel, in at one end and out at the other: through ten tunnels."
-    },
-    {
-     "text": "On the way to the sea, the train goes across a long bridge and through ten tunnels.",
-     "right": true,
-     "tag": null,
-     "ru": "Два разных «через»: мост проходят поверху на другую сторону — across, туннель внутри — through.",
-     "en": "Two kinds of «через»: on top of a bridge to the other side is across; inside a tunnel is through."
     }
    ],
    "translation_ru": null,
@@ -207,18 +207,18 @@
    "full": "Did you walk across the bridge or through the tunnel?",
    "options": [
     {
+     "text": "Did you walk across the bridge or through the tunnel?",
+     "right": true,
+     "tag": null,
+     "ru": "По мосту идут поверху на другую сторону — across the bridge; в туннеле идут внутри — through the tunnel.",
+     "en": "On top of a bridge to the other side is across the bridge; inside a tunnel is through the tunnel."
+    },
+    {
      "text": "Did you walk through the bridge or through the tunnel?",
      "right": false,
      "tag": "through-for-across",
      "ru": "Мост переходят по верху, с одной стороны на другую: across the bridge. Русское «через» тут не through.",
      "en": "You walk on top of a bridge, from one side to the other: across the bridge. Russian «через» is not through here."
-    },
-    {
-     "text": "Did you walk across the bridge or through the tunnel?",
-     "right": true,
-     "tag": null,
-     "ru": "Два пути — два слова: по мосту на другую сторону — across the bridge, внутри туннеля — through the tunnel.",
-     "en": "Two ways, two words: on the bridge to the other side is across the bridge; inside the tunnel is through the tunnel."
     },
     {
      "text": "Did you walk across the bridge or across the tunnel?",
@@ -236,29 +236,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Птица перелетела через дорогу и влетела к нам через открытое окно»?",
-   "full": "A bird flew across the road and in through our open window.",
+   "sentence": "Как сказать: «Птица влетела через окно и вылетела через дверь»?",
+   "full": "A bird flew in through the window and out through the door.",
    "options": [
     {
-     "text": "A bird flew across the road and in through our open window.",
-     "right": true,
-     "tag": null,
-     "ru": "Птица летит с одной стороны дороги на другую — across the road, а в комнату попадает сквозь проём окна — in through.",
-     "en": "The bird goes from one side of the road to the other, across the road, and into the room by the window's opening: in through."
-    },
-    {
-     "text": "A bird flew across the road and in across our open window.",
+     "text": "A bird flew in across the window and out through the door.",
      "right": false,
      "tag": "across-for-through",
-     "ru": "В окно влетают сквозь проём: in through our open window. Across the window — «поперёк окна», вдоль стекла.",
-     "en": "A bird flies in by a window's opening: in through our open window. Across the window means from side to side along the glass."
+     "ru": "В окно влетают сквозь проём: in through the window. Across the window — «поперёк окна», вдоль стекла.",
+     "en": "A bird flies in by a window's opening: in through the window. Across the window means from side to side along the glass."
     },
     {
-     "text": "A bird flew through the road and in through our open window.",
+     "text": "A bird flew in through the window and out through the door.",
+     "right": true,
+     "tag": null,
+     "ru": "И окно, и дверь — проёмы: в одно птица влетела, из другой вылетела. Оба раза through: in through, out through.",
+     "en": "The window and the door are both openings: the bird flew in by one and out by the other. Both times it is through."
+    },
+    {
+     "text": "A bird flew in through the window and out across the door.",
      "right": false,
-     "tag": "through-for-across",
-     "ru": "Through the road — «сквозь дорогу», внутри неё. С одной её стороны на другую — across the road.",
-     "en": "Through the road means inside the road. From one side of it to the other is across the road."
+     "tag": "across-for-through",
+     "ru": "Из двери вылетают сквозь проём: out through the door. Дверь не пересекают поперёк, как дорогу.",
+     "en": "A bird flies out by the opening of a door: out through the door. You do not cross a door from side to side, like a road."
     }
    ],
    "translation_ru": null,
@@ -269,29 +269,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Мы перешли через мост и вошли в старый замок через маленькую дверь»?",
-   "full": "We walked across the bridge and went into the old castle through a small door.",
+   "sentence": "Как сказать: «Мы вошли в старый замок через маленькую дверь, а вышли через длинный туннель»?",
+   "full": "We went into the old castle through a small door and came out through a long tunnel.",
    "options": [
     {
-     "text": "We walked across the bridge and went into the old castle across a small door.",
+     "text": "We went into the old castle through a small door and came out across a long tunnel.",
      "right": false,
      "tag": "across-for-through",
-     "ru": "Дверь — проём, в замок входят сквозь неё: through a small door. Across годится для моста: по нему идут поверху.",
-     "en": "A door is an opening, and you go into the castle through it: through a small door. Across suits the bridge: you walk on top of it."
+     "ru": "Туннель проходят внутри, от входа до выхода: came out through a long tunnel. Across — поперёк, а не насквозь.",
+     "en": "You walk inside a tunnel from one end to the other: came out through a long tunnel. Across means side to side, not end to end."
     },
     {
-     "text": "We walked through the bridge and went into the old castle through a small door.",
+     "text": "We went into the old castle across a small door and came out through a long tunnel.",
      "right": false,
-     "tag": "through-for-across",
-     "ru": "Мост переходят по верху, а не внутри него: across the bridge. Through здесь верно только про дверь.",
-     "en": "You walk on top of a bridge, not inside it: across the bridge. Through is right here only for the door."
+     "tag": "across-for-through",
+     "ru": "В замок входят сквозь проём двери: through a small door. Across — когда пересекают поверхность, как дорогу или мост.",
+     "en": "You go into the castle by the opening of a door: through a small door. Across is for crossing a surface, like a road or a bridge."
     },
     {
-     "text": "We walked across the bridge and went into the old castle through a small door.",
+     "text": "We went into the old castle through a small door and came out through a long tunnel.",
      "right": true,
      "tag": null,
-     "ru": "По мосту идут поверху на другую сторону — across the bridge; в замок входят сквозь проём двери — through a small door.",
-     "en": "You walk on the bridge to its other side, across the bridge, and pass inside the door's opening: through a small door."
+     "ru": "И дверь, и туннель проходят насквозь, внутри: through a small door, through a long tunnel. «Через» оба раза — through.",
+     "en": "You pass inside both a door and a tunnel, in at one side and out at the other: through a small door, through a long tunnel."
     }
    ],
    "translation_ru": null,
@@ -303,28 +303,28 @@
    "interest": "general",
    "contrast": false,
    "sentence": "Where are the kids?",
-   "full": "They ran out through the kitchen door and across the bridge to the river.",
+   "full": "They ran across the road and across the little bridge to the playground.",
    "options": [
     {
-     "text": "They ran out across the kitchen door and across the bridge to the river.",
-     "right": false,
-     "tag": "across-for-through",
-     "ru": "Из дома выбегают сквозь проём двери: ran out through the kitchen door. Дверь не пересекают по поверхности, как мост.",
-     "en": "You run out of a house by the opening of a door: ran out through the kitchen door. You do not cross a door on its surface, like a bridge."
-    },
-    {
-     "text": "They ran out through the kitchen door and across the bridge to the river.",
-     "right": true,
-     "tag": null,
-     "ru": "Из дома — сквозь проём двери: through the kitchen door. Мост — поверху на другую сторону: across the bridge.",
-     "en": "Out of the house by the door's opening is through the kitchen door; on the bridge to its other side is across the bridge."
-    },
-    {
-     "text": "They ran out through the kitchen door and through the bridge to the river.",
+     "text": "They ran through the road and across the little bridge to the playground.",
      "right": false,
      "tag": "through-for-across",
-     "ru": "Мост перебегают по верху, с одной стороны на другую: across the bridge. Through the bridge — «сквозь мост».",
-     "en": "You cross a bridge on top, from one side to the other: across the bridge. Through the bridge means inside it."
+     "ru": "Дорогу перебегают по её поверхности на другую сторону: across the road. Through the road — «сквозь дорогу».",
+     "en": "You run on a road's surface to its other side: across the road. Through the road means inside it."
+    },
+    {
+     "text": "They ran across the road and through the little bridge to the playground.",
+     "right": false,
+     "tag": "through-for-across",
+     "ru": "По мосту бегут поверху, а не внутри него: across the little bridge. Through здесь неверно, как и с дорогой.",
+     "en": "You run on top of a bridge, not inside it: across the little bridge. Through is wrong here, just as for the road."
+    },
+    {
+     "text": "They ran across the road and across the little bridge to the playground.",
+     "right": true,
+     "tag": null,
+     "ru": "И дорогу, и мост дети перебежали на другую сторону, по поверхности: оба раза across.",
+     "en": "The kids ran to the other side of the road and then of the bridge: across both times."
     }
    ],
    "translation_ru": null,
@@ -339,18 +339,18 @@
    "full": "No, let's go through the tunnel, not across the road.",
    "options": [
     {
-     "text": "No, let's go through the tunnel, not across the road.",
-     "right": true,
-     "tag": null,
-     "ru": "Под дорогой идут внутри туннеля — through the tunnel; по дороге с одной стороны на другую — across the road.",
-     "en": "Under the road you walk inside the tunnel, through the tunnel; on the road from one side to the other is across the road."
-    },
-    {
      "text": "No, let's go across the tunnel, not across the road.",
      "right": false,
      "tag": "across-for-through",
      "ru": "Туннель проходят внутри, насквозь: go through the tunnel. Across относится к дороге, а не к туннелю.",
      "en": "You walk inside a tunnel, from one end to the other: go through the tunnel. Across belongs to the road, not the tunnel."
+    },
+    {
+     "text": "No, let's go through the tunnel, not across the road.",
+     "right": true,
+     "tag": null,
+     "ru": "Под дорогой идут внутри туннеля — through the tunnel; по дороге с одной стороны на другую — across the road.",
+     "en": "Under the road you walk inside the tunnel, through the tunnel; on the road from one side to the other is across the road."
     },
     {
      "text": "No, let's go through the tunnel, not through the road.",
@@ -372,6 +372,13 @@
    "full": "We couldn't drive through the tunnel, so we went across the bridge.",
    "options": [
     {
+     "text": "We couldn't drive through the tunnel, so we went across the bridge.",
+     "right": true,
+     "tag": null,
+     "ru": "Туннель проезжают внутри — through the tunnel, а мост поверху, с одной стороны на другую — across the bridge.",
+     "en": "You drive inside a tunnel, through the tunnel, and on top of a bridge from one side to the other: across the bridge."
+    },
+    {
      "text": "We couldn't drive across the tunnel, so we went across the bridge.",
      "right": false,
      "tag": "across-for-through",
@@ -384,13 +391,6 @@
      "tag": "through-for-across",
      "ru": "Мост проезжают поверху, на другой берег: went across the bridge. Through the bridge — будто внутри моста.",
      "en": "You cross a bridge on top, to the other side: went across the bridge. Through the bridge sounds like inside it."
-    },
-    {
-     "text": "We couldn't drive through the tunnel, so we went across the bridge.",
-     "right": true,
-     "tag": null,
-     "ru": "Туннель проезжают внутри — through the tunnel, а мост поверху, с одной стороны на другую — across the bridge.",
-     "en": "You drive inside a tunnel, through the tunnel, and on top of a bridge from one side to the other: across the bridge."
     }
    ],
    "translation_ru": null,
@@ -401,29 +401,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «В детстве я часто вылезал через окно и перебегал через улицу к Диме»?",
-   "full": "As a kid, I often climbed out through the window and ran across the street to Dima's.",
+   "sentence": "Как сказать: «В Петербурге мы перешли через Невский проспект и через Дворцовый мост»?",
+   "full": "In St Petersburg, we walked across Nevsky Prospect and across Palace Bridge.",
    "options": [
     {
-     "text": "As a kid, I often climbed out through the window and ran through the street to Dima's.",
+     "text": "In St Petersburg, we walked through Nevsky Prospect and across Palace Bridge.",
      "right": false,
      "tag": "through-for-across",
-     "ru": "«Перебегал через улицу» — на другую её сторону: across the street. Through the street — «по улице, вдоль неё».",
-     "en": "Running to the other side of a street is across the street. Through the street means along it."
+     "ru": "«Перешли через Невский» — на другую сторону: across Nevsky Prospect. Through Nevsky Prospect — «вдоль, по проспекту».",
+     "en": "«Перешли через Невский» means to the other side: across Nevsky Prospect. Through Nevsky Prospect means along it."
     },
     {
-     "text": "As a kid, I often climbed out through the window and ran across the street to Dima's.",
+     "text": "In St Petersburg, we walked across Nevsky Prospect and across Palace Bridge.",
      "right": true,
      "tag": null,
-     "ru": "Из окна вылезают сквозь проём — out through the window; на другую сторону улицы перебегают — across the street.",
-     "en": "You climb out by a window's opening, out through the window, and run to the other side of a street: across the street."
+     "ru": "Перейти через проспект и через мост — на другую сторону, по поверхности: оба раза across.",
+     "en": "You go to the other side of the street and of the bridge: across both times."
     },
     {
-     "text": "As a kid, I often climbed out across the window and ran across the street to Dima's.",
+     "text": "In St Petersburg, we walked across Nevsky Prospect and through Palace Bridge.",
      "right": false,
-     "tag": "across-for-through",
-     "ru": "Вылезти через окно — сквозь его проём: climbed out through the window. Across — когда пересекают поверхность, как улицу.",
-     "en": "Getting out by a window means through its opening: climbed out through the window. Across is for crossing a surface, like the street."
+     "tag": "through-for-across",
+     "ru": "Мост переходят поверху, на другой берег: across Palace Bridge. Through a bridge — будто внутри моста.",
+     "en": "You walk on top of a bridge to the other bank: across Palace Bridge. Through a bridge sounds like inside it."
     }
    ],
    "translation_ru": null,
@@ -435,28 +435,28 @@
    "interest": "chatting",
    "contrast": false,
    "sentence": "Did you see the video with the duck?",
-   "full": "Yes! It walked across the road and in through the door of a bank!",
+   "full": "Yes! It walked across the road and then across a bridge with its babies!",
    "options": [
     {
-     "text": "Yes! It walked across the road and in across the door of a bank!",
-     "right": false,
-     "tag": "across-for-through",
-     "ru": "В банк заходят сквозь дверной проём: in through the door. С across утка шла бы вдоль двери, а не внутрь.",
-     "en": "You walk into a bank by the door's opening: in through the door. Across the door means along it, not into the bank."
-    },
-    {
-     "text": "Yes! It walked through the road and in through the door of a bank!",
-     "right": false,
-     "tag": "through-for-across",
-     "ru": "Дорогу переходят по поверхности, с одной стороны на другую: across the road. Through — про дверь.",
-     "en": "You cross a road on its surface, from side to side: across the road. Through is for the door."
-    },
-    {
-     "text": "Yes! It walked across the road and in through the door of a bank!",
+     "text": "Yes! It walked across the road and then across a bridge with its babies!",
      "right": true,
      "tag": null,
-     "ru": "Утка перешла на другую сторону дороги — across the road, а в банк вошла сквозь дверь — in through the door.",
-     "en": "The duck went to the other side of the road, across the road, and into the bank by its door: in through the door."
+     "ru": "Утка перешла дорогу, а потом мост — оба раза на другую сторону, по поверхности: across.",
+     "en": "The duck went to the other side of the road and then of the bridge: across both times."
+    },
+    {
+     "text": "Yes! It walked across the road and then through a bridge with its babies!",
+     "right": false,
+     "tag": "through-for-across",
+     "ru": "По мосту идут поверху, на другую сторону: across a bridge. Through a bridge — «внутри моста».",
+     "en": "You walk on top of a bridge to the other side: across a bridge. Through a bridge means inside it."
+    },
+    {
+     "text": "Yes! It walked through the road and then across a bridge with its babies!",
+     "right": false,
+     "tag": "through-for-across",
+     "ru": "Дорогу переходят по поверхности, с одной стороны на другую: across the road. Through — «сквозь».",
+     "en": "You cross a road on its surface, from side to side: across the road. Through means inside something."
     }
    ],
    "translation_ru": null,
@@ -471,13 +471,6 @@
    "full": "The delivery robot went across the street and into our office through the open door.",
    "options": [
     {
-     "text": "The delivery robot went across the street and into our office through the open door.",
-     "right": true,
-     "tag": null,
-     "ru": "Переехать через улицу — на другую сторону: across the street. В офис — сквозь проём двери: through the open door.",
-     "en": "Going to the other side of a street is across the street; entering the office by the door's opening is through the open door."
-    },
-    {
      "text": "The delivery robot went across the street and into our office across the open door.",
      "right": false,
      "tag": "across-for-through",
@@ -490,6 +483,13 @@
      "tag": "through-for-across",
      "ru": "Through the street — «по улице, вдоль неё», а робот переехал на другую сторону: across the street.",
      "en": "Through the street means along it. The robot went to its other side: across the street."
+    },
+    {
+     "text": "The delivery robot went across the street and into our office through the open door.",
+     "right": true,
+     "tag": null,
+     "ru": "Переехать через улицу — на другую сторону: across the street. В офис — сквозь проём двери: through the open door.",
+     "en": "Going to the other side of a street is across the street; entering the office by the door's opening is through the open door."
     }
    ],
    "translation_ru": null,
@@ -504,6 +504,13 @@
    "full": "Through the tunnel, then across the road to the station.",
    "options": [
     {
+     "text": "Through the tunnel, then across the road to the station.",
+     "right": true,
+     "tag": null,
+     "ru": "Туннель проходят внутри — through the tunnel, а дорогу пересекают по поверхности — across the road.",
+     "en": "You walk inside a tunnel, through the tunnel, and on the surface of a road to its other side: across the road."
+    },
+    {
      "text": "Through the tunnel, then through the road to the station.",
      "right": false,
      "tag": "through-for-across",
@@ -516,13 +523,6 @@
      "tag": "across-for-through",
      "ru": "В туннеле идут внутри, от входа до выхода: through the tunnel. Across — это про дорогу.",
      "en": "In a tunnel you go inside, from one end to the other: through the tunnel. Across is for the road."
-    },
-    {
-     "text": "Through the tunnel, then across the road to the station.",
-     "right": true,
-     "tag": null,
-     "ru": "Туннель проходят внутри — through the tunnel, а дорогу пересекают по поверхности — across the road.",
-     "en": "You walk inside a tunnel, through the tunnel, and on the surface of a road to its other side: across the road."
     }
    ],
    "translation_ru": null,
@@ -533,29 +533,29 @@
    "kind": "pick_sentence",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Как сказать: «Каждый день доктор Ким переходит через мост и входит в больницу через заднюю дверь»?",
-   "full": "Every day Dr Kim walks across the bridge and into the hospital through the back door.",
+   "sentence": "Как сказать: «Каждое утро доктор Ким переходит через мост и через широкую улицу к больнице»?",
+   "full": "Every morning Dr Kim walks across the bridge and across a wide street to the hospital.",
    "options": [
     {
-     "text": "Every day Dr Kim walks through the bridge and into the hospital through the back door.",
+     "text": "Every morning Dr Kim walks across the bridge and through a wide street to the hospital.",
      "right": false,
      "tag": "through-for-across",
-     "ru": "Доктор идёт по мосту поверху на другую сторону: across the bridge. Through the bridge — внутри моста, как в туннеле.",
-     "en": "Dr Kim walks on top of the bridge to the other side: across the bridge. Through the bridge means inside it, like a tunnel."
+     "ru": "«Переходит через улицу» — на другую сторону: across a wide street. Through a street — «вдоль улицы».",
+     "en": "Crossing a street to its other side is across a wide street. Through a street means along it."
     },
     {
-     "text": "Every day Dr Kim walks across the bridge and into the hospital through the back door.",
+     "text": "Every morning Dr Kim walks through the bridge and across a wide street to the hospital.",
+     "right": false,
+     "tag": "through-for-across",
+     "ru": "Мост переходят по верху, а не внутри него: across the bridge. Through the bridge — как будто это туннель.",
+     "en": "You walk on top of a bridge, not inside it: across the bridge. Through the bridge makes it sound like a tunnel."
+    },
+    {
+     "text": "Every morning Dr Kim walks across the bridge and across a wide street to the hospital.",
      "right": true,
      "tag": null,
-     "ru": "Мост — поверху на другую сторону: across the bridge. В больницу — сквозь проём двери: through the back door.",
-     "en": "On the bridge to its other side is across the bridge; into the hospital by the door's opening is through the back door."
-    },
-    {
-     "text": "Every day Dr Kim walks across the bridge and into the hospital across the back door.",
-     "right": false,
-     "tag": "across-for-through",
-     "ru": "В больницу входят через проём двери, насквозь: through the back door. Across — слово для моста.",
-     "en": "You enter a hospital by the opening of a door: through the back door. Across is the word for the bridge."
+     "ru": "И мост, и улицу доктор переходит на другую сторону, по поверхности: across the bridge, across a wide street.",
+     "en": "Dr Kim goes to the other side of the bridge and of the street: across the bridge, across a wide street."
     }
    ],
    "translation_ru": null,
@@ -570,18 +570,18 @@
    "full": "Yes, I helped him across the road and in through the front door.",
    "options": [
     {
-     "text": "Yes, I helped him across the road and in through the front door.",
-     "right": true,
-     "tag": null,
-     "ru": "Перевести через дорогу — help him across the road; в клинику входят сквозь дверной проём — in through the front door.",
-     "en": "Taking someone to the other side of a road is help him across the road; you go in by a door's opening: in through the front door."
-    },
-    {
      "text": "Yes, I helped him through the road and in through the front door.",
      "right": false,
      "tag": "through-for-across",
      "ru": "Перевести на другую сторону дороги — help him across the road. Through the road — «сквозь дорогу», так пройти нельзя.",
      "en": "Taking someone to the other side of a road is help him across the road. Through the road means inside the road, and nobody can go there."
+    },
+    {
+     "text": "Yes, I helped him across the road and in through the front door.",
+     "right": true,
+     "tag": null,
+     "ru": "Перевести через дорогу — help him across the road; в клинику входят сквозь дверной проём — in through the front door.",
+     "en": "Taking someone to the other side of a road is help him across the road; you go in by a door's opening: in through the front door."
     },
     {
      "text": "Yes, I helped him across the road and in across the front door.",
@@ -599,29 +599,29 @@
    "kind": "pick_sentence",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "Как сказать: «Я опаздывал на собеседование, поэтому перебежал через улицу и вбежал через боковую дверь»?",
-   "full": "I was late for the interview, so I ran across the street and in through the side door.",
+   "sentence": "Как сказать: «Я опаздывал на собеседование, поэтому перебежал через дорогу, а потом через мост»?",
+   "full": "I was late for the interview, so I ran across the road and then across the bridge.",
    "options": [
     {
-     "text": "I was late for the interview, so I ran across the street and in across the side door.",
-     "right": false,
-     "tag": "across-for-through",
-     "ru": "Вбежать через дверь — сквозь её проём: in through the side door. Дверь не улица, её не перебегают поперёк.",
-     "en": "Running in by a door means through its opening: in through the side door. A door is not a street: you do not run across it."
-    },
-    {
-     "text": "I was late for the interview, so I ran across the street and in through the side door.",
-     "right": true,
-     "tag": null,
-     "ru": "«Перебежал через улицу» — на другую сторону: across the street. «Вбежал через дверь» — сквозь проём: in through.",
-     "en": "Running to the other side of a street is across the street; running in by a door's opening is in through the side door."
-    },
-    {
-     "text": "I was late for the interview, so I ran through the street and in through the side door.",
+     "text": "I was late for the interview, so I ran across the road and then through the bridge.",
      "right": false,
      "tag": "through-for-across",
-     "ru": "Through the street — «по улице, вдоль неё». А ты перебежал на другую сторону: ran across the street.",
-     "en": "Through the street means along it. You ran to its other side: ran across the street."
+     "ru": "Мост перебегают поверху, на другую сторону: across the bridge. «Через» здесь не through.",
+     "en": "You run on top of a bridge to the other side: across the bridge. Here «через» is not through."
+    },
+    {
+     "text": "I was late for the interview, so I ran through the road and then across the bridge.",
+     "right": false,
+     "tag": "through-for-across",
+     "ru": "Through the road — «сквозь дорогу». Перебежать на другую сторону дороги — ran across the road.",
+     "en": "Through the road means inside the road. Running to the other side of a road is ran across the road."
+    },
+    {
+     "text": "I was late for the interview, so I ran across the road and then across the bridge.",
+     "right": true,
+     "tag": null,
+     "ru": "Дорогу и мост перебегают по поверхности, с одной стороны на другую, поэтому оба раза across.",
+     "en": "You run on the surface of a road and on top of a bridge, from one side to the other, so it is across both times."
     }
    ],
    "translation_ru": null,
@@ -709,18 +709,18 @@
      "en": "Going in by a door means through its opening: go in through the back door. Keep across for the street: you cross it from side to side."
     },
     {
-     "text": "Spider-Man, go in through the back door, and I'll run through the street.",
-     "right": false,
-     "tag": "through-for-across",
-     "ru": "«Перебегу через улицу» — на другую сторону: across the street. Through the street — «вдоль улицы».",
-     "en": "«Перебегу через улицу» is to the other side: I'll run across the street. Through the street means along it, end to end."
-    },
-    {
      "text": "Spider-Man, go in through the back door, and I'll run across the street.",
      "right": true,
      "tag": null,
      "ru": "В дверь заходят сквозь проём — through the back door; на другую сторону улицы перебегают — across the street.",
      "en": "You go in by a door's opening, through the back door, and run to the other side of a street: across the street."
+    },
+    {
+     "text": "Spider-Man, go in through the back door, and I'll run through the street.",
+     "right": false,
+     "tag": "through-for-across",
+     "ru": "«Перебегу через улицу» — на другую сторону: across the street. Through the street — «вдоль улицы».",
+     "en": "«Перебегу через улицу» is to the other side: I'll run across the street. Through the street means along it, end to end."
     }
    ],
    "translation_ru": null,
@@ -732,28 +732,28 @@
    "interest": "overwatch",
    "contrast": false,
    "sentence": "Where did their Tracer go?",
-   "full": "She came out through the red door and ran across the road.",
+   "full": "She went through the tunnel and jumped in through the window.",
    "options": [
     {
-     "text": "She came out across the red door and ran across the road.",
-     "right": false,
-     "tag": "across-for-through",
-     "ru": "Выйти через дверь — сквозь её проём: came out through the red door. Across — это поперёк поверхности, а дверь так не проходят.",
-     "en": "Coming out by a door means through its opening: came out through the red door. Across is for crossing a surface, and you do not cross a door that way."
-    },
-    {
-     "text": "She came out through the red door and ran across the road.",
+     "text": "She went through the tunnel and jumped in through the window.",
      "right": true,
      "tag": null,
-     "ru": "Из здания она вышла сквозь дверной проём — through the red door, а дорогу перебежала на другую сторону — across.",
-     "en": "She left a building by the door's opening, through the red door, and ran to the other side of the road: across the road."
+     "ru": "Туннель и окно проходят насквозь, внутри: through the tunnel, in through the window.",
+     "en": "She passed inside the tunnel and came in by the window's opening: through both times."
     },
     {
-     "text": "She came out through the red door and ran through the road.",
+     "text": "She went through the tunnel and jumped in across the window.",
      "right": false,
-     "tag": "through-for-across",
-     "ru": "Through the road — «сквозь дорогу». Перебежать на другую сторону дороги — ran across the road.",
-     "en": "Through the road means inside the road. Running to the other side of a road is ran across the road."
+     "tag": "across-for-through",
+     "ru": "В окно запрыгивают сквозь проём: jumped in through the window. Across the window — «поперёк окна».",
+     "en": "You jump in by a window's opening: jumped in through the window. Across the window means along the glass."
+    },
+    {
+     "text": "She went across the tunnel and jumped in through the window.",
+     "right": false,
+     "tag": "across-for-through",
+     "ru": "Туннель проходят внутри, от входа до выхода: went through the tunnel. Across — поперёк, по поверхности.",
+     "en": "You go inside a tunnel, from one end to the other: went through the tunnel. Across means side to side on a surface."
     }
    ],
    "translation_ru": null,
@@ -765,28 +765,28 @@
    "interest": "lol",
    "contrast": false,
    "sentence": "Where were you? Your champion stood in our base for two minutes!",
-   "full": "Sorry! My cat got out through the window and ran across the road.",
+   "full": "Sorry! My cat got out through the window, and I ran out through the door after her.",
    "options": [
     {
-     "text": "Sorry! My cat got out through the window and ran through the road.",
-     "right": false,
-     "tag": "through-for-across",
-     "ru": "Кошка перебежала с одной стороны дороги на другую: ran across the road. Through подходит окну, а не дороге.",
-     "en": "The cat went from one side of the road to the other: ran across the road. Through fits the window, not the road."
-    },
-    {
-     "text": "Sorry! My cat got out across the window and ran across the road.",
+     "text": "Sorry! My cat got out through the window, and I ran out across the door after her.",
      "right": false,
      "tag": "across-for-through",
-     "ru": "Из окна вылезают сквозь проём: got out through the window. Across подходит дороге, но не окну.",
-     "en": "You get out by a window's opening: got out through the window. Across fits the road, not a window."
+     "ru": "Из дома выбегают сквозь дверной проём: ran out through the door. Дверь не пересекают поперёк.",
+     "en": "You run out of a house by the door's opening: ran out through the door. You do not cross a door from side to side."
     },
     {
-     "text": "Sorry! My cat got out through the window and ran across the road.",
+     "text": "Sorry! My cat got out across the window, and I ran out through the door after her.",
+     "right": false,
+     "tag": "across-for-through",
+     "ru": "Из окна вылезают сквозь проём: got out through the window. Across подходит дороге или мосту, а не окну.",
+     "en": "You get out by a window's opening: got out through the window. Across fits a road or a bridge, not a window."
+    },
+    {
+     "text": "Sorry! My cat got out through the window, and I ran out through the door after her.",
      "right": true,
      "tag": null,
-     "ru": "Кошка вылезла сквозь проём окна — out through the window, а дорогу перебежала на другую сторону — across the road.",
-     "en": "The cat left by the window's opening, out through the window, and ran to the other side of the road: across the road."
+     "ru": "Окно и дверь — проёмы, из них выбираются насквозь: out through the window, out through the door.",
+     "en": "A window and a door are openings, and you get out by them: out through the window, out through the door."
     }
    ],
    "translation_ru": null,
@@ -801,13 +801,6 @@
    "full": "In Spain, people often have dinner at ten in the evening.",
    "options": [
     {
-     "text": "a dinner",
-     "right": false,
-     "tag": "a-before-meal",
-     "ru": "A перед dinner здесь лишний: речь о привычке, об обычном ужине, а это просто have dinner.",
-     "en": "A is extra before dinner here: this is a habit, the usual evening meal, so it is just have dinner."
-    },
-    {
      "text": "dinner",
      "right": true,
      "tag": null,
@@ -815,11 +808,18 @@
      "en": "The usual evening meal as a habit is have dinner, with no article, like have breakfast and have lunch."
     },
     {
+     "text": "a dinner",
+     "right": false,
+     "tag": "a-before-meal",
+     "ru": "A перед dinner здесь лишний: речь о привычке, об обычном ужине, а это просто have dinner.",
+     "en": "A is extra before dinner here: this is a habit, the usual evening meal, so it is just have dinner."
+    },
+    {
      "text": "the dinner",
      "right": false,
      "tag": "the-in-set-phrase",
      "ru": "В have dinner о привычном ужине the не ставят: это не какой-то один ужин, известный обоим.",
-     "en": "Have dinner about the usual meal takes no the: this is not one particular dinner both speakers know."
+     "en": "Have dinner about the usual meal takes no the: this is not one particular dinner."
     }
    ],
    "translation_ru": null,
@@ -867,18 +867,18 @@
    "full": "On busy days, our nurses have lunch at three.",
    "options": [
     {
+     "text": "the lunch",
+     "right": false,
+     "tag": "the-in-set-phrase",
+     "ru": "The в have lunch не нужен: это обычный обед медсестёр, а не какой-то известный обоим обед.",
+     "en": "Have lunch needs no the: this is the nurses' usual meal, not one particular lunch."
+    },
+    {
      "text": "lunch",
      "right": true,
      "tag": null,
      "ru": "Обычный обед — have lunch, без артикля, даже поздний: have lunch at three.",
      "en": "The usual midday meal is have lunch, with no article, even a late one: have lunch at three."
-    },
-    {
-     "text": "the lunch",
-     "right": false,
-     "tag": "the-in-set-phrase",
-     "ru": "The в have lunch не нужен: это обычный обед медсестёр, а не какой-то известный обоим обед.",
-     "en": "Have lunch needs no the: this is the nurses' usual meal, not a lunch both speakers have in mind."
     },
     {
      "text": "a lunch",
@@ -907,18 +907,18 @@
      "en": "Often have a lunch is not English for the usual meal: it is have lunch, with no a."
     },
     {
-     "text": "the lunch",
-     "right": false,
-     "tag": "the-in-set-phrase",
-     "ru": "Have lunch — устойчивая фраза без артикля, the в неё не ставят.",
-     "en": "Have lunch is a fixed phrase with no article, so the does not go into it."
-    },
-    {
      "text": "lunch",
      "right": true,
      "tag": null,
      "ru": "Привычный обед — have lunch, без артикля: I often have lunch.",
      "en": "The usual meal is have lunch, with no article: I often have lunch."
+    },
+    {
+     "text": "the lunch",
+     "right": false,
+     "tag": "the-in-set-phrase",
+     "ru": "Have lunch — устойчивая фраза без артикля, the в неё не ставят.",
+     "en": "Have lunch is a fixed phrase with no article, so the does not go into it."
     }
    ],
    "translation_ru": null,
@@ -933,18 +933,18 @@
    "full": "My grandparents have dinner very early, at five.",
    "options": [
     {
-     "text": "the dinner",
-     "right": false,
-     "tag": "the-in-set-phrase",
-     "ru": "Have dinner о привычном ужине идёт без the: ужин тут каждодневный, а не особенный.",
-     "en": "Have dinner about the usual meal goes without the: this dinner is an everyday one, not a special one."
-    },
-    {
      "text": "dinner",
      "right": true,
      "tag": null,
      "ru": "Ужин как привычка — have dinner, без артикля: they have dinner at five.",
      "en": "Dinner as a habit is have dinner, with no article: they have dinner at five."
+    },
+    {
+     "text": "the dinner",
+     "right": false,
+     "tag": "the-in-set-phrase",
+     "ru": "Have dinner о привычном ужине идёт без the: это обычный ужин каждый день, а не какой-то один, известный обоим.",
+     "en": "Have dinner about the usual meal goes without the: this is the dinner of every day, not one particular dinner."
     },
     {
      "text": "a dinner",
@@ -966,13 +966,6 @@
    "full": "On interview days I never have breakfast. I'm too nervous.",
    "options": [
     {
-     "text": "breakfast",
-     "right": true,
-     "tag": null,
-     "ru": "Завтрак как обычная еда — have breakfast, без артикля: never have breakfast.",
-     "en": "Breakfast as the usual meal is have breakfast, with no article: never have breakfast."
-    },
-    {
      "text": "a breakfast",
      "right": false,
      "tag": "a-before-meal",
@@ -985,6 +978,13 @@
      "tag": "the-in-set-phrase",
      "ru": "В have breakfast артикля нет. С the выходит какой-то один определённый завтрак.",
      "en": "Have breakfast has no article. With the, it sounds like one particular breakfast."
+    },
+    {
+     "text": "breakfast",
+     "right": true,
+     "tag": null,
+     "ru": "Завтрак как обычная еда — have breakfast, без артикля: never have breakfast.",
+     "en": "Breakfast as the usual meal is have breakfast, with no article: never have breakfast."
     }
    ],
    "translation_ru": null,
@@ -1032,18 +1032,18 @@
    "full": "Grandma sleeps badly and often listens to the radio at night.",
    "options": [
     {
-     "text": "Grandma sleeps badly and often listens to the radio at night.",
-     "right": true,
-     "tag": null,
-     "ru": "«Ночью» — at night, без артикля, а «слушать радио» — listen to the radio, с the.",
-     "en": "«Ночью» is at night, with no article, but listening to the radio takes the: listen to the radio."
-    },
-    {
      "text": "Grandma sleeps badly and often listens to the radio at the night.",
      "right": false,
      "tag": "the-in-set-phrase",
      "ru": "At night — устойчивая фраза без the. At the night так не говорят.",
      "en": "At night is a fixed phrase with no the. English does not say at the night."
+    },
+    {
+     "text": "Grandma sleeps badly and often listens to the radio at night.",
+     "right": true,
+     "tag": null,
+     "ru": "«Ночью» — at night, без артикля, а «слушать радио» — listen to the radio, с the.",
+     "en": "«Ночью» is at night, with no article, but listening to the radio takes the: listen to the radio."
     },
     {
      "text": "Grandma sleeps badly and often listens to radio at night.",
@@ -1065,18 +1065,18 @@
    "full": "I am! We went to the cinema, and I went to bed at two.",
    "options": [
     {
-     "text": "I am! We went to the cinema, and I went to the bed at two.",
-     "right": false,
-     "tag": "the-in-set-phrase",
-     "ru": "Лечь спать — go to bed, без the. Go to the bed значит «подойти к кровати».",
-     "en": "Going to sleep is go to bed, with no the. Go to the bed means walking up to the piece of furniture."
-    },
-    {
      "text": "I am! We went to the cinema, and I went to bed at two.",
      "right": true,
      "tag": null,
      "ru": "Go to the cinema — с the, а go to bed («лечь спать») — без артикля.",
      "en": "Go to the cinema takes the, but go to bed, meaning to sleep, takes no article."
+    },
+    {
+     "text": "I am! We went to the cinema, and I went to the bed at two.",
+     "right": false,
+     "tag": "the-in-set-phrase",
+     "ru": "Лечь спать — go to bed, без the. Go to the bed значит «подойти к кровати».",
+     "en": "Going to sleep is go to bed, with no the. Go to the bed means walking up to the piece of furniture."
     },
     {
      "text": "I am! We went to cinema, and I went to bed at two.",
@@ -1098,6 +1098,13 @@
    "full": "At weekends I often go to the cinema, but on weekdays I go to bed at ten.",
    "options": [
     {
+     "text": "At weekends I often go to the cinema, but on weekdays I go to bed at ten.",
+     "right": true,
+     "tag": null,
+     "ru": "В кино — go to the cinema, с the; спать — go to bed, без артикля. Это готовые фразы.",
+     "en": "The cinema keeps its the in go to the cinema; go to bed, for sleep, has no article. Both are set phrases."
+    },
+    {
      "text": "At weekends I often go to the cinema, but on weekdays I go to the bed at ten.",
      "right": false,
      "tag": "the-in-set-phrase",
@@ -1110,13 +1117,6 @@
      "tag": "no-the-radio-cinema",
      "ru": "Go to the cinema — с the, даже когда речь не об одном кинотеатре. По-русски «в кино» без артикля, вот его и теряют.",
      "en": "Go to the cinema takes the, even with no particular cinema in mind. Russian «в кино» has none, so learners drop it."
-    },
-    {
-     "text": "At weekends I often go to the cinema, but on weekdays I go to bed at ten.",
-     "right": true,
-     "tag": null,
-     "ru": "В кино — go to the cinema, с the; спать — go to bed, без артикля. Это готовые фразы.",
-     "en": "The cinema keeps its the in go to the cinema; go to bed, for sleep, has no article. Both are set phrases."
     }
    ],
    "translation_ru": null,
@@ -1131,13 +1131,6 @@
    "full": "Sorry, I'm going to the cinema, and I have to go to work early tomorrow.",
    "options": [
     {
-     "text": "Sorry, I'm going to the cinema, and I have to go to work early tomorrow.",
-     "right": true,
-     "tag": null,
-     "ru": "Going to the cinema — с the, а go to work — совсем без артикля.",
-     "en": "I'm going to the cinema keeps the; go to work has no article at all."
-    },
-    {
      "text": "Sorry, I'm going to the cinema, and I have to go to the work early tomorrow.",
      "right": false,
      "tag": "the-in-set-phrase",
@@ -1150,6 +1143,13 @@
      "tag": "no-the-radio-cinema",
      "ru": "«Иду в кино» — I'm going to the cinema, с the. Без артикля так не говорят.",
      "en": "Going to see a film is I'm going to the cinema, with the. It is wrong without the."
+    },
+    {
+     "text": "Sorry, I'm going to the cinema, and I have to go to work early tomorrow.",
+     "right": true,
+     "tag": null,
+     "ru": "Going to the cinema — с the, а go to work — совсем без артикля.",
+     "en": "I'm going to the cinema keeps the; go to work has no article at all."
     }
    ],
    "translation_ru": null,
@@ -1160,29 +1160,29 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": true,
-   "sentence": "How's your new bed?",
-   "full": "I love it! I go to bed early and listen to the radio before I sleep.",
+   "sentence": "Is the work at your new café hard?",
+   "full": "Not really. I get back from work at three and go to the cinema with my son.",
    "options": [
     {
-     "text": "I love it! I go to bed early and listen to radio before I sleep.",
-     "right": false,
-     "tag": "no-the-radio-cinema",
-     "ru": "Слушать радио — listen to the radio, с the. Без the так не говорят.",
-     "en": "Listening to the radio needs the: listen to the radio."
-    },
-    {
-     "text": "I love it! I go to bed early and listen to the radio before I sleep.",
-     "right": true,
-     "tag": null,
-     "ru": "Кровать в вопросе конкретная, но «ложиться спать» — go to bed, без the. А радио — listen to the radio.",
-     "en": "The bed in the question is a particular one, but going to sleep is go to bed, with no the. The radio keeps its the."
-    },
-    {
-     "text": "I love it! I go to the bed early and listen to the radio before I sleep.",
+     "text": "Not really. I get back from the work at three and go to the cinema with my son.",
      "right": false,
      "tag": "the-in-set-phrase",
-     "ru": "Кровать обоим знакома, но «ложусь спать» — go to bed, без the. Go to the bed — «подхожу к кровати».",
-     "en": "Both know the bed, but going to sleep is go to bed, with no the. Go to the bed means walking up to it."
+     "ru": "В вопросе the work — конкретная работа в кафе. Но «с работы» — back from work, без the.",
+     "en": "The work in the question is a particular job, so it has the. But «с работы» is back from work, with no the."
+    },
+    {
+     "text": "Not really. I get back from work at three and go to the cinema with my son.",
+     "right": true,
+     "tag": null,
+     "ru": "Работа в кафе обоим известна, но back from work — устойчивая фраза без артикля. А go to the cinema — с the.",
+     "en": "Both speakers know the job at the café, but back from work is a fixed phrase with no article. Go to the cinema keeps its the."
+    },
+    {
+     "text": "Not really. I get back from work at three and go to cinema with my son.",
+     "right": false,
+     "tag": "no-the-radio-cinema",
+     "ru": "«Ходить в кино» — go to the cinema, с the. По-русски «в кино» без артикля, вот the и теряют.",
+     "en": "Going to see a film is go to the cinema, with the. Russian «в кино» has no article, so learners drop it."
     }
    ],
    "translation_ru": null,
@@ -1208,14 +1208,14 @@
      "right": false,
      "tag": "the-in-set-phrase",
      "ru": "Работа обоим известна, но go to work — устойчивая фраза без the.",
-     "en": "Both know which job it is, but go to work is a fixed phrase with no the."
+     "en": "Both speakers know the job, but go to work is a fixed phrase with no the."
     },
     {
      "text": "Great! I go to work at ten and have lunch in the park.",
      "right": true,
      "tag": null,
      "ru": "Go to work и have lunch — привычные фразы без артикля, даже о знакомой обоим работе.",
-     "en": "Go to work and have lunch are everyday phrases with no article, even about a job both speakers know."
+     "en": "Go to work and have lunch are everyday phrases with no article. Both speakers know the job, but there is still no the."
     }
    ],
    "translation_ru": null,
@@ -1234,7 +1234,7 @@
      "right": true,
      "tag": null,
      "ru": "The office — тот самый, известный обоим офис, с the. А have breakfast и go to work — устойчивые фразы без артикля.",
-     "en": "The office is the one both know, so it takes the. Have breakfast and go to work are fixed phrases with no article."
+     "en": "Both speakers know the office, so it takes the. Have breakfast and go to work are fixed phrases with no article."
     },
     {
      "text": "The office is near my flat now, so I have breakfast at home and go to the work on foot.",
@@ -1270,18 +1270,18 @@
      "en": "The night shift in the question is a particular shift, so it has the. But «ночью» is at night, with no article."
     },
     {
-     "text": "Not really. I work at night and go to the bed at nine in the morning.",
-     "right": false,
-     "tag": "the-in-set-phrase",
-     "ru": "«Ложусь спать» — go to bed, без the, даже утром. Go to the bed — «подхожу к кровати».",
-     "en": "Going to sleep is go to bed, with no the, even in the morning. Go to the bed means walking up to it."
-    },
-    {
      "text": "Not really. I work at night and go to bed at nine in the morning.",
      "right": true,
      "tag": null,
      "ru": "At night и go to bed — устойчивые фразы без артикля, хотя смена в вопросе — the night shift.",
      "en": "At night and go to bed are fixed phrases with no article, though the shift in the question is the night shift."
+    },
+    {
+     "text": "Not really. I work at night and go to the bed at nine in the morning.",
+     "right": false,
+     "tag": "the-in-set-phrase",
+     "ru": "«Ложусь спать» — go to bed, без the, даже утром. Go to the bed — «подхожу к кровати».",
+     "en": "Going to sleep is go to bed, with no the, even in the morning. Go to the bed means walking up to it."
     }
    ],
    "translation_ru": null,
@@ -1296,18 +1296,18 @@
    "full": "Sorry, not at six. I only have time at night, after the kids go to bed.",
    "options": [
     {
-     "text": "Sorry, not at six. I only have time at night, after the kids go to bed.",
-     "right": true,
-     "tag": null,
-     "ru": "«Ночью» — at night, а «ложатся спать» — go to bed. В обеих фразах артикля нет.",
-     "en": "«Ночью» is at night, and going to sleep is go to bed. Neither phrase takes an article."
-    },
-    {
      "text": "Sorry, not at six. I only have time at night, after the kids go to the bed.",
      "right": false,
      "tag": "the-in-set-phrase",
      "ru": "Дети ложатся спать: go to bed, без the. Go to the bed — «подходят к кровати».",
      "en": "The kids go to sleep: go to bed, with no the. Go to the bed means walking up to the furniture."
+    },
+    {
+     "text": "Sorry, not at six. I only have time at night, after the kids go to bed.",
+     "right": true,
+     "tag": null,
+     "ru": "«Ночью» — at night, а «ложатся спать» — go to bed. В обеих фразах артикля нет.",
+     "en": "«Ночью» is at night, and going to sleep is go to bed. Neither phrase takes an article."
     },
     {
      "text": "Sorry, not at six. I only have time at the night, after the kids go to bed.",
@@ -1325,25 +1325,25 @@
    "kind": "pick_reply",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "Want to play Mercy with us at eleven?",
-   "full": "Sorry, I can't. I go to work at seven, so I go to bed at ten.",
+   "sentence": "You're our best Mercy! Why do you always leave at ten?",
+   "full": "I go to work at seven, so I go to bed early.",
    "options": [
     {
-     "text": "Sorry, I can't. I go to the work at seven, so I go to bed at ten.",
+     "text": "I go to the work at seven, so I go to bed early.",
      "right": false,
      "tag": "the-in-set-phrase",
      "ru": "Go to work — без артикля: the перед work в этой фразе не ставят.",
      "en": "Go to work has no article: the does not go before work in this phrase."
     },
     {
-     "text": "Sorry, I can't. I go to work at seven, so I go to the bed at ten.",
+     "text": "I go to work at seven, so I go to the bed early.",
      "right": false,
      "tag": "the-in-set-phrase",
      "ru": "Ложиться спать — go to bed, без the. С the выходит «иду к кровати».",
      "en": "Going to sleep is go to bed, with no the. With the, it means walking to the bed."
     },
     {
-     "text": "Sorry, I can't. I go to work at seven, so I go to bed at ten.",
+     "text": "I go to work at seven, so I go to bed early.",
      "right": true,
      "tag": null,
      "ru": "Go to work и go to bed — привычные фразы, в обеих артикля нет.",
@@ -1362,18 +1362,18 @@
    "full": "I study before I go to work, and at night.",
    "options": [
     {
-     "text": "I study before I go to the work, and at night.",
-     "right": false,
-     "tag": "the-in-set-phrase",
-     "ru": "«Иду на работу» — go to work, без the. The в эту фразу не ставят.",
-     "en": "Going to your job is go to work, with no the. The does not go into this phrase."
-    },
-    {
      "text": "I study before I go to work, and at night.",
      "right": true,
      "tag": null,
      "ru": "Go to work и at night — устойчивые фразы без артикля.",
      "en": "Go to work and at night are fixed phrases with no article."
+    },
+    {
+     "text": "I study before I go to the work, and at night.",
+     "right": false,
+     "tag": "the-in-set-phrase",
+     "ru": "«Иду на работу» — go to work, без the. The в эту фразу не ставят.",
+     "en": "Going to your job is go to work, with no the. The does not go into this phrase."
     },
     {
      "text": "I study before I go to work, and at the night.",
@@ -1392,28 +1392,28 @@
    "interest": "chatting",
    "contrast": false,
    "sentence": "Can I call you at seven tomorrow morning?",
-   "full": "Better at eight. I always have breakfast at seven.",
+   "full": "Better at eight. We have breakfast at seven every day.",
    "options": [
     {
-     "text": "Better at eight. I always have the breakfast at seven.",
+     "text": "Better at eight. We have breakfast at seven every day.",
+     "right": true,
+     "tag": null,
+     "ru": "Завтрак в семь каждый день — привычка: have breakfast, без артикля.",
+     "en": "Breakfast at seven every day is a habit: have breakfast, with no article."
+    },
+    {
+     "text": "Better at eight. We have the breakfast at seven every day.",
      "right": false,
      "tag": "the-in-set-phrase",
      "ru": "The в have breakfast не нужен: это обычный завтрак каждый день, а не какой-то один.",
      "en": "Have breakfast needs no the: it is the usual breakfast of every day, not one particular one."
     },
     {
-     "text": "Better at eight. I always have a breakfast at seven.",
+     "text": "Better at eight. We have a breakfast at seven every day.",
      "right": false,
      "tag": "a-before-meal",
-     "ru": "Always have a breakfast так не говорят: про каждодневный завтрак — have breakfast, без a.",
-     "en": "English does not say always have a breakfast about the daily meal: it is have breakfast."
-    },
-    {
-     "text": "Better at eight. I always have breakfast at seven.",
-     "right": true,
-     "tag": null,
-     "ru": "Завтрак в семь — привычка: have breakfast, без артикля.",
-     "en": "Breakfast at seven is a habit: have breakfast, with no article."
+     "ru": "Have a breakfast о каждодневном завтраке не говорят: нужно have breakfast, без a.",
+     "en": "English does not say have a breakfast about the daily meal: it is have breakfast."
     }
    ],
    "translation_ru": null,
@@ -1527,6 +1527,13 @@
    "full": "In summer we usually have dinner in the garden and go to bed late.",
    "options": [
     {
+     "text": "In summer we usually have dinner in the garden and go to bed late.",
+     "right": true,
+     "tag": null,
+     "ru": "Have dinner и go to bed — привычные фразы без артикля; the garden — с the, это наш сад.",
+     "en": "Have dinner and go to bed are everyday phrases with no article; the garden has the, as it is our own garden."
+    },
+    {
      "text": "In summer we usually have dinner in the garden and go to the bed late.",
      "right": false,
      "tag": "the-in-set-phrase",
@@ -1539,13 +1546,6 @@
      "tag": "a-before-meal",
      "ru": "Usually — привычка, поэтому have dinner, без a.",
      "en": "Usually makes it a habit, so it is have dinner, with no a."
-    },
-    {
-     "text": "In summer we usually have dinner in the garden and go to bed late.",
-     "right": true,
-     "tag": null,
-     "ru": "Have dinner и go to bed — привычные фразы без артикля; the garden — с the, это наш сад.",
-     "en": "Have dinner and go to bed are everyday phrases with no article; the garden has the, as it is our own garden."
     }
    ],
    "translation_ru": null,
@@ -1560,13 +1560,6 @@
    "full": "I always have breakfast, and I never eat at night.",
    "options": [
     {
-     "text": "I always have breakfast, and I never eat at night.",
-     "right": true,
-     "tag": null,
-     "ru": "Have breakfast и at night — устойчивые фразы, артикля в них нет.",
-     "en": "Have breakfast and at night are fixed phrases, and they take no article."
-    },
-    {
      "text": "I always have breakfast, and I never eat at the night.",
      "right": false,
      "tag": "the-in-set-phrase",
@@ -1579,6 +1572,13 @@
      "tag": "a-before-meal",
      "ru": "Always — привычка, а привычный завтрак — have breakfast, без a.",
      "en": "Always makes it a habit, and the usual meal is have breakfast, with no a."
+    },
+    {
+     "text": "I always have breakfast, and I never eat at night.",
+     "right": true,
+     "tag": null,
+     "ru": "Have breakfast и at night — устойчивые фразы, артикля в них нет.",
+     "en": "Have breakfast and at night are fixed phrases, and they take no article."
     }
    ],
    "translation_ru": null,
