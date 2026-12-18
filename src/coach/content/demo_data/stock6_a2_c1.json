@@ -170,33 +170,33 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "Before every update, our tester ___ the app on five different phones.",
-   "full": "Before every update, our tester must check the app on five different phones.",
+   "sentence": "Ivan leads our project, and he ___ the client every Friday.",
+   "full": "Ivan leads our project, and he must call the client every Friday.",
    "options": [
     {
-     "text": "must check",
+     "text": "must call",
      "right": true,
      "tag": null,
-     "ru": "Правило команды: must check — must и глагол в начальной форме, без to и без -s.",
-     "en": "A team rule: must check, with must and the base form, no to and no -s."
+     "ru": "Рабочая обязанность: must call — must и глагол в начальной форме, без to и без -s.",
+     "en": "A work duty: must call, with must and the base form, no to and no -s."
     },
     {
-     "text": "must to check",
+     "text": "must to call",
      "right": false,
      "tag": "can-with-to",
-     "ru": "Must соединяется с глаголом напрямую, без to: must check.",
-     "en": "Must joins the verb directly, with no to: must check."
+     "ru": "Must соединяется с глаголом напрямую, без to: must call.",
+     "en": "Must joins the verb directly, with no to: must call."
     },
     {
-     "text": "must checks",
+     "text": "must calls",
      "right": false,
      "tag": "s-after-modal",
-     "ru": "После must глагол не берёт -s, даже если подлежащее — один человек, как our tester: must check.",
-     "en": "The verb after must takes no -s, even with one person as the subject, like our tester: must check."
+     "ru": "После must глагол не берёт -s, даже после he: he must call.",
+     "en": "The verb after must takes no -s, even after he: he must call."
     }
    ],
    "translation_ru": null,
-   "gloss": "tester — тестировщик"
+   "gloss": "client — клиент, заказчик"
   },
   {
    "theme": "a2-must",
@@ -302,66 +302,66 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Every new patient ___ this form before the first visit.",
-   "full": "Every new patient must sign this form before the first visit.",
+   "sentence": "Dr Kim is on call this weekend: she ___ her phone with her all the time.",
+   "full": "Dr Kim is on call this weekend: she must keep her phone with her all the time.",
    "options": [
     {
-     "text": "must sign",
+     "text": "must keep",
      "right": true,
      "tag": null,
-     "ru": "Правило клиники: must + глагол в начальной форме, must sign. Ни to, ни -s.",
-     "en": "A clinic rule: must + the base form, must sign. No to and no -s."
+     "ru": "Обязанность дежурного врача: must keep — must и глагол в начальной форме, без to и без -s.",
+     "en": "A duty of the doctor on call: must keep, with must and the base form, no to and no -s."
     },
     {
-     "text": "must signs",
+     "text": "must keeps",
      "right": false,
      "tag": "s-after-modal",
-     "ru": "Every new patient — «он», и всё же после must -s не добавляют: must sign.",
-     "en": "Every new patient is like he, but still no -s is added after must: must sign."
+     "ru": "Глагол после must не меняется и после she: must keep, а не keeps.",
+     "en": "The verb after must does not change, even after she: must keep, not keeps."
     },
     {
-     "text": "must to sign",
+     "text": "must to keep",
      "right": false,
      "tag": "can-with-to",
-     "ru": "To после must не ставят, хотя «подписать» хочется перевести как to sign: must sign.",
-     "en": "No to after must, though «подписать» tempts you to say to sign: must sign."
+     "ru": "To после must не ставят, хотя «держать» хочется перевести как to keep: must keep.",
+     "en": "No to after must, though «держать» tempts you to say to keep: must keep."
     }
    ],
    "translation_ru": null,
-   "gloss": null
+   "gloss": "on call — на дежурстве"
   },
   {
    "theme": "a2-must",
    "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "How was your weekend?",
-   "full": "Boring! Yesterday I had to study all day. I mustn't fail my exam tomorrow.",
+   "sentence": "Should I tell Kira about her birthday cake?",
+   "full": "No way! It's a surprise. She mustn't know about it.",
    "options": [
     {
-     "text": "Boring! Yesterday I must study all day. I mustn't fail my exam tomorrow.",
-     "right": false,
-     "tag": "must-for-past",
-     "ru": "У must нет прошедшей формы, поэтому вчерашнее «пришлось» — had to, а не must.",
-     "en": "Must has no past form, so «пришлось» about yesterday is had to, not must."
-    },
-    {
-     "text": "Boring! Yesterday I had to study all day. I don't must fail my exam tomorrow.",
+     "text": "No way! It's a surprise. She doesn't must know about it.",
      "right": false,
      "tag": "do-with-can",
-     "ru": "Must не нужен помощник don't: его отрицание — mustn't fail.",
-     "en": "Must needs no helper don't: its negative is mustn't fail."
+     "ru": "Doesn't с must не нужен: отрицание у must своё — mustn't know.",
+     "en": "Must needs no doesn't: its own negative is mustn't know."
     },
     {
-     "text": "Boring! Yesterday I had to study all day. I mustn't fail my exam tomorrow.",
+     "text": "No way! It's a surprise. She mustn't knows about it.",
+     "right": false,
+     "tag": "s-after-modal",
+     "ru": "После mustn't глагол без -s, даже когда речь о she: mustn't know.",
+     "en": "No -s on the verb after mustn't, even with she: mustn't know."
+    },
+    {
+     "text": "No way! It's a surprise. She mustn't know about it.",
      "right": true,
      "tag": null,
-     "ru": "Yesterday — прошлое, поэтому had to study. «Мне нельзя провалить» — mustn't fail, без don't.",
-     "en": "Yesterday is the past, so had to study. «Мне нельзя провалить» is mustn't fail, with no don't."
+     "ru": "«Ей нельзя знать» — she mustn't know: mustn't и глагол в начальной форме, без doesn't.",
+     "en": "«Ей нельзя знать» is she mustn't know: mustn't and the base form, with no doesn't."
     }
    ],
    "translation_ru": null,
-   "gloss": "fail — провалить"
+   "gloss": null
   },
   {
    "theme": "a2-must",
@@ -401,8 +401,8 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Last week Dr Petrova ___ work every night: two nurses were on holiday.",
-   "full": "Last week Dr Petrova had to work every night: two nurses were on holiday.",
+   "sentence": "Last week Dr Petrova ___ work every night: two other doctors were on holiday.",
+   "full": "Last week Dr Petrova had to work every night: two other doctors were on holiday.",
    "options": [
     {
      "text": "had to",
@@ -863,29 +863,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Жить в большом городе интересно. Правда, из-за шума трудно спать»?",
-   "full": "Living in a big city is interesting. It is hard to sleep with all the noise, though.",
+   "sentence": "Как спросить: «Тебе было трудно сдать экзамен по вождению?»",
+   "full": "Was it hard to pass your driving test?",
    "options": [
     {
-     "text": "Living in a big city is interesting. Is hard to sleep with all the noise, though.",
+     "text": "Was hard to pass your driving test?",
      "right": false,
      "tag": "it-left-out",
-     "ru": "Второму предложению не хватает подлежащего: перед is нужно it, It is hard to sleep.",
-     "en": "The second sentence lacks a subject: it is needed before is, It is hard to sleep."
+     "ru": "В вопросе was встаёт перед подлежащим, но само подлежащее it никуда не девается: Was it hard to pass?",
+     "en": "In a question was moves before the subject, but the subject it is still needed: Was it hard to pass?"
     },
     {
-     "text": "Living in a big city is interesting. It is hard to sleep with all the noise, though.",
+     "text": "Was it hard to pass your driving test?",
      "right": true,
      "tag": null,
-     "ru": "Действие здесь — подлежащее, с -ing: Living. Во втором предложении подлежащее it: It is hard to sleep.",
-     "en": "The action is the subject here, with -ing: Living. In the second sentence the subject is it: It is hard to sleep."
+     "ru": "Вопрос о прошлом — Was it hard to + глагол? Was перед it, а у pass своё дополнение (your driving test).",
+     "en": "A question about the past is Was it hard to + verb? Was goes before it, and pass has its own object (your driving test)."
     },
     {
-     "text": "Live in a big city is interesting. It is hard to sleep with all the noise, though.",
+     "text": "Was this hard to pass your driving test?",
      "right": false,
-     "tag": "bare-verb-subject",
-     "ru": "Голый глагол live подлежащим не бывает: в начале он звучит как команда «Живи». Нужно Living.",
-     "en": "The bare verb live cannot be the subject: at the start it sounds like an order. Use Living."
+     "tag": "this-for-empty-it",
+     "ru": "This не может быть подлежащим, когда у pass своё дополнение (your driving test). Нужно Was it hard to pass...?",
+     "en": "This cannot be the subject when pass has its own object (your driving test). Say Was it hard to pass...?"
     }
    ],
    "translation_ru": null,
@@ -962,66 +962,66 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «В нашем городе легко взять напрокат велосипед. Кататься вдоль реки — просто чудесно»?",
-   "full": "It is easy to rent a bike in our town. Riding along the river is wonderful.",
+   "sentence": "Как сказать: «Отказаться от сахара нелегко, но я стараюсь»?",
+   "full": "It isn't easy to give up sugar, but I'm trying.",
    "options": [
     {
-     "text": "It is easy to rent a bike in our town. Riding along the river is wonderful.",
+     "text": "It isn't easy to give up sugar, but I'm trying.",
      "right": true,
      "tag": null,
-     "ru": "It is easy to rent: it — подлежащее, to перед глаголом. А подлежащее-действие — Riding, с -ing.",
-     "en": "It is easy to rent: it is the subject, to comes before the verb. The action as the subject is Riding, with -ing."
+     "ru": "Отрицание — It isn't easy to + глагол: it — подлежащее, isn't вместо is, to перед give up.",
+     "en": "The negative is It isn't easy to + verb: it as the subject, isn't instead of is, to before give up."
     },
     {
-     "text": "It is easy to rent a bike in our town. Ride along the river is wonderful.",
+     "text": "This isn't easy to give up sugar, but I'm trying.",
      "right": false,
-     "tag": "bare-verb-subject",
-     "ru": "Ride в начале звучит как команда «Катайся». Подлежащим голый глагол не бывает: Riding, с -ing.",
-     "en": "Ride at the start sounds like an order. A bare verb cannot be the subject: Riding, with -ing."
+     "tag": "this-for-empty-it",
+     "ru": "У give up своё дополнение (sugar), поэтому this подлежащим быть не может: It isn't easy to give up sugar.",
+     "en": "Give up has its own object (sugar), so this cannot be the subject: It isn't easy to give up sugar."
     },
     {
-     "text": "Is easy to rent a bike in our town. Riding along the river is wonderful.",
+     "text": "It isn't easy give up sugar, but I'm trying.",
      "right": false,
-     "tag": "it-left-out",
-     "ru": "Русское «легко взять» обходится без подлежащего, а английское утверждение — нет: It is easy to rent.",
-     "en": "Russian «легко взять» needs no subject, but an English statement does: It is easy to rent."
+     "tag": "adjective-without-to",
+     "ru": "Между easy и give up пропущен to: isn't easy to give up.",
+     "en": "To is missing between easy and give up: isn't easy to give up."
     }
    ],
    "translation_ru": null,
-   "gloss": "rent — брать напрокат"
+   "gloss": "give up — отказаться от чего-то"
   },
   {
    "theme": "a2-it-is-easy-to",
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Can you help me? ___ difficult to read Dr Brown's handwriting.",
-   "full": "Can you help me? It is difficult to read Dr Brown's handwriting.",
+   "sentence": "___ is tiring, but I love helping patients.",
+   "full": "Standing all day is tiring, but I love helping patients.",
    "options": [
     {
-     "text": "It is",
+     "text": "Standing all day",
      "right": true,
      "tag": null,
-     "ru": "It is difficult to read: подлежащее it, а то, что трудно прочитать, стоит после read.",
-     "en": "It is difficult to read: the subject is it, and what is hard to read comes after read."
+     "ru": "Подлежащее здесь — действие с -ing: Standing all day, и сразу за ним is. Второе it не нужно.",
+     "en": "The subject here is the action with -ing: Standing all day, and is follows it directly. No second it is needed."
     },
     {
-     "text": "Is",
+     "text": "Stand all day",
      "right": false,
-     "tag": "it-left-out",
-     "ru": "В английском утверждении перед is нужно подлежащее: It is difficult.",
-     "en": "An English statement needs a subject before is: It is difficult."
+     "tag": "bare-verb-subject",
+     "ru": "Голый глагол подлежащим не бывает: в начале stand звучит как команда «Стой». Нужно Standing.",
+     "en": "A bare verb cannot be the subject: at the start, stand sounds like an order. Use Standing."
     },
     {
-     "text": "This is",
+     "text": "Standing all day it",
      "right": false,
-     "tag": "this-for-empty-it",
-     "ru": "This is difficult to read верно только без дополнения. Здесь после read стоит Dr Brown's handwriting, поэтому начинают с it.",
-     "en": "This is difficult to read works only with no object. Here read has Dr Brown's handwriting after it, so start with it."
+     "tag": "ing-subject-doubled-it",
+     "ru": "Подлежащее уже есть — Standing all day, второе it лишнее. Русское «стоять весь день — это тяжело» тянет к it.",
+     "en": "The subject is already Standing all day, so a second it is extra. Russian «это тяжело» pulls toward it."
     }
    ],
    "translation_ru": null,
-   "gloss": "handwriting — почерк"
+   "gloss": null
   },
   {
    "theme": "a2-it-is-easy-to",
@@ -1061,33 +1061,33 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "___ possible to change the start date?",
-   "full": "Is it possible to change the start date?",
+   "sentence": "___ is new for me, but I learn fast.",
+   "full": "Managing a team is new for me, but I learn fast.",
    "options": [
     {
-     "text": "Is this",
+     "text": "Manage a team",
      "right": false,
-     "tag": "this-for-empty-it",
-     "ru": "Is this possible подходит, только если this — то, что меняют. Но у change своё дополнение (the start date), поэтому нужно it.",
-     "en": "Is this possible fits only if this is the thing you change. But change has its own object (the start date), so use it."
+     "tag": "bare-verb-subject",
+     "ru": "Manage без -ing подлежащим не станет: в начале он звучит как команда. Нужно Managing.",
+     "en": "Manage with no -ing cannot be the subject: at the start it sounds like an order. Use Managing."
     },
     {
-     "text": "Is it",
+     "text": "Managing a team",
      "right": true,
      "tag": null,
-     "ru": "Вежливый вопрос: Is it possible to + глагол? It — подлежащее, is встаёт перед ним.",
-     "en": "A polite question: Is it possible to + verb? It is the subject, and is goes before it."
+     "ru": "Подлежащее — действие с -ing: Managing a team, а за ним сразу is new, без it.",
+     "en": "The subject is the action with -ing: Managing a team, followed straight by is new, with no it."
     },
     {
-     "text": "Is",
+     "text": "Managing a team it",
      "right": false,
-     "tag": "it-left-out",
-     "ru": "Без it вопросу не хватает подлежащего: Is it possible to change...?",
-     "en": "Without it, the question has no subject: Is it possible to change...?"
+     "tag": "ing-subject-doubled-it",
+     "ru": "Managing a team уже подлежащее, и it после него лишнее: Managing a team is new.",
+     "en": "Managing a team is already the subject, so the it after it is extra: Managing a team is new."
     }
    ],
    "translation_ru": null,
-   "gloss": "start date — день выхода на работу"
+   "gloss": null
   },
   {
    "theme": "a2-it-is-easy-to",
@@ -1277,11 +1277,11 @@
      "en": "Having is the action as the subject, with -ing. Then It's easy to walk: the subject is it, since walk has its own object (the dog)."
     },
     {
-     "text": "Yes! Have a park next door is great. It's easy to walk the dog every day.",
+     "text": "Yes! Having a park next door it is great. It's easy to walk the dog every day.",
      "right": false,
-     "tag": "bare-verb-subject",
-     "ru": "Have без -ing не может быть подлежащим: здесь нужно Having a park.",
-     "en": "Have with no -ing cannot be the subject: here it is Having a park."
+     "tag": "ing-subject-doubled-it",
+     "ru": "После подлежащего Having a park next door второе it не нужно: Having a park next door is great.",
+     "en": "After the subject Having a park next door, no second it is needed: Having a park next door is great."
     }
    ],
    "translation_ru": null,
@@ -1325,29 +1325,29 @@
    "kind": "pick_sentence",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Как сказать: «Работать в больнице никогда не скучно. Но вовремя пообедать трудно»?",
-   "full": "Working in a hospital is never boring. But it's hard to have lunch on time.",
+   "sentence": "Как сказать: «Важно мыть руки после каждого пациента»?",
+   "full": "It is important to wash your hands after every patient.",
    "options": [
     {
-     "text": "Work in a hospital is never boring. But it's hard to have lunch on time.",
+     "text": "Is important to wash your hands after every patient.",
      "right": false,
-     "tag": "bare-verb-subject",
-     "ru": "Голый глагол work подлежащим не бывает: здесь нужно Working in a hospital.",
-     "en": "The bare verb work cannot be the subject: here it is Working in a hospital."
+     "tag": "it-left-out",
+     "ru": "Русское «важно мыть» обходится без подлежащего, а английскому утверждению нужно it: It is important.",
+     "en": "Russian «важно мыть» has no subject, but an English statement needs it: It is important."
     },
     {
-     "text": "Working in a hospital is never boring. But this is hard to have lunch on time.",
+     "text": "This is important to wash your hands after every patient.",
      "right": false,
      "tag": "this-for-empty-it",
-     "ru": "Русское «это трудно» тянет к this, но у have своё дополнение (lunch). Тогда подлежащее — it: it's hard to have lunch.",
-     "en": "Russian «это трудно» pulls toward this, but have has its own object (lunch). Then the subject is it: it's hard to have lunch."
+     "ru": "This не может быть подлежащим, когда у wash своё дополнение (your hands). Нужно It is important to wash.",
+     "en": "This cannot be the subject when wash has its own object (your hands). Say It is important to wash."
     },
     {
-     "text": "Working in a hospital is never boring. But it's hard to have lunch on time.",
+     "text": "It is important to wash your hands after every patient.",
      "right": true,
      "tag": null,
-     "ru": "Working — подлежащее-действие с -ing. Во втором предложении it: it's hard to have lunch, ведь у have своё дополнение.",
-     "en": "Working is the action as the subject, with -ing. In the second sentence it is it: it's hard to have lunch, since have has its own object."
+     "ru": "It is important to + глагол: подлежащее it, а у wash своё дополнение — your hands.",
+     "en": "It is important to + verb: the subject is it, and wash has its own object, your hands."
     }
    ],
    "translation_ru": null,
@@ -1358,29 +1358,29 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "___ ask questions at the end of an interview.",
-   "full": "It is important to ask questions at the end of an interview.",
+   "sentence": "At my last interview, ___ answer questions in English.",
+   "full": "At my last interview, it was hard to answer questions in English.",
    "options": [
     {
-     "text": "This is important to",
+     "text": "this was hard to",
      "right": false,
      "tag": "this-for-empty-it",
-     "ru": "This подходит, только когда «это» и есть то, что спрашивают. Здесь у ask своё дополнение (questions), поэтому it.",
-     "en": "This fits only when this is itself what you ask. Here ask has its own object (questions), so use it."
+     "ru": "This не годится: у answer своё дополнение (questions), и подлежащее — it.",
+     "en": "This does not fit: answer has its own object (questions), so the subject is it."
     },
     {
-     "text": "It is important to",
+     "text": "it was hard to",
      "right": true,
      "tag": null,
-     "ru": "It is important to + глагол: it — подлежащее, to перед ask.",
-     "en": "It is important to + verb: it is the subject, and to comes before ask."
+     "ru": "Last interview — прошлое: it was hard to answer. Подлежащее it, перед answer стоит to.",
+     "en": "Your last interview is the past: it was hard to answer. It is the subject, and to comes before answer."
     },
     {
-     "text": "It is important",
+     "text": "it was hard",
      "right": false,
      "tag": "adjective-without-to",
-     "ru": "Между important и ask нужен to: important to ask. Русское «важно задать» — без to.",
-     "en": "To is needed between important and ask: important to ask. Russian «важно задать» has no to."
+     "ru": "Answer в начальной форме не может идти сразу за hard: hard to answer.",
+     "en": "The base form answer cannot come straight after hard: hard to answer."
     }
    ],
    "translation_ru": null,
@@ -1388,32 +1388,32 @@
   },
   {
    "theme": "a2-it-is-easy-to",
-   "kind": "pick_reply",
+   "kind": "fill_gap",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Are you coming to the beach with us on Saturday?",
-   "full": "Sure! Swimming in the sea is so relaxing. It's nice to get out of the city, too.",
+   "sentence": "Where are you? ___ is so boring!",
+   "full": "Where are you? Waiting for you is so boring!",
    "options": [
     {
-     "text": "Sure! Swimming in the sea is so relaxing. It's nice get out of the city, too.",
+     "text": "Waiting for you it",
      "right": false,
-     "tag": "adjective-without-to",
-     "ru": "Глагол в начальной форме не может стоять сразу после nice: nice to get out.",
-     "en": "A base-form verb cannot come straight after nice: nice to get out."
+     "tag": "ing-subject-doubled-it",
+     "ru": "Русское «ждать тебя — это скучно» тянет к it, но подлежащее уже есть: Waiting for you is so boring.",
+     "en": "Russian «это скучно» pulls toward it, but the subject is already there: Waiting for you is so boring."
     },
     {
-     "text": "Sure! Swim in the sea is so relaxing. It's nice to get out of the city, too.",
+     "text": "Wait for you",
      "right": false,
      "tag": "bare-verb-subject",
-     "ru": "Swim без -ing в начале звучит как команда «Плавай», а не как подлежащее. Нужно Swimming.",
-     "en": "Swim with no -ing at the start sounds like an order, not a subject. Use Swimming."
+     "ru": "Wait без -ing не может быть подлежащим: здесь нужно Waiting for you.",
+     "en": "Wait with no -ing cannot be the subject: here it is Waiting for you."
     },
     {
-     "text": "Sure! Swimming in the sea is so relaxing. It's nice to get out of the city, too.",
+     "text": "Waiting for you",
      "right": true,
      "tag": null,
-     "ru": "Swimming — подлежащее-действие с -ing. It's nice to get out: перед get стоит to.",
-     "en": "Swimming is the action as the subject, with -ing. It's nice to get out, with to before get."
+     "ru": "Подлежащее — Waiting for you, действие с -ing. Сразу за ним идёт is, без it.",
+     "en": "The subject is Waiting for you, an action with -ing. Is follows it directly, with no it."
     }
    ],
    "translation_ru": null,
@@ -1458,28 +1458,28 @@
    "interest": "marvel_rivals",
    "contrast": false,
    "sentence": "Why do you always play Strategist?",
-   "full": "Healing is more fun for me. And it's easy to stay alive at the back.",
+   "full": "Healing is more fun for me. And it isn't hard to stay alive at the back.",
    "options": [
     {
-     "text": "Healing is more fun for me. And it's easy to stay alive at the back.",
+     "text": "Healing is more fun for me. And it isn't hard to stay alive at the back.",
      "right": true,
      "tag": null,
-     "ru": "Healing — действие в роли подлежащего, с -ing. It's easy to stay: перед stay стоит to.",
-     "en": "Healing is the action as the subject, with -ing. It's easy to stay, with to before stay."
+     "ru": "Healing — действие в роли подлежащего, с -ing. It isn't hard to stay: перед stay стоит to.",
+     "en": "Healing is the action as the subject, with -ing. It isn't hard to stay, with to before stay."
     },
     {
-     "text": "Heal is more fun for me. And it's easy to stay alive at the back.",
+     "text": "Heal is more fun for me. And it isn't hard to stay alive at the back.",
      "right": false,
      "tag": "bare-verb-subject",
      "ru": "Heal без -ing подлежащим быть не может: здесь нужно Healing.",
      "en": "Heal with no -ing cannot be the subject: here it is Healing."
     },
     {
-     "text": "Healing is more fun for me. And it's easy stay alive at the back.",
+     "text": "Healing is more fun for me. And it isn't hard stay alive at the back.",
      "right": false,
      "tag": "adjective-without-to",
-     "ru": "Stay в начальной форме не ставят сразу после easy: нужен to, easy to stay.",
-     "en": "The base form stay cannot come straight after easy: it needs to, easy to stay."
+     "ru": "Stay в начальной форме не ставят сразу после hard: нужен to, hard to stay.",
+     "en": "The base form stay cannot come straight after hard: it needs to, hard to stay."
     }
    ],
    "translation_ru": null,
@@ -1556,25 +1556,25 @@
    "kind": "pick_sentence",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "Как сказать: «Играть за танка круто. Но удержать всю команду вместе трудно»?",
-   "full": "Playing tank is cool. But it's hard to keep the whole team together.",
+   "sentence": "Как сказать: «Играть за танка — это круто»?",
+   "full": "Playing tank is cool.",
    "options": [
     {
-     "text": "Playing tank is cool. But this is hard to keep the whole team together.",
+     "text": "Playing tank it is cool.",
      "right": false,
-     "tag": "this-for-empty-it",
-     "ru": "This тянет как «это» про игру за танка, но у keep своё дополнение (the whole team). Тогда подлежащее — it: it's hard to keep.",
-     "en": "This seems to mean playing tank, but keep has its own object (the whole team). Then the subject is it: it's hard to keep."
+     "tag": "ing-subject-doubled-it",
+     "ru": "«Это» из русской фразы тянет к it, но подлежащее уже есть — Playing tank. Второе it лишнее.",
+     "en": "Russian «это» pulls toward it, but Playing tank is already the subject. A second it is extra."
     },
     {
-     "text": "Playing tank is cool. But it's hard to keep the whole team together.",
+     "text": "Playing tank is cool.",
      "right": true,
      "tag": null,
-     "ru": "Playing tank — подлежащее с -ing. Второе предложение начинают с it, раз у keep есть дополнение: it's hard to keep.",
-     "en": "Playing tank is the subject, with -ing. The second sentence starts with it, since keep has an object: it's hard to keep."
+     "ru": "Подлежащее — действие с -ing: Playing tank. Русское «это» здесь не переводят: Playing tank is cool.",
+     "en": "The subject is the action with -ing: Playing tank. Russian «это» is not translated here: Playing tank is cool."
     },
     {
-     "text": "Play tank is cool. But it's hard to keep the whole team together.",
+     "text": "Play tank is cool.",
      "right": false,
      "tag": "bare-verb-subject",
      "ru": "Play без -ing подлежащим не бывает: в начале он звучит как команда. Нужно Playing tank.",
