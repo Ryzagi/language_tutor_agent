@@ -2856,7 +2856,7 @@
     "trap": "«Чувствую себя хорошо» тянет к «I feel myself fine», а «порезался» к «I cut» без myself или к «I cut me»."
    },
    "notes": {
-    "tests": "Using a -self pronoun when the subject does something to himself (cut myself, hurt yourself), and no -self pronoun after feel before an adjective (I feel fine).",
+    "tests": "Using a -self pronoun when the subject does something to himself (cut myself, hurt yourself), and no -self pronoun after feel before an adjective (I feel fine), with the -self form that matches the subject (himself, not hisself; ourselves, not ourself).",
     "mistakes": [
      {
       "tag": "reflexive-dropped",
@@ -2899,6 +2899,16 @@
       "wrong": "I am feel much better today.",
       "right": "I feel much better today.",
       "from_russian": null
+     },
+     {
+      "tag": "reflexive-wrong-form",
+      "family": "pronouns",
+      "owner": "a2-reflexive",
+      "what_ru": "Строит -self неверно или берёт не то число: hisself, theirselves, ourself вместо ourselves, yourselves об одном человеке.",
+      "what_en": "Builds the -self pronoun wrongly or in the wrong number: hisself, theirselves, ourself for ourselves, yourselves said to one person.",
+      "wrong": "He taught hisself to cook.",
+      "right": "He taught himself to cook.",
+      "from_russian": "Hisself и theirselves строят по образцу myself и yourself; вежливое «Вы» тянет к yourselves об одном человеке."
      }
     ],
     "contrast": [
@@ -2915,7 +2925,7 @@
    },
    "cautions": [
     "be-before-verb (new here, a1-be-or-verb's tag) shares the feel slot: a feel gap holds feel / feel myself / am feel (I ___ much better today.), always with the base form (I'm feeling better. is right).",
-    "In main gaps both mistakes make the option shorter (enjoy yourself / enjoy / enjoy you), so the key is the longest there: give about a third of the gaps to feel, where the key is the shortest.",
+    "reflexive-wrong-form (new) is the one slip that is as long as the key or longer: hisself, theirselves, ourself for ourselves, and yourselves said to one person (Mr Popov, please introduce yourselves.). With it a gap offers a second -self form (He ___ to cook.: taught himself / taught hisself / taught; We really ___ at the party.: enjoyed ourselves / enjoyed ourself / enjoyed us), so that the three options alone no longer show the key. Use it in about a third of the exercises, with he, they, we and a polite you. Never themself (accepted for one person) and never yourself said to several people (heard). The other two main-slot slips make the option shorter, so keep about a third of the gaps on feel, where the key is the shortest.",
     "reflexive-dropped stands in a gap only when the gap holds the verb with its -self pronoun, never a gap on the pronoun alone. Build it on enjoy, introduce and teach (Let me introduce myself., She taught herself to cook.), and on cut only with on + the thing (I cut myself on a broken glass.). Never on hurt or burn (I hurt all over. and I burn easily. are right), and never on wash, dress, shave, relax, worry or meet.",
     "object-for-reflexive only with I, we or you as the subject (I cut me, We hurt us): with he, she or they the object can be another person and is right (He hurt him in the match.). Never after buy, get, make or find (I got me a new phone is heard in American speech).",
     "reflexive-after-feel only before an adjective (I feel myself fine.): I don't feel myself today is an idiom (both_fine).",
@@ -3362,6 +3372,17 @@
       "wrong": "Learn English is hard.",
       "right": "Learning English is hard.",
       "from_russian": "В русском подлежащим бывает инфинитив («Учить английский трудно»), и его переводят голым глаголом."
+     },
+     {
+      "tag": "ing-subject-doubled-it",
+      "family": "pronouns",
+      "owner": "a2-it-is-easy-to",
+      "slot": "ing-subject",
+      "what_ru": "После подлежащего на -ing добавляет лишнее it: Learning English it is hard.",
+      "what_en": "Adds an extra it after an -ing subject: Learning English it is hard.",
+      "wrong": "Learning English it is hard.",
+      "right": "Learning English is hard.",
+      "from_russian": "«Учить английский — это трудно»: русское «это» тянет к it после подлежащего."
      }
     ],
     "contrast": [
@@ -3379,9 +3400,9 @@
    "cautions": [
     "A gap may hold it and is before the adjective (___ hard to find a flat here.: It is / This is / Is) or it, is, the adjective and to together, so that the key changes with the adjective (___ find a flat here.: It is hard to / Is hard to / It is hard). Write It is, not It's, when Is is an option, and keep each option within 20 characters.",
     "it-left-out keeps is (Is hard to learn English.). Hard to say., Nice to meet you. and Good to see you. are right English and never options.",
-    "this-for-empty-it only where the verb after to has its own object (This is hard to learn English.) and only with easy, hard, difficult, important, possible or dangerous. This is hard to believe. and That's good to know. are right, with this or that meaning the thing just said.",
+    "this-for-empty-it only where the verb after to has its own object (This is hard to learn English.) and only with easy, hard, difficult, important or dangerous. This is hard to believe. and That's good to know. are right, with this or that meaning the thing just said. Never build an explanation on possible: This is possible to change. is not English even with no object.",
     "adjective-without-to never beside an -ing form: It's hard learning English. and It's fun playing with you. are right English, so no option puts -ing after the adjective.",
-    "bare-verb-subject is alone in its slot: whole-sentence kinds, in two sentences where a main-slot mistake spoils the second (Learning English is fun. It is hard to find time, though. / Learn English is fun... / ...Is hard to find time, though.). Never drop it after and or but inside one sentence, where English may share the subject. To learn English is hard is right (both_fine): never an option.",
+    "bare-verb-subject now shares its slot with ing-subject-doubled-it (new: Learning English it is hard., from «Учить английский — это трудно»), so an -ing subject can be a gap key (___ is fun.: Playing chess / Play chess / Playing chess it), where the key is neither the longest nor the shortest option. The doubled it stands with no comma and with is written out: Learning English, it's hard. with a pause is heard in speech and is never an option. The whole-sentence build with two sentences stays possible (Learning English is fun. It is hard to find time, though.), but no more than four exercises share it. Never drop it after and or but inside one sentence, where English may share the subject. To learn English is hard is right (both_fine): never an option.",
     "Spread the 24 over statements, negatives (It isn't easy to...), questions (Is it easy to...?, with Is easy to...? and Is this easy to...? as wrong options) and the past (It was hard to...).",
     "At most four gaps hold the adjective inside (It is hard to / Is hard to / It is hard): the other gaps hold only what stands before the adjective."
    ]
