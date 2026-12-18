@@ -3372,6 +3372,17 @@
       "wrong": "Learn English is hard.",
       "right": "Learning English is hard.",
       "from_russian": "В русском подлежащим бывает инфинитив («Учить английский трудно»), и его переводят голым глаголом."
+     },
+     {
+      "tag": "ing-subject-doubled-it",
+      "family": "pronouns",
+      "owner": "a2-it-is-easy-to",
+      "slot": "ing-subject",
+      "what_ru": "После подлежащего на -ing добавляет лишнее it: Learning English it is hard.",
+      "what_en": "Adds an extra it after an -ing subject: Learning English it is hard.",
+      "wrong": "Learning English it is hard.",
+      "right": "Learning English is hard.",
+      "from_russian": "«Учить английский — это трудно»: русское «это» тянет к it после подлежащего."
      }
     ],
     "contrast": [
@@ -3389,9 +3400,9 @@
    "cautions": [
     "A gap may hold it and is before the adjective (___ hard to find a flat here.: It is / This is / Is) or it, is, the adjective and to together, so that the key changes with the adjective (___ find a flat here.: It is hard to / Is hard to / It is hard). Write It is, not It's, when Is is an option, and keep each option within 20 characters.",
     "it-left-out keeps is (Is hard to learn English.). Hard to say., Nice to meet you. and Good to see you. are right English and never options.",
-    "this-for-empty-it only where the verb after to has its own object (This is hard to learn English.) and only with easy, hard, difficult, important, possible or dangerous. This is hard to believe. and That's good to know. are right, with this or that meaning the thing just said.",
+    "this-for-empty-it only where the verb after to has its own object (This is hard to learn English.) and only with easy, hard, difficult, important or dangerous. This is hard to believe. and That's good to know. are right, with this or that meaning the thing just said. Never build an explanation on possible: This is possible to change. is not English even with no object.",
     "adjective-without-to never beside an -ing form: It's hard learning English. and It's fun playing with you. are right English, so no option puts -ing after the adjective.",
-    "bare-verb-subject is alone in its slot: whole-sentence kinds, in two sentences where a main-slot mistake spoils the second (Learning English is fun. It is hard to find time, though. / Learn English is fun... / ...Is hard to find time, though.). Never drop it after and or but inside one sentence, where English may share the subject. To learn English is hard is right (both_fine): never an option.",
+    "bare-verb-subject now shares its slot with ing-subject-doubled-it (new: Learning English it is hard., from «Учить английский — это трудно»), so an -ing subject can be a gap key (___ is fun.: Playing chess / Play chess / Playing chess it), where the key is neither the longest nor the shortest option. The doubled it stands with no comma and with is written out: Learning English, it's hard. with a pause is heard in speech and is never an option. The whole-sentence build with two sentences stays possible (Learning English is fun. It is hard to find time, though.), but no more than four exercises share it. Never drop it after and or but inside one sentence, where English may share the subject. To learn English is hard is right (both_fine): never an option.",
     "Spread the 24 over statements, negatives (It isn't easy to...), questions (Is it easy to...?, with Is easy to...? and Is this easy to...? as wrong options) and the past (It was hard to...).",
     "At most four gaps hold the adjective inside (It is hard to / Is hard to / It is hard): the other gaps hold only what stands before the adjective."
    ]
