@@ -3848,7 +3848,7 @@
    },
    "cautions": [
     "Write this theme in the whole-sentence kinds only: 12 pick_sentence and 12 pick_reply, no gap. The Russian cue with «через» is the theme's point, so pick_sentence may carry half of it here.",
-    "No gap can hold two of the three mistakes, since each needs another right answer: every item sets two of the three prepositions in one sentence (He climbed over the wall and ran across the road.), and each wrong option gets one of them wrong.",
+    "No gap can hold two of the three mistakes, since each needs another right answer: every exercise sets two prepositions in one sentence, and each wrong option gets one of them wrong. The right sentence must not be marked by its shape: in about nine of the 24 it uses ONE preposition twice (She ran across the road and across the bridge. / She ran through the road and across the bridge. / She ran across the road and through the bridge.), five or so with across + across on a road, a street and a bridge, four or so with through + through on a door, a window and a tunnel; about ten keep a mixed pair (through the door and across the road), and about five hold over. So neither \"two different prepositions\" nor \"the same one twice\" tells the key.",
     "through-for-across only for crossing a road, a street or a bridge from one side to the other (We walked through the road to the bus stop.): through the streets of a town (along them) is right, and over the road and over the bridge are right British English (both_fine), never options.",
     "across-for-through only with a door, a window or a tunnel after a verb of movement (The cat came in across the window., We drove across the tunnel.). Never with a crowd (shout across the crowd is right), and never a crack across the window, look across the room, or across a park, a field or a forest, which are right.",
     "through-for-over only with a wall (He climbed through the wall.): through a fence, a gate or a hedge can mean through a gap in it, and through a puddle or a river can mean in it.",
@@ -4076,7 +4076,6 @@
       "tag": "do-for-make",
       "family": "word-choice",
       "owner": "a2-make-do",
-      "slot": "make-right",
       "what_ru": "Ставит do вместо make с ошибкой или выбором: do a mistake, do a choice.",
       "what_en": "Uses do instead of make with a mistake or a choice.",
       "wrong": "I did a lot of mistakes in the test.",
@@ -4087,7 +4086,6 @@
       "tag": "no-article",
       "family": "articles",
       "owner": "a0-a-an",
-      "slot": "make-right",
       "what_ru": "Теряет a в make a mistake: made mistake.",
       "what_en": "Leaves out a in make a mistake.",
       "wrong": "I made mistake in the first word.",
@@ -4098,7 +4096,6 @@
       "tag": "make-for-do",
       "family": "word-choice",
       "owner": "a2-make-do",
-      "slot": "do-right",
       "what_ru": "Ставит make вместо do с делом или работой: make homework, make the shopping, make the cleaning.",
       "what_en": "Uses make instead of do with a task or a job (homework, the shopping, the cleaning).",
       "wrong": "I make my homework after dinner.",
@@ -4109,9 +4106,8 @@
       "tag": "no-third-s",
       "family": "agreement",
       "owner": "a1-present-simple",
-      "slot": "do-right",
-      "what_ru": "Ставит do вместо does после he, she, it: She do the shopping.",
-      "what_en": "Uses do instead of does after he, she, it or a singular noun.",
+      "what_ru": "Теряет -s у make или do после he, she, it или одного человека: My mum do the shopping; He make a lot of mistakes.",
+      "what_en": "Leaves the -s off make or do after he, she, it or a singular noun: My mum do the shopping; He make a lot of mistakes.",
       "wrong": "My mum do the shopping on Saturdays.",
       "right": "My mum does the shopping on Saturdays.",
       "from_russian": null
@@ -4134,11 +4130,11 @@
     ]
    },
    "cautions": [
-    "no-third-s (new here) gives a do gap its second wrong option: only after he, she, it or a singular noun in the present (My mum ___ the shopping on Saturdays.: does / makes / do), never on family, team or company. That set repeats, so keep the do gaps to about a third, over homework, the shopping, the cleaning and housework, with different people.",
+    "The four mistakes now share one slot, and no-third-s stands on make as well as on do, after he, she, it or a singular noun in the present, never on family, team or company. So a gap may hold the verb alone, with a in the sentence (He ___ a lot of mistakes.: makes / does / make; My mum ___ the shopping on Saturdays.: does / makes / do), where no option is longer than the others. Give about a third of the make gaps this build, a third the build with the article in the gap (made a / did a / made), and keep the do gaps to about a third of the theme. do-for-make and make-for-do never share an exercise (each needs another key), and no-article stands only where the gap holds the article.",
     "make-for-do only where the subject does the task (I make my homework after dinner., She makes the cleaning on Sundays.): a teacher may make homework for a class. Never on a meal or a drink (do lunch and I'll do the coffee are informal English, both_fine), and never on the dishes (make the dishes can mean cook them).",
     "do-for-make on a mistake or a choice (I did a lot of mistakes., It's hard to do a choice.); make breakfast and make a call have no fair wrong option and are never keys.",
     "no-article only before a single mistake or choice (I made mistake.): make mistakes, make the same mistake and make the right choice are right without a.",
-    "In make gaps the key is the longest option (made a / did a / made): vary the form (make, makes, made, making, to make) and the noun after the gap (a mistake, a big mistake, a choice, a good choice). No present perfect (I've made a mistake is a B1 form): use the past or the present simple."
+    "In make gaps the key is the longest option (made a / did a / made): vary the form (make, makes, made, making, to make) and the noun after the gap (a mistake, a big mistake, a choice, a good choice). No present perfect (I've made a mistake is a B1 form): use the past or the present simple. An explanation names the pair as a fixed one (make a mistake, do the shopping): never derive it from a rule such as \"a result takes make\", which would give do the bed and make homework; the card's hint may be quoted only as a hint."
    ]
   },
   {
