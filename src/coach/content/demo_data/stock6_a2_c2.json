@@ -5,29 +5,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Wait here. I'm just running upstairs ___ my bag.",
-   "full": "Wait here. I'm just running upstairs to get my bag.",
+   "sentence": "You need your card ___ into the building after ten.",
+   "full": "You need your card to get into the building after ten.",
    "options": [
     {
      "text": "to get",
      "right": true,
      "tag": null,
-     "ru": "To get говорит, зачем человек бежит наверх. Цель действия передают to + глагол.",
-     "en": "To get says why the person is running upstairs. A purpose takes to + verb."
+     "ru": "To get говорит, зачем нужна карта: «чтобы войти» — to + глагол.",
+     "en": "To get gives the purpose of the card: «чтобы войти» is to + verb."
     },
     {
-     "text": "for get",
+     "text": "get",
      "right": false,
-     "tag": "for-instead-of-to",
-     "ru": "После for глагол в начальной форме не ставят. «Чтобы взять» — это to get, без for.",
-     "en": "For never goes before a verb in its base form. «Чтобы взять» is to get, with no for."
+     "tag": "purpose-no-to",
+     "ru": "Get без to: после need your card глагол цели идёт с to — to get.",
+     "en": "Get with no to: after need your card, the verb of purpose takes to: to get."
     },
     {
-     "text": "for getting",
+     "text": "for to get",
      "right": false,
-     "tag": "for-ing-purpose",
-     "ru": "For + -ing говорит, для чего вещь: a bag for carrying books. А цель человека — to + глагол: to get.",
-     "en": "For + -ing tells what a thing is for: a bag for carrying books. A person's purpose takes to + verb: to get."
+     "tag": "for-to-purpose",
+     "ru": "В for to get лишний for: «чтобы войти» — просто to get.",
+     "en": "For to get has an extra for: «чтобы войти» is just to get."
     }
    ],
    "translation_ru": null,
@@ -82,11 +82,11 @@
      "en": "For does not go before the verb buy: «копим, чтобы купить» is saving money to buy."
     },
     {
-     "text": "No, we're saving money for to buy a car.",
+     "text": "No, we're saving money buy a car.",
      "right": false,
-     "tag": "for-to-purpose",
-     "ru": "For to — это «для» и «чтобы» сразу. По-английски хватает одного to: to buy a car.",
-     "en": "For to is «для» and «чтобы» at once. English needs only to: to buy a car."
+     "tag": "purpose-no-to",
+     "ru": "Buy без to: после saving money цель — это to + глагол, to buy a car.",
+     "en": "Buy with no to: after saving money, the purpose is to + verb, to buy a car."
     },
     {
      "text": "No, we're saving money to buy a car.",
@@ -122,11 +122,11 @@
      "en": "For + -ing does not give the purpose of a person's action. The purpose here is to catch."
     },
     {
-     "text": "for to catch",
+     "text": "catch",
      "right": false,
-     "tag": "for-to-purpose",
-     "ru": "For перед to лишний: «чтобы успеть» — это просто to catch.",
-     "en": "For before to is extra: «чтобы успеть» is just to catch."
+     "tag": "purpose-no-to",
+     "ru": "Catch без to: по-русски «встал в пять успеть на поезд» можно, но после got up цель — to + глагол: to catch.",
+     "en": "Catch with no to: Russian «встал в пять успеть на поезд» works, but after got up the purpose is to + verb: to catch."
     }
    ],
    "translation_ru": null,
@@ -221,11 +221,11 @@
      "en": "For + -ing does not give the purpose of a call. Why did I call? To say hi, to + verb."
     },
     {
-     "text": "Nothing! I just called for say hi.",
+     "text": "Nothing! I just called say hi.",
      "right": false,
-     "tag": "for-instead-of-to",
-     "ru": "Перед глаголом say не ставят for: «чтобы поздороваться» — to say hi.",
-     "en": "For does not go before the verb say: «чтобы поздороваться» is to say hi."
+     "tag": "purpose-no-to",
+     "ru": "Say hi без to: после called глагол цели идёт с to — called to say hi.",
+     "en": "Say hi with no to: after called, the verb of purpose takes to: called to say hi."
     }
    ],
    "translation_ru": null,
@@ -302,29 +302,29 @@
    "kind": "fill_gap",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "I'm watching Zoya's stream ___ how she plays Magik.",
-   "full": "I'm watching Zoya's stream to see how she plays Magik.",
+   "sentence": "I'm watching Zoya's stream ___ more about Magik.",
+   "full": "I'm watching Zoya's stream to learn more about Magik.",
    "options": [
     {
-     "text": "to see",
+     "text": "to learn",
      "right": true,
      "tag": null,
-     "ru": "To see говорит, зачем я смотрю стрим: чтобы увидеть, как Зоя играет. Цель — to + глагол.",
-     "en": "To see says why I am watching the stream: to see how Zoya plays. A purpose is to + verb."
+     "ru": "To learn говорит, зачем я смотрю стрим Зои: цель — to + глагол.",
+     "en": "To learn says why I am watching Zoya's stream: a purpose is to + verb."
     },
     {
-     "text": "for see",
+     "text": "for learn",
      "right": false,
      "tag": "for-instead-of-to",
-     "ru": "For не бывает перед глаголом в начальной форме. «Чтобы увидеть» — to see.",
-     "en": "For never comes before a base-form verb. «Чтобы увидеть» is to see."
+     "ru": "For не бывает перед глаголом в начальной форме. «Чтобы узнать» — to learn.",
+     "en": "For never comes before a base-form verb. «Чтобы узнать» is to learn."
     },
     {
-     "text": "for to see",
+     "text": "for to learn",
      "right": false,
      "tag": "for-to-purpose",
-     "ru": "For to — это «для того чтобы» слово в слово. По-английски нужно одно to: to see.",
-     "en": "For to is «для того чтобы» word for word. English needs only to: to see."
+     "ru": "For to — это «для того чтобы» слово в слово. По-английски нужно одно to: to learn.",
+     "en": "For to is «для того чтобы» word for word. English needs only to: to learn."
     }
    ],
    "translation_ru": null,
@@ -376,14 +376,14 @@
      "right": false,
      "tag": "for-to-purpose",
      "ru": "Здесь два слова вместо одного: for («для») и to («чтобы»). Нужно только to: to meet.",
-     "en": "Two words stand in for one here: for («для») and to («чтобы»). You need only to: to meet."
+     "en": "Here for («для») and to («чтобы») say the same thing twice. You need only to: to meet."
     },
     {
-     "text": "for meeting",
+     "text": "meet",
      "right": false,
-     "tag": "for-ing-purpose",
-     "ru": "Цель того, что делает человек, передают to + глагол, а не for + -ing: to meet.",
-     "en": "The purpose of a person's action takes to + verb, not for + -ing: to meet."
+     "tag": "purpose-no-to",
+     "ru": "Meet без to: после left work early цель — to + глагол, to meet. Русское «ушла встретить» обходится без частицы.",
+     "en": "Meet with no to: after left work early, the purpose is to + verb, to meet. Russian «ушла встретить» has no such word."
     },
     {
      "text": "to meet",
@@ -467,29 +467,29 @@
    "kind": "pick_reply",
    "interest": "tech",
    "contrast": false,
-   "sentence": "It's nine! Are you still at work?",
-   "full": "Yes, I'm staying late to check our new app.",
+   "sentence": "What's this new app on your laptop?",
+   "full": "We use it to find mistakes in our code.",
    "options": [
     {
-     "text": "Yes, I'm staying late for check our new app.",
+     "text": "We use it for find mistakes in our code.",
      "right": false,
      "tag": "for-instead-of-to",
-     "ru": "For не ставят перед глаголом check. Цель — to + глагол: to check.",
-     "en": "For does not go before the verb check. A purpose takes to + verb: to check."
+     "ru": "For не ставят перед глаголом в начальной форме: for find неверно. Нужно to find.",
+     "en": "For never goes before a base-form verb like find. Say to find."
     },
     {
-     "text": "Yes, I'm staying late for to check our new app.",
+     "text": "We use it find mistakes in our code.",
      "right": false,
-     "tag": "for-to-purpose",
-     "ru": "В for to одно слово лишнее: «чтобы проверить» — просто to check.",
-     "en": "For to has one word too many: «чтобы проверить» is just to check."
+     "tag": "purpose-no-to",
+     "ru": "Find без to: после use it глагол цели идёт с to — use it to find.",
+     "en": "Find with no to: after use it, the verb of purpose takes to: use it to find."
     },
     {
-     "text": "Yes, I'm staying late to check our new app.",
+     "text": "We use it to find mistakes in our code.",
      "right": true,
      "tag": null,
-     "ru": "To check говорит, зачем человек остаётся на работе: цель — to + глагол.",
-     "en": "To check says why the person is staying at work: a purpose is to + verb."
+     "ru": "To find говорит, зачем нам приложение: цель — to + глагол.",
+     "en": "To find says why we use the app: a purpose is to + verb."
     }
    ],
    "translation_ru": null,
@@ -614,7 +614,7 @@
      "right": false,
      "tag": "for-to-purpose",
      "ru": "Лишний for: в for to buy два слова на месте одного to.",
-     "en": "For to buy has two words where one to is enough."
+     "en": "For to buy has two words, but one to is enough: to buy."
     },
     {
      "text": "for buy",
@@ -716,11 +716,11 @@
      "en": "For the interview is right, but see is a verb, not a noun. It needs to: to see."
     },
     {
-     "text": "Yes, I'm here for to see Ms Novak.",
+     "text": "Yes, I'm here see Ms Novak.",
      "right": false,
-     "tag": "for-to-purpose",
-     "ru": "В for to see лишний for. Цель с глаголом — одно to: to see.",
-     "en": "For to see has an extra for. A purpose with a verb is just to: to see."
+     "tag": "purpose-no-to",
+     "ru": "See без to: после I'm here цель — to + глагол, to see.",
+     "en": "See with no to: after I'm here, the purpose is to + verb, to see."
     }
    ],
    "translation_ru": null,
@@ -749,11 +749,11 @@
      "en": "To heal says why I switched: «чтобы лечить» is to + verb."
     },
     {
-     "text": "I switched to Luna Snow for heal the team.",
+     "text": "I switched to Luna Snow heal the team.",
      "right": false,
-     "tag": "for-instead-of-to",
-     "ru": "Heal — глагол, а for перед глаголом в начальной форме не ставят. Нужно to heal.",
-     "en": "Heal is a verb, and for never goes before a base-form verb. It is to heal."
+     "tag": "purpose-no-to",
+     "ru": "Heal без to: по-русски «переключился лечить» можно, но по-английски цель здесь — to + глагол: to heal.",
+     "en": "Heal with no to: Russian «переключился лечить» works, but an English purpose here needs to: to heal."
     }
    ],
    "translation_ru": null,
@@ -863,29 +863,29 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "My keyboard is really loud. I want to get ___ for the office.",
-   "full": "My keyboard is really loud. I want to get a quieter one for the office.",
+   "sentence": "The batteries in my mouse are dead. ___ are in the top drawer.",
+   "full": "The batteries in my mouse are dead. The new ones are in the top drawer.",
    "options": [
     {
-     "text": "a quieter one",
+     "text": "The new ones",
      "right": true,
      "tag": null,
-     "ru": "Клавиатура одна: a quieter one — «потише», one вместо keyboard.",
-     "en": "One keyboard: a quieter one, with one in place of keyboard."
+     "ru": "Батареек несколько (are), поэтому ones вместо batteries: The new ones.",
+     "en": "Several batteries (are), so ones stands for batteries: The new ones."
     },
     {
-     "text": "a quieter ones",
+     "text": "The new",
+     "right": false,
+     "tag": "adjective-without-one",
+     "ru": "The new без ones — как русское «новые» без слова. New само не заменяет batteries.",
+     "en": "The new with no ones is like Russian «новые» on its own. New does not stand for batteries alone."
+    },
+    {
+     "text": "The new one",
      "right": false,
      "tag": "one-ones-number",
-     "ru": "Ones — о нескольких предметах, а a и клавиатура — об одном: a quieter one.",
-     "en": "Ones is for several things, but a and the keyboard mean one: a quieter one."
-    },
-    {
-     "text": "quieter one",
-     "right": false,
-     "tag": "no-article",
-     "ru": "Quieter one без a: в предложении об одном предмете перед прилагательным с one нужен артикль, здесь a.",
-     "en": "Quieter one needs a: in a sentence about one thing, an adjective with one takes an article, here a."
+     "ru": "One — об одной батарейке, а are говорит о нескольких: The new ones.",
+     "en": "One is for one battery, but are means several: The new ones."
     }
    ],
    "translation_ru": null,
@@ -900,11 +900,11 @@
    "full": "Our coffee machine broke, so we bought a new one.",
    "options": [
     {
-     "text": "Our coffee machine broke, so we bought a new.",
+     "text": "Our coffee machine broke, so we bought a new ones.",
      "right": false,
-     "tag": "adjective-without-one",
-     "ru": "A new без one копирует русское «новую». New само не заменяет coffee machine: a new one.",
-     "en": "A new with no one copies Russian «новую». New does not stand for coffee machine alone: a new one."
+     "tag": "one-ones-number",
+     "ru": "A и ones не сочетаются: a — об одном, ones — о нескольких. Купили одну кофеварку: a new one.",
+     "en": "A and ones do not go together: a is for one thing, ones for several. We bought one machine: a new one."
     },
     {
      "text": "Our coffee machine broke, so we bought a new one.",
@@ -963,24 +963,24 @@
    "interest": "general",
    "contrast": true,
    "sentence": "Which car is yours, the red or the blue?",
-   "full": "Mine is the big one behind them.",
+   "full": "Actually, mine is the big one behind them.",
    "options": [
     {
-     "text": "Mine is the big one behind them.",
+     "text": "Actually, mine is the big one behind them.",
      "right": true,
      "tag": null,
-     "ru": "The red и the blue верны без one: это выбор между цветами. Big — не цвет, с ним нужно one: the big one.",
-     "en": "The red and the blue are fine with no one in a choice between colours. Big is not a colour, so it takes one."
+     "ru": "При выборе между цветами можно сказать the red и the blue без one. С big так нельзя: нужно the big one, где one вместо car.",
+     "en": "In a choice between colours, the red and the blue can stand with no one. Big cannot: say the big one, with one for car."
     },
     {
-     "text": "Mine is the big behind them.",
+     "text": "Actually, mine is the big behind them.",
      "right": false,
      "tag": "adjective-without-one",
      "ru": "The big без one так не говорят: big само не заменяет car. Нужно the big one.",
      "en": "The big with no one is wrong: big alone does not stand for car. Say the big one."
     },
     {
-     "text": "Mine is the big ones behind them.",
+     "text": "Actually, mine is the big ones behind them.",
      "right": false,
      "tag": "one-ones-number",
      "ru": "Машина одна (mine is), поэтому one, а не ones: the big one.",
@@ -1028,29 +1028,29 @@
    "kind": "pick_sentence",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Как сказать: «Эта упаковка витаминов слишком большая. У вас есть поменьше?»",
-   "full": "This box of vitamins is too big. Do you have a smaller one?",
+   "sentence": "Как сказать: «Эти маски слишком большие для детей. Маленькие лежат в синей коробке.»",
+   "full": "These masks are too big for children. The small ones are in the blue box.",
    "options": [
     {
-     "text": "This box of vitamins is too big. Do you have a smaller one?",
+     "text": "These masks are too big for children. The small ones are in the blue box.",
      "right": true,
      "tag": null,
-     "ru": "«Поменьше» об одной упаковке — a smaller one: one вместо box, а перед ним a.",
-     "en": "«Поменьше» about one box is a smaller one: one in place of box, with a in front."
+     "ru": "«Маленькие» о масках — the small ones: ones вместо masks, их несколько.",
+     "en": "«Маленькие» about masks is the small ones: ones in place of masks, since there are several."
     },
     {
-     "text": "This box of vitamins is too big. Do you have smaller one?",
+     "text": "These masks are too big for children. The small are in the blue box.",
      "right": false,
-     "tag": "no-article",
-     "ru": "Smaller one без a: об одном предмете с one нужен артикль — a smaller one.",
-     "en": "Smaller one needs a: for one thing, say a smaller one."
+     "tag": "adjective-without-one",
+     "ru": "The small без ones — русское «маленькие» без слова. Small само не заменяет masks.",
+     "en": "The small with no ones is Russian «маленькие» on its own. Small does not stand for masks alone."
     },
     {
-     "text": "This box of vitamins is too big. Do you have a smaller ones?",
+     "text": "These masks are too big for children. The small one are in the blue box.",
      "right": false,
      "tag": "one-ones-number",
-     "ru": "A smaller ones смешивает a (один предмет) и ones (несколько). Упаковка одна: a smaller one.",
-     "en": "A smaller ones mixes a (one thing) with ones (several). It is one box: a smaller one."
+     "ru": "One — об одной маске, а are — о нескольких: the small ones.",
+     "en": "One is for one mask, but are means several: the small ones."
     }
    ],
    "translation_ru": null,
@@ -1259,66 +1259,66 @@
    "kind": "pick_reply",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "I can't hear you in voice chat.",
-   "full": "Sorry, my mic is broken. I'll get a new one after this match.",
+   "sentence": "I'm low on health! Where are the health packs?",
+   "full": "The small ones are right behind you.",
    "options": [
     {
-     "text": "Sorry, my mic is broken. I'll get new one after this match.",
+     "text": "The small one are right behind you.",
      "right": false,
-     "tag": "no-article",
-     "ru": "New one без a: в предложении об одном микрофоне нужен артикль — a new one.",
-     "en": "New one needs a: one mic, so a new one."
+     "tag": "one-ones-number",
+     "ru": "One — об одной аптечке, а are говорит о нескольких: The small ones.",
+     "en": "One is for one health pack, but are means several: The small ones."
     },
     {
-     "text": "Sorry, my mic is broken. I'll get a new one after this match.",
+     "text": "The small ones are right behind you.",
      "right": true,
      "tag": null,
-     "ru": "A new one: one заменяет mic, чтобы не повторять его, а перед new стоит a.",
-     "en": "A new one: one stands for mic so you do not say it twice, with a before new."
+     "ru": "Аптечек несколько (are), поэтому ones вместо health packs: The small ones.",
+     "en": "Several health packs (are), so ones stands for health packs: The small ones."
     },
     {
-     "text": "Sorry, my mic is broken. I'll get a new after this match.",
+     "text": "The small are right behind you.",
      "right": false,
      "tag": "adjective-without-one",
-     "ru": "A new без one: new само не заменяет mic. Нужно a new one.",
-     "en": "A new with no one: new does not stand for mic alone. Say a new one."
+     "ru": "The small без ones не называет аптечки: small само не стоит вместо health packs.",
+     "en": "The small with no ones does not name the health packs: small does not stand alone for them."
     }
    ],
    "translation_ru": null,
-   "gloss": "mic — микрофон"
+   "gloss": "health pack — аптечка в игре"
   },
   {
    "theme": "a2-one-ones",
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "This thermometer doesn't work. Is ___ in the drawer?",
-   "full": "This thermometer doesn't work. Is the new one in the drawer?",
+   "sentence": "The clinic has a big waiting room upstairs and ___ downstairs.",
+   "full": "The clinic has a big waiting room upstairs and a small one downstairs.",
    "options": [
     {
-     "text": "the new one",
+     "text": "a small one",
      "right": true,
      "tag": null,
-     "ru": "Градусник один (is), поэтому the new one: one вместо thermometer.",
-     "en": "One thermometer (is), so the new one: one in place of thermometer."
+     "ru": "Второй зал ожидания тоже один: a small one, где one вместо waiting room.",
+     "en": "The second waiting room is one room too: a small one, with one in place of waiting room."
     },
     {
-     "text": "the new",
+     "text": "small one",
      "right": false,
-     "tag": "adjective-without-one",
-     "ru": "The new без one — как русское «новый» без слова. Нужно one вместо thermometer: the new one.",
-     "en": "The new with no one is like Russian «новый» on its own. One must stand for thermometer: the new one."
+     "tag": "no-article",
+     "ru": "Small one без a: в предложении об одном зале прилагательному с one нужен артикль.",
+     "en": "Small one needs a: in a sentence about one room, an adjective with one takes an article."
     },
     {
-     "text": "the new ones",
+     "text": "a small ones",
      "right": false,
      "tag": "one-ones-number",
-     "ru": "Ones — о нескольких, но is и this thermometer — об одном: the new one.",
-     "en": "Ones is for several, but is and this thermometer mean one: the new one."
+     "ru": "A small ones смешивает a (одно) и ones (несколько). Зал один: a small one.",
+     "en": "A small ones mixes a (one) with ones (several). It is one room: a small one."
     }
    ],
    "translation_ru": null,
-   "gloss": "thermometer — градусник"
+   "gloss": null
   },
   {
    "theme": "a2-one-ones",
@@ -1491,28 +1491,28 @@
    "interest": "chatting",
    "contrast": false,
    "sentence": "Did you book a hotel for the trip?",
-   "full": "Yes, the cheap one near the beach.",
+   "full": "Yes, a cheap one near the beach.",
    "options": [
     {
-     "text": "Yes, the cheap near the beach.",
+     "text": "Yes, a cheap near the beach.",
      "right": false,
      "tag": "adjective-without-one",
-     "ru": "The cheap без one не называет отель: cheap само не стоит вместо существительного.",
-     "en": "The cheap with no one does not name the hotel: cheap does not stand alone for a noun."
+     "ru": "A cheap без one не называет отель: cheap само не стоит вместо существительного. Нужно a cheap one.",
+     "en": "A cheap with no one does not name the hotel: cheap does not stand alone for a noun. Say a cheap one."
     },
     {
-     "text": "Yes, the cheap ones near the beach.",
+     "text": "Yes, a cheap ones near the beach.",
      "right": false,
      "tag": "one-ones-number",
-     "ru": "Ones — о нескольких отелях, а отель один (a hotel): the cheap one.",
-     "en": "Ones is for several hotels, but it is one hotel (a hotel): the cheap one."
+     "ru": "A cheap ones смешивает a (один) и ones (несколько). Отель один (a hotel): a cheap one.",
+     "en": "A cheap ones mixes a (one) with ones (several). It is one hotel (a hotel): a cheap one."
     },
     {
-     "text": "Yes, the cheap one near the beach.",
+     "text": "Yes, a cheap one near the beach.",
      "right": true,
      "tag": null,
-     "ru": "Отель один (a hotel), поэтому the cheap one: one вместо hotel.",
-     "en": "One hotel (a hotel), so the cheap one: one in place of hotel."
+     "ru": "Отель один, и друг о нём ещё не знает, поэтому a cheap one: one вместо hotel.",
+     "en": "One hotel, and your friend does not know it yet, so a cheap one: one in place of hotel."
     }
    ],
    "translation_ru": null,
