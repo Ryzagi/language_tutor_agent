@@ -600,6 +600,20 @@ GONE_LIVE: tuple[str, ...] = (
     "a2-what-like",
     "a2-short-replies",
     "a2-much-bigger",
+    "a2-superlatives",
+    "a2-as-as-same",
+    "a2-adverbs-manner",
+    "a2-look-feel-adjective",
+    "a2-ed-ing-adjectives",
+    "a2-a-few-a-little",
+    "a2-too-enough",
+    "a2-zero-article-general",
+    "a2-one-negative",
+    "a2-also-too-either",
+    "a2-reflexive",
+    "a2-two-objects",
+    "a2-have-to",
+    "a2-should",
 )
 
 
