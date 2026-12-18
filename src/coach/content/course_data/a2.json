@@ -2856,7 +2856,7 @@
     "trap": "«Чувствую себя хорошо» тянет к «I feel myself fine», а «порезался» к «I cut» без myself или к «I cut me»."
    },
    "notes": {
-    "tests": "Using a -self pronoun when the subject does something to himself (cut myself, hurt yourself), and no -self pronoun after feel before an adjective (I feel fine).",
+    "tests": "Using a -self pronoun when the subject does something to himself (cut myself, hurt yourself), and no -self pronoun after feel before an adjective (I feel fine), with the -self form that matches the subject (himself, not hisself; ourselves, not ourself).",
     "mistakes": [
      {
       "tag": "reflexive-dropped",
@@ -2899,6 +2899,16 @@
       "wrong": "I am feel much better today.",
       "right": "I feel much better today.",
       "from_russian": null
+     },
+     {
+      "tag": "reflexive-wrong-form",
+      "family": "pronouns",
+      "owner": "a2-reflexive",
+      "what_ru": "Строит -self неверно или берёт не то число: hisself, theirselves, ourself вместо ourselves, yourselves об одном человеке.",
+      "what_en": "Builds the -self pronoun wrongly or in the wrong number: hisself, theirselves, ourself for ourselves, yourselves said to one person.",
+      "wrong": "He taught hisself to cook.",
+      "right": "He taught himself to cook.",
+      "from_russian": "Hisself и theirselves строят по образцу myself и yourself; вежливое «Вы» тянет к yourselves об одном человеке."
      }
     ],
     "contrast": [
@@ -2915,7 +2925,7 @@
    },
    "cautions": [
     "be-before-verb (new here, a1-be-or-verb's tag) shares the feel slot: a feel gap holds feel / feel myself / am feel (I ___ much better today.), always with the base form (I'm feeling better. is right).",
-    "In main gaps both mistakes make the option shorter (enjoy yourself / enjoy / enjoy you), so the key is the longest there: give about a third of the gaps to feel, where the key is the shortest.",
+    "reflexive-wrong-form (new) is the one slip that is as long as the key or longer: hisself, theirselves, ourself for ourselves, and yourselves said to one person (Mr Popov, please introduce yourselves.). With it a gap offers a second -self form (He ___ to cook.: taught himself / taught hisself / taught; We really ___ at the party.: enjoyed ourselves / enjoyed ourself / enjoyed us), so that the three options alone no longer show the key. Use it in about a third of the exercises, with he, they, we and a polite you. Never themself (accepted for one person) and never yourself said to several people (heard). The other two main-slot slips make the option shorter, so keep about a third of the gaps on feel, where the key is the shortest.",
     "reflexive-dropped stands in a gap only when the gap holds the verb with its -self pronoun, never a gap on the pronoun alone. Build it on enjoy, introduce and teach (Let me introduce myself., She taught herself to cook.), and on cut only with on + the thing (I cut myself on a broken glass.). Never on hurt or burn (I hurt all over. and I burn easily. are right), and never on wash, dress, shave, relax, worry or meet.",
     "object-for-reflexive only with I, we or you as the subject (I cut me, We hurt us): with he, she or they the object can be another person and is right (He hurt him in the match.). Never after buy, get, make or find (I got me a new phone is heard in American speech).",
     "reflexive-after-feel only before an adjective (I feel myself fine.): I don't feel myself today is an idiom (both_fine).",
@@ -3362,6 +3372,17 @@
       "wrong": "Learn English is hard.",
       "right": "Learning English is hard.",
       "from_russian": "В русском подлежащим бывает инфинитив («Учить английский трудно»), и его переводят голым глаголом."
+     },
+     {
+      "tag": "ing-subject-doubled-it",
+      "family": "pronouns",
+      "owner": "a2-it-is-easy-to",
+      "slot": "ing-subject",
+      "what_ru": "После подлежащего на -ing добавляет лишнее it: Learning English it is hard.",
+      "what_en": "Adds an extra it after an -ing subject: Learning English it is hard.",
+      "wrong": "Learning English it is hard.",
+      "right": "Learning English is hard.",
+      "from_russian": "«Учить английский — это трудно»: русское «это» тянет к it после подлежащего."
      }
     ],
     "contrast": [
@@ -3379,9 +3400,9 @@
    "cautions": [
     "A gap may hold it and is before the adjective (___ hard to find a flat here.: It is / This is / Is) or it, is, the adjective and to together, so that the key changes with the adjective (___ find a flat here.: It is hard to / Is hard to / It is hard). Write It is, not It's, when Is is an option, and keep each option within 20 characters.",
     "it-left-out keeps is (Is hard to learn English.). Hard to say., Nice to meet you. and Good to see you. are right English and never options.",
-    "this-for-empty-it only where the verb after to has its own object (This is hard to learn English.) and only with easy, hard, difficult, important, possible or dangerous. This is hard to believe. and That's good to know. are right, with this or that meaning the thing just said.",
+    "this-for-empty-it only where the verb after to has its own object (This is hard to learn English.) and only with easy, hard, difficult, important or dangerous. This is hard to believe. and That's good to know. are right, with this or that meaning the thing just said. Never build an explanation on possible: This is possible to change. is not English even with no object.",
     "adjective-without-to never beside an -ing form: It's hard learning English. and It's fun playing with you. are right English, so no option puts -ing after the adjective.",
-    "bare-verb-subject is alone in its slot: whole-sentence kinds, in two sentences where a main-slot mistake spoils the second (Learning English is fun. It is hard to find time, though. / Learn English is fun... / ...Is hard to find time, though.). Never drop it after and or but inside one sentence, where English may share the subject. To learn English is hard is right (both_fine): never an option.",
+    "bare-verb-subject now shares its slot with ing-subject-doubled-it (new: Learning English it is hard., from «Учить английский — это трудно»), so an -ing subject can be a gap key (___ is fun.: Playing chess / Play chess / Playing chess it), where the key is neither the longest nor the shortest option. The doubled it stands with no comma and with is written out: Learning English, it's hard. with a pause is heard in speech and is never an option. The whole-sentence build with two sentences stays possible (Learning English is fun. It is hard to find time, though.), but no more than four exercises share it. Never drop it after and or but inside one sentence, where English may share the subject. To learn English is hard is right (both_fine): never an option.",
     "Spread the 24 over statements, negatives (It isn't easy to...), questions (Is it easy to...?, with Is easy to...? and Is this easy to...? as wrong options) and the past (It was hard to...).",
     "At most four gaps hold the adjective inside (It is hard to / Is hard to / It is hard): the other gaps hold only what stands before the adjective."
    ]
@@ -3408,7 +3429,7 @@
     "trap": "«Чтобы» и «для того чтобы» тянут к for: «for buy», «for to buy» или «for buying»."
    },
    "notes": {
-    "tests": "Using to + verb, not for + verb, for to or for + -ing, to say why someone does something (I went out to buy milk), and for only before a noun (I went out for milk).",
+    "tests": "Using to + verb to say why someone does something (I went out to buy milk): not for + verb, for to or for + -ing, and not a bare verb with no to; for stands only before a noun (I went out for milk).",
     "mistakes": [
      {
       "tag": "for-instead-of-to",
@@ -3439,6 +3460,16 @@
       "wrong": "I went to the shop for buying milk.",
       "right": "I went to the shop to buy milk.",
       "from_russian": "Русское «для покупки молока» строится с существительным, и его передают через for + -ing."
+     },
+     {
+      "tag": "purpose-no-to",
+      "family": "verb-patterns",
+      "owner": "a2-to-for-purpose",
+      "what_ru": "Ставит глагол цели без to: got up at five catch the train.",
+      "what_en": "Leaves out to before the verb that says the purpose: got up at five catch the train.",
+      "wrong": "Tim got up at five catch the first train.",
+      "right": "Tim got up at five to catch the first train.",
+      "from_russian": "«Встал в пять успеть на поезд», «пошёл купить молока»: русский инфинитив цели идёт без всякого слова перед ним."
      }
     ],
     "contrast": [
@@ -3454,7 +3485,7 @@
     ]
    },
    "cautions": [
-    "The key is always to + a verb and always the shortest option, since every mistake puts for in: that is the theme's point, as with a1-want-to. Vary the verb (buy, ask, say, see, find, get, meet, check) and what the person did (went out, called, stayed late, came early, saved money), and pair the mistakes all three ways (for buy / for to buy, for buy / for buying, for to buy / for buying).",
+    "The key is always to + a verb. Three of the four mistakes put for in; purpose-no-to (new) is the one that drops a word and has no for (Tim got up at five ___ the first train.: to catch / catch / for catching). Use it in about a third of the exercises, so that the option with no for is not the key every time. It is wrong only away from a plain go or come: go buy and come see are American speech, so build it after a past or an -ing form or after another verb (got up, called, stayed, is saving money, uses the app, needs an hour), never right after go or come in the base form and never in a command. Vary the verb (buy, ask, say, see, find, get, meet, check) and what the person does first.",
     "for-instead-of-to never on a verb that is also a noun after for (help, walk, work, drink, swim, chat, run, rest): I came for help., She went out for a walk. and He stayed for a chat. are right English.",
     "for-ing-purpose only after an action a person does to reach the purpose (I went to the shop for buying milk.). Never after use, need, be for, good for, thanks for, sorry for, famous for, pay for or ready for, and never after a noun (a knife for cutting bread, a room for studying, Thanks for coming are right English).",
     "for + a noun (I went out for milk.) has no mistake of its own: it stands as the right half of two-part sentences (I went out for milk and stopped at the bank to get some cash.), never as a key.",
@@ -3633,8 +3664,8 @@
       "family": "pronouns",
       "owner": "a2-other-another",
       "slot": "others-right",
-      "what_ru": "Ставит other без -s, когда существительного после него нет: other like coffee.",
-      "what_en": "Uses other instead of others when no noun follows.",
+      "what_ru": "Ставит other без существительного вместо others или the other вместо the others: and other like coffee; and the other are late.",
+      "what_en": "Uses other with no noun after it where others is needed, or the other where the others is needed: and other like coffee; and the other are late.",
       "wrong": "Some people like tea, and other like coffee.",
       "right": "Some people like tea, and others like coffee.",
       "from_russian": "Русское «другие» не меняется от того, есть ли после него существительное, а в английском без существительного нужно others."
@@ -3660,7 +3691,7 @@
     "another-for-the-other (new here) only where the sentence says there are exactly two (I have two sisters., two bags, my two hands): with three or more, One is black, another is white is right English. With other-without-the it gives the-other gaps (One lives in Moscow, and ___ lives in Kazan.: the other / other / another).",
     "other-for-another only with no word before other (Can I have other cup of tea?): the other cup, any other day, some other time and no other way are right.",
     "another-with-plural never before a number: another two days and another ten minutes are right (both_fine).",
-    "other-for-others is alone in its slot: whole-sentence kinds, in sentences where an other-right mistake spoils another part (Some of my friends play games, and others play other sports. / ...and other play other sports. / ...and others play others sports.). Never offer the others or other ones against others: both can be right.",
+    "other-for-others is alone in its slot: whole-sentence kinds, in sentences where an other-right mistake spoils another part (Some of my friends play games, and others play other sports. / ...and other play other sports. / ...and others play others sports.). Never offer the others or other ones against others: both can be right. The mistake now also covers the other for the others, before a plural verb and with no noun after it (Three of us are here, and the other are late.): use it in about four exercises, so that the other stands among the wrong options too and its presence no longer marks the key. Never before a noun (the other players are late is right).",
     "The gap keys are another, other before a plural noun, and the other: give each about a third of the gaps. The key is the shortest option in other-right gaps and the longest in the-other gaps, so keep the two about equal. One more is not tested: never an option."
    ]
   },
@@ -3817,7 +3848,7 @@
    },
    "cautions": [
     "Write this theme in the whole-sentence kinds only: 12 pick_sentence and 12 pick_reply, no gap. The Russian cue with «через» is the theme's point, so pick_sentence may carry half of it here.",
-    "No gap can hold two of the three mistakes, since each needs another right answer: every item sets two of the three prepositions in one sentence (He climbed over the wall and ran across the road.), and each wrong option gets one of them wrong.",
+    "No gap can hold two of the three mistakes, since each needs another right answer: every exercise sets two prepositions in one sentence, and each wrong option gets one of them wrong. The right sentence must not be marked by its shape: in about nine of the 24 it uses ONE preposition twice (She ran across the road and across the bridge. / She ran through the road and across the bridge. / She ran across the road and through the bridge.), five or so with across + across on a road, a street and a bridge, four or so with through + through on a door, a window and a tunnel; about ten keep a mixed pair (through the door and across the road), and about five hold over. So neither \"two different prepositions\" nor \"the same one twice\" tells the key.",
     "through-for-across only for crossing a road, a street or a bridge from one side to the other (We walked through the road to the bus stop.): through the streets of a town (along them) is right, and over the road and over the bridge are right British English (both_fine), never options.",
     "across-for-through only with a door, a window or a tunnel after a verb of movement (The cat came in across the window., We drove across the tunnel.). Never with a crowd (shout across the crowd is right), and never a crack across the window, look across the room, or across a park, a field or a forest, which are right.",
     "through-for-over only with a wall (He climbed through the wall.): through a fence, a gate or a hedge can mean through a gap in it, and through a puddle or a river can mean in it.",
@@ -4045,7 +4076,6 @@
       "tag": "do-for-make",
       "family": "word-choice",
       "owner": "a2-make-do",
-      "slot": "make-right",
       "what_ru": "Ставит do вместо make с ошибкой или выбором: do a mistake, do a choice.",
       "what_en": "Uses do instead of make with a mistake or a choice.",
       "wrong": "I did a lot of mistakes in the test.",
@@ -4056,7 +4086,6 @@
       "tag": "no-article",
       "family": "articles",
       "owner": "a0-a-an",
-      "slot": "make-right",
       "what_ru": "Теряет a в make a mistake: made mistake.",
       "what_en": "Leaves out a in make a mistake.",
       "wrong": "I made mistake in the first word.",
@@ -4067,7 +4096,6 @@
       "tag": "make-for-do",
       "family": "word-choice",
       "owner": "a2-make-do",
-      "slot": "do-right",
       "what_ru": "Ставит make вместо do с делом или работой: make homework, make the shopping, make the cleaning.",
       "what_en": "Uses make instead of do with a task or a job (homework, the shopping, the cleaning).",
       "wrong": "I make my homework after dinner.",
@@ -4078,9 +4106,8 @@
       "tag": "no-third-s",
       "family": "agreement",
       "owner": "a1-present-simple",
-      "slot": "do-right",
-      "what_ru": "Ставит do вместо does после he, she, it: She do the shopping.",
-      "what_en": "Uses do instead of does after he, she, it or a singular noun.",
+      "what_ru": "Теряет -s у make или do после he, she, it или одного человека: My mum do the shopping; He make a lot of mistakes.",
+      "what_en": "Leaves the -s off make or do after he, she, it or a singular noun: My mum do the shopping; He make a lot of mistakes.",
       "wrong": "My mum do the shopping on Saturdays.",
       "right": "My mum does the shopping on Saturdays.",
       "from_russian": null
@@ -4103,11 +4130,11 @@
     ]
    },
    "cautions": [
-    "no-third-s (new here) gives a do gap its second wrong option: only after he, she, it or a singular noun in the present (My mum ___ the shopping on Saturdays.: does / makes / do), never on family, team or company. That set repeats, so keep the do gaps to about a third, over homework, the shopping, the cleaning and housework, with different people.",
+    "The four mistakes now share one slot, and no-third-s stands on make as well as on do, after he, she, it or a singular noun in the present, never on family, team or company. So a gap may hold the verb alone, with a in the sentence (He ___ a lot of mistakes.: makes / does / make; My mum ___ the shopping on Saturdays.: does / makes / do), where no option is longer than the others. Give about a third of the make gaps this build, a third the build with the article in the gap (made a / did a / made), and keep the do gaps to about a third of the theme. do-for-make and make-for-do never share an exercise (each needs another key), and no-article stands only where the gap holds the article.",
     "make-for-do only where the subject does the task (I make my homework after dinner., She makes the cleaning on Sundays.): a teacher may make homework for a class. Never on a meal or a drink (do lunch and I'll do the coffee are informal English, both_fine), and never on the dishes (make the dishes can mean cook them).",
     "do-for-make on a mistake or a choice (I did a lot of mistakes., It's hard to do a choice.); make breakfast and make a call have no fair wrong option and are never keys.",
     "no-article only before a single mistake or choice (I made mistake.): make mistakes, make the same mistake and make the right choice are right without a.",
-    "In make gaps the key is the longest option (made a / did a / made): vary the form (make, makes, made, making, to make) and the noun after the gap (a mistake, a big mistake, a choice, a good choice). No present perfect (I've made a mistake is a B1 form): use the past or the present simple."
+    "In make gaps the key is the longest option (made a / did a / made): vary the form (make, makes, made, making, to make) and the noun after the gap (a mistake, a big mistake, a choice, a good choice). No present perfect (I've made a mistake is a B1 form): use the past or the present simple. An explanation names the pair as a fixed one (make a mistake, do the shopping): never derive it from a rule such as \"a result takes make\", which would give do the bed and make homework; the card's hint may be quoted only as a hint."
    ]
   },
   {
@@ -4389,6 +4416,28 @@
       "wrong": "Can you bring to me some water?",
       "right": "Can you bring me some water?",
       "from_russian": "«Кому» привыкли передавать предлогом to, а порядок слов оставляют русский: «Принеси мне воды»."
+     },
+     {
+      "tag": "no-prep-after-thing",
+      "family": "prepositions",
+      "owner": "a2-two-objects",
+      "slot": "bring-right",
+      "what_ru": "Теряет to перед человеком, когда вещь стоит первой: bring my phone me.",
+      "what_en": "Leaves out to before the person when the thing comes first after bring: bring my phone me.",
+      "wrong": "Can you bring my phone me?",
+      "right": "Can you bring my phone to me?",
+      "from_russian": null
+     },
+     {
+      "tag": "come-for-go",
+      "family": "word-choice",
+      "owner": "a2-come-go-bring-take",
+      "slot": "go-right",
+      "what_ru": "Говорит come о движении туда, где нет ни говорящего, ни слушающего: Come home and rest (сказано на работе).",
+      "what_en": "Uses come for movement to a place where neither the speaker nor the listener is: Come home and rest, said at work.",
+      "wrong": "You look ill. Come home and rest!",
+      "right": "You look ill. Go home and rest!",
+      "from_russian": "«Иди» и «приходи» по-русски не привязаны к тому, где стоит говорящий, поэтому come и go путают в обе стороны."
      }
     ],
     "contrast": [
@@ -4411,9 +4460,9 @@
     "to-before-home (new here) gives a come gap its second wrong option (___ here, please!: Come / Go / Come to; Can you ___ here for a minute?: come / go / come to). Never with up, down, over or back before to here: come over here and the water came up to here are right.",
     "go-here only where the speaker calls the listener to where he is and the sentence shows it (Come here! I want to show you something.; I'm in the kitchen. Can you come here?): Go here, said over a map or a screen, is right.",
     "going-for-coming only as the reply to someone calling the speaker to them (Dinner is ready!, Where are you? We're waiting!): OK, I'm going! is right after Can you go to the shop? It is alone in its slot: pick_reply, as a two-part reply where a mistake of another slot spoils the second part.",
-    "take-for-bring only where the receiver is the speaker or the speaker's place (Can you take me some water?, Take it here, please.): take me home and take me to the station are right, and toward the listener, from a neutral place or in American speech bring and take can both be right (both_fine).",
-    "Go and take have no mistake that puts come or bring in their place: they stand in the sentences (Go to bed!, Take your umbrella.), never as keys. Never offer coming against going in Are you coming to the party? (both_fine).",
-    "prep-before-first-object only as bring + to + the person + the thing (bring to me some water): bring it to me is right. No present perfect (I've brought...)."
+    "take-for-bring only where the receiver is the speaker or the speaker's place (Can you take me some water?, Take me my phone, please.): take me home and take me to the station are right, and toward the listener, from a neutral place or in American speech bring and take can both be right (both_fine). Take it here. can mean have it here, so it is never an option.",
+    "Go can be a key through come-for-go (new, slot go-right, alone in it: whole-sentence kinds, in two parts where a mistake of another slot spoils the other part), but only where the sentence itself shows that the speaker and the listener are both away from the place: You look ill. Go home and rest!, said at work; I'm still at the office. Go to the party without me. Never where the listener or the speaker is at the place or going there together (Are you coming to the party? and I'll come to your house are right, both_fine). About three exercises. Take has no mistake that puts bring in its place (bring stands for take in American speech): it stands in the sentences (Take your umbrella.), never as a key.",
+    "prep-before-first-object only as bring + to + the person + the thing (bring to me some water): bring it to me is right. No present perfect (I've brought...). The thing may also come first, with to before the person: no-prep-after-thing (new here, a2-two-objects' tag) gives that key its second wrong option (Can you ___?: bring my phone to me / take my phone to me / bring my phone me). Make it the key in about three exercises, so that an option with to is sometimes the right one."
    ]
   }
  ]
