@@ -4420,6 +4420,28 @@
       "wrong": "Can you bring to me some water?",
       "right": "Can you bring me some water?",
       "from_russian": "«Кому» привыкли передавать предлогом to, а порядок слов оставляют русский: «Принеси мне воды»."
+     },
+     {
+      "tag": "no-prep-after-thing",
+      "family": "prepositions",
+      "owner": "a2-two-objects",
+      "slot": "bring-right",
+      "what_ru": "Теряет to перед человеком, когда вещь стоит первой: bring my phone me.",
+      "what_en": "Leaves out to before the person when the thing comes first after bring: bring my phone me.",
+      "wrong": "Can you bring my phone me?",
+      "right": "Can you bring my phone to me?",
+      "from_russian": null
+     },
+     {
+      "tag": "come-for-go",
+      "family": "word-choice",
+      "owner": "a2-come-go-bring-take",
+      "slot": "go-right",
+      "what_ru": "Говорит come о движении туда, где нет ни говорящего, ни слушающего: Come home and rest (сказано на работе).",
+      "what_en": "Uses come for movement to a place where neither the speaker nor the listener is: Come home and rest, said at work.",
+      "wrong": "You look ill. Come home and rest!",
+      "right": "You look ill. Go home and rest!",
+      "from_russian": "«Иди» и «приходи» по-русски не привязаны к тому, где стоит говорящий, поэтому come и go путают в обе стороны."
      }
     ],
     "contrast": [
@@ -4442,9 +4464,9 @@
     "to-before-home (new here) gives a come gap its second wrong option (___ here, please!: Come / Go / Come to; Can you ___ here for a minute?: come / go / come to). Never with up, down, over or back before to here: come over here and the water came up to here are right.",
     "go-here only where the speaker calls the listener to where he is and the sentence shows it (Come here! I want to show you something.; I'm in the kitchen. Can you come here?): Go here, said over a map or a screen, is right.",
     "going-for-coming only as the reply to someone calling the speaker to them (Dinner is ready!, Where are you? We're waiting!): OK, I'm going! is right after Can you go to the shop? It is alone in its slot: pick_reply, as a two-part reply where a mistake of another slot spoils the second part.",
-    "take-for-bring only where the receiver is the speaker or the speaker's place (Can you take me some water?, Take it here, please.): take me home and take me to the station are right, and toward the listener, from a neutral place or in American speech bring and take can both be right (both_fine).",
-    "Go and take have no mistake that puts come or bring in their place: they stand in the sentences (Go to bed!, Take your umbrella.), never as keys. Never offer coming against going in Are you coming to the party? (both_fine).",
-    "prep-before-first-object only as bring + to + the person + the thing (bring to me some water): bring it to me is right. No present perfect (I've brought...)."
+    "take-for-bring only where the receiver is the speaker or the speaker's place (Can you take me some water?, Take me my phone, please.): take me home and take me to the station are right, and toward the listener, from a neutral place or in American speech bring and take can both be right (both_fine). Take it here. can mean have it here, so it is never an option.",
+    "Go can be a key through come-for-go (new, slot go-right, alone in it: whole-sentence kinds, in two parts where a mistake of another slot spoils the other part), but only where the sentence itself shows that the speaker and the listener are both away from the place: You look ill. Go home and rest!, said at work; I'm still at the office. Go to the party without me. Never where the listener or the speaker is at the place or going there together (Are you coming to the party? and I'll come to your house are right, both_fine). About three exercises. Take has no mistake that puts bring in its place (bring stands for take in American speech): it stands in the sentences (Take your umbrella.), never as a key.",
+    "prep-before-first-object only as bring + to + the person + the thing (bring to me some water): bring it to me is right. No present perfect (I've brought...). The thing may also come first, with to before the person: no-prep-after-thing (new here, a2-two-objects' tag) gives that key its second wrong option (Can you ___?: bring my phone to me / take my phone to me / bring my phone me). Make it the key in about three exercises, so that an option with to is sometimes the right one."
    ]
   }
  ]
