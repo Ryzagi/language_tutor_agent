@@ -38,8 +38,8 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "Thank you for coming. Please ___ and tell us about your last job.",
-   "full": "Thank you for coming. Please introduce yourself and tell us about your last job.",
+   "sentence": "Thank you for coming, Mr Popov. Please ___ and tell us about your last job.",
+   "full": "Thank you for coming, Mr Popov. Please introduce yourself and tell us about your last job.",
    "options": [
     {
      "text": "introduce",
@@ -49,18 +49,18 @@
      "en": "In «представьтесь» the «себя» hides in «-сь», but here introduce has nobody to introduce: introduce yourself."
     },
     {
-     "text": "introduce you",
-     "right": false,
-     "tag": "object-for-reflexive",
-     "ru": "Представляешь ты сам себя, поэтому нужен yourself. Introduce you значит, что тебя представляет кто-то другой.",
-     "en": "You introduce yourself, so it takes yourself. Introduce you means that someone else introduces you."
-    },
-    {
      "text": "introduce yourself",
      "right": true,
      "tag": null,
-     "ru": "Тебя просят назвать себя: please introduce yourself. Представляешь ты сам себя, поэтому yourself.",
-     "en": "You are asked to say who you are: please introduce yourself. You introduce yourself, so yourself."
+     "ru": "Mr Popov один, поэтому yourself, хотя по-русски ему говорят «Вы»: «представьтесь» — introduce yourself.",
+     "en": "Mr Popov is one person, so yourself, though in Russian you say «Вы» to him: «представьтесь» is introduce yourself."
+    },
+    {
+     "text": "introduce yourselves",
+     "right": false,
+     "tag": "reflexive-wrong-form",
+     "ru": "Yourselves говорят нескольким людям, а здесь человек один, Mr Popov. Вежливое «Вы» тянет к yourselves, но одному нужен yourself.",
+     "en": "Yourselves is for several people, but here there is one, Mr Popov. The polite Russian «Вы» pulls toward yourselves, but one person takes yourself."
     }
    ],
    "translation_ru": null,
@@ -137,29 +137,29 @@
    "kind": "fill_gap",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Did you ___ at the concert last night? Your photos look amazing!",
-   "full": "Did you enjoy yourself at the concert last night? Your photos look amazing!",
+   "sentence": "Thanks for taking the kids to the zoo! They ___ and want to go again.",
+   "full": "Thanks for taking the kids to the zoo! They enjoyed themselves and want to go again.",
    "options": [
     {
-     "text": "enjoy you",
-     "right": false,
-     "tag": "object-for-reflexive",
-     "ru": "Подлежащее you, и хорошо провёл время тот же человек, поэтому yourself, а не you.",
-     "en": "The subject is you, and the good time was that same person's, so yourself, not you."
-    },
-    {
-     "text": "enjoy",
-     "right": false,
-     "tag": "reflexive-dropped",
-     "ru": "«Повеселился?»: в русском «-ся», а в английском после enjoy здесь нужно отдельное слово: enjoy yourself.",
-     "en": "Russian «повеселился» has «-ся», but in English enjoy needs a separate word after it here: enjoy yourself."
-    },
-    {
-     "text": "enjoy yourself",
+     "text": "enjoyed themselves",
      "right": true,
      "tag": null,
-     "ru": "Ты спрашиваешь, хорошо ли друг провёл время: Did you enjoy yourself? Для you нужен yourself.",
-     "en": "You ask if your friend had a good time: Did you enjoy yourself? You takes yourself."
+     "ru": "Дети хорошо провели время: enjoyed themselves. Для they «себя» — themselves.",
+     "en": "The kids had a good time: enjoyed themselves. For they the -self word is themselves."
+    },
+    {
+     "text": "enjoyed",
+     "right": false,
+     "tag": "reflexive-dropped",
+     "ru": "У enjoyed здесь нет дополнения. В «повеселились» «-сь» в английском становится словом themselves.",
+     "en": "Enjoyed has no object here. In «повеселились» the «-сь» becomes the word themselves in English."
+    },
+    {
+     "text": "enjoyed theirselves",
+     "right": false,
+     "tag": "reflexive-wrong-form",
+     "ru": "Для they «себя» идёт от them: themselves. Theirselves сделано по образцу myself и yourself, но это ошибка.",
+     "en": "For they the -self word comes from them: themselves. Theirselves copies myself and yourself, but it is a mistake."
     }
    ],
    "translation_ru": null,
@@ -177,15 +177,15 @@
      "text": "enjoyed ourselves",
      "right": true,
      "tag": null,
-     "ru": "Подлежащее we, и хорошо провели время вы сами: enjoyed ourselves.",
-     "en": "The subject is we, and the good time was your own: enjoyed ourselves."
+     "ru": "Подлежащее we, и хорошо провели время вы сами: enjoyed ourselves, с -selves, ведь вас несколько.",
+     "en": "The subject is we, and the good time was your own: enjoyed ourselves, with -selves for more than one."
     },
     {
-     "text": "enjoyed",
+     "text": "enjoyed ourself",
      "right": false,
-     "tag": "reflexive-dropped",
-     "ru": "Enjoyed здесь не стоит один: «повеселились» — enjoyed ourselves. Русское «-сь» становится словом ourselves.",
-     "en": "Enjoyed cannot stand alone here: «повеселились» is enjoyed ourselves. The Russian «-сь» becomes the word ourselves."
+     "tag": "reflexive-wrong-form",
+     "ru": "We — это несколько человек, поэтому в конце -selves: ourselves. Ourself — неверная форма.",
+     "en": "We means more than one person, so the form ends in -selves: ourselves. Ourself is a wrong form."
     },
     {
      "text": "enjoyed us",
@@ -203,33 +203,33 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Your pictures are really good! Did you ___ to draw?",
-   "full": "Your pictures are really good! Did you teach yourself to draw?",
+   "sentence": "Grandpa ___ on a nail in the garage, so Mum took him to the doctor.",
+   "full": "Grandpa cut himself on a nail in the garage, so Mum took him to the doctor.",
    "options": [
     {
-     "text": "teach you",
-     "right": false,
-     "tag": "object-for-reflexive",
-     "ru": "Teach you говорят, когда учит кто-то другой: Did she teach you? Здесь подлежащее you, поэтому yourself.",
-     "en": "Teach you is for someone else teaching: Did she teach you? Here the subject is you, so yourself."
-    },
-    {
-     "text": "teach yourself",
-     "right": true,
-     "tag": null,
-     "ru": "Ты спрашиваешь, научился ли человек сам: teach yourself. После did — начальная форма teach, а для you нужен yourself.",
-     "en": "You ask if the person learned alone: teach yourself. After did comes the base form teach, and you takes yourself."
-    },
-    {
-     "text": "teach",
+     "text": "cut",
      "right": false,
      "tag": "reflexive-dropped",
-     "ru": "Здесь у teach нет того, кого учили: «научился сам» — это teach yourself. Без yourself фраза неполная.",
-     "en": "Here teach has nobody to teach: «научился сам» is teach yourself. Without yourself the sentence is not complete."
+     "ru": "Здесь у cut нет дополнения: «порезался» — cut himself. Русское «-ся» в английском — отдельное слово.",
+     "en": "Here cut has no object: «порезался» is cut himself. The Russian «-ся» is a separate word in English."
+    },
+    {
+     "text": "cut hisself",
+     "right": false,
+     "tag": "reflexive-wrong-form",
+     "ru": "Для he «себя» — himself, от him, а не от his. Hisself сделано по образцу myself, но такая форма — ошибка.",
+     "en": "For he the -self word is himself: it comes from him, not from his. Hisself copies myself, but it is a mistake."
+    },
+    {
+     "text": "cut himself",
+     "right": true,
+     "tag": null,
+     "ru": "«Порезался» — cut himself: дедушка поранил сам себя, и для he форма — himself.",
+     "en": "«Порезался» is cut himself: Grandpa did it to himself, and for he the form is himself."
     }
    ],
    "translation_ru": null,
-   "gloss": null
+   "gloss": "nail — гвоздь"
   },
   {
    "theme": "a2-reflexive",
@@ -435,28 +435,28 @@
    "interest": "general",
    "contrast": false,
    "sentence": "Your son can ride a bike now! Who taught him?",
-   "full": "Nobody! He taught himself to ride it, and he feels so proud.",
+   "full": "Nobody! He taught himself to ride it last summer.",
    "options": [
     {
-     "text": "Nobody! He taught to ride it, and he feels so proud.",
+     "text": "Nobody! He taught hisself to ride it last summer.",
+     "right": false,
+     "tag": "reflexive-wrong-form",
+     "ru": "Для he «себя» — himself, от him, как в вопросе Who taught him? Hisself — неверная форма.",
+     "en": "For he the -self word is himself, from him, as in Who taught him? Hisself is a wrong form."
+    },
+    {
+     "text": "Nobody! He taught himself to ride it last summer.",
+     "right": true,
+     "tag": null,
+     "ru": "Никто другой его не учил, поэтому taught himself. В вопросе taught him — учил кто-то другой.",
+     "en": "Nobody else taught him, so taught himself. In the question, taught him means someone else did the teaching."
+    },
+    {
+     "text": "Nobody! He taught to ride it last summer.",
      "right": false,
      "tag": "reflexive-dropped",
      "ru": "Здесь у taught нет того, кого учили: «научился сам» — taught himself. Без himself фраза неполная.",
      "en": "Here taught has nobody to teach: «научился сам» is taught himself. Without himself the sentence is not complete."
-    },
-    {
-     "text": "Nobody! He taught himself to ride it, and he feels himself so proud.",
-     "right": false,
-     "tag": "reflexive-after-feel",
-     "ru": "Proud — прилагательное, и после feel перед ним himself не ставят: he feels so proud.",
-     "en": "Proud is an adjective, and feel takes no himself before it: he feels so proud."
-    },
-    {
-     "text": "Nobody! He taught himself to ride it, and he feels so proud.",
-     "right": true,
-     "tag": null,
-     "ru": "Сын учился сам: taught himself, с himself для he. А feels so proud — без «себя», потому что дальше прилагательное.",
-     "en": "Your son learned alone: taught himself, with himself for he. Feels so proud has no -self word, as an adjective follows."
     }
    ],
    "translation_ru": null,
@@ -485,11 +485,11 @@
      "en": "Are does not go before feel: it is an ordinary verb, so they feel calmer."
     },
     {
-     "text": "The new students introduced, and now they feel calmer.",
+     "text": "The new students introduced theirselves, and now they feel calmer.",
      "right": false,
-     "tag": "reflexive-dropped",
-     "ru": "Здесь у introduced нет того, кого представили: «представились» — introduced themselves. «-сь» в английском — отдельное слово.",
-     "en": "Here introduced has nobody to introduce: «представились» is introduced themselves. The Russian «-сь» is a separate word in English."
+     "tag": "reflexive-wrong-form",
+     "ru": "Theirselves — неверная форма. Для they «себя» — themselves: его строят от them, как himself от him.",
+     "en": "Theirselves is a wrong form. For they the -self word is themselves: it comes from them, as himself comes from him."
     }
    ],
    "translation_ru": null,
@@ -500,29 +500,29 @@
    "kind": "pick_reply",
    "interest": "medicine",
    "contrast": true,
-   "sentence": "Good morning, Mr Popov. What happened to your arm?",
-   "full": "I hurt myself at the gym yesterday. Now I feel terrible.",
+   "sentence": "Sorry I'm late, doctor. I fell on the ice outside.",
+   "full": "Oh no! Did you hurt yourself? Please sit down.",
    "options": [
     {
-     "text": "I hurt me at the gym yesterday. Now I feel terrible.",
+     "text": "Oh no! Did you hurt you? Please sit down.",
      "right": false,
      "tag": "object-for-reflexive",
-     "ru": "Подлежащее I, и поранился ты сам, поэтому hurt myself. Hurt me говорят, когда больно делает кто-то другой: He hurt me.",
-     "en": "The subject is I, and you hurt yourself, so hurt myself. Hurt me is for when someone else hurts you: He hurt me."
+     "ru": "Подлежащее you, и ушибся тот же человек, поэтому hurt yourself. Hurt you — когда больно делает кто-то другой: Did he hurt you?",
+     "en": "The subject is you, and the same person got hurt, so hurt yourself. Hurt you is for someone else doing it: Did he hurt you?"
     },
     {
-     "text": "I hurt myself at the gym yesterday. Now I feel terrible.",
+     "text": "Oh no! Did you hurt yourself? Please sit down.",
      "right": true,
      "tag": null,
-     "ru": "«Поранился» — hurt myself: действие возвращается к I. А feel terrible — без «себя», дальше прилагательное.",
-     "en": "«Поранился» is hurt myself: the action comes back to I. Feel terrible has no -self word, as an adjective follows."
+     "ru": "Пациент один, поэтому yourself, хотя врач говорит пациенту «Вы»: «Вы не ушиблись?» — Did you hurt yourself?",
+     "en": "There is one patient, so yourself, though a Russian doctor says «Вы»: «Вы не ушиблись?» is Did you hurt yourself?"
     },
     {
-     "text": "I hurt myself at the gym yesterday. Now I feel myself terrible.",
+     "text": "Oh no! Did you hurt yourselves? Please sit down.",
      "right": false,
-     "tag": "reflexive-after-feel",
-     "ru": "Terrible — прилагательное, и после feel перед ним myself не ставят: I feel terrible.",
-     "en": "Terrible is an adjective, and feel takes no myself before it: I feel terrible."
+     "tag": "reflexive-wrong-form",
+     "ru": "Yourselves — о нескольких людях, а упал один пациент. Вежливое «Вы» тянет к yourselves, но одному говорят yourself.",
+     "en": "Yourselves is for several people, but only one patient fell. The polite Russian «Вы» pulls toward yourselves, but one person takes yourself."
     }
    ],
    "translation_ru": null,
@@ -731,29 +731,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Этой зимой мы сами научились кататься на коньках»?",
-   "full": "This winter we taught ourselves to skate.",
+   "sentence": "Как сказать: «Артём ушибся в спортзале, но сейчас чувствует себя лучше»?",
+   "full": "Artyom hurt himself at the gym, but now he feels better.",
    "options": [
     {
-     "text": "This winter we taught us to skate.",
+     "text": "Artyom hurt hisself at the gym, but now he feels better.",
      "right": false,
-     "tag": "object-for-reflexive",
-     "ru": "Учили вы сами себя, подлежащее we, поэтому ourselves. Taught us говорят, когда вас учил кто-то другой.",
-     "en": "You taught yourselves, and the subject is we, so ourselves. Taught us is for someone else teaching you."
+     "tag": "reflexive-wrong-form",
+     "ru": "Hisself — ошибка. Тянет строить форму от his, как myself от my, но для he правильно himself, от him.",
+     "en": "Hisself is a mistake: the -self word for he is himself, from him. It is tempting to make it from his, as myself comes from my."
     },
     {
-     "text": "This winter we taught ourselves to skate.",
+     "text": "Artyom hurt himself at the gym, but now he feels himself better.",
+     "right": false,
+     "tag": "reflexive-after-feel",
+     "ru": "Better здесь — прилагательное, и после feel перед ним himself не ставят: he feels better.",
+     "en": "Better is an adjective here, and feel takes no himself before it: he feels better."
+    },
+    {
+     "text": "Artyom hurt himself at the gym, but now he feels better.",
      "right": true,
      "tag": null,
-     "ru": "«Сами научились» — taught ourselves: учителя не было, и для we нужен ourselves.",
-     "en": "«Сами научились» is taught ourselves: there was no teacher, and we takes ourselves."
-    },
-    {
-     "text": "This winter we taught to skate.",
-     "right": false,
-     "tag": "reflexive-dropped",
-     "ru": "Здесь у taught нет того, кого учили, и «научились» не получается. Нужно taught ourselves.",
-     "en": "Here taught has nobody to teach, so it does not mean «научились». It takes taught ourselves."
+     "ru": "«Ушибся» — hurt himself, с himself для he. А «чувствует себя лучше» — feels better, без «себя»: дальше прилагательное.",
+     "en": "«Ушибся» is hurt himself, with himself for he. «Чувствует себя лучше» is feels better, with no -self word, as an adjective follows."
     }
    ],
    "translation_ru": null,
@@ -798,28 +798,28 @@
    "interest": "general",
    "contrast": true,
    "sentence": "For New Year I bought ___, and now he's never late!",
-   "full": "For New Year I bought a watch for my dad, and now he's never late!",
+   "full": "For New Year I bought my son a watch, and now he's never late!",
    "options": [
     {
-     "text": "a watch to my dad",
+     "text": "a watch to my son",
      "right": false,
      "tag": "to-for-for",
-     "ru": "Когда вещь идёт первой, после buy перед человеком ставят for, а не to: a watch for my dad. «Папе» тянет к to.",
-     "en": "When the thing comes first, buy takes for before the person, not to: a watch for my dad. Russian «папе» pulls toward to."
+     "ru": "Если вещь идёт первой, то после buy перед человеком ставят for, а не to: a watch for my son. «Сыну» тянет к to.",
+     "en": "If the thing comes first, buy takes for before the person, not to: a watch for my son. Russian «сыну» pulls toward to."
     },
     {
-     "text": "a watch for my dad",
+     "text": "my son a watch",
      "right": true,
      "tag": null,
-     "ru": "Часы — подарок папе: a watch for my dad. Когда вещь стоит первой, после buy нужен for.",
-     "en": "The watch is a present for your dad: a watch for my dad. When the thing comes first, buy takes for."
+     "ru": "Кому (my son) сразу после bought, без предлога, потом что (a watch): bought my son a watch.",
+     "en": "The person (my son) comes straight after bought with no preposition, then the thing: bought my son a watch."
     },
     {
-     "text": "for my dad a watch",
+     "text": "for my son a watch",
      "right": false,
      "tag": "prep-before-first-object",
-     "ru": "For ставят после вещи: a watch for my dad. Если папа стоит сразу после bought, for перед ним не нужен: bought my dad a watch.",
-     "en": "For goes after the thing: a watch for my dad. If my dad comes straight after bought, no for goes before him: bought my dad a watch."
+     "ru": "Человек сразу после bought идёт без for: bought my son a watch. For ставят, только когда вещь стоит первой: a watch for my son.",
+     "en": "A person straight after bought takes no for: bought my son a watch. For comes only when the thing is first: a watch for my son."
     }
    ],
    "translation_ru": null,
@@ -852,7 +852,7 @@
      "right": false,
      "tag": "prep-before-first-object",
      "ru": "Человек сразу после give идёт без to: give Dad the remote. To нужен, только когда вещь стоит первой.",
-     "en": "A person straight after give takes no to: give Dad the remote. To is needed only when the thing comes first."
+     "en": "A person straight after give takes no to: give Dad the remote. Use to only when the thing comes first."
     }
    ],
    "translation_ru": null,
@@ -903,8 +903,8 @@
      "text": "a chair to Mrs Kim",
      "right": true,
      "tag": null,
-     "ru": "Вещь идёт первой, поэтому перед человеком to: bring a chair to Mrs Kim.",
-     "en": "The thing comes first, so the person takes to: bring a chair to Mrs Kim."
+     "ru": "Вещь идёт первой, поэтому перед человеком нужен предлог, здесь to: bring a chair to Mrs Kim.",
+     "en": "The thing comes first, so the person needs a preposition, here to: bring a chair to Mrs Kim."
     },
     {
      "text": "to Mrs Kim a chair",
@@ -917,8 +917,8 @@
      "text": "a chair Mrs Kim",
      "right": false,
      "tag": "no-prep-after-thing",
-     "ru": "После вещи перед человеком нужен to: a chair to Mrs Kim. В русском хватает падежа, а в английском нужен предлог.",
-     "en": "After the thing, the person needs to: a chair to Mrs Kim. Russian shows this with a case ending, English with to."
+     "ru": "После вещи перед человеком нужен предлог, здесь to: a chair to Mrs Kim. В русском хватает падежа, а в английском нужен предлог.",
+     "en": "After the thing, the person needs a preposition, here to: a chair to Mrs Kim. Russian shows this with a case ending, English with a preposition."
     }
    ],
    "translation_ru": null,
@@ -937,7 +937,7 @@
      "right": false,
      "tag": "no-prep-after-thing",
      "ru": "Если вещь стоит первой, перед человеком нужен to: an answer to you. Без to так не говорят.",
-     "en": "When the thing comes first, the person needs to: an answer to you. It is not said without to."
+     "en": "When the thing comes first, the person needs to: an answer to you. English does not say it without to."
     },
     {
      "text": "you an answer",
@@ -1028,29 +1028,29 @@
    "kind": "fill_gap",
    "interest": "lol",
    "contrast": false,
-   "sentence": "My cousin showed ___ two years ago, and now I play every day.",
-   "full": "My cousin showed me the game two years ago, and now I play every day.",
+   "sentence": "I showed ___ last month, and now she plays every evening!",
+   "full": "I showed my mum the game last month, and now she plays every evening!",
    "options": [
     {
-     "text": "to me the game",
+     "text": "to my mum the game",
      "right": false,
      "tag": "prep-before-first-object",
-     "ru": "Сразу после show человек идёт без to: showed me the game. To нужен, только если вещь стоит первой.",
-     "en": "Straight after show the person takes no to: showed me the game. To is needed only when the thing comes first."
+     "ru": "Сразу после show человек идёт без to: showed my mum the game. To нужен, только если вещь стоит первой.",
+     "en": "Straight after show the person takes no to: showed my mum the game. Use to only when the thing comes first."
     },
     {
-     "text": "me the game",
+     "text": "my mum the game",
      "right": true,
      "tag": null,
-     "ru": "Сначала кому (me), потом что (the game): showed me the game, без предлога.",
-     "en": "First the person (me), then the thing (the game): showed me the game, with no preposition."
+     "ru": "Сначала кому (my mum), потом что (the game): showed my mum the game, без предлога.",
+     "en": "First the person (my mum), then the thing (the game): showed my mum the game, with no preposition."
     },
     {
-     "text": "the game me",
+     "text": "the game my mum",
      "right": false,
      "tag": "no-prep-after-thing",
-     "ru": "Если вещь идёт первой, перед человеком нужен to: the game to me. Русскому «мне» предлог не нужен, а английскому здесь нужен.",
-     "en": "When the thing comes first, the person needs to: the game to me. Russian «мне» works without a preposition, English does not."
+     "ru": "Если вещь идёт первой, перед человеком нужен to: the game to my mum. Русскому «маме» предлог не нужен, а английскому здесь нужен.",
+     "en": "When the thing comes first, the person needs to: the game to my mum. Russian «маме» works without a preposition, English does not."
     }
    ],
    "translation_ru": null,
@@ -1094,8 +1094,8 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "We bought ___ at the market. Green is her favourite colour.",
-   "full": "We bought a scarf for Grandma at the market. Green is her favourite colour.",
+   "sentence": "We bought ___ at the market. It's green, her favourite colour.",
+   "full": "We bought a scarf for Grandma at the market. It's green, her favourite colour.",
    "options": [
     {
      "text": "for Grandma a scarf",
@@ -1128,21 +1128,21 @@
    "interest": "tech",
    "contrast": false,
    "sentence": "Last month I made ___. Now people can order her cakes online.",
-   "full": "Last month I made a website for Anna. Now people can order her cakes online.",
+   "full": "Last month I made Anna a website. Now people can order her cakes online.",
    "options": [
     {
-     "text": "a website for Anna",
+     "text": "Anna a website",
      "right": true,
      "tag": null,
-     "ru": "Сайт сделан для Анны: a website for Anna. Когда вещь идёт первой, после make нужен for.",
-     "en": "The website is for Anna: a website for Anna. When the thing comes first, make takes for."
+     "ru": "Кому (Anna) сразу после made, без предлога, потом что (a website): made Anna a website.",
+     "en": "The person (Anna) comes straight after made with no preposition, then the thing: made Anna a website."
     },
     {
-     "text": "a website Anna",
+     "text": "for Anna a website",
      "right": false,
-     "tag": "no-prep-after-thing",
-     "ru": "После вещи перед человеком нужен предлог, здесь for: a website for Anna.",
-     "en": "After the thing, the person needs a preposition, here for: a website for Anna."
+     "tag": "prep-before-first-object",
+     "ru": "Сразу после made человек идёт без for: made Anna a website. For ставят после вещи: a website for Anna.",
+     "en": "Straight after made the person takes no for: made Anna a website. For goes after the thing: a website for Anna."
     },
     {
      "text": "a website to Anna",
@@ -1175,7 +1175,7 @@
      "right": false,
      "tag": "prep-before-first-object",
      "ru": "Сразу после make человек идёт без for: make you a sandwich. For нужен, только когда вещь стоит первой.",
-     "en": "Straight after make the person takes no for: make you a sandwich. For is needed only when the thing comes first."
+     "en": "Straight after make the person takes no for: make you a sandwich. Use for only when the thing comes first."
     },
     {
      "text": "you a sandwich",
@@ -1193,29 +1193,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": true,
-   "sentence": "Как сказать: «Папа купил мне велосипед, когда мне было десять»?",
-   "full": "Dad bought me a bike when I was ten.",
+   "sentence": "Как сказать: «После победы тренер купил всей команде торт»?",
+   "full": "After the win, the coach bought the whole team a cake.",
    "options": [
     {
-     "text": "Dad bought me a bike when I was ten.",
+     "text": "After the win, the coach bought the whole team a cake.",
      "right": true,
      "tag": null,
-     "ru": "Кому (me) сразу после bought, без предлога, потом что (a bike).",
-     "en": "The person (me) comes straight after bought, with no preposition, then the thing (a bike)."
+     "ru": "Кому (the whole team) сразу после bought, без предлога, потом что (a cake).",
+     "en": "The people (the whole team) come straight after bought, with no preposition, then the thing (a cake)."
     },
     {
-     "text": "Dad bought for me a bike when I was ten.",
+     "text": "After the win, the coach bought for the whole team a cake.",
      "right": false,
      "tag": "prep-before-first-object",
-     "ru": "Сразу после bought человек идёт без for: bought me a bike. For нужен, только если вещь стоит первой.",
-     "en": "Straight after bought the person takes no for: bought me a bike. For is needed only when the thing comes first."
+     "ru": "Сразу после bought команда идёт без for: bought the whole team a cake. For нужен, только если торт стоит первым.",
+     "en": "Straight after bought the team takes no for: bought the whole team a cake. For comes only when the cake is first."
     },
     {
-     "text": "Dad bought a bike to me when I was ten.",
+     "text": "After the win, the coach bought a cake to the whole team.",
      "right": false,
      "tag": "to-for-for",
-     "ru": "После buy перед человеком нужен for, а не to: a bike for me. «Купил мне» тянет к to.",
-     "en": "After buy the person takes for, not to: a bike for me. Russian «купил мне» pulls toward to."
+     "ru": "После buy перед человеком нужен for, а не to: a cake for the whole team. «Команде» тянет к to.",
+     "en": "After buy the person takes for, not to: a cake for the whole team. Russian «команде» pulls toward to."
     }
    ],
    "translation_ru": null,
@@ -1292,15 +1292,15 @@
    "kind": "pick_sentence",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Как сказать: «Отдайте, пожалуйста, этот бланк медсестре»?",
-   "full": "Please give this form to the nurse.",
+   "sentence": "Как сказать: «Отдайте, пожалуйста, медсестре этот бланк»?",
+   "full": "Please give the nurse this form.",
    "options": [
     {
-     "text": "Please give this form to the nurse.",
+     "text": "Please give the nurse this form.",
      "right": true,
      "tag": null,
-     "ru": "Сначала что (this form), потом to и кому (the nurse): give this form to the nurse.",
-     "en": "First the thing (this form), then to and the person (the nurse): give this form to the nurse."
+     "ru": "Кому (the nurse) сразу после give, без предлога, потом что (this form): give the nurse this form.",
+     "en": "The person (the nurse) comes straight after give with no preposition, then the thing: give the nurse this form."
     },
     {
      "text": "Please give this form the nurse.",
@@ -1313,8 +1313,8 @@
      "text": "Please give to the nurse this form.",
      "right": false,
      "tag": "prep-before-first-object",
-     "ru": "To перед человеком ставят, только когда он идёт после вещи. Сразу после give — без to: give the nurse this form.",
-     "en": "To goes before the person only when he comes after the thing. Straight after give there is no to: give the nurse this form."
+     "ru": "Сразу после give человек идёт без to: give the nurse this form. To нужен, только если бланк стоит первым.",
+     "en": "Straight after give the person takes no to: give the nurse this form. To comes only after the thing: this form to the nurse."
     }
    ],
    "translation_ru": null,
@@ -1358,29 +1358,29 @@
    "kind": "pick_sentence",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Как сказать: «Скинь мне ссылку! Я тоже хочу посмотреть»?",
-   "full": "Send me the link! I want to watch it too.",
+   "sentence": "Как сказать: «Скинь ссылку и мне! Посмотрю вечером»?",
+   "full": "Send the link to me too! I'll watch it tonight.",
    "options": [
     {
-     "text": "Send the link me! I want to watch it too.",
+     "text": "Send the link me too! I'll watch it tonight.",
      "right": false,
      "tag": "no-prep-after-thing",
-     "ru": "Если ссылка идёт первой, перед me нужен to: send the link to me.",
-     "en": "When the link comes first, me needs to: send the link to me."
+     "ru": "Ссылка стоит первой, поэтому перед me нужен to: send the link to me.",
+     "en": "The link comes first, so me needs to: send the link to me."
     },
     {
-     "text": "Send to me the link! I want to watch it too.",
+     "text": "Send to me the link too! I'll watch it tonight.",
      "right": false,
      "tag": "prep-before-first-object",
-     "ru": "Сразу после send человек идёт без to: send me the link. «Скинь мне» тянет к to.",
-     "en": "Straight after send the person takes no to: send me the link. Russian «скинь мне» pulls toward to."
+     "ru": "To перед me ставят, только когда me идёт после вещи: the link to me. Сразу после send to не нужен: send me the link.",
+     "en": "To goes before me only when me comes after the thing: the link to me. Straight after send there is no to: send me the link."
     },
     {
-     "text": "Send me the link! I want to watch it too.",
+     "text": "Send the link to me too! I'll watch it tonight.",
      "right": true,
      "tag": null,
-     "ru": "Кому (me) сразу после send, потом что (the link): send me the link.",
-     "en": "The person (me) straight after send, then the thing (the link): send me the link."
+     "ru": "Сначала что (the link), потом to и кому (me): send the link to me. «И мне» — to me too.",
+     "en": "First the thing (the link), then to and the person (me): send the link to me. «И мне» is to me too."
     }
    ],
    "translation_ru": null,
@@ -1406,7 +1406,7 @@
      "right": false,
      "tag": "no-prep-after-thing",
      "ru": "Когда вещь стоит первой, перед человеком нужен to: a trick to you. Без to так не говорят.",
-     "en": "When the thing comes first, the person needs to: a trick to you. It is not said without to."
+     "en": "When the thing comes first, the person needs to: a trick to you. Without to, it is wrong."
     },
     {
      "text": "Lots of practice! Come on, I'll show to you a trick.",
@@ -1458,7 +1458,7 @@
    "interest": "general",
    "contrast": true,
    "sentence": "It's Sam's birthday on Friday!",
-   "full": "Oh! Let's buy him a present together.",
+   "full": "Oh! Let's buy a present for him together.",
    "options": [
     {
      "text": "Oh! Let's buy a present to him together.",
@@ -1468,18 +1468,18 @@
      "en": "After buy the person takes for, not to: a present for him."
     },
     {
-     "text": "Oh! Let's buy for him a present together.",
+     "text": "Oh! Let's buy a present him together.",
      "right": false,
-     "tag": "prep-before-first-object",
-     "ru": "Если человек сразу после buy, for не нужен: buy him a present.",
-     "en": "When the person comes straight after buy, there is no for: buy him a present."
+     "tag": "no-prep-after-thing",
+     "ru": "Подарок стоит первым, поэтому перед him нужен for: a present for him.",
+     "en": "The present comes first, so him needs for: a present for him."
     },
     {
-     "text": "Oh! Let's buy him a present together.",
+     "text": "Oh! Let's buy a present for him together.",
      "right": true,
      "tag": null,
-     "ru": "Кому (him) сразу после buy, без предлога, потом что (a present): buy him a present.",
-     "en": "The person (him) straight after buy, with no preposition, then the thing: buy him a present."
+     "ru": "Сначала что (a present), потом for и кому (him): после buy перед человеком for.",
+     "en": "First the thing (a present), then for and the person (him): after buy the person takes for."
     }
    ],
    "translation_ru": null,
