@@ -5,22 +5,22 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "The instructions are in Chinese, so it ___ me an hour to build the shelf.",
-   "full": "The instructions are in Chinese, so it takes me an hour to build the shelf.",
+   "sentence": "My son is learning to read, so it ___ him ten minutes to read one page.",
+   "full": "My son is learning to read, so it takes him ten minutes to read one page.",
    "options": [
     {
      "text": "needs",
      "right": false,
      "tag": "it-needs-for-takes",
-     "ru": "«Нужен час, чтобы собрать» тянет к need. Но о времени на дело человека говорят it takes, а не it needs.",
-     "en": "«Нужен час» pulls toward need. But for the time of a person's action, English says it takes, not it needs."
+     "ru": "«Ему нужно десять минут» тянет к need. Но о времени на дело человека говорят it takes him, а не it needs him.",
+     "en": "«Ему нужно десять минут» pulls toward need. But with it, time for a person's action is it takes him, not it needs him."
     },
     {
      "text": "takes",
      "right": true,
      "tag": null,
-     "ru": "Время на дело: it takes me an hour to build the shelf. После it глагол с -s: takes.",
-     "en": "Time for an action is it takes me an hour to build the shelf. After it, the verb has -s: takes."
+     "ru": "Время на дело: it takes him ten minutes to read one page. После it глагол с -s: takes.",
+     "en": "Time for an action is it takes him ten minutes to read one page. After it, the verb has -s: takes."
     },
     {
      "text": "take",
@@ -666,24 +666,24 @@
    "interest": "general",
    "contrast": false,
    "sentence": "I painted my whole room yesterday, all by myself!",
-   "full": "Wow! How long did you spend painting it?",
+   "full": "Wow! How long did you spend on it?",
    "options": [
     {
-     "text": "Wow! How long did you spend to paint it?",
+     "text": "Wow! How long did you spend for it?",
      "right": false,
-     "tag": "spend-time-to",
-     "ru": "После spend + время не ставят to + глагол: How long did you spend painting it?",
-     "en": "Spend + time does not take to + verb: How long did you spend painting it?"
+     "tag": "spend-time-for",
+     "ru": "«Сколько ты на неё потратил» тянет к for, но у spend + время дело идёт с on: spend time on it.",
+     "en": "«Сколько ты на неё потратил» pulls toward for, but with spend + time the job takes on: spend time on it."
     },
     {
-     "text": "Wow! How long did you spend painting it?",
+     "text": "Wow! How long did you spend on it?",
      "right": true,
      "tag": null,
-     "ru": "Вопрос в прошлом с did, а после spend + время — глагол с -ing: did you spend painting it?",
-     "en": "A past question with did, and spend + time with the -ing form: did you spend painting it?"
+     "ru": "Вопрос в прошлом с did, а дело после spend + время — с on: How long did you spend on it?",
+     "en": "A past question with did, and the job after spend + time takes on: How long did you spend on it?"
     },
     {
-     "text": "Wow! How long you spent painting it?",
+     "text": "Wow! How long you spent on it?",
      "right": false,
      "tag": "q-word-order",
      "ru": "В вопросе нужен did перед you: How long did you spend? Без did — порядок утверждения.",
@@ -804,15 +804,15 @@
      "text": "made a",
      "right": true,
      "tag": null,
-     "ru": "Ошибку по-английски «делают» глаголом make: made a big mistake. A — потому что ошибка одна.",
-     "en": "A mistake goes with make: made a big mistake. The a is there because it is one mistake."
+     "ru": "Make a mistake — сочетание, его запоминают целиком. В прошлом made, и a перед одной ошибкой: made a big mistake.",
+     "en": "Make a mistake is a fixed pair: learn it as one phrase. In the past it is made, with a for one mistake: made a big mistake."
     },
     {
      "text": "did a",
      "right": false,
      "tag": "do-for-make",
-     "ru": "«Сделал ошибку» тянет к do, но ошибка — результат, и с ней make: made a mistake.",
-     "en": "«Сделал ошибку» pulls toward do, but a mistake is a result, and it goes with make: made a mistake."
+     "ru": "Русское «делать» — это и make, и do, отсюда did. Но ошибку по-английски только make: made a mistake.",
+     "en": "Russian «делать» covers both make and do, so did comes to mind. But English says only make a mistake: made a mistake."
     },
     {
      "text": "made",
@@ -844,8 +844,8 @@
      "text": "make a",
      "right": true,
      "tag": null,
-     "ru": "С ошибкой — make: it's OK to make a mistake. A — перед одной ошибкой.",
-     "en": "A mistake takes make: it's OK to make a mistake, with a before one mistake."
+     "ru": "Сочетание make a mistake: it's OK to make a mistake, с a перед одной ошибкой.",
+     "en": "The fixed pair is make a mistake: it's OK to make a mistake, with a before one mistake."
     },
     {
      "text": "do a",
@@ -884,8 +884,8 @@
      "text": "making a",
      "right": true,
      "tag": null,
-     "ru": "Ошибка — make, а после you're глагол с -ing: you're making a mistake.",
-     "en": "A mistake goes with make, and after you're the verb takes -ing: you're making a mistake."
+     "ru": "Пара make a mistake, а после you're глагол с -ing: you're making a mistake.",
+     "en": "The pair is make a mistake, and after you're the verb takes -ing: you're making a mistake."
     }
    ],
    "translation_ru": null,
@@ -896,29 +896,29 @@
    "kind": "pick_word",
    "interest": "general",
    "contrast": false,
-   "sentence": "When Kostya ___ mistake, he always laughs at himself.",
+   "sentence": "When Kostya ___ a mistake, he always laughs at himself.",
    "full": "When Kostya makes a mistake, he always laughs at himself.",
    "options": [
     {
-     "text": "makes a",
+     "text": "makes",
      "right": true,
      "tag": null,
-     "ru": "Ошибка — make a mistake, а после Kostya (he) глагол с -s: makes a mistake.",
-     "en": "A mistake is make a mistake, and after Kostya (he) the verb has -s: makes a mistake."
+     "ru": "Make a mistake — сочетание, его запоминают целиком. После Kostya (he) в Present Simple — makes.",
+     "en": "Make a mistake is a fixed pair: learn it as one phrase. After Kostya (he) the present simple form is makes."
     },
     {
-     "text": "makes",
+     "text": "make",
      "right": false,
-     "tag": "no-article",
-     "ru": "Перед одной ошибкой нужен a: makes a mistake, а не makes mistake.",
-     "en": "One mistake needs a before it: makes a mistake, not makes mistake."
+     "tag": "no-third-s",
+     "ru": "Kostya — это he, а после he глагол в Present Simple получает -s: makes, а не make.",
+     "en": "Kostya is he, and after he a present simple verb gets -s: makes, not make."
     },
     {
-     "text": "does a",
+     "text": "does",
      "right": false,
      "tag": "do-for-make",
-     "ru": "С ошибкой не ставят does: ошибка — результат, и с ней make, makes a mistake.",
-     "en": "A mistake does not take does: a result like a mistake goes with make, makes a mistake."
+     "ru": "«Делает ошибку» тянет к does: русское «делать» — это и make, и do. Но с ошибкой пара одна: makes a mistake.",
+     "en": "«Делает ошибку» pulls toward does: Russian «делать» covers both make and do. But a mistake goes only with make: makes a mistake."
     }
    ],
    "translation_ru": null,
@@ -929,29 +929,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "We ___ good choice. This hotel is lovely!",
-   "full": "We made a good choice. This hotel is lovely!",
+   "sentence": "Anya always ___ good choices when she buys clothes.",
+   "full": "Anya always makes good choices when she buys clothes.",
    "options": [
     {
-     "text": "did a",
+     "text": "does",
      "right": false,
      "tag": "do-for-make",
-     "ru": "«Сделали выбор» тянет к do, но выбор по-английски make: made a good choice.",
-     "en": "«Сделали выбор» pulls toward do, but a choice goes with make: made a good choice."
+     "ru": "«Делает выбор» тянет к do, но выбор по-английски — make a choice: makes good choices.",
+     "en": "«Делает выбор» pulls toward do, but the fixed pair is make a choice: makes good choices."
     },
     {
-     "text": "made a",
+     "text": "makes",
      "right": true,
      "tag": null,
-     "ru": "Выбор — make a choice: made a good choice. A — перед одним выбором.",
-     "en": "A choice goes with make: made a good choice, with a before one choice."
+     "ru": "Make a choice — сочетание, его учат целиком. После Anya (she) — makes: makes good choices.",
+     "en": "Make a choice is a fixed pair to learn whole. After Anya (she) it is makes: makes good choices."
     },
     {
-     "text": "made",
+     "text": "make",
      "right": false,
-     "tag": "no-article",
-     "ru": "Good choice — один выбор, и перед ним нужен a: made a good choice.",
-     "en": "Good choice is one choice, so it needs a: made a good choice."
+     "tag": "no-third-s",
+     "ru": "Anya — это she, и в Present Simple глагол получает -s: makes, а не make.",
+     "en": "Anya is she, so the present simple verb gets -s: makes, not make."
     }
    ],
    "translation_ru": null,
@@ -962,29 +962,29 @@
    "kind": "pick_word",
    "interest": "general",
    "contrast": true,
-   "sentence": "Ksenia always does her homework in five minutes, so she ___ mistake in every exercise.",
+   "sentence": "Ksenia always does her homework in five minutes, so she ___ a mistake in every exercise.",
    "full": "Ksenia always does her homework in five minutes, so she makes a mistake in every exercise.",
    "options": [
     {
-     "text": "makes",
+     "text": "make",
      "right": false,
-     "tag": "no-article",
-     "ru": "Одна ошибка в каждом упражнении — a mistake: makes a mistake, с a.",
-     "en": "One mistake in each exercise is a mistake: makes a mistake, with a."
+     "tag": "no-third-s",
+     "ru": "После she в Present Simple нужен -s: she makes, а не she make.",
+     "en": "After she, the present simple needs -s: she makes, not she make."
     },
     {
-     "text": "does a",
+     "text": "does",
      "right": false,
      "tag": "do-for-make",
-     "ru": "Does her homework верно: уроки — дело. Но ошибка — результат, и с ней make: makes a mistake.",
-     "en": "Does her homework is right: homework is a task. But a mistake is a result, so it takes make: makes a mistake."
+     "ru": "Does her homework верно: do homework — своё сочетание. Но у ошибки пара другая: makes a mistake.",
+     "en": "Does her homework is right: do homework is its own pair. But a mistake has another pair: makes a mistake."
     },
     {
-     "text": "makes a",
+     "text": "makes",
      "right": true,
      "tag": null,
-     "ru": "Уроки — do, а ошибка — make: she makes a mistake. A — перед одной ошибкой.",
-     "en": "Homework goes with do, but a mistake goes with make: she makes a mistake, with a before one mistake."
+     "ru": "Do homework и make a mistake — два разных сочетания, их запоминают целиком. После she — makes.",
+     "en": "Do homework and make a mistake are two different fixed pairs: learn each whole. After she it is makes."
     }
    ],
    "translation_ru": null,
@@ -1016,8 +1016,8 @@
      "text": "did a",
      "right": false,
      "tag": "do-for-make",
-     "ru": "Did a short test верно, но ошибка не do: с ошибкой make, made a mistake.",
-     "en": "Did a short test is right, but a mistake does not take do: it takes make, made a mistake."
+     "ru": "Did a short test верно, но у ошибки своя пара: make a mistake, в прошлом made a mistake.",
+     "en": "Did a short test is right, but a mistake has its own pair: make a mistake, in the past made a mistake."
     }
    ],
    "translation_ru": null,
@@ -1193,29 +1193,29 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "Which laptop should I buy? I want to ___ smart choice this time.",
-   "full": "Which laptop should I buy? I want to make a smart choice this time.",
+   "sentence": "This translator app ___ a lot of mistakes with long sentences.",
+   "full": "This translator app makes a lot of mistakes with long sentences.",
    "options": [
     {
-     "text": "make a",
+     "text": "makes",
      "right": true,
      "tag": null,
-     "ru": "Выбор — make a choice: I want to make a smart choice. A — перед одним выбором.",
-     "en": "A choice goes with make: I want to make a smart choice, with a before one choice."
+     "ru": "Make mistakes — то же сочетание, что make a mistake. После app (it) — makes.",
+     "en": "Make mistakes is the same pair as make a mistake. After app (it) the form is makes."
     },
     {
-     "text": "do a",
+     "text": "does",
      "right": false,
      "tag": "do-for-make",
-     "ru": "По-русски «сделать выбор», но выбор не do: make a smart choice.",
-     "en": "Russian says «сделать выбор», but a choice is not do: make a smart choice."
+     "ru": "Русское «делает ошибки» тянет к does, но с ошибками пара одна: makes a lot of mistakes.",
+     "en": "Russian «делает ошибки» pulls toward does, but mistakes go only with make: makes a lot of mistakes."
     },
     {
      "text": "make",
      "right": false,
-     "tag": "no-article",
-     "ru": "Smart choice — один выбор, и перед ним нужен a: make a smart choice.",
-     "en": "Smart choice is one choice, so it needs a: make a smart choice."
+     "tag": "no-third-s",
+     "ru": "This app — это it, а после it в Present Simple нужен -s: makes.",
+     "en": "This app is it, and after it the present simple needs -s: makes."
     }
    ],
    "translation_ru": null,
@@ -1226,29 +1226,29 @@
    "kind": "pick_word",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Dr Kim knows all her patients. She never ___ mistake with names.",
+   "sentence": "Dr Kim knows all her patients. She never ___ a mistake with names.",
    "full": "Dr Kim knows all her patients. She never makes a mistake with names.",
    "options": [
     {
-     "text": "makes",
+     "text": "make",
      "right": false,
-     "tag": "no-article",
-     "ru": "Перед одной ошибкой нужен a: never makes a mistake.",
-     "en": "One mistake needs a: never makes a mistake."
+     "tag": "no-third-s",
+     "ru": "После she глагол в Present Simple получает -s: she never makes, а не she never make.",
+     "en": "After she, a present simple verb gets -s: she never makes, not she never make."
     },
     {
-     "text": "makes a",
+     "text": "makes",
      "right": true,
      "tag": null,
-     "ru": "Ошибка — make a mistake, а после she глагол с -s: she never makes a mistake.",
-     "en": "A mistake is make a mistake, with -s after she: she never makes a mistake."
+     "ru": "Сочетание make a mistake, а после she — makes: she never makes a mistake.",
+     "en": "The pair is make a mistake, and after she it is makes: she never makes a mistake."
     },
     {
-     "text": "does a",
+     "text": "does",
      "right": false,
      "tag": "do-for-make",
-     "ru": "С ошибкой не ставят does: ошибка — make, she never makes a mistake.",
-     "en": "A mistake does not take does: it takes make, she never makes a mistake."
+     "ru": "С ошибкой does не ставят: «делать ошибку» — make a mistake, she never makes a mistake.",
+     "en": "A mistake never goes with does: «делать ошибку» is make a mistake, she never makes a mistake."
     }
    ],
    "translation_ru": null,
@@ -1325,29 +1325,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "My husband ___ most of the housework, and I cook.",
-   "full": "My husband does most of the housework, and I cook.",
+   "sentence": "Mark is a student, and he ___ his homework at the library.",
+   "full": "Mark is a student, and he does his homework at the library.",
    "options": [
     {
      "text": "does",
      "right": true,
      "tag": null,
-     "ru": "Работа по дому — дело, а с делами говорят do: does the housework. После husband (he) — does.",
-     "en": "Housework is a job, and jobs go with do: does the housework. After husband (he), it is does."
+     "ru": "Do homework — сочетание целиком, а после he в Present Simple — does: he does his homework.",
+     "en": "Do homework is a fixed pair, and after he the present simple form is does: he does his homework."
     },
     {
      "text": "do",
      "right": false,
      "tag": "no-third-s",
-     "ru": "My husband — это he, а после he в Present Simple нужно does, а не do.",
-     "en": "My husband is he, and after he the present simple needs does, not do."
+     "ru": "После he в Present Simple нужно does, а не do: he does his homework.",
+     "en": "After he, the present simple needs does, not do: he does his homework."
     },
     {
      "text": "makes",
      "right": false,
      "tag": "make-for-do",
-     "ru": "«Делает работу по дому» — не make: housework — дело, и с ним do, does.",
-     "en": "«Делает работу по дому» is not make: housework is a job, so it takes do, does."
+     "ru": "«Делает уроки» тянет к make, но русское «делать» — это и make, и do. С уроками пара одна: do homework.",
+     "en": "«Делает уроки» pulls toward make, but Russian «делать» covers both. With homework the pair is do homework."
     }
    ],
    "translation_ru": null,
@@ -1365,15 +1365,15 @@
      "text": "makes",
      "right": false,
      "tag": "make-for-do",
-     "ru": "Housework — дело, а не результат: с ним do, Grandpa does the housework.",
-     "en": "Housework is a job, not a result: it takes do, Grandpa does the housework."
+     "ru": "С работой по дому пара do the housework, make тут не ставят: Grandpa does the housework.",
+     "en": "With housework the pair is do the housework, never make: Grandpa does the housework."
     },
     {
      "text": "does",
      "right": true,
      "tag": null,
-     "ru": "Дела по дому — do: does the housework. Grandpa — это he, поэтому does.",
-     "en": "Jobs at home take do: does the housework. Grandpa is he, so it is does."
+     "ru": "Do the housework — сочетание целиком. Grandpa — это he, поэтому does.",
+     "en": "Do the housework is a fixed pair. Grandpa is he, so it is does."
     },
     {
      "text": "do",
@@ -1391,29 +1391,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": true,
-   "sentence": "On Sundays Mum makes lunch, and Dad ___ the cleaning.",
-   "full": "On Sundays Mum makes lunch, and Dad does the cleaning.",
+   "sentence": "Before every party, Lena makes a cake and Vika ___ the cleaning.",
+   "full": "Before every party, Lena makes a cake and Vika does the cleaning.",
    "options": [
     {
      "text": "makes",
      "right": false,
      "tag": "make-for-do",
-     "ru": "Makes lunch верно: обед появляется в результате. Но уборка — дело, и с ней do: does the cleaning.",
-     "en": "Makes lunch is right: lunch is the result. But the cleaning is a job, so it takes do: does the cleaning."
+     "ru": "Makes a cake верно: make a cake — своя пара. Но у уборки пара другая: do the cleaning, Vika does.",
+     "en": "Makes a cake is right: make a cake is its own pair. But the cleaning has another: do the cleaning, Vika does."
     },
     {
      "text": "do",
      "right": false,
      "tag": "no-third-s",
-     "ru": "Dad — это he, а после he в Present Simple нужно does: Dad does the cleaning.",
-     "en": "Dad is he, and after he the present simple needs does: Dad does the cleaning."
+     "ru": "Vika — это she, а после she в Present Simple нужно does, а не do.",
+     "en": "Vika is she, and after she the present simple needs does, not do."
     },
     {
      "text": "does",
      "right": true,
      "tag": null,
-     "ru": "Mum makes lunch: обед — результат. А уборка — дело: Dad does the cleaning.",
-     "en": "Mum makes lunch: lunch is the result. The cleaning is a job: Dad does the cleaning."
+     "ru": "Подсказка карточки: make — когда что-то появляется (торт). Но do the cleaning просто запоминают целиком. После Vika — does.",
+     "en": "The card's hint: make is for something new (a cake). But do the cleaning is a pair to learn whole. After Vika it is does."
     }
    ],
    "translation_ru": null,
@@ -1438,8 +1438,8 @@
      "text": "makes",
      "right": false,
      "tag": "make-for-do",
-     "ru": "«Делает покупки» — не make: покупки — дело, и с ними do, does the shopping.",
-     "en": "«Делает покупки» is not make: the shopping is a job, so it takes do, does the shopping."
+     "ru": "«Делает покупки» тянет к make, но с покупками пара одна: do the shopping, she does the shopping.",
+     "en": "«Делает покупки» pulls toward make, but the pair is do the shopping: she does the shopping."
     },
     {
      "text": "does",
@@ -1464,8 +1464,8 @@
      "text": "doesn't make",
      "right": false,
      "tag": "make-for-do",
-     "ru": "«Не делает уроки» — всё равно do: уроки — дело, doesn't do his homework.",
-     "en": "«Не делает уроки» still takes do: homework is a task, doesn't do his homework."
+     "ru": "«Не делает уроки» — всё равно do: сочетание do homework, doesn't do his homework.",
+     "en": "«Не делает уроки» still takes do: the pair is do homework, doesn't do his homework."
     },
     {
      "text": "doesn't do",
@@ -1504,8 +1504,8 @@
      "text": "doesn't make",
      "right": false,
      "tag": "make-for-do",
-     "ru": "Покупки — дело, а не результат: не make, а do, doesn't do the shopping.",
-     "en": "The shopping is a job, not a result: not make but do, doesn't do the shopping."
+     "ru": "С покупками пара do the shopping, make тут не ставят: she doesn't do the shopping.",
+     "en": "The pair is do the shopping, never make: she doesn't do the shopping."
     },
     {
      "text": "doesn't do",
@@ -1523,8 +1523,8 @@
    "kind": "fill_gap",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "My roommate ___ the cleaning, and our kitchen is a disaster!",
-   "full": "My roommate doesn't do the cleaning, and our kitchen is a disaster!",
+   "sentence": "My roommate ___ the cleaning, and our kitchen is always dirty!",
+   "full": "My roommate doesn't do the cleaning, and our kitchen is always dirty!",
    "options": [
     {
      "text": "doesn't do",
@@ -1537,8 +1537,8 @@
      "text": "doesn't make",
      "right": false,
      "tag": "make-for-do",
-     "ru": "«Не делает уборку» — не make: уборка — дело, и с ней do.",
-     "en": "«Не делает уборку» is not make: the cleaning is a job, so it takes do."
+     "ru": "«Не делает уборку» — не make: сочетание do the cleaning, doesn't do the cleaning.",
+     "en": "«Не делает уборку» is not make: the pair is do the cleaning, doesn't do the cleaning."
     },
     {
      "text": "don't do",
@@ -1563,15 +1563,15 @@
      "text": "makes",
      "right": false,
      "tag": "make-for-do",
-     "ru": "Makes great videos верно: видео — результат. Но уроки — дело: she never does her homework.",
-     "en": "Makes great videos is right: the videos are a result. But homework is a task: she never does her homework."
+     "ru": "Makes great videos верно: make a video — своё сочетание. Но у уроков пара другая: she never does her homework.",
+     "en": "Makes great videos is right: make a video is its own pair. But homework has another: she never does her homework."
     },
     {
      "text": "does",
      "right": true,
      "tag": null,
-     "ru": "Видео — make, они результат, а уроки — do: she never does her homework, does после she.",
-     "en": "Videos are a result and take make, but homework takes do: she never does her homework, with does after she."
+     "ru": "Make a video и do homework — разные сочетания, их учат целиком. После she — does: she never does her homework.",
+     "en": "Make a video and do homework are different pairs to learn whole. After she it is does: she never does her homework."
     },
     {
      "text": "do",
