@@ -46,7 +46,7 @@
      "right": false,
      "tag": "an-other",
      "ru": "An other раздельно не пишут: an и other сливаются в одно слово, another doctor.",
-     "en": "An other is never two words: an and other join into one word, another doctor."
+     "en": "Another is never two words: an and other join into one word, another doctor."
     },
     {
      "text": "other",
@@ -59,8 +59,8 @@
      "text": "another",
      "right": true,
      "tag": null,
-     "ru": "Тебе нужен один врач вместо Орловой, а «другой» об одном — another: another doctor.",
-     "en": "You need one doctor instead of Dr Orlova, and a different one, about one person, is another doctor."
+     "ru": "Тебе нужен один другой врач вместо Орловой, а один другой врач — another doctor.",
+     "en": "You want one different doctor instead of Dr Orlova, and one different doctor is another doctor."
     }
    ],
    "translation_ru": null,
@@ -467,25 +467,25 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": true,
-   "sentence": "Как сказать: «Одни гости ушли домой, а другие хотят ещё кусок торта»?",
-   "full": "Some guests went home, but others want another piece of cake.",
+   "sentence": "Как сказать: «Аня и Олег ушли домой, а остальные хотят ещё по куску торта»?",
+   "full": "Anya and Oleg went home, but the others want another piece of cake.",
    "options": [
     {
-     "text": "Some guests went home, but other want another piece of cake.",
+     "text": "Anya and Oleg went home, but the other want another piece of cake.",
      "right": false,
      "tag": "other-for-others",
-     "ru": "После other сразу глагол want, существительного нет: нужно others, с -s.",
-     "en": "The verb want comes straight after other, with no noun, so it needs -s: others."
+     "ru": "Остальных гостей несколько, и глагол want во множественном: нужно the others, с -s. The other без существительного — один.",
+     "en": "The rest are several guests, with the plural verb want, so it is the others, with -s. With no noun after it, the other is one."
     },
     {
-     "text": "Some guests went home, but others want another piece of cake.",
+     "text": "Anya and Oleg went home, but the others want another piece of cake.",
      "right": true,
      "tag": null,
-     "ru": "«Другие» без существительного — others, а «ещё кусок», один, — another piece.",
-     "en": "«Другие» with no noun after it is others, and one more piece is another piece."
+     "ru": "Остальные гости — the others, с -s, а «ещё по куску», по одному, — another piece.",
+     "en": "The rest of the guests are the others, with -s, and one more piece is another piece."
     },
     {
-     "text": "Some guests went home, but others want other piece of cake.",
+     "text": "Anya and Oleg went home, but the others want other piece of cake.",
      "right": false,
      "tag": "other-for-another",
      "ru": "Piece — один кусок, и other без слова перед ним к нему не ставят: «ещё кусок» — another piece.",
@@ -665,29 +665,29 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Oh no, this bus is full.",
-   "full": "Let's wait for another one.",
+   "sentence": "Are all the kids here?",
+   "full": "Only half. The others are on another bus.",
    "options": [
     {
-     "text": "Let's wait for another one.",
+     "text": "Only half. The others are on another bus.",
      "right": true,
      "tag": null,
-     "ru": "Ещё один автобус, один, — another one: another пишут одним словом.",
-     "en": "One more bus is another one, and another is a single word."
+     "ru": "Остальные дети — the others, с -s, а «на другом автобусе», одном, — another bus, одним словом.",
+     "en": "The rest of the kids are the others, with -s, and a different bus, just one, is another bus, in one word."
     },
     {
-     "text": "Let's wait for an other one.",
+     "text": "Only half. The other are on another bus.",
+     "right": false,
+     "tag": "other-for-others",
+     "ru": "Остальных детей несколько, и глагол are во множественном, а the other без существительного — об одном. Нужно the others.",
+     "en": "The rest are several kids, with the plural verb are, but the other with no noun is about one. It needs the others."
+    },
+    {
+     "text": "Only half. The others are on an other bus.",
      "right": false,
      "tag": "an-other",
-     "ru": "An other двумя словами — ошибка: another всегда одно слово.",
-     "en": "An other in two words is wrong: another is always one word."
-    },
-    {
-     "text": "Let's wait for other one.",
-     "right": false,
-     "tag": "other-for-another",
-     "ru": "Other one без слова перед other не говорят. «Ещё один автобус» — another one.",
-     "en": "Other one with no word before other is wrong. One more bus is another one."
+     "ru": "An other раздельно не пишут: another bus — одно слово.",
+     "en": "An other is not two words: another bus is one word."
     }
    ],
    "translation_ru": null,
@@ -731,29 +731,29 @@
    "kind": "pick_reply",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Your Hulk is so good!",
-   "full": "Thanks! I watch other Hulk players on Twitch a lot.",
+   "sentence": "Is Kai playing with us tonight?",
+   "full": "Yes, but the others want to play other games.",
    "options": [
     {
-     "text": "Thanks! I watch others Hulk players on Twitch a lot.",
+     "text": "Yes, but the other want to play other games.",
      "right": false,
-     "tag": "others-before-noun",
-     "ru": "Other получает -s только без существительного после него (others). Перед Hulk players — other.",
-     "en": "Other takes -s only with no noun after it (others). With Hulk players after it, it is other."
+     "tag": "other-for-others",
+     "ru": "Остальных игроков несколько, и want после них во множественном: the others, с -s. The other без существительного — об одном.",
+     "en": "The rest are several players, and want is plural after them: the others, with -s. With no noun after it, the other is about one."
     },
     {
-     "text": "Thanks! I watch another Hulk players on Twitch a lot.",
+     "text": "Yes, but the others want to play another games.",
      "right": false,
      "tag": "another-with-plural",
-     "ru": "Another Hulk player — это один игрок. «Других игроков», во множественном, — other Hulk players.",
-     "en": "Another Hulk player is one player. «Других игроков», in the plural, is other Hulk players."
+     "ru": "Прямо перед множественным games another не ставят: в нём an, «один». «Другие игры» — other games.",
+     "en": "Another does not go straight before plural games: it holds an, «один». «Другие игры» is other games."
     },
     {
-     "text": "Thanks! I watch other Hulk players on Twitch a lot.",
+     "text": "Yes, but the others want to play other games.",
      "right": true,
      "tag": null,
-     "ru": "Players — множественное, и «других игроков» — other Hulk players, без -s у other.",
-     "en": "Players is plural, so «других игроков» is other Hulk players, with no -s on other."
+     "ru": "Остальные из команды — the others, с -s, а «в другие игры» — other games, без -s у other.",
+     "en": "The rest of the team are the others, with -s, and «другие игры» is other games, with no -s on other."
     }
    ],
    "translation_ru": null,
@@ -764,29 +764,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «По воскресеньям мы ходим в парк с другими семьями»?",
-   "full": "On Sundays, we go to the park with other families.",
+   "sentence": "Как сказать: «Два моих брата живут здесь, а остальные — в других городах»?",
+   "full": "Two of my brothers live here, and the others live in other cities.",
    "options": [
     {
-     "text": "On Sundays, we go to the park with other families.",
+     "text": "Two of my brothers live here, and the others live in other cities.",
      "right": true,
      "tag": null,
-     "ru": "Families — множественное число, и «с другими семьями» — with other families, без -s у other.",
-     "en": "Families is plural, so «с другими семьями» is with other families, with no -s on other."
+     "ru": "Остальные братья — the others, с -s. А перед cities «других» — other, без -s.",
+     "en": "The rest of my brothers are the others, with -s. Before cities, «других» is other, with no -s."
     },
     {
-     "text": "On Sundays, we go to the park with others families.",
+     "text": "Two of my brothers live here, and the other live in other cities.",
+     "right": false,
+     "tag": "other-for-others",
+     "ru": "The other без существительного — это один, а остальных братьев несколько и глагол live во множественном: the others.",
+     "en": "With no noun after it, the other is one person, but the rest are several, with the plural verb live: the others."
+    },
+    {
+     "text": "Two of my brothers live here, and the others live in others cities.",
      "right": false,
      "tag": "others-before-noun",
-     "ru": "«Другими» во множественном тянет к -s, но перед families other остаётся без -s.",
-     "en": "Plural «другими» pulls toward -s, but other before families stays without -s."
-    },
-    {
-     "text": "On Sundays, we go to the park with another families.",
-     "right": false,
-     "tag": "another-with-plural",
-     "ru": "В another есть an, «один», поэтому прямо перед families его не ставят. Нужно other families.",
-     "en": "Another holds an, «один», so it does not go straight before plural families. It is other families."
+     "ru": "Перед cities other не получает -s: other cities. С -s бывает the others без существительного.",
+     "en": "Before cities, other takes no -s: other cities. The -s goes on others only with no noun after it."
     }
    ],
    "translation_ru": null,
@@ -976,8 +976,8 @@
      "text": "Behind of Dima and in front of Sveta.",
      "right": false,
      "tag": "behind-of",
-     "ru": "После behind of не ставят: behind Dima. Of нужен только после in front.",
-     "en": "There is no of after behind: behind Dima. Only in front takes of."
+     "ru": "После behind of не ставят: behind Dima. Of нужен после in front, а после behind его нет.",
+     "en": "There is no of after behind: behind Dima. In front takes of, but behind does not."
     },
     {
      "text": "Behind Dima and in front Sveta.",
@@ -1061,29 +1061,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «На этом фото я стою перед мамой, а папа за ней»?",
-   "full": "In this photo, I'm in front of my mum, and my dad is behind her.",
+   "sentence": "Как сказать: «Ты на этом фото за мамой? Я вижу только твою руку перед её лицом»?",
+   "full": "Are you behind your mum in this photo? I can only see your hand in front of her face.",
    "options": [
     {
-     "text": "In this photo, I'm in front of my mum, and my dad is behind her.",
+     "text": "Are you behind your mum in this photo? I can only see your hand in front of her face.",
      "right": true,
      "tag": null,
-     "ru": "«Перед мамой» — in front of my mum, с of, а «за ней» — behind her, без of.",
-     "en": "«Перед мамой» is in front of my mum, with of, and «за ней» is behind her, with no of."
+     "ru": "«За мамой» — behind your mum, без of. «Перед её лицом» — in front of her face, с of.",
+     "en": "«За мамой» is behind your mum, with no of. «Перед её лицом» is in front of her face, with of."
     },
     {
-     "text": "In this photo, I'm in front my mum, and my dad is behind her.",
+     "text": "Are you behind your mum in this photo? I can only see your hand in front her face.",
      "right": false,
      "tag": "in-front-without-of",
-     "ru": "Of после in front пропал: «перед мамой» — in front of my mum.",
-     "en": "The of after in front is gone: «перед мамой» is in front of my mum."
+     "ru": "Of после in front пропал: «перед её лицом» — in front of her face.",
+     "en": "The of after in front is gone: «перед её лицом» is in front of her face."
     },
     {
-     "text": "In this photo, I'm in front of my mum, and my dad is behind of her.",
+     "text": "Are you behind of your mum in this photo? I can only see your hand in front of her face.",
      "right": false,
      "tag": "behind-of",
-     "ru": "«Позади неё» тянет к of, но после behind of не ставят: behind her.",
-     "en": "Russian «позади неё» pulls toward of, but behind takes no of: behind her."
+     "ru": "«Позади мамы» тянет к of, но после behind of не ставят: behind your mum.",
+     "en": "Russian «позади мамы» pulls toward of, but behind takes no of: behind your mum."
     }
    ],
    "translation_ru": null,
@@ -1094,33 +1094,33 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «У бабушки перед домом цветы, а за ним яблони»?",
-   "full": "My grandma has flowers in front of her house and apple trees behind it.",
+   "sentence": "Как сказать: «Перед нашими воротами стоит большой фургон, поэтому я припарковался за банком»?",
+   "full": "A big van is in front of our gate, so I parked behind the bank.",
    "options": [
     {
-     "text": "My grandma has flowers before her house and apple trees behind it.",
+     "text": "A big van is before our gate, so I parked behind the bank.",
      "right": false,
      "tag": "before-for-in-front-of",
-     "ru": "О месте цветов before не говорят: «перед домом» — in front of her house.",
-     "en": "Before does not give the place of flowers: «перед домом» is in front of her house."
+     "ru": "«Перед воротами» здесь — место фургона, а не время, поэтому before не подходит: in front of our gate.",
+     "en": "«Перед воротами» is the van's place here, not a time, so before does not fit: in front of our gate."
     },
     {
-     "text": "My grandma has flowers in front of her house and apple trees behind of it.",
+     "text": "A big van is in front of our gate, so I parked behind of the bank.",
      "right": false,
      "tag": "behind-of",
-     "ru": "«За ним» по-английски без of: яблони растут behind it.",
-     "en": "«За ним» in English has no of: the apple trees are behind it."
+     "ru": "После behind of лишний: «за банком» — просто behind the bank.",
+     "en": "Of has no place after behind: I parked behind the bank."
     },
     {
-     "text": "My grandma has flowers in front of her house and apple trees behind it.",
+     "text": "A big van is in front of our gate, so I parked behind the bank.",
      "right": true,
      "tag": null,
-     "ru": "Цветы растут «перед домом» — это их место: in front of her house. «За ним» — behind it, без of.",
-     "en": "The flowers grow outside her house, so their place is in front of her house. «За ним» is behind it, with no of."
+     "ru": "Место фургона «перед воротами» — in front of our gate, с of. «За банком» — behind the bank, без of.",
+     "en": "The van's place, «перед воротами», is in front of our gate, with of. «За банком» is behind the bank, with no of."
     }
    ],
    "translation_ru": null,
-   "gloss": null
+   "gloss": "van — фургон"
   },
   {
    "theme": "a2-place-prepositions-2",
@@ -1128,28 +1128,28 @@
    "interest": "tech",
    "contrast": false,
    "sentence": "Why is my face so dark on the call?",
-   "full": "The window is behind you. Sit in front of it.",
+   "full": "The window is behind you. Put a lamp in front of you.",
    "options": [
     {
-     "text": "The window is behind of you. Sit in front of it.",
+     "text": "The window is behind of you. Put a lamp in front of you.",
      "right": false,
      "tag": "behind-of",
      "ru": "Behind of you — ошибка: после behind of не ставят, просто behind you.",
      "en": "Behind of you is wrong: behind takes no of, so it is just behind you."
     },
     {
-     "text": "The window is behind you. Sit in front of it.",
+     "text": "The window is behind you. Put a lamp in front of you.",
      "right": true,
      "tag": null,
-     "ru": "Окно «за тобой» — behind you, без of. «Перед ним» — in front of it, с of.",
-     "en": "The window is «за тобой», behind you, with no of. «Перед ним» is in front of it, with of."
+     "ru": "Окно «за тобой» — behind you, без of. Лампа нужна «перед тобой» — in front of you, с of.",
+     "en": "The window is «за тобой», behind you, with no of. The lamp goes «перед тобой», in front of you, with of."
     },
     {
-     "text": "The window is behind you. Sit in front it.",
+     "text": "The window is behind you. Put a lamp in front you.",
      "right": false,
      "tag": "in-front-without-of",
-     "ru": "In front it без of — ошибка: «перед ним» — in front of it.",
-     "en": "In front it, without of, is wrong: «перед ним» is in front of it."
+     "ru": "In front you без of — ошибка: «перед тобой» — in front of you.",
+     "en": "In front you, without of, is wrong: «перед тобой» is in front of you."
     }
    ],
    "translation_ru": null,
@@ -1398,8 +1398,8 @@
      "text": "Their Loki is behind of the wall, and Hela is in front of it.",
      "right": false,
      "tag": "behind-of",
-     "ru": "После behind of не ставят: behind the wall. Of есть только у in front of.",
-     "en": "No of after behind: behind the wall. Only in front of has of."
+     "ru": "После behind of не ставят: behind the wall. Of нужен после in front, а после behind его нет.",
+     "en": "No of after behind: behind the wall. In front takes of, but behind does not."
     },
     {
      "text": "Their Loki is behind the wall, and Hela is in front it.",
@@ -1457,29 +1457,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Подарки лежат перед ёлкой, а кот прячется за ней»?",
-   "full": "The presents are in front of the Christmas tree, and the cat is hiding behind it.",
+   "sentence": "Как сказать: «Посмотри за ёлкой! И ещё один подарок лежит перед дверью»?",
+   "full": "Look behind the Christmas tree! And there's another present in front of the door.",
    "options": [
     {
-     "text": "The presents are in front of the Christmas tree, and the cat is hiding behind it.",
+     "text": "Look behind the Christmas tree! And there's another present in front of the door.",
      "right": true,
      "tag": null,
-     "ru": "Место подарков, «перед ёлкой», — in front of the Christmas tree, с of. «За ней» — behind it, без of.",
-     "en": "The presents' place, «перед ёлкой», is in front of the Christmas tree, with of. «За ней» is behind it, with no of."
+     "ru": "«За ёлкой» — behind the Christmas tree, без of. Место подарка «перед дверью» — in front of the door, с of.",
+     "en": "«За ёлкой» is behind the Christmas tree, with no of. The present's place, «перед дверью», is in front of the door, with of."
     },
     {
-     "text": "The presents are before the Christmas tree, and the cat is hiding behind it.",
+     "text": "Look behind the Christmas tree! And there's another present before the door.",
      "right": false,
      "tag": "before-for-in-front-of",
-     "ru": "Before не говорит о месте подарков: «перед ёлкой» — in front of the Christmas tree.",
-     "en": "Before does not give the place of the presents: «перед ёлкой» is in front of the Christmas tree."
+     "ru": "О месте подарка у двери before не говорят: «перед дверью» — in front of the door.",
+     "en": "For a present by the door, «перед дверью» is in front of the door, not before."
     },
     {
-     "text": "The presents are in front of the Christmas tree, and the cat is hiding behind of it.",
+     "text": "Look behind of the Christmas tree! And there's another present in front of the door.",
      "right": false,
      "tag": "behind-of",
-     "ru": "Of после behind — ошибка: кот прячется просто behind it.",
-     "en": "Of after behind is wrong: the cat is just hiding behind it."
+     "ru": "Of после behind — ошибка: просто behind the Christmas tree.",
+     "en": "Of after behind is wrong: just behind the Christmas tree."
     }
    ],
    "translation_ru": null,
@@ -1556,33 +1556,33 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Гараж у нас за домом, но машина всегда стоит перед ним»?",
-   "full": "Our garage is behind the house, but the car is always in front of it.",
+   "sentence": "Как сказать: «За телевизором пульта нет. Посмотри на столике перед диваном»?",
+   "full": "The remote isn't behind the TV. Can you check the little table in front of the sofa?",
    "options": [
     {
-     "text": "Our garage is behind the house, but the car is always in front of it.",
+     "text": "The remote isn't behind the TV. Can you check the little table in front of the sofa?",
      "right": true,
      "tag": null,
-     "ru": "«За домом» — behind the house, без of. Место машины, «перед ним», — in front of it.",
-     "en": "«За домом» is behind the house, with no of. The car's place, «перед ним», is in front of it."
+     "ru": "«За телевизором» — behind the TV, без of. Столик стоит «перед диваном» — in front of the sofa, с of.",
+     "en": "«За телевизором» is behind the TV, with no of. The table's place, «перед диваном», is in front of the sofa, with of."
     },
     {
-     "text": "Our garage is behind of the house, but the car is always in front of it.",
+     "text": "The remote isn't behind of the TV. Can you check the little table in front of the sofa?",
      "right": false,
      "tag": "behind-of",
-     "ru": "После behind of не ставят: behind the house.",
-     "en": "There is no of after behind: behind the house."
+     "ru": "После behind of не ставят: behind the TV.",
+     "en": "There is no of after behind: behind the TV."
     },
     {
-     "text": "Our garage is behind the house, but the car is always before it.",
+     "text": "The remote isn't behind the TV. Can you check the little table before the sofa?",
      "right": false,
      "tag": "before-for-in-front-of",
-     "ru": "Для места, где стоит машина, «перед» — in front of, а не before.",
-     "en": "For the place of a car, «перед» is in front of, not before."
+     "ru": "Before не говорит о месте столика: «перед диваном» — in front of the sofa.",
+     "en": "Before does not give the place of a table: «перед диваном» is in front of the sofa."
     }
    ],
    "translation_ru": null,
-   "gloss": null
+   "gloss": "remote — пульт"
   }
  ],
  "placement": []
