@@ -52,8 +52,8 @@
      "text": "isn't it",
      "right": false,
      "tag": "isnt-it-everywhere",
-     "ru": "Isn't it в стандартном английском не ставят после любого предложения. Здесь глагол works (does) и подлежащее your sister (she): doesn't she.",
-     "en": "Standard English does not put isn't it after any sentence. Here the verb is works (does) and the subject is your sister (she): doesn't she."
+     "ru": "В стандартном английском isn't it ставят не после любого предложения, а только после it is. Здесь works (does) и your sister (she): doesn't she.",
+     "en": "Standard English puts isn't it only after a sentence with it is. Here the verb is works (does) and the subject is your sister (she): doesn't she."
     },
     {
      "text": "doesn't she",
@@ -118,8 +118,8 @@
      "text": "isn't it",
      "right": false,
      "tag": "isnt-it-everywhere",
-     "ru": "Isn't it не подходит к любому предложению: он нужен после is. А концерт уже прошёл, и в предложении was: wasn't it.",
-     "en": "In standard English, isn't it does not fit every sentence: it goes after is. The concert is over and the sentence has was: wasn't it."
+     "ru": "В стандартном английском isn't it ставят только после предложения с it is. А концерт уже прошёл, и в предложении was: wasn't it.",
+     "en": "In standard English, isn't it fits only after a sentence with it is. The concert is over and the sentence has was: wasn't it."
     },
     {
      "text": "wasn't it",
@@ -330,15 +330,15 @@
      "text": "Your neighbours aren't moving, isn't it?",
      "right": false,
      "tag": "isnt-it-everywhere",
-     "ru": "В стандартном английском isn't it не заменяет «правда?» после любого предложения. Здесь aren't и they: are they.",
-     "en": "In standard English, isn't it does not stand for «правда?» after any sentence. Here the sentence has aren't and they: are they."
+     "ru": "В стандартном английском isn't it заменяет «правда?» только после предложения с it is. Здесь aren't и they: are they.",
+     "en": "In standard English, isn't it stands for «правда?» only after a sentence with it is. Here the sentence has aren't and they: are they."
     },
     {
      "text": "Your neighbours aren't moving, are they?",
      "right": true,
      "tag": null,
      "ru": "Aren't moving — отрицание с are, поэтому хвостик are they, без not. Соседи — they.",
-     "en": "Aren't moving is negative with are, so the tag is are they, with no not. Your neighbours are they."
+     "en": "Aren't moving is negative with are, so the tag is are they, with no not and with they for your neighbours."
     }
    ],
    "translation_ru": null,
@@ -386,18 +386,11 @@
    "full": "What about Nina? She doesn't live far from us, does she?",
    "options": [
     {
-     "text": "What about Nina? She doesn't live far from us, is she?",
-     "right": false,
-     "tag": "tag-wrong-helper",
-     "ru": "В предложении does (doesn't live), а не is. Хвостик повторяет does: does she.",
-     "en": "The sentence has does (doesn't live), not is. The tag repeats does: does she."
-    },
-    {
-     "text": "What about Nina? She doesn't live far from us, doesn't she?",
-     "right": false,
-     "tag": "tag-same-negative",
-     "ru": "После отрицания doesn't live хвостик идёт без not: does she. Двойное «не», как в «не живёт, не так ли?», в английском не ставят.",
-     "en": "After the negative doesn't live, the tag is positive: does she. English does not repeat the not as in «не живёт, не так ли?»."
+     "text": "What about Nina? She doesn't live far from us, does she?",
+     "right": true,
+     "tag": null,
+     "ru": "Doesn't live — отрицание с does, поэтому хвостик does she, без not.",
+     "en": "Doesn't live is negative with does, so the tag is does she, with no not."
     },
     {
      "text": "What about Nina? She doesn't live far from us, isn't it?",
@@ -407,11 +400,11 @@
      "en": "The tag is not always isn't it: in standard English it takes the verb and the subject of the sentence. Here doesn't and she give does she."
     },
     {
-     "text": "What about Nina? She doesn't live far from us, does she?",
-     "right": true,
-     "tag": null,
-     "ru": "Doesn't live — отрицание с does, поэтому хвостик does she, без not.",
-     "en": "Doesn't live is negative with does, so the tag is does she, with no not."
+     "text": "What about Nina? She doesn't live far from us, is she?",
+     "right": false,
+     "tag": "tag-wrong-helper",
+     "ru": "В предложении does (doesn't live), а не is. Хвостик повторяет does: does she.",
+     "en": "The sentence has does (doesn't live), not is. The tag repeats does: does she."
     }
    ],
    "translation_ru": null,
@@ -429,8 +422,8 @@
      "text": "isn't it",
      "right": false,
      "tag": "isnt-it-everywhere",
-     "ru": "В стандартном английском isn't it подходит не к любому предложению: в этом нет is. Здесь didn't и Ilya (he): did he.",
-     "en": "In standard English, isn't it does not fit every sentence: this one has no is. It has didn't and Ilya (he): did he."
+     "ru": "В стандартном английском isn't it подходит только к предложению с it is, а в этом его нет. Здесь didn't и Ilya (he): did he.",
+     "en": "In standard English, isn't it fits only a sentence with it is, and this one has none. It has didn't and Ilya (he): did he."
     },
     {
      "text": "was he",
@@ -503,14 +496,14 @@
      "right": true,
      "tag": null,
      "ru": "В предложении is, и оно утвердительное. Доктор Иванова — she, поэтому isn't she.",
-     "en": "The sentence has is and is positive. Dr Ivanova is she, so the tag is isn't she."
+     "en": "The sentence has is and is positive. With she for Dr Ivanova, the tag is isn't she."
     },
     {
      "text": "isn't it",
      "right": false,
      "tag": "isnt-it-everywhere",
      "ru": "Is здесь верный, но isn't it — не хвостик на все случаи. В стандартном английском местоимение берут из предложения: Dr Ivanova — she.",
-     "en": "Is is right, but isn't it is not a tag for every case. In standard English the tag has a pronoun for the subject: Dr Ivanova is she."
+     "en": "Is is right, but isn't it is not a tag for every case. In standard English the tag has a pronoun for the subject, and for Dr Ivanova that is she."
     }
    ],
    "translation_ru": null,
@@ -525,13 +518,6 @@
    "full": "The test results won't be ready until Monday, will they?",
    "options": [
     {
-     "text": "The test results won't be ready until Monday, will they?",
-     "right": true,
-     "tag": null,
-     "ru": "Won't be — отрицание с will, поэтому хвостик will they, без not. Результаты — they.",
-     "en": "Won't be is negative with will, so the tag is will they, with no not. The test results are they."
-    },
-    {
      "text": "The test results won't be ready until Monday, are they?",
      "right": false,
      "tag": "tag-wrong-helper",
@@ -544,6 +530,13 @@
      "tag": "tag-same-negative",
      "ru": "Not уже есть в won't be, поэтому в хвостике его нет: will they. Русское «не так ли?» тянет ко второму «не».",
      "en": "The not is already in won't be, so the tag has none: will they. Russian «не так ли?» pulls toward a second not."
+    },
+    {
+     "text": "The test results won't be ready until Monday, will they?",
+     "right": true,
+     "tag": null,
+     "ru": "Won't be — отрицание с will, поэтому хвостик will they, без not. Результаты — they.",
+     "en": "Won't be is negative with will, so the tag is will they, with no not and with they for the test results."
     }
    ],
    "translation_ru": null,
@@ -561,8 +554,8 @@
      "text": "isn't it",
      "right": false,
      "tag": "isnt-it-everywhere",
-     "ru": "Isn't it ставят после предложения с is, а не после любого. Здесь can't и Mr Brown (he), поэтому can he.",
-     "en": "In standard English, isn't it follows a sentence with is, not just any sentence. Here we have can't and Mr Brown (he), so can he."
+     "ru": "В стандартном английском isn't it ставят только после предложения с it is. Здесь can't и Mr Brown (he), поэтому can he.",
+     "en": "In standard English, isn't it goes only after a sentence with it is. Here we have can't and Mr Brown (he), so can he."
     },
     {
      "text": "can't he",
@@ -583,7 +576,7 @@
      "right": true,
      "tag": null,
      "ru": "Can't see — отрицание с can, поэтому хвостик can he, без not. Мистер Браун — he.",
-     "en": "Can't see is negative with can, so the tag is can he, with no not. Mr Brown is he."
+     "en": "Can't see is negative with can, so the tag is can he, with no not and with he for Mr Brown."
     }
    ],
    "translation_ru": null,
@@ -598,6 +591,13 @@
    "full": "Thank you! You'll let me know by email, won't you?",
    "options": [
     {
+     "text": "Thank you! You'll let me know by email, won't you?",
+     "right": true,
+     "tag": null,
+     "ru": "You'll — это you will. Предложение утвердительное, поэтому хвостик с not: won't you.",
+     "en": "You'll is you will. The sentence is positive, so the tag has not: won't you."
+    },
+    {
      "text": "Thank you! You'll let me know by email, isn't it?",
      "right": false,
      "tag": "isnt-it-everywhere",
@@ -610,13 +610,6 @@
      "tag": "tag-wrong-helper",
      "ru": "Помощник в предложении will (you'll let), а не do. Хвостик повторяет will: won't you.",
      "en": "The helping verb in the sentence is will (you'll let), not do. The tag repeats will: won't you."
-    },
-    {
-     "text": "Thank you! You'll let me know by email, won't you?",
-     "right": true,
-     "tag": null,
-     "ru": "You'll — это you will. Предложение утвердительное, поэтому хвостик с not: won't you.",
-     "en": "You'll is you will. The sentence is positive, so the tag has not: won't you."
     }
    ],
    "translation_ru": null,
@@ -648,8 +641,8 @@
      "text": "isn't it",
      "right": false,
      "tag": "isnt-it-everywhere",
-     "ru": "После такого предложения isn't it в стандартном английском не ставят: в нём нет is. Saw идёт с did, поэтому didn't you.",
-     "en": "In standard English, isn't it cannot follow this sentence: it has no is. Saw goes with did, so didn't you."
+     "ru": "После такого предложения isn't it в стандартном английском не ставят: в нём нет it is. Saw идёт с did, поэтому didn't you.",
+     "en": "In standard English, isn't it cannot follow this sentence: it has no it is. Saw goes with did, so didn't you."
     }
    ],
    "translation_ru": null,
@@ -660,36 +653,29 @@
    "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Sorry, I'm going to be a bit late!",
-   "full": "No problem. You haven't left home yet, have you?",
+   "sentence": "We're already at the café. Where are you?",
+   "full": "Two minutes away! I'm not late, am I?",
    "options": [
     {
-     "text": "No problem. You haven't left home yet, isn't it?",
+     "text": "Two minutes away! I'm not late, isn't it?",
      "right": false,
      "tag": "isnt-it-everywhere",
-     "ru": "Isn't it — не готовый ответ на любое «да?». В стандартном английском хвостик строят из haven't и you: have you.",
-     "en": "Isn't it is not a ready tag for any «да?». In standard English the tag comes from haven't and you: have you."
+     "ru": "Isn't it — не готовый перевод для любого «да?». В стандартном английском он стоит только после предложения с it is, а здесь I'm not: am I.",
+     "en": "Isn't it is not a ready tag for every «да?». In standard English it fits only after a sentence with it is; here I'm not gives am I."
     },
     {
-     "text": "No problem. You haven't left home yet, do you?",
+     "text": "Two minutes away! I'm not late, do I?",
      "right": false,
      "tag": "tag-wrong-helper",
-     "ru": "Have здесь — помощник Present Perfect (haven't left), do его не заменяет: have you.",
-     "en": "Have is the helping verb of the present perfect here (haven't left), and do cannot replace it: have you."
+     "ru": "В I'm not late глагол be (am), а не do. Хвостик повторяет am: am I.",
+     "en": "I'm not late has be (am), not do. The tag repeats am: am I."
     },
     {
-     "text": "No problem. You haven't left home yet, haven't you?",
-     "right": false,
-     "tag": "tag-same-negative",
-     "ru": "В haven't left уже есть not, поэтому хвостик идёт без него: have you, хотя по-русски «не так ли?».",
-     "en": "Haven't left already has the not, so the tag goes without it: have you, even where Russian says «не так ли?»."
-    },
-    {
-     "text": "No problem. You haven't left home yet, have you?",
+     "text": "Two minutes away! I'm not late, am I?",
      "right": true,
      "tag": null,
-     "ru": "Haven't left — отрицание в Present Perfect, хвостик без not: have you.",
-     "en": "Haven't left is a negative in the present perfect, so the tag has no not: have you."
+     "ru": "I'm not late — отрицание с am, поэтому хвостик am I, без not.",
+     "en": "I'm not late is negative with am, so the tag is am I, with no not."
     }
    ],
    "translation_ru": null,
@@ -704,13 +690,6 @@
    "full": "You can play Magneto, can't you? We still don't have a tank.",
    "options": [
     {
-     "text": "can't you",
-     "right": true,
-     "tag": null,
-     "ru": "В предложении can, и оно утвердительное, поэтому can't you.",
-     "en": "The sentence has can and is positive, so the tag is can't you."
-    },
-    {
      "text": "don't you",
      "right": false,
      "tag": "tag-wrong-helper",
@@ -718,11 +697,18 @@
      "en": "The helping verb here is can, and do does not replace it: the tag repeats can, so can't you."
     },
     {
+     "text": "can't you",
+     "right": true,
+     "tag": null,
+     "ru": "В предложении can, и оно утвердительное, поэтому can't you.",
+     "en": "The sentence has can and is positive, so the tag is can't you."
+    },
+    {
      "text": "isn't it",
      "right": false,
      "tag": "isnt-it-everywhere",
-     "ru": "В стандартном английском isn't it нужен только после предложения с is. Здесь can, поэтому can't you.",
-     "en": "In standard English, isn't it goes only after a sentence with is. This one has can, so can't you."
+     "ru": "В стандартном английском isn't it нужен только после предложения с it is. Здесь can, поэтому can't you.",
+     "en": "In standard English, isn't it goes only after a sentence with it is. This one has can, so can't you."
     }
    ],
    "translation_ru": null,
@@ -754,7 +740,7 @@
      "text": "We didn't lose because I picked Hulk, isn't it?",
      "right": false,
      "tag": "isnt-it-everywhere",
-     "ru": "Isn't it в стандартном английском не ставят после любого предложения. Хвостик строят из didn't и we: did we.",
+     "ru": "Isn't it в стандартном английском ставят не после любого предложения. Хвостик строят из didn't и we: did we.",
      "en": "Standard English does not put isn't it after every sentence. The tag comes from didn't and we: did we."
     },
     {
@@ -777,20 +763,6 @@
    "full": "Artem doesn't play jungle, does he? Then I'll take it.",
    "options": [
     {
-     "text": "is he",
-     "right": false,
-     "tag": "tag-wrong-helper",
-     "ru": "Is he подходит к предложению с is, например He isn't here. А здесь doesn't play: does he.",
-     "en": "Is he fits a sentence with is, such as He isn't here. This one has doesn't play: does he."
-    },
-    {
-     "text": "doesn't he",
-     "right": false,
-     "tag": "tag-same-negative",
-     "ru": "Одного not достаточно: оно уже есть в doesn't play, поэтому хвостик does he, хоть в «не так ли?» и есть «не».",
-     "en": "One not is enough: doesn't play already has it, so the tag is does he, though «не так ли?» has «не»."
-    },
-    {
      "text": "does he",
      "right": true,
      "tag": null,
@@ -801,8 +773,15 @@
      "text": "isn't it",
      "right": false,
      "tag": "isnt-it-everywhere",
-     "ru": "Isn't it — не хвостик для любого случая: в стандартном английском он идёт после предложения с is, а здесь doesn't: does he.",
-     "en": "Isn't it is not a tag for every case: in standard English it follows a sentence with is, and here we have doesn't: does he."
+     "ru": "Isn't it — не хвостик на все случаи: в стандартном английском он идёт только после предложения с it is, а здесь doesn't: does he.",
+     "en": "Isn't it is not a tag for every case: in standard English it goes only after a sentence with it is, and here we have doesn't: does he."
+    },
+    {
+     "text": "is he",
+     "right": false,
+     "tag": "tag-wrong-helper",
+     "ru": "Is he подходит к предложению с is, например He isn't here. А здесь doesn't play: does he.",
+     "en": "Is he fits a sentence with is, such as He isn't here. This one has doesn't play: does he."
     }
    ],
    "translation_ru": null,
@@ -817,18 +796,11 @@
    "full": "Yeah! Our Reinhardt saved us at the end, didn't he?",
    "options": [
     {
-     "text": "Yeah! Our Reinhardt saved us at the end, didn't he?",
-     "right": true,
-     "tag": null,
-     "ru": "Saved — Past Simple, помощник did. Предложение утвердительное: didn't he. Райнхардт — he.",
-     "en": "Saved is the past simple, with the helping verb did. The sentence is positive: didn't he, with he for Reinhardt."
-    },
-    {
      "text": "Yeah! Our Reinhardt saved us at the end, isn't it?",
      "right": false,
      "tag": "isnt-it-everywhere",
-     "ru": "В стандартном английском isn't it ставят только после is. Здесь saved (did) и Reinhardt (he): didn't he.",
-     "en": "In standard English, isn't it comes only after a sentence with is. Here saved (did) and Reinhardt (he) give didn't he."
+     "ru": "В стандартном английском isn't it ставят только после предложения с it is. Здесь saved (did) и Reinhardt (he): didn't he.",
+     "en": "In standard English, isn't it comes only after a sentence with it is. Here saved (did) and Reinhardt (he) give didn't he."
     },
     {
      "text": "Yeah! Our Reinhardt saved us at the end, wasn't he?",
@@ -836,6 +808,13 @@
      "tag": "tag-wrong-helper",
      "ru": "Saved — обычный глагол в прошедшем, was в предложении нет. Его помощник did: didn't he.",
      "en": "Saved is an ordinary past verb, and there is no was in the sentence. Its helping verb is did: didn't he."
+    },
+    {
+     "text": "Yeah! Our Reinhardt saved us at the end, didn't he?",
+     "right": true,
+     "tag": null,
+     "ru": "Saved — Past Simple, помощник did. Предложение утвердительное: didn't he. Райнхардт — he.",
+     "en": "Saved is the past simple, with the helping verb did. The sentence is positive: didn't he, with he for Reinhardt."
     }
    ],
    "translation_ru": null,
@@ -1029,11 +1008,11 @@
      "en": "A short answer takes the helper of its question. Haven't you packed? has have, so: No, I haven't, not don't."
     },
     {
-     "text": "Yes, I've only just got home.",
-     "right": false,
-     "tag": "yes-agrees-with-negative",
-     "ru": "Yes здесь значит «вещи собраны», а они не собраны. Русское «да» соглашается с «не», а английское yes говорит о факте.",
-     "en": "Here yes means «I have packed», but you have not. Russian «да» can agree with «не», but English yes speaks about the fact."
+     "text": "No, I haven't. I've only just got home.",
+     "right": true,
+     "tag": null,
+     "ru": "Вещи ещё не собраны, по фактам это «нет»: No, I haven't, с have из вопроса.",
+     "en": "Your bag is not packed: you have only just got home. By the facts that is no: No, I haven't."
     },
     {
      "text": "Yes, I haven't. I've only just got home.",
@@ -1041,13 +1020,6 @@
      "tag": "yes-with-negative-verb",
      "ru": "По-русски можно «Да, ещё нет», но Yes, I haven't в английском неверно: yes идёт с утвердительным глаголом. Нужно No, I haven't.",
      "en": "Russian can say «Да, ещё нет», but Yes, I haven't is wrong here: yes goes with a positive verb. It must be No, I haven't."
-    },
-    {
-     "text": "No, I haven't. I've only just got home.",
-     "right": true,
-     "tag": null,
-     "ru": "Вещи ещё не собраны, по фактам это «нет»: No, I haven't, с have из вопроса.",
-     "en": "Your bag is not packed: you have only just got home. By the facts that is no: No, I haven't."
     }
    ],
    "translation_ru": null,
@@ -1069,13 +1041,6 @@
      "en": "Yes to Aren't you tired? means «I am tired», but the night was quiet. Russian «да» agrees with «не» here; English yes cannot."
     },
     {
-     "text": "No, I'm not. It was a really quiet night.",
-     "right": true,
-     "tag": null,
-     "ru": "Ночь была спокойная, усталости нет. По фактам это «нет»: No, I'm not, с be, как в Aren't you.",
-     "en": "The night was quiet, so you are not tired. By the facts that is no: No, I'm not, with be as in Aren't you...?"
-    },
-    {
      "text": "No, I don't. It was a really quiet night.",
      "right": false,
      "tag": "negative-answer-wrong-helper",
@@ -1088,6 +1053,13 @@
      "tag": "yes-with-negative-verb",
      "ru": "Yes, I'm not повторяет русское «Да, не устал». В коротком ответе на Aren't you…? yes бывает только с утвердительным глаголом.",
      "en": "Yes, I'm not copies Russian «Да, не устал». In a short answer to Aren't you...?, yes comes only with a positive verb."
+    },
+    {
+     "text": "No, I'm not. It was a really quiet night.",
+     "right": true,
+     "tag": null,
+     "ru": "Ночь была спокойная, усталости нет. По фактам это «нет»: No, I'm not, с be, как в Aren't you.",
+     "en": "The night was quiet, so you are not tired. By the facts that is no: No, I'm not, with be as in Aren't you...?"
     }
    ],
    "translation_ru": null,
@@ -1317,29 +1289,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "\"Doesn't your daughter love horses?\" \"___. She goes riding every Saturday.\"",
-   "full": "\"Doesn't your daughter love horses?\" \"Yes, she does. She goes riding every Saturday.\"",
+   "sentence": "\"Isn't your daughter at the riding school today?\" \"___. She goes riding every Saturday.\"",
+   "full": "\"Isn't your daughter at the riding school today?\" \"Yes, she is. She goes riding every Saturday.\"",
    "options": [
     {
-     "text": "Yes, she is",
+     "text": "Yes, she does",
      "right": false,
      "tag": "negative-answer-wrong-helper",
-     "ru": "Как и в вопросе (Doesn't your daughter love), в ответе нужен does: Yes, she does. Is — для вопросов вроде Isn't she…?",
-     "en": "As in the question (Doesn't your daughter love...?), the answer needs does: Yes, she does. Is goes with questions such as Isn't she...?"
+     "ru": "Isn't your daughter at… — вопрос с is, а не с does. Ответ повторяет is: Yes, she is.",
+     "en": "Isn't your daughter at...? is a question with is, not does. The answer repeats is: Yes, she is."
     },
     {
-     "text": "Yes, she loves",
+     "text": "Yes, she's",
      "right": false,
-     "tag": "main-verb-short-answer",
-     "ru": "«Любит» тянет к she loves, но love требует дополнения. Короткий ответ строят с помощником: Yes, she does.",
-     "en": "«Любит» pulls toward she loves, but love needs an object. A short answer is made with the helper: Yes, she does."
+     "tag": "contraction-at-end",
+     "ru": "She's в конце ответа не ставят: сокращение работает только перед другим словом. Нужно Yes, she is.",
+     "en": "She's cannot end a short answer: the short form works only before another word. Say Yes, she is."
     },
     {
-     "text": "Yes, she does",
+     "text": "Yes, she is",
      "right": true,
      "tag": null,
-     "ru": "Дочь любит лошадей, каждую субботу ездит верхом. Значит, «да»: Yes, she does.",
-     "en": "Your daughter loves horses and rides every Saturday. So the answer is yes: Yes, she does."
+     "ru": "Дочь ездит верхом каждую субботу, значит, сегодня она там: Yes, she is, с is из вопроса.",
+     "en": "Your daughter rides every Saturday, so she is there today: Yes, she is, with the is of the question."
     }
    ],
    "translation_ru": null,
@@ -1383,29 +1355,29 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "\"Don't they need a designer too?\" \"___. I saw the job ad on their website this morning.\"",
-   "full": "\"Don't they need a designer too?\" \"Yes, they do. I saw the job ad on their website this morning.\"",
+   "sentence": "\"Aren't they looking for a designer too?\" \"___. I saw the job ad on their website this morning.\"",
+   "full": "\"Aren't they looking for a designer too?\" \"Yes, they are. I saw the job ad on their website this morning.\"",
    "options": [
     {
-     "text": "Yes, they need",
+     "text": "Yes, they're",
      "right": false,
-     "tag": "main-verb-short-answer",
-     "ru": "Need без дополнения в конце не ставят. В коротком ответе вместо глагола — помощник из вопроса: Yes, they do.",
-     "en": "Need does not end an answer without an object. A short answer has the helper of the question instead: Yes, they do."
-    },
-    {
-     "text": "Yes, they are",
-     "right": false,
-     "tag": "negative-answer-wrong-helper",
-     "ru": "Need — обычный глагол, его помощник do, как в вопросе: Yes, they do. Are — для вопросов с be.",
-     "en": "Need is an ordinary verb, so its helper is do, as in the question: Yes, they do. Are is for questions with be."
+     "tag": "contraction-at-end",
+     "ru": "They're не может быть последним словом короткого ответа: нужна полная форма, Yes, they are.",
+     "en": "They're cannot be the last word of a short answer, so the full form is needed: Yes, they are."
     },
     {
      "text": "Yes, they do",
+     "right": false,
+     "tag": "negative-answer-wrong-helper",
+     "ru": "Looking здесь — часть are looking, Present Continuous. Ответ сохраняет are: Yes, they are, а не do.",
+     "en": "Looking here is part of are looking, the present continuous. The answer keeps are: Yes, they are, not do."
+    },
+    {
+     "text": "Yes, they are",
      "right": true,
      "tag": null,
-     "ru": "Объявление на сайте есть, значит, дизайнер им нужен: Yes, they do.",
-     "en": "There is a job ad on their website, so they need one: Yes, they do."
+     "ru": "Объявление на сайте есть, значит, дизайнера ищут: Yes, they are, с are из вопроса.",
+     "en": "There is a job ad on their website, so they are looking: Yes, they are, with the are of the question."
     }
    ],
    "translation_ru": null,
@@ -1416,29 +1388,29 @@
    "kind": "fill_gap",
    "interest": "lol",
    "contrast": false,
-   "sentence": "\"Doesn't Kirill need a support for tonight?\" \"___. He's been looking for one all day.\"",
-   "full": "\"Doesn't Kirill need a support for tonight?\" \"Yes, he does. He's been looking for one all day.\"",
+   "sentence": "\"Isn't Kirill playing with us tonight?\" \"___. He wants to play support again.\"",
+   "full": "\"Isn't Kirill playing with us tonight?\" \"Yes, he is. He wants to play support again.\"",
    "options": [
     {
-     "text": "Yes, he is",
+     "text": "Yes, he does",
      "right": false,
      "tag": "negative-answer-wrong-helper",
-     "ru": "He's been (he has been) тянет к he is, но вопрос построен с does (Doesn't Kirill need). Ответ: Yes, he does.",
-     "en": "He's been (he has been) pulls toward he is, but the question is built with does (Doesn't Kirill need...?). The answer is Yes, he does."
+     "ru": "Вопрос с is (Isn't Kirill playing), значит, и ответ с is: Yes, he is. Does — для вопросов с does.",
+     "en": "The question has is (Isn't Kirill playing?), so the answer has is: Yes, he is. Does is for questions with does."
     },
     {
-     "text": "Yes, he does",
+     "text": "Yes, he is",
      "right": true,
      "tag": null,
-     "ru": "Кирилл весь день ищет саппорта, значит, он ему нужен: Yes, he does.",
-     "en": "Kirill has been looking for a support all day, so he needs one: Yes, he does."
+     "ru": "Кирилл хочет снова играть саппорта, значит, он с вами: Yes, he is.",
+     "en": "Kirill wants to play support again, so he is playing with you: Yes, he is."
     },
     {
-     "text": "Yes, he needs",
+     "text": "Yes, he's",
      "right": false,
-     "tag": "main-verb-short-answer",
-     "ru": "«Да, нужен» тянет к he needs, но need в английском требует дополнения. Короткий ответ строят с помощником: Yes, he does.",
-     "en": "«Да, нужен» pulls toward he needs, but English need takes an object. A short answer is made with the helper: Yes, he does."
+     "tag": "contraction-at-end",
+     "ru": "He's в конце ответа не ставят: после сокращения должно идти ещё слово (He's playing). Короткий ответ — Yes, he is.",
+     "en": "He's cannot end the answer: another word must come after it (He's playing). The short answer is Yes, he is."
     }
    ],
    "translation_ru": null,
@@ -1449,33 +1421,33 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "\"Don't you need a sick note for work?\" \"___. My boss always asks for one.\"",
-   "full": "\"Don't you need a sick note for work?\" \"Yes, I do. My boss always asks for one.\"",
+   "sentence": "\"Aren't you seeing the doctor this afternoon?\" \"___. My appointment is at three.\"",
+   "full": "\"Aren't you seeing the doctor this afternoon?\" \"Yes, I am. My appointment is at three.\"",
    "options": [
     {
-     "text": "Yes, I do",
+     "text": "Yes, I am",
      "right": true,
      "tag": null,
-     "ru": "Начальник всегда просит справку, значит, она нужна: Yes, I do, с do из вопроса.",
-     "en": "Your boss always asks for one, so you need it: Yes, I do, with the do of the question."
+     "ru": "Приём в три, значит, к врачу ты идёшь: Yes, I am, с be, как в Aren't you.",
+     "en": "Your appointment is at three, so you are seeing the doctor: Yes, I am, with be as in Aren't you...?"
     },
     {
-     "text": "Yes, I am",
+     "text": "Yes, I do",
      "right": false,
      "tag": "negative-answer-wrong-helper",
-     "ru": "Don't you need…? построен с do, значит, короткий ответ Yes, I do. Am — для вопросов вроде Aren't you…?",
-     "en": "Don't you need...? is built with do, so the short answer is Yes, I do. Am is for questions such as Aren't you...?"
+     "ru": "Aren't you seeing… построен с be, а не с do, и короткий ответ тоже: Yes, I am.",
+     "en": "Aren't you seeing...? is built with be, not do, and so is the short answer: Yes, I am."
     },
     {
-     "text": "Yes, I need",
+     "text": "Yes, I'm",
      "right": false,
-     "tag": "main-verb-short-answer",
-     "ru": "В коротком ответе помощник заменяет весь глагол: Yes, I do. Need без дополнения ответ не заканчивает.",
-     "en": "In a short answer the helper stands for the whole verb: Yes, I do. Need alone, with no object, cannot end it."
+     "tag": "contraction-at-end",
+     "ru": "I'm в конце ответа не ставят: сокращение работает только перед другим словом. Нужно Yes, I am.",
+     "en": "I'm cannot end a short answer: it works only before another word. Say Yes, I am."
     }
    ],
    "translation_ru": null,
-   "gloss": "sick note — справка о болезни"
+   "gloss": null
   },
   {
    "theme": "b1-negative-questions",
