@@ -1,0 +1,1701 @@
+{
+ "exercises": [
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Hello, could I speak to Mr Rossi, please?",
+   "full": "I'm sorry, he's in a meeting. Would you like him to call you back?",
+   "options": [
+    {
+     "text": "I'm sorry, he's in a meeting. Would you like that he calls you back?",
+     "right": false,
+     "tag": "want-that",
+     "ru": "После would like не ставят that + предложение: Would you like him to call you back?",
+     "en": "Would like does not take that + a sentence: Would you like him to call you back?"
+    },
+    {
+     "text": "I'm sorry, he's in a meeting. Would you like him call you back?",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "Между him и call нужно to: him to call you back.",
+     "en": "To is needed between him and call: him to call you back."
+    },
+    {
+     "text": "I'm sorry, he's in a meeting. Would you like him to call you back?",
+     "right": true,
+     "tag": null,
+     "ru": "Would you like + him + to + глагол — вежливое «хотите, чтобы он перезвонил?».",
+     "en": "Would you like him to call you back? is would like + him + to + verb, the polite way to offer this."
+    },
+    {
+     "text": "I'm sorry, he's in a meeting. Would you like he to call you back?",
+     "right": false,
+     "tag": "subject-for-object",
+     "ru": "После would like — him, а не he: «чтобы он перезвонил» по-английски him to call.",
+     "en": "After would like it is him, not he: «чтобы он перезвонил» is him to call."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "My parents want ___ a doctor, but I want to study music.",
+   "full": "My parents want me to become a doctor, but I want to study music.",
+   "options": [
+    {
+     "text": "that I become",
+     "right": false,
+     "tag": "want-that",
+     "ru": "После want не ставят that + целое предложение, как в «хотят, чтобы я стал». Нужно want me to become.",
+     "en": "Want does not take that + a full sentence, as Russian «хотят, чтобы я стал» does. Say want me to become."
+    },
+    {
+     "text": "me to become",
+     "right": true,
+     "tag": null,
+     "ru": "Хотят родители, а стать должен ты: want + me + to + глагол. В I want to study хочет и учится один человек, поэтому me нет.",
+     "en": "Your parents want, and you become: want + me + to + verb. In I want to study, one person wants and studies, so there is no me."
+    },
+    {
+     "text": "me become",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "После want + кого второму глаголу нужна частица to: want me to become.",
+     "en": "After want + a person, the next verb needs to: want me to become."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Соседка попросила меня поливать её цветы. А ещё она хочет, чтобы я кормил её кота»?",
+   "full": "My neighbour asked me to water her flowers. She also wants me to feed her cat.",
+   "options": [
+    {
+     "text": "My neighbour asked me water her flowers. She also wants me to feed her cat.",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "После ask + кого глагол тоже идёт с to: asked me to water.",
+     "en": "After ask + a person, the verb takes to as well: asked me to water."
+    },
+    {
+     "text": "My neighbour asked me to water her flowers. She also wants me to feed her cat.",
+     "right": true,
+     "tag": null,
+     "ru": "Ask и want строятся одинаково: asked me to water, wants me to feed.",
+     "en": "Ask and want work the same way: asked me to water, wants me to feed."
+    },
+    {
+     "text": "My neighbour asked me to water her flowers. She also wants that I feed her cat.",
+     "right": false,
+     "tag": "want-that",
+     "ru": "«Хочет, чтобы я кормил» — wants me to feed, без that и без целого предложения.",
+     "en": "«Хочет, чтобы я кормил» is wants me to feed, with no that and no full sentence."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Please don't tell Mum and Dad about the car. I don't want ___.",
+   "full": "Please don't tell Mum and Dad about the car. I don't want them to worry.",
+   "options": [
+    {
+     "text": "them to worry",
+     "right": true,
+     "tag": null,
+     "ru": "«Не хочу, чтобы они волновались» — don't want + them + to + глагол: I don't want them to worry.",
+     "en": "«Не хочу, чтобы они волновались» is don't want + them + to + verb: I don't want them to worry."
+    },
+    {
+     "text": "they to worry",
+     "right": false,
+     "tag": "subject-for-object",
+     "ru": "После want нужна форма them, а не they, хотя по-русски «чтобы они».",
+     "en": "After want the person takes the object form them, not they, though Russian has «чтобы они»."
+    },
+    {
+     "text": "that they worry",
+     "right": false,
+     "tag": "want-that",
+     "ru": "«Чтобы они волновались» не переводят через that: после want нужно them to worry.",
+     "en": "Do not turn «чтобы они волновались» into that + a sentence: after want, say them to worry."
+    },
+    {
+     "text": "them worry",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "Между them и worry не хватает to: don't want them to worry.",
+     "en": "To is missing between them and worry: don't want them to worry."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Why are you still at the office? It's nine o'clock!",
+   "full": "My boss asked me to stay. He wants us to finish the report tonight.",
+   "options": [
+    {
+     "text": "My boss asked me stay. He wants us to finish the report tonight.",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "После asked me пропущено to: asked me to stay.",
+     "en": "To is missing after asked me: asked me to stay."
+    },
+    {
+     "text": "My boss asked me to stay. He wants we to finish the report tonight.",
+     "right": false,
+     "tag": "subject-for-object",
+     "ru": "После want нужна форма us, а не we: wants us to finish.",
+     "en": "After want the form is us, not we: wants us to finish."
+    },
+    {
+     "text": "My boss asked me to stay. He wants us to finish the report tonight.",
+     "right": true,
+     "tag": null,
+     "ru": "Asked me to stay и wants us to finish: после ask и want + кого идёт to + глагол.",
+     "en": "Asked me to stay and wants us to finish: ask and want + a person take to + verb."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "We don't have a tank. Do you want ___ to Reinhardt?",
+   "full": "We don't have a tank. Do you want me to switch to Reinhardt?",
+   "options": [
+    {
+     "text": "me switch",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "После want me глагол идёт с to: want me to switch.",
+     "en": "After want me, the verb comes with to: want me to switch."
+    },
+    {
+     "text": "that I switch",
+     "right": false,
+     "tag": "want-that",
+     "ru": "Want не сочетается с that + предложение, и в вопросе тоже: Do you want me to switch?",
+     "en": "Want does not go with that + a sentence, in a question too: Do you want me to switch?"
+    },
+    {
+     "text": "me to switch",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос «хочешь, чтобы я перешёл?» — Do you want me to switch? Здесь want + me + to + глагол.",
+     "en": "The question «хочешь, чтобы я перешёл?» is Do you want me to switch?, with want + me + to + verb."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "tank — танк: герой, который принимает урон на себя"
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Как сказать: «Они ждут, что я выйду на работу в понедельник, и хотят, чтобы я принёс паспорт»?",
+   "full": "They expect me to start on Monday, and they want me to bring my passport.",
+   "options": [
+    {
+     "text": "They expect me to start on Monday, and they want me to bring my passport.",
+     "right": true,
+     "tag": null,
+     "ru": "И expect, и want берут кого + to + глагол: expect me to start, want me to bring.",
+     "en": "Expect and want both take a person + to + verb: expect me to start, want me to bring."
+    },
+    {
+     "text": "They expect me start on Monday, and they want me to bring my passport.",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "После expect me нужна частица to: expect me to start.",
+     "en": "After expect me, the verb needs to: expect me to start."
+    },
+    {
+     "text": "They expect me to start on Monday, and they want that I bring my passport.",
+     "right": false,
+     "tag": "want-that",
+     "ru": "После want не ставят that + предложение: want me to bring.",
+     "en": "Want does not take that + a sentence: want me to bring."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Vika's parents would like ___ over for dinner on Sunday.",
+   "full": "Vika's parents would like us to come over for dinner on Sunday.",
+   "options": [
+    {
+     "text": "we to come",
+     "right": false,
+     "tag": "subject-for-object",
+     "ru": "После would like нужна форма us, а не we: «чтобы мы» тянет к we.",
+     "en": "After would like, use the object form us, not we. Russian «чтобы мы» pulls toward we."
+    },
+    {
+     "text": "us come",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "Без to здесь нельзя: would like us to come.",
+     "en": "The to cannot go: would like us to come."
+    },
+    {
+     "text": "that we come",
+     "right": false,
+     "tag": "want-that",
+     "ru": "После would like тоже не ставят that + предложение: would like us to come.",
+     "en": "Would like does not take that + a sentence either: would like us to come."
+    },
+    {
+     "text": "us to come",
+     "right": true,
+     "tag": null,
+     "ru": "Would like строится как want: would like + us + to + глагол, «хотели бы, чтобы мы пришли».",
+     "en": "Would like works like want: would like + us + to + verb, would like us to come."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Why is your brother always studying?",
+   "full": "Our parents expect him to get into a good university. They'd like him to study law.",
+   "options": [
+    {
+     "text": "Our parents expect him get into a good university. They'd like him to study law.",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "После expect him пропущено to: expect him to get into.",
+     "en": "To is missing after expect him: expect him to get into."
+    },
+    {
+     "text": "Our parents expect him to get into a good university. They'd like he to study law.",
+     "right": false,
+     "tag": "subject-for-object",
+     "ru": "После would like — him, а не he: they'd like him to study.",
+     "en": "After would like it is him, not he: they'd like him to study."
+    },
+    {
+     "text": "Our parents expect him to get into a good university. They'd like him to study law.",
+     "right": true,
+     "tag": null,
+     "ru": "Expect him to get и would like him to study: оба глагола строятся одинаково, кого + to + глагол.",
+     "en": "Expect him to get and would like him to study: both verbs take a person + to + verb."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "I want ___ outside more. They spend all day on their phones.",
+   "full": "I want the kids to play outside more. They spend all day on their phones.",
+   "options": [
+    {
+     "text": "the kids to play",
+     "right": true,
+     "tag": null,
+     "ru": "Want + кого (the kids) + to + глагол: want the kids to play. Так же, как с me или him.",
+     "en": "Want + a person (the kids) + to + verb: want the kids to play. It works the same as with me or him."
+    },
+    {
+     "text": "that the kids play",
+     "right": false,
+     "tag": "want-that",
+     "ru": "«Хочу, чтобы дети играли» по-английски строят без that: want the kids to play.",
+     "en": "«Хочу, чтобы дети играли» has no that in English: want the kids to play."
+    },
+    {
+     "text": "the kids play",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "После want the kids нужна частица to: the kids to play.",
+     "en": "After want the kids, the verb needs to: the kids to play."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как сказать: «Врач попросила нас подождать в коридоре. Она хочет, чтобы медсестра сначала осмотрела папу»?",
+   "full": "The doctor asked us to wait in the corridor. She wants the nurse to see Dad first.",
+   "options": [
+    {
+     "text": "The doctor asked us wait in the corridor. She wants the nurse to see Dad first.",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "После asked us не хватает to: asked us to wait.",
+     "en": "To is missing after asked us: asked us to wait."
+    },
+    {
+     "text": "The doctor asked us to wait in the corridor. She wants the nurse to see Dad first.",
+     "right": true,
+     "tag": null,
+     "ru": "Asked us to wait и wants the nurse to see: после ask и want + кого идёт to + глагол.",
+     "en": "Asked us to wait and wants the nurse to see: after ask and want + a person comes to + verb."
+    },
+    {
+     "text": "The doctor asked us to wait in the corridor. She wants that the nurse sees Dad first.",
+     "right": false,
+     "tag": "want-that",
+     "ru": "«Хочет, чтобы медсестра осмотрела» — wants the nurse to see, а не wants that + предложение.",
+     "en": "«Хочет, чтобы медсестра осмотрела» is wants the nurse to see, not wants that + a sentence."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "I really hope that you can come on Saturday. I'd like ___ my grandparents.",
+   "full": "I really hope that you can come on Saturday. I'd like you to meet my grandparents.",
+   "options": [
+    {
+     "text": "that you meet",
+     "right": false,
+     "tag": "want-that",
+     "ru": "После hope that верно, а после would like — нет: I'd like you to meet.",
+     "en": "That works after hope, but not after would like: I'd like you to meet."
+    },
+    {
+     "text": "you to meet",
+     "right": true,
+     "tag": null,
+     "ru": "Hope берёт that + предложение, а would like — кого + to + глагол: you to meet.",
+     "en": "Hope can take that + a sentence, but would like takes a person + to + verb: you to meet."
+    },
+    {
+     "text": "you meet",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "После I'd like you нужна частица to: you to meet.",
+     "en": "After I'd like you, the verb needs to: you to meet."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "So, how was the interview?",
+   "full": "Not bad! They asked me to do a test, and they'd like me to come back on Friday.",
+   "options": [
+    {
+     "text": "Not bad! They asked me to do a test, and they'd like me to come back on Friday.",
+     "right": true,
+     "tag": null,
+     "ru": "Asked me to do и would like me to come: после ask и would like + кого — to + глагол.",
+     "en": "Asked me to do and would like me to come: ask and would like + a person take to + verb."
+    },
+    {
+     "text": "Not bad! They asked me to do a test, and they'd like that I come back on Friday.",
+     "right": false,
+     "tag": "want-that",
+     "ru": "После would like не ставят that + предложение: they'd like me to come back.",
+     "en": "Would like does not take that + a sentence: they'd like me to come back."
+    },
+    {
+     "text": "Not bad! They asked me do a test, and they'd like me to come back on Friday.",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "После asked me не хватает to: asked me to do a test.",
+     "en": "To is missing after asked me: asked me to do a test."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Our Luna Snow is too far back. I want ___ closer to the team.",
+   "full": "Our Luna Snow is too far back. I want her to come closer to the team.",
+   "options": [
+    {
+     "text": "that she comes",
+     "right": false,
+     "tag": "want-that",
+     "ru": "После want не нужно that + предложение: want her to come.",
+     "en": "Want does not take that + a sentence: want her to come."
+    },
+    {
+     "text": "she to come",
+     "right": false,
+     "tag": "subject-for-object",
+     "ru": "После want — her, а не she: «чтобы она» тянет к she, но нужно her to come.",
+     "en": "After want it is her, not she: Russian «чтобы она» pulls toward she, but say her to come."
+    },
+    {
+     "text": "her come",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "После want her пропущено to: want her to come.",
+     "en": "To is missing after want her: want her to come."
+    },
+    {
+     "text": "her to come",
+     "right": true,
+     "tag": null,
+     "ru": "Want + her + to + глагол: «хочу, чтобы она подошла» — want her to come.",
+     "en": "Want + her + to + verb: «хочу, чтобы она подошла» is want her to come."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «Начальник ждёт, что мы исправим баг к пятнице. Я бы хотел, чтобы он дал нам больше времени»?",
+   "full": "Our boss expects us to fix the bug by Friday. I'd like him to give us more time.",
+   "options": [
+    {
+     "text": "Our boss expects us to fix the bug by Friday. I'd like he to give us more time.",
+     "right": false,
+     "tag": "subject-for-object",
+     "ru": "После would like — him, а не he: I'd like him to give.",
+     "en": "After would like, use him, not he: I'd like him to give."
+    },
+    {
+     "text": "Our boss expects us to fix the bug by Friday. I'd like him to give us more time.",
+     "right": true,
+     "tag": null,
+     "ru": "Expects us to fix и I'd like him to give: после expect и would like + кого — to + глагол.",
+     "en": "Expects us to fix and I'd like him to give: expect and would like + a person take to + verb."
+    },
+    {
+     "text": "Our boss expects us fix the bug by Friday. I'd like him to give us more time.",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "После expects us нужно to: expects us to fix.",
+     "en": "After expects us, the verb needs to: expects us to fix."
+    },
+    {
+     "text": "Our boss expects us to fix the bug by Friday. I'd like that he gives us more time.",
+     "right": false,
+     "tag": "want-that",
+     "ru": "«Я бы хотел, чтобы он дал» не строят через that: I'd like him to give.",
+     "en": "«Я бы хотел, чтобы он дал» does not take that + a sentence: I'd like him to give."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "We're already at the cinema. Do you want ___ for you at the entrance?",
+   "full": "We're already at the cinema. Do you want us to wait for you at the entrance?",
+   "options": [
+    {
+     "text": "us to wait",
+     "right": true,
+     "tag": null,
+     "ru": "«Хочешь, чтобы мы подождали?» — Do you want us to wait? Want + us + to + глагол.",
+     "en": "«Хочешь, чтобы мы подождали?» is Do you want us to wait?, with want + us + to + verb."
+    },
+    {
+     "text": "that we wait",
+     "right": false,
+     "tag": "want-that",
+     "ru": "В вопросе с want тоже не ставят that + предложение: want us to wait.",
+     "en": "A question with want does not take that + a sentence either: want us to wait."
+    },
+    {
+     "text": "we to wait",
+     "right": false,
+     "tag": "subject-for-object",
+     "ru": "После want нужна форма us, а не we: want us to wait.",
+     "en": "After want use the object form us, not we: want us to wait."
+    },
+    {
+     "text": "us wait",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "После want us пропущено to: want us to wait.",
+     "en": "To is missing after want us: want us to wait."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Do you think Dad will like the new sofa?",
+   "full": "I'm sure that he will. But I'd like him to see it before we buy it.",
+   "options": [
+    {
+     "text": "I'm sure that he will. But I'd like him to see it before we buy it.",
+     "right": true,
+     "tag": null,
+     "ru": "I'm sure that he will — верно, а «хотел бы, чтобы он увидел» — I'd like him to see.",
+     "en": "I'm sure that he will is right, and «хотел бы, чтобы он увидел» is I'd like him to see."
+    },
+    {
+     "text": "I'm sure that he will. But I'd like he to see it before we buy it.",
+     "right": false,
+     "tag": "subject-for-object",
+     "ru": "После would like — him, а не he, хотя по-русски «чтобы он».",
+     "en": "After would like it is him, not he, though Russian says «чтобы он»."
+    },
+    {
+     "text": "I'm sure that he will. But I'd like that he sees it before we buy it.",
+     "right": false,
+     "tag": "want-that",
+     "ru": "That верно после sure, но не после would like: I'd like him to see.",
+     "en": "That is right after sure, but not after would like: I'd like him to see."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Our two new testers are great. I'd like ___ on the next project too.",
+   "full": "Our two new testers are great. I'd like them to work on the next project too.",
+   "options": [
+    {
+     "text": "them work",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "Между them и work нужна частица to: them to work.",
+     "en": "To is needed between them and work: them to work."
+    },
+    {
+     "text": "that they work",
+     "right": false,
+     "tag": "want-that",
+     "ru": "После would like не ставят that + предложение: I'd like them to work.",
+     "en": "Would like does not take that + a sentence: I'd like them to work."
+    },
+    {
+     "text": "they to work",
+     "right": false,
+     "tag": "subject-for-object",
+     "ru": "После would like — them, а не they: «чтобы они работали» — them to work.",
+     "en": "After would like it is them, not they: «чтобы они работали» is them to work."
+    },
+    {
+     "text": "them to work",
+     "right": true,
+     "tag": null,
+     "ru": "Would like + them + to + глагол: «хотел бы, чтобы они работали» — I'd like them to work.",
+     "en": "Would like + them + to + verb: «хотел бы, чтобы они работали» is I'd like them to work."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "tester — тестировщик"
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Я знаю, что ты занят, но я хочу, чтобы ты сегодня прочитал моё письмо»?",
+   "full": "I know that you're busy, but I want you to read my email today.",
+   "options": [
+    {
+     "text": "I know that you're busy, but I want you read my email today.",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "После want you пропущено to: want you to read.",
+     "en": "To is missing after want you: want you to read."
+    },
+    {
+     "text": "I know that you're busy, but I want that you read my email today.",
+     "right": false,
+     "tag": "want-that",
+     "ru": "Know that верно, а want that — нет: «хочу, чтобы ты прочитал» — want you to read.",
+     "en": "Know that is right, but want that is not: «хочу, чтобы ты прочитал» is want you to read."
+    },
+    {
+     "text": "I know that you're busy, but I want you to read my email today.",
+     "right": true,
+     "tag": null,
+     "ru": "После know можно that + предложение, а после want нет: I want you to read.",
+     "en": "Know can take that + a sentence, but want cannot: I want you to read."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Grandma's doctor wants ___ for a walk every day.",
+   "full": "Grandma's doctor wants her to go for a walk every day.",
+   "options": [
+    {
+     "text": "she to go",
+     "right": false,
+     "tag": "subject-for-object",
+     "ru": "После want — her, а не she: русское «чтобы она» тянет к she.",
+     "en": "After want it is her, not she: Russian «чтобы она» pulls toward she."
+    },
+    {
+     "text": "her to go",
+     "right": true,
+     "tag": null,
+     "ru": "«Врач хочет, чтобы она гуляла» — wants her to go: want + her + to + глагол.",
+     "en": "«Врач хочет, чтобы она гуляла» is wants her to go: want + her + to + verb."
+    },
+    {
+     "text": "her go",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "После wants her нужна частица to: her to go.",
+     "en": "After wants her, the verb needs to: her to go."
+    },
+    {
+     "text": "that she goes",
+     "right": false,
+     "tag": "want-that",
+     "ru": "Want не берёт that + предложение: wants her to go.",
+     "en": "Want does not take that + a sentence: wants her to go."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "I can play any hero. What do you need?",
+   "full": "We don't have a healer. We'd like you to play Rocket Raccoon this time.",
+   "options": [
+    {
+     "text": "We don't have a healer. We'd like that you play Rocket Raccoon this time.",
+     "right": false,
+     "tag": "want-that",
+     "ru": "После would like не ставят that + предложение: we'd like you to play.",
+     "en": "Would like does not take that + a sentence: we'd like you to play."
+    },
+    {
+     "text": "We don't have a healer. We'd like you play Rocket Raccoon this time.",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "Между you и play нужна частица to: you to play.",
+     "en": "To is needed between you and play: you to play."
+    },
+    {
+     "text": "We don't have a healer. We'd like you to play Rocket Raccoon this time.",
+     "right": true,
+     "tag": null,
+     "ru": "«Мы бы хотели, чтобы ты сыграл» — we'd like + you + to + глагол: we'd like you to play.",
+     "en": "«Мы бы хотели, чтобы ты сыграл» is we'd like + you + to + verb: we'd like you to play."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "healer — лекарь, герой, который лечит команду"
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Anna is really upset tonight. I don't want ___ alone.",
+   "full": "Anna is really upset tonight. I don't want her to be alone.",
+   "options": [
+    {
+     "text": "her be",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "Между her и be нужна частица to: her to be alone.",
+     "en": "To is needed between her and be: her to be alone."
+    },
+    {
+     "text": "that she is",
+     "right": false,
+     "tag": "want-that",
+     "ru": "«Чтобы она была» здесь не that she is: после want нужно her to be.",
+     "en": "«Чтобы она была» is not that she is here: after want, say her to be."
+    },
+    {
+     "text": "her to be",
+     "right": true,
+     "tag": null,
+     "ru": "«Не хочу, чтобы она была одна» — I don't want her to be alone.",
+     "en": "«Не хочу, чтобы она была одна» is I don't want her to be alone."
+    },
+    {
+     "text": "she to be",
+     "right": false,
+     "tag": "subject-for-object",
+     "ru": "После want нужна форма her, а не she: want her to be.",
+     "en": "After want use the object form her, not she: want her to be."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "pick_reply",
+   "interest": "lol",
+   "contrast": true,
+   "sentence": "Are we going for the dragon now?",
+   "full": "Not yet. I think that their jungler is close. I don't want anyone to go there alone.",
+   "options": [
+    {
+     "text": "Not yet. I think that their jungler is close. I don't want anyone go there alone.",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "После don't want anyone нужна частица to: anyone to go.",
+     "en": "After don't want anyone, the verb needs to: anyone to go."
+    },
+    {
+     "text": "Not yet. I think that their jungler is close. I don't want anyone to go there alone.",
+     "right": true,
+     "tag": null,
+     "ru": "После think можно that + предложение, а после want — кого + to + глагол: don't want anyone to go.",
+     "en": "Think can take that + a sentence, but want takes a person + to + verb: don't want anyone to go."
+    },
+    {
+     "text": "Not yet. I think that their jungler is close. I don't want that anyone goes there alone.",
+     "right": false,
+     "tag": "want-that",
+     "ru": "I think that верно, а want that — нет: «не хочу, чтобы кто-то шёл» — don't want anyone to go.",
+     "en": "I think that is right, but want that is not: «не хочу, чтобы кто-то шёл» is don't want anyone to go."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "jungler — лесник, игрок, который ходит по лесу"
+  },
+  {
+   "theme": "b1-want-someone-to",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Are you coming to my party on Saturday?",
+   "full": "Of course! Do you want me to bring anything?",
+   "options": [
+    {
+     "text": "Of course! Do you want me bring anything?",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "Между me и bring нужна частица to: want me to bring.",
+     "en": "To is needed between me and bring: want me to bring."
+    },
+    {
+     "text": "Of course! Do you want that I bring anything?",
+     "right": false,
+     "tag": "want-that",
+     "ru": "«Хочешь, чтобы я принёс?» не строят через that: Do you want me to bring?",
+     "en": "«Хочешь, чтобы я принёс?» does not take that + a sentence: Do you want me to bring?"
+    },
+    {
+     "text": "Of course! Do you want me to bring anything?",
+     "right": true,
+     "tag": null,
+     "ru": "Предложить что-то принести — Do you want me to bring...? Тут want + me + to + глагол.",
+     "en": "To offer to bring something, say Do you want me to bring...?, with want + me + to + verb."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "When I was little, my grandma made us ___ porridge every morning.",
+   "full": "When I was little, my grandma made us eat porridge every morning.",
+   "options": [
+    {
+     "text": "to eat",
+     "right": false,
+     "tag": "to-after-make-let",
+     "ru": "«Заставляла есть» тянет к to eat, но после make + кого to не ставят.",
+     "en": "Russian «заставляла есть» pulls toward to eat, but make + a person takes no to."
+    },
+    {
+     "text": "ate",
+     "right": false,
+     "tag": "past-after-make-let",
+     "ru": "Прошлое показывает только made, второй глагол остаётся в начальной форме: made us eat.",
+     "en": "Only made shows the past; the second verb stays in its base form: made us eat."
+    },
+    {
+     "text": "eat",
+     "right": true,
+     "tag": null,
+     "ru": "После make + кого глагол идёт в начальной форме, без to: made us eat.",
+     "en": "After make + a person, the verb is in its base form, with no to: made us eat."
+    },
+    {
+     "text": "eating",
+     "right": false,
+     "tag": "ing-after-make-let",
+     "ru": "После make + кого не ставят форму на -ing: made us eat.",
+     "en": "Make + a person is not followed by the -ing form: made us eat."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Хороший вопрос. Дай мне минутку подумать»?",
+   "full": "Good question. Let me think for a minute.",
+   "options": [
+    {
+     "text": "Good question. Let me to think for a minute.",
+     "right": false,
+     "tag": "to-after-make-let",
+     "ru": "«Дай подумать» тянет к to think, но после let me to не ставят.",
+     "en": "Russian «дай подумать» pulls toward to think, but let me takes no to."
+    },
+    {
+     "text": "Good question. Let me think for a minute.",
+     "right": true,
+     "tag": null,
+     "ru": "«Дай мне подумать» — let me think: после let + кого глагол без to.",
+     "en": "«Дай мне подумать» is let me think: let + a person takes the verb without to."
+    },
+    {
+     "text": "Good question. Let me thinking for a minute.",
+     "right": false,
+     "tag": "ing-after-make-let",
+     "ru": "После let me не ставят -ing: let me think.",
+     "en": "Let me is not followed by -ing: let me think."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "My sister helped me ___ a dress for the wedding.",
+   "full": "My sister helped me choose a dress for the wedding.",
+   "options": [
+    {
+     "text": "chose",
+     "right": false,
+     "tag": "past-after-make-let",
+     "ru": "Прошлое показывает helped, а второй глагол остаётся в начальной форме: choose.",
+     "en": "Helped shows the past; the second verb stays in its base form: choose."
+    },
+    {
+     "text": "choosing",
+     "right": false,
+     "tag": "ing-after-make-let",
+     "ru": "После help + кого не ставят -ing: helped me choose.",
+     "en": "Help + a person is not followed by -ing: helped me choose."
+    },
+    {
+     "text": "choose",
+     "right": true,
+     "tag": null,
+     "ru": "После help + кого идёт глагол в начальной форме (или с to): helped me choose.",
+     "en": "Help + a person is followed by the base form (or to + verb): helped me choose."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "You look really tired!",
+   "full": "I went to the gym with Max, and he made me run for an hour.",
+   "options": [
+    {
+     "text": "I went to the gym with Max, and he made me to run for an hour.",
+     "right": false,
+     "tag": "to-after-make-let",
+     "ru": "После made me to не ставят: made me run.",
+     "en": "To does not go after made me: made me run."
+    },
+    {
+     "text": "I went to the gym with Max, and he made me ran for an hour.",
+     "right": false,
+     "tag": "past-after-make-let",
+     "ru": "Прошлое уже видно в made, поэтому run, а не ran.",
+     "en": "The past already shows in made, so run, not ran."
+    },
+    {
+     "text": "I went to the gym with Max, and he made me run for an hour.",
+     "right": true,
+     "tag": null,
+     "ru": "Made me run: после make + кого глагол в начальной форме, без to и без прошедшей формы.",
+     "en": "Made me run: make + a person takes the base form, with no to and no past form."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "The kids are so excited about the fireworks. Oh, let ___ up late, it's New Year's Eve!",
+   "full": "The kids are so excited about the fireworks. Oh, let them stay up late, it's New Year's Eve!",
+   "options": [
+    {
+     "text": "them stay",
+     "right": true,
+     "tag": null,
+     "ru": "«Пусть они не ложатся» — let them stay: после let идёт them и глагол без to.",
+     "en": "«Пусть они» is let them + verb: let them stay, with them and no to."
+    },
+    {
+     "text": "they stay",
+     "right": false,
+     "tag": "subject-for-object",
+     "ru": "После let нужна форма them, а не they, хотя по-русски «пусть они».",
+     "en": "After let use them, not they, though Russian says «пусть они»."
+    },
+    {
+     "text": "them to stay",
+     "right": false,
+     "tag": "to-after-make-let",
+     "ru": "После let + кого глагол идёт без to: let them stay.",
+     "en": "After let + a person the verb comes without to: let them stay."
+    },
+    {
+     "text": "them staying",
+     "right": false,
+     "tag": "ing-after-make-let",
+     "ru": "После let them не ставят -ing: let them stay.",
+     "en": "Let them is not followed by -ing: let them stay."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Это приложение помогает мне просыпаться вовремя: оно заставляет меня сначала решить головоломку»?",
+   "full": "This app helps me wake up on time: it makes me solve a puzzle first.",
+   "options": [
+    {
+     "text": "This app helps me waking up on time: it makes me solve a puzzle first.",
+     "right": false,
+     "tag": "ing-after-make-let",
+     "ru": "После help + кого не ставят -ing: helps me wake up.",
+     "en": "Help + a person is not followed by -ing: helps me wake up."
+    },
+    {
+     "text": "This app helps me wake up on time: it makes me to solve a puzzle first.",
+     "right": false,
+     "tag": "to-after-make-let",
+     "ru": "После make + кого to не нужно: makes me solve.",
+     "en": "Make + a person needs no to: makes me solve."
+    },
+    {
+     "text": "This app helps me wake up on time: it makes me solve a puzzle first.",
+     "right": true,
+     "tag": null,
+     "ru": "Helps me wake up и makes me solve: после help + кого глагол можно с to или без, а после make + кого только без to.",
+     "en": "Helps me wake up and makes me solve: help + a person takes the verb with or without to, make + a person only without."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "You want me to come to karaoke? OK, but don't make me ___.",
+   "full": "You want me to come to karaoke? OK, but don't make me sing.",
+   "options": [
+    {
+     "text": "sing",
+     "right": true,
+     "tag": null,
+     "ru": "В want me to come есть to, а после make me глагол идёт без него: don't make me sing.",
+     "en": "Want me to come has to, but make me takes the verb without it: don't make me sing."
+    },
+    {
+     "text": "singing",
+     "right": false,
+     "tag": "ing-after-make-let",
+     "ru": "После make me не ставят -ing, нужна начальная форма: make me sing.",
+     "en": "Make me is not followed by -ing; it needs the base form: make me sing."
+    },
+    {
+     "text": "to sing",
+     "right": false,
+     "tag": "to-after-make-let",
+     "ru": "После want + кого to нужно, а после make + кого — нет: make me sing.",
+     "en": "Want + a person takes to, but make + a person does not: make me sing."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Lena wants to come with us tonight. Is that OK?",
+   "full": "Sure, let her come! She's always fun.",
+   "options": [
+    {
+     "text": "Sure, let she come! She's always fun.",
+     "right": false,
+     "tag": "subject-for-object",
+     "ru": "После let нужна форма her, а не she: «пусть она» тянет к she.",
+     "en": "After let it is her, not she: Russian «пусть она» pulls toward she."
+    },
+    {
+     "text": "Sure, let her to come! She's always fun.",
+     "right": false,
+     "tag": "to-after-make-let",
+     "ru": "После let her to не нужно: let her come.",
+     "en": "No to after let her: let her come."
+    },
+    {
+     "text": "Sure, let her come! She's always fun.",
+     "right": true,
+     "tag": null,
+     "ru": "«Пусть приходит» — let her come: let + her + глагол без to.",
+     "en": "«Пусть приходит» is let her come: let + her + the verb without to."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "When Oleg started in IT, his brother helped him ___ his first app.",
+   "full": "When Oleg started in IT, his brother helped him write his first app.",
+   "options": [
+    {
+     "text": "write",
+     "right": true,
+     "tag": null,
+     "ru": "Helped him write: после help + кого — глагол в начальной форме (или to write).",
+     "en": "Helped him write: help + a person takes the base form (or to write)."
+    },
+    {
+     "text": "writing",
+     "right": false,
+     "tag": "ing-after-make-let",
+     "ru": "После help + кого -ing не ставят: helped him write.",
+     "en": "Help + a person does not take -ing: helped him write."
+    },
+    {
+     "text": "wrote",
+     "right": false,
+     "tag": "past-after-make-let",
+     "ru": "Прошлое передаёт helped, поэтому write, а не wrote.",
+     "en": "Helped carries the past, so write, not wrote."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Как сказать: «На собеседовании каждого кандидата заставили сделать презентацию»?",
+   "full": "At the interview, they made every candidate give a presentation.",
+   "options": [
+    {
+     "text": "At the interview, they made every candidate gave a presentation.",
+     "right": false,
+     "tag": "past-after-make-let",
+     "ru": "Прошедшее время уже есть в made, второй глагол остаётся give.",
+     "en": "Made already shows the past, so the second verb stays give."
+    },
+    {
+     "text": "At the interview, they made every candidate give a presentation.",
+     "right": true,
+     "tag": null,
+     "ru": "Made every candidate give: после make + кого глагол без to и не в прошедшем времени.",
+     "en": "Made every candidate give: after make + a person, the verb has no to and is not in the past."
+    },
+    {
+     "text": "At the interview, they made every candidate to give a presentation.",
+     "right": false,
+     "tag": "to-after-make-let",
+     "ru": "Русский инфинитив в «заставили сделать» тянет к to give, но после made + кого to не ставят.",
+     "en": "The Russian infinitive in «заставили сделать» pulls toward to give, but made + a person takes no to."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Dima really wants to play mid today. Just let ___ it.",
+   "full": "Dima really wants to play mid today. Just let him try it.",
+   "options": [
+    {
+     "text": "he try",
+     "right": false,
+     "tag": "subject-for-object",
+     "ru": "После let — him, а не he: по-русски «пусть он», но в английском нужна форма him.",
+     "en": "After let comes him, not he: Russian says «пусть он», but English needs him."
+    },
+    {
+     "text": "him to try",
+     "right": false,
+     "tag": "to-after-make-let",
+     "ru": "Let + кого + глагол без to: let him try.",
+     "en": "Let + a person + the verb, with no to: let him try."
+    },
+    {
+     "text": "him trying",
+     "right": false,
+     "tag": "ing-after-make-let",
+     "ru": "-ing после let him не ставят: let him try.",
+     "en": "No -ing after let him: let him try."
+    },
+    {
+     "text": "him try",
+     "right": true,
+     "tag": null,
+     "ru": "«Пусть он попробует» — let him try: him и глагол без to.",
+     "en": "«Пусть он попробует» is let him try: him and the verb without to."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "mid — центральная линия на карте"
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "How was work today?",
+   "full": "Busy! We have a new nurse, so I helped her get to know the team.",
+   "options": [
+    {
+     "text": "Busy! We have a new nurse, so I helped her getting to know the team.",
+     "right": false,
+     "tag": "ing-after-make-let",
+     "ru": "После helped her не ставят -ing: helped her get.",
+     "en": "Helped her is not followed by -ing: helped her get."
+    },
+    {
+     "text": "Busy! We have a new nurse, so I helped her get to know the team.",
+     "right": true,
+     "tag": null,
+     "ru": "Helped her get: после help + кого глагол в начальной форме; to get тоже верно.",
+     "en": "Helped her get: help + a person takes the base form of the verb; to get is also right."
+    },
+    {
+     "text": "Busy! We have a new nurse, so I helped her got to know the team.",
+     "right": false,
+     "tag": "past-after-make-let",
+     "ru": "Прошлое уже в helped, второй глагол остаётся get.",
+     "en": "The past is already in helped; the second verb stays get."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Sorry I missed the first match, guys. Mum made me ___ the dog out.",
+   "full": "Sorry I missed the first match, guys. Mum made me take the dog out.",
+   "options": [
+    {
+     "text": "taking",
+     "right": false,
+     "tag": "ing-after-make-let",
+     "ru": "Форма на -ing после made me не ставится: made me take.",
+     "en": "The -ing form does not go after made me: made me take."
+    },
+    {
+     "text": "take",
+     "right": true,
+     "tag": null,
+     "ru": "Made me take: после make + кого идёт начальная форма глагола, без to.",
+     "en": "Made me take: make + a person is followed by the base form, with no to."
+    },
+    {
+     "text": "took",
+     "right": false,
+     "tag": "past-after-make-let",
+     "ru": "Made уже показывает прошлое, поэтому второй глагол не меняется: take, а не took.",
+     "en": "Made already shows the past, so the second verb does not change: take, not took."
+    },
+    {
+     "text": "to take",
+     "right": false,
+     "tag": "to-after-make-let",
+     "ru": "«Заставила вывести» тянет к to take, но после made me to не ставят.",
+     "en": "Russian «заставила вывести» pulls toward to take, but made me takes no to."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Can I borrow your bike this weekend?",
+   "full": "Sure, I'll let you take it. I just want you to bring it back by Sunday.",
+   "options": [
+    {
+     "text": "Sure, I'll let you to take it. I just want you to bring it back by Sunday.",
+     "right": false,
+     "tag": "to-after-make-let",
+     "ru": "To нужно после want you, но не после let you: I'll let you take it.",
+     "en": "Want you needs to, but let you does not: I'll let you take it."
+    },
+    {
+     "text": "Sure, I'll let you take it. I just want you to bring it back by Sunday.",
+     "right": true,
+     "tag": null,
+     "ru": "В let you take нет to, а в want you to bring есть: после let + кого глагол в начальной форме.",
+     "en": "Let you take has no to, but want you to bring has one: let + a person takes the base form."
+    },
+    {
+     "text": "Sure, I'll let you taking it. I just want you to bring it back by Sunday.",
+     "right": false,
+     "tag": "ing-after-make-let",
+     "ru": "После let you не ставят -ing: let you take.",
+     "en": "Let you is not followed by -ing: let you take."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "The long walk on Sunday helped Dad ___ about work for a while.",
+   "full": "The long walk on Sunday helped Dad forget about work for a while.",
+   "options": [
+    {
+     "text": "forgetting",
+     "right": false,
+     "tag": "ing-after-make-let",
+     "ru": "После help + кого не ставят форму на -ing: helped Dad forget.",
+     "en": "Help + a person is not followed by the -ing form: helped Dad forget."
+    },
+    {
+     "text": "forget",
+     "right": true,
+     "tag": null,
+     "ru": "Helped Dad forget: после help + кого глагол в начальной форме (to forget тоже верно).",
+     "en": "Helped Dad forget: help + a person takes the base form (to forget is also right)."
+    },
+    {
+     "text": "forgot",
+     "right": false,
+     "tag": "past-after-make-let",
+     "ru": "Прошлое уже есть в helped, второй глагол не меняется: forget.",
+     "en": "The past is already in helped; the second verb does not change: forget."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Дочка каждое воскресенье заставляет меня смотреть с ней мультики»?",
+   "full": "My daughter makes me watch cartoons with her every Sunday.",
+   "options": [
+    {
+     "text": "My daughter makes me to watch cartoons with her every Sunday.",
+     "right": false,
+     "tag": "to-after-make-let",
+     "ru": "To после makes me лишнее: makes me watch.",
+     "en": "To after makes me is extra: makes me watch."
+    },
+    {
+     "text": "My daughter makes me watching cartoons with her every Sunday.",
+     "right": false,
+     "tag": "ing-after-make-let",
+     "ru": "После makes me нужна начальная форма, а не -ing: makes me watch.",
+     "en": "Makes me needs the base form, not -ing: makes me watch."
+    },
+    {
+     "text": "My daughter makes me watch cartoons with her every Sunday.",
+     "right": true,
+     "tag": null,
+     "ru": "Makes me watch: после make + кого идёт глагол в начальной форме, без to.",
+     "en": "Makes me watch: make + a person is followed by the base form, with no to."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "It's your brother's birthday. Why don't you let ___ the restaurant?",
+   "full": "It's your brother's birthday. Why don't you let him pick the restaurant?",
+   "options": [
+    {
+     "text": "him picking",
+     "right": false,
+     "tag": "ing-after-make-let",
+     "ru": "Let him + начальная форма, а не -ing: let him pick.",
+     "en": "Let him + the base form, not -ing: let him pick."
+    },
+    {
+     "text": "him pick",
+     "right": true,
+     "tag": null,
+     "ru": "«Пусть он выберет» — let him pick: после let идёт him и глагол без to.",
+     "en": "«Пусть он выберет» is let him pick: him, then the verb without to."
+    },
+    {
+     "text": "he pick",
+     "right": false,
+     "tag": "subject-for-object",
+     "ru": "После let нужна форма him: «пусть он» не переводят как let he.",
+     "en": "After let the form is him: «пусть он» is not let he."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "I hear you're moving next week. Do you need anything?",
+   "full": "Yes! Can you help me pack on Friday? Let me know if you're free.",
+   "options": [
+    {
+     "text": "Yes! Can you help me pack on Friday? Let me to know if you're free.",
+     "right": false,
+     "tag": "to-after-make-let",
+     "ru": "«Дай мне знать» — let me know, без to: после let + кого to не ставят.",
+     "en": "«Дай мне знать» is let me know, with no to: let + a person takes no to."
+    },
+    {
+     "text": "Yes! Can you help me packing on Friday? Let me know if you're free.",
+     "right": false,
+     "tag": "ing-after-make-let",
+     "ru": "После help me не ставят -ing: help me pack (или help me to pack).",
+     "en": "Help me is not followed by -ing: help me pack (or help me to pack)."
+    },
+    {
+     "text": "Yes! Can you help me pack on Friday? Let me know if you're free.",
+     "right": true,
+     "tag": null,
+     "ru": "Help me pack и let me know: после help и let + кого глагол без -ing, а после let ещё и без to.",
+     "en": "Help me pack and let me know: help and let + a person take the verb without -ing, and let also without to."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": true,
+   "sentence": "Как сказать: «Я хотел, чтобы врач отпустил меня домой, но она заставила меня остаться ещё на одну ночь»?",
+   "full": "I wanted the doctor to send me home, but she made me stay one more night.",
+   "options": [
+    {
+     "text": "I wanted the doctor to send me home, but she made me staying one more night.",
+     "right": false,
+     "tag": "ing-after-make-let",
+     "ru": "После made me не ставят -ing: made me stay.",
+     "en": "Made me is not followed by -ing: made me stay."
+    },
+    {
+     "text": "I wanted the doctor to send me home, but she made me stayed one more night.",
+     "right": false,
+     "tag": "past-after-make-let",
+     "ru": "Made уже в прошедшем, а второй глагол остаётся в начальной форме: stay.",
+     "en": "Made is already past; the second verb stays in its base form: stay."
+    },
+    {
+     "text": "I wanted the doctor to send me home, but she made me to stay one more night.",
+     "right": false,
+     "tag": "to-after-make-let",
+     "ru": "После want + кого to нужно, а после make + кого — нет: made me stay.",
+     "en": "Want + a person takes to, but make + a person does not: made me stay."
+    },
+    {
+     "text": "I wanted the doctor to send me home, but she made me stay one more night.",
+     "right": true,
+     "tag": null,
+     "ru": "В wanted the doctor to send есть to, а в made me stay его нет: после make + кого to не ставят.",
+     "en": "Wanted the doctor to send takes to, but made me stay does not: make + a person takes no to."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Hulk, don't jump in yet! Let ___ to us this time.",
+   "full": "Hulk, don't jump in yet! Let them come to us this time.",
+   "options": [
+    {
+     "text": "them to come",
+     "right": false,
+     "tag": "to-after-make-let",
+     "ru": "Let + кого не берёт to: let them come.",
+     "en": "Let + a person needs no to: let them come."
+    },
+    {
+     "text": "they come",
+     "right": false,
+     "tag": "subject-for-object",
+     "ru": "После let нужна форма them, а не they, хоть по-русски «пусть они».",
+     "en": "After let the form is them, not they, even though Russian says «пусть они»."
+    },
+    {
+     "text": "them come",
+     "right": true,
+     "tag": null,
+     "ru": "«Пусть они сами идут к нам» — let them come: them и глагол в начальной форме.",
+     "en": "«Пусть они сами идут к нам» is let them come: them and the base form of the verb."
+    },
+    {
+     "text": "them coming",
+     "right": false,
+     "tag": "ing-after-make-let",
+     "ru": "После let them не идёт -ing: let them come.",
+     "en": "Let them is not followed by -ing: let them come."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "What did you learn in your last job?",
+   "full": "A lot. My manager helped me become more confident.",
+   "options": [
+    {
+     "text": "A lot. My manager helped me becoming more confident.",
+     "right": false,
+     "tag": "ing-after-make-let",
+     "ru": "После helped me не ставят -ing: helped me become.",
+     "en": "Helped me is not followed by -ing: helped me become."
+    },
+    {
+     "text": "A lot. My manager helped me become more confident.",
+     "right": true,
+     "tag": null,
+     "ru": "Helped me become: после help + кого — начальная форма (или to become).",
+     "en": "Helped me become: help + a person takes the base form (or to become)."
+    },
+    {
+     "text": "A lot. My manager helped me became more confident.",
+     "right": false,
+     "tag": "past-after-make-let",
+     "ru": "Прошлое показывает helped, второй глагол остаётся become.",
+     "en": "Helped shows the past; the second verb stays become."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «Новый тимлид заставил нас переписать весь код»?",
+   "full": "The new team lead made us rewrite all the code.",
+   "options": [
+    {
+     "text": "The new team lead made us rewrite all the code.",
+     "right": true,
+     "tag": null,
+     "ru": "Made us rewrite: после make + кого глагол в начальной форме, без to.",
+     "en": "Made us rewrite: make + a person takes the base form of the verb, with no to."
+    },
+    {
+     "text": "The new team lead made us to rewrite all the code.",
+     "right": false,
+     "tag": "to-after-make-let",
+     "ru": "Русское «переписать» хочется передать как to rewrite, но после made us частица to не нужна.",
+     "en": "Russian «переписать» tempts you to say to rewrite, but made us needs no to."
+    },
+    {
+     "text": "The new team lead made us rewrote all the code.",
+     "right": false,
+     "tag": "past-after-make-let",
+     "ru": "Прошедшее время передаёт только made, а rewrite остаётся в начальной форме.",
+     "en": "Only made carries the past; rewrite stays in its base form."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": true,
+   "sentence": "How did you get tickets? They were all sold out!",
+   "full": "I asked my cousin to help, and he let me use his account.",
+   "options": [
+    {
+     "text": "I asked my cousin to help, and he let me use his account.",
+     "right": true,
+     "tag": null,
+     "ru": "В asked my cousin to help есть to, а в let me use нет: после let + кого — начальная форма.",
+     "en": "Asked my cousin to help takes to, but let me use does not: let + a person takes the base form."
+    },
+    {
+     "text": "I asked my cousin to help, and he let me to use his account.",
+     "right": false,
+     "tag": "to-after-make-let",
+     "ru": "После ask + кого нужно to, а после let + кого — нет: let me use.",
+     "en": "Ask + a person takes to, but let + a person does not: let me use."
+    },
+    {
+     "text": "I asked my cousin to help, and he let me used his account.",
+     "right": false,
+     "tag": "past-after-make-let",
+     "ru": "Прошлое уже в let, второй глагол остаётся в начальной форме: use.",
+     "en": "Let is already past here; the second verb stays in its base form: use."
+    },
+    {
+     "text": "I asked my cousin to help, and he let me using his account.",
+     "right": false,
+     "tag": "ing-after-make-let",
+     "ru": "После let me не ставят -ing: let me use.",
+     "en": "Let me is not followed by -ing: let me use."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-let-help",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Nice healing, Mantis! You really helped us ___ that fight.",
+   "full": "Nice healing, Mantis! You really helped us win that fight.",
+   "options": [
+    {
+     "text": "win",
+     "right": true,
+     "tag": null,
+     "ru": "Helped us win: после help + кого — начальная форма глагола или to win.",
+     "en": "Helped us win: help + a person takes the base form or to win."
+    },
+    {
+     "text": "won",
+     "right": false,
+     "tag": "past-after-make-let",
+     "ru": "Прошлое уже в helped, поэтому win, а не won.",
+     "en": "The past is in helped already, so win, not won."
+    },
+    {
+     "text": "winning",
+     "right": false,
+     "tag": "ing-after-make-let",
+     "ru": "После helped us форма на -ing не подходит: helped us win.",
+     "en": "The -ing form does not fit after helped us: helped us win."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "healing — лечение"
+  }
+ ],
+ "placement": []
+}
