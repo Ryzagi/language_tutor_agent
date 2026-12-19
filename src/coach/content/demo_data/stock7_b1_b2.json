@@ -78,29 +78,29 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "After medical school, Dina got a job at the hospital ___ she did her training.",
-   "full": "After medical school, Dina got a job at the hospital where she did her training.",
+   "sentence": "After medical school, Dina got a job at the hospital ___.",
+   "full": "After medical school, Dina got a job at the hospital where she trained.",
    "options": [
     {
-     "text": "which",
+     "text": "where she trained in",
      "right": false,
-     "tag": "which-for-where",
-     "ru": "У did уже есть своё дополнение, her training, а «в» потерялось. Обучение было в больнице, поэтому where.",
-     "en": "Did already has its object, her training, and the in is lost. The training was in the hospital, so use where."
+     "tag": "where-plus-preposition",
+     "ru": "Where уже значит «в которой», и in в конце говорит это «в» ещё раз. Правильно where she trained.",
+     "en": "With where, the in at the end is extra: where already says in which. Say where she trained."
     },
     {
-     "text": "where",
+     "text": "where she trained",
      "right": true,
      "tag": null,
-     "ru": "Дина проходила обучение в этой больнице: where = «в которой». У did уже есть дополнение, her training.",
-     "en": "Dina did her training in the hospital, and where means in which. Did already has its own object, her training."
+     "ru": "Дина училась в этой больнице: where = «в которой», поэтому в конце ничего не нужно.",
+     "en": "Dina trained in the hospital, and where means in which. So where she trained, with nothing at the end."
     },
     {
-     "text": "that",
+     "text": "which she trained",
      "right": false,
      "tag": "which-for-where",
-     "ru": "That тут не может быть дополнением: у did уже есть her training. Для места, где всё было, нужно where.",
-     "en": "That has no job here: did already has its object, her training. For the place, use where."
+     "ru": "Which she trained теряет «в»: Дина училась in the hospital, а in здесь нет. Нужно where.",
+     "en": "Which she trained has lost the in: she trained in the hospital. Where holds that in."
     }
    ],
    "translation_ru": null,
@@ -271,29 +271,36 @@
    "kind": "pick_reply",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "Next map is Ilios!",
-   "full": "Oh no. That's the map where I always die first.",
+   "sentence": "Is this map a real city?",
+   "full": "Yes, Busan. It's the city where D.Va lives.",
    "options": [
     {
-     "text": "Oh no. That's the map that I always die first.",
+     "text": "Yes, Busan. It's the city D.Va lives.",
      "right": false,
-     "tag": "which-for-where",
-     "ru": "That здесь должно быть дополнением, но die дополнения не берёт, а «на» пропало. Нужно where.",
-     "en": "That needs to be an object here, but die takes no object, and the on is lost. Use where."
+     "tag": "where-dropped",
+     "ru": "Нет ни where, ни in, и город не связан с lives: живут in a city. Нужно where D.Va lives.",
+     "en": "There is no where and no in, so the city has no link to lives. People live in a city: where D.Va lives."
     },
     {
-     "text": "Oh no. That's the map where I always die first.",
+     "text": "Yes, Busan. It's the city which D.Va lives.",
+     "right": false,
+     "tag": "which-for-where",
+     "ru": "Which D.Va lives теряет «в»: живут in a city. Без in нужно where.",
+     "en": "Which D.Va lives has lost the in: people live in a city. With no in, use where."
+    },
+    {
+     "text": "Yes, Busan. It's the city where D.Va lives in.",
+     "right": false,
+     "tag": "where-plus-preposition",
+     "ru": "Where уже включает «в», поэтому in после lives — лишний.",
+     "en": "Where already holds the in, so the in after lives is extra."
+    },
+    {
+     "text": "Yes, Busan. It's the city where D.Va lives.",
      "right": true,
      "tag": null,
-     "ru": "Ты погибаешь на этой карте: where = «на которой». Die не берёт дополнения, так что which и that не подходят.",
-     "en": "You die first on this map: where means on which. Die takes no object, so which and that do not fit."
-    },
-    {
-     "text": "Oh no. That's the map which I always die first.",
-     "right": false,
-     "tag": "which-for-where",
-     "ru": "Which I always die first: у die нет дополнения, а предлог «на» потерян. Здесь нужно where.",
-     "en": "Which I always die first: die has no object, and the on is lost. Here you need where."
+     "ru": "D.Va живёт в этом городе: where = «в котором», и in в конце не нужен.",
+     "en": "D.Va lives in this city, and where means in which, so no in is needed at the end."
     }
    ],
    "translation_ru": null,
@@ -576,7 +583,7 @@
      "right": false,
      "tag": "who-for-whose-relative",
      "ru": "Who son — как «который сын»: who не говорит, чей это сын. Нужно whose.",
-     "en": "Who son is like «который сын»: who cannot show whose son it is. Use whose."
+     "en": "Who son is like «который сын»: who does not mean «чей». The son is hers, so use whose."
     },
     {
      "text": "whose the",
@@ -609,7 +616,7 @@
      "right": false,
      "tag": "who-for-whose-relative",
      "ru": "Which first album — «который первый альбом»: which не показывает, чей альбом. Нужно whose.",
-     "en": "Which first album does not show whose album it is. For «чей», use whose."
+     "en": "Which first album is like «который первый альбом»: which does not mean «чей». The album is the band's, so use whose."
     },
     {
      "text": "whose",
@@ -656,7 +663,7 @@
      "right": false,
      "tag": "who-for-whose-relative",
      "ru": "Which app — «который приложение»: which не передаёт «чей». Нужно whose.",
-     "en": "Which app does not say «чей»: which cannot show whose app it is. Use whose."
+     "en": "Which app is like «который приложение»: which does not mean «чей». The app is the bank's, so use whose."
     },
     {
      "text": "whose the",
@@ -689,7 +696,7 @@
      "right": false,
      "tag": "who-for-whose-relative",
      "ru": "Who cat — «который кот»: who не показывает, чей кот. Для «у которого» нужно whose.",
-     "en": "Who cat does not show whose cat it is. For «у которого», use whose."
+     "en": "Who cat is like «который кот»: who does not mean «чей». The cat is the jungler's, so use whose."
     },
     {
      "text": "whose",
@@ -748,7 +755,7 @@
      "right": false,
      "tag": "who-for-whose-relative",
      "ru": "Who wife — «который жена»: who не показывает, чья жена. Нужно whose.",
-     "en": "Who wife does not show whose wife it is. «Чья жена» is whose wife."
+     "en": "Who wife is like «который жена»: who does not mean «чей». «Чья жена» is whose wife."
     },
     {
      "text": "That's the man whose the wife is having a baby right now.",
@@ -814,7 +821,7 @@
      "right": false,
      "tag": "who-for-whose-relative",
      "ru": "Who videos не показывает, чьи это видео. «У которого видео» — whose videos.",
-     "en": "Who videos does not show whose videos they are. «У которого видео» is whose videos."
+     "en": "Who videos is like «который видео»: who does not mean «чей». «У которого видео» is whose videos."
     },
     {
      "text": "A streamer whose videos are short and really clear.",
@@ -1124,8 +1131,8 @@
      "text": "I live with",
      "right": true,
      "tag": null,
-     "ru": "«Парень, с которым я живу»: в английском предлог уходит в конец, the guy I live with.",
-     "en": "In English, the preposition goes to the end of the clause: the guy I live with."
+     "ru": "«Парень, с которым я живу»: в обычной английской речи предлог уходит в конец, the guy I live with.",
+     "en": "In everyday English, the preposition goes to the end of the clause: the guy I live with."
     },
     {
      "text": "I live",
@@ -1144,28 +1151,35 @@
    "interest": "general",
    "contrast": true,
    "sentence": "The woman ___ at the bus stop was my old maths teacher.",
-   "full": "The woman I was talking to at the bus stop was my old maths teacher.",
+   "full": "The woman I spoke to at the bus stop was my old maths teacher.",
    "options": [
     {
-     "text": "I was talking to",
-     "right": true,
-     "tag": null,
-     "ru": "Talk to: to уходит в конец описания, а who можно не ставить.",
-     "en": "You talk to someone: to moves to the end of the clause, and no who is needed."
-    },
-    {
-     "text": "to who I was talking",
+     "text": "to who I spoke",
      "right": false,
      "tag": "preposition-first-who",
      "ru": "Перед who предлог не ставят: формально to whom, а в обычной речи to уходит в конец.",
      "en": "A preposition does not go before who: formal English says to whom. In normal speech, to goes to the end."
     },
     {
-     "text": "I was talking to her",
+     "text": "I spoke to",
+     "right": true,
+     "tag": null,
+     "ru": "Speak to: to уходит в конец описания, а who можно не ставить.",
+     "en": "You speak to someone: to moves to the end of the clause, and no who is needed."
+    },
+    {
+     "text": "to whom I spoke to",
      "right": false,
-     "tag": "pronoun-after-end-preposition",
-     "ru": "Her лишнее: to в конце уже указывает на эту женщину.",
-     "en": "Her is extra: the to at the end already points to the woman."
+     "tag": "preposition-doubled",
+     "ru": "To стоит дважды: перед whom и в конце. Предлог нужен один раз: to whom I spoke (книжно) или I spoke to.",
+     "en": "To stands twice here, before whom and at the end. Use it once: to whom I spoke (formal) or I spoke to."
+    },
+    {
+     "text": "I spoke",
+     "right": false,
+     "tag": "preposition-dropped-at-end",
+     "ru": "Пропал to: говорят to someone, и to стоит в конце описания.",
+     "en": "The to is missing: you speak to someone, and to stands at the end of the clause."
     }
    ],
    "translation_ru": null,
@@ -1198,7 +1212,14 @@
      "right": true,
      "tag": null,
      "ru": "«Рядом с которой»: next to уходит в конец описания, the girl I sat next to.",
-     "en": "In English, next to goes to the end of the clause: the girl I sat next to."
+     "en": "In everyday English, next to goes to the end of the clause: the girl I sat next to."
+    },
+    {
+     "text": "She's the girl next to whom I sat next to at your party.",
+     "right": false,
+     "tag": "preposition-doubled",
+     "ru": "Next to стоит дважды. Нужно один раз: next to whom I sat (книжно) или I sat next to, оба верны.",
+     "en": "Next to stands twice. Say it once: next to whom I sat (formal) or I sat next to. Both are right."
     }
    ],
    "translation_ru": null,
@@ -1220,6 +1241,13 @@
      "en": "With who is «с которым» word for word, but who cannot follow with. Usually with goes to the end."
     },
     {
+     "text": "The guy with whom I go to the gym with is moving to Minsk.",
+     "right": false,
+     "tag": "preposition-doubled",
+     "ru": "With повторён: перед whom и в конце. Оставь один: with whom I go to the gym (книжно) или I go to the gym with.",
+     "en": "With comes twice, before whom and at the end. Keep one: with whom I go to the gym (formal) or I go to the gym with."
+    },
+    {
      "text": "The guy I go to the gym with is moving to Minsk.",
      "right": true,
      "tag": null,
@@ -1232,13 +1260,6 @@
      "tag": "preposition-dropped-at-end",
      "ru": "Пропал with: «с которым» нельзя потерять, в английском он стоит в конце описания.",
      "en": "The with is missing: you go to the gym with someone, and with stands at the end of the clause."
-    },
-    {
-     "text": "The guy I go to the gym with him is moving to Minsk.",
-     "right": false,
-     "tag": "pronoun-after-end-preposition",
-     "ru": "Him лишнее: описание уже про этого парня.",
-     "en": "Him is extra: the clause is already about the guy."
     }
    ],
    "translation_ru": null,
@@ -1253,18 +1274,25 @@
    "full": "My cousin Yan. He's the one I travelled around Spain with.",
    "options": [
     {
+     "text": "My cousin Yan. He's the one with whom I travelled around Spain with.",
+     "right": false,
+     "tag": "preposition-doubled",
+     "ru": "With стоит и перед whom, и в конце. Хватит одного: with whom I travelled (книжно) или I travelled around Spain with.",
+     "en": "With stands both before whom and at the end. One is enough: with whom I travelled (formal) or I travelled around Spain with."
+    },
+    {
+     "text": "My cousin Yan. He's the one I travelled around Spain.",
+     "right": false,
+     "tag": "preposition-dropped-at-end",
+     "ru": "Пропал with: «с которым» нельзя потерять, он стоит в самом конце, после Spain.",
+     "en": "The with is missing: you travel with someone, so with must stand at the end, after Spain."
+    },
+    {
      "text": "My cousin Yan. He's the one I travelled around Spain with.",
      "right": true,
      "tag": null,
      "ru": "«С которым» — это with, и он уходит в самый конец описания, после Spain.",
      "en": "«С которым» becomes with at the very end of the clause, after Spain."
-    },
-    {
-     "text": "My cousin Yan. He's the one with who I travelled around Spain.",
-     "right": false,
-     "tag": "preposition-first-who",
-     "ru": "После with не ставят who: формально with whom. В обычной речи with идёт в конец.",
-     "en": "Who does not follow with: formal English has with whom. In normal speech, with goes to the end."
     },
     {
      "text": "My cousin Yan. He's the one I travelled around Spain with him.",
@@ -1300,11 +1328,11 @@
      "en": "The for is missing: you work for someone, and for stands at the end of the clause."
     },
     {
-     "text": "Yes, call the manager for who I worked. She knows my work well.",
+     "text": "Yes, call the manager for whom I worked for. She knows my work well.",
      "right": false,
-     "tag": "preposition-first-who",
-     "ru": "После for who не ставят: формально for whom. В обычной речи for уходит в конец.",
-     "en": "Who does not follow for: formal English has for whom. In everyday speech, for goes to the end."
+     "tag": "preposition-doubled",
+     "ru": "For стоит дважды. Предлог ставят один раз: for whom I worked (книжно) или I worked for, оба верны.",
+     "en": "For stands twice. A preposition stands once: for whom I worked (formal) or I worked for. Both are right."
     },
     {
      "text": "Yes, call the manager I worked for her. She knows my work well.",
@@ -1475,29 +1503,36 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "Our developers don't like the room ___. It has no windows.",
-   "full": "Our developers don't like the room we work in. It has no windows.",
+   "sentence": "Nobody on our team likes the room ___. It has no windows.",
+   "full": "Nobody on our team likes the room we're stuck in. It has no windows.",
    "options": [
     {
-     "text": "we work in it",
+     "text": "we're stuck in it",
      "right": false,
      "tag": "pronoun-after-end-preposition",
      "ru": "It лишнее: описание уже про комнату, а in указывает на неё.",
      "en": "It is extra: the clause is already about the room, and in points to it."
     },
     {
-     "text": "where we work in",
+     "text": "where we're stuck in",
      "right": false,
      "tag": "where-plus-preposition",
      "ru": "Where уже несёт «в», так что in в конце не нужен.",
      "en": "Where already holds the in, so you do not need in at the end."
     },
     {
-     "text": "we work in",
+     "text": "we're stuck",
+     "right": false,
+     "tag": "preposition-dropped-at-end",
+     "ru": "Пропал in: застревают in a room, и in стоит в конце описания.",
+     "en": "The in is missing: you are stuck in a room, and in stands at the end of the clause."
+    },
+    {
+     "text": "we're stuck in",
      "right": true,
      "tag": null,
-     "ru": "Work in: in уходит в конец описания, и where не нужно.",
-     "en": "You work in a room: in goes to the end of the clause, and no where is needed."
+     "ru": "Be stuck in — сидеть где-то без выхода: in уходит в конец описания, и where не нужно.",
+     "en": "You are stuck in a room: in goes to the end of the clause, and no where is needed."
     }
    ],
    "translation_ru": null,
