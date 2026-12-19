@@ -650,6 +650,12 @@ GONE_LIVE: tuple[str, ...] = (
     "b1-question-word-to",
     "b1-question-tags",
     "b1-negative-questions",
+    "b1-so-neither",
+    "b1-uncountable-tricky",
+    "b1-no-none",
+    "b1-friend-of-mine",
+    "b1-articles-names",
+    "b1-all-every-whole",
 )
 
 
