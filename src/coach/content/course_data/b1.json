@@ -2791,7 +2791,8 @@
     "tag-wrong-helper: be for do, do for be, did for was, do for can, will for do. With have as a main verb don't you and haven't you are both right (both_fine): use do for have only with the present perfect (You've seen it, haven't you? / ...don't you?).",
     "Never tags after I am (aren't I), let's (shall we), a command (will you?), there is, this or that as the subject, everybody or nobody, or a negative word with no not (never, nothing, hardly): the card does not teach them. Never offer right?, yes? or no? as wrong (both_fine).",
     "Spread the keys over do, does, did, am, is, are, was, were, can, will and have of the present perfect, with positive and negative sentences about half each, so that no one tag is the key more than four times.",
-    "The learner has not met answers to negative questions (taught next): no exercise turns on yes or no after Aren't you...?."
+    "The learner has not met answers to negative questions (taught next): no exercise turns on yes or no after Aren't you...?.",
+    "An explanation of the isn't it slip says that isn't it fits only after a sentence with it is (or this is, that is), never that it follows is in general (She is here, isn't it? is the slip itself) and never not after any sentence. And an explanation never writes a noun and its pronoun as a sentence (Your neighbours are they.): say for your neighbours the pronoun is they."
    ]
   },
   {
@@ -2885,7 +2886,8 @@
     "main-verb-short-answer only with like, love, need or use + a thing in the question (Don't you like sushi?): never after want to or would like to (Yes, I want. is a2-short-replies' mistake), never a verb that can stand alone (know, understand, agree, see, remember, work), where Yes, I know. is right, and never have (Yes, I have. is British).",
     "Never offer as wrong: Are you not...? for Aren't you...?, a bare Yes. or No. that matches the facts, or a full answer such as Yes, I like it. (both_fine).",
     "Spread the questions over Aren't, Isn't, Don't, Doesn't, Didn't, Can't and Haven't, and the subjects over you, he, she and they.",
-    "contraction-at-end (a1-short-answers' tag, new here) gives a yes answer with be its own set, where every option starts with Yes (Aren't you coming with us?: Yes, I am. / Yes, I'm. / Yes, I do.): use it in about four exercises after Aren't and Isn't, so that Yes, I am and Yes, she is are keys too. Only in a yes answer (No, I'm not. is right), and only am, is or are."
+    "contraction-at-end (a1-short-answers' tag, new here) gives a yes answer with be its own set, where every option starts with Yes (Aren't you on duty tonight?: Yes, I am. / Yes, I'm. / Yes, I do.): use it in about four exercises after Aren't and Isn't, so that Yes, I am and Yes, she is are keys too. Only as the last word of a yes answer with am, is or are: never in a no answer (No, I'm not. is right), never before a word that completes it (Yes, I'm coming. is right), never with have, and never after a do question.",
+    "yes-agrees-with-negative never after a question that is a reproach (Haven't you packed yet? Yes, I've only just got home. can be heard as yes, I know): only where the question truly asks for the fact."
    ]
   },
   {
@@ -3068,6 +3070,16 @@
       "wrong": "The police is coming.",
       "right": "The police are coming.",
       "from_russian": "«Полиция едет», «одежда мокрая», «лестница крутая»: в русском эти слова в единственном числе."
+     },
+     {
+      "tag": "many-for-much",
+      "family": "noun-forms",
+      "owner": "a1-much-many",
+      "what_ru": "Ставит many перед неисчисляемым существительным: many information, how many luggage.",
+      "what_en": "Uses many before an uncountable noun (many information, how many luggage).",
+      "wrong": "There isn't many information about it online.",
+      "right": "There isn't much information about it online.",
+      "from_russian": "«Много информации», «сколько багажа»: в русском одно слово «много» и для much, и для many."
      }
     ],
     "contrast": [],
@@ -3086,7 +3098,9 @@
     "Nouns: advice, news, information, homework, furniture, luggage, work (a job) and hair (on the head) for the main slot; clothes, stairs and the police for plural-right. Never team, family, staff or government (both_fine), and never money, bread, water, milk, rice or music as the tested noun (a1-uncountable-basic's).",
     "hair only with uncountable-plural-verb (Her hair are long.): a hair and hairs are right for single hairs, so never offer them. work only where it means a job (I'm looking for a work.): a work and works are right for a work of art or a writer's works. news never with -s (nobody writes newses): test it with a and with are.",
     "Never offer as wrong: a tip, a job, a suitcase, a piece of advice, a piece of furniture, some advice (both_fine), or Police are without the.",
-    "Spread the 24 over all eight main nouns (no noun more than four times), with statements, negatives (There isn't much information) and questions (Is there any news?)."
+    "Spread the 24 over all eight main nouns (no noun more than four times), with statements, negatives (There isn't much information) and questions (Is there any news?).",
+    "many-for-much (a1-much-many's tag, new here) gives a gap a wrong option with neither a nor -s, so that the plainest option is not always the key (There isn't ___ about it online.: much information / many information / much informations; How ___ do you have?: much luggage / many luggage / much luggages): use it in about four gaps, in negatives and questions, where much is the natural key. Not in a positive statement, where a lot of is what people say.",
+    "An explanation says hair on the head is uncountable, never that hair is uncountable outright (two grey hairs is right)."
    ]
   },
   {
@@ -3169,11 +3183,11 @@
       "family": "literal",
       "owner": "b1-no-none",
       "slot": "no-right",
-      "what_ru": "Ставит not прямо перед существительным: There is not milk.",
-      "what_en": "Puts not directly before a noun instead of no.",
-      "wrong": "There is not milk in the fridge.",
-      "right": "There is no milk in the fridge.",
-      "from_russian": "«Нет молока»: русское «нет» стоит прямо перед существительным, и его переводят как not."
+      "what_ru": "Ставит not прямо перед существительным в единственном числе без артикля: There is not lift.",
+      "what_en": "Puts not directly before a singular countable noun with no article, instead of no.",
+      "wrong": "There is not lift in this building.",
+      "right": "There is no lift in this building.",
+      "from_russian": "«Нет лифта»: русское «нет» стоит прямо перед существительным, и его переводят как not."
      },
      {
       "tag": "none-before-noun",
@@ -3207,11 +3221,13 @@
    },
    "cautions": [
     "Main slot (key: none or none of). In a gap on the word before of: no-for-none with nobody-of-them (___ my friends came to the party.: None of / No of / Nobody of). In a gap where none stands alone after the verb: no-for-none with not-with-no-word (I wanted some cake, but there ___ left.: was none / was no / wasn't none). any-before-not and no-word-subject-with-not change the verb as well: whole-sentence kinds (None of my friends came. / Any of my friends didn't come. / None of my friends didn't come. / No of my friends came.).",
-    "no-right slot (key: no): none-before-noun with not-for-no (There's ___ milk in the fridge.: no / none / not). The key is the shortest option there: keep this slot to about a third of the gaps.",
+    "no-right slot (key: no): none-before-noun with not-for-no (There's ___ lift in this building.: no / none / not). The key is the shortest option there: keep this slot to about a third of the gaps.",
     "no-word-subject-with-not and not-with-no-word only where the scene shows that none of them did it or that nothing was left (I waited an hour, but none of my friends didn't come.): out of context None of them didn't pass can mean that all passed. Double negatives are heard in dialects and songs: plain statements only, never a quote, a lyric or a game character's line.",
-    "not-for-no never in a correction (There's not milk in it, there's cream. is heard), and never before much, many, a, one or enough (There's not much milk. is right). any-before-not only in a plain statement: If any of them didn't come... and questions with any are right. none-before-noun never in none other or none the + a comparative (set phrases).",
+    "not-for-no only before a singular countable noun with no article (not lift, not bus, not window) or straight after got, where not cannot be the short n't of the verb (I've got not time. is the slip; I've not got time. and I haven't got time. are right). After is or are, before an uncountable or a plural noun, not is acceptable English (There isn't milk in the fridge., There are not classes on Monday.). not-for-no never in a correction (There's not milk in it, there's cream. is heard), and never before much, many, a, one or enough (There's not much milk. is right). any-before-not only in a plain statement: If any of them didn't come... and questions with any are right. none-before-noun never in none other or none the + a comparative (set phrases).",
     "Never offer as wrong: None of them is / are, Nobody, No one, Not one of them, There isn't any milk, I don't have any, I have none (both_fine). In a gap before of, never Neither (b2-both-either-neither) and never Not one.",
-    "Spread: about eight on none of (people and things: my friends, these apps, the tickets), about five on none alone (there was none left, I have none), about seven on no + a noun, and four whole sentences for any-before-not and no-word-subject-with-not."
+    "Spread: about eight on none of (people and things: my friends, these apps, the tickets), about five on none alone (there was none left, I have none), about seven on no + a noun, and four whole sentences for any-before-not and no-word-subject-with-not.",
+    "An explanation of not for no never says that not cannot stand before a noun (There isn't milk in the fridge. is right): give the reason that holds in this sentence: a singular countable noun with no article needs no (no lift, no bus), or not cannot follow got. And never say that no goes straight before a noun (no fresh bread): no goes before a noun or its adjective; before of it is none.",
+    "Where a whole sentence has three options and its key is the shortest (every other slip adds a word), add no-for-none as a fourth option (No of us had our ultimates ready.), so that the key has the middle length."
    ]
   },
   {
@@ -3302,6 +3318,16 @@
       "wrong": "Did you read the today's news?",
       "right": "Did you read today's news?",
       "from_russian": null
+     },
+     {
+      "tag": "apostrophe-in-yours",
+      "family": "pronouns",
+      "owner": "b1-friend-of-mine",
+      "what_ru": "Пишет yours, hers, ours, theirs с апострофом, как Anna's: a colleague of your's.",
+      "what_en": "Writes yours, hers, ours or theirs with an apostrophe, on the model of Anna's (a colleague of your's).",
+      "wrong": "Yesterday I met a colleague of your's.",
+      "right": "Yesterday I met a colleague of yours.",
+      "from_russian": "После of ждут форму с 's, как в a friend of Anna's, и дописывают апостроф к уже готовому слову yours."
      }
     ],
     "contrast": [
@@ -3325,7 +3351,9 @@
     "In the main slot the key is the only option with mine, yours or hers and often the longest: vary the noun (friend, colleague, cousin, neighbour, classmate, teammate), the pronoun and a or this, and keep this slot to about ten of the 24. this only as this + my, your or his (this your colleague): never that, since that my friend can be that + a clause.",
     "of-me-for-of-mine only after friend, colleague, cousin, neighbour, classmate or teammate: a photo of me, a picture of her and a video of us are right. one-from-for-one-of only where one is a person (One from my cousins lives in Kazan.): I got one from my friends can be a gift from them.",
     "time-word-without-s and the-before-name-s only with today, yesterday and tomorrow (today's news, yesterday's meeting, tomorrow's game). After a week or two weeks the apostrophe is often not written and is never heard (both_fine), so a week's holiday stands only in context, never as a key.",
-    "The learner knows mine, yours (a1-possessive-pronouns) and 's (a1-possessive-s): no plural possessives (my parents' house)."
+    "The learner knows mine, yours (a1-possessive-pronouns) and 's (a1-possessive-s): no plural possessives (my parents' house).",
+    "apostrophe-in-yours (new) gives the main slot a wrong option that holds the possessive word, so that the key is not the only option with yours, hers, ours or theirs (a colleague of yours / a colleague of your's / a colleague of you / a your colleague): use it in about five exercises. Only your's, her's, our's and their's: never with mine or his, and never its or it's.",
+    "An explanation never says that two words never go together (This and your never stand side by side breaks on Is this your bag?; a and my breaks on a friend of my brother): say what this place needs. And a comma follows a quoted word or phrase that opens an explanation (After of, you need mine.)."
    ]
   },
   {
@@ -3523,6 +3551,17 @@
       "wrong": "I go running every mornings.",
       "right": "I go running every morning.",
       "from_russian": "В русском «каждые» бывает и во множественном числе: «каждые выходные»."
+     },
+     {
+      "tag": "the-left-out",
+      "family": "articles",
+      "owner": "a1-the",
+      "slot": "each",
+      "what_ru": "Пропускает the после each of: each of players.",
+      "what_en": "Leaves out the after each of (each of players).",
+      "wrong": "Each of players gets a medal.",
+      "right": "Each of the players gets a medal.",
+      "from_russian": "«Каждый из игроков»: в русском нет артикля, и после of его пропускают."
      }
     ],
     "contrast": [
@@ -3552,7 +3591,8 @@
     "each slot: every-of with no-plural-s (___ got a medal.: Each of the players / Every of the players / Each of the player). Never every one of, all of or all the as an option there (right).",
     "every-for-two and every-with-plural are alone in their slots: whole-sentence kinds only, in a sentence that also holds a whole-slot form, so that the other wrong options come from it (I go running every morning, and on Sundays I run around the whole lake. / ...every mornings... / ...around all lake.). every-for-two only with two things that are plainly two (hands, eyes, ears, the two sides of a street, my two sisters); every-with-plural never after a number or few (every two days, every few weeks are right).",
     "Never offer as wrong: each day for every day, every one of them for each of them, all of them, all the players, everybody (both_fine).",
-    "The learner has not met each other (next theme), both, either, neither or most of (B2): none of them in a key or an option."
+    "The learner has not met each other (next theme), both, either, neither or most of (B2): none of them in a key or an option.",
+    "the-left-out (a1-the's tag, new here) gives the each slot a third slip, so that a gap there can have four options and the key is not the one option that shares a word with each of the others (___ gets a medal.: Each of the players / Every of the players / Each of the player / Each of players): use it in the each gaps. Only where the noun has no my, these or our before it."
    ]
   },
   {

@@ -646,6 +646,10 @@ GONE_LIVE: tuple[str, ...] = (
     "b1-so-that-purpose",
     "b1-where-whose",
     "b1-preposition-at-end",
+    "b1-indirect-questions",
+    "b1-question-word-to",
+    "b1-question-tags",
+    "b1-negative-questions",
 )
 
 
