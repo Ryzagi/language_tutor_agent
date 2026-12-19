@@ -12,8 +12,8 @@
      "text": "can rain",
      "right": false,
      "tag": "can-for-might",
-     "ru": "Can говорит о том, что бывает вообще: It can rain a lot in April. О дожде сегодня днём, в один конкретный раз, нужно might.",
-     "en": "Can is about things in general: It can rain a lot in April. For rain at one stated time, this afternoon, use might."
+     "ru": "Когда речь о вероятности, can говорит о том, что бывает вообще: It can rain a lot in April. О дожде сегодня днём, в один конкретный раз, нужно might.",
+     "en": "When we talk about a chance, can is for things in general: It can rain a lot in April. For rain at one stated time, this afternoon, use might."
     },
     {
      "text": "might rain",
@@ -78,29 +78,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Ben ___ the race on Sunday. He's been training for months.",
-   "full": "Ben might win the race on Sunday. He's been training for months.",
+   "sentence": "Take my number. You ___ lost in the old town.",
+   "full": "Take my number. You might get lost in the old town.",
    "options": [
     {
-     "text": "might wins",
+     "text": "might to get",
      "right": false,
-     "tag": "s-after-modal",
-     "ru": "После might глагол всегда в базовой форме, и после he тоже: might win, а не might wins.",
-     "en": "After might the verb is always in its base form, after he too: might win, not might wins."
+     "tag": "can-with-to",
+     "ru": "После might to не ставят: might get. Русское «можешь заблудиться» тянет к to, но после might его нет.",
+     "en": "No to after might: might get. Russian «можешь заблудиться» pulls toward to, but might takes none."
     },
     {
-     "text": "maybe wins",
+     "text": "maybe get",
      "right": false,
      "tag": "maybe-as-modal",
-     "ru": "Maybe — наречие, на место might его не ставят. Можно Maybe Ben will win, а здесь нужно might win.",
-     "en": "Maybe is an adverb, and it does not take the place of might. Maybe Ben will win is fine; here you need might win."
+     "ru": "Maybe — наречие, а не глагол вроде might: You maybe get lost так не говорят. Нужно might get или Maybe you will get lost.",
+     "en": "Maybe is an adverb, not a verb like might, so You maybe get lost is wrong. Say might get, or Maybe you will get lost."
     },
     {
-     "text": "might win",
+     "text": "might get",
      "right": true,
      "tag": null,
-     "ru": "Might + win без -s: победа возможна, но не точна.",
-     "en": "Might plus win, with no -s: a win is possible, but not certain."
+     "ru": "Might get lost: «можешь заблудиться» — это возможность, а не факт. После might глагол без to.",
+     "en": "Might get lost: getting lost is possible, not certain. After might the verb has no to."
     }
    ],
    "translation_ru": null,
@@ -144,29 +144,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "I love that sofa, but it ___ through our door.",
-   "full": "I love that sofa, but it may not fit through our door.",
+   "sentence": "I love that sofa, but we ___ it through our door.",
+   "full": "I love that sofa, but we might not get it through our door.",
    "options": [
     {
-     "text": "may not fit",
+     "text": "might not get",
      "right": true,
      "tag": null,
-     "ru": "May not + fit: «может не пройти». Not стоит после may, а глагол без to и без -s.",
-     "en": "May not plus fit: perhaps the sofa won't go through. Not goes after may, and the verb has no to and no -s."
+     "ru": "Might not + get: «может, не пронесём». Not стоит после might, а глагол без to.",
+     "en": "Might not plus get: perhaps we won't get it through. Not goes after might, and the verb has no to."
     },
     {
-     "text": "may not to fit",
+     "text": "might not to get",
      "right": false,
      "tag": "can-with-to",
-     "ru": "После may not глагол тоже без to: may not fit.",
-     "en": "After may not the verb has no to either: may not fit."
+     "ru": "После might not глагол тоже без to: might not get.",
+     "en": "After might not the verb has no to either: might not get."
     },
     {
-     "text": "may not fits",
+     "text": "maybe not get",
      "right": false,
-     "tag": "s-after-modal",
-     "ru": "It здесь — диван, но после may not глагол не берёт -s: may not fit.",
-     "en": "It is the sofa here, but after may not the verb takes no -s: may not fit."
+     "tag": "maybe-as-modal",
+     "ru": "Это «может, не пронесём» слово в слово, но maybe — наречие, а не глагол. Нужно we might not get.",
+     "en": "This copies the Russian word for word, but maybe is an adverb, not a verb. Say we might not get."
     }
    ],
    "translation_ru": null,
@@ -184,8 +184,8 @@
      "text": "can snow",
      "right": false,
      "tag": "can-for-might",
-     "ru": "Can — про то, что бывает вообще (It can snow in October here). Про снег на следующей неделе, в один раз, нужно may.",
-     "en": "Can is about things in general (It can snow in October here). For snow next week, at one stated time, use may."
+     "ru": "Когда речь о вероятности, can говорит о том, что бывает вообще (It can snow in October here). Про снег на следующей неделе, в один раз, нужно may.",
+     "en": "When we talk about a chance, can is for things in general (It can snow in October here). For snow next week, at one stated time, use may."
     },
     {
      "text": "may to snow",
@@ -250,69 +250,62 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Please take a seat. Dr Silva ___ a few minutes late.",
-   "full": "Please take a seat. Dr Silva may be a few minutes late.",
+   "sentence": "We're short of nurses tonight, so I ___ a double shift.",
+   "full": "We're short of nurses tonight, so I might work a double shift.",
    "options": [
     {
-     "text": "maybe",
+     "text": "maybe work",
      "right": false,
      "tag": "maybe-as-modal",
-     "ru": "Maybe — наречие «может быть», в нём нет глагола. Dr Silva maybe a few minutes late — без глагола; нужно may be.",
-     "en": "Maybe is an adverb with no verb in it. Dr Silva maybe a few minutes late has no verb: you need may be."
+     "ru": "Maybe — наречие, на место might его не ставят: I maybe work так не говорят. Можно Maybe I'll work.",
+     "en": "Maybe is an adverb and does not take the place of might: I maybe work is wrong. Maybe I'll work is fine."
     },
     {
-     "text": "may be",
+     "text": "might work",
      "right": true,
      "tag": null,
-     "ru": "May be — may + be: «доктор, может быть, немного опоздает». Два слова, без to.",
-     "en": "May be is may plus be: the doctor will possibly be a few minutes late. Two words, with no to."
+     "ru": "Might work: две смены подряд возможны, но не точны. Глагол после might без to.",
+     "en": "Might work: a double shift is possible, not certain. The verb after might has no to."
     },
     {
-     "text": "may to be",
+     "text": "might to work",
      "right": false,
      "tag": "can-with-to",
-     "ru": "После may to не ставят: may be, а не may to be.",
-     "en": "No to after may: may be, not may to be."
+     "ru": "После might глагол идёт без to: might work.",
+     "en": "After might the verb comes with no to: might work."
     }
    ],
    "translation_ru": null,
-   "gloss": null
+   "gloss": "double shift — две смены подряд"
   },
   {
    "theme": "b1-might-may",
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "The manager ___ you this week. She has two more people to interview.",
-   "full": "The manager might call you this week. She has two more people to interview.",
+   "sentence": "They ___ you back this week. They have two more people to interview.",
+   "full": "They might call you back this week. They have two more people to interview.",
    "options": [
     {
      "text": "might call",
      "right": true,
      "tag": null,
-     "ru": "Might + call: менеджер, может быть, позвонит. Глагол после might без to и без -s.",
-     "en": "Might plus call: perhaps the manager will phone. After might the verb has no to and no -s."
+     "ru": "Might call: «может быть, перезвонят». После might глагол без to.",
+     "en": "Might call: perhaps they will phone you back. After might the verb has no to."
     },
     {
      "text": "might to call",
      "right": false,
      "tag": "can-with-to",
-     "ru": "После might to не нужен: might call. Русское «может позвонить» тянет к to.",
-     "en": "Might needs no to after it: might call. Russian «может позвонить» pulls toward to."
+     "ru": "После might to не нужен: might call. Русское «могут перезвонить» тянет к to.",
+     "en": "Might needs no to after it: might call. Russian «могут перезвонить» pulls toward to."
     },
     {
-     "text": "might calls",
-     "right": false,
-     "tag": "s-after-modal",
-     "ru": "The manager — это she, но после might глагол без -s: might call.",
-     "en": "The manager is she, but after might the verb has no -s: might call."
-    },
-    {
-     "text": "maybe calls",
+     "text": "maybe call",
      "right": false,
      "tag": "maybe-as-modal",
-     "ru": "Maybe — наречие, а не замена might. The manager maybe calls так не говорят; можно Maybe she will call.",
-     "en": "Maybe is an adverb, not a word in place of might. The manager maybe calls is wrong; Maybe she will call is fine."
+     "ru": "Maybe — наречие, а не замена might. They maybe call you back так не говорят; можно Maybe they will call.",
+     "en": "Maybe is an adverb, not a word in place of might. They maybe call you back is wrong; Maybe they will call is fine."
     }
    ],
    "translation_ru": null,
@@ -323,8 +316,8 @@
    "kind": "fill_gap",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Ask Katya before you post the photos. She ___ them online.",
-   "full": "Ask Katya before you post the photos. She might not want them online.",
+   "sentence": "Ask Katya and Lena before you post the photos. They ___ them online.",
+   "full": "Ask Katya and Lena before you post the photos. They might not want them online.",
    "options": [
     {
      "text": "might not to want",
@@ -334,18 +327,18 @@
      "en": "To has no place after might not: might not want, just as after might."
     },
     {
-     "text": "might not wants",
+     "text": "maybe not want",
      "right": false,
-     "tag": "s-after-modal",
-     "ru": "Хотя подлежащее she, глагол после might not остаётся в базовой форме: want, без -s.",
-     "en": "The subject is she, but after might not the verb stays in its base form: want, with no -s."
+     "tag": "maybe-as-modal",
+     "ru": "They maybe not want — это «может, не хотят» слово в слово, но maybe — наречие, а не глагол. Нужно might not want.",
+     "en": "They maybe not want copies the Russian word for word, but maybe is an adverb, not a verb. Say might not want."
     },
     {
      "text": "might not want",
      "right": true,
      "tag": null,
-     "ru": "Might not + want: «она, может, не захочет». Not после might, глагол без to и без -s.",
-     "en": "Might not plus want: perhaps she won't want them there. Not goes after might, and the verb has no to and no -s."
+     "ru": "Might not + want: «они, может, не захотят». Not после might, глагол без to.",
+     "en": "Might not plus want: perhaps they won't want them there. Not goes after might, and the verb has no to."
     }
    ],
    "translation_ru": null,
@@ -423,35 +416,35 @@
    "interest": "general",
    "contrast": false,
    "sentence": "Как сказать: «Давай перенесём пикник на воскресенье: в субботу может пойти дождь»?",
-   "full": "Let's move the picnic to Sunday. It might rain on Saturday.",
+   "full": "Let's move the picnic to Sunday. It may rain on Saturday.",
    "options": [
     {
      "text": "Let's move the picnic to Sunday. It can rain on Saturday.",
      "right": false,
      "tag": "can-for-might",
-     "ru": "Русское «может» тянет к can, но can — про то, что бывает вообще. Про дождь в одну субботу говорят might.",
-     "en": "Russian «может» pulls toward can, but can is about things in general. For rain on one stated Saturday, use might."
+     "ru": "Русское «может» тянет к can, но когда речь о вероятности, can говорит о том, что бывает вообще. Про дождь в одну субботу говорят may.",
+     "en": "Russian «может» pulls toward can, but when we talk about a chance, can is for things in general. For rain on one stated Saturday, use may."
     },
     {
      "text": "Let's move the picnic to Sunday. It maybe rains on Saturday.",
      "right": false,
      "tag": "maybe-as-modal",
-     "ru": "Maybe — наречие, а не глагол, поэтому It maybe rains так не говорят. Нужно It might rain или Maybe it will rain.",
-     "en": "Maybe is an adverb, not a verb, so It maybe rains is wrong. Say It might rain, or Maybe it will rain."
+     "ru": "Maybe — наречие, а не глагол, поэтому It maybe rains так не говорят. Нужно It may rain или Maybe it will rain.",
+     "en": "Maybe is an adverb, not a verb, so It maybe rains is wrong. Say It may rain, or Maybe it will rain."
     },
     {
-     "text": "Let's move the picnic to Sunday. It might rain on Saturday.",
+     "text": "Let's move the picnic to Sunday. It may rain on Saturday.",
      "right": true,
      "tag": null,
-     "ru": "Might rain: дождь в субботу возможен, но не точен. Глагол после might в базовой форме.",
-     "en": "Might rain: rain on Saturday is possible but not certain. The verb after might is in its base form."
+     "ru": "May rain: дождь в субботу возможен, но не точен. Глагол после may в базовой форме.",
+     "en": "May rain: rain on Saturday is possible but not certain. The verb after may is in its base form."
     },
     {
-     "text": "Let's move the picnic to Sunday. It might rains on Saturday.",
+     "text": "Let's move the picnic to Sunday. It may rains on Saturday.",
      "right": false,
      "tag": "s-after-modal",
-     "ru": "После might глагол не меняется: might rain, без -s.",
-     "en": "The verb after might does not change: might rain, with no -s."
+     "ru": "После may глагол не меняется: may rain, без -s.",
+     "en": "The verb after may does not change: may rain, with no -s."
     }
    ],
    "translation_ru": null,
@@ -602,28 +595,28 @@
    "interest": "general",
    "contrast": false,
    "sentence": "Sofia can drive us to the station on Saturday, right?",
-   "full": "Let's ask her first. She might have plans that day.",
+   "full": "Let's ask her first. She may have plans that day.",
    "options": [
     {
-     "text": "Let's ask her first. She might has plans that day.",
+     "text": "Let's ask her first. She may has plans that day.",
      "right": false,
      "tag": "s-after-modal",
-     "ru": "После might глагол в базовой форме: have, а не has, хотя подлежащее she.",
-     "en": "After might the verb is in its base form: have, not has, though the subject is she."
+     "ru": "После may глагол в базовой форме: have, а не has, хотя подлежащее she.",
+     "en": "After may the verb is in its base form: have, not has, though the subject is she."
     },
     {
-     "text": "Let's ask her first. She might have plans that day.",
+     "text": "Let's ask her first. She may have plans that day.",
      "right": true,
      "tag": null,
-     "ru": "Might have: «может быть, у неё планы». После might всегда have, даже после she.",
-     "en": "Might have: perhaps she has plans. After might it is always have, even after she."
+     "ru": "May have: «может быть, у неё планы». После may всегда have, даже после she.",
+     "en": "May have: perhaps she has plans. After may it is always have, even after she."
     },
     {
-     "text": "Let's ask her first. She might to have plans that day.",
+     "text": "Let's ask her first. She may to have plans that day.",
      "right": false,
      "tag": "can-with-to",
-     "ru": "После might to не ставят: might have.",
-     "en": "No to after might: might have."
+     "ru": "После may to не ставят: may have.",
+     "en": "No to after may: may have."
     }
    ],
    "translation_ru": null,
@@ -733,36 +726,36 @@
    "kind": "pick_reply",
    "interest": "chatting",
    "contrast": true,
-   "sentence": "Are we still going to the beach?",
-   "full": "Maybe not. It might rain all day tomorrow.",
+   "sentence": "Are we still going to the mountains?",
+   "full": "Maybe not. It may snow all day tomorrow.",
    "options": [
     {
-     "text": "Maybe not. It can rain all day tomorrow.",
+     "text": "Maybe not. It can snow all day tomorrow.",
      "right": false,
      "tag": "can-for-might",
-     "ru": "Can — про то, что бывает вообще. Про дождь завтра, в один конкретный день, нужно might.",
-     "en": "Can is about things in general. For rain tomorrow, on one stated day, use might."
+     "ru": "Когда речь о вероятности, can говорит о том, что бывает вообще. Про снег завтра, в один конкретный день, нужно may.",
+     "en": "When we talk about a chance, can is for things in general. For snow tomorrow, on one stated day, use may."
     },
     {
-     "text": "Maybe not. It might rains all day tomorrow.",
+     "text": "Maybe not. It may snows all day tomorrow.",
      "right": false,
      "tag": "s-after-modal",
-     "ru": "После might глагол без -s: might rain.",
-     "en": "After might the verb has no -s: might rain."
+     "ru": "После may глагол без -s: may snow.",
+     "en": "After may the verb has no -s: may snow."
     },
     {
-     "text": "Maybe not. It might to rain all day tomorrow.",
+     "text": "Maybe not. It may to snow all day tomorrow.",
      "right": false,
      "tag": "can-with-to",
-     "ru": "После might to не ставят: might rain, а не might to rain.",
-     "en": "No to after might: might rain, not might to rain."
+     "ru": "После may to не ставят: may snow, а не may to snow.",
+     "en": "No to after may: may snow, not may to snow."
     },
     {
-     "text": "Maybe not. It might rain all day tomorrow.",
+     "text": "Maybe not. It may snow all day tomorrow.",
      "right": true,
      "tag": null,
-     "ru": "Maybe not — верный короткий ответ «может, и нет», а дальше might rain: дождь завтра возможен.",
-     "en": "Maybe not is a fine short reply, and then might rain: rain tomorrow is possible."
+     "ru": "Maybe not — верный короткий ответ «может, и нет», а дальше may snow: снег завтра возможен.",
+     "en": "Maybe not is a fine short reply, and then may snow: snow tomorrow is possible."
     }
    ],
    "translation_ru": null,
@@ -860,8 +853,8 @@
      "text": "be able to",
      "right": true,
      "tag": null,
-     "ru": "У can нет формы будущего, поэтому после I'll нужно be able to: «смогу отвезти».",
-     "en": "Can has no future form, so after I'll you need be able to: I'll be able to drive."
+     "ru": "После will can не ставят, поэтому после I'll нужно be able to: «смогу отвезти».",
+     "en": "Can never comes after will, so after I'll you need be able to: I'll be able to drive."
     },
     {
      "text": "be able",
@@ -886,15 +879,22 @@
      "text": "won't be able to",
      "right": true,
      "tag": null,
-     "ru": "«Не смогу» о будущем — won't be able to: у can нет формы будущего.",
-     "en": "For «не смогу» about the future, use won't be able to: can has no future form."
+     "ru": "Won't be able to — здесь «не смогу»: после will и won't can не ставят, поэтому нужно be able to.",
+     "en": "Won't be able to means «не смогу» here: can never comes after will or won't, so you need be able to."
+    },
+    {
+     "text": "will be not able to",
+     "right": false,
+     "tag": "will-be-not-able",
+     "ru": "Not ставят сразу после will: won't, или will not. В I'm not able to not стоит после be, но с will так нельзя.",
+     "en": "Not goes right after will: won't, or will not. In I'm not able to, not comes after be, but with will it cannot."
     },
     {
      "text": "won't can",
      "right": false,
      "tag": "can-for-be-able",
      "ru": "После won't (will not) can не ставят. «Не смогу» — это won't be able to.",
-     "en": "Can never comes after won't, which is will not. «Не смогу» is won't be able to."
+     "en": "Can never comes after won't (will not). «Не смогу» is won't be able to."
     },
     {
      "text": "won't be able",
@@ -926,8 +926,8 @@
      "text": "will be able to",
      "right": true,
      "tag": null,
-     "ru": "Will be able to — будущее от can: «сможем поехать». Здесь нужны все три слова: be, able, to.",
-     "en": "Will be able to is the future of can: we will be able to go. It needs all three words: be, able and to."
+     "ru": "Will be able to — «сможем поехать»: после will can не ставят. Здесь нужны все три слова: be, able, to.",
+     "en": "Will be able to means «сможем поехать»: can never comes after will. It needs all three words: be, able and to."
     },
     {
      "text": "will be able",
@@ -945,29 +945,36 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "When IT gives you a password, you'll ___ open the shared folder.",
-   "full": "When IT gives you a password, you'll be able to open the shared folder.",
+   "sentence": "Until IT gives you a password, you ___ open the shared folder.",
+   "full": "Until IT gives you a password, you won't be able to open the shared folder.",
    "options": [
     {
-     "text": "can",
+     "text": "won't can",
      "right": false,
      "tag": "can-for-be-able",
-     "ru": "You'll can так не говорят: после will нужно be able to.",
-     "en": "You'll can is wrong: after will, say be able to."
+     "ru": "После won't слово can не ставят: «не сможешь» — won't be able to.",
+     "en": "Can never stands after won't: «не сможешь» is won't be able to."
     },
     {
-     "text": "able to",
+     "text": "will be not able to",
      "right": false,
-     "tag": "able-no-be",
-     "ru": "Без be не обойтись: в you'll able to нет глагола после will. Нужно you'll be able to.",
-     "en": "Be cannot go: in you'll able to there is no verb after will. Say you'll be able to."
+     "tag": "will-be-not-able",
+     "ru": "Отрицание идёт сразу за will: won't, или will not. Will be not able to ставит not не на место.",
+     "en": "The negative goes right after will: won't, or will not. Will be not able to puts not in the wrong place."
     },
     {
-     "text": "be able to",
+     "text": "won't be able to",
      "right": true,
      "tag": null,
-     "ru": "После you'll нужно be able to: у can нет будущего, и will can не бывает.",
-     "en": "After you'll you need be able to: can has no future form, and will can is wrong."
+     "ru": "Won't be able to — «не сможешь»: can не ставят после won't, поэтому нужно be able to.",
+     "en": "Won't be able to means «не сможешь»: can never comes after won't, so you need be able to."
+    },
+    {
+     "text": "won't able to",
+     "right": false,
+     "tag": "able-no-be",
+     "ru": "Пропущен be: в won't able to после won't нет глагола, а able — не глагол.",
+     "en": "Be is missing: in won't able to there is no verb after won't, and able is not a verb."
     }
    ],
    "translation_ru": null,
@@ -1025,8 +1032,8 @@
      "text": "has been able to",
      "right": true,
      "tag": null,
-     "ru": "Since требует Present Perfect, а Perfect от can — been able to. Dr Petrova — это she, значит has.",
-     "en": "Since needs the present perfect, and the perfect of can is been able to. Dr Petrova is she, so it is has."
+     "ru": "Когда в предложении есть since, в другой его части нужен Present Perfect, а Perfect от can — been able to. Dr Petrova — это she, значит has.",
+     "en": "With since, the other part of the sentence needs the present perfect, and the perfect of can is been able to. Dr Petrova is she, so it is has."
     },
     {
      "text": "have been able to",
@@ -1277,8 +1284,8 @@
      "text": "I'll be able to pay you back on Monday.",
      "right": true,
      "tag": null,
-     "ru": "«Смогу» — will be able to: у can нет будущего времени.",
-     "en": "«Смогу» is will be able to: can has no future form."
+     "ru": "I'll be able to — «смогу»: после will can не ставят, поэтому нужно be able to.",
+     "en": "I'll be able to means «смогу» here: can never comes after will, so you need be able to."
     },
     {
      "text": "I'll can pay you back on Monday.",
@@ -1324,8 +1331,8 @@
      "text": "Yes! I'll be able to leave work early that day.",
      "right": true,
      "tag": null,
-     "ru": "I'll be able to leave: «смогу уйти» — будущее от can.",
-     "en": "I'll be able to leave is the future of can: «смогу уйти»."
+     "ru": "I'll be able to leave — «смогу уйти»: после will can не ставят.",
+     "en": "I'll be able to leave means «смогу уйти»: can never comes after will."
     },
     {
      "text": "Yes! I'll able to leave work early that day.",
@@ -1344,28 +1351,35 @@
    "interest": "general",
    "contrast": false,
    "sentence": "Is your sister still in hospital?",
-   "full": "Yes, but she'll be able to come home on Friday.",
+   "full": "Yes. She won't be able to come home until Friday.",
    "options": [
     {
-     "text": "Yes, but she'll can come home on Friday.",
+     "text": "Yes. She won't can come home until Friday.",
      "right": false,
      "tag": "can-for-be-able",
-     "ru": "После will can не ставят: «сможет» — will be able to.",
-     "en": "Can never comes after will: «сможет» is will be able to."
+     "ru": "Won't can так не говорят: «не сможет» — это won't be able to.",
+     "en": "Won't can is wrong: «не сможет» is won't be able to."
     },
     {
-     "text": "Yes, but she'll be able come home on Friday.",
+     "text": "Yes. She will be not able to come home until Friday.",
+     "right": false,
+     "tag": "will-be-not-able",
+     "ru": "Not стоит сразу после will: won't (will not) be able to, а не will be not able to.",
+     "en": "Not comes right after will: won't, or will not, be able to, not will be not able to."
+    },
+    {
+     "text": "Yes. She won't be able to come home until Friday.",
+     "right": true,
+     "tag": null,
+     "ru": "She won't be able to come — «не сможет вернуться»: после won't can не ставят.",
+     "en": "She won't be able to come means «не сможет вернуться»: can never comes after won't."
+    },
+    {
+     "text": "Yes. She won't be able come home until Friday.",
      "right": false,
      "tag": "able-no-to",
      "ru": "После able нужен to: be able to come.",
      "en": "Able needs to after it: be able to come."
-    },
-    {
-     "text": "Yes, but she'll be able to come home on Friday.",
-     "right": true,
-     "tag": null,
-     "ru": "She'll be able to come: «сможет вернуться» — will be able to, будущее от can.",
-     "en": "She'll be able to come: will be able to is the future of can."
     }
    ],
    "translation_ru": null,
@@ -1397,8 +1411,8 @@
      "text": "Nice! Soon you'll be able to hit every shot.",
      "right": true,
      "tag": null,
-     "ru": "You'll be able to hit: «сможешь попадать» — will be able to, потому что у can нет будущего.",
-     "en": "You'll be able to hit is the future of can: «сможешь попадать». Can itself has no future form."
+     "ru": "You'll be able to hit — «сможешь попадать»: после will can не ставят.",
+     "en": "You'll be able to hit means «сможешь попадать»: can never comes after will."
     }
    ],
    "translation_ru": null,
@@ -1668,15 +1682,22 @@
      "text": "I won't be able to play tonight. Ask Lev. He plays Luna Snow.",
      "right": true,
      "tag": null,
-     "ru": "«Не смогу» — won't be able to: у can нет будущего.",
-     "en": "«Не смогу» is won't be able to: can has no future form."
+     "ru": "I won't be able to — «не смогу»: после won't can не ставят, поэтому нужно be able to.",
+     "en": "I won't be able to means «не смогу» here: can never comes after won't, so you need be able to."
+    },
+    {
+     "text": "I will be not able to play tonight. Ask Lev. He plays Luna Snow.",
+     "right": false,
+     "tag": "will-be-not-able",
+     "ru": "В I'm not able to not стоит после be, но с will отрицание идёт сразу за will: I won't be able to.",
+     "en": "In I'm not able to, not comes after be, but with will the negative goes right after will: I won't be able to."
     },
     {
      "text": "I won't can play tonight. Ask Lev. He plays Luna Snow.",
      "right": false,
      "tag": "can-for-be-able",
-     "ru": "После won't can не ставят: «не смогу» — won't be able to.",
-     "en": "Can never comes after won't: «не смогу» is won't be able to."
+     "ru": "I won't can так не говорят: can не стоит после won't.",
+     "en": "I won't can is wrong: can never stands after won't."
     },
     {
      "text": "I won't able to play tonight. Ask Lev. He plays Luna Snow.",
