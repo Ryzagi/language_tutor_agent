@@ -654,6 +654,8 @@ GONE_LIVE: tuple[str, ...] = (
     "b1-uncountable-tricky",
     "b1-no-none",
     "b1-friend-of-mine",
+    "b1-articles-names",
+    "b1-all-every-whole",
 )
 
 
