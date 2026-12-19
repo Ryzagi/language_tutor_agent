@@ -224,8 +224,8 @@
      "text": "Lees in Oslo",
      "right": false,
      "tag": "usa-uk-without-the",
-     "ru": "Семья по фамилии во множественном числе идёт с the: the Lees. В русском «у Ли» без всякого слова.",
-     "en": "A family name in the plural takes the: the Lees. In Russian «у Ли» has no extra word, so the is easy to lose."
+     "ru": "Фамилия во множественном числе, когда речь о семье, идёт с the: the Lees. В русском «у Ли» артикля нет, вот он и теряется.",
+     "en": "A family name in the plural takes the: the Lees. Russian «у Ли» has no extra word, so the is easy to lose."
     },
     {
      "text": "the Lees in the Oslo",
@@ -312,7 +312,7 @@
      "right": false,
      "tag": "usa-uk-without-the",
      "ru": "Ivanovs — это вся семья, а фамилии во множественном числе нужен the. По-русски «с Ивановыми» без всякого слова.",
-     "en": "Ivanovs means the whole family, and a family name in the plural takes the. Russian «с Ивановыми» has no such word."
+     "en": "Ivanovs here means the Ivanov family, and a family name in the plural takes the. Russian «с Ивановыми» has no word for it."
     }
    ],
    "translation_ru": null,
@@ -462,8 +462,8 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "I've worked in ___, so I'm used to teams from different countries.",
-   "full": "I've worked in Asia and the USA, so I'm used to teams from different countries.",
+   "sentence": "I've worked in ___, so I've had colleagues from many different countries.",
+   "full": "I've worked in Asia and the USA, so I've had colleagues from many different countries.",
    "options": [
     {
      "text": "Asia and the USA",
@@ -667,7 +667,7 @@
    "kind": "pick_reply",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "Where's our Reinhardt? We can't start without a tank.",
+   "sentence": "Is our Reinhardt joining us? We can't start without a tank.",
    "full": "Not this week. He's climbing Mount Elbrus with friends from the Czech Republic.",
    "options": [
     {
@@ -734,28 +734,28 @@
    "interest": "lol",
    "contrast": false,
    "sentence": "Is our jungler playing on Sunday?",
-   "full": "No, he's in the Canary Islands, and he's climbing Mount Teide that day.",
+   "full": "No, he's in the UK until Monday. He sent us a photo from Trafalgar Square today.",
    "options": [
     {
-     "text": "No, he's in Canary Islands, and he's climbing Mount Teide that day.",
+     "text": "No, he's in UK until Monday. He sent us a photo from Trafalgar Square today.",
      "right": false,
      "tag": "usa-uk-without-the",
-     "ru": "Islands — множественное число, а таким названиям нужен the: the Canary Islands.",
-     "en": "Islands makes the name plural, and plural names take the: the Canary Islands."
+     "ru": "UK — это United Kingdom, а с Kingdom нужен the: in the UK. В русском «в Великобритании» никакого слова нет.",
+     "en": "UK means the United Kingdom, and a name with Kingdom takes the: in the UK. Russian «в Великобритании» has no word for it."
     },
     {
-     "text": "No, he's in the Canary Islands, and he's climbing the Mount Teide that day.",
+     "text": "No, he's in the UK until Monday. He sent us a photo from the Trafalgar Square today.",
      "right": false,
-     "tag": "the-before-lake-mount",
-     "ru": "Перед Mount с названием the не ставят: Mount Teide, как Mount Elbrus.",
-     "en": "No the before Mount + name: Mount Teide, like Mount Elbrus."
+     "tag": "the-before-country",
+     "ru": "Названия площадей вроде Trafalgar Square идут без the: from Trafalgar Square.",
+     "en": "A square's name like Trafalgar Square takes no the: from Trafalgar Square."
     },
     {
-     "text": "No, he's in the Canary Islands, and he's climbing Mount Teide that day.",
+     "text": "No, he's in the UK until Monday. He sent us a photo from Trafalgar Square today.",
      "right": true,
      "tag": null,
-     "ru": "The Canary Islands — название во множественном числе, с the. Mount Teide — Mount + название, без the.",
-     "en": "The Canary Islands is a plural name: the. Mount Teide is Mount + name: no the."
+     "ru": "The UK — United Kingdom, с Kingdom нужен the. Trafalgar Square — площадь, без артикля.",
+     "en": "The UK is the United Kingdom, so it takes the. Trafalgar Square is the name of a square: no article."
     }
    ],
    "translation_ru": null,
@@ -839,8 +839,8 @@
      "text": "all",
      "right": false,
      "tag": "all-for-whole",
-     "ru": "All ставят перед множественным или неисчисляемым словом и в all day. House не из них: «весь дом» — the whole house.",
-     "en": "All goes before plural or uncountable nouns, and in all day. House is none of these, so say the whole house."
+     "ru": "Прямо перед исчисляемым словом в единственном числе all не ставят (all day, all night — особый случай со словами времени). «Весь дом» — the whole house.",
+     "en": "All cannot stand right before one countable thing like house (all day and all night are special time phrases). For all of one house, say the whole house."
     },
     {
      "text": "whole",
@@ -886,15 +886,22 @@
      "text": "every of the guests",
      "right": false,
      "tag": "every-of",
-     "ru": "С of every не ставят: «каждый из» — это each of. Every идёт прямо перед словом: every guest.",
-     "en": "Every does not take of. For «каждый из», use each of; every goes straight before a noun: every guest."
+     "ru": "Прямо перед of every не ставят: «каждый из» — это each of. Every идёт прямо перед словом: every guest.",
+     "en": "Every cannot stand right before of. For «каждый из», use each of; every goes straight before a noun: every guest."
     },
     {
      "text": "each of the guest",
      "right": false,
      "tag": "no-plural-s",
      "ru": "Гостей много, поэтому после each of — guests, во множественном числе.",
-     "en": "There are many guests, so after each of the noun is plural: each of the guests."
+     "en": "There are many guests, so after each of, the noun is plural: each of the guests."
+    },
+    {
+     "text": "each of guests",
+     "right": false,
+     "tag": "the-left-out",
+     "ru": "Перед существительным после each of нужен the (или my, these): each of the guests. В русском «каждый из гостей» артикля нет.",
+     "en": "Before the noun after each of, you need the (or my, these): each of the guests. Russian «каждый из гостей» has no word for it."
     }
    ],
    "translation_ru": null,
@@ -993,7 +1000,7 @@
      "right": false,
      "tag": "whole-without-the",
      "ru": "The перед whole потерялся: the whole match. В русском «весь матч» без всякого слова.",
-     "en": "The is missing before whole: the whole match. Russian «весь матч» has no such word."
+     "en": "The is missing before whole: the whole match. Russian «весь матч» has no word for it."
     },
     {
      "text": "the all",
@@ -1124,8 +1131,8 @@
      "text": "every of the nurses",
      "right": false,
      "tag": "every-of",
-     "ru": "«Каждой из» — это each of. Every с of не сочетается: every of так не говорят.",
-     "en": "«Каждой из» is each of. Every cannot take of, so every of is not English."
+     "ru": "«Каждой из» — это each of. Прямо перед of every не ставят: every of так не говорят.",
+     "en": "«Каждой из» is each of. Every cannot stand right before of, so every of is not English."
     },
     {
      "text": "each of the nurses",
@@ -1140,6 +1147,13 @@
      "tag": "no-plural-s",
      "ru": "После each of нужно множественное число: each of the nurses, а не nurse.",
      "en": "Each of needs a plural noun after it: each of the nurses, not nurse."
+    },
+    {
+     "text": "each of nurses",
+     "right": false,
+     "tag": "the-left-out",
+     "ru": "Each of выбирает людей из одной известной группы, поэтому перед nurses нужен the: each of the nurses. В русском артикля нет, вот он и теряется.",
+     "en": "Each of picks people out of one known group, so the noun needs the: each of the nurses. Russian has no article, so the gets lost."
     }
    ],
    "translation_ru": null,
@@ -1257,28 +1271,28 @@
    "interest": "general",
    "contrast": false,
    "sentence": "It rained ___ weekend, so we didn't leave the house.",
-   "full": "It rained the whole weekend, so we didn't leave the house.",
+   "full": "It rained all weekend, so we didn't leave the house.",
    "options": [
     {
-     "text": "the whole",
+     "text": "all",
      "right": true,
      "tag": null,
-     "ru": "The whole weekend — «все выходные». Можно и all weekend, но whole без the здесь не стоит.",
-     "en": "The whole weekend means «все выходные». All weekend is fine too, but whole needs the here."
+     "ru": "All weekend — «все выходные»: со словами времени all ставят прямо перед словом, как в all day. Можно сказать и the whole weekend.",
+     "en": "All weekend means «все выходные»: with time words like day or weekend, all goes straight before the noun. The whole weekend is right too."
     },
     {
      "text": "the all",
      "right": false,
      "tag": "the-all-for-the-whole",
-     "ru": "The all weekend так не говорят: the ставят перед whole. Скажи the whole weekend или all weekend.",
-     "en": "The all weekend is not English: the goes before whole. Say the whole weekend, or all weekend."
+     "ru": "The all weekend так не говорят: the перед all здесь не ставят. Скажи all weekend или the whole weekend.",
+     "en": "The all weekend is not English: the does not go before all here. Say all weekend, or the whole weekend."
     },
     {
      "text": "whole",
      "right": false,
      "tag": "whole-without-the",
-     "ru": "Перед whole нужен the: the whole weekend. По-русски «все выходные» без всякого слова.",
-     "en": "Whole needs the before it: the whole weekend. Russian «все выходные» has no extra word."
+     "ru": "Whole без the здесь не стоит: скажи all weekend или the whole weekend. По-русски «все выходные» без всякого слова.",
+     "en": "Whole cannot stand here with nothing before it: say all weekend, or the whole weekend. Russian «все выходные» has no extra word."
     }
    ],
    "translation_ru": null,
@@ -1337,7 +1351,7 @@
      "right": false,
      "tag": "no-plural-s",
      "ru": "Игроков много, поэтому после each of — players, во множественном числе.",
-     "en": "There are many players, so after each of the noun is plural: players."
+     "en": "There are many players, so after each of, the noun is plural: players."
     },
     {
      "text": "every of the players",
@@ -1352,6 +1366,13 @@
      "tag": null,
      "ru": "«Каждый из игроков» — each of the players. Можно и every player, но every прямо перед of не ставят.",
      "en": "«Каждый из игроков» is each of the players. Every player is fine too, but every cannot stand right before of."
+    },
+    {
+     "text": "each of players",
+     "right": false,
+     "tag": "the-left-out",
+     "ru": "После each of перед существительным нужно слово вроде the: each of the players. В русском «каждый из игроков» его нет.",
+     "en": "After each of, the noun needs a word like the before it: each of the players. Russian «каждый из игроков» has none."
     }
    ],
    "translation_ru": null,
@@ -1491,6 +1512,13 @@
      "tag": "no-plural-s",
      "ru": "Each of + множественное число: тестировщиков несколько, значит testers.",
      "en": "Each of needs a plural noun: there are several testers, so testers."
+    },
+    {
+     "text": "each of testers",
+     "right": false,
+     "tag": "the-left-out",
+     "ru": "Each of говорит о людях из одной известной группы, поэтому нужен the: each of the testers.",
+     "en": "Each of is about people from one known group, so the noun takes the: each of the testers."
     }
    ],
    "translation_ru": null,
@@ -1607,8 +1635,8 @@
      "text": "Me, but honestly, every of us played well. The whole team was great!",
      "right": false,
      "tag": "every-of",
-     "ru": "Every с of не сочетается: «каждый из нас» — each of us.",
-     "en": "Every does not combine with of: «каждый из нас» is each of us."
+     "ru": "Прямо перед of every не ставят: «каждый из нас» — each of us.",
+     "en": "Every cannot stand right before of: «каждый из нас» is each of us."
     },
     {
      "text": "Me, but honestly, each of us played well. All team was great!",
