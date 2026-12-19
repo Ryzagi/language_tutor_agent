@@ -83,7 +83,7 @@
  "sentence": "Lena, what did you ___ Max? He just left the group chat!",
  "full": "Lena, what did you say to Max? He just left the group chat!",
  "options": [
-  {"text": "tell to", "right": false, "tag": "dative-to", "ru": "Tell to Max так не говорят: после tell «кому» идёт без to. Можно tell Max или say to Max.", "en": "Tell to Max is wrong: after tell the listener has no to. Tell Max and say to Max are both fine."},
+  {"text": "tell to", "right": false, "tag": "dative-to", "ru": "Tell to Max так не говорят: сразу после tell «кому» идёт без to. Можно tell Max или say to Max.", "en": "Tell to Max is wrong: straight after tell, the listener has no to. Tell Max and say to Max are both fine."},
   {"text": "say to", "right": true, "tag": null, "ru": "У say тот, кому говорят, идёт после to: say to Max. А сами слова здесь заменяет what.", "en": "With say, the listener comes after to: say to Max. The word what stands for the words."},
   {"text": "say", "right": false, "tag": "said-me", "ru": "Say Max — ошибка: после say нельзя сразу ставить того, кому говоришь. Нужен to: say to Max.", "en": "Say Max is wrong: the listener cannot come straight after say. It needs to: say to Max."}],
  "translation_ru": null, "gloss": null},
@@ -117,7 +117,7 @@
  "options": [
   {"text": "say", "right": false, "tag": "said-me", "ru": "Say an interviewer — ошибка: после say «кому» не может стоять сразу. С say нужно to: say to an interviewer.", "en": "Say an interviewer is wrong: the listener cannot follow say directly. Say needs to: say to an interviewer."},
   {"text": "say to", "right": true, "tag": null, "ru": "Say с тем, кому говоришь, — через to: say to an interviewer. После запятой идут сами слова в кавычках.", "en": "Say with a listener takes to: say to an interviewer. The words themselves follow in quotes."},
-  {"text": "tell to", "right": false, "tag": "dative-to", "ru": "После tell не ставят to перед тем, кому говорят: tell to an interviewer — ошибка. Подходит say to an interviewer (или tell an interviewer, без to).", "en": "Tell takes no to before the listener, so tell to an interviewer is wrong. Say to an interviewer fits, and so does tell an interviewer with no to."}],
+  {"text": "tell to", "right": false, "tag": "dative-to", "ru": "Сразу после tell перед тем, кому говорят, to не ставят: tell to an interviewer — ошибка. Подходит say to an interviewer (или tell an interviewer, без to).", "en": "Straight after tell, the listener takes no to, so tell to an interviewer is wrong. Say to an interviewer fits, and so does tell an interviewer with no to."}],
  "translation_ru": null, "gloss": null},
 {"theme": "a2-say-tell", "kind": "pick_reply", "interest": "interviews", "contrast": false,
  "sentence": "How was your interview?",
@@ -240,7 +240,7 @@
   {"text": "borrow", "right": false, "tag": "borrow-for-lend", "ru": "Borrow — это «взять на время» самому. Зарядку даёт собеседник, значит lend me.", "en": "Borrow is to take something for a time. Here the other person gives, so it is lend me."}],
  "translation_ru": null, "gloss": "dead — здесь: совсем разряжен"},
 {"theme": "a2-teach-learn-lend-borrow", "kind": "pick_reply", "interest": "general", "contrast": false,
- "sentence": "Nice camera! Is it new?",
+ "sentence": "Nice camera! Is it yours?",
  "full": "No, I borrowed it from my uncle. I'm learning photography, and he's teaching me.",
  "options": [
   {"text": "No, I borrowed it from my uncle. I'm learning photography, and he's teaching me.", "right": true, "tag": null, "ru": "Камеру ты взял у дяди — borrowed from. Учишься ты сам — I'm learning, а дядя учит тебя — he's teaching me.", "en": "You took the camera from your uncle: borrowed from. You study: I'm learning. Your uncle gives the lessons: he's teaching me."},
@@ -285,7 +285,7 @@
  "options": [
   {"text": "No, but you can lend one from Mr Green. He often lends me his tools.", "right": false, "tag": "lend-for-borrow", "ru": "Lend from — ошибка: брать у кого-то на время — borrow from.", "en": "Lend from is wrong: taking something from someone for a time is borrow from."},
   {"text": "No, but you can borrow one from Mr Green. He often lends to me his tools.", "right": false, "tag": "prep-before-first-object", "ru": "Lends to me his tools — ошибка: «кому» сразу после lend стоит без to: lends me his tools.", "en": "Lends to me his tools is wrong: the person straight after lend takes no to: lends me his tools."},
-  {"text": "No, but you can borrow one from Mr Green. He often lends me his tools.", "right": true, "tag": null, "ru": "Лестницу ты возьмёшь у мистера Грина — borrow from. А он даёт мне инструменты — lends me, без to.", "en": "The ladder comes from Mr Green, so it is borrow from. He gives me his tools: lends me, with no to."}],
+  {"text": "No, but you can borrow one from Mr Green. He often lends me his tools.", "right": true, "tag": null, "ru": "Лестницу твой собеседник может взять у мистера Грина на время — borrow from. А тебе мистер Грин даёт свои инструменты — lends me, без to.", "en": "The ladder can come from Mr Green for a time, so it is borrow from. Mr Green gives you his tools: lends me, with no to."}],
  "translation_ru": null, "gloss": "ladder — стремянка"},
 {"theme": "a2-teach-learn-lend-borrow", "kind": "fill_gap", "interest": "chatting", "contrast": false,
  "sentence": "Thanks for ___ me your headphones! I'll bring them back on Monday.",
