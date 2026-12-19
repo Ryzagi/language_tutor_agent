@@ -578,6 +578,16 @@
       "wrong": "Lena moved to Berlin, so she doesn't work here yet.",
       "right": "Lena moved to Berlin, so she doesn't work here any more.",
       "from_russian": "Yet знают как «уже» из вопроса «Ты уже…?», и «уже не работает» превращают в doesn't work yet, а это значит «ещё не работает»."
+     },
+     {
+      "tag": "any-more-before-verb",
+      "family": "word-order",
+      "owner": "b1-still-anymore",
+      "what_ru": "Ставит any more перед глаголом, как русское «больше не»: I anymore don't play.",
+      "what_en": "Puts any more before the verb, copying the Russian word order: I anymore don't play.",
+      "wrong": "Lena moved to Berlin, so she anymore doesn't work here.",
+      "right": "Lena moved to Berlin, so she doesn't work here anymore.",
+      "from_russian": "«Она больше не работает здесь»: «больше» стоит перед глаголом, и any more ставят туда же."
      }
     ],
     "contrast": [
@@ -598,7 +608,7 @@
     ]
    },
    "cautions": [
-    "Every gap has any more (or anymore) as its key: write at most five gaps and put the rest in pick_sentence and pick_reply. A gap holds the last word (Lena moved to Berlin, so she doesn't work here ___.: any more / already / more / yet), a short reply (A: Do you still play chess? B: No, ___.: not any more / already not / not more / not yet), or a short negative verb with it when the sentence ends there (I gave up in May, so I ___.: don't smoke any more / already don't smoke / don't smoke more).",
+    "Every gap has any more (or anymore) as its key: write at most five gaps and put the rest in pick_sentence and pick_reply. A gap holds the last word (Lena moved to Berlin, so she doesn't work here ___.: any more / already / more / yet), a short reply (A: Do you still play chess? B: No, ___.: not any more / already not / not more / not yet), or a short negative verb with it when the sentence ends there (I gave up in May, so I ___.: don't smoke any more / already don't smoke / don't smoke more). any-more-before-verb (new) puts any more or anymore into a WRONG option, between the subject and the negative verb (She anymore doesn't work here., I any more don't play her.): use it in about eight exercises, mostly whole sentences and replies, so that the words any more no longer mark the key. Never at the very start of the sentence (Anymore, ... is heard in some American speech).",
     "Spell the key anymore in some items and any more in others (both right): beside already the key is then not the longest option.",
     "already-not-for-any-more (widened here) as already before the negative verb (She already doesn't work here.), already at the end (She doesn't work here already.) or the reply Already not. Only where the context shows that the thing stopped some time ago (moved away, gave up, sold it, grew up, left the team). Never where already can mean sooner than expected (It's only Monday and I already don't want to go to work. is right), and never in a question or a command.",
     "more-for-any-more as not ... more at the end (She doesn't work here more.) or the reply Not more. Never before than (She doesn't work here more than two days a week. is right), never after eat, drink, buy, pay, want or need, where any more and more can mean a quantity (I can't eat any more. and I don't need more. are right), and never no more, which is heard in speech and songs.",
