@@ -276,29 +276,36 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": true,
-   "sentence": "After a night shift, Dina and I always wait for ___ and take the same bus home.",
+   "sentence": "After a night shift, Dina and I always ___ and take the same bus home.",
    "full": "After a night shift, Dina and I always wait for each other and take the same bus home.",
    "options": [
     {
-     "text": "each others",
+     "text": "wait each other",
      "right": false,
-     "tag": "each-others",
-     "ru": "Each others с -s неверно: other здесь не множественное число. Нужно each other.",
-     "en": "Each others is wrong: other is not a plural here. Say each other."
+     "tag": "verb-preposition-dropped",
+     "ru": "В «ждём друг друга» предлога нет, а в английском после wait нужен for: wait for each other.",
+     "en": "Russian «ждём друг друга» has no preposition, but English wait needs for: wait for each other."
     },
     {
-     "text": "ourselves",
+     "text": "wait for ourselves",
      "right": false,
      "tag": "reflexive-for-each-other",
      "ru": "Ourselves — «себя», а ждать себя нельзя. Вы с Диной ждёте друг друга: wait for each other.",
      "en": "Ourselves means our own selves, and nobody waits for their own self. You and Dina wait for each other."
     },
     {
-     "text": "each other",
+     "text": "wait for each other",
      "right": true,
      "tag": null,
-     "ru": "Ты ждёшь Дину, а она тебя: это «друг друга», each other.",
-     "en": "You wait for Dina and she waits for you. That is each other."
+     "ru": "Ты ждёшь Дину, а она тебя: это «друг друга». Wait берёт for, и for стоит перед each other.",
+     "en": "You wait for Dina and she waits for you: that is each other. Wait takes for, and for comes before each other."
+    },
+    {
+     "text": "wait for each others",
+     "right": false,
+     "tag": "each-others",
+     "ru": "Each others с -s неверно: other здесь не множественное число. Нужно wait for each other.",
+     "en": "Each others is wrong: other is not a plural here. Say wait for each other."
     }
    ],
    "translation_ru": null,
@@ -422,7 +429,7 @@
      "text": "The kids really enjoyed each other and didn't want to say goodbye to each other.",
      "right": false,
      "tag": "reflexive-for-each-other",
-     "ru": "Enjoyed each other — «радовались обществу друг друга», а не «повеселились». Каждый ребёнок веселился сам: enjoyed themselves.",
+     "ru": "Enjoyed each other — «радовались обществу друг друга», а не «повеселились». «Повеселились» — каждый ребёнок хорошо провёл время: enjoyed themselves.",
      "en": "Enjoyed each other is about liking the other kids' company. «Повеселились» means each child had fun: enjoyed themselves."
     },
     {
@@ -620,36 +627,36 @@
    "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Are you and Tanya still friends?",
-   "full": "Sure! But she lives in Minsk now, and we don't see each other often.",
+   "sentence": "The film starts at seven. Shall we just meet inside?",
+   "full": "No, let's wait for each other at the entrance and go in together.",
    "options": [
     {
-     "text": "Sure! But she lives in Minsk now, and we don't see often.",
+     "text": "No, let's wait each other at the entrance and go in together.",
      "right": false,
-     "tag": "each-other-left-out",
-     "ru": "«Видимся» по-русски одно слово, а в английском see без дополнения не значит «встречаться». Нужно see each other.",
-     "en": "In Russian «видимся» is one word. In English, see with no object does not mean meet: we don't see each other often."
+     "tag": "verb-preposition-dropped",
+     "ru": "В «подождём друг друга» предлога нет, а после wait в английском нужен for: wait for each other.",
+     "en": "Russian «подождём друг друга» has no preposition, but English wait needs for: wait for each other."
     },
     {
-     "text": "Sure! But she lives in Minsk now, and we don't see ourselves often.",
+     "text": "No, let's wait for ourselves at the entrance and go in together.",
      "right": false,
      "tag": "reflexive-for-each-other",
-     "ru": "See ourselves — «видим себя», как в зеркале. Вы с Таней встречаетесь друг с другом: see each other.",
-     "en": "See ourselves is about seeing our own faces, as in a mirror. You and Tanya meet: see each other."
+     "ru": "Ждать самих себя нельзя: каждый из вас ждёт другого. Нужно wait for each other.",
+     "en": "Waiting for ourselves makes no sense: each of you waits for the other one. Say wait for each other."
     },
     {
-     "text": "Sure! But she lives in Minsk now, and we don't see each others often.",
+     "text": "No, let's wait for each others at the entrance and go in together.",
      "right": false,
      "tag": "each-others",
-     "ru": "Each others с -s — ошибка: see each other.",
-     "en": "Each others with -s is a mistake: see each other."
+     "ru": "У each other не бывает -s множественного числа: wait for each other.",
+     "en": "Other gets no plural -s: wait for each other."
     },
     {
-     "text": "Sure! But she lives in Minsk now, and we don't see each other often.",
+     "text": "No, let's wait for each other at the entrance and go in together.",
      "right": true,
      "tag": null,
-     "ru": "«Видимся нечасто» — не часто видим друг друга: see в значении «встречаться» требует each other.",
-     "en": "We don't see each other often means we don't meet often. In this sense see needs each other."
+     "ru": "Кто придёт первым, ждёт другого: это «друг друга». Wait берёт for: wait for each other.",
+     "en": "Whoever comes first waits for the other: that is each other. Wait takes for: wait for each other."
     }
    ],
    "translation_ru": null,
@@ -707,8 +714,8 @@
      "text": "About a year, but we've never seen ourselves in real life!",
      "right": false,
      "tag": "reflexive-for-each-other",
-     "ru": "Seen ourselves — «видели себя». А вы с Каем не встречались друг с другом: seen each other.",
-     "en": "Seen ourselves means seen our own selves. You and Kai have never met: seen each other."
+     "ru": "Seen ourselves — «видели себя», как в зеркале. А вы ни разу не встречались друг с другом: seen each other.",
+     "en": "Seen ourselves means seen our own selves, as in a mirror. You two have never met: seen each other."
     },
     {
      "text": "About a year, but we've never seen each others in real life!",
@@ -800,28 +807,28 @@
    "interest": "overwatch",
    "contrast": false,
    "sentence": "Your team won every fight tonight! What's your secret?",
-   "full": "No secret. We just talk to each other a lot.",
+   "full": "No secret. We just listen to each other a lot.",
    "options": [
     {
-     "text": "No secret. We just talk to each others a lot.",
+     "text": "No secret. We just listen to each others a lot.",
      "right": false,
      "tag": "each-others",
      "ru": "Each others — ошибка: other здесь без -s.",
      "en": "Each others is a mistake: other has no -s here."
     },
     {
-     "text": "No secret. We just talk to each other a lot.",
+     "text": "No secret. We just listen to each other a lot.",
      "right": true,
      "tag": null,
-     "ru": "«Много общаемся друг с другом» — talk to each other: to стоит перед each other.",
-     "en": "Talk to each other: to goes before each other, not in the middle."
+     "ru": "«Слушаем друг друга» — listen to each other: listen берёт to, и to стоит перед each other.",
+     "en": "Listen takes to, and to comes before each other: we listen to each other."
     },
     {
-     "text": "No secret. We just talk each to other a lot.",
+     "text": "No secret. We just listen each other a lot.",
      "right": false,
-     "tag": "preposition-inside-each-other",
-     "ru": "Предлог в середине — по образцу «друг с другом». В английском to стоит перед each other.",
-     "en": "The preposition in the middle follows Russian «друг с другом». In English, to goes before each other."
+     "tag": "verb-preposition-dropped",
+     "ru": "В «слушаем друг друга» предлога нет, а в английском после listen нужен to: listen to each other.",
+     "en": "Russian «слушаем друг друга» has no preposition, but English listen needs to: listen to each other."
     }
    ],
    "translation_ru": null,
@@ -839,15 +846,15 @@
      "text": "so",
      "right": false,
      "tag": "so-before-noun",
-     "ru": "So ставят перед прилагательным без существительного: so warm. Здесь дальше идёт evening, поэтому such a.",
-     "en": "So goes before an adjective on its own: so warm. Here the noun evening follows, so you need such a."
+     "ru": "So ставят перед прилагательным без существительного: so warm. Здесь дальше идёт evening, исчисляемое в единственном числе, поэтому such a.",
+     "en": "So goes before an adjective on its own: so warm. Here the singular countable noun evening follows, so you need such a."
     },
     {
      "text": "such a",
      "right": true,
      "tag": null,
-     "ru": "Перед прилагательным с существительным (warm evening) ставят such, а a идёт после него: such a warm evening.",
-     "en": "Before an adjective with a noun (warm evening), use such, and the a comes after it: such a warm evening."
+     "ru": "Перед прилагательным с исчисляемым существительным в единственном числе (warm evening) ставят such a: a идёт после such.",
+     "en": "Before an adjective with a singular countable noun (warm evening), use such a: the a comes after such."
     },
     {
      "text": "a such",
@@ -893,15 +900,15 @@
      "text": "so",
      "right": false,
      "tag": "so-before-noun",
-     "ru": "Русское «такой» одно на оба случая, но перед прилагательным с существительным в английском нужно such a, а не so.",
-     "en": "Russian «такой» works for both, but before an adjective with a noun English uses such a, not so."
+     "ru": "Русское «такой» одно на оба случая, но перед прилагательным с исчисляемым существительным в единственном числе (good cook) нужно such a, а не so.",
+     "en": "Russian «такой» works for both, but before an adjective with a singular countable noun (good cook), English uses such a, not so."
     },
     {
      "text": "such a",
      "right": true,
      "tag": null,
-     "ru": "Good cook — прилагательное с существительным, поэтому such, и после него a: such a good cook.",
-     "en": "Good cook is an adjective with a noun, so use such, with a after it: such a good cook."
+     "ru": "Good cook — прилагательное с исчисляемым существительным в единственном числе: such, и после него a.",
+     "en": "Good cook is an adjective with a singular countable noun: such, with a after it. Such a good cook."
     }
    ],
    "translation_ru": null,
@@ -919,8 +926,8 @@
      "text": "such a",
      "right": true,
      "tag": null,
-     "ru": "Patient person — прилагательное с существительным в единственном числе, значит such a.",
-     "en": "Patient person is an adjective with a singular noun, so it is such a: such a patient person."
+     "ru": "Patient person — прилагательное с исчисляемым существительным в единственном числе, значит such a.",
+     "en": "Patient person is an adjective with a singular countable noun, so it is such a: such a patient person."
     },
     {
      "text": "such",
@@ -1370,7 +1377,7 @@
      "right": false,
      "tag": "such-before-adjective",
      "ru": "Such ставят перед прилагательным с существительным: such a heavy suitcase. Здесь после heavy его нет: so heavy.",
-     "en": "Such goes before an adjective with a noun: such a heavy suitcase. Here nothing follows heavy: use so."
+     "en": "Such goes before an adjective with a noun: such a heavy suitcase. Here no noun follows heavy: use so."
     },
     {
      "text": "The suitcase was so heavy that I couldn't carry it to the train.",
@@ -1402,15 +1409,15 @@
      "text": "He's such a cute hero, and he's so easy to play!",
      "right": true,
      "tag": null,
-     "ru": "Cute hero — с существительным: such a. Easy без существительного: so easy.",
-     "en": "Cute hero has a noun: such a. Easy has no noun after it: so easy."
+     "ru": "Cute hero — с исчисляемым существительным в единственном числе: such a. Easy без существительного: so easy.",
+     "en": "Cute hero has a singular countable noun: such a. Easy has no noun after it: so easy."
     },
     {
      "text": "He's so cute hero, and he's so easy to play!",
      "right": false,
      "tag": "so-before-noun",
-     "ru": "So перед cute hero не ставят: перед прилагательным с существительным нужно such a.",
-     "en": "So can't go before cute hero: an adjective with a noun takes such a."
+     "ru": "So перед cute hero не ставят: перед прилагательным с исчисляемым существительным в единственном числе нужно such a.",
+     "en": "So can't go before cute hero: an adjective with a singular countable noun after it takes such a."
     },
     {
      "text": "He's such a cute hero, and he's such easy to play!",
@@ -1541,8 +1548,8 @@
      "text": "Yes! It was so crazy game that I couldn't sleep after it.",
      "right": false,
      "tag": "so-before-noun",
-     "ru": "So перед crazy game не ставят: с существительным после прилагательного нужно such a.",
-     "en": "So does not go before crazy game: with a noun after the adjective, use such a."
+     "ru": "So перед crazy game не ставят: перед прилагательным с исчисляемым существительным в единственном числе нужно such a.",
+     "en": "So does not go before crazy game: with a singular countable noun after the adjective, use such a."
     },
     {
      "text": "Yes! It was such crazy game that I couldn't sleep after it.",
