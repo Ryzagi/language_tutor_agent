@@ -2833,6 +2833,16 @@
       "wrong": "Don't you like sushi? Yes, I like. I eat it every week.",
       "right": "Don't you like sushi? Yes, I do. I eat it every week.",
       "from_russian": "По-русски отвечают тем же глаголом: «Не любишь суши? Да, люблю»."
+     },
+     {
+      "tag": "contraction-at-end",
+      "family": "be",
+      "owner": "a1-short-answers",
+      "what_ru": "Сокращает am, is или are в конце короткого ответа: Aren't you coming? Yes, I'm.",
+      "what_en": "Contracts am, is or are at the end of a short answer (Aren't you coming? Yes, I'm.).",
+      "wrong": "Aren't you coming with us? Yes, I'm. Give me five minutes.",
+      "right": "Aren't you coming with us? Yes, I am. Give me five minutes.",
+      "from_russian": null
      }
     ],
     "contrast": [],
@@ -2850,7 +2860,8 @@
     "negative-answer-wrong-helper: a helper of another kind (be for do, do for be, was for did, do for can), never another tense of the same kind (Haven't you finished? No, I didn't. is heard in American speech).",
     "main-verb-short-answer only with like, love, need or use + a thing in the question (Don't you like sushi?): never after want to or would like to (Yes, I want. is a2-short-replies' mistake), never a verb that can stand alone (know, understand, agree, see, remember, work), where Yes, I know. is right, and never have (Yes, I have. is British).",
     "Never offer as wrong: Are you not...? for Aren't you...?, a bare Yes. or No. that matches the facts, or a full answer such as Yes, I like it. (both_fine).",
-    "Spread the questions over Aren't, Isn't, Don't, Doesn't, Didn't, Can't and Haven't, and the subjects over you, he, she and they."
+    "Spread the questions over Aren't, Isn't, Don't, Doesn't, Didn't, Can't and Haven't, and the subjects over you, he, she and they.",
+    "contraction-at-end (a1-short-answers' tag, new here) gives a yes answer with be its own set, where every option starts with Yes (Aren't you coming with us?: Yes, I am. / Yes, I'm. / Yes, I do.): use it in about four exercises after Aren't and Isn't, so that Yes, I am and Yes, she is are keys too. Only in a yes answer (No, I'm not. is right), and only am, is or are."
    ]
   },
   {
