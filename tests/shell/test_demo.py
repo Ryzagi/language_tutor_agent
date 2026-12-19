@@ -642,6 +642,14 @@ GONE_LIVE: tuple[str, ...] = (
     "b1-allowed-supposed",
     "b1-want-someone-to",
     "b1-make-let-help",
+    "b1-preposition-ing",
+    "b1-so-that-purpose",
+    "b1-where-whose",
+    "b1-preposition-at-end",
+    "b1-indirect-questions",
+    "b1-question-word-to",
+    "b1-question-tags",
+    "b1-negative-questions",
 )
 
 
