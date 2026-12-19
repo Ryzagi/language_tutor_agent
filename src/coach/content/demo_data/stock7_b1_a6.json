@@ -59,15 +59,15 @@
      "text": "mustn't",
      "right": false,
      "tag": "mustnt-for-dont-have-to",
-     "ru": "Mustn't — это запрет, а билет здесь никто не запрещает: он просто не нужен. Нужно don't have to.",
-     "en": "Mustn't is a ban, but nobody bans the ticket here: it is just not needed. Use don't have to."
+     "ru": "Mustn't — это запрет, а билет никто не запрещает: дети до шести лет ездят бесплатно, и билет просто не нужен. Нужно don't have to.",
+     "en": "Mustn't is a ban, but nobody bans the ticket: children under six travel free, so it is just not needed. Use don't have to."
     },
     {
      "text": "don't have",
      "right": false,
      "tag": "have-without-to",
      "ru": "В don't have to нельзя терять to: don't have to buy. Русское «не надо покупать» обходится без частицы, отсюда ошибка.",
-     "en": "Don't have to keeps its to: don't have to buy. Russian «не надо покупать» has no extra word, and that is where the slip comes from."
+     "en": "Don't have to keeps its to: don't have to buy. Russian «не надо покупать» has no extra word, so the to gets lost."
     }
    ],
    "translation_ru": null,
@@ -125,8 +125,8 @@
      "text": "mustn't",
      "right": false,
      "tag": "mustnt-for-dont-have-to",
-     "ru": "Mustn't — запрет, но рано вставать Диме никто не запрещает: просто незачем. Нужно doesn't have to.",
-     "en": "Mustn't is a ban, but an early start is not forbidden for Dima: there is just no reason for it. Use doesn't have to."
+     "ru": "Mustn't — запрет, но рано вставать Диме никто не запрещает: поезд только в два, и вставать рано просто незачем. Нужно doesn't have to.",
+     "en": "Mustn't is a ban, but nobody forbids an early start: his train isn't until two, so there is just no need. Use doesn't have to."
     },
     {
      "text": "doesn't have to",
@@ -231,8 +231,8 @@
      "text": "doesn't have to",
      "right": false,
      "tag": "dont-have-to-for-mustnt",
-     "ru": "Doesn't have to значит «не обязан», будто кольцо можно носить по желанию. Но правило его запрещает: mustn't.",
-     "en": "Doesn't have to means he is not obliged, as if the ring were his choice. But a rule forbids it: mustn't."
+     "ru": "Doesn't have to значит «не обязан», то есть кольцо — дело его выбора. Но Тим хирург, а на операциях кольца запрещены: mustn't.",
+     "en": "Doesn't have to means he is not obliged: the ring is his choice. But Tim is a surgeon, and rings are banned during operations: mustn't."
     },
     {
      "text": "mustn't",
@@ -476,8 +476,8 @@
      "text": "You mustn't take an umbrella. It won't rain today.",
      "right": false,
      "tag": "mustnt-for-dont-have-to",
-     "ru": "«Не надо» здесь не запрет: зонт никто не запрещает, он просто не пригодится. Mustn't — для запрета, а нужно don't have to.",
-     "en": "Here «не надо» is not a ban: nobody forbids an umbrella, it just won't help. Mustn't is for a ban; use don't have to."
+     "ru": "«Не надо» здесь не запрет: зонт никто не запрещает, просто дождя сегодня не будет, и он не нужен. Mustn't — для запрета, а здесь нужно don't have to.",
+     "en": "Here «не надо» is not a ban: nobody forbids an umbrella, but it won't rain today, so it is just not needed. Mustn't is for a ban; use don't have to."
     },
     {
      "text": "You don't have take an umbrella. It won't rain today.",
@@ -622,8 +622,8 @@
      "text": "No problem, you mustn't meet me. I'll take a taxi.",
      "right": false,
      "tag": "mustnt-for-dont-have-to",
-     "ru": "С mustn't выходит «тебе нельзя меня встречать», а это не запрет: встреча просто не нужна. Нужно don't have to.",
-     "en": "Mustn't says meeting me is forbidden. It is not a ban: the meeting is just not needed. Use don't have to."
+     "ru": "С mustn't выходит «тебе нельзя меня встречать», а запрета нет: я возьму такси, и встречать меня просто не нужно. Нужно don't have to.",
+     "en": "With mustn't, meeting me is forbidden. There is no ban: I'll take a taxi, so meeting me is just not needed. Use don't have to."
     },
     {
      "text": "No problem, you don't have to meet me. I'll take a taxi.",
@@ -714,25 +714,25 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": true,
-   "sentence": "Do I have to take the dog out tonight?",
-   "full": "No, you don't have to take him out. Dad walked him an hour ago.",
+   "sentence": "Is it my turn to walk the dog tonight?",
+   "full": "Dad walked him an hour ago, so you don't have to take him out.",
    "options": [
     {
-     "text": "No, you don't have to take him out. Dad walked him an hour ago.",
+     "text": "Dad walked him an hour ago, so you don't have to take him out.",
      "right": true,
      "tag": null,
-     "ru": "Папа уже гулял с собакой, поэтому тебе идти не нужно: don't have to take him out.",
-     "en": "Dad walked the dog an hour ago, so there is no need: don't have to take him out."
+     "ru": "Папа гулял с собакой час назад, поэтому выводить её снова не нужно: don't have to take him out.",
+     "en": "Dad walked him an hour ago, so there is no need to go again: don't have to take him out."
     },
     {
-     "text": "No, you mustn't take him out. Dad walked him an hour ago.",
+     "text": "Dad walked him an hour ago, so you mustn't take him out.",
      "right": false,
      "tag": "mustnt-for-dont-have-to",
-     "ru": "Вопрос Do I have to? — о необходимости, и ответ «нет, не нужно» — don't have to. Mustn't — запрет, а запрета тут нет.",
-     "en": "Do I have to? asks about need, and the answer «no need» is don't have to. Mustn't is a ban, and there is no ban here."
+     "ru": "Mustn't — запрет, а запрета тут нет: папа гулял с собакой час назад, и выводить её просто не нужно. Нужно don't have to.",
+     "en": "Mustn't is a ban, and there is no ban here: Dad walked him an hour ago, so a walk is just not needed. Use don't have to."
     },
     {
-     "text": "No, you don't have take him out. Dad walked him an hour ago.",
+     "text": "Dad walked him an hour ago, so you don't have take him out.",
      "right": false,
      "tag": "have-without-to",
      "ru": "Когда don't have значит «не обязан», после него нужен to: don't have to take.",
@@ -748,28 +748,28 @@
    "interest": "marvel_rivals",
    "contrast": false,
    "sentence": "Should I play Strategist again tonight?",
-   "full": "No, you don't have to heal tonight. Ivan and Lena are playing Strategists.",
+   "full": "No, you don't have to heal. Lena is playing Strategist, but you can join her if you want.",
    "options": [
     {
-     "text": "No, you mustn't heal tonight. Ivan and Lena are playing Strategists.",
+     "text": "No, you mustn't heal. Lena is playing Strategist, but you can join her if you want.",
      "right": false,
      "tag": "mustnt-for-dont-have-to",
-     "ru": "Mustn't звучит как запрет лечить. А тут просто нет нужды: лекари уже есть. Нужно don't have to.",
-     "en": "Mustn't sounds like a ban on healing. Here there is just no need, as the team has healers. Use don't have to."
+     "ru": "Mustn't — запрет, но дальше в ответе выбор: you can join her if you want. Лечить можно, просто не нужно. Нужно don't have to.",
+     "en": "Mustn't is a ban, but then the reply gives a choice: you can join her if you want. Healing is fine, just not needed. Use don't have to."
     },
     {
-     "text": "No, you don't have heal tonight. Ivan and Lena are playing Strategists.",
+     "text": "No, you don't have heal. Lena is playing Strategist, but you can join her if you want.",
      "right": false,
      "tag": "have-without-to",
      "ru": "Перед heal нужен to: don't have to heal.",
      "en": "There must be a to before heal: don't have to heal."
     },
     {
-     "text": "No, you don't have to heal tonight. Ivan and Lena are playing Strategists.",
+     "text": "No, you don't have to heal. Lena is playing Strategist, but you can join her if you want.",
      "right": true,
      "tag": null,
-     "ru": "Лекарей уже двое, так что лечить тебе не обязательно: don't have to heal.",
-     "en": "There are already two healers, so healing is not necessary for you: don't have to heal."
+     "ru": "Лена уже лечит, а присоединиться к ней можно по желанию: лечить не обязательно, don't have to heal.",
+     "en": "Lena is healing, and you can join her if you want: it is your choice. Healing is not necessary: don't have to heal."
     }
    ],
    "translation_ru": null,
@@ -813,25 +813,25 @@
    "kind": "pick_reply",
    "interest": "lol",
    "contrast": false,
-   "sentence": "Do I need to buy skins to play well?",
-   "full": "No, you don't have to buy any skins. They only change your champion's look.",
+   "sentence": "Do skins help you play better?",
+   "full": "No, they only change your champion's look. You don't have to buy any.",
    "options": [
     {
-     "text": "No, you don't have to buy any skins. They only change your champion's look.",
+     "text": "No, they only change your champion's look. You don't have to buy any.",
      "right": true,
      "tag": null,
      "ru": "Скины меняют только внешний вид, поэтому покупать их не обязательно: don't have to buy.",
      "en": "Skins only change the look, so buying them is not necessary: don't have to buy."
     },
     {
-     "text": "No, you mustn't buy any skins. They only change your champion's look.",
+     "text": "No, they only change your champion's look. You mustn't buy any.",
      "right": false,
      "tag": "mustnt-for-dont-have-to",
-     "ru": "Mustn't — запрет, но скины покупать можно, просто для игры они не нужны. Здесь don't have to.",
-     "en": "Mustn't is a ban, but you may buy skins: they are just not needed to play well. Use don't have to."
+     "ru": "Mustn't — запрет, но скины покупать можно: они только меняют внешний вид и для игры не нужны. Здесь don't have to.",
+     "en": "Mustn't is a ban, but you may buy skins: they only change the look and are not needed to play well. Use don't have to."
     },
     {
-     "text": "No, you don't have buy any skins. They only change your champion's look.",
+     "text": "No, they only change your champion's look. You don't have buy any.",
      "right": false,
      "tag": "have-without-to",
      "ru": "To в don't have to пропускать нельзя: don't have to buy.",
@@ -867,8 +867,8 @@
      "text": "isn't allowed",
      "right": false,
      "tag": "allowed-no-to",
-     "ru": "После allowed перед глаголом нужен to: isn't allowed to talk.",
-     "en": "After allowed, the verb needs to: isn't allowed to talk."
+     "ru": "Перед глаголом talk после allowed нужен to: isn't allowed to talk.",
+     "en": "Before the verb talk, allowed needs to: isn't allowed to talk."
     }
    ],
    "translation_ru": null,
@@ -959,8 +959,8 @@
      "text": "Is he allowed to",
      "right": true,
      "tag": null,
-     "ru": "Вопрос с be allowed to начинают с is: Is he allowed to eat?",
-     "en": "A question with be allowed to starts with is: Is he allowed to eat?"
+     "ru": "В вопросе с be allowed to форма be стоит перед подлежащим, здесь is: Is he allowed to eat?",
+     "en": "In a question with be allowed to, the be form comes before the subject, here is: Is he allowed to eat?"
     },
     {
      "text": "Does he allowed to",
@@ -1018,8 +1018,8 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "My interview ___ start at ten, but they called me in at eleven.",
-   "full": "My interview was supposed to start at ten, but they called me in at eleven.",
+   "sentence": "Yesterday my interview ___ start at ten, but they called me in at eleven.",
+   "full": "Yesterday my interview was supposed to start at ten, but they called me in at eleven.",
    "options": [
     {
      "text": "was supposed",
@@ -1039,8 +1039,8 @@
      "text": "supposed to",
      "right": false,
      "tag": "allowed-no-be",
-     "ru": "Без was фраза не строится: my interview was supposed to start.",
-     "en": "The sentence can't work without was: my interview was supposed to start."
+     "ru": "Yesterday — прошлое, и без was фраза не строится: my interview was supposed to start.",
+     "en": "Yesterday is the past, and the sentence can't work without was: my interview was supposed to start."
     }
    ],
    "translation_ru": null,
@@ -1124,22 +1124,22 @@
    "kind": "fill_gap",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "We ___ wait for Hulk! Why did you go in alone?",
-   "full": "We were supposed to wait for Hulk! Why did you go in alone?",
+   "sentence": "In that last fight we ___ wait for Hulk! Why did you go in alone?",
+   "full": "In that last fight we were supposed to wait for Hulk! Why did you go in alone?",
    "options": [
     {
      "text": "were supposed to",
      "right": true,
      "tag": null,
-     "ru": "Был уговор подождать Халка, а вышло иначе: we were supposed to wait.",
-     "en": "The plan was to wait for Hulk, and it went wrong: we were supposed to wait."
+     "ru": "В прошлом бою был уговор ждать Халка, а вышло иначе: we were supposed to wait.",
+     "en": "In that last fight the plan was to wait for Hulk, and it went wrong: we were supposed to wait."
     },
     {
      "text": "supposed to",
      "right": false,
      "tag": "allowed-no-be",
-     "ru": "Пропущено were: we were supposed to. Supposed без формы be перед ним не работает.",
-     "en": "Were is missing: we were supposed to. Supposed needs a form of be before it."
+     "ru": "Пропущено were: бой уже прошёл, и нужно we were supposed to. Supposed без формы be перед ним не работает.",
+     "en": "Were is missing: the fight is over, so it is we were supposed to. Supposed needs a form of be before it."
     },
     {
      "text": "were supposed",
@@ -1190,29 +1190,29 @@
    "kind": "fill_gap",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "Don't worry if you pick the wrong hero: you ___ switch during the match.",
-   "full": "Don't worry if you pick the wrong hero: you are allowed to switch during the match.",
+   "sentence": "I picked the wrong hero. ___ switch during the match?",
+   "full": "I picked the wrong hero. Am I allowed to switch during the match?",
    "options": [
     {
-     "text": "allowed to",
+     "text": "Do I allowed to",
      "right": false,
-     "tag": "allowed-no-be",
-     "ru": "Пропущено are: «тебе можно» по-русски без «быть», а в английском you are allowed to.",
-     "en": "Are is missing: Russian «тебе можно» has no «быть», but English says you are allowed to."
+     "tag": "do-for-be",
+     "ru": "Do здесь не подходит: allowed — часть be allowed to, и в вопросе перед I стоит am.",
+     "en": "Do does not fit here: allowed is part of be allowed to, so am comes before I in this question."
     },
     {
-     "text": "are allowed to",
+     "text": "Am I allowed to",
      "right": true,
      "tag": null,
-     "ru": "Правила игры это разрешают: you are allowed to switch — are, allowed и to.",
-     "en": "The rules of the game say yes to it: you are allowed to switch, with are, allowed and to."
+     "ru": "Спрашиваешь о правилах игры: Am I allowed to switch? Am перед I, to перед глаголом.",
+     "en": "You ask about the rules of the game: Am I allowed to switch? Am before I, to before the verb."
     },
     {
-     "text": "are allowed",
+     "text": "Am I allowed",
      "right": false,
      "tag": "allowed-no-to",
-     "ru": "После allowed перед глаголом стоит to: are allowed to switch.",
-     "en": "After allowed comes to, then the verb: are allowed to switch."
+     "ru": "Перед глаголом switch нужен to: Am I allowed to switch?",
+     "en": "Before the verb switch, allowed needs to: Am I allowed to switch?"
     }
    ],
    "translation_ru": null,
@@ -1361,13 +1361,6 @@
      "en": "Ought joins the verb with to: ought to leave. It is not like should, with no to after it."
     },
     {
-     "text": "You ought to leave home early. You supposed to be there ten minutes before it starts.",
-     "right": false,
-     "tag": "allowed-no-be",
-     "ru": "Пропущено are: you're supposed to. «Ты должен» по-русски без «быть», а английскому be нужен.",
-     "en": "Are is missing: you're supposed to. Russian «ты должен» has no «быть», but English needs be."
-    },
-    {
      "text": "You ought to leave home early. You're supposed be there ten minutes before it starts.",
      "right": false,
      "tag": "allowed-no-to",
@@ -1390,15 +1383,15 @@
      "text": "Great! Does she supposed to bring anything?",
      "right": false,
      "tag": "do-for-be",
-     "ru": "Does с supposed не ставят: вопрос с be supposed to начинается с is.",
-     "en": "Supposed takes no does: a question with be supposed to starts with is."
+     "ru": "Does с supposed не ставят: в вопросе с be supposed to перед подлежащим стоит форма be, здесь is.",
+     "en": "Supposed takes no does: in a question with be supposed to, the be form comes before the subject, here is."
     },
     {
      "text": "Great! Is she supposed bring anything?",
      "right": false,
      "tag": "allowed-no-to",
-     "ru": "После supposed нужен to: Is she supposed to bring?",
-     "en": "Supposed needs to after it: Is she supposed to bring?"
+     "ru": "Здесь после supposed нужен to: Is she supposed to bring?",
+     "en": "Here supposed needs to after it: Is she supposed to bring?"
     },
     {
      "text": "Great! Is she supposed to bring anything?",
@@ -1463,8 +1456,8 @@
      "text": "Is my son allowed to sit in the front?",
      "right": true,
      "tag": null,
-     "ru": "В вопросе с be allowed to первым идёт is: Is my son allowed to sit?",
-     "en": "Is goes first in a question with be allowed to: Is my son allowed to sit?"
+     "ru": "В вопросе с be allowed to форма be стоит перед подлежащим, здесь is: Is my son allowed to sit?",
+     "en": "In a question with be allowed to, the be form comes before the subject, here is: Is my son allowed to sit?"
     },
     {
      "text": "Does my son allowed to sit in the front?",
@@ -1496,8 +1489,8 @@
      "text": "You not supposed to open that letter: it's for Dad.",
      "right": false,
      "tag": "allowed-no-be",
-     "ru": "Пропущено were: you weren't supposed to. Без be supposed не работает.",
-     "en": "Were is missing: you weren't supposed to. Supposed does not work without be."
+     "ru": "Пропущено were: you weren't supposed to. Здесь supposed без be не работает.",
+     "en": "Were is missing: you weren't supposed to. Here supposed does not work without be."
     },
     {
      "text": "You weren't supposed open that letter: it's for Dad.",
@@ -1576,8 +1569,8 @@
      "text": "No, she's at a conference. She not supposed to be back until Monday.",
      "right": false,
      "tag": "allowed-no-be",
-     "ru": "Пропущен is: she isn't supposed to. Be перед supposed нужен.",
-     "en": "Is is missing: she isn't supposed to. Be must stand before supposed."
+     "ru": "Пропущен is: she isn't supposed to. Здесь перед supposed нужна форма be.",
+     "en": "Is is missing: she isn't supposed to. Here a form of be must stand before supposed."
     }
    ],
    "translation_ru": null,
@@ -1589,28 +1582,28 @@
    "interest": "marvel_rivals",
    "contrast": false,
    "sentence": "Where's Pavel? He left the voice chat in the middle of the match.",
-   "full": "His mum is very strict. He isn't allowed to play after eleven.",
+   "full": "His mum is very strict. He isn't allowed to use his computer after ten.",
    "options": [
     {
-     "text": "His mum is very strict. He doesn't allowed to play after eleven.",
+     "text": "His mum is very strict. He doesn't allowed to use his computer after ten.",
      "right": false,
      "tag": "do-for-be",
      "ru": "Allowed здесь не обычный глагол, и отрицание через doesn't с ним не строят. Нужно he isn't allowed to.",
      "en": "Allowed is not an ordinary verb here, so its negative does not take doesn't. Say he isn't allowed to."
     },
     {
-     "text": "His mum is very strict. He not allowed to play after eleven.",
+     "text": "His mum is very strict. He not allowed to use his computer after ten.",
      "right": false,
      "tag": "allowed-no-be",
      "ru": "Пропущен is: he isn't allowed to. По-русски «ему не разрешают» без «быть».",
      "en": "Is is missing: he isn't allowed to. Russian «ему не разрешают» has no «быть»."
     },
     {
-     "text": "His mum is very strict. He isn't allowed to play after eleven.",
+     "text": "His mum is very strict. He isn't allowed to use his computer after ten.",
      "right": true,
      "tag": null,
-     "ru": "Мама не разрешает: he isn't allowed to play — isn't, allowed и to.",
-     "en": "His mum says no: he isn't allowed to play, with isn't, allowed and to."
+     "ru": "Мама не разрешает: he isn't allowed to use his computer — isn't, allowed и to.",
+     "en": "His mum says no: he isn't allowed to use his computer, with isn't, allowed and to."
     }
    ],
    "translation_ru": null,
