@@ -636,6 +636,12 @@ GONE_LIVE: tuple[str, ...] = (
     "b1-when-future",
     "b1-second-conditional",
     "b1-by-with",
+    "b1-might-may",
+    "b1-be-able-to",
+    "b1-mustnt-dont-have-to",
+    "b1-allowed-supposed",
+    "b1-want-someone-to",
+    "b1-make-let-help",
 )
 
 
