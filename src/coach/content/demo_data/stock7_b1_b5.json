@@ -1,0 +1,1652 @@
+{
+ "exercises": [
+  {
+   "theme": "b1-so-neither",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "\"I'm so tired after this week.\" \"___. I'm going to sleep all weekend.\"",
+   "full": "\"I'm so tired after this week.\" \"So am I. I'm going to sleep all weekend.\"",
+   "options": [
+    {
+     "text": "Neither am I",
+     "right": false,
+     "tag": "so-after-negative",
+     "ru": "Neither — это «тоже не», им соглашаются с отрицанием. I'm so tired — утверждение, поэтому So am I.",
+     "en": "Neither agrees with a negative sentence. I'm so tired is positive, so the reply is So am I."
+    },
+    {
+     "text": "So am I",
+     "right": true,
+     "tag": null,
+     "ru": "I'm tired — утверждение с am. Отвечаем so + тот же глагол + I: So am I.",
+     "en": "I'm tired is a positive sentence with am. The reply is so plus the same verb plus I: So am I."
+    },
+    {
+     "text": "So do I",
+     "right": false,
+     "tag": "so-neither-wrong-helper",
+     "ru": "В первой фразе am (I'm), его и повторяем: So am I. Do берут, когда в первой фразе нет вспомогательного глагола: I love pizza. So do I.",
+     "en": "The first sentence has am (I'm), so the reply repeats am: So am I. Do is for a sentence without a helping verb: I love pizza. So do I."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "\"I can't read this menu without my glasses.\" \"___. We're getting old!\"",
+   "full": "\"I can't read this menu without my glasses.\" \"Neither can I. We're getting old!\"",
+   "options": [
+    {
+     "text": "So can I",
+     "right": false,
+     "tag": "so-after-negative",
+     "ru": "So can I соглашается с утверждением: I can read it. So can I. Здесь can't, отрицание, и «я тоже не могу» — Neither can I.",
+     "en": "So can I agrees with a positive sentence: I can read it. So can I. Here it is can't, a negative, so the reply is Neither can I."
+    },
+    {
+     "text": "Neither I can",
+     "right": false,
+     "tag": "so-neither-word-order",
+     "ru": "После neither глагол идёт раньше подлежащего: Neither can I. В «я тоже не могу» «я» стоит первым, а здесь порядок как в вопросе.",
+     "en": "After neither, the verb comes before the subject: Neither can I. In Russian «я» comes first, but here the order is the same as in a question."
+    },
+    {
+     "text": "Neither can I",
+     "right": true,
+     "tag": null,
+     "ru": "Can't — отрицание, поэтому neither и тот же глагол can, уже без not: Neither can I.",
+     "en": "Can't is negative, so the reply takes neither and the same verb, can, without not: Neither can I."
+    },
+    {
+     "text": "Neither can't I",
+     "right": false,
+     "tag": "neither-with-not",
+     "ru": "Neither уже значит «тоже не», второе not не нужно: Neither can I. «Не» из «тоже не могу» в ответ не переносят.",
+     "en": "Neither is already negative, so a second not is wrong: Neither can I. The «не» of Russian «тоже не могу» does not go into the reply."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "I didn't sleep at all last night. It was so hot in the room.",
+   "full": "Neither did I. I'll ask for a fan tonight.",
+   "options": [
+    {
+     "text": "Neither did I. I'll ask for a fan tonight.",
+     "right": true,
+     "tag": null,
+     "ru": "Didn't sleep — отрицание в прошедшем времени, поэтому neither и did: Neither did I.",
+     "en": "Didn't sleep is a negative in the past, so the reply is neither with did: Neither did I."
+    },
+    {
+     "text": "Neither do I. I'll ask for a fan tonight.",
+     "right": false,
+     "tag": "so-neither-wrong-helper",
+     "ru": "Первая фраза в прошедшем (didn't), значит, и в ответе did, а не do: Neither did I.",
+     "en": "The first sentence is in the past (didn't), so the reply takes did, not do: Neither did I."
+    },
+    {
+     "text": "Neither I did. I'll ask for a fan tonight.",
+     "right": false,
+     "tag": "so-neither-word-order",
+     "ru": "После neither сначала did, потом I: Neither did I, как в вопросе Did I?",
+     "en": "After neither, did comes before I: Neither did I, in the same order as in the question Did I?"
+    },
+    {
+     "text": "Neither didn't I. I'll ask for a fan tonight.",
+     "right": false,
+     "tag": "neither-with-not",
+     "ru": "Neither уже отрицательное, поэтому после него did, а не didn't: Neither did I.",
+     "en": "Neither is already negative, so it takes did, not didn't: Neither did I."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Подруга говорит: «We went to Sochi last summer.» Как ответить: «Мы тоже! Нам там очень понравилось»?",
+   "full": "So did we! We loved it there.",
+   "options": [
+    {
+     "text": "So were we! We loved it there.",
+     "right": false,
+     "tag": "so-neither-wrong-helper",
+     "ru": "В We went нет was или were: went — простой глагол, и в ответе его заменяет did: So did we!",
+     "en": "We went does not have was or were: went is a plain verb, and in a reply did stands in for it: So did we!"
+    },
+    {
+     "text": "So did we! We loved it there.",
+     "right": true,
+     "tag": null,
+     "ru": "We went — утверждение в прошедшем без вспомогательного глагола, поэтому so + did + we: So did we!",
+     "en": "We went is a positive sentence in the past without a helping verb, so the reply is so plus did plus we: So did we!"
+    },
+    {
+     "text": "Neither did we! We loved it there.",
+     "right": false,
+     "tag": "so-after-negative",
+     "ru": "Neither отвечает на отрицание (We didn't go). Подруга говорит We went, это утверждение, поэтому So did we!",
+     "en": "Neither answers a negative sentence (We didn't go). Your friend says We went, a positive one, so the reply is So did we!"
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "My laptop is really slow today.",
+   "full": "So is mine. Maybe it's the new update.",
+   "options": [
+    {
+     "text": "So does mine. Maybe it's the new update.",
+     "right": false,
+     "tag": "so-neither-wrong-helper",
+     "ru": "В первой фразе is (is really slow), его и берём: So is mine. Does — для простого глагола: My laptop works fine. So does mine.",
+     "en": "The first sentence has is (is really slow), so the reply takes is: So is mine. Does goes with a plain verb: My laptop works fine. So does mine."
+    },
+    {
+     "text": "Neither is mine. Maybe it's the new update.",
+     "right": false,
+     "tag": "so-after-negative",
+     "ru": "Neither is mine значило бы «мой тоже не медленный». А тут is really slow, утверждение, поэтому So is mine.",
+     "en": "Neither is mine would mean your laptop is not slow either. The first sentence is positive, so the reply is So is mine."
+    },
+    {
+     "text": "So is mine. Maybe it's the new update.",
+     "right": true,
+     "tag": null,
+     "ru": "Утверждение с is, поэтому so + is + mine: So is mine. Mine здесь — «мой ноутбук».",
+     "en": "A positive sentence with is takes so plus is: So is mine. Here mine means my laptop."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "\"I'm not ready for my interview tomorrow.\" \"___, and mine is at nine!\"",
+   "full": "\"I'm not ready for my interview tomorrow.\" \"Neither am I, and mine is at nine!\"",
+   "options": [
+    {
+     "text": "Neither I am",
+     "right": false,
+     "tag": "so-neither-word-order",
+     "ru": "После neither сначала глагол, потом подлежащее: Neither am I. Русское «я тоже не» тянет поставить «я» первым.",
+     "en": "After neither, the verb comes before the subject: Neither am I. Russian «я тоже не» pulls I to the front."
+    },
+    {
+     "text": "Neither do I",
+     "right": false,
+     "tag": "so-neither-wrong-helper",
+     "ru": "В первой фразе am (I'm not), его и повторяем: Neither am I. В русском «я тоже» глагола нет, и по привычке берут do.",
+     "en": "The first sentence has am (I'm not), so the reply repeats am: Neither am I. Russian «я тоже» does not have a verb, so do comes in by habit."
+    },
+    {
+     "text": "So am I",
+     "right": false,
+     "tag": "so-after-negative",
+     "ru": "So am I соглашается с утверждением (I'm ready). Здесь I'm not ready, и «я тоже не» — Neither am I.",
+     "en": "So am I agrees with a positive sentence (I'm ready). Here it is I'm not ready, so agreeing takes neither: Neither am I."
+    },
+    {
+     "text": "Neither am I",
+     "right": true,
+     "tag": null,
+     "ru": "I'm not — отрицание с am, поэтому neither + am + I: Neither am I.",
+     "en": "I'm not is a negative with am, so the reply is neither plus am plus I: Neither am I."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "\"I don't know anyone at this party.\" \"___. I only came because of Olga.\"",
+   "full": "\"I don't know anyone at this party.\" \"Neither do I. I only came because of Olga.\"",
+   "options": [
+    {
+     "text": "So do I",
+     "right": false,
+     "tag": "so-after-negative",
+     "ru": "So do I соглашается с утверждением: I know everyone here. So do I. Здесь don't know, отрицание, нужно Neither do I.",
+     "en": "So do I agrees with a positive sentence: I know everyone here. So do I. Here it is don't know, a negative, so it is Neither do I."
+    },
+    {
+     "text": "Neither do I",
+     "right": true,
+     "tag": null,
+     "ru": "Don't know — отрицание с do, поэтому neither + do + I: Neither do I.",
+     "en": "Don't know is a negative with do, so the reply is neither plus do plus I: Neither do I."
+    },
+    {
+     "text": "Neither don't I",
+     "right": false,
+     "tag": "neither-with-not",
+     "ru": "В neither «не» уже есть, поэтому don't после него — лишнее отрицание: Neither do I.",
+     "en": "Neither already carries the not, so don't after it is one negative too many: Neither do I."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "I haven't heard from Dima for two weeks.",
+   "full": "Neither have I. Maybe he's on holiday.",
+   "options": [
+    {
+     "text": "Neither haven't I. Maybe he's on holiday.",
+     "right": false,
+     "tag": "neither-with-not",
+     "ru": "После neither not не ставят: оно и так отрицательное. Нужно Neither have I.",
+     "en": "Neither is negative by itself, so have after it comes without not: Neither have I."
+    },
+    {
+     "text": "Neither have I. Maybe he's on holiday.",
+     "right": true,
+     "tag": null,
+     "ru": "Haven't heard — отрицание с have, поэтому neither + have + I: Neither have I.",
+     "en": "Haven't heard is a negative with have, so the reply is neither plus have plus I: Neither have I."
+    },
+    {
+     "text": "Neither I have. Maybe he's on holiday.",
+     "right": false,
+     "tag": "so-neither-word-order",
+     "ru": "После neither have стоит перед I: Neither have I, а не в порядке «я тоже не».",
+     "en": "After neither, have goes before I: Neither have I, not in the order of Russian «я тоже не»."
+    },
+    {
+     "text": "Neither do I. Maybe he's on holiday.",
+     "right": false,
+     "tag": "so-neither-wrong-helper",
+     "ru": "В первой фразе have (haven't heard), значит, и в ответе have: Neither have I. Do сюда не подходит.",
+     "en": "The first sentence has have (haven't heard), so the reply takes have too: Neither have I. Do does not fit here."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Коллега пишет: «I wasn't at the stand-up this morning.» Как ответить: «Меня тоже не было. Давай спросим Павла»?",
+   "full": "Neither was I. Let's ask Pavel.",
+   "options": [
+    {
+     "text": "So was I. Let's ask Pavel.",
+     "right": false,
+     "tag": "so-after-negative",
+     "ru": "So was I соглашается с утверждением (I was there). Коллега пишет wasn't, и «меня тоже не было» — Neither was I.",
+     "en": "So was I agrees with a positive sentence (I was there). Your colleague says wasn't, so agreeing takes neither: Neither was I."
+    },
+    {
+     "text": "Neither did I. Let's ask Pavel.",
+     "right": false,
+     "tag": "so-neither-wrong-helper",
+     "ru": "В первой фразе wasn't, поэтому в ответе was, а не did: Neither was I. Did — для простых глаголов: I didn't go. Neither did I.",
+     "en": "The first sentence has wasn't, so the reply takes was, not did: Neither was I. Did is for plain verbs: I didn't go. Neither did I."
+    },
+    {
+     "text": "Neither was I. Let's ask Pavel.",
+     "right": true,
+     "tag": null,
+     "ru": "Wasn't — отрицание с was, поэтому neither + was + I: Neither was I.",
+     "en": "Wasn't is a negative with was, so the reply is neither plus was plus I: Neither was I."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "stand-up — короткая утренняя встреча команды"
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "\"I won't play ranked tonight. I keep losing.\" \"___. Let's just play for fun.\"",
+   "full": "\"I won't play ranked tonight. I keep losing.\" \"Neither will I. Let's just play for fun.\"",
+   "options": [
+    {
+     "text": "Neither will I",
+     "right": true,
+     "tag": null,
+     "ru": "Won't — это will not, отрицание с will, поэтому Neither will I.",
+     "en": "Won't is will not, a negative with will, so the reply is Neither will I."
+    },
+    {
+     "text": "Neither I will",
+     "right": false,
+     "tag": "so-neither-word-order",
+     "ru": "После neither will стоит перед I: Neither will I. Порядок «я тоже не буду» здесь не годится.",
+     "en": "After neither, will comes before I: Neither will I. The order of Russian «я тоже не буду» does not work here."
+    },
+    {
+     "text": "Neither won't I",
+     "right": false,
+     "tag": "neither-with-not",
+     "ru": "Neither уже значит «тоже не», won't после него — второе отрицание. Нужно Neither will I.",
+     "en": "Neither already means «тоже не», so won't after it makes a second negative. It is Neither will I."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "ranked — рейтинговые игры"
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "My grandma doesn't use WhatsApp at all.",
+   "full": "Neither does mine. She just calls everyone.",
+   "options": [
+    {
+     "text": "Neither mine does. She just calls everyone.",
+     "right": false,
+     "tag": "so-neither-word-order",
+     "ru": "После neither вспомогательный глагол идёт перед подлежащим: Neither does mine.",
+     "en": "After neither, the helping verb comes before the subject: Neither does mine."
+    },
+    {
+     "text": "Neither does mine. She just calls everyone.",
+     "right": true,
+     "tag": null,
+     "ru": "Doesn't use — отрицание с does, поэтому Neither does mine. Mine здесь — «моя бабушка».",
+     "en": "Doesn't use is a negative with does, so the reply is Neither does mine. Here mine means my grandma."
+    },
+    {
+     "text": "Neither doesn't mine. She just calls everyone.",
+     "right": false,
+     "tag": "neither-with-not",
+     "ru": "Neither само по себе отрицательное, doesn't после него не нужен: Neither does mine.",
+     "en": "Neither is negative by itself, so doesn't after it is wrong: Neither does mine."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "\"We're going to the lake on Saturday.\" \"___! We can go together in one car.\"",
+   "full": "\"We're going to the lake on Saturday.\" \"So are we! We can go together in one car.\"",
+   "options": [
+    {
+     "text": "So do we",
+     "right": false,
+     "tag": "so-neither-wrong-helper",
+     "ru": "В первой фразе are (We're going), его и повторяем: So are we. Do — когда помощника нет: We go there every year. So do we.",
+     "en": "The first sentence has are (We're going), so the reply repeats are: So are we. Do is for a plain verb: We go there every year. So do we."
+    },
+    {
+     "text": "So are we",
+     "right": true,
+     "tag": null,
+     "ru": "We're going — утверждение с are, поэтому so + are + we: So are we.",
+     "en": "We're going is a positive sentence with are, so the reply is so plus are plus we: So are we."
+    },
+    {
+     "text": "Neither are we",
+     "right": false,
+     "tag": "so-after-negative",
+     "ru": "Neither are we — ответ на We aren't going. Здесь утверждение, «мы тоже едем» — So are we.",
+     "en": "Neither are we answers We aren't going. Here the sentence is positive, so the reply is So are we."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "I've just finished my night shift.",
+   "full": "So have I. Let's get breakfast before we go home.",
+   "options": [
+    {
+     "text": "Neither have I. Let's get breakfast before we go home.",
+     "right": false,
+     "tag": "so-after-negative",
+     "ru": "Neither have I соглашается с отрицанием (I haven't finished). Тут I've finished, утверждение, поэтому So have I.",
+     "en": "Neither have I agrees with a negative (I haven't finished). Here it is I've finished, a positive, so the reply is So have I."
+    },
+    {
+     "text": "So do I. Let's get breakfast before we go home.",
+     "right": false,
+     "tag": "so-neither-wrong-helper",
+     "ru": "В первой фразе have (I've finished), его и берём: So have I. So do I — после простого глагола: I work nights. So do I.",
+     "en": "The first sentence has have (I've finished), so the reply takes have: So have I. So do I goes after a plain verb: I work nights. So do I."
+    },
+    {
+     "text": "So have I. Let's get breakfast before we go home.",
+     "right": true,
+     "tag": null,
+     "ru": "I've finished — утверждение с have, поэтому so + have + I: So have I.",
+     "en": "I've finished is a positive sentence with have, so the reply is so plus have plus I: So have I."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "night shift — ночная смена"
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "I'll be online after dinner.",
+   "full": "So will I. Send me an invite.",
+   "options": [
+    {
+     "text": "So will I. Send me an invite.",
+     "right": true,
+     "tag": null,
+     "ru": "I'll be — утверждение с will, поэтому so + will + I: So will I.",
+     "en": "I'll be is a positive sentence with will, so the reply is so plus will plus I: So will I."
+    },
+    {
+     "text": "So do I. Send me an invite.",
+     "right": false,
+     "tag": "so-neither-wrong-helper",
+     "ru": "В I'll be вспомогательный глагол — will, а ответ берёт помощник первой фразы: So will I, а не So do I.",
+     "en": "I'll be has the helping verb will, and a reply takes the helper of the first sentence: So will I, not So do I."
+    },
+    {
+     "text": "Neither will I. Send me an invite.",
+     "right": false,
+     "tag": "so-after-negative",
+     "ru": "Neither will I — ответ на I won't be online. Друг будет онлайн, ты тоже, поэтому So will I.",
+     "en": "Neither will I answers I won't be online. Your friend will be online and you will too, so the reply is So will I."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "invite — приглашение (в игру)"
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "My German isn't very good.",
+   "full": "Neither is mine, but the job ad says English is enough.",
+   "options": [
+    {
+     "text": "Neither does mine, but the job ad says English is enough.",
+     "right": false,
+     "tag": "so-neither-wrong-helper",
+     "ru": "В первой фразе is (isn't very good), его и повторяем: Neither is mine. Does — для простого глагола.",
+     "en": "The first sentence has is (isn't very good), so the reply repeats is: Neither is mine. Does goes with a plain verb."
+    },
+    {
+     "text": "Neither isn't mine, but the job ad says English is enough.",
+     "right": false,
+     "tag": "neither-with-not",
+     "ru": "Neither уже отрицательное, isn't после него даёт два отрицания: Neither is mine.",
+     "en": "Neither is already negative, so isn't after it makes two negatives: Neither is mine."
+    },
+    {
+     "text": "Neither is mine, but the job ad says English is enough.",
+     "right": true,
+     "tag": null,
+     "ru": "Isn't — отрицание с is, поэтому Neither is mine. Mine здесь — «мой немецкий».",
+     "en": "Isn't is a negative with is, so the reply is Neither is mine. Here mine means my German."
+    },
+    {
+     "text": "Neither mine is, but the job ad says English is enough.",
+     "right": false,
+     "tag": "so-neither-word-order",
+     "ru": "После neither сначала is, потом mine: Neither is mine.",
+     "en": "After neither, is comes before mine: Neither is mine."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "pick_reply",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "I love playing Mercy.",
+   "full": "So do I! Shall we take turns?",
+   "options": [
+    {
+     "text": "So am I! Shall we take turns?",
+     "right": false,
+     "tag": "so-neither-wrong-helper",
+     "ru": "В I love нет am: love — простой глагол, и в ответе его заменяет do: So do I!",
+     "en": "I love does not have am: love is a plain verb, and in a reply do stands in for it: So do I!"
+    },
+    {
+     "text": "Neither do I! Shall we take turns?",
+     "right": false,
+     "tag": "so-after-negative",
+     "ru": "Neither do I — ответ на отрицание (I don't like playing Mercy). Здесь I love, поэтому So do I!",
+     "en": "Neither do I answers a negative (I don't like playing Mercy). Here it is I love, a positive, so the reply is So do I!"
+    },
+    {
+     "text": "So do I! Shall we take turns?",
+     "right": true,
+     "tag": null,
+     "ru": "I love — утверждение с простым глаголом, поэтому so + do + I: So do I!",
+     "en": "I love is a positive sentence with a plain verb, so the reply is so plus do plus I: So do I!"
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "take turns — делать что-то по очереди"
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "I don't really like museums, but my wife ___. She can spend a whole day in one.",
+   "full": "I don't really like museums, but my wife does. She can spend a whole day in one.",
+   "options": [
+    {
+     "text": "likes",
+     "right": false,
+     "tag": "full-verb-for-helper",
+     "ru": "«А жена любит» по-русски звучит полно, но like здесь без дополнения не стоит: but my wife does или but my wife likes them.",
+     "en": "Russian «а жена любит» is complete, but English like needs an object here: say but my wife does, or but my wife likes them."
+    },
+    {
+     "text": "do",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "My wife — это she, а после she нужно does, а не do.",
+     "en": "My wife is she, and after she the helping verb is does, not do."
+    },
+    {
+     "text": "does",
+     "right": true,
+     "tag": null,
+     "ru": "Does заменяет весь оборот likes museums: после but хватает одного вспомогательного глагола.",
+     "en": "Does stands for the whole phrase likes museums: after but, the helping verb alone is enough."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Dad loves camping, but Mum ___. She says the ground is too hard.",
+   "full": "Dad loves camping, but Mum doesn't. She says the ground is too hard.",
+   "options": [
+    {
+     "text": "doesn't",
+     "right": true,
+     "tag": null,
+     "ru": "Doesn't заменяет весь оборот doesn't love camping. Mum — она, she, поэтому does.",
+     "en": "Doesn't stands for the whole phrase doesn't love camping. Mum is she, so it is does."
+    },
+    {
+     "text": "don't",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "После Mum, то есть she, нужно doesn't: but Mum doesn't.",
+     "en": "After Mum, which is she, it is doesn't, not don't: but Mum doesn't."
+    },
+    {
+     "text": "doesn't love",
+     "right": false,
+     "tag": "full-verb-for-helper",
+     "ru": "Love тут без дополнения не стоит. Либо просто but Mum doesn't, либо but Mum doesn't love it.",
+     "en": "Love cannot stand here without an object. Say just but Mum doesn't, or but Mum doesn't love it."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "I don't enjoy long voice messages, but Masha clearly ___. She sent me a six-minute one today.",
+   "full": "I don't enjoy long voice messages, but Masha clearly does. She sent me a six-minute one today.",
+   "options": [
+    {
+     "text": "do",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "Masha — один человек, поэтому does, а не do.",
+     "en": "Masha is one person, so the helping verb is does, not do."
+    },
+    {
+     "text": "does",
+     "right": true,
+     "tag": null,
+     "ru": "Does заменяет enjoys long voice messages: Маше они явно нравятся.",
+     "en": "Does stands for enjoys long voice messages: clearly Masha likes them."
+    },
+    {
+     "text": "enjoys",
+     "right": false,
+     "tag": "full-verb-for-helper",
+     "ru": "Enjoy здесь требует дополнения: but Masha enjoys them. Короче и естественнее — but Masha does.",
+     "en": "Enjoy needs an object here: but Masha enjoys them. Shorter and more natural is but Masha does."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Most of our patients like the new waiting room, but Mr Lebedev ___. He says the chairs are too low.",
+   "full": "Most of our patients like the new waiting room, but Mr Lebedev doesn't. He says the chairs are too low.",
+   "options": [
+    {
+     "text": "doesn't like",
+     "right": false,
+     "tag": "full-verb-for-helper",
+     "ru": "«А Лебедеву не нравится» тянет повторить like, но like здесь без дополнения не ставят: but Mr Lebedev doesn't или doesn't like it.",
+     "en": "Russian «не нравится» pulls in like, but like does not stand here without an object: say but Mr Lebedev doesn't, or doesn't like it."
+    },
+    {
+     "text": "doesn't",
+     "right": true,
+     "tag": null,
+     "ru": "Doesn't заменяет doesn't like the new waiting room. Mr Lebedev — один человек, he, поэтому does.",
+     "en": "Doesn't stands for doesn't like the new waiting room. Mr Lebedev is one person, he, so it is does."
+    },
+    {
+     "text": "don't",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "После Mr Lebedev, то есть he, нужно doesn't, а не don't.",
+     "en": "Mr Lebedev is he, and after he it is doesn't, not don't."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Дети хотят собаку, а я нет»?",
+   "full": "The kids want a dog, but I don't.",
+   "options": [
+    {
+     "text": "The kids want a dog, but I'm not.",
+     "right": false,
+     "tag": "so-neither-wrong-helper",
+     "ru": "В первой половине простой глагол want, его заменяет do, а не am: but I don't.",
+     "en": "The first half has a plain verb, want, and do stands in for it, not am: but I don't."
+    },
+    {
+     "text": "The kids want a dog, but I don't want.",
+     "right": false,
+     "tag": "full-verb-for-helper",
+     "ru": "«А я не хочу» тянет повторить want, но want без дополнения так не стоит. Нужно but I don't.",
+     "en": "Russian «а я не хочу» pulls in want, but want does not stand alone like this. It is but I don't."
+    },
+    {
+     "text": "The kids want a dog, but I don't.",
+     "right": true,
+     "tag": null,
+     "ru": "Don't заменяет весь оборот don't want a dog: «а я нет» — but I don't.",
+     "en": "Don't stands for the whole phrase don't want a dog: «а я нет» is but I don't."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Мне не понравился концерт, а дочке понравился»?",
+   "full": "I didn't enjoy the concert, but my daughter did.",
+   "options": [
+    {
+     "text": "I didn't enjoy the concert, but my daughter did.",
+     "right": true,
+     "tag": null,
+     "ru": "Did заменяет enjoyed the concert: «а дочке понравился» — but my daughter did.",
+     "en": "Did stands for enjoyed the concert: «а дочке понравился» is but my daughter did."
+    },
+    {
+     "text": "I didn't enjoy the concert, but my daughter was.",
+     "right": false,
+     "tag": "so-neither-wrong-helper",
+     "ru": "В первой половине didn't enjoy — простой глагол в прошедшем, его заменяет did, а не was.",
+     "en": "The first half has didn't enjoy, a plain verb in the past, so did stands in for it, not was."
+    },
+    {
+     "text": "I didn't enjoy the concert, but my daughter enjoyed.",
+     "right": false,
+     "tag": "full-verb-for-helper",
+     "ru": "Enjoy здесь без дополнения не стоит: but my daughter enjoyed it или просто but my daughter did.",
+     "en": "Enjoy does not stand here without an object: say but my daughter enjoyed it, or just but my daughter did."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "I'm not really hungry. Shall we skip lunch?",
+   "full": "Neither am I, but Max is. He didn't have breakfast.",
+   "options": [
+    {
+     "text": "Neither am I, but Max does. He didn't have breakfast.",
+     "right": false,
+     "tag": "so-neither-wrong-helper",
+     "ru": "В первой фразе глагол be (I'm not hungry), поэтому и после but — be: but Max is, а не but Max does.",
+     "en": "The first sentence has be (I'm not hungry), so after but it is be too: but Max is, not but Max does."
+    },
+    {
+     "text": "Neither am I, but Max is. He didn't have breakfast.",
+     "right": true,
+     "tag": null,
+     "ru": "Neither am I — «я тоже не голоден», а Max is заменяет Max is hungry.",
+     "en": "Neither am I agrees with I'm not hungry, and Max is stands for Max is hungry."
+    },
+    {
+     "text": "So am I, but Max is. He didn't have breakfast.",
+     "right": false,
+     "tag": "so-after-negative",
+     "ru": "So am I значило бы «я голоден». Друг сказал I'm not, и «я тоже нет» — Neither am I.",
+     "en": "So am I would mean you are hungry. Your friend said I'm not, so agreeing takes neither: Neither am I."
+    },
+    {
+     "text": "Neither I am, but Max is. He didn't have breakfast.",
+     "right": false,
+     "tag": "so-neither-word-order",
+     "ru": "После neither сначала am, потом I: Neither am I.",
+     "en": "After neither, am comes before I: Neither am I."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "I haven't tried Groot yet.",
+   "full": "Neither have I, but Kolya has. He says Groot is great.",
+   "options": [
+    {
+     "text": "So have I, but Kolya has. He says Groot is great.",
+     "right": false,
+     "tag": "so-after-negative",
+     "ru": "So have I соглашается с утверждением (I've tried him). Друг сказал haven't, поэтому Neither have I.",
+     "en": "So have I agrees with a positive sentence (I've tried him). Your friend said haven't, so it is Neither have I."
+    },
+    {
+     "text": "Neither haven't I, but Kolya has. He says Groot is great.",
+     "right": false,
+     "tag": "neither-with-not",
+     "ru": "Neither уже отрицательное, поэтому have после него без not: Neither have I.",
+     "en": "Neither is negative already, so have after it comes without not: Neither have I."
+    },
+    {
+     "text": "Neither have I, but Kolya does. He says Groot is great.",
+     "right": false,
+     "tag": "so-neither-wrong-helper",
+     "ru": "В первой фразе have (haven't tried), поэтому и после but — has: but Kolya has.",
+     "en": "The first sentence has have (haven't tried), so after but it is has too: but Kolya has."
+    },
+    {
+     "text": "Neither have I, but Kolya has. He says Groot is great.",
+     "right": true,
+     "tag": null,
+     "ru": "Neither have I — «я тоже не пробовал», а Kolya has заменяет Kolya has tried Groot.",
+     "en": "Neither have I agrees with haven't tried, and Kolya has stands for Kolya has tried Groot."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Can I ask you for ___? It's about my landlord.",
+   "full": "Can I ask you for some advice? It's about my landlord.",
+   "options": [
+    {
+     "text": "an advice",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "Advice неисчисляемое, an перед ним не ставят. По-русски «совет» можно посчитать, а в английском — some advice или a piece of advice.",
+     "en": "Advice is uncountable, so it does not take an. In Russian you can count «советы», but English says some advice or a piece of advice."
+    },
+    {
+     "text": "some advices",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "Advice не бывает с -s, даже когда советов несколько: some advice.",
+     "en": "Advice does not take -s, even for more than one tip: some advice."
+    },
+    {
+     "text": "some advice",
+     "right": true,
+     "tag": null,
+     "ru": "Some advice: advice неисчисляемое, поэтому перед ним some, без an и без -s.",
+     "en": "Some advice: advice is uncountable, so it goes with some, without an and without -s."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "landlord — хозяин съёмной квартиры"
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Did we get ___ for Monday? I wasn't at school today.",
+   "full": "Did we get any homework for Monday? I wasn't at school today.",
+   "options": [
+    {
+     "text": "any homework",
+     "right": true,
+     "tag": null,
+     "ru": "Homework неисчисляемое: в вопросе any homework, без a и без -s.",
+     "en": "Homework is uncountable: in a question it is any homework, without a and without -s."
+    },
+    {
+     "text": "a homework",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "«Домашнее задание» по-русски можно посчитать, но homework неисчисляемое, a перед ним не ставят: any homework.",
+     "en": "In Russian you can count «домашние задания», but homework is uncountable and does not take a: any homework."
+    },
+    {
+     "text": "any homeworks",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "«Домашние задания» в русском во множественном числе, но homework не принимает -s: any homework.",
+     "en": "Russian «домашние задания» is plural, but homework does not take -s: any homework."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Where can I find ___ about the company before my interview?",
+   "full": "Where can I find some information about the company before my interview?",
+   "options": [
+    {
+     "text": "some informations",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "Information не принимает -s, даже если сведений много: some information.",
+     "en": "Information never takes -s, even when there is a lot of it: some information."
+    },
+    {
+     "text": "some information",
+     "right": true,
+     "tag": null,
+     "ru": "Some information: information неисчисляемое, поэтому some, без an и без -s.",
+     "en": "Some information: information is uncountable, so it takes some, without an and without -s."
+    },
+    {
+     "text": "an information",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "An перед information не ставят: слово неисчисляемое. Нужно some information или a piece of information.",
+     "en": "Information is uncountable, so it does not take an. Say some information, or a piece of information."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "We don't have ___, only these two backpacks.",
+   "full": "We don't have any luggage, only these two backpacks.",
+   "options": [
+    {
+     "text": "a luggage",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "Luggage — это все сумки сразу, слово неисчисляемое, a перед ним не ставят. Про одну сумку говорят a bag или a suitcase.",
+     "en": "Luggage means all your bags together: it is uncountable and does not take a. For one bag, say a bag or a suitcase."
+    },
+    {
+     "text": "any luggages",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "Luggage не принимает -s, даже если сумок много: any luggage.",
+     "en": "Luggage does not take -s, even with many bags: any luggage."
+    },
+    {
+     "text": "any luggage",
+     "right": true,
+     "tag": null,
+     "ru": "В отрицании any luggage: luggage неисчисляемое, без a и без -s.",
+     "en": "In a negative it is any luggage: luggage is uncountable, without a and without -s."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "backpack — рюкзак"
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "My grandpa makes ___ in his garage.",
+   "full": "My grandpa makes wooden furniture in his garage.",
+   "options": [
+    {
+     "text": "wooden furniture",
+     "right": true,
+     "tag": null,
+     "ru": "Furniture неисчисляемое: wooden furniture, без a и без -s, хоть это и много стульев и столов.",
+     "en": "Furniture is uncountable: wooden furniture, without a and without -s, even for many chairs and tables."
+    },
+    {
+     "text": "wooden furnitures",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "Furniture не принимает -s, как и русская «мебель» не стоит во множественном: wooden furniture.",
+     "en": "Furniture does not take -s, just as Russian «мебель» is not plural: wooden furniture."
+    },
+    {
+     "text": "a wooden furniture",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "A перед furniture не ставят: слово неисчисляемое. Про одну вещь говорят a piece of furniture.",
+     "en": "Furniture is uncountable, so it does not take a. For one thing, say a piece of furniture."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Sorry, I can't play support tonight. I still have ___ to do.",
+   "full": "Sorry, I can't play support tonight. I still have some homework to do.",
+   "options": [
+    {
+     "text": "a homework",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "Homework неисчисляемое, a не ставят даже про одно задание: some homework.",
+     "en": "Homework is uncountable and does not take a, even for one task: some homework."
+    },
+    {
+     "text": "some homework",
+     "right": true,
+     "tag": null,
+     "ru": "Some homework: homework неисчисляемое, поэтому some, без a и без -s.",
+     "en": "Some homework: homework is uncountable, so it takes some, without a and without -s."
+    },
+    {
+     "text": "some homeworks",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "В русском «задания» во множественном числе, но homework -s не принимает: some homework.",
+     "en": "Russian «задания» is plural, but homework does not take -s: some homework."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "The nurse gave me ___ about the first days after the operation.",
+   "full": "The nurse gave me helpful advice about the first days after the operation.",
+   "options": [
+    {
+     "text": "helpful advices",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "«Советы» по-русски во множественном числе, но advice -s не принимает: helpful advice.",
+     "en": "Russian «советы» is plural, but advice does not take -s: helpful advice."
+    },
+    {
+     "text": "helpful advice",
+     "right": true,
+     "tag": null,
+     "ru": "Helpful advice: advice неисчисляемое, без a и без -s, даже если советов было несколько.",
+     "en": "Helpful advice: advice is uncountable, without a and without -s, even if there were several tips."
+    },
+    {
+     "text": "a helpful advice",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "A перед advice не ставят, даже с прилагательным: слово неисчисляемое. Про один совет говорят a piece of advice.",
+     "en": "Advice is uncountable and does not take a, even with an adjective. For one tip, say a piece of advice."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "This error message doesn't give us ___.",
+   "full": "This error message doesn't give us any information.",
+   "options": [
+    {
+     "text": "any information",
+     "right": true,
+     "tag": null,
+     "ru": "В отрицании any information: information неисчисляемое, без an и без -s.",
+     "en": "In a negative it is any information: information is uncountable, without an and without -s."
+    },
+    {
+     "text": "an information",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "Information неисчисляемое, an перед ним не ставят: any information.",
+     "en": "Information is uncountable and does not take an: any information."
+    },
+    {
+     "text": "any informations",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "В английском information неисчисляемое и -s не принимает: any information.",
+     "en": "In English, information is uncountable and does not take -s: any information."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "I'm a student, so I'm looking for ___.",
+   "full": "I'm a student, so I'm looking for part-time work.",
+   "options": [
+    {
+     "text": "part-time works",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "Work в значении «работа, занятость» -s не принимает: part-time work. Works — это, например, произведения художника.",
+     "en": "Work as a job does not take -s: part-time work. Works means things like the works of a painter."
+    },
+    {
+     "text": "a part-time work",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "Work в значении «работа» неисчисляемое, a перед ним не ставят. Нужно part-time work или a part-time job.",
+     "en": "Work as a job is uncountable and does not take a. Say part-time work, or a part-time job."
+    },
+    {
+     "text": "part-time work",
+     "right": true,
+     "tag": null,
+     "ru": "Part-time work: work в значении «работа» неисчисляемое, без a и без -s.",
+     "en": "Part-time work: work as a job is uncountable, without a and without -s."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Do you have ___ for a new jungler?",
+   "full": "Do you have any advice for a new jungler?",
+   "options": [
+    {
+     "text": "an advice",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "Advice неисчисляемое, an не ставят: any advice. «Один совет» — a piece of advice.",
+     "en": "Advice is uncountable and does not take an: any advice. One tip is a piece of advice."
+    },
+    {
+     "text": "any advice",
+     "right": true,
+     "tag": null,
+     "ru": "В вопросе any advice: advice неисчисляемое, без an и без -s.",
+     "en": "In a question it is any advice: advice is uncountable, without an and without -s."
+    },
+    {
+     "text": "any advices",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "Advice не принимает -s, даже если просишь несколько советов: any advice.",
+     "en": "Advice stays without -s, even when you ask for several tips: any advice."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "jungler — игрок, который ходит по лесу между линиями"
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "With this ticket, you can only take ___ on the plane.",
+   "full": "With this ticket, you can only take hand luggage on the plane.",
+   "options": [
+    {
+     "text": "hand luggages",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "Luggage -s не принимает, даже если сумки две: hand luggage.",
+     "en": "Luggage does not take -s, even for two bags: hand luggage."
+    },
+    {
+     "text": "hand luggage",
+     "right": true,
+     "tag": null,
+     "ru": "Hand luggage — «ручная кладь»: luggage неисчисляемое, без a и без -s.",
+     "en": "Hand luggage: luggage is uncountable, without a and without -s."
+    },
+    {
+     "text": "a hand luggage",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "Luggage неисчисляемое, a перед ним не ставят. Про одну сумку говорят a bag или a piece of hand luggage.",
+     "en": "Luggage is uncountable and does not take a. For one bag, say a bag or a piece of hand luggage."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Timur's videos have ___ about every hero.",
+   "full": "Timur's videos have useful information about every hero.",
+   "options": [
+    {
+     "text": "useful information",
+     "right": true,
+     "tag": null,
+     "ru": "Useful information: information неисчисляемое, без a и без -s.",
+     "en": "Useful information: information is uncountable, without a and without -s."
+    },
+    {
+     "text": "a useful information",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "Information неисчисляемое, a перед ним не ставят, даже с прилагательным: useful information.",
+     "en": "Information is uncountable and does not take a, even with an adjective: useful information."
+    },
+    {
+     "text": "useful informations",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "Information -s не принимает, хотя сведений и много: useful information.",
+     "en": "Information does not take -s, though there is a lot of it: useful information."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "The taxi is here! Are you ready?",
+   "full": "Not yet! My hair is still wet, and my clothes are on the balcony.",
+   "options": [
+    {
+     "text": "Not yet! My hair are still wet, and my clothes are on the balcony.",
+     "right": false,
+     "tag": "uncountable-plural-verb",
+     "ru": "Hair (волосы на голове) неисчисляемое, глагол в единственном числе: my hair is. Русские «волосы» во множественном, отсюда are.",
+     "en": "Hair, all the hair on your head, is uncountable and takes a singular verb: my hair is. Russian «волосы» is plural, so are comes to mind."
+    },
+    {
+     "text": "Not yet! My hair is still wet, and my clothes are on the balcony.",
+     "right": true,
+     "tag": null,
+     "ru": "Hair неисчисляемое — my hair is; clothes всегда во множественном числе — my clothes are.",
+     "en": "Hair is uncountable, so my hair is; clothes is always plural, so my clothes are."
+    },
+    {
+     "text": "Not yet! My hair is still wet, and my clothes is on the balcony.",
+     "right": false,
+     "tag": "singular-verb-plural-noun",
+     "ru": "Clothes — слово во множественном числе, и глагол тоже: my clothes are. Русская «одежда» в единственном, отсюда is.",
+     "en": "Clothes is a plural word and takes a plural verb: my clothes are. Russian «одежда» is singular, so is comes to mind."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Полиция ищет информацию о вчерашней аварии»?",
+   "full": "The police are looking for information about yesterday's accident.",
+   "options": [
+    {
+     "text": "The police are looking for informations about yesterday's accident.",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "Information -s не принимает, даже когда сведений нужно много: looking for information.",
+     "en": "Information does not take -s, even when a lot of it is needed: looking for information."
+    },
+    {
+     "text": "The police are looking for an information about yesterday's accident.",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "Перед information не ставят an: слово неисчисляемое. Нужно looking for information.",
+     "en": "Information is uncountable, so it does not take an: looking for information."
+    },
+    {
+     "text": "The police is looking for information about yesterday's accident.",
+     "right": false,
+     "tag": "singular-verb-plural-noun",
+     "ru": "The police — это полицейские, глагол во множественном числе: the police are. Русская «полиция» в единственном, отсюда is.",
+     "en": "The police means the police officers, so the verb is plural: the police are. Russian «полиция» is singular, so is comes to mind."
+    },
+    {
+     "text": "The police are looking for information about yesterday's accident.",
+     "right": true,
+     "tag": null,
+     "ru": "The police are — глагол во множественном числе; information без an и без -s.",
+     "en": "The police takes a plural verb, the police are; information is uncountable, without an and without -s."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Why can't we drive down Pushkin Street today?",
+   "full": "Didn't you see the news? The police are closing it for the marathon.",
+   "options": [
+    {
+     "text": "Didn't you see the news? The police are closing it for the marathon.",
+     "right": true,
+     "tag": null,
+     "ru": "The news — без a, news неисчисляемое. The police are — глагол во множественном числе.",
+     "en": "The news goes without a, as news is uncountable. The police takes a plural verb: the police are."
+    },
+    {
+     "text": "Didn't you see a news? The police are closing it for the marathon.",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "News неисчисляемое, a перед ним не ставят. По-русски «новость» бывает одна, а в английском the news или a piece of news.",
+     "en": "News is uncountable and does not take a. Russian «новость» can be one, but English says the news or a piece of news."
+    },
+    {
+     "text": "Didn't you see the news? The police is closing it for the marathon.",
+     "right": false,
+     "tag": "singular-verb-plural-noun",
+     "ru": "The police — множественное число: the police are. «Полиция перекрывает» в русском в единственном, отсюда is.",
+     "en": "The police is plural: the police are. Russian «полиция перекрывает» is singular, so is comes to mind."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как спросить у коллеги: «От клиента есть какие-нибудь новости?»",
+   "full": "Is there any news from the client?",
+   "options": [
+    {
+     "text": "Are there any news from the client?",
+     "right": false,
+     "tag": "uncountable-plural-verb",
+     "ru": "News неисчисляемое, хоть и кончается на -s: глагол в единственном числе, Is there any news. Русские «новости» во множественном, отсюда are.",
+     "en": "News is uncountable, although it ends in -s: the verb is singular, Is there any news. Russian «новости» is plural, so are comes to mind."
+    },
+    {
+     "text": "Is there any news from the client?",
+     "right": true,
+     "tag": null,
+     "ru": "Is there any news: news неисчисляемое, поэтому is, а в этом вопросе — any.",
+     "en": "Is there any news: news is uncountable, so it takes is, and in this question it is any."
+    },
+    {
+     "text": "Is there a news from the client?",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "A перед news не ставят: слово неисчисляемое. Нужно any news.",
+     "en": "News is uncountable, so it does not take a: any news."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Where are my things?",
+   "full": "Your clothes are in this bag. And the news is good: you can go home today!",
+   "options": [
+    {
+     "text": "Your clothes is in this bag. And the news is good: you can go home today!",
+     "right": false,
+     "tag": "singular-verb-plural-noun",
+     "ru": "Clothes всегда во множественном числе: your clothes are. Русская «одежда» в единственном, отсюда is.",
+     "en": "Clothes is always plural: your clothes are. Russian «одежда» is singular, so is comes to mind."
+    },
+    {
+     "text": "Your clothes are in this bag. And the news are good: you can go home today!",
+     "right": false,
+     "tag": "uncountable-plural-verb",
+     "ru": "News неисчисляемое, глагол в единственном числе: the news is. Русские «новости» во множественном, а в английском is.",
+     "en": "News is uncountable and takes a singular verb: the news is. Russian «новости» is plural, but English uses is."
+    },
+    {
+     "text": "Your clothes are in this bag. And the news is good: you can go home today!",
+     "right": true,
+     "tag": null,
+     "ru": "Your clothes are — clothes во множественном числе; the news is — news неисчисляемое.",
+     "en": "Your clothes are, as clothes is plural; the news is, as news is uncountable."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "How's your new office?",
+   "full": "Nice, but we don't have any furniture yet, and the stairs are a nightmare.",
+   "options": [
+    {
+     "text": "Nice, but we don't have a furniture yet, and the stairs are a nightmare.",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "Furniture неисчисляемое, a перед ним не ставят: we don't have any furniture.",
+     "en": "Furniture is uncountable and does not take a: we don't have any furniture."
+    },
+    {
+     "text": "Nice, but we don't have any furniture yet, and the stairs are a nightmare.",
+     "right": true,
+     "tag": null,
+     "ru": "Any furniture — без a и без -s; the stairs are — stairs слово во множественном числе.",
+     "en": "Any furniture, without a and without -s; the stairs are, as stairs is a plural word."
+    },
+    {
+     "text": "Nice, but we don't have any furnitures yet, and the stairs are a nightmare.",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "Furniture -s не принимает, как и русская «мебель» не стоит во множественном: any furniture.",
+     "en": "Furniture does not take -s, just as Russian «мебель» is not plural: any furniture."
+    },
+    {
+     "text": "Nice, but we don't have any furniture yet, and the stairs is a nightmare.",
+     "right": false,
+     "tag": "singular-verb-plural-noun",
+     "ru": "Stairs — множественное число, и глагол тоже: the stairs are. Русская «лестница» в единственном, отсюда is.",
+     "en": "Stairs is plural, so the verb is plural too: the stairs are. Russian «лестница» is singular, so is comes to mind."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "nightmare — кошмар"
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "What's new with everyone?",
+   "full": "Big news: Dasha's hair is green now! It looks great.",
+   "options": [
+    {
+     "text": "Big news: Dasha's hair is green now! It looks great.",
+     "right": true,
+     "tag": null,
+     "ru": "Big news — без a: news неисчисляемое. Dasha's hair is — волосы на голове в английском с глаголом в единственном числе.",
+     "en": "Big news goes without a, as news is uncountable. Dasha's hair is: the hair on your head takes a singular verb."
+    },
+    {
+     "text": "A big news: Dasha's hair is green now! It looks great.",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "News неисчисляемое, a не ставят даже про одну новость: big news или a piece of news.",
+     "en": "News is uncountable and does not take a, even for one piece of news: big news."
+    },
+    {
+     "text": "Big news: Dasha's hair are green now! It looks great.",
+     "right": false,
+     "tag": "uncountable-plural-verb",
+     "ru": "Hair (волосы на голове) неисчисляемое: Dasha's hair is. Русские «волосы» во множественном, отсюда are.",
+     "en": "Hair, all of it on the head, is uncountable: Dasha's hair is. Russian «волосы» is plural, so are comes to mind."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "How did you get so good at Magik?",
+   "full": "My brother gave me some advice, and I watched a lot of his games.",
+   "options": [
+    {
+     "text": "My brother gave me some advices, and I watched a lot of his games.",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "Advice остаётся без -s, даже когда советов много: some advice.",
+     "en": "Advice stays without -s, even when there are many tips: some advice."
+    },
+    {
+     "text": "My brother gave me an advice, and I watched a lot of his games.",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "Advice неисчисляемое, an не ставят. «Дал совет» — gave me some advice или a piece of advice.",
+     "en": "Advice is uncountable and does not take an. «Дал совет» is gave me some advice, or a piece of advice."
+    },
+    {
+     "text": "My brother gave me some advice, and I watched a lot of his games.",
+     "right": true,
+     "tag": null,
+     "ru": "Some advice: advice неисчисляемое, поэтому без an и без -s.",
+     "en": "Some advice: advice is uncountable, so it goes without an and without -s."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Does Liza like her new school?",
+   "full": "Yes, but they give homework every day, even on Fridays.",
+   "options": [
+    {
+     "text": "Yes, but they give a homework every day, even on Fridays.",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "Homework неисчисляемое, a перед ним не ставят: they give homework.",
+     "en": "Homework is uncountable and does not take a: they give homework."
+    },
+    {
+     "text": "Yes, but they give homeworks every day, even on Fridays.",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "Homework -s не принимает, хоть задания и каждый день: they give homework.",
+     "en": "Homework does not take -s, even when there is some every day: they give homework."
+    },
+    {
+     "text": "Yes, but they give homework every day, even on Fridays.",
+     "right": true,
+     "tag": null,
+     "ru": "Homework неисчисляемое: без a и без -s, даже про задания на каждый день.",
+     "en": "Homework is uncountable: without a and without -s, even for tasks every day."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "How's your brother? Is he still in Kazan?",
+   "full": "No, he moved to Kaliningrad. He found work in a hotel there.",
+   "options": [
+    {
+     "text": "No, he moved to Kaliningrad. He found work in a hotel there.",
+     "right": true,
+     "tag": null,
+     "ru": "Found work: work в значении «работа, место» неисчисляемое, без a и без -s. Можно и found a job.",
+     "en": "Found work: work as a job is uncountable, without a and without -s. Found a job is also right."
+    },
+    {
+     "text": "No, he moved to Kaliningrad. He found a work in a hotel there.",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "Work в значении «работа» не принимает a. «Нашёл работу» — found work или found a job.",
+     "en": "Work as a job does not take a. «Нашёл работу» is found work, or found a job."
+    },
+    {
+     "text": "No, he moved to Kaliningrad. He found works in a hotel there.",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "Works — это, например, произведения писателя. Работа как место — work, без -s.",
+     "en": "Works means things like the works of a writer. Work as a job does not take -s."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Hi! Going to the station, right?",
+   "full": "Yes. Can you help me? I have some heavy luggage.",
+   "options": [
+    {
+     "text": "Yes. Can you help me? I have some heavy luggage.",
+     "right": true,
+     "tag": null,
+     "ru": "Some heavy luggage: luggage неисчисляемое, поэтому some, без a и без -s.",
+     "en": "Some heavy luggage: luggage is uncountable, so it takes some, without a and without -s."
+    },
+    {
+     "text": "Yes. Can you help me? I have a heavy luggage.",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "Перед luggage a не ставят: это весь багаж, а не одна вещь. Про один чемодан — a heavy suitcase.",
+     "en": "Luggage is all your bags, not one thing, so it does not take a. For one case, say a heavy suitcase."
+    },
+    {
+     "text": "Yes. Can you help me? I have some heavy luggages.",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "Luggage остаётся без -s, сколько бы ни было сумок: some heavy luggage.",
+     "en": "Luggage stays without -s, with one bag or with five: some heavy luggage."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Поможешь мне в субботу перенести кое-какую мебель?»",
+   "full": "Can you help me move some furniture on Saturday?",
+   "options": [
+    {
+     "text": "Can you help me move a furniture on Saturday?",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "A перед furniture не ставят: слово неисчисляемое. Про одну вещь — a piece of furniture.",
+     "en": "Furniture is uncountable and does not take a. For one thing, it is a piece of furniture."
+    },
+    {
+     "text": "Can you help me move some furniture on Saturday?",
+     "right": true,
+     "tag": null,
+     "ru": "Some furniture: furniture неисчисляемое, поэтому some, без a и без -s.",
+     "en": "Some furniture: furniture is uncountable, so it takes some, without a and without -s."
+    },
+    {
+     "text": "Can you help me move some furnitures on Saturday?",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "Furniture не принимает -s, даже если вещей много: some furniture.",
+     "en": "Furniture does not take -s, even for many things: some furniture."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  }
+ ],
+ "placement": []
+}
