@@ -12,15 +12,22 @@
      "text": "does Marina live",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Does Marina live — порядок прямого вопроса. По-русски «где она живёт» звучит одинаково в обоих случаях, а в английском после Do you know does уходит.",
-     "en": "Does Marina live is direct question order. Russian says «где она живёт» in both cases, but after Do you know English drops does: where Marina lives."
+     "ru": "Does Marina live — порядок прямого вопроса. По-русски «где она живёт» одинаково и в вопросе, и после «ты знаешь», а в английском внутри предложения does уходит.",
+     "en": "Does Marina live is direct question order. Russian «где она живёт» is the same alone and after «ты знаешь», but inside an English sentence does goes: where Marina lives."
     },
     {
      "text": "Marina lives",
      "right": true,
      "tag": null,
-     "ru": "После Do you know вопрос становится частью предложения, поэтому порядок как в утверждении: Marina lives. Does не нужен, а у глагола есть -s.",
-     "en": "After Do you know, the question is part of a bigger sentence, so the order is like a statement: Marina lives. There is no does, and the verb has -s."
+     "ru": "Вопрос стоит внутри предложения после Do you know, поэтому порядок как в утверждении: Marina lives. Does не нужен, а у глагола есть -s.",
+     "en": "The question is inside the sentence after Do you know, so the order is like a statement: Marina lives. There is no does, and the verb has -s."
+    },
+    {
+     "text": "lives Marina",
+     "right": false,
+     "tag": "verb-before-noun-subject",
+     "ru": "Lives Marina — русский порядок («где живёт Марина»). Внутри предложения сначала тот, о ком речь, потом глагол: where Marina lives.",
+     "en": "Lives Marina is the Russian order («где живёт Марина»). Inside the sentence the person comes first, then the verb: where Marina lives."
     },
     {
      "text": "Marina live",
@@ -38,36 +45,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как спросить: «Не подскажете, как часто ходит этот автобус?»",
-   "full": "Can you tell me how often this bus runs?",
+   "sentence": "Как спросить: «Не подскажете, как далеко отсюда аэропорт?»",
+   "full": "Can you tell me how far the airport is from here?",
    "options": [
     {
-     "text": "Can you tell me how often does this bus run?",
+     "text": "Can you tell me how far is the airport from here?",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "How often does this bus run — порядок прямого вопроса. Внутри Can you tell me does уходит: how often this bus runs.",
-     "en": "How often does this bus run is direct question order. Inside Can you tell me, does goes: how often this bus runs."
+     "ru": "How far is the airport? — прямой вопрос. Внутри предложения is встаёт после the airport: how far the airport is.",
+     "en": "How far is the airport? is a direct question. Inside the sentence, is goes after the airport: how far the airport is."
     },
     {
-     "text": "Can you tell me how often this bus run?",
-     "right": false,
-     "tag": "no-third-s",
-     "ru": "Без does глагол берёт -s сам: this bus — it, поэтому runs.",
-     "en": "Without does, the verb takes the -s itself: this bus is it, so runs."
-    },
-    {
-     "text": "Can you say me how often this bus runs?",
+     "text": "Can you say me how far the airport is from here?",
      "right": false,
      "tag": "said-me",
-     "ru": "Сразу после say me не ставят. Если называешь, кому, нужен tell: Can you tell me.",
-     "en": "Say does not take me straight after it. When you name the listener, use tell: Can you tell me."
+     "ru": "Сразу после say me не ставят: say it to me, но tell me. Здесь нужно Can you tell me.",
+     "en": "Say does not take me straight after it: say it to me, but tell me. So here it is Can you tell me."
     },
     {
-     "text": "Can you tell me how often this bus runs?",
+     "text": "Can you tell me how far the airport is from here?",
      "right": true,
      "tag": null,
-     "ru": "«Не подскажете» — Can you tell me, а дальше порядок как в утверждении: this bus runs, без does.",
-     "en": "«Не подскажете» is Can you tell me, and then the order is like a statement: this bus runs, with no does."
+     "ru": "Внутри предложения после Can you tell me порядок как в утверждении: сначала the airport, потом is.",
+     "en": "Inside the sentence after Can you tell me, the order is like a statement: first the airport, then is."
     }
    ],
    "translation_ru": null,
@@ -85,15 +85,22 @@
      "text": "the shop closes",
      "right": true,
      "tag": null,
-     "ru": "I wonder + вопрос: порядок как в утверждении, the shop closes, без does. The shop — это it, поэтому у глагола -s.",
-     "en": "I wonder + a question: the order is like a statement, the shop closes, with no does. The shop is it, so the verb has -s."
+     "ru": "Вопрос внутри предложения после I wonder: порядок как в утверждении, the shop closes, без does. The shop — это it, поэтому у глагола -s.",
+     "en": "The question is inside the sentence after I wonder: the order is like a statement, the shop closes, with no does. The shop is it, so the verb has -s."
     },
     {
      "text": "does the shop close",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Так начинается отдельный вопрос: What time does the shop close? После I wonder does не ставят, а порядок как в утверждении.",
-     "en": "This is how a separate question starts: What time does the shop close? After I wonder, there is no does, and the order is like a statement."
+     "ru": "What time does the shop close? — отдельный вопрос. Внутри предложения после I wonder does не ставят, а порядок как в утверждении.",
+     "en": "What time does the shop close? is a separate question. Inside the sentence after I wonder, there is no does, and the order is like a statement."
+    },
+    {
+     "text": "closes the shop",
+     "right": false,
+     "tag": "verb-before-noun-subject",
+     "ru": "Closes the shop — русский порядок («во сколько закрывается магазин»). Внутри предложения сначала the shop, потом closes.",
+     "en": "Closes the shop is the Russian order («закрывается магазин»). Inside the sentence the shop comes first, then closes."
     },
     {
      "text": "the shop close",
@@ -118,22 +125,22 @@
      "text": "Excuse me, can you tell me where is the nearest pharmacy?",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Where is the nearest pharmacy? — прямой вопрос. Внутри Can you tell me is встаёт после the nearest pharmacy.",
-     "en": "Where is the nearest pharmacy? is a direct question. Inside Can you tell me, is comes after the nearest pharmacy."
+     "ru": "Where is the nearest pharmacy? — прямой вопрос. Внутри предложения is встаёт после the nearest pharmacy.",
+     "en": "Where is the nearest pharmacy? is a direct question. Inside the sentence, is comes after the nearest pharmacy."
     },
     {
      "text": "Excuse me, can you tell me where the nearest pharmacy is?",
      "right": true,
      "tag": null,
-     "ru": "Внутри Can you tell me порядок как в утверждении: сначала the nearest pharmacy, потом is.",
-     "en": "Inside Can you tell me, the order is like a statement: first the nearest pharmacy, then is."
+     "ru": "Внутри предложения после Can you tell me порядок как в утверждении: сначала the nearest pharmacy, потом is.",
+     "en": "Inside the sentence after Can you tell me, the order is like a statement: first the nearest pharmacy, then is."
     },
     {
      "text": "Excuse me, can you say me where the nearest pharmacy is?",
      "right": false,
      "tag": "said-me",
-     "ru": "«Скажите мне» тянет к say me, но после say me сразу не ставят. Нужно tell me.",
-     "en": "«Скажите мне» pulls toward say me, but English says tell me here: Can you tell me."
+     "ru": "«Скажите мне» тянет к say me. Но say ставит to перед человеком (say it to me), а tell — человека сразу: tell me.",
+     "en": "«Скажите мне» pulls toward say me. But say needs to before the person (say it to me), and tell takes the person straight after: tell me."
     }
    ],
    "translation_ru": null,
@@ -144,29 +151,36 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Our neighbour's car always looks brand new. I wonder how often ___ it.",
-   "full": "Our neighbour's car always looks brand new. I wonder how often he washes it.",
+   "sentence": "We've been waiting for twenty minutes. I wonder how often ___ on Sundays.",
+   "full": "We've been waiting for twenty minutes. I wonder how often this bus runs on Sundays.",
    "options": [
     {
-     "text": "does he wash",
+     "text": "does this bus run",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Does he wash — порядок прямого вопроса. Внутри предложения после I wonder он не остаётся: how often he washes it.",
-     "en": "Does he wash is direct question order. It does not stay inside the sentence after I wonder: how often he washes it."
+     "ru": "Does this bus run — порядок прямого вопроса. Внутри предложения does уходит: how often this bus runs.",
+     "en": "Does this bus run is direct question order. Inside the sentence, does goes: how often this bus runs."
     },
     {
-     "text": "he wash",
+     "text": "runs this bus",
+     "right": false,
+     "tag": "verb-before-noun-subject",
+     "ru": "Runs this bus — порядок русской фразы «как часто ходит этот автобус». Внутри предложения сначала this bus, потом runs.",
+     "en": "Runs this bus follows Russian «как часто ходит этот автобус». Inside the sentence this bus comes first, then runs."
+    },
+    {
+     "text": "this bus run",
      "right": false,
      "tag": "no-third-s",
-     "ru": "Does нет, значит -s стоит у самого глагола: he washes.",
-     "en": "There is no does, so the -s goes on the verb itself: he washes."
+     "ru": "Does нет, значит -s стоит у самого глагола: this bus — it, поэтому runs.",
+     "en": "There is no does, so the -s goes on the verb itself: this bus is it, so runs."
     },
     {
-     "text": "he washes",
+     "text": "this bus runs",
      "right": true,
      "tag": null,
-     "ru": "После I wonder порядок как в утверждении: сначала he, потом washes. Does не нужен.",
-     "en": "After I wonder, the order is like a statement: first he, then washes. There is no does."
+     "ru": "Вопрос стоит внутри предложения после I wonder: порядок как в утверждении, this bus runs. Does не нужен.",
+     "en": "The question is inside the sentence after I wonder: statement order, this bus runs. There is no does."
     }
    ],
    "translation_ru": null,
@@ -177,32 +191,32 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как спросить: «Не могли бы вы сказать, во сколько начинается завтрак?»",
-   "full": "Could you tell me what time breakfast starts?",
+   "sentence": "Как спросить: «Не могли бы вы сказать, когда начинается завтрак?»",
+   "full": "Could you tell me when breakfast starts?",
    "options": [
     {
-     "text": "Could you tell me what time does breakfast start?",
+     "text": "Could you tell me when does breakfast start?",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "What time does breakfast start? — прямой вопрос. После Could you tell me does убирают: what time breakfast starts.",
-     "en": "What time does breakfast start? is a direct question. After Could you tell me, does goes: what time breakfast starts."
+     "ru": "When does breakfast start? — прямой вопрос. Внутри предложения does убирают: when breakfast starts.",
+     "en": "When does breakfast start? is a direct question. Inside the sentence, does goes: when breakfast starts."
     },
     {
-     "text": "Could you tell me what time breakfast start?",
+     "text": "Could you tell me when breakfast start?",
      "right": false,
      "tag": "no-third-s",
      "ru": "Does нет, поэтому -s у глагола: breakfast — it, значит starts.",
      "en": "There is no does, so the verb has the -s: breakfast is it, so starts."
     },
     {
-     "text": "Could you tell me what time breakfast starts?",
+     "text": "Could you tell me when breakfast starts?",
      "right": true,
      "tag": null,
-     "ru": "Could you tell me + вопрос: порядок как в утверждении, breakfast starts, и does не нужен.",
-     "en": "Could you tell me + a question: statement order, breakfast starts, and no does."
+     "ru": "Вопрос стоит внутри предложения после Could you tell me: порядок как в утверждении, breakfast starts, и does не нужен.",
+     "en": "The question is inside the sentence after Could you tell me: statement order, breakfast starts, and no does."
     },
     {
-     "text": "Could you say me what time breakfast starts?",
+     "text": "Could you say me when breakfast starts?",
      "right": false,
      "tag": "said-me",
      "ru": "«Сказать мне» — это tell me. После say слушателя сразу не называют: say it to me, но tell me.",
@@ -217,33 +231,40 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": true,
-   "sentence": "I don't know why ___ so hot. It's only a year old.",
-   "full": "I don't know why my phone gets so hot. It's only a year old.",
+   "sentence": "I don't know why ___ so fast. The phone is only a year old.",
+   "full": "I don't know why my battery dies so fast. The phone is only a year old.",
    "options": [
     {
-     "text": "does my phone get",
+     "text": "does my battery die",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Why does my phone get so hot? — прямой вопрос. Внутри предложения после I don't know does убирают: why my phone gets so hot.",
-     "en": "Why does my phone get so hot? is a direct question. Inside the sentence after I don't know, does goes: why my phone gets so hot."
+     "ru": "Why does my battery die so fast? — прямой вопрос. Внутри предложения does убирают: why my battery dies so fast.",
+     "en": "Why does my battery die so fast? is a direct question. Inside the sentence, does goes: why my battery dies so fast."
     },
     {
-     "text": "my phone gets",
+     "text": "my battery dies",
      "right": true,
      "tag": null,
-     "ru": "После I don't know вопрос входит в предложение: порядок как в утверждении, my phone gets. Does не нужен.",
-     "en": "After I don't know, the question is part of the sentence: statement order, my phone gets. No does."
+     "ru": "Вопрос входит в предложение после I don't know: порядок как в утверждении, my battery dies. Does не нужен.",
+     "en": "The question is part of the sentence after I don't know: statement order, my battery dies. No does."
     },
     {
-     "text": "my phone get",
+     "text": "dies my battery",
+     "right": false,
+     "tag": "verb-before-noun-subject",
+     "ru": "Dies my battery — русский порядок («почему садится батарея»). Внутри предложения сначала my battery, потом dies.",
+     "en": "Dies my battery is the Russian order («садится батарея»). Inside the sentence my battery comes first, then dies."
+    },
+    {
+     "text": "my battery die",
      "right": false,
      "tag": "no-third-s",
-     "ru": "My phone — это it. Без does глагол сам берёт -s: gets, а не get.",
-     "en": "My phone is it. Without does, the verb takes the -s itself: gets, not get."
+     "ru": "My battery — это it. Без does глагол сам берёт -s: dies, а не die.",
+     "en": "My battery is it. Without does, the verb takes the -s itself: dies, not die."
     }
    ],
    "translation_ru": null,
-   "gloss": null
+   "gloss": "die — здесь: садиться, разряжаться (о батарее)"
   },
   {
    "theme": "b1-indirect-questions",
@@ -257,15 +278,15 @@
      "text": "Do you remember how much we paid for the sofa last year?",
      "right": true,
      "tag": null,
-     "ru": "После Do you remember порядок как в утверждении, без did. Last year — прошлое, поэтому paid.",
-     "en": "After Do you remember, statement order with no did. Last year is the past, so paid."
+     "ru": "Вопрос внутри предложения после Do you remember: порядок как в утверждении, без did. Last year — прошлое, поэтому paid.",
+     "en": "The question is inside the sentence after Do you remember: statement order, no did. Last year is the past, so paid."
     },
     {
      "text": "Do you remember how much did we pay for the sofa last year?",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "How much did we pay — порядок прямого вопроса. Внутри Do you remember … did не нужен: how much we paid.",
-     "en": "How much did we pay is direct question order. Inside Do you remember ..., there is no did: how much we paid."
+     "ru": "How much did we pay — порядок прямого вопроса. Внутри предложения did не нужен: how much we paid.",
+     "en": "How much did we pay is direct question order. Inside the sentence there is no did: how much we paid."
     },
     {
      "text": "Do you remember how much we pay for the sofa last year?",
@@ -283,33 +304,40 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Do you know where ___ the keys to the medicine cupboard? I need them now.",
-   "full": "Do you know where Tanya keeps the keys to the medicine cupboard? I need them now.",
+   "sentence": "My grandmother has a few questions. Do you know what time ___ to this ward?",
+   "full": "My grandmother has a few questions. Do you know what time the doctor comes to this ward?",
    "options": [
     {
-     "text": "does Tanya keep",
+     "text": "does the doctor come",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Does Tanya keep — порядок прямого вопроса. После Do you know does уходит: where Tanya keeps the keys.",
-     "en": "Does Tanya keep is direct question order. After Do you know, does goes: where Tanya keeps the keys."
+     "ru": "Does the doctor come — порядок прямого вопроса. Внутри предложения does не ставят: what time the doctor comes.",
+     "en": "Does the doctor come is direct question order. Inside the sentence there is no does: what time the doctor comes."
     },
     {
-     "text": "Tanya keep",
+     "text": "comes the doctor",
      "right": false,
-     "tag": "no-third-s",
-     "ru": "Без does -s должно быть у глагола: Tanya — she, поэтому keeps.",
-     "en": "Without does, the verb must have the -s: Tanya is she, so keeps."
+     "tag": "verb-before-noun-subject",
+     "ru": "Comes the doctor — русский порядок («во сколько приходит врач»). Внутри предложения сначала the doctor, потом comes.",
+     "en": "Comes the doctor is the Russian order («приходит врач»). Inside the sentence the subject goes first: the doctor comes."
     },
     {
-     "text": "Tanya keeps",
+     "text": "the doctor comes",
      "right": true,
      "tag": null,
-     "ru": "Do you know + вопрос: порядок как в утверждении, Tanya keeps, без does и с -s.",
-     "en": "Do you know + a question: statement order, Tanya keeps, with no does and with -s."
+     "ru": "Вопрос стоит внутри предложения после Do you know: порядок как в утверждении, the doctor comes, без does.",
+     "en": "The question is inside the sentence after Do you know: statement order, the doctor comes, with no does."
+    },
+    {
+     "text": "the doctor come",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "Без does -s должно быть у глагола: the doctor — один человек, поэтому comes.",
+     "en": "Without does, the verb must have the -s: the doctor is one person, so comes."
     }
    ],
    "translation_ru": null,
-   "gloss": "cupboard — шкаф с полками и дверцами"
+   "gloss": "ward — отделение больницы"
   },
   {
    "theme": "b1-indirect-questions",
@@ -323,15 +351,15 @@
      "text": "Could you tell me why did you leave the bank two years ago?",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Why did you leave? — прямой вопрос. После Could you tell me did убирают, а порядок как в утверждении: why you left.",
-     "en": "Why did you leave? is a direct question. After Could you tell me, did goes and the order is like a statement: why you left."
+     "ru": "Why did you leave? — прямой вопрос. Внутри предложения did убирают, а порядок как в утверждении: why you left.",
+     "en": "Why did you leave? is a direct question. Inside the sentence, did goes and the order is like a statement: why you left."
     },
     {
      "text": "Could you tell me why you left the bank two years ago?",
      "right": true,
      "tag": null,
-     "ru": "Вопрос внутри Could you tell me: порядок как в утверждении, без did. Two years ago — прошлое, поэтому left.",
-     "en": "The question is inside Could you tell me: statement order, no did. Two years ago is the past, so left."
+     "ru": "Вопрос внутри предложения после Could you tell me: порядок как в утверждении, без did. Two years ago — прошлое, поэтому left.",
+     "en": "The question is inside the sentence after Could you tell me: statement order, no did. Two years ago is the past, so left."
     },
     {
      "text": "Could you tell me why you leave the bank two years ago?",
@@ -344,8 +372,8 @@
      "text": "Could you say me why you left the bank two years ago?",
      "right": false,
      "tag": "said-me",
-     "ru": "Когда сразу после глагола стоит слушатель (me), нужен tell: Could you tell me. Say me так не говорят.",
-     "en": "With the listener (me) right after the verb, English uses tell: Could you tell me. Say me is not English."
+     "ru": "Say ставит to перед человеком (say it to me), а tell берёт человека сразу: Could you tell me. Say me так не говорят.",
+     "en": "Say needs to before the person (say it to me). Tell takes the person straight after it: Could you tell me. Say me is not English."
     }
    ],
    "translation_ru": null,
@@ -356,29 +384,36 @@
    "kind": "fill_gap",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Do you know what ___ for her birthday? I don't want to get her another candle.",
-   "full": "Do you know what Zara wants for her birthday? I don't want to get her another candle.",
+   "sentence": "I'm on my way, but the traffic is terrible. Do you know when ___?",
+   "full": "I'm on my way, but the traffic is terrible. Do you know when the film starts?",
    "options": [
     {
-     "text": "Zara wants",
-     "right": true,
-     "tag": null,
-     "ru": "После Do you know вопрос — часть предложения: порядок как в утверждении, Zara wants. Does не нужен.",
-     "en": "After Do you know, the question is part of the sentence: statement order, Zara wants. No does."
-    },
-    {
-     "text": "does Zara want",
+     "text": "does the film start",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "What does Zara want? — отдельный вопрос. Внутри Do you know … does не ставят: what Zara wants.",
-     "en": "What does Zara want? is a question by itself. Inside Do you know ..., there is no does: what Zara wants."
+     "ru": "When does the film start? — отдельный вопрос. Внутри предложения does уходит: when the film starts.",
+     "en": "When does the film start? is a question by itself. Inside the sentence, does goes: when the film starts."
     },
     {
-     "text": "Zara want",
+     "text": "starts the film",
+     "right": false,
+     "tag": "verb-before-noun-subject",
+     "ru": "Starts the film — русский порядок («когда начинается фильм»). Внутри предложения сначала the film, потом starts.",
+     "en": "Starts the film is the Russian order («начинается фильм»). Inside the sentence the film comes first, then starts."
+    },
+    {
+     "text": "the film start",
      "right": false,
      "tag": "no-third-s",
-     "ru": "Does убрали, и -s вернулось к глаголу: Zara — she, значит wants.",
-     "en": "Does has gone, so the -s goes back on the verb: Zara is she, so wants."
+     "ru": "Does убрали, и -s вернулось к глаголу: the film — it, значит starts.",
+     "en": "Does has gone, so the -s goes back on the verb: the film is it, so starts."
+    },
+    {
+     "text": "the film starts",
+     "right": true,
+     "tag": null,
+     "ru": "Внутри предложения после Do you know порядок как в утверждении: the film starts. Does не нужен, а у глагола -s.",
+     "en": "Inside the sentence after Do you know, the order is like a statement: the film starts. No does, and the verb has -s."
     }
    ],
    "translation_ru": null,
@@ -396,8 +431,8 @@
      "text": "Ask Vera, my old teacher. I'm not sure if does she still teach.",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Does she teach — порядок прямого вопроса. После if does не ставят: if she still teaches.",
-     "en": "Does she teach is direct question order. After if there is no does: if she still teaches."
+     "ru": "Does she teach — порядок прямого вопроса. Внутри предложения после if does не ставят: if she still teaches.",
+     "en": "Does she teach is direct question order. Inside the sentence after if, there is no does: if she still teaches."
     },
     {
      "text": "Ask Vera, my old teacher. I'm not sure if she still teach.",
@@ -410,8 +445,8 @@
      "text": "Ask Vera, my old teacher. I'm not sure if she still teaches.",
      "right": true,
      "tag": null,
-     "ru": "После I'm not sure if порядок как в утверждении: she still teaches, без does и с -s.",
-     "en": "After I'm not sure if, the order is like a statement: she still teaches, with no does and with -s."
+     "ru": "Внутри предложения после I'm not sure if порядок как в утверждении: she still teaches, без does и с -s.",
+     "en": "Inside the sentence after I'm not sure if, the order is like a statement: she still teaches, with no does and with -s."
     }
    ],
    "translation_ru": null,
@@ -426,18 +461,18 @@
    "full": "Does anyone know why Sofia picks Mercy every game? She's a great tank player.",
    "options": [
     {
+     "text": "Sofia picks",
+     "right": true,
+     "tag": null,
+     "ru": "Does anyone know + вопрос: порядок как в утверждении, Sofia picks. Вопрос стоит внутри предложения, поэтому does в нём нет, а у глагола -s.",
+     "en": "Does anyone know + a question: statement order, Sofia picks. The question is inside the sentence, so it has no does, and the verb has -s."
+    },
+    {
      "text": "does Sofia pick",
      "right": false,
      "tag": "direct-question-order",
      "ru": "Does Sofia pick — порядок прямого вопроса. Внутри предложения does не ставят: why Sofia picks Mercy.",
      "en": "Does Sofia pick is direct question order. Inside the sentence there is no does: why Sofia picks Mercy."
-    },
-    {
-     "text": "Sofia picks",
-     "right": true,
-     "tag": null,
-     "ru": "Does anyone know + вопрос: порядок как в утверждении, Sofia picks. Второй does не нужен.",
-     "en": "Does anyone know + a question: statement order, Sofia picks. A second does is not needed."
     },
     {
      "text": "Sofia pick",
@@ -469,8 +504,8 @@
      "text": "Not yet. Do you know if does it fix the battery problem?",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Does it fix — так начинается отдельный вопрос. После Do you know if порядок как в утверждении: if it fixes.",
-     "en": "Does it fix starts a separate question. After Do you know if, the order is like a statement: if it fixes."
+     "ru": "Does it fix — порядок прямого вопроса. Внутри предложения после Do you know if порядок как в утверждении: if it fixes.",
+     "en": "Does it fix is direct question order. Inside the sentence after Do you know if, the order is like a statement: if it fixes."
     },
     {
      "text": "Not yet. Do you know if it fix the battery problem?",
@@ -509,8 +544,8 @@
      "text": "we parked",
      "right": true,
      "tag": null,
-     "ru": "После I can't remember порядок как в утверждении, и did не нужен. Прошлое показывает сам глагол: we parked.",
-     "en": "After I can't remember, the order is like a statement, with no did. The verb itself shows the past: we parked."
+     "ru": "Вопрос внутри предложения после I can't remember: порядок как в утверждении, и did не нужен. Прошлое показывает сам глагол: we parked.",
+     "en": "The question is inside the sentence after I can't remember: statement order, with no did. The verb itself shows the past: we parked."
     }
    ],
    "translation_ru": null,
@@ -528,15 +563,15 @@
      "text": "Again? I wonder what does she do every Friday evening.",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "What does she do — порядок прямого вопроса с помощником does. После I wonder помощник уходит: what she does.",
-     "en": "What does she do is direct question order, with the helper does. After I wonder, the helper goes: what she does."
+     "ru": "What does she do — порядок прямого вопроса с помощником does. Внутри предложения после I wonder помощник уходит: what she does.",
+     "en": "What does she do is direct question order, with the helper does. Inside the sentence after I wonder, the helper goes: what she does."
     },
     {
      "text": "Again? I wonder what she does every Friday evening.",
      "right": true,
      "tag": null,
-     "ru": "После I wonder порядок как в утверждении: she does. Здесь does — сам глагол «делает», поэтому с -s.",
-     "en": "After I wonder, the order is like a statement: she does. Here does is the main verb, «делает», so it has -s."
+     "ru": "Внутри предложения после I wonder порядок как в утверждении: she does. Здесь does — сам глагол «делает», поэтому с -s.",
+     "en": "Inside the sentence after I wonder, the order is like a statement: she does. Here does is the main verb, «делает», so it has -s."
     },
     {
      "text": "Again? I wonder what she do every Friday evening.",
@@ -568,8 +603,8 @@
      "text": "did the boys get",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Did the boys get — так строится отдельный вопрос. После I'm not sure did не нужен: what time the boys got home.",
-     "en": "Did the boys get is how a separate question is built. After I'm not sure, there is no did: what time the boys got home."
+     "ru": "Did the boys get — порядок прямого вопроса. Внутри предложения после I'm not sure did не нужен: what time the boys got home.",
+     "en": "Did the boys get is direct question order. Inside the sentence after I'm not sure, there is no did: what time the boys got home."
     },
     {
      "text": "the boys get",
@@ -594,8 +629,8 @@
      "text": "OK, but can you tell me how does his ultimate work?",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "How does his ultimate work — порядок прямого вопроса. Внутри Can you tell me does не нужен: how his ultimate works.",
-     "en": "How does his ultimate work is direct question order. Inside Can you tell me, there is no does: how his ultimate works."
+     "ru": "How does his ultimate work — порядок прямого вопроса. Внутри предложения does не нужен: how his ultimate works.",
+     "en": "How does his ultimate work is direct question order. Inside the sentence there is no does: how his ultimate works."
     },
     {
      "text": "OK, but can you tell me how his ultimate work?",
@@ -615,8 +650,8 @@
      "text": "OK, but can you tell me how his ultimate works?",
      "right": true,
      "tag": null,
-     "ru": "Can you tell me + вопрос: порядок как в утверждении, his ultimate works, без does.",
-     "en": "Can you tell me + a question: statement order, his ultimate works, with no does."
+     "ru": "Can you tell me + вопрос: внутри предложения порядок как в утверждении, his ultimate works, без does.",
+     "en": "Can you tell me + a question: inside the sentence the order is like a statement, his ultimate works, with no does."
     }
    ],
    "translation_ru": null,
@@ -641,8 +676,8 @@
      "text": "I passed",
      "right": true,
      "tag": null,
-     "ru": "После I have no idea порядок как в утверждении, did не нужен. Экзамен был вчера: I passed.",
-     "en": "After I have no idea, the order is like a statement, with no did. The test was yesterday: I passed."
+     "ru": "Вопрос внутри предложения после I have no idea: порядок как в утверждении, did не нужен. Экзамен был вчера: I passed.",
+     "en": "The question is inside the sentence after I have no idea: statement order, with no did. The test was yesterday: I passed."
     },
     {
      "text": "I pass",
@@ -667,22 +702,22 @@
      "text": "Yes. Could you tell me when can I expect an answer?",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "When can I expect — порядок прямого вопроса, can перед I. После Could you tell me can встаёт после I.",
-     "en": "When can I expect is direct question order, with can before I. After Could you tell me, can goes after I."
+     "ru": "When can I expect — порядок прямого вопроса, can перед I. Внутри предложения can встаёт после I: when I can expect.",
+     "en": "When can I expect is direct question order, with can before I. Inside the sentence, can goes after I: when I can expect."
     },
     {
      "text": "Yes. Could you say me when I can expect an answer?",
      "right": false,
      "tag": "said-me",
-     "ru": "Перед me нужен tell, а не say: Could you tell me. Say me — это «скажите мне» слово в слово.",
-     "en": "Tell, not say, comes before me: Could you tell me. Say me is «скажите мне» word for word."
+     "ru": "Tell берёт me сразу после себя, а say нет: Could you tell me. Say me — это «скажите мне» слово в слово.",
+     "en": "Tell takes me straight after it, and say does not: Could you tell me. Say me is «скажите мне» word for word."
     },
     {
      "text": "Yes. Could you tell me when I can expect an answer?",
      "right": true,
      "tag": null,
-     "ru": "Внутри Could you tell me порядок как в утверждении: сначала I, потом can: when I can expect.",
-     "en": "Inside Could you tell me, the order is like a statement: first I, then can: when I can expect."
+     "ru": "Внутри предложения после Could you tell me порядок как в утверждении: сначала I, потом can: when I can expect.",
+     "en": "Inside the sentence after Could you tell me, the order is like a statement: first I, then can: when I can expect."
     }
    ],
    "translation_ru": null,
@@ -714,8 +749,8 @@
      "text": "we lost",
      "right": true,
      "tag": null,
-     "ru": "После I don't know порядок как в утверждении, без did. Игра была вчера вечером: we lost.",
-     "en": "After I don't know, use statement order with no did. The game was last night: we lost."
+     "ru": "Вопрос внутри предложения после I don't know: порядок как в утверждении, без did. Игра была вчера вечером: we lost.",
+     "en": "The question is inside the sentence after I don't know: statement order, no did. The game was last night: we lost."
     }
    ],
    "translation_ru": null,
@@ -740,8 +775,8 @@
      "text": "Hello! Could you tell me if does Dr Kim have any time today?",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Does Dr Kim have — порядок прямого вопроса. После if does не ставят: if Dr Kim has.",
-     "en": "Does Dr Kim have is direct question order. After if there is no does: if Dr Kim has."
+     "ru": "Does Dr Kim have — порядок прямого вопроса. Внутри предложения после if does не ставят: if Dr Kim has.",
+     "en": "Does Dr Kim have is direct question order. Inside the sentence after if, there is no does: if Dr Kim has."
     },
     {
      "text": "Hello! Could you tell me if Dr Kim have any time today?",
@@ -773,15 +808,15 @@
      "text": "you bought",
      "right": true,
      "tag": null,
-     "ru": "После Do you remember порядок как в утверждении, без did, а прошлое (last week) показывает глагол: you bought.",
-     "en": "After Do you remember, statement order with no did, and the verb shows the past (last week): you bought."
+     "ru": "Вопрос внутри предложения после Do you remember: порядок как в утверждении, без did, а прошлое (last week) показывает глагол: you bought.",
+     "en": "The question is inside the sentence after Do you remember: statement order, no did, and the verb shows the past (last week): you bought."
     },
     {
      "text": "did you buy",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Did you buy — порядок прямого вопроса. Внутри Do you remember … did не ставят: which skin you bought.",
-     "en": "Did you buy is direct question order. Inside Do you remember ..., there is no did: which skin you bought."
+     "ru": "Did you buy — порядок прямого вопроса. Внутри предложения did не ставят: which skin you bought.",
+     "en": "Did you buy is direct question order. Inside the sentence there is no did: which skin you bought."
     },
     {
      "text": "you buy",
@@ -806,15 +841,15 @@
      "text": "Can you tell me if is the meeting room free after lunch?",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Is the meeting room free? — прямой вопрос. После if is ставят после the meeting room.",
-     "en": "Is the meeting room free? is a direct question. After if, is comes after the meeting room."
+     "ru": "Is the meeting room free? — прямой вопрос. Внутри предложения после if is ставят после the meeting room.",
+     "en": "Is the meeting room free? is a direct question. Inside the sentence after if, is comes after the meeting room."
     },
     {
      "text": "Can you tell me if the meeting room is free after lunch?",
      "right": true,
      "tag": null,
-     "ru": "«Свободна ли» внутри Can you tell me — это if + порядок как в утверждении: the meeting room is free.",
-     "en": "«Свободна ли» inside Can you tell me is if + statement order: the meeting room is free."
+     "ru": "«Свободна ли» внутри предложения после Can you tell me — это if + порядок как в утверждении: the meeting room is free.",
+     "en": "«Свободна ли» inside the sentence after Can you tell me is if + statement order: the meeting room is free."
     },
     {
      "text": "Can you say me if the meeting room is free after lunch?",
@@ -898,29 +933,36 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "We can't decide ___ our holiday: in June or in September.",
-   "full": "We can't decide when to take our holiday: in June or in September.",
+   "sentence": "I'm moving to Berlin in June, and I can't decide ___ my parents.",
+   "full": "I'm moving to Berlin in June, and I can't decide when to tell my parents.",
    "options": [
     {
-     "text": "when to take",
-     "right": true,
-     "tag": null,
-     "ru": "После decide — вопросительное слово + to + глагол: when to take, «когда брать».",
-     "en": "After decide, use a question word + to + verb: when to take."
+     "text": "when to say",
+     "right": false,
+     "tag": "said-me",
+     "ru": "Say не ставит человека сразу после себя: say to … или tell + человек. «Сказать родителям» — tell my parents.",
+     "en": "Say does not take the person straight after it: say to ..., or tell + the person. «Сказать родителям» is tell my parents."
     },
     {
-     "text": "when take",
+     "text": "when tell",
      "right": false,
      "tag": "question-word-bare-verb",
-     "ru": "Между when и take не хватает to: when to take.",
-     "en": "To is missing between when and take: when to take."
+     "ru": "Между when и tell нужен to: when to tell.",
+     "en": "To is missing between when and tell: when to tell."
     },
     {
-     "text": "when should we take",
+     "text": "when should I tell",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "When should we take — порядок прямого вопроса, внутри предложения он не остаётся. Нужно when to take (или when we should take).",
-     "en": "When should we take is direct question order, and it does not stay inside a sentence. Use when to take (or when we should take)."
+     "ru": "When should I tell — порядок прямого вопроса; внутри предложения после decide он не остаётся. Нужно when to tell (или when I should tell).",
+     "en": "When should I tell is direct question order. It does not stay inside the sentence after decide: when to tell (or when I should tell)."
+    },
+    {
+     "text": "when to tell",
+     "right": true,
+     "tag": null,
+     "ru": "«Когда сказать родителям» — when + to + глагол: when to tell my parents.",
+     "en": "«Когда сказать родителям» is when + to + verb: when to tell my parents."
     }
    ],
    "translation_ru": null,
@@ -985,8 +1027,8 @@
      "text": "who should I call",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Who should I call — порядок прямого вопроса; после I'm not sure он не остаётся. Нужно who to call (или who I should call).",
-     "en": "Who should I call is direct question order, and it does not stay after I'm not sure. Use who to call (or who I should call)."
+     "ru": "Who should I call — порядок прямого вопроса; внутри предложения после I'm not sure он не остаётся. Нужно who to call (или who I should call).",
+     "en": "Who should I call is direct question order. It does not stay inside the sentence after I'm not sure: who to call (or who I should call)."
     }
    ],
    "translation_ru": null,
@@ -1084,8 +1126,8 @@
      "text": "Can you explain how should I install this app on my phone?",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "How should I install — порядок прямого вопроса; после explain он не остаётся: how to install.",
-     "en": "How should I install is direct question order. After explain it does not stay: how to install."
+     "ru": "How should I install — порядок прямого вопроса; внутри предложения после explain он не остаётся: how to install.",
+     "en": "How should I install is direct question order. Inside the sentence after explain, it does not stay: how to install."
     }
    ],
    "translation_ru": null,
@@ -1096,29 +1138,36 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "I'm new on the team. Could you show me ___ my files?",
-   "full": "I'm new on the team. Could you show me where to save my files?",
+   "sentence": "The app won't be ready by Friday, and I'm not sure ___ the client.",
+   "full": "The app won't be ready by Friday, and I'm not sure how to tell the client.",
    "options": [
     {
-     "text": "where save",
+     "text": "how to say",
      "right": false,
-     "tag": "question-word-bare-verb",
-     "ru": "Между where и save нужен to: where to save.",
-     "en": "You need to between where and save: where to save."
+     "tag": "said-me",
+     "ru": "После say человека сразу не ставят: say to the client или tell the client. Здесь how to tell.",
+     "en": "Say does not take the person straight after it: say to the client, or tell the client. Here, how to tell."
     },
     {
-     "text": "where to save",
+     "text": "how to tell",
      "right": true,
      "tag": null,
-     "ru": "Show me + where to save: вопросительное слово + to + глагол, «куда сохранять».",
-     "en": "Show me + where to save: a question word + to + verb."
+     "ru": "«Как сказать клиенту» — how + to + глагол: how to tell the client.",
+     "en": "«Как сказать клиенту» is how + to + verb: how to tell the client."
     },
     {
-     "text": "where should I save",
+     "text": "how tell",
+     "right": false,
+     "tag": "question-word-bare-verb",
+     "ru": "Между how и tell нужен to: how to tell.",
+     "en": "You need to between how and tell: how to tell."
+    },
+    {
+     "text": "how should I tell",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Where should I save — порядок прямого вопроса, после show me он не остаётся. Нужно where to save.",
-     "en": "Where should I save is direct question order. It does not stay inside the sentence after show me: where to save."
+     "ru": "How should I tell — порядок прямого вопроса, внутри предложения он не остаётся. Нужно how to tell (или how I should tell).",
+     "en": "How should I tell is direct question order, and it does not stay inside the sentence. Use how to tell (or how I should tell)."
     }
    ],
    "translation_ru": null,
@@ -1190,8 +1239,8 @@
      "text": "where should we park",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Where should we park? — отдельный вопрос; после ask that man его порядок не сохраняют: where to park.",
-     "en": "Where should we park? is a separate question. After ask that man, its order does not stay: where to park."
+     "ru": "Where should we park? — отдельный вопрос. Внутри предложения после ask that man его порядок не сохраняют: where to park.",
+     "en": "Where should we park? is a separate question. Inside the sentence after ask that man, its order does not stay: where to park."
     }
    ],
    "translation_ru": null,
@@ -1202,29 +1251,36 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Have you chosen a name for the puppy yet?",
-   "full": "Not yet. We can't decide what to call him.",
+   "sentence": "Your neighbour wants to borrow your car again?",
+   "full": "Yes, and I don't know what to tell him this time.",
    "options": [
     {
-     "text": "Not yet. We can't decide what call him.",
+     "text": "Yes, and I don't know what to say him this time.",
+     "right": false,
+     "tag": "said-me",
+     "ru": "После say человека сразу не ставят: say to him или tell him. «Что ему сказать» — what to tell him.",
+     "en": "Say does not take the person straight after it: say to him, or tell him. «Что ему сказать» is what to tell him."
+    },
+    {
+     "text": "Yes, and I don't know what tell him this time.",
      "right": false,
      "tag": "question-word-bare-verb",
-     "ru": "После what нужен to: what to call him.",
-     "en": "After what you need to: what to call him."
+     "ru": "После what нужен to: what to tell him.",
+     "en": "After what you need to: what to tell him."
     },
     {
-     "text": "Not yet. We can't decide what should we call him.",
-     "right": false,
-     "tag": "direct-question-order",
-     "ru": "What should we call him — прямой вопрос; внутри предложения после decide нужно what to call him.",
-     "en": "What should we call him is a direct question. Inside the sentence after decide, use what to call him."
-    },
-    {
-     "text": "Not yet. We can't decide what to call him.",
+     "text": "Yes, and I don't know what to tell him this time.",
      "right": true,
      "tag": null,
-     "ru": "«Как назвать» — what + to + глагол: what to call him. Call здесь — «называть».",
-     "en": "«Как назвать» is what + to + verb: what to call him. Here call means give a name."
+     "ru": "«Что ему сказать» — what + to + глагол: what to tell him.",
+     "en": "«Что ему сказать» is what + to + verb: what to tell him."
+    },
+    {
+     "text": "Yes, and I don't know what should I tell him this time.",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "What should I tell him — прямой вопрос; внутри предложения после I don't know нужно what to tell him.",
+     "en": "What should I tell him is a direct question. Inside the sentence after I don't know, use what to tell him."
     }
    ],
    "translation_ru": null,
@@ -1289,8 +1345,8 @@
      "text": "Sure! Just tell me where should I meet you.",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Where should I meet you — порядок прямого вопроса; после tell me его не оставляют. Нужно where to meet you.",
-     "en": "Where should I meet you is direct question order. After tell me it does not stay: where to meet you."
+     "ru": "Where should I meet you — порядок прямого вопроса; внутри предложения после tell me его не оставляют. Нужно where to meet you.",
+     "en": "Where should I meet you is direct question order. Inside the sentence after tell me, it does not stay: where to meet you."
     }
    ],
    "translation_ru": null,
@@ -1322,8 +1378,8 @@
      "text": "what should I say",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "What should I say — прямой вопрос; после I didn't know его порядок не сохраняют. Нужно what to say.",
-     "en": "What should I say is a direct question. After I didn't know, its order does not stay: what to say."
+     "ru": "What should I say — прямой вопрос; внутри предложения после I didn't know его порядок не сохраняют. Нужно what to say.",
+     "en": "What should I say is a direct question. Inside the sentence after I didn't know, its order does not stay: what to say."
     },
     {
      "text": "what to say",
@@ -1359,11 +1415,11 @@
      "en": "Knows + when to attack: when + to + verb."
     },
     {
-     "text": "No idea. Mateo always knows when should he attack.",
+     "text": "No idea. Mateo always knows when should we attack.",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "When should he attack — порядок прямого вопроса; внутри предложения после knows нужно when to attack.",
-     "en": "When should he attack is direct question order. Inside the sentence after knows, use when to attack."
+     "ru": "When should we attack — порядок прямого вопроса; внутри предложения после knows нужно when to attack.",
+     "en": "When should we attack is direct question order. Inside the sentence after knows, use when to attack."
     }
    ],
    "translation_ru": null,
@@ -1574,8 +1630,8 @@
      "text": "OK, but can you explain where should I go first?",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Where should I go — порядок прямого вопроса; после explain он не остаётся: where to go.",
-     "en": "Where should I go is direct question order. After explain it does not stay: where to go."
+     "ru": "Where should I go — порядок прямого вопроса; внутри предложения после explain он не остаётся: where to go.",
+     "en": "Where should I go is direct question order. Inside the sentence after explain, it does not stay: where to go."
     }
    ],
    "translation_ru": null,
@@ -1627,24 +1683,24 @@
    "interest": "general",
    "contrast": false,
    "sentence": "The big concert in the park is next weekend. Are you going?",
-   "full": "I'm not sure whether to buy a ticket. They're really expensive.",
+   "full": "I can't decide whether to buy a ticket. They're really expensive.",
    "options": [
     {
-     "text": "I'm not sure whether to buy a ticket. They're really expensive.",
+     "text": "I can't decide whether to buy a ticket. They're really expensive.",
      "right": true,
      "tag": null,
      "ru": "«Покупать ли» — whether + to + глагол: whether to buy.",
      "en": "«Покупать ли» is whether + to + verb: whether to buy."
     },
     {
-     "text": "I'm not sure whether buy a ticket. They're really expensive.",
+     "text": "I can't decide whether buy a ticket. They're really expensive.",
      "right": false,
      "tag": "question-word-bare-verb",
      "ru": "После whether нужен to: whether to buy.",
      "en": "Whether needs to after it: whether to buy."
     },
     {
-     "text": "I'm not sure whether should I buy a ticket. They're really expensive.",
+     "text": "I can't decide whether should I buy a ticket. They're really expensive.",
      "right": false,
      "tag": "direct-question-order",
      "ru": "Should I buy — порядок прямого вопроса, внутри предложения он не нужен. Нужно whether to buy (или whether I should buy).",
