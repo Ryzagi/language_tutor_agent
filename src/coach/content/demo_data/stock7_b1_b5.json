@@ -5,15 +5,15 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "\"I'm so tired after this week.\" \"___. I'm going to sleep all weekend.\"",
-   "full": "\"I'm so tired after this week.\" \"So am I. I'm going to sleep all weekend.\"",
+   "sentence": "\"I'm really tired after this week.\" \"___. I'm going to sleep all weekend.\"",
+   "full": "\"I'm really tired after this week.\" \"So am I. I'm going to sleep all weekend.\"",
    "options": [
     {
      "text": "Neither am I",
      "right": false,
      "tag": "so-after-negative",
-     "ru": "Neither — это «тоже не», им соглашаются с отрицанием. I'm so tired — утверждение, поэтому So am I.",
-     "en": "Neither agrees with a negative sentence. I'm so tired is positive, so the reply is So am I."
+     "ru": "Neither — это «тоже не», им соглашаются с отрицанием. I'm really tired — утверждение, поэтому So am I.",
+     "en": "Neither agrees with a negative sentence. I'm really tired is positive, so the reply is So am I."
     },
     {
      "text": "So am I",
@@ -78,7 +78,7 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "I didn't sleep at all last night. It was so hot in the room.",
+   "sentence": "I didn't sleep at all last night. It was too hot in the room.",
    "full": "Neither did I. I'll ask for a fan tonight.",
    "options": [
     {
@@ -483,7 +483,7 @@
      "text": "Neither will I. Send me an invite.",
      "right": false,
      "tag": "so-after-negative",
-     "ru": "Neither will I — ответ на I won't be online. Друг будет онлайн, ты тоже, поэтому So will I.",
+     "ru": "Neither will I — ответ на I won't be online. Здесь I'll be online, утверждение, и «я тоже буду» — So will I.",
      "en": "Neither will I answers I won't be online. Your friend will be online and you will too, so the reply is So will I."
     }
    ],
@@ -608,8 +608,8 @@
      "text": "doesn't",
      "right": true,
      "tag": null,
-     "ru": "Doesn't заменяет весь оборот doesn't love camping. Mum — она, she, поэтому does.",
-     "en": "Doesn't stands for the whole phrase doesn't love camping. Mum is she, so it is does."
+     "ru": "Doesn't заменяет весь оборот doesn't love camping. Mum — это she, поэтому doesn't, а не don't.",
+     "en": "Doesn't stands for the whole phrase doesn't love camping. Mum is she, so the form is doesn't."
     },
     {
      "text": "don't",
@@ -641,8 +641,8 @@
      "text": "do",
      "right": false,
      "tag": "no-third-s",
-     "ru": "Masha — один человек, поэтому does, а не do.",
-     "en": "Masha is one person, so the helping verb is does, not do."
+     "ru": "Masha — это she, а после she нужно does, а не do.",
+     "en": "Masha is she, and after she the helping verb is does, not do."
     },
     {
      "text": "does",
@@ -667,8 +667,8 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Most of our patients like the new waiting room, but Mr Lebedev ___. He says the chairs are too low.",
-   "full": "Most of our patients like the new waiting room, but Mr Lebedev doesn't. He says the chairs are too low.",
+   "sentence": "Most of our patients like the new waiting room, but Mr Lebedev ___. He wants the old chairs back.",
+   "full": "Most of our patients like the new waiting room, but Mr Lebedev doesn't. He wants the old chairs back.",
    "options": [
     {
      "text": "doesn't like",
@@ -681,8 +681,8 @@
      "text": "doesn't",
      "right": true,
      "tag": null,
-     "ru": "Doesn't заменяет doesn't like the new waiting room. Mr Lebedev — один человек, he, поэтому does.",
-     "en": "Doesn't stands for doesn't like the new waiting room. Mr Lebedev is one person, he, so it is does."
+     "ru": "Doesn't заменяет doesn't like the new waiting room. Mr Lebedev — это he, поэтому doesn't, а не don't.",
+     "en": "Doesn't stands for doesn't like the new waiting room. Mr Lebedev is he, so the form is doesn't."
     },
     {
      "text": "don't",
@@ -787,7 +787,7 @@
      "text": "So am I, but Max is. He didn't have breakfast.",
      "right": false,
      "tag": "so-after-negative",
-     "ru": "So am I значило бы «я голоден». Друг сказал I'm not, и «я тоже нет» — Neither am I.",
+     "ru": "So am I значило бы «я голоден». А в первой фразе I'm not, и «я тоже нет» — Neither am I.",
      "en": "So am I would mean you are hungry. Your friend said I'm not, so agreeing takes neither: Neither am I."
     },
     {
@@ -813,7 +813,7 @@
      "text": "So have I, but Kolya has. He says Groot is great.",
      "right": false,
      "tag": "so-after-negative",
-     "ru": "So have I соглашается с утверждением (I've tried him). Друг сказал haven't, поэтому Neither have I.",
+     "ru": "So have I соглашается с утверждением (I've tried him). А в первой фразе haven't, поэтому Neither have I.",
      "en": "So have I agrees with a positive sentence (I've tried him). Your friend said haven't, so it is Neither have I."
     },
     {
@@ -978,29 +978,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "My grandpa makes ___ in his garage.",
-   "full": "My grandpa makes wooden furniture in his garage.",
+   "sentence": "There isn't ___ in Grandpa's flat, just a bed, a table and two chairs.",
+   "full": "There isn't much furniture in Grandpa's flat, just a bed, a table and two chairs.",
    "options": [
     {
-     "text": "wooden furniture",
+     "text": "much furniture",
      "right": true,
      "tag": null,
-     "ru": "Furniture неисчисляемое: wooden furniture, без a и без -s, хоть это и много стульев и столов.",
-     "en": "Furniture is uncountable: wooden furniture, without a and without -s, even for many chairs and tables."
+     "ru": "Furniture неисчисляемое, поэтому в отрицании much: much furniture, без -s.",
+     "en": "Furniture is uncountable, so in a negative it takes much: much furniture, without -s."
     },
     {
-     "text": "wooden furnitures",
+     "text": "many furniture",
+     "right": false,
+     "tag": "many-for-much",
+     "ru": "Many — для слов во множественном числе (many chairs). Furniture неисчисляемое, ему нужно much. Русское «много» одно на оба.",
+     "en": "Many goes with plural nouns (many chairs). Furniture is uncountable and takes much. Russian has one «много» for both."
+    },
+    {
+     "text": "much furnitures",
      "right": false,
      "tag": "uncountable-plural-s",
-     "ru": "Furniture не принимает -s, как и русская «мебель» не стоит во множественном: wooden furniture.",
-     "en": "Furniture does not take -s, just as Russian «мебель» is not plural: wooden furniture."
-    },
-    {
-     "text": "a wooden furniture",
-     "right": false,
-     "tag": "a-with-uncountable",
-     "ru": "A перед furniture не ставят: слово неисчисляемое. Про одну вещь говорят a piece of furniture.",
-     "en": "Furniture is uncountable, so it does not take a. For one thing, say a piece of furniture."
+     "ru": "Furniture не принимает -s, как и русская «мебель» не стоит во множественном: much furniture.",
+     "en": "Furniture does not take -s, just as Russian «мебель» is not plural: much furniture."
     }
    ],
    "translation_ru": null,
@@ -1110,29 +1110,29 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "I'm a student, so I'm looking for ___.",
-   "full": "I'm a student, so I'm looking for part-time work.",
+   "sentence": "There isn't ___ for designers in our town, so I'm applying to companies in Moscow.",
+   "full": "There isn't much work for designers in our town, so I'm applying to companies in Moscow.",
    "options": [
     {
-     "text": "part-time works",
+     "text": "much works",
      "right": false,
      "tag": "uncountable-plural-s",
-     "ru": "Work в значении «работа, занятость» -s не принимает: part-time work. Works — это, например, произведения художника.",
-     "en": "Work as a job does not take -s: part-time work. Works means things like the works of a painter."
+     "ru": "Work в значении «работа, занятость» -s не принимает: much work. Works — это, например, произведения художника.",
+     "en": "Work as a job does not take -s: much work. Works means things like the works of a painter."
     },
     {
-     "text": "a part-time work",
+     "text": "many work",
      "right": false,
-     "tag": "a-with-uncountable",
-     "ru": "Work в значении «работа» неисчисляемое, a перед ним не ставят. Нужно part-time work или a part-time job.",
-     "en": "Work as a job is uncountable and does not take a. Say part-time work, or a part-time job."
+     "tag": "many-for-much",
+     "ru": "Work в значении «работа» неисчисляемое, поэтому much, а не many. Many — для множественного числа: many jobs.",
+     "en": "Work as a job is uncountable, so it takes much, not many. Many goes with plural nouns: many jobs."
     },
     {
-     "text": "part-time work",
+     "text": "much work",
      "right": true,
      "tag": null,
-     "ru": "Part-time work: work в значении «работа» неисчисляемое, без a и без -s.",
-     "en": "Part-time work: work as a job is uncountable, without a and without -s."
+     "ru": "Much work: work в значении «работа» неисчисляемое, в отрицании — much, и без -s.",
+     "en": "Much work: work as a job is uncountable, so a negative takes much, and work stays without -s."
     }
    ],
    "translation_ru": null,
@@ -1176,29 +1176,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "With this ticket, you can only take ___ on the plane.",
-   "full": "With this ticket, you can only take hand luggage on the plane.",
+   "sentence": "How ___ are you taking? My car is quite small.",
+   "full": "How much luggage are you taking? My car is quite small.",
    "options": [
     {
-     "text": "hand luggages",
+     "text": "many luggage",
      "right": false,
-     "tag": "uncountable-plural-s",
-     "ru": "Luggage -s не принимает, даже если сумки две: hand luggage.",
-     "en": "Luggage does not take -s, even for two bags: hand luggage."
+     "tag": "many-for-much",
+     "ru": "Many — с исчисляемыми словами во множественном числе (how many bags). Luggage неисчисляемое: how much luggage.",
+     "en": "Many goes with plural nouns (how many bags). Luggage is uncountable, so it is how much luggage."
     },
     {
-     "text": "hand luggage",
+     "text": "much luggage",
      "right": true,
      "tag": null,
-     "ru": "Hand luggage — «ручная кладь»: luggage неисчисляемое, без a и без -s.",
-     "en": "Hand luggage: luggage is uncountable, without a and without -s."
+     "ru": "How much luggage: luggage неисчисляемое, поэтому much, без -s.",
+     "en": "How much luggage: luggage is uncountable, so it takes much, without -s."
     },
     {
-     "text": "a hand luggage",
+     "text": "much luggages",
      "right": false,
-     "tag": "a-with-uncountable",
-     "ru": "Luggage неисчисляемое, a перед ним не ставят. Про одну сумку говорят a bag или a piece of hand luggage.",
-     "en": "Luggage is uncountable and does not take a. For one bag, say a bag or a piece of hand luggage."
+     "tag": "uncountable-plural-s",
+     "ru": "Luggage -s не принимает, даже если сумок много: how much luggage.",
+     "en": "Luggage does not take -s, even with many bags: how much luggage."
     }
    ],
    "translation_ru": null,
@@ -1209,29 +1209,29 @@
    "kind": "fill_gap",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Timur's videos have ___ about every hero.",
-   "full": "Timur's videos have useful information about every hero.",
+   "sentence": "Is there ___ online about Saturday's tournament?",
+   "full": "Is there much information online about Saturday's tournament?",
    "options": [
     {
-     "text": "useful information",
+     "text": "much information",
      "right": true,
      "tag": null,
-     "ru": "Useful information: information неисчисляемое, без a и без -s.",
-     "en": "Useful information: information is uncountable, without a and without -s."
+     "ru": "Much information: information неисчисляемое, поэтому в этом вопросе much, без -s.",
+     "en": "Much information: information is uncountable, so this question takes much, without -s."
     },
     {
-     "text": "a useful information",
+     "text": "many information",
      "right": false,
-     "tag": "a-with-uncountable",
-     "ru": "Information неисчисляемое, a перед ним не ставят, даже с прилагательным: useful information.",
-     "en": "Information is uncountable and does not take a, even with an adjective: useful information."
+     "tag": "many-for-much",
+     "ru": "«Много информации» тянет к many, но many — для множественного числа (many videos). Information неисчисляемое: much information.",
+     "en": "Russian «много» pulls toward many, but many goes with plural nouns (many videos). Information is uncountable: much information."
     },
     {
-     "text": "useful informations",
+     "text": "much informations",
      "right": false,
      "tag": "uncountable-plural-s",
-     "ru": "Information -s не принимает, хотя сведений и много: useful information.",
-     "en": "Information does not take -s, though there is a lot of it: useful information."
+     "ru": "Information -s не принимает, хотя сведений может быть и много: much information.",
+     "en": "Information does not take -s, even when there may be a lot of it: much information."
     }
    ],
    "translation_ru": null,
@@ -1256,8 +1256,8 @@
      "text": "Not yet! My hair is still wet, and my clothes are on the balcony.",
      "right": true,
      "tag": null,
-     "ru": "Hair неисчисляемое — my hair is; clothes всегда во множественном числе — my clothes are.",
-     "en": "Hair is uncountable, so my hair is; clothes is always plural, so my clothes are."
+     "ru": "Hair (все волосы на голове) неисчисляемое — my hair is; clothes всегда во множественном числе — my clothes are.",
+     "en": "Hair on your head is uncountable, so my hair is; clothes is always plural, so my clothes are."
     },
     {
      "text": "Not yet! My hair is still wet, and my clothes is on the balcony.",
@@ -1381,29 +1381,29 @@
    "kind": "pick_reply",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Where are my things?",
-   "full": "Your clothes are in this bag. And the news is good: you can go home today!",
+   "sentence": "What did the doctor say?",
+   "full": "The news is good: you can go home today! Your clothes are in this bag.",
    "options": [
     {
-     "text": "Your clothes is in this bag. And the news is good: you can go home today!",
-     "right": false,
-     "tag": "singular-verb-plural-noun",
-     "ru": "Clothes всегда во множественном числе: your clothes are. Русская «одежда» в единственном, отсюда is.",
-     "en": "Clothes is always plural: your clothes are. Russian «одежда» is singular, so is comes to mind."
-    },
-    {
-     "text": "Your clothes are in this bag. And the news are good: you can go home today!",
+     "text": "The news are good: you can go home today! Your clothes are in this bag.",
      "right": false,
      "tag": "uncountable-plural-verb",
      "ru": "News неисчисляемое, глагол в единственном числе: the news is. Русские «новости» во множественном, а в английском is.",
      "en": "News is uncountable and takes a singular verb: the news is. Russian «новости» is plural, but English uses is."
     },
     {
-     "text": "Your clothes are in this bag. And the news is good: you can go home today!",
+     "text": "The news is good: you can go home today! Your clothes is in this bag.",
+     "right": false,
+     "tag": "singular-verb-plural-noun",
+     "ru": "Clothes всегда во множественном числе: your clothes are. Русская «одежда» в единственном, отсюда is.",
+     "en": "Clothes is always plural: your clothes are. Russian «одежда» is singular, so is comes to mind."
+    },
+    {
+     "text": "The news is good: you can go home today! Your clothes are in this bag.",
      "right": true,
      "tag": null,
-     "ru": "Your clothes are — clothes во множественном числе; the news is — news неисчисляемое.",
-     "en": "Your clothes are, as clothes is plural; the news is, as news is uncountable."
+     "ru": "The news is — news неисчисляемое; your clothes are — clothes во множественном числе.",
+     "en": "The news is, as news is uncountable; your clothes are, as clothes is plural."
     }
    ],
    "translation_ru": null,
@@ -1487,7 +1487,7 @@
    "kind": "pick_reply",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "How did you get so good at Magik?",
+   "sentence": "How did you get good at Magik?",
    "full": "My brother gave me some advice, and I watched a lot of his games.",
    "options": [
     {
