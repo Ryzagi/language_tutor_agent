@@ -5,29 +5,36 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Don't worry about the washing machine: Nastya has ___.",
-   "full": "Don't worry about the washing machine: Nastya has already fixed it.",
+   "sentence": "That book is 600 pages long, and Gleb has ___!",
+   "full": "That book is 600 pages long, and Gleb has already finished it!",
    "options": [
     {
-     "text": "fixed it yet",
+     "text": "yet finished it",
      "right": false,
      "tag": "yet-for-already",
-     "ru": "Yet в значении «уже» ставят в вопросах, а здесь утверждение: машинка снова работает. Нужно already: has already fixed it.",
-     "en": "Yet in the sense of «уже» goes in questions. This is a positive statement, and it needs already: has already fixed it."
+     "ru": "Порядок как у already, но слово не то: в утвердительной фразе «уже» — already, а yet на это место не ставят.",
+     "en": "The order is like already's, but the word is wrong: in a positive statement «уже» is already, and yet does not go in this place."
     },
     {
-     "text": "already fixed it",
-     "right": true,
-     "tag": null,
-     "ru": "Машинка снова работает, волноваться не о чем: already стоит между has и третьей формой, has already fixed it.",
-     "en": "The machine works again, so there is nothing to worry about: already stands between has and the past participle, has already fixed it."
-    },
-    {
-     "text": "fixed already it",
+     "text": "finished already it",
      "right": false,
      "tag": "already-before-object",
-     "ru": "Already не ставят между глаголом и дополнением it. Его место сразу после has: has already fixed it.",
-     "en": "Already does not go between the verb and its object it. Its place is right after has: has already fixed it."
+     "ru": "Already не ставят между глаголом и дополнением it. Поставь его сразу после has: has already finished it.",
+     "en": "Already does not go between the verb and its object it. Put it right after has: has already finished it."
+    },
+    {
+     "text": "finished it yet",
+     "right": false,
+     "tag": "yet-for-already",
+     "ru": "Yet в конце бывает в вопросах и отрицаниях. Здесь утверждение-удивление, и нужно already.",
+     "en": "Yet at the end goes in questions and negatives. This is a positive statement of surprise, and it needs already."
+    },
+    {
+     "text": "already finished it",
+     "right": true,
+     "tag": null,
+     "ru": "Ты удивлён, как быстро: already стоит между has и третьей формой, has already finished it.",
+     "en": "You are surprised: he is very fast. Already stands between has and the past participle: has already finished it."
     }
    ],
    "translation_ru": null,
@@ -141,6 +148,13 @@
    "full": "The concert tickets? Relax, I've already bought them.",
    "options": [
     {
+     "text": "yet bought them",
+     "right": false,
+     "tag": "yet-for-already",
+     "ru": "На место already yet не ставят: «уже купил» в утверждении — I've already bought them.",
+     "en": "Yet does not stand in already's place: «уже купил» in a positive statement is I've already bought them."
+    },
+    {
      "text": "already bought them",
      "right": true,
      "tag": null,
@@ -159,7 +173,7 @@
      "right": false,
      "tag": "already-before-object",
      "ru": "Already не встаёт между bought и them: его место перед третьей формой, I've already bought them.",
-     "en": "Already does not stand between bought and them: its place is before the past participle, I've already bought them."
+     "en": "Already does not stand between bought and them: put it before the past participle, I've already bought them."
     }
    ],
    "translation_ru": null,
@@ -170,8 +184,8 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "I need my drill back, but Kolya hasn't ___.",
-   "full": "I need my drill back, but Kolya hasn't returned it yet.",
+   "sentence": "Can you remind Kolya about my drill? He hasn't ___.",
+   "full": "Can you remind Kolya about my drill? He hasn't returned it yet.",
    "options": [
     {
      "text": "returned yet it",
@@ -225,7 +239,14 @@
      "right": false,
      "tag": "already-before-object",
      "ru": "Already ставят до третьей формы, а не между taken и it: has already taken it.",
-     "en": "Already goes before the past participle, not between taken and it: has already taken it."
+     "en": "Already goes before the past participle here, not between taken and it: has already taken it."
+    },
+    {
+     "text": "yet taken it",
+     "right": false,
+     "tag": "yet-for-already",
+     "ru": "Место верное, но слово не то: в утверждении «уже» — already, а не yet.",
+     "en": "The place is right, but the word is wrong: in a positive statement «уже» is already, not yet."
     }
    ],
    "translation_ru": null,
@@ -368,33 +389,40 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "No need to send your CV again: we've ___.",
-   "full": "No need to send your CV again: we've already received it.",
+   "sentence": "Great news! The company has ___, and they want to see me on Monday.",
+   "full": "Great news! The company has already called me, and they want to see me on Monday.",
    "options": [
     {
-     "text": "received it yet",
+     "text": "called me yet",
      "right": false,
      "tag": "yet-for-already",
-     "ru": "Резюме у нас — это утверждение, и «уже» здесь already. Yet так в утверждение не ставят.",
-     "en": "We have the CV: this is a positive statement, and «уже» here is already. Yet does not go into a positive statement like this."
+     "ru": "Это хорошая новость, утверждение, и «уже» в нём — already. Yet в конце бывает в вопросах и отрицаниях.",
+     "en": "This is good news, a positive statement, so «уже» is already. Yet at the end goes in questions and negatives."
     },
     {
-     "text": "received already it",
+     "text": "called already me",
      "right": false,
      "tag": "already-before-object",
-     "ru": "Already не ставят между received и it: правильно we've already received it.",
-     "en": "Already does not go between received and it: the right order is we've already received it."
+     "ru": "Already не ставят между called и me: правильно has already called me.",
+     "en": "Already does not go between called and me: the right order is has already called me."
     },
     {
-     "text": "already received it",
+     "text": "yet called me",
+     "right": false,
+     "tag": "yet-for-already",
+     "ru": "Yet не встаёт между has и called на место «уже»: в утвердительной новости нужно already.",
+     "en": "Yet does not go between has and called in the place of «уже»: good news like this needs already."
+    },
+    {
+     "text": "already called me",
      "right": true,
      "tag": null,
-     "ru": "Отправлять снова не нужно, резюме уже пришло: we've already received it, already после have.",
-     "en": "There is no need to send it again because it is here: we've already received it, with already after have."
+     "ru": "Позвонили раньше, чем ты ждал: already между has и третьей формой, has already called me.",
+     "en": "They called sooner than you expected: already between has and the past participle, has already called me."
     }
    ],
    "translation_ru": null,
-   "gloss": "CV — резюме"
+   "gloss": null
   },
   {
    "theme": "b1-just-already-yet",
@@ -408,8 +436,8 @@
      "text": "We yet haven't bought Mum's present, and her birthday is on Saturday.",
      "right": false,
      "tag": "yet-before-have",
-     "ru": "«Ещё не купили» не переводят по словам: yet не ставят перед haven't, оно идёт после present.",
-     "en": "Do not copy «ещё не купили» word for word: yet does not go before haven't; it comes after present."
+     "ru": "«Ещё не купили» не переводят по словам: yet не ставят перед haven't, оно идёт в конец, после Mum's present.",
+     "en": "Do not copy «ещё не купили» word for word: yet does not go before haven't; it goes at the end, after Mum's present."
     },
     {
      "text": "We haven't bought yet Mum's present, and her birthday is on Saturday.",
@@ -482,35 +510,35 @@
    "interest": "general",
    "contrast": false,
    "sentence": "Is everything ready for your guests?",
-   "full": "Nearly. I've already made the salads, but I haven't cleaned the flat yet.",
+   "full": "Nearly. Dad has already made the salads, but the kids haven't cleaned their room yet.",
    "options": [
     {
-     "text": "Nearly. I've made already the salads, but I haven't cleaned the flat yet.",
+     "text": "Nearly. Dad has made already the salads, but the kids haven't cleaned their room yet.",
      "right": false,
      "tag": "already-before-object",
-     "ru": "Already оказался между made и the salads. Его место перед третьей формой: I've already made.",
-     "en": "Already is between made and the salads. Its place is before the past participle: I've already made."
+     "ru": "Already оказался между made и the salads. Поставь его перед третьей формой: Dad has already made.",
+     "en": "Already is between made and the salads. Put it before the past participle: Dad has already made."
     },
     {
-     "text": "Nearly. I've already made the salads, but I haven't cleaned the flat yet.",
+     "text": "Nearly. Dad has already made the salads, but the kids haven't cleaned their room yet.",
      "right": true,
      "tag": null,
-     "ru": "Салаты готовы — I've already made, already после have. Квартира ещё не убрана — haven't cleaned ... yet.",
-     "en": "The salads are ready: I've already made, with already after have. The flat is not clean: haven't cleaned ... yet."
+     "ru": "Салаты готовы — has already made. Комната ещё не убрана — haven't cleaned ... yet, yet в конце.",
+     "en": "The salads are ready: has already made. The room is not clean: haven't cleaned ... yet, with yet at the end."
     },
     {
-     "text": "Nearly. I've already made the salads, but I haven't cleaned yet the flat.",
+     "text": "Nearly. Dad has already made the salads, but the kids haven't cleaned yet their room.",
      "right": false,
      "tag": "yet-before-object",
-     "ru": "Yet встал перед дополнением the flat. В английском yet идёт после дополнения: cleaned the flat yet.",
-     "en": "Yet is before the object the flat. In English yet comes after the object: cleaned the flat yet."
+     "ru": "Yet встал перед дополнением their room. В английском yet идёт после дополнения: cleaned their room yet.",
+     "en": "Yet is before the object their room. In English yet comes after the object: cleaned their room yet."
     },
     {
-     "text": "Nearly. I've already made the salads, but I haven't cleaned the flat already.",
+     "text": "Nearly. Dad has already made the salads, but the kids yet haven't cleaned their room.",
      "right": false,
-     "tag": "already-for-yet",
-     "ru": "«Ещё не убрал» в конце отрицания — yet, а не already: haven't cleaned the flat yet.",
-     "en": "«Ещё не убрал» at the end of a negative is yet, not already: haven't cleaned the flat yet."
+     "tag": "yet-before-have",
+     "ru": "«Дети ещё не убрали» тянет поставить yet перед haven't, на место «ещё». Но yet идёт в конец: haven't cleaned their room yet.",
+     "en": "«Дети ещё не убрали» pulls yet in front of haven't, in the place of «ещё». But yet goes at the end: haven't cleaned their room yet."
     }
    ],
    "translation_ru": null,
@@ -530,6 +558,13 @@
      "tag": "yet-for-already",
      "ru": "В вопросе yet верно, но в утвердительном ответе «уже выложили» — already: they've already posted them.",
      "en": "Yet is right in the question, but a positive answer with «уже» needs already: they've already posted them."
+    },
+    {
+     "text": "Yes, they've yet posted them. They look amazing!",
+     "right": false,
+     "tag": "yet-for-already",
+     "ru": "В вопросе было yet, но в утвердительном ответе на этом месте стоит already: they've already posted them.",
+     "en": "The question has yet, but a positive answer puts already in this place: they've already posted them."
     },
     {
      "text": "Yes, they've posted already them. They look amazing!",
@@ -577,6 +612,13 @@
      "tag": "yet-for-already",
      "ru": "Yet в значении «уже?» и «ещё не» бывает в вопросах и отрицаниях. А здесь утверждение, и нужно already.",
      "en": "Yet in the sense of «уже?» or «ещё не» goes in questions and negatives. This is a positive statement, so it needs already."
+    },
+    {
+     "text": "Don't call Grandma, I've yet called her.",
+     "right": false,
+     "tag": "yet-for-already",
+     "ru": "Место верное, но в утверждении «уже» — already, а yet сюда не ставят.",
+     "en": "The place is right, but in a positive statement «уже» is already; yet does not go here."
     }
    ],
    "translation_ru": null,
@@ -587,33 +629,40 @@
    "kind": "pick_reply",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Can you check Mr Sokolov's blood pressure, please?",
-   "full": "I've already checked it. It's in his notes.",
+   "sentence": "How's Mr Sokolov today?",
+   "full": "Much better! He's already eaten his breakfast.",
    "options": [
     {
-     "text": "I've checked already it. It's in his notes.",
+     "text": "Much better! He's eaten already his breakfast.",
      "right": false,
      "tag": "already-before-object",
-     "ru": "Already не стоит после checked перед it: правильно I've already checked it.",
-     "en": "Already does not stand after checked, before it: the right order is I've already checked it."
+     "ru": "Already не ставят между eaten и his breakfast: правильно he's already eaten his breakfast.",
+     "en": "Already does not go between eaten and his breakfast: the right order is he's already eaten his breakfast."
     },
     {
-     "text": "I've checked it yet. It's in his notes.",
+     "text": "Much better! He's eaten his breakfast yet.",
      "right": false,
      "tag": "yet-for-already",
-     "ru": "Это утверждение о сделанной работе, и «уже» здесь — already. Yet в такое утверждение не ставят.",
-     "en": "You have checked it, and you say so in a positive statement: «уже» here is already. Yet does not go into a statement like this."
+     "ru": "Это хорошая новость, утверждение, и «уже» здесь — already. Yet в конце бывает в вопросах и отрицаниях.",
+     "en": "This is good news, a positive statement, so «уже» here is already. Yet at the end goes in questions and negatives."
     },
     {
-     "text": "I've already checked it. It's in his notes.",
+     "text": "Much better! He's already eaten his breakfast.",
      "right": true,
      "tag": null,
-     "ru": "Давление уже измерено и записано: I've already checked it, already между have и checked.",
-     "en": "You have checked it and put it in his notes: I've already checked it, with already between have and checked."
+     "ru": "Пациент поел раньше, чем ждали, и это хороший знак: he's already eaten, already между has и третьей формой.",
+     "en": "He has eaten sooner than you expected, and that is a good sign: he's already eaten, with already between has and the past participle."
+    },
+    {
+     "text": "Much better! He's yet eaten his breakfast.",
+     "right": false,
+     "tag": "yet-for-already",
+     "ru": "«Уже поел» в утверждении — already. Yet на это место, после he's, не ставят.",
+     "en": "«Уже поел» in a positive statement is already. Yet does not go in this place, after he's."
     }
    ],
    "translation_ru": null,
-   "gloss": "blood pressure — кровяное давление"
+   "gloss": null
   },
   {
    "theme": "b1-just-already-yet",
@@ -886,29 +935,29 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "Our team has used this app ___ February, and nobody wants to go back to email.",
-   "full": "Our team has used this app since February, and nobody wants to go back to email.",
+   "sentence": "This page is so old! Nobody has updated it ___ 2021.",
+   "full": "This page is so old! Nobody has updated it since 2021.",
    "options": [
     {
      "text": "from",
      "right": false,
      "tag": "from-for-since",
-     "ru": "Русское «с февраля» тянет к from. Но с has used месяц, с которого всё началось, вводят словом since.",
-     "en": "Russian «с февраля» pulls toward from. But with has used, a starting month takes since."
+     "ru": "«С 2021 года» тянет к from. Но с has updated год-начало вводят словом since.",
+     "en": "Russian «с 2021 года» pulls toward from. But with has updated, a starting year takes since."
     },
     {
      "text": "for",
      "right": false,
      "tag": "for-for-since",
-     "ru": "For нужен перед длительностью (for two months). February — не срок, а начало: since.",
-     "en": "For needs a length of time (for two months). February is not a length but a start: since."
+     "ru": "For ставят перед сроком (for three years), а 2021 — год начала: since 2021.",
+     "en": "For goes before a length (for three years), but 2021 is the year of the start: since 2021."
     },
     {
      "text": "since",
      "right": true,
      "tag": null,
-     "ru": "February — начало, и команда пользуется приложением до сих пор: has used it since February.",
-     "en": "February is the starting point, and the team uses the app today too: has used it since February."
+     "ru": "2021 — точка начала, и с тех пор страницу никто не обновлял: nobody has updated it since 2021.",
+     "en": "2021 is the starting point, and nobody has touched the page from then up to now: since 2021."
     }
    ],
    "translation_ru": null,
@@ -919,29 +968,29 @@
    "kind": "fill_gap",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "We haven't played together ___ May! Are you free this weekend?",
-   "full": "We haven't played together since May! Are you free this weekend?",
+   "sentence": "I haven't eaten anything ___ eight o'clock. Let's order pizza!",
+   "full": "I haven't eaten anything since eight o'clock. Let's order pizza!",
    "options": [
     {
      "text": "since",
      "right": true,
      "tag": null,
-     "ru": "Не играли с мая и до сегодня: since + начало, since May.",
-     "en": "You have not played together from May up to today: since + the start, since May."
+     "ru": "Eight o'clock — час начала, и ты не ел до сих пор: since eight o'clock.",
+     "en": "Eight o'clock is the starting time, and you have not eaten up to now: since eight o'clock."
     },
     {
      "text": "from",
      "right": false,
      "tag": "from-for-since",
-     "ru": "From May — это «с мая» по словам. Но с haven't played месяц-начало вводят словом since.",
-     "en": "From May copies «с мая» word for word. But with haven't played, English puts since before a starting month."
+     "ru": "Русское «с восьми» тянет к from. Но с haven't eaten час-начало вводят словом since.",
+     "en": "Russian «с восьми» pulls toward from. But with haven't eaten, a clock time as the start takes since."
     },
     {
      "text": "for",
      "right": false,
      "tag": "for-for-since",
-     "ru": "May — месяц, с которого идёт отсчёт, а не срок. For ставят перед сроком: for a month.",
-     "en": "May is a starting point, not a length. For goes before a length: for a month."
+     "ru": "For нужен перед длительностью (for five hours). Eight o'clock — не срок, а начало: since.",
+     "en": "For needs a length of time (for five hours). Eight o'clock is not a length but a start: since."
     }
    ],
    "translation_ru": null,
@@ -952,29 +1001,29 @@
    "kind": "fill_gap",
    "interest": "lol",
    "contrast": false,
-   "sentence": "Artyom has been our support ___ April, and we've won a lot of games with him.",
-   "full": "Artyom has been our support since April, and we've won a lot of games with him.",
+   "sentence": "We haven't lost a single game ___ February! Artyom is a great support.",
+   "full": "We haven't lost a single game since February! Artyom is a great support.",
    "options": [
     {
      "text": "for",
      "right": false,
      "tag": "for-for-since",
-     "ru": "For — перед сроком, например for two months. Перед месяцем, с которого всё началось, нужен since.",
-     "en": "For comes before a length, such as for two months. Before a starting point like April, use since."
+     "ru": "For — перед сроком, например for two months. February — месяц начала, поэтому since.",
+     "en": "For comes before a length, such as for two months. February is a starting month, so since."
     },
     {
      "text": "since",
      "right": true,
      "tag": null,
-     "ru": "April — начало, и Артём в команде до сих пор: has been our support since April.",
-     "en": "April is the start, and Artyom is our support today too: has been our support since April."
+     "ru": "February — начало, и с тех пор вы не проиграли ни разу: since February.",
+     "en": "February is the start, and you have not lost a game from then up to now: since February."
     },
     {
      "text": "from",
      "right": false,
      "tag": "from-for-since",
-     "ru": "From April повторяет русское «с апреля». С has been и месяцем-началом говорят since April.",
-     "en": "From April repeats Russian «с апреля». With has been and a starting month, English says since April."
+     "ru": "From February повторяет русское «с февраля». С haven't lost месяц-начало вводят словом since.",
+     "en": "From February repeats Russian «с февраля». With haven't lost, a starting month takes since."
     }
    ],
    "translation_ru": null,
@@ -985,36 +1034,36 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Nina ___ in the school choir since she was seven.",
-   "full": "Nina has sung in the school choir since she was seven.",
+   "sentence": "Vera ___ in the school choir since September.",
+   "full": "Vera has sung in the school choir since September.",
    "options": [
     {
      "text": "sings",
      "right": false,
      "tag": "present-for-pp-duration",
-     "ru": "По-русски «поёт с семи лет» — настоящее время, но здесь, с since, в английском нужен Present Perfect: has sung.",
-     "en": "Russian says «поёт с семи лет» in the present, but here, with since, English needs the present perfect: has sung."
+     "ru": "По-русски «поёт с сентября» — настоящее время, но здесь, с since September, нужен Present Perfect: has sung.",
+     "en": "Russian «поёт с сентября» is in the present, but here, with since September, English needs the present perfect: has sung."
     },
     {
      "text": "have sung",
      "right": false,
      "tag": "no-third-s",
-     "ru": "Nina — это she, а после she нужен has: Nina has sung.",
-     "en": "Nina is she, and she takes has: Nina has sung."
+     "ru": "Vera — это she, а после she нужен has: Vera has sung.",
+     "en": "Vera is she, and she takes has: Vera has sung."
     },
     {
      "text": "sang",
      "right": false,
      "tag": "ps-for-pp",
-     "ru": "Sang — Past Simple, он говорит о законченном. А Нина поёт в хоре и сейчас: has sung.",
-     "en": "Sang is the past simple and talks only about the past. But Nina sings in the choir now too: has sung."
+     "ru": "Sang — Past Simple, он ставит всё в прошлое. А Вера поёт в хоре и сейчас: has sung.",
+     "en": "Sang is the past simple and puts it all in the past. But Vera sings in the choir now too: has sung."
     },
     {
      "text": "has sung",
      "right": true,
      "tag": null,
-     "ru": "Since she was seven — начало, и Нина поёт до сих пор: has + третья форма sung.",
-     "en": "Since she was seven gives the start, and Nina sings there today too: has + the past participle sung."
+     "ru": "Since September — начало, и Вера поёт там до сих пор: has + третья форма sung.",
+     "en": "Since September gives the start, and Vera sings there today too: has + the past participle sung."
     }
    ],
    "translation_ru": null,
@@ -1058,36 +1107,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "My dad ___ his best friend for forty years now.",
-   "full": "My dad has known his best friend for forty years now.",
+   "sentence": "Misha ___ me for ten days now. Is he angry with me?",
+   "full": "Misha hasn't called me for ten days now. Is he angry with me?",
    "options": [
     {
-     "text": "have known",
+     "text": "haven't called",
      "right": false,
      "tag": "no-third-s",
-     "ru": "My dad — это he, поэтому has known, а не have known.",
-     "en": "My dad is he, so has known, not have known."
+     "ru": "Misha — это he, а с he нужен hasn't, а не haven't.",
+     "en": "Misha is he, and he takes hasn't, not haven't."
     },
     {
-     "text": "has known",
-     "right": true,
-     "tag": null,
-     "ru": "Срок с for и слово now: они знакомы и сегодня, поэтому has known.",
-     "en": "A length with for and the word now: they know each other today too, so has known."
-    },
-    {
-     "text": "knows",
-     "right": false,
-     "tag": "present-for-pp-duration",
-     "ru": "«Знает сорок лет» по-русски в настоящем, но о сроке до сих пор с for говорят has known.",
-     "en": "Russian «знает сорок лет» is in the present, but for a length up to now with for, English says has known."
-    },
-    {
-     "text": "knew",
+     "text": "didn't call",
      "right": false,
      "tag": "ps-for-pp",
-     "ru": "Knew — Past Simple, а дружба продолжается, это показывает now. Нужно has known.",
-     "en": "Knew is the past simple. But the word now tells you the friendship goes on today: has known."
+     "ru": "По-русски «не звонил десять дней» — прошедшее, но for ... now — срок до сегодняшнего дня: hasn't called.",
+     "en": "Russian «не звонил десять дней» is in the past, but for ... now is a length up to today: hasn't called."
+    },
+    {
+     "text": "hasn't called",
+     "right": true,
+     "tag": null,
+     "ru": "Десять дней до сегодня без звонка: отрицание hasn't + третья форма called, и for перед сроком.",
+     "en": "Ten days up to today with no call: the negative hasn't + the past participle called, with for before the length."
     }
    ],
    "translation_ru": null,
@@ -1098,29 +1140,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Tanya ___ the same phone for six years now. She really needs a new one!",
-   "full": "Tanya has had the same phone for six years now. She really needs a new one!",
+   "sentence": "Mum ___ on the phone with Aunt Olga for forty minutes now!",
+   "full": "Mum has been on the phone with Aunt Olga for forty minutes now!",
    "options": [
     {
-     "text": "has",
+     "text": "was",
      "right": false,
-     "tag": "present-for-pp-duration",
-     "ru": "По-русски «у неё шесть лет один телефон» — настоящее время, но с for ... now нужно has had.",
-     "en": "Russian puts this in the present, but with for ... now English needs has had."
+     "tag": "ps-for-pp",
+     "ru": "Was говорит о прошлом, а мама говорит по телефону прямо сейчас — на это указывает now: has been.",
+     "en": "Was is about the past. But the word now tells you the call goes on: has been."
     },
     {
-     "text": "has had",
+     "text": "has been",
      "right": true,
      "tag": null,
-     "ru": "Телефон у Тани шесть лет и есть до сих пор: has + третья форма had.",
-     "en": "Tanya got the phone six years ago and has it today: has + the past participle had."
+     "ru": "Сорок минут до этой минуты, и разговор идёт: has been, а for — перед сроком.",
+     "en": "Forty minutes up to this moment, and the call goes on: has been, with for before the length."
     },
     {
-     "text": "have had",
+     "text": "have been",
      "right": false,
      "tag": "no-third-s",
-     "ru": "Tanya — один человек, she, поэтому has had, а не have had.",
-     "en": "Tanya is one person, she, so has had, not have had."
+     "ru": "Mum — это she, поэтому has been, а не have been.",
+     "en": "Mum is she, so has been, not have been."
     }
    ],
    "translation_ru": null,
@@ -1131,36 +1173,29 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Dr Orlova ___ her own clinic since 2012, and her patients love it.",
-   "full": "Dr Orlova has had her own clinic since 2012, and her patients love it.",
+   "sentence": "I ___ this cough since Monday, Doctor.",
+   "full": "I have had this cough since Monday, Doctor.",
    "options": [
     {
-     "text": "has",
+     "text": "have",
      "right": false,
      "tag": "present-for-pp-duration",
-     "ru": "По-русски «у неё своя клиника с 2012 года» — настоящее время, но здесь, с since 2012, нужен Present Perfect: has had.",
-     "en": "Russian puts this in the present, but here, with since 2012, you need the present perfect: has had."
+     "ru": "По-русски «у меня кашель с понедельника» — настоящее время, но с since Monday нужно I have had.",
+     "en": "Russian puts this in the present, but with since Monday you need I have had."
+    },
+    {
+     "text": "have had",
+     "right": true,
+     "tag": null,
+     "ru": "Кашель начался в понедельник и не прошёл: have + третья форма had, since Monday.",
+     "en": "The cough started on Monday, and you have it today too: have + the past participle had, since Monday."
     },
     {
      "text": "had",
      "right": false,
      "tag": "ps-for-pp",
-     "ru": "Had — Past Simple, он ставит всё в прошлое. А клиника у доктора Орловой есть и сейчас: has had.",
-     "en": "Had is the past simple: it puts it all in the past. But Dr Orlova has the clinic today: has had."
-    },
-    {
-     "text": "have had",
-     "right": false,
-     "tag": "no-third-s",
-     "ru": "Dr Orlova — это she, и после неё has, а не have.",
-     "en": "Dr Orlova is she, and she takes has, not have."
-    },
-    {
-     "text": "has had",
-     "right": true,
-     "tag": null,
-     "ru": "Since 2012 — год начала, и клиника у неё до сих пор: has + третья форма had.",
-     "en": "Since 2012 gives the starting year, and she has the clinic today too: has + the past participle had."
+     "ru": "Had — Past Simple, как будто кашель прошёл. Но он есть и сейчас, поэтому have had.",
+     "en": "Had is the past simple and puts the cough in the past. But you have it today: have had."
     }
    ],
    "translation_ru": null,
@@ -1171,29 +1206,29 @@
    "kind": "fill_gap",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Kira ___ Luna Snow since December, and she's really good now.",
-   "full": "Kira has played Luna Snow since December, and she's really good now.",
+   "sentence": "Kira and I ___ teammates since last summer. She always heals me as Luna Snow!",
+   "full": "Kira and I have been teammates since last summer. She always heals me as Luna Snow!",
    "options": [
     {
-     "text": "have played",
-     "right": false,
-     "tag": "no-third-s",
-     "ru": "После Kira, то есть she, ставят has: Kira has played.",
-     "en": "Kira is she, and after she you need has: Kira has played."
-    },
-    {
-     "text": "played",
+     "text": "were",
      "right": false,
      "tag": "ps-for-pp",
-     "ru": "Played — Past Simple, а Кира играет за Луну и сейчас. С since нужен has played.",
-     "en": "Played is the past simple, but Kira plays Luna Snow now too. With since, use has played."
+     "ru": "Were — Past Simple, он ставит всё в прошлое. А вы в одной команде и сейчас: have been.",
+     "en": "Were is the past simple and puts it all in the past. But you are teammates today too: have been."
     },
     {
-     "text": "has played",
+     "text": "are",
+     "right": false,
+     "tag": "present-for-pp-duration",
+     "ru": "По-русски «мы в одной команде с прошлого лета» — настоящее, но здесь, с since last summer, нужно have been.",
+     "en": "Russian puts this in the present, but here, with since last summer, you need have been."
+    },
+    {
+     "text": "have been",
      "right": true,
      "tag": null,
-     "ru": "Since December — начало, и Кира играет за неё до сих пор: has played.",
-     "en": "Since December gives the start, and she plays her today too: has played."
+     "ru": "Since last summer — начало, и вы играете вместе до сих пор: Kira and I have been.",
+     "en": "Since last summer gives the start, and you play together today too: Kira and I have been."
     }
    ],
    "translation_ru": null,
@@ -1204,36 +1239,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Ilya ___ in Spain since October, and he already speaks some Spanish.",
-   "full": "Ilya has lived in Spain since October, and he already speaks some Spanish.",
+   "sentence": "Our new neighbour is really nice. We ___ him for a month now, and he's already helped us twice.",
+   "full": "Our new neighbour is really nice. We have known him for a month now, and he's already helped us twice.",
    "options": [
     {
-     "text": "has lived",
+     "text": "have known",
      "right": true,
      "tag": null,
-     "ru": "Since October — начало, и Илья живёт там до сих пор: has + lived.",
-     "en": "Since October is the start, and Ilya lives there today too: has + lived."
+     "ru": "Вы знакомы месяц, до сегодняшнего дня: have known, а for — перед сроком a month.",
+     "en": "You know him today too, and a month is a length: have known, with for before it."
     },
     {
-     "text": "lived",
+     "text": "knew",
      "right": false,
      "tag": "ps-for-pp",
-     "ru": "Lived — Past Simple, он говорит только о прошлом. А Илья живёт в Испании и сейчас: has lived.",
-     "en": "Lived is the past simple and talks only about the past. Ilya lives in Spain now, so has lived."
+     "ru": "Knew — Past Simple, как будто знакомство кончилось. Но now показывает, что вы знакомы и сейчас: have known.",
+     "en": "Knew is the past simple and puts it all in the past. But now shows you know him today: have known."
     },
     {
-     "text": "have lived",
-     "right": false,
-     "tag": "no-third-s",
-     "ru": "Ilya — один человек, he, поэтому has, а не have.",
-     "en": "Ilya is one person, he, so has, not have."
-    },
-    {
-     "text": "lives",
+     "text": "know",
      "right": false,
      "tag": "present-for-pp-duration",
-     "ru": "«Живёт с октября» по-русски в настоящем, но здесь, с since October, нужен Present Perfect: has lived.",
-     "en": "Russian «живёт с октября» is in the present, but here, with since October, English needs the present perfect: has lived."
+     "ru": "По-русски «знаем его месяц» — настоящее время, но о сроке до сих пор с for говорят have known.",
+     "en": "Russian «знаем его месяц» is in the present, but for a length up to now with for, English says have known."
     }
    ],
    "translation_ru": null,
@@ -1244,29 +1272,29 @@
    "kind": "fill_gap",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "Kim ___ in Diamond since the start of the season.",
-   "full": "Kim has been in Diamond since the start of the season.",
+   "sentence": "Tom ___ in Diamond since the start of the season.",
+   "full": "Tom has been in Diamond since the start of the season.",
    "options": [
     {
      "text": "has been",
      "right": true,
      "tag": null,
-     "ru": "Since the start of the season — точка начала, и Ким в этом ранге до сих пор: has been.",
-     "en": "Since the start of the season is the starting point, and Kim is in that rank now: has been."
+     "ru": "Since the start of the season — точка начала, и Том в этом ранге до сих пор: has been.",
+     "en": "Since the start of the season is the starting point, and Tom is in that rank now: has been."
     },
     {
      "text": "is",
      "right": false,
      "tag": "present-for-pp-duration",
-     "ru": "По-русски «она в Даймонде с начала сезона» — настоящее время, но здесь since требует Present Perfect: has been.",
+     "ru": "По-русски «он в Даймонде с начала сезона» — настоящее время, но здесь since требует Present Perfect: has been.",
      "en": "Russian puts this in the present, but here since needs the present perfect: has been."
     },
     {
      "text": "have been",
      "right": false,
      "tag": "no-third-s",
-     "ru": "Kim — это she, а с she нужен has: Kim has been.",
-     "en": "Kim is she, and she takes has: Kim has been."
+     "ru": "Tom — это he, а с he нужен has: Tom has been.",
+     "en": "Tom is he, and he takes has: Tom has been."
     }
    ],
    "translation_ru": null,
@@ -1310,36 +1338,29 @@
    "kind": "pick_sentence",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Как сказать: «Доктор, у меня болит спина с пяти утра»?",
-   "full": "Doctor, I've had back pain since five o'clock this morning.",
+   "sentence": "Как сказать: «Я работаю медсестрой уже восемь месяцев»?",
+   "full": "I've worked as a nurse for eight months now.",
    "options": [
     {
-     "text": "Doctor, I've had back pain for five o'clock this morning.",
+     "text": "I worked as a nurse for eight months now.",
      "right": false,
-     "tag": "for-for-since",
-     "ru": "Five o'clock — момент начала, а не срок. For ставят перед сроком, а здесь нужен since.",
-     "en": "Five o'clock is a starting moment, not a length. For goes before a length; here you need since."
+     "tag": "ps-for-pp",
+     "ru": "I worked — о прошлом, которое закончилось. Но ты медсестра и сейчас, это показывает now: I've worked.",
+     "en": "I worked is the past simple, about finished time. But you are a nurse today, and now shows it: I've worked."
     },
     {
-     "text": "Doctor, I have back pain since five o'clock this morning.",
-     "right": false,
-     "tag": "present-for-pp-duration",
-     "ru": "По-русски «болит с пяти» — настоящее время. А в английском здесь, с since, нужен Present Perfect: I've had.",
-     "en": "Russian «болит с пяти» is in the present. In English, with since here, you need the present perfect: I've had."
-    },
-    {
-     "text": "Doctor, I've had back pain since five o'clock this morning.",
+     "text": "I've worked as a nurse for eight months now.",
      "right": true,
      "tag": null,
-     "ru": "Боль началась в пять и не прошла: I've had и since перед моментом начала.",
-     "en": "The pain started at five and is there now: I've had, with since before the starting time."
+     "ru": "Работаешь до сих пор, а eight months — срок: I've worked ... for eight months now.",
+     "en": "You work as a nurse today too, and eight months is a length: I've worked ... for eight months now."
     },
     {
-     "text": "Doctor, I've had back pain from five o'clock this morning.",
+     "text": "I've worked as a nurse since eight months now.",
      "right": false,
-     "tag": "from-for-since",
-     "ru": "«С пяти» по-русски с предлогом «с», отсюда from. Но с I've had час-начало вводят словом since.",
-     "en": "Russian «с пяти» suggests from. But with I've had, a starting time like five o'clock takes since."
+     "tag": "since-for-for",
+     "ru": "Eight months — срок, перед ним for. Since требует точки начала, например since last spring.",
+     "en": "Eight months is a length, so it takes for. Since needs a starting point, such as since last spring."
     }
    ],
    "translation_ru": null,
@@ -1351,28 +1372,28 @@
    "interest": "interviews",
    "contrast": false,
    "sentence": "How long have you had your driving licence?",
-   "full": "I've had it for five years now, and I drive every day.",
+   "full": "I've had it for ten months now, and I drive every day.",
    "options": [
     {
-     "text": "I've had it for five years now, and I drive every day.",
+     "text": "I've had it for ten months now, and I drive every day.",
      "right": true,
      "tag": null,
-     "ru": "Права у тебя и сейчас, а five years — срок: I've had it for five years now.",
-     "en": "You have the licence now too, and five years is a length: I've had it for five years now."
+     "ru": "Права у тебя и сейчас, а ten months — срок: I've had it for ten months now.",
+     "en": "You have the licence today too, and ten months is a length: I've had it for ten months now."
     },
     {
-     "text": "I've had it since five years now, and I drive every day.",
+     "text": "I've had it since ten months now, and I drive every day.",
      "right": false,
      "tag": "since-for-for",
-     "ru": "Since ставят перед началом (since 2020), а five years — срок. Нужен for.",
-     "en": "Since goes before a starting point (since 2020), but five years is a length. Use for."
+     "ru": "Since ставят перед началом (since March), а ten months — срок. Нужен for.",
+     "en": "Since goes before a starting point (since March), but ten months is a length. Use for."
     },
     {
-     "text": "I had it for five years now, and I drive every day.",
+     "text": "I have it for ten months now, and I drive every day.",
      "right": false,
-     "tag": "ps-for-pp",
-     "ru": "I had говорит о прошлом, которого больше нет. Но права есть и сейчас, на это указывает now: I've had it.",
-     "en": "I had is the past simple, about finished time. But you have the licence today, and now shows it: I've had it."
+     "tag": "present-for-pp-duration",
+     "ru": "По-русски «у меня права десять месяцев» — настоящее время, но срок до сих пор с for — I've had it.",
+     "en": "Russian puts this in the present, but a length up to now with for takes I've had it."
     }
    ],
    "translation_ru": null,
@@ -1424,24 +1445,24 @@
    "interest": "chatting",
    "contrast": false,
    "sentence": "Is that Alina's new cat? He's so cute!",
-   "full": "He isn't new! Alina has had him for three years.",
+   "full": "Yes, Alina has had him for two weeks. He's very shy.",
    "options": [
     {
-     "text": "He isn't new! Alina has had him since three years.",
+     "text": "Yes, Alina has had him since two weeks. He's very shy.",
      "right": false,
      "tag": "since-for-for",
-     "ru": "Three years — срок, перед ним for. Since требует точки начала, например since 2022.",
-     "en": "Three years is a length, so it takes for. Since needs a starting point, such as since 2022."
+     "ru": "Two weeks — срок, перед ним for. Since требует точки начала, например since Monday.",
+     "en": "Two weeks is a length, so it takes for. Since needs a starting point, such as since Monday."
     },
     {
-     "text": "He isn't new! Alina has had him for three years.",
+     "text": "Yes, Alina has had him for two weeks. He's very shy.",
      "right": true,
      "tag": null,
-     "ru": "Кот у Алины и сейчас, а three years — срок: has had him for three years.",
-     "en": "Alina has the cat now too, and three years is a length: has had him for three years."
+     "ru": "Кот у Алины и сейчас, а two weeks — срок: has had him for two weeks.",
+     "en": "Alina has the cat now, and two weeks is a length: has had him for two weeks."
     },
     {
-     "text": "He isn't new! Alina have had him for three years.",
+     "text": "Yes, Alina have had him for two weeks. He's very shy.",
      "right": false,
      "tag": "no-third-s",
      "ru": "Alina — она, she, а с she нужен has: Alina has had.",
@@ -1456,29 +1477,29 @@
    "kind": "pick_sentence",
    "interest": "tech",
    "contrast": true,
-   "sentence": "Как сказать: «Ноутбук Димы не работает с тех пор, как он пролил на него кофе»?",
-   "full": "Dima's laptop hasn't worked since he spilled coffee on it.",
+   "sentence": "Как сказать: «Ноутбук Димы не работает с прошлой недели: он пролил на него кофе»?",
+   "full": "Dima's laptop hasn't worked since last week: he spilled coffee on it.",
    "options": [
     {
-     "text": "Dima's laptop hasn't worked since he spilled coffee on it.",
+     "text": "Dima's laptop hasn't worked since last week: he spilled coffee on it.",
      "right": true,
      "tag": null,
-     "ru": "Since he spilled coffee — начало, и ноутбук не работает до сих пор: hasn't worked.",
-     "en": "Since he spilled coffee gives the start, and the laptop does not work now either: hasn't worked."
+     "ru": "Last week — начало, и ноутбук не работает до сих пор: hasn't worked since last week.",
+     "en": "Last week is the starting point, and the laptop does not work now either: hasn't worked since last week."
     },
     {
-     "text": "Dima's laptop hasn't worked for he spilled coffee on it.",
+     "text": "Dima's laptop hasn't worked for last week: he spilled coffee on it.",
      "right": false,
      "tag": "for-for-since",
-     "ru": "После «с тех пор, как» идёт событие-начало, и перед ним since. For ставят перед сроком: for two days.",
-     "en": "«С тех пор, как он пролил» gives a starting point, and since goes before it. For goes before a length: for two days."
+     "ru": "Last week — точка начала, а не срок. For ставят перед сроком: for a week.",
+     "en": "Last week is a starting point, not a length. For goes before a length: for a week."
     },
     {
-     "text": "Dima's laptop doesn't work since he spilled coffee on it.",
+     "text": "Dima's laptop doesn't work since last week: he spilled coffee on it.",
      "right": false,
      "tag": "present-for-pp-duration",
-     "ru": "«Не работает с тех пор» по-русски в настоящем. А в английском здесь, с since, нужен Present Perfect: hasn't worked.",
-     "en": "Russian «не работает с тех пор» is in the present. In English, with since here, you need the present perfect: hasn't worked."
+     "ru": "«Не работает с прошлой недели» по-русски в настоящем. А в английском с since last week нужен Present Perfect: hasn't worked.",
+     "en": "Russian «не работает с прошлой недели» is in the present. In English, with since last week, you need the present perfect: hasn't worked."
     }
    ],
    "translation_ru": null,
@@ -1512,6 +1533,13 @@
      "tag": "for-for-since",
      "ru": "For ставят перед сроком (for two months). January — начало, поэтому since.",
      "en": "For goes before a length (for two months). January is a start, so since."
+    },
+    {
+     "text": "I play him since January. He's my favourite now.",
+     "right": false,
+     "tag": "present-for-pp-duration",
+     "ru": "По-русски «играю за него с января» — настоящее время, но с since January нужно I've played.",
+     "en": "Russian «играю за него с января» is in the present, but with since January you need I've played."
     }
    ],
    "translation_ru": null,
@@ -1562,29 +1590,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как спросить: «Сколько ты знаешь Пашу? Десять лет?»",
-   "full": "How long have you known Pasha? For ten years?",
+   "sentence": "Как спросить: «Сколько ты знаешь Пашу? Несколько месяцев?»",
+   "full": "How long have you known Pasha? For a few months?",
    "options": [
     {
-     "text": "How long have you known Pasha? For ten years?",
+     "text": "How long have you known Pasha? For a few months?",
      "right": true,
      "tag": null,
-     "ru": "О сроке до сих пор спрашивают How long have you known, а срок вводят for: For ten years?",
-     "en": "For a time up to now, ask How long have you known; a length takes for: For ten years?"
+     "ru": "О сроке до сих пор спрашивают How long have you known, а срок вводят for: For a few months?",
+     "en": "For a time up to now, ask How long have you known; a length takes for: For a few months?"
     },
     {
-     "text": "How long do you know Pasha? For ten years?",
+     "text": "How long do you know Pasha? For a few months?",
      "right": false,
      "tag": "present-for-pp-duration",
      "ru": "«Сколько ты знаешь» по-русски в настоящем, но How long о сроке до сих пор требует have you known.",
      "en": "Russian «сколько ты знаешь» is in the present, but How long about a time up to now needs have you known."
     },
     {
-     "text": "How long have you known Pasha? Since ten years?",
+     "text": "How long have you known Pasha? Since a few months?",
      "right": false,
      "tag": "since-for-for",
-     "ru": "Вопрос верный, но ten years — срок, а перед сроком ставят for, не since.",
-     "en": "The question is right, but ten years is a length, and a length takes for, not since."
+     "ru": "Вопрос верный, но a few months — срок, а перед сроком ставят for, не since.",
+     "en": "The question is right, but a few months is a length, and a length takes for, not since."
     }
    ],
    "translation_ru": null,
@@ -1628,29 +1656,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Они дружат с тех пор, как им было пять лет»?",
-   "full": "They've been friends since they were five.",
+   "sentence": "Как сказать: «Я уже три недели не был в спортзале»?",
+   "full": "I haven't been to the gym for three weeks now.",
    "options": [
     {
-     "text": "They were friends since they were five.",
+     "text": "I haven't been to the gym since three weeks now.",
      "right": false,
-     "tag": "ps-for-pp",
-     "ru": "They were friends — о прошлом. Но они дружат и сейчас, и с since нужно They've been friends.",
-     "en": "They were friends is about the past. But they are friends today, and with since you need They've been friends."
+     "tag": "since-for-for",
+     "ru": "Three weeks — срок, перед ним for. Since требует точки начала, например since May.",
+     "en": "Three weeks is a length, so it takes for. Since needs a starting point, such as since May."
     },
     {
-     "text": "They've been friends since they were five.",
+     "text": "I haven't been to the gym for three weeks now.",
      "right": true,
      "tag": null,
-     "ru": "Дружат до сих пор: They've been friends. Since they were five говорит, с какого момента.",
-     "en": "They are friends today too: They've been friends. Since they were five gives the starting point."
+     "ru": "Три недели до сегодня без спортзала: haven't been, а перед сроком — for.",
+     "en": "Three weeks up to today with no gym: haven't been, with for before the length."
     },
     {
-     "text": "They've been friends for they were five.",
+     "text": "I didn't go to the gym for three weeks now.",
      "right": false,
-     "tag": "for-for-since",
-     "ru": "«С тех пор, как им было пять» — начало, а не срок. Перед ним since, а не for.",
-     "en": "«С тех пор, как им было пять» is a start, not a length. It takes since, not for."
+     "tag": "ps-for-pp",
+     "ru": "По-русски «не был три недели» — прошедшее, но for ... now — срок до сегодня: I haven't been.",
+     "en": "Russian «не был три недели» is in the past, but for ... now is a length up to today: I haven't been."
     }
    ],
    "translation_ru": null,
