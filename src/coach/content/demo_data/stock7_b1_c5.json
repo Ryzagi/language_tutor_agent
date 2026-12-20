@@ -224,8 +224,8 @@
      "text": "until he get",
      "right": false,
      "tag": "no-third-s",
-     "ru": "Pasha — это he, а после he в Present Simple нужен -s: until he gets.",
-     "en": "Pasha is he, and after he the present simple needs -s: until he gets."
+     "ru": "О Паше говорят he, а после he в Present Simple нужен -s: until he gets.",
+     "en": "For Pasha the pronoun is he, and after he the present simple needs -s: until he gets."
     },
     {
      "text": "until he gets",
@@ -344,8 +344,8 @@
      "text": "arrive",
      "right": false,
      "tag": "no-third-s",
-     "ru": "Grandma — это she, поэтому в Present Simple глагол берёт -s: arrives.",
-     "en": "Grandma is she, so the present simple verb takes -s: arrives."
+     "ru": "О бабушке говорят she, поэтому в Present Simple глагол берёт -s: arrives.",
+     "en": "For Grandma the pronoun is she, so the present simple verb takes -s: arrives."
     },
     {
      "text": "will arrive",
@@ -358,8 +358,8 @@
      "text": "arrives",
      "right": true,
      "tag": null,
-     "ru": "Не открывать до её приезда: until + Present Simple, а Grandma — she, поэтому arrives.",
-     "en": "Wait up to her arrival: until + the present simple, and Grandma is she, so arrives."
+     "ru": "Не открывать до её приезда: until + Present Simple, а о бабушке говорят she, поэтому arrives.",
+     "en": "Wait up to her arrival: until + the present simple, and for Grandma the pronoun is she, so arrives."
     },
     {
      "text": "doesn't arrive",
@@ -391,15 +391,15 @@
      "text": "checks",
      "right": true,
      "tag": null,
-     "ru": "Отправим после проверки: until + Present Simple о будущем, и Oleg — he, поэтому checks.",
-     "en": "We send it after the check: until + the present simple about the future, and Oleg is he, so checks."
+     "ru": "Отправим после проверки: until + Present Simple о будущем, а об Олеге говорят he, поэтому checks.",
+     "en": "We send it after the check: until + the present simple about the future, and for Oleg the pronoun is he, so checks."
     },
     {
      "text": "check",
      "right": false,
      "tag": "no-third-s",
-     "ru": "Oleg — это he: глаголу в Present Simple нужен -s, checks.",
-     "en": "Oleg is he: the present simple verb needs -s, checks."
+     "ru": "Об Олеге говорят he: глаголу в Present Simple нужен -s, checks.",
+     "en": "For Oleg the pronoun is he: the present simple verb needs -s, checks."
     }
    ],
    "translation_ru": null,
@@ -443,29 +443,36 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Тебе нужно закончить уроки к семи, а потом можешь не ложиться до девяти»?",
-   "full": "You need to finish your homework by seven, and then you can stay up until nine.",
+   "sentence": "Как сказать: «Тебе нужно закончить уроки к семи. Потом можешь играть, пока папа не вернётся домой»?",
+   "full": "You need to finish your homework by seven. Then you can play until Dad gets home.",
    "options": [
     {
-     "text": "You need to finish your homework until seven, and then you can stay up until nine.",
+     "text": "You need to finish your homework until seven. Then you can play until Dad gets home.",
      "right": false,
      "tag": "until-for-by",
-     "ru": "«Закончить к семи» — срок для одного действия: by seven. Until подходит ко второй части: stay up until nine.",
-     "en": "«Закончить к семи» is a deadline for one act: by seven. Until fits the second part: stay up until nine."
+     "ru": "После need to закончить — одно действие к сроку: by seven. Until — для того, что длится, как play until Dad gets home.",
+     "en": "After need to, finishing is one act with a deadline: by seven. Until is for something that goes on, like play until Dad gets home."
     },
     {
-     "text": "You need to finish your homework by seven, and then you can stay up until nine.",
+     "text": "You need to finish your homework by seven. Then you can play until Dad gets home.",
      "right": true,
      "tag": null,
-     "ru": "«К семи» — срок: by seven. «Не ложиться до девяти» длится до девяти: until nine.",
-     "en": "«К семи» is a deadline: by seven. «Не ложиться до девяти» goes on up to nine: until nine."
+     "ru": "«К семи» — срок для одного действия: by seven. «Пока папа не вернётся» — until + Present Simple: until Dad gets home.",
+     "en": "«К семи» is a deadline for one act: by seven. «Пока папа не вернётся» is until + the present simple: until Dad gets home."
     },
     {
-     "text": "You need to finish your homework by seven, and then you can stay up by nine.",
+     "text": "You need to finish your homework by seven. Then you can play until Dad will get home.",
      "right": false,
-     "tag": "by-for-until",
-     "ru": "Не ложиться — это длится до девяти, а не срок. Для такого «до» нужно until nine.",
-     "en": "Staying up goes on up to nine; it is not a deadline. This «до» is until nine."
+     "tag": "will-after-when",
+     "ru": "Папа вернётся в будущем, но в части с until о будущем will не ставят: until Dad gets home.",
+     "en": "Dad gets home in the future, but the until part about the future takes no will: until Dad gets home."
+    },
+    {
+     "text": "You need to finish your homework to seven. Then you can play until Dad gets home.",
+     "right": false,
+     "tag": "to-for-by",
+     "ru": "Русское «к семи» — не to seven: срок в английском даёт by, поэтому by seven.",
+     "en": "Russian «к семи» is not to seven: an English deadline takes by, so by seven."
     }
    ],
    "translation_ru": null,
@@ -735,8 +742,8 @@
      "text": "Don't turn off the light until Sonya fall asleep.",
      "right": false,
      "tag": "no-third-s",
-     "ru": "Sonya — это she, поэтому fall берёт -s: falls asleep.",
-     "en": "Sonya is she, so fall takes -s: falls asleep."
+     "ru": "О Соне говорят she, поэтому fall берёт -s: falls asleep.",
+     "en": "For Sonya the pronoun is she, so fall takes -s: falls asleep."
     },
     {
      "text": "Don't turn off the light until Sonya falls asleep.",
@@ -749,7 +756,7 @@
      "text": "Don't turn off the light until Sonya doesn't fall asleep.",
      "right": false,
      "tag": "until-with-not",
-     "ru": "В «пока Соня не уснёт» «не» не отрицает: свет нужен, пока она не спит. По-английски until she falls asleep.",
+     "ru": "В «пока Соня не уснёт» «не» не отрицает: свет гасим, когда она уснёт. По-английски until Sonya falls asleep, без not.",
      "en": "In «пока Соня не уснёт» the не is not a real negative. English says until Sonya falls asleep, with no not."
     }
    ],
@@ -775,8 +782,8 @@
      "text": "Not yet. Hold it until Dima say so.",
      "right": false,
      "tag": "no-third-s",
-     "ru": "Dima — это he, и в Present Simple глагол берёт -s: Dima says.",
-     "en": "Dima is he, and the present simple verb takes -s: Dima says."
+     "ru": "О Диме говорят he, и в Present Simple глагол берёт -s: Dima says.",
+     "en": "For Dima the pronoun is he, and the present simple verb takes -s: Dima says."
     },
     {
      "text": "Not yet. Hold it while Dima doesn't say so.",
@@ -789,8 +796,8 @@
      "text": "Not yet. Hold it until Dima says so.",
      "right": true,
      "tag": null,
-     "ru": "Держи до слова Димы: until + Present Simple, Dima — he, поэтому says.",
-     "en": "Keep it up to Dima's word: until + the present simple, and Dima is he, so says."
+     "ru": "Держи, пока Дима не скажет: until + Present Simple, а о Диме говорят he, поэтому says.",
+     "en": "Hold it up to the moment Dima says so: until + the present simple, and for Dima the pronoun is he, so says."
     }
    ],
    "translation_ru": null,
@@ -815,15 +822,15 @@
      "text": "Let's stay in the café until the rain stops.",
      "right": true,
      "tag": null,
-     "ru": "Сидим до того момента, когда дождь кончится: until + Present Simple, the rain — it, поэтому stops.",
-     "en": "We stay up to the moment the rain ends: until + the present simple, and the rain is it, so stops."
+     "ru": "Сидим до того момента, когда дождь кончится: until + Present Simple, а о the rain говорят it, поэтому stops.",
+     "en": "We stay up to the moment the rain ends: until + the present simple, and for the rain the pronoun is it, so stops."
     },
     {
      "text": "Let's stay in the café until the rain stop.",
      "right": false,
      "tag": "no-third-s",
-     "ru": "The rain — это it, а после it в Present Simple нужен -s: stops.",
-     "en": "The rain is it, and after it the present simple needs -s: stops."
+     "ru": "О the rain говорят it, а после it в Present Simple нужен -s: stops.",
+     "en": "For the rain the pronoun is it, and after it the present simple needs -s: stops."
     }
    ],
    "translation_ru": null,
@@ -834,25 +841,32 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Is it OK if we leave a bit later tomorrow?",
-   "full": "Yes, you can stay until two, but please pay the bill by twelve.",
+   "sentence": "Can we leave our bags here after we check out?",
+   "full": "Sure, leave them here until your taxi comes, but please pay the bill by twelve.",
    "options": [
     {
-     "text": "Yes, you can stay by two, but please pay the bill by twelve.",
+     "text": "Sure, leave them here until your taxi will come, but please pay the bill by twelve.",
      "right": false,
-     "tag": "by-for-until",
-     "ru": "Остаться — это длится до двух, а не срок. Для такого «до» нужно until two.",
-     "en": "Staying goes on up to two; it is not a deadline. This «до» is until two."
+     "tag": "will-after-when",
+     "ru": "Такси приедет позже, но в части с until о будущем — Present Simple, без will: until your taxi comes.",
+     "en": "The taxi comes later, but the until part about the future takes the present simple, not will: until your taxi comes."
     },
     {
-     "text": "Yes, you can stay until two, but please pay the bill by twelve.",
+     "text": "Sure, leave them here until your taxi comes, but please pay the bill by twelve.",
      "right": true,
      "tag": null,
-     "ru": "Остаться можно до двух — это длится: until two. Оплатить — одно действие к сроку: by twelve.",
-     "en": "You can stay up to two, and that goes on: until two. Paying is one act with a deadline: by twelve."
+     "ru": "Сумки стоят до приезда такси: until your taxi comes. Оплатить счёт — одно действие к сроку: by twelve.",
+     "en": "The bags stay up to the moment the taxi comes: until your taxi comes. Paying the bill is one act with a deadline: by twelve."
     },
     {
-     "text": "Yes, you can stay until two, but please pay the bill to twelve.",
+     "text": "Sure, leave them here until your taxi comes, but please pay the bill until twelve.",
+     "right": false,
+     "tag": "until-for-by",
+     "ru": "После please оплатить счёт — одно действие к сроку: by twelve. Until — для того, что длится, как сумки до такси.",
+     "en": "After please, paying the bill is one act with a deadline: by twelve. Until is for something that goes on, like the bags staying."
+    },
+    {
+     "text": "Sure, leave them here until your taxi comes, but please pay the bill to twelve.",
      "right": false,
      "tag": "to-for-by",
      "ru": "«Оплатить к двенадцати»: русское «к» подсказывает to. Но срок в английском — by twelve.",
@@ -907,8 +921,8 @@
      "text": "however I",
      "right": false,
      "tag": "although-with-however",
-     "ru": "Though уже связывает две части. However во второй части — второй союз, он лишний: I took.",
-     "en": "Though already joins the two parts. However in the second part is a second linker, and it is extra: I took."
+     "ru": "Though уже связывает две части. Слово however во второй части — второй союз, оно лишнее: I took.",
+     "en": "Though already joins the two parts. The word however in the second part is a second linker, and it is extra: I took."
     },
     {
      "text": "but I",
@@ -954,8 +968,8 @@
      "text": "however she",
      "right": false,
      "tag": "although-with-however",
-     "ru": "However после although — лишний второй союз, как русское «однако». Нужно she answered.",
-     "en": "However after although is an extra second linker, like Russian «однако». It must be she answered."
+     "ru": "Слово however после although — лишний второй союз, как русское «однако». Нужно she answered.",
+     "en": "The word however after although is an extra second linker, like Russian «однако». It must be she answered."
     }
    ],
    "translation_ru": null,
@@ -994,8 +1008,8 @@
      "text": "Even though it was snowing, however the kids played outside all day.",
      "right": false,
      "tag": "although-with-however",
-     "ru": "Два союза на одну мысль: even though и however. Хватает одного: the kids played.",
-     "en": "Two linkers for one idea: even though and however. One is enough: the kids played."
+     "ru": "Слово however в начале второй части повторяет even though: два союза на одну мысль. Хватает одного: the kids played.",
+     "en": "The word however at the start of the second part repeats even though. One linker is enough: the kids played."
     }
    ],
    "translation_ru": null,
@@ -1047,35 +1061,35 @@
    "interest": "chatting",
    "contrast": false,
    "sentence": "How's your week going?",
-   "full": "Not great. Even though it's only Wednesday, I'm already so tired.",
+   "full": "Not great. Though it's only Wednesday, I'm already so tired.",
    "options": [
     {
-     "text": "Not great. Even though it's only Wednesday, I'm already so tired.",
+     "text": "Not great. Though it's only Wednesday, I'm already so tired.",
      "right": true,
      "tag": null,
-     "ru": "Even though + целое предложение (it's only Wednesday), а вторая часть без but и however.",
-     "en": "Even though + a whole clause (it's only Wednesday), and the second part with no but or however."
+     "ru": "Though — то же «хотя» перед целым предложением (it's only Wednesday), а вторая часть без but и however.",
+     "en": "Though is «хотя» before a whole clause (it's only Wednesday), and the second part has no but and no however."
     },
     {
      "text": "Not great. Even it's only Wednesday, I'm already so tired.",
      "right": false,
      "tag": "even-without-though",
-     "ru": "Even it's only Wednesday — ошибка: одно even не связывает части, нужно even though.",
-     "en": "Even it's only Wednesday is a mistake: even alone does not join the parts. You need even though."
+     "ru": "Even it's only Wednesday — ошибка: одно even не связывает части. Нужно though или even though.",
+     "en": "Even it's only Wednesday is a mistake: even alone does not join the parts. You need though or even though."
     },
     {
-     "text": "Not great. Even though it's only Wednesday, but I'm already so tired.",
+     "text": "Not great. Though it's only Wednesday, but I'm already so tired.",
      "right": false,
      "tag": "although-with-but",
-     "ru": "Когда even though открывает предложение, вторая часть идёт без but: I'm already so tired.",
-     "en": "When even though opens the sentence, the second part has no but: I'm already so tired."
+     "ru": "Когда though открывает предложение, вторая часть идёт без but: I'm already so tired.",
+     "en": "When though opens the sentence, the second part has no but: I'm already so tired."
     },
     {
-     "text": "Not great. Even though it's only Wednesday, however I'm already so tired.",
+     "text": "Not great. Though it's only Wednesday, however I'm already so tired.",
      "right": false,
      "tag": "although-with-however",
-     "ru": "However здесь — второй союз после even though, как русское «однако». Он лишний.",
-     "en": "However here is a second linker after even though, like Russian «однако». It is extra."
+     "ru": "Слово however здесь — второй союз после though, как русское «однако». Оно лишнее.",
+     "en": "The word however here is a second linker after though, like Russian «однако». It is extra."
     }
    ],
    "translation_ru": null,
@@ -1087,35 +1101,35 @@
    "interest": "general",
    "contrast": false,
    "sentence": "Как сказать: «Хотя было воскресенье, сантехник пришёл меньше чем через час»?",
-   "full": "Even though it was Sunday, the plumber came within an hour.",
+   "full": "Although it was Sunday, the plumber came within an hour.",
    "options": [
     {
-     "text": "Even though it was Sunday, however the plumber came within an hour.",
+     "text": "Although it was Sunday, however the plumber came within an hour.",
      "right": false,
      "tag": "although-with-however",
-     "ru": "Когда even though открывает предложение, however во второй части не нужен: the plumber came.",
-     "en": "When even though opens the sentence, the second part needs no however: the plumber came."
+     "ru": "Когда although открывает предложение, however во второй части не нужен: the plumber came.",
+     "en": "When although opens the sentence, the second part needs no however: the plumber came."
     },
     {
-     "text": "Even though it was Sunday, the plumber came within an hour.",
+     "text": "Although it was Sunday, the plumber came within an hour.",
      "right": true,
      "tag": null,
-     "ru": "Even though it was Sunday — часть с «хотя», а вторая часть (the plumber came) — без союза.",
-     "en": "Even though it was Sunday is the «хотя» part; the second part, the plumber came, has no linker."
+     "ru": "Although it was Sunday — часть с «хотя», а вторая часть (the plumber came) — без союза.",
+     "en": "Although it was Sunday is the «хотя» part; the second part, the plumber came, has no linker."
     },
     {
-     "text": "Even though it was Sunday, but the plumber came within an hour.",
+     "text": "Although it was Sunday, but the plumber came within an hour.",
      "right": false,
      "tag": "although-with-but",
-     "ru": "But во второй части повторяет even though: два союза на одну мысль. Нужно просто the plumber came.",
-     "en": "But in the second part repeats even though: two linkers for one idea. It is just the plumber came."
+     "ru": "But в начале второй части повторяет although: два союза на одну мысль. Нужно просто the plumber came.",
+     "en": "But at the start of the second part repeats although: two linkers for one idea. It is just the plumber came."
     },
     {
      "text": "Even it was Sunday, the plumber came within an hour.",
      "right": false,
      "tag": "even-without-though",
-     "ru": "Even — «даже»: even on Sunday. Перед целым предложением it was Sunday нужно even though.",
-     "en": "Even means «даже», as in even on Sunday. Before a whole clause like it was Sunday, you need even though."
+     "ru": "Even — «даже»: even on Sunday. Перед целым предложением it was Sunday нужно although или even though.",
+     "en": "Even means «даже», as in even on Sunday. Before a whole clause like it was Sunday, you need although or even though."
     }
    ],
    "translation_ru": null,
@@ -1147,8 +1161,8 @@
      "text": "Great! Even though it was my first time, however we won.",
      "right": false,
      "tag": "although-with-however",
-     "ru": "However во второй части после even though — второй союз. Его не ставят: we won.",
-     "en": "However in the second part after even though is a second linker. Leave it out: we won."
+     "ru": "Слово however во второй части после even though — второй союз. Его не ставят: we won.",
+     "en": "The word however in the second part after even though is a second linker. Leave it out: we won."
     },
     {
      "text": "Great! Even though it was my first time, we won.",
@@ -1187,15 +1201,15 @@
      "text": "Even though it was almost midnight, but the doctor saw two more patients.",
      "right": false,
      "tag": "although-with-but",
-     "ru": "Even though и but в одном предложении — два союза на одну мысль. But убираем: the doctor saw.",
-     "en": "Even though and but in one sentence are two linkers for one idea. Drop but: the doctor saw."
+     "ru": "Even though уже открывает первую часть, и but во второй — второй союз на ту же мысль. But убираем: the doctor saw.",
+     "en": "Even though already opens the first part, so but in the second part is a second linker for the same idea. Drop but: the doctor saw."
     },
     {
      "text": "Even though it was almost midnight, however the doctor saw two more patients.",
      "right": false,
      "tag": "although-with-however",
-     "ru": "However после even though — как русское «однако» после «хотя». В английском он лишний.",
-     "en": "However after even though is like Russian «однако» after «хотя». In English it is extra."
+     "ru": "Слово however после even though — как русское «однако» после «хотя». В английском оно лишнее.",
+     "en": "The word however after even though is like Russian «однако» after «хотя». In English it is extra."
     }
    ],
    "translation_ru": null,
@@ -1207,35 +1221,35 @@
    "interest": "general",
    "contrast": false,
    "sentence": "Как сказать: «Хотя было ветрено, мы купались в море»?",
-   "full": "Even though it was windy, we swam in the sea.",
+   "full": "Although it was windy, we swam in the sea.",
    "options": [
     {
-     "text": "Even though it was windy, but we swam in the sea.",
+     "text": "Although it was windy, but we swam in the sea.",
      "right": false,
      "tag": "although-with-but",
-     "ru": "В «хотя…, но» but лишний: even though уже связал части. Правильно: we swam in the sea.",
-     "en": "In «хотя…, но» the but is extra: even though already joins the parts. It is we swam in the sea."
+     "ru": "В «хотя…, но» but лишний: although уже связал части. Правильно: we swam in the sea.",
+     "en": "In «хотя…, но» the but is extra: although already joins the parts. It is we swam in the sea."
     },
     {
-     "text": "Even though it was windy, we swam in the sea.",
+     "text": "Although it was windy, we swam in the sea.",
      "right": true,
      "tag": null,
-     "ru": "«Хотя было ветрено» — even though it was windy. Вторая часть, we swam, идёт без but и however.",
-     "en": "«Хотя было ветрено» is even though it was windy. The second part, we swam, has no but and no however."
+     "ru": "«Хотя было ветрено» — although it was windy. Вторая часть, we swam, идёт без but и however.",
+     "en": "«Хотя было ветрено» is although it was windy. The second part, we swam, has no but and no however."
     },
     {
-     "text": "Even though it was windy, however we swam in the sea.",
+     "text": "Although it was windy, however we swam in the sea.",
      "right": false,
      "tag": "although-with-however",
-     "ru": "Even though и however вместе — два союза. Оставь один even though: we swam.",
-     "en": "Even though and however together are two linkers. Keep only even though: we swam."
+     "ru": "Although уже открывает первую часть, и however в начале второй — второй союз. Нужно we swam.",
+     "en": "Although already opens the first part, and however at the start of the second is a second linker. It is we swam."
     },
     {
      "text": "Even it was windy, we swam in the sea.",
      "right": false,
      "tag": "even-without-though",
-     "ru": "Без though even значит только «даже». Чтобы связать две части, нужно even though it was windy.",
-     "en": "Without though, even only means «даже». To join the two parts, you need even though it was windy."
+     "ru": "Без though even значит только «даже». Чтобы связать две части, нужно although или even though.",
+     "en": "Without though, even only means «даже». To join the two parts, you need although or even though."
     }
    ],
    "translation_ru": null,
@@ -1253,8 +1267,8 @@
      "text": "Although I called him three times, but he didn't answer.",
      "right": false,
      "tag": "although-with-but",
-     "ru": "Although и but вместе — два союза, как в русском «хотя…, но». Оставь один: although или but.",
-     "en": "Although and but together are two linkers, as in Russian «хотя…, но». Keep one of them: although or but."
+     "ru": "Although в первой части и but в начале второй — два союза, как в «хотя…, но». Оставь один: although или but.",
+     "en": "Although in the first part and but opening the second are two linkers, as in «хотя…, но». Keep one of them: although or but."
     },
     {
      "text": "I called him three times, but he didn't answer.",
@@ -1326,8 +1340,8 @@
      "text": "Even though we lost the first match, however we won the next four.",
      "right": false,
      "tag": "although-with-however",
-     "ru": "However во второй части после even though — второй союз. Можно …, but we won или Even though…, we won.",
-     "en": "However in the second part after even though is a second linker. Say ..., but we won, or Even though ..., we won."
+     "ru": "Слово however во второй части после even though — второй союз. Можно …, but we won или Even though…, we won.",
+     "en": "The word however in the second part after even though is a second linker. Say ..., but we won, or Even though ..., we won."
     },
     {
      "text": "Although we lost the first match, but we won the next four.",
@@ -1389,11 +1403,11 @@
    "full": "It was amazing, even though it rained the whole time.",
    "options": [
     {
-     "text": "Even it rained the whole time, it was amazing.",
+     "text": "It was amazing, even it rained the whole time.",
      "right": false,
      "tag": "even-without-though",
-     "ru": "Even без though — «даже»: так две части не связать. Нужно Even though it rained the whole time.",
-     "en": "Even without though means «даже», and it cannot join two parts. You need Even though it rained the whole time."
+     "ru": "Even без though — «даже»: так две части не связать. Нужно even though it rained the whole time.",
+     "en": "Even without though means «даже», and it cannot join two parts. You need even though it rained the whole time."
     },
     {
      "text": "It was amazing, even though it rained the whole time.",
@@ -1458,8 +1472,8 @@
      "text": "Even though it was minus twenty, however we loved it.",
      "right": false,
      "tag": "although-with-however",
-     "ru": "Even though и however — два союза. После even though вторая часть идёт без however: we loved it.",
-     "en": "Even though and however are two linkers. After even though, the second part has no however: we loved it."
+     "ru": "После even though вторая часть не начинается с however: это второй союз. Нужно we loved it.",
+     "en": "After even though, the second part does not start with however: that is a second linker. It is we loved it."
     },
     {
      "text": "We loved it, even though it was minus twenty.",
@@ -1469,7 +1483,7 @@
      "en": "Even though in the second part is right: We loved it, even though it was minus twenty. One linker for two parts."
     },
     {
-     "text": "Even it was minus twenty, we loved it.",
+     "text": "We loved it, even it was minus twenty.",
      "right": false,
      "tag": "even-without-though",
      "ru": "Even it was minus twenty — ошибка: само по себе even — «даже». «Хотя» перед предложением — even though.",
@@ -1491,15 +1505,15 @@
      "text": "Although I was really nervous, however I think it went well.",
      "right": false,
      "tag": "although-with-however",
-     "ru": "However после although — как «однако» после «хотя». В английском хватает although: Although I was really nervous, I think…",
-     "en": "However after although is like «однако» after «хотя». English needs only although: Although I was really nervous, I think it went well."
+     "ru": "Слово however после although — как «однако» после «хотя». В английском хватает although: Although I was really nervous, I think…",
+     "en": "The word however after although is like «однако» after «хотя». English needs only although: Although I was really nervous, I think it went well."
     },
     {
      "text": "Although I was really nervous, but I think it went well.",
      "right": false,
      "tag": "although-with-but",
-     "ru": "По-русски «хотя я нервничал, но…» можно, а по-английски после части с although but не ставят.",
-     "en": "Russian can add «но», but after an although part English has no but: Although I was really nervous, I think it went well."
+     "ru": "По-русски можно сказать «хотя…, но…», а по-английски после части с although but не ставят.",
+     "en": "Russian can add «но», but after an although part, English has no but: Although I was really nervous, I think it went well."
     },
     {
      "text": "I think it went well, although I was really nervous.",
@@ -1564,11 +1578,11 @@
      "text": "Although it's almost two in the morning, but I'm in.",
      "right": false,
      "tag": "although-with-but",
-     "ru": "Although и but вместе — два союза на одну мысль. Хватает although: Although it's almost two, I'm in.",
-     "en": "Although and but together are two linkers for one idea. Although is enough: Although it's almost two, I'm in."
+     "ru": "С although в первой части вторая не начинается с but: это второй союз. Хватает although: Although it's almost two, I'm in.",
+     "en": "With although in the first part, but cannot open the second: that is a second linker. Although it's almost two, I'm in."
     },
     {
-     "text": "Even it's almost two in the morning, I'm in.",
+     "text": "I'm in, even it's almost two in the morning.",
      "right": false,
      "tag": "even-without-though",
      "ru": "Even — «даже», двух предложений он не связывает. «Хотя уже почти два ночи» — even though it's almost two.",
@@ -1587,7 +1601,7 @@
    "full": "The roads were completely empty, even though it was Friday evening.",
    "options": [
     {
-     "text": "Even it was Friday evening, the roads were completely empty.",
+     "text": "The roads were completely empty, even it was Friday evening.",
      "right": false,
      "tag": "even-without-though",
      "ru": "Even без though не связывает два предложения. «Хотя был вечер пятницы» — even though it was Friday evening.",
@@ -1634,7 +1648,7 @@
      "en": "After the although part, however is not needed: although it's my day off, I'm fixing a bug, with no second linker."
     },
     {
-     "text": "Yes, even it's my day off, I'm fixing a bug.",
+     "text": "Yes, I'm fixing a bug, even it's my day off.",
      "right": false,
      "tag": "even-without-though",
      "ru": "«Хотя у меня выходной» — even though it's my day off. Одно even так не работает: оно значит «даже».",
@@ -1670,8 +1684,8 @@
      "text": "Although the restaurant was expensive, but we celebrated Dad's birthday there.",
      "right": false,
      "tag": "although-with-but",
-     "ru": "Although и but на одну мысль — лишний союз. Нужно we celebrated без but.",
-     "en": "Although and but for one idea make one linker too many. It is we celebrated, with no but."
+     "ru": "Although уже открывает первую часть, и but в начале второй — лишний союз. Нужно we celebrated без but.",
+     "en": "Although already opens the first part, so but at the start of the second is a linker too many. It is we celebrated, with no but."
     }
    ],
    "translation_ru": null,
@@ -1689,8 +1703,8 @@
      "text": "Yes! Though it's a long way, but I'll be there by eight.",
      "right": false,
      "tag": "although-with-but",
-     "ru": "Though и but вместе — два союза. По-английски Though it's a long way, I'll be there.",
-     "en": "Though and but together are two linkers. English says Though it's a long way, I'll be there."
+     "ru": "Though уже открывает первую часть, и but в начале второй лишний. По-английски Though it's a long way, I'll be there.",
+     "en": "Though already opens the first part, so but at the start of the second is extra. English says Though it's a long way, I'll be there."
     },
     {
      "text": "Yes! Even it's a long way, I'll be there by eight.",
