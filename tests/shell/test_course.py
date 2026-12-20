@@ -1,4 +1,4 @@
-"""The course pack: the whole written map (the fixture's 26 live themes and the 137 new themes of A0 to B1) with its
+"""The course pack: the whole written map (the fixture's 26 live themes and the 180 new themes of A0 to B2) with its
 rule cards and writer's notes, and the rules that make a theme live and give the live map its prerequisites and tags.
 
 Every rule card and every theme's notes pass the store's own checks; each tag has one family and one true owner; the
@@ -89,10 +89,10 @@ def redundant(prerequisites: dict[str, tuple[str, ...]]) -> dict[str, list[str]]
     return found
 
 
-def test_the_pack_holds_the_26_and_the_137_new_themes_of_a0_to_b1_in_map_order():
-    assert len(PACK) == 163 and len(NEW) == 137
+def test_the_pack_holds_the_26_and_the_180_new_themes_of_a0_to_b2_in_map_order():
+    assert len(PACK) == 206 and len(NEW) == 180
     assert set(PACK) - set(NEW) == ONLY_26
-    assert {PACK[theme_id].level for theme_id in NEW} == {Level.A0, Level.A1, Level.A2, Level.B1}
+    assert {PACK[theme_id].level for theme_id in NEW} == {Level.A0, Level.A1, Level.A2, Level.B1, Level.B2}
     assert list(PACK) == [t.id for t in sorted(PACK.values(), key=lambda t: (t.level, t.order))]
     for theme_id, info in FIXTURE_INFO.items():
         assert PACK[theme_id].level == info.theme.level, theme_id  # a stored theme never changes its level

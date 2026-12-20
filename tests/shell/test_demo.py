@@ -111,6 +111,7 @@ SERIES_RULES: dict[str, SeriesRule] = {
     "stock5": SeriesRule(True, LIVE_STOCK, FIRST_STOCK_INTERESTS),
     "stock6": SeriesRule(True, LIVE_STOCK, FIRST_STOCK_INTERESTS),
     "stock7": SeriesRule(True, LIVE_STOCK, FIRST_STOCK_INTERESTS),
+    "stock8": SeriesRule(True, LIVE_STOCK, FIRST_STOCK_INTERESTS),
 }
 WHOLE_SERIES = {
     "stock2",
