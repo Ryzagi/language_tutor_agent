@@ -377,7 +377,7 @@ def test_the_command_lists_every_theme_in_map_order_marked_live_or_not():
     assert {theme_id for theme_id, mark in marks.items() if mark == "live"} == live_ids()
     assert lines[0].split()[:4] == ["a0-to-be", "A0", "1", "live"]
     assert lines[1].split()[:4] == ["a0-pronouns-it", "A0", "2", "live"]  # gone live with its first stock
-    assert lines[145].split()[:4] == ["b1-verb-prepositions", "B1", "146", "not-live"]
+    assert lines[147].split()[:4] == ["b1-arrive-in-at", "B1", "148", "not-live"]
 
 
 def test_the_pack_data_is_read_relative_to_the_module():
