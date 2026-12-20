@@ -205,8 +205,8 @@
      "text": "a shoe shop",
      "right": true,
      "tag": null,
-     "ru": "Shoe стоит перед shop и описывает его, как прилагательное, поэтому без -s. Магазин один, поэтому a: a shoe shop.",
-     "en": "Shoe stands before shop and describes it like an adjective, so it has no -s. It is one shop, so a comes first: a shoe shop."
+     "ru": "Shoe описывает shop и стоит перед ним, как прилагательное, и это слово остаётся без -s. Магазин один, поэтому a: a shoe shop.",
+     "en": "Shoe describes shop and stands before it like an adjective, and this word stays without -s. It is one shop, so a comes first: a shoe shop."
     }
    ],
    "translation_ru": null,
@@ -224,8 +224,8 @@
      "text": "the toy shop",
      "right": true,
      "tag": null,
-     "ru": "Toy описывает shop и стоит перед ним в единственном числе, как прилагательное. The: это тот самый магазин с роботом.",
-     "en": "Toy describes shop and stands before it in the singular, like an adjective. The: it is that shop with the robot."
+     "ru": "Toy описывает shop и стоит перед ним в единственном числе, как прилагательное. Это тот самый магазин с роботом, поэтому the: the toy shop.",
+     "en": "Toy describes shop and stands before it in the singular, like an adjective. It is that shop with the robot, so it takes the: the toy shop."
     },
     {
      "text": "the toys shop",
@@ -648,8 +648,8 @@
      "text": "the flower shop",
      "right": true,
      "tag": null,
-     "ru": "Flower описывает shop и стоит перед ним без -s. The: это тот самый магазин у метро.",
-     "en": "Flower describes shop and stands before it with no -s. The: it is that shop next to the metro."
+     "ru": "Flower описывает shop и стоит перед ним без -s. Это тот самый магазин у метро, поэтому the: the flower shop.",
+     "en": "Flower describes shop and stands before it with no -s. It is that shop next to the metro, so it takes the: the flower shop."
     }
    ],
    "translation_ru": null,
@@ -952,8 +952,8 @@
      "text": "of flying",
      "right": true,
      "tag": null,
-     "ru": "Afraid of — «боится»: перед тем, чего боятся, после afraid стоит of, а глагол после предлога идёт с -ing: of flying.",
-     "en": "Afraid takes of before what scares you, and a verb after the preposition takes -ing: of flying."
+     "ru": "Afraid of — «боится»: afraid of + существительное или -ing называет то, чего боятся. После of глагол идёт с -ing: afraid of flying.",
+     "en": "Afraid of + a noun or an -ing form names what scares you. After of, a verb takes -ing: afraid of flying."
     }
    ],
    "translation_ru": null,
@@ -971,8 +971,8 @@
      "text": "of passing",
      "right": true,
      "tag": null,
-     "ru": "Proud of — «горжусь»: перед тем, чем гордишься, после proud стоит of, а глагол после него с -ing: proud of passing.",
-     "en": "Proud takes of before what you are proud of, and a verb after of takes -ing: proud of passing."
+     "ru": "Proud of — «горжусь»: proud of + существительное или -ing называет то, чем гордишься. После of глагол идёт с -ing: proud of passing.",
+     "en": "Proud of + a noun or an -ing form names what you are proud of. After of, a verb takes -ing: proud of passing."
     },
     {
      "text": "of pass",
@@ -1011,8 +1011,8 @@
      "text": "of speaking",
      "right": true,
      "tag": null,
-     "ru": "Scared of — «боюсь»: перед тем, чего боишься, после scared стоит of, а глагол после предлога с -ing: scared of speaking.",
-     "en": "Scared takes of before what scares you, and the verb after the preposition takes -ing: scared of speaking."
+     "ru": "Scared of — «боюсь»: scared of + существительное или -ing называет то, чего боишься. После of глагол идёт с -ing: scared of speaking.",
+     "en": "Scared of + a noun or an -ing form names what scares you. After of, a verb takes -ing: scared of speaking."
     },
     {
      "text": "of speak",
@@ -1202,15 +1202,15 @@
      "text": "of the",
      "right": true,
      "tag": null,
-     "ru": "Scared of — «боится»: перед тем, чего боятся, после scared стоит of. А темноту здесь называют с the: scared of the dark.",
-     "en": "Scared takes of before what scares you. Here the dark (темнота) takes the: scared of the dark."
+     "ru": "Scared of — «боится»: scared of + существительное называет то, чего боятся. А темноту здесь называют с the: scared of the dark.",
+     "en": "Scared of + a noun names what scares you. Here the dark (темнота) takes the: scared of the dark."
     },
     {
      "text": "the",
      "right": false,
      "tag": "adjective-no-preposition",
-     "ru": "«Боится темноты» по-русски без предлога, но после scared перед тем, чего боятся, нужен of.",
-     "en": "Russian «боится темноты» has no preposition, but scared needs of before what scares you."
+     "ru": "«Боится темноты» по-русски без предлога, но перед существительным, которое называет то, чего боятся, после scared нужен of: scared of the dark.",
+     "en": "Russian «боится темноты» has no preposition, but before a noun that names what scares you, scared needs of: scared of the dark."
     },
     {
      "text": "of",
@@ -1276,7 +1276,7 @@
      "right": true,
      "tag": null,
      "ru": "Не злись на него: don't be angry with him. Боится пылесоса: afraid of, а пылесос в доме конкретный, поэтому the.",
-     "en": "Here: don't be angry with him. Afraid takes of before what scares him, and the: it is the vacuum cleaner in this house."
+     "en": "Here: don't be angry with him. Afraid of + a noun names what scares him, and the: it is the vacuum cleaner in this house."
     },
     {
      "text": "Don't be angry with him. He's just afraid of vacuum cleaner.",
@@ -1296,8 +1296,8 @@
      "text": "Don't be angry with him. He's just afraid the vacuum cleaner.",
      "right": false,
      "tag": "adjective-no-preposition",
-     "ru": "«Боится пылесоса» по-русски без предлога, но afraid перед тем, чего боятся, требует of.",
-     "en": "Russian «боится пылесоса» has no preposition, but afraid needs of before what scares you."
+     "ru": "«Боится пылесоса» по-русски без предлога, но перед существительным, которое называет то, чего боятся, после afraid нужен of.",
+     "en": "Russian «боится пылесоса» has no preposition, but before a noun that names what scares you, afraid needs of."
     }
    ],
    "translation_ru": null,
@@ -1330,7 +1330,7 @@
      "right": true,
      "tag": null,
      "ru": "Что плохо умеешь — bad at baking. Чем гордишься — proud of this cake.",
-     "en": "What you do badly takes bad at: bad at baking. What you are proud of takes proud of: proud of this cake."
+     "en": "What you do badly takes bad at: bad at baking. Proud of + a noun names what you are proud of: proud of this cake."
     }
    ],
    "translation_ru": null,
@@ -1454,15 +1454,15 @@
      "text": "Thank you! He's scared getting injections, so he was worried about it all week.",
      "right": false,
      "tag": "adjective-no-preposition",
-     "ru": "«Боится уколов» по-русски без предлога, но scared перед тем, чего боятся, требует of.",
-     "en": "Russian «боится уколов» has no preposition, but scared needs of before what scares you."
+     "ru": "«Боится уколов» по-русски без предлога, но перед -ing после scared нужен of: scared of getting injections.",
+     "en": "Russian «боится уколов» has no preposition, but scared needs of before an -ing form: scared of getting injections."
     },
     {
      "text": "Thank you! He's scared of getting injections, so he was worried about it all week.",
      "right": true,
      "tag": null,
      "ru": "Scared of + -ing — «боится»: после of глагол идёт с -ing, scared of getting injections.",
-     "en": "Scared of + -ing for what scares you. After of, the verb takes -ing: scared of getting injections."
+     "en": "Scared of + -ing names what scares him. After of, a verb takes -ing: scared of getting injections."
     }
    ],
    "translation_ru": null,
@@ -1521,7 +1521,7 @@
      "right": true,
      "tag": null,
      "ru": "Не очень люблю — not keen on healing. Боюсь — scared of + -ing: scared of making mistakes.",
-     "en": "Not liking something is not keen on healing. What scares you takes scared of + -ing: scared of making mistakes."
+     "en": "Not liking something is not keen on healing. Scared of + -ing names what scares you: scared of making mistakes."
     },
     {
      "text": "Yeah, I'm just not keen healing, and I'm scared of making mistakes.",
@@ -1627,7 +1627,7 @@
      "right": true,
      "tag": null,
      "ru": "Чем гордишься — proud of that game. Что плохо получается — bad at + -ing: bad at hitting.",
-     "en": "What you are proud of takes proud of: proud of that game. What you do badly takes bad at + -ing."
+     "en": "Proud of + a noun names what you are proud of: proud of that game. What you do badly takes bad at + -ing: bad at hitting."
     },
     {
      "text": "Thanks! I'm proud that game, but I'm still bad at hitting sleep darts.",
