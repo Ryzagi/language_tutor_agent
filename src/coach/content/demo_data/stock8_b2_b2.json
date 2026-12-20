@@ -139,8 +139,8 @@
      "text": "is renovating",
      "right": false,
      "tag": "object-first-active",
-     "ru": "Is renovating — активная форма: выходит, что ванная сама что-то ремонтирует. «Ванную ремонтируют» — это пассив: is being renovated.",
-     "en": "Is renovating is the active form: it says the bathroom renovates something. «Ванную ремонтируют» is passive: is being renovated."
+     "ru": "Is renovating — активная форма: выходит, что ванная сама что-то ремонтирует. «Ванную ремонтируют» по-английски передают пассивом: is being renovated.",
+     "en": "Is renovating is the active form: it says the bathroom renovates something. English puts «ванную ремонтируют» in the passive: is being renovated."
     },
     {
      "text": "is been renovated",
@@ -443,8 +443,8 @@
      "text": "Sorry, your room is cleaning right now. Please wait half an hour.",
      "right": false,
      "tag": "object-first-active",
-     "ru": "Is cleaning — активная форма: выходит, что номер сам что-то убирает. В «номер убирают» он стоит первым, но это пассив: is being cleaned.",
-     "en": "Is cleaning is the active form: it says the room cleans something. In «номер убирают» the room comes first, but it is passive: is being cleaned."
+     "ru": "Is cleaning — активная форма: выходит, что номер сам что-то убирает. В «номер убирают» он стоит первым, но убирают его люди: по-английски это is being cleaned.",
+     "en": "Is cleaning is the active form: it says the room cleans something. In «номер убирают» the room comes first, but people clean it: English says is being cleaned."
     },
     {
      "text": "Sorry, your room is being cleaned right now. Please wait half an hour.",
@@ -530,8 +530,8 @@
      "text": "No, it has been fixed, and the update will be released tonight.",
      "right": true,
      "tag": null,
-     "ru": "Баг уже исправлен — результат сейчас: has been fixed. Обновление выйдет позже: will be released. Оба подлежащих — предметы, поэтому пассив.",
-     "en": "The bug is fixed now: has been fixed. The update comes later: will be released. Both subjects are things, so both verbs are passive."
+     "ru": "Баг уже исправлен — результат сейчас: has been fixed. Обновление выйдет позже: will be released. Ни баг, ни обновление сами ничего не делают, поэтому оба глагола в пассиве.",
+     "en": "The bug is fixed now: has been fixed. The update comes out later: will be released. The bug and the update do nothing themselves, so both verbs are passive."
     }
    ],
    "translation_ru": null,
@@ -662,7 +662,7 @@
      "text": "Has the report for the client been written yet?",
      "right": true,
      "tag": null,
-     "ru": "Спрашиваешь о результате к сейчас. Подлежащее — отчёт: has + отчёт + been + третья форма.",
+     "ru": "Вопрос о результате к настоящему моменту. Подлежащее — отчёт: has + отчёт + been + третья форма.",
      "en": "You ask about a result now. The report is the subject: has + the report + been + past participle, been written."
     },
     {
@@ -829,8 +829,8 @@
      "text": "I'm afraid it can't be done today. Come back tomorrow at noon.",
      "right": true,
      "tag": null,
-     "ru": "«Сделать нельзя» о работе — пассив: can't be + третья форма. It здесь — сама работа, а не тот, кто её делает.",
-     "en": "«Сделать нельзя» about a job is passive: can't be + past participle. It is the job itself, not the person who does it."
+     "ru": "It здесь — сама работа, а не тот, кто её делает, поэтому «сделать нельзя» по-английски передают пассивом: can't be + третья форма.",
+     "en": "Here it is the job itself, not the person who does it, so English says «сделать нельзя» with the passive: can't be + past participle."
     },
     {
      "text": "I'm afraid it can't to be done today. Come back tomorrow at noon.",
@@ -902,8 +902,8 @@
      "text": "I was said",
      "right": false,
      "tag": "was-said-for-was-told",
-     "ru": "Say не берёт слушателя без to (said me — ошибка), поэтому «I was said that» не говорят. Со слушателем — tell: I was told.",
-     "en": "Say takes no listener without to (said me is wrong), so I was said that is not English. With a listener, use tell: I was told."
+     "ru": "Say не берёт слушателя без to (said me — ошибка), поэтому «I was said that» не говорят. «Мне сказали» — I was told.",
+     "en": "Say takes no listener without to (said me is wrong), so I was said that is not English. «Мне сказали» is I was told."
     }
    ],
    "translation_ru": null,
@@ -1017,28 +1017,28 @@
   },
   {
    "theme": "b2-passive-two-objects",
-   "kind": "fill_gap",
+   "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Guess what? ___ twice this month by mistake! Should I tell my boss?",
-   "full": "Guess what? I was paid twice this month by mistake! Should I tell my boss?",
+   "sentence": "You sound happy! What happened?",
+   "full": "I was paid twice this month by mistake! Should I tell my boss?",
    "options": [
     {
-     "text": "I was pay",
+     "text": "I was pay twice this month by mistake! Should I tell my boss?",
      "right": false,
      "tag": "passive-base-form",
      "ru": "Pay — базовая форма. После was нужна третья форма: paid.",
      "en": "Pay is the base form. After was, the passive takes the past participle: paid."
     },
     {
-     "text": "Me was paid",
+     "text": "Me was paid twice this month by mistake! Should I tell my boss?",
      "right": false,
      "tag": "me-for-i",
      "ru": "Подлежащее — I: me перед was не ставят, хотя по-русски «мне заплатили». Нужно I was paid.",
      "en": "The subject is I: me does not go before was, though the Russian says «мне заплатили». It must be I was paid."
     },
     {
-     "text": "I was paid",
+     "text": "I was paid twice this month by mistake! Should I tell my boss?",
      "right": true,
      "tag": null,
      "ru": "«Мне заплатили дважды»: с pay человек может быть подлежащим пассива — I was paid twice.",
@@ -1100,8 +1100,8 @@
      "text": "I was told",
      "right": true,
      "tag": null,
-     "ru": "Со слушателем английский берёт tell, и в пассиве слушатель может быть подлежащим: I was told the clinic would call.",
-     "en": "With a listener, English uses tell, and in the passive the listener can be the subject: I was told the clinic would call."
+     "ru": "Tell берёт слушателя сразу после себя (told me), поэтому в пассиве слушатель может быть подлежащим: I was told the clinic would call.",
+     "en": "Tell takes the listener straight after it (told me), so in the passive the listener can be the subject: I was told the clinic would call."
     },
     {
      "text": "Me was told",
@@ -1123,32 +1123,32 @@
   },
   {
    "theme": "b2-passive-two-objects",
-   "kind": "fill_gap",
+   "kind": "pick_reply",
    "interest": "tech",
    "contrast": false,
-   "sentence": "Sorry for the delay. ___ access to the server only this morning.",
-   "full": "Sorry for the delay. I was given access to the server only this morning.",
+   "sentence": "Do you have a work laptop yet?",
+   "full": "Not yet, but I'll be given one on Monday.",
    "options": [
     {
-     "text": "Me was given",
-     "right": false,
-     "tag": "me-for-i",
-     "ru": "Me перед was подлежащим не ставят. «Мне дали доступ» — I was given access.",
-     "en": "Me does not stand before was as the subject. «Мне дали доступ» is I was given access."
-    },
-    {
-     "text": "I was gave",
+     "text": "Not yet, but I'll be gave one on Monday.",
      "right": false,
      "tag": "passive-past-simple-form",
-     "ru": "Gave — вторая форма give, она для Past Simple. После was — третья: given.",
-     "en": "Gave is for the past simple. After was, use the past participle: given."
+     "ru": "Gave — вторая форма give, для Past Simple. После be нужна третья: given.",
+     "en": "Gave is the past simple of give. After be, you need the past participle: given."
     },
     {
-     "text": "I was given",
+     "text": "Not yet, but I'll be given one on Monday.",
      "right": true,
      "tag": null,
-     "ru": "«Мне дали доступ»: с give человек может быть подлежащим пассива — I was given access.",
-     "en": "With give, the person can be the subject of the passive: I was given access."
+     "ru": "С give человек может быть подлежащим пассива и в будущем: I'll be given one. После be — третья форма: given.",
+     "en": "With give, the person can be the subject of the passive in the future too: I'll be given one. After be comes the past participle."
+    },
+    {
+     "text": "Not yet, but I'll be give one on Monday.",
+     "right": false,
+     "tag": "passive-base-form",
+     "ru": "Give — базовая форма. После be в пассиве нужна третья форма: given.",
+     "en": "Give is the base form. After be, the passive needs the past participle: given."
     }
    ],
    "translation_ru": null,
@@ -1192,29 +1192,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": true,
-   "sentence": "We ___ that the school trip was free, but now they want money for the bus.",
-   "full": "We were told that the school trip was free, but now they want money for the bus.",
+   "sentence": "___ that the concert was sold out. Then my friend found two tickets online!",
+   "full": "I was told that the concert was sold out. Then my friend found two tickets online!",
    "options": [
     {
-     "text": "were said",
+     "text": "I was said",
      "right": false,
      "tag": "was-said-for-was-told",
-     "ru": "Say не ставят со слушателем без to, поэтому «we were said that» не говорят. «Нам сказали» — we were told.",
-     "en": "Say does not take a listener without to, so we were said that is not English. «Нам сказали» is we were told."
+     "ru": "Say не ставит слушателя сразу после себя (said me — ошибка), поэтому «I was said that» не говорят. Нужно I was told.",
+     "en": "Say never has the listener straight after it (said me is wrong), so I was said that is not English. It must be I was told."
     },
     {
-     "text": "were tell",
+     "text": "Me was told",
      "right": false,
-     "tag": "passive-base-form",
-     "ru": "Tell — базовая форма. После were нужна третья форма: told.",
-     "en": "Tell is the base form. After were, you need the past participle: told."
+     "tag": "me-for-i",
+     "ru": "Перед was подлежащее — I, а не me. «Мне сказали» начинается с «мне», но по-английски — I was told.",
+     "en": "Before was, the subject is I, not me. «Мне сказали» starts with «мне», but in English it is I was told."
     },
     {
-     "text": "were told",
+     "text": "I was told",
      "right": true,
      "tag": null,
-     "ru": "«Нам сказали, что...»: со слушателем — tell, а в пассиве слушатель может быть подлежащим: we were told.",
-     "en": "With a listener, English uses tell, and in the passive the listener can be the subject: we were told."
+     "ru": "Tell берёт слушателя сразу после себя (told me), поэтому в пассиве слушатель может быть подлежащим: I was told that.",
+     "en": "Tell takes the listener straight after it (told me), so in the passive the listener can be the subject: I was told that."
     }
    ],
    "translation_ru": null,
@@ -1232,7 +1232,7 @@
      "text": "was given",
      "right": true,
      "tag": null,
-     "ru": "«Каждому из нас дали скин»: с give человек может быть подлежащим. Each of us — одно лицо, после was — given.",
+     "ru": "«Каждому из нас дали скин»: с give человек может быть подлежащим. Each of us — единственное число, поэтому was, а после него — given.",
      "en": "With give, the person can be the subject: each of us was given a skin. Each of us takes was, then the past participle."
     },
     {
@@ -1265,8 +1265,8 @@
      "text": "were told",
      "right": true,
      "tag": null,
-     "ru": "Родителям сказали: со слушателями английский берёт tell, а в пассиве они могут быть подлежащим — my parents were told.",
-     "en": "With listeners, English uses tell, and in the passive they can be the subject: my parents were told."
+     "ru": "Родителям сказали: tell берёт слушателей сразу после себя (told them), поэтому в пассиве они могут быть подлежащим: my parents were told.",
+     "en": "Tell takes the listeners straight after it (told them), so in the passive they can be the subject: my parents were told."
     },
     {
      "text": "were tell",
@@ -1371,8 +1371,8 @@
      "text": "Sorry! I was said that the internet would be off until midnight.",
      "right": false,
      "tag": "was-said-for-was-told",
-     "ru": "Say не берёт слушателя без to, поэтому «I was said that» не говорят. Со слушателем — tell: I was told.",
-     "en": "Say takes no listener without to, so I was said that is not English. With a listener, use tell: I was told."
+     "ru": "Say не берёт слушателя без to, поэтому «I was said that» не говорят. Tell берёт его сразу после себя: I was told.",
+     "en": "Say takes no listener without to, so I was said that is not English. Tell takes the listener straight after it: I was told."
     },
     {
      "text": "Sorry! Me was told that the internet would be off until midnight.",
@@ -1385,8 +1385,8 @@
      "text": "Sorry! I was told that the internet would be off until midnight.",
      "right": true,
      "tag": null,
-     "ru": "«Мне сказали, что...»: со слушателем — tell, и в пассиве слушатель может быть подлежащим: I was told that.",
-     "en": "With a listener, English uses tell, and in the passive the listener can be the subject: I was told that."
+     "ru": "«Мне сказали, что...»: tell берёт слушателя сразу после себя (told me), поэтому в пассиве он может быть подлежащим: I was told that.",
+     "en": "Tell takes the listener straight after it (told me), so in the passive the listener can be the subject: I was told that."
     }
    ],
    "translation_ru": null,
@@ -1453,13 +1453,6 @@
      "tag": null,
      "ru": "С tell слушатель может быть подлежащим: we were told. С explain — нет: подлежащее — причина, а слушатель идёт после to.",
      "en": "With tell, the listener can be the subject: we were told. With explain, only the thing can: the reason was explained to us."
-    },
-    {
-     "text": "We were told the flight was cancelled, but the reason was never explained us.",
-     "right": false,
-     "tag": "listener-without-to",
-     "ru": "После explained слушателю нужен to: explained to us. В русском «объяснили нам» предлога нет, а в английском он нужен.",
-     "en": "After explained, the listener needs to: explained to us. Russian «объяснили нам» has no preposition, but English needs one."
     }
    ],
    "translation_ru": null,
@@ -1474,6 +1467,13 @@
    "full": "Don't worry, everything will be explained to you in your first week.",
    "options": [
     {
+     "text": "Don't worry, everything will be explain to you in your first week.",
+     "right": false,
+     "tag": "passive-base-form",
+     "ru": "Explain — базовая форма. После be в пассиве нужна третья форма: will be explained to you.",
+     "en": "Explain is the base form. After be, the passive needs the past participle: will be explained to you."
+    },
+    {
      "text": "Don't worry, you will be explained everything in your first week.",
      "right": false,
      "tag": "explained-person-subject",
@@ -1485,7 +1485,7 @@
      "right": false,
      "tag": "listener-without-to",
      "ru": "Без to слушатель после explained стоять не может: explained to you. Русское «объяснят тебе» без предлога сбивает.",
-     "en": "The listener cannot follow explained without to: explained to you. Russian «объяснят тебе» has no preposition, which misleads."
+     "en": "The listener cannot follow explained without to: explained to you. Russian «объяснят тебе» has no preposition, and that misleads."
     },
     {
      "text": "Don't worry, everything will be explained to you in your first week.",
@@ -1526,6 +1526,13 @@
      "tag": "explained-person-subject",
      "ru": "Как «we were told», здесь не построишь: explain не делает слушателя подлежащим. Подлежащее — график: the schedule ... explained to the nurses.",
      "en": "This cannot be built like we were told: explain does not make the listener the subject. The schedule is the subject: explained to the nurses."
+    },
+    {
+     "text": "The new shift schedule has already been explain to all the nurses.",
+     "right": false,
+     "tag": "passive-base-form",
+     "ru": "Explain — базовая форма. После been нужна третья форма: has already been explained.",
+     "en": "Explain is the base form. After been, you need the past participle: has already been explained."
     }
    ],
    "translation_ru": null,
@@ -1552,13 +1559,6 @@
      "tag": "was-said-for-was-told",
      "ru": "Во второй части слушатель стоит подлежащим при said, а say слушателя без to не берёт. «Нам не сказали» — we weren't told.",
      "en": "In the second part, the listener is the subject of said, but say takes no listener without to. «Нам не сказали» is we weren't told."
-    },
-    {
-     "text": "We were described the flat as quiet, but we weren't told it was above a bar.",
-     "right": false,
-     "tag": "explained-person-subject",
-     "ru": "Describe не делает слушателя подлежащим, в отличие от tell. «Квартиру нам описали» — the flat was described to us.",
-     "en": "Describe cannot make the listener the subject, unlike tell. «Квартиру нам описали» is the flat was described to us."
     },
     {
      "text": "The flat was described to us as quiet, but we weren't told it was above a bar.",
@@ -1599,13 +1599,6 @@
      "tag": "me-for-i",
      "ru": "В первой части me стоит подлежащим перед was, а нужно I. «Мне прислали» — I was sent.",
      "en": "The first part has me as the subject before was, where English needs I. «Мне прислали» is I was sent."
-    },
-    {
-     "text": "I was sent the logs, and a quicker fix was suggested me.",
-     "right": false,
-     "tag": "listener-without-to",
-     "ru": "После suggested человеку нужен to: suggested to me. «Предложили мне» по-русски без предлога, но в английском to нужен.",
-     "en": "After suggested, the person needs to: suggested to me. Russian «предложили мне» has no preposition, but English needs to."
     }
    ],
    "translation_ru": null,
@@ -1627,18 +1620,11 @@
      "en": "In the second part, gave is a past simple form. After were, give takes its past participle: given."
     },
     {
-     "text": "Before the hike, we were explained the route, and we were given a map.",
-     "right": false,
-     "tag": "explained-person-subject",
-     "ru": "Explain не работает как give: слушатель не бывает его подлежащим. Нужно the route was explained to us.",
-     "en": "Explain does not work like give: its listener cannot be the subject. It must be the route was explained to us."
-    },
-    {
      "text": "Before the hike, the route was explained us, and we were given a map.",
      "right": false,
      "tag": "listener-without-to",
      "ru": "Без to слушатель после explained не стоит: explained to us. Русское «объяснили нам» без предлога сбивает.",
-     "en": "The listener cannot follow explained without to: explained to us. Russian «объяснили нам» has no preposition, which misleads."
+     "en": "The listener cannot follow explained without to: explained to us. Russian «объяснили нам» has no preposition, and that misleads."
     },
     {
      "text": "Before the hike, the route was explained to us, and we were given a map.",
@@ -1665,6 +1651,13 @@
      "tag": "explained-person-subject",
      "ru": "«Нам сказали, что» — we were told that, но с explain так нельзя: слушатель не бывает подлежащим. Нужно it was explained to us that.",
      "en": "We were told that is right, but explain does not work that way: its listener cannot be the subject. It must be it was explained to us that."
+    },
+    {
+     "text": "It was explain to us that the exam would be in June, not May.",
+     "right": false,
+     "tag": "passive-base-form",
+     "ru": "Explain — базовая форма. После was нужна третья форма: it was explained to us.",
+     "en": "Explain is the base form. After was, the passive needs the past participle: it was explained to us."
     },
     {
      "text": "It was explained to us that the exam would be in June, not May.",
@@ -1718,7 +1711,7 @@
      "right": false,
      "tag": "listener-without-to",
      "ru": "После explained перед слушателем нужен to: explained to me. Русское «объяснили мне» без предлога сбивает.",
-     "en": "After explained, the listener needs to before it: explained to me. Russian «объяснили мне» has no preposition, which misleads."
+     "en": "After explained, the listener needs to before it: explained to me. Russian «объяснили мне» has no preposition, and that misleads."
     }
    ],
    "translation_ru": null,
