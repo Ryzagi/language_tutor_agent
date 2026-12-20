@@ -118,8 +118,8 @@
      "text": "a five-star",
      "right": true,
      "tag": null,
-     "ru": "Five-star стоит перед hotel и описывает его, поэтому star без -s. Отель один, поэтому a.",
-     "en": "Five-star stands before hotel and describes it, so star has no -s. It is one hotel, so a."
+     "ru": "Five-star стоит перед hotel и описывает его, поэтому star без -s. Отель один, поэтому a: a five-star hotel.",
+     "en": "Five-star stands before hotel and describes it, so star has no -s. It is one hotel, so a comes first: a five-star hotel."
     },
     {
      "text": "five-star",
@@ -198,15 +198,15 @@
      "text": "a shoes shop",
      "right": false,
      "tag": "plural-describer",
-     "ru": "Обуви там много, но слово-описание перед shop стоит в единственном числе: a shoe shop.",
-     "en": "The shop sells many shoes, but the describing noun before shop is singular: a shoe shop."
+     "ru": "Обуви там много, но shoe в описании перед shop остаётся в единственном числе: a shoe shop.",
+     "en": "The shop sells many shoes, but shoe stays singular as a describer before shop: a shoe shop."
     },
     {
      "text": "a shoe shop",
      "right": true,
      "tag": null,
-     "ru": "Shoe стоит перед shop и описывает его, как прилагательное, поэтому без -s. Магазин один, поэтому a.",
-     "en": "Shoe stands before shop and describes it like an adjective, so it has no -s. It is one shop, so a."
+     "ru": "Shoe стоит перед shop и описывает его, как прилагательное, поэтому без -s. Магазин один, поэтому a: a shoe shop.",
+     "en": "Shoe stands before shop and describes it like an adjective, so it has no -s. It is one shop, so a comes first: a shoe shop."
     }
    ],
    "translation_ru": null,
@@ -231,8 +231,8 @@
      "text": "the toys shop",
      "right": false,
      "tag": "plural-describer",
-     "ru": "Игрушек в магазине много, но слово перед shop стоит без -s: the toy shop.",
-     "en": "The shop has lots of toys, but the noun before shop takes no -s: the toy shop."
+     "ru": "Игрушек в магазине много, но toy в описании перед shop остаётся без -s: the toy shop.",
+     "en": "The shop has lots of toys, but toy stays without -s as a describer before shop: the toy shop."
     },
     {
      "text": "the shop of toys",
@@ -271,8 +271,8 @@
      "text": "a bus stop",
      "right": true,
      "tag": null,
-     "ru": "Bus описывает stop и стоит перед ним: a bus stop. Остановка одна, о ней говорят впервые, поэтому a.",
-     "en": "Bus describes stop and stands before it: a bus stop. It is one stop, new to the listener, so a."
+     "ru": "Bus описывает stop и стоит перед ним. Остановка одна, о ней говорят впервые, поэтому a: a bus stop.",
+     "en": "Bus describes stop and stands before it. It is one stop, new to the listener, so a comes first: a bus stop."
     }
    ],
    "translation_ru": null,
@@ -337,8 +337,8 @@
      "text": "Yes, I'm looking for a birthday present for my ten-year-old niece.",
      "right": true,
      "tag": null,
-     "ru": "Birthday описывает present: a birthday present, подарок один. Перед niece возраст без -s: ten-year-old.",
-     "en": "Birthday describes present: a birthday present, one gift. Before niece, the age has no -s: ten-year-old."
+     "ru": "Birthday описывает present: a birthday present, подарок один. Перед niece возраст без -s: my ten-year-old niece.",
+     "en": "Birthday describes present: a birthday present, one gift. Before niece, the age has no -s: my ten-year-old niece."
     }
    ],
    "translation_ru": null,
@@ -370,8 +370,8 @@
      "text": "Let's meet at the tram stop. It's a five-minute ride to the stadium from there.",
      "right": true,
      "tag": null,
-     "ru": "Tram описывает stop и стоит перед ним: the tram stop. Перед ride — a five-minute, без -s.",
-     "en": "Tram describes stop and stands before it: the tram stop. Before ride: a five-minute, with no -s."
+     "ru": "Tram описывает stop и стоит перед ним: the tram stop. Перед ride слово minute без -s: a five-minute ride.",
+     "en": "Tram describes stop and stands before it: the tram stop. Before ride, minute has no -s: a five-minute ride."
     },
     {
      "text": "Let's meet at the stop of the tram. It's a five-minute ride to the stadium from there.",
@@ -396,15 +396,15 @@
      "text": "He's an engineer at a cars factory just outside the city.",
      "right": false,
      "tag": "plural-describer",
-     "ru": "Завод делает много машин, но слово перед factory стоит без -s: a car factory.",
-     "en": "The factory makes many cars, but the noun before factory takes no -s: a car factory."
+     "ru": "Завод делает много машин, но car в описании перед factory остаётся без -s: a car factory.",
+     "en": "The factory makes many cars, but car stays without -s as a describer before factory: a car factory."
     },
     {
      "text": "He's an engineer at a car factory just outside the city.",
      "right": true,
      "tag": null,
-     "ru": "Car описывает factory и стоит перед ним в единственном числе: a car factory. Завод один, поэтому a.",
-     "en": "Car describes factory and stands before it in the singular: a car factory. It is one factory, so a."
+     "ru": "Car описывает factory и стоит перед ним в единственном числе. Завод один, поэтому a: a car factory.",
+     "en": "Car describes factory and stands before it in the singular. It is one factory, so a comes first: a car factory."
     },
     {
      "text": "He's an engineer at car factory just outside the city.",
@@ -430,7 +430,7 @@
      "right": false,
      "tag": "plural-describer",
      "ru": "После thirty хочется days, но перед существительным число и слово становятся описанием, и -s пропадает: a thirty-day trial.",
-     "en": "After thirty you may want days, but before a noun the number and the word become a describer, and the -s goes: a thirty-day trial."
+     "en": "After thirty, you may want days, but before a noun, the number and the word become one describer with no -s: a thirty-day free trial."
     },
     {
      "text": "thirty-day",
@@ -476,8 +476,8 @@
      "text": "Get a passwords manager. It will remember all your passwords for you.",
      "right": false,
      "tag": "plural-describer",
-     "ru": "«Менеджер паролей» тянет к passwords, но слово-описание перед manager стоит в единственном числе.",
-     "en": "Russian «менеджер паролей» pulls toward passwords, but the describing noun before manager is singular."
+     "ru": "«Менеджер паролей» тянет к passwords, но password в описании перед manager остаётся в единственном числе: a password manager.",
+     "en": "Russian «менеджер паролей» pulls toward passwords, but password stays singular as a describer: a password manager."
     }
    ],
    "translation_ru": null,
@@ -601,8 +601,8 @@
      "text": "Yes! I got a job offer, and the interview was just a fifteen-minute chat.",
      "right": true,
      "tag": null,
-     "ru": "Job offer — одно предложение о работе, поэтому a. Перед chat — a fifteen-minute, без -s.",
-     "en": "Job offer is one offer, so it takes a. Before chat: a fifteen-minute, with no -s."
+     "ru": "Job offer — одно предложение о работе, поэтому a. Перед chat слово minute без -s: a fifteen-minute chat.",
+     "en": "Job offer is one offer, so it takes a. Before chat, minute has no -s: a fifteen-minute chat."
     },
     {
      "text": "Yes! I got a job offer, and the interview was just a fifteen-minutes chat.",
@@ -641,8 +641,8 @@
      "text": "the flowers shop",
      "right": false,
      "tag": "plural-describer",
-     "ru": "Цветов там много, но слово-описание перед shop стоит в единственном числе: flower, а не flowers.",
-     "en": "There are lots of flowers there, but the describing noun before shop is singular: flower, not flowers."
+     "ru": "Цветов там много, но flower в описании перед shop остаётся в единственном числе: the flower shop.",
+     "en": "There are lots of flowers there, but flower stays singular as a describer before shop: the flower shop."
     },
     {
      "text": "the flower shop",
@@ -754,8 +754,8 @@
      "text": "Yes! I sent you a friend request after the game.",
      "right": true,
      "tag": null,
-     "ru": "Friend описывает request и стоит перед ним без -s: a friend request. Заявка одна, поэтому a.",
-     "en": "Friend describes request and stands before it with no -s: a friend request. It is one request, so a."
+     "ru": "Friend описывает request и стоит перед ним без -s. Заявка одна, поэтому a: a friend request.",
+     "en": "Friend describes request and stands before it with no -s. It is one request, so a comes first: a friend request."
     }
    ],
    "translation_ru": null,
@@ -839,15 +839,15 @@
      "text": "in drawing",
      "right": false,
      "tag": "adjective-in-from-v",
-     "ru": "«Хорошо в рисовании» тянет к in, но перед занятием good требует at: good at drawing.",
-     "en": "Russian «хороша в рисовании» pulls toward in, but before an activity good takes at: good at drawing."
+     "ru": "«Хороша в рисовании» тянет к in, но о том, что человек хорошо умеет, говорят good at: good at drawing.",
+     "en": "Russian «хороша в рисовании» pulls toward in, but for what a person does well, English says good at: good at drawing."
     },
     {
      "text": "at drawing",
      "right": true,
      "tag": null,
-     "ru": "Good at — «хорошо умеет»: после good перед занятием стоит at, а глагол после предлога идёт с -ing.",
-     "en": "Good at means you do something well: before an activity good takes at, and a verb after the preposition takes -ing."
+     "ru": "Good at — «хорошо умеет»: о том, что человек хорошо умеет, говорят good at, а глагол после предлога идёт с -ing: good at drawing.",
+     "en": "Good at names what a person does well, and a verb after the preposition takes -ing: good at drawing."
     },
     {
      "text": "at draw",
@@ -879,15 +879,15 @@
      "text": "in remembering",
      "right": false,
      "tag": "adjective-in-from-v",
-     "ru": "Bad in — калька с «слаб в чём-то», но перед занятием bad требует at, как и good: bad at remembering.",
-     "en": "Bad in copies Russian «слаб в чём-то», but before an activity bad takes at, like good: bad at remembering."
+     "ru": "Bad in — калька с «слаб в чём-то», но о том, что получается плохо, говорят bad at: bad at remembering names.",
+     "en": "Bad in copies Russian «слаб в чём-то», but for what you do badly, English says bad at: bad at remembering names."
     },
     {
      "text": "at remembering",
      "right": true,
      "tag": null,
-     "ru": "Bad at — «плохо умею»: перед занятием bad требует at, а после предлога глагол с -ing: at remembering.",
-     "en": "Bad at means you do something badly: before an activity bad takes at, and after it the verb takes -ing."
+     "ru": "Bad at — «плохо умею»: о том, что получается плохо, говорят bad at, а после предлога глагол с -ing: bad at remembering names.",
+     "en": "Bad at names what you do badly, and after the preposition the verb takes -ing: bad at remembering names."
     }
    ],
    "translation_ru": null,
@@ -952,7 +952,7 @@
      "text": "of flying",
      "right": true,
      "tag": null,
-     "ru": "Afraid of — «боится»: после afraid стоит of, а глагол после предлога идёт с -ing: of flying.",
+     "ru": "Afraid of — «боится»: перед тем, чего боятся, после afraid стоит of, а глагол после предлога идёт с -ing: of flying.",
      "en": "Afraid takes of before what scares you, and a verb after the preposition takes -ing: of flying."
     }
    ],
@@ -971,7 +971,7 @@
      "text": "of passing",
      "right": true,
      "tag": null,
-     "ru": "Proud of — «горжусь»: после proud стоит of, а глагол после него с -ing: proud of passing.",
+     "ru": "Proud of — «горжусь»: перед тем, чем гордишься, после proud стоит of, а глагол после него с -ing: proud of passing.",
      "en": "Proud takes of before what you are proud of, and a verb after of takes -ing: proud of passing."
     },
     {
@@ -1011,7 +1011,7 @@
      "text": "of speaking",
      "right": true,
      "tag": null,
-     "ru": "Scared of — «боюсь»: после scared стоит of, а глагол после предлога с -ing: scared of speaking.",
+     "ru": "Scared of — «боюсь»: перед тем, чего боишься, после scared стоит of, а глагол после предлога с -ing: scared of speaking.",
      "en": "Scared takes of before what scares you, and the verb after the preposition takes -ing: scared of speaking."
     },
     {
@@ -1136,8 +1136,8 @@
      "text": "for the",
      "right": true,
      "tag": null,
-     "ru": "Опоздать на встречу — late for. The: это встреча, о которой знают все.",
-     "en": "Late for an event: late for the meeting. The: everyone knows which meeting."
+     "ru": "Здесь после late перед встречей стоит for, а the показывает, что все знают, о какой встрече речь: late for the meeting.",
+     "en": "Here late takes for before the meeting, and the shows that everyone knows which meeting: late for the meeting."
     },
     {
      "text": "for",
@@ -1150,8 +1150,8 @@
      "text": "on the",
      "right": false,
      "tag": "adjective-on-from-na",
-     "ru": "«Опоздал на встречу» тянет к on, но после late перед событием стоит for: late for the meeting.",
-     "en": "Russian «опоздал на встречу» pulls toward on, but late takes for before an event: late for the meeting."
+     "ru": "«Опоздал на встречу» тянет к on, но late on the meeting по-английски не говорят: late for the meeting.",
+     "en": "Russian «опоздал на встречу» pulls toward on, but English does not say late on the meeting: late for the meeting."
     }
    ],
    "translation_ru": null,
@@ -1176,15 +1176,15 @@
      "text": "on the",
      "right": false,
      "tag": "adjective-on-from-na",
-     "ru": "«Злились на судью» тянет к on, но по-английски злятся на человека с with: angry with the referee.",
-     "en": "Russian «злились на судью» pulls toward on, but English says angry with a person: angry with the referee."
+     "ru": "«Злились на судью» тянет к on, но angry on о человеке по-английски не говорят: angry with the referee.",
+     "en": "Russian «злились на судью» pulls toward on, but English does not say angry on a person: angry with the referee."
     },
     {
      "text": "with the",
      "right": true,
      "tag": null,
-     "ru": "Злиться на человека — angry with. The: это судья именно этого матча.",
-     "en": "Angry with a person: angry with the referee. The: it is the referee of this match."
+     "ru": "Злились на судью: здесь angry with the referee. The: это судья именно этого матча.",
+     "en": "The fans were angry with the referee here. The: it is the referee of this match."
     }
    ],
    "translation_ru": null,
@@ -1202,7 +1202,7 @@
      "text": "of the",
      "right": true,
      "tag": null,
-     "ru": "Scared of — «боится»: после scared стоит of. А темноту здесь называют с the: scared of the dark.",
+     "ru": "Scared of — «боится»: перед тем, чего боятся, после scared стоит of. А темноту здесь называют с the: scared of the dark.",
      "en": "Scared takes of before what scares you. Here the dark (темнота) takes the: scared of the dark."
     },
     {
@@ -1249,15 +1249,15 @@
      "text": "My brother is good in cooking, but he isn't keen on washing the dishes.",
      "right": false,
      "tag": "adjective-in-from-v",
-     "ru": "«Хорош в готовке» тянет к in, но перед занятием good требует at: good at cooking.",
-     "en": "Russian «хорош в готовке» pulls toward in, but before an activity good takes at: good at cooking."
+     "ru": "«Хорош в готовке» тянет к in, но о том, что человек хорошо умеет, говорят good at: good at cooking.",
+     "en": "Russian «хорош в готовке» pulls toward in, but for what a person does well, English says good at: good at cooking."
     },
     {
      "text": "My brother is good at cooking, but he isn't keen washing the dishes.",
      "right": false,
      "tag": "adjective-no-preposition",
-     "ru": "«Не любит мыть» по-русски без предлога, но keen без on не стоит: isn't keen on washing.",
-     "en": "Russian «не любит мыть» has no preposition, but keen cannot do without on: isn't keen on washing."
+     "ru": "«Не любит мыть» по-русски без предлога, но перед -ing после keen нужен on: isn't keen on washing.",
+     "en": "Russian «не любит мыть» has no preposition, but keen needs on before an -ing form: isn't keen on washing."
     }
    ],
    "translation_ru": null,
@@ -1275,8 +1275,8 @@
      "text": "Don't be angry with him. He's just afraid of the vacuum cleaner.",
      "right": true,
      "tag": null,
-     "ru": "Злиться на кого-то — angry with. Бояться чего-то — afraid of, а пылесос в доме конкретный, поэтому the.",
-     "en": "Angry with a person or an animal. Afraid of what scares you, and the: it is the vacuum cleaner in this house."
+     "ru": "Не злись на него: don't be angry with him. Боится пылесоса: afraid of, а пылесос в доме конкретный, поэтому the.",
+     "en": "Here: don't be angry with him. Afraid takes of before what scares him, and the: it is the vacuum cleaner in this house."
     },
     {
      "text": "Don't be angry with him. He's just afraid of vacuum cleaner.",
@@ -1289,8 +1289,8 @@
      "text": "Don't be angry on him. He's just afraid of the vacuum cleaner.",
      "right": false,
      "tag": "adjective-on-from-na",
-     "ru": "«Не злись на него» тянет к on, но по-английски angry with: don't be angry with him.",
-     "en": "Russian «не злись на него» pulls toward on, but English says angry with: don't be angry with him."
+     "ru": "«Не злись на него» тянет к on, но angry on о ком-то по-английски не говорят: don't be angry with him.",
+     "en": "Russian «не злись на него» pulls toward on, but English does not say angry on someone: don't be angry with him."
     },
     {
      "text": "Don't be angry with him. He's just afraid the vacuum cleaner.",
@@ -1315,8 +1315,8 @@
      "text": "I'm bad at baking, but I'm really proud this cake.",
      "right": false,
      "tag": "adjective-no-preposition",
-     "ru": "«Горжусь тортом» по-русски без предлога, но после proud нужен of: proud of this cake.",
-     "en": "Russian «горжусь тортом» has no preposition, but proud needs of: proud of this cake."
+     "ru": "«Горжусь тортом» по-русски без предлога, но перед существительным после proud нужен of: proud of this cake.",
+     "en": "Russian «горжусь тортом» has no preposition, but proud needs of before a noun: proud of this cake."
     },
     {
      "text": "I'm bad in baking, but I'm really proud of this cake.",
@@ -1348,22 +1348,22 @@
      "text": "My sister isn't keen on cats, and she's still angry with me about the kitten.",
      "right": true,
      "tag": null,
-     "ru": "Не очень любит — isn't keen on cats. Злится на человека — angry with me, а из-за чего — about.",
-     "en": "Not liking something much is isn't keen on cats. Angry at a person is angry with me, and the reason comes after about."
+     "ru": "Не очень любит — isn't keen on cats. Злится на меня — angry with me, а из-за чего — about the kitten.",
+     "en": "Not liking something much is isn't keen on cats. She is angry with me, and the reason comes after about: about the kitten."
     },
     {
      "text": "My sister isn't keen on cats, and she's still angry on me about the kitten.",
      "right": false,
      "tag": "adjective-on-from-na",
-     "ru": "«Злится на меня» тянет к on, но по-английски злятся на человека с with: angry with me.",
-     "en": "Russian «злится на меня» pulls toward on, but English says angry with a person: angry with me."
+     "ru": "«Злится на меня» тянет к on, но angry on о человеке по-английски не говорят: angry with me.",
+     "en": "Russian «злится на меня» pulls toward on, but English does not say angry on a person: angry with me."
     },
     {
      "text": "My sister isn't keen cats, and she's still angry with me about the kitten.",
      "right": false,
      "tag": "adjective-no-preposition",
-     "ru": "«Не любит кошек» по-русски без предлога, но keen всегда стоит с on: isn't keen on cats.",
-     "en": "Russian «не любит кошек» has no preposition, but keen always needs on: isn't keen on cats."
+     "ru": "«Не любит кошек» по-русски без предлога, но перед существительным после keen нужен on: isn't keen on cats.",
+     "en": "Russian «не любит кошек» has no preposition, but keen needs on before a noun: isn't keen on cats."
     }
    ],
    "translation_ru": null,
@@ -1381,8 +1381,8 @@
      "text": "We were late on the film because Lena is afraid of driving in the snow.",
      "right": false,
      "tag": "adjective-on-from-na",
-     "ru": "«Опоздали на фильм» тянет к on, но после late перед событием стоит for: late for the film.",
-     "en": "Russian «опоздали на фильм» pulls toward on, but late takes for before an event: late for the film."
+     "ru": "«Опоздали на фильм» тянет к on, но late on the film по-английски не говорят: late for the film.",
+     "en": "Russian «опоздали на фильм» pulls toward on, but English does not say late on the film: late for the film."
     },
     {
      "text": "We were late for the film because Lena is afraid driving in the snow.",
@@ -1395,8 +1395,8 @@
      "text": "We were late for the film because Lena is afraid of driving in the snow.",
      "right": true,
      "tag": null,
-     "ru": "Опоздать на фильм — late for the film. Бояться что-то делать — afraid of + -ing: afraid of driving.",
-     "en": "Late for an event: late for the film. Afraid of + -ing for what scares you: afraid of driving."
+     "ru": "Опоздали на фильм: здесь late for the film. Боится водить: afraid of + -ing, afraid of driving.",
+     "en": "Here we were late for the film. Afraid of + -ing names what scares Lena: afraid of driving."
     }
    ],
    "translation_ru": null,
@@ -1462,7 +1462,7 @@
      "right": true,
      "tag": null,
      "ru": "Scared of + -ing — «боится»: после of глагол идёт с -ing, scared of getting injections.",
-     "en": "Scared of + -ing for what scares you: after of the verb takes -ing, scared of getting injections."
+     "en": "Scared of + -ing for what scares you. After of, the verb takes -ing: scared of getting injections."
     }
    ],
    "translation_ru": null,
@@ -1487,8 +1487,8 @@
      "text": "I'm good at explaining difficult things simply, and I'm not afraid hard work.",
      "right": false,
      "tag": "adjective-no-preposition",
-     "ru": "«Не боюсь работы» по-русски без предлога, но afraid без of не стоит: not afraid of hard work.",
-     "en": "Russian «не боюсь работы» has no preposition, but afraid needs of: not afraid of hard work."
+     "ru": "«Не боюсь работы» по-русски без предлога, но перед существительным afraid требует of: not afraid of hard work.",
+     "en": "Russian «не боюсь работы» has no preposition, but afraid needs of before a noun: not afraid of hard work."
     },
     {
      "text": "I'm good in explaining difficult things simply, and I'm not afraid of hard work.",
@@ -1527,8 +1527,8 @@
      "text": "Yeah, I'm just not keen healing, and I'm scared of making mistakes.",
      "right": false,
      "tag": "adjective-no-preposition",
-     "ru": "«Не люблю лечить» по-русски без предлога, но keen без on не стоит: not keen on healing.",
-     "en": "Russian «не люблю лечить» has no preposition, but keen cannot do without on: not keen on healing."
+     "ru": "«Не люблю лечить» по-русски без предлога, но перед -ing после keen нужен on: not keen on healing.",
+     "en": "Russian «не люблю лечить» has no preposition, but keen needs on before an -ing form: not keen on healing."
     }
    ],
    "translation_ru": null,
@@ -1546,8 +1546,8 @@
      "text": "Don't be angry on our tank. He's still bad at using his shield.",
      "right": false,
      "tag": "adjective-on-from-na",
-     "ru": "«Не злись на танка» тянет к on, но по-английски angry with: don't be angry with our tank.",
-     "en": "Russian «не злись на танка» pulls toward on, but English says angry with: don't be angry with our tank."
+     "ru": "«Не злись на танка» тянет к on, но angry on о человеке по-английски не говорят: don't be angry with our tank.",
+     "en": "Russian «не злись на танка» pulls toward on, but English does not say angry on a person: don't be angry with our tank."
     },
     {
      "text": "Don't be angry with our tank. He's still bad in using his shield.",
@@ -1567,8 +1567,8 @@
      "text": "Don't be angry with our tank. He's still bad at using his shield.",
      "right": true,
      "tag": null,
-     "ru": "Злиться на игрока — angry with our tank. Плохо получается — bad at + -ing: bad at using.",
-     "en": "Angry with a player: angry with our tank. What someone does badly: bad at + -ing, bad at using."
+     "ru": "Не злись на танка: don't be angry with our tank. Что плохо получается — bad at + -ing: bad at using his shield.",
+     "en": "Here: don't be angry with our tank. What he does badly takes bad at + -ing: bad at using his shield."
     }
    ],
    "translation_ru": null,
@@ -1586,15 +1586,15 @@
      "text": "I'm tired of dying in mid, and I'm keen on learning a new role.",
      "right": true,
      "tag": null,
-     "ru": "Keen on — «очень хочу, увлечён»: после keen стоит on, а глагол после него с -ing: keen on learning.",
-     "en": "Keen on says you really want to do something: keen takes on, and the verb after on takes -ing."
+     "ru": "Keen on — «очень хочу, увлечён»: здесь после keen стоит on, а глагол после него с -ing: keen on learning.",
+     "en": "Keen on says you really want to do something: here keen takes on, and the verb after on takes -ing."
     },
     {
      "text": "I'm tired of dying in mid, and I'm keen learning a new role.",
      "right": false,
      "tag": "adjective-no-preposition",
-     "ru": "«Хочу освоить» по-русски без предлога, но keen без on не стоит: keen on learning.",
-     "en": "Russian gives no preposition here, but keen cannot do without on: keen on learning."
+     "ru": "«Хочу освоить» по-русски без предлога, но перед -ing после keen нужен on: keen on learning.",
+     "en": "Russian gives no preposition here, but keen needs on before an -ing form: keen on learning."
     },
     {
      "text": "I'm tired of dying in mid, and I'm keen on learn a new role.",
@@ -1633,8 +1633,8 @@
      "text": "Thanks! I'm proud that game, but I'm still bad at hitting sleep darts.",
      "right": false,
      "tag": "adjective-no-preposition",
-     "ru": "«Горжусь этой игрой» по-русски без предлога, но после proud нужен of: proud of that game.",
-     "en": "Russian «горжусь этой игрой» has no preposition, but proud needs of: proud of that game."
+     "ru": "«Горжусь этой игрой» по-русски без предлога, но перед существительным после proud нужен of: proud of that game.",
+     "en": "Russian «горжусь этой игрой» has no preposition, but proud needs of before a noun: proud of that game."
     }
    ],
    "translation_ru": null,
