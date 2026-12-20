@@ -114,7 +114,7 @@
      "right": false,
      "tag": "to-prep-base",
      "ru": "To join — инфинитив, как после want или hope. Но в look forward to слово to — предлог, и после него нужен -ing: to joining.",
-     "en": "To join is an infinitive, as after want or hope. But in look forward to the word to is a preposition, so it takes -ing: to joining."
+     "en": "To join is an infinitive, as after want or hope. But in look forward to, the word to is a preposition, so the verb after it takes -ing: to joining."
     }
    ],
    "translation_ru": null,
@@ -173,14 +173,14 @@
      "right": false,
      "tag": "to-prep-base",
      "ru": "После hope или want было бы to watch, но в looking forward to слово to — предлог. Нужен -ing: to watching.",
-     "en": "After hope or want it would be to watch, but in looking forward to, to is a preposition. You need -ing: to watching."
+     "en": "After hope or want, it would be to watch, but in looking forward to, to is a preposition. You need -ing: to watching."
     },
     {
      "text": "for watching",
      "right": false,
      "tag": "look-forward-for",
-     "ru": "Looking forward for так не говорят: «ждать» тянет к wait for, но здесь нужен to: looking forward to watching.",
-     "en": "Looking forward for is not English: «ждать» pulls toward wait for, but this phrase takes to: looking forward to watching."
+     "ru": "«Ждать» тянет к wait for, но после looking forward перед глаголом ставят to, а не for: looking forward to watching.",
+     "en": "«Ждать» pulls toward wait for, but before a verb looking forward takes to, not for: looking forward to watching."
     },
     {
      "text": "to watching",
@@ -399,7 +399,7 @@
      "right": false,
      "tag": "to-prep-base",
      "ru": "После object to глагол не стоит в начальной форме: to здесь предлог, поэтому object to giving.",
-     "en": "After object to the verb is not in its base form: to is a preposition here, so it is object to giving."
+     "en": "After object to, the verb is not in its base form: to is a preposition here, so it is object to giving."
     },
     {
      "text": "against giving",
@@ -598,13 +598,6 @@
      "tag": "ing-after-decide",
      "ru": "После hope не ставят -ing: «надеемся найти» — hope to find.",
      "en": "Hope does not take -ing: «надеемся найти» is hope to find."
-    },
-    {
-     "text": "find",
-     "right": false,
-     "tag": "decide-no-to",
-     "ru": "После hope нужна частица to: hope to find. Русский инфинитив — одно слово, а английский — два.",
-     "en": "Hope needs to before the verb: hope to find. The Russian infinitive is one word, the English one is two."
     },
     {
      "text": "to finding",
@@ -843,7 +836,7 @@
      "text": "play",
      "right": false,
      "tag": "decide-no-to",
-     "ru": "Между promised и play нужна частица to: promised to play. «Обещала сыграть» — два слова в английском.",
+     "ru": "Между promised и play нужна частица to: promised to play. Русское «сыграть» — одно слово, а английское to play — два.",
      "en": "Promised needs to before the verb: promised to play. Russian «сыграть» is one word, but English needs to play."
     }
    ],
@@ -895,8 +888,8 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "My sister stopped ___ her nails a year ago, and now they look great.",
-   "full": "My sister stopped biting her nails a year ago, and now they look great.",
+   "sentence": "My sister's nails look great now. She stopped ___ them a year ago.",
+   "full": "My sister's nails look great now. She stopped biting them a year ago.",
    "options": [
     {
      "text": "to bite",
@@ -986,11 +979,11 @@
      "en": "Stop + -ing means no longer doing something. Here they stopped in order to take a photo: stopped to take."
     },
     {
-     "text": "take",
+     "text": "for to take",
      "right": false,
-     "tag": "purpose-no-to",
-     "ru": "Без to глагол цели не ставят: stopped to take a photo.",
-     "en": "The verb that says why they stopped needs to: stopped to take a photo."
+     "tag": "for-to-purpose",
+     "ru": "«Для того чтобы» тянет к for to, но после stopped цель — просто to + глагол: stopped to take a photo.",
+     "en": "Russian «для того чтобы» pulls toward for to, but after stopped the purpose is just to + verb: stopped to take a photo."
     },
     {
      "text": "for taking",
@@ -1085,11 +1078,11 @@
    "full": "We were already late, but Igor still stopped to get some cash from an ATM.",
    "options": [
     {
-     "text": "getting",
+     "text": "get",
      "right": false,
-     "tag": "stop-ing-for-to",
-     "ru": "Stopped getting значило бы, что Игорь перестал снимать деньги. А он остановился ради этого: stopped to get.",
-     "en": "Stopped getting would mean that Igor no longer got cash. He stopped in order to get it: stopped to get."
+     "tag": "purpose-no-to",
+     "ru": "После stopped глагол цели без to не ставят: «остановиться, чтобы снять деньги» — stopped to get.",
+     "en": "After stopped, the verb of purpose needs to: stopping in order to get cash is stopped to get."
     },
     {
      "text": "for getting",
@@ -1099,11 +1092,11 @@
      "en": "Russian «для того чтобы» pulls toward for, but the purpose after stopped is to + verb: stopped to get."
     },
     {
-     "text": "get",
+     "text": "for to get",
      "right": false,
-     "tag": "purpose-no-to",
-     "ru": "Пропущено to: «остановиться, чтобы снять деньги» — stopped to get.",
-     "en": "The to is missing: stopping in order to get cash is stopped to get."
+     "tag": "for-to-purpose",
+     "ru": "For перед to здесь лишний: цель после stopped — просто to + глагол, stopped to get.",
+     "en": "For has no place before to here: the purpose after stopped is just to + verb, stopped to get."
     },
     {
      "text": "to get",
@@ -1245,11 +1238,11 @@
      "en": "The purpose of the stop takes to + verb: stopped to print, not for printing."
     },
     {
-     "text": "print",
+     "text": "for to print",
      "right": false,
-     "tag": "purpose-no-to",
-     "ru": "После stopped перед глаголом цели нужно to: stopped to print.",
-     "en": "After stopped, the verb of purpose needs to: stopped to print."
+     "tag": "for-to-purpose",
+     "ru": "Лишний for: «чтобы распечатать» после stopped — просто to print.",
+     "en": "The for is wrong here: «чтобы распечатать» after stopped is just to print."
     }
    ],
    "translation_ru": null,
@@ -1440,35 +1433,28 @@
    "interest": "general",
    "contrast": false,
    "sentence": "At the next village, we stopped ___ the dog some water.",
-   "full": "At the next village, we stopped to give the dog some water.",
+   "full": "At the next village, we stopped to find the dog some water.",
    "options": [
     {
-     "text": "giving",
+     "text": "finding",
      "right": false,
      "tag": "stop-ing-for-to",
-     "ru": "Stopped giving — «перестали давать». Но собаку не перестали поить, а остановились ради этого: stopped to give.",
-     "en": "Stopped giving means they no longer gave it water. They stopped in order to give it some: stopped to give."
+     "ru": "Stopped finding — «перестали находить». А здесь остановились, чтобы найти собаке воды: stopped to find.",
+     "en": "Stopped finding means no longer finding. Here they stopped in order to find the dog some water: stopped to find."
     },
     {
-     "text": "for giving",
-     "right": false,
-     "tag": "for-ing-purpose",
-     "ru": "Зачем остановились — to + глагол, а не for + -ing: stopped to give the dog some water.",
-     "en": "The purpose of a stop takes to + verb, not for + -ing: stopped to give the dog some water."
-    },
-    {
-     "text": "to give",
+     "text": "to find",
      "right": true,
      "tag": null,
-     "ru": "В деревне остановились, чтобы напоить собаку. «Остановиться, чтобы» — stopped to give.",
-     "en": "They stopped at the village in order to give the dog water. Stopping to do something is stopped to give."
+     "ru": "В деревне остановились, чтобы найти собаке воды. «Остановиться, чтобы» — stopped to find.",
+     "en": "They stopped at the village in order to find water for the dog. Stopping to do something is stopped to find."
     },
     {
-     "text": "give",
+     "text": "find",
      "right": false,
      "tag": "purpose-no-to",
-     "ru": "Без to не видно, что это цель остановки: «остановились, чтобы дать» — stopped to give.",
-     "en": "Without to, the verb does not say why they stopped: stopping in order to give is stopped to give."
+     "ru": "После stopped глагол цели без to не ставят: «остановились, чтобы найти» — stopped to find.",
+     "en": "After stopped, the verb of purpose needs to: stopping in order to find is stopped to find."
     }
    ],
    "translation_ru": null,
@@ -1493,8 +1479,8 @@
      "text": "Ha! I'll never forget getting killed by her five times. Remember banning her next time!",
      "right": false,
      "tag": "remember-ing-for-to",
-     "ru": "Next time — дело впереди, поэтому remember to: remember to ban her.",
-     "en": "Next time is a task ahead, so it is remember to: remember to ban her."
+     "ru": "Next time — значит, бан ещё впереди: это дело на будущее, а для него нужно remember to: remember to ban her.",
+     "en": "Banning her next time is a task still ahead, so it takes remember to: remember to ban her."
     },
     {
      "text": "Ha! I'll never forget to get killed by her five times. Remember to ban her next time!",
@@ -1512,8 +1498,8 @@
    "kind": "fill_gap",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "A few months ago our team stopped ___ in voice chat, and now we win a lot more.",
-   "full": "A few months ago our team stopped arguing in voice chat, and now we win a lot more.",
+   "sentence": "Our team has won a lot more since we stopped ___ in voice chat.",
+   "full": "Our team has won a lot more since we stopped arguing in voice chat.",
    "options": [
     {
      "text": "arguing",
@@ -1585,8 +1571,8 @@
      "text": "buy",
      "right": false,
      "tag": "purpose-no-to",
-     "ru": "Глагол цели без to не ставят: stopped to buy some flowers.",
-     "en": "The verb of purpose needs to: stopped to buy some flowers."
+     "ru": "После stopped глагол цели без to не ставят: stopped to buy some flowers.",
+     "en": "After stopped, the verb of purpose needs to: stopped to buy some flowers."
     },
     {
      "text": "to buy",
@@ -1601,6 +1587,13 @@
      "tag": "for-ing-purpose",
      "ru": "«Чтобы купить» — не for buying. Цель остановки — to + глагол: stopped to buy.",
      "en": "«Чтобы купить» is not for buying. The purpose of the stop takes to + verb: stopped to buy."
+    },
+    {
+     "text": "for to buy",
+     "right": false,
+     "tag": "for-to-purpose",
+     "ru": "For to buy — смесь двух форм. Цель после stopped — просто to + глагол: stopped to buy.",
+     "en": "For to buy mixes two forms. The purpose after stopped is just to + verb: stopped to buy."
     }
    ],
    "translation_ru": null,
@@ -1707,13 +1700,6 @@
      "tag": "purpose-no-to",
      "ru": "Глаголу цели после stopped нужно to: stopped to let the ducks cross.",
      "en": "The verb of purpose after stopped needs to: stopped to let the ducks cross."
-    },
-    {
-     "text": "for letting",
-     "right": false,
-     "tag": "for-ing-purpose",
-     "ru": "Цель остановки — to + глагол, а не for + -ing: stopped to let.",
-     "en": "The purpose of a stop takes to + verb, not for + -ing: stopped to let."
     }
    ],
    "translation_ru": null,
