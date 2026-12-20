@@ -656,6 +656,10 @@ GONE_LIVE: tuple[str, ...] = (
     "b1-friend-of-mine",
     "b1-articles-names",
     "b1-all-every-whole",
+    "b1-each-other",
+    "b1-so-such",
+    "b1-noun-noun",
+    "b1-adjective-prepositions",
 )
 
 
