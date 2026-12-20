@@ -71,8 +71,8 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": true,
-   "sentence": "From the airport we went to the city centre by train and arrived ___ hotel before noon.",
-   "full": "From the airport we went to the city centre by train and arrived at the hotel before noon.",
+   "sentence": "From the airport we got to the city centre by train and arrived ___ hotel before noon.",
+   "full": "From the airport we got to the city centre by train and arrived at the hotel before noon.",
    "options": [
     {
      "text": "at the",
@@ -85,8 +85,8 @@
      "text": "to the",
      "right": false,
      "tag": "arrive-to",
-     "ru": "Went to the city centre верно: go берёт to. Но arrive перед местом to не берёт: arrived at the hotel.",
-     "en": "Went to the city centre is right: go takes to. But arrive takes no to before a place: arrived at the hotel."
+     "ru": "Got to the city centre верно: здесь get нужен to. Но arrive перед местом to не берёт: arrived at the hotel.",
+     "en": "Got to the city centre is right: get needs to here. But arrive takes no to before a place: arrived at the hotel."
     },
     {
      "text": "in the",
@@ -198,8 +198,8 @@
      "text": "at",
      "right": false,
      "tag": "the-left-out",
-     "ru": "Без the гостиница звучит как любая, а она наша, своя: arrived at the hotel.",
-     "en": "Without the, it sounds like any hotel, but it is our own hotel: arrived at the hotel."
+     "ru": "Перед hotel нужен the: это наша гостиница, и оба знают, какая: arrived at the hotel.",
+     "en": "Hotel needs the here: it is our hotel, and both people know which: arrived at the hotel."
     },
     {
      "text": "in the",
@@ -219,8 +219,8 @@
      "text": "to the",
      "right": false,
      "tag": "arrive-to",
-     "ru": "Sent our driver to the wrong street верно: send берёт to. А arrive — без to: arrived at the hotel.",
-     "en": "Sent our driver to the wrong street is right: send takes to. Arrive does not: arrived at the hotel."
+     "ru": "Sent our driver to the wrong street верно: send берёт to. А arrive перед местом to не берёт: arrived at the hotel.",
+     "en": "Sent our driver to the wrong street is right: send takes to. But arrive takes no to before a place: arrived at the hotel."
     }
    ],
    "translation_ru": null,
@@ -264,29 +264,36 @@
    "kind": "pick_word",
    "interest": "general",
    "contrast": false,
-   "sentence": "I arrived ___ airport an hour early to meet Lena, and then her plane was two hours late!",
-   "full": "I arrived at the airport an hour early to meet Lena, and then her plane was two hours late!",
+   "sentence": "Dad and I arrived ___ match ten minutes late and missed the first goal.",
+   "full": "Dad and I arrived at the match ten minutes late and missed the first goal.",
    "options": [
+    {
+     "text": "on the",
+     "right": false,
+     "tag": "on-for-at",
+     "ru": "«Приехать на матч»: русское «на» даёт on. Но с событием, как матч, arrive берёт at.",
+     "en": "«Приехать на матч»: the Russian «на» gives on. But with an event like a match, arrive takes at."
+    },
     {
      "text": "at the",
      "right": true,
      "tag": null,
-     "ru": "Аэропорт — точка в пути, с ним arrive берёт at. The: тот аэропорт, куда летит Лена.",
-     "en": "An airport is a point on a trip and takes at after arrive. Both people know which airport, Lena's, so the."
+     "ru": "Матч — событие, и с событием arrive берёт at. The: оба знают, о каком матче речь.",
+     "en": "A match is an event, and with an event arrive takes at. Both people know which match, so the."
+    },
+    {
+     "text": "to the",
+     "right": false,
+     "tag": "arrive-to",
+     "ru": "Go to the match верно, но arrive перед местом или событием to не берёт: arrived at the match.",
+     "en": "Go to the match is right, but arrive takes no to before a place or an event: arrived at the match."
     },
     {
      "text": "at",
      "right": false,
      "tag": "the-left-out",
-     "ru": "Без the нельзя: речь о том аэропорте, куда прилетает Лена, оба знают какой.",
-     "en": "Airport needs the here: it is the airport where Lena's plane lands, and both people know it."
-    },
-    {
-     "text": "in the",
-     "right": false,
-     "tag": "arrive-in-building",
-     "ru": "«Приехал в аэропорт»: русское «в» дало in. Но после arrive аэропорт берёт at.",
-     "en": "«Приехал в аэропорт»: the Russian «в» gave in. But after arrive, an airport takes at."
+     "ru": "Пропал the: это матч, на который мы шли, и оба знают, о каком речь.",
+     "en": "The is missing: it is the match we were going to, and both people know which."
     }
    ],
    "translation_ru": null,
@@ -345,7 +352,7 @@
      "right": false,
      "tag": "arrive-to",
      "ru": "«Приехать на фестиваль» тянет к to, как в go to. Но arrive перед местом без to: arrived at the festival.",
-     "en": "«Приехать на фестиваль» pulls toward to, as in go to. But arrive takes no to: arrived at the festival."
+     "en": "«Приехать на фестиваль» pulls toward to, as in go to. But arrive takes no to before a place: arrived at the festival."
     },
     {
      "text": "at",
@@ -353,6 +360,13 @@
      "tag": "the-left-out",
      "ru": "Нужен the: речь о конкретном фестивале, и оба знают, о каком.",
      "en": "Festival needs the here: both people know which festival it is."
+    },
+    {
+     "text": "on the",
+     "right": false,
+     "tag": "on-for-at",
+     "ru": "По-русски «на фестиваль», отсюда on. Но с событием, как фестиваль, arrive берёт at.",
+     "en": "Russian says «на фестиваль», so on comes to mind. But with an event like a festival, arrive takes at."
     }
    ],
    "translation_ru": null,
@@ -414,11 +428,18 @@
      "en": "Went to a café is go with to, but arrive takes at with an event: arrived at the concert."
     },
     {
+     "text": "on the",
+     "right": false,
+     "tag": "on-for-at",
+     "ru": "«На концерт» тянет к on, но с событием, как концерт, после arrive ставят at.",
+     "en": "«На концерт» pulls toward on, but with an event like a concert, arrive takes at."
+    },
+    {
      "text": "to the",
      "right": false,
      "tag": "arrive-to",
-     "ru": "To верен после went, но не после arrive: с концертом arrive берёт at.",
-     "en": "To is right after went, but not after arrive: with a concert, arrive takes at."
+     "ru": "To верен после went, но arrive перед местом to не берёт: с концертом arrive берёт at.",
+     "en": "To is right after went, but arrive takes no to before a place: with a concert, arrive takes at."
     }
    ],
    "translation_ru": null,
@@ -429,8 +450,8 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "My cousin arrived ___ Australia last week. It took him two days to get there!",
-   "full": "My cousin arrived in Australia last week. It took him two days to get there!",
+   "sentence": "My cousin arrived ___ Australia last week. It took him two days to get to Sydney!",
+   "full": "My cousin arrived in Australia last week. It took him two days to get to Sydney!",
    "options": [
     {
      "text": "in",
@@ -476,8 +497,8 @@
      "text": "to",
      "right": false,
      "tag": "arrive-to",
-     "ru": "To ставят после go и come, а не после arrive: we've just arrived in Armenia.",
-     "en": "To goes after go and come, not after arrive: we've just arrived in Armenia."
+     "ru": "Go и come берут to перед местом, а arrive — нет: we've just arrived in Armenia.",
+     "en": "Go and come take to before a place, but arrive does not: we've just arrived in Armenia."
     },
     {
      "text": "in",
@@ -714,8 +735,8 @@
      "text": "to the village",
      "right": false,
      "tag": "reach-to",
-     "ru": "«Доехала до деревни» тянет к to, но после reach предлога нет: reached the village.",
-     "en": "«Доехала до деревни» pulls toward to, but reach takes no preposition: reached the village."
+     "ru": "«Доехать до деревни» тянет к to, но после reach предлога нет: reached the village.",
+     "en": "«Доехать до деревни» pulls toward to, but reach takes no preposition: reached the village."
     }
    ],
    "translation_ru": null,
@@ -799,8 +820,8 @@
      "text": "to the server",
      "right": false,
      "tag": "reach-to",
-     "ru": "«Не дошёл до сервера» тянет к to, но reach — без предлога: never reached the server.",
-     "en": "«Не дошёл до сервера» pulls toward to, but reach takes no preposition: never reached the server."
+     "ru": "«Дойти до сервера» тянет к to, но reach — без предлога: never reached the server.",
+     "en": "«Дойти до сервера» pulls toward to, but reach takes no preposition: never reached the server."
     },
     {
      "text": "the server",
@@ -985,14 +1006,14 @@
      "text": "while",
      "right": false,
      "tag": "while-before-noun",
-     "ru": "While ставят перед целым предложением (while we were watching), а the film — существительное: during.",
-     "en": "While needs a whole clause, like while we were watching. The film is a noun, so it takes during."
+     "ru": "The film — существительное без глагола, а while не ставят перед одним существительным. Здесь нужен during: during the film.",
+     "en": "The film is a noun with no verb after it, and while cannot take a noun on its own. Here you need during: during the film."
     },
     {
      "text": "on",
      "right": false,
      "tag": "on-for-during",
-     "ru": "«Уснул на фильме» тянет к on, но «во время фильма» по-английски — during the film.",
+     "ru": "«Уснуть на фильме» тянет к on, но «во время фильма» по-английски — during the film.",
      "en": "Russian «на фильме» pulls toward on, but English says during the film."
     }
    ],
@@ -1025,8 +1046,8 @@
      "text": "while",
      "right": false,
      "tag": "while-before-noun",
-     "ru": "While нужно целое предложение, например while everyone was listening. Перед the team meeting — during.",
-     "en": "While needs a clause, such as while everyone was listening. Before a noun like the team meeting, use during."
+     "ru": "The team meeting — существительное без глагола, а while не ставят перед одним существительным. Здесь нужен during.",
+     "en": "The team meeting is a noun with no verb after it, and while cannot take a noun on its own. Here you need during."
     }
    ],
    "translation_ru": null,
@@ -1044,8 +1065,8 @@
      "text": "while",
      "right": false,
      "tag": "while-before-noun",
-     "ru": "После while нужны подлежащее и глагол, а the wedding — просто существительное. Поэтому during.",
-     "en": "While needs a subject and a verb after it, and the wedding is just a noun. So: during."
+     "ru": "The wedding — существительное без глагола, а while не ставят перед одним существительным. Здесь нужен during: during the wedding.",
+     "en": "The wedding is a noun with no verb after it, and while cannot take a noun on its own. Here you need during: during the wedding."
     },
     {
      "text": "on",
@@ -1070,29 +1091,29 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Our professor showed us a video of a real operation ___ the lecture.",
-   "full": "Our professor showed us a video of a real operation during the lecture.",
+   "sentence": "___ the lecture, our professor showed us a video of a real operation.",
+   "full": "During the lecture, our professor showed us a video of a real operation.",
    "options": [
     {
-     "text": "during",
-     "right": true,
-     "tag": null,
-     "ru": "The lecture — существительное, и перед ним during: во время лекции.",
-     "en": "The lecture is a noun, so it takes during: during the lecture."
-    },
-    {
-     "text": "on",
+     "text": "On",
      "right": false,
      "tag": "on-for-during",
      "ru": "«На лекции» — русское «на», отсюда on. По-английски «во время лекции» — during the lecture.",
      "en": "«На лекции» gives on from Russian. In English it is during the lecture."
     },
     {
-     "text": "while",
+     "text": "While",
      "right": false,
      "tag": "while-before-noun",
-     "ru": "While стоит перед целым предложением (while we were sitting there). Перед the lecture нужен during.",
-     "en": "While goes before a whole clause, as in while we were sitting there. Before the lecture, use during."
+     "ru": "The lecture — существительное без глагола, а while не ставят перед одним существительным. Здесь нужен during: during the lecture.",
+     "en": "The lecture is a noun with no verb after it, and while cannot take a noun on its own. Here you need during: during the lecture."
+    },
+    {
+     "text": "During",
+     "right": true,
+     "tag": null,
+     "ru": "The lecture — существительное, и перед ним during: во время лекции.",
+     "en": "The lecture is a noun, so it takes during: during the lecture."
     }
    ],
    "translation_ru": null,
@@ -1169,41 +1190,48 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "The website was down ___ six hours yesterday, and nobody could log in.",
-   "full": "The website was down for six hours yesterday, and nobody could log in.",
+   "sentence": "Can I borrow your charger ___ two days? I left mine at the office.",
+   "full": "Can I borrow your charger for two days? I left mine at the office.",
    "options": [
+    {
+     "text": "during",
+     "right": false,
+     "tag": "during-for-length",
+     "ru": "During ставят перед событием (during the meeting), а two days — срок: for two days.",
+     "en": "During goes before an event, like during the meeting. Two days is a length of time: for two days."
+    },
     {
      "text": "for",
      "right": true,
      "tag": null,
-     "ru": "For + срок: сайт не работал шесть часов, for six hours.",
-     "en": "For comes before how long something lasted: for six hours."
+     "ru": "Срок, на который берут вещь, ставят с for: borrow it for two days.",
+     "en": "For gives the length of a loan: borrow it for two days."
+    },
+    {
+     "text": "on",
+     "right": false,
+     "tag": "on-for-length",
+     "ru": "«На два дня» тянет к on, но срок по-английски — for two days.",
+     "en": "«На два дня» pulls toward on, but English gives a length of time with for: for two days."
     },
     {
      "text": "since",
      "right": false,
      "tag": "since-for-for",
-     "ru": "Since нужно начало (since nine o'clock), а шесть часов — срок. Перед сроком for.",
-     "en": "Since needs a starting point, like since nine o'clock. Six hours is a length of time, so it takes for."
-    },
-    {
-     "text": "during",
-     "right": false,
-     "tag": "during-for-length",
-     "ru": "«В течение шести часов» по-английски — for. During ставят перед событием, например during the update.",
-     "en": "«В течение шести часов» is for in English. During goes before an event, like during the update."
+     "ru": "Since — для начала (since Monday). Два дня — срок, поэтому for.",
+     "en": "Since is for a starting point, like since Monday. Two days is a length, so: for two days."
     }
    ],
    "translation_ru": null,
-   "gloss": "down — не работает (о сайте, сервере)"
+   "gloss": "charger — зарядка"
   },
   {
    "theme": "b1-during-while",
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "We stayed at my aunt's ___ ten days, and it rained every single day.",
-   "full": "We stayed at my aunt's for ten days, and it rained every single day.",
+   "sentence": "We went to my aunt's ___ ten days, and it rained every single day.",
+   "full": "We went to my aunt's for ten days, and it rained every single day.",
    "options": [
     {
      "text": "during",
@@ -1220,11 +1248,18 @@
      "en": "Since marks a starting point, like since Monday. Ten days is a length, so it takes for."
     },
     {
+     "text": "on",
+     "right": false,
+     "tag": "on-for-length",
+     "ru": "«На десять дней» тянет к on, но срок поездки по-английски — for ten days.",
+     "en": "«На десять дней» pulls toward on, but English gives the length of a stay with for: for ten days."
+    },
+    {
      "text": "for",
      "right": true,
      "tag": null,
-     "ru": "For + срок: сколько мы там пробыли, for ten days.",
-     "en": "For goes before a length of time, how long we stayed: for ten days."
+     "ru": "«На десять дней» — это for: for ten days, срок поездки.",
+     "en": "For gives the length of the stay: for ten days."
     }
    ],
    "translation_ru": null,
@@ -1275,36 +1310,36 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Во время вечеринки у Димы выключился свет, и мы целый час сидели в темноте»?",
-   "full": "The lights went out during Dima's party, and we sat in the dark for a whole hour.",
+   "sentence": "Как сказать: «Во время вечеринки у Димы мы целый час пели караоке»?",
+   "full": "During Dima's party, we sang karaoke for a whole hour.",
    "options": [
     {
-     "text": "The lights went out on Dima's party, and we sat in the dark for a whole hour.",
+     "text": "On Dima's party, we sang karaoke for a whole hour.",
      "right": false,
      "tag": "on-for-during",
      "ru": "По-русски «на вечеринке», но «во время вечеринки» — during Dima's party.",
      "en": "Russian says «на вечеринке», but for «во время» English uses during: during Dima's party."
     },
     {
-     "text": "The lights went out during Dima's party, and we sat in the dark for a whole hour.",
+     "text": "During Dima's party, we sang karaoke for a whole hour.",
      "right": true,
      "tag": null,
      "ru": "During + существительное: during Dima's party. А for + срок: for a whole hour.",
      "en": "During goes before a noun: during Dima's party. For goes before a length of time: for a whole hour."
     },
     {
-     "text": "The lights went out during Dima's party, and we sat in the dark during a whole hour.",
+     "text": "During Dima's party, we sang karaoke during a whole hour.",
      "right": false,
      "tag": "during-for-length",
      "ru": "Целый час — это срок, а перед сроком ставят for: for a whole hour.",
      "en": "A whole hour is a length of time, and a length takes for: for a whole hour."
     },
     {
-     "text": "The lights went out while Dima's party, and we sat in the dark for a whole hour.",
+     "text": "While Dima's party, we sang karaoke for a whole hour.",
      "right": false,
      "tag": "while-before-noun",
-     "ru": "While нужно целое предложение. Dima's party — существительное, поэтому during.",
-     "en": "While needs a whole clause after it. Dima's party is a noun, so it takes during."
+     "ru": "Dima's party — существительное без глагола, а while не ставят перед одним существительным. Здесь нужен during.",
+     "en": "Dima's party is a noun with no verb after it, and while cannot take a noun on its own. Here you need during."
     }
    ],
    "translation_ru": null,
@@ -1376,8 +1411,8 @@
      "text": "We were in Greece for two weeks and didn't open a laptop once while the whole trip.",
      "right": false,
      "tag": "while-before-noun",
-     "ru": "While нужно целое предложение. The whole trip — существительное, перед ним during.",
-     "en": "While needs a whole clause. The whole trip is a noun, and a noun takes during."
+     "ru": "The whole trip — существительное без глагола, а while не ставят перед одним существительным. Здесь нужен during.",
+     "en": "The whole trip is a noun with no verb after it, and while cannot take a noun on its own. Here you need during."
     }
    ],
    "translation_ru": null,
@@ -1388,29 +1423,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Мой кот месяц жил у соседки, пока я был в отпуске»?",
-   "full": "My cat stayed with my neighbour for a month while I was on holiday.",
+   "sentence": "Как сказать: «Я уехал в отпуск на месяц, и мой кот жил у соседки, пока меня не было»?",
+   "full": "I went on holiday for a month, and my cat stayed with my neighbour while I was away.",
    "options": [
     {
-     "text": "My cat stayed with my neighbour since a month while I was on holiday.",
+     "text": "I went on holiday on a month, and my cat stayed with my neighbour while I was away.",
      "right": false,
-     "tag": "since-for-for",
-     "ru": "Since нужен перед началом (since June), а месяц — срок: for a month.",
-     "en": "Since needs a starting point, like since June. A month is a length of time: for a month."
+     "tag": "on-for-length",
+     "ru": "«На месяц» тянет к on, но срок, на который уезжают, по-английски с for: for a month.",
+     "en": "«На месяц» pulls toward on, but English gives the length of a planned stay with for: for a month."
     },
     {
-     "text": "My cat stayed with my neighbour for a month while I was on holiday.",
-     "right": true,
-     "tag": null,
-     "ru": "For + срок: for a month. While + целое предложение: while I was on holiday.",
-     "en": "For goes before a length: for a month. While goes before a whole clause: while I was on holiday."
-    },
-    {
-     "text": "My cat stayed with my neighbour for a month during I was on holiday.",
+     "text": "I went on holiday for a month, and my cat stayed with my neighbour during I was away.",
      "right": false,
      "tag": "during-before-clause",
-     "ru": "I was on holiday — целое предложение с подлежащим и глаголом, а during нужно существительное: while.",
-     "en": "I was on holiday is a whole clause with a subject and a verb, and during needs a noun. So: while."
+     "ru": "I was away — целое предложение с подлежащим и глаголом, а during ставят перед существительным: while.",
+     "en": "I was away is a whole clause with a subject and a verb, and during goes before a noun: while I was away."
+    },
+    {
+     "text": "I went on holiday for a month, and my cat stayed with my neighbour while I was away.",
+     "right": true,
+     "tag": null,
+     "ru": "«На месяц» — это for: for a month. А перед целым предложением I was away ставят while.",
+     "en": "«На месяц» is for: for a month. Before the whole clause I was away, use while."
     }
    ],
    "translation_ru": null,
@@ -1501,8 +1536,8 @@
      "text": "My mic has been broken for a week, so I typed in chat while every match.",
      "right": false,
      "tag": "while-before-noun",
-     "ru": "While нужно целое предложение, а every match — существительное: during every match.",
-     "en": "While needs a whole clause, and every match is a noun: during every match."
+     "ru": "Every match — существительное без глагола, а while не ставят перед одним существительным. Здесь нужен during.",
+     "en": "Every match is a noun with no verb after it, and while cannot take a noun on its own. Here you need during."
     },
     {
      "text": "My mic has been broken for a week, so I typed in chat during every match.",
@@ -1548,8 +1583,8 @@
      "text": "I led a team for two years. While that time, it grew from three to ten people.",
      "right": false,
      "tag": "while-before-noun",
-     "ru": "That time — существительное, а while нужно целое предложение. Здесь during that time.",
-     "en": "That time is a noun, and while needs a whole clause. Here it is during that time."
+     "ru": "That time — существительное без глагола, а while не ставят перед одним существительным. Здесь нужен during: during that time.",
+     "en": "That time is a noun with no verb after it, and while cannot take a noun on its own. Here you need during: during that time."
     },
     {
      "text": "I led a team for two years. During that time, it grew from three to ten people.",
@@ -1578,13 +1613,6 @@
      "en": "For goes before a length of time: for an hour. During goes before a noun: during the concert."
     },
     {
-     "text": "Wet! It rained for an hour on the concert, but nobody went home.",
-     "right": false,
-     "tag": "on-for-during",
-     "ru": "«На концерте» тянет к on, но «во время концерта» — during the concert.",
-     "en": "«На концерте» pulls toward on, but «во время концерта» is during the concert."
-    },
-    {
      "text": "Wet! It rained since an hour during the concert, but nobody went home.",
      "right": false,
      "tag": "since-for-for",
@@ -1595,8 +1623,8 @@
      "text": "Wet! It rained for an hour while the concert, but nobody went home.",
      "right": false,
      "tag": "while-before-noun",
-     "ru": "While нужно целое предложение, а the concert — существительное: during the concert.",
-     "en": "While needs a whole clause, and the concert is a noun: during the concert."
+     "ru": "The concert — существительное без глагола, а while не ставят перед одним существительным. Здесь нужен during: during the concert.",
+     "en": "The concert is a noun with no verb after it, and while cannot take a noun on its own. Here you need during: during the concert."
     }
    ],
    "translation_ru": null,
