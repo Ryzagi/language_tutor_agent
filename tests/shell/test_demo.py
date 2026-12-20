@@ -664,6 +664,10 @@ GONE_LIVE: tuple[str, ...] = (
     "b1-answer-or-explain-to",
     "b1-until-by",
     "b1-although-but",
+    "b1-arrive-in-at",
+    "b1-during-while",
+    "b1-like-as",
+    "b1-make-do-more",
 )
 
 
