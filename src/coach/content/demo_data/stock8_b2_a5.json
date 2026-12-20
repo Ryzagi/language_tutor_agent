@@ -5,29 +5,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "The bus was full, so the driver ___ for the next one.",
-   "full": "The bus was full, so the driver told us to wait for the next one.",
+   "sentence": "Mum and Dad are late. The bus was full, so the driver ___ for the next one.",
+   "full": "Mum and Dad are late. The bus was full, so the driver told them to wait for the next one.",
    "options": [
     {
-     "text": "told us wait",
+     "text": "told them wait",
      "right": false,
      "tag": "want-object-no-to",
-     "ru": "После told us глаголу нужна частица to: told us to wait. Русское «подождать» — одно слово, вот to и теряется.",
-     "en": "After told us, the verb needs to: told us to wait. Russian «подождать» is one word, so to is easy to lose."
+     "ru": "После told them глаголу нужна частица to: told them to wait. Русское «подождать» — одно слово, вот to и теряется.",
+     "en": "After told them, the verb needs to: told them to wait. Russian «подождать» is one word, so to is easy to lose."
     },
     {
-     "text": "told us to wait",
+     "text": "told them to wait",
      "right": true,
      "tag": null,
-     "ru": "Указание водителя пересказывают так: told + кого + to + глагол — told us to wait.",
-     "en": "The driver's order is reported as told + the person + to + verb: told us to wait."
+     "ru": "Указание водителя пересказывают так: told + кого + to + глагол — told them to wait.",
+     "en": "The driver's order is reported as told + the person + to + verb: told them to wait."
     },
     {
-     "text": "told to us to wait",
+     "text": "told to them to wait",
      "right": false,
      "tag": "dative-to",
-     "ru": "Told ставят прямо перед тем, кому говорят, без to: told us. «Сказал нам» тянет к told to us.",
-     "en": "Told goes straight before the person, with no to: told us. Russian «сказал нам» pulls toward told to us."
+     "ru": "Told ставят прямо перед тем, кому говорят, без to: told them. «Сказать им» тянет к told to them.",
+     "en": "Told goes straight before the person, with no to: told them. Russian «сказать им» pulls toward told to them."
     }
    ],
    "translation_ru": null,
@@ -106,8 +106,8 @@
      "text": "asked us to don't be",
      "right": false,
      "tag": "to-before-dont",
-     "ru": "Don't не ставят после to. «Не» здесь — not, и оно стоит перед to: not to be.",
-     "en": "Don't cannot come after to. Here «не» is not, and it goes before to: not to be."
+     "ru": "Здесь don't не ставят после to. «Не» здесь — not, и оно стоит перед to: not to be.",
+     "en": "Here «не» is not, and it goes before to: not to be, not to don't be."
     }
    ],
    "translation_ru": null,
@@ -139,8 +139,8 @@
      "text": "It's from Nadia. She asked us to don't touch her cake.",
      "right": false,
      "tag": "to-before-dont",
-     "ru": "После to не бывает don't: «не трогать» — not to touch, где not стоит перед to.",
-     "en": "Don't never comes after to. «Не трогать» is not to touch, with not before to."
+     "ru": "Здесь после to не ставят don't: «не трогать» — not to touch, где not стоит перед to.",
+     "en": "Here not goes before to, not don't after it: «не трогать» is not to touch."
     },
     {
      "text": "It's from Nadia. She asked us not touch her cake.",
@@ -165,8 +165,8 @@
      "text": "told me to don't eat",
      "right": false,
      "tag": "to-before-dont",
-     "ru": "Don't после to не ставят. «Не есть» — not to eat: not идёт перед to.",
-     "en": "Don't does not go after to. «Не есть» is not to eat, with not before to."
+     "ru": "Здесь don't после to не ставят. «Не есть» — not to eat: not идёт перед to.",
+     "en": "Here don't does not go after to. «Не есть» is not to eat, with not before to."
     },
     {
      "text": "said me not to eat",
@@ -191,36 +191,36 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Аня сказала нам прийти в семь и ничего с собой не приносить»?",
-   "full": "Anya told us to come at seven and not to bring anything.",
+   "sentence": "Как сказать: «Аня сказала Диме прийти в семь и ничего с собой не приносить»?",
+   "full": "Anya told Dima to come at seven and not to bring anything.",
    "options": [
     {
-     "text": "Anya said us to come at seven and not to bring anything.",
+     "text": "Anya said Dima to come at seven and not to bring anything.",
      "right": false,
      "tag": "said-me",
-     "ru": "«Сказала нам» — не said us: said не берёт того, кому говорят. Нужно told us to come.",
-     "en": "«Сказала нам» is not said us: said does not take the person after it. Use told us to come."
+     "ru": "«Сказала Диме» — не said Dima: said не берёт того, кому говорят. Нужно told Dima to come.",
+     "en": "«Сказала Диме» is not said Dima: said does not take the person after it. Use told Dima to come."
     },
     {
-     "text": "Anya told us to come at seven and not to bring anything.",
+     "text": "Anya told Dima to come at seven and not to bring anything.",
      "right": true,
      "tag": null,
-     "ru": "После told us идут две части: to come и not to bring. «Ничего не приносить» — not to + глагол.",
-     "en": "Told us is followed by two parts: to come and not to bring. «Ничего не приносить» is not to + verb."
+     "ru": "После told Dima идут две части: to come и not to bring. «Ничего не приносить» — not to + глагол.",
+     "en": "Told Dima is followed by two parts: to come and not to bring. «Ничего не приносить» is not to + verb."
     },
     {
-     "text": "Anya told to us to come at seven and not to bring anything.",
+     "text": "Anya told to Dima to come at seven and not to bring anything.",
      "right": false,
      "tag": "dative-to",
-     "ru": "Told берёт того, кому говорят, без to: told us, а не told to us.",
-     "en": "Told takes the person with no to: told us, not told to us."
+     "ru": "Told берёт того, кому говорят, без to: told Dima, а не told to Dima.",
+     "en": "Told takes the person with no to: told Dima, not told to Dima."
     },
     {
-     "text": "Anya told us to come at seven and to don't bring anything.",
+     "text": "Anya told Dima to come at seven and to don't bring anything.",
      "right": false,
      "tag": "to-before-dont",
-     "ru": "После to не бывает don't. «Ничего не приносить» — not to bring anything.",
-     "en": "To is never followed by don't. «Ничего не приносить» is not to bring anything."
+     "ru": "Здесь после to не ставят don't. «Ничего не приносить» — not to bring anything.",
+     "en": "Here not goes before to, not don't after it: «ничего не приносить» is not to bring anything."
     }
    ],
    "translation_ru": null,
@@ -254,13 +254,6 @@
      "tag": "dative-to",
      "ru": "Told ставят прямо перед тем, кому говорят, без to: told me.",
      "en": "Told goes straight before the person, with no to: told me."
-    },
-    {
-     "text": "said me to reset",
-     "right": false,
-     "tag": "said-me",
-     "ru": "Said не ставят прямо перед me. С тем, кому говорят, нужен told: told me to reset.",
-     "en": "Said does not go straight before me. With the person, use told: told me to reset."
     }
    ],
    "translation_ru": null,
@@ -271,36 +264,36 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "Why are you whispering?",
-   "full": "The baby's asleep. Anna asked us not to wake him up.",
+   "sentence": "Where's Sam? Isn't he coming?",
+   "full": "Later. His boss told him to finish the report first.",
    "options": [
     {
-     "text": "The baby's asleep. Anna asked us don't wake him up.",
+     "text": "Later. His boss said him to finish the report first.",
      "right": false,
-     "tag": "dont-for-not-to",
-     "ru": "Don't wake him — это сама просьба Анны. В пересказе после asked us нужно not to wake.",
-     "en": "Don't wake him is Anna's request itself. In a report, asked us is followed by not to wake."
+     "tag": "said-me",
+     "ru": "Said не ставят прямо перед him: said him нельзя. С тем, кому говорят, нужен told him to finish.",
+     "en": "Said does not go straight before him, so said him is wrong. With the person, use told him to finish."
     },
     {
-     "text": "The baby's asleep. Anna asked us not wake him up.",
+     "text": "Later. His boss told him finish the report first.",
      "right": false,
      "tag": "want-object-no-to",
-     "ru": "После not пропущена частица to: not to wake him up.",
-     "en": "To is missing after not: not to wake him up."
+     "ru": "После told him пропущена частица to: told him to finish.",
+     "en": "To is missing after told him: told him to finish."
     },
     {
-     "text": "The baby's asleep. Anna asked us not to wake him up.",
+     "text": "Later. His boss told him to finish the report first.",
      "right": true,
      "tag": null,
-     "ru": "Просьбу «не будить» пересказывают через asked us not to + глагол: asked us not to wake him.",
-     "en": "Anna's request is reported with asked us not to + verb: asked us not to wake him."
+     "ru": "Указание начальника пересказывают так: told + кого + to + глагол — told him to finish.",
+     "en": "The boss's order is reported as told + the person + to + verb: told him to finish."
     },
     {
-     "text": "The baby's asleep. Anna asked us to don't wake him up.",
+     "text": "Later. His boss told to him to finish the report first.",
      "right": false,
-     "tag": "to-before-dont",
-     "ru": "Don't не может стоять после to. Нужно not перед to: not to wake.",
-     "en": "Don't cannot stand after to. Put not before to: not to wake."
+     "tag": "dative-to",
+     "ru": "Told берёт того, кому говорят, без to: told him, а не told to him.",
+     "en": "Told takes the person with no to: told him, not told to him."
     }
    ],
    "translation_ru": null,
@@ -312,28 +305,28 @@
    "interest": "general",
    "contrast": false,
    "sentence": "My sister is stuck at work, so she ___ her kids from school.",
-   "full": "My sister is stuck at work, so she asked me to pick up her kids from school.",
+   "full": "My sister is stuck at work, so she asked Dad to pick up her kids from school.",
    "options": [
     {
-     "text": "asked me pick up",
+     "text": "asked Dad pick up",
      "right": false,
      "tag": "want-object-no-to",
-     "ru": "После asked me глаголу нужна частица to: asked me to pick up.",
-     "en": "After asked me, the verb needs to: asked me to pick up."
+     "ru": "После asked Dad глаголу нужна частица to: asked Dad to pick up.",
+     "en": "After asked Dad, the verb needs to: asked Dad to pick up."
     },
     {
-     "text": "asked me to pick up",
+     "text": "asked Dad to pick up",
      "right": true,
      "tag": null,
-     "ru": "Просьбу сестры пересказывают так: asked + кого + to + глагол — asked me to pick up.",
-     "en": "The sister's request is reported as asked + the person + to + verb: asked me to pick up."
+     "ru": "Просьбу сестры пересказывают так: asked + кого + to + глагол — asked Dad to pick up.",
+     "en": "The sister's request is reported as asked + the person + to + verb: asked Dad to pick up."
     },
     {
-     "text": "said me to pick up",
+     "text": "said Dad to pick up",
      "right": false,
      "tag": "said-me",
-     "ru": "Said не берёт того, кому говорят, сразу после себя. С человеком нужно asked или told: asked me to pick up.",
-     "en": "Said does not take the person straight after it. With the person, use asked or told: asked me to pick up."
+     "ru": "Said не берёт того, кому говорят, сразу после себя. С человеком нужно asked или told: asked Dad to pick up.",
+     "en": "Said does not take the person straight after it. With the person, use asked or told: asked Dad to pick up."
     }
    ],
    "translation_ru": null,
@@ -344,69 +337,62 @@
    "kind": "pick_reply",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Why was your phone off all afternoon?",
-   "full": "I was with Dad. The nurse asked us not to use phones on the ward.",
+   "sentence": "Aren't you working this weekend?",
+   "full": "No, I'm off! The head nurse asked Anna to cover my shift.",
    "options": [
     {
-     "text": "I was with Dad. The nurse asked us not to use phones on the ward.",
+     "text": "No, I'm off! The head nurse asked Anna to cover my shift.",
      "right": true,
      "tag": null,
-     "ru": "Просьбу медсестры пересказывают так: asked + кого + not to + глагол — asked us not to use.",
-     "en": "The nurse's request is reported as asked + the person + not to + verb: asked us not to use."
+     "ru": "Просьбу старшей медсестры пересказывают так: asked + кого + to + глагол — asked Anna to cover.",
+     "en": "The head nurse's request is reported as asked + the person + to + verb: asked Anna to cover."
     },
     {
-     "text": "I was with Dad. The nurse asked us don't use phones on the ward.",
+     "text": "No, I'm off! The head nurse said Anna to cover my shift.",
      "right": false,
-     "tag": "dont-for-not-to",
-     "ru": "Don't use phones — это сама просьба. В пересказе после asked us нужно not to use.",
-     "en": "Don't use phones is the request itself. Reported after asked us, it becomes not to use."
+     "tag": "said-me",
+     "ru": "Said не ставят прямо перед тем, кому говорят: said Anna нельзя. С человеком нужно asked Anna или told Anna.",
+     "en": "Said does not go straight before the person, so said Anna is wrong. With the person, use asked Anna or told Anna."
     },
     {
-     "text": "I was with Dad. The nurse asked us to don't use phones on the ward.",
-     "right": false,
-     "tag": "to-before-dont",
-     "ru": "После to don't не ставят: «не пользоваться» — not to use, not перед to.",
-     "en": "To is not followed by don't. «Не пользоваться» is not to use, with not before to."
-    },
-    {
-     "text": "I was with Dad. The nurse asked us not use phones on the ward.",
+     "text": "No, I'm off! The head nurse asked Anna cover my shift.",
      "right": false,
      "tag": "want-object-no-to",
-     "ru": "После not не хватает частицы to: not to use.",
-     "en": "The word to is missing after not: not to use."
+     "ru": "После asked Anna пропущена частица to: asked Anna to cover.",
+     "en": "The word to is missing after asked Anna: asked Anna to cover."
     }
    ],
    "translation_ru": null,
-   "gloss": "ward — больничное отделение, палата"
+   "gloss": null
   },
   {
    "theme": "b2-reported-commands",
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "The receptionist ___ ten minutes before my appointment.",
-   "full": "The receptionist told me to arrive ten minutes before my appointment.",
+   "sentence": "Grandma's appointment is at nine, and the receptionist ___ ten minutes early.",
+   "full": "Grandma's appointment is at nine, and the receptionist told her to come ten minutes early.",
    "options": [
     {
-     "text": "told me arrive",
+     "text": "told her come",
      "right": false,
      "tag": "want-object-no-to",
-     "ru": "Между me и arrive нужна частица to: told me to arrive.",
-     "en": "To is needed between me and arrive: told me to arrive."
+     "ru": "Между her и come нужна частица to: told her to come.",
+     "en": "To is needed between her and come: told her to come."
     },
     {
-     "text": "told to me to arrive",
+     "text": "told to her to come",
      "right": false,
      "tag": "dative-to",
-     "ru": "Told берёт того, кому говорят, без to: told me to arrive, а не told to me.",
-     "en": "Told takes the person with no to: told me to arrive, not told to me."
+     "ru": "Told берёт того, кому говорят, без to: told her to come, а не told to her.",
+     "en": "Told takes the person with no to: told her to come, not told to her."
     },
     {
-     "text": "told me to arrive",
+     "text": "told her to come",
      "right": true,
      "tag": null,
-     "ru": "Указание пересказывают так: told + кого + to + глагол — told me to arrive.",
-     "en": "An instruction is reported as told + the person + to + verb: told me to arrive."
+     "ru": "Указание пересказывают так: told + кого + to + глагол — told her to come.",
+     "en": "An instruction is reported as told + the person + to + verb: told her to come."
     }
    ],
    "translation_ru": null,
@@ -431,8 +417,8 @@
      "text": "My team lead asked me to check Pasha's code and told me to don't rush.",
      "right": false,
      "tag": "to-before-dont",
-     "ru": "Don't не ставят после to: «не торопиться» — not to rush.",
-     "en": "Don't does not go after to: «не торопиться» is not to rush."
+     "ru": "Здесь don't не ставят после to: «не торопиться» — not to rush.",
+     "en": "Here not goes before to, not don't after it: «не торопиться» is not to rush."
     },
     {
      "text": "My team lead asked me to check Pasha's code and told me not to rush.",
@@ -491,35 +477,35 @@
    "interest": "chatting",
    "contrast": true,
    "sentence": "Can I share the pics from Lena's party?",
-   "full": "Better not. She asked us not to post them anywhere.",
+   "full": "I wouldn't. She asked us not to post them anywhere.",
    "options": [
     {
-     "text": "Better not. She asked us don't post them anywhere.",
+     "text": "I wouldn't. She asked us don't post them anywhere.",
      "right": false,
      "tag": "dont-for-not-to",
      "ru": "Don't post them — это сама просьба Лены. В пересказе после asked us нужно not to post.",
      "en": "Don't post them is Lena's request itself. In a report, asked us is followed by not to post."
     },
     {
-     "text": "Better not. She asked us not to post them anywhere.",
+     "text": "I wouldn't. She asked us not to post them anywhere.",
      "right": true,
      "tag": null,
      "ru": "Просьбу Лены «не выкладывать» пересказывают через not to: asked us not to post.",
      "en": "Lena's request is reported with not to: asked us not to post."
     },
     {
-     "text": "Better not. She said us not to post them anywhere.",
+     "text": "I wouldn't. She said us not to post them anywhere.",
      "right": false,
      "tag": "said-me",
      "ru": "Said не берёт того, кому говорят, сразу после себя: said us нельзя. Нужно asked us или told us not to post.",
      "en": "Said does not take the person straight after it, so said us is wrong. Use asked us or told us not to post."
     },
     {
-     "text": "Better not. She asked us to don't post them anywhere.",
+     "text": "I wouldn't. She asked us to don't post them anywhere.",
      "right": false,
      "tag": "to-before-dont",
-     "ru": "После to don't не ставят: «не выкладывать» — not to post.",
-     "en": "To is not followed by don't: «не выкладывать» is not to post."
+     "ru": "Здесь после to не ставят don't: «не выкладывать» — not to post.",
+     "en": "Here not goes before to, not don't after it: «не выкладывать» is not to post."
     }
    ],
    "translation_ru": null,
@@ -544,8 +530,8 @@
      "text": "asked me to don't be",
      "right": false,
      "tag": "to-before-dont",
-     "ru": "После to не ставят don't. Нужно not перед to: not to be late.",
-     "en": "Don't cannot follow to. Put not before to: not to be late."
+     "ru": "Здесь после to не ставят don't. Нужно not перед to: not to be late.",
+     "en": "Here don't does not follow to. Put not before to: not to be late."
     },
     {
      "text": "asked me don't be",
@@ -570,29 +556,29 @@
    "kind": "pick_reply",
    "interest": "marvel_rivals",
    "contrast": true,
-   "sentence": "Why did you switch heroes?",
-   "full": "Mia said we needed more healing and told me to switch.",
+   "sentence": "Why did Leo switch heroes?",
+   "full": "Mia said we needed more healing and told Leo to switch.",
    "options": [
     {
-     "text": "Mia said we needed more healing and told to me to switch.",
+     "text": "Mia said we needed more healing and told to Leo to switch.",
      "right": false,
      "tag": "dative-to",
-     "ru": "Told берёт того, кому говорят, без to: told me to switch.",
-     "en": "Told takes the person with no to: told me to switch."
+     "ru": "Told берёт того, кому говорят, без to: told Leo to switch.",
+     "en": "Told takes the person with no to: told Leo to switch."
     },
     {
-     "text": "Mia said we needed more healing and told me to switch.",
+     "text": "Mia said we needed more healing and told Leo to switch.",
      "right": true,
      "tag": null,
-     "ru": "В said we needed нет того, кому говорят, и said тут верен. С человеком нужен told: told me to switch.",
-     "en": "Said we needed has no person after said, so said is right there. With the person, use told: told me to switch."
+     "ru": "В said we needed нет того, кому говорят, и said тут верен. С человеком нужен told: told Leo to switch.",
+     "en": "Said we needed has no person after said, so said is right there. With the person, use told: told Leo to switch."
     },
     {
-     "text": "Mia said we needed more healing and said me to switch.",
+     "text": "Mia said we needed more healing and said Leo to switch.",
      "right": false,
      "tag": "said-me",
-     "ru": "В первой части said верно, а said me — нет: с тем, кому говорят, нужен told me to switch.",
-     "en": "Said is right in the first part, but said me is not. With the person, you need told me to switch."
+     "ru": "В первой части said верно, а said Leo — нет: с тем, кому говорят, нужен told Leo to switch.",
+     "en": "Said is right in the first part, but said Leo is not. With the person, you need told Leo to switch."
     }
    ],
    "translation_ru": null,
@@ -664,8 +650,8 @@
      "text": "Our jungler asked me to don't start it without him.",
      "right": false,
      "tag": "to-before-dont",
-     "ru": "После to don't не ставят: нужно not to start.",
-     "en": "To is never followed by don't. Say not to start."
+     "ru": "Здесь после to don't не ставят: нужно not to start.",
+     "en": "Here not goes before to, not don't after it: not to start."
     }
    ],
    "translation_ru": null,
@@ -697,8 +683,8 @@
      "text": "asked us to don't go",
      "right": false,
      "tag": "to-before-dont",
-     "ru": "Don't не ставят после to: not идёт перед to — not to go.",
-     "en": "Don't does not go after to. Not comes before to: not to go."
+     "ru": "Здесь don't не ставят после to: not идёт перед to — not to go.",
+     "en": "Here don't does not go after to. Not comes before to: not to go."
     },
     {
      "text": "asked us don't go",
@@ -756,29 +742,36 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "Before my first day, HR ___ my passport and bank details.",
-   "full": "Before my first day, HR told me to bring my passport and bank details.",
+   "sentence": "Before Oleg's first day, HR ___ his passport and bank details.",
+   "full": "Before Oleg's first day, HR told him to bring his passport and bank details.",
    "options": [
     {
-     "text": "said me to bring",
+     "text": "said him to bring",
      "right": false,
      "tag": "said-me",
-     "ru": "Said не ставят прямо перед me: said me нельзя. С тем, кому говорят, нужен told me to bring.",
-     "en": "Said does not go straight before me. With the person, use told me to bring."
+     "ru": "Said не ставят прямо перед him: said him нельзя. С тем, кому говорят, нужен told him to bring.",
+     "en": "Said does not go straight before him. With the person, use told him to bring."
     },
     {
-     "text": "told me to bring",
+     "text": "told him bring",
+     "right": false,
+     "tag": "want-object-no-to",
+     "ru": "После told him глаголу нужна частица to: told him to bring.",
+     "en": "After told him, the verb needs to: told him to bring."
+    },
+    {
+     "text": "told him to bring",
      "right": true,
      "tag": null,
-     "ru": "Указание отдела кадров пересказывают так: told + кого + to + глагол — told me to bring.",
-     "en": "HR's instruction is reported as told + the person + to + verb: told me to bring."
+     "ru": "Указание отдела кадров пересказывают так: told + кого + to + глагол — told him to bring.",
+     "en": "HR's instruction is reported as told + the person + to + verb: told him to bring."
     },
     {
-     "text": "told to me to bring",
+     "text": "told to him to bring",
      "right": false,
      "tag": "dative-to",
-     "ru": "После told того, кому говорят, ставят без to: told me, а не told to me.",
-     "en": "After told, the person comes with no to: told me, not told to me."
+     "ru": "После told того, кому говорят, ставят без to: told him, а не told to him.",
+     "en": "After told, the person comes with no to: told him, not told to him."
     }
    ],
    "translation_ru": null,
@@ -810,8 +803,8 @@
      "text": "Sorry, they asked me to don't share it with anyone.",
      "right": false,
      "tag": "to-before-dont",
-     "ru": "После to не бывает don't: «не рассказывать» — not to share.",
-     "en": "Don't never comes after to. «Не рассказывать» is not to share."
+     "ru": "Здесь после to не ставят don't: «не рассказывать» — not to share.",
+     "en": "Here not goes before to, not don't after it: «не рассказывать» is not to share."
     },
     {
      "text": "Sorry, they asked me not to share it with anyone.",
@@ -850,8 +843,8 @@
      "text": "told her to don't be",
      "right": false,
      "tag": "to-before-dont",
-     "ru": "Don't не стоит после to. «Не опаздывать» — not to be late.",
-     "en": "Don't does not stand after to. «Не опаздывать» is not to be late."
+     "ru": "Здесь don't не стоит после to. «Не опаздывать» — not to be late.",
+     "en": "Here don't does not stand after to. «Не опаздывать» is not to be late."
     }
    ],
    "translation_ru": null,
@@ -876,8 +869,8 @@
      "text": "The guide told the children to don't take photos in the hall.",
      "right": false,
      "tag": "to-before-dont",
-     "ru": "После to не ставят don't: «не фотографировать» — not to take photos.",
-     "en": "To is not followed by don't: «не фотографировать» is not to take photos."
+     "ru": "Здесь после to не ставят don't: «не фотографировать» — not to take photos.",
+     "en": "Here not goes before to, not don't after it: «не фотографировать» is not to take photos."
     },
     {
      "text": "The guide said the children not to take photos in the hall.",
@@ -902,36 +895,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "We'll be late for the wedding unless this traffic ___ moving soon.",
-   "full": "We'll be late for the wedding unless this traffic starts moving soon.",
+   "sentence": "We'll be late for the wedding unless we ___ in the next five minutes.",
+   "full": "We'll be late for the wedding unless we leave in the next five minutes.",
    "options": [
     {
-     "text": "will start",
+     "text": "will leave",
      "right": false,
      "tag": "will-after-if",
-     "ru": "После unless о будущем will не ставят, хотя по-русски «если не начнёт» — будущее время. Нужно starts.",
-     "en": "Unless does not take will for a future event here, though Russian «начнёт» is future. Use starts."
+     "ru": "После unless о будущем will не ставят, хотя по-русски «если не выйдем» — будущее время. Нужно leave.",
+     "en": "Here unless does not take will for a future event, though Russian «выйдем» is future. Use leave."
     },
     {
-     "text": "starts",
-     "right": true,
-     "tag": null,
-     "ru": "После unless о будущем ставят настоящее время, а у this traffic (оно) глагол с -s: starts.",
-     "en": "After unless, a future event takes the present, and this traffic (it) takes a verb with -s: starts."
-    },
-    {
-     "text": "doesn't start",
+     "text": "don't leave",
      "right": false,
      "tag": "unless-with-not",
-     "ru": "Unless уже значит «если не». С doesn't смысл переворачивается: опоздаем, если пробка поедет.",
-     "en": "Unless already means if not. With doesn't, the meaning turns round: we'll be late if the traffic moves."
+     "ru": "Unless уже значит «если не». С don't смысл переворачивается: опоздаем, если выйдем вовремя.",
+     "en": "Unless already means if not. With don't, the meaning turns round: we'll be late if we leave."
     },
     {
-     "text": "start",
-     "right": false,
-     "tag": "no-third-s",
-     "ru": "This traffic — это «оно», поэтому глагол с -s: starts, а не start.",
-     "en": "This traffic is one thing, it, so the verb takes -s: starts, not start."
+     "text": "leave",
+     "right": true,
+     "tag": null,
+     "ru": "После unless о будущем ставят настоящее время: unless we leave. С we глагол без -s.",
+     "en": "After unless, a future event takes the present: unless we leave. With we, the verb has no -s."
     }
    ],
    "translation_ru": null,
@@ -965,6 +951,13 @@
      "tag": "in-case-of-clause",
      "ru": "In case of ставят перед существительным (in case of fire). Перед we lose ours, где есть кто и глагол, нужно in case.",
      "en": "In case of goes before a noun, as in in case of fire. Before we lose ours, with a subject and a verb, use in case."
+    },
+    {
+     "text": "We always keep a spare set at hers in case if we lose ours. If we do, we just call her.",
+     "right": false,
+     "tag": "in-case-if",
+     "ru": "In case уже значит «на случай, если», и второе if не нужно: in case we lose ours.",
+     "en": "In case already holds the if of «на случай, если», so a second if is not needed: in case we lose ours."
     }
    ],
    "translation_ru": null,
@@ -975,40 +968,33 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "This video won't upload unless the Wi-Fi ___ faster.",
-   "full": "This video won't upload unless the Wi-Fi gets faster.",
+   "sentence": "The two apps won't sync unless they ___ the same account.",
+   "full": "The two apps won't sync unless they use the same account.",
    "options": [
     {
-     "text": "doesn't get",
-     "right": false,
-     "tag": "unless-with-not",
-     "ru": "В unless «не» уже есть. Doesn't get перевернёт смысл: видео загрузится, только если Wi-Fi останется медленным.",
-     "en": "Unless already holds the not. Doesn't get turns the meaning round: the video would upload only if the Wi-Fi stays slow."
-    },
-    {
-     "text": "get",
-     "right": false,
-     "tag": "no-third-s",
-     "ru": "The Wi-Fi — «оно», третье лицо: глаголу нужно -s, gets.",
-     "en": "The Wi-Fi is it, the third person: the verb needs -s, gets."
-    },
-    {
-     "text": "will get",
-     "right": false,
-     "tag": "will-after-if",
-     "ru": "О будущем после unless will не ставят: unless the Wi-Fi gets faster.",
-     "en": "After unless, a future event takes the present, not will: unless the Wi-Fi gets faster."
-    },
-    {
-     "text": "gets",
+     "text": "use",
      "right": true,
      "tag": null,
-     "ru": "Unless + настоящее время о будущем, и у the Wi-Fi (оно) глагол с -s: gets.",
-     "en": "Unless takes the present for the future, and the Wi-Fi (it) takes a verb with -s: gets."
+     "ru": "Unless + настоящее время о будущем: unless they use. С they глагол без -s.",
+     "en": "Unless takes the present for the future: unless they use. With they, the verb has no -s."
+    },
+    {
+     "text": "don't use",
+     "right": false,
+     "tag": "unless-with-not",
+     "ru": "В unless «не» уже есть. С don't вышло бы, что приложения синхронизируются, только если аккаунты разные.",
+     "en": "Unless already holds the not. With don't, it would say the apps sync only if they use different accounts."
+    },
+    {
+     "text": "will use",
+     "right": false,
+     "tag": "will-after-if",
+     "ru": "О будущем после unless will не ставят: unless they use the same account.",
+     "en": "After unless, a future event takes the present, not will: unless they use the same account."
     }
    ],
    "translation_ru": null,
-   "gloss": null
+   "gloss": "sync — синхронизироваться"
   },
   {
    "theme": "b2-unless-in-case",
@@ -1038,6 +1024,13 @@
      "tag": "if-for-in-case",
      "ru": "If значило бы, что копию делают уже после поломки. «На случай, если» о том, что делают заранее, — in case.",
      "en": "If would mean the backup comes after something breaks. For something done in advance, «на случай, если» is in case."
+    },
+    {
+     "text": "Before every update, I back up my code in case if something breaks.",
+     "right": false,
+     "tag": "in-case-if",
+     "ru": "«Если» уже входит в in case, поэтому if после него лишнее: in case something breaks.",
+     "en": "In case already holds the meaning of if, so a second if is not needed: in case something breaks."
     }
    ],
    "translation_ru": null,
@@ -1149,8 +1142,8 @@
      "text": "go",
      "right": false,
      "tag": "no-third-s",
-     "ru": "The power — «оно», поэтому goes, с окончанием -es.",
-     "en": "The power is it, so the verb is goes, with -es."
+     "ru": "Для the power местоимение — it, третье лицо, поэтому goes, с окончанием -es.",
+     "en": "For the power the pronoun is it, the third person, so the verb is goes, with -es."
     }
    ],
    "translation_ru": null,
@@ -1208,8 +1201,8 @@
      "text": "The flowers will die unless Kostya water them while we're away.",
      "right": false,
      "tag": "no-third-s",
-     "ru": "Kostya — он, третье лицо: глаголу нужно -s, waters.",
-     "en": "Kostya is one person, he, so the verb needs -s: waters."
+     "ru": "Для Kostya местоимение — he, третье лицо: глаголу нужно -s, waters.",
+     "en": "For Kostya the pronoun is he, the third person, so the verb needs -s: waters."
     },
     {
      "text": "The flowers will die unless Kostya waters them while we're away.",
@@ -1230,6 +1223,13 @@
    "sentence": "Dasha always saves her essay ___ her old laptop freezes.",
    "full": "Dasha always saves her essay in case her old laptop freezes.",
    "options": [
+    {
+     "text": "in case if",
+     "right": false,
+     "tag": "in-case-if",
+     "ru": "In case уже значит «на случай, если», второе if тут не нужно: in case her old laptop freezes.",
+     "en": "In case already holds the if of «на случай, если», so a second if is not needed here."
+    },
     {
      "text": "if",
      "right": false,
@@ -1307,8 +1307,8 @@
      "text": "stay",
      "right": false,
      "tag": "no-third-s",
-     "ru": "The temperature — третье лицо, «она», поэтому stays, с -s.",
-     "en": "The temperature is it, the third person, so the verb is stays, with -s."
+     "ru": "Для the temperature местоимение — it, третье лицо, поэтому stays, с -s.",
+     "en": "For the temperature the pronoun is it, the third person, so the verb is stays, with -s."
     },
     {
      "text": "stays",
@@ -1321,8 +1321,8 @@
      "text": "will stay",
      "right": false,
      "tag": "will-after-if",
-     "ru": "Will после as long as не ставят, хотя по-русски «будет держаться». Нужно stays.",
-     "en": "Here as long as is about the future, but it takes the present, not will, though Russian says «будет держаться». Use stays."
+     "ru": "О будущем после as long as will не ставят, хотя по-русски «будет держаться». Нужно stays.",
+     "en": "After as long as, a future event takes the present, not will, though Russian says «будет держаться». Use stays."
     }
    ],
    "translation_ru": null,
@@ -1377,6 +1377,13 @@
    "full": "Dad usually keeps a blanket in the car in case we get stuck in the snow.",
    "options": [
     {
+     "text": "in case if",
+     "right": false,
+     "tag": "in-case-if",
+     "ru": "«Если» уже входит в in case, так что if после него лишнее: in case we get stuck.",
+     "en": "In case already holds the meaning of if, so a second if is not needed: in case we get stuck."
+    },
+    {
      "text": "in case of",
      "right": false,
      "tag": "in-case-of-clause",
@@ -1420,8 +1427,8 @@
      "text": "I won't move to London unless the new job pay more.",
      "right": false,
      "tag": "no-third-s",
-     "ru": "The new job — «она», третье лицо: pays, с -s.",
-     "en": "The new job is it, the third person: pays, with -s."
+     "ru": "Для the new job местоимение — it, третье лицо: pays, с -s.",
+     "en": "For the new job the pronoun is it, the third person: pays, with -s."
     },
     {
      "text": "I won't move to London unless the new job doesn't pay more.",
@@ -1469,6 +1476,13 @@
      "tag": "in-case-of-clause",
      "ru": "In case of — перед существительным. Перед I forget them, где есть кто и глагол, нужно in case.",
      "en": "In case of comes before a noun. Before I forget them, with a subject and a verb, use in case."
+    },
+    {
+     "text": "in case if",
+     "right": false,
+     "tag": "in-case-if",
+     "ru": "In case уже значит «на случай, если», и if после него не нужен: in case I forget them.",
+     "en": "In case already holds the if of «на случай, если», so no second if is needed: in case I forget them."
     }
    ],
    "translation_ru": null,
@@ -1582,6 +1596,13 @@
    "full": "In the mountains I always carry a paper map in case my phone loses signal.",
    "options": [
     {
+     "text": "in case if",
+     "right": false,
+     "tag": "in-case-if",
+     "ru": "«Если» уже есть в in case, второе if не нужно: in case my phone loses signal.",
+     "en": "In case already holds the meaning of if, so a second if is not needed: in case my phone loses signal."
+    },
+    {
      "text": "in case of",
      "right": false,
      "tag": "in-case-of-clause",
@@ -1640,7 +1661,7 @@
      "right": false,
      "tag": "no-third-s",
      "ru": "The payload — одна вещь, третье лицо: глаголу нужно -s, moves.",
-     "en": "The payload is one thing, it, so the verb needs -s: moves."
+     "en": "For the payload the pronoun is it, the third person, so the verb needs -s: moves."
     }
    ],
    "translation_ru": null,
@@ -1651,8 +1672,8 @@
    "kind": "fill_gap",
    "interest": "marvel_rivals",
    "contrast": true,
-   "sentence": "I'll play Vanguard tonight ___ one of you heals me.",
-   "full": "I'll play Vanguard tonight as long as one of you heals me.",
+   "sentence": "I'll play Vanguard tonight ___ someone heals me.",
+   "full": "I'll play Vanguard tonight as long as someone heals me.",
    "options": [
     {
      "text": "as long as",
@@ -1691,8 +1712,8 @@
      "text": "Yes, unless my train get in late again.",
      "right": false,
      "tag": "no-third-s",
-     "ru": "My train — «он», третье лицо: gets, с -s.",
-     "en": "My train is it, the third person: gets, with -s."
+     "ru": "Для my train местоимение — it, третье лицо: gets, с -s.",
+     "en": "For my train the pronoun is it, the third person: gets, with -s."
     },
     {
      "text": "Yes, unless my train gets in late again.",
@@ -1731,8 +1752,8 @@
      "text": "I can work from home tomorrow if only the internet is back by then.",
      "right": false,
      "tag": "if-only-for-as-long-as",
-     "ru": "If only — дословный перевод «если только». В условии нужно as long as или only if.",
-     "en": "If only is a word-for-word copy of «если только». A condition needs as long as or only if."
+     "ru": "If only — дословный перевод «если только». В таком условии нужно as long as или only if.",
+     "en": "If only copies «если только» word for word. In a condition like this, use as long as or only if."
     },
     {
      "text": "I can work from home tomorrow as long as the internet is back by then.",
