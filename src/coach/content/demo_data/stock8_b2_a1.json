@@ -824,7 +824,7 @@
      "text": "When you're back next summer, your little brother will already has grown taller than you.",
      "right": false,
      "tag": "s-after-modal",
-     "ru": "С will have не меняется ни с каким подлежащим, и с your little brother тоже: will have grown.",
+     "ru": "После will всегда have, с любым подлежащим, и с your little brother тоже: will have grown.",
      "en": "With will, have keeps its base form for every subject, your little brother too: will have grown."
     },
     {
@@ -991,8 +991,8 @@
      "text": "Vera had her car for twenty years by the time she sold it.",
      "right": false,
      "tag": "ps-for-had",
-     "ru": "С одним had двадцать лет будто идут уже после продажи. By the time показывает: они шли до неё, had had.",
-     "en": "With had alone, the twenty years seem to come after the sale. By the time shows they went on up to it: had had."
+     "ru": "Had здесь — Past Simple и не показывает, что двадцать лет шли до продажи. By the time смотрит назад от неё: had had.",
+     "en": "Had here is the past simple and does not show the twenty years going on up to the sale. By the time looks back from it: had had."
     }
    ],
    "translation_ru": null,
@@ -1054,11 +1054,11 @@
      "en": "Was living shows only what was going on when we met. Since 2015 counts the time from the start up to that moment: had been living."
     },
     {
-     "text": "lived",
+     "text": "had been live",
      "right": false,
-     "tag": "ps-for-had",
-     "ru": "Lived не показывает, что время идёт с 2015 года до встречи. От начала до момента в прошлом — had been living.",
-     "en": "Lived does not show the time going from 2015 up to the meeting. From a start up to a past moment: had been living."
+     "tag": "continuous-no-ing",
+     "ru": "Been стоит, но live без -ing. Нужно had been + форма на -ing: had been living.",
+     "en": "Been is there, but live has no -ing. It is had been + the -ing form: had been living."
     },
     {
      "text": "has been living",
@@ -1127,18 +1127,18 @@
      "en": "Sat does not show the wait went on from eight up to the appointment. Since + a start, up to a past moment, takes had been sitting."
     },
     {
-     "text": "had sitting",
+     "text": "had been sit",
      "right": false,
-     "tag": "ppc-no-been",
-     "ru": "Между had и sitting нужно been: had been sitting. Had + -ing без been не бывает.",
-     "en": "Been must stand between had and sitting: had been sitting. Had + -ing is not an English tense."
+     "tag": "continuous-no-ing",
+     "ru": "Been на месте, но sit без -ing. Нужно had been + форма на -ing: had been sitting.",
+     "en": "Been is in place, but sit has no -ing. It must be had been + the -ing form: had been sitting."
     },
     {
      "text": "had been sitting",
      "right": true,
      "tag": null,
-     "ru": "Орлов сидел в очереди с восьми до той минуты, когда врач его принял. От начала (since eight) до момента в прошлом: had been sitting.",
-     "en": "Mr Orlov sat there from eight up to the moment the doctor saw him. From a start (since eight) up to a past moment: had been sitting."
+     "ru": "Ожидание Орлова шло с восьми до той минуты, когда врач его принял. От начала (since eight) до момента в прошлом: had been sitting.",
+     "en": "Mr Orlov's wait went on from eight up to the moment the doctor saw him. From a start (since eight) up to a past moment: had been sitting."
     },
     {
      "text": "was sitting",
@@ -1269,29 +1269,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Утром улицы были мокрые: всю ночь шёл дождь»?",
-   "full": "In the morning the streets were wet: it had been raining all night.",
+   "sentence": "Как сказать: «Когда мы проснулись в прошлое воскресенье, дождь шёл уже всю ночь»?",
+   "full": "It had been raining all night when we woke up last Sunday.",
    "options": [
     {
-     "text": "In the morning the streets were wet: it had raining all night.",
+     "text": "It had raining all night when we woke up last Sunday.",
      "right": false,
      "tag": "ppc-no-been",
      "ru": "Между had и raining нужно been: had been raining.",
      "en": "Been must come between had and raining: had been raining."
     },
     {
-     "text": "In the morning the streets were wet: it has been raining all night.",
+     "text": "It has been raining all night when we woke up last Sunday.",
      "right": false,
      "tag": "pp-for-had",
-     "ru": "Has been raining связывает дождь с настоящим. Но улицы были мокрые в прошлом (were): дождь шёл до того утра, had been raining.",
-     "en": "Has been raining links the rain to now. But the streets were wet in the past (were): the rain went on up to that morning, had been raining."
+     "ru": "Has been raining связывает дождь с настоящим. Но мы проснулись в прошлое воскресенье (woke up): считаем до того утра, had been raining.",
+     "en": "Has been raining links the rain to now. But we woke up last Sunday (woke up): we count up to that morning, had been raining."
     },
     {
-     "text": "In the morning the streets were wet: it had been raining all night.",
+     "text": "It had been raining all night when we woke up last Sunday.",
      "right": true,
      "tag": null,
-     "ru": "Мокрые улицы утром — след дождя, который шёл всю ночь до этого момента: had been raining.",
-     "en": "The wet streets in the morning are a sign of the rain that went on all night before then: had been raining."
+     "ru": "Дождь шёл всю ночь до того, как мы проснулись, — до момента в прошлом: had been raining.",
+     "en": "The rain went on all night up to the moment we woke up, a past moment: had been raining."
     }
    ],
    "translation_ru": null,
@@ -1393,11 +1393,11 @@
      "en": "Five years of the same tasks went on up to the day you left, a past moment. With by the time: had been doing."
     },
     {
-     "text": "I needed a change. By the time I left, I had doing the same tasks for five years.",
+     "text": "I needed a change. By the time I left, I had been do the same tasks for five years.",
      "right": false,
-     "tag": "ppc-no-been",
-     "ru": "Без been времени нет: had doing. Нужно had been doing.",
-     "en": "Without been there is no tense: had doing. It must be had been doing."
+     "tag": "continuous-no-ing",
+     "ru": "После had been глагол нужен с -ing: had been doing, а не had been do.",
+     "en": "After had been, the verb needs -ing: had been doing, not had been do."
     }
    ],
    "translation_ru": null,
@@ -1419,11 +1419,11 @@
      "en": "Called does not show the calls went on from lunch up to the moment Mum picked up. Since + a start, up to a past moment: had been calling."
     },
     {
-     "text": "had calling",
+     "text": "had been call",
      "right": false,
-     "tag": "ppc-no-been",
-     "ru": "Had calling — так не говорят: после had перед формой на -ing нужно been, had been calling.",
-     "en": "Had calling does not work: after had, the -ing form needs been before it, had been calling."
+     "tag": "continuous-no-ing",
+     "ru": "Had been есть, но call остался без -ing. Время — had been + -ing: had been calling.",
+     "en": "Had been is there, but call has no -ing. The tense is had been + -ing: had been calling."
     },
     {
      "text": "was calling",
@@ -1682,7 +1682,7 @@
      "right": true,
      "tag": null,
      "ru": "Знакомство длилось две недели до брони. Know — глагол состояния, поэтому had + третья форма: had only known.",
-     "en": "You knew each other for two weeks up to the booking. Know is a verb of state, so it takes had + past participle: had only known."
+     "en": "Your friendship went on for two weeks up to the booking. Know is a verb of state, so it takes had + past participle: had only known."
     },
     {
      "text": "I know! We had only been knowing each other for two weeks when we booked it.",
@@ -1729,7 +1729,7 @@
      "right": true,
      "tag": null,
      "ru": "Игра за Ану шла месяцами до первого рейтингового матча — до момента в прошлом: had been playing.",
-     "en": "You played Ana for months up to your first ranked match, a past moment: had been playing."
+     "en": "Your practice on Ana went on for months up to your first ranked match, a past moment: had been playing."
     }
    ],
    "translation_ru": null,
@@ -1740,29 +1740,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Аня была уставшей: она уже несколько недель плохо спала»?",
-   "full": "Anya was tired: she hadn't been sleeping well for weeks.",
+   "sentence": "Как сказать: «На свадьбе Олега прошлым летом Аня выглядела уставшей: она уже несколько недель плохо спала»?",
+   "full": "At Oleg's wedding last summer, Anya looked tired: she hadn't been sleeping well for weeks.",
    "options": [
     {
-     "text": "Anya was tired: she hasn't been sleeping well for weeks.",
+     "text": "At Oleg's wedding last summer, Anya looked tired: she hasn't been sleeping well for weeks.",
      "right": false,
      "tag": "pp-for-had",
-     "ru": "Hasn't been sleeping — о времени до сейчас. Но Аня была уставшей в прошлом (was): считаем до того момента, hadn't been sleeping.",
-     "en": "Hasn't been sleeping counts up to now. But Anya was tired in the past (was): we count up to that moment, hadn't been sleeping."
+     "ru": "Hasn't been sleeping — о времени до сейчас. Но свадьба была прошлым летом: считаем до того момента, hadn't been sleeping.",
+     "en": "Hasn't been sleeping counts up to now. But the wedding was last summer: we count up to that moment, hadn't been sleeping."
     },
     {
-     "text": "Anya was tired: she hadn't sleeping well for weeks.",
+     "text": "At Oleg's wedding last summer, Anya looked tired: she hadn't sleeping well for weeks.",
      "right": false,
      "tag": "ppc-no-been",
      "ru": "Пропущено been: hadn't sleeping не время. Нужно hadn't been sleeping.",
      "en": "Been is missing: hadn't sleeping is not a tense. It must be hadn't been sleeping."
     },
     {
-     "text": "Anya was tired: she hadn't been sleeping well for weeks.",
+     "text": "At Oleg's wedding last summer, Anya looked tired: she hadn't been sleeping well for weeks.",
      "right": true,
      "tag": null,
-     "ru": "Усталость — в прошлом (was tired), а плохой сон шёл неделями до этого. Отрицание: hadn't been + -ing, hadn't been sleeping.",
-     "en": "The tiredness is in the past (was tired), and the bad sleep went on for weeks before it. The negative is hadn't been + -ing."
+     "ru": "Свадьба — момент в прошлом (last summer), а плохой сон шёл неделями до неё. Отрицание: hadn't been + -ing, hadn't been sleeping.",
+     "en": "The wedding is a past moment (last summer), and the bad sleep went on for weeks up to it. The negative is hadn't been + -ing."
     }
    ],
    "translation_ru": null,
@@ -1784,11 +1784,11 @@
      "en": "The three hours outside went on up to the start of the concert, a past moment: had been standing."
     },
     {
-     "text": "So by the time it started, you had standing outside for three hours?",
+     "text": "So by the time it started, you had been stand outside for three hours?",
      "right": false,
-     "tag": "ppc-no-been",
-     "ru": "Без been формы нет: had standing. Нужно had been standing.",
-     "en": "There is no form without been: had standing. It must be had been standing."
+     "tag": "continuous-no-ing",
+     "ru": "У stand нет -ing, а после had been он нужен: had been standing.",
+     "en": "Stand has no -ing, and after had been it needs one: had been standing."
     },
     {
      "text": "So by the time it started, you stood outside for three hours?",
