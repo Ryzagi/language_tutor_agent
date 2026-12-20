@@ -101,6 +101,13 @@
      "tag": "no-article",
      "ru": "Таксистов много, папа один из них, поэтому нужен a: as a taxi driver. В русском артиклей нет.",
      "en": "Your dad is one of many taxi drivers, so you need a: as a taxi driver. Russian has no articles, so a is easy to forget."
+    },
+    {
+     "text": "how a",
+     "right": false,
+     "tag": "how-for-as-like",
+     "ru": "How a taxi driver — перевод «как таксист». How значит «как? каким образом?», а для профессии нужен as: works as a taxi driver.",
+     "en": "How a taxi driver copies «как таксист». How asks «каким образом?», but for a job English uses as: works as a taxi driver."
     }
    ],
    "translation_ru": null,
@@ -195,11 +202,11 @@
      "en": "Works a swimming coach has lost as. «Работает тренером» shows the job with an ending; English needs the word as."
     },
     {
-     "text": "Lev works as swimming coach, and he swims like a fish.",
+     "text": "Lev works how a swimming coach, and he swims like a fish.",
      "right": false,
-     "tag": "no-article",
-     "ru": "Тренеров по плаванию много, Лев один из них, поэтому нужен a: as a swimming coach.",
-     "en": "Lev is one of many swimming coaches, so the job needs a: works as a swimming coach."
+     "tag": "how-for-as-like",
+     "ru": "Works how a swimming coach — калька с «работает как тренер». How спрашивает «каким образом?», а о работе говорят as: works as a swimming coach.",
+     "en": "Works how a swimming coach copies «работает как тренер». How asks «каким образом?», but a job takes as: works as a swimming coach."
     },
     {
      "text": "Lev works as a swimming coach, and he swims like a fish.",
@@ -228,13 +235,6 @@
    "full": "Kostya's jacket always smells like a garage: he works as a car mechanic.",
    "options": [
     {
-     "text": "Kostya's jacket always smells like a garage: he works as a car mechanic.",
-     "right": true,
-     "tag": null,
-     "ru": "Куртка только пахнет похоже на гараж, поэтому like a garage. А автомеханик — работа Кости, поэтому as a car mechanic.",
-     "en": "The jacket only smells similar to a garage, so like a garage. Car mechanic is Kostya's job, so as a car mechanic."
-    },
-    {
      "text": "Kostya's jacket always smells like a garage: he works a car mechanic.",
      "right": false,
      "tag": "as-left-out",
@@ -247,6 +247,20 @@
      "tag": "as-for-like",
      "ru": "После smells для сходства нужен like: smells like a garage. As a garage говорит, чем вещь является, а куртка не гараж.",
      "en": "After smells, a likeness takes like: smells like a garage. As a garage says what a thing is, and a jacket is not a garage."
+    },
+    {
+     "text": "Kostya's jacket always smells like a garage: he works how a car mechanic.",
+     "right": false,
+     "tag": "how-for-as-like",
+     "ru": "Works how a car mechanic — дословное «работает как автомеханик». How — это «как?» в вопросе, а для работы нужен as.",
+     "en": "He works how a car mechanic is «как автомеханик» word for word. How is the «как?» of questions; for a job, use as."
+    },
+    {
+     "text": "Kostya's jacket always smells like a garage: he works as a car mechanic.",
+     "right": true,
+     "tag": null,
+     "ru": "Куртка только пахнет похоже на гараж, поэтому like a garage. А автомеханик — работа Кости, поэтому as a car mechanic.",
+     "en": "The jacket only smells similar to a garage, so like a garage. Car mechanic is Kostya's job, so as a car mechanic."
     }
    ],
    "translation_ru": null,
@@ -264,7 +278,7 @@
      "text": "As you know from my CV, I worked an accountant for five years.",
      "right": false,
      "tag": "as-left-out",
-     "ru": "I worked an accountant: потерялось as. «Работать бухгалтером» по-русски хватает окончания, а английскому нужно as.",
+     "ru": "I worked an accountant: потерялось as. В «работать бухгалтером» роль видна по окончанию, а английскому нужно as.",
      "en": "I worked an accountant has lost as. «Работать бухгалтером» needs only an ending in Russian, but English needs as."
     },
     {
@@ -280,6 +294,13 @@
      "tag": "no-article",
      "ru": "Бухгалтер — обычная профессия, бухгалтеров много, поэтому нужен an: as an accountant.",
      "en": "Accountant is a common job that many people do, so it needs an: as an accountant. Russian has no articles, so it is easy to drop."
+    },
+    {
+     "text": "As you know from my CV, I worked how an accountant for five years.",
+     "right": false,
+     "tag": "how-for-as-like",
+     "ru": "How an accountant — дословное «как бухгалтер». How спрашивает «каким образом?», а для профессии нужен as: worked as an accountant.",
+     "en": "How an accountant copies «как бухгалтер». How asks «каким образом?»; for a job, English uses as: worked as an accountant."
     }
    ],
    "translation_ru": null,
@@ -440,18 +461,25 @@
      "en": "I'm working a lifeguard has lost as. «Работаю спасателем» needs only an ending in Russian, but English needs as."
     },
     {
-     "text": "I'll be there all day! I'm working as a lifeguard this summer.",
-     "right": true,
-     "tag": null,
-     "ru": "Спасатель — твоя работа на лето: working as a lifeguard, с as и a перед профессией.",
-     "en": "Lifeguard is your job this summer: working as a lifeguard, with as and a before the job."
-    },
-    {
      "text": "I'll be there all day! I'm working as lifeguard this summer.",
      "right": false,
      "tag": "no-article",
      "ru": "Спасателей на пляже несколько, поэтому перед lifeguard нужен a: as a lifeguard.",
      "en": "A beach has several lifeguards, and you are one of them: as a lifeguard. Russian has no articles, so a is easy to drop."
+    },
+    {
+     "text": "I'll be there all day! I'm working how a lifeguard this summer.",
+     "right": false,
+     "tag": "how-for-as-like",
+     "ru": "Working how a lifeguard — калька с «работаю как спасатель». How — вопрос «как?», а для работы в какой-то роли нужен as.",
+     "en": "Working how a lifeguard copies «работаю как спасатель». How is the question word «как?»; for a job or a role, use as."
+    },
+    {
+     "text": "I'll be there all day! I'm working as a lifeguard this summer.",
+     "right": true,
+     "tag": null,
+     "ru": "Спасатель — твоя работа на лето: working as a lifeguard, с as и a перед профессией.",
+     "en": "Lifeguard is your job this summer: working as a lifeguard, with as and a before the job."
     }
    ],
    "translation_ru": null,
@@ -525,6 +553,13 @@
      "tag": null,
      "ru": "Ветеринар — её работа: works as a vet. А квартира только похожа на зоопарк: looks like a zoo.",
      "en": "Vet is her job: works as a vet. The flat only looks similar to a zoo: looks like a zoo."
+    },
+    {
+     "text": "She's nice! She works how a vet, and our flat looks like a zoo now.",
+     "right": false,
+     "tag": "how-for-as-like",
+     "ru": "Works how a vet — дословное «работает как ветеринар». How профессию не называет: о работе говорят works as a vet.",
+     "en": "Works how a vet copies «работает как ветеринар». How does not name a job; English says works as a vet."
     }
    ],
    "translation_ru": null,
@@ -612,13 +647,6 @@
    "full": "Tiring! I worked as a waiter for ten hours, and now my legs feel like jelly.",
    "options": [
     {
-     "text": "Tiring! I worked as a waiter for ten hours, and now my legs feel like jelly.",
-     "right": true,
-     "tag": null,
-     "ru": "Официант — твоя работа в тот день: worked as a waiter. А ноги не желе, они только так ощущаются: feel like jelly.",
-     "en": "Waiter was your job that day: worked as a waiter. Your legs are not jelly, they only feel like it: feel like jelly."
-    },
-    {
      "text": "Tiring! I worked a waiter for ten hours, and now my legs feel like jelly.",
      "right": false,
      "tag": "as-left-out",
@@ -631,6 +659,20 @@
      "tag": "as-for-like",
      "ru": "После feel для сходства нужен like: feel like jelly. Ноги не желе, они только похоже ощущаются.",
      "en": "After feel, a likeness takes like: my legs feel like jelly. They are not jelly, they only feel similar."
+    },
+    {
+     "text": "Tiring! I worked how a waiter for ten hours, and now my legs feel like jelly.",
+     "right": false,
+     "tag": "how-for-as-like",
+     "ru": "Worked how a waiter — «работать как официант» слово в слово. How значит «каким образом?», а для работы нужен as: worked as a waiter.",
+     "en": "Worked how a waiter is «работать как официант» word for word. How means «каким образом?»; for a job, use as: worked as a waiter."
+    },
+    {
+     "text": "Tiring! I worked as a waiter for ten hours, and now my legs feel like jelly.",
+     "right": true,
+     "tag": null,
+     "ru": "Официант — твоя работа в тот день: worked as a waiter. А ноги не желе, они только так ощущаются: feel like jelly.",
+     "en": "Waiter was your job that day: worked as a waiter. Your legs are not jelly, they only feel like it: feel like jelly."
     }
    ],
    "translation_ru": null,
@@ -652,6 +694,13 @@
      "en": "Work a security guard has lost as. «Работает охранником» has no extra word, but English needs as before the job."
     },
     {
+     "text": "Does your brother still work as security guard?",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Охранников много, брат один из них, поэтому нужен a: as a security guard.",
+     "en": "Your brother is one of many security guards, so the job needs a: as a security guard."
+    },
+    {
      "text": "Does your brother still work as a security guard?",
      "right": true,
      "tag": null,
@@ -659,11 +708,11 @@
      "en": "Security guard is his job: work as a security guard. A question needs as and a too."
     },
     {
-     "text": "Does your brother still work as security guard?",
+     "text": "Does your brother still work how a security guard?",
      "right": false,
-     "tag": "no-article",
-     "ru": "Охранников много, брат один из них, поэтому нужен a: as a security guard.",
-     "en": "Your brother is one of many security guards, so the job needs a: as a security guard."
+     "tag": "how-for-as-like",
+     "ru": "Work how a security guard — дословное «работает как охранник». How здесь не годится: о профессии говорят as.",
+     "en": "Work how a security guard copies «работает как охранник». How does not fit here: a job takes as, work as a security guard."
     }
    ],
    "translation_ru": null,
@@ -741,24 +790,24 @@
    "interest": "chatting",
    "contrast": false,
    "sentence": "Did your sister find a job?",
-   "full": "Yes, she has a job as a pilot now! She looks like a film star in her uniform.",
+   "full": "Yes, she was hired as a pilot! She looks like a film star in her uniform.",
    "options": [
     {
-     "text": "Yes, she has a job like a pilot now! She looks like a film star in her uniform.",
+     "text": "Yes, she was hired like a pilot! She looks like a film star in her uniform.",
      "right": false,
      "tag": "like-for-as",
-     "ru": "Сестра сама пилот, это её работа, поэтому a job as a pilot. Like a pilot значит «похожа на пилота».",
-     "en": "Your sister really is a pilot: it is her job, so a job as a pilot. Like a pilot means «похожа на пилота»."
+     "ru": "Сестру взяли на работу, теперь она в самом деле пилот, поэтому as a pilot. Like a pilot значит «похожа на пилота».",
+     "en": "Your sister got the job, so she really is a pilot now: that needs as. Like a pilot means «похожа на пилота»."
     },
     {
-     "text": "Yes, she has a job as a pilot now! She looks like a film star in her uniform.",
+     "text": "Yes, she was hired as a pilot! She looks like a film star in her uniform.",
      "right": true,
      "tag": null,
-     "ru": "Пилот — работа сестры: a job as a pilot. А на кинозвезду она только похожа: looks like a film star.",
-     "en": "Pilot is your sister's job: a job as a pilot. She is not a film star, she only looks like one: looks like a film star."
+     "ru": "Пилот — новая работа сестры: was hired as a pilot. А на кинозвезду она только похожа: looks like a film star.",
+     "en": "Pilot is your sister's new job: was hired as a pilot. She is not a film star, she only looks like one: looks like a film star."
     },
     {
-     "text": "Yes, she has a job as a pilot now! She looks as a film star in her uniform.",
+     "text": "Yes, she was hired as a pilot! She looks as a film star in her uniform.",
      "right": false,
      "tag": "as-for-like",
      "ru": "После looks для сходства нужен like: looks like a film star. As a film star говорит, кто она, а сестра не кинозвезда.",
@@ -807,24 +856,24 @@
    "interest": "general",
    "contrast": true,
    "sentence": "Wow, our pizza is here already!",
-   "full": "That's Amir. He was hired as a courier last week, and he rides like the wind!",
+   "full": "That's Amir. He started as a courier last week, and he rides like the wind!",
    "options": [
     {
-     "text": "That's Amir. He was hired as a courier last week, and he rides like the wind!",
+     "text": "That's Amir. He started as a courier last week, and he rides like the wind!",
      "right": true,
      "tag": null,
-     "ru": "Курьер — работа Амира: was hired as a courier. А ветром он не стал, только мчится похоже: rides like the wind.",
-     "en": "Courier is Amir's job: was hired as a courier. He is not the wind, he only rides very fast, like it: rides like the wind."
+     "ru": "Курьер — работа Амира: started as a courier. А ветром он не стал, только мчится похоже: rides like the wind.",
+     "en": "Courier is Amir's job: started as a courier. He is not the wind, he only rides very fast, like it: rides like the wind."
     },
     {
-     "text": "That's Amir. He was hired like a courier last week, and he rides like the wind!",
+     "text": "That's Amir. He started like a courier last week, and he rides like the wind!",
      "right": false,
      "tag": "like-for-as",
-     "ru": "Амира взяли курьером, это его работа, поэтому as a courier. Like a courier значит «похож на курьера».",
-     "en": "Amir got the job, so he really is a courier: that needs as. Like a courier means «похож на курьера»."
+     "ru": "Амир начал работать курьером, это его работа, поэтому as a courier. Like a courier значит «похож на курьера».",
+     "en": "Amir started work as a courier: it is his job, so that needs as. Like a courier means «похож на курьера»."
     },
     {
-     "text": "That's Amir. He was hired as a courier last week, and he rides as the wind!",
+     "text": "That's Amir. He started as a courier last week, and he rides as the wind!",
      "right": false,
      "tag": "as-for-like",
      "ru": "As the wind говорит, кто такой Амир, а он не ветер. Для сходства нужен like: rides like the wind.",
@@ -912,8 +961,8 @@
      "text": "does",
      "right": true,
      "tag": null,
-     "ru": "Do research — «заниматься исследованиями». С my aunt — does, а research без a.",
-     "en": "Do research means «заниматься исследованиями». With my aunt, use does, and research takes no a."
+     "ru": "Do research — «заниматься исследованиями»: research идёт с do, и a перед ним не ставят. После my aunt глагол с -s: does.",
+     "en": "Do research means «заниматься исследованиями»: research goes with do and takes no a. After my aunt, the verb takes -s: does."
     },
     {
      "text": "makes",
@@ -1150,8 +1199,8 @@
      "text": "make",
      "right": true,
      "tag": null,
-     "ru": "Make progress — устойчивая пара. После to — make, а progress без a: to make progress.",
-     "en": "Make progress is a fixed pair. After to, use make, and progress takes no a: to make progress."
+     "ru": "Make progress — устойчивая пара, «делать успехи». Progress неисчисляемое, поэтому без a: to make progress.",
+     "en": "Make progress is a fixed pair, «делать успехи». Progress is uncountable, so it takes no a: to make progress."
     },
     {
      "text": "make a",
@@ -1209,8 +1258,8 @@
      "text": "made me a",
      "right": false,
      "tag": "make-for-do-abstract",
-     "ru": "«Сделал мне одолжение» тянет к make, но favour идёт с do: did me a big favour.",
-     "en": "«Сделал одолжение» pulls you to make, but favour goes with do: did me a big favour."
+     "ru": "«Сделать одолжение» тянет к make, но favour идёт с do: did me a big favour.",
+     "en": "«Сделать одолжение» pulls you to make, but favour goes with do: did me a big favour."
     },
     {
      "text": "did me a",
@@ -1301,15 +1350,15 @@
    "kind": "pick_word",
    "interest": "general",
    "contrast": false,
-   "sentence": "After university, Lena wants to ___ research on the Arctic.",
-   "full": "After university, Lena wants to do research on the Arctic.",
+   "sentence": "After university, Lena wants to ___ research in the Arctic.",
+   "full": "After university, Lena wants to do research in the Arctic.",
    "options": [
     {
      "text": "do",
      "right": true,
      "tag": null,
-     "ru": "Do research — устойчивая пара. После wants to — do, а research без a.",
-     "en": "Do research is a fixed pair. After wants to, use do, and research takes no a."
+     "ru": "Do research — устойчивая пара, «заниматься исследованиями». Research неисчисляемое, поэтому без a: to do research.",
+     "en": "Do research is a fixed pair, «заниматься исследованиями». Research is uncountable, so it takes no a: to do research."
     },
     {
      "text": "make",
@@ -1388,8 +1437,8 @@
      "text": "make a",
      "right": true,
      "tag": null,
-     "ru": "Make a choice — устойчивая пара, «сделать выбор». После to — make, а перед choice — a.",
-     "en": "Make a choice is a fixed pair, «сделать выбор». After to, use make, and choice needs a."
+     "ru": "Make a choice — устойчивая пара, «сделать выбор». Выбор здесь один, а choice исчисляемое, поэтому a: to make a choice.",
+     "en": "Make a choice is a fixed pair, «сделать выбор». It is one choice, and choice is countable, so it needs a: to make a choice."
     }
    ],
    "translation_ru": null,
@@ -1447,8 +1496,8 @@
      "text": "does",
      "right": true,
      "tag": null,
-     "ru": "Do damage — «наносить вред». Salt неисчисляемое, глагол с -s: does, а damage без a.",
-     "en": "Do damage means «наносить вред». Salt is uncountable, so the verb takes -s: does. Damage takes no a."
+     "ru": "Do damage — «наносить вред»: damage идёт с do и без a. После salt глагол с -s: does.",
+     "en": "Do damage means «наносить вред»: damage goes with do and takes no a. After salt, the verb takes -s: does."
     },
     {
      "text": "does a",
@@ -1466,8 +1515,8 @@
    "kind": "pick_word",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "You look so tired. I'll ___ favour and take your Sunday shift.",
-   "full": "You look so tired. I'll do you a favour and take your Sunday shift.",
+   "sentence": "You look so tired. I'll ___ favour: I can take your Sunday shift.",
+   "full": "You look so tired. I'll do you a favour: I can take your Sunday shift.",
    "options": [
     {
      "text": "do you a",
@@ -1546,8 +1595,8 @@
      "text": "made",
      "right": true,
      "tag": null,
-     "ru": "Make money — «заработать». Прошлое лето, поэтому made, а money без a: made money.",
-     "en": "Make money means «заработать». It was last summer, so made, and money takes no a: made money."
+     "ru": "Make money — «заработать»: money идёт с make и без a. Это было прошлым летом, поэтому прошедшая форма: made money.",
+     "en": "Make money means «заработать»: money goes with make and takes no a. It was last summer, so the past form: made money."
     },
     {
      "text": "made a",
