@@ -4330,6 +4330,16 @@
       "wrong": "We reached hotel at nine.",
       "right": "We reached the hotel at nine.",
       "from_russian": "В русском артиклей нет: «Мы добрались до гостиницы в девять»."
+     },
+     {
+      "tag": "on-for-at",
+      "family": "prepositions",
+      "owner": "a1-at-home-work",
+      "what_ru": "Ставит on там, где по-русски «на»: arrived on the party, on the concert.",
+      "what_en": "Uses on where Russian says на (arrived on the party, on the concert), instead of at.",
+      "wrong": "We arrived on the party an hour late.",
+      "right": "We arrived at the party an hour late.",
+      "from_russian": "«Приехали на вечеринку», «на концерт»: русское «на» переводят как on."
      }
     ],
     "contrast": [
@@ -4348,13 +4358,15 @@
     ]
    },
    "cautions": [
-    "at keys: a place where Russian says в (a hotel, an airport, an office, a museum, a restaurant, a hospital, a cinema): We arrived ___ the hotel late.: at / to / in. With a station, a bus stop, a concert or a party (Russian на) the in option is not honest: build those as at the / to the / at (We arrived ___ party at ten.), with the-left-out (new here).",
+    "at keys: a place where Russian says в (a hotel, an airport, a museum, a restaurant, a hospital, a cinema): We arrived ___ the hotel late.: at / to / in. With a station, a bus stop, a concert or a party (Russian на) the in option is not honest: build those as at the / to the / at (We arrived ___ party at ten.), with the-left-out (new here).",
     "arrive-in-building's in direction only with a time or a word that rules out being inside already (We arrived in the hotel late.). Never in the office, in the room, in class or in the station (a train arrives in the station), which are heard (both_fine).",
     "in keys: a country or a continent (We arrived ___ Spain on Monday.: in / to / at), with arrive-in-building's other direction (at before a country) as the second wrong option. Its explanation names the rule (in with a country), not Russian, which says в here and so gives in. Never at + a city, an island or a city's airport or station (arrive at Rome and arrive at London Heathrow can be right): cities stand in the sentences only.",
     "reach-to with the-left-out: the gap holds the place with its the (We finally reached ___ at nine.: the hotel / to the hotel / hotel), only before a singular place both speakers know.",
     "arrive-to never before a verb (We arrived to find the door locked. is right) and never before home (arrive home, both_fine).",
     "get to has no safe wrong option (got in, got at and got the hotel are other English): it stands in the sentences, never as a key. The contrast entry now names the slip itself: to, as after go and come.",
-    "Spread the 24 about half on at, a quarter on in and a quarter on reach."
+    "Spread the 24 about half on at, a quarter on in and a quarter on reach.",
+    "on-for-at (a1-at-home-work's tag, new here) gives the на-places a second honest slip, so that the key is not the one option that shares a word with each of the others (We arrived ___ party an hour late.: at the / to the / on the / at). Only before an event Russian takes with на: a party, a concert, a meeting, a wedding, a lesson, a match. Never before scene, island, platform, campus, site or set (arrive on the scene and arrive on the island are right), and never on time.",
+    "the-left-out never before conference, clinic, hospital, school, university, church or interview (at conference and reached hospital are British English), and never in a line of game chat, where players drop the article (reach point)."
    ]
   },
   {
@@ -4458,6 +4470,17 @@
       "wrong": "I have been here since two hours.",
       "right": "I have been here for two hours.",
       "from_russian": null
+     },
+     {
+      "tag": "on-for-length",
+      "family": "prepositions",
+      "owner": "b1-during-while",
+      "slot": "for-right",
+      "what_ru": "Ставит on перед сроком, как русское «на»: I'm going to London on two weeks.",
+      "what_en": "Uses on before a length of time, copying the Russian на (I'm going to London on two weeks.), instead of for.",
+      "wrong": "I'm going to London on two weeks.",
+      "right": "I'm going to London for two weeks.",
+      "from_russian": "«Еду в Лондон на две недели»: русское «на» перед сроком переводят как on."
      }
     ],
     "contrast": [
@@ -4490,7 +4513,8 @@
     "for-right gaps: for / during / since before a length of time with no the (We waited ___ two hours.). during the two hours of the flight is right (both_fine). The key is the shortest option there: keep for to about a third of the gaps, and give during and while about a third each.",
     "meanwhile-for-while only at the start, before a clause with a comma after it (Meanwhile I was cooking, the phone rang.); Meanwhile, I was cooking. as a sentence of its own is right.",
     "while + -ing (while cooking), when or as + a clause, and during + a gerund (Stir during cooking.) are right (both_fine): never options.",
-    "The whole-sentence kinds may set two of the words in one sentence (During the film I fell asleep, and I slept for an hour.), each wrong option with one slip."
+    "The whole-sentence kinds may set two of the words in one sentence (During the film I fell asleep, and I slept for an hour.), each wrong option with one slip.",
+    "on-for-length (new) gives the for gaps a wrong option shorter than the key, so that for is not the shortest every time (I'm going to London ___ two weeks.: for / on / during / since). Only where the length is a stay or a loan that is planned or agreed (go for two weeks, came for a month, borrow it for a day): «на две недели». Never before a day or a date (on Monday is right)."
    ]
   },
   {
