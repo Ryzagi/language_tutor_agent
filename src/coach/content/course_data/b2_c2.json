@@ -931,7 +931,8 @@
     "offer-for-suggest only as offer + a person + to + verb (offered us to take a taxi); offer to + verb with no person (Max offered to drive.) and offer + person + thing (Max offered us a lift.) are right: never options. The context shows that the others, or all together, were to do it.",
     "listener-without-to has a slot of its own: whole sentences and replies, best beside a main-slot slip in another option (A: We're in Kazan for two days. B: Can you suggest a good place to eat? / Can you suggest me a good place to eat? / Can you suggest me to eat somewhere good?). Never before a that-clause (She suggested to me that we leave. is right).",
     "insist is not tested here: insist on + -ing comes with b2-verb-prepositions-2 and insist that with c2-subjunctive. Keep insist, demand and recommend out of the options; the subjunctive (suggest that he be) is C2: never in a sentence.",
-    "An explanation never says that suggest is never followed by to (She suggested to me that we leave. is right): say that suggest takes no object + to-infinitive and no to + verb; the person who is to act goes into a that-clause (suggest you go) or is left out (suggest going)."
+    "An explanation never says that suggest is never followed by to (She suggested to me that we leave. is right): say that suggest takes no object + to-infinitive and no to + verb; the person who is to act goes into a that-clause (suggest you go) or is left out (suggest going).",
+    "Where the sentence goes on with a plain verb after and (I suggest you go home and get some rest.), only the that-clause fits: an explanation there never offers the -ing form as right. Where both forms fit (a reply: I suggest calling her. / I suggest you call her.), the explanation of to + a verb gives both."
    ]
   },
   {
@@ -1074,6 +1075,26 @@
       "wrong": "At the party last night, Tom asked me if I am hungry.",
       "right": "At the party last night, Tom asked me if I was hungry.",
       "from_russian": "«Том спросил, хочу ли я есть»: в русском время вопроса в пересказе не меняется."
+     },
+     {
+      "tag": "present-for-past",
+      "family": "tense",
+      "owner": "a2-past-simple",
+      "what_ru": "Убирает did, но оставляет глагол в базовой форме, хотя вопрос был о прошлом: asked what I install yesterday.",
+      "what_en": "Drops did but leaves the verb in the base form, though the question was about the past (asked what I install yesterday).",
+      "wrong": "The engineer wanted to know what I install just before the phone stopped working.",
+      "right": "The engineer wanted to know what I installed just before the phone stopped working.",
+      "from_russian": null
+     },
+     {
+      "tag": "no-third-s",
+      "family": "agreement",
+      "owner": "a1-present-simple",
+      "what_ru": "После того как does убрали, глагол остаётся без -s: asks where the sun go.",
+      "what_en": "Leaves the verb with no -s after does is dropped (asks where the sun go).",
+      "wrong": "My son asks me every evening where the sun go at night.",
+      "right": "My son asks me every evening where the sun goes at night.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -1107,7 +1128,9 @@
     "Keep who or what + be + a noun out (who the manager was / who was the manager: both heard), and keep subject questions out (He asked who had called.: the order does not change). Write was, would and can in full in the wrong options (was I, would I be), never contracted.",
     "Spread over asked, asked me, wanted to know and wondered; over where, when, what time, why, how much, how long and if or whether (about a third yes/no); over be, did, will, can and the continuous; subjects I, she, they, a name. The key is the shortest option in the did gaps (I went / did I go / I did go): give the be, will and can gaps, where the options are of one length, at least half.",
     "The learner knows reported statements with said and told (b2-reported-speech), indirect questions after Do you know (b1-indirect-questions) and the past perfect; reported orders with told me to come next: keep them out.",
-    "An explanation never says that a reported question has no did at all (why I didn't call is right): say that the do, does or did that only made the question goes away, and the subject comes before the verb. And it never says that the tense must always move back: say that here the situation is over."
+    "An explanation never says that a reported question has no did at all (why I didn't call is right): say that the do, does or did that only made the question goes away, and the subject comes before the verb. And it never says that the tense must always move back: say that here the situation is over.",
+    "present-for-past (a2-past-simple's tag, new here) gives the did gaps a wrong option with no did, so that the key is not the only option without it (The engineer wanted to know what I ___ just before the phone stopped working.: installed / did install / install): only in gaps on a did question, only with I, we or they, and only with a past time or event in the sentence (with no such word what I install reads as a habit). Its explanation says that the question was about the past already: nothing shifts, the past form simply stays when did goes.",
+    "So that the learner does not learn to shift every time: three exercises have a present reporting verb and a present key, with he, she, it or a singular noun inside (My son asks me every evening where ___ at night.: the sun goes / does the sun go / the sun go), with no-third-s (a1-present-simple's tag, new here) as the second wrong option. Never offer does kept in statement order there (where the sun does go is right English with stress)."
    ]
   },
   {
