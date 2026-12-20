@@ -56,11 +56,11 @@
      "en": "No will right after is sure: it takes to + verb, is sure to say."
     },
     {
-     "text": "sure to say",
+     "text": "is sure to saying",
      "right": false,
-     "tag": "be-omitted",
-     "ru": "Sure — прилагательное, а не глагол, поэтому во второй части нужен is: Grandma is sure to say.",
-     "en": "Sure is an adjective, not a verb, so the second part needs is: Grandma is sure to say."
+     "tag": "ing-after-to-infinitive",
+     "ru": "После is sure to нужна базовая форма: to здесь часть глагола (to say), а не предлог, как в look forward to seeing.",
+     "en": "After is sure to, the verb is in its base form: this to belongs to the verb (to say), unlike the to of look forward to seeing."
     },
     {
      "text": "is sure to say",
@@ -89,11 +89,11 @@
      "en": "Are bound to pass: you will almost surely pass. Be bound to + verb means «точно, наверняка»."
     },
     {
-     "text": "bound to pass",
+     "text": "are bound to passing",
      "right": false,
-     "tag": "be-omitted",
-     "ru": "После so нужна часть с глаголом: you are bound to pass. По-русски «ты точно сдашь» без «быть», а в английском are нужен.",
-     "en": "After so, the part needs a verb: you are bound to pass. Russian «ты точно сдашь» has no «быть», but English needs are."
+     "tag": "ing-after-to-infinitive",
+     "ru": "To в bound to — часть глагола, поэтому дальше базовая форма pass. Форма -ing идёт после другого to, как в be used to doing.",
+     "en": "The to of bound to is part of the verb, so the base form follows: pass. -ing comes after another to, as in be used to doing."
     },
     {
      "text": "are bound will pass",
@@ -144,29 +144,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Let's go early. I'm afraid the parks ___ full: it's the first warm weekend of the year.",
-   "full": "Let's go early. I'm afraid the parks are likely to be full: it's the first warm weekend of the year.",
+   "sentence": "I'm afraid the kids ___ bored at the museum. They're only four and six.",
+   "full": "I'm afraid the kids are likely to get bored at the museum. They're only four and six.",
    "options": [
     {
-     "text": "are probable to be",
+     "text": "are probable to get",
      "right": false,
      "tag": "probable-for-likely",
-     "ru": "Когда в начале the parks, нужно likely, а не probable. Probable ставят в It is probable that the parks will be full.",
-     "en": "With the parks as the subject, English uses likely, not probable. Probable goes in It is probable that the parks will be full."
+     "ru": "Когда в начале the kids, нужно likely, а не probable. Probable ставят в It is probable that the kids will get bored.",
+     "en": "With the kids as the subject, English uses likely, not probable. Probable goes in It is probable that the kids will get bored."
     },
     {
-     "text": "likely to be",
+     "text": "likely to get",
      "right": false,
      "tag": "be-omitted",
-     "ru": "После I'm afraid нужна целая часть с глаголом: the parks are likely. Без are глагола в ней нет.",
-     "en": "After I'm afraid you need a whole part with a verb: the parks are likely. Without are, it has no verb."
+     "ru": "После I'm afraid нужна целая часть с глаголом: the kids are likely. Без are глагола в ней нет.",
+     "en": "After I'm afraid, you need a whole part with a verb: the kids are likely. Without are, it has no verb."
     },
     {
-     "text": "are likely to be",
+     "text": "are likely to get",
      "right": true,
      "tag": null,
-     "ru": "Are likely to be full: парки, скорее всего, будут полны. The parks — множественное число, поэтому are likely to + глагол.",
-     "en": "Are likely to be full: the parks will probably be full. With a plural subject, it is are likely to + verb."
+     "ru": "Are likely to get bored: дети, скорее всего, заскучают. The kids — множественное число, поэтому are likely to + глагол.",
+     "en": "Are likely to get bored: the kids will probably get bored. With a plural subject, it is are likely to + verb."
     }
    ],
    "translation_ru": null,
@@ -188,10 +188,17 @@
      "en": "Bound is not the verb here: it in the second part has no verb, so say it is bound to break."
     },
     {
+     "text": "is bound to breaking",
+     "right": false,
+     "tag": "ing-after-to-infinitive",
+     "ru": "После bound to — базовая форма: to break. Форму -ing берёт to из look forward to, но это другое to.",
+     "en": "After bound to comes the base form: to break. The to of look forward to takes -ing, but that is a different to."
+    },
+    {
      "text": "is bound to break",
      "right": true,
      "tag": null,
-     "ru": "Is bound to break: дешёвая зарядка почти наверняка сломается. Bound to здесь — о верном результате, а не об обязанности.",
+     "ru": "Is bound to break: дешёвая зарядка почти наверняка сломается. Bound to здесь — о том, что точно случится, а не об обязанности.",
      "en": "Is bound to break: the cheap charger will almost surely break. Here bound to is about a sure result, not a duty."
     },
     {
@@ -218,14 +225,7 @@
      "right": false,
      "tag": "will-after-likely",
      "ru": "Так строят probably: She'll probably stay. После is likely will не ставят: нужно is likely to stay.",
-     "en": "That is how probably works: She'll probably stay. After is likely there is no will: you need is likely to stay."
-    },
-    {
-     "text": "likely to stay",
-     "right": false,
-     "tag": "be-omitted",
-     "ru": "В части после so нет глагола: she нужен is. Likely — прилагательное, а не глагол.",
-     "en": "The part after so has no verb: she needs is. Likely is an adjective, not a verb."
+     "en": "That is how probably works: She'll probably stay. After is likely, there is no will: you need is likely to stay."
     },
     {
      "text": "is likely to stay",
@@ -259,13 +259,6 @@
      "tag": null,
      "ru": "Are likely to take: ремонт, скорее всего, займёт неделю. Когда в начале the repairs, после likely идёт to + глагол.",
      "en": "Are likely to take: the repairs will probably take a week. With the repairs first, likely takes to + verb."
-    },
-    {
-     "text": "likely to take",
-     "right": false,
-     "tag": "be-omitted",
-     "ru": "После says идёт целая часть, и ей нужен глагол: the repairs are likely to take.",
-     "en": "After says comes a whole part, and it needs a verb: the repairs are likely to take."
     },
     {
      "text": "are probable to take",
@@ -338,7 +331,7 @@
      "right": false,
      "tag": "be-omitted",
      "ru": "Unlikely — прилагательное, глаголом оно не станет: после so нужно the update is unlikely.",
-     "en": "Unlikely is an adjective and cannot be the verb: after so you need the update is unlikely."
+     "en": "Unlikely is an adjective and cannot be the verb: after so, you need the update is unlikely."
     },
     {
      "text": "is unlikely to be",
@@ -397,7 +390,14 @@
      "right": false,
      "tag": "be-omitted",
      "ru": "После Trust me идёт целая часть, ей нужен глагол: the manager is sure to call.",
-     "en": "After Trust me comes a whole part, and it needs a verb: the manager is sure to call."
+     "en": "After Trust me, a whole part follows, and it needs a verb: the manager is sure to call."
+    },
+    {
+     "text": "is sure to calling",
+     "right": false,
+     "tag": "ing-after-to-infinitive",
+     "ru": "Is sure to + базовая форма: to call. To здесь часть глагола, а не предлог, как в look forward to calling.",
+     "en": "Is sure to takes the base form: to call. This to belongs to the verb; it is not the to of look forward to calling."
     },
     {
      "text": "is sure will call",
@@ -429,7 +429,7 @@
      "text": "Buy the tickets now. In summer the price sure to go up.",
      "right": false,
      "tag": "be-omitted",
-     "ru": "Во втором предложении нет глагола: the price нужен is. Sure — прилагательное, а не глагол.",
+     "ru": "Во втором предложении нет глагола: нужно the price is sure. Sure — прилагательное, а не глагол.",
      "en": "The second sentence has no verb: the price needs is. Sure is an adjective, not a verb."
     },
     {
@@ -477,7 +477,7 @@
      "right": false,
      "tag": "be-omitted",
      "ru": "После because нужна часть с глаголом. Sure — не глагол, поэтому нужно the lines are sure.",
-     "en": "After because you need a part with a verb. Sure is not a verb, so you need the lines are sure."
+     "en": "After because, you need a part with a verb. Sure is not a verb, so you need the lines are sure."
     },
     {
      "text": "Call now, because it is sure that the lines will be busy after lunch.",
@@ -495,29 +495,29 @@
    "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Which ferry should we take tomorrow, the early one or the noon one?",
-   "full": "The early one. By noon the ferry is sure to be packed.",
+   "sentence": "Kira is cooking for all of us on Saturday!",
+   "full": "Great, then dinner is sure to be amazing.",
    "options": [
     {
-     "text": "The early one. By noon it is sure that the ferry will be packed.",
+     "text": "Great, then it is sure that dinner will be amazing.",
      "right": false,
      "tag": "it-is-sure",
-     "ru": "It is sure that так не говорят: sure ставят после того, о чём речь, the ferry is sure to be packed.",
-     "en": "English does not say it is sure that: put sure after the thing, the ferry is sure to be packed."
+     "ru": "It is sure that так не говорят: sure ставят после того, о чём речь, dinner is sure to be amazing.",
+     "en": "English does not say it is sure that: put sure after the thing, dinner is sure to be amazing."
     },
     {
-     "text": "The early one. By noon the ferry is sure to be packed.",
+     "text": "Great, then dinner is sure to be amazing.",
      "right": true,
      "tag": null,
-     "ru": "Is sure to be packed: к полудню паром точно будет битком. Сначала the ferry, потом is sure to + глагол.",
-     "en": "Is sure to be packed: by noon the ferry will surely be full. First the ferry, then is sure to + verb."
+     "ru": "Is sure to be amazing: ужин наверняка будет отличным. Сначала dinner, потом is sure to + глагол.",
+     "en": "Is sure to be amazing: dinner will surely be amazing. First dinner, then is sure to + verb."
     },
     {
-     "text": "The early one. By noon the ferry sure to be packed.",
+     "text": "Great, then dinner sure to be amazing.",
      "right": false,
      "tag": "be-omitted",
-     "ru": "После By noon нужна часть с глаголом, а sure глаголом не бывает: the ferry is sure to be packed.",
-     "en": "After By noon you need a part with a verb, and sure is never a verb: the ferry is sure to be packed."
+     "ru": "После then нужна часть с глаголом, а sure — не глагол: dinner is sure to be amazing.",
+     "en": "After then, you need a part with a verb, and sure is not a verb: dinner is sure to be amazing."
     }
    ],
    "translation_ru": null,
@@ -532,11 +532,11 @@
    "full": "Don't worry, Mum is sure to like your present.",
    "options": [
     {
-     "text": "Don't worry, Mum is sure will like your present.",
+     "text": "Don't worry, Mum is sure to liking your present.",
      "right": false,
-     "tag": "will-after-likely",
-     "ru": "«Понравится» в будущем, но сразу после is sure will не ставят: нужно is sure to like.",
-     "en": "«Понравится» is future, but will does not go straight after is sure: you need is sure to like."
+     "tag": "ing-after-to-infinitive",
+     "ru": "После sure to — глагол в базовой форме: to like. Форма -ing бывает после to в be used to, но не после sure to.",
+     "en": "After sure to, the verb is in its base form: to like. -ing follows the to of be used to, not the to of sure to."
     },
     {
      "text": "Don't worry, it is sure that Mum will like your present.",
@@ -556,7 +556,7 @@
      "text": "Don't worry, Mum is sure to like your present.",
      "right": true,
      "tag": null,
-     "ru": "Mum is sure to like: маме наверняка понравится. Sure to + глагол — о верном результате, а не о том, что мама уверена.",
+     "ru": "Mum is sure to like: маме наверняка понравится. Sure to + глагол — о том, что точно случится, а не о том, что мама уверена.",
      "en": "Mum is sure to like it: she will surely like it. Sure to + verb is about a sure result, not about Mum feeling certain."
     }
    ],
@@ -583,7 +583,7 @@
      "right": false,
      "tag": "will-after-likely",
      "ru": "«Скорее всего, будет» тянет к will, как после probably, но после is likely нужно to be.",
-     "en": "«Скорее всего, будет» pulls toward will, as after probably, but after is likely you need to be."
+     "en": "«Скорее всего, будет» pulls toward will, as after probably, but after is likely, you need to be."
     },
     {
      "text": "On Friday evening there likely to be a queue at the border.",
@@ -678,11 +678,11 @@
    "full": "Be ready to talk about your last job, because they're bound to ask why you left.",
    "options": [
     {
-     "text": "Be ready to talk about your last job, because they bound to ask why you left.",
+     "text": "Be ready to talk about your last job, because they're bound to asking why you left.",
      "right": false,
-     "tag": "be-omitted",
-     "ru": "В they bound to ask нет глагола: bound — не глагол. Нужно they're, то есть they are bound to ask.",
-     "en": "They bound to ask has no verb, as bound is not the verb here. You need they're, that is, they are bound to ask."
+     "tag": "ing-after-to-infinitive",
+     "ru": "После bound to — базовая форма ask: это to инфинитива, а не предлог, как в look forward to.",
+     "en": "After bound to comes the base form ask: this is the to of the infinitive, not the to of look forward to."
     },
     {
      "text": "Be ready to talk about your last job, because they're bound will ask why you left.",
@@ -758,11 +758,11 @@
      "en": "We're bound to take the point: we will surely take it. Bound to + verb is for a sure result."
     },
     {
-     "text": "If we all go in together, we're bound will take the point.",
+     "text": "If we all go in together, we're bound to taking the point.",
      "right": false,
-     "tag": "will-after-likely",
-     "ru": "«Возьмём» в будущем, но после we're bound will не ставят: нужно to take.",
-     "en": "«Возьмём» is future, but will does not go after we're bound: you need to take."
+     "tag": "ing-after-to-infinitive",
+     "ru": "To в bound to — часть глагола, поэтому дальше take, а не taking. Форма -ing идёт после другого to, как в be used to playing.",
+     "en": "The to of bound to is part of the verb, so take follows, not taking. -ing goes after another to, as in be used to playing."
     }
    ],
    "translation_ru": null,
@@ -824,11 +824,11 @@
      "en": "Someone is bound to steal it: someone will surely steal it. Bound to is for something sure to happen."
     },
     {
-     "text": "Lock your bike, or someone bound to steal it.",
+     "text": "Lock your bike, or someone is bound to stealing it.",
      "right": false,
-     "tag": "be-omitted",
-     "ru": "После or у someone нет глагола: перед bound нужен is.",
-     "en": "After or, someone has no verb: it needs is before bound."
+     "tag": "ing-after-to-infinitive",
+     "ru": "После is bound to — базовая форма steal. Здесь to — часть глагола, а не to из look forward to doing.",
+     "en": "After is bound to, the base form follows: steal. Here to is part of the verb, unlike the to of look forward to doing."
     }
    ],
    "translation_ru": null,
@@ -847,7 +847,7 @@
      "right": false,
      "tag": "modal-base-for-past",
      "ru": "Might lose — о том, что может случиться сейчас или потом. Про вчера нужно might have + третья форма: might have lost.",
-     "en": "Might lose is about a chance now or later. For yesterday you need might have + the past participle: might have lost."
+     "en": "Might lose is about a chance now or later. For yesterday, you need might have + the past participle: might have lost."
     },
     {
      "text": "might to have lost",
@@ -900,8 +900,8 @@
      "text": "must rain",
      "right": false,
      "tag": "modal-base-for-past",
-     "ru": "Must + базовая форма, как must be, — догадка о сейчас. Дождь был ночью (last night), поэтому must have rained.",
-     "en": "Must + the base form, as in must be, is a guess about now. The rain was last night, so use must have rained."
+     "ru": "Must + базовая форма, как must be, — догадка о сейчас или правило. Дождь был ночью (last night), поэтому must have rained.",
+     "en": "Must + the base form, as in must be, is a guess about now or a rule. The rain was last night, so use must have rained."
     }
    ],
    "translation_ru": null,
@@ -927,14 +927,14 @@
      "right": false,
      "tag": "have-past-simple-form",
      "ru": "После have нужна третья форма: broken. Broke — вторая форма, она идёт без have.",
-     "en": "After have you need the third form: broken. Broke is the past simple, and it goes without have."
+     "en": "After have, you need the third form: broken. Broke is the past simple, and it goes without have."
     },
     {
-     "text": "can't to have broken",
+     "text": "can't has broken",
      "right": false,
-     "tag": "can-with-to",
-     "ru": "Can't не берёт to: can't have broken.",
-     "en": "Can't takes no to after it: can't have broken."
+     "tag": "s-after-modal",
+     "ru": "После can't глагол в базовой форме: have, а не has, даже когда речь о Тиме.",
+     "en": "After can't, the verb stays in its base form: have, not has, even with Tim as the subject."
     },
     {
      "text": "can't have broken",
@@ -952,29 +952,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Oleg still isn't home. He ___ the last train.",
-   "full": "Oleg still isn't home. He might have missed the last train.",
+   "sentence": "Oleg still isn't here. He ___ a wrong turn.",
+   "full": "Oleg still isn't here. He might have taken a wrong turn.",
    "options": [
     {
-     "text": "might had missed",
+     "text": "might has taken",
      "right": false,
-     "tag": "must-had",
-     "ru": "После might глагол стоит в базовой форме, поэтому have, а не had: might have missed.",
-     "en": "After might the verb is in its base form, so it is have, not had: might have missed."
+     "tag": "s-after-modal",
+     "ru": "После might глагол в базовой форме: have, а не has, хотя подлежащее he.",
+     "en": "After might, the verb is in its base form: have, not has, though the subject is he."
     },
     {
-     "text": "might have missed",
+     "text": "might have took",
+     "right": false,
+     "tag": "have-past-simple-form",
+     "ru": "После have нужна третья форма taken. Took — вторая форма, она идёт без have.",
+     "en": "After have, you need the third form, taken. Took is the past simple, used without have."
+    },
+    {
+     "text": "might have taken",
      "right": true,
      "tag": null,
-     "ru": "Might have missed: возможно, Олег опоздал на последний поезд. Догадка о прошлом: might + have + третья форма.",
-     "en": "Might have missed: perhaps Oleg was too late for the last train. A guess about the past is might + have + the past participle."
-    },
-    {
-     "text": "might to have missed",
-     "right": false,
-     "tag": "can-with-to",
-     "ru": "To после might не нужен, и перед have тоже: might have missed.",
-     "en": "Might needs no to, before have too: might have missed."
+     "ru": "Might have taken a wrong turn: возможно, Олег свернул не туда. Догадка о прошлом: might + have + третья форма.",
+     "en": "Might have taken a wrong turn: perhaps Oleg went the wrong way. A guess about the past is might + have + the past participle."
     }
    ],
    "translation_ru": null,
@@ -1036,18 +1036,18 @@
      "en": "After can't comes the base form: have, not had."
     },
     {
-     "text": "can't to have seen",
+     "text": "can't has seen",
      "right": false,
-     "tag": "can-with-to",
-     "ru": "Can't не берёт to: can't have seen. «Не могла видеть» по-русски с инфинитивом, но to здесь лишний.",
-     "en": "Can't takes no to: can't have seen. Russian uses an infinitive here, but English needs no to."
+     "tag": "s-after-modal",
+     "ru": "Our tester — одно лицо, но после can't всё равно have, а не has: глагол после can't не меняется.",
+     "en": "Our tester is one person, but after can't it is still have, not has: the verb after can't does not change."
     },
     {
      "text": "can't have saw",
      "right": false,
      "tag": "have-past-simple-form",
      "ru": "После have нужна третья форма: seen. Saw — вторая форма.",
-     "en": "After have you need the third form, seen. Saw is the past simple."
+     "en": "After have, you need the third form, seen. Saw is the past simple."
     }
    ],
    "translation_ru": null,
@@ -1076,11 +1076,11 @@
      "en": "May have taken: perhaps someone took them to the wrong room. May have + the past participle is a «perhaps» about the past."
     },
     {
-     "text": "may to have taken",
+     "text": "may has taken",
      "right": false,
-     "tag": "can-with-to",
-     "ru": "После may to не ставят: may have taken.",
-     "en": "May takes no to before have: may have taken."
+     "tag": "s-after-modal",
+     "ru": "Someone — третье лицо, но после may глагол в базовой форме: have, а не has.",
+     "en": "Someone is third person, but after may the verb is in its base form: have, not has."
     }
    ],
    "translation_ru": null,
@@ -1238,7 +1238,7 @@
      "right": false,
      "tag": "have-past-simple-form",
      "ru": "После have нужна третья форма eaten. Ate — вторая форма.",
-     "en": "After have you need the third form, eaten. Ate is the past simple."
+     "en": "After have, you need the third form, eaten. Ate is the past simple."
     },
     {
      "text": "can't to have eaten",
@@ -1281,11 +1281,11 @@
      "en": "Must be: the car is there now, and the guess is about now. For now, use must be, with no have."
     },
     {
-     "text": "Her car is outside, so she must had been at home now.",
+     "text": "Her car is outside, so she must to be at home now.",
      "right": false,
-     "tag": "must-had",
-     "ru": "После must базовая форма, had не ставят. А догадка о сейчас — просто must be.",
-     "en": "After must the verb is in its base form, so not had. And a guess about now is simply must be."
+     "tag": "can-with-to",
+     "ru": "Must не берёт to, и перед be тоже: she must be at home now.",
+     "en": "Must takes no to, before be too: she must be at home now."
     }
    ],
    "translation_ru": null,
@@ -1300,11 +1300,11 @@
    "full": "Dr Orlova can't be at the clinic now. She's on holiday until Monday.",
    "options": [
     {
-     "text": "Dr Orlova can't had been at the clinic now. She's on holiday until Monday.",
+     "text": "Dr Orlova can't to be at the clinic now. She's on holiday until Monday.",
      "right": false,
-     "tag": "must-had",
-     "ru": "Had после can't не ставят: там базовая форма. А о сейчас говорят can't be.",
-     "en": "Had does not follow can't, which takes the base form. And about now we say can't be."
+     "tag": "can-with-to",
+     "ru": "«Не может быть» по-русски с инфинитивом, но после can't to не ставят: can't be at the clinic now.",
+     "en": "Russian «не может быть» has an infinitive, but can't takes no to: can't be at the clinic now."
     },
     {
      "text": "Dr Orlova can't have been at the clinic now. She's on holiday until Monday.",
@@ -1340,11 +1340,11 @@
      "en": "Might be asleep: perhaps he is asleep at this moment. About now it is might be, with no have."
     },
     {
-     "text": "He might had been asleep now. It's three in the morning in Vladivostok.",
+     "text": "He might to be asleep now. It's three in the morning in Vladivostok.",
      "right": false,
-     "tag": "must-had",
-     "ru": "После might не ставят had: там базовая форма. А о том, что сейчас, говорят might be.",
-     "en": "Had cannot follow might, which takes the base form. And for now, say might be."
+     "tag": "can-with-to",
+     "ru": "Might идёт без to, и перед be тоже: he might be asleep now.",
+     "en": "Might takes no to, before be too: he might be asleep now."
     },
     {
      "text": "He might have been asleep now. It's three in the morning in Vladivostok.",
@@ -1380,11 +1380,11 @@
      "en": "Must be hungry: the hunger is now, so it is must be. Must have been is for the past."
     },
     {
-     "text": "You've been driving for three hours. You must had been really hungry now.",
+     "text": "You've been driving for three hours. You must to be really hungry now.",
      "right": false,
-     "tag": "must-had",
-     "ru": "После must базовая форма, had не ставят; а о том, что сейчас, говорят must be.",
-     "en": "Must takes the base form, so not had; and about now it is must be."
+     "tag": "can-with-to",
+     "ru": "«Должно быть» тянет к to, но после must to не ставят: you must be really hungry now.",
+     "en": "Russian «должно быть» pulls toward to, but must takes no to: you must be really hungry now."
     }
    ],
    "translation_ru": null,
@@ -1436,7 +1436,7 @@
      "right": false,
      "tag": "modal-base-for-past",
      "ru": "Must + базовая форма, как must be, — догадка о сейчас или правило. Про last night нужно must have stayed up.",
-     "en": "Must + the base form, as in must be, is a guess about now or a rule. For last night you need must have stayed up."
+     "en": "Must + the base form, as in must be, is a guess about now or a rule. For last night, you need must have stayed up."
     },
     {
      "text": "She must to have stayed up late last night.",
@@ -1449,8 +1449,8 @@
      "text": "She must stayed up late last night.",
      "right": false,
      "tag": "modal-past-no-have",
-     "ru": "По-русски прошлое видно по одному глаголу, а в английском после must нужен have: must have stayed.",
-     "en": "Russian shows the past in one verb, but English needs have after must: must have stayed."
+     "ru": "По-русски прошлое видно по одному глаголу, а в английской догадке о прошлом после must нужен have: must have stayed.",
+     "en": "Russian shows the past in one verb, but an English guess about the past needs have after must: must have stayed."
     },
     {
      "text": "She must have stayed up late last night.",
@@ -1472,11 +1472,11 @@
    "full": "Their support must have seen you go in.",
    "options": [
     {
-     "text": "Their support must to have seen you go in.",
+     "text": "Their support must has seen you go in.",
      "right": false,
-     "tag": "can-with-to",
-     "ru": "После must to не ставят: must have seen.",
-     "en": "No to after must: must have seen."
+     "tag": "s-after-modal",
+     "ru": "Their support — один игрок, отсюда тянет к has, но после must всегда базовая форма: must have seen.",
+     "en": "One player pulls toward has, but must is always followed by the base form: must have seen."
     },
     {
      "text": "Their support must have seen you go in.",
@@ -1556,14 +1556,14 @@
      "right": false,
      "tag": "have-past-simple-form",
      "ru": "После have нужна третья форма written. Wrote — вторая форма, она идёт без have.",
-     "en": "After have you need the third form, written. Wrote is the past simple, used without have."
+     "en": "After have, you need the third form, written. Wrote is the past simple, used without have."
     },
     {
-     "text": "Sasha can't to have written this letter. He doesn't know French.",
+     "text": "Sasha can't has written this letter. He doesn't know French.",
      "right": false,
-     "tag": "can-with-to",
-     "ru": "To после can't лишний: can't have written.",
-     "en": "To has no place after can't: can't have written."
+     "tag": "s-after-modal",
+     "ru": "Рядом с Sasha тянет к has (Sasha has), но после can't глагол не меняется: can't have written.",
+     "en": "With Sasha, has looks natural (Sasha has), but the verb after can't does not change: can't have written."
     }
    ],
    "translation_ru": null,
@@ -1582,7 +1582,7 @@
      "right": false,
      "tag": "have-past-simple-form",
      "ru": "После have — третья форма chosen. Chose — вторая форма.",
-     "en": "After have you need the third form, chosen. Chose is the past simple."
+     "en": "After have, you need the third form, chosen. Chose is the past simple."
     },
     {
      "text": "They might to have chosen someone else, I'm afraid.",
