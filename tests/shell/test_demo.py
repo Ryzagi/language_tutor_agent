@@ -671,6 +671,14 @@ GONE_LIVE: tuple[str, ...] = (
     "b1-make-do-more",
     "b1-phrasal-pronoun",
     "b1-negative-prefixes",
+    "b2-future-continuous-perfect",
+    "b2-past-perfect-continuous",
+    "b2-would-past-habits",
+    "b2-be-used-to",
+    "b2-to-ing",
+    "b2-gerund-infinitive-meaning",
+    "b2-suggest-pattern",
+    "b2-reported-questions",
 )
 
 
