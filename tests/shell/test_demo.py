@@ -668,6 +668,8 @@ GONE_LIVE: tuple[str, ...] = (
     "b1-during-while",
     "b1-like-as",
     "b1-make-do-more",
+    "b1-phrasal-pronoun",
+    "b1-negative-prefixes",
 )
 
 
