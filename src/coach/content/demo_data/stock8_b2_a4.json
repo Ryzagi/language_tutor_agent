@@ -1,0 +1,1757 @@
+{
+ "exercises": [
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "You look really tired. I suggest ___ home early today and get some rest.",
+   "full": "You look really tired. I suggest you go home early today and get some rest.",
+   "options": [
+    {
+     "text": "you to go",
+     "right": false,
+     "tag": "suggest-object-to",
+     "ru": "Suggest не строят как want: кого + to + глагол после него не ставят. «Предлагаю тебе пойти» — I suggest you go.",
+     "en": "Suggest does not work like want: it takes no person + to + verb. «Предлагаю тебе пойти» is I suggest you go."
+    },
+    {
+     "text": "you go",
+     "right": true,
+     "tag": null,
+     "ru": "Тот, кто будет действовать, стоит после suggest как подлежащее, с простым глаголом без to: I suggest you go home.",
+     "en": "The person who will act comes after suggest as the subject, with a plain verb and no to: I suggest you go home."
+    },
+    {
+     "text": "to go",
+     "right": false,
+     "tag": "suggest-to-infinitive",
+     "ru": "После suggest не ставят to + глагол. Здесь нужно you go: кто + простой глагол, как и в and get some rest.",
+     "en": "Suggest takes no to + verb. Here it is you go: the person, then a plain verb, as in and get some rest."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "I wouldn't suggest ___ the bus at this time of day: it's always full.",
+   "full": "I wouldn't suggest taking the bus at this time of day: it's always full.",
+   "options": [
+    {
+     "text": "to take",
+     "right": false,
+     "tag": "suggest-to-infinitive",
+     "ru": "После suggest не ставят to + глагол, хотя по-русски «советовать поехать» — с инфинитивом. Нужно taking.",
+     "en": "Suggest takes no to + verb, though Russian has an infinitive here («советовать поехать»). The form is taking."
+    },
+    {
+     "text": "take",
+     "right": false,
+     "tag": "suggest-bare-verb",
+     "ru": "Голый глагол сразу после suggest не ставят: здесь нужна форма -ing, taking.",
+     "en": "A bare verb does not come straight after suggest: here it needs the -ing form, taking."
+    },
+    {
+     "text": "taking",
+     "right": true,
+     "tag": null,
+     "ru": "Suggest + -ing: suggest taking the bus. Кто поедет, не названо: это совет для любого.",
+     "en": "Suggest takes the -ing form: suggest taking the bus. No person is named: it is advice for anyone."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "My sister ___ a week in Georgia, so we're flying to Tbilisi in May.",
+   "full": "My sister suggested spending a week in Georgia, so we're flying to Tbilisi in May.",
+   "options": [
+    {
+     "text": "suggested to spend",
+     "right": false,
+     "tag": "suggest-to-infinitive",
+     "ru": "После suggest нет to + глагол: «предложила провести» — suggested spending.",
+     "en": "Suggest takes no to + verb: «предложила провести» is suggested spending."
+    },
+    {
+     "text": "offered us to spend",
+     "right": false,
+     "tag": "offer-for-suggest",
+     "ru": "Offer + кого + to так не говорят. Offer — предложить вещь или сделать самой, а ехать будем все: suggested spending.",
+     "en": "Offer + person + to is not English. Offer is to give a thing or to do it yourself, and here we all go: suggested spending."
+    },
+    {
+     "text": "suggested spending",
+     "right": true,
+     "tag": null,
+     "ru": "Suggest + -ing: suggested spending. Кто поедет, видно из второй части: мы.",
+     "en": "Suggest takes the -ing form: suggested spending. The second part shows who goes: we do."
+    },
+    {
+     "text": "suggested spend",
+     "right": false,
+     "tag": "suggest-bare-verb",
+     "ru": "Spend без -ing сразу после suggested не ставят: нужно suggested spending.",
+     "en": "Spend cannot stand bare right after suggested: it should be suggested spending."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "The café was closing, so Oleg ___ pizza and eat at his place.",
+   "full": "The café was closing, so Oleg suggested we get pizza and eat at his place.",
+   "options": [
+    {
+     "text": "suggested us to get",
+     "right": false,
+     "tag": "suggest-object-to",
+     "ru": "Suggest не строят как want: us to get нельзя. Нужно we get, как и в we get pizza and eat.",
+     "en": "Suggest does not work like want: us to get is wrong. It is we get, as in we get pizza and eat."
+    },
+    {
+     "text": "offered us to get",
+     "right": false,
+     "tag": "offer-for-suggest",
+     "ru": "Offer + кого + to по-английски не строят. Идея Олега, а делать всем вместе: suggested we get.",
+     "en": "Offer + person + to is not English. The idea is Oleg's, and we all do it: suggested we get."
+    },
+    {
+     "text": "suggested get",
+     "right": false,
+     "tag": "suggest-bare-verb",
+     "ru": "Голый глагол сразу после suggested не ставят: нужно подлежащее, we get, как и в we get pizza and eat.",
+     "en": "A bare verb cannot come straight after suggested: it needs its subject, we get, as in we get pizza and eat."
+    },
+    {
+     "text": "suggested we get",
+     "right": true,
+     "tag": null,
+     "ru": "Suggest + кто + глагол: suggested we get. We — подлежащее, глагол простой, без to.",
+     "en": "Suggest + who + verb: suggested we get. We is the subject, and the verb is plain, with no to."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "If they say you can't return the shoes, I'd suggest ___ for the manager.",
+   "full": "If they say you can't return the shoes, I'd suggest you ask for the manager.",
+   "options": [
+    {
+     "text": "you ask",
+     "right": true,
+     "tag": null,
+     "ru": "I'd suggest + кто + глагол: you ask. Тот, кто будет действовать, — подлежащее, а to не нужен.",
+     "en": "I'd suggest + who + verb: you ask. The person who will act is the subject, and there is no to."
+    },
+    {
+     "text": "you to ask",
+     "right": false,
+     "tag": "suggest-object-to",
+     "ru": "Кого + to + глагол — схема want и ask, а не suggest. «Советую тебе попросить» — I'd suggest you ask.",
+     "en": "Person + to + verb is the pattern of want and ask, not of suggest. «Советую тебе попросить» is I'd suggest you ask."
+    },
+    {
+     "text": "to ask",
+     "right": false,
+     "tag": "suggest-to-infinitive",
+     "ru": "После suggest не ставят to + глагол: нужно you ask или asking.",
+     "en": "Suggest is not followed by to + verb here: use you ask, or asking."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "The waiting room was full, so the nurse ___ back after lunch.",
+   "full": "The waiting room was full, so the nurse suggested coming back after lunch.",
+   "options": [
+    {
+     "text": "suggested coming",
+     "right": true,
+     "tag": null,
+     "ru": "Suggest + -ing: suggested coming. Кто придёт, понятно из ситуации: я.",
+     "en": "Suggest takes the -ing form: suggested coming. The situation shows who comes back: I do."
+    },
+    {
+     "text": "suggested to come",
+     "right": false,
+     "tag": "suggest-to-infinitive",
+     "ru": "Suggest не берёт to + глагол: «предложить прийти» — suggested coming.",
+     "en": "Suggest takes no to + verb: «предложить прийти» is suggested coming."
+    },
+    {
+     "text": "offered me to come",
+     "right": false,
+     "tag": "offer-for-suggest",
+     "ru": "Offer + кого + to так не говорят. Медсестра даёт идею, а прийти нужно мне: suggested coming.",
+     "en": "Offer + person + to is not English. The nurse gives an idea for me to act on: suggested coming."
+    },
+    {
+     "text": "suggested come",
+     "right": false,
+     "tag": "suggest-bare-verb",
+     "ru": "Come без -ing сразу после suggested не ставят: suggested coming.",
+     "en": "Come cannot stand bare right after suggested: suggested coming."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Before the interview, a friend from HR suggested ___ a few questions to ask at the end.",
+   "full": "Before the interview, a friend from HR suggested I prepare a few questions to ask at the end.",
+   "options": [
+    {
+     "text": "me to prepare",
+     "right": false,
+     "tag": "suggest-object-to",
+     "ru": "«Предложить мне подготовить» — это не suggested me to prepare: у suggest нет схемы кого + to. Нужно I prepare.",
+     "en": "«Предложить мне подготовить» is not suggested me to prepare: suggest has no person + to pattern. It is I prepare."
+    },
+    {
+     "text": "prepare",
+     "right": false,
+     "tag": "suggest-bare-verb",
+     "ru": "Голый глагол сразу после suggested не ставят: нужен тот, кто будет готовить, — I prepare.",
+     "en": "A bare verb cannot come straight after suggested: it needs the person who prepares, I prepare."
+    },
+    {
+     "text": "I prepare",
+     "right": true,
+     "tag": null,
+     "ru": "Suggested + кто + глагол: suggested I prepare. Готовить буду я, поэтому I — подлежащее, без to.",
+     "en": "Suggested + who + verb: suggested I prepare. I am the one to prepare, so I is the subject, with no to."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Nobody can make it on Saturday, so Lera ___ the barbecue to Sunday.",
+   "full": "Nobody can make it on Saturday, so Lera suggested we move the barbecue to Sunday.",
+   "options": [
+    {
+     "text": "suggested us to move",
+     "right": false,
+     "tag": "suggest-object-to",
+     "ru": "Suggest не строят как want: us to move нельзя. Нужно we move.",
+     "en": "Suggest does not work like want: us to move is wrong. It should be we move."
+    },
+    {
+     "text": "suggested we move",
+     "right": true,
+     "tag": null,
+     "ru": "Suggest + кто + глагол: suggested we move. Переносим все вместе, поэтому подлежащее we.",
+     "en": "Suggest + who + verb: suggested we move. We all do it, so the subject is we."
+    },
+    {
+     "text": "suggested move",
+     "right": false,
+     "tag": "suggest-bare-verb",
+     "ru": "Move сразу после suggested голым не ставят: нужно подлежащее, we move.",
+     "en": "Move cannot stand bare right after suggested: it needs its subject, we move."
+    },
+    {
+     "text": "offered us to move",
+     "right": false,
+     "tag": "offer-for-suggest",
+     "ru": "Offer + кого + to по-английски не говорят. Лера даёт идею для всех: suggested we move.",
+     "en": "Offer + person + to is not English. Lera gives an idea for all of us: suggested we move."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "We kept losing the first fight, so Nadia suggested ___ to Doctor Strange.",
+   "full": "We kept losing the first fight, so Nadia suggested I switch to Doctor Strange.",
+   "options": [
+    {
+     "text": "to switch",
+     "right": false,
+     "tag": "suggest-to-infinitive",
+     "ru": "To + глагол после suggest не ставят: suggested I switch или switching.",
+     "en": "To + verb does not come after suggest: suggested I switch, or switching."
+    },
+    {
+     "text": "switch",
+     "right": false,
+     "tag": "suggest-bare-verb",
+     "ru": "Switch без подлежащего сразу после suggested не ставят: нужно I switch.",
+     "en": "Switch cannot stand alone right after suggested: it needs its subject, I switch."
+    },
+    {
+     "text": "me to switch",
+     "right": false,
+     "tag": "suggest-object-to",
+     "ru": "«Предложила мне перейти» — не me to switch: у suggest нет схемы кого + to. Нужно I switch.",
+     "en": "«Предложила мне перейти» is not me to switch: suggest has no person + to pattern. It is I switch."
+    },
+    {
+     "text": "I switch",
+     "right": true,
+     "tag": null,
+     "ru": "Suggested + кто + глагол: suggested I switch. Перейти нужно мне, поэтому I — подлежащее, без to.",
+     "en": "Suggested + who + verb: suggested I switch. I am the one to switch, so I is the subject, with no to."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Their jungler kept coming to our lane, so Dima suggested ___ safe.",
+   "full": "Their jungler kept coming to our lane, so Dima suggested playing safe.",
+   "options": [
+    {
+     "text": "playing",
+     "right": true,
+     "tag": null,
+     "ru": "Suggest + -ing: suggested playing safe. Кто будет играть осторожно, ясно: мы с ним.",
+     "en": "Suggest takes the -ing form: suggested playing safe. It is clear who plays safe: we both do."
+    },
+    {
+     "text": "play",
+     "right": false,
+     "tag": "suggest-bare-verb",
+     "ru": "Play без -ing сразу после suggested не ставят: suggested playing.",
+     "en": "Play cannot stand bare right after suggested: suggested playing."
+    },
+    {
+     "text": "to play",
+     "right": false,
+     "tag": "suggest-to-infinitive",
+     "ru": "После suggest не ставят to + глагол: «предложил играть осторожно» — suggested playing safe.",
+     "en": "Suggest takes no to + verb: «предложил играть осторожно» is suggested playing safe."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "jungler — лесник, игрок, который ходит по лесу"
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "My parents want me to study law, but my teacher ___ a year off first.",
+   "full": "My parents want me to study law, but my teacher suggested taking a year off first.",
+   "options": [
+    {
+     "text": "suggested me to take",
+     "right": false,
+     "tag": "suggest-object-to",
+     "ru": "Схема кого + to подходит want (want me to study), но не suggest. Нужно suggested taking.",
+     "en": "Person + to fits want (want me to study), but not suggest. It is suggested taking."
+    },
+    {
+     "text": "suggested to take",
+     "right": false,
+     "tag": "suggest-to-infinitive",
+     "ru": "Suggest не берёт to + глагол: «предложить взять» — suggested taking.",
+     "en": "Suggest takes no to + verb: «предложить взять» is suggested taking."
+    },
+    {
+     "text": "suggested take",
+     "right": false,
+     "tag": "suggest-bare-verb",
+     "ru": "Голый take сразу после suggested не ставят: suggested taking.",
+     "en": "A bare take cannot come straight after suggested: suggested taking."
+    },
+    {
+     "text": "suggested taking",
+     "right": true,
+     "tag": null,
+     "ru": "Want + кого + to (want me to study), а suggest + -ing: suggested taking. У этих глаголов разные схемы.",
+     "en": "Want takes a person + to (want me to study), but suggest takes the -ing form: suggested taking. The two verbs have different patterns."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Kirill offered to drive us, but Jana ___ by train because of the snow.",
+   "full": "Kirill offered to drive us, but Jana suggested going by train because of the snow.",
+   "options": [
+    {
+     "text": "suggested to go",
+     "right": false,
+     "tag": "suggest-to-infinitive",
+     "ru": "Offer берёт to + глагол (offered to drive), а suggest нет: suggested going.",
+     "en": "Offer takes to + verb (offered to drive), but suggest takes no to + verb: suggested going."
+    },
+    {
+     "text": "suggested going",
+     "right": true,
+     "tag": null,
+     "ru": "Offer to — сделать самому: Кирилл повезёт сам. А поездом поедем все, и это идея Яны: suggested going.",
+     "en": "Offer to means doing it yourself: Kirill drives. The train is Jana's idea for all of us: suggested going."
+    },
+    {
+     "text": "offered us to go",
+     "right": false,
+     "tag": "offer-for-suggest",
+     "ru": "Offer + кого + to так не говорят. Offered to drive — Кирилл сам, а поезд — идея для всех: suggested going.",
+     "en": "Offer + person + to is not English. Offered to drive is Kirill doing it himself; the train is an idea for all: suggested going."
+    },
+    {
+     "text": "suggested go",
+     "right": false,
+     "tag": "suggest-bare-verb",
+     "ru": "Go сразу после suggested голым не ставят: suggested going.",
+     "en": "Go cannot stand bare right after suggested: suggested going."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Можешь посоветовать мне хороший отель? Аня предлагает остановиться у моря»?",
+   "full": "Can you suggest a good hotel? Anya suggests staying by the sea.",
+   "options": [
+    {
+     "text": "Can you suggest me a good hotel? Anya suggests staying by the sea.",
+     "right": false,
+     "tag": "listener-without-to",
+     "ru": "«Посоветовать мне» тянет к suggest me, но у suggest нет схемы кому + что: suggest a good hotel.",
+     "en": "«Посоветовать мне» pulls toward suggest me, but suggest takes no person before the thing: suggest a good hotel."
+    },
+    {
+     "text": "Can you suggest a good hotel? Anya suggests to stay by the sea.",
+     "right": false,
+     "tag": "suggest-to-infinitive",
+     "ru": "Первая часть верна, а во второй после suggests стоит to + глагол. Нужно suggests staying.",
+     "en": "The first part is right, but the second has to + verb after suggests. It should be suggests staying."
+    },
+    {
+     "text": "Can you suggest a good hotel? Anya suggests staying by the sea.",
+     "right": true,
+     "tag": null,
+     "ru": "Suggest + что: suggest a good hotel, без «мне» сразу после глагола. И suggest + -ing: suggests staying.",
+     "en": "Suggest + a thing: suggest a good hotel, with no me straight after it. And suggest + -ing: suggests staying."
+    },
+    {
+     "text": "Can you suggest a good hotel? Anya suggests us to stay by the sea.",
+     "right": false,
+     "tag": "suggest-object-to",
+     "ru": "Во второй части suggest построен как want: us to stay. У suggest этой схемы нет: suggests staying.",
+     "en": "In the second part suggest works like want: us to stay. Suggest has no such pattern: suggests staying."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "We've just moved here, and I need a dentist for my son.",
+   "full": "I suggest you call the clinic on Park Road. They can suggest a good one.",
+   "options": [
+    {
+     "text": "I suggest you to call the clinic on Park Road. They can suggest a good one.",
+     "right": false,
+     "tag": "suggest-object-to",
+     "ru": "В первой части suggest построен как want: you to call. Нужно you call, без to.",
+     "en": "The first part uses suggest like want: you to call. It should be you call, with no to."
+    },
+    {
+     "text": "I suggest you call the clinic on Park Road. They can suggest you a good one.",
+     "right": false,
+     "tag": "listener-without-to",
+     "ru": "Во второй части после suggest стоит кому + что: suggest you a good one. Нужно suggest a good one или a good one to you.",
+     "en": "In the second part suggest has a person before the thing: suggest you a good one. Say suggest a good one, or a good one to you."
+    },
+    {
+     "text": "I suggest to call the clinic on Park Road. They can suggest a good one.",
+     "right": false,
+     "tag": "suggest-to-infinitive",
+     "ru": "В первой части после suggest стоит to + глагол. Нужно I suggest you call или I suggest calling.",
+     "en": "In the first part to + verb follows suggest. Say I suggest you call, or I suggest calling."
+    },
+    {
+     "text": "I suggest you call the clinic on Park Road. They can suggest a good one.",
+     "right": true,
+     "tag": null,
+     "ru": "Suggest + кто + глагол: I suggest you call. А потом suggest + что: suggest a good one, без you сразу после глагола.",
+     "en": "Suggest + who + verb: I suggest you call. Then suggest + a thing: suggest a good one, with no you straight after it."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «После ужина папа предложил нам прогулку, а мама предложила взять с собой собаку»?",
+   "full": "After dinner Dad suggested a walk, and Mum suggested taking the dog.",
+   "options": [
+    {
+     "text": "After dinner Dad suggested a walk, and Mum suggested taking the dog.",
+     "right": true,
+     "tag": null,
+     "ru": "Suggest + что: suggested a walk, без us сразу после глагола. И suggest + -ing: suggested taking the dog.",
+     "en": "Suggest + a thing: suggested a walk, with no us straight after it. And suggest + -ing: suggested taking the dog."
+    },
+    {
+     "text": "After dinner Dad suggested a walk, and Mum suggested to take the dog.",
+     "right": false,
+     "tag": "suggest-to-infinitive",
+     "ru": "Вторая часть: после suggested стоит to + глагол. «Предложить взять» — suggested taking.",
+     "en": "In the second part to + verb follows suggested. «Предложить взять» is suggested taking."
+    },
+    {
+     "text": "After dinner Dad suggested us a walk, and Mum suggested taking the dog.",
+     "right": false,
+     "tag": "listener-without-to",
+     "ru": "«Предложил нам прогулку» — не suggested us a walk: у suggest нет схемы кому + что. Нужно suggested a walk.",
+     "en": "«Предложил нам прогулку» is not suggested us a walk: suggest takes no person before the thing. Say suggested a walk."
+    },
+    {
+     "text": "After dinner Dad suggested a walk, and Mum suggested take the dog.",
+     "right": false,
+     "tag": "suggest-bare-verb",
+     "ru": "Во второй части голый take стоит сразу после suggested. Нужно suggested taking.",
+     "en": "In the second part a bare take comes straight after suggested. It should be suggested taking."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "How did you choose your new laptop?",
+   "full": "My brother suggested this one. He also suggested waiting for a sale.",
+   "options": [
+    {
+     "text": "My brother suggested this one. He also suggested me to wait for a sale.",
+     "right": false,
+     "tag": "suggest-object-to",
+     "ru": "Во второй части suggest построен как want: me to wait. У suggest нет схемы кого + to: suggested waiting.",
+     "en": "The second part uses suggest like want: me to wait. Suggest has no person + to pattern: suggested waiting."
+    },
+    {
+     "text": "My brother suggested this one. He also suggested wait for a sale.",
+     "right": false,
+     "tag": "suggest-bare-verb",
+     "ru": "Во второй части после suggested голый глагол. Нужна форма -ing: suggested waiting.",
+     "en": "In the second part a bare verb follows suggested. It needs the -ing form: suggested waiting."
+    },
+    {
+     "text": "My brother suggested me this one. He also suggested waiting for a sale.",
+     "right": false,
+     "tag": "listener-without-to",
+     "ru": "В первой части me стоит между suggested и тем, что советуют. У suggest нет схемы кому + что: suggested this one.",
+     "en": "In the first part me stands between suggested and the thing. Suggest takes no person there: suggested this one."
+    },
+    {
+     "text": "My brother suggested this one. He also suggested waiting for a sale.",
+     "right": true,
+     "tag": null,
+     "ru": "Suggest + что: suggested this one, без me. Suggest + -ing: suggested waiting.",
+     "en": "Suggest + a thing: suggested this one, with no me. Suggest + -ing: suggested waiting."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Официант предложил нам столик у окна, а потом предложил попробовать рыбу»?",
+   "full": "The waiter offered us a table by the window and then suggested trying the fish.",
+   "options": [
+    {
+     "text": "The waiter offered us a table by the window and then suggested us to try the fish.",
+     "right": false,
+     "tag": "suggest-object-to",
+     "ru": "После suggest нет схемы кого + to: не suggested us to try, а suggested trying.",
+     "en": "Suggest takes no person + to: not suggested us to try, but suggested trying."
+    },
+    {
+     "text": "The waiter offered us a table by the window and then suggested trying the fish.",
+     "right": true,
+     "tag": null,
+     "ru": "Первое «предложил» — дал вещь: offered us a table. Второе — идея для нас: suggested trying the fish.",
+     "en": "The first «предложил» gives a thing: offered us a table. The second is an idea for us to act on: suggested trying the fish."
+    },
+    {
+     "text": "The waiter offered us a table by the window and then offered us to try the fish.",
+     "right": false,
+     "tag": "offer-for-suggest",
+     "ru": "Offer + кого + вещь верно (offered us a table), а offer + кого + to — нет. Попробовать рыбу — идея: suggested trying.",
+     "en": "Offer + person + thing is right (offered us a table), but offer + person + to is not. Trying the fish is an idea: suggested trying."
+    },
+    {
+     "text": "The waiter offered us a table by the window and then suggested to try the fish.",
+     "right": false,
+     "tag": "suggest-to-infinitive",
+     "ru": "Suggest не берёт to + глагол: «предложить попробовать» — suggested trying.",
+     "en": "Suggest takes no to + verb: «предложить попробовать» is suggested trying."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Did your boss give you Thursday off?",
+   "full": "Not quite. She asked me to finish the report and suggested I take Friday instead.",
+   "options": [
+    {
+     "text": "Not quite. She asked me to finish the report and offered me to take Friday instead.",
+     "right": false,
+     "tag": "offer-for-suggest",
+     "ru": "Offer + кого + to так не говорят. Взять пятницу нужно мне, а идея её: suggested I take.",
+     "en": "Offer + person + to is not English. I am the one to take Friday, and the idea is hers: suggested I take."
+    },
+    {
+     "text": "Not quite. She asked me to finish the report and suggested take Friday instead.",
+     "right": false,
+     "tag": "suggest-bare-verb",
+     "ru": "Голый глагол сразу после suggested не ставят: нужно подлежащее, I take.",
+     "en": "A bare verb cannot come straight after suggested: it needs its subject, I take."
+    },
+    {
+     "text": "Not quite. She asked me to finish the report and suggested I take Friday instead.",
+     "right": true,
+     "tag": null,
+     "ru": "Ask + кого + to: asked me to finish. А suggest + кто + глагол: suggested I take.",
+     "en": "Ask takes a person + to: asked me to finish. Suggest takes who + verb: suggested I take."
+    },
+    {
+     "text": "Not quite. She asked me to finish the report and suggested me to take Friday instead.",
+     "right": false,
+     "tag": "suggest-object-to",
+     "ru": "Схема кого + to верна после ask, но не после suggest: suggested I take, без to.",
+     "en": "Person + to is right after ask, but not after suggest: suggested I take, with no to."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Did you talk to the client about the deadline?",
+   "full": "Yes. Our team lead suggested asking for one more week, and they agreed.",
+   "options": [
+    {
+     "text": "Yes. Our team lead suggested to ask for one more week, and they agreed.",
+     "right": false,
+     "tag": "suggest-to-infinitive",
+     "ru": "«Предложить попросить» по-английски не suggested to ask: нужно suggested asking.",
+     "en": "«Предложить попросить» is not suggested to ask in English: it is suggested asking."
+    },
+    {
+     "text": "Yes. Our team lead suggested us to ask for one more week, and they agreed.",
+     "right": false,
+     "tag": "suggest-object-to",
+     "ru": "Suggest не строят как want: us to ask нельзя. Нужно suggested asking или suggested we ask.",
+     "en": "Suggest does not work like want: us to ask is wrong. Say suggested asking, or suggested we ask."
+    },
+    {
+     "text": "Yes. Our team lead suggested asking for one more week, and they agreed.",
+     "right": true,
+     "tag": null,
+     "ru": "Suggest + -ing: suggested asking. Просить будем мы, это понятно из ситуации.",
+     "en": "Suggest takes the -ing form: suggested asking. The situation shows who asks: we do."
+    },
+    {
+     "text": "Yes. Our team lead suggested ask for one more week, and they agreed.",
+     "right": false,
+     "tag": "suggest-bare-verb",
+     "ru": "После suggested голый глагол не ставят: нужно suggested asking.",
+     "en": "A bare verb does not follow suggested: it should be suggested asking."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Как сказать: «На собеседовании мне предложили сначала рассказать о моём последнем проекте»?",
+   "full": "At the interview, they suggested I talk about my last project first.",
+   "options": [
+    {
+     "text": "At the interview, they offered me to talk about my last project first.",
+     "right": false,
+     "tag": "offer-for-suggest",
+     "ru": "Offer + кого + to по-английски не строят. Рассказывать мне, а идея их: suggested I talk.",
+     "en": "Offer + person + to is not English. I am the one to talk, and the idea is theirs: suggested I talk."
+    },
+    {
+     "text": "At the interview, they suggested me to talk about my last project first.",
+     "right": false,
+     "tag": "suggest-object-to",
+     "ru": "«Предложили мне рассказать» — не suggested me to talk: у suggest нет схемы кого + to. Нужно suggested I talk.",
+     "en": "«Предложили мне рассказать» is not suggested me to talk: suggest has no person + to pattern. It is suggested I talk."
+    },
+    {
+     "text": "At the interview, they suggested talk about my last project first.",
+     "right": false,
+     "tag": "suggest-bare-verb",
+     "ru": "Голый глагол сразу после suggested не ставят. Нужен тот, кто будет рассказывать: suggested I talk.",
+     "en": "A bare verb cannot come straight after suggested. It needs the person who talks: suggested I talk."
+    },
+    {
+     "text": "At the interview, they suggested I talk about my last project first.",
+     "right": true,
+     "tag": null,
+     "ru": "Suggested + кто + глагол: suggested I talk. Рассказывать буду я, поэтому I и глагол без to.",
+     "en": "Suggested + who + verb: suggested I talk. I am the one to talk, so I comes with a plain verb."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Everyone's free on Friday. Cinema or bowling?",
+   "full": "Neither! Sasha suggested coming to her place for a game night.",
+   "options": [
+    {
+     "text": "Neither! Sasha offered us to come to her place for a game night.",
+     "right": false,
+     "tag": "offer-for-suggest",
+     "ru": "Offer + кого + to не говорят. Offer to — сделать самой, а прийти должны мы: suggested coming.",
+     "en": "Offer + person + to is not English. Offer to is doing it yourself, but we are the ones to come: suggested coming."
+    },
+    {
+     "text": "Neither! Sasha suggested to come to her place for a game night.",
+     "right": false,
+     "tag": "suggest-to-infinitive",
+     "ru": "После suggested не ставят to + глагол: нужно suggested coming.",
+     "en": "To + verb does not come after suggested: say suggested coming."
+    },
+    {
+     "text": "Neither! Sasha suggested come to her place for a game night.",
+     "right": false,
+     "tag": "suggest-bare-verb",
+     "ru": "Come без -ing сразу после suggested не стоит: suggested coming.",
+     "en": "Come cannot stand bare right after suggested: suggested coming."
+    },
+    {
+     "text": "Neither! Sasha suggested coming to her place for a game night.",
+     "right": true,
+     "tag": null,
+     "ru": "Suggest + -ing: suggested coming. Придём мы, а идея Саши.",
+     "en": "Suggest takes the -ing form: suggested coming. We come, and the idea is Sasha's."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "You guys did much better in the last game. What changed?",
+   "full": "Mila suggested we stay close to the healers, and it really helped.",
+   "options": [
+    {
+     "text": "Mila suggested we stay close to the healers, and it really helped.",
+     "right": true,
+     "tag": null,
+     "ru": "Suggest + кто + глагол: suggested we stay. Держаться рядом должны все мы, поэтому we.",
+     "en": "Suggest + who + verb: suggested we stay. We all stay close, so the subject is we."
+    },
+    {
+     "text": "Mila suggested us to stay close to the healers, and it really helped.",
+     "right": false,
+     "tag": "suggest-object-to",
+     "ru": "Suggest не берёт кого + to, как want: не us to stay, а we stay или staying.",
+     "en": "Suggest takes no person + to, as want does: not us to stay, but we stay, or staying."
+    },
+    {
+     "text": "Mila offered us to stay close to the healers, and it really helped.",
+     "right": false,
+     "tag": "offer-for-suggest",
+     "ru": "Offer + кого + to так не говорят. Мила даёт идею для всей команды: suggested we stay.",
+     "en": "Offer + person + to is not English. Mila gives an idea for the whole team: suggested we stay."
+    },
+    {
+     "text": "Mila suggested stay close to the healers, and it really helped.",
+     "right": false,
+     "tag": "suggest-bare-verb",
+     "ru": "Stay сразу после suggested голым не ставят: нужно подлежащее, we stay.",
+     "en": "Stay cannot stand bare right after suggested: it needs its subject, we stay."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "pick_reply",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Their Pharah is killing us from the air.",
+   "full": "I suggest you try Soldier. He can hit her from the ground.",
+   "options": [
+    {
+     "text": "I suggest to try Soldier. He can hit her from the ground.",
+     "right": false,
+     "tag": "suggest-to-infinitive",
+     "ru": "После suggest не ставят to + глагол. Нужно I suggest you try или I suggest trying.",
+     "en": "Suggest takes no to + verb. Say I suggest you try, or I suggest trying."
+    },
+    {
+     "text": "I suggest you try Soldier. He can hit her from the ground.",
+     "right": true,
+     "tag": null,
+     "ru": "Suggest + кто + глагол: I suggest you try. You — подлежащее, глагол простой, без to.",
+     "en": "Suggest + who + verb: I suggest you try. You is the subject, and the verb is plain, with no to."
+    },
+    {
+     "text": "I suggest you to try Soldier. He can hit her from the ground.",
+     "right": false,
+     "tag": "suggest-object-to",
+     "ru": "«Предлагаю тебе попробовать» тянет к you to try, но у suggest нет схемы кого + to: I suggest you try.",
+     "en": "«Предлагаю тебе попробовать» pulls toward you to try, but suggest has no person + to pattern: I suggest you try."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-suggest-pattern",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Предлагаю тебе поговорить с ним сегодня, пока он не уехал»?",
+   "full": "I suggest you talk to him today, before he leaves.",
+   "options": [
+    {
+     "text": "I suggest you to talk to him today, before he leaves.",
+     "right": false,
+     "tag": "suggest-object-to",
+     "ru": "«Предлагаю тебе поговорить» тянет к you to talk, но suggest не строят как want: I suggest you talk.",
+     "en": "«Предлагаю тебе поговорить» pulls toward you to talk, but suggest does not work like want: I suggest you talk."
+    },
+    {
+     "text": "I offer you to talk to him today, before he leaves.",
+     "right": false,
+     "tag": "offer-for-suggest",
+     "ru": "«Предлагаю» здесь — не offer: offer + кого + to так не говорят. Совет другому — I suggest you talk.",
+     "en": "«Предлагаю» is not offer here: offer + person + to is not English. Advice to someone else is I suggest you talk."
+    },
+    {
+     "text": "I suggest to talk to him today, before he leaves.",
+     "right": false,
+     "tag": "suggest-to-infinitive",
+     "ru": "После suggest не ставят to + глагол. Говорить будешь ты, поэтому I suggest you talk.",
+     "en": "Suggest takes no to + verb. You are the one to talk, so it is I suggest you talk."
+    },
+    {
+     "text": "I suggest you talk to him today, before he leaves.",
+     "right": true,
+     "tag": null,
+     "ru": "Suggest + кто + глагол: I suggest you talk. «Тебе» становится подлежащим you, а глагол без to.",
+     "en": "Suggest + who + verb: I suggest you talk. «Тебе» becomes the subject you, and the verb has no to."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Last week Mum saw our new bikes and wondered how much ___ for them.",
+   "full": "Last week Mum saw our new bikes and wondered how much we paid for them.",
+   "options": [
+    {
+     "text": "did we pay",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "Did we pay — порядок прямого вопроса. В пересказе после how much порядок как в утверждении: we paid.",
+     "en": "Did we pay is the order of a direct question. After how much, a reported question has statement order: we paid."
+    },
+    {
+     "text": "we pay",
+     "right": false,
+     "tag": "present-for-past",
+     "ru": "Вопрос и так был о прошлом. Did уходит, но ничего не сдвигается: прошедшее время просто остаётся у глагола, we paid.",
+     "en": "The question was about the past already. When did goes, nothing shifts: the past form simply stays on the verb, we paid."
+    },
+    {
+     "text": "we did pay",
+     "right": false,
+     "tag": "did-kept-reported",
+     "ru": "We стоит впереди, но did остался. Did был нужен только для вопроса, в пересказе он уходит: we paid.",
+     "en": "We is first, but did is still there. Did only made the question, so in the report it goes: we paid."
+    },
+    {
+     "text": "we paid",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос был «How much did you pay?». В пересказе did уходит, we встаёт перед глаголом, а прошлое показывает сам глагол.",
+     "en": "Mum's question was \"How much did you pay?\". In the report did goes, we comes before the verb, and the verb shows the past."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Every time we cross the bridge, my son asks where ___.",
+   "full": "Every time we cross the bridge, my son asks where the river goes.",
+   "options": [
+    {
+     "text": "the river go",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "Does ушёл, и -s нужно самому глаголу: the river — это it, значит goes.",
+     "en": "Does has gone, so the verb itself needs the -s: for the river the pronoun is it, so goes."
+    },
+    {
+     "text": "the river goes",
+     "right": true,
+     "tag": null,
+     "ru": "После asks ничего не сдвигается: он спрашивает это и сейчас. Does уходит, а его -s переходит к глаголу: the river goes.",
+     "en": "After asks nothing moves back: he still asks it. Does goes, and its -s moves to the verb: the river goes."
+    },
+    {
+     "text": "does the river go",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "Does the river go — порядок прямого вопроса. После asks where порядок как в утверждении: the river goes.",
+     "en": "Does the river go is direct question order. After asks where, the order is like a statement: the river goes."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "The guy at the repair shop wanted to know what ___ just before the phone stopped working.",
+   "full": "The guy at the repair shop wanted to know what I installed just before the phone stopped working.",
+   "options": [
+    {
+     "text": "I installed",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос «What did you install?»: в пересказе did уходит, а глагол сам встаёт в прошедшее: what I installed.",
+     "en": "In \"What did you install?\" did only made the question. In the report it goes, and the verb takes the past: what I installed."
+    },
+    {
+     "text": "I did install",
+     "right": false,
+     "tag": "did-kept-reported",
+     "ru": "I did install: подлежащее впереди, но did от вопроса остался. Нужно I installed.",
+     "en": "In I did install the subject is first, but the did of the question stays. It should be I installed."
+    },
+    {
+     "text": "did I install",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "Did I install — порядок отдельного вопроса. После wanted to know what порядок как в утверждении: I installed.",
+     "en": "Did I install is the order of a question on its own. After wanted to know what, use statement order: I installed."
+    },
+    {
+     "text": "I install",
+     "right": false,
+     "tag": "present-for-past",
+     "ru": "Вопрос был о прошлом: телефон уже сломался. Did уходит, но прошедшее время остаётся у глагола: I installed.",
+     "en": "The question was about the past: the phone had already stopped. When did goes, the past form simply stays: I installed."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Two years ago, at my interview here, they asked why ___ my job at the hotel.",
+   "full": "Two years ago, at my interview here, they asked why I was leaving my job at the hotel.",
+   "options": [
+    {
+     "text": "was I leaving",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "Was I leaving — порядок прямого вопроса. После asked why сначала подлежащее, потом глагол: I was leaving.",
+     "en": "Was I leaving is direct question order. After asked why, the subject comes first, then the verb: I was leaving."
+    },
+    {
+     "text": "I am leaving",
+     "right": false,
+     "tag": "no-backshift",
+     "ru": "Собеседование было два года назад, та ситуация закончилась. Поэтому am сдвигается назад: I was leaving.",
+     "en": "The interview was two years ago, and that situation is over. So am moves back: I was leaving."
+    },
+    {
+     "text": "I was leaving",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос «Why are you leaving?»: в пересказе подлежащее идёт первым, а время сдвигается, ведь это было два года назад.",
+     "en": "The question was \"Why are you leaving?\". In the report the subject goes first, and the tense moves back: that was two years ago."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Before Mum's blood test yesterday, the nurse asked if ___ nervous.",
+   "full": "Before Mum's blood test yesterday, the nurse asked if she was nervous.",
+   "options": [
+    {
+     "text": "she was",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос «Are you nervous?» после if: сначала подлежащее, потом глагол. Анализ был вчера, волнение позади: she was.",
+     "en": "\"Are you nervous?\" becomes if + subject + verb in a report. The test was yesterday, and the nerves are over: she was."
+    },
+    {
+     "text": "she is",
+     "right": false,
+     "tag": "no-backshift",
+     "ru": "Речь о вчерашнем волнении перед анализом, оно прошло. Поэтому is сдвигается назад: she was.",
+     "en": "This is about yesterday, before the test, and that is over. So is moves back: she was."
+    },
+    {
+     "text": "was she",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "После if порядок как в утверждении: сначала she, потом was. Was she — порядок прямого вопроса.",
+     "en": "After if, the order is like a statement: she first, then was. Was she is the order of a direct question."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Yesterday Dasha asked me what time ___ at her party, but they got stuck in traffic.",
+   "full": "Yesterday Dasha asked me what time the boys would be at her party, but they got stuck in traffic.",
+   "options": [
+    {
+     "text": "the boys will be",
+     "right": false,
+     "tag": "no-backshift",
+     "ru": "Вечеринка была вчера, будущее того вопроса уже прошло. Поэтому will сдвигается назад: the boys would be.",
+     "en": "The party was yesterday, so the future of that question is now past. Will moves back: the boys would be."
+    },
+    {
+     "text": "the boys would be",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос «What time will the boys be there?». Вечеринка прошла, поэтому will сдвигается в would, а the boys идут перед глаголом.",
+     "en": "The question was \"What time will the boys be there?\". The party is over, so will moves back to would, and the boys come before it."
+    },
+    {
+     "text": "would the boys be",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "Would the boys be — порядок прямого вопроса. В пересказе после what time сначала the boys: the boys would be.",
+     "en": "Would the boys be is direct question order. In the report, the boys come first after what time: the boys would be."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "On Saturday an old man in our building asked if ___ help him with his shopping.",
+   "full": "On Saturday an old man in our building asked if I could help him with his shopping.",
+   "options": [
+    {
+     "text": "could I",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "Could I — порядок прямого вопроса. После asked if сначала I, потом could.",
+     "en": "Could I is the order of a direct question. After asked if, I comes first, then could."
+    },
+    {
+     "text": "I can",
+     "right": false,
+     "tag": "no-backshift",
+     "ru": "Это было в субботу, та ситуация закончилась. Поэтому can сдвигается в could, хотя по-русски время остаётся («могу ли я»).",
+     "en": "That was on Saturday, and the situation is over. So can moves back to could, though Russian keeps the present («могу ли я»)."
+    },
+    {
+     "text": "I could",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос «Can you help me?»: после if порядок как в утверждении, а суббота уже прошла: I could.",
+     "en": "The question was \"Can you help me?\". After if, the order is like a statement, and Saturday is over: I could."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Yuki asked me why ___ Loki and not Mantis in last night's match.",
+   "full": "Yuki asked me why I picked Loki and not Mantis in last night's match.",
+   "options": [
+    {
+     "text": "I did pick",
+     "right": false,
+     "tag": "did-kept-reported",
+     "ru": "Did остался, хотя он только делал вопрос. В пересказе он уходит: why I picked.",
+     "en": "Did is still here, but it only made the question. In the report it goes: why I picked."
+    },
+    {
+     "text": "did I pick",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "Did I pick — порядок прямого вопроса. После asked me why порядок как в утверждении: I picked.",
+     "en": "Did I pick is direct question order. After asked me why, use statement order: I picked."
+    },
+    {
+     "text": "I picked",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос «Why did you pick Loki?»: в пересказе did уходит, а глагол сам стоит в прошедшем: why I picked.",
+     "en": "In \"Why did you pick Loki?\" did only made the question. In the report it goes, and the verb itself is past: why I picked."
+    },
+    {
+     "text": "I pick",
+     "right": false,
+     "tag": "present-for-past",
+     "ru": "Вопрос был о вчерашнем матче. Did уходит, но ничего не сдвигается: прошедшее время просто остаётся у глагола, I picked.",
+     "en": "The question was about last night's match. When did goes, nothing shifts: the past form simply stays on the verb, I picked."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Last night, just before the dragon fight, our support asked if ___ ready.",
+   "full": "Last night, just before the dragon fight, our support asked if we were ready.",
+   "options": [
+    {
+     "text": "we were",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос «Are you ready?»: после if порядок утверждения, а бой был вчера вечером: we were.",
+     "en": "The question was \"Are you ready?\". After if comes statement order, and the fight was last night: we were."
+    },
+    {
+     "text": "were we",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "Were we — порядок прямого вопроса. После asked if сначала we, потом were.",
+     "en": "Were we is direct question order. After asked if, we comes first, then were."
+    },
+    {
+     "text": "we are",
+     "right": false,
+     "tag": "no-backshift",
+     "ru": "Бой был вчера вечером и закончился. Поэтому are сдвигается назад: we were.",
+     "en": "The fight was last night and is over. So are moves back: we were."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "On Sunday the woman at the ticket office asked which train ___, because two left at nine.",
+   "full": "On Sunday the woman at the ticket office asked which train I meant, because two left at nine.",
+   "options": [
+    {
+     "text": "I mean",
+     "right": false,
+     "tag": "no-backshift",
+     "ru": "Это было в воскресенье в кассе, тот разговор закончился. Поэтому mean сдвигается назад: meant.",
+     "en": "That was on Sunday at the ticket office, and that talk is over. So mean moves back: meant."
+    },
+    {
+     "text": "I meant",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос «Which train do you mean?»: do уходит, порядок как в утверждении, а разговор уже позади: I meant.",
+     "en": "The question was \"Which train do you mean?\". In the report do goes, and the talk is over: I meant."
+    },
+    {
+     "text": "did I mean",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "Did I mean — порядок отдельного вопроса. После asked which train сначала I, потом глагол: I meant.",
+     "en": "Did I mean is the order of a question on its own. After asked which train, I comes first, then the verb: I meant."
+    },
+    {
+     "text": "I did mean",
+     "right": false,
+     "tag": "did-kept-reported",
+     "ru": "I did mean: did остался от вопроса. Здесь он не нужен, прошлое показывает сам глагол: I meant.",
+     "en": "I did mean keeps the did of the question. It is not needed: the verb itself shows the past, I meant."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Every morning my boss asks how I am. Yesterday he asked if ___ tired, because I kept yawning.",
+   "full": "Every morning my boss asks how I am. Yesterday he asked if I was tired, because I kept yawning.",
+   "options": [
+    {
+     "text": "I am",
+     "right": false,
+     "tag": "no-backshift",
+     "ru": "Am годится после asks в первой фразе. Но вторая — про вчера, та ситуация закончилась: if I was tired.",
+     "en": "Am fits after asks in the first sentence. But the second is about yesterday, and that is over: if I was tired."
+    },
+    {
+     "text": "I was",
+     "right": true,
+     "tag": null,
+     "ru": "После asks время не сдвигается (how I am). Вчерашний вопрос — о том, что уже прошло, поэтому после asked: if I was.",
+     "en": "After asks nothing moves back (how I am). Yesterday's question is about something over, so after asked it is if I was."
+    },
+    {
+     "text": "was I",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "Was I — порядок прямого вопроса. После asked if сначала I, потом was: if I was tired.",
+     "en": "Was I is direct question order. After asked if, I comes first, then was: if I was tired."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Last summer at passport control, a man asked, \"Is this your first visit?\" Then he asked how long ___ to stay.",
+   "full": "Last summer at passport control, a man asked, \"Is this your first visit?\" Then he asked how long I was planning to stay.",
+   "options": [
+    {
+     "text": "I was planning",
+     "right": true,
+     "tag": null,
+     "ru": "Первый вопрос дан прямой речью, с порядком вопроса. Второй пересказан: сначала I, потом глагол, и время сдвинуто.",
+     "en": "The first question is in direct speech, with question order. The second is reported: I comes first, then the verb, and the tense moves back."
+    },
+    {
+     "text": "was I planning",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "В кавычках порядок вопроса верен (is this), но после asked how long нужен порядок утверждения: I was planning.",
+     "en": "In quotes, question order is right (is this). But after asked how long, use statement order: I was planning."
+    },
+    {
+     "text": "I am planning",
+     "right": false,
+     "tag": "no-backshift",
+     "ru": "Это было прошлым летом, поездка закончилась. Поэтому am сдвигается назад: I was planning.",
+     "en": "That was last summer, and the trip is over. So am moves back: I was planning."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Вчера после первого урока вождения инструктор спросил, как я себя чувствую»?",
+   "full": "Yesterday after my first driving lesson, the instructor asked how I felt.",
+   "options": [
+    {
+     "text": "Yesterday after my first driving lesson, the instructor asked how I feel.",
+     "right": false,
+     "tag": "no-backshift",
+     "ru": "Урок был вчера, и то чувство после него уже позади. Поэтому feel сдвигается назад: how I felt.",
+     "en": "The lesson was yesterday, and that feeling after it is over. So feel moves back: how I felt."
+    },
+    {
+     "text": "Yesterday after my first driving lesson, the instructor asked how did I feel.",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "How did I feel — порядок прямого вопроса. В пересказе вопросительный did уходит: how I felt.",
+     "en": "How did I feel keeps the order of a direct question. In the report the did of the question goes: how I felt."
+    },
+    {
+     "text": "Yesterday after my first driving lesson, the instructor asked how I felt.",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос «How do you feel?»: в пересказе do уходит, порядок как в утверждении, а урок уже прошёл: how I felt.",
+     "en": "The question was \"How do you feel?\". In the report do goes, the order is like a statement, and the lesson is over: how I felt."
+    },
+    {
+     "text": "Yesterday after my first driving lesson, the instructor asked how I did feel.",
+     "right": false,
+     "tag": "did-kept-reported",
+     "ru": "I стоит впереди, но did от вопроса остался. Он здесь не нужен: how I felt.",
+     "en": "I is first, but the did of the question is still there. It is not needed here: how I felt."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "So, did the new neighbours like your flat?",
+   "full": "They loved it! They asked where we bought our sofa.",
+   "options": [
+    {
+     "text": "They loved it! They asked where we bought our sofa.",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос «Where did you buy your sofa?»: в пересказе did уходит, а прошлое показывает сам глагол: where we bought.",
+     "en": "Their question was \"Where did you buy your sofa?\". In the report did goes, and the verb shows the past: where we bought."
+    },
+    {
+     "text": "They loved it! They asked where did we buy our sofa.",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "Where did we buy — порядок прямого вопроса. В пересказе после asked: where we bought.",
+     "en": "Where did we buy is the order of a direct question. In a report after asked, it is where we bought."
+    },
+    {
+     "text": "They loved it! They asked where we did buy our sofa.",
+     "right": false,
+     "tag": "did-kept-reported",
+     "ru": "Did, который был нужен только для вопроса, остался. В пересказе он уходит: where we bought.",
+     "en": "The did that only made the question is still there. In the report it goes: where we bought."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Your grandad has a smartphone now?",
+   "full": "Yes, and he asks me every day how the camera works.",
+   "options": [
+    {
+     "text": "Yes, and he asks me every day how the camera work.",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "Без does -s нужно самому глаголу: the camera — это it, поэтому works.",
+     "en": "Without does, the verb itself needs the -s: for the camera the pronoun is it, so works."
+    },
+    {
+     "text": "Yes, and he asks me every day how does the camera work.",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "How does the camera work — порядок прямого вопроса. Внутри предложения после asks me how: the camera works.",
+     "en": "How does the camera work is direct question order. Inside the sentence after asks me how, it is the camera works."
+    },
+    {
+     "text": "Yes, and he asks me every day how the camera works.",
+     "right": true,
+     "tag": null,
+     "ru": "Asks стоит в настоящем: он спрашивает это и сейчас, поэтому время не сдвигается. Does уходит, а -s у глагола: the camera works.",
+     "en": "Asks is in the present, and he still asks it, so nothing moves back. Does goes, and the verb has -s: the camera works."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": true,
+   "sentence": "So what was the first question at the interview?",
+   "full": "They asked why I wanted to work for them. Easy!",
+   "options": [
+    {
+     "text": "They asked why did I want to work for them. Easy!",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "Сам вопрос звучал с do перед you, но в пересказе после asked why порядок как в утверждении: why I wanted.",
+     "en": "The question itself had do before you, but in a report after asked why, the order is like a statement: why I wanted."
+    },
+    {
+     "text": "They asked why I did want to work for them. Easy!",
+     "right": false,
+     "tag": "did-kept-reported",
+     "ru": "Did здесь лишний: он был нужен только для вопроса. Прошлое показывает сам глагол: why I wanted.",
+     "en": "Did is extra here: it only made the question. The verb itself shows the past: why I wanted."
+    },
+    {
+     "text": "They asked why I wanted to work for them. Easy!",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос «Why do you want to work for us?»: в пересказе do уходит, а подлежащее встаёт перед глаголом: why I wanted.",
+     "en": "The question was \"Why do you want to work for us?\". In the report do goes, and the subject comes before the verb: why I wanted."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Dad's back already? How was his check-up?",
+   "full": "Fine. The clinic called this morning and asked if he could come an hour earlier.",
+   "options": [
+    {
+     "text": "Fine. The clinic called this morning and asked if he could come an hour earlier.",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос «Can you come an hour earlier?»: после if порядок утверждения, а визит уже прошёл: if he could.",
+     "en": "The question was \"Can you come an hour earlier?\". After if comes statement order, and the visit is over: if he could."
+    },
+    {
+     "text": "Fine. The clinic called this morning and asked if he can come an hour earlier.",
+     "right": false,
+     "tag": "no-backshift",
+     "ru": "Звонок был утром, а визит уже позади. Поэтому can сдвигается назад: could.",
+     "en": "The call was this morning, and the visit is already over. So can moves back: could."
+    },
+    {
+     "text": "Fine. The clinic called this morning and asked if could he come an hour earlier.",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "Could he — порядок прямого вопроса. После asked if сначала подлежащее: if he could come.",
+     "en": "Could he is direct question order. After asked if, the subject comes first: if he could come."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Why does Lena keep texting you?",
+   "full": "She wants to know if Max still needs her charger. He doesn't!",
+   "options": [
+    {
+     "text": "She wants to know if does Max still need her charger. He doesn't!",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "If does Max need — порядок прямого вопроса. После if does уходит, а порядок как в утверждении: if Max still needs.",
+     "en": "If does Max need keeps direct question order. After if, does goes and the order is like a statement: if Max still needs."
+    },
+    {
+     "text": "She wants to know if Max still needs her charger. He doesn't!",
+     "right": true,
+     "tag": null,
+     "ru": "Wants to know стоит в настоящем, поэтому время не сдвигается. После if порядок утверждения: does уходит, а -s переходит к глаголу: needs.",
+     "en": "Wants to know is in the present, so nothing moves back. After if comes statement order: does goes, and its -s moves to the verb: needs."
+    },
+    {
+     "text": "She wants to know if Max still need her charger. He doesn't!",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "Does ушёл, и -s нужно самому глаголу: Max — это he, значит needs, а не need.",
+     "en": "Does has gone, so the verb itself needs the -s: for Max the pronoun is he, so needs, not need."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Was the new Luna Snow nice?",
+   "full": "Very! She kept asking if I was OK, and she never let me die.",
+   "options": [
+    {
+     "text": "Very! She kept asking if I am OK, and she never let me die.",
+     "right": false,
+     "tag": "no-backshift",
+     "ru": "Матч уже закончился, та ситуация в прошлом. Поэтому am сдвигается назад: if I was OK.",
+     "en": "The match is over, and that situation is in the past. So am moves back: if I was OK."
+    },
+    {
+     "text": "Very! She kept asking if was I OK, and she never let me die.",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "If was I — порядок прямого вопроса после if. Нужно if I was: сначала подлежащее.",
+     "en": "If was I keeps direct question order after if. It should be if I was: the subject first."
+    },
+    {
+     "text": "Very! She kept asking if I was OK, and she never let me die.",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос «Are you OK?»: после if порядок утверждения, а матч закончился: if I was OK.",
+     "en": "Her question was \"Are you OK?\". After if comes statement order, and the match is over: if I was OK."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "pick_reply",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "That last fight was amazing. What happened?",
+   "full": "Our Mercy asked what I needed, and I said more healing.",
+   "options": [
+    {
+     "text": "Our Mercy asked what I needed, and I said more healing.",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос «What do you need?»: в пересказе do уходит, а бой уже позади: what I needed.",
+     "en": "The question was \"What do you need?\". In the report do goes, and the fight is over: what I needed."
+    },
+    {
+     "text": "Our Mercy asked what I did need, and I said more healing.",
+     "right": false,
+     "tag": "did-kept-reported",
+     "ru": "Did, который был только для вопроса, остался. В пересказе его нет: what I needed.",
+     "en": "The did that only made the question is still here. A report drops it: what I needed."
+    },
+    {
+     "text": "Our Mercy asked what I need, and I said more healing.",
+     "right": false,
+     "tag": "no-backshift",
+     "ru": "Бой закончился, та ситуация в прошлом. Поэтому need сдвигается назад: needed.",
+     "en": "The fight is over, and that situation is in the past. So need moves back: needed."
+    },
+    {
+     "text": "Our Mercy asked what did I need, and I said more healing.",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "What did I need — порядок прямого вопроса. После asked what сначала I, потом глагол: what I needed.",
+     "en": "What did I need is direct question order. After asked what, I comes first, then the verb: what I needed."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Перед поездкой бабушка хотела знать, когда мы вернёмся. Мы вернулись на день раньше»?",
+   "full": "Before our trip, Gran wanted to know when we would be back. We came back a day early.",
+   "options": [
+    {
+     "text": "Before our trip, Gran wanted to know when we will be back. We came back a day early.",
+     "right": false,
+     "tag": "no-backshift",
+     "ru": "Мы уже вернулись, так что будущее того вопроса прошло. Will сдвигается назад: when we would be back.",
+     "en": "We are already back, so the future of that question is past. Will moves back: when we would be back."
+    },
+    {
+     "text": "Before our trip, Gran wanted to know when we would be back. We came back a day early.",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос «When will you be back?»: поездка закончилась, поэтому will сдвигается в would, а we стоит перед глаголом.",
+     "en": "Her question was \"When will you be back?\". The trip is over, so will moves back to would, and we comes before the verb."
+    },
+    {
+     "text": "Before our trip, Gran wanted to know when would we be back. We came back a day early.",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "Would we — порядок прямого вопроса. После wanted to know when сначала we: when we would be back.",
+     "en": "Would we is direct question order. After wanted to know when, we comes first: when we would be back."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Тётя спросила Марка, когда он начал играть в теннис»?",
+   "full": "My aunt asked Mark when he started playing tennis.",
+   "options": [
+    {
+     "text": "My aunt asked Mark when he did start playing tennis.",
+     "right": false,
+     "tag": "did-kept-reported",
+     "ru": "Did здесь лишний: в пересказе он уходит вместе с вопросом. Нужно when he started.",
+     "en": "Did is extra here: in a report it goes with the question. It should be when he started."
+    },
+    {
+     "text": "My aunt asked Mark when he started playing tennis.",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос «When did you start?»: did уходит, he идёт первым, а глагол стоит в прошедшем: when he started.",
+     "en": "Her question was \"When did you start?\". In the report did goes, he comes first, and the verb is past: when he started."
+    },
+    {
+     "text": "My aunt asked Mark when did he start playing tennis.",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "When did he start — порядок прямого вопроса. В пересказе: when he started.",
+     "en": "When did he start is direct question order. A report has when he started."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Your cousin asked so many questions at dinner!",
+   "full": "I know! He wanted to know when we met and where we got married.",
+   "options": [
+    {
+     "text": "I know! He wanted to know when we met and where we did get married.",
+     "right": false,
+     "tag": "did-kept-reported",
+     "ru": "Во второй части остался did: where we did get married. Did был нужен только для вопроса: where we got married.",
+     "en": "The second part keeps did: where we did get married. Did only made the question: where we got married."
+    },
+    {
+     "text": "I know! He wanted to know when did we meet and where we got married.",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "When did we meet — порядок прямого вопроса в первой части. В пересказе: when we met.",
+     "en": "When did we meet keeps direct question order in the first part. A report has when we met."
+    },
+    {
+     "text": "I know! He wanted to know when we met and where we got married.",
+     "right": true,
+     "tag": null,
+     "ru": "Оба вопроса пересказаны: did ушёл, we стоит перед глаголом: when we met, where we got married.",
+     "en": "Both questions are reported: did is gone, and we comes before the verb: when we met, where we got married."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-reported-questions",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «В пятницу после работы Арджун спросил, свободны ли мы вечером»?",
+   "full": "On Friday after work, Arjun asked whether we were free that evening.",
+   "options": [
+    {
+     "text": "On Friday after work, Arjun asked whether were we free that evening.",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "Were we — порядок прямого вопроса. После whether сначала we, потом were.",
+     "en": "Were we is direct question order. After whether, we comes first, then were."
+    },
+    {
+     "text": "On Friday after work, Arjun asked whether we were free that evening.",
+     "right": true,
+     "tag": null,
+     "ru": "«Свободны ли мы» — whether + порядок утверждения. Пятничный вечер прошёл, поэтому время сдвинуто: we were.",
+     "en": "«Свободны ли мы» is whether + statement order. That Friday evening is over, so the tense moves back: we were."
+    },
+    {
+     "text": "On Friday after work, Arjun asked whether we are free that evening.",
+     "right": false,
+     "tag": "no-backshift",
+     "ru": "По-русски «свободны» в настоящем, но тот вечер уже прошёл. Поэтому are сдвигается назад: we were.",
+     "en": "Russian keeps the present («свободны»), but that evening is over. So are moves back: we were."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  }
+ ],
+ "placement": []
+}
