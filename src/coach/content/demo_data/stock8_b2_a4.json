@@ -26,8 +26,8 @@
      "text": "to go",
      "right": false,
      "tag": "suggest-to-infinitive",
-     "ru": "После suggest не ставят to + глагол. Здесь нужно you go или going.",
-     "en": "Suggest takes no to + verb. Here it is you go, with the person, or going."
+     "ru": "После suggest не ставят to + глагол. Здесь нужно you go: кто + простой глагол, как и в and get some rest.",
+     "en": "Suggest takes no to + verb. Here it is you go: the person, then a plain verb, as in and get some rest."
     }
    ],
    "translation_ru": null,
@@ -118,8 +118,8 @@
      "text": "suggested us to get",
      "right": false,
      "tag": "suggest-object-to",
-     "ru": "Suggest не берёт кого + to, как want: не us to get, а we get или getting.",
-     "en": "Suggest takes no person + to, as want does: not us to get, but we get, or getting."
+     "ru": "Suggest не строят как want: us to get нельзя. Нужно we get, как и в we get pizza and eat.",
+     "en": "Suggest does not work like want: us to get is wrong. It is we get, as in we get pizza and eat."
     },
     {
      "text": "offered us to get",
@@ -132,8 +132,8 @@
      "text": "suggested get",
      "right": false,
      "tag": "suggest-bare-verb",
-     "ru": "Голый глагол сразу после suggested не ставят: нужно we get или getting.",
-     "en": "A bare verb cannot come straight after suggested: say we get, or getting."
+     "ru": "Голый глагол сразу после suggested не ставят: нужно подлежащее, we get, как и в we get pizza and eat.",
+     "en": "A bare verb cannot come straight after suggested: it needs its subject, we get, as in we get pizza and eat."
     },
     {
      "text": "suggested we get",
@@ -457,8 +457,8 @@
      "text": "Can you suggest me a good hotel? Anya suggests staying by the sea.",
      "right": false,
      "tag": "listener-without-to",
-     "ru": "«Посоветуй мне» тянет к suggest me, но у suggest нет схемы кому + что: suggest a good hotel.",
-     "en": "«Посоветуй мне» pulls toward suggest me, but suggest takes no person before the thing: suggest a good hotel."
+     "ru": "«Посоветовать мне» тянет к suggest me, но у suggest нет схемы кому + что: suggest a good hotel.",
+     "en": "«Посоветовать мне» pulls toward suggest me, but suggest takes no person before the thing: suggest a good hotel."
     },
     {
      "text": "Can you suggest a good hotel? Anya suggests to stay by the sea.",
@@ -511,8 +511,8 @@
      "text": "I suggest to call the clinic on Park Road. They can suggest a good one.",
      "right": false,
      "tag": "suggest-to-infinitive",
-     "ru": "В первой части после suggest стоит to + глагол. Нужен тот, кто будет звонить: I suggest you call.",
-     "en": "In the first part to + verb follows suggest. It needs the person who calls: I suggest you call."
+     "ru": "В первой части после suggest стоит to + глагол. Нужно I suggest you call или I suggest calling.",
+     "en": "In the first part to + verb follows suggest. Say I suggest you call, or I suggest calling."
     },
     {
      "text": "I suggest you call the clinic on Park Road. They can suggest a good one.",
@@ -857,8 +857,8 @@
      "text": "I suggest to try Soldier. He can hit her from the ground.",
      "right": false,
      "tag": "suggest-to-infinitive",
-     "ru": "После suggest не ставят to + глагол. Здесь нужен тот, кто будет играть: I suggest you try.",
-     "en": "Suggest takes no to + verb. Here it needs the person who will play: I suggest you try."
+     "ru": "После suggest не ставят to + глагол. Нужно I suggest you try или I suggest trying.",
+     "en": "Suggest takes no to + verb. Say I suggest you try, or I suggest trying."
     },
     {
      "text": "I suggest you try Soldier. He can hit her from the ground.",
@@ -923,29 +923,36 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Mum saw Lisa's new jacket and asked how much ___ for it.",
-   "full": "Mum saw Lisa's new jacket and asked how much she paid for it.",
+   "sentence": "Last week Mum saw our new bikes and wondered how much ___ for them.",
+   "full": "Last week Mum saw our new bikes and wondered how much we paid for them.",
    "options": [
     {
-     "text": "did she pay",
+     "text": "did we pay",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Did she pay — порядок прямого вопроса. В пересказе после asked how much порядок как в утверждении: she paid.",
-     "en": "Did she pay is the order of a direct question. After asked how much, a reported question has statement order: she paid."
+     "ru": "Did we pay — порядок прямого вопроса. В пересказе после how much порядок как в утверждении: we paid.",
+     "en": "Did we pay is the order of a direct question. After how much, a reported question has statement order: we paid."
     },
     {
-     "text": "she paid",
-     "right": true,
-     "tag": null,
-     "ru": "Вопрос был «How much did you pay?». В пересказе did уходит, she встаёт перед глаголом, а прошлое показывает сам глагол.",
-     "en": "Mum's question was \"How much did you pay?\". In the report did goes, she comes before the verb, and the verb shows the past."
+     "text": "we pay",
+     "right": false,
+     "tag": "present-for-past",
+     "ru": "Вопрос и так был о прошлом. Did уходит, но ничего не сдвигается: прошедшее время просто остаётся у глагола, we paid.",
+     "en": "The question was about the past already. When did goes, nothing shifts: the past form simply stays on the verb, we paid."
     },
     {
-     "text": "she did pay",
+     "text": "we did pay",
      "right": false,
      "tag": "did-kept-reported",
-     "ru": "She стоит впереди, но did остался. Did был нужен только для вопроса, в пересказе он уходит: she paid.",
-     "en": "She is first, but did is still there. Did only made the question, so in the report it goes: she paid."
+     "ru": "We стоит впереди, но did остался. Did был нужен только для вопроса, в пересказе он уходит: we paid.",
+     "en": "We is first, but did is still there. Did only made the question, so in the report it goes: we paid."
+    },
+    {
+     "text": "we paid",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос был «How much did you pay?». В пересказе did уходит, we встаёт перед глаголом, а прошлое показывает сам глагол.",
+     "en": "Mum's question was \"How much did you pay?\". In the report did goes, we comes before the verb, and the verb shows the past."
     }
    ],
    "translation_ru": null,
@@ -956,36 +963,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Yesterday the taxi driver asked where ___ to go, and I showed him the address.",
-   "full": "Yesterday the taxi driver asked where I wanted to go, and I showed him the address.",
+   "sentence": "Every time we cross the bridge, my son asks where ___.",
+   "full": "Every time we cross the bridge, my son asks where the river goes.",
    "options": [
     {
-     "text": "I want",
+     "text": "the river go",
      "right": false,
-     "tag": "no-backshift",
-     "ru": "Поездка была вчера и закончилась, поэтому want сдвигается назад: wanted. По-русски время остаётся («куда я хочу»).",
-     "en": "The ride was yesterday and is over, so want moves back to wanted. Russian keeps the present here: «куда я хочу»."
+     "tag": "no-third-s",
+     "ru": "Does ушёл, и -s нужно самому глаголу: the river — это it, значит goes.",
+     "en": "Does has gone, so the verb itself needs the -s: for the river the pronoun is it, so goes."
     },
     {
-     "text": "did I want",
-     "right": false,
-     "tag": "direct-question-order",
-     "ru": "Did I want — порядок прямого вопроса. После asked where нужен порядок утверждения: where I wanted.",
-     "en": "Did I want is direct question order. After asked where, the order is like a statement: where I wanted."
-    },
-    {
-     "text": "I did want",
-     "right": false,
-     "tag": "did-kept-reported",
-     "ru": "Did здесь лишний: он был нужен только для вопроса. Без него прошлое показывает сам глагол: I wanted.",
-     "en": "Did is not needed here: it only made the question. Without it, the verb shows the past itself: I wanted."
-    },
-    {
-     "text": "I wanted",
+     "text": "the river goes",
      "right": true,
      "tag": null,
-     "ru": "Вопрос «Where do you want to go?»: в пересказе do уходит, порядок как в утверждении, а поездка уже прошла: I wanted.",
-     "en": "The question \"Where do you want to go?\" loses do in the report. The order is like a statement, and the ride is over: I wanted."
+     "ru": "После asks ничего не сдвигается: он спрашивает это и сейчас. Does уходит, а его -s переходит к глаголу: the river goes.",
+     "en": "After asks nothing moves back: he still asks it. Does goes, and its -s moves to the verb: the river goes."
+    },
+    {
+     "text": "does the river go",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "Does the river go — порядок прямого вопроса. После asks where порядок как в утверждении: the river goes.",
+     "en": "Does the river go is direct question order. After asks where, the order is like a statement: the river goes."
     }
    ],
    "translation_ru": null,
@@ -1019,6 +1019,13 @@
      "tag": "direct-question-order",
      "ru": "Did I install — порядок отдельного вопроса. После wanted to know what порядок как в утверждении: I installed.",
      "en": "Did I install is the order of a question on its own. After wanted to know what, use statement order: I installed."
+    },
+    {
+     "text": "I install",
+     "right": false,
+     "tag": "present-for-past",
+     "ru": "Вопрос был о прошлом: телефон уже сломался. Did уходит, но прошедшее время остаётся у глагола: I installed.",
+     "en": "The question was about the past: the phone had already stopped. When did goes, the past form simply stays: I installed."
     }
    ],
    "translation_ru": null,
@@ -1095,29 +1102,29 @@
    "kind": "fill_gap",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Yesterday Dasha asked me what time ___ at her party, but I got stuck in traffic.",
-   "full": "Yesterday Dasha asked me what time I would be at her party, but I got stuck in traffic.",
+   "sentence": "Yesterday Dasha asked me what time ___ at her party, but they got stuck in traffic.",
+   "full": "Yesterday Dasha asked me what time the boys would be at her party, but they got stuck in traffic.",
    "options": [
     {
-     "text": "I will be",
+     "text": "the boys will be",
      "right": false,
      "tag": "no-backshift",
-     "ru": "Вечеринка была вчера, будущее того вопроса уже прошло. Поэтому will сдвигается назад: I would be.",
-     "en": "The party was yesterday, so the future of that question is now past. Will moves back: I would be."
+     "ru": "Вечеринка была вчера, будущее того вопроса уже прошло. Поэтому will сдвигается назад: the boys would be.",
+     "en": "The party was yesterday, so the future of that question is now past. Will moves back: the boys would be."
     },
     {
-     "text": "I would be",
+     "text": "the boys would be",
      "right": true,
      "tag": null,
-     "ru": "Вопрос «What time will you be there?». Вечеринка прошла, поэтому will сдвигается в would, а I идёт перед глаголом.",
-     "en": "The question was \"What time will you be there?\". The party is over, so will moves back to would, and I comes before the verb."
+     "ru": "Вопрос «What time will the boys be there?». Вечеринка прошла, поэтому will сдвигается в would, а the boys идут перед глаголом.",
+     "en": "The question was \"What time will the boys be there?\". The party is over, so will moves back to would, and the boys come before it."
     },
     {
-     "text": "would I be",
+     "text": "would the boys be",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Would I be — порядок прямого вопроса. В пересказе после what time сначала I: what time I would be.",
-     "en": "Would I be is direct question order. In the report, I comes first after what time: what time I would be."
+     "ru": "Would the boys be — порядок прямого вопроса. В пересказе после what time сначала the boys: the boys would be.",
+     "en": "Would the boys be is direct question order. In the report, the boys come first after what time: the boys would be."
     }
    ],
    "translation_ru": null,
@@ -1161,8 +1168,8 @@
    "kind": "fill_gap",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "After the match, Yuki asked me why ___ Loki and not Mantis.",
-   "full": "After the match, Yuki asked me why I picked Loki and not Mantis.",
+   "sentence": "Yuki asked me why ___ Loki and not Mantis in last night's match.",
+   "full": "Yuki asked me why I picked Loki and not Mantis in last night's match.",
    "options": [
     {
      "text": "I did pick",
@@ -1184,6 +1191,13 @@
      "tag": null,
      "ru": "Вопрос «Why did you pick Loki?»: в пересказе did уходит, а глагол сам стоит в прошедшем: why I picked.",
      "en": "In \"Why did you pick Loki?\" did only made the question. In the report it goes, and the verb itself is past: why I picked."
+    },
+    {
+     "text": "I pick",
+     "right": false,
+     "tag": "present-for-past",
+     "ru": "Вопрос был о вчерашнем матче. Did уходит, но ничего не сдвигается: прошедшее время просто остаётся у глагола, I picked.",
+     "en": "The question was about last night's match. When did goes, nothing shifts: the past form simply stays on the verb, I picked."
     }
    ],
    "translation_ru": null,
@@ -1308,7 +1322,7 @@
      "right": true,
      "tag": null,
      "ru": "Первый вопрос дан прямой речью, с порядком вопроса. Второй пересказан: сначала I, потом глагол, и время сдвинуто.",
-     "en": "The first question is in direct speech, with question order. The second is reported: I first, then the verb, moved back."
+     "en": "The first question is in direct speech, with question order. The second is reported: I comes first, then the verb, and the tense moves back."
     },
     {
      "text": "was I planning",
@@ -1406,36 +1420,29 @@
    "kind": "pick_reply",
    "interest": "tech",
    "contrast": false,
-   "sentence": "How was your first day in the new team?",
-   "full": "Great! The lead asked which project I wanted, and I got my first choice.",
+   "sentence": "Your grandad has a smartphone now?",
+   "full": "Yes, and he asks me every day how the camera works.",
    "options": [
     {
-     "text": "Great! The lead asked which project I want, and I got my first choice.",
+     "text": "Yes, and he asks me every day how the camera work.",
      "right": false,
-     "tag": "no-backshift",
-     "ru": "Проект уже выбран и получен, та ситуация закончилась. Поэтому want сдвигается назад: wanted.",
-     "en": "The project is already chosen and given, so that situation is over. Want moves back: wanted."
+     "tag": "no-third-s",
+     "ru": "Без does -s нужно самому глаголу: the camera — это it, поэтому works.",
+     "en": "Without does, the verb itself needs the -s: for the camera the pronoun is it, so works."
     },
     {
-     "text": "Great! The lead asked which project I wanted, and I got my first choice.",
-     "right": true,
-     "tag": null,
-     "ru": "Вопрос «Which project do you want?»: do уходит, порядок как в утверждении, а выбор уже сделан: I wanted.",
-     "en": "The question was \"Which project do you want?\". Do goes, the order is like a statement, and the choice is made: I wanted."
-    },
-    {
-     "text": "Great! The lead asked which project did I want, and I got my first choice.",
+     "text": "Yes, and he asks me every day how does the camera work.",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Did I want — порядок вопроса. После asked which project сначала I, потом глагол: I wanted.",
-     "en": "Did I want is question order. After asked which project, I comes first, then the verb: I wanted."
+     "ru": "How does the camera work — порядок прямого вопроса. Внутри предложения после asks me how: the camera works.",
+     "en": "How does the camera work is direct question order. Inside the sentence after asks me how, it is the camera works."
     },
     {
-     "text": "Great! The lead asked which project I did want, and I got my first choice.",
-     "right": false,
-     "tag": "did-kept-reported",
-     "ru": "Did остался, хотя он только делал вопрос. Нужно which project I wanted.",
-     "en": "Did is left in, but it only made the question. It should be which project I wanted."
+     "text": "Yes, and he asks me every day how the camera works.",
+     "right": true,
+     "tag": null,
+     "ru": "Asks стоит в настоящем: он спрашивает это и сейчас, поэтому время не сдвигается. Does уходит, а -s у глагола: the camera works.",
+     "en": "Asks is in the present, and he still asks it, so nothing moves back. Does goes, and the verb has -s: the camera works."
     }
    ],
    "translation_ru": null,
@@ -1479,29 +1486,29 @@
    "kind": "pick_reply",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "You're back early! How was your check-up?",
-   "full": "Fine. The clinic called this morning and asked if I could come an hour earlier.",
+   "sentence": "Dad's back already? How was his check-up?",
+   "full": "Fine. The clinic called this morning and asked if he could come an hour earlier.",
    "options": [
     {
-     "text": "Fine. The clinic called this morning and asked if I could come an hour earlier.",
+     "text": "Fine. The clinic called this morning and asked if he could come an hour earlier.",
      "right": true,
      "tag": null,
-     "ru": "Вопрос «Can you come an hour earlier?»: после if порядок утверждения, а визит уже прошёл: if I could.",
-     "en": "The question was \"Can you come an hour earlier?\". After if comes statement order, and the visit is over: if I could."
+     "ru": "Вопрос «Can you come an hour earlier?»: после if порядок утверждения, а визит уже прошёл: if he could.",
+     "en": "The question was \"Can you come an hour earlier?\". After if comes statement order, and the visit is over: if he could."
     },
     {
-     "text": "Fine. The clinic called this morning and asked if I can come an hour earlier.",
+     "text": "Fine. The clinic called this morning and asked if he can come an hour earlier.",
      "right": false,
      "tag": "no-backshift",
      "ru": "Звонок был утром, а визит уже позади. Поэтому can сдвигается назад: could.",
      "en": "The call was this morning, and the visit is already over. So can moves back: could."
     },
     {
-     "text": "Fine. The clinic called this morning and asked if could I come an hour earlier.",
+     "text": "Fine. The clinic called this morning and asked if could he come an hour earlier.",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Could I — порядок прямого вопроса. После asked if сначала подлежащее: if I could come.",
-     "en": "Could I is direct question order. After asked if, the subject comes first: if I could come."
+     "ru": "Could he — порядок прямого вопроса. После asked if сначала подлежащее: if he could come.",
+     "en": "Could he is direct question order. After asked if, the subject comes first: if he could come."
     }
    ],
    "translation_ru": null,
@@ -1512,29 +1519,29 @@
    "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Why did Kolya message you so late last night?",
-   "full": "He wondered if I was still awake. He wanted to talk about his exam.",
+   "sentence": "Why does Lena keep texting you?",
+   "full": "She wants to know if Max still needs her charger. He doesn't!",
    "options": [
     {
-     "text": "He wondered if was I still awake. He wanted to talk about his exam.",
+     "text": "She wants to know if does Max still need her charger. He doesn't!",
      "right": false,
      "tag": "direct-question-order",
-     "ru": "Was I — порядок прямого вопроса. После wondered if сначала I, потом was.",
-     "en": "Was I is direct question order. After wondered if, I comes first, then was."
+     "ru": "If does Max need — порядок прямого вопроса. После if does уходит, а порядок как в утверждении: if Max still needs.",
+     "en": "If does Max need keeps direct question order. After if, does goes and the order is like a statement: if Max still needs."
     },
     {
-     "text": "He wondered if I was still awake. He wanted to talk about his exam.",
+     "text": "She wants to know if Max still needs her charger. He doesn't!",
      "right": true,
      "tag": null,
-     "ru": "Вопрос «Are you still awake?»: после wondered if порядок как в утверждении, а та ночь прошла: I was.",
-     "en": "His question was \"Are you still awake?\". After wondered if, the order is like a statement, and that night is over: I was."
+     "ru": "Wants to know стоит в настоящем, поэтому время не сдвигается. После if порядок утверждения: does уходит, а -s переходит к глаголу: needs.",
+     "en": "Wants to know is in the present, so nothing moves back. After if comes statement order: does goes, and its -s moves to the verb: needs."
     },
     {
-     "text": "He wondered if I am still awake. He wanted to talk about his exam.",
+     "text": "She wants to know if Max still need her charger. He doesn't!",
      "right": false,
-     "tag": "no-backshift",
-     "ru": "Речь о вчерашней ночи, она прошла. Поэтому am сдвигается назад: I was still awake.",
-     "en": "This is about last night, and it is over. So am moves back: I was still awake."
+     "tag": "no-third-s",
+     "ru": "Does ушёл, и -s нужно самому глаголу: Max — это he, значит needs, а не need.",
+     "en": "Does has gone, so the verb itself needs the -s: for Max the pronoun is he, so needs, not need."
     }
    ],
    "translation_ru": null,
