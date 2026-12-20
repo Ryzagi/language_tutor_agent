@@ -99,8 +99,8 @@
      "text": "should told",
      "right": false,
      "tag": "modal-past-no-have",
-     "ru": "Без have форма не говорит о прошлом, а после should нужна начальная форма. Правильно should have told.",
-     "en": "Without have, the form does not point to the past, and should takes a base form. The right form is should have told."
+     "ru": "Told не может стоять сразу после should: не хватает have. О прошлом говорят should have told.",
+     "en": "Told cannot come straight after should: have is missing. For the past, say should have told."
     },
     {
      "text": "should to have told",
@@ -125,8 +125,8 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "My brother spent half his salary in the first week. He ___ some for the rest of the month.",
-   "full": "My brother spent half his salary in the first week. He should have saved some for the rest of the month.",
+   "sentence": "My brother spent his whole salary in the first week. He ___ some for the rest of the month.",
+   "full": "My brother spent his whole salary in the first week. He should have saved some for the rest of the month.",
    "options": [
     {
      "text": "should had saved",
@@ -663,11 +663,11 @@
      "en": "Should has no to: should have bought, just like should buy."
     },
     {
-     "text": "No, we didn't get tickets. We had to buy them on the first day.",
+     "text": "No, we didn't get tickets. We should had bought them on the first day.",
      "right": false,
-     "tag": "had-to-for-should-have",
-     "ru": "Had to buy — «пришлось купить», то есть билеты купили. Но билетов нет, а покупать никто не обязывал: should have bought.",
-     "en": "Had to buy means it was necessary, so we bought them. But we got no tickets, and nobody made us buy: should have bought."
+     "tag": "must-had",
+     "ru": "После should глагол всегда в начальной форме: have, а не had. Нужно should have bought.",
+     "en": "After should, a verb is always in its base form: have, not had. So should have bought."
     }
    ],
    "translation_ru": null,
@@ -734,6 +734,13 @@
      "tag": "have-past-simple-form",
      "ru": "Wrote — вторая форма от write. После have нужна третья: written.",
      "en": "Wrote is the past simple of write. After have, use the third form: written."
+    },
+    {
+     "text": "Not bad, but I mixed up the interviewers' names. I should to have written them down.",
+     "right": false,
+     "tag": "should-with-to",
+     "ru": "После should to не ставят, и о прошлом тоже: should have written.",
+     "en": "Should takes no to, about the past too: should have written."
     }
    ],
    "translation_ru": null,
@@ -767,6 +774,13 @@
      "tag": "must-have-for-should-have",
      "ru": "Must have invited — догадка: «наверняка меня позвали». Но меня не позвали, а это упрёк: should have invited.",
      "en": "Must have invited means I was surely invited, a guess. But nobody invited me, and this is a complaint: should have invited."
+    },
+    {
+     "text": "Without me? You should to have invited me!",
+     "right": false,
+     "tag": "should-with-to",
+     "ru": "To после should не ставят: should have invited.",
+     "en": "There is no to after should: should have invited."
     }
    ],
    "translation_ru": null,
@@ -906,6 +920,13 @@
      "tag": null,
      "ru": "Второй хилер был нужен, но его не взяли. Сожаление о прошлом: should have + третья форма, should have taken.",
      "en": "A second healer was the right choice, but the team played with one. A regret about the past: should have + the third form."
+    },
+    {
+     "text": "Our only healer went down first. We should to have taken a second one.",
+     "right": false,
+     "tag": "should-with-to",
+     "ru": "Should не берёт to: should have taken, так же как should take.",
+     "en": "Should has no to: should have taken, just like should take."
     }
    ],
    "translation_ru": null,
@@ -963,7 +984,7 @@
      "text": "had better to hurry",
      "right": false,
      "tag": "had-better-to",
-     "ru": "После had better to не ставят: had better hurry.",
+     "ru": "To после had better не ставят: had better hurry.",
      "en": "No to after had better: had better hurry."
     },
     {
@@ -1125,18 +1146,25 @@
      "en": "After would rather, the verb takes no -s, even with he or a name: would rather sit."
     },
     {
+     "text": "would rather to sit",
+     "right": false,
+     "tag": "would-rather-to",
+     "ru": "To после would rather не ставят: would rather sit.",
+     "en": "Would rather takes no to: would rather sit."
+    },
+    {
+     "text": "rather sit",
+     "right": false,
+     "tag": "rather-no-would",
+     "ru": "В «Лев лучше посидит» одно слово «лучше», но по-английски перед rather нужно would: would rather sit.",
+     "en": "Russian has one word here, «лучше», but English needs would before rather: would rather sit."
+    },
+    {
      "text": "would rather sit",
      "right": true,
      "tag": null,
      "ru": "Лев предпочитает тень: would rather + глагол в начальной форме, would rather sit.",
      "en": "Lev prefers the shade: would rather + the base form, would rather sit."
-    },
-    {
-     "text": "would rather to sit",
-     "right": false,
-     "tag": "would-rather-to",
-     "ru": "После would rather to не ставят: would rather sit.",
-     "en": "Would rather takes no to: would rather sit."
     }
    ],
    "translation_ru": null,
@@ -1151,13 +1179,6 @@
    "full": "Timur says he would rather go by train. He hates flying.",
    "options": [
     {
-     "text": "would rather go",
-     "right": true,
-     "tag": null,
-     "ru": "Тимуру больше по душе поезд: would rather + глагол без to, would rather go.",
-     "en": "Timur prefers the train: would rather + a verb with no to, would rather go."
-    },
-    {
      "text": "would rather to go",
      "right": false,
      "tag": "would-rather-to",
@@ -1165,11 +1186,25 @@
      "en": "The to comes from would like to: would like to go. But after would rather, the verb has no to: would rather go."
     },
     {
+     "text": "rather go",
+     "right": false,
+     "tag": "rather-no-would",
+     "ru": "Rather без would здесь не стоит: «он лучше поедет» — he would rather go.",
+     "en": "Rather cannot stand here without would: he would rather go."
+    },
+    {
      "text": "would rather goes",
      "right": false,
      "tag": "s-after-modal",
      "ru": "С he глагол в настоящем времени берёт -s, но после would rather — нет: would rather go.",
      "en": "With he, a present verb takes -s, but not after would rather: would rather go."
+    },
+    {
+     "text": "would rather go",
+     "right": true,
+     "tag": null,
+     "ru": "Тимуру больше по душе поезд: would rather + глагол без to, would rather go.",
+     "en": "Timur prefers the train: would rather + a verb with no to, would rather go."
     }
    ],
    "translation_ru": null,
@@ -1191,11 +1226,11 @@
      "en": "Would rather does not take to: would rather do."
     },
     {
-     "text": "would rather does",
+     "text": "rather do",
      "right": false,
-     "tag": "s-after-modal",
-     "ru": "Ms Lee — одно лицо, но после would rather -s не нужен: would rather do.",
-     "en": "Ms Lee is one person, but after would rather, the verb takes no -s: would rather do."
+     "tag": "rather-no-would",
+     "ru": "Перед rather не хватает would: Ms Lee would rather do. Одно русское «лучше» здесь — would rather.",
+     "en": "Would is missing before rather: Ms Lee would rather do. The one Russian word «лучше» is would rather here."
     },
     {
      "text": "would rather do",
@@ -1203,6 +1238,13 @@
      "tag": null,
      "ru": "Мисс Ли предпочитает онлайн: would rather + глагол в начальной форме, would rather do.",
      "en": "Ms Lee prefers it online: would rather + the base form, would rather do."
+    },
+    {
+     "text": "would rather does",
+     "right": false,
+     "tag": "s-after-modal",
+     "ru": "Ms Lee — одно лицо, но после would rather -s не нужен: would rather do.",
+     "en": "Ms Lee is one person, but after would rather, the verb takes no -s: would rather do."
     }
    ],
    "translation_ru": null,
@@ -1323,25 +1365,25 @@
      "en": "In a sentence with would rather, than takes the base form too: than ask, not than asking."
     },
     {
-     "text": "Grandpa would rather take the bus than ask us for a lift.",
-     "right": true,
-     "tag": null,
-     "ru": "Would rather ... than: оба глагола в начальной форме, без to и -s: would rather take ... than ask.",
-     "en": "Would rather ... than: both verbs are in the base form, with no to and no -s: rather take ... than ask."
-    },
-    {
-     "text": "Grandpa would rather to take the bus than ask us for a lift.",
-     "right": false,
-     "tag": "would-rather-to",
-     "ru": "После would rather to не ставят: would rather take.",
-     "en": "No to after would rather: would rather take."
-    },
-    {
      "text": "Grandpa would rather takes the bus than ask us for a lift.",
      "right": false,
      "tag": "s-after-modal",
      "ru": "Grandpa — одно лицо, но после would rather глагол без -s: would rather take.",
      "en": "Grandpa is one person, but after would rather, the verb has no -s: would rather take."
+    },
+    {
+     "text": "Grandpa rather take the bus than ask us for a lift.",
+     "right": false,
+     "tag": "rather-no-would",
+     "ru": "Перед rather пропущено would: Grandpa would rather take. В «дедушка лучше поедет» одно «лучше», а по-английски два слова.",
+     "en": "Would is missing before rather: Grandpa would rather take. «Лучше» is one Russian word, but here English needs two."
+    },
+    {
+     "text": "Grandpa would rather take the bus than ask us for a lift.",
+     "right": true,
+     "tag": null,
+     "ru": "Would rather ... than: оба глагола в начальной форме, без to и -s: would rather take ... than ask.",
+     "en": "Would rather ... than: both verbs are in the base form, with no to and no -s: rather take ... than ask."
     }
    ],
    "translation_ru": null,
@@ -1389,6 +1431,13 @@
    "full": "No, Pavel would rather fix it himself than wait for them.",
    "options": [
     {
+     "text": "No, Pavel would rather fix it himself than wait for them.",
+     "right": true,
+     "tag": null,
+     "ru": "Павел предпочитает сам: would rather fix ... than wait, оба глагола в начальной форме.",
+     "en": "Pavel prefers to do it himself: would rather fix ... than wait, both verbs in the base form."
+    },
+    {
      "text": "No, Pavel would rather fixes it himself than wait for them.",
      "right": false,
      "tag": "s-after-modal",
@@ -1396,18 +1445,18 @@
      "en": "Pavel is one person, but after would rather, there is no -s: would rather fix."
     },
     {
+     "text": "No, Pavel rather fix it himself than wait for them.",
+     "right": false,
+     "tag": "rather-no-would",
+     "ru": "Без would rather здесь не работает: Pavel would rather fix. «Лучше» по-русски — одно слово, а по-английски — would rather.",
+     "en": "Without would, rather does not work here: Pavel would rather fix. Russian «лучше» is one word, English uses would rather."
+    },
+    {
      "text": "No, Pavel would rather fix it himself than waiting for them.",
      "right": false,
      "tag": "rather-than-ing",
      "ru": "После than во фразе с would rather — начальная форма: than wait.",
      "en": "After than in a sentence with would rather, use the base form: than wait."
-    },
-    {
-     "text": "No, Pavel would rather fix it himself than wait for them.",
-     "right": true,
-     "tag": null,
-     "ru": "Павел предпочитает сам: would rather fix ... than wait, оба глагола в начальной форме.",
-     "en": "Pavel prefers to do it himself: would rather fix ... than wait, both verbs in the base form."
     }
    ],
    "translation_ru": null,
@@ -1505,7 +1554,7 @@
      "text": "Not really. You'd better to park around the corner, or you'll get a fine.",
      "right": false,
      "tag": "had-better-to",
-     "ru": "После had better to не ставят: you'd better park.",
+     "ru": "To после had better не ставят: you'd better park.",
      "en": "No to after had better: you'd better park."
     },
     {
@@ -1535,11 +1584,11 @@
      "en": "In a would rather sentence, than takes the base form too: than go out, not than going out."
     },
     {
-     "text": "No, she'd rather stays in than go out with a cold.",
+     "text": "No, she rather stay in than go out with a cold.",
      "right": false,
-     "tag": "s-after-modal",
-     "ru": "С she после would rather глагол всё равно без -s: she'd rather stay in.",
-     "en": "Even with she, the verb after would rather takes no -s: she'd rather stay in."
+     "tag": "rather-no-would",
+     "ru": "Перед rather нужно would (здесь 'd): she'd rather stay in. В «она лучше останется» нет слова для would, и его теряют.",
+     "en": "Rather needs would before it here ('d): she'd rather stay in. «Она лучше останется» has no word for would, so it gets lost."
     },
     {
      "text": "No, she'd rather stay in than go out with a cold.",
@@ -1547,6 +1596,13 @@
      "tag": null,
      "ru": "Это предпочтение Кати: would rather + начальная форма, и после than тоже: rather stay in than go out.",
      "en": "This is Katya's preference: would rather + the base form, and the base form after than too: rather stay in than go out."
+    },
+    {
+     "text": "No, she'd rather stays in than go out with a cold.",
+     "right": false,
+     "tag": "s-after-modal",
+     "ru": "С she после would rather глагол всё равно без -s: she'd rather stay in.",
+     "en": "Even with she, the verb after would rather takes no -s: she'd rather stay in."
     }
    ],
    "translation_ru": null,
@@ -1630,7 +1686,7 @@
      "text": "We'd better not to make any noise. The baby has just fallen asleep.",
      "right": false,
      "tag": "had-better-to",
-     "ru": "После had better to не нужен, и с not тоже: we'd better not make.",
+     "ru": "To после had better не нужен, и с not тоже: we'd better not make.",
      "en": "Had better needs no to, also with not: we'd better not make."
     },
     {
@@ -1678,13 +1734,13 @@
      "right": false,
      "tag": "would-better",
      "ru": "«Ему бы лучше» — «бы» тянет к would, но здесь нужно had: he had better apologise.",
-     "en": "«Ему бы лучше» has «бы», which pulls you to would, but this needs had: he had better apologise."
+     "en": "«Ему бы лучше» has «бы», and «бы» pulls you to would. But this warning needs had: he had better apologise."
     },
     {
      "text": "He'd better to apologise to Olya before she gets even more upset.",
      "right": false,
      "tag": "had-better-to",
-     "ru": "После had better (здесь 'd better) to не ставят: he'd better apologise.",
+     "ru": "To после had better (здесь 'd better) не ставят: he'd better apologise.",
      "en": "No to after had better (here 'd better): he'd better apologise."
     },
     {
