@@ -654,7 +654,7 @@
      "right": false,
      "tag": "will-after-if",
      "ru": "По-русски «задержится» — будущее, но после supposing о возможном событии will не ставят: supposing my flight is late.",
-     "en": "Russian «задержится» is future, but after supposing a possible event does not take will: supposing my flight is late."
+     "en": "Russian «задержится» is future, but after supposing, a possible event does not take will: supposing my flight is late."
     },
     {
      "text": "Supposing my flight is late, will you still wait? Differently I'll take a taxi.",
@@ -1044,8 +1044,8 @@
      "text": "Taking",
      "right": false,
      "tag": "ing-for-past-participle",
-     "ru": "Taking значило бы, что фото сами снимают. По-русски «снимая» звучит активно, но фото снимают: taken.",
-     "en": "Taking would make the photos the ones doing it. Russian «снимая» sounds active, but photos are taken: taken."
+     "ru": "Taking значило бы, что фото сами снимают. По-русски «если снимать» звучит активно, но фото снимают: taken.",
+     "en": "Taking would make the photos the ones doing it. Russian «если снимать» sounds active, but photos are taken: taken."
     }
    ],
    "translation_ru": null,
@@ -1112,6 +1112,13 @@
      "tag": "been-being-mixed",
      "ru": "После having нужна третья форма: been. Being сюда не ставят.",
      "en": "After having, you need the past participle been, not being."
+    },
+    {
+     "text": "Having been choose",
+     "right": false,
+     "tag": "passive-base-form",
+     "ru": "После having been нужна третья форма chosen. Choose — первая форма, здесь она не подходит.",
+     "en": "After having been, you need the past participle chosen. Choose is the base form and does not go here."
     }
    ],
    "translation_ru": null,
@@ -1145,6 +1152,13 @@
      "tag": null,
      "ru": "Меня наняли: действие сделали со мной, и раньше всего остального. Поэтому having been hired.",
      "en": "Someone hired me, and that came before the rest. So: having been hired."
+    },
+    {
+     "text": "Having been hire",
+     "right": false,
+     "tag": "passive-base-form",
+     "ru": "После having been нужна третья форма hired. Hire без -ed — первая форма, здесь она не подходит.",
+     "en": "After having been, you need the past participle hired. Hire without -ed is the base form and does not go here."
     }
    ],
    "translation_ru": null,
@@ -1178,6 +1192,13 @@
      "tag": "passive-no-been",
      "ru": "Having injured значит «травмировав кого-то». Травму получил сам игрок: having been injured.",
      "en": "Having injured means hurting someone else. Here the player got hurt: having been injured."
+    },
+    {
+     "text": "Having been injure",
+     "right": false,
+     "tag": "passive-base-form",
+     "ru": "После having been нужна третья форма injured. Injure без -ed — первая форма, здесь она не подходит.",
+     "en": "After having been, you need the past participle injured. Injure without -ed is the base form and does not go here."
     }
    ],
    "translation_ru": null,
@@ -1191,6 +1212,13 @@
    "sentence": "___ to the spring tournament, our team practised every night for a month.",
    "full": "Having been invited to the spring tournament, our team practised every night for a month.",
    "options": [
+    {
+     "text": "Having been invite",
+     "right": false,
+     "tag": "passive-base-form",
+     "ru": "После having been нужна третья форма invited. Invite без -ed — первая форма, здесь она не подходит.",
+     "en": "After having been, you need the past participle invited. Invite without -ed is the base form and does not go here."
+    },
     {
      "text": "Having invited",
      "right": false,
@@ -1319,7 +1347,7 @@
      "en": "Here used alone suggests an action done to the subject. The team uses the app itself: using."
     },
     {
-     "text": "Using the new planning app, meeting time was cut in half.",
+     "text": "Using the new planning app, meeting time dropped by half.",
      "right": false,
      "tag": "dangling-participle",
      "ru": "Подлежащее главной части — meeting time, а время приложением не пользуется. Нужно the team.",
@@ -1437,32 +1465,32 @@
   },
   {
    "theme": "c1-participle-clauses",
-   "kind": "pick_reply",
+   "kind": "pick_sentence",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Why were you so late last night?",
-   "full": "Long story. Taking a shortcut through the centre, I got stuck behind a parade.",
+   "sentence": "Как написать друзьям в длинном сообщении о вчерашнем вечере: «Срезая путь через центр, мы застряли за парадом»?",
+   "full": "Taking a shortcut through the centre, we got stuck behind a parade.",
    "options": [
     {
-     "text": "Long story. Taking a shortcut through the centre, I got stuck behind a parade.",
-     "right": true,
-     "tag": null,
-     "ru": "Путь срезает сам говорящий, и I — подлежащее главной части: taking a shortcut, I got stuck.",
-     "en": "I took the shortcut, and I is the subject of the main part: taking a shortcut, I got stuck."
-    },
-    {
-     "text": "Long story. Taking a shortcut through the centre, a parade blocked my way.",
+     "text": "Taking a shortcut through the centre, a parade blocked our way.",
      "right": false,
      "tag": "dangling-participle",
-     "ru": "Подлежащее главной части — a parade, и выходит, что срезал путь парад. Нужно I.",
-     "en": "The main part's subject is a parade, so the parade seems to take the shortcut. You need I."
+     "ru": "Подлежащее главной части — a parade, и выходит, что путь срезал парад. Нужно we.",
+     "en": "The main part's subject is a parade, so the parade seems to take the shortcut. You need we."
     },
     {
-     "text": "Long story. Taken a shortcut through the centre, I got stuck behind a parade.",
+     "text": "Taking a shortcut through the centre, we got stuck behind a parade.",
+     "right": true,
+     "tag": null,
+     "ru": "Путь срезаем мы сами, и we — подлежащее главной части: taking a shortcut, we got stuck.",
+     "en": "We take the shortcut ourselves, and we is the subject of the main part: taking a shortcut, we got stuck."
+    },
+    {
+     "text": "Taken a shortcut through the centre, we got stuck behind a parade.",
      "right": false,
      "tag": "past-participle-for-ing",
-     "ru": "Taken одна значила бы здесь, что с подлежащим что-то сделали. Но путь срезает сам говорящий: taking.",
-     "en": "Here taken alone would mean something was done to the subject. But the speaker takes the shortcut: taking."
+     "ru": "Taken одна значила бы здесь, что с подлежащим что-то сделали. Но путь срезаем мы сами: taking.",
+     "en": "Here taken alone would mean something was done to the subject. But we take the shortcut ourselves: taking."
     }
    ],
    "translation_ru": null,
@@ -1473,7 +1501,7 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Переписав письмо три раза, Прия наконец его отправила»?",
+   "sentence": "Как написать в рассказе: «Переписав письмо три раза, Прия наконец его отправила»?",
    "full": "Having rewritten the letter three times, Priya finally sent it.",
    "options": [
     {
@@ -1626,7 +1654,7 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Получив повышение до менеджера, Олег переехал в кабинет побольше»?",
+   "sentence": "Как написать в новостях компании: «Получив повышение до менеджера, Олег переехал в кабинет побольше»?",
    "full": "Having been promoted to manager, Oleg moved to a bigger office.",
    "options": [
     {
@@ -1649,6 +1677,13 @@
      "tag": "passive-no-been",
      "ru": "Без been выходит, что Олег сам кого-то повысил. «Получив повышение» по-русски без «быть», и been теряют.",
      "en": "Without been, Oleg seems to promote someone. Russian «получив повышение» has no «быть», so been gets lost."
+    },
+    {
+     "text": "Having been promote to manager, Oleg moved to a bigger office.",
+     "right": false,
+     "tag": "passive-base-form",
+     "ru": "После having been нужна третья форма promoted. Promote без -ed — первая форма, здесь она не подходит.",
+     "en": "After having been, you need the past participle promoted. Promote without -ed is the base form and does not go here."
     }
    ],
    "translation_ru": null,
