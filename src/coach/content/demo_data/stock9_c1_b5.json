@@ -198,8 +198,8 @@
    "kind": "fill_gap",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "In my last job I trained eight new sales assistants, ___ are now store managers.",
-   "full": "In my last job I trained eight new sales assistants, two of whom are now store managers.",
+   "sentence": "My cover letter says: 'In my last job I trained eight new sales assistants, ___ are now store managers.'",
+   "full": "My cover letter says: 'In my last job I trained eight new sales assistants, two of whom are now store managers.'",
    "options": [
     {
      "text": "two of them",
@@ -403,8 +403,8 @@
    "kind": "fill_gap",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "Our Overwatch community cup has three rounds, ___ is played on a different map.",
-   "full": "Our Overwatch community cup has three rounds, each of which is played on a different map.",
+   "sentence": "The announcement for our Overwatch cup says: 'There are three rounds, ___ is played on a different map.'",
+   "full": "The announcement for our Overwatch cup says: 'There are three rounds, each of which is played on a different map.'",
    "options": [
     {
      "text": "each of them",
@@ -447,6 +447,13 @@
      "en": "After of here, English uses whom: both of whom speak. Or keep them with and: and both of them speak."
     },
     {
+     "text": "The hotel is run by two brothers, both of them speak excellent English.",
+     "right": false,
+     "tag": "of-them-for-of-whom",
+     "ru": "Both of them speak… верно как новое предложение или после and. Но после одной запятой, чтобы продолжить то же предложение, в отзыве нужно both of whom.",
+     "en": "Both of them speak ... is right as a new sentence, or after and. After a comma alone, to go on with the same sentence, a review needs both of whom."
+    },
+    {
      "text": "The hotel is run by two brothers, both of which speak excellent English.",
      "right": false,
      "tag": "which-for-person",
@@ -480,11 +487,11 @@
      "en": "And opens a new part of the sentence, so each of them works is right here. After a comma alone, it would be each of whom."
     },
     {
-     "text": "Our team has five developers, every of whom works from a different city.",
+     "text": "Our team has five developers, each of them works from a different city.",
      "right": false,
-     "tag": "every-of",
-     "ru": "Every прямо перед of не ставят: «каждый из которых» — each of whom (или every one of whom).",
-     "en": "Every does not go straight before of: «каждый из которых» is each of whom (or every one of whom)."
+     "tag": "of-them-for-of-whom",
+     "ru": "Each of them works… верно после точки или после and. Но в блоге после одной запятой, в том же предложении, нужно each of whom.",
+     "en": "Each of them works ... is right after a full stop, or after and. In a blog post, after a comma alone, in the same sentence, it is each of whom."
     },
     {
      "text": "Our team has five developers, each of who works from a different city.",
@@ -841,8 +848,8 @@
      "text": "Only the bride. The other guests were her colleagues, nobody of whom I'd met.",
      "right": false,
      "tag": "nobody-of-them",
-     "ru": "Перед of ставят none, а не nobody: «ни одного из которых» — none of whom.",
-     "en": "Before of, English uses none, not nobody: «ни одного из которых» is none of whom."
+     "ru": "Перед of здесь ставят none, а не nobody: «ни одного из которых» — none of whom.",
+     "en": "Before of here, English uses none, not nobody: «ни одного из которых» is none of whom."
     },
     {
      "text": "Only the bride. The other guests were her colleagues, none of whom I'd met.",
@@ -885,11 +892,11 @@
      "en": "On behalf of is a fixed phrase with no article inside it: on behalf of everyone."
     },
     {
-     "text": "From the name of",
+     "text": "From name of",
      "right": false,
      "tag": "formal-phrase-calque",
-     "ru": "From the name of — перевод «от имени» по словам. По-английски это on behalf of.",
-     "en": "From the name of copies «от имени» word for word. In English, it is on behalf of."
+     "ru": "По-английски «от имени» не переводят слово в слово (from name of). Здесь нужна фраза on behalf of.",
+     "en": "English does not say «от имени» word for word (from name of). Here, the phrase is on behalf of."
     }
    ],
    "translation_ru": null,
@@ -1053,8 +1060,8 @@
      "text": "in accordance with",
      "right": true,
      "tag": null,
-     "ru": "«По правилам на сайте» — in accordance with the rules: фраза для правил турнира, с with.",
-     "en": "In accordance with the rules is the phrase for cup rules, and it takes with."
+     "ru": "In accordance with the rules подходит для официального текста вроде правил турнира, и во фразе стоит with.",
+     "en": "In accordance with the rules suits a formal text like cup rules, and the phrase takes with."
     }
    ],
    "translation_ru": null,
@@ -1072,8 +1079,8 @@
      "text": "as opposite to",
      "right": false,
      "tag": "formal-phrase-word-form",
-     "ru": "Opposite — «противоположный» или «напротив» (opposite the station). А «а не» — as opposed to.",
-     "en": "Opposite means «противоположный» or «напротив» (opposite the station). For «а не», English says as opposed to."
+     "ru": "Opposite — «противоположный» или «напротив» (opposite the station). А в этой фразе нужно opposed: as opposed to.",
+     "en": "Opposite means «противоположный» or «напротив» (opposite the station). This phrase needs opposed: as opposed to."
     },
     {
      "text": "as opposed to",
@@ -1129,7 +1136,7 @@
   {
    "theme": "c1-prepositional-phrases",
    "kind": "pick_word",
-   "interest": "lol",
+   "interest": "marvel_rivals",
    "contrast": false,
    "sentence": "___ player feedback, the final will start at 6 pm instead of 4 pm.",
    "full": "In response to player feedback, the final will start at 6 pm instead of 4 pm.",
@@ -1211,8 +1218,8 @@
      "text": "Something in product design, as opposite to graphic design.",
      "right": false,
      "tag": "formal-phrase-word-form",
-     "ru": "Opposite — прилагательное «противоположный» или «напротив». Фраза «а не» — as opposed to.",
-     "en": "Opposite is the adjective «противоположный», or «напротив». The phrase for «а не» is as opposed to."
+     "ru": "Opposite — прилагательное «противоположный» или «напротив». А в этой фразе стоит opposed: as opposed to.",
+     "en": "Opposite is the adjective «противоположный», or «напротив». In this phrase, the word is opposed: as opposed to."
     },
     {
      "text": "Something in product design, as opposed from graphic design.",
@@ -1376,8 +1383,8 @@
      "text": "I like keeping the team alive, as opposite to dealing damage.",
      "right": false,
      "tag": "formal-phrase-word-form",
-     "ru": "Opposite — «противоположный» или «напротив», а «а не» — as opposed to.",
-     "en": "Opposite means «противоположный» or «напротив»; for «а не», it is as opposed to."
+     "ru": "Opposite — «противоположный» или «напротив», а здесь нужна фраза с opposed: as opposed to.",
+     "en": "Opposite means «противоположный» or «напротив». Here, the phrase has opposed: as opposed to."
     },
     {
      "text": "I like keeping the team alive, as opposed to dealing damage.",
@@ -1426,17 +1433,17 @@
   {
    "theme": "c1-prepositional-phrases",
    "kind": "pick_reply",
-   "interest": "marvel_rivals",
+   "interest": "lol",
    "contrast": false,
    "sentence": "Congratulations on the win! Anything to say to your fans?",
    "full": "On behalf of all five of us, thank you for cheering so loudly!",
    "options": [
     {
-     "text": "From the name of all five of us, thank you for cheering so loudly!",
+     "text": "From name of all five of us, thank you for cheering so loudly!",
      "right": false,
      "tag": "formal-phrase-calque",
-     "ru": "«От имени» по словам даёт from the name of, но по-английски это on behalf of.",
-     "en": "Word for word, «от имени» gives from the name of, but English says on behalf of."
+     "ru": "Если переводить «от имени» слово в слово, выйдет from name of, но по-английски так не говорят. Нужно on behalf of all five of us.",
+     "en": "Word for word, «от имени» would give from name of, but English does not say it that way. It is on behalf of all five of us."
     },
     {
      "text": "On behalf of all five of us, thank you for cheering so loudly!",
