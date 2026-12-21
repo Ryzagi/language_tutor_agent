@@ -1030,7 +1030,7 @@
      "text": "Took",
      "right": false,
      "tag": "passive-past-simple-form",
-     "ru": "Took — вторая форма take, одна в начале фразы она не стоит. Нужна третья: taken.",
+     "ru": "Took — вторая форма take, и одна в начале этой фразы она не стоит. Нужна третья: taken.",
      "en": "Took is the past simple of take and cannot stand alone here. You need the past participle: taken."
     },
     {
@@ -1190,8 +1190,8 @@
      "text": "Having injured",
      "right": false,
      "tag": "passive-no-been",
-     "ru": "Having injured значит «травмировав кого-то». Травму получил сам игрок: having been injured.",
-     "en": "Having injured means hurting someone else. Here the player got hurt: having been injured."
+     "ru": "После having injured нужно дополнение: кого или что травмировали. Здесь его нет: травму получил сам игрок, поэтому having been injured.",
+     "en": "Having injured needs an object, the person or thing hurt. There is none here: the player got hurt, so having been injured."
     },
     {
      "text": "Having been injure",
@@ -1329,29 +1329,29 @@
    "kind": "pick_sentence",
    "interest": "tech",
    "contrast": false,
-   "sentence": "Как написать в отчёте: «Используя новое приложение для планирования, команда сократила время встреч вдвое»?",
-   "full": "Using the new planning app, the team cut its meeting time in half.",
+   "sentence": "Как написать в отчёте: «Проверяя каждое обновление на старых телефонах, команда нашла двенадцать новых ошибок»?",
+   "full": "Checking every update on older phones, the team found twelve new bugs.",
    "options": [
     {
-     "text": "Using the new planning app, the team cut its meeting time in half.",
+     "text": "Checking every update on older phones, the team found twelve new bugs.",
      "right": true,
      "tag": null,
-     "ru": "Приложением пользуется команда, и она же подлежащее главной части: using the app, the team cut.",
-     "en": "The team uses the app, and the team is also the subject of the main part: using the app, the team cut."
+     "ru": "Обновления проверяет команда, и она же подлежащее главной части: checking every update, the team found.",
+     "en": "The team checks the updates, and the team is also the subject of the main part: checking every update, the team found."
     },
     {
-     "text": "Used the new planning app, the team cut its meeting time in half.",
+     "text": "Checked every update on older phones, the team found twelve new bugs.",
      "right": false,
      "tag": "past-participle-for-ing",
-     "ru": "Used одна здесь говорит о действии над подлежащим. Команда пользуется приложением сама: using.",
-     "en": "Here used alone suggests an action done to the subject. The team uses the app itself: using."
+     "ru": "Здесь третья форма checked говорила бы, что проверяли саму команду. Но команда проверяет обновления сама: checking.",
+     "en": "Here the past participle checked would mean someone checked the team. But the team checks the updates itself: checking."
     },
     {
-     "text": "Using the new planning app, meeting time dropped by half.",
+     "text": "Checking every update on older phones, twelve new bugs turned up.",
      "right": false,
      "tag": "dangling-participle",
-     "ru": "Подлежащее главной части — meeting time, а время приложением не пользуется. Нужно the team.",
-     "en": "The main part's subject is meeting time, and time cannot use an app. You need the team."
+     "ru": "Подлежащее главной части — twelve new bugs, а ошибки ничего не проверяют. Нужно the team.",
+     "en": "The main part's subject is twelve new bugs, and bugs cannot check anything. You need the team."
     }
    ],
    "translation_ru": null,

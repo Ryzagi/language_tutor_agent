@@ -715,6 +715,14 @@ GONE_LIVE: tuple[str, ...] = (
     "b2-in-time-on-time",
     "b2-noun-suffixes",
     "b2-adjective-suffixes",
+    "c1-only-inversion",
+    "c1-conditional-inversion",
+    "c1-if-alternatives",
+    "c1-participle-clauses",
+    "c1-impersonal-passive",
+    "c1-reporting-verbs",
+    "c1-neednt-have",
+    "c1-could-have",
 )
 
 
