@@ -9566,6 +9566,17 @@
       "from_russian": "«Она всего лишь улыбнулась»: в русском глагол в прошедшем времени, и прошедшую форму ставят и после was."
      },
      {
+      "tag": "no-is-cleft",
+      "family": "clauses",
+      "owner": "c1-cleft",
+      "slot": "verb",
+      "what_ru": "Пропускает was или is после All she did или All he does: All she did arrive late.",
+      "what_en": "Leaves out was or is after All + subject + did or does (All she did arrive five minutes late).",
+      "wrong": "All she did smile at him.",
+      "right": "All she did was smile at him.",
+      "from_russian": "В русском «Она всего лишь улыбнулась» или «Всё, что она сделала, — улыбнулась» глагола-связки нет: на его месте тире."
+     },
+     {
       "tag": "what-for-which",
       "family": "clauses",
       "owner": "b1-relative-clauses",
@@ -9628,9 +9639,10 @@
     "Reason gaps hold the word after is, with the rest outside: The problem is ___ the last bus leaves at six.: that / in that / what; The reason is ___ my flight was cancelled.: that / in that / what. At most five: the key is always that, so the rest of the theme is whole sentences and replies.",
     "what-for-that-clause only before a complete clause with no missing part (The problem is what the bus leaves at six.); never before a clause with a missing object or a question (The problem is what we don't know., The question is what we do next. are right).",
     "in-that-calque only after the reason is, the problem is, the point is or the thing is (is in that); never in that as a linker meaning because (The plan is weak in that it ignores costs. is right), and never lies in (The problem lies in the price. is right).",
-    "form-copied-after-be only after All or What + subject + did or does + was or is: the past after did (All she did was smiled at him), the -s form after does (All he does is complains about the food). Use verbs with something after them that blocks a passive reading (smiled at him, shrugged, waited for an hour, slept all day, cried, complained about the food, apologised to everyone, sat in the corner). Never a preposition or a particle at the end or before by (All she did was laughed at., What he did was complained about by the neighbours. and What we did was nodded through. are right passives), and never ask, say, tell, write, call, name or do (What I did was asked about in the interview., What she did was called a betrayal. are right).",
+    "form-copied-after-be only after All or What + subject + did or does + was or is: the past after did (All she did was smiled at him), the -s form after does (All he does is complains about the food). Use verbs with something after them that blocks a passive reading (smiled at him, shrugged, waited for an hour, slept all day, cried, complained about the food, apologised to everyone). Never a preposition or a particle at the end or before by (All she did was laughed at., What he did was complained about by the neighbours. and What we did was nodded through. are right passives), and never ask, say, tell, write, call, name or do, nor sit or stand (British was sat and was stood mean was sitting and was standing) (What I did was asked about in the interview., What she did was called a betrayal. are right).",
+    "no-is-cleft (was or is left out) only in whole sentences and replies after All + subject + did or does, as one more option beside form-copied-after-be: All she did arrive five minutes late, and they cancelled her interview. / All he ever does play Genji. It is the one slip shorter than the key. Never after What + subject + did where the words read on as one phrase (What we did go with ... reads as an emphatic did), and never with say (All she did say was hello. is right English).",
     "what-for-which as All what before the subject (All what I did was ask); never offer All that I did or The only thing I did as wrong (both_fine).",
-    "Whole sentences join the slots: All I did was ask a question. / All I did was asked a question. / All what I did was ask a question. Replies: A: Why is he so upset? B: All I did was ask a question. / All I did was asked a question. / All what I did was ask a question.; A: Why can't you stay? B: The problem is that the last bus leaves at six. / The problem is in that the last bus leaves at six. / The problem is what the last bus leaves at six.",
+    "Whole sentences join the slots: All I did was smile at him. / All I did was smiled at him. / All what I did was smile at him. / All I did smile at him. Replies: A: Why is he so upset? B: All I did was smile at him. / All I did was smiled at him. / All what I did was smile at him.; A: Why can't you stay? B: The problem is that the last bus leaves at six. / The problem is in that the last bus leaves at six. / The problem is what the last bus leaves at six.",
     "Never offer -ing after did ... was (All I did was asking) or because after the reason is as an option: the first is left out of the notes (What I'm doing is asking. is right), the second is heard and printed. Never offer to + verb as wrong (All I did was to ask. is right).",
     "Frames: everyday speech and chat for All I did was and What I did was (a complaint, a story, an excuse); The reason is that and The problem is that in speech, emails, meetings, reviews and reports. In games: voice chat after a match, a stream, a forum post (All I did was ask for a heal.), with no line that blames a teammate.",
     "Keys spread: All + did was about 8, What + did was about 5, All + does is about 3, The reason, the problem or the point is that about 8.",
@@ -9707,6 +9719,17 @@
       "from_russian": null
      },
      {
+      "tag": "said-to-dropped",
+      "family": "verb-patterns",
+      "owner": "c1-impersonal-passive",
+      "slot": "to",
+      "what_ru": "Пропускает to после seems или appears: Max seems be right.",
+      "what_en": "Leaves out to after seems or appears with a person or a thing as the subject (Max seems be right).",
+      "wrong": "Max seems be right about the price.",
+      "right": "Max seems to be right about the price.",
+      "from_russian": "«Макс, кажется, прав»: в русском после «кажется» нет ничего похожего на to, и его теряют."
+     },
+     {
       "tag": "in-for-to-extent",
       "family": "prepositions",
       "owner": "c2-hedging",
@@ -9766,7 +9789,7 @@
     ]
    },
    "cautions": [
-    "To gaps hold the verb after the subject, with the rest outside, three options, with seem and appear only: Max ___ right about the price.: seems to be / seems that he is / seems to being; The shop ___ closed for good.: appears to be / appears that it is / appears to being. In these gaps the key is the shortest option (both slips add letters) and no honest shorter slip exists: keep them to five, and let the it-slot sentences, where the key is the longest, balance the set. With tend, ing-after-to-infinitive is the only slip of the slot: tend items are whole sentences of two parts, written lines whose second part carries a slip of the it slot: Trains tend to be late in winter, so it would seem that we should leave early. / Trains tend to being late in winter, so it would seem that we should leave early. / Trains tend to be late in winter, so would seem that we should leave early. tend to + -ing only with a subject that cannot look after anything (trains, prices, the weather, phones): with a person, tend to can mean look after (She tended to the wounded.).",
+    "To gaps hold the verb after the subject, with the rest outside, four options, with seem and appear only: Max ___ right about the price.: seems to be / seems that he is / seems to being / seems be; The shop ___ closed for good.: appears to be / appears that it is / appears to being / appears be. The slip with no to (said-to-dropped: seems be, appears be, seems know) is shorter than the key, so the key is neither the shortest nor the longest option there; it stands only in these gaps, with seem and appear. Keep the to gaps to five, and let the it-slot sentences balance the set. With tend, ing-after-to-infinitive is the only slip of the slot: tend items are whole sentences of two parts, written lines whose second part carries a slip of the it slot: Trains tend to be late in winter. It would seem that we should leave early. / Trains tend to being late in winter. It would seem that we should leave early. / Trains tend to be late in winter. Would seem that we should leave early. (two written sentences: it is left out only at the start of a sentence) tend to + -ing only with a subject that cannot look after anything (trains, prices, the weather, phones): with a person, tend to can mean look after (She tended to the wounded.).",
     "it-seems-object-to only after it seems or it would seem + a person or a thing + to + verb (It would seem Max to be right); never after a verb that takes an object + to (They expect Max to win. is right), and never It seems to me that ... (right). It lives in whole sentences and replies, beside it-left-out: It would seem that Max is right. / It would seem Max to be right. / Would seem that Max is right.",
     "subject-said-that (here: Max seems that he is ...) only with seem and appear; never It seems that ... or Max seems as if he is tired or Max seems like he's right (right).",
     "it-left-out only with would seem and could be argued at the start of a written sentence (a report, an essay, a review, a formal email): never Seems like ... or Seems he's right (casual speech, right), and never in a reply.",
@@ -9775,7 +9798,7 @@
     "Frames: a report, an essay, a review, a news analysis, a formal email, a meeting; apparently also in everyday chat (Apparently, the café is closed today.). In games: a forum post, a review, a caster's careful comment about a team in the scene (It would seem that their captain prefers to defend.), never a game fact that a patch can make false.",
     "Never offer as wrong: It seems that ..., Max seems to ..., It appears that ..., Max appears to ..., Apparently, Seemingly, Evidently, It can be argued, One could argue, Arguably, To some degree, In some ways (both_fine), and never ask the learner to choose between a hedge and a plain statement or between two hedges: every option keeps one hedge, built rightly or with one slip.",
     "Keys spread: it seems or it would seem that about 6, seem or appear to about 6, tend to about 4, it could be argued that about 3, to some or to a certain extent about 3, apparently about 2. Arguably stands in the sentences as right English.",
-    "An explanation never says that seem cannot take a person after it (It seems to me ... is right) or that visibly is not English (He was visibly upset. is right): say that after it seems English needs that + a clause here, that after Max seems it needs to + verb, and that «видимо» is apparently.",
+    "An explanation never says that seem cannot take a person after it (It seems to me ... is right) or that visibly is not English (He was visibly upset. is right): say that after it seems English needs that + a clause here, that with Max as the subject seems takes to + verb here (Max seems tired. and Max seems like a nice guy. are right), and that «видимо» is apparently.",
     "The learner knows it is said that and he is said to (c1-impersonal-passive), seem + adjective and the C2 themes before this one. Articles with people's names (a Picasso) come in the next theme: keep them out."
    ]
   },
