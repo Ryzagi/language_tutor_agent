@@ -12,8 +12,8 @@
      "text": "would rise",
      "right": false,
      "tag": "would-after-if",
-     "ru": "В этом условии would не ставят: would уже стоит в другой части (would have to raise). Сюда его переносят из русского «бы».",
-     "en": "Would does not go in this condition: would is already in the other part (would have to raise). Here it copies the Russian «бы»."
+     "ru": "В это условие would не ставят: здесь маловероятное будущее, и в части с if нужно were to rise. Would сюда переносят из русского «бы».",
+     "en": "Would does not go in this condition: here an unlikely future needs were to rise in the if-part. It copies the Russian «бы»."
     },
     {
      "text": "were to rise",
@@ -252,8 +252,8 @@
      "text": "would go down",
      "right": false,
      "tag": "would-after-if",
-     "ru": "Would уже есть в вопросе (would the match be replayed), а в это условие его не ставят: were to go down.",
-     "en": "Would is already in the question (would the match be replayed); it does not go in this condition: were to go down."
+     "ru": "В это условие would не ставят, хотя по-русски «если бы серверы упали»: о маловероятном сбое здесь нужно were to go down.",
+     "en": "Would does not go in this condition, though Russian says «если бы серверы упали»: an unlikely failure here needs were to go down."
     },
     {
      "text": "were to go down",
@@ -424,8 +424,8 @@
      "text": "would have failed",
      "right": false,
      "tag": "would-in-if",
-     "ru": "Would have стоит в другой части (would have lost), а условие о прошлом строят с had + третья форма: had failed.",
-     "en": "Would have goes in the other part (would have lost); a past condition is built with had + past participle: had failed."
+     "ru": "Would have стоит в другой части (would have lost), а это условие о прошлом строят с had + третья форма: had failed.",
+     "en": "Would have goes in the other part (would have lost); here the past condition is built with had + past participle: had failed."
     },
     {
      "text": "were to fail",
@@ -497,8 +497,8 @@
      "text": "Were the snow to come an hour earlier that night, we would have been stuck on the pass.",
      "right": false,
      "tag": "were-to-for-past",
-     "ru": "Ночь уже прошла (that night), а were to здесь дало бы будущее. Для условия в прошлом нужно had + третья форма: Had the snow come.",
-     "en": "That night is in the past, and were to here would give a future. A condition in the past needs had + past participle: Had the snow come."
+     "ru": "Ночь уже прошла (that night), а were to здесь дало бы будущее. Для этого условия в прошлом нужно had + третья форма: Had the snow come.",
+     "en": "That night is in the past, and were to here would give a future. This past condition needs had + past participle: Had the snow come."
     },
     {
      "text": "Had the snow come an hour earlier that night, we would have been stuck on the pass.",
@@ -518,8 +518,8 @@
      "text": "Would the snow have come an hour earlier that night, we would have been stuck on the pass.",
      "right": false,
      "tag": "would-in-if",
-     "ru": "Would have нужен в другой части (we would have been stuck), а условие о прошлом без if начинается с Had.",
-     "en": "Would have belongs in the other part (we would have been stuck); a past condition without if starts with Had."
+     "ru": "Would have нужен в другой части (we would have been stuck), а здесь условие о прошлом без if начинается с Had.",
+     "en": "Would have belongs in the other part (we would have been stuck); here the past condition without if starts with Had."
     }
    ],
    "translation_ru": null,
@@ -654,6 +654,13 @@
      "en": "Would have is for the other part (would have burned). This past condition needs had reached."
     },
     {
+     "text": "The library's rare books would have burned if had the fire reached it last summer.",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "If и инверсию вместе не ставят: можно if the fire had reached или had the fire reached, но не if had.",
+     "en": "If and the inversion do not go together: say if the fire had reached or had the fire reached, not if had."
+    },
+    {
      "text": "The library's rare books would have burned if the fire were to reach it last summer.",
      "right": false,
      "tag": "were-to-for-past",
@@ -772,6 +779,13 @@
    "full": "If the river had risen another metre last year, the old wall would have given way.",
    "options": [
     {
+     "text": "If had the river risen another metre last year, the old wall would have given way.",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "Had перед подлежащим уже заменяет if, поэтому if лишний. Можно If the river had risen или Had the river risen.",
+     "en": "Had before the subject already replaces if, so if is extra. Say If the river had risen or Had the river risen."
+    },
+    {
      "text": "If the river were to rise another metre last year, the old wall would have given way.",
      "right": false,
      "tag": "were-to-for-past",
@@ -862,8 +876,8 @@
      "text": "Not really. If the series would come down to this map, we would be ready.",
      "right": false,
      "tag": "would-after-if",
-     "ru": "В это условие would не ставят: would уже стоит в другой части (we would be ready). Нужно were to come down.",
-     "en": "Would does not go in this condition: it is already in the other part (we would be ready). You need were to come down."
+     "ru": "В это условие would не ставят, хотя по-русски «если бы» есть и здесь: о маловероятном повороте серии нужно were to come down.",
+     "en": "Would does not go in this condition, though Russian has «бы» here: an unlikely turn of the series needs were to come down."
     }
    ],
    "translation_ru": null,
@@ -961,8 +975,8 @@
      "text": "Much",
      "right": false,
      "tag": "as-dropped-fronting",
-     "ru": "Без as вынесенное much не работает: нужно Much as I admire. Можно и As much as I admire.",
-     "en": "Without as, a fronted much does not work: you need Much as I admire. As much as I admire is fine too."
+     "ru": "Здесь без as вынесенное much не работает: нужно Much as I admire. Можно и As much as I admire.",
+     "en": "Here, without as, a fronted much does not work: you need Much as I admire. As much as I admire is fine too."
     },
     {
      "text": "Much as",
@@ -1081,8 +1095,8 @@
      "text": "Tired",
      "right": false,
      "tag": "as-dropped-fronting",
-     "ru": "Вынесенному вперёд tired нужно though или as: Tired though she was.",
-     "en": "A fronted tired needs though or as after it: Tired though she was."
+     "ru": "Здесь вынесенному вперёд tired нужно though или as: Tired though she was.",
+     "en": "Here a fronted tired needs though or as after it: Tired though she was."
     },
     {
      "text": "Tired though",
@@ -1098,10 +1112,10 @@
   {
    "theme": "c2-fronting-concession",
    "kind": "fill_gap",
-   "interest": "chatting",
+   "interest": "general",
    "contrast": false,
-   "sentence": "Official trip report from Lisbon: ___ our hostel room was, we loved every minute of it.",
-   "full": "Official trip report from Lisbon: Tiny as our hostel room was, we loved every minute of it.",
+   "sentence": "___ our hostel room was, we loved every minute of our week in Lisbon.",
+   "full": "Tiny as our hostel room was, we loved every minute of our week in Lisbon.",
    "options": [
     {
      "text": "Tiny as",
@@ -1121,8 +1135,8 @@
      "text": "Tiny",
      "right": false,
      "tag": "as-dropped-fronting",
-     "ru": "Без as вынесенное tiny не держится: Tiny as our hostel room was.",
-     "en": "Without as, a fronted tiny does not hold together: Tiny as our hostel room was."
+     "ru": "Здесь без as вынесенное tiny не держится: Tiny as our hostel room was.",
+     "en": "Here, without as, a fronted tiny does not hold together: Tiny as our hostel room was."
     }
    ],
    "translation_ru": null,
@@ -1140,8 +1154,8 @@
      "text": "Limited",
      "right": false,
      "tag": "as-dropped-fronting",
-     "ru": "После вынесенного limited нужно though или as: Limited though my experience is.",
-     "en": "A fronted limited needs though or as after it: Limited though my experience is."
+     "ru": "Здесь вынесенному limited нужно though или as: Limited though my experience is.",
+     "en": "Here a fronted limited needs though or as after it: Limited though my experience is."
     },
     {
      "text": "How limited",
@@ -1180,8 +1194,8 @@
      "text": "Cheap",
      "right": false,
      "tag": "as-dropped-fronting",
-     "ru": "После вынесенного cheap нужно as или though: Cheap as the phone is.",
-     "en": "After a fronted cheap, you need as or though: Cheap as the phone is."
+     "ru": "После вынесенного cheap здесь нужно as или though: Cheap as the phone is.",
+     "en": "After a fronted cheap, you need as or though here: Cheap as the phone is."
     },
     {
      "text": "How cheap",
@@ -1227,8 +1241,8 @@
      "text": "Bravely",
      "right": false,
      "tag": "as-dropped-fronting",
-     "ru": "Вынесенному вперёд bravely нужно as или though: Bravely as the underdogs fought.",
-     "en": "A fronted bravely needs as or though after it: Bravely as the underdogs fought."
+     "ru": "Здесь bravely открывает уступку, и за ним нужно as или though: Bravely as the underdogs fought. Без as получаются два предложения, соединённые запятой.",
+     "en": "Here bravely opens a concession, so as or though must follow it: Bravely as the underdogs fought. Without as, two sentences are joined by a comma."
     },
     {
      "text": "Although bravely",
@@ -1260,8 +1274,8 @@
      "text": "Different",
      "right": false,
      "tag": "as-dropped-fronting",
-     "ru": "Без as вынесенное different не работает: Different as the new map looks.",
-     "en": "Without as, a fronted different does not work: Different as the new map looks."
+     "ru": "Здесь без as вынесенное different не работает: Different as the new map looks.",
+     "en": "Here, without as, a fronted different does not work: Different as the new map looks."
     },
     {
      "text": "Different as",
@@ -1347,8 +1361,8 @@
      "text": "Exhausted she was, Vera could not fall asleep.",
      "right": false,
      "tag": "as-dropped-fronting",
-     "ru": "После вынесенного exhausted нужно though или as: Exhausted though she was.",
-     "en": "A fronted exhausted needs though or as after it: Exhausted though she was."
+     "ru": "Здесь после вынесенного exhausted нужно though или as: Exhausted though she was.",
+     "en": "Here a fronted exhausted needs though or as after it: Exhausted though she was."
     },
     {
      "text": "Exhausted though she was, but Vera could not fall asleep.",
@@ -1387,8 +1401,8 @@
      "text": "Surprising it may seem, the happiest people in our survey earned the least.",
      "right": false,
      "tag": "as-dropped-fronting",
-     "ru": "Без as вынесенное surprising не работает: Surprising as it may seem.",
-     "en": "Without as, a fronted surprising does not work: Surprising as it may seem."
+     "ru": "Здесь без as вынесенное surprising не работает: Surprising as it may seem.",
+     "en": "Here, without as, a fronted surprising does not work: Surprising as it may seem."
     },
     {
      "text": "Surprising as it may seem, the happiest people in our survey earned the least.",
@@ -1474,8 +1488,8 @@
      "text": "Hard my father tried, he never learned to cook rice properly.",
      "right": false,
      "tag": "as-dropped-fronting",
-     "ru": "Вынесенному hard нужно as или though: Hard as my father tried.",
-     "en": "A fronted hard needs as or though: Hard as my father tried."
+     "ru": "Здесь вынесенному hard нужно as или though: Hard as my father tried.",
+     "en": "Here a fronted hard needs as or though: Hard as my father tried."
     }
    ],
    "translation_ru": null,
@@ -1484,17 +1498,17 @@
   {
    "theme": "c2-fronting-concession",
    "kind": "pick_sentence",
-   "interest": "general",
+   "interest": "chatting",
    "contrast": false,
-   "sentence": "Как написать в прощальной открытке коллеге: «Как нам ни жаль тебя отпускать, мы очень рады за тебя»?",
+   "sentence": "Как написать в общем чате другу, который уезжает работать за границу: «Как нам ни жаль тебя отпускать, мы очень рады за тебя»?",
    "full": "Much as we hate to see you go, we are so happy for you.",
    "options": [
     {
      "text": "Much we hate to see you go, we are so happy for you.",
      "right": false,
      "tag": "as-dropped-fronting",
-     "ru": "Без as вынесенное much не работает: Much as we hate. Можно и As much as we hate.",
-     "en": "Without as, a fronted much does not work: Much as we hate. As much as we hate is fine too."
+     "ru": "Здесь без as вынесенное much не работает: Much as we hate. Можно и As much as we hate.",
+     "en": "Here, without as, a fronted much does not work: Much as we hate. As much as we hate is fine too."
     },
     {
      "text": "Much as we hate to see you go, but we are so happy for you.",
@@ -1573,8 +1587,8 @@
      "text": "Easy the game is to pick up, it takes months to master.",
      "right": false,
      "tag": "as-dropped-fronting",
-     "ru": "Вынесенному easy нужно as или though: Easy as the game is to pick up.",
-     "en": "A fronted easy needs as or though: Easy as the game is to pick up."
+     "ru": "Здесь вынесенному easy нужно as или though: Easy as the game is to pick up.",
+     "en": "Here a fronted easy needs as or though: Easy as the game is to pick up."
     },
     {
      "text": "Although easy the game is to pick up, it takes months to master.",
@@ -1620,8 +1634,8 @@
      "text": "Much I'd love to, I promised to help my sister move.",
      "right": false,
      "tag": "as-dropped-fronting",
-     "ru": "Без as вынесенное much не держится: Much as I'd love to. Можно и As much as I'd love to.",
-     "en": "Without as, a fronted much does not hold together: Much as I'd love to. As much as I'd love to is fine too."
+     "ru": "Здесь без as вынесенное much не держится: Much as I'd love to. Можно и As much as I'd love to.",
+     "en": "Here, without as, a fronted much does not hold together: Much as I'd love to. As much as I'd love to is fine too."
     }
    ],
    "translation_ru": null,
@@ -1639,8 +1653,8 @@
      "text": "Much I've enjoyed my time there, I'm ready for a new challenge.",
      "right": false,
      "tag": "as-dropped-fronting",
-     "ru": "Вынесенному much нужно as: Much as I've enjoyed. Без as фраза рассыпается.",
-     "en": "A fronted much needs as: Much as I've enjoyed. Without as, the sentence falls apart."
+     "ru": "Здесь вынесенному much нужно as: Much as I've enjoyed. Без as фраза рассыпается.",
+     "en": "Here a fronted much needs as: Much as I've enjoyed. Without as, the sentence falls apart."
     },
     {
      "text": "Much as I've enjoyed my time there, I'm ready for a new challenge.",
@@ -1712,8 +1726,8 @@
      "text": "Try they might, they just can't take the point.",
      "right": false,
      "tag": "as-dropped-fronting",
-     "ru": "После вынесенного try нужно as: Try as they might. Без as выражение не работает.",
-     "en": "After a fronted try, you need as: Try as they might. Without as, the phrase does not work."
+     "ru": "После вынесенного try здесь нужно as: Try as they might. Без as выражение не работает.",
+     "en": "After a fronted try, you need as here: Try as they might. Without as, the phrase does not work."
     },
     {
      "text": "Try as they might, they just can't take the point.",
