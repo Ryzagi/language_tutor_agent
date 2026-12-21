@@ -125,8 +125,8 @@
      "text": "was going to went",
      "right": false,
      "tag": "going-to-not-base",
-     "ru": "Went не ставят после to: после was going to нужна начальная форма go.",
-     "en": "Went never follows to: after was going to, use the base form go."
+     "ru": "После was going to нужна начальная форма go, а не went: прошлое уже показывает was.",
+     "en": "After was going to, use the base form go, not went: was already shows the past."
     }
    ],
    "translation_ru": null,
@@ -184,8 +184,8 @@
      "text": "were about to took",
      "right": false,
      "tag": "past-after-to",
-     "ru": "После about to нужна начальная форма take. Took — прошедшая форма, после to её не ставят.",
-     "en": "After about to, use the base form take. Took is a past form and does not go after to."
+     "ru": "После about to нужна начальная форма take, а не took: прошлое уже видно по were.",
+     "en": "After about to, use the base form take, not took: were already shows the past."
     },
     {
      "text": "were about to take",
@@ -217,8 +217,8 @@
      "text": "was about to make",
      "right": true,
      "tag": null,
-     "ru": "Чай почти заварили, и тут позвонил пациент. Действие «вот-вот» передаёт was about to + начальная форма: was about to make.",
-     "en": "The tea was nearly made when the bell rang. An action on the point of happening is was about to + the base form: was about to make."
+     "ru": "Чай вот-вот должны были заварить, но тут пациент нажал на звонок. Действие «вот-вот» передаёт was about to + начальная форма: was about to make.",
+     "en": "Making tea was just going to happen when the bell rang. An action on the point of happening is was about to + the base form: was about to make."
     },
     {
      "text": "was about to made",
@@ -250,8 +250,8 @@
      "text": "was about to blow",
      "right": true,
      "tag": null,
-     "ru": "Свечи почти задули, и тут на стол прыгнула собака. Момент «вот-вот» передаёт was about to + начальная форма: was about to blow.",
-     "en": "The candles were nearly out when the dog jumped up. A moment of «вот-вот» is was about to + the base form: was about to blow."
+     "ru": "Зоя вот-вот должна была задуть свечи, но тут на стол прыгнула собака. Момент «вот-вот» передаёт was about to + начальная форма: was about to blow.",
+     "en": "Zoya was just going to blow out the candles when the dog jumped up. A moment of «вот-вот» is was about to + the base form: was about to blow."
     },
     {
      "text": "was about to blew",
@@ -323,8 +323,8 @@
      "text": "would went",
      "right": false,
      "tag": "would-past-form",
-     "ru": "Would не сочетается с прошедшей формой: после would нужна начальная форма go.",
-     "en": "Would does not go with a past form: after would, use the base form go."
+     "ru": "После would нужна начальная форма: would go, а не would went.",
+     "en": "After would, use the base form: would go, not would went."
     }
    ],
    "translation_ru": null,
@@ -356,8 +356,8 @@
      "text": "would took",
      "right": false,
      "tag": "would-past-form",
-     "ru": "После would глагол стоит в начальной форме: would take. Took — прошедшая форма, и после would её не ставят.",
-     "en": "After would, the verb stays in its base form: would take. Took is a past form and does not follow would."
+     "ru": "После would глагол стоит в начальной форме: would take, а не would took.",
+     "en": "After would, the verb stays in its base form: would take, not would took."
     }
    ],
    "translation_ru": null,
@@ -376,7 +376,7 @@
      "right": false,
      "tag": "would-past-form",
      "ru": "После would — начальная форма: would love, а не would loved.",
-     "en": "After would comes the base form: would love, not would loved."
+     "en": "After would, use the base form: would love, not would loved."
     },
     {
      "text": "will love",
@@ -575,8 +575,8 @@
      "text": "Dad was going to sold his old car last month, but then he changed his mind.",
      "right": false,
      "tag": "going-to-not-base",
-     "ru": "После was going to нужна начальная форма sell. Sold — прошедшая форма, после to её не ставят.",
-     "en": "After was going to, use the base form sell. Sold is a past form and does not go after to."
+     "ru": "После was going to нужна начальная форма sell, а не sold: прошлое уже показывает was.",
+     "en": "After was going to, use the base form sell, not sold: was already shows the past."
     }
    ],
    "translation_ru": null,
@@ -935,18 +935,25 @@
      "en": "Would to become mixes two forms: would become and was to become. Would is not followed by to."
     },
     {
-     "text": "was to become",
-     "right": true,
-     "tag": null,
-     "ru": "В биографии was to + начальная форма рассказывает о том, что случилось позже: was to become, «ему предстояло стать».",
-     "en": "In a life story, was to + the base form tells what happened later: was to become."
-    },
-    {
      "text": "was to became",
      "right": false,
      "tag": "past-after-to",
      "ru": "После was to глагол в начальной форме: become, а не became. Прошлое уже показывает was.",
      "en": "After was to, the verb stays in its base form: become, not became. Was already shows the past."
+    },
+    {
+     "text": "was become",
+     "right": false,
+     "tag": "be-to-no-to",
+     "ru": "Пропущена to: нужно was to become. To — часть формы be to, хотя в русском «предстояло стать» её нет.",
+     "en": "To is missing: it should be was to become. To is part of be to, though Russian «предстояло стать» has none."
+    },
+    {
+     "text": "was to become",
+     "right": true,
+     "tag": null,
+     "ru": "В биографии was to + начальная форма рассказывает о том, что случилось позже: was to become, «ему предстояло стать».",
+     "en": "In a life story, was to + the base form tells what happened later: was to become."
     }
    ],
    "translation_ru": null,
@@ -980,6 +987,13 @@
      "tag": null,
      "ru": "План в прошлом, назначенный заранее, — was to + начальная форма: was to take place, «должна была состояться».",
      "en": "A plan in the past, fixed in advance, is was to + the base form: was to take place."
+    },
+    {
+     "text": "would to take",
+     "right": false,
+     "tag": "will-to-for-be-to",
+     "ru": "Would to take смешивает would и was to. После would частица to не нужна.",
+     "en": "Would to take mixes would with was to. After would, the verb comes without to."
     }
    ],
    "translation_ru": null,
@@ -994,13 +1008,6 @@
    "full": "The best-of-five final was to start at six, but a problem with the players' PCs pushed it back an hour.",
    "options": [
     {
-     "text": "was to start",
-     "right": true,
-     "tag": null,
-     "ru": "Время по расписанию, которое потом сдвинули, — was to + начальная форма: was to start.",
-     "en": "A time fixed by the schedule, which then changed, is was to + the base form: was to start."
-    },
-    {
      "text": "was start",
      "right": false,
      "tag": "be-to-no-to",
@@ -1013,6 +1020,20 @@
      "tag": "past-after-to",
      "ru": "После was to глагол стоит в начальной форме: start, а не started.",
      "en": "After was to, the verb stays in its base form: start, not started."
+    },
+    {
+     "text": "was to start",
+     "right": true,
+     "tag": null,
+     "ru": "Время по расписанию, которое потом сдвинули, — was to + начальная форма: was to start.",
+     "en": "A time fixed by the schedule, which then changed, is was to + the base form: was to start."
+    },
+    {
+     "text": "would to start",
+     "right": false,
+     "tag": "will-to-for-be-to",
+     "ru": "Would to start — смесь would и was to: после would глагол идёт без to.",
+     "en": "Would to start is a mix of would and was to: would takes a verb with no to."
     }
    ],
    "translation_ru": null,
@@ -1067,11 +1088,18 @@
    "full": "Two years later, the shy Strategist player from Kazan was to win her first big tournament.",
    "options": [
     {
+     "text": "was to win",
+     "right": true,
+     "tag": null,
+     "ru": "В рассказе о чьей-то жизни was to + начальная форма говорит о том, что случилось позже: was to win.",
+     "en": "In a story of someone's life, was to + the base form tells what happened later: was to win."
+    },
+    {
      "text": "would to win",
      "right": false,
      "tag": "will-to-for-be-to",
-     "ru": "После would частицу to не ставят. Здесь нужна форма be to: was to win.",
-     "en": "Would is not followed by to. The form here is be to: was to win."
+     "ru": "Would to win смешивает две формы: would win и was to win. После would частицу to не ставят.",
+     "en": "Would to win mixes two forms: would win and was to win. Would is not followed by to."
     },
     {
      "text": "was to won",
@@ -1081,11 +1109,11 @@
      "en": "Won is a past form, but was to needs the base form win."
     },
     {
-     "text": "was to win",
-     "right": true,
-     "tag": null,
-     "ru": "В рассказе о чьей-то жизни was to + начальная форма говорит о том, что случилось позже: was to win.",
-     "en": "In a story of someone's life, was to + the base form tells what happened later: was to win."
+     "text": "was win",
+     "right": false,
+     "tag": "be-to-no-to",
+     "ru": "Между was и win нужна частица to: was to win. В русском «предстояло выиграть» её нет, вот её и теряют.",
+     "en": "To must stand between was and win: was to win. Russian «предстояло выиграть» has no such word, so to is easy to drop."
     }
    ],
    "translation_ru": null,
@@ -1128,10 +1156,17 @@
    "theme": "c1-be-to",
    "kind": "fill_gap",
    "interest": "tech",
-   "contrast": false,
+   "contrast": true,
    "sentence": "New laptops ___ to all staff on Monday morning.",
    "full": "New laptops are to be given to all staff on Monday morning.",
    "options": [
+    {
+     "text": "are to give",
+     "right": false,
+     "tag": "object-first-active",
+     "ru": "Are to give — действительный залог: ноутбуки будто сами что-то дают. «Ноутбуки выдадут» по-английски — пассив: are to be given.",
+     "en": "Are to give is active, as if the laptops gave something. «Ноутбуки выдадут» needs the passive: are to be given."
+    },
     {
      "text": "are to be given",
      "right": true,
@@ -1140,18 +1175,11 @@
      "en": "The laptops are handed out; they do nothing themselves. So are to takes the passive: are to be given."
     },
     {
-     "text": "are to give",
+     "text": "will to be given",
      "right": false,
-     "tag": "object-first-active",
-     "ru": "Are to give — действительный залог: ноутбуки будто сами что-то дают. «Ноутбуки выдадут» — это пассив: are to be given.",
-     "en": "Are to give is active, as if the laptops gave something. «Ноутбуки выдадут» needs the passive: are to be given."
-    },
-    {
-     "text": "are to given",
-     "right": false,
-     "tag": "modal-passive-no-be",
-     "ru": "Пропущено be: пассив после are to — be + третья форма: are to be given.",
-     "en": "Be is missing: the passive after are to is be + the third form: are to be given."
+     "tag": "will-to-for-be-to",
+     "ru": "Will to be given — смесь двух форм: will be given и are to be given. После will частицу to не ставят.",
+     "en": "Will to be given mixes two forms: will be given and are to be given. Will is not followed by to."
     }
    ],
    "translation_ru": null,
@@ -1166,6 +1194,13 @@
    "full": "The full bracket for Saturday's community cup is to be posted on the official Discord tonight.",
    "options": [
     {
+     "text": "is to be posted",
+     "right": true,
+     "tag": null,
+     "ru": "Сетку опубликуют организаторы, сама она ничего не делает. Поэтому нужен пассив: is to be posted.",
+     "en": "The organisers post the bracket; it does nothing itself. So the passive is needed: is to be posted."
+    },
+    {
      "text": "is to post",
      "right": false,
      "tag": "object-first-active",
@@ -1173,18 +1208,11 @@
      "en": "Is to post is active, as if the bracket posted something. Russian «сетку опубликуют» has no passive, but English needs one: is to be posted."
     },
     {
-     "text": "is to posted",
+     "text": "will to be posted",
      "right": false,
-     "tag": "modal-passive-no-be",
-     "ru": "В пассиве после is to не хватает be: is to be posted.",
-     "en": "The passive after is to is missing be: is to be posted."
-    },
-    {
-     "text": "is to be posted",
-     "right": true,
-     "tag": null,
-     "ru": "Сетку опубликуют организаторы, сама она ничего не делает. Поэтому нужен пассив: is to be posted.",
-     "en": "The organisers post the bracket; it does nothing itself. So the passive is needed: is to be posted."
+     "tag": "will-to-for-be-to",
+     "ru": "Will to be posted смешивает will be posted и is to be posted: после will частица to не нужна.",
+     "en": "Will to be posted mixes will be posted with is to be posted; after will, the verb has no to."
     }
    ],
    "translation_ru": null,
@@ -1194,7 +1222,7 @@
    "theme": "c1-be-to",
    "kind": "fill_gap",
    "interest": "medicine",
-   "contrast": true,
+   "contrast": false,
    "sentence": "Your test results ___ to your doctor by Friday.",
    "full": "Your test results are to be sent to your doctor by Friday.",
    "options": [
@@ -1308,7 +1336,7 @@
      "text": "You are to bring your passport, and your documents are to check at reception.",
      "right": false,
      "tag": "object-first-active",
-     "ru": "Are to check — действительный залог: документы будто сами проверяют. «Документы проверят» — пассив: are to be checked.",
+     "ru": "Are to check — действительный залог: документы будто сами проверяют. «Документы проверят» по-английски — пассив: are to be checked.",
      "en": "Are to check is active, as if the documents did the checking. «Документы проверят» needs the passive: are to be checked."
     },
     {
@@ -1388,7 +1416,7 @@
      "text": "The delegation is to tour the factory, and a dinner is to hold in the evening.",
      "right": false,
      "tag": "object-first-active",
-     "ru": "Is to hold — действительный залог: выходит, что ужин сам что-то проводит. «Состоится ужин» — это пассив: is to be held.",
+     "ru": "Is to hold — действительный залог: выходит, что ужин сам что-то проводит. «Состоится ужин» по-английски — пассив: is to be held.",
      "en": "Is to hold is active, as if the dinner held something. «Состоится ужин» needs the passive: is to be held."
     },
     {
@@ -1634,7 +1662,7 @@
      "right": false,
      "tag": "will-to-for-be-to",
      "ru": "We'll to check in смешивает will и be to. После will частицу to не ставят: we'll check in или we're to check in.",
-     "en": "We'll to check in mixes will and be to. After will there is no to: we'll check in, or we're to check in."
+     "en": "We'll to check in mixes will and be to. After will, there is no to: we'll check in, or we're to check in."
     }
    ],
    "translation_ru": null,
