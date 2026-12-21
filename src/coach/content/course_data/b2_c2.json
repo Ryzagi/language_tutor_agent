@@ -2981,6 +2981,17 @@
       "wrong": "I love the written by her songs.",
       "right": "I love the songs written by her.",
       "from_russian": "«Написанные ею песни», «стоящий у двери мужчина»: русское причастие с зависимыми словами стоит перед существительным."
+     },
+     {
+      "tag": "object-first-active",
+      "family": "literal",
+      "owner": "b1-passive",
+      "slot": "ed-right",
+      "what_ru": "В полном придаточном оставляет активную форму на -ing там, где нужен пассив: the photos which were taking at the beach.",
+      "what_en": "Keeps the active -ing form in a full clause where the passive is needed (the photos which were taking at the beach).",
+      "wrong": "The photos which were taking at the beach are on my phone.",
+      "right": "The photos taken at the beach are on my phone.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -3007,7 +3018,8 @@
    "cautions": [
     "-ing gaps take four options from the ing-right slot: The man ___ next door is a pilot.: living / lived / who living / lives. Never a verb whose past participle can be read as passive with the words after it (ask, tell, show, give, send, pay, invite, call, follow, talk to, wait for, look at): The man asked about it is my uncle. is right English.",
     "past-participle-for-ing only on verbs that take no object and no preposition that could make them passive (live, work, sleep, cry, travel, arrive, stay); never talk, wait, look or listen (the girl talked to, the man waited for can be passive), and never stand, sit or lie, whose -ed or past forms are British speech for the -ing form (the man stood at the bar). A regular -ed form is the past form too: it is still past-participle-for-ing, never finite-verb-for-participle.",
-    "Past-participle gaps take three options: I love the songs ___ by her.: written / writing / which written. ing-for-past-participle only where the noun cannot do the action (songs written, photos taken, cars made, emails sent, food cooked, a house built); never where it can (the film showing now, the book selling best, the people moving in). Prefer participles of a form of their own in -en (written, taken, given, stolen, chosen, driven, eaten), so that the key is not the shortest option in most of these gaps.",
+    "Past-participle gaps take three or four options: I love the songs ___ by her.: written / writing / which written; The photos ___ at the beach are on my phone.: taken / taking / which taken / which were taking. ing-for-past-participle only where the noun cannot do the action (songs written, photos taken, cars made, emails sent, food cooked, a house built); never where it can (the film showing now, the book selling best, the people moving in). Prefer participles of a form of their own in -en (written, taken, given, stolen, chosen, driven, eaten), so that the key is not the shortest option in most of these gaps.",
+    "object-first-active (b1-passive's tag, new here) as which or that + was or were + the -ing form of a verb whose doer the noun cannot be (the photos which were taking at the beach, the bike which was stealing last night): the fourth option of two or three past-participle gaps, so that four options do not always mean an -ing key. At most 20 characters. Never build, cook, print, sell or another verb that works both ways (The house was building. is old English, The book is selling well. is right).",
     "participle-before-noun only with a participle that has words after it (written by her, standing by the door), in whole sentences: I love the songs written by her. / I love the written by her songs. / I love the songs writing by her. One participle alone before a noun is right (a broken phone).",
     "continuous-no-be (a1's tag) and passive-no-be (b1-passive's tag) only after who, which or that; the full clause with be is right (both_fine) and never an option.",
     "finite-verb-for-participle only in a subject phrase that the main verb follows (The man stands by the door is my uncle.), with the present simple and its -s (stands, lives, works); never at the end of a sentence, where it may read as two clauses.",
@@ -3087,8 +3099,8 @@
       "slot": "however",
       "what_ru": "Отрывает прилагательное или наречие от however или no matter how и ставит его после глагола: however I try hard.",
       "what_en": "Puts the adjective or adverb after the verb instead of straight after however or no matter how (however I try hard).",
-      "wrong": "I can't beat him, however I try hard.",
-      "right": "I can't beat him, however hard I try.",
+      "wrong": "I can't beat him, no matter how I try hard.",
+      "right": "I can't beat him, no matter how hard I try.",
       "from_russian": "«Как ни старайся»: «как» переводят как however и ставят сразу перед подлежащим, а hard оставляют после глагола, где оно обычно стоит."
      },
      {
@@ -3132,7 +3144,7 @@
     "not-after-ever only where the negative makes no sense (Wherever I don't go, Whatever you don't decide); never where whatever means anything that (Whatever you don't finish today, finish tomorrow. is right).",
     "would-after-ever only with a present or future main clause (I'll support you, call me, I meet people); never with like or want (whatever you would like is right) and never in a story of past habits (Wherever we went, he would complain. is right).",
     "will-after-when (b1-when-future's tag) only about the future; never in a quote or a song line (Whatever will be, will be).",
-    "however gaps take three options: I can't beat him, ___.: however hard I try / however I try hard / whatever hard I try. however-adjective-split only after a comma in the middle or at the end of the sentence; never at the start, where However I try hard can be read as However, I try hard. Its no matter form (no matter how I try hard) is the same slip and cannot be read as however, = but: give it at least a third of the split's exercises, in whole sentences.",
+    "however gaps take three options: This update just won't install, ___.: however long I wait / however I wait long / whatever long I wait; Send a thank-you email after every interview, ___.: however short it is / however it is short / whatever short it is. however-adjective-split with however can be read as the linker however with its comma missing wherever but + the clause makes sense (I always play one more ranked game, however it is late. = but it is late; I can't beat him, however I try hard. = but I try hard): use the however form only where that reading is nonsense (won't install, but I wait long; a thank-you email, but it is short; a general you with no one in the scene: It's fun, however you are old.), and try each split option as but + the clause before you keep it. Its no matter form (no matter how I try hard) is the same slip and has no right reading: give it at least half of the split's exercises, in whole sentences (it does not fit a gap's 20 characters).",
     "whatever-for-however only before an adjective or an adverb (whatever difficult, whatever hard); whatever + a noun is right (whatever problems you have).",
     "Never set no matter what, how, where or who against whatever, however, wherever or whoever (both_fine); use no matter in some keys (I can't beat him, no matter how hard I try.).",
     "Spread: whatever, whoever and wherever about 4 each, however or no matter how + adjective about 8, no matter what or where about 4; statements, commands (Whatever you do, don't tell Mum.) and promises.",
@@ -3255,6 +3267,17 @@
       "from_russian": "«Ни один из них не пришёл»: «ни один из» переводят как either of, а отрицание оставляют на глаголе."
      },
      {
+      "tag": "nobody-of-them",
+      "family": "literal",
+      "owner": "b1-no-none",
+      "slot": "neither-right",
+      "what_ru": "Ставит nobody of там, где речь о двоих и нужно neither of: nobody of them came.",
+      "what_en": "Uses nobody of where two people are meant and neither of is needed (nobody of them came).",
+      "wrong": "I invited Anna and Max, but nobody of them came.",
+      "right": "I invited Anna and Max, but neither of them came.",
+      "from_russian": "«Никто из них не пришёл»: «никто» переводят как nobody и добавляют of, хотя о двоих говорят neither of them."
+     },
+     {
       "tag": "not-with-no-word",
       "family": "literal",
       "owner": "a2-one-negative",
@@ -3281,11 +3304,11 @@
       "family": "literal",
       "owner": "b2-both-either-neither",
       "slot": "either-or",
-      "what_ru": "Повторяет or или neither перед каждым из двух вариантов, как русские «или … или», «ни … ни»: or by card or in cash, neither Anna neither Max.",
-      "what_en": "Puts or or neither before each of the two choices, copying the doubled Russian words (or by card or in cash, neither Anna neither Max).",
+      "what_ru": "Повторяет or, either или neither перед каждым из двух вариантов, как русские «или … или», «либо … либо», «ни … ни»: or by card or in cash, either by card either in cash, neither Anna neither Max.",
+      "what_en": "Puts or, either or neither before each of the two choices, copying the doubled Russian words (or by card or in cash, either by card either in cash, neither Anna neither Max).",
       "wrong": "You can pay or by card or in cash.",
       "right": "You can pay either by card or in cash.",
-      "from_russian": "«Или картой, или наличными», «ни Аня, ни Макс»: в русском «или» и «ни» стоят дважды, и их переводят дважды."
+      "from_russian": "«Или картой, или наличными», «либо картой, либо наличными», «ни Аня, ни Макс»: в русском «или», «либо» и «ни» стоят дважды, и их переводят дважды."
      },
      {
       "tag": "double-and",
@@ -3326,7 +3349,8 @@
     "either-right gaps take three options: I've never met his parents, so I don't know ___ of them.: either / neither / both. both-in-negative only where the scene shows that it is not one of the two (never met them, both shops were closed, I lost both); never where not both can be meant (I can't afford both. is right).",
     "neither-right gaps hold neither with a short verb (I invited Anna and Max, but ___.: neither came / neither didn't come / either didn't come), and replies hold the whole answer (A: Did Anna or Max call? B: No, neither of them called. / No, neither of them didn't call. / No, either of them didn't call.). The key is the shortest there, since both slips add not: keep these to about a third of the 24.",
     "neither-with-not (b1-so-neither's tag) and either-before-not only where the scene shows that neither did it; out of context Neither of them didn't pass can mean that both passed. either-before-not only in a plain statement: If either of them doesn't come, call me. and questions with either are right.",
-    "The pairs live in whole sentences: You can pay either by card or in cash. / You can pay or by card or in cash. / ...; Neither Anna nor Max came. / Neither Anna neither Max came. / Neither Anna nor Max didn't come.; I invited both Anna and Max to the party. / I invited and Anna and Max to the party. double-and never at the start of a sentence, where And can join it to the sentence before (And Anna and Max live in Kazan. can be right). Never offer neither … or (heard).",
+    "nobody-of-them (b1-no-none's tag, new here) as nobody of us or nobody of them where two people are meant (I invited Anna and Max, but nobody of them came.; A: Who wants to play tank? B: Nobody of us wants to.). Its verb is positive, so with it the key is not the only option without not: put it into the neither-right gaps and replies about people (a gap option holds at most 20 characters: nobody of them came). Never offer none of them (heard for two) or nobody alone (Nobody came. is right). Its explanation says that nobody takes no of, and that for two people English says neither of them.",
+    "The pairs live in whole sentences: You can pay either by card or in cash. / You can pay or by card or in cash. / You can pay either by card either in cash.; Neither Anna nor Max came. / Neither Anna neither Max came. / Neither Anna nor Max didn't come.; I invited both Anna and Max to the party. / I invited and Anna and Max to the party. double-and never at the start of a sentence, where And can join it to the sentence before (And Anna and Max live in Kazan. can be right). Never offer neither … or (heard).",
     "Never offer as wrong: is or are after neither of or either of, I know neither of them, Both of them didn't come, none of them, Me neither (both_fine). Never set both against either where either reading fits.",
     "Spread: about 8 on either-right, 8 on neither-right and 8 on the three pairs; people and things (the two hotels, both phones, his parents, my two brothers); statements and replies.",
     "The learner knows no and none (b1-no-none) and so and neither replies (b1-so-neither); most of is the next theme and stays out.",
@@ -3506,6 +3530,17 @@
       "from_russian": null
      },
      {
+      "tag": "no-third-s",
+      "family": "agreement",
+      "owner": "a1-present-simple",
+      "slot": "present",
+      "what_ru": "Ставит do вместо does при he, she или имени: Max do know the answer.",
+      "what_en": "Uses do for does with he, she or a name (Max do know the answer).",
+      "wrong": "Max says nothing in class, but he do know the answer.",
+      "right": "Max says nothing in class, but he does know the answer.",
+      "from_russian": null
+     },
+     {
       "tag": "be-before-verb",
       "family": "be",
       "owner": "a1-be-or-verb",
@@ -3542,8 +3577,8 @@
    },
    "cautions": [
     "The plain verb is always right (I told you., She likes it.): never offer it as wrong. Every option of a gap holds a do-form, and the scene gives a reason for the stress: a doubt, a complaint or a contrast (A: You never listen! B: But I do listen!).",
-    "Past gaps take three options: You say you didn't know, but I ___ you about it yesterday!: did tell / did told / do tell. did-past only on verbs whose past differs from the base (tell, send, buy, see, pay, say, call, try); never put, cut, read, let or hit. present-helper-past only where a past time or a past event is in the sentence (yesterday, last week, at the meeting): without one, I do tell you is a right present.",
-    "Present gaps with he, she or a name take three options: Max says nothing in class, but he ___ the answer.: does know / does knows / is know. Do with I, you, we or they, and does beside did, live in replies and two-part sentences, whose wrong options may come from different slots (She does like the present, and she did say thank you. / She does likes the present, and she did say thank you. / She does like the present, and she did said thank you.). s-after-does only with he, she, it or a name.",
+    "Past gaps take three options: You say you didn't know, but I ___ you about it yesterday!: did tell / did told / do tell. did-past only on verbs whose past differs from the base (tell, send, buy, see, pay, say, call, try); never put, cut, read, let or hit. present-helper-past only where a past time or a past event is in the sentence (yesterday, last week, at the meeting): without one, I do tell you is a right present. present-helper-past only where the past time stands in the same clause as the verb or is tied to it (about it yesterday, before we left): a time in another clause does not set the tense (I do tell you is a right present).",
+    "Present gaps with he, she or a name take three options: Max says nothing in class, but he ___ the answer.: does know / does knows / is know, or four with no-third-s: does know / does knows / is know / do know (do for does, only with he, she, it or a name). Do with I, you, we or they, and does beside did, live in replies and two-part sentences, whose wrong options may come from different slots (She does like the present, and she did say thank you. / She does likes the present, and she did say thank you. / She does like the present, and she did said thank you.). s-after-does only with he, she, it or a name.",
     "emphatic-do-with-be in whole sentences and replies (A: You don't look nervous. B: Believe me, I am nervous. / Believe me, I do am nervous.), only before am, is, are, was or were with an adjective or a noun; never do be, which is Irish English for a habit.",
     "be-before-verb (a1-present-simple's tag) as am, is or are in the stressing do's place before agree, know, understand, remember, want, care or need (I am agree with you!, He is know the answer.). Never before like with a noun (She is like her mother. is right: like is a preposition there), and never before an -ing form (I am listening! is right).",
     "Spread: did about half, does about a quarter, do with I, you, we or they about a quarter; replies to a doubt or a complaint (A: You never call me! B: I do call you, every Sunday!).",
@@ -3640,9 +3675,9 @@
    "cautions": [
     "Main gaps take four options: I ___ wake up early.: find it hard to / find hard to / find this hard to / find it hard; This app ___ pay by phone.: makes it easy to / makes easy to / makes this easy to / makes it easy. The key has the middle length in both.",
     "empty-it-dropped only with find, make or consider + an adjective + to or that (find hard to, makes possible to); never make clear that (right) and never hate, love, like or can't stand before when (I hate when people are late. is heard).",
-    "this-for-empty-it (a2-it-is-easy-to's tag) only where the verb after to has its own object or none that this could stand for (find this hard to wake up early); I find this hard to believe. is right, with this = a thing said.",
+    "this-for-empty-it (a2-it-is-easy-to's tag) only where the verb after to has its own object or none that this could stand for (find this hard to wake up early); I find this hard to believe. is right, with this = a thing said. The trap is a verb after to with an open place that this can fill: find this easier to study, hard to read, easy to use, hard to explain, and focus (the camera), get to work (make it work) or get home (take it home) all make this right English. Use only verbs that hold their own object in the sentence or can take none (wake up early, say no, believe him, sleep, wait).",
     "adjective-without-to only with to left out before the verb (find it hard wake up); never offer the -ing form (find it hard waking up is heard).",
-    "appreciate has one slip only, appreciate-person (I'd appreciate you if you could call me back.), alone in its slot: it lives in whole sentences and replies, best in two parts with a slip of the main slot in the other part. The right sentence keeps it: I'd appreciate it if ... Never offer I'd appreciate if as wrong: it is heard in casual speech. I appreciate you. and I'd appreciate your help. are right.",
+    "appreciate has one slip only, appreciate-person (I'd appreciate you if you could call me back.), alone in its slot: it lives in whole sentences and replies, best in two parts with a slip of the main slot in the other part. The right sentence keeps it: I'd appreciate it if ... Never offer I'd appreciate if as wrong: it is heard in casual speech. I appreciate you. and I'd appreciate your help. are right. appreciate-person only in a request: I'd appreciate you more if you helped around the house. is right English (to value a person).",
     "Spread: find about 12, make about 8, appreciate in about 4 whole sentences or replies; adjectives hard, easy, difficult, important, impossible, strange, possible; I, we, she, they, and things as subjects (The app makes it easy to pay.).",
     "Never offer as wrong: It's hard for me to, the -ing form after the adjective, hate when, make clear that, I'd be grateful if (both_fine).",
     "An explanation never says that find always needs it (I find this film boring. has a real object): say that when the real object is to + a verb or a clause after the adjective, it holds its place."
@@ -3760,12 +3795,12 @@
    },
    "cautions": [
     "The theme is typed grammar: about half of the 24 are pick_sentence and pick_reply whose sentence holds TWO of the theme's words, each with its own preposition, and whose wrong options each get one of them wrong (My new job is similar to my old one, but I'm more satisfied with the pay. / My new job is similar on my old one, but I'm more satisfied with the pay. / My new job is similar with my old one, but I'm more satisfied with the pay.). The other half are fill_gap in the builds a) to c).",
-    "a) similar and married take the bare preposition, with two honest wrong ones each: Your phone is very similar ___ mine.: to / on / with; She's married ___ a doctor.: to / on / with. married with only before the partner (She's married with two kids. = married, and has two kids: right); on never before a day, a date, a place or a side (married on Saturday, married on a beach, similar on the outside are right); never offer in or as after similar (similar in size is right).",
+    "a) similar and married take the bare preposition, with two honest wrong ones each: Your phone is very similar ___ mine.: to / on / with; She's married ___ a doctor.: to / on / with. married with only before the partner (She's married with two kids. = married, and has two kids: right); on never before a day, a date, a place or a side (married on Saturday, married on a beach, similar on the outside are right); never offer in or as after similar (similar in size is right). married on comes from «женат на», which is said of a man: use it only with a man as the subject (a woman is «замужем за», which gives no on).",
     "b) aware + the + a known noun: I wasn't aware ___ problem.: of the / about the / of. adjective-about-from-o only before a noun or it (aware that + a clause is right); the-left-out only before a singular noun both speakers know.",
     "c) capable + -ing: He's capable ___ the final.: of winning / to win / of win. to-instead-of-preposition-ing only with a verb after capable; base-after-preposition only where the verb has an object or a word after it that a noun could not take (of win the final).",
     "dependent from (adjective-from-for-ot), famous with (adjective-with-calque) and responsible for + a base form live in the two-word sentences (Young kids are dependent on their parents, so they aren't responsible for paying bills. / ...dependent from their parents... / ...responsible for pay bills.). famous with only before the thing a place or a person is known for (famous with its cheese); never before people (popular with tourists is right).",
     "different from and satisfied with have no safe wrong option (different to, different than and satisfied by are right): they stand as the right half of a sentence, never as keys and never with a wrong preposition.",
-    "Keep slips borrowed from earlier themes (the-left-out, base-after-preposition, adjective-on-from-na) to about a third of all wrong options; no adjective in more than four exercises. None of b1-adjective-prepositions' words (interested, good, bad, afraid, scared, proud, tired, full, keen, angry, late, worried) is a key here.",
+    "Keep slips borrowed from earlier themes (the-left-out, base-after-preposition, adjective-on-from-na) to about half of all wrong options at most (each of the theme's own slips lives on one adjective, and no adjective stands in more than four exercises); no adjective in more than four exercises. None of b1-adjective-prepositions' words (interested, good, bad, afraid, scared, proud, tired, full, keen, angry, late, worried) is a key here.",
     "An explanation never makes one preposition the only one an adjective takes (married with two children, similar in size, responsible to a manager, different to and different than are right): say what this sentence needs."
    ]
   },
