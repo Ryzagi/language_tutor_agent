@@ -735,6 +735,10 @@ GONE_LIVE: tuple[str, ...] = (
     "c1-be-to",
     "c1-quantifier-relatives",
     "c1-prepositional-phrases",
+    "c2-absolute-constructions",
+    "c2-nominal-relative",
+    "c2-pseudo-cleft",
+    "c2-hedging",
 )
 
 
