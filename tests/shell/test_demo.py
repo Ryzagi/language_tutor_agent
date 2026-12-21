@@ -699,6 +699,14 @@ GONE_LIVE: tuple[str, ...] = (
     "b2-dummy-it-object",
     "b2-adjective-prepositions-2",
     "b2-verb-prepositions-2",
+    "b2-noun-prepositions",
+    "b2-despite-because-of",
+    "b2-linkers-formal",
+    "b2-the-more-the-better",
+    "b2-worth-no-point",
+    "b2-would-you-mind",
+    "b2-adjective-noun-collocations",
+    "b2-verb-noun-collocations",
 )
 
 
