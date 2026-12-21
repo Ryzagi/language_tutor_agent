@@ -9,11 +9,11 @@
    "full": "Not until the next morning did Pavel notice that someone had taken his bike from the yard.",
    "options": [
     {
-     "text": "Pavel noticed",
+     "text": "Pavel did notice",
      "right": false,
      "tag": "no-inversion",
-     "ru": "После Not until the next morning в начале фразы нужен порядок как в вопросе: did Pavel notice. В русском «только утром Павел заметил» порядок обычный.",
-     "en": "After Not until the next morning at the start, you need question order: did Pavel notice. Russian keeps the normal order in «только утром Павел заметил»."
+     "ru": "Pavel did notice — верная фраза сама по себе, но после Not until the next morning в начале did встаёт перед подлежащим: did Pavel notice.",
+     "en": "Pavel did notice is right on its own, but after Not until the next morning at the start, did goes before the subject: did Pavel notice."
     },
     {
      "text": "did Pavel notice",
@@ -85,22 +85,22 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": true,
-   "sentence": "Only when Marina opened her own café ___ how hard her parents had worked all those years.",
-   "full": "Only when Marina opened her own café did she understand how hard her parents had worked all those years.",
+   "sentence": "Marina opened her own café last year. Only then ___ why her parents had always been so tired.",
+   "full": "Marina opened her own café last year. Only then did she understand why her parents had always been so tired.",
    "options": [
     {
      "text": "did she understand",
      "right": true,
      "tag": null,
-     "ru": "Only when + целая часть в начале фразы: в главной части порядок как в вопросе, did she understand. Часть с when остаётся с обычным порядком.",
-     "en": "Only when + a clause starts the sentence, so the main part takes question order: did she understand. The when-part keeps its normal order."
+     "ru": "После Only then в начале фразы идёт порядок как в вопросе: вспомогательный did, потом she, потом understand.",
+     "en": "After Only then at the start comes question order: the helper did, then she, then understand."
     },
     {
      "text": "she understood",
      "right": false,
      "tag": "no-inversion",
-     "ru": "Раз фраза начинается с Only when, главной части нужен порядок как в вопросе: did she understand. Обычный порядок, как в русском «она поняла», здесь не подходит.",
-     "en": "Since the sentence starts with Only when, the main part needs question order: did she understand. The Russian order of «она поняла» does not work here."
+     "ru": "Раз фраза начинается с Only then, нужен порядок как в вопросе: did she understand. Обычный порядок, как в русском «только тогда она поняла», здесь не подходит.",
+     "en": "Since the sentence starts with Only then, it needs question order: did she understand. The Russian order of «только тогда она поняла» does not work here."
     },
     {
      "text": "understood she",
@@ -169,11 +169,11 @@
    "full": "Thank you for your patience. Only after the update went out did we discover that the app no longer opened on older phones.",
    "options": [
     {
-     "text": "we discovered",
+     "text": "we did discover",
      "right": false,
      "tag": "no-inversion",
-     "ru": "С Only after the update went out в начале главная часть не может идти с обычным порядком, как в русском «мы обнаружили». Нужно did we discover.",
-     "en": "With Only after the update went out at the start, the main part cannot keep the Russian order of «мы обнаружили». You need did we discover."
+     "ru": "We did discover — верная фраза сама по себе, но с Only after the update went out в начале did встаёт перед подлежащим: did we discover.",
+     "en": "We did discover is right on its own, but with Only after the update went out at the start, did goes before the subject: did we discover."
     },
     {
      "text": "discovered we",
@@ -315,11 +315,11 @@
      "en": "Russian can say «узнал он», but English puts did before the subject and keeps the verb after it: did he learn."
     },
     {
-     "text": "he learned",
+     "text": "he did learn",
      "right": false,
      "tag": "no-inversion",
-     "ru": "После Only then в начале нужна инверсия: did he learn. В русском «только тогда он узнал» порядок обычный, отсюда ошибка.",
-     "en": "After Only then at the start, you need inversion: did he learn. Russian keeps the normal order in «только тогда он узнал»."
+     "ru": "He did learn — верная фраза сама по себе, но после Only then в начале did встаёт перед подлежащим: did he learn.",
+     "en": "He did learn is right on its own, but after Only then at the start, did goes before the subject: did he learn."
     },
     {
      "text": "did he learn",
@@ -490,7 +490,7 @@
    "kind": "pick_reply",
    "interest": "general",
    "contrast": false,
-   "sentence": "How did your driving test go?",
+   "sentence": "We are writing about our students for our driving school's blog. How did your test go?",
    "full": "Really well! Only when the examiner shook my hand was I sure I had passed.",
    "options": [
     {
@@ -702,7 +702,7 @@
    "kind": "pick_reply",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Your Luna Snow is amazing. How did you get so good?",
+   "sentence": "Our viewers loved your Luna Snow today. How did you get so good?",
    "full": "Practice! Only after a hundred matches did I stop wasting my ultimate.",
    "options": [
     {
@@ -1081,8 +1081,8 @@
      "text": "Grandma loved this garden. Would she be here today, she would be proud of you both.",
      "right": false,
      "tag": "would-in-if",
-     "ru": "Would нужен во второй части (she would be proud), а условие без if начинается с Were: Were she here today.",
-     "en": "Would belongs in the other part (she would be proud). A condition without if starts with Were: Were she here today."
+     "ru": "Would нужен во второй части (she would be proud), а здесь условие без if начинается с Were: Were she here today.",
+     "en": "Would belongs in the other part (she would be proud). Here the condition without if starts with Were: Were she here today."
     },
     {
      "text": "Grandma loved this garden. Were she here today, she would be proud of you both.",
@@ -1201,8 +1201,8 @@
      "text": "Would I have spoken",
      "right": false,
      "tag": "would-in-if",
-     "ru": "В этом условии would не ставят, даже если по-русски есть «бы». Условие без if начинается с Had: Had I spoken.",
-     "en": "Would does not go in this condition, even where Russian has «бы». A condition without if starts with Had: Had I spoken."
+     "ru": "В этом условии would не ставят, даже если по-русски есть «бы». Здесь условие без if начинается с Had: Had I spoken.",
+     "en": "Would does not go in this condition, even where Russian has «бы». Here the condition without if starts with Had: Had I spoken."
     },
     {
      "text": "Had I spoken",
@@ -1361,8 +1361,8 @@
      "text": "Would I have chosen",
      "right": false,
      "tag": "would-in-if",
-     "ru": "Would have — не для условия. Условие без if начинается с Had: Had I chosen. Would пришло из русского «бы».",
-     "en": "Would have is not for the condition. A condition without if starts with Had: Had I chosen. Would comes from the Russian «бы»."
+     "ru": "Would have — не для условия. Здесь условие без if начинается с Had: Had I chosen. Would пришло из русского «бы».",
+     "en": "Would have is not for the condition. Here the condition without if starts with Had: Had I chosen. Would comes from the Russian «бы»."
     }
    ],
    "translation_ru": null,
@@ -1413,8 +1413,8 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Ira came to Tbilisi by train. ___ there, she would have saved a day, but she wanted to see the mountains.",
-   "full": "Ira came to Tbilisi by train. Had Ira flown there, she would have saved a day, but she wanted to see the mountains.",
+   "sentence": "___ to Tbilisi, she would have saved a day, but she wanted to see the mountains from the train.",
+   "full": "Had Ira flown to Tbilisi, she would have saved a day, but she wanted to see the mountains from the train.",
    "options": [
     {
      "text": "If had Ira flown",
@@ -1467,8 +1467,8 @@
      "text": "Would I be in your place, I would spend a week in Kazan before deciding.",
      "right": false,
      "tag": "would-in-if",
-     "ru": "Would — для второй части (I would spend), а не для условия. Would пришло из русского «бы»; условие без if начинается с Were.",
-     "en": "Would is for the other part (I would spend), not for the condition. It comes from the Russian «бы»; a condition without if starts with Were."
+     "ru": "Would — для второй части (I would spend), а не для условия. Would пришло из русского «бы»; здесь условие без if начинается с Were.",
+     "en": "Would is for the other part (I would spend), not for the condition. It comes from the Russian «бы»; here the condition without if starts with Were."
     },
     {
      "text": "If were I in your place, I would spend a week in Kazan before deciding.",
@@ -1634,8 +1634,8 @@
      "text": "Would you have given",
      "right": false,
      "tag": "would-in-if",
-     "ru": "В это условие would не ставят, хотя по-русски «дали бы вы». Условие без if начинается с Had: Had you given.",
-     "en": "Would does not go in this condition, though Russian says «дали бы вы». A condition without if starts with Had: Had you given."
+     "ru": "В это условие would не ставят, хотя по-русски «дали бы вы». Здесь условие без if начинается с Had: Had you given.",
+     "en": "Would does not go in this condition, though Russian says «дали бы вы». Here the condition without if starts with Had: Had you given."
     },
     {
      "text": "Had you given",
@@ -1653,7 +1653,7 @@
    "kind": "pick_reply",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Insane clip! How did you survive that fight?",
+   "sentence": "Great match! Tell our viewers: how did you survive that last fight?",
    "full": "All thanks to our Mantis. Had she not healed me, I would have died first.",
    "options": [
     {
@@ -1719,32 +1719,32 @@
    "kind": "pick_sentence",
    "interest": "lol",
    "contrast": false,
-   "sentence": "Как написать в разборе матча: «Возьми мы Барона на двадцатой минуте, мы бы закончили игру намного раньше»?",
-   "full": "Had we taken Baron at twenty minutes, we would have ended the game much earlier.",
+   "sentence": "Как написать в разборе матча: «Возьми мы Барона после той драки, мы бы закончили игру намного раньше»?",
+   "full": "Had we taken Baron after that fight, we would have ended the game much earlier.",
    "options": [
     {
-     "text": "Did we take Baron at twenty minutes, we would have ended the game much earlier.",
+     "text": "Did we take Baron after that fight, we would have ended the game much earlier.",
      "right": false,
      "tag": "did-in-conditional-inversion",
      "ru": "Did we take — так начинается вопрос. Условие о прошлом без if строят с had: Had we taken.",
      "en": "Did we take is how a question starts. A past condition without if is built with had: Had we taken."
     },
     {
-     "text": "Had we taken Baron at twenty minutes, we would have ended the game much earlier.",
+     "text": "Had we taken Baron after that fight, we would have ended the game much earlier.",
      "right": true,
      "tag": null,
-     "ru": "Had we taken: прошлое условие без if, had + we + третья форма.",
-     "en": "Had we taken: a past condition without if, had + we + past participle."
+     "ru": "Had we taken: прошлое условие без if, had + we + третья форма. То же, что If we had taken.",
+     "en": "Had we taken: a past condition without if, had + we + past participle. It means If we had taken."
     },
     {
-     "text": "Would we have taken Baron at twenty minutes, we would have ended the game much earlier.",
+     "text": "Would we have taken Baron after that fight, we would have ended the game much earlier.",
      "right": false,
      "tag": "would-in-if",
-     "ru": "Would have нужен только во второй части (we would have ended). Условие без if начинается с Had, хотя по-русски «взяли бы мы».",
-     "en": "Would have belongs only in the other part (we would have ended). The condition without if starts with Had, though Russian says «взяли бы мы»."
+     "ru": "Would have нужен только во второй части (we would have ended). Здесь условие без if начинается с Had, хотя по-русски «взяли бы мы».",
+     "en": "Would have belongs only in the other part (we would have ended). Here the condition without if starts with Had, though Russian says «взяли бы мы»."
     },
     {
-     "text": "Had we took Baron at twenty minutes, we would have ended the game much earlier.",
+     "text": "Had we took Baron after that fight, we would have ended the game much earlier.",
      "right": false,
      "tag": "had-past-simple-form",
      "ru": "Took — вторая форма; после had нужна третья: taken.",
@@ -1752,7 +1752,7 @@
     }
    ],
    "translation_ru": null,
-   "gloss": null
+   "gloss": "Baron — Барон, главный монстр карты"
   },
   {
    "theme": "c1-conditional-inversion",
