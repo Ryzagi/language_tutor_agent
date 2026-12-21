@@ -727,6 +727,10 @@ GONE_LIVE: tuple[str, ...] = (
     "c1-articles-abstract",
     "c1-adverb-collocations",
     "c1-prefixes",
+    "c1-modal-idioms",
+    "c1-it-is-time",
+    "c1-the-adjective-groups",
+    "c1-comparison-advanced",
 )
 
 
