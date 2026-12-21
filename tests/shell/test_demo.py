@@ -112,6 +112,7 @@ SERIES_RULES: dict[str, SeriesRule] = {
     "stock6": SeriesRule(True, LIVE_STOCK, FIRST_STOCK_INTERESTS),
     "stock7": SeriesRule(True, LIVE_STOCK, FIRST_STOCK_INTERESTS),
     "stock8": SeriesRule(True, LIVE_STOCK, FIRST_STOCK_INTERESTS),
+    "stock9": SeriesRule(True, LIVE_STOCK, FIRST_STOCK_INTERESTS),
 }
 WHOLE_SERIES = {
     "stock2",
@@ -868,7 +869,7 @@ def stock_file(*themes: str, placement: Sequence[object] = ()) -> dict[str, list
         ({"stock2_a.json": stock_file("a1-the", "a0-to-be")}, {"order"}),
         ({"stock2_a.json": stock_file("a0-to-be", "a1-the", "a0-to-be")}, {"order"}),
         ({"stock2_a.json": stock_file("a0-to-be"), "stock2_b.json": stock_file("a0-to-be", "a1-the")}, {"shared"}),
-        ({"stock9_a.json": stock_file("a0-to-be")}, {"table"}),
+        ({"stock1_a.json": stock_file("a0-to-be")}, {"table"}),  # a series with no table: there never was a stock1
         (
             {"stock2_a.json": stock_file("a0-to-be"), "stock10_a.json": stock_file("a0-to-be")},
             {"table", "series-order"},

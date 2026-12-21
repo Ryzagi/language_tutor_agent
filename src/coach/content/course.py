@@ -1,4 +1,4 @@
-"""The course pack: every theme of the written map, the fixture's 26 and the 180 new themes of A0 to B2, with its place
+"""The course pack: every theme of the written map, the fixture's 26 and the 200 new themes of A0 to C1, with its place
 in the map and its writer's notes, read from ``course_data/`` relative to this module, as ``demo_data`` is read.
 
 ``course_data/`` holds a JSON file a level (B2 to C2 together), each ``{"themes": [...]}`` in map order, built once

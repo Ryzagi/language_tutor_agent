@@ -89,10 +89,10 @@ def redundant(prerequisites: dict[str, tuple[str, ...]]) -> dict[str, list[str]]
     return found
 
 
-def test_the_pack_holds_the_26_and_the_180_new_themes_of_a0_to_b2_in_map_order():
-    assert len(PACK) == 206 and len(NEW) == 180
+def test_the_pack_holds_the_26_and_the_200_new_themes_of_a0_to_c1_in_map_order():
+    assert len(PACK) == 226 and len(NEW) == 200
     assert set(PACK) - set(NEW) == ONLY_26
-    assert {PACK[theme_id].level for theme_id in NEW} == {Level.A0, Level.A1, Level.A2, Level.B1, Level.B2}
+    assert {PACK[theme_id].level for theme_id in NEW} == {Level.A0, Level.A1, Level.A2, Level.B1, Level.B2, Level.C1}
     assert list(PACK) == [t.id for t in sorted(PACK.values(), key=lambda t: (t.level, t.order))]
     for theme_id, info in FIXTURE_INFO.items():
         assert PACK[theme_id].level == info.theme.level, theme_id  # a stored theme never changes its level
@@ -379,7 +379,7 @@ def test_the_command_lists_every_theme_in_map_order_marked_live_or_not():
     assert lines[1].split()[:4] == ["a0-pronouns-it", "A0", "2", "live"]  # gone live with its first stock
     assert lines[154].split()[:4] == ["b1-negative-prefixes", "B1", "155", "live"]  # the last new theme of B1
     assert lines[201].split()[:4] == ["b2-adjective-suffixes", "B2", "202", "live"]  # the last new theme of B2
-    assert set(marks.values()) == {"live"}  # every theme of the pack has its stock
+    assert lines[203].split()[:4] == ["c1-only-inversion", "C1", "204", "not-live"]  # the first new theme of C1
 
 
 def test_the_pack_data_is_read_relative_to_the_module():
