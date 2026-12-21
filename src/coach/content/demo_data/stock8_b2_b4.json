@@ -56,11 +56,11 @@
      "en": "After the noun, stayed sounds as if something is done to the patient. But the patient does the staying: staying."
     },
     {
-     "text": "who staying",
+     "text": "stays",
      "right": false,
-     "tag": "continuous-no-be",
-     "ru": "В who staying пропущен is: who is staying. Или убери who и оставь staying.",
-     "en": "Who staying is missing is: who is staying. Or drop who and keep staying alone."
+     "tag": "finite-verb-for-participle",
+     "ru": "С stays в предложении два сказуемых, stays и can ask, а who нет. Нужно staying или who stays.",
+     "en": "With stays, the sentence has two main verbs, stays and can ask, and no who. Use staying, or who stays."
     },
     {
      "text": "staying",
@@ -68,13 +68,6 @@
      "tag": null,
      "ru": "Пациент сам остаётся на ночь, поэтому после patient стоит форма на -ing: any patient staying overnight.",
      "en": "The patient is the one who stays, so the -ing form follows the noun: any patient staying overnight."
-    },
-    {
-     "text": "stays",
-     "right": false,
-     "tag": "finite-verb-for-participle",
-     "ru": "С stays в предложении два сказуемых, stays и can ask, а who нет. Нужно staying или who stays.",
-     "en": "With stays, the sentence has two main verbs, stays and can ask, and no who. Use staying, or who stays."
     }
    ],
    "translation_ru": null,
@@ -107,7 +100,7 @@
      "right": false,
      "tag": "continuous-no-be",
      "ru": "В who crying не хватает was: the baby who was crying. Без who достаточно crying.",
-     "en": "Who crying is missing was: the baby who was crying. Without who, crying alone is right."
+     "en": "After who, the verb is not complete: the baby who was crying. Without who, crying alone is right."
     }
    ],
    "translation_ru": null,
@@ -122,6 +115,13 @@
    "full": "Everyone working from home will get a new laptop in March.",
    "options": [
     {
+     "text": "working",
+     "right": true,
+     "tag": null,
+     "ru": "Эти люди сами работают из дома, поэтому после everyone форма на -ing: everyone working from home.",
+     "en": "These people do the work themselves, so the -ing form follows everyone: everyone working from home."
+    },
+    {
      "text": "worked",
      "right": false,
      "tag": "past-participle-for-ing",
@@ -134,20 +134,6 @@
      "tag": "finite-verb-for-participle",
      "ru": "Без who глагол works стоит вторым сказуемым рядом с will get. После everyone нужно working или who works.",
      "en": "Without who, works is a second main verb next to will get. After everyone, use working, or who works."
-    },
-    {
-     "text": "who working",
-     "right": false,
-     "tag": "continuous-no-be",
-     "ru": "После who пропущен is: everyone who is working from home. Или без who: everyone working.",
-     "en": "After who, is is missing: everyone who is working from home. Or drop who: everyone working."
-    },
-    {
-     "text": "working",
-     "right": true,
-     "tag": null,
-     "ru": "Эти люди сами работают из дома, поэтому после everyone форма на -ing: everyone working from home.",
-     "en": "These people do the work themselves, so the -ing form follows everyone: everyone working from home."
     }
    ],
    "translation_ru": null,
@@ -173,7 +159,7 @@
      "right": false,
      "tag": "continuous-no-be",
      "ru": "В who living нет are: people who are living near the office (или who live). Без who хватает living.",
-     "en": "Who living is missing are: people who are living near the office, or who live there. Without who, living is enough."
+     "en": "After who, the verb is not complete: people who are living near the office, or who live there. Without who, living is enough."
     },
     {
      "text": "living",
@@ -206,7 +192,7 @@
      "right": false,
      "tag": "continuous-no-be",
      "ru": "Who arriving без are: guests who are arriving (или who arrive). Без who достаточно arriving.",
-     "en": "Who arriving is missing are: guests who are arriving, or who arrive. Without who, arriving alone works."
+     "en": "After who, the verb is not complete: guests who are arriving, or who arrive. Without who, arriving alone works."
     },
     {
      "text": "arrived",
@@ -247,6 +233,13 @@
      "tag": "passive-no-be",
      "ru": "После which пассиву нужен were: which were written. Без which хватает written.",
      "en": "After which, the passive needs were: which were written. Without which, written alone is right."
+    },
+    {
+     "text": "which were writing",
+     "right": false,
+     "tag": "object-first-active",
+     "ru": "Which were writing — действительный залог: выходит, что письма сами писали. Нужен пассив which were written или просто written.",
+     "en": "Which were writing is active: it says the letters were doing the writing. You need the passive, which were written, or just written."
     }
    ],
    "translation_ru": null,
@@ -313,6 +306,13 @@
      "tag": null,
      "ru": "Телефоны не покупают сами, их покупают люди. Действие над существительным, поэтому третья форма: phones bought abroad.",
      "en": "Phones don't do the buying: people buy them. For an action done to the noun, use the third form: phones bought abroad."
+    },
+    {
+     "text": "which were buying",
+     "right": false,
+     "tag": "object-first-active",
+     "ru": "В which were buying глагол в действительном залоге, будто телефоны сами покупали. Нужно which were bought или просто bought.",
+     "en": "Which were buying is active, as if the phones did the buying. You need the passive, which were bought, or just bought."
     }
    ],
    "translation_ru": null,
@@ -360,13 +360,6 @@
    "full": "The map chosen for tonight's final is the one we lost on last week.",
    "options": [
     {
-     "text": "chosen",
-     "right": true,
-     "tag": null,
-     "ru": "Карта сама ничего не выбирает, её выбрали. Поэтому после map третья форма: the map chosen for tonight's final.",
-     "en": "The map doesn't choose: someone chose it. So the third form follows the noun: the map chosen for tonight's final."
-    },
-    {
      "text": "which chosen",
      "right": false,
      "tag": "passive-no-be",
@@ -379,6 +372,20 @@
      "tag": "ing-for-past-participle",
      "ru": "Choosing звучит так, будто карта сама выбирает. С ней действие сделали, нужно chosen.",
      "en": "Choosing makes the map the one that chooses. It was chosen, so use chosen."
+    },
+    {
+     "text": "which was choosing",
+     "right": false,
+     "tag": "object-first-active",
+     "ru": "Which was choosing — активная форма: карта будто сама выбирала. Нужен пассив which was chosen или просто chosen.",
+     "en": "Which was choosing is active: it makes the map the one choosing. You need the passive, which was chosen, or just chosen."
+    },
+    {
+     "text": "chosen",
+     "right": true,
+     "tag": null,
+     "ru": "Карта сама ничего не выбирает, её выбрали. Поэтому после map третья форма: the map chosen for tonight's final.",
+     "en": "The map doesn't choose: someone chose it. So the third form follows the noun: the map chosen for tonight's final."
     }
    ],
    "translation_ru": null,
@@ -397,7 +404,7 @@
      "right": false,
      "tag": "passive-no-be",
      "ru": "После which пропущен was: which was built. Без which просто built.",
-     "en": "Which built is missing was: which was built. Without which, built alone is right."
+     "en": "After which, the passive is not complete: which was built. Without which, built alone is right."
     },
     {
      "text": "building",
@@ -470,7 +477,7 @@
      "right": false,
      "tag": "continuous-no-be",
      "ru": "В who playing нет is: the guy who is playing. Без who хватает playing.",
-     "en": "Who playing is missing is: the guy who is playing. Without who, playing alone is right."
+     "en": "After who, the verb is not complete: the guy who is playing. Without who, playing alone is right."
     },
     {
      "text": "The guy playing mid with us tonight streams every Sunday.",
@@ -510,7 +517,7 @@
      "right": false,
      "tag": "continuous-no-be",
      "ru": "После who не хватает is: everyone who is going. Или убери who: everyone going.",
-     "en": "After who, is is missing: everyone who is going. Or drop who: everyone going."
+     "en": "After who, the verb is not complete: everyone who is going. Or drop who: everyone going."
     }
    ],
    "translation_ru": null,
@@ -529,7 +536,7 @@
      "right": false,
      "tag": "continuous-no-be",
      "ru": "В who arriving нет is: who is arriving (или who arrives). Без who просто arriving.",
-     "en": "Who arriving is missing is: who is arriving, or who arrives. Without who, arriving alone."
+     "en": "After who, the verb is not complete: who is arriving, or who arrives. Without who, arriving alone is right."
     },
     {
      "text": "Any candidate arrived early can wait in the lobby.",
@@ -623,7 +630,7 @@
      "right": false,
      "tag": "continuous-no-be",
      "ru": "После who пропущен is: the girl who is joining us. Без who просто joining.",
-     "en": "After who, is is missing: the girl who is joining us. Without who, joining alone."
+     "en": "After who, the verb is not complete: the girl who is joining us. Without who, joining alone."
     }
    ],
    "translation_ru": null,
@@ -711,11 +718,11 @@
    "full": "The parcel sent on Monday still hasn't arrived.",
    "options": [
     {
-     "text": "The parcel which sent on Monday still hasn't arrived.",
+     "text": "The parcel which was sending on Monday still hasn't arrived.",
      "right": false,
-     "tag": "passive-no-be",
-     "ru": "После which пассиву нужен was: which was sent. Без which просто sent.",
-     "en": "After which, the passive needs was: which was sent. Without which, sent alone."
+     "tag": "object-first-active",
+     "ru": "Which was sending — действительный залог, будто посылка сама что-то отправляла. Нужен пассив which was sent или просто sent.",
+     "en": "Which was sending is active, as if the parcel was sending something. You need the passive, which was sent, or just sent."
     },
     {
      "text": "The sent on Monday parcel still hasn't arrived.",
@@ -751,11 +758,11 @@
      "en": "Throwing out would make the chairs the ones doing it. They were thrown out, so: thrown out."
     },
     {
-     "text": "They're chairs which thrown out by our neighbours. Dad fixed them up.",
+     "text": "They're chairs which were throwing out by our neighbours. Dad fixed them up.",
      "right": false,
-     "tag": "passive-no-be",
-     "ru": "После which пропущен were: which were thrown out. Без which просто thrown out.",
-     "en": "After which, were is missing: which were thrown out. Without which, thrown out alone."
+     "tag": "object-first-active",
+     "ru": "Which were throwing out — действительный залог: стулья будто сами что-то выбрасывали. Нужно which were thrown out или просто thrown out.",
+     "en": "Which were throwing out is active, as if the chairs were throwing something out. You need which were thrown out, or just thrown out."
     },
     {
      "text": "They're chairs thrown out by our neighbours. Dad fixed them up.",
@@ -784,13 +791,6 @@
    "full": "Only the ones taken at the beach. Where are the rest?",
    "options": [
     {
-     "text": "Only the ones taken at the beach. Where are the rest?",
-     "right": true,
-     "tag": null,
-     "ru": "Фото сделали, действие над ними, поэтому после ones третья форма: the ones taken at the beach.",
-     "en": "Someone took the photos: the action is done to them. So the third form follows ones: the ones taken at the beach."
-    },
-    {
      "text": "Only the taken at the beach ones. Where are the rest?",
      "right": false,
      "tag": "participle-before-noun",
@@ -803,6 +803,20 @@
      "tag": "ing-for-past-participle",
      "ru": "Taking значило бы, что фото сами что-то снимают. Их сняли, поэтому taken.",
      "en": "Taking would make the photos the ones taking pictures. They were taken, so: taken."
+    },
+    {
+     "text": "Only the ones which were taking at the beach. Where are the rest?",
+     "right": false,
+     "tag": "object-first-active",
+     "ru": "Which were taking — действительный залог, будто фото сами снимали. Нужен пассив which were taken или просто taken.",
+     "en": "Which were taking is active, as if the photos were taking pictures. You need the passive, which were taken, or just taken."
+    },
+    {
+     "text": "Only the ones taken at the beach. Where are the rest?",
+     "right": true,
+     "tag": null,
+     "ru": "Фото сделали, действие над ними, поэтому после ones третья форма: the ones taken at the beach.",
+     "en": "Someone took the photos: the action is done to them. So the third form follows ones: the ones taken at the beach."
     }
    ],
    "translation_ru": null,
@@ -940,8 +954,8 @@
      "text": "go",
      "right": true,
      "tag": null,
-     "ru": "Wherever + обычный глагол в настоящем: wherever we go. Will стоит только в другой части: Dad will find.",
-     "en": "Wherever takes a plain present verb: wherever we go. Will stands only in the other part: Dad will find."
+     "ru": "О будущем после wherever стоит обычный глагол в настоящем: wherever we go. Will стоит только в другой части: Dad will find.",
+     "en": "For the future, wherever takes a plain present verb: wherever we go. Will stands only in the other part: Dad will find."
     }
    ],
    "translation_ru": null,
@@ -1178,8 +1192,8 @@
      "text": "however I wait long",
      "right": false,
      "tag": "however-adjective-split",
-     "ru": "«Сколько ни жду» тянет long в конец, но в английском however и long стоят рядом: however long I wait.",
-     "en": "Russian «сколько ни жду» pulls long to the end, but in English however and long stay together: however long I wait."
+     "ru": "Long оторвано от however и стоит после глагола. В английском они идут вместе: however long I wait.",
+     "en": "Long is cut off from however and put after the verb. In English they stay together: however long I wait."
     },
     {
      "text": "however long I wait",
@@ -1227,32 +1241,32 @@
   },
   {
    "theme": "b2-whatever-however",
-   "kind": "fill_gap",
+   "kind": "pick_reply",
    "interest": "lol",
    "contrast": false,
-   "sentence": "I always play one more ranked game, ___.",
-   "full": "I always play one more ranked game, however late it is.",
+   "sentence": "It's almost two in the morning. Are you starting another ranked game?",
+   "full": "Yep. I always play one more, however late it is.",
    "options": [
     {
-     "text": "however it is late",
-     "right": false,
-     "tag": "however-adjective-split",
-     "ru": "В английском however и late не разрывают: however late it is.",
-     "en": "In English, however and late are not split: however late it is."
-    },
-    {
-     "text": "whatever late it is",
+     "text": "Yep. I always play one more, whatever late it is.",
      "right": false,
      "tag": "whatever-for-however",
-     "ru": "«Как бы поздно ни было» это however late. После whatever не ставят late.",
-     "en": "«Как бы поздно ни было» is however late. Whatever cannot take late after it."
+     "ru": "«Как бы поздно ни было» это however late. Whatever здесь перед late не ставят.",
+     "en": "«Как бы поздно ни было» is however late. Here whatever cannot stand before late."
     },
     {
-     "text": "however late it is",
+     "text": "Yep. I always play one more, however late it would be.",
+     "right": false,
+     "tag": "would-after-ever",
+     "ru": "Would здесь копирует «бы». Речь о том, что бывает всегда (I always play), поэтому просто it is.",
+     "en": "Would copies the Russian «бы». This is about what always happens (I always play), so just it is."
+    },
+    {
+     "text": "Yep. I always play one more, however late it is.",
      "right": true,
      "tag": null,
-     "ru": "Late идёт сразу после however, потом it is: however late it is.",
-     "en": "Late goes straight after however, then it is: however late it is."
+     "ru": "Late идёт сразу после however, потом it is: however late it is. Глагол обычный: речь о том, что бывает всегда.",
+     "en": "Late goes straight after however, then it is: however late it is. The verb is plain: this is what always happens."
     }
    ],
    "translation_ru": null,
@@ -1270,8 +1284,8 @@
      "text": "On Saturdays we can't get up before nine, no matter how we try hard.",
      "right": false,
      "tag": "however-adjective-split",
-     "ru": "«Как ни стараемся» тянет hard в конец, но после no matter how наречие идёт сразу: no matter how hard we try.",
-     "en": "Russian pulls hard to the end, but after no matter how the adverb comes straight away: no matter how hard we try."
+     "ru": "Hard оторвано от how и стоит после глагола, как в try hard. После no matter how наречие идёт сразу: no matter how hard we try.",
+     "en": "Hard is cut off from how and put after the verb, as in try hard. After no matter how, the adverb comes straight away: no matter how hard we try."
     },
     {
      "text": "On Saturdays we can't get up before nine, no matter how hard we try.",
@@ -1515,8 +1529,8 @@
      "text": "Whatever you choose, you'll look amazing.",
      "right": true,
      "tag": null,
-     "ru": "Whatever + обычный глагол в настоящем: whatever you choose. «Бы» и «ни» не переводят.",
-     "en": "Whatever takes a plain present verb: whatever you choose. The Russian «бы» and «ни» are not translated."
+     "ru": "О будущем после whatever стоит обычный глагол в настоящем: whatever you choose. «Бы» и «ни» не переводят.",
+     "en": "For the future, whatever takes a plain present verb: whatever you choose. The Russian «бы» and «ни» are not translated."
     }
    ],
    "translation_ru": null,
@@ -1593,29 +1607,36 @@
    "kind": "pick_reply",
    "interest": "tech",
    "contrast": false,
-   "sentence": "I'm moving to the new office on Monday. Is the Wi-Fi better there?",
-   "full": "Not really. Wherever you sit, the signal will be weak.",
+   "sentence": "Oleg is moving to the new office on Monday. Is the Wi-Fi better there?",
+   "full": "Not really. Wherever he sits, the signal will be weak.",
    "options": [
     {
-     "text": "Not really. Wherever you sit, the signal will be weak.",
+     "text": "Not really. Wherever he sits, the signal will be weak.",
      "right": true,
      "tag": null,
-     "ru": "О будущем после wherever ставят настоящее время: wherever you sit, а will стоит в другой части.",
-     "en": "For the future, wherever takes the present: wherever you sit. Will goes in the other part."
+     "ru": "О будущем после wherever ставят настоящее время, а после he глагол с -s: wherever he sits. Will стоит в другой части.",
+     "en": "For the future, wherever takes the present, with -s after he: wherever he sits. Will goes in the other part."
     },
     {
-     "text": "Not really. Wherever you would sit, the signal will be weak.",
+     "text": "Not really. Wherever he would sit, the signal will be weak.",
      "right": false,
      "tag": "would-after-ever",
-     "ru": "Would пришло из русского «бы». Вторая часть о будущем (will be), поэтому просто you sit.",
-     "en": "Would comes from the Russian «бы». The other part is about the future (will be), so just you sit."
+     "ru": "Would пришло из русского «бы». Вторая часть о будущем (will be), поэтому просто he sits.",
+     "en": "Would comes from the Russian «бы». The other part is about the future (will be), so just he sits."
     },
     {
-     "text": "Not really. Wherever you will sit, the signal will be weak.",
+     "text": "Not really. Wherever he will sit, the signal will be weak.",
      "right": false,
      "tag": "will-after-when",
-     "ru": "Как после when, после wherever о будущем will не ставят: wherever you sit.",
-     "en": "As after when, wherever takes no will for the future: wherever you sit."
+     "ru": "Как после when, после wherever о будущем will не ставят: wherever he sits.",
+     "en": "As after when, wherever takes no will for the future: wherever he sits."
+    },
+    {
+     "text": "Not really. Wherever he sit, the signal will be weak.",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "После he глагол нужен с -s: wherever he sits.",
+     "en": "After he, the verb needs -s: wherever he sits."
     }
    ],
    "translation_ru": null,
