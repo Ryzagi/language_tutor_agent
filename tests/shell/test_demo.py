@@ -744,6 +744,8 @@ GONE_LIVE: tuple[str, ...] = (
     "c2-articles-proper-names",
     "c2-inversion-so-such",
     "c2-inversion-as-than",
+    "c2-passive-prepositional",
+    "c2-nouns-in-s",
 )
 
 
