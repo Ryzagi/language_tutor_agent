@@ -35,10 +35,10 @@
   },
   {
    "theme": "b2-linkers-formal",
-   "kind": "pick_reply",
+   "kind": "pick_sentence",
    "interest": "tech",
    "contrast": false,
-   "sentence": "Can your team finish the app by Friday? The client is asking.",
+   "sentence": "Как написать клиенту в письме: «Сроки сжатые. Однако мы справимся»?",
    "full": "The deadline is tight. However, we can do it.",
    "options": [
     {
@@ -52,15 +52,22 @@
      "text": "Although the deadline is tight, however we can do it.",
      "right": false,
      "tag": "although-with-however",
-     "ru": "Although уже связывает две части, и however во второй лишнее. По-русски «хотя…, однако», а по-английски хватает одного слова.",
-     "en": "Although already joins the two parts, so however is extra. Russian says «хотя…, однако», but English needs only one of them."
+     "ru": "Although уже связывает две части, и however во второй лишнее: здесь одно противопоставление, и связка нужна одна.",
+     "en": "Although already joins the two parts, so however is extra: in this sentence one contrast needs one linker."
     },
     {
      "text": "The deadline is tight. However, we can do it.",
      "right": true,
      "tag": null,
-     "ru": "However начинает второе предложение, и после него стоит запятая: срок жёсткий, однако мы успеем.",
+     "ru": "However начинает второе предложение, и после него стоит запятая: сроки сжатые, однако мы справимся.",
      "en": "However starts the second sentence, with a comma after it: the deadline is tight, but we can do it."
+    },
+    {
+     "text": "The deadline is tight. Despite of this, we can do it.",
+     "right": false,
+     "tag": "despite-of",
+     "ru": "Despite стоит без of: Despite this, we can do it. Of бывает только в in spite of.",
+     "en": "Despite takes no of: Despite this, we can do it. Of belongs only to in spite of."
     }
    ],
    "translation_ru": null,
@@ -158,7 +165,7 @@
      "text": "The course isn't expensive. On the other hand, there are only two classes a week.",
      "right": true,
      "tag": null,
-     "ru": "On the other hand («с другой стороны») начинает второе предложение и ставит минус курса против его плюса.",
+     "ru": "On the other hand («с другой стороны») начинает второе предложение и противопоставляет минус курса его плюсу.",
      "en": "On the other hand starts the second sentence and weighs a minus of the course against its plus."
     },
     {
@@ -226,13 +233,6 @@
      "tag": "from-for-on-other-hand",
      "ru": "From the other hand: «с» перевели как from. Устойчивое выражение: on the other hand.",
      "en": "From the other hand copies the Russian «с». The fixed phrase is on the other hand."
-    },
-    {
-     "text": "It's quite small, however the collection is amazing.",
-     "right": false,
-     "tag": "linker-as-conjunction",
-     "ru": "However после запятой не присоединяет вторую часть. Перед ним нужна точка, а после него запятая.",
-     "en": "After a comma, however cannot add the second part. It needs a full stop before it and a comma after it."
     },
     {
      "text": "It's quite small. However, the collection is amazing.",
@@ -377,15 +377,8 @@
      "text": "Although I haven't worked in sales, however I learn new things very quickly.",
      "right": false,
      "tag": "although-with-however",
-     "ru": "Although и however вместе не ставят: это «хотя…, однако». Оставь одно: Although I haven't worked in sales, I learn ...",
-     "en": "Although and however do not go together: that is «хотя…, однако». Keep one: Although I haven't worked in sales, I learn ..."
-    },
-    {
-     "text": "I haven't worked in sales, however I learn new things very quickly.",
-     "right": false,
-     "tag": "linker-as-conjunction",
-     "ru": "В письме however после запятой не ставят как but. Нужна точка перед However и запятая после него.",
-     "en": "In writing, however after a comma does not work like but. Put a full stop before However and a comma after it."
+     "ru": "Although уже связывает две части, и however во второй лишнее: здесь одно противопоставление, и связка нужна одна. Оставь although: Although I haven't worked in sales, I learn ...",
+     "en": "Although already joins the two parts, so however is extra: one contrast needs one linker here. Keep although: Although I haven't worked in sales, I learn ..."
     }
    ],
    "translation_ru": null,
@@ -443,7 +436,7 @@
      "text": "however",
      "right": false,
      "tag": "linker-as-conjunction",
-     "ru": "However после запятой не сравнивает две части, как whereas. Его ставят в начале нового предложения: ... by card. However, older ones ...",
+     "ru": "После запятой however не соединяет две части, как whereas. Его ставят в начале нового предложения: ... by card. However, older ones ...",
      "en": "After a comma, however cannot join two parts the way whereas does. It starts a new sentence: ... by card. However, older ones ..."
     },
     {
@@ -509,7 +502,7 @@
      "text": "On the other hand",
      "right": true,
      "tag": null,
-     "ru": "On the other hand: «с другой стороны». Минус роли ставят против её плюса.",
+     "ru": "On the other hand: «с другой стороны». Минус роли противопоставляют её плюсу.",
      "en": "On the other hand sets a minus of the role against its plus."
     },
     {
@@ -598,10 +591,10 @@
   },
   {
    "theme": "b2-linkers-formal",
-   "kind": "pick_reply",
+   "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Which internet plan should we get for the office?",
+   "sentence": "Как написать в письме директору: «Базовый тариф дешевле, тогда как бизнес-тариф включает поддержку»?",
    "full": "The basic plan is cheaper, whereas the business one includes support.",
    "options": [
     {
@@ -678,18 +671,18 @@
   },
   {
    "theme": "b2-linkers-formal",
-   "kind": "pick_reply",
+   "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Thank you for organising the school fair. How did it go in the end?",
+   "sentence": "Как написать в отчёте о школьной ярмарке: «Весь день шёл дождь. Тем не менее пришли почти все»?",
    "full": "It rained all day. Nevertheless, almost everyone came.",
    "options": [
     {
-     "text": "It rained all day, however almost everyone came.",
+     "text": "It rained all day. Despite of this, almost everyone came.",
      "right": false,
-     "tag": "linker-as-conjunction",
-     "ru": "However после запятой не работает как but. Его ставят в начале нового предложения, с запятой после него.",
-     "en": "After a comma, however does not work like but. It starts a new sentence, with a comma after it."
+     "tag": "despite-of",
+     "ru": "Despite стоит без of: Despite this, almost everyone came. Of есть только в in spite of.",
+     "en": "Despite takes no of: Despite this, almost everyone came. Only in spite of has of."
     },
     {
      "text": "It rained all day. Nevertheless, almost everyone came.",
@@ -770,6 +763,13 @@
      "tag": null,
      "ru": "Nevertheless («тем не менее») начинает второе предложение и отделяется запятой: отстали, но всё равно выиграли.",
      "en": "Nevertheless opens the second sentence and takes a comma: we fell behind, but we still won."
+    },
+    {
+     "text": "Our bot lane fell behind early. Despite of this, we won the game.",
+     "right": false,
+     "tag": "despite-of",
+     "ru": "Of после despite не ставят: despite this, «несмотря на это». Of нужен только в in spite of.",
+     "en": "Today despite takes no of: despite this. Of goes only in in spite of."
     }
    ],
    "translation_ru": null,
@@ -783,13 +783,6 @@
    "sentence": "Is the game free? I'm thinking of trying it.",
    "full": "The game itself is free. However, skins cost real money.",
    "options": [
-    {
-     "text": "The game itself is free, however skins cost real money.",
-     "right": false,
-     "tag": "linker-as-conjunction",
-     "ru": "However после запятой не присоединяет вторую часть, как but. Нужна точка перед ним и запятая после.",
-     "en": "After a comma, however does not add a second part like but. Put a full stop before it and a comma after it."
-    },
     {
      "text": "The game itself is free. However, skins cost real money.",
      "right": true,
@@ -808,8 +801,8 @@
      "text": "Although the game itself is free, however skins cost real money.",
      "right": false,
      "tag": "although-with-however",
-     "ru": "Although уже связывает две части, и however во второй лишнее: «хотя…, однако» по-английски не говорят.",
-     "en": "Although already links the two parts, so however is extra. English does not say «хотя…, однако»: keep one word."
+     "ru": "Although уже связывает две части, и however во второй лишнее: на одно противопоставление здесь нужна одна связка.",
+     "en": "Although already links the two parts, so however is extra: one contrast needs one linker here."
     }
    ],
    "translation_ru": null,
@@ -820,29 +813,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как написать в письме коллегам: «Анны в понедельник не будет. Поэтому мы перенесли встречу на вторник»?",
-   "full": "Anna is away on Monday. Therefore, we have moved the meeting to Tuesday.",
+   "sentence": "Как написать в письме коллегам: «Анны в понедельник не будет. Однако встреча состоится»?",
+   "full": "Anna is away on Monday. However, the meeting will go ahead.",
    "options": [
     {
-     "text": "Anna is away on Monday, as a result we have moved the meeting to Tuesday.",
+     "text": "Anna is away on Monday, however the meeting will go ahead.",
      "right": false,
      "tag": "linker-as-conjunction",
-     "ru": "As a result не союз: после запятой оно не присоединяет вторую часть. Нужна точка перед ним или so.",
-     "en": "As a result is not a conjunction: after a comma it cannot add a second part. Use a full stop before it, or so."
+     "ru": "В письме however после запятой вторую часть не присоединяет. Перед However нужна точка, а после него запятая.",
+     "en": "In a letter, however after a comma cannot add the second part. Put a full stop before However and a comma after it."
     },
     {
-     "text": "Anna is away on Monday, therefore we have moved the meeting to Tuesday.",
+     "text": "Anna is away on Monday. Despite of this, the meeting will go ahead.",
      "right": false,
-     "tag": "linker-as-conjunction",
-     "ru": "Therefore после запятой вторую часть не присоединяет, хотя по-русски пишут «, поэтому». Нужна точка перед ним.",
-     "en": "After a comma, therefore cannot add a second part, though Russian writes «, поэтому». It needs a full stop before it."
+     "tag": "despite-of",
+     "ru": "После despite предлог of не нужен: despite this. Of бывает только в in spite of.",
+     "en": "Despite needs no of: despite this. Of belongs to in spite of only."
     },
     {
-     "text": "Anna is away on Monday. Therefore, we have moved the meeting to Tuesday.",
+     "text": "Anna is away on Monday. However, the meeting will go ahead.",
      "right": true,
      "tag": null,
-     "ru": "Therefore («поэтому») начинает второе предложение, а после него стоит запятая.",
-     "en": "Therefore starts the second sentence, with a comma after it: Anna is away, so the meeting has moved."
+     "ru": "However («однако») начинает второе предложение, после него запятая: Анны не будет, но встреча состоится.",
+     "en": "However starts the second sentence and takes a comma: Anna is away, but the meeting will go ahead."
     }
    ],
    "translation_ru": null,
@@ -1251,8 +1244,8 @@
      "text": "the harder",
      "right": true,
      "tag": null,
-     "ru": "Hard короткое: harder. Вторая часть начинается с the, как the later в первой.",
-     "en": "Hard is short, so its comparative is harder. The second part starts with the, like the later in the first."
+     "ru": "Hard односложное: harder. Вторая часть начинается с the, как the later в первой.",
+     "en": "Hard has one syllable, so its comparative is harder. The second part starts with the, like the later in the first."
     },
     {
      "text": "the hardest",
@@ -1338,8 +1331,8 @@
      "text": "the more long",
      "right": false,
      "tag": "more-with-short-adj",
-     "ru": "Long короткое и берёт -er: longer. More long не говорят: the longer.",
-     "en": "Long is short and takes -er: longer. So it is the longer, not the more long."
+     "ru": "Long односложное прилагательное и берёт -er: longer. More long не говорят: the longer.",
+     "en": "Long has one syllable, so it takes -er: longer. So it is the longer, not the more long."
     },
     {
      "text": "the longest",
@@ -1365,28 +1358,28 @@
    "interest": "marvel_rivals",
    "contrast": true,
    "sentence": "We keep losing team fights. What are we doing wrong?",
-   "full": "Talk more. The more organised the team is, the easier the fights are.",
+   "full": "Talk more. The more information everyone has, the easier the fights are.",
    "options": [
     {
-     "text": "Talk more. The more organised the team is, the easier the fights are.",
+     "text": "Talk more. The more information everyone has, the easier the fights are.",
      "right": true,
      "tag": null,
-     "ru": "Organised стоит сразу после the more, и обе части начинаются с the: the more organised ..., the easier ...",
-     "en": "Organised comes right after the more, and both parts start with the: the more organised ..., the easier ..."
+     "ru": "Information стоит сразу после the more: «чем больше информации». Обе части начинаются с the: the more information ..., the easier ...",
+     "en": "Information comes right after the more, and both parts start with the: the more information ..., the easier ..."
     },
     {
-     "text": "Talk more. The more organised the team is, the easiest the fights are.",
+     "text": "Talk more. The more information everyone has, the easiest the fights are.",
      "right": false,
      "tag": "superlative-for-comparative",
-     "ru": "The easiest значит «легче всего», это превосходная степень. Здесь бои легче, когда команда собраннее: нужно the easier.",
-     "en": "The easiest is the superlative. Here the fights get easier as the team gets more organised, so you need the easier."
+     "ru": "The easiest значит «легче всего», это превосходная степень. Здесь бои становятся легче, когда информации больше: нужно the easier.",
+     "en": "The easiest is the superlative. Here the fights get easier as the information grows, so you need the comparative: the easier."
     },
     {
-     "text": "Talk more. The more the team is organised, the easier the fights are.",
+     "text": "Talk more. The more everyone has information, the easier the fights are.",
      "right": false,
      "tag": "the-more-split",
-     "ru": "Organised не оставляют после is: оно стоит сразу после the more. The more organised the team is.",
-     "en": "Organised does not stay after is: it goes right after the more. The more organised the team is."
+     "ru": "Information не оставляют после has: существительное стоит сразу после the more. The more information everyone has.",
+     "en": "Information does not stay after has: the noun goes right after the more. The more information everyone has."
     }
    ],
    "translation_ru": null,
