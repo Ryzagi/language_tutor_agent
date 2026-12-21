@@ -5148,6 +5148,16 @@
       "wrong": "We beated them 3-0 last night.",
       "right": "We beat them 3-0 last night.",
       "from_russian": null
+     },
+     {
+      "tag": "pp-past-time",
+      "family": "tense",
+      "owner": "b1-perfect-or-past",
+      "what_ru": "Ставит has missed рядом с законченным прошлым временем: has missed the bus yesterday.",
+      "what_en": "Uses has or have missed beside a finished past time (has missed the bus yesterday).",
+      "wrong": "Our tester has missed the 8:10 bus yesterday, so she joined the call from home.",
+      "right": "Our tester missed the 8:10 bus yesterday, so she joined the call from home.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -5183,7 +5193,8 @@
     "remember-for-remind only with a person after it + to + a verb, + of or about, or + that (remember me to call, remembers me of): Remember me? and Remember me to your parents. are right, so never remember + me + to + a person.",
     "verb-no-preposition only as remind + a person + a noun (reminds me my childhood); remind me that ... and remind me to ... take no of.",
     "win-for-beat only with a team, a player or a person as the object (won them, won Spain, won my brother at chess); win the match, win 3-0, win against them and won them over are right. In games beat the game, the level or the boss is right: never offer beat as a wrong option there.",
-    "lose-for-miss only with a train, a bus, a plane or a flight, or the start of a film or a match: lose a chance (both_fine), lose a match, lose the way, lose time and lose someone in a crowd are right.",
+    "lose-for-miss only with a train, a bus, a plane or a flight, or the start of a film (never the start of a match or a race the speaker takes part in: I didn't lose the start. can mean I did not start badly): lose a chance (both_fine), lose a match, lose the way, lose time and lose someone in a crowd are right.",
+    "pp-past-time (b1-perfect-or-past's tag, new here) only in miss sentences about the past with a finished time in the same clause (yesterday, last night, this morning when it is over): Our tester ___ the 8:10 bus yesterday.: missed / lost / has missed. It is longer than the key, so use it in two miss gaps and one whole sentence: there the key is not the longest option.",
     "no-third-s never on beat, whose present and past look alike (My sister always beat me at chess. is a right past): use it with remind and miss only, after he, she or a singular noun in a present statement. past-form only as beated.",
     "The learner knows teach or learn and lend or borrow (a2-teach-learn-lend-borrow) and remember to do or doing (b2-gerund-infinitive-meaning): never remind + -ing in an option. An explanation never says win cannot take a person at all (won them over is right) or that lose is only for things (lose a match): say that before a rival English uses beat, and win against."
    ]
@@ -5299,13 +5310,15 @@
    "cautions": [
     "Gaps only on the list slot, with Finally and Lastly as keys, at the start of the last point of a speech, a list of thanks, reasons or tips after First and Then or Second: First, I'd like to thank my coach. Then my team. ___, I'd like to thank my parents.: Finally / At last / In the end. At most five gaps (one set of options); the rest are pick_sentence and pick_reply.",
     "at-last-for-finally and in-the-end-for-finally only in a list or a speech whose points were ordered before (First ..., Second ...): never in a story about the past, where At last we got home. and In the end we took a taxi. are right.",
-    "eventually-for-maybe only where the sentence names a near, fixed time (tonight, tomorrow, on Friday) and says it is not sure (I don't know yet, maybe not): Eventually I'll be late tonight, I don't know yet. Never with the future alone (You'll eventually get used to it. is right) or with an open later time.",
-    "at-last-for-in-the-end only with a bad result after effort inside one event, after but (We played really well, but ___ we lost 2-1.), or a thing done against the speaker's own wish (I didn't want to sell my old car, but ___ I had to.): never after waiting for news or a decision (We waited two hours, and at last the match was cancelled. is right: the wait ended), never with a step that ends a long effort (at last we called a mechanic is right), and never with a result someone hoped for or that brings relief. Never offer finally as wrong there.",
+    "eventually-for-maybe only where the sentence names a near, fixed time (tonight, tomorrow, on Friday) and says it is not sure (I don't know yet, maybe not): Eventually I'll be late tonight, I don't know yet. Never with the future alone (You'll eventually get used to it. is right) or with an open later time. The doubt is the speaker's own (I don't know yet, I'm not sure yet), never a third person's: Eventually Kirill will come, he isn't sure yet. can be the speaker's forecast against Kirill's doubt.",
+    "at-last-for-in-the-end only with a bad result after effort inside one event, after but (We played really well, but ___ we lost 2-1.), or a thing done against the speaker's own wish (I didn't want to sell my old car, but ___ I had to.): never after waiting for news or a decision (We waited two hours, and at last the match was cancelled. is right: the wait ended), never with a step that ends a long effort (at last we called a mechanic is right), and never with a result someone hoped for or that brings relief. Never offer finally as wrong there. Never where the result ends someone's long effort, even the other side's (We held the point, but at last they took it. can be right: they tried for a long time): the bad result comes with nobody shown trying for it (We were way ahead, but in the end we lost.).",
     "actual-for-relevant only as actual for «актуальный» in the sense of up to date, still valid or important now (Is this offer still actual?, a very actual topic); the actual price, the actual reason and in actual fact are right.",
     "eventually-for-maybe, at-last-for-in-the-end and actual-for-relevant are each alone in their slots, so every pick_sentence and pick_reply outside the list slot has two parts, each with its own slip: Is the price on the website still up to date? Maybe I'll buy it tonight, I'm not sure yet. ✓ / Is the price on the website still actual? Maybe I'll buy it tonight, I'm not sure yet. / Is the price on the website still up to date? Eventually I'll buy it tonight, I'm not sure yet. In pick_reply the reply holds both parts (Yes, the time on the website is up to date. Maybe I'll come, I'm not sure yet.).",
     "actually has no honest slip of its own, so it is never a key set against eventually or at last: it stands as right English in the stems of pick_reply and in the untouched part of a sentence (Actually, the concert is tomorrow, not today.), where the truth differs from what was expected. eventually (in the end) and at last (relief) may stand so too. Never offer in fact or really as wrong.",
     "The learner knows first, then, after that and finally (a2-sequencing); at the end (of) and in the end are the theme after next: no at the end in the options.",
-    "An explanation never says eventually is only about the past or that at last never comes before a bad event in a story: say that at last shows relief, so it does not fit a result nobody wanted, and that eventually means «в итоге», never «возможно»."
+    "An explanation never says eventually is only about the past or that at last never comes before a bad event in a story: say that at last shows relief, so it does not fit a result nobody wanted, and that eventually means «в итоге», never «возможно».",
+    "So that nobody can pass by avoiding three words: in three or four exercises the key itself says eventually, for a result that came after a long time (The tickets eventually sold out., We eventually found the hotel.), in the part no option changes; the actual price or the actual reason stands in the shared part of two or three option sets; and in one or two list gaps the key is Last of all (both_fine), so that the key is not the only one-word option of every list gap.",
+    "An explanation's English never sets in the end against at the end (of): that pair is the tested point of a later theme. It says what in the end means here (a result)."
    ]
   },
   {
