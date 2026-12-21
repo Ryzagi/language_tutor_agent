@@ -1,0 +1,1729 @@
+{
+ "exercises": [
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Finally moved in! It's a tiny ___ cosy flat right next to the park.",
+   "full": "Finally moved in! It's a tiny but cosy flat right next to the park.",
+   "options": [
+    {
+     "text": "however",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "Между двумя прилагательными however не ставят, хотя по-русски можно «маленькая, однако уютная». Нужно but: tiny but cosy.",
+     "en": "However does not join two adjectives the way but does, though Russian can say «маленькая, однако уютная». Use but: tiny but cosy."
+    },
+    {
+     "text": "but",
+     "right": true,
+     "tag": null,
+     "ru": "But соединяет два прилагательных: tiny but cosy, «маленькая, но уютная». Запятая здесь не нужна.",
+     "en": "But joins the two adjectives: tiny but cosy. No comma is needed here."
+    },
+    {
+     "text": "nevertheless",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "Nevertheless («тем не менее») не союз, и два прилагательных оно не соединяет. Нужно but: tiny but cosy.",
+     "en": "Nevertheless is not a conjunction, so it cannot join two adjectives. Use but: tiny but cosy."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как написать клиенту в письме: «Сроки сжатые. Однако мы справимся»?",
+   "full": "The deadline is tight. However, we can do it.",
+   "options": [
+    {
+     "text": "The deadline is tight, however we can do it.",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "После запятой however две части не соединяет, как but. Нужна точка или точка с запятой перед ним и запятая после.",
+     "en": "After a comma, however does not join two parts the way but does. Put a full stop or a semicolon before it and a comma after it."
+    },
+    {
+     "text": "Although the deadline is tight, however we can do it.",
+     "right": false,
+     "tag": "although-with-however",
+     "ru": "Although уже связывает две части, и however во второй лишнее: здесь одно противопоставление, и связка нужна одна.",
+     "en": "Although already joins the two parts, so however is extra: in this sentence one contrast needs one linker."
+    },
+    {
+     "text": "The deadline is tight. However, we can do it.",
+     "right": true,
+     "tag": null,
+     "ru": "However начинает второе предложение, и после него стоит запятая: сроки сжатые, однако мы справимся.",
+     "en": "However starts the second sentence, with a comma after it: the deadline is tight, but we can do it."
+    },
+    {
+     "text": "The deadline is tight. Despite of this, we can do it.",
+     "right": false,
+     "tag": "despite-of",
+     "ru": "Despite стоит без of: Despite this, we can do it. Of бывает только в in spite of.",
+     "en": "Despite takes no of: Despite this, we can do it. Of belongs only to in spite of."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "The staff were very friendly, ___ our room was not ready until four o'clock.",
+   "full": "The staff were very friendly, but our room was not ready until four o'clock.",
+   "options": [
+    {
+     "text": "however",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "После запятой however две части не соединяет, как but. Его ставят в начале нового предложения или после точки с запятой, и после него идёт запятая.",
+     "en": "After a comma, however does not join two parts the way but does. It starts a new sentence or follows a semicolon, with a comma after it."
+    },
+    {
+     "text": "on the other hand",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "On the other hand не союз: после запятой оно не присоединяет вторую часть. Здесь нужно but, а on the other hand начинает новое предложение.",
+     "en": "On the other hand is not a conjunction, so it cannot join the second part after a comma. Use but, or start a new sentence with it."
+    },
+    {
+     "text": "but",
+     "right": true,
+     "tag": null,
+     "ru": "But после запятой соединяет две части: персонал был приветлив, но номер был не готов.",
+     "en": "After a comma, but joins the two parts: the staff were friendly, but the room was not ready."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "___ we were having dinner, the lights suddenly went out.",
+   "full": "While we were having dinner, the lights suddenly went out.",
+   "options": [
+    {
+     "text": "Whereas",
+     "right": false,
+     "tag": "whereas-for-while",
+     "ru": "Whereas сравнивает два разных факта («тогда как»). Здесь ничего не сравнивают: свет погас во время ужина, и нужно while.",
+     "en": "Whereas compares two different facts. Nothing is compared here: the lights went out in the middle of dinner, so you need while."
+    },
+    {
+     "text": "While",
+     "right": true,
+     "tag": null,
+     "ru": "While + целая часть: пока мы ужинали, вдруг погас свет. Одно действие шло, а другое его прервало.",
+     "en": "While + a clause: dinner was going on, and the lights went out in the middle of it."
+    },
+    {
+     "text": "During",
+     "right": false,
+     "tag": "during-before-clause",
+     "ru": "During ставят перед существительным: during dinner. Перед целой частью с подлежащим и глаголом нужно while.",
+     "en": "During goes before a noun: during dinner. Before a clause with a subject and a verb, you need while."
+    },
+    {
+     "text": "Meanwhile",
+     "right": false,
+     "tag": "meanwhile-for-while",
+     "ru": "Meanwhile («тем временем») не союз, и часть we were having dinner оно к остальному не присоединяет. Нужно while.",
+     "en": "Meanwhile is not a conjunction, so it cannot join we were having dinner to the rest. You need while."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как написать в отзыве: «Курс недорогой. С другой стороны, занятий всего два в неделю»?",
+   "full": "The course isn't expensive. On the other hand, there are only two classes a week.",
+   "options": [
+    {
+     "text": "The course isn't expensive. On the other side, there are only two classes a week.",
+     "right": false,
+     "tag": "other-side-for-hand",
+     "ru": "«С другой стороны» здесь не про место, поэтому side не подходит. Когда взвешивают плюс и минус, говорят on the other hand.",
+     "en": "This «с другой стороны» is not about a place, so side is wrong. To weigh a plus and a minus, English says on the other hand."
+    },
+    {
+     "text": "The course isn't expensive. On the other hand, there are only two classes a week.",
+     "right": true,
+     "tag": null,
+     "ru": "On the other hand («с другой стороны») начинает второе предложение и противопоставляет минус курса его плюсу.",
+     "en": "On the other hand starts the second sentence and weighs a minus of the course against its plus."
+    },
+    {
+     "text": "The course isn't expensive, on the other hand there are only two classes a week.",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "On the other hand не союз: после запятой вторую часть оно не присоединяет. Нужна точка перед ним и запятая после.",
+     "en": "On the other hand is not a conjunction, so it cannot add a second part after a comma. Use a full stop before it and a comma after it."
+    },
+    {
+     "text": "The course isn't expensive. From the other hand, there are only two classes a week.",
+     "right": false,
+     "tag": "from-for-on-other-hand",
+     "ru": "From: русское «с» перевели по словарю. В этом выражении стоит on: on the other hand.",
+     "en": "From copies the Russian «с». This phrase takes on: on the other hand."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Dr Petrova is ill today, ___ all her appointments have been moved to Thursday.",
+   "full": "Dr Petrova is ill today, so all her appointments have been moved to Thursday.",
+   "options": [
+    {
+     "text": "so",
+     "right": true,
+     "tag": null,
+     "ru": "So после запятой вводит следствие: врач болеет, поэтому приёмы перенесли.",
+     "en": "After a comma, so brings in the result: the doctor is ill, so her appointments have been moved."
+    },
+    {
+     "text": "therefore",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "Therefore после запятой вторую часть не присоединяет, хотя по-русски «, поэтому» можно. Нужно so или точка: ... today. Therefore, all her ...",
+     "en": "After a comma, therefore does not join the second part, though Russian puts «поэтому» there. Use so, or a full stop and Therefore with a comma."
+    },
+    {
+     "text": "as a result",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "As a result («в результате») не союз: после запятой оно не соединяет две части. Нужно so или новое предложение: As a result, all her ...",
+     "en": "As a result is not a conjunction: after a comma it cannot join the two parts. Use so, or start a new sentence with As a result and a comma."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Would you recommend the city museum?",
+   "full": "It's quite small. However, the collection is amazing.",
+   "options": [
+    {
+     "text": "It's quite small. From the other hand, the collection is amazing.",
+     "right": false,
+     "tag": "from-for-on-other-hand",
+     "ru": "From the other hand: «с» перевели как from. Устойчивое выражение: on the other hand.",
+     "en": "From the other hand copies the Russian «с». The fixed phrase is on the other hand."
+    },
+    {
+     "text": "It's quite small. However, the collection is amazing.",
+     "right": true,
+     "tag": null,
+     "ru": "However стоит в начале второго предложения, после него запятая: музей небольшой, однако коллекция чудесная.",
+     "en": "However opens the second sentence and takes a comma: the museum is small, but the collection is amazing."
+    },
+    {
+     "text": "Although it's quite small, however the collection is amazing.",
+     "right": false,
+     "tag": "although-with-however",
+     "ru": "Although уже даёт противопоставление, и however во второй части лишнее: «хотя…, однако» по-английски не говорят. Убери however.",
+     "en": "Although already makes the contrast, so the second part needs no however. English does not copy «хотя…, однако»: drop however."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "The job at the bank pays more. ___, the startup lets me work from home.",
+   "full": "The job at the bank pays more. On the other hand, the startup lets me work from home.",
+   "options": [
+    {
+     "text": "On the other side",
+     "right": false,
+     "tag": "other-side-for-hand",
+     "ru": "On the other side говорят о месте («на другой стороне») или о другой стороне спора. Когда взвешивают два варианта, нужно on the other hand.",
+     "en": "On the other side is about a place or the other side of a debate. To weigh two options, English says on the other hand."
+    },
+    {
+     "text": "From the other hand",
+     "right": false,
+     "tag": "from-for-on-other-hand",
+     "ru": "From появилось из русского «с». Выражение устойчивое: on the other hand.",
+     "en": "From copies the Russian «с». The phrase is fixed: on the other hand."
+    },
+    {
+     "text": "On the other hand",
+     "right": true,
+     "tag": null,
+     "ru": "On the other hand: «с другой стороны», когда взвешивают два варианта. Здесь сравнивают две работы.",
+     "en": "On the other hand weighs one option against another: here, two job offers."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как написать в отзыве: «Кафе маленькое, однако очень чистое. Более того, кофе там отличный»?",
+   "full": "The café is small but very clean. Moreover, the coffee is excellent.",
+   "options": [
+    {
+     "text": "The café is small but very clean. Moreover, the coffee is excellent.",
+     "right": true,
+     "tag": null,
+     "ru": "Small but very clean: «однако» между прилагательными передаёт but. Moreover начинает новое предложение, после него запятая.",
+     "en": "Small but very clean: but joins the two adjectives. Moreover starts a new sentence and takes a comma."
+    },
+    {
+     "text": "The café is small but very clean, moreover the coffee is excellent.",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "Moreover («более того») не союз: после запятой вторую часть оно не присоединяет. Нужна точка: ... clean. Moreover, the coffee ...",
+     "en": "Moreover is not a conjunction: after a comma it cannot add a second part. Use a full stop: ... clean. Moreover, the coffee ..."
+    },
+    {
+     "text": "The café is small however very clean. Moreover, the coffee is excellent.",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "However не соединяет два прилагательных, как «однако» в русском. Между small и very clean нужно but.",
+     "en": "However does not join two adjectives the way «однако» does in Russian. Between small and very clean, use but."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Our test server was down all weekend, ___ the release will be two days late.",
+   "full": "Our test server was down all weekend, so the release will be two days late.",
+   "options": [
+    {
+     "text": "as a result",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "После запятой as a result не присоединяет вторую часть: это не союз. Нужно so или точка перед As a result и запятая после.",
+     "en": "After a comma, as a result cannot add the second part: it is not a conjunction. Use so, or a full stop before As a result and a comma after it."
+    },
+    {
+     "text": "therefore",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "Therefore не ставят как so между двумя частями после запятой. Его место в начале нового предложения: ... weekend. Therefore, the release ...",
+     "en": "Therefore does not join two parts after a comma like so. It starts the next sentence: ... all weekend. Therefore, the release ..."
+    },
+    {
+     "text": "so",
+     "right": true,
+     "tag": null,
+     "ru": "So после запятой соединяет причину и следствие: сервер не работал, поэтому релиз задержится.",
+     "en": "So joins a cause and its result after a comma: the server was down, so the release will be late."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Thank you for your application. Do you have any experience in sales?",
+   "full": "I haven't worked in sales. However, I learn new things very quickly.",
+   "options": [
+    {
+     "text": "I haven't worked in sales. However, I learn new things very quickly.",
+     "right": true,
+     "tag": null,
+     "ru": "However начинает новое предложение и отделяется запятой: опыта в продажах нет, однако учусь я быстро.",
+     "en": "However starts a new sentence and takes a comma: no sales experience, but a fast learner."
+    },
+    {
+     "text": "I haven't worked in sales. On the other side, I learn new things very quickly.",
+     "right": false,
+     "tag": "other-side-for-hand",
+     "ru": "On the other side говорят о месте или о стороне спора. Когда взвешивают минус и плюс, нужно on the other hand.",
+     "en": "On the other side is about a place or a side in a debate. To weigh a minus against a plus, say on the other hand."
+    },
+    {
+     "text": "Although I haven't worked in sales, however I learn new things very quickly.",
+     "right": false,
+     "tag": "although-with-however",
+     "ru": "Although уже связывает две части, и however во второй лишнее: здесь одно противопоставление, и связка нужна одна. Оставь although: Although I haven't worked in sales, I learn ...",
+     "en": "Although already joins the two parts, so however is extra: one contrast needs one linker here. Keep although: Although I haven't worked in sales, I learn ..."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "___ the dentist was checking my teeth, the fire alarm went off.",
+   "full": "While the dentist was checking my teeth, the fire alarm went off.",
+   "options": [
+    {
+     "text": "Meanwhile",
+     "right": false,
+     "tag": "meanwhile-for-while",
+     "ru": "Meanwhile значит «тем временем», но это не союз: две части оно не связывает. Нужно while.",
+     "en": "Meanwhile means at the same time, but it is not a conjunction and cannot join two parts. You need while."
+    },
+    {
+     "text": "While",
+     "right": true,
+     "tag": null,
+     "ru": "While + целая часть с глаголом: пока шёл осмотр, сработала пожарная тревога. Одно действие шло, другое его прервало.",
+     "en": "While + a clause: the check-up was going on when the fire alarm went off."
+    },
+    {
+     "text": "Whereas",
+     "right": false,
+     "tag": "whereas-for-while",
+     "ru": "Whereas («тогда как») сравнивает два факта. А здесь тревога сработала во время осмотра: нужно while.",
+     "en": "Whereas compares two facts. Here the alarm went off in the middle of the check-up, so you need while."
+    },
+    {
+     "text": "During",
+     "right": false,
+     "tag": "during-before-clause",
+     "ru": "During ставят перед существительным (during the check-up), а здесь целая часть с подлежащим и глаголом: нужно while.",
+     "en": "During goes before a noun (during the check-up). Here a clause with a subject and a verb follows, so you need while."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Younger customers mostly pay by card, ___ older ones often prefer cash.",
+   "full": "Younger customers mostly pay by card, whereas older ones often prefer cash.",
+   "options": [
+    {
+     "text": "however",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "После запятой however не соединяет две части, как whereas. Его ставят в начале нового предложения: ... by card. However, older ones ...",
+     "en": "After a comma, however cannot join two parts the way whereas does. It starts a new sentence: ... by card. However, older ones ..."
+    },
+    {
+     "text": "whereas",
+     "right": true,
+     "tag": null,
+     "ru": "Whereas («тогда как») сравнивает два факта в одном предложении: молодые платят картой, а старшие чаще наличными.",
+     "en": "Whereas sets two facts against each other in one sentence: younger customers pay by card, older ones prefer cash."
+    },
+    {
+     "text": "on the other hand",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "On the other hand не союз и после запятой две части не соединяет. Нужно whereas или новое предложение с On the other hand.",
+     "en": "On the other hand is not a conjunction and cannot join two parts after a comma. Use whereas, or start a new sentence with it."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Should I go to my parents' by train or by plane?",
+   "full": "The train is cheaper. On the other hand, the plane takes only two hours.",
+   "options": [
+    {
+     "text": "The train is cheaper. From the other hand, the plane takes only two hours.",
+     "right": false,
+     "tag": "from-for-on-other-hand",
+     "ru": "From the other hand: «с» перевели как from. Правильно on the other hand.",
+     "en": "From the other hand copies the Russian «с». The right phrase is on the other hand."
+    },
+    {
+     "text": "The train is cheaper. On the other side, the plane takes only two hours.",
+     "right": false,
+     "tag": "other-side-for-hand",
+     "ru": "On the other side значит «на другой стороне», это про место. Когда взвешивают два варианта, нужно on the other hand.",
+     "en": "On the other side is about a place. To weigh two options, English says on the other hand."
+    },
+    {
+     "text": "The train is cheaper. On the other hand, the plane takes only two hours.",
+     "right": true,
+     "tag": null,
+     "ru": "On the other hand: «с другой стороны». Взвешивают два варианта: поезд дешевле, самолёт быстрее.",
+     "en": "On the other hand weighs two options: the train is cheaper, the plane is faster."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": true,
+   "sentence": "Playing a Vanguard won't get you many kills. ___, the whole team needs you in every fight.",
+   "full": "Playing a Vanguard won't get you many kills. On the other hand, the whole team needs you in every fight.",
+   "options": [
+    {
+     "text": "On the other hand",
+     "right": true,
+     "tag": null,
+     "ru": "On the other hand: «с другой стороны». Минус роли противопоставляют её плюсу.",
+     "en": "On the other hand sets a minus of the role against its plus."
+    },
+    {
+     "text": "On the other side",
+     "right": false,
+     "tag": "other-side-for-hand",
+     "ru": "On the other side значит «на другой стороне», про место. Когда взвешивают плюс и минус, нужно on the other hand.",
+     "en": "On the other side is about a place, like the other side of the map. To weigh a plus and a minus, say on the other hand."
+    },
+    {
+     "text": "From the other hand",
+     "right": false,
+     "tag": "from-for-on-other-hand",
+     "ru": "From из русского «с» тут не подходит: выражение устойчивое, on the other hand.",
+     "en": "From copies the Russian «с», but the phrase is fixed: on the other hand."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "Vanguard — в Marvel Rivals танк: герой, который принимает урон"
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как написать в отчёте: «Опрос был коротким, однако полезным. Поэтому мы будем проводить его каждый год»?",
+   "full": "The survey was short but useful. Therefore, we will run it every year.",
+   "options": [
+    {
+     "text": "The survey was short however useful. Therefore, we will run it every year.",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "Между short и useful however не ставят: два прилагательных так не соединяют. Нужно but.",
+     "en": "However cannot stand between short and useful to join them. Use but."
+    },
+    {
+     "text": "The survey was short but useful. Therefore, we will run it every year.",
+     "right": true,
+     "tag": null,
+     "ru": "Short but useful: два прилагательных соединяет but. Therefore начинает новое предложение и отделяется запятой.",
+     "en": "Short but useful: but joins the two adjectives. Therefore starts the next sentence, with a comma after it."
+    },
+    {
+     "text": "The survey was short but useful, therefore we will run it every year.",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "Therefore после запятой вторую часть не присоединяет, хотя по-русски «, поэтому» можно. Нужна точка и Therefore с запятой.",
+     "en": "After a comma, therefore does not add a second part, though Russian allows «, поэтому». Use a full stop and Therefore with a comma."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Last year the conference took place in May, ___ this year it will be held in September.",
+   "full": "Last year the conference took place in May, whereas this year it will be held in September.",
+   "options": [
+    {
+     "text": "on the other hand",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "On the other hand после одной запятой не соединяет две части: это не союз. Здесь подходит whereas.",
+     "en": "After a comma alone, on the other hand cannot join two parts: it is not a conjunction. Whereas fits here."
+    },
+    {
+     "text": "however",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "However после запятой вторую часть не присоединяет. Нужно whereas или точка: ... in May. However, this year ...",
+     "en": "However cannot add the second part after a comma. Use whereas, or a full stop: ... in May. However, this year ..."
+    },
+    {
+     "text": "whereas",
+     "right": true,
+     "tag": null,
+     "ru": "Whereas сравнивает два факта: в прошлом году в мае, а в этом в сентябре. Оно соединяет две части после запятой.",
+     "en": "Whereas compares two facts: last year in May, this year in September. It can join two parts after a comma."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как написать в письме директору: «Базовый тариф дешевле, тогда как бизнес-тариф включает поддержку»?",
+   "full": "The basic plan is cheaper, whereas the business one includes support.",
+   "options": [
+    {
+     "text": "The basic plan is cheaper. On the other side, the business one includes support.",
+     "right": false,
+     "tag": "other-side-for-hand",
+     "ru": "On the other side говорят о месте. Когда сравнивают два варианта, нужно on the other hand.",
+     "en": "On the other side is about a place. To compare two options, English says on the other hand."
+    },
+    {
+     "text": "The basic plan is cheaper, however the business one includes support.",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "However после запятой не соединяет две части, как whereas или but. Его ставят после точки, и за ним идёт запятая.",
+     "en": "After a comma, however cannot join two parts like whereas or but. It comes after a full stop and takes a comma."
+    },
+    {
+     "text": "The basic plan is cheaper. From the other hand, the business one includes support.",
+     "right": false,
+     "tag": "from-for-on-other-hand",
+     "ru": "From the other hand: «с» перевели как from. Устойчивое выражение: on the other hand.",
+     "en": "From copies the Russian «с». The fixed phrase is on the other hand."
+    },
+    {
+     "text": "The basic plan is cheaper, whereas the business one includes support.",
+     "right": true,
+     "tag": null,
+     "ru": "Whereas («тогда как») сравнивает два тарифа в одном предложении: один дешевле, в другом есть поддержка.",
+     "en": "Whereas compares the two plans in one sentence: one is cheaper, the other includes support."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": true,
+   "sentence": "___ we were pushing the payload, our tank lost connection.",
+   "full": "While we were pushing the payload, our tank lost connection.",
+   "options": [
+    {
+     "text": "During",
+     "right": false,
+     "tag": "during-before-clause",
+     "ru": "During ставят перед существительным, а не перед целой частью: during the push, но while we were pushing.",
+     "en": "During goes before a noun, not a clause: during the push, but while we were pushing."
+    },
+    {
+     "text": "Meanwhile",
+     "right": false,
+     "tag": "meanwhile-for-while",
+     "ru": "Meanwhile («тем временем») не союз и часть с глаголом к остальному не присоединяет. Нужно while.",
+     "en": "Meanwhile is not a conjunction and cannot join a clause to the rest. You need while."
+    },
+    {
+     "text": "Whereas",
+     "right": false,
+     "tag": "whereas-for-while",
+     "ru": "Whereas сравнивает два факта («тогда как»), а здесь одно событие случилось во время другого. Нужно while.",
+     "en": "Whereas compares two facts, but here one thing happened in the middle of another. You need while."
+    },
+    {
+     "text": "While",
+     "right": true,
+     "tag": null,
+     "ru": "While + целая часть: пока мы толкали груз, у нашего танка оборвалась связь.",
+     "en": "While + a clause: we were pushing the payload when our tank lost connection."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "payload — груз, который команда толкает по карте"
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как написать в отчёте о школьной ярмарке: «Весь день шёл дождь. Тем не менее пришли почти все»?",
+   "full": "It rained all day. Nevertheless, almost everyone came.",
+   "options": [
+    {
+     "text": "It rained all day. Despite of this, almost everyone came.",
+     "right": false,
+     "tag": "despite-of",
+     "ru": "Despite стоит без of: Despite this, almost everyone came. Of есть только в in spite of.",
+     "en": "Despite takes no of: Despite this, almost everyone came. Only in spite of has of."
+    },
+    {
+     "text": "It rained all day. Nevertheless, almost everyone came.",
+     "right": true,
+     "tag": null,
+     "ru": "Nevertheless («тем не менее») начинает новое предложение, после него запятая: дождь шёл весь день, но люди всё равно пришли.",
+     "en": "Nevertheless starts a new sentence and takes a comma: it rained all day, but people still came."
+    },
+    {
+     "text": "It rained all day, nevertheless almost everyone came.",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "Nevertheless не союз: после запятой вторую часть оно не присоединяет. Нужна точка перед ним и запятая после.",
+     "en": "Nevertheless is not a conjunction: after a comma it cannot add a second part. Use a full stop before it and a comma after it."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Renting is easier when you're young. Buying a flat, ___, is safer in the long run.",
+   "full": "Renting is easier when you're young. Buying a flat, on the other hand, is safer in the long run.",
+   "options": [
+    {
+     "text": "from the other hand",
+     "right": false,
+     "tag": "from-for-on-other-hand",
+     "ru": "«С» здесь не переводят как from: выражение устойчивое, on the other hand.",
+     "en": "The Russian «с» is not from here: the fixed phrase is on the other hand."
+    },
+    {
+     "text": "on the other hand",
+     "right": true,
+     "tag": null,
+     "ru": "On the other hand может стоять и внутри предложения, между запятыми: покупка же, с другой стороны, надёжнее.",
+     "en": "On the other hand can also stand inside the sentence, between commas: buying, on the other hand, is safer."
+    },
+    {
+     "text": "on the other side",
+     "right": false,
+     "tag": "other-side-for-hand",
+     "ru": "Когда сравнивают аренду и покупку, «с другой стороны» это on the other hand. On the other side говорят о месте.",
+     "en": "When two choices are weighed, English says on the other hand. On the other side is about a place."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "pick_sentence",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Как написать в разборе матча: «Наша нижняя линия рано отстала. Тем не менее мы выиграли игру»?",
+   "full": "Our bot lane fell behind early. Nevertheless, we won the game.",
+   "options": [
+    {
+     "text": "Our bot lane fell behind early, nevertheless we won the game.",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "После запятой nevertheless вторую часть не присоединяет, хотя по-русски «, тем не менее» можно. Нужна точка и запятая после Nevertheless.",
+     "en": "After a comma, nevertheless cannot add a second part, though Russian allows «, тем не менее». Use a full stop, and a comma after Nevertheless."
+    },
+    {
+     "text": "Our bot lane fell behind early, however we won the game.",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "However после запятой не соединяет две части, как but. Перед ним нужна точка, а после него запятая.",
+     "en": "After a comma, however cannot join two parts the way but does. It needs a full stop before it and a comma after it."
+    },
+    {
+     "text": "Our bot lane fell behind early. Nevertheless, we won the game.",
+     "right": true,
+     "tag": null,
+     "ru": "Nevertheless («тем не менее») начинает второе предложение и отделяется запятой: отстали, но всё равно выиграли.",
+     "en": "Nevertheless opens the second sentence and takes a comma: we fell behind, but we still won."
+    },
+    {
+     "text": "Our bot lane fell behind early. Despite of this, we won the game.",
+     "right": false,
+     "tag": "despite-of",
+     "ru": "Of после despite не ставят: despite this, «несмотря на это». Of нужен только в in spite of.",
+     "en": "Today despite takes no of: despite this. Of goes only in in spite of."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "bot lane — нижняя линия на карте"
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Is the game free? I'm thinking of trying it.",
+   "full": "The game itself is free. However, skins cost real money.",
+   "options": [
+    {
+     "text": "The game itself is free. However, skins cost real money.",
+     "right": true,
+     "tag": null,
+     "ru": "However начинает второе предложение и отделяется запятой: игра бесплатная, однако скины платные.",
+     "en": "However starts the second sentence and takes a comma: the game is free, but skins cost money."
+    },
+    {
+     "text": "The game itself is free. From the other hand, skins cost real money.",
+     "right": false,
+     "tag": "from-for-on-other-hand",
+     "ru": "From the other hand: «с» перевели как from. Нужно on the other hand.",
+     "en": "From copies the Russian «с». The fixed phrase is on the other hand."
+    },
+    {
+     "text": "Although the game itself is free, however skins cost real money.",
+     "right": false,
+     "tag": "although-with-however",
+     "ru": "Although уже связывает две части, и however во второй лишнее: на одно противопоставление здесь нужна одна связка.",
+     "en": "Although already links the two parts, so however is extra: one contrast needs one linker here."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "skin — внешний вид героя, его покупают отдельно"
+  },
+  {
+   "theme": "b2-linkers-formal",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как написать в письме коллегам: «Анны в понедельник не будет. Однако встреча состоится»?",
+   "full": "Anna is away on Monday. However, the meeting will go ahead.",
+   "options": [
+    {
+     "text": "Anna is away on Monday, however the meeting will go ahead.",
+     "right": false,
+     "tag": "linker-as-conjunction",
+     "ru": "В письме however после запятой вторую часть не присоединяет. Перед However нужна точка, а после него запятая.",
+     "en": "In a letter, however after a comma cannot add the second part. Put a full stop before However and a comma after it."
+    },
+    {
+     "text": "Anna is away on Monday. Despite of this, the meeting will go ahead.",
+     "right": false,
+     "tag": "despite-of",
+     "ru": "После despite предлог of не нужен: despite this. Of бывает только в in spite of.",
+     "en": "Despite needs no of: despite this. Of belongs to in spite of only."
+    },
+    {
+     "text": "Anna is away on Monday. However, the meeting will go ahead.",
+     "right": true,
+     "tag": null,
+     "ru": "However («однако») начинает второе предложение, после него запятая: Анны не будет, но встреча состоится.",
+     "en": "However starts the second sentence and takes a comma: Anna is away, but the meeting will go ahead."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Don't give up on the guitar. ___ you practise, the easier it gets.",
+   "full": "Don't give up on the guitar. The more you practise, the easier it gets.",
+   "options": [
+    {
+     "text": "Than more",
+     "right": false,
+     "tag": "than-for-the",
+     "ru": "«Чем» здесь не than: than ставят в обычном сравнении (more than). Тут часть начинается с the: the more you practise.",
+     "en": "Than belongs to a plain comparison (more than). This pattern starts each part with the: the more you practise."
+    },
+    {
+     "text": "The more",
+     "right": true,
+     "tag": null,
+     "ru": "The more you practise, the easier it gets: в обеих частях the + сравнительная степень. The стоит на месте «чем» и «тем».",
+     "en": "The more you practise, the easier it gets: both parts start with the + a comparative. Here the stands where Russian has «чем» and «тем»."
+    },
+    {
+     "text": "The most",
+     "right": false,
+     "tag": "superlative-for-comparative",
+     "ru": "The most значит «больше всего». Здесь две вещи растут вместе, и нужна сравнительная степень: the more.",
+     "en": "The most is the superlative. Practice and ease grow together here, so you need the comparative: the more."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Чем дороже ресторан, тем меньше порции»?",
+   "full": "The more expensive the restaurant is, the smaller the portions are.",
+   "options": [
+    {
+     "text": "The more expensive the restaurant is, the smaller the portions are.",
+     "right": true,
+     "tag": null,
+     "ru": "Expensive стоит сразу после the more: the more expensive the restaurant is. Вторая часть тоже начинается с the: the smaller.",
+     "en": "Expensive comes right after the more: the more expensive the restaurant is. The second part starts with the too: the smaller."
+    },
+    {
+     "text": "The more expensive the restaurant is, than smaller the portions are.",
+     "right": false,
+     "tag": "than-for-the",
+     "ru": "«Тем меньше» не переводят через than: than нужен в сравнении вроде smaller than. Вторая часть начинается с the: the smaller.",
+     "en": "Than is for a comparison like smaller than. In this pattern the second part starts with the: the smaller the portions are."
+    },
+    {
+     "text": "The more the restaurant is expensive, the smaller the portions are.",
+     "right": false,
+     "tag": "the-more-split",
+     "ru": "Прилагательное не отрывают от the more: не the more the restaurant is expensive, а the more expensive the restaurant is.",
+     "en": "Do not split expensive from the more: say the more expensive the restaurant is, not the more the restaurant is expensive."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "This show is so addictive! The more I watch, ___ I want.",
+   "full": "This show is so addictive! The more I watch, the more I want.",
+   "options": [
+    {
+     "text": "more",
+     "right": false,
+     "tag": "comparative-without-the",
+     "ru": "Во второй части тоже нужно the: the more I want. Без него «тем больше» не выходит.",
+     "en": "The second part needs the as well: the more I want. Without it, the pattern breaks."
+    },
+    {
+     "text": "the more",
+     "right": true,
+     "tag": null,
+     "ru": "Вторая часть тоже начинается с the: the more I watch, the more I want. The стоит на месте «тем».",
+     "en": "The second part starts with the too: the more I watch, the more I want. Here the stands where Russian has «тем»."
+    },
+    {
+     "text": "than more",
+     "right": false,
+     "tag": "than-for-the",
+     "ru": "«Тем больше» не переводят через than: than нужен в сравнении вроде more than. Здесь the more.",
+     "en": "Than is for a comparison like more than. The second part of this pattern takes the: the more I want."
+    },
+    {
+     "text": "the most",
+     "right": false,
+     "tag": "superlative-for-comparative",
+     "ru": "The most значит «больше всего». А здесь желание растёт вместе с числом серий: нужна сравнительная степень, the more.",
+     "en": "The most is the superlative. Here the wish to watch grows as you watch, so you need the comparative: the more."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Are you still doing that puzzle? It has two thousand pieces!",
+   "full": "I know. The more difficult it is, the more I enjoy it.",
+   "options": [
+    {
+     "text": "I know. The more it is difficult, the more I enjoy it.",
+     "right": false,
+     "tag": "the-more-split",
+     "ru": "Difficult не оставляют после is: в этой конструкции оно стоит сразу после the more. The more difficult it is.",
+     "en": "Difficult does not stay after is: in this pattern it goes right after the more. The more difficult it is."
+    },
+    {
+     "text": "I know. The more difficult it is, than more I enjoy it.",
+     "right": false,
+     "tag": "than-for-the",
+     "ru": "«Тем больше» здесь не than: than ставят в обычном сравнении (more than). Вторая часть начинается с the: the more I enjoy it.",
+     "en": "Than goes in a plain comparison (more than). Here the second part starts with the: the more I enjoy it."
+    },
+    {
+     "text": "I know. The more difficult it is, the more I enjoy it.",
+     "right": true,
+     "tag": null,
+     "ru": "Difficult идёт сразу после the more: the more difficult it is. Вторая часть тоже с the: the more I enjoy it.",
+     "en": "Difficult comes right after the more: the more difficult it is. The second part starts with the too."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "___ you spend now, the more you'll have for the holiday.",
+   "full": "The less you spend now, the more you'll have for the holiday.",
+   "options": [
+    {
+     "text": "The least",
+     "right": false,
+     "tag": "superlative-for-comparative",
+     "ru": "The least значит «меньше всего», это превосходная степень. Здесь одно уменьшается, а другое растёт: нужно the less.",
+     "en": "The least is the superlative. Here one thing shrinks as the other grows, so you need the comparative: the less."
+    },
+    {
+     "text": "The less",
+     "right": true,
+     "tag": null,
+     "ru": "The less you spend, the more you'll have: чем меньше тратишь, тем больше останется. В обеих частях the + сравнительная степень.",
+     "en": "The less you spend, the more you'll have: both parts start with the + a comparative."
+    },
+    {
+     "text": "Less",
+     "right": false,
+     "tag": "comparative-without-the",
+     "ru": "Одно less не начинает эту конструкцию: первой части нужно the, как у второй есть the more.",
+     "en": "Less alone does not open this pattern: the first part needs the, just as the second part has the more."
+    },
+    {
+     "text": "Than less",
+     "right": false,
+     "tag": "than-for-the",
+     "ru": "«Чем меньше» не переводят через than: than нужен в обычном сравнении (less than). Здесь the less.",
+     "en": "Than is for a plain comparison (less than). For «чем меньше», English says the less."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «Чем больше у приложения пользователей, тем труднее его менять»?",
+   "full": "The more users an app has, the harder it is to change.",
+   "options": [
+    {
+     "text": "The more users an app has, the more hard it is to change.",
+     "right": false,
+     "tag": "more-with-short-adj",
+     "ru": "Hard короткое и берёт -er: the harder. More hard не говорят.",
+     "en": "Hard is a short adjective and takes -er: the harder, not the more hard."
+    },
+    {
+     "text": "The more an app has users, the harder it is to change.",
+     "right": false,
+     "tag": "the-more-split",
+     "ru": "Существительное не отрывают от the more: the more users an app has, а не the more an app has users.",
+     "en": "Keep the noun right after the more: the more users an app has, not the more an app has users."
+    },
+    {
+     "text": "The more users an app has, the harder it is to change.",
+     "right": true,
+     "tag": null,
+     "ru": "Users стоит сразу после the more: «чем больше пользователей». Во второй части the + harder.",
+     "en": "Users comes right after the more: the more users an app has. The second part takes the + harder."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "___ tabs I open, the slower my old laptop gets.",
+   "full": "The more tabs I open, the slower my old laptop gets.",
+   "options": [
+    {
+     "text": "More",
+     "right": false,
+     "tag": "comparative-without-the",
+     "ru": "Без the не получится «чем больше вкладок…, тем…». Нужно the more, как the slower во второй части.",
+     "en": "Without the, the pattern breaks. You need the more, like the slower in the second part."
+    },
+    {
+     "text": "The most",
+     "right": false,
+     "tag": "superlative-for-comparative",
+     "ru": "The most tabs значит «больше всего вкладок». А здесь вкладок больше, и ноутбук медленнее: нужно the more.",
+     "en": "The most is the superlative. Here the number of tabs and the slowness grow together, so you need the comparative: the more."
+    },
+    {
+     "text": "The more",
+     "right": true,
+     "tag": null,
+     "ru": "The more tabs I open: «чем больше вкладок». Существительное идёт сразу после the more, и обе части начинаются с the.",
+     "en": "The more tabs I open: the noun comes right after the more, and both parts start with the."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "___ my grandad gets, the more he loves telling stories about his childhood.",
+   "full": "The older my grandad gets, the more he loves telling stories about his childhood.",
+   "options": [
+    {
+     "text": "The more old",
+     "right": false,
+     "tag": "more-with-short-adj",
+     "ru": "Old берёт -er: older. More перед коротким прилагательным не ставят: the older.",
+     "en": "Old takes -er: older. More does not go before a short adjective like old: the older."
+    },
+    {
+     "text": "The older",
+     "right": true,
+     "tag": null,
+     "ru": "Old короткое, сравнительная степень older, и перед ней the: the older my grandad gets.",
+     "en": "Old is a short adjective, so its comparative is older, with the before it: the older my grandad gets."
+    },
+    {
+     "text": "Older",
+     "right": false,
+     "tag": "comparative-without-the",
+     "ru": "Older без the не даёт «чем старше…»: каждая часть этой конструкции начинается с the, значит the older.",
+     "en": "Older without the does not give «чем старше»: each part of the pattern begins with the, so the older."
+    },
+    {
+     "text": "The more older",
+     "right": false,
+     "tag": "more-er",
+     "ru": "Older уже сравнительная степень, more перед ней лишнее: the older.",
+     "en": "Older is already a comparative, so more before it is extra: the older."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Why do you want to lead a team?",
+   "full": "The more responsibility I have, the more motivated I feel.",
+   "options": [
+    {
+     "text": "The more responsibility I have, the more motivated I feel.",
+     "right": true,
+     "tag": null,
+     "ru": "Responsibility стоит сразу после the more: «чем больше ответственности». Вторая часть тоже с the: the more motivated.",
+     "en": "Responsibility comes right after the more: the more responsibility I have. The second part starts with the too."
+    },
+    {
+     "text": "The more responsibility I have, the most motivated I feel.",
+     "right": false,
+     "tag": "superlative-for-comparative",
+     "ru": "The most motivated значит «мотивирован больше всего». Здесь две вещи растут вместе: нужна сравнительная степень, the more motivated.",
+     "en": "The most motivated is the superlative. Here two things grow together, so you need the comparative: the more motivated."
+    },
+    {
+     "text": "The more I have responsibility, the more motivated I feel.",
+     "right": false,
+     "tag": "the-more-split",
+     "ru": "Существительное не оставляют после have: оно стоит сразу после the more. The more responsibility I have.",
+     "en": "The noun does not stay after have: it goes right after the more. The more responsibility I have."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": true,
+   "sentence": "The busier the hospital gets, ___ time the nurses have for each patient.",
+   "full": "The busier the hospital gets, the less time the nurses have for each patient.",
+   "options": [
+    {
+     "text": "the least",
+     "right": false,
+     "tag": "superlative-for-comparative",
+     "ru": "The least значит «меньше всего», это превосходная степень. Здесь времени меньше, когда работы больше: нужно the less.",
+     "en": "The least is the superlative. Here the time shrinks as the hospital gets busier, so you need the comparative: the less."
+    },
+    {
+     "text": "than less",
+     "right": false,
+     "tag": "than-for-the",
+     "ru": "«Тем меньше» не переводят через than: than нужен в сравнении вроде less than. Здесь the less.",
+     "en": "Than is for a comparison like less than. In this pattern the second part takes the: the less time."
+    },
+    {
+     "text": "the less",
+     "right": true,
+     "tag": null,
+     "ru": "The less time: «тем меньше времени». Вторая часть, как и первая, начинается с the + сравнительная степень.",
+     "en": "The less time: the second part starts with the + a comparative, just like the busier in the first."
+    },
+    {
+     "text": "less",
+     "right": false,
+     "tag": "comparative-without-the",
+     "ru": "Less без the не даёт «тем меньше»: вторая часть начинается с the, как первая с the busier.",
+     "en": "Less without the does not give «тем меньше»: the second part begins with the, as the first begins with the busier."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как сказать: «Чем загруженнее смена, тем важнее перерывы»?",
+   "full": "The busier the shift is, the more important the breaks are.",
+   "options": [
+    {
+     "text": "Than busier the shift is, than more important the breaks are.",
+     "right": false,
+     "tag": "than-for-the",
+     "ru": "«Чем» и «тем» здесь не than: than ставят в обычном сравнении. Каждая часть начинается с the: the busier, the more important.",
+     "en": "Than is for a plain comparison. In this pattern each part starts with the: the busier ..., the more important ..."
+    },
+    {
+     "text": "The busier the shift is, the more important the breaks are.",
+     "right": true,
+     "tag": null,
+     "ru": "Обе части начинаются с the, а important стоит сразу после the more: the more important the breaks are.",
+     "en": "Both parts start with the, and important comes right after the more: the more important the breaks are."
+    },
+    {
+     "text": "The busier the shift is, the more the breaks are important.",
+     "right": false,
+     "tag": "the-more-split",
+     "ru": "Important не оставляют после are: оно стоит сразу после the more. The more important the breaks are.",
+     "en": "Important does not stay after are: it goes right after the more. The more important the breaks are."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "The later you leave, ___ it is to find a parking space.",
+   "full": "The later you leave, the harder it is to find a parking space.",
+   "options": [
+    {
+     "text": "the harder",
+     "right": true,
+     "tag": null,
+     "ru": "Hard односложное: harder. Вторая часть начинается с the, как the later в первой.",
+     "en": "Hard has one syllable, so its comparative is harder. The second part starts with the, like the later in the first."
+    },
+    {
+     "text": "the hardest",
+     "right": false,
+     "tag": "superlative-for-comparative",
+     "ru": "The hardest значит «труднее всего», это превосходная степень. Здесь чем позже, тем труднее: нужно the harder.",
+     "en": "The hardest is the superlative. Here it gets harder as it gets later, so you need the comparative: the harder."
+    },
+    {
+     "text": "harder",
+     "right": false,
+     "tag": "comparative-without-the",
+     "ru": "Одно harder не даёт «тем труднее»: вторая часть тоже начинается с the, the harder it is.",
+     "en": "Harder alone does not give «тем труднее»: the second part also begins with the, the harder it is."
+    },
+    {
+     "text": "the more hard",
+     "right": false,
+     "tag": "more-with-short-adj",
+     "ru": "Hard короткое и берёт -er: harder. More hard не говорят.",
+     "en": "Hard is a short adjective and takes -er: harder, not more hard."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "When do you need the keys back?",
+   "full": "The sooner, the better.",
+   "options": [
+    {
+     "text": "The soonest, the best.",
+     "right": false,
+     "tag": "superlative-for-comparative",
+     "ru": "The soonest и the best значат «раньше всего» и «лучше всего». В «чем раньше, тем лучше» нужна сравнительная степень.",
+     "en": "The soonest and the best are superlatives. This short form needs comparatives: the sooner, the better."
+    },
+    {
+     "text": "The sooner, better.",
+     "right": false,
+     "tag": "comparative-without-the",
+     "ru": "Во второй части пропало the. В the sooner, the better второе the остаётся всегда: оно стоит на месте «тем».",
+     "en": "The second part has lost its the. In the sooner, the better, the second the always stays: it stands where Russian has «тем»."
+    },
+    {
+     "text": "Than sooner, than better.",
+     "right": false,
+     "tag": "than-for-the",
+     "ru": "«Чем» и «тем» здесь не than: than нужен в сравнении вроде sooner than. Говорят the sooner, the better.",
+     "en": "Than is for a comparison like sooner than. This short form says the sooner, the better."
+    },
+    {
+     "text": "The sooner, the better.",
+     "right": true,
+     "tag": null,
+     "ru": "The sooner, the better: «чем раньше, тем лучше». Короткая форма без глагола, но the стоит в обеих частях.",
+     "en": "The sooner, the better: a short form with no verb, but with the + a comparative in both parts."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "The closer you stay to your healers, ___ you'll live.",
+   "full": "The closer you stay to your healers, the longer you'll live.",
+   "options": [
+    {
+     "text": "longer",
+     "right": false,
+     "tag": "comparative-without-the",
+     "ru": "И здесь перед longer нужно the: the longer you'll live. Каждая часть этой конструкции начинается с the.",
+     "en": "Longer needs the here too: the longer you'll live. Each part of the pattern begins with the."
+    },
+    {
+     "text": "the more long",
+     "right": false,
+     "tag": "more-with-short-adj",
+     "ru": "Long односложное прилагательное и берёт -er: longer. More long не говорят: the longer.",
+     "en": "Long has one syllable, so it takes -er: longer. So it is the longer, not the more long."
+    },
+    {
+     "text": "the longest",
+     "right": false,
+     "tag": "superlative-for-comparative",
+     "ru": "The longest значит «дольше всего», это превосходная степень. Здесь две вещи меняются вместе: нужно the longer.",
+     "en": "The longest is the superlative. Here you live longer as you stay closer, so you need the comparative: the longer."
+    },
+    {
+     "text": "the longer",
+     "right": true,
+     "tag": null,
+     "ru": "The longer you'll live: «тем дольше проживёшь». Обе части начинаются с the + сравнительная степень.",
+     "en": "The longer you'll live: both parts start with the + a comparative, like the closer in the first part."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": true,
+   "sentence": "We keep losing team fights. What are we doing wrong?",
+   "full": "Talk more. The more information everyone has, the easier the fights are.",
+   "options": [
+    {
+     "text": "Talk more. The more information everyone has, the easier the fights are.",
+     "right": true,
+     "tag": null,
+     "ru": "Information стоит сразу после the more: «чем больше информации». Обе части начинаются с the: the more information ..., the easier ...",
+     "en": "Information comes right after the more, and both parts start with the: the more information ..., the easier ..."
+    },
+    {
+     "text": "Talk more. The more information everyone has, the easiest the fights are.",
+     "right": false,
+     "tag": "superlative-for-comparative",
+     "ru": "The easiest значит «легче всего», это превосходная степень. Здесь бои становятся легче, когда информации больше: нужно the easier.",
+     "en": "The easiest is the superlative. Here the fights get easier as the information grows, so you need the comparative: the easier."
+    },
+    {
+     "text": "Talk more. The more everyone has information, the easier the fights are.",
+     "right": false,
+     "tag": "the-more-split",
+     "ru": "Information не оставляют после has: существительное стоит сразу после the more. The more information everyone has.",
+     "en": "Information does not stay after has: the noun goes right after the more. The more information everyone has."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "___ the dog is, the more food it needs.",
+   "full": "The bigger the dog is, the more food it needs.",
+   "options": [
+    {
+     "text": "Bigger",
+     "right": false,
+     "tag": "comparative-without-the",
+     "ru": "Первой части тоже нужно the: the bigger the dog is. У второй оно уже есть: the more food.",
+     "en": "The first part needs the as well: the bigger the dog is. The second part already has it: the more food."
+    },
+    {
+     "text": "The bigger",
+     "right": true,
+     "tag": null,
+     "ru": "Big берёт -er: bigger, и перед ним the. Обе части начинаются с the: the bigger ..., the more ...",
+     "en": "Big takes -er: bigger, with the before it. Both parts start with the: the bigger ..., the more ..."
+    },
+    {
+     "text": "The more bigger",
+     "right": false,
+     "tag": "more-er",
+     "ru": "Bigger уже сравнительная степень, more перед ней лишнее: the bigger.",
+     "en": "Bigger is already a comparative, so more before it is extra: the bigger."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Чем больше людей поедет, тем дешевле поездка для каждого из нас»?",
+   "full": "The more people come, the cheaper the trip is for each of us.",
+   "options": [
+    {
+     "text": "More people come, cheaper the trip is for each of us.",
+     "right": false,
+     "tag": "comparative-without-the",
+     "ru": "Без the в обеих частях не выходит «чем…, тем…»: нужно the more people ..., the cheaper ...",
+     "en": "Without the in both parts, the pattern breaks: you need the more people ..., the cheaper ..."
+    },
+    {
+     "text": "The more people come, the cheaper the trip is for each of us.",
+     "right": true,
+     "tag": null,
+     "ru": "The more people come, the cheaper the trip is: обе части начинаются с the + сравнительная степень.",
+     "en": "The more people come, the cheaper the trip is: both parts start with the + a comparative."
+    },
+    {
+     "text": "The most people come, the cheapest the trip is for each of us.",
+     "right": false,
+     "tag": "superlative-for-comparative",
+     "ru": "The most и the cheapest значат «больше всего» и «дешевле всего». Здесь две вещи меняются вместе: нужны the more и the cheaper.",
+     "en": "The most and the cheapest are superlatives. Here two things change together, so you need the more and the cheaper."
+    },
+    {
+     "text": "Than more people come, than cheaper the trip is for each of us.",
+     "right": false,
+     "tag": "than-for-the",
+     "ru": "«Чем» и «тем» здесь не than: than ставят в обычном сравнении (more than). Каждая часть начинается с the.",
+     "en": "Than belongs to a plain comparison (more than). In this pattern each part starts with the."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "___ you get there, the calmer you'll feel before the interview.",
+   "full": "The earlier you get there, the calmer you'll feel before the interview.",
+   "options": [
+    {
+     "text": "Than earlier",
+     "right": false,
+     "tag": "than-for-the",
+     "ru": "«Чем раньше» не переводят через than: than нужен в сравнении вроде earlier than. Здесь the earlier.",
+     "en": "Than is for a comparison like earlier than. For «чем раньше», English says the earlier."
+    },
+    {
+     "text": "Earlier",
+     "right": false,
+     "tag": "comparative-without-the",
+     "ru": "Без the не получится «чем раньше…, тем…»: обе части начинаются с the, как the calmer во второй.",
+     "en": "Without the, the pattern breaks: both parts start with the, like the calmer in the second part."
+    },
+    {
+     "text": "The earlier",
+     "right": true,
+     "tag": null,
+     "ru": "The earlier you get there: «чем раньше придёшь». Обе части начинаются с the + сравнительная степень.",
+     "en": "The earlier you get there: both parts start with the + a comparative, like the calmer in the second part."
+    },
+    {
+     "text": "The more earlier",
+     "right": false,
+     "tag": "more-er",
+     "ru": "Earlier уже сравнительная степень, more перед ней лишнее: the earlier.",
+     "en": "Earlier is already a comparative, so more before it is extra: the earlier."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "You've got the whole week off. Will you finally finish your project?",
+   "full": "Probably not. The more free time I have, the less I get done.",
+   "options": [
+    {
+     "text": "Probably not. The more I have free time, the less I get done.",
+     "right": false,
+     "tag": "the-more-split",
+     "ru": "Free time не оставляют после have: существительное стоит сразу после the more. The more free time I have.",
+     "en": "Free time does not stay after have: the noun goes right after the more. The more free time I have."
+    },
+    {
+     "text": "Probably not. The more free time I have, the less I get done.",
+     "right": true,
+     "tag": null,
+     "ru": "Free time стоит сразу после the more: «чем больше свободного времени». Вторая часть тоже с the: the less.",
+     "en": "Free time comes right after the more: the more free time I have. The second part starts with the too: the less."
+    },
+    {
+     "text": "Probably not. The more free time I have, the least I get done.",
+     "right": false,
+     "tag": "superlative-for-comparative",
+     "ru": "The least значит «меньше всего». Здесь дел делается меньше, когда времени больше: нужна сравнительная степень, the less.",
+     "en": "The least is the superlative. Here less gets done as the free time grows, so you need the comparative: the less."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "___ the recipe is, the less often I actually cook it.",
+   "full": "The more difficult the recipe is, the less often I actually cook it.",
+   "options": [
+    {
+     "text": "The most difficult",
+     "right": false,
+     "tag": "superlative-for-comparative",
+     "ru": "The most difficult значит «самый трудный». Здесь рецепт сложнее, и готовят по нему реже: нужно the more difficult.",
+     "en": "The most difficult is the superlative. Here the difficulty grows as the cooking gets rarer, so you need the comparative."
+    },
+    {
+     "text": "More difficult",
+     "right": false,
+     "tag": "comparative-without-the",
+     "ru": "Без the первая часть не работает: обе части начинаются с the, как the less often во второй.",
+     "en": "Without the, the first part does not work: both parts start with the, like the less often in the second part."
+    },
+    {
+     "text": "Than more difficult",
+     "right": false,
+     "tag": "than-for-the",
+     "ru": "Than ставят в обычном сравнении (more difficult than). В «чем труднее…, тем…» часть начинается с the.",
+     "en": "Than goes in a plain comparison (more difficult than). In this pattern each part starts with the."
+    },
+    {
+     "text": "The more difficult",
+     "right": true,
+     "tag": null,
+     "ru": "Difficult длинное: more difficult, и перед ним the. Прилагательное стоит сразу после the more.",
+     "en": "Difficult is long, so it takes more: the more difficult, with the adjective right after the more."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Чем дольше я живу за границей, тем больше скучаю по маминой еде»?",
+   "full": "The longer I live abroad, the more I miss my mum's cooking.",
+   "options": [
+    {
+     "text": "The longer I live abroad, the most I miss my mum's cooking.",
+     "right": false,
+     "tag": "superlative-for-comparative",
+     "ru": "The most значит «больше всего». Здесь тоска растёт вместе со временем: нужна сравнительная степень, the more.",
+     "en": "The most is the superlative. Here the missing grows with the time abroad, so you need the comparative: the more."
+    },
+    {
+     "text": "The more longer I live abroad, the more I miss my mum's cooking.",
+     "right": false,
+     "tag": "more-er",
+     "ru": "Longer уже сравнительная степень, more перед ней лишнее: the longer I live abroad.",
+     "en": "Longer is already a comparative, so more before it is extra: the longer I live abroad."
+    },
+    {
+     "text": "The longer I live abroad, than more I miss my mum's cooking.",
+     "right": false,
+     "tag": "than-for-the",
+     "ru": "«Тем больше» не переводят через than: than нужен в сравнении вроде more than. Вторая часть начинается с the: the more.",
+     "en": "Than is for a comparison like more than. The second part of this pattern starts with the: the more."
+    },
+    {
+     "text": "The longer I live abroad, the more I miss my mum's cooking.",
+     "right": true,
+     "tag": null,
+     "ru": "The longer ..., the more ...: «чем дольше…, тем больше…». В обеих частях the + сравнительная степень.",
+     "en": "The longer ..., the more ...: both parts start with the + a comparative."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "The more games you play on one champion, ___ you understand their matchups.",
+   "full": "The more games you play on one champion, the better you understand their matchups.",
+   "options": [
+    {
+     "text": "the better",
+     "right": true,
+     "tag": null,
+     "ru": "Well → better, и перед ним the: the better you understand. Обе части начинаются с the.",
+     "en": "Well becomes better, with the before it: the better you understand. Both parts start with the."
+    },
+    {
+     "text": "better",
+     "right": false,
+     "tag": "comparative-without-the",
+     "ru": "Better без the не даёт «тем лучше»: вторая часть начинается с the, как и первая (the more games).",
+     "en": "Better without the does not give «тем лучше»: the second part begins with the, like the first (the more games)."
+    },
+    {
+     "text": "the best",
+     "right": false,
+     "tag": "superlative-for-comparative",
+     "ru": "The best значит «лучше всего», это превосходная степень. Здесь понимание растёт вместе с числом игр: нужно the better.",
+     "en": "The best is the superlative. Here your understanding grows with the number of games, so you need the comparative: the better."
+    },
+    {
+     "text": "than better",
+     "right": false,
+     "tag": "than-for-the",
+     "ru": "«Тем лучше» не переводят через than: than нужен в сравнении вроде better than. Вторая часть начинается с the: the better.",
+     "en": "Than is for a comparison like better than. In this pattern the second part starts with the: the better you understand."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "matchup — игра против определённого соперника на линии"
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "pick_reply",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Why are my ranked games so hard now?",
+   "full": "That's normal. The higher you climb, the stronger the enemy team gets.",
+   "options": [
+    {
+     "text": "That's normal. The more higher you climb, the stronger the enemy team gets.",
+     "right": false,
+     "tag": "more-er",
+     "ru": "Higher уже сравнительная степень, more перед ней лишнее: the higher you climb.",
+     "en": "Higher is already a comparative, so more before it is extra: the higher you climb."
+    },
+    {
+     "text": "That's normal. The higher you climb, the stronger the enemy team gets.",
+     "right": true,
+     "tag": null,
+     "ru": "The higher you climb, the stronger the enemy team gets: обе части начинаются с the + сравнительная степень.",
+     "en": "The higher you climb, the stronger the enemy team gets: both parts start with the + a comparative."
+    },
+    {
+     "text": "That's normal. The highest you climb, the stronger the enemy team gets.",
+     "right": false,
+     "tag": "superlative-for-comparative",
+     "ru": "The highest значит «выше всего», это превосходная степень. Здесь две вещи растут вместе: нужно the higher.",
+     "en": "The highest is the superlative. The rank and the enemies' strength rise together, so you need the comparative: the higher."
+    },
+    {
+     "text": "That's normal. The higher you climb, stronger the enemy team gets.",
+     "right": false,
+     "tag": "comparative-without-the",
+     "ru": "Во второй части пропало the: the stronger the enemy team gets. Обе части начинаются с the.",
+     "en": "The second part has lost its the: the stronger the enemy team gets. Both parts start with the."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "climb — здесь: подниматься в рейтинге"
+  },
+  {
+   "theme": "b2-the-more-the-better",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Can I bring my cousin to your party?",
+   "full": "Sure! The more, the merrier.",
+   "options": [
+    {
+     "text": "Sure! Than more, than merrier.",
+     "right": false,
+     "tag": "than-for-the",
+     "ru": "«Чем больше, тем веселее» не переводят через than: than нужен в сравнении вроде more than. Говорят the more, the merrier.",
+     "en": "Than is for a comparison like more than. The fixed short form is the more, the merrier."
+    },
+    {
+     "text": "Sure! The more, the merrier.",
+     "right": true,
+     "tag": null,
+     "ru": "The more, the merrier: «чем больше, тем веселее». Короткая форма без глагола, но the стоит в обеих частях.",
+     "en": "The more, the merrier: a short form with no verb, but both parts start with the + a comparative."
+    },
+    {
+     "text": "Sure! The more, merrier.",
+     "right": false,
+     "tag": "comparative-without-the",
+     "ru": "Во второй части пропало the: the merrier. Второе the здесь остаётся всегда, оно стоит на месте «тем».",
+     "en": "The second part has lost its the: the merrier. The second the always stays here: it stands where Russian has «тем»."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "merry — весёлый"
+  }
+ ],
+ "placement": []
+}
