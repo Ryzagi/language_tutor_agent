@@ -126,7 +126,7 @@
      "right": false,
      "tag": "conjunction-before-absolute",
      "ru": "As здесь лишнее: as в значении «так как» требует полного предложения (as there were no taxis), а there being и без as называет причину.",
-     "en": "As is extra here: as for a reason needs a full clause (as there were no taxis), and there being gives the reason without as."
+     "en": "As is extra here: as, in the sense of because, needs a full clause (as there were no taxis), and there being gives the reason without as."
     },
     {
      "text": "There being",
@@ -173,7 +173,7 @@
      "right": false,
      "tag": "conjunction-before-absolute",
      "ru": "Since здесь лишнее: после since в значении «так как» нужно полное предложение (since there were no further questions). There being само называет причину.",
-     "en": "Since is one word too many here: since for a reason needs a full clause (since there were no further questions). There being gives the reason by itself."
+     "en": "Since is one word too many here: since, in the sense of because, needs a full clause (since there were no further questions). There being gives the reason by itself."
     }
    ],
    "translation_ru": null,
@@ -282,11 +282,11 @@
      "en": "It being is a phrase about the time: the first warm day had come. Its subject, it, is its own, not the park, and there is no verb with a tense."
     },
     {
-     "text": "As it being",
+     "text": "There being",
      "right": false,
-     "tag": "conjunction-before-absolute",
-     "ru": "As перед it being лишнее: as в значении «так как» требует полного предложения (as it was the first warm day). Оборот и без as называет причину.",
-     "en": "As is extra before it being: as for a reason needs a full clause (as it was the first warm day). The phrase gives the reason without as."
+     "tag": "there-for-it",
+     "ru": "There being сообщает, что что-то есть, а здесь оборот называет день. О дне и времени английский говорит it: it being. Русское «был первый тёплый день» читают как there was.",
+     "en": "There being says that something exists, but here the phrase names the day. About a day or a time, English says it: it being. Russian «был первый тёплый день» is read as there was."
     }
    ],
    "translation_ru": null,
@@ -320,6 +320,13 @@
      "tag": "dangling-participle",
      "ru": "Без it причастие being относится к neither team: будто команды и есть решающая игра.",
      "en": "Without it, being refers to neither team, as if the teams were the deciding game."
+    },
+    {
+     "text": "There being",
+     "right": false,
+     "tag": "there-for-it",
+     "ru": "There being сообщает, что что-то есть, а здесь оборот называет сам момент, решающую игру. О дне, времени или таком моменте говорят it: it being.",
+     "en": "There being says that something exists, but here the phrase names the moment itself, the deciding game. For a day, a time or such a moment, English says it: it being."
     }
    ],
    "translation_ru": null,
@@ -352,7 +359,14 @@
      "right": false,
      "tag": "conjunction-before-absolute",
      "ru": "Because здесь лишнее: после because без of нужно полное предложение (because it was the weekend). It being само называет причину.",
-     "en": "Because is extra here: because without of needs a full clause (because it was the weekend). It being gives the reason by itself."
+     "en": "Because is extra here: without of after it, because needs a full clause (because it was the weekend). It being gives the reason by itself."
+    },
+    {
+     "text": "There being",
+     "right": false,
+     "tag": "there-for-it",
+     "ru": "There being сообщает, что что-то есть, а здесь оборот называет время, выходные. О дне и времени говорят it: it being. Русское «были выходные» читают как there were.",
+     "en": "There being says that something exists, but here the phrase names the time, the weekend. About a day or a time, English says it: it being. Russian «были выходные» is read as there were."
     }
    ],
    "translation_ru": null,
@@ -371,7 +385,7 @@
      "right": false,
      "tag": "finite-verb-in-absolute",
      "ru": "Weather permits — глагол в личной форме, и без if он здесь не держится. Нужно weather permitting или if the weather permits.",
-     "en": "Weather permits has a verb with a tense, and without if it does not stand here. You need weather permitting, or if the weather permits."
+     "en": "Weather permits has a verb with a tense, and without if, it cannot stand here. You need weather permitting, or if the weather permits."
     },
     {
      "text": "permitting",
@@ -425,7 +439,7 @@
      "right": false,
      "tag": "conjunction-before-absolute",
      "ru": "As с этим оборотом не сочетается: as в значении «так как» требует полного предложения (as the roads were icy). Оборот сам называет причину.",
-     "en": "As does not go with this phrase: as for a reason needs a full clause (as the roads were icy). The phrase gives the reason by itself."
+     "en": "As does not go with this phrase: as, in the sense of because, needs a full clause (as the roads were icy). The phrase gives the reason by itself."
     }
    ],
    "translation_ru": null,
@@ -458,7 +472,14 @@
      "right": false,
      "tag": "conjunction-before-absolute",
      "ru": "As здесь лишнее: после as в значении «так как» нужно полное предложение (as it was New Year's Day), а it being и так называет причину.",
-     "en": "As is extra here: as for a reason needs a full clause after it (as it was New Year's Day), and it being gives the reason anyway."
+     "en": "As is extra here: as, in the sense of because, needs a full clause after it (as it was New Year's Day), and it being gives the reason anyway."
+    },
+    {
+     "text": "There being New Year's Day, only one pharmacy in town was open.",
+     "right": false,
+     "tag": "there-for-it",
+     "ru": "О дне здесь говорят it: it being New Year's Day. There being сообщало бы, что что-то есть; русское «был Новый год» читают как there was, отсюда ошибка.",
+     "en": "About a day, English says it here: it being New Year's Day. There being would say that something exists; Russian «был Новый год» is read as there was, hence the slip."
     }
    ],
    "translation_ru": null,
@@ -513,18 +534,18 @@
      "en": "It was past midnight is a full sentence, and careful writing does not join it to the next one with a comma. The phrase takes being instead of was."
     },
     {
-     "text": "Being past midnight, the last train had long since left.",
+     "text": "There being past midnight, the last train had long since left.",
      "right": false,
-     "tag": "dangling-participle",
-     "ru": "Без it причастие being повисает на the last train: будто поезд и есть «за полночь».",
-     "en": "Without it, being hangs on the last train, as if the train were past midnight."
+     "tag": "there-for-it",
+     "ru": "О времени здесь говорят it: it being past midnight. There being сообщает, что что-то есть, а «за полночь» — это время, а не предмет.",
+     "en": "About a time, English says it here: it being past midnight. There being says that something exists, and past midnight is a time, not a thing."
     },
     {
      "text": "Since it being past midnight, the last train had long since left.",
      "right": false,
      "tag": "conjunction-before-absolute",
      "ru": "Since здесь лишнее: since в значении «так как» требует полного предложения (since it was past midnight). It being и без него называет причину.",
-     "en": "Since is extra here: since for a reason needs a full clause (since it was past midnight). It being gives the reason without it."
+     "en": "Since is extra here: since, in the sense of because, needs a full clause (since it was past midnight). It being gives the reason without it."
     },
     {
      "text": "It being past midnight, the last train had long since left.",
@@ -571,7 +592,7 @@
      "right": false,
      "tag": "conjunction-before-absolute",
      "ru": "Because перед оборотом лишнее: because без of требует полного предложения (because there were no witnesses). There being само называет причину.",
-     "en": "Because is extra before the phrase: because without of needs a full clause (because there were no witnesses). There being gives the reason by itself."
+     "en": "Because is extra before the phrase: without of after it, because needs a full clause (because there were no witnesses). There being gives the reason by itself."
     }
    ],
    "translation_ru": null,
@@ -611,7 +632,7 @@
      "right": false,
      "tag": "conjunction-before-absolute",
      "ru": "As перед оборотом лишнее: as в значении «так как» требует полного предложения (as the test server was down).",
-     "en": "As is extra before the phrase: as for a reason needs a full clause (as the test server was down)."
+     "en": "As is extra before the phrase: as, in the sense of because, needs a full clause (as the test server was down)."
     }
    ],
    "translation_ru": null,
@@ -640,11 +661,11 @@
      "en": "The car was repaired is a full sentence, and the comma joins it to a second one. The phrase has no was: the car repaired."
     },
     {
-     "text": "Being repaired, we drove on towards the border.",
+     "text": "Repaired, we drove on towards the border.",
      "right": false,
      "tag": "dangling-participle",
-     "ru": "Без the car причастие относится к we: выходит, что чинили нас самих.",
-     "en": "Without the car, the participle goes with we, so it says that we ourselves were being repaired."
+     "ru": "Без the car у repaired нет своего подлежащего, и оно относится к we: выходит, что починили нас самих.",
+     "en": "Without the car, repaired has no subject of its own and goes with we, as if we ourselves had been repaired."
     }
    ],
    "translation_ru": null,
@@ -670,7 +691,7 @@
      "right": false,
      "tag": "conjunction-before-absolute",
      "ru": "Since перед оборотом лишнее: since в значении «так как» требует полного предложения (since the flat was too small). Оборот сам называет причину.",
-     "en": "Since is extra before the phrase: since for a reason needs a full clause (since the flat was too small). The phrase gives the reason by itself."
+     "en": "Since is extra before the phrase: since, in the sense of because, needs a full clause (since the flat was too small). The phrase gives the reason by itself."
     },
     {
      "text": "The flat being too small for a party, Gosha booked a room in a café.",
@@ -710,7 +731,7 @@
      "right": false,
      "tag": "conjunction-before-absolute",
      "ru": "As перед there being лишнее: as в значении «так как» требует полного предложения (as there was no tester). Оборот сам называет причину.",
-     "en": "As is extra before there being: as for a reason needs a full clause (as there was no tester). The phrase gives the reason by itself."
+     "en": "As is extra before there being: as, in the sense of because, needs a full clause (as there was no tester). The phrase gives the reason by itself."
     },
     {
      "text": "There being no tester on the team, I did all the testing for two years.",
@@ -742,7 +763,7 @@
      "text": "It being nobody else on shift, I handled the client's complaint myself.",
      "right": false,
      "tag": "it-for-there",
-     "ru": "Что кого-то не было на смене, говорят через there, не it: there being nobody else. It being называет день или обстоятельство, а не то, кого нет.",
+     "ru": "О том, что на смене больше никого не было, говорят через there, не it: there being nobody else. It being называет день или обстоятельство, а не то, кого нет.",
      "en": "Saying that nobody else was there takes there, not it: there being nobody else. It being names a day or a situation, not someone missing."
     },
     {
@@ -750,7 +771,7 @@
      "right": false,
      "tag": "conjunction-before-absolute",
      "ru": "Because здесь лишнее: because без of требует полного предложения (because there was nobody else on shift).",
-     "en": "Because is extra here: because without of needs a full clause (because there was nobody else on shift)."
+     "en": "Because is extra here: without of after it, because needs a full clause (because there was nobody else on shift)."
     }
    ],
    "translation_ru": null,
@@ -783,7 +804,7 @@
      "right": false,
      "tag": "conjunction-before-absolute",
      "ru": "As здесь лишнее: as в значении «так как» требует полного предложения (as it is a public holiday). It being само называет причину.",
-     "en": "As is extra here: as for a reason needs a full clause (as it is a public holiday). It being gives the reason by itself."
+     "en": "As is extra here: as, in the sense of because, needs a full clause (as it is a public holiday). It being gives the reason by itself."
     }
    ],
    "translation_ru": null,
@@ -794,7 +815,7 @@
    "kind": "pick_reply",
    "interest": "marvel_rivals",
    "contrast": false,
-   "sentence": "Why did your team play so carefully on the last map?",
+   "sentence": "Congratulations on the win! For the viewers at home: why did your team play so carefully on the last map?",
    "full": "It being the last map of the final, nobody wanted to make the first mistake.",
    "options": [
     {
@@ -809,7 +830,7 @@
      "right": false,
      "tag": "conjunction-before-absolute",
      "ru": "As здесь лишнее: as в значении «так как» требует полного предложения (as it was the last map of the final).",
-     "en": "As is extra here: as for a reason needs a full clause (as it was the last map of the final)."
+     "en": "As is extra here: as, in the sense of because, needs a full clause (as it was the last map of the final)."
     },
     {
      "text": "It being the last map of the final, nobody wanted to make the first mistake.",
@@ -849,7 +870,7 @@
      "right": false,
      "tag": "conjunction-before-absolute",
      "ru": "Since перед оборотом лишнее: since в значении «так как» требует полного предложения (since there was no Wi-Fi).",
-     "en": "Since is extra before the phrase: since for a reason needs a full clause (since there was no Wi-Fi)."
+     "en": "Since is extra before the phrase: since, in the sense of because, needs a full clause (since there was no Wi-Fi)."
     },
     {
      "text": "Being no Wi-Fi, we had to talk to each other. Shocking, I know.",
@@ -875,7 +896,7 @@
      "right": false,
      "tag": "that-what",
      "ru": "«То, что» по-английски одно what. That перед what здесь лишнее: оно переводит «то» второй раз.",
-     "en": "English says «то, что» with what alone. Here that before what is extra: it translates «то» a second time."
+     "en": "English says «то, что» with what alone. Here, that before what is extra: it translates «то» a second time."
     },
     {
      "text": "What",
@@ -888,8 +909,8 @@
      "text": "All what",
      "right": false,
      "tag": "what-for-which",
-     "ru": "После all what здесь не ставят: либо all my aunt grew (всё, что вырастила тётя), либо просто what.",
-     "en": "Here what does not follow all: say either all my aunt grew or just what my aunt grew."
+     "ru": "What после all здесь не ставят: либо all my aunt grew (всё, что вырастила тётя), либо просто what.",
+     "en": "Here, what does not follow all: say either all my aunt grew or just what my aunt grew."
     }
    ],
    "translation_ru": null,
@@ -908,7 +929,7 @@
      "right": false,
      "tag": "that-what",
      "ru": "В what уже есть «то»: that перед ним здесь повторяет «то» ещё раз.",
-     "en": "What already holds the «то». Here that before it repeats «то» once more."
+     "en": "What already holds the «то». Here, that before it repeats «то» once more."
     },
     {
      "text": "All what",
@@ -921,7 +942,7 @@
      "text": "Everything what",
      "right": false,
      "tag": "what-for-which",
-     "ru": "После everything what здесь не нужно: everything the builders found или просто what.",
+     "ru": "What после everything здесь не нужно: everything the builders found или просто what.",
      "en": "After everything, what is not needed here: everything the builders found, or just what."
     },
     {
@@ -955,13 +976,13 @@
      "right": false,
      "tag": "that-what",
      "ru": "«Чинит то, что мы ломаем» по-английски fixes what we break: that перед what здесь лишнее.",
-     "en": "English says fixes what we break. Here that before what is one word too many."
+     "en": "English says fixes what we break. Here, that before what is one word too many."
     },
     {
      "text": "everything what",
      "right": false,
      "tag": "what-for-which",
-     "ru": "После everything what здесь лишнее: everything the rest of us break или просто what.",
+     "ru": "What после everything здесь лишнее: everything the rest of us break или просто what.",
      "en": "After everything, what is extra here: everything the rest of us break, or simply what."
     }
    ],
@@ -987,8 +1008,8 @@
      "text": "Everything what",
      "right": false,
      "tag": "what-for-which",
-     "ru": "После everything what здесь не ставят: everything you sent me или просто what you sent me.",
-     "en": "Here what does not follow everything: everything you sent me, or simply what you sent me."
+     "ru": "What после everything здесь не ставят: everything you sent me или просто what you sent me.",
+     "en": "Here, what does not follow everything: everything you sent me, or simply what you sent me."
     },
     {
      "text": "What",
@@ -1014,7 +1035,7 @@
      "right": false,
      "tag": "that-what",
      "ru": "В what уже есть «то», и that перед ним здесь лишнее.",
-     "en": "What already holds the «то», so here that before it is extra."
+     "en": "What already holds the «то». Here, that before it is extra."
     },
     {
      "text": "what",
@@ -1027,7 +1048,7 @@
      "text": "everything what",
      "right": false,
      "tag": "what-for-which",
-     "ru": "После everything what здесь не нужно: everything you like или одно what.",
+     "ru": "What после everything здесь не нужно: everything you like или одно what.",
      "en": "After everything, no what is needed here: everything you like, or what alone."
     },
     {
@@ -1087,14 +1108,14 @@
      "right": true,
      "tag": null,
      "ru": "Whoever значит «тот, кто» и вместе со своим глаголом collects работает как подлежащее. Главный глагол must идёт сразу, без запятой.",
-     "en": "Whoever means «тот, кто», and with its verb collects it works as the subject. The main verb, must, follows at once, with no comma."
+     "en": "Whoever means «тот, кто», and together with its verb, collects, it works as the subject. The main verb, must, follows at once, with no comma."
     },
     {
      "text": "Who collects a child after six must let the teacher know in advance.",
      "right": false,
      "tag": "who-for-whoever",
-     "ru": "Who одно здесь «тот, кто» не передаёт: в начале письма оно читается как вопрос «кто забирает?». Подлежащее здесь — whoever.",
-     "en": "Who alone does not mean «тот, кто» here: at the start of a letter it reads as the question «кто забирает?». The subject here is whoever."
+     "ru": "Who одно здесь «тот, кто» не передаёт: в начале предложения оно читается как вопрос «кто забирает?». Подлежащее здесь — whoever.",
+     "en": "Who alone does not mean «тот, кто» here: at the start of a sentence it reads as the question «кто забирает?». The subject here is whoever."
     },
     {
      "text": "Whoever collects a child after six, must let the teacher know in advance.",
@@ -1112,66 +1133,66 @@
    "kind": "pick_sentence",
    "interest": "tech",
    "contrast": false,
-   "sentence": "Как написать в правилах команды: «Тот, кто ломает сборку, чинит её раньше всего остального»?",
-   "full": "Whoever breaks the build fixes it before doing anything else.",
+   "sentence": "Как написать в отчёте за неделю: «Всё, о чём пользователи сообщили на этой неделе, уже исправлено»?",
+   "full": "Whatever users have reported this week has already been fixed.",
    "options": [
     {
-     "text": "Who breaks the build fixes it before doing anything else.",
+     "text": "Whatever have users reported this week has already been fixed.",
      "right": false,
-     "tag": "who-for-whoever",
-     "ru": "Для «тот, кто» в начале правила одного who мало: здесь нужно whoever. Who breaks the build читается как начало вопроса.",
-     "en": "For «тот, кто» at the start of a rule, who alone is not enough: here you need whoever. Who breaks the build reads like the start of a question."
+     "tag": "direct-question-order",
+     "ru": "Have users reported — порядок вопроса, а здесь это часть подлежащего. Внутри нужен обычный порядок: users have reported.",
+     "en": "Have users reported is question order, but here it is part of the subject. Inside it, use a statement's order: users have reported."
     },
     {
-     "text": "Whoever breaks the build fixes it before doing anything else.",
+     "text": "Whatever users have reported this week has already been fixed.",
      "right": true,
      "tag": null,
-     "ru": "«Тот, кто ломает» — это whoever breaks: вся эта часть — подлежащее, и глагол fixes идёт за ней без запятой.",
-     "en": "«Тот, кто ломает» is whoever breaks: the whole part is the subject, and the verb fixes follows it with no comma."
+     "ru": "Whatever users have reported this week — подлежащее («всё, о чём сообщили»), порядок внутри обычный: users have reported. Has идёт без запятой.",
+     "en": "Whatever users have reported this week is the subject, with a statement's order inside: users have reported. The verb has follows with no comma."
     },
     {
-     "text": "Whoever breaks the build, fixes it before doing anything else.",
+     "text": "Whatever users have reported this week, has already been fixed.",
      "right": false,
      "tag": "comma-after-subject-clause",
-     "ru": "Здесь whoever breaks the build — подлежащее, и запятая отрывает его от глагола fixes. По-английски её здесь не ставят.",
-     "en": "Here whoever breaks the build is the subject, and the comma cuts it off from its verb, fixes. English puts no comma here."
+     "ru": "Часть с whatever здесь — подлежащее, и запятая перед has её отрывает. По-русски запятая там есть, а по-английски здесь нет.",
+     "en": "Here the whatever-part is the subject, and a comma before has cuts it off. Russian puts a comma there; here English does not."
     }
    ],
    "translation_ru": null,
-   "gloss": "build — сборка программы"
+   "gloss": null
   },
   {
    "theme": "c2-nominal-relative",
    "kind": "pick_sentence",
    "interest": "lol",
    "contrast": false,
-   "sentence": "Как написать в правилах розыгрыша на стриме: «Тот, кто угадает итоговый счёт серии, получит скин»?",
-   "full": "Whoever guesses the final score of the series wins a skin.",
+   "sentence": "Как написать в отчёте о матче: «Всё, что синяя команда задумала у Барона, ни к чему не привело»?",
+   "full": "Whatever the blue team was planning around Baron came to nothing.",
    "options": [
     {
-     "text": "Who guesses the final score of the series wins a skin.",
+     "text": "Whatever was the blue team planning around Baron came to nothing.",
      "right": false,
-     "tag": "who-for-whoever",
-     "ru": "Здесь нужно «тот, кто», а не вопрос «кто?»: в начале правила это whoever, одного who мало.",
-     "en": "Here the sentence needs «тот, кто», not the question «кто?»: at the start of a rule that is whoever, and who alone is not enough."
+     "tag": "direct-question-order",
+     "ru": "Was the blue team planning — порядок вопроса, а здесь это часть подлежащего. Внутри нужен обычный порядок: the blue team was planning.",
+     "en": "Was the blue team planning is question order, but here it is part of the subject. Inside it, use a statement's order: the blue team was planning."
     },
     {
-     "text": "Whoever guesses the final score of the series, wins a skin.",
+     "text": "Whatever the blue team was planning around Baron, came to nothing.",
      "right": false,
      "tag": "comma-after-subject-clause",
-     "ru": "Вся часть с whoever здесь — подлежащее, и перед wins запятую не ставят. Русская запятая здесь лишняя.",
-     "en": "The whole whoever-part is the subject here, so no comma goes before wins. The Russian comma does not carry over."
+     "ru": "Здесь часть с whatever — подлежащее, и перед came запятую не ставят, хотя по-русски она стоит.",
+     "en": "Here the whatever-part is the subject, so no comma goes before came, though Russian puts one there."
     },
     {
-     "text": "Whoever guesses the final score of the series wins a skin.",
+     "text": "Whatever the blue team was planning around Baron came to nothing.",
      "right": true,
      "tag": null,
-     "ru": "Whoever guesses the final score — подлежащее: «тот, кто угадает». Глагол wins идёт следом, без запятой.",
-     "en": "Whoever guesses the final score is the subject: «тот, кто угадает». The verb wins comes next, with no comma."
+     "ru": "Whatever the blue team was planning — подлежащее («всё, что задумала синяя команда»), порядок внутри обычный: the blue team was. Came идёт без запятой.",
+     "en": "Whatever the blue team was planning is the subject, with a statement's order inside: the blue team was planning. Came follows with no comma."
     }
    ],
    "translation_ru": null,
-   "gloss": "skin — облик чемпиона в игре"
+   "gloss": "Baron — Барон, сильный нейтральный монстр в League of Legends"
   },
   {
    "theme": "c2-nominal-relative",
@@ -1186,7 +1207,7 @@
      "right": false,
      "tag": "that-what",
      "ru": "«То, что» — это одно what, «то» в нём уже есть. That перед what здесь лишнее.",
-     "en": "«То, что» is what alone: the «то» is already inside it. Here that before what is one word too many."
+     "en": "«То, что» is what alone: the «то» is already inside it. Here, that before what is one word too many."
     },
     {
      "text": "What had he written in his last letter surprised the whole family.",
@@ -1239,8 +1260,8 @@
      "text": "Everything what our patients are telling us helps us improve every month.",
      "right": false,
      "tag": "what-for-which",
-     "ru": "После everything what здесь не ставят: everything our patients are telling us или просто what.",
-     "en": "Here what does not follow everything: everything our patients are telling us, or just what."
+     "ru": "What после everything здесь не ставят: everything our patients are telling us или просто what.",
+     "en": "Here, what does not follow everything: everything our patients are telling us, or just what."
     },
     {
      "text": "What our patients are telling us, helps us improve every month.",
@@ -1306,7 +1327,7 @@
      "right": false,
      "tag": "that-what",
      "ru": "«С тем, над чем» — это with what: «то» уже внутри what, и that перед ним здесь лишнее.",
-     "en": "«С тем, над чем» is with what: the «то» is already inside what, so here that before it is extra."
+     "en": "«С тем, над чем» is with what: the «то» is already inside what. Here, that before it is extra."
     },
     {
      "text": "I would be glad to help with what is the team working on now.",
@@ -1353,7 +1374,7 @@
      "right": false,
      "tag": "comma-after-subject-clause",
      "ru": "Здесь whoever picks Jeff the Land Shark — подлежащее, и запятая перед plays не нужна, хотя по-русски её ставят.",
-     "en": "Here whoever picks Jeff the Land Shark is the subject, so no comma goes before plays, though Russian puts one there."
+     "en": "Here, whoever picks Jeff the Land Shark is the subject, so no comma goes before plays, though Russian puts one there."
     }
    ],
    "translation_ru": null,
@@ -1412,7 +1433,7 @@
      "right": false,
      "tag": "that-what",
      "ru": "«То, что взял» — это what they took: «то» уже внутри what, that здесь лишнее.",
-     "en": "«То, что взял» is what they took: the «то» is already inside what, so that is extra here."
+     "en": "«То, что взял» is what they took: the «то» is already inside what, and the word that is extra here."
     },
     {
      "text": "Whoever takes someone else's food, replaces what they took.",
@@ -1459,13 +1480,13 @@
      "right": false,
      "tag": "that-what",
      "ru": "«То, что сделали» — это одно what. That перед ним здесь повторяет «то» ещё раз.",
-     "en": "«То, что сделали» is what alone. Here that before it repeats the «то» once more."
+     "en": "«То, что сделали» is what alone. Here, that before it repeats the «то» once more."
     },
     {
      "text": "I love everything what they have done with the place.",
      "right": false,
      "tag": "what-for-which",
-     "ru": "После everything what здесь лишнее: everything they have done или просто what.",
+     "ru": "What после everything здесь лишнее: everything they have done или просто what.",
      "en": "After everything, what is extra here: everything they have done, or simply what."
     }
    ],
@@ -1478,24 +1499,24 @@
    "interest": "general",
    "contrast": false,
    "sentence": "How did your talk at the conference go?",
-   "full": "Well, I think. What I said about the budget got everyone's attention.",
+   "full": "Really well! What I said about the budget got everyone's attention.",
    "options": [
     {
-     "text": "Well, I think. That what I said about the budget got everyone's attention.",
+     "text": "Really well! That what I said about the budget got everyone's attention.",
      "right": false,
      "tag": "that-what",
      "ru": "That перед what здесь лишнее: what уже значит «то, что».",
-     "en": "Here that before what is extra: what already means «то, что»."
+     "en": "Here, that before what is extra: what already means «то, что»."
     },
     {
-     "text": "Well, I think. What I said about the budget got everyone's attention.",
+     "text": "Really well! What I said about the budget got everyone's attention.",
      "right": true,
      "tag": null,
      "ru": "What I said about the budget — подлежащее («мои слова о бюджете»), его глагол got. «То» уже внутри what.",
      "en": "What I said about the budget is the subject, and got is its verb. The «то» is already inside what."
     },
     {
-     "text": "Well, I think. All what I said about the budget got everyone's attention.",
+     "text": "Really well! All what I said about the budget got everyone's attention.",
      "right": false,
      "tag": "what-for-which",
      "ru": "All what здесь не говорят: либо all I said, либо одно what I said.",
@@ -1518,14 +1539,14 @@
      "right": false,
      "tag": "that-what",
      "ru": "«То, что поменяли» — это what the team changed. That здесь лишнее: «то» уже внутри what.",
-     "en": "«То, что поменяли» is what the team changed. Here that is extra: the «то» is already inside what."
+     "en": "«То, что поменяли» is what the team changed. Here the word that is extra: the «то» is already inside what."
     },
     {
      "text": "No. Everything what the team changed has only made it worse.",
      "right": false,
      "tag": "what-for-which",
-     "ru": "После everything what здесь не ставят: everything the team changed или просто what.",
-     "en": "Here what does not follow everything: everything the team changed, or just what."
+     "ru": "What после everything здесь не ставят: everything the team changed или просто what.",
+     "en": "Here, what does not follow everything: everything the team changed, or just what."
     },
     {
      "text": "No. What the team changed has only made it worse.",
@@ -1558,7 +1579,7 @@
      "right": false,
      "tag": "that-what",
      "ru": "В what уже есть «то», поэтому that перед ним здесь лишнее.",
-     "en": "What already holds the «то», so here that before it is extra."
+     "en": "What already holds the «то». Here, that before it is extra."
     },
     {
      "text": "All what she tells scared children always seems to work.",
@@ -1584,7 +1605,7 @@
      "right": false,
      "tag": "that-what",
      "ru": "«Верю в то, что вы строите» — это believe in what: that перед what здесь лишнее.",
-     "en": "English says believe in what you are building. Here that before what is one word too many."
+     "en": "English says believe in what you are building. Here, that before what is one word too many."
     },
     {
      "text": "Because I believe in what you are building here.",
@@ -1597,8 +1618,15 @@
      "text": "Because I believe in everything what you are building here.",
      "right": false,
      "tag": "what-for-which",
-     "ru": "После everything what здесь не нужно: everything you are building или одно what.",
+     "ru": "What после everything здесь не нужно: everything you are building или одно what.",
      "en": "After everything, no what is needed here: everything you are building, or what alone."
+    },
+    {
+     "text": "Because I believe in what are you building here.",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "Это не вопрос, а дополнение после in: порядок внутри обычный, you are building, а не are you building.",
+     "en": "This is not a question but the object after in, so the order inside is you are building, not are you building."
     }
    ],
    "translation_ru": null,
@@ -1617,14 +1645,14 @@
      "right": false,
      "tag": "that-what",
      "ru": "«То, что она умеет» — это одно what: that перед ним здесь лишнее.",
-     "en": "«То, что она умеет» is what alone: here that before it is extra."
+     "en": "«То, что она умеет» is what alone: here, that before it is extra."
     },
     {
      "text": "Yes! Everything what she can do with her shield looks unreal.",
      "right": false,
      "tag": "what-for-which",
-     "ru": "После everything what здесь не ставят: everything she can do или просто what.",
-     "en": "Here what does not follow everything: everything she can do, or just what."
+     "ru": "What после everything здесь не ставят: everything she can do или просто what.",
+     "en": "Here, what does not follow everything: everything she can do, or just what."
     },
     {
      "text": "Yes! What she can do with her shield looks unreal.",
@@ -1650,7 +1678,7 @@
      "right": false,
      "tag": "who-for-whoever",
      "ru": "В начале правила «тот, кто» — это whoever. Одно who здесь читается как вопрос «кто?».",
-     "en": "At the start of a rule, «тот, кто» is whoever. Here who alone reads as the question «кто?»."
+     "en": "At the start of a rule, «тот, кто» is whoever. Here, who alone reads as the question «кто?»."
     },
     {
      "text": "He wrote, \"Whoever gets the fewest kills pays for what we order.\"",
@@ -1664,13 +1692,13 @@
      "right": false,
      "tag": "that-what",
      "ru": "«То, что закажем» — это what we order: that перед what здесь лишнее.",
-     "en": "«То, что закажем» is what we order: here that before what is extra."
+     "en": "«То, что закажем» is what we order: here, that before what is extra."
     },
     {
      "text": "He wrote, \"Whoever gets the fewest kills pays for everything what we order.\"",
      "right": false,
      "tag": "what-for-which",
-     "ru": "После everything what здесь не нужно: everything we order или просто what.",
+     "ru": "What после everything здесь не нужно: everything we order или просто what.",
      "en": "After everything, no what is needed here: everything we order, or just what."
     }
    ],
@@ -1697,7 +1725,7 @@
      "right": false,
      "tag": "that-what",
      "ru": "«То, что не доедим» — это what we can't finish. That перед what здесь лишнее.",
-     "en": "«То, что не доедим» is what we can't finish. Here that before what is extra."
+     "en": "«То, что не доедим» is what we can't finish. Here, that before what is extra."
     },
     {
      "text": "Let's put what we can't finish in boxes so everyone can take some home.",
