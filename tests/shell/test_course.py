@@ -89,8 +89,8 @@ def redundant(prerequisites: dict[str, tuple[str, ...]]) -> dict[str, list[str]]
     return found
 
 
-def test_the_pack_holds_the_26_and_the_209_new_themes_of_a0_to_c2_in_map_order():
-    assert len(PACK) == 235 and len(NEW) == 209
+def test_the_pack_holds_the_26_and_the_211_new_themes_of_a0_to_c2_in_map_order():
+    assert len(PACK) == 237 and len(NEW) == 211
     assert set(PACK) - set(NEW) == ONLY_26
     assert {PACK[theme_id].level for theme_id in NEW} == {Level.A0, Level.A1, Level.A2, Level.B1, Level.B2, Level.C1, Level.C2}
     assert list(PACK) == [t.id for t in sorted(PACK.values(), key=lambda t: (t.level, t.order))]
@@ -383,7 +383,7 @@ def test_the_command_lists_every_theme_in_map_order_marked_live_or_not():
     assert lines[224].split()[:4] == ["c1-prepositional-phrases", "C1", "225", "live"]  # the last new theme of C1
     assert lines[226].split()[:4] == ["c2-were-to", "C2", "227", "live"]  # the first new theme of C2
     assert lines[234].split()[:4] == ["c2-articles-proper-names", "C2", "235", "live"]  # the last new theme of C2
-    assert set(marks.values()) == {"live"}  # every theme of the pack has its stock
+    assert lines[235].split()[:4] == ["c2-passive-prepositional", "C2", "236", "not-live"]  # a C2 theme with no stock yet
 
 
 def test_the_pack_data_is_read_relative_to_the_module():

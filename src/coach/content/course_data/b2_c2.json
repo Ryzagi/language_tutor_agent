@@ -9916,6 +9916,292 @@
     "An explanation never says that names never take an article (a Picasso) or that a name with a always means a work (a new Einstein is a person): say that here the name means a painting by Picasso, so it takes a like any painting, or that here Einstein means a person like him. For two Picasso it says that here the name takes -s like any noun, never that Picasso cannot be plural. For a next Messi it never says that a cannot stand before next (There won't be a next time. is right): say that here the next Messi is the one who will follow him, so English says the.",
     "The learner knows articles with place names and families (b1-articles-names), a or the with abstract nouns (c1-articles-abstract) and the C2 themes before this one. Fixed subjunctive phrases (come what may) come in the next theme: keep them out."
    ]
+  },
+  {
+   "id": "c2-passive-prepositional",
+   "level": "C2",
+   "order": 236,
+   "prerequisites": [
+    "b2-passive-tenses",
+    "b1-verb-prepositions",
+    "b1-preposition-at-end"
+   ],
+   "type": "grammar",
+   "title_ru": "Was laughed at, was made to wait: пассив с предлогом и с to",
+   "title_en": "Passive with a preposition and after make, see, hear: was laughed at, was made to wait",
+   "risk": "high",
+   "rule_card": {
+    "summary": "В пассиве предлог глагола остаётся после третьей формы: laugh at → He was laughed at. А после make, see и hear глагол в начальной форме идёт без to только в активе (made us wait), в пассиве перед ним нужно to: We were made to wait.",
+    "pattern": "was laughed at · was made / seen + to + глагол",
+    "examples": [
+     "Nobody likes *being laughed at*.",
+     "My grandad *was operated on* last week.",
+     "He *was seen to leave* the bank at ten."
+    ],
+    "trap": "«Его прооперировали» даёт «He was operated» без on, а по образцу made us wait пишут «We were made wait»."
+   },
+   "notes": {
+    "tests": "Forming the passive of a verb that takes a preposition, with the preposition kept after the participle (was laughed at, was operated on, is looked after, has been dealt with, had not been slept in, was taken care of), and the passive of make, see and hear + a verb, with to before the verb where the active has none (was made to wait, was seen to leave, was heard to say).",
+    "mistakes": [
+     {
+      "tag": "passive-preposition-dropped",
+      "family": "prepositions",
+      "owner": "c2-passive-prepositional",
+      "slot": "prep",
+      "what_ru": "Теряет в пассиве предлог глагола: was operated вместо was operated on, was laughed вместо was laughed at.",
+      "what_en": "Leaves out the verb's preposition in the passive (was operated instead of was operated on, was laughed instead of was laughed at).",
+      "wrong": "My grandad was operated last week and is already home.",
+      "right": "My grandad was operated on last week and is already home.",
+      "from_russian": "«Дедушку прооперировали», «над ним смеялись»: «оперировать» в русском обходится без предлога, а «над» стоит перед человеком; когда человек становится подлежащим, предлогу не находят места и теряют его."
+     },
+     {
+      "tag": "verb-over-for-nad",
+      "family": "prepositions",
+      "owner": "b1-verb-prepositions",
+      "slot": "prep",
+      "what_ru": "Ставит после laughed предлог over, как в «смеялись над»: being laughed over.",
+      "what_en": "Uses over after laughed because the Russian phrase has its word for over (being laughed over).",
+      "wrong": "Nobody likes being laughed over.",
+      "right": "Nobody likes being laughed at.",
+      "from_russian": "«Над ним смеялись»: русское «над» переводят как over."
+     },
+     {
+      "tag": "calque-verb-preposition",
+      "family": "prepositions",
+      "owner": "a1-listen-to",
+      "slot": "prep",
+      "what_ru": "Переводит русский предлог дословно: has been taken care about вместо taken care of, как в «позаботились о».",
+      "what_en": "Translates the Russian preposition in take care of (has been taken care about).",
+      "wrong": "Don't worry, the tickets have already been taken care about.",
+      "right": "Don't worry, the tickets have already been taken care of.",
+      "from_russian": "«О билетах уже позаботились»: русское «о» переводят как about."
+     },
+     {
+      "tag": "verb-on-for-na",
+      "family": "prepositions",
+      "owner": "b1-verb-prepositions",
+      "slot": "prep",
+      "what_ru": "Ставит после complained предлог on, как в «жалуются на»: has been complained on.",
+      "what_en": "Uses on after complained because the Russian phrase has its word for on (has been complained on).",
+      "wrong": "The noise from the bar has been complained on for years.",
+      "right": "The noise from the bar has been complained about for years.",
+      "from_russian": "«На шум из бара жалуются много лет»: русское «на» переводят как on."
+     },
+     {
+      "tag": "made-to-dropped",
+      "family": "verb-patterns",
+      "owner": "c2-passive-prepositional",
+      "slot": "to",
+      "what_ru": "Ставит после was made, was seen или was heard глагол без to, как в активе (made us wait): We were made wait.",
+      "what_en": "Leaves out to after was made, was seen or was heard, as in the active made us wait (We were made wait, He was seen leave).",
+      "wrong": "We were made wait for over two hours.",
+      "right": "We were made to wait for over two hours.",
+      "from_russian": null
+     },
+     {
+      "tag": "ing-after-to-infinitive",
+      "family": "verb-patterns",
+      "owner": "b2-to-ing",
+      "slot": "to",
+      "what_ru": "Ставит после was made to, was seen to или was heard to форму на -ing, смешивая was seen to leave и was seen leaving: was seen to leaving.",
+      "what_en": "Uses the -ing form after the to of was made, was seen or was heard, mixing was seen to leave with was seen leaving (was seen to leaving).",
+      "wrong": "He was seen to leaving the bank just after ten.",
+      "right": "He was seen to leave the bank just after ten.",
+      "from_russian": null
+     },
+     {
+      "tag": "to-after-make-let",
+      "family": "verb-patterns",
+      "owner": "b1-make-let-help",
+      "slot": "active",
+      "what_ru": "Ставит to и в активе, после make + кого, как в пассиве: They made us to wait.",
+      "what_en": "Puts to after make + object in the active too, as in the passive (They made us to wait).",
+      "wrong": "They made us to wait for an hour, and then we were made to fill in three forms.",
+      "right": "They made us wait for an hour, and then we were made to fill in three forms.",
+      "from_russian": "«Нас заставили ждать»: русский инфинитив привыкли переводить с to."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "make or see + object + a verb with no to, as in the active (made us wait, saw him leave)",
+      "tag": "made-to-dropped"
+     },
+     {
+      "form": "the passive of a verb that takes its object with no preposition (was examined, was treated)",
+      "tag": "passive-preposition-dropped"
+     }
+    ],
+    "both_fine": [
+     "He was operated on. / He was operated upon. (formal) / He had an operation. / He had surgery. / They operated on him. (all right: never set one against another)",
+     "He was laughed at. / People laughed at him. / He got laughed at. (get + participle is casual: never a wrong option)",
+     "We were made to wait. / They made us wait. / We had to wait. / We were forced to wait. / We were kept waiting. (all right)",
+     "He was seen to leave. / He was seen leaving. / Someone saw him leave. / Someone saw him leaving. (all right; to + verb is the more formal)",
+     "She was heard to say ... (formal) / She was heard saying ... (usual) / Someone heard her say ... (all right)",
+     "He was let go. (dismissed or released) / He was allowed to go. / They let him go. / The flat was let to a student. (let = rented out) (all right: keep let out of the options)",
+     "The children are well looked after. / The children are looked after well. / The children are well taken care of. / The children are well cared for. / Good care is taken of the children. (all right)",
+     "The complaint has been dealt with. / The complaint has been sorted out. / The complaint has been handled. (all right)",
+     "I was spoken to. / I was talked to. / Someone spoke to me. / Someone spoke with me. (speak with is common in American English)",
+     "He was made captain. / She was made redundant. / It's made of wood. (made + a noun, an adjective or of: no to, right)",
+     "Justice must be seen to be done. / The government must be seen to act. (be seen to + verb in journalism: right)",
+     "He was looked on as a hero. / He was looked upon as a hero. (look on = regard: right)",
+     "We laughed about it later. / We laughed over old photos. (laugh about or over a thing: right)",
+     "complain about the noise / complain of a headache / complain to the manager / the conduct complained of (complain of for complain about in formal and legal English) (all right)",
+     "He made to leave, then stopped. (made to + verb with no be: literary English for started to, right)",
+     "He was helped to his feet. / She was helped to find a job. (help in the passive takes to: right)",
+     "The patient was examined. / The patient was treated. (verbs that take their object directly: no preposition, right)",
+     "He was shot. / He was shot at. / The doctor was sent. / The doctor was sent for. / His name was looked up. / He was looked up to. (each right, with another meaning: keep these verbs out)",
+     "the operated knee (medical English: operated as an adjective, right)",
+     "The crane is operated by one person. / The clinic is operated by a charity. (operate = work a machine or run a business: right)",
+     "The leak was seen to at once. / I was seen to by a nurse. (see to = deal with or attend to: right, another meaning; keep it out)",
+     "He was paid attention to. / Attention was paid to him. (usage is divided: keep pay attention out of the options)"
+    ]
+   },
+   "cautions": [
+    "Prep gaps hold the participle and its preposition, with be, being or been outside, three options: the dropped preposition and the one calque that verb has: Nobody likes being ___ in public.: laughed at / laughed / laughed over; Don't worry, the tickets have already been ___.: taken care of / taken care / taken care about; The kids were well ___ while we were away.: taken care of / taken care / taken care about. Only laugh at and take care of take gaps: complained on would make the key the longest option (complained about / complained / complained on), so complain lives in whole sentences with every other verb.",
+    "passive-preposition-dropped only on verbs whose participle has no right reading without the preposition: operated on, laughed at, looked after, dealt with, slept in, lived in, listened to, spoken to, taken care of, made fun of, looked into, accounted for, stared at, relied on, complained about. Never shot at (He was shot. is right), sent for (The doctor was sent. is right), written about (The book was written.), paid for (The bill was paid.), looked up to (His name was looked up.), heard from or heard of, waited on, attended to, agreed on (The date was agreed. is right in British English), approved of, provided for or thought of. Never with a machine or a business as the subject (The crane is operated by one person. and The clinic is operated by a charity. are right), never the operated knee (medical English), and never pay attention to (He was paid attention to. is divided usage).",
+    "Never let the verb's preposition meet a phrase that starts with the same word (operated on on Monday, laughed at at school, looked after after the operation): the key reads as a stutter, and the option with the dropped preposition reads as right (He was operated on Monday.). Use yesterday, last week, in the morning, in class, by the other kids.",
+    "verb-over-for-nad (b1's tag) only as laughed over with a person as the subject (Nobody likes being laughed over.); never a story or photos (We laughed over old photos. is right) and never laughed about (We laughed about it later. is right). calque-verb-preposition (a1's tag) only as taken care about. verb-on-for-na (b1's tag) only as complained on, in whole sentences, with a noise, a service, a product or a person as the subject (The noise from the bar has been complained on for years.); never complained of (right with an illness, and in formal and legal English for complained about: the conduct complained of), and never a day, an occasion or a place after complained (complained about on Monday, complained on several occasions, complained on the forum: there on starts a phrase and reads as right).",
+    "To gaps hold to and the verb after was made, was seen or was heard, three options: We were made ___ for over two hours.: to wait / wait / to waiting; He was seen ___ the bank just after ten.: to leave / leave / to leaving; She was heard ___ that she would not resign.: to say / say / to saying. Never offer the -ing form alone after seen or heard (He was seen leaving. is right), and never make it a key beside to + verb.",
+    "made-to-dropped only after a passive made, seen or heard + a verb. Never after was made + a noun or an adjective (He was made captain., She was made redundant.), never after let (He was let go. is right), never on feel (were made feel welcome is heard in Irish speech: use another verb), and never offer made to + verb without be (He made to leave. is literary English for he started to leave).",
+    "ing-after-to-infinitive (b2's tag) as to + -ing after was made, seen or heard (was seen to leaving): with seen and heard it blends was seen to leave and was seen leaving. It is the longest option of every to gap and the key sits between it and the bare verb: keep it in all of them.",
+    "to-after-make-let (b1's tag) only in whole sentences with an active make + a person in one part and a passive make in the other: They made us wait for an hour, and then we were made to fill in three forms. / They made us to wait for an hour, and then we were made to fill in three forms. / They made us wait for an hour, and then we were made fill in three forms. / They made us wait for an hour, and then we were made to filling in three forms. Never after help (help us to carry is right).",
+    "The other verbs live in pick_sentence and pick_reply of two parts, a prepositional passive in one and a made, seen or heard passive in the other, each wrong option with one slip: How's your dad? / Much better. He was operated on in the morning and made to walk the same evening. / ... He was operated in the morning and made to walk the same evening. / ... He was operated on in the morning and made walk the same evening. / ... He was operated on in the morning and made to walking the same evening.",
+    "Contrast exercises (4): two set the active make against the passive make in one sentence (the sample above with They made us wait), two set a verb that takes its object directly against one with a preposition: The patient was examined in the morning and operated on in the afternoon. / The patient was examined in the morning and operated in the afternoon. The subject is never a person who could operate (Mia ... operated in the afternoon reads as a surgeon at work).",
+    "Frames: everyday and written alike. Prepositional passives: a hospital, school, a flat or a hotel (The bed hadn't been slept in.), a complaint and its reply (Your request is being looked into.), a job, the news, patch notes (The bug has been dealt with.). was made to: school, work, a queue, a hospital, sport. was seen to and was heard to are formal: a news or police report, a court report, a biography or a story; aloud people say was seen leaving, so keep those two out of chat lines and spoken replies.",
+    "Never offer as wrong: the active (They operated on him., Someone saw him leave.), had an operation, was operated upon, got laughed at, had to wait, was forced to wait, was kept waiting, was seen leaving, was heard saying, was allowed to go, was let go, were well cared for, was complained of (both_fine). Never ask the learner to choose between the passive and the active, or between was seen to leave and was seen leaving.",
+    "Keys spread: laughed at about 4, taken care of about 3, made to about 7, seen to about 4, heard to about 3, the other prepositional verbs once or twice each in whole sentences; no prepositional verb more than four times. In every gap the key is the middle option by length (one slip drops a word, the other adds to it): in the whole sentences give the options about the same length.",
+    "An explanation never says that a preposition always goes to the end in English (the friend with whom I went is right): say that in the passive the verb's preposition stays after the participle. It never says that operate always takes on (The crane is operated by one person. is right), that laugh never takes over (We laughed over old photos.), that made is always followed by to (He was made captain.), that seen needs to before every verb (He was seen leaving. is right) or that make never takes to in the active (He made to leave. is literary): say here, before a verb in its base form.",
+    "The learner knows the passive in every tense (b2-passive-tenses), verb + preposition pairs (b1-verb-prepositions, b2-verb-prepositions-2), the preposition at the end of a question or a clause (b1-preposition-at-end), make, let and help + a verb (b1-make-let-help) and He is said to be rich (c1-impersonal-passive). The next theme, nouns in -s (a means, a species, the outskirts, earnings, headquarters, premises), comes later: keep those nouns out."
+   ]
+  },
+  {
+   "id": "c2-nouns-in-s",
+   "level": "C2",
+   "order": 237,
+   "prerequisites": [
+    "b1-uncountable-tricky",
+    "a1-irregular-plurals"
+   ],
+   "type": "grammar",
+   "title_ru": "A means, a series, the outskirts: слова на -s",
+   "title_en": "Nouns in -s: a means, a series, the outskirts",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "У некоторых слов в таком значении -s есть всегда. A means, a series и a species бывают и одной вещью (This species is rare), и несколькими. А outskirts, earnings, savings, belongings и surroundings бывают только во множественном: The outskirts are quiet.",
+    "pattern": null,
+    "examples": [
+     "Cycling is *a cheap means* of transport.",
+     "They live *on the outskirts* of Kazan."
+    ],
+    "trap": "-s принимают за знак множественного числа, а «средство», «вид» и «окраина» в единственном, и выходит «a mean of transport», «a rare specie», «on the outskirt»."
+   },
+   "notes": {
+    "tests": "Keeping the -s of nouns that have it in this meaning whatever their number: a means, a species and a series for one thing, with a or this and a singular verb (a cheap means of transport, This species is rare), and headquarters for one place; and outskirts, earnings, belongings, surroundings and premises (a building), which have no form without -s in this meaning, with a plural verb after outskirts, earnings, belongings and surroundings (savings stands in the sentences as right English only).",
+    "mistakes": [
+     {
+      "tag": "false-singular-no-s",
+      "family": "noun-forms",
+      "owner": "c2-nouns-in-s",
+      "slot": "one",
+      "what_ru": "Отбрасывает -s у слова, которое и об одной вещи говорится с -s: a mean of transport, a rare specie, our new headquarter.",
+      "what_en": "Drops the -s to make a singular of a noun that keeps it for one thing too (a mean of transport, a rare specie, our new headquarter).",
+      "wrong": "Cycling is a cheap mean of transport.",
+      "right": "Cycling is a cheap means of transport.",
+      "from_russian": "«Средство передвижения», «редкий вид», «штаб-квартира» в русском в единственном числе, а -s кажется окончанием множественного, и его отбрасывают."
+     },
+     {
+      "tag": "s-noun-treated-as-plural",
+      "family": "agreement",
+      "owner": "c2-nouns-in-s",
+      "slot": "one",
+      "what_ru": "Принимает a means, a series или a species за множественное, хотя речь об одном: ставит глагол во множественном числе или these: This species are rare.",
+      "what_en": "Treats one means, series or species as a plural, with a plural verb or these (This species are rare).",
+      "wrong": "This species are found only in Madagascar.",
+      "right": "This species is found only in Madagascar.",
+      "from_russian": null
+     },
+     {
+      "tag": "plural-only-without-s",
+      "family": "noun-forms",
+      "owner": "c2-nouns-in-s",
+      "slot": "plural",
+      "what_ru": "Ставит без -s слово, которое в этом значении бывает только с -s: on the outskirt of Kazan, my earning, all your belonging.",
+      "what_en": "Uses a plural-only noun without its -s (on the outskirt of Kazan, my monthly earning, all your belonging).",
+      "wrong": "They live on the outskirt of Kazan.",
+      "right": "They live on the outskirts of Kazan.",
+      "from_russian": "«На окраине Казани», «мой заработок»: «окраина», «заработок» и «помещение» в русском в единственном числе, и английское слово ставят без -s."
+     },
+     {
+      "tag": "singular-verb-plural-noun",
+      "family": "agreement",
+      "owner": "b1-uncountable-tricky",
+      "slot": "plural",
+      "what_ru": "Ставит глагол в единственном числе после outskirts, earnings, belongings или surroundings: His earnings has doubled.",
+      "what_en": "Uses a singular verb after a plural-only noun such as outskirts, earnings, belongings or surroundings (His earnings has doubled).",
+      "wrong": "Since he went freelance, his earnings has doubled.",
+      "right": "Since he went freelance, his earnings have doubled.",
+      "from_russian": "«Его заработок вырос вдвое», «окраина тихая»: в русском эти слова в единственном числе, и глагол за ними тоже."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "a plural verb, as after the outskirts or clothes",
+      "tag": "s-noun-treated-as-plural"
+     },
+     {
+      "form": "a singular verb, as after news or a means",
+      "tag": "singular-verb-plural-noun"
+     }
+    ],
+    "both_fine": [
+     "Our headquarters is in Kazan. / Our headquarters are in Kazan. (both right: never test the verb after headquarters)",
+     "a headquarters / the headquarters / new headquarters / The company is headquartered in Kazan. (all right)",
+     "The firm will headquarter its new unit in Kazan. (headquarter as a verb, American business English: right; keep the verb out)",
+     "a crossroads (British) / a crossroad (American) / at a crossroads (all right: keep crossroads out)",
+     "The premises are closed. / The premises is ... / a licensed premises (the last two are heard in British legal and news English: never test the verb after premises, or a premises)",
+     "a saving of 10% (British) / a savings of 10% (American) (a cut in cost, another meaning: both right; keep them out)",
+     "a savings account / a savings plan (the -s stays before a noun: right)",
+     "saving money, earning money, All that saving paid off. (the -ing form of the verb: right)",
+     "the surrounding villages / a surrounding wall (an adjective: right)",
+     "the surrounding of the town by the army (the act of surrounding: right)",
+     "a sense of belonging (another meaning: right)",
+     "the premise of the film / on the premise that ... (an idea: right)",
+     "on-premise or on-premises software (IT English: both used) / on-premise sales (American licensing) (right: keep premise out of IT and shop frames)",
+     "the mean of the results / the golden mean / a mean thing to say (other meanings: right)",
+     "two means of transport / several means of payment / two species / both series (the same form for more than one: right)",
+     "His means are limited. / a man of means (means = money: plural, right)",
+     "by means of / by all means / by no means (fixed phrases: right)",
+     "A series of meetings was held. / A series of meetings were held. (both found: never test the verb after a series of + a plural noun)",
+     "a series (British: one season of a TV show) / a season (American) (both right)",
+     "a species of bird / two species of birds (both right)",
+     "a means of transport / a way of getting around / a form of transport / a mode of transport (all right)",
+     "earnings / income / salary / pay (income, salary and pay take a singular verb: right)",
+     "the outskirts / the suburbs / the edge of town; on the outskirts / in the outskirts (all right)",
+     "belongings / things / stuff / possessions / luggage (all right)",
+     "surroundings / environment / setting / area (all right)",
+     "the remains of the castle / the ruins of the castle (plural: right; Russian «останки» and «развалины» are plural too, so keep remains out)",
+     "damage (harm) / damages (money a court awards); The storm caused $2 million in damages. (American news: right): keep damage and damages out",
+     "Physics is ... / Economics is ... / Politics is or are ... (subjects in -ics: keep them out)",
+     "The news is good. / My clothes are wet. / The police are here. (b1: right)",
+     "The data is ... / The data are ... (both right: keep data out)",
+     "a barracks / a works (British: one place: right; keep them out)"
+    ]
+   },
+   "cautions": [
+    "One-slot gaps hold the noun and the verb after it, with a, this or not a single outside, three options: A new ___ discovered in the national park last year.: species was / specie was / species were; This ___ found only in Madagascar.: species is / specie is / species are; Not a single ___ died out here in the last fifty years.: species has / specie has / species have. For means, of + a noun stands between the noun and its verb, so its gap holds this with the noun and the verb stays outside: ___ of payment is accepted almost everywhere now.: This means / This mean / These means. The key is the middle option by length.",
+    "Plural-slot gaps hold the noun and a present simple verb, three options: Since she went part-time, her ___ only the rent.: earnings cover / earning covers / earnings covers; The town's ___ very different now.: outskirts look / outskirt looks / outskirts looks; All our ___ into two suitcases.: belongings fit / belonging fits / belongings fits; The quiet ___ it a perfect place to write.: surroundings make / surrounding makes / surroundings makes. The verb is inside the gap, so it never stands again after it, and nothing stands between the noun and its verb (Her earnings barely cover the rent. cannot be a gap). With be or have the key is the longest option (outskirts are / outskirt is / outskirts is): at most two such gaps.",
+    "false-singular-no-s only on means of transport, payment, communication or getting somewhere (a mean of transport), species (a rare specie, a new specie) and headquarters (our new headquarter, a headquarter in Berlin). Never mean where it can be the average (the mean of the results) or the adjective, never serie (not a slip of Russian speakers, who say serial; Serie A is a name), and never crossroad (American English: right).",
+    "s-noun-treated-as-plural only where the scene shows ONE means, species or series: after a, this, that, each, every, one, not a single or the only. It is a plural verb (species are, A new means of payment have appeared.) or these (These means). Never a dropped a (Cycling is cheap means of transport.): that is a0's no-article, and Russian speakers drop a everywhere. Never where the noun can be several (the species found here are, both series are), never after a series of + a plural noun (A series of meetings was held. and A series of meetings were held. are both found) and never a species or a means of + a plural noun (keep the noun after of singular or uncountable: a species of frog, a means of payment), never means for money (His means are limited. is right), and never headquarters (is and are are both right).",
+    "plural-only-without-s on outskirts (on the outskirt of + a town), earnings (my earning, her monthly earning), belongings (all your belonging), surroundings (in a beautiful surrounding) and premises only for a building, with the, in a sign, a rule or a notice (Smoking is not allowed on the premise.). Never on savings: «сбережения» is plural, so nothing in Russian leads to all her saving, and saving is right English as an activity or a cut (All that saving paid off., a saving of 10%); savings stands in the sentences as right English only. Never premise in IT or shop frames (on-premise software and on-premise sales are used). Never where the word without -s has a right reading: earning before an object or after by (earning money, by earning more), surrounding before a noun or before of (the surrounding villages, the surrounding of the town by the army), belonging after a sense of, premise for an idea (the premise of the film, on the premise that ...).",
+    "singular-verb-plural-noun (b1's tag) on outskirts, earnings, belongings and surroundings, with is, was, has or a verb with -s (His earnings has doubled.). Never after premises (the premises is and a licensed premises are heard in British English), savings (a savings of 20% is American English) or headquarters (is and are), and never earnings per share (a measure: is and are are both found).",
+    "Whole sentences and replies join a noun of each group, each wrong option with one slip: Where's your office? / Our headquarters is in the centre, but most of us live on the outskirts. / Our headquarter is in the centre, but most of us live on the outskirts. / Our headquarters is in the centre, but most of us live on the outskirt. And: A new species of frog has been found on the outskirts of the town. / A new species of frog have been found on the outskirts of the town. / A new specie of frog has been found on the outskirts of the town. / A new species of frog has been found on the outskirt of the town. headquarters, premises and series are tested only here; savings stands only as right English. Let at least a third of them hold no option without -s (two verb slips in two parts: This species is rare, so the lake's surroundings are protected. / This species are rare, ... / ..., so the lake's surroundings is protected.), so that the form with -s is not the key by itself.",
+    "Contrast exercises (4) join a noun of this theme with one that takes the other verb: The news is good: his earnings have doubled. / The news is good: his earnings has doubled.; The outskirts are quiet, and the only means of transport is the bus. / The outskirts are quiet, and the only means of transport are the bus. Keep there away from the verb (the only means of transport there is reads as there is).",
+    "Frames: everyday and written alike: the news or a nature programme (a new species), city life and a flat hunt (the outskirts, a means of transport), work, freelancing and money (earnings, savings, headquarters), a hotel, a café, an office or a hospital ward (premises in signs and rules, surroundings in a review, belongings in a sign or an announcement), a TV series in chatting, a best-of-three series in games (The series is tied 1-1.). No fact about a real species, company or city that can be wrong: made-up frogs, firms and towns.",
+    "Never offer as wrong: headquarters with are, a headquarters, a crossroad, the premises is, a premises, a saving of, a savings of, the surrounding villages, a sense of belonging, the premise of, the mean of, by means of, a series of + were, His means are, income is, in the outskirts, on-premise, data is or data are (both_fine).",
+    "Keys spread: species about 5, means about 5, headquarters, premises and series about 3 each, outskirts about 5, earnings about 4, belongings and surroundings about 3 each, savings never a key; singular keys (is, was, has) and plural keys (are, have, a verb with no -s) about half each, so that neither number is the answer of the set.",
+    "An explanation never says that -s always means more than one, or that a noun with -s takes a plural verb: say that here means is one thing (a means), like a series and a species. It never says that species or means is always singular (two species are, His means are limited.), that headquarters needs is (are is right too), that savings is never singular (a savings of 20% is American English for a cut in price), or that mean, belonging, premise, surrounding, earning or saving is not a word (the mean of the results, a sense of belonging, the premise of a film, the surrounding villages, earning money, a saving of 10%): say that in this meaning English uses the form with -s. A Russian word quoted in it is a real one in its real number (средство, вид, окраина, заработок, помещение are singular; сбережения and вещи are plural).",
+    "The learner knows advice, news, clothes, stairs and the police (b1-uncountable-tricky), irregular plurals (a1-irregular-plurals) and the passive with a preposition (c2-passive-prepositional, the theme before): they may stand in the sentences as right English. This is the last theme of the map."
+   ]
   }
  ]
 }
