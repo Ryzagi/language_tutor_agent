@@ -1,0 +1,1799 @@
+{
+ "exercises": [
+  {
+   "theme": "c1-only-inversion",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Not until the next morning ___ that someone had taken his bike from the yard.",
+   "full": "Not until the next morning did Pavel notice that someone had taken his bike from the yard.",
+   "options": [
+    {
+     "text": "Pavel did notice",
+     "right": false,
+     "tag": "no-inversion",
+     "ru": "Pavel did notice — верная фраза сама по себе, но после Not until the next morning в начале did встаёт перед подлежащим: did Pavel notice.",
+     "en": "Pavel did notice is right on its own, but after Not until the next morning at the start, did goes before the subject: did Pavel notice."
+    },
+    {
+     "text": "did Pavel notice",
+     "right": true,
+     "tag": null,
+     "ru": "Фраза начинается с Not until the next morning, поэтому дальше порядок как в вопросе: did + Pavel + notice в начальной форме.",
+     "en": "The sentence starts with Not until the next morning, so question order follows: did + Pavel + the base form notice."
+    },
+    {
+     "text": "noticed Pavel",
+     "right": false,
+     "tag": "full-verb-inverted",
+     "ru": "Вперёд выносят не сам глагол, а вспомогательный did: did Pavel notice. По-русски «заметил Павел» сказать можно, а в английском перед подлежащим встаёт did.",
+     "en": "Not the verb itself but the helper did goes before the subject: did Pavel notice. Russian can say «заметил Павел», but English puts did there."
+    },
+    {
+     "text": "did Pavel noticed",
+     "right": false,
+     "tag": "did-past",
+     "ru": "Прошедшее время уже показывает did, поэтому глагол после него в начальной форме: did Pavel notice, а не noticed.",
+     "en": "Did already shows the past, so the verb after it takes the base form: did Pavel notice, not noticed."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как написать в блоге о поездке: «Только когда автобус уехал, мы поняли, что наш чемодан остался в нём»?",
+   "full": "Not until the bus drove off did we realise our suitcase was still on it.",
+   "options": [
+    {
+     "text": "Not until did the bus drive off we realised our suitcase was still on it.",
+     "right": false,
+     "tag": "inversion-in-time-clause",
+     "ru": "Инверсия попала не в ту часть: часть с until идёт с обычным порядком (the bus drove off), а did нужен в главной: did we realise.",
+     "en": "The inversion is in the wrong part: the until-part keeps normal order (the bus drove off), and did belongs in the main part: did we realise."
+    },
+    {
+     "text": "Not until the bus drove off we realised our suitcase was still on it.",
+     "right": false,
+     "tag": "no-inversion",
+     "ru": "После Not until + целая часть главная часть идёт с порядком как в вопросе: did we realise. В русском «мы поняли» порядок обычный, отсюда ошибка.",
+     "en": "After Not until + a clause, the main part takes question order: did we realise. Russian keeps the normal order in «мы поняли»."
+    },
+    {
+     "text": "Not until the bus drove off did we realise our suitcase was still on it.",
+     "right": true,
+     "tag": null,
+     "ru": "Not until + целая часть в начале фразы: главная часть с порядком как в вопросе (did we realise), часть с until — с обычным (the bus drove off).",
+     "en": "Not until + a clause starts the sentence: the main part takes question order (did we realise), and the until-part keeps normal order (the bus drove off)."
+    },
+    {
+     "text": "Not until did the bus drive off did we realise our suitcase was still on it.",
+     "right": false,
+     "tag": "inversion-in-both-parts",
+     "ru": "Инверсия нужна только в главной части, и она там уже есть. Часть с until сохраняет обычный порядок: Not until the bus drove off.",
+     "en": "Only the main part takes inversion, and it already has it. The until-part keeps normal order: Not until the bus drove off."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Marina opened her own café last year. Only then ___ why her parents had always been so tired.",
+   "full": "Marina opened her own café last year. Only then did she understand why her parents had always been so tired.",
+   "options": [
+    {
+     "text": "did she understand",
+     "right": true,
+     "tag": null,
+     "ru": "После Only then в начале фразы идёт порядок как в вопросе: вспомогательный did, потом she, потом understand.",
+     "en": "After Only then at the start comes question order: the helper did, then she, then understand."
+    },
+    {
+     "text": "she understood",
+     "right": false,
+     "tag": "no-inversion",
+     "ru": "Раз фраза начинается с Only then, нужен порядок как в вопросе: did she understand. Обычный порядок, как в русском «только тогда она поняла», здесь не подходит.",
+     "en": "Since the sentence starts with Only then, it needs question order: did she understand. The Russian order of «только тогда она поняла» does not work here."
+    },
+    {
+     "text": "understood she",
+     "right": false,
+     "tag": "full-verb-inverted",
+     "ru": "Перед подлежащим ставят did, а глагол остаётся после него: did she understand. Сам understood вперёд не выносят.",
+     "en": "Did goes before the subject, and the verb stays after it: did she understand. The verb understood itself does not move forward."
+    },
+    {
+     "text": "did she understood",
+     "right": false,
+     "tag": "did-past",
+     "ru": "После did глагол в начальной форме: did she understand. Прошлое уже видно по did.",
+     "en": "After did, the verb is in its base form: did she understand. The past already shows in did."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": true,
+   "sentence": "So what made you move from teaching into web design?",
+   "full": "Only when I built a website for my school did I find out how much I loved design.",
+   "options": [
+    {
+     "text": "Only when I built a website for my school I found out how much I loved design.",
+     "right": false,
+     "tag": "no-inversion",
+     "ru": "С Only when + целая часть в начале главная часть не остаётся с обычным порядком, как в русском: нужно did I find out.",
+     "en": "With Only when + a clause at the start, the main part cannot keep the Russian word order: you need did I find out."
+    },
+    {
+     "text": "Only when did I build a website for my school I found out how much I loved design.",
+     "right": false,
+     "tag": "inversion-in-time-clause",
+     "ru": "Did стоит не в той части: часть с when сохраняет обычный порядок (I built), а инверсия нужна в главной: did I find out.",
+     "en": "Did is in the wrong part: the when-part keeps normal order (I built), and the inversion belongs in the main part: did I find out."
+    },
+    {
+     "text": "Only when I built a website for my school did I found out how much I loved design.",
+     "right": false,
+     "tag": "did-past",
+     "ru": "Did уже несёт прошедшее время, поэтому find после него в начальной форме: did I find out.",
+     "en": "Did already carries the past, so find after it stays in the base form: did I find out."
+    },
+    {
+     "text": "Only when I built a website for my school did I find out how much I loved design.",
+     "right": true,
+     "tag": null,
+     "ru": "Only when + целая часть в начале: в главной части порядок как в вопросе, did I find out. Часть с when — с обычным порядком.",
+     "en": "Only when + a clause comes first: the main part takes question order, did I find out. The when-part keeps normal order."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Thank you for your patience. Only after the update went out ___ that the app no longer opened on older phones.",
+   "full": "Thank you for your patience. Only after the update went out did we discover that the app no longer opened on older phones.",
+   "options": [
+    {
+     "text": "we did discover",
+     "right": false,
+     "tag": "no-inversion",
+     "ru": "We did discover — верная фраза сама по себе, но с Only after the update went out в начале did встаёт перед подлежащим: did we discover.",
+     "en": "We did discover is right on its own, but with Only after the update went out at the start, did goes before the subject: did we discover."
+    },
+    {
+     "text": "discovered we",
+     "right": false,
+     "tag": "full-verb-inverted",
+     "ru": "Перед we нужен вспомогательный did, а не сам глагол: did we discover. Русский порядок «обнаружили мы» сюда не переносится.",
+     "en": "Before we, you need the helper did, not the verb itself: did we discover. The Russian order «обнаружили мы» does not carry over."
+    },
+    {
+     "text": "did we discovered",
+     "right": false,
+     "tag": "did-past",
+     "ru": "Did уже несёт прошедшее время, глагол после него в начальной форме: discover, а не discovered.",
+     "en": "Did already carries the past, so the verb after it is in the base form: discover, not discovered."
+    },
+    {
+     "text": "did we discover",
+     "right": true,
+     "tag": null,
+     "ru": "Фраза начинается с Only after + целая часть, поэтому главная часть идёт с порядком как в вопросе: did we discover.",
+     "en": "The sentence starts with Only after + a clause, so the main part takes question order: did we discover."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "No sooner ___ the new sofa than the cat claimed it as her own.",
+   "full": "No sooner had Mum unwrapped the new sofa than the cat claimed it as her own.",
+   "options": [
+    {
+     "text": "Mum had unwrapped",
+     "right": false,
+     "tag": "no-inversion",
+     "ru": "После No sooner в начале нужен порядок как в вопросе: had Mum unwrapped. В русском «едва мама распаковала диван» порядок обычный.",
+     "en": "After No sooner at the start, you need question order: had Mum unwrapped. Russian keeps the normal order in «едва мама распаковала диван»."
+    },
+    {
+     "text": "had Mum unwrapped",
+     "right": true,
+     "tag": null,
+     "ru": "No sooner в начале фразы: дальше had + подлежащее + третья форма, had Mum unwrapped. Часть с than — с обычным порядком.",
+     "en": "No sooner starts the sentence, so had + subject + past participle follows: had Mum unwrapped. The than-part keeps normal order."
+    },
+    {
+     "text": "unwrapped Mum",
+     "right": false,
+     "tag": "full-verb-inverted",
+     "ru": "Перед подлежащим ставят had, а не сам глагол: had Mum unwrapped. Unwrapped Mum повторяет русский порядок «распаковала мама».",
+     "en": "Had goes before the subject, not the verb itself: had Mum unwrapped. Unwrapped Mum copies the Russian order «распаковала мама»."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Not until ___ a manager myself did I understand my old boss's decisions.",
+   "full": "Not until I became a manager myself did I understand my old boss's decisions.",
+   "options": [
+    {
+     "text": "did I become",
+     "right": false,
+     "tag": "inversion-in-both-parts",
+     "ru": "Инверсия уже есть в главной части (did I understand), а часть с until остаётся с обычным порядком: I became. Вторая инверсия лишняя.",
+     "en": "The main part already has the inversion (did I understand), and the until-part keeps normal order: I became. A second inversion is extra."
+    },
+    {
+     "text": "I didn't become",
+     "right": false,
+     "tag": "until-with-not",
+     "ru": "Здесь until уже задаёт момент, поэтому not в этой части не нужно: Not until I became. Лишнее not пришло из русского «пока ... не».",
+     "en": "Here until already marks the moment, so this part needs no not: Not until I became. The extra not comes from the Russian «пока ... не»."
+    },
+    {
+     "text": "I became",
+     "right": true,
+     "tag": null,
+     "ru": "Часть после Not until сохраняет обычный порядок: I became. Порядок как в вопросе нужен только в главной части: did I understand.",
+     "en": "The part after Not until keeps normal order: I became. Question order belongs only to the main part: did I understand."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как написать в рассказе: «Не успел Артём повесить новую полку, как она упала со стены»?",
+   "full": "No sooner had Artyom hung the new shelf than it fell off the wall.",
+   "options": [
+    {
+     "text": "No sooner had Artyom hung the new shelf than it fell off the wall.",
+     "right": true,
+     "tag": null,
+     "ru": "No sooner в начале фразы: дальше had + Artyom + hung. Часть с than остаётся с обычным порядком: it fell.",
+     "en": "No sooner starts the sentence, so had + Artyom + hung follows. The than-part keeps normal order: it fell."
+    },
+    {
+     "text": "No sooner hung Artyom the new shelf than it fell off the wall.",
+     "right": false,
+     "tag": "full-verb-inverted",
+     "ru": "Перед подлежащим встаёт had, а не сам глагол: had Artyom hung. Hung Artyom повторяет русский порядок «повесил Артём».",
+     "en": "Had goes before the subject, not the verb itself: had Artyom hung. Hung Artyom copies the Russian order «повесил Артём»."
+    },
+    {
+     "text": "No sooner had Artyom hung the new shelf than did it fall off the wall.",
+     "right": false,
+     "tag": "inversion-in-both-parts",
+     "ru": "Порядок как в вопросе нужен только после No sooner. После than идёт обычный порядок: than it fell.",
+     "en": "Question order is needed only after No sooner. After than, the order is normal: than it fell."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "The surgeon showed my uncle the scans after the operation. Only then ___ how risky it had been.",
+   "full": "The surgeon showed my uncle the scans after the operation. Only then did he learn how risky it had been.",
+   "options": [
+    {
+     "text": "learned he",
+     "right": false,
+     "tag": "full-verb-inverted",
+     "ru": "В русском можно «узнал он», но в английском перед подлежащим ставят did, а глагол остаётся после: did he learn.",
+     "en": "Russian can say «узнал он», but English puts did before the subject and keeps the verb after it: did he learn."
+    },
+    {
+     "text": "he did learn",
+     "right": false,
+     "tag": "no-inversion",
+     "ru": "He did learn — верная фраза сама по себе, но после Only then в начале did встаёт перед подлежащим: did he learn.",
+     "en": "He did learn is right on its own, but after Only then at the start, did goes before the subject: did he learn."
+    },
+    {
+     "text": "did he learn",
+     "right": true,
+     "tag": null,
+     "ru": "Only then в начале фразы, поэтому дальше порядок как в вопросе: did he learn.",
+     "en": "Only then starts the sentence, so question order follows: did he learn."
+    },
+    {
+     "text": "did he learned",
+     "right": false,
+     "tag": "did-past",
+     "ru": "После did глагол без -ed: did he learn. Прошедшее время показывает сам did.",
+     "en": "After did, the verb has no -ed: did he learn. Did itself shows the past."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "How was the picnic on Saturday?",
+   "full": "A disaster! Hardly had we sat down on the grass when a dog ran off with our sausages.",
+   "options": [
+    {
+     "text": "A disaster! Hardly sat we down on the grass when a dog ran off with our sausages.",
+     "right": false,
+     "tag": "full-verb-inverted",
+     "ru": "Перед we ставят had, а глагол остаётся после: had we sat down. Сам sat вперёд не выносят.",
+     "en": "Had goes before we, and the verb stays after it: had we sat down. Sat itself does not move forward."
+    },
+    {
+     "text": "A disaster! Hardly had we sat down on the grass when did a dog run off with our sausages.",
+     "right": false,
+     "tag": "inversion-in-both-parts",
+     "ru": "Инверсия нужна только после Hardly. Часть с when идёт с обычным порядком: when a dog ran off.",
+     "en": "Only the part after Hardly takes inversion. The when-part keeps normal order: when a dog ran off."
+    },
+    {
+     "text": "A disaster! Hardly had we sat down on the grass when a dog ran off with our sausages.",
+     "right": true,
+     "tag": null,
+     "ru": "Hardly в начале: дальше had + we + sat. После when — обычный порядок: a dog ran off.",
+     "en": "Hardly comes first, so had + we + sat follows. After when, the order is normal: a dog ran off."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": true,
+   "sentence": "Not until the interview was over ___ that I hadn't asked a single question about the salary.",
+   "full": "Not until the interview was over did I realise that I hadn't asked a single question about the salary.",
+   "options": [
+    {
+     "text": "did I realise",
+     "right": true,
+     "tag": null,
+     "ru": "Not until + целая часть в начале: главная часть получает порядок как в вопросе, did I realise. Часть the interview was over — с обычным порядком.",
+     "en": "Not until + a clause starts the sentence: the main part takes question order, did I realise. The part the interview was over keeps normal order."
+    },
+    {
+     "text": "I realised",
+     "right": false,
+     "tag": "no-inversion",
+     "ru": "Порядок как в русском предложении здесь не годится: с Not until the interview was over в начале нужно did I realise.",
+     "en": "The Russian word order does not work here: with Not until the interview was over at the start, you need did I realise."
+    },
+    {
+     "text": "realised I",
+     "right": false,
+     "tag": "full-verb-inverted",
+     "ru": "Перед подлежащим встаёт did, а смысловой глагол остаётся после него: did I realise, а не realised I.",
+     "en": "Did goes before the subject, and the main verb stays after it: did I realise, not realised I."
+    },
+    {
+     "text": "did I realised",
+     "right": false,
+     "tag": "did-past",
+     "ru": "Did уже в прошедшем, поэтому realise после него в начальной форме: did I realise.",
+     "en": "Did is already past, so realise after it stays in the base form: did I realise."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как написать в блоге: «Только когда пришли результаты анализов, мы наконец смогли успокоиться»?",
+   "full": "Only when the test results came back could we finally relax.",
+   "options": [
+    {
+     "text": "Only when did the test results come back we could finally relax.",
+     "right": false,
+     "tag": "inversion-in-time-clause",
+     "ru": "Инверсия попала в часть с when, а она остаётся с обычным порядком: the test results came back. Переставить нужно главную часть: could we relax.",
+     "en": "The inversion went into the when-part, which keeps normal order: the test results came back. The main part is the one to invert: could we relax."
+    },
+    {
+     "text": "Only when the test results came back we could finally relax.",
+     "right": false,
+     "tag": "no-inversion",
+     "ru": "После Only when + целая часть в начале главная часть идёт с порядком как в вопросе: could we relax. Русский порядок «мы смогли» здесь не годится.",
+     "en": "After Only when + a clause at the start, the main part takes question order: could we relax. The Russian order of «мы смогли» does not fit here."
+    },
+    {
+     "text": "Only when did the test results come back could we finally relax.",
+     "right": false,
+     "tag": "inversion-in-both-parts",
+     "ru": "Порядок как в вопросе нужен только в главной части: could we relax. Часть с when сохраняет обычный порядок: the test results came back.",
+     "en": "Only the main part takes question order: could we relax. The when-part keeps normal order: the test results came back."
+    },
+    {
+     "text": "Only when the test results came back could we finally relax.",
+     "right": true,
+     "tag": null,
+     "ru": "Only when + целая часть в начале, поэтому could встаёт перед подлежащим: could we relax. Did тут не нужен: could выходит вперёд сам.",
+     "en": "Only when + a clause starts the sentence, so could goes before the subject: could we relax. No did is needed: could moves forward by itself."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Hardly ___ her new job when the company announced it was moving to another city.",
+   "full": "Hardly had Sveta started her new job when the company announced it was moving to another city.",
+   "options": [
+    {
+     "text": "started Sveta",
+     "right": false,
+     "tag": "full-verb-inverted",
+     "ru": "Вперёд выходит had, а не started: had Sveta started. Сам глагол перед подлежащим не ставят.",
+     "en": "Had comes forward, not started: had Sveta started. The verb itself does not go before the subject."
+    },
+    {
+     "text": "had Sveta started",
+     "right": true,
+     "tag": null,
+     "ru": "Hardly в начале фразы: дальше had + подлежащее + третья форма, had Sveta started. После when — обычный порядок.",
+     "en": "Hardly starts the sentence, so had + subject + past participle follows: had Sveta started. After when, the order is normal."
+    },
+    {
+     "text": "Sveta had started",
+     "right": false,
+     "tag": "no-inversion",
+     "ru": "После Hardly в начале нужна инверсия: had Sveta started. В русском «едва Света вышла на работу» порядок обычный.",
+     "en": "After Hardly at the start, you need inversion: had Sveta started. Russian keeps the normal order in «едва Света вышла на работу»."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "We are writing about our students for our driving school's blog. How did your test go?",
+   "full": "Really well! Only when the examiner shook my hand was I sure I had passed.",
+   "options": [
+    {
+     "text": "Really well! Only when the examiner shook my hand I was sure I had passed.",
+     "right": false,
+     "tag": "no-inversion",
+     "ru": "Раз фраза начинается с Only when + целая часть, главная часть идёт с порядком как в вопросе: was I sure.",
+     "en": "Since the sentence starts with Only when + a clause, the main part takes question order: was I sure."
+    },
+    {
+     "text": "Really well! Only when the examiner shook my hand was I sure I had passed.",
+     "right": true,
+     "tag": null,
+     "ru": "Only when + целая часть в начале, поэтому was встаёт перед подлежащим: was I sure. С was вспомогательный did не нужен.",
+     "en": "Only when + a clause comes first, so was goes before the subject: was I sure. With was, no did is needed."
+    },
+    {
+     "text": "Really well! Only when did the examiner shake my hand I was sure I had passed.",
+     "right": false,
+     "tag": "inversion-in-time-clause",
+     "ru": "Инверсия стоит не в той части: в части с when порядок обычный (the examiner shook), а перед подлежащим главной части нужен was: was I sure.",
+     "en": "The inversion is in the wrong part: the when-part keeps normal order (the examiner shook), and the main part needs was before the subject: was I sure."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Not until ___ the last page did the title of the novel make sense to me.",
+   "full": "Not until I had reached the last page did the title of the novel make sense to me.",
+   "options": [
+    {
+     "text": "I hadn't reached",
+     "right": false,
+     "tag": "until-with-not",
+     "ru": "Until здесь уже обозначает момент, поэтому отрицание в этой части не нужно: Not until I had reached. Not пришло из русского «пока ... не».",
+     "en": "Here until already marks the moment, so this part needs no negative: Not until I had reached. The not comes from the Russian «пока ... не»."
+    },
+    {
+     "text": "I had reached",
+     "right": true,
+     "tag": null,
+     "ru": "После Not until — обычный порядок: I had reached. Вопросительный порядок стоит в главной части: did the title make sense.",
+     "en": "After Not until, the order is normal: I had reached. Question order is in the main part: did the title make sense."
+    },
+    {
+     "text": "had I reached",
+     "right": false,
+     "tag": "inversion-in-both-parts",
+     "ru": "Инверсия нужна только в главной части, и она там уже есть: did the title make sense. Часть с until идёт с обычным порядком: I had reached.",
+     "en": "Only the main part needs inversion, and it already has it: did the title make sense. The until-part keeps normal order: I had reached."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как написать в рассказе: «Соседи согласились снова с нами разговаривать, только когда мы починили им забор»?",
+   "full": "Not until we had fixed their fence would the neighbours speak to us again.",
+   "options": [
+    {
+     "text": "Not until we had fixed their fence would the neighbours speak to us again.",
+     "right": true,
+     "tag": null,
+     "ru": "Not until + целая часть в начале фразы, поэтому would встаёт перед подлежащим: would the neighbours speak. Would здесь значит «согласились».",
+     "en": "Not until + a clause starts the sentence, so would goes before the subject: would the neighbours speak. Here would means they agreed to."
+    },
+    {
+     "text": "Not until we had fixed their fence the neighbours would speak to us again.",
+     "right": false,
+     "tag": "no-inversion",
+     "ru": "После Not until + целая часть в начале главная часть идёт с порядком как в вопросе: would the neighbours speak. Русский порядок здесь не годится.",
+     "en": "After Not until + a clause at the start, the main part takes question order: would the neighbours speak. The Russian order does not fit here."
+    },
+    {
+     "text": "Not until we hadn't fixed their fence would the neighbours speak to us again.",
+     "right": false,
+     "tag": "until-with-not",
+     "ru": "Until здесь уже задаёт момент, и not в этой части не нужно: Not until we had fixed. Лишнее not — из русского «пока мы не починили».",
+     "en": "Here until already sets the moment, so this part needs no not: Not until we had fixed. The extra not comes from the Russian «пока мы не починили»."
+    },
+    {
+     "text": "Not until had we fixed their fence the neighbours would speak to us again.",
+     "right": false,
+     "tag": "inversion-in-time-clause",
+     "ru": "Инверсию поставили не в ту часть: после Not until порядок обычный (we had fixed), а would нужно поставить перед the neighbours.",
+     "en": "The inversion is in the wrong part: after Not until the order is normal (we had fixed), and would must go before the neighbours."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "What a final! No sooner ___ the point than their Hulk jumped in and took it back.",
+   "full": "What a final! No sooner had we captured the point than their Hulk jumped in and took it back.",
+   "options": [
+    {
+     "text": "had we captured",
+     "right": true,
+     "tag": null,
+     "ru": "No sooner в начале фразы, поэтому дальше had + we + третья форма: had we captured. Часть с than — с обычным порядком.",
+     "en": "No sooner starts the sentence, so had + we + past participle follows: had we captured. The than-part keeps normal order."
+    },
+    {
+     "text": "captured we",
+     "right": false,
+     "tag": "full-verb-inverted",
+     "ru": "Перед we ставят had, а не сам глагол: had we captured.",
+     "en": "Before we, English puts had, not the verb itself: had we captured."
+    },
+    {
+     "text": "we had captured",
+     "right": false,
+     "tag": "no-inversion",
+     "ru": "После No sooner в начале нужен порядок как в вопросе: had we captured. Обычный порядок, как в русском «едва мы взяли точку», тут не подходит.",
+     "en": "After No sooner at the start, you need question order: had we captured. The normal order of «едва мы взяли точку» does not work here."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как написать в отчёте: «Ошибки исчезли только после того, как мы перешли на новый сервер»?",
+   "full": "Only after we moved to the new server did the errors disappear.",
+   "options": [
+    {
+     "text": "Only after we moved to the new server disappeared the errors.",
+     "right": false,
+     "tag": "full-verb-inverted",
+     "ru": "Вперёд выносят did, а не disappeared: did the errors disappear. В русском «исчезли ошибки» можно, а в английском нужен did.",
+     "en": "Did comes forward, not disappeared: did the errors disappear. Russian can say «исчезли ошибки», but English needs did."
+    },
+    {
+     "text": "Only after did we move to the new server the errors disappeared.",
+     "right": false,
+     "tag": "inversion-in-time-clause",
+     "ru": "Did попал не в ту часть: часть с after остаётся с обычным порядком (we moved), а did нужен перед the errors.",
+     "en": "Did went into the wrong part: the after-part keeps normal order (we moved), and did belongs before the errors."
+    },
+    {
+     "text": "Only after we moved to the new server did the errors disappear.",
+     "right": true,
+     "tag": null,
+     "ru": "Only after + целая часть в начале: в главной части did + the errors + disappear. Часть с after — с обычным порядком.",
+     "en": "Only after + a clause starts the sentence: the main part takes did + the errors + disappear. The after-part keeps normal order."
+    },
+    {
+     "text": "Only after we moved to the new server did the errors disappeared.",
+     "right": false,
+     "tag": "did-past",
+     "ru": "После did глагол без -ed: did the errors disappear. Прошлое показывает сам did.",
+     "en": "After did, the verb has no -ed: did the errors disappear. Did itself shows the past."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Lena was a very shy child. Not until ___ did she open her birthday presents.",
+   "full": "Lena was a very shy child. Not until everyone had left did she open her birthday presents.",
+   "options": [
+    {
+     "text": "everyone hadn't left",
+     "right": false,
+     "tag": "until-with-not",
+     "ru": "Момент уже задаёт until, так что отрицание здесь лишнее: Not until everyone had left. По-русски «пока все не ушли» — с «не», отсюда ошибка.",
+     "en": "Until already marks the moment, so the negative is extra here: Not until everyone had left. Russian says «пока все не ушли», with a «не»."
+    },
+    {
+     "text": "had everyone left",
+     "right": false,
+     "tag": "inversion-in-both-parts",
+     "ru": "Инверсию ставят один раз — в главной части: did she open. Часть с until сохраняет обычный порядок: everyone had left.",
+     "en": "The inversion goes in once, in the main part: did she open. The until-part keeps normal order: everyone had left."
+    },
+    {
+     "text": "everyone had left",
+     "right": true,
+     "tag": null,
+     "ru": "Часть после Not until — с обычным порядком: everyone had left. Инверсия стоит в главной части: did she open.",
+     "en": "The part after Not until keeps normal order: everyone had left. The inversion is in the main part: did she open."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Our viewers loved your Luna Snow today. How did you get so good?",
+   "full": "Practice! Only after a hundred matches did I stop wasting my ultimate.",
+   "options": [
+    {
+     "text": "Practice! Only after a hundred matches stopped I wasting my ultimate.",
+     "right": false,
+     "tag": "full-verb-inverted",
+     "ru": "Перед I нужен вспомогательный did, а stop остаётся после подлежащего: did I stop. Сам глагол вперёд не выносят.",
+     "en": "Before I, you need the helper did, and stop stays after the subject: did I stop. The verb itself does not move forward."
+    },
+    {
+     "text": "Practice! Only after a hundred matches did I stop wasting my ultimate.",
+     "right": true,
+     "tag": null,
+     "ru": "Only after a hundred matches в начале фразы, поэтому дальше порядок как в вопросе: did I stop.",
+     "en": "Only after a hundred matches starts the sentence, so question order follows: did I stop."
+    },
+    {
+     "text": "Practice! Only after a hundred matches did I stopped wasting my ultimate.",
+     "right": false,
+     "tag": "did-past",
+     "ru": "После did нужна начальная форма: did I stop, а не stopped. Прошлое уже есть в did.",
+     "en": "After did, you need the base form: did I stop, not stopped. The past is already in did."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "ultimate — ульта, самая сильная способность героя"
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Not until ___ forty did she take up running, and now she runs marathons.",
+   "full": "Not until my aunt turned forty did she take up running, and now she runs marathons.",
+   "options": [
+    {
+     "text": "my aunt turned",
+     "right": true,
+     "tag": null,
+     "ru": "После Not until идёт обычный порядок: my aunt turned. Порядок как в вопросе — только в главной части: did she take up.",
+     "en": "After Not until, the order is normal: my aunt turned. Question order is only in the main part: did she take up."
+    },
+    {
+     "text": "did my aunt turn",
+     "right": false,
+     "tag": "inversion-in-both-parts",
+     "ru": "Вторая инверсия не нужна: главная часть уже с порядком как в вопросе (did she take up), а часть с until — с обычным: my aunt turned.",
+     "en": "A second inversion is not needed: the main part already has question order (did she take up), and the until-part keeps normal order."
+    },
+    {
+     "text": "my aunt didn't turn",
+     "right": false,
+     "tag": "until-with-not",
+     "ru": "Until уже указывает на момент, поэтому в этой части не нужно not: Not until my aunt turned forty. Отрицание пришло из русского «пока ей не исполнилось сорок».",
+     "en": "Until already points to the moment, so this part needs no not: Not until my aunt turned forty. The not comes from the Russian «пока ей не исполнилось сорок»."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "pick_sentence",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Как написать в посте команды: «Только когда мы пересмотрели запись, мы поняли, почему проиграли первую игру»?",
+   "full": "Only when we watched the replay did we understand why we had lost the first game.",
+   "options": [
+    {
+     "text": "Only when we watched the replay understood we why we had lost the first game.",
+     "right": false,
+     "tag": "full-verb-inverted",
+     "ru": "Вперёд встаёт did, а смысловой глагол остаётся после we: did we understand. «Поняли мы» — это русский порядок.",
+     "en": "Did comes forward, and the main verb stays after we: did we understand. «Поняли мы» is the Russian order."
+    },
+    {
+     "text": "Only when we watched the replay did we understood why we had lost the first game.",
+     "right": false,
+     "tag": "did-past",
+     "ru": "Did уже в прошедшем, поэтому understand после него в начальной форме.",
+     "en": "Did is already past, so understand after it stays in the base form."
+    },
+    {
+     "text": "Only when did we watch the replay we understood why we had lost the first game.",
+     "right": false,
+     "tag": "inversion-in-time-clause",
+     "ru": "Часть с when сохраняет обычный порядок (we watched), инверсии там не место. Did нужен в главной части: did we understand.",
+     "en": "The when-part keeps normal order (we watched), so the inversion does not go there. Did belongs in the main part: did we understand."
+    },
+    {
+     "text": "Only when we watched the replay did we understand why we had lost the first game.",
+     "right": true,
+     "tag": null,
+     "ru": "Only when + целая часть в начале фразы: главная часть с порядком как в вопросе (did we understand), часть с when — с обычным.",
+     "en": "Only when + a clause starts the sentence: the main part takes question order (did we understand), and the when-part keeps normal order."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "replay — запись матча"
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "pick_reply",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Your team was amazing in the final! Did you expect to win?",
+   "full": "Not at all. Only after the second map did we start to believe in ourselves.",
+   "options": [
+    {
+     "text": "Not at all. Only after the second map we started to believe in ourselves.",
+     "right": false,
+     "tag": "no-inversion",
+     "ru": "С Only after the second map в начале нужна инверсия: did we start. В русском «только после второй карты мы поверили» порядок обычный.",
+     "en": "With Only after the second map at the start, you need inversion: did we start. Russian keeps the normal order here."
+    },
+    {
+     "text": "Not at all. Only after the second map did we started to believe in ourselves.",
+     "right": false,
+     "tag": "did-past",
+     "ru": "Started после did — лишнее прошедшее: did уже в прошедшем, а глагол после него в начальной форме, did we start.",
+     "en": "Started after did is an extra past: did is already past, and the verb after it is in the base form, did we start."
+    },
+    {
+     "text": "Not at all. Only after the second map started we to believe in ourselves.",
+     "right": false,
+     "tag": "full-verb-inverted",
+     "ru": "Перед we ставят did, а не started: did we start. Сам глагол перед подлежащим не встаёт.",
+     "en": "Did goes before we, not started: did we start. The verb itself does not go before the subject."
+    },
+    {
+     "text": "Not at all. Only after the second map did we start to believe in ourselves.",
+     "right": true,
+     "tag": null,
+     "ru": "Only after the second map в начале, поэтому дальше did + we + start: порядок как в вопросе.",
+     "en": "Only after the second map comes first, so did + we + start follows: question order."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "So how was your first day at the new office?",
+   "full": "Not until a colleague pointed at my feet did I see my shoes didn't match.",
+   "options": [
+    {
+     "text": "Not until did a colleague point at my feet I saw my shoes didn't match.",
+     "right": false,
+     "tag": "inversion-in-time-clause",
+     "ru": "Did стоит не в той части: после Not until порядок обычный (a colleague pointed), а инверсия нужна в главной части: did I see.",
+     "en": "Did is in the wrong part: after Not until the order is normal (a colleague pointed), and the main part needs the inversion: did I see."
+    },
+    {
+     "text": "Not until a colleague pointed at my feet did I see my shoes didn't match.",
+     "right": true,
+     "tag": null,
+     "ru": "Not until + целая часть в начале: в главной части did I see, а часть с until — с обычным порядком: a colleague pointed.",
+     "en": "Not until + a clause comes first: the main part has did I see, and the until-part keeps normal order: a colleague pointed."
+    },
+    {
+     "text": "Not until a colleague pointed at my feet did I saw my shoes didn't match.",
+     "right": false,
+     "tag": "did-past",
+     "ru": "После did глагол в начальной форме: did I see, а не saw.",
+     "en": "After did, the verb takes the base form: did I see, not saw."
+    },
+    {
+     "text": "Not until a colleague didn't point at my feet did I see my shoes didn't match.",
+     "right": false,
+     "tag": "until-with-not",
+     "ru": "Until уже задаёт момент, поэтому здесь не нужно didn't: Not until a colleague pointed. Отрицание — из русского «пока ... не».",
+     "en": "Until already sets the moment, so didn't is not needed here: Not until a colleague pointed. The negative comes from the Russian «пока ... не»."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "___ how steep the last climb was, he would never have brought his heavy camera.",
+   "full": "Had Lev known how steep the last climb was, he would never have brought his heavy camera.",
+   "options": [
+    {
+     "text": "Did Lev know",
+     "right": false,
+     "tag": "did-in-conditional-inversion",
+     "ru": "Did Lev know — это вопрос. Прошлое условие без if строят с had + третья форма: Had Lev known.",
+     "en": "Did Lev know is a question. A past condition without if takes had + past participle: Had Lev known."
+    },
+    {
+     "text": "Had Lev known",
+     "right": true,
+     "tag": null,
+     "ru": "Условие без if: had + подлежащее + третья форма, Had Lev known. Это то же, что If Lev had known.",
+     "en": "A condition without if: had + subject + past participle, Had Lev known. It means the same as If Lev had known."
+    },
+    {
+     "text": "If had Lev known",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "Инверсия сама заменяет if, поэтому вместе их не ставят: либо Had Lev known, либо If Lev had known.",
+     "en": "The inversion takes the place of if, so the two do not go together: either Had Lev known or If Lev had known."
+    },
+    {
+     "text": "Had Lev knew",
+     "right": false,
+     "tag": "had-past-simple-form",
+     "ru": "После had нужна третья форма: known, а не knew.",
+     "en": "After had, you need the past participle: known, not knew."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как написать в объявлении клиники: «Если пациенту нужно отменить приём, просим позвонить нам за сутки»?",
+   "full": "Should a patient need to cancel an appointment, please call us a day in advance.",
+   "options": [
+    {
+     "text": "If should a patient need to cancel an appointment, please call us a day in advance.",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "Should перед подлежащим уже заменяет if. Можно If a patient needs или Should a patient need, но не if и should вместе.",
+     "en": "Should before the subject already does the job of if. Say If a patient needs or Should a patient need, not if and should together."
+    },
+    {
+     "text": "Should a patient need to cancel an appointment, please call us a day in advance.",
+     "right": true,
+     "tag": null,
+     "ru": "Should + подлежащее + начальная форма глагола: Should a patient need. Так в объявлении пишут «если пациенту понадобится».",
+     "en": "Should + subject + the base form: Should a patient need. This is how a notice says «если пациенту понадобится»."
+    },
+    {
+     "text": "Should a patient needs to cancel an appointment, please call us a day in advance.",
+     "right": false,
+     "tag": "s-after-modal",
+     "ru": "После should глагол без -s, даже с a patient: should a patient need. Needs взято из if a patient needs.",
+     "en": "After should, the verb takes no -s, even with a patient: should a patient need. Needs comes from if a patient needs."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "The photos were nothing like the real thing. ___ the flat in person, we would never have signed the contract.",
+   "full": "The photos were nothing like the real thing. Had we seen the flat in person, we would never have signed the contract.",
+   "options": [
+    {
+     "text": "Had we seen",
+     "right": true,
+     "tag": null,
+     "ru": "Прошлое условие без if: Had we seen = If we had seen. Had стоит перед подлежащим, за ним третья форма.",
+     "en": "A past condition without if: Had we seen = If we had seen. Had goes before the subject, then the past participle."
+    },
+    {
+     "text": "Would we have seen",
+     "right": false,
+     "tag": "would-in-if",
+     "ru": "В это условие would не ставят, хотя по-русски «увидели бы мы». Would have стоит во второй части, а условие начинается с Had: Had we seen.",
+     "en": "Would does not go in this condition, though Russian says «увидели бы мы». Would have belongs in the other part; the condition starts with Had."
+    },
+    {
+     "text": "Did we see",
+     "right": false,
+     "tag": "did-in-conditional-inversion",
+     "ru": "С did получается вопрос: Did we see the flat? Условие о прошлом без if строят с had: Had we seen.",
+     "en": "With did, this becomes a question: Did we see the flat? A past condition without if takes had: Had we seen."
+    },
+    {
+     "text": "Had we saw",
+     "right": false,
+     "tag": "had-past-simple-form",
+     "ru": "После had идёт третья форма: seen, а не saw.",
+     "en": "After had comes the past participle: seen, not saw."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "If you joined us, what would you change first in our onboarding?",
+   "full": "Were I in charge of it, I would give every new person a mentor.",
+   "options": [
+    {
+     "text": "Was I in charge of it, I would give every new person a mentor.",
+     "right": false,
+     "tag": "was-for-were-inversion",
+     "ru": "В условии без if нужно were, и с I тоже: Were I in charge. Was бывает после if в разговоре, но здесь if нет.",
+     "en": "A condition without if needs were, with I too: Were I in charge. Was is heard after if, but this sentence has no if."
+    },
+    {
+     "text": "If were I in charge of it, I would give every new person a mentor.",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "Were перед I уже заменяет if, поэтому if лишний. Можно и If I were in charge.",
+     "en": "Were before I already replaces if, so if is extra. If I were in charge is fine too."
+    },
+    {
+     "text": "Were I in charge of it, I would give every new person a mentor.",
+     "right": true,
+     "tag": null,
+     "ru": "Условие без if о настоящем: Were + I. В таком условии were стоит при любом подлежащем.",
+     "en": "A condition without if about the present: Were + I. In such a condition, were goes with every subject."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "onboarding — ввод новичков в работу"
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "The database crashed on Monday. ___ a backup on Friday, we could have restored everything in an hour.",
+   "full": "The database crashed on Monday. Had we taken a backup on Friday, we could have restored everything in an hour.",
+   "options": [
+    {
+     "text": "If had we taken",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "Had перед подлежащим уже делает работу if, поэтому if тут лишний. Можно Had we taken или If we had taken.",
+     "en": "Had before the subject already does the job of if, so if is extra here. Say Had we taken or If we had taken."
+    },
+    {
+     "text": "Did we take",
+     "right": false,
+     "tag": "did-in-conditional-inversion",
+     "ru": "Did we take — вопросительная форма. Для прошлого условия без if нужно had + третья форма: Had we taken.",
+     "en": "Did we take is a question form. A past condition without if needs had + past participle: Had we taken."
+    },
+    {
+     "text": "Had we took",
+     "right": false,
+     "tag": "had-past-simple-form",
+     "ru": "Took — вторая форма. После had нужна третья: taken.",
+     "en": "Took is the past simple. After had, you need the past participle: taken."
+    },
+    {
+     "text": "Had we taken",
+     "right": true,
+     "tag": null,
+     "ru": "Условие о прошлом без if: had + подлежащее + третья форма, Had we taken. If здесь не нужен.",
+     "en": "A past condition without if: had + subject + past participle, Had we taken. No if is needed here."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать в тосте на свадьбе: «Бабушка любила этот сад. Будь она сегодня здесь, она бы гордилась вами обоими»?",
+   "full": "Grandma loved this garden. Were she here today, she would be proud of you both.",
+   "options": [
+    {
+     "text": "Grandma loved this garden. Would she be here today, she would be proud of you both.",
+     "right": false,
+     "tag": "would-in-if",
+     "ru": "Would нужен во второй части (she would be proud), а здесь условие без if начинается с Were: Were she here today.",
+     "en": "Would belongs in the other part (she would be proud). Here the condition without if starts with Were: Were she here today."
+    },
+    {
+     "text": "Grandma loved this garden. Were she here today, she would be proud of you both.",
+     "right": true,
+     "tag": null,
+     "ru": "Were + she: условие без if о настоящем, то же, что If she were here. Were здесь стоит при любом подлежащем.",
+     "en": "Were + she is a condition without if about the present, the same as If she were here. Here were goes with every subject."
+    },
+    {
+     "text": "Grandma loved this garden. Was she here today, she would be proud of you both.",
+     "right": false,
+     "tag": "was-for-were-inversion",
+     "ru": "В условии без if ставят were, а не was, даже с she: Were she here today.",
+     "en": "A condition without if takes were, not was, even with she: Were she here today."
+    },
+    {
+     "text": "Grandma loved this garden. If were she here today, she would be proud of you both.",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "Were перед she уже работает как if, поэтому if лишний. Можно и If she were here today.",
+     "en": "Were before she already works as if, so if is extra. If she were here today is fine too."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "___ into law instead of medicine, I would have earned more and enjoyed it far less.",
+   "full": "Had I gone into law instead of medicine, I would have earned more and enjoyed it far less.",
+   "options": [
+    {
+     "text": "Would I have gone",
+     "right": false,
+     "tag": "would-in-if",
+     "ru": "Would have нужен во второй части (I would have earned), а не в условии. Would здесь — перевод русского «бы».",
+     "en": "Would have belongs in the other part (I would have earned), not in the condition. Would here copies the Russian «бы»."
+    },
+    {
+     "text": "Had I went",
+     "right": false,
+     "tag": "had-past-simple-form",
+     "ru": "После had нужна третья форма gone. Went — вторая форма.",
+     "en": "After had, you need the past participle gone. Went is the past simple."
+    },
+    {
+     "text": "Had I gone",
+     "right": true,
+     "tag": null,
+     "ru": "Условие без if: Had I gone = If I had gone. За had идёт третья форма gone.",
+     "en": "A condition without if: Had I gone = If I had gone. Had is followed by the past participle gone."
+    },
+    {
+     "text": "If had I gone",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "If и инверсию вместе не ставят: Had I gone уже значит то же, что If I had gone.",
+     "en": "If and the inversion do not go together: Had I gone already means If I had gone."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "I'll cover for you while you're on holiday. Anything I need to know?",
+   "full": "Just one thing: should the payment page stop working, call Oleg at once.",
+   "options": [
+    {
+     "text": "Just one thing: should the payment page stop working, call Oleg at once.",
+     "right": true,
+     "tag": null,
+     "ru": "Should + the payment page + stop: условие без if, глагол после should в начальной форме.",
+     "en": "Should + the payment page + stop: a condition without if, with the base form after should."
+    },
+    {
+     "text": "Just one thing: should the payment page stops working, call Oleg at once.",
+     "right": false,
+     "tag": "s-after-modal",
+     "ru": "После should -s не добавляют: should the page stop. Stops пришло из if the page stops.",
+     "en": "Should takes no -s after it: should the page stop. Stops comes from if the page stops."
+    },
+    {
+     "text": "Just one thing: if should the payment page stop working, call Oleg at once.",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "Should в начале условия уже работает как if, поэтому if перед ним лишний. Можно и if the payment page stops.",
+     "en": "Should at the start of the condition already works as if, so if before it is extra. If the payment page stops is fine too."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "___ to the team before I accepted the offer, I would have known about the night shifts.",
+   "full": "Had I spoken to the team before I accepted the offer, I would have known about the night shifts.",
+   "options": [
+    {
+     "text": "Did I speak",
+     "right": false,
+     "tag": "did-in-conditional-inversion",
+     "ru": "Здесь did даёт вопрос, а не условие. О прошлом без if говорят Had I spoken.",
+     "en": "Here did makes a question, not a condition. For the past without if, English says Had I spoken."
+    },
+    {
+     "text": "Would I have spoken",
+     "right": false,
+     "tag": "would-in-if",
+     "ru": "В этом условии would не ставят, даже если по-русски есть «бы». Здесь условие без if начинается с Had: Had I spoken.",
+     "en": "Would does not go in this condition, even where Russian has «бы». Here the condition without if starts with Had: Had I spoken."
+    },
+    {
+     "text": "Had I spoken",
+     "right": true,
+     "tag": null,
+     "ru": "Прошлое условие без if: Had I spoken. Had перед подлежащим, потом третья форма spoken.",
+     "en": "A past condition without if: Had I spoken. Had comes before the subject, then the past participle spoken."
+    },
+    {
+     "text": "Had I spoke",
+     "right": false,
+     "tag": "had-past-simple-form",
+     "ru": "Spoke — вторая форма. После had нужна третья: spoken.",
+     "en": "Spoke is the past simple. After had, you need the past participle: spoken."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как написать в письме от библиотеки: «Если бы не ваше пожертвование, наша библиотека закрылась бы ещё в прошлом году»?",
+   "full": "Had it not been for your donation, our library would have closed last year.",
+   "options": [
+    {
+     "text": "If had it not been for your donation, our library would have closed last year.",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "Had в начале уже заменяет if. Можно If it hadn't been for или Had it not been for, но не if вместе с инверсией.",
+     "en": "Had at the start already replaces if. Say If it hadn't been for or Had it not been for, not if together with the inversion."
+    },
+    {
+     "text": "Hadn't it been for your donation, our library would have closed last year.",
+     "right": false,
+     "tag": "contracted-not-inversion",
+     "ru": "В условии без if not не сокращают и ставят после подлежащего: Had it not been for.",
+     "en": "In a condition without if, not stays in full after the subject: Had it not been for."
+    },
+    {
+     "text": "Had it not been for your donation, our library would have closed last year.",
+     "right": true,
+     "tag": null,
+     "ru": "Had it not been for = «если бы не»: условие без if, not стоит полностью и после it.",
+     "en": "Had it not been for means «если бы не»: a condition without if, with not in full after it."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "___ down the address, we would not have driven around the city centre for an hour.",
+   "full": "Had Dad written down the address, we would not have driven around the city centre for an hour.",
+   "options": [
+    {
+     "text": "Had Dad written",
+     "right": true,
+     "tag": null,
+     "ru": "Had + Dad + written: условие о прошлом без if, то же, что If Dad had written.",
+     "en": "Had + Dad + written is a past condition without if, the same as If Dad had written."
+    },
+    {
+     "text": "Had Dad wrote",
+     "right": false,
+     "tag": "had-past-simple-form",
+     "ru": "Wrote — вторая форма, а после had ставят третью: written.",
+     "en": "Wrote is the past simple, and had takes the past participle: written."
+    },
+    {
+     "text": "If had Dad written",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "Когда фраза начинается с Had, if не нужен. Либо If Dad had written, либо Had Dad written.",
+     "en": "When the sentence starts with Had, if is not needed. Either If Dad had written or Had Dad written."
+    },
+    {
+     "text": "Did Dad write",
+     "right": false,
+     "tag": "did-in-conditional-inversion",
+     "ru": "Did Dad write звучит как вопрос. Для прошлого условия без if нужен had + третья форма: Had Dad written.",
+     "en": "Did Dad write sounds like a question. A past condition without if needs had + past participle: Had Dad written."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Any rules for the escape room on Saturday, captain?",
+   "full": "Only one: should anyone get scared, the code word is pancakes.",
+   "options": [
+    {
+     "text": "Only one: should anyone gets scared, the code word is pancakes.",
+     "right": false,
+     "tag": "s-after-modal",
+     "ru": "После should глагол без -s: should anyone get. Форма gets — из if anyone gets.",
+     "en": "After should, the verb has no -s: should anyone get. Gets belongs to if anyone gets."
+    },
+    {
+     "text": "Only one: if should anyone get scared, the code word is pancakes.",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "If и should в начале вместе не ставят: should уже заменяет if. Можно и if anyone gets scared.",
+     "en": "If and should do not go together at the start: should already takes the place of if. If anyone gets scared is fine too."
+    },
+    {
+     "text": "Only one: should anyone get scared, the code word is pancakes.",
+     "right": true,
+     "tag": null,
+     "ru": "Should + anyone + get scared: условие без if в шутливом «правиле». После should глагол в начальной форме.",
+     "en": "Should + anyone + get scared: a condition without if in a joking rule. After should, the verb is in the base form."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "escape room — квест-комната"
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "___ Mercy instead of Ana, I could have kept our tank alive in that last fight.",
+   "full": "Had I chosen Mercy instead of Ana, I could have kept our tank alive in that last fight.",
+   "options": [
+    {
+     "text": "Had I chose",
+     "right": false,
+     "tag": "had-past-simple-form",
+     "ru": "Chose — вторая форма. После had — третья: chosen.",
+     "en": "Chose is the past simple. After had comes the past participle: chosen."
+    },
+    {
+     "text": "Had I chosen",
+     "right": true,
+     "tag": null,
+     "ru": "Условие о прошлом без if: had + I + третья форма chosen. Это значит If I had chosen.",
+     "en": "A past condition without if: had + I + the past participle chosen. It means If I had chosen."
+    },
+    {
+     "text": "Did I choose",
+     "right": false,
+     "tag": "did-in-conditional-inversion",
+     "ru": "Did I choose — вопрос, а не условие. Здесь нужно Had I chosen.",
+     "en": "Did I choose is a question, not a condition. Here you need Had I chosen."
+    },
+    {
+     "text": "Would I have chosen",
+     "right": false,
+     "tag": "would-in-if",
+     "ru": "Would have — не для этого условия: would сюда переносят из русского «бы». Здесь условие без if начинается с Had: Had I chosen.",
+     "en": "Would have does not go in this condition: it copies the Russian «бы». Here the condition without if starts with Had: Had I chosen."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "tank — танк, герой, который принимает удары на себя"
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как написать в рассказе: «Не сломайся тогда наша машина, мы бы никогда не нашли эту деревушку»?",
+   "full": "Had our car not broken down, we would never have found this little village.",
+   "options": [
+    {
+     "text": "Had our car not broke down, we would never have found this little village.",
+     "right": false,
+     "tag": "had-past-simple-form",
+     "ru": "После had нужна третья форма: broken. Broke — вторая форма.",
+     "en": "After had, you need the past participle: broken. Broke is the past simple."
+    },
+    {
+     "text": "Had our car not broken down, we would never have found this little village.",
+     "right": true,
+     "tag": null,
+     "ru": "Отрицательное условие без if: Had our car not broken down. Not стоит полностью после подлежащего.",
+     "en": "A negative condition without if: Had our car not broken down. Not stays in full after the subject."
+    },
+    {
+     "text": "If had our car not broken down, we would never have found this little village.",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "Had перед подлежащим уже заменяет if, и if перед ним лишний. Можно и If our car hadn't broken down.",
+     "en": "Had before the subject already replaces if, so if before it is extra. If our car hadn't broken down is fine too."
+    },
+    {
+     "text": "Hadn't our car broken down, we would never have found this little village.",
+     "right": false,
+     "tag": "contracted-not-inversion",
+     "ru": "В условии без if not не сливают с had: оно стоит полностью после подлежащего, Had our car not broken down.",
+     "en": "In a condition without if, not does not join had: it stays in full after the subject, Had our car not broken down."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "___ to Tbilisi, she would have saved a day, but she wanted to see the mountains from the train.",
+   "full": "Had Ira flown to Tbilisi, she would have saved a day, but she wanted to see the mountains from the train.",
+   "options": [
+    {
+     "text": "If had Ira flown",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "Инверсия Had Ira уже заменяет if, поэтому if перед ней лишний.",
+     "en": "The inversion Had Ira already takes the place of if, so if before it is extra."
+    },
+    {
+     "text": "Would Ira have flown",
+     "right": false,
+     "tag": "would-in-if",
+     "ru": "Would в это условие не ставят: русское «полетела бы Ира» подсказывает would, но здесь условие начинается с Had: Had Ira flown.",
+     "en": "Would does not go in this condition: Russian «полетела бы Ира» suggests would, but here the condition starts with Had: Had Ira flown."
+    },
+    {
+     "text": "Did Ira fly",
+     "right": false,
+     "tag": "did-in-conditional-inversion",
+     "ru": "Did Ira fly — вопрос. Прошлое условие без if строят с had: Had Ira flown.",
+     "en": "Did Ira fly is a question. A past condition without if is built with had: Had Ira flown."
+    },
+    {
+     "text": "Had Ira flown",
+     "right": true,
+     "tag": null,
+     "ru": "Had Ira flown = If Ira had flown: условие о прошлом без if, had + подлежащее + третья форма.",
+     "en": "Had Ira flown = If Ira had flown: a past condition without if, had + subject + past participle."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Dear Ana, my company wants to move me to Kazan for two years. What would you do?",
+   "full": "Were I in your place, I would spend a week in Kazan before deciding.",
+   "options": [
+    {
+     "text": "Were I in your place, I would spend a week in Kazan before deciding.",
+     "right": true,
+     "tag": null,
+     "ru": "Were I in your place = If I were in your place: условие без if, were при любом подлежащем, и с I тоже.",
+     "en": "Were I in your place = If I were in your place: a condition without if, with were for every subject, I too."
+    },
+    {
+     "text": "Would I be in your place, I would spend a week in Kazan before deciding.",
+     "right": false,
+     "tag": "would-in-if",
+     "ru": "Would — для второй части (I would spend), а не для условия: would сюда переносят из русского «бы». Здесь условие без if начинается с Were.",
+     "en": "Would is for the other part (I would spend), not for the condition: it copies the Russian «бы». Here the condition without if starts with Were."
+    },
+    {
+     "text": "If were I in your place, I would spend a week in Kazan before deciding.",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "Когда условие начинается с Were, if не нужен. Можно If I were in your place или Were I in your place.",
+     "en": "When the condition starts with Were, if is not needed. Say If I were in your place or Were I in your place."
+    },
+    {
+     "text": "Was I in your place, I would spend a week in Kazan before deciding.",
+     "right": false,
+     "tag": "was-for-were-inversion",
+     "ru": "В условии без if was не ставят: нужно were, Were I in your place.",
+     "en": "A condition without if does not take was: you need were, Were I in your place."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "We lost in the semi-final. ___ more scrims with our new healer, we would have gone further.",
+   "full": "We lost in the semi-final. Had we done more scrims with our new healer, we would have gone further.",
+   "options": [
+    {
+     "text": "Would we have done",
+     "right": false,
+     "tag": "would-in-if",
+     "ru": "В это условие would не ставят: would have стоит во второй части (we would have gone). Условие начинается с Had.",
+     "en": "Would does not go in this condition: would have is in the other part (we would have gone). The condition starts with Had."
+    },
+    {
+     "text": "If had we done",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "Had перед we уже заменяет if, и if перед ним не ставят.",
+     "en": "Had before we already replaces if, so if does not go before it."
+    },
+    {
+     "text": "Had we done",
+     "right": true,
+     "tag": null,
+     "ru": "Условие о прошлом без if: Had we done = If we had done. После had — третья форма done.",
+     "en": "A past condition without if: Had we done = If we had done. After had comes the past participle done."
+    },
+    {
+     "text": "Had we did",
+     "right": false,
+     "tag": "had-past-simple-form",
+     "ru": "Did — вторая форма do. После had нужна третья: done.",
+     "en": "Did is the past simple of do. After had, you need the past participle: done."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "scrim — тренировочный матч с другой командой"
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать в речи на открытии фестиваля: «Если бы не наши волонтёры, этого фестиваля бы не было»?",
+   "full": "Were it not for our volunteers, this festival would not exist.",
+   "options": [
+    {
+     "text": "Was it not for our volunteers, this festival would not exist.",
+     "right": false,
+     "tag": "was-for-were-inversion",
+     "ru": "Без if условие строят с were, и с it тоже: Were it not for.",
+     "en": "Without if, the condition takes were, with it too: Were it not for."
+    },
+    {
+     "text": "Weren't it for our volunteers, this festival would not exist.",
+     "right": false,
+     "tag": "contracted-not-inversion",
+     "ru": "В условии без if not не сокращают: оно стоит полностью после подлежащего, Were it not for.",
+     "en": "In a condition without if, not is not shortened: it stays in full after the subject, Were it not for."
+    },
+    {
+     "text": "Were it not for our volunteers, this festival would not exist.",
+     "right": true,
+     "tag": null,
+     "ru": "Were it not for = «если бы не» о настоящем: условие без if, not стоит полностью после it.",
+     "en": "Were it not for means «если бы не» about the present: a condition without if, with not in full after it."
+    },
+    {
+     "text": "If were it not for our volunteers, this festival would not exist.",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "Were в начале уже заменяет if. Можно If it weren't for или Were it not for, но не if вместе с инверсией.",
+     "en": "Were at the start already replaces if. Say If it weren't for or Were it not for, not if together with the inversion."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Dear members of the book club, where shall we meet on Friday?",
+   "full": "Were it up to me, we would meet at the pizza place again.",
+   "options": [
+    {
+     "text": "Would it be up to me, we would meet at the pizza place again.",
+     "right": false,
+     "tag": "would-in-if",
+     "ru": "В это условие would не ставят, даже если по-русски там «бы». Would стоит во второй части: we would meet.",
+     "en": "Would does not go in this condition, even with a Russian «бы» there. It belongs in the other part: we would meet."
+    },
+    {
+     "text": "Was it up to me, we would meet at the pizza place again.",
+     "right": false,
+     "tag": "was-for-were-inversion",
+     "ru": "Без if условие строят с were при любом подлежащем: Were it up to me, а не Was it.",
+     "en": "Without if, the condition takes were with every subject: Were it up to me, not Was it."
+    },
+    {
+     "text": "If were it up to me, we would meet at the pizza place again.",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "Were в начале уже заменяет if, поэтому if лишний. Можно If it were up to me.",
+     "en": "Were at the start already replaces if, so if is extra. If it were up to me is fine too."
+    },
+    {
+     "text": "Were it up to me, we would meet at the pizza place again.",
+     "right": true,
+     "tag": null,
+     "ru": "Were it up to me — условие без if, в шутливо-официальном тоне друга. Were стоит и с it.",
+     "en": "Were it up to me is a condition without if, in the friend's mock-formal tone. Were goes with it too."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "We are sorry we could not seat your group of twelve. ___ us a day's notice, we could have prepared a table.",
+   "full": "We are sorry we could not seat your group of twelve. Had you given us a day's notice, we could have prepared a table.",
+   "options": [
+    {
+     "text": "Did you give",
+     "right": false,
+     "tag": "did-in-conditional-inversion",
+     "ru": "Did you give — это вопрос. Прошлое условие без if строят с had + третья форма.",
+     "en": "Did you give is a question. A past condition without if takes had + past participle."
+    },
+    {
+     "text": "Had you gave",
+     "right": false,
+     "tag": "had-past-simple-form",
+     "ru": "После had нужна третья форма: given, а не gave.",
+     "en": "After had, you need the past participle: given, not gave."
+    },
+    {
+     "text": "Would you have given",
+     "right": false,
+     "tag": "would-in-if",
+     "ru": "В это условие would не ставят, хотя по-русски «дали бы вы». Здесь условие без if начинается с Had: Had you given.",
+     "en": "Would does not go in this condition, though Russian says «дали бы вы». Here the condition without if starts with Had: Had you given."
+    },
+    {
+     "text": "Had you given",
+     "right": true,
+     "tag": null,
+     "ru": "Вежливое условие без if: Had you given = If you had given. Had, подлежащее, третья форма.",
+     "en": "A polite condition without if: Had you given = If you had given. Had, the subject, then the past participle."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Great match! Tell our viewers: how did you survive that last fight?",
+   "full": "All thanks to our Mantis. Had she not healed me, I would have died first.",
+   "options": [
+    {
+     "text": "All thanks to our Mantis. If had she not healed me, I would have died first.",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "Had she уже заменяет if, и if тут лишний. Можно If she hadn't healed me.",
+     "en": "Had she already replaces if, so if is extra here. If she hadn't healed me is fine too."
+    },
+    {
+     "text": "All thanks to our Mantis. Had she not healed me, I would have died first.",
+     "right": true,
+     "tag": null,
+     "ru": "Had she not healed me — отрицательное условие без if. Not стоит полностью после she.",
+     "en": "Had she not healed me is a negative condition without if. Not stays in full after she."
+    },
+    {
+     "text": "All thanks to our Mantis. Hadn't she healed me, I would have died first.",
+     "right": false,
+     "tag": "contracted-not-inversion",
+     "ru": "В условии без if not не сокращают и не ставят перед подлежащим: Had she not healed me.",
+     "en": "In a condition without if, not is not shortened or put before the subject: Had she not healed me."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как написать в эссе о себе: «Согласись мама тогда на работу в Торонто, английский был бы сейчас моим родным языком»?",
+   "full": "Had my mother taken the job in Toronto, English would be my first language now.",
+   "options": [
+    {
+     "text": "Would my mother have taken the job in Toronto, English would be my first language now.",
+     "right": false,
+     "tag": "would-in-if",
+     "ru": "В это условие would не ставят, хотя по-русски можно «согласилась бы мама». Would стоит в другой части: English would be.",
+     "en": "Would does not go in this condition, though Russian may say «согласилась бы мама». Would belongs in the other part: English would be."
+    },
+    {
+     "text": "Had my mother took the job in Toronto, English would be my first language now.",
+     "right": false,
+     "tag": "had-past-simple-form",
+     "ru": "После had нужна третья форма: taken, а не took.",
+     "en": "After had, you need the past participle: taken, not took."
+    },
+    {
+     "text": "Had my mother taken the job in Toronto, English would be my first language now.",
+     "right": true,
+     "tag": null,
+     "ru": "Had my mother taken — прошлое условие без if, а результат в настоящем (would be ... now), как в смешанном условном.",
+     "en": "Had my mother taken is a past condition without if, and the result is in the present (would be ... now), as in a mixed conditional."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "pick_sentence",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Как написать в разборе матча: «Возьми мы Барона после той драки, мы бы закончили игру намного раньше»?",
+   "full": "Had we taken Baron after that fight, we would have ended the game much earlier.",
+   "options": [
+    {
+     "text": "Did we take Baron after that fight, we would have ended the game much earlier.",
+     "right": false,
+     "tag": "did-in-conditional-inversion",
+     "ru": "Did we take — так начинается вопрос. Условие о прошлом без if строят с had: Had we taken.",
+     "en": "Did we take is how a question starts. A past condition without if is built with had: Had we taken."
+    },
+    {
+     "text": "Had we taken Baron after that fight, we would have ended the game much earlier.",
+     "right": true,
+     "tag": null,
+     "ru": "Had we taken: прошлое условие без if, had + we + третья форма. То же, что If we had taken.",
+     "en": "Had we taken: a past condition without if, had + we + past participle. It means If we had taken."
+    },
+    {
+     "text": "Would we have taken Baron after that fight, we would have ended the game much earlier.",
+     "right": false,
+     "tag": "would-in-if",
+     "ru": "Would have нужен только во второй части, как «бы» в «мы бы закончили»: we would have ended. Здесь условие без if начинается с Had: Had we taken.",
+     "en": "Would have belongs only in the other part, like «бы» in «мы бы закончили»: we would have ended. Here the condition without if starts with Had: Had we taken."
+    },
+    {
+     "text": "Had we took Baron after that fight, we would have ended the game much earlier.",
+     "right": false,
+     "tag": "had-past-simple-form",
+     "ru": "Took — вторая форма; после had нужна третья: taken.",
+     "en": "Took is the past simple; after had, you need the past participle: taken."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "Baron — Барон, главный монстр карты"
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как написать в жалобе отелю: «Напиши вы нам о ремонте, мы бы забронировали другой отель»?",
+   "full": "Had you written to us about the building work, we would have booked another hotel.",
+   "options": [
+    {
+     "text": "Would you have written to us about the building work, we would have booked another hotel.",
+     "right": false,
+     "tag": "would-in-if",
+     "ru": "В это условие would не ставят, хотя по-русски «написали бы вы». Would have — во второй части: we would have booked.",
+     "en": "Would does not go in this condition, though Russian may say «написали бы вы». Would have belongs in the other part: we would have booked."
+    },
+    {
+     "text": "Had you wrote to us about the building work, we would have booked another hotel.",
+     "right": false,
+     "tag": "had-past-simple-form",
+     "ru": "После had нужна третья форма written. Wrote — вторая форма.",
+     "en": "After had, you need the past participle written. Wrote is the past simple."
+    },
+    {
+     "text": "Had you written to us about the building work, we would have booked another hotel.",
+     "right": true,
+     "tag": null,
+     "ru": "Had you written: прошлое условие без if, had + подлежащее + третья форма. То же, что If you had written.",
+     "en": "Had you written is a past condition without if, had + subject + past participle. It means If you had written."
+    },
+    {
+     "text": "Did you write to us about the building work, we would have booked another hotel.",
+     "right": false,
+     "tag": "did-in-conditional-inversion",
+     "ru": "С did получается вопрос: Did you write to us? Для условия о прошлом без if нужен had: Had you written.",
+     "en": "With did, this is a question: Did you write to us? A past condition without if needs had: Had you written."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  }
+ ],
+ "placement": []
+}
