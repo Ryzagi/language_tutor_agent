@@ -92,8 +92,8 @@
      "text": "that",
      "right": true,
      "tag": null,
-     "ru": "«Настоящая причина в том, что» — the real reason is that + предложение, без in.",
-     "en": "«Настоящая причина в том, что» is the real reason is that + a clause, with no in."
+     "ru": "«Настоящая причина в том, что» здесь — the real reason is that + предложение, без in.",
+     "en": "«Настоящая причина в том, что» is the real reason is that + a clause here, with no in."
     }
    ],
    "translation_ru": null,
@@ -259,6 +259,13 @@
      "tag": "what-for-which",
      "ru": "После all здесь не нужен what: All she did или All that she did. What появляется из русского «всё, что».",
      "en": "No what after all here: All she did, or All that she did. The what comes from the Russian «всё, что»."
+    },
+    {
+     "text": "All she did arrive five minutes late, and they cancelled her interview.",
+     "right": false,
+     "tag": "no-is-cleft",
+     "ru": "Здесь пропущено was: All she did was arrive. В русском на этом месте бывает тире («всё, что она сделала, — опоздала»), а английскому нужен глагол was.",
+     "en": "Here the sentence needs was after All she did: All she did was arrive. Russian can have a dash in this place, but English needs the verb."
     }
    ],
    "translation_ru": null,
@@ -342,8 +349,8 @@
      "text": "When I told her the news, all she did was shake her head.",
      "right": true,
      "tag": null,
-     "ru": "Told и did уже говорят о прошлом. После all she did was здесь глагол в начальной форме: shake.",
-     "en": "Told and did already show the past. After all she did was, the verb is in its base form here: shake."
+     "ru": "Прошедшее время уже показано в did. После all she did was здесь глагол в начальной форме: shake.",
+     "en": "Did already shows the past. After all she did was, the verb is in its base form here: shake."
     },
     {
      "text": "When I told her the news, all she did was shook her head.",
@@ -422,8 +429,8 @@
      "text": "All we did was sing Happy Birthday, and the manager asked us to keep it down.",
      "right": true,
      "tag": null,
-     "ru": "Прошедшее время здесь показывают did и asked. После All we did was глагол стоит в начальной форме: sing.",
-     "en": "Did and asked show the past here. After All we did was, the verb is in its base form: sing."
+     "ru": "Прошедшее время уже показано в did. После All we did was здесь глагол стоит в начальной форме: sing.",
+     "en": "Did already shows the past. After All we did was, the verb is in its base form here: sing."
     }
    ],
    "translation_ru": null,
@@ -462,8 +469,8 @@
      "text": "The problem is that there are no buses after midnight, so what I did was take a taxi.",
      "right": true,
      "tag": null,
-     "ru": "«Проблема в том, что» — the problem is that, без in. После what I did was здесь начальная форма take: время уже есть в did.",
-     "en": "«Проблема в том, что» is the problem is that, with no in. After what I did was, the base form take goes here."
+     "ru": "«Проблема в том, что» здесь — the problem is that, без in. После what I did was здесь начальная форма take: время уже есть в did.",
+     "en": "«Проблема в том, что» is the problem is that here, with no in. After what I did was, the base form take goes here."
     }
    ],
    "translation_ru": null,
@@ -475,34 +482,34 @@
    "interest": "general",
    "contrast": false,
    "sentence": "Your car wouldn't start? So how did you get to work?",
-   "full": "What I did was ride my son's bike. The problem is that it's far too small for me.",
+   "full": "What I did was ride my son's bike. The thing is that it's far too small for me.",
    "options": [
     {
-     "text": "What I did was ride my son's bike. The problem is that it's far too small for me.",
+     "text": "What I did was ride my son's bike. The thing is that it's far too small for me.",
      "right": true,
      "tag": null,
-     "ru": "После What I did was здесь глагол в начальной форме: ride. А «проблема в том, что» — the problem is that.",
-     "en": "After What I did was, the verb is in its base form here: ride. And «проблема в том, что» is the problem is that."
+     "ru": "После What I did was здесь глагол в начальной форме: ride. А «дело в том, что» здесь — the thing is that.",
+     "en": "After What I did was, the verb is in its base form here: ride. And «дело в том, что» is the thing is that here."
     },
     {
-     "text": "What I did was rode my son's bike. The problem is that it's far too small for me.",
+     "text": "What I did was rode my son's bike. The thing is that it's far too small for me.",
      "right": false,
      "tag": "form-copied-after-be",
      "ru": "Rode — прошедшая форма, а время уже показано в did. После What I did was здесь нужна начальная форма ride.",
      "en": "Rode is a past form, but did already shows the past. After What I did was, the base form ride goes here."
     },
     {
-     "text": "What I did was ride my son's bike. The problem is in that it's far too small for me.",
+     "text": "What I did was ride my son's bike. The thing is in that it's far too small for me.",
      "right": false,
      "tag": "in-that-calque",
-     "ru": "После the problem is здесь нужен that без in. In that копирует русское «в том, что».",
-     "en": "After the problem is, English needs that with no in here. In that copies the Russian «в том, что»."
+     "ru": "После the thing is здесь нужен that без in. In that копирует русское «в том, что».",
+     "en": "After the thing is, English needs that with no in here. In that copies the Russian «в том, что»."
     },
     {
-     "text": "What I did was ride my son's bike. The problem is what it's far too small for me.",
+     "text": "What I did was ride my son's bike. The thing is what it's far too small for me.",
      "right": false,
      "tag": "what-for-that-clause",
-     "ru": "It's far too small for me — законченное предложение. Перед таким предложением после problem is здесь ставят that, а не what.",
+     "ru": "It's far too small for me — законченное предложение. Перед таким предложением после the thing is здесь ставят that, а не what.",
      "en": "It's far too small for me is a complete clause. Before such a clause, English uses that here, not what."
     }
    ],
@@ -537,6 +544,13 @@
      "tag": null,
      "ru": "В обеих частях после did … was здесь глагол в начальной форме: report и fix. Прошедшее время показывает did.",
      "en": "In both parts, the verb after did ... was is in its base form here: report and fix. Did shows the past."
+    },
+    {
+     "text": "All I did was report the bug. What Oleg did fix it in ten minutes.",
+     "right": false,
+     "tag": "no-is-cleft",
+     "ru": "Во второй части пропущено was: What Oleg did was fix it. Без was часть What Oleg did ничем не связана с fix it.",
+     "en": "The second part needs was after What Oleg did: What Oleg did was fix it. Without was, nothing links What Oleg did to fix it."
     }
    ],
    "translation_ru": null,
@@ -594,15 +608,15 @@
      "text": "What we did was go with three tanks. The reason is that none of us plays healer.",
      "right": true,
      "tag": null,
-     "ru": "What we did was + начальная форма: go; время уже показано в did. «Причина в том, что» — the reason is that.",
-     "en": "What we did was + base form: go; did already shows the past. «Причина в том, что» is the reason is that."
+     "ru": "What we did was + начальная форма: go; время уже показано в did. «Причина в том, что» здесь — the reason is that.",
+     "en": "What we did was + base form: go; did already shows the past. «Причина в том, что» is the reason is that here."
     },
     {
      "text": "What we did was go with three tanks. The reason is in that none of us plays healer.",
      "right": false,
      "tag": "in-that-calque",
-     "ru": "«Причина в том, что» — the reason is that, без in. In that здесь — перевод «в том» слово в слово.",
-     "en": "«Причина в том, что» is the reason is that, with no in. In that here translates «в том» word for word."
+     "ru": "«Причина в том, что» здесь — the reason is that, без in. In that — перевод «в том» слово в слово.",
+     "en": "«Причина в том, что» is the reason is that here, with no in. In that translates «в том» word for word."
     }
    ],
    "translation_ru": null,
@@ -624,18 +638,25 @@
      "en": "Watches copies the -s of does. After All my grandmother does is, the verb is in its base form here: watch."
     },
     {
-     "text": "All my grandmother does these days is watch cooking shows.",
-     "right": true,
-     "tag": null,
-     "ru": "В настоящем: All … does is + начальная форма. -s уже есть в does, поэтому после is здесь просто watch.",
-     "en": "In the present: All ... does is + base form. Does already has the -s, so after is the verb is just watch here."
-    },
-    {
      "text": "All what my grandmother does these days is watch cooking shows.",
      "right": false,
      "tag": "what-for-which",
      "ru": "All what — калька с «всё, что». После all здесь сразу идёт подлежащее: All my grandmother does.",
      "en": "All what copies «всё, что». Here the subject comes straight after all: All my grandmother does."
+    },
+    {
+     "text": "All my grandmother does these days watch cooking shows.",
+     "right": false,
+     "tag": "no-is-cleft",
+     "ru": "После All my grandmother does these days пропущено is: здесь нужно … does is watch. Русское тире на этом месте («всё, что она делает, — смотрит») по-английски передают глаголом is.",
+     "en": "After All my grandmother does these days, English needs is here: ... does is watch. Russian can put a dash in this place, but English needs the verb."
+    },
+    {
+     "text": "All my grandmother does these days is watch cooking shows.",
+     "right": true,
+     "tag": null,
+     "ru": "В настоящем: All … does is + начальная форма. -s уже есть в does, поэтому после is здесь просто watch.",
+     "en": "In the present: All ... does is + base form. Does already has the -s, so after is the verb is just watch here."
     }
    ],
    "translation_ru": null,
@@ -669,6 +690,13 @@
      "tag": "what-for-which",
      "ru": "После all слово what здесь лишнее: All he ever does is. Оно пришло из русского «всё, что».",
      "en": "What is not needed after all here: All he ever does is. It comes from the Russian «всё, что»."
+    },
+    {
+     "text": "Never. All he ever does play Genji.",
+     "right": false,
+     "tag": "no-is-cleft",
+     "ru": "Здесь после All he ever does пропущено is: All he ever does is play. Тире, как в русском, его не заменяет.",
+     "en": "After All he ever does, English needs is here: All he ever does is play. A dash, as in Russian, cannot take its place."
     }
    ],
    "translation_ru": null,
@@ -700,8 +728,8 @@
      "text": "All our cat does is sleep. The problem is that she snores.",
      "right": true,
      "tag": null,
-     "ru": "All our cat does is + начальная форма sleep, а «проблема в том, что» — the problem is that + предложение.",
-     "en": "All our cat does is + base form: sleep. And «проблема в том, что» is the problem is that + a clause."
+     "ru": "All our cat does is + начальная форма sleep, а «проблема в том, что» здесь — the problem is that + предложение.",
+     "en": "All our cat does is + base form: sleep. And «проблема в том, что» is the problem is that + a clause here."
     },
     {
      "text": "All our cat does is sleep. The problem is what she snores.",
@@ -846,8 +874,15 @@
      "text": "appears to be",
      "right": true,
      "tag": null,
-     "ru": "Подлежащее — the old mill, поэтому после appears идёт to + глагол: appears to be. С It в начале была бы другая схема: It appears that…",
-     "en": "The old mill is the subject, so appears takes to + verb: appears to be. With It at the start, the other pattern would follow: It appears that."
+     "ru": "Подлежащее — the old mill, поэтому после appears здесь идёт to + глагол: appears to be. С It в начале была бы другая схема: It appears that…",
+     "en": "The old mill is the subject, so appears takes to + verb here: appears to be. With It at the start, the other pattern would follow: It appears that."
+    },
+    {
+     "text": "appears be",
+     "right": false,
+     "tag": "said-to-dropped",
+     "ru": "Между appears и be пропущено to. С подлежащим the old mill здесь нужно appears to be. Сразу после appears может стоять прилагательное (Max seems tired), но не глагол.",
+     "en": "To is missing between appears and be. With the old mill as the subject, it is appears to be here. Max seems tired. is right, but a verb after appears needs to."
     }
    ],
    "translation_ru": null,
@@ -865,22 +900,29 @@
      "text": "seems to know",
      "right": true,
      "tag": null,
-     "ru": "Daniel — подлежащее, поэтому после seems идёт to + глагол: seems to know.",
-     "en": "Daniel is the subject, so seems takes to + verb: seems to know."
+     "ru": "Daniel — подлежащее, поэтому после seems здесь идёт to + глагол: seems to know.",
+     "en": "Daniel is the subject, so seems takes to + verb here: seems to know."
     },
     {
      "text": "seems that he knows",
      "right": false,
      "tag": "subject-said-that",
-     "ru": "Когда фраза начинается с Daniel, после seems нужен to + глагол. That he knows — это вторая схема, она идёт после It seems.",
-     "en": "When the sentence starts with Daniel, seems takes to + verb. That he knows belongs to the other pattern, after It seems."
+     "ru": "Когда фраза начинается с Daniel, после seems здесь нужен to + глагол. That he knows — это вторая схема, она идёт после It seems.",
+     "en": "When the sentence starts with Daniel, seems takes to + verb here. That he knows belongs to the other pattern, after It seems."
     },
     {
      "text": "seems to knowing",
      "right": false,
      "tag": "ing-after-to-infinitive",
-     "ru": "После seems to нужна начальная форма: to know. Это to — часть глагола, -ing после него здесь не ставят.",
-     "en": "After seems to comes the base form: to know. This to is part of the verb, so no -ing here."
+     "ru": "После seems to здесь нужна начальная форма: to know. Это to — часть глагола, -ing после него не ставят.",
+     "en": "After seems to comes the base form here: to know. This to is part of the verb, so it takes no -ing."
+    },
+    {
+     "text": "seems know",
+     "right": false,
+     "tag": "said-to-dropped",
+     "ru": "Пропущено to: с подлежащим Daniel здесь нужно seems to know. Без to после seems бывает прилагательное (Max seems tired), а не глагол.",
+     "en": "To is left out: with Daniel as the subject, it is seems to know here. An adjective can follow seems directly (Max seems tired.), but a verb needs to."
     }
    ],
    "translation_ru": null,
@@ -898,15 +940,15 @@
      "text": "seems that it fixes",
      "right": false,
      "tag": "subject-said-that",
-     "ru": "С подлежащим the latest update после seems нужен to + глагол. That it fixes смешивает две схемы: that + предложение идёт после It seems.",
-     "en": "With the latest update as the subject, seems takes to + verb. That it fixes mixes two patterns: a that-clause goes after It seems."
+     "ru": "С подлежащим the latest update после seems здесь нужен to + глагол. That it fixes смешивает две схемы: that + предложение идёт после It seems.",
+     "en": "With the latest update as the subject, seems takes to + verb here. That it fixes mixes two patterns: a that-clause goes after It seems."
     },
     {
      "text": "seems to fix",
      "right": true,
      "tag": null,
-     "ru": "Подлежащее — the latest update, поэтому seems + to + глагол: seems to fix. Так осторожно сообщают о результате.",
-     "en": "The latest update is the subject, so seems + to + verb: seems to fix. It is a careful way to report a result."
+     "ru": "Подлежащее — the latest update, поэтому здесь seems + to + глагол: seems to fix. Так осторожно сообщают о результате.",
+     "en": "The latest update is the subject, so here it is seems + to + verb: seems to fix. It is a careful way to report a result."
     },
     {
      "text": "seems to fixing",
@@ -914,6 +956,13 @@
      "tag": "ing-after-to-infinitive",
      "ru": "После seems to здесь начальная форма fix, а не fixing: to — часть глагола, а не предлог.",
      "en": "After seems to, the base form fix goes here, not fixing: to is part of the verb, not a preposition."
+    },
+    {
+     "text": "seems fix",
+     "right": false,
+     "tag": "said-to-dropped",
+     "ru": "Между seems и fix не хватает to. С подлежащим the latest update здесь нужно seems to fix; сразу после seems ставят прилагательное (Max seems tired), а глагол — с to.",
+     "en": "To is missing between seems and fix. With the latest update as the subject, it is seems to fix here. Max seems tired. is right, but a verb after seems takes to."
     }
    ],
    "translation_ru": null,
@@ -931,22 +980,29 @@
      "text": "seems that she works",
      "right": false,
      "tag": "subject-said-that",
-     "ru": "Если начать с Laura, дальше нужен to + глагол. That she works — вторая схема, её ставят после It seems.",
-     "en": "Once Laura is the subject, seems takes to + verb. That she works is the other pattern, used after It seems."
+     "ru": "Если начать с Laura, дальше здесь нужен to + глагол. That she works — вторая схема, её ставят после It seems.",
+     "en": "Once Laura is the subject, seems takes to + verb here. That she works is the other pattern, used after It seems."
     },
     {
      "text": "seems to working",
      "right": false,
      "tag": "ing-after-to-infinitive",
-     "ru": "После seems to нужна начальная форма work. -ing после такого to здесь не ставят.",
-     "en": "After seems to, use the base form work. This to takes no -ing here."
+     "ru": "После seems to здесь нужна начальная форма work. -ing после такого to не ставят.",
+     "en": "After seems to, use the base form work here. This to takes no -ing."
+    },
+    {
+     "text": "seems work",
+     "right": false,
+     "tag": "said-to-dropped",
+     "ru": "Пропущено to: здесь, с подлежащим Laura, нужно seems to work. Max seems tired — верно, но глагол после seems идёт с to.",
+     "en": "To is left out: with Laura as the subject, it is seems to work here. Max seems tired. is right English, but a verb after seems needs to."
     },
     {
      "text": "seems to work",
      "right": true,
      "tag": null,
-     "ru": "Laura — подлежащее, поэтому после seems идёт to + глагол: seems to work.",
-     "en": "Laura is the subject, so seems takes to + verb: seems to work."
+     "ru": "Laura — подлежащее, поэтому после seems здесь идёт to + глагол: seems to work.",
+     "en": "Laura is the subject, so seems takes to + verb here: seems to work."
     }
    ],
    "translation_ru": null,
@@ -971,15 +1027,22 @@
      "text": "appear to be",
      "right": true,
      "tag": null,
-     "ru": "Подлежащее the neighbours во множественном числе, поэтому appear to be. Почта копится, и это осторожный вывод.",
-     "en": "The subject, the neighbours, is plural, so appear to be. The post is piling up, so this is a careful guess."
+     "ru": "Подлежащее — the neighbours, поэтому после appear здесь идёт to + глагол: appear to be. Почта копится, и это осторожный вывод.",
+     "en": "With the neighbours as the subject, appear takes to + verb here: appear to be. The post is piling up, so this is a careful guess."
     },
     {
      "text": "appear to being",
      "right": false,
      "tag": "ing-after-to-infinitive",
-     "ru": "После appear to стоит начальная форма be. To здесь — часть глагола, а не предлог.",
-     "en": "After appear to comes the base form be. This to is part of the verb, not a preposition."
+     "ru": "После appear to здесь стоит начальная форма be: to — часть глагола, а не предлог.",
+     "en": "After appear to, the base form be comes here. This to is part of the verb, not a preposition."
+    },
+    {
+     "text": "appear be",
+     "right": false,
+     "tag": "said-to-dropped",
+     "ru": "Между appear и be пропущено to. С подлежащим the neighbours здесь нужно appear to be. Прилагательное может стоять сразу после appear (Max seems tired), глагол — нет.",
+     "en": "To is missing between appear and be. With the neighbours as the subject, it is appear to be here. An adjective can follow directly (Max seems tired.), a verb cannot."
     }
    ],
    "translation_ru": null,
@@ -1176,8 +1239,8 @@
      "text": "It could be argued that social media tends to make people lonelier.",
      "right": true,
      "tag": null,
-     "ru": "«Можно утверждать, что» — It could be argued that, с it. После tends to — начальная форма make.",
-     "en": "«Можно утверждать, что» is It could be argued that, with it. After tends to comes the base form make."
+     "ru": "«Можно утверждать, что» — It could be argued that, с it. После tends to здесь — начальная форма make.",
+     "en": "«Можно утверждать, что» is It could be argued that, with it. After tends to, the base form make comes here."
     }
    ],
    "translation_ru": null,
@@ -1195,8 +1258,8 @@
      "text": "It could be argued that this phone is overpriced. Buyers seem to love it, though.",
      "right": true,
      "tag": null,
-     "ru": "It could be argued that + предложение; во второй части подлежащее — buyers, поэтому seem to love.",
-     "en": "It could be argued that + a clause; in the second part buyers is the subject, so seem to love."
+     "ru": "It could be argued that + предложение; во второй части подлежащее — buyers, поэтому после seem здесь идёт to + глагол: seem to love.",
+     "en": "It could be argued that + a clause; in the second part buyers is the subject, so seem takes to + verb here: seem to love."
     },
     {
      "text": "Could be argued that this phone is overpriced. Buyers seem to love it, though.",
@@ -1209,8 +1272,8 @@
      "text": "It could be argued that this phone is overpriced. Buyers seem that they love it, though.",
      "right": false,
      "tag": "subject-said-that",
-     "ru": "Когда подлежащее — buyers, после seem нужен to + глагол: seem to love. That they love — вторая схема, для It seems that.",
-     "en": "With buyers as the subject, seem takes to + verb: seem to love. That they love is the other pattern, the one of It seems that."
+     "ru": "Когда подлежащее — buyers, после seem здесь нужен to + глагол: seem to love. That they love — вторая схема, для It seems that.",
+     "en": "With buyers as the subject, seem takes to + verb here: seem to love. That they love is the other pattern, the one of It seems that."
     }
    ],
    "translation_ru": null,
@@ -1228,8 +1291,8 @@
      "text": "It would seem their jungler to prefer to play it safe.",
      "right": false,
      "tag": "it-seems-object-to",
-     "ru": "Здесь смешаны схемы: после It would seem нужен that + предложение. «Лесник + to» — это схема, как после want, а не после it seems.",
-     "en": "This mixes patterns: after It would seem, English needs that + a clause. The jungler + to is the pattern of want, not of it seems."
+     "ru": "Схемы смешаны: после It would seem здесь нужен that + предложение. «Лесник + to» — это схема, как после want, а не после it seems.",
+     "en": "This mixes patterns: after It would seem, English needs that + a clause here. The jungler + to is the pattern of want, not of it seems."
     },
     {
      "text": "Would seem that their jungler prefers to play it safe.",
@@ -1276,14 +1339,14 @@
      "right": false,
      "tag": "it-left-out",
      "ru": "Второе предложение начинается без подлежащего. В письменной речи нужно It would seem that.",
-     "en": "The second sentence starts with no subject. Written English needs It would seem that."
+     "en": "The second sentence starts with no subject. Written English needs It would seem that here."
     },
     {
      "text": "Small towns tend to lose young people. It would seem that ours is no exception.",
      "right": true,
      "tag": null,
-     "ru": "Tend to + начальная форма: tend to lose. «Похоже, что» в письменной речи — It would seem that + предложение.",
-     "en": "Tend to + base form: tend to lose. In writing, «похоже, что» is It would seem that + a clause."
+     "ru": "Здесь tend to + начальная форма: tend to lose. «Похоже, что» в письменной речи — It would seem that + предложение.",
+     "en": "Here tend to + base form: tend to lose. In writing, «похоже, что» is It would seem that + a clause."
     }
    ],
    "translation_ru": null,
@@ -1301,8 +1364,8 @@
      "text": "Queues tend to being longest on Mondays. It would seem that we need more staff then.",
      "right": false,
      "tag": "ing-after-to-infinitive",
-     "ru": "После tend to нужна начальная форма be, а не being: to здесь — часть глагола.",
-     "en": "After tend to, use the base form be, not being: this to is part of the verb."
+     "ru": "После tend to здесь нужна начальная форма be, а не being: to — часть глагола.",
+     "en": "After tend to, use the base form be here, not being: this to is part of the verb."
     },
     {
      "text": "Queues tend to be longest on Mondays. It would seem that we need more staff then.",
@@ -1414,15 +1477,15 @@
      "text": "Apparently, it's closing next month. The rent seems that it has doubled.",
      "right": false,
      "tag": "subject-said-that",
-     "ru": "Если подлежащее — the rent, после seems нужен to + глагол. That it has doubled смешивает это со схемой It seems that.",
-     "en": "With the rent as the subject, seems needs to + verb. That it has doubled mixes this with the It seems that pattern."
+     "ru": "Если подлежащее — the rent, после seems здесь нужен to + глагол. That it has doubled смешивает это со схемой It seems that.",
+     "en": "With the rent as the subject, seems needs to + verb here. That it has doubled mixes this with the It seems that pattern."
     },
     {
      "text": "Apparently, it's closing next month. The rent seems to have doubled.",
      "right": true,
      "tag": null,
-     "ru": "Apparently — «видимо»: здесь это новость от других. С подлежащим the rent после seems идёт to + глагол: seems to have doubled.",
-     "en": "Here apparently marks news from others. With the rent as the subject, seems takes to + verb: seems to have doubled."
+     "ru": "Apparently — «видимо»: здесь это новость от других. С подлежащим the rent после seems здесь идёт to + глагол: seems to have doubled.",
+     "en": "Here apparently marks news from others. With the rent as the subject, seems takes to + verb here: seems to have doubled."
     }
    ],
    "translation_ru": null,
@@ -1487,8 +1550,8 @@
      "text": "Book now. Prices tend to rise in June, and it seems that rooms are going fast.",
      "right": true,
      "tag": null,
-     "ru": "Tend to + начальная форма: tend to rise. А «похоже, что» — it seems that + предложение.",
-     "en": "Tend to + base form: tend to rise. And «похоже, что» is it seems that + a clause."
+     "ru": "Здесь tend to + начальная форма: tend to rise. А «похоже, что» — it seems that + предложение.",
+     "en": "Here tend to + base form: tend to rise. And «похоже, что» is it seems that + a clause."
     },
     {
      "text": "Book now. Prices tend to rise in June, and it seems rooms to be going fast.",
@@ -1513,8 +1576,8 @@
      "text": "Long fights tend to suit them. Their healers seem to love slow games.",
      "right": true,
      "tag": null,
-     "ru": "Tend to suit — «обычно подходят»: после tend to начальная форма. С подлежащим their healers — seem to love.",
-     "en": "Tend to suit means usually suit: after tend to, the base form. With their healers as the subject, seem to love."
+     "ru": "Tend to suit — «обычно подходят»: после tend to здесь начальная форма. С подлежащим their healers — seem to love.",
+     "en": "Tend to suit means usually suit: after tend to, the base form here. With their healers as the subject, seem to love."
     },
     {
      "text": "Long fights tend to suiting them. Their healers seem to love slow games.",
@@ -1527,8 +1590,8 @@
      "text": "Long fights tend to suit them. Their healers seem that they love slow games.",
      "right": false,
      "tag": "subject-said-that",
-     "ru": "Когда подлежащее — their healers, после seem нужен to + глагол: seem to love. That they love — схема для It seems that.",
-     "en": "With their healers as the subject, seem takes to + verb: seem to love. That they love belongs to It seems that."
+     "ru": "Когда подлежащее — their healers, после seem здесь нужен to + глагол: seem to love. That they love — схема для It seems that.",
+     "en": "With their healers as the subject, seem takes to + verb here: seem to love. That they love belongs to It seems that."
     }
    ],
    "translation_ru": null,
@@ -1553,15 +1616,15 @@
      "text": "They seem to want me for the job. Apparently, my test was the best.",
      "right": true,
      "tag": null,
-     "ru": "С подлежащим they после seem идёт to + глагол: seem to want. А «видимо» о том, что сообщили другие, — apparently.",
-     "en": "With they as the subject, seem takes to + verb: seem to want. And «видимо» for news from other people is apparently."
+     "ru": "С подлежащим they после seem здесь идёт to + глагол: seem to want. А «видимо» о том, что сообщили другие, — apparently.",
+     "en": "With they as the subject, seem takes to + verb here: seem to want. And «видимо» for news from other people is apparently."
     },
     {
      "text": "They seem that they want me for the job. Apparently, my test was the best.",
      "right": false,
      "tag": "subject-said-that",
-     "ru": "С подлежащим they после seem нужен to + глагол: seem to want. That they want — вторая схема, для It seems that.",
-     "en": "With they as the subject, seem takes to + verb: seem to want. That they want is the other pattern, for It seems that."
+     "ru": "С подлежащим they после seem здесь нужен to + глагол: seem to want. That they want — вторая схема, для It seems that.",
+     "en": "With they as the subject, seem takes to + verb here: seem to want. That they want is the other pattern, for It seems that."
     }
    ],
    "translation_ru": null,
@@ -1586,15 +1649,15 @@
      "text": "They appear to wanting one big fight at the end.",
      "right": false,
      "tag": "ing-after-to-infinitive",
-     "ru": "После appear to нужна начальная форма want. To здесь — часть глагола, -ing после него не ставят.",
-     "en": "After appear to, use the base form want. This to is part of the verb and takes no -ing."
+     "ru": "После appear to здесь нужна начальная форма want: to — часть глагола, -ing после него не ставят.",
+     "en": "After appear to, use the base form want here. This to is part of the verb and takes no -ing."
     },
     {
      "text": "They appear to want one big fight at the end.",
      "right": true,
      "tag": null,
-     "ru": "They — подлежащее, поэтому после appear идёт to + глагол: appear to want.",
-     "en": "They is the subject, so appear takes to + verb: appear to want."
+     "ru": "They — подлежащее, поэтому после appear здесь идёт to + глагол: appear to want.",
+     "en": "They is the subject, so appear takes to + verb here: appear to want."
     }
    ],
    "translation_ru": null,
