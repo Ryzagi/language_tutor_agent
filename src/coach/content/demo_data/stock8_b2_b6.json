@@ -82,6 +82,13 @@
    "full": "Grandad pretends he can't use his phone, but he does know how to send photos. He sends me ten a day!",
    "options": [
     {
+     "text": "do know",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "С he нужен does, а не do: he does know, как в вопросе Does he know?",
+     "en": "With he, the helper is does, not do: he does know, as in the question Does he know?"
+    },
+    {
      "text": "is know",
      "right": false,
      "tag": "be-before-verb",
@@ -144,7 +151,7 @@
    "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "You never answer about the picnic. Are you even interested?",
+   "sentence": "You never answer my messages about the picnic. Are you even interested?",
    "full": "I am interested! I do want to come, I just don't know my plans yet.",
    "options": [
     {
@@ -254,10 +261,17 @@
    "full": "Our boss seems strict, but she does care about us. She drove Tim home when he got ill at work.",
    "options": [
     {
+     "text": "do care",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "С she нужен does, а не do: she does care, как в вопросе Does she care?",
+     "en": "With she, the helper is does, not do: she does care, as in the question Does she care?"
+    },
+    {
      "text": "does care",
      "right": true,
      "tag": null,
-     "ru": "Начальница — одно лицо, поэтому does, а после него глагол в начальной форме: does care.",
+     "ru": "Начальница — один человек, поэтому does, а после него глагол в начальной форме: does care.",
      "en": "The boss is one person, so the helper is does, and after it the verb takes its base form: does care."
     },
     {
@@ -353,18 +367,18 @@
    "full": "Our support bot looks basic, but it does understand long questions. Just try it.",
    "options": [
     {
+     "text": "do understand",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "С it нужен does, а не do: it does understand, как в вопросе Does it understand?",
+     "en": "With it, the helper is does, not do: it does understand, as in the question Does it understand?"
+    },
+    {
      "text": "does understands",
      "right": false,
      "tag": "s-after-does",
      "ru": "Глагол после does без -s, как в вопросе Does it understand?: does understand.",
      "en": "The verb after does has no -s, as in the question Does it understand?: does understand."
-    },
-    {
-     "text": "is understand",
-     "right": false,
-     "tag": "be-before-verb",
-     "ru": "Is перед начальной формой глагола understand не ставят. Перед глаголом усиливает does: it does understand.",
-     "en": "Is does not go before the base form understand. Before a verb, the stressing helper is do or does: it does understand."
     },
     {
      "text": "does understand",
@@ -591,6 +605,13 @@
      "tag": "be-before-verb",
      "ru": "Want — глагол, и is перед его начальной формой не ставят. Усиливающий помощник здесь does: he does want.",
      "en": "Want is a verb, and is does not go before its base form. The stressing helper here is does: he does want."
+    },
+    {
+     "text": "do want",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "С he нужен does, а не do: he does want, как в вопросе Does he want?",
+     "en": "With he, the helper is does, not do: he does want, as in the question Does he want?"
     }
    ],
    "translation_ru": null,
@@ -796,6 +817,13 @@
      "tag": null,
      "ru": "Про менеджера, одного человека, — does и начальная форма: does need. В did like после did тоже начальная форма.",
      "en": "For the manager, one person: does + the base form, does need. In did like, the verb after did is in its base form too."
+    },
+    {
+     "text": "He did like you! He do need someone with your skills.",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "Про менеджера, he, говорят does, а не do: he does need.",
+     "en": "For the manager, he, the helper is does, not do: he does need."
     }
    ],
    "translation_ru": null,
@@ -1013,8 +1041,8 @@
      "text": "this difficult to",
      "right": false,
      "tag": "this-for-empty-it",
-     "ru": "This значило бы конкретную вещь, а здесь трудно само действие, to sit still. Нужно пустое it: finds it difficult to sit.",
-     "en": "This would mean a thing, but here the action itself is difficult, to sit still. You need the empty it: finds it difficult to sit."
+     "ru": "У sit still нет дополнения, и для this здесь нет места. Место действия держит пустое it: finds it difficult to sit still.",
+     "en": "Sit still takes no object, so this has no place here. The empty it holds the place of the action: finds it difficult to sit still."
     },
     {
      "text": "it difficult to",
@@ -1378,8 +1406,8 @@
      "text": "this hard to",
      "right": false,
      "tag": "this-for-empty-it",
-     "ru": "This тянет к ноутбуку, но у type уже есть дополнение, long emails. Перед hard нужно пустое it: makes it hard to type.",
-     "en": "This pulls back to the laptop, but type already has its object, long emails. Before hard you need the empty it: makes it hard to type."
+     "ru": "This отсылало бы к ноутбуку, но у type уже есть дополнение, long emails. Перед hard нужно пустое it: makes it hard to type.",
+     "en": "This would point back to the laptop, but type already has its object, long emails. Before hard you need the empty it: makes it hard to type."
     }
    ],
    "translation_ru": null,
@@ -1484,8 +1512,8 @@
      "text": "I like our new office, but I find this hard to focus on my work there.",
      "right": false,
      "tag": "this-for-empty-it",
-     "ru": "This тянет к офису, но трудно сосредоточиться, а не сам офис. На месте действия to focus стоит пустое it.",
-     "en": "This pulls back to the office, but the hard thing is to focus, not the office. The empty it stands for that action."
+     "ru": "This отсылало бы к офису, но у focus уже есть дополнение, on my work, и для this нет места. Нужно пустое it: find it hard to focus.",
+     "en": "This would point back to the office, but focus already has its object, on my work, so this has no place. You need the empty it: find it hard to focus."
     },
     {
      "text": "I like our new office, but I find it hard to focus on my work there.",
@@ -1623,8 +1651,8 @@
      "text": "I find this hard to talk and aim at the same time.",
      "right": false,
      "tag": "this-for-empty-it",
-     "ru": "This отсылало бы к голосовому чату, но трудно само действие, to talk and aim. Нужно пустое it.",
-     "en": "This would point back to voice chat, but the hard thing is the action, to talk and aim. You need the empty it."
+     "ru": "This отсылало бы к голосовому чату, но у talk и aim здесь нет дополнения, и для this нет места. Нужно пустое it: find it hard to talk.",
+     "en": "This would point back to voice chat, but talk and aim take no object here, so this has no place. You need the empty it: find it hard to talk."
     },
     {
      "text": "I find it hard to talk and aim at the same time.",
