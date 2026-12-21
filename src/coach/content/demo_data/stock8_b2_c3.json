@@ -45,8 +45,8 @@
    "kind": "pick_word",
    "interest": "general",
    "contrast": true,
-   "sentence": "I wanted to buy a new bike, but Dad says my old one is worth ___.",
-   "full": "I wanted to buy a new bike, but Dad says my old one is worth fixing.",
+   "sentence": "I wanted to buy a new bike, but Dad says it's worth ___ the old one.",
+   "full": "I wanted to buy a new bike, but Dad says it's worth fixing the old one.",
    "options": [
     {
      "text": "to fix",
@@ -56,18 +56,18 @@
      "en": "To + verb is right after want (wanted to buy), but right after worth you need the -ing form: worth fixing."
     },
     {
-     "text": "of fixing",
+     "text": "fix",
      "right": false,
-     "tag": "worth-of",
-     "ru": "Между worth и -ing не ставят of: worth fixing, без предлога.",
-     "en": "Do not put of between worth and the -ing form: worth fixing, with no preposition."
+     "tag": "bare-after-enjoy",
+     "ru": "Начальная форма сразу после worth не подходит, хоть по-русски «стоит починить»: нужно worth fixing.",
+     "en": "The bare verb does not fit right after worth, although Russian says «стоит починить»: worth fixing the old one."
     },
     {
      "text": "fixing",
      "right": true,
      "tag": null,
-     "ru": "После is worth — -ing: worth fixing, «стоит починить». А to + глагол идёт после want: wanted to buy.",
-     "en": "After is worth, use the -ing form: worth fixing. To + verb goes after want: wanted to buy."
+     "ru": "Сразу после it's worth — -ing: worth fixing, «стоит починить». А to + глагол идёт после want: wanted to buy.",
+     "en": "Right after it's worth, use the -ing form: worth fixing. To + verb goes after want: wanted to buy."
     }
    ],
    "translation_ru": null,
@@ -81,6 +81,13 @@
    "sentence": "We're planning to visit Baikal in July. Is it worth ___ the train tickets now?",
    "full": "We're planning to visit Baikal in July. Is it worth booking the train tickets now?",
    "options": [
+    {
+     "text": "book",
+     "right": false,
+     "tag": "bare-after-enjoy",
+     "ru": "Начальная форма после worth не годится: русское «стоит купить» тянет к ней, а нужно worth booking.",
+     "en": "The bare verb does not go right after worth, although Russian «стоит купить» has one: Is it worth booking?"
+    },
     {
      "text": "booking",
      "right": true,
@@ -111,8 +118,8 @@
    "kind": "pick_word",
    "interest": "tech",
    "contrast": false,
-   "sentence": "Honestly, the new update isn't worth ___ yet. Half the buttons don't work.",
-   "full": "Honestly, the new update isn't worth installing yet. Half the buttons don't work.",
+   "sentence": "Honestly, it isn't worth ___ the new update yet. Half the buttons don't work.",
+   "full": "Honestly, it isn't worth installing the new update yet. Half the buttons don't work.",
    "options": [
     {
      "text": "of installing",
@@ -122,18 +129,18 @@
      "en": "No preposition goes between worth and the -ing form: isn't worth installing, with no of."
     },
     {
+     "text": "install",
+     "right": false,
+     "tag": "bare-after-enjoy",
+     "ru": "Сразу после worth начальная форма не стоит, хоть по-русски «не стоит ставить»: isn't worth installing.",
+     "en": "The bare verb does not fit right after worth, even though Russian says «не стоит ставить»: isn't worth installing."
+    },
+    {
      "text": "installing",
      "right": true,
      "tag": null,
-     "ru": "Isn't worth + -ing — «пока не стоит ставить». В отрицании тоже -ing: isn't worth installing.",
-     "en": "Isn't worth + -ing says it is not a good idea yet. The negative takes the -ing form too: isn't worth installing."
-    },
-    {
-     "text": "to install",
-     "right": false,
-     "tag": "to-after-worth",
-     "ru": "«Не стоит ставить» тянет к to, но сразу после worth нужен -ing: isn't worth installing.",
-     "en": "Russian «не стоит ставить» has an infinitive, but right after worth English uses -ing: isn't worth installing."
+     "ru": "It isn't worth + -ing — «пока не стоит ставить». В отрицании тоже -ing: isn't worth installing.",
+     "en": "It isn't worth + -ing says it is not a good idea yet. The negative takes -ing too: isn't worth installing."
     }
    ],
    "translation_ru": null,
@@ -221,11 +228,11 @@
    "full": "The shop closed at six, so there's no point calling them now.",
    "options": [
     {
-     "text": "to call",
+     "text": "call",
      "right": false,
-     "tag": "to-after-worth",
-     "ru": "«Нет смысла звонить» тянет к to, но после there's no point нужен -ing: no point calling.",
-     "en": "Russian «нет смысла звонить» pulls toward to, but there's no point takes the -ing form: no point calling."
+     "tag": "bare-after-enjoy",
+     "ru": "Начальная форма после there's no point не годится: русское «нет смысла звонить» тянет к ней, а нужно no point calling.",
+     "en": "The bare verb does not follow there's no point, whatever Russian «нет смысла звонить» suggests: no point calling."
     },
     {
      "text": "calling",
@@ -254,13 +261,6 @@
    "full": "My laptop is ten years old. There's no point buying a new battery for it.",
    "options": [
     {
-     "text": "in buy",
-     "right": false,
-     "tag": "base-after-preposition",
-     "ru": "После in глагол идёт с -ing: no point in buying. А без in — no point buying.",
-     "en": "After the preposition in, a verb takes -ing: no point in buying. Without in, it is no point buying."
-    },
-    {
      "text": "to buy",
      "right": false,
      "tag": "to-after-worth",
@@ -273,6 +273,13 @@
      "tag": null,
      "ru": "There's no point + -ing — «нет смысла»: no point buying a new battery, ноутбук слишком старый.",
      "en": "There's no point + -ing says something is useless: no point buying a new battery for such an old laptop."
+    },
+    {
+     "text": "buy",
+     "right": false,
+     "tag": "bare-after-enjoy",
+     "ru": "Без -ing нельзя: no point buying. Начальная форма buy после there's no point не стоит.",
+     "en": "You need -ing here: no point buying. The bare buy does not follow there's no point."
     }
    ],
    "translation_ru": null,
@@ -287,11 +294,11 @@
    "full": "In my first week at the new office, I had difficulty remembering everyone's names.",
    "options": [
     {
-     "text": "remembering",
-     "right": true,
-     "tag": null,
-     "ru": "Have difficulty + -ing — «с трудом получается»: had difficulty remembering their names.",
-     "en": "Have difficulty + -ing says something is hard for you: had difficulty remembering."
+     "text": "remember",
+     "right": false,
+     "tag": "bare-after-enjoy",
+     "ru": "Сразу после have difficulty глагол идёт с -ing, а не в начальной форме: had difficulty remembering.",
+     "en": "Right after have difficulty, a verb takes -ing, not the bare form: had difficulty remembering."
     },
     {
      "text": "in remember",
@@ -299,6 +306,13 @@
      "tag": "base-after-preposition",
      "ru": "Have difficulty in тоже верно, но после in глагол идёт с -ing: in remembering.",
      "en": "Have difficulty in is also right, but after in the verb takes -ing: in remembering, not in remember."
+    },
+    {
+     "text": "remembering",
+     "right": true,
+     "tag": null,
+     "ru": "Have difficulty + -ing — «с трудом получается»: had difficulty remembering their names.",
+     "en": "Have difficulty + -ing says something is hard for you: had difficulty remembering."
     },
     {
      "text": "to remember",
@@ -357,28 +371,35 @@
    "interest": "chatting",
    "contrast": false,
    "sentence": "How was the concert? The tickets cost a fortune!",
-   "full": "Amazing! It was expensive, but it was worth it.",
+   "full": "Amazing! It was expensive, but it was worth going.",
    "options": [
     {
      "text": "Amazing! It was expensive, but it was worth.",
      "right": false,
      "tag": "worth-without-it",
-     "ru": "Здесь worth не может закончить фразу один: нужно it, it was worth it. По-русски «стоило» обходится без дополнения.",
-     "en": "Here worth cannot end the sentence alone: say it was worth it, although Russian «стоило» needs nothing after it."
+     "ru": "Здесь worth не может закончить фразу один: it was worth going или it was worth it. По-русски «стоило» обходится без дополнения.",
+     "en": "Here worth cannot end the sentence alone: say it was worth going, or it was worth it, although Russian «стоило» needs nothing after it."
     },
     {
-     "text": "Amazing! It was expensive, but it was worth it.",
+     "text": "Amazing! It was expensive, but it was worth of going.",
+     "right": false,
+     "tag": "worth-of",
+     "ru": "Of лишний: -ing идёт сразу после worth, it was worth going.",
+     "en": "No of here: the -ing form follows worth directly: it was worth going."
+    },
+    {
+     "text": "Amazing! It was expensive, but it was worth going.",
      "right": true,
      "tag": null,
-     "ru": "«Но оно того стоило» — it was worth it: здесь после worth нет глагола, и фраза кончается на it.",
-     "en": "Here no verb follows worth, so the phrase ends in it: it was worth it, «оно того стоило»."
+     "ru": "It was worth + -ing — «сходить стоило»: worth going. Можно сказать и it was worth it.",
+     "en": "It was worth + -ing says going was a good idea: worth going. It was worth it is right too."
     },
     {
-     "text": "Amazing! It was expensive, but it worth it.",
+     "text": "Amazing! It was expensive, but it worth going.",
      "right": false,
      "tag": "be-omitted",
      "ru": "Пропущен was: worth — не глагол, и во второй части без was нет глагола.",
-     "en": "Was is missing: worth is not a verb, so the part after but has no verb. Say it was worth it."
+     "en": "Was is missing: worth is not a verb, so the part after but has no verb. Say it was worth going."
     }
    ],
    "translation_ru": null,
@@ -689,7 +710,7 @@
      "right": false,
      "tag": "cant-help-as-help",
      "ru": "Help здесь не лишнее: can't help laughing — «не могу не смеяться», то есть смеёшься, а не наоборот.",
-     "en": "Help is not empty here: can't help laughing is «не могу не смеяться», so you do laugh."
+     "en": "Help changes the meaning here: can't help laughing is «не могу не смеяться», so you do laugh."
     }
    ],
    "translation_ru": null,
@@ -766,25 +787,25 @@
    "kind": "pick_meaning",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "I can't help smiling when our Winston jumps in alone again.",
-   "full": "I can't help smiling when our Winston jumps in alone again. — Когда наш Уинстон снова один прыгает к врагам, я не могу не улыбаться.",
+   "sentence": "I can't help smiling when our Winston saves me at the last second.",
+   "full": "I can't help smiling when our Winston saves me at the last second. — Когда наш Уинстон спасает меня в последнюю секунду, я не могу не улыбаться.",
    "options": [
     {
-     "text": "Когда наш Уинстон снова один прыгает к врагам, я не могу не улыбаться.",
+     "text": "Когда наш Уинстон спасает меня в последнюю секунду, я не могу не улыбаться.",
      "right": true,
      "tag": null,
      "ru": "Can't help + -ing — «не могу не…»: улыбка появляется сама.",
      "en": "Can't help + -ing means you cannot stop yourself: the smile comes by itself."
     },
     {
-     "text": "Когда наш Уинстон снова один прыгает к врагам, я не могу улыбаться.",
+     "text": "Когда наш Уинстон спасает меня в последнюю секунду, я не могу улыбаться.",
      "right": false,
      "tag": "cant-help-as-help",
      "ru": "Can't help smiling — не «не могу улыбаться», а «не могу не улыбаться»: ты улыбаешься.",
      "en": "Can't help smiling does not mean you cannot smile. It means you cannot stop yourself smiling."
     },
     {
-     "text": "Когда наш Уинстон снова один прыгает к врагам, я только улыбаюсь: помочь ему не могу.",
+     "text": "Когда наш Уинстон спасает меня в последнюю секунду, я только улыбаюсь: помочь ему не могу.",
      "right": false,
      "tag": "cant-help-as-help",
      "ru": "«Не могу ему помочь» было бы I can't help him. Can't help + -ing — «не могу удержаться»: речь об улыбке.",
@@ -1011,8 +1032,8 @@
      "text": "if I use",
      "right": true,
      "tag": null,
-     "ru": "Do you mind if I + настоящее время: так просят разрешения сделать что-то самому, if I use your phone.",
-     "en": "Do you mind if I + present asks if you may do something yourself: if I use your phone."
+     "ru": "Do you mind if I + Present Simple — так просят разрешения сделать что-то самому: if I use your phone.",
+     "en": "Do you mind if I + the present simple asks if you may do something yourself: if I use your phone."
     },
     {
      "text": "me to use",
@@ -1051,8 +1072,8 @@
      "text": "if I bring",
      "right": true,
      "tag": null,
-     "ru": "Do you mind if I bring…? — «Ты не против, если я возьму…?». После if — настоящее время: if I bring.",
-     "en": "Do you mind if I bring...? asks your friend's OK. After if, use the present: if I bring."
+     "ru": "Do you mind if I bring…? — «Ты не против, если я возьму…?». После if здесь Present Simple: if I bring.",
+     "en": "Do you mind if I bring...? asks your friend's OK. After if here, use the present simple: if I bring."
     }
    ],
    "translation_ru": null,
@@ -1077,7 +1098,7 @@
      "text": "if I'll check",
      "right": false,
      "tag": "will-after-if",
-     "ru": "После if will не ставят, даже если речь о том, что будет через минуту: if I check или me checking.",
+     "ru": "После if здесь will не ставят, даже если речь о том, что будет через минуту: if I check или me checking.",
      "en": "Do not use will after if here, even for something a minute from now: if I check, or me checking."
     },
     {
@@ -1117,8 +1138,8 @@
      "text": "if I would join",
      "right": false,
      "tag": "would-after-if",
-     "ru": "В части с if would не ставят: русское «если бы я» тянет к нему, но нужно if I joined.",
-     "en": "Would does not go in the if part: Russian «если бы я» suggests it, but English says if I joined."
+     "ru": "После if I здесь would не ставят: русское «если бы я» тянет к нему, но нужно if I joined.",
+     "en": "Would does not go after if I here: Russian «если бы я» suggests it, but English says if I joined."
     }
    ],
    "translation_ru": null,
@@ -1136,8 +1157,8 @@
      "text": "if I would wait",
      "right": false,
      "tag": "would-after-if",
-     "ru": "Would в части с if лишний, хотя по-русски «если бы я…»: Would you mind if I waited here?",
-     "en": "Would is not used in the if part, even where Russian has «если бы я»: Would you mind if I waited here?"
+     "ru": "Would после if I здесь лишний, хотя по-русски «если бы я…»: Would you mind if I waited here?",
+     "en": "Would is not used after if I here, even where Russian has «если бы я»: Would you mind if I waited here?"
     },
     {
      "text": "me to wait",
@@ -1151,7 +1172,7 @@
      "right": true,
      "tag": null,
      "ru": "Would you mind if I waited… — «Вы не против, если я подожду?»: после if прошедшая форма, и это вежливо.",
-     "en": "Would you mind if I waited...? asks politely if you may wait. The past form after if makes the question softer."
+     "en": "Would you mind if I waited...? asks politely if you may wait. The past form after if I makes the question softer."
     }
    ],
    "translation_ru": null,
@@ -1169,8 +1190,8 @@
      "text": "if I would park",
      "right": false,
      "tag": "would-after-if",
-     "ru": "Would после if не ставят даже в вежливой просьбе: if I parked или me parking.",
-     "en": "Even in a polite request, would does not go after if: if I parked, or me parking."
+     "ru": "Would после if I здесь не ставят, хотя по-русски «если бы я»: if I parked или me parking.",
+     "en": "Would does not go after if I here, although Russian has «если бы я»: if I parked, or me parking."
     },
     {
      "text": "me parking",
@@ -1196,28 +1217,28 @@
    "interest": "general",
    "contrast": true,
    "sentence": "Would you mind if I took the last slice of pizza?",
-   "full": "Not at all. Help yourself!",
+   "full": "Of course not. Help yourself!",
    "options": [
     {
      "text": "Yes, I would. Help yourself!",
      "right": false,
      "tag": "yes-no-mind-reversed",
-     "ru": "Yes, I would значит «да, я против», а Help yourself! — согласие. Чтобы согласиться, скажи Not at all.",
-     "en": "Yes, I would means you do mind, so it refuses, but Help yourself! agrees. To agree, say Not at all."
+     "ru": "Yes, I would значит «да, я против», а Help yourself! — согласие. Чтобы согласиться, скажи Of course not.",
+     "en": "Yes, I would means you do mind, so it refuses, but Help yourself! agrees. To agree, say Of course not."
     },
     {
-     "text": "Not at all. Help yourself!",
+     "text": "Of course not. Help yourself!",
      "right": true,
      "tag": null,
-     "ru": "Mind — «возражать», и Not at all — «нисколько не против». Это согласие.",
-     "en": "Mind means object to, so Not at all says you do not object. It agrees."
+     "ru": "Mind — «возражать», и Of course not — «конечно, не против». Это согласие.",
+     "en": "Mind means object to, so Of course not says you do not object. It agrees."
     },
     {
-     "text": "Yes, I do. Help yourself!",
+     "text": "Yes, I'd mind. Help yourself!",
      "right": false,
      "tag": "yes-no-mind-reversed",
-     "ru": "Yes, I do здесь — «да, я против», а дальше ты соглашаешься. Согласие на mind — Not at all.",
-     "en": "Here Yes, I do means you mind, but then you agree. To say you do not mind, use Not at all."
+     "ru": "Yes, I'd mind — тоже «да, я против», а дальше ты разрешаешь. Согласие на mind — Of course not.",
+     "en": "Yes, I'd mind also says you mind, but then you agree. To say you do not mind, use Of course not."
     }
    ],
    "translation_ru": null,
@@ -1279,11 +1300,11 @@
      "en": "No, go ahead means you do not mind: add her. Mind means object to, so no is the friendly answer here."
     },
     {
-     "text": "Yes, I do! The more, the merrier.",
+     "text": "Yes, I'd mind! The more, the merrier.",
      "right": false,
      "tag": "yes-no-mind-reversed",
-     "ru": "На вопрос с mind Yes, I do значит «да, я против». А The more, the merrier — радость. Согласие — No, go ahead.",
-     "en": "To a question with mind, Yes, I do means «I mind». But The more, the merrier is happy. To agree, say No, go ahead."
+     "ru": "Yes, I'd mind — «да, я против», а The more, the merrier — радость. Согласие — No, go ahead.",
+     "en": "Yes, I'd mind says you object, but The more, the merrier says you are glad. To agree, say No, go ahead."
     },
     {
      "text": "Yes, I would! The more, the merrier.",
@@ -1312,11 +1333,11 @@
      "en": "Yes, I do means «I mind», but then you say take as many as you like. To agree, say Not at all."
     },
     {
-     "text": "Yes, I would. Take as many as you like.",
+     "text": "Yes, I mind. Take as many as you like.",
      "right": false,
      "tag": "yes-no-mind-reversed",
-     "ru": "Yes, I would — тоже «да, против». Чтобы согласиться, скажи Not at all или Of course not.",
-     "en": "Yes, I would also says you mind. To agree, say Not at all or Of course not."
+     "ru": "Yes, I mind — тоже «да, я против». Чтобы согласиться, скажи Not at all или Of course not.",
+     "en": "Yes, I mind also says you object. To agree, say Not at all or Of course not."
     },
     {
      "text": "Not at all. Take as many as you like.",
@@ -1421,8 +1442,8 @@
      "text": "Do you mind if I invite my brother? He plays a great Hulk.",
      "right": true,
      "tag": null,
-     "ru": "Do you mind if I + настоящее — «Вы не против, если я позову…?»: if I invite.",
-     "en": "Do you mind if I + present asks if you may do it: if I invite my brother."
+     "ru": "Do you mind if I + Present Simple — «Вы не против, если я позову…?»: if I invite.",
+     "en": "Do you mind if I + the present simple asks if you may do it: if I invite my brother."
     }
    ],
    "translation_ru": null,
@@ -1454,8 +1475,8 @@
      "text": "Would you mind if I would play mid? I've been practising Ahri all week.",
      "right": false,
      "tag": "would-after-if",
-     "ru": "Would не ставят в часть с if, хоть по-русски и «если бы я»: нужно if I played.",
-     "en": "Would does not go in the if part, whatever Russian «если бы я» suggests: if I played."
+     "ru": "Здесь would не ставят после if I, хоть по-русски и «если бы я»: нужно if I played.",
+     "en": "Would does not go after if I here, whatever Russian «если бы я» suggests: if I played."
     }
    ],
    "translation_ru": null,
@@ -1539,36 +1560,36 @@
    "kind": "pick_meaning",
    "interest": "general",
    "contrast": false,
-   "sentence": "Oleg: Would you mind if I turned the heating up a bit? Sveta: Yes, I would. Tim: Of course not.",
-   "full": "Oleg: Would you mind if I turned the heating up a bit? Sveta: Yes, I would. Tim: Of course not. — Света против, а Тим не против.",
+   "sentence": "Oleg: Would you mind if I turned the heating up a bit? Sveta: Not at all. Tim: Of course not.",
+   "full": "Oleg: Would you mind if I turned the heating up a bit? Sveta: Not at all. Tim: Of course not. — Оба не против.",
    "options": [
     {
      "text": "Оба против.",
      "right": false,
      "tag": "yes-no-mind-reversed",
-     "ru": "Света против, но Of course not — не отказ, а «конечно, не против»: Тим согласен.",
-     "en": "Sveta minds, but Of course not is no refusal. It means «of course I don't mind»: Tim agrees."
+     "ru": "Так оба ответа читаются по-русски, как «вовсе нет» и «конечно, нет». Но на вопрос с mind это согласие.",
+     "en": "That reads both answers the Russian way, as a no. To a question with mind, Not at all and Of course not both agree."
+    },
+    {
+     "text": "Света против, а Тим не против.",
+     "right": false,
+     "tag": "yes-no-mind-reversed",
+     "ru": "Not at all — не отказ, а «нисколько не против»: Света тоже согласна.",
+     "en": "Not at all is no refusal: it means Sveta does not mind at all, so she agrees too."
     },
     {
      "text": "Оба не против.",
-     "right": false,
-     "tag": "yes-no-mind-reversed",
-     "ru": "Тим не против, а Yes, I would на вопрос с mind значит «да, я против»: Света возражает.",
-     "en": "Tim agrees, but Yes, I would to a question with mind means «yes, I mind»: Sveta objects."
+     "right": true,
+     "tag": null,
+     "ru": "Not at all и Of course not — два способа сказать «не против»: mind значит «возражать».",
+     "en": "Not at all and Of course not are two ways to say you do not mind: mind means object to."
     },
     {
      "text": "Света не против, а Тим против.",
      "right": false,
      "tag": "yes-no-mind-reversed",
-     "ru": "Это русское прочтение наоборот: Yes, I would значит «да, я против», а Of course not — «конечно, не против».",
-     "en": "That is the Russian reading, the wrong way round: Yes, I would means Sveta minds, and Of course not means Tim does not."
-    },
-    {
-     "text": "Света против, а Тим не против.",
-     "right": true,
-     "tag": null,
-     "ru": "Would you mind…? — «Вы не против?». Yes, I would — «да, против», а Of course not — «конечно, не против».",
-     "en": "Would you mind...? asks if you object. Yes, I would says Sveta does; Of course not says Tim does not."
+     "ru": "Of course not — не отказ, а «конечно, не против»: Тим тоже согласен.",
+     "en": "Of course not is no refusal: it means «of course I don't mind», so Tim agrees too."
     }
    ],
    "translation_ru": null,
@@ -1579,8 +1600,8 @@
    "kind": "pick_meaning",
    "interest": "general",
    "contrast": false,
-   "sentence": "Coach: Would you mind staying after training to help clean up? Dan: No, not at all. Ilya: Yes, I would, sorry.",
-   "full": "Coach: Would you mind staying after training to help clean up? Dan: No, not at all. Ilya: Yes, I would, sorry. — Дэн останется помочь, а Илья нет.",
+   "sentence": "Coach: Would you mind staying after training to help clean up? Ilya: Yes, I would, sorry. Dan: No, not at all.",
+   "full": "Coach: Would you mind staying after training to help clean up? Ilya: Yes, I would, sorry. Dan: No, not at all. — Дэн останется помочь, а Илья нет.",
    "options": [
     {
      "text": "Дэн останется помочь, а Илья нет.",
@@ -1619,15 +1640,15 @@
    "kind": "pick_meaning",
    "interest": "general",
    "contrast": false,
-   "sentence": "Liza: Do you mind if we move the meeting to nine? Anton: No, I don't. Vera: Actually, I do.",
-   "full": "Liza: Do you mind if we move the meeting to nine? Anton: No, I don't. Vera: Actually, I do. — Антон согласен перенести встречу, а Вера нет.",
+   "sentence": "Liza: Do you mind if we move the meeting to nine? Anton: No, I don't. Vera: I'm afraid I do.",
+   "full": "Liza: Do you mind if we move the meeting to nine? Anton: No, I don't. Vera: I'm afraid I do. — Антон согласен перенести встречу, а Вера нет.",
    "options": [
     {
      "text": "Оба согласны перенести встречу.",
      "right": false,
      "tag": "yes-no-mind-reversed",
-     "ru": "Антон согласен, но Actually, I do — «вообще-то я против»: I do здесь — это I do mind.",
-     "en": "Anton agrees, but Actually, I do means Vera minds: I do here stands for I do mind."
+     "ru": "Антон согласен, но I'm afraid I do — «боюсь, что против»: I do здесь — это I do mind.",
+     "en": "Anton agrees, but I'm afraid I do means Vera minds: I do here stands for I do mind."
     },
     {
      "text": "Вера согласна перенести встречу, а Антон нет.",
@@ -1647,8 +1668,8 @@
      "text": "Антон согласен перенести встречу, а Вера нет.",
      "right": true,
      "tag": null,
-     "ru": "Do you mind…? — «Вы не против?». No, I don't — «не против», а Actually, I do — «вообще-то против».",
-     "en": "Do you mind...? asks if you object. No, I don't says Anton does not; Actually, I do says Vera does."
+     "ru": "Do you mind…? — «Вы не против?». No, I don't — «не против», а I'm afraid I do — «боюсь, что против».",
+     "en": "Do you mind...? asks if you object. No, I don't says Anton does not; I'm afraid I do says Vera does."
     }
    ],
    "translation_ru": null,
