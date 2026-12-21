@@ -13,7 +13,7 @@
      "right": false,
      "tag": "no-plural-s",
      "ru": "По-русски «два Модильяни»: имя не склоняется, и -s теряют. Но здесь это картины, и после two нужно -s: two Modiglianis.",
-     "en": "In Russian «два Модильяни» does not change, so the -s gets lost. But here the name means paintings, and after two it needs -s: two Modiglianis."
+     "en": "In Russian the name in «два Модильяни» does not change, so the -s gets lost. But here the name means paintings, and after two it needs -s: two Modiglianis."
     },
     {
      "text": "Modiglianis",
@@ -52,8 +52,8 @@
      "text": "Botticelli",
      "right": false,
      "tag": "no-plural-s",
-     "ru": "По-русски «пять Боттичелли» не меняется, отсюда и ошибка. В английском имя в значении «картина» после five берёт -s: five Botticellis.",
-     "en": "In Russian «пять Боттичелли» does not change, hence the slip. In English, the name meaning a painting takes -s after five: five Botticellis."
+     "ru": "Имя Боттичелли по-русски не склоняется («пять Боттичелли»), отсюда и ошибка. В английском имя в значении «картина» после five берёт -s: five Botticellis.",
+     "en": "In Russian the name Botticelli does not change («пять Боттичелли»), hence the slip. In English, the name meaning a painting takes -s after five: five Botticellis."
     },
     {
      "text": "Botticelli's",
@@ -78,8 +78,8 @@
      "text": "Dali",
      "right": false,
      "tag": "no-plural-s",
-     "ru": "Signed стоит между two и именем, но работ всё равно две. «Два Дали» по-русски не склоняется, а в английском нужно -s: two signed Dalis.",
-     "en": "Signed stands between two and the name, but there are still two works. Russian «два Дали» does not change, but English needs -s: two signed Dalis."
+     "ru": "Signed стоит между two и именем, но работ всё равно две. Имя Дали по-русски не склоняется, а в английском нужно -s: two signed Dalis.",
+     "en": "Signed stands between two and the name, but there are still two works. The name Dali does not change in Russian, but English needs -s: two signed Dalis."
     },
     {
      "text": "Dali's",
@@ -112,7 +112,7 @@
      "right": false,
      "tag": "no-plural-s",
      "ru": "По-русски «три Пикассо», имя не меняется. Но здесь имя значит картины, и после three оно берёт -s, как обычное существительное: three Picassos.",
-     "en": "In Russian «три Пикассо» stays the same. But here the name means paintings, so after three it takes -s like an ordinary noun: three Picassos."
+     "en": "In Russian the name stays the same: «три Пикассо». But here the name means paintings, so after three it takes -s like an ordinary noun: three Picassos."
     },
     {
      "text": "Picassos",
@@ -151,8 +151,8 @@
      "text": "Manet",
      "right": false,
      "tag": "no-plural-s",
-     "ru": "Six требует множественного числа. «Шесть Мане» по-русски не склоняется, а в английском картины Мане — Manets, с -s.",
-     "en": "Six needs a plural. Russian «шесть Мане» does not change, but in English his paintings are Manets, with -s."
+     "ru": "Six требует множественного числа. Имя Мане по-русски не склоняется («шесть Мане»), а в английском картины Мане — Manets, с -s.",
+     "en": "Six needs a plural. The name Manet does not change in Russian («шесть Мане»), but in English his paintings are Manets, with -s."
     },
     {
      "text": "Manet's",
@@ -177,8 +177,8 @@
      "text": "Monet",
      "right": false,
      "tag": "no-plural-s",
-     "ru": "«Три Моне» по-русски не меняется, и -s забывают. Но после three картины Моне во множественном числе — Monets.",
-     "en": "Russian «три Моне» does not change, so the -s gets forgotten. But after three, pictures by Monet in the plural are Monets."
+     "ru": "Имя Моне по-русски не меняется («три Моне»), и -s забывают. Но после three картины Моне во множественном числе — Monets.",
+     "en": "The name Monet does not change in Russian («три Моне»), so the -s gets forgotten. But after three, pictures by Monet in the plural are Monets."
     },
     {
      "text": "Monet's",
@@ -233,32 +233,32 @@
   },
   {
    "theme": "c2-articles-proper-names",
-   "kind": "fill_gap",
+   "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Timur hasn't lost a junior tennis match all year. At this rate, he'll become ___.",
-   "full": "Timur hasn't lost a junior tennis match all year. At this rate, he'll become the next Nadal.",
+   "sentence": "Как сказать: «У соседа теперь два Пикассо, и он говорит, что его внучка — новый Пикассо»?",
+   "full": "My neighbour has two Picassos now, and he says his granddaughter is a new Picasso.",
    "options": [
     {
-     "text": "the next Nadal",
+     "text": "My neighbour has two Picassos now, and he says his granddaughter is a new Picasso.",
      "right": true,
      "tag": null,
-     "ru": "Тимур может стать тем, кто придёт на смену Надалю. Этот «следующий Надаль» один, поэтому the: the next Nadal.",
-     "en": "Timur could be the one to follow Nadal. There is one such player, so English says the: the next Nadal."
+     "ru": "Two Picassos — две картины Пикассо, с -s. A new Picasso — внучка, человек, похожий на Пикассо, поэтому артикль, как у обычного существительного.",
+     "en": "Two Picassos are two paintings by Picasso, with -s. A new Picasso is the granddaughter, a person like Picasso, so the name takes an article like an ordinary noun."
     },
     {
-     "text": "next Nadal",
+     "text": "My neighbour has two Picassos now, and he says his granddaughter is new Picasso.",
      "right": false,
      "tag": "name-article-dropped",
-     "ru": "Nadal здесь — не сам теннисист, а мальчик, похожий на него. В таком значении имя ведёт себя как обычное существительное и берёт артикль: the next Nadal.",
-     "en": "Nadal here is not the player himself but a boy like him. Used this way, the name acts like an ordinary noun and takes an article: the next Nadal."
+     "ru": "Внучка — не сам Пикассо, а та, кто на него похожа. Имя после is здесь — обычное существительное, и ему нужен артикль: a new Picasso.",
+     "en": "The granddaughter is not Picasso himself but someone like him. After is, the name here is an ordinary noun and needs an article: a new Picasso."
     },
     {
-     "text": "a next Nadal",
+     "text": "My neighbour has two Picasso now, and he says his granddaughter is a new Picasso.",
      "right": false,
-     "tag": "a-for-the",
-     "ru": "Русское «следующим Надалем» без артикля, и a с the путают. Следующий после Надаля здесь один, поэтому the next Nadal.",
-     "en": "Russian «следующим Надалем» has no article, so a and the get mixed up. Here there is one next Nadal, the one to follow him, so English says the."
+     "tag": "no-plural-s",
+     "ru": "Имя Пикассо по-русски не склоняется: «два Пикассо». Но здесь это две картины, и в английском нужно -s: two Picassos.",
+     "en": "In Russian the name Picasso does not change: «два Пикассо». But here it means two paintings, so English needs -s: two Picassos."
     }
    ],
    "translation_ru": null,
@@ -266,32 +266,39 @@
   },
   {
    "theme": "c2-articles-proper-names",
-   "kind": "fill_gap",
+   "kind": "pick_reply",
    "interest": "tech",
    "contrast": false,
-   "sentence": "Our intern built a working app in one weekend. Maybe he's ___!",
-   "full": "Our intern built a working app in one weekend. Maybe he's the next Bill Gates!",
+   "sentence": "Have you seen the news about ArtLens?",
+   "full": "Yes! It found two fake Monets in a week. Investors say its founder is a new Steve Jobs.",
    "options": [
     {
-     "text": "next Bill Gates",
+     "text": "Yes! It found two fake Monets in a week. Investors say its founder is new Steve Jobs.",
      "right": false,
      "tag": "name-article-dropped",
-     "ru": "Bill Gates здесь — не сам Гейтс, а стажёр, похожий на него, и имя стало обычным существительным. Без артикля так не говорят: the next Bill Gates.",
-     "en": "Bill Gates here is not the man himself but the intern, someone like him, so the name is an ordinary noun. It needs an article: the next Bill Gates."
+     "ru": "Основатель — не сам Стив Джобс, а человек, который может повторить его успех. Имя здесь — обычное существительное, и ему нужен артикль: a new Steve Jobs.",
+     "en": "The founder is not Steve Jobs himself but someone who may repeat his success. The name is an ordinary noun here and needs an article: a new Steve Jobs."
     },
     {
-     "text": "the next Bill Gates",
+     "text": "Yes! It found two fake Monets in a week. Investors say its founder is a new Steve Jobs.",
      "right": true,
      "tag": null,
-     "ru": "The next Bill Gates — тот, кто станет преемником Билла Гейтса. Такой человек здесь один, поэтому the.",
-     "en": "The next Bill Gates is the one who will follow him. Here there is one such person, so English says the."
+     "ru": "Two fake Monets — две поддельные картины Моне, с -s. A new Steve Jobs — тот, кто может повторить успех Стива Джобса, поэтому артикль, как у обычного существительного.",
+     "en": "Two fake Monets are two fake paintings by Monet, with -s. A new Steve Jobs is someone who may repeat his success, so the name takes an article like an ordinary noun."
     },
     {
-     "text": "a next Bill Gates",
+     "text": "Yes! It found two fake Monet in a week. Investors say its founder is a new Steve Jobs.",
      "right": false,
-     "tag": "a-for-the",
-     "ru": "По-русски «следующий Билл Гейтс» без артикля, отсюда путаница a и the. Тот, кто придёт ему на смену, здесь один: the next Bill Gates.",
-     "en": "Russian «следующий Билл Гейтс» has no article, so a and the get mixed up. Here there is one person to follow him: the next Bill Gates."
+     "tag": "no-plural-s",
+     "ru": "Имя Моне по-русски не склоняется: «двух поддельных Моне». Но картин две, и в английском нужно -s: two fake Monets.",
+     "en": "In Russian the name Monet does not change: «двух поддельных Моне». But there are two paintings, so English needs -s: two fake Monets."
+    },
+    {
+     "text": "Yes! It found two fake Monet's in a week. Investors say its founder is a new Steve Jobs.",
+     "right": false,
+     "tag": "apostrophe-for-plural",
+     "ru": "Monet's с апострофом — форма для «чей», как в Monet's garden. В сообщении две картины пишут с простым -s: two fake Monets.",
+     "en": "Monet's with an apostrophe is the form for «whose», as in Monet's garden. In a message, two paintings take a plain -s: two fake Monets."
     }
    ],
    "translation_ru": null,
@@ -349,8 +356,8 @@
      "text": "A local collector has given the city a Rembrandt and two Picasso.",
      "right": false,
      "tag": "no-plural-s",
-     "ru": "«Двух Пикассо» по-русски не склоняется, и -s теряют. Но здесь Picasso — картины, их две, и нужно -s: two Picassos.",
-     "en": "Russian «двух Пикассо» does not change, so the -s gets lost. But here Picasso means paintings, two of them, so it needs -s: two Picassos."
+     "ru": "Имя Пикассо по-русски не склоняется («двух Пикассо»), и -s теряют. Но здесь Picasso — картины, их две, и нужно -s: two Picassos.",
+     "en": "The name Picasso does not change in Russian («двух Пикассо»), so the -s gets lost. But here Picasso means paintings, two of them, so it needs -s: two Picassos."
     },
     {
      "text": "A local collector has given the city a Rembrandt and two Picasso's.",
@@ -382,22 +389,22 @@
      "text": "I once insured a Van Gogh. The owners kept it in their kitchen, next to two Monets!",
      "right": true,
      "tag": null,
-     "ru": "A Van Gogh — одна картина Ван Гога, дальше её называют it. Two Monets — две картины Моне, с -s.",
-     "en": "A Van Gogh is one painting by Van Gogh, and the next sentence calls it it. Two Monets are two paintings by Monet, with -s."
+     "ru": "A Van Gogh — одна застрахованная картина, а рядом с ней two Monets, счёт картин. Поэтому a Van Gogh, а Monets с -s.",
+     "en": "A Van Gogh is one insured painting, and two Monets beside it count paintings. So a Van Gogh, and Monets with -s."
     },
     {
      "text": "I once insured Van Gogh. The owners kept it in their kitchen, next to two Monets!",
      "right": false,
      "tag": "name-article-dropped",
-     "ru": "Это одна картина: дальше о ней говорят it, и хозяева держат её на кухне. Значит, Van Gogh здесь обычное существительное, и нужен a: a Van Gogh.",
-     "en": "This is one painting: the reply calls it it, and the owners keep it in their kitchen. So Van Gogh is an ordinary noun here and needs a: a Van Gogh."
+     "ru": "Рядом стоят two Monets — счёт картин, и на кухне хранят одну вещь: картину, а не самого художника. Одной картине нужен a: a Van Gogh.",
+     "en": "Two Monets beside it count paintings, and the owners keep one thing in their kitchen: a painting, not the painter. One painting needs a: a Van Gogh."
     },
     {
      "text": "I once insured a Van Gogh. The owners kept it in their kitchen, next to two Monet!",
      "right": false,
      "tag": "no-plural-s",
-     "ru": "По-русски «двух Моне» не склоняется. Но здесь имя значит несколько картин, и в английском оно берёт -s: next to two Monets.",
-     "en": "Russian «двух Моне» does not change. But here the name means several paintings, so in English it takes -s: next to two Monets."
+     "ru": "Имя Моне по-русски не склоняется: «двух Моне». Но здесь оно значит несколько картин, и в английском берёт -s: next to two Monets.",
+     "en": "In Russian the name Monet does not change: «двух Моне». But here it means several paintings, so in English it takes -s: next to two Monets."
     }
    ],
    "translation_ru": null,
@@ -429,8 +436,8 @@
      "text": "My thesis was on Manet, and your museum owns a Manet and two Monet.",
      "right": false,
      "tag": "no-plural-s",
-     "ru": "«Два Моне» по-русски не склоняется, и -s пропускают. В английском Monet в значении «картина» после two берёт -s: two Monets.",
-     "en": "Russian «два Моне» does not change, so the -s is skipped. In English, Monet meaning a painting takes -s after two: two Monets."
+     "ru": "Имя Моне по-русски не склоняется («два Моне»), и -s пропускают. В английском Monet в значении «картина» после two берёт -s: two Monets.",
+     "en": "The name Monet does not change in Russian («два Моне»), so the -s is skipped. In English, Monet meaning a painting takes -s after two: two Monets."
     },
     {
      "text": "My thesis was on Manet, and your museum owns a Manet and two Monet's.",
@@ -455,8 +462,8 @@
      "text": "Great! Today I held Picasso. We're selling it in May, along with two Modiglianis.",
      "right": false,
      "tag": "name-article-dropped",
-     "ru": "Held Picasso звучит так, будто в руках был сам художник. Здесь это одна картина, её потом называют it, поэтому a Picasso.",
-     "en": "Held Picasso sounds as if the speaker held the painter himself. Here it is one painting, later called it, so a Picasso."
+     "ru": "Held Picasso звучит так, будто в руках был сам художник. Но речь о торгах, и рядом two Modiglianis — счёт картин, так что это одна картина: a Picasso.",
+     "en": "Held Picasso sounds as if the speaker held the painter himself. But this is a sale, beside two Modiglianis that count paintings, so it is one painting: a Picasso."
     },
     {
      "text": "Great! Today I held a Picasso. We're selling it in May, along with two Modigliani.",
@@ -469,8 +476,8 @@
      "text": "Great! Today I held a Picasso. We're selling it in May, along with two Modiglianis.",
      "right": true,
      "tag": null,
-     "ru": "Picasso здесь — картина: её держали в руках, и дальше о ней говорят it. Поэтому a Picasso. А картин Модильяни две: two Modiglianis.",
-     "en": "Picasso here is a painting: the speaker held it, and the reply calls it it. So a Picasso. And there are two paintings by Modigliani: two Modiglianis."
+     "ru": "Picasso здесь — одна картина: её держали в руках и продадут вместе с two Modiglianis, счётом картин. Поэтому a Picasso, а Modiglianis с -s.",
+     "en": "Picasso here is one painting: the speaker held it, and it goes on sale with two Modiglianis, which count paintings. So a Picasso, and Modiglianis with -s."
     }
    ],
    "translation_ru": null,
@@ -495,8 +502,8 @@
      "text": "To pay for a new children's ward, the hospital will sell two Manet and a Chagall.",
      "right": false,
      "tag": "no-plural-s",
-     "ru": "«Двух Мане» по-русски не меняется, отсюда ошибка. Но в английском две картины Мане — two Manets, с -s.",
-     "en": "Russian «двух Мане» does not change, hence the slip. But in English two paintings by Manet are two Manets, with -s."
+     "ru": "Имя Мане по-русски не меняется («двух Мане»), отсюда ошибка. Но в английском две картины Мане — two Manets, с -s.",
+     "en": "The name Manet does not change in Russian («двух Мане»), hence the slip. But in English two paintings by Manet are two Manets, with -s."
     },
     {
      "text": "To pay for a new children's ward, the hospital will sell two Manets and a Chagall.",
@@ -528,22 +535,22 @@
      "text": "Yes! He sold an Aivazovsky and got a fortune for it, but nobody wanted his two Dalis.",
      "right": true,
      "tag": null,
-     "ru": "Продана одна картина Айвазовского, о ней дальше говорят it, поэтому an Aivazovsky (an — перед гласным звуком). Две картины Дали — two Dalis.",
-     "en": "One painting by Aivazovsky was sold, and the reply calls it it, so an Aivazovsky (an before a vowel sound). Two paintings by Dali are two Dalis."
+     "ru": "Рядом стоят his two Dalis — счёт картин, и продажа одна: продана одна картина Айвазовского, поэтому an Aivazovsky (an — перед гласным звуком).",
+     "en": "His two Dalis beside it count paintings, and this is one sale of one painting by Aivazovsky, so an Aivazovsky (an before a vowel sound)."
     },
     {
      "text": "Yes! He sold Aivazovsky and got a fortune for it, but nobody wanted his two Dalis.",
      "right": false,
      "tag": "name-article-dropped",
-     "ru": "За it дали целое состояние: значит, продана одна картина, а не всё творчество художника. Одной картине нужен артикль: an Aivazovsky.",
-     "en": "He got a fortune for it, so he sold one painting, not all of the painter's work. One painting needs an article: an Aivazovsky."
+     "ru": "Рядом стоят his two Dalis — счёт картин, и речь об одной продаже: продана одна картина, а не всё творчество Айвазовского. Одной картине нужен артикль: an Aivazovsky.",
+     "en": "His two Dalis beside it count paintings, and this is one sale, so he sold one painting, not Aivazovsky's work in general. One painting needs an article: an Aivazovsky."
     },
     {
      "text": "Yes! He sold an Aivazovsky and got a fortune for it, but nobody wanted his two Dali.",
      "right": false,
      "tag": "no-plural-s",
-     "ru": "По-русски «два Дали» не склоняется, и -s пропадает. Но картин две, и в английском нужно two Dalis.",
-     "en": "Russian «два Дали» does not change, so the -s drops. But there are two paintings, and English needs two Dalis."
+     "ru": "Имя Дали по-русски не склоняется («два Дали»), и -s пропадает. Но картин две, и в английском нужно two Dalis.",
+     "en": "The name Dali does not change in Russian («два Дали»), so the -s drops. But there are two paintings, and English needs two Dalis."
     },
     {
      "text": "Yes! He sold an Aivazovsky and got a fortune for it, but nobody wanted his two Dali's.",
@@ -667,8 +674,8 @@
      "text": "They're drawing Jeff the Land Shark for the art contest. We've got five little Picasso!",
      "right": false,
      "tag": "no-plural-s",
-     "ru": "«Пять маленьких Пикассо» по-русски не склоняется. Но здесь Picasso — люди, похожие на него, их пять, и нужно -s: five little Picassos.",
-     "en": "In Russian «пять маленьких Пикассо» does not change. But here Picasso means people like him, five of them, so it needs -s: five little Picassos."
+     "ru": "Имя Пикассо по-русски не склоняется: «пять маленьких Пикассо». Но здесь Picasso — люди, похожие на него, их пять, и нужно -s: five little Picassos.",
+     "en": "In Russian the name Picasso does not change: «пять маленьких Пикассо». But here Picasso means people like him, five of them, so it needs -s: five little Picassos."
     },
     {
      "text": "They're drawing Jeff the Land Shark for the art contest. We've got five little Picassos!",
@@ -700,8 +707,8 @@
      "text": "Room 3 has four Dali, and the Picasso that everyone comes for is in Room 8.",
      "right": false,
      "tag": "no-plural-s",
-     "ru": "«Четыре Дали» по-русски не склоняется, но в английском картины Дали после four берут -s: four Dalis.",
-     "en": "Russian «четыре Дали» does not change, but in English paintings by Dali take -s after four: four Dalis."
+     "ru": "Имя Дали по-русски не склоняется («четыре Дали»), но в английском картины Дали после four берут -s: four Dalis.",
+     "en": "The name Dali does not change in Russian («четыре Дали»), but in English paintings by Dali take -s after four: four Dalis."
     },
     {
      "text": "Room 3 has four Dali's, and the Picasso that everyone comes for is in Room 8.",
@@ -773,8 +780,8 @@
      "text": "A Mr Brown called while you were out. He wants to sell us two Modigliani.",
      "right": false,
      "tag": "no-plural-s",
-     "ru": "«Двух Модильяни» по-русски не склоняется. Но картин две, и в английском имя берёт -s: two Modiglianis.",
-     "en": "Russian «двух Модильяни» does not change. But there are two paintings, so in English the name takes -s: two Modiglianis."
+     "ru": "Имя Модильяни по-русски не склоняется: «двух Модильяни». Но картин две, и в английском имя берёт -s: two Modiglianis.",
+     "en": "In Russian the name Modigliani does not change: «двух Модильяни». But there are two paintings, so in English the name takes -s: two Modiglianis."
     },
     {
      "text": "A Mr Brown called while you were out. He wants to sell us two Modigliani's.",
@@ -806,8 +813,8 @@
      "text": "Masha is a new Einstein, and the twins are little Messi!",
      "right": false,
      "tag": "no-plural-s",
-     "ru": "По-русски «маленькие Месси» не склоняется. Но близнецов двое, и в английском нужно -s: little Messis.",
-     "en": "Russian «маленькие Месси» does not change. But the twins are two people, so English needs -s: little Messis."
+     "ru": "Имя Месси по-русски не склоняется: «маленькие Месси». Но близнецов двое, и в английском нужно -s: little Messis.",
+     "en": "In Russian the name Messi does not change: «маленькие Месси». But the twins are two people, so English needs -s: little Messis."
     },
     {
      "text": "Masha is a new Einstein, and the twins are little Messi's!",
