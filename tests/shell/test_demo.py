@@ -723,6 +723,10 @@ GONE_LIVE: tuple[str, ...] = (
     "c1-reporting-verbs",
     "c1-neednt-have",
     "c1-could-have",
+    "c1-as-if",
+    "c1-articles-abstract",
+    "c1-adverb-collocations",
+    "c1-prefixes",
 )
 
 
