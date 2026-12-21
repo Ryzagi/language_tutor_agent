@@ -8810,6 +8810,1078 @@
    "owners_later": {
     "suggest-object-to": "b2-suggest-pattern"
    }
+  },
+  {
+   "id": "c2-were-to",
+   "level": "C2",
+   "order": 227,
+   "prerequisites": [
+    "c1-conditional-inversion"
+   ],
+   "type": "grammar",
+   "title_ru": "If he were to: маловероятное будущее",
+   "title_en": "If … were to: an unlikely future",
+   "risk": "low",
+   "rule_card": {
+    "summary": "If … were to + глагол — маловероятное или воображаемое будущее («если вдруг»). В книжной речи if можно убрать: Were he to resign…; тогда were для всех лиц. To не пропускают.",
+    "pattern": "If + подлежащее + were to + глагол · Were + подлежащее + to + глагол",
+    "examples": [
+     "If prices *were to rise* again, many shops would close.",
+     "*Were he to resign*, the party would need a new leader."
+    ],
+    "trap": "«Если бы» тянет к would: «If prices would rise». Условие в прошлом — had + третья форма: не «If he were to resign last year», а If he had resigned."
+   },
+   "notes": {
+    "tests": "Building were to + base form in an if-clause (If prices were to rise) or in a condition without if (Were he to resign) for an unlikely or imagined future event: to kept, the base form after it, were before the subject in the form without if, no would or will in the condition, and had + past participle, not were to, for a condition in the past.",
+    "mistakes": [
+     {
+      "tag": "would-after-if",
+      "family": "tense",
+      "owner": "b1-second-conditional",
+      "slot": "main",
+      "what_ru": "Ставит would в часть с if вместо were to: If prices would rise.",
+      "what_en": "Puts would in the if-part instead of were to (If prices would rise).",
+      "wrong": "If prices would rise again, many shops would close.",
+      "right": "If prices were to rise again, many shops would close.",
+      "from_russian": "«Если бы цены снова выросли»: «бы» стоит и в условии, и его переводят как would."
+     },
+     {
+      "tag": "will-after-if",
+      "family": "tense",
+      "owner": "b1-first-conditional",
+      "slot": "main",
+      "what_ru": "Ставит will в часть с if о маловероятном будущем, хотя в другой части would: If prices will rise.",
+      "what_en": "Uses will in the if-part about an unlikely future event, with would in the other part (If prices will rise ..., many shops would close).",
+      "wrong": "If prices will rise again, many shops would close.",
+      "right": "If prices were to rise again, many shops would close.",
+      "from_russian": "«Если цены снова вырастут»: в русском условии о будущем глагол стоит в будущем времени, и его переводят will."
+     },
+     {
+      "tag": "be-to-no-to",
+      "family": "verb-patterns",
+      "owner": "c1-be-to",
+      "slot": "main",
+      "what_ru": "Пропускает to после were: If the bank were collapse.",
+      "what_en": "Leaves out to after were in the condition (If the bank were collapse).",
+      "wrong": "If the bank were collapse, the government would step in.",
+      "right": "If the bank were to collapse, the government would step in.",
+      "from_russian": "«Если бы банк рухнул»: в русском перед глаголом нет никакой частицы, и to теряют."
+     },
+     {
+      "tag": "past-after-to",
+      "family": "verb-patterns",
+      "owner": "b1-verb-patterns",
+      "slot": "main",
+      "what_ru": "Ставит после were to прошедшую форму: were to collapsed, were to rose.",
+      "what_en": "Puts a past form after were to (were to collapsed, were to rose) instead of the base form.",
+      "wrong": "If the bank were to collapsed, the government would step in.",
+      "right": "If the bank were to collapse, the government would step in.",
+      "from_russian": "«Если бы банк рухнул»: русский глагол здесь в прошедшем времени, и прошедшую форму ставят и после to."
+     },
+     {
+      "tag": "if-kept-with-inversion",
+      "family": "clauses",
+      "owner": "c1-conditional-inversion",
+      "slot": "inverted",
+      "what_ru": "Оставляет if перед were, вынесенным перед подлежащим: If were he to resign.",
+      "what_en": "Keeps if in front of were when were comes before the subject (If were he to resign).",
+      "wrong": "If were he to resign, the party would need a new leader.",
+      "right": "Were he to resign, the party would need a new leader.",
+      "from_russian": "«Если бы он ушёл в отставку»: условие в русском начинается с «если», и его оставляют, переставив глагол."
+     },
+     {
+      "tag": "was-for-were-inversion",
+      "family": "be",
+      "owner": "c1-conditional-inversion",
+      "slot": "inverted",
+      "what_ru": "Ставит was вместо were в условии без if: Was he to resign.",
+      "what_en": "Uses was instead of were when were comes before the subject in a condition without if (Was he to resign).",
+      "wrong": "Was he to resign, the party would need a new leader.",
+      "right": "Were he to resign, the party would need a new leader.",
+      "from_russian": null
+     },
+     {
+      "tag": "were-to-for-past",
+      "family": "tense",
+      "owner": "c2-were-to",
+      "slot": "past",
+      "what_ru": "Ставит were to + глагол в условие о прошлом вместо had + третья форма: If the dam were to burst last spring.",
+      "what_en": "Uses were to + verb for a condition in the past, where had + past participle is needed (If the dam were to burst last spring).",
+      "wrong": "If the dam were to burst last spring, the village would have flooded.",
+      "right": "If the dam had burst last spring, the village would have flooded.",
+      "from_russian": "«Если бы плотину прорвало прошлой весной»: русское «если бы» одно и для прошлого, и для будущего, и were to ставят и о прошлом."
+     },
+     {
+      "tag": "would-in-if",
+      "family": "tense",
+      "owner": "b2-third-conditional",
+      "slot": "past",
+      "what_ru": "Ставит would have в часть с if в условии о прошлом: If the dam would have burst.",
+      "what_en": "Puts would have in the if-part of a condition in the past (If the dam would have burst).",
+      "wrong": "If the dam would have burst last spring, the village would have flooded.",
+      "right": "If the dam had burst last spring, the village would have flooded.",
+      "from_russian": "«Если бы плотину прорвало, деревню бы затопило»: «бы» стоит в обеих частях, и would ставят и в часть с if."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "would in the if-part, as in the Russian «если бы»",
+      "tag": "would-after-if"
+     },
+     {
+      "form": "will in the if-part, from the Russian future («если цены вырастут»)",
+      "tag": "will-after-if"
+     }
+    ],
+    "both_fine": [
+     "If prices rose again ... / If prices should rise again ... / Should prices rise again ... / If prices were to rise again ... / Were prices to rise again ... (all right for an unlikely future: never offer one as wrong, and never ask which is more formal)",
+     "If prices rise again, many shops will close. (a real possibility: right; never set it against were to)",
+     "If he was to resign ... (was after if is common in speech and right: never a wrong option; only the form without if needs were)",
+     "Were he not to accept ... / If he were not to accept ... / If he weren't to accept ... (all right)",
+     "... many shops would close / could close / might close (all right in the other part)",
+     "If you were to sign here, we could start today. (a polite suggestion: right)",
+     "If we are to win, we must train harder. (be to for a goal: right, another meaning; keep it out)",
+     "If the meeting was to start at nine, why did nobody come? (was to for a past plan: right, another meaning; keep it out)",
+     "If he were to have resigned ... (rare but right: keep it out)",
+     "Were it not for your help ... / Were I you ... (c1-conditional-inversion: right)",
+     "If he would just listen, we could finish. / If you will wait a moment, I'll fetch him. (would and will for willingness with a person: right; see the cautions)",
+     "If the coach had resigned last year ... / Had the coach resigned last year ... (both right for the past)"
+    ]
+   },
+   "cautions": [
+    "Main gaps hold were to + the verb, with if, the subject and the rest outside: If oil prices ___ sharply, airlines would raise their fares.: were to rise / would rise / were rise / were to rose; If the old server ___, we would lose a day's work.: were to crash / will crash / would crash / were to crashed. Each main gap takes three of the four slips of its slot, and past-after-to stands in every one: without it the key is the only option with to and the longest. On regular verbs (crash, collapse, fail, flood) its -ed makes it longer than the key; on rise, fall and leave it is as long.",
+    "would-after-if and will-after-if only where neither the subject nor the verb can carry a will of its own: prices, the weather, a storm, a volcano, the river, a server, the power grid, the dollar; rise, fall, crash, collapse, break down, flood. With a person, a team or a firm, If he would resign can mean if he were willing to resign, and If you will wait a moment, I'll fetch him. is right British English: both are right there. Give the condition a future that the scene shows (next winter, a storm that may hit, a plan under discussion): in a story about past habits, Back then, if prices would rise, shops would close. reads would as used to and is right. Never offer would or will in the other part as wrong.",
+    "be-to-no-to only before a verb that cannot follow were in another reading: never before a word that can be an adjective or a noun after were (double, open, close, free, empty, clear, present, rain, snow): If prices were double ... is right. Use rise, fall, crash, collapse, resign, leave, happen, fail, disappear. past-after-to as were to + the past simple (were to rose, were to crashed, were to left); keep to in every past-after-to option.",
+    "Inverted gaps hold Were + subject + to, with the verb and the rest outside: ___ resign, the party would need a new leader.: Were he to / If were he to / Was he to; ___ happen, we would cancel the trip.: Were it to / If were it to / Was it to. Three options, the key in the middle by length. was-for-were-inversion only with I, he, she, it or a singular name or noun; never with you, we or they. These items are written lines (a news analysis, an essay, a formal letter, a speech): never a spoken reply that opens with Was he to ..., which can be heard as the question Was he to resign? (was he supposed to).",
+    "Past items: If the dam ___ last spring, the village would have flooded.: had burst / were to burst / would have burst. were-to-for-past only with a past time in the same clause (last year, in 2019, back then, before the final) and would have in the other part; never with a present or future time, and never where were to can read as a past plan (If he was to resign last year, why is he still here? is right). would-in-if only with a subject that cannot be willing (a dam, a bank, prices, a storm, a server): with a person, If he would have agreed ... can be read as willingness. The key there is had + participle, so that were to is not the key of every item; it is the shortest option, so keep the past items to two gaps and the rest in whole sentences.",
+    "Frames: a news analysis, an opinion column, an essay, a report, a formal letter, a speech, and the imagined question of an interview or a meeting (If you were to change one thing about the app, what would it be?), which is natural in speech too. In games: a review, a tournament preview, a forum post about the rules, or that kind of interview question; never a quick chat about a real plan, where people say If it rains ... .",
+    "Never offer If prices rose, If prices should rise, Should prices rise, If prices rise or If he was to resign as wrong (both_fine), and never ask the learner to choose between were to and a neutral form: every option keeps the same frame and differs from the key by one slip.",
+    "The other part has would, could or might + verb. Keep would have out of the future items (If he were to resign tomorrow, the party would have lost three leaders in a year. is right but heavy), and keep be to for a goal (If we are to win, ...) out of every option.",
+    "An explanation never says that would cannot follow if (If he would just listen, we could finish. is right), that was is wrong after if (If he was to resign ... is right in speech) or that were to is the only form for the future (If prices rise, ... is right): say that here, about an unlikely event, the condition takes were to + verb, and that the form without if needs were. It never says that were to with a past time is wrong in every sentence (was to for a past plan is right): say that for a condition in the past English needs had + the third form.",
+    "The learner knows the first, second, third and mixed conditionals, Had I known, Should you need and Were I you (c1-conditional-inversion), be to for plans (c1-be-to) and the base form after suggest (c2-subjunctive). Fronted concession (Much as I like him), inversion after so and the other C2 themes come later: keep them out."
+   ]
+  },
+  {
+   "id": "c2-fronting-concession",
+   "level": "C2",
+   "order": 228,
+   "prerequisites": [
+    "b2-despite-because-of",
+    "c1-inversion"
+   ],
+   "type": "grammar",
+   "title_ru": "Much as I like, strange as it seems",
+   "title_en": "Concession: much as I like, strange as it may seem",
+   "risk": "low",
+   "rule_card": {
+    "summary": "В книжной речи «как ни …» передают и так: прилагательное, наречие, much или глагол выносят вперёд, а за ними ставят as или though: Strange as it may seem. Порядок после as прямой.",
+    "pattern": "прил. / much / глагол + as (though) + подлежащее + глагол",
+    "examples": [
+     "*Strange as it may seem*, the old phone is faster.",
+     "*Much as I like* him, I can't work with him.",
+     "*Try as I might*, I couldn't recall her name."
+    ],
+    "trap": "«Как ни» дает «How strange it may seem», «хотя» — «Although strange it may seem», а «хоть…, но» — лишнее but после запятой."
+   },
+   "notes": {
+    "tests": "Building a concession with an adjective, an adverb, much or a verb fronted before as or though (Strange as it may seem, Hard as we tried, Much as I like him, Try as I might): as or though after the fronted word, no although or how in front of it, and no but in the main clause.",
+    "mistakes": [
+     {
+      "tag": "as-dropped-fronting",
+      "family": "clauses",
+      "owner": "c2-fronting-concession",
+      "slot": "main",
+      "what_ru": "Выносит прилагательное, наречие или much вперёд, но теряет после него as или though: Strange it may seem, …",
+      "what_en": "Fronts the adjective, the adverb or much but leaves out as or though after it (Strange it may seem, ...).",
+      "wrong": "Strange it may seem, the old phone works better.",
+      "right": "Strange as it may seem, the old phone works better.",
+      "from_russian": null
+     },
+     {
+      "tag": "although-with-fronting",
+      "family": "clauses",
+      "owner": "c2-fronting-concession",
+      "slot": "main",
+      "what_ru": "Ставит although перед вынесенным вперёд словом: Although strange it may seem.",
+      "what_en": "Puts although in front of the fronted word (Although strange it may seem) instead of as or though after it.",
+      "wrong": "Although strange it may seem, the old phone works better.",
+      "right": "Strange as it may seem, the old phone works better.",
+      "from_russian": "«Хотя это и может показаться странным»: русское «хотя» стоит в начале, и его ставят перед английским словом, вынесенным вперёд."
+     },
+     {
+      "tag": "how-for-however",
+      "family": "literal",
+      "owner": "c2-fronting-concession",
+      "slot": "main",
+      "what_ru": "Переводит «как ни» как how: How strange it may seem, How hard we tried.",
+      "what_en": "Translates the Russian for no matter how as how (How strange it may seem, How hard we tried), where the fronted word + as or however is needed.",
+      "wrong": "How strange it may seem, the old phone works better.",
+      "right": "Strange as it may seem, the old phone works better.",
+      "from_russian": "«Как ни странно», «как мы ни старались»: «как» переводят как how, а «ни» теряют."
+     },
+     {
+      "tag": "although-with-but",
+      "family": "literal",
+      "owner": "b1-although-but",
+      "slot": "second-part",
+      "what_ru": "Добавляет but во вторую часть после Much as, Strange as или Try as I might: Much as I like him, but I can't…",
+      "what_en": "Adds but to the main clause after a fronted concession (Much as I like him, but I can't work with him).",
+      "wrong": "Much as I like him, but I can't work with him.",
+      "right": "Much as I like him, I can't work with him.",
+      "from_russian": "«Хоть я его и люблю, но работать с ним не могу»: в русском после уступки часто ставят «но», и его переносят."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "although in front of the fronted word (Although strange it may seem)",
+      "tag": "although-with-fronting"
+     },
+     {
+      "form": "how, from the Russian «как ни» (How strange it may seem)",
+      "tag": "how-for-however"
+     }
+    ],
+    "both_fine": [
+     "Strange as it may seem ... / Strange though it may seem ... / Strange as it seems ... / As strange as it may seem ... (common, above all in American English) / Although it may seem strange ... / However strange it may seem ... / Oddly enough, ... (all right: never offer one as wrong, and never set the fronted form against a neutral one)",
+     "Much as I like him ... / As much as I like him ... / Although I like him a lot ... / However much I like him ... (all right)",
+     "Try as I might ... / Try as I may ... / Try though I might ... / However hard I tried ... / No matter how hard I tried ... (all right)",
+     "Hard as we tried ... / Hard though we tried ... (both right)",
+     "Tired as she was, she kept going. / Tired though she was, ... / Although she was tired, ... / Although tired, she kept going. (although + an adjective with no subject and verb: right)",
+     "Tired as she was, she went to bed early. (with a reason in the main clause, adjective + as gives a cause: right; see the cautions)",
+     "Strange it may seem, but it's true. (fronting with but in the next clause: right)",
+     "How strange it seems! (an exclamation: right)",
+     "Much as I'd love to, I can't come on Friday. / As much as I'd love to, ... (a polite refusal in speech: right)",
+     "Child though she was, ... / Fool that I was, ... (a fronted noun: literary, right; keep it out)",
+     "Young as he is, he leads the team. (concession) / Young as he is, he can't drive yet. (cause): both right, the main clause decides"
+    ]
+   },
+   "cautions": [
+    "Main gaps hold the fronted word with as or though, with it may seem, I like or we tried outside: ___ it may seem, the old version was faster.: Strange as / Strange / Although strange / How strange; ___ we tried, we couldn't open the door.: Hard as / Hard / Although hard / How hard; ___ I like him, I can't work with him.: Much as / Much / How much (three options: although does not stand before much). Let though be the key in about a third of the gaps (Strange though / Strange / How strange / Although strange), and never set as against though: both are right.",
+    "as-dropped-fronting only with a comma and a main clause right after the fronted part, with no but (Strange it may seem, but it's true. is right). With an adjective (Strange it may seem, ...) it stands only in gaps and written lines; in a spoken reply use it with much or a verb (Much I like him, ..., Try I might, ...), which no reading saves. although-with-fronting only with a subject and a verb after the fronted word (Although strange it may seem, Although tired she was); never Although strange, ... or Although tired, ..., which are right.",
+    "how-for-however only before an adjective, an adverb or much with a main clause after it, and only in written lines or with a modal that rules out an exclamation (How strange it may seem, How hard we might try): aloud, How hard we tried! We couldn't open it. is two right sentences. Never offer however or no matter how as wrong: they are right.",
+    "Whole sentences and replies join the main slot with although-with-but, one slip to an option: Much as I like him, I can't work with him. / Much I like him, I can't work with him. / How much I like him, I can't work with him. / Much as I like him, but I can't work with him.",
+    "although-with-but only in whole sentences and replies (Much as I like him, but I can't work with him.); its explanation says that the fronted part already gives the contrast, so here the second part needs no but.",
+    "Cause or contrast: adjective + as can give a reason (Tired as she was, she went to bed early. = because she was tired). Every sentence of the theme has a main clause that goes against the fronted part (she kept going, I can't work with him, the old phone works better), so that only the concession reading is possible. Much as and Try as I might are always concessive.",
+    "Frames: a story or a novel, a memoir, a review, an essay, an opinion column, a speech, a formal letter or email; Much as I'd love to, ... is natural in speech and in a polite message turning down an invitation. In games: a review, a match report, a caster's prepared line (Try as they might, they couldn't break the defence.); never a quick chat line other than the polite refusal.",
+    "Never offer as wrong: As strange as it may seem, Strange though it may seem, Although it may seem strange, However strange it may seem, As much as I like him, Try though I might, Although tired, ... (both_fine); never ask the learner to choose between the fronted form and a neutral one.",
+    "Shape and spread: in the main gaps the key sits between Strange and Although strange by length; keep it so. Keys: Strange, Odd or Surprising as it may seem about 6, Much as about 6, Hard as or Try as I might about 5, an adjective of a person or a thing (Tired, Small, Young, Cheap) about 7, with though in about a third.",
+    "An explanation never says that although cannot start this sentence (Although it may seem strange, ... is right) or that how is wrong before an adjective (How strange it seems! is right): say that when the adjective comes first, as or though follows it, and that «как ни» is not how here. It never says that adjective + as always means «хотя» (Tired as she was, she went to bed early. gives a reason), and never that the order after as is never inverted (as did her brother comes two themes later): say that in this concession the order after as is a statement's.",
+    "The learner knows although, despite and in spite of (b2-despite-because-of), however and no matter how + adjective (b2-whatever-however) and inversion after never, only, not until and Had I known (C1). Inversion after so (So great was ...) and after as and than (as did her brother) come in the next two themes: keep them out."
+   ]
+  },
+  {
+   "id": "c2-inversion-so-such",
+   "level": "C2",
+   "order": 229,
+   "prerequisites": [
+    "c1-inversion",
+    "b1-so-such"
+   ],
+   "type": "grammar",
+   "title_ru": "So great was, such was: инверсия",
+   "title_en": "Inversion with so and such",
+   "risk": "low",
+   "rule_card": {
+    "summary": "В книжной речи so + прилагательное или наречие (без существительного) и such + be можно вынести в начало; тогда дальше порядок как в вопросе: So great was the demand that… Без выноса тоже верно: The demand was so great that…",
+    "pattern": "So + прил. + was / did + подлежащее + that …",
+    "examples": [
+     "*So fast did* he talk that nobody could follow.",
+     "*Such was* his anger that he couldn't speak."
+    ],
+    "trap": "Оставляют прямой порядок («So great the demand was») или по образцу «такой большой» ставят such: «Such great was the demand»."
+   },
+   "notes": {
+    "tests": "Putting be or a helping verb before the subject after a fronted so + adjective or adverb (So great was the demand that ..., So fast did he talk that ...) and after Such + be (Such was his anger that ...), with so and its adjective kept together at the front and such never before a bare adjective.",
+    "mistakes": [
+     {
+      "tag": "no-inversion",
+      "family": "word-order",
+      "owner": "c1-inversion",
+      "slot": "main",
+      "what_ru": "После so + прилагательное или such в начале фразы оставляет прямой порядок: So great the demand was.",
+      "what_en": "Keeps statement order after a fronted so + adjective or such (So great the demand was that ...).",
+      "wrong": "So great the demand was that the shop ran out of tickets.",
+      "right": "So great was the demand that the shop ran out of tickets.",
+      "from_russian": "В русском вопрос задают интонацией, без особого порядка слов, и порядок «как в вопросе» после so в английском не строят."
+     },
+     {
+      "tag": "so-adjective-split",
+      "family": "word-order",
+      "owner": "c2-inversion-so-such",
+      "slot": "main",
+      "what_ru": "Отрывает прилагательное от so и ставит его после подлежащего: So was the demand great.",
+      "what_en": "Separates the adjective or adverb from so and puts it after the subject (So was the demand great that ...).",
+      "wrong": "So was the demand great that the shop ran out of tickets.",
+      "right": "So great was the demand that the shop ran out of tickets.",
+      "from_russian": "«Так был велик спрос, что…»: в русском «так» может стоять отдельно от прилагательного, и его отрывают."
+     },
+     {
+      "tag": "such-before-adjective",
+      "family": "word-choice",
+      "owner": "b1-so-such",
+      "slot": "main",
+      "what_ru": "Ставит в начало such перед прилагательным без существительного: Such great was the demand.",
+      "what_en": "Puts such before a bare adjective at the front (Such great was the demand that ...) instead of so.",
+      "wrong": "Such great was the demand that the shop ran out of tickets.",
+      "right": "So great was the demand that the shop ran out of tickets.",
+      "from_russian": "«Такой большой был спрос, что…»: «такой» переводят как such, хотя после него только прилагательное."
+     },
+     {
+      "tag": "full-verb-inverted",
+      "family": "word-order",
+      "owner": "c1-inversion",
+      "slot": "do",
+      "what_ru": "Ставит перед подлежащим сам глагол вместо did или does: So fast talked he.",
+      "what_en": "Moves the main verb before the subject instead of adding did or does (So fast talked he that ...).",
+      "wrong": "So fast talked he that nobody could follow.",
+      "right": "So fast did he talk that nobody could follow.",
+      "from_russian": "«Так быстро говорил он, что…»: в русском глагол может стоять перед подлежащим, и вперёд выносят сам глагол."
+     },
+     {
+      "tag": "did-past",
+      "family": "auxiliary-do",
+      "owner": "a2-past-questions",
+      "slot": "do",
+      "what_ru": "Ставит после did прошедшую форму глагола: So fast did he talked.",
+      "what_en": "Uses a past form of the main verb after did (So fast did he talked).",
+      "wrong": "So fast did he talked that nobody could follow.",
+      "right": "So fast did he talk that nobody could follow.",
+      "from_russian": "В русском прошедшее время видно по самому глаголу («говорил»), и его оставляют в прошедшем и после did."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "statement order after a fronted so + adjective (So great the demand was)",
+      "tag": "no-inversion"
+     },
+     {
+      "form": "such before an adjective, as in the Russian «такой большой»",
+      "tag": "such-before-adjective"
+     }
+    ],
+    "both_fine": [
+     "The demand was so great that ... / So great was the demand that ... (both right: never set them against each other or ask which is more formal)",
+     "His anger was such that ... / Such was his anger that ... / He was so angry that ... (all right)",
+     "So tired was she that ... / So tired did she feel that ... (feel is an ordinary verb: did is right)",
+     "So big a crowd came that ... / So many people came that ... / So much snow fell that ... (so belongs to the subject, so there is no inversion: right; keep these out of the options)",
+     "So loud was the music that ... / So loud was it that ... (a noun or a pronoun subject: both right)",
+     "So badly did they play that ... / So well could she sing that ... (an adverb with did or a modal: right)",
+     "Such was the demand that ... / So high was the demand that ... (both right)",
+     "Such is life. / So be it. / So do I. / So was she. (other meanings: right; keep them out)",
+     "So tired was she, she could hardly stand. (that left out after the comma: heard in stories; keep that in every option)",
+     "Such huge crowds came that ... / Such a crowd came that ... (such + a noun belongs to the subject, so there is no inversion: right; keep these out of the options)"
+    ]
+   },
+   "cautions": [
+    "Main gaps hold the whole opening, with the that-part outside, and take subjects short enough for 20 characters: ___ that she could hardly stand.: So tired was she / So tired she was / So was she tired / Such tired was she (four options of one length, so the shape gives nothing away). With a noun subject the such option is too long: ___ that the doors were closed.: So big was the crowd / So big the crowd was / So was the crowd big (three options).",
+    "so-adjective-split only with be, did or a modal straight after so and the adjective after the subject (So was she tired, So did he talk fast); never in a reply after a remark that So was she or So did he could answer as agreement (I was exhausted. / So was she ... ): use it in gaps and in written lines.",
+    "such-before-adjective only before a bare adjective (Such tired was she, Such great was the demand); never such + a noun (Such was his anger ... and Such a storm was it that ... are right) and never such + a or an + adjective + noun.",
+    "Do gaps hold the helper, the subject and the verb, three options: So fast ___ that nobody could follow.: did he talk / talked he / did he talked; So rarely ___ that his friends worried.: did he call / called he / did he called. full-verb-inverted and did-past only with an ordinary verb; with be or a modal (So tired was she, So well could she sing) the helper goes first by itself, and those keys live in the main gaps. full-verb-inverted only with a pronoun subject (talked he, called she): with a noun subject and a verb of coming or happening, So suddenly came the end that ... is literary English and right.",
+    "no-inversion also stands in the do items, but only in whole sentences, beside the do slips: So fast did he talk that nobody could follow. / So fast he talked that nobody could follow. / So fast talked he that nobody could follow. / So fast did he talked that nobody could follow.",
+    "Such keys (Such was his anger that ..., Such was the noise that ...) live in whole sentences and replies, with no-inversion (Such his anger was that ...) as their slip and a slip of the other slots in another option.",
+    "Frames: a story or a novel, a memoir, a history text, a news feature, a match or tournament report, a review, a speech; never a quick chat line. The that-part gives a result that the scene makes believable (the doors were closed, nobody could follow, she could hardly stand).",
+    "Never offer the plain order (The demand was so great that ..., She was so tired that ...) as wrong, and never ask the learner to choose between the plain and the inverted form: every option starts with So or Such. Keep so + many, much or a + adjective + noun at the front out of every option (So many people came that ... is right and has no inversion).",
+    "Keys spread: was or were with an adjective about half, did with an adverb and an ordinary verb about a quarter, Such was about a quarter; subjects she, he, they and nouns (the crowd, the queue, the noise, the demand, the roads, with were for a plural).",
+    "An explanation never says that so at the start always brings inversion (So many people came that ... and So, what now? have none) or that such never goes before an adjective (such nice weather, such a big crowd are right): say that when so + an adjective starts the sentence, the order is a question's, and that before an adjective alone English says so.",
+    "The learner knows inversion after never, not only, only then, not until and Had I known (C1), so and such (b1-so-such) and the fronted concession of the theme before (Much as I like him), where the order after as is a statement's: never mix the two in one option. Inversion after as and than (as did her brother) is the next theme: keep it out."
+   ]
+  },
+  {
+   "id": "c2-inversion-as-than",
+   "level": "C2",
+   "order": 230,
+   "prerequisites": [
+    "c1-inversion",
+    "a2-as-as-same"
+   ],
+   "type": "grammar",
+   "title_ru": "As does he, than did: инверсия в сравнении",
+   "title_en": "Inversion after as and than",
+   "risk": "low",
+   "rule_card": {
+    "summary": "В книжной речи после as и than вспомогательный глагол можно поставить перед подлежащим: as did her brother. Глагол берут из первой части: studied → did, was → was. Обычный порядок тоже верен: as her brother did.",
+    "pattern": "…, as / than + did / does / was / can + подлежащее",
+    "examples": [
+     "She studied law, *as did* her brother.",
+     "The new model uses less power *than does* the old one."
+    ],
+    "trap": "Глагола во второй части по-русски нет, и ставят первый попавшийся: «as was her brother» после studied. А «как» дает like: «like did her brother»."
+   },
+   "notes": {
+    "tests": "Choosing the helping verb that matches the verb of the first part (did, does, do, was, were, has, can) and putting it before a noun subject after as or than in a formal comparison (as did her brother, than does the old one), with as, not like, before it and nothing after the subject.",
+    "mistakes": [
+     {
+      "tag": "so-neither-wrong-helper",
+      "family": "auxiliary-do",
+      "owner": "b1-so-neither",
+      "slot": "main",
+      "what_ru": "Ставит после as или than вспомогательный глагол не из первой части: as was her brother после studied.",
+      "what_en": "Uses a helping verb after as or than that does not match the verb of the first part (as was her brother after studied).",
+      "wrong": "She studied law, as was her brother.",
+      "right": "She studied law, as did her brother.",
+      "from_russian": "«Она изучала право, как и её брат»: во второй части в русском глагола нет, и вспомогательный глагол подбирают наугад, чаще всего was."
+     },
+     {
+      "tag": "full-verb-inverted",
+      "family": "word-order",
+      "owner": "c1-inversion",
+      "slot": "main",
+      "what_ru": "Ставит после as или than сам смысловой глагол вместо did или does: as studied her brother.",
+      "what_en": "Puts the main verb before the subject after as or than instead of did or does (as studied her brother).",
+      "wrong": "She studied law, as studied her brother.",
+      "right": "She studied law, as did her brother.",
+      "from_russian": "«Как изучал и её брат»: в русском глагол может стоять перед подлежащим, и вперёд выносят сам глагол."
+     },
+     {
+      "tag": "no-third-s",
+      "family": "agreement",
+      "owner": "a1-present-simple",
+      "slot": "main",
+      "what_ru": "Ставит do вместо does перед существительным в единственном числе: than do the old one.",
+      "what_en": "Uses do instead of does before a singular noun subject after as or than (than do the old one).",
+      "wrong": "The new model uses less power than do the old one.",
+      "right": "The new model uses less power than does the old one.",
+      "from_russian": null
+     },
+     {
+      "tag": "extra-third-s",
+      "family": "agreement",
+      "owner": "a1-present-simple",
+      "slot": "plural",
+      "what_ru": "Ставит does вместо do перед существительным во множественном числе: as does most journalists.",
+      "what_en": "Uses does instead of do before a plural noun subject after as or than (as does most journalists).",
+      "wrong": "She checks every source twice, as does most journalists.",
+      "right": "She checks every source twice, as do most journalists.",
+      "from_russian": null
+     },
+     {
+      "tag": "like-with-inversion",
+      "family": "word-choice",
+      "owner": "c2-inversion-as-than",
+      "slot": "main",
+      "what_ru": "Ставит like вместо as перед вспомогательным глаголом: like did her brother.",
+      "what_en": "Uses like instead of as before the helping verb and the subject (like did her brother).",
+      "wrong": "She studied law, like did her brother.",
+      "right": "She studied law, as did her brother.",
+      "from_russian": "«Как и её брат»: «как» переводят как like, а вспомогательный глагол ставят перед подлежащим, как после as."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "like before the inverted helper (like did her brother), from the Russian «как»",
+      "tag": "like-with-inversion"
+     },
+     {
+      "form": "was, a helper of be, after a first part with an ordinary verb (as was her brother after studied)",
+      "tag": "so-neither-wrong-helper"
+     }
+    ],
+    "both_fine": [
+     "She studied law, as did her brother. / ..., as her brother did. / ..., like her brother. / ..., and so did her brother. / ..., just like her brother. (all right: never set the inverted form against the plain one)",
+     "... than does the old one / ... than the old one does / ... than the old one (all right)",
+     "..., as did I / ..., as I did (both right; keep pronoun subjects out of the inverted keys: than do I sounds stiff and is argued over)",
+     "She studied law, like her brother did. (like + a clause: casual, especially American, right; never an option)",
+     "She studied law, as does her brother. (right if he studies it now: never offer a change of tense alone as wrong)",
+     "She was a lawyer, as was her brother. / She was studying law, as was her brother. / She has lived abroad, as has her sister. / He can swim, as can his son. (be, the continuous, have and modals: right)",
+     "as is often the case / as was expected / more than was planned (a passive or a fixed phrase after as or than: right; keep it out)",
+     "as do most people / as most people do (both right)",
+     "She studied law, as also did her brother. (formal: right)",
+     "The team plays better at home than does any other team in the league. / ... than any other team does. (both right)"
+    ]
+   },
+   "cautions": [
+    "As gaps hold as + the helper, with the subject outside: She studied law, ___ her brother.: as did / as was / like did / as studied. Than gaps hold the helper alone, with than and the subject outside: The new model uses less power than ___ the old one.: does / is / do / uses. Each gap takes three wrong options from the main slot; like-with-inversion only after a comma where as is the key, never after than.",
+    "so-neither-wrong-helper only where the first part leaves one helper: a past simple of an ordinary verb (did), a present simple (does, do), was or were, has or have, can or will. The wrong helper differs in kind (was for did, is for does, has for can), never in tense alone: She studied law, as does her brother. is right if he studies it now, and She was studying law, as was her brother. is right.",
+    "no-third-s and extra-third-s only before a noun subject whose number is plain (the old one, her brother, most journalists, both her parents); never before a collective noun (the team, the staff, the government), which takes does or do in British English.",
+    "extra-third-s has a slot of its own: it needs a plural subject, where no-third-s needs a singular one, so the two never share an exercise. It stands in whole sentences and replies beside slips of the main slot: She checks every source twice, as do most journalists. / ..., as does most journalists. / ..., as are most journalists. / ..., like do most journalists. A plural key may still be a gap (as do / as are / like do / as check), with its wrong options from the main slot only.",
+    "full-verb-inverted only with an ordinary verb and nothing after the subject (as studied her brother, than uses the old one); never a verb of saying (as said the minister is a literary line that some editors keep).",
+    "like-with-inversion only as like + the helper + the subject (like did her brother, like do most people); never like + a noun (like her brother) or like + a clause (like her brother did), which are right.",
+    "Subjects after the inverted helper are nouns (her brother, the old model, most experts, my grandmother, their keeper); never I, you, we, he or she.",
+    "Frames: an academic text, a report, a review or a comparison of two products, a news story, a biography, a match report, a formal letter or a speech; never a quick chat line, where people say as her brother did or like her brother. In games: a written review or a tournament report (Their captain scored twice, as did their goalkeeper.), with no fact that a patch can make false.",
+    "Never offer the plain order (as her brother did, than the old one does) as wrong, and never ask the learner to choose between the plain and the inverted form: every option keeps a helper before the subject or is one slip from it.",
+    "Keys spread: did about a third, does and do a third, was, were, has, have and can a third; as and than about equally. In the as gaps the key (as did) is as long as as was, and like did and as studied are longer, so the key is the shortest there: let the than gaps (does beside is and do) and the whole sentences carry the rest.",
+    "Whole sentences join the slips: She studied law, as did her brother. / She studied law, as was her brother. / She studied law, like did her brother. / She studied law, as studied her brother.",
+    "An explanation never says that the order after as or than must be inverted (as her brother did is right) or that like cannot follow a comma (She studied law, like her brother. is right): say that when the helper comes first after as, it is the helper of the first part (studied: did), and that before it English says as.",
+    "The learner knows so do I and neither do I with the helper of the first sentence (b1-so-neither), as ... as and than (A2), inversion after never, only and so (C1, c2-inversion-so-such) and the fronted concession (Much as I like him). Absolute clauses (The work done, ...) and the later C2 themes come after: keep them out."
+   ]
+  },
+  {
+   "id": "c2-absolute-constructions",
+   "level": "C2",
+   "order": 231,
+   "prerequisites": [
+    "c1-participle-clauses"
+   ],
+   "type": "grammar",
+   "title_ru": "The work done, weather permitting",
+   "title_en": "Absolute clauses: the work done, weather permitting",
+   "risk": "low",
+   "rule_card": {
+    "summary": "Абсолютный оборот: у причастия (или у over) своё подлежащее, не то, что в главной части: The work done («когда работа была сделана»). Глагола в личной форме и союза в нём нет.",
+    "pattern": "существительное / it / there + -ing, V3 или over …, главная часть",
+    "examples": [
+     "*The work done*, we went home.",
+     "*Weather permitting*, we'll eat outside.",
+     "*There being* no bus, we walked."
+    ],
+    "trap": "Ставят глагол в личной форме («The work was done, we went home»), союз («As there being no bus») или теряют подлежащее: «Being Sunday, the shops were closed»."
+   },
+   "notes": {
+    "tests": "Building an absolute phrase with its own subject and a participle or an adverb and no verb with a tense (The meeting over, ...; Weather permitting, ...; There being no bus, ...; It being Sunday, ...), with the subject kept, it or there kept before being, there, not it, for something that exists or does not, and no as, because or when in front of it.",
+    "mistakes": [
+     {
+      "tag": "finite-verb-in-absolute",
+      "family": "clauses",
+      "owner": "c2-absolute-constructions",
+      "slot": "main",
+      "what_ru": "Ставит в оборот глагол в личной форме, и получаются два предложения через запятую: The meeting was over, we went to lunch.",
+      "what_en": "Uses a verb with a tense in the absolute phrase (was over, permits, was), which leaves two sentences joined by a comma (The meeting was over, we went to lunch).",
+      "wrong": "The meeting was over, we went to lunch.",
+      "right": "The meeting over, we went to lunch.",
+      "from_russian": "«Встреча закончилась, мы пошли обедать»: в русском два предложения можно соединить одной запятой, и оборот строят как обычное предложение."
+     },
+     {
+      "tag": "dangling-participle",
+      "family": "clauses",
+      "owner": "c1-participle-clauses",
+      "slot": "main",
+      "what_ru": "Теряет подлежащее оборота (it, there или существительное), и причастие повисает на подлежащем главной части: Being Sunday, the shops were closed.",
+      "what_en": "Leaves out the subject of the absolute phrase (it, there or the noun), so that the participle hangs on the subject of the main clause (Being Sunday, the shops were closed).",
+      "wrong": "Being Sunday, the shops were closed.",
+      "right": "It being Sunday, the shops were closed.",
+      "from_russian": "«Так как было воскресенье, магазины были закрыты»: в русском нет слова, которое соответствовало бы it или there, и их теряют."
+     },
+     {
+      "tag": "it-for-there",
+      "family": "word-choice",
+      "owner": "a1-there-or-it",
+      "slot": "main",
+      "what_ru": "Ставит it вместо there в обороте о том, что есть или чего нет: It being no bus.",
+      "what_en": "Uses it instead of there before being to say that something exists or does not (It being no bus, we had to walk).",
+      "wrong": "It being no bus, we had to walk.",
+      "right": "There being no bus, we had to walk.",
+      "from_russian": "«Так как автобуса не было»: в русском здесь нет ни it, ни there, и ставят it, как в It being Sunday."
+     },
+     {
+      "tag": "conjunction-before-absolute",
+      "family": "clauses",
+      "owner": "c2-absolute-constructions",
+      "slot": "main",
+      "what_ru": "Ставит перед абсолютным оборотом союз as, since, because или when: As there being no bus.",
+      "what_en": "Puts as, since, because or when in front of an absolute phrase (As there being no bus), mixing it with a clause of reason or time.",
+      "wrong": "As there being no bus, we had to walk.",
+      "right": "There being no bus, we had to walk.",
+      "from_russian": "«Так как автобуса не было, мы пошли пешком»: русская фраза начинается с «так как», и союз оставляют перед оборотом."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "a verb with a tense, as in an ordinary sentence",
+      "tag": "finite-verb-in-absolute"
+     }
+    ],
+    "both_fine": [
+     "The meeting over, we went to lunch. / With the meeting over, ... / When the meeting was over, ... / After the meeting, ... / The meeting being over, ... (all right: never offer the neutral forms as wrong, and never set them against the absolute)",
+     "The work done, we went home. / Having finished the work, we went home. / After finishing the work, ... / Once the work was done, ... (all right)",
+     "Weather permitting, ... / If the weather permits, ... / If weather permits, ... (all right)",
+     "All things considered, ... / On the whole, ... / Considering everything, ... (all right)",
+     "There being no bus, we walked. / As there was no bus, ... / With no bus, ... / Since there was no bus, ... (all right)",
+     "It being Sunday, the shops were closed. / As it was Sunday, ... / Because it was Sunday, ... (all right)",
+     "Her hands shaking, she opened the letter. / With her hands shaking, ... (both right)",
+     "The guests gone, we cleaned up. / The sun having set, ... (a perfect sense: right but rare; keep it out)",
+     "Him being ill, ... / He being ill, ... / With him being ill, ... (divided usage: keep it out)",
+     "Generally speaking, ... / Judging by his face, ... / Given the price, ... / That said, ... (fixed phrases with no subject: right)",
+     "Being tired, we went home. / Being a doctor, she knew what to do. (a participle about the main subject: right)",
+     "Dinner over, ... / Hat in hand, ... (a noun with an adverb or a phrase in place of the participle: right)"
+    ]
+   },
+   "cautions": [
+    "Gaps hold the absolute phrase, its subject and its participle, with the main clause outside: ___ no bus, we had to walk.: There being / There was / Being / As there being; ___ Sunday, the shops were closed.: It being / It was / Being / As it being; ___, everyone went to lunch.: The meeting over / The meeting was over / Being over; ___, the final will be played outdoors.: Weather permitting / Weather permits / Permitting. it-for-there (It being no bus) takes the place of As there being in some There gaps. Options at most 20 characters.",
+    "finite-verb-in-absolute is a slip of writing: aloud, The meeting was over, we went to lunch. is two right sentences. Use it only in gaps and in pick_sentence items whose sentence is plainly written (a story, a news report, a guidebook, an official notice, a report, a travel blog), never in a pick_reply. Its forms: was or were + the participle or the adverb (was over, was done), the present (Weather permits), there was, it was.",
+    "dangling-participle only where the participle cannot belong to the subject of the main clause: Being Sunday, the shops were closed. (the shops were not Sunday), Being over, everyone went to lunch., Being no bus, we had to walk. Never where it can (Being tired, we went home. is right; Being done, we went home. and Being finished, we left. read as we were done), and never with the fixed phrases of both_fine (Generally speaking, Considering ..., Judging by ..., That said).",
+    "it-for-there only before being + no or a noun of something that exists or not (no bus, no time left, a strike, nothing to eat, no answer); it being is right before a day, a time, the weather or a fact about it (It being Sunday, It being late, It being so cold): keep each in its own frame, and never offer There being as wrong in an it frame.",
+    "conjunction-before-absolute only as as, since or because + it, there or a noun + being (As there being no bus, Because it being Sunday, Since the weather being bad). Never with (With the meeting over, ... and With there being no bus, ... are right), never a conjunction + a participle with no subject of its own (When finished, ..., Once done, ..., Although tired, ..., While waiting, ... are right), and never because of + -ing (Because of there being no bus, ... is right). It is wrong aloud too, so it may stand in replies.",
+    "Use only noun + participle pairs that are natural: The meeting over, The work done, The car repaired, The decision made, Her bags packed, The tickets sold, Dinner over, Weather permitting, All things considered (in sentences: it is longer than 20 characters). Never a participle that the edited press uses with no subject of its own (Using the new app, ...).",
+    "Frames: a novel or a story, a memoir, a news report, a match report, a travel blog, a guidebook, an official notice (Weather permitting, the ceremony will be held outdoors.). Weather permitting and All things considered are natural in speech and chat too (We'll have a barbecue on Saturday, weather permitting.); the other forms are written.",
+    "pick_reply only with dangling-participle, it-for-there and conjunction-before-absolute, in a reply that tells a story or quotes a written line (an interview answer, a guide's story, reading out a notice): A: Why did you walk? B: There being no taxis, we had no choice. / Being no taxis, we had no choice. / It being no taxis, we had no choice. / As there being no taxis, we had no choice.",
+    "Never offer the neutral forms as wrong (With the meeting over, When the meeting was over, Having finished the work, As there was no bus, Because it was Sunday, If the weather permits), and never ask the learner to choose between the absolute and a neutral form: every option keeps the main clause and changes only the absolute part. Keep Him being ill and He being ill, The guests gone and The work being done out of every option.",
+    "Shape and spread: with As there being or As it being as a fourth option, the key of the There and It gaps is no longer the longest; in the noun gaps it is the middle one; only the Weather permitting gaps keep the key the longest, so give them two gaps at most. Keys: a noun + participle or adverb about 8, Weather permitting and All things considered about 4, There being about 6, It being about 6.",
+    "An explanation never says that a sentence can never start with Being (Being tired, we went home. is right) or that was is never possible here (When the meeting was over, we went to lunch. is right): say that in this phrase the participle has its own subject, it or there, and no verb with a tense, or the two parts need and, so or a full stop.",
+    "The learner knows participle clauses whose subject is the main clause's (c1-participle-clauses: Having finished the report, I went home.) and the C2 themes before this one. Whoever and what-clauses as a subject and the later C2 themes come after: keep them out."
+   ]
+  },
+  {
+   "id": "c2-nominal-relative",
+   "level": "C2",
+   "order": 232,
+   "prerequisites": [
+    "b2-whatever-however",
+    "c1-cleft"
+   ],
+   "type": "grammar",
+   "title_ru": "Whoever, whatever в роли подлежащего",
+   "title_en": "Whoever and whatever as the subject",
+   "risk": "low",
+   "rule_card": {
+    "summary": "Whoever («тот, кто»; «любой, кто»), whatever («всё, что») и what («то, что») сами работают как подлежащее или дополнение: «тот» и «то» в них уже есть. Порядок слов внутри обычный, не вопросительный.",
+    "pattern": "Whoever / What + … + глагол главной части",
+    "examples": [
+     "*Whoever broke the window* must pay for it.",
+     "Give it to *whoever wants it*.",
+     "*What she is cooking* smells great."
+    ],
+    "trap": "«Тот, кто» дает «Who broke the window must pay», «то, что» — «That what she is cooking». А если эта часть — подлежащее, запятую перед глаголом не ставят."
+   },
+   "notes": {
+    "tests": "Using whoever, whatever and what as a whole noun phrase, the subject or object of the sentence or the object of a preposition (Whoever broke the window must pay for it; Give it to whoever wants it; What she is cooking smells great; I'll do what I can), with statement order inside and no that, all, everything or comma added.",
+    "mistakes": [
+     {
+      "tag": "who-for-whoever",
+      "family": "clauses",
+      "owner": "c2-nominal-relative",
+      "slot": "who",
+      "what_ru": "Переводит «тот, кто» одним who: Who broke the window must pay for it.",
+      "what_en": "Uses who alone for the one who or anyone who, where whoever is needed (Who broke the window must pay for it).",
+      "wrong": "Who broke the window must pay for it.",
+      "right": "Whoever broke the window must pay for it.",
+      "from_russian": "«Тот, кто разбил окно, должен заплатить»: «тот» опускают, а «кто» переводят как who."
+     },
+     {
+      "tag": "that-what",
+      "family": "literal",
+      "owner": "b1-relative-clauses",
+      "slot": "what",
+      "what_ru": "Ставит that перед what, как в «то, что»: That what she is cooking smells great.",
+      "what_en": "Puts that before what, translating the Russian for the thing that word for word (That what she is cooking smells great).",
+      "wrong": "That what she is cooking smells great.",
+      "right": "What she is cooking smells great.",
+      "from_russian": "«То, что она готовит, пахнет отлично»: «то» переводят как that, «что» как what."
+     },
+     {
+      "tag": "what-for-which",
+      "family": "clauses",
+      "owner": "b1-relative-clauses",
+      "slot": "what",
+      "what_ru": "Ставит what после all или everything: everything what I can, all what she said.",
+      "what_en": "Uses what after all or everything, where nothing or that is needed (everything what I can, all what she said).",
+      "wrong": "I'll do everything what I can to help.",
+      "right": "I'll do everything I can to help.",
+      "from_russian": "«Сделаю всё, что смогу»: «что» переводят как what."
+     },
+     {
+      "tag": "direct-question-order",
+      "family": "word-order",
+      "owner": "b1-indirect-questions",
+      "slot": "what",
+      "what_ru": "Ставит внутри части с what или whatever вопросительный порядок: What is she cooking smells great.",
+      "what_en": "Keeps direct question order inside a what- or whatever-clause (What is she cooking smells great).",
+      "wrong": "What is she cooking smells great.",
+      "right": "What she is cooking smells great.",
+      "from_russian": "«То, что она готовит, пахнет отлично»: в русском эта часть звучит как вопрос («что она готовит»), и в английский переносят порядок вопроса."
+     },
+     {
+      "tag": "comma-after-subject-clause",
+      "family": "literal",
+      "owner": "c2-nominal-relative",
+      "slot": "comma",
+      "what_ru": "Ставит запятую между частью с whoever или what и её глаголом: Whoever broke the window, must pay for it.",
+      "what_en": "Puts a comma between the whoever- or what-clause and the main verb (Whoever broke the window, must pay for it).",
+      "wrong": "Whoever broke the window, must pay for it.",
+      "right": "Whoever broke the window must pay for it.",
+      "from_russian": "«Тот, кто разбил окно, должен заплатить»: в русском придаточное отделяют запятыми с обеих сторон, и запятую ставят перед глаголом."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "who, as in the Russian «кто»",
+      "tag": "who-for-whoever"
+     },
+     {
+      "form": "that what, as in the Russian «то, что»",
+      "tag": "that-what"
+     }
+    ],
+    "both_fine": [
+     "Whoever broke the window must pay for it. / The person who broke the window must pay for it. / Anyone who broke ... / Those who broke ... (all right: never set whoever against them)",
+     "Give it to whoever wants it. / Give it to anyone who wants it. (both right)",
+     "Invite whoever you like. / Invite whomever you like. / Invite who you like. (the last is informal: all right, never an option)",
+     "What she is cooking smells great. / The thing she is cooking smells great. / Whatever she is cooking smells great. (all right)",
+     "I'll do what I can. / I'll do whatever I can. / I'll do everything I can. / I'll do everything that I can. / I'll do all I can. (all right)",
+     "Whatever you decide is fine with me. / Whatever you decide, it's fine with me. (the second is the concessive whatever of b2: right; never offer it as wrong)",
+     "Whoever wins gets the cup. / Whoever wins, we'll celebrate. (noun or concession: both right)",
+     "I know that what he said is true. (a that-clause holding a what-clause: right)",
+     "He who hesitates is lost. / Who dares wins. (a proverb or a motto, where who alone means whoever: right; keep them out)",
+     "Whomever as a subject (Give it to whomever wants it.) is a common hypercorrection that careful writers avoid but many print: keep it out of every option",
+     "What I need is time. (a cleft: c1-cleft and the next theme; keep it out of this theme's keys)",
+     "Give it to whoever wants it. / Give it to who wants it. (the second is heard in casual speech: keep it out of every option)"
+    ]
+   },
+   "cautions": [
+    "Gaps hold the word before the clause, with the clause and the main verb outside: ___ she told me made me laugh.: What / That what / All what; I'll do ___ I can to help.: what / that what / everything what. At most five gaps: their key is always what and always the shortest option, so the rest of the theme is whole sentences and replies.",
+    "who-for-whoever only where who + its verb opens the sentence as the subject of the whole sentence and the main verb follows (Who broke the window must pay for it.; Who finds the keys should take them to reception.), in written lines (a notice, a rule, an email, a story) and in replies that read one out. Never after a preposition (Give it to who wants it. is heard in casual speech), never before you like or you want (Invite who you like. is right informal English), never as a question (Who broke the window?), and never in a spoken reply where the who-part can be heard as a question with an answer after it.",
+    "comma-after-subject-clause is a slip of writing only: aloud the sentence is the key. Use it only in pick_sentence items whose cue names a written text («Как написать в объявлении …», «Как написать в отчёте …»), never in a pick_reply. Only between the whoever-, what- or whatever-clause that is the subject and its verb (Whoever wins, gets the cup.; What she said, surprised everyone.); never after a concessive whatever or whoever, where the comma is right (Whatever you decide, I'll support you.).",
+    "Concessive or noun: Whatever you decide is fine with me. (the clause is the subject) and Whatever you decide, it's fine with me. (no matter what: b2) are both right, and so are Whoever wins gets the cup. and Whoever wins, we'll celebrate. Never offer as wrong a sentence with a comma and a full main clause after it, and never a sentence with it or he after the whatever- or whoever-part.",
+    "that-what as That what at the start (That what she is cooking smells great.) or after a verb (I'll do that what I can.); what-for-which as all what or everything what (all what she said, everything what I can). Never offer All that she said, Everything that I can or The thing that she cooked as wrong (both_fine).",
+    "direct-question-order only in whole sentences: the what- or whatever-clause takes question order with be, a modal or do (What is she cooking smells great., What can I do is limited., What did he say surprised everyone.); prefer be and modals, where the key and the slip have the same length. Never with what as the subject of its own clause (What happened surprised us. has no order to change).",
+    "What-clauses before is + a noun (What I need is time.) belong to c1-cleft and the next theme (All I did was ask): here what-clauses take an ordinary verb (surprised everyone, smells great, made me laugh, worked, helped).",
+    "Frames: a notice or a rule (Whoever finds the keys should take them to reception.), an email, a story, a review, everyday speech (Take whatever you need., Give it to whoever wants it.). In games: a rule of a tournament or a stream (Whoever wins the final gets the trophy.), a chat line between friends (Whoever's free tonight, join the call.: a concession with a comma, right).",
+    "Keys spread: whoever as the subject about 10 (with who-for-whoever and the comma as its slips), what as the subject about 8, what or whatever as the object about 6. Whoever after a preposition (Give it to whoever wants it.) has no honest slip: it stands in the sentences as right English.",
+    "An explanation never says that who can never mean whoever (Invite who you like. is right informal English), that a comma never follows a whoever-clause (Whoever wins, we'll celebrate. is right) or that that and what never stand together (I know that what he said is true. is right): say that here the whoever- or what-part is the subject of the sentence, so English says whoever, gives no that before what, and puts no comma before the main verb.",
+    "The learner knows whatever, whoever and however with a comma for «что бы ни» (b2-whatever-however), relative clauses and clefts with what and it (c1-cleft) and the C2 themes before this one. All I did was ask and The reason is that come in the next theme: keep them out."
+   ]
+  },
+  {
+   "id": "c2-pseudo-cleft",
+   "level": "C2",
+   "order": 233,
+   "prerequisites": [
+    "c1-cleft"
+   ],
+   "type": "grammar",
+   "title_ru": "All I did was ask, the reason is that",
+   "title_en": "All I did was ask, the reason is that",
+   "risk": "low",
+   "rule_card": {
+    "summary": "Чтобы выделить действие, говорят All I did was ask или What she did was call…: после did … was глагол в начальной форме (можно с to). «Причина в том, что…» — The reason is that…, без in.",
+    "pattern": "All / What + подлежащее + did + was + глагол · The reason / problem is that …",
+    "examples": [
+     "*All I did was ask* a question.",
+     "*What she did was call* the police.",
+     "*The problem is that* the last bus leaves at six."
+    ],
+    "trap": "Время копируют: «All she did was smiled». «В том, что» переводят по словам: «The problem is in that…» или «is what…»."
+   },
+   "notes": {
+    "tests": "Building All I did was + base form and What she did was + base form (also All he does is + base form), with the base form, or to + base form, after was or is whatever the first part's tense, and The reason, the problem or the point is that + a clause, with that and nothing else after is.",
+    "mistakes": [
+     {
+      "tag": "form-copied-after-be",
+      "family": "verb-patterns",
+      "owner": "c2-pseudo-cleft",
+      "slot": "verb",
+      "what_ru": "Ставит после was или is прошедшую форму или форму с -s, копируя did или does: All she did was smiled, All he does is complains.",
+      "what_en": "Gives the verb after was or is the form of did or does in the first part (All she did was smiled; All he does is complains), where the base form is needed.",
+      "wrong": "All she did was smiled at him.",
+      "right": "All she did was smile at him.",
+      "from_russian": "«Она всего лишь улыбнулась»: в русском глагол в прошедшем времени, и прошедшую форму ставят и после was."
+     },
+     {
+      "tag": "what-for-which",
+      "family": "clauses",
+      "owner": "b1-relative-clauses",
+      "slot": "all",
+      "what_ru": "Ставит what после all: All what I did was ask.",
+      "what_en": "Uses what after all, where nothing or that is needed (All what I did was ask).",
+      "wrong": "All what I did was ask a question.",
+      "right": "All I did was ask a question.",
+      "from_russian": "«Всё, что нужно, — это спросить»: «что» после «всё» переводят как what."
+     },
+     {
+      "tag": "in-that-calque",
+      "family": "literal",
+      "owner": "c2-pseudo-cleft",
+      "slot": "reason",
+      "what_ru": "Ставит in перед that после the reason is, the problem is или the point is: The problem is in that…",
+      "what_en": "Puts in before that after the reason is, the problem is or the point is, copying the Russian for in that (The problem is in that ...).",
+      "wrong": "The problem is in that the last bus leaves at six.",
+      "right": "The problem is that the last bus leaves at six.",
+      "from_russian": "«Проблема в том, что последний автобус уходит в шесть»: «в том» переводят по словам как in that."
+     },
+     {
+      "tag": "what-for-that-clause",
+      "family": "clauses",
+      "owner": "c2-pseudo-cleft",
+      "slot": "reason",
+      "what_ru": "Ставит what вместо that перед целым предложением после is: The problem is what the last bus leaves at six.",
+      "what_en": "Uses what instead of that before a complete clause after is (The problem is what the last bus leaves at six).",
+      "wrong": "The problem is what the last bus leaves at six.",
+      "right": "The problem is that the last bus leaves at six.",
+      "from_russian": "«Проблема в том, что последний автобус уходит в шесть»: «что» переводят как what, хотя после него целое предложение."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "in that, as in the Russian «в том, что»",
+      "tag": "in-that-calque"
+     },
+     {
+      "form": "the past form, as after did",
+      "tag": "form-copied-after-be"
+     }
+    ],
+    "both_fine": [
+     "All I did was ask. / All I did was to ask. / I only asked. / I just asked. (all right: never set the cleft against a plain sentence)",
+     "What she did was call the police. / What she did was to call the police. / She called the police. (all right)",
+     "All that I did was ask. / The only thing I did was ask. (both right)",
+     "What I'm doing is asking you a question. (with -ing in the first part, -ing after is: right)",
+     "All he ever does is complain. / All he does is complain. (the present: right)",
+     "The reason is that ... / The reason why I left is that ... / The reason I left is that ... / The reason is, ... (that left out with a pause in speech) (all right)",
+     "The reason is because ... (heard and printed, though many editors object: never an option)",
+     "The problem is, we have no time. / The thing is, ... (with a pause or a comma in speech: right)",
+     "The problem is what we don't know. / The question is what to do next. (what before a clause with a missing part or a question: right; see the cautions)",
+     "The problem lies in the price. / The plan is weak in that it ignores costs. (lie in, and in that meaning because: right)",
+     "What I did was, I called the police. (speech: right; keep it out)",
+     "The thing is is that ... (heard in speech, criticised: keep it out)"
+    ]
+   },
+   "cautions": [
+    "Reason gaps hold the word after is, with the rest outside: The problem is ___ the last bus leaves at six.: that / in that / what; The reason is ___ my flight was cancelled.: that / in that / what. At most five: the key is always that, so the rest of the theme is whole sentences and replies.",
+    "what-for-that-clause only before a complete clause with no missing part (The problem is what the bus leaves at six.); never before a clause with a missing object or a question (The problem is what we don't know., The question is what we do next. are right).",
+    "in-that-calque only after the reason is, the problem is, the point is or the thing is (is in that); never in that as a linker meaning because (The plan is weak in that it ignores costs. is right), and never lies in (The problem lies in the price. is right).",
+    "form-copied-after-be only after All or What + subject + did or does + was or is: the past after did (All she did was smiled at him), the -s form after does (All he does is complains about the food). Use verbs with something after them that blocks a passive reading (smiled at him, shrugged, waited for an hour, slept all day, cried, complained about the food, apologised to everyone, sat in the corner). Never a preposition or a particle at the end or before by (All she did was laughed at., What he did was complained about by the neighbours. and What we did was nodded through. are right passives), and never ask, say, tell, write, call, name or do (What I did was asked about in the interview., What she did was called a betrayal. are right).",
+    "what-for-which as All what before the subject (All what I did was ask); never offer All that I did or The only thing I did as wrong (both_fine).",
+    "Whole sentences join the slots: All I did was ask a question. / All I did was asked a question. / All what I did was ask a question. Replies: A: Why is he so upset? B: All I did was ask a question. / All I did was asked a question. / All what I did was ask a question.; A: Why can't you stay? B: The problem is that the last bus leaves at six. / The problem is in that the last bus leaves at six. / The problem is what the last bus leaves at six.",
+    "Never offer -ing after did ... was (All I did was asking) or because after the reason is as an option: the first is left out of the notes (What I'm doing is asking. is right), the second is heard and printed. Never offer to + verb as wrong (All I did was to ask. is right).",
+    "Frames: everyday speech and chat for All I did was and What I did was (a complaint, a story, an excuse); The reason is that and The problem is that in speech, emails, meetings, reviews and reports. In games: voice chat after a match, a stream, a forum post (All I did was ask for a heal.), with no line that blames a teammate.",
+    "Keys spread: All + did was about 8, What + did was about 5, All + does is about 3, The reason, the problem or the point is that about 8.",
+    "An explanation never says that the verb after was is always the base form (What I'm doing is asking. is right): say that after All I did was, here the verb is in the base form. It never says that what never follows is (The question is what to do. is right): say that before a whole clause «в том, что» is that alone. It never says that in that is not English (The plan is weak in that it ignores costs.): say that after the problem is, English needs that alone.",
+    "The learner knows clefts with what and it (c1-cleft), whoever and what as a whole noun phrase (c2-nominal-relative) and the C2 themes before this one. Hedges such as it would seem come in the next theme: keep them out."
+   ]
+  },
+  {
+   "id": "c2-hedging",
+   "level": "C2",
+   "order": 234,
+   "prerequisites": [
+    "c1-impersonal-passive"
+   ],
+   "type": "usage",
+   "title_ru": "It would seem, tends to: осторожные формулировки",
+   "title_en": "Hedging: it would seem, tends to",
+   "risk": "low",
+   "rule_card": {
+    "summary": "Мысль смягчают так: It would seem that…, X seems / tends to…, It could be argued that…, to some extent. Для «он, кажется, …» у seem две схемы: It seems that he is… или He seems to be…, но не смесь.",
+    "pattern": "It seems that + предложение · X seems to + глагол",
+    "examples": [
+     "*It would seem that* the shop has closed.",
+     "Trains *tend to be* late in winter.",
+     "*To some extent*, it worked."
+    ],
+    "trap": "Их смешивают: «It seems him to be right», «He seems that he is right». «Видимо» переводят как visibly, «в некоторой степени» — «in some extent»."
+   },
+   "notes": {
+    "tests": "Softening a claim with it seems or it would seem + that-clause, a subject + seems, appears or tends + to + verb, it could be argued that, to some extent and apparently: the two seem patterns kept apart, it kept before would seem and could be argued, the base form after to, to in to some extent, and apparently, not visibly, for the Russian word that looks like visible.",
+    "mistakes": [
+     {
+      "tag": "it-seems-object-to",
+      "family": "verb-patterns",
+      "owner": "c2-hedging",
+      "slot": "it",
+      "what_ru": "После it seems или it would seem ставит человека и to + глагол: It would seem Max to be right.",
+      "what_en": "Puts a person or a thing + to + verb after it seems or it would seem (It would seem Max to be right), mixing It seems that Max is right with Max seems to be right.",
+      "wrong": "It would seem Max to be right about the price.",
+      "right": "It would seem that Max is right about the price.",
+      "from_russian": "«Кажется, Макс прав»: фразу начинают с «кажется», как в русском, а того, о ком речь, ставят после него + to."
+     },
+     {
+      "tag": "it-left-out",
+      "family": "pronouns",
+      "owner": "a0-pronouns-it",
+      "slot": "it",
+      "what_ru": "Пропускает it и начинает фразу с would seem или could be argued: Could be argued that…",
+      "what_en": "Leaves out it and starts the sentence with would seem or could be argued (Could be argued that ...).",
+      "wrong": "Could be argued that the price is too high.",
+      "right": "It could be argued that the price is too high.",
+      "from_russian": "«Можно утверждать, что цена слишком высока»: в русском подлежащего здесь нет, и it теряют."
+     },
+     {
+      "tag": "subject-said-that",
+      "family": "clauses",
+      "owner": "c1-impersonal-passive",
+      "slot": "to",
+      "what_ru": "Начинает с человека или вещи и после seems или appears ставит that + предложение: Max seems that he is right.",
+      "what_en": "Makes the person or thing the subject and then adds a that-clause after seems or appears (Max seems that he is right), mixing the two patterns.",
+      "wrong": "Max seems that he is right about the price.",
+      "right": "Max seems to be right about the price.",
+      "from_russian": "«Макс, кажется, прав»: русская фраза начинается с того, о ком речь, «кажется» вставлено в неё, и после seems ставят целое предложение."
+     },
+     {
+      "tag": "ing-after-to-infinitive",
+      "family": "verb-patterns",
+      "owner": "b2-to-ing",
+      "slot": "to",
+      "what_ru": "Ставит -ing после tend to, seem to или appear to: tend to being late.",
+      "what_en": "Uses the -ing form after tend to, seem to or appear to (tend to being late), as if to were a preposition.",
+      "wrong": "Trains tend to being late in winter.",
+      "right": "Trains tend to be late in winter.",
+      "from_russian": null
+     },
+     {
+      "tag": "in-for-to-extent",
+      "family": "prepositions",
+      "owner": "c2-hedging",
+      "slot": "extent",
+      "what_ru": "Переводит «в некоторой степени» с in: in some extent.",
+      "what_en": "Uses in instead of to in to some extent or to a certain extent, copying the Russian preposition (in some extent).",
+      "wrong": "In some extent, the new rules have worked.",
+      "right": "To some extent, the new rules have worked.",
+      "from_russian": "«В некоторой степени»: «в» переводят как in."
+     },
+     {
+      "tag": "extend-for-extent",
+      "family": "word-choice",
+      "owner": "c2-hedging",
+      "slot": "extent",
+      "what_ru": "Пишет extend (глагол «расширять») вместо extent (существительное «степень»): to some extend.",
+      "what_en": "Writes extend, the verb, for extent, the noun, in to some extent (to some extend).",
+      "wrong": "To some extend, the new rules have worked.",
+      "right": "To some extent, the new rules have worked.",
+      "from_russian": null
+     },
+     {
+      "tag": "visibly-for-apparently",
+      "family": "literal",
+      "owner": "c2-hedging",
+      "slot": "adverb",
+      "what_ru": "Переводит «видимо» как visibly: Visibly, Max forgot about the meeting.",
+      "what_en": "Translates the Russian word for apparently, which looks like the word for visible, as visibly (Visibly, Max forgot about the meeting).",
+      "wrong": "Visibly, Max forgot about the meeting.",
+      "right": "Apparently, Max forgot about the meeting.",
+      "from_russian": "«Видимо, Макс забыл о встрече»: «видимо» похоже на «видно», и его переводят как visibly, а это «заметно, на глазах»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "it seems + a person + to, as after want",
+      "tag": "it-seems-object-to"
+     },
+     {
+      "form": "visibly, which looks like the Russian «видимо»",
+      "tag": "visibly-for-apparently"
+     }
+    ],
+    "both_fine": [
+     "It seems that Max is right. / It seems Max is right. / Max seems to be right. / Max appears to be right. / It appears that Max is right. / Apparently, Max is right. / Seemingly, Max is right. (all right: never set one against another)",
+     "It would seem that ... / It seems that ... / It would appear that ... / It appears that ... (all right)",
+     "Seems like he's right. / Seems he's right. (casual speech: right; keep it-left-out to would seem and could be argued in written lines)",
+     "Trains tend to be late. / Trains are often late. / Trains are inclined to be late. (all right)",
+     "It could be argued that ... / It can be argued that ... / One could argue that ... / Arguably, ... (all right)",
+     "to some extent / to a certain extent / to some degree / in some ways / partly (all right; in some degree is old: keep it out)",
+     "Max seems tired. / Max seems to be tired. / Max seems as if he's tired. (all right)",
+     "It seems to me that ... / It looks as though ... (right)",
+     "Prices are tending to rise. (the continuous of tend: right; keep it out)",
+     "He was visibly upset. / The room visibly emptied. (visibly = in a way people can see: right)",
+     "Evidently, ... / Obviously, ... / By all accounts, ... (right, with other strengths of claim)",
+     "Max seems like he's right. (casual: right; never an option)"
+    ]
+   },
+   "cautions": [
+    "To gaps hold the verb after the subject, with the rest outside, three options, with seem and appear only: Max ___ right about the price.: seems to be / seems that he is / seems to being; The shop ___ closed for good.: appears to be / appears that it is / appears to being. In these gaps the key is the shortest option (both slips add letters) and no honest shorter slip exists: keep them to five, and let the it-slot sentences, where the key is the longest, balance the set. With tend, ing-after-to-infinitive is the only slip of the slot: tend items are whole sentences of two parts, written lines whose second part carries a slip of the it slot: Trains tend to be late in winter, so it would seem that we should leave early. / Trains tend to being late in winter, so it would seem that we should leave early. / Trains tend to be late in winter, so would seem that we should leave early. tend to + -ing only with a subject that cannot look after anything (trains, prices, the weather, phones): with a person, tend to can mean look after (She tended to the wounded.).",
+    "it-seems-object-to only after it seems or it would seem + a person or a thing + to + verb (It would seem Max to be right); never after a verb that takes an object + to (They expect Max to win. is right), and never It seems to me that ... (right). It lives in whole sentences and replies, beside it-left-out: It would seem that Max is right. / It would seem Max to be right. / Would seem that Max is right.",
+    "subject-said-that (here: Max seems that he is ...) only with seem and appear; never It seems that ... or Max seems as if he is tired or Max seems like he's right (right).",
+    "it-left-out only with would seem and could be argued at the start of a written sentence (a report, an essay, a review, a formal email): never Seems like ... or Seems he's right (casual speech, right), and never in a reply.",
+    "Extent gaps hold the whole phrase at the start, three options of one length: ___, the new rules have worked.: To some extent / In some extent / To some extend; ___, I agree with you.: To a certain extent / In a certain extent / To a certain extend. Never offer to some degree, in some ways or partly as wrong (both_fine), and keep to what extent out.",
+    "visibly-for-apparently only where visibly cannot describe something people see: Visibly, Max forgot about the meeting.; never visibly + a feeling or a change people can see (He was visibly upset. is right). It stands alone in its slot: whole sentences and replies of two parts, with a slip of the it slot in the other part of another option: A: Where's Max? B: Apparently, he forgot. It would seem that nobody reminded him. / Visibly, he forgot. It would seem that nobody reminded him. / Apparently, he forgot. It would seem nobody to have reminded him.",
+    "Frames: a report, an essay, a review, a news analysis, a formal email, a meeting; apparently also in everyday chat (Apparently, the café is closed today.). In games: a forum post, a review, a caster's careful comment about a team in the scene (It would seem that their captain prefers to defend.), never a game fact that a patch can make false.",
+    "Never offer as wrong: It seems that ..., Max seems to ..., It appears that ..., Max appears to ..., Apparently, Seemingly, Evidently, It can be argued, One could argue, Arguably, To some degree, In some ways (both_fine), and never ask the learner to choose between a hedge and a plain statement or between two hedges: every option keeps one hedge, built rightly or with one slip.",
+    "Keys spread: it seems or it would seem that about 6, seem or appear to about 6, tend to about 4, it could be argued that about 3, to some or to a certain extent about 3, apparently about 2. Arguably stands in the sentences as right English.",
+    "An explanation never says that seem cannot take a person after it (It seems to me ... is right) or that visibly is not English (He was visibly upset. is right): say that after it seems English needs that + a clause here, that after Max seems it needs to + verb, and that «видимо» is apparently.",
+    "The learner knows it is said that and he is said to (c1-impersonal-passive), seem + adjective and the C2 themes before this one. Articles with people's names (a Picasso) come in the next theme: keep them out."
+   ]
+  },
+  {
+   "id": "c2-articles-proper-names",
+   "level": "C2",
+   "order": 235,
+   "prerequisites": [
+    "b1-articles-names",
+    "c1-articles-abstract"
+   ],
+   "type": "grammar",
+   "title_ru": "A Picasso, a new Einstein: артикли с именами",
+   "title_en": "Articles with people's names: a Picasso, a new Einstein",
+   "risk": "low",
+   "rule_card": {
+    "summary": "Имя человека берёт артикль, когда значит его работу (a Picasso: картина Пикассо) или кого-то похожего на него (a new Einstein, the next Messi). Во множественном числе у такого имени -s: two Picassos.",
+    "pattern": "a Picasso · the next Messi · two Monets",
+    "examples": [
+     "*A Picasso* hangs above their sofa.",
+     "Everyone says Lena is *a new Einstein*."
+    ],
+    "trap": "Имена привыкли писать без артикля и теряют его: «Lena is new Einstein», «He could become next Messi». А несклоняемое «два Пикассо» дает «two Picasso»."
+   },
+   "notes": {
+    "tests": "Putting a or the before a person's name used as an ordinary noun, for a work by that person (a Picasso, a Monet) or for someone compared with that person (a new Einstein, the next Messi), and -s on the name for more than one (two Picassos).",
+    "mistakes": [
+     {
+      "tag": "name-article-dropped",
+      "family": "articles",
+      "owner": "c2-articles-proper-names",
+      "slot": "article",
+      "what_ru": "Не ставит a или the перед именем, которое значит работу этого человека или кого-то похожего на него: They own Picasso and two Monets, Lena is new Einstein.",
+      "what_en": "Leaves out a or the before a name used for a work by that person or for someone like them (They own Picasso and two Monets; Lena is new Einstein).",
+      "wrong": "Everyone says Lena is new Einstein.",
+      "right": "Everyone says Lena is a new Einstein.",
+      "from_russian": "«Все говорят, что Лена — новый Эйнштейн»: в русском артиклей нет, а перед именами в английском их обычно не ставят, и артикль теряют и здесь."
+     },
+     {
+      "tag": "a-for-the",
+      "family": "articles",
+      "owner": "a1-the",
+      "slot": "article",
+      "what_ru": "Ставит a вместо the перед next + имя: a next Messi.",
+      "what_en": "Uses a instead of the before next + a famous name, for the one who will follow that person (a next Messi).",
+      "wrong": "Coaches say he could become a next Messi.",
+      "right": "Coaches say he could become the next Messi.",
+      "from_russian": "«Может стать следующим Месси»: в русском артиклей нет, и a и the путают."
+     },
+     {
+      "tag": "no-plural-s",
+      "family": "noun-forms",
+      "owner": "a0-plural-s",
+      "slot": "plural",
+      "what_ru": "Не ставит -s у имени, которое значит несколько картин или людей: two Picasso.",
+      "what_en": "Leaves the name without -s when it means several works or people (two Picasso, three Monet).",
+      "wrong": "The museum owns two Picasso and a Monet.",
+      "right": "The museum owns two Picassos and a Monet.",
+      "from_russian": "«Два Пикассо», «три Моне»: эти имена в русском не склоняются, и -s не ставят."
+     },
+     {
+      "tag": "apostrophe-for-plural",
+      "family": "noun-forms",
+      "owner": "c2-articles-proper-names",
+      "slot": "plural",
+      "what_ru": "Пишет множественное число имени с апострофом, как притяжательное: two Picasso's.",
+      "what_en": "Writes the plural of a name with an apostrophe, as if it were a possessive (two Picasso's).",
+      "wrong": "The museum owns two Picasso's and a Monet.",
+      "right": "The museum owns two Picassos and a Monet.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "a name with no article, as for the person himself",
+      "tag": "name-article-dropped"
+     }
+    ],
+    "both_fine": [
+     "a new Einstein / the new Einstein / another Einstein / a second Einstein (all right)",
+     "a Picasso / a painting by Picasso / a Picasso painting / one of Picasso's paintings (all right)",
+     "I love Picasso. / They collect Picasso. / There's a lot of Picasso in this museum. (the name for the works in general, with no article: right; see the cautions)",
+     "the young Tolstoy / a young Tolstoy / Tolstoy as a young man / young Tolstoy (in a title or a caption) (all right: never an option)",
+     "the next Messi / a new Messi / another Messi (all right)",
+     "A Mr Brown called. / Mr Brown called. / Someone called Mr Brown called. / A certain Mr Brown called. (all right: the name alone is never wrong here)",
+     "He's no Einstein. / He's not Einstein. / He's not an Einstein. (all right in the negative)",
+     "We call her Einstein. / They call him the Professor. (a nickname: right)",
+     "two Picassos / two Picasso paintings / two paintings by Picasso (all right)",
+     "Picasso's paintings / the paintings of Picasso (both right)",
+     "the Picasso we saw in Paris / the Picasso in the hall (the before a name for a known work: right)",
+     "the Smiths / the Smith family (b1: right)"
+    ]
+   },
+   "cautions": [
+    "Plural gaps hold the name after a number or a plural word, with the rest outside, three options: The museum owns two ___ and a Monet.: Picassos / Picasso / Picasso's; The thieves took three ___ from the collection.: Monets / Monet / Monet's. The key sits in the middle by length. no-plural-s only on names that do not change in Russian (Picasso, Monet, Manet, Renoir, Dali): that is where it comes from Russian. Never a name ending in an s sound (Degas, Dumas): two Degas is right.",
+    "apostrophe-for-plural only after a number or a plural word with no noun after the name (two Picasso's and a Monet); never before a noun (two Picasso paintings is right) and never where a possessive reading is possible (the Picasso's frame = the frame of the Picasso: right). It is a slip of writing only: aloud two Picasso's is the key, so it stands in gaps and written lines (a catalogue, a news story, a message), never in a spoken reply.",
+    "name-article-dropped only where the scene leaves one meaning: one counted work (beside other counted works, as in They own a Picasso and two Monets., with a price for that one work, or with it after it), or a person compared with a famous one after be or become (Lena is a new Einstein., He could become the next Messi.). Never with hang, look down or be on the wall, where the bare name can be a portrait or a poster of the person (Einstein hangs above my desk. is right); never in a headline or a caption, where articles drop; never after call, know as or a nickname (We call her Einstein. is right); never in the negative (He's not Einstein. is right); never where the name can mean all the works (I love Picasso., They collect Picasso., He bought Picasso early, before the prices rose.); and never young or old + a name (young Tolstoy is heard in prose and captions).",
+    "The article slot has two slips. Next gaps hold the + next + the name, three options: Her coach says she could become ___.: the next Kasparov / next Kasparov / a next Kasparov; the key is the longest there, so keep them to four. a-for-the only as a next + a famous name after become or be, with one person as the subject (he, Lena, our goalkeeper); never after look for, find or dream of (Every club dreams of finding a next Messi. can read as some next Messi), and never with new (a new Einstein and the new Einstein are both right). A single work has name-article-dropped only, so its items are whole sentences and replies, joined with a plural slip in another option: They own a Picasso and two Monets. / They own Picasso and two Monets. / They own a Picasso and two Monet. / They own a Picasso and two Monet's. (the last in written lines only).",
+    "The young Tolstoy, the early Picasso and a Mr Brown stand in the sentences as right English: their article has no honest slip, so they are never keys of a gap.",
+    "Facts: no fact about a real painting, a real sale or a real person's life that can be wrong; the works are in made-up homes, museums and auctions, and what is said about a real person is neutral or praise (a new Einstein, the next Messi). Never a negative line about a real person.",
+    "Frames: a news story about an auction or a museum, a review, a guided tour, talk about a flat or a gallery, sport talk (He could be the next Messi.), a school or a team praising a pupil or a player, a quiz.",
+    "Never offer as wrong: the new Einstein, another Einstein, a new Messi, another Messi, a Picasso painting, a painting by Picasso, Mr Brown called, He's not Einstein, two Picasso paintings, I love Picasso (both_fine).",
+    "Keys spread: a single work (a Picasso, a Monet, a Renoir, a Stradivarius) about 7, the next + a famous name about 7 (gaps and sentences), plurals about 10; a new Einstein, a certain Mr Brown and the young Tolstoy stand in the sentences as right English.",
+    "An explanation never says that names never take an article (a Picasso) or that a name with a always means a work (a new Einstein is a person): say that here the name means a painting by Picasso, so it takes a like any painting, or that here Einstein means a person like him. For two Picasso it says that here the name takes -s like any noun, never that Picasso cannot be plural. For a next Messi it never says that a cannot stand before next (There won't be a next time. is right): say that here the next Messi is the one who will follow him, so English says the.",
+    "The learner knows articles with place names and families (b1-articles-names), a or the with abstract nouns (c1-articles-abstract) and the C2 themes before this one. Fixed subjunctive phrases (come what may) come in the next theme: keep them out."
+   ]
   }
  ]
 }
