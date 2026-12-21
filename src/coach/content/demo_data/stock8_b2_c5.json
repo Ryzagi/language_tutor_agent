@@ -27,7 +27,7 @@
      "right": false,
      "tag": "verb-no-preposition",
      "ru": "В «напоминает мне кухню» по-русски нет предлога, а в английском перед кухней после reminds me нужен of: reminds me of my grandmother's kitchen.",
-     "en": "Russian «напоминает мне кухню» has no preposition, but in English a noun like the kitchen after reminds me needs of: reminds me of."
+     "en": "Russian «напоминает мне кухню» has no preposition, but English needs of before the kitchen here: reminds me of."
     }
    ],
    "translation_ru": null,
@@ -39,28 +39,28 @@
    "interest": "general",
    "contrast": true,
    "sentence": "How did the match go?",
-   "full": "We won 3-0! We beat them so easily, and I didn't miss the start this time!",
+   "full": "We won 3-0! We beat them so easily, and this time we didn't miss the last train home!",
    "options": [
     {
-     "text": "We won 3-0! We won them so easily, and I didn't miss the start this time!",
+     "text": "We won 3-0! We won them so easily, and this time we didn't miss the last train home!",
      "right": false,
      "tag": "win-for-beat",
      "ru": "Won 3-0 верно: win берёт счёт. Но перед соперником (them) нужен beat или win against: we beat them. «Выиграть у них» — не won them.",
      "en": "Won 3-0 is right: win takes the score. But before a rival (them), English uses beat, or win against: we beat them."
     },
     {
-     "text": "We won 3-0! We beat them so easily, and I didn't miss the start this time!",
+     "text": "We won 3-0! We beat them so easily, and this time we didn't miss the last train home!",
      "right": true,
      "tag": null,
-     "ru": "Win берёт счёт: we won 3-0. Перед соперником (them) — beat. А «не пропустить начало матча» — didn't miss the start.",
-     "en": "Win takes the score: we won 3-0. Before a rival (them), English uses beat. Being there when the match starts is didn't miss the start."
+     "ru": "Win берёт счёт: we won 3-0. Перед соперником (them) — beat. Не успеть на поезд — miss, поэтому «успели» — didn't miss the last train.",
+     "en": "Win takes the score: we won 3-0. Before a rival (them), English uses beat. Not catching a train is miss, so catching it is didn't miss."
     },
     {
-     "text": "We won 3-0! We beat them so easily, and I didn't lose the start this time!",
+     "text": "We won 3-0! We beat them so easily, and this time we didn't lose the last train home!",
      "right": false,
      "tag": "lose-for-miss",
-     "ru": "Пропустить начало матча — miss the start, а «не пропустить» — didn't miss the start. Lose the start звучит так, будто начало куда-то пропало.",
-     "en": "Not being there when a match starts is miss the start: I didn't miss it. Lose the start sounds as if the start went missing."
+     "ru": "Не успеть на поезд — miss: we didn't miss the last train. Lose the train значило бы, что поезд был наш и пропал.",
+     "en": "Not catching a train is miss: we didn't miss the last train. Lose the train would mean the train was ours and went missing."
     }
    ],
    "translation_ru": null,
@@ -481,29 +481,29 @@
    "kind": "fill_gap",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Dr Orlova lives out of town, and after a late shift she often ___ the last train.",
-   "full": "Dr Orlova lives out of town, and after a late shift she often misses the last train.",
+   "sentence": "Dr Orlova ___ the last train last night and had to sleep at the clinic.",
+   "full": "Dr Orlova missed the last train last night and had to sleep at the clinic.",
    "options": [
     {
-     "text": "loses",
+     "text": "lost",
      "right": false,
      "tag": "lose-for-miss",
-     "ru": "Здесь доктор не успевает на поезд, это miss: misses the last train. Lose the train значило бы, что поезд был её и пропал.",
-     "en": "Here she does not catch the train, and that is miss: misses the last train. Lose the train would mean the train was hers and went missing."
+     "ru": "Не успеть на поезд — miss: missed the last train. Lost the train звучит так, будто поезд куда-то пропал.",
+     "en": "Not catching a train is miss: missed the last train. Lost the train sounds as if the train went missing."
     },
     {
-     "text": "miss",
+     "text": "has missed",
      "right": false,
-     "tag": "no-third-s",
-     "ru": "После she глагол в настоящем времени получает -s: she often misses.",
-     "en": "After she, a present verb takes -s: she often misses."
+     "tag": "pp-past-time",
+     "ru": "Last night — законченное время, поэтому нужен Past Simple: missed. Has missed с last night не ставят.",
+     "en": "Last night is a finished time, so the past simple is needed: missed. Has missed does not go with last night."
     },
     {
-     "text": "misses",
+     "text": "missed",
      "right": true,
      "tag": null,
-     "ru": "Не успевать на поезд — miss the train. После she глагол в настоящем времени с -s: misses.",
-     "en": "Not catching a train is miss the train. After she, the present verb takes -s: misses."
+     "ru": "Не успеть на поезд — miss. Last night — законченное время, поэтому Past Simple: missed the last train.",
+     "en": "Not catching a train is miss. Last night is a finished time, so it is the past simple: missed the last train."
     }
    ],
    "translation_ru": null,
@@ -719,29 +719,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": true,
-   "sentence": "Как сказать: «Папа вечно теряет телефон и опаздывает на утреннюю электричку»?",
-   "full": "Dad always loses his phone and misses the morning train.",
+   "sentence": "Как сказать: «Вчера папа опоздал на утреннюю электричку, потому что потерял телефон»?",
+   "full": "Dad missed the morning train yesterday because he lost his phone.",
    "options": [
     {
-     "text": "Dad always loses his phone and loses the morning train.",
+     "text": "Dad lost the morning train yesterday because he lost his phone.",
      "right": false,
      "tag": "lose-for-miss",
-     "ru": "Loses his phone верно: телефон теряют. Но не успеть на электричку — это miss: misses the morning train.",
-     "en": "Loses his phone is right: the phone goes missing. But not catching a train is miss: misses the morning train."
+     "ru": "Lost his phone верно: телефон пропал. Но не успеть на электричку — это miss: missed the morning train.",
+     "en": "Lost his phone is right: the phone went missing. But not catching a train is miss: missed the morning train."
     },
     {
-     "text": "Dad always loses his phone and miss the morning train.",
+     "text": "Dad has missed the morning train yesterday because he lost his phone.",
      "right": false,
-     "tag": "no-third-s",
-     "ru": "Подлежащее — Dad, один человек, поэтому и второй глагол получает -s: loses … and misses.",
-     "en": "The subject is Dad, one person, so the second verb takes -s too: loses ... and misses."
+     "tag": "pp-past-time",
+     "ru": "Yesterday — законченное время, поэтому нужен Past Simple, как и в lost: missed. Has missed с yesterday не ставят.",
+     "en": "Yesterday is a finished time, so the past simple is needed, as in lost: missed. Has missed does not go with yesterday."
     },
     {
-     "text": "Dad always loses his phone and misses the morning train.",
+     "text": "Dad missed the morning train yesterday because he lost his phone.",
      "right": true,
      "tag": null,
-     "ru": "Телефон теряют — loses his phone; на электричку не успевают — misses the train. После Dad оба глагола с -s.",
-     "en": "A phone that goes missing takes lose: loses his phone. A train you do not catch takes miss: misses the train. After Dad, both verbs take -s."
+     "ru": "Телефон пропал — lost his phone; на электричку не успели — missed the train. Yesterday — законченное время, поэтому оба глагола в Past Simple.",
+     "en": "A phone that went missing takes lose: lost his phone. A train he did not catch takes miss: missed. Yesterday is a finished time, so both are past simple."
     }
    ],
    "translation_ru": null,
@@ -752,29 +752,29 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": false,
-   "sentence": "Our tester often ___ the 8:10 bus, so she joins the morning call from home.",
-   "full": "Our tester often misses the 8:10 bus, so she joins the morning call from home.",
+   "sentence": "Our tester ___ the 8:10 bus yesterday, so she joined the call from home.",
+   "full": "Our tester missed the 8:10 bus yesterday, so she joined the call from home.",
    "options": [
     {
-     "text": "loses",
+     "text": "lost",
      "right": false,
      "tag": "lose-for-miss",
-     "ru": "Здесь она не успевает на автобус, это miss: often misses the 8:10 bus. Lose the bus значило бы, что автобус был её и пропал.",
-     "en": "Here she does not catch the bus, and that is miss: often misses the 8:10 bus. Lose the bus would mean the bus was hers and went missing."
+     "ru": "Не успеть на автобус — miss: missed the 8:10 bus. Lost the bus звучит так, будто автобус куда-то пропал.",
+     "en": "Not catching a bus is miss: missed the 8:10 bus. Lost the bus sounds as if the bus went missing."
     },
     {
-     "text": "misses",
+     "text": "missed",
      "right": true,
      "tag": null,
-     "ru": "Не успевать на автобус — miss the bus. После our tester глагол в настоящем времени с -s: misses.",
-     "en": "Not catching a bus is miss the bus. After our tester, the present verb takes -s: misses."
+     "ru": "Не успеть на автобус — miss. Yesterday — законченное время, поэтому Past Simple: missed the 8:10 bus.",
+     "en": "Not catching a bus is miss. Yesterday is a finished time, so it is the past simple: missed the 8:10 bus."
     },
     {
-     "text": "miss",
+     "text": "has missed",
      "right": false,
-     "tag": "no-third-s",
-     "ru": "Our tester — один человек, и глагол в настоящем времени после него получает -s: often misses.",
-     "en": "Our tester is one person, so the present verb takes -s: often misses."
+     "tag": "pp-past-time",
+     "ru": "Yesterday — законченное время, поэтому нужен Past Simple: missed. Has missed с yesterday не ставят.",
+     "en": "Yesterday is a finished time, so the past simple is needed: missed. Has missed does not go with yesterday."
     }
    ],
    "translation_ru": null,
@@ -839,8 +839,8 @@
      "text": "In the end",
      "right": false,
      "tag": "in-the-end-for-finally",
-     "ru": "In the end — «в итоге, в конце концов», а не «в конце речи». Последнее «спасибо» в перечне начинают с finally.",
-     "en": "In the end means as a result, after all, not at the end of a speech. The last thank-you of a list starts with finally."
+     "ru": "In the end — «в итоге, в конце концов». Последнее «спасибо» в перечне начинают с finally.",
+     "en": "In the end means as a result, after all. The last thank-you of a list starts with finally."
     }
    ],
    "translation_ru": null,
@@ -852,28 +852,28 @@
    "interest": "general",
    "contrast": false,
    "sentence": "Did you get tickets for the concert?",
-   "full": "I tried, but in the end they sold out. Maybe there's a stream tonight, who knows.",
+   "full": "I tried for days, but they eventually sold out. Maybe a stream tonight, who knows.",
    "options": [
     {
-     "text": "I tried, but at last they sold out. Maybe there's a stream tonight, who knows.",
+     "text": "I tried for days, but at last they sold out. Maybe a stream tonight, who knows.",
      "right": false,
      "tag": "at-last-for-in-the-end",
-     "ru": "At last — «наконец-то», с облегчением о долгожданном. Раскупленных билетов никто не ждал, поэтому здесь in the end, «в итоге».",
-     "en": "At last shows relief that something you waited for has come. Nobody wanted the tickets to sell out, so here it is in the end."
+     "ru": "At last — «наконец-то», с облегчением о долгожданном. Раскупленных билетов никто не хотел: здесь eventually или in the end, «в итоге».",
+     "en": "At last shows relief that something you waited for has come. Nobody wanted the tickets to sell out, so here it is eventually or in the end."
     },
     {
-     "text": "I tried, but in the end they sold out. Maybe there's a stream tonight, who knows.",
+     "text": "I tried for days, but they eventually sold out. Maybe a stream tonight, who knows.",
      "right": true,
      "tag": null,
-     "ru": "Билеты раскупили — итог, которого не хотели: in the end, «в итоге». Будет ли трансляция, неизвестно, поэтому maybe, «может быть».",
-     "en": "Tickets selling out is a result nobody wanted: in the end. Nobody knows about the stream yet, so it is maybe."
+     "ru": "Билеты раскупили после долгих попыток: eventually — «в итоге, со временем», здесь верно. Трансляция под вопросом, поэтому maybe.",
+     "en": "The tickets sold out after days of trying: eventually means in the end, after some time, and fits. The stream is not sure, so it is maybe."
     },
     {
-     "text": "I tried, but in the end they sold out. Eventually there's a stream tonight, who knows.",
+     "text": "I tried for days, but they eventually sold out. Eventually a stream tonight, who knows.",
      "right": false,
      "tag": "eventually-for-maybe",
-     "ru": "Eventually — «в итоге, со временем», а не «возможно», как русское «эвентуально». Трансляция сегодня под вопросом: maybe.",
-     "en": "Eventually means in the end, after some time, not possibly like Russian «эвентуально». Tonight's stream is not sure, so it is maybe."
+     "ru": "Первое eventually верно: «в итоге». Второе должно значить «может быть», а это maybe: трансляция сегодня под вопросом.",
+     "en": "The first eventually is right: in the end. The second should mean perhaps, and that is maybe: tonight's stream is not sure."
     }
    ],
    "translation_ru": null,
@@ -932,7 +932,7 @@
      "right": false,
      "tag": "at-last-for-in-the-end",
      "ru": "At last — «наконец-то», о том, чего ждали с радостью. Закрытый магазин никто не ждал: in the end, «в итоге».",
-     "en": "At last is for something you were glad to see at the end of a wait. Nobody wanted a closed shop, so it is in the end."
+     "en": "At last is for something you were glad to see after a long wait. Nobody wanted a closed shop, so it is in the end."
     },
     {
      "text": "We rushed there, but in the end the shop was closed. The discount is still valid, though.",
@@ -951,28 +951,28 @@
    "interest": "interviews",
    "contrast": false,
    "sentence": "I have three questions. First, when do I start? Second, who will be my manager? ___, is there parking near the office?",
-   "full": "I have three questions. First, when do I start? Second, who will be my manager? Lastly, is there parking near the office?",
+   "full": "I have three questions. First, when do I start? Second, who will be my manager? Last of all, is there parking near the office?",
    "options": [
     {
      "text": "In the end",
      "right": false,
      "tag": "in-the-end-for-finally",
-     "ru": "In the end значит «в итоге, в конце концов». Последний вопрос в списке начинают с lastly или finally, «и последнее».",
-     "en": "In the end means as a result, after all. The last question of a list starts with lastly or finally."
+     "ru": "In the end значит «в итоге, в конце концов». Последний вопрос в списке начинают с last of all, lastly или finally, «и последнее».",
+     "en": "In the end means as a result, after all. The last question of a list starts with last of all, lastly or finally."
     },
     {
-     "text": "Lastly",
+     "text": "Last of all",
      "right": true,
      "tag": null,
-     "ru": "Последний пункт списка после First и Second начинают с lastly, «и последнее». Подошло бы и finally.",
-     "en": "The last point of a list, after First and Second, starts with lastly. Finally would fit here too."
+     "ru": "Последний пункт списка после First и Second можно начать с last of all, «и последнее». Подошли бы и lastly, finally.",
+     "en": "The last point of a list, after First and Second, can start with last of all. Lastly or finally would fit too."
     },
     {
      "text": "At last",
      "right": false,
      "tag": "at-last-for-finally",
-     "ru": "At last — «наконец-то!», о том, чего долго ждали. Последний вопрос списка с него не начинают: lastly.",
-     "en": "At last is for something that comes after a long wait. It does not start the last question of a list: use lastly."
+     "ru": "At last — «наконец-то!», о том, чего долго ждали. Последний вопрос списка с него не начинают, хотя в last of all тоже есть last.",
+     "en": "At last is for something that comes after a long wait. It does not start the last question of a list; last of all does."
     }
    ],
    "translation_ru": null,
@@ -983,29 +983,29 @@
    "kind": "pick_reply",
    "interest": "tech",
    "contrast": false,
-   "sentence": "You look tired. How did last night go?",
-   "full": "We worked all night, but in the end we couldn't fix the bug. Is the release still on?",
+   "sentence": "Why is the release late?",
+   "full": "Our test data wasn't up to date. We fixed it, but in the end we lost a whole day.",
    "options": [
     {
-     "text": "We worked all night, but in the end we couldn't fix the bug. Is the release still actual?",
+     "text": "Our test data wasn't actual. We fixed it, but in the end we lost a whole day.",
      "right": false,
      "tag": "actual-for-relevant",
-     "ru": "«Релиз ещё актуален?» спрашивает, будет ли он по плану: still on. Actual значит «настоящий, фактический», а не «актуальный».",
-     "en": "«Релиз ещё актуален?» asks if it will still happen as planned: still on. Actual means real, not «актуальный»."
+     "ru": "«Неактуальные данные» — устаревшие: not up to date. Actual значит «настоящий, фактический», а не «актуальный».",
+     "en": "«Неактуальные данные» are old data: not up to date. Actual means real, not «актуальный»."
     },
     {
-     "text": "We worked all night, but in the end we couldn't fix the bug. Is the release still on?",
+     "text": "Our test data wasn't up to date. We fixed it, but in the end we lost a whole day.",
      "right": true,
      "tag": null,
-     "ru": "Работали всю ночь, а баг остался — итог, которого не хотели: in the end. Still on — «ещё в силе», релиз по плану.",
-     "en": "Working all night and still having the bug is a result nobody wanted: in the end. Still on means it will still happen as planned."
+     "ru": "Данные, которые ещё верны, — up to date. Потерянный день — итог, которого не хотели: in the end, «в итоге».",
+     "en": "Data that is still correct is up to date. A lost day is a result nobody wanted: in the end."
     },
     {
-     "text": "We worked all night, but at last we couldn't fix the bug. Is the release still on?",
+     "text": "Our test data wasn't up to date. We fixed it, but at last we lost a whole day.",
      "right": false,
      "tag": "at-last-for-in-the-end",
-     "ru": "At last показывает облегчение: наконец случилось то, чего ждали. А неисправленный баг никому не нужен: in the end.",
-     "en": "At last shows relief that something you wanted has come. Nobody wanted the bug to stay, so it is in the end."
+     "ru": "At last показывает облегчение: наконец случилось то, чего ждали. Потерянный день никому не нужен: in the end.",
+     "en": "At last shows relief that something you wanted has come. Nobody wanted to lose a day, so it is in the end."
     }
    ],
    "translation_ru": null,
@@ -1016,7 +1016,7 @@
    "kind": "pick_sentence",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Как сказать: «Мой номер актуальный? Может быть, перенесу приём в пятницу, пока не знаю»?",
+   "sentence": "Как сказать: «Мой номер у вас актуальный? Может быть, перенесу приём в пятницу, пока не знаю»?",
    "full": "Is my number up to date? Maybe I'll move Friday's appointment, I don't know yet.",
    "options": [
     {
@@ -1049,25 +1049,25 @@
    "kind": "pick_reply",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Are you on the night shift this Sunday?",
-   "full": "I tried to swap, but in the end nobody could. Maybe I'm off on Monday, not sure.",
+   "sentence": "When are you off this week? Let's have lunch away from the ward!",
+   "full": "Maybe Monday, I don't know yet. I tried to swap Sunday, but in the end nobody could.",
    "options": [
     {
-     "text": "I tried to swap, but in the end nobody could. Maybe I'm off on Monday, not sure.",
+     "text": "Maybe Monday, I don't know yet. I tried to swap Sunday, but in the end nobody could.",
      "right": true,
      "tag": null,
-     "ru": "Поменяться сменой не вышло — итог, которого не хотели: in the end. Maybe — «может быть»: про понедельник ещё неизвестно.",
-     "en": "Not finding anyone to swap with is a result nobody wanted: in the end. Maybe means possibly: Monday is not sure yet."
+     "ru": "Maybe — «может быть»: про понедельник ещё неизвестно. Поменяться сменой не вышло — итог, которого не хотели: in the end.",
+     "en": "Maybe means possibly: Monday is not sure yet. Not finding anyone to swap with is a result nobody wanted: in the end."
     },
     {
-     "text": "I tried to swap, but in the end nobody could. Eventually I'm off on Monday, not sure.",
+     "text": "Eventually Monday, I don't know yet. I tried to swap Sunday, but in the end nobody could.",
      "right": false,
      "tag": "eventually-for-maybe",
      "ru": "Eventually значит «в итоге, со временем», а не «возможно». Выходной в понедельник под вопросом: maybe.",
      "en": "Eventually means in the end, after some time, not possibly. A day off on Monday is not sure, so it is maybe."
     },
     {
-     "text": "I tried to swap, but at last nobody could. Maybe I'm off on Monday, not sure.",
+     "text": "Maybe Monday, I don't know yet. I tried to swap Sunday, but at last nobody could.",
      "right": false,
      "tag": "at-last-for-in-the-end",
      "ru": "At last — о долгожданном, с облегчением. Что поменяться не с кем, никто не хотел: здесь in the end, «в итоге».",
@@ -1096,7 +1096,7 @@
      "text": "In the end",
      "right": false,
      "tag": "in-the-end-for-finally",
-     "ru": "In the end — «в итоге, в конце концов». Последний совет после first и then начинают с finally, а не с «в конце».",
+     "ru": "In the end — «в итоге, в конце концов». Последний совет после first и then начинают с finally.",
      "en": "In the end means as a result, after all. The last tip after first and then starts with finally."
     },
     {
@@ -1116,24 +1116,24 @@
    "interest": "chatting",
    "contrast": false,
    "sentence": "How was the escape room? Did you actually get out?",
-   "full": "So close, but in the end we didn't! Maybe we'll try again on Friday, not sure yet.",
+   "full": "So close, but in the end we didn't! Maybe again on Friday, it depends on Lena.",
    "options": [
     {
-     "text": "So close, but in the end we didn't! Maybe we'll try again on Friday, not sure yet.",
+     "text": "So close, but in the end we didn't! Maybe again on Friday, it depends on Lena.",
      "right": true,
      "tag": null,
      "ru": "Не выбрались, хотя были близко, — итог, которого не хотели: in the end. Maybe — «может быть»: пятница ещё под вопросом.",
      "en": "Not getting out after coming so close is a result nobody wanted: in the end. Maybe means possibly: Friday is not sure yet."
     },
     {
-     "text": "So close, but at last we didn't! Maybe we'll try again on Friday, not sure yet.",
+     "text": "So close, but at last we didn't! Maybe again on Friday, it depends on Lena.",
      "right": false,
      "tag": "at-last-for-in-the-end",
      "ru": "At last говорит о радости: наконец случилось долгожданное. А не выбраться никто не хотел, поэтому in the end, «в итоге».",
      "en": "At last tells of joy that something long awaited has come. Nobody wanted to stay locked in, so it is in the end."
     },
     {
-     "text": "So close, but in the end we didn't! Eventually we'll try again on Friday, not sure yet.",
+     "text": "So close, but in the end we didn't! Eventually again on Friday, it depends on Lena.",
      "right": false,
      "tag": "eventually-for-maybe",
      "ru": "Eventually — «в итоге», не «возможно», хотя русское «эвентуально» значит именно «возможно». Про пятницу не решено: maybe.",
@@ -1182,35 +1182,35 @@
    "interest": "general",
    "contrast": false,
    "sentence": "What documents do I need for the visa?",
-   "full": "First, your passport. Then the form. Finally, a bank statement that's up to date.",
+   "full": "First, your actual passport. Then a photo. Finally, a bank statement that's up to date.",
    "options": [
     {
-     "text": "First, your passport. Then the form. In the end, a bank statement that's up to date.",
+     "text": "First, your actual passport. Then a photo. In the end, a bank statement that's up to date.",
      "right": false,
      "tag": "in-the-end-for-finally",
      "ru": "In the end — «в итоге, в конце концов». Последний пункт перечня после First и Then начинают с finally.",
      "en": "In the end means as a result, after all. The last point of a list, after First and Then, starts with finally."
     },
     {
-     "text": "First, your passport. Then the form. Finally, a bank statement that's actual.",
+     "text": "First, your actual passport. Then a photo. Finally, a bank statement that's actual.",
      "right": false,
      "tag": "actual-for-relevant",
-     "ru": "Actual — «настоящий, фактический». «Актуальная выписка», то есть свежая и верная, — up to date.",
-     "en": "Actual means real. A bank statement that is recent and still correct is up to date."
+     "ru": "В your actual passport actual верно: «настоящий», не копия. Но «актуальная выписка», свежая и верная, — up to date.",
+     "en": "In your actual passport, actual is right: the real one, not a copy. But a recent, still correct bank statement is up to date."
     },
     {
-     "text": "First, your passport. Then the form. At last, a bank statement that's up to date.",
+     "text": "First, your actual passport. Then a photo. At last, a bank statement that's up to date.",
      "right": false,
      "tag": "at-last-for-finally",
      "ru": "At last — «наконец-то!», о долгожданном. Последний пункт перечня с него не начинают: finally.",
      "en": "At last is for something that has come after a long wait. It does not start the last point of a list: finally."
     },
     {
-     "text": "First, your passport. Then the form. Finally, a bank statement that's up to date.",
+     "text": "First, your actual passport. Then a photo. Finally, a bank statement that's up to date.",
      "right": true,
      "tag": null,
-     "ru": "Последний пункт перечня после First и Then — finally. Свежая выписка, которая ещё верна, — up to date: actual значит «настоящий».",
-     "en": "The last point of a list, after First and Then, takes finally. A statement that is still correct is up to date: actual means real."
+     "ru": "Your actual passport — «настоящий паспорт», не копия: actual здесь верно. Последний пункт — finally. Свежая верная выписка — up to date.",
+     "en": "Your actual passport, the real one and not a copy, is right. The last point takes finally. A statement that is still correct is up to date."
     }
    ],
    "translation_ru": null,
@@ -1255,57 +1255,57 @@
    "interest": "marvel_rivals",
    "contrast": true,
    "sentence": "At last you're online! How did your last match go?",
-   "full": "We held the point, but in the end they took it. Maybe again tonight, I'm not sure.",
+   "full": "We were way ahead, but in the end we lost. Maybe a rematch tonight, not sure.",
    "options": [
     {
-     "text": "We held the point, but in the end they took it. Eventually again tonight, I'm not sure.",
+     "text": "We were way ahead, but in the end we lost. Eventually a rematch tonight, not sure.",
      "right": false,
      "tag": "eventually-for-maybe",
-     "ru": "Eventually — «в итоге, со временем», а не «может быть». Сыграют ли сегодня, ещё неизвестно: maybe.",
-     "en": "Eventually means in the end, not perhaps. Nobody knows yet if they will play tonight, so it is maybe."
+     "ru": "Eventually — «в итоге, со временем», а не «может быть». Будет ли реванш сегодня, ещё неизвестно: maybe.",
+     "en": "Eventually means in the end, not perhaps. Nobody knows yet if there will be a rematch tonight, so it is maybe."
     },
     {
-     "text": "We held the point, but at last they took it. Maybe again tonight, I'm not sure.",
+     "text": "We were way ahead, but at last we lost. Maybe a rematch tonight, not sure.",
      "right": false,
      "tag": "at-last-for-in-the-end",
-     "ru": "At last верно в вопросе: друга ждали и рады ему. Но потерю точки никто не ждал: здесь in the end, «в итоге».",
-     "en": "At last fits the remark: they were glad the friend came. Nobody wanted to lose the point, so here it is in the end."
+     "ru": "At last верно в вопросе: друга ждали и рады ему. Но проигрыша никто не ждал и не хотел: здесь in the end, «в итоге».",
+     "en": "At last fits the remark: they were glad the friend came. Nobody wanted to lose, so here it is in the end."
     },
     {
-     "text": "We held the point, but in the end they took it. Maybe again tonight, I'm not sure.",
+     "text": "We were way ahead, but in the end we lost. Maybe a rematch tonight, not sure.",
      "right": true,
      "tag": null,
-     "ru": "At last в вопросе верно: друга ждали. Потерянная точка — итог, которого не хотели: in the end. Maybe: игра сегодня под вопросом.",
-     "en": "At last in the remark is right: they waited for the friend. Losing the point is a result nobody wanted: in the end. Tonight is not sure: maybe."
+     "ru": "At last в вопросе верно: друга ждали. Проигрыш после такого перевеса — итог, которого не хотели: in the end. Реванш сегодня под вопросом: maybe.",
+     "en": "At last in the remark is right: they waited for the friend. Losing after being way ahead is a result nobody wanted: in the end. A rematch tonight is not sure: maybe."
     }
    ],
    "translation_ru": null,
-   "gloss": "point — зона на карте, которую надо удерживать"
+   "gloss": null
   },
   {
    "theme": "b2-actually-eventually",
    "kind": "pick_sentence",
    "interest": "lol",
    "contrast": false,
-   "sentence": "Как сказать: «Может, сегодня вечером, посмотрим. Вчера мы забрали всех драконов, но в итоге проиграли»?",
-   "full": "Maybe tonight, we'll see. Yesterday we took every dragon, but in the end we lost.",
+   "sentence": "Как сказать: «Мы забрали всех драконов, но в итоге проиграли. Может, ещё раз сегодня вечером, посмотрим»?",
+   "full": "We took every dragon, but in the end we lost. Maybe again tonight, we'll see.",
    "options": [
     {
-     "text": "Maybe tonight, we'll see. Yesterday we took every dragon, but at last we lost.",
+     "text": "We took every dragon, but at last we lost. Maybe again tonight, we'll see.",
      "right": false,
      "tag": "at-last-for-in-the-end",
      "ru": "At last — «наконец-то», когда пришло долгожданное. Проигрыш никто не ждал, поэтому здесь in the end, «в итоге».",
      "en": "At last is for something long awaited that has come. Nobody wanted to lose, so here it is in the end."
     },
     {
-     "text": "Maybe tonight, we'll see. Yesterday we took every dragon, but in the end we lost.",
+     "text": "We took every dragon, but in the end we lost. Maybe again tonight, we'll see.",
      "right": true,
      "tag": null,
-     "ru": "Maybe — «может быть»: про вечер ещё неизвестно. Проигрыш после такой игры — итог, которого не хотели: in the end.",
-     "en": "Maybe means possibly: tonight is not sure yet. Losing after such a game is a result nobody wanted: in the end."
+     "ru": "Проигрыш после такой игры — итог, которого не хотели: in the end. Maybe — «может быть»: про вечер ещё неизвестно.",
+     "en": "Losing after such a game is a result nobody wanted: in the end. Maybe means possibly: tonight is not sure yet."
     },
     {
-     "text": "Eventually tonight, we'll see. Yesterday we took every dragon, but in the end we lost.",
+     "text": "We took every dragon, but in the end we lost. Eventually again tonight, we'll see.",
      "right": false,
      "tag": "eventually-for-maybe",
      "ru": "Русское «эвентуально» значит «возможно», а eventually — «в итоге, со временем». Сегодняшняя игра под вопросом: maybe.",
@@ -1334,7 +1334,7 @@
      "text": "In the end",
      "right": false,
      "tag": "in-the-end-for-finally",
-     "ru": "In the end — «в итоге, в конце концов». Последний совет после First и Second начинают с lastly, а не с «в конце».",
+     "ru": "In the end — «в итоге, в конце концов». Последний совет после First и Second начинают с lastly.",
      "en": "In the end means as a result, after all. The last tip after First and Second starts with lastly."
     },
     {
@@ -1353,29 +1353,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Эта тема всё ещё очень актуальна. Может быть, напишу о ней сегодня вечером, посмотрим»?",
-   "full": "This topic is still very relevant. Maybe I'll write about it tonight, we'll see.",
+   "sentence": "Как сказать: «Эта тема в итоге стала актуальной. Может быть, напишу о ней сегодня вечером, посмотрим»?",
+   "full": "This topic eventually became relevant. Maybe I'll write about it tonight, we'll see.",
    "options": [
     {
-     "text": "This topic is still very relevant. Eventually I'll write about it tonight, we'll see.",
+     "text": "This topic eventually became relevant. Eventually I'll write about it tonight, we'll see.",
      "right": false,
      "tag": "eventually-for-maybe",
-     "ru": "Eventually значит «в итоге, со временем», а не «возможно». Статья сегодня под вопросом («посмотрим»): maybe.",
-     "en": "Eventually means in the end, after some time, not possibly. Writing tonight is not sure (we'll see), so it is maybe."
+     "ru": "Первое eventually верно: «в итоге стала». Второе должно значить «может быть»: статья сегодня под вопросом, это maybe.",
+     "en": "The first eventually is right: in the end it became. The second should mean perhaps: writing tonight is not sure, so it is maybe."
     },
     {
-     "text": "This topic is still very relevant. Maybe I'll write about it tonight, we'll see.",
+     "text": "This topic eventually became relevant. Maybe I'll write about it tonight, we'll see.",
      "right": true,
      "tag": null,
-     "ru": "Тема, важная сейчас, — relevant: actual значит «настоящий». Maybe — «может быть»: «посмотрим», ещё не решено.",
-     "en": "A topic that matters now is relevant; actual means real. Maybe means possibly: we'll see, it is not decided."
+     "ru": "Eventually became — «в итоге стала»: тут eventually верно. Тема, важная сейчас, — relevant. Maybe — «может быть»: «посмотрим».",
+     "en": "Eventually became means it became in the end: right here. A topic that matters now is relevant. Maybe means possibly: we'll see."
     },
     {
-     "text": "This topic is still very actual. Maybe I'll write about it tonight, we'll see.",
+     "text": "This topic eventually became actual. Maybe I'll write about it tonight, we'll see.",
      "right": false,
      "tag": "actual-for-relevant",
-     "ru": "«Актуальная тема» — relevant, «важная сейчас». Actual значит «настоящий, фактический»: это ложный друг.",
-     "en": "«Актуальная тема» is a relevant topic, one that matters now. Actual means real: it is a false friend."
+     "ru": "Eventually здесь верно, а «актуальная тема» — relevant, «важная сейчас». Actual значит «настоящий, фактический»: это ложный друг.",
+     "en": "Eventually is right here, but «актуальная тема» is a relevant topic, one that matters now. Actual means real: a false friend."
     }
    ],
    "translation_ru": null,
@@ -1420,28 +1420,28 @@
    "interest": "general",
    "contrast": false,
    "sentence": "How's the pitch looking?",
-   "full": "We cleared snow all morning, but in the end there was too much. Is the match still on?",
+   "full": "We cleared snow all morning, but eventually there was too much. Is the match still on?",
    "options": [
     {
-     "text": "We cleared snow all morning, but in the end there was too much. Is the match still actual?",
+     "text": "We cleared snow all morning, but eventually there was too much. Is the match still actual?",
      "right": false,
      "tag": "actual-for-relevant",
-     "ru": "«Матч ещё актуален?» спрашивает, будет ли он: still on. Actual — «настоящий, фактический», а не «актуальный».",
-     "en": "«Матч ещё актуален?» asks if it will still happen: still on. Actual means real, not «актуальный»."
+     "ru": "Eventually здесь верно: «в итоге». А «матч ещё актуален?» спрашивает, будет ли он: still on. Actual — «настоящий, фактический».",
+     "en": "Eventually is right here: in the end. But «матч ещё актуален?» asks if it will still happen: still on. Actual means real."
     },
     {
      "text": "We cleared snow all morning, but at last there was too much. Is the match still on?",
      "right": false,
      "tag": "at-last-for-in-the-end",
-     "ru": "At last — «наконец-то», о долгожданном. Слишком много снега никто не хотел: здесь in the end, «в итоге».",
-     "en": "At last marks something you waited for and wanted. Nobody wanted too much snow, so here it is in the end."
+     "ru": "At last — «наконец-то», о долгожданном. Слишком много снега никто не хотел: здесь eventually или in the end, «в итоге».",
+     "en": "At last marks something you waited for and wanted. Nobody wanted too much snow, so here it is eventually or in the end."
     },
     {
-     "text": "We cleared snow all morning, but in the end there was too much. Is the match still on?",
+     "text": "We cleared snow all morning, but eventually there was too much. Is the match still on?",
      "right": true,
      "tag": null,
-     "ru": "Чистили всё утро, а снега всё равно много — итог, которого не хотели: in the end. Still on — «ещё в силе».",
-     "en": "Clearing all morning and still too much snow is a result nobody wanted: in the end. Still on means it will still happen."
+     "ru": "Снег шёл всё утро, и в итоге его стало слишком много: eventually, «в итоге, со временем», верно. Still on — «ещё в силе».",
+     "en": "After a whole morning of snow, there was in the end too much: eventually fits. Still on means it will still happen."
     }
    ],
    "translation_ru": null,
@@ -1453,28 +1453,28 @@
    "interest": "overwatch",
    "contrast": false,
    "sentence": "Advice for new tank players: first, stay in front. Then protect your healers. ___, use voice chat!",
-   "full": "Advice for new tank players: first, stay in front. Then protect your healers. Finally, use voice chat!",
+   "full": "Advice for new tank players: first, stay in front. Then protect your healers. Last of all, use voice chat!",
    "options": [
     {
-     "text": "Finally",
+     "text": "Last of all",
      "right": true,
      "tag": null,
-     "ru": "Последний совет после first и then начинают с finally, «и наконец». Подошло бы и lastly.",
-     "en": "The last piece of advice, after first and then, starts with finally. Lastly would fit here too."
+     "ru": "Последний совет после first и then можно начать с last of all, «и последнее». Подошли бы и finally, lastly.",
+     "en": "The last piece of advice, after first and then, can start with last of all. Finally or lastly would fit too."
     },
     {
      "text": "In the end",
      "right": false,
      "tag": "in-the-end-for-finally",
-     "ru": "In the end значит «в итоге, в конце концов». Последний совет в перечне начинают с finally.",
-     "en": "In the end means as a result, after all. The last piece of advice in a list starts with finally."
+     "ru": "In the end значит «в итоге, в конце концов». Последний совет в перечне начинают с last of all или finally.",
+     "en": "In the end means as a result, after all. The last piece of advice in a list starts with last of all or finally."
     },
     {
      "text": "At last",
      "right": false,
      "tag": "at-last-for-finally",
-     "ru": "At last — «наконец-то!», после долгого ожидания. Последний совет с него не начинают: нужно finally.",
-     "en": "At last is for the end of a long wait. The last piece of advice does not start with it: use finally."
+     "ru": "At last — «наконец-то!», после долгого ожидания. Последний совет с него не начинают: last of all.",
+     "en": "At last is for the end of a long wait. The last piece of advice does not start with it: last of all."
     }
    ],
    "translation_ru": null,
@@ -1486,24 +1486,24 @@
    "interest": "general",
    "contrast": true,
    "sentence": "So did you eventually pass your driving test?",
-   "full": "I drove well, but in the end I hit a cone. Maybe again on Monday, I'm not sure.",
+   "full": "The actual test went fine, but in the end I hit a cone. Maybe Monday, not sure.",
    "options": [
     {
-     "text": "I drove well, but in the end I hit a cone. Eventually again on Monday, I'm not sure.",
+     "text": "The actual test went fine, but in the end I hit a cone. Eventually Monday, not sure.",
      "right": false,
      "tag": "eventually-for-maybe",
-     "ru": "В вопросе eventually верно: «в итоге». Но здесь нужно «может быть»: пересдача в понедельник под вопросом, это maybe.",
+     "ru": "В вопросе eventually верно: «в итоге». Но здесь нужно «может быть»: понедельник под вопросом, это maybe.",
      "en": "In the remark, eventually is right: in the end. Here the meaning is perhaps, since Monday is not sure: maybe."
     },
     {
-     "text": "I drove well, but in the end I hit a cone. Maybe again on Monday, I'm not sure.",
+     "text": "The actual test went fine, but in the end I hit a cone. Maybe Monday, not sure.",
      "right": true,
      "tag": null,
-     "ru": "Eventually в вопросе — «в итоге». Задетый конус — итог, которого не хотели: in the end. Пересдача под вопросом: maybe.",
-     "en": "Eventually in the remark means in the end. Hitting a cone is a result nobody wanted: in the end. The next try is not sure: maybe."
+     "ru": "The actual test — «сам экзамен», actual («настоящий») верно. Задетый конус — итог, которого не хотели: in the end. Понедельник под вопросом: maybe.",
+     "en": "Actual means real here: the actual test, the test itself. Hitting a cone is a result nobody wanted: in the end. Monday is not sure: maybe."
     },
     {
-     "text": "I drove well, but at last I hit a cone. Maybe again on Monday, I'm not sure.",
+     "text": "The actual test went fine, but at last I hit a cone. Maybe Monday, not sure.",
      "right": false,
      "tag": "at-last-for-in-the-end",
      "ru": "At last — «наконец-то», о том, чего ждали с радостью. Задеть конус никто не хотел: in the end, «в итоге».",
@@ -1518,29 +1518,29 @@
    "kind": "pick_sentence",
    "interest": "general",
    "contrast": false,
-   "sentence": "Как сказать: «Список на субботу актуальный, но, может быть, придёт Кирилл, он ещё не уверен»?",
-   "full": "The list for Saturday is up to date, but maybe Kirill will come, he isn't sure yet.",
+   "sentence": "Как сказать: «Список на субботу актуальный, но, может быть, придёт ещё Кирилл, я пока не знаю»?",
+   "full": "The Saturday list is up to date, but maybe Kirill will come too, I don't know yet.",
    "options": [
     {
-     "text": "The list for Saturday is actual, but maybe Kirill will come, he isn't sure yet.",
+     "text": "The Saturday list is actual, but maybe Kirill will come too, I don't know yet.",
      "right": false,
      "tag": "actual-for-relevant",
      "ru": "Actual — «настоящий, фактический», с «актуальным» его путают из-за вида. Список, который ещё верен, — up to date.",
      "en": "Actual means real; it is mixed up with «актуальный» because they look alike. A list that is still correct is up to date."
     },
     {
-     "text": "The list for Saturday is up to date, but eventually Kirill will come, he isn't sure yet.",
+     "text": "The Saturday list is up to date, but eventually Kirill will come too, I don't know yet.",
      "right": false,
      "tag": "eventually-for-maybe",
-     "ru": "Eventually — «в итоге, со временем». Кирилл ещё не уверен насчёт субботы, значит, «может быть»: maybe.",
-     "en": "Eventually means in the end, after some time. Kirill is not sure about Saturday, so the word is maybe."
+     "ru": "Eventually — «в итоге, со временем». Придёт ли Кирилл в субботу, я ещё не знаю, значит, «может быть»: maybe.",
+     "en": "Eventually means in the end, after some time. I don't know yet if Kirill will come on Saturday, so the word is maybe."
     },
     {
-     "text": "The list for Saturday is up to date, but maybe Kirill will come, he isn't sure yet.",
+     "text": "The Saturday list is up to date, but maybe Kirill will come too, I don't know yet.",
      "right": true,
      "tag": null,
-     "ru": "Список, который ещё верен, — up to date. Кирилл ещё не уверен, поэтому maybe, «может быть».",
-     "en": "A list that is still correct is up to date. Kirill is not sure yet, so it is maybe."
+     "ru": "Список, который ещё верен, — up to date. Придёт ли Кирилл, пока неизвестно, поэтому maybe, «может быть».",
+     "en": "A list that is still correct is up to date. Nobody knows yet if Kirill will come, so it is maybe."
     }
    ],
    "translation_ru": null,
@@ -1552,24 +1552,24 @@
    "interest": "general",
    "contrast": false,
    "sentence": "What happened to your hair?",
-   "full": "I cut it myself, but in the end it looked awful. Maybe a barber tomorrow, not sure.",
+   "full": "I cut it myself, but in the end it looked awful. Maybe a barber tomorrow, or not.",
    "options": [
     {
-     "text": "I cut it myself, but in the end it looked awful. Maybe a barber tomorrow, not sure.",
+     "text": "I cut it myself, but in the end it looked awful. Maybe a barber tomorrow, or not.",
      "right": true,
      "tag": null,
      "ru": "Стриглись сами, а вышло ужасно — итог, которого не хотели: in the end. Maybe — «может быть»: про завтра ещё не решено.",
      "en": "Cutting it yourself and getting an awful look is a result nobody wanted: in the end. Maybe means possibly: tomorrow is not sure."
     },
     {
-     "text": "I cut it myself, but at last it looked awful. Maybe a barber tomorrow, not sure.",
+     "text": "I cut it myself, but at last it looked awful. Maybe a barber tomorrow, or not.",
      "right": false,
      "tag": "at-last-for-in-the-end",
      "ru": "At last — «наконец-то», с облегчением. Ужасной причёски никто не ждал и не хотел: in the end, «в итоге».",
      "en": "At last shows relief. Nobody waited for or wanted an awful haircut, so it is in the end."
     },
     {
-     "text": "I cut it myself, but in the end it looked awful. Eventually a barber tomorrow, not sure.",
+     "text": "I cut it myself, but in the end it looked awful. Eventually a barber tomorrow, or not.",
      "right": false,
      "tag": "eventually-for-maybe",
      "ru": "Eventually не значит «возможно», хотя похоже на «эвентуально»: это «в итоге, со временем». Про барбера завтра не решено: maybe.",
@@ -1584,36 +1584,36 @@
    "kind": "pick_sentence",
    "interest": "interviews",
    "contrast": false,
-   "sentence": "Как сказать: «Сначала почитай о компании. Потом потренируйся. И наконец, проверь, что резюме актуальное»?",
-   "full": "First, read about the company. Then practise. Finally, check your CV is up to date.",
+   "sentence": "Как сказать: «Сначала узнай, в чём на самом деле состоит работа. Потом потренируйся. И наконец, проверь, что резюме актуальное»?",
+   "full": "First, learn about the actual job. Then practise. Finally, check your CV is up to date.",
    "options": [
     {
-     "text": "First, read about the company. Then practise. Finally, check your CV is up to date.",
+     "text": "First, learn about the actual job. Then practise. Finally, check your CV is up to date.",
      "right": true,
      "tag": null,
-     "ru": "Последний совет после First и Then — finally. Резюме, в котором всё верно на сегодня, — up to date: actual значит «настоящий».",
-     "en": "The last tip, after First and Then, takes finally. A CV that is correct today is up to date: actual means real."
+     "ru": "The actual job — «работа, какая она на самом деле»: actual здесь верно. Последний совет — finally. Резюме, верное на сегодня, — up to date.",
+     "en": "The actual job, what the work really is, is right. The last tip takes finally. A CV that is correct today is up to date."
     },
     {
-     "text": "First, read about the company. Then practise. At last, check your CV is up to date.",
+     "text": "First, learn about the actual job. Then practise. At last, check your CV is up to date.",
      "right": false,
      "tag": "at-last-for-finally",
      "ru": "At last — «наконец-то!», о долгожданном. Последний совет в перечне с него не начинают: finally.",
      "en": "At last is for something long awaited. The last tip of a list does not start with it: finally."
     },
     {
-     "text": "First, read about the company. Then practise. Finally, check your CV is actual.",
+     "text": "First, learn about the actual job. Then practise. Finally, check your CV is actual.",
      "right": false,
      "tag": "actual-for-relevant",
-     "ru": "«Актуальное резюме» — up to date: в нём всё верно на сегодня. Actual значит «настоящий, фактический».",
-     "en": "«Актуальное резюме» is a CV that is up to date, correct today. Actual means real."
+     "ru": "В the actual job actual верно: «настоящая». Но «актуальное резюме», верное на сегодня, — up to date.",
+     "en": "In the actual job, actual is right: real. But a CV that is correct today is up to date."
     },
     {
-     "text": "First, read about the company. Then practise. In the end, check your CV is up to date.",
+     "text": "First, learn about the actual job. Then practise. In the end, check your CV is up to date.",
      "right": false,
      "tag": "in-the-end-for-finally",
-     "ru": "In the end — «в итоге, в конце концов», а не «в конце». Последний совет перечня начинают с finally.",
-     "en": "In the end means as a result, after all, not at the end. The last tip of a list starts with finally."
+     "ru": "In the end — «в итоге, в конце концов». Последний совет перечня начинают с finally.",
+     "en": "In the end means as a result, after all. The last tip of a list starts with finally."
     }
    ],
    "translation_ru": null,
