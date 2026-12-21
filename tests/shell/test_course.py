@@ -378,6 +378,8 @@ def test_the_command_lists_every_theme_in_map_order_marked_live_or_not():
     assert lines[0].split()[:4] == ["a0-to-be", "A0", "1", "live"]
     assert lines[1].split()[:4] == ["a0-pronouns-it", "A0", "2", "live"]  # gone live with its first stock
     assert lines[154].split()[:4] == ["b1-negative-prefixes", "B1", "155", "live"]  # the last new theme of B1
+    assert lines[201].split()[:4] == ["b2-adjective-suffixes", "B2", "202", "live"]  # the last new theme of B2
+    assert set(marks.values()) == {"live"}  # every theme of the pack has its stock
 
 
 def test_the_pack_data_is_read_relative_to_the_module():

@@ -707,6 +707,13 @@ GONE_LIVE: tuple[str, ...] = (
     "b2-would-you-mind",
     "b2-adjective-noun-collocations",
     "b2-verb-noun-collocations",
+    "b2-confusable-verbs",
+    "b2-actually-eventually",
+    "b2-hard-hardly",
+    "b2-except-besides",
+    "b2-in-time-on-time",
+    "b2-noun-suffixes",
+    "b2-adjective-suffixes",
 )
 
 
