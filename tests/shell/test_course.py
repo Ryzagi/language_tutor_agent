@@ -381,7 +381,8 @@ def test_the_command_lists_every_theme_in_map_order_marked_live_or_not():
     assert lines[201].split()[:4] == ["b2-adjective-suffixes", "B2", "202", "live"]  # the last new theme of B2
     assert lines[203].split()[:4] == ["c1-only-inversion", "C1", "204", "live"]  # the first new theme of C1
     assert lines[224].split()[:4] == ["c1-prepositional-phrases", "C1", "225", "live"]  # the last new theme of C1
-    assert lines[226].split()[:4] == ["c2-were-to", "C2", "227", "not-live"]  # the first new theme of C2
+    assert lines[226].split()[:4] == ["c2-were-to", "C2", "227", "live"]  # the first new theme of C2
+    assert lines[228].split()[:4] == ["c2-inversion-so-such", "C2", "229", "not-live"]  # a C2 theme with no stock yet
 
 
 def test_the_pack_data_is_read_relative_to_the_module():

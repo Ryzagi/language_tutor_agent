@@ -739,6 +739,9 @@ GONE_LIVE: tuple[str, ...] = (
     "c2-nominal-relative",
     "c2-pseudo-cleft",
     "c2-hedging",
+    "c2-were-to",
+    "c2-fronting-concession",
+    "c2-articles-proper-names",
 )
 
 
