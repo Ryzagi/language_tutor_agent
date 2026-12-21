@@ -217,8 +217,8 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "___ of a sunny day that they left their raincoats at the hotel.",
-   "full": "So sure were they of a sunny day that they left their raincoats at the hotel.",
+   "sentence": "___ of fine weather that they left their raincoats at the hotel.",
+   "full": "So sure were they of fine weather that they left their raincoats at the hotel.",
    "options": [
     {
      "text": "So were they sure",
@@ -291,7 +291,7 @@
      "right": true,
      "tag": null,
      "ru": "После So rarely в начале с обычным глаголом нужен did: did he smile. Smile — в начальной форме, прошлое показывает did.",
-     "en": "After So rarely at the start, an ordinary verb needs did: did he smile. Smile is in the base form, as did shows the past."
+     "en": "After So rarely at the start, an ordinary verb needs did: did he smile. Smile stays in the base form, because did already shows the past."
     },
     {
      "text": "smiled he",
@@ -419,11 +419,11 @@
    "full": "So quietly did she walk down the corridor that nobody heard her.",
    "options": [
     {
-     "text": "So quietly she walked down the corridor that nobody heard her.",
+     "text": "So quietly she did walk down the corridor that nobody heard her.",
      "right": false,
      "tag": "no-inversion",
-     "ru": "После So quietly в начале нужен порядок как в вопросе: did she walk. She walked — порядок утверждения.",
-     "en": "After So quietly at the start, the order is a question's: did she walk. She walked is statement order."
+     "ru": "She did walk — порядок утверждения: did стоит после she. После So quietly в начале did встаёт перед подлежащим: did she walk.",
+     "en": "She did walk keeps statement order, with did after she. After So quietly at the start, did goes before the subject: did she walk."
     },
     {
      "text": "So quietly walked she down the corridor that nobody heard her.",
@@ -466,11 +466,11 @@
      "en": "So quickly opens the sentence and grow is an ordinary verb, so: did the town grow, with grow in the base form."
     },
     {
-     "text": "So quickly the town grew that its population doubled in ten years.",
+     "text": "So quickly the town did grow that its population doubled in ten years.",
      "right": false,
      "tag": "no-inversion",
-     "ru": "So quickly the town grew — порядок утверждения. После So quickly в начале did встаёт перед подлежащим: did the town grow.",
-     "en": "So quickly the town grew keeps statement order. After So quickly at the start, did goes before the subject: did the town grow."
+     "ru": "The town did grow — порядок утверждения. После So quickly в начале did стоит перед подлежащим: did the town grow.",
+     "en": "The town did grow keeps statement order. After So quickly at the start, did stands before the subject: did the town grow."
     },
     {
      "text": "So quickly did the town grew that its population doubled in ten years.",
@@ -645,11 +645,11 @@
      "en": "So confidently comes first and play is an ordinary verb, so: did they play, with play in the base form."
     },
     {
-     "text": "So confidently they played in the first game that their rivals surrendered early.",
+     "text": "So confidently they did play in the first game that their rivals surrendered early.",
      "right": false,
      "tag": "no-inversion",
-     "ru": "They played — порядок утверждения. После So confidently в начале перед they нужен did: did they play.",
-     "en": "They played is statement order. After So confidently at the start, did goes before they: did they play."
+     "ru": "Did здесь есть, но стоит после they, как в утверждении. После So confidently в начале нужен порядок вопроса: did they play.",
+     "en": "Did is there, but after they, as in a statement. After So confidently at the start, the order is a question's: did they play."
     },
     {
      "text": "So confidently played they in the first game that their rivals surrendered early.",
@@ -711,11 +711,11 @@
    "full": "So well did they heal that we lost only one fight all evening.",
    "options": [
     {
-     "text": "So well they healed that we lost only one fight all evening.",
+     "text": "So well they did heal that we lost only one fight all evening.",
      "right": false,
      "tag": "no-inversion",
-     "ru": "They healed — порядок утверждения. После So well в начале перед they нужен did: did they heal.",
-     "en": "They healed keeps statement order. After So well at the start, did goes before they: did they heal."
+     "ru": "They did heal — порядок утверждения. После So well в начале did переходит вперёд, перед they: did they heal.",
+     "en": "They did heal keeps statement order. After So well at the start, did moves in front of they: did they heal."
     },
     {
      "text": "So well did they heal that we lost only one fight all evening.",
@@ -881,8 +881,8 @@
      "text": "as worked",
      "right": false,
      "tag": "full-verb-inverted",
-     "ru": "После as вперёд выходит вспомогательный did, а не сам worked: as did his own father.",
-     "en": "After as, the helper did comes forward, not worked itself: as did his own father."
+     "ru": "Перед his own father здесь ставят вспомогательный did, а не сам worked: as did his own father.",
+     "en": "Before his own father here comes the helper did, not worked itself: as did his own father."
     }
    ],
    "translation_ru": null,
@@ -933,22 +933,22 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "In an age of email, my aunt still writes all her letters by hand, ___ her husband.",
-   "full": "In an age of email, my aunt still writes all her letters by hand, as does her husband.",
+   "sentence": "In an age of email, my aunt still writes all her letters by hand, ___ her sister.",
+   "full": "In an age of email, my aunt still writes all her letters by hand, as does her sister.",
    "options": [
     {
      "text": "as does",
      "right": true,
      "tag": null,
-     "ru": "Writes — настоящее время с -s, а подлежащее после as, her husband, — один человек: здесь вспомогательный глагол — does.",
-     "en": "Writes is a present form with -s, and the subject after as, her husband, is one person: here the helper is does."
+     "ru": "Writes — настоящее время с -s, а подлежащее после as, her sister, — один человек: здесь вспомогательный глагол — does.",
+     "en": "Writes is a present form with -s, and the subject after as, her sister, is one person: here the helper is does."
     },
     {
      "text": "as do",
      "right": false,
      "tag": "no-third-s",
-     "ru": "Her husband — один человек, поэтому does, а не do: as does her husband.",
-     "en": "Her husband is one person, so it is does, not do: as does her husband."
+     "ru": "Her sister — один человек, поэтому does, а не do: as does her sister.",
+     "en": "Her sister is one person, so it is does, not do: as does her sister."
     },
     {
      "text": "as is",
@@ -961,8 +961,8 @@
      "text": "like does",
      "right": false,
      "tag": "like-with-inversion",
-     "ru": "Перед вспомогательным глаголом и подлежащим нужен as: as does her husband. Like does — перевод русского «как».",
-     "en": "Before a helper and its subject, you need as: as does her husband. Like does translates the Russian «как»."
+     "ru": "Перед вспомогательным глаголом и подлежащим нужен as: as does her sister. Like does — перевод русского «как».",
+     "en": "Before a helper and its subject, you need as: as does her sister. Like does translates the Russian «как»."
     }
    ],
    "translation_ru": null,
@@ -980,8 +980,8 @@
      "text": "as did",
      "right": false,
      "tag": "so-neither-wrong-helper",
-     "ru": "Did заменяет обычный глагол, а в первой части стоит was. После as нужен он же: as was the second.",
-     "en": "Did stands in for an ordinary verb, but the first part has was. After as, the same was is needed: as was the second."
+     "ru": "Did заменяет обычный глагол, а в первой части стоит was. Перед the second здесь нужен он же: as was the second.",
+     "en": "Did stands in for an ordinary verb, but the first part has was. Before the second here, the same was is needed: as was the second."
     },
     {
      "text": "like was",
@@ -1013,8 +1013,8 @@
      "text": "as is",
      "right": false,
      "tag": "so-neither-wrong-helper",
-     "ru": "Is идёт с be, а в первой части has played. После as нужен тот же has: as has their captain.",
-     "en": "Is goes with be, but the first part uses has played. After as, you need the same has: as has their captain."
+     "ru": "Is идёт с be, а в первой части has played. Перед their captain здесь нужен тот же has: as has their captain.",
+     "en": "Is goes with be, but the first part uses has played. Before their captain here, you need the same has: as has their captain."
     },
     {
      "text": "as has",
@@ -1053,8 +1053,8 @@
      "text": "as has",
      "right": false,
      "tag": "so-neither-wrong-helper",
-     "ru": "Has сюда не подходит: в первой части can, и после as нужен тот же глагол: as can the older one.",
-     "en": "Has does not fit here: the first part has can, and after as the same verb is needed: as can the older one."
+     "ru": "Has сюда не подходит: в первой части can, и перед the older one здесь нужен тот же глагол: as can the older one.",
+     "en": "Has does not fit here: the first part has can, and before the older one the same verb is needed: as can the older one."
     },
     {
      "text": "like can",
@@ -1086,8 +1086,8 @@
      "text": "as cycle",
      "right": false,
      "tag": "full-verb-inverted",
-     "ru": "Сам cycle перед подлежащим не ставят: после as идёт вспомогательный do, as do many of the doctors.",
-     "en": "Cycle itself does not go before the subject: after as comes the helper do, as do many of the doctors."
+     "ru": "Сам cycle перед подлежащим не ставят: здесь перед many of the doctors идёт вспомогательный do.",
+     "en": "Cycle itself does not go before the subject: here the helper do comes before many of the doctors."
     },
     {
      "text": "as do",
@@ -1133,8 +1133,8 @@
      "text": "lasts",
      "right": false,
      "tag": "full-verb-inverted",
-     "ru": "После than вперёд выходит вспомогательный does, а не сам lasts: than does last year's model.",
-     "en": "After than, the helper does comes forward, not lasts itself: than does last year's model."
+     "ru": "Перед last year's model здесь ставят вспомогательный does, а не сам lasts: than does last year's model.",
+     "en": "Before last year's model here comes the helper does, not lasts itself: than does last year's model."
     }
    ],
    "translation_ru": null,
@@ -1166,8 +1166,8 @@
      "text": "won",
      "right": false,
      "tag": "full-verb-inverted",
-     "ru": "После than перед подлежащим ставят did, а не сам won: than did any other club.",
-     "en": "After than, did goes before the subject, not won itself: than did any other club."
+     "ru": "Перед any other club здесь ставят did, а не сам won: than did any other club.",
+     "en": "Before any other club here comes did, not won itself: than did any other club."
     }
    ],
    "translation_ru": null,
@@ -1178,29 +1178,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "In our town, a bus ticket costs less than ___ a tram ticket.",
-   "full": "In our town, a bus ticket costs less than does a tram ticket.",
+   "sentence": "According to the council's report, a monthly bus pass now costs less than ___ a week of parking in the city centre.",
+   "full": "According to the council's report, a monthly bus pass now costs less than does a week of parking in the city centre.",
    "options": [
-    {
-     "text": "does",
-     "right": true,
-     "tag": null,
-     "ru": "Costs — с -s, а a tram ticket — один билет, поэтому вспомогательный глагол после than — does.",
-     "en": "Costs has -s, and a tram ticket is one ticket, so the helper after than is does."
-    },
     {
      "text": "do",
      "right": false,
      "tag": "no-third-s",
-     "ru": "A tram ticket — единственное число, поэтому does, а не do: than does a tram ticket.",
-     "en": "A tram ticket is singular, so it is does, not do: than does a tram ticket."
+     "ru": "A week of parking — единственное число, поэтому does, а не do: than does a week of parking.",
+     "en": "A week of parking is singular, so it takes does, not do: than does a week of parking."
+    },
+    {
+     "text": "does",
+     "right": true,
+     "tag": null,
+     "ru": "Costs — обычный глагол с -s, а a week of parking — единственное число, поэтому вспомогательный глагол после than — does. Than a week of parking does тоже верно.",
+     "en": "Costs is an ordinary verb with -s, and a week of parking is singular, so the helper after than is does. Than a week of parking does is right too."
     },
     {
      "text": "costs",
      "right": false,
      "tag": "full-verb-inverted",
-     "ru": "Сам costs перед подлежащим не ставят: после than идёт вспомогательный does.",
-     "en": "Costs itself does not go before the subject: after than comes the helper does."
+     "ru": "Сам costs перед подлежащим не ставят: здесь перед a week of parking идёт вспомогательный does.",
+     "en": "Costs itself does not go before the subject: here the helper does comes before a week of parking."
     }
    ],
    "translation_ru": null,
@@ -1265,8 +1265,8 @@
      "text": "gets",
      "right": false,
      "tag": "full-verb-inverted",
-     "ru": "После than вперёд выходит does, а gets остаётся в первой части: than does the big one in town.",
-     "en": "After than, does comes forward, while gets stays in the first part: than does the big one in town."
+     "ru": "Перед the big one здесь выходит does, а gets остаётся в первой части: than does the big one in town.",
+     "en": "Before the big one here comes does, while gets stays in the first part: than does the big one in town."
     }
    ],
    "translation_ru": null,
@@ -1298,8 +1298,8 @@
      "text": "She lived in Riga for twenty years, as lived her husband.",
      "right": false,
      "tag": "full-verb-inverted",
-     "ru": "После as ставят вспомогательный did, а не сам lived: as did her husband.",
-     "en": "After as comes the helper did, not lived itself: as did her husband."
+     "ru": "Перед her husband здесь ставят вспомогательный did, а не сам lived: as did her husband.",
+     "en": "Before her husband here comes the helper did, not lived itself: as did her husband."
     },
     {
      "text": "She lived in Riga for twenty years, as did her husband.",
@@ -1338,8 +1338,8 @@
      "text": "Their jungler took more dragons than took any other jungler at the event.",
      "right": false,
      "tag": "full-verb-inverted",
-     "ru": "После than перед подлежащим ставят did, а не сам took: than did any other jungler.",
-     "en": "After than, did goes before the subject, not took itself: than did any other jungler."
+     "ru": "Перед any other jungler здесь ставят did, а не сам took: than did any other jungler.",
+     "en": "Before any other jungler here comes did, not took itself: than did any other jungler."
     }
    ],
    "translation_ru": null,
@@ -1411,8 +1411,8 @@
      "text": "Applicants with a portfolio get more interviews than get applicants without one.",
      "right": false,
      "tag": "full-verb-inverted",
-     "ru": "После than вперёд выходит вспомогательный do, а не сам get: than do applicants without one.",
-     "en": "After than, the helper do comes forward, not get itself: than do applicants without one."
+     "ru": "Перед applicants without one здесь ставят вспомогательный do, а не сам get: than do applicants without one.",
+     "en": "Before applicants without one here comes the helper do, not get itself: than do applicants without one."
     }
    ],
    "translation_ru": null,
@@ -1430,8 +1430,8 @@
      "text": "Her early novels were bestsellers, as did her books for children.",
      "right": false,
      "tag": "so-neither-wrong-helper",
-     "ru": "Did заменяет обычный глагол, а в первой части were. После as нужен тот же were.",
-     "en": "Did stands in for an ordinary verb, but the first part has were. After as, you need that same were."
+     "ru": "Did заменяет обычный глагол, а в первой части were. Перед her books здесь нужен тот же were.",
+     "en": "Did stands in for an ordinary verb, but the first part has were. Before her books here, you need that same were."
     },
     {
      "text": "Her early novels were bestsellers, like were her books for children.",
@@ -1477,8 +1477,8 @@
      "text": "This camera works better in low light than works its pricier rival.",
      "right": false,
      "tag": "full-verb-inverted",
-     "ru": "Перед подлежащим после than ставят does, а не сам works.",
-     "en": "After than, does goes before the subject, not works itself."
+     "ru": "Перед its pricier rival здесь ставят does, а не сам works: than does its pricier rival.",
+     "en": "Before its pricier rival here comes does, not works itself: than does its pricier rival."
     }
    ],
    "translation_ru": null,
@@ -1496,8 +1496,8 @@
      "text": "At seventy, he can still swim five kilometres, as has his younger brother.",
      "right": false,
      "tag": "so-neither-wrong-helper",
-     "ru": "Has не подходит: в первой части can, и после as нужен он же.",
-     "en": "Has does not fit: the first part has can, and after as the same can is needed."
+     "ru": "Has не подходит: в первой части can, и перед his younger brother здесь нужен он же.",
+     "en": "Has does not fit: the first part has can, and before his younger brother here the same can is needed."
     },
     {
      "text": "At seventy, he can still swim five kilometres, as can his younger brother.",
@@ -1523,24 +1523,24 @@
    "interest": "chatting",
    "contrast": true,
    "sentence": "Time for the official minutes of game night, Madam Secretary!",
-   "full": "Olga thought longer over each move than did her husband, and still won.",
+   "full": "Olga thought longer over each move than did her brother, and still won.",
    "options": [
     {
-     "text": "Olga thought longer over each move than was her husband, and still won.",
+     "text": "Olga thought longer over each move than was her brother, and still won.",
      "right": false,
      "tag": "so-neither-wrong-helper",
      "ru": "Was идёт с be, а в первой части thought. Его вспомогательный — did.",
      "en": "Was goes with be, but the first part has thought, whose helper is did."
     },
     {
-     "text": "Olga thought longer over each move than thought her husband, and still won.",
+     "text": "Olga thought longer over each move than thought her brother, and still won.",
      "right": false,
      "tag": "full-verb-inverted",
-     "ru": "После than перед подлежащим ставят did, а не сам thought.",
-     "en": "After than, did goes before the subject, not thought itself."
+     "ru": "Перед her brother здесь ставят did, а не сам thought: than did her brother.",
+     "en": "Before her brother here comes did, not thought itself: than did her brother."
     },
     {
-     "text": "Olga thought longer over each move than did her husband, and still won.",
+     "text": "Olga thought longer over each move than did her brother, and still won.",
      "right": true,
      "tag": null,
      "ru": "Thought — обычный глагол в прошедшем, поэтому вспомогательный глагол после than — did. Протокол в шутку написан книжно.",
@@ -1576,8 +1576,8 @@
      "text": "Our chairman firmly rejects it, as reject most members of the club.",
      "right": false,
      "tag": "full-verb-inverted",
-     "ru": "После as ставят вспомогательный do, а не сам reject: as do most members.",
-     "en": "After as comes the helper do, not reject itself: as do most members."
+     "ru": "Перед most members здесь ставят вспомогательный do, а не сам reject: as do most members.",
+     "en": "Before most members here comes the helper do, not reject itself: as do most members."
     },
     {
      "text": "Our chairman firmly rejects it, like do most members of the club.",
@@ -1599,11 +1599,11 @@
    "full": "When the factory nearly closed, he slept at the office, as did half of the managers.",
    "options": [
     {
-     "text": "When the factory nearly closed, he slept at the office, as was half of the managers.",
+     "text": "When the factory nearly closed, he slept at the office, as were half of the managers.",
      "right": false,
      "tag": "so-neither-wrong-helper",
-     "ru": "Was идёт с be, а в первой части slept. Его вспомогательный — did.",
-     "en": "Was goes with be, but the first part has slept, whose helper is did."
+     "ru": "Were идёт с be, а в первой части slept. Его вспомогательный — did.",
+     "en": "Were goes with be, but the first part has slept, whose helper is did."
     },
     {
      "text": "When the factory nearly closed, he slept at the office, like did half of the managers.",
@@ -1616,8 +1616,8 @@
      "text": "When the factory nearly closed, he slept at the office, as slept half of the managers.",
      "right": false,
      "tag": "full-verb-inverted",
-     "ru": "После as вперёд выходит did, а не slept: as did half of the managers.",
-     "en": "After as, did comes forward, not slept: as did half of the managers."
+     "ru": "Перед half of the managers здесь ставят did, а не сам slept: as did half of the managers.",
+     "en": "Before half of the managers here comes did, not slept itself: as did half of the managers."
     },
     {
      "text": "When the factory nearly closed, he slept at the office, as did half of the managers.",
@@ -1682,8 +1682,8 @@
      "text": "Their Reinhardt was outstanding in the final, as did their Ana.",
      "right": false,
      "tag": "so-neither-wrong-helper",
-     "ru": "Did заменяет обычный глагол, а в первой части was. После as нужен тот же was.",
-     "en": "Did stands in for an ordinary verb, but the first part has was. After as, the same was is needed."
+     "ru": "Did заменяет обычный глагол, а в первой части was. Перед their Ana здесь нужен тот же was.",
+     "en": "Did stands in for an ordinary verb, but the first part has was. Before their Ana here, the same was is needed."
     },
     {
      "text": "Their Reinhardt was outstanding in the final, like was their Ana.",
@@ -1694,7 +1694,7 @@
     }
    ],
    "translation_ru": null,
-   "gloss": null
+   "gloss": "tank — герой, который принимает урон на себя"
   }
  ],
  "placement": []
