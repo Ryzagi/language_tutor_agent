@@ -5366,6 +5366,16 @@
       "from_russian": null
      },
      {
+      "tag": "high-for-highly",
+      "family": "word-choice",
+      "owner": "b2-hard-hardly",
+      "what_ru": "Ставит high там, где нужно highly («очень, весьма»): I high recommend this place.",
+      "what_en": "Uses high where highly (very, strongly) is needed (I high recommend this place).",
+      "wrong": "I high recommend this place: the food is great.",
+      "right": "I highly recommend this place: the food is great.",
+      "from_russian": null
+     },
+     {
       "tag": "hardly-with-not",
       "family": "literal",
       "owner": "b2-hard-hardly",
@@ -5427,11 +5437,12 @@
     "Hardly-slot gaps hold the verb with hardly: I ___ last night.: hardly slept / hardly didn't sleep / slept hardly; I ___ him.: could hardly hear / could hard hear / could hear hardly; We ___ each other.: hardly know / hardly don't know / know hardly. About half with a helping verb (can, could), half with a present or past verb.",
     "hardly-with-not only as hardly + don't, didn't, can't or couldn't (I hardly didn't sleep) or as hardly never (I hardly never eat meat.); never could hardly not + a verb (I could hardly not laugh. is right), and never can't hardly or couldn't hardly (dialect).",
     "hardly-at-end only right after the main verb or its object (I slept hardly last night., I could hear him hardly.); hardly at all and hardly ever after the verb are right (I slept hardly at all.), so never at or ever after the gap. hard-for-hardly only between a helping verb and the main verb (could hard hear, can hard walk): It's hard to hear him. is right.",
-    "The main slot's three slips need three keys (hard, late, high), so they stand in pick_sentence and pick_reply of two parts, each wrong option with one -ly slip: She works hard and often stays late. / She works hardly and often stays late. / She works hard and often stays lately.",
+    "The main slot's three slips need three keys (hard, late, high), so they stand in pick_sentence and pick_reply of two parts, each wrong option with one -ly slip: She worked hard and got home late. / She worked hardly and got home late. / She worked hard and got home lately. (lately only with a past time or movement, as the next caution says).",
     "hardly-for-hard only where the context shows effort (every day, all weekend, to pass the exam, the best in the team): never where hardly can mean almost not (He hardly works. is right). lately-for-late only with a past time or after got, came, went, arrived or stayed up (I got home lately last night.): never with the present perfect (I've been tired lately. is right). highly-for-high only after a movement up (jump, fly, climb, throw) or be + high above the ground: highly recommend and highly paid are right.",
+    "high-for-highly (new) only before recommend, recommended, unlikely, likely or successful (I high recommend this place., It's high unlikely.); never before paid (high-paid is found): there highly means very or strongly, and high has no right reading. It lets highly be a key in a few whole sentences, with a wrong option shorter than the key, so that the key of the main slot is not always the option with no -ly word. Never before a noun (a high price, high hopes are right).",
     "pick_reply: Is he a good student? / Not really. He hardly studies. ✓ / Not really. He studies hardly. / Not really. He hardly doesn't study. Keys spread: hard, late and high are keys in the whole sentences, hardly in the gaps; no key in more than half of the theme.",
     "near and nearly, most and mostly are left out (see doubts): keep them out as tested forms. The learner knows adverbs of manner (a2-adverbs-manner) and fast, which has no -ly form.",
-    "An explanation never says hard has no -ly form (hardly exists, with another meaning) or that -ly always makes an adverb (hard, late, high and fast are adverbs without it): say that hard is the adverb for effort and hardly means almost not."
+    "An explanation never says hard has no -ly form (hardly exists, with another meaning) or that -ly always makes an adverb (hard, late, high and fast are adverbs without it): say that hard is the adverb for effort and hardly means almost not. It never says that hard cannot mean «с трудом» (It's hard to hear him. is right): say that between could and the verb English says hardly. It never gives a rule that hardly cannot stand after a verb (I ate hardly anything., He said hardly a word. are right): say that here hardly stands before the main verb. And its English never uses at the end (a later theme tests it): say after the verb or last in the sentence."
    ]
   },
   {
@@ -5511,12 +5522,14 @@
    "cautions": [
     "Addition gaps: ___ English, she also speaks French.: Besides / Except / Except for (two forms of except-for-besides); the key may be Apart from (Apart from / Except / Except for). The sentence shows addition with also, too, as well or a second thing that is true as well; never a frame that could mean not including.",
     "Never offer besides as a wrong option for exclusion: after nobody, nothing, no + a noun and in questions besides means except, and many speakers accept it after everyone and all (Nobody besides Anna came., Everyone besides Anna came.).",
-    "Exclusion gaps, two builds. a) At the start of a sentence whose other part makes no general statement (the trip was great, the hotel was perfect, the film was good): ___ the rain, the trip was great.: Except for / Except / Except of; ___ the food, the hotel was perfect.: Apart from / Apart of / Except. Never all, every, everyone, everything, any, no, nobody or nothing in the other part: after them except alone is right, and many say Except Anna, everyone came. b) After everyone, all or nobody, where except alone is the key and the wrong options are the two forms of except-of: Everyone came ___ Anna.: except / except of / apart of. Build b) keeps the key from being the longest option in every exclusion gap: give it about a third of them.",
+    "Exclusion gaps, two builds. a) At the start of a sentence whose other part makes no general statement (the trip was great, the hotel was perfect, the film was good): ___ the rain, the trip was great.: Except for / Except / Except of; ___ the food, the hotel was perfect.: Apart from / Apart of / Except. Never all, every, everyone, everything, any, no, nobody or nothing in the other part: after them except alone is right, and many say Except Anna, everyone came. b) After everyone, all or nobody, where except alone is the key and the wrong options are the two forms of except-of: Everyone came ___ Anna.: except / except of / apart of. Build b) keeps the key from being the longest option in every exclusion gap: give it about a third of them. In build a) the other part speaks of ONE thing, with a part of it taken out (Except the camera, my new phone is really good.): never of a group whose member is taken out (Except their Magneto, they were easy to beat. can be defended, since they is the whole team, as everyone would be).",
     "except-of before a noun or a pronoun after except or apart (except of me, apart of the rain): never write apart of where it could read as a part of.",
     "Never offer apart from in a set whose key is besides or except: it is right in both meanings. And never except + a clause as wrong (except that it's late, I'd go, except it's too late are right).",
     "Whole sentences carry the rest: Who came? / Everyone except Max. He's ill. ✓ / Everyone except of Max. He's ill. / Everyone apart of Max. He's ill.; two-part sentences with an addition slip and an exclusion slip, the addition part with also, too or as well (Besides the museum, we also saw the old town, and except for the rain, it was perfect. / Except the museum, we also saw the old town, ... / ..., and except the rain, it was perfect.). Besides as a linker (Besides, it's too late.) may be a key in pick_reply.",
     "The learner knows the formal linkers (moreover, however) from b2-linkers-formal; on time and in the end come next: keep them out of the options.",
-    "An explanation never says besides means only «в дополнение» (in a negative or a question it can mean except) and never says except cannot open a sentence in any form (Except for is right): say what this sentence needs, with also, too or as well showing addition."
+    "An explanation never says besides means only «в дополнение» (in a negative or a question it can mean except) and never says except cannot open a sentence in any form (Except for is right): say what this sentence needs, with also, too or as well showing addition.",
+    "An explanation of except alone at the start names what is missing (for: Except for the camera, ...), never only that except is wrong; and where except stands after all or everyone, it says that except for is right there too.",
+    "So that the key is not the only option without Except: in two or three addition sets whose key is Apart from, offer Apart of in place of Except for (Apart from / Except / Apart of)."
    ]
   },
   {
@@ -5755,7 +5768,7 @@
     "trap": "Суффикс подбирают наугад или ставят существительное: «dangerful», «impressing», «The road is very danger». И у -ful одно l: useful, beautiful."
    },
    "notes": {
-    "tests": "Choosing the adjective (dangerous, beautiful, useful, comfortable, respectful, successful, mysterious, impressive) rather than its noun after very, so, really or too or as the describing word after be, with the suffix the word takes for that meaning and the spelling where the suffix joins it (one l in -ful, y to i).",
+    "tests": "Choosing the adjective (dangerous, beautiful, useful, comfortable, respectful, successful, mysterious, impressive, responsible) rather than its noun after very, so, really or too or as the describing word after be, with the suffix the word takes for that meaning and the spelling where the suffix joins it (one l in -ful, y to i).",
     "mistakes": [
      {
       "tag": "noun-for-adjective",
@@ -5813,11 +5826,12 @@
     "Every gap sets the key against its noun after be or very and one wrong suffix or misspelling: The road is very ___ at night.: dangerous / danger / dangerful; Her English is very ___.: impressive / impression / impressing; Be ___ to your teachers.: respectful / respect / respectable; This app is really ___.: useful / use / usefull; The view from the top is so ___!: beautiful / beauty / beautifull; This sofa is really ___.: comfortable / comfort / comfortible; The whole story was very ___.: mysterious / mystery / mysteryous; She's a very ___ businesswoman.: successful / success / successfull.",
     "noun-for-adjective only after be, very, so, really or too, or after a very before a noun (a very success businesswoman): never a noun before a noun that is a set pair (a danger sign, a success story, a beauty salon, a mystery guest, a comfort zone). Never a gap after a or an where the noun fits (The party was a ___.: success is right; It's a ___ to swim here.: danger is right), and never after be with nothing that asks for a quality (The trip was ___.: a success is right).",
     "wrong-adjective-suffix only as dangerful, impressing (about what causes the feeling, after be or very) and respectable for showing respect (before to + a person: Be ___ to your teachers.). Never respectable about a family, a job or a person who deserves respect, never impressed against impressive with a person as the subject (both right).",
-    "suffix-spelling only as usefull, beautifull, successfull, carefull (double l), comfortible (-ible for -able) and mysteryous, beautyful (y kept).",
+    "suffix-spelling only as usefull, beautifull, successfull, carefull (double l), comfortible (-ible for -able) mysteryous, beautyful (y kept), responsable (-able for -ible) and succesful (one s): the last is shorter than the key, so with it the key of a successful gap is the longest option.",
     "economic and economical, historic and historical, classic and classical stay out of the options (both_fine). -less words (useless, homeless) stand only in the sentences.",
-    "Keys spread: eight keys about three times each, pick_word and fill_gap about equally. The noun option is the shortest in every gap; the key ties with or sits between the other two, so do not add a fourth option that is shorter than the key.",
+    "Keys spread: the eight keys of the tests line about three times each, and responsible as a ninth key in two or three gaps (She's very ___ for her age.: responsible / responsibility / responsable): its noun is the longest option, so that the shortest option is not wrong in every gap of the set. pick_word and fill_gap about equally. With the other keys the noun option is the shortest; the key ties with or sits between the other two, so do not add a fourth option that is shorter than the key. responsible only of a person or a job, after be or very, never before for + a duty where the noun could follow have (has responsibility for is right).",
     "The learner knows the noun suffixes (b2-noun-suffixes), the negative prefixes (b1-negative-prefixes) and the -ed and -ing adjectives (a2-ed-ing-adjectives).",
-    "An explanation never says that a suffix carries a fixed meaning (-ful «полный», -able «можно») or that respectable and impressing are not English: say that to show respect English says respectful, and that the adjective of impress is impressive."
+    "An explanation never says that a suffix carries a fixed meaning (-ful «полный», -able «можно») or that respectable and impressing are not English: say that to show respect English says respectful, and that for something that impresses English says impressive (impressed is right of the person who feels it).",
+    "An explanation of a noun option never says that after really or so you need the adjective (The launch was really a success. is right): say that the gap has no a before it, so a quality is needed here."
    ]
   },
   {
