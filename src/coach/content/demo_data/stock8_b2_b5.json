@@ -49,18 +49,25 @@
      "en": "Neither already means not one, and didn't would add a second negative. Say neither of them called."
     },
     {
+     "text": "No, either of them didn't call. I'll try the clinic again after lunch.",
+     "right": false,
+     "tag": "either-before-not",
+     "ru": "Подлежащее «ни один из них» — это neither of them. Either of them + didn't в таком утверждении не говорят: neither of them called.",
+     "en": "For not one of them as the subject, English uses neither of them. In a statement like this, either of them + didn't is wrong: say neither of them called."
+    },
+    {
+     "text": "No, nobody of them called. I'll try the clinic again after lunch.",
+     "right": false,
+     "tag": "nobody-of-them",
+     "ru": "Nobody не берёт of: nobody of them так не говорят. О двух людях — neither of them: neither of them called.",
+     "en": "Nobody takes no of, so nobody of them is wrong. For two people, English says neither of them: neither of them called."
+    },
+    {
      "text": "No, neither of them called. I'll try the clinic again after lunch.",
      "right": true,
      "tag": null,
      "ru": "Neither of them called — «ни один из них не позвонил». Neither уже отрицание, поэтому глагол без not.",
      "en": "Neither of them called means not one of the two called. Neither is the negative, so the verb has no not."
-    },
-    {
-     "text": "No, either of them didn't call. I'll try the clinic again after lunch.",
-     "right": false,
-     "tag": "either-before-not",
-     "ru": "«Ни один из них» — это neither of them. Either of them с didn't так по-английски не говорят.",
-     "en": "Not one of them is neither of them. Either of them + didn't is not how English says it."
     }
    ],
    "translation_ru": null,
@@ -144,33 +151,40 @@
    "kind": "pick_reply",
    "interest": "overwatch",
    "contrast": false,
-   "sentence": "Who's playing tank tonight, you or Kenji?",
-   "full": "Neither of us wants to. We both prefer support.",
+   "sentence": "Did you or Kenji see who killed our Mercy?",
+   "full": "Neither of us saw it. We were both busy on the point.",
    "options": [
     {
-     "text": "Neither of us wants to. We both prefer support.",
-     "right": true,
-     "tag": null,
-     "ru": "Neither of us wants to — «никто из нас двоих не хочет». Отрицание в neither, глагол утвердительный.",
-     "en": "Neither of us wants to means not one of us two wants it. Neither is the negative, so the verb is positive."
-    },
-    {
-     "text": "Neither of us doesn't want to. We both prefer support.",
+     "text": "Neither of us didn't see it. We were both busy on the point.",
      "right": false,
      "tag": "neither-with-not",
-     "ru": "Doesn't после neither — второе отрицание, так здесь не говорят. Нужно neither of us wants to.",
-     "en": "Doesn't after neither makes a second negative, which is wrong here. Say neither of us wants to."
+     "ru": "Didn't после neither — второе отрицание, так здесь не говорят. Нужно neither of us saw it.",
+     "en": "Didn't after neither makes a second negative, which is wrong here. Say neither of us saw it."
     },
     {
-     "text": "Either of us doesn't want to. We both prefer support.",
+     "text": "Neither of us saw it. We were both busy on the point.",
+     "right": true,
+     "tag": null,
+     "ru": "Neither of us saw it — «никто из нас двоих не видел». Отрицание в neither, поэтому глагол без not.",
+     "en": "Neither of us saw it means not one of us two saw it. Neither is the negative, so the verb has no not."
+    },
+    {
+     "text": "Either of us didn't see it. We were both busy on the point.",
      "right": false,
      "tag": "either-before-not",
-     "ru": "Either of us doesn't не значит «никто из нас двоих не». Так говорят neither of us: neither of us wants to.",
-     "en": "Either of us doesn't is not English for «никто из нас двоих не». Say neither of us wants to."
+     "ru": "Either of us didn't не значит «никто из нас двоих не». Так говорят neither of us: neither of us saw it.",
+     "en": "Either of us didn't is not English for «никто из нас двоих не». Say neither of us saw it."
+    },
+    {
+     "text": "Nobody of us saw it. We were both busy on the point.",
+     "right": false,
+     "tag": "nobody-of-them",
+     "ru": "После nobody не ставят of, а нас двое. «Никто из нас двоих» — neither of us: neither of us saw it.",
+     "en": "Nobody takes no of, and there are two of us. For «никто из нас двоих», English says neither of us: neither of us saw it."
     }
    ],
    "translation_ru": null,
-   "gloss": "tank — танк, герой, который принимает урон на себя"
+   "gloss": "Mercy — героиня, которая лечит команду"
   },
   {
    "theme": "b2-both-either-neither",
@@ -233,6 +247,13 @@
      "tag": null,
      "ru": "Either Kazan or Sochi — «либо Казань, либо Сочи». Neither is cheap — «ни то, ни другое не дёшево»: отрицание одно, в neither.",
      "en": "Either Kazan or Sochi gives two choices. Neither is cheap means not one of the two is cheap; the one negative is neither."
+    },
+    {
+     "text": "Not yet. We'd like to go to either Kazan either Sochi, but neither is cheap in May.",
+     "right": false,
+     "tag": "doubled-pair-word",
+     "ru": "Пара — either … or: either Kazan or Sochi. Второе either копирует русское «либо … либо».",
+     "en": "The pair is either … or: either Kazan or Sochi. A second either copies Russian «либо … либо»."
     }
    ],
    "translation_ru": null,
@@ -265,7 +286,7 @@
      "right": false,
      "tag": "either-before-not",
      "ru": "Either doesn't work не значит «ни один не работает». «Ни один из двух» — это neither: neither works.",
-     "en": "Either doesn't work is not English for «ни один не работает». Not one of the two is neither: neither works."
+     "en": "Either doesn't work is not English for «ни один не работает». For not one of the two, English uses neither: neither works."
     }
    ],
    "translation_ru": null,
@@ -290,8 +311,15 @@
      "text": "I have two brothers, but either of them can't drive, so I'll drive.",
      "right": false,
      "tag": "either-before-not",
-     "ru": "«Ни один из них» в начале части — neither of them. Either of them + can't так по-английски не говорят.",
-     "en": "At the start of a part, «ни один из них» is neither of them. Either of them + can't is not English."
+     "ru": "Подлежащее «ни один из них» — это neither of them. Either of them + can't в таком утверждении не говорят: neither of them can drive.",
+     "en": "As the subject, «ни один из них» is neither of them. In a statement like this, either of them + can't is wrong: say neither of them can drive."
+    },
+    {
+     "text": "I have two brothers, but nobody of them can drive, so I'll drive.",
+     "right": false,
+     "tag": "nobody-of-them",
+     "ru": "Nobody of them так не говорят: nobody не берёт of. Про двух братьев — neither of them can drive.",
+     "en": "Nobody of them is wrong: nobody takes no of. For two brothers, English says neither of them can drive."
     },
     {
      "text": "I have two brothers, but neither of them can drive, so I'll drive.",
@@ -422,8 +450,8 @@
      "text": "Either of my sisters doesn't live nearby, so I don't see either of them very often.",
      "right": false,
      "tag": "either-before-not",
-     "ru": "«Ни одна из сестёр» в начале фразы — neither of my sisters. С either … doesn't такое утверждение не строят.",
-     "en": "At the start, «ни одна из сестёр» is neither of my sisters. Either … doesn't cannot open a statement like this."
+     "ru": "Подлежащее «ни одна из сестёр» — это neither of my sisters. Either … doesn't в таком утверждении не говорят.",
+     "en": "As the subject, «ни одна из сестёр» is neither of my sisters. In a statement like this, either … doesn't is wrong."
     },
     {
      "text": "Neither of my sisters lives nearby, so I don't see neither of them very often.",
@@ -455,7 +483,7 @@
      "text": "neither job",
      "right": false,
      "tag": "not-with-no-word",
-     "ru": "С didn't neither дало бы два отрицания, как русское «не … ни». Нужно didn't get either job.",
+     "ru": "Didn't уже отрицание, а neither дало бы второе, как русское «не … ни». Нужно didn't get either job.",
      "en": "With didn't, neither would make two negatives, as Russian «не … ни» does. Say didn't get either job."
     },
     {
@@ -529,7 +557,14 @@
      "right": false,
      "tag": "either-before-not",
      "ru": "Когда «ни один из двух» — подлежащее, это neither. Either didn't так не говорят: нужно neither did.",
-     "en": "As the subject, not one of the two is neither. Either didn't is not English for it: say neither did."
+     "en": "For not one of the two as the subject, English uses neither. Either didn't is not English for it: say neither did."
+    },
+    {
+     "text": "nobody of them did",
+     "right": false,
+     "tag": "nobody-of-them",
+     "ru": "Nobody не берёт of, а соседей двое. «Никто из них» здесь — neither did.",
+     "en": "Nobody takes no of, and there are two neighbours. For «никто из них» here, say neither did."
     },
     {
      "text": "neither did",
@@ -562,7 +597,7 @@
      "right": false,
      "tag": "either-before-not",
      "ru": "«Никто из нас двоих» — neither of us; either of us doesn't здесь неверно.",
-     "en": "Not one of us two is neither of us; either of us doesn't is wrong here."
+     "en": "For not one of us two, English uses neither of us; either of us doesn't is wrong here."
     },
     {
      "text": "Sorry, neither of us plays tank. Ask Timur, he can play either Groot or Thor.",
@@ -796,6 +831,13 @@
    "full": "Probably either in Moscow or in Beijing. She speaks both Russian and Chinese.",
    "options": [
     {
+     "text": "Probably either in Moscow or in Beijing. She speaks both Russian and Chinese.",
+     "right": true,
+     "tag": null,
+     "ru": "Either in Moscow or in Beijing — «либо в Москве, либо в Пекине». Both Russian and Chinese — «и русский, и китайский».",
+     "en": "Either in Moscow or in Beijing gives two choices. Both Russian and Chinese joins the two languages."
+    },
+    {
      "text": "Probably or in Moscow or in Beijing. She speaks both Russian and Chinese.",
      "right": false,
      "tag": "doubled-pair-word",
@@ -810,11 +852,11 @@
      "en": "«И русский, и китайский» is both Russian and Chinese. Two ands, copying Russian «и … и», are wrong here."
     },
     {
-     "text": "Probably either in Moscow or in Beijing. She speaks both Russian and Chinese.",
-     "right": true,
-     "tag": null,
-     "ru": "Either in Moscow or in Beijing — «либо в Москве, либо в Пекине». Both Russian and Chinese — «и русский, и китайский».",
-     "en": "Either in Moscow or in Beijing gives two choices. Both Russian and Chinese joins the two languages."
+     "text": "Probably either in Moscow either in Beijing. She speaks both Russian and Chinese.",
+     "right": false,
+     "tag": "doubled-pair-word",
+     "ru": "Пара — either … or: either in Moscow or in Beijing. Второе either копирует русское «либо … либо».",
+     "en": "The pair is either … or: either in Moscow or in Beijing. A second either copies Russian «либо … либо»."
     }
    ],
    "translation_ru": null,
@@ -959,8 +1001,8 @@
      "text": "Most of my friends buy clothes on this website. It has widest choice.",
      "right": false,
      "tag": "superlative-no-the",
-     "ru": "Перед превосходной степенью с существительным нужен the: the widest choice. В русском артиклей нет, и the теряют.",
-     "en": "A superlative with a noun after it needs the: the widest choice. Russian has no articles, so the gets lost."
+     "ru": "Превосходной степени с существительным, если перед ней нет my или our, нужен the: the widest choice. В русском артиклей нет, и the теряют.",
+     "en": "A superlative with a noun after it and no my or our before it needs the: the widest choice. Russian has no articles, so the gets lost."
     },
     {
      "text": "Most of my friends buys clothes on this website. It has the widest choice.",
@@ -1044,7 +1086,7 @@
    "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "Did you see everyone's photos from the trip?",
+   "sentence": "Did you see the photos from our trip?",
    "full": "Yes! Most of the photos are blurry, though. We need a better camera.",
    "options": [
     {
@@ -1197,8 +1239,8 @@
      "text": "Most of the students from the university eat here. It's cheapest place around.",
      "right": false,
      "tag": "superlative-no-the",
-     "ru": "Cheapest place — превосходная степень с существительным после неё, нужен the: the cheapest place.",
-     "en": "Cheapest place is a superlative with a noun after it, so it needs the: the cheapest place."
+     "ru": "Cheapest place — превосходная степень с существительным, и перед ней нет my или our, поэтому нужен the: the cheapest place.",
+     "en": "Cheapest place is a superlative with a noun after it and no my or our before it, so it needs the: the cheapest place."
     },
     {
      "text": "Most of the students from the university eat here. It's the cheapest place around.",
@@ -1409,8 +1451,8 @@
      "text": "Most of the people I play with love him too. He's cutest hero in the game!",
      "right": false,
      "tag": "superlative-no-the",
-     "ru": "Cutest hero — превосходная степень с существительным, нужен the: the cutest hero.",
-     "en": "Cutest hero is a superlative with a noun after it, so it needs the: the cutest hero."
+     "ru": "Cutest hero — превосходная степень с существительным, и перед ней нет my или our, поэтому нужен the: the cutest hero.",
+     "en": "Cutest hero is a superlative with a noun after it and no my or our before it, so it needs the: the cutest hero."
     },
     {
      "text": "Most of the people I play with loves him too. He's the cutest hero in the game!",
@@ -1682,8 +1724,8 @@
      "text": "Great! Most of my colleagues are young, and it's most modern office in town.",
      "right": false,
      "tag": "superlative-no-the",
-     "ru": "Most modern office — превосходная степень с существительным, ей нужен the: the most modern office.",
-     "en": "Most modern office is a superlative with a noun after it, so it needs the: the most modern office."
+     "ru": "Most modern office — превосходная степень с существительным, и перед ней нет my или our, поэтому нужен the: the most modern office.",
+     "en": "Most modern office is a superlative with a noun after it and no my or our before it, so it needs the: the most modern office."
     }
    ],
    "translation_ru": null,
