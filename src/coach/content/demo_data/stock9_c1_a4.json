@@ -146,7 +146,7 @@
      "text": "needn't wear",
      "right": false,
      "tag": "modal-base-for-past",
-     "ru": "С needn't wear фраза говорила бы о сейчас или потом. А собеседование было вчера, поэтому needn't have worn.",
+     "ru": "С needn't wear фраза говорила бы о настоящем или будущем. А собеседование было вчера, поэтому needn't have worn.",
      "en": "With needn't wear, the sentence would speak of now or later. Yesterday's interview is past, so use needn't have worn."
     },
     {
@@ -407,6 +407,13 @@
      "tag": "neednt-have-for-not-done",
      "ru": "Needn't have gone значит, что в клинику сходили зря. А здесь туда не ходили: сразу поехали на работу.",
      "en": "Needn't have gone says the visit happened and was not needed. Here there was no visit: the person went straight to work."
+    },
+    {
+     "text": "didn't needed to go",
+     "right": false,
+     "tag": "did-past",
+     "ru": "После didn't глагол стоит в начальной форме: need, а не needed. Нужно didn't need to go.",
+     "en": "After didn't, the verb is in its base form: need, not needed. So: didn't need to go."
     }
    ],
    "translation_ru": null,
@@ -591,8 +598,8 @@
      "text": "We needn't have brought so much cash: we didn't need to take taxis and walked everywhere.",
      "right": true,
      "tag": null,
-     "ru": "Наличные взяли зря: needn't have brought. А такси не было, ходили пешком: didn't need to take.",
-     "en": "The cash was brought for nothing: needn't have brought. There were no taxis, since we walked: didn't need to take."
+     "ru": "Наличные взяли зря: needn't have brought. А на такси не ездили, ходили пешком, поэтому needn't have здесь не подходит: didn't need to take.",
+     "en": "The cash was brought for nothing: needn't have brought. We took no taxis and walked everywhere, so needn't have does not fit there: didn't need to take."
     }
    ],
    "translation_ru": null,
@@ -626,6 +633,13 @@
      "tag": "want-no-to",
      "ru": "Между didn't need и get up здесь пропущено to: didn't need to get up.",
      "en": "Between didn't need and get up, to is missing: didn't need to get up."
+    },
+    {
+     "text": "It was moved to Friday, so I didn't needed to get up early and slept till nine.",
+     "right": false,
+     "tag": "did-past",
+     "ru": "Прошлое уже показывает didn't, поэтому need остаётся в начальной форме: didn't need to get up, а не needed.",
+     "en": "Didn't already shows the past, so need stays in its base form: didn't need to get up, not needed."
     }
    ],
    "translation_ru": null,
@@ -652,6 +666,13 @@
      "tag": "neednt-have-for-not-done",
      "ru": "Needn't have wiped значит, что ноутбук стёрли зря. Но файлы на месте, его не стирали: нужно didn't need to.",
      "en": "Needn't have wiped says the laptop was wiped for nothing. But all the files are still there: no wipe. Use didn't need to."
+    },
+    {
+     "text": "The update fixed it, so I didn't needed to wipe my laptop: all my files are still there.",
+     "right": false,
+     "tag": "did-past",
+     "ru": "После didn't нужна начальная форма need, а не needed: прошлое уже есть в didn't. Нужно didn't need to wipe.",
+     "en": "After didn't, use the base form need, not needed: didn't already holds the past. So: didn't need to wipe."
     },
     {
      "text": "The update fixed it, so I didn't need to wipe my laptop: all my files are still there.",
@@ -798,6 +819,13 @@
      "tag": "neednt-have-for-not-done",
      "ru": "Needn't have waited значило бы, что ждали, но зря. А сели сразу: ожидания не было.",
      "en": "Needn't have waited would mean we waited for nothing. But we sat down straight away: there was no wait."
+    },
+    {
+     "text": "The café was half empty, so we didn't needed to wait and sat down straight away.",
+     "right": false,
+     "tag": "did-past",
+     "ru": "Needed после didn't не ставят: прошлое показывает сам didn't, а need стоит в начальной форме. Нужно didn't need to wait.",
+     "en": "Needed does not follow didn't: didn't itself shows the past, and need is in its base form. So: didn't need to wait."
     }
    ],
    "translation_ru": null,
@@ -829,7 +857,7 @@
      "text": "Really easy. I needn't worry so much last night.",
      "right": false,
      "tag": "modal-base-for-past",
-     "ru": "С needn't worry фраза была бы о сейчас или потом, а last night — прошлое: needn't have worried.",
+     "ru": "С needn't worry фраза была бы о настоящем или будущем, а last night — прошлое: needn't have worried.",
      "en": "With needn't worry, the sentence would be about now or later, but last night is past: needn't have worried."
     },
     {
@@ -982,8 +1010,8 @@
      "text": "could saw",
      "right": false,
      "tag": "could-past-form",
-     "ru": "Saw не может стоять сразу после could. Об упущенной возможности: could have seen.",
-     "en": "Saw cannot come straight after could. For a missed chance: could have seen."
+     "ru": "Здесь saw — прошедшая форма от see, и сразу после could её не ставят. Об упущенной возможности: could have seen.",
+     "en": "Here saw is the past simple of see, and it cannot come straight after could. For a missed chance: could have seen."
     },
     {
      "text": "could have saw",
@@ -1041,8 +1069,8 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": false,
-   "sentence": "Don't spend Christmas alone again! You ___ to us this year.",
-   "full": "Don't spend Christmas alone again! You could have come to us this year.",
+   "sentence": "You ___ to us for Christmas! Why did you stay at home on your own?",
+   "full": "You could have come to us for Christmas! Why did you stay at home on your own?",
    "options": [
     {
      "text": "could have came",
@@ -1088,7 +1116,7 @@
      "text": "could have run",
      "right": true,
      "tag": null,
-     "ru": "Провести приём одному было можно, но его отменили. Упущенная возможность: could have + третья форма, could have run.",
+     "ru": "Провести приём в одиночку было можно, но его отменили. Упущенная возможность: could have + третья форма, could have run.",
      "en": "Running the clinic alone was possible, but it was cancelled. A missed chance: could have + the third form, could have run."
     },
     {
@@ -1195,7 +1223,7 @@
      "right": false,
      "tag": "must-had",
      "ru": "После could нужен have: could have taken out, а не could had.",
-     "en": "After could you need have: could have taken out, not could had."
+     "en": "After could, you need have: could have taken out, not could had."
     },
     {
      "text": "could have taken out",
@@ -1236,6 +1264,13 @@
      "tag": "could-past-form",
      "ru": "Told — прошедшая форма, сразу после could её не ставят. Нужно could have told.",
      "en": "Told is a past form, and it cannot come right after could. The right form is could have told."
+    },
+    {
+     "text": "could had told",
+     "right": false,
+     "tag": "must-had",
+     "ru": "После could глагол в начальной форме: have, а не had. Нужно could have told.",
+     "en": "After could, the verb is in its base form: have, not had. So: could have told."
     }
    ],
    "translation_ru": null,
@@ -1367,7 +1402,7 @@
      "right": false,
      "tag": "must-had",
      "ru": "После could идёт have, а не had: could have taken.",
-     "en": "After could comes have, not had: could have taken."
+     "en": "Could is followed by have, not had: could have taken."
     },
     {
      "text": "Why? You could have taken it to my brother: he repairs bikes for a living!",
@@ -1399,7 +1434,7 @@
      "text": "We would come to help with the move last Saturday, but you didn't ask us.",
      "right": false,
      "tag": "would-for-would-have",
-     "ru": "С would come фраза говорила бы о сейчас или потом. А last Saturday — прошлое: would have come.",
+     "ru": "С would come фраза говорила бы о настоящем или будущем. А last Saturday — прошлое: would have come.",
      "en": "With would come, the sentence would speak of now or later. Last Saturday is past, so it is would have come."
     },
     {
@@ -1425,7 +1460,7 @@
      "text": "I know! I would fly back for it last month, but I was ill.",
      "right": false,
      "tag": "would-for-would-have",
-     "ru": "Would fly здесь говорило бы о сейчас или будущем, а last month — прошлое. Что были готовы сделать тогда: would have flown.",
+     "ru": "Would fly здесь говорило бы о настоящем или будущем, а last month — прошлое. Что были готовы сделать тогда: would have flown.",
      "en": "Here would fly would be about now or the future, but last month is past. For what someone was ready to do then: would have flown."
     },
     {
@@ -1472,7 +1507,7 @@
      "text": "Eighty euros? I would take a look at it yesterday, but you never said!",
      "right": false,
      "tag": "would-for-would-have",
-     "ru": "С would take фраза говорила бы о сейчас или потом. Но yesterday — прошлое: would have taken.",
+     "ru": "С would take фраза говорила бы о настоящем или будущем. Но yesterday — прошлое: would have taken.",
      "en": "With would take, the sentence would tell of now or later. But yesterday is past: would have taken."
     },
     {
@@ -1491,14 +1526,14 @@
    "kind": "pick_reply",
    "interest": "chatting",
    "contrast": false,
-   "sentence": "My car broke down yesterday on the way back from the lake!",
+   "sentence": "My car broke down on the way back from the lake, and I couldn't reach you!",
    "full": "Oh no! I would have driven out to get you yesterday, but my phone was off.",
    "options": [
     {
      "text": "Oh no! I would drive out to get you yesterday, but my phone was off.",
      "right": false,
      "tag": "would-for-would-have",
-     "ru": "Would drive здесь говорило бы о сейчас или будущем. Но вчерашний день прошёл: would have driven.",
+     "ru": "Would drive здесь говорило бы о настоящем или будущем. Но вчерашний день прошёл: would have driven.",
      "en": "Here would drive would be about now or the future. But yesterday is over: would have driven."
     },
     {
@@ -1538,7 +1573,7 @@
      "text": "Sorry! I would speak up in the last game, but my mic was broken.",
      "right": false,
      "tag": "would-for-would-have",
-     "ru": "С would speak фраза говорила бы о сейчас или будущем, а прошлая игра уже позади: would have spoken.",
+     "ru": "С would speak фраза говорила бы о настоящем или будущем, а прошлая игра уже позади: would have spoken.",
      "en": "With would speak, the sentence would be about now or the future, but the last game is over: would have spoken."
     },
     {
@@ -1571,8 +1606,8 @@
      "text": "We could have caught the last train and were home by one, but we could have left earlier.",
      "right": false,
      "tag": "could-have-for-managed",
-     "ru": "Could have caught значит, что на поезд не успели. Но к часу были дома, значит, успели: managed to catch.",
-     "en": "Could have caught says that it did not happen. But we were home by one, so we did catch it: managed to catch."
+     "ru": "Здесь could have caught значит, что на поезд не успели. Но к часу были дома, значит, успели: managed to catch.",
+     "en": "Here could have caught says that it did not happen. But we were home by one, so we did catch it: managed to catch."
     },
     {
      "text": "We managed to catch the last train and were home by one, but we could have left earlier.",
@@ -1611,8 +1646,8 @@
      "text": "I could have finished, so I'm in the next round, but I could have written it better.",
      "right": false,
      "tag": "could-have-for-managed",
-     "ru": "Could have finished значит, что закончить не удалось. Но следующий этап показывает, что закончили: was able to finish.",
-     "en": "Could have finished says that it did not happen. But you are in the next round, so you did finish: was able to finish."
+     "ru": "Здесь could have finished значит, что закончить не удалось. Но следующий этап показывает, что закончили: was able to finish.",
+     "en": "Here could have finished says that it did not happen. But you are in the next round, so you did finish: was able to finish."
     }
    ],
    "translation_ru": null,
@@ -1644,8 +1679,8 @@
      "text": "We could have done it more easily, but we could have held the point, so we won the round.",
      "right": false,
      "tag": "could-have-for-managed",
-     "ru": "Could have held значит, что точку не удержали. Но раунд выигран, значит, удержали: managed to hold.",
-     "en": "Could have held says that it did not happen. But we won the round, so we did hold the point: managed to hold."
+     "ru": "Здесь could have held значит, что точку не удержали. Но раунд выигран, значит, удержали: managed to hold.",
+     "en": "Here could have held says that it did not happen. But we won the round, so we did hold the point: managed to hold."
     },
     {
      "text": "We could have done it more easily, but we managed to hold the point, so we won the round.",
@@ -1663,29 +1698,29 @@
    "kind": "pick_sentence",
    "interest": "medicine",
    "contrast": false,
-   "sentence": "Как сказать: «Мне удалось попасть к врачу в понедельник, так что я снова на работе. Хотя позвонить можно было и раньше»?",
-   "full": "I managed to see a doctor on Monday, so I'm back at work. I could have called sooner.",
+   "sentence": "Как сказать: «Позвонить можно было и раньше, но к врачу мне попасть удалось, так что я снова на работе»?",
+   "full": "I could have called sooner, but I was able to see a doctor, so I'm back at work.",
    "options": [
     {
-     "text": "I managed to see a doctor on Monday, so I'm back at work. I could have called sooner.",
-     "right": true,
-     "tag": null,
-     "ru": "К врачу попасть удалось, поэтому человек уже на работе: managed to see. А позвонить раньше было можно, но не вышло: could have called.",
-     "en": "The visit happened, so the speaker is back at work: managed to see. Calling sooner was possible but did not happen: could have called."
-    },
-    {
-     "text": "I could have seen a doctor on Monday, so I'm back at work. I could have called sooner.",
-     "right": false,
-     "tag": "could-have-for-managed",
-     "ru": "Could have seen значит, что к врачу не попали. Но человек уже на работе, значит, приём был: managed to see.",
-     "en": "Could have seen says that it did not happen. But the speaker is back at work, so the visit did happen: managed to see."
-    },
-    {
-     "text": "I managed to see a doctor on Monday, so I'm back at work. I could had called sooner.",
+     "text": "I could had called sooner, but I was able to see a doctor, so I'm back at work.",
      "right": false,
      "tag": "must-had",
-     "ru": "Во втором предложении had стоит после could. После could нужен have: could have called.",
-     "en": "In the second sentence, had comes after could. Could takes have: could have called."
+     "ru": "В первой части после could стоит had, а нужен have: could have called.",
+     "en": "In the first part, could is followed by had, but it needs have: could have called."
+    },
+    {
+     "text": "I could have called sooner, but I was able to see a doctor, so I'm back at work.",
+     "right": true,
+     "tag": null,
+     "ru": "Позвонить раньше было можно, но не вышло: could have called. А к врачу попасть удалось, и человек уже на работе: was able to see.",
+     "en": "Calling sooner was possible but did not happen: could have called. The visit did happen, and the speaker is back at work: was able to see."
+    },
+    {
+     "text": "I could have called sooner, but I could have seen a doctor, so I'm back at work.",
+     "right": false,
+     "tag": "could-have-for-managed",
+     "ru": "Здесь could have seen значит, что к врачу не попали. Но человек уже на работе, значит, приём был: was able to see.",
+     "en": "Here could have seen says that it did not happen. But the speaker is back at work, so the visit did happen: was able to see."
     }
    ],
    "translation_ru": null,
@@ -1703,8 +1738,8 @@
      "text": "I could have passed, so I can drive now! I could have parked better, though.",
      "right": false,
      "tag": "could-have-for-managed",
-     "ru": "Could have passed значит, что экзамен не сдан. Но водить уже можно, значит, сдан: managed to pass.",
-     "en": "Could have passed says that it did not happen. But you can drive now, so you did pass: managed to pass."
+     "ru": "Здесь could have passed значит, что экзамен не сдан. Но водить уже можно, значит, сдан: managed to pass.",
+     "en": "Here could have passed says that it did not happen. But you can drive now, so you did pass: managed to pass."
     },
     {
      "text": "I managed to pass, so I can drive now! I could have parked better, though.",
