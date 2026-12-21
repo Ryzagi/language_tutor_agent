@@ -679,6 +679,18 @@ GONE_LIVE: tuple[str, ...] = (
     "b2-gerund-infinitive-meaning",
     "b2-suggest-pattern",
     "b2-reported-questions",
+    "b2-reported-commands",
+    "b2-unless-in-case",
+    "b2-wish-past",
+    "b2-must-cant-present",
+    "b2-likely-bound",
+    "b2-modal-past-deduction",
+    "b2-should-have",
+    "b2-had-better-rather",
+    "b2-passive-tenses",
+    "b2-passive-two-objects",
+    "b2-have-done",
+    "b2-non-defining",
 )
 
 
