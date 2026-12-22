@@ -83,9 +83,9 @@ class Misc(CallbackData, prefix="x"):
 
 
 class Menu(CallbackData, prefix="mn"):
-    """A button of the menu: ``today``, ``plan``, ``stats``, ``profile``, ``friends`` or ``help``; ``cont`` on the
-    menu of a learner still in onboarding; ``lang`` on both, and ``lang-ru`` or ``lang-en`` on the language screen it
-    opens."""
+    """A button of the menu: ``today``, ``plan``, ``stats``, ``words``, ``friends``, ``profile`` or ``help``; ``cont``
+    on the menu of a learner still in onboarding; ``lang`` on both, and ``lang-ru`` or ``lang-en`` on the language
+    screen it opens."""
 
     k: str
 
@@ -96,3 +96,15 @@ class Fr(CallbackData, prefix="fr"):
 
     k: str
     v: int
+
+
+class Wd(CallbackData, prefix="wd"):
+    """My words: ``list`` with the page in ``i``, ``menu``, ``go`` to start a review and ``day`` to start one from the
+    day card; ``show``, ``know`` and ``no`` on a card, with every field."""
+
+    k: str
+    w: int = 0  # the word's id
+    d: int = 0  # the due_day the word was shown with
+    i: int = 0  # the card's place in the review, from 1
+    n: int = 0  # the cards of the review
+    y: int = 0  # how many of the cards before this one he knew

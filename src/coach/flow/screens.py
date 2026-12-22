@@ -159,8 +159,8 @@ def _menu_screen(tx: LearnerTx) -> Screen:
     rows = (
         (_menu_button(t.MENU_BUTTON_TODAY, "today"),),
         (_menu_button(t.MENU_BUTTON_PLAN, "plan"), _menu_button(t.MENU_BUTTON_STATS, "stats")),
-        (_menu_button(t.MENU_BUTTON_PROFILE, "profile"), _menu_button(t.MENU_BUTTON_FRIENDS, "friends")),
-        (_menu_button(t.MENU_BUTTON_HELP, "help"),),
+        (_menu_button(t.MENU_BUTTON_WORDS, "words"), _menu_button(t.MENU_BUTTON_FRIENDS, "friends")),
+        (_menu_button(t.MENU_BUTTON_PROFILE, "profile"), _menu_button(t.MENU_BUTTON_HELP, "help")),
         language,
     )
     return Screen(t.MENU, rows)

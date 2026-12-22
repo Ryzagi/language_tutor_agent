@@ -18,7 +18,16 @@ from tests.shell.conftest import T0, make_learner
 
 ASK, YES, NO = (Misc(k="del", v=v).pack() for v in ("ask", "yes", "no"))
 HOUR = timedelta(hours=1)
-TABLES = ("notebook", "engine_call", "event", "sent", "report", "placement_run", "outbox")  # every table with his id
+TABLES = (
+    "notebook",
+    "engine_call",
+    "event",
+    "sent",
+    "report",
+    "placement_run",
+    "outbox",
+    "word",
+)  # every table with his id
 
 
 async def fetch(pool: Any, sql: str, *args: Any) -> list[dict[str, Any]]:
@@ -128,6 +137,10 @@ async def test_yes_deletes_all_his_rows_even_when_the_tap_crosses_a_day_boundary
             "insert into coach.placement_run (learner_id, kind, state, started_at, finished_at, result_level)"
             " values (%s, 'first', %s, %s, %s, 3)",
             (learner.id, Jsonb(placement_to_json(placement.start())), T0, T0),
+        )
+        await conn.execute(
+            "insert into coach.word (learner_id, word, translation, added_at, due_day) values (%s, 'tank', 'танк', %s, 2)",
+            (learner.id, T0),
         )
         # The boundary has passed: the tap runs begin_day and logs it before it deletes.
         await conn.execute("update coach.learner set next_boundary_at = %s where id = %s", (T0 - HOUR, learner.id))
