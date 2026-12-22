@@ -69,6 +69,7 @@ def buttons(screen) -> list[list[tuple[str, str]]]:
 def explain(chosen: int | None, exercise: Exercise | None = None, **overrides) -> str:
     kwargs = {
         "theme_title": "Present Perfect <since>",
+        "title_lang": "ru",
         "explain_lang": "ru",
         "level": Level.B1,
         "counter_line": None,
@@ -270,6 +271,7 @@ def test_the_explanation_buttons(extras_due):
         ex(),
         0,
         theme_title="t",
+        title_lang="ru",
         explain_lang="ru",
         level=Level.B1,
         counter_line=None,

@@ -355,13 +355,14 @@ def _is_option(ex: Exercise, option: int) -> bool:
 def _explanation(tx: LearnerTx, ex: Exercise, chosen: int | None, serial: int, counter_line: str | None) -> Screen:
     """The explanation of ``ex`` after the answer ``chosen``, read from his notebook as it is after the answer, so a
     repeated tap the same day gets the same screen. The theme's title is English when his interface or his
-    explanations are."""
+    explanations are, and then it is shown without the English term beside it."""
     nb, lang = _nb(tx), tx.learner.explain_lang
     title_lang = "en" if "en" in (lang, texts.lang(tx.learner.language_code)) else "ru"
     return explanation_screen(
         ex,
         chosen,
         theme_title=tx.content.title(ex.theme_id, title_lang),
+        title_lang=title_lang,
         explain_lang=lang,
         level=nb.level,
         counter_line=counter_line,

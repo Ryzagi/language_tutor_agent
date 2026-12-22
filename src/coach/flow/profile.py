@@ -217,7 +217,7 @@ async def _retake(tx: LearnerTx, now: datetime) -> list[Out]:
         # in UTC: the database hands back its session's zone, where adding days would follow its clock changes
         opens = None if last is None else last.astimezone(UTC) + timedelta(days=RULES.retake_every_days)
         if opens is not None and now < opens:
-            date = opens.astimezone(ZoneInfo(zone)).strftime("%d.%m.%Y")
+            date = texts.day(opens.astimezone(ZoneInfo(zone)).date(), tx.learner.language_code)
             return [Send(Screen(_texts(tx.learner).PROFILE_RETAKE_WAIT.format(date=date)))]
         tx.update(last_placement_at=now)
     return await placement_flow.begin(tx, now, kind="retake")

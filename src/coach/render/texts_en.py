@@ -48,7 +48,7 @@ STREAK_NOTE_FREEZE = "🥶 <b>A freeze kept your streak going</b> on the day you
 RUN_COUNTER = "Question <b>{n}/{total}</b>"
 RUN_ENDED_NO_STOCK = (
     "<b>I had to stop the check</b>: there are no new questions on this topic yet. "
-    "This attempt doesn't count, so try again later."
+    "Your attempt isn't used up, so try again later."
 )
 DAY_DONE = "🏁 <b>You're all done for today.</b>\nYour next question comes at <b>{time}</b>. If you'd like more, tap “One more”."
 BUTTON_ONE_MORE = "➕ One more"
@@ -75,9 +75,9 @@ BUTTON_TAKE_CHECK = "Take the check"
 BUTTON_NOT_NOW = "Not now"
 TEST_OUT_OFFER = (
     "<b>Your first five answers on “{title}” are right.</b>\n"
-    "You can pass it right away: five right answers in a row and the topic counts as learned."
+    "You can take a check of it right away: five right answers in a row and the topic counts as learned."
 )
-BUTTON_TEST_OUT = "Pass it now"
+BUTTON_TEST_OUT = "Start the check"
 THEME_STUCK = "<b>“{title}” isn't clicking yet.</b>\nLet's strengthen the basics."
 HOLE_FOUND = "<b>A check showed that “{title}” needs some work.</b>\nIt's been added to your plan."
 THEME_REOPENED = "<b>“{title}” is back for a little while</b>: a mistake from it keeps coming up."

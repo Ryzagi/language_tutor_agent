@@ -7,7 +7,7 @@ import ast
 import html
 import re
 from dataclasses import replace
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -17,10 +17,14 @@ from aiogram.methods import AnswerCallbackQuery, SendMessage
 from coach.content.model import INTERESTS
 from coach.engine.levels import Level
 from coach.engine.notebook import Streak, TagHit
+from coach.engine.rules import RULES
 from coach.engine.session import new_notebook
-from coach.flow import daily, onboarding
+from coach.flow import daily, onboarding, profile
+from coach.flow.out import Screen, Send
 from coach.render import cards, texts_en, texts_ru
 from coach.render.callbacks import Ans, Menu, Onb
+from coach.render.texts import day as written_day
+from coach.store import stock
 from coach.store.learners import learner_tx
 from tests.shell.conftest import T0, Shown, make_learner
 from tests.shell.test_friends import (
@@ -207,6 +211,49 @@ async def test_a_russian_learner_with_english_explanations_keeps_his_russian_int
     assert explained.labels[0] == texts_ru.BUTTON_NEXT
 
 
+async def topic_line(harness: Any, ui: str, explain_lang: str) -> tuple[str, Any]:
+    """The topic line of his first explanation at B1, after "I don't know", and the exercise it explains."""
+    await make_learner(harness.pool, harness.content, language_code=ui, explain_lang=explain_lang)
+    await harness.tap(UID, Menu(k="today").pack(), message_id=3)
+    question = question_in(harness)
+    serial = int(question.buttons[0].split(":")[1])
+    await harness.tap(UID, Ans(s=serial, o=9).pack(), message_id=question.message_id)
+    [explained] = [shown for shown in harness.chat(UID) if shown.message_id == question.message_id]
+    async with learner_tx(harness.pool, harness.contents, UID, T0) as tx:
+        assert tx is not None
+        sent = await stock.get_sent(tx, serial)
+    assert sent is not None
+    [line] = [line for line in explained.text.split("\n") if line.startswith("📚")]
+    return line, sent.exercise
+
+
+@pytest.mark.parametrize("ui", ["en", "ru"])
+@pytest.mark.parametrize("explain_lang", ["en", "ru"])
+async def test_the_topic_line_at_b1_names_the_theme_once(harness, ui, explain_lang):
+    line, ex = await topic_line(harness, ui, explain_lang)
+    t = texts_en if ui == "en" else texts_ru
+    title_en = html.escape(harness.content.title(ex.theme_id, "en"))
+    assert html.escape(ex.term_en) == title_en  # as in the stock: the term is the English title
+    if ui == explain_lang == "ru":  # exactly as before: the Russian title, the English term in brackets
+        title_ru = html.escape(harness.content.title(ex.theme_id, "ru"))
+        assert line == t.EXPLAIN_THEME_TERM.format(title=title_ru, term=title_en)
+    else:  # the English title once, and no bracket
+        assert line == t.EXPLAIN_THEME.format(title=title_en)
+        assert line.count(title_en) == 1
+
+
+async def test_an_english_learner_at_b1_reads_the_topic_once_without_a_bracket(harness):
+    line, ex = await topic_line(harness, "en", "ru")
+    title = html.escape(harness.content.title(ex.theme_id, "en"))
+    assert line == f"📚 <b>Topic:</b> {title}" and line.count(title) == 1
+
+
+async def test_a_russian_learner_at_b1_still_reads_the_russian_title_with_the_english_term(harness):
+    line, ex = await topic_line(harness, "ru", "ru")
+    title_ru = html.escape(harness.content.title(ex.theme_id, "ru"))
+    assert line == f"📚 <b>Тема:</b> {title_ru} ({html.escape(ex.term_en)})"
+
+
 async def test_the_day_card_comes_in_english(pool, content, contents):
     await make_learner(pool, content, language_code="en")
     async with learner_tx(pool, contents, UID, T0) as tx:
@@ -219,6 +266,31 @@ async def test_the_day_card_comes_in_english(pool, content, contents):
     assert not [b.text for row in card.rows for b in row if CYRILLIC.search(b.text)]
     assert outs and all(not CYRILLIC.search(o.screen.text) for o in outs if hasattr(o, "screen"))
     assert html.escape(content.title(first_theme(content), "en")) in card.text
+
+
+@pytest.mark.parametrize("code, t, shown", [("en", texts_en, "8 December 2026"), ("ru", texts_ru, "08.12.2026")])
+async def test_the_retake_s_date_is_written_as_his_language_writes_a_date(pool, content, contents, code, t, shown):
+    last = T0 - timedelta(days=RULES.retake_every_days - 1)  # it opens again at T0 + 1 day, 07:00 in Berlin
+    await make_learner(pool, content, last_placement_at=last, language_code=code)
+    async with learner_tx(pool, contents, UID, T0) as tx:
+        assert tx is not None
+        outs = await profile.choose(tx, T0, "retake", "1")
+    assert outs == [Send(Screen(t.PROFILE_RETAKE_WAIT.format(date=shown)))]
+
+
+@pytest.mark.parametrize(
+    "when, code, shown",
+    [
+        (date(2027, 3, 22), "en", "22 March 2027"),
+        (date(2027, 3, 5), "en-GB", "5 March 2027"),
+        (date(2027, 1, 1), "en", "1 January 2027"),
+        (date(2027, 12, 31), "en", "31 December 2027"),
+        (date(2027, 3, 5), "ru", "05.03.2027"),
+        (date(2027, 12, 31), None, "31.12.2027"),
+    ],
+)
+def test_a_date_is_written_with_the_english_month_s_name_or_the_russian_way(when, code, shown):
+    assert written_day(when, code) == shown
 
 
 # What the worker sends

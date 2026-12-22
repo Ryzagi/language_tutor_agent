@@ -347,6 +347,7 @@ def explained(content, ex, chosen, serial, *, counter_line, extras_due, level=Le
         ex,
         chosen,
         theme_title=content.title(ex.theme_id),
+        title_lang="ru",
         explain_lang="ru",
         level=level,
         counter_line=counter_line,

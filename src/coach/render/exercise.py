@@ -85,6 +85,7 @@ def explanation_screen(
     chosen: int | None,
     *,
     theme_title: str,
+    title_lang: str,
     explain_lang: str,
     level: Level,
     counter_line: str | None,
@@ -96,7 +97,8 @@ def explanation_screen(
     verdict, the correct sentence in bold, the words that fill its gap underlined, and why it is right; every wrong
     option in its own quote behind a cross with why it is wrong under it, his own wrong choice first and named as his,
     the others in option order; last a glossed word. The correct sentence is shown once and nothing is folded.
-    ``chosen`` is the option index, None for "I don't know"."""
+    ``chosen`` is the option index, None for "I don't know". From B1 the exercise's English term follows a Russian
+    ``theme_title`` (``title_lang`` "ru") in brackets; an English title is the term already, so it stands alone."""
     right = next(o for o in ex.options if o.right)
     mine = None if chosen is None else ex.options[chosen]
     if mine is None:
@@ -106,7 +108,7 @@ def explanation_screen(
     else:
         verdict = t.EXPLAIN_WRONG
     title = html.escape(theme_title)
-    if level >= Level.B1 and ex.term_en:
+    if level >= Level.B1 and ex.term_en and title_lang == "ru":
         theme = t.EXPLAIN_THEME_TERM.format(title=title, term=html.escape(ex.term_en))
     else:
         theme = t.EXPLAIN_THEME.format(title=title)

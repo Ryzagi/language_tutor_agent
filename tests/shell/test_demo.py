@@ -1237,6 +1237,7 @@ def test_every_exercise_renders_as_telegram_html(exercise):
                 exercise,
                 chosen,
                 theme_title=info.title_ru,
+                title_lang="ru",
                 explain_lang=lang,
                 level=level,
                 counter_line=COUNTER,
