@@ -404,6 +404,12 @@ def test_last_week_is_named_only_when_this_one_has_more_days(t, before, more):
 
 
 @BOTH
+def test_the_last_place_among_friends_is_left_out(t):
+    assert "🤝" in note_screen(replace(FULL, place=(3, 4)), t).text
+    assert "🤝" not in note_screen(replace(FULL, place=(4, 4)), t).text
+
+
+@BOTH
 def test_a_streak_of_one_and_a_mistake_made_once_are_left_out(t):
     screen = note_screen(replace(FULL, streak=1, mistake=Mistake("Articles", 1, 77)), t)
     assert "🥵" not in screen.text and "Articles" not in screen.text and len(screen.rows) == 1

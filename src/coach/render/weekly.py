@@ -47,15 +47,16 @@ class Week:
 
 def note_screen(week: Week, t: ModuleType) -> Screen:
     """The note: his days and answers, what he learned or practises, his recurring mistake, what is next and his place
-    among friends, then a closing line. What has nothing to show is left out. Under it the day's question, and the
-    rule of the mistake when its card can be opened."""
+    among friends, then a closing line. What has nothing to show is left out, and so is the last place among friends:
+    a note never reads as a reproach. Under it the day's question, and the rule of the mistake when its card can be
+    opened."""
     mistake = week.mistake if week.mistake is not None and week.mistake.hits >= _MISTAKE_FROM else None
     ahead = []
     if mistake is not None:
         ahead.append(t.WEEKLY_MISTAKE.format(title=html.escape(mistake.title), hits=mistake.hits))
     if week.next_title is not None:
         ahead.append(t.WEEKLY_NEXT.format(title=html.escape(week.next_title)))
-    if week.place is not None:
+    if week.place is not None and week.place[0] < week.place[1]:
         place, total = week.place
         ahead.append(t.WEEKLY_PLACE.format(place=place, total=total))
     blocks = [[t.WEEKLY_TITLE], _counts(week, t), _topics(week, t), ahead, [_closing(week, t)]]
