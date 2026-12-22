@@ -3,6 +3,7 @@ import pytest
 from coach.content.fixture import fixture_themes
 from coach.render.callbacks import (
     Ans,
+    Ask,
     Down,
     Easy,
     Fr,
@@ -48,6 +49,7 @@ LONGEST_THEME = max(THEME_IDS, key=lambda th: len(th.encode()))
         (Prof(k="zone", v="Europe/Berlin"), "pf:zone:Europe/Berlin"),
         (Misc(k="del", v="ask"), "x:del:ask"),
         (Fr(k="rm", v=7), "fr:rm:7"),
+        (Ask(k="ask", s=7), "q:ask:7"),
     ],
 )
 def test_the_packed_form(data, packed):

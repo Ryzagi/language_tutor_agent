@@ -72,3 +72,9 @@ def test_a_first_line_too_long_is_cut_outside_tags_and_entities_and_closed():
     assert len(text) <= MAX_TEXT
     assert_telegram_html(text)
     assert Screen("x" * 5000).text == "x" * (MAX_TEXT - 1) + "…"
+
+
+def test_a_reply_survives_the_outbox_and_a_plain_send_is_stored_as_before():
+    sends = [Send(Screen("answer"), reply_to=17), Send(Screen("plain"))]
+    stored = sends_to_json(sends)
+    assert sends_from_json(stored) == tuple(sends) and "reply_to" not in stored[1]

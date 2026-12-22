@@ -14,6 +14,8 @@ log = logging.getLogger(__name__)
 TRANSACTION_POOLER_PORT = "6543"
 DEFAULT_BETA_LIMIT = 200
 DEFAULT_AI_MODEL = "gpt-5.4"
+DEFAULT_ASK_MODEL = "gpt-5.4-mini"
+DEFAULT_ASK_PER_DAY = 3
 
 
 class SettingsError(ValueError):
@@ -36,6 +38,11 @@ class Settings:
     # night's writing is off while the first is 0, or the second with two models (coach.pipeline.night).
     night_tokens: int = 0
     night_check_tokens: int = 0
+    # Learners' questions about an exercise (coach.bot.asking): the tokens they may use together in one UTC day, 0 for
+    # off; the questions one learner may ask in one of his days; the model that answers.
+    ask_tokens: int = 0
+    ask_per_day: int = DEFAULT_ASK_PER_DAY
+    ai_ask_model: str = DEFAULT_ASK_MODEL
 
     @classmethod
     def from_env(cls, env: Mapping[str, str]) -> "Settings":
@@ -56,6 +63,9 @@ class Settings:
             ai_write_effort=_optional(env, "COACH_AI_WRITE_EFFORT"),
             night_tokens=_count(env, "COACH_NIGHT_TOKENS"),
             night_check_tokens=_count(env, "COACH_NIGHT_CHECK_TOKENS"),
+            ask_tokens=_count(env, "COACH_ASK_TOKENS", off=_ASK_OFF),
+            ask_per_day=_count(env, "COACH_ASK_PER_DAY", default=DEFAULT_ASK_PER_DAY, off=_ASK_OFF),
+            ai_ask_model=_optional(env, "COACH_AI_ASK_MODEL") or DEFAULT_ASK_MODEL,
         )
 
 
@@ -96,19 +106,22 @@ def _number(env: Mapping[str, str], name: str) -> int | None:
         raise SettingsError(f"{name} must be a whole number, not {value!r}") from None
 
 
-def _count(env: Mapping[str, str], name: str) -> int:
-    """A whole number of 0 or more; 0 when it is not set. A value that is none is read as 0 too, with one warning that
-    names the setting and not its value: these settings turn the night's writing on, and a typo in one must leave it
-    off rather than stop the bot and the worker at start-up."""
+_ASK_OFF = "learners' questions to the coach are off"
+
+
+def _count(env: Mapping[str, str], name: str, *, default: int = 0, off: str = "the night's writing is off") -> int:
+    """A whole number of 0 or more; ``default`` when it is not set. A value that is none is read as 0, with one warning
+    that names the setting and not its value and says what is then ``off``: these settings turn on what spends money,
+    and a typo in one must leave it off rather than stop the bot and the worker at start-up."""
     value = _optional(env, name)
     if value is None:
-        return 0
+        return default
     try:
         number = int(value)
     except ValueError:
         number = -1
     if number < 0:
-        log.warning("%s is not a whole number of 0 or more, so it is read as 0: the night's writing is off", name)
+        log.warning("%s is not a whole number of 0 or more, so it is read as 0: %s", name, off)
         return 0
     return number
 

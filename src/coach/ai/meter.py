@@ -40,6 +40,7 @@ RESERVE: Mapping[Step, int] = MappingProxyType(
         Step.PAIRWISE: 3_000,
         Step.EXPLAIN: 5_000,
         Step.SAFETY: 4_000,
+        Step.ASK: 5_000,  # the longest prompt is under 3,000, and the adapter caps the answer (MAX_OUTPUT)
     }
 )
 

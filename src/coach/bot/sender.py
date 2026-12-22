@@ -16,7 +16,7 @@ from datetime import datetime
 
 from aiogram import Bot
 from aiogram.exceptions import TelegramBadRequest, TelegramForbiddenError, TelegramRetryAfter
-from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message
+from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message, ReplyParameters
 
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.store import learners, stock
@@ -167,8 +167,16 @@ async def _call(bot: Bot, chat_id: int, out: Send | Edit) -> Message | bool:
     keyboard = _keyboard(out.screen)
     if isinstance(out, Send):
         silent = True if out.silent else None
+        reply = None
+        if out.reply_to is not None:
+            reply = ReplyParameters(message_id=out.reply_to, allow_sending_without_reply=True)
         return await bot.send_message(
-            chat_id, out.screen.text, parse_mode="HTML", reply_markup=keyboard, disable_notification=silent
+            chat_id,
+            out.screen.text,
+            parse_mode="HTML",
+            reply_markup=keyboard,
+            disable_notification=silent,
+            reply_parameters=reply,
         )
     return await bot.edit_message_text(
         text=out.screen.text, chat_id=chat_id, message_id=out.message_id, parse_mode="HTML", reply_markup=keyboard

@@ -219,12 +219,14 @@ async def rule(tx: LearnerTx, now: datetime, serial: int) -> list[Out]:
     return [Send(rule_card_screen(tx.content.themes[sent.exercise.theme_id]))]
 
 
-async def answer(tx: LearnerTx, now: datetime, serial: int, option: int, message_id: int) -> list[Out]:
+async def answer(
+    tx: LearnerTx, now: datetime, serial: int, option: int, message_id: int, *, ask: bool = False
+) -> list[Out]:
     """His tap on ``option`` (9 for "I don't know") of the question with this serial, in the message ``message_id``:
     the explanation edited into that message, then the messages the answer's effects bring and the day's end. A tap
     before he is done with onboarding, on no question of his, on no option of it, or on an older copy of it is an old
     button; a question answered before gets its explanation again and counts once; one neither open today nor kept
-    from yesterday has expired."""
+    from yesterday has expired. ``ask``: the explanation carries the button that asks the coach a question."""
     t = _texts(tx)
     if tx.learner.onboarding_step != "done":  # a question his first session left open before the setup came first
         return [Toast(t.TOAST_OLD_BUTTON)]
@@ -235,7 +237,7 @@ async def answer(tx: LearnerTx, now: datetime, serial: int, option: int, message
     if sent.answered_at is not None:
         line = _counter_line(nb, ex.theme_id, sent.counter_before, sent.counter_after, t)
         outs: list[Out] = [
-            Edit(message_id, _explanation(tx, ex, sent.option_index, serial, line)),
+            Edit(message_id, _explanation(tx, ex, sent.option_index, serial, line, ask=ask)),
             Toast(t.TOAST_ALREADY_ANSWERED),
         ]
         today = nb.today
@@ -299,7 +301,7 @@ async def answer(tx: LearnerTx, now: datetime, serial: int, option: int, message
         line = t.RUN_COUNTER.format(n=run_right, total=RULES.test_out_length)
     else:
         line = _counter_line(new, ex.theme_id, counter_before, counter_after, t)
-    outs = [Edit(message_id, _explanation(tx, ex, chosen, serial, line))]
+    outs = [Edit(message_id, _explanation(tx, ex, chosen, serial, line, ask=ask))]
     outs += await present_effects(tx, effects, cause=cause)
     after = _nb(tx)
     passed_by_test_out = any(isinstance(effect, ThemePassed) and effect.by_test_out for effect in effects)
@@ -352,7 +354,9 @@ def _is_option(ex: Exercise, option: int) -> bool:
     return option == _DONT_KNOW or 0 <= option < len(ex.options)
 
 
-def _explanation(tx: LearnerTx, ex: Exercise, chosen: int | None, serial: int, counter_line: str | None) -> Screen:
+def _explanation(
+    tx: LearnerTx, ex: Exercise, chosen: int | None, serial: int, counter_line: str | None, *, ask: bool
+) -> Screen:
     """The explanation of ``ex`` after the answer ``chosen``, read from his notebook as it is after the answer, so a
     repeated tap the same day gets the same screen. The theme's title is English when his interface or his
     explanations are, and then it is shown without the English term beside it."""
@@ -369,6 +373,7 @@ def _explanation(tx: LearnerTx, ex: Exercise, chosen: int | None, serial: int, c
         serial=serial,
         extras_due=nb.today.extras_left > 0 and not nb.today.extras_deferred,
         t=_texts(tx),
+        ask=ask,
     )
 
 

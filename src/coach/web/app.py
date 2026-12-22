@@ -34,6 +34,7 @@ from aiogram.types import Update
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 
+from coach.bot import asking
 from coach.bot.app import ALLOWED_UPDATES, Deps, bot_username, build_dispatcher, set_commands, system_seed
 from coach.bot.sender import Sender
 from coach.settings import Settings, SettingsError, read_env_file
@@ -127,6 +128,7 @@ def create_app(
 
             app.state.bot, app.state.dp, app.state.deps, app.state.drain_step = bot, dp, deps, drain_step
             app.state.deaf = False
+            deps.ask = asking.open_desk(settings, pool, deps.contents, deps.sender, now)
             app.state.drain_task = asyncio.create_task(drain_forever())
             app.state.polling_task = None if webhook else asyncio.create_task(poll())
             try:
@@ -135,6 +137,8 @@ def create_app(
                 shutting_down = True
                 if app.state.polling_task is not None:
                     await _stop_polling(dp, app.state.polling_task)
+                if deps.ask is not None:  # no update comes any more: the answers in hand are given or given up
+                    await deps.ask.aclose()
                 app.state.drain_task.cancel()
                 with contextlib.suppress(asyncio.CancelledError):
                     await app.state.drain_task

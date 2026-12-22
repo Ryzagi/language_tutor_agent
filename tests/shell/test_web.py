@@ -23,6 +23,7 @@ from aiogram.types import BotFullInfo
 from psycopg.types.json import Jsonb
 
 import coach.web.app as web_app
+from coach.ai import openai_client
 from coach.flow.out import Screen, Send
 from coach.render.callbacks import Ans, Next
 from coach.settings import Settings, SettingsError
@@ -375,3 +376,24 @@ async def test_real_long_polling_hands_an_update_to_a_handler_and_shuts_down_cle
     assert polls and all(c.allowed_updates == ALLOWED for c in polls)
     assert (app.state.polling_task.done(), stops.count) == (True, 0)
     assert asyncio.all_tasks() == before  # nothing the app started is left pending
+
+
+async def test_the_web_process_opens_the_questions_desk_only_when_it_is_on_and_closes_its_client(pool, monkeypatch):
+    built, closed = [], []
+
+    class Client:
+        def __init__(self, *args, **kwargs):
+            built.append(kwargs["checker_model"])
+
+        async def aclose(self):
+            closed.append(True)
+
+    monkeypatch.setattr(openai_client, "OpenAiClient", Client)
+    async with running(pool) as (app, _, _):
+        assert app.state.deps.ask is None
+    assert not built
+    on = replace(settings_for(pool.conninfo), openai_content_key="sk-test-never-used", ask_tokens=100_000)
+    app = create_app(on, session=RecordingSession(), clock=lambda: T0)
+    async with app.router.lifespan_context(app):
+        assert app.state.deps.ask is not None and not closed
+    assert built == ["gpt-5.4-mini"] and closed == [True]

@@ -508,3 +508,17 @@ UI_LANG = (
 BUTTON_UI_LANG_RU = "Русский"
 BUTTON_UI_LANG_EN = "English"
 TOAST_UI_LANG_SET = "Done: the menu and messages are in English now."
+
+# A question to the coach
+
+BUTTON_ASK = "❓ Ask a question"
+BUTTON_ASK_AGAIN = "❓ Another question"
+BUTTON_ASK_CANCEL = "Cancel"
+ASK_PROMPT = "❓ Write your question about this exercise in one message.\nQuestions left today: <b>{left}</b>."
+ASK_CANCELLED = "OK, no question."
+ASK_TOO_LONG = "That's a bit long: {length} characters, and I read up to {limit}. Shorten it and send it again."
+ASK_ANSWER = "💬 {answer}"
+ASK_OFF_TOPIC = "I only answer questions about this exercise and its rule."
+ASK_FAILED = "I couldn't answer that. This question wasn't counted, so try again a bit later."
+TOAST_ASK_NONE_LEFT = "You've used today's questions. New ones come tomorrow."
+TOAST_ASK_CLOSED = "I can't answer right now. Try again later."

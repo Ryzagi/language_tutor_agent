@@ -17,11 +17,12 @@ from aiogram.exceptions import TelegramAPIError
 from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import CallbackQuery, ChatMemberUpdated, Message
 
-from coach.flow import account, controls, daily, friends, onboarding, placement, profile, reports, screens
+from coach.flow import account, ask, controls, daily, friends, onboarding, placement, profile, reports, screens
 from coach.flow.out import Out, Screen, Send, Toast
 from coach.render import texts
 from coach.render.callbacks import (
     Ans,
+    Ask,
     Down,
     Easy,
     Fr,
@@ -72,7 +73,10 @@ async def _tap(deps: "Deps", bot: Bot, query: CallbackQuery, flow: Flow) -> None
     await deps.sender.deliver(bot, chat_id, learner_id, outs, callback_query_id=query.id)  # after the commit
 
 
-async def _say(deps: "Deps", bot: Bot, message: Message, flow: Flow) -> None:
+async def _say(
+    deps: "Deps", bot: Bot, message: Message, flow: Flow, *, committed: Callable[[], None] | None = None
+) -> None:
+    """``committed`` is called once the transaction has committed, before anything is sent."""
     user = message.from_user
     assert user is not None, "a message in a private chat has a sender"
     now = deps.clock()
@@ -83,6 +87,8 @@ async def _say(deps: "Deps", bot: Bot, message: Message, flow: Flow) -> None:
         else:
             outs = await daily.enter(tx, now) + await flow(tx, now)
             chat_id, learner_id = tx.learner.chat_id, tx.learner.id
+    if committed is not None:
+        committed()
     await deps.sender.deliver(bot, chat_id, learner_id, outs)  # after the commit
 
 
@@ -144,7 +150,12 @@ def build_router(deps: "Deps") -> Router:
     async def on_ans(query: CallbackQuery, callback_data: Ans, bot: Bot) -> None:
         message_id = query.message.message_id if query.message is not None else 0
         await _tap(
-            deps, bot, query, lambda tx, now: daily.answer(tx, now, callback_data.s, callback_data.o, message_id)
+            deps,
+            bot,
+            query,
+            lambda tx, now: daily.answer(
+                tx, now, callback_data.s, callback_data.o, message_id, ask=deps.ask is not None
+            ),
         )
 
     async def on_next(query: CallbackQuery, callback_data: Next, bot: Bot) -> None:
@@ -373,8 +384,34 @@ def build_router(deps: "Deps") -> Router:
             elif status == ChatMemberStatus.MEMBER:
                 tx.event("unblocked")  # daily.enter clears blocked_at on his next action
 
+    async def on_ask(query: CallbackQuery, callback_data: Ask, bot: Bot) -> None:
+        """The button that asks the coach a question, and the one that ends the wait for it."""
+        message_id = query.message.message_id if query.message is not None else 0
+        if callback_data.k == "no":
+            await _tap(deps, bot, query, lambda tx, now: ask.cancel(tx, callback_data.s, message_id))
+            return
+        await _tap(deps, bot, query, lambda tx, now: _control(tx, now, ask.start, deps.ask, callback_data.s))
+
     async def on_text(message: Message, bot: Bot) -> None:
-        await _say(deps, bot, message, lambda tx, now: _typed(tx, now, message.text))
+        """A question to the coach while the bot waits for one, else as ``_typed`` says. The question is answered in
+        the background (``asking.Desk``), after this transaction has committed."""
+        desk = deps.ask
+        questions: list[ask.Question] = []
+        if desk is None:
+            await _say(deps, bot, message, lambda tx, now: _typed(tx, now, message.text))
+            return
+
+        async def typed(tx: LearnerTx, now: datetime) -> list[Out]:
+            outs, question = await ask.typed(tx, now, desk, message.text, message.message_id)
+            if question is not None:
+                questions.append(question)
+            return await _typed(tx, now, message.text) if outs is None else outs
+
+        def committed() -> None:
+            for question in questions:
+                desk.answer(bot, question)
+
+        await _say(deps, bot, message, typed, committed=committed)
 
     router.callback_query.register(on_ans, Ans.filter())
     router.callback_query.register(on_next, Next.filter())
@@ -399,6 +436,7 @@ def build_router(deps: "Deps") -> Router:
     router.callback_query.register(on_friends_tap, Misc.filter(F.k == "friends"))
     router.callback_query.register(on_fr, Fr.filter())
     router.callback_query.register(on_menu_tap, Menu.filter())
+    router.callback_query.register(on_ask, Ask.filter())
     router.message.register(on_start, CommandStart())
     router.message.register(on_menu, Command("menu"))
     router.message.register(on_today, Command("today"))

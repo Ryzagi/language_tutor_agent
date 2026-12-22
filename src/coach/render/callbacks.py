@@ -96,3 +96,10 @@ class Fr(CallbackData, prefix="fr"):
 
     k: str
     v: int
+
+
+class Ask(CallbackData, prefix="q"):
+    """A question to the coach about the exercise of serial ``s``: ``ask`` starts the wait for it, ``no`` ends it."""
+
+    k: str
+    s: int
