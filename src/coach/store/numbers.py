@@ -121,7 +121,7 @@ _LOW = f"""{_JUDGED}
 select {_EXERCISE}, j.answers, j.right_answers, null as wrong_option
 from judged j
 join coach.exercise e on e.id = j.exercise_id
-where j.right_answers * 100 < %(low)s * j.answers
+where j.right_answers * 100 < %(low)s * j.answers and e.status = 'live'
 order by j.right_answers::numeric / j.answers, j.answers desc, e.id
 limit %(most)s
 """
@@ -139,7 +139,7 @@ select {_EXERCISE}, j.answers, j.right_answers, c.times as wrong_option
 from judged j
 join chosen c on c.exercise_id = j.exercise_id
 join coach.exercise e on e.id = j.exercise_id
-where c.times > j.right_answers
+where c.times > j.right_answers and e.status = 'live'
 order by (c.times - j.right_answers)::numeric / j.answers desc, j.answers desc, e.id
 limit %(most)s
 """

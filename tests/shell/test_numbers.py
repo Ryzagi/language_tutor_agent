@@ -169,7 +169,7 @@ async def test_the_two_shares_of_coming_back(pool, content):
 
 async def test_the_exercises_to_look_at(pool, content):
     learners = [await make_learner(pool, content, tg_user_id=n) for n in range(1, 11)]
-    low, forty, few, misleading, own, tie = await exercise_ids(pool, 6)
+    low, forty, few, misleading, own, tie, gone = await exercise_ids(pool, 7)
     answers = {  # the options chosen: 0 is right, 9 is "I don't know"
         low: [0, 1, 2, 3, 9, 9],  # 1 of 6, and no wrong option above the right one
         forty: [0, 0, 1, 2, 3],  # exactly 40%
@@ -177,6 +177,7 @@ async def test_the_exercises_to_look_at(pool, content):
         misleading: [0, 0, 0, 0, 1, 1, 1, 1, 1],  # 44% right, but option 1 leads
         own: [1, 1, 1, 1, 1],
         tie: [0, 0, 1, 1, 2],
+        gone: [1, 1, 1, 1, 1],  # the worst of all, but hidden: nobody is served it any more
     }
     for serial, (exercise_id, options) in enumerate(answers.items(), start=1):
         for learner, option in zip(learners, options):
@@ -184,9 +185,9 @@ async def test_the_exercises_to_look_at(pool, content):
             await sent(pool, learner.id, serial, exercise_id, NOW - 40 * DAY, 1, outcome, option=option)
     await sent(pool, learners[9].id, 9, low, None, 1)  # an open question is no answer
     await execute(pool, "update coach.exercise set interest = 'own-0123456789abcdef' where id = %s", (own,))
-    await execute(pool, "update coach.exercise set status = 'hidden' where id = %s", (low,))
+    await execute(pool, "update coach.exercise set status = 'hidden' where id = %s", (gone,))
     n = await read(pool, NOW)
-    assert [(e.id, e.right, e.answers, e.hidden) for e in n.low] == [(own, 0, 5, False), (low, 1, 6, True)]
+    assert [(e.id, e.right, e.answers, e.hidden) for e in n.low] == [(own, 0, 5, False), (low, 1, 6, False)]
     assert [(e.id, e.wrong_option, e.right) for e in n.misleading] == [(own, 5, 0), (misleading, 5, 4)]
     assert n.low[0].sentence is None  # it could tell what the learner typed
     assert n.low[1].sentence and n.low[1].theme_id in content.themes
