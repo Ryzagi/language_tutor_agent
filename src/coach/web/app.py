@@ -48,11 +48,12 @@ SECRET_HEADER = "X-Telegram-Bot-Api-Secret-Token"
 
 # Shutdown, in seconds. Docker kills the process 10 seconds after it asked it to stop. In turn: uvicorn waits for the
 # requests in hand (the updates, by webhook; the health check alone, by long polling), long polling ends, the answers
-# to learners' questions end (``coach.bot.asking``: 3.5), the drain stops, the bot's session (0.25) and the pool close.
-# At the very most about 7 seconds by webhook and 8.6 by long polling.
-WEBHOOK_REQUESTS_SHUTDOWN_SECONDS = 2  # a request cut off is delivered again by Telegram
+# to learners' questions end (``coach.bot.asking``: 3.5, only while they are on), the drain stops, the bot's session
+# (0.25) and the pool close. At the very most about 6.9 seconds by webhook and 8.6 by long polling with the questions on,
+# 6.4 and 8.1 with them off.
 HEALTH_REQUESTS_SHUTDOWN_SECONDS = 1
-UPDATES_SHUTDOWN_SECONDS = 2.0  # long polling: how long shutdown waits for the updates in hand to be handled
+UPDATES_SHUTDOWN_SECONDS = 5  # how long shutdown waits for the updates in hand, by webhook and by long polling
+UPDATES_SHUTDOWN_ASK_SECONDS = 2  # the same while learners' questions are on, whose answers need their time too
 POLLING_END_SECONDS = 0.75  # and for the polling itself to end beyond that
 DRAIN_SHUTDOWN_SECONDS = 0.5
 POOL_SHUTDOWN_SECONDS = 0.5
@@ -117,6 +118,9 @@ def create_app(
                     except Exception:
                         log.exception("outbox drain failed")
 
+            deps.ask = asking.open_desk(settings, pool, deps.contents, deps.sender, now)
+            updates_wait = _updates_wait(asking=deps.ask is not None)
+
             async def poll() -> None:
                 try:  # uvicorn owns the signals, and the lifespan closes the bot's session
                     await dp.start_polling(
@@ -124,7 +128,7 @@ def create_app(
                         allowed_updates=ALLOWED_UPDATES,
                         handle_signals=False,
                         close_bot_session=False,
-                        tasks_shutdown_timeout=UPDATES_SHUTDOWN_SECONDS,
+                        tasks_shutdown_timeout=updates_wait,
                     )
                 except Exception:
                     log.exception("long polling failed")
@@ -137,7 +141,6 @@ def create_app(
 
             app.state.bot, app.state.dp, app.state.deps, app.state.drain_step = bot, dp, deps, drain_step
             app.state.deaf = False
-            deps.ask = asking.open_desk(settings, pool, deps.contents, deps.sender, now)
             app.state.drain_task = asyncio.create_task(drain_forever())
             app.state.polling_task = None if webhook else asyncio.create_task(poll())
             try:
@@ -145,7 +148,7 @@ def create_app(
             finally:
                 shutting_down = True
                 if app.state.polling_task is not None:
-                    await _stop_polling(dp, app.state.polling_task)
+                    await _stop_polling(dp, app.state.polling_task, updates_wait)
                 if deps.ask is not None:  # no update comes any more: the answers in hand are given or given up
                     await deps.ask.aclose()
                 app.state.drain_task.cancel()
@@ -206,10 +209,15 @@ def _webhook(settings: Settings) -> _Webhook | None:
     return None
 
 
-async def _stop_polling(dp: Dispatcher, task: asyncio.Task[None]) -> None:
+def _updates_wait(*, asking: bool) -> int:
+    """How long shutdown waits for the updates in hand, given whether learners' questions are on."""
+    return UPDATES_SHUTDOWN_ASK_SECONDS if asking else UPDATES_SHUTDOWN_SECONDS
+
+
+async def _stop_polling(dp: Dispatcher, task: asyncio.Task[None], updates_wait: float) -> None:
     """Ends the polling and waits for it, no longer than its share of the shutdown. Cancelling start_polling would
     leave aiogram's own tasks running, so aiogram is asked to stop; a task whose polling has not started yet, or has ended already, is cancelled instead."""
-    ends = asyncio.get_running_loop().time() + UPDATES_SHUTDOWN_SECONDS + POLLING_END_SECONDS
+    ends = asyncio.get_running_loop().time() + updates_wait + POLLING_END_SECONDS
     try:
         async with asyncio.timeout_at(ends - POLLING_END_SECONDS / 3):
             await dp.stop_polling()
@@ -225,7 +233,8 @@ def _terminate() -> None:
 def serve(settings: Settings, port: int) -> None:
     """Runs the app until the process is asked to stop. uvicorn by itself would wait for the requests in hand without
     end."""
-    wait = WEBHOOK_REQUESTS_SHUTDOWN_SECONDS if _webhook(settings) else HEALTH_REQUESTS_SHUTDOWN_SECONDS
+    updates_wait = _updates_wait(asking=asking.desk_off(settings) is None)
+    wait = updates_wait if _webhook(settings) else HEALTH_REQUESTS_SHUTDOWN_SECONDS
     uvicorn.run(create_app(settings), host="0.0.0.0", port=port, timeout_graceful_shutdown=wait)
 
 

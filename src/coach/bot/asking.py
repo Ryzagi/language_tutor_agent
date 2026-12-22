@@ -27,7 +27,7 @@ from coach.ai.prices import PRICES
 from coach.bot.sender import Sender
 from coach.flow import ask
 from coach.flow.ask import Outcome, Question
-from coach.flow.out import Out
+from coach.flow.out import Send
 from coach.settings import Settings
 from coach.store import asks
 from coach.store.content import ContentCache
@@ -77,12 +77,14 @@ class _Bounded:
                 call.cancel()
         if unfinished or call.cancelled():
             raise AiError("no answer in time", retryable=True, usage=UNKNOWN)
-        try:
-            reply = call.result()
-        except AiError as error:
+        error = call.exception()
+        if isinstance(error, AiError):
             if error.maybe_billed or (error.usage is not None and not _tokens(error.usage)):
                 error.usage = UNKNOWN
-            raise
+            raise error
+        if isinstance(error, Exception):  # after an answer arrived, for all we know; its text may quote the request
+            raise AiError(f"the client raised {type(error).__name__}", retryable=False, usage=UNKNOWN)
+        reply = call.result()
         return reply if _tokens(reply.usage) else Reply(reply.parsed, UNKNOWN, reply.model)
 
     def give_up(self) -> None:
@@ -178,8 +180,17 @@ class Desk:
         used += RESERVE[Step.ASK] * await asks.left_asked(conn, begins, begins + timedelta(days=1))
 
         async def on_spend(spend: Spend) -> None:
-            async with self._pool.connection() as own:
-                await record_spend(own, run_name(day), spend, self._clock())
+            """A row that cannot be written costs him no answer; this process still counts the call."""
+            written = await _caught(self._record(run_name(day), spend))
+            if isinstance(written, Exception):
+                log.error(
+                    "a call of %s is missing from coach.ai_spend, %s: %s input and %s output tokens of %s",
+                    run_name(day),
+                    type(written).__name__,
+                    spend.usage.input_tokens,
+                    spend.usage.output_tokens,
+                    spend.model,
+                )
 
         if day not in self._meters:  # not made by another question while this one read
             left = max(0, self._limit_tokens - used)
@@ -190,27 +201,50 @@ class Desk:
     async def _answer(self, bot: Bot, question: Question) -> None:
         """Ask, record and tell him. Errors are logged by their class alone: their text may quote what he typed."""
         outcome = await self._typing_while(bot, question.chat_id, self._ask(question))
-        outs = await _caught(self._settle(question, outcome))
-        if isinstance(outs, Exception):
-            log.error("the end of question %s was not recorded: %s", question.id, type(outs).__name__)
-            outs = ask.failed(question)
-        sent = await _caught(self._sender.deliver(bot, question.chat_id, question.learner_id, outs))
-        if isinstance(sent, Exception):
-            log.error("the answer to question %s was not sent: %s", question.id, type(sent).__name__)
+        arrived = False
+        try:
+            out = await _caught(self._settle(question, outcome))
+            if out is None:
+                return
+            if isinstance(out, Exception):
+                log.error("the end of question %s was not recorded: %s", question.id, type(out).__name__)
+                out = ask.failed(question)
+            sent = await _caught(self._sender.send(bot, question.chat_id, question.learner_id, out))
+            if isinstance(sent, Exception):
+                log.error("the answer to question %s was not sent: %s", question.id, type(sent).__name__)
+            else:
+                arrived = sent
+        finally:  # a shutdown that cancels this task comes here too: he has seen nothing, so it does not count
+            if not arrived:
+                await self._undelivered(question)
 
-    async def _settle(self, question: Question, outcome: Outcome) -> list[Out]:
+    async def _settle(self, question: Question, outcome: Outcome) -> Send | None:
         async with by_id_tx(self._pool, self._contents, question.learner_id, self._clock()) as tx:
             if tx is None:  # he deleted his data meanwhile: nothing is recorded or said
-                return []
+                return None
             return await ask.settle(tx, self, question, outcome)
+
+    async def _undelivered(self, question: Question) -> None:
+        async def mark() -> None:
+            async with self._pool.connection() as conn:
+                await asks.undelivered(conn, question.id)
+
+        marked = await _caught(mark())
+        if isinstance(marked, Exception):
+            log.error("question %s still counts, though he got no answer: %s", question.id, type(marked).__name__)
+
+    async def _record(self, run: str, spend: Spend) -> None:
+        async with self._pool.connection() as conn:
+            await record_spend(conn, run, spend, self._clock())
 
     async def _ask(self, question: Question) -> Outcome:
         meter = self._meters[question.at.astimezone(UTC).date()]
         reply = await _caught(meter.ask(Step.ASK, INSTRUCTIONS, question.prompt, AskAnswer))
         if isinstance(reply, AiError | BudgetReached):  # their messages never quote the request
             log.warning("question %s failed: %s", question.id, reply)
-            usage = reply.usage if isinstance(reply, AiError) else None
-            return Outcome(None, None, usage or Usage())
+            if isinstance(reply, BudgetReached):
+                return Outcome(None, None, Usage(), called=False)
+            return Outcome(None, None, reply.usage or Usage())
         if isinstance(reply, Exception):
             log.error("question %s failed: %s", question.id, type(reply).__name__)
             return Outcome(None, None, Usage())
