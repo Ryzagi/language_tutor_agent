@@ -91,11 +91,11 @@ async def get_due(tx: LearnerTx, word_id: int, due_day: int) -> Word | None:
 
 
 async def review(tx: LearnerTx, word: Word, known: bool) -> None:
-    """His answer on ``word``. Known: one stage up and due after that stage's interval, or learned after the last.
-    Not yet: the first stage again, due on his next day."""
+    """His answer on ``word``. Known: one stage up and due after that stage's interval; known once more when the last
+    interval has passed, it is learned. Not yet: the first stage again, due on his next day."""
     stage = word.stage + 1 if known else 0
-    due_day = _today(tx) + (INTERVALS[stage - 1] if known else 1)
-    learned = stage == len(INTERVALS)
+    learned = stage > len(INTERVALS)
+    due_day = _today(tx) + (INTERVALS[min(stage, len(INTERVALS)) - 1] if known else 1)
     await tx.conn.execute(_REVIEW, (stage, due_day, tx.now, learned, tx.learner.id, word.id))
 
 

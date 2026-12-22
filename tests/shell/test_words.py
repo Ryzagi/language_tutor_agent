@@ -168,7 +168,7 @@ async def on_day(tx: Any, day: int) -> None:
     tx.nb = replace(tx.nb, day=day)
 
 
-async def test_five_times_known_is_learned_and_never_due_again(pool, content, contents):
+async def test_known_after_every_interval_is_learned_and_never_due_again(pool, content, contents):
     learner = await make_learner(pool, content)
     await fill(pool, learner.id, 1, due_day=2)
     async with learner_tx(pool, contents, UID, T0) as tx:
@@ -183,7 +183,11 @@ async def test_five_times_known_is_learned_and_never_due_again(pool, content, co
             waited.append(after.due_day - day)
             day = after.due_day
         assert waited == [1, 3, 7, 21, 60]
-        assert (after.stage, after.learned) == (5, True)
+        assert (after.stage, after.learned) == (5, False)  # the review after the 60 days is still to come
+        await on_day(tx, day)
+        await words.review(tx, await due_word(tx), True)
+        [after] = await words.page(tx, 0, 15)
+        assert (after.stage, after.learned) == (6, True)
         await on_day(tx, day + 1000)
         assert await words.next_due(tx) is None and await words.counts(tx) == words.Counts(1, 0)
         await on_day(tx, 1)
@@ -371,7 +375,7 @@ async def test_a_card_left_open_overnight_still_marks_its_own_word(harness):
 
 async def test_a_card_of_a_word_learned_on_another_device(harness):
     learner = await make_learner(harness.pool, harness.content)
-    await fill(harness.pool, learner.id, 1, stage=4)
+    await fill(harness.pool, learner.id, 1, stage=5)
     one = await tap(harness, await tap(harness, await opened(harness), "go"), "show")
     other = await tap(harness, await tap(harness, await opened(harness), "go"), "show")
     await tap(harness, other, "know")
