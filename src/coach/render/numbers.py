@@ -108,7 +108,7 @@ def _message(n: Numbers, width: int, most: int) -> str:
             f"With an own topic: {n.own_topic}",
             f"Friends added: {_both(n.events.get('friend_added', Pair()))}",
             f"Weekly notes: {_both(n.events.get('weekly_note', Pair()))}",
-            f"Questions to the coach: {_both(n.events.get('ask', Pair()))}",
+            f"Coach questions tried: {_both(n.events.get('ask', Pair()))}",
             f"Word reviews: {_both(n.events.get('words_review', Pair()))}",
             *_spend(n.spend),
         ],
