@@ -2,10 +2,12 @@
 test-out, a level change by its cause (§13, §16) and the plain news of a theme stuck, a hole found, a theme reopened, a
 dropped theme's review and the end of the map. The card that ends his day, and the level offer that still stands.
 
-Every theme title goes through ``html.escape``; levels are shown by their labels."""
+Every theme title goes through ``html.escape``; levels are shown by their labels. Each one is drawn for the learner of
+the transaction it is given, in his interface language (``texts.of``), theme titles too."""
 
 import html
 from math import ceil
+from types import ModuleType
 from zoneinfo import ZoneInfo
 
 from coach.engine.effects import (
@@ -28,71 +30,81 @@ from coach.engine.plan import active, effective_questions
 from coach.engine.rules import RULES
 from coach.engine.streak import close_day
 from coach.flow.out import Button, Out, Screen, Send
-from coach.render import markup, texts_ru
+from coach.render import markup, texts
 from coach.render.callbacks import Down, Easy, Hard, More, PassChoice, TestOut, Up
 from coach.store.learners import LearnerTx
 
-_LEVEL_CHANGED = {  # the cause of a level change: its message
-    "check_passed": texts_ru.LEVEL_CHECK_PASSED,
-    "level_finished": texts_ru.LEVEL_FINISHED,
-    "move_down": texts_ru.LEVEL_MOVED_DOWN,
-    "set_level": texts_ru.LEVEL_SET,
-}
-_THEME_NEWS = {
-    ThemeStuck: texts_ru.THEME_STUCK,
-    HoleFound: texts_ru.HOLE_FOUND,
-    ThemeReopened: texts_ru.THEME_REOPENED,
-    DroppedThemeReview: texts_ru.DROPPED_THEME_REVIEW,
-}
+
+def _level_changed(cause: str, t: ModuleType) -> str:
+    """The message of a level change by ``cause``."""
+    messages: dict[str, str] = {
+        "check_passed": t.LEVEL_CHECK_PASSED,
+        "level_finished": t.LEVEL_FINISHED,
+        "move_down": t.LEVEL_MOVED_DOWN,
+        "set_level": t.LEVEL_SET,
+    }
+    return messages[cause]
+
+
+def _theme_news(effect: ThemeStuck | HoleFound | ThemeReopened | DroppedThemeReview, t: ModuleType) -> str:
+    """The message of a piece of plain news about one theme."""
+    news: dict[type, str] = {
+        ThemeStuck: t.THEME_STUCK,
+        HoleFound: t.HOLE_FOUND,
+        ThemeReopened: t.THEME_REOPENED,
+        DroppedThemeReview: t.DROPPED_THEME_REVIEW,
+    }
+    return news[type(effect)]
 
 
 def effect_screen(tx: LearnerTx, effect: Effect, *, cause: str) -> Screen | None:
     """The message ``effect`` brings; None for one the learner is not told about (extras due, the day complete, a
     streak change, a pattern noticed, a focus thread started). ``cause`` picks a level change's message: one of
     "check_passed", "level_finished", "move_down" and "set_level"."""
+    t = _texts(tx)
     if isinstance(effect, ThemePassed):
-        parts = [texts_ru.THEME_PASSED.format(title=_title(tx, effect.theme_id))]
+        parts = [t.THEME_PASSED.format(title=_title(tx, effect.theme_id))]
         if effect.next_theme is not None:
-            parts.append(texts_ru.THEME_PASSED_NEXT.format(title=_title(tx, effect.next_theme)))
-        parts.append(texts_ru.THEME_PASSED_ASK)
+            parts.append(t.THEME_PASSED_NEXT.format(title=_title(tx, effect.next_theme)))
+        parts.append(t.THEME_PASSED_ASK)
         return Screen(
             "\n\n".join(parts),
             _row(
-                Button(texts_ru.BUTTON_REPEAT, PassChoice(th=effect.theme_id, v=1).pack()),
-                Button(texts_ru.BUTTON_DROP, PassChoice(th=effect.theme_id, v=0).pack()),
+                Button(t.BUTTON_REPEAT, PassChoice(th=effect.theme_id, v=1).pack()),
+                Button(t.BUTTON_DROP, PassChoice(th=effect.theme_id, v=0).pack()),
             ),
         )
     if isinstance(effect, MoveDownOffer):
         to, level = effect.to.label, _level(tx)
         return Screen(
-            texts_ru.MOVE_DOWN_OFFER.format(to=to, level=level),
+            t.MOVE_DOWN_OFFER.format(to=to, level=level),
             _row(
-                Button(texts_ru.BUTTON_MOVE_DOWN.format(to=to), Down(v=1).pack()),
-                Button(texts_ru.BUTTON_STAY.format(level=level), Down(v=0).pack()),
+                Button(t.BUTTON_MOVE_DOWN.format(to=to), Down(v=1).pack()),
+                Button(t.BUTTON_STAY.format(level=level), Down(v=0).pack()),
             ),
         )
     if isinstance(effect, LevelUpCheckOffer):
         return Screen(
-            texts_ru.LEVEL_UP_OFFER.format(to=effect.to.label),
+            t.LEVEL_UP_OFFER.format(to=effect.to.label),
             _row(
-                Button(texts_ru.BUTTON_TAKE_CHECK, Up(v=1).pack()),
-                Button(texts_ru.BUTTON_NOT_NOW, Up(v=0).pack()),
+                Button(t.BUTTON_TAKE_CHECK, Up(v=1).pack()),
+                Button(t.BUTTON_NOT_NOW, Up(v=0).pack()),
             ),
         )
     if isinstance(effect, TestOutOffer):
         return Screen(
-            texts_ru.TEST_OUT_OFFER.format(title=_title(tx, effect.theme_id)),
+            t.TEST_OUT_OFFER.format(title=_title(tx, effect.theme_id)),
             _row(
-                Button(texts_ru.BUTTON_TEST_OUT, TestOut(th=effect.theme_id, v=1).pack()),
-                Button(texts_ru.BUTTON_NOT_NOW, TestOut(th=effect.theme_id, v=0).pack()),
+                Button(t.BUTTON_TEST_OUT, TestOut(th=effect.theme_id, v=1).pack()),
+                Button(t.BUTTON_NOT_NOW, TestOut(th=effect.theme_id, v=0).pack()),
             ),
         )
     if isinstance(effect, ThemeStuck | HoleFound | ThemeReopened | DroppedThemeReview):
-        return Screen(_THEME_NEWS[type(effect)].format(title=_title(tx, effect.theme_id)))
+        return Screen(_theme_news(effect, t).format(title=_title(tx, effect.theme_id)))
     if isinstance(effect, LevelChanged):
-        return Screen(_LEVEL_CHANGED[cause].format(old=effect.old.label, new=effect.new.label))
+        return Screen(_level_changed(cause, t).format(old=effect.old.label, new=effect.new.label))
     if isinstance(effect, MapFinished):
-        return Screen(texts_ru.MAP_FINISHED)
+        return Screen(t.MAP_FINISHED)
     return None
 
 
@@ -102,34 +114,34 @@ def day_card(tx: LearnerTx) -> Screen:
     highest counter, its bar and the days it still needs at his pace; why new themes come slower at 1 a day when the
     day's question was a review (§16); and when the next question comes. Under it One more (labelled for the extras
     while they are owed), then Too hard and Too easy when the engine allows them."""
-    nb = _nb(tx)
+    nb, t = _nb(tx), _texts(tx)
     today = nb.today
-    counts = [texts_ru.DAY_CARD_DONE.format(done=today.answered)]
+    counts = [t.DAY_CARD_DONE.format(done=today.answered)]
     if today.extras_left > 0:
-        counts.append(texts_ru.DAY_CARD_EXTRAS_WAITING.format(left=today.extras_left))
+        counts.append(t.DAY_CARD_EXTRAS_WAITING.format(left=today.extras_left))
     streak = close_day(nb.streak, completed=True, day=nb.day, paused=nb.paused)[0]
-    counts.append(texts_ru.DAY_CARD_STREAK.format(days=streak.current))
-    counts.append(texts_ru.DAY_CARD_FREEZES.format(freezes=streak.freezes))
-    parts = [texts_ru.DAY_CARD_TITLE, "\n".join(counts)]
+    counts.append(t.DAY_CARD_STREAK.format(days=streak.current))
+    counts.append(t.DAY_CARD_FREEZES.format(freezes=streak.freezes))
+    parts = [t.DAY_CARD_TITLE, "\n".join(counts)]
     themes = active(nb)
     if themes:
         theme_id = max(themes, key=lambda t: progress_of(nb, t).counter)  # the first in plan order on a tie
         p = progress_of(nb, theme_id)
-        progress = texts_ru.DAY_CARD_PROGRESS.format(
+        progress = t.DAY_CARD_PROGRESS.format(
             title=_title(tx, theme_id), bar=markup.bar(p.counter, RULES.pass_at), counter=p.counter, top=RULES.pass_at
         )
         per_day = max(1, today.main_slots // len(themes))
         days = max(RULES.min_answer_days - len(p.answer_days), ceil((RULES.pass_at - p.counter) / per_day))
-        parts.append("\n".join([progress, texts_ru.DAY_CARD_DAYS_TO_GO.format(days=days)]))
+        parts.append("\n".join([progress, t.DAY_CARD_DAYS_TO_GO.format(days=days)]))
     if effective_questions(nb) == 1 and today.answered > 0 and _review_planned(nb):
-        parts.append(texts_ru.DAY_CARD_REVIEWS_AT_ONE)
-    parts.append(texts_ru.DAY_CARD_TOMORROW.format(time=_next_time(tx)))
-    more = Button(texts_ru.BUTTON_EXTRAS if today.extras_left > 0 else texts_ru.BUTTON_ONE_MORE, More().pack())
+        parts.append(t.DAY_CARD_REVIEWS_AT_ONE)
+    parts.append(t.DAY_CARD_TOMORROW.format(time=_next_time(tx)))
+    more = Button(t.BUTTON_EXTRAS if today.extras_left > 0 else t.BUTTON_ONE_MORE, More().pack())
     level: list[Button] = []
     if too_hard_allowed(nb, tx.content.tmap):
-        level.append(Button(texts_ru.BUTTON_TOO_HARD, Hard().pack()))
+        level.append(Button(t.BUTTON_TOO_HARD, Hard().pack()))
     if too_easy_allowed(nb):
-        level.append(Button(texts_ru.BUTTON_TOO_EASY, Easy().pack()))
+        level.append(Button(t.BUTTON_TOO_EASY, Easy().pack()))
     rows = ((more,), tuple(level)) if level else ((more,),)
     return Screen("\n\n".join(parts), rows)
 
@@ -179,8 +191,14 @@ def _nb(tx: LearnerTx) -> Notebook:
     return tx.nb
 
 
+def _texts(tx: LearnerTx) -> ModuleType:
+    """His texts, in his interface language."""
+    return texts.of(tx.learner.language_code)
+
+
 def _title(tx: LearnerTx, theme_id: str) -> str:
-    return html.escape(tx.content.title(theme_id))
+    """A theme's title in his interface language, escaped."""
+    return html.escape(tx.content.title(theme_id, texts.lang(tx.learner.language_code)))
 
 
 def _level(tx: LearnerTx) -> str:

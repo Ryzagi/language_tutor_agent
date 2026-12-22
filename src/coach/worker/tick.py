@@ -2,7 +2,8 @@
 own transaction. The day's first question once his boundary has passed, with the missed-days notice and the quiet
 from seven missed days, and once the notice that his own topic was rejected; one reminder a day while the planned set is unfinished; one follow-up 24 hours after he left
 the start flow. Each learner's row is checked again under its lock, so a tick never races his own taps or another
-tick, and one learner's error never stops the pass."""
+tick, and one learner's error never stops the pass. Every message is in the interface language of the learner it is
+queued for (``texts.of``)."""
 
 import html
 import logging
@@ -10,6 +11,7 @@ from collections import Counter
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, fields
 from datetime import UTC, datetime, time, timedelta
+from types import ModuleType
 from zoneinfo import ZoneInfo
 
 import psycopg
@@ -17,7 +19,7 @@ import psycopg
 from coach.engine.session import next_request
 from coach.flow import daily, days
 from coach.flow.out import Button, Screen, Send
-from coach.render import texts_ru
+from coach.render import texts
 from coach.render.callbacks import Menu, Misc
 from coach.store import outbox
 from coach.store.content import ContentCache
@@ -53,20 +55,21 @@ select id from coach.learner
  order by id
 """
 
-_MISSED_SCREEN = Screen(
-    texts_ru.MISSED_NOTICE,
-    rows=tuple(
-        (Button(text, Misc(k="missed", v=choice).pack()),)
-        for text, choice in (
-            (texts_ru.MISSED_PAUSE, "pause"),
-            (texts_ru.MISSED_TIME, "time"),
-            (texts_ru.MISSED_FEWER, "fewer"),
-        )
-    ),
-)
-_FOLLOWUP_SCREEN = Screen(
-    texts_ru.FOLLOWUP, rows=((Button(texts_ru.FOLLOWUP_CONTINUE, Misc(k="cont", v="1").pack()),),)
-)
+
+def _missed_screen(t: ModuleType) -> Screen:
+    """The missed-days notice with its three choices."""
+    return Screen(
+        t.MISSED_NOTICE,
+        rows=tuple(
+            (Button(text, Misc(k="missed", v=choice).pack()),)
+            for text, choice in ((t.MISSED_PAUSE, "pause"), (t.MISSED_TIME, "time"), (t.MISSED_FEWER, "fewer"))
+        ),
+    )
+
+
+def _followup_screen(t: ModuleType) -> Screen:
+    """The follow-up to a learner who left the start flow, with the button that goes on with it."""
+    return Screen(t.FOLLOWUP, rows=((Button(t.FOLLOWUP_CONTINUE, Misc(k="cont", v="1").pack()),),))
 
 
 @dataclass(frozen=True)
@@ -119,6 +122,7 @@ async def _first_question(tx: LearnerTx, now: datetime) -> Counter[str]:
         or tx.nb is None
     ):
         return counted
+    t = texts.of(learner.language_code)
     if (await days.advance(tx, now)).days > 0:
         counted["advanced"] += 1
     nb = tx.nb
@@ -142,7 +146,7 @@ async def _first_question(tx: LearnerTx, now: datetime) -> Counter[str]:
                 counted["questions"] += 1
                 rejected = await _untold_rejection(tx)
                 if rejected is not None:
-                    notice = Screen(texts_ru.TOPIC_REJECTED.format(topic=html.escape(rejected)))
+                    notice = Screen(t.TOPIC_REJECTED.format(topic=html.escape(rejected)))
                     await _enqueue(tx, "notice", [Send(notice)], nb.day, now)
                     counted["notices"] += 1
             elif tx.learner.day_card_day < nb.day:  # every planned slot was skipped: nothing could be served (§15)
@@ -151,7 +155,7 @@ async def _first_question(tx: LearnerTx, now: datetime) -> Counter[str]:
                 counted["notices"] += 1
         if nb.missed_days >= NOTICE_AFTER_MISSED and tx.learner.missed_notice_day <= nb.day - nb.missed_days:
             # once per silent stretch, even when the worker slept through the third boundary
-            await _enqueue(tx, "notice", [Send(_MISSED_SCREEN)], nb.day, now)
+            await _enqueue(tx, "notice", [Send(_missed_screen(t))], nb.day, now)
             tx.update(missed_notice_day=nb.day)
             counted["notices"] += 1
     if not queued:
@@ -197,8 +201,9 @@ async def _reminder(tx: LearnerTx, now: datetime) -> Counter[str]:
     at = _reminder_at(learner.next_boundary_at, learner.zone, learner.notified_at)
     if at is None or at > now or _night(now, learner.zone):
         return counted
-    question = Button(texts_ru.MENU_BUTTON_TODAY, Menu(k="today").pack())  # the menu's button: one tap to the question
-    await _enqueue(tx, "reminder", [Send(Screen(texts_ru.REMINDER.format(left=left), ((question,),)))], nb.day, now)
+    t = texts.of(learner.language_code)
+    question = Button(t.MENU_BUTTON_TODAY, Menu(k="today").pack())  # the menu's button: one tap to the question
+    await _enqueue(tx, "reminder", [Send(Screen(t.REMINDER.format(left=left), ((question,),)))], nb.day, now)
     tx.update(reminder_day=nb.day)
     counted["reminders"] += 1
     return counted
@@ -221,7 +226,7 @@ async def _followup(tx: LearnerTx, now: datetime) -> Counter[str]:
         tx.conn,
         learner.id,
         "notice",
-        [Send(_FOLLOWUP_SCREEN)],
+        [Send(_followup_screen(texts.of(learner.language_code)))],
         learner_day=learner.day,
         due_at=now,
         expires_at=now + FOLLOWUP_AFTER,

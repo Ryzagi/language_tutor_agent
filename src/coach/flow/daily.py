@@ -2,11 +2,13 @@
 cannot serve skipped for the day, the extras put off, the Rule button, and a learner's return after a silence or a
 block. Answering them: the explanation with its counter line, and the messages the answer's effects bring.
 
-Every engine call assigns ``tx.nb`` and is logged under its own name."""
+Every engine call assigns ``tx.nb`` and is logged under its own name. Every interface text is in his language
+(``texts.of``); the exercises, their explanations (``explain_lang``) and the rule cards stay as they are."""
 
 import html
 from collections.abc import Callable, Sequence
 from datetime import datetime, timedelta
+from types import ModuleType
 from typing import Any
 from zoneinfo import ZoneInfo
 
@@ -29,7 +31,7 @@ from coach.engine.rules import RULES
 from coach.engine.session import extras_later, extras_now, next_request, record_answer, skip_open
 from coach.flow import days, friends
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
-from coach.render import cards, markup, texts_ru
+from coach.render import cards, markup, texts
 from coach.render.callbacks import Misc, More
 from coach.render.exercise import expired_screen, explanation_screen, question_screen, rule_card_screen
 from coach.store import learners, outbox, stock
@@ -46,6 +48,11 @@ _COUNTED = frozenset({Purpose.MAIN, Purpose.ONE_MORE})  # an answer to these alw
 def _nb(tx: LearnerTx) -> Notebook:
     assert tx.nb is not None, "a learner is served questions only once he has a notebook"
     return tx.nb
+
+
+def _texts(tx: LearnerTx) -> ModuleType:
+    """His texts, in his interface language."""
+    return texts.of(tx.learner.language_code)
 
 
 async def reserve_open(
@@ -81,20 +88,26 @@ async def first_question_header(tx: LearnerTx) -> str:
     if note is None:
         return ""
     tx.update(streak_note=None)
+    t = _texts(tx)
     if note["broken"]:
-        return texts_ru.STREAK_NOTE_BROKEN.format(longest=note["longest"])
+        broken: str = t.STREAK_NOTE_BROKEN.format(longest=note["longest"])
+        return broken
     if note["freeze_used"]:
-        return texts_ru.STREAK_NOTE_FREEZE
+        freeze: str = t.STREAK_NOTE_FREEZE
+        return freeze
     return ""
 
 
-def _run_line(nb: Notebook, purpose: Purpose) -> str:
+def _run_line(nb: Notebook, purpose: Purpose, t: ModuleType) -> str:
     """The "n/5" line of a test-out or level-up check question; "" for any other."""
     if purpose is Purpose.TEST_OUT and nb.test_out is not None:
-        return texts_ru.RUN_COUNTER.format(n=nb.test_out.right + 1, total=RULES.test_out_length)
-    if purpose is Purpose.LEVEL_UP_CHECK and nb.level_up_check is not None:
-        return texts_ru.RUN_COUNTER.format(n=nb.level_up_check.asked + 1, total=RULES.level_up_check_length)
-    return ""
+        n, total = nb.test_out.right + 1, RULES.test_out_length
+    elif purpose is Purpose.LEVEL_UP_CHECK and nb.level_up_check is not None:
+        n, total = nb.level_up_check.asked + 1, RULES.level_up_check_length
+    else:
+        return ""
+    line: str = t.RUN_COUNTER.format(n=n, total=total)
+    return line
 
 
 async def question_outs(tx: LearnerTx, req: ExerciseRequest, sent: SentExercise, *, header: str = "") -> list[Send]:
@@ -105,12 +118,14 @@ async def question_outs(tx: LearnerTx, req: ExerciseRequest, sent: SentExercise,
     outs: list[Send] = []
     if req.show_rule_card:
         outs.append(Send(rule_card_screen(tx.content.themes[sent.exercise.theme_id])))
+    t = _texts(tx)
     screen = question_screen(
         sent.exercise,
         sent.serial,
         level=nb.level,
         rule_button=req.purpose in _RULE_PURPOSES,
-        header="\n".join(part for part in (header, _run_line(nb, req.purpose)) if part),
+        t=t,
+        header="\n".join(part for part in (header, _run_line(nb, req.purpose, t)) if part),
     )
     outs.append(Send(screen, sent_serial=sent.serial))
     changes: dict[str, Any] = {"notified_day": nb.day}
@@ -133,8 +148,8 @@ async def enter(tx: LearnerTx, now: datetime) -> list[Out]:
     tx.event("returned", days=catchup.days)
     if tx.nb is None or tx.learner.onboarding_step != "done":
         return []  # the handler that called shows his onboarding step
-    header = await first_question_header(tx)
-    text = f"{texts_ru.WELCOME_BACK}\n\n{header}" if header else texts_ru.WELCOME_BACK  # the welcome is the title
+    header, welcome = await first_question_header(tx), _texts(tx).WELCOME_BACK
+    text = f"{welcome}\n\n{header}" if header else welcome  # the welcome is the title
     return [Send(Screen(text)), *await serve_next(tx, now)]
 
 
@@ -146,6 +161,7 @@ async def serve_next(tx: LearnerTx, now: datetime, *, resend: bool = False) -> l
         from coach.flow import onboarding  # onboarding imports this module
 
         return await onboarding.start(tx, now, new=False)
+    t = _texts(tx)
     outs: list[Out] = []
     req = _nb(tx).today.open
     if req is not None:
@@ -157,13 +173,13 @@ async def serve_next(tx: LearnerTx, now: datetime, *, resend: bool = False) -> l
             tx.nb = skip_open(_nb(tx))  # ends the run unused (Task 4 marks the theme)
             tx.call("skip_open")
             if req.purpose in (Purpose.TEST_OUT, Purpose.LEVEL_UP_CHECK):
-                outs.append(Send(Screen(texts_ru.RUN_ENDED_NO_STOCK)))
+                outs.append(Send(Screen(t.RUN_ENDED_NO_STOCK)))
         elif sent.sent_at == tx.now:  # 1b: served in this transaction, already on its way
             return []
         elif await outbox.pending_serial(tx, req.serial):  # still waiting in the outbox, even for /today
-            return [Toast(texts_ru.TOAST_ONE_MOMENT)]
+            return [Toast(t.TOAST_ONE_MOMENT)]
         elif not resend and (sent.message_id is not None or tx.now - sent.sent_at < _IN_FLIGHT):
-            return [Toast(texts_ru.TOAST_ONE_MOMENT)]  # 1c
+            return [Toast(t.TOAST_ONE_MOMENT)]  # 1c
         else:
             return [*await question_outs(tx, sent.request, sent)]  # 1d: send it again, rule card included
     got = None  # 2
@@ -179,9 +195,9 @@ async def serve_next(tx: LearnerTx, now: datetime, *, resend: bool = False) -> l
     if tx.learner.day_card_day < _nb(tx).day:  # 3
         return outs + await day_end(tx)
     if resend:
-        more = Button(texts_ru.BUTTON_ONE_MORE, More().pack())
-        return [*outs, Send(Screen(texts_ru.DAY_DONE.format(time=_next_time(tx)), ((more,),)))]
-    return [*outs, Toast(texts_ru.TOAST_DAY_DONE)]
+        more = Button(t.BUTTON_ONE_MORE, More().pack())
+        return [*outs, Send(Screen(t.DAY_DONE.format(time=_next_time(tx)), ((more,),)))]
+    return [*outs, Toast(t.TOAST_DAY_DONE)]
 
 
 async def later(tx: LearnerTx, now: datetime) -> list[Out]:
@@ -199,7 +215,7 @@ async def rule(tx: LearnerTx, now: datetime, serial: int) -> list[Out]:
     carries no Rule button (a review, a test-out), gets the old-button toast. A retired theme keeps its card."""
     sent = await stock.get_sent(tx, serial)
     if sent is None or (sent.answered_at is None and sent.purpose not in _RULE_PURPOSES):
-        return [Toast(texts_ru.TOAST_OLD_BUTTON)]
+        return [Toast(_texts(tx).TOAST_OLD_BUTTON)]
     return [Send(rule_card_screen(tx.content.themes[sent.exercise.theme_id]))]
 
 
@@ -209,17 +225,18 @@ async def answer(tx: LearnerTx, now: datetime, serial: int, option: int, message
     before he is done with onboarding, on no question of his, on no option of it, or on an older copy of it is an old
     button; a question answered before gets its explanation again and counts once; one neither open today nor kept
     from yesterday has expired."""
+    t = _texts(tx)
     if tx.learner.onboarding_step != "done":  # a question his first session left open before the setup came first
-        return [Toast(texts_ru.TOAST_OLD_BUTTON)]
+        return [Toast(t.TOAST_OLD_BUTTON)]
     sent = await stock.get_sent(tx, serial)
     if sent is None or not _is_option(sent.exercise, option) or sent.message_id not in (None, message_id):
-        return [Toast(texts_ru.TOAST_OLD_BUTTON)]
+        return [Toast(t.TOAST_OLD_BUTTON)]
     nb, ex = _nb(tx), sent.exercise
     if sent.answered_at is not None:
-        line = _counter_line(nb, ex.theme_id, sent.counter_before, sent.counter_after)
+        line = _counter_line(nb, ex.theme_id, sent.counter_before, sent.counter_after, t)
         outs: list[Out] = [
             Edit(message_id, _explanation(tx, ex, sent.option_index, serial, line)),
-            Toast(texts_ru.TOAST_ALREADY_ANSWERED),
+            Toast(t.TOAST_ALREADY_ANSWERED),
         ]
         today = nb.today
         set_done = today.answered + today.skipped >= today.main_slots + today.side_slots
@@ -232,7 +249,7 @@ async def answer(tx: LearnerTx, now: datetime, serial: int, option: int, message
         late = True
     else:
         await stock.mark_expired(tx, serial)
-        return [Edit(message_id, expired_screen(ex)), Toast(texts_ru.TOAST_EXPIRED)]
+        return [Edit(message_id, expired_screen(ex, t=t)), Toast(t.TOAST_EXPIRED)]
     chosen: int | None = None if option == _DONT_KNOW else option
     if chosen is None:
         outcome, tag = Outcome.DONT_KNOW, None
@@ -244,7 +261,7 @@ async def answer(tx: LearnerTx, now: datetime, serial: int, option: int, message
     first = sent.purpose is Purpose.MAIN and progress_of(nb, ex.theme_id).main_answers == 0  # before record_answer
     new, effects = record_answer(nb, tx.content.tmap, given)
     if new is nb:
-        return [Toast(texts_ru.TOAST_OLD_BUTTON)]
+        return [Toast(t.TOAST_OLD_BUTTON)]
     tx.nb = new
     tx.call(
         "record_answer",
@@ -279,19 +296,19 @@ async def answer(tx: LearnerTx, now: datetime, serial: int, option: int, message
     if sent.purpose is Purpose.TEST_OUT:
         right_before = nb.test_out.right if nb.test_out is not None else 0
         run_right = right_before + 1 if outcome is Outcome.RIGHT else right_before
-        line = texts_ru.RUN_COUNTER.format(n=run_right, total=RULES.test_out_length)
+        line = t.RUN_COUNTER.format(n=run_right, total=RULES.test_out_length)
     else:
-        line = _counter_line(new, ex.theme_id, counter_before, counter_after)
+        line = _counter_line(new, ex.theme_id, counter_before, counter_after, t)
     outs = [Edit(message_id, _explanation(tx, ex, chosen, serial, line))]
     outs += await present_effects(tx, effects, cause=cause)
     after = _nb(tx)
     passed_by_test_out = any(isinstance(effect, ThemePassed) and effect.by_test_out for effect in effects)
     if sent.purpose is Purpose.TEST_OUT and after.test_out is None and not passed_by_test_out:
-        title = html.escape(tx.content.title(ex.theme_id))
-        outs.append(Send(Screen(texts_ru.TEST_OUT_FAILED.format(title=title))))
+        title = html.escape(tx.content.title(ex.theme_id, texts.lang(tx.learner.language_code)))
+        outs.append(Send(Screen(t.TEST_OUT_FAILED.format(title=title))))
     level_changed = any(isinstance(effect, LevelChanged) for effect in effects)
     if sent.purpose is Purpose.LEVEL_UP_CHECK and after.level_up_check is None and not level_changed:
-        outs.append(Send(Screen(texts_ru.LEVEL_UP_CHECK_FAILED.format(level=after.level.label))))
+        outs.append(Send(Screen(t.LEVEL_UP_CHECK_FAILED.format(level=after.level.label))))
     if any(isinstance(effect, DayComplete) for effect in effects):
         outs += await day_end(tx)
     return outs
@@ -323,9 +340,10 @@ async def present_effects(tx: LearnerTx, effects: Sequence[Effect], *, cause: st
         isinstance(e, ThemePassed) and tx.content.tmap.get(e.theme_id).level >= Level.B2 for e in effects
     ):
         tx.update(english_offered=True)
-        yes = Button(texts_ru.ENGLISH_YES, Misc(k="en", v="1").pack())
-        no = Button(texts_ru.ENGLISH_NO, Misc(k="en", v="0").pack())
-        outs.append(Send(Screen(texts_ru.ENGLISH_OFFER, rows=((yes, no),))))
+        t = _texts(tx)
+        yes = Button(t.ENGLISH_YES, Misc(k="en", v="1").pack())
+        no = Button(t.ENGLISH_NO, Misc(k="en", v="0").pack())
+        outs.append(Send(Screen(t.ENGLISH_OFFER, rows=((yes, no),))))
     return outs
 
 
@@ -336,36 +354,39 @@ def _is_option(ex: Exercise, option: int) -> bool:
 
 def _explanation(tx: LearnerTx, ex: Exercise, chosen: int | None, serial: int, counter_line: str | None) -> Screen:
     """The explanation of ``ex`` after the answer ``chosen``, read from his notebook as it is after the answer, so a
-    repeated tap the same day gets the same screen."""
+    repeated tap the same day gets the same screen. The theme's title is English when his interface or his
+    explanations are."""
     nb, lang = _nb(tx), tx.learner.explain_lang
+    title_lang = "en" if "en" in (lang, texts.lang(tx.learner.language_code)) else "ru"
     return explanation_screen(
         ex,
         chosen,
-        theme_title=tx.content.title(ex.theme_id, lang),
+        theme_title=tx.content.title(ex.theme_id, title_lang),
         explain_lang=lang,
         level=nb.level,
         counter_line=counter_line,
         serial=serial,
         extras_due=nb.today.extras_left > 0 and not nb.today.extras_deferred,
+        t=_texts(tx),
     )
 
 
-def _counter_line(nb: Notebook, theme_id: str, before: int | None, after: int | None) -> str | None:
+def _counter_line(nb: Notebook, theme_id: str, before: int | None, after: int | None, t: ModuleType) -> str | None:
     """How the answer moved the theme's counter, from ``before`` to ``after``, behind a bar of the counter's cells; at
     the top, while the theme is still active, the days with answers it still needs. None when the answer moved no
     counter."""
     if before is None or after is None:
         return None
     if after > before:
-        template = texts_ru.COUNTER_UP
+        template = t.COUNTER_UP
     elif after < before:
-        template = texts_ru.COUNTER_DOWN
+        template = t.COUNTER_DOWN
     else:
-        template = texts_ru.COUNTER_HELD
-    line = template.format(bar=markup.bar(after, RULES.pass_at), counter=after, top=RULES.pass_at)
+        template = t.COUNTER_HELD
+    line: str = template.format(bar=markup.bar(after, RULES.pass_at), counter=after, top=RULES.pass_at)
     p = nb.progress.get(theme_id)  # a theme the map has since lost is no longer in the notebook
     if after == RULES.pass_at and p is not None and p.state is ThemeState.ACTIVE:
-        line += texts_ru.COUNTER_DAYS_LEFT.format(days=RULES.min_answer_days - len(p.answer_days))
+        line += t.COUNTER_DAYS_LEFT.format(days=RULES.min_answer_days - len(p.answer_days))
     return line
 
 

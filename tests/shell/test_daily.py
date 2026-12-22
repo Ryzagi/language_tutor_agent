@@ -164,7 +164,9 @@ async def test_the_days_first_question_carries_the_streak_line_once(pool, conten
         sent = await stock.get_sent(tx, q.sent_serial)
         assert tx.learner.streak_note is None
     header = getattr(texts_ru, name).format(longest=7)
-    assert q.screen == question_screen(sent.exercise, sent.serial, level=Level.B1, rule_button=True, header=header)
+    assert q.screen == question_screen(
+        sent.exercise, sent.serial, level=Level.B1, rule_button=True, t=texts_ru, header=header
+    )
 
 
 async def test_the_first_question_comes_under_its_rule_card(pool, content, contents):
@@ -176,7 +178,10 @@ async def test_the_first_question_comes_under_its_rule_card(pool, content, conte
     first = new_notebook(Level.B1, content.tmap).first_theme
     assert outs == [
         Send(rule_card_screen(content.themes[first])),  # §12: the card, then the first exercise under it
-        Send(question_screen(sent.exercise, sent.serial, level=Level.B1, rule_button=True), sent_serial=sent.serial),
+        Send(
+            question_screen(sent.exercise, sent.serial, level=Level.B1, rule_button=True, t=texts_ru),
+            sent_serial=sent.serial,
+        ),
     ]
 
 
@@ -239,7 +244,7 @@ async def test_a_run_question_with_no_sent_row_is_reserved_under_its_header(pool
     header = texts_ru.RUN_COUNTER.format(n=2, total=5)  # "n/5"; no Rule button on a test-out
     assert outs == [
         Send(
-            question_screen(sent.exercise, sent.serial, level=Level.B1, rule_button=False, header=header),
+            question_screen(sent.exercise, sent.serial, level=Level.B1, rule_button=False, t=texts_ru, header=header),
             sent_serial=sent.serial,
         )
     ]
@@ -320,7 +325,7 @@ async def test_a_review_question_carries_no_rule_button(pool, content, contents)
         (q,) = questions(await daily.serve_next(tx, T0))
         sent = await stock.get_sent(tx, q.sent_serial)
         assert await daily.rule(tx, T0, q.sent_serial) == [Toast(texts_ru.TOAST_OLD_BUTTON)]
-    assert q.screen == question_screen(sent.exercise, sent.serial, level=Level.B1, rule_button=False)
+    assert q.screen == question_screen(sent.exercise, sent.serial, level=Level.B1, rule_button=False, t=texts_ru)
 
 
 async def serve(pool, contents, now):
@@ -347,6 +352,7 @@ def explained(content, ex, chosen, serial, *, counter_line, extras_due, level=Le
         counter_line=counter_line,
         serial=serial,
         extras_due=extras_due,
+        t=texts_ru,
     )
 
 
@@ -473,7 +479,7 @@ async def test_a_question_from_three_days_ago_gets_the_expired_screen_and_no_eng
     learner = await make_learner(pool, content)
     q, ex = await serve(pool, contents, T0)
     outs, _ = await tap(pool, contents, T0 + timedelta(days=3), q.sent_serial, right(ex))
-    assert outs == [Edit(10, expired_screen(ex)), Toast(texts_ru.TOAST_EXPIRED)]
+    assert outs == [Edit(10, expired_screen(ex, t=texts_ru)), Toast(texts_ru.TOAST_EXPIRED)]
     assert "record_answer" not in await calls(pool, learner.id)
     row = (await fetch(pool, "select expired, answered_at from coach.sent where serial = %s", q.sent_serial))[0]
     assert row == {"expired": True, "answered_at": None}
@@ -486,7 +492,7 @@ async def test_five_right_test_out_answers_given_through_next_pass_the_theme(poo
         now = T0 + timedelta(minutes=n)
         q, ex = await serve(pool, contents, now)
         run = texts_ru.RUN_COUNTER.format(n=n, total=5)
-        assert q.screen == question_screen(ex, q.sent_serial, level=Level.B1, rule_button=False, header=run)
+        assert q.screen == question_screen(ex, q.sent_serial, level=Level.B1, rule_button=False, t=texts_ru, header=run)
         outs, nb = await tap(pool, contents, now, q.sent_serial, right(ex))
         assert outs[0] == Edit(10, explained(content, ex, right(ex), q.sent_serial, counter_line=run, extras_due=False))
     assert progress_of(nb, other).state is ThemeState.PASSED_REPEATING  # §11: 5 of 5, no day minimum

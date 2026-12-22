@@ -342,13 +342,13 @@ def test_a_stored_name_holds_no_format_or_control_character_but_the_two_joiners(
 )
 def test_a_name_keeps_its_joiners_and_is_stored_whole(first_name):
     assert friends_flow.clean_name(first_name) == first_name
-    assert friends_flow.shown_name(first_name) == first_name
+    assert friends_flow.shown_name(first_name, texts_ru) == first_name
 
 
 def test_a_domain_split_by_joiners_is_stored_with_them_and_still_shown_as_a_friend():
     stored = friends_flow.clean_name(f"spam{ZWJ}.{ZWJ}ru")
     assert stored == f"spam{ZWJ}.{ZWJ}ru"
-    assert friends_flow.shown_name(stored) == HIDDEN
+    assert friends_flow.shown_name(stored, texts_ru) == HIDDEN
 
 
 async def test_a_right_to_left_override_in_a_telegram_name_reaches_nobody(harness):
@@ -420,17 +420,17 @@ ORDINARY = [
 @pytest.mark.parametrize("name", ADVERTISING)
 def test_a_name_with_a_link_an_address_or_a_control_character_advertises(name):
     assert friends_flow.advertises(name)
-    assert friends_flow.shown_name(name) == HIDDEN
+    assert friends_flow.shown_name(name, texts_ru) == HIDDEN
 
 
 @pytest.mark.parametrize("name", ORDINARY)
 def test_an_ordinary_name_does_not_advertise(name):
     assert not friends_flow.advertises(name)
-    assert friends_flow.shown_name(name) == name
+    assert friends_flow.shown_name(name, texts_ru) == name
 
 
 def test_a_learner_without_a_name_is_shown_as_a_friend():
-    assert friends_flow.shown_name(None) == HIDDEN == texts_ru.FRIENDS_NO_NAME
+    assert friends_flow.shown_name(None, texts_ru) == HIDDEN == texts_ru.FRIENDS_NO_NAME
 
 
 async def test_friends_is_in_the_menu_and_in_help(harness):

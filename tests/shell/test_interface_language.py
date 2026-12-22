@@ -1,0 +1,469 @@
+"""The interface language (the founder, 2026-12-22): a learner whose language code starts with "en" gets every
+interface text in English, the buttons, his own screens and what the worker or another learner's action sends him;
+any other learner gets Russian, as before. A stranger is answered in the language of his Telegram. The exercises,
+their Russian translation, the explanations (``explain_lang``) and the rule cards stay as they are."""
+
+import ast
+import html
+import re
+from dataclasses import replace
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from typing import Any
+
+import pytest
+from aiogram.methods import AnswerCallbackQuery, SendMessage
+
+from coach.content.model import INTERESTS
+from coach.engine.levels import Level
+from coach.engine.notebook import Streak, TagHit
+from coach.engine.session import new_notebook
+from coach.flow import daily, onboarding
+from coach.render import cards, texts_en, texts_ru
+from coach.render.callbacks import Ans, Menu, Onb
+from coach.store.learners import learner_tx
+from tests.shell.conftest import T0, Shown, make_learner
+from tests.shell.test_friends import (
+    INVITER,
+    NOON,
+    befriend,
+    code_of,
+    completed,
+    ends,
+    finisher,
+    friend_of,
+    learner,
+    notebook,
+    notices,
+    under_card,
+)
+
+UID, STRANGER = 1001, 2002
+CYRILLIC = re.compile(r"[Ѐ-ӿ]")
+SCREENS = ["plan", "stats", "profile", "friends", "help"]
+FULL = ["today", "plan", "stats", "profile", "friends", "help"]
+RULE_CARD = "📘 <b>"  # how a rule card, Russian content, begins
+BOUNDARY = datetime(2026, 12, 7, 20, 40, tzinfo=UTC)  # make_learner's first boundary: 21:40 in Berlin
+
+
+def interface(text: str) -> str:
+    """A message's own words: without an exercise's sentence or option in its quote, or a translation behind its
+    spoiler. A folded quote is the bot's own text (the help's, a placement's result), so it stays."""
+    text = re.sub(r"<blockquote>.*?</blockquote>", "", text, flags=re.DOTALL)
+    return re.sub(r"<tg-spoiler>.*?</tg-spoiler>", "", text, flags=re.DOTALL)
+
+
+def assert_english(shown: Shown) -> None:
+    """Not a Russian letter in the message's own words or on its buttons."""
+    assert not CYRILLIC.search(interface(shown.text)), shown.text
+    assert not [label for label in shown.labels if CYRILLIC.search(label)], shown.labels
+
+
+def said(calls: list[Any]) -> list[tuple[type, str | None]]:
+    return [(type(c), c.text) for c in calls]
+
+
+def first_theme(content: Any) -> str:
+    """The theme a new B1 notebook starts with: the one its first question and its plan name."""
+    return new_notebook(Level.B1, content.tmap).first_theme
+
+
+def with_mistakes(nb: Any, content: Any) -> Any:
+    """``nb`` on day 20 with two mistakes of one tag of his first theme, so the statistics name a theme."""
+    theme = content.tmap.get(first_theme(content))
+    tag = theme.tags[0]
+    hits = tuple(TagHit(tag, content.tmap.family(tag), content.tmap.owner(tag), theme.id, day) for day in (19, 20))
+    return replace(nb, day=20, tag_hits=hits)
+
+
+def titles(content: Any, lang: str) -> tuple[str, str]:
+    """The escaped titles, in ``lang``, of his first theme (the plan's) and of the theme his mistakes name."""
+    owner = content.tmap.owner(content.tmap.get(first_theme(content)).tags[0])
+    return html.escape(content.title(first_theme(content), lang)), html.escape(content.title(owner, lang))
+
+
+# His language
+
+
+@pytest.mark.parametrize(
+    "code, texts", [("en", texts_en), ("en-GB", texts_en), ("EN", texts_en), ("ru", texts_ru), ("uk", texts_ru)]
+)
+async def test_the_menu_is_in_the_language_his_stored_code_gives(harness, code, texts):
+    await make_learner(harness.pool, harness.content, language_code=code)
+    calls = await harness.say(UID, "/menu", language_code="de")  # the client's code of the moment changes nothing
+    assert said(calls) == [(SendMessage, texts.MENU)]
+    menu = harness.last(UID)
+    assert menu.buttons[: len(FULL)] == [Menu(k=key).pack() for key in FULL]
+    labels = [texts.MENU_BUTTON_TODAY, texts.MENU_BUTTON_PLAN, texts.MENU_BUTTON_STATS, texts.MENU_BUTTON_PROFILE]
+    assert menu.labels[:4] == labels
+
+
+async def test_a_learner_without_a_code_gets_russian(harness):
+    await make_learner(harness.pool, harness.content, language_code=None)
+    assert said(await harness.say(UID, "/menu")) == [(SendMessage, texts_ru.MENU)]
+
+
+@pytest.mark.parametrize("key", SCREENS)
+async def test_every_screen_of_the_menu_comes_in_english_to_an_english_learner(harness, key):
+    nb = with_mistakes(new_notebook(Level.B1, harness.content.tmap), harness.content)
+    await make_learner(harness.pool, harness.content, nb=nb, language_code="en")
+    await harness.say(UID, "/menu")
+    assert_english(harness.last(UID))
+    await harness.tap(UID, Menu(k=key).pack(), message_id=harness.last(UID).message_id)
+    opened = harness.last(UID)
+    assert_english(opened)
+    plan_title, stats_title = titles(harness.content, "en")
+    expected = {
+        "plan": (texts_en.PLAN_PACE, plan_title),  # theme titles in English too
+        "stats": (texts_en.STATS_TITLE, stats_title),
+        "profile": ("👤 <b>Profile</b>", texts_en.INTEREST_GENERAL),
+        "friends": (texts_en.FRIENDS_NONE, texts_en.FRIENDS_LINK.split(":")[0]),
+        "help": (texts_en.HELP, texts_en.HELP),
+    }[key]
+    assert all(part in opened.text for part in expected), opened.text
+
+
+@pytest.mark.parametrize("key", SCREENS)
+async def test_every_screen_of_the_menu_still_comes_in_russian_to_a_russian_learner(harness, key):
+    nb = with_mistakes(new_notebook(Level.B1, harness.content.tmap), harness.content)
+    await make_learner(harness.pool, harness.content, nb=nb)
+    await harness.tap(UID, Menu(k=key).pack(), message_id=3, language_code="en")  # his Telegram is English now
+    opened = harness.last(UID)
+    plan_title, stats_title = titles(harness.content, "ru")
+    expected = {
+        "plan": (texts_ru.PLAN_PACE, plan_title),
+        "stats": (texts_ru.STATS_TITLE, stats_title),
+        "profile": ("👤 <b>Профиль</b>", texts_ru.INTEREST_GENERAL),
+        "friends": (texts_ru.FRIENDS_NONE,),
+        "help": (texts_ru.HELP,),
+    }[key]
+    assert all(part in opened.text for part in expected), opened.text
+
+
+async def test_the_profile_s_screens_come_in_english(harness):
+    await make_learner(harness.pool, harness.content, language_code="en")
+    await harness.say(UID, "/profile")
+    profile = harness.last(UID)
+    assert profile.labels[0] == texts_en.PROFILE_BUTTON_INTERESTS
+    for data in profile.buttons[:8]:  # every setting's screen, edited into the profile's message, and the retake
+        await harness.tap(UID, data, message_id=profile.message_id)
+        [edited] = [shown for shown in harness.chat(UID) if shown.message_id == profile.message_id]
+        assert_english(edited)
+    for message in harness.chat(UID):
+        assert_english(message)
+
+
+# A question and its explanation
+
+
+def question_in(harness: Any) -> Shown:
+    """His last message with answer buttons."""
+    return [shown for shown in harness.chat(UID) if shown.buttons and shown.buttons[0].startswith("a:")][-1]
+
+
+@pytest.mark.parametrize("explain_lang", ["en", "ru"])
+async def test_a_question_its_buttons_and_its_explanation_come_in_english(harness, explain_lang):
+    await make_learner(harness.pool, harness.content, language_code="en", explain_lang=explain_lang)
+    await harness.say(UID, "/menu")
+    await harness.tap(UID, Menu(k="today").pack(), message_id=harness.last(UID).message_id)
+    card, question = harness.chat(UID)[-2:]
+    assert card.text.startswith(RULE_CARD) and CYRILLIC.search(card.text)  # the rule card stays Russian content
+    assert question == question_in(harness)
+    assert_english(question)
+    assert question.labels[-2:] == [texts_en.BUTTON_DONT_KNOW, texts_en.BUTTON_RULE]
+    kinds = [texts_en.KIND_FILL_GAP, texts_en.KIND_PICK_WORD, texts_en.KIND_PICK_SENTENCE, texts_en.KIND_PICK_REPLY]
+    assert any(question.text.startswith(kind) for kind in [*kinds, texts_en.KIND_PICK_MEANING])
+    serial = int(question.buttons[0].split(":")[1])
+    calls = await harness.tap(UID, Ans(s=serial, o=9).pack(), message_id=question.message_id)
+    explained = harness.last(UID)
+    assert explained.message_id == question.message_id  # edited in place
+    assert texts_en.EXPLAIN_DONT_KNOW in explained.text
+    title = html.escape(harness.content.title(first_theme(harness.content), "en"))
+    assert texts_en.EXPLAIN_THEME.split("{")[0] + title in explained.text  # in English, whatever the explanations'
+    assert explained.labels[0] == texts_en.BUTTON_NEXT
+    assert explained.labels[-2:] == [texts_en.BUTTON_RULE, texts_en.BUTTON_REPORT]
+    assert not [label for label in explained.labels if CYRILLIC.search(label)]
+    if explain_lang == "en":  # every word of it in English but a glossed word's Russian meaning, which is content
+        gloss = texts_en.EXPLAIN_GLOSS.split("{")[0]
+        assert not CYRILLIC.search("\n".join(line for line in explained.text.split("\n") if gloss not in line))
+    else:
+        assert CYRILLIC.search(explained.text)  # why it is right, in Russian as he chose
+    rule = await harness.tap(UID, f"r:{serial}", message_id=question.message_id)
+    assert harness.last(UID).text.startswith(RULE_CARD)  # the Rule button: the Russian card again
+    assert AnswerCallbackQuery in [type(c) for c in calls + rule]
+
+
+async def test_a_russian_learner_with_english_explanations_keeps_his_russian_interface(harness):
+    await make_learner(harness.pool, harness.content, explain_lang="en")
+    await harness.tap(UID, Menu(k="today").pack(), message_id=3, language_code="en")
+    question = question_in(harness)
+    assert question.labels[-2:] == [texts_ru.BUTTON_DONT_KNOW, texts_ru.BUTTON_RULE]
+    serial = int(question.buttons[0].split(":")[1])
+    await harness.tap(UID, Ans(s=serial, o=9).pack(), message_id=question.message_id)
+    explained = harness.last(UID)
+    assert texts_ru.EXPLAIN_DONT_KNOW in explained.text
+    title = html.escape(harness.content.title(first_theme(harness.content), "en"))
+    assert texts_ru.EXPLAIN_THEME.split("{")[0] + title in explained.text  # as before: as his explanations are
+    assert explained.labels[0] == texts_ru.BUTTON_NEXT
+
+
+async def test_the_day_card_comes_in_english(pool, content, contents):
+    await make_learner(pool, content, language_code="en")
+    async with learner_tx(pool, contents, UID, T0) as tx:
+        assert tx is not None and tx.nb is not None
+        tx.nb = replace(tx.nb, today=replace(tx.nb.today, served_main=3, answered=3))
+        card = cards.day_card(tx)
+        outs = await daily.day_end(tx)
+    assert card.text.startswith(texts_en.DAY_CARD_TITLE)
+    assert not CYRILLIC.search(card.text)
+    assert not [b.text for row in card.rows for b in row if CYRILLIC.search(b.text)]
+    assert outs and all(not CYRILLIC.search(o.screen.text) for o in outs if hasattr(o, "screen"))
+    assert html.escape(content.title(first_theme(content), "en")) in card.text
+
+
+# What the worker sends
+
+
+@pytest.mark.parametrize("code, texts", [("en", texts_en), ("ru", texts_ru)])
+async def test_the_daily_reminder_comes_in_his_language(harness, code, texts):
+    nb = new_notebook(Level.B1, harness.content.tmap)
+    nb = replace(nb, today=replace(nb.today, served_main=1, answered=1))  # 2 of the day's 3 still to answer
+    await make_learner(harness.pool, harness.content, nb=nb, notified_day=1, notified_at=T0, language_code=code)
+    harness.clock.set(datetime(2026, 12, 7, 16, 40, tzinfo=UTC))  # 17:40 in Berlin: 4 hours before his 21:40
+    assert (await harness.tick()).reminders == 1
+    assert await harness.drain() == 1
+    reminder = harness.last(UID)
+    assert (reminder.text, reminder.labels) == (texts.REMINDER.format(left=2), [texts.MENU_BUTTON_TODAY])
+    assert reminder.buttons == [Menu(k="today").pack()]
+
+
+async def test_the_day_s_first_question_and_the_missed_days_notice_come_in_english(harness):
+    await make_learner(harness.pool, harness.content, notified_day=1, language_code="en")
+    for n in range(3):  # three boundaries with nothing answered: the third brings the notice
+        harness.clock.set(BOUNDARY + n * timedelta(days=1))
+        await harness.tick()
+        await harness.drain()
+    shown = [s for s in harness.chat(UID) if not s.text.startswith(RULE_CARD)]
+    assert any(s.buttons and s.buttons[0].startswith("a:") for s in shown)  # the day's question
+    assert any(s.text == texts_en.MISSED_NOTICE for s in shown), [s.text for s in shown]
+    for message in shown:
+        assert_english(message)
+
+
+async def test_the_follow_up_comes_in_english(harness):
+    await harness.say(STRANGER, "/start", language_code="en")
+    harness.clock.set(T0 + timedelta(hours=24))
+    assert (await harness.tick()).followups == 1
+    await harness.drain()
+    followup = harness.last(STRANGER)
+    assert (followup.text, followup.labels) == (texts_en.FOLLOWUP, [texts_en.FOLLOWUP_CONTINUE])
+
+
+# A stranger
+
+
+@pytest.mark.parametrize("code, texts", [("en", texts_en), ("en-US", texts_en), ("ru", texts_ru), ("de", texts_ru)])
+async def test_a_stranger_is_told_to_press_start_in_the_language_of_his_telegram(harness, code, texts):
+    assert said(await harness.say(STRANGER, "/menu", language_code=code)) == [(SendMessage, texts.REPLY_PRESS_START)]
+    calls = await harness.tap(STRANGER, Menu(k="plan").pack(), message_id=3, language_code=code)
+    assert said(calls) == [(AnswerCallbackQuery, texts.TOAST_PRESS_START)]
+    calls = await harness.tap(STRANGER, "zz:unknown", message_id=3, language_code=code)  # the catch-all's old button
+    assert said(calls) == [(AnswerCallbackQuery, texts.TOAST_OLD_BUTTON)]
+
+
+async def test_a_stranger_without_a_code_is_told_in_russian(harness):
+    assert said(await harness.say(STRANGER, "/menu", language_code=None)) == [(SendMessage, texts_ru.REPLY_PRESS_START)]
+
+
+async def test_the_catch_all_answers_a_learner_in_his_stored_language_not_his_telegram_s(harness):
+    await make_learner(harness.pool, harness.content, language_code="en")
+    calls = await harness.tap(UID, "zz:unknown", message_id=3, language_code="ru")
+    assert said(calls) == [(AnswerCallbackQuery, texts_en.TOAST_OLD_BUTTON)]
+
+
+def onb(key: str, value: str) -> str:
+    return Onb(k=key, v=value).pack()
+
+
+async def test_a_stranger_whose_telegram_is_english_signs_up_into_english_onboarding(harness):
+    await harness.say(STRANGER, "/start", language_code="en-US")
+    assert (await learner(harness.pool, STRANGER))["language_code"] == "en-US"  # kept as Telegram gave it
+    greeting = harness.last(STRANGER)
+    assert (greeting.text, greeting.labels) == (texts_en.ONB_GREETING, [texts_en.ONB_GO])
+    taps = [
+        onb("greeting", "go"),
+        onb("language", "en"),
+        onb("interests", "general"),
+        onb("interests", "games"),
+        onb("interests", "lol"),
+        onb("interests", "back"),
+        onb("interests", "done"),
+        onb("level", "know"),
+        onb("declared", "B1"),
+        onb("check", "0"),
+        onb("questions", "1"),
+        onb("fast", "1"),
+        onb("zone", "p2"),
+        onb("zone", "p1"),
+        onb("zone", "Europe/Berlin"),
+        onb("time", "grid"),
+        onb("time", "2130"),
+    ]
+    for data in taps:
+        await harness.tap(STRANGER, data, message_id=harness.last(STRANGER).message_id, language_code="en-US")
+    assert (await learner(harness.pool, STRANGER))["onboarding_step"] == "done"
+    shown = harness.chat(STRANGER)
+    assert any(s.text == texts_en.ONB_DONE.format(time="21:30") for s in shown)
+    for message in shown:
+        if not message.text.startswith(RULE_CARD):
+            assert_english(message)
+
+
+@pytest.mark.parametrize("code", ["ru", "uk", None])
+async def test_any_other_stranger_signs_up_into_russian_onboarding(harness, code):
+    await harness.say(STRANGER, "/start", language_code=code)
+    greeting = harness.last(STRANGER)
+    assert (greeting.text, greeting.labels) == (texts_ru.ONB_GREETING, [texts_ru.ONB_GO])
+    await harness.tap(STRANGER, onb("greeting", "go"), message_id=greeting.message_id, language_code="en")
+    assert harness.last(STRANGER).text == texts_ru.ONB_LANGUAGE  # his stored code, not his Telegram's of the moment
+
+
+async def test_the_placement_test_and_its_resume_menu_come_in_english(harness):
+    await harness.say(STRANGER, "/start", language_code="en")
+    for data in (onb("greeting", "go"), onb("language", "en"), onb("interests", "general"), onb("interests", "done")):
+        await harness.tap(STRANGER, data, message_id=harness.last(STRANGER).message_id, language_code="en")
+    await harness.tap(STRANGER, onb("level", "unsure"), message_id=harness.last(STRANGER).message_id)
+    first = harness.last(STRANGER)
+    assert first.text.startswith(texts_en.PLACEMENT_QUESTION.format(n=1, total=10))
+    assert_english(first)
+    await harness.tap(STRANGER, first.buttons[0], message_id=first.message_id)  # the right option: none is missed
+    await harness.say(STRANGER, "/start")  # the resume menu
+    resume = harness.last(STRANGER)
+    assert resume.text == texts_en.PLACEMENT_RESUME.format(answered=1, total=10)
+    assert_english(resume)
+    await harness.tap(STRANGER, resume.buttons[1], message_id=resume.message_id)  # start from the estimate
+    for message in harness.chat(STRANGER)[-2:]:
+        assert_english(message)
+
+
+# Between friends: each one reads his own language
+
+
+@pytest.mark.parametrize("inviter_code, texts", [("ru", texts_ru), ("en", texts_en)])
+async def test_the_inviter_s_notice_is_in_his_language_not_the_newcomer_s(harness, inviter_code, texts):
+    inviter = await make_learner(harness.pool, harness.content, language_code=inviter_code)
+    code = await code_of(harness, UID)
+    newcomer_code = "ru" if inviter_code == "en" else "en"
+    await harness.say(STRANGER, f"/start ref_{code}", first_name="Bob", language_code=newcomer_code)
+    newcomer = texts_en if newcomer_code == "en" else texts_ru
+    assert harness.last(STRANGER).text == newcomer.ONB_GREETING
+    assert await notices(harness.pool, inviter.id) == [texts.FRIENDS_JOINED.format(name="Bob")]
+    await harness.drain()
+    assert harness.last(UID).text == texts.FRIENDS_JOINED.format(name="Bob")
+
+
+@pytest.mark.parametrize("owner_code, texts", [("ru", texts_ru), ("en", texts_en)])
+async def test_a_learner_who_opens_a_link_is_told_in_his_language_and_the_owner_in_his(harness, owner_code, texts):
+    owner = await make_learner(harness.pool, harness.content, language_code=owner_code)
+    code = await code_of(harness, UID)  # his name is his Telegram first name, "Learner"
+    opener_code = "ru" if owner_code == "en" else "en"
+    opener = texts_en if opener_code == "en" else texts_ru
+    await make_learner(harness.pool, harness.content, tg_user_id=STRANGER, language_code=opener_code)
+    await harness.say(STRANGER, f"/start ref_{code}", first_name="Bob")
+    assert opener.FRIENDS_ADDED.format(name="Learner") in [s.text for s in harness.chat(STRANGER)]
+    assert await notices(harness.pool, owner.id) == [texts.FRIENDS_CONNECTED.format(name="Bob")]
+
+
+async def test_a_nudge_comes_in_each_friend_s_own_language(pool, content, contents):
+    me = await finisher(pool, content)  # Боб, whose interface is Russian
+    english = await friend_of(pool, content, me, 2001, language_code="en")
+    russian = await friend_of(pool, content, me, 2003)
+    await ends(pool, contents, UID, 10, now=NOON)
+    assert await notices(pool, english.id) == [texts_en.FRIENDS_NUDGE.format(name="Боб")]
+    assert await notices(pool, russian.id) == [texts_ru.FRIENDS_NUDGE.format(name="Боб")]
+
+
+async def test_a_name_that_advertises_reaches_an_english_friend_as_friend(pool, content, contents):
+    me = await finisher(pool, content, name="spam.com")
+    english = await friend_of(pool, content, me, 2001, language_code="en")
+    await ends(pool, contents, UID, 10, now=NOON)
+    assert await notices(pool, english.id) == [texts_en.FRIENDS_NUDGE.format(name=texts_en.FRIENDS_NO_NAME)]
+
+
+async def test_the_invite_reward_tells_each_of_the_two_in_his_own_language(pool, content, contents):
+    inviter = await make_learner(
+        pool, content, tg_user_id=INVITER, nb=notebook(content, day=5), name="Ann", language_code="en"
+    )
+    invited = await make_learner(
+        pool, content, nb=notebook(content, day=3), name="Боб", invited_by=inviter.id, language_code="ru"
+    )
+    await befriend(pool, inviter.id, invited.id)
+    await completed(pool, invited.id, (T0 - timedelta(days=3), 1), (T0 - timedelta(days=2), 2))
+    assert under_card(await ends(pool, contents, UID, 3)) == [texts_ru.FRIENDS_REWARD_BOTH.format(name="Ann")]
+    assert await notices(pool, inviter.id) == [texts_en.FRIENDS_REWARD_NOTICE.format(name="Боб")]
+
+
+async def test_the_friends_board_names_a_friend_without_a_name_in_his_language(harness):
+    await make_learner(harness.pool, harness.content, language_code="en")
+    nb = replace(new_notebook(Level.B1, harness.content.tmap), streak=Streak(current=2, longest=2))
+    friend = await make_learner(harness.pool, harness.content, tg_user_id=STRANGER, nb=nb, name=None)
+    me = await learner(harness.pool, UID)
+    await befriend(harness.pool, me["id"], friend.id)
+    await harness.say(UID, "/friends")
+    board = harness.last(UID)
+    assert_english(board)
+    assert f"{texts_en.FRIENDS_NO_NAME}: " in board.text and board.text.startswith(texts_en.FRIENDS_BOARD_TITLE)
+
+
+# The code: every text it names exists, and only what stays Russian is taken from the Russian texts directly
+
+SRC = Path(__file__).resolve().parents[2] / "src" / "coach"
+TEXTS_NAMES = {"t", "theirs", "texts_ru", "texts_en"}  # the names a texts module goes by in the code
+NAME = re.compile(r"[A-Z][A-Z0-9_]*")
+STRAIGHT_FROM_RUSSIAN = {  # the files that may name texts_ru itself, and why
+    "render/exercise.py",  # the rule card: Russian content in either language
+    "bot/app.py",  # the command list for every chat but those in English
+}
+
+
+def texts_named(tree: ast.AST) -> list[str]:
+    """The UPPER_SNAKE names read from a texts module: ``t.X``, ``_texts(...).X`` or ``texts.of(...).X``."""
+    named = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Attribute) or not NAME.fullmatch(node.attr):
+            continue
+        value = node.value
+        by_name = isinstance(value, ast.Name) and value.id in TEXTS_NAMES
+        by_call = isinstance(value, ast.Call) and (
+            (isinstance(value.func, ast.Name) and value.func.id == "_texts")
+            or (isinstance(value.func, ast.Attribute) and value.func.attr == "of")
+        )
+        if by_name or by_call:
+            named.append(node.attr)
+    return named
+
+
+def test_every_text_the_code_names_is_a_text_of_both_modules():
+    named = {
+        (path.relative_to(SRC).as_posix(), name)
+        for path in SRC.rglob("*.py")
+        for name in texts_named(ast.parse(path.read_text()))
+    }
+    assert len(named) > 250  # the check reads the code
+    assert [(path, name) for path, name in sorted(named) if not hasattr(texts_ru, name)] == []
+    assert [(path, name) for path, name in sorted(named) if not hasattr(texts_en, name)] == []
+
+
+def test_only_what_stays_russian_is_taken_from_the_russian_texts_directly():
+    users = {
+        path.relative_to(SRC).as_posix()
+        for path in SRC.rglob("*.py")
+        if "texts_ru" in path.read_text() and not path.name.startswith("texts")
+    }
+    assert users == STRAIGHT_FROM_RUSSIAN
+
+
+@pytest.mark.parametrize("texts", [texts_ru, texts_en])
+def test_every_zone_offered_has_its_city_in_both_languages(texts):
+    assert list(onboarding._cities(texts)) == list(onboarding.ZONES)
+    assert set(onboarding._interest_labels(texts)) == set(INTERESTS)

@@ -165,6 +165,15 @@ async def by_id_tx(
         yield tx
 
 
+async def stored_language_code(pool: Pool, tg_user_id: int, *, stranger: str | None) -> str | None:
+    """The language code stored on the learner with this Telegram user id, read without a lock; ``stranger`` when no
+    learner has it."""
+    async with pool.connection() as conn:
+        query = "select language_code from coach.learner where tg_user_id = %s"
+        row = await (await conn.execute(query, (tg_user_id,))).fetchone()
+    return stranger if row is None else row["language_code"]
+
+
 async def count(conn: Conn) -> int:
     row = await (await conn.execute("select count(*) as n from coach.learner")).fetchone()
     assert row is not None

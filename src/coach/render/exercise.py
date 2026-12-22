@@ -2,10 +2,14 @@
 expired and a rule card. ``question_body`` and ``option_rows`` lay out any question, a placement question too.
 
 Every content string is escaped once, by ``html.escape`` or a ``markup`` helper; button labels, ``header`` and
-``counter_line`` are not. Parts of a screen are joined by a blank line, lines inside a part by a newline."""
+``counter_line`` are not. Parts of a screen are joined by a blank line, lines inside a part by a newline. A screen's
+interface texts come from ``t``, the learner's texts module (``texts.of``); the content stays as it is: the sentence,
+its options, its Russian translation, the explanations in ``explain_lang``, and the rule card, which is Russian
+content through and through."""
 
 import html
 from collections.abc import Callable, Sequence
+from types import ModuleType
 
 from coach.content.model import Exercise, ExerciseKind, Option, ThemeInfo
 from coach.engine.levels import Level
@@ -16,13 +20,18 @@ from coach.render.callbacks import Ans, Later, Next, Report, Rule
 _DONT_KNOW = 9  # the option index of "I don't know"
 _LETTERS = "ABCD"
 _BUTTON_TEXT = 20  # an option longer than this is listed under the sentence and answered with letter buttons
-_KIND_LABELS = {
-    ExerciseKind.FILL_GAP: texts_ru.KIND_FILL_GAP,
-    ExerciseKind.PICK_WORD: texts_ru.KIND_PICK_WORD,
-    ExerciseKind.PICK_SENTENCE: texts_ru.KIND_PICK_SENTENCE,
-    ExerciseKind.PICK_REPLY: texts_ru.KIND_PICK_REPLY,
-    ExerciseKind.PICK_MEANING: texts_ru.KIND_PICK_MEANING,
-}
+
+
+def _kind_label(kind: ExerciseKind, t: ModuleType) -> str:
+    """The label of ``kind`` in the texts ``t``."""
+    labels: dict[ExerciseKind, str] = {
+        ExerciseKind.FILL_GAP: t.KIND_FILL_GAP,
+        ExerciseKind.PICK_WORD: t.KIND_PICK_WORD,
+        ExerciseKind.PICK_SENTENCE: t.KIND_PICK_SENTENCE,
+        ExerciseKind.PICK_REPLY: t.KIND_PICK_REPLY,
+        ExerciseKind.PICK_MEANING: t.KIND_PICK_MEANING,
+    }
+    return labels[kind]
 
 
 def _lettered(options: Sequence[Option]) -> bool:
@@ -46,17 +55,19 @@ def option_rows(options: Sequence[Option], data: Callable[[int], str]) -> list[t
     return [(Button(o.text, data(i)),) for i, o in enumerate(options)]
 
 
-def question_screen(ex: Exercise, serial: int, *, level: Level, rule_button: bool, header: str = "") -> Screen:
+def question_screen(
+    ex: Exercise, serial: int, *, level: Level, rule_button: bool, t: ModuleType, header: str = ""
+) -> Screen:
     """The question: ``header`` (interface text, placed as given) over the kind's label, the sentence, long options
     listed with letters and, at A0 and A1, the translation behind a spoiler. The theme is never named."""
-    title = "\n".join([*([header] if header else []), _KIND_LABELS[ex.kind]])
+    title = "\n".join([*([header] if header else []), _kind_label(ex.kind, t)])
     parts = [title, *question_body(ex.sentence, ex.options)]
     if level <= Level.A1 and ex.translation_ru:
-        parts.append(texts_ru.QUESTION_TRANSLATION.format(translation=html.escape(ex.translation_ru)))
+        parts.append(t.QUESTION_TRANSLATION.format(translation=html.escape(ex.translation_ru)))
     rows = option_rows(ex.options, lambda i: Ans(s=serial, o=i).pack())
-    last = [Button(texts_ru.BUTTON_DONT_KNOW, Ans(s=serial, o=_DONT_KNOW).pack())]
+    last = [Button(t.BUTTON_DONT_KNOW, Ans(s=serial, o=_DONT_KNOW).pack())]
     if rule_button:
-        last.append(Button(texts_ru.BUTTON_RULE, Rule(s=serial).pack()))
+        last.append(Button(t.BUTTON_RULE, Rule(s=serial).pack()))
     return Screen("\n\n".join(parts), (*rows, tuple(last)))
 
 
@@ -64,9 +75,9 @@ def _why(option: Option, explain_lang: str) -> str:
     return html.escape(option.why_en if explain_lang == "en" else option.why_ru)
 
 
-def _crossed(option: Option, why: str) -> str:
+def _crossed(option: Option, why: str, t: ModuleType) -> str:
     """A wrong option in a quote of its own behind a cross, and ``why`` (HTML already) under it as plain text."""
-    return "\n".join([markup.quote(texts_ru.EXPLAIN_WRONG_OPTION.format(option=html.escape(option.text))), why])
+    return "\n".join([markup.quote(t.EXPLAIN_WRONG_OPTION.format(option=html.escape(option.text))), why])
 
 
 def explanation_screen(
@@ -79,6 +90,7 @@ def explanation_screen(
     counter_line: str | None,
     serial: int,
     extras_due: bool,
+    t: ModuleType,
 ) -> Screen:
     """The explanation after an answer: ``counter_line`` (interface text, placed as given) over the theme; the
     verdict, the correct sentence in bold, the words that fill its gap underlined, and why it is right; every wrong
@@ -88,47 +100,46 @@ def explanation_screen(
     right = next(o for o in ex.options if o.right)
     mine = None if chosen is None else ex.options[chosen]
     if mine is None:
-        verdict = texts_ru.EXPLAIN_DONT_KNOW
+        verdict = t.EXPLAIN_DONT_KNOW
     elif mine.right:
-        verdict = texts_ru.EXPLAIN_RIGHT
+        verdict = t.EXPLAIN_RIGHT
     else:
-        verdict = texts_ru.EXPLAIN_WRONG
+        verdict = t.EXPLAIN_WRONG
     title = html.escape(theme_title)
     if level >= Level.B1 and ex.term_en:
-        theme = texts_ru.EXPLAIN_THEME_TERM.format(title=title, term=html.escape(ex.term_en))
+        theme = t.EXPLAIN_THEME_TERM.format(title=title, term=html.escape(ex.term_en))
     else:
-        theme = texts_ru.EXPLAIN_THEME.format(title=title)
+        theme = t.EXPLAIN_THEME.format(title=title)
     correct = markup.quote(markup.correct_sentence(ex.sentence, ex.full_sentence, right.text))
     parts = [
         "\n".join([*([counter_line] if counter_line else []), theme]),
         "\n".join([verdict, correct, _why(right, explain_lang)]),
     ]
     if mine is not None and not mine.right:
-        parts.append(_crossed(mine, texts_ru.EXPLAIN_YOUR_CHOICE.format(why=_why(mine, explain_lang))))
-    parts += [_crossed(o, _why(o, explain_lang)) for i, o in enumerate(ex.options) if not o.right and i != chosen]
+        parts.append(_crossed(mine, t.EXPLAIN_YOUR_CHOICE.format(why=_why(mine, explain_lang)), t))
+    parts += [_crossed(o, _why(o, explain_lang), t) for i, o in enumerate(ex.options) if not o.right and i != chosen]
     if ex.gloss:
-        parts.append(texts_ru.EXPLAIN_GLOSS.format(gloss=html.escape(ex.gloss)))
-    first = [Button(texts_ru.BUTTON_NEXT, Next().pack())]
+        parts.append(t.EXPLAIN_GLOSS.format(gloss=html.escape(ex.gloss)))
+    first = [Button(t.BUTTON_NEXT, Next().pack())]
     if extras_due:
-        first.append(Button(texts_ru.BUTTON_LATER, Later().pack()))
+        first.append(Button(t.BUTTON_LATER, Later().pack()))
     rows = (
         tuple(first),
-        (Button(texts_ru.BUTTON_RULE, Rule(s=serial).pack()), Button(texts_ru.BUTTON_REPORT, Report(s=serial).pack())),
+        (Button(t.BUTTON_RULE, Rule(s=serial).pack()), Button(t.BUTTON_REPORT, Report(s=serial).pack())),
     )
     return Screen("\n\n".join(parts), rows)
 
 
-def expired_screen(ex: Exercise) -> Screen:
+def expired_screen(ex: Exercise, *, t: ModuleType) -> Screen:
     """A question that expired: its label, sentence and listed options without header or spoiler, then a note in
     italics that it no longer counts; no buttons."""
-    return Screen(
-        "\n\n".join([_KIND_LABELS[ex.kind], *question_body(ex.sentence, ex.options), texts_ru.QUESTION_EXPIRED])
-    )
+    return Screen("\n\n".join([_kind_label(ex.kind, t), *question_body(ex.sentence, ex.options), t.QUESTION_EXPIRED]))
 
 
 def rule_card_screen(info: ThemeInfo) -> Screen:
     """The theme's rule card, without buttons: its title, the summary, the pattern in code, the examples in a quote
-    with the form taught in bold, and the trap. A card without a pattern, examples or a trap leaves that part out."""
+    with the form taught in bold, and the trap. A card without a pattern, examples or a trap leaves that part out. The
+    card is Russian content: its title and its trap's label are Russian in either interface language."""
     card = info.rule_card_ru
     parts = [texts_ru.RULE_CARD_TITLE.format(title=html.escape(info.title_ru)), html.escape(card.summary)]
     if card.pattern:

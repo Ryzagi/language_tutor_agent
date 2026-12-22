@@ -6,7 +6,7 @@ import itertools
 import json
 import uuid
 from collections.abc import AsyncGenerator, AsyncIterator, Coroutine, Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime, time, timedelta
 from pathlib import Path
 from typing import Any, Literal, TypeVar
@@ -263,6 +263,7 @@ class Shown:
     message_id: int
     text: str
     buttons: list[str]  # callback data of its buttons, row by row
+    labels: list[str] = field(default_factory=list)  # the text of its buttons, in the same order
 
 
 class Clock:
@@ -285,8 +286,10 @@ def _chat(user_id: int) -> dict[str, Any]:
     return {"id": user_id, "type": "private"}
 
 
-def _user(user_id: int, first_name: str = "Learner") -> dict[str, Any]:
-    return {"id": user_id, "is_bot": False, "first_name": first_name, "language_code": "ru"}
+def _user(user_id: int, first_name: str = "Learner", language_code: str | None = "ru") -> dict[str, Any]:
+    """A Telegram user; a client that gives no language code (``None``) sends none."""
+    user = {"id": user_id, "is_bot": False, "first_name": first_name, "language_code": language_code}
+    return {key: value for key, value in user.items() if value is not None}
 
 
 def _buttons(markup: Any) -> list[str]:
@@ -294,6 +297,13 @@ def _buttons(markup: Any) -> list[str]:
     if markup is None:
         return []
     return [b.url if b.callback_data is None else b.callback_data for row in markup.inline_keyboard for b in row]
+
+
+def _labels(markup: Any) -> list[str]:
+    """The text of each button, row by row."""
+    if markup is None:
+        return []
+    return [b.text for row in markup.inline_keyboard for b in row]
 
 
 class Harness:
@@ -333,13 +343,16 @@ class Harness:
         await self.dp.feed_update(self.bot, update)
         return self.session.calls[start:]
 
-    async def say(self, user_id: int, text: str, *, first_name: str = "Learner") -> list[TelegramMethod[Any]]:
+    async def say(
+        self, user_id: int, text: str, *, first_name: str = "Learner", language_code: str | None = "ru"
+    ) -> list[TelegramMethod[Any]]:
+        """A message of his, from a Telegram client in ``language_code``."""
         self._own_message_id += 1
         message: dict[str, Any] = {
             "message_id": self._own_message_id,
             "date": self._date(),
             "chat": _chat(user_id),
-            "from": _user(user_id, first_name),
+            "from": _user(user_id, first_name, language_code),
             "text": text,
         }
         if text.startswith("/"):
@@ -347,8 +360,15 @@ class Harness:
         return await self.feed({"message": message})
 
     async def tap(
-        self, user_id: int, data: str, *, message_id: int, first_name: str = "Learner"
+        self,
+        user_id: int,
+        data: str,
+        *,
+        message_id: int,
+        first_name: str = "Learner",
+        language_code: str | None = "ru",
     ) -> list[TelegramMethod[Any]]:
+        """His tap on a button of the message ``message_id``, from a Telegram client in ``language_code``."""
         texts = {s.message_id: s.text for s in self.chat(user_id)}
         message = {
             "message_id": message_id,
@@ -359,7 +379,7 @@ class Harness:
         }
         query = {
             "id": f"q{self._update_id + 1}",
-            "from": _user(user_id, first_name),
+            "from": _user(user_id, first_name, language_code),
             "chat_instance": f"c{user_id}",
             "data": data,
             "message": message,
@@ -384,14 +404,18 @@ class Harness:
         shown: dict[int, Shown] = {}
         for method, result in zip(self.session.calls, self.session.results):
             if isinstance(method, SendMessage) and method.chat_id == user_id and isinstance(result, Message):
-                shown[result.message_id] = Shown(result.message_id, method.text, _buttons(method.reply_markup))
+                markup = method.reply_markup
+                shown[result.message_id] = Shown(result.message_id, method.text, _buttons(markup), _labels(markup))
             elif (
                 isinstance(method, EditMessageText)
                 and method.chat_id == user_id
                 and result is not None
                 and method.message_id in shown
             ):
-                shown[method.message_id] = Shown(method.message_id, method.text or "", _buttons(method.reply_markup))
+                markup = method.reply_markup
+                shown[method.message_id] = Shown(
+                    method.message_id, method.text or "", _buttons(markup), _labels(markup)
+                )
         return list(shown.values())
 
     def last(self, user_id: int) -> Shown:

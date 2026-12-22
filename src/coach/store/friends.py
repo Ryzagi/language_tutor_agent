@@ -21,7 +21,7 @@ import psycopg
 from coach.store.db import Conn
 
 # another learner as a ``Peer``: away while he has blocked the bot or gone quiet
-_PEER = "id, name, day, blocked_at is not null or quiet as away"
+_PEER = "id, name, day, blocked_at is not null or quiet as away, language_code"
 # key share is enough to refer to him, and conflicts with nothing but his deletion: a code whose owner is being
 # deleted is a code nobody holds
 _CODE_OWNER = f"select {_PEER} from coach.learner where invite_code = %s for key share skip locked"
@@ -95,19 +95,20 @@ update coach.learner c set friend_nudge_day = c.day
                  where l.id = any(%(ids)s) and {_NUDGEABLE}
                  order by l.id
                    for no key update of l skip locked)
-returning c.id as learner_id, c.day, c.next_boundary_at
+returning c.id as learner_id, c.day, c.next_boundary_at, c.language_code
 """
 
 
 @dataclass(frozen=True)
 class Peer:
-    """Another learner, as one learner's transaction reads him: his id, his name, his current learner-day, and whether
-    he is away: he blocked the bot or went quiet."""
+    """Another learner, as one learner's transaction reads him: his id, his name, his current learner-day, whether he
+    is away (he blocked the bot or went quiet), and his language code, which picks the language of a notice to him."""
 
     id: int
     name: str | None
     day: int
     away: bool
+    language_code: str | None
 
 
 @dataclass(frozen=True)
@@ -144,11 +145,13 @@ class Candidate:
 
 @dataclass(frozen=True)
 class Nudged:
-    """A friend just marked nudged on his current learner-day, which ends at ``next_boundary_at``."""
+    """A friend just marked nudged on his current learner-day, which ends at ``next_boundary_at``, with his language
+    code, which picks the language of the nudge."""
 
     learner_id: int
     day: int
     next_boundary_at: datetime
+    language_code: str | None
 
 
 async def code_owner(conn: Conn, code: str) -> Peer | None:

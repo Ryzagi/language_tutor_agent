@@ -1230,7 +1230,7 @@ async def test_the_pack_loads_after_the_fixture_and_serves_every_theme(pool, con
 def test_every_exercise_renders_as_telegram_html(exercise):
     info = ALL_INFO[exercise.theme_id]
     level = info.theme.level
-    texts = [question_screen(exercise, 7, level=level, rule_button=True).text]
+    texts = [question_screen(exercise, 7, level=level, rule_button=True, t=texts_ru).text]
     for lang in ("ru", "en"):
         for chosen in [*range(len(exercise.options)), None]:  # every option once, then "I don't know"
             screen = explanation_screen(
@@ -1242,6 +1242,7 @@ def test_every_exercise_renders_as_telegram_html(exercise):
                 counter_line=COUNTER,
                 serial=7,
                 extras_due=False,
+                t=texts_ru,
             )
             texts.append(screen.text)
     for text in texts:
@@ -1250,7 +1251,7 @@ def test_every_exercise_renders_as_telegram_html(exercise):
 
 @pytest.mark.parametrize("question", PLACEMENT, ids=lambda q: q.item.id)
 def test_every_placement_question_renders_as_telegram_html(question: PlacementQuestion):
-    screen = placement._question_screen(1, 1, question)
+    screen = placement._question_screen(1, 1, question, texts_ru)
     assert_telegram_html(screen.text)
     assert [len(row) for row in screen.rows] == [1, 1, 1, 1, 1]  # an option a button, then "I don't know"
 

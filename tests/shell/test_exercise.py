@@ -74,6 +74,7 @@ def explain(chosen: int | None, exercise: Exercise | None = None, **overrides) -
         "counter_line": None,
         "serial": 7,
         "extras_due": False,
+        "t": texts_ru,
     } | overrides
     return explanation_screen(exercise or ex(), chosen, **kwargs).text
 
@@ -116,7 +117,7 @@ def spoiler() -> str:
 
 @pytest.mark.parametrize("rule_button", [True, False])
 def test_short_options_are_buttons_one_per_row(rule_button):
-    screen = question_screen(ex(), 7, level=Level.B1, rule_button=rule_button)
+    screen = question_screen(ex(), 7, level=Level.B1, rule_button=rule_button, t=texts_ru)
     last = [("a:7:9", texts_ru.BUTTON_DONT_KNOW)] + ([("r:7", texts_ru.BUTTON_RULE)] if rule_button else [])
     assert buttons(screen) == [
         [("a:7:0", "have lived")],
@@ -130,7 +131,7 @@ def test_short_options_are_buttons_one_per_row(rule_button):
 @pytest.mark.parametrize("length, letters", [(20, False), (21, True)])
 def test_one_option_over_20_characters_lists_all_three_with_letters(length, letters):
     options = (opt("x" * length, True), opt("live", n=1), opt("lived", n=2))  # 3 options, as preferred at A0 to A2
-    screen = question_screen(ex(options), 7, level=Level.A2, rule_button=False)
+    screen = question_screen(ex(options), 7, level=Level.A2, rule_button=False, t=texts_ru)
     if letters:
         assert buttons(screen) == [
             [("a:7:0", "A"), ("a:7:1", "B"), ("a:7:2", "C")],
@@ -143,27 +144,27 @@ def test_one_option_over_20_characters_lists_all_three_with_letters(length, lett
 
 
 def test_long_options_are_listed_escaped_under_the_sentence():
-    screen = question_screen(ex(LONG), 7, level=Level.B1, rule_button=True)
+    screen = question_screen(ex(LONG), 7, level=Level.B1, rule_button=True, t=texts_ru)
     assert [[d for d, _ in row] for row in buttons(screen)] == [["a:7:0", "a:7:1", "a:7:2", "a:7:3"], ["a:7:9", "r:7"]]
     assert screen.text.split("\n") == [texts_ru.KIND_FILL_GAP, "", QUOTED, "", *lettered(LONG)]
 
 
 def test_buttons_carry_the_option_text_unescaped():
     options = (opt("A & B", True), opt("<b>", n=1), opt("C", n=2))
-    screen = question_screen(ex(options), 7, level=Level.B1, rule_button=False)
+    screen = question_screen(ex(options), 7, level=Level.B1, rule_button=False, t=texts_ru)
     assert [row[0].text for row in screen.rows[:3]] == ["A & B", "<b>", "C"]
 
 
 @pytest.mark.parametrize("level, spoiled", [(Level.A0, True), (Level.A1, True), (Level.A2, False), (Level.B1, False)])
 def test_the_translation_hides_behind_a_spoiler_at_a0_and_a1_only(level, spoiled):
-    text = question_screen(ex(), 7, level=level, rule_button=True).text
+    text = question_screen(ex(), 7, level=level, rule_button=True, t=texts_ru).text
     bare = f"{texts_ru.KIND_FILL_GAP}\n\n{QUOTED}"
     assert text == bare + (f"\n\n{spoiler()}" if spoiled else "")
-    assert question_screen(ex(translation=None), 7, level=level, rule_button=True).text == bare
+    assert question_screen(ex(translation=None), 7, level=level, rule_button=True, t=texts_ru).text == bare
 
 
 def test_the_header_goes_above_the_sentence_and_the_theme_is_never_named():
-    text = question_screen(ex(), 7, level=Level.A1, rule_button=True, header="3/5").text
+    text = question_screen(ex(), 7, level=Level.A1, rule_button=True, t=texts_ru, header="3/5").text
     assert text.startswith(f"3/5\n{texts_ru.KIND_FILL_GAP}\n\n{QUOTED}")
     assert "present" not in text.lower()  # neither the theme id nor the English term (§11)
 
@@ -172,7 +173,7 @@ def test_the_header_goes_above_the_sentence_and_the_theme_is_never_named():
 @pytest.mark.parametrize("options", [SHORT, LONG], ids=["short", "long"])
 @pytest.mark.parametrize("level", [Level.A1, Level.B1])
 def test_the_question_of_every_kind_under_its_label(kind, options, level):
-    screen = question_screen(ex(options, kind=kind), 7, level=level, rule_button=True)
+    screen = question_screen(ex(options, kind=kind), 7, level=level, rule_button=True, t=texts_ru)
     parts = [KIND_LABELS[kind], QUOTED]
     if options is LONG:
         parts.append("\n".join(lettered(LONG)))
@@ -274,15 +275,16 @@ def test_the_explanation_buttons(extras_due):
         counter_line=None,
         serial=7,
         extras_due=extras_due,
+        t=texts_ru,
     )
     first = [("n", texts_ru.BUTTON_NEXT)] + ([("l", texts_ru.BUTTON_LATER)] if extras_due else [])
     assert buttons(screen) == [first, [("r:7", texts_ru.BUTTON_RULE), ("rp:7", texts_ru.BUTTON_REPORT)]]
 
 
 def test_an_expired_question_keeps_its_text_and_loses_its_buttons():
-    screen = expired_screen(ex(LONG))
+    screen = expired_screen(ex(LONG), t=texts_ru)
     assert screen.rows == ()
-    assert screen.text == question_screen(ex(LONG), 7, level=Level.B1, rule_button=False).text + "\n\n" + (
+    assert screen.text == question_screen(ex(LONG), 7, level=Level.B1, rule_button=False, t=texts_ru).text + "\n\n" + (
         texts_ru.QUESTION_EXPIRED
     )
     assert QUOTED in screen.text.split("\n")
@@ -356,11 +358,11 @@ def test_every_fixture_kind_renders_as_telegram_html(exercise):
     right = next(i for i, o in enumerate(exercise.options) if o.right)
     wrong = next(i for i, o in enumerate(exercise.options) if not o.right)
     texts = [
-        question_screen(exercise, 7, level=level, rule_button=True).text,
+        question_screen(exercise, 7, level=level, rule_button=True, t=texts_ru).text,
         question_screen(
-            exercise, 7, level=level, rule_button=False, header=texts_ru.RUN_COUNTER.format(n=2, total=5)
+            exercise, 7, level=level, rule_button=False, t=texts_ru, header=texts_ru.RUN_COUNTER.format(n=2, total=5)
         ).text,
-        expired_screen(exercise).text,
+        expired_screen(exercise, t=texts_ru).text,
         *(explain(chosen, exercise, level=level, counter_line=COUNTER) for chosen in (right, wrong, None)),
     ]
     for text in texts:

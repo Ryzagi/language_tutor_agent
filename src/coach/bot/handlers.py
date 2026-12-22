@@ -1,10 +1,14 @@
 """The learner's handlers: each action is one transaction on his row, the days crossed since his last action opened
 first (``daily.enter``), then the action's flow; Telegram is called only after the commit, and a tap is answered even
-when its flow failed. Flows are called through their module, so tests can replace them."""
+when its flow failed. Flows are called through their module, so tests can replace them.
+
+A learner is answered in his interface language (``texts.of`` of his stored ``language_code``); a stranger, who has no
+row yet, in the language of his Telegram client."""
 
 import contextlib
 from collections.abc import Awaitable, Callable
 from datetime import datetime
+from types import ModuleType
 from typing import TYPE_CHECKING, Any
 
 from aiogram import Bot, F, Router
@@ -15,7 +19,7 @@ from aiogram.types import CallbackQuery, ChatMemberUpdated, Message
 
 from coach.flow import account, controls, daily, friends, onboarding, placement, profile, reports, screens
 from coach.flow.out import Out, Screen, Send, Toast
-from coach.render import texts_ru
+from coach.render import texts
 from coach.render.callbacks import (
     Ans,
     Down,
@@ -44,12 +48,17 @@ if TYPE_CHECKING:
 Flow = Callable[[LearnerTx, datetime], Awaitable[list[Out]]]
 
 
+def _texts(tx: LearnerTx) -> ModuleType:
+    """His texts, in his interface language."""
+    return texts.of(tx.learner.language_code)
+
+
 async def _tap(deps: "Deps", bot: Bot, query: CallbackQuery, flow: Flow) -> None:
     now = deps.clock()
     try:
         async with learner_tx(deps.pool, deps.contents, query.from_user.id, now) as tx:
             if tx is None:
-                outs: list[Out] = [Toast(texts_ru.TOAST_PRESS_START)]
+                outs: list[Out] = [Toast(texts.of(query.from_user.language_code).TOAST_PRESS_START)]
                 chat_id, learner_id = query.from_user.id, 0
             else:
                 if tx.learner.onboarding_step == "done" and tx.learner.waiting_for is not None:
@@ -69,7 +78,7 @@ async def _say(deps: "Deps", bot: Bot, message: Message, flow: Flow) -> None:
     now = deps.clock()
     async with learner_tx(deps.pool, deps.contents, user.id, now) as tx:
         if tx is None:
-            outs: list[Out] = [Toast(texts_ru.REPLY_PRESS_START)]
+            outs: list[Out] = [Toast(texts.of(user.language_code).REPLY_PRESS_START)]
             chat_id, learner_id = message.chat.id, 0
         else:
             outs = await daily.enter(tx, now) + await flow(tx, now)
@@ -80,14 +89,14 @@ async def _say(deps: "Deps", bot: Bot, message: Message, flow: Flow) -> None:
 async def _next(tx: LearnerTx, now: datetime) -> list[Out]:
     """Next, or an old button while he has no notebook: tapped after he deleted his data and pressed /start."""
     if tx.nb is None:
-        return [Toast(texts_ru.TOAST_OLD_BUTTON)]
+        return [Toast(_texts(tx).TOAST_OLD_BUTTON)]
     return await daily.serve_next(tx, now)
 
 
 async def _later(tx: LearnerTx, now: datetime) -> list[Out]:
     """Later today, or an old button while he has no notebook, as for Next."""
     if tx.nb is None:
-        return [Toast(texts_ru.TOAST_OLD_BUTTON)]
+        return [Toast(_texts(tx).TOAST_OLD_BUTTON)]
     return await daily.later(tx, now)
 
 
@@ -112,7 +121,7 @@ async def _typed(tx: LearnerTx, now: datetime, text: str | None) -> list[Out]:
         if tx.learner.onboarding_step == "done":
             return await profile.typed(tx, now, text)
         return await onboarding.typed(tx, now, text)
-    return [Toast(texts_ru.REPLY_USE_BUTTONS)]
+    return [Toast(_texts(tx).REPLY_USE_BUTTONS)]
 
 
 async def _control(
@@ -121,7 +130,7 @@ async def _control(
     """A control's flow with ``args`` and ``kwargs``; an old button for a learner still in onboarding, whom a control's
     button reaches only from an old message."""
     if tx.learner.onboarding_step != "done":
-        return [Toast(texts_ru.TOAST_OLD_BUTTON)]
+        return [Toast(_texts(tx).TOAST_OLD_BUTTON)]
     return await flow(tx, now, *args, **kwargs)
 
 
@@ -223,7 +232,8 @@ def build_router(deps: "Deps") -> Router:
                     outs = await onboarding.start(created, now, new=True)
                     outs = await friends.signed_up(created, now, user.first_name, payload) + outs  # its line first
             if created is None:  # full: the count is taken inside the sign-up, so two strangers cannot share a place
-                await deps.sender.deliver(bot, message.chat.id, 0, [Send(Screen(texts_ru.REPLY_BETA_FULL))])
+                full = Screen(texts.of(user.language_code).REPLY_BETA_FULL)
+                await deps.sender.deliver(bot, message.chat.id, 0, [Send(full)])
                 return
         await deps.sender.deliver(bot, message.chat.id, learner_id, outs)  # after the commit
 
@@ -283,7 +293,7 @@ def build_router(deps: "Deps") -> Router:
                 return await screens.help(tx)
             if key == "cont":  # the onboarding menu's button: his step again, or the menu once he is through
                 return await _onboarded(tx, now, screens.menu)
-            return [Toast(texts_ru.TOAST_OLD_BUTTON)]
+            return [Toast(_texts(tx).TOAST_OLD_BUTTON)]
 
         await _tap(deps, bot, query, opened)
 
@@ -332,7 +342,7 @@ def build_router(deps: "Deps") -> Router:
             await _tap(deps, bot, query, lambda tx, now: account.delete(tx, now, step))
             return
         now = deps.clock()
-        outs: list[Out] = [Toast(texts_ru.TOAST_PRESS_START)]
+        outs: list[Out] = [Toast(texts.of(query.from_user.language_code).TOAST_PRESS_START)]
         try:
             async with learner_tx(deps.pool, deps.contents, query.from_user.id, now) as tx:
                 if tx is not None:

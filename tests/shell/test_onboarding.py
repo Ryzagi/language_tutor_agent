@@ -223,8 +223,8 @@ async def old_first_session(h, step, *, answered):
 
 
 def test_every_built_in_interest_has_a_label_and_the_games_are_built_in():
-    assert set(onboarding._INTEREST_LABELS) == set(INTERESTS)
-    assert all(onboarding._INTEREST_LABELS[name] == label(name) for name in INTERESTS)
+    assert set(onboarding._interest_labels(texts_ru)) == set(INTERESTS)
+    assert all(onboarding._interest_labels(texts_ru)[name] == label(name) for name in INTERESTS)
     assert GAMES == ("lol", "overwatch", "marvel_rivals") and set(GAMES) <= set(INTERESTS)
     assert {"marvel_rivals", "chatting"} <= set(INTERESTS)
 

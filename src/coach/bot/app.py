@@ -1,5 +1,6 @@
-"""The dispatcher: the learner's handlers, then a catch-all that answers any other tap as an old button. No errors
-handler: a handler's exception leaves ``feed_update`` for the webhook route or the poller to deal with."""
+"""The dispatcher: the learner's handlers, then a catch-all that answers any other tap as an old button, in the
+language of the learner who tapped it, or of a stranger's Telegram. No errors handler: a handler's exception leaves
+``feed_update`` for the webhook route or the poller to deal with."""
 
 import secrets
 from collections.abc import Callable
@@ -12,10 +13,11 @@ from aiogram.types import BotCommand, CallbackQuery
 from coach.bot.handlers import build_router
 from coach.bot.sender import Sender
 from coach.flow.out import Toast
-from coach.render import texts_ru
+from coach.render import texts, texts_ru
 from coach.settings import Settings
 from coach.store.content import ContentCache
 from coach.store.db import Pool
+from coach.store.learners import stored_language_code
 
 ALLOWED_UPDATES = ["message", "callback_query", "my_chat_member"]  # what Telegram sends, by webhook or long polling
 
@@ -50,7 +52,9 @@ def build_dispatcher(deps: Deps) -> Dispatcher:
     catch_all = Router(name="catch_all")
 
     async def on_old_button(query: CallbackQuery, bot: Bot) -> None:
-        old = [Toast(texts_ru.TOAST_OLD_BUTTON)]
+        user = query.from_user
+        code = await stored_language_code(deps.pool, user.id, stranger=user.language_code)
+        old = [Toast(texts.of(code).TOAST_OLD_BUTTON)]
         await deps.sender.deliver(bot, query.from_user.id, 0, old, callback_query_id=query.id)
 
     catch_all.callback_query.register(on_old_button)
