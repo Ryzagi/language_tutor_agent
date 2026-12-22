@@ -385,15 +385,15 @@ TOAST_REPORT_CAP = "You've used all 3 problem reports for today, so this one isn
 # Task 31
 
 DELETE_CONFIRM = (
-    "⚠️ <b>Delete all your data?</b>\nYour notebook, answers and settings will be deleted right away and for good. "
-    "Backups and logs keep them for up to 7 more days, then they're gone from there too. "
+    "⚠️ <b>Delete all your data?</b>\nYour learning progress, answers and settings will be deleted right away and "
+    "for good. Backups and logs keep them for up to 7 more days, then they're gone from there too. "
     "Topic statistics stay only as overall totals that don't point to you."
 )
 BUTTON_DELETE_YES = "Yes, delete everything"
 BUTTON_DELETE_NO = "No, keep it"
 TOAST_DELETE_KEPT = "Nothing was deleted."
 DELETE_DONE = "<b>Done, all your data is deleted.</b>\nIf you'd like to start again, tap /start."
-REPLY_BETA_FULL = "<b>The closed beta is full right now</b>, and there are no free places yet."
+REPLY_BETA_FULL = "<b>The closed beta is full right now</b>, and there are no free spots yet."
 
 # Formatting task A
 
@@ -479,7 +479,7 @@ BUTTON_FRIENDS_NUDGES_OFF = "Nudges from friends: off"
 BUTTON_FRIENDS_NEW_LINK = "Change link"
 BUTTON_FRIENDS_BACK = "‹ Back"
 TOAST_FRIENDS_NEW_LINK = "Done, here's a new link. The old one no longer works."
-TOAST_FRIENDS_BUSY = "That didn't work, tap again in a second."
+TOAST_FRIENDS_BUSY = "That didn't work. Tap again in a second."
 FRIENDS_FULL_THEIRS = "There's no room left in this friend list"
 FRIENDS_FULL_MINE = "You already have too many friends: remove someone in “Friends”"
 
@@ -488,7 +488,7 @@ FRIENDS_FULL_MINE = "You already have too many friends: remove someone in “Fri
 
 MENU = "📋 <b>Menu</b>\nChoose what to open."
 MENU_ONBOARDING = (
-    "📋 <b>Menu</b>\nLet's finish the setup first, it takes a couple of minutes. Everything else opens right after."
+    "📋 <b>Menu</b>\nLet's finish the setup first: it takes a couple of minutes. Everything else opens right after."
 )
 MENU_BUTTON_TODAY = "📝 Today's question"
 MENU_BUTTON_PLAN = "🗺️ Topic plan"
