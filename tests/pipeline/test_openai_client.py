@@ -183,6 +183,7 @@ async def test_a_check_call_goes_to_the_checker_model(serve):
         Step.PAIRWISE: "low",
         Step.EXPLAIN: "low",
         Step.SAFETY: "low",
+        Step.ASK: "low",
     }
     assert set(EFFORT) == set(Step)  # every step, so that no call asks for an effort no one chose
 
@@ -412,3 +413,30 @@ async def test_closing_the_client_closes_its_connections():
     client = OpenAiClient(KEY, writer_model="writer-x", checker_model="checker-y", http_client=http)
     await client.aclose()
     assert http.is_closed
+
+
+async def test_only_a_learner_s_question_has_its_output_capped_and_is_not_stored(serve):
+    """One answer to a learner cannot cost many times the usual; the pipeline's requests stay as they were."""
+    client, requests = serve(*[answer(message(text('{"text": "hello"}'))) for _ in Step])
+    for step in Step:
+        await client.ask(step, "Do it.", "Now.", Note)
+    caps = {step: json.loads(r.content).get("max_output_tokens") for step, r in zip(Step, requests, strict=True)}
+    assert caps == {step: 2_000 if step is Step.ASK else None for step in Step}
+    stored = {step: json.loads(r.content).get("store", "not sent") for step, r in zip(Step, requests, strict=True)}
+    assert stored == {step: False if step is Step.ASK else "not sent" for step in Step}
+
+
+@pytest.mark.parametrize(
+    "error, maybe",
+    [
+        (httpx2.ConnectError("refused"), False),
+        (httpx2.ConnectTimeout("slow"), False),
+        (httpx2.ReadTimeout("slow"), True),
+        (httpx2.RemoteProtocolError("cut"), True),
+    ],
+)
+async def test_an_error_says_whether_the_call_may_have_been_billed(serve, error, maybe):
+    client, _ = serve(error)
+    with pytest.raises(AiError) as raised:
+        await client.ask(Step.ASK, "Do it.", "Now.", Note)
+    assert raised.value.maybe_billed is maybe

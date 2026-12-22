@@ -15,7 +15,7 @@ from coach.content.model import Exercise, ExerciseKind, Option, ThemeInfo
 from coach.engine.levels import Level
 from coach.flow.out import Button, Screen
 from coach.render import markup, texts_ru
-from coach.render.callbacks import Ans, Later, Next, Report, Rule
+from coach.render.callbacks import Ans, Ask, Later, Next, Report, Rule
 
 _DONT_KNOW = 9  # the option index of "I don't know"
 _LETTERS = "ABCD"
@@ -92,13 +92,15 @@ def explanation_screen(
     serial: int,
     extras_due: bool,
     t: ModuleType,
+    ask: bool = False,
 ) -> Screen:
     """The explanation after an answer: ``counter_line`` (interface text, placed as given) over the theme; the
     verdict, the correct sentence in bold, the words that fill its gap underlined, and why it is right; every wrong
     option in its own quote behind a cross with why it is wrong under it, his own wrong choice first and named as his,
     the others in option order; last a glossed word. The correct sentence is shown once and nothing is folded.
     ``chosen`` is the option index, None for "I don't know". From B1 the exercise's English term follows a Russian
-    ``theme_title`` (``title_lang`` "ru") in brackets; an English title is the term already, so it stands alone."""
+    ``theme_title`` (``title_lang`` "ru") in brackets; an English title is the term already, so it stands alone.
+    ``ask`` adds the button that asks the coach a question, while that is switched on."""
     right = next(o for o in ex.options if o.right)
     mine = None if chosen is None else ex.options[chosen]
     if mine is None:
@@ -125,10 +127,12 @@ def explanation_screen(
     first = [Button(t.BUTTON_NEXT, Next().pack())]
     if extras_due:
         first.append(Button(t.BUTTON_LATER, Later().pack()))
-    rows = (
+    rows: tuple[tuple[Button, ...], ...] = (
         tuple(first),
         (Button(t.BUTTON_RULE, Rule(s=serial).pack()), Button(t.BUTTON_REPORT, Report(s=serial).pack())),
     )
+    if ask:
+        rows += ((Button(t.BUTTON_ASK, Ask(k="ask", s=serial).pack()),),)
     return Screen("\n\n".join(parts), rows)
 
 

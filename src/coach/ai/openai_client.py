@@ -13,12 +13,13 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Any, cast, get_args
 
+import httpx2
 import openai
 from openai.types.responses import Response
 from openai.types.shared import ReasoningEffort
 from pydantic import ValidationError
 
-from coach.ai.api import WRITER_STEPS, AiError, AiOutOfQuota, AiRefused, Reply, Step, T, Usage
+from coach.ai.api import MAX_OUTPUT, WRITER_STEPS, AiError, AiOutOfQuota, AiRefused, Reply, Step, T, Usage
 
 log = logging.getLogger(__name__)
 
@@ -51,6 +52,7 @@ EFFORT: Mapping[Step, str] = MappingProxyType(
         Step.PAIRWISE: "low",
         Step.EXPLAIN: "low",
         Step.SAFETY: "low",
+        Step.ASK: "low",
     }
 )
 
@@ -119,6 +121,8 @@ class OpenAiClient:
                 parse_as=None,  # the SDK does not read the answer: when its own read fails, its error loses the usage
                 reasoning={"effort": cast(ReasoningEffort, self._effort[step])},
                 timeout=self._timeouts[step],
+                max_output_tokens=MAX_OUTPUT.get(step, openai.omit),
+                store=False if step is Step.ASK else openai.omit,  # a learner's own words are not kept for retrieval
             )
         except openai.APIError as error:
             if isinstance(error, openai.APITimeoutError):
@@ -185,4 +189,5 @@ def _ai_error(error: openai.APIError) -> AiError:
         if error.status_code == 429 and error.code == "insufficient_quota":
             return AiOutOfQuota(message)
         return AiError(message, retryable=error.status_code in _RETRYABLE_STATUSES or error.status_code >= 500)
-    return AiError(name, retryable=isinstance(error, openai.APIConnectionError))
+    never_sent = isinstance(error.__cause__, httpx2.ConnectError | httpx2.ConnectTimeout)
+    return AiError(name, retryable=isinstance(error, openai.APIConnectionError), maybe_billed=not never_sent)

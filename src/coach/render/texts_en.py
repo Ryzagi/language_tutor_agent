@@ -553,3 +553,17 @@ BUTTON_WORDS_SHOW = "👀 Show translation"
 BUTTON_WORDS_KNOW = "✅ I know it"
 BUTTON_WORDS_NOT_YET = "🔁 Not yet"
 BUTTON_WORDS_DAY_CARD = "🔤 Words to review: {n}"
+
+# A question to the coach
+
+BUTTON_ASK = "❓ Ask a question"
+BUTTON_ASK_AGAIN = "❓ Another question"
+BUTTON_ASK_CANCEL = "Cancel"
+ASK_PROMPT = "❓ Write your question about this exercise in one message.\nQuestions left today: <b>{left}</b>."
+ASK_CANCELLED = "OK, no question."
+ASK_TOO_LONG = "Your question is longer than {limit} characters. Shorten it and send it again."
+ASK_ANSWER = "💬 {answer}\n\n<i>This was written by an AI, and it can be wrong.</i>"
+ASK_OFF_TOPIC = "I only answer questions about this exercise and its rule."
+ASK_FAILED = "I couldn't answer that. This question wasn't counted, so try again a bit later."
+TOAST_ASK_NONE_LEFT = "You've used today's questions. New ones come tomorrow."
+TOAST_ASK_CLOSED = "I can't answer right now. Try again later."

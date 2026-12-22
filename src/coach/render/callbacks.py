@@ -108,3 +108,10 @@ class Wd(CallbackData, prefix="wd"):
     i: int = 0  # the card's place in the review, from 1
     n: int = 0  # the cards of the review
     y: int = 0  # how many of the cards before this one he knew
+
+
+class Ask(CallbackData, prefix="q"):
+    """A question to the coach about the exercise of serial ``s``: ``ask`` starts the wait for it, ``no`` ends it."""
+
+    k: str
+    s: int

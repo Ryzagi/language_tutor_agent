@@ -17,6 +17,7 @@ from aiogram.client.default import DefaultBotProperties
 from aiogram.client.session.base import BaseSession
 from aiogram.enums import ParseMode
 
+from coach.bot import asking
 from coach.bot.app import ALLOWED_UPDATES, Deps, bot_username, build_dispatcher, set_commands, system_seed
 from coach.bot.sender import Sender
 from coach.settings import Settings, read_env_file
@@ -57,6 +58,7 @@ async def main(
         dp = build_dispatcher(deps)
         await bot.delete_webhook(drop_pending_updates=False)
         await set_commands(bot)
+        deps.ask = asking.open_desk(settings, pool, deps.contents, deps.sender, now)
         drain = asyncio.create_task(_drain_forever(deps, bot))
         try:
             await dp.start_polling(bot, allowed_updates=ALLOWED_UPDATES)
@@ -64,6 +66,8 @@ async def main(
             drain.cancel()
             with contextlib.suppress(asyncio.CancelledError):
                 await drain
+            if deps.ask is not None:
+                await deps.ask.aclose()
     finally:
         await bot.session.close()
         await pool.close()

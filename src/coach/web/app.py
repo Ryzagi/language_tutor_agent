@@ -13,7 +13,6 @@ the process looks alive: ``/health`` then answers 503 and the process stops, so 
 Run with ``PYTHONPATH=src python -m coach.web.app``; the settings come from the environment over ``.env``."""
 
 import asyncio
-import contextlib
 import logging
 import os
 import secrets
@@ -34,6 +33,7 @@ from aiogram.types import Update
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 
+from coach.bot import asking
 from coach.bot.app import ALLOWED_UPDATES, Deps, bot_username, build_dispatcher, set_commands, system_seed
 from coach.bot.sender import Sender
 from coach.settings import Settings, SettingsError, read_env_file
@@ -45,7 +45,17 @@ log = logging.getLogger(__name__)
 
 DRAIN_EVERY_SECONDS = 1.0
 SECRET_HEADER = "X-Telegram-Bot-Api-Secret-Token"
-UPDATES_SHUTDOWN_SECONDS = 5.0  # long polling: how long shutdown waits for the updates in hand to be handled
+
+# Shutdown, in seconds. Docker kills the process 10 seconds after it asked it to stop. In turn: uvicorn waits for the
+# requests in hand (the updates, by webhook; the health check alone, by long polling), long polling ends, the answers
+# to learners' questions end (``coach.bot.asking``: 3.5), the drain stops, the bot's session (0.25) and the pool close.
+# At the very most about 7 seconds by webhook and 8.6 by long polling.
+WEBHOOK_REQUESTS_SHUTDOWN_SECONDS = 2  # a request cut off is delivered again by Telegram
+HEALTH_REQUESTS_SHUTDOWN_SECONDS = 1
+UPDATES_SHUTDOWN_SECONDS = 2.0  # long polling: how long shutdown waits for the updates in hand to be handled
+POLLING_END_SECONDS = 0.75  # and for the polling itself to end beyond that
+DRAIN_SHUTDOWN_SECONDS = 0.5
+POOL_SHUTDOWN_SECONDS = 0.5
 
 
 class _Webhook(NamedTuple):
@@ -127,6 +137,7 @@ def create_app(
 
             app.state.bot, app.state.dp, app.state.deps, app.state.drain_step = bot, dp, deps, drain_step
             app.state.deaf = False
+            deps.ask = asking.open_desk(settings, pool, deps.contents, deps.sender, now)
             app.state.drain_task = asyncio.create_task(drain_forever())
             app.state.polling_task = None if webhook else asyncio.create_task(poll())
             try:
@@ -135,12 +146,13 @@ def create_app(
                 shutting_down = True
                 if app.state.polling_task is not None:
                     await _stop_polling(dp, app.state.polling_task)
+                if deps.ask is not None:  # no update comes any more: the answers in hand are given or given up
+                    await deps.ask.aclose()
                 app.state.drain_task.cancel()
-                with contextlib.suppress(asyncio.CancelledError):
-                    await app.state.drain_task
+                await asyncio.wait({app.state.drain_task}, timeout=DRAIN_SHUTDOWN_SECONDS)
         finally:
             await bot.session.close()  # a webhook stays set (§20)
-            await pool.close()
+            await pool.close(timeout=POOL_SHUTDOWN_SECONDS)
 
     app = FastAPI(lifespan=lifespan)
 
@@ -195,18 +207,26 @@ def _webhook(settings: Settings) -> _Webhook | None:
 
 
 async def _stop_polling(dp: Dispatcher, task: asyncio.Task[None]) -> None:
-    """Ends the polling and waits for it. Cancelling start_polling would leave aiogram's own tasks running, so aiogram is
-    asked to stop; a task whose polling has not started yet, or has ended already, is cancelled instead."""
+    """Ends the polling and waits for it, no longer than its share of the shutdown. Cancelling start_polling would
+    leave aiogram's own tasks running, so aiogram is asked to stop; a task whose polling has not started yet, or has ended already, is cancelled instead."""
+    ends = asyncio.get_running_loop().time() + UPDATES_SHUTDOWN_SECONDS + POLLING_END_SECONDS
     try:
-        await dp.stop_polling()
-    except RuntimeError:  # aiogram: polling is not started
+        async with asyncio.timeout_at(ends - POLLING_END_SECONDS / 3):
+            await dp.stop_polling()
+    except (RuntimeError, TimeoutError):  # aiogram: polling is not started; or a handler does not stop
         task.cancel()
-    with contextlib.suppress(asyncio.CancelledError):
-        await task
+    await asyncio.wait({task}, timeout=max(0.0, ends - asyncio.get_running_loop().time()))
 
 
 def _terminate() -> None:
     os.kill(os.getpid(), signal.SIGTERM)  # uvicorn shuts the app down and exits; Docker starts the container again
+
+
+def serve(settings: Settings, port: int) -> None:
+    """Runs the app until the process is asked to stop. uvicorn by itself would wait for the requests in hand without
+    end."""
+    wait = WEBHOOK_REQUESTS_SHUTDOWN_SECONDS if _webhook(settings) else HEALTH_REQUESTS_SHUTDOWN_SECONDS
+    uvicorn.run(create_app(settings), host="0.0.0.0", port=port, timeout_graceful_shutdown=wait)
 
 
 if __name__ == "__main__":
@@ -214,4 +234,4 @@ if __name__ == "__main__":
     env_path = Path(".env")
     env_file = read_env_file(env_path) if env_path.exists() else {}
     env = {**env_file, **os.environ}
-    uvicorn.run(create_app(Settings.from_env(env)), host="0.0.0.0", port=int(env.get("PORT", "8080")))
+    serve(Settings.from_env(env), int(env.get("PORT", "8080")))

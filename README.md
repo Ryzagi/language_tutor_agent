@@ -35,12 +35,15 @@ The entry points read these variables through `Settings.from_env`:
 | `COACH_WEBHOOK_SECRET` | The secret Telegram sends back with every update: 1 to 256 characters from `A-Z a-z 0-9 _ -`. | Web process: both or neither |
 | `COACH_ADMIN_CHAT_ID` | The founder's chat: it gets the week's numbers every Monday from 07:00 UTC, and `/numbers` typed there gives them at any time. | No. Without it neither exists |
 | `COACH_BETA_LIMIT` | The closed-beta limit. Once that many learners exist, `/start` refuses new users. | No, default 200 |
-| `COACH_OPENAI_CONTENT_KEY` | The OpenAI API key of the content project, the one the exercise writer spends from. | No. Needed by the pilot, the calibration and the night's writing |
+| `COACH_OPENAI_CONTENT_KEY` | The OpenAI API key of the content project, the one the exercise writer spends from. | No. Needed by the pilot, the calibration, the night's writing and learners' questions to the coach |
 | `COACH_AI_WRITER_MODEL` | The OpenAI model that drafts a theme's notes and writes the exercises. | No, default `gpt-5.4` |
 | `COACH_AI_CHECKER_MODEL` | The OpenAI model for every other step: it audits the notes, screens a learner's own topic and checks each exercise. | No, default `gpt-5.4` |
 | `COACH_AI_WRITE_EFFORT` | The reasoning effort the writer model writes each exercise at, one the installed OpenAI SDK knows, such as `low`, `medium` or `high`. The pilot's `--write-effort` wins over it. | No, default `medium` |
 | `COACH_NIGHT_TOKENS` | The night's limit in tokens for the writer model's pool (a whole number). With one model for writing and checking, the limit of every call of the night. | No, default 0: the night's writing is off |
 | `COACH_NIGHT_CHECK_TOKENS` | The night's limit in tokens for the checker model's pool, when the checker is another model than the writer (a whole number); not used with one model. | No, default 0: with two models the night's writing is off |
+| `COACH_ASK_TOKENS` | The tokens all learners' questions to the coach may use together in one UTC day (a whole number). | No, default 0: questions to the coach are off |
+| `COACH_ASK_PER_DAY` | The questions one learner may ask in one of his days (a whole number). | No, default 3; 0: questions to the coach are off |
+| `COACH_AI_ASK_MODEL` | The OpenAI model that answers learners' questions. | No, default `gpt-5.4-mini` |
 
 With both webhook variables set, the web process receives Telegram's updates by webhook; with neither, it takes them
 by long polling. One without the other stops it at start-up with an error naming the one missing.
@@ -392,3 +395,19 @@ of `deploy/server-setup.md`); a deploy changes nothing about that.
 
 One deploy runs at a time. Run workflow on the Deploy workflow deploys by hand; given an earlier commit's SHA, it
 rolls back to it.
+
+## Learners' questions to the coach
+
+Under an explanation a learner may ask one question about the exercise he has just answered; the bot's own process asks
+OpenAI and replies. The code is `src/coach/bot/asking.py`, and what the AI is told is `src/coach/ai/ask_prompt.py`.
+
+- **It is off unless you turn it on**: `COACH_OPENAI_CONTENT_KEY` set, and `COACH_ASK_TOKENS` at 5000 or more. A limit
+  below 5000, what is kept free for one question, a `COACH_ASK_PER_DAY` of 0, or a model without a price in
+  `src/coach/ai/prices.py` keeps it off. Off, there is no button and no OpenAI client; start-up logs one line that says
+  why.
+- **It spends real money.** No question is asked that could take the UTC day past `COACH_ASK_TOKENS`. A call whose cost
+  is not known (no answer within 20 seconds, a broken connection) counts as 5000 tokens. Every call's spend is stored in
+  `coach.ai_spend` under the run `ask-YYYY-MM-DD`.
+- A question that got no answer does not count toward the learner's day, but after 3 of them he can ask no more until his
+  next day.
+- The request tells OpenAI not to store the question and the answer for later retrieval (`store` is false).

@@ -25,6 +25,7 @@ from psycopg_pool import AsyncConnectionPool
 
 import coach.worker.tick
 from coach import devdb
+from coach.ai import openai_client
 from coach.bot.app import Deps, build_dispatcher
 from coach.bot.sender import Sender
 from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
@@ -61,6 +62,7 @@ def no_real_night_client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Ite
         raise AssertionError("a test built the real OpenAI client")
 
     monkeypatch.setattr(night, "OpenAiClient", no_real_client)
+    monkeypatch.setattr(openai_client, "OpenAiClient", no_real_client)  # what ``asking.open_desk`` builds
     monkeypatch.setattr(night, "ENV_FILE", tmp_path / "absent" / ".env")
     yield
     assert not built, "a test built the real OpenAI client"

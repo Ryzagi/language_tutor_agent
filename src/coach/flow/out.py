@@ -89,6 +89,7 @@ class Send:
     sent_serial: int | None = None  # record the message id on this sent row
     marks: Mapping[str, int] = field(default_factory=dict)  # learners.mark_shown(**marks) once Telegram accepted it
     silent: bool = False  # sent without sound (Telegram's disable_notification): a friend's notice wakes nobody
+    reply_to: int | None = None  # his message this one answers, shown above it; sent all the same when it is gone
 
 
 @dataclass(frozen=True)
@@ -106,8 +107,8 @@ Out = Send | Edit | Toast
 
 
 def sends_to_json(sends: Sequence[Send]) -> list[dict[str, Any]]:
-    """The JSON form of ``sends``, as the outbox stores them; a button's URL only when it has one, and ``silent`` only
-    on a silent send, so every other send is stored as it always was."""
+    """The JSON form of ``sends``, as the outbox stores them; a button's URL only when it has one, and ``silent`` and
+    ``reply_to`` only on a send that has them, so every other send is stored as it always was."""
     return [_send_to_json(send) for send in sends]
 
 
@@ -126,6 +127,7 @@ def sends_from_json(data: Sequence[Mapping[str, Any]]) -> tuple[Send, ...]:
             sent_serial=item["sent_serial"],
             marks=dict(item["marks"]),
             silent=bool(item.get("silent", False)),
+            reply_to=item.get("reply_to"),
         )
         for item in data
     )
@@ -140,6 +142,8 @@ def _send_to_json(send: Send) -> dict[str, Any]:
     }
     if send.silent:
         stored["silent"] = True
+    if send.reply_to is not None:
+        stored["reply_to"] = send.reply_to
     return stored
 
 

@@ -128,3 +128,14 @@ def test_read_env_file(tmp_path: Path):
         "COACH_DATABASE_URL": "postgresql://h:5432/d?x=1",
         "COACH_WEBHOOK_SECRET": "a=b",
     }
+
+
+def test_the_questions_to_the_coach_are_read_and_a_typo_keeps_them_off(caplog):
+    env = {**GOOD, "COACH_ASK_TOKENS": "200000", "COACH_ASK_PER_DAY": "5", "COACH_AI_ASK_MODEL": "gpt-5.4"}
+    settings = Settings.from_env(env)
+    assert (settings.ask_tokens, settings.ask_per_day, settings.ai_ask_model) == (200_000, 5, "gpt-5.4")
+    assert Settings.from_env({**GOOD, "COACH_ASK_PER_DAY": "0"}).ask_per_day == 0
+    assert not caplog.records
+    typo = Settings.from_env({**GOOD, "COACH_ASK_TOKENS": "200k", "COACH_ASK_PER_DAY": "many"})
+    assert (typo.ask_tokens, typo.ask_per_day) == (0, 0)
+    assert all("questions to the coach are off" in r.getMessage() for r in caplog.records) and len(caplog.records) == 2

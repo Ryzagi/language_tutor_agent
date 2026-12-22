@@ -10,6 +10,7 @@ from datetime import datetime
 from aiogram import Bot, Dispatcher, Router
 from aiogram.types import BotCommand, CallbackQuery
 
+from coach.bot.asking import Desk
 from coach.bot.handlers import build_router
 from coach.bot.sender import Sender
 from coach.flow.out import Toast
@@ -31,6 +32,7 @@ class Deps:
     settings: Settings
     bot_username: str  # read from Telegram at start-up (``bot_username``): invite links name it
     seeds: Callable[[], int]  # a fresh seed on each call, for the invite codes; ``system_seed`` in production
+    ask: Desk | None = None  # learners' questions to the coach; None while they are off (``asking.open_desk``)
 
 
 def system_seed() -> int:

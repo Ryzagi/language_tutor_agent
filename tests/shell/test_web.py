@@ -23,6 +23,8 @@ from aiogram.types import BotFullInfo
 from psycopg.types.json import Jsonb
 
 import coach.web.app as web_app
+from coach.ai import openai_client
+from coach.bot import asking
 from coach.flow.out import Screen, Send
 from coach.render.callbacks import Ans, Next
 from coach.settings import Settings, SettingsError
@@ -375,3 +377,50 @@ async def test_real_long_polling_hands_an_update_to_a_handler_and_shuts_down_cle
     assert polls and all(c.allowed_updates == ALLOWED for c in polls)
     assert (app.state.polling_task.done(), stops.count) == (True, 0)
     assert asyncio.all_tasks() == before  # nothing the app started is left pending
+
+
+async def test_the_web_process_opens_the_questions_desk_only_when_it_is_on_and_closes_its_client(pool, monkeypatch):
+    built, closed = [], []
+
+    class Client:
+        def __init__(self, *args, **kwargs):
+            built.append(kwargs["checker_model"])
+
+        async def aclose(self):
+            closed.append(True)
+
+    monkeypatch.setattr(openai_client, "OpenAiClient", Client)
+    async with running(pool) as (app, _, _):
+        assert app.state.deps.ask is None
+    assert not built
+    on = replace(settings_for(pool.conninfo), openai_content_key="sk-test-never-used", ask_tokens=100_000)
+    app = create_app(on, session=RecordingSession(), clock=lambda: T0)
+    async with app.router.lifespan_context(app):
+        assert app.state.deps.ask is not None and not closed
+    assert built == ["gpt-5.4-mini"] and closed == [True]
+
+
+@pytest.mark.parametrize("settings, requests, polling", [(settings_for, 2, 0), (polling_settings_for, 1, 2.75)])
+def test_the_whole_shutdown_fits_docker_s_ten_seconds(monkeypatch, settings, requests, polling):
+    ran = {}
+    monkeypatch.setattr(web_app.uvicorn, "run", lambda app, **kwargs: ran.update(kwargs))
+    web_app.serve(settings("postgresql://unused"), 8080)
+    assert ran["timeout_graceful_shutdown"] == requests  # uvicorn's own default waits without end
+    assert web_app.UPDATES_SHUTDOWN_SECONDS + web_app.POLLING_END_SECONDS == 2.75
+    desk = asking.SHUTDOWN_GRACE + asking.SHUTDOWN_SETTLE + asking.SHUTDOWN_CANCEL
+    pauses = 0.1 + 0.25  # uvicorn's before it waits, and aiogram's when the session closes
+    total = requests + polling + desk + pauses + web_app.DRAIN_SHUTDOWN_SECONDS + web_app.POOL_SHUTDOWN_SECONDS
+    assert total <= 8.75
+
+
+async def test_polling_that_does_not_stop_is_left_after_its_share_of_the_shutdown(monkeypatch):
+    monkeypatch.setattr(web_app, "UPDATES_SHUTDOWN_SECONDS", 0.01)
+    monkeypatch.setattr(web_app, "POLLING_END_SECONDS", 0.3)
+
+    async def stop_polling(self):
+        await asyncio.Event().wait()
+
+    monkeypatch.setattr(Dispatcher, "stop_polling", stop_polling)
+    task = asyncio.create_task(asyncio.Event().wait())
+    await asyncio.wait_for(web_app._stop_polling(Dispatcher(), task), timeout=5)
+    assert task.cancelled()

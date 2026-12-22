@@ -4,8 +4,10 @@ Only the adapter to a real provider knows that provider; everything else, the me
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from enum import StrEnum
+from types import MappingProxyType
 from typing import Generic, Protocol, TypeVar
 
 from pydantic import BaseModel
@@ -25,9 +27,13 @@ class Step(StrEnum):
     PAIRWISE = "pairwise"
     EXPLAIN = "explain"
     SAFETY = "safety"
+    ASK = "ask"  # a learner's question about the exercise he has just answered; asked by the bot, not the pipeline
 
 
 WRITER_STEPS: frozenset[Step] = frozenset({Step.DRAFT, Step.WRITE})  # every other step uses the checker model
+# The most output tokens one call of a step may be billed, reasoning included; a step missing here has no cap of ours.
+# An answer the cap cuts off is refused (``AiRefused``) like any other cut-off answer.
+MAX_OUTPUT: Mapping[Step, int] = MappingProxyType({Step.ASK: 2_000})
 
 
 @dataclass(frozen=True)
@@ -55,12 +61,17 @@ class Reply(Generic[T]):
 
 class AiError(Exception):
     """A call that gave no answer. ``retryable`` says whether the same call later might give one; ``usage`` is what
-    the call was billed when the provider says so (a refusal and a cut-off answer are billed), None otherwise."""
+    the call was billed when the provider says so (a refusal and a cut-off answer are billed), None otherwise.
+    ``maybe_billed``: the request may have reached the provider and no answer came back, so it may have been billed
+    without anyone knowing how much."""
 
-    def __init__(self, message: str, *, retryable: bool, usage: Usage | None = None) -> None:
+    def __init__(
+        self, message: str, *, retryable: bool, usage: Usage | None = None, maybe_billed: bool = False
+    ) -> None:
         super().__init__(message)
         self.retryable = retryable
         self.usage = usage
+        self.maybe_billed = maybe_billed
 
 
 class AiRefused(AiError):
