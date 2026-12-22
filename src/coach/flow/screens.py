@@ -1,5 +1,6 @@
 """The menu and the screens behind its Plan, Statistics and Help buttons, and the credits under the help: each one
-message, read from his notebook without changing it.
+message, read from his notebook without changing it. The menu's last button is his interface language, which the menu
+lets him change in its own message.
 
 Theme titles go through ``html.escape`` in the text and stay raw on buttons; a heading shows only over a list that is
 not empty. Every text, theme titles too, is in his interface language (``texts.of``)."""
@@ -13,7 +14,7 @@ from coach.engine import session
 from coach.engine.levels import Level
 from coach.engine.notebook import PASSED_STATES, Notebook, Origin, TagHit, ThemeProgress, ThemeState, progress_of
 from coach.engine.rules import RULES
-from coach.flow.out import Button, Out, Screen, Send
+from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import markup, texts
 from coach.render.callbacks import Menu, Misc, TestOut
 from coach.store.learners import LearnerTx
@@ -21,6 +22,7 @@ from coach.store.learners import LearnerTx
 _CHECKED_STATES = frozenset({ThemeState.CHECKED, ThemeState.CHECKED_ONCE})
 _STATS_TOP = 3
 _NEXT_SHOWN = 3
+UI_LANG = "lang"  # the menu's language button; "lang-ru" and "lang-en" are the choices of its screen
 
 
 def _nb(tx: LearnerTx) -> Notebook:
@@ -138,22 +140,52 @@ def _menu_button(text: str, key: str) -> Button:
 
 
 async def menu(tx: LearnerTx) -> list[Out]:
-    """/menu: one message with a button for every screen, two to a row under the day's question. A learner still in
-    onboarding gets the buttons that work at any step, and one that sends his step again."""
+    """/menu: one message with a button for every screen, two to a row under the day's question, and his language
+    alone in the last row. A learner still in onboarding gets the buttons that work at any step, and one that sends
+    his step again."""
+    return [Send(_menu_screen(tx))]
+
+
+def _menu_screen(tx: LearnerTx) -> Screen:
     t = _texts(tx)
+    language = (_menu_button(t.MENU_BUTTON_UI_LANG, UI_LANG),)
     if tx.learner.onboarding_step != "done":
         rows: tuple[tuple[Button, ...], ...] = (
             (_menu_button(t.MENU_BUTTON_CONTINUE, "cont"),),
             (_menu_button(t.MENU_BUTTON_FRIENDS, "friends"), _menu_button(t.MENU_BUTTON_HELP, "help")),
+            language,
         )
-        return [Send(Screen(t.MENU_ONBOARDING, rows))]
+        return Screen(t.MENU_ONBOARDING, rows)
     rows = (
         (_menu_button(t.MENU_BUTTON_TODAY, "today"),),
         (_menu_button(t.MENU_BUTTON_PLAN, "plan"), _menu_button(t.MENU_BUTTON_STATS, "stats")),
         (_menu_button(t.MENU_BUTTON_PROFILE, "profile"), _menu_button(t.MENU_BUTTON_FRIENDS, "friends")),
         (_menu_button(t.MENU_BUTTON_HELP, "help"),),
+        language,
     )
-    return [Send(Screen(t.MENU, rows))]
+    return Screen(t.MENU, rows)
+
+
+async def language(tx: LearnerTx, choice: str | None, message_id: int | None) -> list[Out]:
+    """The menu's language button, at any step. With no ``choice``, the tapped menu turns into the choice of the two
+    languages, each named in its own, under a line in his language of the moment. With "ru" or "en", that language
+    is stored as his ``language_code`` and the same message turns back into the menu in it, with a toast in it; any
+    other choice is an old button."""
+    if choice is None:
+        t = _texts(tx)
+        row = (_menu_button(t.BUTTON_UI_LANG_RU, f"{UI_LANG}-ru"), _menu_button(t.BUTTON_UI_LANG_EN, f"{UI_LANG}-en"))
+        return [_in_place(Screen(t.UI_LANG, (row,)), message_id)]
+    if choice not in texts.LANGS:
+        return [Toast(_texts(tx).TOAST_OLD_BUTTON)]
+    if tx.learner.language_code != choice:
+        tx.update(language_code=choice)
+        tx.event("interface_language", lang=choice)
+    return [_in_place(_menu_screen(tx), message_id), Toast(_texts(tx).TOAST_UI_LANG_SET)]
+
+
+def _in_place(screen: Screen, message_id: int | None) -> Out:
+    """``screen`` edited into the tapped message, or sent when that message is out of reach."""
+    return Send(screen) if message_id is None else Edit(message_id, screen)
 
 
 async def help(tx: LearnerTx) -> list[Out]:

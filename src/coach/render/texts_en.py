@@ -277,7 +277,8 @@ HELP = (
     "• “Statistics”: your common mistakes over two weeks\n"
     "• “Profile”: your profile and settings\n"
     "• “Friends”: your friends and their streaks\n"
-    "• “Help”: this help\n\n"
+    "• “Help”: this help\n"
+    "• “Language”: the language of the menu and messages\n\n"
     "“I don't know” is an honest answer, so feel free to pick it. If something is wrong with an exercise, tap "
     "“Report a problem”.\n\n"
     "This isn't a full English course: it's daily practice that helps grammar stick. "
@@ -496,3 +497,14 @@ MENU_BUTTON_PROFILE = "👤 Profile"
 MENU_BUTTON_FRIENDS = "🤝 Friends"
 MENU_BUTTON_HELP = "ℹ️ Help"
 MENU_BUTTON_CONTINUE = "▶️ Continue setup"
+
+# The interface language (the founder, 2026-12-22). Each language is named in its own on both sets of texts.
+
+MENU_BUTTON_UI_LANG = "🌐 Language: English"
+UI_LANG = (
+    "🌐 <b>Which language should the menu and messages be in?</b>\n"
+    "The language of the explanations under your answers is a separate setting, in your profile."
+)
+BUTTON_UI_LANG_RU = "Русский"
+BUTTON_UI_LANG_EN = "English"
+TOAST_UI_LANG_SET = "Done: the menu and messages are in English now."

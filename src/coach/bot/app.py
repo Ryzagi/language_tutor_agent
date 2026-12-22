@@ -13,7 +13,7 @@ from aiogram.types import BotCommand, CallbackQuery
 from coach.bot.handlers import build_router
 from coach.bot.sender import Sender
 from coach.flow.out import Toast
-from coach.render import texts, texts_ru
+from coach.render import texts, texts_en, texts_ru
 from coach.settings import Settings
 from coach.store.content import ContentCache
 from coach.store.db import Pool
@@ -65,6 +65,8 @@ def build_dispatcher(deps: Deps) -> Dispatcher:
 async def set_commands(bot: Bot) -> None:
     """The bot's command menu, for every chat: /menu alone, whose message carries a button for every screen (the
     founder, 2026-12-22). /start and the old commands (/today, /plan, /stats, /profile, /friends, /help) still work
-    when typed, so an old message's link never breaks, but the bot lists and names only /menu."""
-    commands = [("menu", texts_ru.CMD_MENU)]
-    await bot.set_my_commands([BotCommand(command=command, description=text) for command, text in commands])
+    when typed, so an old message's link never breaks, but the bot lists and names only /menu. Described in Russian,
+    and in English for a user whose Telegram is in English: Telegram picks the list by his client's language, which
+    the language he chose in the menu does not change."""
+    await bot.set_my_commands([BotCommand(command="menu", description=texts_ru.CMD_MENU)])
+    await bot.set_my_commands([BotCommand(command="menu", description=texts_en.CMD_MENU)], language_code="en")

@@ -275,10 +275,16 @@ def build_router(deps: "Deps") -> Router:
         await _say(deps, bot, message, lambda tx, now: screens.menu(tx))
 
     async def on_menu_tap(query: CallbackQuery, callback_data: Menu, bot: Bot) -> None:
-        """A button of the menu: the screen its command opens, as a new message under the menu."""
+        """A button of the menu: the screen its command opens, as a new message under the menu; the language button
+        and its choices, at any step, in the tapped message itself."""
         key, first_name = callback_data.k, query.from_user.first_name
+        message_id = query.message.message_id if query.message is not None else None
 
         async def opened(tx: LearnerTx, now: datetime) -> list[Out]:
+            if key == screens.UI_LANG:
+                return await screens.language(tx, None, message_id)
+            if key.startswith(f"{screens.UI_LANG}-"):
+                return await screens.language(tx, key.removeprefix(f"{screens.UI_LANG}-"), message_id)
             if key == "today":
                 return await _today(tx, now)
             if key == "plan":

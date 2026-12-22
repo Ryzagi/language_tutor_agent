@@ -279,7 +279,8 @@ HELP = (
     "• «Статистика» — частые ошибки за две недели\n"
     "• «Профиль» — профиль и настройки\n"
     "• «Друзья» — друзья и их серии\n"
-    "• «Помощь» — эта справка\n\n"
+    "• «Помощь» — эта справка\n"
+    "• «Язык» — язык меню и сообщений\n\n"
     "«Не знаю» — честный ответ, выбирай его смело. Если с упражнением что-то не так, нажми «Сообщить о проблеме».\n\n"
     "Это не полный курс английского, а ежедневная практика, которая помогает закрепить грамматику. "
     "Уровень здесь — это оценка бота по грамматике и употреблению слов, а не сертификат.\n\n"
@@ -501,3 +502,15 @@ MENU_BUTTON_PROFILE = "👤 Профиль"
 MENU_BUTTON_FRIENDS = "🤝 Друзья"
 MENU_BUTTON_HELP = "ℹ️ Помощь"
 MENU_BUTTON_CONTINUE = "▶️ Продолжить настройку"
+
+# The interface language (the founder, 2026-12-22): the menu's last button opens the choice of the language of the menu,
+# the buttons and the bot's messages. Each language is named in its own on both sets of texts, so a learner who cannot
+# read the language of the moment still finds his own.
+
+MENU_BUTTON_UI_LANG = "🌐 Язык: русский"
+UI_LANG = (
+    "🌐 <b>На каком языке показывать меню и сообщения?</b>\nЯзык объяснений к ответам меняется отдельно, в профиле."
+)
+BUTTON_UI_LANG_RU = "Русский"
+BUTTON_UI_LANG_EN = "English"
+TOAST_UI_LANG_SET = "Готово: меню и сообщения теперь на русском."

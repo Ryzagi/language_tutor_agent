@@ -415,6 +415,104 @@ async def test_the_friends_board_names_a_friend_without_a_name_in_his_language(h
     assert f"{texts_en.FRIENDS_NO_NAME}: " in board.text and board.text.startswith(texts_en.FRIENDS_BOARD_TITLE)
 
 
+# The language in the menu
+
+LANG, TO_RU, TO_EN = Menu(k="lang").pack(), Menu(k="lang-ru").pack(), Menu(k="lang-en").pack()
+NAMED_IN_ITS_OWN = ["Русский", "English"]  # the language screen's two buttons, in either language
+
+
+def toast(calls: list[Any]) -> str | None:
+    [answered] = [c for c in calls if isinstance(c, AnswerCallbackQuery)]
+    return answered.text
+
+
+def last_row(calls: list[Any]) -> list[tuple[str, str | None]]:
+    """The (text, callback data) of the last row of buttons of the message sent among ``calls``."""
+    [sent] = [c for c in calls if isinstance(c, SendMessage)]
+    return [(b.text, b.callback_data) for b in sent.reply_markup.inline_keyboard[-1]]
+
+
+@pytest.mark.parametrize("code, label", [("ru", "🌐 Язык: русский"), ("en", "🌐 Language: English")])
+@pytest.mark.parametrize("step", ["done", "greeting"])
+async def test_the_language_button_is_alone_in_the_last_row_of_both_menus(harness, code, label, step):
+    await make_learner(harness.pool, harness.content, language_code=code, onboarding_step=step)
+    assert last_row(await harness.say(UID, "/menu")) == [(label, LANG)]
+
+
+@pytest.mark.parametrize(
+    "stored, chosen, now",
+    [("ru", TO_EN, texts_en), ("en", TO_RU, texts_ru), ("en-US", TO_RU, texts_ru), ("uk", TO_EN, texts_en)],
+)
+async def test_the_language_is_switched_from_the_menu_in_the_menu_s_own_message(harness, stored, chosen, now):
+    await make_learner(harness.pool, harness.content, language_code=stored)
+    before = texts_en if stored.startswith("en") else texts_ru
+    await harness.say(UID, "/menu")
+    menu = harness.last(UID)
+    await harness.tap(UID, LANG, message_id=menu.message_id)
+    screen = harness.last(UID)
+    assert screen.message_id == menu.message_id  # the tapped message turned into the choice
+    assert (screen.text, screen.labels, screen.buttons) == (before.UI_LANG, NAMED_IN_ITS_OWN, [TO_RU, TO_EN])
+    calls = await harness.tap(UID, chosen, message_id=menu.message_id)
+    back = harness.last(UID)
+    assert back.message_id == menu.message_id and back.text == now.MENU  # the menu again, in the language chosen
+    assert back.buttons == [Menu(k=key).pack() for key in [*FULL, "lang"]]
+    assert back.labels[-1] == now.MENU_BUTTON_UI_LANG
+    assert toast(calls) == now.TOAST_UI_LANG_SET
+    assert (await learner(harness.pool, UID))["language_code"] == ("en" if now is texts_en else "ru")
+    await harness.say(UID, "/help", language_code=stored)  # what comes next is in it, whatever his Telegram says
+    assert harness.last(UID).text == now.HELP
+
+
+async def test_the_language_is_switched_from_the_onboarding_menu_and_the_setup_goes_on_in_it(harness):
+    await harness.say(STRANGER, "/start", language_code="ru")
+    await harness.say(STRANGER, "/menu")
+    menu = harness.last(STRANGER)
+    assert menu.text == texts_ru.MENU_ONBOARDING
+    await harness.tap(STRANGER, LANG, message_id=menu.message_id)
+    assert (harness.last(STRANGER).text, harness.last(STRANGER).labels) == (texts_ru.UI_LANG, NAMED_IN_ITS_OWN)
+    calls = await harness.tap(STRANGER, TO_EN, message_id=menu.message_id)
+    back = harness.last(STRANGER)
+    assert (back.message_id, back.text) == (menu.message_id, texts_en.MENU_ONBOARDING)
+    assert back.labels == [
+        texts_en.MENU_BUTTON_CONTINUE,
+        texts_en.MENU_BUTTON_FRIENDS,
+        texts_en.MENU_BUTTON_HELP,
+        texts_en.MENU_BUTTON_UI_LANG,
+    ]
+    assert toast(calls) == texts_en.TOAST_UI_LANG_SET
+    assert (await learner(harness.pool, STRANGER))["language_code"] == "en"
+    await harness.tap(STRANGER, Menu(k="cont").pack(), message_id=menu.message_id)
+    step = harness.last(STRANGER)
+    assert (step.text, step.labels) == (texts_en.ONB_GREETING, [texts_en.ONB_GO])  # his step again, in English
+    await harness.tap(STRANGER, LANG, message_id=menu.message_id)
+    await harness.tap(STRANGER, TO_RU, message_id=menu.message_id)
+    await harness.say(STRANGER, "/start", language_code="en")
+    assert harness.last(STRANGER).text == texts_ru.ONB_GREETING  # and back, whatever his Telegram says
+
+
+async def test_choosing_the_language_he_has_keeps_it_and_brings_the_menu_back(harness):
+    await make_learner(harness.pool, harness.content, language_code="ru")
+    await harness.say(UID, "/menu")
+    menu = harness.last(UID)
+    calls = await harness.tap(UID, TO_RU, message_id=menu.message_id)  # an older language screen, tapped again
+    assert toast(calls) == texts_ru.TOAST_UI_LANG_SET
+    assert (harness.last(UID).message_id, harness.last(UID).text) == (menu.message_id, texts_ru.MENU)
+    assert (await learner(harness.pool, UID))["language_code"] == "ru"
+
+
+@pytest.mark.parametrize("data", [Menu(k="lang-de").pack(), Menu(k="lang-").pack(), Menu(k="lang-EN").pack()])
+async def test_a_language_the_menu_does_not_offer_is_an_old_button(harness, data):
+    await make_learner(harness.pool, harness.content, language_code="en-GB")
+    calls = await harness.tap(UID, data, message_id=3)
+    assert said(calls) == [(AnswerCallbackQuery, texts_en.TOAST_OLD_BUTTON)]
+    assert (await learner(harness.pool, UID))["language_code"] == "en-GB"
+
+
+@pytest.mark.parametrize("data", [LANG, TO_RU, TO_EN])
+def test_the_language_buttons_fit_telegram(data):
+    assert len(data.encode()) <= 64
+
+
 # The code: every text it names exists, and only what stays Russian is taken from the Russian texts directly
 
 SRC = Path(__file__).resolve().parents[2] / "src" / "coach"

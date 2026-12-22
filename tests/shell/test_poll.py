@@ -20,11 +20,13 @@ async def test_poll_main_drops_the_webhook_registers_the_commands_and_polls(pool
     monkeypatch.setattr(Dispatcher, "start_polling", start_polling)
     session = RecordingSession()
     await poll.main(Settings(bot_token="123456:TEST", database_url=pool.conninfo), session=session, clock=lambda: T0)
-    me, delete, commands = session.calls[:3]
+    me, delete, commands, english = session.calls[:4]
     assert isinstance(me, GetMe)  # the bot's username, which invite links name
     assert isinstance(delete, DeleteWebhook) and delete.drop_pending_updates is False
     assert isinstance(commands, SetMyCommands)
     assert [c.command for c in commands.commands] == ["menu"]  # the one command the bot lists (2026-12-22)
+    assert isinstance(english, SetMyCommands) and english.language_code == "en"  # described in English there
+    assert [c.command for c in english.commands] == ["menu"]
     [(dp, bots, kwargs)] = polled
     assert bots[0].session is session
     assert kwargs["allowed_updates"] == ["message", "callback_query", "my_chat_member"]

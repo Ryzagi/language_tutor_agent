@@ -286,7 +286,8 @@ async def test_without_a_webhook_start_up_keeps_the_waiting_updates_and_starts_p
         [(dp, bots, kwargs)] = polled.calls
         [bot] = bots
         assert dp is app.state.dp and bot is app.state.bot
-    assert [type(c) for c in startup] == [GetMe, DeleteWebhook, SetMyCommands]  # getMe: the bot's username
+    # getMe: the bot's username; the commands for every chat, then for a Telegram in English
+    assert [type(c) for c in startup] == [GetMe, DeleteWebhook, SetMyCommands, SetMyCommands]
     assert app.state.deps.bot_username == BOT_USERNAME
     assert startup[1].drop_pending_updates is False
     assert (kwargs["allowed_updates"], kwargs["handle_signals"], kwargs["close_bot_session"]) == (ALLOWED, False, False)
