@@ -419,17 +419,37 @@ def _old(tx: LearnerTx) -> list[Out]:
     return [Toast(_texts(tx).TOAST_OLD_BUTTON)]
 
 
+async def place(tx: LearnerTx, now: datetime) -> tuple[int, int] | None:
+    """His place on this week's board and how many are on it, he among them; None while he has no friends."""
+    ids = await friends.friend_ids(tx.conn, tx.learner.id)
+    if not ids:
+        return None
+    ranked = await _ranked(tx, now, ids)
+    return _place(tx, ranked), len(ranked)
+
+
+async def _ranked(tx: LearnerTx, now: datetime, friend_ids: list[int]) -> list[Standing]:
+    """He and his friends as this week's board ranks them, best first."""
+    me, t = tx.learner.id, _texts(tx)
+    stored = await friends.standings(tx.conn, [me, *friend_ids], week_start(now, tx.learner.zone))
+    return sorted(
+        (_own(tx, s) if s.learner_id == me else s for s in stored), key=lambda s: _rank(s, t, you=s.learner_id == me)
+    )
+
+
+def _place(tx: LearnerTx, ranked: list[Standing]) -> int:
+    """His own place among ``ranked``, from 1."""
+    return next(place for place, s in enumerate(ranked, start=1) if s.learner_id == tx.learner.id)
+
+
 async def _board(tx: LearnerTx, now: datetime, friend_ids: list[int]) -> str:
     """The board under its title: a line for him and for each friend, best first, the first ``BOARD_SIZE`` of them,
     then his own at his real place when he is not among them, and how many more there are."""
     me, t = tx.learner.id, _texts(tx)
-    stored = await friends.standings(tx.conn, [me, *friend_ids], week_start(now, tx.learner.zone))
-    ranked = sorted(
-        (_own(tx, s) if s.learner_id == me else s for s in stored), key=lambda s: _rank(s, t, you=s.learner_id == me)
-    )
+    ranked = await _ranked(tx, now, friend_ids)
     lines = [_line(place, s, now, t, you=s.learner_id == me) for place, s in enumerate(ranked[:BOARD_SIZE], start=1)]
     hidden = len(ranked) - BOARD_SIZE
-    mine = next(place for place, s in enumerate(ranked, start=1) if s.learner_id == me)
+    mine = _place(tx, ranked)
     if mine > BOARD_SIZE:
         lines.append(_line(mine, ranked[mine - 1], now, t, you=True))
         hidden -= 1

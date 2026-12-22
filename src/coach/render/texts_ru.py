@@ -514,3 +514,23 @@ UI_LANG = (
 BUTTON_UI_LANG_RU = "Русский"
 BUTTON_UI_LANG_EN = "English"
 TOAST_UI_LANG_SET = "Готово: меню и сообщения теперь на русском."
+
+# The weekly note (2026-12-22)
+
+WEEKLY_TITLE = "🗓 <b>Твоя неделя</b>"
+WEEKLY_DAYS = "Дней с ответами: <b>{days} из 7</b>"
+WEEKLY_DAYS_MORE = "Дней с ответами: <b>{days} из 7</b>, на {more} больше, чем неделей раньше"
+WEEKLY_ANSWERS = "Вопросов с ответом: <b>{answered}</b>"
+WEEKLY_ANSWERS_RIGHT = "Вопросов с ответом: <b>{answered}</b>, верных ответов: <b>{right}</b>"
+WEEKLY_LEARNED = "🎉 <b>Выучено за неделю</b>"
+WEEKLY_LEARNED_MORE = "и ещё {n}"
+WEEKLY_MISTAKE = "🔎 Чаще всего возвращалась ошибка на тему «{title}». За неделю таких ошибок: <b>{hits}</b>"
+WEEKLY_NEXT = "➡️ Дальше в твоём плане: <b>{title}</b>"
+WEEKLY_PLACE = "🤝 Твоё место среди друзей на этой неделе: <b>{place} из {total}</b>"
+WEEKLY_CLOSE_FULL = "Ответы каждый день, все семь дней. Отличная неделя!"
+WEEKLY_CLOSE_GOOD = "Хороший ритм: так английский и закрепляется."
+WEEKLY_CLOSE_LIGHT = "Каждый ответ идёт в дело. Впереди новая неделя, продолжим."
+PROFILE_BUTTON_WEEKLY_ON = "Итоги недели: вкл"
+PROFILE_BUTTON_WEEKLY_OFF = "Итоги недели: выкл"
+TOAST_WEEKLY_ON = "Готово: по воскресеньям вечером буду присылать итоги недели."
+TOAST_WEEKLY_OFF = "Готово: итоги недели больше не придут."

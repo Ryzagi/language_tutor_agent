@@ -120,18 +120,27 @@ def _ranked(hits: Iterable[TagHit], key: Callable[[TagHit], str]) -> list[list[T
     return sorted(groups.values(), key=lambda group: (len(group), max(hit.day for hit in group)), reverse=True)
 
 
+def common_mistakes(nb: Notebook, days: int) -> list[tuple[str, int]]:
+    """The families of mistakes he made over his last ``days`` learner-days, the most frequent first: each as the theme
+    that owns its most frequent tag, with its count."""
+    recent = [hit for hit in nb.tag_hits if nb.day - hit.day < days]
+    ranked = []
+    for family in _ranked(recent, lambda hit: hit.family):
+        top_tag = _ranked(family, lambda hit: hit.tag)[0]
+        ranked.append((max(top_tag, key=lambda hit: hit.day).owner, len(family)))
+    return ranked
+
+
 async def stats(tx: LearnerTx) -> list[Out]:
     """/stats: the three families of mistakes he made most over the last ``tag_window_days`` (§12), each named by the
     theme that owns its most frequent tag, with its count."""
     nb, t = _nb(tx), _texts(tx)
-    recent = [hit for hit in nb.tag_hits if nb.day - hit.day < RULES.tag_window_days]
-    if not recent:
+    ranked = common_mistakes(nb, RULES.tag_window_days)
+    if not ranked:
         return [Send(Screen(t.STATS_NONE))]
     lines = [t.STATS_TITLE]
-    for rank, family in enumerate(_ranked(recent, lambda hit: hit.family)[:_STATS_TOP], start=1):
-        top_tag = _ranked(family, lambda hit: hit.tag)[0]
-        owner = max(top_tag, key=lambda hit: hit.day).owner
-        lines.append(t.STATS_LINE.format(rank=rank, title=_title(tx, owner), hits=len(family)))
+    for rank, (owner, hits) in enumerate(ranked[:_STATS_TOP], start=1):
+        lines.append(t.STATS_LINE.format(rank=rank, title=_title(tx, owner), hits=hits))
     return [Send(Screen("\n".join(lines)))]
 
 

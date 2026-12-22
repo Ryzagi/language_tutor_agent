@@ -508,3 +508,23 @@ UI_LANG = (
 BUTTON_UI_LANG_RU = "Русский"
 BUTTON_UI_LANG_EN = "English"
 TOAST_UI_LANG_SET = "Done: the menu and messages are in English now."
+
+# The weekly note (2026-12-22)
+
+WEEKLY_TITLE = "🗓 <b>Your week</b>"
+WEEKLY_DAYS = "Days with answers: <b>{days} of 7</b>"
+WEEKLY_DAYS_MORE = "Days with answers: <b>{days} of 7</b>, {more} more than the week before"
+WEEKLY_ANSWERS = "Questions answered: <b>{answered}</b>"
+WEEKLY_ANSWERS_RIGHT = "Questions answered: <b>{answered}</b>, right answers: <b>{right}</b>"
+WEEKLY_LEARNED = "🎉 <b>Learned this week</b>"
+WEEKLY_LEARNED_MORE = "and {n} more"
+WEEKLY_MISTAKE = "🔎 The mistake that came up most was on “{title}”: <b>{hits}</b> times this week"
+WEEKLY_NEXT = "➡️ Next in your plan: <b>{title}</b>"
+WEEKLY_PLACE = "🤝 Your place among friends this week: <b>{place} of {total}</b>"
+WEEKLY_CLOSE_FULL = "Answers every day, all seven days. A great week!"
+WEEKLY_CLOSE_GOOD = "That's a good rhythm: this is how English sticks."
+WEEKLY_CLOSE_LIGHT = "Every answer helps. A new week is ahead, so let's keep going."
+PROFILE_BUTTON_WEEKLY_ON = "Weekly note: on"
+PROFILE_BUTTON_WEEKLY_OFF = "Weekly note: off"
+TOAST_WEEKLY_ON = "Done: I'll send you a note about your week on Sunday evenings."
+TOAST_WEEKLY_OFF = "Done: no more weekly notes."

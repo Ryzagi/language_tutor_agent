@@ -20,7 +20,7 @@ from coach.engine.notebook import Notebook, ThemeState, progress_of
 from coach.engine.plan import effective_questions
 from coach.engine.rules import RULES
 from coach.engine.session import can_set_level, set_level, set_paused, set_questions, set_repeat
-from coach.flow import daily, days
+from coach.flow import daily, days, weekly
 from coach.flow import placement as placement_flow
 from coach.flow.onboarding import (
     _CUSTOM,
@@ -54,6 +54,7 @@ from coach.store import placement_runs
 from coach.store.learners import Learner, LearnerTx
 
 _MENU = "menu"  # the value that opens a setting's screen
+_WEEKLY = "week"  # the weekly note's switch: "1" turns it on, "0" off
 _SETTABLE = {level.label: level for level in Level if level <= Level.C1}  # the levels a tap may name
 _EXPLAIN_LANGS = ("ru", "en")  # the languages of the explanations
 _MISSED = {"pause": ("pause", "1"), "time": ("time", _MENU), "fewer": ("q", _MENU)}  # the notice's choice: its tap
@@ -99,6 +100,9 @@ async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_
         return _lang(tx, value, message_id)
     if (key, value) == ("fin", _MENU):
         return [_in_place(_finished_screen(tx), message_id)]
+    if key == _WEEKLY and value in ("1", "0"):
+        toast = weekly.switch(tx, value == "1")
+        return [_in_place(_profile_screen(tx), message_id), Toast(toast)]
     if key in ("rep", "drop"):
         return _repeat(tx, value, key == "rep")
     if key == "pause" and value in ("1", "0"):
@@ -293,6 +297,9 @@ def _profile_screen(tx: LearnerTx) -> Screen:
         _button(t.PROFILE_BUTTON_QUESTIONS, "q", _MENU),
         _button(t.PROFILE_BUTTON_TIME, "time", _MENU),
         _button(t.PROFILE_BUTTON_ZONE, "tz", "p1"),
+        _button(t.PROFILE_BUTTON_WEEKLY_ON, _WEEKLY, "0")  # the tap sets the other state
+        if learner.weekly_note
+        else _button(t.PROFILE_BUTTON_WEEKLY_OFF, _WEEKLY, "1"),
         _button(t.PROFILE_BUTTON_LEVEL, "lvl", _MENU),
         _button(t.PROFILE_BUTTON_RETAKE, "retake", "1"),
         _button(t.PROFILE_BUTTON_LANG, "lang", _MENU),

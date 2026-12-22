@@ -59,7 +59,8 @@ async def test_show_lists_every_item(pool, content, contents, paused, pending):
     await make_learner(pool, content, nb=nb)
     async with learner_tx(pool, contents, TG, T0) as tx:
         (menu,) = await profile.show(tx)
-    items = [("int", "menu"), ("q", "menu"), ("time", "menu"), ("tz", "p1"), ("lvl", "menu"), ("retake", "1")]
+    items = [("int", "menu"), ("q", "menu"), ("time", "menu"), ("tz", "p1")]
+    items += [("week", "0"), ("lvl", "menu"), ("retake", "1")]  # the weekly note, on: the tap turns it off
     items += [("lang", "menu"), ("fin", "menu")]
     resume = [Prof(k="pause", v="0").pack()] if paused else []  # §17: no pause, its end
     assert datas(menu) == [

@@ -1,8 +1,8 @@
-"""The worker's tick (§17, §20): three passes over the learners, each queueing his messages in the outbox inside his
+"""The worker's tick (§17, §20): four passes over the learners, each queueing his messages in the outbox inside his
 own transaction. The day's first question once his boundary has passed, with the missed-days notice and the quiet
 from seven missed days, and once the notice that his own topic was rejected; one reminder a day while the planned set is unfinished; one follow-up 24 hours after he left
-the start flow. Each learner's row is checked again under its lock, so a tick never races his own taps or another
-tick, and one learner's error never stops the pass. Every message is in the interface language of the learner it is
+the start flow; on Sunday evening the weekly note (``coach.flow.weekly``). Each learner's row is checked again under
+its lock, so a tick never races his own taps or another tick, and one learner's error never stops the pass. Every message is in the interface language of the learner it is
 queued for (``texts.of``)."""
 
 import html
@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 import psycopg
 
 from coach.engine.session import next_request
-from coach.flow import daily, days
+from coach.flow import daily, days, weekly
 from coach.flow.out import Button, Screen, Send
 from coach.render import texts
 from coach.render.callbacks import Menu, Misc
@@ -26,6 +26,7 @@ from coach.store.content import ContentCache
 from coach.store.db import Pool
 from coach.store.learners import LearnerTx, by_id_tx
 from coach.store.topics import untold_rejection
+from coach.store.weekly import DUE as _WEEKLY
 
 log = logging.getLogger(__name__)
 
@@ -80,22 +81,25 @@ class TickStats:
     reminders: int
     followups: int
     quieted: int
+    weekly_notes: int = 0
 
 
 _Pass = Callable[[LearnerTx, datetime], Awaitable[Counter[str]]]
 
 
 async def tick(pool: Pool, contents: ContentCache, now: datetime) -> TickStats:
-    """One run of the three passes at ``now``; what each queued or changed, counted once his transaction committed."""
+    """One run of the four passes at ``now``; what each queued or changed, counted once his transaction committed."""
     total: Counter[str] = Counter()
     passes: tuple[tuple[str, _Pass], ...] = (
         (_FIRST_QUESTION, _first_question),
         (_REMINDER, _reminder),
         (_FOLLOWUP, _followup),
+        (_WEEKLY, _weekly_note),
     )
+    params = {"now": now, "evening_zones": weekly.evening_zones(now)}
     for select, handle in passes:
         async with pool.connection() as conn:
-            ids = [row["id"] for row in await (await conn.execute(select, {"now": now})).fetchall()]
+            ids = [row["id"] for row in await (await conn.execute(select, params)).fetchall()]
         for learner_id in ids:
             try:
                 async with by_id_tx(pool, contents, learner_id, now) as tx:
@@ -234,6 +238,11 @@ async def _followup(tx: LearnerTx, now: datetime) -> Counter[str]:
     tx.update(followup_sent=True)
     counted["followups"] += 1
     return counted
+
+
+async def _weekly_note(tx: LearnerTx, now: datetime) -> Counter[str]:
+    """The note about his week, once a week on his Sunday evening."""
+    return Counter(weekly_notes=int(await weekly.queue(tx, now)))
 
 
 async def _enqueue(
