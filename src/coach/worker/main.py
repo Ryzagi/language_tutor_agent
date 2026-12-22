@@ -1,7 +1,8 @@
 """The worker: a tick every 20 seconds, each queueing the learners' notifications in the outbox, which the web process
 drains. A tick that failed is logged and the next one runs as usual. After each tick the night's writing is poked
 (``coach.pipeline.night``): from 00:10 UTC it writes, once a night, exercises for the learners' own topics, beside the
-ticks, which it never stops; it is off unless its settings turn it on.
+ticks, which it never stops; it is off unless its settings turn it on. On Mondays the founder's report goes out
+(``coach.worker.numbers``), when his chat is set.
 
 Run with ``PYTHONPATH=src python -m coach.worker.main``; the settings come from the environment over ``.env``."""
 
@@ -16,6 +17,7 @@ from coach.pipeline.night import NightStarter, night_starter
 from coach.settings import Settings, read_env_file
 from coach.store.content import ContentCache
 from coach.store.db import Pool, open_pool
+from coach.worker import numbers
 from coach.worker.tick import tick
 
 log = logging.getLogger(__name__)
@@ -43,12 +45,14 @@ async def run(
         starter = night(settings, pool, clock)
         done = 0
         while True:
+            now = clock()
             try:
-                stats = await tick(pool, contents, clock())
+                stats = await tick(pool, contents, now)
             except Exception:
                 log.exception("the tick failed")
             else:
                 log.info("tick: %s", stats)
+            await numbers.weekly(pool, settings, now)
             if starter is not None:
                 starter.poke(clock())
             done += 1

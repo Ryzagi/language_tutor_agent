@@ -19,6 +19,7 @@ from aiogram.types import CallbackQuery, ChatMemberUpdated, Message
 
 from coach.flow import account, controls, daily, friends, onboarding, placement, profile, reports, screens, words
 from coach.flow.out import Out, Screen, Send, Toast
+from coach.render import numbers as numbers_render
 from coach.render import texts
 from coach.render.callbacks import (
     Ans,
@@ -41,6 +42,7 @@ from coach.render.callbacks import (
     Up,
     Wd,
 )
+from coach.store import numbers as numbers_store
 from coach.store.learners import LearnerTx, NewLearner, learner_tx
 
 if TYPE_CHECKING:
@@ -417,6 +419,15 @@ def build_router(deps: "Deps") -> Router:
     router.message.register(on_profile, Command("profile"))
     router.message.register(on_friends, Command("friends"))
     router.my_chat_member.register(on_member)
+    if deps.settings.admin_chat_id is not None:  # hidden: in any other chat it is typed text, as any unknown command
+
+        async def on_numbers(message: Message, bot: Bot) -> None:
+            """/numbers in the founder's own chat: his report, with no learner's row touched."""
+            numbers = await numbers_store.read(deps.pool, deps.clock())
+            outs = [Send(Screen(numbers_render.report(numbers)))]
+            await deps.sender.deliver(bot, message.chat.id, 0, outs)
+
+        router.message.register(on_numbers, Command("numbers"), F.chat.id == deps.settings.admin_chat_id)
     typed = Router(name="typed")  # after the router's own handlers, so any command wins over typed text
     typed.message.register(on_text)
     router.include_router(typed)
