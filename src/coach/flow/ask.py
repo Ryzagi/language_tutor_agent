@@ -3,6 +3,7 @@ he then types, and the message that ends it. The AI is asked between the last tw
 (``coach.bot.asking``). Nothing here touches his notebook: a question never moves his plan, his counters or his day."""
 
 import html
+import re
 from dataclasses import dataclass
 from datetime import datetime
 from types import ModuleType
@@ -10,7 +11,7 @@ from typing import Protocol
 
 from coach.ai.api import Usage
 from coach.ai.ask_prompt import ask_prompt
-from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
+from coach.flow.out import MAX_TEXT, Button, Edit, Out, Screen, Send, Toast
 from coach.render import texts
 from coach.render.callbacks import Ask, Next
 from coach.store import asks, stock
@@ -19,7 +20,10 @@ from coach.store.learners import LearnerTx
 from coach.store.stock import SentExercise
 
 MAX_QUESTION = 300  # characters of a question
-MAX_ANSWER = 900  # characters of an answer that are shown
+MAX_ANSWER = 900  # characters of an answer's message, the line that says an AI wrote it included
+# After so many failed questions on his day he asks no more that day, since a failed call may cost tokens. One still
+# being answered counts too, so that several sent at once cannot pass it.
+MAX_FAILURES = 3
 
 
 class Limits(Protocol):
@@ -65,7 +69,8 @@ def _texts(tx: LearnerTx) -> ModuleType:
 
 async def start(tx: LearnerTx, now: datetime, limits: Limits | None, serial: int) -> list[Out]:
     """The tap: wait for his question about the exercise of this serial. An old button when he has no such exercise
-    answered; a toast, and nothing recorded, when his day's questions are used up or no call can be made now."""
+    answered; a toast, and nothing recorded, when his day's questions are used up, ``MAX_FAILURES`` of
+    them failed, or no call can be made now."""
     t = _texts(tx)
     sent = await stock.get_sent(tx, serial)
     if tx.nb is None or sent is None or sent.answered_at is None:
@@ -75,6 +80,8 @@ async def start(tx: LearnerTx, now: datetime, limits: Limits | None, serial: int
     left = limits.per_day - await asks.used(tx, tx.nb.day)
     if left <= 0:
         return [Toast(t.TOAST_ASK_NONE_LEFT)]
+    if await asks.at_risk(tx, tx.nb.day) >= MAX_FAILURES:
+        return [Toast(t.TOAST_ASK_CLOSED)]
     if not await limits.can_answer(tx.conn, now):
         return [Toast(t.TOAST_ASK_CLOSED)]
     await asks.wait(tx, serial, sent.exercise.id)
@@ -105,7 +112,7 @@ async def typed(
         return None, None
     (ask_id, serial), t, question = wait, _texts(tx), text.strip()
     if len(question) > MAX_QUESTION:
-        too_long = t.ASK_TOO_LONG.format(length=len(question), limit=MAX_QUESTION)
+        too_long = t.ASK_TOO_LONG.format(limit=MAX_QUESTION)
         return [Send(Screen(too_long, _cancel_row(t, serial)))], None
     sent = await stock.get_sent(tx, serial)
     assert sent is not None, "the bot waits only for a question about an exercise he was sent"
@@ -113,6 +120,9 @@ async def typed(
     if await asks.used(tx, day) >= limits.per_day:  # the limit was lowered while the bot waited
         await asks.stop_waiting(tx)
         return [Toast(t.TOAST_ASK_NONE_LEFT)], None
+    if await asks.at_risk(tx, day) >= MAX_FAILURES:  # a question has failed since this wait began
+        await asks.stop_waiting(tx)
+        return [Toast(t.TOAST_ASK_CLOSED)], None
     await asks.take(tx, ask_id, day, question)
     taken = Question(
         id=ask_id,
@@ -141,10 +151,10 @@ async def settle(tx: LearnerTx, limits: Limits, question: Question, outcome: Out
     elif outcome.answer is None:
         text = t.ASK_OFF_TOPIC
     else:
-        text = t.ASK_ANSWER.format(answer=html.escape(_cut(outcome.answer)))
+        text = _answer(t, outcome.answer)
     day = question.day if tx.nb is None else tx.nb.day
     row = []
-    if await asks.used(tx, day) < limits.per_day:
+    if await asks.used(tx, day) < limits.per_day and await asks.at_risk(tx, day) < MAX_FAILURES:
         row.append(Button(t.BUTTON_ASK_AGAIN, Ask(k="ask", s=question.serial).pack()))
     if await _next_is_free(tx):
         row.append(Button(t.BUTTON_NEXT, Next().pack()))
@@ -183,5 +193,14 @@ def _cancel_row(t: ModuleType, serial: int) -> tuple[tuple[Button, ...], ...]:
     return ((Button(t.BUTTON_ASK_CANCEL, Ask(k="no", s=serial).pack()),),)
 
 
-def _cut(answer: str) -> str:
-    return answer if len(answer) <= MAX_ANSWER else answer[: MAX_ANSWER - 1].rstrip() + "…"
+def _answer(t: ModuleType, answer: str) -> str:
+    """The AI's answer, escaped, over the line that says an AI wrote it: at most ``MAX_ANSWER`` characters as he sees
+    them, and short enough as HTML that ``Screen`` never cuts that line off."""
+    around = re.sub(r"<[^>]*>", "", t.ASK_ANSWER.format(answer=""))
+    room = MAX_ANSWER - len(around)
+    while True:
+        cut = answer if len(answer) <= room else answer[: room - 1].rstrip() + "…"
+        text: str = t.ASK_ANSWER.format(answer=html.escape(cut))
+        if len(text) <= MAX_TEXT:
+            return text
+        room -= 50

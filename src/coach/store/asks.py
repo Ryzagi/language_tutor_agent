@@ -26,6 +26,10 @@ _USED = (
     "select count(*) as n from coach.ask where learner_id = %s and learner_day = %s"
     " and (state = 'answered' or (state = 'asked' and asked_at > %s))"
 )
+_AT_RISK = (
+    "select count(*) as n from coach.ask where learner_id = %s and learner_day = %s"
+    " and (state = 'failed' or (state = 'asked' and asked_at > %s))"
+)
 _SPENT = "select coalesce(sum(input_tokens + output_tokens), 0) as n from coach.ai_spend where run = %s"
 _LEFT_ASKED = "select count(*) as n from coach.ask where state = 'asked' and asked_at >= %s and asked_at < %s"
 
@@ -62,6 +66,13 @@ async def settle(
 async def used(tx: LearnerTx, day: int) -> int:
     """The questions of his day ``day`` that count: answered, or being answered now."""
     row = await (await tx.conn.execute(_USED, (tx.learner.id, day, tx.now - IN_FLIGHT))).fetchone()
+    assert row is not None, "a count returns one row"
+    return int(row["n"])
+
+
+async def at_risk(tx: LearnerTx, day: int) -> int:
+    """The questions of his day ``day`` that failed, or are being answered now and may still fail."""
+    row = await (await tx.conn.execute(_AT_RISK, (tx.learner.id, day, tx.now - IN_FLIGHT))).fetchone()
     assert row is not None, "a count returns one row"
     return int(row["n"])
 

@@ -2,6 +2,7 @@
 ``Ai``, and the shell's conftest fails any test that builds the real client."""
 
 import asyncio
+import contextlib
 import re
 from datetime import timedelta
 from decimal import Decimal
@@ -263,7 +264,7 @@ async def test_a_question_of_301_characters_is_to_be_shortened_and_the_wait_goes
     message_id, serial = await answered(harness)
     await tap_ask(harness, message_id, serial)
     [said] = await harness.say(UID, "я" * 301)
-    assert said.text == texts_ru.ASK_TOO_LONG.format(length=301, limit=300) and not ai.calls
+    assert said.text == texts_ru.ASK_TOO_LONG.format(limit=300) and not ai.calls
     assert [r["state"] for r in await asks(harness.pool)] == ["waiting"]
     await harness.say(UID, "я" * 300)
     await harness.deps.ask.join()
@@ -445,14 +446,90 @@ async def test_no_call_is_made_when_the_transaction_fails(harness, monkeypatch):
 async def test_an_answer_with_html_is_escaped(harness):
     open_for(harness, AskAnswer(on_topic=True, answer="<b>went</b> & <script>"))
     shown = await put(harness, *await answered(harness))
-    assert shown.text == "💬 &lt;b&gt;went&lt;/b&gt; &amp; &lt;script&gt;"
+    assert shown.text == texts_ru.ASK_ANSWER.format(answer="&lt;b&gt;went&lt;/b&gt; &amp; &lt;script&gt;")
     assert_telegram_html(shown.text)
 
 
 async def test_a_long_answer_is_cut_to_900_characters(harness):
     open_for(harness, AskAnswer(on_topic=True, answer="ab" * 1000))
     shown = await put(harness, *await answered(harness))
-    assert shown.text == "💬 " + ("ab" * 1000)[:899] + "…"
+    seen = re.sub("<[^>]*>", "", shown.text)
+    assert len(seen) == 900 and seen.startswith("💬 abab")
+    assert shown.text.endswith("…\n\n<i>Это написал ИИ, он может ошибаться.</i>")
+
+
+async def test_an_answer_long_as_html_keeps_the_line_that_an_ai_wrote_it(harness):
+    open_for(harness, AskAnswer(on_topic=True, answer='"' * 2000))
+    shown = await put(harness, *await answered(harness, language_code="en"))
+    assert len(shown.text) <= 4096
+    assert shown.text.endswith("&quot;…\n\n<i>This was written by an AI, and it can be wrong.</i>")
+    assert_telegram_html(shown.text)
+
+
+async def test_after_three_failures_he_asks_no_more_until_his_next_day(harness):
+    ai = open_for(harness, *[AiError("InternalServerError 500", retryable=True)] * 3)
+    message_id, serial = await answered(harness)
+    for more in (True, True, False):
+        last = await put(harness, message_id, serial)
+        assert last.text == texts_ru.ASK_FAILED
+        assert (Ask(k="ask", s=serial).pack() in last.buttons) is more
+    assert toasts(await tap_ask(harness, message_id, serial)) == [texts_ru.TOAST_ASK_CLOSED]
+    assert (await harness.say(UID, QUESTION))[0].text == texts_ru.REPLY_USE_BUTTONS and len(ai.calls) == 3
+    [row] = await rows(harness.pool, "select next_boundary_at from coach.learner")
+    harness.clock.set(row["next_boundary_at"])
+    await tap_ask(harness, message_id, serial)
+    assert harness.last(UID).text == texts_ru.ASK_PROMPT.format(left=3)
+
+
+@pytest.mark.parametrize("in_flight", [0, 1])
+async def test_a_wait_begun_before_the_third_failure_takes_no_question(harness, in_flight):
+    """The cap holds when the text arrives too, and a question still being answered counts as a failure to come."""
+    ai = open_for(harness)
+    message_id, serial = await answered(harness)
+    await tap_ask(harness, message_id, serial)
+    async with harness.pool.connection() as conn:
+        await conn.execute(
+            "insert into coach.ask (learner_id, serial, exercise_id, state, opened_at, learner_day, asked_at)"
+            " select learner_id, serial, exercise_id, case when n <= %s then 'asked' else 'failed' end, %s,"
+            " learner_day, %s from coach.sent, generate_series(1, 3) n",
+            (in_flight, T0, T0),
+        )
+    [said] = await harness.say(UID, QUESTION)
+    await harness.deps.ask.join()
+    assert said.text == texts_ru.TOAST_ASK_CLOSED and not ai.calls
+    assert "waiting" not in {r["state"] for r in await asks(harness.pool)}
+
+
+async def test_three_questions_in_flight_leave_no_room_for_a_fourth(harness):
+    failure = AiError("InternalServerError 500", retryable=True)
+    ai = open_for(harness, *[failure] * 3, per_day=10, ai=GatedAi(USAGE, "gpt-5.4-mini"))
+    message_id, serial = await answered(harness)
+    for _ in range(3):
+        await tap_ask(harness, message_id, serial)
+        await harness.say(UID, QUESTION)
+    assert toasts(await tap_ask(harness, message_id, serial)) == [texts_ru.TOAST_ASK_CLOSED]
+    ai.gate.set()
+    await harness.deps.ask.join()
+    assert len(ai.calls) == 3
+
+
+async def test_shutdown_leaves_behind_what_does_not_stop(harness, monkeypatch):
+    for name in ("SHUTDOWN_GRACE", "SHUTDOWN_SETTLE", "SHUTDOWN_CANCEL"):
+        monkeypatch.setattr(asking, name, 0.01)
+    open_for(harness)
+    released = asyncio.Event()
+
+    async def never_stops():
+        while not released.is_set():
+            with contextlib.suppress(asyncio.CancelledError):
+                await released.wait()
+
+    task = asyncio.create_task(never_stops())
+    harness.deps.ask._tasks.add(task)
+    await asyncio.wait_for(harness.deps.ask.aclose(), timeout=5)
+    assert not task.done()
+    released.set()
+    await task
 
 
 async def test_an_off_topic_answer_is_never_shown_or_kept(harness):

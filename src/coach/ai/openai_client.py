@@ -122,6 +122,7 @@ class OpenAiClient:
                 reasoning={"effort": cast(ReasoningEffort, self._effort[step])},
                 timeout=self._timeouts[step],
                 max_output_tokens=MAX_OUTPUT.get(step, openai.omit),
+                store=False if step is Step.ASK else openai.omit,  # a learner's own words are not kept for retrieval
             )
         except openai.APIError as error:
             if isinstance(error, openai.APITimeoutError):

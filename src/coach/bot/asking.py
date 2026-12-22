@@ -39,8 +39,10 @@ log = logging.getLogger(__name__)
 R = TypeVar("R")
 
 TIMEOUT = 20.0  # seconds an answer may take
-SHUTDOWN_GRACE = 3.0  # seconds the answers in hand may still take at shutdown, before their calls are given up
-SHUTDOWN_SETTLE = 2.0  # seconds to record and send what is left after that; Docker kills the process after 10 in all
+# The shutdown, in seconds; its place in the whole process's shutdown is in ``coach.web.app``.
+SHUTDOWN_GRACE = 1.5  # the answers in hand may still take this long, before their calls are given up
+SHUTDOWN_SETTLE = 1.5  # to record and send what is left after that
+SHUTDOWN_CANCEL = 0.5  # for what is still running to stop once it is cancelled; then it is left behind
 TYPING_EVERY = 4.0  # seconds: Telegram shows "typing" for 5
 UNKNOWN = Usage(
     RESERVE[Step.ASK] - MAX_OUTPUT[Step.ASK], MAX_OUTPUT[Step.ASK]
@@ -158,7 +160,8 @@ class Desk:
         left = set(self._tasks)
         for task in left:
             task.cancel()
-        await asyncio.gather(*left, return_exceptions=True)
+        if left:
+            await asyncio.wait(left, timeout=SHUTDOWN_CANCEL)
         aclose = getattr(self._client, "aclose", None)
         if aclose is not None:
             await aclose()

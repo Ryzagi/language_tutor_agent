@@ -415,13 +415,15 @@ async def test_closing_the_client_closes_its_connections():
     assert http.is_closed
 
 
-async def test_only_a_learner_s_question_has_its_output_capped(serve):
+async def test_only_a_learner_s_question_has_its_output_capped_and_is_not_stored(serve):
     """One answer to a learner cannot cost many times the usual; the pipeline's requests stay as they were."""
     client, requests = serve(*[answer(message(text('{"text": "hello"}'))) for _ in Step])
     for step in Step:
         await client.ask(step, "Do it.", "Now.", Note)
     caps = {step: json.loads(r.content).get("max_output_tokens") for step, r in zip(Step, requests, strict=True)}
     assert caps == {step: 2_000 if step is Step.ASK else None for step in Step}
+    stored = {step: json.loads(r.content).get("store", "not sent") for step, r in zip(Step, requests, strict=True)}
+    assert stored == {step: False if step is Step.ASK else "not sent" for step in Step}
 
 
 @pytest.mark.parametrize(

@@ -408,4 +408,6 @@ OpenAI and replies. The code is `src/coach/bot/asking.py`, and what the AI is to
 - **It spends real money.** No question is asked that could take the UTC day past `COACH_ASK_TOKENS`. A call whose cost
   is not known (no answer within 20 seconds, a broken connection) counts as 5000 tokens. Every call's spend is stored in
   `coach.ai_spend` under the run `ask-YYYY-MM-DD`.
-- A question that got no answer does not count toward the learner's day.
+- A question that got no answer does not count toward the learner's day, but after 3 of them he can ask no more until his
+  next day.
+- The request tells OpenAI not to store the question and the answer for later retrieval (`store` is false).
