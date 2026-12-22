@@ -14,7 +14,7 @@ from coach.flow import daily, days
 from coach.flow.out import Button, Screen, Send, sends_from_json
 from coach.pipeline import night
 from coach.render import texts_ru
-from coach.render.callbacks import Ans, Misc
+from coach.render.callbacks import Ans, Menu, Misc
 from coach.render.exercise import rule_card_screen
 from coach.settings import Settings
 from coach.store.learners import learner_tx
@@ -298,8 +298,9 @@ async def test_the_reminder_instant(pool, content, contents, local, boundary, no
     )
     assert (await tick(pool, contents, at)).reminders == count
     rows = await queued(pool, lr.id)
+    today = Button(texts_ru.MENU_BUTTON_TODAY, Menu(k="today").pack())  # one tap from the reminder to the question
     assert [(r["kind"], r["sends"]) for r in rows] == [
-        ("reminder", (Send(Screen(texts_ru.REMINDER.format(left=2))),))
+        ("reminder", (Send(Screen(texts_ru.REMINDER.format(left=2), ((today,),))),))
     ] * count
 
 

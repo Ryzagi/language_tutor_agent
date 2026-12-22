@@ -18,7 +18,7 @@ from coach.engine.session import next_request
 from coach.flow import daily, days
 from coach.flow.out import Button, Screen, Send
 from coach.render import texts_ru
-from coach.render.callbacks import Misc
+from coach.render.callbacks import Menu, Misc
 from coach.store import outbox
 from coach.store.content import ContentCache
 from coach.store.db import Pool
@@ -197,7 +197,8 @@ async def _reminder(tx: LearnerTx, now: datetime) -> Counter[str]:
     at = _reminder_at(learner.next_boundary_at, learner.zone, learner.notified_at)
     if at is None or at > now or _night(now, learner.zone):
         return counted
-    await _enqueue(tx, "reminder", [Send(Screen(texts_ru.REMINDER.format(left=left)))], nb.day, now)
+    question = Button(texts_ru.MENU_BUTTON_TODAY, Menu(k="today").pack())  # the menu's button: one tap to the question
+    await _enqueue(tx, "reminder", [Send(Screen(texts_ru.REMINDER.format(left=left), ((question,),)))], nb.day, now)
     tx.update(reminder_day=nb.day)
     counted["reminders"] += 1
     return counted

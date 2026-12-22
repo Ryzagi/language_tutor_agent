@@ -18,13 +18,11 @@ from urllib.parse import parse_qs, urlsplit
 
 import psycopg
 import pytest
-from aiogram import Bot
-from aiogram.methods import AnswerCallbackQuery, SendMessage, SetMyCommands
+from aiogram.methods import AnswerCallbackQuery, SendMessage
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
 from coach import devdb
-from coach.bot.app import set_commands
 from coach.content.model import Content
 from coach.engine.codec import notebook_from_json
 from coach.engine.levels import Level
@@ -34,11 +32,11 @@ from coach.flow import daily
 from coach.flow import friends as friends_flow
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import texts_ru
-from coach.render.callbacks import Fr, Misc
+from coach.render.callbacks import Fr, Menu, Misc
 from coach.store import friends, outbox
 from coach.store.content import ContentCache
 from coach.store.learners import Learner, by_id_tx, learner_tx
-from tests.shell.conftest import BOT_USERNAME, MIGRATIONS, T0, TOKEN, RecordingSession, admin, make_learner
+from tests.shell.conftest import BOT_USERNAME, MIGRATIONS, T0, admin, make_learner
 from tests.shell.telegram_html import assert_telegram_html
 
 UID, FRIEND, OTHER = 1001, 2002, 3003
@@ -435,13 +433,11 @@ def test_a_learner_without_a_name_is_shown_as_a_friend():
     assert friends_flow.shown_name(None) == HIDDEN == texts_ru.FRIENDS_NO_NAME
 
 
-async def test_friends_is_in_the_command_menu_and_in_help():
-    session = RecordingSession()
-    await set_commands(Bot(TOKEN, session=session))
-    [menu] = session.calls
-    assert isinstance(menu, SetMyCommands)
-    assert ("friends", texts_ru.CMD_FRIENDS) in [(c.command, c.description) for c in menu.commands]
-    assert "/friends" in texts_ru.HELP
+async def test_friends_is_in_the_menu_and_in_help(harness):
+    await make_learner(harness.pool, harness.content)
+    await harness.say(UID, "/menu")
+    assert Menu(k="friends").pack() in harness.last(UID).buttons
+    assert texts_ru.MENU_BUTTON_FRIENDS.split()[-1] in texts_ru.HELP  # the button's word, in the help's list
 
 
 # The invite link
@@ -459,7 +455,7 @@ async def test_a_stranger_with_a_good_code_is_signed_up_connected_both_ways_and_
     assert await links(harness.pool) == {(inviter.id, new["id"]), (new["id"], inviter.id)}
     joined = texts_ru.FRIENDS_JOINED.format(name="Боб")
     assert joined == (
-        "🎉 По твоей ссылке пришёл новый друг: Боб. Теперь вы видите серии друг друга в /friends. "
+        "🎉 По твоей ссылке пришёл новый друг: Боб. Теперь вы видите серии друг друга в «Друзьях» (/menu). "
         "Убрать из друзей можно там же."
     )
     assert await notices(harness.pool, inviter.id) == [joined]
@@ -510,7 +506,7 @@ async def test_an_existing_learner_with_another_s_code_becomes_a_friend_without_
     harness.clock.advance(MINUTE)
     said = texts(await harness.say(FRIEND, f"/start ref_{code}", first_name="Ян & Ко"))
     added = texts_ru.FRIENDS_ADDED.format(name="Learner")
-    assert added == "🤝 Learner теперь у тебя в друзьях. Ваши серии видны в /friends."
+    assert added == "🤝 Learner теперь у тебя в друзьях. Ваши серии видны в «Друзьях» (/menu)."
     # the two sides of one friendship read the same; the link's owner, who did not choose it, also hears how to undo it
     assert texts_ru.FRIENDS_CONNECTED == texts_ru.FRIENDS_ADDED + " Убрать из друзей можно там же."
     assert said == [added, *await usual_start(harness, FRIEND)]  # one line, then his usual /start
@@ -518,7 +514,7 @@ async def test_an_existing_learner_with_another_s_code_becomes_a_friend_without_
     assert (await learner(harness.pool, FRIEND))["invited_by"] is None  # he was not invited into the bot
     told = texts_ru.FRIENDS_CONNECTED.format(name="Ян &amp; Ко")  # the link's owner is told too, the name escaped
     assert texts_ru.FRIENDS_CONNECTED.format(name="Ян") == (
-        "🤝 Ян теперь у тебя в друзьях. Ваши серии видны в /friends. Убрать из друзей можно там же."
+        "🤝 Ян теперь у тебя в друзьях. Ваши серии видны в «Друзьях» (/menu). Убрать из друзей можно там же."
     )
     assert await notices(harness.pool, owner.id) == [told]
     assert await notices(harness.pool, other.id) == []
@@ -1715,7 +1711,7 @@ async def test_an_opener_with_fifty_friends_connects_to_nobody_and_is_told_to_ma
     await harness.say(FRIEND, "/start")
     harness.clock.advance(MINUTE)
     said = texts(await harness.say(FRIEND, f"/start ref_{code}"))
-    assert texts_ru.FRIENDS_FULL_MINE == "У тебя уже слишком много друзей: убери кого-нибудь в /friends"
+    assert texts_ru.FRIENDS_FULL_MINE == "У тебя уже слишком много друзей: убери кого-нибудь в «Друзьях»"
     told = texts_ru.FRIENDS_FULL_THEIRS if owner_full else texts_ru.FRIENDS_FULL_MINE  # the one no removal of his fixes
     assert said == [told, *await usual_start(harness, FRIEND)]
     assert len(await links(pool)) == 2 * MOST * (2 if owner_full else 1)

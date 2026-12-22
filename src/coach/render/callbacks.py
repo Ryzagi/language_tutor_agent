@@ -82,6 +82,13 @@ class Misc(CallbackData, prefix="x"):
     v: str
 
 
+class Menu(CallbackData, prefix="mn"):
+    """A button of the menu: ``today``, ``plan``, ``stats``, ``profile``, ``friends`` or ``help``; ``cont`` on the
+    menu of a learner still in onboarding."""
+
+    k: str
+
+
 class Fr(CallbackData, prefix="fr"):
     """The friends screen's controls: ``menu``, ``back`` and ``link`` with 0; ``rm`` with a friend's learner id;
     ``nudge`` with 1 to turn his friends' nudges on, 0 off."""

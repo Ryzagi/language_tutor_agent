@@ -24,15 +24,7 @@ async def test_poll_main_drops_the_webhook_registers_the_commands_and_polls(pool
     assert isinstance(me, GetMe)  # the bot's username, which invite links name
     assert isinstance(delete, DeleteWebhook) and delete.drop_pending_updates is False
     assert isinstance(commands, SetMyCommands)
-    assert [c.command for c in commands.commands] == [
-        "start",
-        "today",
-        "plan",
-        "stats",
-        "profile",
-        "friends",
-        "help",
-    ]  # §17, and the friends screen (2026-12-10)
+    assert [c.command for c in commands.commands] == ["menu"]  # the one command the bot lists (2026-12-22)
     [(dp, bots, kwargs)] = polled
     assert bots[0].session is session
     assert kwargs["allowed_updates"] == ["message", "callback_query", "my_chat_member"]

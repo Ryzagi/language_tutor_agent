@@ -23,6 +23,7 @@ from coach.render.callbacks import (
     Fr,
     Hard,
     Later,
+    Menu,
     Misc,
     More,
     Next,
@@ -259,6 +260,33 @@ def build_router(deps: "Deps") -> Router:
             ),
         )
 
+    async def on_menu(message: Message, bot: Bot) -> None:
+        """/menu, the one command the bot lists, works at any step."""
+        await _say(deps, bot, message, lambda tx, now: screens.menu(tx))
+
+    async def on_menu_tap(query: CallbackQuery, callback_data: Menu, bot: Bot) -> None:
+        """A button of the menu: the screen its command opens, as a new message under the menu."""
+        key, first_name = callback_data.k, query.from_user.first_name
+
+        async def opened(tx: LearnerTx, now: datetime) -> list[Out]:
+            if key == "today":
+                return await _today(tx, now)
+            if key == "plan":
+                return await _onboarded(tx, now, screens.plan)
+            if key == "stats":
+                return await _onboarded(tx, now, screens.stats)
+            if key == "profile":
+                return await _onboarded(tx, now, profile.show)
+            if key == "friends":
+                return await _friends(first_name)(tx, now)
+            if key == "help":
+                return await screens.help(tx)
+            if key == "cont":  # the onboarding menu's button: his step again, or the menu once he is through
+                return await _onboarded(tx, now, screens.menu)
+            return [Toast(texts_ru.TOAST_OLD_BUTTON)]
+
+        await _tap(deps, bot, query, opened)
+
     async def on_today(message: Message, bot: Bot) -> None:
         await _say(deps, bot, message, _today)
 
@@ -354,7 +382,9 @@ def build_router(deps: "Deps") -> Router:
     router.callback_query.register(on_del, Misc.filter(F.k == "del"))
     router.callback_query.register(on_friends_tap, Misc.filter(F.k == "friends"))
     router.callback_query.register(on_fr, Fr.filter())
+    router.callback_query.register(on_menu_tap, Menu.filter())
     router.message.register(on_start, CommandStart())
+    router.message.register(on_menu, Command("menu"))
     router.message.register(on_today, Command("today"))
     router.message.register(on_plan, Command("plan"))
     router.message.register(on_stats, Command("stats"))

@@ -59,14 +59,8 @@ def build_dispatcher(deps: Deps) -> Dispatcher:
 
 
 async def set_commands(bot: Bot) -> None:
-    """The bot's command menu (§17), in this order, for every chat."""
-    commands = [
-        ("start", texts_ru.CMD_START),
-        ("today", texts_ru.CMD_TODAY),
-        ("plan", texts_ru.CMD_PLAN),
-        ("stats", texts_ru.CMD_STATS),
-        ("profile", texts_ru.CMD_PROFILE),
-        ("friends", texts_ru.CMD_FRIENDS),
-        ("help", texts_ru.CMD_HELP),
-    ]
+    """The bot's command menu, for every chat: /menu alone, whose message carries a button for every screen (the
+    founder, 2026-12-22). /start and the old commands (/today, /plan, /stats, /profile, /friends, /help) still work
+    when typed, so an old message's link never breaks, but the bot lists and names only /menu."""
+    commands = [("menu", texts_ru.CMD_MENU)]
     await bot.set_my_commands([BotCommand(command=command, description=text) for command, text in commands])

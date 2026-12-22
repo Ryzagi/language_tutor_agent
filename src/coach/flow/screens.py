@@ -1,5 +1,5 @@
-"""The screens behind /plan, /stats and /help, and the credits under /help: each one message, read from his notebook
-without changing it.
+"""The menu and the screens behind its Plan, Statistics and Help buttons, and the credits under the help: each one
+message, read from his notebook without changing it.
 
 Theme titles go through ``html.escape`` in the text and stay raw on buttons; a heading shows only over a list that is
 not empty."""
@@ -14,7 +14,7 @@ from coach.engine.notebook import PASSED_STATES, Notebook, Origin, TagHit, Theme
 from coach.engine.rules import RULES
 from coach.flow.out import Button, Out, Screen, Send
 from coach.render import markup, texts_ru
-from coach.render.callbacks import Misc, TestOut
+from coach.render.callbacks import Menu, Misc, TestOut
 from coach.store.learners import LearnerTx
 
 _CHECKED_STATES = frozenset({ThemeState.CHECKED, ThemeState.CHECKED_ONCE})
@@ -123,12 +123,37 @@ async def stats(tx: LearnerTx) -> list[Out]:
     return [Send(Screen("\n".join(lines)))]
 
 
+def _menu_button(text: str, key: str) -> Button:
+    return Button(text, Menu(k=key).pack())
+
+
+async def menu(tx: LearnerTx) -> list[Out]:
+    """/menu: one message with a button for every screen, two to a row under the day's question. A learner still in
+    onboarding gets the buttons that work at any step, and one that sends his step again."""
+    if tx.learner.onboarding_step != "done":
+        rows: tuple[tuple[Button, ...], ...] = (
+            (_menu_button(texts_ru.MENU_BUTTON_CONTINUE, "cont"),),
+            (
+                _menu_button(texts_ru.MENU_BUTTON_FRIENDS, "friends"),
+                _menu_button(texts_ru.MENU_BUTTON_HELP, "help"),
+            ),
+        )
+        return [Send(Screen(texts_ru.MENU_ONBOARDING, rows))]
+    rows = (
+        (_menu_button(texts_ru.MENU_BUTTON_TODAY, "today"),),
+        (_menu_button(texts_ru.MENU_BUTTON_PLAN, "plan"), _menu_button(texts_ru.MENU_BUTTON_STATS, "stats")),
+        (_menu_button(texts_ru.MENU_BUTTON_PROFILE, "profile"), _menu_button(texts_ru.MENU_BUTTON_FRIENDS, "friends")),
+        (_menu_button(texts_ru.MENU_BUTTON_HELP, "help"),),
+    )
+    return [Send(Screen(texts_ru.MENU, rows))]
+
+
 async def help(tx: LearnerTx) -> list[Out]:
-    """/help, with the credits button under it."""
+    """The help, with the credits button under it."""
     credits_button = Button(texts_ru.HELP_BUTTON_CREDITS, Misc(k="credits", v="1").pack())
     return [Send(Screen(texts_ru.HELP, rows=((credits_button,),)))]
 
 
 async def credits(tx: LearnerTx) -> list[Out]:
-    """The credits (§18), from the button under /help."""
+    """The credits (§18), from the button under the help."""
     return [Send(Screen(texts_ru.CREDITS))]
