@@ -400,21 +400,51 @@ async def test_the_web_process_opens_the_questions_desk_only_when_it_is_on_and_c
     assert built == ["gpt-5.4-mini"] and closed == [True]
 
 
-@pytest.mark.parametrize("settings, requests, polling", [(settings_for, 2, 0), (polling_settings_for, 1, 2.75)])
-def test_the_whole_shutdown_fits_docker_s_ten_seconds(monkeypatch, settings, requests, polling):
+@pytest.mark.parametrize("ask_tokens, updates", [(0, 5), (100_000, 2)])
+@pytest.mark.parametrize("settings", [settings_for, polling_settings_for])
+def test_the_whole_shutdown_fits_docker_s_ten_seconds(monkeypatch, settings, ask_tokens, updates):
     ran = {}
     monkeypatch.setattr(web_app.uvicorn, "run", lambda app, **kwargs: ran.update(kwargs))
-    web_app.serve(settings("postgresql://unused"), 8080)
-    assert ran["timeout_graceful_shutdown"] == requests  # uvicorn's own default waits without end
-    assert web_app.UPDATES_SHUTDOWN_SECONDS + web_app.POLLING_END_SECONDS == 2.75
-    desk = asking.SHUTDOWN_GRACE + asking.SHUTDOWN_SETTLE + asking.SHUTDOWN_CANCEL
+    webhook = settings is settings_for
+    given = replace(settings("postgresql://unused"), openai_content_key="sk-test-never-used", ask_tokens=ask_tokens)
+    web_app.serve(given, 8080)
+    requests = ran["timeout_graceful_shutdown"]
+    assert requests == (updates if webhook else 1)  # uvicorn's own default waits without end
+    polling = 0 if webhook else updates + web_app.POLLING_END_SECONDS
+    desk = asking.SHUTDOWN_GRACE + asking.SHUTDOWN_SETTLE + asking.SHUTDOWN_CANCEL if ask_tokens else 0
     pauses = 0.1 + 0.25  # uvicorn's before it waits, and aiogram's when the session closes
     total = requests + polling + desk + pauses + web_app.DRAIN_SHUTDOWN_SECONDS + web_app.POOL_SHUTDOWN_SECONDS
     assert total <= 8.75
 
 
+@pytest.mark.parametrize("ask_tokens, updates", [(0, 5), (100_000, 2)])
+async def test_polling_and_its_end_wait_equally_long_for_the_updates_in_hand(pool, monkeypatch, ask_tokens, updates):
+    waits = []
+
+    async def start_polling(self, *bots, **kwargs):
+        waits.append(kwargs["tasks_shutdown_timeout"])
+        await asyncio.Event().wait()
+
+    async def stop_polling(dp, task, updates_wait):
+        waits.append(updates_wait)
+        task.cancel()
+
+    class Client:
+        def __init__(self, *args, **kwargs):
+            pass
+
+    monkeypatch.setattr(openai_client, "OpenAiClient", Client)
+    monkeypatch.setattr(Dispatcher, "start_polling", start_polling)
+    monkeypatch.setattr(web_app, "_stop_polling", stop_polling)
+    given = replace(polling_settings_for(pool.conninfo), openai_content_key="sk-test-never-used", ask_tokens=ask_tokens)
+    app = create_app(given, session=RecordingSession(), clock=lambda: T0)
+    async with app.router.lifespan_context(app):
+        await asyncio.sleep(0)
+        await asyncio.sleep(0)
+    assert waits == [updates, updates]
+
+
 async def test_polling_that_does_not_stop_is_left_after_its_share_of_the_shutdown(monkeypatch):
-    monkeypatch.setattr(web_app, "UPDATES_SHUTDOWN_SECONDS", 0.01)
     monkeypatch.setattr(web_app, "POLLING_END_SECONDS", 0.3)
 
     async def stop_polling(self):
@@ -422,5 +452,5 @@ async def test_polling_that_does_not_stop_is_left_after_its_share_of_the_shutdow
 
     monkeypatch.setattr(Dispatcher, "stop_polling", stop_polling)
     task = asyncio.create_task(asyncio.Event().wait())
-    await asyncio.wait_for(web_app._stop_polling(Dispatcher(), task), timeout=5)
+    await asyncio.wait_for(web_app._stop_polling(Dispatcher(), task, 0.01), timeout=5)
     assert task.cancelled()

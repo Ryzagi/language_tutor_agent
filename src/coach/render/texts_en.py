@@ -520,5 +520,7 @@ ASK_TOO_LONG = "Your question is longer than {limit} characters. Shorten it and 
 ASK_ANSWER = "💬 {answer}\n\n<i>This was written by an AI, and it can be wrong.</i>"
 ASK_OFF_TOPIC = "I only answer questions about this exercise and its rule."
 ASK_FAILED = "I couldn't answer that. This question wasn't counted, so try again a bit later."
+ASK_FAILED_LAST = "I couldn't answer that. This question wasn't counted."
 TOAST_ASK_NONE_LEFT = "You've used today's questions. New ones come tomorrow."
+TOAST_ASK_NO_MORE = "You can't ask any more questions today. New ones come tomorrow."
 TOAST_ASK_CLOSED = "I can't answer right now. Try again later."

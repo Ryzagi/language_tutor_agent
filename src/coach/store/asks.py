@@ -26,10 +26,13 @@ _USED = (
     "select count(*) as n from coach.ask where learner_id = %s and learner_day = %s"
     " and (state = 'answered' or (state = 'asked' and asked_at > %s))"
 )
-_AT_RISK = (
-    "select count(*) as n from coach.ask where learner_id = %s and learner_day = %s"
-    " and (state = 'failed' or (state = 'asked' and asked_at > %s))"
+_FAILURES = (
+    "select count(*) filter (where state = 'failed') as failed,"
+    " count(*) filter (where state = 'asked' and asked_at > %s) as in_flight"
+    " from coach.ask where learner_id = %s and learner_day = %s"
 )
+_DROP = "delete from coach.ask where id = %s"
+_UNDELIVERED = "update coach.ask set state = 'failed' where id = %s"
 _SPENT = "select coalesce(sum(input_tokens + output_tokens), 0) as n from coach.ai_spend where run = %s"
 _LEFT_ASKED = "select count(*) as n from coach.ask where state = 'asked' and asked_at >= %s and asked_at < %s"
 
@@ -70,11 +73,21 @@ async def used(tx: LearnerTx, day: int) -> int:
     return int(row["n"])
 
 
-async def at_risk(tx: LearnerTx, day: int) -> int:
-    """The questions of his day ``day`` that failed, or are being answered now and may still fail."""
-    row = await (await tx.conn.execute(_AT_RISK, (tx.learner.id, day, tx.now - IN_FLIGHT))).fetchone()
+async def failures(tx: LearnerTx, day: int) -> tuple[int, int]:
+    """The questions of his day ``day`` that failed, and those being answered now, which may still fail."""
+    row = await (await tx.conn.execute(_FAILURES, (tx.now - IN_FLIGHT, tx.learner.id, day))).fetchone()
     assert row is not None, "a count returns one row"
-    return int(row["n"])
+    return int(row["failed"]), int(row["in_flight"])
+
+
+async def drop(tx: LearnerTx, ask_id: int) -> None:
+    """Forget a question for which no call was made: it cost nothing, so it counts for nothing."""
+    await tx.conn.execute(_DROP, (ask_id,))
+
+
+async def undelivered(conn: Conn, ask_id: int) -> None:
+    """The message that ended the question did not reach him: it failed, however it had ended."""
+    await conn.execute(_UNDELIVERED, (ask_id,))
 
 
 async def spent(conn: Conn, run: str) -> int:

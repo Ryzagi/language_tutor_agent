@@ -56,11 +56,13 @@ class Question:
 
 @dataclass(frozen=True)
 class Outcome:
-    """How the call ended. ``on_topic`` None: it failed. ``answer`` is the AI's text, only when it is on topic."""
+    """How the call ended. ``on_topic`` None: it failed. ``answer`` is the AI's text, only when it is on topic.
+    ``called`` False: the shared limit refused the call, so none was made."""
 
     on_topic: bool | None
     answer: str | None
     usage: Usage
+    called: bool = True
 
 
 def _texts(tx: LearnerTx) -> ModuleType:
@@ -80,8 +82,9 @@ async def start(tx: LearnerTx, now: datetime, limits: Limits | None, serial: int
     left = limits.per_day - await asks.used(tx, tx.nb.day)
     if left <= 0:
         return [Toast(t.TOAST_ASK_NONE_LEFT)]
-    if await asks.at_risk(tx, tx.nb.day) >= MAX_FAILURES:
-        return [Toast(t.TOAST_ASK_CLOSED)]
+    refusal = await _too_many_failures(tx, tx.nb.day)
+    if refusal is not None:
+        return [refusal]
     if not await limits.can_answer(tx.conn, now):
         return [Toast(t.TOAST_ASK_CLOSED)]
     await asks.wait(tx, serial, sent.exercise.id)
@@ -120,10 +123,10 @@ async def typed(
     if await asks.used(tx, day) >= limits.per_day:  # the limit was lowered while the bot waited
         await asks.stop_waiting(tx)
         return [Toast(t.TOAST_ASK_NONE_LEFT)], None
-    if await asks.at_risk(tx, day) >= MAX_FAILURES:  # a question has failed since this wait began
+    refusal = await _too_many_failures(tx, day)
+    if refusal is not None:  # a question has failed since this wait began
         await asks.stop_waiting(tx)
-        return [Toast(t.TOAST_ASK_CLOSED)], None
-    await asks.take(tx, ask_id, day, question)
+        return [refusal], None
     taken = Question(
         id=ask_id,
         learner_id=tx.learner.id,
@@ -135,36 +138,51 @@ async def typed(
         at=now,
         prompt=_prompt(tx, sent, question),
     )
+    # Before the row says 'asked': a new UTC day's limit counts such rows as left by a process that died.
     if not await limits.can_answer(tx.conn, now):
-        return await settle(tx, limits, taken, Outcome(None, None, Usage())), None
+        return [await settle(tx, limits, taken, Outcome(None, None, Usage(), called=False))], None
+    await asks.take(tx, ask_id, day, question)
     return [], taken
 
 
-async def settle(tx: LearnerTx, limits: Limits, question: Question, outcome: Outcome) -> list[Out]:
-    """Record how the question ended and tell him, as a reply to it."""
+async def settle(tx: LearnerTx, limits: Limits, question: Question, outcome: Outcome) -> Send:
+    """Record how the question ended and tell him, as a reply to it. One for which no call was made leaves no row."""
     state = asks.FAILED if outcome.on_topic is None else asks.ANSWERED
-    await asks.settle(tx, question.id, state, on_topic=outcome.on_topic, answer=outcome.answer, usage=outcome.usage)
+    if outcome.called:
+        await asks.settle(tx, question.id, state, on_topic=outcome.on_topic, answer=outcome.answer, usage=outcome.usage)
+    else:
+        await asks.drop(tx, question.id)
     tx.event("ask", serial=question.serial, on_topic=outcome.on_topic, state=state)
     t = _texts(tx)
+    day = question.day if tx.nb is None else tx.nb.day
+    again = await asks.used(tx, day) < limits.per_day and await _too_many_failures(tx, day) is None
     if outcome.on_topic is None:
-        text = t.ASK_FAILED
+        text = t.ASK_FAILED if again else t.ASK_FAILED_LAST
     elif outcome.answer is None:
         text = t.ASK_OFF_TOPIC
     else:
         text = _answer(t, outcome.answer)
-    day = question.day if tx.nb is None else tx.nb.day
     row = []
-    if await asks.used(tx, day) < limits.per_day and await asks.at_risk(tx, day) < MAX_FAILURES:
+    if again:
         row.append(Button(t.BUTTON_ASK_AGAIN, Ask(k="ask", s=question.serial).pack()))
     if await _next_is_free(tx):
         row.append(Button(t.BUTTON_NEXT, Next().pack()))
-    return [Send(Screen(text, (tuple(row),) if row else ()), reply_to=question.message_id)]
+    return Send(Screen(text, (tuple(row),) if row else ()), reply_to=question.message_id)
 
 
-def failed(question: Question) -> list[Out]:
+def failed(question: Question) -> Send:
     """The message of a question that failed when even that could not be recorded: the row stays 'asked', which stops
     counting by itself (``asks.IN_FLIGHT``)."""
-    return [Send(Screen(texts.of(question.language_code).ASK_FAILED), reply_to=question.message_id)]
+    return Send(Screen(texts.of(question.language_code).ASK_FAILED_LAST), reply_to=question.message_id)
+
+
+async def _too_many_failures(tx: LearnerTx, day: int) -> Toast | None:
+    """What he is told instead of asking once ``MAX_FAILURES`` questions of his day failed; that he may try later
+    while it takes those still being answered to make them up."""
+    failed, in_flight = await asks.failures(tx, day)
+    if failed >= MAX_FAILURES:
+        return Toast(_texts(tx).TOAST_ASK_NO_MORE)
+    return Toast(_texts(tx).TOAST_ASK_CLOSED) if failed + in_flight >= MAX_FAILURES else None
 
 
 async def _next_is_free(tx: LearnerTx) -> bool:

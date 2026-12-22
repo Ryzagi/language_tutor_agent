@@ -329,7 +329,8 @@ async def test_two_questions_at_once_against_a_nearly_spent_limit_make_one_call(
     assert len(ai.calls) == 1
     assert harness.last(UID).text == texts_ru.ASK_ANSWER.format(answer=YES.answer)
     assert harness.last(2002).text == texts_ru.ASK_FAILED
-    assert [r["state"] for r in await asks(harness.pool)] == ["answered", "failed"]
+    assert [r["state"] for r in await asks(harness.pool)] == ["answered"]  # no call, so no failure of his
+    assert [e["state"] for e in await events(harness.pool)] == ["failed", "answered"]
 
 
 async def test_two_questions_taken_in_the_same_moment_make_one_call(harness):
@@ -347,7 +348,7 @@ async def test_two_questions_taken_in_the_same_moment_make_one_call(harness):
         answer(harness.bot, question)
     ai.gate.set()
     await desk.join()
-    assert len(ai.calls) == 1 and [r["state"] for r in await asks(harness.pool)] == ["answered", "failed"]
+    assert len(ai.calls) == 1 and [r["state"] for r in await asks(harness.pool)] == ["answered"]
 
 
 async def test_a_question_a_dead_process_left_counts_against_the_limit_but_not_for_him(harness):
@@ -372,7 +373,7 @@ async def test_a_question_a_dead_process_left_counts_against_the_limit_but_not_f
         (AiError("InternalServerError 500", retryable=True), None),
         (AiRefused("the model refused", Usage(800, 20)), Usage(800, 20)),
         (AiError("APIConnectionError", retryable=True, maybe_billed=True), UNKNOWN),
-        (RuntimeError("a bug that quotes him"), None),
+        (RuntimeError("a bug that quotes him"), UNKNOWN),  # it may come after an answer arrived
         (AskAnswer(on_topic=True, answer="  "), USAGE),
     ],
 )
@@ -471,9 +472,9 @@ async def test_after_three_failures_he_asks_no_more_until_his_next_day(harness):
     message_id, serial = await answered(harness)
     for more in (True, True, False):
         last = await put(harness, message_id, serial)
-        assert last.text == texts_ru.ASK_FAILED
+        assert last.text == (texts_ru.ASK_FAILED if more else texts_ru.ASK_FAILED_LAST)
         assert (Ask(k="ask", s=serial).pack() in last.buttons) is more
-    assert toasts(await tap_ask(harness, message_id, serial)) == [texts_ru.TOAST_ASK_CLOSED]
+    assert toasts(await tap_ask(harness, message_id, serial)) == [texts_ru.TOAST_ASK_NO_MORE]
     assert (await harness.say(UID, QUESTION))[0].text == texts_ru.REPLY_USE_BUTTONS and len(ai.calls) == 3
     [row] = await rows(harness.pool, "select next_boundary_at from coach.learner")
     harness.clock.set(row["next_boundary_at"])
@@ -496,7 +497,7 @@ async def test_a_wait_begun_before_the_third_failure_takes_no_question(harness, 
         )
     [said] = await harness.say(UID, QUESTION)
     await harness.deps.ask.join()
-    assert said.text == texts_ru.TOAST_ASK_CLOSED and not ai.calls
+    assert said.text == (texts_ru.TOAST_ASK_CLOSED if in_flight else texts_ru.TOAST_ASK_NO_MORE) and not ai.calls
     assert "waiting" not in {r["state"] for r in await asks(harness.pool)}
 
 
@@ -615,3 +616,98 @@ async def test_the_button_of_an_exercise_he_does_not_have_or_has_not_answered_is
                 texts_ru.TOAST_OLD_BUTTON
             ]
     assert await asks(harness.pool) == []
+
+
+# What did not reach him, and what cost nothing
+
+
+@pytest.mark.parametrize(
+    "status, body",
+    [
+        (502, {"ok": False, "error_code": 502, "description": "Bad Gateway"}),
+        (400, {"ok": False, "error_code": 400, "description": "Bad Request: chat not found"}),
+        (403, {"ok": False, "error_code": 403, "description": "Forbidden: bot was blocked by the user"}),
+    ],
+)
+async def test_a_question_whose_answer_did_not_arrive_does_not_count(harness, status, body):
+    ai = open_for(harness, YES, YES, per_day=1, ai=GatedAi(USAGE, "gpt-5.4-mini"))
+    message_id, serial = await answered(harness)
+    await tap_ask(harness, message_id, serial)
+    await harness.say(UID, QUESTION)
+    harness.fail("sendMessage", status, body)
+    ai.gate.set()
+    await harness.deps.ask.join()
+    assert [r["state"] for r in await asks(harness.pool)] == ["failed"]
+    assert len(await rows(harness.pool, "select id from coach.ai_spend")) == 1
+    [learner] = await rows(harness.pool, "select blocked_at from coach.learner")
+    assert (learner["blocked_at"] is not None) is (status == 403)
+    again = await put(harness, message_id, serial)
+    assert again.text == texts_ru.ASK_ANSWER.format(answer=YES.answer)
+
+
+async def test_a_shutdown_between_the_record_and_the_message_does_not_count_the_question(harness, monkeypatch):
+    for name in ("SHUTDOWN_GRACE", "SHUTDOWN_SETTLE"):
+        monkeypatch.setattr(asking, name, 0.05)
+    open_for(harness, YES)
+    message_id, serial = await answered(harness)
+    await tap_ask(harness, message_id, serial)
+    sending = asyncio.Event()
+
+    async def hangs(*args):
+        sending.set()
+        await asyncio.Event().wait()
+
+    monkeypatch.setattr(harness.deps.sender, "send", hangs)
+    await harness.say(UID, QUESTION)
+    await asyncio.wait_for(sending.wait(), timeout=10)
+    assert [r["state"] for r in await asks(harness.pool)] == ["answered"]
+    await harness.deps.ask.aclose()
+    assert [r["state"] for r in await asks(harness.pool)] == ["failed"]
+
+
+async def test_questions_the_shared_limit_refuses_never_use_up_his_failures(harness, monkeypatch):
+    ai = open_for(harness, YES)
+    message_id, serial = await answered(harness)
+    real = asking.Desk.can_answer
+
+    async def refuses(*args):
+        return False
+
+    for _ in range(4):
+        await tap_ask(harness, message_id, serial)
+        assert harness.last(UID).text == texts_ru.ASK_PROMPT.format(left=3)
+        monkeypatch.setattr(asking.Desk, "can_answer", refuses)
+        await harness.say(UID, QUESTION)
+        monkeypatch.setattr(asking.Desk, "can_answer", real)
+        assert harness.last(UID).text == texts_ru.ASK_FAILED and await asks(harness.pool) == []
+    assert (await put(harness, message_id, serial)).text == texts_ru.ASK_ANSWER.format(answer=YES.answer)
+    assert len(ai.calls) == 1
+
+
+async def test_a_question_across_midnight_utc_has_the_whole_new_day_s_limit(harness):
+    """The tap before midnight and the text after it: the text's question is the first of the new day, and is not
+    taken for one that a dead process left. The limit has room for exactly one."""
+    ai = open_for(harness, YES, tokens=RESERVE[Step.ASK])
+    message_id, serial = await answered(harness)
+    harness.clock.set(T0.replace(hour=23, minute=55))
+    await tap_ask(harness, message_id, serial)
+    harness.clock.advance(timedelta(minutes=10))
+    await harness.say(UID, QUESTION)
+    await harness.deps.ask.join()
+    assert len(ai.calls) == 1
+    [spend] = await rows(harness.pool, "select run from coach.ai_spend")
+    assert spend["run"] == f"ask-{(T0 + timedelta(days=1)).date().isoformat()}"
+
+
+async def test_a_spend_row_that_cannot_be_written_is_logged_with_its_tokens_and_costs_no_answer(
+    harness, monkeypatch, caplog
+):
+    async def broken(*args):
+        raise RuntimeError("the database is gone")
+
+    monkeypatch.setattr(asking, "record_spend", broken)
+    open_for(harness, YES)
+    shown = await put(harness, *await answered(harness))
+    assert shown.text == texts_ru.ASK_ANSWER.format(answer=YES.answer)
+    [record] = [r for r in caplog.records if r.levelname == "ERROR"]
+    assert "900 input and 300 output tokens" in record.getMessage() and RUN in record.getMessage()

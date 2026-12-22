@@ -94,6 +94,16 @@ class Sender:
                 await self._record(learner_id, out, message.message_id)
         return True
 
+    async def send(self, bot: Bot, chat_id: int, learner_id: int, out: Send) -> bool:
+        """One message as ``deliver`` sends it, for a caller who must know whether it arrived: False when Telegram
+        refused it with a 400, which ``deliver`` only logs, or he has blocked the bot, who is then marked blocked."""
+        try:
+            return isinstance(await self._message(bot, chat_id, out, False), Message)
+        except TelegramForbiddenError:
+            await self._block(learner_id)
+            log.info("chat %s blocked the bot", chat_id)
+            return False
+
     async def _message(self, bot: Bot, chat_id: int, out: Send | Edit, background: bool) -> Message | bool | None:
         """Telegram's answer to one message, or ``None`` when it refused it with a 400. A 429 is waited out once."""
         retried = False
