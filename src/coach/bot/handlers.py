@@ -17,7 +17,7 @@ from aiogram.exceptions import TelegramAPIError
 from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import CallbackQuery, ChatMemberUpdated, Message
 
-from coach.flow import account, controls, daily, friends, onboarding, placement, profile, reports, screens
+from coach.flow import account, controls, daily, friends, onboarding, placement, profile, reports, screens, words
 from coach.flow.out import Out, Screen, Send, Toast
 from coach.render import texts
 from coach.render.callbacks import (
@@ -39,6 +39,7 @@ from coach.render.callbacks import (
     Rule,
     TestOut,
     Up,
+    Wd,
 )
 from coach.store.learners import LearnerTx, NewLearner, learner_tx
 
@@ -276,7 +277,7 @@ def build_router(deps: "Deps") -> Router:
 
     async def on_menu_tap(query: CallbackQuery, callback_data: Menu, bot: Bot) -> None:
         """A button of the menu: the screen its command opens, as a new message under the menu; the language button
-        and its choices, at any step, in the tapped message itself."""
+        and its choices, at any step, and his words in the tapped message itself."""
         key, first_name = callback_data.k, query.from_user.first_name
         message_id = query.message.message_id if query.message is not None else None
 
@@ -291,6 +292,8 @@ def build_router(deps: "Deps") -> Router:
                 return await _onboarded(tx, now, screens.plan)
             if key == "stats":
                 return await _onboarded(tx, now, screens.stats)
+            if key == "words":  # in the menu's own message, as the language is
+                return await _onboarded(tx, now, lambda tx: words.show(tx, message_id))
             if key == "profile":
                 return await _onboarded(tx, now, profile.show)
             if key == "friends":
@@ -302,6 +305,11 @@ def build_router(deps: "Deps") -> Router:
             return [Toast(_texts(tx).TOAST_OLD_BUTTON)]
 
         await _tap(deps, bot, query, opened)
+
+    async def on_wd(query: CallbackQuery, callback_data: Wd, bot: Bot) -> None:
+        """A button of his words, or the day card's button to them."""
+        message_id = query.message.message_id if query.message is not None else None
+        await _tap(deps, bot, query, lambda tx, now: _control(tx, now, words.choose, callback_data, message_id))
 
     async def on_today(message: Message, bot: Bot) -> None:
         await _say(deps, bot, message, _today)
@@ -399,6 +407,7 @@ def build_router(deps: "Deps") -> Router:
     router.callback_query.register(on_friends_tap, Misc.filter(F.k == "friends"))
     router.callback_query.register(on_fr, Fr.filter())
     router.callback_query.register(on_menu_tap, Menu.filter())
+    router.callback_query.register(on_wd, Wd.filter())
     router.message.register(on_start, CommandStart())
     router.message.register(on_menu, Command("menu"))
     router.message.register(on_today, Command("today"))

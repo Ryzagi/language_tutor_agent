@@ -13,7 +13,8 @@ from coach.store.learners import NewLearner, learner_tx
 from tests.shell.conftest import T0, TOKEN, RecordingSession, make_learner
 
 UID = 1001
-FULL = ["today", "plan", "stats", "profile", "friends", "help", "lang"]  # the buttons of a learner past onboarding
+# the buttons of a learner past onboarding
+FULL = ["today", "plan", "stats", "words", "friends", "profile", "help", "lang"]
 OLD = {"plan": "/plan", "stats": "/stats", "profile": "/profile", "friends": "/friends", "help": "/help"}
 TEXTS = [name for name in vars(texts_ru) if name.isupper()]
 
@@ -82,7 +83,7 @@ async def test_menu_during_onboarding_offers_to_go_on_and_what_works_at_any_step
     assert harness.last(UID).text == step.text  # his onboarding step again
 
 
-@pytest.mark.parametrize("key", ["today", "plan", "stats", "profile"])
+@pytest.mark.parametrize("key", ["today", "plan", "stats", "words", "profile"])
 async def test_an_old_full_menu_tapped_during_onboarding_sends_his_step_again(harness, key):
     await in_onboarding(harness)
     await harness.say(UID, "/start")

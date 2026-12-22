@@ -45,7 +45,7 @@ from tests.shell.test_friends import (
 UID, STRANGER = 1001, 2002
 CYRILLIC = re.compile(r"[Ѐ-ӿ]")
 SCREENS = ["plan", "stats", "profile", "friends", "help"]
-FULL = ["today", "plan", "stats", "profile", "friends", "help"]
+FULL = ["today", "plan", "stats", "words", "friends", "profile", "help"]
 RULE_CARD = "📘 <b>"  # how a rule card, Russian content, begins
 BOUNDARY = datetime(2026, 12, 7, 20, 40, tzinfo=UTC)  # make_learner's first boundary: 21:40 in Berlin
 
@@ -98,7 +98,7 @@ async def test_the_menu_is_in_the_language_his_stored_code_gives(harness, code, 
     assert said(calls) == [(SendMessage, texts.MENU)]
     menu = harness.last(UID)
     assert menu.buttons[: len(FULL)] == [Menu(k=key).pack() for key in FULL]
-    labels = [texts.MENU_BUTTON_TODAY, texts.MENU_BUTTON_PLAN, texts.MENU_BUTTON_STATS, texts.MENU_BUTTON_PROFILE]
+    labels = [texts.MENU_BUTTON_TODAY, texts.MENU_BUTTON_PLAN, texts.MENU_BUTTON_STATS, texts.MENU_BUTTON_WORDS]
     assert menu.labels[:4] == labels
 
 

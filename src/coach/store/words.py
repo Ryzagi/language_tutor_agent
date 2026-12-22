@@ -1,0 +1,104 @@
+"""A learner's own words: the word to remember an exercise carries (its gloss) joins them with the exercise's first
+explanation, and comes back for review at growing intervals.
+
+A day here is the learner-day, ``nb.day``: the one the day's question goes by, which opens at his daily time and not at
+midnight. Every review moves ``due_day`` past today, so a word together with the ``due_day`` it was shown with names one
+review: once it is given, on any device, ``get_due`` no longer finds it."""
+
+import re
+from dataclasses import dataclass
+from typing import Any
+
+from coach.content.model import Exercise
+from coach.store.learners import LearnerTx
+
+INTERVALS = (1, 3, 7, 21, 60)  # the days until it is due again after his first, second, ... "I know it" in a row
+_DASH = re.compile(r"\s+—\s+")  # what parts a gloss's word from its translation
+
+_COLUMNS = "id, word, translation, exercise_id, stage, due_day, learned"
+_ADD = (
+    "insert into coach.word (learner_id, word, translation, exercise_id, added_at, due_day)"
+    " values (%s, %s, %s, %s, %s, %s) on conflict (learner_id, lower(word)) do nothing"
+)
+_DUE = "learner_id = %s and not learned and due_day <= %s"
+_COUNTS = (
+    "select count(*) as total, count(*) filter (where not learned and due_day <= %s) as due"
+    " from coach.word where learner_id = %s"
+)
+_PAGE = f"select {_COLUMNS} from coach.word where learner_id = %s order by id desc limit %s offset %s"
+_NEXT_DUE = f"select {_COLUMNS} from coach.word where {_DUE} order by due_day, id limit 1"
+_GET_DUE = f"select {_COLUMNS} from coach.word where {_DUE} and id = %s and due_day = %s"
+_REVIEW = (
+    "update coach.word set stage = %s, due_day = %s, reviewed_at = %s, learned = %s where learner_id = %s and id = %s"
+)
+
+
+@dataclass(frozen=True)
+class Word:
+    id: int
+    word: str
+    translation: str
+    exercise_id: int | None  # None once the exercise it came from is gone
+    stage: int  # his "I know it" answers in a row
+    due_day: int
+    learned: bool
+
+
+@dataclass(frozen=True)
+class Counts:
+    total: int
+    due: int  # today
+
+
+def split_gloss(gloss: str) -> tuple[str, str] | None:
+    """The English word and the Russian translation of ``gloss``, without spare spaces; None when it is not written
+    as "word — translation"."""
+    parts = [" ".join(part.split()) for part in _DASH.split(gloss, maxsplit=1)]
+    return (parts[0], parts[1]) if len(parts) == 2 and all(parts) else None
+
+
+async def add(tx: LearnerTx, ex: Exercise) -> None:
+    """The word ``ex`` carries joins his, due on his next day; nothing when it carries none or the word is his."""
+    parts = split_gloss(ex.gloss) if ex.gloss else None
+    if parts is not None:
+        await tx.conn.execute(_ADD, (tx.learner.id, *parts, ex.id, tx.now, _today(tx) + 1))
+
+
+async def counts(tx: LearnerTx) -> Counts:
+    row = await (await tx.conn.execute(_COUNTS, (_today(tx), tx.learner.id))).fetchone()
+    assert row is not None
+    return Counts(row["total"], row["due"])
+
+
+async def page(tx: LearnerTx, number: int, size: int) -> list[Word]:
+    """His words on page ``number`` (from 0), ``size`` to a page, the newest first."""
+    rows = await (await tx.conn.execute(_PAGE, (tx.learner.id, size, number * size))).fetchall()
+    return [Word(**row) for row in rows]
+
+
+async def next_due(tx: LearnerTx) -> Word | None:
+    """The word due today that has waited longest."""
+    row = await (await tx.conn.execute(_NEXT_DUE, (tx.learner.id, _today(tx)))).fetchone()
+    return None if row is None else Word(**row)
+
+
+async def get_due(tx: LearnerTx, word_id: int, due_day: int) -> Word | None:
+    """His word with this id while the review it is due for since ``due_day`` is still to be given; None for any other
+    word, and once that review was given."""
+    params: tuple[Any, ...] = (tx.learner.id, _today(tx), word_id, due_day)
+    row = await (await tx.conn.execute(_GET_DUE, params)).fetchone()
+    return None if row is None else Word(**row)
+
+
+async def review(tx: LearnerTx, word: Word, known: bool) -> None:
+    """His answer on ``word``. Known: one stage up and due after that stage's interval, or learned after the last.
+    Not yet: the first stage again, due on his next day."""
+    stage = word.stage + 1 if known else 0
+    due_day = _today(tx) + (INTERVALS[stage - 1] if known else 1)
+    learned = stage == len(INTERVALS)
+    await tx.conn.execute(_REVIEW, (stage, due_day, tx.now, learned, tx.learner.id, word.id))
+
+
+def _today(tx: LearnerTx) -> int:
+    assert tx.nb is not None, "only a learner past onboarding has words"
+    return tx.nb.day

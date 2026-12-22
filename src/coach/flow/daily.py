@@ -34,7 +34,7 @@ from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import cards, markup, texts
 from coach.render.callbacks import Misc, More
 from coach.render.exercise import expired_screen, explanation_screen, question_screen, rule_card_screen
-from coach.store import learners, outbox, stock
+from coach.store import learners, outbox, stock, words
 from coach.store.learners import LearnerTx
 from coach.store.reports import auto_hide
 from coach.store.stock import SentExercise
@@ -293,6 +293,7 @@ async def answer(tx: LearnerTx, now: datetime, serial: int, option: int, message
             tx.event("level_changed", old=int(effect.old), new=int(effect.new), cause=cause)
     if ex.gloss:
         tx.event("gloss_served", exercise_id=ex.id, gloss=ex.gloss)
+        await words.add(tx, ex)
     if sent.purpose is Purpose.TEST_OUT:
         right_before = nb.test_out.right if nb.test_out is not None else 0
         run_right = right_before + 1 if outcome is Outcome.RIGHT else right_before
@@ -399,7 +400,8 @@ async def day_end(tx: LearnerTx) -> list[Out]:
     nb = _nb(tx)
     tx.event("day_completed", day=nb.day)
     told = await friends.day_completed(tx)
-    return [Send(cards.day_card(tx), marks={"day_card_day": nb.day}), *told, *cards.standing_offer(tx)]
+    card = cards.day_card(tx, words_due=(await words.counts(tx)).due)
+    return [Send(card, marks={"day_card_day": nb.day}), *told, *cards.standing_offer(tx)]
 
 
 def _next_time(tx: LearnerTx) -> str:

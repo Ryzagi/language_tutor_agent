@@ -31,7 +31,7 @@ from coach.engine.rules import RULES
 from coach.engine.streak import close_day
 from coach.flow.out import Button, Out, Screen, Send
 from coach.render import markup, texts
-from coach.render.callbacks import Down, Easy, Hard, More, PassChoice, TestOut, Up
+from coach.render.callbacks import Down, Easy, Hard, More, PassChoice, TestOut, Up, Wd
 from coach.store.learners import LearnerTx
 
 
@@ -108,12 +108,13 @@ def effect_screen(tx: LearnerTx, effect: Effect, *, cause: str) -> Screen | None
     return None
 
 
-def day_card(tx: LearnerTx) -> Screen:
+def day_card(tx: LearnerTx, *, words_due: int = 0) -> Screen:
     """The card that ends his day, under its title: the questions done, the extras his mistake still owes, the streak
     and the freezes as they will stand once the day closes (they move only at ``begin_day``); the active theme with the
     highest counter, its bar and the days it still needs at his pace; why new themes come slower at 1 a day when the
     day's question was a review (§16); and when the next question comes. Under it One more (labelled for the extras
-    while they are owed), then Too hard and Too easy when the engine allows them."""
+    while they are owed), then Too hard and Too easy when the engine allows them, then his words to review when
+    ``words_due`` of them are due."""
     nb, t = _nb(tx), _texts(tx)
     today = nb.today
     counts = [t.DAY_CARD_DONE.format(done=today.answered)]
@@ -142,7 +143,9 @@ def day_card(tx: LearnerTx) -> Screen:
         level.append(Button(t.BUTTON_TOO_HARD, Hard().pack()))
     if too_easy_allowed(nb):
         level.append(Button(t.BUTTON_TOO_EASY, Easy().pack()))
-    rows = ((more,), tuple(level)) if level else ((more,),)
+    rows: tuple[tuple[Button, ...], ...] = ((more,), tuple(level)) if level else ((more,),)
+    if words_due:
+        rows = (*rows, (Button(t.BUTTON_WORDS_DAY_CARD.format(n=words_due), Wd(k="day").pack()),))
     return Screen("\n\n".join(parts), rows)
 
 

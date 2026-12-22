@@ -19,6 +19,7 @@ from coach.render.callbacks import (
     Rule,
     TestOut,
     Up,
+    Wd,
 )
 
 INT4, BIGINT = 2_147_483_647, 9_223_372_036_854_775_807  # sent.serial is int; placement_run.id is bigint
@@ -48,6 +49,7 @@ LONGEST_THEME = max(THEME_IDS, key=lambda th: len(th.encode()))
         (Prof(k="zone", v="Europe/Berlin"), "pf:zone:Europe/Berlin"),
         (Misc(k="del", v="ask"), "x:del:ask"),
         (Fr(k="rm", v=7), "fr:rm:7"),
+        (Wd(k="know", w=7, d=3, i=2, n=10, y=1), "wd:know:7:3:2:10:1"),
     ],
 )
 def test_the_packed_form(data, packed):
@@ -76,6 +78,7 @@ def test_the_packed_form(data, packed):
         Prof(k="drop", v=LONGEST_THEME),
         Misc(k="credits", v="pause"),
         Fr(k="nudge", v=BIGINT),  # a learner id is bigint
+        Wd(k="know", w=BIGINT, d=INT4, i=10, n=10, y=10),
     ],
     ids=lambda data: type(data).__name__,
 )
