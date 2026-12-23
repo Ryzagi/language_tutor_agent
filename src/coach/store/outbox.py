@@ -70,6 +70,7 @@ select claimed.id, claimed.learner_id, claimed.kind, claimed.payload, claimed.se
  order by claimed.priority, claimed.due_at, claimed.id
 """
 _DROP_CLAIMED = "update coach.outbox set sent_at = %(now)s, last_error = 'dropped' where id = any(%(ids)s)"
+_CLOSE = "update coach.outbox set sent_at = %(now)s where id = %(id)s"
 # The row closed and its learner's event in one statement: one event for a row, however often it is closed. His row is
 # locked first, as the event's foreign key would do last: a deletion of his data, which goes from his row to the outbox,
 # then waits for this or is waited for, and the two never meet in a deadlock. (The count makes the update read ``who``.)
@@ -137,10 +138,11 @@ async def claim(pool: Pool, now: datetime, limit: int = 25) -> list[OutboxRow]:
     return [_outbox_row(r) for r in rows if r["id"] not in dropped]
 
 
-async def done(pool: Pool, row_id: int, now: datetime) -> None:
-    """Close the row as sent, with the ``delivered`` event of its learner; a row closed already changes nothing."""
+async def done(pool: Pool, row_id: int, now: datetime, *, arrived: bool = True) -> None:
+    """Close the row as sent, with the ``delivered`` event of its learner; a row closed already brings no second one.
+    ``arrived`` False: Telegram refused every message of the row, so it is closed without the event."""
     async with pool.connection() as conn:
-        await conn.execute(_DONE, {"now": now, "id": row_id})
+        await conn.execute(_DONE if arrived else _CLOSE, {"now": now, "id": row_id})
 
 
 async def failed(pool: Pool, row_id: int, error: str) -> None:
@@ -163,13 +165,13 @@ async def drain_once(pool: Pool, bot: Bot, sender: Sender, now: datetime, limit:
     sent = 0
     for row in await claim(pool, now, limit):
         try:
-            ok = await sender.deliver(bot, row.chat_id, row.learner_id, row.sends, background=True)
+            accepted = await sender.deliver_counting(bot, row.chat_id, row.learner_id, row.sends, background=True)
         except Exception as exc:
             log.exception("outbox row %s not sent", row.id)
             await failed(pool, row.id, f"{type(exc).__name__}: {exc}")
             continue
-        if ok:
-            await done(pool, row.id, now)
+        if accepted is not None:
+            await done(pool, row.id, now, arrived=accepted > 0)
             sent += 1
         else:
             await failed(pool, row.id, "blocked")

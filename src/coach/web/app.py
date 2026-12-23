@@ -40,7 +40,7 @@ from coach.settings import Settings, SettingsError, read_env_file
 from coach.store import outbox
 from coach.store.content import ContentCache
 from coach.store.db import open_pool
-from coach.store.server_errors import ServerErrors
+from coach.store.server_errors import ROOT, ServerErrors
 
 log = logging.getLogger(__name__)
 
@@ -86,7 +86,8 @@ def create_app(
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         pool = await open_pool(settings.database_url)
         bot = Bot(settings.bot_token, session=session, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
-        errors = ServerErrors(pool)  # the errors logged become events (coach.store.server_errors)
+        # The errors logged become events (coach.store.server_errors), uvicorn's too, whose logger does not propagate.
+        errors = ServerErrors(pool, loggers=(ROOT, "uvicorn"))
         try:
             errors.start()
             deps = Deps(

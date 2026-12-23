@@ -3,9 +3,12 @@
 import asyncio
 import contextlib
 import logging
+import logging.config
+import threading
 from types import SimpleNamespace
 
 import pytest
+import uvicorn.config
 from aiogram import Dispatcher
 from aiogram.exceptions import TelegramNetworkError
 from aiogram.methods import GetUpdates
@@ -15,7 +18,7 @@ import coach.web.app as web_app
 import coach.worker.main as worker_main
 from coach.settings import Settings
 from coach.store import server_errors
-from coach.store.server_errors import PER_MINUTE, QUEUE_MOST, ServerErrors
+from coach.store.server_errors import PER_MINUTE, QUEUE_MOST, ROOT, ServerErrors
 from tests.shell.conftest import T0, TOKEN, RecordingSession
 
 log = logging.getLogger("some.module")
@@ -136,6 +139,9 @@ async def test_stopping_writes_what_waits_and_never_takes_longer_than_it_may(poo
     log.error("x")
     await errors.stop()
     log.error("after")
+    late = logging.makeLogRecord({"name": "late", "levelno": logging.ERROR})
+    errors._handler.handle(late)  # on its way to the handler when that was removed
+    await asyncio.sleep(0)
     assert len(await recorded(pool)) == 1 and errors._handler not in logging.getLogger().handlers
 
     async def hang(rows):
@@ -148,6 +154,64 @@ async def test_stopping_writes_what_waits_and_never_takes_longer_than_it_may(poo
     began = asyncio.get_running_loop().time()
     await stuck.stop(0.25)
     assert asyncio.get_running_loop().time() - began < 1 and stuck._task.cancelled()
+
+
+def error_record(name="x"):
+    return logging.makeLogRecord({"name": name, "levelno": logging.ERROR, "levelname": "ERROR"})
+
+
+def test_a_record_logged_by_the_thread_that_holds_the_guard_is_kept():
+    # asyncio logs a failed task when a garbage collection frees it, which can be in the middle of the handler's own code
+    handler = server_errors._Handler()
+    with handler._guard:
+        again = handler._guard.acquire(blocking=False)
+        assert again, "the guard is not re-entrant: emit would wait here for ever"
+        handler._guard.release()
+        handler.emit(error_record())
+    errors, dropped = handler.take()
+    assert ([error.logger for error in errors], dropped) == (["x"], 0)
+    assert handler.take() == ([], 0)
+
+
+async def test_an_error_of_another_thread_is_recorded(pool, errors):
+    thread = threading.Thread(target=lambda: log.error("x"))
+    thread.start()
+    await asyncio.to_thread(thread.join, 10)
+    await errors.flush()
+    assert [row["logger"] for row in await recorded(pool)] == ["some.module"]
+
+
+@pytest.fixture
+def uvicorn_logging():
+    """uvicorn's own logging, as ``uvicorn.run`` sets it up; what was there before comes back."""
+    loggers = [logging.getLogger(name) for name in ("uvicorn", "uvicorn.error", "uvicorn.access")]
+    before = [(logger.level, logger.propagate, logger.handlers[:]) for logger in loggers]
+    config = uvicorn.config.LOGGING_CONFIG
+    logging.config.dictConfig({**config, "handlers": {n: {"class": "logging.NullHandler"} for n in config["handlers"]}})
+    yield
+    for logger, (level, propagate, handlers) in zip(loggers, before, strict=True):
+        logger.setLevel(level)
+        logger.propagate, logger.handlers[:] = propagate, handlers
+
+
+@pytest.mark.parametrize("propagates", [False, True])
+async def test_the_web_process_records_uvicorns_errors_once(pool, uvicorn_logging, propagates):
+    assert logging.getLogger("uvicorn").propagate is False
+    logging.getLogger("uvicorn").propagate = propagates
+    settings = Settings(
+        bot_token=TOKEN, database_url=pool.conninfo, webhook_url="https://coach.example/t", webhook_secret="s"
+    )
+    app = web_app.create_app(settings, session=RecordingSession(), clock=lambda: T0)
+    before = logging.getLogger("uvicorn").handlers[:]
+    async with app.router.lifespan_context(app):
+        logging.getLogger("uvicorn.error").error("Exception in ASGI application")
+        logging.getLogger("uvicorn.access").info("GET /health")
+    assert [row["logger"] for row in await recorded(pool)] == ["uvicorn.error"]
+    assert logging.getLogger("uvicorn").handlers == before
+
+
+async def test_only_the_root_is_listened_on_unless_told_otherwise(pool):
+    assert [each.name for each in ServerErrors(pool)._loggers] == ["root"] == [logging.getLogger(ROOT).name]
 
 
 async def test_a_failed_long_poll_is_recorded_as_aiograms_dispatcher(pool, errors):

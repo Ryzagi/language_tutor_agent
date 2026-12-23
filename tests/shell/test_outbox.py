@@ -20,6 +20,7 @@ from tests.shell.conftest import T0, RecordingSession, make_learner
 
 SEC, MIN, HOUR = timedelta(seconds=1), timedelta(minutes=1), timedelta(hours=1)
 FORBIDDEN = {"ok": False, "error_code": 403, "description": "Forbidden: bot was blocked by the user"}
+REFUSED = {"ok": False, "error_code": 400, "description": "Bad Request: chat not found"}
 SERVER_ERROR = {"ok": False, "error_code": 500, "description": "Internal Server Error"}
 
 
@@ -261,13 +262,13 @@ async def test_the_drain_delivers_in_the_background(pool, content, tg, monkeypat
     (lr,) = await learners(pool, content, 1)
     await put(pool, lr.id, "notice", Send(Screen("n")))
     seen = []
-    deliver = tg.sender.deliver
+    deliver = tg.sender.deliver_counting
 
     async def spy(*args, **kwargs):
         seen.append(kwargs.get("background", False))
         return await deliver(*args, **kwargs)
 
-    monkeypatch.setattr(tg.sender, "deliver", spy)
+    monkeypatch.setattr(tg.sender, "deliver_counting", spy)
     assert await outbox.drain_once(pool, tg.bot, tg.sender, T0) == 1
     assert seen == [True]
 
@@ -309,6 +310,19 @@ async def test_a_dropped_a_failed_and_a_blocked_row_are_no_event(pool, content, 
     assert (await row(pool, late))["last_error"] == "dropped" and await delivered(pool) == []
     assert await outbox.drain_once(pool, tg.bot, tg.sender, T0 + 3 * MIN) == 1  # the failed one goes, late but once
     assert await delivered(pool) == [(b.id, T0 + 3 * MIN, {"what": "question"})]
+
+
+@pytest.mark.parametrize("texts, events", [(["1"], 0), (["1", "2"], 1)])
+async def test_a_row_is_an_event_only_when_telegram_took_a_message_of_it(pool, content, tg, texts, events):
+    (lr,) = await learners(pool, content, 1)
+    rid = await put(pool, lr.id, "notice", *(Send(Screen(text)) for text in texts))
+    tg.session.fail("sendMessage", 400, REFUSED)  # the first message
+    assert await outbox.drain_once(pool, tg.bot, tg.sender, T0) == 1
+    got = await row(pool, rid)
+    assert (got["sent_at"], got["last_error"]) == (T0, None)
+    assert await delivered(pool) == [(lr.id, T0, {"what": "notice"})] * events
+    assert await outbox.drain_once(pool, tg.bot, tg.sender, T0 + 3 * MIN) == 0
+    assert len(tg.texts()) == len(texts)  # none was tried again
 
 
 @pytest.mark.parametrize("deleted", [True, False])

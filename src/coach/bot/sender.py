@@ -76,6 +76,24 @@ class Sender:
         when there is no tap. ``False`` when he has blocked the bot: he is marked blocked and the rest is not sent.
         ``learner_id`` 0 (no learner row) records nothing. A second 429 on one message, and any error that is not a
         400, goes on to the caller."""
+        accepted = await self.deliver_counting(
+            bot, chat_id, learner_id, outs, callback_query_id=callback_query_id, background=background
+        )
+        return accepted is not None
+
+    async def deliver_counting(
+        self,
+        bot: Bot,
+        chat_id: int,
+        learner_id: int,
+        outs: Sequence[Out],
+        *,
+        callback_query_id: str | None = None,
+        background: bool = False,
+    ) -> int | None:
+        """``deliver``, for a caller who must know whether anything arrived: how many of the messages Telegram accepted,
+        those it refused with a 400 left out, or ``None`` when he has blocked the bot."""
+        accepted = 0
         if callback_query_id is not None:
             toast = next((out.text for out in outs if isinstance(out, Toast)), "")
             try:
@@ -89,10 +107,11 @@ class Sender:
                 if learner_id:
                     await self._block(learner_id)
                 log.info("chat %s blocked the bot", chat_id)
-                return False
+                return None
+            accepted += message is not None
             if learner_id and isinstance(out, Send) and isinstance(message, Message):
                 await self._record(learner_id, out, message.message_id)
-        return True
+        return accepted
 
     async def send(self, bot: Bot, chat_id: int, learner_id: int, out: Send) -> bool:
         """One message as ``deliver`` sends it, for a caller who must know whether it arrived: False when Telegram
