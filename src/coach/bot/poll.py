@@ -20,6 +20,7 @@ from aiogram.enums import ParseMode
 from coach.bot import asking
 from coach.bot.app import ALLOWED_UPDATES, Deps, bot_username, build_dispatcher, set_commands, system_seed
 from coach.bot.sender import Sender
+from coach.bot.session import telegram_session
 from coach.settings import Settings, read_env_file
 from coach.store import outbox
 from coach.store.content import ContentCache
@@ -44,7 +45,11 @@ async def main(
 ) -> None:
     now = clock or (lambda: datetime.now(UTC))
     pool = await open_pool(settings.database_url)
-    bot = Bot(settings.bot_token, session=session, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+    bot = Bot(
+        settings.bot_token,
+        session=telegram_session(session),
+        default=DefaultBotProperties(parse_mode=ParseMode.HTML),
+    )
     try:
         deps = Deps(
             pool=pool,

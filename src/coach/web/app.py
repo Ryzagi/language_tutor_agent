@@ -36,6 +36,7 @@ from fastapi.responses import JSONResponse
 from coach.bot import asking
 from coach.bot.app import ALLOWED_UPDATES, Deps, bot_username, build_dispatcher, set_commands, system_seed
 from coach.bot.sender import Sender
+from coach.bot.session import telegram_session
 from coach.settings import Settings, SettingsError, read_env_file
 from coach.store import outbox
 from coach.store.content import ContentCache
@@ -85,7 +86,11 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         pool = await open_pool(settings.database_url)
-        bot = Bot(settings.bot_token, session=session, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+        bot = Bot(
+            settings.bot_token,
+            session=telegram_session(session),
+            default=DefaultBotProperties(parse_mode=ParseMode.HTML),
+        )
         # The errors logged become events (coach.store.server_errors), uvicorn's too, whose logger does not propagate.
         errors = ServerErrors(pool, loggers=(ROOT, "uvicorn"))
         try:
