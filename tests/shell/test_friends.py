@@ -1907,7 +1907,7 @@ def test_the_migration_keeps_every_learner_and_every_queued_message_as_they_were
     others = tmp_path / "others"
     others.mkdir()
     for path in MIGRATIONS.glob("*.sql"):
-        if path.name != POSTHOG_MIGRATION:
+        if path.name < POSTHOG_MIGRATION:  # those after it build on its column
             (others / path.name).write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
     applied = devdb.apply_migrations(before_friends, others)
     with psycopg.connect(before_friends, row_factory=dict_row) as conn:

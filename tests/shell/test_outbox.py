@@ -2,6 +2,7 @@ import asyncio
 from dataclasses import dataclass
 from datetime import timedelta
 
+import psycopg
 import pytest
 from aiogram import Bot
 from aiogram.methods import SendMessage
@@ -276,3 +277,57 @@ async def test_the_harness_drains_at_its_clock(harness):
     await put(harness.pool, lr.id, "notice", Send(Screen("hello")))
     assert await harness.drain() == 1
     assert harness.last(1001).text == "hello"
+
+
+async def delivered(pool):
+    async with pool.connection() as conn:
+        query = "select learner_id, at, data from coach.event where kind = 'delivered' order by id"
+        rows = await (await conn.execute(query)).fetchall()
+    return [(r["learner_id"], r["at"], r["data"]) for r in rows]
+
+
+async def test_each_delivered_row_is_one_event_of_its_learner(pool, content, tg):
+    a, b, c = await learners(pool, content, 3)
+    first = await put(pool, a.id, "question", Send(Screen("1")), Send(Screen("2")))
+    await put(pool, b.id, "notice", Send(Screen("3")))
+    await put(pool, c.id, "reminder", Send(Screen("4")))
+    assert await outbox.drain_once(pool, tg.bot, tg.sender, T0) == 3
+    told = [(a.id, T0, {"what": "question"}), (b.id, T0, {"what": "notice"}), (c.id, T0, {"what": "reminder"})]
+    assert await delivered(pool) == told
+    await outbox.done(pool, first, T0 + MIN)  # closed again, as after a delivery that took over two minutes
+    assert await delivered(pool) == told and (await row(pool, first))["sent_at"] == T0
+
+
+async def test_a_dropped_a_failed_and_a_blocked_row_are_no_event(pool, content, tg):
+    a, b, c = await learners(pool, content, 3)
+    late = await put(pool, a.id, "notice", Send(Screen("late")), expires_at=T0)
+    await put(pool, b.id, "question", Send(Screen("fails")))
+    await put(pool, c.id, "notice", Send(Screen("blocked")))
+    tg.session.fail("sendMessage", 500, SERVER_ERROR)
+    tg.session.fail("sendMessage", 403, FORBIDDEN)
+    assert await outbox.drain_once(pool, tg.bot, tg.sender, T0) == 0
+    assert (await row(pool, late))["last_error"] == "dropped" and await delivered(pool) == []
+    assert await outbox.drain_once(pool, tg.bot, tg.sender, T0 + 3 * MIN) == 1  # the failed one goes, late but once
+    assert await delivered(pool) == [(b.id, T0 + 3 * MIN, {"what": "question"})]
+
+
+@pytest.mark.parametrize("deleted", [True, False])
+async def test_closing_a_row_waits_for_his_deletion_holding_nothing_it_needs(pool, content, deleted):
+    (lr,) = await learners(pool, content, 1)
+    rid = await put(pool, lr.id, "notice", Send(Screen("x")))
+    async with pool.connection() as conn, conn.transaction() as tx:
+        await conn.execute("select id from coach.learner where id = %s for update", (lr.id,))
+        closing = asyncio.create_task(outbox.done(pool, rid, T0))
+        for _ in range(1000):  # each poll is a database round trip; no sleeping
+            async with pool.connection() as other:
+                query = "select count(*) as n from pg_locks where not granted"
+                if (await (await other.execute(query)).fetchone())["n"]:
+                    break
+        else:
+            raise AssertionError("closing never waited for the learner's row")
+        await conn.execute("set local lock_timeout = '2s'")
+        await conn.execute("delete from coach.learner where id = %s", (lr.id,))  # its cascade needs the outbox row
+        if not deleted:
+            raise psycopg.Rollback(tx)
+    await asyncio.wait_for(closing, 10)
+    assert await delivered(pool) == ([] if deleted else [(lr.id, T0, {"what": "notice"})])

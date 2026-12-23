@@ -50,6 +50,7 @@ _NOTE_PASS = (
     " set passes = t.passes + 1, answers_to_pass = t.answers_to_pass + excluded.answers_to_pass,"
     " days_to_pass = t.days_to_pass + excluded.days_to_pass"
 )
+ACCOUNT_DELETED = "account_deleted"  # the event left by a deleted learner; it says nothing of him
 _SHOWN = ("day_card_day", "offer_day")  # the columns written only after Telegram accepted the message
 _SIGN_UP_LOCK = 0x636F616368  # "coach": the advisory lock that lets one limited sign-up run at a time
 
@@ -145,7 +146,8 @@ class LearnerTx:
         self._events.append((kind, data))
 
     def delete(self) -> None:
-        """Delete the learner, and with him every row of his, on exit; nothing else is written."""
+        """Delete the learner, and with him every row of his, on exit; all that is written is an ``ACCOUNT_DELETED``
+        event of nobody, without data."""
         self._deleted = True
 
 
@@ -255,6 +257,7 @@ async def _transaction(
         yield tx
         if tx._deleted:
             await conn.execute("delete from coach.learner where id = %s", (learner.id,))
+            await conn.execute(_INSERT_EVENT, (None, now, ACCOUNT_DELETED, Jsonb({})))
             return
         if tx.nb is not None and (tx.nb is not loaded or stored_map_version != content.map_version):
             await conn.execute(

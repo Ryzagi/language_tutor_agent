@@ -1,5 +1,6 @@
 """What PostHog is told of an event, and nothing else: its kind, its time, the properties ``PROPERTIES`` lists for its
-kind, and a few facts about the learner under his random ``analytics_id``.
+kind, and a few facts about the learner under his random ``analytics_id``. An event of the server, of a kind in
+``SERVER_EVENTS``, is sent under the one id ``SERVER`` and makes no person.
 
 The list is the only way out. A new event kind is sent without properties, and a new property not at all, until it is
 listed here. Never list another learner's id, a serial, an exercise or run id, an invite code, a word, anything typed,
@@ -16,14 +17,21 @@ from uuid import UUID
 from coach.content.model import INTERESTS
 from coach.engine.levels import Level
 from coach.render import texts
-from coach.store.forward import Waiting
+from coach.store import forward
+from coach.store.forward import Person, Waiting
+
+# The kinds sent though their event has no learner: the list stands beside the queries that keep to it.
+SERVER_EVENTS = forward.SERVER_EVENTS
+SERVER = "server"  # the distinct_id of every event without a learner
 
 PROPERTIES: Mapping[str, tuple[str, ...]] = MappingProxyType(
     {
+        "account_deleted": (),  # nobody's: nothing could be told of him
         "answer": ("outcome", "level", "theme_id", "kind", "purpose"),
-        "ask": ("on_topic", "state"),
+        "ask": ("on_topic", "state", "seconds", "tokens"),
         "blocked": ("by",),
         "day_completed": ("day",),
+        "delivered": ("what",),
         "focus_started": ("family",),
         "friend_added": ("invited",),  # not friend_id
         "friend_nudges": ("on",),
@@ -44,7 +52,8 @@ PROPERTIES: Mapping[str, tuple[str, ...]] = MappingProxyType(
         "placement_finished": ("kind", "level", "answers", "declared"),  # not run_id
         "report": ("result",),  # not the exercise nor its serial
         "returned": ("days",),
-        "signup": (),  # not his Telegram client's language code
+        "server_error": ("logger", "func", "line", "type"),
+        "signup": ("via",),  # not his Telegram client's language code
         "tap": ("b",),
         "theme_passed": ("theme_id", "by_test_out"),
         "too_easy": (),
@@ -65,13 +74,20 @@ def event(row: Waiting, themes: frozenset[str]) -> dict[str, Any]:
     """The event as Capture v1 takes it (https://posthog.com/docs/api/capture-v1). Its time is sent as it is and PostHog
     is told not to correct it by the clock of the request: events count as the same one only on the same UTC date.
     ``themes`` are the ids a ``theme_id`` may be."""
+    about: dict[str, Any] = {"$geoip_disable": True}
+    options = {"disable_skew_correction": True}
+    if row.person is None:  # said twice: the option is Capture v1's own, and the property is what it replaces
+        about["$process_person_profile"] = False
+        options["process_person_profile"] = False
+    else:
+        about["$set"] = _person(row.person)
     return {
         "event": row.kind,
         "uuid": str(event_uuid(row.id, row.at)),
-        "distinct_id": str(row.analytics_id),
+        "distinct_id": SERVER if row.person is None else str(row.person.analytics_id),
         "timestamp": rfc3339(row.at),
-        "options": {"disable_skew_correction": True},
-        "properties": {**_properties(row.kind, row.data, themes), "$geoip_disable": True, "$set": _person(row)},
+        "options": options,
+        "properties": {**_properties(row.kind, row.data, themes), **about},
     }
 
 
@@ -101,13 +117,14 @@ def _plain(value: Any) -> bool:
     return value is None or (isinstance(value, int) and abs(value) <= _MOST)  # a bool is an int
 
 
-def _person(row: Waiting) -> dict[str, Any]:
+def _person(row: Person) -> dict[str, Any]:
     """What PostHog keeps on the person: the only facts about him that leave the database."""
     person: dict[str, Any] = {
         "interface_language": texts.lang(row.language_code),
         "explanation_language": row.explain_lang,
         "interests": [interest for interest in INTERESTS if interest in row.interests],  # the built-in ones alone
         "own_topic": row.own_topic,
+        "internal": row.internal,  # the founder, whom his charts leave out
     }
     if row.level is not None:
         person["level"] = Level(row.level).label

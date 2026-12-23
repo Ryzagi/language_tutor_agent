@@ -70,7 +70,22 @@ select claimed.id, claimed.learner_id, claimed.kind, claimed.payload, claimed.se
  order by claimed.priority, claimed.due_at, claimed.id
 """
 _DROP_CLAIMED = "update coach.outbox set sent_at = %(now)s, last_error = 'dropped' where id = any(%(ids)s)"
-_DONE = "update coach.outbox set sent_at = %s where id = %s"
+# The row closed and its learner's event in one statement: one event for a row, however often it is closed. His row is
+# locked first, as the event's foreign key would do last: a deletion of his data, which goes from his row to the outbox,
+# then waits for this or is waited for, and the two never meet in a deadlock. (The count makes the update read ``who``.)
+_DONE = """
+with who as materialized (
+  select l.id from coach.learner l
+   where l.id = (select learner_id from coach.outbox where id = %(id)s)
+     for key share
+), closed as (
+  update coach.outbox set sent_at = %(now)s
+   where id = %(id)s and sent_at is null and (select count(*) from who) > 0
+  returning learner_id, kind
+)
+insert into coach.event (learner_id, at, kind, data)
+select learner_id, %(now)s, 'delivered', jsonb_build_object('what', kind) from closed
+"""
 _FAILED = "update coach.outbox set last_error = %s where id = %s"
 _PENDING = (
     "select exists (select 1 from coach.outbox where learner_id = %s and serial = %s and sent_at is null) as pending"
@@ -123,9 +138,9 @@ async def claim(pool: Pool, now: datetime, limit: int = 25) -> list[OutboxRow]:
 
 
 async def done(pool: Pool, row_id: int, now: datetime) -> None:
-    """Close the row as sent."""
+    """Close the row as sent, with the ``delivered`` event of its learner; a row closed already changes nothing."""
     async with pool.connection() as conn:
-        await conn.execute(_DONE, (now, row_id))
+        await conn.execute(_DONE, {"now": now, "id": row_id})
 
 
 async def failed(pool: Pool, row_id: int, error: str) -> None:

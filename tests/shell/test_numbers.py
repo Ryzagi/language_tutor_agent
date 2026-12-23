@@ -18,6 +18,7 @@ from coach.render import texts_en, texts_ru
 from coach.settings import Settings
 from coach.store.forward import Forwarded
 from coach.store.numbers import (
+    Errors,
     ExerciseLine,
     Numbers,
     Pair,
@@ -284,6 +285,37 @@ async def test_posthogs_numbers_are_read_only_when_it_is_on(pool, content):
     assert on.events == {} and on.answers == Pair() and on.tapped == ()  # the answers' events count for nothing
 
 
+async def test_the_errors_of_the_week(pool, content):
+    learner = await make_learner(pool, content)
+    for logger, at, more in (
+        *[("aiogram.dispatcher", NOW - DAY, {})] * 3,
+        ("aiogram.dispatcher", NOW - DAY, {"skipped": 40}),
+        *[("b", NOW - 7 * DAY, {})] * 2,
+        *[("a", NOW - SEC, {})] * 2,
+        ("last", NOW - DAY, {}),
+        ("b", NOW - 7 * DAY - SEC, {"skipped": 9}),
+        ("b", NOW, {}),
+    ):
+        await event(pool, None, at, "server_error", logger=logger, func="f", line=1, type="none", **more)
+    await event(pool, None, NOW - DAY, "account_deleted")
+    await event(pool, learner.id, NOW - DAY, "too_hard")
+    await event(pool, None, NOW - DAY, "founder_report", week="2026-W51")
+    n = await read(pool, NOW, posthog=True)
+    assert n.errors == Errors(9, (("aiogram.dispatcher", 4), ("a", 2), ("b", 2), ("last", 1)), 40)
+    assert n.forwarded.waiting == 13  # every error, the deletion and the learner's event, and not the founder's marker
+    assert "Errors: 9 (aiogram.dispatcher 4, a 2, b 2), not recorded: 40" in render.report(n).split("\n")
+
+
+def test_the_errors_line():
+    line = lambda errors: next(
+        each for each in render.report(replace(FULL, errors=errors)).split("\n") if each.startswith("Errors")
+    )
+    assert line(Errors()) == "Errors: 0"
+    two = (("aiogram.dispatcher", 11), ("coach.store.outbox", 3))
+    assert line(Errors(14, two)) == "Errors: 14 (aiogram.dispatcher 11, coach.store.outbox 3)"
+    assert line(Errors(1, (("<b>" + "x" * 90, 1),))) == "Errors: 1 (&lt;b&gt;" + "x" * 37 + " 1)"
+
+
 # The message
 
 FULL = Numbers(
@@ -359,6 +391,7 @@ def test_the_message_stays_under_the_limit_with_large_numbers():
         events=dict.fromkeys(("friend_added", "weekly_note", "ask", "words_review"), pair),
         tapped=tuple(Tapped(label, pair) for label in sorted(LABELS)),
         spend=(Spend("a-long-name", Decimal(big), Decimal(big)),) * 20,
+        errors=Errors(big, tuple(("&" * 99, big) for _ in range(5)), big),
         forwarded=Forwarded(big, big, big),
     )
     text = render.report(numbers)
@@ -379,7 +412,8 @@ def test_a_full_message_of_a_busy_week_keeps_every_exercise_with_its_sentence():
     text = render.report(numbers)
     assert len(text) <= render.LIMIT
     assert text.count(line.sentence[:60] + "…") == 15
-    busy = replace(numbers, tapped=tapped(30), forwarded=Forwarded(12345, 9876, 321))
+    errors = Errors(61, (("coach.bot.handlers", 20), ("aiogram.dispatcher", 20), ("coach.worker.posthog", 9)))
+    busy = replace(numbers, tapped=tapped(30), forwarded=Forwarded(12345, 9876, 321), errors=errors)
     text = render.report(busy)  # all of it fits: the full lists, the buttons and PostHog's line
     assert len(text) <= render.LIMIT
     assert text.count(line.sentence[:60] + "…") == 15 and len(buttons_section(text)) == 14

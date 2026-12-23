@@ -841,3 +841,20 @@ async def test_a_column_the_code_does_not_know_on_every_table_changes_nothing_th
     assert await harness.drain() == 1
     await answer_right(harness)
     assert [answered for _, _, answered in await served(harness.pool)] == [True, True]
+
+
+@pytest.mark.parametrize(
+    "text, via",
+    [
+        ("/start", "direct"),
+        ("/start ref_anya0001", "invite"),
+        ("/start ref_nobody01", "link"),  # a code nobody holds
+        ("/start summer_campaign", "link"),
+    ],
+)
+async def test_the_signup_says_how_he_came_and_nothing_of_the_link_or_the_inviter(harness, text, via):
+    await make_learner(harness.pool, harness.content, tg_user_id=UID + 1, invite_code="anya0001")
+    await harness.say(UID, text)
+    assert await events(harness.pool, "signup") == [{"language_code": "ru", "via": via}]
+    await harness.say(UID, "/start summer_campaign")  # no second signup
+    assert len(await events(harness.pool, "signup")) == 1

@@ -244,17 +244,17 @@ class Desk:
             log.warning("question %s failed: %s", question.id, reply)
             if isinstance(reply, BudgetReached):
                 return Outcome(None, None, Usage(), called=False)
-            return Outcome(None, None, reply.usage or Usage())
+            return _outcome(None, None, reply.usage or Usage())
         if isinstance(reply, Exception):
             log.error("question %s failed: %s", question.id, type(reply).__name__)
             return Outcome(None, None, Usage())
         answer = reply.parsed.answer.strip()
         if not reply.parsed.on_topic:
-            return Outcome(False, None, reply.usage)
+            return _outcome(False, None, reply.usage)
         if not answer:
             log.warning("question %s failed: an empty answer", question.id)
-            return Outcome(None, None, reply.usage)
-        return Outcome(True, answer, reply.usage)
+            return _outcome(None, None, reply.usage)
+        return _outcome(True, answer, reply.usage)
 
     async def _typing_while(self, bot: Bot, chat_id: int, work: Coroutine[Any, Any, Outcome]) -> Outcome:
         """``work``'s result, with Telegram showing him that the bot is typing meanwhile."""
@@ -271,6 +271,11 @@ class Desk:
         finally:
             shown.cancel()
             await asyncio.gather(shown, return_exceptions=True)
+
+
+def _outcome(on_topic: bool | None, answer: str | None, usage: Usage) -> Outcome:
+    """How a call that was made ended; one counted as ``UNKNOWN`` has no known cost."""
+    return Outcome(on_topic, answer, usage, billed=usage is not UNKNOWN)
 
 
 def desk_off(settings: Settings) -> str | None:

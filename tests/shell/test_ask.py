@@ -180,7 +180,9 @@ async def test_the_tap_asks_for_the_question_and_the_answer_replies_to_it(harnes
     [row] = await asks(harness.pool)
     assert (row["state"], row["on_topic"], row["question"], row["answer"]) == ("answered", True, QUESTION, YES.answer)
     assert (row["input_tokens"], row["output_tokens"]) == (900, 300)
-    assert await events(harness.pool) == [{"serial": serial, "on_topic": True, "state": "answered"}]
+    assert await events(harness.pool) == [
+        {"serial": serial, "on_topic": True, "state": "answered", "seconds": 0, "tokens": 1200}
+    ]
     [spend] = await rows(
         harness.pool, "select run, step, model, input_tokens, output_tokens, cost_usd from coach.ai_spend"
     )
@@ -382,11 +384,27 @@ async def test_a_failure_is_told_and_not_counted(harness, caplog, error, charged
     message_id, serial = await answered(harness)
     last = await put(harness, message_id, serial)
     assert last.text == texts_ru.ASK_FAILED and last.buttons[0] == Ask(k="ask", s=serial).pack()
-    assert await events(harness.pool) == [{"serial": serial, "on_topic": None, "state": "failed"}]
+    known = 0 if charged is None else None if charged is UNKNOWN else charged.input_tokens + charged.output_tokens
+    assert await events(harness.pool) == [
+        {"serial": serial, "on_topic": None, "state": "failed", "seconds": 0, "tokens": known}
+    ]
     spend = await rows(harness.pool, "select input_tokens, output_tokens from coach.ai_spend")
     assert [Usage(r["input_tokens"], r["output_tokens"]) for r in spend] == ([] if charged is None else [charged])
     assert "quotes him" not in caplog.text and QUESTION not in caplog.text
     assert (await put(harness, message_id, serial)).text == texts_ru.ASK_ANSWER.format(answer=YES.answer)
+
+
+async def test_the_event_has_the_seconds_until_the_answer_was_ready_and_the_tokens(harness):
+    ai = open_for(harness, YES, ai=GatedAi(USAGE, "gpt-5.4-mini"))
+    message_id, serial = await answered(harness)
+    await tap_ask(harness, message_id, serial)
+    await harness.say(UID, QUESTION)
+    await ai.asked.wait()
+    harness.clock.advance(timedelta(seconds=7, milliseconds=900))
+    ai.gate.set()
+    await harness.deps.ask.join()
+    [event] = await events(harness.pool)
+    assert (event["seconds"], event["tokens"]) == (7, 1200)
 
 
 async def test_a_timeout_is_not_counted_for_him_and_is_charged_in_full(harness):

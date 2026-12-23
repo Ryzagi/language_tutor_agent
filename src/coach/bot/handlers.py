@@ -247,7 +247,7 @@ def build_router(deps: "Deps") -> Router:
             async with learner_tx(deps.pool, deps.contents, user.id, now, create=new) as created:
                 if created is not None:
                     learner_id = created.learner.id
-                    outs = await onboarding.start(created, now, new=True)
+                    outs = await onboarding.start(created, now, new=True, payload=payload)
                     outs = await friends.signed_up(created, now, user.first_name, payload) + outs  # its line first
             if created is None:  # full: the count is taken inside the sign-up, so two strangers cannot share a place
                 full = Screen(texts.of(user.language_code).REPLY_BETA_FULL)

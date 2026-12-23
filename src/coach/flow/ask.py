@@ -57,12 +57,14 @@ class Question:
 @dataclass(frozen=True)
 class Outcome:
     """How the call ended. ``on_topic`` None: it failed. ``answer`` is the AI's text, only when it is on topic.
-    ``called`` False: the shared limit refused the call, so none was made."""
+    ``called`` False: the shared limit refused the call, so none was made. ``billed`` False: nobody will tell what the
+    call cost, and ``usage`` is only what it is counted as."""
 
     on_topic: bool | None
     answer: str | None
     usage: Usage
     called: bool = True
+    billed: bool = True
 
 
 def _texts(tx: LearnerTx) -> ModuleType:
@@ -146,13 +148,21 @@ async def typed(
 
 
 async def settle(tx: LearnerTx, limits: Limits, question: Question, outcome: Outcome) -> Send:
-    """Record how the question ended and tell him, as a reply to it. One for which no call was made leaves no row."""
+    """Record how the question ended and tell him, as a reply to it. One for which no call was made leaves no row.
+    ``tx`` was opened at the moment the answer was ready."""
     state = asks.FAILED if outcome.on_topic is None else asks.ANSWERED
     if outcome.called:
         await asks.settle(tx, question.id, state, on_topic=outcome.on_topic, answer=outcome.answer, usage=outcome.usage)
     else:
         await asks.drop(tx, question.id)
-    tx.event("ask", serial=question.serial, on_topic=outcome.on_topic, state=state)
+    tx.event(
+        "ask",
+        serial=question.serial,
+        on_topic=outcome.on_topic,
+        state=state,
+        seconds=max(0, int((tx.now - question.at).total_seconds())) if outcome.called else None,
+        tokens=outcome.usage.input_tokens + outcome.usage.output_tokens if outcome.called and outcome.billed else None,
+    )
     t = _texts(tx)
     day = question.day if tx.nb is None else tx.nb.day
     again = await asks.used(tx, day) < limits.per_day and await _too_many_failures(tx, day) is None

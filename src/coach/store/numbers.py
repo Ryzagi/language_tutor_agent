@@ -14,6 +14,7 @@ from typing import Any
 from coach.store import forward
 from coach.store.db import Conn, Pool
 from coach.store.forward import Forwarded
+from coach.store.server_errors import SERVER_ERROR
 from coach.store.taps import TAP
 from coach.store.topics import CUSTOM
 
@@ -198,6 +199,15 @@ where at >= %(before)s and at < %(now)s
 group by 1
 order by week desc, before desc, part
 """
+# Every logger with an error in the week, and the errors that were too many to be recorded one by one.
+_ERRORS = """
+select data ->> 'logger' as logger, count(*) as errors,
+  coalesce(sum((data ->> 'skipped')::bigint), 0)::bigint as skipped
+from coach.event
+where kind = %(server_error)s and learner_id is null and at >= %(week)s and at < %(now)s
+group by 1
+order by errors desc, logger
+"""
 _CLAIM = """
 insert into coach.event (learner_id, at, kind, data)
 select null, %(now)s, 'founder_report', jsonb_build_object('week', %(week)s::text)
@@ -265,6 +275,15 @@ class Spend:
 
 
 @dataclass(frozen=True)
+class Errors:
+    """The errors the two processes recorded in the week."""
+
+    total: int = 0
+    loggers: tuple[tuple[str, int], ...] = ()  # every logger with its errors, the most first
+    skipped: int = 0  # not recorded, for being too many or because the database failed
+
+
+@dataclass(frozen=True)
 class Numbers:
     now: datetime  # the end of the week
     learners: int = 0  # everyone who signed up and did not delete his data
@@ -295,6 +314,7 @@ class Numbers:
     events: Mapping[str, Pair] = field(default_factory=dict)  # by kind, of ``COUNTED_EVENTS``; a missing one is 0
     tapped: tuple[Tapped, ...] = ()  # every button and command tapped in either week, the week's most tapped first
     spend: tuple[Spend, ...] = ()
+    errors: Errors = Errors()
     forwarded: Forwarded | None = None  # None: forwarding to PostHog is off
 
 
@@ -310,6 +330,7 @@ async def read(pool: Pool, now: datetime, *, posthog: bool = False) -> Numbers:
         "most": MOST_LISTED,
         "kinds": list(COUNTED_EVENTS),
         "tap": TAP,
+        "server_error": SERVER_ERROR,
     }
     async with pool.connection() as conn, conn.transaction():
         await conn.execute(_READ_ONLY)
@@ -327,6 +348,7 @@ async def read(pool: Pool, now: datetime, *, posthog: bool = False) -> Numbers:
         events = await _rows(conn, _EVENTS, params)
         tapped = await _rows(conn, _TAPS, params)
         spend = await _rows(conn, _SPEND, params)
+        errors = await _rows(conn, _ERRORS, params)
         forwarded = await forward.counts(conn, now, WEEK) if posthog else None
 
     def both(rows: Mapping[bool, Mapping[str, Any]], column: str) -> Pair:
@@ -364,6 +386,11 @@ async def read(pool: Pool, now: datetime, *, posthog: bool = False) -> Numbers:
         events={row["kind"]: _pair(row) for row in events},
         tapped=tuple(Tapped(row["label"], _pair(row)) for row in tapped),
         spend=tuple(Spend(row["part"], row["week"], row["before"]) for row in spend),
+        errors=Errors(
+            total=sum(row["errors"] for row in errors),
+            loggers=tuple((row["logger"], row["errors"]) for row in errors),
+            skipped=sum(row["skipped"] for row in errors),
+        ),
         forwarded=forwarded,
     )
 

@@ -40,6 +40,7 @@ from coach.settings import Settings, SettingsError, read_env_file
 from coach.store import outbox
 from coach.store.content import ContentCache
 from coach.store.db import open_pool
+from coach.store.server_errors import ServerErrors
 
 log = logging.getLogger(__name__)
 
@@ -57,6 +58,8 @@ UPDATES_SHUTDOWN_ASK_SECONDS = 2  # the same while learners' questions are on, w
 POLLING_END_SECONDS = 0.75  # and for the polling itself to end beyond that
 DRAIN_SHUTDOWN_SECONDS = 0.5
 POOL_SHUTDOWN_SECONDS = 0.5
+# The last errors are written while the bot's session closes, within its 0.25 seconds, so this adds nothing to the total.
+ERRORS_SHUTDOWN_SECONDS = 0.25
 
 
 class _Webhook(NamedTuple):
@@ -83,7 +86,9 @@ def create_app(
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         pool = await open_pool(settings.database_url)
         bot = Bot(settings.bot_token, session=session, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+        errors = ServerErrors(pool)  # the errors logged become events (coach.store.server_errors)
         try:
+            errors.start()
             deps = Deps(
                 pool=pool,
                 contents=ContentCache(),
@@ -154,7 +159,9 @@ def create_app(
                 app.state.drain_task.cancel()
                 await asyncio.wait({app.state.drain_task}, timeout=DRAIN_SHUTDOWN_SECONDS)
         finally:
+            errors_stop = asyncio.create_task(errors.stop(ERRORS_SHUTDOWN_SECONDS))
             await bot.session.close()  # a webhook stays set (§20)
+            await errors_stop
             await pool.close(timeout=POOL_SHUTDOWN_SECONDS)
 
     app = FastAPI(lifespan=lifespan)

@@ -21,7 +21,7 @@ from coach.content.model import GAMES, INTERESTS
 from coach.engine.levels import Level
 from coach.engine.notebook import Notebook, ThemeState
 from coach.engine.session import new_notebook, set_questions
-from coach.flow import daily, days
+from coach.flow import daily, days, friends
 from coach.flow import placement as placement_flow
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import texts
@@ -133,13 +133,14 @@ def _paces(t: ModuleType) -> list[str]:
     return [t.PACE_1, t.PACE_3, t.PACE_5, t.PACE_10]
 
 
-async def start(tx: LearnerTx, now: datetime, *, new: bool) -> list[Out]:
-    """For a ``new`` learner the greeting, logged as his signup; otherwise, for /start, /today or a Next or Later
+async def start(tx: LearnerTx, now: datetime, *, new: bool, payload: str | None = None) -> list[Out]:
+    """For a ``new`` learner the greeting, logged as his signup with the way he came, which the ``payload`` of his
+    /start tells (``friends.came_by``); otherwise, for /start, /today or a Next or Later
     during the setup, his current step again. A placement under way gets its resume menu, and once he is done he gets
     his open question again, or the next one."""
     step = tx.learner.onboarding_step
     if new:
-        tx.event("signup", language_code=tx.learner.language_code)
+        tx.event("signup", language_code=tx.learner.language_code, via=await friends.came_by(tx, payload))
     if step != "done":
         tx.update(onboarding_at=now)
     if step == "placement":

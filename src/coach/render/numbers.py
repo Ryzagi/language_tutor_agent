@@ -13,6 +13,7 @@ from coach.store.numbers import (
     NEXT_DAY_JUDGED,
     WEEK,
     WEEK_LATER_JUDGED,
+    Errors,
     ExerciseLine,
     Numbers,
     Pair,
@@ -32,6 +33,7 @@ _SIZES: tuple[tuple[int, int, int], ...] = (
     *((0, most, 5) for most in (3, 1, 0)),
     (0, 0, 0),
 )
+_MOST_LOGGERS, _LOGGER_WIDTH = 3, 40  # the loggers named beside the errors, and the characters shown of one
 _MOST_PARTS = 5  # the parts of the AI's cost named, and the languages; the smaller ones are summed as "other"
 _STEPS = (  # each onboarding step in its order, with what it asks
     ("language", "Language"),
@@ -120,6 +122,7 @@ def _message(n: Numbers, width: int, most: int, buttons: int) -> str:
             f"Weekly notes: {_both(n.events.get('weekly_note', Pair()))}",
             f"Coach questions tried: {_both(n.events.get('ask', Pair()))}",
             f"Word reviews: {_both(n.events.get('words_review', Pair()))}",
+            _errors(n.errors),
             _posthog(n.forwarded),
             *_spend(n.spend),
         ],
@@ -205,6 +208,15 @@ def _wanted(n: Numbers) -> list[str]:
         for want in n.wanted[:_MOST_PARTS]
     ]
     return ["Taps on a language coming soon: " + "; ".join(shown)]
+
+
+def _errors(errors: Errors) -> str:
+    most = ", ".join(
+        f"{html.escape(name[:_LOGGER_WIDTH], quote=False)} {count}" for name, count in errors.loggers[:_MOST_LOGGERS]
+    )
+    named = f" ({most})" if most else ""
+    skipped = f", not recorded: {errors.skipped}" if errors.skipped else ""
+    return f"Errors: {errors.total}{named}{skipped}"
 
 
 def _posthog(forwarded: Forwarded | None) -> str:

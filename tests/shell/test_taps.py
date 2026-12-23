@@ -322,7 +322,7 @@ async def test_deleting_his_data_removes_his_taps_and_no_one_elses(harness):
     assert await count(harness.pool, "learner") == 1
     assert await events(harness.pool) == [{"b": "cmd.menu"}, {"b": "old"}]
     await harness.tap(UID, "zz:1", message_id=3)  # a stranger again
-    assert await count(harness.pool, "event") == 2
+    assert await count(harness.pool, "event") == 3  # with the account_deleted of nobody
 
 
 # The report's index

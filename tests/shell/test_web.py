@@ -415,6 +415,7 @@ def test_the_whole_shutdown_fits_docker_s_ten_seconds(monkeypatch, settings, ask
     pauses = 0.1 + 0.25  # uvicorn's before it waits, and aiogram's when the session closes
     total = requests + polling + desk + pauses + web_app.DRAIN_SHUTDOWN_SECONDS + web_app.POOL_SHUTDOWN_SECONDS
     assert total <= 8.75
+    assert web_app.ERRORS_SHUTDOWN_SECONDS <= 0.25  # within aiogram's pause, beside which it runs
 
 
 @pytest.mark.parametrize("ask_tokens, updates", [(0, 5), (100_000, 2)])

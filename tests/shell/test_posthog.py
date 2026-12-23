@@ -4,6 +4,7 @@ import ast
 import asyncio
 import json
 import re
+from collections import Counter
 from datetime import UTC, datetime, time, timedelta
 from pathlib import Path
 from uuid import UUID
@@ -140,6 +141,7 @@ async def test_the_request_is_exactly_the_documented_one(pool, content, fake, se
             "explanation_language": "ru",
             "interests": ["general", "tech"],
             "own_topic": True,
+            "internal": False,
             "level": "B1",
             "questions_per_day": 3,
         },
@@ -209,7 +211,13 @@ async def test_a_learner_without_a_notebook_is_sent_without_a_level(pool, conten
     await sender.run(T0)
     assert fake.batch()[0]["properties"] == {
         "$geoip_disable": True,
-        "$set": {"interface_language": "ru", "explanation_language": "ru", "interests": [], "own_topic": False},
+        "$set": {
+            "interface_language": "ru",
+            "explanation_language": "ru",
+            "interests": [],
+            "own_topic": False,
+            "internal": False,
+        },
     }
 
 
@@ -296,6 +304,7 @@ WITHHELD = {  # recorded, and kept in the database on purpose
     ("placement_finished", "run_id"),
     ("report", "exercise_id"),
     ("report", "serial"),
+    ("server_error", "skipped"),
     ("signup", "language_code"),
 }
 NEVER = re.compile(r"(^|_)(id|ids|serial|code|name|chat|zone|time|text|topic|gloss|question|option|word)$")
@@ -317,13 +326,15 @@ def recorded() -> set[tuple[str, str | None]]:
 
 
 def test_every_kind_and_every_property_the_code_records_is_decided():
-    # Three statements write events in SQL instead: "blocked" with "by", a tap on an old button, the founder's marker,
-    # which has no learner. A new one has to be looked at here.
+    # Five statements write events in SQL instead: "blocked" with "by", "delivered" with "what", a tap on an old
+    # button, and without a learner the founder's marker and "server_error". A new one has to be looked at here.
     raw = sorted(
         path.name for path in SRC.rglob("*.py") if "insert into coach.event" in path.read_text(encoding="utf-8")
     )
-    assert raw == ["learners.py", "numbers.py", "sender.py", "taps.py"]  # learners.py: the writer behind tx.event
-    found = recorded() | {("blocked", "by")}
+    # learners.py: the writer behind tx.event, and "account_deleted", which has no data
+    assert raw == ["learners.py", "numbers.py", "outbox.py", "sender.py", "server_errors.py", "taps.py"]
+    found = recorded() | {("blocked", "by"), ("delivered", None), ("delivered", "what"), ("account_deleted", None)}
+    found |= {("server_error", key) for key in (None, "logger", "func", "line", "type", "skipped")}
     assert {kind for kind, _ in found} == set(PROPERTIES)
     listed = {(kind, name) for kind, names in PROPERTIES.items() for name in names}
     assert {(kind, key) for kind, key in found if key is not None} == listed | WITHHELD
@@ -398,6 +409,105 @@ async def test_marking_waits_for_no_one_who_holds_an_event(pool, content, fake, 
         await conn.execute("select id from coach.event where id = %s for update", (held,))
         await asyncio.wait_for(forward.mark(pool, [held, free], T0), 10)
     assert await waiting(pool) == [held]
+
+
+# The events of the server, and the founder
+
+
+async def test_a_server_event_goes_without_a_person_and_an_unlisted_one_never(pool, content, fake, sender, clock):
+    learner = await make_learner(pool, content)
+    ids = [
+        await add(pool, None, "server_error", logger="a.b", func="run", line=7, type="ValueError", skipped=3, text="x"),
+        await add(pool, learner.id),
+        await add(pool, None, "account_deleted"),
+    ]
+    await add(pool, None, "founder_report", week="2026-W50")
+    await add(pool, None, "tap", b="next")  # a learner's kind, but nobody's
+    await sender.run(clock())
+    first, his, third = fake.batch()
+    assert first == {
+        "event": "server_error",
+        "uuid": str(event_uuid(ids[0], T0)),
+        "distinct_id": "server",
+        "timestamp": "2026-12-07T06:00:00.000000Z",
+        "options": {"disable_skew_correction": True, "process_person_profile": False},
+        "properties": {
+            "logger": "a.b",
+            "func": "run",
+            "line": 7,
+            "type": "ValueError",
+            "$geoip_disable": True,
+            "$process_person_profile": False,
+        },
+    }
+    assert his["distinct_id"] == str(learner.analytics_id) and "$set" in his["properties"]
+    assert third["event"] == "account_deleted"
+    assert third["properties"] == {"$geoip_disable": True, "$process_person_profile": False}
+    await sender.run(clock())
+    assert len(fake.requests) == 1
+    rows = await fetch(pool, "select kind from coach.event where forwarded_at is null order by id")
+    assert [row["kind"] for row in rows] == ["founder_report", "tap"]
+    async with pool.connection() as conn:
+        assert (await forward.counts(conn, T0 + SEC, 7 * DAY)).waiting == 0
+
+
+@pytest.mark.parametrize("server_first", [True, False])
+async def test_neither_kind_holds_back_the_other(pool, content, fake, sender, server_first):
+    learner = await make_learner(pool, content)
+    for who in (None, learner.id) if server_first else (learner.id, None):
+        async with pool.connection() as conn:
+            await conn.execute(
+                "insert into coach.event (learner_id, at, kind) select %s, %s, 'server_error'"
+                " from generate_series(1, 700)",
+                (who, T0),
+            )
+    await sender.run(T0)
+    sent = Counter(each["distinct_id"] == "server" for n in range(5) for each in fake.batch(n))
+    assert sent == {server_first: 700, not server_first: 300}
+    await sender.run(T0)
+    assert await fetch(pool, "select id from coach.event where forwarded_at is null") == []
+
+
+async def test_a_failed_request_with_a_server_event_goes_again_under_the_same_uuid(pool, fake, sender, clock):
+    await add(pool, None, "account_deleted")
+    fake.answers = [httpx2.Response(503)]
+    await sender.run(clock())
+    clock.advance(MIN)
+    await sender.run(clock())
+    assert fake.batch(0) == fake.batch(1) and len(fake.requests) == 2
+
+
+async def test_what_posthog_does_with_server_events_makes_no_new_ones_for_ever(pool, content, fake, sender, caplog):
+    await add(pool, None, "server_error")
+    fake.answers = [{0: {"result": "drop", "details": "events_over_quota"}}]
+    await sender.run(T0)
+    assert [r.levelname for r in caplog.records if "PostHog dropped" in r.message] == ["WARNING"]
+    learner = await make_learner(pool, content)
+    await add(pool, learner.id)
+    fake.answers = [{0: {"result": "retry"}}]  # his event is stuck, and each try logs an error, a new event itself
+    await sender.run(T0)
+    await add(pool, None, "server_error")
+    for _ in range(3):
+        sender._clock.set(sender._not_before)
+        fake.answers = [{0: {"result": "retry"}}, {}]
+        await sender.run(sender._clock())
+        await add(pool, None, "server_error")
+    assert sender._failures == 4 and sender._not_before - sender._clock() == 8 * MIN
+
+
+@pytest.mark.parametrize("admin, internal", [(7315550002, [True, False]), (None, [False, False])])
+async def test_only_the_founders_own_account_is_internal(pool, content, fake, monkeypatch, admin, internal):
+    monkeypatch.setattr(posthog, "open_client", lambda: fake.http)
+    founder = await make_learner(pool, content, tg_user_id=7315550001, chat_id=7315550002)
+    other = await make_learner(pool, content, tg_user_id=7315550002, chat_id=7315550003)  # his user id is no match
+    for learner in (founder, other):
+        await add(pool, learner.id)
+    settings = Settings(
+        bot_token=TOKEN, database_url=pool.conninfo, posthog_key=KEY, posthog_host=HOST, admin_chat_id=admin
+    )
+    await posthog.forwarder(settings, pool, lambda: T0).run(T0)
+    assert [each["properties"]["$set"]["internal"] for each in fake.batch()] == internal
+    assert "731555" not in fake.requests[0].content.decode()
 
 
 # Failures
@@ -609,8 +719,9 @@ async def test_an_answer_is_one_event_and_the_help_and_the_deletion_keep_their_w
     assert (row["data"]["theme_id"], row["data"]["purpose"]) == (sent["theme_id"], sent["purpose"])
 
     await harness.tap(1001, Misc(k="del", v="yes").pack(), message_id=question.message_id)
-    for table in ("learner", "event"):  # the row with his analytics_id, and every event that waited
-        assert await fetch(harness.pool, f"select id from coach.{table}") == []
+    assert await fetch(harness.pool, "select id from coach.learner") == []  # the row with his analytics_id
+    left = await fetch(harness.pool, "select learner_id, kind, data from coach.event")  # none of those that waited
+    assert left == [{"learner_id": None, "kind": "account_deleted", "data": {}}]
     await harness.say(1001, "/start")
     (new,) = await fetch(harness.pool, "select analytics_id from coach.learner")
     assert new["analytics_id"] != learner.analytics_id
@@ -620,12 +731,14 @@ def test_the_help_and_the_deletion_say_what_posthog_gets_and_keeps():
     assert (
         "<i>Чтобы бот становился лучше, твои нажатия кнопок, ответы и настройки (уровень, интересы, языки) записываются"
         " в сервис аналитики PostHog под случайным номером: без имени, без аккаунта в Telegram и без того, что ты"
-        " пишешь.</i>\n\n"
+        " пишешь. Туда же записывается, какие сообщения бот тебе прислал (вопрос, напоминание или уведомление), но не их"
+        " текст.</i>\n\n"
     ) in texts_ru.HELP
     assert (
         "<i>To make the bot better, your button taps, answers and settings (level, interests, languages) are recorded in"
         " the analytics service PostHog under a random number: without your name, your Telegram account or anything you"
-        " type.</i>\n\n"
+        " type. The kinds of messages the bot sent you (a question, a reminder or a notice) are recorded there too, but"
+        " not their text.</i>\n\n"
     ) in texts_en.HELP
     assert texts_ru.DELETE_CONFIRM.endswith(
         "не указывают. Записи о нажатиях и ответах, которые уже ушли в сервис аналитики PostHog, останутся там под"
@@ -646,3 +759,11 @@ async def test_the_migrations_indexes(pool):
     defs = " ".join(row["indexdef"] for row in rows)
     assert "event_learner ON coach.event USING btree (learner_id)" in defs
     assert "WHERE ((forwarded_at IS NULL) AND (learner_id IS NOT NULL))" in defs
+    assert "WHERE ((forwarded_at IS NULL) AND (learner_id IS NULL))" in defs
+
+
+def test_the_server_events_migration_only_adds_an_index():
+    (path,) = (SRC.parents[1] / "supabase" / "migrations").glob("*_coach_server_events.sql")
+    assert path.name == "20261223102000_coach_server_events.sql"
+    lines = [line for line in path.read_text(encoding="utf-8").splitlines() if line and not line.startswith("--")]
+    assert [line.split()[0] for line in lines] == ["create", "revoke", "revoke"] and "create index" in lines[0]

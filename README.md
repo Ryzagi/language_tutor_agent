@@ -426,6 +426,13 @@ learner's event to PostHog after its ticks, those stored before it was set as we
 - **Deleting a learner** deletes the only link between his id in PostHog and him, and his events that still wait. Those
   already sent stay in PostHog, under an id that leads to nobody; a request with his events that is on its way at that
   moment (up to about 10 seconds) still arrives.
+- **Two kinds of event have no learner**, `account_deleted` (without any data) and `server_error`. They are sent under the
+  id `server` and make no person in PostHog.
+- **An error in the log is an event too**: `server_error`, from the web process and the worker, with the logger, the
+  function, the line and the exception's class, never the message. At most 20 a minute a process are recorded; the next
+  one says how many were `skipped`. The code is `src/coach/store/server_errors.py`.
+- **The founder's own account** has the person property `internal` set to true: it is the learner whose chat is
+  `COACH_ADMIN_CHAT_ID`, and the worker needs that variable for it.
 - **A failure waits and is tried again**, after a minute to an hour; learners notice nothing. The log says why.
 - **PostHog accepts a wrong token as if all were well** and stores nothing. So compare the founder's report, which says
   how many events were handed to PostHog and how many wait, with what PostHog shows. Events PostHog dropped, over the

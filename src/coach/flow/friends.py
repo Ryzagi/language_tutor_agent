@@ -165,6 +165,14 @@ def note_name(tx: LearnerTx, first_name: str | None) -> None:
         tx.update(name=name)
 
 
+async def came_by(tx: LearnerTx, payload: str | None) -> str:
+    """How a stranger came to the bot, by the ``payload`` of his /start: ``invite`` with another learner's invite code,
+    even one whose owner has no room for a friend, ``link`` with any other payload, ``direct`` with none."""
+    if not payload:
+        return "direct"
+    return "link" if await _owner(tx, payload) is None else "invite"
+
+
 async def signed_up(tx: LearnerTx, now: datetime, first_name: str | None, payload: str | None) -> list[Out]:
     """A stranger just signed up by /start with ``payload``: his name kept; with another learner's invite code he was
     invited by that learner, the two are friends at once, and the inviter gets one notice through the outbox. When the

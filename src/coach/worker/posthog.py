@@ -1,11 +1,16 @@
-"""The learners' events forwarded to PostHog Cloud, for the founder's charts: after each tick the worker sends the
-events that wait, in the order of their ids. The database stays the source of truth; what the copy holds is decided in
-``coach.worker.posthog_events``. Off without ``COACH_POSTHOG_KEY``: then nothing is built, read or sent.
+"""The learners' events, and a few of the server, forwarded to PostHog Cloud for the founder's charts: after each tick
+the worker sends the events that wait, in the order of their ids. The database stays the source of truth; what the copy
+holds is decided in ``coach.worker.posthog_events``. Off without ``COACH_POSTHOG_KEY``: then nothing is built, read or
+sent.
 
 An event is marked as sent only after PostHog took it, so none is lost; one sent twice, after an answer that never
 arrived, has the same uuid, name, person and time, and PostHog removes the duplicate in the end; until then its charts
 can count both copies. Nothing here holds a transaction or a lock while it waits for PostHog, and no failure reaches the
 worker's loop: the events wait and the next try comes later.
+
+An error logged here becomes an event of the server itself (``coach.store.server_errors``), sent from here in its turn.
+So that this never feeds itself, a server's event PostHog drops is a warning, not an error, and one it takes does not
+start the waits over from a minute.
 
 The request is Capture v1's, https://posthog.com/docs/api/capture-v1."""
 
@@ -54,6 +59,12 @@ class _Request:
     attempt: int = 0
 
 
+@dataclass(frozen=True)
+class _Taken:
+    events: int
+    learners: int  # those of them that are a learner's
+
+
 def open_client() -> httpx2.AsyncClient:
     """It follows no redirect, which could take the events and the token elsewhere, and retries nothing by itself."""
     return httpx2.AsyncClient(timeout=TIMEOUT_SECONDS)
@@ -65,7 +76,9 @@ def forwarder(settings: Settings, pool: Pool, clock: Callable[[], datetime]) -> 
         log.info("forwarding events to PostHog is off: COACH_POSTHOG_KEY is not set")
         return None
     log.info("forwarding events to PostHog is on, to %s", settings.posthog_host)
-    return Forwarder(pool, open_client(), settings.posthog_key, settings.posthog_host, clock)
+    return Forwarder(
+        pool, open_client(), settings.posthog_key, settings.posthog_host, clock, admin_chat_id=settings.admin_chat_id
+    )
 
 
 class Forwarder:
@@ -77,13 +90,15 @@ class Forwarder:
         host: str,
         clock: Callable[[], datetime],
         *,
+        admin_chat_id: int | None = None,
         jitter: Callable[[], float] = random.random,
         monotonic: Callable[[], float] = time.monotonic,
     ) -> None:
         self._pool, self._http, self._key, self._url = pool, http, key, host.rstrip("/") + PATH
         self._clock, self._jitter, self._monotonic = clock, jitter, monotonic
+        self._admin = admin_chat_id  # its learner is marked as internal
         self._open: list[_Request] = []
-        self._failures = 0  # in a row, without one event taken
+        self._failures = 0  # in a row, without one learner's event taken
         self._not_before: datetime | None = None
         self._themes: frozenset[str] | None = None  # the stored theme ids, read once in a run that sends something
 
@@ -102,11 +117,11 @@ class Forwarder:
 
     async def _send_waiting(self) -> None:
         left, until = PER_RUN, self._monotonic() + RUN_SECONDS
-        taken, again = 0, 0
+        learners, again = 0, 0  # the learners' events taken, and all those to be sent again
         for request in list(self._open):  # these first; new events still follow, so one refused for ever stops no other
             if len(request.ids) > left or self._monotonic() >= until:
                 break
-            rows = await store.still_waiting(self._pool, request.ids)
+            rows = await store.still_waiting(self._pool, request.ids, admin=self._admin)
             if not rows:
                 self._open.remove(request)
                 continue
@@ -114,10 +129,10 @@ class Forwarder:
             took = await self._send(request, rows)
             if took is None:
                 return
-            taken, again = taken + took, again + len(rows) - took
+            learners, again = learners + took.learners, again + len(rows) - took.events
         while left > 0 and self._monotonic() < until:
             held = [each for request in self._open for each in request.ids]
-            rows = await store.waiting(self._pool, min(PER_REQUEST, left), but=held)
+            rows = await store.waiting(self._pool, min(PER_REQUEST, left), but=held, admin=self._admin)
             if not rows:
                 break
             left -= len(rows)
@@ -126,17 +141,17 @@ class Forwarder:
             took = await self._send(request, rows)
             if took is None:
                 return
-            taken, again = taken + took, again + len(rows) - took
-            if took < len(rows):
+            learners, again = learners + took.learners, again + len(rows) - took.events
+            if took.events < len(rows):
                 break
-        if taken or not again:
+        if learners or not again:
             self._failures = 0
         if again:
             self._back_off(f"PostHog could not store {again} events yet")
         else:
             self._not_before = None
 
-    async def _send(self, request: _Request, rows: Sequence[Waiting]) -> int | None:
+    async def _send(self, request: _Request, rows: Sequence[Waiting]) -> _Taken | None:
         """Send ``rows`` and mark those PostHog is done with; how many they are, the others staying in ``request``.
         None when the whole request failed: nothing is marked and the next run is put off."""
         request.ids, request.attempt = [row.id for row in rows], request.attempt + 1
@@ -161,13 +176,18 @@ class Forwarder:
             self._back_off("status 200 without results")
             return None
         done: list[int] = []
+        learners = 0
         dropped: list[Any] = []
+        level = logging.WARNING  # of the line about dropped events: an error once a learner's is among them
         warned: list[Any] = []
         for row, sent in zip(rows, events, strict=True):
             answer = results.get(sent["uuid"])
             if not isinstance(answer, dict) or answer.get("result") == "retry":
                 continue
             done.append(row.id)  # "drop" too, which must not be sent again, and a result the documentation may add
+            learners += row.person is not None
+            if answer.get("result") == "drop" and row.person is not None:
+                level = logging.ERROR
             if answer.get("result") in ("drop", "warning"):
                 (dropped if answer["result"] == "drop" else warned).append(answer.get("details"))
         await store.mark(self._pool, done, self._clock())
@@ -175,10 +195,10 @@ class Forwarder:
         if not request.ids:
             self._open.remove(request)
         if dropped:
-            log.error("PostHog dropped %d of %d events: %s", len(dropped), len(rows), _tally(dropped))
+            log.log(level, "PostHog dropped %d of %d events: %s", len(dropped), len(rows), _tally(dropped))
         if warned:
             log.warning("PostHog warned about %d of %d events: %s", len(warned), len(rows), _tally(warned))
-        return len(done)
+        return _Taken(len(done), learners)
 
     async def _post(self, request: _Request, events: list[dict[str, Any]]) -> httpx2.Response:
         now = rfc3339(self._clock())

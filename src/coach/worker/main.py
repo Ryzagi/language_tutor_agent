@@ -18,6 +18,7 @@ from coach.pipeline.night import NightStarter, night_starter
 from coach.settings import Settings, read_env_file
 from coach.store.content import ContentCache
 from coach.store.db import Pool, open_pool
+from coach.store.server_errors import ServerErrors
 from coach.worker import numbers
 from coach.worker.posthog import Forwarder, forwarder
 from coach.worker.tick import tick
@@ -42,12 +43,15 @@ async def run(
     """Tick at ``clock()`` every ``TICK_EVERY_SECONDS``; after ``ticks`` ticks when given, else for ever. ``night``
     builds the night's starter from the settings, the pool and the clock, or gives None when the night is off; the
     starter is poked at ``clock()`` after every tick, and closed, with any night it is running, on the way out.
-    ``posthog`` likewise builds what forwards the events to PostHog, or gives None when that is off."""
+    ``posthog`` likewise builds what forwards the events to PostHog, or gives None when that is off. While the pool is
+    open, the errors logged are recorded as events (``coach.store.server_errors``)."""
     pool = await open_pool(settings.database_url)
+    errors = ServerErrors(pool)
     contents = ContentCache()
     starter: NightStarter | None = None
     events: Forwarder | None = None
     try:
+        errors.start()
         starter = night(settings, pool, clock)
         events = posthog(settings, pool, clock)
         done = 0
@@ -77,7 +81,10 @@ async def run(
                 if events is not None:
                     await events.aclose()
             finally:
-                await pool.close()
+                try:
+                    await errors.stop()
+                finally:
+                    await pool.close()
 
 
 if __name__ == "__main__":
