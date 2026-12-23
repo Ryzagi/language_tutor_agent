@@ -41,6 +41,7 @@ from coach.store import outbox
 from coach.store.content import ContentCache, load_content, replace_content
 from coach.store.db import Pool, open_pool
 from coach.store.learners import Learner, by_id_tx
+from coach.worker import posthog
 from coach.worker.tick import TickStats
 
 T0 = datetime(2026, 12, 7, 6, 0, tzinfo=UTC)  # 07:00 in Berlin
@@ -66,6 +67,21 @@ def no_real_night_client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Ite
     monkeypatch.setattr(night, "ENV_FILE", tmp_path / "absent" / ".env")
     yield
     assert not built, "a test built the real OpenAI client"
+
+
+@pytest.fixture(autouse=True)
+def no_real_posthog_client(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+    """The worker builds its HTTP client for PostHog through ``posthog.open_client``: in every shell test, building it
+    fails the test, whatever the settings say."""
+    built: list[str] = []
+
+    def no_real_client() -> Any:
+        built.append("open_client")
+        raise AssertionError("a test built the real client for PostHog")
+
+    monkeypatch.setattr(posthog, "open_client", no_real_client)
+    yield
+    assert not built, "a test built the real client for PostHog"
 
 
 def admin(cluster: devdb.Cluster, statement: str) -> None:

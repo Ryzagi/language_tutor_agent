@@ -465,7 +465,8 @@ def build_router(deps: "Deps") -> Router:
 
         async def on_numbers(message: Message, bot: Bot) -> None:
             """/numbers in the founder's own chat: his report, with no learner's row touched."""
-            numbers = await numbers_store.read(deps.pool, deps.clock())
+            posthog = deps.settings.posthog_key is not None
+            numbers = await numbers_store.read(deps.pool, deps.clock(), posthog=posthog)
             outs = [Send(Screen(numbers_render.report(numbers)))]
             await deps.sender.deliver(bot, message.chat.id, 0, outs)
 

@@ -285,6 +285,8 @@ HELP = (
     "This isn't a full English course: it's daily practice that helps grammar stick. "
     "Your level here is the bot's estimate for grammar and word usage, not a certificate.\n\n"
     "<i>The exercises were written with the help of AI and checked.</i>\n\n"
+    "<i>To make the bot better, button taps and answers are counted: without your name and without anything you type."
+    "</i>\n\n"
     "<blockquote expandable><b>How long a level takes</b>\n"
     "A level has 40 topics. If you answer every day, it takes about 3.5 years at 1 question a day, about 11 months "
     "at 3, about 6 months at 5 and about 3 months at 10. A real language level takes roughly 100 to 200 hours of "

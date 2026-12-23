@@ -116,6 +116,14 @@ def test_secrets_stay_out_of_the_repr():
     assert "sk-test-SECRET" not in text
 
 
+def test_posthog_is_off_by_default_and_its_key_stays_out_of_the_repr():
+    settings = Settings.from_env(GOOD)
+    assert (settings.posthog_key, settings.posthog_host) == (None, "https://eu.i.posthog.com")
+    set_ = Settings.from_env({**GOOD, "COACH_POSTHOG_KEY": "phc_TEST", "COACH_POSTHOG_HOST": "https://us.example"})
+    assert (set_.posthog_key, set_.posthog_host) == ("phc_TEST", "https://us.example")
+    assert "phc_TEST" not in repr(set_)
+
+
 def test_read_env_file(tmp_path: Path):
     path = tmp_path / "test.env"
     path.write_text(

@@ -44,6 +44,8 @@ The entry points read these variables through `Settings.from_env`:
 | `COACH_ASK_TOKENS` | The tokens all learners' questions to the coach may use together in one UTC day (a whole number). | No, default 0: questions to the coach are off |
 | `COACH_ASK_PER_DAY` | The questions one learner may ask in one of his days (a whole number). | No, default 3; 0: questions to the coach are off |
 | `COACH_AI_ASK_MODEL` | The OpenAI model that answers learners' questions. | No, default `gpt-5.4-mini` |
+| `COACH_POSTHOG_KEY` | The PostHog project token (it starts with `phc_`) the worker sends the learners' events with. | No. Without it nothing is sent to PostHog |
+| `COACH_POSTHOG_HOST` | PostHog's address for events: EU Cloud's, or `https://us.i.posthog.com` for a project in the US. | No, default `https://eu.i.posthog.com` |
 
 With both webhook variables set, the web process receives Telegram's updates by webhook; with neither, it takes them
 by long polling. One without the other stops it at start-up with an error naming the one missing.
@@ -411,3 +413,19 @@ OpenAI and replies. The code is `src/coach/bot/asking.py`, and what the AI is to
 - A question that got no answer does not count toward the learner's day, but after 3 of them he can ask no more until his
   next day. One the shared limit refused, so that no call was made, counts for nothing.
 - The request tells OpenAI not to store the question and the answer for later retrieval (`store` is false).
+
+## Product analytics in PostHog
+
+What learners do is stored as rows of `coach.event`. With `COACH_POSTHOG_KEY` set, the worker sends a copy of every
+learner's event to PostHog after its ticks, those stored before it was set as well. The code is
+`src/coach/worker/posthog.py`, and what is sent is decided in `src/coach/worker/posthog_events.py`.
+
+- **It names nobody.** A person in PostHog is `coach.learner.analytics_id`, a random id used for nothing else. An event
+  carries only the properties `PROPERTIES` lists for its kind: no Telegram id, no name, no other learner, nothing typed.
+  A new event or property has to be added to the list, and a test fails until it is decided.
+- **Deleting a learner** deletes the only link between his id in PostHog and him, and his events not yet sent. Those
+  already sent stay in PostHog, under an id that leads to nobody.
+- **A failure waits and is tried again**, after a minute to an hour; learners notice nothing. The log says why.
+- **PostHog accepts a wrong token as if all were well** and stores nothing. So compare the founder's report, which says
+  how many events were sent and how many wait, with what PostHog shows. Set the token for the web process as well (the
+  server's one `.env` does): `/numbers` reads it there.

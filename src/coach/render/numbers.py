@@ -6,6 +6,7 @@ from collections.abc import Sequence
 from datetime import datetime
 from decimal import Decimal
 
+from coach.store.forward import Forwarded
 from coach.store.numbers import (
     LOW_PERCENT,
     MIN_ANSWERS,
@@ -21,13 +22,15 @@ from coach.store.numbers import (
     Tapped,
 )
 
-LIMIT = 3500  # characters, tags and all
+LIMIT = 4000  # characters, tags and all; Telegram takes 4096
 _MOST_BUTTONS = 12
 # The characters shown of a sentence, the exercises shown of each list and the buttons listed, tried in turn until the
-# message fits: the buttons give way first, at None with their whole section.
-_SIZES: tuple[tuple[int, int, int | None], ...] = (
-    *((60, 5, buttons) for buttons in range(_MOST_BUTTONS, -1, -1)),
-    *((width, most, None) for width, most in ((60, 5), (50, 5), (40, 5), (20, 5), (0, 5), (0, 3), (0, 1), (0, 0))),
+# message fits: the sentences give way first, then buttons and then exercises. No section is ever left out whole.
+_SIZES: tuple[tuple[int, int, int], ...] = (
+    *((width, 5, _MOST_BUTTONS) for width in range(60, -1, -5)),
+    *((0, 5, buttons) for buttons in range(_MOST_BUTTONS - 1, 4, -1)),
+    *((0, most, 5) for most in (3, 1, 0)),
+    (0, 0, 0),
 )
 _MOST_PARTS = 5  # the parts of the AI's cost named, and the languages; the smaller ones are summed as "other"
 _STEPS = (  # each onboarding step in its order, with what it asks
@@ -51,8 +54,8 @@ _LEGEND = (
 
 
 def report(numbers: Numbers) -> str:
-    """The message, at most ``LIMIT`` characters: when it would be longer fewer buttons are listed, then
-    the exercises' sentences are cut shorter, and then fewer exercises are listed."""
+    """The message, at most ``LIMIT`` characters: when it would be longer the exercises' sentences are
+    cut shorter, then fewer buttons and then fewer exercises are listed."""
     text = ""
     for width, most, buttons in _SIZES:
         text = _message(numbers, width, most, buttons)
@@ -61,7 +64,7 @@ def report(numbers: Numbers) -> str:
     return text
 
 
-def _message(n: Numbers, width: int, most: int, buttons: int | None) -> str:
+def _message(n: Numbers, width: int, most: int, buttons: int) -> str:
     answers = n.answers
     sections = [
         [
@@ -98,7 +101,7 @@ def _message(n: Numbers, width: int, most: int, buttons: int | None) -> str:
             f"Learner-days with an answer: {_both(n.learner_days)}",
             f"Median answers on such a day: {_median(n.median)} ({_median(n.median_before)})",
         ],
-        [] if buttons is None else _buttons(n.tapped, buttons),
+        _buttons(n.tapped, buttons),
         [
             f"<b>Exercises to look at</b> (all time, from {MIN_ANSWERS} answers)",
             f"Under {LOW_PERCENT}% right:{_none(n.low)}",
@@ -117,10 +120,11 @@ def _message(n: Numbers, width: int, most: int, buttons: int | None) -> str:
             f"Weekly notes: {_both(n.events.get('weekly_note', Pair()))}",
             f"Coach questions tried: {_both(n.events.get('ask', Pair()))}",
             f"Word reviews: {_both(n.events.get('words_review', Pair()))}",
+            _posthog(n.forwarded),
             *_spend(n.spend),
         ],
     ]
-    return "\n\n".join("\n".join(lines) for lines in sections if lines)
+    return "\n\n".join("\n".join(lines) for lines in sections)
 
 
 def _date(at: datetime) -> str:
@@ -201,6 +205,13 @@ def _wanted(n: Numbers) -> list[str]:
         for want in n.wanted[:_MOST_PARTS]
     ]
     return ["Taps on a language coming soon: " + "; ".join(shown)]
+
+
+def _posthog(forwarded: Forwarded | None) -> str:
+    if forwarded is None:
+        return "Events sent to PostHog: off"
+    sent = _both(Pair(forwarded.week, forwarded.before))
+    return f"Events sent to PostHog: {sent}, waiting now: {forwarded.waiting}"
 
 
 def _spend(spend: Sequence[Spend]) -> list[str]:

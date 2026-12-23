@@ -12,6 +12,7 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from datetime import datetime, time
 from typing import Any
+from uuid import UUID
 
 from psycopg import sql
 from psycopg.types.json import Jsonb
@@ -96,6 +97,7 @@ class Learner:  # one field per column of coach.learner, in column order
     friend_nudges: bool  # a friend's finished day may nudge him; he can turn it off on the friends screen
     weekly_note_at: datetime | None  # when his last weekly note was queued
     weekly_note: bool  # he gets the weekly note; he can turn it off in his profile
+    analytics_id: UUID  # random, his name in PostHog (coach.worker.posthog) and used for nothing else
 
 
 # His row by the columns his fields name, never by a star: psycopg prepares a query on a connection after a few runs,

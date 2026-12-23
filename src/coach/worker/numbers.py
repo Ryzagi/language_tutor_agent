@@ -33,7 +33,8 @@ async def weekly(pool: Pool, settings: Settings, now: datetime) -> bool:
     try:
         if not await store.claim_week(pool, utc.strftime("%G-W%V"), now):
             return False
-        await _send(settings, settings.admin_chat_id, render.report(await store.read(pool, now)))
+        numbers = await store.read(pool, now, posthog=settings.posthog_key is not None)
+        await _send(settings, settings.admin_chat_id, render.report(numbers))
     except Exception:
         log.exception("the founder's weekly report failed")
         return False

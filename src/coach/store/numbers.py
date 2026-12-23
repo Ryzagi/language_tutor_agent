@@ -11,7 +11,9 @@ from datetime import datetime, timedelta
 from decimal import Decimal
 from typing import Any
 
+from coach.store import forward
 from coach.store.db import Conn, Pool
+from coach.store.forward import Forwarded
 from coach.store.taps import TAP
 from coach.store.topics import CUSTOM
 
@@ -293,10 +295,11 @@ class Numbers:
     events: Mapping[str, Pair] = field(default_factory=dict)  # by kind, of ``COUNTED_EVENTS``; a missing one is 0
     tapped: tuple[Tapped, ...] = ()  # every button and command tapped in either week, the week's most tapped first
     spend: tuple[Spend, ...] = ()
+    forwarded: Forwarded | None = None  # None: forwarding to PostHog is off
 
 
-async def read(pool: Pool, now: datetime) -> Numbers:
-    """The numbers of the week that ends at ``now``."""
+async def read(pool: Pool, now: datetime, *, posthog: bool = False) -> Numbers:
+    """The numbers of the week that ends at ``now``; those of PostHog are read only when ``posthog``."""
     params: dict[str, Any] = {
         "now": now,
         "week": now - WEEK,
@@ -324,6 +327,7 @@ async def read(pool: Pool, now: datetime) -> Numbers:
         events = await _rows(conn, _EVENTS, params)
         tapped = await _rows(conn, _TAPS, params)
         spend = await _rows(conn, _SPEND, params)
+        forwarded = await forward.counts(conn, now, WEEK) if posthog else None
 
     def both(rows: Mapping[bool, Mapping[str, Any]], column: str) -> Pair:
         return Pair(*(rows[this][column] if this in rows else 0 for this in (True, False)))
@@ -360,6 +364,7 @@ async def read(pool: Pool, now: datetime) -> Numbers:
         events={row["kind"]: _pair(row) for row in events},
         tapped=tuple(Tapped(row["label"], _pair(row)) for row in tapped),
         spend=tuple(Spend(row["part"], row["week"], row["before"]) for row in spend),
+        forwarded=forwarded,
     )
 
 

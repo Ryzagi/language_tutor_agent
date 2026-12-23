@@ -282,6 +282,14 @@ async def answer(
     ):
         counter_before, counter_after = progress_of(nb, ex.theme_id).counter, progress_of(new, ex.theme_id).counter
     await stock.mark_answered(tx, serial, chosen, outcome, late, counter_before, counter_after)
+    tx.event(  # for the founder's analytics: no serial, no option and no text (coach.worker.posthog_events)
+        "answer",
+        outcome=outcome.value,
+        level=nb.level.label,
+        theme_id=ex.theme_id,
+        kind=ex.kind.value,
+        purpose=sent.purpose.value,
+    )
     await auto_hide(tx, sent.exercise.id)  # §14 Quality bar: 3 of the first 5 strong answers wrong
     if first:  # §19: first-answer accuracy per theme; "I don't know" counts as not right
         await learners.note_first_answer(tx, ex.theme_id, outcome is Outcome.RIGHT)

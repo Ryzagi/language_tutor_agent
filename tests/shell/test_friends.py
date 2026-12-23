@@ -50,6 +50,7 @@ MONDAY, TUESDAY = datetime(2026, 12, 7, 12, 0, tzinfo=UTC), datetime(2026, 12, 8
 WED_MORNING = datetime(2026, 12, 9, 8, 0, tzinfo=UTC)
 MINUTE = timedelta(minutes=1)
 FRIENDS_MIGRATION = "20261210100000_coach_friends.sql"
+POSTHOG_MIGRATION = "20261223101000_coach_posthog.sql"  # gives each learner a random id, which rewrites his row
 NEW_COLUMNS = {
     "name": None,
     "invite_code": None,
@@ -1877,7 +1878,9 @@ def before_friends(pg_template: devdb.Cluster, tmp_path: Path) -> Iterator[str]:
     admin(pg_template, f"drop database {name} with (force)")
 
 
-def test_the_migration_keeps_every_learner_and_every_queued_message_as_they_were_and_rewrites_no_row(before_friends):
+def test_the_migration_keeps_every_learner_and_every_queued_message_as_they_were_and_rewrites_no_row(
+    before_friends, tmp_path
+):
     files = "select pg_relation_filenode('coach.learner') as learner, pg_relation_filenode('coach.outbox') as outbox"
     with psycopg.connect(before_friends, row_factory=dict_row) as conn:
         conn.execute(
@@ -1901,15 +1904,25 @@ def test_the_migration_keeps_every_learner_and_every_queued_message_as_they_were
         queued_before = conn.execute("select * from coach.outbox order by id").fetchall()
         files_before = conn.execute(files).fetchone()
     later = sorted(path.name for path in MIGRATIONS.glob("*.sql") if path.name > FRIENDS_MIGRATION)
-    assert devdb.apply_migrations(before_friends, MIGRATIONS) == [FRIENDS_MIGRATION, *later]
+    others = tmp_path / "others"
+    others.mkdir()
+    for path in MIGRATIONS.glob("*.sql"):
+        if path.name != POSTHOG_MIGRATION:
+            (others / path.name).write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
+    applied = devdb.apply_migrations(before_friends, others)
+    with psycopg.connect(before_friends, row_factory=dict_row) as conn:
+        files_after = conn.execute(files).fetchone()
+    applied += devdb.apply_migrations(before_friends, MIGRATIONS)
+    assert sorted(applied) == [FRIENDS_MIGRATION, *later]
     with psycopg.connect(before_friends, row_factory=dict_row) as conn:
         after = conn.execute("select * from coach.learner order by id").fetchall()
         queued_after = conn.execute("select * from coach.outbox order by id").fetchall()
-        files_after = conn.execute(files).fetchone()
         friend_rows = conn.execute("select count(*) as n from coach.friend").fetchone()
         removed_rows = conn.execute("select count(*) as n from coach.friend_removed").fetchone()
         events = conn.execute("select count(*) as n from coach.event").fetchone()
     assert files_after == files_before  # neither table was rewritten
+    ids = [row.pop("analytics_id") for row in after]
+    assert len(set(ids)) == 2 and None not in ids  # each learner his own
     assert after == [{**row, **NEW_COLUMNS} for row in before]
     assert [row["friend_nudges"] for row in after] == [True, True]  # every learner there already gets friends' nudges
     assert len(queued_after) == 2 and queued_after == [{**row, "about_learner": None} for row in queued_before]

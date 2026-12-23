@@ -16,6 +16,7 @@ DEFAULT_BETA_LIMIT = 200
 DEFAULT_AI_MODEL = "gpt-5.4"
 DEFAULT_ASK_MODEL = "gpt-5.4-mini"
 DEFAULT_ASK_PER_DAY = 3
+DEFAULT_POSTHOG_HOST = "https://eu.i.posthog.com"
 
 
 class SettingsError(ValueError):
@@ -43,6 +44,9 @@ class Settings:
     ask_tokens: int = 0
     ask_per_day: int = DEFAULT_ASK_PER_DAY
     ai_ask_model: str = DEFAULT_ASK_MODEL
+    # The learners' events forwarded to PostHog (coach.worker.posthog): the project token, None for off, and the host.
+    posthog_key: str | None = field(default=None, repr=False)
+    posthog_host: str = DEFAULT_POSTHOG_HOST
 
     @classmethod
     def from_env(cls, env: Mapping[str, str]) -> "Settings":
@@ -66,6 +70,8 @@ class Settings:
             ask_tokens=_count(env, "COACH_ASK_TOKENS", off=_ASK_OFF),
             ask_per_day=_count(env, "COACH_ASK_PER_DAY", default=DEFAULT_ASK_PER_DAY, off=_ASK_OFF),
             ai_ask_model=_optional(env, "COACH_AI_ASK_MODEL") or DEFAULT_ASK_MODEL,
+            posthog_key=_optional(env, "COACH_POSTHOG_KEY"),
+            posthog_host=_optional(env, "COACH_POSTHOG_HOST") or DEFAULT_POSTHOG_HOST,
         )
 
 

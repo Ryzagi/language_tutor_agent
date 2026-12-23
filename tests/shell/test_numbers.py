@@ -16,6 +16,7 @@ from coach.engine.session import new_notebook, set_paused
 from coach.render import numbers as render
 from coach.render import texts_en, texts_ru
 from coach.settings import Settings
+from coach.store.forward import Forwarded
 from coach.store.numbers import (
     ExerciseLine,
     Numbers,
@@ -266,6 +267,23 @@ async def test_reading_waits_for_no_learners_transaction(pool, content):
         assert (await read(pool, NOW)).learners == 1
 
 
+async def test_posthogs_numbers_are_read_only_when_it_is_on(pool, content):
+    learner = await make_learner(pool, content)
+    for forwarded in (NOW - SEC, NOW - 7 * DAY, NOW - 7 * DAY - SEC, NOW - 15 * DAY, None):
+        await event(pool, learner.id, NOW - 20 * DAY, "answer", outcome="right")
+        await execute(
+            pool,
+            "update coach.event set forwarded_at = %s where id = (select max(id) from coach.event)",
+            (forwarded,),
+        )
+    await event(pool, None, NOW - DAY, "founder_report", week="2026-W51")  # never sent, so it does not wait
+    off, on = await read(pool, NOW), await read(pool, NOW, posthog=True)
+    assert off.forwarded is None and "Events sent to PostHog: off" in render.report(off)
+    assert on.forwarded == Forwarded(2, 1, 1)
+    assert "Events sent to PostHog: 2 (1), waiting now: 1" in render.report(on)
+    assert on.events == {} and on.answers == Pair() and on.tapped == ()  # the answers' events count for nothing
+
+
 # The message
 
 FULL = Numbers(
@@ -341,9 +359,11 @@ def test_the_message_stays_under_the_limit_with_large_numbers():
         events=dict.fromkeys(("friend_added", "weekly_note", "ask", "words_review"), pair),
         tapped=tuple(Tapped(label, pair) for label in sorted(LABELS)),
         spend=(Spend("a-long-name", Decimal(big), Decimal(big)),) * 20,
+        forwarded=Forwarded(big, big, big),
     )
     text = render.report(numbers)
     assert len(text) <= render.LIMIT
+    assert "<b>Buttons</b>" in text and "Events sent to PostHog" in text
     assert_telegram_html(text)
 
 
@@ -359,22 +379,29 @@ def test_a_full_message_of_a_busy_week_keeps_every_exercise_with_its_sentence():
     text = render.report(numbers)
     assert len(text) <= render.LIMIT
     assert text.count(line.sentence[:60] + "…") == 15
-    busy = replace(numbers, tapped=tapped(30))  # the buttons give way before any exercise or sentence does
-    text = render.report(busy)
+    busy = replace(numbers, tapped=tapped(30), forwarded=Forwarded(12345, 9876, 321))
+    text = render.report(busy)  # all of it fits: the full lists, the buttons and PostHog's line
     assert len(text) <= render.LIMIT
-    assert text.count(line.sentence[:60] + "…") == 15
-    assert "<b>Buttons</b>" not in text  # not even its totals fit here
-    text = render.report(replace(busy, reported=busy.reported[:4]))
-    assert len(text) <= render.LIMIT and text.count(line.sentence[:60] + "…") == 14
-    assert 2 < len(buttons_section(text)) < 14
-    assert buttons_section(render._message(busy, 60, 5, 0)) == [
-        "<b>Buttons</b> (no room to list them)",
-        "Different ones: 30 (30), taps in all: 3465 (30)",
-    ]
-    text = render.report(replace(busy, reported=busy.reported[:3]))
-    assert len(text) <= render.LIMIT and text.count(line.sentence[:60] + "…") == 13
-    assert 2 < len(buttons_section(text)) < 14
-    assert buttons_section(text)[-1] == "Different ones: 30 (30), taps in all: 3465 (30)"
+    assert text.count(line.sentence[:60] + "…") == 15 and len(buttons_section(text)) == 14
+    longer = replace(line, theme_id="c1-a-theme-with-a-much-longer-name-than-most")
+    busier = replace(
+        busy,
+        low=(longer,) * 5,
+        misleading=(longer,) * 5,
+        reported=(replace(busy.reported[0], theme_id=longer.theme_id),) * 5,
+    )
+    text = render.report(busier)  # the sentences give way first: every exercise and every button stay
+    assert len(text) <= render.LIMIT
+    assert text.count(f"• #{line.id} ") == text.count(line.sentence[:20]) == 15
+    assert line.sentence[:60] not in text
+    assert buttons_section(text)[0] == "<b>Buttons</b> (top 12)" and len(buttons_section(text)) == 14
+    assert "Events sent to PostHog: 12345 (9876), waiting now: 321" in text.split("\n")
+
+
+@pytest.mark.parametrize("size", render._SIZES)
+def test_every_size_of_the_message_keeps_every_section(size):
+    text = render._message(replace(FULL, tapped=tapped(30), forwarded=Forwarded(1, 0, 2)), *size)
+    assert text.count("<b>") == 8 and "<b>Buttons</b>" in text and "Events sent to PostHog: 1 (0), waiting" in text
 
 
 def tapped(count):

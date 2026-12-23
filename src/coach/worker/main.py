@@ -2,7 +2,8 @@
 drains. A tick that failed is logged and the next one runs as usual. After each tick the night's writing is poked
 (``coach.pipeline.night``): from 00:10 UTC it writes, once a night, exercises for the learners' own topics, beside the
 ticks, which it never stops; it is off unless its settings turn it on. On Mondays the founder's report goes out
-(``coach.worker.numbers``), when his chat is set.
+(``coach.worker.numbers``), when his chat is set. Last, the events that wait go to PostHog
+(``coach.worker.posthog``), when its key is set.
 
 Run with ``PYTHONPATH=src python -m coach.worker.main``; the settings come from the environment over ``.env``."""
 
@@ -18,6 +19,7 @@ from coach.settings import Settings, read_env_file
 from coach.store.content import ContentCache
 from coach.store.db import Pool, open_pool
 from coach.worker import numbers
+from coach.worker.posthog import Forwarder, forwarder
 from coach.worker.tick import tick
 
 log = logging.getLogger(__name__)
@@ -25,6 +27,7 @@ log = logging.getLogger(__name__)
 TICK_EVERY_SECONDS = 20
 
 NightFactory = Callable[[Settings, Pool, Callable[[], datetime]], NightStarter | None]
+ForwarderFactory = Callable[[Settings, Pool, Callable[[], datetime]], Forwarder | None]
 
 
 async def run(
@@ -34,15 +37,19 @@ async def run(
     sleep: Callable[[float], Awaitable[None]],
     ticks: int | None = None,
     night: NightFactory = night_starter,
+    posthog: ForwarderFactory = forwarder,
 ) -> None:
     """Tick at ``clock()`` every ``TICK_EVERY_SECONDS``; after ``ticks`` ticks when given, else for ever. ``night``
     builds the night's starter from the settings, the pool and the clock, or gives None when the night is off; the
-    starter is poked at ``clock()`` after every tick, and closed, with any night it is running, on the way out."""
+    starter is poked at ``clock()`` after every tick, and closed, with any night it is running, on the way out.
+    ``posthog`` likewise builds what forwards the events to PostHog, or gives None when that is off."""
     pool = await open_pool(settings.database_url)
     contents = ContentCache()
     starter: NightStarter | None = None
+    events: Forwarder | None = None
     try:
         starter = night(settings, pool, clock)
+        events = posthog(settings, pool, clock)
         done = 0
         while True:
             now = clock()
@@ -55,6 +62,8 @@ async def run(
             await numbers.weekly(pool, settings, now)
             if starter is not None:
                 starter.poke(clock())
+            if events is not None:
+                await events.run(clock())
             done += 1
             if ticks is not None and done >= ticks:
                 return
@@ -64,7 +73,11 @@ async def run(
             if starter is not None:
                 await starter.aclose()
         finally:
-            await pool.close()
+            try:
+                if events is not None:
+                    await events.aclose()
+            finally:
+                await pool.close()
 
 
 if __name__ == "__main__":
