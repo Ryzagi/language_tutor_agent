@@ -10,6 +10,7 @@ from psycopg.types.json import Jsonb
 
 import coach.worker.numbers as worker
 from coach.bot.app import build_dispatcher
+from coach.bot.taps import LABELS
 from coach.engine.levels import Level
 from coach.engine.session import new_notebook, set_paused
 from coach.render import numbers as render
@@ -22,6 +23,7 @@ from coach.store.numbers import (
     ReportedLine,
     Share,
     Spend,
+    Tapped,
     Wanted,
     claim_week,
     read,
@@ -238,6 +240,25 @@ async def test_the_reports_and_the_other_signals(pool, content):
     assert "Word reviews: 0 (0)" in text and "AI cost: $0.25 ($1.00)" in text and "• ask: under $0.01 ($0.00)" in text
 
 
+async def test_the_buttons_of_the_two_weeks_and_no_tap_among_the_other_events(pool, content):
+    a, b = [await make_learner(pool, content, tg_user_id=n) for n in (1, 2)]
+    edge = NOW - 7 * DAY
+    for learner, at, label in (
+        (a, NOW - DAY, "next"),
+        (b, edge, "next"),  # the week's first instant
+        (a, edge - SEC, "next"),
+        (a, NOW - DAY, "menu.plan"),
+        (a, edge - DAY, "rule"),  # only in the week before
+        (a, edge - 7 * DAY - SEC, "next"),  # before both weeks
+        (a, NOW, "next"),  # not before now
+    ):
+        await event(pool, learner.id, at, "tap", b=label)
+    await event(pool, a.id, NOW - DAY, "ask")
+    n = await read(pool, NOW)
+    assert n.tapped == (Tapped("next", Pair(2, 1)), Tapped("menu.plan", Pair(1, 0)), Tapped("rule", Pair(0, 1)))
+    assert n.events == {"ask": Pair(1, 0)} and n.wanted == () and n.steps == {}
+
+
 async def test_reading_waits_for_no_learners_transaction(pool, content):
     learner = await make_learner(pool, content)
     async with pool.connection() as conn, conn.transaction():
@@ -318,6 +339,7 @@ def test_the_message_stays_under_the_limit_with_large_numbers():
         reported=(ReportedLine(big, line.theme_id, line.sentence, True, pair),) * 5,
         wanted=(Wanted("de", pair, big),) * 8,
         events=dict.fromkeys(("friend_added", "weekly_note", "ask", "words_review"), pair),
+        tapped=tuple(Tapped(label, pair) for label in sorted(LABELS)),
         spend=(Spend("a-long-name", Decimal(big), Decimal(big)),) * 20,
     )
     text = render.report(numbers)
@@ -337,6 +359,52 @@ def test_a_full_message_of_a_busy_week_keeps_every_exercise_with_its_sentence():
     text = render.report(numbers)
     assert len(text) <= render.LIMIT
     assert text.count(line.sentence[:60] + "…") == 15
+    busy = replace(numbers, tapped=tapped(30))  # the buttons give way before any exercise or sentence does
+    text = render.report(busy)
+    assert len(text) <= render.LIMIT
+    assert text.count(line.sentence[:60] + "…") == 15
+    assert "<b>Buttons</b>" not in text  # not even its totals fit here
+    text = render.report(replace(busy, reported=busy.reported[:4]))
+    assert len(text) <= render.LIMIT and text.count(line.sentence[:60] + "…") == 14
+    assert 2 < len(buttons_section(text)) < 14
+    assert buttons_section(render._message(busy, 60, 5, 0)) == [
+        "<b>Buttons</b> (no room to list them)",
+        "Different ones: 30 (30), taps in all: 3465 (30)",
+    ]
+    text = render.report(replace(busy, reported=busy.reported[:3]))
+    assert len(text) <= render.LIMIT and text.count(line.sentence[:60] + "…") == 13
+    assert 2 < len(buttons_section(text)) < 14
+    assert buttons_section(text)[-1] == "Different ones: 30 (30), taps in all: 3465 (30)"
+
+
+def tapped(count):
+    names = sorted(LABELS)[:count]
+    return tuple(Tapped(name, Pair(100 + count - i, 1)) for i, name in enumerate(names))
+
+
+def buttons_section(text):
+    (section,) = [part.split("\n") for part in text.split("\n\n") if part.startswith("<b>Buttons</b>")]
+    return section
+
+
+def test_the_buttons_with_no_taps_with_a_few_and_with_many():
+    nothing = ["<b>Buttons</b>", "Different ones: 0 (0), taps in all: 0 (0)"]
+    assert buttons_section(render.report(FULL)) == nothing
+    last_week = replace(FULL, tapped=(Tapped("next", Pair(0, 4)),))
+    assert buttons_section(render.report(last_week)) == ["<b>Buttons</b>", "Different ones: 0 (1), taps in all: 0 (4)"]
+    few = replace(
+        FULL, tapped=(Tapped("next", Pair(9, 4)), Tapped("menu.plan", Pair(2, 0)), Tapped("rule", Pair(0, 1)))
+    )
+    assert buttons_section(render.report(few)) == [
+        "<b>Buttons</b> (top 2)",
+        "• next: 9 (4)",
+        "• menu.plan: 2 (0)",
+        "Different ones: 2 (2), taps in all: 11 (5)",
+    ]
+    many = buttons_section(render.report(replace(FULL, tapped=tapped(30))))
+    assert many[0] == "<b>Buttons</b> (top 12)"
+    assert many[1:-1] == [f"• {each.label}: {each.taps.week} (1)" for each in tapped(30)[:12]]
+    assert many[-1] == "Different ones: 30 (30), taps in all: 3465 (30)"
 
 
 # /numbers

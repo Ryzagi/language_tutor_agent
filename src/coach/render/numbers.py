@@ -18,11 +18,17 @@ from coach.store.numbers import (
     ReportedLine,
     Share,
     Spend,
+    Tapped,
 )
 
 LIMIT = 3500  # characters, tags and all
-# The characters shown of a sentence and the exercises shown of each list, tried in turn until the message fits.
-_SIZES = ((60, 5), (50, 5), (40, 5), (20, 5), (0, 5), (0, 3), (0, 1), (0, 0))
+_MOST_BUTTONS = 12
+# The characters shown of a sentence, the exercises shown of each list and the buttons listed, tried in turn until the
+# message fits: the buttons give way first, at None with their whole section.
+_SIZES: tuple[tuple[int, int, int | None], ...] = (
+    *((60, 5, buttons) for buttons in range(_MOST_BUTTONS, -1, -1)),
+    *((width, most, None) for width, most in ((60, 5), (50, 5), (40, 5), (20, 5), (0, 5), (0, 3), (0, 1), (0, 0))),
+)
 _MOST_PARTS = 5  # the parts of the AI's cost named, and the languages; the smaller ones are summed as "other"
 _STEPS = (  # each onboarding step in its order, with what it asks
     ("language", "Language"),
@@ -45,17 +51,17 @@ _LEGEND = (
 
 
 def report(numbers: Numbers) -> str:
-    """The message, at most ``LIMIT`` characters: when it would be longer the exercises' sentences are cut
-    shorter, and then fewer exercises are listed."""
+    """The message, at most ``LIMIT`` characters: when it would be longer fewer buttons are listed, then
+    the exercises' sentences are cut shorter, and then fewer exercises are listed."""
     text = ""
-    for width, most in _SIZES:
-        text = _message(numbers, width, most)
+    for width, most, buttons in _SIZES:
+        text = _message(numbers, width, most, buttons)
         if len(text) <= LIMIT:
             break
     return text
 
 
-def _message(n: Numbers, width: int, most: int) -> str:
+def _message(n: Numbers, width: int, most: int, buttons: int | None) -> str:
     answers = n.answers
     sections = [
         [
@@ -92,6 +98,7 @@ def _message(n: Numbers, width: int, most: int) -> str:
             f"Learner-days with an answer: {_both(n.learner_days)}",
             f"Median answers on such a day: {_median(n.median)} ({_median(n.median_before)})",
         ],
+        [] if buttons is None else _buttons(n.tapped, buttons),
         [
             f"<b>Exercises to look at</b> (all time, from {MIN_ANSWERS} answers)",
             f"Under {LOW_PERCENT}% right:{_none(n.low)}",
@@ -113,7 +120,7 @@ def _message(n: Numbers, width: int, most: int) -> str:
             *_spend(n.spend),
         ],
     ]
-    return "\n\n".join("\n".join(lines) for lines in sections)
+    return "\n\n".join("\n".join(lines) for lines in sections if lines)
 
 
 def _date(at: datetime) -> str:
@@ -168,6 +175,22 @@ def _exercise(line: ExerciseLine, width: int) -> str:
 
 def _reported(line: ReportedLine, width: int) -> str:
     return f"{_name(line)}, reports {_both(line.reports)}{_sentence(line.sentence, width)}"
+
+
+def _buttons(tapped: Sequence[Tapped], most: int) -> list[str]:
+    """The week's most tapped buttons and commands, at most ``most``, then how many different ones and taps in all."""
+    listed = [each for each in tapped if each.taps.week]
+    shown = listed[:most]
+    title = ""
+    if listed:
+        title = f" (top {len(shown)})" if shown else " (no room to list them)"
+    different = Pair(len(listed), sum(1 for each in tapped if each.taps.before))
+    total = Pair(sum(each.taps.week for each in tapped), sum(each.taps.before for each in tapped))
+    return [
+        f"<b>Buttons</b>{title}",
+        *(f"• {html.escape(each.label, quote=False)}: {_both(each.taps)}" for each in shown),
+        f"Different ones: {_both(different)}, taps in all: {_both(total)}",
+    ]
 
 
 def _wanted(n: Numbers) -> list[str]:

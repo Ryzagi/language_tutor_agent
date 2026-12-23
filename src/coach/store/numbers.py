@@ -12,6 +12,7 @@ from decimal import Decimal
 from typing import Any
 
 from coach.store.db import Conn, Pool
+from coach.store.taps import TAP
 from coach.store.topics import CUSTOM
 
 WEEK = timedelta(days=7)
@@ -177,6 +178,15 @@ from coach.event
 where kind = any(%(kinds)s::text[]) and at >= %(before)s and at < %(now)s
 group by kind
 """
+_TAPS = """
+select data ->> 'b' as label,
+  count(*) filter (where at >= %(week)s) as week,
+  count(*) filter (where at < %(week)s) as before
+from coach.event
+where kind = %(tap)s and at >= %(before)s and at < %(now)s
+group by 1
+order by week desc, before desc, label
+"""
 _SPEND = """
 select split_part(run, '-', 1) as part,
   coalesce(sum(cost_usd) filter (where at >= %(week)s), 0) as week,
@@ -240,6 +250,12 @@ class Wanted:
 
 
 @dataclass(frozen=True)
+class Tapped:
+    label: str  # one of ``coach.bot.taps.LABELS``
+    taps: Pair
+
+
+@dataclass(frozen=True)
 class Spend:
     part: str  # the run's name before its first "-"
     week: Decimal
@@ -275,6 +291,7 @@ class Numbers:
     reported: tuple[ReportedLine, ...] = ()
     wanted: tuple[Wanted, ...] = ()
     events: Mapping[str, Pair] = field(default_factory=dict)  # by kind, of ``COUNTED_EVENTS``; a missing one is 0
+    tapped: tuple[Tapped, ...] = ()  # every button and command tapped in either week, the week's most tapped first
     spend: tuple[Spend, ...] = ()
 
 
@@ -289,6 +306,7 @@ async def read(pool: Pool, now: datetime) -> Numbers:
         "low": LOW_PERCENT,
         "most": MOST_LISTED,
         "kinds": list(COUNTED_EVENTS),
+        "tap": TAP,
     }
     async with pool.connection() as conn, conn.transaction():
         await conn.execute(_READ_ONLY)
@@ -304,6 +322,7 @@ async def read(pool: Pool, now: datetime) -> Numbers:
         reported = await _rows(conn, _REPORTED, params)
         wanted = await _rows(conn, _WANTED, params)
         events = await _rows(conn, _EVENTS, params)
+        tapped = await _rows(conn, _TAPS, params)
         spend = await _rows(conn, _SPEND, params)
 
     def both(rows: Mapping[bool, Mapping[str, Any]], column: str) -> Pair:
@@ -339,6 +358,7 @@ async def read(pool: Pool, now: datetime) -> Numbers:
         ),
         wanted=tuple(Wanted(row["lang"], _pair(row), row["ever"]) for row in wanted),
         events={row["kind"]: _pair(row) for row in events},
+        tapped=tuple(Tapped(row["label"], _pair(row)) for row in tapped),
         spend=tuple(Spend(row["part"], row["week"], row["before"]) for row in spend),
     )
 

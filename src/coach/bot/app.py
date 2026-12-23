@@ -18,7 +18,7 @@ from coach.render import texts, texts_en, texts_ru
 from coach.settings import Settings
 from coach.store.content import ContentCache
 from coach.store.db import Pool
-from coach.store.learners import stored_language_code
+from coach.store.taps import note_old
 
 ALLOWED_UPDATES = ["message", "callback_query", "my_chat_member"]  # what Telegram sends, by webhook or long polling
 
@@ -55,7 +55,7 @@ def build_dispatcher(deps: Deps) -> Dispatcher:
 
     async def on_old_button(query: CallbackQuery, bot: Bot) -> None:
         user = query.from_user
-        code = await stored_language_code(deps.pool, user.id, stranger=user.language_code)
+        code = await note_old(deps.pool, user.id, deps.clock(), stranger=user.language_code)
         old = [Toast(texts.of(code).TOAST_OLD_BUTTON)]
         await deps.sender.deliver(bot, query.from_user.id, 0, old, callback_query_id=query.id)
 

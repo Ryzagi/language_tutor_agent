@@ -17,6 +17,7 @@ from aiogram.exceptions import TelegramAPIError
 from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import CallbackQuery, ChatMemberUpdated, Message
 
+from coach.bot import taps
 from coach.flow import account, ask, controls, daily, friends, onboarding, placement, profile, reports, screens, words
 from coach.flow.out import Out, Screen, Send, Toast
 from coach.render import numbers as numbers_render
@@ -65,6 +66,7 @@ async def _tap(deps: "Deps", bot: Bot, query: CallbackQuery, flow: Flow) -> None
                 outs: list[Out] = [Toast(texts.of(query.from_user.language_code).TOAST_PRESS_START)]
                 chat_id, learner_id = query.from_user.id, 0
             else:
+                taps.note_button(tx, query.data)
                 if tx.learner.onboarding_step == "done" and tx.learner.waiting_for is not None:
                     tx.update(waiting_for=None)  # any tap of his ends the wait for his topic; its own tap asks again
                 outs = await daily.enter(tx, now) + await flow(tx, now)
@@ -88,6 +90,7 @@ async def _say(
             outs: list[Out] = [Toast(texts.of(user.language_code).REPLY_PRESS_START)]
             chat_id, learner_id = message.chat.id, 0
         else:
+            taps.note_message(tx, message)
             outs = await daily.enter(tx, now) + await flow(tx, now)
             chat_id, learner_id = tx.learner.chat_id, tx.learner.id
     if committed is not None:
@@ -234,6 +237,7 @@ def build_router(deps: "Deps") -> Router:
         now, user, payload = deps.clock(), message.from_user, command.args
         async with learner_tx(deps.pool, deps.contents, user.id, now) as tx:
             if tx is not None:
+                taps.note_message(tx, message)
                 learner_id = tx.learner.id
                 entered = await daily.enter(tx, now)
                 outs = await friends.start(tx, now, user.first_name, payload)  # the one line comes first
@@ -361,9 +365,9 @@ def build_router(deps: "Deps") -> Router:
         await _tap(deps, bot, query, lambda tx, now: _control(tx, now, profile.english_offer, callback_data.v == "1"))
 
     async def on_del(query: CallbackQuery, callback_data: Misc, bot: Bot) -> None:
-        """Delete my data (§17). The ``yes`` step is ``_tap`` with two changes: what ``daily.enter`` returned is
-        dropped, since its messages would go with him, and delivery has no learner id, since no row is left to record
-        a message id on."""
+        """Delete my data (§17). The ``yes`` step is ``_tap`` with three changes: the tap is not recorded, since his
+        events go with him, what ``daily.enter`` returned is dropped, since its messages would too, and delivery has no
+        learner id, since no row is left to record a message id on."""
         step = callback_data.v
         if step != "yes":
             await _tap(deps, bot, query, lambda tx, now: account.delete(tx, now, step))
