@@ -423,9 +423,11 @@ learner's event to PostHog after its ticks, those stored before it was set as we
 - **It names nobody.** A person in PostHog is `coach.learner.analytics_id`, a random id used for nothing else. An event
   carries only the properties `PROPERTIES` lists for its kind: no Telegram id, no name, no other learner, nothing typed.
   A new event or property has to be added to the list, and a test fails until it is decided.
-- **Deleting a learner** deletes the only link between his id in PostHog and him, and his events not yet sent. Those
-  already sent stay in PostHog, under an id that leads to nobody.
+- **Deleting a learner** deletes the only link between his id in PostHog and him, and his events that still wait. Those
+  already sent stay in PostHog, under an id that leads to nobody; a request with his events that is on its way at that
+  moment (up to about 10 seconds) still arrives.
 - **A failure waits and is tried again**, after a minute to an hour; learners notice nothing. The log says why.
 - **PostHog accepts a wrong token as if all were well** and stores nothing. So compare the founder's report, which says
-  how many events were sent and how many wait, with what PostHog shows. Set the token for the web process as well (the
+  how many events were handed to PostHog and how many wait, with what PostHog shows. Events PostHog dropped, over the
+  quota for example, count as handed over and show only in the worker's log. Set the token for the web process as well (the
   server's one `.env` does): `/numbers` reads it there.

@@ -278,9 +278,9 @@ async def test_posthogs_numbers_are_read_only_when_it_is_on(pool, content):
         )
     await event(pool, None, NOW - DAY, "founder_report", week="2026-W51")  # never sent, so it does not wait
     off, on = await read(pool, NOW), await read(pool, NOW, posthog=True)
-    assert off.forwarded is None and "Events sent to PostHog: off" in render.report(off)
+    assert off.forwarded is None and "Events handed to PostHog: off" in render.report(off)
     assert on.forwarded == Forwarded(2, 1, 1)
-    assert "Events sent to PostHog: 2 (1), waiting now: 1" in render.report(on)
+    assert "Events handed to PostHog: 2 (1), waiting now: 1" in render.report(on)
     assert on.events == {} and on.answers == Pair() and on.tapped == ()  # the answers' events count for nothing
 
 
@@ -363,7 +363,7 @@ def test_the_message_stays_under_the_limit_with_large_numbers():
     )
     text = render.report(numbers)
     assert len(text) <= render.LIMIT
-    assert "<b>Buttons</b>" in text and "Events sent to PostHog" in text
+    assert "<b>Buttons</b>" in text and "Events handed to PostHog" in text
     assert_telegram_html(text)
 
 
@@ -395,13 +395,13 @@ def test_a_full_message_of_a_busy_week_keeps_every_exercise_with_its_sentence():
     assert text.count(f"• #{line.id} ") == text.count(line.sentence[:20]) == 15
     assert line.sentence[:60] not in text
     assert buttons_section(text)[0] == "<b>Buttons</b> (top 12)" and len(buttons_section(text)) == 14
-    assert "Events sent to PostHog: 12345 (9876), waiting now: 321" in text.split("\n")
+    assert "Events handed to PostHog: 12345 (9876), waiting now: 321" in text.split("\n")
 
 
 @pytest.mark.parametrize("size", render._SIZES)
 def test_every_size_of_the_message_keeps_every_section(size):
     text = render._message(replace(FULL, tapped=tapped(30), forwarded=Forwarded(1, 0, 2)), *size)
-    assert text.count("<b>") == 8 and "<b>Buttons</b>" in text and "Events sent to PostHog: 1 (0), waiting" in text
+    assert text.count("<b>") == 8 and "<b>Buttons</b>" in text and "Events handed to PostHog: 1 (0), waiting" in text
 
 
 def tapped(count):

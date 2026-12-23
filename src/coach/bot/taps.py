@@ -5,7 +5,7 @@ theme, word, friend, time, zone or typed text can get into one. Renaming a label
 report in two, so a new button gets a new label and an old label stays.
 
 Recording never breaks a tap: whatever goes wrong while a label is made is logged and the tap goes on without its
-event. The event itself is written with the others of the transaction, in the same batch."""
+event. It is written in one batch with the transaction's other events; a tap that brings none costs one insert more."""
 
 import logging
 from collections.abc import Callable

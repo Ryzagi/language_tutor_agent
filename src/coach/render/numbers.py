@@ -209,9 +209,9 @@ def _wanted(n: Numbers) -> list[str]:
 
 def _posthog(forwarded: Forwarded | None) -> str:
     if forwarded is None:
-        return "Events sent to PostHog: off"
-    sent = _both(Pair(forwarded.week, forwarded.before))
-    return f"Events sent to PostHog: {sent}, waiting now: {forwarded.waiting}"
+        return "Events handed to PostHog: off"
+    handed = _both(Pair(forwarded.week, forwarded.before))  # one it dropped is among them
+    return f"Events handed to PostHog: {handed}, waiting now: {forwarded.waiting}"
 
 
 def _spend(spend: Sequence[Spend]) -> list[str]:

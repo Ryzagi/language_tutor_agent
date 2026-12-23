@@ -89,6 +89,13 @@ async def still_waiting(pool: Pool, ids: Sequence[int]) -> list[Waiting]:
     return await _read(pool, _THESE, ids, len(ids))
 
 
+async def theme_ids(pool: Pool) -> frozenset[str]:
+    """The id of every theme stored, the retired ones too."""
+    async with pool.connection() as conn:
+        rows = await (await conn.execute("select id from coach.theme")).fetchall()
+    return frozenset(row["id"] for row in rows)
+
+
 async def mark(pool: Pool, ids: Sequence[int], at: datetime) -> None:
     """Record that PostHog took these events."""
     async with pool.connection() as conn:

@@ -16,7 +16,7 @@ import coach.worker.main as worker_main
 from coach.engine.levels import Level
 from coach.engine.session import new_notebook
 from coach.render import texts_en, texts_ru
-from coach.render.callbacks import Ans, Misc
+from coach.render.callbacks import Ans, Misc, TestOut, Wd
 from coach.settings import Settings
 from coach.store import forward
 from coach.store.taps import TAP
@@ -218,6 +218,69 @@ def test_the_uuid_is_the_rows_own_at_every_attempt():
     assert first == event_uuid(1, T0) and first.version == 7 and first.variant == "specified in RFC 4122"
     assert first.int >> 80 == int(T0.timestamp() * 1000)
     assert len({event_uuid(n, T0) for n in range(5000)}) == 5000
+
+
+async def test_forged_button_data_reaches_no_request(harness, fake):
+    """Data no button of the bot carries, as a changed Telegram client may send it, through the real dispatcher."""
+    learner = await make_learner(harness.pool, harness.content)
+    async with harness.pool.connection() as conn:
+        insert = (
+            "insert into coach.word (learner_id, word, translation, added_at, due_day)"
+            " values (%s, 'tank', 'танк', %s, 1) returning id"
+        )
+        word = (await (await conn.execute(insert, (learner.id, T0))).fetchone())["id"]
+    phone, name = "79161234567", "Ivan_Petrov"
+    for data in (f"t:{phone}:0", f"t:{name}:0", f"t:{phone}:1", f"p:{name}:1", f"pf:rep:{name}", f"pf:lvl:{name}"):
+        await harness.tap(1001, data, message_id=1)
+    for data in (f"o:language:{name}", f"mn:lang-{name}", f"x:{name}:{phone}", f"q:{name}:1", f"zz:{phone}", phone):
+        await harness.tap(1001, data, message_id=1)
+    await harness.tap(1001, Wd(k="know", w=word, d=1, i=int(phone), n=1, y=int(phone)).pack(), message_id=1)
+    await harness.say(1001, f"/start {name}")
+    await harness.say(1001, f"/start ref_{name}")
+    await harness.say(1001, f"/{name}")
+    offers = await fetch(harness.pool, "select data from coach.event where kind = 'offer_answer'")
+    assert offers == []  # nothing is recorded for a theme there is not
+    theme = harness.content.tmap.at(Level.B1)[1].id
+    await harness.tap(1001, TestOut(th=theme, v=0).pack(), message_id=1)
+    await posthog.Forwarder(harness.pool, fake.http, KEY, HOST, harness.clock).run(T0)
+    body = "".join(request.content.decode() for request in fake.requests)
+    assert phone not in body and name not in body
+    sent = {each["event"]: each["properties"] for each in fake.batch()}
+    assert "words_review" in sent and "known" not in sent["words_review"] and "reviewed" not in sent["words_review"]
+    assert (sent["offer_answer"]["theme_id"], sent["offer_answer"]["accept"]) == (theme, False)
+
+
+async def test_a_stored_theme_id_that_is_no_theme_is_left_out_and_the_event_goes(pool, content, fake, sender):
+    learner = await make_learner(pool, content)
+    known, retired = (theme.id for theme in content.tmap.at(Level.B1)[:2])
+    async with pool.connection() as conn:
+        await conn.execute("update coach.theme set retired = true, ord = null where id = %s", (retired,))
+    carrying = sorted(kind for kind, names in PROPERTIES.items() if "theme_id" in names)
+    assert carrying == ["answer", "offer", "offer_answer", "pass_choice", "theme_passed"]
+    for kind in carrying:
+        for theme_id in (known, retired, "Ivan_Petrov", 5):
+            await add(pool, learner.id, kind, theme_id=theme_id)
+    await sender.run(T0)
+    assert [(each["event"], each["properties"].get("theme_id", "left out")) for each in fake.batch()] == [
+        (kind, told) for kind in carrying for told in (known, retired, "left out", "left out")
+    ]
+    assert await waiting(pool) == []
+
+
+async def test_the_theme_ids_are_read_once_a_run_and_not_when_nothing_waits(pool, content, sender, monkeypatch):
+    learner = await make_learner(pool, content)
+    real, reads = forward.theme_ids, []
+
+    async def counted(pool_):
+        reads.append(1)
+        return await real(pool_)
+
+    monkeypatch.setattr(forward, "theme_ids", counted)
+    await sender.run(T0)
+    assert reads == []
+    await add_many(pool, learner.id, 500)
+    await sender.run(T0)
+    assert len(reads) == 1 and await waiting(pool) == []
 
 
 # Every event the code records
@@ -553,11 +616,29 @@ async def test_an_answer_is_one_event_and_the_help_and_the_deletion_keep_their_w
     assert new["analytics_id"] != learner.analytics_id
 
 
-def test_the_help_says_that_taps_are_counted():
-    ru = "нажатия кнопок и ответы считаются: без имени и без того, что ты пишешь"
-    en = "button taps and answers are counted: without your name and without anything you type"
-    assert ru in texts_ru.HELP and en in texts_en.HELP
-    assert len(texts_ru.HELP) < 4096 and "—" not in texts_en.HELP and "–" not in texts_en.HELP
+def test_the_help_and_the_deletion_say_what_posthog_gets_and_keeps():
+    assert (
+        "<i>Чтобы бот становился лучше, твои нажатия кнопок, ответы и настройки (уровень, интересы, языки) записываются"
+        " в сервис аналитики PostHog под случайным номером: без имени, без аккаунта в Telegram и без того, что ты"
+        " пишешь.</i>\n\n"
+    ) in texts_ru.HELP
+    assert (
+        "<i>To make the bot better, your button taps, answers and settings (level, interests, languages) are recorded in"
+        " the analytics service PostHog under a random number: without your name, your Telegram account or anything you"
+        " type.</i>\n\n"
+    ) in texts_en.HELP
+    assert texts_ru.DELETE_CONFIRM.endswith(
+        "не указывают. Записи о нажатиях и ответах, которые уже ушли в сервис аналитики PostHog, останутся там под"
+        " случайным номером, который больше не ведёт к тебе."
+    )
+    assert texts_en.DELETE_CONFIRM.endswith(
+        "point to you. Records of your taps and answers that were already sent to the analytics service PostHog stay"
+        " there under a random number that no longer leads to you."
+    )
+    for text in (texts_ru.HELP, texts_en.HELP):
+        assert len(text) < 4096
+    for text in (texts_en.HELP, texts_en.DELETE_CONFIRM):
+        assert "—" not in text and "–" not in text
 
 
 async def test_the_migrations_indexes(pool):

@@ -123,11 +123,12 @@ async def level_up(tx: LearnerTx, now: datetime, accept: bool) -> list[Out]:
 async def test_out(tx: LearnerTx, now: datetime, theme_id: str, start: bool) -> list[Out]:
     """His answer to the test-out offer of ``theme_id``: its first question when he ``start``s, else a toast."""
     before, tmap = _nb(tx), tx.content.tmap
+    # A theme the map has lost, or none at all: nothing is recorded, and can_test_out would raise.
+    if theme_id not in before.progress:
+        return [Toast(_texts(tx).TOAST_OLD_BUTTON)]
     if not start:  # "Not now": no engine call
         tx.event("offer_answer", offer="test_out", theme_id=theme_id, accept=False)
         return [Toast(_texts(tx).TOAST_TEST_OUT_LATER)]
-    if theme_id not in before.progress:  # a theme the map has lost; can_test_out would raise
-        return [Toast(_texts(tx).TOAST_OLD_BUTTON)]
 
     def opener(nb: Notebook) -> tuple[Notebook, ExerciseRequest | None]:
         return session.start_test_out(nb, tmap, theme_id)

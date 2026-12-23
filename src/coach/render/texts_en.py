@@ -285,8 +285,9 @@ HELP = (
     "This isn't a full English course: it's daily practice that helps grammar stick. "
     "Your level here is the bot's estimate for grammar and word usage, not a certificate.\n\n"
     "<i>The exercises were written with the help of AI and checked.</i>\n\n"
-    "<i>To make the bot better, button taps and answers are counted: without your name and without anything you type."
-    "</i>\n\n"
+    "<i>To make the bot better, your button taps, answers and settings (level, interests, languages) are recorded in "
+    "the analytics service PostHog under a random number: without your name, your Telegram account or anything you "
+    "type.</i>\n\n"
     "<blockquote expandable><b>How long a level takes</b>\n"
     "A level has 40 topics. If you answer every day, it takes about 3.5 years at 1 question a day, about 11 months "
     "at 3, about 6 months at 5 and about 3 months at 10. A real language level takes roughly 100 to 200 hours of "
@@ -390,7 +391,9 @@ TOAST_REPORT_CAP = "You've used all 3 problem reports for today, so this one isn
 DELETE_CONFIRM = (
     "⚠️ <b>Delete all your data?</b>\nYour learning progress, answers and settings will be deleted right away and "
     "for good. Backups and logs keep them for up to 7 more days, then they're gone from there too. "
-    "Topic statistics stay only as overall totals that don't point to you."
+    "Topic statistics stay only as overall totals that don't point to you. "
+    "Records of your taps and answers that were already sent to the analytics service PostHog stay there under a random "
+    "number that no longer leads to you."
 )
 BUTTON_DELETE_YES = "Yes, delete everything"
 BUTTON_DELETE_NO = "No, keep it"

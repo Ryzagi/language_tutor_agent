@@ -3,8 +3,9 @@ events that wait, in the order of their ids. The database stays the source of tr
 ``coach.worker.posthog_events``. Off without ``COACH_POSTHOG_KEY``: then nothing is built, read or sent.
 
 An event is marked as sent only after PostHog took it, so none is lost; one sent twice, after an answer that never
-arrived, has the same uuid, name, person and time, and PostHog keeps one. Nothing here holds a transaction or a lock
-while it waits for PostHog, and no failure reaches the worker's loop: the events wait and the next try comes later.
+arrived, has the same uuid, name, person and time, and PostHog removes the duplicate in the end; until then its charts
+can count both copies. Nothing here holds a transaction or a lock while it waits for PostHog, and no failure reaches the
+worker's loop: the events wait and the next try comes later.
 
 The request is Capture v1's, https://posthog.com/docs/api/capture-v1."""
 
@@ -84,6 +85,7 @@ class Forwarder:
         self._open: list[_Request] = []
         self._failures = 0  # in a row, without one event taken
         self._not_before: datetime | None = None
+        self._themes: frozenset[str] | None = None  # the stored theme ids, read once in a run that sends something
 
     async def aclose(self) -> None:
         await self._http.aclose()
@@ -92,6 +94,7 @@ class Forwarder:
         """Send what waits, at most ``PER_RUN`` events, unless an earlier failure still has it wait. Never raises."""
         if self._not_before is not None and now < self._not_before:
             return
+        self._themes = None
         try:
             await self._send_waiting()
         except Exception as exc:  # noqa: BLE001 - only its class is logged: its text could quote a row or the token
@@ -137,7 +140,9 @@ class Forwarder:
         """Send ``rows`` and mark those PostHog is done with; how many they are, the others staying in ``request``.
         None when the whole request failed: nothing is marked and the next run is put off."""
         request.ids, request.attempt = [row.id for row in rows], request.attempt + 1
-        events = [event(row) for row in rows]
+        if self._themes is None:
+            self._themes = await store.theme_ids(self._pool)
+        events = [event(row, self._themes) for row in rows]
         try:
             async with asyncio.timeout(TIMEOUT_SECONDS):
                 response = await self._post(request, events)

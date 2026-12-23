@@ -54,21 +54,24 @@ PROPERTIES: Mapping[str, tuple[str, ...]] = MappingProxyType(
         "words_review": ("reviewed", "known"),
     }
 )
-# Every text on the list is a short name written in the code or the content. One that is not, as a changed Telegram
-# client could put into a button's data, is dropped.
+# Every text on the list is a short name written in the code or the content, and every number a small count. A value
+# that is neither, as a changed Telegram client could put into a button's data, is dropped; so is a theme_id that names
+# no stored theme, since a name or a phone number has the shape of one.
 _NAME = re.compile(r"[A-Za-z0-9_.-]{1,64}")
+_MOST = 9999
 
 
-def event(row: Waiting) -> dict[str, Any]:
+def event(row: Waiting, themes: frozenset[str]) -> dict[str, Any]:
     """The event as Capture v1 takes it (https://posthog.com/docs/api/capture-v1). Its time is sent as it is and PostHog
-    is told not to correct it by the clock of the request: events count as the same one only on the same UTC date."""
+    is told not to correct it by the clock of the request: events count as the same one only on the same UTC date.
+    ``themes`` are the ids a ``theme_id`` may be."""
     return {
         "event": row.kind,
         "uuid": str(event_uuid(row.id, row.at)),
         "distinct_id": str(row.analytics_id),
         "timestamp": rfc3339(row.at),
         "options": {"disable_skew_correction": True},
-        "properties": {**_properties(row.kind, row.data), "$geoip_disable": True, "$set": _person(row)},
+        "properties": {**_properties(row.kind, row.data, themes), "$geoip_disable": True, "$set": _person(row)},
     }
 
 
@@ -84,15 +87,18 @@ def rfc3339(at: datetime) -> str:
     return at.astimezone(UTC).isoformat(timespec="microseconds").replace("+00:00", "Z")
 
 
-def _properties(kind: str, data: Mapping[str, Any]) -> dict[str, Any]:
-    return {name: data[name] for name in PROPERTIES.get(kind, ()) if name in data and _plain(data[name])}
+def _properties(kind: str, data: Mapping[str, Any], themes: frozenset[str]) -> dict[str, Any]:
+    listed = {name: data[name] for name in PROPERTIES.get(kind, ()) if name in data and _plain(data[name])}
+    if "theme_id" in listed and listed["theme_id"] not in themes:
+        del listed["theme_id"]
+    return listed
 
 
 def _plain(value: Any) -> bool:
-    """A number, true or false, nothing, or a short name; never a list, an object or a sentence."""
+    """A small whole number, true or false, nothing, or a short name; never a list, an object or a sentence."""
     if isinstance(value, str):
         return _NAME.fullmatch(value) is not None
-    return value is None or isinstance(value, (bool, int, float))
+    return value is None or (isinstance(value, int) and abs(value) <= _MOST)  # a bool is an int
 
 
 def _person(row: Waiting) -> dict[str, Any]:
