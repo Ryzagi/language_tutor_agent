@@ -28,16 +28,19 @@ from coach.engine.session import (
     day_completed,
     extras_later,
     extras_now,
+    next_request,
     one_more,
     record_answer,
     set_level,
     set_paused,
     set_questions,
+    setting_starts_today,
+    start_setting_today,
     start_test_out,
     too_easy,
     too_hard,
 )
-from coach.engine.slots import effective_questions
+from coach.engine.slots import day_slots, effective_questions
 from tests.fixtures.maps import full_map, tiny_map
 from tests.fixtures.notebooks import plain_notebook
 
@@ -460,6 +463,87 @@ def test_setting_his_level_by_hand_goes_up_to_c1():
 def test_set_paused():
     assert set_paused(learner(), True).paused
     assert not set_paused(set_paused(learner(), True), False).paused
+
+
+def evening_at_ten():
+    """Day 4 at ten a day, three themes active."""
+    nb = learner(day=4, questions_per_day=10)
+    nb = active(nb, PP, started_on=1, counter=7)
+    nb = active(nb, CO, started_on=2, counter=4)
+    return active(nb, "b1-passive", started_on=3, counter=2)
+
+
+def three_themes_at_ten():
+    """The morning of day 5 after ``evening_at_ten``: the day's set planned and nothing of it served."""
+    return begin_day(evening_at_ten(), M)[0]
+
+
+def test_a_lower_number_chosen_before_todays_set_began_is_todays_already():
+    """Founder, 2026-12-24: a number changed before the day's questions were sent is that day's number."""
+    morning = three_themes_at_ten()
+    assert (morning.day, morning.today.main_slots + morning.today.side_slots) == (5, 10)
+    assert setting_starts_today(morning)
+    nb = start_setting_today(set_questions(morning, 1), M)
+    assert (nb.day, nb.questions_per_day, nb.pending_questions_per_day, nb.setting_since) == (5, 1, None, 5)
+    assert nb.today == day_slots(nb) and nb.today.main_slots + nb.today.side_slots == 1
+    assert {t: progress_of(nb, t).state for t in (PP, CO, "b1-passive")} == {
+        PP: ThemeState.ACTIVE,
+        CO: ThemeState.PAUSED,
+        "b1-passive": ThemeState.PAUSED,
+    }  # as the next morning would have left them
+    assert nb == begin_day(set_questions(evening_at_ten(), 1), M)[0]  # the day a morning with it pending opens
+
+
+def test_a_higher_number_chosen_before_todays_set_began_fills_the_day_and_the_active_themes():
+    morning = begin_day(active(learner(day=4, questions_per_day=1), PP, started_on=1, counter=7), M)[0]
+    assert morning.today.main_slots + morning.today.side_slots == 1
+    nb = start_setting_today(set_questions(morning, 10), M)
+    assert (nb.questions_per_day, nb.pending_questions_per_day, nb.setting_since) == (10, None, 5)
+    assert nb.today == day_slots(nb) and nb.today.main_slots + nb.today.side_slots == 10
+    assert len([p for p in nb.progress.values() if p.state is ThemeState.ACTIVE]) == 3  # ten a day: three themes
+    assert next_request(nb, M)[1] is not None
+    evening = active(learner(day=4, questions_per_day=1), PP, started_on=1, counter=7)
+    assert nb == begin_day(set_questions(evening, 10), M)[0]  # the day a morning with it pending opens
+
+
+@pytest.mark.parametrize(
+    "today",
+    [
+        {"open": ExerciseRequest(PP, Purpose.MAIN, planned=True), "served_main": 1},  # the day's first question is out
+        {"served_main": 1, "answered": 1},
+        {"served_side": 1, "answered": 1},
+        {"skipped": 1, "served_main": 1},
+        {"open": ExerciseRequest(CO, Purpose.TEST_OUT, planned=False)},  # a run of his own is under way
+        {"extras_left": 2, "extras_theme": PP},
+        {"one_more_used": 1},
+        {"unservable": frozenset({PP})},
+    ],
+)
+def test_a_number_chosen_once_today_has_begun_waits_for_the_next_day(today):
+    morning = three_themes_at_ten()
+    begun = set_questions(replace(morning, today=replace(morning.today, **today)), 1)
+    assert not setting_starts_today(begun)
+    assert start_setting_today(begun, M) is begun
+    assert (begun.questions_per_day, begun.pending_questions_per_day) == (10, 1)
+
+
+def test_starting_a_setting_today_needs_a_setting_and_leaves_day_1_to_the_first_session():
+    morning = three_themes_at_ten()
+    assert start_setting_today(morning, M) is morning  # nothing is pending
+    first = set_questions(replace(morning, day=1), 5)  # day 1 has the first session's three questions
+    assert not setting_starts_today(first) and start_setting_today(first, M) is first
+
+
+def test_starting_a_setting_today_keeps_yesterdays_question_and_ends_a_fast_start():
+    kept = ExerciseRequest(PP, Purpose.MAIN, planned=True)
+    nb = set_questions(active(learner(day=1, questions_per_day=3)), 1, fast_start=True)
+    nb, _ = begin_day(nb, M)
+    nb, _ = begin_day(nb, M)  # day 3 of the fast start: three a day until day 7
+    nb = replace(nb, today=replace(nb.today, late=kept))
+    assert (effective_questions(nb), setting_starts_today(nb)) == (3, True)
+    nb = start_setting_today(set_questions(nb, 10), M)
+    assert (nb.questions_per_day, nb.fast_start_until, effective_questions(nb)) == (10, None, 10)
+    assert nb.today == replace(day_slots(nb), late=kept)
 
 
 @pytest.mark.parametrize("n", [0, 2, 11])

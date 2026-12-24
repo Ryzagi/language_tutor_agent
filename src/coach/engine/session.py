@@ -14,6 +14,7 @@ from coach.engine.level_evidence import cleared, declined, too_easy_allowed, too
 from coach.engine.levels import Level, above, below
 from coach.engine.notebook import (
     PASSED_STATES,
+    DayState,
     ExerciseRequest,
     LevelUpCheck,
     Notebook,
@@ -322,6 +323,28 @@ def set_questions(nb: Notebook, n: int, *, fast_start: bool = False, rules: Rule
     return replace(nb, pending_questions_per_day=n)
 
 
+def setting_starts_today(nb: Notebook) -> bool:
+    """Whether a number of questions chosen now is today's already (``start_setting_today``): today's planned set has
+    not begun, with nothing of it served, answered or skipped, no question open and nothing owed or used of the day;
+    and today is not day 1, which is the first session's."""
+    t = nb.today
+    untouched = DayState(main_slots=t.main_slots, side_slots=t.side_slots, overflow_slots=t.overflow_slots, late=t.late)
+    return nb.day > 1 and t == untouched
+
+
+def start_setting_today(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> Notebook:
+    """``nb`` with the number of questions he has just chosen in force today already, when ``setting_starts_today``:
+    a number changed before the day's questions were sent is that day's number (founder, 2026-12-24). Today is then
+    planned as its morning would have planned it with that number pending: a fast start under way ends, the active
+    themes shrink or fill, and the day gets its slots anew; yesterday's request he may still answer stays. ``nb``
+    itself when nothing is pending or today has begun: the number then waits for the next day."""
+    if nb.pending_questions_per_day is None or not setting_starts_today(nb):
+        return nb
+    late = nb.today.late
+    nb = fill_active(_take_setting(nb, nb.day, rules), tmap, rules)
+    return replace(nb, today=replace(day_slots(nb, rules), late=late))
+
+
 def set_paused(nb: Notebook, paused: bool) -> Notebook:
     """``nb`` paused, or no longer paused."""
     return replace(nb, paused=paused)
@@ -391,15 +414,8 @@ def _open_day(nb: Notebook, tmap: ThemeMap, late: ExerciseRequest | None, rules:
     """``nb`` on the next day, with ``late`` as the request from yesterday he may still answer."""
     day = nb.day + 1
     nb = replace(nb, day=day, tag_hits=tuple(hit for hit in nb.tag_hits if day - hit.day < rules.tag_memory_days))
-    if nb.pending_questions_per_day is not None:  # a new setting also ends a fast start under way
-        nb = replace(
-            nb,
-            questions_per_day=nb.pending_questions_per_day,
-            pending_questions_per_day=None,
-            setting_since=day,
-            fast_start_until=None,
-        )
-        nb = shrink_active(nb, rules)
+    if nb.pending_questions_per_day is not None:
+        nb = _take_setting(nb, day, rules)
     if nb.fast_start_until is not None and day > nb.fast_start_until:
         nb = shrink_active(replace(nb, fast_start_until=None, setting_since=day), rules)
     if nb.first_theme_ends_on is not None and day > nb.first_theme_ends_on:
@@ -408,6 +424,20 @@ def _open_day(nb: Notebook, tmap: ThemeMap, late: ExerciseRequest | None, rules:
     returning = nb.catching_up or nb.absent_days >= rules.return_after_missed_days  # paused days count: he was away
     nb = replace(nb, catching_up=returning and bool(overdue_reviews(nb)))
     return replace(nb, today=replace(day_slots(nb, rules), late=late))
+
+
+def _take_setting(nb: Notebook, day: int, rules: Rules) -> Notebook:
+    """``nb`` with its pending number of questions in force since ``day``. A new setting also ends a fast start under
+    way, and the active themes shrink to what it allows."""
+    assert nb.pending_questions_per_day is not None, "only a pending setting is taken"
+    nb = replace(
+        nb,
+        questions_per_day=nb.pending_questions_per_day,
+        pending_questions_per_day=None,
+        setting_since=day,
+        fast_start_until=None,
+    )
+    return shrink_active(nb, rules)
 
 
 def _main_slot(nb: Notebook, tmap: ThemeMap, *, overflow: bool, rules: Rules = RULES) -> ExerciseRequest | None:

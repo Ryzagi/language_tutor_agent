@@ -19,7 +19,15 @@ from coach.engine.levels import Level
 from coach.engine.notebook import Notebook, ThemeState, progress_of
 from coach.engine.plan import effective_questions
 from coach.engine.rules import RULES
-from coach.engine.session import can_set_level, set_level, set_paused, set_questions, set_repeat
+from coach.engine.session import (
+    can_set_level,
+    set_level,
+    set_paused,
+    set_questions,
+    set_repeat,
+    setting_starts_today,
+    start_setting_today,
+)
 from coach.flow import daily, days, weekly
 from coach.flow import placement as placement_flow
 from coach.flow.onboarding import (
@@ -154,18 +162,44 @@ def _interest(tx: LearnerTx, value: str, message_id: int | None) -> list[Out]:
 
 
 def _questions(tx: LearnerTx, value: str, message_id: int | None) -> list[Out]:
-    """The questions-a-day screen, or a number chosen, in force from his next day."""
+    """The questions-a-day screen, or a number chosen. The number is in force today already when today's set has not
+    begun (``setting_starts_today``), else from his next day; the screen and the confirmation say which, and name the
+    day and the time his next day opens: "from tomorrow" was read as the calendar's, while a number chosen in the
+    morning is in force that same evening (founder, 2026-12-24)."""
     t = _texts(tx.learner)
     if value == _MENU:
-        text = "\n\n".join([t.PROFILE_QUESTIONS, "\n".join(_paces(t))])
+        head = (
+            t.PROFILE_QUESTIONS_TODAY if setting_starts_today(_nb(tx)) else t.PROFILE_QUESTIONS.format(when=_when(tx))
+        )
+        text = "\n\n".join([head, "\n".join(_paces(t))])
         row = tuple(_button(_questions_label(n, t), "q", n) for n in _QUESTIONS)
         return [_in_place(_sub_screen(text, [row], t), message_id)]
     if value not in _QUESTIONS:
         return _old(tx)
     n = int(value)
-    tx.nb = set_questions(_nb(tx), n)
+    pending = set_questions(_nb(tx), n)
+    tx.nb = pending
     tx.call("set_questions", n=n, fast_start=False)
-    return [Send(Screen(t.PROFILE_QUESTIONS_SET.format(n=n)))]
+    tx.nb = start_setting_today(pending, tx.content.tmap)
+    if tx.nb is pending:
+        return [Send(Screen(t.PROFILE_QUESTIONS_SET.format(n=n, when=_when(tx))))]
+    tx.call("start_setting_today")
+    return [Send(Screen(t.PROFILE_QUESTIONS_SET_TODAY.format(n=n)))]
+
+
+def _when(tx: LearnerTx) -> str:
+    """When his next day opens, on his own clock: today or tomorrow by his calendar and the time, or the date and the
+    time when it is further off."""
+    boundary, zone, t = tx.learner.next_boundary_at, tx.learner.zone, _texts(tx.learner)
+    assert boundary is not None and zone is not None, "a learner past onboarding has a boundary and a zone"
+    opens, today = boundary.astimezone(ZoneInfo(zone)), tx.now.astimezone(ZoneInfo(zone)).date()
+    at = opens.strftime("%H:%M")
+    ahead = (opens.date() - today).days
+    if ahead <= 0:
+        return str(t.WHEN_TODAY.format(time=at))
+    if ahead == 1:
+        return str(t.WHEN_TOMORROW.format(time=at))
+    return str(t.WHEN_LATER.format(date=opens.strftime("%d.%m"), time=at))
 
 
 async def _schedule(tx: LearnerTx, now: datetime, key: str, value: str, message_id: int | None) -> list[Out]:
@@ -286,7 +320,7 @@ def _profile_screen(tx: LearnerTx) -> Screen:
     )
     notes = []
     if nb.pending_questions_per_day is not None:
-        notes.append(t.PROFILE_PENDING.format(n=nb.pending_questions_per_day))
+        notes.append(t.PROFILE_PENDING.format(n=nb.pending_questions_per_day, when=_when(tx)))
     if nb.paused:
         notes.append(t.PROFILE_PAUSED_LINE)
     if notes:

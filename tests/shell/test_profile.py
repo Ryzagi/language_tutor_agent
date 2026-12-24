@@ -26,6 +26,7 @@ TG = 1001
 BACK = Prof(k="menu", v="1").pack()
 TONIGHT = datetime(2026, 12, 7, 20, 40, tzinfo=UTC)  # make_learner's boundary: 21:40 Berlin
 HOUR_BEFORE = TONIGHT - timedelta(hours=1)
+AT_TONIGHT = texts_ru.WHEN_TODAY.format(time="21:40")  # as a learner asked at T0, 07:00 in Berlin, is told
 
 
 def ids(content: Content, level: Level) -> list[str]:
@@ -44,6 +45,12 @@ def datas(out: Out) -> list[str]:
 def ack(methods: list[Any]) -> str | None:
     (answered,) = [m for m in methods if isinstance(m, AnswerCallbackQuery)]
     return answered.text
+
+
+async def engine_calls(pool, name: str) -> list[dict[str, Any]]:
+    async with pool.connection() as conn:
+        cur = await conn.execute("select args from coach.engine_call where name = %s order by seq", (name,))
+        return [row["args"] for row in await cur.fetchall()]
 
 
 async def act(pool, contents, now: datetime, flow, *args: Any):
@@ -69,7 +76,7 @@ async def test_show_lists_every_item(pool, content, contents, paused, pending):
         *resume,
         Misc(k="del", v="ask").pack(),  # §17
     ]
-    assert (texts_ru.PROFILE_PENDING.format(n=5) in menu.screen.text) is (pending == 5)
+    assert (texts_ru.PROFILE_PENDING.format(n=5, when=AT_TONIGHT) in menu.screen.text) is (pending == 5)
     assert (texts_ru.PROFILE_PAUSED_LINE in menu.screen.text) is paused
 
 
@@ -254,13 +261,77 @@ async def test_a_new_topic_replaces_his_topic_and_its_key_and_keeps_his_other_in
     assert (await stored_learner(harness)).custom_interest == "Chess openings"
 
 
-async def test_questions_a_day_apply_from_tomorrow(pool, content, contents):
-    await make_learner(pool, content)
+def begun(content: Content, day: int = 4) -> Notebook:
+    """Day ``day`` at three a day with the day's first question out."""
+    nb = replace(new_notebook(Level.B1, content.tmap), day=day)
+    return replace(nb, today=replace(nb.today, served_main=1))
+
+
+async def test_questions_a_day_chosen_once_the_day_has_begun_apply_from_the_next_question_of_the_day(
+    pool, content, contents
+):
+    """The new number comes with his next day, which opens at his time: tonight, when he chooses in the morning. It
+    used to say "from tomorrow", and the founder took tonight's set for unchanged (2026-12-24)."""
+    await make_learner(pool, content, nb=begun(content))
     (menu,), _ = await act(pool, contents, T0, profile.choose, "q", "menu")
     assert datas(menu) == [*(Prof(k="q", v=str(n)).pack() for n in (1, 3, 5, 10)), BACK]
+    assert menu.screen.text.startswith(texts_ru.PROFILE_QUESTIONS.format(when=AT_TONIGHT))
     outs, tx = await act(pool, contents, T0, profile.choose, "q", "5")
-    assert outs == [Send(Screen(texts_ru.PROFILE_QUESTIONS_SET.format(n=5)))]
+    assert outs == [Send(Screen(texts_ru.PROFILE_QUESTIONS_SET.format(n=5, when=AT_TONIGHT)))]
+    assert "сегодня в <b>21:40</b>" in outs[0].screen.text and "завтра" not in outs[0].screen.text
     assert (tx.nb.pending_questions_per_day, tx.nb.questions_per_day, tx.nb.today.main_slots) == (5, 3, 3)  # §11
+    assert await engine_calls(pool, "start_setting_today") == []
+
+
+async def test_questions_a_day_chosen_before_the_days_set_began_are_todays_already(pool, content, contents):
+    """Founder, 2026-12-24: a number changed before the day's questions were sent is that day's number."""
+    nb = replace(new_notebook(Level.B1, content.tmap), day=4)  # nothing of day 4 has been served
+    await make_learner(pool, content, nb=nb)
+    (menu,), _ = await act(pool, contents, T0, profile.choose, "q", "menu")
+    assert menu.screen.text.startswith(texts_ru.PROFILE_QUESTIONS_TODAY)
+    outs, tx = await act(pool, contents, T0, profile.choose, "q", "5")
+    assert outs == [Send(Screen(texts_ru.PROFILE_QUESTIONS_SET_TODAY.format(n=5)))]
+    assert (tx.nb.pending_questions_per_day, tx.nb.questions_per_day) == (None, 5)
+    assert tx.nb.today.main_slots + tx.nb.today.side_slots == 5
+    assert await engine_calls(pool, "set_questions") == [{"n": 5, "fast_start": False}]
+    assert await engine_calls(pool, "start_setting_today") == [{}]  # logged, so the notebook can be rebuilt
+    (shown,), _ = await act(pool, contents, T0, lambda tx, now: profile.show(tx))
+    assert "Вопросов в день: <b>5</b>" in shown.screen.text
+    assert texts_ru.PROFILE_PENDING.format(n=5, when=AT_TONIGHT) not in shown.screen.text  # nothing is pending
+
+
+async def test_day_1_keeps_the_first_sessions_three_questions(pool, content, contents):
+    await make_learner(pool, content)  # day 1, nothing served: the number still waits for day 2
+    outs, tx = await act(pool, contents, T0, profile.choose, "q", "5")
+    assert outs == [Send(Screen(texts_ru.PROFILE_QUESTIONS_SET.format(n=5, when=AT_TONIGHT)))]
+    assert (tx.nb.pending_questions_per_day, tx.nb.questions_per_day, tx.nb.today.main_slots) == (5, 3, 3)
+
+
+@pytest.mark.parametrize(
+    "now, boundary, when",
+    [
+        (T0, TONIGHT, texts_ru.WHEN_TODAY.format(time="21:40")),
+        (TONIGHT - timedelta(minutes=1), TONIGHT, texts_ru.WHEN_TODAY.format(time="21:40")),
+        (T0, TONIGHT + timedelta(hours=10), texts_ru.WHEN_TOMORROW.format(time="07:40")),  # after midnight his time
+        (T0, TONIGHT + timedelta(days=1), texts_ru.WHEN_TOMORROW.format(time="21:40")),
+        (T0, TONIGHT + timedelta(days=2), texts_ru.WHEN_LATER.format(date="09.12", time="21:40")),
+        # 00:30 on the 8th by his clock, still the 7th in UTC: his own calendar counts
+        (
+            datetime(2026, 12, 7, 23, 30, tzinfo=UTC),
+            TONIGHT + timedelta(days=1),
+            texts_ru.WHEN_TODAY.format(time="21:40"),
+        ),
+    ],
+)
+async def test_the_new_number_is_announced_for_the_day_and_time_his_next_day_opens(
+    pool, content, contents, now, boundary, when
+):
+    await make_learner(pool, content, nb=begun(content), next_boundary_at=boundary)
+    async with learner_tx(pool, contents, TG, now) as tx:  # no catch-up here: his clock and his boundary as given
+        (out,) = await profile.choose(tx, now, "q", "5")
+        (shown,) = await profile.show(tx)
+    assert out == Send(Screen(texts_ru.PROFILE_QUESTIONS_SET.format(n=5, when=when)))
+    assert texts_ru.PROFILE_PENDING.format(n=5, when=when) in shown.screen.text
 
 
 @pytest.mark.parametrize(
@@ -356,7 +427,8 @@ async def test_a_profile_screen_edits_the_tapped_message(pool, content, contents
         (confirmed,) = await profile.choose(tx, T0, "q", "5", message_id=40)
     assert isinstance(sent, Send) and edited == Edit(40, sent.screen)
     assert all(isinstance(out, Edit) and out.message_id == 40 for out in (toggled, games, back))
-    assert confirmed == Send(Screen(texts_ru.PROFILE_QUESTIONS_SET.format(n=5)))  # a confirmation is a new message
+    confirmation = texts_ru.PROFILE_QUESTIONS_SET.format(n=5, when=AT_TONIGHT)
+    assert confirmed == Send(Screen(confirmation))  # a confirmation is a new message
 
 
 async def test_explanation_language(pool, content, contents):
@@ -440,7 +512,7 @@ async def test_profile_and_a_setting_through_the_bot(harness):
     assert menu.buttons[-1] == Misc(k="del", v="ask").pack()
     methods = await harness.tap(TG, Prof(k="q", v="5").pack(), message_id=menu.message_id)
     assert any(isinstance(m, AnswerCallbackQuery) for m in methods)
-    assert harness.last(TG).text == texts_ru.PROFILE_QUESTIONS_SET.format(n=5)
+    assert harness.last(TG).text == texts_ru.PROFILE_QUESTIONS_SET.format(n=5, when=AT_TONIGHT)
 
 
 async def test_missed_and_english_buttons_through_the_bot(harness):

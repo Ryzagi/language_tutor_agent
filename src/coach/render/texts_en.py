@@ -331,7 +331,10 @@ PROFILE = (
     "Level in this bot: <b>{level}</b>\n"
     "Explanations in: <b>{lang}</b>"
 )
-PROFILE_PENDING = "Questions a day from tomorrow: <b>{n}</b>"
+PROFILE_PENDING = "Questions a day from your next question of the day ({when}): <b>{n}</b>"
+WHEN_TODAY = "today at <b>{time}</b>"
+WHEN_TOMORROW = "tomorrow at <b>{time}</b>"
+WHEN_LATER = "on {date} at <b>{time}</b>"
 PROFILE_PAUSED_LINE = "⏸️ <b>Paused right now</b>: no questions or reminders are sent."
 PROFILE_BUTTON_INTERESTS = "Sentence topics"
 PROFILE_BUTTON_QUESTIONS = "Questions a day"
@@ -346,8 +349,19 @@ PROFILE_BUTTON_DELETE = "Delete my data"
 PROFILE_BUTTON_BACK = "Back to profile"
 PROFILE_INTERESTS = "🎯 <b>What should your sentences be about?</b>\n<i>Tap a topic to turn it on or off.</i>"
 PROFILE_TOAST_ONE_INTEREST = "Keep at least one topic."
-PROFILE_QUESTIONS = "🔢 <b>How many questions a day should I send you?</b>\nThe new number starts tomorrow."
-PROFILE_QUESTIONS_SET = "Done. Questions a day from tomorrow: <b>{n}</b>. Today stays as it was."
+PROFILE_QUESTIONS = (
+    "🔢 <b>How many questions a day should I send you?</b>\n"
+    "The new number starts with your next question of the day: {when}."
+)
+PROFILE_QUESTIONS_TODAY = (
+    "🔢 <b>How many questions a day should I send you?</b>\n"
+    "Today's questions haven't started yet, so the new number starts right away."
+)
+PROFILE_QUESTIONS_SET = (
+    "Done. Questions a day: <b>{n}</b>, starting with your next question of the day: {when}. "
+    "Until then everything stays as it was."
+)
+PROFILE_QUESTIONS_SET_TODAY = "Done. Questions a day: <b>{n}</b>, starting with today's."
 PROFILE_TIME = "⏰ <b>What time should I send the question of the day?</b>\nRight now it comes at <b>{time}</b>."
 PROFILE_TIME_SET = "Done. Your next question still comes as planned, at <b>{next}</b>, and after that at <b>{new}</b>."
 PROFILE_LEVEL = (

@@ -40,6 +40,7 @@ REPLAY: dict[str, Any] = {  # each logged call, replayed from its name and argum
     "answer_move_down": lambda nb, m, a: session.answer_move_down(nb, m, a["accept"])[0],
     "after_pass": lambda nb, m, a: session.after_pass(nb, a["theme_id"], a["repeat"]),
     "set_questions": lambda nb, m, a: session.set_questions(nb, a["n"], fast_start=a["fast_start"]),
+    "start_setting_today": lambda nb, m, a: session.start_setting_today(nb, m),
     "set_paused": lambda nb, m, a: session.set_paused(nb, a["paused"]),
     "set_level": lambda nb, m, a: session.set_level(nb, m, Level(a["level"]))[0],
     "set_repeat": lambda nb, m, a: session.set_repeat(nb, a["theme_id"], a["repeat"]),
