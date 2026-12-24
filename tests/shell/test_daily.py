@@ -34,9 +34,10 @@ from coach.engine.notebook import (
     with_progress,
 )
 from coach.engine.reviews import start_reviews
+from coach.engine.rules import RULES
 from coach.engine.session import answer_level_up_offer, new_notebook, one_more, record_answer, start_test_out
 from coach.engine.slots import day_slots
-from coach.flow import daily
+from coach.flow import controls, daily
 from coach.flow.out import Button, Edit, Screen, Send, Toast
 from coach.render import callbacks, cards, markup, texts_ru
 from coach.render.callbacks import More
@@ -288,20 +289,77 @@ async def test_a_skipped_slot_goes_to_the_next_active_theme(pool, content, conte
     assert (sent.purpose, sent.exercise.theme_id) == (Purpose.MAIN, second)  # the engine's next pick
 
 
+def set_done(tmap, **today):
+    """Day 1 at B1 with its 3 planned questions answered, all on the first theme."""
+    nb = new_notebook(Level.B1, tmap)
+    nb = with_progress(nb, replace(progress_of(nb, nb.first_theme), main_answers=3, counter=3))
+    return replace(nb, today=replace(nb.today, served_main=3, answered=3, **today))
+
+
 @pytest.mark.parametrize("card_day, resend, expected", [(0, False, "card"), (1, True, "done"), (1, False, "done")])
 async def test_a_used_up_set_ends_with_the_day_card_then_with_a_message_that_the_day_is_done(
     pool, content, contents, day_end, card_day, resend, expected
 ):
     """Next gets the message too, with its button for one more: a notice at the top of the screen was not seen."""
-    nb = new_notebook(Level.B1, content.tmap)
-    await make_learner(
-        pool, content, nb=replace(nb, today=replace(nb.today, served_main=3, answered=3)), day_card_day=card_day
-    )
+    await make_learner(pool, content, nb=set_done(content.tmap), day_card_day=card_day)
     async with learner_tx(pool, contents, 1001, T0) as tx:
         outs = await daily.serve_next(tx, T0, resend=resend)
     done = Send(Screen(texts_ru.DAY_DONE.format(time="21:40"), ((Button(texts_ru.BUTTON_ONE_MORE, More().pack()),),)))
     assert outs == {"card": [DAY_END], "done": [done]}[expected]
     assert not any(isinstance(out, Toast) for out in outs)
+
+
+async def test_the_message_that_the_day_is_done_has_no_button_once_no_more_can_be_had(pool, content, contents):
+    await make_learner(pool, content, nb=set_done(content.tmap, one_more_used=RULES.one_more_max), day_card_day=1)
+    async with learner_tx(pool, contents, 1001, T0) as tx:
+        outs = await daily.serve_next(tx, T0)
+    assert outs == [Send(Screen(texts_ru.DAY_DONE_NO_MORE.format(time="21:40")))]  # no button that only refuses
+    assert "Ещё один" not in outs[0].screen.text
+
+
+def first_button(out):
+    return out.screen.rows[0][0]
+
+
+async def test_the_explanation_offers_next_during_the_set_and_one_more_once_the_set_is_done(pool, content, contents):
+    """A learner whose day was done tapped Next eight times (2026-12-23): practising on is one tap on the card."""
+    nb = new_notebook(Level.B1, content.tmap)
+    await make_learner(pool, content, nb=replace(nb, today=replace(nb.today, served_main=1, answered=1)))
+    q, ex = await serve(pool, contents, T0)
+    outs, _ = await tap(pool, contents, T0, q.sent_serial, right(ex))  # the second of three planned
+    assert first_button(outs[0]) == Button(texts_ru.BUTTON_NEXT, callbacks.Next().pack())
+    q, ex = await serve(pool, contents, T0 + timedelta(minutes=1))
+    outs, after = await tap(pool, contents, T0 + timedelta(minutes=2), q.sent_serial, right(ex))  # the last planned
+    assert after.today.answered == 3
+    assert first_button(outs[0]) == Button(texts_ru.BUTTON_ONE_MORE, More().pack())
+    # the one more it leads to is answered: one more again, until the day's ten are used
+    async with learner_tx(pool, contents, 1001, T0 + timedelta(minutes=3)) as tx:
+        (extra,) = questions(await controls.one_more(tx, tx.now))
+        sent = await stock.get_sent(tx, extra.sent_serial)
+    outs, after = await tap(pool, contents, T0 + timedelta(minutes=4), sent.serial, right(sent.exercise))
+    assert (sent.purpose, after.today.one_more_used) == (Purpose.ONE_MORE, 1)
+    assert first_button(outs[0]) == Button(texts_ru.BUTTON_ONE_MORE, More().pack())
+
+
+async def test_the_last_extra_question_of_the_day_ends_on_next_which_says_the_day_is_done(pool, content, contents):
+    await make_learner(pool, content, nb=set_done(content.tmap, one_more_used=RULES.one_more_max - 1), day_card_day=1)
+    async with learner_tx(pool, contents, 1001, T0) as tx:
+        (extra,) = questions(await controls.one_more(tx, tx.now))
+        sent = await stock.get_sent(tx, extra.sent_serial)
+    outs, after = await tap(pool, contents, T0 + timedelta(minutes=1), sent.serial, right(sent.exercise))
+    assert after.today.one_more_used == RULES.one_more_max
+    assert first_button(outs[0]) == Button(texts_ru.BUTTON_NEXT, callbacks.Next().pack())
+    async with learner_tx(pool, contents, 1001, T0 + timedelta(minutes=2)) as tx:
+        assert await daily.serve_next(tx, tx.now) == [Send(Screen(texts_ru.DAY_DONE_NO_MORE.format(time="21:40")))]
+
+
+async def test_a_wrong_last_planned_answer_keeps_next_for_the_questions_it_owes(pool, content, contents):
+    nb = new_notebook(Level.B1, content.tmap)
+    await make_learner(pool, content, nb=replace(nb, today=replace(nb.today, served_main=2, answered=2)))
+    q, ex = await serve(pool, contents, T0)
+    outs, after = await tap(pool, contents, T0, q.sent_serial, wrong(ex))
+    assert after.today.extras_left > 0
+    assert [b.text for b in outs[0].screen.rows[0]] == [texts_ru.BUTTON_NEXT, texts_ru.BUTTON_LATER]
 
 
 @pytest.mark.parametrize("case", ["unknown", "run", "main"])
@@ -346,7 +404,7 @@ async def tap(pool, contents, now, serial, option, message_id=10):
         return outs, tx.nb
 
 
-def explained(content, ex, chosen, serial, *, counter_line, extras_due, level=Level.B1):
+def explained(content, ex, chosen, serial, *, counter_line, extras_due, level=Level.B1, more=False):
     return explanation_screen(
         ex,
         chosen,
@@ -358,6 +416,7 @@ def explained(content, ex, chosen, serial, *, counter_line, extras_due, level=Le
         serial=serial,
         extras_due=extras_due,
         t=texts_ru,
+        more=more,
     )
 
 
@@ -682,9 +741,11 @@ async def test_extras_and_one_more_show_the_counter_when_it_moves(pool, content,
     q, ex = await serve(pool, contents, T0)
     outs, _ = await tap(pool, contents, T0, q.sent_serial, right(ex))
     line = None if counters[0] is None else texts_ru.COUNTER_UP.format(bar=markup.bar(9, 15), counter=9, top=15)
-    assert outs[0] == Edit(
-        10, explained(content, ex, right(ex), q.sent_serial, counter_line=line, extras_due=case != "one_more")
-    )  # one of the two extras is still owed
+    one_more = case == "one_more"  # there the set is done and nothing is owed: the card offers one more
+    expected = explained(
+        content, ex, right(ex), q.sent_serial, counter_line=line, extras_due=not one_more, more=one_more
+    )
+    assert outs[0] == Edit(10, expected)  # one of the two extras is still owed
     row = (
         await fetch(
             pool, "select purpose, counter_before, counter_after from coach.sent where serial = %s", q.sent_serial

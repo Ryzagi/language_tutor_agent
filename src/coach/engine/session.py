@@ -160,6 +160,26 @@ def one_more(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[Notebo
     return _serve(nb, replace(main_request(nb, tmap, theme_id, rules), purpose=Purpose.ONE_MORE, planned=False))
 
 
+def set_used_up(nb: Notebook) -> bool:
+    """Every slot of today's planned set has been served or skipped."""
+    t = nb.today
+    return t.served_main + t.served_side >= t.main_slots + t.side_slots
+
+
+def can_one_more(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> bool:
+    """A "one more" question is what comes next for him: no question is open, the planned set is used up, no extras
+    are owed, and ``one_more`` has a question to open."""
+    t = nb.today
+    return t.open is None and set_used_up(nb) and t.extras_left == 0 and one_more(nb, tmap, rules)[1] is not None
+
+
+def day_completed(nb: Notebook) -> bool:
+    """Today's planned set is finished, every slot of it answered or skipped: the day counts for the streak when it
+    closes."""
+    t = nb.today
+    return t.answered + t.skipped >= t.main_slots + t.side_slots
+
+
 def can_test_out(nb: Notebook, tmap: ThemeMap, theme_id: str) -> bool:
     """``theme_id`` may be tested out now ("I know this"): the theme allows it (``testout.allowed``), its level is not
     above his, and it is not unservable today (``skip_open``). False for a theme above his level, which he may reach
@@ -349,8 +369,7 @@ def _finish_day(nb: Notebook, rules: Rules) -> tuple[Notebook, ExerciseRequest |
     answered) is neither missed nor absent: both counts and the level counters stay as they were. An unplanned open
     request is dropped and its run ends unused."""
     t = nb.today
-    completed = t.answered + t.skipped >= t.main_slots + t.side_slots
-    streak, used, broken = close_day(nb.streak, completed=completed, day=nb.day, paused=nb.paused, rules=rules)
+    streak, used, broken = close_day(nb.streak, completed=day_completed(nb), day=nb.day, paused=nb.paused, rules=rules)
     effects: list[Effect] = [StreakChanged(streak.current, used, broken)] if streak != nb.streak else []
     nb = replace(nb, streak=streak)
     silent = t.answered == 0

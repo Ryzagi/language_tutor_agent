@@ -53,6 +53,10 @@ RUN_ENDED_NO_STOCK = (
     "Your attempt isn't used up, so try again later."
 )
 DAY_DONE = "🏁 <b>You're all done for today.</b>\nYour next question comes at <b>{time}</b>. If you'd like more, tap “One more”."
+DAY_DONE_NO_MORE = (
+    "🏁 <b>You're all done for today.</b>\nThere are no more extra questions today. "
+    "Your next question comes at <b>{time}</b>."
+)
 BUTTON_ONE_MORE = "➕ One more"
 
 # Task 17
@@ -272,7 +276,11 @@ PLAN_THEMES = (
 )
 BUTTON_PLAN_THEMES_BACK = "‹ Back"
 BUTTON_PLAN_THEMES_MORE = "More ›"
-STATS_TITLE = "📊 <b>Your most common mistakes in the last two weeks</b>"
+STATS_TITLE = "📊 <b>Statistics</b>"
+STATS_TODAY = "Today: <b>{answers}</b> answered, <b>{right}</b> right"
+STATS_TOTAL = "In total: <b>{answers}</b> answered, <b>{right}</b> right ({share}%)"
+STATS_NO_ANSWERS = "No answers yet. The numbers appear after your first question."
+STATS_MISTAKES_TITLE = "<b>Your most common mistakes in the last two weeks</b>"
 STATS_LINE = "{rank}. {title}. Mistakes of this kind: <b>{hits}</b>"
 STATS_NONE = "No repeated mistakes in the last two weeks."
 HELP = (
@@ -283,7 +291,7 @@ HELP = (
     "Everything else opens from one command, /menu. Its message has these buttons:\n"
     "• “Today's question”: the question of the day, if it's still waiting for an answer\n"
     "• “Topic plan”: your topics and the “I know this” buttons\n"
-    "• “Statistics”: your common mistakes over two weeks\n"
+    "• “Statistics”: your answers, your streak and your common mistakes\n"
     "• “My words”: your words to remember and their review\n"
     "• “Friends”: your friends and their streaks\n"
     "• “Profile”: your profile and settings\n"

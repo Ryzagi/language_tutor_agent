@@ -24,6 +24,8 @@ from coach.engine.session import (
     answer_level_up_offer,
     answer_move_down,
     begin_day,
+    can_one_more,
+    day_completed,
     extras_later,
     extras_now,
     one_more,
@@ -90,6 +92,46 @@ def test_extras_are_served_unplanned_until_none_are_left():
     assert req is not None
     nb, _ = record_answer(nb, M, Answer(PP, AnswerKind.EXTRA, R))
     assert extras_now(nb)[1] is None
+
+
+def after_the_set(nb, **today):
+    """nb with its planned set served and answered."""
+    t = nb.today
+    slots = t.main_slots + t.side_slots
+    return replace(nb, today=replace(t, served_main=t.main_slots, served_side=t.side_slots, answered=slots, **today))
+
+
+@pytest.mark.parametrize(
+    "today, expected",
+    [
+        ({}, True),
+        ({"one_more_used": 9}, True),
+        ({"one_more_used": 10}, False),  # §12: up to 10 a day
+        ({"extras_left": 1}, False),  # the questions his mistake owes come first
+        ({"extras_left": 2, "extras_deferred": True}, False),
+        ({"open": ExerciseRequest(PP, Purpose.TEST_OUT, planned=False)}, False),  # a run's next question is open
+    ],
+)
+def test_one_more_comes_next_only_once_the_set_is_done_with_nothing_owed_or_open(today, expected):
+    nb = after_the_set(active(learner(), main_answers=1), **today)
+    assert can_one_more(nb, M) is expected
+    assert can_one_more(nb, M) is expected  # asking changes nothing: the notebook is not touched
+
+
+def test_one_more_does_not_come_next_while_a_planned_slot_is_left_or_no_theme_is_started():
+    nb = replace(active(learner(), main_answers=1), today=DayState(main_slots=2, side_slots=1))
+    assert not can_one_more(nb, M)  # nothing of the set served yet
+    assert not can_one_more(replace(nb, today=replace(nb.today, served_main=2, answered=2)), M)  # the side slot is left
+    assert can_one_more(replace(nb, today=replace(nb.today, served_main=2, served_side=1, answered=3)), M)
+    assert not can_one_more(after_the_set(active(learner(), main_answers=0)), M)  # one more never starts a theme
+
+
+def test_a_day_is_completed_when_every_planned_slot_is_answered_or_skipped():
+    nb = replace(active(learner(), main_answers=1), today=DayState(main_slots=2, side_slots=1))
+    assert not day_completed(nb)
+    assert not day_completed(replace(nb, today=replace(nb.today, answered=2)))
+    assert day_completed(replace(nb, today=replace(nb.today, answered=3)))
+    assert day_completed(replace(nb, today=replace(nb.today, answered=2, skipped=1)))
 
 
 @pytest.mark.parametrize("used, served", [(9, True), (10, False)])  # spec §12: up to 10 a day

@@ -28,7 +28,7 @@ from coach.engine.levels import Level
 from coach.engine.notebook import Answer, ExerciseRequest, Notebook, Outcome, Purpose, ThemeState, progress_of
 from coach.engine.requests import KIND_FOR
 from coach.engine.rules import RULES
-from coach.engine.session import extras_later, extras_now, next_request, record_answer, skip_open
+from coach.engine.session import can_one_more, extras_later, extras_now, next_request, record_answer, skip_open
 from coach.flow import days, friends
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import cards, markup, texts
@@ -156,9 +156,9 @@ async def enter(tx: LearnerTx, now: datetime) -> list[Out]:
 async def serve_next(tx: LearnerTx, now: datetime, *, resend: bool = False) -> list[Out]:
     """What Next and /today (``resend``) give him: the open question, when it was lost on its way or asked for again,
     else the next one; once the planned set is used up the extras put off, then the day's end: the day card, and once
-    that was shown today a message that the day is done, with the button for one more. It is a message for Next too:
-    a learner who got only a notice at the top of the screen kept tapping Next (2026-12-23). Before he is done with
-    onboarding nothing is served: he gets his step again."""
+    that was shown today a message that the day is done, with the button for one more while one can be had. It is a
+    message for Next too: a learner who got only a notice at the top of the screen kept tapping Next (2026-12-23).
+    Before he is done with onboarding nothing is served: he gets his step again."""
     if tx.learner.onboarding_step != "done":
         from coach.flow import onboarding  # onboarding imports this module
 
@@ -196,6 +196,8 @@ async def serve_next(tx: LearnerTx, now: datetime, *, resend: bool = False) -> l
         return outs + await question_outs(tx, *got, header=header)
     if tx.learner.day_card_day < _nb(tx).day:  # 3
         return outs + await day_end(tx)
+    if not can_one_more(_nb(tx), tx.content.tmap):  # the day's extra questions are used up, or none can be served
+        return [*outs, Send(Screen(t.DAY_DONE_NO_MORE.format(time=_next_time(tx))))]
     more = Button(t.BUTTON_ONE_MORE, More().pack())
     return [*outs, Send(Screen(t.DAY_DONE.format(time=_next_time(tx)), ((more,),)))]
 
@@ -383,6 +385,7 @@ def _explanation(
         extras_due=nb.today.extras_left > 0 and not nb.today.extras_deferred,
         t=_texts(tx),
         ask=ask,
+        more=can_one_more(nb, tx.content.tmap),
     )
 
 

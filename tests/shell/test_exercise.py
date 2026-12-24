@@ -303,6 +303,14 @@ def test_the_explanation_buttons(extras_due):
     assert buttons(screen) == [first, [("r:7", texts_ru.BUTTON_RULE), ("rp:7", texts_ru.BUTTON_REPORT)]]
 
 
+def test_the_explanation_of_a_finished_day_offers_one_more_in_place_of_next():  # a learner kept tapping Next
+    kwargs = {"theme_title": "t", "title_lang": "ru", "explain_lang": "ru", "level": Level.B1, "counter_line": None}
+    screen = explanation_screen(ex(), 0, serial=7, extras_due=False, t=texts_ru, more=True, **kwargs)
+    assert buttons(screen)[0] == [("m", texts_ru.BUTTON_ONE_MORE)]
+    assert buttons(screen)[1] == [("r:7", texts_ru.BUTTON_RULE), ("rp:7", texts_ru.BUTTON_REPORT)]
+    assert ("n", texts_ru.BUTTON_NEXT) not in [b for row in buttons(screen) for b in row]
+
+
 def test_an_expired_question_keeps_its_text_and_loses_its_buttons():
     screen = expired_screen(ex(LONG), t=texts_ru)
     assert screen.rows == ()

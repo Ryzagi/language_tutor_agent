@@ -14,9 +14,11 @@ from coach.engine import session
 from coach.engine.levels import Level
 from coach.engine.notebook import PASSED_STATES, Notebook, Origin, TagHit, ThemeProgress, ThemeState, progress_of
 from coach.engine.rules import RULES
+from coach.engine.streak import close_day
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import markup, texts
 from coach.render.callbacks import Menu, Misc, TestOut
+from coach.store import stock
 from coach.store.learners import LearnerTx
 
 _CHECKED_STATES = frozenset({ThemeState.CHECKED, ThemeState.CHECKED_ONCE})
@@ -185,16 +187,43 @@ def common_mistakes(nb: Notebook, days: int) -> list[tuple[str, int]]:
 
 
 async def stats(tx: LearnerTx) -> list[Out]:
-    """/stats: the three families of mistakes he made most over the last ``tag_window_days`` (§12), each named by the
-    theme that owns its most frequent tag, with its count."""
+    """/stats: his numbers, then his mistakes. The exercises he answered today and in all, with how many right and the
+    share of those; his streak, with today in it once today's set is done, as his day card shows it; the themes of his
+    level he has learned; each active theme with its bar. Then the three families of mistakes he made most over the
+    last ``tag_window_days`` (§12), each named by the theme that owns its most frequent tag, with its count, or a line
+    that there are none. The numbers are there from his first day: the mistakes alone left a new learner one line that
+    said nothing (2026-12-23)."""
     nb, t = _nb(tx), _texts(tx)
+    counts = await stock.answer_counts(tx, nb.day)
+    numbers = [t.STATS_TODAY.format(answers=counts.today, right=counts.today_right)]
+    if counts.total:
+        share = round(100 * counts.total_right / counts.total)
+        numbers.append(t.STATS_TOTAL.format(answers=counts.total, right=counts.total_right, share=share))
+    else:
+        numbers = [t.STATS_NO_ANSWERS]
+    streak = nb.streak
+    if session.day_completed(nb):
+        streak = close_day(streak, completed=True, day=nb.day, paused=nb.paused)[0]
+    numbers.append(t.DAY_CARD_STREAK.format(days=streak.current))
+    of_level = [progress_of(nb, theme.id).state for theme in tx.content.tmap.at(nb.level)]
+    passed = sum(state in PASSED_STATES for state in of_level)
+    numbers.append(t.PLAN_MASTERED.format(level=nb.level.label, passed=passed, total=len(of_level)))
+    parts = [t.STATS_TITLE, "\n".join(numbers)]
+    for theme_id in plan_order.active(nb):
+        counter = progress_of(nb, theme_id).counter
+        bar = markup.bar(counter, RULES.pass_at)
+        parts.append(
+            t.DAY_CARD_PROGRESS.format(title=_title(tx, theme_id), bar=bar, counter=counter, top=RULES.pass_at)
+        )
     ranked = common_mistakes(nb, RULES.tag_window_days)
-    if not ranked:
-        return [Send(Screen(t.STATS_NONE))]
-    lines = [t.STATS_TITLE]
-    for rank, (owner, hits) in enumerate(ranked[:_STATS_TOP], start=1):
-        lines.append(t.STATS_LINE.format(rank=rank, title=_title(tx, owner), hits=hits))
-    return [Send(Screen("\n".join(lines)))]
+    if ranked:
+        mistakes = [t.STATS_MISTAKES_TITLE]
+        for rank, (owner, hits) in enumerate(ranked[:_STATS_TOP], start=1):
+            mistakes.append(t.STATS_LINE.format(rank=rank, title=_title(tx, owner), hits=hits))
+        parts.append("\n".join(mistakes))
+    else:
+        parts.append(t.STATS_NONE)
+    return [Send(Screen("\n\n".join(parts)))]
 
 
 def _menu_button(text: str, key: str) -> Button:

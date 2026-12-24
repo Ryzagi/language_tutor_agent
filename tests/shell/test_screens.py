@@ -1,5 +1,6 @@
 import html
 from dataclasses import replace
+from datetime import datetime, timedelta
 from typing import Any
 
 import pytest
@@ -7,16 +8,17 @@ from aiogram.methods import AnswerCallbackQuery
 
 from coach.content.model import Content
 from coach.engine.levels import Level
-from coach.engine.notebook import Notebook, Origin, TagHit, ThemeState, with_progress
+from coach.engine.notebook import Notebook, Origin, Streak, TagHit, ThemeState, with_progress
 from coach.engine.plan import queue
 from coach.engine.reviews import start_reviews
 from coach.engine.rules import RULES
 from coach.engine.session import new_notebook
-from coach.flow import screens
+from coach.flow import daily, screens
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import markup, texts_ru
 from coach.render.callbacks import Misc
 from coach.render.callbacks import TestOut as TestOutData  # pytest would try to collect a name starting "Test"
+from coach.store import stock
 from coach.store.learners import learner_tx
 from tests.shell.conftest import T0, make_learner
 
@@ -162,9 +164,97 @@ async def test_a_theme_of_the_list_starts_its_test_out_through_the_bot(harness):
         assert tx.nb.test_out is not None and tx.nb.test_out.theme_id == others[1]
 
 
-async def test_stats_with_no_mistakes(pool, content, contents):
-    await make_learner(pool, content)
-    assert await shown(pool, contents, screens.stats) == [Send(Screen(texts_ru.STATS_NONE))]
+def numbers(out: Out) -> list[str]:
+    """The lines of the statistics' block of numbers, under its title."""
+    assert isinstance(out, Send) and out.screen.rows == ()
+    title, block, *_ = out.screen.text.split("\n\n")
+    assert title == texts_ru.STATS_TITLE
+    return block.split("\n")
+
+
+async def answer_next(pool, contents, at: datetime, pick: str) -> None:
+    """His next question served and answered: ``pick`` is "right", "wrong" or "dont_know"."""
+    async with learner_tx(pool, contents, TG, at) as tx:
+        (q,) = [o for o in await daily.serve_next(tx, at) if isinstance(o, Send) and o.sent_serial is not None]
+        sent = await stock.get_sent(tx, q.sent_serial)
+    options = sent.exercise.options
+    option = 9 if pick == "dont_know" else next(i for i, o in enumerate(options) if o.right is (pick == "right"))
+    async with learner_tx(pool, contents, TG, at + timedelta(seconds=30)) as tx:
+        await daily.answer(tx, tx.now, sent.serial, option, 10)
+
+
+async def test_stats_of_a_new_learner_say_something_before_his_first_answer(pool, content, contents):
+    """A learner opened her statistics three times on her first evening and read one line about mistakes (2026-12-23)."""
+    nb = new_notebook(Level.B1, content.tmap)
+    await make_learner(pool, content, nb=nb)
+    (stats,) = await shown(pool, contents, screens.stats)
+    b1 = ids(content, Level.B1)
+    assert numbers(stats) == [
+        texts_ru.STATS_NO_ANSWERS,
+        texts_ru.DAY_CARD_STREAK.format(days=0),
+        texts_ru.PLAN_MASTERED.format(level="B1", passed=0, total=len(b1)),
+    ]
+    progress = texts_ru.DAY_CARD_PROGRESS.format(
+        title=escaped(content, nb.first_theme), bar=markup.bar(0, RULES.pass_at), counter=0, top=RULES.pass_at
+    )
+    assert stats.screen.text.split("\n\n")[2:] == [progress, texts_ru.STATS_NONE]
+    assert texts_ru.STATS_MISTAKES_TITLE not in stats.screen.text  # no heading over an empty list
+
+
+async def test_stats_count_his_answers_today_and_in_all_with_the_share_right(pool, content, contents):
+    await make_learner(pool, content, nb=new_notebook(Level.B1, content.tmap))
+    for minute, pick in enumerate(["right", "wrong", "dont_know"]):  # "I don't know" is an answer that is not right
+        await answer_next(pool, contents, T0 + timedelta(minutes=minute), pick)
+    (stats,) = await shown(pool, contents, screens.stats)
+    assert numbers(stats)[:2] == [
+        texts_ru.STATS_TODAY.format(answers=3, right=1),
+        texts_ru.STATS_TOTAL.format(answers=3, right=1, share=33),
+    ]
+    assert "Сегодня: ответов <b>3</b>, верных <b>1</b>" in stats.screen.text
+    assert "Всего: ответов <b>3</b>, верных <b>1</b> (33%)" in stats.screen.text
+    async with pool.connection() as conn:  # the right answer was to a question of an earlier day
+        await conn.execute("update coach.sent set learner_day = 0 where outcome = 'right'")
+        await conn.execute("update coach.sent set answered_at = null, outcome = null where outcome = 'dont_know'")
+    (stats,) = await shown(pool, contents, screens.stats)
+    assert numbers(stats)[:2] == [  # a question not answered is not counted
+        texts_ru.STATS_TODAY.format(answers=1, right=0),
+        texts_ru.STATS_TOTAL.format(answers=2, right=1, share=50),
+    ]
+
+
+async def test_stats_count_only_his_own_answers(pool, content, contents):
+    await make_learner(pool, content, nb=new_notebook(Level.B1, content.tmap))
+    await answer_next(pool, contents, T0, "right")
+    await make_learner(pool, content, tg_user_id=TG + 1, nb=new_notebook(Level.B1, content.tmap))
+    async with learner_tx(pool, contents, TG + 1, T0) as tx:
+        (stats,) = await screens.stats(tx)
+    assert numbers(stats)[0] == texts_ru.STATS_NO_ANSWERS
+
+
+@pytest.mark.parametrize("answered, days", [(2, 4), (3, 5)])  # 3 planned a day: today is in it once the set is done
+async def test_stats_show_the_streak_with_today_in_it_once_the_set_is_done(pool, content, contents, answered, days):
+    nb = replace(new_notebook(Level.B1, content.tmap), streak=Streak(current=4, longest=6))
+    nb = replace(nb, day=7, today=replace(nb.today, served_main=answered, answered=answered))
+    await make_learner(pool, content, nb=nb)
+    (stats,) = await shown(pool, contents, screens.stats)
+    assert texts_ru.DAY_CARD_STREAK.format(days=days) in numbers(stats)
+
+
+async def test_stats_show_every_active_theme_with_its_bar_and_the_themes_learned(pool, content, contents):
+    b1 = ids(content, Level.B1)
+    nb = edit(new_notebook(Level.B1, content.tmap), b1[0], counter=9, main_answers=9)
+    nb = edit(nb, b1[1], state=ThemeState.ACTIVE, started_on=3, counter=2, main_answers=2)
+    nb = edit(nb, b1[2], state=ThemeState.PASSED_DROPPED)
+    await make_learner(pool, content, nb=replace(nb, day=5))
+    (stats,) = await shown(pool, contents, screens.stats)
+    assert texts_ru.PLAN_MASTERED.format(level="B1", passed=1, total=len(b1)) in numbers(stats)
+    bars = [
+        texts_ru.DAY_CARD_PROGRESS.format(
+            title=escaped(content, theme_id), bar=markup.bar(counter, RULES.pass_at), counter=counter, top=RULES.pass_at
+        )
+        for theme_id, counter in [(b1[0], 9), (b1[1], 2)]  # by the day each started
+    ]
+    assert stats.screen.text.split("\n\n")[2:4] == bars
 
 
 async def test_stats_ranks_the_top_families_of_the_last_two_weeks(pool, content, contents):
@@ -186,6 +276,8 @@ async def test_stats_ranks_the_top_families_of_the_last_two_weeks(pool, content,
     positions = [stats.screen.text.find(line) for line in lines]
     assert -1 not in positions and positions == sorted(positions)
     assert stats.screen.text.startswith(texts_ru.STATS_TITLE)
+    assert stats.screen.text.split("\n\n")[-1] == "\n".join([texts_ru.STATS_MISTAKES_TITLE, *lines])  # the last block
+    assert texts_ru.STATS_NONE not in stats.screen.text
 
 
 async def test_help_carries_the_credits_button_and_credits_answer_it(pool, content, contents):
@@ -205,7 +297,8 @@ async def test_plan_stats_help_and_credits_through_the_bot(harness):
     await harness.say(TG, "/plan")
     assert texts_ru.PLAN_LEVEL.format(level="B1") in harness.last(TG).text
     await harness.say(TG, "/stats")
-    assert harness.last(TG).text == texts_ru.STATS_NONE
+    assert harness.last(TG).text.startswith(texts_ru.STATS_TITLE + "\n\n" + texts_ru.STATS_NO_ANSWERS)
+    assert harness.last(TG).text.endswith(texts_ru.STATS_NONE)
     await harness.say(TG, "/help")
     help_ = harness.last(TG)
     assert (help_.text, help_.buttons) == (texts_ru.HELP, [CREDITS])

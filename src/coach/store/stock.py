@@ -59,6 +59,12 @@ _ANSWER = (
     "update coach.sent set answered_at = %s, option_index = %s, outcome = %s, late = %s, counter_before = %s,"
     " counter_after = %s where learner_id = %s and serial = %s and answered_at is null and not expired returning serial"
 )
+_COUNTS = (
+    "select count(*) filter (where learner_day = %s) as today,"
+    " count(*) filter (where learner_day = %s and outcome = 'right') as today_right,"
+    " count(*) as total, count(*) filter (where outcome = 'right') as total_right"
+    " from coach.sent where learner_id = %s and answered_at is not null"
+)
 _OPEN = "answered_at is null and not expired"
 _EXPIRE_BEFORE = f"update coach.sent set expired = true where learner_id = %s and learner_day < %s and {_OPEN}"
 _EXPIRE = f"update coach.sent set expired = true where learner_id = %s and serial = %s and {_OPEN}"
@@ -146,6 +152,24 @@ async def get_sent(tx: LearnerTx, serial: int) -> SentExercise | None:
         counter_after=row["counter_after"],
         expired=row["expired"],
     )
+
+
+@dataclass(frozen=True)
+class AnswerCounts:
+    """How many exercises he has answered and how many of those right: the ones served on one learner-day, and all."""
+
+    today: int
+    today_right: int
+    total: int
+    total_right: int
+
+
+async def answer_counts(tx: LearnerTx, learner_day: int) -> AnswerCounts:
+    """His answers so far, with those to the questions of ``learner_day`` counted apart. "I don't know" is an answer
+    that is not right; a placement test's answers are not exercises and are not counted."""
+    row = await (await tx.conn.execute(_COUNTS, (learner_day, learner_day, tx.learner.id))).fetchone()
+    assert row is not None, "an aggregate always gives one row"
+    return AnswerCounts(row["today"], row["today_right"], row["total"], row["total_right"])
 
 
 async def mark_answered(

@@ -34,8 +34,7 @@ async def one_more(tx: LearnerTx, now: datetime) -> list[Out]:
     a question outside the planned set, or a toast saying why there is none."""
     before, tmap = _nb(tx), tx.content.tmap
     today = before.today
-    set_left = today.served_main + today.served_side < today.main_slots + today.side_slots
-    if today.open is not None or set_left or today.extras_left > 0:
+    if today.open is not None or not session.set_used_up(before) or today.extras_left > 0:
         return await daily.serve_next(tx, now)
     got = await daily.reserve_open(tx, "one_more", lambda nb: session.one_more(nb, tmap))
     if got is not None:

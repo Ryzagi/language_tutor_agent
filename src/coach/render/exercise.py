@@ -15,7 +15,7 @@ from coach.content.model import Exercise, ExerciseKind, Option, ThemeInfo
 from coach.engine.levels import Level
 from coach.flow.out import Button, Screen
 from coach.render import markup, texts_ru
-from coach.render.callbacks import Ans, Ask, Later, Next, Report, Rule
+from coach.render.callbacks import Ans, Ask, Later, More, Next, Report, Rule
 
 _DONT_KNOW = 9  # the option index of "I don't know"
 _LETTERS = "ABCD"
@@ -101,6 +101,7 @@ def explanation_screen(
     extras_due: bool,
     t: ModuleType,
     ask: bool = False,
+    more: bool = False,
 ) -> Screen:
     """The explanation after an answer: ``counter_line`` (interface text, placed as given) over the theme; the
     verdict, the correct sentence in bold, the words that fill its gap underlined, and why it is right; his own wrong
@@ -110,7 +111,9 @@ def explanation_screen(
     took the crosses of the other options for her own mistake, 2026-12-23).
     ``chosen`` is the option index, None for "I don't know". From B1 the exercise's English term follows a Russian
     ``theme_title`` (``title_lang`` "ru") in brackets; an English title is the term already, so it stands alone.
-    ``ask`` adds the button that asks the coach a question, while that is switched on."""
+    ``ask`` adds the button that asks the coach a question, while that is switched on. ``more``: his day's set is done
+    and a question outside it can be had, so the first button is One more in place of Next and practising on takes one
+    tap (a learner whose day was done tapped Next eight times, 2026-12-23)."""
     right = next(o for o in ex.options if o.right)
     mine = None if chosen is None else ex.options[chosen]
     if mine is None:
@@ -136,7 +139,7 @@ def explanation_screen(
         parts.append(_others(others, explain_lang, t))
     if ex.gloss:
         parts.append(t.EXPLAIN_GLOSS.format(gloss=html.escape(ex.gloss)))
-    first = [Button(t.BUTTON_NEXT, Next().pack())]
+    first = [Button(t.BUTTON_ONE_MORE, More().pack()) if more else Button(t.BUTTON_NEXT, Next().pack())]
     if extras_due:
         first.append(Button(t.BUTTON_LATER, Later().pack()))
     rows: tuple[tuple[Button, ...], ...] = (
