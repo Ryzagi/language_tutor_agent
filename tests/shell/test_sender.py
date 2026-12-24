@@ -131,8 +131,8 @@ async def test_a_refused_edit_is_skipped_and_the_rest_still_goes(bot, session, s
 
 
 async def test_a_toast_without_a_tap_is_sent_as_a_message(bot, session, sender):
-    assert await sender.deliver(bot, CHAT, 0, [Toast(texts_ru.TOAST_DAY_DONE), Toast()]) is True
-    assert [(type(c), c.text) for c in session.calls] == [(SendMessage, texts_ru.TOAST_DAY_DONE)]
+    assert await sender.deliver(bot, CHAT, 0, [Toast(texts_ru.TOAST_ONE_MOMENT), Toast()]) is True
+    assert [(type(c), c.text) for c in session.calls] == [(SendMessage, texts_ru.TOAST_ONE_MOMENT)]
 
 
 async def test_the_message_id_and_marks_are_stored_once_telegram_accepted(pool, contents, content, bot, sender):

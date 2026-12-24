@@ -11,7 +11,6 @@ SHARED = [
     "TOAST_ALREADY_ANSWERED",
     "TOAST_EXPIRED",
     "TOAST_PRESS_START",
-    "TOAST_DAY_DONE",
     "TOAST_ONE_MOMENT",
     "REPLY_USE_BUTTONS",
     "REPLY_PRESS_START",
@@ -31,6 +30,8 @@ def test_every_text_is_a_non_empty_string_and_toasts_fit_telegram():
     [
         ("EXPLAIN_YOUR_CHOICE", {"why"}),
         ("EXPLAIN_WRONG_OPTION", {"option"}),
+        ("EXPLAIN_OTHER_OPTION", {"option", "why"}),
+        ("PLAN_OTHER_THEMES_BUTTON", {"count"}),
         ("EXPLAIN_THEME", {"title"}),
         ("EXPLAIN_THEME_TERM", {"title", "term"}),
         ("EXPLAIN_GLOSS", {"gloss"}),

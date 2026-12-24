@@ -93,9 +93,12 @@ def crossed(o: Option) -> str:
     return f"<blockquote>❌ {html.escape(o.text)}</blockquote>"
 
 
-def other(o: Option, lang: str = "ru") -> str:
-    """The part of a wrong option he did not choose: its quote, its explanation under it as plain text."""
-    return f"{crossed(o)}\n{why(o, lang)}"
+def folded(options, lang: str = "ru") -> str:
+    """The part of the wrong options he did not choose: one quote that opens at a tap, its title, then each option in
+    bold behind a bullet with its explanation under it and a blank line between two of them. No cross in it."""
+    title = texts_ru.EXPLAIN_OTHERS if len(options) > 1 else texts_ru.EXPLAIN_OTHER
+    items = "\n\n".join(f"• <b>{html.escape(o.text)}</b>\n{why(o, lang)}" for o in options)
+    return f"<blockquote expandable>{title}\n{items}</blockquote>"
 
 
 def choice(o: Option, lang: str = "ru") -> str:
@@ -185,31 +188,46 @@ def test_the_question_of_every_kind_under_its_label(kind, options, level):
 
 
 @pytest.mark.parametrize("chosen, verdict", [(0, texts_ru.EXPLAIN_RIGHT), (None, texts_ru.EXPLAIN_DONT_KNOW)])
-def test_right_and_dont_know_show_every_wrong_option_in_its_own_quote(chosen, verdict):
+def test_right_and_dont_know_fold_the_wrong_options_into_one_quote_and_show_no_cross(chosen, verdict):
     text = explain(chosen)
-    assert parts(text) == [THEME, "\n".join([verdict, CORRECT, why(SHORT[0], "ru")]), *(other(o) for o in SHORT[1:])]
-    assert "<blockquote expandable>" not in text  # nothing is folded
+    assert text == "\n\n".join([THEME, "\n".join([verdict, CORRECT, why(SHORT[0], "ru")]), folded(SHORT[1:])])
+    # a learner saw the crosses of the other options first and took a right answer for a wrong one (2026-12-23)
+    assert "❌" not in text
+    assert text.count("<blockquote expandable>") == 1
 
 
 @pytest.mark.parametrize("chosen, others", [(1, (2, 3)), (2, (1, 3)), (3, (1, 2))])
-def test_a_wrong_answer_shows_his_choice_first_then_the_other_wrong_options_in_order(chosen, others):
+def test_a_wrong_answer_shows_his_choice_in_the_open_and_folds_the_other_wrong_options_in_order(chosen, others):
     text = explain(chosen)
-    assert parts(text) == [
-        THEME,
-        "\n".join([texts_ru.EXPLAIN_WRONG, CORRECT, why(SHORT[0], "ru")]),
-        choice(SHORT[chosen]),
-        *(other(SHORT[i]) for i in others),
-    ]
+    assert text == "\n\n".join(
+        [
+            THEME,
+            "\n".join([texts_ru.EXPLAIN_WRONG, CORRECT, why(SHORT[0], "ru")]),
+            choice(SHORT[chosen]),
+            folded([SHORT[i] for i in others]),
+        ]
+    )
+    assert text.count("❌") == 2  # the verdict's and his own choice's
+
+
+def test_one_wrong_option_left_is_folded_under_a_title_in_the_singular_and_none_leaves_no_quote():
+    three = SHORT[:3]  # 3 options, as preferred at A0 to A2
+    text = explain(1, ex(three))
+    assert text.endswith("\n\n" + folded([three[2]]))
+    assert texts_ru.EXPLAIN_OTHER in text and texts_ru.EXPLAIN_OTHERS not in text
+    assert "<blockquote expandable>" not in explain(1, ex(SHORT[:2]))  # his wrong choice was the only wrong option
 
 
 def test_english_explanations_take_the_english_lines():
     text = explain(1, explain_lang="en")
-    assert parts(text)[1:] == [
-        "\n".join([texts_ru.EXPLAIN_WRONG, CORRECT, why(SHORT[0], "en")]),
-        choice(SHORT[1], "en"),
-        other(SHORT[2], "en"),
-        other(SHORT[3], "en"),
-    ]
+    assert text == "\n\n".join(
+        [
+            THEME,
+            "\n".join([texts_ru.EXPLAIN_WRONG, CORRECT, why(SHORT[0], "en")]),
+            choice(SHORT[1], "en"),
+            folded(SHORT[2:], "en"),
+        ]
+    )
     assert "ru why" not in text
 
 
@@ -239,7 +257,8 @@ def test_the_theme_is_named_once_with_the_english_term_from_b1(level, term):
 def test_a_glossed_word_is_explained_last(chosen):
     text = explain(chosen, ex(gloss="tenant - someone who rents <a flat>"))
     assert parts(text)[-1] == texts_ru.EXPLAIN_GLOSS.format(gloss="tenant - someone who rents &lt;a flat&gt;")
-    assert parts(explain(chosen))[-1] == other(SHORT[3])  # without a gloss the last wrong option ends the card
+    last = "\n\n" + f"• <b>{html.escape(SHORT[3].text)}</b>\n{why(SHORT[3], 'ru')}</blockquote>"
+    assert explain(chosen).endswith(last)  # without a gloss the folded options end the card, the last wrong one last
 
 
 @pytest.mark.parametrize("kind", list(ExerciseKind))
@@ -256,8 +275,9 @@ def test_the_explanation_of_every_kind_in_its_fixed_shape(kind, options, level):
             "\n".join([texts_ru.EXPLAIN_WRONG, correct, why(options[0], "ru")]),
             f"<blockquote>❌ {html.escape(options[2].text)}</blockquote>\n"
             + texts_ru.EXPLAIN_YOUR_CHOICE.format(why=why(options[2], "ru")),
-            f"<blockquote>❌ {html.escape(options[1].text)}</blockquote>\n{why(options[1], 'ru')}",
-            f"<blockquote>❌ {html.escape(options[3].text)}</blockquote>\n{why(options[3], 'ru')}",
+            f"<blockquote expandable>{texts_ru.EXPLAIN_OTHERS}\n"
+            + f"• <b>{html.escape(options[1].text)}</b>\n{why(options[1], 'ru')}\n\n"
+            + f"• <b>{html.escape(options[3].text)}</b>\n{why(options[3], 'ru')}</blockquote>",
             texts_ru.EXPLAIN_GLOSS.format(gloss="tenant &lt;a flat&gt;"),
         ]
     )
@@ -311,7 +331,7 @@ def test_the_rule_card():
     assert card_screen(card) == "\n\n".join(
         [
             texts_ru.RULE_CARD_TITLE.format(title="Present Perfect &lt;1&gt;"),
-            "Rule &amp; &lt;why&gt;.",
+            "<blockquote>Rule &amp; &lt;why&gt;.</blockquote>",  # the rule itself in a quote (founder, 2026-12-24)
             "<code>have / has + V3 &lt;&amp;&gt;</code>",
             "<blockquote>I <b>have been</b> to &lt;London&gt;.\nShe <b>has lost</b> her keys &amp; phone.</blockquote>",
             texts_ru.RULE_CARD_TRAP.format(trap="«I was in London» &amp; &lt;so on&gt;."),
@@ -324,7 +344,7 @@ def test_a_rule_card_without_a_pattern_or_a_trap():
     assert card_screen(card) == "\n\n".join(
         [
             texts_ru.RULE_CARD_TITLE.format(title="Present Perfect &lt;1&gt;"),
-            "Rule.",
+            "<blockquote>Rule.</blockquote>",
             "<blockquote>One <b>a</b>.\nTwo <b>b</b>.\nThree <b>c</b>.</blockquote>",
         ]
     )
@@ -335,7 +355,7 @@ def test_a_card_converted_from_text_shows_its_title_and_summary():  # the migrat
     assert card_screen(card) == "\n\n".join(
         [
             texts_ru.RULE_CARD_TITLE.format(title="Present Perfect &lt;1&gt;"),
-            "The whole old card &amp; its &lt;examples&gt;.",
+            "<blockquote>The whole old card &amp; its &lt;examples&gt;.</blockquote>",
         ]
     )
 

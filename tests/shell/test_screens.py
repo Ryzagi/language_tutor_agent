@@ -13,7 +13,7 @@ from coach.engine.reviews import start_reviews
 from coach.engine.rules import RULES
 from coach.engine.session import new_notebook
 from coach.flow import screens
-from coach.flow.out import Button, Out, Screen, Send
+from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import markup, texts_ru
 from coach.render.callbacks import Misc
 from coach.render.callbacks import TestOut as TestOutData  # pytest would try to collect a name starting "Test"
@@ -76,6 +76,90 @@ async def test_plan_shows_level_progress_gaps_themes_and_test_out_buttons(pool, 
     assert [line for line in lines if line not in plan.screen.text] == []
     # "I know this" where can_test_out allows it: his level, active or in the plan, attempt unused; never above B1
     assert datas(plan) == [TestOutData(th=t, v=1).pack() for t in (b1[0], b1[3], b1[6])]
+
+
+def other_themes(content: Content, nb: Notebook) -> tuple[list[str], list[str]]:
+    """The themes of a fresh B1 notebook the plan names (the active one and the next three), and the others."""
+    b1 = ids(content, Level.B1)
+    named = [nb.first_theme, *queue(nb, content.tmap)[:3]]
+    assert len(b1) == 7 and set(named) <= set(b1)  # all seven may be tested out: more than the plan gives buttons
+    return named, [theme_id for theme_id in b1 if theme_id not in named]
+
+
+def themes_page(value: Any) -> str:
+    return Misc(k="themes", v=str(value)).pack()
+
+
+async def test_plan_with_many_themes_to_test_out_names_its_own_and_leaves_the_others_to_one_button(
+    pool, content, contents
+):
+    """A button for every theme of a level was dozens of buttons under the plan (founder, 2026-12-24)."""
+    nb = new_notebook(Level.B1, content.tmap)
+    await make_learner(pool, content, nb=nb)
+    named, others = other_themes(content, nb)
+    (plan,) = await shown(pool, contents, screens.plan)
+    assert datas(plan) == [*(TestOutData(th=t, v=1).pack() for t in named), themes_page(0)]
+    assert all(escaped(content, t) in plan.screen.text for t in named)  # each button's theme is one the text names
+    assert (
+        plan.screen.rows[-1][0].text == texts_ru.PLAN_OTHER_THEMES_BUTTON.format(count=len(others)) == "Другие темы: 3"
+    )
+
+
+async def test_the_other_themes_are_a_list_in_pages_that_turns_in_its_own_message(pool, content, contents, monkeypatch):
+    monkeypatch.setattr(screens, "_THEMES_PER_PAGE", 2)
+    nb = new_notebook(Level.B1, content.tmap)
+    await make_learner(pool, content, nb=nb)
+    _, others = other_themes(content, nb)
+
+    def page(n: int, turn: list[tuple[str, int]]) -> Screen:
+        themes = others[(n - 1) * 2 : n * 2]
+        rows = [(Button(content.title(t), TestOutData(th=t, v=1).pack()),) for t in themes]
+        rows.append(tuple(Button(label, themes_page(to)) for label, to in turn))
+        return Screen(texts_ru.PLAN_THEMES + "\n" + texts_ru.WORDS_PAGE.format(page=n, pages=2), tuple(rows))
+
+    async def tapped(value: Any) -> list[Out]:
+        return await shown(pool, contents, lambda tx: screens.plan_themes(tx, str(value), 55))
+
+    first, second = page(1, [(texts_ru.BUTTON_PLAN_THEMES_MORE, 2)]), page(2, [(texts_ru.BUTTON_PLAN_THEMES_BACK, 1)])
+    assert await tapped(0) == [Send(first)]  # the plan's button: a new message, the plan stays above it
+    assert await tapped(2) == [Edit(55, second)]  # a page button turns the tapped message
+    assert await tapped(1) == [Edit(55, first)]
+    assert await tapped(9) == [Edit(55, second)]  # a page the list no longer has: its last one
+    for value in ("x", "-1", "", "1.5", "²"):  # "²" is a digit to str.isdigit and no number to int
+        assert await tapped(value) == [Toast(texts_ru.TOAST_OLD_BUTTON)]
+
+
+async def test_a_short_list_of_other_themes_has_no_pages_and_none_left_is_an_old_button(pool, content, contents):
+    nb = new_notebook(Level.B1, content.tmap)
+    await make_learner(pool, content, nb=nb)
+    _, others = other_themes(content, nb)
+    (listed,) = await shown(pool, contents, lambda tx: screens.plan_themes(tx, "0", None))
+    assert isinstance(listed, Send) and listed.screen.text == texts_ru.PLAN_THEMES
+    assert datas(listed) == [TestOutData(th=t, v=1).pack() for t in others]  # no row of page buttons
+    async with learner_tx(pool, contents, TG, T0) as tx:  # one theme's attempt used: six left, each on the plan
+        tx.nb = edit(tx.nb, others[0], test_out_used=True)
+    (plan,) = await shown(pool, contents, screens.plan)
+    assert themes_page(0) not in datas(plan) and len(datas(plan)) == 6
+    assert await shown(pool, contents, lambda tx: screens.plan_themes(tx, "1", 55)) == [
+        Toast(texts_ru.TOAST_OLD_BUTTON)
+    ]
+
+
+async def test_a_theme_of_the_list_starts_its_test_out_through_the_bot(harness):
+    nb = new_notebook(Level.B1, harness.content.tmap)
+    await make_learner(harness.pool, harness.content, nb=nb)
+    _, others = other_themes(harness.content, nb)
+    await harness.say(TG, "/plan")
+    plan = harness.last(TG)
+    await harness.tap(TG, themes_page(0), message_id=plan.message_id)
+    listed = harness.last(TG)
+    assert listed.message_id != plan.message_id and listed.text == texts_ru.PLAN_THEMES
+    assert listed.labels == [harness.content.title(t) for t in others]
+    await harness.tap(TG, listed.buttons[1], message_id=listed.message_id)
+    question = harness.last(TG)
+    assert question.text.startswith(texts_ru.RUN_COUNTER.format(n=1, total=5))
+    async with learner_tx(harness.pool, harness.contents, TG, T0) as tx:
+        assert tx.nb.test_out is not None and tx.nb.test_out.theme_id == others[1]
 
 
 async def test_stats_with_no_mistakes(pool, content, contents):

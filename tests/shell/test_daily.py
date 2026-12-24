@@ -288,8 +288,11 @@ async def test_a_skipped_slot_goes_to_the_next_active_theme(pool, content, conte
     assert (sent.purpose, sent.exercise.theme_id) == (Purpose.MAIN, second)  # the engine's next pick
 
 
-@pytest.mark.parametrize("card_day, resend, expected", [(0, False, "card"), (1, True, "done"), (1, False, "toast")])
-async def test_a_used_up_set(pool, content, contents, day_end, card_day, resend, expected):
+@pytest.mark.parametrize("card_day, resend, expected", [(0, False, "card"), (1, True, "done"), (1, False, "done")])
+async def test_a_used_up_set_ends_with_the_day_card_then_with_a_message_that_the_day_is_done(
+    pool, content, contents, day_end, card_day, resend, expected
+):
+    """Next gets the message too, with its button for one more: a notice at the top of the screen was not seen."""
     nb = new_notebook(Level.B1, content.tmap)
     await make_learner(
         pool, content, nb=replace(nb, today=replace(nb.today, served_main=3, answered=3)), day_card_day=card_day
@@ -297,7 +300,8 @@ async def test_a_used_up_set(pool, content, contents, day_end, card_day, resend,
     async with learner_tx(pool, contents, 1001, T0) as tx:
         outs = await daily.serve_next(tx, T0, resend=resend)
     done = Send(Screen(texts_ru.DAY_DONE.format(time="21:40"), ((Button(texts_ru.BUTTON_ONE_MORE, More().pack()),),)))
-    assert outs == {"card": [DAY_END], "done": [done], "toast": [Toast(texts_ru.TOAST_DAY_DONE)]}[expected]
+    assert outs == {"card": [DAY_END], "done": [done]}[expected]
+    assert not any(isinstance(out, Toast) for out in outs)
 
 
 @pytest.mark.parametrize("case", ["unknown", "run", "main"])

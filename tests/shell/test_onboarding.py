@@ -232,14 +232,18 @@ def test_every_built_in_interest_has_a_label_and_the_games_are_built_in():
 async def test_the_greeting_leads_to_the_language_and_english_to_the_interests(harness):
     await harness.say(UID, "/start")
     greeting = harness.last(UID)
-    assert (greeting.text, greeting.buttons) == (texts_ru.ONB_GREETING, [onb("greeting", "go")])
+    assert (greeting.text, greeting.buttons) == (
+        texts_ru.ONB_GREETING,
+        [onb("greeting", "go"), onb("greeting", "lang")],
+    )
     calls = await tap(harness, onb("greeting", "go"))
     assert harness.last(UID).text == texts_ru.ONB_LANGUAGE
     assert layout(calls) == [
         [(texts_ru.BUTTON_LANGUAGE_EN, onb("language", "en"))],
         [(texts_ru.BUTTON_LANGUAGE_ES, onb("language", "es")), (texts_ru.BUTTON_LANGUAGE_DE, onb("language", "de"))],
-        [(texts_ru.BUTTON_LANGUAGE_FR, onb("language", "fr"))],
+        [(texts_ru.BUTTON_LANGUAGE_FR, onb("language", "fr")), (texts_ru.BUTTON_LANGUAGE_ZH, onb("language", "zh"))],
     ]
+    assert texts_ru.BUTTON_LANGUAGE_ZH.startswith("中文")  # Chinese, named in itself (founder, 2026-12-24)
     assert (await learner(harness.pool))["onboarding_step"] == "language"
     async with harness.pool.connection() as conn:  # so that English is seen written, not left at the default
         await conn.execute("update coach.learner set lang = 'xx' where tg_user_id = %s", (UID,))
@@ -251,7 +255,7 @@ async def test_the_greeting_leads_to_the_language_and_english_to_the_interests(h
     assert await events(harness.pool, "language_wanted") == []
 
 
-@pytest.mark.parametrize("code", ["es", "de", "fr"])
+@pytest.mark.parametrize("code", ["es", "de", "fr", "zh"])
 async def test_a_language_coming_soon_answers_with_a_notice_keeps_the_screen_and_is_counted(harness, code):
     await harness.say(UID, "/start")
     await tap(harness, onb("greeting", "go"))
@@ -467,10 +471,12 @@ async def test_the_first_session_is_three_questions_then_the_day_card(harness):
     again = await harness.tap(UID, data, message_id=message_id)  # the last answer, redelivered
     assert toast(again) == texts_ru.TOAST_ALREADY_ANSWERED
     calls = await harness.tap(UID, Next().pack(), message_id=message_id)  # Next on the last explanation
-    assert toast(calls) == texts_ru.TOAST_DAY_DONE and harness.last(UID) == shown
+    done = harness.last(UID)  # a message of its own, not a notice at the top of the screen (founder, 2026-12-24)
+    assert done.message_id > shown.message_id and done.buttons == [More().pack()]
+    assert done.text.startswith(texts_ru.DAY_DONE.partition("\n")[0]) and not toast(calls)
     row = await learner(harness.pool)
     assert (row["onboarding_step"], row["day_card_day"]) == ("done", 1)
-    assert sum(More().pack() in s.buttons for s in harness.chat(UID)) == 1  # one day card
+    assert sum(s.text.startswith(texts_ru.DAY_CARD_TITLE) for s in harness.chat(UID)) == 1  # one day card
 
 
 async def test_a_first_session_whose_last_slot_found_no_exercise_ends_with_the_day_card(harness):
@@ -527,6 +533,7 @@ async def test_a_tap_for_a_passed_step_is_the_old_button_toast(harness):
     greeting, language, interests = harness.chat(UID)[:3]
     for message, data in [
         (greeting, onb("greeting", "go")),
+        (greeting, onb("greeting", "lang")),
         (language, onb("language", "en")),
         (language, onb("language", "es")),
         (interests, onb("interests", "tech")),

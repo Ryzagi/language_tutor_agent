@@ -80,6 +80,14 @@ def _crossed(option: Option, why: str, t: ModuleType) -> str:
     return "\n".join([markup.quote(t.EXPLAIN_WRONG_OPTION.format(option=html.escape(option.text))), why])
 
 
+def _others(options: Sequence[Option], explain_lang: str, t: ModuleType) -> str:
+    """The wrong ``options`` he did not choose, folded into one quote that opens at a tap: its title, then each option
+    in bold behind a bullet with why it is wrong under it, a blank line between two options. No cross stands in it."""
+    title = t.EXPLAIN_OTHERS if len(options) > 1 else t.EXPLAIN_OTHER
+    items = [t.EXPLAIN_OTHER_OPTION.format(option=html.escape(o.text), why=_why(o, explain_lang)) for o in options]
+    return markup.quote("\n".join([title, "\n\n".join(items)]), expandable=True)
+
+
 def explanation_screen(
     ex: Exercise,
     chosen: int | None,
@@ -95,9 +103,11 @@ def explanation_screen(
     ask: bool = False,
 ) -> Screen:
     """The explanation after an answer: ``counter_line`` (interface text, placed as given) over the theme; the
-    verdict, the correct sentence in bold, the words that fill its gap underlined, and why it is right; every wrong
-    option in its own quote behind a cross with why it is wrong under it, his own wrong choice first and named as his,
-    the others in option order; last a glossed word. The correct sentence is shown once and nothing is folded.
+    verdict, the correct sentence in bold, the words that fill its gap underlined, and why it is right; his own wrong
+    choice in a quote behind a cross, named as his, with why it is wrong under it; the wrong options he did not choose
+    folded into one quote, in option order (``_others``); last a glossed word. The correct sentence is shown once, and
+    the only cross on the card is on a wrong answer of his own: a right answer and "I don't know" show none (a learner
+    took the crosses of the other options for her own mistake, 2026-12-23).
     ``chosen`` is the option index, None for "I don't know". From B1 the exercise's English term follows a Russian
     ``theme_title`` (``title_lang`` "ru") in brackets; an English title is the term already, so it stands alone.
     ``ask`` adds the button that asks the coach a question, while that is switched on."""
@@ -121,7 +131,9 @@ def explanation_screen(
     ]
     if mine is not None and not mine.right:
         parts.append(_crossed(mine, t.EXPLAIN_YOUR_CHOICE.format(why=_why(mine, explain_lang)), t))
-    parts += [_crossed(o, _why(o, explain_lang), t) for i, o in enumerate(ex.options) if not o.right and i != chosen]
+    others = [o for i, o in enumerate(ex.options) if not o.right and i != chosen]
+    if others:
+        parts.append(_others(others, explain_lang, t))
     if ex.gloss:
         parts.append(t.EXPLAIN_GLOSS.format(gloss=html.escape(ex.gloss)))
     first = [Button(t.BUTTON_NEXT, Next().pack())]
@@ -143,11 +155,12 @@ def expired_screen(ex: Exercise, *, t: ModuleType) -> Screen:
 
 
 def rule_card_screen(info: ThemeInfo) -> Screen:
-    """The theme's rule card, without buttons: its title, the summary, the pattern in code, the examples in a quote
-    with the form taught in bold, and the trap. A card without a pattern, examples or a trap leaves that part out. The
-    card is Russian content: its title and its trap's label are Russian in either interface language."""
+    """The theme's rule card, without buttons: its title, the summary in a quote, the pattern in code, the examples in
+    a quote of their own with the form taught in bold, and the trap. A card without a pattern, examples or a trap
+    leaves that part out. The card is Russian content: its title and its trap's label are Russian in either interface
+    language."""
     card = info.rule_card_ru
-    parts = [texts_ru.RULE_CARD_TITLE.format(title=html.escape(info.title_ru)), html.escape(card.summary)]
+    parts = [texts_ru.RULE_CARD_TITLE.format(title=html.escape(info.title_ru)), markup.quote(html.escape(card.summary))]
     if card.pattern:
         parts.append(f"<code>{html.escape(card.pattern)}</code>")
     if card.examples:

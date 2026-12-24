@@ -77,12 +77,12 @@ async def test_each_button_reaches_its_flow_after_enter(harness, monkeypatch, da
 
     async def stub(tx, now, *rest, **kwargs):
         seen.append((tx.catchup, now, rest, kwargs.get("resend", False)))
-        return [Toast(texts_ru.TOAST_DAY_DONE)]
+        return [Toast(texts_ru.TOAST_ONE_MOMENT)]
 
     monkeypatch.setattr(daily, flow, stub)
     calls = await harness.tap(UID, data, message_id=77)
     assert seen == [(Catchup(days=0, was_quiet=False), T0, args, False)]  # enter ran first, in the same transaction
-    assert said(calls) == [(AnswerCallbackQuery, texts_ru.TOAST_DAY_DONE)]
+    assert said(calls) == [(AnswerCallbackQuery, texts_ru.TOAST_ONE_MOMENT)]
 
 
 async def test_today_serves_with_resend(harness, monkeypatch):
@@ -91,12 +91,12 @@ async def test_today_serves_with_resend(harness, monkeypatch):
 
     async def stub(tx, now, *rest, **kwargs):
         seen.append((tx.catchup, now, rest, kwargs.get("resend", False)))
-        return [Toast(texts_ru.TOAST_DAY_DONE)]
+        return [Toast(texts_ru.TOAST_ONE_MOMENT)]
 
     monkeypatch.setattr(daily, "serve_next", stub)
     calls = await harness.say(UID, "/today")
     assert seen == [(Catchup(days=0, was_quiet=False), T0, (), True)]
-    assert said(calls) == [(SendMessage, texts_ru.TOAST_DAY_DONE)]  # no tap: the toast goes as a message
+    assert said(calls) == [(SendMessage, texts_ru.TOAST_ONE_MOMENT)]  # no tap: the toast goes as a message
 
 
 @pytest.mark.parametrize("text", ["how do I say this?", "/nosuchcommand"])

@@ -15,7 +15,8 @@ TEXTS = [name for name in vars(texts_en) if name.isupper()]
 RUSSIAN = [name for name in vars(texts_ru) if name.isupper()]
 CYRILLIC = re.compile(r"[Ѐ-ӿ]")
 QUOTED = re.compile(r"“([^”]*)”")
-SPELT_IN_RUSSIAN = {"BUTTON_UI_LANG_RU"}  # the English texts that may hold a Cyrillic letter: Russian, named in Russian
+# the English texts that may hold a Cyrillic letter: Russian, named in Russian
+SPELT_IN_RUSSIAN = {"BUTTON_UI_LANG_RU", "BUTTON_OTHER_LANGUAGE"}
 
 
 def fields(text: str) -> list[str]:

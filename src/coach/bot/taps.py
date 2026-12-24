@@ -89,6 +89,7 @@ _KINDS: dict[type[CallbackData], dict[str, str]] = {  # by the kind field ``k``
         "credits": "help.credits",
         "friends": "profile.friends",
         "missed": "missed_days",
+        "themes": "plan.themes",
     },
     Menu: {
         "today": "menu.today",
@@ -122,6 +123,7 @@ _KINDS: dict[type[CallbackData], dict[str, str]] = {  # by the kind field ``k``
     Ask: {"ask": "ask.start", "no": "ask.cancel"},
 }
 _VALUES: dict[tuple[type[CallbackData], str, str], str] = {  # buttons told apart by ``k`` and ``v`` together
+    (Onb, "greeting", "lang"): "onboarding.language_switch",
     (Prof, "pause", "1"): "profile.pause",
     (Prof, "pause", "0"): "profile.resume",
     (Misc, "en", "1"): "english.accept",

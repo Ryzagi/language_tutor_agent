@@ -1,15 +1,17 @@
 """Onboarding (§7, in the order the founder set on 2026-12-08, with the language added on 2026-12-09): the greeting,
-the language he learns (English; the others are shown as coming soon), his interests, his level by one of three paths,
-which gives him his notebook, then the setup: how many questions a day, his time zone and his daily time. The first
-session starts when he picks his time, after the closing message; no question is served before. A tap counts only
-while he is on its step, so a tap on a passed step, or one redelivered, is an old button. /start, /today and the
-follow-up's button show his current step again; onboarding never creates a notebook when he has one.
+the language he learns (English; the others, Chinese among them, are shown as coming soon), his interests, his level
+by one of three paths, which gives him his notebook, then the setup: how many questions a day, his time zone and his
+daily time. The first session starts when he picks his time, after the closing message; no question is served before.
+A tap counts only while he is on its step, so a tap on a passed step, or one redelivered, is an old button. /start,
+/today and the follow-up's button show his current step again; onboarding never creates a notebook when he has one.
 
 The interests screen keeps the games behind one button, which switches the same message to the list of games and
 back; the profile builds its interests screen from the same parts.
 
 Every screen is in his interface language (``texts.of``), from the greeting on: a stranger whose Telegram is English
-signs up into English. Every engine call on his notebook assigns ``tx.nb`` and is logged under its own name."""
+signs up into English. Telegram's code is not always the language he reads (a learner whose Telegram was in English
+signed up with "ru", 2026-12-23), so the greeting carries a button that switches to the other language on the spot.
+Every engine call on his notebook assigns ``tx.nb`` and is logged under its own name."""
 
 import html
 from collections.abc import Callable, Mapping, Sequence
@@ -29,7 +31,9 @@ from coach.render.callbacks import Onb
 from coach.store.learners import Learner, LearnerTx
 
 _TAUGHT = "en"  # the one language taught so far
-_LANGUAGES = (_TAUGHT, "es", "de", "fr")  # the language screen's buttons, by code: English, then those coming soon
+# the language screen's buttons, by code: English, then those coming soon
+_LANGUAGES = (_TAUGHT, "es", "de", "fr", "zh")
+_OTHER_LANGUAGE = "lang"  # the value of the greeting's button that switches the interface language
 _CUSTOM = "custom"  # the interest of his own topic, listed after the built-in ones while he has one
 _CUSTOM_LENGTH = 40  # the characters kept of his own topic
 _WAITING_CUSTOM = "custom_interest"  # waiting_for while his own topic is asked for
@@ -64,7 +68,7 @@ _TIMES = frozenset(f"{h:02d}{m:02d}" for h in range(24) for m in range(60))  # H
 _GRID = tuple(f"{h:02d}{m:02d}" for h in range(24) for m in (0, 30))  # another time: the half hours
 _GRID_PER_ROW = 6
 _KEYS: dict[str, tuple[str, frozenset[str]]] = {  # an Onb key: the step it counts on and its values
-    "greeting": ("greeting", frozenset({"go"})),
+    "greeting": ("greeting", frozenset({"go", _OTHER_LANGUAGE})),
     "language": ("language", frozenset(_LANGUAGES)),
     "interests": ("interests", frozenset({*INTERESTS, _CUSTOM, _GAMES_BUTTON, _BACK, "done"})),
     "level": ("level", frozenset({"beginner", "know", "unsure"})),
@@ -89,6 +93,7 @@ def _language_labels(t: ModuleType) -> dict[str, str]:
         "es": t.BUTTON_LANGUAGE_ES,
         "de": t.BUTTON_LANGUAGE_DE,
         "fr": t.BUTTON_LANGUAGE_FR,
+        "zh": t.BUTTON_LANGUAGE_ZH,
     }
 
 
@@ -153,8 +158,9 @@ async def start(tx: LearnerTx, now: datetime, *, new: bool, payload: str | None 
 async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_id: int | None = None) -> list[Out]:
     """His tap on the button ``key``/``value`` in the message ``message_id``. A tap off his step, with a value the key
     does not list, or on the test offer before he named a level, is an old button and changes nothing. A step change
-    sends the new step's screen; a language coming soon is answered with a notice; an interest toggle, the switch
-    between the interests and the games, a page of zones and the grid of times edit the tapped message."""
+    sends the new step's screen; a language coming soon is answered with a notice; the greeting's switch of the
+    interface language, an interest toggle, the switch between the interests and the games, a page of zones and the
+    grid of times edit the tapped message."""
     learner, t = tx.learner, _texts(tx.learner)
     step, values = _KEYS.get(key, ("", frozenset()))
     if step != learner.onboarding_step or value not in values or (key == "check" and learner.declared_level is None):
@@ -165,7 +171,7 @@ async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_
     if (key, value) != ("interests", _CUSTOM):
         tx.update(waiting_for=None)
     if key == "greeting":
-        return _to_step(tx, "language", now)
+        return _greeting(tx, value, message_id, now)
     if key == "language":
         return _language(tx, value, now)
     if key == "interests":
@@ -276,6 +282,17 @@ def _in_place(screen: Screen, message_id: int | None) -> Out:
     return Send(screen) if message_id is None else Edit(message_id, screen)
 
 
+def _greeting(tx: LearnerTx, value: str, message_id: int | None, now: datetime) -> list[Out]:
+    """A tap on the greeting: Start moves him on to the language he learns; the other button stores the other
+    interface language as his, logged as the menu's switch is, and turns the greeting itself into that language."""
+    if value != _OTHER_LANGUAGE:
+        return _to_step(tx, "language", now)
+    other = next(code for code in texts.LANGS if code != texts.lang(tx.learner.language_code))
+    tx.update(language_code=other)
+    tx.event("interface_language", lang=other)
+    return [_in_place(_screen(tx.learner, now), message_id)]
+
+
 def _language(tx: LearnerTx, value: str, now: datetime) -> list[Out]:
     """A tap on the language screen: English is stored and moves him on to the interests; a language coming soon is
     logged with its code and answered with a notice, and the screen stays as it is."""
@@ -310,7 +327,8 @@ def _screen(learner: Learner, now: datetime) -> Screen:
     """The screen of his current onboarding step; the zones and the time show the clock at ``now``."""
     step, t = learner.onboarding_step, _texts(learner)
     if step == "greeting":
-        return Screen(t.ONB_GREETING, ((_button(t.ONB_GO, "greeting", "go"),),))
+        other = _button(t.BUTTON_OTHER_LANGUAGE, "greeting", _OTHER_LANGUAGE)
+        return Screen(t.ONB_GREETING, ((_button(t.ONB_GO, "greeting", "go"),), (other,)))
     if step == "language":
         labels = _language_labels(t)
         taught, *soon = (_button(labels[code], "language", code) for code in _LANGUAGES)

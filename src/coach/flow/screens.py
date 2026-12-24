@@ -22,6 +22,10 @@ from coach.store.learners import LearnerTx
 _CHECKED_STATES = frozenset({ThemeState.CHECKED, ThemeState.CHECKED_ONCE})
 _STATS_TOP = 3
 _NEXT_SHOWN = 3
+THEMES = "themes"  # the plan's button to its other themes, and that list's page buttons
+_THEMES_OPEN = "0"  # the button's value on the plan: page 1 as a new message; a page's number turns the list in place
+_THEMES_PER_PAGE = 8
+_TEST_OUTS_SHOWN = 6  # up to this many themes to test out, the plan gives each its button and needs no list
 UI_LANG = "lang"  # the menu's language button; "lang-ru" and "lang-en" are the choices of its screen
 
 
@@ -57,7 +61,9 @@ def _text(blocks: Iterable[list[str]]) -> str:
 async def plan(tx: LearnerTx) -> list[Out]:
     """/plan: his level and the progress in it (§13), the checked themes apart, the gaps he closes first, the themes
     he practises, the paused ones, the next three of the plan and where the time per level is told (§16). Under it an
-    "I know this" button per theme that may be tested out now, in map order."""
+    "I know this" button for each theme that may be tested out now while they are six or fewer; when they are more,
+    for each one the text names, and one button to the list of the others (``plan_themes``): a button for every theme
+    of a level was dozens of them (founder, 2026-12-24)."""
     nb, tmap, t = _nb(tx), tx.content.tmap, _texts(tx)
     in_map = [theme for level in Level for theme in tmap.at(level)]
     of_level = [progress_of(nb, theme.id).state for theme in tmap.at(nb.level)]
@@ -94,8 +100,55 @@ async def plan(tx: LearnerTx) -> list[Out]:
             [t.PLAN_PACE],
         ]
     )
-    rows = tuple((_test_out_button(tx, theme.id, t),) for theme in in_map if session.can_test_out(nb, tmap, theme.id))
-    return [Send(Screen(text, rows))]
+    named, others = _test_outs(tx)
+    rows = [(_test_out_button(tx, theme_id, t),) for theme_id in named]
+    if others:
+        label = t.PLAN_OTHER_THEMES_BUTTON.format(count=len(others))
+        rows.append((Button(label, Misc(k=THEMES, v=_THEMES_OPEN).pack()),))
+    return [Send(Screen(text, tuple(rows)))]
+
+
+async def plan_themes(tx: LearnerTx, page: str, message_id: int | None) -> list[Out]:
+    """The themes he may test out now that the plan's text does not name, eight to a page in map order, each a button
+    that starts its test-out, with the buttons to the pages before and after. The plan's button sends page 1 as a new
+    message; a page button turns the tapped message to its page, the last one when the list has grown shorter. A value
+    that is no page, or a list with nothing left in it, is an old button."""
+    t = _texts(tx)
+    _, others = _test_outs(tx)
+    if not (page.isascii() and page.isdigit()) or not others:
+        return [Toast(t.TOAST_OLD_BUTTON)]
+    pages = -(-len(others) // _THEMES_PER_PAGE)
+    n = min(max(int(page), 1), pages)
+    start = (n - 1) * _THEMES_PER_PAGE
+    rows: list[tuple[Button, ...]] = [
+        (Button(_raw_title(tx, theme_id), TestOut(th=theme_id, v=1).pack()),)
+        for theme_id in others[start : start + _THEMES_PER_PAGE]
+    ]
+    turn = []
+    if n > 1:
+        turn.append(Button(t.BUTTON_PLAN_THEMES_BACK, Misc(k=THEMES, v=str(n - 1)).pack()))
+    if n < pages:
+        turn.append(Button(t.BUTTON_PLAN_THEMES_MORE, Misc(k=THEMES, v=str(n + 1)).pack()))
+    if turn:
+        rows.append(tuple(turn))
+    text = t.PLAN_THEMES if pages == 1 else "\n".join([t.PLAN_THEMES, t.WORDS_PAGE.format(page=n, pages=pages)])
+    screen = Screen(text, tuple(rows))
+    return [Send(screen) if page == _THEMES_OPEN else _in_place(screen, message_id)]
+
+
+def _test_outs(tx: LearnerTx) -> tuple[list[str], list[str]]:
+    """The themes that may be tested out now, in two parts: those the plan gives a button, and those left to its
+    list. The first are the ones the plan's text names (the ones he practises, the paused ones and the next three),
+    in the order it names them; the others follow in map order, on the plan itself while all of them together are
+    ``_TEST_OUTS_SHOWN`` or fewer, else in the list."""
+    nb, tmap = _nb(tx), tx.content.tmap
+    in_map = [theme.id for level in Level for theme in tmap.at(level)]
+    allowed = [theme_id for theme_id in in_map if session.can_test_out(nb, tmap, theme_id)]
+    paused = [theme_id for theme_id in in_map if progress_of(nb, theme_id).state is ThemeState.PAUSED]
+    named = dict.fromkeys([*plan_order.active(nb), *paused, *plan_order.queue(nb, tmap)[:_NEXT_SHOWN]])
+    shown = [theme_id for theme_id in named if theme_id in allowed]
+    others = [theme_id for theme_id in allowed if theme_id not in named]
+    return ([*shown, *others], []) if len(allowed) <= _TEST_OUTS_SHOWN else (shown, others)
 
 
 def _active_line(tx: LearnerTx, theme_id: str, t: ModuleType) -> str:

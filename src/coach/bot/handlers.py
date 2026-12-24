@@ -213,6 +213,15 @@ def build_router(deps: "Deps") -> Router:
     async def on_up(query: CallbackQuery, callback_data: Up, bot: Bot) -> None:
         await _tap(deps, bot, query, lambda tx, now: _control(tx, now, controls.level_up, callback_data.v == 1))
 
+    async def on_plan_themes(query: CallbackQuery, callback_data: Misc, bot: Bot) -> None:
+        """The plan's button to its other themes, or a page button of that list."""
+        message_id = query.message.message_id if query.message is not None else None
+
+        async def themes(tx: LearnerTx, now: datetime) -> list[Out]:
+            return await _onboarded(tx, now, lambda tx: screens.plan_themes(tx, callback_data.v, message_id))
+
+        await _tap(deps, bot, query, themes)
+
     async def on_test_out(query: CallbackQuery, callback_data: TestOut, bot: Bot) -> None:
         await _tap(
             deps,
@@ -448,6 +457,7 @@ def build_router(deps: "Deps") -> Router:
     router.callback_query.register(on_english, Misc.filter(F.k == "en"))
     router.callback_query.register(on_del, Misc.filter(F.k == "del"))
     router.callback_query.register(on_friends_tap, Misc.filter(F.k == "friends"))
+    router.callback_query.register(on_plan_themes, Misc.filter(F.k == screens.THEMES))
     router.callback_query.register(on_fr, Fr.filter())
     router.callback_query.register(on_menu_tap, Menu.filter())
     router.callback_query.register(on_wd, Wd.filter())

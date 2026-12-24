@@ -11,7 +11,6 @@ TOAST_OLD_BUTTON = "Эта кнопка уже ничего не делает."
 TOAST_ALREADY_ANSWERED = "На этот вопрос ответ уже есть. Вот объяснение ещё раз."
 TOAST_EXPIRED = "Этот вопрос устарел. Сегодняшний вопрос ждёт тебя в /menu."
 TOAST_PRESS_START = "Нажми /start, чтобы начать."
-TOAST_DAY_DONE = "На сегодня всё сделано. Следующий вопрос придёт в твоё обычное время."
 TOAST_ONE_MOMENT = "Секунду, вопрос уже в пути."
 REPLY_USE_BUTTONS = (
     "Сообщения, написанные текстом, я пока не читаю. Отвечай кнопками под вопросом, а всё остальное есть в /menu."
@@ -29,6 +28,9 @@ EXPLAIN_WRONG = "❌ <b>В этот раз не совсем так.</b> Вот 
 EXPLAIN_DONT_KNOW = "🤝 <b>Не знать — это нормально.</b> Вот ответ:"
 EXPLAIN_WRONG_OPTION = "❌ {option}"
 EXPLAIN_YOUR_CHOICE = "<b>Твой вариант.</b> {why}"
+EXPLAIN_OTHERS = "<b>Почему не подходят другие варианты</b>"
+EXPLAIN_OTHER = "<b>Почему не подходит другой вариант</b>"  # when one is left
+EXPLAIN_OTHER_OPTION = "• <b>{option}</b>\n{why}"
 EXPLAIN_THEME = "📚 <b>Тема:</b> {title}"
 EXPLAIN_THEME_TERM = "📚 <b>Тема:</b> {title} ({term})"
 EXPLAIN_GLOSS = "📝 <b>Слово на заметку:</b> {gloss}"
@@ -139,6 +141,7 @@ ONB_GREETING = (
     "Это ежедневная практика, которая помогает улучшить и закрепить знания языка."
 )
 ONB_GO = "Начать"
+BUTTON_OTHER_LANGUAGE = "🌐 English"  # the other interface language, named in itself
 ONB_INTERESTS = (
     "🎯 <b>О чём должны быть твои предложения?</b>\n"
     "Сам план — это грамматика и употребление слов, а от темы зависит только то, о чём будут предложения.\n\n"
@@ -265,6 +268,10 @@ PLAN_PACE = (
     "вопросов: ответишь верно на все, и тема засчитана.</i>"
 )
 PLAN_TEST_OUT_BUTTON = "Я это знаю: {title}"
+PLAN_OTHER_THEMES_BUTTON = "Другие темы: {count}"
+PLAN_THEMES = "<b>Я это знаю</b>\nВыбери тему. Проверка из пяти вопросов: ответишь верно на все, и тема засчитана."
+BUTTON_PLAN_THEMES_BACK = "‹ Назад"
+BUTTON_PLAN_THEMES_MORE = "Ещё ›"
 STATS_TITLE = "📊 <b>Твои частые ошибки за последние две недели</b>"
 STATS_LINE = "{rank}. {title}. Ошибок такого рода: <b>{hits}</b>"
 STATS_NONE = "За последние две недели повторяющихся ошибок нет."
@@ -433,6 +440,7 @@ BUTTON_LANGUAGE_EN = "English"
 BUTTON_LANGUAGE_ES = "Español · скоро"
 BUTTON_LANGUAGE_DE = "Deutsch · скоро"
 BUTTON_LANGUAGE_FR = "Français · скоро"
+BUTTON_LANGUAGE_ZH = "中文 · скоро"
 TOAST_LANGUAGE_SOON = "Скоро. Пока учим английский."
 INTEREST_MARVEL_RIVALS = "Marvel Rivals"
 INTEREST_CHATTING = "Общение"
