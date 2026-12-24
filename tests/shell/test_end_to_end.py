@@ -15,7 +15,7 @@ from coach.engine.levels import Level
 from coach.engine.notebook import PASSED_STATES, Answer, AnswerKind, DayState, Outcome, Purpose, ThemeState
 from coach.engine.session import next_request
 from coach.engine.streak import give_freeze
-from coach.flow.days import first_boundary
+from coach.flow.days import next_boundary
 from coach.render import texts_ru
 from coach.render.callbacks import Ans
 from coach.store.content import get_exercise, placement_pool
@@ -328,7 +328,7 @@ async def test_a_scripted_learner_lives_30_learner_days(harness: Any, caplog: An
         row = await learner(h, life)
         upcoming = row["next_boundary_at"]
         if upcoming <= h.clock():  # blocked or quiet: nobody advanced him, but his days go on
-            upcoming = first_boundary(row["local_time"], row["zone"], boundary)
+            upcoming = next_boundary(row["local_time"], row["zone"], boundary)
         h.clock.set(upcoming - timedelta(hours=3))
         await h.tick()  # a reminder, when one is due
         await h.drain()

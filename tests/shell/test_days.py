@@ -9,7 +9,7 @@ from coach.engine.notebook import ExerciseRequest, LevelCounters, Outcome, Purpo
 from coach.engine.schedule import next_notification
 from coach.engine.session import new_notebook
 from coach.flow import days
-from coach.flow.days import Catchup, first_boundary
+from coach.flow.days import Catchup, first_boundary, next_boundary
 from coach.store import stock
 from coach.store.learners import learner_tx
 from tests.shell.conftest import T0, make_learner
@@ -55,13 +55,34 @@ async def begin_days(pool, learner_id: int) -> int:
     "after, expected",
     [
         (T0, TONIGHT),  # 07:00 Berlin: tonight, 14 h 40 min away
-        (utc(2026, 12, 7, 8, 40), TONIGHT),  # 09:40: exactly 12 h counts
-        (utc(2026, 12, 7, 8, 41), utc(2026, 12, 8, 20, 40)),  # 09:41: tomorrow, so day 1 lasts 12 to 36 h
-        (TONIGHT, utc(2026, 12, 8, 20, 40)),  # from one boundary, the next evening
+        (utc(2026, 12, 7, 8, 41), TONIGHT),  # 09:41: tonight, under 12 h away
+        (utc(2026, 12, 7, 14, 40), TONIGHT),  # 15:40: exactly 6 h counts
+        (utc(2026, 12, 7, 14, 41), utc(2026, 12, 8, 20, 40)),  # 15:41: tomorrow, so day 1 lasts 6 to 30 h
+        (TONIGHT, utc(2026, 12, 8, 20, 40)),  # at his time itself: the same time tomorrow
     ],
 )
-def test_the_first_boundary_is_at_least_12_hours_away(after, expected):
+def test_the_first_boundary_is_at_least_6_hours_away(after, expected):
     assert first_boundary(time(21, 40), BERLIN, after) == expected
+
+
+def test_a_learner_who_signs_up_at_night_is_asked_again_the_same_day():
+    """She finished the setup at 02:06 in Yerevan and chose 12:30: under a 12-hour minimum her next question came
+    34 hours later, the day after (2026-12-23)."""
+    done = utc(2026, 12, 23, 22, 6)
+    assert first_boundary(time(12, 30), "Asia/Yerevan", done) == utc(2026, 12, 24, 8, 30)  # 10 h 24 min on
+
+
+@pytest.mark.parametrize(
+    "local, expected",
+    [
+        (time(21, 40), utc(2026, 12, 8, 20, 40)),  # a steady time: the next evening
+        (time(9, 40), utc(2026, 12, 8, 8, 40)),  # a new time exactly 12 h on counts
+        (time(9, 39), utc(2026, 12, 9, 8, 39)),  # one under 12 h on waits a day: no day of a few night hours
+        (time(4, 0), utc(2026, 12, 9, 3, 0)),  # 6 h 20 min on is enough for day 1 only
+    ],
+)
+def test_the_next_boundary_is_at_least_12_hours_after_the_one_before(local, expected):
+    assert next_boundary(local, BERLIN, TONIGHT) == expected
 
 
 @pytest.mark.parametrize(
@@ -75,7 +96,8 @@ def test_the_first_boundary_is_at_least_12_hours_away(after, expected):
         (time(2, 30), utc(2026, 10, 25, 0, 30), utc(2026, 10, 26, 1, 30)),  # the repeated hour fires once
     ],
 )
-def test_the_first_boundary_across_the_clock_changes(local, after, expected):
+def test_a_boundary_across_the_clock_changes(local, after, expected):
+    assert next_boundary(local, BERLIN, after) == expected
     assert first_boundary(local, BERLIN, after) == expected
 
 
@@ -85,7 +107,7 @@ def test_the_first_boundary_across_the_clock_changes(local, after, expected):
 def test_a_steady_schedule_steps_like_next_notification(local, zone):
     boundary = next_notification(local, zone, utc(2026, 1, 1))
     for _ in range(730):  # two years, four clock changes
-        assert first_boundary(local, zone, boundary) == next_notification(local, zone, boundary)
+        assert next_boundary(local, zone, boundary) == next_notification(local, zone, boundary)
         boundary = next_notification(local, zone, boundary)
 
 
@@ -212,7 +234,11 @@ async def test_advance_reports_quiet_and_blocked_but_never_writes_them(
 
 @pytest.mark.parametrize(
     "now, first",
-    [(T0, TONIGHT), (utc(2026, 12, 7, 9, 0), utc(2026, 12, 8, 20, 40))],  # at 10:00 Berlin tonight is under 12 h away
+    [
+        (T0, TONIGHT),
+        (utc(2026, 12, 7, 9, 0), TONIGHT),  # at 10:00 Berlin tonight is 11 h 40 min away: enough for day 1
+        (utc(2026, 12, 7, 15, 0), utc(2026, 12, 8, 20, 40)),  # at 16:00 tonight is under 6 h away
+    ],
 )
 async def test_reschedule_sets_the_first_boundary_during_onboarding(pool, content, contents, now, first):
     await make_learner(pool, content, onboarding_step="time", zone=None, local_time=None, next_boundary_at=None)

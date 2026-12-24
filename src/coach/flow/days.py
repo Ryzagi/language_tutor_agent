@@ -1,9 +1,11 @@
 """A learner's days: the boundary at which his next day opens, the catch-up that opens every day crossed since his last
 action, and a change of his daily time.
 
-A boundary is the first instant his wall clock reads his time at least 12 hours after the one before, so day 1 lasts
-12 to 36 hours and a time change keeps the boundary already scheduled: tonight at the old time, from tomorrow at the
-new one."""
+The first boundary is the first instant his wall clock reads his time at least 6 hours after onboarding ends, so day 1
+lasts 6 to 30 hours: a learner who signs up at night and picks a time around noon is asked again that same day. (Under
+a 12-hour minimum one who signed up at 02:00 for 12:30 heard nothing for 34 hours, 2026-12-23.) Every later boundary
+is the first such instant at least 12 hours after the one before, so a time change keeps the boundary already
+scheduled, tonight at the old time and from tomorrow at the new one, and never makes a day of a few night hours."""
 
 from dataclasses import dataclass
 from datetime import datetime, time, timedelta
@@ -15,6 +17,7 @@ from coach.engine.session import begin_day
 from coach.store import stock
 from coach.store.learners import LearnerTx
 
+_SHORTEST_FIRST_DAY = timedelta(hours=6)
 _SHORTEST_DAY = timedelta(hours=12)
 
 
@@ -25,8 +28,19 @@ class Catchup:
 
 
 def first_boundary(local: time, zone: str, after: datetime) -> datetime:
-    """The first instant at which the wall clock in ``zone`` reads ``local``, at least 12 hours after ``after``."""
-    return next_notification(local, zone, after + _SHORTEST_DAY - timedelta(microseconds=1))
+    """The boundary that ends day 1: the first instant at which the wall clock in ``zone`` reads ``local``, at least
+    6 hours after ``after``, when his onboarding ended."""
+    return _boundary(local, zone, after, _SHORTEST_FIRST_DAY)
+
+
+def next_boundary(local: time, zone: str, boundary: datetime) -> datetime:
+    """The boundary after ``boundary``: the first instant at which the wall clock in ``zone`` reads ``local``, at
+    least 12 hours after it."""
+    return _boundary(local, zone, boundary, _SHORTEST_DAY)
+
+
+def _boundary(local: time, zone: str, after: datetime, shortest: timedelta) -> datetime:
+    return next_notification(local, zone, after + shortest - timedelta(microseconds=1))
 
 
 async def advance(tx: LearnerTx, now: datetime) -> Catchup:
@@ -49,7 +63,7 @@ async def advance(tx: LearnerTx, now: datetime) -> Catchup:
                     tx.event("offer", offer="down", to=effect.to.label)
                 elif isinstance(effect, LevelUpCheckOffer):
                     tx.event("offer", offer="up", to=effect.to.label)
-            boundary = first_boundary(learner.local_time, learner.zone, boundary)
+            boundary = next_boundary(learner.local_time, learner.zone, boundary)
             crossed += 1
         if crossed:
             tx.update(next_boundary_at=boundary)

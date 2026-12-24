@@ -670,17 +670,19 @@ async def test_another_time_is_a_grid_of_half_hours(harness):
     [
         ("Europe/Moscow", "0900", datetime(2026, 12, 8, 6, 0, tzinfo=UTC)),  # same time tomorrow: 24 h
         ("Europe/Berlin", "1930", datetime(2026, 12, 7, 18, 30, tzinfo=UTC)),  # tonight, 12.5 h away
-        ("Europe/Berlin", "1830", datetime(2026, 12, 8, 17, 30, tzinfo=UTC)),  # tonight is 11.5 h away: 35.5 h
+        ("Europe/Berlin", "1830", datetime(2026, 12, 7, 17, 30, tzinfo=UTC)),  # tonight, 11.5 h away
+        ("Europe/Berlin", "1300", datetime(2026, 12, 7, 12, 0, tzinfo=UTC)),  # today, exactly 6 h away
+        ("Europe/Berlin", "1230", datetime(2026, 12, 8, 11, 30, tzinfo=UTC)),  # today's is 5.5 h away: 29.5 h
     ],
 )
-async def test_the_time_ends_onboarding_with_the_first_boundary_12_to_36_hours_away(harness, zone, hhmm, boundary):
+async def test_the_time_ends_onboarding_with_the_first_boundary_6_to_30_hours_away(harness, zone, hhmm, boundary):
     await at_step(harness, "time", zone=zone, nb=finished_day_1(harness))
     calls = await tap(harness, onb("time", hhmm))
     local = time(int(hhmm[:2]), int(hhmm[2:]))
     row = await learner(harness.pool)
     assert (row["onboarding_step"], row["zone"], row["local_time"]) == ("done", zone, local)
     assert row["next_boundary_at"] == boundary
-    assert timedelta(hours=12) <= boundary - T0 <= timedelta(hours=36)  # day 1 lasts 12 to 36 hours
+    assert timedelta(hours=6) <= boundary - T0 <= timedelta(hours=30)  # day 1 lasts 6 to 30 hours
     sent = [m.text for m in calls if isinstance(m, SendMessage)]
     assert sent[0] == texts_ru.ONB_DONE.format(time=local.strftime("%H:%M"))
     assert More().pack() in harness.last(UID).buttons and row["day_card_day"] == 1  # day 1's card follows

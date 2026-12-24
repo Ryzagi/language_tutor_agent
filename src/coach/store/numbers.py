@@ -23,7 +23,7 @@ MIN_ANSWERS = 5  # an exercise with fewer answers is not judged
 LOW_PERCENT = 40  # an exercise with a smaller share right is worth a look
 MOST_LISTED = 5  # the exercises of each list
 # The first answer's age from which a return can be judged: the learner-days asked about are over by then. Day 1 lasts
-# up to 36 hours and a change of his time may make another day as long.
+# up to 30 hours and a change of his time may make another day last up to 36.
 NEXT_DAY_JUDGED = timedelta(days=3)
 WEEK_LATER_JUDGED = timedelta(days=15)
 COUNTED_EVENTS = ("friend_added", "weekly_note", "ask", "words_review")
