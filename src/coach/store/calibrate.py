@@ -15,7 +15,7 @@ from coach.store.db import Conn
 
 _STOCK = (
     "select e.id, e.key, t.level from coach.exercise e join coach.theme t on t.id = e.theme_id"
-    " where e.origin = 'load' and e.status = 'live' order by e.key"
+    " where e.lang = 'en' and e.origin = 'load' and e.status = 'live' order by e.key"
 )
 _FAILED = (
     "select o.id as order_id, o.run, o.theme_id, o.kind, o.interest, o.options, o.mistakes, o.contrast, a.number,"
@@ -47,7 +47,7 @@ class FailedDraft:
 
 
 async def stock_rows(conn: Conn) -> list[StockRow]:
-    """Every live exercise of origin 'load', by key, with its theme's level."""
+    """Every live exercise of origin 'load' of the English course, by key, with its theme's level."""
     found = await (await conn.execute(_STOCK)).fetchall()
     return [StockRow(row["id"], row["key"], Level(row["level"])) for row in found]
 

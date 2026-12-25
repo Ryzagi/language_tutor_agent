@@ -17,7 +17,7 @@ from psycopg.types.json import Jsonb
 
 from coach.content.model import FAMILIES, Content, Doubt, WriterNotes
 from coach.engine.levels import Level
-from coach.store.content import _snapshot_if_changed, load_content
+from coach.store.content import _snapshot_if_changed, load_content, load_course
 from coach.store.db import Conn
 
 MISTAKES = (2, 8)  # the fewest and the most mistakes in a theme's notes
@@ -49,9 +49,10 @@ async def set_notes(
 ) -> Content:
     """Store ``notes`` as the writer notes of the live theme ``theme_id``, in place of any notes and doubts stored
     before, and bring ``new_tags`` (tag -> family) into the map, owned by the theme, in one transaction; return the
-    content as stored. A new tag raises the map version, with a snapshot of the new map, as a content load does, and the
-    content version by one; a later load keeps it (origin 'notes'). Raises ``NotesError`` for notes the map cannot
-    hold, or whose contrast entries do not each name a form and a mistake of their own; nothing is written then."""
+    content as stored, with the map of the theme's language. A new tag raises the map version, with a snapshot of the
+    new map, as a content load does, and the content version by one; a later load keeps it (origin 'notes'). Raises
+    ``NotesError`` for notes the map cannot hold, or whose contrast entries do not each name a form and a mistake of
+    their own; nothing is written then."""
     async with conn.transaction():
         # Held to the commit, as a content load holds it, so a load and new tags are stored one after the other.
         meta = (
@@ -74,7 +75,7 @@ async def set_notes(
             await conn.execute(
                 "update coach.content_meta set version = %s, map_version = %s", (meta["version"] + 1, map_version)
             )
-        return await load_content(conn)
+        return await load_course(conn, content.themes[theme_id].lang)
 
 
 async def set_doubts(conn: Conn, theme_id: str, doubts: Sequence[Doubt], now: datetime) -> None:
@@ -98,9 +99,9 @@ async def store_settled(
     doubts, nor await an audit they had. Return the content as stored, these doubts included. Raises ``NotesError`` as
     ``set_notes`` does; nothing is written then, and the notes and doubts stored before stay."""
     async with conn.transaction():
-        await set_notes(conn, theme_id, notes, new_tags, now)
+        content = await set_notes(conn, theme_id, notes, new_tags, now)
         await set_doubts(conn, theme_id, doubts, now)
-        return await load_content(conn)
+        return await load_course(conn, content.themes[theme_id].lang)
 
 
 async def audit_pending(conn: Conn, theme_id: str) -> bool:

@@ -132,6 +132,11 @@ async def load_content(conn: Conn) -> Content:
     return Content(meta["version"], meta["map_version"], tmap, MappingProxyType(infos))
 
 
+async def load_course(conn: Conn, lang: str) -> Content:
+    """The stored content with the map of one language, ``lang``, alone."""
+    return (await load_content(conn)).of(lang)
+
+
 async def get_exercise(conn: Conn, exercise_id: int) -> Exercise:
     """The exercise with this id, live or hidden; raises KeyError for an unknown id."""
     rows = await _rows(

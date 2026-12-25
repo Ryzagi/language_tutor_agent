@@ -40,10 +40,11 @@ from psycopg.conninfo import conninfo_to_dict
 from psycopg.rows import dict_row
 
 from coach.content.course import live_ids, notes_entries
+from coach.content.languages import ENGLISH
 from coach.content.load import LOCAL_HOSTS
 from coach.content.model import FAMILIES, MAIN_SLOT, Content, Contrast, Mistake, ThemeType, WriterNotes
 from coach.settings import read_env_file
-from coach.store.content import load_content
+from coach.store.content import load_content, load_course
 from coach.store.db import Conn
 from coach.store.notes import NotesError, audit_pending, store_settled
 
@@ -95,6 +96,10 @@ def parse_notes_file(data: Any, content: Content) -> list[NotesEntry]:
             raise NotesFileError(f"theme {theme_id!r}: the file holds it twice")
         if theme_id not in content.themes:
             raise NotesFileError(f"theme {theme_id!r}: the database holds no such theme")
+        if content.themes[theme_id].lang != ENGLISH:
+            raise NotesFileError(
+                f"theme {theme_id!r}: notes are stored for the English course, not for another language's"
+            )
         if theme_id not in content.tmap.themes:
             raise NotesFileError(f"theme {theme_id!r}: the theme is retired")
         entries[theme_id] = entry
@@ -180,7 +185,7 @@ def main(argv: list[str], *, env: Mapping[str, str] | None = None) -> int:
 async def _load(dsn: str, data: Any, now: datetime, *, dry_run: bool) -> list[str]:
     # In autocommit, the transaction of load_notes is the outermost one: it commits, or rolls back, as it ends.
     async with await psycopg.AsyncConnection.connect(dsn, row_factory=dict_row, autocommit=True) as conn:
-        entries = parse_notes_file(data, await load_content(conn))
+        entries = parse_notes_file(data, await load_course(conn, ENGLISH))
         return await load_notes(conn, entries, now, dry_run=dry_run)
 
 

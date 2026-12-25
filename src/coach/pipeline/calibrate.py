@@ -37,6 +37,7 @@ from coach.ai.api import Ai, AiError, AiOutOfQuota, AiRefused, Usage
 from coach.ai.meter import RESERVE, BudgetReached, Meter, Spend
 from coach.ai.openai_client import OpenAiClient
 from coach.ai.prices import PRICES
+from coach.content.languages import ENGLISH
 from coach.content.load import LOCAL_HOSTS
 from coach.content.model import Content, Exercise
 from coach.content.topics import OwnTopic, is_topic_interest
@@ -47,7 +48,7 @@ from coach.pipeline.orders import Order
 from coach.pipeline.writer import REFUSED
 from coach.settings import Settings, SettingsError, read_env_file
 from coach.store.calibrate import StockRow, failed_drafts, hidden_pipeline_ids, own_topics, stock_rows
-from coach.store.content import get_exercise, load_content
+from coach.store.content import get_exercise, load_course
 from coach.store.db import Conn, Pool, open_pool
 from coach.store.pipeline import record_spend
 
@@ -432,7 +433,7 @@ async def _command(dsn: str, key: str, make: Callable[..., Ai], model: str, good
     pool = await open_pool(dsn)
     try:
         async with pool.connection() as conn:
-            content = await load_content(conn)
+            content = await load_course(conn, ENGLISH)
             items = await labelled_sets(conn, good)
         built = make(key, writer_model=model, checker_model=model)
         try:

@@ -67,6 +67,7 @@ from coach.ai.api import Ai, AiError, AiOutOfQuota, Reply, Step, T
 from coach.ai.meter import RESERVE, BudgetReached, Hold, Meter, Spend
 from coach.ai.openai_client import EFFORT, EFFORTS, OpenAiClient
 from coach.ai.prices import PRICES
+from coach.content.languages import ENGLISH
 from coach.content.load import LOCAL_HOSTS
 from coach.content.model import Content, ThemeInfo
 from coach.content.topics import OwnTopic, quoted_text, topic_key
@@ -78,7 +79,7 @@ from coach.pipeline.screen import screen_topic
 from coach.pipeline.settle import UNSETTLED
 from coach.pipeline.writer import UNFIT, notes_serving, quoted_topic
 from coach.settings import Settings, SettingsError, read_env_file
-from coach.store.content import load_content
+from coach.store.content import load_course
 from coach.store.db import Pool, open_pool
 from coach.store.night import (
     NIGHT_PREFIX,
@@ -274,7 +275,7 @@ class _Night:
         now = self.clock()
         async with self.pool.connection() as conn:
             spent = self.pools.spent(await run_tokens(conn, self.run))
-            content = await load_content(conn)
+            content = await load_course(conn, ENGLISH)
             learners = await eligible(conn, now - timedelta(days=ACTIVE_DAYS))
             await ensure_topics(conn, [learner.topic_text for learner in learners], now)
             tonight = await open_night_orders(conn, run=self.run)

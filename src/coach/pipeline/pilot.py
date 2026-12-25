@@ -46,6 +46,7 @@ from coach.ai.api import Ai, AiError, AiOutOfQuota, AiRefused, Step
 from coach.ai.meter import RESERVE, TOKENS, USD, BudgetReached, Meter, Spend
 from coach.ai.openai_client import EFFORT, EFFORTS, OpenAiClient
 from coach.ai.prices import PRICES
+from coach.content.languages import ENGLISH
 from coach.content.load import LOCAL_HOSTS
 from coach.content.model import INTERESTS, Content, Exercise, ExerciseKind, WriterNotes
 from coach.pipeline.candidate import CandidateDraft, stock_key, stock_text, to_exercise
@@ -57,7 +58,7 @@ from coach.pipeline.run import Attempt, Lesson, fulfil, lesson
 from coach.pipeline.settle import AUDIT_REFUSED, UNSETTLED, Settled, settle_notes
 from coach.pipeline.writer import REFUSED, UNFIT, notes_serving
 from coach.settings import Settings, SettingsError, read_env_file
-from coach.store.content import get_exercise, load_content
+from coach.store.content import get_exercise, load_course
 from coach.store.db import Pool, open_pool
 from coach.store.night import NIGHT_PREFIX
 from coach.store.notes import NotesError, audit_pending, store_settled, usable_tags
@@ -169,7 +170,7 @@ async def run_pilot(pool: Pool, ai: Ai, plan: PilotPlan, clock: Callable[[], dat
     part of an exercise's key (``check_run_name``), a theme that is not a live theme, a negative ``per_theme``, a
     ``parallel`` below one, or no interests or one the coach does not know."""
     async with pool.connection() as conn:
-        content = await load_content(conn)
+        content = await load_course(conn, ENGLISH)
     _check(plan, content)
     pilot = _Pilot(pool, ai, plan, clock)
     for theme_id in plan.themes:
