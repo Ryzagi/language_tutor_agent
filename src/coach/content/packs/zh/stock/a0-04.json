@@ -1,0 +1,4524 @@
+{
+ "exercises": [
+  {
+   "theme": "zh-a0-you",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "这是我朋友安娜。___有猫。",
+   "reading": "Zhè shì wǒ péngyou Ānnà. ___ yǒu māo.",
+   "full": "这是我朋友安娜。她有猫。",
+   "full_reading": "Zhè shì wǒ péngyou Ānnà. Tā yǒu māo.",
+   "options": [
+    {
+     "text": "在她",
+     "reading": "Zài tā",
+     "right": false,
+     "tag": "zh-zai-owner",
+     "ru": "在 здесь переводит русское «у», а по-китайски «у» в такой фразе нет.",
+     "en": "在 here copies the Russian \"at her\", but Chinese has no such word in this sentence."
+    },
+    {
+     "text": "她",
+     "reading": "Tā",
+     "right": true,
+     "tag": null,
+     "ru": "«У неё есть» — просто 她 + 有, ничего добавлять к 她 не надо.",
+     "en": "\"She has\" is simply 她 + 有, with nothing added to 她."
+    },
+    {
+     "text": "她的",
+     "reading": "Tā de",
+     "right": false,
+     "tag": "zh-de-owner",
+     "ru": "她的 значит «её», а хозяйка кошки перед 有 — просто 她.",
+     "en": "她的 means \"her, hers\", but the cat's owner before 有 is simply 她."
+    }
+   ],
+   "translation_ru": "Это моя подруга Анна. У неё есть кошка.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «У меня есть собака»?",
+   "full": "我有狗。",
+   "full_reading": "Wǒ yǒu gǒu.",
+   "options": [
+    {
+     "text": "我狗。",
+     "reading": "Wǒ gǒu.",
+     "right": false,
+     "tag": "zh-you-omitted",
+     "ru": "Пропало 有. По-русски «есть» иногда опускают, а здесь без 有 нельзя.",
+     "en": "有 is missing. Russian sometimes drops its \"is\", but here you need 有."
+    },
+    {
+     "text": "在我有狗。",
+     "reading": "Zài wǒ yǒu gǒu.",
+     "right": false,
+     "tag": "zh-zai-owner",
+     "ru": "«У меня» превратилось в 在我, а нужно просто 我.",
+     "en": "The Russian \"at me\" became 在我, but you need just 我."
+    },
+    {
+     "text": "我有狗。",
+     "reading": "Wǒ yǒu gǒu.",
+     "right": true,
+     "tag": null,
+     "ru": "Порядок такой: кто (我), потом 有, потом что (狗).",
+     "en": "The order is: who (我), then 有, then what (狗)."
+    }
+   ],
+   "translation_ru": "У меня есть собака.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你有车吗？",
+   "reading": "Nǐ yǒu chē ma?",
+   "full": "我没有车。",
+   "full_reading": "Wǒ méiyǒu chē.",
+   "options": [
+    {
+     "text": "我没有车。",
+     "reading": "Wǒ méiyǒu chē.",
+     "right": true,
+     "tag": null,
+     "ru": "«Нет машины» — 没有车: перед 有 стоит 没.",
+     "en": "\"No car\" is 没有车: 没 stands before 有."
+    },
+    {
+     "text": "我不是有车。",
+     "reading": "Wǒ bú shì yǒu chē.",
+     "right": false,
+     "tag": "zh-bushi-for-bu",
+     "ru": "На простой вопрос с 有 отвечают 没有, а не 不是有.",
+     "en": "You answer a simple question with 有 by saying 没有, not 不是有."
+    },
+    {
+     "text": "我不有车。",
+     "reading": "Wǒ bù yǒu chē.",
+     "right": false,
+     "tag": "zh-bu-you",
+     "ru": "С 有 слово 不 не дружит: «нет» — это 没有.",
+     "en": "不 does not go with 有: \"do not have\" is 没有."
+    }
+   ],
+   "translation_ru": "— У тебя есть машина? — У меня нет машины.",
+   "gloss": "车 chē — машина"
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我___电脑，我有手机。",
+   "reading": "Wǒ ___ diànnǎo, wǒ yǒu shǒujī.",
+   "full": "我没有电脑，我有手机。",
+   "full_reading": "Wǒ méiyǒu diànnǎo, wǒ yǒu shǒujī.",
+   "options": [
+    {
+     "text": "有不",
+     "reading": "yǒu bú",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "«Не» попало после 有, а должно стоять до него, и это 没.",
+     "en": "The \"not\" has come after 有. It must stand before it, and it is 没."
+    },
+    {
+     "text": "不有",
+     "reading": "bù yǒu",
+     "right": false,
+     "tag": "zh-bu-you",
+     "ru": "不 ставят перед многими действиями, но не перед 有. Здесь 没.",
+     "en": "不 goes before many verbs, but not before 有. Here it is 没."
+    },
+    {
+     "text": "没有",
+     "reading": "méiyǒu",
+     "right": true,
+     "tag": null,
+     "ru": "Телефон есть — 有, компьютера нет — 没有.",
+     "en": "有 for the phone the person has, 没有 for the computer he or she does not have."
+    }
+   ],
+   "translation_ru": "У меня нет компьютера, у меня есть телефон.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «У вас есть дети?»",
+   "full": "您有孩子吗？",
+   "full_reading": "Nín yǒu háizi ma?",
+   "options": [
+    {
+     "text": "在您有孩子吗？",
+     "reading": "Zài nín yǒu háizi ma?",
+     "right": false,
+     "tag": "zh-zai-owner",
+     "ru": "Вопрос начинают сразу с 您: «у» не переводится.",
+     "en": "The question begins with 您 itself: the Russian \"at\" is not translated."
+    },
+    {
+     "text": "您有孩子吗？",
+     "reading": "Nín yǒu háizi ma?",
+     "right": true,
+     "tag": null,
+     "ru": "Вежливое «у вас есть…?» — 您有…吗？",
+     "en": "The polite \"do you have...?\" is 您有…吗？"
+    },
+    {
+     "text": "您的有孩子吗？",
+     "reading": "Nín de yǒu háizi ma?",
+     "right": false,
+     "tag": "zh-de-owner",
+     "ru": "您的 — это «ваш». А «у вас» здесь просто 您.",
+     "en": "您的 is \"your\". Here \"you\" is simply 您."
+    }
+   ],
+   "translation_ru": "У вас есть дети?",
+   "gloss": "孩子 háizi — ребёнок, дети"
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "马克学习汉语，___有中国朋友。",
+   "reading": "Mǎkè xuéxí Hànyǔ, ___ yǒu Zhōngguó péngyou.",
+   "full": "马克学习汉语，他有中国朋友。",
+   "full_reading": "Mǎkè xuéxí Hànyǔ, tā yǒu Zhōngguó péngyou.",
+   "options": [
+    {
+     "text": "他",
+     "reading": "tā",
+     "right": true,
+     "tag": null,
+     "ru": "Друзья есть у Марка, о нём и говорим: 他有.",
+     "en": "It is Mark who has the friends, so you say 他有."
+    },
+    {
+     "text": "他的",
+     "reading": "tā de",
+     "right": false,
+     "tag": "zh-de-owner",
+     "ru": "他的 — «его», после него ждут вещь: 他的书. Перед 有 нужно 他.",
+     "en": "他的 is \"his\", and a thing should follow it: 他的书. Before 有 you need 他."
+    },
+    {
+     "text": "在他",
+     "reading": "zài tā",
+     "right": false,
+     "tag": "zh-zai-owner",
+     "ru": "«У него» по словам не переводят: 在 перед 他 лишнее.",
+     "en": "Do not translate the Russian \"at him\" word for word: 在 before 他 is extra."
+    }
+   ],
+   "translation_ru": "Марк учит китайский, у него есть друзья-китайцы.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你们有猫吗？",
+   "reading": "Nǐmen yǒu māo ma?",
+   "full": "我们有猫，也有狗。",
+   "full_reading": "Wǒmen yǒu māo, yě yǒu gǒu.",
+   "options": [
+    {
+     "text": "我们有猫，也有狗。",
+     "reading": "Wǒmen yǒu māo, yě yǒu gǒu.",
+     "right": true,
+     "tag": null,
+     "ru": "我们有 — «у нас есть», и во второй части снова 有: 也有狗.",
+     "en": "我们有 is \"we have\", and the second part has 有 again: 也有狗."
+    },
+    {
+     "text": "我们的有猫，也有狗。",
+     "reading": "Wǒmen de yǒu māo, yě yǒu gǒu.",
+     "right": false,
+     "tag": "zh-de-owner",
+     "ru": "我们的 — «наш». Ответ начинается с 我们, без 的.",
+     "en": "我们的 is \"our\". The answer begins with 我们, without 的."
+    },
+    {
+     "text": "在我们有猫，也有狗。",
+     "reading": "Zài wǒmen yǒu māo, yě yǒu gǒu.",
+     "right": false,
+     "tag": "zh-zai-owner",
+     "ru": "В вопросе нет 在 перед 你们, не нужно оно и перед 我们.",
+     "en": "The question has no 在 before 你们, and 我们 does not need it either."
+    }
+   ],
+   "translation_ru": "— У вас есть кошка? — У нас есть кошка и ещё собака.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我有狗，你呢？",
+   "reading": "Wǒ yǒu gǒu, nǐ ne?",
+   "full": "我没有狗。",
+   "full_reading": "Wǒ méiyǒu gǒu.",
+   "options": [
+    {
+     "text": "我不有狗。",
+     "reading": "Wǒ bù yǒu gǒu.",
+     "right": false,
+     "tag": "zh-bu-you",
+     "ru": "Вместо 不 перед 有 нужно 没: 我没有狗.",
+     "en": "Before 有 you need 没 in place of 不: 我没有狗."
+    },
+    {
+     "text": "我没有狗。",
+     "reading": "Wǒ méiyǒu gǒu.",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала 我, потом 没有 — «у меня нет».",
+     "en": "First 我, then 没有: \"I don't have\"."
+    },
+    {
+     "text": "我的没有狗。",
+     "reading": "Wǒ de méiyǒu gǒu.",
+     "right": false,
+     "tag": "zh-de-owner",
+     "ru": "Собеседник сказал 我有, а не 我的有. И в ответе нужно 我.",
+     "en": "The other person said 我有, not 我的有. The answer needs 我 too."
+    }
+   ],
+   "translation_ru": "— У меня есть собака, а у тебя? — У меня нет собаки.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 你有弟弟吗？ B: 我___弟弟。",
+   "reading": "A: Nǐ yǒu dìdi ma? B: Wǒ ___ dìdi.",
+   "full": "A: 你有弟弟吗？ B: 我没有弟弟。",
+   "full_reading": "A: Nǐ yǒu dìdi ma? B: Wǒ méiyǒu dìdi.",
+   "options": [
+    {
+     "text": "不是有",
+     "reading": "bú shì yǒu",
+     "right": false,
+     "tag": "zh-bushi-for-bu",
+     "ru": "不是 нужно перед «кто»: 不是学生. А перед 有 стоит 没.",
+     "en": "不是 is for saying who someone is not: 不是学生. Before 有 it is 没."
+    },
+    {
+     "text": "有不",
+     "reading": "yǒu bú",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "После 有 сразу идёт 弟弟, вставлять туда 不 нельзя.",
+     "en": "弟弟 comes right after 有, and 不 cannot go in between."
+    },
+    {
+     "text": "没有",
+     "reading": "méiyǒu",
+     "right": true,
+     "tag": null,
+     "ru": "Ответ «нет, брата нет» строят со словом 没有.",
+     "en": "The answer \"no, I have no brother\" is built with 没有."
+    }
+   ],
+   "translation_ru": "— У тебя есть младший брат? — У меня нет младшего брата.",
+   "gloss": "弟弟 dìdi — младший брат"
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Мама занята. У неё нет времени»?",
+   "full": "妈妈很忙。她没有时间。",
+   "full_reading": "Māma hěn máng. Tā méiyǒu shíjiān.",
+   "options": [
+    {
+     "text": "妈妈很忙。她不有时间。",
+     "reading": "Māma hěn máng. Tā bù yǒu shíjiān.",
+     "right": false,
+     "tag": "zh-bu-you",
+     "ru": "很忙 → 不忙, но 有 → 没有: у 有 своё «не».",
+     "en": "很忙 becomes 不忙, but 有 becomes 没有: 有 has its own \"not\"."
+    },
+    {
+     "text": "妈妈很忙。她没有时间。",
+     "reading": "Māma hěn máng. Tā méiyǒu shíjiān.",
+     "right": true,
+     "tag": null,
+     "ru": "«Нет времени» — 没有时间, и начинаем с 她.",
+     "en": "\"No time\" is 没有时间, and the sentence begins with 她."
+    },
+    {
+     "text": "妈妈很忙。在她没有时间。",
+     "reading": "Māma hěn máng. Zài tā méiyǒu shíjiān.",
+     "right": false,
+     "tag": "zh-zai-owner",
+     "ru": "没有 здесь верно, а 在 перед 她 лишнее: это русское «у».",
+     "en": "没有 is right here, but 在 before 她 is extra: it is the Russian \"at\"."
+    }
+   ],
+   "translation_ru": "Мама занята. У неё нет времени.",
+   "gloss": "时间 shíjiān — время"
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «У неё есть младшая сестра»?",
+   "full": "她有妹妹。",
+   "full_reading": "Tā yǒu mèimei.",
+   "options": [
+    {
+     "text": "她的有妹妹。",
+     "reading": "Tā de yǒu mèimei.",
+     "right": false,
+     "tag": "zh-de-owner",
+     "ru": "Перед 有 называют человека: 她. А 她的 — «её».",
+     "en": "Before 有 you name the person: 她. 她的 is \"her, hers\"."
+    },
+    {
+     "text": "她妹妹。",
+     "reading": "Tā mèimei.",
+     "right": false,
+     "tag": "zh-you-omitted",
+     "ru": "她妹妹 — это только «её сестра». Чтобы вышло «есть», нужно 有.",
+     "en": "她妹妹 is only \"her sister\". To say that she has one, you need 有."
+    },
+    {
+     "text": "她有妹妹。",
+     "reading": "Tā yǒu mèimei.",
+     "right": true,
+     "tag": null,
+     "ru": "Между 她 и 妹妹 стоит 有, и получается «у неё есть сестра».",
+     "en": "有 stands between 她 and 妹妹, and you get \"she has a sister\"."
+    }
+   ],
+   "translation_ru": "У неё есть младшая сестра.",
+   "gloss": "妹妹 mèimei — младшая сестра"
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "A: 李明有姐姐吗？ B: ___姐姐。",
+   "reading": "A: Lǐ Míng yǒu jiějie ma? B: ___ jiějie.",
+   "full": "A: 李明有姐姐吗？ B: 他没有姐姐。",
+   "full_reading": "A: Lǐ Míng yǒu jiějie ma? B: Tā méiyǒu jiějie.",
+   "options": [
+    {
+     "text": "他没有",
+     "reading": "Tā méiyǒu",
+     "right": true,
+     "tag": null,
+     "ru": "Вместо имени 他, а «нет» — 没有.",
+     "en": "他 stands for the name, and \"does not have\" is 没有."
+    },
+    {
+     "text": "他的没有",
+     "reading": "Tā de méiyǒu",
+     "right": false,
+     "tag": "zh-de-owner",
+     "ru": "没有 на месте, а вот 的 лишнее: нужно просто 他.",
+     "en": "没有 is fine, but 的 is extra: you need just 他."
+    },
+    {
+     "text": "他不有",
+     "reading": "Tā bù yǒu",
+     "right": false,
+     "tag": "zh-bu-you",
+     "ru": "Человек назван верно, но с 有 вместо 不 говорят 没.",
+     "en": "The person is right, but with 有 you say 没 and not 不."
+    }
+   ],
+   "translation_ru": "— У Ли Мина есть старшая сестра? — У него нет старшей сестры.",
+   "gloss": "姐姐 jiějie — старшая сестра"
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «У него есть компьютер»?",
+   "full": "他有电脑。",
+   "full_reading": "Tā yǒu diànnǎo.",
+   "options": [
+    {
+     "text": "他电脑。",
+     "reading": "Tā diànnǎo.",
+     "right": false,
+     "tag": "zh-you-omitted",
+     "ru": "Сказано «он» и «компьютер», а «есть» потерялось: нужно 有.",
+     "en": "It says \"he\" and \"computer\", but \"has\" is lost: you need 有."
+    },
+    {
+     "text": "在他有电脑。",
+     "reading": "Zài tā yǒu diànnǎo.",
+     "right": false,
+     "tag": "zh-zai-owner",
+     "ru": "Фраза начинается с человека, 他, а не с 在.",
+     "en": "The sentence begins with the person, 他, and not with 在."
+    },
+    {
+     "text": "他有电脑。",
+     "reading": "Tā yǒu diànnǎo.",
+     "right": true,
+     "tag": null,
+     "ru": "Слово за словом: «он имеет компьютер» — 他有电脑.",
+     "en": "Word for word, \"he has a computer\": 他有电脑."
+    }
+   ],
+   "translation_ru": "У него есть компьютер.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "A: 您有微信吗？ B: 对不起，我___微信。",
+   "reading": "A: Nín yǒu Wēixìn ma? B: Duìbuqǐ, wǒ ___ Wēixìn.",
+   "full": "A: 您有微信吗？ B: 对不起，我没有微信。",
+   "full_reading": "A: Nín yǒu Wēixìn ma? B: Duìbuqǐ, wǒ méiyǒu Wēixìn.",
+   "options": [
+    {
+     "text": "不有",
+     "reading": "bù yǒu",
+     "right": false,
+     "tag": "zh-bu-you",
+     "ru": "Сочетания 不有 здесь не бывает: «нет» всегда 没有.",
+     "en": "You cannot say 不有 here: \"do not have\" is always 没有."
+    },
+    {
+     "text": "没有",
+     "reading": "méiyǒu",
+     "right": true,
+     "tag": null,
+     "ru": "В вопросе 有, в ответе «нет» — 没有.",
+     "en": "The question has 有, so the \"no\" in the answer is 没有."
+    },
+    {
+     "text": "不是有",
+     "reading": "bú shì yǒu",
+     "right": false,
+     "tag": "zh-bushi-for-bu",
+     "ru": "Собеседник просто спросил, есть ли WeChat. Ответ — 没有, без 是.",
+     "en": "The other person simply asked about WeChat. The answer is 没有, without 是."
+    }
+   ],
+   "translation_ru": "— У вас есть WeChat? — Извините, у меня нет WeChat.",
+   "gloss": "微信 Wēixìn — китайский мессенджер WeChat"
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "请问，李医生今天有时间吗？",
+   "reading": "Qǐngwèn, Lǐ yīshēng jīntiān yǒu shíjiān ma?",
+   "full": "对不起，他没有时间。",
+   "full_reading": "Duìbuqǐ, tā méiyǒu shíjiān.",
+   "options": [
+    {
+     "text": "对不起，他没有时间。",
+     "reading": "Duìbuqǐ, tā méiyǒu shíjiān.",
+     "right": true,
+     "tag": null,
+     "ru": "没 стоит прямо перед 有, а за ними 时间.",
+     "en": "没 stands right before 有, and 时间 follows them."
+    },
+    {
+     "text": "对不起，他有不时间。",
+     "reading": "Duìbuqǐ, tā yǒu bù shíjiān.",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "«Не» не ставят между 有 и 时间. Нужно 没有时间.",
+     "en": "No \"not\" goes between 有 and 时间. You need 没有时间."
+    },
+    {
+     "text": "对不起，他不有时间。",
+     "reading": "Duìbuqǐ, tā bù yǒu shíjiān.",
+     "right": false,
+     "tag": "zh-bu-you",
+     "ru": "不 подошло бы к 忙: 他不忙. А к 有 подходит 没.",
+     "en": "不 would fit 忙: 他不忙. What fits 有 is 没."
+    }
+   ],
+   "translation_ru": "— Скажите, пожалуйста, у доктора Ли сегодня есть время? — Извините, у него нет времени.",
+   "gloss": "时间 shíjiān — время"
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как сказать: «Доктор, у меня нет лекарства»?",
+   "full": "医生，我没有药。",
+   "full_reading": "Yīshēng, wǒ méiyǒu yào.",
+   "options": [
+    {
+     "text": "医生，我没有药。",
+     "reading": "Yīshēng, wǒ méiyǒu yào.",
+     "right": true,
+     "tag": null,
+     "ru": "После обращения идёт 我, а «нет лекарства» — 没有药.",
+     "en": "After you address the doctor comes 我, and \"no medicine\" is 没有药."
+    },
+    {
+     "text": "医生，在我没有药。",
+     "reading": "Yīshēng, zài wǒ méiyǒu yào.",
+     "right": false,
+     "tag": "zh-zai-owner",
+     "ru": "«У меня» — это 我. С 在 получается перевод русского «у».",
+     "en": "\"I\" is enough here: 我. With 在 you translate the Russian \"at me\"."
+    },
+    {
+     "text": "医生，我不有药。",
+     "reading": "Yīshēng, wǒ bù yǒu yào.",
+     "right": false,
+     "tag": "zh-bu-you",
+     "ru": "Правило короткое: 有 и «не» вместе дают 没有.",
+     "en": "The rule is short: 有 with \"not\" gives 没有."
+    }
+   ],
+   "translation_ru": "Доктор, у меня нет лекарства.",
+   "gloss": "药 yào — лекарство"
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "您有工作吗？",
+   "reading": "Nín yǒu gōngzuò ma?",
+   "full": "我没有工作，我是学生。",
+   "full_reading": "Wǒ méiyǒu gōngzuò, wǒ shì xuésheng.",
+   "options": [
+    {
+     "text": "我不有工作，我是学生。",
+     "reading": "Wǒ bù yǒu gōngzuò, wǒ shì xuésheng.",
+     "right": false,
+     "tag": "zh-bu-you",
+     "ru": "不 подходит к 是: 不是. С 有 нужно 没.",
+     "en": "不 fits 是: 不是. With 有 you need 没."
+    },
+    {
+     "text": "我没有工作，我是学生。",
+     "reading": "Wǒ méiyǒu gōngzuò, wǒ shì xuésheng.",
+     "right": true,
+     "tag": null,
+     "ru": "«Нет работы» — 没有工作. Начинаем с 我, как и во второй части.",
+     "en": "\"No job\" is 没有工作. It begins with 我, like the second part."
+    },
+    {
+     "text": "在我没有工作，我是学生。",
+     "reading": "Zài wǒ méiyǒu gōngzuò, wǒ shì xuésheng.",
+     "right": false,
+     "tag": "zh-zai-owner",
+     "ru": "Сравни: 我是学生 — без 在. И 我没有工作 тоже без него.",
+     "en": "Compare: 我是学生 has no 在, and 我没有工作 has none either."
+    }
+   ],
+   "translation_ru": "— У вас есть работа? — У меня нет работы, я студент.",
+   "gloss": "工作 gōngzuò — работа"
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": true,
+   "sentence": "A: 您的同事都是中国人吗？ B: 不是，___中国同事。",
+   "reading": "A: Nín de tóngshì dōu shì Zhōngguó rén ma? B: Bú shì, ___ Zhōngguó tóngshì.",
+   "full": "A: 您的同事都是中国人吗？ B: 不是，我没有中国同事。",
+   "full_reading": "A: Nín de tóngshì dōu shì Zhōngguó rén ma? B: Bú shì, wǒ méiyǒu Zhōngguó tóngshì.",
+   "options": [
+    {
+     "text": "我不有",
+     "reading": "wǒ bù yǒu",
+     "right": false,
+     "tag": "zh-bu-you",
+     "ru": "不是 в начале ответа верно, но с 有 так не выйдет: нужно 没有.",
+     "en": "不是 at the start of the answer is right, but 有 does not work this way: you need 没有."
+    },
+    {
+     "text": "在我没有",
+     "reading": "zài wǒ méiyǒu",
+     "right": false,
+     "tag": "zh-zai-owner",
+     "ru": "Человека перед 没有 называют сразу: 我, без 在.",
+     "en": "You name the person right before 没有: 我, without 在."
+    },
+    {
+     "text": "我没有",
+     "reading": "wǒ méiyǒu",
+     "right": true,
+     "tag": null,
+     "ru": "是 → 不是, а 有 → 没有. Кто — просто 我.",
+     "en": "是 becomes 不是, but 有 becomes 没有. The person is simply 我."
+    }
+   ],
+   "translation_ru": "— Ваши коллеги все китайцы? — Нет, у меня нет коллег-китайцев.",
+   "gloss": "同事 tóngshì — коллега"
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "安娜，___有男朋友吗？",
+   "reading": "Ānnà, ___ yǒu nánpéngyou ma?",
+   "full": "安娜，你有男朋友吗？",
+   "full_reading": "Ānnà, nǐ yǒu nánpéngyou ma?",
+   "options": [
+    {
+     "text": "你的",
+     "reading": "nǐ de",
+     "right": false,
+     "tag": "zh-de-owner",
+     "ru": "你的男朋友 — «твой парень», а перед 有 стоит 你.",
+     "en": "你的男朋友 is \"your boyfriend\", but before 有 you say 你."
+    },
+    {
+     "text": "你",
+     "reading": "nǐ",
+     "right": true,
+     "tag": null,
+     "ru": "«У тебя есть…?» — 你有…吗？",
+     "en": "\"Do you have...?\" is 你有…吗？"
+    },
+    {
+     "text": "在你",
+     "reading": "zài nǐ",
+     "right": false,
+     "tag": "zh-zai-owner",
+     "ru": "Русское «у» из «у тебя» сюда не переносят.",
+     "en": "The \"at\" of the Russian \"at you\" does not come over into Chinese."
+    }
+   ],
+   "translation_ru": "Анна, у тебя есть парень?",
+   "gloss": "男朋友 nánpéngyou — парень, молодой человек"
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "小王，你有票吗？",
+   "reading": "Xiǎo Wáng, nǐ yǒu piào ma?",
+   "full": "我没有票，你有吗？",
+   "full_reading": "Wǒ méiyǒu piào, nǐ yǒu ma?",
+   "options": [
+    {
+     "text": "我有不票，你有吗？",
+     "reading": "Wǒ yǒu bú piào, nǐ yǒu ma?",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "«Не» стоит не перед билетом, а перед 有, и это 没.",
+     "en": "The \"not\" goes before 有, not before the ticket, and it is 没."
+    },
+    {
+     "text": "我不是有票，你有吗？",
+     "reading": "Wǒ bú shì yǒu piào, nǐ yǒu ma?",
+     "right": false,
+     "tag": "zh-bushi-for-bu",
+     "ru": "是 здесь ни при чём: в вопросе 有, значит, в ответе 没有.",
+     "en": "是 has no place here: the question has 有, so the answer has 没有."
+    },
+    {
+     "text": "我没有票，你有吗？",
+     "reading": "Wǒ méiyǒu piào, nǐ yǒu ma?",
+     "right": true,
+     "tag": null,
+     "ru": "Себе — 没有, а друга спрашиваем с 有: 你有吗？",
+     "en": "没有 about yourself, and 有 when you ask the friend: 你有吗？"
+    }
+   ],
+   "translation_ru": "— Сяо Ван, у тебя есть билет? — У меня нет билета, а у тебя есть?",
+   "gloss": "票 piào — билет"
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "我们___中国队友，我们都是俄罗斯人。",
+   "reading": "Wǒmen ___ Zhōngguó duìyǒu, wǒmen dōu shì Éluósī rén.",
+   "full": "我们没有中国队友，我们都是俄罗斯人。",
+   "full_reading": "Wǒmen méiyǒu Zhōngguó duìyǒu, wǒmen dōu shì Éluósī rén.",
+   "options": [
+    {
+     "text": "没有",
+     "reading": "méiyǒu",
+     "right": true,
+     "tag": null,
+     "ru": "Вся команда из русских, значит, китайцев «нет»: 没有.",
+     "en": "The whole team is Russian, so there are no Chinese players: 没有."
+    },
+    {
+     "text": "有不",
+     "reading": "yǒu bù",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "Порядок обратный: сначала «не», потом 有, и «не» здесь 没.",
+     "en": "The order is the other way round: first the \"not\", then 有, and the \"not\" is 没."
+    },
+    {
+     "text": "不有",
+     "reading": "bù yǒu",
+     "right": false,
+     "tag": "zh-bu-you",
+     "ru": "«Не» выбрано не то: перед 有 ставят 没.",
+     "en": "This is the wrong \"not\": 没 goes before 有."
+    }
+   ],
+   "translation_ru": "У нас нет напарников-китайцев, мы все русские.",
+   "gloss": "队友 duìyǒu — товарищ по команде"
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "pick_sentence",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Как сказать: «У нас есть капитан»?",
+   "full": "我们有队长。",
+   "full_reading": "Wǒmen yǒu duìzhǎng.",
+   "options": [
+    {
+     "text": "我们队长。",
+     "reading": "Wǒmen duìzhǎng.",
+     "right": false,
+     "tag": "zh-you-omitted",
+     "ru": "Без 有 слышно «наш капитан», а не «у нас есть капитан».",
+     "en": "Without 有 you hear \"our captain\", not \"we have a captain\"."
+    },
+    {
+     "text": "在我们有队长。",
+     "reading": "Zài wǒmen yǒu duìzhǎng.",
+     "right": false,
+     "tag": "zh-zai-owner",
+     "ru": "«У нас» — просто 我们. Слово 在 убери.",
+     "en": "\"We\" is simply 我们. Take 在 away."
+    },
+    {
+     "text": "我们有队长。",
+     "reading": "Wǒmen yǒu duìzhǎng.",
+     "right": true,
+     "tag": null,
+     "ru": "我们 + 有 + 队长: кто, есть, что.",
+     "en": "我们 + 有 + 队长: who, has, what."
+    }
+   ],
+   "translation_ru": "У нас есть капитан.",
+   "gloss": "队长 duìzhǎng — капитан команды"
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "pick_reply",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "我们玩游戏！你有电脑吗？",
+   "reading": "Wǒmen wán yóuxì! Nǐ yǒu diànnǎo ma?",
+   "full": "我有电脑。你们玩什么？",
+   "full_reading": "Wǒ yǒu diànnǎo. Nǐmen wán shénme?",
+   "options": [
+    {
+     "text": "我的有电脑。你们玩什么？",
+     "reading": "Wǒ de yǒu diànnǎo. Nǐmen wán shénme?",
+     "right": false,
+     "tag": "zh-de-owner",
+     "ru": "我的电脑 — «мой компьютер», но «у меня есть компьютер» — 我有电脑.",
+     "en": "我的电脑 is \"my computer\", but \"I have a computer\" is 我有电脑."
+    },
+    {
+     "text": "我有电脑。你们玩什么？",
+     "reading": "Wǒ yǒu diànnǎo. Nǐmen wán shénme?",
+     "right": true,
+     "tag": null,
+     "ru": "В вопросе 你有, в ответе 我有.",
+     "en": "The question says 你有, and the answer says 我有."
+    },
+    {
+     "text": "在我有电脑。你们玩什么？",
+     "reading": "Zài wǒ yǒu diànnǎo. Nǐmen wán shénme?",
+     "right": false,
+     "tag": "zh-zai-owner",
+     "ru": "Меняется только 你 на 我, а 在 взялось из русского «у меня».",
+     "en": "Only 你 changes to 我. The 在 comes from the Russian \"at me\"."
+    }
+   ],
+   "translation_ru": "— Мы играем! У тебя есть компьютер? — У меня есть компьютер. Во что вы играете?",
+   "gloss": "游戏 yóuxì — игра"
+  },
+  {
+   "theme": "zh-a0-you",
+   "kind": "pick_sentence",
+   "interest": "overwatch",
+   "contrast": true,
+   "sentence": "Как сказать: «Антон не играет. У него нет компьютера»?",
+   "full": "安东不玩。他没有电脑。",
+   "full_reading": "Āndōng bù wán. Tā méiyǒu diànnǎo.",
+   "options": [
+    {
+     "text": "安东不玩。他没有电脑。",
+     "reading": "Āndōng bù wán. Tā méiyǒu diànnǎo.",
+     "right": true,
+     "tag": null,
+     "ru": "Перед 玩 стоит 不, а перед 有 — 没.",
+     "en": "不 stands before 玩, but 没 stands before 有."
+    },
+    {
+     "text": "安东不玩。他的没有电脑。",
+     "reading": "Āndōng bù wán. Tā de méiyǒu diànnǎo.",
+     "right": false,
+     "tag": "zh-de-owner",
+     "ru": "Говорим о самом Антоне: 他. Слово 他的 значит «его».",
+     "en": "We are talking about Anton: 他. The word 他的 means \"his\"."
+    },
+    {
+     "text": "安东不玩。他不有电脑。",
+     "reading": "Āndōng bù wán. Tā bù yǒu diànnǎo.",
+     "right": false,
+     "tag": "zh-bu-you",
+     "ru": "В первой фразе 不 верно, во второй с 有 нужно 没.",
+     "en": "不 is right in the first sentence, but the second one has 有 and needs 没."
+    }
+   ],
+   "translation_ru": "Антон не играет. У него нет компьютера.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "你好！我叫安东。我___。",
+   "reading": "Nǐ hǎo! Wǒ jiào Āndōng. Wǒ ___.",
+   "full": "你好！我叫安东。我二十五岁。",
+   "full_reading": "Nǐ hǎo! Wǒ jiào Āndōng. Wǒ èrshíwǔ suì.",
+   "options": [
+    {
+     "text": "有二十五岁",
+     "reading": "yǒu èrshíwǔ suì",
+     "right": false,
+     "tag": "zh-you-for-age",
+     "ru": "有 — «у меня есть», а свой возраст называют без него.",
+     "en": "有 is \"I have\", but you give your age without it."
+    },
+    {
+     "text": "二十五岁",
+     "reading": "èrshíwǔ suì",
+     "right": true,
+     "tag": null,
+     "ru": "Возраст идёт сразу после 我: число и 岁.",
+     "en": "The age comes right after 我: the number and 岁."
+    },
+    {
+     "text": "二十五年",
+     "reading": "èrshíwǔ nián",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "年 — год в календаре. Возраст считают словом 岁.",
+     "en": "年 is a calendar year. For age the word is 岁."
+    }
+   ],
+   "translation_ru": "Привет! Меня зовут Антон. Мне двадцать пять лет.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我奶奶___，我妈妈四十岁。",
+   "reading": "Wǒ nǎinai ___, wǒ māma sìshí suì.",
+   "full": "我奶奶七十岁，我妈妈四十岁。",
+   "full_reading": "Wǒ nǎinai qīshí suì, wǒ māma sìshí suì.",
+   "options": [
+    {
+     "text": "十七岁",
+     "reading": "shíqī suì",
+     "right": false,
+     "tag": "zh-teens-for-tens",
+     "ru": "十七 — «десять-семь», 17. Бабушка не может быть моложе мамы.",
+     "en": "十七 is \"ten-seven\", 17. A grandmother cannot be younger than the mother."
+    },
+    {
+     "text": "七十年",
+     "reading": "qīshí nián",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "О маме сказано 四十岁, и о бабушке нужно 岁, а не 年.",
+     "en": "The mother is 四十岁, so the grandmother needs 岁 too, not 年."
+    },
+    {
+     "text": "七十岁",
+     "reading": "qīshí suì",
+     "right": true,
+     "tag": null,
+     "ru": "七十 — «семь-десять», 70. Бабушка и должна быть старше мамы.",
+     "en": "七十 is \"seven-ten\", 70. The grandmother has to be older than the mother."
+    }
+   ],
+   "translation_ru": "Моей бабушке семьдесят лет, моей маме сорок.",
+   "gloss": "奶奶 nǎinai — бабушка (мама папы)"
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Моему папе пятьдесят семь лет»?",
+   "full": "我爸爸五十七岁。",
+   "full_reading": "Wǒ bàba wǔshíqī suì.",
+   "options": [
+    {
+     "text": "我爸爸五十七岁。",
+     "reading": "Wǒ bàba wǔshíqī suì.",
+     "right": true,
+     "tag": null,
+     "ru": "57 — «пять-десять-семь»: 五十七, потом 岁.",
+     "en": "57 is \"five-ten-seven\": 五十七, and then 岁."
+    },
+    {
+     "text": "我爸爸五十七年。",
+     "reading": "Wǒ bàba wǔshíqī nián.",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "«Лет» о возрасте — это 岁. 年 тут не подходит.",
+     "en": "For a person's age you need 岁. 年 does not fit here."
+    },
+    {
+     "text": "我爸爸五七岁。",
+     "reading": "Wǒ bàba wǔqī suì.",
+     "right": false,
+     "tag": "zh-shi-dropped",
+     "ru": "Пять и семь есть, а «десять» между ними потерялось: 五十七.",
+     "en": "The five and the seven are there, but the ten between them is lost: 五十七."
+    }
+   ],
+   "translation_ru": "Моему папе пятьдесят семь лет.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "安娜二十岁，王丽也二十岁吗？",
+   "reading": "Ānnà èrshí suì, Wáng Lì yě èrshí suì ma?",
+   "full": "王丽不是二十岁。",
+   "full_reading": "Wáng Lì bú shì èrshí suì.",
+   "options": [
+    {
+     "text": "王丽是不二十岁。",
+     "reading": "Wáng Lì shì bú èrshí suì.",
+     "right": false,
+     "tag": "zh-bu-after-shi",
+     "ru": "Слова 是 и 不 переставлены: должно быть 不是.",
+     "en": "是 and 不 have changed places: it should be 不是."
+    },
+    {
+     "text": "王丽不二十岁。",
+     "reading": "Wáng Lì bú èrshí suì.",
+     "right": false,
+     "tag": "zh-bu-before-age",
+     "ru": "Одного 不 перед возрастом мало, нужно 不是.",
+     "en": "不 alone is not enough before an age: you need 不是."
+    },
+    {
+     "text": "王丽不是二十岁。",
+     "reading": "Wáng Lì bú shì èrshí suì.",
+     "right": true,
+     "tag": null,
+     "ru": "Без «не» глагола нет, а с «не» появляется 是: 不是二十岁.",
+     "en": "There is no verb in the plain sentence, but with \"not\" you need 是: 不是二十岁."
+    }
+   ],
+   "translation_ru": "— Анне двадцать лет, Ван Ли тоже двадцать? — Ван Ли не двадцать лет.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我爸爸五十岁，我___。",
+   "reading": "Wǒ bàba wǔshí suì, wǒ ___.",
+   "full": "我爸爸五十岁，我十九岁。",
+   "full_reading": "Wǒ bàba wǔshí suì, wǒ shíjiǔ suì.",
+   "options": [
+    {
+     "text": "九十岁",
+     "reading": "jiǔshí suì",
+     "right": false,
+     "tag": "zh-teens-for-tens",
+     "ru": "九十 — это 90. Сын или дочь не бывает старше папы.",
+     "en": "九十 is 90. A child cannot be older than the father."
+    },
+    {
+     "text": "十九岁",
+     "reading": "shíjiǔ suì",
+     "right": true,
+     "tag": null,
+     "ru": "19 — «десять-девять»: 十九. И 岁 в конце.",
+     "en": "19 is \"ten-nine\": 十九. And 岁 at the end."
+    },
+    {
+     "text": "有十九岁",
+     "reading": "yǒu shíjiǔ suì",
+     "right": false,
+     "tag": "zh-you-for-age",
+     "ru": "О папе сказано без 有, и о себе говорят так же.",
+     "en": "The part about the father has no 有, and the part about yourself has none either."
+    }
+   ],
+   "translation_ru": "Моему папе пятьдесят лет, мне девятнадцать.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Моей маме не пятьдесят лет»?",
+   "full": "我妈妈不是五十岁。",
+   "full_reading": "Wǒ māma bú shì wǔshí suì.",
+   "options": [
+    {
+     "text": "我妈妈不是五十岁。",
+     "reading": "Wǒ māma bú shì wǔshí suì.",
+     "right": true,
+     "tag": null,
+     "ru": "«Не пятьдесят лет» — 不是五十岁: с «не» нужно 是.",
+     "en": "\"Not fifty\" is 不是五十岁: with \"not\" you need 是."
+    },
+    {
+     "text": "我妈妈不五十岁。",
+     "reading": "Wǒ māma bù wǔshí suì.",
+     "right": false,
+     "tag": "zh-bu-before-age",
+     "ru": "По-русски «не» стоит прямо перед числом, а здесь между ними 是.",
+     "en": "In Russian \"not\" stands right before the number, but here 是 goes between them."
+    },
+    {
+     "text": "我妈妈不是五十年。",
+     "reading": "Wǒ māma bú shì wǔshí nián.",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "不是 верно, но в конце должно быть 岁: речь о возрасте.",
+     "en": "不是 is right, but the last word should be 岁: this is an age."
+    }
+   ],
+   "translation_ru": "Моей маме не пятьдесят лет.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 王老师四十岁吗？ B: 他___四十岁，他五十二岁。",
+   "reading": "A: Wáng lǎoshī sìshí suì ma? B: Tā ___ sìshí suì, tā wǔshí'èr suì.",
+   "full": "A: 王老师四十岁吗？ B: 他不是四十岁，他五十二岁。",
+   "full_reading": "A: Wáng lǎoshī sìshí suì ma? B: Tā bú shì sìshí suì, tā wǔshí'èr suì.",
+   "options": [
+    {
+     "text": "不是",
+     "reading": "bú shì",
+     "right": true,
+     "tag": null,
+     "ru": "Перед возрастом «не» — это два слова: 不是.",
+     "en": "Before an age, \"not\" is two words: 不是."
+    },
+    {
+     "text": "是不",
+     "reading": "shì bú",
+     "right": false,
+     "tag": "zh-bu-after-shi",
+     "ru": "不 должно стоять перед 是, а не после него.",
+     "en": "不 must stand before 是, not after it."
+    },
+    {
+     "text": "不",
+     "reading": "bú",
+     "right": false,
+     "tag": "zh-bu-before-age",
+     "ru": "不 без 是 хорошо перед 忙: 不忙. Перед возрастом нужно 不是.",
+     "en": "不 without 是 is fine before 忙: 不忙. Before an age you need 不是."
+    }
+   ],
+   "translation_ru": "— Учителю Вану сорок лет? — Ему не сорок, ему пятьдесят два.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Моему учителю китайского сорок лет»?",
+   "full": "我的汉语老师四十岁。",
+   "full_reading": "Wǒ de Hànyǔ lǎoshī sìshí suì.",
+   "options": [
+    {
+     "text": "我的汉语老师四十年。",
+     "reading": "Wǒ de Hànyǔ lǎoshī sìshí nián.",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "Число верное, но сорок лет от роду — 四十岁.",
+     "en": "The number is right, but forty years of age is 四十岁."
+    },
+    {
+     "text": "我的汉语老师四十岁。",
+     "reading": "Wǒ de Hànyǔ lǎoshī sìshí suì.",
+     "right": true,
+     "tag": null,
+     "ru": "40 — «четыре-десять»: 四十.",
+     "en": "40 is \"four-ten\": 四十."
+    },
+    {
+     "text": "我的汉语老师十四岁。",
+     "reading": "Wǒ de Hànyǔ lǎoshī shísì suì.",
+     "right": false,
+     "tag": "zh-teens-for-tens",
+     "ru": "Здесь сначала десять, потом четыре. Это 14, а не 40.",
+     "en": "Here the ten comes first and then the four. This is 14, not 40."
+    }
+   ],
+   "translation_ru": "Моему учителю китайского сорок лет.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Мне тридцать шесть лет»?",
+   "full": "我三十六岁。",
+   "full_reading": "Wǒ sānshíliù suì.",
+   "options": [
+    {
+     "text": "我有三十六岁。",
+     "reading": "Wǒ yǒu sānshíliù suì.",
+     "right": false,
+     "tag": "zh-you-for-age",
+     "ru": "Получилось по образцу «у меня есть». Для возраста 有 лишнее.",
+     "en": "This follows the pattern \"I have\". For your age 有 is extra."
+    },
+    {
+     "text": "我三六岁。",
+     "reading": "Wǒ sānliù suì.",
+     "right": false,
+     "tag": "zh-shi-dropped",
+     "ru": "В 36 три десятка: 三十, потом 六. Без 十 числа не выйдет.",
+     "en": "36 has three tens: 三十, and then 六. Without 十 it is not the number."
+    },
+    {
+     "text": "我三十六岁。",
+     "reading": "Wǒ sānshíliù suì.",
+     "right": true,
+     "tag": null,
+     "ru": "«Мне» — просто 我, дальше 三十六岁.",
+     "en": "The person is simply 我, and then comes 三十六岁."
+    }
+   ],
+   "translation_ru": "Мне тридцать шесть лет.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你爸爸五十岁吗？",
+   "reading": "Nǐ bàba wǔshí suì ma?",
+   "full": "他不是五十岁，他六十岁。",
+   "full_reading": "Tā bú shì wǔshí suì, tā liùshí suì.",
+   "options": [
+    {
+     "text": "他不五十岁，他六十岁。",
+     "reading": "Tā bù wǔshí suì, tā liùshí suì.",
+     "right": false,
+     "tag": "zh-bu-before-age",
+     "ru": "Вторая часть верна, а в первой после 不 пропало 是.",
+     "en": "The second part is right, but in the first one 是 is missing after 不."
+    },
+    {
+     "text": "他不是五十岁，他六十岁。",
+     "reading": "Tā bú shì wǔshí suì, tā liùshí suì.",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала 不是 и возраст, а потом верный возраст, уже без 是.",
+     "en": "First 不是 and the age, then the right age, now without 是."
+    },
+    {
+     "text": "他不是五十岁，他十六岁。",
+     "reading": "Tā bú shì wǔshí suì, tā shíliù suì.",
+     "right": false,
+     "tag": "zh-teens-for-tens",
+     "ru": "六十 и 十六 перепутаны: папе не может быть шестнадцать.",
+     "en": "六十 and 十六 are mixed up: the father of this person cannot be sixteen."
+    }
+   ],
+   "translation_ru": "— Твоему папе пятьдесят лет? — Ему не пятьдесят, ему шестьдесят.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "他是我们的老师。他___。",
+   "reading": "Tā shì wǒmen de lǎoshī. Tā ___.",
+   "full": "他是我们的老师。他四十八岁。",
+   "full_reading": "Tā shì wǒmen de lǎoshī. Tā sìshíbā suì.",
+   "options": [
+    {
+     "text": "四十八年",
+     "reading": "sìshíbā nián",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "Сколько человеку лет, говорит 岁. Замени им 年.",
+     "en": "岁 tells how old a person is. Put it in place of 年."
+    },
+    {
+     "text": "四八岁",
+     "reading": "sìbā suì",
+     "right": false,
+     "tag": "zh-shi-dropped",
+     "ru": "По-русски «сорок восемь» — два слова, по-китайски три: 四, 十, 八.",
+     "en": "\"Forty-eight\" is two words, but Chinese needs three: 四, 十, 八."
+    },
+    {
+     "text": "四十八岁",
+     "reading": "sìshíbā suì",
+     "right": true,
+     "tag": null,
+     "ru": "Число читается по частям: 四十 — 40 и 八 — 8.",
+     "en": "You read the number in parts: 四十 is 40 and 八 is 8."
+    }
+   ],
+   "translation_ru": "Он наш учитель. Ему сорок восемь лет.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我二十一岁，你呢？",
+   "reading": "Wǒ èrshíyī suì, nǐ ne?",
+   "full": "我三十五岁。",
+   "full_reading": "Wǒ sānshíwǔ suì.",
+   "options": [
+    {
+     "text": "我三十五岁。",
+     "reading": "Wǒ sānshíwǔ suì.",
+     "right": true,
+     "tag": null,
+     "ru": "Ответ построен как вопрос: 我, число, 岁.",
+     "en": "The answer is built like the question: 我, the number, 岁."
+    },
+    {
+     "text": "我三十五年。",
+     "reading": "Wǒ sānshíwǔ nián.",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "В вопросе 岁, в ответе тоже нужно 岁.",
+     "en": "The question has 岁, and the answer needs 岁 too."
+    },
+    {
+     "text": "我有三十五岁。",
+     "reading": "Wǒ yǒu sānshíwǔ suì.",
+     "right": false,
+     "tag": "zh-you-for-age",
+     "ru": "Собеседник не сказал 有, и тебе оно не нужно.",
+     "en": "The other person did not say 有, and you do not need it."
+    }
+   ],
+   "translation_ru": "— Мне двадцать один год, а тебе? — Мне тридцать пять лет.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "马克是程序员。他___。",
+   "reading": "Mǎkè shì chéngxùyuán. Tā ___.",
+   "full": "马克是程序员。他二十七岁。",
+   "full_reading": "Mǎkè shì chéngxùyuán. Tā èrshíqī suì.",
+   "options": [
+    {
+     "text": "二七岁",
+     "reading": "èrqī suì",
+     "right": false,
+     "tag": "zh-shi-dropped",
+     "ru": "Так читают цифры телефона, а в возрасте нужно 十: 二十七.",
+     "en": "You read a phone number digit by digit, but an age needs 十: 二十七."
+    },
+    {
+     "text": "二十七年",
+     "reading": "èrshíqī nián",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "Русское «лет» здесь переводят словом 岁, а не 年.",
+     "en": "The word for years of age is 岁, not 年."
+    },
+    {
+     "text": "二十七岁",
+     "reading": "èrshíqī suì",
+     "right": true,
+     "tag": null,
+     "ru": "27 — «два-десять-семь» и 岁.",
+     "en": "27 is \"two-ten-seven\", and then 岁."
+    }
+   ],
+   "translation_ru": "Марк — программист. Ему двадцать семь лет.",
+   "gloss": "程序员 chéngxùyuán — программист"
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «Моему дедушке восемьдесят лет. У него тоже есть телефон»?",
+   "full": "我爷爷八十岁。他也有手机。",
+   "full_reading": "Wǒ yéye bāshí suì. Tā yě yǒu shǒujī.",
+   "options": [
+    {
+     "text": "我爷爷十八岁。他也有手机。",
+     "reading": "Wǒ yéye shíbā suì. Tā yě yǒu shǒujī.",
+     "right": false,
+     "tag": "zh-teens-for-tens",
+     "ru": "Если 十 впереди, это «десять и ещё восемь», то есть 18.",
+     "en": "When 十 comes first, it is ten plus eight, that is 18."
+    },
+    {
+     "text": "我爷爷八十岁。他也有手机。",
+     "reading": "Wǒ yéye bāshí suì. Tā yě yǒu shǒujī.",
+     "right": true,
+     "tag": null,
+     "ru": "Восемь десятков — 八十: сначала 八, потом 十.",
+     "en": "Eight tens are 八十: first 八, then 十."
+    },
+    {
+     "text": "我爷爷八十年。他也有手机。",
+     "reading": "Wǒ yéye bāshí nián. Tā yě yǒu shǒujī.",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "年 не говорит о возрасте. Дедушке 八十岁.",
+     "en": "年 does not give an age. The grandfather is 八十岁."
+    }
+   ],
+   "translation_ru": "Моему дедушке восемьдесят лет. У него тоже есть телефон.",
+   "gloss": "爷爷 yéye — дедушка (папа папы)"
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "您好！您是王明吗？您五十岁吗？",
+   "reading": "Nín hǎo! Nín shì Wáng Míng ma? Nín wǔshí suì ma?",
+   "full": "我是王明。我不是五十岁，我四十九岁。",
+   "full_reading": "Wǒ shì Wáng Míng. Wǒ bú shì wǔshí suì, wǒ sìshíjiǔ suì.",
+   "options": [
+    {
+     "text": "我是王明。我不是五十岁，我四十九岁。",
+     "reading": "Wǒ shì Wáng Míng. Wǒ bú shì wǔshí suì, wǒ sìshíjiǔ suì.",
+     "right": true,
+     "tag": null,
+     "ru": "С именем 是, с неверным возрастом 不是, а верный возраст обходится без глагола.",
+     "en": "是 with the name, 不是 with the wrong age, and no verb with the right age."
+    },
+    {
+     "text": "我是王明。我不是五十年，我四十九岁。",
+     "reading": "Wǒ shì Wáng Míng. Wǒ bú shì wǔshí nián, wǒ sìshíjiǔ suì.",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "В вопросе было 五十岁吗？ В ответе то же слово 岁.",
+     "en": "The question was 五十岁吗？ The answer needs the same word, 岁."
+    },
+    {
+     "text": "我是王明。我不五十岁，我四十九岁。",
+     "reading": "Wǒ shì Wáng Míng. Wǒ bù wǔshí suì, wǒ sìshíjiǔ suì.",
+     "right": false,
+     "tag": "zh-bu-before-age",
+     "ru": "Перед 五十岁 стоит одно 不, а нужно 不是.",
+     "en": "Only 不 stands before 五十岁, but you need 不是."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Вы Ван Мин? Вам пятьдесят лет? — Я Ван Мин. Мне не пятьдесят лет, мне сорок девять.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "李医生，您好！我叫安娜，我___。",
+   "reading": "Lǐ yīshēng, nín hǎo! Wǒ jiào Ānnà, wǒ ___.",
+   "full": "李医生，您好！我叫安娜，我四十一岁。",
+   "full_reading": "Lǐ yīshēng, nín hǎo! Wǒ jiào Ānnà, wǒ sìshíyī suì.",
+   "options": [
+    {
+     "text": "四十一岁",
+     "reading": "sìshíyī suì",
+     "right": true,
+     "tag": null,
+     "ru": "41 — 四十 и 一, дальше 岁. Глагол не нужен.",
+     "en": "41 is 四十 and 一, followed by 岁. No verb is needed."
+    },
+    {
+     "text": "四一岁",
+     "reading": "sìyī suì",
+     "right": false,
+     "tag": "zh-shi-dropped",
+     "ru": "Четыре и один без 十 не складываются в 41.",
+     "en": "Four and one do not make 41 without 十."
+    },
+    {
+     "text": "有四十一岁",
+     "reading": "yǒu sìshíyī suì",
+     "right": false,
+     "tag": "zh-you-for-age",
+     "ru": "Возраст идёт сразу после 我, 有 между ними не ставят.",
+     "en": "The age follows 我 directly, with no 有 in between."
+    }
+   ],
+   "translation_ru": "Доктор Ли, здравствуйте! Меня зовут Анна, мне сорок один год.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": true,
+   "sentence": "Как сказать: «Здравствуйте! Меня зовут Ван Ли, мне восемнадцать лет»?",
+   "full": "您好！我叫王丽，我十八岁。",
+   "full_reading": "Nín hǎo! Wǒ jiào Wáng Lì, wǒ shíbā suì.",
+   "options": [
+    {
+     "text": "您好！我叫王丽，我有十八岁。",
+     "reading": "Nín hǎo! Wǒ jiào Wáng Lì, wǒ yǒu shíbā suì.",
+     "right": false,
+     "tag": "zh-you-for-age",
+     "ru": "Сказать «у меня есть 18 лет» по-китайски нельзя. Убери 有.",
+     "en": "\"I am 18\" is not \"I have 18 years\" in Chinese. Take 有 away."
+    },
+    {
+     "text": "您好！我叫王丽，我十八岁。",
+     "reading": "Nín hǎo! Wǒ jiào Wáng Lì, wǒ shíbā suì.",
+     "right": true,
+     "tag": null,
+     "ru": "«Десять-восемь» — 18, и перед числом только 我.",
+     "en": "\"Ten-eight\" is 18, and only 我 stands before the number."
+    },
+    {
+     "text": "您好！我叫王丽，我八十岁。",
+     "reading": "Nín hǎo! Wǒ jiào Wáng Lì, wǒ bāshí suì.",
+     "right": false,
+     "tag": "zh-teens-for-tens",
+     "ru": "八十 — восемь десятков, 80. Для 18 нужно 十八.",
+     "en": "八十 is eight tens, 80. For 18 you need 十八."
+    }
+   ],
+   "translation_ru": "Здравствуйте! Меня зовут Ван Ли, мне восемнадцать лет.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "你好！我是实习生，我二十岁。你呢？",
+   "reading": "Nǐ hǎo! Wǒ shì shíxíshēng, wǒ èrshí suì. Nǐ ne?",
+   "full": "我也是实习生，我二十六岁。",
+   "full_reading": "Wǒ yě shì shíxíshēng, wǒ èrshíliù suì.",
+   "options": [
+    {
+     "text": "我也是实习生，我有二十六岁。",
+     "reading": "Wǒ yě shì shíxíshēng, wǒ yǒu èrshíliù suì.",
+     "right": false,
+     "tag": "zh-you-for-age",
+     "ru": "Собеседник сказал 我二十岁, без 有. В ответе 有 тоже лишнее.",
+     "en": "The other person said 我二十岁, without 有. In the answer 有 is extra too."
+    },
+    {
+     "text": "我也是实习生，我二六岁。",
+     "reading": "Wǒ yě shì shíxíshēng, wǒ èrliù suì.",
+     "right": false,
+     "tag": "zh-shi-dropped",
+     "ru": "В 二十 есть 十, и в 26 оно нужно: 二十六.",
+     "en": "二十 has 十 in it, and 26 needs it too: 二十六."
+    },
+    {
+     "text": "我也是实习生，我二十六岁。",
+     "reading": "Wǒ yě shì shíxíshēng, wǒ èrshíliù suì.",
+     "right": true,
+     "tag": null,
+     "ru": "Кто ты, говорят с 是, а возраст идёт сразу после 我.",
+     "en": "You say who you are with 是, but the age comes right after 我."
+    }
+   ],
+   "translation_ru": "— Привет! Я стажёр, мне двадцать лет. А ты? — Я тоже стажёр, мне двадцать шесть лет.",
+   "gloss": "实习生 shíxíshēng — стажёр"
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "我十六岁，你呢？",
+   "reading": "Wǒ shíliù suì, nǐ ne?",
+   "full": "我也十六岁。",
+   "full_reading": "Wǒ yě shíliù suì.",
+   "options": [
+    {
+     "text": "我也有十六岁。",
+     "reading": "Wǒ yě yǒu shíliù suì.",
+     "right": false,
+     "tag": "zh-you-for-age",
+     "ru": "也 здесь уместно, а 有 нет: после 也 сразу возраст.",
+     "en": "也 is right here, but 有 is not: the age comes right after 也."
+    },
+    {
+     "text": "我也十六岁。",
+     "reading": "Wǒ yě shíliù suì.",
+     "right": true,
+     "tag": null,
+     "ru": "«Тоже» — значит, число то же самое: 十六.",
+     "en": "\"Too\" means that the number is the same: 十六."
+    },
+    {
+     "text": "我也六十岁。",
+     "reading": "Wǒ yě liùshí suì.",
+     "right": false,
+     "tag": "zh-teens-for-tens",
+     "ru": "也 говорит «тоже», а число другое: 六十 — это 60.",
+     "en": "也 says \"too\", but the number is different: 六十 is 60."
+    }
+   ],
+   "translation_ru": "— Мне шестнадцать лет, а тебе? — Мне тоже шестнадцать.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "A: 你的朋友二十岁吗？ B: 她___二十岁，她十九岁。",
+   "reading": "A: Nǐ de péngyou èrshí suì ma? B: Tā ___ èrshí suì, tā shíjiǔ suì.",
+   "full": "A: 你的朋友二十岁吗？ B: 她不是二十岁，她十九岁。",
+   "full_reading": "A: Nǐ de péngyou èrshí suì ma? B: Tā bú shì èrshí suì, tā shíjiǔ suì.",
+   "options": [
+    {
+     "text": "不",
+     "reading": "bú",
+     "right": false,
+     "tag": "zh-bu-before-age",
+     "ru": "Во второй части 是 не нужно, а с «не» без него нельзя: 不是.",
+     "en": "The second part needs no 是, but with \"not\" you cannot leave it out: 不是."
+    },
+    {
+     "text": "是不",
+     "reading": "shì bú",
+     "right": false,
+     "tag": "zh-bu-after-shi",
+     "ru": "По-русски «не» ближе к числу, а по-китайски первым идёт 不, потом 是.",
+     "en": "In Russian \"not\" is next to the number, but in Chinese 不 comes first and then 是."
+    },
+    {
+     "text": "不是",
+     "reading": "bú shì",
+     "right": true,
+     "tag": null,
+     "ru": "Не 20, а 19: перед неверным числом стоит 不是.",
+     "en": "Not 20 but 19: 不是 stands before the wrong number."
+    }
+   ],
+   "translation_ru": "— Твоей подруге двадцать лет? — Ей не двадцать, ей девятнадцать.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "pick_sentence",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Как сказать: «Моему напарнику тридцать лет»?",
+   "full": "我的队友三十岁。",
+   "full_reading": "Wǒ de duìyǒu sānshí suì.",
+   "options": [
+    {
+     "text": "我的队友三十岁。",
+     "reading": "Wǒ de duìyǒu sānshí suì.",
+     "right": true,
+     "tag": null,
+     "ru": "Три десятка: 三 перед 十.",
+     "en": "Three tens: 三 before 十."
+    },
+    {
+     "text": "我的队友十三岁。",
+     "reading": "Wǒ de duìyǒu shísān suì.",
+     "right": false,
+     "tag": "zh-teens-for-tens",
+     "ru": "三 после 十 прибавляет три: выходит 13.",
+     "en": "三 after 十 adds three, and you get 13."
+    },
+    {
+     "text": "我的队友三十年。",
+     "reading": "Wǒ de duìyǒu sānshí nián.",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "Напарник — человек, ему 三十岁. Слово 年 о возрасте не говорит.",
+     "en": "The teammate is a person and is 三十岁. The word 年 does not give an age."
+    }
+   ],
+   "translation_ru": "Моему напарнику тридцать лет.",
+   "gloss": "队友 duìyǒu — товарищ по команде"
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "pick_sentence",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Как сказать: «Нашему капитану не двадцать лет»?",
+   "full": "我们的队长不是二十岁。",
+   "full_reading": "Wǒmen de duìzhǎng bú shì èrshí suì.",
+   "options": [
+    {
+     "text": "我们的队长是不二十岁。",
+     "reading": "Wǒmen de duìzhǎng shì bú èrshí suì.",
+     "right": false,
+     "tag": "zh-bu-after-shi",
+     "ru": "不 оказалось рядом с числом, как в русском. Его место перед 是.",
+     "en": "不 is next to the number, as in Russian. Its place is before 是."
+    },
+    {
+     "text": "我们的队长不是二十年。",
+     "reading": "Wǒmen de duìzhǎng bú shì èrshí nián.",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "Начало верное, но 二十年 — двадцать календарных лет, а не возраст.",
+     "en": "The beginning is right, but 二十年 is twenty calendar years, not an age."
+    },
+    {
+     "text": "我们的队长不是二十岁。",
+     "reading": "Wǒmen de duìzhǎng bú shì èrshí suì.",
+     "right": true,
+     "tag": null,
+     "ru": "Кто, потом 不是, потом возраст с 岁.",
+     "en": "Who, then 不是, then the age with 岁."
+    }
+   ],
+   "translation_ru": "Нашему капитану не двадцать лет.",
+   "gloss": "队长 duìzhǎng — капитан команды"
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "我四十五岁，我儿子___，我们都玩。",
+   "reading": "Wǒ sìshíwǔ suì, wǒ érzi ___, wǒmen dōu wán.",
+   "full": "我四十五岁，我儿子十五岁，我们都玩。",
+   "full_reading": "Wǒ sìshíwǔ suì, wǒ érzi shíwǔ suì, wǒmen dōu wán.",
+   "options": [
+    {
+     "text": "十五年",
+     "reading": "shíwǔ nián",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "В первой части стоит 岁, и о сыне нужно то же слово.",
+     "en": "The first part has 岁, and the son needs the same word."
+    },
+    {
+     "text": "十五岁",
+     "reading": "shíwǔ suì",
+     "right": true,
+     "tag": null,
+     "ru": "Сыну 15: десять и пять, 十五.",
+     "en": "The son is 15: ten and five, 十五."
+    },
+    {
+     "text": "五十岁",
+     "reading": "wǔshí suì",
+     "right": false,
+     "tag": "zh-teens-for-tens",
+     "ru": "Пять десятков — это 50, а сын не старше отца или матери.",
+     "en": "Five tens are 50, and a son is not older than his parent."
+    }
+   ],
+   "translation_ru": "Мне сорок пять лет, моему сыну пятнадцать, мы оба играем.",
+   "gloss": "儿子 érzi — сын"
+  },
+  {
+   "theme": "zh-a0-numbers-age",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "这是我们的队长安东，他___。",
+   "reading": "Zhè shì wǒmen de duìzhǎng Āndōng, tā ___.",
+   "full": "这是我们的队长安东，他二十一岁。",
+   "full_reading": "Zhè shì wǒmen de duìzhǎng Āndōng, tā èrshíyī suì.",
+   "options": [
+    {
+     "text": "二十一岁",
+     "reading": "èrshíyī suì",
+     "right": true,
+     "tag": null,
+     "ru": "По-русски «год», «года», «лет», а по-китайски о возрасте всегда 岁.",
+     "en": "Russian has different words for \"years\" after different numbers, but for age Chinese always has 岁."
+    },
+    {
+     "text": "二十一年",
+     "reading": "èrshíyī nián",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "«Двадцать один год» о человеке — 二十一岁, не 年.",
+     "en": "When a person is twenty-one, you say 二十一岁, not 年."
+    },
+    {
+     "text": "二一岁",
+     "reading": "èryī suì",
+     "right": false,
+     "tag": "zh-shi-dropped",
+     "ru": "Два десятка — 二十, и только потом 一.",
+     "en": "Two tens are 二十, and only then comes 一."
+    }
+   ],
+   "translation_ru": "Это наш капитан Антон, ему двадцать один год.",
+   "gloss": "队长 duìzhǎng — капитан команды"
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我有三个___，他们都很忙。",
+   "reading": "Wǒ yǒu sān ge ___, tāmen dōu hěn máng.",
+   "full": "我有三个朋友，他们都很忙。",
+   "full_reading": "Wǒ yǒu sān ge péngyou, tāmen dōu hěn máng.",
+   "options": [
+    {
+     "text": "朋友们",
+     "reading": "péngyoumen",
+     "right": false,
+     "tag": "zh-men-after-number",
+     "ru": "Что друзей несколько, уже сказало число. 们 после него лишнее.",
+     "en": "The number already says there are several friends. 们 after it is extra."
+    },
+    {
+     "text": "朋友",
+     "reading": "péngyou",
+     "right": true,
+     "tag": null,
+     "ru": "После 三个 слово 朋友 остаётся как есть: и «друг», и «друзья».",
+     "en": "After 三个 the word 朋友 stays as it is: it is both \"friend\" and \"friends\"."
+    },
+    {
+     "text": "的朋友",
+     "reading": "de péngyou",
+     "right": false,
+     "tag": "zh-de-after-measure",
+     "ru": "个 уже связало число и слово, 的 между ними не нужно.",
+     "en": "个 already links the number and the word, so 的 is not needed."
+    }
+   ],
+   "translation_ru": "У меня три друга, они все заняты.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我们不买苹果，我们有___苹果。",
+   "reading": "Wǒmen bù mǎi píngguǒ, wǒmen yǒu ___ píngguǒ.",
+   "full": "我们不买苹果，我们有六个苹果。",
+   "full_reading": "Wǒmen bù mǎi píngguǒ, wǒmen yǒu liù ge píngguǒ.",
+   "options": [
+    {
+     "text": "六",
+     "reading": "liù",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "По-русски «шесть яблок» рядом, а здесь между ними нужно 个.",
+     "en": "\"Six apples\" stand side by side in Russian, but here 个 goes between them."
+    },
+    {
+     "text": "六个的",
+     "reading": "liù ge de",
+     "right": false,
+     "tag": "zh-de-after-measure",
+     "ru": "Число и 个 на месте, а 的 перед 苹果 лишнее.",
+     "en": "The number and 个 are in place, but 的 before 苹果 is extra."
+    },
+    {
+     "text": "六个",
+     "reading": "liù ge",
+     "right": true,
+     "tag": null,
+     "ru": "Число, потом 个, потом предмет: 六个苹果.",
+     "en": "The number, then 个, then the thing: 六个苹果."
+    }
+   ],
+   "translation_ru": "Мы не покупаем яблоки, у нас есть шесть яблок.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «У учителя Вана сорок учеников»?",
+   "full": "王老师有四十个学生。",
+   "full_reading": "Wáng lǎoshī yǒu sìshí ge xuésheng.",
+   "options": [
+    {
+     "text": "王老师有四十个学生。",
+     "reading": "Wáng lǎoshī yǒu sìshí ge xuésheng.",
+     "right": true,
+     "tag": null,
+     "ru": "Сорок — 四十, дальше 个 и 学生.",
+     "en": "Forty is 四十, followed by 个 and 学生."
+    },
+    {
+     "text": "王老师有四十个学生们。",
+     "reading": "Wáng lǎoshī yǒu sìshí ge xuéshengmen.",
+     "right": false,
+     "tag": "zh-men-after-number",
+     "ru": "После «сорок» слово 学生 не меняется, 们 не добавляют.",
+     "en": "After \"forty\" the word 学生 does not change, and you do not add 们."
+    },
+    {
+     "text": "王老师有十四个学生。",
+     "reading": "Wáng lǎoshī yǒu shísì ge xuésheng.",
+     "right": false,
+     "tag": "zh-teens-for-tens",
+     "ru": "Это «десять и четыре», то есть четырнадцать учеников.",
+     "en": "This is ten and four, that is, fourteen students."
+    }
+   ],
+   "translation_ru": "У учителя Вана сорок учеников.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我有一个哥哥，你呢？",
+   "reading": "Wǒ yǒu yí ge gēge, nǐ ne?",
+   "full": "我有三个哥哥。",
+   "full_reading": "Wǒ yǒu sān ge gēge.",
+   "options": [
+    {
+     "text": "我有三个的哥哥。",
+     "reading": "Wǒ yǒu sān ge de gēge.",
+     "right": false,
+     "tag": "zh-de-after-measure",
+     "ru": "В вопросе 一个哥哥, без 的. В ответе так же.",
+     "en": "The question has 一个哥哥, with no 的. The answer is the same."
+    },
+    {
+     "text": "我有三个哥哥们。",
+     "reading": "Wǒ yǒu sān ge gēgemen.",
+     "right": false,
+     "tag": "zh-men-after-number",
+     "ru": "哥哥 — и «брат», и «братья». После 三个 оно без 们.",
+     "en": "哥哥 is both \"brother\" and \"brothers\". After 三个 it has no 们."
+    },
+    {
+     "text": "我有三个哥哥。",
+     "reading": "Wǒ yǒu sān ge gēge.",
+     "right": true,
+     "tag": null,
+     "ru": "Один — 一个哥哥, три — 三个哥哥. Меняется только число.",
+     "en": "One is 一个哥哥, three is 三个哥哥. Only the number changes."
+    }
+   ],
+   "translation_ru": "— У меня один старший брат, а у тебя? — У меня три старших брата.",
+   "gloss": "哥哥 gēge — старший брат"
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "这是我的中国朋友。她___。",
+   "reading": "Zhè shì wǒ de Zhōngguó péngyou. Tā ___.",
+   "full": "这是我的中国朋友。她二十岁。",
+   "full_reading": "Zhè shì wǒ de Zhōngguó péngyou. Tā èrshí suì.",
+   "options": [
+    {
+     "text": "二十个岁",
+     "reading": "èrshí ge suì",
+     "right": false,
+     "tag": "zh-ge-before-sui",
+     "ru": "个 ставят перед предметом или человеком, но не перед 岁.",
+     "en": "个 goes before a thing or a person, but not before 岁."
+    },
+    {
+     "text": "二十岁",
+     "reading": "èrshí suì",
+     "right": true,
+     "tag": null,
+     "ru": "岁 идёт сразу за числом, счётное слово ему не нужно.",
+     "en": "岁 comes right after the number and needs no measure word."
+    },
+    {
+     "text": "二十年",
+     "reading": "èrshí nián",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "年 — это год календаря, а возраст называют с 岁.",
+     "en": "年 is a year of the calendar, and an age is given with 岁."
+    }
+   ],
+   "translation_ru": "Это моя подруга-китаянка. Ей двадцать лет.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «У меня четыре друга-китайца»?",
+   "full": "我有四个中国朋友。",
+   "full_reading": "Wǒ yǒu sì ge Zhōngguó péngyou.",
+   "options": [
+    {
+     "text": "我有四个中国朋友。",
+     "reading": "Wǒ yǒu sì ge Zhōngguó péngyou.",
+     "right": true,
+     "tag": null,
+     "ru": "个 стоит сразу после числа, даже если дальше 中国朋友.",
+     "en": "个 comes right after the number, even when 中国朋友 follows."
+    },
+    {
+     "text": "我有四中国朋友。",
+     "reading": "Wǒ yǒu sì Zhōngguó péngyou.",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "После 四 не хватает счётного слова 个.",
+     "en": "The measure word 个 is missing after 四."
+    },
+    {
+     "text": "我有四个中国朋友们。",
+     "reading": "Wǒ yǒu sì ge Zhōngguó péngyoumen.",
+     "right": false,
+     "tag": "zh-men-after-number",
+     "ru": "四个 правильно, но в конце 们 не нужно.",
+     "en": "四个 is right, but 们 is not needed at the end."
+    }
+   ],
+   "translation_ru": "У меня четыре друга-китайца.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "这是我们学校。我们有___中国老师。",
+   "reading": "Zhè shì wǒmen xuéxiào. Wǒmen yǒu ___ Zhōngguó lǎoshī.",
+   "full": "这是我们学校。我们有四个中国老师。",
+   "full_reading": "Zhè shì wǒmen xuéxiào. Wǒmen yǒu sì ge Zhōngguó lǎoshī.",
+   "options": [
+    {
+     "text": "四个",
+     "reading": "sì ge",
+     "right": true,
+     "tag": null,
+     "ru": "Учителей считают со словом 个: 四个老师.",
+     "en": "You can count teachers with 个: 四个老师."
+    },
+    {
+     "text": "四",
+     "reading": "sì",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "Одного числа мало: перед тем, кого считают, нужно 个.",
+     "en": "The number alone is not enough: you need 个 before the people you count."
+    },
+    {
+     "text": "四个的",
+     "reading": "sì ge de",
+     "right": false,
+     "tag": "zh-de-after-measure",
+     "ru": "После 四个 знак 的 не нужен: дальше сразу 中国老师.",
+     "en": "After 四个 you do not need 的: 中国老师 comes right away."
+    }
+   ],
+   "translation_ru": "Это наша школа. У нас четыре учителя-китайца.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我是老师，我有八个___。",
+   "reading": "Wǒ shì lǎoshī, wǒ yǒu bā ge ___.",
+   "full": "我是老师，我有八个学生。",
+   "full_reading": "Wǒ shì lǎoshī, wǒ yǒu bā ge xuésheng.",
+   "options": [
+    {
+     "text": "学生们",
+     "reading": "xuéshengmen",
+     "right": false,
+     "tag": "zh-men-after-number",
+     "ru": "们 хочется добавить, чтобы было «ученики», но с числом его не ставят.",
+     "en": "You may want 们 to say \"students\", but it is not used after a number."
+    },
+    {
+     "text": "学生",
+     "reading": "xuésheng",
+     "right": true,
+     "tag": null,
+     "ru": "学生 — и один ученик, и восемь.",
+     "en": "学生 is one student and also eight students."
+    },
+    {
+     "text": "的学生",
+     "reading": "de xuésheng",
+     "right": false,
+     "tag": "zh-de-after-measure",
+     "ru": "我的学生 — «мои ученики», но после 八个 слово 的 не ставят.",
+     "en": "我的学生 is \"my students\", but after 八个 you do not put 的."
+    }
+   ],
+   "translation_ru": "Я учитель, у меня восемь учеников.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Мы покупаем шестнадцать яблок»?",
+   "full": "我们买十六个苹果。",
+   "full_reading": "Wǒmen mǎi shíliù ge píngguǒ.",
+   "options": [
+    {
+     "text": "我们买六十个苹果。",
+     "reading": "Wǒmen mǎi liùshí ge píngguǒ.",
+     "right": false,
+     "tag": "zh-teens-for-tens",
+     "ru": "六十 — шесть десятков. Так яблок будет шестьдесят.",
+     "en": "六十 is six tens. That makes sixty apples."
+    },
+    {
+     "text": "我们买十六个的苹果。",
+     "reading": "Wǒmen mǎi shíliù ge de píngguǒ.",
+     "right": false,
+     "tag": "zh-de-after-measure",
+     "ru": "Число верное, но между 个 и 苹果 вставлено 的.",
+     "en": "The number is right, but 的 has been put between 个 and 苹果."
+    },
+    {
+     "text": "我们买十六个苹果。",
+     "reading": "Wǒmen mǎi shíliù ge píngguǒ.",
+     "right": true,
+     "tag": null,
+     "ru": "16 — «десять-шесть»: 十六, и к нему 个.",
+     "en": "16 is \"ten-six\": 十六, and 个 goes with it."
+    }
+   ],
+   "translation_ru": "Мы покупаем шестнадцать яблок.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "你们有孩子吗？",
+   "reading": "Nǐmen yǒu háizi ma?",
+   "full": "我们有四个孩子。",
+   "full_reading": "Wǒmen yǒu sì ge háizi.",
+   "options": [
+    {
+     "text": "我们有四孩子。",
+     "reading": "Wǒmen yǒu sì háizi.",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "В вопросе числа нет, и 个 не нужно. С числом оно нужно.",
+     "en": "The question has no number, so it has no 个. With a number you need it."
+    },
+    {
+     "text": "我们有四个孩子。",
+     "reading": "Wǒmen yǒu sì ge háizi.",
+     "right": true,
+     "tag": null,
+     "ru": "«Четверо детей» — 四个孩子: число, 个, 孩子.",
+     "en": "\"Four children\" is 四个孩子: the number, 个, 孩子."
+    },
+    {
+     "text": "我们有四个孩子们。",
+     "reading": "Wǒmen yǒu sì ge háizimen.",
+     "right": false,
+     "tag": "zh-men-after-number",
+     "ru": "孩子 после числа не меняется: «ребёнок» и «дети» здесь одно слово.",
+     "en": "孩子 does not change after a number: \"child\" and \"children\" are one word here."
+    }
+   ],
+   "translation_ru": "— У вас есть дети? — У нас четверо детей.",
+   "gloss": "孩子 háizi — ребёнок, дети"
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Ты будешь есть баоцзы? У нас девять баоцзы»?",
+   "full": "你吃包子吗？我们有九个包子。",
+   "full_reading": "Nǐ chī bāozi ma? Wǒmen yǒu jiǔ ge bāozi.",
+   "options": [
+    {
+     "text": "你吃包子吗？我们有九个的包子。",
+     "reading": "Nǐ chī bāozi ma? Wǒmen yǒu jiǔ ge de bāozi.",
+     "right": false,
+     "tag": "zh-de-after-measure",
+     "ru": "За 九个 сразу следует 包子, без 的.",
+     "en": "包子 follows 九个 directly, without 的."
+    },
+    {
+     "text": "你吃包子吗？我们有九包子。",
+     "reading": "Nǐ chī bāozi ma? Wǒmen yǒu jiǔ bāozi.",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "Между 九 и 包子 пусто, а там место для 个.",
+     "en": "There is nothing between 九 and 包子, and that is the place of 个."
+    },
+    {
+     "text": "你吃包子吗？我们有九个包子。",
+     "reading": "Nǐ chī bāozi ma? Wǒmen yǒu jiǔ ge bāozi.",
+     "right": true,
+     "tag": null,
+     "ru": "Баоцзы тоже считают с 个: 九个包子.",
+     "en": "These buns are counted with 个 too: 九个包子."
+    }
+   ],
+   "translation_ru": "Ты будешь есть баоцзы? У нас девять баоцзы.",
+   "gloss": "包子 bāozi — паровой пирожок с начинкой"
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "王老师四十___，她有一个孩子。",
+   "reading": "Wáng lǎoshī sìshí ___, tā yǒu yí ge háizi.",
+   "full": "王老师四十岁，她有一个孩子。",
+   "full_reading": "Wáng lǎoshī sìshí suì, tā yǒu yí ge háizi.",
+   "options": [
+    {
+     "text": "岁",
+     "reading": "suì",
+     "right": true,
+     "tag": null,
+     "ru": "Возраст — число и 岁, а ребёнка считают с 个: 一个孩子.",
+     "en": "An age is a number and 岁, while a child is counted with 个: 一个孩子."
+    },
+    {
+     "text": "年",
+     "reading": "nián",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "«Сорок лет» — это возраст, значит, 岁.",
+     "en": "\"Forty\" here is an age, so you need 岁."
+    },
+    {
+     "text": "个岁",
+     "reading": "ge suì",
+     "right": false,
+     "tag": "zh-ge-before-sui",
+     "ru": "Перед 孩子 счётное слово нужно, а перед 岁 — нет.",
+     "en": "You need a measure word before 孩子, but not before 岁."
+    }
+   ],
+   "translation_ru": "Учительнице Ван сорок лет, у неё один ребёнок.",
+   "gloss": "孩子 háizi — ребёнок, дети"
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "我认识七个___，他们都学习英语。",
+   "reading": "Wǒ rènshi qī ge ___, tāmen dōu xuéxí Yīngyǔ.",
+   "full": "我认识七个程序员，他们都学习英语。",
+   "full_reading": "Wǒ rènshi qī ge chéngxùyuán, tāmen dōu xuéxí Yīngyǔ.",
+   "options": [
+    {
+     "text": "程序员们",
+     "reading": "chéngxùyuánmen",
+     "right": false,
+     "tag": "zh-men-after-number",
+     "ru": "Сначала число 七, потом ещё и 们. Хватит одного числа.",
+     "en": "First the number 七 and then 们 as well. The number is enough."
+    },
+    {
+     "text": "的程序员",
+     "reading": "de chéngxùyuán",
+     "right": false,
+     "tag": "zh-de-after-measure",
+     "ru": "的 показывает, чей это человек, а здесь мы просто считаем.",
+     "en": "的 shows whose person this is, but here we only count."
+    },
+    {
+     "text": "程序员",
+     "reading": "chéngxùyuán",
+     "right": true,
+     "tag": null,
+     "ru": "Слово 程序员 не меняется, сколько бы их ни было.",
+     "en": "The word 程序员 does not change, however many there are."
+    }
+   ],
+   "translation_ru": "Я знаю семерых программистов, они все учат английский.",
+   "gloss": "程序员 chéngxùyuán — программист"
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «У меня тридцать игр. Ты играешь?»",
+   "full": "我有三十个游戏。你玩吗？",
+   "full_reading": "Wǒ yǒu sānshí ge yóuxì. Nǐ wán ma?",
+   "options": [
+    {
+     "text": "我有十三个游戏。你玩吗？",
+     "reading": "Wǒ yǒu shísān ge yóuxì. Nǐ wán ma?",
+     "right": false,
+     "tag": "zh-teens-for-tens",
+     "ru": "十三 — «десять-три», игр получилось тринадцать.",
+     "en": "十三 is \"ten-three\", which makes thirteen games."
+    },
+    {
+     "text": "我有三十个游戏。你玩吗？",
+     "reading": "Wǒ yǒu sānshí ge yóuxì. Nǐ wán ma?",
+     "right": true,
+     "tag": null,
+     "ru": "Игры считают с 个, а тридцать — 三十.",
+     "en": "Games are counted with 个, and thirty is 三十."
+    },
+    {
+     "text": "我有三十个的游戏。你玩吗？",
+     "reading": "Wǒ yǒu sānshí ge de yóuxì. Nǐ wán ma?",
+     "right": false,
+     "tag": "zh-de-after-measure",
+     "ru": "三十个 сказано верно, а 的 после него убери.",
+     "en": "三十个 is right, but take away the 的 after it."
+    }
+   ],
+   "translation_ru": "У меня тридцать игр. Ты играешь?",
+   "gloss": "游戏 yóuxì — игра"
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "李医生忙吗？",
+   "reading": "Lǐ yīshēng máng ma?",
+   "full": "他很忙，他有九个病人。",
+   "full_reading": "Tā hěn máng, tā yǒu jiǔ ge bìngrén.",
+   "options": [
+    {
+     "text": "他很忙，他有九个病人。",
+     "reading": "Tā hěn máng, tā yǒu jiǔ ge bìngrén.",
+     "right": true,
+     "tag": null,
+     "ru": "Девять пациентов — 九个病人, само 病人 не меняется.",
+     "en": "Nine patients are 九个病人, and 病人 itself does not change."
+    },
+    {
+     "text": "他很忙，他有九个的病人。",
+     "reading": "Tā hěn máng, tā yǒu jiǔ ge de bìngrén.",
+     "right": false,
+     "tag": "zh-de-after-measure",
+     "ru": "九个 говорит, сколько, 病人 — кого. 的 между ними не ставят.",
+     "en": "九个 says how many and 病人 says who. You do not put 的 between them."
+    },
+    {
+     "text": "他很忙，他有九个病人们。",
+     "reading": "Tā hěn máng, tā yǒu jiǔ ge bìngrénmen.",
+     "right": false,
+     "tag": "zh-men-after-number",
+     "ru": "们 есть в 我们 и 他们, а к 病人 после числа его не ставят.",
+     "en": "们 is part of 我们 and 他们, but you do not add it to 病人 after a number."
+    }
+   ],
+   "translation_ru": "— Доктор Ли занят? — Он занят, у него девять пациентов.",
+   "gloss": "病人 bìngrén — пациент, больной"
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": true,
+   "sentence": "你们医院有中国医生吗？",
+   "reading": "Nǐmen yīyuàn yǒu Zhōngguó yīshēng ma?",
+   "full": "我们有六个中国医生。",
+   "full_reading": "Wǒmen yǒu liù ge Zhōngguó yīshēng.",
+   "options": [
+    {
+     "text": "我们有六个中国医生。",
+     "reading": "Wǒmen yǒu liù ge Zhōngguó yīshēng.",
+     "right": true,
+     "tag": null,
+     "ru": "六个 стоит перед всем сочетанием 中国医生.",
+     "en": "六个 stands before the whole phrase 中国医生."
+    },
+    {
+     "text": "我们有六个中国医生们。",
+     "reading": "Wǒmen yǒu liù ge Zhōngguó yīshēngmen.",
+     "right": false,
+     "tag": "zh-men-after-number",
+     "ru": "В вопросе 中国医生 без 们, и с числом оно тоже без 们.",
+     "en": "The question has 中国医生 without 们, and with a number it has none either."
+    },
+    {
+     "text": "我们有六中国医生。",
+     "reading": "Wǒmen yǒu liù Zhōngguó yīshēng.",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "Кого считаем, сказано, но 个 после 六 пропало.",
+     "en": "It says who we count, but 个 after 六 is lost."
+    }
+   ],
+   "translation_ru": "— В вашей больнице есть врачи-китайцы? — У нас шесть врачей-китайцев.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Как сказать: «У меня семнадцать коллег»?",
+   "full": "我有十七个同事。",
+   "full_reading": "Wǒ yǒu shíqī ge tóngshì.",
+   "options": [
+    {
+     "text": "我有七十个同事。",
+     "reading": "Wǒ yǒu qīshí ge tóngshì.",
+     "right": false,
+     "tag": "zh-teens-for-tens",
+     "ru": "Семь впереди десяти — это семь десятков, 70 коллег.",
+     "en": "Seven before ten means seven tens: 70 colleagues."
+    },
+    {
+     "text": "我有十七个同事。",
+     "reading": "Wǒ yǒu shíqī ge tóngshì.",
+     "right": true,
+     "tag": null,
+     "ru": "Десять и семь — 十七, коллег считают с 个.",
+     "en": "Ten and seven are 十七, and colleagues are counted with 个."
+    },
+    {
+     "text": "我有十七个同事们。",
+     "reading": "Wǒ yǒu shíqī ge tóngshìmen.",
+     "right": false,
+     "tag": "zh-men-after-number",
+     "ru": "Число сказано правильно, но после него 同事 стоит без 们.",
+     "en": "The number is right, but after it 同事 stands without 们."
+    }
+   ],
+   "translation_ru": "У меня семнадцать коллег.",
+   "gloss": "同事 tóngshì — коллега"
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "A: 您有问题吗？ B: 我有___问题。",
+   "reading": "A: Nín yǒu wèntí ma? B: Wǒ yǒu ___ wèntí.",
+   "full": "A: 您有问题吗？ B: 我有五个问题。",
+   "full_reading": "A: Nín yǒu wèntí ma? B: Wǒ yǒu wǔ ge wèntí.",
+   "options": [
+    {
+     "text": "五",
+     "reading": "wǔ",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "«Пять вопросов» — это три слова: 五, 个, 问题.",
+     "en": "\"Five questions\" takes three words in Chinese: 五, 个, 问题."
+    },
+    {
+     "text": "五个的",
+     "reading": "wǔ ge de",
+     "right": false,
+     "tag": "zh-de-after-measure",
+     "ru": "五个 должно стоять прямо перед 问题, вставлять между ними 的 не нужно.",
+     "en": "五个 should stand right before 问题, and there is no need to put 的 between them."
+    },
+    {
+     "text": "五个",
+     "reading": "wǔ ge",
+     "right": true,
+     "tag": null,
+     "ru": "Вопросы тоже считают с 个: 五个问题.",
+     "en": "Questions are counted with 个 too: 五个问题."
+    }
+   ],
+   "translation_ru": "— У вас есть вопросы? — У меня пять вопросов.",
+   "gloss": "问题 wèntí — вопрос"
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "今天你看电影吗？",
+   "reading": "Jīntiān nǐ kàn diànyǐng ma?",
+   "full": "我不看，我家有五个客人。",
+   "full_reading": "Wǒ bú kàn, wǒ jiā yǒu wǔ ge kèrén.",
+   "options": [
+    {
+     "text": "我不看，我家有五个的客人。",
+     "reading": "Wǒ bú kàn, wǒ jiā yǒu wǔ ge de kèrén.",
+     "right": false,
+     "tag": "zh-de-after-measure",
+     "ru": "个 должно стоять вплотную к 客人, без 的.",
+     "en": "个 should stand right next to 客人, without 的."
+    },
+    {
+     "text": "我不看，我家有五个客人。",
+     "reading": "Wǒ bú kàn, wǒ jiā yǒu wǔ ge kèrén.",
+     "right": true,
+     "tag": null,
+     "ru": "Гостей пять: 五, потом 个, потом 客人.",
+     "en": "There are five guests: 五, then 个, then 客人."
+    },
+    {
+     "text": "我不看，我家有五个客人们。",
+     "reading": "Wǒ bú kàn, wǒ jiā yǒu wǔ ge kèrénmen.",
+     "right": false,
+     "tag": "zh-men-after-number",
+     "ru": "客人 — и «гость», и «гости». С 五个 добавлять 们 не нужно.",
+     "en": "客人 is both \"guest\" and \"guests\". With 五个 there is no need for 们."
+    }
+   ],
+   "translation_ru": "— Ты сегодня смотришь фильм? — Я не смотрю, у меня дома пять гостей.",
+   "gloss": "客人 kèrén — гость"
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "我叫马克，我十九___。你呢？",
+   "reading": "Wǒ jiào Mǎkè, wǒ shíjiǔ ___. Nǐ ne?",
+   "full": "我叫马克，我十九岁。你呢？",
+   "full_reading": "Wǒ jiào Mǎkè, wǒ shíjiǔ suì. Nǐ ne?",
+   "options": [
+    {
+     "text": "个岁",
+     "reading": "ge suì",
+     "right": false,
+     "tag": "zh-ge-before-sui",
+     "ru": "岁 считают без 个: не каждому слову после числа оно нужно.",
+     "en": "You count 岁 without 个: not every word after a number needs it."
+    },
+    {
+     "text": "年",
+     "reading": "nián",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "Марк говорит, сколько ему лет. Для этого есть 岁.",
+     "en": "Mark says how old he is. The word for that is 岁."
+    },
+    {
+     "text": "岁",
+     "reading": "suì",
+     "right": true,
+     "tag": null,
+     "ru": "После числа сразу 岁: 十九岁.",
+     "en": "岁 comes straight after the number: 十九岁."
+    }
+   ],
+   "translation_ru": "Меня зовут Марк, мне девятнадцать лет. А тебе?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "今天我们都玩。我有五个___，他们都很好。",
+   "reading": "Jīntiān wǒmen dōu wán. Wǒ yǒu wǔ ge ___, tāmen dōu hěn hǎo.",
+   "full": "今天我们都玩。我有五个队友，他们都很好。",
+   "full_reading": "Jīntiān wǒmen dōu wán. Wǒ yǒu wǔ ge duìyǒu, tāmen dōu hěn hǎo.",
+   "options": [
+    {
+     "text": "队友",
+     "reading": "duìyǒu",
+     "right": true,
+     "tag": null,
+     "ru": "После 五个 просто 队友, без добавок.",
+     "en": "After 五个 comes just 队友, with nothing added."
+    },
+    {
+     "text": "的队友",
+     "reading": "de duìyǒu",
+     "right": false,
+     "tag": "zh-de-after-measure",
+     "ru": "我的队友 правильно, а 五个的队友 нет: после 个 слово 的 не ставят.",
+     "en": "我的队友 is right, but 五个的队友 is not: 的 does not follow 个 here."
+    },
+    {
+     "text": "队友们",
+     "reading": "duìyǒumen",
+     "right": false,
+     "tag": "zh-men-after-number",
+     "ru": "Пять — уже много, 们 к этому ничего не прибавит. Убери его.",
+     "en": "Five is already more than one, and 们 adds nothing. Take it away."
+    }
+   ],
+   "translation_ru": "Сегодня мы все играем. У меня пять напарников, они все хорошие.",
+   "gloss": "队友 duìyǒu — товарищ по команде"
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "pick_sentence",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Как сказать: «У нас восемь новичков»?",
+   "full": "我们有八个新手。",
+   "full_reading": "Wǒmen yǒu bā ge xīnshǒu.",
+   "options": [
+    {
+     "text": "我们有八新手。",
+     "reading": "Wǒmen yǒu bā xīnshǒu.",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "Так складывают слова по-русски: «восемь новичков». Здесь нужно ещё 个.",
+     "en": "This is how Russian does it: \"eight\" plus \"beginners\". Here you need 个 as well."
+    },
+    {
+     "text": "我们有八个的新手。",
+     "reading": "Wǒmen yǒu bā ge de xīnshǒu.",
+     "right": false,
+     "tag": "zh-de-after-measure",
+     "ru": "八个 уже всё сказало, 的 только мешает.",
+     "en": "八个 has said everything, and 的 is only in the way."
+    },
+    {
+     "text": "我们有八个新手。",
+     "reading": "Wǒmen yǒu bā ge xīnshǒu.",
+     "right": true,
+     "tag": null,
+     "ru": "Между 八 и 新手 стоит счётное слово 个.",
+     "en": "The measure word 个 stands between 八 and 新手."
+    }
+   ],
+   "translation_ru": "У нас восемь новичков.",
+   "gloss": "新手 xīnshǒu — новичок"
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "pick_reply",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "我有一个队友，你呢？",
+   "reading": "Wǒ yǒu yí ge duìyǒu, nǐ ne?",
+   "full": "我有四个队友。",
+   "full_reading": "Wǒ yǒu sì ge duìyǒu.",
+   "options": [
+    {
+     "text": "我有四个的队友。",
+     "reading": "Wǒ yǒu sì ge de duìyǒu.",
+     "right": false,
+     "tag": "zh-de-after-measure",
+     "ru": "Собеседник сказал 一个队友, и лишнего 的 у него нет.",
+     "en": "The other person said 一个队友, with no extra 的."
+    },
+    {
+     "text": "我有四个队友。",
+     "reading": "Wǒ yǒu sì ge duìyǒu.",
+     "right": true,
+     "tag": null,
+     "ru": "По образцу вопроса: 一个队友, 四个队友.",
+     "en": "It follows the question: 一个队友, 四个队友."
+    },
+    {
+     "text": "我有四队友。",
+     "reading": "Wǒ yǒu sì duìyǒu.",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "В вопросе после 一 стоит 个. После 四 оно тоже нужно.",
+     "en": "In the question 个 follows 一. It must follow 四 too."
+    }
+   ],
+   "translation_ru": "— У меня один напарник, а у тебя? — У меня четыре напарника.",
+   "gloss": "队友 duìyǒu — товарищ по команде"
+  },
+  {
+   "theme": "zh-a0-ge",
+   "kind": "pick_sentence",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Как сказать: «Сегодня у Антона девяносто зрителей»?",
+   "full": "今天安东有九十个观众。",
+   "full_reading": "Jīntiān Āndōng yǒu jiǔshí ge guānzhòng.",
+   "options": [
+    {
+     "text": "今天安东有九十个观众。",
+     "reading": "Jīntiān Āndōng yǒu jiǔshí ge guānzhòng.",
+     "right": true,
+     "tag": null,
+     "ru": "Девять десятков — 九十, и дальше 个.",
+     "en": "Nine tens are 九十, and then comes 个."
+    },
+    {
+     "text": "今天安东有九十个的观众。",
+     "reading": "Jīntiān Āndōng yǒu jiǔshí ge de guānzhòng.",
+     "right": false,
+     "tag": "zh-de-after-measure",
+     "ru": "Большое число ничего не меняет: после 个 сразу 观众.",
+     "en": "A big number changes nothing: 观众 comes right after 个."
+    },
+    {
+     "text": "今天安东有十九个观众。",
+     "reading": "Jīntiān Āndōng yǒu shíjiǔ ge guānzhòng.",
+     "right": false,
+     "tag": "zh-teens-for-tens",
+     "ru": "Десять стоит первым, и зрителей всего девятнадцать.",
+     "en": "Ten comes first, so there are only nineteen viewers."
+    }
+   ],
+   "translation_ru": "Сегодня у Антона девяносто зрителей.",
+   "gloss": "观众 guānzhòng — зритель, зрители"
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "今天我妈妈___。",
+   "reading": "Jīntiān wǒ māma ___.",
+   "full": "今天我妈妈在上海。",
+   "full_reading": "Jīntiān wǒ māma zài Shànghǎi.",
+   "options": [
+    {
+     "text": "是上海",
+     "reading": "shì Shànghǎi",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "С 是 выйдет «мама — это Шанхай». Для места нужно 在.",
+     "en": "With 是 it means \"my mother is the city of Shanghai\". For a place you need 在."
+    },
+    {
+     "text": "在上海",
+     "reading": "zài Shànghǎi",
+     "right": true,
+     "tag": null,
+     "ru": "Где мама, говорит 在: 在上海 — «в Шанхае».",
+     "en": "在 says where the mother is: 在上海 is \"in Shanghai\"."
+    },
+    {
+     "text": "上海",
+     "reading": "Shànghǎi",
+     "right": false,
+     "tag": "zh-zai-omitted",
+     "ru": "По-русски в «мама в Шанхае» глагола нет, а здесь нужно 在.",
+     "en": "Russian has no verb in this sentence, but here you need 在."
+    }
+   ],
+   "translation_ru": "Сегодня моя мама в Шанхае.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你在哪儿？",
+   "reading": "Nǐ zài nǎr?",
+   "full": "我在家，你呢？",
+   "full_reading": "Wǒ zài jiā, nǐ ne?",
+   "options": [
+    {
+     "text": "我是家，你呢？",
+     "reading": "Wǒ shì jiā, nǐ ne?",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "Получилось «я — дом». Где ты, говорит 在.",
+     "en": "This says \"I am a home\". 在 says where you are."
+    },
+    {
+     "text": "在家我，你呢？",
+     "reading": "Zài jiā wǒ, nǐ ne?",
+     "right": false,
+     "tag": "zh-place-before-person",
+     "ru": "Место убежало вперёд. Начинать нужно с 我.",
+     "en": "The place has run ahead. You need to begin with 我."
+    },
+    {
+     "text": "我在家，你呢？",
+     "reading": "Wǒ zài jiā, nǐ ne?",
+     "right": true,
+     "tag": null,
+     "ru": "«Дома» — 在家: сначала кто, потом 在 и место.",
+     "en": "\"At home\" is 在家: first who, then 在 and the place."
+    }
+   ],
+   "translation_ru": "— Где ты? — Я дома, а ты?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: ___？ B: 我在学校。",
+   "reading": "A: ___? B: Wǒ zài xuéxiào.",
+   "full": "A: 你在哪儿？ B: 我在学校。",
+   "full_reading": "A: Nǐ zài nǎr? B: Wǒ zài xuéxiào.",
+   "options": [
+    {
+     "text": "你在哪儿",
+     "reading": "Nǐ zài nǎr",
+     "right": true,
+     "tag": null,
+     "ru": "哪儿 стоит там, где в ответе 学校.",
+     "en": "哪儿 stands where 学校 stands in the answer."
+    },
+    {
+     "text": "你在哪儿吗",
+     "reading": "Nǐ zài nǎr ma",
+     "right": false,
+     "tag": "zh-ma-with-q-word",
+     "ru": "哪儿 само делает фразу вопросом, 吗 к нему не нужно.",
+     "en": "哪儿 itself makes this a question, so 吗 is not needed."
+    },
+    {
+     "text": "哪儿你在",
+     "reading": "Nǎr nǐ zài",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "Русское «где» впереди, а 哪儿 остаётся после 在.",
+     "en": "The Russian \"where\" comes first, but 哪儿 stays after 在."
+    }
+   ],
+   "translation_ru": "— Где ты? — Я в школе.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Моя мама — учитель, она в школе»?",
+   "full": "我妈妈是老师，她在学校。",
+   "full_reading": "Wǒ māma shì lǎoshī, tā zài xuéxiào.",
+   "options": [
+    {
+     "text": "我妈妈在老师，她在学校。",
+     "reading": "Wǒ māma zài lǎoshī, tā zài xuéxiào.",
+     "right": false,
+     "tag": "zh-zai-for-shi",
+     "ru": "老师 — это кто, а не место. Перед ним нужно 是.",
+     "en": "老师 says who she is, it is not a place. It needs 是 before it."
+    },
+    {
+     "text": "我妈妈是老师，她是学校。",
+     "reading": "Wǒ māma shì lǎoshī, tā shì xuéxiào.",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "Первая часть верна, а вторая говорит, что мама — это школа.",
+     "en": "The first part is right, but the second says that she is a school."
+    },
+    {
+     "text": "我妈妈是老师，她在学校。",
+     "reading": "Wǒ māma shì lǎoshī, tā zài xuéxiào.",
+     "right": true,
+     "tag": null,
+     "ru": "Кто она — 是老师, где она — 在学校.",
+     "en": "Who she is: 是老师. Where she is: 在学校."
+    }
+   ],
+   "translation_ru": "Моя мама — учитель, она в школе.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "A: 你好！小王在吗？ B: 小王___这儿。",
+   "reading": "A: Nǐ hǎo! Xiǎo Wáng zài ma? B: Xiǎo Wáng ___ zhèr.",
+   "full": "A: 你好！小王在吗？ B: 小王不在这儿。",
+   "full_reading": "A: Nǐ hǎo! Xiǎo Wáng zài ma? B: Xiǎo Wáng bú zài zhèr.",
+   "options": [
+    {
+     "text": "没有",
+     "reading": "méiyǒu",
+     "right": false,
+     "tag": "zh-meiyou-for-buzai",
+     "ru": "没有 — это «нет» в «у меня нет». «Его нет здесь» — 不在.",
+     "en": "没有 is the \"no\" of \"I have no\". For \"he is not here\" you need 不在."
+    },
+    {
+     "text": "不在",
+     "reading": "bú zài",
+     "right": true,
+     "tag": null,
+     "ru": "在 → 不在: «не» стоит перед 在, как перед 是 или 喝.",
+     "en": "在 becomes 不在: the \"not\" stands before 在, as it does before 是 or 喝."
+    },
+    {
+     "text": "在不",
+     "reading": "zài bú",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "По-русски «не здесь», но 不 ставят перед 在, а не перед 这儿.",
+     "en": "In Russian \"not\" stands next to \"here\", but 不 goes before 在, not before 这儿."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Сяо Ван здесь? — Сяо Вана здесь нет.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Мой друг в Китае»?",
+   "full": "我朋友在中国。",
+   "full_reading": "Wǒ péngyou zài Zhōngguó.",
+   "options": [
+    {
+     "text": "我朋友在中国。",
+     "reading": "Wǒ péngyou zài Zhōngguó.",
+     "right": true,
+     "tag": null,
+     "ru": "Русскому «в» здесь соответствует 在, и оно обязательно.",
+     "en": "在 does the work of \"is in\" here, and you cannot leave it out."
+    },
+    {
+     "text": "我朋友是中国。",
+     "reading": "Wǒ péngyou shì Zhōngguó.",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "是 сказало бы, кто друг, а нам нужно, где он.",
+     "en": "是 would say who the friend is, but we need to say where he is."
+    },
+    {
+     "text": "我朋友中国。",
+     "reading": "Wǒ péngyou Zhōngguó.",
+     "right": false,
+     "tag": "zh-zai-omitted",
+     "ru": "Друг и страна названы, а «находится» пропущено.",
+     "en": "The friend and the country are named, but the word for \"is in\" is left out."
+    }
+   ],
+   "translation_ru": "Мой друг в Китае.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Учитель Ван в школе?»",
+   "full": "王老师在学校吗？",
+   "full_reading": "Wáng lǎoshī zài xuéxiào ma?",
+   "options": [
+    {
+     "text": "王老师在学校吗？",
+     "reading": "Wáng lǎoshī zài xuéxiào ma?",
+     "right": true,
+     "tag": null,
+     "ru": "На такой вопрос отвечают «да» или «нет», поэтому в конце 吗, а перед местом 在.",
+     "en": "You answer this question with yes or no, so 吗 comes at the end, and 在 stands before the place."
+    },
+    {
+     "text": "在学校王老师吗？",
+     "reading": "Zài xuéxiào Wáng lǎoshī ma?",
+     "right": false,
+     "tag": "zh-place-before-person",
+     "ru": "По-русски вопрос может начаться с места, а здесь первым идёт 王老师.",
+     "en": "Russian can begin the question with the place, but here 王老师 comes first."
+    },
+    {
+     "text": "王老师是学校吗？",
+     "reading": "Wáng lǎoshī shì xuéxiào ma?",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "吗 на месте, но спросили «учитель Ван — это школа?». Нужно 在.",
+     "en": "吗 is in place, but this asks if the teacher is a school. You need 在."
+    }
+   ],
+   "translation_ru": "Учитель Ван в школе?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "李明在北京吗？",
+   "reading": "Lǐ Míng zài Běijīng ma?",
+   "full": "他不在北京，他在上海。",
+   "full_reading": "Tā bú zài Běijīng, tā zài Shànghǎi.",
+   "options": [
+    {
+     "text": "他没有北京，他在上海。",
+     "reading": "Tā méiyǒu Běijīng, tā zài Shànghǎi.",
+     "right": false,
+     "tag": "zh-meiyou-for-buzai",
+     "ru": "Вышло «у него нет Пекина». «Его нет в Пекине» — 他不在北京.",
+     "en": "This says \"he does not have Beijing\". You need 他不在北京."
+    },
+    {
+     "text": "他不在北京，他在上海。",
+     "reading": "Tā bú zài Běijīng, tā zài Shànghǎi.",
+     "right": true,
+     "tag": null,
+     "ru": "Не там — 不在, а там — 在.",
+     "en": "不在 for where he is not, 在 for where he is."
+    },
+    {
+     "text": "他不是北京，他在上海。",
+     "reading": "Tā bú shì Běijīng, tā zài Shànghǎi.",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "不是 отвечает на вопрос «кто?». О месте нужно 不在.",
+     "en": "不是 is about who somebody is. For a place you need 不在."
+    }
+   ],
+   "translation_ru": "— Ли Мин в Пекине? — Его нет в Пекине, он в Шанхае.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Мама, папа дома?»",
+   "full": "妈妈，爸爸在家吗？",
+   "full_reading": "Māma, bàba zài jiā ma?",
+   "options": [
+    {
+     "text": "妈妈，爸爸是家吗？",
+     "reading": "Māma, bàba shì jiā ma?",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "是 спрашивает, кто это или что это, а мы хотим узнать, где папа.",
+     "en": "是 asks who or what somebody is, but we want to know where the father is."
+    },
+    {
+     "text": "妈妈，在家爸爸吗？",
+     "reading": "Māma, zài jiā bàba ma?",
+     "right": false,
+     "tag": "zh-place-before-person",
+     "ru": "Место стоит раньше папы. В вопросе порядок обычный: 爸爸在家.",
+     "en": "The place stands before the father. A question keeps the usual order: 爸爸在家."
+    },
+    {
+     "text": "妈妈，爸爸在家吗？",
+     "reading": "Māma, bàba zài jiā ma?",
+     "right": true,
+     "tag": null,
+     "ru": "Папа, 在, дом, и 吗 в конце: 爸爸在家吗？",
+     "en": "The father, 在, home, and 吗 at the end: 爸爸在家吗？"
+    }
+   ],
+   "translation_ru": "Мама, папа дома?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Ван Ли здесь нет, она дома»?",
+   "full": "王丽不在这儿，她在家。",
+   "full_reading": "Wáng Lì bú zài zhèr, tā zài jiā.",
+   "options": [
+    {
+     "text": "王丽没有这儿，她在家。",
+     "reading": "Wáng Lì méiyǒu zhèr, tā zài jiā.",
+     "right": false,
+     "tag": "zh-meiyou-for-buzai",
+     "ru": "Русское «нет» обманывает: 没有 — «не имеет», а не «отсутствует».",
+     "en": "The Russian word misleads: 没有 is \"does not have\", not \"is not in a place\"."
+    },
+    {
+     "text": "王丽不在这儿，她在家。",
+     "reading": "Wáng Lì bú zài zhèr, tā zài jiā.",
+     "right": true,
+     "tag": null,
+     "ru": "«Здесь нет» о человеке — 不在这儿.",
+     "en": "To say that a person is not here, use 不在这儿."
+    },
+    {
+     "text": "王丽在不这儿，她在家。",
+     "reading": "Wáng Lì zài bú zhèr, tā zài jiā.",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "Между 在 и местом ничего не ставят, 不 идёт раньше.",
+     "en": "Nothing goes between 在 and the place here: 不 comes earlier."
+    }
+   ],
+   "translation_ru": "Ван Ли здесь нет, она дома.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "您好！请问，___？",
+   "reading": "Nín hǎo! Qǐngwèn, ___?",
+   "full": "您好！请问，医院在哪儿？",
+   "full_reading": "Nín hǎo! Qǐngwèn, yīyuàn zài nǎr?",
+   "options": [
+    {
+     "text": "医院在哪儿吗",
+     "reading": "yīyuàn zài nǎr ma",
+     "right": false,
+     "tag": "zh-ma-with-q-word",
+     "ru": "Ответом будет место, а не «да» или «нет», поэтому без 吗.",
+     "en": "The answer will be a place, not yes or no, so there is no 吗."
+    },
+    {
+     "text": "哪儿医院在",
+     "reading": "nǎr yīyuàn zài",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "哪儿 вынесено вперёд, а 在 осталось одно в конце.",
+     "en": "哪儿 has moved to the front, and 在 is left alone at the end."
+    },
+    {
+     "text": "医院在哪儿",
+     "reading": "yīyuàn zài nǎr",
+     "right": true,
+     "tag": null,
+     "ru": "О здании спрашивают так же, как о человеке: что + 在哪儿.",
+     "en": "You ask about a building just as about a person: what + 在哪儿."
+    }
+   ],
+   "translation_ru": "Здравствуйте! Скажите, пожалуйста, где больница?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我爸爸、妈妈都___。",
+   "reading": "Wǒ bàba, māma dōu ___.",
+   "full": "我爸爸、妈妈都在中国。",
+   "full_reading": "Wǒ bàba, māma dōu zài Zhōngguó.",
+   "options": [
+    {
+     "text": "在中国",
+     "reading": "zài Zhōngguó",
+     "right": true,
+     "tag": null,
+     "ru": "都 стоит перед 在, как перед 是 и перед глаголом.",
+     "en": "都 stands before 在, just as it does before 是 and before verbs."
+    },
+    {
+     "text": "是中国",
+     "reading": "shì Zhōngguó",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "都是 подошло бы к 老师: «оба учителя». К месту подходит 都在.",
+     "en": "都是 would fit 老师: \"both are teachers\". A place takes 都在."
+    },
+    {
+     "text": "中国",
+     "reading": "Zhōngguó",
+     "right": false,
+     "tag": "zh-zai-omitted",
+     "ru": "После 都 нужно слово, которое говорит «находятся»: 在.",
+     "en": "After 都 you need the word that says \"are in\": 在."
+    }
+   ],
+   "translation_ru": "Мои папа и мама оба в Китае.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "A: 你的手机在那儿吗？ B: 我的手机___那儿。",
+   "reading": "A: Nǐ de shǒujī zài nàr ma? B: Wǒ de shǒujī ___ nàr.",
+   "full": "A: 你的手机在那儿吗？ B: 我的手机不在那儿。",
+   "full_reading": "A: Nǐ de shǒujī zài nàr ma? B: Wǒ de shǒujī bú zài nàr.",
+   "options": [
+    {
+     "text": "在不",
+     "reading": "zài bú",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "Слова те, порядок обратный: нужно 不在.",
+     "en": "The words are right but the order is reversed: you need 不在."
+    },
+    {
+     "text": "没有",
+     "reading": "méiyǒu",
+     "right": false,
+     "tag": "zh-meiyou-for-buzai",
+     "ru": "Сам телефон есть, только не там. Поэтому не 没有, а 不在.",
+     "en": "The phone exists, it is just not there. So it is not 没有 but 不在."
+    },
+    {
+     "text": "不在",
+     "reading": "bú zài",
+     "right": true,
+     "tag": null,
+     "ru": "О вещи говорят так же, как о человеке: 不在那儿.",
+     "en": "You say it about a thing just as about a person: 不在那儿."
+    }
+   ],
+   "translation_ru": "— Твой телефон там? — Моего телефона там нет.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «Марк — программист, он в Пекине»?",
+   "full": "马克是程序员，他在北京。",
+   "full_reading": "Mǎkè shì chéngxùyuán, tā zài Běijīng.",
+   "options": [
+    {
+     "text": "马克是程序员，他是北京。",
+     "reading": "Mǎkè shì chéngxùyuán, tā shì Běijīng.",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "Программист Марк — «是», а вот Пекином он быть не может: 在北京.",
+     "en": "Mark can be a programmer, but he cannot be Beijing: you need 在北京."
+    },
+    {
+     "text": "马克是程序员，他在北京。",
+     "reading": "Mǎkè shì chéngxùyuán, tā zài Běijīng.",
+     "right": true,
+     "tag": null,
+     "ru": "Профессия — с 是, город — с 在.",
+     "en": "The job goes with 是, the city goes with 在."
+    },
+    {
+     "text": "马克在程序员，他在北京。",
+     "reading": "Mǎkè zài chéngxùyuán, tā zài Běijīng.",
+     "right": false,
+     "tag": "zh-zai-for-shi",
+     "ru": "Перед 北京 слово 在 верно, а перед профессией нужно 是.",
+     "en": "在 is right before 北京, but before a job you need 是."
+    }
+   ],
+   "translation_ru": "Марк — программист, он в Пекине.",
+   "gloss": "程序员 chéngxùyuán — программист"
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как сказать: «Анна — медсестра, она в больнице»?",
+   "full": "安娜是护士，她在医院。",
+   "full_reading": "Ānnà shì hùshi, tā zài yīyuàn.",
+   "options": [
+    {
+     "text": "安娜是护士，她在医院。",
+     "reading": "Ānnà shì hùshi, tā zài yīyuàn.",
+     "right": true,
+     "tag": null,
+     "ru": "是 говорит, кто Анна, 在 — где она.",
+     "en": "是 says who Anna is, and 在 says where she is."
+    },
+    {
+     "text": "安娜是护士，她是医院。",
+     "reading": "Ānnà shì hùshi, tā shì yīyuàn.",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "Анна не больница, она в больнице: замени второе 是 на 在.",
+     "en": "Anna is not a hospital, she is in one: change the second 是 to 在."
+    },
+    {
+     "text": "安娜在护士，她在医院。",
+     "reading": "Ānnà zài hùshi, tā zài yīyuàn.",
+     "right": false,
+     "tag": "zh-zai-for-shi",
+     "ru": "在 ждёт места, а 护士 — это человек.",
+     "en": "在 needs a place after it, and 护士 is a person."
+    }
+   ],
+   "translation_ru": "Анна — медсестра, она в больнице.",
+   "gloss": "护士 hùshi — медсестра, медбрат"
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "您好！请坐！",
+   "reading": "Nín hǎo! Qǐng zuò!",
+   "full": "谢谢！今天李医生在医院吗？",
+   "full_reading": "Xièxie! Jīntiān Lǐ yīshēng zài yīyuàn ma?",
+   "options": [
+    {
+     "text": "谢谢！今天李医生在医院吗？",
+     "reading": "Xièxie! Jīntiān Lǐ yīshēng zài yīyuàn ma?",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала врач, потом 在医院, а 吗 делает из этого вопрос.",
+     "en": "First the doctor, then 在医院, and 吗 makes it a question."
+    },
+    {
+     "text": "谢谢！今天在医院李医生吗？",
+     "reading": "Xièxie! Jīntiān zài yīyuàn Lǐ yīshēng ma?",
+     "right": false,
+     "tag": "zh-place-before-person",
+     "ru": "李医生 оказался после места, а должен стоять перед 在.",
+     "en": "李医生 has come after the place, but the doctor should stand before 在."
+    },
+    {
+     "text": "谢谢！今天李医生是医院吗？",
+     "reading": "Xièxie! Jīntiān Lǐ yīshēng shì yīyuàn ma?",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "是 хорошо перед профессией, а перед 医院 здесь нужно 在.",
+     "en": "是 is good before a job, but before 医院 you need 在 here."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Садитесь, пожалуйста! — Спасибо! Сегодня доктор Ли в больнице?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Как сказать: «Скажите, пожалуйста, где менеджер Ван?»",
+   "full": "请问，王经理在哪儿？",
+   "full_reading": "Qǐngwèn, Wáng jīnglǐ zài nǎr?",
+   "options": [
+    {
+     "text": "请问，王经理在哪儿吗？",
+     "reading": "Qǐngwèn, Wáng jīnglǐ zài nǎr ma?",
+     "right": false,
+     "tag": "zh-ma-with-q-word",
+     "ru": "哪儿 уже делает фразу вопросом, поэтому 吗 лишнее.",
+     "en": "哪儿 already asks the question, so 吗 is extra."
+    },
+    {
+     "text": "请问，王经理在哪儿？",
+     "reading": "Qǐngwèn, Wáng jīnglǐ zài nǎr?",
+     "right": true,
+     "tag": null,
+     "ru": "После 请问 обычный порядок: кто, 在, 哪儿.",
+     "en": "After 请问 comes the usual order: who, 在, 哪儿."
+    },
+    {
+     "text": "请问，哪儿王经理在？",
+     "reading": "Qǐngwèn, nǎr Wáng jīnglǐ zài?",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "После 请问 хочется сразу сказать «где», но сначала идёт 王经理.",
+     "en": "You may want \"where\" right after 请问, but 王经理 comes first."
+    }
+   ],
+   "translation_ru": "Скажите, пожалуйста, где менеджер Ван?",
+   "gloss": "经理 jīnglǐ — менеджер, управляющий"
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Как сказать: «Менеджер Ван в Пекине»?",
+   "full": "王经理在北京。",
+   "full_reading": "Wáng jīnglǐ zài Běijīng.",
+   "options": [
+    {
+     "text": "王经理是北京。",
+     "reading": "Wáng jīnglǐ shì Běijīng.",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "Менеджер не город. Между ним и Пекином нужно 在.",
+     "en": "The manager is not a city. You need 在 between him or her and Beijing."
+    },
+    {
+     "text": "在北京王经理。",
+     "reading": "Zài Běijīng Wáng jīnglǐ.",
+     "right": false,
+     "tag": "zh-place-before-person",
+     "ru": "Сначала называют человека, а потом 在北京.",
+     "en": "First you name the person, and then comes 在北京."
+    },
+    {
+     "text": "王经理在北京。",
+     "reading": "Wáng jīnglǐ zài Běijīng.",
+     "right": true,
+     "tag": null,
+     "ru": "王经理 — кто, 北京 — где, между ними 在.",
+     "en": "王经理 is who, 北京 is where, and 在 stands between them."
+    }
+   ],
+   "translation_ru": "Менеджер Ван в Пекине.",
+   "gloss": "经理 jīnglǐ — менеджер, управляющий"
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "我不在家。",
+   "reading": "Wǒ bú zài jiā.",
+   "full": "我在你家！你在哪儿？",
+   "full_reading": "Wǒ zài nǐ jiā! Nǐ zài nǎr?",
+   "options": [
+    {
+     "text": "我在你家！你在哪儿吗？",
+     "reading": "Wǒ zài nǐ jiā! Nǐ zài nǎr ma?",
+     "right": false,
+     "tag": "zh-ma-with-q-word",
+     "ru": "Вместе 哪儿 и 吗 здесь не ставят: оставь 哪儿.",
+     "en": "You do not use 哪儿 and 吗 together here: keep 哪儿."
+    },
+    {
+     "text": "我在你家！你在哪儿？",
+     "reading": "Wǒ zài nǐ jiā! Nǐ zài nǎr?",
+     "right": true,
+     "tag": null,
+     "ru": "Обе фразы построены одинаково: кто, 在 и место. Место здесь 哪儿.",
+     "en": "Both sentences are built the same way: who, 在 and the place. Here the place is 哪儿."
+    },
+    {
+     "text": "我在你家！哪儿你在？",
+     "reading": "Wǒ zài nǐ jiā! Nǎr nǐ zài?",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "Переведено по порядку «где ты», а нужно «ты 在 где».",
+     "en": "This follows the order \"where you\", but Chinese says \"you 在 where\"."
+    }
+   ],
+   "translation_ru": "— Я не дома. — Я у тебя дома! Где ты?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "小李，我们今天玩游戏吗？",
+   "reading": "Xiǎo Lǐ, wǒmen jīntiān wán yóuxì ma?",
+   "full": "玩！你在家吗？",
+   "full_reading": "Wán! Nǐ zài jiā ma?",
+   "options": [
+    {
+     "text": "玩！在家你吗？",
+     "reading": "Wán! Zài jiā nǐ ma?",
+     "right": false,
+     "tag": "zh-place-before-person",
+     "ru": "По-русски можно «дома ты?», а по-китайски 你 стоит перед 在.",
+     "en": "Russian allows \"at home you?\", but in Chinese 你 stands before 在."
+    },
+    {
+     "text": "玩！你是家吗？",
+     "reading": "Wán! Nǐ shì jiā ma?",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "Вышло «ты дом?». Чтобы спросить «дома ли ты», нужно 在.",
+     "en": "This asks \"are you a home?\". To ask if someone is at home you need 在."
+    },
+    {
+     "text": "玩！你在家吗？",
+     "reading": "Wán! Nǐ zài jiā ma?",
+     "right": true,
+     "tag": null,
+     "ru": "«Ты дома?» — 你在家 и 吗 в конце.",
+     "en": "\"Are you at home?\" is 你在家 with 吗 at the end."
+    }
+   ],
+   "translation_ru": "— Сяо Ли, мы сегодня играем? — Играем! Ты дома?",
+   "gloss": "游戏 yóuxì — игра"
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "队长，___？我们都在这儿。",
+   "reading": "Duìzhǎng, ___? Wǒmen dōu zài zhèr.",
+   "full": "队长，你在哪儿？我们都在这儿。",
+   "full_reading": "Duìzhǎng, nǐ zài nǎr? Wǒmen dōu zài zhèr.",
+   "options": [
+    {
+     "text": "你在哪儿",
+     "reading": "nǐ zài nǎr",
+     "right": true,
+     "tag": null,
+     "ru": "Сравни: 我们在这儿 и 你在哪儿, порядок один.",
+     "en": "Compare 我们在这儿 and 你在哪儿: the order is the same."
+    },
+    {
+     "text": "你在哪儿吗",
+     "reading": "nǐ zài nǎr ma",
+     "right": false,
+     "tag": "zh-ma-with-q-word",
+     "ru": "С 吗 спрашивают 你在这儿吗？, а с 哪儿 этого слова не нужно.",
+     "en": "You use 吗 in 你在这儿吗？, but with 哪儿 you do not need it."
+    },
+    {
+     "text": "哪儿你在",
+     "reading": "nǎr nǐ zài",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "Фраза не должна кончаться на 在: после него идёт 哪儿.",
+     "en": "The sentence should not end in 在: 哪儿 follows it."
+    }
+   ],
+   "translation_ru": "Капитан, ты где? Мы все здесь.",
+   "gloss": "队长 duìzhǎng — капитан команды"
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "pick_sentence",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Как сказать: «Мой напарник в Москве»?",
+   "full": "我的队友在莫斯科。",
+   "full_reading": "Wǒ de duìyǒu zài Mòsīkē.",
+   "options": [
+    {
+     "text": "我的队友是莫斯科。",
+     "reading": "Wǒ de duìyǒu shì Mòsīkē.",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "Напарник не город. Замени 是 на 在.",
+     "en": "The teammate is not a city. Change 是 to 在."
+    },
+    {
+     "text": "我的队友莫斯科。",
+     "reading": "Wǒ de duìyǒu Mòsīkē.",
+     "right": false,
+     "tag": "zh-zai-omitted",
+     "ru": "Напарник и Москва стоят рядом, а 在 между ними нет.",
+     "en": "The teammate and Moscow stand side by side, but there is no 在 between them."
+    },
+    {
+     "text": "我的队友在莫斯科。",
+     "reading": "Wǒ de duìyǒu zài Mòsīkē.",
+     "right": true,
+     "tag": null,
+     "ru": "Человек, 在, город — вот и весь порядок.",
+     "en": "The person, 在, the city: that is the whole order."
+    }
+   ],
+   "translation_ru": "Мой напарник в Москве.",
+   "gloss": "队友 duìyǒu — товарищ по команде"
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": true,
+   "sentence": "我们玩，马克不玩。他___这儿。",
+   "reading": "Wǒmen wán, Mǎkè bù wán. Tā ___ zhèr.",
+   "full": "我们玩，马克不玩。他不在这儿。",
+   "full_reading": "Wǒmen wán, Mǎkè bù wán. Tā bú zài zhèr.",
+   "options": [
+    {
+     "text": "在不",
+     "reading": "zài bú",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "Рядом стоит 不玩: 不 перед действием. С 在 так же.",
+     "en": "Look at 不玩: 不 comes before the verb. It is the same with 在."
+    },
+    {
+     "text": "不在",
+     "reading": "bú zài",
+     "right": true,
+     "tag": null,
+     "ru": "不玩, 不在: в обеих фразах 不 стоит первым.",
+     "en": "不玩 and 不在: 不 comes first in both sentences."
+    },
+    {
+     "text": "没有",
+     "reading": "méiyǒu",
+     "right": false,
+     "tag": "zh-meiyou-for-buzai",
+     "ru": "Здесь «его нет» говорит не о том, что он имеет, а о том, где он: 不在.",
+     "en": "This is not about what he has but about where he is: 不在."
+    }
+   ],
+   "translation_ru": "Мы играем, Марк не играет. Его здесь нет.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai",
+   "kind": "pick_sentence",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Как сказать: «Антон — наш капитан, он в Шанхае»?",
+   "full": "安东是我们的队长，他在上海。",
+   "full_reading": "Āndōng shì wǒmen de duìzhǎng, tā zài Shànghǎi.",
+   "options": [
+    {
+     "text": "安东是我们的队长，他在上海。",
+     "reading": "Āndōng shì wǒmen de duìzhǎng, tā zài Shànghǎi.",
+     "right": true,
+     "tag": null,
+     "ru": "В первой части «кто», поэтому 是, во второй «где», поэтому 在.",
+     "en": "The first part says who, so 是. The second part says where, so 在."
+    },
+    {
+     "text": "安东在我们的队长，他在上海。",
+     "reading": "Āndōng zài wǒmen de duìzhǎng, tā zài Shànghǎi.",
+     "right": false,
+     "tag": "zh-zai-for-shi",
+     "ru": "Капитан — это сам Антон, а не место, где он находится.",
+     "en": "The captain is Anton himself, not the place where he is."
+    },
+    {
+     "text": "安东是我们的队长，他是上海。",
+     "reading": "Āndōng shì wǒmen de duìzhǎng, tā shì Shànghǎi.",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "是 годится только для первой части: о городе говорят с 在.",
+     "en": "是 fits only the first part: with the city you need 在."
+    }
+   ],
+   "translation_ru": "Антон — наш капитан, он в Шанхае.",
+   "gloss": "队长 duìzhǎng — капитан команды"
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 我的手机在哪儿？ B: 你的手机在___。",
+   "reading": "A: Wǒ de shǒujī zài nǎr? B: Nǐ de shǒujī zài ___.",
+   "full": "A: 我的手机在哪儿？ B: 你的手机在桌子上。",
+   "full_reading": "A: Wǒ de shǒujī zài nǎr? B: Nǐ de shǒujī zài zhuōzi shang.",
+   "options": [
+    {
+     "text": "上桌子",
+     "reading": "shàng zhuōzi",
+     "right": false,
+     "tag": "zh-place-word-first",
+     "ru": "Русское «на» стоит перед столом, а 上 — после: 桌子上.",
+     "en": "The Russian \"on\" stands before the table, but 上 comes after it: 桌子上."
+    },
+    {
+     "text": "桌子上",
+     "reading": "zhuōzi shang",
+     "right": true,
+     "tag": null,
+     "ru": "在 перед столом, 上 после него: 在桌子上.",
+     "en": "在 before the table, 上 after it: 在桌子上."
+    },
+    {
+     "text": "桌子",
+     "reading": "zhuōzi",
+     "right": false,
+     "tag": "zh-place-word-omitted",
+     "ru": "在 говорит только «находится». Что телефон именно на столе, скажет 上.",
+     "en": "在 only says that it is somewhere. 上 says that it is on the table."
+    }
+   ],
+   "translation_ru": "— Где мой телефон? — Твой телефон на столе.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Моя мама в Москве»?",
+   "full": "我妈妈在莫斯科。",
+   "full_reading": "Wǒ māma zài Mòsīkē.",
+   "options": [
+    {
+     "text": "我妈妈在莫斯科里。",
+     "reading": "Wǒ māma zài Mòsīkē li.",
+     "right": false,
+     "tag": "zh-li-after-city",
+     "ru": "«В» уже есть, это 在. После названия города 里 не ставят.",
+     "en": "在 already does the work of \"in\". You do not add 里 after the name of a city."
+    },
+    {
+     "text": "在莫斯科我妈妈。",
+     "reading": "Zài Mòsīkē wǒ māma.",
+     "right": false,
+     "tag": "zh-place-before-person",
+     "ru": "По-русски можно «в Москве мама», а здесь сначала 我妈妈.",
+     "en": "Russian can begin with \"in Moscow\", but here 我妈妈 comes first."
+    },
+    {
+     "text": "我妈妈在莫斯科。",
+     "reading": "Wǒ māma zài Mòsīkē.",
+     "right": true,
+     "tag": null,
+     "ru": "После города ничего не нужно, хватит 在.",
+     "en": "Nothing is needed after a city: 在 is enough."
+    }
+   ],
+   "translation_ru": "Моя мама в Москве.",
+   "gloss": "莫斯科 Mòsīkē — Москва"
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "请喝茶！茶___。",
+   "reading": "Qǐng hē chá! Chá ___.",
+   "full": "请喝茶！茶在桌子上。",
+   "full_reading": "Qǐng hē chá! Chá zài zhuōzi shang.",
+   "options": [
+    {
+     "text": "在桌子上",
+     "reading": "zài zhuōzi shang",
+     "right": true,
+     "tag": null,
+     "ru": "Чай стоит на столе: 在, потом 桌子, потом 上.",
+     "en": "The tea is on the table: 在, then 桌子, then 上."
+    },
+    {
+     "text": "在上桌子",
+     "reading": "zài shàng zhuōzi",
+     "right": false,
+     "tag": "zh-place-word-first",
+     "ru": "在 на месте, а 上 поспешило: оно идёт после 桌子.",
+     "en": "在 is in place, but 上 is too early: it comes after 桌子."
+    },
+    {
+     "text": "是桌子上",
+     "reading": "shì zhuōzi shang",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "Где чай, говорит 在. 是 здесь не подходит.",
+     "en": "在 says where the tea is. 是 does not fit here."
+    }
+   ],
+   "translation_ru": "Пейте чай, пожалуйста! Чай на столе.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你的猫在哪儿？",
+   "reading": "Nǐ de māo zài nǎr?",
+   "full": "我的猫在椅子旁边。",
+   "full_reading": "Wǒ de māo zài yǐzi pángbiān.",
+   "options": [
+    {
+     "text": "我的猫在椅子。",
+     "reading": "Wǒ de māo zài yǐzi.",
+     "right": false,
+     "tag": "zh-place-word-omitted",
+     "ru": "На стуле, рядом с ним? После 椅子 нужно ещё слово: 旁边.",
+     "en": "On the chair, next to it? You need one more word after 椅子: 旁边."
+    },
+    {
+     "text": "我的猫是椅子旁边。",
+     "reading": "Wǒ de māo shì yǐzi pángbiān.",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "Вторая часть, 旁边, верна, а первой должна быть 在.",
+     "en": "The second part, 旁边, is right, but the first part must be 在."
+    },
+    {
+     "text": "我的猫在椅子旁边。",
+     "reading": "Wǒ de māo zài yǐzi pángbiān.",
+     "right": true,
+     "tag": null,
+     "ru": "«Рядом» — 旁边, и стоит оно после стула: 椅子旁边.",
+     "en": "\"Next to\" is 旁边, and it comes after the chair: 椅子旁边."
+    }
+   ],
+   "translation_ru": "— Где твоя кошка? — Моя кошка рядом со стулом.",
+   "gloss": "椅子 yǐzi — стул"
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Папа в комнате»?",
+   "full": "爸爸在房间里。",
+   "full_reading": "Bàba zài fángjiān li.",
+   "options": [
+    {
+     "text": "爸爸是房间里。",
+     "reading": "Bàba shì fángjiān li.",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "里 в конце верно, но начинать место нужно с 在.",
+     "en": "里 at the end is right, but the place must begin with 在."
+    },
+    {
+     "text": "爸爸在房间里。",
+     "reading": "Bàba zài fángjiān li.",
+     "right": true,
+     "tag": null,
+     "ru": "«В комнате» — 在 перед 房间 и 里 после него.",
+     "en": "\"In the room\" is 在 before 房间 and 里 after it."
+    },
+    {
+     "text": "在房间里爸爸。",
+     "reading": "Zài fángjiān li bàba.",
+     "right": false,
+     "tag": "zh-place-before-person",
+     "ru": "«В комнате» собрано верно, но папу надо назвать раньше.",
+     "en": "\"In the room\" is built correctly, but the father must be named before it."
+    }
+   ],
+   "translation_ru": "Папа в комнате.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 水在哪儿？ B: 水在___。",
+   "reading": "A: Shuǐ zài nǎr? B: Shuǐ zài ___.",
+   "full": "A: 水在哪儿？ B: 水在杯子里。",
+   "full_reading": "A: Shuǐ zài nǎr? B: Shuǐ zài bēizi li.",
+   "options": [
+    {
+     "text": "杯子里",
+     "reading": "bēizi li",
+     "right": true,
+     "tag": null,
+     "ru": "Что внутри, показывает 里 после 杯子.",
+     "en": "里 after 杯子 shows that the water is inside."
+    },
+    {
+     "text": "里杯子",
+     "reading": "lǐ bēizi",
+     "right": false,
+     "tag": "zh-place-word-first",
+     "ru": "里 не равно русскому «в»: оно стоит после стакана, а не перед ним.",
+     "en": "里 is not like the Russian \"in\": it comes after the glass, not before it."
+    },
+    {
+     "text": "杯子",
+     "reading": "bēizi",
+     "right": false,
+     "tag": "zh-place-word-omitted",
+     "ru": "Для «внутри» нужна вторая часть, 里, одного 在 мало.",
+     "en": "To say \"inside\" you need the second part, 里: 在 alone is not enough."
+    }
+   ],
+   "translation_ru": "— Где вода? — Вода в стакане.",
+   "gloss": "杯子 bēizi — чашка, стакан"
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "今天王老师不在学校，他___。",
+   "reading": "Jīntiān Wáng lǎoshī bú zài xuéxiào, tā ___.",
+   "full": "今天王老师不在学校，他在上海。",
+   "full_reading": "Jīntiān Wáng lǎoshī bú zài xuéxiào, tā zài Shànghǎi.",
+   "options": [
+    {
+     "text": "在上海",
+     "reading": "zài Shànghǎi",
+     "right": true,
+     "tag": null,
+     "ru": "Шанхай — город, поэтому просто 在上海.",
+     "en": "Shanghai is a city, so it is simply 在上海."
+    },
+    {
+     "text": "是上海",
+     "reading": "shì Shànghǎi",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "Учитель не город: в первой части 不在, во второй 在.",
+     "en": "The teacher is not a city: 不在 in the first part, 在 in the second."
+    },
+    {
+     "text": "在上海里",
+     "reading": "zài Shànghǎi li",
+     "right": false,
+     "tag": "zh-li-after-city",
+     "ru": "里 ставят после комнаты или стакана, а после города — нет.",
+     "en": "里 goes after a room or a glass, but not after the name of a city."
+    }
+   ],
+   "translation_ru": "Сегодня учителя Вана нет в школе, он в Шанхае.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Наша школа рядом с больницей»?",
+   "full": "我们学校在医院旁边。",
+   "full_reading": "Wǒmen xuéxiào zài yīyuàn pángbiān.",
+   "options": [
+    {
+     "text": "我们学校在医院。",
+     "reading": "Wǒmen xuéxiào zài yīyuàn.",
+     "right": false,
+     "tag": "zh-place-word-omitted",
+     "ru": "Без 旁边 школа оказалась в самой больнице.",
+     "en": "Without 旁边 the school is in the hospital itself."
+    },
+    {
+     "text": "我们学校在医院旁边。",
+     "reading": "Wǒmen xuéxiào zài yīyuàn pángbiān.",
+     "right": true,
+     "tag": null,
+     "ru": "Рядом с чем? С больницей: 医院, и после неё 旁边.",
+     "en": "Next to what? The hospital: 医院, and after it 旁边."
+    },
+    {
+     "text": "我们学校是医院旁边。",
+     "reading": "Wǒmen xuéxiào shì yīyuàn pángbiān.",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "Мы говорим, где школа, а для этого нужно 在.",
+     "en": "We are saying where the school is, and for that you need 在."
+    }
+   ],
+   "translation_ru": "Наша школа рядом с больницей.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "妈妈，我的书在哪儿？",
+   "reading": "Māma, wǒ de shū zài nǎr?",
+   "full": "你的书在椅子上。",
+   "full_reading": "Nǐ de shū zài yǐzi shang.",
+   "options": [
+    {
+     "text": "你的书在上椅子。",
+     "reading": "Nǐ de shū zài shàng yǐzi.",
+     "right": false,
+     "tag": "zh-place-word-first",
+     "ru": "Поменяй 上 и 椅子 местами.",
+     "en": "上 and 椅子 should change places."
+    },
+    {
+     "text": "你的书是椅子上。",
+     "reading": "Nǐ de shū shì yǐzi shang.",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "В вопросе 在哪儿, и ответ тоже строят с 在.",
+     "en": "The question has 在哪儿, and the answer is built with 在 too."
+    },
+    {
+     "text": "你的书在椅子上。",
+     "reading": "Nǐ de shū zài yǐzi shang.",
+     "right": true,
+     "tag": null,
+     "ru": "Книга лежит на стуле: 椅子, а за ним 上.",
+     "en": "The book is on the chair: 椅子, and after it 上."
+    }
+   ],
+   "translation_ru": "— Мама, где моя книга? — Твоя книга на стуле.",
+   "gloss": "椅子 yǐzi — стул"
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 你的书在这儿吗？ B: 不在，我的书___。",
+   "reading": "A: Nǐ de shū zài zhèr ma? B: Bú zài, wǒ de shū ___.",
+   "full": "A: 你的书在这儿吗？ B: 不在，我的书在车里。",
+   "full_reading": "A: Nǐ de shū zài zhèr ma? B: Bú zài, wǒ de shū zài chē li.",
+   "options": [
+    {
+     "text": "在车",
+     "reading": "zài chē",
+     "right": false,
+     "tag": "zh-place-word-omitted",
+     "ru": "Машина не город, одного 在 мало. «Внутри» скажет 里.",
+     "en": "A car is not a city, and 在 alone is not enough. 里 says \"inside\"."
+    },
+    {
+     "text": "在车里",
+     "reading": "zài chē li",
+     "right": true,
+     "tag": null,
+     "ru": "Книга внутри машины: 在 + 车 + 里.",
+     "en": "The book is inside the car: 在 + 车 + 里."
+    },
+    {
+     "text": "是车里",
+     "reading": "shì chē li",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "里 на месте, но впереди вместо 在 стоит 是.",
+     "en": "里 is in place, but 是 stands in front where 在 should be."
+    }
+   ],
+   "translation_ru": "— Твоя книга здесь? — Нет, моя книга в машине.",
+   "gloss": "车 chē — машина"
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你的中国朋友在哪儿？",
+   "reading": "Nǐ de Zhōngguó péngyou zài nǎr?",
+   "full": "他在中国，你的朋友呢？",
+   "full_reading": "Tā zài Zhōngguó, nǐ de péngyou ne?",
+   "options": [
+    {
+     "text": "在中国他，你的朋友呢？",
+     "reading": "Zài Zhōngguó tā, nǐ de péngyou ne?",
+     "right": false,
+     "tag": "zh-place-before-person",
+     "ru": "Слова верные, а порядок нет: 他 должно быть первым.",
+     "en": "The words are right but the order is not: 他 must come first."
+    },
+    {
+     "text": "他在中国里，你的朋友呢？",
+     "reading": "Tā zài Zhōngguó li, nǐ de péngyou ne?",
+     "right": false,
+     "tag": "zh-li-after-city",
+     "ru": "中国 — название страны, 里 после него лишнее.",
+     "en": "中国 is the name of a country, and 里 after it is extra."
+    },
+    {
+     "text": "他在中国，你的朋友呢？",
+     "reading": "Tā zài Zhōngguó, nǐ de péngyou ne?",
+     "right": true,
+     "tag": null,
+     "ru": "Со страной так же, как с городом: 在中国, и всё.",
+     "en": "A country works like a city: 在中国, and that is all."
+    }
+   ],
+   "translation_ru": "— Где твой друг-китаец? — Он в Китае, а твой друг?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Мой телефон в машине»?",
+   "full": "我的手机在车里。",
+   "full_reading": "Wǒ de shǒujī zài chē li.",
+   "options": [
+    {
+     "text": "我的手机在车里。",
+     "reading": "Wǒ de shǒujī zài chē li.",
+     "right": true,
+     "tag": null,
+     "ru": "Русское «в» разделилось на две части: 在 и 里, а машина между ними.",
+     "en": "\"In\" has two parts here, 在 and 里, with the car between them."
+    },
+    {
+     "text": "我的手机在车。",
+     "reading": "Wǒ de shǒujī zài chē.",
+     "right": false,
+     "tag": "zh-place-word-omitted",
+     "ru": "Второй части нет: чтобы вышло «внутри», после 车 нужно 里.",
+     "en": "The second part is missing: to say \"inside\" you need 里 after 车."
+    },
+    {
+     "text": "我的手机在里车。",
+     "reading": "Wǒ de shǒujī zài lǐ chē.",
+     "right": false,
+     "tag": "zh-place-word-first",
+     "ru": "在 и 里 стоят рядом, а машина должна быть между ними.",
+     "en": "在 and 里 stand together, but the car should be between them."
+    }
+   ],
+   "translation_ru": "Мой телефон в машине.",
+   "gloss": "车 chē — машина"
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "A: 你的照片在哪儿？ B: 我的照片都___。",
+   "reading": "A: Nǐ de zhàopiàn zài nǎr? B: Wǒ de zhàopiàn dōu ___.",
+   "full": "A: 你的照片在哪儿？ B: 我的照片都在电脑里。",
+   "full_reading": "A: Nǐ de zhàopiàn zài nǎr? B: Wǒ de zhàopiàn dōu zài diànnǎo li.",
+   "options": [
+    {
+     "text": "在电脑",
+     "reading": "zài diànnǎo",
+     "right": false,
+     "tag": "zh-place-word-omitted",
+     "ru": "В компьютере, у компьютера? «Внутри» скажет только 里.",
+     "en": "In the computer, near it? Only 里 says \"inside\"."
+    },
+    {
+     "text": "是电脑里",
+     "reading": "shì diànnǎo li",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "都 хорошо стоит и перед 是, и перед 在, но о месте говорят 都在.",
+     "en": "都 can stand before 是 and before 在, but for a place you say 都在."
+    },
+    {
+     "text": "在电脑里",
+     "reading": "zài diànnǎo li",
+     "right": true,
+     "tag": null,
+     "ru": "Фотографии внутри компьютера, поэтому 在电脑里.",
+     "en": "The photos are inside the computer, so you say 在电脑里."
+    }
+   ],
+   "translation_ru": "— Где твои фотографии? — Мои фотографии все в компьютере.",
+   "gloss": "照片 zhàopiàn — фотография"
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «Твой компьютер на столе»?",
+   "full": "你的电脑在桌子上。",
+   "full_reading": "Nǐ de diànnǎo zài zhuōzi shang.",
+   "options": [
+    {
+     "text": "你的电脑在上桌子。",
+     "reading": "Nǐ de diànnǎo zài shàng zhuōzi.",
+     "right": false,
+     "tag": "zh-place-word-first",
+     "ru": "Так «на столе» переводят слово за словом, но 上 должно быть последним.",
+     "en": "This copies \"on the table\" word for word, but 上 should come last."
+    },
+    {
+     "text": "你的电脑在桌子上。",
+     "reading": "Nǐ de diànnǎo zài zhuōzi shang.",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала вещь, потом 在, стол и 上.",
+     "en": "First the thing, then 在, the table and 上."
+    },
+    {
+     "text": "你的电脑是桌子上。",
+     "reading": "Nǐ de diànnǎo shì zhuōzi shang.",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "是 сказало бы, что это за вещь, а нужно сказать, где она.",
+     "en": "是 would say what the thing is, but you need to say where it is."
+    }
+   ],
+   "translation_ru": "Твой компьютер на столе.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "您好！请坐！您的药在___。",
+   "reading": "Nín hǎo! Qǐng zuò! Nín de yào zài ___.",
+   "full": "您好！请坐！您的药在桌子上。",
+   "full_reading": "Nín hǎo! Qǐng zuò! Nín de yào zài zhuōzi shang.",
+   "options": [
+    {
+     "text": "桌子上",
+     "reading": "zhuōzi shang",
+     "right": true,
+     "tag": null,
+     "ru": "Лекарство лежит сверху, на столе: 桌子, затем 上.",
+     "en": "The medicine is on top of the table: 桌子, then 上."
+    },
+    {
+     "text": "上桌子",
+     "reading": "shàng zhuōzi",
+     "right": false,
+     "tag": "zh-place-word-first",
+     "ru": "上 заняло место русского «на», а должно идти за 桌子.",
+     "en": "上 has taken the place of the Russian \"on\", but it should follow 桌子."
+    },
+    {
+     "text": "桌子",
+     "reading": "zhuōzi",
+     "right": false,
+     "tag": "zh-place-word-omitted",
+     "ru": "Стол не город: после него нужно сказать, где именно. Здесь это 上.",
+     "en": "A table is not a city: after it you must say where exactly, and that is 上."
+    }
+   ],
+   "translation_ru": "Здравствуйте! Садитесь, пожалуйста! Ваше лекарство на столе.",
+   "gloss": "药 yào — лекарство"
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "您好！李医生在医院吗？",
+   "reading": "Nín hǎo! Lǐ yīshēng zài yīyuàn ma?",
+   "full": "对不起，今天他在北京。",
+   "full_reading": "Duìbuqǐ, jīntiān tā zài Běijīng.",
+   "options": [
+    {
+     "text": "对不起，今天他在北京。",
+     "reading": "Duìbuqǐ, jīntiān tā zài Běijīng.",
+     "right": true,
+     "tag": null,
+     "ru": "Перед 北京 стоит 在, а после него ничего.",
+     "en": "在 stands before 北京, and nothing comes after it."
+    },
+    {
+     "text": "对不起，今天他是北京。",
+     "reading": "Duìbuqǐ, jīntiān tā shì Běijīng.",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "Врача ищут, и важно, где он: 在北京.",
+     "en": "Somebody is looking for the doctor, so say where he is: 在北京."
+    },
+    {
+     "text": "对不起，今天他在北京里。",
+     "reading": "Duìbuqǐ, jīntiān tā zài Běijīng li.",
+     "right": false,
+     "tag": "zh-li-after-city",
+     "ru": "Пекин не комната, 里 ему не нужно.",
+     "en": "Beijing is not a room and does not need 里."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Доктор Ли в больнице? — Извините, сегодня он в Пекине.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": true,
+   "sentence": "A: 您今天在莫斯科吗？ B: 不在，我___。",
+   "reading": "A: Nín jīntiān zài Mòsīkē ma? B: Bú zài, wǒ ___.",
+   "full": "A: 您今天在莫斯科吗？ B: 不在，我在北京。",
+   "full_reading": "A: Nín jīntiān zài Mòsīkē ma? B: Bú zài, wǒ zài Běijīng.",
+   "options": [
+    {
+     "text": "是北京",
+     "reading": "shì Běijīng",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "Спросили 在莫斯科吗, поэтому и о Пекине нужно 在.",
+     "en": "The question was 在莫斯科吗, so Beijing needs 在 too."
+    },
+    {
+     "text": "在北京",
+     "reading": "zài Běijīng",
+     "right": true,
+     "tag": null,
+     "ru": "Ответ как вопрос: 在莫斯科 — 在北京.",
+     "en": "The answer is like the question: 在莫斯科, 在北京."
+    },
+    {
+     "text": "在北京里",
+     "reading": "zài Běijīng li",
+     "right": false,
+     "tag": "zh-li-after-city",
+     "ru": "После 莫斯科 в вопросе нет 里, не нужно оно и после 北京.",
+     "en": "There is no 里 after 莫斯科 in the question, and 北京 does not need it either."
+    }
+   ],
+   "translation_ru": "— Вы сегодня в Москве? — Нет, я в Пекине.",
+   "gloss": "莫斯科 Mòsīkē — Москва"
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "您好！请进！您的椅子___。",
+   "reading": "Nín hǎo! Qǐng jìn! Nín de yǐzi ___.",
+   "full": "您好！请进！您的椅子在桌子旁边。",
+   "full_reading": "Nín hǎo! Qǐng jìn! Nín de yǐzi zài zhuōzi pángbiān.",
+   "options": [
+    {
+     "text": "在桌子",
+     "reading": "zài zhuōzi",
+     "right": false,
+     "tag": "zh-place-word-omitted",
+     "ru": "Где стул по отношению к столу? Это и говорит 旁边, а его нет.",
+     "en": "旁边 should say how the chair stands to the table, and it is missing."
+    },
+    {
+     "text": "是桌子旁边",
+     "reading": "shì zhuōzi pángbiān",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "旁边 верно, но связать стул с местом должно 在.",
+     "en": "旁边 is right, but the word before the place must be 在."
+    },
+    {
+     "text": "在桌子旁边",
+     "reading": "zài zhuōzi pángbiān",
+     "right": true,
+     "tag": null,
+     "ru": "Стул рядом со столом: сначала 桌子, потом 旁边.",
+     "en": "The chair is next to the table: first 桌子, then 旁边."
+    }
+   ],
+   "translation_ru": "Здравствуйте! Входите, пожалуйста! Ваш стул рядом со столом.",
+   "gloss": "椅子 yǐzi — стул"
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "我的杯子在哪儿？",
+   "reading": "Wǒ de bēizi zài nǎr?",
+   "full": "你的杯子在我的桌子上。",
+   "full_reading": "Nǐ de bēizi zài wǒ de zhuōzi shang.",
+   "options": [
+    {
+     "text": "你的杯子是我的桌子上。",
+     "reading": "Nǐ de bēizi shì wǒ de zhuōzi shang.",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "Чашку ищут, значит, нужно слово «находится», то есть 在.",
+     "en": "You are looking for the cup, so you need the word for \"is in a place\", 在."
+    },
+    {
+     "text": "你的杯子在我的桌子上。",
+     "reading": "Nǐ de bēizi zài wǒ de zhuōzi shang.",
+     "right": true,
+     "tag": null,
+     "ru": "上 идёт после всего сочетания «мой стол»: 我的桌子上.",
+     "en": "上 comes after the whole phrase \"my table\": 我的桌子上."
+    },
+    {
+     "text": "你的杯子在我的桌子。",
+     "reading": "Nǐ de bēizi zài wǒ de zhuōzi.",
+     "right": false,
+     "tag": "zh-place-word-omitted",
+     "ru": "Стол назван, а «на» потерялось: в конце нужно 上.",
+     "en": "The table is named, but \"on\" is lost: you need 上 at the end."
+    }
+   ],
+   "translation_ru": "— Где моя чашка? — Твоя чашка на моём столе.",
+   "gloss": "杯子 bēizi — чашка, стакан"
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": true,
+   "sentence": "A: 马克在哪儿？ B: 他___，他很高兴。",
+   "reading": "A: Mǎkè zài nǎr? B: Tā ___, tā hěn gāoxìng.",
+   "full": "A: 马克在哪儿？ B: 他在中国，他很高兴。",
+   "full_reading": "A: Mǎkè zài nǎr? B: Tā zài Zhōngguó, tā hěn gāoxìng.",
+   "options": [
+    {
+     "text": "在中国里",
+     "reading": "zài Zhōngguó li",
+     "right": false,
+     "tag": "zh-li-after-city",
+     "ru": "«В Китае» — без 里: его не ставят после названий стран.",
+     "en": "\"In China\" has no 里: you do not put it after the name of a country."
+    },
+    {
+     "text": "是中国",
+     "reading": "shì Zhōngguó",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "Марк не Китай, он там находится: 在中国.",
+     "en": "Mark is not China, he is there: 在中国."
+    },
+    {
+     "text": "在中国",
+     "reading": "zài Zhōngguó",
+     "right": true,
+     "tag": null,
+     "ru": "О стране достаточно 在 и названия.",
+     "en": "For a country, 在 and the name are enough."
+    }
+   ],
+   "translation_ru": "— Где Марк? — Он в Китае, он рад.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "你的队友在哪儿？",
+   "reading": "Nǐ de duìyǒu zài nǎr?",
+   "full": "他在我旁边，你的队友呢？",
+   "full_reading": "Tā zài wǒ pángbiān, nǐ de duìyǒu ne?",
+   "options": [
+    {
+     "text": "他在我旁边，你的队友呢？",
+     "reading": "Tā zài wǒ pángbiān, nǐ de duìyǒu ne?",
+     "right": true,
+     "tag": null,
+     "ru": "«Рядом со мной» — 在我旁边: 旁边 идёт после 我.",
+     "en": "\"Next to me\" is 在我旁边: 旁边 comes after 我."
+    },
+    {
+     "text": "他是我旁边，你的队友呢？",
+     "reading": "Tā shì wǒ pángbiān, nǐ de duìyǒu ne?",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "Вопрос был «где», и ответ должен начинаться с 他在.",
+     "en": "The question was \"where\", so the answer should begin with 他在."
+    },
+    {
+     "text": "在我旁边他，你的队友呢？",
+     "reading": "Zài wǒ pángbiān tā, nǐ de duìyǒu ne?",
+     "right": false,
+     "tag": "zh-place-before-person",
+     "ru": "Сначала 他, а место, 在我旁边, после.",
+     "en": "First 他, and the place, 在我旁边, after it."
+    }
+   ],
+   "translation_ru": "— Где твой напарник? — Он рядом со мной, а твой напарник?",
+   "gloss": "队友 duìyǒu — товарищ по команде"
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "pick_sentence",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Как сказать: «Мой напарник в России»?",
+   "full": "我的队友在俄罗斯。",
+   "full_reading": "Wǒ de duìyǒu zài Éluósī.",
+   "options": [
+    {
+     "text": "我的队友在俄罗斯里。",
+     "reading": "Wǒ de duìyǒu zài Éluósī li.",
+     "right": false,
+     "tag": "zh-li-after-city",
+     "ru": "里 — это «внутри» предмета или комнаты. К 俄罗斯 оно не подходит.",
+     "en": "里 is \"inside\" a thing or a room. It does not fit 俄罗斯."
+    },
+    {
+     "text": "在俄罗斯我的队友。",
+     "reading": "Zài Éluósī wǒ de duìyǒu.",
+     "right": false,
+     "tag": "zh-place-before-person",
+     "ru": "Кто — раньше, где — позже: 我的队友 идёт в начало.",
+     "en": "Who comes earlier and where comes later: 我的队友 goes to the beginning."
+    },
+    {
+     "text": "我的队友在俄罗斯。",
+     "reading": "Wǒ de duìyǒu zài Éluósī.",
+     "right": true,
+     "tag": null,
+     "ru": "Россия — страна, и после 俄罗斯 ничего не добавляют.",
+     "en": "Russia is a country, and you add nothing after 俄罗斯."
+    }
+   ],
+   "translation_ru": "Мой напарник в России.",
+   "gloss": "队友 duìyǒu — товарищ по команде"
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "安东，我们玩！你的手机在___。",
+   "reading": "Āndōng, wǒmen wán! Nǐ de shǒujī zài ___.",
+   "full": "安东，我们玩！你的手机在椅子上。",
+   "full_reading": "Āndōng, wǒmen wán! Nǐ de shǒujī zài yǐzi shang.",
+   "options": [
+    {
+     "text": "椅子",
+     "reading": "yǐzi",
+     "right": false,
+     "tag": "zh-place-word-omitted",
+     "ru": "После 在 и предмета нужна ещё одна часть, здесь это 上.",
+     "en": "After 在 and a thing you need one more part, and here it is 上."
+    },
+    {
+     "text": "椅子上",
+     "reading": "yǐzi shang",
+     "right": true,
+     "tag": null,
+     "ru": "Со стулом так же, как со столом: 椅子上.",
+     "en": "A chair works like a table: 椅子上."
+    },
+    {
+     "text": "上椅子",
+     "reading": "shàng yǐzi",
+     "right": false,
+     "tag": "zh-place-word-first",
+     "ru": "«На» и «стул» стоят в русском порядке. По-китайски наоборот.",
+     "en": "\"On\" and \"chair\" are in the Russian order. Chinese has it the other way round."
+    }
+   ],
+   "translation_ru": "Антон, мы играем! Твой телефон на стуле.",
+   "gloss": "椅子 yǐzi — стул"
+  },
+  {
+   "theme": "zh-a0-zai-shang-li",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": true,
+   "sentence": "我们的队长不玩，今天他___。",
+   "reading": "Wǒmen de duìzhǎng bù wán, jīntiān tā ___.",
+   "full": "我们的队长不玩，今天他在上海。",
+   "full_reading": "Wǒmen de duìzhǎng bù wán, jīntiān tā zài Shànghǎi.",
+   "options": [
+    {
+     "text": "在上海",
+     "reading": "zài Shànghǎi",
+     "right": true,
+     "tag": null,
+     "ru": "Где капитан? 在 и город, без добавок.",
+     "en": "Where is the captain? 在 and the city, with nothing added."
+    },
+    {
+     "text": "是上海",
+     "reading": "shì Shànghǎi",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "Для «находится в Шанхае» нужно 在, а не 是.",
+     "en": "To say that he is in Shanghai you need 在, not 是."
+    },
+    {
+     "text": "在上海里",
+     "reading": "zài Shànghǎi li",
+     "right": false,
+     "tag": "zh-li-after-city",
+     "ru": "里 ставят к предметам и комнатам, а 上海 — имя города.",
+     "en": "里 goes with things and rooms, and 上海 is the name of a city."
+    }
+   ],
+   "translation_ru": "Наш капитан не играет, сегодня он в Шанхае.",
+   "gloss": "队长 duìzhǎng — капитан команды"
+  }
+ ],
+ "placement": []
+}

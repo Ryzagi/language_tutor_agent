@@ -119,9 +119,9 @@
    },
    "cautions": [
     "zh-liked-thing-subject only with things, places and activities (茶, 北京, 咖啡, 手机, 看书). With a person or an animal the reversed sentence is right (他喜欢我, 猫很喜欢我).",
-    "zh-object-before-verb needs a verb with its object after 喜欢: 看书, 喝茶, 学习汉语. With 我很喜欢看书 it stands beside 看书很喜欢我 or 我喜欢看书很. With a bare noun (我很茶喜欢) do not use it: 我茶很喜欢 passes in a contrast.",
+    "zh-object-before-verb needs a verb with its object after 喜欢: 看书, 喝茶, 喝咖啡, 看电影, 玩游戏, 吃米饭. Never 学习汉语: 我很喜欢汉语学习 is right, 学习 is a noun there. With 我很喜欢看书 it stands beside 看书很喜欢我 or 我喜欢看书很. With a bare noun (我很茶喜欢) do not use it: 我茶很喜欢 passes in a contrast.",
     "zh-henduo-for-hen only with a bare noun at the end (喜欢茶很多), so it never meets zh-object-before-verb. After an activity 很多 can seem to count the thing, and 很多年 (for many years) is right.",
-    "The slot not: the right sentence is a negative (我不喜欢茶), the wrong ones are 对我不喜欢茶 and 我喜欢不茶. zh-bu-after-verb only before a bare noun and inside a statement: 我喜欢不喝茶 and 你喜欢不？ are right. In whole-sentence kinds 茶不喜欢我 may stand there too.",
+    "The slot not: the right sentence is a negative (我不喜欢茶), the wrong ones are 对我不喜欢茶 and 我喜欢不茶. zh-dui-wo-xihuan never in a reply to a question or a remark that the reply would confirm (你不喜欢茶吗？ 你不喝茶吗？): with a comma 对，我不喜欢茶 is right there («yes, I don't like tea»). Safe after a question that 对 does not answer (你喝什么？), inside a sentence (我爸爸喝水，对他不喜欢茶) and under a Russian cue. zh-bu-after-verb only before a bare noun and inside a statement: 我喜欢不喝茶 and 你喜欢不？ are right. In whole-sentence kinds 茶不喜欢我 may stand there too.",
     "Never offer 我是喜欢茶 or 我不是喜欢茶 as wrong: they are right when one insists or corrects.",
     "Wishes with 想 belong to zh-a1-xiang-yao: no «хотел бы» here.",
     "Pair the main slot so that 很喜欢 stands in a wrong option too: beside 我喜欢茶很 or 我喜欢茶很多 put 茶很喜欢我 (whole sentences) or, with an activity, 书看 (我___。 很喜欢看书 / 很喜欢书看 / 喜欢看书很). 喜欢茶很 beside 喜欢茶很多 in one gap at most three times: there the key is told by its first character. In three or four exercises the right sentence is a question with no 很: 你喜欢看书吗？, wrong 看书喜欢你吗？ and 你喜欢书看吗？"
@@ -248,12 +248,12 @@
     ]
    },
    "cautions": [
-    "The slot come has one build: the first half says 我在家, the second has 我家 as the goal (我在家，你来我家吗？ 我在家，今天安娜来我家。). Vary who comes, not the place: with 医院, 学校, 北京 or 这儿 as the goal 去 can be right too.",
-    "zh-person-as-place: in the come slot always 来 + a bare 我 (你来我吗?); 你去我吗 would hold two mistakes. In pick_sentence also 去 + a bare name: «Я иду к Анне», 我去安娜家, wrong 我去安娜.",
+    "The slot come has one build: the first half says 我在家, the second has 我家 as the goal (我在家，你来我家吗？ 我在家，今天安娜来我家。). Vary who comes, not the place: with 医院, 学校, 北京 or 这儿 as the goal 去 can be right too. Vary the wrong options instead. In a gap they are 去我家 and 来我. In the whole-sentence kinds, which may mix the slots, 来在我家 (zh-zai-after-qu) stands in about half of all the exercises on 来: with seven of them, in four, all whole sentences, beside 去我家 in two and beside 来我 in two. 来在我家 only after 我在家 and only in a question or a plan with 今天 or 明天 (我在家，你来在我家吗？ 我在家，今天安娜来在我家。): of someone who has already come, 来在 with a place is right in old narrative style.",
+    "zh-person-as-place: in the exercises on 来 always 来 + a bare 我 (你来我吗?), beside 去我家 or 来在我家; 你去我吗 would hold two mistakes. In pick_sentence also 去 + a bare name: «Я иду к Анне», 我去安娜家, wrong 我去安娜.",
     "The slot main has two kinds of sentence. Going somewhere: right 去学校, wrong 去在学校 and 走学校. Going home: right 回家, wrong any two of 去家 (zh-qu-jia), 走家 (zh-zou-for-qu), 回在家 (zh-zai-after-qu). zh-qu-jia only in the second kind.",
     "zh-zou-for-qu only before a named place (学校, 医院, 商店, 家), never with 哪儿, never without a place and never before a city: 走北京 means to go by way of Beijing.",
     "Never offer a sentence with 到, a dropped 去 or 是 before 去 as wrong. No means of transport, no purpose, no 从. Time only as 今天 or 明天 at the start.",
-    "zh-lai-for-qu only where the sentence shows that speaker and listener are together and the speaker goes away: a goodbye to someone at home (妈妈，再见！我去学校。) or 你在这儿，我去商店。 Never without such an opening, never on the phone or in a message, never with 你家 or 这儿 as the goal: 我来学校 is right when the listener, or the speaker, is at the school, and 我来你家 is right. Not in sentences about going home.",
+    "zh-lai-for-qu only where the sentence shows that speaker and listener are together and the speaker goes away: a goodbye to someone at home (妈妈，再见！我去学校。) or 你在这儿等我，我去商店。 (等 with a gloss: a bare 你在这儿，我去商店 is abrupt). Never without such an opening, never on the phone or in a message, never with 你家 or 这儿 as the goal: 我来学校 is right when the listener, or the speaker, is at the school, and 我来你家 is right. An offer of a seat or tea (请坐！请喝茶！) does not show where the two are: the host may be at the school. Not in sentences about going home.",
     "Deal 去 and 来 evenly: 来 is a wrong option in five or six exercises of the main slot (我___学校。 去 / 来 / 走, or 去学校 / 来学校 / 去在学校) and the key in about as many of the slot come. 去在学校 beside 走学校 in three or four sets at most. In one or two exercises the goal is a named person's home, so that 家 does not always mean 回: 妈妈，再见！我___。 去安娜家 / 来安娜家 / 去在安娜家."
    ]
   },
@@ -374,10 +374,11 @@
    "cautions": [
     "In the main slot the options are 第二个, 第两个 and 二个; never offer 两个问题, which is a right sentence with another meaning.",
     "In the main slot always keep the measure word 个 after 第二. Do not offer 第二问题: it is right as a heading.",
-    "For 20 offer 两十 (两十个学生) as zh-liang-in-number, for 12 十两. Numbers with 百 or more never appear.",
+    "For 20 offer 两十 (两十个学生) as zh-liang-in-number, for 21 to 29 the same 两十 (两十五个学生 beside 二十五个学生), for 12 十两. For 22 only the first 二 is changed: 两十二. Numbers with 百 or more never appear.",
     "Nouns that take 个 only: 朋友, 学生, 问题, 苹果, 人, 房间, 医生. Other measure words are taught later.",
     "In the slot number the noun is always a person (学生, 朋友, 医生), so that 们 can be offered: 二十个学生 beside 两十个学生 and 二十个学生们.",
-    "Deal the slots so that 两 is the key about as often as 二: about 10 exercises on the slot count (两个朋友), 14 on the slots main and number together (第二个, 十二个, 二十个)."
+    "Deal the slots so that 两 is the key about as often as 二: about 10 exercises on the slot count (两个朋友), 14 on the slots main and number together (第二个, 十二个, 二十个).",
+    "第二个 with a person (第二个人, 第二个学生, 第二个医生) needs several people in sight, named in the sentence or the remark: 安娜的朋友都在这儿。第二个人是马克。 or 你看，他们都是医生。谁是李医生？ Reply: 第二个人是李医生。 A bare 谁是李医生？ does not show a row. Never 这都是我的同学。第二个人是我。: one is not one's own classmate. A second friend in order (你是我的第二个中国朋友) needs none."
    ]
   },
   {
@@ -524,9 +525,9 @@
     "For the main slot a number from 两 to 九 stands in the sentence (这两个学生, 那五个人), except in one set, for «этот» and «тот» about one person or thing: right 这个学生很高, wrong 这是学生很高 and 这个学生高很 (also 那个手机很贵 / 那是手机很贵 / 那个手机贵很). Write three or four of these, as whole sentences: they are where 这个 is the key, while in the slot several it is wrong. zh-hen-last only in this set, with nothing after 很: 高很多 is right («намного выше»). Without a number 三个这 and 这些三个 cannot be offered.",
     "After 这是 the sentence must go on with 很 + adjective, 是 or 喜欢 (这是三个学生很忙), never with an action: 这是三个学生看书 can describe a picture. 这是三个学生 alone is right («это три студента»).",
     "In the slot several the first half names the several things with a number (我有五个苹果) and the second keeps 都 (这些苹果都很大). Alone, 这个苹果很大 is right, and 这个苹果都很大 can mean «даже это яблоко большое».",
-    "In the slot which name the two or three things first (这两个手机, …). Without them 你喜欢什么? is a right question.",
+    "In the slot which name the two or three things first (这两个手机, …). Without them 你喜欢什么? is a right question. zh-ma-with-q-word only where 哪个 opens the question: 哪个是你的吗, 哪个是李明吗. Never where 哪个 comes after the verb: 你喜欢哪个吗？ can mean «is there one you like?».",
     "Never set 那 against 哪: 你是那个学校的学生? is a right question. Do not offer a missing measure word (这三学生): it is not in these notes.",
-    "Nouns that take 个 only: 学生, 人, 朋友, 苹果, 手机, 问题, 房间, 医生.",
+    "Nouns that take 个 only: 学生, 人, 朋友, 苹果, 手机, 问题, 房间, 医生, 游戏.",
     "Whole-sentence kinds may mix the slots. For «Эти студенты заняты»: right 这些学生很忙, wrong 这是学生很忙 and 这们学生很忙.",
     "With a number the key 这三个学生 is the shortest option beside 这是三个学生 and 这些三个学生. Let 三个这学生, which is as long as the key, stand in at least two thirds of these sets."
    ]
@@ -640,13 +641,14 @@
    "cautions": [
     "zh-ge-for-all only after a number from 三 up and only with 书, 票, 衣服, 裤子. Never after 这, 那, 哪 or 一, and never with drinks, tables, chairs or animals.",
     "The safe pairs: 本 with 书; 张 with 票, 照片, 桌子, 地图; 件 with 衣服; 条 with 裤子, 路; 只 with 猫, 鸟; 杯 with 茶, 咖啡, 水.",
-    "zh-wrong-measure: take a measure word from quite another kind. Safe: 书 with 张, 条, 只; 衣服 with 本, 张; 裤子 with 本, 张; 猫 and 鸟 with 本, 张; 桌子 with 本; 茶, 咖啡, 水 with 本, 张. Never 本 with 票, 地图 or 照片, never 件 with a drink, never 只 with any thing but 书, never 条 against 只 for an animal, 件 against 条 for a skirt, or one vessel against another.",
-    "With drinks the two wrong options are zh-wrong-measure and zh-ge-plus-measure (一本茶, 一个杯茶), never 的. With animals, tables, 这 and 那 they are zh-wrong-measure, zh-ge-plus-measure and zh-de-after-measure (两张猫, 两个只猫, 两只的猫).",
-    "zh-measure-omitted only after a number from 三 to 九 in a full sentence. Never 一书 or 两书.",
+    "zh-wrong-measure: take a measure word from quite another kind. Safe: 书 with 张, 条, 只; 衣服 with 本, 张; 裤子 with 本, 张; 猫 and 鸟 with 本, 张, 件; 路 with 本, 张; 茶, 咖啡, 水 with 本, 张; 苹果, 朋友, 学生 with 张, 本. Any two of a noun's list may stand together as the two wrong options. 桌子 has only 本 and 票 only 条, so these two never take two foreign ones; 照片 takes none: it stands in the sets with 五照片, 个张 or 张的. Never 本 with 票, 地图 or 照片, never 件 with a drink, never 只 with any thing but 书, never 杯 with clothes or trousers, never 条 against 只 for an animal, 件 against 条 for a skirt, or one vessel against another.",
+    "With drinks the wrong options are two of zh-wrong-measure (一本茶, 一张茶) or one of them beside zh-ge-plus-measure (一个杯茶), never 的 and never a bare 个. With animals, and after 这 and 那, two of zh-wrong-measure (两本猫, 两张猫; 这张书, 这条书) or one beside zh-ge-plus-measure or zh-de-after-measure (两个只猫, 两只的猫). With tables 本 beside 个张 or 张的 (两本桌子, 两个张桌子). Take the sets with two foreign ones first: those with 个杯, 个只, 只的 or 张的 count among the 9 that repeat the right measure word.",
+    "zh-measure-omitted only after a number from 三 to 九 in a full sentence. Never 一书 or 两书, never 四书 (the Four Books), and never with 票 after any number: 三票 and 四票 are right («three votes», «four votes»). Safe: 三书, 五书, 七书, 八裤子, 五衣服, 五照片, 五苹果, 六朋友, 六学生.",
     "一 is written as spoken: yì běn, yì zhāng, yì tiáo, yì zhī, yì bēi, but yí jiàn. No 口 and no 块: they have themes of their own.",
     "Only pick_word and fill_gap are written for this theme, 12 of each. Where an option drops or adds a word, let the gap hold number, measure word and noun, and let the other wrong option be as long as the key: 我有___。 三本书 / 三张书 / 三书, or 三本书 / 三个书 / 三个本书. 三书 beside 三个本书 or 三本的书 (the key is the middle one by length) three times at most.",
     "Give each of the six measure words of the card at least two of the 24 exercises.",
-    "Let 个 be the key in three or four exercises, with a number from 四 to 九 and 朋友, 学生 or 苹果: 五个苹果, wrong 五张苹果 or 五本苹果 (zh-wrong-measure) beside 五苹果 (zh-measure-omitted) or 五个的苹果; for 朋友 and 学生 the same. Never 件, 条 or 只 with 苹果 (一件苹果 is a case of apples). Let 件 be a wrong option too, with 猫 and 鸟 (三件猫), and 杯 once or twice, with 衣服 or 裤子."
+    "Let 个 be the key in five or six exercises, with a number from 四 to 九 and 朋友, 学生 or 苹果, so that an option with 个 is not always wrong: in three of them the wrong options are 张 and 本 (五张苹果, 五本苹果, both zh-wrong-measure), in two 张 or 本 beside zh-measure-omitted (六张朋友, 六朋友); a sixth may have 六个的学生 and counts among the 9 sets that repeat the right measure word. Never 件, 条 or 只 with 苹果 (一件苹果 is a case of apples). Let 件 be a wrong option too, with 猫 and 鸟 (三件猫).",
+    "The right measure word must not give itself away by standing in a wrong option too (杯 beside 个杯: the key is the shorter of the two that share a word). Deal the 24 so. (a) 5 sets with 个, a foreign measure word and the right one, after a number from 三 up: 三___书 本 / 个 / 张, 三___票 张 / 个 / 条, 四___衣服 件 / 个 / 本, 三___裤子 条 / 个 / 张. (b) 6 sets with two foreign ones, both zh-wrong-measure: 这___书 本 / 张 / 条, 两___猫 只 / 本 / 张, 三___咖啡 杯 / 本 / 张, 这___路 条 / 本 / 张, 五___苹果 个 / 张 / 本. (c) 4 sets with zh-measure-omitted beside a foreign one or 个: 七本书 / 七张书 / 七书. (d) 9 sets, never more than 10, where the right measure word stands in a wrong option: zh-ge-plus-measure (个杯, in 5 at most) or zh-de-after-measure (张的)."
    ]
   },
   {
@@ -700,7 +702,6 @@
       "tag": "zh-measure-omitted",
       "family": "measure-words",
       "owner": "zh-a0-ge",
-      "slot": "few",
       "what_ru": "Пропускает счётное слово после 几.",
       "what_en": "Leaves out the measure word after 几.",
       "wrong": "你有几书？",
@@ -711,7 +712,6 @@
       "tag": "zh-q-word-first",
       "family": "word-order",
       "owner": "zh-a0-shenme-shei",
-      "slot": "few",
       "what_ru": "Выносит 几 с предметом в начало вопроса.",
       "what_en": "Moves 几 and its noun to the front of the question.",
       "wrong": "几本书你有？",
@@ -780,12 +780,13 @@
    "cautions": [
     "zh-ji-for-large only where the number cannot be small: what a whole country or a very big city has (people, students, doctors, schools, hospitals, cars: 中国有多少医生？ 北京有多少学校？) or the players of a world-famous game. A school, a hospital, a team or a friend list can be small: there 几个 is right. Vary the noun as well as the place: about 7 exercises.",
     "zh-duo-for-duoshao only in a question with a question mark that ends after the noun (中国有多医生？). In a statement 多人 can mean \"several people\".",
-    "In the slot few never offer 多少 as wrong for a small number. The measure words are those of the theme before: 本, 张, 件, 条, 只, 杯, 个. Never drop the measure word before 人 (几人 is right in writing). zh-q-word-first only with 有 or another verb and its noun (几本书你有？), never with age: 几岁了，你儿子？ is said.",
+    "The slot main holds large and small numbers; the number decides the wrong options. Large (key 多少): zh-ji-for-large, zh-duo-for-duoshao, zh-q-word-first (多少医生中国有？), never zh-measure-omitted. Small (key 几 + measure word): zh-measure-omitted, zh-q-word-first (几本书你有？), zh-duo-for-duoshao (你有多书？), never zh-ji-for-large and never 多少 as wrong. The measure words are those of the theme before: 本, 张, 件, 条, 只, 杯, 个. Never drop the measure word before 人 (几人 is right in writing). zh-q-word-first only with 有 or another verb and its noun, never with age: 几岁了，你儿子？ is said.",
     "In the slot age one right option only: 几岁 for a child, or 多大. Never both in one exercise, and never 多少岁, 有多大 or 几岁 to an adult as wrong.",
     "zh-nian-for-sui: ask about the child himself (你儿子几年?), never about how long something lasts.",
     "No prices and no clock time: 几点 and 多少钱 come later.",
-    "多少 must not be right every time it is offered. In four or five exercises a wrong option holds it. (1) zh-q-word-first with a large number: 中国有多少人？, wrong 多少人中国有？ beside 中国有几个人？ or 中国有多人？, in whole-sentence kinds, or in a contrast gap that holds the whole question. (2) zh-nian-for-sui as 多少年 («сколько лет»): 你儿子几岁？, wrong 你儿子多少年？ beside 你儿子多大岁？ or 你儿子几个岁？",
-    "In the slot age let 多大 be the key about as often as 几岁: 你爸爸___？ 多大 / 多大岁 / 多少年, 你儿子___？ 几岁 / 几年 / 几个岁."
+    "多少 must not be right every time it is offered. In six or seven exercises a wrong option holds it. (1) zh-q-word-first with a large number: 中国有多少人？, wrong 多少人中国有？ beside 中国有几个人？ or 中国有多人？, in whole-sentence kinds or in a gap that holds the whole question. (2) zh-nian-for-sui as 多少年 («сколько лет»): 你儿子几岁？, wrong 你儿子多少年？ beside 你儿子多大岁？ or 你儿子几个岁？",
+    "In the slot age let 多大 be the key about as often as 几岁: 你爸爸___？ 多大 / 多大岁 / 多少年, 你儿子___？ 几岁 / 几年 / 几个岁.",
+    "At most two gaps have the options 几个 / 多少 / 多. In every other gap on a large number the gap holds the whole question, and 多少 stands in a wrong option too: A: 李医生是中国人。 B: ___？ 中国有多少医生 / 中国有几个医生 / 多少医生中国有, or 中国有多少医生 / 中国有多医生 / 多少医生中国有."
    ]
   },
   {
@@ -838,7 +839,6 @@
       "tag": "zh-younger-for-elder",
       "family": "word-choice",
       "owner": "zh-a1-family",
-      "slot": "elder",
       "what_ru": "Называет старшего брата 弟弟 или старшую сестру 妹妹.",
       "what_en": "Uses 弟弟 or 妹妹 for an elder brother or sister.",
       "wrong": "我十岁，我妹妹二十岁。",
@@ -849,7 +849,6 @@
       "tag": "zh-big-younger",
       "family": "literal",
       "owner": "zh-a1-family",
-      "slot": "elder",
       "what_ru": "Собирает «старший» из 大 и слова для младшего.",
       "what_en": "Builds \"elder\" from 大 and the word for the younger one.",
       "wrong": "我十岁，我大妹妹二十岁。",
@@ -882,8 +881,8 @@
       "tag": "zh-nian-for-sui",
       "family": "word-choice",
       "owner": "zh-a0-numbers-age",
-      "what_ru": "Говорит 年 вместо 岁 о возрасте младшего брата или сестры.",
-      "what_en": "Uses 年 instead of 岁 for the age of a younger brother or sister.",
+      "what_ru": "Говорит 年 вместо 岁 о возрасте брата или сестры.",
+      "what_en": "Uses 年 instead of 岁 for the age of a brother or sister.",
       "wrong": "我二十岁，我弟弟十五年。",
       "right": "我二十岁，我弟弟十五岁。",
       "from_russian": "«Год» и «лет» запоминают как 年, а для возраста есть отдельное слово 岁."
@@ -892,9 +891,8 @@
       "tag": "zh-ge-before-sui",
       "family": "measure-words",
       "owner": "zh-a0-ge",
-      "slot": "elder",
-      "what_ru": "Вставляет 个 перед 岁, говоря о возрасте старшего брата или сестры.",
-      "what_en": "Adds 个 before 岁 in the age of an elder brother or sister.",
+      "what_ru": "Вставляет 个 перед 岁, говоря о возрасте брата или сестры.",
+      "what_en": "Adds 个 before 岁 in the age of a brother or sister.",
       "wrong": "我十岁，我姐姐二十个岁。",
       "right": "我十岁，我姐姐二十岁。",
       "from_russian": null
@@ -923,15 +921,15 @@
    },
    "cautions": [
     "One answer only if the sentence itself shows who is older. Three safe builds follow; a sentence that fits none of them is not to be written.",
-    "Build 1, two ages: 我二十岁，我___十五岁. Also about others (王丽八岁，她___十五岁) and as a reply (A: 她是你妹妹吗？ B: 不是，我十岁，她二十岁，她是我姐姐。). Never offer 弟弟 beside 妹妹 or 哥哥 beside 姐姐: the sex is no mistake of these notes.",
+    "Build 1, two ages: 我二十岁，我___十五岁. Also about others (王丽八岁，她___十五岁). In a reply the ages need a reason: a wrong guess (A: 她是你妹妹吗？ B: 不是，我十岁，她二十岁，她是我姐姐。) or a question about age (你们多大？ 我二十岁，你呢？). Never after 这是谁？ or …是谁？: nobody answers that with his own age. Take ages an ordinary family has: five to fifteen years apart. Never offer 弟弟 in the place of 妹妹 or 哥哥 in the place of 姐姐: the sex is no mistake of these notes.",
     "Build 2, two named people: 王丽是安娜的姐姐，安娜是王丽的___ (right 妹妹, wrong 姐姐 and 小姐姐). The first half decides the second.",
     "Build 3, the Russian says «старший» or «младший» (pick_sentence only): Как сказать: «Это мой младший брат»? In a fill_gap the translation is hidden, so the ages must stand in the sentence too.",
     "A job, school or height is no proof of age: 我弟弟是学生，我是医生 leaves both words possible.",
     "小哥哥, 小姐姐, 大弟弟, 大妹妹 only where build 1 (a gap of five years or more) or build 2 shows who is older: 大弟弟 can be the eldest of several younger brothers, 小姐姐 the youngest of several elder sisters.",
     "In the slot people the exercise is a question (你家有几口人？), so that both mistakes fit; vary whose family it is. 三个口人 in a statement only in whole-sentence kinds. Never offer 三个人, 三人, 几个人 or 几人 as wrong.",
     "No grandparents, uncles or aunts. 爸爸, 妈妈, 儿子, 女儿 and jobs give variety around the tested word. Vary the ages, the names and the build, not only the numbers.",
-    "No pick_meaning: a theme of this type has fill_gap, pick_sentence and pick_reply. Aim at about 10 with the younger one right, 10 with the elder one, 4 with 口.",
-    "In 弟弟 / 哥哥 / 小哥哥 and 姐姐 / 妹妹 / 大妹妹 the key is the word that no other option repeats, so it is told without the sentence. Use such sets in about half of the 20 exercises on 弟弟, 妹妹, 哥哥 and 姐姐, no more. In the other half (build 1) the gap holds the person and the age, and one wrong option has the right word with a wrong age: 我二十岁，我___。 弟弟十五岁 / 哥哥十五岁 / 弟弟十五年 (or 小哥哥十五岁 for the second); 我十岁，我___。 姐姐二十岁 / 妹妹二十岁 / 姐姐二十个岁 (or 大妹妹二十岁). The other wrong option is always the wrong brother or sister. zh-nian-for-sui and zh-ge-before-sui only with the speaker's or the other person's age in 岁 in the first half, and with an age from 12 to 19 or a round ten."
+    "No pick_meaning: a theme of this type has fill_gap, pick_sentence and pick_reply. Aim at about 8 with the younger one right, 8 with the elder one, 4 with one of each in the same sentence, 4 with 口.",
+    "All mistakes on brothers and sisters stand in one slot, but never mix the halves for one person: 哥哥 and 小哥哥 are wrong only for a younger one, 弟弟 and 大弟弟 only for an elder one (the same with 姐姐 and 妹妹). Deal the 20 so. (a) 8 with the bare word: 弟弟 / 哥哥 / 小哥哥, 姐姐 / 妹妹 / 大妹妹, 4 a half. No more: there the key is the word no other option repeats. (b) 8 where the options hold the person and the age, build 1: one wrong option is the wrong brother or sister (or its 小 or 大 form), the other the right word with a wrong age. Use 年 twice and 个岁 twice in EACH half, so that neither tells which half is right: 弟弟十五岁 / 哥哥十五岁 / 弟弟十五个岁, 姐姐二十岁 / 妹妹二十岁 / 姐姐二十年. (c) 4 with a younger and an elder one in the same sentence, one wrong option for each: 我二十岁，我___。 弟弟十五岁，姐姐三十岁 / 哥哥十五岁，姐姐三十岁 / 弟弟十五岁，妹妹三十岁. No 年, 个岁, 小 or 大 there; vary which of the two comes first. 年 and 个岁 only with the other person's age in 岁 in the first half, and with an age from 12 to 19 or a round ten."
    ]
   },
   {
@@ -1025,6 +1023,27 @@
       "wrong": "我要一个杯咖啡。",
       "right": "我要一杯咖啡。",
       "from_russian": null
+     },
+     {
+      "tag": "zh-measure-omitted",
+      "family": "measure-words",
+      "owner": "zh-a0-ge",
+      "slot": "order",
+      "what_ru": "Пропускает счётное слово, когда просит несколько вещей.",
+      "what_en": "Leaves out the measure word when asking for several things.",
+      "wrong": "我要三书。",
+      "right": "我要三本书。",
+      "from_russian": "«Мне три книги»: между числом и предметом ничего нет."
+     },
+     {
+      "tag": "zh-object-before-verb",
+      "family": "word-order",
+      "owner": "zh-a0-verb-object",
+      "what_ru": "Ставит предмет перед действием после 想.",
+      "what_en": "Puts the object before the verb after 想.",
+      "wrong": "我很想茶喝。",
+      "right": "我很想喝茶。",
+      "from_russian": "По-русски можно сказать «очень хочу чаю выпить»: предмет стоит перед действием."
      }
     ],
     "contrast": [
@@ -1054,13 +1073,15 @@
    },
    "cautions": [
     "Never set 想 against 要 before a verb unless 很 stands in the sentence: 我要去中国 is right.",
-    "In the main slot 很 is in the right sentence. zh-xiang-shi needs a job or a role after it (医生, 老师, a glossed word such as «игрок»); with 去中国 take the other three.",
+    "In the main slot 很 is in the right sentence. About 16 of the 24 are wishes; deal them so that 很想 stands in a wrong option too in at least 11. (a) 8 with a job or a role (医生, 老师, a glossed word such as «игрок»), each with zh-xiang-shi: 很想当医生 / 很想是医生 beside 很要当医生, 想很当医生 or 想当医生很. (b) 3 or 4 with a verb and its object, each with zh-object-before-verb: 很想喝茶 / 很想茶喝 beside 很要喝茶, 想很喝茶 or 想喝茶很; the gap holds the verb and the object. (c) At most 5 where 很想 is only in the key (去北京, 回家, 睡觉, 认识你): any two of 很要, 想很 and 很 at the end, not the same two each time.",
     "zh-xiang-shi always with 很: 我想是医生 can mean «думаю, это врач».",
-    "In the slot order the scene must be an order or a request for a thing (您要什么? 我___一杯茶), with a number and a measure word before the noun. Never a person or a place after 想: 我想妈妈 is right.",
+    "In the slot order the scene must be an order or a request for a thing (您要什么? 我___一杯茶), with a number and a measure word before the noun. Never a person or a place after 想: 我想妈妈 is right. Do not give all 8 the set 要一杯 / 想一杯 / 要一个杯: at most 4 have it. The other 4 ask for books or clothes in a shop and have zh-measure-omitted: 要三本 / 想三本 / 要三 in two, 要三本 / 要三个本 / 要三 in two (要五件衣服 with 想五件, 要五). zh-measure-omitted only with a number from 三 to 九 and only with 书 (never 四书, the Four Books), 衣服 or 裤子. Never with 一 or 两, a drink or a dish (要一咖啡 and 两咖啡 are heard in a cafe), never with 票 (三票 is «three votes»).",
     "我想很去中国 is wrong only straight before a verb: 我想，很多人… is another sentence.",
     "我想中国 means «скучаю по Китаю»: never a wrong option, and no exercise on it (a theme of this type has no pick_meaning).",
     "No wrong option on the negative: 我不是想吃饭 corrects someone, 我想不吃饭 and 我没想吃饭 have a meaning of their own. 不想 appears only inside right sentences and on the card.",
-    "当 is HSK 3: gloss it (dāng, «быть, работать кем-то»). No 要 for the future or for duty."
+    "当 is HSK 3: gloss it (dāng, «быть, работать кем-то»). No 要 for the future or for duty.",
+    "zh-object-before-verb only with 喝茶, 喝咖啡, 看书, 看电影, 玩这个游戏 or 买这个手机 (我很想这个手机买). Never with 学习汉语 (汉语学习 is a noun), never with 回家 (很想家 is «скучаю по дому»), never with a place (北京去), and never with a comma or with the object before 很想: 茶我很想喝 is right.",
+    "An order in a shop (slot order, with zh-measure-omitted) says which books or clothes are wanted, or gives the number a reason: 我要六本汉语书; 我家有四口人，我要四件衣服. Nobody orders just «six books» or «four garments»."
    ]
   },
   {
@@ -1197,7 +1218,7 @@
    },
    "cautions": [
     "和 also means \"with\": 我喝茶，和他喝咖啡 is right («пью чай, с ним пью кофе»). So zh-he-opens-sentence, and 和 straight after a comma, only before a clause with an adjective, 是 or an age, never before a verb of doing.",
-    "zh-he-joins-clauses with verbs of doing (我喝茶和他喝咖啡) only with no comma, with two different subjects and with nothing after the second clause.",
+    "zh-he-joins-clauses with verbs of doing (我喝茶和他喝咖啡) and with 在 (我在家和安娜在学校) only with no comma, with two different subjects and with nothing after the second clause. With 在 the two places are different.",
     "zh-he-joins-adjectives: the adjectives are the predicate and each has 很. 和 between two bare qualities used as names is right.",
     "In the main slot the options are whole sentences or second halves; the right one has a comma or a full stop, and 也 where the second quality is added. zh-he-joins-clauses and zh-he-opens-sentence look alike, so take only one of them in an exercise when there is another to take. In most sets one wrong option has the comma and 也 as well: 她很漂亮，___。 她也很高 / 也她很高 / 和她很高, or 也很高 / 很高也 / 和她很高. In three or four exercises with two different subjects the key has no 也: 我喝茶，他喝咖啡, wrong 我喝茶，也他喝咖啡 (zh-ye-first) and 我喝茶和他喝咖啡 (zh-he-joins-clauses). zh-ye-first always with the second subject straight after 也; never offer 也很高 with the subject dropped as wrong, nor 他也喝咖啡.",
     "In the slot nouns 都 stands in the sentence: without it 我也 followed by a pause could begin another sentence.",
@@ -1302,12 +1323,13 @@
    "cautions": [
     "Three safe sets. Set A: 这是一个很大的房间, wrong any two of 很大房间, 房间很大的, 很的大房间. Set B: 中国有很多很大的城市, wrong 多很大的城市 beside 很多很大城市 or 很多很的大城市. Set C, whole sentences: 很多学生喜欢很大的房间, wrong 多学生喜欢很大的房间 beside 很多学生喜欢很大房间.",
     "zh-duo-for-henduo only in sets B and C, never with 人 (多人 is right in writing), never after a number (十多个人) or before a verb (多喝水).",
-    "zh-adjective-after-noun only after 这是 or 那是 with a measure word, and with 的 at the end (这是一个房间很大的). Never after 有 and never with 很多: 中国有很多城市很大 is right.",
+    "zh-adjective-after-noun only after 这是 or 那是 with a measure word, and with 的 at the end (这是一个房间很大的). No comma or other pause before 很: 这是一个房间，很大的 is right in speech. Never after 有 (我有一个朋友很好的 is said in the south) and never with 很多: 中国有很多城市很大 is right.",
     "A missing 的 is wrong only after 很 or 非常 and only before a thing one can see or touch. Safe nouns: 房间, 手机, 苹果, 城市, 书, 衣服, 桌子, with 大, 小, 新, 贵, 漂亮. Never 朋友 with 好, never an abstract noun (问题, 关系, 时间). Never offer 新书, 大房间 or 漂亮衣服 as wrong.",
     "Never build a missing 的 on 很长时间, 很多 or 很少, which are right without it. Never offer 很多的 as wrong.",
     "With a noun that is not taken by 个 use its own measure word: 一本很新的书, 一件很漂亮的衣服, 一张很大的桌子.",
     "No colours after 是 (是黑的): the point is not in this theme. About 14 exercises of set A, 10 of sets B and C.",
-    "很多很大的城市 is the longest option beside 多很大的城市 and 很多很大城市. In at least half of the sets B and C let 很的大 stand, which is as long as the key: 很多很大的城市 / 多很大的城市 / 很多很的大城市; 很多学生喜欢很大的房间 / 多学生喜欢很大的房间 / 很多学生喜欢很的大房间. In set A 很大房间 stands beside 房间很大的 and beside 很的大房间 about equally often."
+    "很多很大的城市 is the longest option beside 多很大的城市 and 很多很大城市. In at least half of the sets B and C let 很的大 stand, which is as long as the key: 很多很大的城市 / 多很大的城市 / 很多很的大城市; 很多学生喜欢很大的房间 / 多学生喜欢很大的房间 / 很多学生喜欢很的大房间. In set A 很大房间 stands beside 房间很大的 and beside 很的大房间 about equally often.",
+    "A pick_reply of set C needs a remark that asks what people like or want: 学生喜欢什么房间？ 很多学生喜欢很大的房间。 你的朋友喜欢什么游戏？ 很多朋友喜欢很新的游戏。 Never a yes or no question that the reply passes by (你的朋友都玩游戏吗？ 是，很多朋友有很新的手机。)."
    ]
   },
   {
@@ -1330,10 +1352,10 @@
      "今天*不太*冷。 Jīntiān *bú tài* lěng. — Сегодня не очень холодно.",
      "我*有点儿*累。 Wǒ *yǒudiǎnr* lèi. — Я немного устал."
     ],
-    "trap": "«Немного» запоминают как 一点儿 и говорят 今天一点儿冷. Перед признаком нужно 有点儿: 今天有点儿冷."
+    "trap": "«Немного» запоминают как 一点儿 и говорят 今天一点儿冷. Перед признаком нужно 有点儿: 今天有点儿冷. А 一点儿 стоит перед предметом: 喝一点儿茶 (hē yìdiǎnr chá) — «выпить немного чаю»."
    },
    "notes": {
-    "tests": "Choosing 太…了, 不太 or 有点儿 before an adjective, one degree word at a time.",
+    "tests": "Choosing 太…了, 不太 or 有点儿 before an adjective, one degree word at a time, and 一点儿, not 有点儿, before a thing.",
     "mistakes": [
      {
       "tag": "zh-hen-bu",
@@ -1367,6 +1389,16 @@
       "wrong": "今天有点儿很冷。",
       "right": "今天有点儿冷。",
       "from_russian": "很 запоминают как часть любого прилагательного и оставляют рядом с другим словом степени."
+     },
+     {
+      "tag": "zh-youdianr-for-yidianr",
+      "family": "word-choice",
+      "owner": "zh-a1-degree",
+      "what_ru": "Ставит 有点儿 перед предметом вместо 一点儿.",
+      "what_en": "Uses 有点儿 before a thing instead of 一点儿.",
+      "wrong": "我有点儿累，我想喝有点儿茶。",
+      "right": "我有点儿累，我想喝一点儿茶。",
+      "from_russian": "«Немного» одно и в «немного устал», и в «немного чаю»."
      }
     ],
     "contrast": [
@@ -1395,7 +1427,8 @@
      "有点儿好吃 (said as a joke)",
      "有一点儿冷 / 有点儿冷",
      "不太很懂, 不太很好 (heard in speech)",
-     "并不非常冷, 不非常冷 (met in writing)"
+     "并不非常冷, 不非常冷 (met in writing)",
+     "杯子里有点儿水。 / 我有点儿问题。 (有 + 一点儿 + a thing: there is a little)"
     ]
    },
    "cautions": [
@@ -1406,7 +1439,8 @@
     "No wrong option differs only by 了: 太贵 is right, and 很贵了 can mean «уже дорого».",
     "Never set 太…了, 有点儿 and 不太 against one another: all three are right sentences, and a gap does not show the Russian. Which of them the sentence means may matter only in right sentences.",
     "zh-yidianr-for-youdianr always straight before the adjective, with no 有 before it and no 也 or 都 after it. Never 一点点.",
-    "很 must not be a sign of a wrong option. In three or four exercises plain 很 is the key: 今天___冷。 很 / 有点儿很 / 一点儿, or 很 / 太很 / 一点儿. Never offer 不太, 有点儿 or 太 there as a third option: they are right too. Leave 一点儿 out of about a third of the sets with 不太 or 有点儿 as the key: 不太 / 很不 / 有点儿很."
+    "很 must not be a sign of a wrong option. In three or four exercises plain 很 is the key: 今天___冷。 很 / 有点儿很 / 一点儿, or 很 / 太很 / 一点儿. Never offer 不太, 有点儿 or 太 there as a third option: they are right too. Leave 一点儿 out of about a third of the sets with 不太 or 有点儿 as the key: 不太 / 很不 / 有点儿很.",
+    "zh-youdianr-for-yidianr: three or four exercises, whole sentences only (pick_sentence, pick_reply), best with both words in one sentence, so that 一点儿 stands in the key and in every option: 我有点儿累，我想喝一点儿茶; wrong 我有点儿累，我想喝有点儿茶 and 我一点儿累，我想喝一点儿茶 (zh-yidianr-for-youdianr) or 我有点儿很累，我想喝一点儿茶 (zh-degree-doubled). Only after 喝 or 吃 and before a bare noun (茶, 咖啡, 水, 鱼): 有点儿热的茶 is right («чай, который немного горячий»), and 杯子里有点儿水 is right (有 + 一点儿). Never after 有 or 想 alone."
    ]
   },
   {
@@ -1657,6 +1691,16 @@
       "wrong": "A: 请坐！你喝不喝茶？ B: 是喝。",
       "right": "A: 请坐！你喝不喝茶？ B: 喝。",
       "from_russian": "В «да, пью» есть «да», и 是 ставят на его место."
+     },
+     {
+      "tag": "zh-shi-omitted",
+      "family": "be",
+      "owner": "zh-a0-shi",
+      "what_ru": "Повторяет само слово (学生不学生) и пропускает 是.",
+      "what_en": "Repeats the noun itself and leaves out 是.",
+      "wrong": "你学生不学生？",
+      "right": "你是不是学生？",
+      "from_russian": "В «Ты студент?» нет глагола, и повторяют само слово «студент»."
      }
     ],
     "contrast": [
@@ -1682,13 +1726,14 @@
    },
    "cautions": [
     "Never offer the 吗 question against the repeated one: both are right (你忙吗 / 你忙不忙, 你很忙吗).",
-    "Slot main: 很 needs an adjective or 喜欢 (你很喜欢不喜欢茶), so every gap of this slot repeats an adjective or 喜欢 (忙, 累, 冷, 贵, 大, 远); never 是不是 before it. Questions with 去不去, 喝不喝 and 有没有 are practised in the slot answer.",
+    "Slot main, two builds. (1) 很 needs an adjective or 喜欢 (你很喜欢不喜欢茶), so where zh-hen-in-a-not-a is offered the gap repeats an adjective or 喜欢 (忙, 累, 冷, 贵, 大, 远), never with 是不是 before it. (2) 是不是, exactly three exercises: 你是不是学生？ against 你是不是学生吗？ (zh-ma-with-a-not-a) and 你学生不学生？ (zh-shi-omitted), with a person and a bare word for who he is (学生, 老师, 医生); no 很 and no 的 there. One of the three is a dialogue in a whole-sentence kind that is answered 是: A: 你是不是学生？ B: 是。, with the same B in every option. Questions with 去不去, 喝不喝 and 有没有 are practised in the slot answer.",
     "Slot answer: the question repeats 去, 喝, 看, 有, 忙, 冷 and the like, never 是: 是 does answer 是不是. The wrong 是 or 我是 is the whole reply, with nothing after it. Never offer 是的, 对, 不, 没有, 不是 or a bare 忙 as a wrong reply. An adjective is answered with 很忙 or 不忙.",
     "Slot also: build the wrong option on 也, never on 都: 你们都去不去 is accepted by some. The right question has 吗. The verb is 去, 来, 喝, 看 or 有, or an adjective, never 是: 也是不是 is heard in speech (我们也是不是应该…).",
     "Never offer 你是去不去 or 你是忙不忙: with stress they are said when one insists on an answer.",
     "不 between the two halves is written bu, with no mark: qù bu qù. 没有 keeps its tone: yǒu méiyǒu.",
     "Slot main, two kinds of key, about half and half: 忙不忙 against 忙不忙吗 and 很忙不忙, and the question with 很 and 吗, 你很忙吗, against 你很忙不忙 and 你忙不忙吗 (你___？ with 很忙吗 / 很忙不忙 / 忙不忙吗; the Russian says «очень»). A right 忙不忙 never stands beside a right 很忙吗. So neither «the shortest» nor «the one without 吗» picks the key.",
-    "shi-plus-answer: only a «yes» to an offer or an invitation with a verb of doing (请坐！你喝不喝茶？ 我们去商店，你去不去？), always beside the bare 是: 喝 / 是喝 / 是. Never 是 before an adjective, 有 or 喜欢 (是忙, 是有 concede and are right), never 是不去, never a comma after 是. Three to five exercises."
+    "shi-plus-answer: only a «yes» to an offer or an invitation with a verb of doing (请坐！你喝不喝茶？ 我们去商店，你去不去？), always beside the bare 是: 喝 / 是喝 / 是. Never 是 before an adjective, 有 or 喜欢 (是忙, 是有 concede and are right), never 是不去, never a comma after 是. Three to five exercises.",
+    "Never 它 for a thing or a place just named (它大不大？ of a room, 它贵不贵？ of a computer): nobody says it. Repeat the noun or leave the subject out: 房间大不大？ 贵不贵？"
    ]
   },
   {
@@ -1825,11 +1870,11 @@
     "Never offer 能 and 可以 against each other. Every gap takes its wrong options from one slot, and the sentence itself settles which word is right.",
     "Slot main: a request with 我 to a person who can allow it (老师, 妈妈, 医生). The act is one where «will I?» is nonsense: ask a question, look at the phone, drink some water. Never 我会坐这儿吗, never 我会去 or 我会来, and never 你会…吗. 可以 first only straight before 我 and with no comma after it: never without 我 (可以坐这儿吗 is right), never 可以我来 or 可以我先…, and never before 我们, 他 or a name (可以他去吗 is heard for «is it all right if he goes»).",
     "Slot skill: always negative, and the next clause says that it was never learned: 我想学. Safe skills: 游泳, 跳舞, 踢足球, 打篮球, 做中国菜. Never a language or writing (不能说汉语 passes for a low level) and never 开车: without a licence 不能 is right. No sign of illness, water, a place or a day in the sentence: a swimmer who may not swim today takes 不能.",
-    "Slot able: 不会 + verb is right for «will not», today, now and tomorrow, so 会 is wrong only about the past. Every sentence of this slot is about 我 or 我们 yesterday: 昨天 or 昨天晚上, a circumstance as a state (我在医院, 我很忙, 我很累, 我没有钱), then 不能 + 去, 来, 买, 看 or 吃 with its object, which nobody has to learn. Never about another person (他昨天很忙，不会去 is right as a guess), never 现在, 今天 or 明天, and never a question. Never offer 没能, 没 or 不可以 as wrong. No 了.",
+    "Slot able: 不会 + verb is right for «will not», today, now and tomorrow, so 会 is wrong only about the past. Every sentence of this slot is about 我 or 我们 yesterday: 昨天 or 昨天晚上, a circumstance as a state (我在医院, 我很忙, 我很累, 我没有钱), then 不能 + 去, 来, 买 or 看, which nobody has to learn. Never 不能吃饭: it is heard as «мне нельзя есть». Never about another person (他昨天很忙，不会去 is right as a guess), never 现在, 今天 or 明天, and never a question. Never offer 没能, 没 or 不可以 as wrong. No 了.",
     "Never offer 能不, 会不 or 可以不 before a verb: 我可以不去 is right with another meaning. 不是会 and 不是能 are said when one corrects somebody: keep the sentence neutral, with no 是 clause after it.",
     "In a gap show 不 with its spoken tone: bú huì, bù néng.",
     "keyi-for-hui: only in pick_sentence, where the Russian cue says «не умею»: 我不会游泳，我想学 / 我不能游泳，我想学 / 我不可以游泳，我想学. Never in a gap: without the Russian 不可以 reads as «мне не разрешают». Here 不能 and 不可以 stand together because both are wrong. Three or four exercises.",
-    "Deal the slots so that no word is always right: about 10 exercises of the slot skill (the key 会), 7 of main (可以) and 7 of able (能). 不会 and 不能 stand against each other in both slots, and only the sentence says which is right."
+    "Deal the slots so that no word is always right: about 10 exercises with 会 as the key, 7 with 可以 and 7 with 能. A misspelt twin must not tell the key (没会 beside 不会, 不是能 beside 不能, 可以我 beside 我可以): in five or six exercises of the whole-sentence kinds, which may mix the slots, the sentence holds two of the words. 会 + 能: 我不会游泳，我想学。昨天我很忙，不能去。, wrong 我不能游泳，… (zh-neng-for-hui) and …不会去。 (zh-hui-for-neng), three or four. 会 + 可以: 我不会做中国菜。我可以看吗？, wrong …我会看吗？ and …可以我看吗？, two. No set of three options stands in more than three gaps."
    ]
   },
   {
@@ -1952,7 +1997,7 @@
     "Slot main: only the name of a language (汉语, 英语, 俄语), never 汉字 or 字: 认识汉字 is right. Never offer 能说, 懂 or 说 as wrong.",
     "Slot fact: a negative statement about now; after the gap stands a clause with 在哪儿, 叫什么, 多大 or 喜欢什么. Never 是谁: 我不认识他是谁 is heard. No 什么时候 yet. Never a bare 他 or a name: 不认识他 is right. Never offer 不知道 against 没知道 in a sentence about the past.",
     "Thin theme: change the person, the language and the fact, not only the name. 24 exercises, no more, before new mistakes are found.",
-    "In four or five exercises of pick_sentence the sentence holds two of the three verbs, and each wrong option spoils one of them: 这个学生会汉语，我不知道他叫什么 / 这个学生知道汉语，我不知道他叫什么 / 这个学生会汉语，我不认识他叫什么. Then 会 stands in a wrong option too, and no verb alone gives the key. The slot main alone, with 会 against 知道 and 认识, has at most eight exercises."
+    "In about eight exercises of the whole-sentence kinds, which may mix the slots, the sentence holds two of the three verbs, and each wrong option spoils one of them. 会 + 知道: 这个学生会汉语，我不知道他叫什么 / 这个学生知道汉语，我不知道他叫什么 / 这个学生会汉语，我不认识他叫什么. 认识 + 知道: 我认识李明，我们是好朋友。我不知道他多大。 认识 + 会: 我认识他，我们是好朋友。他会俄语。 Then 会 stands in a wrong option too, and no verb alone gives the key. The slot main alone, with 会 against 知道 and 认识, has at most five exercises, and no set of three options stands in more than three gaps."
    ]
   },
   {
@@ -2084,8 +2129,8 @@
     "Wrong for every speaker, as one neutral sentence with no comma: the time after the object or place (我去学校明天), the time between the verb and its place or object (我去明天学校), 什么时候 last in a question with 能 or 可以 (你能来我家什么时候), 不 straight before 明天 or a weekday in a plain statement (我不明天去学校), 不 between the verb and the place (去不学校). Nothing else is a wrong order here.",
     "Never offer as wrong: the time before the subject, 什么时候 before the subject, a place or object moved to the very front, 是 or 不是 before the time. Never offer 你什么时候能来 against 你能什么时候来.",
     "time-after-verb: only with 去, 来 or 回 + place, or 学习 + 汉语, and with 明天 or a weekday. Never where the time can describe the noun: 看明天电影, 买明天票, 吃早饭, 去晚上学校 read as «tomorrow's film», «breakfast», «evening school».",
-    "when-last: a question with no comma that has 能 or 可以 (你能来我家什么时候, 我可以去你家什么时候). Without them the end is not safe: 你去北京什么时候 passes in speech for 你去北京是什么时候, and 你的生日什么时候 is right. Never 是 before 什么时候. Four to six exercises.",
-    "ma-with-q-word: 吗 only in a direct question. 你知道他什么时候来吗 is right. Never with 想: 你想什么时候去吗 can mean «some time».",
+    "when-last: a question with no comma that has 能 or 可以, with a place (你能来我家什么时候, 我可以去你家什么时候) or with 来 alone (你可以来什么时候). Without 能 or 可以 the end is not safe: 你去北京什么时候 passes in speech for 你去北京是什么时候, and 你的生日什么时候 is right. Never 是 before 什么时候. Four to six exercises.",
+    "ma-with-q-word: 吗 only in a direct question. 你知道他什么时候来吗 is right. Never with 想: 你想什么时候去吗 can mean «some time». So that 吗 is not wrong every time it is offered, one to three exercises of the slot main are yes/no questions with 吗 at the end of all three options: 你明天去北京吗？ / 你去明天北京吗？ / 你明天去在北京吗？",
     "Slot no: a plain statement about 我 or a named person, with 明天 or a weekday and a verb with a place after it, so that 不 after the verb falls before the place. Never a question (为什么不明天去 is right, 你明天去不学校 is close to a regional question), never a second clause that names another day, and never 不 before 现在, 早上 or 晚上 (我不晚上喝咖啡 is said). Never end a sentence on 不. A gap here covers 明天 + 不 + 去, not 不 alone.",
     "Words of time: 今天, 明天, 现在, 早上, 晚上, a weekday with a gloss. No hours or dates yet, and nothing past that would need 了. time-last: 明天, a weekday, 早上 or 晚上 at the end, after a place or an object. Never 现在 or 今天 at the end, and never the time after an adjective: 我很忙现在 and 我不去了今天 are heard as afterthoughts with no pause.",
     "zai-after-qu: after 去 or 回 + a named place, at the end of the sentence, always beside time-last or time-after-verb: 我___。 with 明天去学校 / 明天去在学校 / 去学校明天. Use it in about half of the exercises of the slot main that have 去 or 回, so that «the one that begins with the time» does not pick the key every time."
@@ -2227,7 +2272,8 @@
     "In slot question the asked thing is the hour now. 多少时间 is right for «how much time» (你有多少时间?): never write a sentence with 有.",
     "一刻 and 差 may stand once with a gloss and are never tested.",
     "ban-first: now with the coming hour (半八点), now with the right one (半七点), for 7:30: 七点半 / 八点半 / 半八点 and 七点半 / 八点半 / 半七点. So the hour that stands in one option only is now the key's, now a wrong one. The explanation of 半七点 speaks of the place of 半 alone.",
-    "Ask with 几点 in the slot evening too, in three or four exercises: 你想晚上几点回家？ / 你想几点晚上回家？ / 你想回家晚上几点？ There every option holds 几点 and all are equally long. 小时 is never an option of such a question. 现在几点, with its two wrong options, stands in three or four exercises."
+    "Ask with 几点 in the slot evening too, in three or four exercises: 你想晚上几点回家？ / 你想几点晚上回家？ / 你想回家晚上几点？ There every option holds 几点 and all are equally long. 小时 is never an option of such a question. 现在几点, with its two wrong options, stands in three or four exercises.",
+    "So that 吗 is not wrong every time it is offered, one or two exercises of the slot evening are yes/no questions about an hour, with 吗 at the end of all three options: 爸爸晚上七点回家吗？ / 爸爸七点晚上回家吗？ / 爸爸晚上七小时回家吗？"
    ]
   },
   {
@@ -2346,7 +2392,7 @@
     "Dates must be true: 8 February 2026 and 3 May 2026 are Sundays. With a weekday, use a date of 2026 that you have checked.",
     "xingqi-qi: only 星期七, never 礼拜七 or 周七. The Russian or the date must make the day Sunday. In a gap it stands with another mistake of the slot only when the gap holds the date and the weekday together. So the gap with 星期七 holds, for example, 二月八号，星期天: month and day of one character each, because an option of a gap has at most 8 characters with the comma. For the same reason 第 does not stand in a gap together with the weekday.",
     "liang-in-number: only the month, 两月 for 二月 or 十两月 for 十二月, together with a day after it. Never 两个月, which is right for «two months», and never 两号.",
-    "ordinal-day: 第 before the number of the day with 号. Never 第二天 or 第八天, which are right with another meaning.",
+    "ordinal-day: 第 before the number of the day with 号. Never 第二天 or 第八天, which are right with another meaning. So that 第 is not wrong every time it is offered, in one or two exercises with whole sentences all three options hold a 第二个 that is right, before a noun that takes 个 beyond doubt (not 比赛, whose usual measure word is 场): 我们七月十二号玩第二个游戏 / 我们七月第十二号玩第二个游戏 / 我们十二号七月玩第二个游戏.",
     "place-reversed: country and city with no comma between them, after 在 in a sentence like 他家在…. The slot place has three to five exercises, and each offers both its mistakes. Safe pairs: 中国北京, 中国上海, 俄罗斯莫斯科.",
     "A year stands in figures in the characters and is read digit by digit in the pinyin: 2026年, èr líng èr liù nián. The reading of the year is not tested.",
     "Never oppose a sentence with 是 to one without it.",
@@ -2491,10 +2537,10 @@
     "sui-for-nian: only before 时间 (两岁时间). Never with a person, an animal or a thing that has an age, and never in a count of months: 两岁有二十四个月 can be said of a child's age.",
     "Slot last: 上个年, 下个年, 上个天, 下个天 are safe, but never of the New Year holiday; 上年, 下年, 上月, 下月 are right and never options. 去月, 去星期, 明月 and 明星期 are safe as wrong options.",
     "With one time word in the sentence the slot last still gives a pair: 我明年去北京 takes 下个年 and the time at the end; 我下个月去北京 takes 明月 and the time at the end.",
-    "Where a length of time stands in a sentence is not taught: no «I studied for three years». Safe frames: 两年有…, 三个月有九十天, 我们有两年时间. 一个星期有七天 and 我有三天时间 are good Chinese but have no second wrong option.",
+    "Where a length of time stands in a sentence is not taught: no «I studied for three years». Safe frames: 两年有二十四个月, 三个月有九十天, 九十天是三个月 (wrong: 九十个天是三个月, 九十天是三月), 我们有两年时间. At most four exercises are such sums, and no two of them have the same numbers in the same order. 一个星期有七天 and 我有三天时间 are good Chinese but have no second wrong option.",
     "A past time only with a state (很忙, 十八岁, 在北京): a past action would need 了, which comes later.",
     "time-last: only after 去, 来 or 回 with a place (我去北京明年, 我去北京下个月). Never after an adjective or an age: 我很忙去年 is heard as an afterthought.",
-    "nian-for-sui: an age last year or next year, from 12 to 19 or a round ten, always beside shangge-nian: 我___。 with 去年十八岁 / 去年十八年 / 上个年十八岁. Three exercises, about as many as those where 两岁时间 is wrong, so that 岁 is now right, now wrong."
+    "nian-for-sui: an age last year or next year, from 12 to 19 or a round ten, always beside shangge-nian: 我___。 with 去年十八岁 / 去年十八年 / 上个年十八岁. The age needs a reason: a reply that corrects a guess (你女儿十二岁吗？ 不是，她去年十二岁。), or the age somebody will reach next year (她明年十八岁). Never an age of last year straight after a remark on something else. Three exercises, about as many as those where 两岁时间 is wrong, so that 岁 is now right, now wrong."
    ]
   },
   {
@@ -2604,8 +2650,8 @@
     "Wrong for every speaker, as one neutral sentence about one occasion, with no comma: 在 + place after the object (我明天学习汉语在家), 在 + place between the verb and its object (学习在家汉语), the bare place after the object (学习汉语家), the time after the object.",
     "Never offer as wrong: the place or the time before the subject, the place before the time, the bare place before the verb. 我家学习汉语 is right for «my family studies Chinese», and 她医院工作 is met in clipped speech.",
     "Build the word order only on a verb with an object: 学习汉语, 看书, 看电影, 喝咖啡, 买东西. 工作在北京, 学习在北京, 生活在上海 are written in titles and slogans; 住, 坐, 站, 放, 写 and 睡 take the place after them (写在书上 is right, and 写汉字在… passes).",
-    "place-last: the sentence speaks of one occasion (明天, a weekday) or has 想, 能 or 可以; about a habit 我看书在家 passes in speech. The sentence has one clause and no contrast: 吃饭在家,睡觉在公司 is said.",
-    "place-bare-last: the object and the place must not join into one name. Never 学习汉语学校, 喝咖啡馆, 看书店, 吃中国饭馆. Safe: 看书家, 学习汉语家, 买东西这儿, 看电影这儿.",
+    "place-last: the sentence speaks of one occasion (明天, a weekday) or has 想, 能 or 可以; about a habit 我看书在家 passes in speech. The sentence has one clause and no contrast: 吃饭在家,睡觉在公司 is said. 我想当经理在北京 is safe too.",
+    "place-bare-last: the object and the place must not join into one name. Never 学习汉语学校, 喝咖啡馆, 看书店, 吃中国饭馆, and no 家 after 看电影 or 玩游戏: 电影家, 游戏家 read as the name of a profession. Safe: 看书家, 学习汉语家, 买东西这儿, 看电影这儿, 看书这儿, 买茶这儿, 喝茶这儿.",
     "place-after-verb: never put 的 after the place: 看在学校的书 is another right phrase.",
     "«Where» goes the same way, with 想 and an object: 你想在哪儿学习汉语? against 你想学习汉语在哪儿? and 你想学习在哪儿汉语? Without 想, 你学习汉语在哪儿 passes in speech.",
     "time-last: only 明天, a weekday, 早上 or 晚上 at the end, never 现在 or 今天, which are heard there as afterthoughts.",
@@ -2744,7 +2790,8 @@
     "坐车 and 开车 are never opposed, unless the sentence says who drives.",
     "he-joins-clauses: 和 only between 去 + place and what is done there (去商店和买东西), in a plain statement. Never after 喜欢 or 想: 我喜欢去商店和买东西 is right as a list. Never offer 为 or 为了 as wrong: 我来北京为看病 is met in writing and 我去商店是为了买东西 is right.",
     "zai-transport: 在 straight before the transport and 去 after it. Never 在地铁上, which is right for «in the metro».",
-    "zai-after-qu: in about half of the exercises of the slot main, always beside means-after-qu or zai-transport: 坐地铁去学校 / 坐地铁去在学校 / 在地铁去学校. The place ends the sentence. In whole sentences it may also stand beside place-after-purpose (我去在商店买东西). In the slot main let 骑自行车 be right in three or four exercises (骑自行车去公司 / 在自行车去公司 / 骑自行车去在公司), not 坐 every time."
+    "zai-after-qu: in about half of the exercises of the slot main, always beside means-after-qu or zai-transport: 坐地铁去学校 / 坐地铁去在学校 / 在地铁去学校. The place ends the sentence. In whole sentences it may also stand beside place-after-purpose (我去在商店买东西). In the slot main let 骑自行车 be right in three or four exercises (骑自行车去公司 / 在自行车去公司 / 骑自行车去在公司), not 坐 every time.",
+    "A reply never explains an absence with a plain 去: after 你妈妈在家吗？ a speaker says 不在，她去商店了, and 了 is a later theme. Ask about the trip itself (你妈妈今天去商店吗？ 去，她坐地铁去商店。) or let the plan lie ahead (你们晚上在家吗？ 不在，我们去朋友家看直播。)."
    ]
   },
   {
@@ -2837,6 +2884,17 @@
       "wrong": "你怎么去在学校？",
       "right": "你怎么去学校？",
       "from_russian": "В «как ты едешь в школу» есть предлог «в», а 在 уже выучено как «в»."
+     },
+     {
+      "tag": "zh-zenmeyang-before-noun",
+      "family": "word-order",
+      "owner": "zh-a1-zenme",
+      "slot": "opinion",
+      "what_ru": "Ставит 怎么样 перед существительным, как «какая».",
+      "what_en": "Puts 怎么样 before the noun, like the Russian \"what kind of\".",
+      "wrong": "今天怎么样天气？",
+      "right": "今天天气怎么样？",
+      "from_russian": "«Какая сегодня погода?»: в русском «какая» стоит перед словом «погода»."
      }
     ],
     "contrast": [
@@ -2866,9 +2924,10 @@
     "Slot main: every sentence has a verb with a place or an object after it (去学校, 做这个菜, 写你的名字), so that the end and the place after the verb are two different places.",
     "zenme-after-verb: never before a noun that 怎么 can describe with 个 (怎么个学校).",
     "zenme-for-zenmeyang: 怎么 ends the sentence, with no 了 after it. Prefer 天气, 这个菜, 这本书, 你的新工作. Never a person or his health: 他怎么? is heard as the start of «what is wrong with him».",
-    "shenme-for-zenmeyang: 什么 stands last, after the noun, and the Russian or the answer (很好, 不太好) asks for a quality. Use 今天天气, 北京的天气, 他的汉语, 你的新工作. Never 是什么, and never a noun with 这 or 那: 这什么? is said for «what is this», and 这个菜什么? comes close to it.",
+    "shenme-for-zenmeyang: 什么 stands last, after the noun, and the Russian or the answer (很好, 不太好) asks for a quality. Use 今天天气, 北京的天气, 他的汉语. Never 你的新工作: 你的新工作什么？ can be heard as «what is your new job?». Never 是什么, and never a noun with 这 or 那: 这什么? is said for «what is this», and 这个菜什么? comes close to it.",
     "ma-with-q-word: in the slot opinion always beside 怎么 or 什么: 怎么样 / 怎么样吗 / 怎么, in about half of its exercises. In whole sentences also 你怎么去学校吗, beside zenme-last or zenme-after-verb. Only in a direct question: 你知道天气怎么样吗 is right.",
-    "zai-after-qu: only with 去 + a named place that ends the question, always beside zenme-last or zenme-after-verb: 你___？ with 怎么去学校 / 怎么去在学校 / 去学校怎么. Three to five exercises."
+    "zai-after-qu: only with 去 + a named place that ends the question, always beside zenme-last or zenme-after-verb: 你___？ with 怎么去学校 / 怎么去在学校 / 去学校怎么. Three to five exercises.",
+    "zenmeyang-before-noun: only 怎么样 straight before 天气 at the end of the question, with no 的 and no comma: 今天怎么样天气, 上海怎么样天气. With 的 (怎么样的天气) it is right. The gap holds both words, or the options are whole sentences, and the place has no 的 (上海天气怎么样): 今天___？ with 天气怎么样 / 怎么样天气 / 天气怎么样吗, or 天气怎么样 / 怎么样天气 / 天气怎么. In three or four exercises, so that 怎么样 alone does not give the key."
    ]
   },
   {
@@ -3234,6 +3293,17 @@
       "wrong": "我很累，我们去家吧！",
       "right": "我很累，我们回家吧！",
       "from_russian": "По-русски «пойдём» годится и для «в парк», и для «домой», а 去 выучено как «идти»."
+     },
+     {
+      "tag": "zh-q-word-first",
+      "family": "word-order",
+      "owner": "zh-a0-shenme-shei",
+      "slot": "question",
+      "what_ru": "Переносит вопросительное слово в начало.",
+      "what_en": "Moves the question word to the front.",
+      "wrong": "什么你姓？",
+      "right": "你姓什么？",
+      "from_russian": "Русский вопрос начинается с вопросительного слова: «Где он?», «Как тебя зовут?»"
      }
     ],
     "contrast": [
@@ -3274,7 +3344,8 @@
     "zh-time-after-verb: only 去, 来 or 回 + time + place (去明天公园, 回晚上家). Never with 看, 吃 or 买: 看明天电影 can be read as tomorrow's film. zh-zai-after-qu: only 去在 or 来在 + place. The time or the place at the very end before 吧 is never a wrong option.",
     "The question slot asks for a plain fact: 你叫什么名字, 现在几点, 这是谁, 他在哪儿. Never 去哪儿 or 吃什么 with 吧, and never 呢 as a wrong option.",
     "Never offer the verb before the person as wrong: 看我们电影吧 and 去我们公园吧 are right sentences (our film, our park).",
-    "zh-qu-jia: only the bare 去家 for going to one's own home. Never 去我家, 去你家, 去他家 or 去家里, which are right."
+    "zh-qu-jia: only the bare 去家 for going to one's own home. Never 去我家, 去你家, 去他家 or 去家里, which are right.",
+    "zh-q-word-first: in three of the five exercises of the slot question, beside 吧 or 吗, so that the key is not the only option with no particle: 你姓什么 / 你姓什么吧 / 什么你姓; 他在哪儿 / 他在哪儿吧 / 哪儿他在; 你叫什么 / 你叫什么吗 / 什么你叫. Only these three questions, with no comma and no 呀. Never 谁他是 or 几点现在, which come close to what is said (谁呀他是？ 几点了现在？), and never 什么 + noun first (什么名字你叫)."
    ]
   },
   {

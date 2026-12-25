@@ -1,0 +1,4541 @@
+{
+ "exercises": [
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 我的学校在北京。 B: 北京有___学校？",
+   "reading": "A: Wǒ de xuéxiào zài Běijīng. B: Běijīng yǒu ___ xuéxiào?",
+   "full": "A: 我的学校在北京。 B: 北京有多少学校？",
+   "full_reading": "A: Wǒ de xuéxiào zài Běijīng. B: Běijīng yǒu duōshao xuéxiào?",
+   "options": [
+    {
+     "text": "几个",
+     "reading": "jǐ ge",
+     "right": false,
+     "tag": "zh-ji-for-large",
+     "ru": "几 спрашивает о небольшом числе, примерно до десяти. Школ в Пекине гораздо больше.",
+     "en": "几 asks about a small number, up to about ten. Beijing has far more schools than that."
+    },
+    {
+     "text": "多少",
+     "reading": "duōshao",
+     "right": true,
+     "tag": null,
+     "ru": "Пекин огромный, школ там много. Для больших чисел — 多少.",
+     "en": "Beijing is huge and has many schools. For large numbers use 多少."
+    },
+    {
+     "text": "多",
+     "reading": "duō",
+     "right": false,
+     "tag": "zh-duo-for-duoshao",
+     "ru": "Одно 多 не значит «сколько». Вопросительное слово целиком — 多少.",
+     "en": "多 alone does not mean \"how many\". The whole question word is 多少."
+    }
+   ],
+   "translation_ru": "— Моя школа в Пекине. — Сколько в Пекине школ?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "A: 中国的学校很大。 B: ___？",
+   "reading": "A: Zhōngguó de xuéxiào hěn dà. B: ___?",
+   "full": "A: 中国的学校很大。 B: 中国有多少学校？",
+   "full_reading": "A: Zhōngguó de xuéxiào hěn dà. B: Zhōngguó yǒu duōshao xuéxiào?",
+   "options": [
+    {
+     "text": "中国有几个学校",
+     "reading": "Zhōngguó yǒu jǐ ge xuéxiào",
+     "right": false,
+     "tag": "zh-ji-for-large",
+     "ru": "Порядок верный, но 几 — для небольших чисел, а школ в Китае много.",
+     "en": "The order is right, but 几 is for small numbers, and China has many schools."
+    },
+    {
+     "text": "多少学校中国有",
+     "reading": "Duōshao xuéxiào Zhōngguó yǒu",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "多少 выбрано верно, но место не то: сначала 中国有, потом вопрос.",
+     "en": "多少 is the right choice, but in the wrong place: first 中国有, then the question."
+    },
+    {
+     "text": "中国有多少学校",
+     "reading": "Zhōngguó yǒu duōshao xuéxiào",
+     "right": true,
+     "tag": null,
+     "ru": "Вся страна — это большое число, и 多少学校 стоит после 有.",
+     "en": "A whole country means a large number, and 多少学校 stands after 有."
+    }
+   ],
+   "translation_ru": "— Школы в Китае большие. — Сколько в Китае школ?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Сколько у тебя дома комнат?»",
+   "full": "你家有几个房间？",
+   "full_reading": "Nǐ jiā yǒu jǐ ge fángjiān?",
+   "options": [
+    {
+     "text": "你家有几个房间？",
+     "reading": "Nǐ jiā yǒu jǐ ge fángjiān?",
+     "right": true,
+     "tag": null,
+     "ru": "Дома комнат немного, поэтому 几, а комнаты считают через 个.",
+     "en": "A home has only a few rooms, so 几, and rooms are counted with 个."
+    },
+    {
+     "text": "几个房间你家有？",
+     "reading": "Jǐ ge fángjiān nǐ jiā yǒu?",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "По-китайски сначала говорят, где: 你家有, и только потом 几个房间.",
+     "en": "Chinese first says where: 你家有, and only then 几个房间."
+    },
+    {
+     "text": "你家有几房间？",
+     "reading": "Nǐ jiā yǒu jǐ fángjiān?",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "Сразу после 几 стоит 房间, а между ними нужно 个.",
+     "en": "房间 comes straight after 几, but 个 has to stand between them."
+    }
+   ],
+   "translation_ru": "Сколько у тебя дома комнат?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": true,
+   "sentence": "这是我的猫！",
+   "reading": "Zhè shì wǒ de māo!",
+   "full": "很漂亮！你的猫几岁？",
+   "full_reading": "Hěn piàoliang! Nǐ de māo jǐ suì?",
+   "options": [
+    {
+     "text": "很漂亮！你的猫多大岁？",
+     "reading": "Hěn piàoliang! Nǐ de māo duō dà suì?",
+     "right": false,
+     "tag": "zh-duoda-with-sui",
+     "ru": "岁 соединяют с 几, а 多大 стоит само по себе.",
+     "en": "岁 joins 几, while 多大 stands on its own."
+    },
+    {
+     "text": "很漂亮！你的猫几年？",
+     "reading": "Hěn piàoliang! Nǐ de māo jǐ nián?",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "Возраст кошки, как и человека, считают словом 岁, а не 年.",
+     "en": "The age of a cat, like that of a person, is counted with 岁, not 年."
+    },
+    {
+     "text": "很漂亮！你的猫几岁？",
+     "reading": "Hěn piàoliang! Nǐ de māo jǐ suì?",
+     "right": true,
+     "tag": null,
+     "ru": "Кошке обычно немного лет, и 几岁 здесь подходит.",
+     "en": "A cat is usually only a few years old, so 几岁 fits."
+    }
+   ],
+   "translation_ru": "— Это моя кошка! — Красивая! Сколько лет твоей кошке?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "北京很大。",
+   "reading": "Běijīng hěn dà.",
+   "full": "北京有多少人？",
+   "full_reading": "Běijīng yǒu duōshao rén?",
+   "options": [
+    {
+     "text": "北京有几个人？",
+     "reading": "Běijīng yǒu jǐ ge rén?",
+     "right": false,
+     "tag": "zh-ji-for-large",
+     "ru": "几个人 — это примерно до десяти человек. Для Пекина так не спросишь.",
+     "en": "几个人 is up to about ten people. You cannot ask that about Beijing."
+    },
+    {
+     "text": "北京有多少人？",
+     "reading": "Běijīng yǒu duōshao rén?",
+     "right": true,
+     "tag": null,
+     "ru": "В большом городе людей очень много, поэтому 多少人.",
+     "en": "A big city has a great many people, so it is 多少人."
+    },
+    {
+     "text": "多少人北京有？",
+     "reading": "Duōshao rén Běijīng yǒu?",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "По-русски вопрос начинается со «сколько», а здесь первым идёт 北京.",
+     "en": "The Russian question begins with \"how many\", but here 北京 comes first."
+    }
+   ],
+   "translation_ru": "— Пекин большой. — Сколько в Пекине людей?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "A: 我们的经理都很忙。 B: ___？",
+   "reading": "A: Wǒmen de jīnglǐ dōu hěn máng. B: ___?",
+   "full": "A: 我们的经理都很忙。 B: 你们有几个经理？",
+   "full_reading": "A: Wǒmen de jīnglǐ dōu hěn máng. B: Nǐmen yǒu jǐ ge jīnglǐ?",
+   "options": [
+    {
+     "text": "你们有几个经理",
+     "reading": "Nǐmen yǒu jǐ ge jīnglǐ",
+     "right": true,
+     "tag": null,
+     "ru": "Менеджеров обычно немного: 几, затем счётное слово 个.",
+     "en": "There are usually only a few managers: 几, then the measure word 个."
+    },
+    {
+     "text": "你们有几经理",
+     "reading": "Nǐmen yǒu jǐ jīnglǐ",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "Людей по профессии считают через 个, и после 几 его пропускать нельзя.",
+     "en": "People with a job are counted with 个, and you cannot skip it after 几."
+    },
+    {
+     "text": "几个经理你们有",
+     "reading": "Jǐ ge jīnglǐ nǐmen yǒu",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "Начни с 你们有, как в ответе 我们有…, а 几个经理 поставь в конец.",
+     "en": "Begin with 你们有, as in the answer 我们有…, and put 几个经理 at the end."
+    }
+   ],
+   "translation_ru": "— Наши менеджеры все заняты. — Сколько у вас менеджеров?",
+   "gloss": "经理 jīnglǐ — менеджер, управляющий"
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "A: 我喜欢那个玩家。 B: 他___？",
+   "reading": "A: Wǒ xǐhuan nàge wánjiā. B: Tā ___?",
+   "full": "A: 我喜欢那个玩家。 B: 他多大？",
+   "full_reading": "A: Wǒ xǐhuan nàge wánjiā. B: Tā duō dà?",
+   "options": [
+    {
+     "text": "多大",
+     "reading": "duō dà",
+     "right": true,
+     "tag": null,
+     "ru": "Возраст взрослого игрока узнают словом 多大.",
+     "en": "To learn the age of an adult player, use 多大."
+    },
+    {
+     "text": "几个岁",
+     "reading": "jǐ ge suì",
+     "right": false,
+     "tag": "zh-ge-before-sui",
+     "ru": "岁 само стоит на месте счётного слова, и 个 перед ним не ставят.",
+     "en": "岁 itself takes the place of the measure word, so 个 does not go before it."
+    },
+    {
+     "text": "多大岁",
+     "reading": "duō dà suì",
+     "right": false,
+     "tag": "zh-duoda-with-sui",
+     "ru": "Смешались два вопроса: 几岁 и 多大. К 多大 слово 岁 не добавляют.",
+     "en": "Two questions are mixed: 几岁 and 多大. 岁 is not added to 多大."
+    }
+   ],
+   "translation_ru": "— Мне нравится тот игрок. — Сколько ему лет?",
+   "gloss": "玩家 wánjiā — игрок, геймер"
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "A: 中国的医生都很忙。 B: ___？",
+   "reading": "A: Zhōngguó de yīshēng dōu hěn máng. B: ___?",
+   "full": "A: 中国的医生都很忙。 B: 中国有多少医生？",
+   "full_reading": "A: Zhōngguó de yīshēng dōu hěn máng. B: Zhōngguó yǒu duōshao yīshēng?",
+   "options": [
+    {
+     "text": "多少医生中国有",
+     "reading": "Duōshao yīshēng Zhōngguó yǒu",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "С 多少医生 начинается русский вопрос. Китайский начинается с места: 中国有.",
+     "en": "The Russian question begins with \"how many doctors\". The Chinese one begins with the place: 中国有."
+    },
+    {
+     "text": "中国有几个医生",
+     "reading": "Zhōngguó yǒu jǐ ge yīshēng",
+     "right": false,
+     "tag": "zh-ji-for-large",
+     "ru": "几个医生 годится для маленькой клиники, а здесь речь обо всём Китае.",
+     "en": "几个医生 suits a small clinic, but this is about all of China."
+    },
+    {
+     "text": "中国有多少医生",
+     "reading": "Zhōngguó yǒu duōshao yīshēng",
+     "right": true,
+     "tag": null,
+     "ru": "Врачей на всю страну много, поэтому 多少, и стоит оно после 有.",
+     "en": "A whole country has a lot of doctors, so it is 多少, and it stands after 有."
+    }
+   ],
+   "translation_ru": "— Врачи в Китае все заняты. — Сколько в Китае врачей?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "A: 我喜欢看书。 B: 你有___中国书？",
+   "reading": "A: Wǒ xǐhuan kàn shū. B: Nǐ yǒu ___ Zhōngguó shū?",
+   "full": "A: 我喜欢看书。 B: 你有几本中国书？",
+   "full_reading": "A: Wǒ xǐhuan kàn shū. B: Nǐ yǒu jǐ běn Zhōngguó shū?",
+   "options": [
+    {
+     "text": "几",
+     "reading": "jǐ",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "После 几 нужно счётное слово, а для книг это 本.",
+     "en": "几 needs a measure word after it, and for books it is 本."
+    },
+    {
+     "text": "几本",
+     "reading": "jǐ běn",
+     "right": true,
+     "tag": null,
+     "ru": "Ждёшь небольшое число — 几, а книги считают словом 本.",
+     "en": "You expect a small number, so 几, and books are counted with 本."
+    },
+    {
+     "text": "多",
+     "reading": "duō",
+     "right": false,
+     "tag": "zh-duo-for-duoshao",
+     "ru": "多 само по себе не спрашивает «сколько». Здесь подойдёт 几本.",
+     "en": "多 by itself does not ask \"how many\". Here you can use 几本."
+    }
+   ],
+   "translation_ru": "— Я люблю читать. — Сколько у тебя китайских книг?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "我有中国队友。",
+   "reading": "Wǒ yǒu Zhōngguó duìyǒu.",
+   "full": "你有几个中国队友？",
+   "full_reading": "Nǐ yǒu jǐ ge Zhōngguó duìyǒu?",
+   "options": [
+    {
+     "text": "你有几中国队友？",
+     "reading": "Nǐ yǒu jǐ Zhōngguó duìyǒu?",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "Слово 中国 счётного слова не заменяет: 几个中国队友.",
+     "en": "The word 中国 does not replace the measure word: 几个中国队友."
+    },
+    {
+     "text": "你有几个中国队友？",
+     "reading": "Nǐ yǒu jǐ ge Zhōngguó duìyǒu?",
+     "right": true,
+     "tag": null,
+     "ru": "Команда маленькая: 几. Счётное слово 个 стоит перед 中国队友.",
+     "en": "A team is small: 几. The measure word 个 stands before 中国队友."
+    },
+    {
+     "text": "几个中国队友你有？",
+     "reading": "Jǐ ge Zhōngguó duìyǒu nǐ yǒu?",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "Сравни с ответом 我有三个: в вопросе 几个 тоже идёт после 有.",
+     "en": "Compare the answer 我有三个: in the question 几个 also comes after 有."
+    }
+   ],
+   "translation_ru": "— У меня есть товарищи по команде из Китая. — Сколько у тебя товарищей по команде из Китая?",
+   "gloss": "队友 duìyǒu — товарищ по команде"
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "您好！我是学生。",
+   "reading": "Nín hǎo! Wǒ shì xuésheng.",
+   "full": "你好！你多大？",
+   "full_reading": "Nǐ hǎo! Nǐ duō dà?",
+   "options": [
+    {
+     "text": "你好！你几个岁？",
+     "reading": "Nǐ hǎo! Nǐ jǐ ge suì?",
+     "right": false,
+     "tag": "zh-ge-before-sui",
+     "ru": "几个 говорят о людях и предметах, а о годах жизни — без 个.",
+     "en": "几个 is for people and things. For years of age there is no 个."
+    },
+    {
+     "text": "你好！你多大岁？",
+     "reading": "Nǐ hǎo! Nǐ duō dà suì?",
+     "right": false,
+     "tag": "zh-duoda-with-sui",
+     "ru": "После 你多大 вопрос уже закончен, и 岁 в конце лишнее.",
+     "en": "After 你多大 the question is complete, and 岁 at the end is too much."
+    },
+    {
+     "text": "你好！你多大？",
+     "reading": "Nǐ hǎo! Nǐ duō dà?",
+     "right": true,
+     "tag": null,
+     "ru": "Студент уже не ребёнок, и его спрашивают 你多大？",
+     "en": "A student is no longer a child, so the question is 你多大？"
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Я студент. — Здравствуй! Сколько тебе лет?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "pick_sentence",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Как сказать: «Сколько в Китае геймеров?»",
+   "full": "中国有多少玩家？",
+   "full_reading": "Zhōngguó yǒu duōshao wánjiā?",
+   "options": [
+    {
+     "text": "中国有多少玩家？",
+     "reading": "Zhōngguó yǒu duōshao wánjiā?",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала место, 中国, потом 有 и вопрос о большом числе: 多少玩家.",
+     "en": "First the place, 中国, then 有 and the question about a large number: 多少玩家."
+    },
+    {
+     "text": "多少玩家中国有？",
+     "reading": "Duōshao wánjiā Zhōngguó yǒu?",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "多少玩家 должно стоять после 有, на месте ответа, а не в начале.",
+     "en": "多少玩家 must stand after 有, in the place of the answer, not at the start."
+    },
+    {
+     "text": "中国有几个玩家？",
+     "reading": "Zhōngguó yǒu jǐ ge wánjiā?",
+     "right": false,
+     "tag": "zh-ji-for-large",
+     "ru": "Геймеров в Китае не до десяти, а очень много, и 几 здесь не подходит.",
+     "en": "China has not up to ten players but a great many, so 几 does not fit."
+    }
+   ],
+   "translation_ru": "Сколько в Китае геймеров?",
+   "gloss": "玩家 wánjiā — игрок, геймер"
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "老师，我有问题。",
+   "reading": "Lǎoshī, wǒ yǒu wèntí.",
+   "full": "你有几个问题？",
+   "full_reading": "Nǐ yǒu jǐ ge wèntí?",
+   "options": [
+    {
+     "text": "你有几问题？",
+     "reading": "Nǐ yǒu jǐ wèntí?",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "几问题 звучит обрывком: нужно 几个问题.",
+     "en": "几问题 is incomplete: it should be 几个问题."
+    },
+    {
+     "text": "几个问题你有？",
+     "reading": "Jǐ ge wèntí nǐ yǒu?",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "Слова те же, порядок русский. По-китайски 几个问题 стоит после 你有.",
+     "en": "The words are the same, but the order is Russian. In Chinese 几个问题 stands after 你有."
+    },
+    {
+     "text": "你有几个问题？",
+     "reading": "Nǐ yǒu jǐ ge wèntí?",
+     "right": true,
+     "tag": null,
+     "ru": "Вопросов у ученика вряд ли больше десяти, поэтому 几, а с ним 个.",
+     "en": "A student hardly has more than ten questions, so 几, and 个 with it."
+    }
+   ],
+   "translation_ru": "— Учитель, у меня есть вопросы. — Сколько у тебя вопросов?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "医生，您好！这是我女儿。",
+   "reading": "Yīshēng, nín hǎo! Zhè shì wǒ nǚ'ér.",
+   "full": "你好！她几岁？",
+   "full_reading": "Nǐ hǎo! Tā jǐ suì?",
+   "options": [
+    {
+     "text": "你好！她几年？",
+     "reading": "Nǐ hǎo! Tā jǐ nián?",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "几 на месте, но возраст девочки считают словом 岁, а не 年.",
+     "en": "几 is right, but the age of the girl is counted with 岁, not 年."
+    },
+    {
+     "text": "你好！她几岁？",
+     "reading": "Nǐ hǎo! Tā jǐ suì?",
+     "right": true,
+     "tag": null,
+     "ru": "Доктор спрашивает о ребёнке, поэтому 几岁.",
+     "en": "The doctor asks about a child, so 几岁."
+    },
+    {
+     "text": "你好！她多大岁？",
+     "reading": "Nǐ hǎo! Tā duō dà suì?",
+     "right": false,
+     "tag": "zh-duoda-with-sui",
+     "ru": "Нужно выбрать одно: или 几岁, или 多大. Вместе 多大岁 не говорят.",
+     "en": "Choose one of them: 几岁 or 多大. 多大岁 is not said."
+    }
+   ],
+   "translation_ru": "— Доктор, здравствуйте! Это моя дочь. — Здравствуйте! Сколько ей лет?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "A: 美国玩家都喜欢这个游戏！ B: ___？",
+   "reading": "A: Měiguó wánjiā dōu xǐhuan zhège yóuxì! B: ___?",
+   "full": "A: 美国玩家都喜欢这个游戏！ B: 美国有多少玩家？",
+   "full_reading": "A: Měiguó wánjiā dōu xǐhuan zhège yóuxì! B: Měiguó yǒu duōshao wánjiā?",
+   "options": [
+    {
+     "text": "美国有多少玩家",
+     "reading": "Měiguó yǒu duōshao wánjiā",
+     "right": true,
+     "tag": null,
+     "ru": "Геймеров в целой стране очень много: 多少玩家, а перед ними 美国有.",
+     "en": "A whole country has a great many players: 多少玩家, with 美国有 before it."
+    },
+    {
+     "text": "多少玩家美国有",
+     "reading": "Duōshao wánjiā Měiguó yǒu",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "Слово 多少 верное, но вопрос 多少玩家 должен идти за 美国有.",
+     "en": "The word 多少 is right, but the question 多少玩家 should come after 美国有."
+    },
+    {
+     "text": "美国有多玩家",
+     "reading": "Měiguó yǒu duō wánjiā",
+     "right": false,
+     "tag": "zh-duo-for-duoshao",
+     "ru": "Порядок верный, но перед 玩家 нужно 多少, а не одно 多.",
+     "en": "The order is right, but before 玩家 you need 多少, not 多 alone."
+    }
+   ],
+   "translation_ru": "— Всем американским геймерам нравится эта игра! — Сколько в Америке геймеров?",
+   "gloss": "玩家 wánjiā — игрок, геймер"
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": true,
+   "sentence": "A: 这是我的鱼。 B: 很漂亮！你有___鱼？",
+   "reading": "A: Zhè shì wǒ de yú. B: Hěn piàoliang! Nǐ yǒu ___ yú?",
+   "full": "A: 这是我的鱼。 B: 很漂亮！你有几条鱼？",
+   "full_reading": "A: Zhè shì wǒ de yú. B: Hěn piàoliang! Nǐ yǒu jǐ tiáo yú?",
+   "options": [
+    {
+     "text": "几条",
+     "reading": "jǐ tiáo",
+     "right": true,
+     "tag": null,
+     "ru": "Рыбок считают словом 条, и после 几 оно обязательно.",
+     "en": "Fish are counted with 条, and after 几 you cannot leave it out."
+    },
+    {
+     "text": "多",
+     "reading": "duō",
+     "right": false,
+     "tag": "zh-duo-for-duoshao",
+     "ru": "多鱼 не вопрос о числе. О нескольких рыбках спрашивают 几条鱼.",
+     "en": "多鱼 does not ask for a number. For a few fish you ask 几条鱼."
+    },
+    {
+     "text": "几",
+     "reading": "jǐ",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "По-русски «сколько рыбок» обходится без лишних слов, а здесь между 几 и 鱼 стоит 条.",
+     "en": "Russian puts nothing between \"how many\" and \"fish\", but here 条 stands between 几 and 鱼."
+    }
+   ],
+   "translation_ru": "— Это мои рыбки. — Красивые! Сколько у тебя рыбок?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 我有一个儿子。 B: 你儿子___？",
+   "reading": "A: Wǒ yǒu yí ge érzi. B: Nǐ érzi ___?",
+   "full": "A: 我有一个儿子。 B: 你儿子几岁？",
+   "full_reading": "A: Wǒ yǒu yí ge érzi. B: Nǐ érzi jǐ suì?",
+   "options": [
+    {
+     "text": "几年",
+     "reading": "jǐ nián",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "年 — это «год» в календаре, а для возраста есть слово 岁.",
+     "en": "年 is a year of the calendar. For age there is the word 岁."
+    },
+    {
+     "text": "几个岁",
+     "reading": "jǐ ge suì",
+     "right": false,
+     "tag": "zh-ge-before-sui",
+     "ru": "个 здесь лишнее: 岁 идёт сразу после 几.",
+     "en": "个 is not needed here: 岁 comes straight after 几."
+    },
+    {
+     "text": "几岁",
+     "reading": "jǐ suì",
+     "right": true,
+     "tag": null,
+     "ru": "О возрасте ребёнка спрашивают 几岁.",
+     "en": "To ask the age of a child, say 几岁."
+    }
+   ],
+   "translation_ru": "— У меня есть сын. — Сколько лет твоему сыну?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Сколько лет дочери Ван Ли?»",
+   "full": "王丽的女儿几岁？",
+   "full_reading": "Wáng Lì de nǚ'ér jǐ suì?",
+   "options": [
+    {
+     "text": "王丽的女儿几年？",
+     "reading": "Wáng Lì de nǚ'ér jǐ nián?",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "年 запомнили как «год», но прожитые годы человека — это 岁.",
+     "en": "年 is learnt as \"year\", but the years of a person's age are 岁."
+    },
+    {
+     "text": "王丽的女儿几岁？",
+     "reading": "Wáng Lì de nǚ'ér jǐ suì?",
+     "right": true,
+     "tag": null,
+     "ru": "О ребёнке: сначала чей он, 王丽的女儿, потом 几岁.",
+     "en": "About a child: first whose child it is, 王丽的女儿, then 几岁."
+    },
+    {
+     "text": "王丽的女儿几个岁？",
+     "reading": "Wáng Lì de nǚ'ér jǐ ge suì?",
+     "right": false,
+     "tag": "zh-ge-before-sui",
+     "ru": "Ответ был бы, например, 五岁, без 个. Значит, и в вопросе 个 нет.",
+     "en": "An answer would be, say, 五岁, with no 个. So the question has no 个 either."
+    }
+   ],
+   "translation_ru": "Сколько лет дочери Ван Ли?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我是北京的学生。",
+   "reading": "Wǒ shì Běijīng de xuésheng.",
+   "full": "北京有多少学生？",
+   "full_reading": "Běijīng yǒu duōshao xuésheng?",
+   "options": [
+    {
+     "text": "多少学生北京有？",
+     "reading": "Duōshao xuésheng Běijīng yǒu?",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "В ответе студенты стоят после 有, и в вопросе 多少学生 стоит там же.",
+     "en": "In the answer the students come after 有, and in the question 多少学生 stands there too."
+    },
+    {
+     "text": "北京有多少学生？",
+     "reading": "Běijīng yǒu duōshao xuésheng?",
+     "right": true,
+     "tag": null,
+     "ru": "Порядок обычный: 北京, 有, а после них 多少学生.",
+     "en": "The order is the usual one: 北京, 有, and after them 多少学生."
+    },
+    {
+     "text": "北京有多学生？",
+     "reading": "Běijīng yǒu duō xuésheng?",
+     "right": false,
+     "tag": "zh-duo-for-duoshao",
+     "ru": "«Сколько» — 多少. Здесь от него осталось только 多.",
+     "en": "\"How many\" is 多少. Only 多 is left of it here."
+    }
+   ],
+   "translation_ru": "— Я студент из Пекина. — Сколько в Пекине студентов?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "这些都是我的手机。",
+   "reading": "Zhèxiē dōu shì wǒ de shǒujī.",
+   "full": "你有几个手机？",
+   "full_reading": "Nǐ yǒu jǐ ge shǒujī?",
+   "options": [
+    {
+     "text": "你有多手机？",
+     "reading": "Nǐ yǒu duō shǒujī?",
+     "right": false,
+     "tag": "zh-duo-for-duoshao",
+     "ru": "Перед 手机 стоит одно 多, а оно не значит «сколько».",
+     "en": "Only 多 stands before 手机, and it does not mean \"how many\"."
+    },
+    {
+     "text": "几个手机你有？",
+     "reading": "Jǐ ge shǒujī nǐ yǒu?",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "«Сколько телефонов у тебя» — порядок русский, а китайский вопрос начинается с 你有.",
+     "en": "\"How many phones you have\" is the Russian order. The Chinese question begins with 你有."
+    },
+    {
+     "text": "你有几个手机？",
+     "reading": "Nǐ yǒu jǐ ge shǒujī?",
+     "right": true,
+     "tag": null,
+     "ru": "У одного человека телефонов мало, и спрашивают 几个.",
+     "en": "One person has only a few phones, so you ask 几个."
+    }
+   ],
+   "translation_ru": "— Всё это мои телефоны. — Сколько у тебя телефонов?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Сколько лет твоей маме?»",
+   "full": "你妈妈多大？",
+   "full_reading": "Nǐ māma duō dà?",
+   "options": [
+    {
+     "text": "你妈妈多大？",
+     "reading": "Nǐ māma duō dà?",
+     "right": true,
+     "tag": null,
+     "ru": "Мама взрослая, и о ней спрашивают 多大.",
+     "en": "A mother is an adult, so you ask 多大."
+    },
+    {
+     "text": "你妈妈多大岁？",
+     "reading": "Nǐ māma duō dà suì?",
+     "right": false,
+     "tag": "zh-duoda-with-sui",
+     "ru": "В русском вопросе есть «лет», но в 多大 этот смысл уже есть.",
+     "en": "The Russian question has the word \"years\", but 多大 already holds that meaning."
+    },
+    {
+     "text": "你妈妈几个岁？",
+     "reading": "Nǐ māma jǐ ge suì?",
+     "right": false,
+     "tag": "zh-ge-before-sui",
+     "ru": "После 几 обычно стоит счётное слово, но перед 岁 его нет.",
+     "en": "几 usually takes a measure word, but there is none before 岁."
+    }
+   ],
+   "translation_ru": "Сколько лет твоей маме?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "中国人都有手机。中国有___手机？",
+   "reading": "Zhōngguó rén dōu yǒu shǒujī. Zhōngguó yǒu ___ shǒujī?",
+   "full": "中国人都有手机。中国有多少手机？",
+   "full_reading": "Zhōngguó rén dōu yǒu shǒujī. Zhōngguó yǒu duōshao shǒujī?",
+   "options": [
+    {
+     "text": "几个",
+     "reading": "jǐ ge",
+     "right": false,
+     "tag": "zh-ji-for-large",
+     "ru": "几个手机 спросят о телефонах одного человека, а не целой страны.",
+     "en": "几个手机 asks about the phones of one person, not of a whole country."
+    },
+    {
+     "text": "多",
+     "reading": "duō",
+     "right": false,
+     "tag": "zh-duo-for-duoshao",
+     "ru": "«Сколько телефонов» — 多少手机. Без 少 вопроса не получается.",
+     "en": "\"How many phones\" is 多少手机. Without 少 there is no such question."
+    },
+    {
+     "text": "多少",
+     "reading": "duōshao",
+     "right": true,
+     "tag": null,
+     "ru": "Телефон есть у каждого, значит, число огромное: 多少手机.",
+     "en": "Everyone has a phone, so the number is huge: 多少手机."
+    }
+   ],
+   "translation_ru": "У всех китайцев есть телефоны. Сколько в Китае телефонов?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 这件衣服很漂亮，那件也很漂亮！ B: ___？",
+   "reading": "A: Zhè jiàn yīfu hěn piàoliang, nà jiàn yě hěn piàoliang! B: ___?",
+   "full": "A: 这件衣服很漂亮，那件也很漂亮！ B: 你买几件衣服？",
+   "full_reading": "A: Zhè jiàn yīfu hěn piàoliang, nà jiàn yě hěn piàoliang! B: Nǐ mǎi jǐ jiàn yīfu?",
+   "options": [
+    {
+     "text": "几件衣服你买",
+     "reading": "Jǐ jiàn yīfu nǐ mǎi",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "Здесь вопрос не начинают с 几件衣服. Первым идёт 你, потом 买.",
+     "en": "Here the question does not start with 几件衣服. 你 comes first, then 买."
+    },
+    {
+     "text": "你买几件衣服",
+     "reading": "Nǐ mǎi jǐ jiàn yīfu",
+     "right": true,
+     "tag": null,
+     "ru": "Кто, что делает, сколько чего: 你, 买, 几件衣服.",
+     "en": "Who, what he does, how many of what: 你, 买, 几件衣服."
+    },
+    {
+     "text": "你买几衣服",
+     "reading": "Nǐ mǎi jǐ yīfu",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "Между 几 и 衣服 не хватает счётного слова 件.",
+     "en": "The measure word 件 is missing between 几 and 衣服."
+    }
+   ],
+   "translation_ru": "— Эта вещь красивая, и та тоже красивая! — Сколько вещей ты купишь?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-ji-duoshao",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 我妈妈四十八岁。 B: 你爸爸___？",
+   "reading": "A: Wǒ māma sìshíbā suì. B: Nǐ bàba ___?",
+   "full": "A: 我妈妈四十八岁。 B: 你爸爸多大？",
+   "full_reading": "A: Wǒ māma sìshíbā suì. B: Nǐ bàba duō dà?",
+   "options": [
+    {
+     "text": "多大",
+     "reading": "duō dà",
+     "right": true,
+     "tag": null,
+     "ru": "О взрослом спрашивают 多大, и слова «лет» тут не добавляют.",
+     "en": "For an adult you ask 多大, and you add no word for \"years\"."
+    },
+    {
+     "text": "多少年",
+     "reading": "duōshao nián",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "Возраст в 年 не считают: 多少年 — это о том, сколько лет что-то длится.",
+     "en": "Age is not counted in 年: 多少年 asks how many years something lasts."
+    },
+    {
+     "text": "多大岁",
+     "reading": "duō dà suì",
+     "right": false,
+     "tag": "zh-duoda-with-sui",
+     "ru": "多大 уже значит «сколько лет», второй раз 岁 не нужно.",
+     "en": "多大 already means \"how old\", so 岁 is not needed as well."
+    }
+   ],
+   "translation_ru": "— Моей маме сорок восемь лет. — А сколько лет твоему папе?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我二十岁，我___十二岁。",
+   "reading": "Wǒ èrshí suì, wǒ ___ shí'èr suì.",
+   "full": "我二十岁，我弟弟十二岁。",
+   "full_reading": "Wǒ èrshí suì, wǒ dìdi shí'èr suì.",
+   "options": [
+    {
+     "text": "哥哥",
+     "reading": "gēge",
+     "right": false,
+     "tag": "zh-elder-for-younger",
+     "ru": "哥哥 — всегда старший брат, а этот на восемь лет младше.",
+     "en": "哥哥 is always an elder brother, and this one is eight years younger."
+    },
+    {
+     "text": "弟弟",
+     "reading": "dìdi",
+     "right": true,
+     "tag": null,
+     "ru": "Ему двенадцать, мне двадцать: он младше, значит, 弟弟.",
+     "en": "He is twelve and I am twenty: he is younger, so 弟弟."
+    },
+    {
+     "text": "小哥哥",
+     "reading": "xiǎo gēge",
+     "right": false,
+     "tag": "zh-small-elder",
+     "ru": "«Младший» здесь собрали из 小 и 哥哥. Для младшего брата есть отдельное слово: 弟弟.",
+     "en": "\"Younger\" is built here from 小 and 哥哥. A younger brother has a word of his own: 弟弟."
+    }
+   ],
+   "translation_ru": "Мне двадцать лет, моему младшему брату двенадцать.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "安娜二十岁，她有手机。她___，他没有手机。",
+   "reading": "Ānnà èrshí suì, tā yǒu shǒujī. Tā ___, tā méiyǒu shǒujī.",
+   "full": "安娜二十岁，她有手机。她弟弟十二岁，他没有手机。",
+   "full_reading": "Ānnà èrshí suì, tā yǒu shǒujī. Tā dìdi shí'èr suì, tā méiyǒu shǒujī.",
+   "options": [
+    {
+     "text": "哥哥十二岁",
+     "reading": "gēge shí'èr suì",
+     "right": false,
+     "tag": "zh-elder-for-younger",
+     "ru": "Старшему брату Анны было бы больше двадцати, а не двенадцать.",
+     "en": "An elder brother of Anna would be over twenty, not twelve."
+    },
+    {
+     "text": "弟弟十二个岁",
+     "reading": "dìdi shí'èr ge suì",
+     "right": false,
+     "tag": "zh-ge-before-sui",
+     "ru": "Об Анне сказано 二十岁, без 个. О брате так же: 十二岁.",
+     "en": "Anna is 二十岁, with no 个. Her brother is the same: 十二岁."
+    },
+    {
+     "text": "弟弟十二岁",
+     "reading": "dìdi shí'èr suì",
+     "right": true,
+     "tag": null,
+     "ru": "Мальчику двенадцать, Анне двадцать, поэтому он ей 弟弟.",
+     "en": "The boy is twelve and Anna is twenty, so he is her 弟弟."
+    }
+   ],
+   "translation_ru": "Анне двадцать лет, у неё есть телефон. Её младшему брату двенадцать, у него нет телефона.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我十岁，我___十八岁。",
+   "reading": "Wǒ shí suì, wǒ ___ shíbā suì.",
+   "full": "我十岁，我哥哥十八岁。",
+   "full_reading": "Wǒ shí suì, wǒ gēge shíbā suì.",
+   "options": [
+    {
+     "text": "哥哥",
+     "reading": "gēge",
+     "right": true,
+     "tag": null,
+     "ru": "Восемнадцать больше десяти, значит, брат старший: 哥哥.",
+     "en": "Eighteen is more than ten, so he is an elder brother: 哥哥."
+    },
+    {
+     "text": "大弟弟",
+     "reading": "dà dìdi",
+     "right": false,
+     "tag": "zh-big-younger",
+     "ru": "大 перед 弟弟 не превращает младшего в старшего. Старший брат — 哥哥.",
+     "en": "大 before 弟弟 does not make a younger brother an elder one. An elder brother is 哥哥."
+    },
+    {
+     "text": "弟弟",
+     "reading": "dìdi",
+     "right": false,
+     "tag": "zh-younger-for-elder",
+     "ru": "弟弟 — младший брат, а этот брат старше меня на восемь лет.",
+     "en": "弟弟 is a younger brother, and this one is eight years older than I am."
+    }
+   ],
+   "translation_ru": "Мне десять лет, моему старшему брату восемнадцать.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Мне двенадцать лет, моему старшему брату двадцать»?",
+   "full": "我十二岁，我哥哥二十岁。",
+   "full_reading": "Wǒ shí'èr suì, wǒ gēge èrshí suì.",
+   "options": [
+    {
+     "text": "我十二岁，我哥哥二十个岁。",
+     "reading": "Wǒ shí'èr suì, wǒ gēge èrshí ge suì.",
+     "right": false,
+     "tag": "zh-ge-before-sui",
+     "ru": "个 нужно друзьям и яблокам, а годам возраста нет: 二十岁.",
+     "en": "Friends and apples need 个, years of age do not: 二十岁."
+    },
+    {
+     "text": "我十二岁，我弟弟二十岁。",
+     "reading": "Wǒ shí'èr suì, wǒ dìdi èrshí suì.",
+     "right": false,
+     "tag": "zh-younger-for-elder",
+     "ru": "Здесь сказано «моему младшему брату двадцать», а ему больше лет, чем мне.",
+     "en": "This says \"my younger brother is twenty\", but he is older than I am."
+    },
+    {
+     "text": "我十二岁，我哥哥二十岁。",
+     "reading": "Wǒ shí'èr suì, wǒ gēge èrshí suì.",
+     "right": true,
+     "tag": null,
+     "ru": "Старший брат — одно слово, 哥哥, и возраст идёт сразу за ним.",
+     "en": "\"Elder brother\" is one word, 哥哥, and the age comes right after it."
+    }
+   ],
+   "translation_ru": "Мне двенадцать лет, моему старшему брату двадцать.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "安娜，我家有三口人。___？",
+   "reading": "Ānnà, wǒ jiā yǒu sān kǒu rén. ___?",
+   "full": "安娜，我家有三口人。你家有几口人？",
+   "full_reading": "Ānnà, wǒ jiā yǒu sān kǒu rén. Nǐ jiā yǒu jǐ kǒu rén?",
+   "options": [
+    {
+     "text": "你家有几个口人",
+     "reading": "Nǐ jiā yǒu jǐ ge kǒu rén",
+     "right": false,
+     "tag": "zh-ge-plus-measure",
+     "ru": "口 — уже счётное слово. Второе, 个, рядом с ним не нужно.",
+     "en": "口 is already a measure word. You do not need a second one, 个, beside it."
+    },
+    {
+     "text": "你家有几口人",
+     "reading": "Nǐ jiā yǒu jǐ kǒu rén",
+     "right": true,
+     "tag": null,
+     "ru": "Людей в семье считают словом 口, и оно стоит сразу после 几.",
+     "en": "People in a family are counted with 口, and it stands right after 几."
+    },
+    {
+     "text": "几口人你家有",
+     "reading": "Jǐ kǒu rén nǐ jiā yǒu",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "В первой фразе порядок такой: 我家有三口人. Вопрос строится так же: 你家有几口人.",
+     "en": "The first sentence goes 我家有三口人. The question is built the same way: 你家有几口人."
+    }
+   ],
+   "translation_ru": "Анна, у меня в семье три человека. Сколько человек у тебя в семье?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "王明是王丽的哥哥，王丽是王明的___。",
+   "reading": "Wáng Míng shì Wáng Lì de gēge, Wáng Lì shì Wáng Míng de ___.",
+   "full": "王明是王丽的哥哥，王丽是王明的妹妹。",
+   "full_reading": "Wáng Míng shì Wáng Lì de gēge, Wáng Lì shì Wáng Míng de mèimei.",
+   "options": [
+    {
+     "text": "妹妹",
+     "reading": "mèimei",
+     "right": true,
+     "tag": null,
+     "ru": "Он её старший брат, значит, она его младшая сестра, 妹妹.",
+     "en": "He is her elder brother, so she is his younger sister, 妹妹."
+    },
+    {
+     "text": "姐姐",
+     "reading": "jiějie",
+     "right": false,
+     "tag": "zh-elder-for-younger",
+     "ru": "Если Ван Мин старше, Ван Ли не может быть его 姐姐, старшей сестрой.",
+     "en": "If Wang Ming is older, Wang Li cannot be his 姐姐, an elder sister."
+    },
+    {
+     "text": "小姐姐",
+     "reading": "xiǎo jiějie",
+     "right": false,
+     "tag": "zh-small-elder",
+     "ru": "小 не делает из старшей сестры младшую. Младшая сестра — 妹妹.",
+     "en": "小 does not turn an elder sister into a younger one. A younger sister is 妹妹."
+    }
+   ],
+   "translation_ru": "Ван Мин — старший брат Ван Ли, Ван Ли — младшая сестра Ван Мина.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Ван Ли двадцать лет, её младшей сестре тринадцать»?",
+   "full": "王丽二十岁，她妹妹十三岁。",
+   "full_reading": "Wáng Lì èrshí suì, tā mèimei shísān suì.",
+   "options": [
+    {
+     "text": "王丽二十岁，她妹妹十三岁。",
+     "reading": "Wáng Lì èrshí suì, tā mèimei shísān suì.",
+     "right": true,
+     "tag": null,
+     "ru": "Младшая сестра — 妹妹, и оба возраста названы словом 岁.",
+     "en": "A younger sister is 妹妹, and both ages have the word 岁."
+    },
+    {
+     "text": "王丽二十岁，她妹妹十三年。",
+     "reading": "Wáng Lì èrshí suì, tā mèimei shísān nián.",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "О первой сестре сказано 二十岁, о второй нужно так же: 十三岁.",
+     "en": "The first sister is 二十岁, and the second needs the same word: 十三岁."
+    },
+    {
+     "text": "王丽二十岁，她姐姐十三岁。",
+     "reading": "Wáng Lì èrshí suì, tā jiějie shísān suì.",
+     "right": false,
+     "tag": "zh-elder-for-younger",
+     "ru": "Русское «сестра» не говорит, кто старше, а 姐姐 говорит: старшая.",
+     "en": "The Russian word for \"sister\" does not say who is older, but 姐姐 does: the elder one."
+    }
+   ],
+   "translation_ru": "Ван Ли двадцать лет, её младшей сестре тринадцать.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "李明是李经理的弟弟，李经理是李明的___。",
+   "reading": "Lǐ Míng shì Lǐ jīnglǐ de dìdi, Lǐ jīnglǐ shì Lǐ Míng de ___.",
+   "full": "李明是李经理的弟弟，李经理是李明的哥哥。",
+   "full_reading": "Lǐ Míng shì Lǐ jīnglǐ de dìdi, Lǐ jīnglǐ shì Lǐ Míng de gēge.",
+   "options": [
+    {
+     "text": "大弟弟",
+     "reading": "dà dìdi",
+     "right": false,
+     "tag": "zh-big-younger",
+     "ru": "«Старший брат» — не 大 + 弟弟, а отдельное слово 哥哥.",
+     "en": "\"Elder brother\" is not 大 + 弟弟 but a separate word, 哥哥."
+    },
+    {
+     "text": "弟弟",
+     "reading": "dìdi",
+     "right": false,
+     "tag": "zh-younger-for-elder",
+     "ru": "Оба не могут быть младшими: 弟弟 здесь только Ли Мин.",
+     "en": "They cannot both be the younger one: only Li Ming is 弟弟 here."
+    },
+    {
+     "text": "哥哥",
+     "reading": "gēge",
+     "right": true,
+     "tag": null,
+     "ru": "Ли Мин младший, значит, менеджер Ли — старший, 哥哥.",
+     "en": "Li Ming is the younger one, so Manager Li is the elder one, 哥哥."
+    }
+   ],
+   "translation_ru": "Ли Мин — младший брат менеджера Ли, менеджер Ли — старший брат Ли Мина.",
+   "gloss": "经理 jīnglǐ — менеджер, управляющий"
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "我二十岁，你呢？",
+   "reading": "Wǒ èrshí suì, nǐ ne?",
+   "full": "我十四岁。我弟弟八岁，我姐姐二十岁。",
+   "full_reading": "Wǒ shísì suì. Wǒ dìdi bā suì, wǒ jiějie èrshí suì.",
+   "options": [
+    {
+     "text": "我十四岁。我哥哥八岁，我姐姐二十岁。",
+     "reading": "Wǒ shísì suì. Wǒ gēge bā suì, wǒ jiějie èrshí suì.",
+     "right": false,
+     "tag": "zh-elder-for-younger",
+     "ru": "Сестра названа верно, а восьмилетний брат младше меня: он не 哥哥.",
+     "en": "The sister is right, but a brother of eight is younger than I am: he is not 哥哥."
+    },
+    {
+     "text": "我十四岁。我弟弟八岁，我姐姐二十岁。",
+     "reading": "Wǒ shísì suì. Wǒ dìdi bā suì, wǒ jiějie èrshí suì.",
+     "right": true,
+     "tag": null,
+     "ru": "Восемь меньше четырнадцати, это 弟弟. Двадцать больше, это 姐姐.",
+     "en": "Eight is less than fourteen, that is 弟弟. Twenty is more, that is 姐姐."
+    },
+    {
+     "text": "我十四岁。我弟弟八岁，我妹妹二十岁。",
+     "reading": "Wǒ shísì suì. Wǒ dìdi bā suì, wǒ mèimei èrshí suì.",
+     "right": false,
+     "tag": "zh-younger-for-elder",
+     "ru": "Брат назван верно, а сестре уже двадцать: она мне не 妹妹.",
+     "en": "The brother is right, but the sister is already twenty: she is not my 妹妹."
+    }
+   ],
+   "translation_ru": "— Мне двадцать лет, а тебе? — Мне четырнадцать. Моему младшему брату восемь, моей старшей сестре двадцать.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Сколько человек в семье у учителя Вана?»",
+   "full": "王老师家有几口人？",
+   "full_reading": "Wáng lǎoshī jiā yǒu jǐ kǒu rén?",
+   "options": [
+    {
+     "text": "王老师家有几个口人？",
+     "reading": "Wáng lǎoshī jiā yǒu jǐ ge kǒu rén?",
+     "right": false,
+     "tag": "zh-ge-plus-measure",
+     "ru": "После 几 стоят два счётных слова подряд, а нужно одно: 口.",
+     "en": "Two measure words follow 几, but only one is needed: 口."
+    },
+    {
+     "text": "王老师家有几口人？",
+     "reading": "Wáng lǎoshī jiā yǒu jǐ kǒu rén?",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала чья семья, 王老师家, потом 有几口人.",
+     "en": "First whose family it is, 王老师家, then 有几口人."
+    },
+    {
+     "text": "几口人王老师家有？",
+     "reading": "Jǐ kǒu rén Wáng lǎoshī jiā yǒu?",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "Русский вопрос начинается со «сколько», китайский — с того, о чьей семье речь.",
+     "en": "The Russian question begins with \"how many\", the Chinese one with whose family it is."
+    }
+   ],
+   "translation_ru": "Сколько человек в семье у учителя Вана?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "她是你姐姐吗？",
+   "reading": "Tā shì nǐ jiějie ma?",
+   "full": "不是，我二十岁，她十四岁，她是我妹妹。",
+   "full_reading": "Bú shì, wǒ èrshí suì, tā shísì suì, tā shì wǒ mèimei.",
+   "options": [
+    {
+     "text": "不是，我二十岁，她十四岁，她是我小姐姐。",
+     "reading": "Bú shì, wǒ èrshí suì, tā shísì suì, tā shì wǒ xiǎo jiějie.",
+     "right": false,
+     "tag": "zh-small-elder",
+     "ru": "«Младшая сестра» — два слова по-русски и одно по-китайски: 妹妹.",
+     "en": "\"Younger sister\" is two words in Russian but one in Chinese: 妹妹."
+    },
+    {
+     "text": "不是，我二十岁，她十四岁，她是我姐姐。",
+     "reading": "Bú shì, wǒ èrshí suì, tā shísì suì, tā shì wǒ jiějie.",
+     "right": false,
+     "tag": "zh-elder-for-younger",
+     "ru": "姐姐 было бы верно, если бы ей было больше двадцати.",
+     "en": "姐姐 would be right if she were more than twenty."
+    },
+    {
+     "text": "不是，我二十岁，她十四岁，她是我妹妹。",
+     "reading": "Bú shì, wǒ èrshí suì, tā shísì suì, tā shì wǒ mèimei.",
+     "right": true,
+     "tag": null,
+     "ru": "Ей меньше лет, чем мне, поэтому 妹妹.",
+     "en": "She is younger than I am, so 妹妹."
+    }
+   ],
+   "translation_ru": "— Она твоя старшая сестра? — Нет, мне двадцать лет, ей четырнадцать, она моя младшая сестра.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "你们好！你们多大？",
+   "reading": "Nǐmen hǎo! Nǐmen duō dà?",
+   "full": "医生，您好！我三十岁，我弟弟十九岁。",
+   "full_reading": "Yīshēng, nín hǎo! Wǒ sānshí suì, wǒ dìdi shíjiǔ suì.",
+   "options": [
+    {
+     "text": "医生，您好！我三十岁，我弟弟十九岁。",
+     "reading": "Yīshēng, nín hǎo! Wǒ sānshí suì, wǒ dìdi shíjiǔ suì.",
+     "right": true,
+     "tag": null,
+     "ru": "Девятнадцать меньше тридцати, и о брате говорят 弟弟.",
+     "en": "Nineteen is less than thirty, so the brother is 弟弟."
+    },
+    {
+     "text": "医生，您好！我三十岁，我弟弟十九年。",
+     "reading": "Yīshēng, nín hǎo! Wǒ sānshí suì, wǒ dìdi shíjiǔ nián.",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "Доктор спрашивает о возрасте, а его называют через 岁, не через 年.",
+     "en": "The doctor asks about age, and age takes 岁, not 年."
+    },
+    {
+     "text": "医生，您好！我三十岁，我小哥哥十九岁。",
+     "reading": "Yīshēng, nín hǎo! Wǒ sānshí suì, wǒ xiǎo gēge shíjiǔ suì.",
+     "right": false,
+     "tag": "zh-small-elder",
+     "ru": "Слово 哥哥 уже значит «старший», и 小 перед ним возраста не исправит.",
+     "en": "哥哥 already means \"elder\", and 小 before it does not change that."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Сколько вам лет? — Доктор, здравствуйте! Мне тридцать, моему младшему брату девятнадцать.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "他是你朋友吗？",
+   "reading": "Tā shì nǐ péngyou ma?",
+   "full": "不是，我十二岁，他二十岁，他是我哥哥。",
+   "full_reading": "Bú shì, wǒ shí'èr suì, tā èrshí suì, tā shì wǒ gēge.",
+   "options": [
+    {
+     "text": "不是，我十二岁，他二十岁，他是我弟弟。",
+     "reading": "Bú shì, wǒ shí'èr suì, tā èrshí suì, tā shì wǒ dìdi.",
+     "right": false,
+     "tag": "zh-younger-for-elder",
+     "ru": "Брат, которому двадцать, не может быть младшим для того, кому двенадцать.",
+     "en": "A brother of twenty cannot be the younger one for somebody of twelve."
+    },
+    {
+     "text": "不是，我十二岁，他二十岁，他是我大弟弟。",
+     "reading": "Bú shì, wǒ shí'èr suì, tā èrshí suì, tā shì wǒ dà dìdi.",
+     "right": false,
+     "tag": "zh-big-younger",
+     "ru": "Слово «старший» перевели отдельно, через 大. В 哥哥 оно уже есть.",
+     "en": "\"Elder\" is translated on its own here, as 大. The word 哥哥 already holds it."
+    },
+    {
+     "text": "不是，我十二岁，他二十岁，他是我哥哥。",
+     "reading": "Bú shì, wǒ shí'èr suì, tā èrshí suì, tā shì wǒ gēge.",
+     "right": true,
+     "tag": null,
+     "ru": "Ему двадцать, мне двенадцать, поэтому он 哥哥.",
+     "en": "He is twenty and I am twelve, so he is 哥哥."
+    }
+   ],
+   "translation_ru": "— Он твой друг? — Нет, мне двенадцать лет, ему двадцать, он мой старший брат.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "小李十五岁，他___，他们都喜欢这个游戏。",
+   "reading": "Xiǎo Lǐ shíwǔ suì, tā ___, tāmen dōu xǐhuan zhège yóuxì.",
+   "full": "小李十五岁，他哥哥二十岁，他们都喜欢这个游戏。",
+   "full_reading": "Xiǎo Lǐ shíwǔ suì, tā gēge èrshí suì, tāmen dōu xǐhuan zhège yóuxì.",
+   "options": [
+    {
+     "text": "弟弟二十岁",
+     "reading": "dìdi èrshí suì",
+     "right": false,
+     "tag": "zh-younger-for-elder",
+     "ru": "Младшему брату Сяо Ли было бы меньше пятнадцати.",
+     "en": "A younger brother of Xiao Li would be under fifteen."
+    },
+    {
+     "text": "哥哥二十岁",
+     "reading": "gēge èrshí suì",
+     "right": true,
+     "tag": null,
+     "ru": "Двадцать больше пятнадцати, поэтому 哥哥.",
+     "en": "Twenty is more than fifteen, so 哥哥."
+    },
+    {
+     "text": "哥哥二十个岁",
+     "reading": "gēge èrshí ge suì",
+     "right": false,
+     "tag": "zh-ge-before-sui",
+     "ru": "Число и 岁 стоят рядом, как в 十五岁, без 个.",
+     "en": "The number and 岁 stand side by side, as in 十五岁, with no 个."
+    }
+   ],
+   "translation_ru": "Сяо Ли пятнадцать лет, его старшему брату двадцать, им обоим нравится эта игра.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "pick_reply",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "我家的人都玩这个游戏！",
+   "reading": "Wǒ jiā de rén dōu wán zhège yóuxì!",
+   "full": "你家有几口人？",
+   "full_reading": "Nǐ jiā yǒu jǐ kǒu rén?",
+   "options": [
+    {
+     "text": "你家有几口人？",
+     "reading": "Nǐ jiā yǒu jǐ kǒu rén?",
+     "right": true,
+     "tag": null,
+     "ru": "Семья — это обычно несколько человек: 几, а с ним 口.",
+     "en": "A family is usually a few people: 几, and 口 with it."
+    },
+    {
+     "text": "几口人你家有？",
+     "reading": "Jǐ kǒu rén nǐ jiā yǒu?",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "几口人 вынесли вперёд, а его место после 有.",
+     "en": "几口人 has been moved to the front, but its place is after 有."
+    },
+    {
+     "text": "你家有几个口人？",
+     "reading": "Nǐ jiā yǒu jǐ ge kǒu rén?",
+     "right": false,
+     "tag": "zh-ge-plus-measure",
+     "ru": "个 и 口 делают одну работу, и вместе их не ставят.",
+     "en": "个 and 口 do the same job, so they are not used together."
+    }
+   ],
+   "translation_ru": "— У меня в семье все играют в эту игру! — Сколько человек у тебя в семье?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我二十岁，我哥哥二十五岁。你呢？",
+   "reading": "Wǒ èrshí suì, wǒ gēge èrshíwǔ suì. Nǐ ne?",
+   "full": "我十八岁，我哥哥二十四岁，我妹妹十二岁。",
+   "full_reading": "Wǒ shíbā suì, wǒ gēge èrshísì suì, wǒ mèimei shí'èr suì.",
+   "options": [
+    {
+     "text": "我十八岁，我哥哥二十四岁，我妹妹十二岁。",
+     "reading": "Wǒ shíbā suì, wǒ gēge èrshísì suì, wǒ mèimei shí'èr suì.",
+     "right": true,
+     "tag": null,
+     "ru": "Брат старше меня, он 哥哥, а сестра младше, она 妹妹.",
+     "en": "The brother is older than I am, 哥哥, and the sister is younger, 妹妹."
+    },
+    {
+     "text": "我十八岁，我哥哥二十四岁，我姐姐十二岁。",
+     "reading": "Wǒ shíbā suì, wǒ gēge èrshísì suì, wǒ jiějie shí'èr suì.",
+     "right": false,
+     "tag": "zh-elder-for-younger",
+     "ru": "Двенадцатилетняя сестра младше меня, а 姐姐 — только старшая.",
+     "en": "A sister of twelve is younger than I am, and 姐姐 is only an elder one."
+    },
+    {
+     "text": "我十八岁，我弟弟二十四岁，我妹妹十二岁。",
+     "reading": "Wǒ shíbā suì, wǒ dìdi èrshísì suì, wǒ mèimei shí'èr suì.",
+     "right": false,
+     "tag": "zh-younger-for-elder",
+     "ru": "Мне восемнадцать, брату двадцать четыре. 弟弟 о нём не скажешь.",
+     "en": "I am eighteen and the brother is twenty-four. You cannot call him 弟弟."
+    }
+   ],
+   "translation_ru": "— Мне двадцать лет, моему старшему брату двадцать пять. А тебе? — Мне восемнадцать, моему старшему брату двадцать четыре, моей младшей сестре двенадцать.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "李明是小李的哥哥，小李是李明的___，他们都是玩家。",
+   "reading": "Lǐ Míng shì Xiǎo Lǐ de gēge, Xiǎo Lǐ shì Lǐ Míng de ___, tāmen dōu shì wánjiā.",
+   "full": "李明是小李的哥哥，小李是李明的弟弟，他们都是玩家。",
+   "full_reading": "Lǐ Míng shì Xiǎo Lǐ de gēge, Xiǎo Lǐ shì Lǐ Míng de dìdi, tāmen dōu shì wánjiā.",
+   "options": [
+    {
+     "text": "哥哥",
+     "reading": "gēge",
+     "right": false,
+     "tag": "zh-elder-for-younger",
+     "ru": "Старший из двоих уже назван: Ли Мин. Второй не может быть 哥哥.",
+     "en": "The elder of the two is already named: Li Ming. The other one cannot be 哥哥."
+    },
+    {
+     "text": "小哥哥",
+     "reading": "xiǎo gēge",
+     "right": false,
+     "tag": "zh-small-elder",
+     "ru": "Сяо Ли моложе, но «младший брат» — не 小 + 哥哥, а 弟弟.",
+     "en": "Xiao Li is younger, but \"younger brother\" is not 小 + 哥哥, it is 弟弟."
+    },
+    {
+     "text": "弟弟",
+     "reading": "dìdi",
+     "right": true,
+     "tag": null,
+     "ru": "Ли Мин старше, поэтому Сяо Ли ему 弟弟.",
+     "en": "Li Ming is the elder one, so Xiao Li is his 弟弟."
+    }
+   ],
+   "translation_ru": "Ли Мин — старший брат Сяо Ли, Сяо Ли — младший брат Ли Мина, они оба геймеры.",
+   "gloss": "玩家 wánjiā — игрок, геймер"
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "我十六岁，我___，她是医生。",
+   "reading": "Wǒ shíliù suì, wǒ ___, tā shì yīshēng.",
+   "full": "我十六岁，我姐姐三十岁，她是医生。",
+   "full_reading": "Wǒ shíliù suì, wǒ jiějie sānshí suì, tā shì yīshēng.",
+   "options": [
+    {
+     "text": "妹妹三十岁",
+     "reading": "mèimei sānshí suì",
+     "right": false,
+     "tag": "zh-younger-for-elder",
+     "ru": "妹妹 — младшая сестра, а тридцатилетняя старше меня.",
+     "en": "妹妹 is a younger sister, but a sister of thirty is older than I am."
+    },
+    {
+     "text": "姐姐三十岁",
+     "reading": "jiějie sānshí suì",
+     "right": true,
+     "tag": null,
+     "ru": "Тридцать больше шестнадцати: сестра старшая, 姐姐.",
+     "en": "Thirty is more than sixteen: she is an elder sister, 姐姐."
+    },
+    {
+     "text": "姐姐三十年",
+     "reading": "jiějie sānshí nián",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "Сестра названа верно, но её возраст — 三十岁. 年 здесь не подходит.",
+     "en": "The word for the sister is right, but her age is 三十岁. 年 does not fit here."
+    }
+   ],
+   "translation_ru": "Мне шестнадцать лет, моей старшей сестре тридцать, она врач.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Ван Мину пятнадцать лет, его старшей сестре двадцать пять, его младшему брату восемь»?",
+   "full": "王明十五岁，他姐姐二十五岁，他弟弟八岁。",
+   "full_reading": "Wáng Míng shíwǔ suì, tā jiějie èrshíwǔ suì, tā dìdi bā suì.",
+   "options": [
+    {
+     "text": "王明十五岁，他姐姐二十五岁，他哥哥八岁。",
+     "reading": "Wáng Míng shíwǔ suì, tā jiějie èrshíwǔ suì, tā gēge bā suì.",
+     "right": false,
+     "tag": "zh-elder-for-younger",
+     "ru": "Для «брата» взяли 哥哥, но это старший, а Ван Мин старше его.",
+     "en": "哥哥 is taken for \"brother\", but that is an elder one, and Wang Ming is older than he is."
+    },
+    {
+     "text": "王明十五岁，他姐姐二十五岁，他弟弟八岁。",
+     "reading": "Wáng Míng shíwǔ suì, tā jiějie èrshíwǔ suì, tā dìdi bā suì.",
+     "right": true,
+     "tag": null,
+     "ru": "Старшая сестра — 姐姐, младший брат — 弟弟.",
+     "en": "An elder sister is 姐姐, a younger brother is 弟弟."
+    },
+    {
+     "text": "王明十五岁，他妹妹二十五岁，他弟弟八岁。",
+     "reading": "Wáng Míng shíwǔ suì, tā mèimei èrshíwǔ suì, tā dìdi bā suì.",
+     "right": false,
+     "tag": "zh-younger-for-elder",
+     "ru": "Для «сестры» запомнили 妹妹, но это только младшая, а нужна старшая.",
+     "en": "妹妹 is learnt as \"sister\", but it is only the younger one, and here you need the elder."
+    }
+   ],
+   "translation_ru": "Ван Мину пятнадцать лет, его старшей сестре двадцать пять, его младшему брату восемь.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我有两个哥哥，也有两个妹妹。",
+   "reading": "Wǒ yǒu liǎng ge gēge, yě yǒu liǎng ge mèimei.",
+   "full": "你们家有几口人？",
+   "full_reading": "Nǐmen jiā yǒu jǐ kǒu rén?",
+   "options": [
+    {
+     "text": "几口人你们家有？",
+     "reading": "Jǐ kǒu rén nǐmen jiā yǒu?",
+     "right": false,
+     "tag": "zh-q-word-first",
+     "ru": "Начинать надо с 你们家有, а вопрос 几口人 идёт в конце.",
+     "en": "You need to begin with 你们家有, and the question 几口人 comes at the end."
+    },
+    {
+     "text": "你们家有几个口人？",
+     "reading": "Nǐmen jiā yǒu jǐ ge kǒu rén?",
+     "right": false,
+     "tag": "zh-ge-plus-measure",
+     "ru": "两个哥哥 — с 个, но людей в семье считают словом 口, уже без 个.",
+     "en": "两个哥哥 has 个, but people in a family are counted with 口, with no 个."
+    },
+    {
+     "text": "你们家有几口人？",
+     "reading": "Nǐmen jiā yǒu jǐ kǒu rén?",
+     "right": true,
+     "tag": null,
+     "ru": "После братьев и сестёр спрашивают обо всей семье: 几口人.",
+     "en": "After the brothers and sisters you ask about the whole family: 几口人."
+    }
+   ],
+   "translation_ru": "— У меня два старших брата, а ещё две младшие сестры. — Сколько человек у вас в семье?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "李明二十岁，他是玩家。他___，他也是玩家。",
+   "reading": "Lǐ Míng èrshí suì, tā shì wánjiā. Tā ___, tā yě shì wánjiā.",
+   "full": "李明二十岁，他是玩家。他弟弟十六岁，他也是玩家。",
+   "full_reading": "Lǐ Míng èrshí suì, tā shì wánjiā. Tā dìdi shíliù suì, tā yě shì wánjiā.",
+   "options": [
+    {
+     "text": "弟弟十六岁",
+     "reading": "dìdi shíliù suì",
+     "right": true,
+     "tag": null,
+     "ru": "Шестнадцать меньше двадцати: это младший брат, 弟弟, и ему 十六岁.",
+     "en": "Sixteen is less than twenty: he is a younger brother, 弟弟, and he is 十六岁."
+    },
+    {
+     "text": "小哥哥十六岁",
+     "reading": "xiǎo gēge shíliù suì",
+     "right": false,
+     "tag": "zh-small-elder",
+     "ru": "В 小哥哥 остаётся 哥哥, «старший брат», а Ли Мин старше его.",
+     "en": "小哥哥 still holds 哥哥, \"elder brother\", but Li Ming is the older one."
+    },
+    {
+     "text": "弟弟十六个岁",
+     "reading": "dìdi shíliù ge suì",
+     "right": false,
+     "tag": "zh-ge-before-sui",
+     "ru": "岁 идёт сразу после числа 十六, и 个 здесь лишнее.",
+     "en": "岁 comes right after the number 十六, and 个 is not needed here."
+    }
+   ],
+   "translation_ru": "Ли Мину двадцать лет, он геймер. Его младшему брату шестнадцать, он тоже геймер.",
+   "gloss": "玩家 wánjiā — игрок, геймер"
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Мне двадцать лет, моему младшему брату двенадцать, моей старшей сестре тридцать»?",
+   "full": "我二十岁，我弟弟十二岁，我姐姐三十岁。",
+   "full_reading": "Wǒ èrshí suì, wǒ dìdi shí'èr suì, wǒ jiějie sānshí suì.",
+   "options": [
+    {
+     "text": "我二十岁，我哥哥十二岁，我姐姐三十岁。",
+     "reading": "Wǒ èrshí suì, wǒ gēge shí'èr suì, wǒ jiějie sānshí suì.",
+     "right": false,
+     "tag": "zh-elder-for-younger",
+     "ru": "Получилось «моему старшему брату двенадцать», а мне двадцать.",
+     "en": "This says that my elder brother is twelve, while I am twenty."
+    },
+    {
+     "text": "我二十岁，我弟弟十二岁，我妹妹三十岁。",
+     "reading": "Wǒ èrshí suì, wǒ dìdi shí'èr suì, wǒ mèimei sānshí suì.",
+     "right": false,
+     "tag": "zh-younger-for-elder",
+     "ru": "Получилось «моей младшей сестре тридцать», а в русской фразе она старшая.",
+     "en": "This says that my younger sister is thirty, but the Russian sentence has an elder one."
+    },
+    {
+     "text": "我二十岁，我弟弟十二岁，我姐姐三十岁。",
+     "reading": "Wǒ èrshí suì, wǒ dìdi shí'èr suì, wǒ jiějie sānshí suì.",
+     "right": true,
+     "tag": null,
+     "ru": "В одной фразе оба слова: 弟弟 — младше меня, 姐姐 — старше.",
+     "en": "Both words are in one sentence: 弟弟 is younger than I am, 姐姐 is older."
+    }
+   ],
+   "translation_ru": "Мне двадцать лет, моему младшему брату двенадцать, моей старшей сестре тридцать.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "安娜十五岁，她___，他是程序员。",
+   "reading": "Ānnà shíwǔ suì, tā ___, tā shì chéngxùyuán.",
+   "full": "安娜十五岁，她哥哥三十岁，他是程序员。",
+   "full_reading": "Ānnà shíwǔ suì, tā gēge sānshí suì, tā shì chéngxùyuán.",
+   "options": [
+    {
+     "text": "哥哥三十年",
+     "reading": "gēge sānshí nián",
+     "right": false,
+     "tag": "zh-nian-for-sui",
+     "ru": "Возраст Анны — 十五岁. Возраст брата называют тем же словом: 三十岁.",
+     "en": "Anna's age is 十五岁. Her brother's age takes the same word: 三十岁."
+    },
+    {
+     "text": "哥哥三十岁",
+     "reading": "gēge sānshí suì",
+     "right": true,
+     "tag": null,
+     "ru": "Брат вдвое старше Анны, он ей 哥哥.",
+     "en": "The brother is twice as old as Anna, so he is her 哥哥."
+    },
+    {
+     "text": "大弟弟三十岁",
+     "reading": "dà dìdi sānshí suì",
+     "right": false,
+     "tag": "zh-big-younger",
+     "ru": "弟弟 всегда младше, даже с 大, а этому брату уже тридцать.",
+     "en": "弟弟 is always younger, even with 大, and this brother is already thirty."
+    }
+   ],
+   "translation_ru": "Анне пятнадцать лет, её старшему брату тридцать, он программист.",
+   "gloss": "程序员 chéngxùyuán — программист"
+  },
+  {
+   "theme": "zh-a1-family",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "A: 王经理是你妈妈吗？ B: 不是，我二十岁，王经理三十五岁，她是我___。",
+   "reading": "A: Wáng jīnglǐ shì nǐ māma ma? B: Bú shì, wǒ èrshí suì, Wáng jīnglǐ sānshíwǔ suì, tā shì wǒ ___.",
+   "full": "A: 王经理是你妈妈吗？ B: 不是，我二十岁，王经理三十五岁，她是我姐姐。",
+   "full_reading": "A: Wáng jīnglǐ shì nǐ māma ma? B: Bú shì, wǒ èrshí suì, Wáng jīnglǐ sānshíwǔ suì, tā shì wǒ jiějie.",
+   "options": [
+    {
+     "text": "姐姐",
+     "reading": "jiějie",
+     "right": true,
+     "tag": null,
+     "ru": "Менеджеру Ван тридцать пять, она старше, поэтому 姐姐.",
+     "en": "Manager Wang is thirty-five, she is older, so 姐姐."
+    },
+    {
+     "text": "大妹妹",
+     "reading": "dà mèimei",
+     "right": false,
+     "tag": "zh-big-younger",
+     "ru": "大 и 妹妹 вместе не дают «старшую сестру»: это 姐姐.",
+     "en": "大 and 妹妹 together do not make \"elder sister\": that is 姐姐."
+    },
+    {
+     "text": "妹妹",
+     "reading": "mèimei",
+     "right": false,
+     "tag": "zh-younger-for-elder",
+     "ru": "Сестра в тридцать пять лет старше меня, а 妹妹 — это младшая.",
+     "en": "A sister of thirty-five is older than I am, and 妹妹 is a younger one."
+    }
+   ],
+   "translation_ru": "— Менеджер Ван — твоя мама? — Нет, мне двадцать лет, менеджеру Ван тридцать пять, она моя старшая сестра.",
+   "gloss": "经理 jīnglǐ — менеджер, управляющий"
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": true,
+   "sentence": "您好！我是安娜。我___经理。",
+   "reading": "Nín hǎo! Wǒ shì Ānnà. Wǒ ___ jīnglǐ.",
+   "full": "您好！我是安娜。我很想当经理。",
+   "full_reading": "Nín hǎo! Wǒ shì Ānnà. Wǒ hěn xiǎng dāng jīnglǐ.",
+   "options": [
+    {
+     "text": "很想是",
+     "reading": "hěn xiǎng shì",
+     "right": false,
+     "tag": "zh-xiang-shi",
+     "ru": "«Быть» в «хочу быть менеджером» — не 是, а 当.",
+     "en": "The \"be\" in \"I want to be a manager\" is not 是 but 当."
+    },
+    {
+     "text": "很想当",
+     "reading": "hěn xiǎng dāng",
+     "right": true,
+     "tag": null,
+     "ru": "«Очень хочу» — 很想, «быть кем-то» — 当.",
+     "en": "\"Want very much\" is 很想, and \"be, work as\" is 当."
+    },
+    {
+     "text": "很要当",
+     "reading": "hěn yào dāng",
+     "right": false,
+     "tag": "zh-hen-yao",
+     "ru": "Из 想 и 要 с 很 дружит только 想: 很想当.",
+     "en": "Of 想 and 要, only 想 goes with 很: 很想当."
+    }
+   ],
+   "translation_ru": "Здравствуйте! Я Анна. Я очень хочу стать менеджером.",
+   "gloss": "当经理 dāng jīnglǐ — быть менеджером"
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "李明喜欢电脑，他___程序员。",
+   "reading": "Lǐ Míng xǐhuan diànnǎo, tā ___ chéngxùyuán.",
+   "full": "李明喜欢电脑，他很想当程序员。",
+   "full_reading": "Lǐ Míng xǐhuan diànnǎo, tā hěn xiǎng dāng chéngxùyuán.",
+   "options": [
+    {
+     "text": "很想是",
+     "reading": "hěn xiǎng shì",
+     "right": false,
+     "tag": "zh-xiang-shi",
+     "ru": "他是程序员 значит «он программист». Когда он только хочет им стать, говорят 想当.",
+     "en": "他是程序员 means that he is a programmer. When he only wants to be one, say 想当."
+    },
+    {
+     "text": "想很当",
+     "reading": "xiǎng hěn dāng",
+     "right": false,
+     "tag": "zh-hen-after-xiang",
+     "ru": "想 и 当 стоят рядом, а 很 — перед ними обоими.",
+     "en": "想 and 当 stand together, and 很 comes before both."
+    },
+    {
+     "text": "很想当",
+     "reading": "hěn xiǎng dāng",
+     "right": true,
+     "tag": null,
+     "ru": "Работать кем-то — 当, поэтому «очень хочет стать» — 很想当.",
+     "en": "To work as something is 当, so \"wants very much to be\" is 很想当."
+    }
+   ],
+   "translation_ru": "Ли Мину нравятся компьютеры, он очень хочет стать программистом.",
+   "gloss": "当程序员 dāng chéngxùyuán — быть программистом"
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "pick_reply",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "我们玩这个游戏，你来吗？",
+   "reading": "Wǒmen wán zhège yóuxì, nǐ lái ma?",
+   "full": "来，我也很想玩这个游戏！",
+   "full_reading": "Lái, wǒ yě hěn xiǎng wán zhège yóuxì!",
+   "options": [
+    {
+     "text": "来，我也很想玩这个游戏！",
+     "reading": "Lái, wǒ yě hěn xiǎng wán zhège yóuxì!",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала желание, 很想, потом действие 玩, потом сама игра.",
+     "en": "First the wish, 很想, then the action 玩, then the game itself."
+    },
+    {
+     "text": "来，我也想很玩这个游戏！",
+     "reading": "Lái, wǒ yě xiǎng hěn wán zhège yóuxì!",
+     "right": false,
+     "tag": "zh-hen-after-xiang",
+     "ru": "想很 — порядок из русского «хочу очень». Верно 很想玩.",
+     "en": "想很 has the order of the Russian \"want very\". The right order is 很想玩."
+    },
+    {
+     "text": "来，我也很想这个游戏玩！",
+     "reading": "Lái, wǒ yě hěn xiǎng zhège yóuxì wán!",
+     "right": false,
+     "tag": "zh-object-before-verb",
+     "ru": "По-русски можно «хочу в эту игру поиграть», а здесь 玩 стоит перед 这个游戏.",
+     "en": "Russian can say \"want this game to play\", but here 玩 stands before 这个游戏."
+    }
+   ],
+   "translation_ru": "— Мы играем в эту игру, придёшь? — Приду, я тоже очень хочу поиграть в эту игру!",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "我在书店，你要什么书？",
+   "reading": "Wǒ zài shūdiàn, nǐ yào shénme shū?",
+   "full": "我要三本汉语书，谢谢！",
+   "full_reading": "Wǒ yào sān běn Hànyǔ shū, xièxie!",
+   "options": [
+    {
+     "text": "我要三汉语书，谢谢！",
+     "reading": "Wǒ yào sān Hànyǔ shū, xièxie!",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "«Три учебника» по-русски стоят рядом, а между 三 и 汉语书 нужно 本.",
+     "en": "In Russian \"three textbooks\" stand together, but between 三 and 汉语书 you need 本."
+    },
+    {
+     "text": "我想三本汉语书，谢谢！",
+     "reading": "Wǒ xiǎng sān běn Hànyǔ shū, xièxie!",
+     "right": false,
+     "tag": "zh-xiang-noun",
+     "ru": "Друг спросил 你要什么书. Книги и в ответе просят через 要.",
+     "en": "The friend asked 你要什么书. In the answer you ask for the books with 要 too."
+    },
+    {
+     "text": "我要三本汉语书，谢谢！",
+     "reading": "Wǒ yào sān běn Hànyǔ shū, xièxie!",
+     "right": true,
+     "tag": null,
+     "ru": "Просишь друга о вещи, о книгах, поэтому 要, а книги считают словом 本.",
+     "en": "You ask a friend for things, books, so 要, and books are counted with 本."
+    }
+   ],
+   "translation_ru": "— Я в книжном, какие книги тебе? — Мне три учебника китайского, спасибо!",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "今天我很累，我___。",
+   "reading": "Jīntiān wǒ hěn lèi, wǒ ___.",
+   "full": "今天我很累，我很想回家。",
+   "full_reading": "Jīntiān wǒ hěn lèi, wǒ hěn xiǎng huí jiā.",
+   "options": [
+    {
+     "text": "很要回家",
+     "reading": "hěn yào huí jiā",
+     "right": false,
+     "tag": "zh-hen-yao",
+     "ru": "«Хочу» здесь перевели как 要, но, чтобы добавить 很, нужно 想.",
+     "en": "\"Want\" is translated as 要 here, but to add 很 you need 想."
+    },
+    {
+     "text": "很想回家",
+     "reading": "hěn xiǎng huí jiā",
+     "right": true,
+     "tag": null,
+     "ru": "Желание — 想, действие — 回家, а «очень» стоит первым: 很想回家.",
+     "en": "The wish is 想, the action is 回家, and \"very\" comes first: 很想回家."
+    },
+    {
+     "text": "想回家很",
+     "reading": "xiǎng huí jiā hěn",
+     "right": false,
+     "tag": "zh-hen-last",
+     "ru": "По-русски можно добавить «очень» в конце, а 很 в конец не ставят.",
+     "en": "Russian can add \"very\" at the end, but 很 does not go to the end."
+    }
+   ],
+   "translation_ru": "Сегодня я устал, я очень хочу домой.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "安娜，你来我家吗？我妈妈___认识你。",
+   "reading": "Ānnà, nǐ lái wǒ jiā ma? Wǒ māma ___ rènshi nǐ.",
+   "full": "安娜，你来我家吗？我妈妈很想认识你。",
+   "full_reading": "Ānnà, nǐ lái wǒ jiā ma? Wǒ māma hěn xiǎng rènshi nǐ.",
+   "options": [
+    {
+     "text": "很想",
+     "reading": "hěn xiǎng",
+     "right": true,
+     "tag": null,
+     "ru": "Мама хочет что-то сделать, познакомиться, поэтому 想, а перед ним 很.",
+     "en": "My mother wants to do something, to meet you, so 想, with 很 before it."
+    },
+    {
+     "text": "很要",
+     "reading": "hěn yào",
+     "right": false,
+     "tag": "zh-hen-yao",
+     "ru": "По-русски «хочет» одно, а по-китайски «очень хочет» — это 很想, а не 很要.",
+     "en": "Russian has one word for \"want\", but in Chinese \"wants very much\" is 很想, not 很要."
+    },
+    {
+     "text": "想很",
+     "reading": "xiǎng hěn",
+     "right": false,
+     "tag": "zh-hen-after-xiang",
+     "ru": "Здесь после 想 сразу идёт действие, 认识. 很 нужно поставить раньше.",
+     "en": "Here the action, 认识, comes right after 想. 很 has to stand earlier."
+    }
+   ],
+   "translation_ru": "Анна, придёшь ко мне? Моя мама очень хочет с тобой познакомиться.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 您好！您买什么？ B: 我家有四口人，我___衣服。",
+   "reading": "A: Nín hǎo! Nín mǎi shénme? B: Wǒ jiā yǒu sì kǒu rén, wǒ ___ yīfu.",
+   "full": "A: 您好！您买什么？ B: 我家有四口人，我要四件衣服。",
+   "full_reading": "A: Nín hǎo! Nín mǎi shénme? B: Wǒ jiā yǒu sì kǒu rén, wǒ yào sì jiàn yīfu.",
+   "options": [
+    {
+     "text": "要四件",
+     "reading": "yào sì jiàn",
+     "right": true,
+     "tag": null,
+     "ru": "В магазине просят через 要, а одежду считают словом 件.",
+     "en": "In a shop you ask with 要, and clothes are counted with 件."
+    },
+    {
+     "text": "要四",
+     "reading": "yào sì",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "После числа 四 сразу идёт 衣服, а между ними должно быть 件.",
+     "en": "衣服 comes straight after the number 四, but 件 should be between them."
+    },
+    {
+     "text": "要四个件",
+     "reading": "yào sì ge jiàn",
+     "right": false,
+     "tag": "zh-ge-plus-measure",
+     "ru": "件 уже считает одежду, второе счётное слово, 个, не нужно.",
+     "en": "件 already counts the clothes, so a second measure word, 个, is not needed."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Что вы покупаете? — У меня в семье четыре человека, мне нужны четыре вещи.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我喜欢中国，我___去北京。",
+   "reading": "Wǒ xǐhuan Zhōngguó, wǒ ___ qù Běijīng.",
+   "full": "我喜欢中国，我很想去北京。",
+   "full_reading": "Wǒ xǐhuan Zhōngguó, wǒ hěn xiǎng qù Běijīng.",
+   "options": [
+    {
+     "text": "想很",
+     "reading": "xiǎng hěn",
+     "right": false,
+     "tag": "zh-hen-after-xiang",
+     "ru": "«Хочу очень» по-русски можно, а здесь 很 идёт раньше, чем 想.",
+     "en": "Russian allows \"want very\", but here 很 comes earlier than 想."
+    },
+    {
+     "text": "很要",
+     "reading": "hěn yào",
+     "right": false,
+     "tag": "zh-hen-yao",
+     "ru": "我要去 сказать можно, но с «очень» нужно 很想.",
+     "en": "You can say 我要去, but with \"very much\" it has to be 很想."
+    },
+    {
+     "text": "很想",
+     "reading": "hěn xiǎng",
+     "right": true,
+     "tag": null,
+     "ru": "Хочешь что-то сделать — 想, а 很 («очень») стоит перед ним.",
+     "en": "To want to do something is 想, and 很 (very) stands before it."
+    }
+   ],
+   "translation_ru": "Мне нравится Китай, я очень хочу поехать в Пекин.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "这个手机很新，也很漂亮。",
+   "reading": "Zhège shǒujī hěn xīn, yě hěn piàoliang.",
+   "full": "我很想买这个手机！",
+   "full_reading": "Wǒ hěn xiǎng mǎi zhège shǒujī!",
+   "options": [
+    {
+     "text": "我很要买这个手机！",
+     "reading": "Wǒ hěn yào mǎi zhège shǒujī!",
+     "right": false,
+     "tag": "zh-hen-yao",
+     "ru": "我要买 — верно, 我很想买 — тоже, а 很要买 — нет.",
+     "en": "我要买 is right and so is 我很想买, but 很要买 is not."
+    },
+    {
+     "text": "我很想买这个手机！",
+     "reading": "Wǒ hěn xiǎng mǎi zhège shǒujī!",
+     "right": true,
+     "tag": null,
+     "ru": "Хочется что-то сделать, купить: 想买, а с «очень» — 很想买.",
+     "en": "You want to do something, to buy: 想买, and with \"very much\" it is 很想买."
+    },
+    {
+     "text": "我很想这个手机买！",
+     "reading": "Wǒ hěn xiǎng zhège shǒujī mǎi!",
+     "right": false,
+     "tag": "zh-object-before-verb",
+     "ru": "Телефон встал перед 买. Сначала действие, потом то, что покупают.",
+     "en": "The phone stands before 买. First comes the action, then the thing you buy."
+    }
+   ],
+   "translation_ru": "— Этот телефон новый и к тому же красивый. — Я очень хочу купить этот телефон!",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我女儿十岁，她___老师。",
+   "reading": "Wǒ nǚ'ér shí suì, tā ___ lǎoshī.",
+   "full": "我女儿十岁，她很想当老师。",
+   "full_reading": "Wǒ nǚ'ér shí suì, tā hěn xiǎng dāng lǎoshī.",
+   "options": [
+    {
+     "text": "很想是",
+     "reading": "hěn xiǎng shì",
+     "right": false,
+     "tag": "zh-xiang-shi",
+     "ru": "По-русски «хочет быть», и рука тянется к 是. С профессией после 想 нужно 当.",
+     "en": "Russian says \"wants to be\", so 是 comes to mind. With a job after 想 you need 当."
+    },
+    {
+     "text": "很想当",
+     "reading": "hěn xiǎng dāng",
+     "right": true,
+     "tag": null,
+     "ru": "Мечта о профессии — 想当, а с «очень» получается 很想当.",
+     "en": "A dream of a job is 想当, and with \"very much\" it is 很想当."
+    },
+    {
+     "text": "想很当",
+     "reading": "xiǎng hěn dāng",
+     "right": false,
+     "tag": "zh-hen-after-xiang",
+     "ru": "很 попало между 想 и 当, а должно стоять перед 想.",
+     "en": "很 has got between 想 and 当, but it should stand before 想."
+    }
+   ],
+   "translation_ru": "Моей дочери десять лет, она очень хочет стать учительницей.",
+   "gloss": "当 dāng — быть, работать кем-то"
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "您好！您买衣服吗？",
+   "reading": "Nín hǎo! Nín mǎi yīfu ma?",
+   "full": "您好！我有三个儿子，我要三条裤子。",
+   "full_reading": "Nín hǎo! Wǒ yǒu sān ge érzi, wǒ yào sān tiáo kùzi.",
+   "options": [
+    {
+     "text": "您好！我有三个儿子，我要三裤子。",
+     "reading": "Nín hǎo! Wǒ yǒu sān ge érzi, wǒ yào sān kùzi.",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "Сыновья со счётным словом, 三个儿子, а у брюк оно пропущено: 三条裤子.",
+     "en": "The sons have a measure word, 三个儿子, but the trousers have lost theirs: 三条裤子."
+    },
+    {
+     "text": "您好！我有三个儿子，我想三条裤子。",
+     "reading": "Nín hǎo! Wǒ yǒu sān ge érzi, wǒ xiǎng sān tiáo kùzi.",
+     "right": false,
+     "tag": "zh-xiang-noun",
+     "ru": "После 想 нужно действие: 想买三条裤子. Без него в магазине говорят 要.",
+     "en": "After 想 you need an action: 想买三条裤子. Without it, say 要 in a shop."
+    },
+    {
+     "text": "您好！我有三个儿子，我要三条裤子。",
+     "reading": "Nín hǎo! Wǒ yǒu sān ge érzi, wǒ yào sān tiáo kùzi.",
+     "right": true,
+     "tag": null,
+     "ru": "Просишь вещь: 要. Брюки считают словом 条, как и рыбу.",
+     "en": "You ask for a thing: 要. Trousers are counted with 条, just like fish."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Вы покупаете одежду? — Здравствуйте! У меня три сына, мне нужны три пары брюк.",
+   "gloss": "裤子 kùzi — брюки"
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你弟弟喜欢看电影吗？",
+   "reading": "Nǐ dìdi xǐhuan kàn diànyǐng ma?",
+   "full": "很喜欢，他很想当演员！",
+   "full_reading": "Hěn xǐhuan, tā hěn xiǎng dāng yǎnyuán!",
+   "options": [
+    {
+     "text": "很喜欢，他很想当演员！",
+     "reading": "Hěn xǐhuan, tā hěn xiǎng dāng yǎnyuán!",
+     "right": true,
+     "tag": null,
+     "ru": "Стать кем-то — 当, а желание перед ним — 很想.",
+     "en": "To become something is 当, and the wish before it is 很想."
+    },
+    {
+     "text": "很喜欢，他想当演员很！",
+     "reading": "Hěn xǐhuan, tā xiǎng dāng yǎnyuán hěn!",
+     "right": false,
+     "tag": "zh-hen-last",
+     "ru": "После 演员 фраза закончена, а 很 должно стоять в ней раньше, перед 想.",
+     "en": "The sentence is complete after 演员, and 很 should stand earlier in it, before 想."
+    },
+    {
+     "text": "很喜欢，他很想是演员！",
+     "reading": "Hěn xǐhuan, tā hěn xiǎng shì yǎnyuán!",
+     "right": false,
+     "tag": "zh-xiang-shi",
+     "ru": "Актёром он ещё не стал. О том, кем хочешь стать, говорят 想当, а не 想是.",
+     "en": "He is not an actor yet. For what you want to become, say 想当, not 想是."
+    }
+   ],
+   "translation_ru": "— Твой младший брат любит смотреть фильмы? — Очень любит, он очень хочет стать актёром!",
+   "gloss": "当演员 dāng yǎnyuán — быть актёром"
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "pick_sentence",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Как сказать: «Он очень хочет стать капитаном команды»?",
+   "full": "他很想当队长。",
+   "full_reading": "Tā hěn xiǎng dāng duìzhǎng.",
+   "options": [
+    {
+     "text": "他很想是队长。",
+     "reading": "Tā hěn xiǎng shì duìzhǎng.",
+     "right": false,
+     "tag": "zh-xiang-shi",
+     "ru": "«Он капитан» — 他是队长, но «хочет стать капитаном» — уже 想当队长.",
+     "en": "\"He is the captain\" is 他是队长, but \"wants to be the captain\" is 想当队长."
+    },
+    {
+     "text": "他很要当队长。",
+     "reading": "Tā hěn yào dāng duìzhǎng.",
+     "right": false,
+     "tag": "zh-hen-yao",
+     "ru": "当 на месте, а вот вместо 很要 говорят 很想.",
+     "en": "当 is right, but in place of 很要 you say 很想."
+    },
+    {
+     "text": "他很想当队长。",
+     "reading": "Tā hěn xiǎng dāng duìzhǎng.",
+     "right": true,
+     "tag": null,
+     "ru": "Капитаном становятся, и для этого есть 当: 想当队长.",
+     "en": "You become a captain, and the word for that is 当: 想当队长."
+    }
+   ],
+   "translation_ru": "Он очень хочет стать капитаном команды.",
+   "gloss": "当队长 dāng duìzhǎng — быть капитаном команды"
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "A: 您好！这是比赛的票。 B: 我___票，谢谢！",
+   "reading": "A: Nín hǎo! Zhè shì bǐsài de piào. B: Wǒ ___ piào, xièxie!",
+   "full": "A: 您好！这是比赛的票。 B: 我要两张票，谢谢！",
+   "full_reading": "A: Nín hǎo! Zhè shì bǐsài de piào. B: Wǒ yào liǎng zhāng piào, xièxie!",
+   "options": [
+    {
+     "text": "想两张",
+     "reading": "xiǎng liǎng zhāng",
+     "right": false,
+     "tag": "zh-xiang-noun",
+     "ru": "想两张票 — без действия. Чтобы попросить билеты, скажи 要.",
+     "en": "想两张票 has no action in it. To ask for tickets, say 要."
+    },
+    {
+     "text": "要两张",
+     "reading": "yào liǎng zhāng",
+     "right": true,
+     "tag": null,
+     "ru": "Билеты — вещь, и просят их словом 要: 要两张票.",
+     "en": "Tickets are a thing, and you ask for them with 要: 要两张票."
+    },
+    {
+     "text": "要两个张",
+     "reading": "yào liǎng ge zhāng",
+     "right": false,
+     "tag": "zh-ge-plus-measure",
+     "ru": "Билеты считают словом 张. Лишнее 个 нужно убрать.",
+     "en": "Tickets are counted with 张. Take out the extra 个."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Вот билеты на матч. — Мне два билета, спасибо!",
+   "gloss": "比赛 bǐsài — матч, соревнование"
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "他们都去北京，你呢？",
+   "reading": "Tāmen dōu qù Běijīng, nǐ ne?",
+   "full": "我也很想去北京！",
+   "full_reading": "Wǒ yě hěn xiǎng qù Běijīng!",
+   "options": [
+    {
+     "text": "我也很想去北京！",
+     "reading": "Wǒ yě hěn xiǎng qù Běijīng!",
+     "right": true,
+     "tag": null,
+     "ru": "Порядок такой: 也, потом 很想, потом 去北京.",
+     "en": "The order is 也, then 很想, then 去北京."
+    },
+    {
+     "text": "我也想去北京很！",
+     "reading": "Wǒ yě xiǎng qù Běijīng hěn!",
+     "right": false,
+     "tag": "zh-hen-last",
+     "ru": "很 оказалось в самом конце, а должно стоять перед 想.",
+     "en": "很 has ended up at the very end, but it must stand before 想."
+    },
+    {
+     "text": "我也很要去北京！",
+     "reading": "Wǒ yě hěn yào qù Běijīng!",
+     "right": false,
+     "tag": "zh-hen-yao",
+     "ru": "我也要去 сказать можно, но 很 к 要 не добавляют. О сильном желании говорят 很想.",
+     "en": "You can say 我也要去, but you do not add 很 to 要. For a strong wish, say 很想."
+    }
+   ],
+   "translation_ru": "— Они все едут в Пекин, а ты? — Я тоже очень хочу поехать в Пекин!",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "我妈妈是医生，我也___。",
+   "reading": "Wǒ māma shì yīshēng, wǒ yě ___.",
+   "full": "我妈妈是医生，我也很想当医生。",
+   "full_reading": "Wǒ māma shì yīshēng, wǒ yě hěn xiǎng dāng yīshēng.",
+   "options": [
+    {
+     "text": "很想当医生",
+     "reading": "hěn xiǎng dāng yīshēng",
+     "right": true,
+     "tag": null,
+     "ru": "Мама уже врач: 是医生. А я хочу им стать: 想当医生.",
+     "en": "My mother already is a doctor: 是医生. I want to become one: 想当医生."
+    },
+    {
+     "text": "想当医生很",
+     "reading": "xiǎng dāng yīshēng hěn",
+     "right": false,
+     "tag": "zh-hen-last",
+     "ru": "当 выбрано верно, но 很 должно идти в начале, перед 想.",
+     "en": "当 is the right choice, but 很 should come at the start, before 想."
+    },
+    {
+     "text": "很想是医生",
+     "reading": "hěn xiǎng shì yīshēng",
+     "right": false,
+     "tag": "zh-xiang-shi",
+     "ru": "是 подходит маме, она врач. После 想 вместо него нужно 当.",
+     "en": "是 fits my mother, who is a doctor. After 想 you need 当 in its place."
+    }
+   ],
+   "translation_ru": "Моя мама — врач, я тоже очень хочу стать врачом.",
+   "gloss": "当 dāng — быть, работать кем-то"
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "A: 您好！您要什么？ B: 我___咖啡。",
+   "reading": "A: Nín hǎo! Nín yào shénme? B: Wǒ ___ kāfēi.",
+   "full": "A: 您好！您要什么？ B: 我要两杯咖啡。",
+   "full_reading": "A: Nín hǎo! Nín yào shénme? B: Wǒ yào liǎng bēi kāfēi.",
+   "options": [
+    {
+     "text": "想两杯",
+     "reading": "xiǎng liǎng bēi",
+     "right": false,
+     "tag": "zh-xiang-noun",
+     "ru": "想 — это «хочу сделать». Перед вещью, которую заказываешь, ставят 要.",
+     "en": "想 is \"want to do\". Before a thing you order, use 要."
+    },
+    {
+     "text": "要两个杯",
+     "reading": "yào liǎng ge bēi",
+     "right": false,
+     "tag": "zh-ge-plus-measure",
+     "ru": "个 и 杯 — два счётных слова. Для кофе хватает 杯.",
+     "en": "个 and 杯 are two measure words. For coffee, 杯 is enough."
+    },
+    {
+     "text": "要两杯",
+     "reading": "yào liǎng bēi",
+     "right": true,
+     "tag": null,
+     "ru": "Заказываешь вещь — 要. Спросили 您要什么, и в ответе то же 要.",
+     "en": "To order a thing, use 要. The question is 您要什么, and the answer has the same 要."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Что вам? — Мне два кофе.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "您好！请坐！您喝什么？",
+   "reading": "Nín hǎo! Qǐng zuò! Nín hē shénme?",
+   "full": "您好！我要一杯水，谢谢！",
+   "full_reading": "Nín hǎo! Wǒ yào yì bēi shuǐ, xièxie!",
+   "options": [
+    {
+     "text": "您好！我想一杯水，谢谢！",
+     "reading": "Nín hǎo! Wǒ xiǎng yì bēi shuǐ, xièxie!",
+     "right": false,
+     "tag": "zh-xiang-noun",
+     "ru": "Здесь не хватает действия: 想喝一杯水 верно, а 想一杯水 нет.",
+     "en": "An action is missing here: 想喝一杯水 is right, 想一杯水 is not."
+    },
+    {
+     "text": "您好！我要一杯水，谢谢！",
+     "reading": "Nín hǎo! Wǒ yào yì bēi shuǐ, xièxie!",
+     "right": true,
+     "tag": null,
+     "ru": "Просят не действие, а вещь, стакан воды: 要一杯水.",
+     "en": "You ask not for an action but for a thing, a glass of water: 要一杯水."
+    },
+    {
+     "text": "您好！我要一个杯水，谢谢！",
+     "reading": "Nín hǎo! Wǒ yào yí ge bēi shuǐ, xièxie!",
+     "right": false,
+     "tag": "zh-ge-plus-measure",
+     "ru": "Стакан воды — 一杯水. Слово 个 между 一 и 杯 лишнее.",
+     "en": "A glass of water is 一杯水. The word 个 between 一 and 杯 is too much."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Садитесь, пожалуйста! Что будете пить? — Здравствуйте! Мне стакан воды, спасибо!",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Сегодня холодно, я очень хочу выпить чаю»?",
+   "full": "今天很冷，我很想喝茶。",
+   "full_reading": "Jīntiān hěn lěng, wǒ hěn xiǎng hē chá.",
+   "options": [
+    {
+     "text": "今天很冷，我想喝茶很。",
+     "reading": "Jīntiān hěn lěng, wǒ xiǎng hē chá hěn.",
+     "right": false,
+     "tag": "zh-hen-last",
+     "ru": "Место 很 не после чая, а перед 想.",
+     "en": "The place of 很 is not after the tea but before 想."
+    },
+    {
+     "text": "今天很冷，我很想喝茶。",
+     "reading": "Jīntiān hěn lěng, wǒ hěn xiǎng hē chá.",
+     "right": true,
+     "tag": null,
+     "ru": "Оба 很 стоят одинаково: перед 冷 и перед 想.",
+     "en": "Both 很 stand in the same way: before 冷 and before 想."
+    },
+    {
+     "text": "今天很冷，我很想茶喝。",
+     "reading": "Jīntiān hěn lěng, wǒ hěn xiǎng chá hē.",
+     "right": false,
+     "tag": "zh-object-before-verb",
+     "ru": "«Чаю выпить» — порядок русский. По-китайски и после 想 говорят 喝茶.",
+     "en": "\"Tea to drink\" is a Russian order. In Chinese it is 喝茶 after 想 as well."
+    }
+   ],
+   "translation_ru": "Сегодня холодно, я очень хочу выпить чаю.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "A: 你哥哥喜欢玩游戏吗？ B: 很喜欢！他___。",
+   "reading": "A: Nǐ gēge xǐhuan wán yóuxì ma? B: Hěn xǐhuan! Tā ___.",
+   "full": "A: 你哥哥喜欢玩游戏吗？ B: 很喜欢！他很想当职业选手。",
+   "full_reading": "A: Nǐ gēge xǐhuan wán yóuxì ma? B: Hěn xǐhuan! Tā hěn xiǎng dāng zhíyè xuǎnshǒu.",
+   "options": [
+    {
+     "text": "想当职业选手很",
+     "reading": "xiǎng dāng zhíyè xuǎnshǒu hěn",
+     "right": false,
+     "tag": "zh-hen-last",
+     "ru": "В 很喜欢 слово 很 стоит впереди. В 很想当 оно тоже впереди.",
+     "en": "In 很喜欢 the word 很 stands in front. In 很想当 it stands in front too."
+    },
+    {
+     "text": "很想是职业选手",
+     "reading": "hěn xiǎng shì zhíyè xuǎnshǒu",
+     "right": false,
+     "tag": "zh-xiang-shi",
+     "ru": "Он ещё не профессионал, а хочет им быть, поэтому не 是, а 当.",
+     "en": "He is not a professional yet, he wants to be one, so it is 当, not 是."
+    },
+    {
+     "text": "很想当职业选手",
+     "reading": "hěn xiǎng dāng zhíyè xuǎnshǒu",
+     "right": true,
+     "tag": null,
+     "ru": "Брат хочет стать кем-то: 想当, а «очень» — перед 想.",
+     "en": "The brother wants to become something: 想当, with \"very\" before 想."
+    }
+   ],
+   "translation_ru": "— Твой старший брат любит играть в игры? — Очень любит! Он очень хочет стать профессиональным игроком.",
+   "gloss": "当职业选手 dāng zhíyè xuǎnshǒu — быть профессиональным игроком"
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Здравствуйте! Мне шесть учебников китайского, спасибо!»",
+   "full": "您好！我要六本汉语书，谢谢！",
+   "full_reading": "Nín hǎo! Wǒ yào liù běn Hànyǔ shū, xièxie!",
+   "options": [
+    {
+     "text": "您好！我要六本汉语书，谢谢！",
+     "reading": "Nín hǎo! Wǒ yào liù běn Hànyǔ shū, xièxie!",
+     "right": true,
+     "tag": null,
+     "ru": "«Мне шесть учебников» — это просьба о вещи: 要, число, 本 и 汉语书.",
+     "en": "\"Six textbooks for me\" asks for a thing: 要, the number, 本 and 汉语书."
+    },
+    {
+     "text": "您好！我要六个本汉语书，谢谢！",
+     "reading": "Nín hǎo! Wǒ yào liù ge běn Hànyǔ shū, xièxie!",
+     "right": false,
+     "tag": "zh-ge-plus-measure",
+     "ru": "Между 六 и 汉语书 хватает одного счётного слова, 本.",
+     "en": "One measure word, 本, is enough between 六 and 汉语书."
+    },
+    {
+     "text": "您好！我要六汉语书，谢谢！",
+     "reading": "Nín hǎo! Wǒ yào liù Hànyǔ shū, xièxie!",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "В русской фразе после «шесть» сразу «учебников», а по-китайски нужно 六本汉语书.",
+     "en": "In the Russian sentence \"textbooks\" comes right after \"six\", but in Chinese it is 六本汉语书."
+    }
+   ],
+   "translation_ru": "Здравствуйте! Мне шесть учебников китайского, спасибо!",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Мой друг очень хочет стать учителем китайского»?",
+   "full": "我朋友很想当汉语老师。",
+   "full_reading": "Wǒ péngyou hěn xiǎng dāng Hànyǔ lǎoshī.",
+   "options": [
+    {
+     "text": "我朋友很想是汉语老师。",
+     "reading": "Wǒ péngyou hěn xiǎng shì Hànyǔ lǎoshī.",
+     "right": false,
+     "tag": "zh-xiang-shi",
+     "ru": "是 говорит, кто он сейчас. Для «хочет стать» нужно 当.",
+     "en": "是 says what he is now. For \"wants to be\" you need 当."
+    },
+    {
+     "text": "我朋友想很当汉语老师。",
+     "reading": "Wǒ péngyou xiǎng hěn dāng Hànyǔ lǎoshī.",
+     "right": false,
+     "tag": "zh-hen-after-xiang",
+     "ru": "很 разорвало 想当. Его место перед 想.",
+     "en": "很 has split 想当. Its place is before 想."
+    },
+    {
+     "text": "我朋友很想当汉语老师。",
+     "reading": "Wǒ péngyou hěn xiǎng dāng Hànyǔ lǎoshī.",
+     "right": true,
+     "tag": null,
+     "ru": "Профессию после «хочет стать» вводит 当: 很想当老师.",
+     "en": "After \"wants to be\", the job comes with 当: 很想当老师."
+    }
+   ],
+   "translation_ru": "Мой друг очень хочет стать учителем китайского.",
+   "gloss": "当 dāng — быть, работать кем-то"
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "您好！您累吗？",
+   "reading": "Nín hǎo! Nín lèi ma?",
+   "full": "医生，您好！我很想睡觉。",
+   "full_reading": "Yīshēng, nín hǎo! Wǒ hěn xiǎng shuì jiào.",
+   "options": [
+    {
+     "text": "医生，您好！我想很睡觉。",
+     "reading": "Yīshēng, nín hǎo! Wǒ xiǎng hěn shuì jiào.",
+     "right": false,
+     "tag": "zh-hen-after-xiang",
+     "ru": "Слова 很 и 想 поменялись местами: нужно 很想睡觉.",
+     "en": "The words 很 and 想 have changed places: it should be 很想睡觉."
+    },
+    {
+     "text": "医生，您好！我很想睡觉。",
+     "reading": "Yīshēng, nín hǎo! Wǒ hěn xiǎng shuì jiào.",
+     "right": true,
+     "tag": null,
+     "ru": "Спать — это действие, и желание называют словом 想.",
+     "en": "To sleep is an action, and the wish for it is 想."
+    },
+    {
+     "text": "医生，您好！我想睡觉很。",
+     "reading": "Yīshēng, nín hǎo! Wǒ xiǎng shuì jiào hěn.",
+     "right": false,
+     "tag": "zh-hen-last",
+     "ru": "很 после 睡觉 ни к чему не относится. Поставь его перед 想.",
+     "en": "After 睡觉, 很 belongs to nothing. Put it before 想."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Вы устали? — Доктор, здравствуйте! Я очень хочу спать.",
+   "gloss": "睡觉 shuì jiào — спать"
+  },
+  {
+   "theme": "zh-a1-xiang-yao",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 你喝咖啡吗？ B: 不喝，谢谢！我___茶。",
+   "reading": "A: Nǐ hē kāfēi ma? B: Bù hē, xièxie! Wǒ ___ chá.",
+   "full": "A: 你喝咖啡吗？ B: 不喝，谢谢！我要一杯茶。",
+   "full_reading": "A: Nǐ hē kāfēi ma? B: Bù hē, xièxie! Wǒ yào yì bēi chá.",
+   "options": [
+    {
+     "text": "要一杯",
+     "reading": "yào yì bēi",
+     "right": true,
+     "tag": null,
+     "ru": "Просишь чашку чая: 要 + 一杯茶.",
+     "en": "You ask for a cup of tea: 要 + 一杯茶."
+    },
+    {
+     "text": "要一个杯",
+     "reading": "yào yí ge bēi",
+     "right": false,
+     "tag": "zh-ge-plus-measure",
+     "ru": "Чай меряют чашками, 杯, и 个 перед ним уже не нужно.",
+     "en": "Tea is measured in cups, 杯, and 个 is not needed before it."
+    },
+    {
+     "text": "想一杯",
+     "reading": "xiǎng yì bēi",
+     "right": false,
+     "tag": "zh-xiang-noun",
+     "ru": "После 想 ждёшь действия, например 想喝. Саму вещь просят через 要.",
+     "en": "After 想 you expect an action, for example 想喝. For the thing itself, use 要."
+    }
+   ],
+   "translation_ru": "— Будешь кофе? — Нет, спасибо! Мне чашку чая.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "安娜很漂亮，___。",
+   "reading": "Ānnà hěn piàoliang, ___.",
+   "full": "安娜很漂亮，她也很高。",
+   "full_reading": "Ānnà hěn piàoliang, tā yě hěn gāo.",
+   "options": [
+    {
+     "text": "也她很高",
+     "reading": "yě tā hěn gāo",
+     "right": false,
+     "tag": "zh-ye-first",
+     "ru": "«И она» хочется начать с «и», но 也 идёт после 她, а не перед ним.",
+     "en": "You may want to begin with \"and\", but 也 comes after 她, not before it."
+    },
+    {
+     "text": "她也很高",
+     "reading": "tā yě hěn gāo",
+     "right": true,
+     "tag": null,
+     "ru": "Второе качество добавляет 也, и стоит оно после 她.",
+     "en": "也 adds the second quality, and it stands after 她."
+    },
+    {
+     "text": "她很高也",
+     "reading": "tā hěn gāo yě",
+     "right": false,
+     "tag": "zh-ye-last",
+     "ru": "«Тоже» в конце бывает по-русски, а 也 стоит перед 很高.",
+     "en": "Russian can put \"also\" at the end, but 也 stands before 很高."
+    }
+   ],
+   "translation_ru": "Анна красивая, и она высокая.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "A: 你喜欢这个手机吗？ B: 喜欢，它___！",
+   "reading": "A: Nǐ xǐhuan zhège shǒujī ma? B: Xǐhuan, tā ___!",
+   "full": "A: 你喜欢这个手机吗？ B: 喜欢，它很好，也很漂亮！",
+   "full_reading": "A: Nǐ xǐhuan zhège shǒujī ma? B: Xǐhuan, tā hěn hǎo, yě hěn piàoliang!",
+   "options": [
+    {
+     "text": "很好和很漂亮",
+     "reading": "hěn hǎo hé hěn piàoliang",
+     "right": false,
+     "tag": "zh-he-joins-adjectives",
+     "ru": "Телефон и компьютер соединит 和, а «хороший» и «красивый» — 也.",
+     "en": "和 can join a phone and a computer, but \"good\" and \"pretty\" take 也."
+    },
+    {
+     "text": "很好，很漂亮也",
+     "reading": "hěn hǎo, hěn piàoliang yě",
+     "right": false,
+     "tag": "zh-ye-last",
+     "ru": "Перед 很漂亮 пусто, а 也 стоит именно там.",
+     "en": "There is nothing before 很漂亮, and that is just where 也 goes."
+    },
+    {
+     "text": "很好，也很漂亮",
+     "reading": "hěn hǎo, yě hěn piàoliang",
+     "right": true,
+     "tag": null,
+     "ru": "Хвалишь дважды: 很好, потом 也很漂亮.",
+     "en": "You praise it twice: 很好, then 也很漂亮."
+    }
+   ],
+   "translation_ru": "— Тебе нравится этот телефон? — Нравится, он хороший и к тому же красивый!",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "pick_sentence",
+   "interest": "marvel_rivals",
+   "contrast": true,
+   "sentence": "Как сказать: «И я, и мой старший брат играем в эту игру»?",
+   "full": "我和我哥哥都玩这个游戏。",
+   "full_reading": "Wǒ hé wǒ gēge dōu wán zhège yóuxì.",
+   "options": [
+    {
+     "text": "我和我哥哥都玩这个游戏。",
+     "reading": "Wǒ hé wǒ gēge dōu wán zhège yóuxì.",
+     "right": true,
+     "tag": null,
+     "ru": "«И я, и брат» — одно 和 между ними и 都 перед 玩.",
+     "en": "\"Both I and my brother\" takes one 和 between them and 都 before 玩."
+    },
+    {
+     "text": "我和我哥哥玩都这个游戏。",
+     "reading": "Wǒ hé wǒ gēge wán dōu zhège yóuxì.",
+     "right": false,
+     "tag": "zh-dou-after-verb",
+     "ru": "После 玩 называют игру, а 都 ставят перед 玩.",
+     "en": "After 玩 you name the game, and 都 goes before 玩."
+    },
+    {
+     "text": "我也我哥哥都玩这个游戏。",
+     "reading": "Wǒ yě wǒ gēge dōu wán zhège yóuxì.",
+     "right": false,
+     "tag": "zh-ye-for-he",
+     "ru": "Русское «и…, и…» не переводят через 也: между людьми стоит 和.",
+     "en": "You do not translate the Russian \"and..., and...\" with 也: 和 stands between people."
+    }
+   ],
+   "translation_ru": "И я, и мой старший брат играем в эту игру.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Эта одежда красивая, и она новая»?",
+   "full": "这件衣服很漂亮，也很新。",
+   "full_reading": "Zhè jiàn yīfu hěn piàoliang, yě hěn xīn.",
+   "options": [
+    {
+     "text": "这件衣服很漂亮，很新也。",
+     "reading": "Zhè jiàn yīfu hěn piàoliang, hěn xīn yě.",
+     "right": false,
+     "tag": "zh-ye-last",
+     "ru": "После 很新 фраза закончена, 也 нужно перед ним.",
+     "en": "The sentence is complete after 很新, and 也 has to come before it."
+    },
+    {
+     "text": "这件衣服很漂亮和很新。",
+     "reading": "Zhè jiàn yīfu hěn piàoliang hé hěn xīn.",
+     "right": false,
+     "tag": "zh-he-joins-adjectives",
+     "ru": "Русское «и» соединяет и качества, а 和 так не умеет.",
+     "en": "The Russian \"and\" joins qualities as well, but 和 cannot do that."
+    },
+    {
+     "text": "这件衣服很漂亮，也很新。",
+     "reading": "Zhè jiàn yīfu hěn piàoliang, yě hěn xīn.",
+     "right": true,
+     "tag": null,
+     "ru": "«И» перед вторым качеством — это 也.",
+     "en": "The \"and\" before a second quality is 也."
+    }
+   ],
+   "translation_ru": "Эта одежда красивая, и она новая.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "你们好！你们是程序员吗？",
+   "reading": "Nǐmen hǎo! Nǐmen shì chéngxùyuán ma?",
+   "full": "您好！是，我和他都是程序员。",
+   "full_reading": "Nín hǎo! Shì, wǒ hé tā dōu shì chéngxùyuán.",
+   "options": [
+    {
+     "text": "您好！是，都我和他是程序员。",
+     "reading": "Nín hǎo! Shì, dōu wǒ hé tā shì chéngxùyuán.",
+     "right": false,
+     "tag": "zh-dou-first",
+     "ru": "«Оба мы» — порядок русский. 都 стоит за теми, о ком речь.",
+     "en": "\"Both we\" is the Russian order. 都 stands behind the people it is about."
+    },
+    {
+     "text": "您好！是，我和他都是程序员。",
+     "reading": "Nín hǎo! Shì, wǒ hé tā dōu shì chéngxùyuán.",
+     "right": true,
+     "tag": null,
+     "ru": "О двоих говорят 我和他, а 都 ставят перед 是.",
+     "en": "For two people you say 我和他, and 都 goes before 是."
+    },
+    {
+     "text": "您好！是，我和他是都程序员。",
+     "reading": "Nín hǎo! Shì, wǒ hé tā shì dōu chéngxùyuán.",
+     "right": false,
+     "tag": "zh-dou-after-verb",
+     "ru": "都 оказалось перед профессией, а должно быть перед 是.",
+     "en": "都 is before the job here, but it should be before 是."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Вы программисты? — Здравствуйте! Да, и я, и он программисты.",
+   "gloss": "程序员 chéngxùyuán — программист"
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你们是学生吗？",
+   "reading": "Nǐmen shì xuésheng ma?",
+   "full": "我是学生，他是老师。",
+   "full_reading": "Wǒ shì xuésheng, tā shì lǎoshī.",
+   "options": [
+    {
+     "text": "我是学生，他是老师。",
+     "reading": "Wǒ shì xuésheng, tā shì lǎoshī.",
+     "right": true,
+     "tag": null,
+     "ru": "В каждой фразе свой человек и своё 是, а между ними запятая.",
+     "en": "Each clause has its own person and its own 是, with a comma between them."
+    },
+    {
+     "text": "我是学生和他是老师。",
+     "reading": "Wǒ shì xuésheng hé tā shì lǎoshī.",
+     "right": false,
+     "tag": "zh-he-joins-clauses",
+     "ru": "«А он учитель» — отдельная фраза. Перед ней нужна запятая, а не 和.",
+     "en": "\"And he is a teacher\" is a clause of its own. It needs a comma before it, not 和."
+    },
+    {
+     "text": "我是学生，也他是老师。",
+     "reading": "Wǒ shì xuésheng, yě tā shì lǎoshī.",
+     "right": false,
+     "tag": "zh-ye-first",
+     "ru": "Вторая фраза начинается прямо с 他. 也 перед ним не ставят.",
+     "en": "The second clause begins with 他 itself. 也 does not go before it."
+    }
+   ],
+   "translation_ru": "— Вы студенты? — Я студент, а он учитель.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你们喝什么？",
+   "reading": "Nǐmen hē shénme?",
+   "full": "我和安娜都喝茶。",
+   "full_reading": "Wǒ hé Ānnà dōu hē chá.",
+   "options": [
+    {
+     "text": "我和安娜都喝茶。",
+     "reading": "Wǒ hé Ānnà dōu hē chá.",
+     "right": true,
+     "tag": null,
+     "ru": "和 между двумя людьми, 都 перед действием 喝.",
+     "en": "和 between the two people, 都 before the action 喝."
+    },
+    {
+     "text": "我和安娜喝都茶。",
+     "reading": "Wǒ hé Ānnà hē dōu chá.",
+     "right": false,
+     "tag": "zh-dou-after-verb",
+     "ru": "都 стоит перед чаем и разрывает 喝茶. Его место перед 喝.",
+     "en": "都 stands before the tea and breaks up 喝茶. Its place is before 喝."
+    },
+    {
+     "text": "我也安娜都喝茶。",
+     "reading": "Wǒ yě Ānnà dōu hē chá.",
+     "right": false,
+     "tag": "zh-ye-for-he",
+     "ru": "我也… значило бы «я тоже…». «Я и Анна» — 我和安娜.",
+     "en": "我也… would mean \"I also…\". \"Anna and I\" is 我和安娜."
+    }
+   ],
+   "translation_ru": "— Что вы пьёте? — И я, и Анна пьём чай.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Я читаю, а он пьёт чай»?",
+   "full": "我看书，他喝茶。",
+   "full_reading": "Wǒ kàn shū, tā hē chá.",
+   "options": [
+    {
+     "text": "我看书，也他喝茶。",
+     "reading": "Wǒ kàn shū, yě tā hē chá.",
+     "right": false,
+     "tag": "zh-ye-first",
+     "ru": "«А он» не переводят через 也, да и перед 他 оно не стоит.",
+     "en": "You do not translate \"and he\" with 也, and it does not stand before 他."
+    },
+    {
+     "text": "我看书和他喝茶。",
+     "reading": "Wǒ kàn shū hé tā hē chá.",
+     "right": false,
+     "tag": "zh-he-joins-clauses",
+     "ru": "我看书 и 他喝茶 — целые фразы, и 和 их не соединяет.",
+     "en": "我看书 and 他喝茶 are whole clauses, and 和 does not join them."
+    },
+    {
+     "text": "我看书，他喝茶。",
+     "reading": "Wǒ kàn shū, tā hē chá.",
+     "right": true,
+     "tag": null,
+     "ru": "Две фразы о двух людях: между ними хватает запятой.",
+     "en": "Two clauses about two people: a comma between them is enough."
+    }
+   ],
+   "translation_ru": "Я читаю, а он пьёт чай.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "A: 他们是学生吗？ B: 不是，___医生。",
+   "reading": "A: Tāmen shì xuésheng ma? B: Bú shì, ___ yīshēng.",
+   "full": "A: 他们是学生吗？ B: 不是，小王和小李都是医生。",
+   "full_reading": "A: Tāmen shì xuésheng ma? B: Bú shì, Xiǎo Wáng hé Xiǎo Lǐ dōu shì yīshēng.",
+   "options": [
+    {
+     "text": "小王也小李都是",
+     "reading": "Xiǎo Wáng yě Xiǎo Lǐ dōu shì",
+     "right": false,
+     "tag": "zh-ye-for-he",
+     "ru": "也 добавляет фразу или качество, а имена соединяет 和.",
+     "en": "也 adds a clause or a quality, while names are joined with 和."
+    },
+    {
+     "text": "小王和小李都是",
+     "reading": "Xiǎo Wáng hé Xiǎo Lǐ dōu shì",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала оба человека через 和, потом 都是.",
+     "en": "First the two people with 和, then 都是."
+    },
+    {
+     "text": "都小王和小李是",
+     "reading": "dōu Xiǎo Wáng hé Xiǎo Lǐ shì",
+     "right": false,
+     "tag": "zh-dou-first",
+     "ru": "По-русски «оба» может стоять первым, а 都 идёт после людей.",
+     "en": "In Russian \"both\" can come first, but 都 comes after the people."
+    }
+   ],
+   "translation_ru": "— Они студенты? — Нет, и Сяо Ван, и Сяо Ли — врачи.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "你们的经理好吗？",
+   "reading": "Nǐmen de jīnglǐ hǎo ma?",
+   "full": "他很好，也很忙。",
+   "full_reading": "Tā hěn hǎo, yě hěn máng.",
+   "options": [
+    {
+     "text": "他很好和很忙。",
+     "reading": "Tā hěn hǎo hé hěn máng.",
+     "right": false,
+     "tag": "zh-he-joins-adjectives",
+     "ru": "很好 и 很忙 — качества, а 和 соединяет людей и вещи.",
+     "en": "很好 and 很忙 are qualities, while 和 joins people and things."
+    },
+    {
+     "text": "他很好，也很忙。",
+     "reading": "Tā hěn hǎo, yě hěn máng.",
+     "right": true,
+     "tag": null,
+     "ru": "Два качества разделены запятой, а вместо «и» стоит 也.",
+     "en": "A comma stands between the two qualities, with 也 for \"and\"."
+    },
+    {
+     "text": "他很好，很忙也。",
+     "reading": "Tā hěn hǎo, hěn máng yě.",
+     "right": false,
+     "tag": "zh-ye-last",
+     "ru": "Запятая верна, но 也 попало в конец. Нужно 也很忙.",
+     "en": "The comma is right, but 也 has gone to the end. It should be 也很忙."
+    }
+   ],
+   "translation_ru": "— Как дела у вашего менеджера? — У него всё хорошо, и он очень занят.",
+   "gloss": "经理 jīnglǐ — менеджер, управляющий"
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "安娜二十岁，___。",
+   "reading": "Ānnà èrshí suì, ___.",
+   "full": "安娜二十岁，王丽也二十岁。",
+   "full_reading": "Ānnà èrshí suì, Wáng Lì yě èrshí suì.",
+   "options": [
+    {
+     "text": "王丽二十岁也",
+     "reading": "Wáng Lì èrshí suì yě",
+     "right": false,
+     "tag": "zh-ye-last",
+     "ru": "«…и Ван Ли тоже»: по-русски «тоже» последнее, а 也 идёт перед возрастом.",
+     "en": "In Russian \"also\" can come last, but 也 goes before the age."
+    },
+    {
+     "text": "和王丽二十岁",
+     "reading": "hé Wáng Lì èrshí suì",
+     "right": false,
+     "tag": "zh-he-opens-sentence",
+     "ru": "Имена соединить можно: 安娜和王丽. Но после запятой это новая фраза, и 和 там не нужно.",
+     "en": "You can join the names: 安娜和王丽. But after the comma it is a new clause, with no 和."
+    },
+    {
+     "text": "王丽也二十岁",
+     "reading": "Wáng Lì yě èrshí suì",
+     "right": true,
+     "tag": null,
+     "ru": "Возраст тот же, поэтому 也, и стоит оно после имени.",
+     "en": "The age is the same, so 也, and it stands after the name."
+    }
+   ],
+   "translation_ru": "Анне двадцать лет, и Ван Ли тоже двадцать.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "北京很大，___。",
+   "reading": "Běijīng hěn dà, ___.",
+   "full": "北京很大，上海也很大。",
+   "full_reading": "Běijīng hěn dà, Shànghǎi yě hěn dà.",
+   "options": [
+    {
+     "text": "上海也很大",
+     "reading": "Shànghǎi yě hěn dà",
+     "right": true,
+     "tag": null,
+     "ru": "После запятой идёт новая фраза: 上海, потом 也, потом 很大.",
+     "en": "A new clause comes after the comma: 上海, then 也, then 很大."
+    },
+    {
+     "text": "和上海很大",
+     "reading": "hé Shànghǎi hěn dà",
+     "right": false,
+     "tag": "zh-he-opens-sentence",
+     "ru": "和 соединяет слова: 北京和上海. А «и» перед новой фразой о другом городе — это 也.",
+     "en": "和 joins words: 北京和上海. For \"and\" before a new clause about another city, use 也."
+    },
+    {
+     "text": "也上海很大",
+     "reading": "yě Shànghǎi hěn dà",
+     "right": false,
+     "tag": "zh-ye-first",
+     "ru": "Сначала называют город, 上海, и только потом ставят 也.",
+     "en": "First name the city, 上海, and only then put 也."
+    }
+   ],
+   "translation_ru": "Пекин большой, и Шанхай тоже большой.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你爸爸妈妈好吗？",
+   "reading": "Nǐ bàba māma hǎo ma?",
+   "full": "我爸爸很好。我妈妈也很好。",
+   "full_reading": "Wǒ bàba hěn hǎo. Wǒ māma yě hěn hǎo.",
+   "options": [
+    {
+     "text": "我爸爸很好。和我妈妈很好。",
+     "reading": "Wǒ bàba hěn hǎo. Hé wǒ māma hěn hǎo.",
+     "right": false,
+     "tag": "zh-he-opens-sentence",
+     "ru": "Перед 和 точка, и соединять ему нечего. «И у мамы» — это 也 после 我妈妈.",
+     "en": "There is a full stop before 和, so it joins nothing. The \"too\" here is 也 after 我妈妈."
+    },
+    {
+     "text": "我爸爸很好。也我妈妈很好。",
+     "reading": "Wǒ bàba hěn hǎo. Yě wǒ māma hěn hǎo.",
+     "right": false,
+     "tag": "zh-ye-first",
+     "ru": "也 поставили перед 我妈妈, а нужно после.",
+     "en": "也 is before 我妈妈 here, but it should be after it."
+    },
+    {
+     "text": "我爸爸很好。我妈妈也很好。",
+     "reading": "Wǒ bàba hěn hǎo. Wǒ māma yě hěn hǎo.",
+     "right": true,
+     "tag": null,
+     "ru": "Второе предложение начинается с 我妈妈, а 也 идёт следом.",
+     "en": "The second sentence begins with 我妈妈, and 也 follows."
+    }
+   ],
+   "translation_ru": "— Как дела у твоих мамы и папы? — У папы всё хорошо. У мамы тоже всё хорошо.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "A: 你们玩这个游戏吗？ B: 玩！___玩家。",
+   "reading": "A: Nǐmen wán zhège yóuxì ma? B: Wán! ___ wánjiā.",
+   "full": "A: 你们玩这个游戏吗？ B: 玩！我和小李都是玩家。",
+   "full_reading": "A: Nǐmen wán zhège yóuxì ma? B: Wán! Wǒ hé Xiǎo Lǐ dōu shì wánjiā.",
+   "options": [
+    {
+     "text": "都我和小李是",
+     "reading": "Dōu wǒ hé Xiǎo Lǐ shì",
+     "right": false,
+     "tag": "zh-dou-first",
+     "ru": "都 собирает уже названных людей, поэтому стоит после 小李.",
+     "en": "都 sums up people already named, so it stands after 小李."
+    },
+    {
+     "text": "我和小李都是",
+     "reading": "Wǒ hé Xiǎo Lǐ dōu shì",
+     "right": true,
+     "tag": null,
+     "ru": "Кто: 我和小李. Дальше 都, и сразу за ним 是.",
+     "en": "Who: 我和小李. Then 都, with 是 right after it."
+    },
+    {
+     "text": "我和小李是都",
+     "reading": "Wǒ hé Xiǎo Lǐ shì dōu",
+     "right": false,
+     "tag": "zh-dou-after-verb",
+     "ru": "是 и 都 поменялись местами: верно 都是.",
+     "en": "是 and 都 have changed places: it should be 都是."
+    }
+   ],
+   "translation_ru": "— Вы играете в эту игру? — Играем! И я, и Сяо Ли — геймеры.",
+   "gloss": "玩家 wánjiā — игрок, геймер"
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "pick_sentence",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Как сказать: «Эта игра новая, и она красивая»?",
+   "full": "这个游戏很新，也很漂亮。",
+   "full_reading": "Zhège yóuxì hěn xīn, yě hěn piàoliang.",
+   "options": [
+    {
+     "text": "这个游戏很新，也很漂亮。",
+     "reading": "Zhège yóuxì hěn xīn, yě hěn piàoliang.",
+     "right": true,
+     "tag": null,
+     "ru": "Об одной игре говорят два качества: 很新, запятая, 也很漂亮.",
+     "en": "There are two qualities of one game: 很新, a comma, 也很漂亮."
+    },
+    {
+     "text": "这个游戏很新和它很漂亮。",
+     "reading": "Zhège yóuxì hěn xīn hé tā hěn piàoliang.",
+     "right": false,
+     "tag": "zh-he-joins-clauses",
+     "ru": "После 和 идёт целая фраза 它很漂亮, а фразы разделяет запятая.",
+     "en": "A whole clause, 它很漂亮, comes after 和, but clauses are divided by a comma."
+    },
+    {
+     "text": "这个游戏很新和很漂亮。",
+     "reading": "Zhège yóuxì hěn xīn hé hěn piàoliang.",
+     "right": false,
+     "tag": "zh-he-joins-adjectives",
+     "ru": "新 и 漂亮 говорят, какая игра. Между такими словами 和 не нужно.",
+     "en": "新 and 漂亮 say what the game is like. 和 does not go between such words here."
+    }
+   ],
+   "translation_ru": "Эта игра новая, и она красивая.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "你在哪儿？王丽呢？",
+   "reading": "Nǐ zài nǎr? Wáng Lì ne?",
+   "full": "我和王丽都在家。",
+   "full_reading": "Wǒ hé Wáng Lì dōu zài jiā.",
+   "options": [
+    {
+     "text": "我和王丽都在家。",
+     "reading": "Wǒ hé Wáng Lì dōu zài jiā.",
+     "right": true,
+     "tag": null,
+     "ru": "Оба в одном месте: 我和王丽, потом 都在家.",
+     "en": "Both are in one place: 我和王丽, then 都在家."
+    },
+    {
+     "text": "都我和王丽在家。",
+     "reading": "Dōu wǒ hé Wáng Lì zài jiā.",
+     "right": false,
+     "tag": "zh-dou-first",
+     "ru": "都 оказалось впереди людей. Поставь его перед 在.",
+     "en": "都 has gone ahead of the people. Put it before 在."
+    },
+    {
+     "text": "我也王丽都在家。",
+     "reading": "Wǒ yě Wáng Lì dōu zài jiā.",
+     "right": false,
+     "tag": "zh-ye-for-he",
+     "ru": "Имена людей не соединяют через 也. Для этого есть 和.",
+     "en": "You do not join people with 也. 和 is there for that."
+    }
+   ],
+   "translation_ru": "— Ты где? А Ван Ли? — И я, и Ван Ли дома.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "你们在哪儿？",
+   "reading": "Nǐmen zài nǎr?",
+   "full": "我在家，安娜在学校。",
+   "full_reading": "Wǒ zài jiā, Ānnà zài xuéxiào.",
+   "options": [
+    {
+     "text": "我在家和安娜在学校。",
+     "reading": "Wǒ zài jiā hé Ānnà zài xuéxiào.",
+     "right": false,
+     "tag": "zh-he-joins-clauses",
+     "ru": "和 связало бы слова, например 我和安娜, а здесь две фразы.",
+     "en": "和 would join words, such as 我和安娜, but here there are two clauses."
+    },
+    {
+     "text": "我在家，也安娜在学校。",
+     "reading": "Wǒ zài jiā, yě Ānnà zài xuéxiào.",
+     "right": false,
+     "tag": "zh-ye-first",
+     "ru": "Сначала тот, о ком речь, 安娜. 也 перед 安娜 не ставят.",
+     "en": "First comes the person, 安娜. 也 does not go before 安娜."
+    },
+    {
+     "text": "我在家，安娜在学校。",
+     "reading": "Wǒ zài jiā, Ānnà zài xuéxiào.",
+     "right": true,
+     "tag": null,
+     "ru": "Два человека в двух местах: две фразы через запятую.",
+     "en": "Two people in two places: two clauses with a comma."
+    }
+   ],
+   "translation_ru": "— Вы где? — Я дома, а Анна в школе.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «И Анна, и Марк любят чай и кофе»?",
+   "full": "安娜和马克都喜欢茶和咖啡。",
+   "full_reading": "Ānnà hé Mǎkè dōu xǐhuan chá hé kāfēi.",
+   "options": [
+    {
+     "text": "安娜也马克都喜欢茶和咖啡。",
+     "reading": "Ānnà yě Mǎkè dōu xǐhuan chá hé kāfēi.",
+     "right": false,
+     "tag": "zh-ye-for-he",
+     "ru": "Между 茶 и 咖啡 стоит 和, и между 安娜 и 马克 нужно оно же.",
+     "en": "和 stands between 茶 and 咖啡, and you need it between 安娜 and 马克 too."
+    },
+    {
+     "text": "安娜和马克都喜欢茶和咖啡。",
+     "reading": "Ānnà hé Mǎkè dōu xǐhuan chá hé kāfēi.",
+     "right": true,
+     "tag": null,
+     "ru": "和 здесь дважды: между людьми и между напитками.",
+     "en": "和 is used twice here: between the people and between the drinks."
+    },
+    {
+     "text": "都安娜和马克喜欢茶和咖啡。",
+     "reading": "Dōu Ānnà hé Mǎkè xǐhuan chá hé kāfēi.",
+     "right": false,
+     "tag": "zh-dou-first",
+     "ru": "都 стоит после людей, а не перед ними: сначала 安娜和马克, потом 都喜欢.",
+     "en": "都 stands after the people, not before them: first 安娜和马克, then 都喜欢."
+    }
+   ],
+   "translation_ru": "И Анна, и Марк любят чай и кофе.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "A: 你们喝什么？ B: ___。",
+   "reading": "A: Nǐmen hē shénme? B: ___.",
+   "full": "A: 你们喝什么？ B: 我喝水，他喝茶。",
+   "full_reading": "A: Nǐmen hē shénme? B: Wǒ hē shuǐ, tā hē chá.",
+   "options": [
+    {
+     "text": "我喝水，也他喝茶",
+     "reading": "Wǒ hē shuǐ, yě tā hē chá",
+     "right": false,
+     "tag": "zh-ye-first",
+     "ru": "也 не ставят перед 他. И «тоже» здесь ни к чему: напитки разные.",
+     "en": "也 does not stand before 他. And there is no \"also\" here: the drinks are different."
+    },
+    {
+     "text": "我喝水，他喝茶",
+     "reading": "Wǒ hē shuǐ, tā hē chá",
+     "right": true,
+     "tag": null,
+     "ru": "Каждый пьёт своё. Русское «а» здесь — просто запятая.",
+     "en": "Each drinks something else. The Russian \"and\" here is just a comma."
+    },
+    {
+     "text": "我喝水和他喝茶",
+     "reading": "Wǒ hē shuǐ hé tā hē chá",
+     "right": false,
+     "tag": "zh-he-joins-clauses",
+     "ru": "和 годится для 水和茶, а между двумя фразами ставят запятую.",
+     "en": "和 is fine in 水和茶, but between two clauses you put a comma."
+    }
+   ],
+   "translation_ru": "— Что вы пьёте? — Я пью воду, а он пьёт чай.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "A: 你们有新手机吗？ B: 有，___新手机。",
+   "reading": "A: Nǐmen yǒu xīn shǒujī ma? B: Yǒu, ___ xīn shǒujī.",
+   "full": "A: 你们有新手机吗？ B: 有，我和王丽都有新手机。",
+   "full_reading": "A: Nǐmen yǒu xīn shǒujī ma? B: Yǒu, wǒ hé Wáng Lì dōu yǒu xīn shǒujī.",
+   "options": [
+    {
+     "text": "我和王丽有都",
+     "reading": "wǒ hé Wáng Lì yǒu dōu",
+     "right": false,
+     "tag": "zh-dou-after-verb",
+     "ru": "После 有 идёт сразу вещь, 新手机, а 都 нужно раньше.",
+     "en": "The thing, 新手机, comes right after 有, and 都 has to be earlier."
+    },
+    {
+     "text": "都我和王丽有",
+     "reading": "dōu wǒ hé Wáng Lì yǒu",
+     "right": false,
+     "tag": "zh-dou-first",
+     "ru": "Прежде чем сказать «оба», назови, кто это: сначала 我和王丽, потом 都.",
+     "en": "Before you say \"both\", say who: first 我和王丽, then 都."
+    },
+    {
+     "text": "我和王丽都有",
+     "reading": "wǒ hé Wáng Lì dōu yǒu",
+     "right": true,
+     "tag": null,
+     "ru": "都 стоит после 我和王丽 и перед 有.",
+     "en": "都 stands after 我和王丽 and before 有."
+    }
+   ],
+   "translation_ru": "— У вас есть новые телефоны? — Есть, и у меня, и у Ван Ли новые телефоны.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "今天小王___。",
+   "reading": "Jīntiān Xiǎo Wáng ___.",
+   "full": "今天小王很忙，也很累。",
+   "full_reading": "Jīntiān Xiǎo Wáng hěn máng, yě hěn lèi.",
+   "options": [
+    {
+     "text": "很忙，也很累",
+     "reading": "hěn máng, yě hěn lèi",
+     "right": true,
+     "tag": null,
+     "ru": "Каждое качество со своим 很, между ними запятая и 也.",
+     "en": "Each quality has its own 很, with a comma and 也 between them."
+    },
+    {
+     "text": "很忙和很累",
+     "reading": "hěn máng hé hěn lèi",
+     "right": false,
+     "tag": "zh-he-joins-adjectives",
+     "ru": "По-русски «занят и устал», но между 很忙 и 很累 слово 和 не ставят.",
+     "en": "Russian says \"busy and tired\", but 和 does not go between 很忙 and 很累."
+    },
+    {
+     "text": "很忙，很累也",
+     "reading": "hěn máng, hěn lèi yě",
+     "right": false,
+     "tag": "zh-ye-last",
+     "ru": "也 стоит перед вторым качеством: 也很累.",
+     "en": "也 stands before the second quality: 也很累."
+    }
+   ],
+   "translation_ru": "Сегодня Сяо Ван занят и к тому же устал.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "A: 你们是俄罗斯人吗？ B: 是，___俄罗斯人。",
+   "reading": "A: Nǐmen shì Éluósī rén ma? B: Shì, ___ Éluósī rén.",
+   "full": "A: 你们是俄罗斯人吗？ B: 是，我和安娜都是俄罗斯人。",
+   "full_reading": "A: Nǐmen shì Éluósī rén ma? B: Shì, wǒ hé Ānnà dōu shì Éluósī rén.",
+   "options": [
+    {
+     "text": "我也安娜都是",
+     "reading": "wǒ yě Ānnà dōu shì",
+     "right": false,
+     "tag": "zh-ye-for-he",
+     "ru": "«И я, и Анна» похоже на «тоже», но между двумя людьми нужно 和, а не 也.",
+     "en": "\"Both I and Anna\" feels like \"also\", but between two people you need 和, not 也."
+    },
+    {
+     "text": "我和安娜是都",
+     "reading": "wǒ hé Ānnà shì dōu",
+     "right": false,
+     "tag": "zh-dou-after-verb",
+     "ru": "都 опоздало: оно идёт перед 是, а не после него.",
+     "en": "都 comes too late: it goes before 是, not after it."
+    },
+    {
+     "text": "我和安娜都是",
+     "reading": "wǒ hé Ānnà dōu shì",
+     "right": true,
+     "tag": null,
+     "ru": "Двух людей соединяет 和, а 都 стоит перед 是.",
+     "en": "和 joins two people, and 都 stands before 是."
+    }
+   ],
+   "translation_ru": "— Вы русские? — Да, и я, и Анна русские.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "医生，您好！我很累，___。",
+   "reading": "Yīshēng, nín hǎo! Wǒ hěn lèi, ___.",
+   "full": "医生，您好！我很累，也很冷。",
+   "full_reading": "Yīshēng, nín hǎo! Wǒ hěn lèi, yě hěn lěng.",
+   "options": [
+    {
+     "text": "和我很冷",
+     "reading": "hé wǒ hěn lěng",
+     "right": false,
+     "tag": "zh-he-opens-sentence",
+     "ru": "Русское «и мне холодно» начинается с «и», но 和 здесь не подходит: нужно 也很冷.",
+     "en": "The Russian clause begins with \"and\", but 和 does not fit here: it should be 也很冷."
+    },
+    {
+     "text": "也很冷",
+     "reading": "yě hěn lěng",
+     "right": true,
+     "tag": null,
+     "ru": "Второе состояние добавлено через 也: 很累，也很冷.",
+     "en": "The second feeling is added with 也: 很累，也很冷."
+    },
+    {
+     "text": "很冷也",
+     "reading": "hěn lěng yě",
+     "right": false,
+     "tag": "zh-ye-last",
+     "ru": "也 должно стоять перед 很冷, а не после.",
+     "en": "也 must stand before 很冷, not after it."
+    }
+   ],
+   "translation_ru": "Доктор, здравствуйте! Я устал, и мне холодно.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-he",
+   "kind": "pick_sentence",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Как сказать: «Он мой друг. И он наш капитан»?",
+   "full": "他是我朋友。他也是我们的队长。",
+   "full_reading": "Tā shì wǒ péngyou. Tā yě shì wǒmen de duìzhǎng.",
+   "options": [
+    {
+     "text": "他是我朋友。他也是我们的队长。",
+     "reading": "Tā shì wǒ péngyou. Tā yě shì wǒmen de duìzhǎng.",
+     "right": true,
+     "tag": null,
+     "ru": "«И» в начале предложения передаёт 也 после 他.",
+     "en": "For the \"and\" that opens the sentence, Chinese has 也 after 他."
+    },
+    {
+     "text": "他是我朋友。他是我们的队长也。",
+     "reading": "Tā shì wǒ péngyou. Tā shì wǒmen de duìzhǎng yě.",
+     "right": false,
+     "tag": "zh-ye-last",
+     "ru": "Место 也 — перед 是, а не после 队长.",
+     "en": "The place of 也 is before 是, not after 队长."
+    },
+    {
+     "text": "他是我朋友。和他是我们的队长。",
+     "reading": "Tā shì wǒ péngyou. Hé tā shì wǒmen de duìzhǎng.",
+     "right": false,
+     "tag": "zh-he-opens-sentence",
+     "ru": "和 стоит между двумя словами, а здесь перед ним точка.",
+     "en": "和 stands between two words, but here there is a full stop before it."
+    }
+   ],
+   "translation_ru": "Он мой друг. И он наш капитан.",
+   "gloss": "队长 duìzhǎng — капитан команды"
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "谢谢妈妈！这是一件___！",
+   "reading": "Xièxie māma! Zhè shì yí jiàn ___!",
+   "full": "谢谢妈妈！这是一件很漂亮的衣服！",
+   "full_reading": "Xièxie māma! Zhè shì yí jiàn hěn piàoliang de yīfu!",
+   "options": [
+    {
+     "text": "很漂亮衣服",
+     "reading": "hěn piàoliang yīfu",
+     "right": false,
+     "tag": "zh-de-omitted-after-hen",
+     "ru": "По-русски между «красивая» и «одежда» пусто, а после 很漂亮 нужно 的.",
+     "en": "Russian has nothing between \"pretty\" and \"clothes\", but after 很漂亮 you need 的."
+    },
+    {
+     "text": "很漂亮的衣服",
+     "reading": "hěn piàoliang de yīfu",
+     "right": true,
+     "tag": null,
+     "ru": "Перед признаком стоит 很, значит, после него нужно 的.",
+     "en": "很 stands before the quality, so 的 is needed after it."
+    },
+    {
+     "text": "衣服很漂亮的",
+     "reading": "yīfu hěn piàoliang de",
+     "right": false,
+     "tag": "zh-adjective-after-noun",
+     "ru": "Сначала какая, потом что: 很漂亮的 идёт перед 衣服.",
+     "en": "First what it is like, then what it is: 很漂亮的 comes before 衣服."
+    }
+   ],
+   "translation_ru": "Спасибо, мама! Это красивая вещь!",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "我很喜欢你的手机！",
+   "reading": "Wǒ hěn xǐhuan nǐ de shǒujī!",
+   "full": "谢谢！这是一个很新的手机。",
+   "full_reading": "Xièxie! Zhè shì yí ge hěn xīn de shǒujī.",
+   "options": [
+    {
+     "text": "谢谢！这是一个手机很新的。",
+     "reading": "Xièxie! Zhè shì yí ge shǒujī hěn xīn de.",
+     "right": false,
+     "tag": "zh-adjective-after-noun",
+     "ru": "После 一个 ждут описание, а потом предмет. Здесь наоборот.",
+     "en": "After 一个 you expect the description and then the thing. Here it is the other way round."
+    },
+    {
+     "text": "谢谢！这是一个很的新手机。",
+     "reading": "Xièxie! Zhè shì yí ge hěn de xīn shǒujī.",
+     "right": false,
+     "tag": "zh-de-before-adjective",
+     "ru": "的 связывает 新 с телефоном, поэтому идёт после 新.",
+     "en": "的 ties 新 to the phone, so it comes after 新."
+    },
+    {
+     "text": "谢谢！这是一个很新的手机。",
+     "reading": "Xièxie! Zhè shì yí ge hěn xīn de shǒujī.",
+     "right": true,
+     "tag": null,
+     "ru": "Телефон описывает 很新的, и стоит оно перед 手机.",
+     "en": "很新的 describes the phone, and it stands before 手机."
+    }
+   ],
+   "translation_ru": "— Мне очень нравится твой телефон! — Спасибо! Это новый телефон.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "A: 俄罗斯大吗？ B: 很大，俄罗斯有___。",
+   "reading": "A: Éluósī dà ma? B: Hěn dà, Éluósī yǒu ___.",
+   "full": "A: 俄罗斯大吗？ B: 很大，俄罗斯有很多很大的城市。",
+   "full_reading": "A: Éluósī dà ma? B: Hěn dà, Éluósī yǒu hěn duō hěn dà de chéngshì.",
+   "options": [
+    {
+     "text": "很多很大的城市",
+     "reading": "hěn duō hěn dà de chéngshì",
+     "right": true,
+     "tag": null,
+     "ru": "«Много» перед предметом — 很多, а «больших» — 很大的.",
+     "en": "\"Many\" before a thing is 很多, and \"big\" is 很大的."
+    },
+    {
+     "text": "很多很的大城市",
+     "reading": "hěn duō hěn de dà chéngshì",
+     "right": false,
+     "tag": "zh-de-before-adjective",
+     "ru": "很多 верно, но дальше 的 стоит не там: 很大的.",
+     "en": "很多 is right, but the 的 after it is in the wrong place: 很大的."
+    },
+    {
+     "text": "多很大的城市",
+     "reading": "duō hěn dà de chéngshì",
+     "right": false,
+     "tag": "zh-duo-for-henduo",
+     "ru": "«Много» перевели одним 多, а перед предметом говорят 很多.",
+     "en": "\"Many\" is translated with 多 alone, but before a thing you say 很多."
+    }
+   ],
+   "translation_ru": "— Россия большая? — Большая, в России много больших городов.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "我去商店，你要什么？",
+   "reading": "Wǒ qù shāngdiàn, nǐ yào shénme?",
+   "full": "我要很多很大的苹果！",
+   "full_reading": "Wǒ yào hěn duō hěn dà de píngguǒ!",
+   "options": [
+    {
+     "text": "我要很多很的大苹果！",
+     "reading": "Wǒ yào hěn duō hěn de dà píngguǒ!",
+     "right": false,
+     "tag": "zh-de-before-adjective",
+     "ru": "Второе 很 относится к 大, и 的 между ними лишнее.",
+     "en": "The second 很 belongs to 大, and 的 is out of place between them."
+    },
+    {
+     "text": "我要多很大的苹果！",
+     "reading": "Wǒ yào duō hěn dà de píngguǒ!",
+     "right": false,
+     "tag": "zh-duo-for-henduo",
+     "ru": "Чтобы яблок стало «много», к 多 нужно добавить 很.",
+     "en": "To get \"many\" apples, you have to add 很 to 多."
+    },
+    {
+     "text": "我要很多很大的苹果！",
+     "reading": "Wǒ yào hěn duō hěn dà de píngguǒ!",
+     "right": true,
+     "tag": null,
+     "ru": "После 要 идёт 很多, потом 很大的 и сами яблоки.",
+     "en": "After 要 comes 很多, then 很大的 and the apples themselves."
+    }
+   ],
+   "translation_ru": "— Я иду в магазин, что тебе? — Мне много больших яблок!",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «У Анны есть красивая книга»?",
+   "full": "安娜有一本很漂亮的书。",
+   "full_reading": "Ānnà yǒu yì běn hěn piàoliang de shū.",
+   "options": [
+    {
+     "text": "安娜有一本很漂亮书。",
+     "reading": "Ānnà yǒu yì běn hěn piàoliang shū.",
+     "right": false,
+     "tag": "zh-de-omitted-after-hen",
+     "ru": "Признак с 很 не ставят прямо к 书, им нужно 的.",
+     "en": "A quality with 很 does not go straight before 书, it needs 的."
+    },
+    {
+     "text": "安娜有一本很漂亮的书。",
+     "reading": "Ānnà yǒu yì běn hěn piàoliang de shū.",
+     "right": true,
+     "tag": null,
+     "ru": "Книга какая? 很漂亮的. И это стоит перед 书.",
+     "en": "What is the book like? 很漂亮的. And that stands before 书."
+    },
+    {
+     "text": "安娜有一本很的漂亮书。",
+     "reading": "Ānnà yǒu yì běn hěn de piàoliang shū.",
+     "right": false,
+     "tag": "zh-de-before-adjective",
+     "ru": "很 и 漂亮 разлучать нельзя: 的 идёт после них обоих.",
+     "en": "You cannot part 很 and 漂亮: 的 comes after them both."
+    }
+   ],
+   "translation_ru": "У Анны есть красивая книга.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "来我家玩游戏！我家有一张___。",
+   "reading": "Lái wǒ jiā wán yóuxì! Wǒ jiā yǒu yì zhāng ___.",
+   "full": "来我家玩游戏！我家有一张很大的桌子。",
+   "full_reading": "Lái wǒ jiā wán yóuxì! Wǒ jiā yǒu yì zhāng hěn dà de zhuōzi.",
+   "options": [
+    {
+     "text": "很大的桌子",
+     "reading": "hěn dà de zhuōzi",
+     "right": true,
+     "tag": null,
+     "ru": "Какой стол? 很大的. Признак с 的 стоит перед 桌子.",
+     "en": "What is the table like? 很大的. The quality with 的 stands before 桌子."
+    },
+    {
+     "text": "很大桌子",
+     "reading": "hěn dà zhuōzi",
+     "right": false,
+     "tag": "zh-de-omitted-after-hen",
+     "ru": "На русский слух всё на месте, но после 很大 нужно 的.",
+     "en": "To a Russian ear nothing is missing, but 的 is needed after 很大."
+    },
+    {
+     "text": "很的大桌子",
+     "reading": "hěn de dà zhuōzi",
+     "right": false,
+     "tag": "zh-de-before-adjective",
+     "ru": "的 стоит сразу после 很, а должно закрывать весь признак 很大.",
+     "en": "的 stands right after 很, but it should close the whole quality 很大."
+    }
+   ],
+   "translation_ru": "Приходи ко мне играть! У меня дома большой стол.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Как сказать: «Многим менеджерам нравятся большие столы»?",
+   "full": "很多经理喜欢很大的桌子。",
+   "full_reading": "Hěn duō jīnglǐ xǐhuan hěn dà de zhuōzi.",
+   "options": [
+    {
+     "text": "很多经理喜欢很大的桌子。",
+     "reading": "Hěn duō jīnglǐ xǐhuan hěn dà de zhuōzi.",
+     "right": true,
+     "tag": null,
+     "ru": "Перед людьми 很多 без 的, перед столом 很大 с 的.",
+     "en": "很多 stands before the people without 的, and 很大 before the desk with 的."
+    },
+    {
+     "text": "很多经理喜欢很大桌子。",
+     "reading": "Hěn duō jīnglǐ xǐhuan hěn dà zhuōzi.",
+     "right": false,
+     "tag": "zh-de-omitted-after-hen",
+     "ru": "В конце пропало 的: между 很大 и 桌子 оно нужно.",
+     "en": "The 的 near the end is gone: it is needed between 很大 and 桌子."
+    },
+    {
+     "text": "多经理喜欢很大的桌子。",
+     "reading": "Duō jīnglǐ xǐhuan hěn dà de zhuōzi.",
+     "right": false,
+     "tag": "zh-duo-for-henduo",
+     "ru": "«Многие» — тоже 很多. Одного 多 перед 经理 мало.",
+     "en": "\"Many\" people is 很多 too. 多 alone is not enough before 经理."
+    }
+   ],
+   "translation_ru": "Многим менеджерам нравятся большие столы.",
+   "gloss": "经理 jīnglǐ — менеджер, управляющий"
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "那是一本___，我不买。",
+   "reading": "Nà shì yì běn ___, wǒ bù mǎi.",
+   "full": "那是一本很贵的书，我不买。",
+   "full_reading": "Nà shì yì běn hěn guì de shū, wǒ bù mǎi.",
+   "options": [
+    {
+     "text": "书很贵的",
+     "reading": "shū hěn guì de",
+     "right": false,
+     "tag": "zh-adjective-after-noun",
+     "ru": "«Книга дорогая» по-русски можно, но после 一本 признак идёт раньше книги.",
+     "en": "Russian allows \"a book expensive\", but after 一本 the quality comes before the book."
+    },
+    {
+     "text": "很贵书",
+     "reading": "hěn guì shū",
+     "right": false,
+     "tag": "zh-de-omitted-after-hen",
+     "ru": "很贵 и 书 стоят вплотную, а между ними должно быть 的.",
+     "en": "很贵 and 书 stand side by side, but 的 should be between them."
+    },
+    {
+     "text": "很贵的书",
+     "reading": "hěn guì de shū",
+     "right": true,
+     "tag": null,
+     "ru": "Признак 很贵 соединяет с книгой слово 的.",
+     "en": "The word 的 joins the quality 很贵 to the book."
+    }
+   ],
+   "translation_ru": "Вон там дорогая книга, я её не покупаю.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "李医生，您的房间大吗？",
+   "reading": "Lǐ yīshēng, nín de fángjiān dà ma?",
+   "full": "不大，这是一个很小的房间。",
+   "full_reading": "Bú dà, zhè shì yí ge hěn xiǎo de fángjiān.",
+   "options": [
+    {
+     "text": "不大，这是一个很小房间。",
+     "reading": "Bú dà, zhè shì yí ge hěn xiǎo fángjiān.",
+     "right": false,
+     "tag": "zh-de-omitted-after-hen",
+     "ru": "После 很小 потерялось 的.",
+     "en": "The 的 after 很小 is lost."
+    },
+    {
+     "text": "不大，这是一个很小的房间。",
+     "reading": "Bú dà, zhè shì yí ge hěn xiǎo de fángjiān.",
+     "right": true,
+     "tag": null,
+     "ru": "小 стоит с 很, и к 房间 его присоединяет 的.",
+     "en": "小 stands with 很, and 的 joins it to 房间."
+    },
+    {
+     "text": "不大，这是一个房间很小的。",
+     "reading": "Bú dà, zhè shì yí ge fángjiān hěn xiǎo de.",
+     "right": false,
+     "tag": "zh-adjective-after-noun",
+     "ru": "Комната названа раньше своего признака, а нужно позже.",
+     "en": "The room is named before its quality, but it should come after it."
+    }
+   ],
+   "translation_ru": "— Доктор Ли, у вас большой кабинет? — Небольшой, это маленький кабинет.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «У Ван Ли много дорогой одежды»?",
+   "full": "王丽有很多很贵的衣服。",
+   "full_reading": "Wáng Lì yǒu hěn duō hěn guì de yīfu.",
+   "options": [
+    {
+     "text": "王丽有多很贵的衣服。",
+     "reading": "Wáng Lì yǒu duō hěn guì de yīfu.",
+     "right": false,
+     "tag": "zh-duo-for-henduo",
+     "ru": "В «много одежды» нет слова «очень», но по-китайски 很 здесь нужно: 很多.",
+     "en": "\"A lot of clothes\" has no \"very\" in it, but Chinese needs 很 here: 很多."
+    },
+    {
+     "text": "王丽有很多很贵的衣服。",
+     "reading": "Wáng Lì yǒu hěn duō hěn guì de yīfu.",
+     "right": true,
+     "tag": null,
+     "ru": "После 很多 нет 的, а после 很贵 оно есть.",
+     "en": "There is no 的 after 很多, but there is one after 很贵."
+    },
+    {
+     "text": "王丽有很多很贵衣服。",
+     "reading": "Wáng Lì yǒu hěn duō hěn guì yīfu.",
+     "right": false,
+     "tag": "zh-de-omitted-after-hen",
+     "ru": "Без 的 обходится 很多, а признаку 很贵 оно нужно.",
+     "en": "很多 does without 的, but the quality 很贵 needs it."
+    }
+   ],
+   "translation_ru": "У Ван Ли много дорогой одежды.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "你的朋友喜欢什么游戏？",
+   "reading": "Nǐ de péngyou xǐhuan shénme yóuxì?",
+   "full": "我的很多朋友喜欢很新的游戏。",
+   "full_reading": "Wǒ de hěn duō péngyou xǐhuan hěn xīn de yóuxì.",
+   "options": [
+    {
+     "text": "我的很多朋友喜欢很的新游戏。",
+     "reading": "Wǒ de hěn duō péngyou xǐhuan hěn de xīn yóuxì.",
+     "right": false,
+     "tag": "zh-de-before-adjective",
+     "ru": "Игра «новая» — 很新的. Слово 的 идёт третьим, а не вторым.",
+     "en": "The game is 很新的. The word 的 comes third, not second."
+    },
+    {
+     "text": "我的多朋友喜欢很新的游戏。",
+     "reading": "Wǒ de duō péngyou xǐhuan hěn xīn de yóuxì.",
+     "right": false,
+     "tag": "zh-duo-for-henduo",
+     "ru": "«Много друзей» — 很多朋友. Без 很 так не говорят.",
+     "en": "\"Many friends\" is 很多朋友. It is not said without 很."
+    },
+    {
+     "text": "我的很多朋友喜欢很新的游戏。",
+     "reading": "Wǒ de hěn duō péngyou xǐhuan hěn xīn de yóuxì.",
+     "right": true,
+     "tag": null,
+     "ru": "«Многие друзья» — 很多朋友, «новая игра» с 很 — 很新的游戏.",
+     "en": "\"Many friends\" is 很多朋友, and \"a new game\" with 很 is 很新的游戏."
+    }
+   ],
+   "translation_ru": "— Какие игры нравятся твоим друзьям? — Многим моим друзьям нравятся новые игры.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "这是什么？",
+   "reading": "Zhè shì shénme?",
+   "full": "这是一个很大的苹果！",
+   "full_reading": "Zhè shì yí ge hěn dà de píngguǒ!",
+   "options": [
+    {
+     "text": "这是一个很大的苹果！",
+     "reading": "Zhè shì yí ge hěn dà de píngguǒ!",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала 很大的, потом 苹果: признак перед предметом.",
+     "en": "First 很大的, then 苹果: the quality before the thing."
+    },
+    {
+     "text": "这是一个很的大苹果！",
+     "reading": "Zhè shì yí ge hěn de dà píngguǒ!",
+     "right": false,
+     "tag": "zh-de-before-adjective",
+     "ru": "Перед 大 стоит только 很, а 的 — между 大 и 苹果.",
+     "en": "Only 很 stands before 大, and 的 goes between 大 and 苹果."
+    },
+    {
+     "text": "这是一个苹果很大的！",
+     "reading": "Zhè shì yí ge píngguǒ hěn dà de!",
+     "right": false,
+     "tag": "zh-adjective-after-noun",
+     "ru": "Признак стоит после яблока, а должен стоять перед ним.",
+     "en": "The quality stands after the apple, but it should stand before it."
+    }
+   ],
+   "translation_ru": "— Что это? — Это большое яблоко!",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "比赛在上海，这是一个___。",
+   "reading": "Bǐsài zài Shànghǎi, zhè shì yí ge ___.",
+   "full": "比赛在上海，这是一个很大的城市。",
+   "full_reading": "Bǐsài zài Shànghǎi, zhè shì yí ge hěn dà de chéngshì.",
+   "options": [
+    {
+     "text": "城市很大的",
+     "reading": "chéngshì hěn dà de",
+     "right": false,
+     "tag": "zh-adjective-after-noun",
+     "ru": "Признак оказался позади города, а его место впереди.",
+     "en": "The quality is behind the city, but its place is in front."
+    },
+    {
+     "text": "很的大城市",
+     "reading": "hěn de dà chéngshì",
+     "right": false,
+     "tag": "zh-de-before-adjective",
+     "ru": "Слово 的 не ставят между 很 и 大. Оно нужно после 大.",
+     "en": "You do not put 的 between 很 and 大. It is needed after 大."
+    },
+    {
+     "text": "很大的城市",
+     "reading": "hěn dà de chéngshì",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала признак 很大, потом 的, в конце 城市.",
+     "en": "First the quality 很大, then 的, and 城市 at the end."
+    }
+   ],
+   "translation_ru": "Матч в Шанхае, это большой город.",
+   "gloss": "比赛 bǐsài — матч, соревнование"
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Многие студенты хотят купить большой телефон»?",
+   "full": "很多学生想买很大的手机。",
+   "full_reading": "Hěn duō xuésheng xiǎng mǎi hěn dà de shǒujī.",
+   "options": [
+    {
+     "text": "多学生想买很大的手机。",
+     "reading": "Duō xuésheng xiǎng mǎi hěn dà de shǒujī.",
+     "right": false,
+     "tag": "zh-duo-for-henduo",
+     "ru": "Перед 学生 нужно 很多. Слово 多 само за «многие» не работает.",
+     "en": "You need 很多 before 学生. The word 多 cannot do the job of \"many\" alone."
+    },
+    {
+     "text": "很多学生想买很大的手机。",
+     "reading": "Hěn duō xuésheng xiǎng mǎi hěn dà de shǒujī.",
+     "right": true,
+     "tag": null,
+     "ru": "很多 стоит перед 学生, а 很大的 — перед 手机.",
+     "en": "很多 stands before 学生, and 很大的 before 手机."
+    },
+    {
+     "text": "很多学生想买很的大手机。",
+     "reading": "Hěn duō xuésheng xiǎng mǎi hěn de dà shǒujī.",
+     "right": false,
+     "tag": "zh-de-before-adjective",
+     "ru": "Начало верное, а в конце 的 ушло влево: нужно 很大的.",
+     "en": "The beginning is right, but later 的 has moved to the left: it should be 很大的."
+    }
+   ],
+   "translation_ru": "Многие студенты хотят купить большой телефон.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "您好！我要一个___。",
+   "reading": "Nín hǎo! Wǒ yào yí ge ___.",
+   "full": "您好！我要一个很大的房间。",
+   "full_reading": "Nín hǎo! Wǒ yào yí ge hěn dà de fángjiān.",
+   "options": [
+    {
+     "text": "很大的房间",
+     "reading": "hěn dà de fángjiān",
+     "right": true,
+     "tag": null,
+     "ru": "Порядок такой: 很, признак 大, потом 的 и 房间.",
+     "en": "The order is 很, the quality 大, then 的 and 房间."
+    },
+    {
+     "text": "很的大房间",
+     "reading": "hěn de dà fángjiān",
+     "right": false,
+     "tag": "zh-de-before-adjective",
+     "ru": "的 поспешило: оно стоит после 大, а не после 很.",
+     "en": "的 comes too early: it stands after 大, not after 很."
+    },
+    {
+     "text": "很大房间",
+     "reading": "hěn dà fángjiān",
+     "right": false,
+     "tag": "zh-de-omitted-after-hen",
+     "ru": "大房间 без 很 сказать можно, а с 很 нужно и 的.",
+     "en": "You can say 大房间 without 很, but with 很 you need 的 too."
+    }
+   ],
+   "translation_ru": "Здравствуйте! Мне нужен большой номер.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "A: 您好！这是您的桌子。 B: 谢谢！这是一张___！",
+   "reading": "A: Nín hǎo! Zhè shì nín de zhuōzi. B: Xièxie! Zhè shì yì zhāng ___!",
+   "full": "A: 您好！这是您的桌子。 B: 谢谢！这是一张很漂亮的桌子！",
+   "full_reading": "A: Nín hǎo! Zhè shì nín de zhuōzi. B: Xièxie! Zhè shì yì zhāng hěn piàoliang de zhuōzi!",
+   "options": [
+    {
+     "text": "很漂亮的桌子",
+     "reading": "hěn piàoliang de zhuōzi",
+     "right": true,
+     "tag": null,
+     "ru": "Хвалишь стол: признак 很漂亮, за ним 的 и предмет.",
+     "en": "You praise the desk: the quality 很漂亮, then 的 and the thing."
+    },
+    {
+     "text": "很的漂亮桌子",
+     "reading": "hěn de piàoliang zhuōzi",
+     "right": false,
+     "tag": "zh-de-before-adjective",
+     "ru": "的 вклинилось между 很 и 漂亮. Верно 很漂亮的.",
+     "en": "的 has got between 很 and 漂亮. The right form is 很漂亮的."
+    },
+    {
+     "text": "桌子很漂亮的",
+     "reading": "zhuōzi hěn piàoliang de",
+     "right": false,
+     "tag": "zh-adjective-after-noun",
+     "ru": "После 一张 нельзя сразу назвать стол, а признак оставить на конец.",
+     "en": "After 一张 you cannot name the desk at once and leave the quality to the end."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Это ваш стол. — Спасибо! Это красивый стол!",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 你们家有什么书？ B: 我们家有___。",
+   "reading": "A: Nǐmen jiā yǒu shénme shū? B: Wǒmen jiā yǒu ___.",
+   "full": "A: 你们家有什么书？ B: 我们家有很多很漂亮的书。",
+   "full_reading": "A: Nǐmen jiā yǒu shénme shū? B: Wǒmen jiā yǒu hěn duō hěn piàoliang de shū.",
+   "options": [
+    {
+     "text": "多很漂亮的书",
+     "reading": "duō hěn piàoliang de shū",
+     "right": false,
+     "tag": "zh-duo-for-henduo",
+     "ru": "Книг много, но одно 多 перед ними не ставят: нужно 很多.",
+     "en": "There are many books, but 多 alone does not stand before them: use 很多."
+    },
+    {
+     "text": "很多很的漂亮书",
+     "reading": "hěn duō hěn de piàoliang shū",
+     "right": false,
+     "tag": "zh-de-before-adjective",
+     "ru": "漂亮 должно идти сразу за вторым 很, а 的 — после 漂亮.",
+     "en": "漂亮 should come right after the second 很, and 的 after 漂亮."
+    },
+    {
+     "text": "很多很漂亮的书",
+     "reading": "hěn duō hěn piàoliang de shū",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала сколько, 很多, потом какие, 很漂亮的.",
+     "en": "First how many, 很多, then what they are like, 很漂亮的."
+    }
+   ],
+   "translation_ru": "— Какие у вас дома книги? — У нас дома много красивых книг.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "这个游戏有___，我很喜欢！",
+   "reading": "Zhège yóuxì yǒu ___, wǒ hěn xǐhuan!",
+   "full": "这个游戏有很多很漂亮的衣服，我很喜欢！",
+   "full_reading": "Zhège yóuxì yǒu hěn duō hěn piàoliang de yīfu, wǒ hěn xǐhuan!",
+   "options": [
+    {
+     "text": "多很漂亮的衣服",
+     "reading": "duō hěn piàoliang de yīfu",
+     "right": false,
+     "tag": "zh-duo-for-henduo",
+     "ru": "Второе 很 есть, а первое пропало: «много» — 很多.",
+     "en": "The second 很 is there, but the first is gone: \"many\" is 很多."
+    },
+    {
+     "text": "很多很漂亮的衣服",
+     "reading": "hěn duō hěn piàoliang de yīfu",
+     "right": true,
+     "tag": null,
+     "ru": "Два 很: одно в 很多, другое перед 漂亮, и после 漂亮 стоит 的.",
+     "en": "There are two 很: one in 很多, the other before 漂亮, with 的 after 漂亮."
+    },
+    {
+     "text": "很多很的漂亮衣服",
+     "reading": "hěn duō hěn de piàoliang yīfu",
+     "right": false,
+     "tag": "zh-de-before-adjective",
+     "ru": "Сначала весь признак, 很漂亮, и только за ним 的.",
+     "en": "First the whole quality, 很漂亮, and only after it 的."
+    }
+   ],
+   "translation_ru": "В этой игре много красивых костюмов, мне очень нравится!",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "李明有一个___，他很喜欢。",
+   "reading": "Lǐ Míng yǒu yí ge ___, tā hěn xǐhuan.",
+   "full": "李明有一个很新的手机，他很喜欢。",
+   "full_reading": "Lǐ Míng yǒu yí ge hěn xīn de shǒujī, tā hěn xǐhuan.",
+   "options": [
+    {
+     "text": "很的新手机",
+     "reading": "hěn de xīn shǒujī",
+     "right": false,
+     "tag": "zh-de-before-adjective",
+     "ru": "很的 вместе не ставят: 很 относится прямо к 新.",
+     "en": "很的 does not go together: 很 belongs right beside 新."
+    },
+    {
+     "text": "很新的手机",
+     "reading": "hěn xīn de shǒujī",
+     "right": true,
+     "tag": null,
+     "ru": "很 + 新 + 的, и только потом 手机.",
+     "en": "很 + 新 + 的, and only then 手机."
+    },
+    {
+     "text": "很新手机",
+     "reading": "hěn xīn shǒujī",
+     "right": false,
+     "tag": "zh-de-omitted-after-hen",
+     "ru": "Коротко было бы 新手机. Но здесь есть 很, а с ним нужно 的.",
+     "en": "The short form would be 新手机. But 很 is here, and it needs 的."
+    }
+   ],
+   "translation_ru": "У Ли Мина новый телефон, он ему очень нравится.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 您好！您要什么衣服？ B: 我女儿四岁，我要一件___。",
+   "reading": "A: Nín hǎo! Nín yào shénme yīfu? B: Wǒ nǚ'ér sì suì, wǒ yào yí jiàn ___.",
+   "full": "A: 您好！您要什么衣服？ B: 我女儿四岁，我要一件很小的衣服。",
+   "full_reading": "A: Nín hǎo! Nín yào shénme yīfu? B: Wǒ nǚ'ér sì suì, wǒ yào yí jiàn hěn xiǎo de yīfu.",
+   "options": [
+    {
+     "text": "很的小衣服",
+     "reading": "hěn de xiǎo yīfu",
+     "right": false,
+     "tag": "zh-de-before-adjective",
+     "ru": "Слова нужные, но 的 должно быть после 小: 很小的.",
+     "en": "The words are the right ones, but 的 should be after 小: 很小的."
+    },
+    {
+     "text": "很小衣服",
+     "reading": "hěn xiǎo yīfu",
+     "right": false,
+     "tag": "zh-de-omitted-after-hen",
+     "ru": "Между 很小 и 衣服 нужен «мостик», слово 的.",
+     "en": "很小 and 衣服 need a bridge between them, the word 的."
+    },
+    {
+     "text": "很小的衣服",
+     "reading": "hěn xiǎo de yīfu",
+     "right": true,
+     "tag": null,
+     "ru": "Есть 很, поэтому перед 衣服 стоит 的.",
+     "en": "There is 很, so 的 stands before 衣服."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Какую одежду вам? — Моей дочери четыре года, мне нужна маленькая вещь.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "学生喜欢什么房间？",
+   "reading": "Xuésheng xǐhuan shénme fángjiān?",
+   "full": "很多学生喜欢很大的房间。",
+   "full_reading": "Hěn duō xuésheng xǐhuan hěn dà de fángjiān.",
+   "options": [
+    {
+     "text": "很多学生喜欢很大的房间。",
+     "reading": "Hěn duō xuésheng xǐhuan hěn dà de fángjiān.",
+     "right": true,
+     "tag": null,
+     "ru": "«Многие» — 很多, а у признака 很大 есть своё 的.",
+     "en": "\"Many\" is 很多, and the quality 很大 has its own 的."
+    },
+    {
+     "text": "多学生喜欢很大的房间。",
+     "reading": "Duō xuésheng xǐhuan hěn dà de fángjiān.",
+     "right": false,
+     "tag": "zh-duo-for-henduo",
+     "ru": "Русское «многие» — одно слово, а по-китайски их два: 很 и 多.",
+     "en": "\"Many\" is one word in Russian, but Chinese has two: 很 and 多."
+    },
+    {
+     "text": "很多学生喜欢很大房间。",
+     "reading": "Hěn duō xuésheng xǐhuan hěn dà fángjiān.",
+     "right": false,
+     "tag": "zh-de-omitted-after-hen",
+     "ru": "很多学生 обходится без 的, но 很大房间 без него не говорят.",
+     "en": "很多学生 does without 的, but 很大房间 is not said without it."
+    }
+   ],
+   "translation_ru": "— Какие комнаты нравятся студентам? — Многим студентам нравятся большие комнаты.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Это маленький стол»?",
+   "full": "这是一张很小的桌子。",
+   "full_reading": "Zhè shì yì zhāng hěn xiǎo de zhuōzi.",
+   "options": [
+    {
+     "text": "这是一张很小桌子。",
+     "reading": "Zhè shì yì zhāng hěn xiǎo zhuōzi.",
+     "right": false,
+     "tag": "zh-de-omitted-after-hen",
+     "ru": "Есть 很, но нет 的. Правильно 很小的桌子.",
+     "en": "There is 很 but no 的. The right form is 很小的桌子."
+    },
+    {
+     "text": "这是一张桌子很小的。",
+     "reading": "Zhè shì yì zhāng zhuōzi hěn xiǎo de.",
+     "right": false,
+     "tag": "zh-adjective-after-noun",
+     "ru": "Стол и его признак поменялись местами: 很小的 нужно перед 桌子.",
+     "en": "The table and its quality have changed places: 很小的 goes before 桌子."
+    },
+    {
+     "text": "这是一张很小的桌子。",
+     "reading": "Zhè shì yì zhāng hěn xiǎo de zhuōzi.",
+     "right": true,
+     "tag": null,
+     "ru": "После 一张 идёт признак с 的, а сам стол в конце.",
+     "en": "After 一张 comes the quality with 的, and the table itself is at the end."
+    }
+   ],
+   "translation_ru": "Это маленький стол.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "你在哪儿？",
+   "reading": "Nǐ zài nǎr?",
+   "full": "我在北京，这是一个很漂亮的城市！",
+   "full_reading": "Wǒ zài Běijīng, zhè shì yí ge hěn piàoliang de chéngshì!",
+   "options": [
+    {
+     "text": "我在北京，这是一个城市很漂亮的！",
+     "reading": "Wǒ zài Běijīng, zhè shì yí ge chéngshì hěn piàoliang de!",
+     "right": false,
+     "tag": "zh-adjective-after-noun",
+     "ru": "Город стоит первым, как в русском «город красивый», а здесь нужно 很漂亮的城市.",
+     "en": "The city comes first, as in the Russian \"city beautiful\", but here it should be 很漂亮的城市."
+    },
+    {
+     "text": "我在北京，这是一个很漂亮的城市！",
+     "reading": "Wǒ zài Běijīng, zhè shì yí ge hěn piàoliang de chéngshì!",
+     "right": true,
+     "tag": null,
+     "ru": "«Красивый город» с 很 — это 很漂亮的城市.",
+     "en": "\"A beautiful city\" with 很 is 很漂亮的城市."
+    },
+    {
+     "text": "我在北京，这是一个很漂亮城市！",
+     "reading": "Wǒ zài Běijīng, zhè shì yí ge hěn piàoliang chéngshì!",
+     "right": false,
+     "tag": "zh-de-omitted-after-hen",
+     "ru": "Перед 城市 не хватает 的: признак здесь с 很.",
+     "en": "The 的 before 城市 is missing: the quality has 很 here."
+    }
+   ],
+   "translation_ru": "— Ты где? — Я в Пекине, это красивый город!",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-adjective",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "你们医院的房间都很小吗？",
+   "reading": "Nǐmen yīyuàn de fángjiān dōu hěn xiǎo ma?",
+   "full": "不是，我们有很多很大的房间。",
+   "full_reading": "Bú shì, wǒmen yǒu hěn duō hěn dà de fángjiān.",
+   "options": [
+    {
+     "text": "不是，我们有很多很大的房间。",
+     "reading": "Bú shì, wǒmen yǒu hěn duō hěn dà de fángjiān.",
+     "right": true,
+     "tag": null,
+     "ru": "«Много» — 很多, «больших» — 很大的, и всё это перед 房间.",
+     "en": "\"Many\" is 很多, \"big\" is 很大的, and all of it stands before 房间."
+    },
+    {
+     "text": "不是，我们有很多很的大房间。",
+     "reading": "Bú shì, wǒmen yǒu hěn duō hěn de dà fángjiān.",
+     "right": false,
+     "tag": "zh-de-before-adjective",
+     "ru": "Здесь 的 оторвало 很 от 大. Верно 很大的房间.",
+     "en": "Here 的 tears 很 away from 大. The right form is 很大的房间."
+    },
+    {
+     "text": "不是，我们有多很大的房间。",
+     "reading": "Bú shì, wǒmen yǒu duō hěn dà de fángjiān.",
+     "right": false,
+     "tag": "zh-duo-for-henduo",
+     "ru": "После 有 одно 多 не значит «много». Скажи 很多.",
+     "en": "多 alone after 有 does not mean \"many\". Say 很多."
+    }
+   ],
+   "translation_ru": "— В вашей больнице все палаты маленькие? — Нет, у нас много больших палат.",
+   "gloss": null
+  }
+ ],
+ "placement": []
+}
