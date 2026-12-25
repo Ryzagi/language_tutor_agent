@@ -1,0 +1,1229 @@
+{
+ "exercises": [],
+ "placement": [
+  {
+   "theme": "es-a0-ser",
+   "sentence": "Yo ___ secretaria, y Elena es directora.",
+   "options": [
+    {
+     "text": "es",
+     "right": false,
+     "tag": "es-ser-es-for-all",
+     "ru": "Es подходит к Elena: Elena es directora. С yo нужна форма soy.",
+     "en": "Es is right for Elena: Elena es directora. With yo you need soy."
+    },
+    {
+     "text": "ser",
+     "right": false,
+     "tag": "es-infinitive-for-present",
+     "ru": "Yo ser звучит как «я быть». С yo нужна форма soy.",
+     "en": "Yo ser sounds like «I to be». With yo you need soy."
+    },
+    {
+     "text": "soy",
+     "right": true,
+     "tag": null,
+     "ru": "Ser значит «быть», и у каждого лица своя форма. С yo это soy: yo soy secretaria.",
+     "en": "Ser means «to be», and each person has its own form. With yo it is soy: yo soy secretaria."
+    },
+    {
+     "text": "eres",
+     "right": false,
+     "tag": "es-verb-wrong-person",
+     "ru": "Eres говорят со словом tú: tú eres. С yo нужна форма soy.",
+     "en": "Eres goes with tú: tú eres. With yo you need soy."
+    }
+   ]
+  },
+  {
+   "theme": "es-a0-ser",
+   "sentence": "Olga y yo ___ estudiantes, y Carlos es profesor.",
+   "options": [
+    {
+     "text": "somos",
+     "right": true,
+     "tag": null,
+     "ru": "Olga y yo — это «мы», nosotros. Форма ser для «мы» — somos: Olga y yo somos estudiantes.",
+     "en": "Olga y yo means «we», nosotros. The form of ser for «we» is somos: Olga y yo somos estudiantes."
+    },
+    {
+     "text": "es",
+     "right": false,
+     "tag": "es-ser-singular-for-plural",
+     "ru": "Es говорят об одном человеке: Carlos es profesor. Olga y yo — это «мы»: somos.",
+     "en": "Es is for one person: Carlos es profesor. Olga y yo means «we»: somos."
+    },
+    {
+     "text": "soy",
+     "right": false,
+     "tag": "es-ser-singular-for-plural",
+     "ru": "Soy подходит только к yo. Здесь двое, Olga y yo, это «мы»: somos.",
+     "en": "Soy goes with yo alone. Here there are two people, Olga y yo, so it is «we»: somos."
+    },
+    {
+     "text": "ser",
+     "right": false,
+     "tag": "es-infinitive-for-present",
+     "ru": "Ser — это начальная форма, «быть». Для «мы» нужна форма somos.",
+     "en": "Ser is the basic form, «to be». For «we» you need somos."
+    }
+   ]
+  },
+  {
+   "theme": "es-a0-ser",
+   "sentence": "Yo soy Elena, y ellos ___ Pablo y Carmen.",
+   "options": [
+    {
+     "text": "sois",
+     "right": false,
+     "tag": "es-sois-for-son",
+     "ru": "Sois говорят со словом vosotros: vosotros sois. С ellos нужна форма son.",
+     "en": "Sois goes with vosotros: vosotros sois. With ellos you need son."
+    },
+    {
+     "text": "es",
+     "right": false,
+     "tag": "es-ser-singular-for-plural",
+     "ru": "Es говорят об одном человеке, а здесь их двое: ellos son.",
+     "en": "Es is for one person, but here there are two: ellos son."
+    },
+    {
+     "text": "ser",
+     "right": false,
+     "tag": "es-infinitive-for-present",
+     "ru": "Ser — это начальная форма, «быть». С ellos нужна форма son.",
+     "en": "Ser is the basic form, «to be». With ellos you need son."
+    },
+    {
+     "text": "son",
+     "right": true,
+     "tag": null,
+     "ru": "Ellos — это «они». Форма ser для «они» — son: ellos son Pablo y Carmen.",
+     "en": "Ellos means «they». The form of ser for «they» is son: ellos son Pablo y Carmen."
+    }
+   ]
+  },
+  {
+   "theme": "es-a0-el-la",
+   "sentence": "___ es grande, y el hotel es excelente.",
+   "options": [
+    {
+     "text": "El tienda",
+     "right": false,
+     "tag": "es-el-for-la",
+     "ru": "«Магазин» мужского рода, но tienda на -a, она женского рода: la tienda.",
+     "en": "The Russian word for shop is masculine, but tienda ends in -a and is feminine: la tienda."
+    },
+    {
+     "text": "La tienda",
+     "right": true,
+     "tag": null,
+     "ru": "Слово tienda (магазин) кончается на -a, оно женского рода, поэтому артикль la: la tienda.",
+     "en": "Tienda (shop) ends in -a and is feminine, so its article is la: la tienda."
+    },
+    {
+     "text": "Tienda",
+     "right": false,
+     "tag": "es-article-omitted",
+     "ru": "Речь об известном магазине, и перед словом нужен артикль: la tienda.",
+     "en": "This is a known shop, so the word needs its article: la tienda."
+    },
+    {
+     "text": "Las tienda",
+     "right": false,
+     "tag": "es-singular-noun-plural-article",
+     "ru": "Las ставят, когда вещей несколько: las tiendas. Магазин один: la tienda.",
+     "en": "Las is for several things: las tiendas. Here there is one shop: la tienda."
+    }
+   ]
+  },
+  {
+   "theme": "es-a0-el-la",
+   "sentence": "___ es excelente, y la terraza es grande.",
+   "options": [
+    {
+     "text": "La apartamento",
+     "right": false,
+     "tag": "es-la-for-el",
+     "ru": "«Квартира» женского рода, но apartamento на -o, оно мужского рода: el apartamento.",
+     "en": "The Russian word for flat is feminine, but apartamento ends in -o and is masculine: el apartamento."
+    },
+    {
+     "text": "Apartamento",
+     "right": false,
+     "tag": "es-article-omitted",
+     "ru": "Речь об известной квартире, и перед словом нужен артикль: el apartamento.",
+     "en": "This is a known flat, so the word needs its article: el apartamento."
+    },
+    {
+     "text": "Los apartamento",
+     "right": false,
+     "tag": "es-singular-noun-plural-article",
+     "ru": "Los ставят, когда вещей несколько: los apartamentos. Квартира одна: el apartamento.",
+     "en": "Los is for several things: los apartamentos. Here there is one flat: el apartamento."
+    },
+    {
+     "text": "El apartamento",
+     "right": true,
+     "tag": null,
+     "ru": "Слово apartamento (квартира) кончается на -o, оно мужского рода, поэтому артикль el: el apartamento.",
+     "en": "Apartamento (flat) ends in -o and is masculine, so its article is el: el apartamento."
+    }
+   ]
+  },
+  {
+   "theme": "es-a0-el-la",
+   "sentence": "El sofá es excelente, y ___ es grande.",
+   "options": [
+    {
+     "text": "la mesa",
+     "right": true,
+     "tag": null,
+     "ru": "Слово mesa (стол) кончается на -a, оно женского рода, поэтому артикль la: la mesa.",
+     "en": "Mesa (table) ends in -a and is feminine, so its article is la: la mesa."
+    },
+    {
+     "text": "el mesa",
+     "right": false,
+     "tag": "es-el-for-la",
+     "ru": "«Стол» мужского рода, но mesa на -a, она женского рода: la mesa.",
+     "en": "The Russian word for table is masculine, but mesa ends in -a and is feminine: la mesa."
+    },
+    {
+     "text": "mesa",
+     "right": false,
+     "tag": "es-article-omitted",
+     "ru": "Речь об известном столе, и перед словом нужен артикль: la mesa.",
+     "en": "This is a known table, so the word needs its article: la mesa."
+    },
+    {
+     "text": "esto mesa",
+     "right": false,
+     "tag": "es-esto-before-noun",
+     "ru": "Esto не ставят перед существительным. Здесь нужен артикль: la mesa.",
+     "en": "Esto does not stand before a noun. Here you need the article: la mesa."
+    }
+   ]
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "sentence": "El restaurante es excelente, y las mesas son ___.",
+   "options": [
+    {
+     "text": "nuevas",
+     "right": true,
+     "tag": null,
+     "ru": "Las mesas: женский род, их несколько. Прилагательное берёт то же окончание -as: las mesas son nuevas.",
+     "en": "Las mesas is feminine, and there are several. The adjective takes the same ending -as: las mesas son nuevas."
+    },
+    {
+     "text": "nuevos",
+     "right": false,
+     "tag": "es-adj-masc-plural-for-fem",
+     "ru": "Nuevos подходит к мужскому роду: los libros nuevos. Mesas женского рода: nuevas.",
+     "en": "Nuevos is for masculine words: los libros nuevos. Mesas is feminine: nuevas."
+    },
+    {
+     "text": "nueva",
+     "right": false,
+     "tag": "es-adj-singular-for-plural",
+     "ru": "Nueva подходит к одному столу: la mesa es nueva. Столов несколько: nuevas.",
+     "en": "Nueva is for one table: la mesa es nueva. Here there are several: nuevas."
+    },
+    {
+     "text": "nuevo",
+     "right": false,
+     "tag": "es-adj-singular-for-plural",
+     "ru": "Nuevo подходит к одной вещи мужского рода. Las mesas: женский род, их несколько, поэтому nuevas.",
+     "en": "Nuevo is for one masculine thing. Las mesas is feminine, and there are several: nuevas."
+    }
+   ]
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "sentence": "El hotel es caro, pero los baños son ___.",
+   "options": [
+    {
+     "text": "pequeñas",
+     "right": false,
+     "tag": "es-adj-fem-plural-for-masc",
+     "ru": "Pequeñas подходит к женскому роду: las casas pequeñas. Baños мужского рода: pequeños.",
+     "en": "Pequeñas is for feminine words: las casas pequeñas. Baños is masculine: pequeños."
+    },
+    {
+     "text": "pequeño",
+     "right": false,
+     "tag": "es-adj-singular-for-plural",
+     "ru": "Pequeño подходит к одному: el baño es pequeño. Здесь los baños, их несколько: pequeños.",
+     "en": "Pequeño is for one: el baño es pequeño. Here it is los baños, several: pequeños."
+    },
+    {
+     "text": "pequeños",
+     "right": true,
+     "tag": null,
+     "ru": "Los baños: мужской род, их несколько. Прилагательное берёт то же окончание -os: los baños son pequeños.",
+     "en": "Los baños is masculine, and there are several. The adjective takes the same ending -os: los baños son pequeños."
+    },
+    {
+     "text": "pequeña",
+     "right": false,
+     "tag": "es-adj-singular-for-plural",
+     "ru": "Pequeña подходит к одной вещи женского рода. Los baños: мужской род, их несколько, поэтому pequeños.",
+     "en": "Pequeña is for one feminine thing. Los baños is masculine, and there are several: pequeños."
+    }
+   ]
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "sentence": "La casa es bonita, y las ventanas son ___.",
+   "options": [
+    {
+     "text": "grandas",
+     "right": false,
+     "tag": "es-granda",
+     "ru": "Формы на -a у grande нет: и el hotel, и la casa просто grande. Для нескольких вещей: grandes.",
+     "en": "Grande has no form in -a: both el hotel and la casa are grande. For several things: grandes."
+    },
+    {
+     "text": "grandes",
+     "right": true,
+     "tag": null,
+     "ru": "У grande одна форма для обоих родов. Когда вещей несколько, добавляют только -s: las ventanas son grandes.",
+     "en": "Grande has one form for both genders. For several things you only add -s: las ventanas son grandes."
+    },
+    {
+     "text": "grandos",
+     "right": false,
+     "tag": "es-granda",
+     "ru": "Формы на -o у grande нет: она одна для обоих родов. Для нескольких вещей: grandes.",
+     "en": "Grande has no form in -o: it is the same for both genders. For several things: grandes."
+    },
+    {
+     "text": "grande",
+     "right": false,
+     "tag": "es-adj-singular-for-plural",
+     "ru": "Grande подходит к одной вещи: la ventana es grande. Окон несколько: grandes.",
+     "en": "Grande is for one thing: la ventana es grande. Here there are several windows: grandes."
+    }
+   ]
+  },
+  {
+   "theme": "es-a0-tener-age-states",
+   "sentence": "Hola, me llamo Katia. Yo ___ veinte años, ¿y tú?",
+   "options": [
+    {
+     "text": "soy",
+     "right": false,
+     "tag": "es-ser-for-age",
+     "ru": "Soy говорят о том, кто ты: soy Katia. О возрасте говорят tengo: tengo veinte años.",
+     "en": "Soy says who you are: soy Katia. For age you say tengo: tengo veinte años."
+    },
+    {
+     "text": "me",
+     "right": false,
+     "tag": "es-me-for-tengo",
+     "ru": "Me похоже на «мне», но так во фразе нет глагола. О возрасте говорят tengo.",
+     "en": "Me looks like the Russian «мне», but then there is no verb. For age you say tengo."
+    },
+    {
+     "text": "tiene",
+     "right": false,
+     "tag": "es-tiene-for-all",
+     "ru": "Глагол выбран верно, но tiene говорят о нём или о ней. С yo нужна форма tengo.",
+     "en": "The verb is right, but tiene is for he or she. With yo you need tengo."
+    },
+    {
+     "text": "tengo",
+     "right": true,
+     "tag": null,
+     "ru": "Возраст по-испански «имеют», для этого есть глагол tener. С yo его форма tengo: yo tengo veinte años.",
+     "en": "In Spanish you «have» your age, and the verb is tener. With yo its form is tengo: yo tengo veinte años."
+    }
+   ]
+  },
+  {
+   "theme": "es-a0-tener-age-states",
+   "sentence": "Buenas noches. Mis hijos ___ mucho sueño.",
+   "options": [
+    {
+     "text": "tiene",
+     "right": false,
+     "tag": "es-tiene-for-all",
+     "ru": "Tiene говорят об одном: mi hijo tiene sueño. Детей несколько: tienen.",
+     "en": "Tiene is for one person: mi hijo tiene sueño. Here there are several children: tienen."
+    },
+    {
+     "text": "tienen",
+     "right": true,
+     "tag": null,
+     "ru": "«Хотеть спать» по-испански — tener sueño. Mis hijos — это «они», для «они» нужна форма tienen.",
+     "en": "In Spanish you «have» sleepiness: tener sueño. Mis hijos means «they», and the form for «they» is tienen."
+    },
+    {
+     "text": "están",
+     "right": false,
+     "tag": "es-estar-with-hunger",
+     "ru": "Sueño — это существительное, такое состояние по-испански «имеют»: tienen sueño, а не están.",
+     "en": "Sueño is a noun, and in Spanish you «have» this state: tienen sueño, not están."
+    },
+    {
+     "text": "son",
+     "right": false,
+     "tag": "es-estar-with-hunger",
+     "ru": "Son говорят о том, кто они. А сонливость по-испански «имеют»: tienen sueño.",
+     "en": "Son says who they are. But sleepiness is something you «have» in Spanish: tienen sueño."
+    }
+   ]
+  },
+  {
+   "theme": "es-a0-tener-age-states",
+   "sentence": "Mi hermano es estudiante, y mi hermana es pequeña. Ella ___ seis años.",
+   "options": [
+    {
+     "text": "es",
+     "right": false,
+     "tag": "es-ser-for-age",
+     "ru": "Es подходит к слову pequeña, но возраст «имеют»: ella tiene seis años.",
+     "en": "Es is right with pequeña, but age is something you «have»: ella tiene seis años."
+    },
+    {
+     "text": "tienes",
+     "right": false,
+     "tag": "es-tienes-for-tiene",
+     "ru": "Tienes говорят со словом tú: tú tienes. С ella нужна форма tiene.",
+     "en": "Tienes goes with tú: tú tienes. With ella you need tiene."
+    },
+    {
+     "text": "tiene",
+     "right": true,
+     "tag": null,
+     "ru": "Возраст по-испански «имеют», для этого есть глагол tener. С ella его форма tiene: ella tiene seis años.",
+     "en": "In Spanish you «have» your age, and the verb is tener. With ella its form is tiene: ella tiene seis años."
+    },
+    {
+     "text": "me",
+     "right": false,
+     "tag": "es-me-for-tengo",
+     "ru": "Me похоже на «мне», но речь о ней, и во фразе нет глагола. Нужно tiene.",
+     "en": "Me looks like the Russian «мне», but this is about her, and there is no verb. You need tiene."
+    }
+   ]
+  },
+  {
+   "theme": "es-a0-estar-place",
+   "sentence": "¡Hola, papá! Ana y yo ___ en el museo.",
+   "options": [
+    {
+     "text": "somos",
+     "right": false,
+     "tag": "es-ser-for-place",
+     "ru": "Somos говорит, кто мы: somos amigos. Где мы, говорят через estar: estamos.",
+     "en": "Somos says who we are: somos amigos. Where we are takes estar: estamos."
+    },
+    {
+     "text": "está",
+     "right": false,
+     "tag": "es-esta-for-all",
+     "ru": "Está говорят об одном: Ana está en el museo. Ana y yo — это «мы»: estamos.",
+     "en": "Está is for one person: Ana está en el museo. Ana y yo means «we»: estamos."
+    },
+    {
+     "text": "estamos",
+     "right": true,
+     "tag": null,
+     "ru": "Где сейчас человек, говорят через estar. Ana y yo — это «мы», поэтому estamos: estamos en el museo.",
+     "en": "Estar says where a person is now. Ana y yo means «we», so the form is estamos: estamos en el museo."
+    },
+    {
+     "text": "estar",
+     "right": false,
+     "tag": "es-infinitive-for-present",
+     "ru": "Estar — это начальная форма глагола. Для «мы» нужна форма estamos.",
+     "en": "Estar is the basic form of the verb. For «we» you need estamos."
+    }
+   ]
+  },
+  {
+   "theme": "es-a0-estar-place",
+   "sentence": "Tu teléfono ___ aquí, en la mesa.",
+   "options": [
+    {
+     "text": "está",
+     "right": true,
+     "tag": null,
+     "ru": "Где сейчас вещь, говорят через estar. Телефон один, поэтому está: tu teléfono está en la mesa.",
+     "en": "Estar says where a thing is now. There is one phone, so the form is está: tu teléfono está en la mesa."
+    },
+    {
+     "text": "es",
+     "right": false,
+     "tag": "es-ser-for-place",
+     "ru": "Es говорит, что это или какое оно: el teléfono es nuevo. Где вещь сейчас: está.",
+     "en": "Es says what a thing is or what it is like: el teléfono es nuevo. Where it is now takes está."
+    },
+    {
+     "text": "estás",
+     "right": false,
+     "tag": "es-esta-for-all",
+     "ru": "Estás говорят со словом tú: tú estás aquí. О телефоне нужно está.",
+     "en": "Estás goes with tú: tú estás aquí. For the phone you need está."
+    },
+    {
+     "text": "estar",
+     "right": false,
+     "tag": "es-infinitive-for-present",
+     "ru": "Estar — это начальная форма глагола. Об одной вещи говорят está.",
+     "en": "Estar is the basic form of the verb. For one thing you say está."
+    }
+   ]
+  },
+  {
+   "theme": "es-a0-estar-place",
+   "sentence": "Hoy mis hijos no ___ casa.",
+   "options": [
+    {
+     "text": "están",
+     "right": false,
+     "tag": "es-en-omitted",
+     "ru": "Глагол верный, но в русском «дома» предлога нет, а по-испански перед casa нужно en: están en casa.",
+     "en": "The verb is right, but Russian has no preposition here, and Spanish needs en before casa: están en casa."
+    },
+    {
+     "text": "son en",
+     "right": false,
+     "tag": "es-ser-for-place",
+     "ru": "Son говорит, кто они: son médicos. Где они сейчас, говорят через estar: están en casa.",
+     "en": "Son says who they are: son médicos. Where they are now takes estar: están en casa."
+    },
+    {
+     "text": "está en",
+     "right": false,
+     "tag": "es-esta-for-all",
+     "ru": "Está говорят об одном человеке: mi hijo está en casa. Mis hijos — это «они»: están.",
+     "en": "Está is for one person: mi hijo está en casa. Mis hijos means «they»: están."
+    },
+    {
+     "text": "están en",
+     "right": true,
+     "tag": null,
+     "ru": "Где сейчас люди, говорят через estar: они — están. Перед местом стоит en: están en casa (дома).",
+     "en": "Estar says where people are now: for «they» it is están. Before the place you put en: están en casa (at home)."
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-er-ir-verbs",
+   "sentence": "Mi marido y yo ___ en un apartamento pequeño, pero bonito.",
+   "options": [
+    {
+     "text": "vivemos",
+     "right": false,
+     "tag": "es-emos-for-imos",
+     "ru": "Окончание -emos у глаголов на -er: comemos. У vivir для «мы» -imos: vivimos.",
+     "en": "The ending -emos is for verbs in -er: comemos. Vivir takes -imos for «we»: vivimos."
+    },
+    {
+     "text": "vivimos",
+     "right": true,
+     "tag": null,
+     "ru": "Mi marido y yo — это «мы». У глаголов на -ir, как vivir, окончание для «мы» -imos: vivimos.",
+     "en": "Mi marido y yo means «we». Verbs in -ir, such as vivir, take -imos for «we»: vivimos."
+    },
+    {
+     "text": "vivamos",
+     "right": false,
+     "tag": "es-ar-ending-on-er-ir",
+     "ru": "Окончание -amos знакомо по hablamos, это глагол на -ar. У vivir своё: vivimos.",
+     "en": "The ending -amos comes from verbs in -ar: hablamos. Vivir has its own ending: vivimos."
+    },
+    {
+     "text": "viven",
+     "right": false,
+     "tag": "es-verb-wrong-person",
+     "ru": "Viven — это «они живут». Mi marido y yo — это «мы»: vivimos.",
+     "en": "Viven is for «they». Mi marido y yo means «we»: vivimos."
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-er-ir-verbs",
+   "sentence": "Mis padres trabajan en el centro y ___ en un café.",
+   "options": [
+    {
+     "text": "coman",
+     "right": false,
+     "tag": "es-ar-ending-on-er-ir",
+     "ru": "Окончание -an у глаголов на -ar: trabajan. Comer кончается на -er, поэтому «они едят» — comen.",
+     "en": "The ending -an is for verbs in -ar: trabajan. Comer ends in -er, so «they eat» is comen."
+    },
+    {
+     "text": "come",
+     "right": false,
+     "tag": "es-verb-wrong-person",
+     "ru": "Come говорят об одном: mi padre come. Mis padres — это «они»: comen.",
+     "en": "Come is for one person: mi padre come. Mis padres means «they»: comen."
+    },
+    {
+     "text": "comer",
+     "right": false,
+     "tag": "es-infinitive-for-present",
+     "ru": "Comer — это «есть», начальная форма. «Они едят» — это comen.",
+     "en": "Comer is the basic form, «to eat». «They eat» is comen."
+    },
+    {
+     "text": "comen",
+     "right": true,
+     "tag": null,
+     "ru": "Mis padres — это «они». У глаголов на -er, как comer, окончание для «они» -en: comen.",
+     "en": "Mis padres means «they». Verbs in -er, such as comer, take -en for «they»: comen."
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-er-ir-verbs",
+   "sentence": "Ana, Luis, ¿vosotros ___ café?",
+   "options": [
+    {
+     "text": "bebéis",
+     "right": true,
+     "tag": null,
+     "ru": "Vosotros — это «вы» для друзей. У глаголов на -er, как beber, окончание здесь -éis: vosotros bebéis.",
+     "en": "Vosotros is «you» for several friends. Verbs in -er, such as beber, take -éis here: vosotros bebéis."
+    },
+    {
+     "text": "bebís",
+     "right": false,
+     "tag": "es-imos-for-emos",
+     "ru": "Окончание -ís у глаголов на -ir: vosotros vivís. У beber, глагола на -er, это -éis: bebéis.",
+     "en": "The ending -ís is for verbs in -ir: vosotros vivís. Beber is a verb in -er, so it takes -éis: bebéis."
+    },
+    {
+     "text": "beben",
+     "right": false,
+     "tag": "es-ellos-for-vosotros",
+     "ru": "Beben подходит к ellos или ustedes. Со словом vosotros нужно bebéis.",
+     "en": "Beben goes with ellos or ustedes. With the word vosotros you need bebéis."
+    },
+    {
+     "text": "bebemos",
+     "right": false,
+     "tag": "es-verb-wrong-person",
+     "ru": "Bebemos — это «мы пьём». Со словом vosotros нужно bebéis.",
+     "en": "Bebemos is «we drink». With the word vosotros you need bebéis."
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-ser-or-estar",
+   "sentence": "Estudio en casa. Hoy la biblioteca ___.",
+   "options": [
+    {
+     "text": "está cerrada",
+     "right": true,
+     "tag": null,
+     "ru": "Закрыта — это то, что стало с местом сейчас, поэтому estar, а не ser: la biblioteca está cerrada.",
+     "en": "Closed is what has become of a place for now, so it takes estar, not ser: la biblioteca está cerrada."
+    },
+    {
+     "text": "es cerrada",
+     "right": false,
+     "tag": "es-ser-for-result",
+     "ru": "Es говорит, что это и какое оно вообще. Закрыта она сегодня, поэтому está cerrada.",
+     "en": "Es says what a thing is and what it is like in general. The library is closed today: está cerrada."
+    },
+    {
+     "text": "cerrada",
+     "right": false,
+     "tag": "es-estar-omitted",
+     "ru": "По-русски «библиотека закрыта» без глагола, а по-испански он нужен: está cerrada.",
+     "en": "Russian has no verb here, but Spanish needs one: está cerrada."
+    },
+    {
+     "text": "estar cerrada",
+     "right": false,
+     "tag": "es-infinitive-for-present",
+     "ru": "Estar — это начальная форма глагола. О библиотеке говорят está: está cerrada.",
+     "en": "Estar is the basic form of the verb. For the library you need está: está cerrada."
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-ser-or-estar",
+   "sentence": "¡Vamos al cine! Hoy el televisor ___.",
+   "options": [
+    {
+     "text": "es roto",
+     "right": false,
+     "tag": "es-ser-for-result",
+     "ru": "Es говорит, что это и какое оно вообще. Телевизор сломался, это его состояние сейчас: está roto.",
+     "en": "Es says what a thing is and what it is like in general. Broken is how the television is now: está roto."
+    },
+    {
+     "text": "roto",
+     "right": false,
+     "tag": "es-estar-omitted",
+     "ru": "По-русски «телевизор сломан» без глагола, а по-испански он нужен: está roto.",
+     "en": "Russian has no verb here, but Spanish needs one: está roto."
+    },
+    {
+     "text": "está roto",
+     "right": true,
+     "tag": null,
+     "ru": "Сломан — это то, что стало с вещью, поэтому estar, а не ser: el televisor está roto.",
+     "en": "Broken is what has become of a thing, so it takes estar, not ser: el televisor está roto."
+    },
+    {
+     "text": "estar roto",
+     "right": false,
+     "tag": "es-infinitive-for-present",
+     "ru": "Estar — это начальная форма глагола. О телевизоре говорят está: está roto.",
+     "en": "Estar is the basic form of the verb. For the television you need está: está roto."
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-ser-or-estar",
+   "sentence": "¿Vamos al centro? Ahora el museo ___.",
+   "options": [
+    {
+     "text": "es abierto",
+     "right": false,
+     "tag": "es-ser-for-result",
+     "ru": "Es говорит, что это и какое оно вообще. Открыт музей сейчас, поэтому está abierto.",
+     "en": "Es says what a thing is and what it is like in general. The museum is open now: está abierto."
+    },
+    {
+     "text": "está abierto",
+     "right": true,
+     "tag": null,
+     "ru": "Открыт — это то, как с местом сейчас, поэтому estar, а не ser: el museo está abierto.",
+     "en": "Open is how a place is for now, so it takes estar, not ser: el museo está abierto."
+    },
+    {
+     "text": "abierto",
+     "right": false,
+     "tag": "es-estar-omitted",
+     "ru": "По-русски «музей открыт» без глагола, а по-испански он нужен: está abierto.",
+     "en": "Russian has no verb here, but Spanish needs one: está abierto."
+    },
+    {
+     "text": "estar abierto",
+     "right": false,
+     "tag": "es-infinitive-for-present",
+     "ru": "Estar — это начальная форма глагола. О музее говорят está: está abierto.",
+     "en": "Estar is the basic form of the verb. For the museum you need está: está abierto."
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-muy-or-mucho",
+   "sentence": "Mi ciudad es verde: hay ___ parques.",
+   "options": [
+    {
+     "text": "mucho",
+     "right": false,
+     "tag": "es-mucho-no-agreement",
+     "ru": "Перед существительным mucho меняется. Парков несколько: muchos parques.",
+     "en": "Before a noun mucho changes. There are several parks: muchos parques."
+    },
+    {
+     "text": "muy",
+     "right": false,
+     "tag": "es-muy-with-noun",
+     "ru": "Muy ставят перед прилагательным: muy verde. «Много» перед parques — muchos.",
+     "en": "Muy stands before an adjective: muy verde. Before the noun parques you need muchos."
+    },
+    {
+     "text": "muchos de",
+     "right": false,
+     "tag": "es-de-after-quantity",
+     "ru": "«Много парков» по-испански без de: muchos parques.",
+     "en": "Spanish has no de here: muchos parques."
+    },
+    {
+     "text": "muchos",
+     "right": true,
+     "tag": null,
+     "ru": "Перед существительным mucho меняется вместе с ним. Parques: мужской род, их несколько, поэтому muchos parques.",
+     "en": "Before a noun mucho changes to match it. Parques is masculine, and there are several: muchos parques."
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-muy-or-mucho",
+   "sentence": "Mi hija ___ y habla bien español.",
+   "options": [
+    {
+     "text": "estudia muy",
+     "right": false,
+     "tag": "es-muy-after-verb",
+     "ru": "Muy ставят перед прилагательным или перед bien. После глагола нужно mucho: estudia mucho.",
+     "en": "Muy stands before an adjective or before bien. After a verb you need mucho: estudia mucho."
+    },
+    {
+     "text": "estudia mucho",
+     "right": true,
+     "tag": null,
+     "ru": "«Много» после глагола — mucho, и там оно не меняется: mi hija estudia mucho.",
+     "en": "After a verb you use mucho, and there it never changes: mi hija estudia mucho."
+    },
+    {
+     "text": "estudia mucha",
+     "right": false,
+     "tag": "es-mucho-agrees-after-verb",
+     "ru": "После глагола mucho не меняется, даже если речь о дочери: estudia mucho.",
+     "en": "After a verb mucho does not change, even when you speak of a daughter: estudia mucho."
+    },
+    {
+     "text": "estudiar mucho",
+     "right": false,
+     "tag": "es-infinitive-for-present",
+     "ru": "Mucho верно, но estudiar — это начальная форма. О дочери говорят estudia: estudia mucho.",
+     "en": "Mucho is right, but estudiar is the basic form. For a daughter you need estudia: estudia mucho."
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-muy-or-mucho",
+   "sentence": "Esta película es ___. Los actores son de México.",
+   "options": [
+    {
+     "text": "mucho buena",
+     "right": false,
+     "tag": "es-mucho-before-adjective",
+     "ru": "Mucho ставят после глагола: trabajo mucho. Перед прилагательным нужно muy: muy buena.",
+     "en": "Mucho stands after a verb: trabajo mucho. Before an adjective you need muy: muy buena."
+    },
+    {
+     "text": "mucha buena",
+     "right": false,
+     "tag": "es-mucho-before-adjective",
+     "ru": "Mucha ставят перед существительным: mucha música. Перед прилагательным нужно muy: muy buena.",
+     "en": "Mucha stands before a noun: mucha música. Before an adjective you need muy: muy buena."
+    },
+    {
+     "text": "muy buena",
+     "right": true,
+     "tag": null,
+     "ru": "«Очень» перед прилагательным — muy, и оно не меняется. Película женского рода: es muy buena.",
+     "en": "Before an adjective «very» is muy, and it never changes. Película is feminine: es muy buena."
+    },
+    {
+     "text": "muy bueno",
+     "right": false,
+     "tag": "es-adj-masc-for-fem",
+     "ru": "Muy верно, но película женского рода, хоть «фильм» и мужского: muy buena.",
+     "en": "Muy is right, but película is feminine, though the Russian word for film is masculine: muy buena."
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-stem-verbs",
+   "sentence": "Elena bebe té, pero yo ___ el café.",
+   "options": [
+    {
+     "text": "prefero",
+     "right": false,
+     "tag": "es-stem-unchanged",
+     "ru": "Окончание верное, но гласная осталась как в preferir. С yo она меняется на ie: prefiero.",
+     "en": "The ending is right, but the vowel is still the one of preferir. With yo it becomes ie: prefiero."
+    },
+    {
+     "text": "prefiro",
+     "right": false,
+     "tag": "es-stem-wrong-change",
+     "ru": "Гласная e меняется здесь на ie, а не на одно i: prefiero.",
+     "en": "Here the vowel e becomes ie, not just i: prefiero."
+    },
+    {
+     "text": "prefiero",
+     "right": true,
+     "tag": null,
+     "ru": "В preferir гласная e меняется на ie во всех формах, кроме nosotros и vosotros. С yo: yo prefiero.",
+     "en": "In preferir the vowel e becomes ie in every form except nosotros and vosotros. With yo: yo prefiero."
+    },
+    {
+     "text": "prefiere",
+     "right": false,
+     "tag": "es-verb-wrong-person",
+     "ru": "Prefiere говорят о нём или о ней: Elena prefiere. С yo нужно prefiero.",
+     "en": "Prefiere is for he or she: Elena prefiere. With yo you need prefiero."
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-stem-verbs",
+   "sentence": "Buenos días. Mi amiga y yo ___ una habitación.",
+   "options": [
+    {
+     "text": "queremos",
+     "right": true,
+     "tag": null,
+     "ru": "Quiero, quiere, но с nosotros гласная не меняется. Mi amiga y yo — это «мы»: queremos.",
+     "en": "It is quiero and quiere, but with nosotros the vowel stays the same. Mi amiga y yo means «we»: queremos."
+    },
+    {
+     "text": "quieremos",
+     "right": false,
+     "tag": "es-stem-change-nosotros",
+     "ru": "Quiero с ie, но с nosotros гласная прежняя, как в querer: queremos.",
+     "en": "Quiero has ie, but with nosotros the vowel stays as in querer: queremos."
+    },
+    {
+     "text": "querimos",
+     "right": false,
+     "tag": "es-imos-for-emos",
+     "ru": "Querer кончается на -er, поэтому окончание для «мы» -emos: queremos.",
+     "en": "Querer ends in -er, so the ending for «we» is -emos: queremos."
+    },
+    {
+     "text": "quieren",
+     "right": false,
+     "tag": "es-verb-wrong-person",
+     "ru": "Quieren — это «они хотят». Mi amiga y yo — это «мы»: queremos.",
+     "en": "Quieren is «they want». Mi amiga y yo means «we»: queremos."
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-stem-verbs",
+   "sentence": "Mis hijos ___ en esta habitación.",
+   "options": [
+    {
+     "text": "dormen",
+     "right": false,
+     "tag": "es-stem-unchanged",
+     "ru": "Окончание верное, но гласная осталась как в dormir. Для «они» она меняется на ue: duermen.",
+     "en": "The ending is right, but the vowel is still the one of dormir. For «they» it becomes ue: duermen."
+    },
+    {
+     "text": "durmen",
+     "right": false,
+     "tag": "es-stem-wrong-change",
+     "ru": "Гласная o меняется здесь на ue, а не на одно u: duermen.",
+     "en": "Here the vowel o becomes ue, not just u: duermen."
+    },
+    {
+     "text": "duerme",
+     "right": false,
+     "tag": "es-verb-wrong-person",
+     "ru": "Duerme говорят об одном: mi hijo duerme. Детей несколько: duermen.",
+     "en": "Duerme is for one person: mi hijo duerme. Here there are several children: duermen."
+    },
+    {
+     "text": "duermen",
+     "right": true,
+     "tag": null,
+     "ru": "В dormir гласная o меняется на ue во всех формах, кроме nosotros и vosotros. Mis hijos — это «они»: duermen.",
+     "en": "In dormir the vowel o becomes ue in every form except nosotros and vosotros. Mis hijos means «they»: duermen."
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-me-gusta",
+   "sentence": "___ las ciudades grandes. Vivo en Moscú.",
+   "options": [
+    {
+     "text": "Me gusta",
+     "right": false,
+     "tag": "es-gusta-for-gustan",
+     "ru": "Gusta говорят об одной вещи или о действии. Las ciudades: их несколько, поэтому me gustan.",
+     "en": "Gusta is for one thing or an action. Las ciudades are several, so it is me gustan."
+    },
+    {
+     "text": "Me gustan",
+     "right": true,
+     "tag": null,
+     "ru": "«Мне нравится» — me gusta, а если нравится несколько вещей, me gustan. Las ciudades: их несколько.",
+     "en": "«I like» is me gusta for one thing and me gustan for several. Las ciudades are several: me gustan."
+    },
+    {
+     "text": "Me gusto",
+     "right": false,
+     "tag": "es-me-gusto",
+     "ru": "Глагол смотрит не на «мне», а на то, что нравится. Нравятся города: me gustan.",
+     "en": "The verb does not follow me, it follows the thing you like. Here it is cities: me gustan."
+    },
+    {
+     "text": "Yo gusto",
+     "right": false,
+     "tag": "es-yo-gusto",
+     "ru": "По-русски «я люблю», а по-испански «мне нравятся»: me gustan las ciudades.",
+     "en": "Spanish does not start with yo here. It says that cities please me: me gustan las ciudades."
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-me-gusta",
+   "sentence": "___ la fruta. Prefiero el chocolate.",
+   "options": [
+    {
+     "text": "Me no gusta",
+     "right": false,
+     "tag": "es-me-no-gusta",
+     "ru": "По-русски «мне не нравится», а по-испански no стоит перед me: no me gusta.",
+     "en": "In Spanish no stands before me, not after it: no me gusta."
+    },
+    {
+     "text": "No gusta me",
+     "right": false,
+     "tag": "es-pronoun-after-verb",
+     "ru": "Me стоит перед глаголом, а не после него: no me gusta.",
+     "en": "Me stands before the verb, not after it: no me gusta."
+    },
+    {
+     "text": "No me gustan",
+     "right": false,
+     "tag": "es-gustan-for-gusta",
+     "ru": "«Фрукты» — множественное число, а la fruta — единственное: no me gusta.",
+     "en": "The Russian word for fruit is plural, but la fruta is singular: no me gusta."
+    },
+    {
+     "text": "No me gusta",
+     "right": true,
+     "tag": null,
+     "ru": "No ставят перед me, а глагол после me: no me gusta. La fruta — одна вещь, поэтому gusta.",
+     "en": "No stands before me, and the verb after me: no me gusta. La fruta is one thing, so it is gusta."
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-me-gusta",
+   "sentence": "___ tu reloj. ¡Es muy bonito!",
+   "options": [
+    {
+     "text": "Me gusta",
+     "right": true,
+     "tag": null,
+     "ru": "«Мне нравится» — me gusta, если вещь одна. Tu reloj (твои часы) — одна вещь: me gusta tu reloj.",
+     "en": "«I like» is me gusta when you like one thing. Tu reloj (your watch) is one thing: me gusta tu reloj."
+    },
+    {
+     "text": "Me gustan",
+     "right": false,
+     "tag": "es-gustan-for-gusta",
+     "ru": "«Часы» по-русски — множественное число, а reloj — единственное: me gusta tu reloj.",
+     "en": "The Russian word for watch is plural, but reloj is singular: me gusta tu reloj."
+    },
+    {
+     "text": "Me gusto",
+     "right": false,
+     "tag": "es-me-gusto",
+     "ru": "Глагол смотрит не на «мне», а на то, что нравится. Нравятся часы, tu reloj: me gusta.",
+     "en": "The verb does not follow me, it follows the thing you like. Here it is tu reloj: me gusta."
+    },
+    {
+     "text": "Yo gusto",
+     "right": false,
+     "tag": "es-yo-gusto",
+     "ru": "По-испански здесь не начинают с yo. Говорят «мне нравится»: me gusta tu reloj.",
+     "en": "Spanish does not start with yo here. It says that the watch pleases me: me gusta tu reloj."
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-reflexive",
+   "sentence": "Vivo lejos de la oficina y ___ a las seis.",
+   "options": [
+    {
+     "text": "me levanto",
+     "right": true,
+     "tag": null,
+     "ru": "«Вставать» — levantarse. У каждого лица своё словечко перед глаголом, у yo это me: me levanto.",
+     "en": "To get up is levantarse. Each person has its own small word before the verb, and for yo it is me: me levanto."
+    },
+    {
+     "text": "se levanto",
+     "right": false,
+     "tag": "es-se-for-every-person",
+     "ru": "Русское «-ся» одно для всех, а в испанском se не подходит к yo. О себе: me levanto.",
+     "en": "Russian has one ending for every person, but Spanish se does not go with yo. About yourself: me levanto."
+    },
+    {
+     "text": "levanto",
+     "right": false,
+     "tag": "es-reflexive-omitted",
+     "ru": "Levanto без me — это «поднимаю» что-то. «Встаю» — me levanto.",
+     "en": "Levanto without me means that you lift something. «I get up» is me levanto."
+    },
+    {
+     "text": "levanto me",
+     "right": false,
+     "tag": "es-pronoun-after-verb",
+     "ru": "Me стоит перед глаголом, а не после него: me levanto.",
+     "en": "Me stands before the verb, not after it: me levanto."
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-reflexive",
+   "sentence": "Estás muy cansado, Pablo. ¿___ tarde?",
+   "options": [
+    {
+     "text": "Se acuestas",
+     "right": false,
+     "tag": "es-se-for-every-person",
+     "ru": "Русское «-ся» одно для всех, а в испанском se не подходит к tú. Нужно te: te acuestas.",
+     "en": "Russian has one ending for every person, but Spanish se does not go with tú. You need te: te acuestas."
+    },
+    {
+     "text": "Acuestas",
+     "right": false,
+     "tag": "es-reflexive-omitted",
+     "ru": "Acuestas без te — это «укладываешь» кого-то. «Ложишься» — te acuestas.",
+     "en": "Acuestas without te means that you put someone to bed. For going to bed yourself: te acuestas."
+    },
+    {
+     "text": "Te acuestas",
+     "right": true,
+     "tag": null,
+     "ru": "«Ложиться спать» — acostarse. У tú словечко te, и стоит оно перед глаголом: te acuestas.",
+     "en": "To go to bed is acostarse. For tú the small word is te, and it stands before the verb: te acuestas."
+    },
+    {
+     "text": "Acuestas te",
+     "right": false,
+     "tag": "es-pronoun-after-verb",
+     "ru": "И в вопросе te стоит перед глаголом: ¿te acuestas tarde?",
+     "en": "In a question too, te stands before the verb: ¿te acuestas tarde?"
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-reflexive",
+   "sentence": "Los domingos mis hijos ___ a las nueve.",
+   "options": [
+    {
+     "text": "acuestan",
+     "right": false,
+     "tag": "es-reflexive-omitted",
+     "ru": "Acuestan без se — это «укладывают» кого-то. «Ложатся» — se acuestan.",
+     "en": "Acuestan without se means that they put someone to bed. For going to bed themselves: se acuestan."
+    },
+    {
+     "text": "se acuestan",
+     "right": true,
+     "tag": null,
+     "ru": "«Ложиться спать» — acostarse. Mis hijos — это «они», для «они» нужны se и окончание -an: se acuestan.",
+     "en": "To go to bed is acostarse. Mis hijos means «they», and «they» takes se and the ending -an: se acuestan."
+    },
+    {
+     "text": "acuestan se",
+     "right": false,
+     "tag": "es-pronoun-after-verb",
+     "ru": "Se стоит перед глаголом, а не после него: se acuestan.",
+     "en": "Se stands before the verb, not after it: se acuestan."
+    },
+    {
+     "text": "se acuesta",
+     "right": false,
+     "tag": "es-verb-wrong-person",
+     "ru": "Se acuesta говорят об одном: mi hijo se acuesta. Детей несколько: se acuestan.",
+     "en": "Se acuesta is for one person: mi hijo se acuesta. Here there are several children: se acuestan."
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-present-perfect",
+   "sentence": "Hoy mi madre ___ mucho y está cansada.",
+   "options": [
+    {
+     "text": "ha trabajada",
+     "right": false,
+     "tag": "es-participle-agrees",
+     "ru": "«Работала» меняется, а после ha форма одна для всех: ha trabajado.",
+     "en": "The Russian verb changes for a woman, but after ha there is one form for everybody: ha trabajado."
+    },
+    {
+     "text": "han trabajado",
+     "right": false,
+     "tag": "es-ha-for-han",
+     "ru": "Han говорят о нескольких людях: mis padres han trabajado. Мама одна: ha trabajado.",
+     "en": "Han is for several people: mis padres han trabajado. Here it is one person: ha trabajado."
+    },
+    {
+     "text": "trabajado",
+     "right": false,
+     "tag": "es-haber-omitted",
+     "ru": "Одной формы на -ado мало, перед ней нужно ha: ha trabajado.",
+     "en": "The form in -ado is not enough by itself, it needs ha before it: ha trabajado."
+    },
+    {
+     "text": "ha trabajado",
+     "right": true,
+     "tag": null,
+     "ru": "Сделанное сегодня: haber и форма на -ado. Для «она» это ha, а trabajado не меняется: ha trabajado.",
+     "en": "For what is done today you take haber and the form in -ado. For «she» it is ha, and trabajado never changes."
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-present-perfect",
+   "sentence": "Hoy mis padres ___ la cena.",
+   "options": [
+    {
+     "text": "han hacido",
+     "right": false,
+     "tag": "es-regular-participle",
+     "ru": "Comer даёт comido, но у hacer особая форма: han hecho.",
+     "en": "Comer gives comido, but hacer has a special form: han hecho."
+    },
+    {
+     "text": "han hecho",
+     "right": true,
+     "tag": null,
+     "ru": "Для «они» нужно han, а у hacer после него особая форма hecho, она не меняется: han hecho.",
+     "en": "For «they» you need han, and after it hacer has a special form, hecho, which never changes: han hecho."
+    },
+    {
+     "text": "han hechos",
+     "right": false,
+     "tag": "es-participle-agrees",
+     "ru": "«Сделали» меняется, а после han форма одна, без -s: han hecho.",
+     "en": "The Russian verb changes for several people, but after han there is one form, with no -s: han hecho."
+    },
+    {
+     "text": "ha hecho",
+     "right": false,
+     "tag": "es-ha-for-han",
+     "ru": "Ha говорят об одном человеке: mi madre ha hecho la cena. Mis padres — это «они»: han hecho.",
+     "en": "Ha is for one person: mi madre ha hecho la cena. Mis padres means «they»: han hecho."
+    }
+   ]
+  },
+  {
+   "theme": "es-a1-present-perfect",
+   "sentence": "Hoy mi amiga y yo ___ en un restaurante.",
+   "options": [
+    {
+     "text": "hemos comidos",
+     "right": false,
+     "tag": "es-participle-agrees",
+     "ru": "«Поели» меняется, а после hemos форма одна, без -s: hemos comido.",
+     "en": "The Russian verb changes for several people, but after hemos there is one form, with no -s: hemos comido."
+    },
+    {
+     "text": "han comido",
+     "right": false,
+     "tag": "es-ha-for-han",
+     "ru": "Han — это для «они»: mis amigas han comido. Mi amiga y yo — это «мы»: hemos comido.",
+     "en": "Han is for «they»: mis amigas han comido. Mi amiga y yo means «we»: hemos comido."
+    },
+    {
+     "text": "hemos comido",
+     "right": true,
+     "tag": null,
+     "ru": "Mi amiga y yo — это «мы», для «мы» нужно hemos. Comido после него не меняется: hemos comido.",
+     "en": "Mi amiga y yo means «we», and «we» takes hemos. Comido after it never changes: hemos comido."
+    },
+    {
+     "text": "comido",
+     "right": false,
+     "tag": "es-haber-omitted",
+     "ru": "Одной формы на -ido мало, перед ней нужно hemos: hemos comido.",
+     "en": "The form in -ido is not enough by itself, it needs hemos before it: hemos comido."
+    }
+   ]
+  }
+ ]
+}
