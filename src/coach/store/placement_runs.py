@@ -23,6 +23,7 @@ _FINISH = (
     "update coach.placement_run set finished_at = %s, result_level = %s, open_item = null"
     " where id = %s and learner_id = %s"
 )
+_DROP = "delete from coach.placement_run where id = %s and learner_id = %s and finished_at is null"
 _SEEN = "select state, open_item from coach.placement_run where learner_id = %s"
 
 
@@ -58,6 +59,11 @@ async def save(tx: LearnerTx, run_id: int, pl: Placement, open_item: str | None)
 async def finish(tx: LearnerTx, run_id: int, level: Level) -> None:
     """End the run now with ``level``, leaving no question open."""
     await tx.conn.execute(_FINISH, (tx.now, int(level), run_id, tx.learner.id))
+
+
+async def drop(tx: LearnerTx, run_id: int) -> None:
+    """Delete the unfinished run: its questions are gone from the content, so nothing can be made of it."""
+    await tx.conn.execute(_DROP, (run_id, tx.learner.id))
 
 
 async def seen_items(tx: LearnerTx) -> set[str]:

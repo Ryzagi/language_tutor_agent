@@ -45,7 +45,8 @@ def _boundary(local: time, zone: str, after: datetime, shortest: timedelta) -> d
 
 async def advance(tx: LearnerTx, now: datetime) -> Catchup:
     """Open every day whose boundary is at or before ``now``, one ``begin_day`` each, and schedule the next boundary.
-    The catch-up is returned and stored in ``tx.catchup``. Nothing happens before he has a notebook and a boundary."""
+    The catch-up is returned and stored in ``tx.catchup``. Nothing happens before he has a notebook and a boundary.
+    While his course is away the boundaries go by and no day opens: he could not answer, so none is missed."""
     learner = tx.learner
     was_quiet = learner.quiet or learner.blocked_at is not None
     boundary = learner.next_boundary_at
@@ -53,6 +54,10 @@ async def advance(tx: LearnerTx, now: datetime) -> Catchup:
     if tx.nb is not None and boundary is not None:
         assert learner.local_time is not None and learner.zone is not None, "a boundary is set with his time and zone"
         note: dict[str, Any] | None = None
+        if tx.course_away and boundary <= now:
+            while boundary <= now:
+                boundary = next_boundary(learner.local_time, learner.zone, boundary)
+            tx.update(next_boundary_at=boundary)
         while boundary <= now:
             tx.nb, effects = begin_day(tx.nb, tx.content.tmap)
             tx.call("begin_day")

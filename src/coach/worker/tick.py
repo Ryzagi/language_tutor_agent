@@ -129,6 +129,8 @@ async def _first_question(tx: LearnerTx, now: datetime) -> Counter[str]:
     t = texts.of(learner.language_code)
     if (await days.advance(tx, now)).days > 0:
         counted["advanced"] += 1
+    if tx.course_away:
+        return counted  # nothing can be asked: the day waits, and is served when his course is back
     nb = tx.nb
     if tx.learner.notified_day >= nb.day:
         return counted  # his own action or another tick handled this day
@@ -194,6 +196,7 @@ async def _reminder(tx: LearnerTx, now: datetime) -> Counter[str]:
         or learner.zone is None
         or nb is None
         or nb.paused
+        or tx.course_away
         or learner.notified_day != nb.day
         or learner.reminder_day >= nb.day
     ):

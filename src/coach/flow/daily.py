@@ -30,7 +30,7 @@ from coach.engine.notebook import Answer, ExerciseRequest, Notebook, Outcome, Pu
 from coach.engine.requests import KIND_FOR
 from coach.engine.rules import RULES
 from coach.engine.session import can_one_more, extras_later, extras_now, next_request, record_answer, skip_open
-from coach.flow import days, friends
+from coach.flow import away, days, friends
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import cards, markup, texts
 from coach.render.callbacks import Misc, More
@@ -141,14 +141,14 @@ async def question_outs(tx: LearnerTx, req: ExerciseRequest, sent: SentExercise,
 async def enter(tx: LearnerTx, now: datetime) -> list[Out]:
     """Open the days crossed since his last action. A learner back from a silence or a block is let back in: after
     onboarding he is welcomed, with the streak line, and gets his next question; otherwise nothing is said."""
-    away = tx.learner.quiet or tx.learner.blocked_at is not None
+    was_away = tx.learner.quiet or tx.learner.blocked_at is not None
     catchup = await days.advance(tx, now)
-    if not away:
+    if not was_away:
         return []
     tx.update(quiet=False, blocked_at=None)
     tx.event("returned", days=catchup.days)
-    if tx.nb is None or tx.learner.onboarding_step != "done":
-        return []  # the handler that called shows his onboarding step
+    if tx.nb is None or tx.learner.onboarding_step != "done" or tx.course_away:
+        return []  # the handler that called shows his onboarding step, or that his course is being updated
     header, welcome = await first_question_header(tx), _texts(tx).WELCOME_BACK
     text = f"{welcome}\n\n{header}" if header else welcome  # the welcome is the title
     return [Send(Screen(text)), *await serve_next(tx, now)]
@@ -164,6 +164,8 @@ async def serve_next(tx: LearnerTx, now: datetime, *, resend: bool = False) -> l
         from coach.flow import onboarding  # onboarding imports this module
 
         return await onboarding.start(tx, now, new=False)
+    if tx.course_away:
+        return away.told(tx)
     t = _texts(tx)
     outs: list[Out] = []
     req = _nb(tx).today.open
@@ -208,6 +210,8 @@ async def later(tx: LearnerTx, now: datetime) -> list[Out]:
     done with onboarding nothing is put off: he gets his step again."""
     if tx.learner.onboarding_step != "done":
         return await serve_next(tx, now)
+    if tx.course_away:
+        return away.told(tx)
     tx.nb = extras_later(_nb(tx))
     tx.call("extras_later")
     return await serve_next(tx, now)
@@ -233,6 +237,8 @@ async def answer(
     t = _texts(tx)
     if tx.learner.onboarding_step != "done":  # a question his first session left open before the setup came first
         return [Toast(t.TOAST_OLD_BUTTON)]
+    if tx.course_away:  # the question stays open until the course is back
+        return away.told(tx)
     sent = await stock.get_sent(tx, serial)
     if sent is None or not _is_option(sent.exercise, option) or sent.message_id not in (None, message_id):
         return [Toast(t.TOAST_OLD_BUTTON)]

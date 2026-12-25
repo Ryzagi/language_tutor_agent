@@ -3,6 +3,10 @@ theme map and taking the freezes his invited friends left him), and on a clean e
 the engine calls and events it logged. The map it works on, and the one his notebook adopts, is that of the language he
 learns.
 
+A language may be left without a live theme for a while (``LearnerTx.course_away``). A notebook is not adopted then: an
+empty map would take every theme of it away, and his progress with them. It keeps its themes and its map version, and
+is adopted when the language is back.
+
 The row is locked ``for no key update``: his own transactions still run one after the other, while another learner's
 transaction may insert a row that refers to his (a friendship, a notice queued for him) without waiting for his. Only
 deleting him, or giving him his invite code, takes the stronger lock, until that transaction ends."""
@@ -133,6 +137,12 @@ class LearnerTx:
     _events: list[tuple[str, dict[str, Any]]] = field(default_factory=list, init=False, repr=False)
     _deleted: bool = field(default=False, init=False, repr=False)
 
+    @property
+    def course_away(self) -> bool:
+        """The stored content holds no live theme of the language he learns: nothing can be asked, planned or tested,
+        and his notebook, when he has one, waits as it is."""
+        return not self.content.tmap.themes
+
     def update(self, **changes: Any) -> None:
         """Change these columns of the learner; only the columns changed this way are written."""
         self.learner = dataclasses.replace(self.learner, **changes)
@@ -235,11 +245,12 @@ async def _transaction(
         stored = await (
             await conn.execute("select body, map_version from coach.notebook where learner_id = %s", (learner.id,))
         ).fetchone()
-        loaded: Notebook | None = None
+        held: Notebook | None = None  # his notebook as it is stored
+        loaded: Notebook | None = None  # and as he works on it
         stored_map_version: int | None = None
         adopted_from: int | None = None
         if stored is not None:
-            loaded = notebook_from_json(stored["body"])
+            held = loaded = notebook_from_json(stored["body"])
             stored_map_version = stored["map_version"]
             if stored_map_version > content.map_version:  # a load committed after this transaction read the content
                 content = await contents.get(conn)
@@ -248,11 +259,17 @@ async def _transaction(
                         f"the notebook of learner {learner.id} is on map version {stored_map_version},"
                         f" newer than the stored content's {content.map_version}"
                     )
-            if stored_map_version < content.map_version:
-                loaded = adopt_map(loaded, content.of(learner.lang).tmap)
-                adopted_from = stored_map_version
         content = content.of(learner.lang)
         tx = LearnerTx(conn, content, now, learner, loaded)
+        map_version = content.map_version  # what his notebook is stored with
+        if loaded is not None and stored_map_version is not None:
+            if tx.course_away:
+                map_version = stored_map_version
+            # A notebook of the same version may hold other themes than the map: the code from before there were several
+            # languages gave every learner the themes of all of them.
+            elif stored_map_version < map_version or loaded.progress.keys() != content.tmap.themes.keys():
+                tx.nb = loaded = adopt_map(loaded, content.tmap)
+                adopted_from = stored_map_version
         if adopted_from is not None:
             tx.call("adopt_map", from_map_version=adopted_from)
         _take_pending_freezes(tx)
@@ -261,10 +278,10 @@ async def _transaction(
             await conn.execute("delete from coach.learner where id = %s", (learner.id,))
             await conn.execute(_INSERT_EVENT, (None, now, ACCOUNT_DELETED, Jsonb({})))
             return
-        if tx.nb is not None and (tx.nb is not loaded or stored_map_version != content.map_version):
+        if tx.nb is not None and (tx.nb is not held or stored_map_version != map_version):
             await conn.execute(
                 _UPSERT_NOTEBOOK,
-                (learner.id, Jsonb(notebook_to_json(tx.nb)), CODEC_VERSION, content.map_version, now),
+                (learner.id, Jsonb(notebook_to_json(tx.nb)), CODEC_VERSION, map_version, now),
             )
             tx.update(day=tx.nb.day)
         await _write_learner(conn, tx)

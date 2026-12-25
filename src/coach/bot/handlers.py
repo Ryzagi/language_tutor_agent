@@ -18,7 +18,20 @@ from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import CallbackQuery, ChatMemberUpdated, Message
 
 from coach.bot import taps
-from coach.flow import account, ask, controls, daily, friends, onboarding, placement, profile, reports, screens, words
+from coach.flow import (
+    account,
+    ask,
+    away,
+    controls,
+    daily,
+    friends,
+    onboarding,
+    placement,
+    profile,
+    reports,
+    screens,
+    words,
+)
 from coach.flow.out import Out, Screen, Send, Toast
 from coach.render import numbers as numbers_render
 from coach.render import texts
@@ -146,6 +159,13 @@ async def _control(
     return await flow(tx, now, *args, **kwargs)
 
 
+async def _practice(tx: LearnerTx, now: datetime, flow: Callable[..., Awaitable[list[Out]]], *args: Any) -> list[Out]:
+    """A control that works on his plan, with ``args``: while his course is away he is told so instead."""
+    if tx.learner.onboarding_step == "done" and tx.course_away:
+        return away.told(tx)
+    return await _control(tx, now, flow, *args)
+
+
 def build_router(deps: "Deps") -> Router:
     """A fresh router of the learner's handlers, serving private chats only."""
     router = Router(name="learner")
@@ -199,19 +219,19 @@ def build_router(deps: "Deps") -> Router:
         await _tap(deps, bot, query, lambda tx, now: onboarding.start(tx, now, new=False))
 
     async def on_more(query: CallbackQuery, callback_data: More, bot: Bot) -> None:
-        await _tap(deps, bot, query, lambda tx, now: _control(tx, now, controls.one_more))
+        await _tap(deps, bot, query, lambda tx, now: _practice(tx, now, controls.one_more))
 
     async def on_hard(query: CallbackQuery, callback_data: Hard, bot: Bot) -> None:
-        await _tap(deps, bot, query, lambda tx, now: _control(tx, now, controls.too_hard))
+        await _tap(deps, bot, query, lambda tx, now: _practice(tx, now, controls.too_hard))
 
     async def on_easy(query: CallbackQuery, callback_data: Easy, bot: Bot) -> None:
-        await _tap(deps, bot, query, lambda tx, now: _control(tx, now, controls.too_easy))
+        await _tap(deps, bot, query, lambda tx, now: _practice(tx, now, controls.too_easy))
 
     async def on_down(query: CallbackQuery, callback_data: Down, bot: Bot) -> None:
-        await _tap(deps, bot, query, lambda tx, now: _control(tx, now, controls.move_down, callback_data.v == 1))
+        await _tap(deps, bot, query, lambda tx, now: _practice(tx, now, controls.move_down, callback_data.v == 1))
 
     async def on_up(query: CallbackQuery, callback_data: Up, bot: Bot) -> None:
-        await _tap(deps, bot, query, lambda tx, now: _control(tx, now, controls.level_up, callback_data.v == 1))
+        await _tap(deps, bot, query, lambda tx, now: _practice(tx, now, controls.level_up, callback_data.v == 1))
 
     async def on_plan_themes(query: CallbackQuery, callback_data: Misc, bot: Bot) -> None:
         """The plan's button to its other themes, or a page button of that list."""
@@ -227,7 +247,7 @@ def build_router(deps: "Deps") -> Router:
             deps,
             bot,
             query,
-            lambda tx, now: _control(tx, now, controls.test_out, callback_data.th, callback_data.v == 1),
+            lambda tx, now: _practice(tx, now, controls.test_out, callback_data.th, callback_data.v == 1),
         )
 
     async def on_pass_choice(query: CallbackQuery, callback_data: PassChoice, bot: Bot) -> None:
@@ -235,7 +255,7 @@ def build_router(deps: "Deps") -> Router:
             deps,
             bot,
             query,
-            lambda tx, now: _control(tx, now, controls.pass_choice, callback_data.th, callback_data.v == 1),
+            lambda tx, now: _practice(tx, now, controls.pass_choice, callback_data.th, callback_data.v == 1),
         )
 
     async def on_start(message: Message, bot: Bot, command: CommandObject) -> None:

@@ -15,6 +15,7 @@ from coach.engine.levels import Level
 from coach.engine.notebook import PASSED_STATES, Notebook, Origin, TagHit, ThemeProgress, ThemeState, progress_of
 from coach.engine.rules import RULES
 from coach.engine.streak import close_day
+from coach.flow import away
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import markup, texts
 from coach.render.callbacks import Menu, Misc, TestOut
@@ -66,6 +67,8 @@ async def plan(tx: LearnerTx) -> list[Out]:
     "I know this" button for each theme that may be tested out now while they are six or fewer; when they are more,
     for each one the text names, and one button to the list of the others (``plan_themes``): a button for every theme
     of a level was dozens of them (founder, 2026-12-24)."""
+    if tx.course_away:
+        return away.told(tx)
     nb, tmap, t = _nb(tx), tx.content.tmap, _texts(tx)
     in_map = [theme for level in Level for theme in tmap.at(level)]
     of_level = [progress_of(nb, theme.id).state for theme in tmap.at(nb.level)]
@@ -114,7 +117,9 @@ async def plan_themes(tx: LearnerTx, page: str, message_id: int | None) -> list[
     """The themes he may test out now that the plan's text does not name, eight to a page in map order, each a button
     that starts its test-out, with the buttons to the pages before and after. The plan's button sends page 1 as a new
     message; a page button turns the tapped message to its page, the last one when the list has grown shorter. A value
-    that is no page, or a list with nothing left in it, is an old button."""
+    is no page, or a list with nothing left in it, is an old button."""
+    if tx.course_away:
+        return away.told(tx)
     t = _texts(tx)
     _, others = _test_outs(tx)
     if not (page.isascii() and page.isdigit()) or not others:
@@ -193,6 +198,8 @@ async def stats(tx: LearnerTx) -> list[Out]:
     last ``tag_window_days`` (§12), each named by the theme that owns its most frequent tag, with its count, or a line
     that there are none. The numbers are there from his first day: the mistakes alone left a new learner one line that
     said nothing (2026-12-23)."""
+    if tx.course_away:
+        return away.told(tx)
     nb, t = _nb(tx), _texts(tx)
     counts = await stock.answer_counts(tx, nb.day)
     numbers = [t.STATS_TODAY.format(answers=counts.today, right=counts.today_right)]

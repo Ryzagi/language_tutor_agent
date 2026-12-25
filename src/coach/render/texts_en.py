@@ -52,6 +52,10 @@ RUN_ENDED_NO_STOCK = (
     "<b>I had to stop the check</b>: there are no new questions on this topic yet. "
     "Your attempt isn't used up, so try again later."
 )
+COURSE_AWAY = (
+    "🛠 <b>The {language} course is being updated.</b>\nThere are no questions for now, but all your progress is saved. "
+    "Come back a little later."
+)
 DAY_DONE = "🏁 <b>You're all done for today.</b>\nYour next question comes at <b>{time}</b>. If you'd like more, tap “One more”."
 DAY_DONE_NO_MORE = (
     "🏁 <b>You're all done for today.</b>\nThere are no more extra questions today. "
@@ -133,6 +137,9 @@ PLACEMENT_BTN_ESTIMATE = "Start at {level} (estimate)"
 PLACEMENT_BTN_DECLARED = "Start at {level}"
 PLACEMENT_BTN_PICK = "Choose a level"
 PLACEMENT_PICK_LEVEL = "<b>Which level shall we start at?</b>"
+PLACEMENT_DROPPED = (
+    "🧭 <b>The test's questions have been updated</b>, so the test you began is closed. You can take it again."
+)
 
 # Task 22
 
@@ -174,6 +181,9 @@ ONB_CUSTOM_PROMPT = (
     "Until sentences on it are written, you'll get general ones."
 )
 TOPIC_REJECTED = "I can't use “{topic}” as a topic for sentences, so they'll be on general topics."
+ONB_COURSE_AWAY = (
+    "🛠 <b>The {language} course is being updated.</b>\nPick another language for now, or come back a little later."
+)
 ONB_LEVEL = "📶 <b>What's your {language} level right now?</b>\nIt decides which topics we start with."
 LEVEL_BEGINNER = "I'm starting from zero"
 LEVEL_KNOW = "I know my level ({levels})"

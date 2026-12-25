@@ -2,7 +2,8 @@
 with a line for every question he missed. A first run gives him his notebook and moves his onboarding on to the setup
 (questions a day, zone, time), after which his first session starts; a retake moves his level only when it may be set.
 He who left mid-test gets a menu: finish the test, start from the estimate so far or, before any answer of a first run,
-start at the level he named or pick one.
+start at the level he named or pick one. A run that refers to a question or a theme the content no longer holds is
+dropped, whatever he asked of it, and the test is offered again as to one who had not begun it (``_outdated``).
 
 The questions are those of the language he learns. A course that ends below C1 places nobody above its last level
 (``highest``), and one with few themes asks as many questions as it has themes to ask about (``length``).
@@ -23,10 +24,10 @@ from coach.engine.placement import Placement, PlacementItem, estimate_rounded_do
 from coach.engine.placement import marks as placement_marks
 from coach.engine.rules import RULES
 from coach.engine.session import can_set_level, set_level
-from coach.flow import daily
+from coach.flow import away, daily
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import markup, texts
-from coach.render.callbacks import Plc
+from coach.render.callbacks import Plc, Prof
 from coach.render.exercise import option_html, option_rows, question_body, reading_open
 from coach.store import placement_runs
 from coach.store.content import placement_pool
@@ -62,8 +63,11 @@ async def begin(tx: LearnerTx, now: datetime, *, kind: str = _FIRST) -> list[Out
     """Start a run of ``kind`` and ask its first question; with a run already open, the resume menu. A first run, taken
     before he has a notebook, moves his onboarding to the placement step; a retake needs his notebook. The prior is the
     unbiased one even when he named a level: a declared prior places learners too high."""
-    if await placement_runs.open_run(tx) is not None:
-        return await resume(tx, now)
+    open_run = await placement_runs.open_run(tx)
+    if open_run is not None:
+        if not _outdated(tx, open_run, await _questions(tx)):
+            return await resume(tx, now)
+        await placement_runs.drop(tx, open_run.id)  # he asks for a test: a new one, without a word
     if kind == _FIRST:
         tx.update(onboarding_step="placement", onboarding_at=now)
         tx.event("onboarding_step", step="placement")
@@ -85,11 +89,13 @@ async def resume(tx: LearnerTx, now: datetime) -> list[Out]:
     run = await placement_runs.open_run(tx)
     if run is None:
         return await begin(tx, now)
+    questions = await _questions(tx)
+    if _outdated(tx, run, questions):
+        return await _dropped(tx, now, run)
     t = _texts(tx)
     rows = [_choice(run.id, t.PLACEMENT_BTN_CONTINUE, _CONTINUE)]
     answered = len(run.pl.answers)
     if answered:
-        questions = await _questions(tx)
         asked = questions.get(run.open_item or "")
         total = _total(run.pl, await _items(tx, run.kind, questions, run.pl), None if asked is None else asked.item)
         text = t.PLACEMENT_RESUME.format(answered=answered, total=total)
@@ -114,12 +120,16 @@ async def answer(tx: LearnerTx, now: datetime, run_id: int, question: int, optio
     run = await placement_runs.open_run(tx)
     if run is None or run.id != run_id:
         return [Toast(t.TOAST_OLD_BUTTON)]
+    if tx.course_away and tx.nb is not None:  # a retake waits with his notebook until the course is back
+        return away.told(tx)
+    questions = await _questions(tx)
+    if _outdated(tx, run, questions):
+        return _edited(await _dropped(tx, now, run), message_id)
     if question == _MENU:
         return await _menu(tx, now, run, option, message_id)
     n = len(run.pl.answers) + 1
     if run.open_item is None or question not in (n, n - 1):  # n - 1 is never 0 here: that is the menu
         return [Toast(t.TOAST_OLD_BUTTON)]
-    questions = await _questions(tx)
     asked = questions[run.open_item]
     if question == n - 1:  # a doubled tap, or the edit to the open question was lost: nothing is recorded
         total = _total(run.pl, await _items(tx, run.kind, questions, run.pl), asked.item)
@@ -142,6 +152,39 @@ async def answer(tx: LearnerTx, now: datetime, run_id: int, question: int, optio
         total = _total(pl, items, item)
         return [Edit(message_id, _question_screen(run.id, n + 1, questions[item.id], t, total))]
     return _edited(await finish(tx, now), message_id)
+
+
+def _outdated(tx: LearnerTx, run: Run, questions: Mapping[str, PlacementQuestion]) -> bool:
+    """``run`` refers to a question that is not among ``questions``, the pool as it is now, or to a theme the map has
+    lost: it can be neither shown, nor finished, nor explained."""
+    known = {item_id for item_id, q in questions.items() if q.item.theme_id in tx.content.tmap.themes}
+    named = {given.item.id for given in run.pl.answers} | ({run.open_item} if run.open_item is not None else set())
+    return not named <= known
+
+
+async def _dropped(tx: LearnerTx, now: datetime, run: Run) -> list[Out]:
+    """``run`` dropped, with why. A first run's learner chooses the way to his level again; after a retake he may begin
+    another at once."""
+    t = _texts(tx)
+    told = t.PLACEMENT_DROPPED
+    if run.kind == _FIRST:
+        from coach.flow import onboarding  # onboarding imports this module
+
+        if tx.course_away:  # a tap on a question of a language that is gone: his step says what now
+            return await onboarding.start(tx, now, new=False)
+        return [Send(Screen(told)), *await onboarding.level_again(tx, now)]
+    await placement_runs.drop(tx, run.id)
+    tx.update(last_placement_at=None)
+    again = Button(t.PROFILE_BUTTON_RETAKE, Prof(k="retake", v="1").pack())
+    return [Send(Screen(told, ((again,),)))]
+
+
+async def forget(tx: LearnerTx) -> None:
+    """Drop his open run, if any, and the level he named: he is as one who has begun neither way to his level."""
+    run = await placement_runs.open_run(tx)
+    if run is not None:
+        await placement_runs.drop(tx, run.id)
+    tx.update(declared_level=None)
 
 
 async def finish(tx: LearnerTx, now: datetime) -> list[Out]:

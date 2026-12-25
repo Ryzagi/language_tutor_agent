@@ -40,6 +40,7 @@ _GAMES_BUTTON = "games"  # the value of the button that switches the interests s
 _BACK = "back"  # the value of the games' button back to the interests screen, in the start flow
 # the interests screen's items: the built-in interests with the games behind one button, at the first game's place
 _FIRST_SCREEN: tuple[str, ...] = tuple(dict.fromkeys(_GAMES_BUTTON if name in GAMES else name for name in INTERESTS))
+_COURSE_STEPS = frozenset({"interests", "level", "declared", "placement"})  # after the language, before his notebook
 _LOWEST_DECLARED = Level.A1  # up to ``placement.highest``: the course's last level, never C2 (§7, §10)
 _QUESTIONS = ("1", "3", "5", "10")
 _RECOMMENDED = frozenset({"3", "5"})
@@ -163,6 +164,8 @@ async def start(tx: LearnerTx, now: datetime, *, new: bool, payload: str | None 
         tx.event("signup", language_code=tx.learner.language_code, via=await friends.came_by(tx, payload))
     if step != "done":
         tx.update(onboarding_at=now)
+    if _course_gone(tx):
+        return await _language_again(tx, now)
     if step == "placement":
         return await placement_flow.resume(tx, now)
     if step == "done":
@@ -178,12 +181,11 @@ async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_
     grid of times edit the tapped message. What his course cannot offer (``_offered``) is an old button too."""
     learner, t = tx.learner, _texts(tx.learner)
     step, values = _KEYS.get(key, ("", frozenset()))
-    if (
-        step != learner.onboarding_step
-        or value not in values
-        or (key == "check" and learner.declared_level is None)
-        or not await _offered(tx, key, value)
-    ):
+    if step != learner.onboarding_step or value not in values:
+        return [Toast(t.TOAST_OLD_BUTTON)]
+    if _course_gone(tx):
+        return await _language_again(tx, now)
+    if (key == "check" and learner.declared_level is None) or not await _offered(tx, key, value):
         return [Toast(t.TOAST_OLD_BUTTON)]
     if (key, value) == ("interests", "done") and not learner.interests:
         return [Toast(t.TOAST_PICK_INTEREST)]
@@ -213,6 +215,28 @@ async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_
     declared = learner.declared_level  # check/0, refused above while he has named no level
     assert declared is not None
     return await begin_setup(tx, now, declared, [t.ONB_RESULT_DECLARED.format(level=declared.label)])
+
+
+def _course_gone(tx: LearnerTx) -> bool:
+    """The language he picked has lost its last live theme while he is on a step that needs its course. Later he has a
+    notebook, which waits for the language (``coach.flow.away``)."""
+    return tx.course_away and tx.nb is None and tx.learner.onboarding_step in _COURSE_STEPS
+
+
+async def _language_again(tx: LearnerTx, now: datetime) -> list[Out]:
+    """Back to the choice of a language, with why. What he said of his level and a test he began were of the course
+    that is gone."""
+    t = _texts(tx.learner)
+    await placement_flow.forget(tx)
+    tx.update(onboarding_at=now, waiting_for=None)
+    told = t.ONB_COURSE_AWAY.format(language=texts.language_of(tx.learner.lang, t))
+    return [Send(Screen(told)), *await _to_step(tx, "language", now)]
+
+
+async def level_again(tx: LearnerTx, now: datetime) -> list[Out]:
+    """Back to the choice of a way to his level, as one who has named none and begun no test."""
+    await placement_flow.forget(tx)
+    return await _to_step(tx, "level", now)
 
 
 async def _offered(tx: LearnerTx, key: str, value: str) -> bool:

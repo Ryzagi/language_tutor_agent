@@ -28,7 +28,7 @@ from coach.engine.session import (
     setting_starts_today,
     start_setting_today,
 )
-from coach.flow import daily, days, weekly
+from coach.flow import away, daily, days, weekly
 from coach.flow import placement as placement_flow
 from coach.flow.onboarding import (
     _CUSTOM,
@@ -65,6 +65,7 @@ from coach.store.learners import Learner, LearnerTx
 _MENU = "menu"  # the value that opens a setting's screen
 _WEEKLY = "week"  # the weekly note's switch: "1" turns it on, "0" off
 _SETTABLE = {level.label: level for level in Level if level <= Level.C1}  # the levels a tap may name
+_OF_COURSE = frozenset({"q", "lvl", "retake", "fin"})  # the settings that need the map of his course
 _EXPLAIN_LANGS = ("ru", "en")  # the languages of the explanations
 _MISSED = {"pause": ("pause", "1"), "time": ("time", _MENU), "fewer": ("q", _MENU)}  # the notice's choice: its tap
 
@@ -95,6 +96,8 @@ async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_
         tx.update(waiting_for=None)
     if (key, value) == ("menu", "1"):
         return [_in_place(_profile_screen(tx), message_id)]
+    if key in _OF_COURSE and tx.course_away:
+        return away.told(tx)
     if key == "int":
         return _interest(tx, value, message_id)
     if key == "q":

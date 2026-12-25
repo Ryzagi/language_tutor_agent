@@ -49,6 +49,7 @@ async def queue(tx: LearnerTx, now: datetime) -> bool:
         or learner.zone is None
         or nb is None
         or nb.paused
+        or tx.course_away
         or not evening(now, ZoneInfo(learner.zone))
     ):
         return False
