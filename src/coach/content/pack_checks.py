@@ -64,13 +64,25 @@ _LONG_DASHES = ("—", "–")
 _CYRILLIC = re.compile("[Ѐ-ӿ]")
 _LATIN = re.compile("[A-Za-zÀ-ɏ]")
 _HAN = re.compile("[㐀-䶿一-鿿]")
+_CHARACTERS = re.compile(r".*[㐀-䶿一-鿿]\S*", re.DOTALL)  # to the space after the last character, a name before it too
 _UNDERSCORES = re.compile("_+")
 _ANGLES = re.compile("[<>]")
-_TONE = re.compile("[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]", re.IGNORECASE)
-_TONE_DIGIT = re.compile("[a-zü][1-5](?![0-9])", re.IGNORECASE)
+_VOWELS = "aāáǎàeēéěèiīíǐìoōóǒòuūúǔùüǖǘǚǜ"
+_TONE = re.compile("[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜńňǹ]", re.IGNORECASE)
+_TONE_DIGIT = re.compile("[a-zü][1-5](?![0-9])")  # after a small letter: T1, MP3 and CS2 are names
 _BREVE = re.compile("[ăĕĭŏŭ]", re.IGNORECASE)
 _FULL_WIDTH = re.compile("[。，、？！：；“”（）《》…]")
-_SPOKEN = ((re.compile("y[īíì]"), "yi"), (re.compile("b[úù]"), "bu"))  # see _same_reading
+_FULL_TO_LATIN = str.maketrans("。，、？！：；（）", ".,,?!:;()")
+# The syllables 一 and 不 (see _same_reading). An n that no vowel follows belongs to the syllable: yīn, yīng.
+_SPOKEN = ((re.compile(f"y[īíì](?!n(?![{_VOWELS}]))"), "yi"), (re.compile("b[úù]"), "bu"))
+_WORD = re.compile(r"[^\W_]+(?:['’][^\W_]+)*")  # of pinyin: an apostrophe stands inside a word
+_LETTERS = re.compile(r"[A-Za-zÀ-ɏ0-9]+(?:['’][A-Za-zÀ-ɏ0-9]+)*")  # the same among characters, which are letters too
+# The words pinyin writes without a tone mark: the particles, the suffixes and measure word said in the neutral tone, the
+# places after a noun (shang, li), and yi and bu between two halves of a verb (kàn yi kàn, qù bu qù).
+TONELESS = frozenset(
+    ("de", "le", "ma", "ne", "ba", "men", "ge", "a", "ya", "la", "zhe", "guo")
+    + ("shang", "li", "bu", "yi", "me", "zi", "r")
+)
 
 
 @dataclass(frozen=True)
@@ -263,8 +275,8 @@ def _card_faults(lang: str, data: Mapping[str, Any]) -> list[tuple[str, str]]:
         pinyin = _FULL_WIDTH.sub("", _HAN.sub("", example.partition(MEANING)[0]))
         if not _HAN.search(example) or not _TONE.search(pinyin):
             found.append(("card", f"an example is the characters, then the pinyin, then the meaning: {example!r}"))
-        elif pinyin_fault(pinyin):
-            found.append(("card", f"the pinyin of an example {pinyin_fault(pinyin)}: {example!r}"))
+        elif fault := _after_characters_fault(example.partition(MEANING)[0].replace("*", "")):
+            found.append(("card", f"the pinyin of an example {fault}: {example!r}"))
     return found
 
 
@@ -345,7 +357,7 @@ def stock_faults(pack: Pack, only: Collection[str] | None = None) -> list[Fault]
             for n, item in enumerate(data[part], 1):
                 theme_id = item.get("theme") if isinstance(item, dict) else None
                 if not isinstance(theme_id, str) or theme_id not in themes:
-                    if only is None or theme_id in only or not isinstance(theme_id, str):
+                    if only is None or not isinstance(theme_id, str) or theme_id in only:
                         found.append(Fault(f"{name}, {part} no. {n}", "theme", f"{theme_id!r} is no theme of the pack"))
                     continue
                 head = "demo" if part == "exercises" else "pl"
@@ -394,7 +406,7 @@ def _theme_faults(
         lines = [("shape", line) for line in shape_faults(item, shape)]
         lines = lines or _exercise_faults(lang, theme, item)
         found += [Fault(where, rule, detail) for rule, detail in lines]
-        if not any(rule in ("shape", "options") for rule, _ in lines):
+        if not any(rule in ("shape", "kind", "options") for rule, _ in lines):
             good.append((where, item))
     seen: dict[str, str] = {}
     for where, item in good:
@@ -577,7 +589,7 @@ def _gloss_faults(lang: str, gloss: str) -> list[tuple[str, str]]:
         or _long_dash(word)
         or not _CYRILLIC.search(meaning)
         or len(gloss) > GLOSS
-        or (lang == CHINESE and (not _LATIN.search(word) or pinyin_fault(_HAN.sub("", word))))
+        or (lang == CHINESE and (not _LATIN.search(word) or _after_characters_fault(word)))
     ):
         shape = "слово — значение" if lang != CHINESE else "汉字 hànzì — значение"
         return [("gloss", f"{gloss!r} is not «{shape}» in {GLOSS} characters")]
@@ -603,12 +615,38 @@ def pinyin_fault(text: str) -> str:
     return ""
 
 
+def toneless(pinyin: str, text: str) -> str:
+    """The first word of ``pinyin`` without a tone mark that has to carry one, or "": one of ``TONELESS`` need not, nor
+    a number, nor a name in Latin letters that stands the same in ``text``, the characters it reads (T1, WiFi)."""
+    names = set(_LETTERS.findall(text))
+    words: list[str] = _WORD.findall(pinyin.replace(GAP, " "))
+    for word in words:
+        if not (_TONE.search(word) or word.isdigit() or word.casefold() in TONELESS or word in names):
+            return word
+    return ""
+
+
+def _reading_fault(pinyin: str, text: str) -> str:
+    """What makes ``pinyin`` no reading of ``text``, or ""."""
+    word = "" if (fault := pinyin_fault(pinyin)) else toneless(pinyin, text)
+    return f"has no tone mark on {word!r}" if word else fault
+
+
+def _after_characters_fault(line: str) -> str:
+    """What makes the pinyin of ``line`` wrong, or "": a line of characters with their pinyin after them, as a gloss and
+    a card's example hold them."""
+    characters = _CHARACTERS.match(line)
+    end = characters.end() if characters else 0
+    return _reading_fault(line[end:], line[:end])
+
+
 def _reading_faults(
     lang: str, item: Mapping[str, Any], right: Mapping[str, Any], kind: ExerciseKind | None
 ) -> list[tuple[str, str]]:
     """The rules the readings of a Chinese exercise or placement question (``kind`` None) break: one for every text in
-    characters and none for a Russian one ("reading"), in pinyin ("pinyin"), of a length ("length"), and that of the
-    full sentence the one of the sentence with the right option's in its gap ("full-reading")."""
+    characters and none for one without them, Russian or a name ("reading"), in pinyin ("pinyin"), of a length
+    ("length"), and that of the full sentence the one of the sentence with the right option's in its gap
+    ("full-reading"), where a text without characters is read as it is written."""
     place = "button" if kind is None or kind in GAP_KINDS else "option"
     named = [("the sentence", item["sentence"], item.get("reading"), "sentence", True)]
     named += [(f"the option {o['text']!r}", o["text"], o.get("reading"), place, False) for o in item["options"]]
@@ -618,14 +656,12 @@ def _reading_faults(
     for name, text, reading, limit, sentence in named:
         if not _HAN.search(text):
             if reading is not None:
-                found.append(("reading", f"{name} is Russian: its reading is null or left out"))
+                found.append(("reading", f"{name} has no characters: its reading is null or left out"))
             continue
         if reading is None or not reading.strip():
             found.append(("reading", f"{name} has no reading"))
             continue
-        fault = pinyin_fault(reading)
-        if not fault and sentence and GAP not in reading and not _TONE.search(reading):
-            fault = "has no tone mark"
+        fault = _reading_fault(reading, text)
         if not fault and sentence and not reading.startswith(GAP) and reading[:1] != reading[:1].upper():
             fault = "does not begin with a capital letter"
         if fault:
@@ -636,26 +672,32 @@ def _reading_faults(
             found.append(("gap", f"{name}: its reading does not keep the gap as {GAP}"))
         if _ANGLES.search(reading):
             found.append(("angle", f"a < or > in {reading!r}"))
-    if kind is not None and not found:
+    if kind is not None and not found and _HAN.search(item["full"]):
+        cue, answer = _spoken(item["sentence"], item.get("reading")), _spoken(right["text"], right.get("reading"))
         if kind in GAP_KINDS:
-            whole = item["reading"].replace(GAP, right["reading"])
+            whole = cue.replace(GAP, answer)
         else:
-            whole = item["reading"] if kind is ExerciseKind.PICK_MEANING else right["reading"]
+            whole = cue if kind is ExerciseKind.PICK_MEANING else answer
         if not _same_reading(whole, item["full_reading"]):
             found.append(("full-reading", f"{item['full_reading']!r} is not {whole!r}"))
     return found
 
 
+def _spoken(text: str, reading: str | None) -> str:
+    """The reading of ``text``: a text without characters has none and is read as it is written."""
+    return text.translate(_FULL_TO_LATIN) if reading is None else reading
+
+
 def _same_reading(one: str, other: str) -> bool:
     """The two readings are of the same words: case, spaces, apostrophes and the last stop aside, for a particle joins
-    the word before it and a sentence begins with a capital; and the tones of 一 and 不 aside, which depend on the word
-    after them, so on what fills the gap."""
+    the word before it and a sentence begins with a capital; and the tones of 一 and 不 aside, the syllables yi and bu
+    alone, which depend on the word after them, so on what fills the gap."""
 
     def bare(text: str) -> str:
-        text = re.sub(r"[\s'’.!?]", "", text.casefold())
-        for pattern, plain in _SPOKEN:
+        text = text.casefold()
+        for pattern, plain in _SPOKEN:  # before the spaces go: they end a syllable
             text = pattern.sub(plain, text)
-        return text
+        return re.sub(r"[\s'’.!?]", "", text)
 
     return bare(one) == bare(other)
 

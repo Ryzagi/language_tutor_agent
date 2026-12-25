@@ -18,7 +18,14 @@ from coach.content.course import read_theme
 from coach.content.demo import demo_themes
 from coach.content.languages import LANGUAGES
 from coach.content.model import FAMILIES, ThemeInfo
-from coach.content.pack_checks import _same_reading, course_faults, file_faults, pack_faults, pinyin_fault
+from coach.content.pack_checks import (
+    _same_reading,
+    course_faults,
+    file_faults,
+    pack_faults,
+    pinyin_fault,
+    toneless,
+)
 from coach.content.packs import PackError, pack_content, pack_languages, read_pack
 from coach.engine.levels import Level
 from coach.engine.themes import build_map
@@ -406,6 +413,119 @@ def test_pinyin_as_the_packs_write_it(good):
 @pytest.mark.parametrize("bad", ["wo3", "nü3", "hǎo。", "我", "wо", "hăo", "ma\u030c"])
 def test_what_is_no_pinyin(bad):
     assert pinyin_fault(bad)
+
+
+def checked(packs_root, lang, *changes):
+    """The rules the synthetic pack of ``lang`` breaks after ``changes``, by the key of the item they are told of."""
+    files = pack_files(lang)
+    for change in changes:
+        change(files)
+    write_pack(packs_root, lang, files)
+    return {(fault.where.split(" ")[0], fault.rule) for fault in pack_faults(read_pack(lang))}
+
+
+FIRST = "demo-zh-a0-one-01"
+
+
+def test_a_text_without_characters_has_no_reading_and_ends_in_no_traceback(packs_root):
+    bare = item(0, sentence="___！", reading=None, full="是！", full_reading="Shì!")
+    assert checked(packs_root, "zh", bare) == {(FIRST, "script")}  # the sentence, and its reading is not missed
+    left_out = edit("stock/a0.json", lambda data: data["exercises"][0].pop("reading"))
+    assert checked(packs_root, "zh", bare, left_out) == {(FIRST, "script")}
+    wrong = item(0, sentence="___！", reading=None, full="是！", full_reading="Yǒu!")
+    assert checked(packs_root, "zh", wrong) == {(FIRST, "script"), (FIRST, "full-reading")}
+    name = chosen(0, 0, text="T1", reading=None)
+    said = item(0, full="一我T1零。", full_reading="Yī wǒ T1 líng.")
+    assert checked(packs_root, "zh", name, said) == {(FIRST, "script")}
+    letters = item(0, sentence="___！", reading=None, full="T1！", full_reading=None)
+    assert checked(packs_root, "zh", name, letters) == {(FIRST, "script")}
+    assert (FIRST, "reading") in checked(packs_root, "zh", name, letters, item(0, full_reading="T1!"))
+
+
+def test_an_unknown_kind_without_a_right_option_ends_in_no_traceback(packs_root):
+    faults = checked(packs_root, "es", item(0, kind="type_word"), chosen(0, 0, right=False, tag="es-one-a"))
+    assert ("demo-es-a0-one-01", "kind") in faults
+
+
+@pytest.mark.parametrize("lang", ["es", "zh"])
+@pytest.mark.parametrize("value", [None, 1, "", "___", "！", "T1", "<_>", [], {}, True])
+def test_no_value_of_a_field_ends_the_check_in_a_traceback(packs_root, tmp_path, lang, value):
+    files = pack_files(lang)
+    write_pack(packs_root, lang, files)
+    path = tmp_path / "a0.json"
+    for part in ("exercises", "placement"):
+        whole = files["stock/a0.json"][part][0]
+        holders = [((), name) for name in whole] + [((k,), name) for k in range(3) for name in whole["options"][k]]
+        for where, name in holders:
+            data = copy.deepcopy(files["stock/a0.json"])
+            held = data[part][0]
+            for k in where:
+                held = held["options"][k]
+            held[name] = value
+            path.write_text(json.dumps(data), encoding="utf-8")
+            assert packs.main(["--check", str(path)]) in (0, 1), (part, where, name)
+        data = copy.deepcopy(files["stock/a0.json"])
+        data[part][0] = value
+        path.write_text(json.dumps(data), encoding="utf-8")
+        assert packs.main(["--check", str(path)]) == 1, part
+
+
+@pytest.mark.parametrize("good", ["T1 yíng le.", "MP3", "CS2", "Wǒ kàn CS2."])
+def test_a_digit_after_a_capital_is_a_name(good):
+    assert pinyin_fault(good) == ""
+
+
+@pytest.mark.parametrize("bad", ["ni3", "hao3", "Ni3 hao3", "nü3"])
+def test_a_digit_after_a_small_letter_is_a_tone(bad):
+    assert "digit" in pinyin_fault(bad)
+
+
+@pytest.mark.parametrize(
+    ("pinyin", "text", "word"),
+    [
+        ("Wo shì xuesheng.", "我是学生。", "Wo"),
+        ("Wǒ shì xuesheng.", "我是学生。", "xuesheng"),
+        ("Wǒ ___ xuésheng ma?", "我___学生吗？", ""),
+        ("yi ge", "一个", ""),
+        ("T1 yíng le, WiFi hěn hǎo.", "T1赢了，WiFi很好。", ""),
+        ("Wifi hěn hǎo.", "WiFi很好。", "Wifi"),
+        ("Xī'ān, nǚ'ér, dì-èr, 30 fēn", "西安，女儿，第二，30分", ""),
+        ("Ta mǎile shū", "他买了书", "Ta"),
+    ],
+)
+def test_every_word_of_a_reading_carries_a_tone_mark(pinyin, text, word):
+    assert toneless(pinyin, text) == word
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        item(0, reading="Yī wo ___ líng."),
+        item(0, full_reading="Yī wǒ shì ling."),
+        chosen(0, 1, reading="you"),
+        asked(0, reading="Ta ___ sì líng."),
+    ],
+)
+def test_a_word_without_its_tone_mark_is_a_fault_of_any_reading(packs_root, change):
+    assert "pinyin" in {rule for _, rule in checked(packs_root, "zh", change)}
+
+
+def test_a_word_without_its_tone_mark_is_a_fault_of_a_gloss_and_of_a_card(packs_root):
+    assert checked(packs_root, "zh", item(0, gloss="苹果 pingguo — яблоко")) == {(FIRST, "gloss")}
+    for example, fine in (
+        ("A: 我*是*一。 A: Wǒ *shì* yī. — Я один.", True),
+        ("我喜欢T1。 Wǒ xǐ*huan* T1. — Мне нравится T1.", True),
+        ("我*是*一。 Wǒ *shi* yī. — Я один.", False),
+        ("我*是*一。 Wǒ *shì* yī。 — Я один.", False),
+    ):
+        card = edit("course/a0.json", lambda d, e=example: d["themes"][0]["rule_card"].update(examples=[e, e]))
+        assert {rule for _, rule in checked(packs_root, "zh", card)} == (set() if fine else {"card"}), example
+
+
+def test_only_the_syllable_yi_is_forgiven_its_tone():
+    assert not _same_reading("yīnggāi", "yìnggāi") and not _same_reading("Yīnyuè", "yínyuè")
+    assert not _same_reading("yīn'àn", "yìn'àn")
+    assert _same_reading("yī nián", "yì nián") and _same_reading("yīnián", "yì nián") and _same_reading("yí ge", "yīge")
 
 
 def test_two_readings_are_the_same_but_for_spaces_the_capital_and_the_tones_of_yi_and_bu():
