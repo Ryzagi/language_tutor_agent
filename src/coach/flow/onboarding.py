@@ -113,16 +113,15 @@ def topic_offered(learner: Learner) -> bool:
     return learner.lang == ENGLISH
 
 
-_PACK_UNWRITTEN = frozenset({"travel"})  # no pack has sentences on these yet: its first stock holds none
+# The interests a pack has no sentences on yet, by language. A test holds this to what the packs' files hold.
+_PACK_UNWRITTEN = {"es": frozenset({"travel"})}
 
 
 def interests_offered(learner: Learner) -> tuple[str, ...]:
-    """The built-in interests his course has sentences on, in ``INTERESTS`` order: every one in English; a pack's
-    course those its themes' first stock holds (``pack_checks.FIRST_STOCK_INTERESTS``). One it has none on would be
-    a choice that changes nothing: the stock gives him general sentences in its place."""
-    if learner.lang == ENGLISH:
-        return INTERESTS
-    return tuple(name for name in INTERESTS if name not in _PACK_UNWRITTEN)
+    """The built-in interests his course has sentences on, in ``INTERESTS`` order. One it has none on
+    (``_PACK_UNWRITTEN``) would be a choice that changes nothing: the stock gives him general sentences in its place."""
+    unwritten = _PACK_UNWRITTEN.get(learner.lang, frozenset())
+    return tuple(name for name in INTERESTS if name not in unwritten)
 
 
 def _cities(t: ModuleType) -> dict[str, str]:

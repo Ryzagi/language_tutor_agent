@@ -8,7 +8,7 @@ from aiogram.methods import EditMessageText, SendMessage
 
 from coach.content.languages import level_label
 from coach.content.model import INTERESTS
-from coach.content.pack_checks import FIRST_STOCK_INTERESTS
+from coach.content.packs import read_pack
 from coach.engine.effects import LevelChanged, LevelUpCheckOffer, MoveDownOffer, ThemePassed
 from coach.engine.levels import Level
 from coach.engine.session import new_notebook
@@ -215,37 +215,37 @@ async def test_the_profile_offers_a_topic_of_his_own_in_english_only(harness, la
 
 @pytest.mark.parametrize("lang", ["en", "es", "zh"])
 async def test_the_sign_up_offers_the_interests_his_course_has_sentences_on(harness, lang):
-    """No pack holds a sentence on travel, so that button would change nothing for a learner of Spanish or Chinese."""
+    """The Spanish pack holds no sentence on travel, so that button would change nothing for its learner."""
     await load_courses(harness.pool, T0, "es", "zh")
     await to_language(harness)
     await tap(harness, onb("language", lang))
     travel = onb("interests", "travel")
-    assert (travel in harness.last(UID).buttons) is (lang == "en")
+    assert (travel in harness.last(UID).buttons) is (lang != "es")
     assert onb("interests", "medicine") in harness.last(UID).buttons
-    if lang != "en":
+    if lang == "es":
         assert toast(await tap(harness, travel)) == texts_ru.TOAST_OLD_BUTTON
         assert (await learner(harness.pool))["interests"] == []
 
 
-@pytest.mark.parametrize("lang", ["en", "zh"])
+@pytest.mark.parametrize("lang", ["en", "es", "zh"])
 async def test_the_profile_offers_the_interests_his_course_has_sentences_on(harness, lang):
-    whole = await load_courses(harness.pool, T0, "zh")
+    whole = await load_courses(harness.pool, T0, "es", "zh")
     nb = new_notebook(Level.A1, whole.of(lang).tmap)
     await make_learner(harness.pool, whole, nb=nb, lang=lang)
     before = (await learner(harness.pool))["interests"]
     await harness.say(UID, "/menu")
     await tap_profile(harness, "int", "menu")
     travel = Prof(k="int", v="travel").pack()
-    assert (travel in harness.last(UID).buttons) is (lang == "en")
+    assert (travel in harness.last(UID).buttons) is (lang != "es")
     assert Prof(k="int", v="medicine").pack() in harness.last(UID).buttons
     await tap_profile(harness, "int", "travel")
-    assert ("travel" in (await learner(harness.pool))["interests"]) is (lang == "en")
-    if lang != "en":
+    assert ("travel" in (await learner(harness.pool))["interests"]) is (lang != "es")
+    if lang == "es":
         assert (await learner(harness.pool))["interests"] == before
 
 
-def test_a_pack_s_course_offers_the_interests_of_its_first_stock():
-    """What the screens leave out for a pack is what its first stock holds no sentence on."""
+def test_a_pack_s_course_offers_the_interests_it_has_sentences_on():
+    """What the screens offer for a pack is what its stock files hold sentences on, travel among them for Chinese."""
     from coach.flow.onboarding import interests_offered
 
     class Of:
@@ -254,7 +254,8 @@ def test_a_pack_s_course_offers_the_interests_of_its_first_stock():
 
     assert interests_offered(Of("en")) == INTERESTS  # type: ignore[arg-type]
     for lang in ("es", "zh"):
-        assert set(interests_offered(Of(lang))) == set(FIRST_STOCK_INTERESTS)  # type: ignore[arg-type]
+        held = {item["interest"] for item in read_pack(lang).items("exercises")}
+        assert set(interests_offered(Of(lang))) == held  # type: ignore[arg-type]
 
 
 async def test_help_and_the_invitation_name_the_language_he_learns(harness):
