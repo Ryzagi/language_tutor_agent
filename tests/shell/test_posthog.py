@@ -326,13 +326,14 @@ def recorded() -> set[tuple[str, str | None]]:
 
 
 def test_every_kind_and_every_property_the_code_records_is_decided():
-    # Five statements write events in SQL instead: "blocked" with "by", "delivered" with "what", a tap on an old
+    # Six statements write events in SQL instead: "blocked" with "by", "delivered" with "what", a tap on an old
     # button, and without a learner the founder's marker and "server_error". A new one has to be looked at here.
     raw = sorted(
         path.name for path in SRC.rglob("*.py") if "insert into coach.event" in path.read_text(encoding="utf-8")
     )
     # learners.py: the writer behind tx.event, and "account_deleted", which has no data
-    assert raw == ["learners.py", "numbers.py", "outbox.py", "sender.py", "server_errors.py", "taps.py"]
+    # announce.py: an admin's announcement, without a learner and not in SERVER_EVENTS, so it never leaves the database
+    assert raw == ["announce.py", "learners.py", "numbers.py", "outbox.py", "sender.py", "server_errors.py", "taps.py"]
     found = recorded() | {("blocked", "by"), ("delivered", None), ("delivered", "what"), ("account_deleted", None)}
     found |= {("server_error", key) for key in (None, "logger", "func", "line", "type", "skipped")}
     assert {kind for kind, _ in found} == set(PROPERTIES)

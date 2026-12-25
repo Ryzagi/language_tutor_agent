@@ -34,6 +34,7 @@ The entry points read these variables through `Settings.from_env`:
 | `COACH_WEBHOOK_URL` | The public HTTPS address Telegram sends updates to. | Web process (`python -m coach.web.app`): both or neither |
 | `COACH_WEBHOOK_SECRET` | The secret Telegram sends back with every update: 1 to 256 characters from `A-Z a-z 0-9 _ -`. | Web process: both or neither |
 | `COACH_ADMIN_CHAT_ID` | The founder's chat: it gets the week's numbers every Monday from 07:00 UTC, and `/numbers` typed there gives them at any time. | No. Without it neither exists |
+| `COACH_ADMIN_IDS` | The Telegram user ids, separated by commas, of those who may send every learner an announcement: `/notify <text>` shows them a preview, and its button sends it. | No. Without it the command does not exist |
 | `COACH_BETA_LIMIT` | The closed-beta limit. Once that many learners exist, `/start` refuses new users. | No, default 200 |
 | `COACH_OPENAI_CONTENT_KEY` | The OpenAI API key of the content project, the one the exercise writer spends from. | No. Needed by the pilot, the calibration, the night's writing and learners' questions to the coach |
 | `COACH_AI_WRITER_MODEL` | The OpenAI model that drafts a theme's notes and writes the exercises. | No, default `gpt-5.4` |

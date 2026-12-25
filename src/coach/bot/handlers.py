@@ -17,7 +17,7 @@ from aiogram.exceptions import TelegramAPIError
 from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import CallbackQuery, ChatMemberUpdated, Message
 
-from coach.bot import taps
+from coach.bot import announcing, taps
 from coach.flow import account, ask, controls, daily, friends, onboarding, placement, profile, reports, screens, words
 from coach.flow.out import Out, Screen, Send, Toast
 from coach.render import numbers as numbers_render
@@ -481,6 +481,7 @@ def build_router(deps: "Deps") -> Router:
             await deps.sender.deliver(bot, message.chat.id, 0, outs)
 
         router.message.register(on_numbers, Command("numbers"), F.chat.id == deps.settings.admin_chat_id)
+    announcing.register(router, deps)
     typed = Router(name="typed")  # after the router's own handlers, so any command wins over typed text
     typed.message.register(on_text)
     router.include_router(typed)
