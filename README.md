@@ -15,6 +15,11 @@ on one is logged as a `language_wanted` event), the topics of his sentences (the
 questions a day, his time zone and his daily time. Picking the time ends onboarding: the closing message, then his first
 session at once (the rule card of his first theme and the first of three questions). No question is sent before that.
 
+Later he may change the language he learns in his profile. Each language keeps its own notebook (level, themes,
+reviews): the one in use stands in `coach.notebook`, the others wait in `coach.shelved_notebook`. The days, the streak,
+the number of questions a day, the interests, the friends and the words are his in every language
+(`src/coach/engine/courses.py`).
+
 ## Requirements
 
 - Python 3.11 or later.
