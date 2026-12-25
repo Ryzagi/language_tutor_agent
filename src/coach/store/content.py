@@ -46,7 +46,7 @@ MAX_CARD = 600  # the characters a rule card holds in all
 
 _CURRENT_EXERCISES = (
     "select distinct on (split_part(key, '~', 1)) split_part(key, '~', 1) as base, id, theme_id, kind, interest,"
-    " contrast, tags, families, status, body"
+    " contrast, tags, families, status, body, lang"
     " from coach.exercise where origin = 'load' order by split_part(key, '~', 1), id desc"
 )
 _PIPELINE_KEYS = "select key from coach.exercise where origin = 'pipeline' and key = any(%s::text[]) order by key"
@@ -55,25 +55,25 @@ _SENT_IDS = "select distinct exercise_id from coach.sent where exercise_id = any
 _REPORT_EXISTS = "select to_regclass('coach.report') is not null as present"
 _REPORTED_IDS = "select distinct exercise_id from coach.report where exercise_id = any(%s::bigint[])"
 _INSERT_EXERCISE = (
-    "insert into coach.exercise (key, theme_id, kind, interest, contrast, tags, families, body, origin)"
-    " values (%(key)s, %(theme_id)s, %(kind)s, %(interest)s, %(contrast)s, %(tags)s::text[], %(families)s::text[],"
+    "insert into coach.exercise (key, lang, theme_id, kind, interest, contrast, tags, families, body, origin)"
+    " values (%(key)s, %(lang)s, %(theme_id)s, %(kind)s, %(interest)s, %(contrast)s, %(tags)s::text[], %(families)s::text[],"
     " %(body)s, 'load')"
 )
 _UPDATE_EXERCISE = (
-    "update coach.exercise set theme_id = %(theme_id)s, kind = %(kind)s, interest = %(interest)s,"
+    "update coach.exercise set lang = %(lang)s, theme_id = %(theme_id)s, kind = %(kind)s, interest = %(interest)s,"
     " contrast = %(contrast)s, tags = %(tags)s::text[], families = %(families)s::text[], body = %(body)s,"
     " status = 'live' where id = %(id)s"
 )
 _UPSERT_THEME = (
-    "insert into coach.theme (id, level, ord, prerequisites, risk, title_ru, title_en, rule_card_ru, retired)"
-    " values (%s, %s, %s, %s::text[], %s, %s, %s, %s, false)"
+    "insert into coach.theme (id, lang, level, ord, prerequisites, risk, title_ru, title_en, rule_card_ru, retired)"
+    " values (%s, %s, %s, %s, %s::text[], %s, %s, %s, %s, false)"
     " on conflict (id) do update set level = excluded.level, ord = excluded.ord,"
     " prerequisites = excluded.prerequisites, risk = excluded.risk, title_ru = excluded.title_ru,"
     " title_en = excluded.title_en, rule_card_ru = excluded.rule_card_ru, retired = false"
 )
 _UPSERT_PLACEMENT = (
-    "insert into coach.placement_item (id, theme_id, level, held_back, body) values (%s, %s, %s, %s, %s)"
-    " on conflict (id) do update set theme_id = excluded.theme_id, level = excluded.level,"
+    "insert into coach.placement_item (id, lang, theme_id, level, held_back, body) values (%s, %s, %s, %s, %s, %s)"
+    " on conflict (id) do update set lang = excluded.lang, theme_id = excluded.theme_id, level = excluded.level,"
     " held_back = excluded.held_back, body = excluded.body"
 )
 
@@ -99,28 +99,29 @@ async def replace_content(
         meta = (await _rows(conn, "select version, map_version from coach.content_meta for update"))[0]
         version = meta["version"] + 1
         tmap, kept = await _map_keeping_notes_tags(conn, themes, families)
-        stored = await _rows(conn, "select id, level, retired from coach.theme")
-        _check(themes, exercises, placement, {row["id"]: Level(row["level"]) for row in stored})
+        stored = await _rows(conn, "select id, lang, level, retired from coach.theme")
+        _check(themes, exercises, placement, {row["id"]: (Level(row["level"]), row["lang"]) for row in stored})
         await _check_keys_free(conn, exercises)
         retired_before = {row["id"] for row in stored if row["retired"]}
         await _write_themes(conn, themes, tmap, kept)
-        await _write_placement(conn, placement)
-        await _write_exercises(conn, exercises, families, retired_before, version)
+        langs = {info.theme.id: info.lang for info in themes}
+        await _write_placement(conn, placement, langs)
+        await _write_exercises(conn, exercises, families, retired_before, version, langs)
         map_version = await _snapshot_if_changed(conn, tmap, meta["map_version"], now)
         await conn.execute("update coach.content_meta set version = %s, map_version = %s", (version, map_version))
         return await load_content(conn)
 
 
 async def load_content(conn: Conn) -> Content:
-    """The stored content: the map of the live themes and every theme, live or retired."""
+    """The stored content of every language: the map of the live themes and every theme, live or retired."""
     # The versions are read first: should a load commit between these reads, the content is labelled older than it
     # is, and a ContentCache reloads it at its next get rather than keep it under the newer label.
     meta = (await _rows(conn, "select version, map_version from coach.content_meta"))[0]
     tag_rows = await _rows(conn, "select tag, family, theme_id from coach.tag order by tag")
     theme_rows = await _rows(
         conn,
-        "select id, level, ord, prerequisites, risk, title_ru, title_en, rule_card_ru, retired, notes, doubts"
-        " from coach.theme order by id",
+        "select id, level, ord, prerequisites, risk, title_ru, title_en, rule_card_ru, retired, notes, doubts,"
+        " lang from coach.theme order by id",
     )
     owned: dict[str, list[str]] = {}
     for row in tag_rows:
@@ -155,18 +156,26 @@ async def get_exercise(conn: Conn, exercise_id: int) -> Exercise:
         body["translation_ru"],
         body["gloss"],
         body["term_en"],
+        body.get("reading"),
+        body.get("full_reading"),
     )
 
 
-async def placement_pool(conn: Conn) -> list[PlacementQuestion]:
-    """Every placement question, held back or not, ordered by id."""
-    rows = await _rows(conn, "select id, theme_id, level, held_back, body from coach.placement_item order by id")
+async def placement_pool(conn: Conn, lang: str | None = None) -> list[PlacementQuestion]:
+    """Every placement question of the language ``lang``, or of every language, held back or not, ordered by id."""
+    rows = await _rows(
+        conn,
+        "select id, theme_id, level, held_back, body from coach.placement_item"
+        " where %(lang)s::text is null or lang = %(lang)s order by id",
+        {"lang": lang},
+    )
     return [
         PlacementQuestion(
             PlacementItem(row["id"], row["theme_id"], Level(row["level"])),
             row["body"]["sentence"],
             tuple(_option(data) for data in row["body"]["options"]),
             row["held_back"],
+            row["body"].get("reading"),
         )
         for row in rows
     ]
@@ -190,13 +199,21 @@ def _check(
     themes: Sequence[ThemeInfo],
     exercises: Sequence[Exercise],
     placement: Sequence[PlacementQuestion],
-    stored_levels: Mapping[str, Level],
+    stored: Mapping[str, tuple[Level, str]],  # theme id -> the level and the language it is stored with
 ) -> None:
+    langs = {info.theme.id: info.lang for info in themes}
     for info in themes:
         theme = info.theme
-        stored = stored_levels.get(theme.id)
-        if stored is not None and stored != theme.level:
-            raise ContentError(f"theme {theme.id!r} is stored at {stored.label} and cannot move to {theme.level.label}")
+        level, lang = stored.get(theme.id, (theme.level, info.lang))
+        if level != theme.level:
+            raise ContentError(f"theme {theme.id!r} is stored at {level.label} and cannot move to {theme.level.label}")
+        if lang != info.lang:
+            raise ContentError(
+                f"theme {theme.id!r} is stored in the language {lang!r} and cannot move to {info.lang!r}"
+            )
+        for prerequisite in theme.prerequisites:
+            if langs.get(prerequisite, info.lang) != info.lang:
+                raise ContentError(f"theme {theme.id!r} has a prerequisite in another language: {prerequisite!r}")
         fault = _card_fault(info.rule_card_ru)
         if fault:
             raise ContentError(f"the rule card of theme {theme.id!r} {fault}")
@@ -263,6 +280,7 @@ async def _write_themes(conn: Conn, themes: Sequence[ThemeInfo], tmap: ThemeMap,
             [
                 (
                     info.theme.id,
+                    info.lang,
                     int(info.theme.level),
                     info.theme.order,
                     list(info.theme.prerequisites),
@@ -298,17 +316,25 @@ async def _write_themes(conn: Conn, themes: Sequence[ThemeInfo], tmap: ThemeMap,
         )
 
 
-async def _write_placement(conn: Conn, placement: Sequence[PlacementQuestion]) -> None:
+async def _write_placement(conn: Conn, placement: Sequence[PlacementQuestion], langs: Mapping[str, str]) -> None:
+    """Upsert the questions, each in the language ``langs`` gives its theme, and delete every other."""
     async with conn.cursor() as cur:
         await cur.executemany(
             _UPSERT_PLACEMENT,
             [
                 (
                     question.item.id,
+                    langs[question.item.theme_id],
                     question.item.theme_id,
                     int(question.item.level),
                     question.held_back,
-                    Jsonb({"sentence": question.sentence, "options": [_option_json(o) for o in question.options]}),
+                    Jsonb(
+                        {
+                            "sentence": question.sentence,
+                            "options": [_option_json(o) for o in question.options],
+                            **_given(reading=question.reading),
+                        }
+                    ),
                 )
                 for question in placement
             ],
@@ -324,8 +350,9 @@ async def _write_exercises(
     families: Mapping[str, str],
     retired_before: set[str],
     version: int,
+    langs: Mapping[str, str],
 ) -> None:
-    """Insert new exercises, change unsent ones in place, store a sent one's change as a new version, and hide every
+    """Insert new exercises, each in the language ``langs`` gives its theme, change unsent ones in place, store a sent one's change as a new version, and hide every
     live exercise of a load the input leaves out; the pipeline's exercises are neither read nor written."""
     current = {row["base"]: row for row in await _rows(conn, _CURRENT_EXERCISES)}
     current_ids = [row["id"] for row in current.values()]
@@ -336,7 +363,7 @@ async def _write_exercises(
     to_live: list[int] = []
     to_hide: list[int] = []
     for exercise in exercises:
-        columns = _exercise_columns(exercise, families)
+        columns = {**_exercise_columns(exercise, families), "lang": langs[exercise.theme_id]}
         row = current.get(exercise.key)
         if row is None:
             inserts.append({**columns, "key": exercise.key})
@@ -409,6 +436,7 @@ def _exercise_columns(exercise: Exercise, families: Mapping[str, str]) -> dict[s
             "translation_ru": exercise.translation_ru,
             "gloss": exercise.gloss,
             "term_en": exercise.term_en,
+            **_given(reading=exercise.reading, full_reading=exercise.full_reading),
         },
     }
 
@@ -424,7 +452,9 @@ def _theme_info(row: Mapping[str, Any], tags: list[str]) -> ThemeInfo:
         () if retired else tuple(sorted(tags)),
     )
     doubts = tuple(Doubt(data["item"], data["where"], data["why"]) for data in row["doubts"] or ())
-    return ThemeInfo(theme, row["title_ru"], row["title_en"], _card(row["rule_card_ru"]), retired, _notes(row), doubts)
+    return ThemeInfo(
+        theme, row["title_ru"], row["title_en"], _card(row["rule_card_ru"]), retired, _notes(row), doubts, row["lang"]
+    )
 
 
 def _notes(row: Mapping[str, Any]) -> WriterNotes | None:
@@ -474,12 +504,21 @@ def _option_json(option: Option) -> dict[str, Any]:
         "tag": option.tag,
         "why_ru": option.why_ru,
         "why_en": option.why_en,
+        **_given(reading=option.reading),
     }
 
 
+def _given(**readings: str | None) -> dict[str, str]:
+    """The readings that are there: a body without one has no key for it, so the bodies stored before there were
+    readings are still the same, and a load of them changes nothing."""
+    return {name: reading for name, reading in readings.items() if reading is not None}
+
+
 def _option(data: Mapping[str, Any]) -> Option:
-    return Option(data["text"], data["right"], data["tag"], data["why_ru"], data["why_en"])
+    return Option(data["text"], data["right"], data["tag"], data["why_ru"], data["why_en"], data.get("reading"))
 
 
-async def _rows(conn: Conn, query: str, params: Sequence[Any] | None = None) -> list[dict[str, Any]]:
+async def _rows(
+    conn: Conn, query: str, params: Sequence[Any] | Mapping[str, Any] | None = None
+) -> list[dict[str, Any]]:
     return await (await conn.execute(query, params)).fetchall()

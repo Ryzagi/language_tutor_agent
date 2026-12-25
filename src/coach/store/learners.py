@@ -1,6 +1,7 @@
 """Learners and the per-learner transaction: ``learner_tx`` locks the learner row, loads his notebook (adopting a newer
 theme map and taking the freezes his invited friends left him), and on a clean exit writes back only what changed, with
-the engine calls and events it logged.
+the engine calls and events it logged. The map it works on, and the one his notebook adopts, is that of the language he
+learns.
 
 The row is locked ``for no key update``: his own transactions still run one after the other, while another learner's
 transaction may insert a row that refers to his (a friendship, a notice queued for him) without waiting for his. Only
@@ -122,7 +123,7 @@ class LearnerTx:
     """One action on one learner, inside the transaction that holds his row locked."""
 
     conn: Conn
-    content: Content  # read in this transaction
+    content: Content  # read in this transaction; its map is of the language he learns
     now: datetime
     learner: Learner
     nb: Notebook | None
@@ -248,8 +249,9 @@ async def _transaction(
                         f" newer than the stored content's {content.map_version}"
                     )
             if stored_map_version < content.map_version:
-                loaded = adopt_map(loaded, content.tmap)
+                loaded = adopt_map(loaded, content.of(learner.lang).tmap)
                 adopted_from = stored_map_version
+        content = content.of(learner.lang)
         tx = LearnerTx(conn, content, now, learner, loaded)
         if adopted_from is not None:
             tx.call("adopt_map", from_map_version=adopted_from)

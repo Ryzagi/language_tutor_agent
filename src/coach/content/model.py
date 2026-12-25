@@ -2,8 +2,9 @@
 questions."""
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from enum import StrEnum
+from types import MappingProxyType
 
 from coach.engine.placement import PlacementItem
 from coach.engine.themes import Theme, ThemeMap
@@ -47,6 +48,7 @@ class Option:
     tag: str | None  # exactly one specific tag on every wrong option; None on the right one
     why_ru: str  # one line: why this option is right, or which rule it breaks
     why_en: str
+    reading: str | None = None  # how its text is read (pinyin), in a Chinese course
 
 
 @dataclass(frozen=True)
@@ -63,6 +65,8 @@ class Exercise:
     translation_ru: str | None  # shown behind a spoiler at A0 and A1
     gloss: str | None  # one word above his level, with its meaning
     term_en: str | None  # the English term, shown in brackets from B1
+    reading: str | None = None  # how the sentence is read (pinyin), its gap kept, in a Chinese course
+    full_reading: str | None = None  # the same of the full sentence
 
 
 @dataclass(frozen=True)
@@ -132,6 +136,7 @@ class ThemeInfo:
     retired: bool = False
     notes: WriterNotes | None = None  # None until the notes are written
     doubts: tuple[Doubt, ...] = ()  # the audit's doubts about the notes
+    lang: str = "en"  # the language it teaches, a code of ``coach.content.languages``
 
 
 @dataclass(frozen=True)
@@ -140,16 +145,51 @@ class PlacementQuestion:
     sentence: str
     options: tuple[Option, ...]  # 4
     held_back: bool
+    reading: str | None = None  # how the sentence is read (pinyin), its gap kept, in a Chinese course
+
+
+NO_THEMES = ThemeMap({}, {})  # the map of a language without a live theme
 
 
 @dataclass(frozen=True)
 class Content:
+    """The stored content. As ``load_content`` reads it, it holds every language at once; what is done for one learner
+    works on ``of`` his language, whose map holds that language's themes only."""
+
     version: int
-    map_version: int
-    tmap: ThemeMap  # live themes only
-    themes: Mapping[str, ThemeInfo]  # live and retired, so old explanations keep their titles
+    map_version: int  # one for all languages: raised when any theme of any of them changes
+    tmap: ThemeMap  # live themes only: of every language, or of one, after ``of``
+    themes: Mapping[str, ThemeInfo]  # live and retired, of every language, so old explanations keep their titles
+    maps: Mapping[str, ThemeMap] | None = field(default=None, repr=False, compare=False)  # by language; never None
+
+    def __post_init__(self) -> None:
+        if self.maps is None:
+            object.__setattr__(self, "maps", _maps(self.tmap, self.themes))
+
+    @property
+    def taught(self) -> tuple[str, ...]:
+        """The languages with live themes, by code."""
+        return tuple(self.maps or ())
+
+    def of(self, lang: str) -> "Content":
+        """This content with the map of ``lang`` alone, an empty one when no live theme teaches it. The titles of every
+        language and the versions stay, and so does the way to another language's map."""
+        return replace(self, tmap=(self.maps or {}).get(lang, NO_THEMES))
 
     def title(self, theme_id: str, lang: str = "ru") -> str:
         """The theme's title in ``lang``: English for "en", Russian otherwise."""
         info = self.themes[theme_id]
         return info.title_en if lang == "en" else info.title_ru
+
+
+def _maps(tmap: ThemeMap, themes: Mapping[str, ThemeInfo]) -> Mapping[str, ThemeMap]:
+    """The map of each language with a theme in ``tmap``, by code: its themes, and the families of the tags they own.
+    A single language's is ``tmap`` itself."""
+    langs = sorted({themes[theme_id].lang for theme_id in tmap.themes})
+    if len(langs) == 1:
+        return MappingProxyType({langs[0]: tmap})
+    maps = {}
+    for lang in langs:
+        own = {theme_id: theme for theme_id, theme in tmap.themes.items() if themes[theme_id].lang == lang}
+        maps[lang] = ThemeMap(own, {tag: tmap.families[tag] for theme in own.values() for tag in theme.tags})
+    return MappingProxyType(maps)

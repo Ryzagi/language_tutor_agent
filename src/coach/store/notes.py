@@ -34,11 +34,12 @@ def usable_tags(content: Content, theme_id: str) -> dict[str, str]:
     """Tag -> family, in map order: the theme's own tags and the tags owned by live themes of its level or lower.
     Raises KeyError for a theme the content does not hold."""
     level = content.themes[theme_id].theme.level
+    tmap = content.of(content.themes[theme_id].lang).tmap
     return {
-        tag: content.tmap.families[tag]
+        tag: tmap.families[tag]
         for easier in Level
         if easier <= level
-        for theme in content.tmap.at(easier)
+        for theme in tmap.at(easier)
         for tag in theme.tags
     }
 
