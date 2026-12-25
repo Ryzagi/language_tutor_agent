@@ -15,9 +15,10 @@ import pytest
 from coach.content import notes_load
 from coach.content.course import course_themes
 from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
+from coach.content.languages import ENGLISH
 from coach.content.model import MAIN_SLOT, Contrast, Mistake, ThemeType, WriterNotes
 from coach.content.notes_load import NotesFileError, load_notes, main, parse_notes_file
-from coach.store.content import load_content, replace_content
+from coach.store.content import load_content, load_course, replace_content
 from coach.store.db import Conn
 from coach.store.notes import NotesError, audit_pending
 from tests.shell.conftest import FIXTURE_PER_THEME, T0
@@ -423,12 +424,13 @@ async def test_the_command_loads_a_file_after_a_dry_run_and_refuses_a_faulty_one
 
 
 async def test_the_command_stores_the_notes_of_the_packs_live_themes_after_the_content_and_once(pool, tmp_path):
-    """``--pack``: after the demo pack's content, the notes of each of its live themes, from the course pack; run again,
-    it writes nothing."""
+    """``--pack``: after the demo pack's content, the notes of each live theme of the English course, from the course
+    pack; run again, it writes nothing. The themes of the other languages' packs, loaded with it, are not its to
+    store: nothing writes from their notes yet."""
     loaded = run_loader(tmp_path, "--demo", module="coach.content.load", COACH_DATABASE_URL=pool.conninfo)
     assert loaded.returncode == 0, loaded.stderr
     async with pool.connection() as conn:
-        live = list((await load_content(conn)).tmap.themes)
+        live = list((await load_course(conn, ENGLISH)).tmap.themes)
     done = run_loader(tmp_path, "--pack", COACH_DATABASE_URL=pool.conninfo)
     async with pool.connection() as conn:
         stored = await load_content(conn)

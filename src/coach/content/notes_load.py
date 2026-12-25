@@ -9,9 +9,11 @@ its texts and, when it shares no slot with the theme's main mistakes, its ``slot
 rule card, its titles and level, its ``doubts``, ``TAKES OVER`` lines among them) is for people and is not read: the
 theme's place, titles and rule card stay as stored.
 
-``--pack`` stores, in place of a file, the notes of every live theme of the course pack (``coach.content.course``: the
-fixture's 26, and each new theme on its list of themes gone live), each mistake's owner its tag's effective owner. They name the live map's themes and tags, so the content is loaded first (``python -m coach.content.load
---demo``).
+``--pack`` stores, in place of a file, the notes of every live theme of the English course's pack
+(``coach.content.course``: the fixture's 26, and each new theme on its list of themes gone live), each mistake's owner
+its tag's effective owner. They name the live map's themes and tags, so the content is loaded first
+(``python -m coach.content.load --demo``). The packs of the other languages are not stored by it: nothing writes from
+their notes yet.
 
 The notes are stored as audited, with no doubt standing, so the pilot writes from them as they are. The file is stored
 whole or not at all, in one transaction: an entry naming a theme the database does not hold or has retired, an unknown

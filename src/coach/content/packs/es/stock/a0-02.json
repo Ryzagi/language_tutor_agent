@@ -1,0 +1,3965 @@
+{
+ "exercises": [
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Hola, ___ Ana.",
+   "full": "Hola, me llamo Ana.",
+   "options": [
+    {
+     "text": "me llamo es",
+     "right": false,
+     "tag": "es-me-llamo-es",
+     "ru": "Глагол здесь уже есть: llamo. Второй, es, лишний.",
+     "en": "There is a verb here already: llamo. A second one, es, is too much."
+    },
+    {
+     "text": "me llamo",
+     "right": true,
+     "tag": null,
+     "ru": "Имя называют готовой фразой me llamo, глагол в ней уже есть.",
+     "en": "You give your name with the fixed phrase me llamo. It already has its verb."
+    },
+    {
+     "text": "mi llamo",
+     "right": false,
+     "tag": "es-mi-llamo",
+     "ru": "Mi значит «мой» и стоит в mi nombre. Перед llamo нужно me.",
+     "en": "Mi means «мой» and belongs in mi nombre. Before llamo you need me."
+    }
+   ],
+   "translation_ru": "Привет, меня зовут Ана.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Yo ___ Iván, ¿y tú?",
+   "full": "Yo me llamo Iván, ¿y tú?",
+   "options": [
+    {
+     "text": "mi llamo",
+     "right": false,
+     "tag": "es-mi-llamo",
+     "ru": "Me и mi звучат похоже, но mi значит «мой»: mi nombre. Здесь нужно me.",
+     "en": "Me and mi sound alike, but mi means «мой»: mi nombre. Here you need me."
+    },
+    {
+     "text": "se llamo",
+     "right": false,
+     "tag": "es-llamar-person-mixed",
+     "ru": "Se подходит к «он» и «она»: se llama. С yo нужно me.",
+     "en": "Se is for he and she: se llama. With yo you need me."
+    },
+    {
+     "text": "me llamo",
+     "right": true,
+     "tag": null,
+     "ru": "О себе говорят me llamo: с yo идут me и llamo.",
+     "en": "About yourself you say me llamo: yo goes with me and llamo."
+    }
+   ],
+   "translation_ru": "Меня зовут Иван, а тебя?",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Hola, soy Marta. ¿Cómo ___?",
+   "full": "Hola, soy Marta. ¿Cómo te llamas?",
+   "options": [
+    {
+     "text": "te llamas",
+     "right": true,
+     "tag": null,
+     "ru": "Имя собеседника спрашивают так: ¿Cómo te llamas? С llamas идёт te.",
+     "en": "This is how you ask a person's name: ¿Cómo te llamas? Llamas goes with te."
+    },
+    {
+     "text": "se llamas",
+     "right": false,
+     "tag": "es-llamar-person-mixed",
+     "ru": "Русское «-ся» одно для всех, а здесь слово меняется: te llamas, но se llama.",
+     "en": "Russian «-ся» never changes, but here the small word does: te llamas, but se llama."
+    },
+    {
+     "text": "llamas",
+     "right": false,
+     "tag": "es-llamo-without-me",
+     "ru": "Без te это вопрос о звонке: «как ты звонишь?». Об имени: te llamas.",
+     "en": "Without te the question is about phoning. For a name you need te llamas."
+    }
+   ],
+   "translation_ru": "Привет, я Марта. Как тебя зовут?",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "El profesor ___ Pedro.",
+   "full": "El profesor se llama Pedro.",
+   "options": [
+    {
+     "text": "llama",
+     "right": false,
+     "tag": "es-llamo-without-me",
+     "ru": "Llama без se значит «звонит» или «зовёт». Когда называют имя, нужно se.",
+     "en": "Llama without se means that he calls or phones. To give a name you need se."
+    },
+    {
+     "text": "se llama es",
+     "right": false,
+     "tag": "es-me-llamo-es",
+     "ru": "После se llama сразу идёт имя, es не добавляют.",
+     "en": "The name comes straight after se llama, with no es."
+    },
+    {
+     "text": "se llama",
+     "right": true,
+     "tag": null,
+     "ru": "Об имени другого человека говорят se llama.",
+     "en": "For another person's name you say se llama."
+    }
+   ],
+   "translation_ru": "Учителя зовут Педро.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Buenas tardes, ___ Carmen.",
+   "full": "Buenas tardes, mi nombre es Carmen.",
+   "options": [
+    {
+     "text": "mi nombre",
+     "right": false,
+     "tag": "es-ser-omitted",
+     "ru": "По-русски «моё имя — Кармен» без глагола, а в испанском нужно es.",
+     "en": "In Russian «моё имя» needs no verb before the name, but Spanish needs es."
+    },
+    {
+     "text": "mi nombre es",
+     "right": true,
+     "tag": null,
+     "ru": "«Моё имя — Кармен» по-испански с глаголом: mi nombre es.",
+     "en": "In Spanish this phrase has a verb: mi nombre es."
+    },
+    {
+     "text": "mi nombre ser",
+     "right": false,
+     "tag": "es-infinitive-for-present",
+     "ru": "Ser — это форма из словаря. После mi nombre говорят es.",
+     "en": "Ser is the dictionary form. After mi nombre you say es."
+    }
+   ],
+   "translation_ru": "Добрый день, моё имя — Кармен.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_word",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Hola, ___ Katia y soy estudiante.",
+   "full": "Hola, mi nombre es Katia y soy estudiante.",
+   "options": [
+    {
+     "text": "mi nombre es",
+     "right": true,
+     "tag": null,
+     "ru": "С mi идёт nombre, и в этой фразе нужен глагол es.",
+     "en": "Mi goes with nombre, and this phrase needs the verb es."
+    },
+    {
+     "text": "mi llamo",
+     "right": false,
+     "tag": "es-mi-llamo",
+     "ru": "Смешаны две фразы: mi nombre es и me llamo. С llamo идёт me, а не mi.",
+     "en": "Two phrases are mixed: mi nombre es and me llamo. Llamo goes with me, not mi."
+    },
+    {
+     "text": "mi nombre",
+     "right": false,
+     "tag": "es-ser-omitted",
+     "ru": "Между mi nombre и именем не хватает глагола es.",
+     "en": "The verb es is missing between mi nombre and the name."
+    }
+   ],
+   "translation_ru": "Привет, моё имя — Катя, и я студентка.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Cómo te llamas?",
+   "full": "Me llamo Elena.",
+   "options": [
+    {
+     "text": "Me llamo Elena.",
+     "right": true,
+     "tag": null,
+     "ru": "На вопрос с te llamas отвечают me llamo и имя.",
+     "en": "The answer to te llamas is me llamo and your name."
+    },
+    {
+     "text": "Llamo Elena.",
+     "right": false,
+     "tag": "es-llamo-without-me",
+     "ru": "Llamo без me значит «звоню». Чтобы назвать имя, нужно me llamo.",
+     "en": "Llamo without me means I call or phone. To give your name, say me llamo."
+    },
+    {
+     "text": "Me llamo es Elena.",
+     "right": false,
+     "tag": "es-me-llamo-es",
+     "ru": "Me llamo уже значит «меня зовут». Слово es тут не нужно.",
+     "en": "Me llamo already means «меня зовут». The word es is not needed here."
+    }
+   ],
+   "translation_ru": "— Как тебя зовут? — Меня зовут Елена.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Cómo se llama el hotel?",
+   "full": "El hotel se llama Central.",
+   "options": [
+    {
+     "text": "El hotel llama Central.",
+     "right": false,
+     "tag": "es-llamo-without-me",
+     "ru": "«Называется» — это se llama. Без se получается «звонит».",
+     "en": "«Называется» is se llama. Without se it means that the hotel phones."
+    },
+    {
+     "text": "El hotel se llama es Central.",
+     "right": false,
+     "tag": "es-me-llamo-es",
+     "ru": "В se llama глагол уже есть, поэтому es не добавляют.",
+     "en": "Se llama already has its verb, so es is not added."
+    },
+    {
+     "text": "El hotel se llama Central.",
+     "right": true,
+     "tag": null,
+     "ru": "Se llama говорят и о людях, и о местах: «называется».",
+     "en": "Se llama works for people and for places."
+    }
+   ],
+   "translation_ru": "— Как называется отель? — Отель называется Central.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Hola, soy Pablo. ¿Y tú?",
+   "full": "Yo me llamo Vera.",
+   "options": [
+    {
+     "text": "Yo se llamo Vera.",
+     "right": false,
+     "tag": "es-llamar-person-mixed",
+     "ru": "Se не подходит ко всем лицам: ella se llama, но yo me llamo.",
+     "en": "Se does not fit every person: ella se llama, but yo me llamo."
+    },
+    {
+     "text": "Yo me llamo Vera.",
+     "right": true,
+     "tag": null,
+     "ru": "Yo и llamo требуют me: yo me llamo.",
+     "en": "Yo and llamo go with me: yo me llamo."
+    },
+    {
+     "text": "Yo llamo Vera.",
+     "right": false,
+     "tag": "es-llamo-without-me",
+     "ru": "Пропущено me. Без него llamo значит «звоню».",
+     "en": "The word me is missing. Without it llamo means I call or phone."
+    }
+   ],
+   "translation_ru": "— Привет, я Пабло. А ты? — Меня зовут Вера.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "¿Eres Marta?",
+   "full": "No, me llamo Marina.",
+   "options": [
+    {
+     "text": "No, me llamo es Marina.",
+     "right": false,
+     "tag": "es-me-llamo-es",
+     "ru": "Здесь два глагола подряд, llamo и es. Нужен только llamo.",
+     "en": "Here are two verbs in a row, llamo and es. You need only llamo."
+    },
+    {
+     "text": "No, me llamo Marina.",
+     "right": true,
+     "tag": null,
+     "ru": "После no и запятой идёт обычная фраза: me llamo и имя.",
+     "en": "After no and the comma comes the usual phrase: me llamo and the name."
+    },
+    {
+     "text": "No, mi llamo Marina.",
+     "right": false,
+     "tag": "es-mi-llamo",
+     "ru": "«Меня зовут» — это me llamo. Mi нужно в другой фразе: mi nombre es.",
+     "en": "«Меня зовут» is me llamo. Mi belongs to another phrase: mi nombre es."
+    }
+   ],
+   "translation_ru": "— Ты Марта? — Нет, меня зовут Марина.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Buenos días. Soy la profesora. ¿Cómo te llamas?",
+   "full": "Mi nombre es Nadia.",
+   "options": [
+    {
+     "text": "Mi nombre es Nadia.",
+     "right": true,
+     "tag": null,
+     "ru": "Ответить можно и так: mi nombre es и имя.",
+     "en": "You can also answer like this: mi nombre es and your name."
+    },
+    {
+     "text": "Mi nombre Nadia.",
+     "right": false,
+     "tag": "es-ser-omitted",
+     "ru": "Фраза осталась без глагола. Нужно es: mi nombre es Nadia.",
+     "en": "The phrase has no verb. It needs es: mi nombre es Nadia."
+    },
+    {
+     "text": "Mi nombre ser Nadia.",
+     "right": false,
+     "tag": "es-infinitive-for-present",
+     "ru": "Ser нужно поставить в форму для «он, она, оно»: es.",
+     "en": "Ser has to take its form for he, she or it: es."
+    }
+   ],
+   "translation_ru": "— Доброе утро. Я учительница. Как тебя зовут? — Моё имя — Надя.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_meaning",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Te llamas Olga?",
+   "full": "¿Te llamas Olga? — Тебя зовут Ольга?",
+   "options": [
+    {
+     "text": "Ты звонишь Ольге?",
+     "right": false,
+     "tag": "es-llamo-without-me",
+     "ru": "С te llamas говорят об имени. О звонке говорят llamas, без te.",
+     "en": "With te llamas you talk about a name. For a phone call it is llamas, without te."
+    },
+    {
+     "text": "Её зовут Ольга?",
+     "right": false,
+     "tag": "es-llamar-person-mixed",
+     "ru": "О ней было бы se llama. Te llamas говорят тому, к кому обращаются.",
+     "en": "About her it would be se llama. Te llamas is for the person you talk to."
+    },
+    {
+     "text": "Тебя зовут Ольга?",
+     "right": true,
+     "tag": null,
+     "ru": "Te llamas значит «тебя зовут».",
+     "en": "Te llamas is about the person you are talking to: «тебя зовут»."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_word",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "El programa ___ Foto Fácil.",
+   "full": "El programa se llama Foto Fácil.",
+   "options": [
+    {
+     "text": "llama",
+     "right": false,
+     "tag": "es-llamo-without-me",
+     "ru": "Русское «-ся» в «называется» подсказывает: нужно se. Без него выходит «звонит».",
+     "en": "The «-ся» in Russian «называется» is a hint: you need se. Without it the program phones."
+    },
+    {
+     "text": "se llama es",
+     "right": false,
+     "tag": "es-me-llamo-es",
+     "ru": "Название идёт сразу после se llama, без es.",
+     "en": "The program's name comes straight after se llama, without es."
+    },
+    {
+     "text": "se llama",
+     "right": true,
+     "tag": null,
+     "ru": "Se llama говорят и о вещах: программа «называется».",
+     "en": "Se llama is also used for things, such as a program."
+    }
+   ],
+   "translation_ru": "Программа называется Foto Fácil.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_word",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "¡Hola! Soy un robot y ___ Lía.",
+   "full": "¡Hola! Soy un robot y me llamo Lía.",
+   "options": [
+    {
+     "text": "me llamo",
+     "right": true,
+     "tag": null,
+     "ru": "Даже робот представляется так: me llamo и имя.",
+     "en": "Even a robot gives its name like this: me llamo and the name."
+    },
+    {
+     "text": "me llamo es",
+     "right": false,
+     "tag": "es-me-llamo-es",
+     "ru": "Es не ставят перед именем после me llamo: глагол уже назван.",
+     "en": "You do not put es before the name after me llamo: the verb is already there."
+    },
+    {
+     "text": "mi llamo",
+     "right": false,
+     "tag": "es-mi-llamo",
+     "ru": "Mi отвечает на вопрос «чей?». Перед llamo стоит me.",
+     "en": "Mi answers the question «чей?». The word before llamo is me."
+    }
+   ],
+   "translation_ru": "Привет! Я робот, и меня зовут Лия.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_meaning",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "La doctora se llama Marta.",
+   "full": "La doctora se llama Marta. — Доктора зовут Марта.",
+   "options": [
+    {
+     "text": "Доктор звонит Марте.",
+     "right": false,
+     "tag": "es-llamo-without-me",
+     "ru": "«Звонит» — это llama без se. Se llama говорит об имени.",
+     "en": "For a phone call Spanish has llama without se. Se llama is about a name."
+    },
+    {
+     "text": "Доктора зовут Марта.",
+     "right": true,
+     "tag": null,
+     "ru": "Se llama называет имя того, о ком говорят, здесь доктора.",
+     "en": "Se llama gives the name of the person you talk about, here the doctor."
+    },
+    {
+     "text": "Доктор, меня зовут Марта.",
+     "right": false,
+     "tag": "es-llamar-person-mixed",
+     "ru": "«Меня зовут» — это me llamo. Se llama говорят не о себе.",
+     "en": "«Меня зовут» is me llamo. Se llama is not about yourself."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_word",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Él es el doctor Ruiz y yo ___ Sofía.",
+   "full": "Él es el doctor Ruiz y yo me llamo Sofía.",
+   "options": [
+    {
+     "text": "me llamo",
+     "right": true,
+     "tag": null,
+     "ru": "После yo говорят о себе: me llamo.",
+     "en": "After yo you speak about yourself: me llamo."
+    },
+    {
+     "text": "me llamo es",
+     "right": false,
+     "tag": "es-me-llamo-es",
+     "ru": "В первой части es нужно, а рядом с me llamo это лишний глагол.",
+     "en": "The first part needs es, but next to me llamo it is one verb too many."
+    },
+    {
+     "text": "se llamo",
+     "right": false,
+     "tag": "es-llamar-person-mixed",
+     "ru": "О докторе было бы se llama, но после yo нужно me.",
+     "en": "About the doctor it would be se llama, but after yo you need me."
+    }
+   ],
+   "translation_ru": "Он доктор Руис, а меня зовут София.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Buenos días. Soy Carmen Ruiz, la directora.",
+   "full": "Buenos días. Mi nombre es Luis Vega.",
+   "options": [
+    {
+     "text": "Buenos días. Mi nombre ser Luis Vega.",
+     "right": false,
+     "tag": "es-infinitive-for-present",
+     "ru": "Форма ser здесь не подходит: со словом nombre говорят es.",
+     "en": "The form ser does not fit here. For nombre the form is es."
+    },
+    {
+     "text": "Buenos días. Mi nombre Luis Vega.",
+     "right": false,
+     "tag": "es-ser-omitted",
+     "ru": "После mi nombre пропущено es. В испанском его не опускают, как в русском.",
+     "en": "Es is missing after mi nombre. Spanish does not drop it as Russian does."
+    },
+    {
+     "text": "Buenos días. Mi nombre es Luis Vega.",
+     "right": true,
+     "tag": null,
+     "ru": "Mi nombre es подходит для знакомства на работе, и глагол es на месте.",
+     "en": "Mi nombre es is good for meeting people at work, and the verb es is there."
+    }
+   ],
+   "translation_ru": "— Доброе утро. Я Кармен Руис, директор. — Доброе утро. Моё имя — Луис Вега.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_word",
+   "interest": "interviews",
+   "contrast": true,
+   "sentence": "Buenas tardes, ___ Igor y soy programador.",
+   "full": "Buenas tardes, mi nombre es Igor y soy programador.",
+   "options": [
+    {
+     "text": "mi llamo",
+     "right": false,
+     "tag": "es-mi-llamo",
+     "ru": "Mi ставят перед nombre. С llamo говорят me llamo.",
+     "en": "Mi goes before nombre. With llamo you say me llamo."
+    },
+    {
+     "text": "mi nombre es",
+     "right": true,
+     "tag": null,
+     "ru": "Готовая фраза: mi nombre es и дальше имя.",
+     "en": "A fixed phrase: mi nombre es, and then the name."
+    },
+    {
+     "text": "mi nombre ser",
+     "right": false,
+     "tag": "es-infinitive-for-present",
+     "ru": "Глагол нужен, но в форме es: словарная форма ser тут не годится.",
+     "en": "You do need the verb, but as es: the dictionary form ser does not work here."
+    }
+   ],
+   "translation_ru": "Добрый день, моё имя — Игорь, и я программист.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "¡Hola, Dani!",
+   "full": "Hola, pero no me llamo Dani.",
+   "options": [
+    {
+     "text": "Hola, pero no mi llamo Dani.",
+     "right": false,
+     "tag": "es-mi-llamo",
+     "ru": "И после no остаётся me: no me llamo. Mi значит «мой».",
+     "en": "After no it is still me: no me llamo. Mi means «мой»."
+    },
+    {
+     "text": "Hola, pero no llamo Dani.",
+     "right": false,
+     "tag": "es-llamo-without-me",
+     "ru": "No не заменяет me. «Меня зовут не…» — это no me llamo.",
+     "en": "No does not replace me. «Меня зовут не…» is no me llamo."
+    },
+    {
+     "text": "Hola, pero no me llamo Dani.",
+     "right": true,
+     "tag": null,
+     "ru": "No ставят перед всей фразой: no me llamo.",
+     "en": "No goes before the whole phrase: no me llamo."
+    }
+   ],
+   "translation_ru": "— Привет, Дани! — Привет, но меня зовут не Дани.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_word",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "¡Hola! Soy Ana. ¿Tú también ___ Ana?",
+   "full": "¡Hola! Soy Ana. ¿Tú también te llamas Ana?",
+   "options": [
+    {
+     "text": "llamas",
+     "right": false,
+     "tag": "es-llamo-without-me",
+     "ru": "Перед llamas нет te, а речь об имени: te llamas.",
+     "en": "Te is missing before llamas, and the question is about a name: te llamas."
+    },
+    {
+     "text": "te llamas",
+     "right": true,
+     "tag": null,
+     "ru": "С tú говорят te llamas.",
+     "en": "With tú you say te llamas."
+    },
+    {
+     "text": "se llamas",
+     "right": false,
+     "tag": "es-llamar-person-mixed",
+     "ru": "Se подходит к llama, а к llamas и tú подходит te.",
+     "en": "Se goes with llama. With tú and llamas you need te."
+    }
+   ],
+   "translation_ru": "Привет! Я Ана. Тебя тоже зовут Ана?",
+   "gloss": "también — тоже"
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "¡Hola, equipo! Soy Nico.",
+   "full": "Hola, Nico. Yo me llamo Sara.",
+   "options": [
+    {
+     "text": "Hola, Nico. Yo me llamo Sara.",
+     "right": true,
+     "tag": null,
+     "ru": "Yo me llamo: и me, и llamo говорят о себе.",
+     "en": "Yo me llamo: both me and llamo are about yourself."
+    },
+    {
+     "text": "Hola, Nico. Yo se llamo Sara.",
+     "right": false,
+     "tag": "es-llamar-person-mixed",
+     "ru": "Se llama Sara сказал бы о ней кто-то другой. О себе говорят me llamo.",
+     "en": "Another person can say se llama Sara. About yourself you say me llamo."
+    },
+    {
+     "text": "Hola, Nico. Yo mi llamo Sara.",
+     "right": false,
+     "tag": "es-mi-llamo",
+     "ru": "После yo здесь нужно me. Mi подошло бы к слову nombre.",
+     "en": "After yo you need me here. Mi would go with the word nombre."
+    }
+   ],
+   "translation_ru": "— Привет, команда! Я Нико. — Привет, Нико. Меня зовут Сара.",
+   "gloss": "equipo — команда"
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_word",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "¡Hola! Soy Lea, mi nombre ___ Leo.",
+   "full": "¡Hola! Soy Lea, mi nombre no es Leo.",
+   "options": [
+    {
+     "text": "no ser",
+     "right": false,
+     "tag": "es-infinitive-for-present",
+     "ru": "После no глагол тоже стоит в нужной форме: no es.",
+     "en": "After no the verb still takes its proper form: no es."
+    },
+    {
+     "text": "no es",
+     "right": true,
+     "tag": null,
+     "ru": "Чтобы сказать «не», ставят no прямо перед es: no es.",
+     "en": "To say it is not so, put no right before the verb es."
+    },
+    {
+     "text": "no",
+     "right": false,
+     "tag": "es-ser-omitted",
+     "ru": "Одного no мало: после mi nombre нужен и глагол, no es.",
+     "en": "No alone is not enough: mi nombre also needs its verb, no es."
+    }
+   ],
+   "translation_ru": "Привет! Я Леа, моё имя не Лео.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_reply",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "¡Hola! ¿Tu nombre es Kira?",
+   "full": "No, mi nombre es Vera.",
+   "options": [
+    {
+     "text": "No, mi nombre es Vera.",
+     "right": true,
+     "tag": null,
+     "ru": "В ответе та же фраза, что в вопросе: nombre и глагол es.",
+     "en": "The answer uses the same pair as the question: nombre and the verb es."
+    },
+    {
+     "text": "No, mi nombre ser Vera.",
+     "right": false,
+     "tag": "es-infinitive-for-present",
+     "ru": "В вопросе стоит es, и в ответе нужна та же форма, а не ser.",
+     "en": "The question has es, and the answer needs the same form, not ser."
+    },
+    {
+     "text": "No, mi nombre Vera.",
+     "right": false,
+     "tag": "es-ser-omitted",
+     "ru": "«Моё имя — Вера» дословно не переводится: нужно вставить es.",
+     "en": "Russian «моё имя» goes without a verb, but Spanish mi nombre needs es."
+    }
+   ],
+   "translation_ru": "— Привет! Твоё имя — Кира? — Нет, моё имя — Вера.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_meaning",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Hola, me llamo Luis y soy tanque.",
+   "full": "Hola, me llamo Luis y soy tanque. — Привет, меня зовут Луис, и я танк.",
+   "options": [
+    {
+     "text": "Привет, я звоню Луису, и я танк.",
+     "right": false,
+     "tag": "es-llamo-without-me",
+     "ru": "«Звоню» — это llamo без me. С me фраза называет имя.",
+     "en": "For a phone call it is llamo without me. With me the phrase gives a name."
+    },
+    {
+     "text": "Привет, его зовут Луис, и я танк.",
+     "right": false,
+     "tag": "es-llamar-person-mixed",
+     "ru": "«Его зовут» — это se llama. Me показывает, что человек говорит о себе.",
+     "en": "«Его зовут» is se llama. Me shows that the speaker talks about himself."
+    },
+    {
+     "text": "Привет, меня зовут Луис, и я танк.",
+     "right": true,
+     "tag": null,
+     "ru": "Me llamo значит «меня зовут»: говорит сам Луис.",
+     "en": "Me llamo means «меня зовут»: Luis himself is speaking."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "tanque — танк (роль в игре)"
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "El café no es grande, pero ___ mesas son grandes.",
+   "full": "El café no es grande, pero las mesas son grandes.",
+   "options": [
+    {
+     "text": "la",
+     "right": false,
+     "tag": "es-singular-article-plural-noun",
+     "ru": "Mesas — это уже несколько столов, поэтому и la меняется на las.",
+     "en": "Mesas is already more than one table, so la changes to las too."
+    },
+    {
+     "text": "las",
+     "right": true,
+     "tag": null,
+     "ru": "La mesa во множественном числе: las mesas.",
+     "en": "The plural of la mesa is las mesas."
+    },
+    {
+     "text": "los",
+     "right": false,
+     "tag": "es-los-for-las",
+     "ru": "Русское «столы» рода не показывает, но mesa женского рода: las.",
+     "en": "Russian «столы» shows no gender, but mesa is feminine: las."
+    }
+   ],
+   "translation_ru": "Кафе небольшое, но столы большие.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "La biblioteca es grande y ___ libros son interesantes.",
+   "full": "La biblioteca es grande y los libros son interesantes.",
+   "options": [
+    {
+     "text": "las",
+     "right": false,
+     "tag": "es-las-for-los",
+     "ru": "«Книга» женского рода, а libro мужского, поэтому не las, а los.",
+     "en": "Russian «книга» is feminine, but libro is masculine, so it is los, not las."
+    },
+    {
+     "text": "el",
+     "right": false,
+     "tag": "es-singular-article-plural-noun",
+     "ru": "El подходит к одной книге: el libro. Здесь libros.",
+     "en": "El is for one book: el libro. Here it is libros."
+    },
+    {
+     "text": "los",
+     "right": true,
+     "tag": null,
+     "ru": "El libro → los libros: слово мужского рода, книг несколько.",
+     "en": "El libro → los libros: a masculine noun, and there are several books."
+    }
+   ],
+   "translation_ru": "Библиотека большая, и книги интересные.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¡Madrid es interesante! Los ___ son excelentes.",
+   "full": "¡Madrid es interesante! Los hoteles son excelentes.",
+   "options": [
+    {
+     "text": "hoteles",
+     "right": true,
+     "tag": null,
+     "ru": "Hotel кончается на согласную, поэтому добавляют -es: hoteles.",
+     "en": "Hotel ends in a consonant, so you add -es: hoteles."
+    },
+    {
+     "text": "hotels",
+     "right": false,
+     "tag": "es-plural-s-after-consonant",
+     "ru": "Так по-английски. В испанском после l нужно -es: hoteles.",
+     "en": "This is the English plural. In Spanish hotel takes -es: hoteles."
+    },
+    {
+     "text": "hotel",
+     "right": false,
+     "tag": "es-singular-noun-plural-article",
+     "ru": "Артикль los уже во множественном числе, и слово после него тоже: hoteles.",
+     "en": "The article los is already plural, and so is the word after it: hoteles."
+    }
+   ],
+   "translation_ru": "Мадрид интересный! Отели отличные.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Las ___ grandes son interesantes.",
+   "full": "Las ciudades grandes son interesantes.",
+   "options": [
+    {
+     "text": "ciudads",
+     "right": false,
+     "tag": "es-plural-s-after-consonant",
+     "ru": "Одной -s мало: после согласной d добавляют -es.",
+     "en": "The ending -s is not enough: after the consonant d you add -es."
+    },
+    {
+     "text": "ciudad",
+     "right": false,
+     "tag": "es-singular-noun-plural-article",
+     "ru": "Las говорит о нескольких городах, а ciudad — это один город.",
+     "en": "Las speaks of several cities, but ciudad is one city."
+    },
+    {
+     "text": "ciudades",
+     "right": true,
+     "tag": null,
+     "ru": "Ciudad кончается на d, это согласная: ciudad + es.",
+     "en": "Ciudad ends in d, a consonant: ciudad + es."
+    }
+   ],
+   "translation_ru": "Большие города интересные.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Животные интересные»?",
+   "full": "Los animales son interesantes.",
+   "options": [
+    {
+     "text": "Los animals son interesantes.",
+     "right": false,
+     "tag": "es-plural-s-after-consonant",
+     "ru": "Animal кончается на l, поэтому нужно не -s, а -es: animales.",
+     "en": "Animal ends in l, so it takes -es, not -s: animales."
+    },
+    {
+     "text": "Los animales son interesantes.",
+     "right": true,
+     "tag": null,
+     "ru": "Изменились оба слова: el animal → los animales.",
+     "en": "Both words have changed: el animal → los animales."
+    },
+    {
+     "text": "El animales son interesantes.",
+     "right": false,
+     "tag": "es-singular-article-plural-noun",
+     "ru": "Animales — это несколько животных, и артикль нужен los.",
+     "en": "Animales means several animals, so the article has to be los."
+    }
+   ],
+   "translation_ru": "Животные интересные.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Sois los estudiantes?",
+   "full": "No, somos los profesores.",
+   "options": [
+    {
+     "text": "No, somos los profesores.",
+     "right": true,
+     "tag": null,
+     "ru": "Profesor кончается на r, поэтому profesores, и артикль los.",
+     "en": "Profesor ends in r, so it is profesores, with the article los."
+    },
+    {
+     "text": "No, somos los profesors.",
+     "right": false,
+     "tag": "es-plural-s-after-consonant",
+     "ru": "После r одной -s не хватает, нужно -es: profesores.",
+     "en": "After r the ending -s is not enough. You need -es: profesores."
+    },
+    {
+     "text": "No, somos los profesor.",
+     "right": false,
+     "tag": "es-singular-noun-plural-article",
+     "ru": "После los не может стоять profesor: это один учитель.",
+     "en": "Profesor does not fit after los: it is one teacher."
+    }
+   ],
+   "translation_ru": "— Вы студенты? — Нет, мы преподаватели.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Es grande la casa?",
+   "full": "No, pero las ventanas son grandes.",
+   "options": [
+    {
+     "text": "No, pero las ventanas son grandes.",
+     "right": true,
+     "tag": null,
+     "ru": "La ventana, несколько: las ventanas. Оба слова получили -s.",
+     "en": "La ventana, more than one: las ventanas. Both words have -s."
+    },
+    {
+     "text": "No, pero la ventanas son grandes.",
+     "right": false,
+     "tag": "es-singular-article-plural-noun",
+     "ru": "Слово ventanas стоит во множественном числе, а la осталось в единственном.",
+     "en": "The word ventanas is plural, but la is still singular."
+    },
+    {
+     "text": "No, pero los ventanas son grandes.",
+     "right": false,
+     "tag": "es-los-for-las",
+     "ru": "Ventana на -a, женского рода. Во множественном числе ей нужно las.",
+     "en": "Ventana ends in -a and is feminine. In the plural it needs las."
+    }
+   ],
+   "translation_ru": "— Дом большой? — Нет, но окна большие.",
+   "gloss": "ventana — окно"
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Es el teléfono?",
+   "full": "No, son las llaves.",
+   "options": [
+    {
+     "text": "No, son las llave.",
+     "right": false,
+     "tag": "es-singular-noun-plural-article",
+     "ru": "Артикль изменился, а llave нет. Нужно добавить -s: llaves.",
+     "en": "The article has changed, but llave has not. Add -s: llaves."
+    },
+    {
+     "text": "No, son la llaves.",
+     "right": false,
+     "tag": "es-singular-article-plural-noun",
+     "ru": "Ключей несколько: не только llaves, но и las.",
+     "en": "There are several keys: not only llaves but also las."
+    },
+    {
+     "text": "No, son las llaves.",
+     "right": true,
+     "tag": null,
+     "ru": "Llave кончается на гласную: просто -s, и артикль las.",
+     "en": "Llave ends in a vowel: just add -s, and the article is las."
+    }
+   ],
+   "translation_ru": "— Это телефон? — Нет, это ключи.",
+   "gloss": "llave — ключ"
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Es un museo excelente: ___ son interesantes.",
+   "full": "Es un museo excelente: los cuadros son interesantes.",
+   "options": [
+    {
+     "text": "el cuadros",
+     "right": false,
+     "tag": "es-singular-article-plural-noun",
+     "ru": "El стоит только перед одним предметом: el cuadro. Перед cuadros нужно los.",
+     "en": "El stands before one thing: el cuadro. Before cuadros you need los."
+    },
+    {
+     "text": "los cuadros",
+     "right": true,
+     "tag": null,
+     "ru": "El cuadro → los cuadros: меняются и артикль, и слово.",
+     "en": "El cuadro → los cuadros: the article and the noun both change."
+    },
+    {
+     "text": "los cuadro",
+     "right": false,
+     "tag": "es-singular-noun-plural-article",
+     "ru": "Los есть, но cuadro осталось без -s: картин несколько, значит cuadros.",
+     "en": "Los is right, but cuadro has no -s. There are several pictures: cuadros."
+    }
+   ],
+   "translation_ru": "Это отличный музей: картины интересные.",
+   "gloss": "cuadro — картина"
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Школы отличные»?",
+   "full": "Las escuelas son excelentes.",
+   "options": [
+    {
+     "text": "Las escuela son excelentes.",
+     "right": false,
+     "tag": "es-singular-noun-plural-article",
+     "ru": "Школ несколько, а escuela — это одна школа. Нужно escuelas.",
+     "en": "There are several schools, but escuela is one school. You need escuelas."
+    },
+    {
+     "text": "Las escuelas son excelentes.",
+     "right": true,
+     "tag": null,
+     "ru": "La escuela → las escuelas: женский род, несколько школ.",
+     "en": "La escuela → las escuelas: a feminine noun, several schools."
+    },
+    {
+     "text": "Los escuelas son excelentes.",
+     "right": false,
+     "tag": "es-los-for-las",
+     "ru": "По слову «школы» рода не видно, но escuela женского рода: las escuelas.",
+     "en": "Russian «школы» does not show gender, but escuela is feminine: las escuelas."
+    }
+   ],
+   "translation_ru": "Школы отличные.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Buenos días, somos Ana y Marta, ___ profesoras.",
+   "full": "Buenos días, somos Ana y Marta, las profesoras.",
+   "options": [
+    {
+     "text": "las",
+     "right": true,
+     "tag": null,
+     "ru": "Две женщины: la profesora → las profesoras.",
+     "en": "Two women: la profesora → las profesoras."
+    },
+    {
+     "text": "la",
+     "right": false,
+     "tag": "es-singular-article-plural-noun",
+     "ru": "La profesora — это одна учительница, а их две: las.",
+     "en": "La profesora is one teacher, and here are two: las."
+    },
+    {
+     "text": "los",
+     "right": false,
+     "tag": "es-los-for-las",
+     "ru": "Los profesores подошло бы мужчинам. Со словом profesoras нужно las.",
+     "en": "Los goes with profesores. With profesoras you need las."
+    }
+   ],
+   "translation_ru": "Доброе утро, мы Ана и Марта, учительницы.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Ana es la directora, y Luis y Pedro son los ___.",
+   "full": "Ana es la directora, y Luis y Pedro son los actores.",
+   "options": [
+    {
+     "text": "actors",
+     "right": false,
+     "tag": "es-plural-s-after-consonant",
+     "ru": "Actors — это английское слово. По-испански actor + es.",
+     "en": "Actors is the English word. In Spanish it is actor + es."
+    },
+    {
+     "text": "actor",
+     "right": false,
+     "tag": "es-singular-noun-plural-article",
+     "ru": "Луис и Педро — это двое, и после los нужно actores.",
+     "en": "Luis and Pedro are two people, and after los you need actores."
+    },
+    {
+     "text": "actores",
+     "right": true,
+     "tag": null,
+     "ru": "Актёров двое, а actor кончается на r: actores.",
+     "en": "There are two of them, and actor ends in r: actores."
+    }
+   ],
+   "translation_ru": "Ана — режиссёр, а Луис и Педро — актёры.",
+   "gloss": "directora — здесь: режиссёр"
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "La oficina es excelente y los ___ son grandes.",
+   "full": "La oficina es excelente y los monitores son grandes.",
+   "options": [
+    {
+     "text": "monitor",
+     "right": false,
+     "tag": "es-singular-noun-plural-article",
+     "ru": "Los и son говорят о нескольких мониторах: monitores.",
+     "en": "Los and son tell you there is more than one: monitores."
+    },
+    {
+     "text": "monitors",
+     "right": false,
+     "tag": "es-plural-s-after-consonant",
+     "ru": "Просто -s добавляют после гласной, а monitor кончается на r.",
+     "en": "You add just -s after a vowel, but monitor ends in r."
+    },
+    {
+     "text": "monitores",
+     "right": true,
+     "tag": null,
+     "ru": "Monitor кончается на согласную r, поэтому окончание -es.",
+     "en": "Monitor ends in the consonant r, so the ending is -es."
+    }
+   ],
+   "translation_ru": "Офис отличный, и мониторы большие.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "¿Es interesante el blog?",
+   "full": "No, pero las fotos son excelentes.",
+   "options": [
+    {
+     "text": "No, pero las fotos son excelentes.",
+     "right": true,
+     "tag": null,
+     "ru": "La foto → las fotos: -s и в артикле, и в слове.",
+     "en": "La foto → las fotos: -s in the article and in the noun."
+    },
+    {
+     "text": "No, pero las foto son excelentes.",
+     "right": false,
+     "tag": "es-singular-noun-plural-article",
+     "ru": "Русское «фото» не меняется, а испанское foto получает -s: fotos.",
+     "en": "Russian «фото» never changes, but Spanish foto takes -s: fotos."
+    },
+    {
+     "text": "No, pero la fotos son excelentes.",
+     "right": false,
+     "tag": "es-singular-article-plural-noun",
+     "ru": "Перед fotos артикль тоже меняется: не la, а las.",
+     "en": "Before fotos the article changes too: not la but las."
+    }
+   ],
+   "translation_ru": "— Блог интересный? — Нет, но фотографии отличные.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Las doctoras son excelentes, pero ___ hospitales no son grandes.",
+   "full": "Las doctoras son excelentes, pero los hospitales no son grandes.",
+   "options": [
+    {
+     "text": "el",
+     "right": false,
+     "tag": "es-singular-article-plural-noun",
+     "ru": "Больниц несколько, это видно по hospitales и son. Нужно los.",
+     "en": "There are several hospitals, as hospitales and son show. You need los."
+    },
+    {
+     "text": "los",
+     "right": true,
+     "tag": null,
+     "ru": "El hospital → los hospitales: слово мужского рода.",
+     "en": "El hospital → los hospitales: a masculine noun."
+    },
+    {
+     "text": "las",
+     "right": false,
+     "tag": "es-las-for-los",
+     "ru": "«Больница» женского рода, а hospital мужского: los hospitales.",
+     "en": "Russian «больница» is feminine, but hospital is masculine: los hospitales."
+    }
+   ],
+   "translation_ru": "Врачи отличные, но больницы небольшие.",
+   "gloss": "doctora — врач (женщина)"
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как сказать: «Врачи отличные»?",
+   "full": "Los doctores son excelentes.",
+   "options": [
+    {
+     "text": "Los doctores son excelentes.",
+     "right": true,
+     "tag": null,
+     "ru": "El doctor → los doctores: после r добавляют -es.",
+     "en": "El doctor → los doctores: after r you add -es."
+    },
+    {
+     "text": "Los doctors son excelentes.",
+     "right": false,
+     "tag": "es-plural-s-after-consonant",
+     "ru": "После r одну -s не добавляют: множественное число от doctor — это doctores.",
+     "en": "Spanish does not add just -s to doctor. The plural is doctores."
+    },
+    {
+     "text": "Los doctor son excelentes.",
+     "right": false,
+     "tag": "es-singular-noun-plural-article",
+     "ru": "Изменился только артикль. Врачей несколько: doctores.",
+     "en": "Only the article has changed. There are several doctors: doctores."
+    }
+   ],
+   "translation_ru": "Врачи отличные.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Buenas tardes, soy Igor.",
+   "full": "Buenas tardes. Somos los directores.",
+   "options": [
+    {
+     "text": "Buenas tardes. Somos los director.",
+     "right": false,
+     "tag": "es-singular-noun-plural-article",
+     "ru": "Somos и los говорят о нескольких людях, а director один.",
+     "en": "Somos and los are about several people, but director is one."
+    },
+    {
+     "text": "Buenas tardes. Somos los directors.",
+     "right": false,
+     "tag": "es-plural-s-after-consonant",
+     "ru": "У слова на r множественное число на -es: directores.",
+     "en": "A noun that ends in r has its plural in -es: directores."
+    },
+    {
+     "text": "Buenas tardes. Somos los directores.",
+     "right": true,
+     "tag": null,
+     "ru": "Говорят двое или больше: los directores, с -es после r.",
+     "en": "Two or more people are speaking: los directores, with -es after r."
+    }
+   ],
+   "translation_ru": "— Добрый день, я Игорь. — Добрый день. Мы директора.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Как сказать: «Проекты интересные»?",
+   "full": "Los proyectos son interesantes.",
+   "options": [
+    {
+     "text": "El proyectos son interesantes.",
+     "right": false,
+     "tag": "es-singular-article-plural-noun",
+     "ru": "El говорят об одном проекте: el proyecto. Здесь нужно los.",
+     "en": "El is for one project: el proyecto. Here you need los."
+    },
+    {
+     "text": "Los proyectos son interesantes.",
+     "right": true,
+     "tag": null,
+     "ru": "El proyecto → los proyectos: мужской род, проектов несколько.",
+     "en": "El proyecto → los proyectos: masculine, and more than one."
+    },
+    {
+     "text": "Las proyectos son interesantes.",
+     "right": false,
+     "tag": "es-las-for-los",
+     "ru": "Proyecto на -o, мужского рода. Las ставят перед женским словом.",
+     "en": "Proyecto ends in -o and is masculine. Las goes before a feminine noun."
+    }
+   ],
+   "translation_ru": "Проекты интересные.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": true,
+   "sentence": "Hola, ¿son importantes ___?",
+   "full": "Hola, ¿son importantes los mensajes?",
+   "options": [
+    {
+     "text": "el mensajes",
+     "right": false,
+     "tag": "es-singular-article-plural-noun",
+     "ru": "В русском артикля нет, и про него легко забыть: el → los.",
+     "en": "Russian has no articles, so this one is easy to forget: el → los."
+    },
+    {
+     "text": "los mensaje",
+     "right": false,
+     "tag": "es-singular-noun-plural-article",
+     "ru": "Los требует слова во множественном числе: mensajes.",
+     "en": "Los needs a plural noun after it: mensajes."
+    },
+    {
+     "text": "los mensajes",
+     "right": true,
+     "tag": null,
+     "ru": "El mensaje → los mensajes: после гласной просто -s.",
+     "en": "El mensaje → los mensajes: after a vowel just add -s."
+    }
+   ],
+   "translation_ru": "Привет, сообщения важные?",
+   "gloss": "mensaje — сообщение"
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Hola, ¿son las fotos?",
+   "full": "No, son los documentos.",
+   "options": [
+    {
+     "text": "No, son el documentos.",
+     "right": false,
+     "tag": "es-singular-article-plural-noun",
+     "ru": "Son и documentos говорят о нескольких документах, а el об одном.",
+     "en": "Son and documentos are about several documents, but el is about one."
+    },
+    {
+     "text": "No, son los documentos.",
+     "right": true,
+     "tag": null,
+     "ru": "El documento → los documentos: изменились артикль и слово.",
+     "en": "El documento → los documentos: the article and the noun have changed."
+    },
+    {
+     "text": "No, son las documentos.",
+     "right": false,
+     "tag": "es-las-for-los",
+     "ru": "Слово documento мужского рода, как и русское «документ»: los.",
+     "en": "Documento is masculine, like Russian «документ»: los."
+    }
+   ],
+   "translation_ru": "— Привет, это фотографии? — Нет, это документы.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "¡Uf! Los ___ son excelentes.",
+   "full": "¡Uf! Los rivales son excelentes.",
+   "options": [
+    {
+     "text": "rivales",
+     "right": true,
+     "tag": null,
+     "ru": "Rival кончается на l, во множественном числе rivales.",
+     "en": "Rival ends in l, and its plural is rivales."
+    },
+    {
+     "text": "rival",
+     "right": false,
+     "tag": "es-singular-noun-plural-article",
+     "ru": "Rival — это один соперник, а перед словом стоит los.",
+     "en": "Rival is one opponent, but the word before it is los."
+    },
+    {
+     "text": "rivals",
+     "right": false,
+     "tag": "es-plural-s-after-consonant",
+     "ru": "Rivals пишут по-английски, в испанском слове нужно -es.",
+     "en": "Rivals is English. The Spanish word needs -es."
+    }
+   ],
+   "translation_ru": "Уф! Соперники отличные.",
+   "gloss": "rival — соперник"
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": true,
+   "sentence": "¿Es interesante el juego?",
+   "full": "Sí, los héroes son excelentes.",
+   "options": [
+    {
+     "text": "Sí, los héroe son excelentes.",
+     "right": false,
+     "tag": "es-singular-noun-plural-article",
+     "ru": "После los слову не хватает -s: héroes.",
+     "en": "After los the noun needs its -s: héroes."
+    },
+    {
+     "text": "Sí, los héroes son excelentes.",
+     "right": true,
+     "tag": null,
+     "ru": "El héroe → los héroes: изменились оба слова.",
+     "en": "El héroe → los héroes: both words have changed."
+    },
+    {
+     "text": "Sí, el héroes son excelentes.",
+     "right": false,
+     "tag": "es-singular-article-plural-noun",
+     "ru": "El говорит об одном герое, а héroes о нескольких. Нужно los.",
+     "en": "El is about one hero, but héroes is about several. You need los."
+    }
+   ],
+   "translation_ru": "— Игра интересная? — Да, герои отличные.",
+   "gloss": "juego — игра"
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Los ___ son estudiantes.",
+   "full": "Los jugadores son estudiantes.",
+   "options": [
+    {
+     "text": "jugadores",
+     "right": true,
+     "tag": null,
+     "ru": "Jugador + es: слово кончается на согласную.",
+     "en": "Jugador + es: the word ends in a consonant."
+    },
+    {
+     "text": "jugador",
+     "right": false,
+     "tag": "es-singular-noun-plural-article",
+     "ru": "Студентов несколько, значит и игроков несколько: jugadores.",
+     "en": "There are several students, so there are several players: jugadores."
+    },
+    {
+     "text": "jugadors",
+     "right": false,
+     "tag": "es-plural-s-after-consonant",
+     "ru": "Одну -s добавляют после гласной, а jugador кончается на r: jugadores.",
+     "en": "You add just -s after a vowel, but jugador ends in r: jugadores."
+    }
+   ],
+   "translation_ru": "Игроки — студенты.",
+   "gloss": "jugador — игрок"
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "pick_sentence",
+   "interest": "overwatch",
+   "contrast": true,
+   "sentence": "Как сказать: «Матчи интересные»?",
+   "full": "Las partidas son interesantes.",
+   "options": [
+    {
+     "text": "Los partidas son interesantes.",
+     "right": false,
+     "tag": "es-los-for-las",
+     "ru": "Partida кончается на -a и женского рода, хотя «матч» мужского: las.",
+     "en": "Partida ends in -a and is feminine, though Russian «матч» is masculine: las."
+    },
+    {
+     "text": "La partidas son interesantes.",
+     "right": false,
+     "tag": "es-singular-article-plural-noun",
+     "ru": "Матчей несколько, и это должен показать и артикль: las.",
+     "en": "There are several matches, and the article has to show it too: las."
+    },
+    {
+     "text": "Las partidas son interesantes.",
+     "right": true,
+     "tag": null,
+     "ru": "La partida → las partidas, и артикль, и слово с -s.",
+     "en": "La partida → las partidas, with -s in both words."
+    }
+   ],
+   "translation_ru": "Матчи интересные.",
+   "gloss": "partida — матч, партия"
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "La ciudad es grande y las calles son ___.",
+   "full": "La ciudad es grande y las calles son bonitas.",
+   "options": [
+    {
+     "text": "bonitos",
+     "right": false,
+     "tag": "es-adj-masc-plural-for-fem",
+     "ru": "Русское «красивые» одно для всех родов, а с las calles нужно bonitas.",
+     "en": "Russian «красивые» is the same for every gender, but las calles needs bonitas."
+    },
+    {
+     "text": "bonitas",
+     "right": true,
+     "tag": null,
+     "ru": "Las calles: женский род, улиц несколько, поэтому bonitas.",
+     "en": "Las calles is feminine and plural, so the adjective is bonitas."
+    },
+    {
+     "text": "bonita",
+     "right": false,
+     "tag": "es-adj-singular-for-plural",
+     "ru": "Bonita говорят об одной улице, а их несколько: bonitas.",
+     "en": "Bonita is for one street. Here there are several: bonitas."
+    }
+   ],
+   "translation_ru": "Город большой, и улицы красивые.",
+   "gloss": "calle — улица"
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Son ___ los libros?",
+   "full": "¿Son caros los libros?",
+   "options": [
+    {
+     "text": "caras",
+     "right": false,
+     "tag": "es-adj-fem-plural-for-masc",
+     "ru": "«Книги» по-русски женского рода, а libro мужского: caros.",
+     "en": "Russian «книга» is feminine, but libro is masculine: caros."
+    },
+    {
+     "text": "caro",
+     "right": false,
+     "tag": "es-adj-singular-for-plural",
+     "ru": "Caro говорят об одной книге. Здесь los libros: caros.",
+     "en": "Caro is for one book. Here it is los libros: caros."
+    },
+    {
+     "text": "caros",
+     "right": true,
+     "tag": null,
+     "ru": "Los libros: мужской род, книг несколько, поэтому caros.",
+     "en": "Los libros is masculine and plural, so it is caros."
+    }
+   ],
+   "translation_ru": "Книги дорогие?",
+   "gloss": "caro — дорогой"
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿París? Es ___.",
+   "full": "¿París? Es una ciudad bonita.",
+   "options": [
+    {
+     "text": "una ciudad bonita",
+     "right": true,
+     "tag": null,
+     "ru": "Ciudad женского рода, поэтому и una, и bonita.",
+     "en": "Ciudad is feminine, so you need both una and bonita."
+    },
+    {
+     "text": "un ciudad bonita",
+     "right": false,
+     "tag": "es-un-for-una",
+     "ru": "«Город» мужского рода, а ciudad женского: una.",
+     "en": "Russian «город» is masculine, but ciudad is feminine: una."
+    },
+    {
+     "text": "una ciudad bonito",
+     "right": false,
+     "tag": "es-adj-masc-for-fem",
+     "ru": "Окончание берут не от слова «город», а от ciudad: bonita.",
+     "en": "The ending comes from ciudad, not from Russian «город»: bonita."
+    }
+   ],
+   "translation_ru": "Париж? Это красивый город.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Don Quijote es ___.",
+   "full": "Don Quijote es un libro famoso.",
+   "options": [
+    {
+     "text": "un libro famosa",
+     "right": false,
+     "tag": "es-adj-fem-for-masc",
+     "ru": "«Известная» относится к русскому слову «книга». К libro подходит famoso.",
+     "en": "Russian «известная» goes with «книга». Libro needs famoso."
+    },
+    {
+     "text": "una libro famoso",
+     "right": false,
+     "tag": "es-una-for-un",
+     "ru": "Хочется una, потому что «книга» женского рода. Но libro мужского: un.",
+     "en": "Una comes from Russian «книга», which is feminine. Libro is masculine: un."
+    },
+    {
+     "text": "un libro famoso",
+     "right": true,
+     "tag": null,
+     "ru": "Libro мужского рода: un и famoso.",
+     "en": "Libro is masculine: un and famoso."
+    }
+   ],
+   "translation_ru": "«Дон Кихот» — известная книга.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Это новый стол»?",
+   "full": "Es una mesa nueva.",
+   "options": [
+    {
+     "text": "Es un mesa nueva.",
+     "right": false,
+     "tag": "es-un-for-una",
+     "ru": "Un подошло бы к мужскому слову, а mesa женского рода: una.",
+     "en": "Un is for a masculine noun, but mesa is feminine: una."
+    },
+    {
+     "text": "Es una mesa nueva.",
+     "right": true,
+     "tag": null,
+     "ru": "Mesa женского рода, и всё вокруг неё тоже: una mesa nueva.",
+     "en": "Mesa is feminine, and so are the words around it: una mesa nueva."
+    },
+    {
+     "text": "Es una mesa nuevo.",
+     "right": false,
+     "tag": "es-adj-masc-for-fem",
+     "ru": "«Новый» мужского рода из-за слова «стол». С mesa нужно nueva.",
+     "en": "Russian «новый» is masculine because of «стол». Mesa needs nueva."
+    }
+   ],
+   "translation_ru": "Это новый стол.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Это маленькая собака»?",
+   "full": "Es un perro pequeño.",
+   "options": [
+    {
+     "text": "Es un perro pequeño.",
+     "right": true,
+     "tag": null,
+     "ru": "Perro мужского рода, поэтому un и pequeño.",
+     "en": "Perro is masculine, so you say un and pequeño."
+    },
+    {
+     "text": "Es un perro pequeña.",
+     "right": false,
+     "tag": "es-adj-fem-for-masc",
+     "ru": "Pequeña подсказывает русское «маленькая». Слову perro нужно pequeño.",
+     "en": "Pequeña copies Russian «маленькая». The word perro needs pequeño."
+    },
+    {
+     "text": "Es una perro pequeño.",
+     "right": false,
+     "tag": "es-una-for-un",
+     "ru": "Слово на -o, perro, мужского рода, хотя «собака» женского: un.",
+     "en": "Perro, in -o, is masculine, though Russian «собака» is feminine: un."
+    }
+   ],
+   "translation_ru": "Это маленькая собака.",
+   "gloss": "perro — собака, пёс"
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Es grande la casa?",
+   "full": "No, es una casa pequeña.",
+   "options": [
+    {
+     "text": "No, es una casa pequeña.",
+     "right": true,
+     "tag": null,
+     "ru": "Una casa pequeña: оба слова в женском роде, как casa.",
+     "en": "Una casa pequeña: both words are feminine, like casa."
+    },
+    {
+     "text": "No, es un casa pequeña.",
+     "right": false,
+     "tag": "es-un-for-una",
+     "ru": "В вопросе la casa, значит в ответе una casa.",
+     "en": "The question has la casa, so the answer has una casa."
+    },
+    {
+     "text": "No, es una casa pequeño.",
+     "right": false,
+     "tag": "es-adj-masc-for-fem",
+     "ru": "«Маленький дом» тянет к мужскому роду, но casa женского: pequeña.",
+     "en": "Russian «маленький дом» is masculine, but casa is feminine: pequeña."
+    }
+   ],
+   "translation_ru": "— Дом большой? — Нет, это маленький дом.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Ana y Eva son modelos, ¿no?",
+   "full": "Sí, y son guapas.",
+   "options": [
+    {
+     "text": "Sí, y son guapa.",
+     "right": false,
+     "tag": "es-adj-singular-for-plural",
+     "ru": "После son речь о двоих, а guapa — это форма для одной.",
+     "en": "After son you speak of two people, but guapa is the form for one."
+    },
+    {
+     "text": "Sí, y son guapos.",
+     "right": false,
+     "tag": "es-adj-masc-plural-for-fem",
+     "ru": "Guapos говорят о мужчинах или о смешанной группе. Ана и Ева — женщины: guapas.",
+     "en": "Guapos is for men or a mixed group. Ana and Eva are women: guapas."
+    },
+    {
+     "text": "Sí, y son guapas.",
+     "right": true,
+     "tag": null,
+     "ru": "Речь о двух женщинах, поэтому guapas.",
+     "en": "This is about two women, so it is guapas."
+    }
+   ],
+   "translation_ru": "— Ана и Ева — модели, да? — Да, и они красивые.",
+   "gloss": "guapo — красивый (о человеке)"
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "El hotel es bonito y las camas son ___.",
+   "full": "El hotel es bonito y las camas son grandes.",
+   "options": [
+    {
+     "text": "grandas",
+     "right": false,
+     "tag": "es-granda",
+     "ru": "Формы на -a у grande нет, даже со словом женского рода: las camas grandes.",
+     "en": "Grande has no form in -a, even with a feminine noun: las camas grandes."
+    },
+    {
+     "text": "grandes",
+     "right": true,
+     "tag": null,
+     "ru": "У grande одна форма для обоих родов, для нескольких добавляют -s.",
+     "en": "Grande has one form for both genders. For more than one, add -s."
+    },
+    {
+     "text": "grande",
+     "right": false,
+     "tag": "es-adj-singular-for-plural",
+     "ru": "Кроватей несколько, поэтому нужна -s: grandes.",
+     "en": "There are several beds, so you need -s: grandes."
+    }
+   ],
+   "translation_ru": "Отель красивый, и кровати большие.",
+   "gloss": "cama — кровать"
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Задания лёгкие»?",
+   "full": "Las tareas son fáciles.",
+   "options": [
+    {
+     "text": "Las tareas son fácil.",
+     "right": false,
+     "tag": "es-adj-singular-for-plural",
+     "ru": "Fácil говорят об одном задании. О нескольких нужно fáciles.",
+     "en": "Fácil is for one task. For several you need fáciles."
+    },
+    {
+     "text": "Las tareas son fáciles.",
+     "right": true,
+     "tag": null,
+     "ru": "Заданий несколько: fácil + es. По родам fácil не меняется.",
+     "en": "There are several tasks: fácil + es. Fácil does not change for gender."
+    },
+    {
+     "text": "Las tareas son fácilas.",
+     "right": false,
+     "tag": "es-granda",
+     "ru": "Слово fácil по родам не меняется: и с los, и с las говорят fáciles.",
+     "en": "Fácil does not change for gender: with los and with las it is fáciles."
+    }
+   ],
+   "translation_ru": "Задания лёгкие.",
+   "gloss": "tarea — задание"
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Es fácil el examen?",
+   "full": "No, las preguntas son difíciles.",
+   "options": [
+    {
+     "text": "No, las preguntas son difíciles.",
+     "right": true,
+     "tag": null,
+     "ru": "Вопросов несколько, а форма одна для обоих родов: difíciles.",
+     "en": "There are several questions, and both genders share one form: difíciles."
+    },
+    {
+     "text": "No, las preguntas son difícilas.",
+     "right": false,
+     "tag": "es-granda",
+     "ru": "Difícil, как и fácil, не получает -a: difíciles.",
+     "en": "Difícil, like fácil, does not take -a: difíciles."
+    },
+    {
+     "text": "No, las preguntas son difícil.",
+     "right": false,
+     "tag": "es-adj-singular-for-plural",
+     "ru": "Для экзамена хватило бы difícil, но las preguntas требует difíciles.",
+     "en": "For el examen it would be difícil, but las preguntas needs difíciles."
+    }
+   ],
+   "translation_ru": "— Экзамен лёгкий? — Нет, вопросы трудные.",
+   "gloss": "pregunta — вопрос"
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Es antiguo el museo?",
+   "full": "No, es un museo moderno.",
+   "options": [
+    {
+     "text": "No, es un museo moderna.",
+     "right": false,
+     "tag": "es-adj-fem-for-masc",
+     "ru": "Moderna подошло бы к una casa. С museo говорят moderno.",
+     "en": "Moderna would fit una casa. With museo you say moderno."
+    },
+    {
+     "text": "No, es una museo moderno.",
+     "right": false,
+     "tag": "es-una-for-un",
+     "ru": "Museo на -o, мужского рода. Una с ним не ставят, нужно un.",
+     "en": "Museo ends in -o and is masculine. It takes un, not una."
+    },
+    {
+     "text": "No, es un museo moderno.",
+     "right": true,
+     "tag": null,
+     "ru": "El museo мужского рода: un museo moderno.",
+     "en": "El museo is masculine: un museo moderno."
+    }
+   ],
+   "translation_ru": "— Музей старинный? — Нет, это современный музей.",
+   "gloss": "antiguo — старинный"
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "El teléfono es viejo, pero los juegos son ___.",
+   "full": "El teléfono es viejo, pero los juegos son modernos.",
+   "options": [
+    {
+     "text": "moderno",
+     "right": false,
+     "tag": "es-adj-singular-for-plural",
+     "ru": "Одна игра moderno, а несколько modernos.",
+     "en": "One game is moderno, but several are modernos."
+    },
+    {
+     "text": "modernas",
+     "right": false,
+     "tag": "es-adj-fem-plural-for-masc",
+     "ru": "Перед juegos стоит los, хотя «игры» женского рода: modernos.",
+     "en": "Juegos has los, though Russian «игра» is feminine: modernos."
+    },
+    {
+     "text": "modernos",
+     "right": true,
+     "tag": null,
+     "ru": "Los показывает мужской род и множественное число: modernos.",
+     "en": "Los shows a masculine plural noun: modernos."
+    }
+   ],
+   "translation_ru": "Телефон старый, но игры современные.",
+   "gloss": "juego — игра"
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "¿Es un libro?",
+   "full": "No, es una tableta nueva.",
+   "options": [
+    {
+     "text": "No, es una tableta nueva.",
+     "right": true,
+     "tag": null,
+     "ru": "Tableta на -a, женского рода: una и nueva.",
+     "en": "Tableta ends in -a and is feminine: una and nueva."
+    },
+    {
+     "text": "No, es una tableta nuevo.",
+     "right": false,
+     "tag": "es-adj-masc-for-fem",
+     "ru": "«Планшет» мужского рода, но испанское tableta женского: nueva.",
+     "en": "Russian «планшет» is masculine, but Spanish tableta is feminine: nueva."
+    },
+    {
+     "text": "No, es un tableta nueva.",
+     "right": false,
+     "tag": "es-un-for-una",
+     "ru": "Un libro, но una tableta: у слов разный род.",
+     "en": "It is un libro but una tableta: the two nouns have different genders."
+    }
+   ],
+   "translation_ru": "— Это книга? — Нет, это новый планшет.",
+   "gloss": "tableta — планшет"
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Es ___ y los doctores son excelentes.",
+   "full": "Es una clínica nueva y los doctores son excelentes.",
+   "options": [
+    {
+     "text": "un clínica nueva",
+     "right": false,
+     "tag": "es-un-for-una",
+     "ru": "Nueva уже показывает женский род, и артикль нужен такой же: una.",
+     "en": "Nueva already shows the feminine, and the article has to match: una."
+    },
+    {
+     "text": "una clínica nueva",
+     "right": true,
+     "tag": null,
+     "ru": "Clínica женского рода, поэтому una и nueva.",
+     "en": "Clínica is feminine, so it takes una and nueva."
+    },
+    {
+     "text": "una clínica nuevo",
+     "right": false,
+     "tag": "es-adj-masc-for-fem",
+     "ru": "Una и clínica женского рода, а nuevo мужского. Нужно nueva.",
+     "en": "Una and clínica are feminine, but nuevo is masculine. You need nueva."
+    }
+   ],
+   "translation_ru": "Это новая клиника, и врачи отличные.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": true,
+   "sentence": "Las enfermeras son ___.",
+   "full": "Las enfermeras son simpáticas.",
+   "options": [
+    {
+     "text": "simpáticas",
+     "right": true,
+     "tag": null,
+     "ru": "Las enfermeras: несколько женщин, значит simpáticas.",
+     "en": "Las enfermeras: several women, so simpáticas."
+    },
+    {
+     "text": "simpática",
+     "right": false,
+     "tag": "es-adj-singular-for-plural",
+     "ru": "Las и son требуют множественного числа: simpáticas.",
+     "en": "Las and son need the plural: simpáticas."
+    },
+    {
+     "text": "simpáticos",
+     "right": false,
+     "tag": "es-adj-masc-plural-for-fem",
+     "ru": "«Приятные» скажут о ком угодно, а simpáticos с las enfermeras не сочетается.",
+     "en": "Russian «приятные» fits anyone, but simpáticos does not go with las enfermeras."
+    }
+   ],
+   "translation_ru": "Медсёстры приятные.",
+   "gloss": "enfermera — медсестра"
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Как сказать: «Зарплаты высокие»?",
+   "full": "Los sueldos son altos.",
+   "options": [
+    {
+     "text": "Los sueldos son alto.",
+     "right": false,
+     "tag": "es-adj-singular-for-plural",
+     "ru": "После los sueldos прилагательное тоже получает -s: altos.",
+     "en": "After los sueldos the adjective takes -s too: altos."
+    },
+    {
+     "text": "Los sueldos son altas.",
+     "right": false,
+     "tag": "es-adj-fem-plural-for-masc",
+     "ru": "«Зарплата» женского рода, но sueldo мужского, поэтому altos.",
+     "en": "Russian «зарплата» is feminine, but sueldo is masculine, so it is altos."
+    },
+    {
+     "text": "Los sueldos son altos.",
+     "right": true,
+     "tag": null,
+     "ru": "Sueldo мужского рода, и зарплат несколько: altos.",
+     "en": "Sueldo is masculine, and there are several salaries: altos."
+    }
+   ],
+   "translation_ru": "Зарплаты высокие.",
+   "gloss": "sueldo — зарплата"
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "¿Es interesante el trabajo?",
+   "full": "Sí, es un trabajo fantástico.",
+   "options": [
+    {
+     "text": "Sí, es un trabajo fantástica.",
+     "right": false,
+     "tag": "es-adj-fem-for-masc",
+     "ru": "Окончание -a пришло от «фантастическая работа». С trabajo нужно -o.",
+     "en": "The ending -a comes from Russian «фантастическая работа». Trabajo needs -o."
+    },
+    {
+     "text": "Sí, es un trabajo fantástico.",
+     "right": true,
+     "tag": null,
+     "ru": "El trabajo мужского рода, поэтому un и fantástico.",
+     "en": "El trabajo is masculine, so you say un and fantástico."
+    },
+    {
+     "text": "Sí, es una trabajo fantástico.",
+     "right": false,
+     "tag": "es-una-for-un",
+     "ru": "«Работа» женского рода, а trabajo мужского: un trabajo.",
+     "en": "Russian «работа» is feminine, but trabajo is masculine: un trabajo."
+    }
+   ],
+   "translation_ru": "— Работа интересная? — Да, это фантастическая работа.",
+   "gloss": "trabajo — работа"
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": true,
+   "sentence": "¿Son rojas las rosas?",
+   "full": "No, son blancas.",
+   "options": [
+    {
+     "text": "No, son blancos.",
+     "right": false,
+     "tag": "es-adj-masc-plural-for-fem",
+     "ru": "Розы — это las rosas, а blancos — мужская форма.",
+     "en": "The roses are las rosas, but blancos is a masculine form."
+    },
+    {
+     "text": "No, son blanca.",
+     "right": false,
+     "tag": "es-adj-singular-for-plural",
+     "ru": "Роз несколько: к blanca нужно добавить -s.",
+     "en": "There are several roses, so blanca needs an -s."
+    },
+    {
+     "text": "No, son blancas.",
+     "right": true,
+     "tag": null,
+     "ru": "Речь о las rosas, поэтому blancas, как rojas в вопросе.",
+     "en": "This is about las rosas, so blancas, like rojas in the question."
+    }
+   ],
+   "translation_ru": "— Розы красные? — Нет, белые.",
+   "gloss": "blanco — белый"
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": true,
+   "sentence": "Los planes son ___, ¡hasta mañana!",
+   "full": "Los planes son excelentes, ¡hasta mañana!",
+   "options": [
+    {
+     "text": "excelente",
+     "right": false,
+     "tag": "es-adj-singular-for-plural",
+     "ru": "Los planes — это множественное число, прилагательное тоже: excelentes.",
+     "en": "Los planes is plural, and so is the adjective: excelentes."
+    },
+    {
+     "text": "excelentes",
+     "right": true,
+     "tag": null,
+     "ru": "Планов несколько: excelente + s.",
+     "en": "There are several plans: excelente + s."
+    },
+    {
+     "text": "excelentos",
+     "right": false,
+     "tag": "es-granda",
+     "ru": "Окончания -o у этого слова нет ни в одном числе: excelente, excelentes.",
+     "en": "This word has no form in -o, singular or plural: excelente, excelentes."
+    }
+   ],
+   "translation_ru": "Планы отличные, до завтра!",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "¡Los equipos son ___!",
+   "full": "¡Los equipos son fantásticos!",
+   "options": [
+    {
+     "text": "fantásticos",
+     "right": true,
+     "tag": null,
+     "ru": "El equipo fantástico, а команд несколько: fantásticos.",
+     "en": "It is el equipo fantástico, and here are several teams: fantásticos."
+    },
+    {
+     "text": "fantástico",
+     "right": false,
+     "tag": "es-adj-singular-for-plural",
+     "ru": "Equipos с -s, и прилагательное тоже должно быть с -s.",
+     "en": "Equipos has -s, and the adjective has to have it too."
+    },
+    {
+     "text": "fantásticas",
+     "right": false,
+     "tag": "es-adj-fem-plural-for-masc",
+     "ru": "«Команда» женского рода, а equipo мужского: fantásticos.",
+     "en": "Russian «команда» is feminine, but equipo is masculine: fantásticos."
+    }
+   ],
+   "translation_ru": "Команды фантастические!",
+   "gloss": "equipo — команда"
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "¿Es excelente el equipo?",
+   "full": "Sí, las chicas son inteligentes.",
+   "options": [
+    {
+     "text": "Sí, las chicas son inteligente.",
+     "right": false,
+     "tag": "es-adj-singular-for-plural",
+     "ru": "Las chicas — это несколько девушек, поэтому нужна -s: inteligentes.",
+     "en": "Las chicas means several girls, so you need -s: inteligentes."
+    },
+    {
+     "text": "Sí, las chicas son inteligentes.",
+     "right": true,
+     "tag": null,
+     "ru": "Inteligente + s: девушек несколько, а форма одна для обоих родов.",
+     "en": "Inteligente + s: several girls, and one form for both genders."
+    },
+    {
+     "text": "Sí, las chicas son inteligentas.",
+     "right": false,
+     "tag": "es-granda",
+     "ru": "И о девушках говорят inteligentes: слово на -e не получает -a.",
+     "en": "For girls it is also inteligentes: the -e does not change to -a."
+    }
+   ],
+   "translation_ru": "— Команда отличная? — Да, девушки умные.",
+   "gloss": "equipo — команда"
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "pick_sentence",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Как сказать: «Это новая команда»?",
+   "full": "Es un equipo nuevo.",
+   "options": [
+    {
+     "text": "Es un equipo nuevo.",
+     "right": true,
+     "tag": null,
+     "ru": "Equipo мужского рода: un equipo nuevo.",
+     "en": "Equipo is masculine: un equipo nuevo."
+    },
+    {
+     "text": "Es una equipo nuevo.",
+     "right": false,
+     "tag": "es-una-for-un",
+     "ru": "Артикль выбран по слову «команда». Для equipo нужно un.",
+     "en": "The article follows Russian «команда». For equipo you need un."
+    },
+    {
+     "text": "Es un equipo nueva.",
+     "right": false,
+     "tag": "es-adj-fem-for-masc",
+     "ru": "«Новая», но nuevo: род берут от equipo, а не от «команда».",
+     "en": "Russian has «новая», but Spanish has nuevo: the gender comes from equipo."
+    }
+   ],
+   "translation_ru": "Это новая команда.",
+   "gloss": "equipo — команда"
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Overwatch es ___.",
+   "full": "Overwatch es un juego rápido.",
+   "options": [
+    {
+     "text": "un juego rápida",
+     "right": false,
+     "tag": "es-adj-fem-for-masc",
+     "ru": "Un и juego мужского рода, значит и прилагательное на -o: rápido.",
+     "en": "Un and juego are masculine, so the adjective ends in -o too: rápido."
+    },
+    {
+     "text": "una juego rápido",
+     "right": false,
+     "tag": "es-una-for-un",
+     "ru": "По-русски «игра» женского рода, а juego мужского, поэтому un.",
+     "en": "Russian «игра» is feminine, but juego is masculine, so it is un."
+    },
+    {
+     "text": "un juego rápido",
+     "right": true,
+     "tag": null,
+     "ru": "El juego мужского рода: un juego rápido.",
+     "en": "El juego is masculine: un juego rápido."
+    }
+   ],
+   "translation_ru": "Overwatch — быстрая игра.",
+   "gloss": "juego — игра"
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Hola, soy Ana. ¿___ eres?",
+   "full": "Hola, soy Ana. ¿De dónde eres?",
+   "options": [
+    {
+     "text": "Desde dónde",
+     "right": false,
+     "tag": "es-desde-for-de",
+     "ru": "Desde тоже переводят как «из» или «от», но с ser о происхождении говорят de.",
+     "en": "Desde can also mean from, but with ser you use de for origin."
+    },
+    {
+     "text": "De dónde",
+     "right": true,
+     "tag": null,
+     "ru": "«Откуда» — это два слова: de dónde.",
+     "en": "Russian «откуда» is two words in Spanish: de dónde."
+    },
+    {
+     "text": "Dónde",
+     "right": false,
+     "tag": "es-donde-without-de",
+     "ru": "Dónde — это «где». Чтобы вышло «откуда», нужно de.",
+     "en": "Dónde is «где». To ask «откуда» you need de before it."
+    }
+   ],
+   "translation_ru": "Привет, я Ана. Откуда ты?",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Yo no ___ Madrid, soy turista.",
+   "full": "Yo no soy de Madrid, soy turista.",
+   "options": [
+    {
+     "text": "de",
+     "right": false,
+     "tag": "es-ser-omitted",
+     "ru": "По-русски «я не из Мадрида» без глагола, а в испанском нужно soy.",
+     "en": "Russian «я не из Мадрида» has no verb, but Spanish needs soy."
+    },
+    {
+     "text": "soy",
+     "right": false,
+     "tag": "es-origin-without-de",
+     "ru": "Soy Madrid значит «я Мадрид». Перед местом нужно de.",
+     "en": "Soy Madrid says that you are the city. Before the place you need de."
+    },
+    {
+     "text": "soy de",
+     "right": true,
+     "tag": null,
+     "ru": "Откуда человек: ser + de + место.",
+     "en": "To say where you are from: ser + de + place."
+    }
+   ],
+   "translation_ru": "Я не из Мадрида, я турист.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Iván es ___, pero Marta es española.",
+   "full": "Iván es ruso, pero Marta es española.",
+   "options": [
+    {
+     "text": "ruso",
+     "right": true,
+     "tag": null,
+     "ru": "Иван — мужчина, поэтому ruso.",
+     "en": "Iván is a man, so it is ruso."
+    },
+    {
+     "text": "de ruso",
+     "right": false,
+     "tag": "es-de-before-nationality",
+     "ru": "De ставят перед местом: de Rusia. Перед национальностью его нет.",
+     "en": "De goes before a place: de Rusia. Before a nationality there is no de."
+    },
+    {
+     "text": "rusa",
+     "right": false,
+     "tag": "es-adj-fem-for-masc",
+     "ru": "Rusa говорят о женщине, как española о Марте. Об Иване: ruso.",
+     "en": "Rusa is for a woman, like española for Marta. For Iván it is ruso."
+    }
+   ],
+   "translation_ru": "Иван — русский, а Марта — испанка.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¡Hola! Ana y yo ___ Perú.",
+   "full": "¡Hola! Ana y yo somos de Perú.",
+   "options": [
+    {
+     "text": "de",
+     "right": false,
+     "tag": "es-ser-omitted",
+     "ru": "De есть, а глагола нет. Ana y yo — это «мы», нужно somos.",
+     "en": "De is there, but the verb is missing. Ana y yo means we, so it needs somos."
+    },
+    {
+     "text": "somos",
+     "right": false,
+     "tag": "es-origin-without-de",
+     "ru": "Глагол есть, но без de выходит «мы Перу», а не «мы из Перу».",
+     "en": "The verb is there, but without de it says «мы Перу», not «мы из Перу»."
+    },
+    {
+     "text": "somos de",
+     "right": true,
+     "tag": null,
+     "ru": "Ana y yo — это «мы», поэтому somos, а перед страной de.",
+     "en": "Ana y yo means we, so the verb is somos, and the country needs de."
+    }
+   ],
+   "translation_ru": "Привет! Мы с Аной из Перу.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как спросить: «Откуда Луис?»",
+   "full": "¿De dónde es Luis?",
+   "options": [
+    {
+     "text": "¿Dónde es Luis?",
+     "right": false,
+     "tag": "es-donde-without-de",
+     "ru": "Потеряно de: в слове «откуда» его не слышно, а в испанском оно отдельное.",
+     "en": "De is lost: you do not hear it in Russian «откуда», but Spanish has it as a word."
+    },
+    {
+     "text": "¿De dónde es Luis?",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос о происхождении начинают с de dónde.",
+     "en": "A question about origin begins with de dónde."
+    },
+    {
+     "text": "¿Desde dónde es Luis?",
+     "right": false,
+     "tag": "es-desde-for-de",
+     "ru": "С глаголом ser здесь нужно короткое de, а не desde.",
+     "en": "With the verb ser you need the short word de here, not desde."
+    }
+   ],
+   "translation_ru": "Откуда Луис?",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Марта — мексиканка»?",
+   "full": "Marta es mexicana.",
+   "options": [
+    {
+     "text": "Marta es mexicana.",
+     "right": true,
+     "tag": null,
+     "ru": "После es сразу национальность, в женской форме: mexicana.",
+     "en": "The nationality comes straight after es, in the feminine: mexicana."
+    },
+    {
+     "text": "Marta es mexicano.",
+     "right": false,
+     "tag": "es-adj-masc-for-fem",
+     "ru": "Mexicano — это «мексиканец». О Марте говорят mexicana.",
+     "en": "Mexicano is for a man. For Marta you say mexicana."
+    },
+    {
+     "text": "Marta es de mexicana.",
+     "right": false,
+     "tag": "es-de-before-nationality",
+     "ru": "Смешаны es de México и es mexicana. Перед mexicana не нужно de.",
+     "en": "Es de México and es mexicana are mixed here. Mexicana takes no de."
+    }
+   ],
+   "translation_ru": "Марта — мексиканка.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "¿De dónde eres?",
+   "full": "Soy de Rusia.",
+   "options": [
+    {
+     "text": "Soy de Rusia.",
+     "right": true,
+     "tag": null,
+     "ru": "В вопросе есть de, и в ответе оно тоже нужно: soy de Rusia.",
+     "en": "The question has de, and the answer needs it too: soy de Rusia."
+    },
+    {
+     "text": "Soy Rusia.",
+     "right": false,
+     "tag": "es-origin-without-de",
+     "ru": "После soy не хватает de: без него «я Россия».",
+     "en": "De is missing after soy. Without it you say that you are Russia."
+    },
+    {
+     "text": "Soy desde Rusia.",
+     "right": false,
+     "tag": "es-desde-for-de",
+     "ru": "О том, откуда человек родом, говорят de: ser de + место.",
+     "en": "For the place a person comes from you use de: ser de + place."
+    }
+   ],
+   "translation_ru": "— Откуда ты? — Я из России.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Luis es español?",
+   "full": "No, es de Argentina.",
+   "options": [
+    {
+     "text": "No, es desde Argentina.",
+     "right": false,
+     "tag": "es-desde-for-de",
+     "ru": "Русское «из» здесь переводят как de. Desde с ser в этом смысле не говорят.",
+     "en": "Russian «из» is de here. Desde does not go with ser in this meaning."
+    },
+    {
+     "text": "No, es Argentina.",
+     "right": false,
+     "tag": "es-origin-without-de",
+     "ru": "Луис человек, а не страна: es de Argentina.",
+     "en": "Luis is a person, not a country: es de Argentina."
+    },
+    {
+     "text": "No, es de Argentina.",
+     "right": true,
+     "tag": null,
+     "ru": "Ответить можно страной, тогда нужно de: es de Argentina.",
+     "en": "You can answer with the country, and then you need de: es de Argentina."
+    }
+   ],
+   "translation_ru": "— Луис — испанец? — Нет, он из Аргентины.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "La profesora se llama Carmen.",
+   "full": "¿Y de dónde es ella?",
+   "options": [
+    {
+     "text": "¿Y dónde es ella?",
+     "right": false,
+     "tag": "es-donde-without-de",
+     "ru": "Без de это не вопрос «откуда она?». Нужно de dónde.",
+     "en": "Without de this does not ask where she is from. You need de dónde."
+    },
+    {
+     "text": "¿Y de dónde es ella?",
+     "right": true,
+     "tag": null,
+     "ru": "De стоит в начале, перед dónde.",
+     "en": "De stands at the start, before dónde."
+    },
+    {
+     "text": "¿Y desde dónde es ella?",
+     "right": false,
+     "tag": "es-desde-for-de",
+     "ru": "Похоже на «откуда», но с глаголом es здесь говорят de dónde.",
+     "en": "It looks like «откуда», but with the verb es you say de dónde here."
+    }
+   ],
+   "translation_ru": "— Учительницу зовут Кармен. — А откуда она?",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Me llamo Elena y soy ___.",
+   "full": "Me llamo Elena y soy peruana.",
+   "options": [
+    {
+     "text": "de peruana",
+     "right": false,
+     "tag": "es-de-before-nationality",
+     "ru": "Или soy de Perú, или soy peruana, без de.",
+     "en": "Say soy de Perú or soy peruana. With peruana there is no de."
+    },
+    {
+     "text": "peruana",
+     "right": true,
+     "tag": null,
+     "ru": "Говорит Елена, женщина: peruana.",
+     "en": "Elena, a woman, is speaking: peruana."
+    },
+    {
+     "text": "peruano",
+     "right": false,
+     "tag": "es-adj-masc-for-fem",
+     "ru": "Форма на -o для мужчины. Елена скажет о себе peruana.",
+     "en": "The form in -o is for a man. Elena says peruana about herself."
+    }
+   ],
+   "translation_ru": "Меня зовут Елена, и я перуанка.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Он кубинец»?",
+   "full": "Él es cubano.",
+   "options": [
+    {
+     "text": "Él es cubano.",
+     "right": true,
+     "tag": null,
+     "ru": "Es и сразу национальность: es cubano.",
+     "en": "Es and then the nationality: es cubano."
+    },
+    {
+     "text": "Él es de cubano.",
+     "right": false,
+     "tag": "es-de-before-nationality",
+     "ru": "С de называют место: es de Cuba. Cubano стоит без de.",
+     "en": "With de you name the place: es de Cuba. Cubano stands without de."
+    },
+    {
+     "text": "Él cubano.",
+     "right": false,
+     "tag": "es-ser-omitted",
+     "ru": "По-русски «он кубинец» из двух слов, а в испанском между ними нужно es.",
+     "en": "Russian «он кубинец» has two words, but Spanish needs es between them."
+    }
+   ],
+   "translation_ru": "Он кубинец.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Hola, somos Ana y Luis.",
+   "full": "¡Hola! ¿De dónde sois?",
+   "options": [
+    {
+     "text": "¡Hola! ¿Desde dónde sois?",
+     "right": false,
+     "tag": "es-desde-for-de",
+     "ru": "Когда спрашивают, откуда люди родом, берут de, а не desde.",
+     "en": "When you ask where people come from, you use de, not desde."
+    },
+    {
+     "text": "¡Hola! ¿Dónde sois?",
+     "right": false,
+     "tag": "es-donde-without-de",
+     "ru": "Dónde само по себе «где», а спросить нужно «откуда»: de dónde.",
+     "en": "Dónde alone is «где», but the question is «откуда»: de dónde."
+    },
+    {
+     "text": "¡Hola! ¿De dónde sois?",
+     "right": true,
+     "tag": null,
+     "ru": "Двоих друзей спрашивают ¿De dónde sois?, с de в начале.",
+     "en": "You ask two friends ¿De dónde sois?, with de at the start."
+    }
+   ],
+   "translation_ru": "— Привет, мы Ана и Луис. — Привет! Откуда вы?",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Ella ___ Cuba y es programadora.",
+   "full": "Ella es de Cuba y es programadora.",
+   "options": [
+    {
+     "text": "es",
+     "right": false,
+     "tag": "es-origin-without-de",
+     "ru": "Es Cuba говорят о самой стране. О человеке es de Cuba.",
+     "en": "Es Cuba is about the country itself. For a person it is es de Cuba."
+    },
+    {
+     "text": "de",
+     "right": false,
+     "tag": "es-ser-omitted",
+     "ru": "Во второй части es есть, но и первой нужен свой глагол: ella es de.",
+     "en": "The second part has es, but the first part needs its own verb: ella es de."
+    },
+    {
+     "text": "es de",
+     "right": true,
+     "tag": null,
+     "ru": "Ella es, и перед страной de: es de Cuba.",
+     "en": "Ella es, and de before the country: es de Cuba."
+    }
+   ],
+   "translation_ru": "Она с Кубы, и она программистка.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "La programadora se llama Katia.",
+   "full": "¿Es rusa?",
+   "options": [
+    {
+     "text": "¿Es rusa?",
+     "right": true,
+     "tag": null,
+     "ru": "Катя — женщина, поэтому rusa, и без de.",
+     "en": "Katia is a woman, so it is rusa, with no de."
+    },
+    {
+     "text": "¿Es de rusa?",
+     "right": false,
+     "tag": "es-de-before-nationality",
+     "ru": "После de жди страну: de Rusia. Со словом rusa de лишнее.",
+     "en": "After de you expect the country: de Rusia. With rusa it is not needed."
+    },
+    {
+     "text": "¿Es ruso?",
+     "right": false,
+     "tag": "es-adj-masc-for-fem",
+     "ru": "Programadora и Katia — это женщина, а ruso — мужская форма.",
+     "en": "Programadora and Katia tell you it is a woman, but ruso is masculine."
+    }
+   ],
+   "translation_ru": "— Программистку зовут Катя. — Она русская?",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "¿___ es el doctor Gómez?",
+   "full": "¿De dónde es el doctor Gómez?",
+   "options": [
+    {
+     "text": "Desde dónde",
+     "right": false,
+     "tag": "es-desde-for-de",
+     "ru": "Вопрос о родине человека задают с de: ¿De dónde es?",
+     "en": "You ask about a person's home place with de: ¿De dónde es?"
+    },
+    {
+     "text": "De dónde",
+     "right": true,
+     "tag": null,
+     "ru": "Спрашивают, откуда доктор родом: de dónde es.",
+     "en": "The question is where the doctor comes from: de dónde es."
+    },
+    {
+     "text": "Dónde",
+     "right": false,
+     "tag": "es-donde-without-de",
+     "ru": "В вопросе пропущено de, а «откуда» без него не получится.",
+     "en": "De is missing, and without it you cannot ask «откуда»."
+    }
+   ],
+   "translation_ru": "Откуда доктор Гомес?",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "El doctor Pablo Vega es ___.",
+   "full": "El doctor Pablo Vega es colombiano.",
+   "options": [
+    {
+     "text": "colombiano",
+     "right": true,
+     "tag": null,
+     "ru": "El doctor и Pablo говорят о мужчине: colombiano.",
+     "en": "El doctor and Pablo tell you it is a man: colombiano."
+    },
+    {
+     "text": "colombiana",
+     "right": false,
+     "tag": "es-adj-fem-for-masc",
+     "ru": "Colombiana подошло бы к la doctora, а здесь el doctor.",
+     "en": "Colombiana would fit la doctora, but here it is el doctor."
+    },
+    {
+     "text": "de colombiano",
+     "right": false,
+     "tag": "es-de-before-nationality",
+     "ru": "De Colombia, но просто colombiano.",
+     "en": "It is de Colombia, but just colombiano."
+    }
+   ],
+   "translation_ru": "Доктор Пабло Вега — колумбиец.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Buenos días, Olga. Eres de Madrid, ¿no?",
+   "full": "No, soy de Barcelona.",
+   "options": [
+    {
+     "text": "No, soy Barcelona.",
+     "right": false,
+     "tag": "es-origin-without-de",
+     "ru": "Ольга не город, а человек из города: нужно soy de Barcelona.",
+     "en": "Olga is not a city but a person from a city: soy de Barcelona."
+    },
+    {
+     "text": "No, soy desde Barcelona.",
+     "right": false,
+     "tag": "es-desde-for-de",
+     "ru": "В вопросе сказано de Madrid, так и в ответе: de, а не desde.",
+     "en": "The question says de Madrid, and the answer does too: de, not desde."
+    },
+    {
+     "text": "No, soy de Barcelona.",
+     "right": true,
+     "tag": null,
+     "ru": "После soy идёт de, потом город: soy de Barcelona.",
+     "en": "After soy comes de, and then the city: soy de Barcelona."
+    }
+   ],
+   "translation_ru": "— Доброе утро, Ольга. Ты из Мадрида, да? — Нет, я из Барселоны.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Los directores no ___ España.",
+   "full": "Los directores no son de España.",
+   "options": [
+    {
+     "text": "de",
+     "right": false,
+     "tag": "es-ser-omitted",
+     "ru": "После no должен стоять глагол: no son de España.",
+     "en": "A verb has to come after no: no son de España."
+    },
+    {
+     "text": "son de",
+     "right": true,
+     "tag": null,
+     "ru": "Los directores son, а перед страной de.",
+     "en": "Los directores goes with son, and the country needs de."
+    },
+    {
+     "text": "son",
+     "right": false,
+     "tag": "es-origin-without-de",
+     "ru": "Son España значило бы, что они и есть Испания. Нужно son de.",
+     "en": "Son España would say that they are Spain itself. You need son de."
+    }
+   ],
+   "translation_ru": "Директора не из Испании.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "¡Hola, chicos! ¿___ sois?",
+   "full": "¡Hola, chicos! ¿De dónde sois?",
+   "options": [
+    {
+     "text": "Desde dónde",
+     "right": false,
+     "tag": "es-desde-for-de",
+     "ru": "Спрашивают, из какого места ребята, а для этого нужно de, не desde.",
+     "en": "The question is what place they come from, and that takes de, not desde."
+    },
+    {
+     "text": "Dónde",
+     "right": false,
+     "tag": "es-donde-without-de",
+     "ru": "«Где» и «откуда» отличаются в испанском словом de.",
+     "en": "In Spanish the word de makes the difference between «где» and «откуда»."
+    },
+    {
+     "text": "De dónde",
+     "right": true,
+     "tag": null,
+     "ru": "De dónde sois значит «откуда вы».",
+     "en": "De dónde sois means «откуда вы»."
+    }
+   ],
+   "translation_ru": "Привет, ребята! Откуда вы?",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Soy de Moscú, ¿y tú?",
+   "full": "Yo soy de Lima.",
+   "options": [
+    {
+     "text": "Yo soy desde Lima.",
+     "right": false,
+     "tag": "es-desde-for-de",
+     "ru": "«Я из Лимы» — это soy de Lima: desde здесь не подходит.",
+     "en": "«Я из Лимы» is soy de Lima: desde does not fit here."
+    },
+    {
+     "text": "Yo soy de Lima.",
+     "right": true,
+     "tag": null,
+     "ru": "Тот же порядок, что у собеседника: soy de + город.",
+     "en": "The same pattern as in the question: soy de + city."
+    },
+    {
+     "text": "Yo soy Lima.",
+     "right": false,
+     "tag": "es-origin-without-de",
+     "ru": "Так Лима становится именем. Если это город, нужно de Lima.",
+     "en": "This makes Lima your name. For the city you need de Lima."
+    }
+   ],
+   "translation_ru": "— Я из Москвы, а ты? — Я из Лимы.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": true,
+   "sentence": "El equipo no ___ Rusia.",
+   "full": "El equipo no es de Rusia.",
+   "options": [
+    {
+     "text": "es de",
+     "right": true,
+     "tag": null,
+     "ru": "О команде тоже говорят ser de + страна.",
+     "en": "For a team you also say ser de + country."
+    },
+    {
+     "text": "de",
+     "right": false,
+     "tag": "es-ser-omitted",
+     "ru": "В русском «команда не из России» глагола нет, а в испанском после no нужно es.",
+     "en": "Russian «команда не из России» has no verb, but Spanish needs es after no."
+    },
+    {
+     "text": "es desde",
+     "right": false,
+     "tag": "es-desde-for-de",
+     "ru": "«Из» в смысле происхождения — это de: es de Rusia.",
+     "en": "Russian «из» for origin is de: es de Rusia."
+    }
+   ],
+   "translation_ru": "Команда не из России.",
+   "gloss": "equipo — команда"
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "pick_sentence",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Как сказать: «Привет, команда! Я из Чили»?",
+   "full": "¡Hola, equipo! Yo soy de Chile.",
+   "options": [
+    {
+     "text": "¡Hola, equipo! Yo soy desde Chile.",
+     "right": false,
+     "tag": "es-desde-for-de",
+     "ru": "Страну, откуда ты родом, называют с de: soy de Chile.",
+     "en": "You name your home country with de: soy de Chile."
+    },
+    {
+     "text": "¡Hola, equipo! Yo soy de Chile.",
+     "right": true,
+     "tag": null,
+     "ru": "Есть и глагол soy, и de перед страной.",
+     "en": "It has both the verb soy and de before the country."
+    },
+    {
+     "text": "¡Hola, equipo! Yo soy Chile.",
+     "right": false,
+     "tag": "es-origin-without-de",
+     "ru": "«Из» пропало: получилось «я Чили».",
+     "en": "The word for «из» is lost, and it says «я Чили»."
+    }
+   ],
+   "translation_ru": "Привет, команда! Я из Чили.",
+   "gloss": "equipo — команда"
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "El equipo es excelente y es ___.",
+   "full": "El equipo es excelente y es chileno.",
+   "options": [
+    {
+     "text": "chileno",
+     "right": true,
+     "tag": null,
+     "ru": "El equipo мужского рода, поэтому chileno.",
+     "en": "El equipo is masculine, so it is chileno."
+    },
+    {
+     "text": "de chileno",
+     "right": false,
+     "tag": "es-de-before-nationality",
+     "ru": "De нужно перед Chile, а перед chileno нет.",
+     "en": "You need de before Chile, but not before chileno."
+    },
+    {
+     "text": "chilena",
+     "right": false,
+     "tag": "es-adj-fem-for-masc",
+     "ru": "«Команда» женского рода, а equipo мужского: chileno.",
+     "en": "Russian «команда» is feminine, but equipo is masculine: chileno."
+    }
+   ],
+   "translation_ru": "Команда отличная, и она чилийская.",
+   "gloss": "equipo — команда"
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "pick_reply",
+   "interest": "overwatch",
+   "contrast": true,
+   "sentence": "¡Eva y Marta son un equipo excelente!",
+   "full": "¡Sí! ¿De dónde son?",
+   "options": [
+    {
+     "text": "¡Sí! ¿Desde dónde son?",
+     "right": false,
+     "tag": "es-desde-for-de",
+     "ru": "Замени desde на de: ¿De dónde son?",
+     "en": "Use de in place of desde: ¿De dónde son?"
+    },
+    {
+     "text": "¡Sí! ¿Dónde son?",
+     "right": false,
+     "tag": "es-donde-without-de",
+     "ru": "Одного dónde мало: чтобы узнать, откуда они, добавь de.",
+     "en": "Dónde alone is not enough: to ask where they are from, add de."
+    },
+    {
+     "text": "¡Sí! ¿De dónde son?",
+     "right": true,
+     "tag": null,
+     "ru": "О них спрашивают son, а «откуда» — это de dónde.",
+     "en": "You ask about them with son, and «откуда» is de dónde."
+    }
+   ],
+   "translation_ru": "— Ева и Марта — отличная команда! — Да! Откуда они?",
+   "gloss": "equipo — команда"
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Hola, somos Ana y Luis. ___ hijas son estudiantes.",
+   "full": "Hola, somos Ana y Luis. Nuestras hijas son estudiantes.",
+   "options": [
+    {
+     "text": "Nuestra",
+     "right": false,
+     "tag": "es-possessive-singular-for-plural",
+     "ru": "Nuestra подходит к одной дочери. Перед hijas нужно nuestras.",
+     "en": "Nuestra is for one daughter. Before hijas you need nuestras."
+    },
+    {
+     "text": "Nuestras",
+     "right": true,
+     "tag": null,
+     "ru": "Hijas женского рода, и их несколько: nuestras.",
+     "en": "Hijas is feminine and plural: nuestras."
+    },
+    {
+     "text": "Nuestros",
+     "right": false,
+     "tag": "es-nuestro-masc-for-fem",
+     "ru": "Русское «наши» одно для всех, а перед hijas нужна женская форма.",
+     "en": "Russian «наши» is the same for all, but hijas needs the feminine form."
+    }
+   ],
+   "translation_ru": "Привет, мы Ана и Луис. Наши дочери — студентки.",
+   "gloss": "hija — дочь"
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Marta y Pablo son profesores. ___ escuela es grande.",
+   "full": "Marta y Pablo son profesores. Su escuela es grande.",
+   "options": [
+    {
+     "text": "Ellos",
+     "right": false,
+     "tag": "es-pronoun-for-possessive",
+     "ru": "Ellos значит «они». «Их школа» — это su escuela.",
+     "en": "Ellos means they. «Их школа» is su escuela."
+    },
+    {
+     "text": "Sus",
+     "right": false,
+     "tag": "es-sus-by-owners",
+     "ru": "Марты и Пабло двое, но школа одна. Смотри на слово после: su escuela.",
+     "en": "Marta and Pablo are two, but the school is one. Look at the next word: su escuela."
+    },
+    {
+     "text": "Su",
+     "right": true,
+     "tag": null,
+     "ru": "Школа одна, поэтому su, хотя владельцев двое.",
+     "en": "There is one school, so it is su, though it belongs to two people."
+    }
+   ],
+   "translation_ru": "Марта и Пабло — учителя. Их школа большая.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Chicos, ¿son nuevos ___ cuadernos?",
+   "full": "Chicos, ¿son nuevos vuestros cuadernos?",
+   "options": [
+    {
+     "text": "vuestros",
+     "right": true,
+     "tag": null,
+     "ru": "Cuadernos: мужской род, множественное число, значит vuestros.",
+     "en": "Cuadernos is masculine and plural, so it is vuestros."
+    },
+    {
+     "text": "vuestras",
+     "right": false,
+     "tag": "es-nuestra-fem-for-masc",
+     "ru": "«Тетрадь» женского рода, а cuaderno мужского: vuestros.",
+     "en": "Russian «тетрадь» is feminine, but cuaderno is masculine: vuestros."
+    },
+    {
+     "text": "vuestro",
+     "right": false,
+     "tag": "es-possessive-singular-for-plural",
+     "ru": "Тетрадей несколько, а vuestro говорят об одной.",
+     "en": "There are several notebooks, but vuestro is for one."
+    }
+   ],
+   "translation_ru": "Ребята, ваши тетради новые?",
+   "gloss": "cuaderno — тетрадь"
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Ana y Marta son amigas. ___ ciudad es pequeña.",
+   "full": "Ana y Marta son amigas. Su ciudad es pequeña.",
+   "options": [
+    {
+     "text": "Ellas",
+     "right": false,
+     "tag": "es-pronoun-for-possessive",
+     "ru": "Ellas — это «они», а нужно слово «их»: su.",
+     "en": "Ellas is they, but you need the word for «их»: su."
+    },
+    {
+     "text": "Sus",
+     "right": false,
+     "tag": "es-sus-by-owners",
+     "ru": "Sus ставят перед несколькими предметами: sus ciudades. Здесь ciudad.",
+     "en": "Sus goes before several things: sus ciudades. Here it is ciudad."
+    },
+    {
+     "text": "Su",
+     "right": true,
+     "tag": null,
+     "ru": "Город один, поэтому su ciudad. То, что подруг две, неважно.",
+     "en": "There is one city: su ciudad. The number of owners does not matter."
+    }
+   ],
+   "translation_ru": "Ана и Марта — подруги. Их город маленький.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Наш стол большой»?",
+   "full": "Nuestra mesa es grande.",
+   "options": [
+    {
+     "text": "Nuestro mesa es grande.",
+     "right": false,
+     "tag": "es-nuestro-masc-for-fem",
+     "ru": "«Наш стол» мужского рода, а mesa женского: nuestra.",
+     "en": "Russian «наш стол» is masculine, but mesa is feminine: nuestra."
+    },
+    {
+     "text": "Nuestra mesa es grande.",
+     "right": true,
+     "tag": null,
+     "ru": "Mesa женского рода и одна: nuestra.",
+     "en": "Mesa is feminine, and there is one: nuestra."
+    },
+    {
+     "text": "Nuestras mesa es grande.",
+     "right": false,
+     "tag": "es-sus-by-owners",
+     "ru": "Нас несколько, но стол один, поэтому без -s: nuestra.",
+     "en": "We are several, but the table is one, so there is no -s: nuestra."
+    }
+   ],
+   "translation_ru": "Наш стол большой.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Мои книги новые»?",
+   "full": "Mis libros son nuevos.",
+   "options": [
+    {
+     "text": "Mis libros son nuevos.",
+     "right": true,
+     "tag": null,
+     "ru": "Книг несколько: и mis, и son.",
+     "en": "There are several books: both mis and son."
+    },
+    {
+     "text": "Mis libros es nuevos.",
+     "right": false,
+     "tag": "es-ser-singular-for-plural",
+     "ru": "Книг несколько, поэтому глагол son, а не es.",
+     "en": "There are several books, so the verb is son, not es."
+    },
+    {
+     "text": "Mi libros son nuevos.",
+     "right": false,
+     "tag": "es-possessive-singular-for-plural",
+     "ru": "Mi ставят перед одним предметом: mi libro. Перед libros нужно mis.",
+     "en": "Mi is for one thing: mi libro. Before libros you need mis."
+    }
+   ],
+   "translation_ru": "Мои книги новые.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿De dónde son tus padres?",
+   "full": "Mis padres son de Rusia.",
+   "options": [
+    {
+     "text": "Mis padres son de Rusia.",
+     "right": true,
+     "tag": null,
+     "ru": "Tus в вопросе превращается в mis в ответе: родителей двое.",
+     "en": "Tus in the question becomes mis in the answer: parents are two people."
+    },
+    {
+     "text": "Mi padres son de Rusia.",
+     "right": false,
+     "tag": "es-possessive-singular-for-plural",
+     "ru": "Перед padres, словом во множественном числе, mi получает -s: mis.",
+     "en": "Padres is plural, so mi takes -s before it: mis."
+    },
+    {
+     "text": "Mis padres es de Rusia.",
+     "right": false,
+     "tag": "es-ser-singular-for-plural",
+     "ru": "В вопросе стоит son, и в ответе о родителях тоже son.",
+     "en": "The question has son, and the answer about the parents has son too."
+    }
+   ],
+   "translation_ru": "— Откуда твои родители? — Мои родители из России.",
+   "gloss": "padres — родители"
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Ana es de Rusia, ¿no?",
+   "full": "Sí, pero sus amigos son españoles.",
+   "options": [
+    {
+     "text": "Sí, pero ella amigos son españoles.",
+     "right": false,
+     "tag": "es-pronoun-for-possessive",
+     "ru": "Ella значит «она». «Её друзья» — это sus amigos.",
+     "en": "Ella means she. «Её друзья» is sus amigos."
+    },
+    {
+     "text": "Sí, pero su amigos son españoles.",
+     "right": false,
+     "tag": "es-possessive-singular-for-plural",
+     "ru": "Форму выбирают не по Ане, а по слову amigos: sus.",
+     "en": "The word amigos decides the form, not Ana: sus."
+    },
+    {
+     "text": "Sí, pero sus amigos son españoles.",
+     "right": true,
+     "tag": null,
+     "ru": "Ана одна, но друзей несколько: sus amigos.",
+     "en": "Ana is one person, but she has several friends: sus amigos."
+    }
+   ],
+   "translation_ru": "— Ана из России, да? — Да, но её друзья испанцы.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Él es Pedro y ella es Eva.",
+   "full": "¿Son tus amigos?",
+   "options": [
+    {
+     "text": "¿Son tu amigos?",
+     "right": false,
+     "tag": "es-possessive-singular-for-plural",
+     "ru": "Tu amigo один, а amigos требуют tus.",
+     "en": "It is tu amigo for one, but amigos needs tus."
+    },
+    {
+     "text": "¿Son tus amigos?",
+     "right": true,
+     "tag": null,
+     "ru": "Друзей двое: son tus amigos.",
+     "en": "There are two friends: son tus amigos."
+    },
+    {
+     "text": "¿Es tus amigos?",
+     "right": false,
+     "tag": "es-ser-singular-for-plural",
+     "ru": "Речь о Педро и Еве, о двоих, поэтому son.",
+     "en": "This is about Pedro and Eva, two people, so the verb is son."
+    }
+   ],
+   "translation_ru": "— Это Педро, а это Ева. — Это твои друзья?",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Es un hotel?",
+   "full": "No, es nuestra casa.",
+   "options": [
+    {
+     "text": "No, es nuestras casa.",
+     "right": false,
+     "tag": "es-sus-by-owners",
+     "ru": "Хозяев несколько, но дом один. -s здесь не нужна.",
+     "en": "The house has several owners, but it is one house. No -s here."
+    },
+    {
+     "text": "No, es nuestra casa.",
+     "right": true,
+     "tag": null,
+     "ru": "Casa женского рода, дом один: nuestra casa.",
+     "en": "Casa is feminine, and there is one house: nuestra casa."
+    },
+    {
+     "text": "No, es nuestro casa.",
+     "right": false,
+     "tag": "es-nuestro-masc-for-fem",
+     "ru": "Nuestro подошло бы к hotel, а casa женского рода.",
+     "en": "Nuestro would fit hotel, but casa is feminine."
+    }
+   ],
+   "translation_ru": "— Это отель? — Нет, это наш дом.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Это Ана и Луис. Их кот белый»?",
+   "full": "Son Ana y Luis. Su gato es blanco.",
+   "options": [
+    {
+     "text": "Son Ana y Luis. Su gato es blanco.",
+     "right": true,
+     "tag": null,
+     "ru": "Кот один, поэтому «их» здесь su.",
+     "en": "There is one cat, so «их» is su here."
+    },
+    {
+     "text": "Son Ana y Luis. Sus gato es blanco.",
+     "right": false,
+     "tag": "es-sus-by-owners",
+     "ru": "Слово «их» тянет поставить sus, но gato один: su gato.",
+     "en": "Russian «их» makes you want sus, but there is one gato: su gato."
+    },
+    {
+     "text": "Son Ana y Luis. Ellos gato es blanco.",
+     "right": false,
+     "tag": "es-pronoun-for-possessive",
+     "ru": "Ellos значит «они». «Их кот» — это su gato.",
+     "en": "Ellos means they. «Их кот» is su gato."
+    }
+   ],
+   "translation_ru": "Это Ана и Луис. Их кот белый.",
+   "gloss": "gato — кот"
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Luis y Elena son de Chile. ___ padres son de España.",
+   "full": "Luis y Elena son de Chile. Sus padres son de España.",
+   "options": [
+    {
+     "text": "Su",
+     "right": false,
+     "tag": "es-possessive-singular-for-plural",
+     "ru": "Su ставят перед одним: su casa. Перед padres нужно sus.",
+     "en": "Su goes before one person or thing: su casa. Before padres you need sus."
+    },
+    {
+     "text": "Ellos",
+     "right": false,
+     "tag": "es-pronoun-for-possessive",
+     "ru": "Ellos называет самих Луиса и Елену. «Их родители» — это sus padres.",
+     "en": "Ellos names Luis and Elena themselves. «Их родители» is sus padres."
+    },
+    {
+     "text": "Sus",
+     "right": true,
+     "tag": null,
+     "ru": "Padres во множественном числе, поэтому sus.",
+     "en": "Padres is plural, so it is sus."
+    }
+   ],
+   "translation_ru": "Луис и Елена из Чили. Их родители из Испании.",
+   "gloss": "padres — родители"
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Somos programadores. ___ juegos son fáciles.",
+   "full": "Somos programadores. Nuestros juegos son fáciles.",
+   "options": [
+    {
+     "text": "Nuestras",
+     "right": false,
+     "tag": "es-nuestra-fem-for-masc",
+     "ru": "Русское «игра» женского рода, но juego мужского: nuestros.",
+     "en": "Russian «игра» is feminine, but juego is masculine: nuestros."
+    },
+    {
+     "text": "Nuestro",
+     "right": false,
+     "tag": "es-possessive-singular-for-plural",
+     "ru": "Перед juegos не хватает -s: nuestros.",
+     "en": "The -s is missing before juegos: nuestros."
+    },
+    {
+     "text": "Nuestros",
+     "right": true,
+     "tag": null,
+     "ru": "Игр несколько, и juego мужского рода: nuestros.",
+     "en": "There are several games, and juego is masculine: nuestros."
+    }
+   ],
+   "translation_ru": "Мы программисты. Наши игры лёгкие.",
+   "gloss": "juego — игра"
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "¡Las fotos son bonitas!",
+   "full": "Sí, son mis fotos.",
+   "options": [
+    {
+     "text": "Sí, son mis fotos.",
+     "right": true,
+     "tag": null,
+     "ru": "Фотографий несколько: son и mis.",
+     "en": "There are several photos: son and mis."
+    },
+    {
+     "text": "Sí, es mis fotos.",
+     "right": false,
+     "tag": "es-ser-singular-for-plural",
+     "ru": "«Это мои фото» по-русски без глагола, а здесь нужно son: их несколько.",
+     "en": "Russian «это мои фото» has no verb. Spanish needs son, as there are several."
+    },
+    {
+     "text": "Sí, son mi fotos.",
+     "right": false,
+     "tag": "es-possessive-singular-for-plural",
+     "ru": "Mi foto одна, а fotos несколько: mis.",
+     "en": "It is mi foto for one and mis fotos for several."
+    }
+   ],
+   "translation_ru": "— Фотографии красивые! — Да, это мои фотографии.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Ana y Pedro son médicos. ___ clínica es moderna.",
+   "full": "Ana y Pedro son médicos. Su clínica es moderna.",
+   "options": [
+    {
+     "text": "Sus",
+     "right": false,
+     "tag": "es-sus-by-owners",
+     "ru": "Врачей двое, но -s нужна только перед несколькими клиниками.",
+     "en": "There are two doctors, but -s is only for several clinics."
+    },
+    {
+     "text": "Su",
+     "right": true,
+     "tag": null,
+     "ru": "Клиника одна, поэтому su clínica.",
+     "en": "There is one clinic, so it is su clínica."
+    },
+    {
+     "text": "Ellos",
+     "right": false,
+     "tag": "es-pronoun-for-possessive",
+     "ru": "Ellos не отвечает на вопрос «чья?». «Их клиника» — это su clínica.",
+     "en": "Ellos does not say whose it is. «Их клиника» is su clínica."
+    }
+   ],
+   "translation_ru": "Ана и Педро — врачи. Их клиника современная.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как сказать: «Наши врачи отличные»?",
+   "full": "Nuestros doctores son excelentes.",
+   "options": [
+    {
+     "text": "Nuestros doctores son excelentes.",
+     "right": true,
+     "tag": null,
+     "ru": "Doctores мужского рода, их несколько: nuestros и son.",
+     "en": "Doctores is masculine and plural: nuestros and son."
+    },
+    {
+     "text": "Nuestros doctores es excelentes.",
+     "right": false,
+     "tag": "es-ser-singular-for-plural",
+     "ru": "Врачей несколько, а es говорят об одном. Нужно son.",
+     "en": "There are several doctors, but es is for one. You need son."
+    },
+    {
+     "text": "Nuestro doctores son excelentes.",
+     "right": false,
+     "tag": "es-possessive-singular-for-plural",
+     "ru": "Nuestro говорят об одном враче. Перед doctores нужно nuestros.",
+     "en": "Nuestro is for one doctor. Before doctores you need nuestros."
+    }
+   ],
+   "translation_ru": "Наши врачи отличные.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Hola, Ana y Luis. ___ respuestas son excelentes.",
+   "full": "Hola, Ana y Luis. Vuestras respuestas son excelentes.",
+   "options": [
+    {
+     "text": "Vuestra",
+     "right": false,
+     "tag": "es-possessive-singular-for-plural",
+     "ru": "Vuestra respuesta — это один ответ. Здесь respuestas.",
+     "en": "Vuestra respuesta is one answer. Here it is respuestas."
+    },
+    {
+     "text": "Vuestros",
+     "right": false,
+     "tag": "es-nuestro-masc-for-fem",
+     "ru": "«Ответы» мужского рода, а respuestas женского: vuestras.",
+     "en": "Russian «ответ» is masculine, but respuesta is feminine: vuestras."
+    },
+    {
+     "text": "Vuestras",
+     "right": true,
+     "tag": null,
+     "ru": "Ответов несколько, respuesta женского рода: vuestras.",
+     "en": "There are several answers, and respuesta is feminine: vuestras."
+    }
+   ],
+   "translation_ru": "Привет, Ана и Луис. Ваши ответы отличные.",
+   "gloss": "respuesta — ответ"
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "¿Es simpática la directora?",
+   "full": "Sí, y sus ideas son interesantes.",
+   "options": [
+    {
+     "text": "Sí, y ella ideas son interesantes.",
+     "right": false,
+     "tag": "es-pronoun-for-possessive",
+     "ru": "Ella стоит вместо имени: ella es. Перед ideas нужно sus.",
+     "en": "Ella stands in place of a name: ella es. Before ideas you need sus."
+    },
+    {
+     "text": "Sí, y sus ideas son interesantes.",
+     "right": true,
+     "tag": null,
+     "ru": "Идей несколько, поэтому sus, хотя речь об одной женщине.",
+     "en": "There are several ideas, so it is sus, though the director is one person."
+    },
+    {
+     "text": "Sí, y su ideas son interesantes.",
+     "right": false,
+     "tag": "es-possessive-singular-for-plural",
+     "ru": "«Её» по-русски не меняется, а su перед ideas получает -s.",
+     "en": "Russian «её» never changes, but su takes -s before ideas."
+    }
+   ],
+   "translation_ru": "— Директор — приятная женщина? — Да, и её идеи интересные.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "¡Hola! ¿Es un gato?",
+   "full": "No, es nuestro perro.",
+   "options": [
+    {
+     "text": "No, es nuestros perro.",
+     "right": false,
+     "tag": "es-sus-by-owners",
+     "ru": "Хозяев несколько, а собака одна, поэтому без -s: nuestro.",
+     "en": "The dog has several owners, but it is one dog, so there is no -s: nuestro."
+    },
+    {
+     "text": "No, es nuestra perro.",
+     "right": false,
+     "tag": "es-nuestra-fem-for-masc",
+     "ru": "«Наша собака» тянет к nuestra, но perro мужского рода: nuestro.",
+     "en": "Russian «наша собака» suggests nuestra, but perro is masculine: nuestro."
+    },
+    {
+     "text": "No, es nuestro perro.",
+     "right": true,
+     "tag": null,
+     "ru": "Perro мужского рода, и он один: nuestro perro.",
+     "en": "Perro is masculine, and there is one: nuestro perro."
+    }
+   ],
+   "translation_ru": "— Привет! Это кот? — Нет, это наша собака.",
+   "gloss": "perro — собака, пёс"
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": true,
+   "sentence": "Ana y Luis son simpáticos.",
+   "full": "Sí, y su hija es simpática.",
+   "options": [
+    {
+     "text": "Sí, y ellos hija es simpática.",
+     "right": false,
+     "tag": "es-pronoun-for-possessive",
+     "ru": "«Их дочь» нельзя собрать из ellos и hija. Нужно su.",
+     "en": "You cannot say «их дочь» with ellos and hija. You need su."
+    },
+    {
+     "text": "Sí, y su hija es simpática.",
+     "right": true,
+     "tag": null,
+     "ru": "Дочь одна, поэтому su hija.",
+     "en": "They have one daughter, so it is su hija."
+    },
+    {
+     "text": "Sí, y sus hija es simpática.",
+     "right": false,
+     "tag": "es-sus-by-owners",
+     "ru": "Родителей двое, но hija без -s, и su тоже без -s.",
+     "en": "There are two parents, but hija has no -s, and su has none either."
+    }
+   ],
+   "translation_ru": "— Ана и Луис приятные. — Да, и их дочь приятная.",
+   "gloss": "hija — дочь"
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": true,
+   "sentence": "Eva y Olga son las rivales. ___ héroes son excelentes.",
+   "full": "Eva y Olga son las rivales. Sus héroes son excelentes.",
+   "options": [
+    {
+     "text": "Sus",
+     "right": true,
+     "tag": null,
+     "ru": "Героев несколько: sus héroes.",
+     "en": "There are several heroes: sus héroes."
+    },
+    {
+     "text": "Ellas",
+     "right": false,
+     "tag": "es-pronoun-for-possessive",
+     "ru": "Ellas говорят о самих Еве и Ольге. «Их герои» — это sus héroes.",
+     "en": "Ellas is for Eva and Olga themselves. «Их герои» is sus héroes."
+    },
+    {
+     "text": "Su",
+     "right": false,
+     "tag": "es-possessive-singular-for-plural",
+     "ru": "У héroes есть -s, и перед ним нужно sus, а не su.",
+     "en": "Héroes has -s, and the word before it has to be sus, not su."
+    }
+   ],
+   "translation_ru": "Ева и Ольга — соперницы. Их герои отличные.",
+   "gloss": "rival — соперник, соперница"
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "pick_sentence",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Как сказать: «Твои игроки отличные»?",
+   "full": "Tus jugadores son excelentes.",
+   "options": [
+    {
+     "text": "Tus jugadores es excelentes.",
+     "right": false,
+     "tag": "es-ser-singular-for-plural",
+     "ru": "Игроков несколько, поэтому son, а не es.",
+     "en": "There are several players, so the verb is son, not es."
+    },
+    {
+     "text": "Tus jugadores son excelentes.",
+     "right": true,
+     "tag": null,
+     "ru": "Jugadores во множественном числе, поэтому tus и son.",
+     "en": "Jugadores is plural, so you need tus and son."
+    },
+    {
+     "text": "Tu jugadores son excelentes.",
+     "right": false,
+     "tag": "es-possessive-singular-for-plural",
+     "ru": "«Твой» и «твои» — это tu и tus. Здесь jugadores, значит tus.",
+     "en": "Russian «твой» and «твои» are tu and tus. Jugadores needs tus."
+    }
+   ],
+   "translation_ru": "Твои игроки отличные.",
+   "gloss": "jugador — игрок"
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Luis y yo somos rivales y ___ equipos son excelentes.",
+   "full": "Luis y yo somos rivales y nuestros equipos son excelentes.",
+   "options": [
+    {
+     "text": "nuestros",
+     "right": true,
+     "tag": null,
+     "ru": "Equipo мужского рода, команд несколько: nuestros equipos.",
+     "en": "Equipo is masculine, and there are several teams: nuestros equipos."
+    },
+    {
+     "text": "nuestras",
+     "right": false,
+     "tag": "es-nuestra-fem-for-masc",
+     "ru": "«Команда» женского рода, а equipo мужского: nuestros.",
+     "en": "Russian «команда» is feminine, but equipo is masculine: nuestros."
+    },
+    {
+     "text": "nuestro",
+     "right": false,
+     "tag": "es-possessive-singular-for-plural",
+     "ru": "Son и equipos говорят о нескольких командах: nuestros.",
+     "en": "Son and equipos are about several teams: nuestros."
+    }
+   ],
+   "translation_ru": "Мы с Луисом соперники, и наши команды отличные.",
+   "gloss": "equipo — команда"
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "pick_reply",
+   "interest": "overwatch",
+   "contrast": true,
+   "sentence": "Ellos son de Perú, ¿no?",
+   "full": "Sí, pero su capitán es de Chile.",
+   "options": [
+    {
+     "text": "Sí, pero ellos capitán es de Chile.",
+     "right": false,
+     "tag": "es-pronoun-for-possessive",
+     "ru": "Ellos есть в вопросе, но в ответе нужно «их», а это su.",
+     "en": "The question has ellos, but the answer needs «их», and that is su."
+    },
+    {
+     "text": "Sí, pero sus capitán es de Chile.",
+     "right": false,
+     "tag": "es-sus-by-owners",
+     "ru": "Sus capitanes было бы о нескольких капитанах. Он один: su.",
+     "en": "Sus is for several captains. There is one: su."
+    },
+    {
+     "text": "Sí, pero su capitán es de Chile.",
+     "right": true,
+     "tag": null,
+     "ru": "Капитан один, и «их» здесь su.",
+     "en": "There is one captain, so «их» is su here."
+    }
+   ],
+   "translation_ru": "— Они из Перу, да? — Да, но их капитан из Чили.",
+   "gloss": "capitán — капитан"
+  }
+ ],
+ "placement": []
+}
