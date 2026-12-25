@@ -59,6 +59,20 @@ def languages(codes: Sequence[str], t: ModuleType) -> str:
     return listed
 
 
+def questions(n: int, t: ModuleType) -> str:
+    """``n`` questions, the noun in the form the number asks for in the language of ``t``."""
+    if t is texts_en:
+        form = t.QUESTIONS_ONE if n == 1 else t.QUESTIONS_MANY
+    elif n % 10 == 1 and n % 100 != 11:
+        form = t.QUESTIONS_ONE
+    elif n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+        form = t.QUESTIONS_FEW
+    else:
+        form = t.QUESTIONS_MANY
+    counted: str = form.format(n=n)
+    return counted
+
+
 def day(when: date, language_code: str | None) -> str:
     """A date as a text in the language of ``language_code`` writes it, never by the process's locale: 22.03.2027 in
     Russian, 22 March 2027 in English."""

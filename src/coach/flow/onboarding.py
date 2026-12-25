@@ -212,7 +212,7 @@ async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_
         return await _declare(tx, now, Level[value])
     if (key, value) in (("level", "unsure"), ("check", "1")):
         return await placement_flow.begin(tx, now)  # begin moves him to the placement step itself
-    declared = learner.declared_level  # check/0, refused above while he has named no level
+    declared = placement_flow.declared_level(tx)  # check/0, refused above while he has named no level
     assert declared is not None
     return await begin_setup(tx, now, declared, [t.ONB_RESULT_DECLARED.format(level=declared.label)])
 
@@ -518,12 +518,13 @@ async def _level_screen(tx: LearnerTx) -> Screen:
 
 async def _declared_screen(tx: LearnerTx) -> Screen:
     """The levels of his course to pick from, A1 to C1; once he has named one, the test offered as a check of it."""
-    declared, t = tx.learner.declared_level, _texts(tx.learner)
+    declared, t = placement_flow.declared_level(tx), _texts(tx.learner)
     if declared is None:
         levels = [level.label for level in _declarable(tx.content)]
         return Screen(t.ONB_DECLARED, (tuple(_button(label, "declared", label) for label in levels),))
     rows = ((_button(t.CHECK_TAKE, "check", "1"),), (_button(t.CHECK_SKIP, "check", "0"),))
-    return Screen(t.ONB_CHECK_OFFER.format(level=declared.label, n=await placement_flow.length(tx)), rows)
+    asked = texts.questions(await placement_flow.length(tx), t)
+    return Screen(t.ONB_CHECK_OFFER.format(level=declared.label, questions=asked), rows)
 
 
 def _picked(label: str, picked: bool, t: ModuleType) -> str:

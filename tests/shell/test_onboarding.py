@@ -403,7 +403,7 @@ async def test_he_may_declare_a1_to_c1_and_is_offered_the_test(harness):
     assert (await learner(harness.pool))["declared_level"] is None
     await tap(harness, onb("declared", "B1"))
     offer = harness.last(UID)
-    assert offer.text == texts_ru.ONB_CHECK_OFFER.format(level="B1", n=10)
+    assert offer.text == texts_ru.ONB_CHECK_OFFER.format(level="B1", questions="10 вопросов")
     assert offer.buttons == [onb("check", "1"), onb("check", "0")]
     assert (await learner(harness.pool))["declared_level"] == 3
 

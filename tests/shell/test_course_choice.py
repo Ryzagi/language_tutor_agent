@@ -83,12 +83,24 @@ async def test_one_level_to_name_is_his_without_a_screen_to_pick_it(harness):
     await to_level(harness, "es")
     await tap(harness, onb("level", "know"))
     # four themes, so four questions
-    assert harness.last(UID).text == texts_ru.ONB_CHECK_OFFER.format(level="A1", n=4)
+    assert harness.last(UID).text == texts_ru.ONB_CHECK_OFFER.format(level="A1", questions="4 вопроса")
     assert harness.last(UID).buttons == [onb("check", "1"), onb("check", "0")]
     await tap(harness, onb("check", "0"))
     await to_end(harness)
     nb = await notebook(harness.pool)
     assert nb.level is Level.A1 and set(nb.progress) <= set(whole.of("es").tmap.themes)
+
+
+async def test_starting_without_the_test_starts_no_higher_than_the_course_ends(harness):
+    await load_courses(harness.pool, T0, "es", levels=(Level.A0, Level.A1, Level.A2))
+    await to_level(harness, "es")
+    await tap(harness, onb("level", "know"))
+    await tap(harness, onb("declared", "A2"))
+    await load_courses(harness.pool, T0, "es")  # its A2 is gone
+    await harness.say(UID, "/start")
+    assert harness.last(UID).text == texts_ru.ONB_CHECK_OFFER.format(level="A1", questions="4 вопроса")
+    await tap(harness, onb("check", "0"))
+    assert (await notebook(harness.pool)).level is Level.A1
 
 
 async def test_a_forged_level_above_the_course_is_an_old_button(harness):

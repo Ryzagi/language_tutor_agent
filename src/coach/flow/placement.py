@@ -104,7 +104,7 @@ async def resume(tx: LearnerTx, now: datetime) -> list[Out]:
     else:
         text = t.PLACEMENT_RESUME_EMPTY
         if run.kind == _FIRST:  # a retake with no answers offers to continue only
-            declared = _declared(tx)
+            declared = declared_level(tx)
             if declared is not None:
                 rows.append(_choice(run.id, t.PLACEMENT_BTN_DECLARED.format(level=declared.label), _DECLARED))
             rows.append(_choice(run.id, t.PLACEMENT_BTN_PICK, _PICK))
@@ -204,7 +204,7 @@ async def _menu(tx: LearnerTx, now: datetime, run: Run, option: int, message_id:
     t = _texts(tx)
     answered = len(run.pl.answers)
     skippable = run.kind == _FIRST and not answered  # a first run may be left for a level of his own before any answer
-    declared, top = _declared(tx), highest(tx.content)
+    declared, top = declared_level(tx), highest(tx.content)
     if option == _CONTINUE and run.open_item is not None:
         questions = await _questions(tx)
         asked = questions[run.open_item]
@@ -222,7 +222,7 @@ async def _menu(tx: LearnerTx, now: datetime, run: Run, option: int, message_id:
     return [Toast(t.TOAST_OLD_BUTTON)]
 
 
-def _declared(tx: LearnerTx) -> Level | None:
+def declared_level(tx: LearnerTx) -> Level | None:
     """The level he named, or the last of his course when that is lower; None when he named none."""
     declared = tx.learner.declared_level
     return None if declared is None else min(declared, highest(tx.content))

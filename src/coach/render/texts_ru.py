@@ -189,9 +189,12 @@ LEVEL_KNOW = "Я знаю свой уровень ({levels})"
 LEVELS_RANGE = "{first}–{last}"  # the levels he may name, when there are several
 LEVEL_UNSURE = "Не знаю точно (пройти мини-тест)"
 ONB_DECLARED = "📶 <b>Выбери свой уровень.</b>\nПотом его можно будет проверить тестом."
+QUESTIONS_ONE = "{n} вопрос"  # a number of questions: 1, 21; then 2 to 4, 22; then the rest (texts.questions)
+QUESTIONS_FEW = "{n} вопроса"
+QUESTIONS_MANY = "{n} вопросов"
 ONB_CHECK_OFFER = (
     "🧭 <b>Хорошо, {level}. Хочешь проверить его тестом?</b>\n"
-    "В тесте {n} вопросов, это займёт несколько минут. Можно и сразу начать с {level}."
+    "В тесте {questions}, это займёт несколько минут. Можно и сразу начать с {level}."
 )
 CHECK_TAKE = "Пройти тест"
 CHECK_SKIP = "Начать без теста"

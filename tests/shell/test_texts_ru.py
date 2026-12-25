@@ -3,7 +3,7 @@ import string
 
 import pytest
 
-from coach.render import texts_ru
+from coach.render import texts, texts_en, texts_ru
 from tests.shell.telegram_html import assert_telegram_html
 
 SHARED = [
@@ -153,3 +153,20 @@ def test_every_text_is_html_telegram_accepts(name):
 def test_no_toast_button_label_or_command_description_holds_a_tag(name):
     assert set(LABELS) <= set(TEXTS)
     assert "<" not in getattr(texts_ru, name)
+
+
+@pytest.mark.parametrize(
+    "n, russian, english",
+    [
+        (1, "1 вопрос", "1 question"),
+        (2, "2 вопроса", "2 questions"),
+        (4, "4 вопроса", "4 questions"),
+        (5, "5 вопросов", "5 questions"),
+        (10, "10 вопросов", "10 questions"),
+        *((n, f"{n} вопросов", f"{n} questions") for n in (11, 12, 14)),
+        (21, "21 вопрос", "21 questions"),
+        (22, "22 вопроса", "22 questions"),
+    ],
+)
+def test_a_number_of_questions_has_its_form(n, russian, english):
+    assert (texts.questions(n, texts_ru), texts.questions(n, texts_en)) == (russian, english)

@@ -190,9 +190,12 @@ LEVEL_KNOW = "I know my level ({levels})"
 LEVELS_RANGE = "{first} to {last}"  # the levels he may name, when there are several
 LEVEL_UNSURE = "Not sure (take a mini test)"
 ONB_DECLARED = "📶 <b>Choose your level.</b>\nYou can check it with a test afterwards."
+QUESTIONS_ONE = "{n} question"  # a number of questions: 1; then the rest, which in Russian has two forms
+QUESTIONS_FEW = "{n} questions"
+QUESTIONS_MANY = "{n} questions"
 ONB_CHECK_OFFER = (
     "🧭 <b>OK, {level}. Want to check it with a test?</b>\n"
-    "The test has {n} questions and takes a few minutes. You can also start at {level} right away."
+    "The test has {questions} and takes a few minutes. You can also start at {level} right away."
 )
 CHECK_TAKE = "Take the test"
 CHECK_SKIP = "Start without the test"
