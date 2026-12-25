@@ -73,7 +73,7 @@
    "cautions": [
     "Words a sentence may use: 我, 你, 他, 她, names (安娜, 王丽, 李明, 王老师), 学生, 老师, 医生, 服务员, 同学, 朋友, 爸爸, 妈妈, and at most one glossed noun for a person (护士, a job, a role in a team). 我朋友, 你朋友, 我妈妈, 你爸爸 are fixed chunks with no 的. No 不, no 吗, no 这, no plural pronoun: they come later.",
     "有 is a wrong option only where having makes no sense: before 我 / 你 + a parent or another person of the family (他有我爸爸). 她有医生, 我有学生, 我妈妈有老师, 我有朋友 are right sentences. Never 有 in a scene with a phone, a messenger or a list of friends in a game: 他有我爸爸 can mean there that he has him among his contacts.",
-    "The missing 是: subject 我妈妈, 你爸爸, 我朋友 or the like + a profession (我妈妈医生). A pronoun or a name straight before a profession also reads as a phrase (我学生 «мой студент», 安娜医生 «доктор Анна»): use it only in pick_sentence, where the Russian cue fixes the meaning.",
+    "The missing 是: subject 我妈妈, 你爸爸, 我朋友 or the like + a profession (我妈妈医生). A pronoun or a name straight before a profession also reads as a phrase (我学生 «мой студент», 安娜医生 «доктор Анна»): use it only in pick_sentence, where the Russian cue fixes the meaning. Never before a word of praise that works as a predicate in speech (高手, 天才: 你朋友高手 is said).",
     "Safe sets, two and no more: the missing 是 with 在 before a profession (我妈妈是医生 / 我妈妈医生 / 我妈妈在医生); 有 with 在 before a parent (他是我爸爸 / 他有我爸爸 / 他在我爸爸). The missing 是 and 有 never meet in one exercise: where one is safe the other is not.",
     "A gap of one character has the key 是 every time and cannot offer the missing 是: at most five of them, with 有 and 在. In the other gaps the gap holds 是 with its neighbour: 我妈妈___。 with 是医生 / 医生 / 在医生; ___我爸爸。 with 他是 / 他有 / 他在. At most 12 exercises of one kind. 有 and 在 belong to later themes, so the explanation says what they mean.",
     "她叫医生 means «она вызывает врача»: 叫 is never an option."
@@ -166,13 +166,14 @@
    },
    "cautions": [
     "Words: those of zh-a0-shi and 茶, 咖啡, 水, 苹果, 书, 手机, 电脑, 医院, 学校, 猫, 狗, at most one glossed noun. No 不, no 吗, no measure word, no 这个 + noun.",
-    "它 is a wrong option only for a PERSON introduced or pointed at for the first time (它是王老师). Never with a thing or an animal, never with «my friend» (它是我朋友 is right of a dog).",
-    "哪 is a wrong option only in a lone statement that ends with a full stop (哪是医院。). Never beside a second half: 这是茶，哪是咖啡 and 哪是医院，这是学校 are rhetorical («какой же это кофе», «какая же это больница»). Never before a question mark (哪是医院？ asks which one is the hospital).",
+    "它 is a wrong option only for a PERSON introduced or pointed at for the first time (它是王老师). Never with a thing or an animal, never with «my friend» (它是我朋友 is right of a dog). The noun after it can be nothing but a person: a name with a title, 经理, 病人, 我同学. Never 队友, 高手 or 新手, which a bot or an animal hero of a game can be.",
+    "哪 is a wrong option only in a lone statement that ends with a full stop (哪是医院。). Never beside a second half: 这是茶，哪是咖啡 and 哪是医院，这是学校 are rhetorical («какой же это кофе», «какая же это больница»). Never before a question mark (哪是医院？ asks which one is the hospital). Never in pick_reply or after another person's remark: there 哪是李明 is heard as the question «который?», whatever the stop.",
     "The missing 是 only with a thing and in one lone statement (这苹果。), not with a person and not in a pair of halves. 这苹果 is also the phrase «это яблоко, которое здесь»: never as a reply to anything, and best in pick_sentence, where the Russian cue asks for a whole sentence.",
     "Safe sets: 这们是 with the missing 是 before several things (这是苹果 / 这们是苹果 / 这苹果); 哪 with the missing 是 before a place (那是医院 / 哪是医院 / 那医院); 它 with 哪 or 那们 before a person or people (那是王老师 / 它是王老师 / 哪是王老师; 那是学生 «то студенты» / 那们是学生 / 它是学生). Never 它 together with the missing 是.",
     "Never offer 这 for 那 or 那 for 这 as a wrong option: the notes hold no such mistake, and either can be right.",
     "有 and 在 are not options here: 这有茶 and 那在医院 are right sentences.",
-    "们 is taught in zh-a0-men-nin and 哪 later still: the explanation says what each means (们 makes «мы» of «я»; 哪 is «который»)."
+    "们 is taught in zh-a0-men-nin and 哪 later still: the explanation says what each means (们 makes «мы» of «я»; 哪 is «который»).",
+    "那 in a cue or a translation is «вон там» or «то», as the card has it, never «это»."
    ]
   },
   {
@@ -264,7 +265,8 @@
     "没有 is a wrong option only where having makes no sense: before 我 / 你 + a parent or another person of the family (他没有我爸爸). Not before a profession, a friend or a thing, not after 这 or 那, and not before a teacher's name (他没有王老师 can mean that he does not have this teacher). Never in a scene with a phone, a messenger or a list of friends in a game (he does not have him among his contacts).",
     "是不 and 没是 are wrong before any noun: 这是不茶, 她没是医生. 不 with no 是 is wrong before any noun after a person (我不学生), but do not build it on 这 or 那: 这不茶吗 is said.",
     "不 is written as it is spoken: 不是 bú shì; the wrong option 是不我爸爸 is shì bù wǒ bàba; before a fourth tone 不 is bú there too (是不是 is a question form: never an option).",
-    "When the gap holds only the negative, the key is always 不是: about five of those. In other gaps it holds the noun too (他___。 with 不是医生 / 不医生 / 是不医生), and the rest are whole sentences. 没 and 没有 are later words: the explanation says what they mean."
+    "When the gap holds only the negative, the key is always 不是: about five of those. In other gaps it holds the noun too (他___。 with 不是医生 / 不医生 / 是不医生), and the rest are whole sentences. 没 and 没有 are later words: the explanation says what they mean.",
+    "那 in a cue or a translation is «вон там», as the card of zh-a0-zhe-na has it, never «это»; a cue never opens two halves with «То…, то…»."
    ]
   },
   {
@@ -273,14 +275,15 @@
    "order": 4,
    "prerequisites": [
     "zh-a0-shi",
-    "zh-a0-zhe-na"
+    "zh-a0-zhe-na",
+    "zh-a0-bu-shi"
    ],
    "type": "grammar",
    "title_ru": "Вопрос с 吗: ты студент?",
    "title_en": "Questions with 吗: are you a student?",
    "risk": "medium",
    "rule_card": {
-    "summary": "Вопрос, на который отвечают «да» или «нет», — это обычное предложение плюс 吗 (ma) в самом конце. Порядок слов не меняется, ничего переставлять не надо.",
+    "summary": "Вопрос, на который отвечают «да» или «нет», — это обычное предложение плюс частица 吗 (ma) в самом конце. Порядок слов не меняется, ничего переставлять не надо.",
     "pattern": "предложение + 吗？",
     "examples": [
      "你是学生*吗*？ Nǐ shì xuésheng *ma*? — Ты студент?",
@@ -321,6 +324,28 @@
       "wrong": "是你中国人吗？",
       "right": "你是中国人吗？",
       "from_russian": null
+     },
+     {
+      "tag": "zh-bu-after-shi",
+      "family": "word-order",
+      "owner": "zh-a0-bu-shi",
+      "slot": "negative",
+      "what_ru": "Ставит 不 после 是 в вопросе с 吗.",
+      "what_en": "Puts 不 after 是 in a question with 吗.",
+      "wrong": "你是不学生吗？",
+      "right": "你不是学生吗？",
+      "from_russian": "Русское «не» стоит вплотную к «студент», и 不 ставят туда же, после 是."
+     },
+     {
+      "tag": "zh-mei-shi",
+      "family": "negation",
+      "owner": "zh-a0-bu-shi",
+      "slot": "negative",
+      "what_ru": "Отрицает 是 словом 没 в вопросе с 吗.",
+      "what_en": "Negates 是 with 没 in a question with 吗.",
+      "wrong": "你没是学生吗？",
+      "right": "你不是学生吗？",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -342,8 +367,9 @@
     "是 at the front is a wrong option only (1) before a pronoun + 中国人 (是你中国人吗?), or (2) before a pronoun + 你 / 我 + a person (她是你妈妈吗? / 是她你妈妈吗?). Never before a pronoun + a bare profession (是你学生吗? is right), a name + a profession (是王丽医生吗? is «это доктор Ван Ли?»), a pronoun + a name with a title (是你王老师吗?), or 这 / 那 + a thing (是这茶吗? is right).",
     "吗 after the verb and 吗 at the front are wrong with any noun and may stand together everywhere: 她是医生吗? / 她是吗医生? / 吗她是医生? Prefer people to things: in the dialect of Tianjin 吗 (má) is «что, какой», and 这是吗茶？ is there «что это за чай?».",
     "Never offer a question without 是: with a question intonation it is heard in speech.",
-    "A gap needs two wrong options, so it holds the whole question, after a greeting, a name or a statement: 你好！___？ with 你是学生吗 / 你是吗学生 / 吗你是学生 (8 characters at most). A gap with only the end or only the beginning of the question leaves one wrong option. Do not test 吗 as the only word that fits a gap at the end.",
-    "是 at the front stands in at least four exercises (it is the only contrast of the theme): 你, 他, 她 + 中国人 with different surroundings first of all; type (2) only in pick_sentence, where the Russian cue fixes the meaning."
+    "A gap needs two wrong options, so it holds the whole question, after a name or a statement: 我是安娜。___？ with 你是学生吗 / 你是吗学生 / 吗你是学生 (8 characters at most). A gap with only the end or only the beginning of the question leaves one wrong option. 你好 is a word of zh-a0-greetings: only with a gloss. Do not test 吗 as the only word that fits a gap at the end.",
+    "是 at the front stands in at least four exercises (it is the only contrast of the theme): 你, 他, 她 + 中国人 with different surroundings first of all; type (2) only in pick_sentence, where the Russian cue fixes the meaning.",
+    "Slot negative: four exercises ask a negative question, where every option ends in 吗: 你不是学生吗？ / 你是不学生吗？ / 你没是学生吗？, with the cue or the translation «Разве ты не студент?». Never 不 with no 是 there (这不茶吗 is said). They are what keeps «the only option that ends in 吗» from being the answer every time."
    ]
   },
   {
@@ -423,6 +449,26 @@
       "wrong": "您们是王老师吗？",
       "right": "您是王老师吗？",
       "from_russian": "Вежливое «вы» и с одним человеком требует множественного числа: «вы знаете», «вы были»."
+     },
+     {
+      "tag": "zh-bu-after-shi",
+      "family": "word-order",
+      "owner": "zh-a0-bu-shi",
+      "what_ru": "Ставит 不 после 是.",
+      "what_en": "Puts 不 after 是.",
+      "wrong": "他们是不医生。",
+      "right": "他们不是医生。",
+      "from_russian": "Русское «не» стоит вплотную к «врачи», и 不 ставят туда же, после 是."
+     },
+     {
+      "tag": "zh-ma-after-verb",
+      "family": "particles",
+      "owner": "zh-a0-ma",
+      "what_ru": "Ставит 吗 сразу после 是, а не в конце.",
+      "what_en": "Puts 吗 right after 是 and not at the end.",
+      "wrong": "安娜、王丽，你们是吗学生？",
+      "right": "安娜、王丽，你们是学生吗？",
+      "from_russian": "Частица «ли» стоит внутри вопроса: «Студенты ли вы?»"
      }
     ],
     "contrast": [
@@ -448,10 +494,11 @@
     "Words: those of the themes before, and 同学, 中国人. No 和, no numbers, no 都.",
     "们 on the noun is a wrong option only on a bare profession or role (学生们, 医生们, 老师们), never after 我 or 你 (我朋友们), never in an address.",
     "The pronoun without 们: the sentence itself must show several people, best by two names called at the start and joined by 、 (安娜、王丽，你是学生吗？; a comma in the reading). It is plainest with 同学, which needs two (你是同学吗). 我是学生 and 他是医生 alone are right sentences.",
-    "Main slot, safe sets: a question to two people called by name, 你们是同学吗 / 你是同学吗 / 你们是同学们吗; a negative statement with 我们, 你们 or 他们, 他们不是医生 / 他们不医生 / 他们不是医生们. The pronoun without 们 and 不 without 是 do not meet. Never a missing 是 (他们医生 is «их врач», 他们中国人 is said).",
-    "Slot polite: the name of ONE person must stand after 是 (您是王老师吗？ 您是李医生吗？ 您是安娜吗？). 您是医生吗? does not show how many are asked, so 你们 is right there; 王老师，你们好！ is right too (to him and those with him). Never offer 你 as wrong.",
+    "Main slot, safe sets: a question to two people called by name, 你们是同学吗 / 你是同学吗 / 你们是同学们吗; a negative statement with 我们, 你们 or 他们, 他们不是医生 / 他们不医生 / 他们不是医生们. The pronoun without 们 and 不 without 是 do not meet. Never a missing 是 (他们医生 is «их врач», 他们中国人 is said). A wrong option as long as the key: 不 after 是 in a negative statement (他们不是医生 / 他们是不医生 / 他们不是医生们) and 吗 after 是 in a question (你们是同学吗 / 你是同学吗 / 你们是吗同学). Use them in about eight sets, so that the key is not the middle option by length every time; every set still holds the pronoun without 们 or 们 on the noun.",
+    "Slot polite: the name of ONE person must stand after 是 (您是王老师吗？ 您是李医生吗？ 您是安娜吗？). 您是医生吗? does not show how many are asked, so 你们 is right there; 王老师，你们好！ is right too (to him and those with him). Never offer 你 as wrong. In the kinds whose options are whole sentences, or in a contrast gap beside 你们, 您是吗王老师？ may stand as a wrong option as long as the key.",
     "About 16 to 18 exercises on the main slot, 6 to 8 on the slot polite. In a gap the options hold what differs: 安娜、王丽，___？ with 你们是学生吗 / 你是学生吗 / 你们是学生们吗.",
-    "他 and 她 are never opposed: they sound the same (tā) and the notes hold no such mistake. Write 她 of a woman, 她们 of women only, 他们 of a mixed group."
+    "他 and 她 are never opposed: they sound the same (tā) and the notes hold no such mistake. Write 她 of a woman, 她们 of women only, 他们 of a mixed group.",
+    "Two people introduced one after another (这是安娜，这是李明。) do not show the number: 他是同学 can be said of the last. Call both by name, ask with 你们, or put 他们 / 她们 in the first sentence."
    ]
   },
   {
@@ -555,10 +602,11 @@
     "After 谢谢 the wrong options are 请 and 很好; after 对不起 they are 不客气 and 很好. Do not put 请 as a reply to 对不起: to someone who wants to pass it is right («проходите»). Never offer 没关系 after 谢谢.",
     "The remark is 谢谢 or 对不起, alone or with a name, a greeting or a goodbye: not thanks for a compliment, not an apology for giving trouble, not one in which 很好 could judge something. With 请 as a wrong option the thanks must be for something already done, best beside a goodbye (谢谢！再见！), never an answer to an offer: a host may say 请！ then.",
     "请 last is a wrong option only after 坐, 进, 喝茶, 喝咖啡 (坐请, 进请, 喝茶请), never after a place or a person.",
-    "Slot please: both mistakes stand in one reply that apologises and offers: 对不起！请坐！ / 对不起！坐请！ / 对不起请！请坐！ (also 请进, 请喝茶), in one gap or as a whole reply. Write 对不起请 with a stop after 请, or it reads as 请 of the next phrase. Not in a question (对不起，您是王老师吗？): 请 at its end is no mistake of these notes. Five to seven exercises.",
+    "Slot please: both mistakes stand in one reply that apologises and offers: 对不起！请坐！ / 对不起！坐请！ / 对不起请！请坐！ (also 请进, 请喝茶), in one gap or as a whole reply. Write 对不起请 with a stop after 请, or it reads as 请 of the next phrase. Not in a question (对不起，您是王老师吗？): 请 at its end is no mistake of these notes. Five to seven exercises. The remark or the scene must show why one apologises (a wrong person, a wrong drink, someone kept waiting).",
     "Vary the situations (a patient and a doctor, a guest, a chat, a match, a first day at work), not the phrases.",
     "No sentence and no right answer may repeat another of the theme word for word: 谢谢！, 对不起！, 不客气！ and 没关系！ alone can each be a whole text only once. Add a name, a greeting, a goodbye or an offer (不客气，安娜！ / 没关系，王老师！ / 没关系，请坐！).",
-    "In pick_meaning a wrong option is the meaning of the wrong phrase: 没关系！ is «Ничего страшного!», not «Пожалуйста!» (不客气) and not «Очень хорошо!» (很好)."
+    "In pick_meaning a wrong option is the meaning of the wrong phrase: 没关系！ is «Ничего страшного!», not «Пожалуйста!» (不客气) and not «Очень хорошо!» (很好).",
+    "In the main slot the Chinese replies give the key away (没关系 is right whenever it stands, 请 and 很好 never): make about half of the main slot pick_meaning, where «Ничего страшного» and «Не за что» are each right and wrong in turn."
    ]
   },
   {
@@ -614,6 +662,16 @@
       "wrong": "认识你高兴！",
       "right": "认识你很高兴！",
       "from_russian": "В «Рад познакомиться» нет слова на месте 很, а само 很 понимают как «очень»."
+     },
+     {
+      "tag": "zh-hen-first",
+      "family": "word-order",
+      "owner": "zh-a0-hen",
+      "what_ru": "Ставит 很 в самое начало, перед тем, о ком речь.",
+      "what_en": "Puts 很 at the very start, before the subject.",
+      "wrong": "A: 你们好吗？ B: 很我们累。",
+      "right": "A: 你们好吗？ B: 我们很累。",
+      "from_russian": "По-русски «очень» может открывать фразу: «Очень мы устали», «Очень я рад»."
      }
     ],
     "contrast": [
@@ -637,7 +695,8 @@
     "The missing 很 is a wrong option ONLY in the greeting on meeting: 认识你高兴, 认识您高兴, 认识你们高兴. Everywhere else a bare adjective can be defended. Three exercises, no more, always with 很 last: 认识你很高兴 / 认识你高兴 / 认识你高兴很. Not with 是 there (认识你是… can go on as «познакомиться с тобой — это…») and never written with a comma (认识你，高兴！ is said).",
     "是 before an adjective is right whenever there is something to insist on or to concede, so what stands before it must leave nothing: the question 你好吗 (also 你妈妈好吗, 他们好吗), a greeting (王老师，您好！今天很热。), an introduction (这是我朋友安娜。她很漂亮。) or thanks (谢谢！茶很好。). Never in a lone sentence with nothing before it, never as an answer to any other yes/no question (你忙吗？ 我是忙。 concedes «да, занят» and is right), never after a doubt or a remark about the same thing. Never offer 是很.",
     "很 last is wrong with every adjective and is the safe option of the theme; write it with no 得.",
-    "Safe set for most exercises: 很忙 / 是忙 / 忙很 in one gap after the subject, with one of those openings before it. Vary the subject, the adjective and the opening, since the options keep one shape."
+    "Safe set for most exercises: 很忙 / 是忙 / 忙很 in one gap after the subject, with one of those openings before it. Vary the subject, the adjective and the opening, since the options keep one shape.",
+    "很 first is a wrong option only with the subject after it in the same option (很我累, 很他们忙), in a gap that holds the subject or in a whole sentence; never with a comma and never with the subject dropped (很累 is right). Use it in six or more exercises, so that an option that begins with 很 is not right every time."
    ]
   },
   {
@@ -738,7 +797,7 @@
     "Words: those of the themes before, and 喝, 吃, 看, 学习, 爱, 认识, 买, 玩, 吃饭, 看书, 汉语, 水, 米饭, 游戏 (gloss it), 电影. No time, no place, no 不 before a verb, no 想, 喜欢, 去.",
     "The object between subject and verb: a wrong option only when the object is a PERSON (我你爱) and only in pick_sentence, where the Russian cue says who does it to whom: 我安娜认识 and 她我认识 are right sentences with another meaning («меня Анна знает», «её я знаю»). Safest with 我 + 你.",
     "The verb first: never with 我, 你 or 他 straight before a thing one can own (喝我茶 is «пить мой чай», 看他书 «читать его книгу»). Safe with 学习 + 汉语 and with a person after the verb (认识我安娜). Never put the object first as well.",
-    "是 before a verb: only in a first plain statement about oneself or another person, straight after a greeting or an introduction (你好！我是学习汉语。 / 这是安娜。她是学习汉语。), and with nothing after it that could be 的. Never in a lone sentence, never as an answer to a question or a doubt, never when ordering food or drink, never with 爱.",
+    "是 before a verb: only in a first plain statement about oneself or another person, straight after a greeting or an introduction (你好！我是学习汉语。 / 这是安娜。她是学习汉语。), and with nothing after it that could be 的. Never in a lone sentence, never as an answer to a question or a doubt, never when ordering food or drink, never with 爱. Never after the other person has said what he studies or does: there 我是学习汉语 is a contrast and right.",
     "Safe sets: after a greeting or an introduction, verb first with 是 (他学习汉语 / 学习他汉语 / 他是学习汉语); in pick_sentence, object in the middle with verb first (我爱你 / 我你爱 / 爱我你); in a question 你喝茶吗 / 你喝吗茶 / 吗你喝茶. The object in the middle and 是 do not meet.",
     "看 and 吃 without 书 and 饭 are never a wrong option: the chunks are taught by the card and stand in right sentences only."
    ]
@@ -767,7 +826,7 @@
     "trap": "После 我不是学生 «не» кажется равным 不是, и на вопрос «ты пьёшь кофе?» отвечают 我不是喝咖啡. 不是 нужно перед существительным, а перед действием только 不."
    },
    "notes": {
-    "tests": "Making a sentence with a verb or an adjective negative with 不 straight before it, for what is not so or is not done as a rule: not 不是, not 没, not after the verb.",
+    "tests": "Making a sentence with a verb or an adjective negative with 不 straight before it, for what is not so or is not done as a rule: not 不是, not 没, not after the verb. A few exercises put a noun after the negative, where 不是 stays right.",
     "mistakes": [
      {
       "tag": "zh-bushi-for-bu",
@@ -808,6 +867,28 @@
       "wrong": "A: 学校远吗？ B: 学校没远。",
       "right": "A: 学校远吗？ B: 学校不远。",
       "from_russian": null
+     },
+     {
+      "tag": "zh-bu-without-shi",
+      "family": "be",
+      "owner": "zh-a0-bu-shi",
+      "slot": "noun",
+      "what_ru": "Ставит одно 不 перед существительным, где нужно 不是.",
+      "what_en": "Puts 不 alone before a noun, where 不是 is needed.",
+      "wrong": "A: 他是医生吗？ B: 他不医生。",
+      "right": "A: 他是医生吗？ B: 他不是医生。",
+      "from_russian": "По-русски «не» стоит прямо перед тем, что отрицают, глагола нет: «Он не врач»."
+     },
+     {
+      "tag": "zh-bu-after-shi",
+      "family": "word-order",
+      "owner": "zh-a0-bu-shi",
+      "slot": "noun",
+      "what_ru": "Ставит 不 после 是.",
+      "what_en": "Puts 不 after 是.",
+      "wrong": "A: 他是医生吗？ B: 他是不医生。",
+      "right": "A: 他是医生吗？ B: 他不是医生。",
+      "from_russian": "Русское «не» стоит вплотную к «врач», и 不 ставят туда же, после 是."
      }
     ],
     "contrast": [
@@ -838,7 +919,8 @@
     "不是 before a verb or an adjective only in a plain answer to a 吗 question, never after someone's wrong guess or remark, and with nothing after it that corrects (我不是喝咖啡，是喝茶 is right).",
     "不 after the word only with a verb that has an object after it (认识不他, 喝不咖啡). Never after an adjective or at the end of the sentence (学校远不？ is a real question).",
     "Safe sets: 我不认识他 / 我不是认识他 / 我认识不他 / 我没认识他 (any two); 我不喝咖啡 / 我不是喝咖啡 / 我喝不咖啡; 学校不远 / 学校不是远 / 学校没远. The two mistakes with 没 never meet in one exercise.",
-    "Write the reading as spoken: bù hē, bù máng, bù yuǎn, but bú rènshi, bú ài, bú guì, bú dà, and bù nán, bù xiǎo."
+    "Write the reading as spoken: bù hē, bù máng, bù yuǎn, but bú rènshi, bú ài, bú guì, bú dà, and bù nán, bù xiǎo.",
+    "Slot noun: in four exercises a noun follows the negative and 不是 is the key (他不是医生 / 他不医生 / 他是不医生), after a person only and never on 这 or 那 (这不茶吗 is said). They are what keeps «不 first and no 是» from being the answer every time: the learner has to see whether a noun or an action follows."
    ]
   },
   {
@@ -855,7 +937,7 @@
    "title_en": "什么 and 谁: the question word stays in its place",
    "risk": "medium",
    "rule_card": {
-    "summary": "什么 (shénme) «что, какой» и 谁 (shéi) «кто» стоят там же, где стоял бы ответ: 你喝茶 → 你喝什么？ В начало их не переносят, и 吗 в таком вопросе не нужно.",
+    "summary": "什么 (shénme) «что, какой» и 谁 (shéi) «кто» стоят там же, где стоял бы ответ: 你喝茶 → 你喝什么？, 安娜喝茶 → 谁喝茶？ Переставлять их в начало не надо, и 吗 в таком вопросе не нужно.",
     "pattern": "你喝茶。 → 你喝什么？",
     "examples": [
      "你喝*什么*？ Nǐ hē *shénme*? — Что ты пьёшь?",
@@ -944,7 +1026,7 @@
     ]
    },
    "cautions": [
-    "Words: those of the themes before. 什么 and 谁 only as the object or before a noun (什么书, 什么茶, 什么电影); as the subject only in a right sentence. 谁 is always read shéi here (shuí is equal and never an option).",
+    "Words: those of the themes before. 什么 and 谁 only as the object or before a noun (什么书, 什么茶, 什么电影); as the subject only in a right sentence. 谁 is always read shéi here (shuí is equal and never an option). Let one or two remarks show 谁 as the subject, as the card does (谁喝茶？ 我喝茶。).",
     "The extra 吗 is a wrong option only after 是 (这是什么吗, 他是谁吗, 王老师是谁吗), never after another verb (你喝什么吗? is right with another meaning), never with 什么 + noun and never after 你知道.",
     "The question word first: only a bare 什么 or 谁 before 你, 他, 她 or a name + a verb other than 是 (什么你喝, 谁你认识). Never 什么 + noun first (什么书你看), never before 这是, 那是 or 他是 (谁呀他是？ is said), never 谁是 + a name.",
     "什么 between subject and verb: 你什么喝, 你什么书看. Never with 都 or 也 after it. 谁 there only in pick_sentence, where the Russian cue fixes who knows whom.",

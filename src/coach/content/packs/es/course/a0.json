@@ -77,6 +77,28 @@
       "wrong": "Vosotros son amigos.",
       "right": "Vosotros sois amigos.",
       "from_russian": null
+     },
+     {
+      "tag": "es-eres-for-es",
+      "family": "agreement",
+      "owner": "es-a0-ser",
+      "slot": "main",
+      "what_ru": "Берёт eres, форму для «ты», там, где нужна es.",
+      "what_en": "Takes eres, the form for tú, where él or ella needs es.",
+      "wrong": "Él eres médico.",
+      "right": "Él es médico.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-sois-for-son",
+      "family": "agreement",
+      "owner": "es-a0-ser",
+      "slot": "plural",
+      "what_ru": "Берёт sois, форму для «вы», там, где нужна son.",
+      "what_en": "Takes sois, the form for vosotros, where ellos or ellas need son.",
+      "wrong": "Ellos sois amigos.",
+      "right": "Ellos son amigos.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -110,7 +132,8 @@
     "Never offer the dropped verb in a short reply or after a contrast: ¿Y tú? Yo, estudiante. Luis es médico y yo, estudiante. Both are right. Nor in a question: ¿Tú, estudiante? is a right question of surprise.",
     "Never offer a missing ¿ as a mistake: chats drop it. Never offer estoy, está: estar is not taught yet.",
     "Only people, with a noun after ser: name, job, relation. No negation, no adjective, no origin.",
-    "After a plural subject the noun is already given in its plural (amigos, estudiantes, médicos) and is never what is tested: the plural is es-a0-plural."
+    "After a plural subject the noun is already given in its plural (amigos, estudiantes, médicos) and is never what is tested: the plural is es-a0-plural.",
+    "Eres for es and sois for son: only after the pronoun él, ella, ellos or ellas. After a name both can be right as an address with the comma dropped (Luis, eres médico. Ana y Luis, sois amigos.). They let es and son be the key of a gap: Él ___ médico with es / eres / ser; Ellos ___ amigos with son / sois / es. At least three gaps of each, so that es is not a wrong option every time it stands."
    ]
   },
   {
@@ -123,7 +146,7 @@
    "title_en": "Greetings: buenos días, buenas tardes, hasta luego",
    "risk": "low",
    "rule_card": {
-    "summary": "Приветствие зависит от времени дня: утром buenos días, после обеда buenas tardes, поздно вечером и ночью buenas noches. Фразы готовые, слова в них не меняются.",
+    "summary": "Приветствие зависит от времени дня: утром buenos días, после обеда buenas tardes, вечером, когда стемнело, и ночью buenas noches. Фразы готовые, слова в них не меняются.",
     "pattern": null,
     "examples": [
      "*Buenos días*, Marta. — Доброе утро, Марта.",
@@ -201,6 +224,17 @@
       "wrong": "(23:00) Hola, buenos noches, Ana.",
       "right": "(23:00) Hola, buenas noches, Ana.",
       "from_russian": null
+     },
+     {
+      "tag": "es-buenas-tardes-in-morning",
+      "family": "word-choice",
+      "owner": "es-a0-greetings",
+      "slot": "morning",
+      "what_ru": "Здоровается buenas tardes утром, до полудня.",
+      "what_en": "Says buenas tardes in the morning, before noon.",
+      "wrong": "(10:00) Buenas tardes, Luis.",
+      "right": "(10:00) Buenos días, Luis.",
+      "from_russian": "«Добрый день» говорят уже с одиннадцати утра, и buenas tardes считают его переводом."
      }
     ],
     "contrast": [
@@ -228,7 +262,8 @@
     "Give the hour in figures only: telling the time is not taught yet.",
     "Buenas noches greets and says goodbye alike. Never offer a farewell as a wrong greeting: adiós and hasta luego are said in passing.",
     "Farewells (adiós, hasta luego, hasta mañana) may be in a sentence, but do not test one against another.",
-    "Never set buen día, buena tarde, buena noche or a bare buenas as a wrong option. Never offer hola as wrong."
+    "Never set buen día, buena tarde, buena noche or a bare buenas as a wrong option. Never offer hola as wrong.",
+    "Buenas tardes in the morning (8:00 to 11:00) stands beside buenas días or bueno día in at least four exercises: where two well-formed greetings meet in one exercise, the earlier one must be right as often as the later, so that the hour has to be read."
    ]
   },
   {
@@ -309,7 +344,8 @@
     "Never use a noun that is right with both articles, with or without a change of meaning: el cámara (cameraman) / la cámara, el policía / la policía, el guía / la guía, el capital / la capital, el defensa / la defensa, el batería / la batería, el modelo / la modelo.",
     "Leave out nouns that break the signal (día, mano, foto, moto, mapa, problema), nouns that begin with a stressed a (agua, aula, arma) and nouns in -e, -ción, -dad: they are A1. El hotel, el hospital and el doctor are fine.",
     "Use only adjectives with one form for both genders: grande, interesante, importante, excelente.",
-    "Where the Russian gender is the same as the Spanish (la escuela, la lámpara), do not explain the mistake by Russian."
+    "Where the Russian gender is the same as the Spanish (la escuela, la lámpara), do not explain the mistake by Russian.",
+    "In six or seven exercises of the kinds whose options are whole sentences name two things, one of each gender, and offer the two wrong articles and no bare noun (La plaza es grande, y el museo es interesante. / El plaza… / …la museo…): the bare noun must not be a wrong option nearly every time."
    ]
   },
   {
@@ -404,7 +440,8 @@
     "Never use a noun that is right with both articles: cámara, policía, guía, capital, batería. Never a feminine noun that begins with a stressed a (un aula, un arma).",
     "Adjectives only with one form for both genders, always after the noun: grande, interesante, excelente.",
     "Uno only before a masculine noun; uno mesa has two faults at once.",
-    "Nouns as in es-a0-el-la: -o and -a, plus hotel and hospital. Ciudad is on the card and may be used, always with a right una; do not test its gender."
+    "Nouns as in es-a0-el-la: -o and -a, plus hotel and hospital. Ciudad is on the card and may be used, always with a right una; do not test its gender.",
+    "For a masculine noun offer una with the missing article about as often as una with uno (Es un río grande. / Es una río grande. / Es río grande.), in the kinds whose options are whole sentences: where uno stands the key is always un, and that must not name the answer in half of the theme."
    ]
   },
   {
@@ -474,6 +511,17 @@
       "wrong": "¿Eres Ana? No, soy Ana, soy Marta.",
       "right": "¿Eres Ana? No, no soy Ana, soy Marta.",
       "from_russian": "В русском два разных слова, «нет» и «не». В испанском оба no, и второе кажется лишним повтором."
+     },
+     {
+      "tag": "es-needless-second-no",
+      "family": "literal",
+      "owner": "es-a0-no",
+      "slot": "answer",
+      "what_ru": "Говорит no дважды там, где после «нет» идёт сам факт, а не отрицание.",
+      "what_en": "Says no twice where the true fact, and not a denial, follows the first no.",
+      "wrong": "¿Eres Ana? No, no soy Marta.",
+      "right": "¿Eres Ana? No, soy Marta.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -500,7 +548,8 @@
     "es-no-after-verb beside es-single-no (No, soy no Ana, soy Marta): only in the kinds whose options are whole sentences (pick_sentence, pick_reply), or in a contrast exercise. Never the dropped verb there: No, no Ana, Marta can be said.",
     "No before the subject differs from a right sentence only by a comma (No, yo soy médico): give the meaning («Я не врач») and never build it as an answer to a question.",
     "Never use sino or a contrast of two nouns (no yo, sino Ana; es no médico, sino...): there no may stand before another word. Never no fumador, no violento and the like. Personal no médico is right, so no médico stands only after a person and ser; a name (Yo soy no Luis) is the safest.",
-    "The dropped verb never stands in a short reply or after y (Ana es médica, yo no is right)."
+    "The dropped verb never stands in a short reply or after y (Ana es médica, yo no is right).",
+    "The needless second no (No, no soy Marta for «Нет, я Марта») is wrong only by its meaning: only in pick_sentence, where the Russian cue gives it, and never beside es-single-no. Three or four exercises, so that «No, no» is not the right answer every time."
    ]
   },
   {
@@ -618,8 +667,9 @@
     "In a question (¿Cómo te llamas?) the wrong options are ¿Cómo se llamas? and ¿Cómo llamas? The second can mean how someone phones, so give the scene: Hola, soy Ana. ¿Cómo llamas?",
     "Never write Llamo a Ana or put a comma after llamo: I am phoning Ana is right.",
     "Mi and tu stand only inside mi nombre and tu nombre: possessives are taught later.",
-    "Where se llama is right, the wrong options are El médico se llama es Luis and El médico llama Luis, with the Russian meaning shown. Never me or te there: El médico te llama Luis is right.",
-    "A kept yo needs a reason: Hola, yo me llamo Ana. ¿Y tú? Without yo, the wrong options are Me llamo es Ana, Llamo Ana and Mi llamo Ana."
+    "Where se llama is right, the wrong options are El médico se llama es Luis and El médico llama Luis, with the Russian meaning shown. Never me or te there: El médico te llama Luis is right. El médico llama Luis is wrong in itself too: calling a person needs a (llama a Luis).",
+    "A kept yo needs a reason: Hola, yo me llamo Ana. ¿Y tú? Without yo, the wrong options are Me llamo es Ana, Llamo Ana and Mi llamo Ana.",
+    "Llamas + a name can read as a call to that person with the comma dropped (¿Tú también llamas, Ana?): where te llamas is tested with a name after it, let the speaker give his own name first (Soy Ana. ¿Tú también ___ Ana?)."
    ]
   },
   {
@@ -651,7 +701,7 @@
       "tag": "es-singular-article-plural-noun",
       "family": "agreement",
       "owner": "es-a0-plural",
-      "slot": "las-right",
+      "slot": "article",
       "what_ru": "Ставит во множественное число существительное, а артикль оставляет в единственном.",
       "what_en": "Makes the noun plural but leaves the article singular.",
       "wrong": "La mesas son grandes.",
@@ -684,12 +734,23 @@
       "tag": "es-los-for-las",
       "family": "gender",
       "owner": "es-a0-plural",
-      "slot": "las-right",
+      "slot": "article",
       "what_ru": "Ставит los перед словом женского рода.",
       "what_en": "Uses los with a feminine plural noun.",
       "wrong": "Los mesas son grandes.",
       "right": "Las mesas son grandes.",
       "from_russian": "В русском во множественном числе род не виден: «эти столы», «эти книги»."
+     },
+     {
+      "tag": "es-las-for-los",
+      "family": "gender",
+      "owner": "es-a0-plural",
+      "slot": "article",
+      "what_ru": "Ставит las перед словом мужского рода.",
+      "what_en": "Uses las with a masculine plural noun.",
+      "wrong": "Las libros son interesantes.",
+      "right": "Los libros son interesantes.",
+      "from_russian": "«Книга» женского рода, и русский род переносят на libros."
      }
     ],
     "contrast": [
@@ -712,7 +773,8 @@
     "El hoteles beside los hotel or los hotels, and las mesa beside los mesas: only in the kinds whose options are whole sentences (pick_sentence, pick_reply), or in a contrast exercise.",
     "Only -s after a consonant: use native or settled nouns (hotel, hospital, ciudad, profesor, doctor, color, animal). Never recent loans, whose plural in -s is right: chats, robots, blogs, clubs, tickets, bots.",
     "The adjective after son is already given in the plural and is never what is tested: its rule is the next theme. Only grandes, interesantes, importantes and excelentes, which take -s after a vowel just as nouns do; never one that changes by gender.",
-    "Skip words that change spelling or accent (lápiz, luz, estación, joven), nouns in a stressed -í or -ú, words always in the plural (gafas) and days of the week."
+    "Skip words that change spelling or accent (lápiz, luz, estación, joven), nouns in a stressed -í or -ú, words always in the plural (gafas) and days of the week.",
+    "Let los be the key about as often as las: ___ libros son interesantes with Los / Las / El. Las for los is best with a noun whose Russian word is feminine (libros «книги», coches «машины», equipos «команды»)."
    ]
   },
   {
@@ -763,17 +825,6 @@
       "from_russian": null
      },
      {
-      "tag": "es-los-for-las",
-      "family": "gender",
-      "owner": "es-a0-plural",
-      "slot": "one-form",
-      "what_ru": "Ставит los перед словом женского рода.",
-      "what_en": "Uses los with a feminine plural noun.",
-      "wrong": "Los casas son grandes.",
-      "right": "Las casas son grandes.",
-      "from_russian": "В русском во множественном числе род не виден: «эти дома», «эти книги»."
-     },
-     {
       "tag": "es-adj-masc-for-fem",
       "family": "gender",
       "owner": "es-a0-adjectives",
@@ -821,12 +872,23 @@
       "tag": "es-granda",
       "family": "gender",
       "owner": "es-a0-adjectives",
-      "slot": "one-form",
-      "what_ru": "Придумывает родовое окончание там, где форма одна: granda, grandas.",
-      "what_en": "Invents a gender ending for an adjective that has one form: granda, grandas.",
+      "slot": "main",
+      "what_ru": "Придумывает родовое окончание там, где форма одна: granda, grandas, excelento, fácila.",
+      "what_en": "Invents a gender ending for an adjective that has one form: granda, grandas, excelento, fácila.",
       "wrong": "Las casas son grandas.",
       "right": "Las casas son grandes.",
       "from_russian": "«Большой» и «большая» различаются по роду, и такую же пару ищут у grande."
+     },
+     {
+      "tag": "es-adj-fem-plural-for-masc",
+      "family": "gender",
+      "owner": "es-a0-adjectives",
+      "slot": "main",
+      "what_ru": "Ставит женскую форму множественного числа со словом мужского рода.",
+      "what_en": "Uses the feminine plural adjective with a masculine noun.",
+      "wrong": "Los libros son nuevas.",
+      "right": "Los libros son nuevos.",
+      "from_russian": "«Книги» по-русски женского рода, и окончание выбирают по русскому слову."
      }
     ],
     "contrast": [
@@ -848,11 +910,12 @@
    },
    "cautions": [
     "Always write the adjective after the noun, and never offer its place as a mistake.",
-    "Las casas son grandes against grandas and grande (es-adj-singular-for-plural): only in the kinds whose options are whole sentences (pick_sentence, pick_reply), or in a contrast exercise.",
+    "An adjective of one form: Las casas son ___ with grandes / grandas / grande (es-adj-singular-for-plural), in a gap or in a whole sentence. The article is never a wrong option here: los for las is the theme before.",
     "One form for both genders: only grande, interesante, importante, excelente, inteligente, fácil, difícil. Never say that every adjective in a consonant has one form: trabajador and español do change.",
     "When the subject is people, make the gender certain by names (Ana y Marta); a mixed group takes the masculine. Never soy, eres, somos or sois with no name.",
     "Skip colours named after things, joven, buen and gran.",
-    "Let masculine words be right too (un libro nuevo, los libros nuevos), so that the feminine ending does not give the answer away."
+    "Let masculine words be right too (un libro nuevo, los libros nuevos), so that the feminine ending does not give the answer away. In the main slot about half of the keys are masculine: Los libros son ___ with nuevos / nuevas / nuevo.",
+    "A gap holds the adjective and not the noun with it: a set like una ciudad bonita / un ciudad bonita / una ciudad bonito belongs in pick_sentence or pick_reply. At most four gaps of a whole phrase in the theme."
    ]
   },
   {
@@ -946,6 +1009,17 @@
       "wrong": "¿Dónde eres?",
       "right": "¿De dónde eres?",
       "from_russian": "«Откуда» одно слово, и de в нём не слышно."
+     },
+     {
+      "tag": "es-adj-fem-for-masc",
+      "family": "gender",
+      "owner": "es-a0-adjectives",
+      "slot": "nationality",
+      "what_ru": "Ставит женскую форму национальности, говоря о мужчине или о слове мужского рода.",
+      "what_en": "Uses the feminine nationality word of a man or of a masculine noun.",
+      "wrong": "El equipo es rusa.",
+      "right": "El equipo es ruso.",
+      "from_russian": "«Команда» женского рода, и окончание выбирают по русскому слову."
      }
     ],
     "contrast": [
@@ -972,10 +1046,10 @@
     ]
    },
    "cautions": [
-    "Make the gender certain in the nationality slot: a clear man's or woman's name, never Soy ___ alone.",
+    "Make the gender certain in the nationality slot: a clear man's or woman's name, never Soy ___ alone. The feminine form is a wrong option of a man with a clear man's name (Iván es rusa) or of a masculine thing (El equipo es rusa): about half of the nationality keys are masculine.",
     "Yo soy desde Moscú beside Yo soy Moscú or Yo de Moscú: only in the kinds whose options are whole sentences (pick_sentence, pick_reply), or in a contrast exercise.",
     "The dropped verb stands only in a sentence of its own. Ana es de Madrid y yo de Moscú is right, and Ana de Moscú is a right phrase.",
-    "The missing de needs the meaning of origin: Yo soy Madrid can be a slogan, so show the translation or a question about origin.",
+    "The missing de needs the meaning of origin: Yo soy Madrid can be a slogan, so show the translation or a question about origin. With somos the slogan is common (Somos Perú): there the subject is named people (Ana y yo somos ___ Perú).",
     "A nationality is written with a small letter in Spanish: never test it. Skip nationality words with one form in -e or -a (belga, canadiense) when the gender is tested."
    ]
   },
@@ -1059,6 +1133,17 @@
       "wrong": "Ana y Luis son de Moscú. Ellos casa es grande.",
       "right": "Ana y Luis son de Moscú. Su casa es grande.",
       "from_russian": "«Его», «её», «их» служат и местоимениями («вижу их»), и притяжательными словами («их дом»), и особого слова не ищут."
+     },
+     {
+      "tag": "es-nuestra-fem-for-masc",
+      "family": "gender",
+      "owner": "es-a0-possessives",
+      "slot": "main",
+      "what_ru": "Ставит женскую форму nuestra или vuestra со словом мужского рода.",
+      "what_en": "Uses the feminine form of nuestro or vuestro with a masculine noun.",
+      "wrong": "Nuestras libros son interesantes.",
+      "right": "Nuestros libros son interesantes.",
+      "from_russian": "«Книга» женского рода, и русский род переносят на libros."
      }
     ],
     "contrast": [
@@ -1082,9 +1167,10 @@
     "Name the owner in the sentence or the one before it: su is his, her, their and your. Never set su against tu or vuestro.",
     "Use ella or ellos as the wrong pronoun. Él only before a feminine noun: before a masculine one it reads as the article (el libro) with an accent added.",
     "Never offer tú for tu: it is one accent, dropped in chats. Never offer la mi casa: it lives in some regions.",
-    "When mis, tus or nuestros is right, the second wrong option is es for son: Mis amigos es de Madrid. When sus is right (Sus amigos), su amigos and ellos amigos stand together only in the kinds whose options are whole sentences (pick_sentence, pick_reply).",
+    "When mis, tus or nuestros is right, the second wrong option is es for son: Mis amigos es de Madrid. When sus is right (Sus amigos), su amigos and ellos amigos stand together in the kinds whose options are whole sentences (pick_sentence, pick_reply) or in a contrast gap, with the owners named in the sentence before: Ana y Luis son de Moscú. ___ amigos son de Madrid. with Sus / Su / Ellos. Let sus be the key of about two of the gaps that offer su, sus and a pronoun.",
     "Give nuestras or vuestras a group whose gender is certain (amigas, casas), never estudiantes or artistas.",
-    "When nuestra is right (Nuestra casa es grande), the wrong options are nuestro casa and nuestras casa (es-sus-by-owners), only in the kinds whose options are whole sentences (pick_sentence, pick_reply). Mi and tu before one thing are never the tested answer: no mistake of the notes fits there."
+    "When nuestra is right (Nuestra casa es grande), the wrong options are nuestro casa and nuestras casa (es-sus-by-owners), only in the kinds whose options are whole sentences (pick_sentence, pick_reply). Mi and tu before one thing are never the tested answer: no mistake of the notes fits there.",
+    "Let nuestro and nuestros be right about as often as nuestra and nuestras. Nuestros libros takes nuestras libros and nuestro libros in a gap. Nuestro equipo takes nuestra equipo and nuestros equipo (es-sus-by-owners) in the kinds whose options are whole sentences or in a contrast gap."
    ]
   },
   {
