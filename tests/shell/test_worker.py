@@ -324,6 +324,59 @@ async def test_no_reminder_while_paused_after_the_set_or_without_todays_question
     assert (await tick(pool, contents, utc(2026, 12, 7, 16, 40))).reminders == 0
 
 
+@pytest.fixture
+def opened(monkeypatch):
+    """The ids of the learners a tick opened, notebook and all, in order."""
+    ids: list[int] = []
+    real = tick_module.by_id_tx
+
+    def counting(pool, contents, learner_id, now):
+        ids.append(learner_id)
+        return real(pool, contents, learner_id, now)
+
+    monkeypatch.setattr(tick_module, "by_id_tx", counting)
+    return ids
+
+
+NOT_DUE_CASES = [  # local time, next boundary, day's question produced at, tick at
+    (time(21, 40), B1, T0, utc(2026, 12, 7, 16, 39, 59)),  # a second before his instant
+    (time(21, 40), B1, utc(2026, 12, 7, 13, 0), utc(2026, 12, 7, 18, 0)),  # no reminder that day
+    (time(8, 0), utc(2026, 12, 8, 7, 0), utc(2026, 12, 7, 7, 0), utc(2026, 12, 7, 21, 0)),  # his instant is past: night
+]
+
+
+@pytest.mark.parametrize("local, boundary, notified_at, at", NOT_DUE_CASES)
+async def test_a_learner_whose_reminder_is_not_due_is_not_opened(
+    pool, content, contents, opened, local, boundary, notified_at, at
+):
+    # his notebook is large and a tick comes every 20 seconds: the wait for his instant must not read it
+    await make_learner(
+        pool,
+        content,
+        nb=one_answered(content),
+        local_time=local,
+        next_boundary_at=boundary,
+        notified_day=1,
+        notified_at=notified_at,
+    )
+    assert (await tick(pool, contents, at)).reminders == 0
+    assert opened == []
+
+
+@pytest.mark.parametrize("case", ["reminded", "paused", "set finished"])
+async def test_a_learner_is_opened_for_his_reminder_once_a_day(pool, content, contents, opened, case):
+    nb = one_answered(content)
+    nb = {
+        "paused": set_paused(nb, True),
+        "set finished": replace(nb, today=replace(nb.today, served_main=3, answered=3)),
+    }.get(case, nb)
+    lr = await make_learner(pool, content, nb=nb, notified_day=1, notified_at=T0)
+    counts = [(await tick(pool, contents, utc(2026, 12, 7, 16, 40) + k * MIN)).reminders for k in range(3)]
+    assert counts == [int(case == "reminded"), 0, 0]
+    assert opened == [lr.id]  # at his instant, reminded or not, and never again that day
+    assert (await learner_row(pool, lr.id))["reminder_day"] == 1
+
+
 @pytest.mark.parametrize("step", ["greeting", "placement", "time"])
 async def test_one_followup_24_hours_after_he_left_the_start_flow(pool, content, contents, step):
     lr = await make_learner(pool, content, onboarding_step=step, onboarding_at=T0, next_boundary_at=None)

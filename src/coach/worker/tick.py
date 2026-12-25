@@ -8,10 +8,11 @@ queued for (``texts.of``)."""
 import html
 import logging
 from collections import Counter
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass, fields
 from datetime import UTC, datetime, time, timedelta
 from types import ModuleType
+from typing import Any
 from zoneinfo import ZoneInfo
 
 import psycopg
@@ -44,7 +45,7 @@ select id from coach.learner
  order by id
 """
 _REMINDER = """
-select id from coach.learner
+select id, next_boundary_at, zone, notified_at from coach.learner
  where onboarding_step = 'done' and blocked_at is null and not quiet and next_boundary_at > %(now)s
    and notified_day = day and reminder_day < day and notified_at is not null
  order by id
@@ -85,21 +86,35 @@ class TickStats:
 
 
 _Pass = Callable[[LearnerTx, datetime], Awaitable[Counter[str]]]
+_Due = Callable[[Mapping[str, Any], datetime], bool]  # from the row of a pass's select: whether he is opened at all
+
+
+def _always(row: Mapping[str, Any], now: datetime) -> bool:
+    return True
+
+
+def _reminder_due(row: Mapping[str, Any], now: datetime) -> bool:
+    """Whether his reminder's instant has come, by his row alone. He waits for it most of his day, a tick comes every
+    20 seconds, and opening him reads his whole notebook: so he is opened only once it has come."""
+    if row["zone"] is None:
+        return False
+    at = _reminder_at(row["next_boundary_at"], row["zone"], row["notified_at"])
+    return at is not None and at <= now and not _night(now, row["zone"])
 
 
 async def tick(pool: Pool, contents: ContentCache, now: datetime) -> TickStats:
     """One run of the four passes at ``now``; what each queued or changed, counted once his transaction committed."""
     total: Counter[str] = Counter()
-    passes: tuple[tuple[str, _Pass], ...] = (
-        (_FIRST_QUESTION, _first_question),
-        (_REMINDER, _reminder),
-        (_FOLLOWUP, _followup),
-        (_WEEKLY, _weekly_note),
+    passes: tuple[tuple[str, _Pass, _Due], ...] = (
+        (_FIRST_QUESTION, _first_question, _always),
+        (_REMINDER, _reminder, _reminder_due),
+        (_FOLLOWUP, _followup, _always),
+        (_WEEKLY, _weekly_note, _always),
     )
     params = {"now": now, "evening_zones": weekly.evening_zones(now)}
-    for select, handle in passes:
+    for select, handle, due in passes:
         async with pool.connection() as conn:
-            ids = [row["id"] for row in await (await conn.execute(select, params)).fetchall()]
+            ids = [row["id"] for row in await (await conn.execute(select, params)).fetchall() if due(row, now)]
         for learner_id in ids:
             try:
                 async with by_id_tx(pool, contents, learner_id, now) as tx:
@@ -183,7 +198,9 @@ async def _untold_rejection(tx: LearnerTx) -> str | None:
 
 
 async def _reminder(tx: LearnerTx, now: datetime) -> Counter[str]:
-    """One reminder on his day while the planned set is unfinished, at its instant and never at night."""
+    """One reminder on his day while the planned set is unfinished, at its instant and never at night. At that instant
+    his day is marked as looked at, reminded or not (the set done, a pause, a day done in a language he left today, a
+    course that is away), so that no later tick of the day opens him again."""
     counted: Counter[str] = Counter()
     learner, nb = tx.learner, tx.nb
     if (
@@ -195,25 +212,22 @@ async def _reminder(tx: LearnerTx, now: datetime) -> Counter[str]:
         or learner.notified_at is None
         or learner.zone is None
         or nb is None
-        or nb.paused
-        or tx.course_away
         or learner.notified_day != nb.day
         or learner.reminder_day >= nb.day
-        or learner.course_done_day == nb.day  # his day is done, in a language he left today
     ):
-        return counted
-    today = nb.today
-    left = today.main_slots + today.side_slots - today.answered - today.skipped
-    if left <= 0:
         return counted
     at = _reminder_at(learner.next_boundary_at, learner.zone, learner.notified_at)
     if at is None or at > now or _night(now, learner.zone):
         return counted
-    t = texts.of(learner.language_code)
-    question = Button(t.MENU_BUTTON_TODAY, Menu(k="today").pack())  # the menu's button: one tap to the question
-    await _enqueue(tx, "reminder", [Send(Screen(t.REMINDER.format(left=left), ((question,),)))], nb.day, now)
+    today = nb.today
+    left = today.main_slots + today.side_slots - today.answered - today.skipped
+    done_elsewhere = learner.course_done_day == nb.day  # his day is done, in a language he left today
+    if left > 0 and not nb.paused and not tx.course_away and not done_elsewhere:
+        t = texts.of(learner.language_code)
+        question = Button(t.MENU_BUTTON_TODAY, Menu(k="today").pack())  # the menu's button: one tap to the question
+        await _enqueue(tx, "reminder", [Send(Screen(t.REMINDER.format(left=left), ((question,),)))], nb.day, now)
+        counted["reminders"] += 1
     tx.update(reminder_day=nb.day)
-    counted["reminders"] += 1
     return counted
 
 

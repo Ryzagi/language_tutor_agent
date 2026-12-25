@@ -28,16 +28,15 @@ from coach.store.db import open_pool
 
 log = logging.getLogger(__name__)
 
-DRAIN_EVERY_SECONDS = 1.0  # as the web process
+DRAIN_EVERY_SECONDS, DRAIN_IDLE_SECONDS = 1.0, 5.0  # as the web process
 
 
 async def _drain_forever(deps: Deps, bot: Bot) -> None:
-    while True:
-        await asyncio.sleep(DRAIN_EVERY_SECONDS)  # the module value, read on every turn
-        try:
-            await outbox.drain_once(deps.pool, bot, deps.sender, deps.clock())
-        except Exception:
-            log.exception("outbox drain failed")
+    async def step() -> int:
+        return await outbox.drain_once(deps.pool, bot, deps.sender, deps.clock())
+
+    # the module values, read on every turn
+    await outbox.drain_forever(step, lambda: (DRAIN_EVERY_SECONDS, DRAIN_IDLE_SECONDS))
 
 
 async def main(

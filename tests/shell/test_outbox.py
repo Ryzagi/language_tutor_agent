@@ -345,3 +345,25 @@ async def test_closing_a_row_waits_for_his_deletion_holding_nothing_it_needs(poo
             raise psycopg.Rollback(tx)
     await asyncio.wait_for(closing, 10)
     assert await delivered(pool) == ([] if deleted else [(lr.id, T0, {"what": "notice"})])
+
+
+async def test_the_drain_waits_longer_after_a_pass_that_sent_nothing():
+    # the queue is empty most of the day and every pass asks the database: an empty pass is followed by the long wait
+    passes = iter([0, 2, 1, RuntimeError("the database is away"), 0])
+    waits: list[float] = []
+
+    async def step() -> int:
+        got = next(passes)
+        if isinstance(got, Exception):
+            raise got
+        return got
+
+    async def sleep(seconds: float) -> None:
+        waits.append(seconds)
+        if len(waits) == 6:
+            raise asyncio.CancelledError
+
+    with pytest.raises(asyncio.CancelledError):
+        await outbox.drain_forever(step, lambda: (1.0, 5.0), sleep=sleep)
+    # the first pass soon after the start, then by what the pass before it sent; a pass that failed counts as empty
+    assert waits == [1.0, 5.0, 1.0, 1.0, 5.0, 5.0]

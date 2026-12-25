@@ -42,6 +42,7 @@ ALLOWED = ["message", "callback_query", "my_chat_member"]
 @pytest.fixture(autouse=True)
 def no_background_drain(monkeypatch):
     monkeypatch.setattr(web_app, "DRAIN_EVERY_SECONDS", 3600.0)  # the tests call the drain step themselves
+    monkeypatch.setattr(web_app, "DRAIN_IDLE_SECONDS", 3600.0)
 
 
 def settings_for(dsn):

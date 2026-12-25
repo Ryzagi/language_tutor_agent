@@ -45,7 +45,8 @@ from coach.store.server_errors import ROOT, ServerErrors
 
 log = logging.getLogger(__name__)
 
-DRAIN_EVERY_SECONDS = 1.0
+DRAIN_EVERY_SECONDS = 1.0  # between two passes of the outbox while rows go out
+DRAIN_IDLE_SECONDS = 5.0  # after a pass that sent nothing: what the worker queues may wait that long
 SECRET_HEADER = "X-Telegram-Bot-Api-Secret-Token"
 
 # Shutdown, in seconds. Docker kills the process 10 seconds after it asked it to stop. In turn: uvicorn waits for the
@@ -122,12 +123,8 @@ def create_app(
                 return await outbox.drain_once(pool, bot, deps.sender, now())
 
             async def drain_forever() -> None:
-                while True:
-                    await asyncio.sleep(DRAIN_EVERY_SECONDS)  # the module value, read on every turn
-                    try:
-                        await drain_step()
-                    except Exception:
-                        log.exception("outbox drain failed")
+                # the module values, read on every turn
+                await outbox.drain_forever(drain_step, lambda: (DRAIN_EVERY_SECONDS, DRAIN_IDLE_SECONDS))
 
             deps.ask = asking.open_desk(settings, pool, deps.contents, deps.sender, now)
             updates_wait = _updates_wait(asking=deps.ask is not None)

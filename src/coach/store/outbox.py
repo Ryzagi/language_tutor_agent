@@ -5,8 +5,9 @@ its expiry, its learner blocked, or a question answered or expired meanwhile) is
 
 from __future__ import annotations
 
+import asyncio
 import logging
-from collections.abc import Mapping, Sequence
+from collections.abc import Awaitable, Callable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from typing import TYPE_CHECKING, Any
@@ -185,6 +186,27 @@ async def drain_once(pool: Pool, bot: Bot, sender: Sender, now: datetime, limit:
         else:
             await failed(pool, row.id, "blocked")
     return sent
+
+
+async def drain_forever(
+    step: Callable[[], Awaitable[int]],
+    waits: Callable[[], tuple[float, float]],
+    *,
+    sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
+) -> None:
+    """Pass after pass, for ever: ``step`` is one pass and gives the number of rows it sent. ``waits`` gives, read
+    before every pass, the seconds to wait after a pass that sent something and after one that sent nothing: the queue
+    is empty most of the day and every pass asks the database, so the second is the longer. The first pass comes after
+    the short wait; a pass that raised is logged and counts as one that sent nothing."""
+    sent = 1
+    while True:
+        busy, idle = waits()
+        await sleep(busy if sent else idle)
+        try:
+            sent = await step()
+        except Exception:
+            sent = 0
+            log.exception("outbox drain failed")
 
 
 def _must_not_go(row: Mapping[str, Any], now: datetime) -> bool:
