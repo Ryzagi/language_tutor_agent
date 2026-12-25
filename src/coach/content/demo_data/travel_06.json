@@ -1,0 +1,1708 @@
+{
+ "exercises": [
+  {
+   "theme": "b1-indirect-questions",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Excuse me, do you know when ___? We don't want to miss it.",
+   "full": "Excuse me, do you know when the ferry leaves? We don't want to miss it.",
+   "options": [
+    {
+     "text": "does the ferry leave",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "Это порядок прямого вопроса: When does the ferry leave? Внутри предложения does уходит: when the ferry leaves.",
+     "en": "This is the order of a direct question: When does the ferry leave? Inside the sentence does goes away: when the ferry leaves."
+    },
+    {
+     "text": "the ferry leaves",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос стоит внутри предложения, поэтому порядок как в утверждении: сначала the ferry, потом глагол, и у глагола есть -s.",
+     "en": "The question is inside the sentence, so the order is like a statement: first the ferry, then the verb, and the verb has -s."
+    },
+    {
+     "text": "leaves the ferry",
+     "right": false,
+     "tag": "verb-before-noun-subject",
+     "ru": "Это русский порядок: «когда отходит паром». В английском внутри предложения сначала the ferry, потом глагол: when the ferry leaves.",
+     "en": "This is the Russian order, «когда отходит паром». Inside an English sentence the ferry comes first, then the verb: when the ferry leaves."
+    },
+    {
+     "text": "the ferry leave",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "Порядок верный, но does здесь нет, поэтому -s нужно самому глаголу: the ferry leaves.",
+     "en": "The order is right, but there is no does here, so the verb itself needs -s: the ferry leaves."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "ferry — паром"
+  },
+  {
+   "theme": "b1-indirect-questions",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "You look worried. Can I help you?",
+   "full": "Yes, please. Can you tell me where the police station is? I've lost my passport.",
+   "options": [
+    {
+     "text": "Yes, please. Can you tell me where the police station is? I've lost my passport.",
+     "right": true,
+     "tag": null,
+     "ru": "Внутри предложения порядок как в утверждении: where the police station is. А tell ставят прямо перед me.",
+     "en": "Inside the sentence the order is like a statement: where the police station is. And tell takes me straight after it."
+    },
+    {
+     "text": "Yes, please. Can you tell me where is the police station? I've lost my passport.",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "Where is the police station? — это прямой вопрос. Внутри предложения is уходит в конец: where the police station is.",
+     "en": "Where is the police station? is a direct question. Inside the sentence is goes after the place: where the police station is."
+    },
+    {
+     "text": "Yes, please. Can you say me where the police station is? I've lost my passport.",
+     "right": false,
+     "tag": "said-me",
+     "ru": "После say перед человеком нужен to, а tell берёт человека сразу: tell me. «Скажите мне, где…» — это Can you tell me where…",
+     "en": "Say takes to before a person, and tell takes the person straight after it. So the question is Can you tell me where..."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-question-word-to",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "My suitcase didn't arrive, and I didn't know ___. A kind woman showed me the right desk.",
+   "full": "My suitcase didn't arrive, and I didn't know where to go. A kind woman showed me the right desk.",
+   "options": [
+    {
+     "text": "where to went",
+     "right": false,
+     "tag": "past-after-to",
+     "ru": "О прошлом уже говорит didn't know. После to здесь нужна базовая форма, а не прошедшая: where to go.",
+     "en": "Didn't know already shows the past. After to, you need the base form here, not the past form: where to go."
+    },
+    {
+     "text": "where go",
+     "right": false,
+     "tag": "question-word-bare-verb",
+     "ru": "Между where и глаголом потерялось to. По-русски «куда идти» — два слова, а по-английски три: where to go.",
+     "en": "The word to is missing between where and the verb. Russian has two words, «куда идти», but English has three: where to go."
+    },
+    {
+     "text": "where to go",
+     "right": true,
+     "tag": null,
+     "ru": "«Не знать, куда идти» — это where + to + глагол. Рассказ о прошлом, но после to глагол остаётся в базовой форме: where to go.",
+     "en": "Here you need where + to + verb. The story is about the past, but the verb after to stays in its base form: where to go."
+    },
+    {
+     "text": "where should I go",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "Where should I go? — прямой вопрос, внутри предложения так не говорят. Нужно where to go, верно и where I should go.",
+     "en": "Where should I go? is a direct question, and this order is wrong inside the sentence. Say where to go (where I should go is right too)."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-question-word-to",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Did you tell the waiter about your allergy?",
+   "full": "Not yet. I don't know how to explain it in Spanish.",
+   "options": [
+    {
+     "text": "Not yet. I don't know how explain it in Spanish.",
+     "right": false,
+     "tag": "question-word-bare-verb",
+     "ru": "После how потерялось to. Русское «как объяснить» по-английски на слово длиннее: how to explain.",
+     "en": "The word to is missing after how. English needs one more word than Russian «как объяснить»: how to explain."
+    },
+    {
+     "text": "Not yet. I don't know how to explain it in Spanish.",
+     "right": true,
+     "tag": null,
+     "ru": "«Не знаю, как объяснить» — это how + to + глагол: how to explain it.",
+     "en": "After I don't know, you can use how + to + verb: how to explain it."
+    },
+    {
+     "text": "Not yet. I don't know how should I explain it in Spanish.",
+     "right": false,
+     "tag": "direct-question-order",
+     "ru": "How should I explain it? — порядок прямого вопроса. Внутри предложения скажи how to explain it или how I should explain it.",
+     "en": "How should I explain it? has the order of a direct question. Inside the sentence say how to explain it or how I should explain it."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-question-tags",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "This bus doesn't go to the airport, ___? I think I'm on the wrong one.",
+   "full": "This bus doesn't go to the airport, does it? I think I'm on the wrong one.",
+   "options": [
+    {
+     "text": "isn't it",
+     "right": false,
+     "tag": "isnt-it-everywhere",
+     "ru": "Isn't it — не «не так ли?» на все случаи. Хвостик берут из самого предложения, а в нём doesn't: does it?",
+     "en": "In standard English isn't it is not a tag for every sentence. The tag comes from the sentence itself: doesn't go, so does it?"
+    },
+    {
+     "text": "doesn't it",
+     "right": false,
+     "tag": "tag-same-negative",
+     "ru": "В предложении уже есть отрицание doesn't, поэтому в хвостике not не повторяют: does it?",
+     "en": "The sentence already has a negative verb, doesn't go, so the tag does not repeat not: does it?"
+    },
+    {
+     "text": "is it",
+     "right": false,
+     "tag": "tag-wrong-helper",
+     "ru": "Not здесь действительно не нужно, но глагол не тот: в предложении doesn't go, а не isn't. Поэтому does it?",
+     "en": "It is right to have no not here, but the verb is wrong: the sentence has doesn't go, not isn't. So the tag is does it?"
+    },
+    {
+     "text": "does it",
+     "right": true,
+     "tag": null,
+     "ru": "В предложении отрицание doesn't, значит, хвостик без not и с тем же глаголом: does it?",
+     "en": "The sentence is negative (doesn't go), so the tag has no not. It uses the same helping verb: does it?"
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-question-tags",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Here's your key. Your room is on the third floor.",
+   "full": "Thank you. The towels are in the room, aren't they?",
+   "options": [
+    {
+     "text": "Thank you. The towels are in the room, isn't it?",
+     "right": false,
+     "tag": "isnt-it-everywhere",
+     "ru": "Русское «да?» не меняется, а английский хвостик меняется. Здесь the towels are, поэтому aren't they?",
+     "en": "Russian «да?» never changes, but an English tag changes with the sentence. Here we have the towels are, so aren't they?"
+    },
+    {
+     "text": "Thank you. The towels are in the room, don't they?",
+     "right": false,
+     "tag": "tag-wrong-helper",
+     "ru": "Глагола do в предложении нет, там стоит are. Хвостик повторяет его: aren't they?",
+     "en": "The sentence has are, not do. The tag uses the same verb: aren't they?"
+    },
+    {
+     "text": "Thank you. The towels are in the room, aren't they?",
+     "right": true,
+     "tag": null,
+     "ru": "В предложении are без отрицания, поэтому хвостик с not: aren't they? Для towels местоимение — they.",
+     "en": "The sentence has are and is positive, so the tag has not: aren't they? For the towels the pronoun is they."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-negative-questions",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "\"Didn't you go up the tower?\" \"___. The queue was two hours long.\"",
+   "full": "\"Didn't you go up the tower?\" \"No, I didn't. The queue was two hours long.\"",
+   "options": [
+    {
+     "text": "No, I didn't",
+     "right": true,
+     "tag": null,
+     "ru": "На башню ты не поднимаешься из-за очереди, и ответ идёт по фактам: No, I didn't. Глагол тот же, что в вопросе, — did.",
+     "en": "You did not go up because of the queue, and the answer follows the facts: No, I didn't. The helping verb is did, as in the question."
+    },
+    {
+     "text": "Yes, I didn't",
+     "right": false,
+     "tag": "yes-with-negative-verb",
+     "ru": "«Да, не поднимались» по-русски можно, но в ответе на Didn't you…? yes не соединяют с didn't. Раз этого не было: No, I didn't.",
+     "en": "Russian can say «да» and then «не». But in an answer to Didn't you...?, yes does not go with didn't. It did not happen, so No, I didn't."
+    },
+    {
+     "text": "No, I wasn't",
+     "right": false,
+     "tag": "negative-answer-wrong-helper",
+     "ru": "В вопросе стоит did (Didn't you go…?), а не was. Краткий ответ берёт глагол из вопроса: No, I didn't.",
+     "en": "The question has did (Didn't you go...?), not was. The short answer takes its helping verb from the question: No, I didn't."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-negative-questions",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Don't you need a bag for all this?",
+   "full": "Yes, I do. Can I have a big one, please?",
+   "options": [
+    {
+     "text": "Yes, I need. Can I have a big one, please?",
+     "right": false,
+     "tag": "main-verb-short-answer",
+     "ru": "После need нужно сказать, что именно: I need one. А в кратком ответе вместо need ставят do: Yes, I do.",
+     "en": "Need cannot stand here without an object: I need one. In a short answer, use do and not the main verb: Yes, I do."
+    },
+    {
+     "text": "Yes, I am. Can I have a big one, please?",
+     "right": false,
+     "tag": "negative-answer-wrong-helper",
+     "ru": "Am отвечает на вопрос с are: Aren't you…? А здесь вопрос с do: Don't you need…? Поэтому Yes, I do.",
+     "en": "Am answers a question with are: Aren't you...? This question has do: Don't you need...? So the answer is Yes, I do."
+    },
+    {
+     "text": "Yes, I do. Can I have a big one, please?",
+     "right": true,
+     "tag": null,
+     "ru": "Пакет тебе нужен, значит, Yes. В вопросе do (Don't you…?), и краткий ответ его повторяет: Yes, I do.",
+     "en": "You need a bag, so the answer is yes. The question has do (Don't you...?), and the short answer repeats it: Yes, I do."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "\"I haven't made any friends here yet.\" \"___. Let's have lunch together tomorrow!\"",
+   "full": "\"I haven't made any friends here yet.\" \"Neither have I. Let's have lunch together tomorrow!\"",
+   "options": [
+    {
+     "text": "So have I",
+     "right": false,
+     "tag": "so-after-negative",
+     "ru": "So have I подходит после утверждения: I've made a friend. А здесь haven't, поэтому Neither have I.",
+     "en": "So have I agrees with a positive sentence: I've made a friend. Here the sentence has haven't, so say Neither have I."
+    },
+    {
+     "text": "Neither I have",
+     "right": false,
+     "tag": "so-neither-word-order",
+     "ru": "В ответе с neither глагол стоит перед I: Neither have I. Порядок «я тоже» здесь не подходит.",
+     "en": "In this reply the helping verb comes before I, as in a question: Neither have I."
+    },
+    {
+     "text": "Neither have I",
+     "right": true,
+     "tag": null,
+     "ru": "Первая фраза с отрицанием haven't, поэтому «я тоже» — это neither + have + I.",
+     "en": "The first sentence is negative (haven't made), so the reply is neither + the same helping verb + I: Neither have I."
+    },
+    {
+     "text": "Neither haven't I",
+     "right": false,
+     "tag": "neither-with-not",
+     "ru": "Neither уже значит «тоже не», второе отрицание лишнее: Neither have I.",
+     "en": "Neither already has the negative meaning, so not is extra here: Neither have I."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-neither",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Shall I make both curries hot?",
+   "full": "No, just one, please. I don't like spicy food, but my wife does.",
+   "options": [
+    {
+     "text": "No, just one, please. I don't like spicy food, but my wife likes.",
+     "right": false,
+     "tag": "full-verb-for-helper",
+     "ru": "После likes нужно сказать, что именно: likes it. Короче всего заменить всю фразу на does: but my wife does.",
+     "en": "Likes needs an object here: likes it. The short way is one helping verb for the whole phrase: but my wife does."
+    },
+    {
+     "text": "No, just one, please. I don't like spicy food, but my wife does.",
+     "right": true,
+     "tag": null,
+     "ru": "Does заменяет likes spicy food, чтобы не повторять. Для my wife нужна форма с -es: does.",
+     "en": "Does stands for likes spicy food, so you don't repeat it. After my wife, the form is does, not do."
+    },
+    {
+     "text": "No, just one, please. I don't like spicy food, but my wife do.",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "Вспомогательный глагол здесь нужен, но после my wife он с -es: but my wife does.",
+     "en": "A helping verb is right here, but after my wife it needs -es: but my wife does."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "There isn't ___ about visas on this website. Let's call the embassy.",
+   "full": "There isn't much information about visas on this website. Let's call the embassy.",
+   "options": [
+    {
+     "text": "many information",
+     "right": false,
+     "tag": "many-for-much",
+     "ru": "Many ставят перед множественным числом: many websites. Information неисчисляемое, с ним нужно much: much information.",
+     "en": "Many goes before plural nouns: many websites. Information is uncountable, so it goes with much: much information."
+    },
+    {
+     "text": "much information",
+     "right": true,
+     "tag": null,
+     "ru": "Information неисчисляемое: без -s и без an. В этом отрицании с ним подходит much: there isn't much information.",
+     "en": "Information is uncountable: no -s and no an. In this negative sentence it goes with much: there isn't much information."
+    },
+    {
+     "text": "an information",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "Information неисчисляемое, поэтому an перед ним не ставят. Здесь подойдёт much: there isn't much information.",
+     "en": "Information is uncountable, so it does not take an. Here you can say much: there isn't much information."
+    },
+    {
+     "text": "much informations",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "Much здесь верно, но у information нет -s, даже если сведений много: much information.",
+     "en": "Much is right here, but information has no -s, even for a lot of facts: much information."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "embassy — посольство"
+  },
+  {
+   "theme": "b1-uncountable-tricky",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Welcome to Lisbon! How was the flight?",
+   "full": "Good, but my luggage is still in Paris, and all my clothes are in it!",
+   "options": [
+    {
+     "text": "Good, but my luggage is still in Paris, and all my clothes are in it!",
+     "right": true,
+     "tag": null,
+     "ru": "Luggage неисчисляемое, глагол в единственном числе: is. Clothes — слово множественного числа: are.",
+     "en": "Luggage is uncountable, so its verb is singular: is. Clothes is a plural word, so its verb is are."
+    },
+    {
+     "text": "Good, but my luggage are still in Paris, and all my clothes are in it!",
+     "right": false,
+     "tag": "uncountable-plural-verb",
+     "ru": "Даже если чемоданов несколько, luggage — неисчисляемое слово, и глагол с ним в единственном числе: my luggage is.",
+     "en": "You may have three suitcases, but the word luggage is uncountable and takes a singular verb: my luggage is."
+    },
+    {
+     "text": "Good, but my luggage is still in Paris, and all my clothes is in it!",
+     "right": false,
+     "tag": "singular-verb-plural-noun",
+     "ru": "Русское «одежда» в единственном числе, а clothes — во множественном, поэтому глагол are: my clothes are.",
+     "en": "Russian «одежда» is singular, but English clothes is plural, so it needs are: my clothes are."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-no-none",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "I asked four people the way, but ___ them knew this street.",
+   "full": "I asked four people the way, but none of them knew this street.",
+   "options": [
+    {
+     "text": "none of",
+     "right": true,
+     "tag": null,
+     "ru": "None of them — «никто из них». Перед of нужно none, и глагол knew остаётся без отрицания.",
+     "en": "None of them means not one of the four people. Before of, you need none, and the verb knew stays positive."
+    },
+    {
+     "text": "no of",
+     "right": false,
+     "tag": "no-for-none",
+     "ru": "No ставят перед существительным: no people. Здесь дальше идёт of them, поэтому none: none of them.",
+     "en": "No goes before a noun: no people. Here of them comes next, so you need none: none of them."
+    },
+    {
+     "text": "nobody of",
+     "right": false,
+     "tag": "nobody-of-them",
+     "ru": "«Никто» — это nobody, но для «никто из них» перед of them нужно none: none of them.",
+     "en": "Nobody can stand alone here: nobody knew this street. But before of them, you need none: none of them."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-no-none",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Good evening, reception. How can I help you?",
+   "full": "Hi! There is no hairdryer in my bathroom. Could you bring me one?",
+   "options": [
+    {
+     "text": "Hi! There is none hairdryer in my bathroom. Could you bring me one?",
+     "right": false,
+     "tag": "none-before-noun",
+     "ru": "None стоит без существительного: there is none. Здесь дальше идёт hairdryer, поэтому no hairdryer.",
+     "en": "None stands without a noun: there is none. Here the noun hairdryer comes next, so say no hairdryer."
+    },
+    {
+     "text": "Hi! There is no hairdryer in my bathroom. Could you bring me one?",
+     "right": true,
+     "tag": null,
+     "ru": "Hairdryer — исчисляемое в единственном числе, артикля перед ним нет, поэтому нужно no: there is no hairdryer.",
+     "en": "Hairdryer is a singular countable noun with no article, so it needs no: there is no hairdryer."
+    },
+    {
+     "text": "Hi! There is not hairdryer in my bathroom. Could you bring me one?",
+     "right": false,
+     "tag": "not-for-no",
+     "ru": "С исчисляемым в единственном числе одного not мало: нужно no hairdryer или not a hairdryer.",
+     "en": "Hairdryer is singular and countable, so not alone is not enough here: say no hairdryer, or put a after not."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "hairdryer — фен"
+  },
+  {
+   "theme": "b1-friend-of-mine",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Hello, Mrs Lopez? I'm calling about the flat. ___ gave me your number.",
+   "full": "Hello, Mrs Lopez? I'm calling about the flat. A friend of yours gave me your number.",
+   "options": [
+    {
+     "text": "A friend of yours",
+     "right": true,
+     "tag": null,
+     "ru": "«Один ваш друг» — это a friend of yours: a + существительное + of + yours, без апострофа.",
+     "en": "A friend of yours means one of your friends: a + noun + of + yours, with no apostrophe."
+    },
+    {
+     "text": "A your friend",
+     "right": false,
+     "tag": "a-before-my",
+     "ru": "A your friend — это «один ваш друг» слово в слово. Здесь после a нужно существительное, а «ваш» уходит в конец: a friend of yours.",
+     "en": "This copies Russian «один ваш друг» word for word. Here the noun comes after a, and yours goes to the end: a friend of yours."
+    },
+    {
+     "text": "A friend of you",
+     "right": false,
+     "tag": "of-me-for-of-mine",
+     "ru": "После a friend of здесь нужна форма yours, а не you: a friend of yours.",
+     "en": "After a friend of, you need yours here, not you: a friend of yours."
+    },
+    {
+     "text": "A friend of your's",
+     "right": false,
+     "tag": "apostrophe-in-yours",
+     "ru": "Апостроф бывает у имён: Anna's. А yours пишут без него: a friend of yours.",
+     "en": "A name can take an apostrophe: Anna's. But yours is written without one: a friend of yours."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-friend-of-mine",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как спросить: «Во сколько начинается завтрашняя экскурсия?»",
+   "full": "What time does tomorrow's tour start?",
+   "options": [
+    {
+     "text": "What time does tomorrow tour start?",
+     "right": false,
+     "tag": "time-word-without-s",
+     "ru": "Tomorrow само по себе — «завтра». Чтобы вышло «завтрашняя», перед tour нужно 's: tomorrow's tour.",
+     "en": "Tomorrow needs 's here, because it stands before the noun and says which tour: tomorrow's tour."
+    },
+    {
+     "text": "What time does tomorrow's tour start?",
+     "right": true,
+     "tag": null,
+     "ru": "«Завтрашняя» — это tomorrow с 's, и артикль перед ним не нужен: tomorrow's tour.",
+     "en": "Here tomorrow takes 's before the noun tour, with no the in front: tomorrow's tour."
+    },
+    {
+     "text": "What time does the tomorrow's tour start?",
+     "right": false,
+     "tag": "the-before-name-s",
+     "ru": "Tomorrow's уже показывает, какая экскурсия, поэтому the здесь лишнее: tomorrow's tour.",
+     "en": "Tomorrow's already shows which tour it is, so the is extra here: tomorrow's tour."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-articles-names",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "\"Which countries have you visited this year?\" \"I've only been to ___, for work.\"",
+   "full": "\"Which countries have you visited this year?\" \"I've only been to Italy and the UK, for work.\"",
+   "options": [
+    {
+     "text": "the Italy and the UK",
+     "right": false,
+     "tag": "the-before-country",
+     "ru": "The у the UK верно, но перед Italy он лишний: названия стран обычно идут без артикля. Нужно Italy and the UK.",
+     "en": "The is right before UK, but not before Italy: most names of countries have no article. Say Italy and the UK."
+    },
+    {
+     "text": "Italy and UK",
+     "right": false,
+     "tag": "usa-uk-without-the",
+     "ru": "UK — это United Kingdom, а названия с Kingdom идут с the: Italy and the UK.",
+     "en": "UK is short for United Kingdom, and a country name with Kingdom takes the: Italy and the UK."
+    },
+    {
+     "text": "Italy and the UK",
+     "right": true,
+     "tag": null,
+     "ru": "Italy — обычное название страны, без артикля. В the UK есть слово Kingdom, поэтому нужен the.",
+     "en": "Italy is a country name with no article. The UK has the word Kingdom in its full name, so it takes the."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-articles-names",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Where are you staying in London?",
+   "full": "At a small hotel on King Street, five minutes from the Thames.",
+   "options": [
+    {
+     "text": "At a small hotel on King Street, five minutes from the Thames.",
+     "right": true,
+     "tag": null,
+     "ru": "Название этой улицы идёт без артикля: King Street. А перед рекой нужен the: the Thames.",
+     "en": "The name of this street has no article: King Street. A river takes the: the Thames."
+    },
+    {
+     "text": "At a small hotel on the King Street, five minutes from the Thames.",
+     "right": false,
+     "tag": "the-before-country",
+     "ru": "King Street — название улицы, и the перед ним не нужен: on King Street.",
+     "en": "King Street is the name of a street, and it does not take the: on King Street."
+    },
+    {
+     "text": "At a small hotel on King Street, five minutes from Thames.",
+     "right": false,
+     "tag": "river-sea-without-the",
+     "ru": "Темза — река, а названия рек идут с the: the Thames.",
+     "en": "The Thames is a river, and the names of rivers take the: from the Thames."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-all-every-whole",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "We hired a car and drove around ___ island in one day.",
+   "full": "We hired a car and drove around the whole island in one day.",
+   "options": [
+    {
+     "text": "all",
+     "right": false,
+     "tag": "all-for-whole",
+     "ru": "Прямо перед island, исчисляемым в единственном числе, all не подходит. «Весь остров» — the whole island.",
+     "en": "All does not go straight before a singular countable noun like island. For all of one island, say the whole island."
+    },
+    {
+     "text": "the whole",
+     "right": true,
+     "tag": null,
+     "ru": "Остров один, и его можно посчитать. «Весь остров» — the whole island.",
+     "en": "It is one island, a singular countable noun. For all of it, from end to end, say the whole island."
+    },
+    {
+     "text": "whole",
+     "right": false,
+     "tag": "whole-without-the",
+     "ru": "Whole здесь верно, но перед ним потерялось the: the whole island.",
+     "en": "Whole is the right word, but it needs the in front here: the whole island."
+    },
+    {
+     "text": "the all",
+     "right": false,
+     "tag": "the-all-for-the-whole",
+     "ru": "Между the и island нужно слово whole, а не all: the whole island.",
+     "en": "Between the and island, you need whole, not all: the whole island."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-all-every-whole",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "There are four of us. Is the flat big enough?",
+   "full": "Yes, each of the bedrooms has two beds.",
+   "options": [
+    {
+     "text": "Yes, every of the bedrooms has two beds.",
+     "right": false,
+     "tag": "every-of",
+     "ru": "Every ставят прямо перед существительным: every bedroom. А перед of здесь нужно each: each of the bedrooms.",
+     "en": "Every goes before a noun: every bedroom. Before of the bedrooms, you need each: each of the bedrooms."
+    },
+    {
+     "text": "Yes, each of the bedroom has two beds.",
+     "right": false,
+     "tag": "no-plural-s",
+     "ru": "«Каждая из» — это одна из нескольких, поэтому после each of the нужно множественное число: bedrooms.",
+     "en": "The flat has several bedrooms, and each means one from this group. So the noun after of is plural: each of the bedrooms."
+    },
+    {
+     "text": "Yes, each of bedrooms has two beds.",
+     "right": false,
+     "tag": "the-left-out",
+     "ru": "Речь о спальнях именно этой квартиры, поэтому после of нужен the: each of the bedrooms.",
+     "en": "We mean the bedrooms of this flat, so you need the after of: each of the bedrooms."
+    },
+    {
+     "text": "Yes, each of the bedrooms has two beds.",
+     "right": true,
+     "tag": null,
+     "ru": "«В каждой из спален» — each of + the + множественное число: each of the bedrooms.",
+     "en": "For every one in the group, say each of + the + plural noun: each of the bedrooms."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-each-other",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "There's a problem with our booking. We're one family, but our rooms are far ___.",
+   "full": "There's a problem with our booking. We're one family, but our rooms are far from each other.",
+   "options": [
+    {
+     "text": "from each other",
+     "right": true,
+     "tag": null,
+     "ru": "«Далеко друг от друга» — far from each other: предлог стоит перед each other целиком.",
+     "en": "The preposition goes before the whole phrase each other: far from each other."
+    },
+    {
+     "text": "each from other",
+     "right": false,
+     "tag": "preposition-inside-each-other",
+     "ru": "По-русски предлог внутри: «друг от друга». В английском each other не разрывают: from each other.",
+     "en": "Russian puts the preposition inside, «друг от друга». English keeps each other together: from each other."
+    },
+    {
+     "text": "from each others",
+     "right": false,
+     "tag": "each-others",
+     "ru": "В этой фразе у other нет -s, даже если комнат много: from each other.",
+     "en": "Other has no -s in this phrase, even for many rooms: from each other."
+    },
+    {
+     "text": "from themselves",
+     "right": false,
+     "tag": "reflexive-for-each-other",
+     "ru": "From themselves — «от самих себя», а комната не может быть далеко от себя. Одна от другой — from each other.",
+     "en": "A room can't be far from itself. One room is far from another room, so say from each other."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-each-other",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Мы с Аной живём в разных странах, но каждое лето ездим друг к другу в гости»?",
+   "full": "Ana and I live in different countries, but we visit each other every summer.",
+   "options": [
+    {
+     "text": "Ana and I live in different countries, but we visit ourselves every summer.",
+     "right": false,
+     "tag": "reflexive-for-each-other",
+     "ru": "Visit ourselves — «навещаем сами себя». А вы ездите друг к другу: visit each other.",
+     "en": "Visit ourselves means that each of you visits your own self. But you visit Ana and she visits you: visit each other."
+    },
+    {
+     "text": "Ana and I live in different countries, but we visit each others every summer.",
+     "right": false,
+     "tag": "each-others",
+     "ru": "Each other не меняется, -s здесь лишнее: visit each other.",
+     "en": "Each other does not change here, so there is no -s: visit each other."
+    },
+    {
+     "text": "Ana and I live in different countries, but we visit each other every summer.",
+     "right": true,
+     "tag": null,
+     "ru": "Ты ездишь к Ане, а Ана — к тебе. «Друг к другу» — each other, и после visit предлог не нужен.",
+     "en": "You visit Ana, and Ana visits you. For an action that goes both ways, use each other."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-such",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "This is ___ beautiful beach! Let's stay here until the evening.",
+   "full": "This is such a beautiful beach! Let's stay here until the evening.",
+   "options": [
+    {
+     "text": "a such",
+     "right": false,
+     "tag": "a-before-such",
+     "ru": "Слова верные, порядок нет: a стоит после such, а не перед ним: such a beautiful beach.",
+     "en": "The words are right, but the order is wrong: a goes after such, not before it: such a beautiful beach."
+    },
+    {
+     "text": "so",
+     "right": false,
+     "tag": "so-before-noun",
+     "ru": "So подошло бы без существительного: This beach is so beautiful. А здесь дальше идёт beach: such a beautiful beach.",
+     "en": "So is right with no noun after the adjective: This beach is so beautiful. Here the noun beach follows, so say such a beautiful beach."
+    },
+    {
+     "text": "such",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Пляж один, исчисляемое в единственном числе, поэтому после such нужен a: such a beautiful beach.",
+     "en": "Beach is a singular countable noun, so it needs a after such: such a beautiful beach."
+    },
+    {
+     "text": "such a",
+     "right": true,
+     "tag": null,
+     "ru": "Beach — исчисляемое в единственном числе, перед ним прилагательное. Значит, such, а за ним a: such a beautiful beach.",
+     "en": "Before an adjective with a singular countable noun (beautiful beach), use such, and a comes after it: such a beautiful beach."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-so-such",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Did you buy anything at the market?",
+   "full": "No, the bags were so expensive that I just took a photo.",
+   "options": [
+    {
+     "text": "No, the bags were so expensive that I just took a photo.",
+     "right": true,
+     "tag": null,
+     "ru": "После expensive нет существительного, а дальше результат с that. Значит, so: so expensive that.",
+     "en": "There is no noun after expensive, and a result with that follows. So you need so: so expensive that."
+    },
+    {
+     "text": "No, the bags were such expensive that I just took a photo.",
+     "right": false,
+     "tag": "such-before-adjective",
+     "ru": "Such нужно, когда после прилагательного есть существительное: such expensive bags. Здесь его нет: so expensive.",
+     "en": "Such expensive needs a noun after it: such expensive bags. Here there is no noun after the adjective, so say so expensive."
+    },
+    {
+     "text": "No, the bags were too expensive that I just took a photo.",
+     "right": false,
+     "tag": "too-for-so-that",
+     "ru": "Too — «слишком». А здесь «такие дорогие, что…»: перед результатом с that нужно so: so expensive that.",
+     "en": "Too means more than is good. Here a result with that follows, so before expensive you need so: so expensive that."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-noun-noun",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Take some water with you. It's ___ tour, and there are no shops on the way.",
+   "full": "Take some water with you. It's a three-hour tour, and there are no shops on the way.",
+   "options": [
+    {
+     "text": "a three-hours",
+     "right": false,
+     "tag": "plural-describer",
+     "ru": "«Три часа» во множественном, но перед tour число со словом hour — как прилагательное, без -s: a three-hour tour.",
+     "en": "Three hours is plural when it stands alone. But before tour it works like an adjective, with no -s: a three-hour tour."
+    },
+    {
+     "text": "three-hour",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Three относится к hour, а не к tour. Экскурсия одна, поэтому перед всей группой нужен a: a three-hour tour.",
+     "en": "Three goes with hour, not with tour. It is one tour, so the whole phrase needs a in front: a three-hour tour."
+    },
+    {
+     "text": "a three-hour",
+     "right": true,
+     "tag": null,
+     "ru": "Three-hour описывает tour, как прилагательное, поэтому hour без -s. А tour один, нужен a: a three-hour tour.",
+     "en": "Three-hour describes tour like an adjective, so hour has no -s. Tour is singular and countable, so it needs a: a three-hour tour."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-noun-noun",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "You look great! Where are you going?",
+   "full": "I have a job interview at a hotel. It's my first one in English!",
+   "options": [
+    {
+     "text": "I have an interview of the job at a hotel. It's my first one in English!",
+     "right": false,
+     "tag": "of-for-describer",
+     "ru": "Здесь не нужно of: слово, которое описывает, стоит впереди. Собеседование — a job interview.",
+     "en": "English does not use of in this pair. The describing noun goes first: a job interview."
+    },
+    {
+     "text": "I have a job interview at a hotel. It's my first one in English!",
+     "right": true,
+     "tag": null,
+     "ru": "«Собеседование» — a job interview: job стоит перед interview и описывает его, а a относится ко всей паре.",
+     "en": "Job stands before interview and describes it, and a goes before the pair: a job interview."
+    },
+    {
+     "text": "I have a jobs interview at a hotel. It's my first one in English!",
+     "right": false,
+     "tag": "plural-describer",
+     "ru": "В этой паре job описывает interview и остаётся в единственном числе: a job interview.",
+     "en": "In this pair job describes interview and stays singular: a job interview."
+    },
+    {
+     "text": "I have job interview at a hotel. It's my first one in English!",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Interview — исчисляемое, и оно здесь одно, поэтому перед всей парой нужен a: a job interview.",
+     "en": "It is one interview, a singular countable noun, so the pair needs a in front: a job interview."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-adjective-prepositions",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Could you go a bit faster, please? We're late ___ concert.",
+   "full": "Could you go a bit faster, please? We're late for the concert.",
+   "options": [
+    {
+     "text": "for the",
+     "right": true,
+     "tag": null,
+     "ru": "«Опаздывать на концерт» — be late for. Понятно, какой это концерт, поэтому нужен the: late for the concert.",
+     "en": "«Опаздывать на концерт» is be late for. You know which concert it is, so you need the: late for the concert."
+    },
+    {
+     "text": "on the",
+     "right": false,
+     "tag": "adjective-on-from-na",
+     "ru": "On — это русское «на» из «опоздать на концерт». По-английски здесь for: late for the concert.",
+     "en": "On copies Russian «на» in «опоздать на концерт». Here English uses for: late for the concert."
+    },
+    {
+     "text": "for",
+     "right": false,
+     "tag": "the-left-out",
+     "ru": "Предлог верный, но речь о конкретном концерте, на который вы едете, поэтому нужен the: late for the concert.",
+     "en": "The preposition is right, but you mean the concert on your tickets, so you need the: late for the concert."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-adjective-prepositions",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "You've been in France for a month. How's your French?",
+   "full": "I'm still bad at speaking, but I'm not afraid of making mistakes.",
+   "options": [
+    {
+     "text": "I'm still bad in speaking, but I'm not afraid of making mistakes.",
+     "right": false,
+     "tag": "adjective-in-from-v",
+     "ru": "In — из русского «слаб в чём-то». О навыке по-английски говорят bad at: bad at speaking.",
+     "en": "In copies Russian «слаб в чём-то». For a skill like speaking, English says bad at: bad at speaking."
+    },
+    {
+     "text": "I'm still bad at speaking, but I'm not afraid making mistakes.",
+     "right": false,
+     "tag": "adjective-no-preposition",
+     "ru": "В русском «бояться ошибок» предлога нет, а в английском перед making нужен of: afraid of making mistakes.",
+     "en": "Russian «бояться ошибок» has no preposition, but English needs of before making: afraid of making mistakes."
+    },
+    {
+     "text": "I'm still bad at speaking, but I'm not afraid of making mistakes.",
+     "right": true,
+     "tag": null,
+     "ru": "О том, что не получается, говорят bad at, а «бояться ошибок» — afraid of. После предлога глагол с -ing.",
+     "en": "Bad at names a weak skill, and afraid of names the thing you fear. A verb after a preposition takes -ing."
+    },
+    {
+     "text": "I'm still bad at speak, but I'm not afraid of making mistakes.",
+     "right": false,
+     "tag": "base-after-preposition",
+     "ru": "At — предлог, и глагол после него здесь с -ing: bad at speaking.",
+     "en": "At is a preposition, and a verb after it takes -ing: bad at speaking."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-verb-prepositions",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "\"How much is a double room?\" \"It ___ the view. A room with a sea view costs more.\"",
+   "full": "\"How much is a double room?\" \"It depends on the view. A room with a sea view costs more.\"",
+   "options": [
+    {
+     "text": "depends from",
+     "right": false,
+     "tag": "verb-from-for-ot",
+     "ru": "From — это русское «от» из «зависит от вида». С глаголом depend нужен on: it depends on the view.",
+     "en": "From copies Russian «от» in «зависит от». The verb depend takes on: it depends on the view."
+    },
+    {
+     "text": "depends on",
+     "right": true,
+     "tag": null,
+     "ru": "«Зависеть от» — это depend on, а после it в Present Simple глагол с -s: it depends on the view.",
+     "en": "«Зависеть от» is depend on in English. The subject is it, so the verb takes -s: it depends on the view."
+    },
+    {
+     "text": "depend on",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "Предлог верный, но после it глагол в Present Simple с -s: it depends on the view.",
+     "en": "The preposition is right, but the subject is it, so the verb needs -s: it depends on the view."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-verb-prepositions",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "How are your new neighbours?",
+   "full": "The woman next door smiles at me, but the man upstairs complains about my music.",
+   "options": [
+    {
+     "text": "The woman next door smiles me, but the man upstairs complains about my music.",
+     "right": false,
+     "tag": "verb-no-preposition",
+     "ru": "По-русски «улыбается мне» без предлога, а в английском перед me нужен at: smiles at me.",
+     "en": "Russian «улыбаться мне» has no preposition, but English needs at before me: smiles at me."
+    },
+    {
+     "text": "The woman next door smiles at me, but the man upstairs complains on my music.",
+     "right": false,
+     "tag": "verb-on-for-na",
+     "ru": "On — это русское «на» из «жаловаться на». О том, что не нравится, здесь говорят complain about: complains about my music.",
+     "en": "On copies Russian «на» in «жаловаться на». For the thing you don't like, say complain about here: complains about my music."
+    },
+    {
+     "text": "The woman next door smiles at me, but the man upstairs complains about my music.",
+     "right": true,
+     "tag": null,
+     "ru": "«Улыбаться кому-то» — smile at, «жаловаться на что-то» — complain about. Предлог учат вместе с глаголом.",
+     "en": "Learn these verbs with their prepositions: smile at a person, complain about a problem."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-answer-or-explain-to",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "At passport control the officer asked me about my job, but I was too nervous to answer ___.",
+   "full": "At passport control the officer asked me about my job, but I was too nervous to answer the question.",
+   "options": [
+    {
+     "text": "on the question",
+     "right": false,
+     "tag": "answer-on-enter-in",
+     "ru": "On — это русское «на» из «ответить на вопрос». После answer здесь предлог не нужен: answer the question.",
+     "en": "On copies Russian «на» in «ответить на вопрос». Here answer needs no preposition: answer the question."
+    },
+    {
+     "text": "question",
+     "right": false,
+     "tag": "the-left-out",
+     "ru": "Без предлога верно, но речь о конкретном вопросе офицера, поэтому нужен the: answer the question.",
+     "en": "It is right to have no preposition, but we mean the officer's question about the job, so you need the: answer the question."
+    },
+    {
+     "text": "the question",
+     "right": true,
+     "tag": null,
+     "ru": "«Ответить на вопрос» — answer the question, без предлога. Понятно, какой это вопрос: о работе, поэтому the.",
+     "en": "Answer takes the question straight after it, with no preposition. We know which question it is, so you need the."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-answer-or-explain-to",
+   "kind": "pick_word",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "I don't know this dish. Could you describe ___, please?",
+   "full": "I don't know this dish. Could you describe it to me, please?",
+   "options": [
+    {
+     "text": "it to me",
+     "right": true,
+     "tag": null,
+     "ru": "После describe сначала то, что описывают (it), потом to и слушатель: describe it to me.",
+     "en": "After describe, the thing comes first (it), and then to + the listener: describe it to me."
+    },
+    {
+     "text": "me it",
+     "right": false,
+     "tag": "listener-without-to",
+     "ru": "После tell слушатель идёт сразу: tell me. А с describe перед ним нужен to: describe it to me.",
+     "en": "Tell can take the listener straight after it: tell me. But describe needs to before the listener: describe it to me."
+    },
+    {
+     "text": "to me it",
+     "right": false,
+     "tag": "prep-before-first-object",
+     "ru": "To есть, но порядок русский: «описать мне это». В английском короткое it идёт сразу за глаголом: describe it to me.",
+     "en": "To is here, but the order is Russian: «описать мне это». The short word it goes right after the verb: describe it to me."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-arrive-in-at",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "When did you arrive ___ Greece, and how long are you staying?",
+   "full": "When did you arrive in Greece, and how long are you staying?",
+   "options": [
+    {
+     "text": "to",
+     "right": false,
+     "tag": "arrive-to",
+     "ru": "To подошло бы к глаголу come: come to Greece. А после arrive перед страной стоит in: arrive in Greece.",
+     "en": "To is right with the verb come: come to Greece. But arrive takes in before a country: arrive in Greece."
+    },
+    {
+     "text": "in",
+     "right": true,
+     "tag": null,
+     "ru": "Greece — страна, а перед страной после arrive ставят in: arrive in Greece.",
+     "en": "Greece is a country, and before a country arrive takes in: arrive in Greece."
+    },
+    {
+     "text": "at",
+     "right": false,
+     "tag": "arrive-in-building",
+     "ru": "At ставят после arrive перед зданием или точкой: arrive at the airport. Greece — страна, поэтому in.",
+     "en": "Arrive takes at before a building or a point on a trip: arrive at the airport. Greece is a country, so you need in."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-arrive-in-at",
+   "kind": "pick_word",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "There was a lot of traffic, and when I reached ___, my plane was already in the air.",
+   "full": "There was a lot of traffic, and when I reached the airport, my plane was already in the air.",
+   "options": [
+    {
+     "text": "to the airport",
+     "right": false,
+     "tag": "reach-to",
+     "ru": "To нужен в get to the airport. А после reach место идёт без предлога: reached the airport.",
+     "en": "Get needs to: get to the airport. But reach takes the place straight after it: reached the airport."
+    },
+    {
+     "text": "airport",
+     "right": false,
+     "tag": "the-left-out",
+     "ru": "Без предлога верно, но это конкретный аэропорт, откуда твой рейс, поэтому нужен the: reached the airport.",
+     "en": "It is right to have no preposition, but we mean the airport of this flight, so you need the: reached the airport."
+    },
+    {
+     "text": "the airport",
+     "right": true,
+     "tag": null,
+     "ru": "После reach место идёт сразу, без предлога. Понятно, какой это аэропорт, поэтому the: reached the airport.",
+     "en": "Reach takes the place straight after it, with no preposition. We know which airport it is, so you need the: reached the airport."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-during-while",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "___ I was trying on one jacket, my husband bought three pairs of shoes!",
+   "full": "While I was trying on one jacket, my husband bought three pairs of shoes!",
+   "options": [
+    {
+     "text": "While",
+     "right": true,
+     "tag": null,
+     "ru": "Дальше целое предложение: I was trying on. Два действия идут в одно время, поэтому while.",
+     "en": "A clause with a subject and a verb follows: I was trying on. The two things happened at the same time, so while."
+    },
+    {
+     "text": "During",
+     "right": false,
+     "tag": "during-before-clause",
+     "ru": "During ставят перед существительным: during the sale. Здесь дальше I was trying on, поэтому while.",
+     "en": "During goes before a noun: during the sale. Here I was trying on follows, with a subject and a verb, so you need while."
+    },
+    {
+     "text": "Meanwhile",
+     "right": false,
+     "tag": "meanwhile-for-while",
+     "ru": "Meanwhile — наречие «тем временем», оно не соединяет две части предложения. Здесь «пока» — это while.",
+     "en": "Meanwhile means «тем временем», and it cannot join two parts of a sentence. Here you need while."
+    },
+    {
+     "text": "Until",
+     "right": false,
+     "tag": "until-for-while",
+     "ru": "Русское «пока» — это и while, и until. Until — «до тех пор, пока», а здесь всё происходит одновременно: while.",
+     "en": "Russian «пока» can mean while or until. Until means up to a moment, but here two things happened at the same time: while."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-during-while",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "What's the purpose of your trip?",
+   "full": "I'm visiting my aunt. I'm staying with her for two weeks.",
+   "options": [
+    {
+     "text": "I'm visiting my aunt. I'm staying with her on two weeks.",
+     "right": false,
+     "tag": "on-for-length",
+     "ru": "On — это русское «на» из «на две недели». Перед таким сроком по-английски for: for two weeks.",
+     "en": "On copies Russian «на две недели». For the length of a stay, English uses for: for two weeks."
+    },
+    {
+     "text": "I'm visiting my aunt. I'm staying with her for two weeks.",
+     "right": true,
+     "tag": null,
+     "ru": "Two weeks — это сколько длится поездка. Перед таким сроком нужно for: for two weeks.",
+     "en": "Two weeks is the length of your stay. Before a length of time like this, use for: for two weeks."
+    },
+    {
+     "text": "I'm visiting my aunt. I'm staying with her during two weeks.",
+     "right": false,
+     "tag": "during-for-length",
+     "ru": "During отвечает на вопрос «когда»: during the holidays. А здесь сколько по времени: for two weeks.",
+     "en": "During says when something happens: during the holidays. Here we say how long you are staying: for two weeks."
+    },
+    {
+     "text": "I'm visiting my aunt. I'm staying with her since two weeks.",
+     "right": false,
+     "tag": "since-for-for",
+     "ru": "Since ставят перед началом срока: since Monday. Two weeks — это длина срока, поэтому for two weeks.",
+     "en": "Since goes before a starting point: since Monday. Two weeks is a length of time, so for two weeks."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "purpose — цель"
+  },
+  {
+   "theme": "b1-until-by",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "We have to return the car ___ six, or we'll pay for another day.",
+   "full": "We have to return the car by six, or we'll pay for another day.",
+   "options": [
+    {
+     "text": "by",
+     "right": true,
+     "tag": null,
+     "ru": "Шесть часов — крайний срок: вернуть машину нужно в это время или раньше. Это by six.",
+     "en": "Six is a deadline: we return the car at that time or earlier. That is by six."
+    },
+    {
+     "text": "until",
+     "right": false,
+     "tag": "until-for-by",
+     "ru": "Until — о том, что длится до шести: drive until six. А вернуть машину — одно действие к сроку: by six.",
+     "en": "Until is for something that goes on up to six: drive until six. Returning the car is one act with a deadline, so by six."
+    },
+    {
+     "text": "to",
+     "right": false,
+     "tag": "to-for-by",
+     "ru": "To — это русское «к» из «к шести». Крайний срок по-английски — by: by six.",
+     "en": "To copies Russian «к шести». For a deadline, English uses by: by six."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-until-by",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Good evening! Are you ready to order?",
+   "full": "Not yet, sorry. We'd like to wait until our friends come.",
+   "options": [
+    {
+     "text": "Not yet, sorry. We'd like to wait until our friends don't come.",
+     "right": false,
+     "tag": "until-with-not",
+     "ru": "«Не» из «пока не придут» не переводят: until уже значит «до тех пор, пока не». Нужно until our friends come.",
+     "en": "Russian has «не» in «пока не придут», but until already has this meaning. No not is needed here: until our friends come."
+    },
+    {
+     "text": "Not yet, sorry. We'd like to wait until our friends will come.",
+     "right": false,
+     "tag": "will-after-when",
+     "ru": "Друзья придут в будущем, но после until здесь Present Simple, без will: until our friends come.",
+     "en": "The friends are coming later, but after until in this sentence you need the present simple, not will: until our friends come."
+    },
+    {
+     "text": "Not yet, sorry. We'd like to wait while our friends don't come.",
+     "right": false,
+     "tag": "while-not-for-until",
+     "ru": "«Пока не придут» — это «до того момента, как придут», то есть until: until our friends come. While — «в то время как».",
+     "en": "While means during the time when. Here you want to wait up to the moment when they come: until our friends come."
+    },
+    {
+     "text": "Not yet, sorry. We'd like to wait until our friends come.",
+     "right": true,
+     "tag": null,
+     "ru": "«Пока друзья не придут» — until our friends come: без not и без will, хотя речь о будущем.",
+     "en": "We are talking about the future, but here until takes the present simple, with no will and no not: until our friends come."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-although-but",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Although I only know ten words of Greek, ___ ordered lunch for all of us!",
+   "full": "Although I only know ten words of Greek, I ordered lunch for all of us!",
+   "options": [
+    {
+     "text": "but I",
+     "right": false,
+     "tag": "although-with-but",
+     "ru": "«Хотя…, но» — русская пара. После although вторая часть идёт без but: although I only know…, I ordered.",
+     "en": "«Хотя…, но» is a Russian pair. After although, the second part does not start with but: I ordered lunch."
+    },
+    {
+     "text": "I",
+     "right": true,
+     "tag": null,
+     "ru": "«Хотя» уже есть в первой части: although. Вторая начинается сразу с I, без but и however.",
+     "en": "Although is already in the first part, so the second part starts right with I, with no but and no however."
+    },
+    {
+     "text": "however I",
+     "right": false,
+     "tag": "although-with-however",
+     "ru": "«Хотя…, однако» по-русски можно, а в английском после although второе связующее слово лишнее: просто I ordered.",
+     "en": "Although already joins the two parts, so however is extra here: I ordered lunch."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-although-but",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Хотя было поздно, супермаркет ещё работал»?",
+   "full": "Even though it was late, the supermarket was still open.",
+   "options": [
+    {
+     "text": "Even it was late, the supermarket was still open.",
+     "right": false,
+     "tag": "even-without-though",
+     "ru": "Even само по себе — «даже», части предложения оно не соединяет. «Хотя» — even though.",
+     "en": "Even alone cannot join these two parts. You need even though: Even though it was late."
+    },
+    {
+     "text": "Even though it was late, but the supermarket was still open.",
+     "right": false,
+     "tag": "although-with-but",
+     "ru": "Even though — уже «хотя», а but перед второй частью повторяет русское «но». Здесь оно лишнее.",
+     "en": "Even though already shows the contrast. The word but copies Russian «но», and it is extra at the start of the second part."
+    },
+    {
+     "text": "Even though it was late, the supermarket was still open.",
+     "right": true,
+     "tag": null,
+     "ru": "Even though значит «хотя» и стоит в первой части. Вторая идёт без but и however.",
+     "en": "Even though joins the two parts, so the second part needs no but and no however."
+    },
+    {
+     "text": "Even though it was late, however the supermarket was still open.",
+     "right": false,
+     "tag": "although-with-however",
+     "ru": "«Однако» во второй части здесь лишнее: хватает even though. Дальше сразу the supermarket was still open.",
+     "en": "Even though is enough for the contrast. However is extra here: the second part starts with the supermarket."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-like-as",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "I got a job ___ receptionist at a hotel in Malta, so I'm moving there in May.",
+   "full": "I got a job as a receptionist at a hotel in Malta, so I'm moving there in May.",
+   "options": [
+    {
+     "text": "like a",
+     "right": false,
+     "tag": "like-for-as",
+     "ru": "Like — «похожий на». А ты и правда будешь работать на ресепшене, это роль: a job as a receptionist.",
+     "en": "Like means similar to. But you will really be a receptionist, and for a role English uses as: a job as a receptionist."
+    },
+    {
+     "text": "as",
+     "right": false,
+     "tag": "no-article",
+     "ru": "As верно, но перед receptionist потерялся a: a job as a receptionist.",
+     "en": "As is right, but a is missing before this common job: a job as a receptionist."
+    },
+    {
+     "text": "as a",
+     "right": true,
+     "tag": null,
+     "ru": "Это твоя работа, твоя роль, поэтому as. А receptionist — исчисляемое, нужен a: a job as a receptionist.",
+     "en": "It is your real job, your role, so as. Receptionist is a singular countable noun, so it needs a: a job as a receptionist."
+    },
+    {
+     "text": "a",
+     "right": false,
+     "tag": "as-left-out",
+     "ru": "В русском роль видна по окончанию, а в английском перед ней нужно слово as: a job as a receptionist.",
+     "en": "In Russian the ending of the word shows the role. English needs the word as here: a job as a receptionist."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-like-as",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "How was the street food?",
+   "full": "Great! The ice cream tasted like roses, and Max ate two, as usual.",
+   "options": [
+    {
+     "text": "Great! The ice cream tasted like roses, and Max ate two, as usual.",
+     "right": true,
+     "tag": null,
+     "ru": "Вкус похож на розы, поэтому like. А «как всегда, как обычно» — устойчивое as usual.",
+     "en": "The taste was similar to roses, so like. And as usual is a fixed phrase."
+    },
+    {
+     "text": "Great! The ice cream tasted as roses, and Max ate two, as usual.",
+     "right": false,
+     "tag": "as-for-like",
+     "ru": "Здесь вкус мороженого сравнивают с розами. Для сходства перед существительным нужно like: tasted like roses.",
+     "en": "Here you compare the taste to roses. For similarity before a noun, use like: tasted like roses."
+    },
+    {
+     "text": "Great! The ice cream tasted like roses, and Max ate two, as usually.",
+     "right": false,
+     "tag": "as-usually",
+     "ru": "Usually — «обычно» само по себе. А «как обычно» — устойчивая фраза as usual, без -ly.",
+     "en": "Usually is right in Max usually eats two. But the fixed phrase is as usual, with no -ly."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-do-more",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Excuse me, could you ___ favour and take a photo of us?",
+   "full": "Excuse me, could you do us a favour and take a photo of us?",
+   "options": [
+    {
+     "text": "make us a",
+     "right": false,
+     "tag": "make-for-do-abstract",
+     "ru": "«Сделать одолжение» по-английски — с do, а не с make. Эту пару просто запоминают: do us a favour.",
+     "en": "The word favour goes with do, not with make. Learn the pair by heart: do us a favour."
+    },
+    {
+     "text": "do us a",
+     "right": true,
+     "tag": null,
+     "ru": "Do someone a favour — готовая пара, «сделать одолжение». Одолжение одно, поэтому a: do us a favour.",
+     "en": "Do someone a favour is a fixed pair. It is one favour, so it needs a: do us a favour."
+    },
+    {
+     "text": "do us",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Do верно, но favour исчисляемое, и перед ним нужен a: do us a favour.",
+     "en": "Do is right, but favour is a singular countable noun here and needs a: do us a favour."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-make-do-more",
+   "kind": "pick_word",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "I've only been here for a month, but I'm already ___ good progress with my Greek.",
+   "full": "I've only been here for a month, but I'm already making good progress with my Greek.",
+   "options": [
+    {
+     "text": "making",
+     "right": true,
+     "tag": null,
+     "ru": "Make progress — готовая пара, «делать успехи». Progress неисчисляемое, поэтому без a: making good progress.",
+     "en": "Make progress is a fixed pair. Progress is uncountable, so there is no a: making good progress."
+    },
+    {
+     "text": "doing",
+     "right": false,
+     "tag": "do-for-make-abstract",
+     "ru": "«Делать успехи» — это make progress, а не do. Пару запоминают целиком: making good progress.",
+     "en": "The word progress goes with make, not with do. Learn the pair by heart: making good progress."
+    },
+    {
+     "text": "making a",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "Make верно, но progress неисчисляемое, поэтому a перед good progress не нужен: making good progress.",
+     "en": "Make is right, but progress is uncountable, so there is no a, even with good before it: making good progress."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-phrasal-pronoun",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Please keep the receipt. If you ___, you can't return the shirt.",
+   "full": "Please keep the receipt. If you throw it away, you can't return the shirt.",
+   "options": [
+    {
+     "text": "throw away it",
+     "right": false,
+     "tag": "pronoun-after-particle",
+     "ru": "Существительное может стоять и после away: throw away the receipt. Но местоимение it стоит перед away: throw it away.",
+     "en": "A noun can come after away: throw away the receipt. But the pronoun it goes before away: throw it away."
+    },
+    {
+     "text": "throw away",
+     "right": false,
+     "tag": "object-dropped",
+     "ru": "По-русски можно просто «если выбросите», а здесь после throw нужно сказать, что именно: throw it away.",
+     "en": "Russian can leave the object out, «если выбросите». Here English needs it: throw it away."
+    },
+    {
+     "text": "throw it away",
+     "right": true,
+     "tag": null,
+     "ru": "С местоимением throw away разделяется, и it встаёт в середину: throw it away.",
+     "en": "With a pronoun, throw away is split, and it goes in the middle: throw it away."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "receipt — чек"
+  },
+  {
+   "theme": "b1-phrasal-pronoun",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Вот анкета. Заполните её и верните мне, пожалуйста»?",
+   "full": "Here's the form. Fill it in and give it back to me, please.",
+   "options": [
+    {
+     "text": "Here's the form. Fill it in and give it back to me, please.",
+     "right": true,
+     "tag": null,
+     "ru": "Местоимение it стоит внутри фразового глагола: fill it in, give it back.",
+     "en": "The pronoun it goes in the middle of both phrasal verbs: fill it in, give it back."
+    },
+    {
+     "text": "Here's the form. Fill in it and give it back to me, please.",
+     "right": false,
+     "tag": "pronoun-after-particle",
+     "ru": "Fill in the form сказать можно, но местоимение it здесь идёт перед in: fill it in.",
+     "en": "Fill in the form is right with a noun. But the pronoun it goes before in: fill it in."
+    },
+    {
+     "text": "Here's the form. Fill it in and give back to me, please.",
+     "right": false,
+     "tag": "object-dropped",
+     "ru": "По-русски «верните мне» понятно и без «её», а после give нужно сказать, что вернуть: give it back to me.",
+     "en": "Russian can say «верните мне» with no object. In English, give needs it here: give it back to me."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-negative-prefixes",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "It's ___ to find a cheap room here in August. All the hotels are full.",
+   "full": "It's impossible to find a cheap room here in August. All the hotels are full.",
+   "options": [
+    {
+     "text": "unpossible",
+     "right": false,
+     "tag": "un-for-other-prefix",
+     "ru": "Русское «не-» часто переводят как un-, но сегодня с possible говорят im-: impossible.",
+     "en": "Russian «не-» often makes people think of un-, but today English says impossible, with im-."
+    },
+    {
+     "text": "impossible",
+     "right": true,
+     "tag": null,
+     "ru": "У possible приставка in-, а перед p она превращается в im-: impossible.",
+     "en": "Possible takes the prefix in-, and before p it turns into im-: impossible."
+    },
+    {
+     "text": "inpossible",
+     "right": false,
+     "tag": "in-for-other-prefix",
+     "ru": "Приставка та, но перед p вместо in- пишут im-: impossible.",
+     "en": "The prefix in- changes before p: it becomes im-. So the word is impossible."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "b1-negative-prefixes",
+   "kind": "pick_word",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "These shoes are really ___. Do you have them in a bigger size?",
+   "full": "These shoes are really uncomfortable. Do you have them in a bigger size?",
+   "options": [
+    {
+     "text": "incomfortable",
+     "right": false,
+     "tag": "in-for-other-prefix",
+     "ru": "In- есть в других словах, например incorrect. А с comfortable нужна un-: uncomfortable.",
+     "en": "In- is right in other words, for example incorrect. But comfortable takes un-: uncomfortable."
+    },
+    {
+     "text": "discomfortable",
+     "right": false,
+     "tag": "dis-for-other-prefix",
+     "ru": "Есть существительное discomfort, но прилагательное образуют с un-: uncomfortable.",
+     "en": "English has the noun discomfort, but the adjective takes un-: uncomfortable."
+    },
+    {
+     "text": "uncomfortable",
+     "right": true,
+     "tag": null,
+     "ru": "У comfortable приставка un-: uncomfortable, «неудобный». Это нужно запомнить.",
+     "en": "Comfortable takes the prefix un-: uncomfortable. This is a word to remember."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  }
+ ],
+ "placement": []
+}

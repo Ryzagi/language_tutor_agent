@@ -574,7 +574,6 @@ def test_the_first_stock_of_each_new_theme_keeps_the_rules_of_its_series():
     assert found == {}
 
 
-@pytest.mark.skipif(not TRAVEL_FILES, reason="no travel file is in the pack yet")
 def test_the_travel_files_hold_two_exercises_of_every_theme():
     """The travel files, the pack's last family, hold every theme of the course, each in one file, and no placement."""
     files_of: Counter[str] = Counter()
@@ -1189,7 +1188,8 @@ def test_the_exercises_are_the_files_in_the_content_model():
     items = raw("exercises")
     assert {item["theme"] for item in items} <= set(PACK)
     in_stock = sum(len(xs) for themes in SERIES.values() for xs in themes.values())
-    assert len(items) == len(ALL_EXERCISES) == 26 * FIRST_STOCK + in_stock == 624 + in_stock
+    travel = TRAVEL_PER_THEME * len(PACK)
+    assert len(items) == len(ALL_EXERCISES) == 26 * FIRST_STOCK + in_stock + travel == 624 + in_stock + 474
     assert EXERCISES == [e for e in ALL_EXERCISES if e.theme_id in INFO]
     made = {(e.theme_id, e.sentence): e for e in ALL_EXERCISES}
     for item in items:
@@ -1208,7 +1208,8 @@ def test_the_exercises_are_the_files_in_the_content_model():
     for theme_id, xs in BY_THEME.items():  # numbered in file order within the theme
         assert [e.sentence for e in xs] == [item["sentence"] for item in items if item["theme"] == theme_id]
         assert [e.key for e in xs] == [f"demo-{theme_id}-{n:02d}" for n in range(1, len(xs) + 1)]
-        assert xs[before_stock(theme_id) :] == [e for themes in SERIES.values() for e in themes.get(theme_id, [])]
+        stock = [e for themes in SERIES.values() for e in themes.get(theme_id, [])]
+        assert xs[before_stock(theme_id) : -TRAVEL_PER_THEME] == stock  # the travel files' come last
 
 
 def test_the_placement_questions_take_the_fixtures_item_ids():
