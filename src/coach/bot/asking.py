@@ -21,7 +21,7 @@ from aiogram import Bot
 from aiogram.exceptions import TelegramAPIError
 
 from coach.ai.api import MAX_OUTPUT, Ai, AiError, Reply, Step, T, Usage
-from coach.ai.ask_prompt import INSTRUCTIONS, AskAnswer
+from coach.ai.ask_prompt import AskAnswer, instructions
 from coach.ai.meter import RESERVE, BudgetReached, Meter, Spend
 from coach.ai.prices import PRICES
 from coach.bot.sender import Sender
@@ -239,7 +239,7 @@ class Desk:
 
     async def _ask(self, question: Question) -> Outcome:
         meter = self._meters[question.at.astimezone(UTC).date()]
-        reply = await _caught(meter.ask(Step.ASK, INSTRUCTIONS, question.prompt, AskAnswer))
+        reply = await _caught(meter.ask(Step.ASK, instructions(question.lang), question.prompt, AskAnswer))
         if isinstance(reply, AiError | BudgetReached):  # their messages never quote the request
             log.warning("question %s failed: %s", question.id, reply)
             if isinstance(reply, BudgetReached):

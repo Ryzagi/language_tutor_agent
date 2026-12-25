@@ -11,6 +11,7 @@ from typing import Protocol
 
 from coach.ai.api import Usage
 from coach.ai.ask_prompt import ask_prompt
+from coach.content.languages import ENGLISH
 from coach.flow.out import MAX_TEXT, Button, Edit, Out, Screen, Send, Toast
 from coach.render import texts
 from coach.render.callbacks import Ask, Next
@@ -52,6 +53,7 @@ class Question:
     day: int
     at: datetime
     prompt: str
+    lang: str = ENGLISH  # the language he learns
 
 
 @dataclass(frozen=True)
@@ -139,6 +141,7 @@ async def typed(
         day=day,
         at=now,
         prompt=_prompt(tx, sent, question),
+        lang=tx.learner.lang,
     )
     # Before the row says 'asked': a new UTC day's limit counts such rows as left by a process that died.
     if not await limits.can_answer(tx.conn, now):

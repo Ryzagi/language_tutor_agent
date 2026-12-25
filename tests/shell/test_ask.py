@@ -11,17 +11,19 @@ import pytest
 from aiogram.methods import AnswerCallbackQuery, EditMessageText, SendChatAction, SendMessage
 
 from coach.ai.api import AiError, AiRefused, Reply, Step, Usage
-from coach.ai.ask_prompt import INSTRUCTIONS, AskAnswer, ask_prompt
+from coach.ai.ask_prompt import AskAnswer, ask_prompt, instructions
 from coach.ai.meter import RESERVE
 from coach.bot import asking
 from coach.bot.asking import UNKNOWN, Desk, desk_off, open_desk
 from coach.engine.levels import Level
+from coach.engine.session import new_notebook
 from coach.render import texts_en, texts_ru
 from coach.render.callbacks import Ans, Ask, Later, Misc, Next, Report, Rule
 from coach.settings import Settings
 from coach.store.content import get_exercise
 from tests.pipeline.fake_ai import ScriptedAi
 from tests.shell.conftest import T0, make_learner
+from tests.shell.courses import load_courses
 from tests.shell.telegram_html import assert_telegram_html
 
 UID = 1001
@@ -176,7 +178,7 @@ async def test_the_tap_asks_for_the_question_and_the_answer_replies_to_it(harnes
     assert harness.last(UID).buttons == [Ask(k="ask", s=serial).pack(), Next().pack()]
     assert any(isinstance(c, SendChatAction) for c in harness.calls)
     [call] = ai.calls
-    assert call.step is Step.ASK and call.instructions == INSTRUCTIONS and QUESTION in call.prompt
+    assert call.step is Step.ASK and call.instructions == instructions("en") and QUESTION in call.prompt
     [row] = await asks(harness.pool)
     assert (row["state"], row["on_topic"], row["question"], row["answer"]) == ("answered", True, QUESTION, YES.answer)
     assert (row["input_tokens"], row["output_tokens"]) == (900, 300)
@@ -729,3 +731,21 @@ async def test_a_spend_row_that_cannot_be_written_is_logged_with_its_tokens_and_
     assert shown.text == texts_ru.ASK_ANSWER.format(answer=YES.answer)
     [record] = [r for r in caplog.records if r.levelname == "ERROR"]
     assert "900 input and 300 output tokens" in record.getMessage() and RUN in record.getMessage()
+
+
+async def test_a_chinese_learner_s_question_goes_to_a_chinese_coach_with_the_readings(harness):
+    whole = await load_courses(harness.pool, T0, "zh")
+    ai = open_for(harness, YES)
+    nb = new_notebook(Level.A0, whole.of("zh").tmap)
+    await put(harness, *await answered(harness, lang="zh", nb=nb))
+    [call] = ai.calls
+    assert call.instructions == instructions("zh") and "friendly Chinese coach" in call.instructions
+    assert "pinyin" in call.instructions and "English" not in call.instructions
+    assert re.search(r"Correct in full: zh-a0-t1 (字\d+) (\d+)\. \(dú zì\d+ \2\.\)\n", call.prompt)
+    assert re.search(r"1\. 字(\d+) \(zì\1\)\n   right", call.prompt)
+
+
+def test_the_english_instructions_are_the_words_they_were():
+    text = instructions("en")
+    assert text.startswith("You are a friendly English coach.") and "{" not in text and "pinyin" not in text
+    assert "English examples stay in English.\n" in text
