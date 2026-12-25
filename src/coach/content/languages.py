@@ -28,7 +28,7 @@ LANGUAGES: Mapping[str, Language] = MappingProxyType(
         for language in (
             Language(ENGLISH, "English", 0),
             Language("es", "Spanish", 1 * ORDERS, ("gender", "ser-estar", "verb-forms")),
-            Language("zh", "Chinese", 2 * ORDERS, ("measure-words", "particles", "negation")),
+            Language("zh", "Chinese", 2 * ORDERS, ("measure-words", "particles", "negation", "collocations")),
         )
     }
 )
