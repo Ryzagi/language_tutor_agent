@@ -185,8 +185,7 @@ async def answer_next(pool, contents, at: datetime, pick: str) -> None:
 
 
 async def test_stats_of_a_new_learner_say_something_before_his_first_answer(pool, content, contents):
-    """A learner opened her statistics three times on her first evening and read one line about mistakes
-    (2026-12-23)."""
+    """A learner opened her statistics three times on her first evening and read one line about mistakes (2026-12-23)."""
     nb = new_notebook(Level.B1, content.tmap)
     await make_learner(pool, content, nb=nb)
     (stats,) = await shown(pool, contents, screens.stats)

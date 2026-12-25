@@ -1,11 +1,11 @@
 """``python -m coach.content.load (--demo | --fixture [--per-theme N]) [--allow-remote]``: store the bot's own
 content, the English demo pack and the pack of every other language with a live theme (``coach.content.packs``), or the
-synthetic fixture content the tests use, as the next content version of the database
-``COACH_DATABASE_URL`` names, read from the process environment over a ``.env`` in the working directory.
+synthetic fixture content the tests use, as the next content version of the database ``COACH_DATABASE_URL`` names, read
+from the process environment over a ``.env`` in the working directory.
 
 It refuses any host but this machine unless given ``--allow-remote``: a load retires every theme it does not hold and
-hides every exercise it leaves out, and a ``.env`` in the working directory may name the live Supabase project. A pack that breaks a
-rule of its map is refused with every fault named, before anything is written."""
+hides every exercise it leaves out, and a ``.env`` in the working directory may name the live Supabase project. A pack
+that breaks a rule of its map is refused with every fault named, before anything is written."""
 
 import argparse
 import asyncio

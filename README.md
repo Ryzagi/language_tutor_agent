@@ -2,17 +2,18 @@
 
 ## What this is
 
-The pocket coach is a Telegram bot that teaches English grammar and usage to Russian speakers, a few short questions
-a day. It has two parts: a pure-Python rules engine (`src/coach/engine/`), which decides what the learner sees and
-keeps his notebook, and the bot shell around it (aiogram 3, FastAPI, psycopg 3 and Postgres), which talks to Telegram,
-stores the learners and sends the day's notifications. The design lives in `docs/superpowers/specs/`.
+The pocket coach is a Telegram bot that teaches the grammar and usage of English, and of any other language it holds a
+course of, to Russian speakers, a few short questions a day. It has two parts: a pure-Python rules engine
+(`src/coach/engine/`), which decides what the learner sees and keeps his notebook, and the bot shell around it (aiogram
+3, FastAPI, psycopg 3 and Postgres), which talks to Telegram, stores the learners and sends the day's notifications. The
+design lives in `docs/superpowers/specs/`.
 
-A new learner's `/start` walks him through onboarding in this order: the greeting, the language he learns (English;
-Spanish, German and French are shown as coming soon, and each tap on one is logged as a `language_wanted` event), the
-topics of his sentences (the games behind one button), his level (from zero, a level he names, or a ten-question
-placement test), then the setup: how many questions a day, his time zone and his daily time. Picking the time ends
-onboarding: the closing message, then his first session at once (the rule card of his first theme and the first of
-three questions). No question is sent before that.
+A new learner's `/start` walks him through onboarding in this order: the greeting, the language he learns (English, and
+Spanish and Chinese once the stored content holds live themes of them; the others are shown as coming soon, and each tap
+on one is logged as a `language_wanted` event), the topics of his sentences (the games behind one button), his level
+(from zero, a level he names, or a placement test of ten questions, fewer in a short course), then the setup: how many
+questions a day, his time zone and his daily time. Picking the time ends onboarding: the closing message, then his first
+session at once (the rule card of his first theme and the first of three questions). No question is sent before that.
 
 ## Requirements
 
@@ -89,6 +90,26 @@ The loader takes exactly one of two packs. Both hold the same 26 themes from A0 
 
 Real content comes with plan 3. Loading a pack retires every theme it does not hold and hides every exercise it leaves
 out. The loader refuses any database host other than `127.0.0.1` or `localhost` unless it is given `--allow-remote`.
+
+### Courses of other languages
+
+One stored content holds the themes of every language, and each learner works on the map of the language he learns
+alone. The languages are declared in `src/coach/content/languages.py`, each with a thousand of its own for the orders
+of its themes. A course is a pack of JSON files under `src/coach/content/packs/<lang>/`, read by
+`src/coach/content/packs.py`; its files number their themes from 1. `--demo` stores English and every pack with a live
+theme in one load and prints a line for each language. A pack that breaks a rule of its map is refused before anything
+is written.
+
+```bash
+PYTHONPATH=src uv run python -m coach.content.packs --check es          # every mechanical rule of the Spanish pack
+PYTHONPATH=src uv run python -m coach.content.packs --check FILE.json   # the same for one theme's stock
+```
+
+- A course may end early. Nobody is placed, tested or moved above the last level it has live themes of.
+- Before the first load that brings a new language, the code that knows several languages must run in every process:
+  older code would put the new themes on every learner's map.
+- For English only, for now: the pilot, the calibration, the night's writing, hand-written notes, a topic of the
+  learner's own and the offer of English explanations.
 
 ## Hand-written notes
 
