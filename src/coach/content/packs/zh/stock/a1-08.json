@@ -1,0 +1,4525 @@
+{
+ "exercises": [
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我昨天在书店___书。",
+   "reading": "Wǒ zuótiān zài shūdiàn ___ shū.",
+   "full": "我昨天在书店买了两本书。",
+   "full_reading": "Wǒ zuótiān zài shūdiàn mǎile liǎng běn shū.",
+   "options": [
+    {
+     "text": "买两本",
+     "reading": "mǎi liǎng běn",
+     "right": false,
+     "tag": "zh-le-omitted",
+     "ru": "По-русски прошлое видно по «купил», а 买 не меняется. Одного 昨天 мало, нужно 买了.",
+     "en": "买 does not change its form. 昨天 alone is not enough here, you need 买了."
+    },
+    {
+     "text": "买了两本",
+     "reading": "mǎile liǎng běn",
+     "right": true,
+     "tag": null,
+     "ru": "Покупка уже сделана, и сказано, сколько книг: 了 стоит сразу после 买.",
+     "en": "The buying is done and we know how many books: 了 stands right after 买."
+    },
+    {
+     "text": "买两本了",
+     "reading": "mǎi liǎng běn le",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "了 попало после 本. Его место раньше, сразу после 买.",
+     "en": "了 has landed after 本. Its place is earlier, right after 买."
+    }
+   ],
+   "translation_ru": "Вчера я купил в книжном магазине две книги.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "李医生很忙，他昨天晚上___咖啡。",
+   "reading": "Lǐ yīshēng hěn máng, tā zuótiān wǎnshang ___ kāfēi.",
+   "full": "李医生很忙，他昨天晚上喝了四杯咖啡。",
+   "full_reading": "Lǐ yīshēng hěn máng, tā zuótiān wǎnshang hēle sì bēi kāfēi.",
+   "options": [
+    {
+     "text": "喝四杯了",
+     "reading": "hē sì bēi le",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "Чашки сосчитаны верно, но 了 должно идти за 喝, а не за 杯.",
+     "en": "The cups are counted correctly, but 了 should follow 喝, not 杯."
+    },
+    {
+     "text": "喝了四个杯",
+     "reading": "hēle sì ge bēi",
+     "right": false,
+     "tag": "zh-ge-plus-measure",
+     "ru": "杯 здесь уже счётное слово, «чашка кофе». Ещё одно 个 не нужно.",
+     "en": "杯 is already the measure word here, \"a cup of\". It needs no extra 个."
+    },
+    {
+     "text": "喝了四杯",
+     "reading": "hēle sì bēi",
+     "right": true,
+     "tag": null,
+     "ru": "Кофе выпит, чашек четыре: 喝了, потом 四杯.",
+     "en": "The coffee is drunk, four cups: 喝了, then 四杯."
+    }
+   ],
+   "translation_ru": "Доктор Ли занят, вчера вечером он выпил четыре чашки кофе.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Завтра я куплю маме три книги»?",
+   "full": "我明天给妈妈买三本书。",
+   "full_reading": "Wǒ míngtiān gěi māma mǎi sān běn shū.",
+   "options": [
+    {
+     "text": "我明天给妈妈买三本书。",
+     "reading": "Wǒ míngtiān gěi māma mǎi sān běn shū.",
+     "right": true,
+     "tag": null,
+     "ru": "Подарок ещё только в планах: 买 без 了, потом 三本.",
+     "en": "The present is still only a plan: 买 without 了, then 三本."
+    },
+    {
+     "text": "我明天给妈妈买三个书。",
+     "reading": "Wǒ míngtiān gěi māma mǎi sān ge shū.",
+     "right": false,
+     "tag": "zh-ge-for-all",
+     "ru": "У книг своё счётное слово. Не 三个书, а 三本书.",
+     "en": "Books have their own measure word. Not 三个书 but 三本书."
+    },
+    {
+     "text": "我明天给妈妈买了三本书。",
+     "reading": "Wǒ míngtiān gěi māma mǎile sān běn shū.",
+     "right": false,
+     "tag": "zh-le-for-plan",
+     "ru": "С 了 выходит, что книги уже куплены, а сказано 明天.",
+     "en": "With 了 the books are already bought, but the sentence says 明天."
+    }
+   ],
+   "translation_ru": "Завтра я куплю маме три книги.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "pick_sentence",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Как сказать: «Завтра мы с младшим братом посмотрим два фильма Marvel»?",
+   "full": "我明天跟弟弟看两个漫威电影。",
+   "full_reading": "Wǒ míngtiān gēn dìdi kàn liǎng ge Mànwēi diànyǐng.",
+   "options": [
+    {
+     "text": "我跟弟弟看两个漫威电影明天。",
+     "reading": "Wǒ gēn dìdi kàn liǎng ge Mànwēi diànyǐng míngtiān.",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "После фильмов 明天 уже не поставить. Ему место после 我.",
+     "en": "You cannot put 明天 after the films. Its place is after 我."
+    },
+    {
+     "text": "我明天跟弟弟看了两个漫威电影。",
+     "reading": "Wǒ míngtiān gēn dìdi kànle liǎng ge Mànwēi diànyǐng.",
+     "right": false,
+     "tag": "zh-le-for-plan",
+     "ru": "Русское «посмотрим» подталкивает к 了, но вечер кино ещё не наступил.",
+     "en": "The film night has not come yet, so 看 must stand without 了."
+    },
+    {
+     "text": "我明天跟弟弟看两个漫威电影。",
+     "reading": "Wǒ míngtiān gēn dìdi kàn liǎng ge Mànwēi diànyǐng.",
+     "right": true,
+     "tag": null,
+     "ru": "Порядок: 明天, потом с кем, потом 看. Фильмы ещё не просмотрены, и 了 нет.",
+     "en": "The order is 明天, then with whom, then 看. The films are not watched yet, so no 了."
+    }
+   ],
+   "translation_ru": "Завтра мы с младшим братом посмотрим два фильма Marvel.",
+   "gloss": "漫威 Mànwēi — Марвел (Marvel)"
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "小王昨天___新手机。",
+   "reading": "Xiǎo Wáng zuótiān ___ xīn shǒujī.",
+   "full": "小王昨天买了一个新手机。",
+   "full_reading": "Xiǎo Wáng zuótiān mǎile yí ge xīn shǒujī.",
+   "options": [
+    {
+     "text": "买一个",
+     "reading": "mǎi yí ge",
+     "right": false,
+     "tag": "zh-le-omitted",
+     "ru": "Здесь не видно, что телефон уже куплен. После 买 не хватает 了.",
+     "en": "This does not show that the phone is already bought. 了 is missing after 买."
+    },
+    {
+     "text": "买了一个",
+     "reading": "mǎile yí ge",
+     "right": true,
+     "tag": null,
+     "ru": "Телефон куплен, один: 买了, а за ним 一个.",
+     "en": "The phone is bought, one phone: 买了 and then 一个."
+    },
+    {
+     "text": "买一个了",
+     "reading": "mǎi yí ge le",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "了 относится к действию 买, а не к счёту 一个, и стоит после 买.",
+     "en": "了 belongs to the action 买, not to the count 一个, so it follows 买."
+    }
+   ],
+   "translation_ru": "Сяо Ван вчера купил новый телефон.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Сегодня утром Анна выпила две чашки чая»?",
+   "full": "安娜今天早上喝了两杯茶。",
+   "full_reading": "Ānnà jīntiān zǎoshang hēle liǎng bēi chá.",
+   "options": [
+    {
+     "text": "安娜今天早上喝了两杯茶。",
+     "reading": "Ānnà jīntiān zǎoshang hēle liǎng bēi chá.",
+     "right": true,
+     "tag": null,
+     "ru": "Чай выпит ещё утром, чашек две: 喝了两杯.",
+     "en": "The tea was drunk this morning, two cups: 喝了两杯."
+    },
+    {
+     "text": "安娜今天早上喝两杯了茶。",
+     "reading": "Ānnà jīntiān zǎoshang hē liǎng bēi le chá.",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "Чай идёт сразу после 杯. Слово 了 должно стоять у 喝.",
+     "en": "The tea comes right after 杯. The word 了 should stand by 喝."
+    },
+    {
+     "text": "安娜今天早上喝了两个杯茶。",
+     "reading": "Ānnà jīntiān zǎoshang hēle liǎng ge bēi chá.",
+     "right": false,
+     "tag": "zh-ge-plus-measure",
+     "ru": "«Две чашки чая» — просто 两杯茶, без 个.",
+     "en": "\"Two cups of tea\" is simply 两杯茶, with no 个."
+    }
+   ],
+   "translation_ru": "Сегодня утром Анна выпила две чашки чая.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "经理明天给我们___新手机。",
+   "reading": "Jīnglǐ míngtiān gěi wǒmen ___ xīn shǒujī.",
+   "full": "经理明天给我们买四个新手机。",
+   "full_reading": "Jīnglǐ míngtiān gěi wǒmen mǎi sì ge xīn shǒujī.",
+   "options": [
+    {
+     "text": "买四个",
+     "reading": "mǎi sì ge",
+     "right": true,
+     "tag": null,
+     "ru": "Телефонов пока нет, это план: 买 без 了, потом 四个.",
+     "en": "There are no phones yet, it is a plan: 买 without 了, then 四个."
+    },
+    {
+     "text": "买四",
+     "reading": "mǎi sì",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "Слово 新 не заменяет счётного слова: 四个新手机.",
+     "en": "The word 新 does not replace the measure word: 四个新手机."
+    },
+    {
+     "text": "买了四个",
+     "reading": "mǎile sì ge",
+     "right": false,
+     "tag": "zh-le-for-plan",
+     "ru": "明天 говорит о плане, а 买了 — о сделанном. Вместе здесь они не подходят.",
+     "en": "明天 is about a plan, 买了 about a finished action. They do not fit together here."
+    }
+   ],
+   "translation_ru": "Завтра менеджер купит нам четыре новых телефона.",
+   "gloss": "经理 jīnglǐ — менеджер, управляющий"
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "妈妈昨天___衣服。",
+   "reading": "Māma zuótiān ___ yīfu.",
+   "full": "妈妈昨天买了三件衣服。",
+   "full_reading": "Māma zuótiān mǎile sān jiàn yīfu.",
+   "options": [
+    {
+     "text": "买了三个",
+     "reading": "mǎile sān ge",
+     "right": false,
+     "tag": "zh-ge-for-all",
+     "ru": "了 на месте, но для одежды счётное слово не 个, а 件.",
+     "en": "了 is in place, but the measure word for clothes is 件, not 个."
+    },
+    {
+     "text": "买三件",
+     "reading": "mǎi sān jiàn",
+     "right": false,
+     "tag": "zh-le-omitted",
+     "ru": "Мама уже вернулась с покупками, поэтому после 买 нужно 了.",
+     "en": "Mum has already done the shopping, so 买 needs 了 after it."
+    },
+    {
+     "text": "买了三件",
+     "reading": "mǎile sān jiàn",
+     "right": true,
+     "tag": null,
+     "ru": "Дело сделано: 买了. А одежду считают словом 件.",
+     "en": "The action is done: 买了. And clothes are counted with 件."
+    }
+   ],
+   "translation_ru": "Мама вчера купила три предмета одежды.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "昨天经理给我___电话。",
+   "reading": "Zuótiān jīnglǐ gěi wǒ ___ diànhuà.",
+   "full": "昨天经理给我打了两个电话。",
+   "full_reading": "Zuótiān jīnglǐ gěi wǒ dǎle liǎng ge diànhuà.",
+   "options": [
+    {
+     "text": "打两个",
+     "reading": "dǎ liǎng ge",
+     "right": false,
+     "tag": "zh-le-omitted",
+     "ru": "Звонки были вчера и закончены, а 了 после 打 нет. Нужно 打了.",
+     "en": "The calls were yesterday and are over, but 打 has no 了. You need 打了."
+    },
+    {
+     "text": "打了两个",
+     "reading": "dǎle liǎng ge",
+     "right": true,
+     "tag": null,
+     "ru": "Менеджер уже позвонил, звонков было два: 打了, потом 两个.",
+     "en": "The manager has already called, two calls: 打了, then 两个."
+    },
+    {
+     "text": "打两个了",
+     "reading": "dǎ liǎng ge le",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "两个电话 не разрывают словом 了. Оно нужно после 打.",
+     "en": "Do not split 两个电话 with 了. It is needed after 打."
+    }
+   ],
+   "translation_ru": "Вчера менеджер два раза позвонил мне.",
+   "gloss": "经理 jīnglǐ — менеджер, управляющий"
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Завтра я сделаю три звонка»?",
+   "full": "我明天打三个电话。",
+   "full_reading": "Wǒ míngtiān dǎ sān ge diànhuà.",
+   "options": [
+    {
+     "text": "我打三个电话明天。",
+     "reading": "Wǒ dǎ sān ge diànhuà míngtiān.",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "По-русски «завтра» может стоять в конце, а 明天 ставят до глагола 打.",
+     "en": "In Russian \"tomorrow\" can come last, but 明天 goes before the verb 打."
+    },
+    {
+     "text": "我明天打三个电话。",
+     "reading": "Wǒ míngtiān dǎ sān ge diànhuà.",
+     "right": true,
+     "tag": null,
+     "ru": "Время стоит перед 打, а звонки считают словом 个.",
+     "en": "The time stands before 打, and calls are counted with 个."
+    },
+    {
+     "text": "我明天打三电话。",
+     "reading": "Wǒ míngtiān dǎ sān diànhuà.",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "三 и 电话 рядом не ставят, между ними нужно 个.",
+     "en": "三 and 电话 do not stand side by side, they need 个 between them."
+    }
+   ],
+   "translation_ru": "Завтра я сделаю три звонка.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": true,
+   "sentence": "我们队有五个人，我明天___新衣服。",
+   "reading": "Wǒmen duì yǒu wǔ ge rén, wǒ míngtiān ___ xīn yīfu.",
+   "full": "我们队有五个人，我明天买五件新衣服。",
+   "full_reading": "Wǒmen duì yǒu wǔ ge rén, wǒ míngtiān mǎi wǔ jiàn xīn yīfu.",
+   "options": [
+    {
+     "text": "买五个",
+     "reading": "mǎi wǔ ge",
+     "right": false,
+     "tag": "zh-ge-for-all",
+     "ru": "Пять предметов одежды — 五件衣服. 个 подходит людям (五个人), а не одежде.",
+     "en": "Five pieces of clothing are 五件衣服. 个 suits people (五个人), not clothes."
+    },
+    {
+     "text": "买了五件",
+     "reading": "mǎile wǔ jiàn",
+     "right": false,
+     "tag": "zh-le-for-plan",
+     "ru": "Покупка только намечена. Со словом 昨天 было бы 买了, а с 明天 — 买.",
+     "en": "The buying is only planned. With 昨天 it would be 买了, with 明天 it is 买."
+    },
+    {
+     "text": "买五件",
+     "reading": "mǎi wǔ jiàn",
+     "right": true,
+     "tag": null,
+     "ru": "Одежду для команды купят только завтра: 买 без 了, а считают её через 件.",
+     "en": "The clothes for the team will be bought only tomorrow: 买 without 了, and clothes take 件."
+    }
+   ],
+   "translation_ru": "В нашей команде пять человек, завтра я куплю пять новых предметов одежды.",
+   "gloss": "队 duì — команда"
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "A: 我们明天去看漫威比赛吧！ B: 好！我昨天___票。",
+   "reading": "A: Wǒmen míngtiān qù kàn Mànwēi bǐsài ba! B: Hǎo! Wǒ zuótiān ___ piào.",
+   "full": "A: 我们明天去看漫威比赛吧！ B: 好！我昨天买了三张票。",
+   "full_reading": "A: Wǒmen míngtiān qù kàn Mànwēi bǐsài ba! B: Hǎo! Wǒ zuótiān mǎile sān zhāng piào.",
+   "options": [
+    {
+     "text": "买了三张",
+     "reading": "mǎile sān zhāng",
+     "right": true,
+     "tag": null,
+     "ru": "Билеты куплены ещё вчера: 买了. Билеты считают словом 张.",
+     "en": "The tickets were bought yesterday: 买了. Tickets are counted with 张."
+    },
+    {
+     "text": "买了三个",
+     "reading": "mǎile sān ge",
+     "right": false,
+     "tag": "zh-ge-for-all",
+     "ru": "К билетам 个 не подходит, даже если 了 стоит верно. Нужно 三张.",
+     "en": "个 does not suit tickets, even with 了 in the right place. You need 三张."
+    },
+    {
+     "text": "买三张了",
+     "reading": "mǎi sān zhāng le",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "Сначала 买了, потом 三张. Здесь 了 опоздало на два слова.",
+     "en": "First 买了, then 三张. Here 了 comes two words too late."
+    }
+   ],
+   "translation_ru": "— Пойдём завтра на турнир по Marvel! — Давай! Я вчера купил три билета.",
+   "gloss": "漫威 Mànwēi — Марвел (Marvel)"
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我明天去书店___书。",
+   "reading": "Wǒ míngtiān qù shūdiàn ___ shū.",
+   "full": "我明天去书店买三本书。",
+   "full_reading": "Wǒ míngtiān qù shūdiàn mǎi sān běn shū.",
+   "options": [
+    {
+     "text": "买了三本",
+     "reading": "mǎile sān běn",
+     "right": false,
+     "tag": "zh-le-for-plan",
+     "ru": "买了 говорит, что покупка сделана, а поход в магазин только завтра.",
+     "en": "买了 says that the buying is done, but the trip to the shop is only tomorrow."
+    },
+    {
+     "text": "买三",
+     "reading": "mǎi sān",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "После числа 三 нужно счётное слово. Для книг это 本.",
+     "en": "The number 三 needs a measure word after it. For books it is 本."
+    },
+    {
+     "text": "买三本",
+     "reading": "mǎi sān běn",
+     "right": true,
+     "tag": null,
+     "ru": "Это план на завтра, книги ещё не куплены, и 了 не нужно.",
+     "en": "This is a plan for tomorrow, the books are not bought yet, so no 了."
+    }
+   ],
+   "translation_ru": "Завтра я пойду в книжный магазин и куплю три книги.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как сказать: «Завтра я задам врачу три вопроса»?",
+   "full": "我明天问医生三个问题。",
+   "full_reading": "Wǒ míngtiān wèn yīshēng sān ge wèntí.",
+   "options": [
+    {
+     "text": "我问医生三个问题明天。",
+     "reading": "Wǒ wèn yīshēng sān ge wèntí míngtiān.",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "Когда — говорят до глагола. После 问题 для 明天 места уже нет.",
+     "en": "You say when before the verb. After 问题 there is no place left for 明天."
+    },
+    {
+     "text": "我明天问医生三个问题。",
+     "reading": "Wǒ míngtiān wèn yīshēng sān ge wèntí.",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала когда, 明天, потом 问医生 и три вопроса с 个.",
+     "en": "First when, 明天, then 问医生 and three questions with 个."
+    },
+    {
+     "text": "我明天问医生三问题。",
+     "reading": "Wǒ míngtiān wèn yīshēng sān wèntí.",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "Вопросы считают через 个, и между 三 и 问题 оно пропущено.",
+     "en": "Questions are counted with 个, and it is missing between 三 and 问题."
+    }
+   ],
+   "translation_ru": "Завтра я задам врачу три вопроса.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Вчера я купил три билета в кино»?",
+   "full": "我昨天买了三张电影票。",
+   "full_reading": "Wǒ zuótiān mǎile sān zhāng diànyǐngpiào.",
+   "options": [
+    {
+     "text": "我昨天买了三张电影票。",
+     "reading": "Wǒ zuótiān mǎile sān zhāng diànyǐngpiào.",
+     "right": true,
+     "tag": null,
+     "ru": "Билеты куплены: 买了, потом число и 张 для билетов.",
+     "en": "The tickets are bought: 买了, then the number and 张 for tickets."
+    },
+    {
+     "text": "我昨天买了三个电影票。",
+     "reading": "Wǒ zuótiān mǎile sān ge diànyǐngpiào.",
+     "right": false,
+     "tag": "zh-ge-for-all",
+     "ru": "Билет плоский, и для него есть своё счётное слово: 三张票.",
+     "en": "A ticket is flat and has its own measure word: 三张票."
+    },
+    {
+     "text": "我昨天买三张了电影票。",
+     "reading": "Wǒ zuótiān mǎi sān zhāng le diànyǐngpiào.",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "Между 张 и 电影票 для 了 места нет. Нужно 买了三张.",
+     "en": "There is no place for 了 between 张 and 电影票. You need 买了三张."
+    }
+   ],
+   "translation_ru": "Вчера я купил три билета в кино.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "你的衣服很漂亮！",
+   "reading": "Nǐ de yīfu hěn piàoliang!",
+   "full": "谢谢！我昨天买了两件新衣服。",
+   "full_reading": "Xièxie! Wǒ zuótiān mǎile liǎng jiàn xīn yīfu.",
+   "options": [
+    {
+     "text": "谢谢！我昨天买了两件新衣服。",
+     "reading": "Xièxie! Wǒ zuótiān mǎile liǎng jiàn xīn yīfu.",
+     "right": true,
+     "tag": null,
+     "ru": "Покупка сделана вчера: 买了. За ним число с 件.",
+     "en": "The buying was done yesterday: 买了. After it, the number with 件."
+    },
+    {
+     "text": "谢谢！我昨天买了两个件新衣服。",
+     "reading": "Xièxie! Wǒ zuótiān mǎile liǎng ge jiàn xīn yīfu.",
+     "right": false,
+     "tag": "zh-ge-plus-measure",
+     "ru": "件 уже счётное слово для одежды, и 个 перед ним лишнее.",
+     "en": "件 is already the measure word for clothes, so 个 before it is extra."
+    },
+    {
+     "text": "谢谢！我昨天买两件了新衣服。",
+     "reading": "Xièxie! Wǒ zuótiān mǎi liǎng jiàn le xīn yīfu.",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "两件新衣服 нельзя разрывать словом 了. Поставь его после 买.",
+     "en": "Do not split 两件新衣服 with 了. Put it after 买."
+    }
+   ],
+   "translation_ru": "— У тебя красивая одежда! — Спасибо! Я вчера купил две новые вещи.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "安娜明天去商店___裤子。",
+   "reading": "Ānnà míngtiān qù shāngdiàn ___ kùzi.",
+   "full": "安娜明天去商店买两条裤子。",
+   "full_reading": "Ānnà míngtiān qù shāngdiàn mǎi liǎng tiáo kùzi.",
+   "options": [
+    {
+     "text": "买了两条",
+     "reading": "mǎile liǎng tiáo",
+     "right": false,
+     "tag": "zh-le-for-plan",
+     "ru": "了 после 买 значит «дело сделано». Для похода, который будет завтра, оно не годится.",
+     "en": "了 after 买 means that the action is done. It does not suit a trip that is tomorrow."
+    },
+    {
+     "text": "买两条了",
+     "reading": "mǎi liǎng tiáo le",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "Между 条 и 裤子 слову 了 делать нечего, да и покупки ещё не было.",
+     "en": "了 has no place between 条 and 裤子, and nothing has been bought yet."
+    },
+    {
+     "text": "买两条",
+     "reading": "mǎi liǎng tiáo",
+     "right": true,
+     "tag": null,
+     "ru": "Анна пойдёт в магазин только завтра, и 买 стоит без 了.",
+     "en": "Anna will go to the shop only tomorrow, so 买 has no 了."
+    }
+   ],
+   "translation_ru": "Завтра Анна пойдёт в магазин и купит двое брюк.",
+   "gloss": "裤子 kùzi — брюки"
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我们明天吃鱼吧！",
+   "reading": "Wǒmen míngtiān chī yú ba!",
+   "full": "好，我明天买两条鱼。",
+   "full_reading": "Hǎo, wǒ míngtiān mǎi liǎng tiáo yú.",
+   "options": [
+    {
+     "text": "好，我买两条鱼明天。",
+     "reading": "Hǎo, wǒ mǎi liǎng tiáo yú míngtiān.",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "В приглашении 明天 стоит перед 吃, и в ответе ему место перед 买.",
+     "en": "In the suggestion 明天 stands before 吃, and in the answer it belongs before 买."
+    },
+    {
+     "text": "好，我明天买两条鱼。",
+     "reading": "Hǎo, wǒ míngtiān mǎi liǎng tiáo yú.",
+     "right": true,
+     "tag": null,
+     "ru": "Рыбу купят завтра: 明天, потом 买两条鱼, без 了.",
+     "en": "The fish will be bought tomorrow: 明天, then 买两条鱼, with no 了."
+    },
+    {
+     "text": "好，我明天买两条了鱼。",
+     "reading": "Hǎo, wǒ míngtiān mǎi liǎng tiáo le yú.",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "После счётного слова 条 сразу называют предмет. 了 здесь лишнее.",
+     "en": "After the measure word 条 the thing comes at once. 了 is not needed here."
+    }
+   ],
+   "translation_ru": "— Давай завтра есть рыбу! — Хорошо, завтра я куплю две рыбы.",
+   "gloss": "条 tiáo — счётное слово для рыбы"
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你有新书吗？",
+   "reading": "Nǐ yǒu xīn shū ma?",
+   "full": "有，我昨天买了四本新书。",
+   "full_reading": "Yǒu, wǒ zuótiān mǎile sì běn xīn shū.",
+   "options": [
+    {
+     "text": "有，我昨天买了四个新书。",
+     "reading": "Yǒu, wǒ zuótiān mǎile sì ge xīn shū.",
+     "right": false,
+     "tag": "zh-ge-for-all",
+     "ru": "Слово 新 счётного слова не меняет: книги всё равно считают через 本.",
+     "en": "The word 新 does not change the measure word: books still take 本."
+    },
+    {
+     "text": "有，我昨天买了四本新书。",
+     "reading": "Yǒu, wǒ zuótiān mǎile sì běn xīn shū.",
+     "right": true,
+     "tag": null,
+     "ru": "Книги уже куплены, и их четыре: 买了四本.",
+     "en": "The books are already bought and there are four: 买了四本."
+    },
+    {
+     "text": "有，我昨天买四本了新书。",
+     "reading": "Yǒu, wǒ zuótiān mǎi sì běn le xīn shū.",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "После 四本 сразу идёт 新书, а 了 нужно перенести к 买.",
+     "en": "新书 follows 四本 directly, and 了 should move to 买."
+    }
+   ],
+   "translation_ru": "— У тебя есть новые книги? — Есть, я вчера купил четыре новые книги.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我们下个星期去上海，我明天___火车票。",
+   "reading": "Wǒmen xià ge xīngqī qù Shànghǎi, wǒ míngtiān ___ huǒchēpiào.",
+   "full": "我们下个星期去上海，我明天买三张火车票。",
+   "full_reading": "Wǒmen xià ge xīngqī qù Shànghǎi, wǒ míngtiān mǎi sān zhāng huǒchēpiào.",
+   "options": [
+    {
+     "text": "买三个",
+     "reading": "mǎi sān ge",
+     "right": false,
+     "tag": "zh-ge-for-all",
+     "ru": "Без 了 верно, а вот билеты на поезд считают словом 张, а не 个.",
+     "en": "Leaving out 了 is right, but train tickets are counted with 张, not 个."
+    },
+    {
+     "text": "买了三张",
+     "reading": "mǎile sān zhāng",
+     "right": false,
+     "tag": "zh-le-for-plan",
+     "ru": "«Куплю» похоже на «купил», но дело ещё не сделано, и 了 здесь рано.",
+     "en": "The action is not done yet, it is planned for 明天, so 了 is too early here."
+    },
+    {
+     "text": "买三张",
+     "reading": "mǎi sān zhāng",
+     "right": true,
+     "tag": null,
+     "ru": "Билеты куплю только завтра, поэтому без 了. Для билетов нужно 张.",
+     "en": "I will buy the tickets only tomorrow, so no 了. Tickets take 张."
+    }
+   ],
+   "translation_ru": "На следующей неделе мы едем в Шанхай, завтра я куплю три билета на поезд.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "我想找工作，下个星期___公司。",
+   "reading": "Wǒ xiǎng zhǎo gōngzuò, xià ge xīngqī ___ gōngsī.",
+   "full": "我想找工作，下个星期去三个公司。",
+   "full_reading": "Wǒ xiǎng zhǎo gōngzuò, xià ge xīngqī qù sān ge gōngsī.",
+   "options": [
+    {
+     "text": "去三个",
+     "reading": "qù sān ge",
+     "right": true,
+     "tag": null,
+     "ru": "Поход ещё в планах, неделя следующая: 去 без 了.",
+     "en": "The visits are still a plan for next week: 去 without 了."
+    },
+    {
+     "text": "去了三个",
+     "reading": "qùle sān ge",
+     "right": false,
+     "tag": "zh-le-for-plan",
+     "ru": "了 здесь говорило бы, что все три компании позади. А речь о следующей неделе.",
+     "en": "了 here would say that all three visits are over. But this is about next week."
+    },
+    {
+     "text": "去三",
+     "reading": "qù sān",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "Три компании — 三个公司. Здесь после 三 ничего нет.",
+     "en": "Three companies are 三个公司. Here nothing follows 三."
+    }
+   ],
+   "translation_ru": "Я хочу найти работу, на следующей неделе пойду в три компании.",
+   "gloss": "公司 gōngsī — компания, фирма"
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Моя старшая сестра вчера купила кошку»?",
+   "full": "我姐姐昨天买了一只猫。",
+   "full_reading": "Wǒ jiějie zuótiān mǎile yì zhī māo.",
+   "options": [
+    {
+     "text": "我姐姐昨天买一只猫。",
+     "reading": "Wǒ jiějie zuótiān mǎi yì zhī māo.",
+     "right": false,
+     "tag": "zh-le-omitted",
+     "ru": "Слово 昨天 не показывает, что покупка сделана. Это делает 了 после 买.",
+     "en": "The word 昨天 does not show that the buying is done. 了 after 买 does."
+    },
+    {
+     "text": "我姐姐昨天买了一个只猫。",
+     "reading": "Wǒ jiějie zuótiān mǎile yí ge zhī māo.",
+     "right": false,
+     "tag": "zh-ge-plus-measure",
+     "ru": "Два счётных слова подряд, 个 и 只. Для кошки оставь одно 只.",
+     "en": "Two measure words in a row, 个 and 只. For a cat, keep only 只."
+    },
+    {
+     "text": "我姐姐昨天买了一只猫。",
+     "reading": "Wǒ jiějie zuótiān mǎile yì zhī māo.",
+     "right": true,
+     "tag": null,
+     "ru": "Кошка уже дома: 买了. Кошек считают словом 只.",
+     "en": "The cat is already at home: 买了. Cats are counted with 只."
+    }
+   ],
+   "translation_ru": "Моя старшая сестра вчера купила кошку.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "pick_sentence",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Как сказать: «Мой друг вчера посмотрел два стрима»?",
+   "full": "我朋友昨天看了两个直播。",
+   "full_reading": "Wǒ péngyou zuótiān kànle liǎng ge zhíbō.",
+   "options": [
+    {
+     "text": "我朋友昨天看两个了直播。",
+     "reading": "Wǒ péngyou zuótiān kàn liǎng ge le zhíbō.",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "Закончено действие «смотреть», поэтому 了 ставят к 看, а не к 两个.",
+     "en": "The action that is done is watching, so 了 goes with 看, not with 两个."
+    },
+    {
+     "text": "我朋友昨天看了两个直播。",
+     "reading": "Wǒ péngyou zuótiān kànle liǎng ge zhíbō.",
+     "right": true,
+     "tag": null,
+     "ru": "Стримы досмотрены, их два: 看了两个.",
+     "en": "The streams are watched, two of them: 看了两个."
+    },
+    {
+     "text": "我朋友昨天看两个直播。",
+     "reading": "Wǒ péngyou zuótiān kàn liǎng ge zhíbō.",
+     "right": false,
+     "tag": "zh-le-omitted",
+     "ru": "Русское «посмотрел» уже о прошлом, а 看 само этого не покажет. Нужно 看了.",
+     "en": "The Russian verb shows the past, but 看 by itself does not. You need 看了."
+    }
+   ],
+   "translation_ru": "Мой друг вчера посмотрел два стрима.",
+   "gloss": "直播 zhíbō — прямой эфир, стрим"
+  },
+  {
+   "theme": "zh-a1-le-completed",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "我明天来你家吃饭。",
+   "reading": "Wǒ míngtiān lái nǐ jiā chī fàn.",
+   "full": "太好了！我明天做三个菜。",
+   "full_reading": "Tài hǎo le! Wǒ míngtiān zuò sān ge cài.",
+   "options": [
+    {
+     "text": "太好了！我明天做三个菜。",
+     "reading": "Tài hǎo le! Wǒ míngtiān zuò sān ge cài.",
+     "right": true,
+     "tag": null,
+     "ru": "Обед ещё впереди: сначала 明天, потом 做 без 了.",
+     "en": "The meal is still ahead: first 明天, then 做 without 了."
+    },
+    {
+     "text": "太好了！我做三个菜明天。",
+     "reading": "Tài hǎo le! Wǒ zuò sān ge cài míngtiān.",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "明天 в хвосте фразы — русский порядок. Поставь его сразу после 我.",
+     "en": "明天 at the tail of the sentence is a Russian order. Put it right after 我."
+    },
+    {
+     "text": "太好了！我明天做了三个菜。",
+     "reading": "Tài hǎo le! Wǒ míngtiān zuòle sān ge cài.",
+     "right": false,
+     "tag": "zh-le-for-plan",
+     "ru": "做了 — «уже приготовлено», а гость придёт только завтра.",
+     "en": "做了 means that it is already cooked, but the guest comes only tomorrow."
+    }
+   ],
+   "translation_ru": "— Завтра я приду к тебе поесть. — Отлично! Завтра я приготовлю три блюда.",
+   "gloss": "菜 cài — блюдо"
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我们昨天去了火车站，但是___票。",
+   "reading": "Wǒmen zuótiān qùle huǒchēzhàn, dànshì ___ piào.",
+   "full": "我们昨天去了火车站，但是没买票。",
+   "full_reading": "Wǒmen zuótiān qùle huǒchēzhàn, dànshì méi mǎi piào.",
+   "options": [
+    {
+     "text": "不买",
+     "reading": "bù mǎi",
+     "right": false,
+     "tag": "zh-bu-for-mei",
+     "ru": "不买 — «не покупаем» или «не хотим покупать». О том, чего не случилось, говорят 没买.",
+     "en": "不买 means \"do not buy\" or \"do not want to buy\". For what did not happen, say 没买."
+    },
+    {
+     "text": "没买",
+     "reading": "méi mǎi",
+     "right": true,
+     "tag": null,
+     "ru": "Покупки не случилось: 没 перед 买, и 了 уже не нужно.",
+     "en": "The buying did not happen: 没 before 买, and 了 is not needed."
+    },
+    {
+     "text": "没买了",
+     "reading": "méi mǎile",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "«Купили» — 买了, но с 没 слово 了 уходит: 没买票.",
+     "en": "\"Bought\" is 买了, but with 没 the word 了 goes away: 没买票."
+    }
+   ],
+   "translation_ru": "Вчера мы ходили на вокзал, но билеты не купили.",
+   "gloss": "火车站 huǒchēzhàn — вокзал"
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你今天很累吗？",
+   "reading": "Nǐ jīntiān hěn lèi ma?",
+   "full": "对，我昨天晚上没睡觉。",
+   "full_reading": "Duì, wǒ zuótiān wǎnshang méi shuì jiào.",
+   "options": [
+    {
+     "text": "对，我昨天晚上没睡了觉。",
+     "reading": "Duì, wǒ zuótiān wǎnshang méi shuìle jiào.",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "Сна не было, и 了 между 睡 и 觉 здесь не нужно: 没睡觉.",
+     "en": "There was no sleep, so 了 is not needed between 睡 and 觉 here: 没睡觉."
+    },
+    {
+     "text": "对，我昨天晚上不睡了觉。",
+     "reading": "Duì, wǒ zuótiān wǎnshang bú shuìle jiào.",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "«Не спал» здесь собрано из «не» и 睡了. Нужно 没睡觉.",
+     "en": "This puts \"not\" and 睡了 together to say \"did not sleep\". You need 没睡觉."
+    },
+    {
+     "text": "对，我昨天晚上没睡觉。",
+     "reading": "Duì, wǒ zuótiān wǎnshang méi shuì jiào.",
+     "right": true,
+     "tag": null,
+     "ru": "Сна вчера не случилось: 没 перед 睡觉.",
+     "en": "There was no sleep last night: 没 before 睡觉."
+    }
+   ],
+   "translation_ru": "— Ты сегодня очень устал? — Да, я вчера ночью не спал.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "昨天的酒店大吗？",
+   "reading": "Zuótiān de jiǔdiàn dà ma?",
+   "full": "不大，也不贵。",
+   "full_reading": "Bú dà, yě bú guì.",
+   "options": [
+    {
+     "text": "不大，也不贵。",
+     "reading": "Bú dà, yě bú guì.",
+     "right": true,
+     "tag": null,
+     "ru": "大 — признак, поэтому 不大, как и 不贵 дальше.",
+     "en": "大 is a quality, so it is 不大, just like 不贵 after it."
+    },
+    {
+     "text": "不是大，也不贵。",
+     "reading": "Bú shì dà, yě bú guì.",
+     "right": false,
+     "tag": "zh-bushi-for-bu",
+     "ru": "В вопросе 大吗 нет 是, и в ответе оно не нужно: 不大.",
+     "en": "The question 大吗 has no 是, and the answer does not need it: 不大."
+    },
+    {
+     "text": "没大，也不贵。",
+     "reading": "Méi dà, yě bú guì.",
+     "right": false,
+     "tag": "zh-mei-before-adjective",
+     "ru": "Речь о вчерашнем, но размер гостиницы — признак. С ним 不, а не 没.",
+     "en": "This is about yesterday, but the size of a hotel is a quality. It takes 不, not 没."
+    }
+   ],
+   "translation_ru": "— Вчерашняя гостиница была большая? — Небольшая и недорогая.",
+   "gloss": "酒店 jiǔdiàn — гостиница"
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "pick_sentence",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Как сказать: «Вчера я не играл, но посмотрел два стрима»?",
+   "full": "我昨天没玩游戏，但是看了两个直播。",
+   "full_reading": "Wǒ zuótiān méi wán yóuxì, dànshì kànle liǎng ge zhíbō.",
+   "options": [
+    {
+     "text": "我昨天没玩游戏，但是看两个了直播。",
+     "reading": "Wǒ zuótiān méi wán yóuxì, dànshì kàn liǎng ge le zhíbō.",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "Начало верное. Во второй части 了 нужно поставить сразу после 看.",
+     "en": "The start is right. In the second part 了 should come right after 看."
+    },
+    {
+     "text": "我昨天不玩了游戏，但是看了两个直播。",
+     "reading": "Wǒ zuótiān bù wánle yóuxì, dànshì kànle liǎng ge zhíbō.",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "Стримы сказаны верно, а «не играл» — это 没玩, а не 不玩了.",
+     "en": "The streams are right, but \"did not play\" is 没玩, not 不玩了."
+    },
+    {
+     "text": "我昨天没玩游戏，但是看了两个直播。",
+     "reading": "Wǒ zuótiān méi wán yóuxì, dànshì kànle liǎng ge zhíbō.",
+     "right": true,
+     "tag": null,
+     "ru": "Чего не делал — 没玩, что сделал — 看了, и дальше число.",
+     "en": "What you did not do is 没玩, what you did is 看了, and then the number."
+    }
+   ],
+   "translation_ru": "Вчера я не играл, но посмотрел два стрима.",
+   "gloss": "直播 zhíbō — прямой эфир, стрим"
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "昨天的电影怎么样？",
+   "reading": "Zuótiān de diànyǐng zěnmeyàng?",
+   "full": "我们去了电影院，但是没看电影。",
+   "full_reading": "Wǒmen qùle diànyǐngyuàn, dànshì méi kàn diànyǐng.",
+   "options": [
+    {
+     "text": "我们去了电影院，但是不看电影。",
+     "reading": "Wǒmen qùle diànyǐngyuàn, dànshì bú kàn diànyǐng.",
+     "right": false,
+     "tag": "zh-bu-for-mei",
+     "ru": "不看电影 — «не смотрим фильмы», как о привычке. О вчерашнем вечере скажи 没看.",
+     "en": "不看电影 is \"do not watch films\", like a habit. About last night say 没看."
+    },
+    {
+     "text": "我们去了电影院，但是没看电影。",
+     "reading": "Wǒmen qùle diànyǐngyuàn, dànshì méi kàn diànyǐng.",
+     "right": true,
+     "tag": null,
+     "ru": "До кинотеатра дошли, а просмотра не случилось: 没看.",
+     "en": "We got to the cinema, but the watching did not happen: 没看."
+    },
+    {
+     "text": "我们去了电影院，但是没看了电影。",
+     "reading": "Wǒmen qùle diànyǐngyuàn, dànshì méi kànle diànyǐng.",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "Раз фильм не посмотрели, законченного действия нет, и 了 после 看 лишнее.",
+     "en": "The film was not watched, so there is no finished action, and 了 after 看 is extra."
+    }
+   ],
+   "translation_ru": "— Как вчерашний фильм? — Мы пошли в кинотеатр, но фильм не посмотрели.",
+   "gloss": "电影院 diànyǐngyuàn — кинотеатр"
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "昨天的比赛很好看！",
+   "reading": "Zuótiān de bǐsài hěn hǎokàn!",
+   "full": "我昨天很忙，没看比赛。",
+   "full_reading": "Wǒ zuótiān hěn máng, méi kàn bǐsài.",
+   "options": [
+    {
+     "text": "我昨天很忙，没看比赛。",
+     "reading": "Wǒ zuótiān hěn máng, méi kàn bǐsài.",
+     "right": true,
+     "tag": null,
+     "ru": "Матч прошёл без меня: 没看, потом 比赛.",
+     "en": "The match went on without me: 没看, then 比赛."
+    },
+    {
+     "text": "我昨天很忙，没看了比赛。",
+     "reading": "Wǒ zuótiān hěn máng, méi kànle bǐsài.",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "看了比赛 — это «посмотрел матч». Если не смотрел, 了 убирают.",
+     "en": "看了比赛 is \"watched the match\". If you did not, you drop 了."
+    },
+    {
+     "text": "我昨天很忙，不看了比赛。",
+     "reading": "Wǒ zuótiān hěn máng, bú kànle bǐsài.",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "«Не смотрел» — одно слово 没 перед 看, а не 不 спереди и 了 сзади.",
+     "en": "\"Did not watch\" is one word, 没, before 看, not 不 in front and 了 behind."
+    }
+   ],
+   "translation_ru": "— Вчерашний матч был интересный! — Я вчера был очень занят, не смотрел матч.",
+   "gloss": "比赛 bǐsài — матч, соревнование"
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "我昨天去了一个医院，那个医院离地铁站___。",
+   "reading": "Wǒ zuótiān qùle yí ge yīyuàn, nàge yīyuàn lí dìtiězhàn ___.",
+   "full": "我昨天去了一个医院，那个医院离地铁站不远。",
+   "full_reading": "Wǒ zuótiān qùle yí ge yīyuàn, nàge yīyuàn lí dìtiězhàn bù yuǎn.",
+   "options": [
+    {
+     "text": "不远",
+     "reading": "bù yuǎn",
+     "right": true,
+     "tag": null,
+     "ru": "Далеко или нет — это признак места: 不远.",
+     "en": "Far or not is a quality of the place: 不远."
+    },
+    {
+     "text": "不是远",
+     "reading": "bú shì yuǎn",
+     "right": false,
+     "tag": "zh-bushi-for-bu",
+     "ru": "После 离地铁站 хватает двух слов: 不 и 远. Без 是.",
+     "en": "After 离地铁站 two words are enough: 不 and 远. No 是."
+    },
+    {
+     "text": "没远",
+     "reading": "méi yuǎn",
+     "right": false,
+     "tag": "zh-mei-before-adjective",
+     "ru": "Ездил вчера, но 远 от этого не стало действием. Нужно 不.",
+     "en": "The trip was yesterday, but 远 is still not an action. You need 不."
+    }
+   ],
+   "translation_ru": "Вчера я ездил в одну больницу, она недалеко от метро.",
+   "gloss": "地铁站 dìtiězhàn — станция метро"
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Вчера Анна ходила в книжный магазин, но книг не купила»?",
+   "full": "安娜昨天去了书店，但是没买书。",
+   "full_reading": "Ānnà zuótiān qùle shūdiàn, dànshì méi mǎi shū.",
+   "options": [
+    {
+     "text": "安娜昨天去了书店，但是不买了书。",
+     "reading": "Ānnà zuótiān qùle shūdiàn, dànshì bù mǎile shū.",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "«Не» и «купила» переведены по отдельности: 不 и 买了. Вместе нужно 没买.",
+     "en": "\"Not\" and \"bought\" were translated one by one: 不 and 买了. Together you need 没买."
+    },
+    {
+     "text": "安娜昨天去了书店，但是不买书。",
+     "reading": "Ānnà zuótiān qùle shūdiàn, dànshì bù mǎi shū.",
+     "right": false,
+     "tag": "zh-bu-for-mei",
+     "ru": "«Не» в «не купила» здесь 没: речь о том, чего не случилось, а не о привычке.",
+     "en": "Here \"not\" is 没: this is about what did not happen, not about a habit."
+    },
+    {
+     "text": "安娜昨天去了书店，但是没买书。",
+     "reading": "Ānnà zuótiān qùle shūdiàn, dànshì méi mǎi shū.",
+     "right": true,
+     "tag": null,
+     "ru": "В магазине Анна была, а покупки не случилось: 没买.",
+     "en": "Anna was in the shop, but no buying happened: 没买."
+    }
+   ],
+   "translation_ru": "Вчера Анна ходила в книжный магазин, но книг не купила.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "他昨天___公司，经理很不高兴。",
+   "reading": "Tā zuótiān ___ gōngsī, jīnglǐ hěn bù gāoxìng.",
+   "full": "他昨天没去公司，经理很不高兴。",
+   "full_reading": "Tā zuótiān méi qù gōngsī, jīnglǐ hěn bù gāoxìng.",
+   "options": [
+    {
+     "text": "不去了",
+     "reading": "bú qùle",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "Перед 公司 так не говорят. Не сделал — значит, 没去.",
+     "en": "You do not say this before 公司. If he did not do it, it is 没去."
+    },
+    {
+     "text": "没去",
+     "reading": "méi qù",
+     "right": true,
+     "tag": null,
+     "ru": "Его вчера на работе не было: 没去, и сразу место.",
+     "en": "He was not at work yesterday: 没去, and then the place."
+    },
+    {
+     "text": "没去了",
+     "reading": "méi qùle",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "去了 — «пошёл», 没去 — «не пошёл». Смешивать их нельзя.",
+     "en": "去了 is \"went\", 没去 is \"did not go\". Do not mix them."
+    }
+   ],
+   "translation_ru": "Вчера он не пошёл на работу, менеджер очень недоволен.",
+   "gloss": "公司 gōngsī — компания, фирма"
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "昨天的面试怎么样？",
+   "reading": "Zuótiān de miànshì zěnmeyàng?",
+   "full": "很好，问题不难。",
+   "full_reading": "Hěn hǎo, wèntí bù nán.",
+   "options": [
+    {
+     "text": "很好，问题没难。",
+     "reading": "Hěn hǎo, wèntí méi nán.",
+     "right": false,
+     "tag": "zh-mei-before-adjective",
+     "ru": "Слово «вчерашнее» не повод для 没. Перед 难 стоит 不.",
+     "en": "The word 昨天 is no reason for 没. Before 难 you put 不."
+    },
+    {
+     "text": "很好，问题不难。",
+     "reading": "Hěn hǎo, wèntí bù nán.",
+     "right": true,
+     "tag": null,
+     "ru": "Какими были вопросы — это признак, и он берёт 不.",
+     "en": "What the questions were like is a quality, and it takes 不."
+    },
+    {
+     "text": "很好，问题不是难。",
+     "reading": "Hěn hǎo, wèntí bú shì nán.",
+     "right": false,
+     "tag": "zh-bushi-for-bu",
+     "ru": "不是 нужно в 不是学生, а «нетрудный» — просто 不难.",
+     "en": "不是 is right in 不是学生, but \"not difficult\" is just 不难."
+    }
+   ],
+   "translation_ru": "— Как вчерашнее собеседование? — Хорошо, вопросы были нетрудные.",
+   "gloss": "面试 miànshì — собеседование"
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Анна вчера не пила чай, но выпила две чашки кофе»?",
+   "full": "安娜昨天没喝茶，但是喝了两杯咖啡。",
+   "full_reading": "Ānnà zuótiān méi hē chá, dànshì hēle liǎng bēi kāfēi.",
+   "options": [
+    {
+     "text": "安娜昨天没喝茶，但是喝两杯了咖啡。",
+     "reading": "Ānnà zuótiān méi hē chá, dànshì hē liǎng bēi le kāfēi.",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "Кофе выпит, и показать это должно 喝了. После 杯 слово 了 не ставят.",
+     "en": "The coffee was drunk, and 喝了 should show it. 了 does not go after 杯."
+    },
+    {
+     "text": "安娜昨天没喝了茶，但是喝了两杯咖啡。",
+     "reading": "Ānnà zuótiān méi hēle chá, dànshì hēle liǎng bēi kāfēi.",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "了 нужно только кофе, его выпили. Чая не было: 没喝茶.",
+     "en": "Only the coffee needs 了, it was drunk. There was no tea: 没喝茶."
+    },
+    {
+     "text": "安娜昨天没喝茶，但是喝了两杯咖啡。",
+     "reading": "Ānnà zuótiān méi hē chá, dànshì hēle liǎng bēi kāfēi.",
+     "right": true,
+     "tag": null,
+     "ru": "喝 встретилось дважды: после 没 без 了, а о выпитом кофе с 了.",
+     "en": "喝 comes twice: without 了 after 没, and with 了 for the coffee she drank."
+    }
+   ],
+   "translation_ru": "Анна вчера не пила чай, но выпила две чашки кофе.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "你的新衣服呢？",
+   "reading": "Nǐ de xīn yīfu ne?",
+   "full": "我昨天去了商店，但是没买衣服。",
+   "full_reading": "Wǒ zuótiān qùle shāngdiàn, dànshì méi mǎi yīfu.",
+   "options": [
+    {
+     "text": "我昨天去了商店，但是没买衣服。",
+     "reading": "Wǒ zuótiān qùle shāngdiàn, dànshì méi mǎi yīfu.",
+     "right": true,
+     "tag": null,
+     "ru": "Объясняешь, чего не случилось: 没 и сразу 买.",
+     "en": "You explain what did not happen: 没 and straight after it 买."
+    },
+    {
+     "text": "我昨天去了商店，但是不买了衣服。",
+     "reading": "Wǒ zuótiān qùle shāngdiàn, dànshì bù mǎile yīfu.",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "买了 — «купил», но «не купил» из 不 и 买了 не собирают. Скажи 没买.",
+     "en": "买了 is \"bought\", but \"did not buy\" is not built from 不 and 买了. Say 没买."
+    },
+    {
+     "text": "我昨天去了商店，但是不买衣服。",
+     "reading": "Wǒ zuótiān qùle shāngdiàn, dànshì bù mǎi yīfu.",
+     "right": false,
+     "tag": "zh-bu-for-mei",
+     "ru": "В русском «не» одно, а здесь их два. Для «не купил» нужно 没, а не 不.",
+     "en": "Russian has one \"not\", Chinese has two here. \"Did not buy\" takes 没, not 不."
+    }
+   ],
+   "translation_ru": "— А где твоя новая одежда? — Я вчера ходил в магазин, но одежду не купил.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "小李今天___学校，他不舒服。",
+   "reading": "Xiǎo Lǐ jīntiān ___ xuéxiào, tā bù shūfu.",
+   "full": "小李今天没来学校，他不舒服。",
+   "full_reading": "Xiǎo Lǐ jīntiān méi lái xuéxiào, tā bù shūfu.",
+   "options": [
+    {
+     "text": "没来了",
+     "reading": "méi láile",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "Перед 学校 после 没来 ничего не нужно. 了 поставлено зря.",
+     "en": "After 没来 nothing is needed before 学校. 了 should not be here."
+    },
+    {
+     "text": "不来了",
+     "reading": "bù láile",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "«Не пришёл в школу» — 没来学校. С 不 и 了 перед 学校 фраза неверна.",
+     "en": "\"Did not come to school\" is 没来学校. With 不 and 了 before 学校 it is wrong."
+    },
+    {
+     "text": "没来",
+     "reading": "méi lái",
+     "right": true,
+     "tag": null,
+     "ru": "Его сегодня нет, он не пришёл: 没 и 来.",
+     "en": "He is not here today, he did not come: 没 and 来."
+    }
+   ],
+   "translation_ru": "Сяо Ли сегодня не пришёл в школу, он плохо себя чувствует.",
+   "gloss": "不舒服 bù shūfu — плохо себя чувствует"
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "我昨天买了一个电脑，电脑___，很漂亮。",
+   "reading": "Wǒ zuótiān mǎile yí ge diànnǎo, diànnǎo ___, hěn piàoliang.",
+   "full": "我昨天买了一个电脑，电脑不大，很漂亮。",
+   "full_reading": "Wǒ zuótiān mǎile yí ge diànnǎo, diànnǎo bú dà, hěn piàoliang.",
+   "options": [
+    {
+     "text": "没大",
+     "reading": "méi dà",
+     "right": false,
+     "tag": "zh-mei-before-adjective",
+     "ru": "Куплен он вчера, но 没 нужно действию. О размере говорят 不大.",
+     "en": "It was bought yesterday, but 没 is for an action. For size you say 不大."
+    },
+    {
+     "text": "不大",
+     "reading": "bú dà",
+     "right": true,
+     "tag": null,
+     "ru": "Описываешь компьютер: 不 перед признаком 大.",
+     "en": "You describe the computer: 不 before the quality 大."
+    },
+    {
+     "text": "不是大",
+     "reading": "bú shì dà",
+     "right": false,
+     "tag": "zh-bushi-for-bu",
+     "ru": "Дальше стоит 很漂亮 без 是, и «небольшой» тоже обходится без него.",
+     "en": "很漂亮 after it has no 是, and \"not big\" does not need it either."
+    }
+   ],
+   "translation_ru": "Вчера я купил компьютер, он небольшой, красивый.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "爷爷昨天去了药店，但是___药。",
+   "reading": "Yéye zuótiān qùle yàodiàn, dànshì ___ yào.",
+   "full": "爷爷昨天去了药店，但是没买药。",
+   "full_reading": "Yéye zuótiān qùle yàodiàn, dànshì méi mǎi yào.",
+   "options": [
+    {
+     "text": "没买",
+     "reading": "méi mǎi",
+     "right": true,
+     "tag": null,
+     "ru": "Дедушка вернулся без лекарства. Не сделал — это 没买.",
+     "en": "Grandpa came back without the medicine. Did not do it is 没买."
+    },
+    {
+     "text": "不买了",
+     "reading": "bù mǎile",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "Перед 药 так не скажешь: 不 и 了 нужно заменить одним 没.",
+     "en": "You cannot say this before 药: replace 不 and 了 with one word, 没."
+    },
+    {
+     "text": "不买",
+     "reading": "bù mǎi",
+     "right": false,
+     "tag": "zh-bu-for-mei",
+     "ru": "За лекарством дедушка и ходил, просто не вышло. Для этого нужно 没.",
+     "en": "Grandpa went there for the medicine, it just did not work out. That takes 没."
+    }
+   ],
+   "translation_ru": "Дедушка вчера ходил в аптеку, но лекарство не купил.",
+   "gloss": "药 yào — лекарство"
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Вчера я не пил кофе»?",
+   "full": "我昨天没喝咖啡。",
+   "full_reading": "Wǒ zuótiān méi hē kāfēi.",
+   "options": [
+    {
+     "text": "我昨天没喝咖啡。",
+     "reading": "Wǒ zuótiān méi hē kāfēi.",
+     "right": true,
+     "tag": null,
+     "ru": "Вчера этого не было, и всё сказано одним 没 перед 喝.",
+     "en": "It did not happen yesterday, and 没 before 喝 says it all."
+    },
+    {
+     "text": "我昨天不喝了咖啡。",
+     "reading": "Wǒ zuótiān bù hēle kāfēi.",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "不 и 了 вокруг 喝 не дают «не пил». Для этого есть 没喝.",
+     "en": "不 and 了 around 喝 do not make \"did not drink\". For that there is 没喝."
+    },
+    {
+     "text": "我昨天没喝了咖啡。",
+     "reading": "Wǒ zuótiān méi hēle kāfēi.",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "«Пил» — прошедшее время, но 了 здесь его не заменяет. После 没 идёт просто 喝.",
+     "en": "The past in Russian does not call for 了 here. After 没 comes just 喝."
+    }
+   ],
+   "translation_ru": "Вчера я не пил кофе.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «В прошлом году мы ездили в один город, он недалеко от Пекина»?",
+   "full": "我们去年去了一个城市，那个城市离北京不远。",
+   "full_reading": "Wǒmen qùnián qùle yí ge chéngshì, nàge chéngshì lí Běijīng bù yuǎn.",
+   "options": [
+    {
+     "text": "我们去年去了一个城市，那个城市离北京没远。",
+     "reading": "Wǒmen qùnián qùle yí ge chéngshì, nàge chéngshì lí Běijīng méi yuǎn.",
+     "right": false,
+     "tag": "zh-mei-before-adjective",
+     "ru": "Город стоит там же и сейчас. «Недалеко» — 不远, без 没.",
+     "en": "The city is still in the same place. \"Not far\" is 不远, without 没."
+    },
+    {
+     "text": "我们去年去了一个城市，那个城市离北京不是远。",
+     "reading": "Wǒmen qùnián qùle yí ge chéngshì, nàge chéngshì lí Běijīng bú shì yuǎn.",
+     "right": false,
+     "tag": "zh-bushi-for-bu",
+     "ru": "Между 不 и 远 вставлено 是. «Недалеко» говорят короче: 不远.",
+     "en": "是 has been put between 不 and 远. \"Not far\" is shorter: 不远."
+    },
+    {
+     "text": "我们去年去了一个城市，那个城市离北京不远。",
+     "reading": "Wǒmen qùnián qùle yí ge chéngshì, nàge chéngshì lí Běijīng bù yuǎn.",
+     "right": true,
+     "tag": null,
+     "ru": "Поездка — действие с 了, а расстояние — признак: 不远.",
+     "en": "The trip is an action with 了, but the distance is a quality: 不远."
+    }
+   ],
+   "translation_ru": "В прошлом году мы ездили в один город, он недалеко от Пекина.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "pick_sentence",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Как сказать: «Вчера Сяо Ван не ходил на работу, но сделал пять звонков»?",
+   "full": "小王昨天没去公司，但是打了五个电话。",
+   "full_reading": "Xiǎo Wáng zuótiān méi qù gōngsī, dànshì dǎle wǔ ge diànhuà.",
+   "options": [
+    {
+     "text": "小王昨天不去了公司，但是打了五个电话。",
+     "reading": "Xiǎo Wáng zuótiān bú qùle gōngsī, dànshì dǎle wǔ ge diànhuà.",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "Про звонки всё верно. А «не ходил» — это 没去, одно слово вместо 不 и 了.",
+     "en": "The calls are right. But \"did not go\" is 没去, one word in place of 不 and 了."
+    },
+    {
+     "text": "小王昨天没去公司，但是打了五个电话。",
+     "reading": "Xiǎo Wáng zuótiān méi qù gōngsī, dànshì dǎle wǔ ge diànhuà.",
+     "right": true,
+     "tag": null,
+     "ru": "На работе не был — 没去, звонки сделал — 打了五个.",
+     "en": "He was not at work: 没去. He made the calls: 打了五个."
+    },
+    {
+     "text": "小王昨天没去公司，但是打五个了电话。",
+     "reading": "Xiǎo Wáng zuótiān méi qù gōngsī, dànshì dǎ wǔ ge le diànhuà.",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "五个电话 идёт без разрыва, а 了 ставят раньше, после 打.",
+     "en": "五个电话 is not split, and 了 comes earlier, after 打."
+    }
+   ],
+   "translation_ru": "Вчера Сяо Ван не ходил на работу, но сделал пять звонков.",
+   "gloss": "公司 gōngsī — компания, фирма"
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我今天早上___饭，现在很想吃东西。",
+   "reading": "Wǒ jīntiān zǎoshang ___ fàn, xiànzài hěn xiǎng chī dōngxi.",
+   "full": "我今天早上没吃饭，现在很想吃东西。",
+   "full_reading": "Wǒ jīntiān zǎoshang méi chī fàn, xiànzài hěn xiǎng chī dōngxi.",
+   "options": [
+    {
+     "text": "不吃了",
+     "reading": "bù chīle",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "Перед 饭 нужно 没吃. Сочетание 不吃了 здесь ломает фразу.",
+     "en": "Before 饭 you need 没吃. The words 不吃了 break the sentence here."
+    },
+    {
+     "text": "没吃",
+     "reading": "méi chī",
+     "right": true,
+     "tag": null,
+     "ru": "Завтрака утром не было: 没吃, без 了.",
+     "en": "There was no breakfast this morning: 没吃, without 了."
+    },
+    {
+     "text": "没吃了",
+     "reading": "méi chīle",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "没 уже говорит, что дело не сделано. 了 рядом с ним здесь не нужно.",
+     "en": "没 already says that it was not done. You do not need 了 beside it here."
+    }
+   ],
+   "translation_ru": "Сегодня утром я не ел, сейчас очень хочу есть.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "昨天的考试___，我很高兴。",
+   "reading": "Zuótiān de kǎoshì ___, wǒ hěn gāoxìng.",
+   "full": "昨天的考试不难，我很高兴。",
+   "full_reading": "Zuótiān de kǎoshì bù nán, wǒ hěn gāoxìng.",
+   "options": [
+    {
+     "text": "不是难",
+     "reading": "bú shì nán",
+     "right": false,
+     "tag": "zh-bushi-for-bu",
+     "ru": "是 здесь лишнее: перед признаком стоит одно 不.",
+     "en": "是 is extra here: before a quality you put just 不."
+    },
+    {
+     "text": "没难",
+     "reading": "méi nán",
+     "right": false,
+     "tag": "zh-mei-before-adjective",
+     "ru": "没 говорят о действии, которого не было, а 难 — это признак: 不难.",
+     "en": "没 is for an action that did not happen, but 难 is a quality: 不难."
+    },
+    {
+     "text": "不难",
+     "reading": "bù nán",
+     "right": true,
+     "tag": null,
+     "ru": "Говорим, каким был экзамен. Для признака нужно 不, даже о прошлом.",
+     "en": "We say what the exam was like. A quality takes 不, even about the past."
+    }
+   ],
+   "translation_ru": "Вчерашний экзамен был нетрудный, я очень рад.",
+   "gloss": "考试 kǎoshì — экзамен"
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Мама вчера не купила рыбу, но купила четыре яблока»?",
+   "full": "妈妈昨天没买鱼，但是买了四个苹果。",
+   "full_reading": "Māma zuótiān méi mǎi yú, dànshì mǎile sì ge píngguǒ.",
+   "options": [
+    {
+     "text": "妈妈昨天没买鱼，但是买了四个苹果。",
+     "reading": "Māma zuótiān méi mǎi yú, dànshì mǎile sì ge píngguǒ.",
+     "right": true,
+     "tag": null,
+     "ru": "Не купила — 没买 без 了, купила четыре — 买了四个.",
+     "en": "Did not buy is 没买 without 了, bought four is 买了四个."
+    },
+    {
+     "text": "妈妈昨天没买了鱼，但是买了四个苹果。",
+     "reading": "Māma zuótiān méi mǎile yú, dànshì mǎile sì ge píngguǒ.",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "Вторая часть верна, а в первой 没 и 了 стоят вместе. Нужно 没买鱼.",
+     "en": "The second part is right, but the first has 没 and 了 together. You need 没买鱼."
+    },
+    {
+     "text": "妈妈昨天没买鱼，但是买四个了苹果。",
+     "reading": "Māma zuótiān méi mǎi yú, dànshì mǎi sì ge le píngguǒ.",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "Яблоки куплены, но 了 должно стоять у 买, а не после 四个.",
+     "en": "The apples are bought, but 了 should stand by 买, not after 四个."
+    }
+   ],
+   "translation_ru": "Мама вчера не купила рыбу, но купила четыре яблока.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "哥哥昨天去了手机店，但是___手机。",
+   "reading": "Gēge zuótiān qùle shǒujīdiàn, dànshì ___ shǒujī.",
+   "full": "哥哥昨天去了手机店，但是没买手机。",
+   "full_reading": "Gēge zuótiān qùle shǒujīdiàn, dànshì méi mǎi shǒujī.",
+   "options": [
+    {
+     "text": "没买了",
+     "reading": "méi mǎile",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "В 去了 слово 了 нужно, а после 没 его убирают: 没买手机.",
+     "en": "In 去了 the word 了 is needed, but after 没 you drop it: 没买手机."
+    },
+    {
+     "text": "不买",
+     "reading": "bù mǎi",
+     "right": false,
+     "tag": "zh-bu-for-mei",
+     "ru": "不 подошло бы к привычке, а здесь одно вчерашнее дело, которое не случилось.",
+     "en": "不 would suit a habit, but this is one thing that did not happen yesterday."
+    },
+    {
+     "text": "没买",
+     "reading": "méi mǎi",
+     "right": true,
+     "tag": null,
+     "ru": "Поход был, покупки не было. «Не купил» — 没买.",
+     "en": "He went there, but there was no buying. \"Did not buy\" is 没买."
+    }
+   ],
+   "translation_ru": "Старший брат вчера ходил в салон связи, но телефон не купил.",
+   "gloss": "手机店 shǒujīdiàn — магазин телефонов"
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "昨天我的队友都很忙，我们___游戏。",
+   "reading": "Zuótiān wǒ de duìyǒu dōu hěn máng, wǒmen ___ yóuxì.",
+   "full": "昨天我的队友都很忙，我们没玩游戏。",
+   "full_reading": "Zuótiān wǒ de duìyǒu dōu hěn máng, wǒmen méi wán yóuxì.",
+   "options": [
+    {
+     "text": "不玩了",
+     "reading": "bù wánle",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "Сразу за этими словами идёт 游戏, и так не говорят. Верно 没玩游戏.",
+     "en": "游戏 comes right after these words, and that is not said. The right form is 没玩游戏."
+    },
+    {
+     "text": "没玩",
+     "reading": "méi wán",
+     "right": true,
+     "tag": null,
+     "ru": "Вчера игра не состоялась: 没玩.",
+     "en": "The game did not take place yesterday: 没玩."
+    },
+    {
+     "text": "没玩了",
+     "reading": "méi wánle",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "После 没 глагол стоит без 了, даже когда говорят о вчерашнем дне.",
+     "en": "After 没 the verb stands without 了 here, even when you speak about yesterday."
+    }
+   ],
+   "translation_ru": "Вчера все мои товарищи по команде были заняты, мы не играли.",
+   "gloss": "队友 duìyǒu — товарищ по команде"
+  },
+  {
+   "theme": "zh-a1-mei-past",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "昨天的比赛难吗？",
+   "reading": "Zuótiān de bǐsài nán ma?",
+   "full": "不难，我们的队友都很好。",
+   "full_reading": "Bù nán, wǒmen de duìyǒu dōu hěn hǎo.",
+   "options": [
+    {
+     "text": "不难，我们的队友都很好。",
+     "reading": "Bù nán, wǒmen de duìyǒu dōu hěn hǎo.",
+     "right": true,
+     "tag": null,
+     "ru": "В вопросе признак 难, и «нет» на него — 不难.",
+     "en": "The question is about the quality 难, and \"no\" to it is 不难."
+    },
+    {
+     "text": "不是难，我们的队友都很好。",
+     "reading": "Bú shì nán, wǒmen de duìyǒu dōu hěn hǎo.",
+     "right": false,
+     "tag": "zh-bushi-for-bu",
+     "ru": "Отвечая, повтори слово 难 и поставь перед ним только 不.",
+     "en": "To answer, repeat the word 难 and put only 不 before it."
+    },
+    {
+     "text": "没难，我们的队友都很好。",
+     "reading": "Méi nán, wǒmen de duìyǒu dōu hěn hǎo.",
+     "right": false,
+     "tag": "zh-mei-before-adjective",
+     "ru": "Матч уже прошёл, но 没 к 难 не добавляют: это не действие.",
+     "en": "The match is over, but you do not add 没 to 难: it is not an action."
+    }
+   ],
+   "translation_ru": "— Вчерашний матч был трудный? — Нетрудный, все наши товарищи по команде очень хорошие.",
+   "gloss": "队友 duìyǒu — товарищ по команде"
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我奶奶以前___咖啡。",
+   "reading": "Wǒ nǎinai yǐqián ___ kāfēi.",
+   "full": "我奶奶以前常常喝咖啡。",
+   "full_reading": "Wǒ nǎinai yǐqián chángcháng hē kāfēi.",
+   "options": [
+    {
+     "text": "喝常常",
+     "reading": "hē chángcháng",
+     "right": false,
+     "tag": "zh-chang-after-verb",
+     "ru": "По-русски можно и «пила часто», а 常常 ставят только до 喝.",
+     "en": "In Russian \"often\" can follow the verb, but 常常 goes before 喝."
+    },
+    {
+     "text": "常常喝",
+     "reading": "chángcháng hē",
+     "right": true,
+     "tag": null,
+     "ru": "Это привычка: 以前 уже говорит о прошлом, а 常常 стоит перед 喝.",
+     "en": "It is a habit: 以前 already shows the past, and 常常 stands before 喝."
+    },
+    {
+     "text": "常常喝了",
+     "reading": "chángcháng hēle",
+     "right": false,
+     "tag": "zh-le-on-habit",
+     "ru": "«Пила» — прошедшее время, но привычка не одно законченное дело. 了 не нужно.",
+     "en": "The past alone does not call for 了. A habit is not one finished action."
+    }
+   ],
+   "translation_ru": "Моя бабушка раньше часто пила кофе.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "奶奶家离我家很近，我们以前每天一起___。",
+   "reading": "Nǎinai jiā lí wǒ jiā hěn jìn, wǒmen yǐqián měi tiān yìqǐ ___.",
+   "full": "奶奶家离我家很近，我们以前每天一起喝茶。",
+   "full_reading": "Nǎinai jiā lí wǒ jiā hěn jìn, wǒmen yǐqián měi tiān yìqǐ hē chá.",
+   "options": [
+    {
+     "text": "喝茶了",
+     "reading": "hē chá le",
+     "right": false,
+     "tag": "zh-le-final-for-past",
+     "ru": "Чтобы сказать «пили», 了 в конец не добавляют. Хватает 以前.",
+     "en": "You do not add 了 at the end to say \"used to drink\". 以前 is enough."
+    },
+    {
+     "text": "喝了茶",
+     "reading": "hēle chá",
+     "right": false,
+     "tag": "zh-le-on-habit",
+     "ru": "喝了 — «выпили», один раз. С 每天 нужно просто 喝.",
+     "en": "喝了 is about drinking it once. With 每天 you need just 喝."
+    },
+    {
+     "text": "喝茶",
+     "reading": "hē chá",
+     "right": true,
+     "tag": null,
+     "ru": "Каждый день — это привычка: просто 喝茶.",
+     "en": "Every day means a habit: just 喝茶."
+    }
+   ],
+   "translation_ru": "Бабушкин дом близко от моего, раньше мы каждый день вместе пили чай.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Раньше он был студентом и каждый день ездил на метро»?",
+   "full": "他以前是学生，每天坐地铁。",
+   "full_reading": "Tā yǐqián shì xuésheng, měi tiān zuò dìtiě.",
+   "options": [
+    {
+     "text": "他以前是学生，每天坐地铁。",
+     "reading": "Tā yǐqián shì xuésheng, měi tiān zuò dìtiě.",
+     "right": true,
+     "tag": null,
+     "ru": "Кем был и что делал каждый день — то и другое без 了.",
+     "en": "What he was and what he did every day: both go without 了."
+    },
+    {
+     "text": "他以前是学生，每天坐了地铁。",
+     "reading": "Tā yǐqián shì xuésheng, měi tiān zuòle dìtiě.",
+     "right": false,
+     "tag": "zh-le-on-habit",
+     "ru": "Начало верное, но «каждый день ездил» — привычка: 每天坐地铁.",
+     "en": "The start is right, but \"went every day\" is a habit: 每天坐地铁."
+    },
+    {
+     "text": "他以前是了学生，每天坐地铁。",
+     "reading": "Tā yǐqián shìle xuésheng, měi tiān zuò dìtiě.",
+     "right": false,
+     "tag": "zh-le-after-state-verb",
+     "ru": "Вторая часть верна, а в первой 了 после 是 лишнее.",
+     "en": "The second part is right, but in the first one 了 after 是 is extra."
+    }
+   ],
+   "translation_ru": "Раньше он был студентом и каждый день ездил на метро.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Сяо Ли вчера выпил три чашки кофе, а раньше каждый день пил чай»?",
+   "full": "小李昨天喝了三杯咖啡，以前每天喝茶。",
+   "full_reading": "Xiǎo Lǐ zuótiān hēle sān bēi kāfēi, yǐqián měi tiān hē chá.",
+   "options": [
+    {
+     "text": "小李昨天喝了三杯咖啡，以前每天喝了茶。",
+     "reading": "Xiǎo Lǐ zuótiān hēle sān bēi kāfēi, yǐqián měi tiān hēle chá.",
+     "right": false,
+     "tag": "zh-le-on-habit",
+     "ru": "Первое 了 нужно, второе нет: чай был каждый день.",
+     "en": "The first 了 is needed, the second is not: the tea was every day."
+    },
+    {
+     "text": "小李昨天喝三杯了咖啡，以前每天喝茶。",
+     "reading": "Xiǎo Lǐ zuótiān hē sān bēi le kāfēi, yǐqián měi tiān hē chá.",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "Привычка сказана верно, а о вчерашнем нужно 喝了三杯: 了 сразу после 喝.",
+     "en": "The habit is right, but for yesterday you need 喝了三杯: 了 right after 喝."
+    },
+    {
+     "text": "小李昨天喝了三杯咖啡，以前每天喝茶。",
+     "reading": "Xiǎo Lǐ zuótiān hēle sān bēi kāfēi, yǐqián měi tiān hē chá.",
+     "right": true,
+     "tag": null,
+     "ru": "Вчера — одно законченное дело с 了, раньше — привычка без 了.",
+     "en": "Yesterday is one finished action with 了, before is a habit without 了."
+    }
+   ],
+   "translation_ru": "Сяо Ли вчера выпил три чашки кофе, а раньше каждый день пил чай.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «Раньше он часто покупал новые телефоны»?",
+   "full": "他以前常常买新手机。",
+   "full_reading": "Tā yǐqián chángcháng mǎi xīn shǒujī.",
+   "options": [
+    {
+     "text": "他以前买常常新手机。",
+     "reading": "Tā yǐqián mǎi chángcháng xīn shǒujī.",
+     "right": false,
+     "tag": "zh-chang-after-verb",
+     "ru": "После 买 сразу называют покупку, а «часто» говорят до него.",
+     "en": "After 买 you name the thing at once, and \"often\" comes before it."
+    },
+    {
+     "text": "他以前常常买新手机。",
+     "reading": "Tā yǐqián chángcháng mǎi xīn shǒujī.",
+     "right": true,
+     "tag": null,
+     "ru": "Покупал не раз, это привычка, и 买 стоит без 了.",
+     "en": "He did it many times, it is a habit, so 买 has no 了."
+    },
+    {
+     "text": "他以前常常买了新手机。",
+     "reading": "Tā yǐqián chángcháng mǎile xīn shǒujī.",
+     "right": false,
+     "tag": "zh-le-on-habit",
+     "ru": "买了 — об одной сделанной покупке. С 常常 речь о многих.",
+     "en": "买了 is about one finished purchase. With 常常 there were many."
+    }
+   ],
+   "translation_ru": "Раньше он часто покупал новые телефоны.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你爸爸是老师吗？",
+   "reading": "Nǐ bàba shì lǎoshī ma?",
+   "full": "他以前是老师。",
+   "full_reading": "Tā yǐqián shì lǎoshī.",
+   "options": [
+    {
+     "text": "他以前是老师。",
+     "reading": "Tā yǐqián shì lǎoshī.",
+     "right": true,
+     "tag": null,
+     "ru": "Кем человек был, говорят через 以前 и простое 是.",
+     "en": "What someone used to be is said with 以前 and the plain 是."
+    },
+    {
+     "text": "他以前是了老师。",
+     "reading": "Tā yǐqián shìle lǎoshī.",
+     "right": false,
+     "tag": "zh-le-after-state-verb",
+     "ru": "«Был» — не 是了. О прошлом говорят то же 是, что и о настоящем.",
+     "en": "\"Was\" is not 是了. 是 stays the same for now and for the past."
+    },
+    {
+     "text": "他以前是老师了。",
+     "reading": "Tā yǐqián shì lǎoshī le.",
+     "right": false,
+     "tag": "zh-le-final-for-past",
+     "ru": "以前 уже перевело «раньше был», и 了 после 老师 не нужно.",
+     "en": "以前 already says \"used to be\", so 了 after 老师 is not needed."
+    }
+   ],
+   "translation_ru": "— Твой папа учитель? — Раньше он был учителем.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "pick_sentence",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Как сказать: «Раньше я не знал, что ты врач»?",
+   "full": "我以前不知道你是医生。",
+   "full_reading": "Wǒ yǐqián bù zhīdào nǐ shì yīshēng.",
+   "options": [
+    {
+     "text": "我以前不知道你是医生。",
+     "reading": "Wǒ yǐqián bù zhīdào nǐ shì yīshēng.",
+     "right": true,
+     "tag": null,
+     "ru": "«Не знал» — 不知道, и сразу то, чего не знал.",
+     "en": "\"Did not know\" is 不知道, followed at once by the fact."
+    },
+    {
+     "text": "我以前不知道了你是医生。",
+     "reading": "Wǒ yǐqián bù zhīdàole nǐ shì yīshēng.",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "После 知道 сразу идёт 你是医生. 了 между ними мешает.",
+     "en": "你是医生 follows 知道 directly. 了 between them is in the way."
+    },
+    {
+     "text": "我以前没知道你是医生。",
+     "reading": "Wǒ yǐqián méi zhīdào nǐ shì yīshēng.",
+     "right": false,
+     "tag": "zh-mei-for-bu",
+     "ru": "В русском «не» одно, а здесь выбирают: к 知道 идёт 不.",
+     "en": "Russian has one \"not\", but here you choose: 知道 takes 不."
+    }
+   ],
+   "translation_ru": "Раньше я не знал, что ты врач.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Раньше мы часто ходили в этот парк»?",
+   "full": "我们以前常常去这个公园。",
+   "full_reading": "Wǒmen yǐqián chángcháng qù zhège gōngyuán.",
+   "options": [
+    {
+     "text": "我们以前常常去这个公园了。",
+     "reading": "Wǒmen yǐqián chángcháng qù zhège gōngyuán le.",
+     "right": false,
+     "tag": "zh-le-final-for-past",
+     "ru": "了 в конце не делает фразу прошлой. О прошлом уже сказало 以前.",
+     "en": "了 at the end does not make the sentence past. 以前 has already done that."
+    },
+    {
+     "text": "我们以前去常常这个公园。",
+     "reading": "Wǒmen yǐqián qù chángcháng zhège gōngyuán.",
+     "right": false,
+     "tag": "zh-chang-after-verb",
+     "ru": "常常 вклинилось между 去 и местом. Верни его к началу: 常常去.",
+     "en": "常常 has slipped in between 去 and the place. Move it forward: 常常去."
+    },
+    {
+     "text": "我们以前常常去这个公园。",
+     "reading": "Wǒmen yǐqián chángcháng qù zhège gōngyuán.",
+     "right": true,
+     "tag": null,
+     "ru": "以前, потом 常常, потом 去. Для прошлой привычки этого хватает.",
+     "en": "以前, then 常常, then 去. For a past habit that is enough."
+    }
+   ],
+   "translation_ru": "Раньше мы часто ходили в этот парк.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "您喝咖啡吗？",
+   "reading": "Nín hē kāfēi ma?",
+   "full": "不喝。我以前每天喝咖啡。",
+   "full_reading": "Bù hē. Wǒ yǐqián měi tiān hē kāfēi.",
+   "options": [
+    {
+     "text": "不喝。我以前每天喝了咖啡。",
+     "reading": "Bù hē. Wǒ yǐqián měi tiān hēle kāfēi.",
+     "right": false,
+     "tag": "zh-le-on-habit",
+     "ru": "«Каждый день пил» — не «выпил». Для привычки 喝 нужно без 了.",
+     "en": "\"Drank every day\" is not one finished action. A habit needs 喝 without 了."
+    },
+    {
+     "text": "不喝。我以前每天喝咖啡。",
+     "reading": "Bù hē. Wǒ yǐqián měi tiān hē kāfēi.",
+     "right": true,
+     "tag": null,
+     "ru": "Так говорят о прежней привычке: 以前每天 и обычное 喝.",
+     "en": "This is how you speak of an old habit: 以前每天 and the plain 喝."
+    },
+    {
+     "text": "不喝。我以前每天喝咖啡了。",
+     "reading": "Bù hē. Wǒ yǐqián měi tiān hē kāfēi le.",
+     "right": false,
+     "tag": "zh-le-final-for-past",
+     "ru": "Конец фразы 了 не просит: 每天 рассказывает, как было раньше.",
+     "en": "The end of the sentence does not need 了: 每天 tells how things used to be."
+    }
+   ],
+   "translation_ru": "— Вы пьёте кофе? — Не пью. Раньше я каждый день пил кофе.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Анна раньше была в Пекине и каждый день учила китайский»?",
+   "full": "安娜以前在北京，每天学习汉语。",
+   "full_reading": "Ānnà yǐqián zài Běijīng, měi tiān xuéxí Hànyǔ.",
+   "options": [
+    {
+     "text": "安娜以前在了北京，每天学习汉语。",
+     "reading": "Ānnà yǐqián zàile Běijīng, měi tiān xuéxí Hànyǔ.",
+     "right": false,
+     "tag": "zh-le-after-state-verb",
+     "ru": "在 говорит, где человек находится, и 了 перед 北京 не берёт.",
+     "en": "在 says where a person is, and it takes no 了 before 北京."
+    },
+    {
+     "text": "安娜以前在北京，每天学习汉语。",
+     "reading": "Ānnà yǐqián zài Běijīng, měi tiān xuéxí Hànyǔ.",
+     "right": true,
+     "tag": null,
+     "ru": "Где была — просто 在, что делала каждый день — просто 学习.",
+     "en": "Where she was is just 在, what she did every day is just 学习."
+    },
+    {
+     "text": "安娜以前在北京，每天学习了汉语。",
+     "reading": "Ānnà yǐqián zài Běijīng, měi tiān xuéxíle Hànyǔ.",
+     "right": false,
+     "tag": "zh-le-on-habit",
+     "ru": "Учёба шла каждый день. Это не одно сделанное дело, и 了 ни к чему.",
+     "en": "The studying went on every day. It is not one finished action, so no 了."
+    }
+   ],
+   "translation_ru": "Анна раньше была в Пекине и каждый день учила китайский.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "pick_sentence",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Как сказать: «Вчера мы посмотрели два стрима, а раньше каждый день играли в игры»?",
+   "full": "我们昨天看了两个直播，以前每天玩游戏。",
+   "full_reading": "Wǒmen zuótiān kànle liǎng ge zhíbō, yǐqián měi tiān wán yóuxì.",
+   "options": [
+    {
+     "text": "我们昨天看了两个直播，以前每天玩了游戏。",
+     "reading": "Wǒmen zuótiān kànle liǎng ge zhíbō, yǐqián měi tiān wánle yóuxì.",
+     "right": false,
+     "tag": "zh-le-on-habit",
+     "ru": "О стримах верно. Но 每天玩 — привычка, и там 了 убирают.",
+     "en": "The streams are right. But 每天玩 is a habit, and there you drop 了."
+    },
+    {
+     "text": "我们昨天看两个了直播，以前每天玩游戏。",
+     "reading": "Wǒmen zuótiān kàn liǎng ge le zhíbō, yǐqián měi tiān wán yóuxì.",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "У стримов 了 стоит после 两个, а должно идти сразу за 看.",
+     "en": "In the part about the streams 了 stands after 两个, but it should follow 看."
+    },
+    {
+     "text": "我们昨天看了两个直播，以前每天玩游戏。",
+     "reading": "Wǒmen zuótiān kànle liǎng ge zhíbō, yǐqián měi tiān wán yóuxì.",
+     "right": true,
+     "tag": null,
+     "ru": "Два стрима досмотрены — 看了, а игра была привычкой — 玩.",
+     "en": "The two streams are finished: 看了. Playing was a habit: 玩."
+    }
+   ],
+   "translation_ru": "Вчера мы посмотрели два стрима, а раньше каждый день играли в игры.",
+   "gloss": "直播 zhíbō — прямой эфир, стрим"
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "我哥哥以前___比赛。",
+   "reading": "Wǒ gēge yǐqián ___ bǐsài.",
+   "full": "我哥哥以前常常看比赛。",
+   "full_reading": "Wǒ gēge yǐqián chángcháng kàn bǐsài.",
+   "options": [
+    {
+     "text": "常常看",
+     "reading": "chángcháng kàn",
+     "right": true,
+     "tag": null,
+     "ru": "常常 перед глаголом, а сам 看 не меняется, хоть речь и о прошлом.",
+     "en": "常常 is before the verb, and 看 does not change, even about the past."
+    },
+    {
+     "text": "常常看了",
+     "reading": "chángcháng kànle",
+     "right": false,
+     "tag": "zh-le-on-habit",
+     "ru": "Русское «смотрел» не требует 了: брат делал это часто, а не один раз.",
+     "en": "The past does not ask for 了 here: he did it often, not just once."
+    },
+    {
+     "text": "看常常",
+     "reading": "kàn chángcháng",
+     "right": false,
+     "tag": "zh-chang-after-verb",
+     "ru": "Порядок обратный: нужно 常常看, а потом 比赛.",
+     "en": "The order is reversed: you need 常常看 and then 比赛."
+    }
+   ],
+   "translation_ru": "Мой старший брат раньше часто смотрел матчи.",
+   "gloss": "比赛 bǐsài — матч, соревнование"
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Как сказать: «Раньше я был менеджером»?",
+   "full": "我以前是经理。",
+   "full_reading": "Wǒ yǐqián shì jīnglǐ.",
+   "options": [
+    {
+     "text": "我以前是了经理。",
+     "reading": "Wǒ yǐqián shìle jīnglǐ.",
+     "right": false,
+     "tag": "zh-le-after-state-verb",
+     "ru": "Русское «был» — прошедшее время, но к 是 слово 了 так не добавляют.",
+     "en": "The Russian verb is in the past, but you do not add 了 to 是 like this."
+    },
+    {
+     "text": "我以前是经理了。",
+     "reading": "Wǒ yǐqián shì jīnglǐ le.",
+     "right": false,
+     "tag": "zh-le-final-for-past",
+     "ru": "Фраза закончена на слове 经理. Прошлое показано раньше, словом 以前.",
+     "en": "The sentence is complete at 经理. The past is shown earlier, by 以前."
+    },
+    {
+     "text": "我以前是经理。",
+     "reading": "Wǒ yǐqián shì jīnglǐ.",
+     "right": true,
+     "tag": null,
+     "ru": "Прошлая работа: 以前 перед 是, и больше ничего.",
+     "en": "A past job: 以前 before 是, and nothing more."
+    }
+   ],
+   "translation_ru": "Раньше я был менеджером.",
+   "gloss": "经理 jīnglǐ — менеджер, управляющий"
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你的汉语很好！",
+   "reading": "Nǐ de Hànyǔ hěn hǎo!",
+   "full": "谢谢！我以前不会说汉语。",
+   "full_reading": "Xièxie! Wǒ yǐqián bú huì shuō Hànyǔ.",
+   "options": [
+    {
+     "text": "谢谢！我以前没会说汉语。",
+     "reading": "Xièxie! Wǒ yǐqián méi huì shuō Hànyǔ.",
+     "right": false,
+     "tag": "zh-mei-for-bu",
+     "ru": "没 здесь не подходит: 不会说 верно и о сейчас, и о прошлом.",
+     "en": "没 does not fit here: 不会说 is right both for now and for the past."
+    },
+    {
+     "text": "谢谢！我以前不会说汉语。",
+     "reading": "Xièxie! Wǒ yǐqián bú huì shuō Hànyǔ.",
+     "right": true,
+     "tag": null,
+     "ru": "Чего не умел, говорят через 不会, и 以前 показывает прошлое.",
+     "en": "What you could not do is said with 不会, and 以前 shows the past."
+    },
+    {
+     "text": "谢谢！我以前不会了说汉语。",
+     "reading": "Xièxie! Wǒ yǐqián bú huìle shuō Hànyǔ.",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "会 и 说 стоят рядом, и 了 между ними не вставляют.",
+     "en": "会 and 说 stand side by side, and 了 does not go between them."
+    }
+   ],
+   "translation_ru": "— У тебя хороший китайский! — Спасибо! Раньше я не умел говорить по-китайски.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": true,
+   "sentence": "我和小王以前___电话。",
+   "reading": "Wǒ hé Xiǎo Wáng yǐqián ___ diànhuà.",
+   "full": "我和小王以前常常打电话。",
+   "full_reading": "Wǒ hé Xiǎo Wáng yǐqián chángcháng dǎ diànhuà.",
+   "options": [
+    {
+     "text": "常常打",
+     "reading": "chángcháng dǎ",
+     "right": true,
+     "tag": null,
+     "ru": "Звонили много раз, это привычка: 常常 и обычный глагол 打.",
+     "en": "There were many calls, it is a habit: 常常 and the plain verb 打."
+    },
+    {
+     "text": "常常打了",
+     "reading": "chángcháng dǎle",
+     "right": false,
+     "tag": "zh-le-on-habit",
+     "ru": "了 подошло бы к одному звонку, который уже сделан, а не к привычке.",
+     "en": "了 would suit one finished call, not a habit."
+    },
+    {
+     "text": "打常常",
+     "reading": "dǎ chángcháng",
+     "right": false,
+     "tag": "zh-chang-after-verb",
+     "ru": "打电话 не разбивают словом 常常. Оно идёт впереди.",
+     "en": "Do not split 打电话 with 常常. It goes in front."
+    }
+   ],
+   "translation_ru": "Мы с Сяо Ваном раньше часто созванивались.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "我和队友以前每天___。",
+   "reading": "Wǒ hé duìyǒu yǐqián měi tiān ___.",
+   "full": "我和队友以前每天玩游戏。",
+   "full_reading": "Wǒ hé duìyǒu yǐqián měi tiān wán yóuxì.",
+   "options": [
+    {
+     "text": "玩游戏",
+     "reading": "wán yóuxì",
+     "right": true,
+     "tag": null,
+     "ru": "Играли изо дня в день: 玩游戏 без 了.",
+     "en": "They played day after day: 玩游戏 without 了."
+    },
+    {
+     "text": "玩游戏了",
+     "reading": "wán yóuxì le",
+     "right": false,
+     "tag": "zh-le-final-for-past",
+     "ru": "Прошлое здесь видно по 以前, и ставить 了 последним словом незачем.",
+     "en": "以前 shows the past here, so there is no need for 了 as the last word."
+    },
+    {
+     "text": "玩了游戏",
+     "reading": "wánle yóuxì",
+     "right": false,
+     "tag": "zh-le-on-habit",
+     "ru": "了 после 玩 показывает одно завершённое дело, а здесь каждый день.",
+     "en": "了 after 玩 shows one finished action, but this was every day."
+    }
+   ],
+   "translation_ru": "Мы с товарищем по команде раньше играли каждый день.",
+   "gloss": "队友 duìyǒu — товарищ по команде"
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我以前___他的名字。",
+   "reading": "Wǒ yǐqián ___ tā de míngzi.",
+   "full": "我以前不知道他的名字。",
+   "full_reading": "Wǒ yǐqián bù zhīdào tā de míngzi.",
+   "options": [
+    {
+     "text": "没知道",
+     "reading": "méi zhīdào",
+     "right": false,
+     "tag": "zh-mei-for-bu",
+     "ru": "«Не купил» — 没买, а вот «не знал» — 不知道.",
+     "en": "\"Did not buy\" is 没买, but \"did not know\" is 不知道."
+    },
+    {
+     "text": "不知道了",
+     "reading": "bù zhīdàole",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "«Не знал» собрано из 不 и 了. Перед 他的名字 нужно просто 不知道.",
+     "en": "This builds \"did not know\" from 不 and 了. Before 他的名字 you need just 不知道."
+    },
+    {
+     "text": "不知道",
+     "reading": "bù zhīdào",
+     "right": true,
+     "tag": null,
+     "ru": "知道 — не дело, а состояние, и «не» с ним 不, даже о прошлом.",
+     "en": "知道 is a state, not an action, and \"not\" with it is 不, even about the past."
+    }
+   ],
+   "translation_ru": "Раньше я не знал его имени.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Вчера она прочитала две книги, а раньше часто смотрела телевизор»?",
+   "full": "她昨天看了两本书，以前常常看电视。",
+   "full_reading": "Tā zuótiān kànle liǎng běn shū, yǐqián chángcháng kàn diànshì.",
+   "options": [
+    {
+     "text": "她昨天看两本了书，以前常常看电视。",
+     "reading": "Tā zuótiān kàn liǎng běn le shū, yǐqián chángcháng kàn diànshì.",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "两本书 разорвано словом 了. Верно 看了两本书.",
+     "en": "了 has split 两本书. The right form is 看了两本书."
+    },
+    {
+     "text": "她昨天看了两本书，以前常常看电视。",
+     "reading": "Tā zuótiān kànle liǎng běn shū, yǐqián chángcháng kàn diànshì.",
+     "right": true,
+     "tag": null,
+     "ru": "看 здесь дважды: с 了 о двух прочитанных книгах, без 了 о привычке.",
+     "en": "看 comes twice: with 了 for the two books, without 了 for the habit."
+    },
+    {
+     "text": "她昨天看了两本书，以前常常看了电视。",
+     "reading": "Tā zuótiān kànle liǎng běn shū, yǐqián chángcháng kànle diànshì.",
+     "right": false,
+     "tag": "zh-le-on-habit",
+     "ru": "常常 говорит, что так было много раз. Такому 看 слово 了 не нужно.",
+     "en": "常常 says that it happened many times. That 看 does not need 了."
+    }
+   ],
+   "translation_ru": "Вчера она прочитала две книги, а раньше часто смотрела телевизор.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "学校很远，我以前每天___。",
+   "reading": "Xuéxiào hěn yuǎn, wǒ yǐqián měi tiān ___.",
+   "full": "学校很远，我以前每天坐地铁。",
+   "full_reading": "Xuéxiào hěn yuǎn, wǒ yǐqián měi tiān zuò dìtiě.",
+   "options": [
+    {
+     "text": "坐地铁了",
+     "reading": "zuò dìtiě le",
+     "right": false,
+     "tag": "zh-le-final-for-past",
+     "ru": "了 в конце значило бы «теперь по-другому», а 以前 говорит о том, что было.",
+     "en": "了 at the end would mean a new situation, but 以前 is about how it used to be."
+    },
+    {
+     "text": "坐地铁",
+     "reading": "zuò dìtiě",
+     "right": true,
+     "tag": null,
+     "ru": "每天 и 以前 говорят о привычке в прошлом. 坐地铁 остаётся как есть.",
+     "en": "每天 and 以前 speak of a past habit. 坐地铁 stays as it is."
+    },
+    {
+     "text": "坐了地铁",
+     "reading": "zuòle dìtiě",
+     "right": false,
+     "tag": "zh-le-on-habit",
+     "ru": "Дорога каждый день — не одно законченное дело, и 了 после 坐 не ставят.",
+     "en": "A trip every day is not one finished action, so 坐 takes no 了."
+    }
+   ],
+   "translation_ru": "Школа далеко, раньше я каждый день ездил на метро.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как сказать: «Моя мама раньше была медсестрой»?",
+   "full": "我妈妈以前是护士。",
+   "full_reading": "Wǒ māma yǐqián shì hùshi.",
+   "options": [
+    {
+     "text": "我妈妈以前是了护士。",
+     "reading": "Wǒ māma yǐqián shìle hùshi.",
+     "right": false,
+     "tag": "zh-le-after-state-verb",
+     "ru": "是 — не законченное дело, поэтому 了 к нему здесь не присоединяют.",
+     "en": "是 is not a finished action, so 了 is not attached to it here."
+    },
+    {
+     "text": "我妈妈以前是护士了。",
+     "reading": "Wǒ māma yǐqián shì hùshi le.",
+     "right": false,
+     "tag": "zh-le-final-for-past",
+     "ru": "Не ставь 了 после 护士: вместе с 以前 оно здесь не подходит.",
+     "en": "Do not put 了 after 护士: it does not fit here together with 以前."
+    },
+    {
+     "text": "我妈妈以前是护士。",
+     "reading": "Wǒ māma yǐqián shì hùshi.",
+     "right": true,
+     "tag": null,
+     "ru": "«Была» здесь 以前是: время показывает 以前, а не глагол.",
+     "en": "\"Was\" here is 以前是: the time is shown by 以前, not by the verb."
+    }
+   ],
+   "translation_ru": "Моя мама раньше была медсестрой.",
+   "gloss": "护士 hùshi — медсестра"
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "我以前___这个公司在上海。",
+   "reading": "Wǒ yǐqián ___ zhège gōngsī zài Shànghǎi.",
+   "full": "我以前不知道这个公司在上海。",
+   "full_reading": "Wǒ yǐqián bù zhīdào zhège gōngsī zài Shànghǎi.",
+   "options": [
+    {
+     "text": "不知道",
+     "reading": "bù zhīdào",
+     "right": true,
+     "tag": null,
+     "ru": "Не знал факта: 不 перед 知道, и форма не меняется.",
+     "en": "You did not know a fact: 不 before 知道, and the form does not change."
+    },
+    {
+     "text": "没知道",
+     "reading": "méi zhīdào",
+     "right": false,
+     "tag": "zh-mei-for-bu",
+     "ru": "没 ставят к делу, которое не сделано. Знание — не дело: 不知道.",
+     "en": "没 goes with an action that was not done. Knowing is not such an action: 不知道."
+    },
+    {
+     "text": "不知道了",
+     "reading": "bù zhīdàole",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "Дальше идёт целая фраза 这个公司在上海, и 了 перед ней лишнее.",
+     "en": "A whole sentence follows, 这个公司在上海, and 了 before it is extra."
+    }
+   ],
+   "translation_ru": "Раньше я не знал, что эта компания в Шанхае.",
+   "gloss": "公司 gōngsī — компания, фирма"
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "你以前玩这个游戏吗？",
+   "reading": "Nǐ yǐqián wán zhège yóuxì ma?",
+   "full": "对，我以前常常玩这个游戏。",
+   "full_reading": "Duì, wǒ yǐqián chángcháng wán zhège yóuxì.",
+   "options": [
+    {
+     "text": "对，我以前玩常常这个游戏。",
+     "reading": "Duì, wǒ yǐqián wán chángcháng zhège yóuxì.",
+     "right": false,
+     "tag": "zh-chang-after-verb",
+     "ru": "«Играл часто» переведено слово в слово. По-китайски сначала 常常, потом 玩.",
+     "en": "This is a word-for-word \"played often\". In Chinese 常常 comes first, then 玩."
+    },
+    {
+     "text": "对，我以前常常玩这个游戏了。",
+     "reading": "Duì, wǒ yǐqián chángcháng wán zhège yóuxì le.",
+     "right": false,
+     "tag": "zh-le-final-for-past",
+     "ru": "Последнее 了 здесь лишнее: что это было раньше, видно по 以前.",
+     "en": "The last 了 is extra here: 以前 shows that it was before."
+    },
+    {
+     "text": "对，我以前常常玩这个游戏。",
+     "reading": "Duì, wǒ yǐqián chángcháng wán zhège yóuxì.",
+     "right": true,
+     "tag": null,
+     "ru": "Прошлая привычка: 以前, 常常 и 玩 безо всяких добавок.",
+     "en": "A past habit: 以前, 常常 and 玩 with nothing added."
+    }
+   ],
+   "translation_ru": "— Ты раньше играл в эту игру? — Да, раньше я часто играл в эту игру.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你以前怎么去公司？",
+   "reading": "Nǐ yǐqián zěnme qù gōngsī?",
+   "full": "我以前每天骑自行车。",
+   "full_reading": "Wǒ yǐqián měi tiān qí zìxíngchē.",
+   "options": [
+    {
+     "text": "我以前每天骑自行车了。",
+     "reading": "Wǒ yǐqián měi tiān qí zìxíngchē le.",
+     "right": false,
+     "tag": "zh-le-final-for-past",
+     "ru": "После 自行车 фразу нужно закончить. 了 здесь ничего не добавляет.",
+     "en": "The sentence should end after 自行车. 了 adds nothing here."
+    },
+    {
+     "text": "我以前每天骑自行车。",
+     "reading": "Wǒ yǐqián měi tiān qí zìxíngchē.",
+     "right": true,
+     "tag": null,
+     "ru": "В вопросе 去 без 了, и в ответе 骑 тоже: речь о привычке.",
+     "en": "The question has 去 without 了, and so does 骑 in the answer: it is a habit."
+    },
+    {
+     "text": "我以前每天骑了自行车。",
+     "reading": "Wǒ yǐqián měi tiān qíle zìxíngchē.",
+     "right": false,
+     "tag": "zh-le-on-habit",
+     "ru": "«Ездил» хочется перевести через 了, но на велосипеде ездили каждый день.",
+     "en": "It is tempting to add 了 for the past, but these rides were every day."
+    }
+   ],
+   "translation_ru": "— Как ты раньше добирался на работу? — Раньше я каждый день ездил на велосипеде.",
+   "gloss": "公司 gōngsī — компания, фирма"
+  },
+  {
+   "theme": "zh-a1-le-not-past",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "我爷爷以前___用电脑。",
+   "reading": "Wǒ yéye yǐqián ___ yòng diànnǎo.",
+   "full": "我爷爷以前不会用电脑。",
+   "full_reading": "Wǒ yéye yǐqián bú huì yòng diànnǎo.",
+   "options": [
+    {
+     "text": "不会",
+     "reading": "bú huì",
+     "right": true,
+     "tag": null,
+     "ru": "Не умел — 不会, а 以前 само относит это к прошлому.",
+     "en": "\"Could not\" is 不会, and 以前 itself puts it in the past."
+    },
+    {
+     "text": "不会了",
+     "reading": "bú huìle",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "Между 会 и 用 слово 了 не ставят, хоть это и было раньше.",
+     "en": "You do not put 了 between 会 and 用, even though it was before."
+    },
+    {
+     "text": "没会",
+     "reading": "méi huì",
+     "right": false,
+     "tag": "zh-mei-for-bu",
+     "ru": "会 — умение, а не действие, которого не случилось. С ним 不.",
+     "en": "会 is a skill, not an action that did not happen. It takes 不."
+    }
+   ],
+   "translation_ru": "Мой дедушка раньше не умел пользоваться компьютером.",
+   "gloss": "用 yòng — пользоваться"
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "你看，火车___！",
+   "reading": "Nǐ kàn, huǒchē ___!",
+   "full": "你看，火车来了！",
+   "full_reading": "Nǐ kàn, huǒchē lái le!",
+   "options": [
+    {
+     "text": "来",
+     "reading": "lái",
+     "right": false,
+     "tag": "zh-le-omitted-change",
+     "ru": "Одно 来 не показывает, что поезд уже здесь. Нужно 来了.",
+     "en": "来 alone does not show that the train is here now. You need 来了."
+    },
+    {
+     "text": "来了",
+     "reading": "lái le",
+     "right": true,
+     "tag": null,
+     "ru": "Только что поезда не было, и вот он здесь: 了 в конце.",
+     "en": "A moment ago there was no train, and now it is here: 了 at the end."
+    },
+    {
+     "text": "是来",
+     "reading": "shì lái",
+     "right": false,
+     "tag": "zh-shi-before-verb",
+     "ru": "是 здесь не помогает. О новом говорит 了 после 来.",
+     "en": "是 does not help here. It is 了 after 来 that tells the news."
+    }
+   ],
+   "translation_ru": "Смотри, поезд пришёл!",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "您是学生吗？",
+   "reading": "Nín shì xuésheng ma?",
+   "full": "我现在不是学生了，我想找工作。",
+   "full_reading": "Wǒ xiànzài bú shì xuésheng le, wǒ xiǎng zhǎo gōngzuò.",
+   "options": [
+    {
+     "text": "我现在不是了学生，我想找工作。",
+     "reading": "Wǒ xiànzài bú shìle xuésheng, wǒ xiǎng zhǎo gōngzuò.",
+     "right": false,
+     "tag": "zh-le-inside-no-longer",
+     "ru": "Слово 学生 должно стоять до 了, а не после него.",
+     "en": "The word 学生 should stand before 了, not after it."
+    },
+    {
+     "text": "我现在多不是学生，我想找工作。",
+     "reading": "Wǒ xiànzài duō bú shì xuésheng, wǒ xiǎng zhǎo gōngzuò.",
+     "right": false,
+     "tag": "zh-duo-for-no-longer",
+     "ru": "Русское «больше» перевели словом 多. Его убирают, а в конец ставят 了.",
+     "en": "The Russian \"no longer\" was translated with 多. Drop it and put 了 at the end."
+    },
+    {
+     "text": "我现在不是学生了，我想找工作。",
+     "reading": "Wǒ xiànzài bú shì xuésheng le, wǒ xiǎng zhǎo gōngzuò.",
+     "right": true,
+     "tag": null,
+     "ru": "Учёба позади, это новая ситуация: 不是学生了.",
+     "en": "The studies are over, this is a new situation: 不是学生了."
+    }
+   ],
+   "translation_ru": "— Вы студент? — Я больше не студент, я хочу найти работу.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我的新家离公司很近，我现在___。",
+   "reading": "Wǒ de xīn jiā lí gōngsī hěn jìn, wǒ xiànzài ___.",
+   "full": "我的新家离公司很近，我现在不坐地铁了。",
+   "full_reading": "Wǒ de xīn jiā lí gōngsī hěn jìn, wǒ xiànzài bú zuò dìtiě le.",
+   "options": [
+    {
+     "text": "不坐地铁了",
+     "reading": "bú zuò dìtiě le",
+     "right": true,
+     "tag": null,
+     "ru": "Метро больше не нужно: 不坐地铁 и 了 в конце.",
+     "en": "The metro is not needed any more: 不坐地铁 and 了 at the end."
+    },
+    {
+     "text": "不坐了地铁",
+     "reading": "bú zuòle dìtiě",
+     "right": false,
+     "tag": "zh-le-inside-no-longer",
+     "ru": "Перемена относится ко всей фразе, поэтому 了 идёт после 地铁.",
+     "en": "The change is about the whole sentence, so 了 comes after 地铁."
+    },
+    {
+     "text": "坐不地铁了",
+     "reading": "zuò bú dìtiě le",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "По-русски можно «езжу не на метро», а 不 стоит перед глаголом 坐.",
+     "en": "Russian can put \"not\" before the metro, but 不 stands before the verb 坐."
+    }
+   ],
+   "translation_ru": "Мой новый дом близко от работы, я больше не езжу на метро.",
+   "gloss": "公司 gōngsī — компания, фирма"
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "pick_sentence",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Как сказать: «Я больше не смотрю его стримы»?",
+   "full": "我不看他的直播了。",
+   "full_reading": "Wǒ bú kàn tā de zhíbō le.",
+   "options": [
+    {
+     "text": "我多不看他的直播。",
+     "reading": "Wǒ duō bú kàn tā de zhíbō.",
+     "right": false,
+     "tag": "zh-duo-for-no-longer",
+     "ru": "Русское «больше не» — ловушка: 多 его не передаёт, а 不…了 передаёт.",
+     "en": "The Russian phrase is a trap: 多 does not say \"no longer\", 不…了 does."
+    },
+    {
+     "text": "我不看了他的直播。",
+     "reading": "Wǒ bú kànle tā de zhíbō.",
+     "right": false,
+     "tag": "zh-le-inside-no-longer",
+     "ru": "После 看 нужно назвать, что именно, а 了 оставить на конец.",
+     "en": "After 看 you name what you watch, and leave 了 for the end."
+    },
+    {
+     "text": "我不看他的直播了。",
+     "reading": "Wǒ bú kàn tā de zhíbō le.",
+     "right": true,
+     "tag": null,
+     "ru": "Раньше смотрел, теперь перестал: 了 в конце, после 直播.",
+     "en": "You used to watch and have stopped: 了 at the end, after 直播."
+    }
+   ],
+   "translation_ru": "Я больше не смотрю его стримы.",
+   "gloss": "直播 zhíbō — прямой эфир, стрим"
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "已经八点了，我们的出租车呢？",
+   "reading": "Yǐjīng bā diǎn le, wǒmen de chūzūchē ne?",
+   "full": "你看，我们的出租车来了！",
+   "full_reading": "Nǐ kàn, wǒmen de chūzūchē lái le!",
+   "options": [
+    {
+     "text": "你看，我们的出租车是来！",
+     "reading": "Nǐ kàn, wǒmen de chūzūchē shì lái!",
+     "right": false,
+     "tag": "zh-shi-before-verb",
+     "ru": "После 出租车 сразу идёт 来, без 是, а в конце 了.",
+     "en": "来 follows 出租车 directly, without 是, and 了 comes at the end."
+    },
+    {
+     "text": "你看，我们的出租车来了！",
+     "reading": "Nǐ kàn, wǒmen de chūzūchē lái le!",
+     "right": true,
+     "tag": null,
+     "ru": "Такси ждали, и вот оно. Перемену показывает 了.",
+     "en": "They were waiting for the taxi, and here it is. 了 shows the change."
+    },
+    {
+     "text": "你看，我们的出租车来！",
+     "reading": "Nǐ kàn, wǒmen de chūzūchē lái!",
+     "right": false,
+     "tag": "zh-le-omitted-change",
+     "ru": "Такси только что не было, и вот оно здесь. Без 了 этой новости не слышно.",
+     "en": "The taxi was not here, and now it is. Without 了 you do not hear this news."
+    }
+   ],
+   "translation_ru": "— Уже восемь часов, где же наше такси? — Смотри, наше такси приехало!",
+   "gloss": "出租车 chūzūchē — такси"
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "小李现在是汉语老师，___。",
+   "reading": "Xiǎo Lǐ xiànzài shì Hànyǔ lǎoshī, ___.",
+   "full": "小李现在是汉语老师，不是程序员了。",
+   "full_reading": "Xiǎo Lǐ xiànzài shì Hànyǔ lǎoshī, bú shì chéngxùyuán le.",
+   "options": [
+    {
+     "text": "不是程序员了",
+     "reading": "bú shì chéngxùyuán le",
+     "right": true,
+     "tag": null,
+     "ru": "Работа сменилась, и об этом говорит 了 после 程序员.",
+     "en": "The job has changed, and 了 after 程序员 tells us so."
+    },
+    {
+     "text": "是不程序员了",
+     "reading": "shì bù chéngxùyuán le",
+     "right": false,
+     "tag": "zh-bu-after-shi",
+     "ru": "不 ставят перед 是, как в 不是老师. Порядок 是不 здесь неверный.",
+     "en": "不 goes before 是, as in 不是老师. The order 是不 is wrong here."
+    },
+    {
+     "text": "多不是程序员",
+     "reading": "duō bú shì chéngxùyuán",
+     "right": false,
+     "tag": "zh-duo-for-no-longer",
+     "ru": "Ни «больше», ни 多 в китайской фразе нет. Есть 不是…了.",
+     "en": "The Chinese sentence has no word for \"more\" and no 多. It has 不是…了."
+    }
+   ],
+   "translation_ru": "Сяо Ли сейчас учитель китайского, он больше не программист.",
+   "gloss": "程序员 chéngxùyuán — программист"
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "安娜学习汉语吗？",
+   "reading": "Ānnà xuéxí Hànyǔ ma?",
+   "full": "她现在很忙，不学习汉语了。",
+   "full_reading": "Tā xiànzài hěn máng, bù xuéxí Hànyǔ le.",
+   "options": [
+    {
+     "text": "她现在很忙，不学习汉语了。",
+     "reading": "Tā xiànzài hěn máng, bù xuéxí Hànyǔ le.",
+     "right": true,
+     "tag": null,
+     "ru": "Анна учила, но перестала: 不学习, а в конце 了.",
+     "en": "Anna was studying but has stopped: 不学习, and 了 at the end."
+    },
+    {
+     "text": "她现在很忙，学习不汉语了。",
+     "reading": "Tā xiànzài hěn máng, xuéxí bú Hànyǔ le.",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "不 вклинилось между 学习 и 汉语. Ему место перед 学习.",
+     "en": "不 has slipped in between 学习 and 汉语. Its place is before 学习."
+    },
+    {
+     "text": "她现在很忙，多不学习汉语。",
+     "reading": "Tā xiànzài hěn máng, duō bù xuéxí Hànyǔ.",
+     "right": false,
+     "tag": "zh-duo-for-no-longer",
+     "ru": "«Больше не учит» — не 多不. Перестать что-то делать — 不…了.",
+     "en": "\"No longer studies\" is not 多不. To stop doing something is 不…了."
+    }
+   ],
+   "translation_ru": "— Анна учит китайский? — Она сейчас очень занята, больше не учит китайский.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "快看，地铁___！我们走吧！",
+   "reading": "Kuài kàn, dìtiě ___! Wǒmen zǒu ba!",
+   "full": "快看，地铁来了！我们走吧！",
+   "full_reading": "Kuài kàn, dìtiě lái le! Wǒmen zǒu ba!",
+   "options": [
+    {
+     "text": "来",
+     "reading": "lái",
+     "right": false,
+     "tag": "zh-le-omitted-change",
+     "ru": "По-русски хватает «подъехал», а в китайском перемену показывает 了.",
+     "en": "In Russian the verb is enough, but in Chinese 了 shows the change."
+    },
+    {
+     "text": "是来",
+     "reading": "shì lái",
+     "right": false,
+     "tag": "zh-shi-before-verb",
+     "ru": "Перед 来 слово 是 не нужно, а вот 了 после него не хватает.",
+     "en": "There is no need for 是 before 来, but 了 after it is missing."
+    },
+    {
+     "text": "来了",
+     "reading": "lái le",
+     "right": true,
+     "tag": null,
+     "ru": "Поезд метро подошёл, пора идти: 来 и 了.",
+     "en": "The metro train has arrived, time to go: 来 and 了."
+    }
+   ],
+   "translation_ru": "Скорее смотри, поезд метро подъехал! Пойдём!",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "他是你们的队长吗？",
+   "reading": "Tā shì nǐmen de duìzhǎng ma?",
+   "full": "他现在不是队长了。",
+   "full_reading": "Tā xiànzài bú shì duìzhǎng le.",
+   "options": [
+    {
+     "text": "他现在多不是队长。",
+     "reading": "Tā xiànzài duō bú shì duìzhǎng.",
+     "right": false,
+     "tag": "zh-duo-for-no-longer",
+     "ru": "«Больше не капитан» — 不是队长了. Для 多 здесь нет места.",
+     "en": "\"No longer the captain\" is 不是队长了. There is no place for 多 here."
+    },
+    {
+     "text": "他现在不是队长了。",
+     "reading": "Tā xiànzài bú shì duìzhǎng le.",
+     "right": true,
+     "tag": null,
+     "ru": "Был капитаном, но это изменилось: 了 закрывает фразу.",
+     "en": "He was the captain, but that has changed: 了 closes the sentence."
+    },
+    {
+     "text": "他现在是不队长了。",
+     "reading": "Tā xiànzài shì bú duìzhǎng le.",
+     "right": false,
+     "tag": "zh-bu-after-shi",
+     "ru": "Сначала 不, потом 是: 不是队长了. Здесь они поменялись местами.",
+     "en": "First 不, then 是: 不是队长了. Here they have changed places."
+    }
+   ],
+   "translation_ru": "— Он ваш капитан? — Он больше не капитан.",
+   "gloss": "队长 duìzhǎng — капитан команды"
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Мой сын больше не пьёт молоко»?",
+   "full": "我儿子不喝牛奶了。",
+   "full_reading": "Wǒ érzi bù hē niúnǎi le.",
+   "options": [
+    {
+     "text": "我儿子多不喝牛奶。",
+     "reading": "Wǒ érzi duō bù hē niúnǎi.",
+     "right": false,
+     "tag": "zh-duo-for-no-longer",
+     "ru": "«Больше не пьёт» переведено по словам. Вместо 多 нужно 了 в конце.",
+     "en": "\"No longer\" was translated word for word. In place of 多 you need 了 at the end."
+    },
+    {
+     "text": "我儿子不喝牛奶了。",
+     "reading": "Wǒ érzi bù hē niúnǎi le.",
+     "right": true,
+     "tag": null,
+     "ru": "Раньше пил, теперь нет. Это и значит 不…了.",
+     "en": "He used to drink it and now he does not. That is what 不…了 means."
+    },
+    {
+     "text": "我儿子喝不牛奶了。",
+     "reading": "Wǒ érzi hē bù niúnǎi le.",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "Русское «не» бывает и после глагола, а 不 здесь стоит только перед 喝.",
+     "en": "The Russian \"not\" can also follow the verb, but here 不 stands only before 喝."
+    }
+   ],
+   "translation_ru": "Мой сын больше не пьёт молоко.",
+   "gloss": "牛奶 niúnǎi — молоко"
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "pick_sentence",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Как сказать: «Мой друг больше не играет в эту игру»?",
+   "full": "我朋友不玩这个游戏了。",
+   "full_reading": "Wǒ péngyou bù wán zhège yóuxì le.",
+   "options": [
+    {
+     "text": "我朋友玩不这个游戏了。",
+     "reading": "Wǒ péngyou wán bú zhège yóuxì le.",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "Перед 这个 слову 不 не место. Скажи 不玩这个游戏了.",
+     "en": "不 has no place before 这个. Say 不玩这个游戏了."
+    },
+    {
+     "text": "我朋友不玩了这个游戏。",
+     "reading": "Wǒ péngyou bù wánle zhège yóuxì.",
+     "right": false,
+     "tag": "zh-le-inside-no-longer",
+     "ru": "了 стоит посередине, а «больше не» требует его в самом конце.",
+     "en": "了 stands in the middle, but \"no longer\" needs it at the very end."
+    },
+    {
+     "text": "我朋友不玩这个游戏了。",
+     "reading": "Wǒ péngyou bù wán zhège yóuxì le.",
+     "right": true,
+     "tag": null,
+     "ru": "Друг перестал играть: 不玩, какая игра, и 了.",
+     "en": "The friend has stopped playing: 不玩, which game, and 了."
+    }
+   ],
+   "translation_ru": "Мой друг больше не играет в эту игру.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 你姐姐是学生吗？ B: 她现在___，她有工作。",
+   "reading": "A: Nǐ jiějie shì xuésheng ma? B: Tā xiànzài ___, tā yǒu gōngzuò.",
+   "full": "A: 你姐姐是学生吗？ B: 她现在不是学生了，她有工作。",
+   "full_reading": "A: Nǐ jiějie shì xuésheng ma? B: Tā xiànzài bú shì xuésheng le, tā yǒu gōngzuò.",
+   "options": [
+    {
+     "text": "不是学生了",
+     "reading": "bú shì xuésheng le",
+     "right": true,
+     "tag": null,
+     "ru": "Была студенткой, теперь нет: 不是…了, и 了 в самом конце.",
+     "en": "She was a student and now she is not: 不是…了, with 了 at the very end."
+    },
+    {
+     "text": "是不学生了",
+     "reading": "shì bù xuésheng le",
+     "right": false,
+     "tag": "zh-bu-after-shi",
+     "ru": "了 на месте, но 不 нужно перед 是: 不是学生了.",
+     "en": "了 is in place, but 不 must go before 是: 不是学生了."
+    },
+    {
+     "text": "不是了学生",
+     "reading": "bú shìle xuésheng",
+     "right": false,
+     "tag": "zh-le-inside-no-longer",
+     "ru": "了 поставлено сразу после 是. Оно должно идти за словом 学生.",
+     "en": "了 stands right after 是. It should come after the word 学生."
+    }
+   ],
+   "translation_ru": "— Твоя старшая сестра студентка? — Она уже не студентка, у неё есть работа.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我弟弟以前每天喝可乐，现在___。",
+   "reading": "Wǒ dìdi yǐqián měi tiān hē kělè, xiànzài ___.",
+   "full": "我弟弟以前每天喝可乐，现在不喝可乐了。",
+   "full_reading": "Wǒ dìdi yǐqián měi tiān hē kělè, xiànzài bù hē kělè le.",
+   "options": [
+    {
+     "text": "不喝了可乐",
+     "reading": "bù hēle kělè",
+     "right": false,
+     "tag": "zh-le-inside-no-longer",
+     "ru": "Со словом 可乐 правило простое: сначала оно, потом 了.",
+     "en": "With the word 可乐 it is simple: first the drink, then 了."
+    },
+    {
+     "text": "喝不可乐了",
+     "reading": "hē bù kělè le",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "Не перед «колой» нужно 不, а перед 喝.",
+     "en": "不 should not stand before the cola but before 喝."
+    },
+    {
+     "text": "不喝可乐了",
+     "reading": "bù hē kělè le",
+     "right": true,
+     "tag": null,
+     "ru": "Привычка кончилась: 不喝可乐, и в самом конце 了.",
+     "en": "The habit is over: 不喝可乐, and 了 at the very end."
+    }
+   ],
+   "translation_ru": "Мой младший брат раньше каждый день пил колу, а теперь больше не пьёт.",
+   "gloss": "可乐 kělè — кола"
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我哥哥没有时间，他现在___。",
+   "reading": "Wǒ gēge méiyǒu shíjiān, tā xiànzài ___.",
+   "full": "我哥哥没有时间，他现在不学习英语了。",
+   "full_reading": "Wǒ gēge méiyǒu shíjiān, tā xiànzài bù xuéxí Yīngyǔ le.",
+   "options": [
+    {
+     "text": "不学习了英语",
+     "reading": "bù xuéxíle Yīngyǔ",
+     "right": false,
+     "tag": "zh-le-inside-no-longer",
+     "ru": "Между 学习 и 英语 ничего не нужно, 了 стоит последним.",
+     "en": "Nothing is needed between 学习 and 英语, 了 comes last."
+    },
+    {
+     "text": "不学习英语了",
+     "reading": "bù xuéxí Yīngyǔ le",
+     "right": true,
+     "tag": null,
+     "ru": "Учёба прекратилась, и 了 ставят после 英语.",
+     "en": "The studying has stopped, and 了 goes after 英语."
+    },
+    {
+     "text": "多不学习英语",
+     "reading": "duō bù xuéxí Yīngyǔ",
+     "right": false,
+     "tag": "zh-duo-for-no-longer",
+     "ru": "Слово 多 тут от русского «больше». По-китайски это 了 в конце.",
+     "en": "The word 多 comes from the Russian phrase. In Chinese it is 了 at the end."
+    }
+   ],
+   "translation_ru": "У моего старшего брата нет времени, он больше не учит английский.",
+   "gloss": "时间 shíjiān — время"
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Скорее смотри, такси приехало!»",
+   "full": "快看，出租车来了！",
+   "full_reading": "Kuài kàn, chūzūchē lái le!",
+   "options": [
+    {
+     "text": "快看，出租车来了！",
+     "reading": "Kuài kàn, chūzūchē lái le!",
+     "right": true,
+     "tag": null,
+     "ru": "Такси только что появилось: 来了.",
+     "en": "The taxi has just appeared: 来了."
+    },
+    {
+     "text": "快看，出租车是来！",
+     "reading": "Kuài kàn, chūzūchē shì lái!",
+     "right": false,
+     "tag": "zh-shi-before-verb",
+     "ru": "«Приехало» — это 来了. Слово 是 перед глаголом здесь лишнее.",
+     "en": "\"Has arrived\" is 来了. The word 是 before the verb is extra here."
+    },
+    {
+     "text": "快看，出租车来！",
+     "reading": "Kuài kàn, chūzūchē lái!",
+     "right": false,
+     "tag": "zh-le-omitted-change",
+     "ru": "Такси уже здесь, а во фразе этого не слышно: нет 了 в конце.",
+     "en": "The taxi is here, but the sentence does not say so: there is no 了 at the end."
+    }
+   ],
+   "translation_ru": "Скорее смотри, такси приехало!",
+   "gloss": "出租车 chūzūchē — такси"
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Он мне больше не друг»?",
+   "full": "他不是我朋友了。",
+   "full_reading": "Tā bú shì wǒ péngyou le.",
+   "options": [
+    {
+     "text": "他不是我朋友了。",
+     "reading": "Tā bú shì wǒ péngyou le.",
+     "right": true,
+     "tag": null,
+     "ru": "Дружба кончилась. 了 стоит после 我朋友, последним.",
+     "en": "The friendship is over. 了 stands after 我朋友, last of all."
+    },
+    {
+     "text": "他是不我朋友了。",
+     "reading": "Tā shì bù wǒ péngyou le.",
+     "right": false,
+     "tag": "zh-bu-after-shi",
+     "ru": "«Он не друг» — 他不是, а не 他是不. 不 стоит раньше.",
+     "en": "\"He is not a friend\" is 他不是, not 他是不. 不 comes earlier."
+    },
+    {
+     "text": "他不是了我朋友。",
+     "reading": "Tā bú shìle wǒ péngyou.",
+     "right": false,
+     "tag": "zh-le-inside-no-longer",
+     "ru": "После 是 идёт 我朋友, а 了 ждёт конца фразы.",
+     "en": "我朋友 comes after 是, and 了 waits for the end of the sentence."
+    }
+   ],
+   "translation_ru": "Он мне больше не друг.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你要咖啡吗？",
+   "reading": "Nǐ yào kāfēi ma?",
+   "full": "不要，谢谢！我不喝咖啡了。",
+   "full_reading": "Bú yào, xièxie! Wǒ bù hē kāfēi le.",
+   "options": [
+    {
+     "text": "不要，谢谢！我不喝了咖啡。",
+     "reading": "Bú yào, xièxie! Wǒ bù hēle kāfēi.",
+     "right": false,
+     "tag": "zh-le-inside-no-longer",
+     "ru": "После 喝 сразу 咖啡. Место 了 — в самом конце.",
+     "en": "咖啡 follows 喝 directly. The place of 了 is at the very end."
+    },
+    {
+     "text": "不要，谢谢！我喝不咖啡了。",
+     "reading": "Bú yào, xièxie! Wǒ hē bù kāfēi le.",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "«Не пью» — 不喝, а не 喝不. Конец фразы при этом верный.",
+     "en": "\"Do not drink\" is 不喝, not 喝不. The end of the sentence is right."
+    },
+    {
+     "text": "不要，谢谢！我不喝咖啡了。",
+     "reading": "Bú yào, xièxie! Wǒ bù hē kāfēi le.",
+     "right": true,
+     "tag": null,
+     "ru": "Отказываешься и объясняешь, что изменилось: 不喝咖啡了.",
+     "en": "You refuse and say what has changed: 不喝咖啡了."
+    }
+   ],
+   "translation_ru": "— Тебе кофе? — Нет, спасибо! Я больше не пью кофе.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как сказать: «Дедушка больше не принимает это лекарство»?",
+   "full": "爷爷不吃这个药了。",
+   "full_reading": "Yéye bù chī zhège yào le.",
+   "options": [
+    {
+     "text": "爷爷多不吃这个药。",
+     "reading": "Yéye duō bù chī zhège yào.",
+     "right": false,
+     "tag": "zh-duo-for-no-longer",
+     "ru": "Начни с 不吃, без 多. О перемене скажет 了 после 药.",
+     "en": "Begin with 不吃, without 多. 了 after 药 will tell of the change."
+    },
+    {
+     "text": "爷爷不吃这个药了。",
+     "reading": "Yéye bù chī zhège yào le.",
+     "right": true,
+     "tag": null,
+     "ru": "Принимал, а теперь нет: 不吃, лекарство, 了.",
+     "en": "He used to take it and now he does not: 不吃, the medicine, 了."
+    },
+    {
+     "text": "爷爷不吃了这个药。",
+     "reading": "Yéye bù chīle zhège yào.",
+     "right": false,
+     "tag": "zh-le-inside-no-longer",
+     "ru": "Передвинь 了 вправо, за 这个药: так получится «больше не».",
+     "en": "Move 了 to the right, after 这个药: that gives \"no longer\"."
+    }
+   ],
+   "translation_ru": "Дедушка больше не принимает это лекарство.",
+   "gloss": "药 yào — лекарство"
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": true,
+   "sentence": "A: 你爸爸是医生吗？ B: 他现在___，他是老师。",
+   "reading": "A: Nǐ bàba shì yīshēng ma? B: Tā xiànzài ___, tā shì lǎoshī.",
+   "full": "A: 你爸爸是医生吗？ B: 他现在不是医生了，他是老师。",
+   "full_reading": "A: Nǐ bàba shì yīshēng ma? B: Tā xiànzài bú shì yīshēng le, tā shì lǎoshī.",
+   "options": [
+    {
+     "text": "是不医生了",
+     "reading": "shì bù yīshēng le",
+     "right": false,
+     "tag": "zh-bu-after-shi",
+     "ru": "«Не врач» звучит слитно, но 不 ставят не к 医生, а перед 是.",
+     "en": "In Russian \"not\" stands next to \"doctor\", but 不 goes before 是, not before 医生."
+    },
+    {
+     "text": "不是医生了",
+     "reading": "bú shì yīshēng le",
+     "right": true,
+     "tag": null,
+     "ru": "«Больше не» — это 不 впереди и 了 в конце.",
+     "en": "\"No longer\" is 不 in front and 了 at the end."
+    },
+    {
+     "text": "多不是医生",
+     "reading": "duō bú shì yīshēng",
+     "right": false,
+     "tag": "zh-duo-for-no-longer",
+     "ru": "«Больше» здесь не о количестве, и 多 не подходит. Нужно 了 в конце.",
+     "en": "This is not about \"more\" of something, so 多 does not fit. You need 了 at the end."
+    }
+   ],
+   "translation_ru": "— Твой папа врач? — Он больше не врач, он учитель.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "我以前常常玩游戏，现在很忙，___。",
+   "reading": "Wǒ yǐqián chángcháng wán yóuxì, xiànzài hěn máng, ___.",
+   "full": "我以前常常玩游戏，现在很忙，不玩游戏了。",
+   "full_reading": "Wǒ yǐqián chángcháng wán yóuxì, xiànzài hěn máng, bù wán yóuxì le.",
+   "options": [
+    {
+     "text": "玩不游戏了",
+     "reading": "wán bù yóuxì le",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "了 в конце верно, но 不 после 玩 не ставят: 不玩.",
+     "en": "了 at the end is right, but 不 does not go after 玩 here: 不玩."
+    },
+    {
+     "text": "不玩了游戏",
+     "reading": "bù wánle yóuxì",
+     "right": false,
+     "tag": "zh-le-inside-no-longer",
+     "ru": "了 разорвало 玩游戏. Дай договорить 游戏 и поставь 了 последним.",
+     "en": "了 has split 玩游戏. Say 游戏 first and put 了 last."
+    },
+    {
+     "text": "不玩游戏了",
+     "reading": "bù wán yóuxì le",
+     "right": true,
+     "tag": null,
+     "ru": "Раньше играл, теперь нет: 不 перед 玩, 了 после 游戏.",
+     "en": "You used to play and now you do not: 不 before 玩, 了 after 游戏."
+    }
+   ],
+   "translation_ru": "Раньше я часто играл в игры, а сейчас очень занят и больше не играю.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "王老师以前住上海，现在___。",
+   "reading": "Wáng lǎoshī yǐqián zhù Shànghǎi, xiànzài ___.",
+   "full": "王老师以前住上海，现在不住上海了。",
+   "full_reading": "Wáng lǎoshī yǐqián zhù Shànghǎi, xiànzài bú zhù Shànghǎi le.",
+   "options": [
+    {
+     "text": "不住上海了",
+     "reading": "bú zhù Shànghǎi le",
+     "right": true,
+     "tag": null,
+     "ru": "Адрес сменился: 不住 + город + 了.",
+     "en": "The address has changed: 不住 + the city + 了."
+    },
+    {
+     "text": "多不住上海",
+     "reading": "duō bú zhù Shànghǎi",
+     "right": false,
+     "tag": "zh-duo-for-no-longer",
+     "ru": "«Больше не живёт» — 不住上海了. С 多 смысл не тот.",
+     "en": "\"No longer lives\" is 不住上海了. With 多 the meaning is wrong."
+    },
+    {
+     "text": "不住了上海",
+     "reading": "bú zhùle Shànghǎi",
+     "right": false,
+     "tag": "zh-le-inside-no-longer",
+     "ru": "了 поспешило: сначала город 上海, потом 了.",
+     "en": "了 has come too early: first the city 上海, then 了."
+    }
+   ],
+   "translation_ru": "Учитель Ван раньше жил в Шанхае, а теперь там больше не живёт.",
+   "gloss": "住 zhù — жить (где-то)"
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "下雨了！",
+   "reading": "Xià yǔ le!",
+   "full": "你看，公共汽车来了！我们走吧！",
+   "full_reading": "Nǐ kàn, gōnggòng qìchē lái le! Wǒmen zǒu ba!",
+   "options": [
+    {
+     "text": "你看，公共汽车来！我们走吧！",
+     "reading": "Nǐ kàn, gōnggòng qìchē lái! Wǒmen zǒu ba!",
+     "right": false,
+     "tag": "zh-le-omitted-change",
+     "ru": "В 下雨了 есть 了, и в новости об автобусе оно тоже нужно.",
+     "en": "下雨了 has 了, and the news about the bus needs it too."
+    },
+    {
+     "text": "你看，公共汽车是来！我们走吧！",
+     "reading": "Nǐ kàn, gōnggòng qìchē shì lái! Wǒmen zǒu ba!",
+     "right": false,
+     "tag": "zh-shi-before-verb",
+     "ru": "是 связывает «кто» и «кто», а здесь действие 来. Скажи 来了.",
+     "en": "是 links two names of people or things, but 来 is an action here. Say 来了."
+    },
+    {
+     "text": "你看，公共汽车来了！我们走吧！",
+     "reading": "Nǐ kàn, gōnggòng qìchē lái le! Wǒmen zǒu ba!",
+     "right": true,
+     "tag": null,
+     "ru": "Дождь пошёл — 下雨了, автобус пришёл — 来了. Обе новости с 了.",
+     "en": "The rain has started: 下雨了. The bus has come: 来了. Both pieces of news have 了."
+    }
+   ],
+   "translation_ru": "— Дождь пошёл! — Смотри, автобус пришёл! Поехали!",
+   "gloss": "公共汽车 gōnggòng qìchē — автобус"
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Как сказать: «Ван Ли больше не менеджер»?",
+   "full": "王丽现在不是经理了。",
+   "full_reading": "Wáng Lì xiànzài bú shì jīnglǐ le.",
+   "options": [
+    {
+     "text": "王丽现在是不经理了。",
+     "reading": "Wáng Lì xiànzài shì bù jīnglǐ le.",
+     "right": false,
+     "tag": "zh-bu-after-shi",
+     "ru": "Конец верный, а 不 оказалось после 是. Нужно 不是经理了.",
+     "en": "The end is right, but 不 is after 是. You need 不是经理了."
+    },
+    {
+     "text": "王丽现在不是经理了。",
+     "reading": "Wáng Lì xiànzài bú shì jīnglǐ le.",
+     "right": true,
+     "tag": null,
+     "ru": "不是经理 — «не менеджер», а 了 добавляет «уже не».",
+     "en": "不是经理 is \"not a manager\", and 了 adds \"any more\"."
+    },
+    {
+     "text": "王丽现在多不是经理。",
+     "reading": "Wáng Lì xiànzài duō bú shì jīnglǐ.",
+     "right": false,
+     "tag": "zh-duo-for-no-longer",
+     "ru": "多 — это «много». «Больше не» передаёт 了 после 经理.",
+     "en": "多 is \"many, much\". \"No longer\" is said with 了 after 经理."
+    }
+   ],
+   "translation_ru": "Ван Ли больше не менеджер.",
+   "gloss": "经理 jīnglǐ — менеджер, управляющий"
+  },
+  {
+   "theme": "zh-a1-le-change",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": true,
+   "sentence": "Как сказать: «Папа больше не покупает вещи в интернете»?",
+   "full": "爸爸现在不上网买东西了。",
+   "full_reading": "Bàba xiànzài bú shàng wǎng mǎi dōngxi le.",
+   "options": [
+    {
+     "text": "爸爸现在不上网买东西了。",
+     "reading": "Bàba xiànzài bú shàng wǎng mǎi dōngxi le.",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала всё действие целиком, 上网买东西, и только потом 了.",
+     "en": "First the whole action, 上网买东西, and only then 了."
+    },
+    {
+     "text": "爸爸现在多不上网买东西。",
+     "reading": "Bàba xiànzài duō bú shàng wǎng mǎi dōngxi.",
+     "right": false,
+     "tag": "zh-duo-for-no-longer",
+     "ru": "多 здесь не значит «больше не». Убери его и закончи фразу словом 了.",
+     "en": "多 does not mean \"no longer\" here. Drop it and end the sentence with 了."
+    },
+    {
+     "text": "爸爸现在不上网买了东西。",
+     "reading": "Bàba xiànzài bú shàng wǎng mǎile dōngxi.",
+     "right": false,
+     "tag": "zh-le-inside-no-longer",
+     "ru": "了 встало перед 东西, а нужно после: 买东西了.",
+     "en": "了 has come before 东西, but it should be after it: 买东西了."
+    }
+   ],
+   "translation_ru": "Папа больше не покупает вещи в интернете.",
+   "gloss": "上网 shàng wǎng — выходить в интернет"
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "别说话，弟弟___！",
+   "reading": "Bié shuō huà, dìdi ___!",
+   "full": "别说话，弟弟在睡觉！",
+   "full_reading": "Bié shuō huà, dìdi zài shuì jiào!",
+   "options": [
+    {
+     "text": "睡在觉",
+     "reading": "shuì zài jiào",
+     "right": false,
+     "tag": "zh-zai-inside-verb",
+     "ru": "睡觉 не разбивают. 在 ставят перед ним целиком.",
+     "en": "Do not split 睡觉. 在 goes before the whole of it."
+    },
+    {
+     "text": "在睡觉",
+     "reading": "zài shuì jiào",
+     "right": true,
+     "tag": null,
+     "ru": "Брат спит прямо сейчас: 在 стоит перед 睡觉.",
+     "en": "The brother is asleep right now: 在 stands before 睡觉."
+    },
+    {
+     "text": "是睡觉",
+     "reading": "shì shuì jiào",
+     "right": false,
+     "tag": "zh-shi-for-progressive",
+     "ru": "«Прямо сейчас» показывает 在, а не 是.",
+     "en": "It is 在 that shows \"right now\", not 是."
+    }
+   ],
+   "translation_ru": "Не разговаривай, младший брат спит!",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "pick_sentence",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Как сказать: «Я не могу играть, я как раз ем»?",
+   "full": "我不能玩，我正在吃饭。",
+   "full_reading": "Wǒ bù néng wán, wǒ zhèngzài chī fàn.",
+   "options": [
+    {
+     "text": "我不能玩，我吃正在饭。",
+     "reading": "Wǒ bù néng wán, wǒ chī zhèngzài fàn.",
+     "right": false,
+     "tag": "zh-zai-inside-verb",
+     "ru": "Глагол 吃 не ставят раньше 正在. Верно 正在吃饭.",
+     "en": "The verb 吃 does not go before 正在. The right order is 正在吃饭."
+    },
+    {
+     "text": "我不能玩，我是吃饭。",
+     "reading": "Wǒ bù néng wán, wǒ shì chī fàn.",
+     "right": false,
+     "tag": "zh-shi-for-progressive",
+     "ru": "Причина в том, что обед идёт сейчас: 正在吃, а не 是吃.",
+     "en": "The reason is a meal going on right now: 正在吃, not 是吃."
+    },
+    {
+     "text": "我不能玩，我正在吃饭。",
+     "reading": "Wǒ bù néng wán, wǒ zhèngzài chī fàn.",
+     "right": true,
+     "tag": null,
+     "ru": "«Как раз» — 正在, а за ним действие 吃饭.",
+     "en": "\"Just now\" is 正在, followed by the action 吃饭."
+    }
+   ],
+   "translation_ru": "Я не могу играть, я как раз ем.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "您在哪儿学习汉语？",
+   "reading": "Nín zài nǎr xuéxí Hànyǔ?",
+   "full": "我在上海学习汉语。",
+   "full_reading": "Wǒ zài Shànghǎi xuéxí Hànyǔ.",
+   "options": [
+    {
+     "text": "我在上海学习汉语。",
+     "reading": "Wǒ zài Shànghǎi xuéxí Hànyǔ.",
+     "right": true,
+     "tag": null,
+     "ru": "Порядок тот же, что в вопросе: 在 + место + 学习汉语.",
+     "en": "The order is the same as in the question: 在 + the place + 学习汉语."
+    },
+    {
+     "text": "我在在上海学习汉语。",
+     "reading": "Wǒ zài zài Shànghǎi xuéxí Hànyǔ.",
+     "right": false,
+     "tag": "zh-zai-doubled",
+     "ru": "Два 在 подряд не говорят. Место названо, и одного достаточно.",
+     "en": "You do not say 在 twice in a row here. The place is named, and one is enough."
+    },
+    {
+     "text": "我学习汉语在上海。",
+     "reading": "Wǒ xuéxí Hànyǔ zài Shànghǎi.",
+     "right": false,
+     "tag": "zh-place-last",
+     "ru": "В вопросе 在哪儿 стоит перед 学习, и 在上海 в ответе тоже.",
+     "en": "In the question 在哪儿 stands before 学习, and so does 在上海 in the answer."
+    }
+   ],
+   "translation_ru": "— Где вы изучаете китайский? — Я изучаю китайский в Шанхае.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我___李老师，我们是好朋友。",
+   "reading": "Wǒ ___ Lǐ lǎoshī, wǒmen shì hǎo péngyou.",
+   "full": "我认识李老师，我们是好朋友。",
+   "full_reading": "Wǒ rènshi Lǐ lǎoshī, wǒmen shì hǎo péngyou.",
+   "options": [
+    {
+     "text": "在认识",
+     "reading": "zài rènshi",
+     "right": false,
+     "tag": "zh-zai-with-state",
+     "ru": "Дружба давно есть, прямо сейчас ничего не происходит. 认识 стоит без 在.",
+     "en": "You are friends already, and nothing is going on right now. 认识 stands without 在."
+    },
+    {
+     "text": "知道",
+     "reading": "zhīdào",
+     "right": false,
+     "tag": "zh-zhidao-for-renshi",
+     "ru": "Русское «знать» годится и для человека, и для факта. С другом лично знакомы: 认识.",
+     "en": "Russian has one verb \"know\" for people and facts. A friend is someone you know personally: 认识."
+    },
+    {
+     "text": "认识",
+     "reading": "rènshi",
+     "right": true,
+     "tag": null,
+     "ru": "Речь о человеке, с которым дружишь: 认识.",
+     "en": "This is about a person who is your friend: 认识."
+    }
+   ],
+   "translation_ru": "Я знаком с учителем Ли, мы хорошие друзья.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "李医生呢？",
+   "reading": "Lǐ yīshēng ne?",
+   "full": "李医生在吃饭。",
+   "full_reading": "Lǐ yīshēng zài chī fàn.",
+   "options": [
+    {
+     "text": "李医生吃在饭。",
+     "reading": "Lǐ yīshēng chī zài fàn.",
+     "right": false,
+     "tag": "zh-zai-inside-verb",
+     "ru": "吃饭 — цельное действие. 在 внутрь него не вставляют.",
+     "en": "吃饭 is one action. You do not put 在 inside it."
+    },
+    {
+     "text": "李医生在吃饭。",
+     "reading": "Lǐ yīshēng zài chī fàn.",
+     "right": true,
+     "tag": null,
+     "ru": "Врач занят прямо сейчас: 在 перед 吃饭.",
+     "en": "The doctor is busy right now: 在 before 吃饭."
+    },
+    {
+     "text": "李医生在饭吃。",
+     "reading": "Lǐ yīshēng zài fàn chī.",
+     "right": false,
+     "tag": "zh-object-before-verb",
+     "ru": "После 在 идёт сначала 吃, а уже потом 饭.",
+     "en": "After 在 comes first 吃, and only then 饭."
+    }
+   ],
+   "translation_ru": "— А где доктор Ли? — Доктор Ли обедает.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Дедушка читает дома»?",
+   "full": "爷爷在家看书。",
+   "full_reading": "Yéye zài jiā kàn shū.",
+   "options": [
+    {
+     "text": "爷爷在家看书。",
+     "reading": "Yéye zài jiā kàn shū.",
+     "right": true,
+     "tag": null,
+     "ru": "Кто, где, что делает: 爷爷, 在家, 看书.",
+     "en": "Who, where, what he does: 爷爷, 在家, 看书."
+    },
+    {
+     "text": "爷爷在在家看书。",
+     "reading": "Yéye zài zài jiā kàn shū.",
+     "right": false,
+     "tag": "zh-zai-doubled",
+     "ru": "Второе 在 лишнее: 在家看书 уже может значить «сейчас читает дома».",
+     "en": "The second 在 is extra: 在家看书 can already mean that he is reading at home now."
+    },
+    {
+     "text": "爷爷看书在家。",
+     "reading": "Yéye kàn shū zài jiā.",
+     "right": false,
+     "tag": "zh-place-last",
+     "ru": "«Дома» по-русски в конце, а 在家 ставят до 看书.",
+     "en": "In Russian \"at home\" comes last, but 在家 goes before 看书."
+    }
+   ],
+   "translation_ru": "Дедушка читает дома.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我们走吧，我___医院在哪儿。",
+   "reading": "Wǒmen zǒu ba, wǒ ___ yīyuàn zài nǎr.",
+   "full": "我们走吧，我知道医院在哪儿。",
+   "full_reading": "Wǒmen zǒu ba, wǒ zhīdào yīyuàn zài nǎr.",
+   "options": [
+    {
+     "text": "知道",
+     "reading": "zhīdào",
+     "right": true,
+     "tag": null,
+     "ru": "Где больница — это факт: 知道, и без 在.",
+     "en": "Where the hospital is is a fact: 知道, and without 在."
+    },
+    {
+     "text": "认识",
+     "reading": "rènshi",
+     "right": false,
+     "tag": "zh-renshi-for-zhidao",
+     "ru": "认识 — быть знакомым с человеком. А где больница — факт, это 知道.",
+     "en": "认识 is to be acquainted with a person. Where the hospital is is a fact, so 知道."
+    },
+    {
+     "text": "在知道",
+     "reading": "zài zhīdào",
+     "right": false,
+     "tag": "zh-zai-with-state",
+     "ru": "Знать — не дело, которым заняты прямо сейчас. 在 не нужно.",
+     "en": "To know is not something you are busy doing right now. 在 is not needed."
+    }
+   ],
+   "translation_ru": "Пойдём, я знаю, где больница.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "别说话，爸爸___！",
+   "reading": "Bié shuō huà, bàba ___!",
+   "full": "别说话，爸爸在听音乐！",
+   "full_reading": "Bié shuō huà, bàba zài tīng yīnyuè!",
+   "options": [
+    {
+     "text": "在音乐听",
+     "reading": "zài yīnyuè tīng",
+     "right": false,
+     "tag": "zh-object-before-verb",
+     "ru": "По-русски можно «музыку слушает», а по-китайски 音乐 идёт после 听.",
+     "en": "Russian can put the music first, but in Chinese 音乐 follows 听."
+    },
+    {
+     "text": "听在音乐",
+     "reading": "tīng zài yīnyuè",
+     "right": false,
+     "tag": "zh-zai-inside-verb",
+     "ru": "在 попало после 听, а нужно перед ним.",
+     "en": "在 has landed after 听, but it should be before it."
+    },
+    {
+     "text": "在听音乐",
+     "reading": "zài tīng yīnyuè",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала 在, потом действие: 听 и что именно, 音乐.",
+     "en": "First 在, then the action: 听 and what it is, 音乐."
+    }
+   ],
+   "translation_ru": "Не разговаривай, папа слушает музыку!",
+   "gloss": "音乐 yīnyuè — музыка"
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "你看，安娜___！",
+   "reading": "Nǐ kàn, Ānnà ___!",
+   "full": "你看，安娜在玩游戏！",
+   "full_reading": "Nǐ kàn, Ānnà zài wán yóuxì!",
+   "options": [
+    {
+     "text": "是玩游戏",
+     "reading": "shì wán yóuxì",
+     "right": false,
+     "tag": "zh-shi-for-progressive",
+     "ru": "По-английски здесь is, а по-китайски 在: 在玩游戏.",
+     "en": "English has \"is\" here, but Chinese has 在: 在玩游戏."
+    },
+    {
+     "text": "在玩游戏",
+     "reading": "zài wán yóuxì",
+     "right": true,
+     "tag": null,
+     "ru": "Показываешь на то, что идёт сейчас: 在 + 玩游戏.",
+     "en": "You point at what is going on now: 在 + 玩游戏."
+    },
+    {
+     "text": "玩在游戏",
+     "reading": "wán zài yóuxì",
+     "right": false,
+     "tag": "zh-zai-inside-verb",
+     "ru": "Глагол и игра стоят рядом: 玩游戏. 在 идёт перед ними.",
+     "en": "The verb and the game stand together: 玩游戏. 在 comes before them."
+    }
+   ],
+   "translation_ru": "Смотри, Анна играет!",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "我们___，你来吧！",
+   "reading": "Wǒmen ___, nǐ lái ba!",
+   "full": "我们在网吧玩游戏，你来吧！",
+   "full_reading": "Wǒmen zài wǎngbā wán yóuxì, nǐ lái ba!",
+   "options": [
+    {
+     "text": "玩游戏在网吧",
+     "reading": "wán yóuxì zài wǎngbā",
+     "right": false,
+     "tag": "zh-place-last",
+     "ru": "Сначала скажи, где вы, и только потом 玩游戏.",
+     "en": "Say where you are first, and only then 玩游戏."
+    },
+    {
+     "text": "在网吧玩游戏",
+     "reading": "zài wǎngbā wán yóuxì",
+     "right": true,
+     "tag": null,
+     "ru": "Где — 在网吧, что делаем — 玩游戏. Место названо первым.",
+     "en": "Where is 在网吧, what we do is 玩游戏. The place is named first."
+    },
+    {
+     "text": "在在网吧玩游戏",
+     "reading": "zài zài wǎngbā wán yóuxì",
+     "right": false,
+     "tag": "zh-zai-doubled",
+     "ru": "在 перед 网吧 уже есть. Второе для «сейчас» не добавляют.",
+     "en": "There is already 在 before 网吧. You do not add a second one for \"now\"."
+    }
+   ],
+   "translation_ru": "Мы играем в интернет-кафе, приходи!",
+   "gloss": "网吧 wǎngbā — интернет-кафе"
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "那个人是谁？",
+   "reading": "Nàge rén shì shéi?",
+   "full": "他是李明。我认识他，我们是好朋友。",
+   "full_reading": "Tā shì Lǐ Míng. Wǒ rènshi tā, wǒmen shì hǎo péngyou.",
+   "options": [
+    {
+     "text": "他是李明。我知道他，我们是好朋友。",
+     "reading": "Tā shì Lǐ Míng. Wǒ zhīdào tā, wǒmen shì hǎo péngyou.",
+     "right": false,
+     "tag": "zh-zhidao-for-renshi",
+     "ru": "С другом знакомы лично, и 知道 здесь мало. Нужно 认识.",
+     "en": "You know a friend personally, so 知道 is not enough here. You need 认识."
+    },
+    {
+     "text": "他是李明。我在认识他，我们是好朋友。",
+     "reading": "Tā shì Lǐ Míng. Wǒ zài rènshi tā, wǒmen shì hǎo péngyou.",
+     "right": false,
+     "tag": "zh-zai-with-state",
+     "ru": "在 говорит о деле, которое идёт сейчас, а вы уже знакомы.",
+     "en": "在 is for an action going on now, but you already know each other."
+    },
+    {
+     "text": "他是李明。我认识他，我们是好朋友。",
+     "reading": "Tā shì Lǐ Míng. Wǒ rènshi tā, wǒmen shì hǎo péngyou.",
+     "right": true,
+     "tag": null,
+     "ru": "Ли Мин — человек, с которым ты дружишь, поэтому 认识他.",
+     "en": "Li Ming is a person and your friend, so it is 认识他."
+    }
+   ],
+   "translation_ru": "— Кто тот человек? — Это Ли Мин. Я с ним знаком, мы хорошие друзья.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "你现在忙吗？",
+   "reading": "Nǐ xiànzài máng ma?",
+   "full": "不忙，我在喝茶。",
+   "full_reading": "Bù máng, wǒ zài hē chá.",
+   "options": [
+    {
+     "text": "不忙，我在喝茶。",
+     "reading": "Bù máng, wǒ zài hē chá.",
+     "right": true,
+     "tag": null,
+     "ru": "Чем занят прямо сейчас: 在, а за ним 喝茶.",
+     "en": "What you are doing right now: 在, and then 喝茶."
+    },
+    {
+     "text": "不忙，我在茶喝。",
+     "reading": "Bù máng, wǒ zài chá hē.",
+     "right": false,
+     "tag": "zh-object-before-verb",
+     "ru": "«Чай пью» — русский порядок. Нужно 喝茶.",
+     "en": "\"Tea I drink\" is a Russian order. You need 喝茶."
+    },
+    {
+     "text": "不忙，我喝在茶。",
+     "reading": "Bù máng, wǒ hē zài chá.",
+     "right": false,
+     "tag": "zh-zai-inside-verb",
+     "ru": "在 встало между 喝 и 茶, а должно идти раньше их обоих.",
+     "en": "在 has come between 喝 and 茶, but it should come before both."
+    }
+   ],
+   "translation_ru": "— Ты сейчас занят? — Не занят, пью чай.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "你在哪儿？",
+   "reading": "Nǐ zài nǎr?",
+   "full": "我在咖啡馆喝咖啡。",
+   "full_reading": "Wǒ zài kāfēiguǎn hē kāfēi.",
+   "options": [
+    {
+     "text": "我喝咖啡在咖啡馆。",
+     "reading": "Wǒ hē kāfēi zài kāfēiguǎn.",
+     "right": false,
+     "tag": "zh-place-last",
+     "ru": "Кафе нужно назвать раньше, чем 喝咖啡.",
+     "en": "You should name the café before 喝咖啡."
+    },
+    {
+     "text": "我在在咖啡馆喝咖啡。",
+     "reading": "Wǒ zài zài kāfēiguǎn hē kāfēi.",
+     "right": false,
+     "tag": "zh-zai-doubled",
+     "ru": "В вопросе 在哪儿 одно 在, и в ответе тоже нужно одно.",
+     "en": "The question 在哪儿 has one 在, and the answer needs only one too."
+    },
+    {
+     "text": "我在咖啡馆喝咖啡。",
+     "reading": "Wǒ zài kāfēiguǎn hē kāfēi.",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала ответ на «где», 在咖啡馆, потом чем занят.",
+     "en": "First the answer to \"where\", 在咖啡馆, then what you are doing."
+    }
+   ],
+   "translation_ru": "— Ты где? — Я пью кофе в кафе.",
+   "gloss": "咖啡馆 kāfēiguǎn — кафе"
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "你___比赛在哪儿吗？",
+   "reading": "Nǐ ___ bǐsài zài nǎr ma?",
+   "full": "你知道比赛在哪儿吗？",
+   "full_reading": "Nǐ zhīdào bǐsài zài nǎr ma?",
+   "options": [
+    {
+     "text": "认识",
+     "reading": "rènshi",
+     "right": false,
+     "tag": "zh-renshi-for-zhidao",
+     "ru": "Знакомы бывают с людьми. О том, где матч, спрашивают через 知道.",
+     "en": "You are acquainted with people. To ask where the match is, use 知道."
+    },
+    {
+     "text": "知道",
+     "reading": "zhīdào",
+     "right": true,
+     "tag": null,
+     "ru": "Спрашиваешь о факте, о месте матча: 知道.",
+     "en": "You ask about a fact, the place of the match: 知道."
+    },
+    {
+     "text": "在知道",
+     "reading": "zài zhīdào",
+     "right": false,
+     "tag": "zh-zai-with-state",
+     "ru": "С 知道 слово 在 не ставят, даже если вопрос о том, что сейчас.",
+     "en": "在 does not go with 知道, even in a question about now."
+    }
+   ],
+   "translation_ru": "Ты знаешь, где матч?",
+   "gloss": "比赛 bǐsài — матч, соревнование"
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Смотри, кошка ест рыбу!»",
+   "full": "你看，猫在吃鱼！",
+   "full_reading": "Nǐ kàn, māo zài chī yú!",
+   "options": [
+    {
+     "text": "你看，猫在吃鱼！",
+     "reading": "Nǐ kàn, māo zài chī yú!",
+     "right": true,
+     "tag": null,
+     "ru": "Всё происходит на глазах: 在 и сразу 吃鱼.",
+     "en": "It is happening before your eyes: 在 and then 吃鱼."
+    },
+    {
+     "text": "你看，猫在鱼吃！",
+     "reading": "Nǐ kàn, māo zài yú chī!",
+     "right": false,
+     "tag": "zh-object-before-verb",
+     "ru": "在 верно, а рыба должна стоять после 吃: 吃鱼.",
+     "en": "在 is right, but the fish should come after 吃: 吃鱼."
+    },
+    {
+     "text": "你看，猫是吃鱼！",
+     "reading": "Nǐ kàn, māo shì chī yú!",
+     "right": false,
+     "tag": "zh-shi-for-progressive",
+     "ru": "Кошка ест сейчас, и нужно 在. 是 перед 吃 здесь не подходит.",
+     "en": "The cat is eating now, so you need 在. 是 before 吃 does not fit here."
+    }
+   ],
+   "translation_ru": "Смотри, кошка ест рыбу!",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "我现在不能看手机，我___。",
+   "reading": "Wǒ xiànzài bù néng kàn shǒujī, wǒ ___.",
+   "full": "我现在不能看手机，我在做菜。",
+   "full_reading": "Wǒ xiànzài bù néng kàn shǒujī, wǒ zài zuò cài.",
+   "options": [
+    {
+     "text": "在做菜",
+     "reading": "zài zuò cài",
+     "right": true,
+     "tag": null,
+     "ru": "Готовка в разгаре: 在, затем 做菜.",
+     "en": "The cooking is under way: 在, then 做菜."
+    },
+    {
+     "text": "在菜做",
+     "reading": "zài cài zuò",
+     "right": false,
+     "tag": "zh-object-before-verb",
+     "ru": "在 на месте, но 菜 забежало вперёд: сначала 做.",
+     "en": "在 is in place, but 菜 has come too early: 做 is first."
+    },
+    {
+     "text": "做在菜",
+     "reading": "zuò zài cài",
+     "right": false,
+     "tag": "zh-zai-inside-verb",
+     "ru": "Готовить — 做菜, и 在 нужно до этих слов, а не между ними.",
+     "en": "To cook is 做菜, and 在 goes before these words, not between them."
+    }
+   ],
+   "translation_ru": "Я сейчас не могу смотреть в телефон, я готовлю.",
+   "gloss": "做菜 zuò cài — готовить еду"
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «Старшая сестра покупает телефон в магазине»?",
+   "full": "姐姐在商店买手机。",
+   "full_reading": "Jiějie zài shāngdiàn mǎi shǒujī.",
+   "options": [
+    {
+     "text": "姐姐买手机在商店。",
+     "reading": "Jiějie mǎi shǒujī zài shāngdiàn.",
+     "right": false,
+     "tag": "zh-place-last",
+     "ru": "Магазин в конце — как по-русски. Перенеси 在商店 к началу, за 姐姐.",
+     "en": "The shop at the end is the Russian way. Move 在商店 to the front, after 姐姐."
+    },
+    {
+     "text": "姐姐在在商店买手机。",
+     "reading": "Jiějie zài zài shāngdiàn mǎi shǒujī.",
+     "right": false,
+     "tag": "zh-zai-doubled",
+     "ru": "Первое 在 убери: 在商店买手机 годится и для «сейчас».",
+     "en": "Take out the first 在: 在商店买手机 works for \"now\" as well."
+    },
+    {
+     "text": "姐姐在商店买手机。",
+     "reading": "Jiějie zài shāngdiàn mǎi shǒujī.",
+     "right": true,
+     "tag": null,
+     "ru": "在商店 — где, 买手机 — что делает. Именно в таком порядке.",
+     "en": "在商店 is where, 买手机 is what she does. In exactly this order."
+    }
+   ],
+   "translation_ru": "Старшая сестра покупает телефон в магазине.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Ты знаешь, как её зовут?»",
+   "full": "你知道她叫什么吗？",
+   "full_reading": "Nǐ zhīdào tā jiào shénme ma?",
+   "options": [
+    {
+     "text": "你在知道她叫什么吗？",
+     "reading": "Nǐ zài zhīdào tā jiào shénme ma?",
+     "right": false,
+     "tag": "zh-zai-with-state",
+     "ru": "知道 говорит о том, что уже известно, а не о занятии, поэтому без 在.",
+     "en": "知道 is about what you already know, not about an activity, so there is no 在."
+    },
+    {
+     "text": "你知道她叫什么吗？",
+     "reading": "Nǐ zhīdào tā jiào shénme ma?",
+     "right": true,
+     "tag": null,
+     "ru": "Как её зовут — это факт: 知道, и перед ним нет 在.",
+     "en": "Her name is a fact: 知道, with no 在 before it."
+    },
+    {
+     "text": "你认识她叫什么吗？",
+     "reading": "Nǐ rènshi tā jiào shénme ma?",
+     "right": false,
+     "tag": "zh-renshi-for-zhidao",
+     "ru": "Можно 你认识她吗 или 你知道她叫什么吗. Здесь они смешались.",
+     "en": "You can say 你认识她吗 or 你知道她叫什么吗. Here the two are mixed."
+    }
+   ],
+   "translation_ru": "Ты знаешь, как её зовут?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "别说话，经理___！",
+   "reading": "Bié shuō huà, jīnglǐ ___!",
+   "full": "别说话，经理正在打电话！",
+   "full_reading": "Bié shuō huà, jīnglǐ zhèngzài dǎ diànhuà!",
+   "options": [
+    {
+     "text": "是打电话",
+     "reading": "shì dǎ diànhuà",
+     "right": false,
+     "tag": "zh-shi-for-progressive",
+     "ru": "是 не показывает, что разговор идёт сейчас. Это делает 正在 или 在.",
+     "en": "是 does not show that the call is going on now. 正在 or 在 does."
+    },
+    {
+     "text": "正在打电话",
+     "reading": "zhèngzài dǎ diànhuà",
+     "right": true,
+     "tag": null,
+     "ru": "正在 — «как раз сейчас», и стоит оно перед 打电话.",
+     "en": "正在 is \"just now\", and it stands before 打电话."
+    },
+    {
+     "text": "打正在电话",
+     "reading": "dǎ zhèngzài diànhuà",
+     "right": false,
+     "tag": "zh-zai-inside-verb",
+     "ru": "正在 оказалось внутри 打电话. Поставь его впереди.",
+     "en": "正在 has ended up inside 打电话. Put it in front."
+    }
+   ],
+   "translation_ru": "Не разговаривай, менеджер как раз говорит по телефону!",
+   "gloss": "经理 jīnglǐ — менеджер, управляющий"
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "你妈妈在家吗？",
+   "reading": "Nǐ māma zài jiā ma?",
+   "full": "不在，她在医院看病。",
+   "full_reading": "Bú zài, tā zài yīyuàn kàn bìng.",
+   "options": [
+    {
+     "text": "不在，她看病在医院。",
+     "reading": "Bú zài, tā kàn bìng zài yīyuàn.",
+     "right": false,
+     "tag": "zh-place-last",
+     "ru": "Больницу назвали последней, а она должна стоять перед 看病.",
+     "en": "The hospital is named last, but it should stand before 看病."
+    },
+    {
+     "text": "不在，她在在医院看病。",
+     "reading": "Bú zài, tā zài zài yīyuàn kàn bìng.",
+     "right": false,
+     "tag": "zh-zai-doubled",
+     "ru": "Перед 医院 хватает одного 在, удваивать его не нужно.",
+     "en": "One 在 before 医院 is enough, there is no need to double it."
+    },
+    {
+     "text": "不在，她在医院看病。",
+     "reading": "Bú zài, tā zài yīyuàn kàn bìng.",
+     "right": true,
+     "tag": null,
+     "ru": "Где она — 在医院, зачем — 看病. Место впереди.",
+     "en": "Where she is: 在医院. What for: 看病. The place comes first."
+    }
+   ],
+   "translation_ru": "— Твоя мама дома? — Нет, она в больнице на приёме у врача.",
+   "gloss": "看病 kàn bìng — быть на приёме у врача"
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Я с ней знаком, она моя хорошая подруга»?",
+   "full": "我认识她，她是我的好朋友。",
+   "full_reading": "Wǒ rènshi tā, tā shì wǒ de hǎo péngyou.",
+   "options": [
+    {
+     "text": "我认识她，她是我的好朋友。",
+     "reading": "Wǒ rènshi tā, tā shì wǒ de hǎo péngyou.",
+     "right": true,
+     "tag": null,
+     "ru": "Быть знакомым с человеком — 认识, сразу после 我 и без 在.",
+     "en": "To be acquainted with a person is 认识, straight after 我 and without 在."
+    },
+    {
+     "text": "我在认识她，她是我的好朋友。",
+     "reading": "Wǒ zài rènshi tā, tā shì wǒ de hǎo péngyou.",
+     "right": false,
+     "tag": "zh-zai-with-state",
+     "ru": "Вы уже знакомы, это состояние, а не занятие, поэтому 在 лишнее.",
+     "en": "You already know each other. This is a state, not an activity, so 在 is extra."
+    },
+    {
+     "text": "我知道她，她是我的好朋友。",
+     "reading": "Wǒ zhīdào tā, tā shì wǒ de hǎo péngyou.",
+     "right": false,
+     "tag": "zh-zhidao-for-renshi",
+     "ru": "知道 нужно для факта. О подруге, с которой знаком лично, говорят 认识.",
+     "en": "知道 is for a fact. About a friend you know personally, say 认识."
+    }
+   ],
+   "translation_ru": "Я с ней знаком, она моя хорошая подруга.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Что ты делаешь?»",
+   "full": "你在做什么？",
+   "full_reading": "Nǐ zài zuò shénme?",
+   "options": [
+    {
+     "text": "你做在什么？",
+     "reading": "Nǐ zuò zài shénme?",
+     "right": false,
+     "tag": "zh-zai-inside-verb",
+     "ru": "在 и 做 поменялись местами. Верно 在做.",
+     "en": "在 and 做 have changed places. The right order is 在做."
+    },
+    {
+     "text": "你在什么做？",
+     "reading": "Nǐ zài shénme zuò?",
+     "right": false,
+     "tag": "zh-object-before-verb",
+     "ru": "«Что делаешь» по-русски, но в китайском 什么 стоит после 做.",
+     "en": "Russian puts \"what\" first, but in Chinese 什么 stands after 做."
+    },
+    {
+     "text": "你在做什么？",
+     "reading": "Nǐ zài zuò shénme?",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос о том, что идёт сейчас: 在 перед 做, а 什么 в конце.",
+     "en": "The question is about what is going on now: 在 before 做, and 什么 at the end."
+    }
+   ],
+   "translation_ru": "Что ты делаешь?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "A: 你妈妈呢？ B: 她___。",
+   "reading": "A: Nǐ māma ne? B: Tā ___.",
+   "full": "A: 你妈妈呢？ B: 她在厨房做菜。",
+   "full_reading": "A: Nǐ māma ne? B: Tā zài chúfáng zuò cài.",
+   "options": [
+    {
+     "text": "做菜在厨房",
+     "reading": "zuò cài zài chúfáng",
+     "right": false,
+     "tag": "zh-place-last",
+     "ru": "Место после действия — русский порядок. По-китайски сначала 在厨房.",
+     "en": "The place after the action is a Russian order. In Chinese 在厨房 comes first."
+    },
+    {
+     "text": "在厨房做菜",
+     "reading": "zài chúfáng zuò cài",
+     "right": true,
+     "tag": null,
+     "ru": "Место названо, и одно 在 перед 厨房 говорит всё, что нужно.",
+     "en": "The place is named, and one 在 before 厨房 says all that is needed."
+    },
+    {
+     "text": "在在厨房做菜",
+     "reading": "zài zài chúfáng zuò cài",
+     "right": false,
+     "tag": "zh-zai-doubled",
+     "ru": "Одно 在 для «сейчас» и ещё одно для места не нужны. Хватит одного.",
+     "en": "You do not need one 在 for \"now\" and another for the place. One is enough."
+    }
+   ],
+   "translation_ru": "— А где твоя мама? — Она готовит на кухне.",
+   "gloss": "厨房 chúfáng — кухня"
+  },
+  {
+   "theme": "zh-a1-zai-progressive",
+   "kind": "pick_reply",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "你弟弟在做什么？",
+   "reading": "Nǐ dìdi zài zuò shénme?",
+   "full": "他在房间里玩游戏。",
+   "full_reading": "Tā zài fángjiān li wán yóuxì.",
+   "options": [
+    {
+     "text": "他在房间里玩游戏。",
+     "reading": "Tā zài fángjiān li wán yóuxì.",
+     "right": true,
+     "tag": null,
+     "ru": "Комната — место: 在房间里, а за ней 玩游戏.",
+     "en": "The room is the place: 在房间里, and then 玩游戏."
+    },
+    {
+     "text": "他玩游戏在房间里。",
+     "reading": "Tā wán yóuxì zài fángjiān li.",
+     "right": false,
+     "tag": "zh-place-last",
+     "ru": "После 游戏 место уже не называют. 在房间里 стоит до 玩.",
+     "en": "You do not name the place after 游戏. 在房间里 stands before 玩."
+    },
+    {
+     "text": "他在在房间里玩游戏。",
+     "reading": "Tā zài zài fángjiān li wán yóuxì.",
+     "right": false,
+     "tag": "zh-zai-doubled",
+     "ru": "«Прямо сейчас» и «в комнате» здесь передаёт одно и то же 在.",
+     "en": "\"Right now\" and \"in the room\" share one 在 here."
+    }
+   ],
+   "translation_ru": "— Что делает твой младший брат? — Он играет у себя в комнате.",
+   "gloss": null
+  }
+ ],
+ "placement": []
+}
