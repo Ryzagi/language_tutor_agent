@@ -3754,7 +3754,7 @@
     "trap": "Русское «в» тянет к En el lunes voy al médico. Предлог здесь лишний: El lunes voy al médico."
    },
    "notes": {
-    "tests": "Saying on what day something happens with el and the day (one day) or los and the day (every week), with no preposition before them.",
+    "tests": "Saying on what day something happens with el and the day (one day) or los and the day (every week), with no preposition before them, and naming today with the bare day: hoy es lunes.",
     "mistakes": [
      {
       "tag": "es-en-el-lunes",
@@ -3820,6 +3820,16 @@
       "wrong": "Las sábados no trabajo.",
       "right": "Los sábados no trabajo.",
       "from_russian": "«Среда», «пятница», «суббота» по-русски женского рода."
+     },
+     {
+      "tag": "es-hoy-es-el-lunes",
+      "family": "articles",
+      "owner": "es-a1-days",
+      "what_ru": "Ставит el перед днём недели после hoy es.",
+      "what_en": "Puts el before the day of the week after hoy es.",
+      "wrong": "Hoy es el lunes y el miércoles voy al médico.",
+      "right": "Hoy es lunes y el miércoles voy al médico.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -3843,10 +3853,10 @@
    "cautions": [
     "Never offer el lunes against los lunes as right and wrong: el may also speak of every Monday. The difference is shown by the situation, the translation and the explanation, and not tested.",
     "The wrong option is en el lunes, never en lunes, with nothing after the day (en el lunes de Pascua is found). Use it only with days of the week: en el fin de semana is common and right.",
-    "es-day-without-el only at the head of a full sentence about one day: 'Nos vemos martes' is heard, and in a list or a jotted plan (Trabajo lunes y martes. Lunes: médico) the bare day is right. Do not set it in a chat message, where words are dropped. Never the bare plural: 'Domingos cerrado' stands on every door.",
+    "es-day-without-el only at the head of a full sentence about one day, before a verb of doing or having (voy, tengo, juego), never before es or hay: 'Viernes hay un torneo' and 'Sábado es mi cumpleaños' are near to how an announcement is written. 'Nos vemos martes' is heard, and in a list or a jotted plan (Trabajo lunes y martes. Lunes: médico) the bare day is right. Do not set it in a chat message, where words are dropped. Never the bare plural: 'Domingos cerrado' stands on every door.",
     "Never offer en los domingos: it is found in formal print (en los domingos y festivos). In the slot 'habit' es-por-lunes has two forms, por domingos and por los domingos, and with lunes to viernes these two may be the two wrong options.",
     "es-singular-noun-plural-article only with sábado, domingo and fin de semana (Los fin de semana, right: Los fines de semana): lunes to viernes do not change in the plural.",
-    "Hoy es lunes is shown and not tested: Russian speakers get it right.",
+    "es-hoy-es-el-lunes in three or four exercises, only in pick_sentence and pick_reply, in a sentence that names today and then says when something happens, so that the bare day and el or los are both right in it: Hoy es lunes y el miércoles voy al médico. Wrong beside it: Hoy es el lunes y el miércoles voy al médico, and one mistake in the second half (en el miércoles, la miércoles, or with los: Hoy es viernes y por viernes trabajo). Only after hoy es, and with nothing after the day but y: Hoy es el lunes 5 de mayo and Hoy es el lunes que... are right, and so is La fiesta es el lunes. Never in a gap.",
     "La and las only with miércoles, viernes and sábado, whose Russian names are feminine. Use them in about half of the exercises, so that the key is not always the middle one by length: ___ sábado voy al médico. with El / La / En el; ___ no trabajo. with Los viernes / Las viernes / Por viernes. Never en la sábado: two mistakes at once."
    ]
   },
@@ -4085,6 +4095,17 @@
       "wrong": "Ceno con mis padres una vez a el mes.",
       "right": "Ceno con mis padres una vez al mes.",
       "from_russian": null
+     },
+     {
+      "tag": "es-el-for-la",
+      "family": "gender",
+      "owner": "es-a0-el-la",
+      "slot": "how-often",
+      "what_ru": "Говорит al semana вместо a la semana.",
+      "what_en": "Says al semana instead of a la semana.",
+      "wrong": "Estudio cada día y corro una vez al semana.",
+      "right": "Estudio cada día y corro una vez a la semana.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -4112,7 +4133,9 @@
     "Never put a number after cada when the plural is meant to be wrong.",
     "A veces, siempre and normalmente are shown and not tested. Nunca belongs to es-a1-double-negation.",
     "Let todo el día be the key in about a third of the exercises of the slot 'main': Este sábado trabajo ___. with todo el día / todos los días / todo día (es-todos-dias). The sentence names one day (este sábado, hoy es domingo y…), or todos los días is right; a bare hoy is not enough, since it can mean 'nowadays'.",
-    "With al mes and al día the longer form is wrong: Ceno con mis padres ___. with una vez al mes / una vez a el mes / una vez a mes or un vez al mes. Use al mes or al día in about half of the exercises on una vez and dos veces."
+    "With al mes and al día the longer form is wrong: Ceno con mis padres ___. with una vez al mes / una vez a el mes / una vez a mes or un vez al mes. Use al mes or al día in about half of the exercises on una vez and dos veces.",
+    "Al must be a wrong option about as often as it is the key: in three exercises on semana offer al semana (es-el-for-la): Hablo con mi amiga una vez ___ semana. with a la / al / a, or una vez a la semana / una vez al semana / un vez a la semana. Never al semana beside a el.",
+    "Beside todos días the key is always todos los días, and beside todo día always todo el día. So in two or three whole sentences set both forms with no such twin: Todos los días ceno a las nueve, pero este sábado trabajo todo el día. The wrong options are Todo el día ceno a las nueve, pero este sábado trabajo todo el día, and Todos los días ceno a las nueve, pero este sábado trabajo todos los días. The first half names an hour, the second one day."
    ]
   },
   {
@@ -4337,13 +4360,14 @@
      "Hace buen tiempo. / Hace bueno. (Spain)",
      "Hace muy buen tiempo. (muy goes with buen)",
      "Es un día frío. / El día es frío. / Está nublado. / Está soleado. / Hay niebla.",
-     "Hace mucho calor. / Hace mucha calor. (la calor is regional)"
+     "Hace mucho calor. / Hace mucha calor. (la calor is regional)",
+     "Allá es muy frío. / En Bogotá es frío. (of the climate of a place, Latin America)"
     ]
    },
    "cautions": [
     "Never offer está frío, está haciendo frío, hay frío, viene lluvia or mucha calor as wrong: each is said somewhere.",
-    "After a wrong es put frío or calor alone, never un día frío, and let the sentence have no noun such as el día or el agua as its subject.",
-    "es-hace-omitted only in a sentence whose other half has a verb (Hoy frío y llueve): a bare 'Hoy frío' or 'Hoy mucho calor' passes in a headline or a message.",
+    "After a wrong es put frío or calor alone, never un día frío, and let the sentence have no noun such as el día or el agua as its subject. With es frío no place may be named beside it (Allí es frío, Oslo es frío are said of a cold climate): begin with hoy, Hoy ___ y nieva. Es calor and es sol are safe with a place too.",
+    "es-hace-omitted only in a sentence whose other half has a verb (Hoy frío y llueve): a bare 'Hoy frío' or 'Hoy mucho calor' passes in a headline or a message. Never with two parts of the day set against each other: 'Por la mañana sol, pero por la tarde llueve' passes in a forecast. Safest after no: Hoy no ___, pero comemos en el parque. with hace sol / es sol / sol.",
     "es-hace-lluvia: write hace a second time straight before lluvia. 'Hace frío y lluvia' is heard, so never offer it.",
     "es-muy-with-noun with calor rather than frío, which is an adjective too (un día muy frío). In a sentence without rain (Hoy hace mucho calor) the wrong options are Hoy hace muy calor and Hoy es mucho calor.",
     "Tengo frío, about a person, belongs to es-a0-tener-age-states: say in the situation that the weather is meant.",
@@ -4440,13 +4464,13 @@
    },
    "cautions": [
     "Let nunca or nadie stand before the verb in the right option of at least half of the exercises: Russian helps with No hay nadie and hurts with Nadie no sabe.",
-    "Never put a comma after no in a wrong option: No, nunca como carne and No, nadie en casa are right.",
+    "Never put a comma after no in a wrong option: No, nunca como carne and No, nadie en casa are right. And never offer no nunca or no nadie where a pause after no gives a short answer: not straight after hoy, after an answering No, or after the subject in a reply to a yes or no question (Hoy no, nadie puede; Mi hermano no, nunca juega; No, no, nunca voy are right). Begin the clause with y or with a new sentence: Es tarde y nadie puede.",
     "The sentence itself must prove the negative meaning (Soy vegetariana. Nunca…): 'nunca no como carne' is also said as a joke for 'I always eat meat', and 'nadie no sabe' can be read as 'everybody knows'. An explanation says that standard Spanish needs no second no here, never that nobody says it: nadie no sabe is heard in contact Spanish.",
     "The dropped no: use hay, tengo or quiero with nadie or nada, in statements only, since a question with nadie and no 'no' exists in literary Spanish. With nunca only at the very end, after an object or a place, with no comma and no dots: Soy vegetariana. Como carne nunca. Never nunca straight after the verb: Como nunca also means 'like never before'.",
     "Never offer alguien or algo after no as a wrong option: 'No hay alguien que...' is right, and 'No quiero algo' can mean one certain thing.",
-    "Nadie no hay en casa and Nada no quiero (es-no-after-nunca), word for word «Никого нет дома» and «Ничего не хочу», are good wrong options against No hay nadie en casa and No quiero nada, in a gap too: Gracias, ___. with no quiero nada / quiero nada / nada no quiero. With quiero and tengo use them beside the dropped no: es-hay-omitted needs hay.",
+    "Nadie no hay en casa and Nada no hay en la nevera (es-no-after-nunca), word for word «Никого нет дома» and «Ничего нет», are good wrong options against No hay nadie en casa and No hay nada, in a gap too. With quiero and tengo, nada no quiero is right with a pause (Nada, no quiero), so words that need nada must follow: Gracias, pero ___ del bar. with no quiero nada / quiero nada / nada no quiero; no tengo nada en la agenda. Never Nada no tengo para…: 'Nada, no tengo para la fiesta' means having no money for it. With quiero and tengo use them beside the dropped no: es-hay-omitted needs hay.",
     "Do not use nadie as the object of ver, conocer and the like: it needs the personal a, which is the next theme.",
-    "The key must not always be the shortest option, or the only one without no. Beside Nunca como carne put Como carne nunca (es-no-dropped-before-nadie) with one of Nunca no como carne and No nunca como carne in about half of the exercises on nunca, and in two or three let the key be No como carne nunca / Como carne nunca / Nunca no como carne."
+    "The key must not always be the shortest option, or the only one without no. At most four gaps have nunca or nadie + verb against both nunca no and no nunca (or nadie no and no nadie). In three gaps on nunca the gap holds the whole phrase: Soy vegetariano. ___. with Nunca como carne / Como carne nunca (es-no-dropped-before-nadie) / Nunca no como carne or No nunca como carne. In about half of all the exercises on nunca the dropped no stands among the options, and in two or three the key is No como carne nunca / Como carne nunca / Nunca no como carne."
    ]
   },
   {
@@ -4567,10 +4591,10 @@
     ]
    },
    "cautions": [
-    "The person is a name, a relative with mi or tu, or a definite el médico, la profesora. After buscar only a name or a relative: Busco el médico can mean the right doctor for a job. Never test a before un, una, a number, a bare plural or an animal.",
+    "The person is a name (la señora Ruiz counts as one), a relative with mi or tu, or a definite el médico, la profesora. After buscar only a name or a relative: Busco el médico can mean the right doctor for a job. Not the name Leo, which reads as leo. Never test a before un, una, a number, a bare plural or an animal.",
     "Slot tener: the sentence ends at the noun and does not answer a question. With a place or a state after it (Tengo a un hermano en Madrid) the a can be right.",
     "The gaps of the main slot, dealt about evenly: a man, Espero ___ médico with al / el / a el; a woman, Espero ___ profesora with a la / la / al; a masculine thing, Leo ___ libro with el / al / la; a feminine thing, Leo ___ novela with la / a la / el. So al, el, la and a la are each the key in some gaps and a wrong option in others. At most four exercises set whole sentences with two verbs (Leo el menú y llamo al camarero): there the key is always the one with a single a.",
-    "A before a thing is a wrong option only after ver, leer and buscar, with a thing that does not move (el menú, el libro, la casa, el móvil). Never after comprar (comprar a means to buy from), esperar (espero al autobús is common), ayudar, jugar, ir or llamar, and never with a team, a bus or a car.",
+    "A before a thing is a wrong option only after ver, leer and buscar, with a thing that does not move (el menú, el libro, la casa, el móvil) or, after ver, an event (el torneo). Never after comprar (comprar a means to buy from), esperar (espero al autobús is common), ayudar, jugar, ir or llamar, and never with a team, a bus or a car.",
     "The verb is in the yo or tú form, or its subject is written before it: ¿Espera Ana? is right and means that Ana is the one who waits.",
     "La for el stands only before a thing (la libro, la menú, la móvil), never before a person: la médico is said of a woman. A la before a thing: la novela, la casa, la llave, la revista, never la carta or la mesa (a la carta and a la mesa are set phrases). The woman is la profesora, la doctora or la camarera, after esperar, ver, llamar or ayudar.",
     "Slot tener: three or four exercises. Let the owner vary, so that the key is tengo, tiene or tenemos: Mi madre ___ una hermana with tiene / tiene a / hay."
@@ -4721,7 +4745,8 @@
     "es-saber-for-person only with yo (Sé a Marta): sabes a, sabe a with a noun is about taste. The gaps: Yo ___ a Marta with conozco / sé / conoco, and Yo ___ Marta with conozco a / sé a / conozco.",
     "Slot skill holds the sentences whose right verb is saber, facts and skills alike. With yo: No ___ qué hora es, Yo ___ nadar with sé / conozco / sabo (sabo exists only with yo). With tú, usted and mi hija: Mi hija ___ nadar with sabe / conoce / sabes. At least four keys are not sé. Do not use conozco before a noun such as el yoga, where it is right, and no languages: Sé inglés and Conozco el inglés are both right.",
     "A place (Yo ___ bien Madrid with conozco / sé / conoco): no comma and no reply to a question, because No sé, Madrid can be read as an answer (I don't know, Madrid).",
-    "Let conocer be the key about as often as saber. The wrong person of saber needs its subject written, and never a bare name: Ana sabes nadar is a call with the comma dropped."
+    "Let conocer be the key about as often as saber. The wrong person of saber needs its subject written, and never a bare name: Ana sabes nadar is a call with the comma dropped.",
+    "No thing that one can learn by heart as the object of a wrong saber: no map of a game, no song, no poem (saberse un mapa, saber una canción are right). The tag es-saber-for-place only with a city, a district, a street."
    ]
   },
   {
@@ -4832,6 +4857,10 @@
      {
       "form": "tener que, which does take que",
       "tag": "es-necesito-que-infinitive"
+     },
+     {
+      "form": "the bare infinitive, which is right after necesito",
+      "tag": "es-tener-without-que"
      }
     ],
     "both_fine": [
@@ -4842,13 +4871,13 @@
    },
    "cautions": [
     "es-me-tengo-que only with trabajar, estudiar, descansar, hablar and viajar, followed by nothing or by a word of time or place. Never with an object after them (Me tengo que estudiar la lección is right) and never with ir, levantarse, ducharse, cocinar, comer, beber or leer.",
-    "es-hay-que-with-person needs the person as the subject right before the gap: yo, mi hermana, mis padres. Never a bare name or a word one calls people by: Ana hay que estudiar is a call with the comma dropped (Ana, there is studying to do). A mis padres hay que llamarlos is right: never start with a plus the person.",
+    "es-hay-que-with-person needs the person as the subject right before the gap: yo, mi hermana, mi madre, mis padres. Never a bare name or a word one calls people by (mi hija, mi hijo, mis amigos): Ana hay que estudiar and No, mi hija, hay que estudiar are calls with the comma dropped. A mis padres hay que llamarlos is right: never start with a plus the person.",
     "Tengo de is old and regional: never an option. Tengo trabajo mañana (I have work tomorrow) is right: when que is left out, the option keeps the infinitive (tengo trabajar).",
     "Let hay que be the right answer of two or three exercises, only in the kinds whose options are whole sentences and with no person named: Hay que comprar pan. / Hay comprar pan. / Hay que compramos pan. (es-tener-without-que and es-second-verb-conjugated). Never set it there against tengo que or tiene que, which are right too.",
     "es-tiene-for-all needs a written subject that does not take tiene: yo, tú, nosotros, mis padres.",
-    "About two thirds of the exercises on tener que, one third on necesito.",
+    "About three quarters of the exercises on tener que and hay que, one quarter on necesito.",
     "Tengo que beside tengo and me tengo que is always the middle one by length: at most twice. Pair each of them with hay que or with tiene que. Let the key be tiene que, tienes que and tenemos que too: Mi hermana ___ estudiar with tiene que / tiene / hay que.",
-    "In the slot necesito put duermo (es-second-verb-conjugated) into most sets, so that the key is not the only option of one word: Necesito ___ with dormir / duermo / que dormir. In whole sentences the same mistake also stands after tener que: Yo tengo que trabajo mañana."
+    "In the slot necesito put duermo (es-second-verb-conjugated) into most sets, so that the key is not the only option of one word: Necesito ___ with dormir / duermo / que dormir. The gap after the verb must have now one key and now the other: beside two gaps on Necesito ___ with the bare infinitive as the key, write two contrast exercises on Tengo ___ (or Mi hermana tiene ___) with que dormir / dormir / que duermo (es-tener-without-que and es-second-verb-conjugated), where que and the infinitive are the key. There the verb must not have a noun that looks like its yo form: not trabajo. In whole sentences es-second-verb-conjugated also stands after tener que: Yo tengo que trabajo mañana."
    ]
   },
   {
@@ -4973,11 +5002,11 @@
       "tag": "es-por-que-in-answer",
       "family": "clauses",
       "owner": "es-a1-porque",
-      "what_ru": "Ставит вопросительное por qué вместо porque.",
-      "what_en": "Uses the question words por qué instead of porque.",
+      "what_ru": "Ставит вопросительное por qué там, где не спрашивают: вместо porque или por eso.",
+      "what_en": "Uses the question words por qué where nothing is asked, instead of porque or por eso.",
       "wrong": "No voy por qué estoy cansado.",
       "right": "No voy porque estoy cansado.",
-      "from_russian": null
+      "from_russian": "«Почему», «потому что» и «поэтому» похожи, и por qué, porque и por eso путают."
      },
      {
       "tag": "es-por-eso-que",
@@ -5015,7 +5044,6 @@
       "tag": "es-porque-for-por-eso",
       "family": "clauses",
       "owner": "es-a1-porque",
-      "slot": "result",
       "what_ru": "Ставит porque перед результатом.",
       "what_en": "Uses porque before the result.",
       "wrong": "Hoy llueve, porque comemos en casa.",
@@ -5026,7 +5054,6 @@
       "tag": "es-para-eso-for-por-eso",
       "family": "word-choice",
       "owner": "es-a1-porque",
-      "slot": "result",
       "what_ru": "Ставит para eso («для этого») вместо por eso.",
       "what_en": "Uses para eso instead of por eso for the result.",
       "wrong": "Hoy llueve, para eso comemos en casa.",
@@ -5076,12 +5103,12 @@
    "cautions": [
     "Por que as two words with no accent and the noun porqué are never options.",
     "Slot question: always show the answer after the question, since ¿Porque estás triste? alone can be an echo. Para qué is wrong only with a state: triste, enfermo, cansado.",
-    "Slot result: the sentence with porque must be impossible in sense (it rains because we eat at home). Check that it cannot mean I know it because.",
-    "Slot result: para eso only where the first part is no aim (rain, illness, tiredness) and the result has no no: Tengo un examen, para eso estudio is right. Never para eso estamos or para eso está, which are set phrases. Never offer por eso que here.",
-    "In the main slot the clause must be the cause: Estoy cansado, por eso no voy turns the two round.",
+    "Before a result (key por eso) the sentence with porque must be impossible in sense (it rains because we eat at home). Check that it cannot mean I know it because: with a place that is far or closed it can (está lejos, porque vamos en taxi).",
+    "Para eso in three or four exercises, only before a result, where the first part is no aim and the result is no remedy for it and has no no. Para eso can mean against that: Hace frío, para eso bebo té; Hace calor, para eso vamos a la playa; Estoy enfermo, para eso voy al médico are right or nearly so. Tengo un examen, para eso estudio is right. Safe: Hoy no hay internet, para eso leo un libro; Hoy hace buen tiempo, para eso comemos en el jardín. Never para eso estamos or para eso está, which are set phrases. Never offer por eso que before a result.",
+    "The slot main holds both causes (key porque) and results (key por eso). Look which of the two follows the gap before you choose the wrong options: es-por-eso-for-porque and es-por-eso-que only before a cause, es-porque-for-por-eso and es-para-eso-for-por-eso only before a result, es-por-que-in-answer before either. Estoy cansado, por eso no voy turns the two round and is right.",
     "In the main slot no saber, preguntar or decir before the gap: No sé por qué estoy cansado is right.",
     "es-por-eso-for-porque only before a cause that the first part cannot bring about: the weather, the day, the hour (Comemos en casa ___ hoy llueve; No trabajo ___ es domingo). Never where the two parts can change places: Estudio español por eso vivo en Madrid is right with a comma. Never in an answer to ¿Por qué…?",
-    "Let por eso be wrong about as often as it is right: main slot porque / por eso / por qué and porque / por eso / por eso que; slot result por eso / porque / para eso. A gap on the question always has the set por qué / porque / para qué: at most four such gaps. Test the question also in whole sentences where the slip is in the answer: ¿Por qué estás triste? Por qué no tengo trabajo. stands beside ¿Porque estás triste? Porque no tengo trabajo."
+    "The same three options must have now one key and now the other: porque / por eso / por qué with the key porque (No trabajo ___ es domingo) in three or four exercises and with the key por eso (Hoy nieva mucho, ___ voy en metro) in three or four, gaps among both. The other sets: porque / por qué / por eso que, porque / por eso / por eso que, and por eso / porque / para eso. A gap on the question always has the set por qué / porque / para qué: at most four such gaps, and at least one gap opens the answer, so that a capital letter does not tell the key: ¿Por qué estudias español? ___ mi marido es de Chile. with Porque / Por qué / Por eso que. Test the question also in whole sentences where the slip is in the answer: ¿Por qué estás triste? Por qué no tengo trabajo. stands beside ¿Porque estás triste? Porque no tengo trabajo."
    ]
   },
   {
@@ -5099,7 +5126,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "По-русски играют и в футбол, и на гитаре, а по-испански это разные глаголы. Игра — jugar a, инструмент — tocar без предлога, а йога, плавание, спорт вообще — hacer.",
-    "pattern": "jugar al fútbol · tocar la guitarra · hacer deporte / yoga",
+    "pattern": "jugar al fútbol / a las cartas · tocar la guitarra · hacer deporte / yoga",
     "examples": [
      "*Juego al* fútbol los sábados. — По субботам я играю в футбол.",
      "Mi hermana *toca la* guitarra. — Моя сестра играет на гитаре.",
@@ -5156,7 +5183,6 @@
       "tag": "es-stem-unchanged",
       "family": "verb-forms",
       "owner": "es-a1-stem-verbs",
-      "slot": "game",
       "what_ru": "Не меняет гласную в jugar: jugo.",
       "what_en": "Leaves the vowel of jugar unchanged: jugo.",
       "wrong": "Yo jugo al fútbol.",
@@ -5182,6 +5208,17 @@
       "wrong": "Yo hace yoga los lunes.",
       "right": "Yo hago yoga los lunes.",
       "from_russian": null
+     },
+     {
+      "tag": "es-al-before-feminine-game",
+      "family": "articles",
+      "owner": "es-a1-jugar-tocar-hacer",
+      "slot": "game",
+      "what_ru": "Ставит al перед игрой женского рода.",
+      "what_en": "Uses al before a feminine game.",
+      "wrong": "Yo juego al cartas.",
+      "right": "Yo juego a las cartas.",
+      "from_russian": "Al из juego al fútbol запоминают как предлог «в» и ставят перед любой игрой."
      }
     ],
     "contrast": [
@@ -5209,8 +5246,9 @@
     "Nothing stands after the instrument, and no song is named before it: Toco en la guitarra una canción is right. No tocar en with a band or a place.",
     "Hacer goes with yoga, natación, gimnasia. Never jugar deportes, and never hacer against jugar with fútbol or tenis.",
     "es-stem-unchanged only as jugo, with yo before it and al after it, so that it cannot be read as juice. Never jugas or juga: they look like Argentine jugás and jugá.",
-    "The main slot has these sets: Yo ___ la guitarra with toco / juego / toca, with toco / toco en / toca, or with toco / juego / toco en; Yo ___ yoga with hago / juego / hace. Vary the person: Mi hermana ___ el piano with toca / juega / toco. Juego is wrong beside toco and hago by the rule itself, so let about eight exercises be on a game, where juego al is the key: Yo ___ fútbol with juego al / jugo al / juego en el.",
-    "es-verb-wrong-person needs a written subject, never a bare name: Ana tocas la guitarra is a call with the comma dropped."
+    "The main slot has these sets: Yo ___ la guitarra with toco / juego / toca, with toco / toco en / toca, or with toco / juego / toco en; Yo ___ yoga with hago / juego / hace. Vary the person: Mi hermana ___ el piano with toca / juega / toco. So that juego alone is not always wrong, three exercises have it as the key, with al outside the gap: Yo ___ al fútbol with juego / jugo / juega (es-stem-unchanged and es-verb-wrong-person). About nine exercises in all are on a game: these three and six of the slot game. Mucho deporte with two wrong persons (hace / hago / haces) at most once.",
+    "es-verb-wrong-person needs a written subject, never a bare name: Ana tocas la guitarra is a call with the comma dropped.",
+    "es-al-before-feminine-game in three or four exercises, with las cartas (карты) or las damas (шашки), glossed: Mis padres juegan ___ cartas with a las / al / en las, or Yo ___ damas with juego a las / juego al / juego en las. The missing article (juego cartas, juego a cartas) is never an option. Beside them three or four exercises have al as the key: Mi hijo juega ___ tenis with al / a el / en el."
    ]
   },
   {
@@ -5439,7 +5477,7 @@
    "cautions": [
     "Never offer le at all.",
     "es-object-omitted only when the question has mis, tus or este before the noun or names a person, and with tener, comprar or conocer. Never after los, las with tener: ¿Tienes los libros? Sí, tengo en casa can mean that I have some. Never with querer, saber, leer, comer or ver.",
-    "es-lo-by-russian-gender only with a noun whose Russian word has another gender: la mesa, la casa, la silla (masculine in Russian), el libro (feminine in Russian), el coche (feminine in Russian). The noun with its article is always in the sentence.",
+    "es-lo-by-russian-gender only with a noun whose Russian word has another gender: la mesa, la casa, la silla, la partida «матч» (masculine in Russian), el libro, el coche, el trabajo «работа» (feminine in Russian). The noun with its article is always in the sentence.",
     "es-subject-for-object: no a before the pronoun, and nothing that could make ella the subject of the verb. ¿Y Ana? No veo ella. is good too.",
     "Only one conjugated verb: with an infinitive or a gerund the pronoun may stand after it.",
     "A gap may now hold three pronouns: ¿Tienes mis llaves? Sí, ___ tengo en casa with las / los / lo; ¿Tienes mis libros? with los / las / lo. Let las be the key about as often as los. Las for los is best with a noun whose Russian word is feminine (libros «книги», coches «машины»). With people the gender is certain: mis hermanas, mis amigas take las, mis hermanos and mis amigos take los.",
@@ -5562,7 +5600,7 @@
     "Do not offer a sentence with estar left out: Ahora trabajando is a normal short reply or status.",
     "Slot iendo: es-gerund-stem-unchanged only as dormiendo. Never leiendo: it sounds almost the same as leyendo and is a spelling slip of native speakers too.",
     "With other verbs in -er and -ir (escribir, beber, leer) the -ando form (escribando, bebando) stands beside the infinitive in a gap: Ana está ___ un mensaje with escribiendo / escribando / escribir. So the key of this slot is not always durmiendo: at most four times. The personal form (está escribe) joins them only in whole sentences or in a contrast exercise. Never comando, vivando or salando, which are real words.",
-    "A set where the key is the only form in -ndo (trabajando / trabajan / trabajar) at most three times. Elsewhere a wrong option has -ndo too: Mis padres ___ with están trabajando / son trabajando / están trabajan, or ___ trabajando with están / son / está. Let está, estoy and estamos be keys as well: Mi hermana ___ trabajando with está / es / están. The wrong person never follows a bare name: Ana estás trabajando is a call with the comma dropped."
+    "A set where the key is the only form in -ndo (trabajando / trabajan / trabajar) at most three times. Elsewhere a wrong option has -ndo too: Mis padres ___ with están trabajando / son trabajando / están trabajan, or ___ trabajando with están / son / está. Let está, estoy and estamos be keys as well: Mi hermana ___ trabajando with está / es / están. The key is easily the longest option every time: in at least three exercises the key has está and a wrong option has están (No, mi hijo está durmiendo. / No, mi hijo están durmiendo.). The wrong person never follows a bare name: Ana estás trabajando is a call with the comma dropped."
    ]
   },
   {
@@ -5673,14 +5711,15 @@
     ]
    },
    "cautions": [
-    "Build every sentence on one named friend, Ana or Luis: the infinitive is right on signs and heard to groups.",
+    "Build every sentence on one named friend: the infinitive is right on signs and heard to groups. Vary the name (Ana, Luis, Marta, Pablo, Olga, Iván), no name in more than half of the 24.",
     "es-imperative-regular-short only with viene, sale, dice. Never hace, pone, tiene, which read as Argentine hacé, poné, tené without the accent. Sale needs a place after it (sale alone means OK in Mexico).",
     "Every exercise with viene, sale or dice has both por favor and a sign of tú (tu, te, contigo). Without por favor it is a true statement about somebody else (Viene aquí, Ana); without the sign of tú it is a request to usted.",
     "es-pronoun-before-command only with haz and pon (Me haz un café, Me pon un café). Me espera, me ayuda, me dice are right requests to usted, and me di is also a right past form (I gave myself). Di, espera, ayuda, llama and escribe carry the two other mistakes of the slot (Espera me, Espera a mí) and the infinitive (Esperarme).",
     "Forms for usted (pase, espere, venga, salga), forms for vos with or without the accent (vení, decime, haceme, poneme, esperame, llamame) and the present as a request are never wrong options.",
     "No negative commands.",
     "A regular command with no me (espera, pasa, come) has only one safe wrong option, the infinitive: never put the gap on it, show it elsewhere in the sentence. Of 24 exercises about 7 on ven, sal and di alone, about 17 with me joined: hazme, ponme, dime, espérame, ayúdame, llámame, escríbeme.",
-    "Ven, sal and di are shorter than viene and venir: that is the rule itself, so keep their gaps to about five and test them also in whole sentences with two commands, where the slip is now in one and now in the other: Ven aquí, Ana, y dime tu número, por favor. / Venir aquí, Ana, y dime tu número, por favor. / Ven aquí, Ana, y di me tu número, por favor. In the slot pronoun give most gaps one wrong option of one word, with mi (hazmi, dimi, ayúdami): ___ un café, Ana with Hazme / Hazmi / Haz me."
+    "Ven, sal and di are shorter than viene and venir: that is the rule itself, so keep their gaps to about five and test them also in whole sentences with two commands, where the slip is now in one and now in the other: Ven aquí, Ana, y dime tu número, por favor. / Venir aquí, Ana, y dime tu número, por favor. / Ven aquí, Ana, y di me tu número, por favor. In the slot pronoun give most gaps one wrong option of one word, with mi (hazmi, dimi, ayúdami): ___ un café, Ana with Hazme / Hazmi / Haz me.",
+    "Never offer the request with me left out (Haz un café for Hazme un café), not even under a Russian cue: it is right Spanish by itself."
    ]
   },
   {
