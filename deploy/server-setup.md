@@ -150,6 +150,11 @@ This stores the demo pack (26 themes, 24 realistic exercises each, and the place
 version of the Supabase database. A load replaces the content: every theme the pack does not hold is retired and
 every exercise it leaves out is hidden. `--allow-remote` is needed because the database is not on this machine.
 
+The load also stores the course of every other language that has live themes. Before the first load that does, check
+that the version with several languages runs in both containers, `web` and `worker` (`docker compose ps` shows their
+image): older code would put the new themes on every learner's map. A load that would leave out a language it stored
+before is refused; `--drop-language LANG` allows it.
+
 The health check now answers with a `content_version` one higher than before (1 on a database that had none), and
 `/start` sent to the bot in Telegram is answered.
 
@@ -165,6 +170,8 @@ holds the version that runs.
 - **Roll back to an earlier commit**: Actions, Deploy, Run workflow, with the commit's full SHA in "commit". It is
   deployed like any other, and the database keeps the migrations it has. The next push to `master` deploys `master`
   again, so revert the bad commit there as well.
+  **Never roll back past the change that brought several languages once a load has stored Spanish or Chinese themes**:
+  the older code would give them to learners of English, or fail. Mend the fault in a new commit and deploy that.
 - **Stop the bot**: `docker compose stop`. It stays stopped after a reboot, until `docker compose start` or the next
   deploy. To keep deploys from starting it: Actions, Deploy, the `...` menu, Disable workflow.
 

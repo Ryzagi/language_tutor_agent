@@ -105,6 +105,10 @@ PYTHONPATH=src uv run python -m coach.content.packs --check FILE.json   # the sa
 ```
 
 - A course may end early. Nobody is placed, tested or moved above the last level it has live themes of.
+- **Before the first load that holds another language than English**, the code that knows several languages must run in
+  every process, the web process and the worker: older code puts the new themes on every learner's map.
+- **After such a load the code is never rolled back past that change**: older code would give learners of English
+  Spanish or Chinese themes, or fail. A fault found then is fixed by a new commit, not by a rollback.
 - The loader refuses three things before anything is written, and says what is wrong:
   - a pack with any fault, in its map or in its stock, the same ones `--check` reports;
   - a load, `--fixture` too, that would leave no live theme of a language the stored content teaches now. If that is
@@ -422,7 +426,8 @@ The server starts in polling mode and stays in it until the webhook settings of 
 of `deploy/server-setup.md`); a deploy changes nothing about that.
 
 One deploy runs at a time. Run workflow on the Deploy workflow deploys by hand; given an earlier commit's SHA, it
-rolls back to it.
+rolls back to it. Once a load has stored a language beside English, never roll back to a commit from before the courses
+of other languages (Courses of other languages, above): fix the fault in a new commit.
 
 ## Learners' questions to the coach
 

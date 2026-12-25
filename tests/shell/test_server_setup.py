@@ -31,3 +31,12 @@ def test_the_guide_sets_a_small_checker_model_only_after_the_calibration() -> No
     calibration = section.index("python -m coach.pipeline.calibrate --checker gpt-5.4-mini")
     assert calibration < section.index("COACH_AI_CHECKER_MODEL='gpt-5.4-mini'")
     assert "only once the calibration command has shown that it catches what the\n  large model catches" in section
+
+
+def test_the_guide_and_the_readme_say_that_a_load_of_another_language_ends_the_rollbacks_past_it() -> None:
+    readme = (GUIDE.parents[1] / "README.md").read_text(encoding="utf-8")
+    assert "never rolled back past that change" in readme and "Before the first load that holds another" in readme
+    guide = GUIDE.read_text(encoding="utf-8")
+    day_to_day = guide[guide.index("## 7. Day to day") :]
+    assert "Never roll back past the change that brought several languages" in day_to_day
+    assert "Before the first load that does" in guide[: guide.index("## 7. Day to day")]
