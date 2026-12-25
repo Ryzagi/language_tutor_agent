@@ -47,6 +47,7 @@ class Settings:
     # The learners' events forwarded to PostHog (coach.worker.posthog): the project token, None for off, and the host.
     posthog_key: str | None = field(default=None, repr=False)
     posthog_host: str = DEFAULT_POSTHOG_HOST
+    admin_ids: tuple[int, ...] = ()  # the Telegram users who may send every learner an announcement (/notify)
 
     @classmethod
     def from_env(cls, env: Mapping[str, str]) -> "Settings":
@@ -60,6 +61,7 @@ class Settings:
             webhook_url=_optional(env, "COACH_WEBHOOK_URL"),
             webhook_secret=_optional(env, "COACH_WEBHOOK_SECRET"),
             admin_chat_id=_number(env, "COACH_ADMIN_CHAT_ID"),
+            admin_ids=_numbers(env, "COACH_ADMIN_IDS"),
             beta_limit=DEFAULT_BETA_LIMIT if beta_limit is None else beta_limit,
             openai_content_key=_optional(env, "COACH_OPENAI_CONTENT_KEY"),
             ai_writer_model=_optional(env, "COACH_AI_WRITER_MODEL") or DEFAULT_AI_MODEL,
@@ -110,6 +112,14 @@ def _number(env: Mapping[str, str], name: str) -> int | None:
         return int(value)
     except ValueError:
         raise SettingsError(f"{name} must be a whole number, not {value!r}") from None
+
+
+def _numbers(env: Mapping[str, str], name: str) -> tuple[int, ...]:
+    """Whole numbers separated by commas, none when it is not set."""
+    try:
+        return tuple(int(part) for part in (env.get(name) or "").split(",") if part.strip())
+    except ValueError:
+        raise SettingsError(f"{name} must be whole numbers separated by commas") from None
 
 
 _ASK_OFF = "learners' questions to the coach are off"

@@ -1,0 +1,1985 @@
+{
+ "exercises": [
+  {
+   "theme": "a0-to-be",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Мы туристы»?",
+   "full": "We are tourists.",
+   "options": [
+    {
+     "text": "We are tourists.",
+     "right": true,
+     "tag": null,
+     "ru": "После we нужен are: We are tourists.",
+     "en": "After we, use are: We are tourists."
+    },
+    {
+     "text": "We tourists.",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "По-русски глагола тут нет, а в английском нужен are: We are tourists.",
+     "en": "The verb is missing: English needs are after we here."
+    },
+    {
+     "text": "We is tourists.",
+     "right": false,
+     "tag": "is-for-are",
+     "ru": "Is ставят после he, she, it. После we нужен are.",
+     "en": "Is goes with he, she and it. After we, use are."
+    }
+   ],
+   "translation_ru": "Мы туристы.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-to-be",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Welcome to London! Good flight?",
+   "full": "Yes, but I am very tired.",
+   "options": [
+    {
+     "text": "Yes, but I is very tired.",
+     "right": false,
+     "tag": "is-for-am",
+     "ru": "После I ставят am, а не is: I am very tired.",
+     "en": "After I, use am, not is: I am very tired."
+    },
+    {
+     "text": "Yes, but I am very tired.",
+     "right": true,
+     "tag": null,
+     "ru": "После I нужен am, и перед tired его не пропускают: I am very tired.",
+     "en": "After I, use am, and keep it before tired: I am very tired."
+    },
+    {
+     "text": "Yes, but I very tired.",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "По-русски «я устал» обходится без «быть», а в английском нужен am: I am very tired.",
+     "en": "The verb is missing: English needs am between I and very tired."
+    }
+   ],
+   "translation_ru": "— Добро пожаловать в Лондон! Хорошо долетели? — Да, но я очень устал.",
+   "gloss": "flight — перелёт"
+  },
+  {
+   "theme": "a0-pronouns-it",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Sorry, my bag is lost. ___ is big and black.",
+   "full": "Sorry, my bag is lost. It is big and black.",
+   "options": [
+    {
+     "text": "She",
+     "right": false,
+     "tag": "he-she-for-thing",
+     "ru": "По-русски сумка «она», но she говорят о женщине. О вещи говорят it.",
+     "en": "She is for a woman or a girl. A bag is a thing, so say it."
+    },
+    {
+     "text": "It",
+     "right": true,
+     "tag": null,
+     "ru": "Сумка — это вещь, а о вещи говорят it.",
+     "en": "A bag is a thing, and for a thing we say it."
+    },
+    {
+     "text": "He",
+     "right": false,
+     "tag": "he-she-for-thing",
+     "ru": "He говорят о мужчине или мальчике. Сумка — вещь, поэтому it.",
+     "en": "He is for a man or a boy. A bag is a thing, so say it."
+    }
+   ],
+   "translation_ru": "Извините, моя сумка потерялась. Она большая и чёрная.",
+   "gloss": "lost — потерян"
+  },
+  {
+   "theme": "a0-pronouns-it",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Your new street is so nice!",
+   "full": "Yes! It is very quiet.",
+   "options": [
+    {
+     "text": "Yes! It very quiet.",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "После it пропущен is: It is very quiet.",
+     "en": "The verb is is missing after it: It is very quiet."
+    },
+    {
+     "text": "Yes! Is very quiet.",
+     "right": false,
+     "tag": "it-left-out",
+     "ru": "По-русски «она» можно не говорить, а в английском перед is нужно it.",
+     "en": "The word it is missing before is: It is very quiet."
+    },
+    {
+     "text": "Yes! It is very quiet.",
+     "right": true,
+     "tag": null,
+     "ru": "Улица уже названа, поэтому о ней говорят it: It is very quiet.",
+     "en": "The street is a thing, so we say it, and is comes next: It is very quiet."
+    }
+   ],
+   "translation_ru": "— Твоя новая улица такая красивая! — Да! Она очень тихая.",
+   "gloss": "quiet — тихий"
+  },
+  {
+   "theme": "a0-a-an",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Извините, это старый паспорт»?",
+   "full": "Sorry, it is an old passport.",
+   "options": [
+    {
+     "text": "Sorry, it is old passport.",
+     "right": false,
+     "tag": "no-article",
+     "ru": "По-русски артикля нет, а здесь перед одним предметом нужен an: an old passport.",
+     "en": "One passport needs an article here: an old passport."
+    },
+    {
+     "text": "Sorry, it is a old passport.",
+     "right": false,
+     "tag": "a-for-an",
+     "ru": "Перед гласным звуком a меняется на an: an old passport.",
+     "en": "Before a vowel sound, a changes to an: an old passport."
+    },
+    {
+     "text": "Sorry, it is an old passport.",
+     "right": true,
+     "tag": null,
+     "ru": "Паспорт один, а old начинается с гласного звука, поэтому an: an old passport.",
+     "en": "It is one passport, and old starts with a vowel sound, so use an."
+    }
+   ],
+   "translation_ru": "Извините, это старый паспорт.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-a-an",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "The ice cream here is great!",
+   "full": "Yes, it is an Italian cafe.",
+   "options": [
+    {
+     "text": "Yes, it is an Italian cafe.",
+     "right": true,
+     "tag": null,
+     "ru": "Кафе одно, а Italian начинается с гласного звука, поэтому an.",
+     "en": "It is one cafe, and Italian starts with a vowel sound, so use an."
+    },
+    {
+     "text": "Yes, it is Italian cafe.",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Перед cafe пропущен артикль: an Italian cafe.",
+     "en": "The article is missing: say an Italian cafe."
+    },
+    {
+     "text": "Yes, it is a Italian cafe.",
+     "right": false,
+     "tag": "a-for-an",
+     "ru": "Italian начинается с гласного звука, и перед ним нужен an, а не a.",
+     "en": "Italian starts with a vowel sound, so use an, not a."
+    }
+   ],
+   "translation_ru": "— Мороженое здесь отличное! — Да, это итальянское кафе.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-plural-s",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Our trip is great: three ___ in five days!",
+   "full": "Our trip is great: three cities in five days!",
+   "options": [
+    {
+     "text": "cities",
+     "right": true,
+     "tag": null,
+     "ru": "Городов три, значит, слово во множественном числе. City теряет -y: cities.",
+     "en": "Three means more than one. In city, y changes to -ies: cities."
+    },
+    {
+     "text": "city",
+     "right": false,
+     "tag": "no-plural-s",
+     "ru": "City — это один город. После three нужно множественное число: cities.",
+     "en": "City is only one. After three, use the plural: cities."
+    },
+    {
+     "text": "citys",
+     "right": false,
+     "tag": "s-for-es",
+     "ru": "Перед -y стоит согласная t, поэтому -y меняется на -ies: cities.",
+     "en": "There is a consonant before y, so y changes to -ies: cities."
+    }
+   ],
+   "translation_ru": "У нас отличная поездка: три города за пять дней!",
+   "gloss": "trip — поездка"
+  },
+  {
+   "theme": "a0-plural-s",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Good morning! Your order, please.",
+   "full": "Three sandwiches and a tea, please.",
+   "options": [
+    {
+     "text": "Three sandwich and a tea, please.",
+     "right": false,
+     "tag": "no-plural-s",
+     "ru": "После three слово нужно во множественном числе: sandwiches.",
+     "en": "After three, use the plural: sandwiches."
+    },
+    {
+     "text": "Three sandwichs and a tea, please.",
+     "right": false,
+     "tag": "s-for-es",
+     "ru": "После ch добавляют не -s, а -es: sandwiches.",
+     "en": "After ch, add -es, not -s: sandwiches."
+    },
+    {
+     "text": "Three sandwiches and a tea, please.",
+     "right": true,
+     "tag": null,
+     "ru": "После three нужно множественное число, а после ch добавляют -es: sandwiches.",
+     "en": "Three needs the plural, and after ch we add -es: sandwiches."
+    }
+   ],
+   "translation_ru": "— Доброе утро! Ваш заказ, пожалуйста. — Три сэндвича и чай, пожалуйста.",
+   "gloss": "order — заказ"
+  },
+  {
+   "theme": "a0-this-these",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Excuse me, ___ our seats.",
+   "full": "Excuse me, these are our seats.",
+   "options": [
+    {
+     "text": "this is",
+     "right": false,
+     "tag": "this-for-these",
+     "ru": "This is говорят об одном предмете, а seats — несколько мест: these are.",
+     "en": "This is goes with one thing. Seats are more than one: these are."
+    },
+    {
+     "text": "these are",
+     "right": true,
+     "tag": null,
+     "ru": "Мест несколько, и они рядом: these are.",
+     "en": "There are two or more seats, and they are near: these are."
+    },
+    {
+     "text": "these is",
+     "right": false,
+     "tag": "is-for-are",
+     "ru": "These говорят о нескольких предметах, и глагол после него are, а не is.",
+     "en": "These means more than one, so the verb is are, not is."
+    }
+   ],
+   "translation_ru": "Извините, это наши места.",
+   "gloss": "seat — место (в поезде, в самолёте)"
+  },
+  {
+   "theme": "a0-this-these",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Эти магниты очень красивые»?",
+   "full": "These magnets are very nice.",
+   "options": [
+    {
+     "text": "These magnets are very nice.",
+     "right": true,
+     "tag": null,
+     "ru": "Магнитов несколько, поэтому these, -s у слова magnets и are.",
+     "en": "There are two or more magnets: use these, magnets with -s, and are."
+    },
+    {
+     "text": "These magnets is very nice.",
+     "right": false,
+     "tag": "is-for-are",
+     "ru": "These magnets — это несколько предметов, поэтому глагол are.",
+     "en": "These magnets means more than one, so the verb is are."
+    },
+    {
+     "text": "These magnet are very nice.",
+     "right": false,
+     "tag": "no-plural-s",
+     "ru": "После these нужно множественное число: magnets.",
+     "en": "After these, use the plural with -s: magnets."
+    }
+   ],
+   "translation_ru": "Эти магниты очень красивые.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-to-be-negative",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Oh no! Our passports ___ in my bag!",
+   "full": "Oh no! Our passports aren't in my bag!",
+   "options": [
+    {
+     "text": "isn't",
+     "right": false,
+     "tag": "is-for-are",
+     "ru": "Isn't говорят об одном предмете. А паспортов несколько: aren't.",
+     "en": "Isn't goes with one thing. Passports are more than one: aren't."
+    },
+    {
+     "text": "don't",
+     "right": false,
+     "tag": "do-for-be",
+     "ru": "Здесь говорят, где лежат паспорта, это глагол to be: aren't, а не don't.",
+     "en": "Before a place like in my bag, use a form of be: aren't, not don't."
+    },
+    {
+     "text": "aren't",
+     "right": true,
+     "tag": null,
+     "ru": "Паспортов несколько, поэтому are, а «не» даёт not: aren't.",
+     "en": "Passports are more than one, so use are with not: aren't."
+    }
+   ],
+   "translation_ru": "О нет! Наших паспортов нет в моей сумке!",
+   "gloss": null
+  },
+  {
+   "theme": "a0-to-be-negative",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "The sea is great today!",
+   "full": "Yes, and it isn't cold!",
+   "options": [
+    {
+     "text": "Yes, and it doesn't cold!",
+     "right": false,
+     "tag": "do-for-be",
+     "ru": "Cold — прилагательное, с ним нужен is: it isn't cold.",
+     "en": "Cold is an adjective, so use is here: it isn't cold."
+    },
+    {
+     "text": "Yes, and it isn't cold!",
+     "right": true,
+     "tag": null,
+     "ru": "Перед cold нужен is, а «не» стоит после него: it isn't cold.",
+     "en": "Before cold, use is with not after it: it isn't cold."
+    },
+    {
+     "text": "Yes, and it not cold!",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Одного not мало: пропущен is. Нужно it isn't cold.",
+     "en": "The verb is is missing before not: it isn't cold."
+    }
+   ],
+   "translation_ru": "— Море сегодня отличное! — Да, и оно не холодное!",
+   "gloss": null
+  },
+  {
+   "theme": "a0-to-be-questions",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Good evening! ___ breakfast free?",
+   "full": "Good evening! Is breakfast free?",
+   "options": [
+    {
+     "text": "Is",
+     "right": true,
+     "tag": null,
+     "ru": "Завтрак — это it, поэтому is, и в вопросе он стоит первым.",
+     "en": "Breakfast is one thing, so use is, and put it first in the question."
+    },
+    {
+     "text": "Does",
+     "right": false,
+     "tag": "do-for-be",
+     "ru": "Free здесь прилагательное «бесплатный», поэтому вопрос начинают с is, а не с does.",
+     "en": "Free is an adjective here, so the question starts with is, not does."
+    },
+    {
+     "text": "Are",
+     "right": false,
+     "tag": "is-for-are",
+     "ru": "Are нужен для нескольких предметов, а breakfast — один завтрак: is.",
+     "en": "Are goes with more than one thing. Breakfast is one: is."
+    }
+   ],
+   "translation_ru": "Добрый вечер! Завтрак бесплатный?",
+   "gloss": "free — бесплатный"
+  },
+  {
+   "theme": "a0-to-be-questions",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как написать вопрос в анкете: «Вы турист?»",
+   "full": "Are you a tourist?",
+   "options": [
+    {
+     "text": "You are a tourist?",
+     "right": false,
+     "tag": "be-question-order",
+     "ru": "Это порядок слов утверждения. В вопросе анкеты are ставят первым.",
+     "en": "This is the word order of a statement. In a question on a form, are comes first."
+    },
+    {
+     "text": "Are you a tourist?",
+     "right": true,
+     "tag": null,
+     "ru": "В вопросе are встаёт перед you: Are you a tourist?",
+     "en": "In a question, are comes before you: Are you a tourist?"
+    },
+    {
+     "text": "Do you a tourist?",
+     "right": false,
+     "tag": "do-for-be",
+     "ru": "Перед a tourist нужен глагол to be: вопрос начинают с are, а не с do.",
+     "en": "Before a tourist, use a form of be: the question starts with are, not do."
+    }
+   ],
+   "translation_ru": "Вы турист?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Excuse me, ___ the name of this street?",
+   "full": "Excuse me, what is the name of this street?",
+   "options": [
+    {
+     "text": "how is",
+     "right": false,
+     "tag": "how-for-what",
+     "ru": "По-русски «как называется», но о названии спрашивают с what, а не с how.",
+     "en": "To ask for a name, use what, not how."
+    },
+    {
+     "text": "what is",
+     "right": true,
+     "tag": null,
+     "ru": "Название спрашивают с what, и дальше нужен is: What is the name?",
+     "en": "We ask for a name with what, and is comes next: what is."
+    },
+    {
+     "text": "what",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "После what пропущен is: what is the name.",
+     "en": "The verb is is missing after what: what is the name."
+    }
+   ],
+   "translation_ru": "Извините, как называется эта улица?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-question-words",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как спросить: «Извините, где выход?»",
+   "full": "Excuse me, where is the exit?",
+   "options": [
+    {
+     "text": "Excuse me, where the exit?",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "По-русски глагола тут нет, а в английском после where нужен is.",
+     "en": "The verb is missing: English needs is after where here."
+    },
+    {
+     "text": "Excuse me, where the exit is?",
+     "right": false,
+     "tag": "wh-be-order",
+     "ru": "В этом вопросе is стоит сразу после where, а не в конце.",
+     "en": "In this question, is comes straight after where, not at the end."
+    },
+    {
+     "text": "Excuse me, where is the exit?",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала where, потом is, а за ним предмет: where is the exit?",
+     "en": "First where, then is, then the thing: where is the exit?"
+    }
+   ],
+   "translation_ru": "Извините, где выход?",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Thank you for the photo!",
+   "full": "You're welcome! Bye!",
+   "options": [
+    {
+     "text": "You welcome! Bye!",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Пропущено 're (are): You're welcome!",
+     "en": "The short form of are is missing: You're welcome!"
+    },
+    {
+     "text": "For nothing! Bye!",
+     "right": false,
+     "tag": "for-nothing",
+     "ru": "Это перевод «не за что» по словам. По-английски говорят You're welcome!",
+     "en": "This copies the Russian reply word for word. English says You're welcome!"
+    },
+    {
+     "text": "You're welcome! Bye!",
+     "right": true,
+     "tag": null,
+     "ru": "На спасибо отвечают You're welcome!",
+     "en": "You're welcome is the reply to thank you."
+    }
+   ],
+   "translation_ru": "— Спасибо за фото! — Пожалуйста! Пока!",
+   "gloss": null
+  },
+  {
+   "theme": "a0-please-thanks",
+   "kind": "pick_word",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "\"Good evening! Your passports, please.\" \"___.\"",
+   "full": "\"Good evening! Your passports, please.\" \"Here you are.\"",
+   "options": [
+    {
+     "text": "Here you are",
+     "right": true,
+     "tag": null,
+     "ru": "Когда что-то даёшь, говорят Here you are.",
+     "en": "When you give something to a person, say Here you are."
+    },
+    {
+     "text": "Here, please",
+     "right": false,
+     "tag": "please-when-handing",
+     "ru": "Это «вот, пожалуйста» по словам. Когда что-то даёшь, говорят Here you are.",
+     "en": "This copies Russian word for word. When you give something, say Here you are."
+    },
+    {
+     "text": "Please",
+     "right": false,
+     "tag": "please-when-handing",
+     "ru": "Please говорят, когда просят. Когда даёшь паспорт, говорят Here you are.",
+     "en": "Please is for asking. When you give the passports, say Here you are."
+    }
+   ],
+   "translation_ru": "— Добрый вечер! Ваши паспорта, пожалуйста. — Вот, пожалуйста.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-possessive-adjectives",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "My son is only five. Is ___ ticket free?",
+   "full": "My son is only five. Is his ticket free?",
+   "options": [
+    {
+     "text": "his",
+     "right": true,
+     "tag": null,
+     "ru": "Билет сына, а сын — это he, поэтому his.",
+     "en": "The ticket is for my son. For a boy, use his."
+    },
+    {
+     "text": "her",
+     "right": false,
+     "tag": "his-her-by-thing",
+     "ru": "Her говорят о женщине или девочке, а билет здесь у сына: his.",
+     "en": "Her is for a woman or a girl. The ticket is for my son: his."
+    },
+    {
+     "text": "him",
+     "right": false,
+     "tag": "him-for-his",
+     "ru": "Him и his по-русски оба «его», но перед предметом нужно his: his ticket.",
+     "en": "Before a thing like ticket, use his, not him: his ticket."
+    }
+   ],
+   "translation_ru": "Моему сыну только пять. Его билет бесплатный?",
+   "gloss": "free — бесплатный"
+  },
+  {
+   "theme": "a0-possessive-adjectives",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Hello! Where is Olga?",
+   "full": "She is at the bank with her husband.",
+   "options": [
+    {
+     "text": "She is at the bank with his husband.",
+     "right": false,
+     "tag": "his-her-by-thing",
+     "ru": "Выбирай по хозяйке, а не по слову husband: Ольга — женщина, значит, her.",
+     "en": "Look at Olga, not at the word husband. She is a woman, so say her."
+    },
+    {
+     "text": "She is at the bank with husband.",
+     "right": false,
+     "tag": "possessive-omitted",
+     "ru": "По-русски хватает «с мужем», а в английском перед husband здесь нужно her.",
+     "en": "Russian can leave this word out, but English needs her before husband here."
+    },
+    {
+     "text": "She is at the bank with her husband.",
+     "right": true,
+     "tag": null,
+     "ru": "Это муж Ольги, а о женщине говорят her: her husband.",
+     "en": "Olga is a woman, so we say her: her husband."
+    }
+   ],
+   "translation_ru": "— Привет! Где Ольга? — Она в банке с мужем.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-from-country",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Welcome to our tour! Where are you from?",
+   "full": "We are from Belarus.",
+   "options": [
+    {
+     "text": "We are Belarus.",
+     "right": false,
+     "tag": "country-after-be",
+     "ru": "Мы не страна, мы из страны: перед Belarus нужно from.",
+     "en": "Belarus is a country. The word from is missing before it."
+    },
+    {
+     "text": "We are from Belarus.",
+     "right": true,
+     "tag": null,
+     "ru": "Belarus — страна, и перед ней нужно from: We are from Belarus.",
+     "en": "Belarus is a country, so use from before it: We are from Belarus."
+    },
+    {
+     "text": "We from Belarus.",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "По-русски «мы из Беларуси» без глагола, а в английском нужен are.",
+     "en": "The verb is missing: English needs are after we here."
+    }
+   ],
+   "translation_ru": "— Добро пожаловать на экскурсию! Откуда вы? — Мы из Беларуси.",
+   "gloss": "tour — экскурсия"
+  },
+  {
+   "theme": "a0-from-country",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Our waiter is ___, and his English is great.",
+   "full": "Our waiter is Greek, and his English is great.",
+   "options": [
+    {
+     "text": "Greek",
+     "right": true,
+     "tag": null,
+     "ru": "Greek — национальность, она стоит сразу после is, без from.",
+     "en": "Greek is a nationality. It comes straight after is, with no from."
+    },
+    {
+     "text": "from Greek",
+     "right": false,
+     "tag": "nationality-after-from",
+     "ru": "После from ставят страну: from Greece. А национальность стоит без from: Greek.",
+     "en": "After from, use the country: from Greece. The nationality has no from: Greek."
+    },
+    {
+     "text": "Greece",
+     "right": false,
+     "tag": "country-after-be",
+     "ru": "Greece — страна «Греция». О человеке говорят is Greek или is from Greece.",
+     "en": "Greece is the country. For a person, say is Greek or is from Greece."
+    }
+   ],
+   "translation_ru": "Наш официант грек, и у него отличный английский.",
+   "gloss": "waiter — официант"
+  },
+  {
+   "theme": "a0-be-age-feelings",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "A visa for your daughter? How old is she?",
+   "full": "She is ten years old.",
+   "options": [
+    {
+     "text": "She ten years old.",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Пропущен is: She is ten years old.",
+     "en": "The verb is is missing after she: She is ten years old."
+    },
+    {
+     "text": "She has ten years.",
+     "right": false,
+     "tag": "have-for-age",
+     "ru": "О возрасте не говорят have. Нужно She is ten years old.",
+     "en": "We do not use have for age. Say She is ten years old."
+    },
+    {
+     "text": "She is ten years old.",
+     "right": true,
+     "tag": null,
+     "ru": "Возраст говорят через is: She is ten years old.",
+     "en": "For age, use is with she: She is ten years old."
+    }
+   ],
+   "translation_ru": "— Виза для вашей дочери? Сколько ей лет? — Ей десять лет.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-be-age-feelings",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Мне холодно в этом номере»?",
+   "full": "I am cold in this room.",
+   "options": [
+    {
+     "text": "I cold in this room.",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "После I пропущен am: I am cold.",
+     "en": "The verb am is missing after I: I am cold."
+    },
+    {
+     "text": "I am cold in this room.",
+     "right": true,
+     "tag": null,
+     "ru": "По-русски «мне», а по-английски начинают с I am: I am cold.",
+     "en": "Say how you feel with I am: I am cold in this room."
+    },
+    {
+     "text": "Me is cold in this room.",
+     "right": false,
+     "tag": "me-for-i",
+     "ru": "«Мне» здесь не me: английская фраза начинается с I am.",
+     "en": "The sentence starts with I am, not with me."
+    }
+   ],
+   "translation_ru": "Мне холодно в этом номере.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-it-weather-time",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Hi, Mum! ___ sunny in Lisbon today!",
+   "full": "Hi, Mum! It is sunny in Lisbon today!",
+   "options": [
+    {
+     "text": "It is",
+     "right": true,
+     "tag": null,
+     "ru": "О погоде говорят It is: It is sunny.",
+     "en": "For the weather, say it is: It is sunny."
+    },
+    {
+     "text": "Is",
+     "right": false,
+     "tag": "it-left-out",
+     "ru": "По-русски подлежащего нет, а в английском перед is нужно it: It is sunny.",
+     "en": "The word it is missing before is: It is sunny."
+    },
+    {
+     "text": "It",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "После it пропущен is: It is sunny.",
+     "en": "The verb is is missing after it: It is sunny."
+    }
+   ],
+   "translation_ru": "Привет, мам! В Лиссабоне сегодня солнечно!",
+   "gloss": "sunny — солнечно"
+  },
+  {
+   "theme": "a0-it-weather-time",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Good evening! This is your table.",
+   "full": "Sorry, it is very hot here.",
+   "options": [
+    {
+     "text": "Sorry, here is very hot.",
+     "right": false,
+     "tag": "adverb-as-subject",
+     "ru": "По-русски начинают с «здесь», а в английском нужно it: it is very hot here.",
+     "en": "Here cannot take the place of it: say it is very hot here."
+    },
+    {
+     "text": "Sorry, it is very hot here.",
+     "right": true,
+     "tag": null,
+     "ru": "Фразу «здесь жарко» начинают с it is, а here стоит в конце.",
+     "en": "Start with it is and put here at the end: it is very hot here."
+    },
+    {
+     "text": "Sorry, is very hot here.",
+     "right": false,
+     "tag": "it-left-out",
+     "ru": "Перед is пропущено it: it is very hot here.",
+     "en": "The word it is missing before is: it is very hot here."
+    }
+   ],
+   "translation_ru": "— Добрый вечер! Вот ваш столик. — Извините, здесь очень жарко.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-have",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Excuse me, my husband ___ our tickets.",
+   "full": "Excuse me, my husband has our tickets.",
+   "options": [
+    {
+     "text": "have",
+     "right": false,
+     "tag": "have-for-has",
+     "ru": "Have ставят после I, you, we, they. После my husband нужно has.",
+     "en": "Have goes with I, you, we and they. After my husband, use has."
+    },
+    {
+     "text": "has",
+     "right": true,
+     "tag": null,
+     "ru": "My husband — это he, поэтому нужно has.",
+     "en": "My husband is one person, like he, so use has."
+    },
+    {
+     "text": "is have",
+     "right": false,
+     "tag": "be-with-have",
+     "ru": "Глагол здесь have, и is перед ним не нужен: my husband has.",
+     "en": "Have is the verb here, so do not put is before it: my husband has."
+    }
+   ],
+   "translation_ru": "Извините, наши билеты у моего мужа.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-have",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «У моей сестры студенческий билет»?",
+   "full": "My sister has a student card.",
+   "options": [
+    {
+     "text": "My sister have a student card.",
+     "right": false,
+     "tag": "have-for-has",
+     "ru": "Have ставят после I, you, we, they. My sister — это she: has.",
+     "en": "Have goes with I, you, we and they. For my sister, use has."
+    },
+    {
+     "text": "My sister has student card.",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Билет один, и перед student card нужен артикль a.",
+     "en": "It is one card, so the article a is needed: a student card."
+    },
+    {
+     "text": "My sister has a student card.",
+     "right": true,
+     "tag": null,
+     "ru": "Сестра — это she, поэтому has, а перед одним предметом нужен a.",
+     "en": "For my sister, use has, and one card needs a: has a student card."
+    }
+   ],
+   "translation_ru": "У моей сестры студенческий билет.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-place-prepositions",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Good morning! The tea and coffee are ___ the kitchen.",
+   "full": "Good morning! The tea and coffee are in the kitchen.",
+   "options": [
+    {
+     "text": "at",
+     "right": false,
+     "tag": "at-for-in-place",
+     "ru": "Чай и кофе внутри кухни, поэтому in: in the kitchen.",
+     "en": "The tea and coffee are inside the room, so say in the kitchen."
+    },
+    {
+     "text": "on",
+     "right": false,
+     "tag": "on-for-in-place",
+     "ru": "«На кухне» не переводят через on. Нужно in the kitchen.",
+     "en": "Russian uses the word for on here, but English says in the kitchen."
+    },
+    {
+     "text": "in",
+     "right": true,
+     "tag": null,
+     "ru": "По-русски «на кухне», а по-английски in the kitchen: внутри комнаты.",
+     "en": "A kitchen is a room, and the tea and coffee are inside it: in the kitchen."
+    }
+   ],
+   "translation_ru": "Доброе утро! Чай и кофе на кухне.",
+   "gloss": null
+  },
+  {
+   "theme": "a0-place-prepositions",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Hello! Where is your hotel?",
+   "full": "It is near the old bridge.",
+   "options": [
+    {
+     "text": "It is near the old bridge.",
+     "right": true,
+     "tag": null,
+     "ru": "После near сразу идёт место: near the old bridge.",
+     "en": "After near, the place comes next: near the old bridge."
+    },
+    {
+     "text": "It near the old bridge.",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "После it пропущен is: It is near the old bridge.",
+     "en": "The verb is is missing after it: It is near the old bridge."
+    },
+    {
+     "text": "It is near from the old bridge.",
+     "right": false,
+     "tag": "near-from",
+     "ru": "«Недалеко от» — это просто near, без from.",
+     "en": "Near does not need from here: near the old bridge."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Где ваш отель? — Недалеко от старого моста.",
+   "gloss": "bridge — мост"
+  },
+  {
+   "theme": "a0-imperative",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "___ forget your passport!",
+   "full": "Don't forget your passport!",
+   "options": [
+    {
+     "text": "Don't",
+     "right": true,
+     "tag": null,
+     "ru": "«Не забудь» — это don't и глагол: Don't forget!",
+     "en": "To tell someone not to do something, put don't before the verb: Don't forget!"
+    },
+    {
+     "text": "Not",
+     "right": false,
+     "tag": "not-for-dont",
+     "ru": "По-русски хватает «не», а в английском перед глаголом forget нужно don't.",
+     "en": "Not is not enough before the verb forget: say Don't forget."
+    },
+    {
+     "text": "No",
+     "right": false,
+     "tag": "no-for-dont",
+     "ru": "No — это «нет». Запрет с глаголом forget начинают с don't.",
+     "en": "Before the verb forget, use don't, not no: Don't forget."
+    }
+   ],
+   "translation_ru": "Не забудь паспорт!",
+   "gloss": "forget — забыть"
+  },
+  {
+   "theme": "a0-imperative",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Пожалуйста, не поворачивайте здесь»?",
+   "full": "Please don't turn here.",
+   "options": [
+    {
+     "text": "Please don't be turn here.",
+     "right": false,
+     "tag": "dont-be-verb",
+     "ru": "Turn — глагол, поэтому be перед ним не нужен: don't turn.",
+     "en": "Turn is a verb here, so do not put be before it: don't turn."
+    },
+    {
+     "text": "Please not turn here.",
+     "right": false,
+     "tag": "not-for-dont",
+     "ru": "Одного not перед глаголом turn мало: нужно don't turn.",
+     "en": "Not is not enough before the verb turn: say don't turn."
+    },
+    {
+     "text": "Please don't turn here.",
+     "right": true,
+     "tag": null,
+     "ru": "Просьба не делать что-то — это don't и глагол: don't turn.",
+     "en": "To ask someone not to do something, use don't and the verb: don't turn."
+    }
+   ],
+   "translation_ru": "Пожалуйста, не поворачивайте здесь.",
+   "gloss": "turn — поворачивать"
+  },
+  {
+   "theme": "a0-can",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "You ___ pay by card here.",
+   "full": "You can pay by card here.",
+   "options": [
+    {
+     "text": "can to",
+     "right": false,
+     "tag": "can-with-to",
+     "ru": "После can нет to: can pay.",
+     "en": "There is no to after can: can pay."
+    },
+    {
+     "text": "can",
+     "right": true,
+     "tag": null,
+     "ru": "После can сразу идёт глагол: can pay.",
+     "en": "After can, the verb comes straight away: can pay."
+    },
+    {
+     "text": "are can",
+     "right": false,
+     "tag": "be-with-can",
+     "ru": "Перед can не ставят are: You can pay.",
+     "en": "Do not put are before can: You can pay."
+    }
+   ],
+   "translation_ru": "Здесь можно заплатить картой.",
+   "gloss": "pay — платить"
+  },
+  {
+   "theme": "a0-can",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как спросить: «Можно посмотреть меню, пожалуйста?»",
+   "full": "Can I see the menu, please?",
+   "options": [
+    {
+     "text": "Can I see the menu, please?",
+     "right": true,
+     "tag": null,
+     "ru": "В вопросе can стоит первым, а после I сразу идёт глагол: Can I see?",
+     "en": "In a question, can comes first, and the verb comes after I: Can I see?"
+    },
+    {
+     "text": "Do I can see the menu, please?",
+     "right": false,
+     "tag": "do-with-can",
+     "ru": "С can не нужен do: вопрос начинают с can.",
+     "en": "A question with can does not need do: start with can."
+    },
+    {
+     "text": "Can I to see the menu, please?",
+     "right": false,
+     "tag": "can-with-to",
+     "ru": "С can глагол стоит без to: Can I see?",
+     "en": "With can, the verb has no to: Can I see?"
+    }
+   ],
+   "translation_ru": "Можно посмотреть меню, пожалуйста?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-object-pronouns",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Hello! Can you tell ___ the address of the flat, please?",
+   "full": "Hello! Can you tell me the address of the flat, please?",
+   "options": [
+    {
+     "text": "to me",
+     "right": false,
+     "tag": "dative-to",
+     "ru": "«Скажите мне» — это tell me, без to.",
+     "en": "Tell does not take to here: tell me."
+    },
+    {
+     "text": "I",
+     "right": false,
+     "tag": "subject-for-object",
+     "ru": "I стоит перед глаголом, а после tell нужно me.",
+     "en": "I goes before a verb. After tell, use me."
+    },
+    {
+     "text": "me",
+     "right": true,
+     "tag": null,
+     "ru": "После глагола tell нужно me: tell me.",
+     "en": "After the verb tell, use me: tell me."
+    }
+   ],
+   "translation_ru": "Здравствуйте! Скажите мне, пожалуйста, адрес квартиры.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-object-pronouns",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Where is our guide?",
+   "full": "He is at the door. Go with him.",
+   "options": [
+    {
+     "text": "He is at the door. Go with his.",
+     "right": false,
+     "tag": "his-for-him",
+     "ru": "«С ним» — это with him, а his значит «его» перед предметом: his bag.",
+     "en": "His shows whose thing it is, as in his bag. After with, use him here."
+    },
+    {
+     "text": "He is at the door. Go with him.",
+     "right": true,
+     "tag": null,
+     "ru": "После with говорят him: with him.",
+     "en": "After with, use him: with him."
+    },
+    {
+     "text": "He is at the door. Go with he.",
+     "right": false,
+     "tag": "subject-for-object",
+     "ru": "He стоит перед глаголом, а после with нужно him.",
+     "en": "He goes before a verb. After with, use him."
+    }
+   ],
+   "translation_ru": "— Где наш гид? — Он у двери. Идите с ним.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-possessive-s",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Sorry, this is ___ towel. She is in the sea.",
+   "full": "Sorry, this is Olga's towel. She is in the sea.",
+   "options": [
+    {
+     "text": "Olga's",
+     "right": true,
+     "tag": null,
+     "ru": "Чьё полотенце? К имени добавляют 's: Olga's towel.",
+     "en": "To show whose towel it is, add 's to the name: Olga's towel."
+    },
+    {
+     "text": "Olga",
+     "right": false,
+     "tag": "possessive-s-omitted",
+     "ru": "Одного имени мало: чтобы сказать, чьё полотенце, нужно 's.",
+     "en": "The name alone does not show whose towel it is: add 's."
+    },
+    {
+     "text": "the Olga's",
+     "right": false,
+     "tag": "the-before-name-s",
+     "ru": "Перед именем с 's здесь не нужен the: Olga's towel.",
+     "en": "Do not put the before a first name with 's here: Olga's towel."
+    }
+   ],
+   "translation_ru": "Извините, это полотенце Ольги. Она в море.",
+   "gloss": "towel — полотенце"
+  },
+  {
+   "theme": "a1-possessive-s",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Вот чемодан Марты»?",
+   "full": "Here is Marta's suitcase.",
+   "options": [
+    {
+     "text": "Here is the suitcase of Marta.",
+     "right": false,
+     "tag": "of-for-s",
+     "ru": "Это перевод по словам. О вещи человека говорят с 's: Marta's suitcase.",
+     "en": "This copies Russian word for word. For a person's thing, use 's: Marta's suitcase."
+    },
+    {
+     "text": "Here is Marta's suitcase.",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала человек с 's, потом предмет: Marta's suitcase.",
+     "en": "First the person with 's, then the thing: Marta's suitcase."
+    },
+    {
+     "text": "Here is Marta suitcase.",
+     "right": false,
+     "tag": "possessive-s-omitted",
+     "ru": "После имени пропущено 's: Marta's suitcase.",
+     "en": "The 's is missing after the name: Marta's suitcase."
+    }
+   ],
+   "translation_ru": "Вот чемодан Марты.",
+   "gloss": "suitcase — чемодан"
+  },
+  {
+   "theme": "a1-irregular-plurals",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "One adult and two ___, please.",
+   "full": "One adult and two children, please.",
+   "options": [
+    {
+     "text": "childs",
+     "right": false,
+     "tag": "s-on-irregular",
+     "ru": "К child не добавляют -s: два ребёнка — two children.",
+     "en": "Do not add -s to child: the plural is children."
+    },
+    {
+     "text": "children",
+     "right": true,
+     "tag": null,
+     "ru": "Множественное число от child — children, его надо запомнить.",
+     "en": "The plural of child is children. It does not follow the -s rule."
+    },
+    {
+     "text": "childrens",
+     "right": false,
+     "tag": "double-plural",
+     "ru": "Children — уже множественное число, -s после two не нужно.",
+     "en": "Children is already plural, so it does not need -s after two."
+    }
+   ],
+   "translation_ru": "Один взрослый и двое детей, пожалуйста.",
+   "gloss": "adult — взрослый"
+  },
+  {
+   "theme": "a1-irregular-plurals",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Who is in the flat next door?",
+   "full": "Two women and a baby.",
+   "options": [
+    {
+     "text": "Two woman and a baby.",
+     "right": false,
+     "tag": "no-plural-s",
+     "ru": "Woman — это одна женщина. После two нужно women.",
+     "en": "Woman is only one person. After two, use women."
+    },
+    {
+     "text": "Two womans and a baby.",
+     "right": false,
+     "tag": "s-on-irregular",
+     "ru": "К woman не добавляют -s: множественное число — women.",
+     "en": "Do not add -s to woman: the plural is women."
+    },
+    {
+     "text": "Two women and a baby.",
+     "right": true,
+     "tag": null,
+     "ru": "Множественное число от woman — women: two women.",
+     "en": "The plural of woman is women: two women."
+    }
+   ],
+   "translation_ru": "— Кто в соседней квартире? — Две женщины и малыш.",
+   "gloss": "next door — по соседству"
+  },
+  {
+   "theme": "a1-present-simple",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Yes, the bus to the airport ___ here.",
+   "full": "Yes, the bus to the airport stops here.",
+   "options": [
+    {
+     "text": "is stop",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "Stop здесь глагол, и is перед ним не нужен: stops.",
+     "en": "Stop is the verb here, so it does not need is: stops."
+    },
+    {
+     "text": "stop",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "The bus — это it, и глаголу нужно окончание -s: stops.",
+     "en": "After one thing like the bus, the verb needs -s: stops."
+    },
+    {
+     "text": "stops",
+     "right": true,
+     "tag": null,
+     "ru": "The bus — это it, поэтому к глаголу добавляется -s: stops.",
+     "en": "The bus is one thing, like it, so the verb takes -s: stops."
+    }
+   ],
+   "translation_ru": "Да, автобус в аэропорт останавливается здесь.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-present-simple",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «В нашем номере есть маленькая кухня»?",
+   "full": "Our room has a small kitchen.",
+   "options": [
+    {
+     "text": "Our room has a small kitchen.",
+     "right": true,
+     "tag": null,
+     "ru": "Our room — это it, а после it have меняется на has.",
+     "en": "Our room is one thing, like it, and have changes to has."
+    },
+    {
+     "text": "Our room have a small kitchen.",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "Have ставят после I, you, we, they. Our room — это it: has.",
+     "en": "Have goes with I, you, we and they. For our room, use has."
+    },
+    {
+     "text": "Our room haves a small kitchen.",
+     "right": false,
+     "tag": "haves-for-has",
+     "ru": "К have не добавляют -s: нужна форма has.",
+     "en": "Do not add -s to have: the form is has."
+    }
+   ],
+   "translation_ru": "В нашем номере есть маленькая кухня.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-be-or-verb",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Excuse me, my wife ___ a doctor.",
+   "full": "Excuse me, my wife needs a doctor.",
+   "options": [
+    {
+     "text": "needs",
+     "right": true,
+     "tag": null,
+     "ru": "Need — обычный глагол, is не нужен, а после my wife (she) добавляется -s: needs.",
+     "en": "Need is a full verb, so it has no is, and for my wife it takes -s: needs."
+    },
+    {
+     "text": "is needs",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "«Нужен» здесь глагол need, и is перед ним лишний: needs.",
+     "en": "Need is a full verb, so do not put is before it: needs."
+    },
+    {
+     "text": "need",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "My wife — это she, и глаголу нужно окончание -s: needs.",
+     "en": "My wife is one person, like she, so the verb needs -s: needs."
+    }
+   ],
+   "translation_ru": "Извините, моей жене нужен врач.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-be-or-verb",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Я знаю эту улицу. Мы рядом с отелем»?",
+   "full": "I know this street. We are near the hotel.",
+   "options": [
+    {
+     "text": "I am know this street. We are near the hotel.",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "Know — обычный глагол, и am перед ним не нужен: I know.",
+     "en": "Know is a full verb, so do not put am before it: I know."
+    },
+    {
+     "text": "I know this street. We near the hotel.",
+     "right": false,
+     "tag": "be-omitted",
+     "ru": "Во второй фразе перед местом пропущен are: We are near the hotel.",
+     "en": "In the second sentence, are is missing before the place: We are near the hotel."
+    },
+    {
+     "text": "I know this street. We are near the hotel.",
+     "right": true,
+     "tag": null,
+     "ru": "Know — обычный глагол, он стоит без am. А перед местом нужен are: We are near.",
+     "en": "Know is a full verb, so it has no am. Before a place, use are: We are near."
+    }
+   ],
+   "translation_ru": "Я знаю эту улицу. Мы рядом с отелем.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-do-questions",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Excuse me, what time ___ the pharmacy close?",
+   "full": "Excuse me, what time does the pharmacy close?",
+   "options": [
+    {
+     "text": "do",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "Do нужен с I, you, we, they. The pharmacy — это it: does.",
+     "en": "Do goes with I, you, we and they. For the pharmacy, use does."
+    },
+    {
+     "text": "does",
+     "right": true,
+     "tag": null,
+     "ru": "Close здесь глагол, а the pharmacy — это it, поэтому помощник does.",
+     "en": "Close is a full verb here, and the pharmacy is one thing, so use does."
+    },
+    {
+     "text": "is",
+     "right": false,
+     "tag": "be-for-do",
+     "ru": "Close здесь обычный глагол, и вопрос с ним строят с does, а не с is.",
+     "en": "Close is a full verb here, so the question needs does, not is."
+    }
+   ],
+   "translation_ru": "Извините, во сколько закрывается аптека?",
+   "gloss": "pharmacy — аптека"
+  },
+  {
+   "theme": "a1-do-questions",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Извините, моя карта не работает»?",
+   "full": "Sorry, my card doesn't work.",
+   "options": [
+    {
+     "text": "Sorry, my card doesn't work.",
+     "right": true,
+     "tag": null,
+     "ru": "My card — это it: doesn't, а глагол после него без -s.",
+     "en": "For my card, use doesn't, and the verb after it has no -s: doesn't work."
+    },
+    {
+     "text": "Sorry, my card isn't work.",
+     "right": false,
+     "tag": "be-for-do",
+     "ru": "Work — обычный глагол, и «не» с ним — это doesn't, а не isn't.",
+     "en": "Work is a full verb here, so use doesn't, not isn't."
+    },
+    {
+     "text": "Sorry, my card doesn't works.",
+     "right": false,
+     "tag": "s-after-does",
+     "ru": "Окончание уже есть в does, поэтому после doesn't глагол без -s: work.",
+     "en": "The -s is already in does, so the verb stays in its base form: doesn't work."
+    }
+   ],
+   "translation_ru": "Извините, моя карта не работает.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-be-or-do",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Sorry, this machine ___ cards. Do you have cash?",
+   "full": "Sorry, this machine doesn't take cards. Do you have cash?",
+   "options": [
+    {
+     "text": "not take",
+     "right": false,
+     "tag": "no-do",
+     "ru": "Одного not перед глаголом мало: нужен помощник, doesn't take.",
+     "en": "Not is not enough before the verb take: say doesn't take."
+    },
+    {
+     "text": "isn't take",
+     "right": false,
+     "tag": "be-for-do",
+     "ru": "С обычным глаголом take нужен doesn't, а не isn't.",
+     "en": "With the full verb take, use doesn't, not isn't."
+    },
+    {
+     "text": "doesn't take",
+     "right": true,
+     "tag": null,
+     "ru": "Take — обычный глагол, а this machine — это it: doesn't take.",
+     "en": "Take is a full verb, and this machine is one thing: doesn't take."
+    }
+   ],
+   "translation_ru": "Извините, этот автомат не принимает карты. У вас есть наличные?",
+   "gloss": "cash — наличные"
+  },
+  {
+   "theme": "a1-be-or-do",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Hello! This is the kitchen, and that is the balcony.",
+   "full": "Great! Is the street quiet? Do buses stop near here?",
+   "options": [
+    {
+     "text": "Great! Is the street quiet? Are buses stop near here?",
+     "right": false,
+     "tag": "be-for-do",
+     "ru": "Stop здесь глагол, поэтому второй вопрос начинают с do, а не с are.",
+     "en": "Stop is a full verb here, so the second question needs do, not are."
+    },
+    {
+     "text": "Great! Is the street quiet? Do buses stop near here?",
+     "right": true,
+     "tag": null,
+     "ru": "Перед quiet нужен is, а с глаголом stop вопрос начинают с do.",
+     "en": "Quiet is an adjective, so use is. Stop is a full verb, so use do."
+    },
+    {
+     "text": "Great! Does the street quiet? Do buses stop near here?",
+     "right": false,
+     "tag": "do-for-be",
+     "ru": "Quiet — прилагательное, поэтому первый вопрос начинают с is, а не с does.",
+     "en": "Quiet is an adjective, so the first question needs is, not does."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Это кухня, а там балкон. — Отлично! Улица тихая? Автобусы останавливаются рядом?",
+   "gloss": "quiet — тихий"
+  },
+  {
+   "theme": "a1-short-answers",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Is this your bag, sir? Yes, ___. My clothes are in it.",
+   "full": "Is this your bag, sir? Yes, it is. My clothes are in it.",
+   "options": [
+    {
+     "text": "it is",
+     "right": true,
+     "tag": null,
+     "ru": "В вопросе is, поэтому и в ответе is, полностью: Yes, it is.",
+     "en": "The question has is, so the answer has it too, in full: Yes, it is."
+    },
+    {
+     "text": "it's",
+     "right": false,
+     "tag": "contraction-at-end",
+     "ru": "В конце короткого ответа «да» is не сокращают: Yes, it is.",
+     "en": "Do not shorten is at the end of a short yes answer: Yes, it is."
+    },
+    {
+     "text": "it does",
+     "right": false,
+     "tag": "do-for-be",
+     "ru": "Вопрос начинается с is, а не с does, поэтому Yes, it is.",
+     "en": "The question starts with is, not does, so the answer is Yes, it is."
+    }
+   ],
+   "translation_ru": "— Это ваша сумка, сэр? — Да. В ней моя одежда.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-short-answers",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Do you like the jacket?",
+   "full": "Yes, I do! It's perfect.",
+   "options": [
+    {
+     "text": "Yes, I like! It's perfect.",
+     "right": false,
+     "tag": "main-verb-short-answer",
+     "ru": "«Да, нравится» — это Yes, I do. Одного like после I здесь мало.",
+     "en": "I like is not a full answer here. The short answer is Yes, I do."
+    },
+    {
+     "text": "Yes, I do! It's perfect.",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос начинается с do, и в коротком ответе тот же помощник: Yes, I do.",
+     "en": "The question starts with do, so the short answer has do too: Yes, I do."
+    },
+    {
+     "text": "Yes, I am! It's perfect.",
+     "right": false,
+     "tag": "be-for-do",
+     "ru": "Вопрос с do, поэтому и отвечают с do, а не с am.",
+     "en": "The question has do, so answer with do, not am."
+    }
+   ],
+   "translation_ru": "— Вам нравится куртка? — Да! Она идеальная.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-have-questions",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Good evening! We ___ a booking. Is that OK?",
+   "full": "Good evening! We don't have a booking. Is that OK?",
+   "options": [
+    {
+     "text": "not have",
+     "right": false,
+     "tag": "no-do",
+     "ru": "Одного not мало: перед have нужен помощник do, don't have.",
+     "en": "Not is not enough before have here: say don't have."
+    },
+    {
+     "text": "don't have",
+     "right": true,
+     "tag": null,
+     "ru": "«У нас нет» — это don't и have: We don't have a booking.",
+     "en": "To make have negative after we, use don't: We don't have a booking."
+    },
+    {
+     "text": "are not have",
+     "right": false,
+     "tag": "be-for-do",
+     "ru": "Have здесь обычный глагол, и с ним нужен don't, а не are not.",
+     "en": "Have is a full verb here, so use don't, not are not."
+    }
+   ],
+   "translation_ru": "Добрый вечер! У нас нет брони. Это не страшно?",
+   "gloss": "booking — бронь"
+  },
+  {
+   "theme": "a1-have-questions",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как спросить: «В квартире есть балкон?»",
+   "full": "Does the flat have a balcony?",
+   "options": [
+    {
+     "text": "Is the flat have a balcony?",
+     "right": false,
+     "tag": "be-for-do",
+     "ru": "Have здесь обычный глагол, и вопрос начинают с does, а не с is.",
+     "en": "Have is a full verb here, so the question starts with does, not is."
+    },
+    {
+     "text": "Does the flat has a balcony?",
+     "right": false,
+     "tag": "has-after-does",
+     "ru": "Окончание уже есть в does, поэтому дальше have, а не has.",
+     "en": "The -s is already in does, so say have, not has."
+    },
+    {
+     "text": "Does the flat have a balcony?",
+     "right": true,
+     "tag": null,
+     "ru": "The flat — это it, поэтому does, а после него have.",
+     "en": "For the flat, use does, and after it have: Does the flat have?"
+    }
+   ],
+   "translation_ru": "В квартире есть балкон?",
+   "gloss": null
+  },
+  {
+   "theme": "a1-the",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Наш отель в центре города»?",
+   "full": "Our hotel is in the centre of the city.",
+   "options": [
+    {
+     "text": "Our hotel is in centre of the city.",
+     "right": false,
+     "tag": "the-left-out",
+     "ru": "По-русски артикля нет, а в английском здесь нужно the: in the centre.",
+     "en": "The article is missing before centre: say in the centre of the city."
+    },
+    {
+     "text": "Our hotel is in a centre of the city.",
+     "right": false,
+     "tag": "a-for-the",
+     "ru": "Центр у города один, поэтому здесь the, а не a.",
+     "en": "The city has one centre, so use the here, not a."
+    },
+    {
+     "text": "Our hotel is in the centre of the city.",
+     "right": true,
+     "tag": null,
+     "ru": "Центр у города один, и понятно, о каком речь: the centre.",
+     "en": "The city has one centre, and we know which one it is: the centre."
+    }
+   ],
+   "translation_ru": "Наш отель в центре города.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-the",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "The flat has two bedrooms. Do you have children?",
+   "full": "Yes, we have a daughter.",
+   "options": [
+    {
+     "text": "Yes, we have a daughter.",
+     "right": true,
+     "tag": null,
+     "ru": "О дочери говорят впервые, поэтому a: a daughter.",
+     "en": "This is the first time we hear about her, so use a: a daughter."
+    },
+    {
+     "text": "Yes, we have daughter.",
+     "right": false,
+     "tag": "no-article",
+     "ru": "Дочь одна, и перед daughter нужен артикль a.",
+     "en": "It is one child, so the article a is needed: a daughter."
+    },
+    {
+     "text": "Yes, we have the daughter.",
+     "right": false,
+     "tag": "the-for-a",
+     "ru": "The значит, что собеседник уже знает, о ком речь. Но о дочери говорят впервые: a.",
+     "en": "The means we both know which person. Here she is new to the listener: a."
+    }
+   ],
+   "translation_ru": "— В квартире две спальни. У вас есть дети? — Да, у нас есть дочь.",
+   "gloss": "bedroom — спальня"
+  },
+  {
+   "theme": "a1-frequency-adverbs",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "I like it here. My new neighbour ___ hello to me.",
+   "full": "I like it here. My new neighbour always says hello to me.",
+   "options": [
+    {
+     "text": "always says",
+     "right": true,
+     "tag": null,
+     "ru": "Always стоит перед глаголом, а после my neighbour глагол с -s: always says.",
+     "en": "Always goes before the verb, and for one neighbour the verb takes -s: always says."
+    },
+    {
+     "text": "always say",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "My neighbour — один человек, и после always глаголу тоже нужно -s: says.",
+     "en": "For one neighbour, the verb needs -s after always too: says."
+    },
+    {
+     "text": "is always say",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "Say — обычный глагол, и is здесь не нужен: always says.",
+     "en": "The verb here is say, and it does not need is: always says."
+    }
+   ],
+   "translation_ru": "Мне здесь нравится. Мой новый сосед всегда со мной здоровается.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-frequency-adverbs",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Do you buy fruit at the supermarket?",
+   "full": "No, I never buy fruit there. I go to the market.",
+   "options": [
+    {
+     "text": "No, I never don't buy fruit there. I go to the market.",
+     "right": false,
+     "tag": "never-with-not",
+     "ru": "Never уже значит «никогда не», поэтому don't лишнее: I never buy.",
+     "en": "Never is already negative, so do not add don't: I never buy."
+    },
+    {
+     "text": "No, I buy never fruit there. I go to the market.",
+     "right": false,
+     "tag": "frequency-adverb-after-verb",
+     "ru": "Never стоит перед глаголом buy, а не между buy и fruit.",
+     "en": "Never goes before the verb buy, not between buy and fruit."
+    },
+    {
+     "text": "No, I never buy fruit there. I go to the market.",
+     "right": true,
+     "tag": null,
+     "ru": "Never стоит перед глаголом, и второе «не» не нужно: I never buy.",
+     "en": "Never goes before the verb and needs no other negative word: I never buy."
+    }
+   ],
+   "translation_ru": "— Ты покупаешь фрукты в супермаркете? — Нет, я никогда не покупаю там фрукты. Я хожу на рынок.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-like-doing",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "The food here is great! My son ___ the soup.",
+   "full": "The food here is great! My son loves the soup.",
+   "options": [
+    {
+     "text": "love",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "My son — это he, и глаголу нужно -s: loves.",
+     "en": "My son is one person, like he, so the verb needs -s: loves."
+    },
+    {
+     "text": "loves",
+     "right": true,
+     "tag": null,
+     "ru": "My son — это he, поэтому к love добавляется -s: loves.",
+     "en": "For my son, the verb takes -s: loves."
+    },
+    {
+     "text": "is love",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "Love здесь глагол, и is перед ним не нужен: loves.",
+     "en": "Love is a verb here, so do not put is before it: loves."
+    }
+   ],
+   "translation_ru": "Еда здесь отличная! Мой сын в восторге от супа.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-like-doing",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Нам нравится жить в этом городе»?",
+   "full": "We like living in this city.",
+   "options": [
+    {
+     "text": "We like living in this city.",
+     "right": true,
+     "tag": null,
+     "ru": "Нравится нам, поэтому We like, а второй глагол стоит с -ing: living.",
+     "en": "Start with we like, and use -ing for the next verb: living."
+    },
+    {
+     "text": "We are like living in this city.",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "«Нравится» — это глагол like, и are перед ним не нужен: We like.",
+     "en": "Like is the verb here, so do not put are before it: we like."
+    },
+    {
+     "text": "We like live in this city.",
+     "right": false,
+     "tag": "like-bare-verb",
+     "ru": "После like глагол не ставят в форме live: нужно living (или to live).",
+     "en": "After like, use living or to live, not live alone."
+    }
+   ],
+   "translation_ru": "Нам нравится жить в этом городе.",
+   "gloss": null
+  },
+  {
+   "theme": "a1-object-it",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "This beach is so beautiful! We ___!",
+   "full": "This beach is so beautiful! We love it!",
+   "options": [
+    {
+     "text": "love",
+     "right": false,
+     "tag": "object-dropped",
+     "ru": "По-русски можно «Обожаем!», а в английском после love нужно it.",
+     "en": "The object is missing: after love, say it."
+    },
+    {
+     "text": "are love it",
+     "right": false,
+     "tag": "be-before-verb",
+     "ru": "Love здесь глагол, и are перед ним не нужен: We love it!",
+     "en": "Love is a verb here, so do not put are before it: We love it!"
+    },
+    {
+     "text": "love it",
+     "right": true,
+     "tag": null,
+     "ru": "Пляж уже назван, и после love о нём говорят it: We love it!",
+     "en": "After love, use it for the beach: We love it!"
+    }
+   ],
+   "translation_ru": "Этот пляж такой красивый! Мы его обожаем!",
+   "gloss": null
+  },
+  {
+   "theme": "a1-object-it",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Excuse me, is this your form?",
+   "full": "Yes, thank you! I need it for my visa.",
+   "options": [
+    {
+     "text": "Yes, thank you! I need for my visa.",
+     "right": false,
+     "tag": "object-dropped",
+     "ru": "По-русски «её» можно не говорить, а в английском после need нужно it.",
+     "en": "The object is missing: after need, say it."
+    },
+    {
+     "text": "Yes, thank you! I need it for my visa.",
+     "right": true,
+     "tag": null,
+     "ru": "Анкета уже названа, и о вещи говорят it: I need it.",
+     "en": "The form is a thing, so say it after need: I need it."
+    },
+    {
+     "text": "Yes, thank you! I need her for my visa.",
+     "right": false,
+     "tag": "he-she-for-thing",
+     "ru": "По-русски анкета «она», но her говорят о женщине. О вещи — it.",
+     "en": "Her is for a woman or a girl. A form is a thing, so say it."
+    }
+   ],
+   "translation_ru": "— Извините, это ваша анкета? — Да, спасибо! Она нужна мне для визы.",
+   "gloss": "form — анкета"
+  }
+ ],
+ "placement": []
+}

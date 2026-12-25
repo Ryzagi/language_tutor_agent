@@ -24,7 +24,7 @@ if TYPE_CHECKING:
 
 log = logging.getLogger(__name__)
 
-PRIORITY: Mapping[str, int] = {"question": 1, "notice": 2, "reminder": 3}
+PRIORITY: Mapping[str, int] = {"question": 1, "notice": 2, "reminder": 3, "announcement": 4}
 
 _INSERT = (
     "insert into coach.outbox"

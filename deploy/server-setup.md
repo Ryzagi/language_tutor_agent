@@ -88,6 +88,8 @@ COACH_WEBHOOK_URL=''
 COACH_WEBHOOK_SECRET=''
 # Optional: your Telegram user id, the chat for admin messages.
 COACH_ADMIN_CHAT_ID=''
+# Optional: the Telegram user ids, separated by commas, of those who may send every learner a message with /notify.
+COACH_ADMIN_IDS=''
 # Optional: the closed-beta limit, 200 when empty.
 COACH_BETA_LIMIT=''
 # The port on the server's loopback where the bot answers its health check; change it only when 8080 is taken.

@@ -110,6 +110,12 @@ class Wd(CallbackData, prefix="wd"):
     y: int = 0  # how many of the cards before this one he knew
 
 
+class Announce(CallbackData, prefix="an"):
+    """The buttons under an admin's preview of an announcement: ``send`` it to every learner, or ``no``."""
+
+    k: str
+
+
 class Ask(CallbackData, prefix="q"):
     """A question to the coach about the exercise of serial ``s``: ``ask`` starts the wait for it, ``no`` ends it."""
 

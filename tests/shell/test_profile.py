@@ -114,8 +114,9 @@ def interests_rows(
     custom = texts_ru.ONB_PICKED.format(label=texts_ru.INTEREST_CUSTOM) if topic else texts_ru.INTEREST_CUSTOM
     return [
         [toggle("general", chosen), (games, Prof(k="int", v="games").pack())],
-        [toggle("chatting", chosen), toggle("medicine", chosen)],
-        [toggle("tech", chosen), toggle("interviews", chosen)],
+        [toggle("chatting", chosen), toggle("travel", chosen)],
+        [toggle("medicine", chosen), toggle("tech", chosen)],
+        [toggle("interviews", chosen)],
         [(custom, Prof(k="int", v="custom").pack())],
         [(texts_ru.PROFILE_BUTTON_BACK, BACK)],
     ]

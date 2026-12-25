@@ -10,8 +10,9 @@ exercises written by hand later, and no placement question: a file named ``stock
 ``stock2_a0_a1.json``, belongs to the series ``stock<digits>``, whose files hold each theme of the series in one file.
 Their names sort after the starter files', so their exercises are numbered after a theme's 24 and, series after series,
 in the order of the names: a new series' number must sort after the last as text, so ``stock10`` cannot follow
-``stock9``. A new theme of the course has stock only, numbered from 01, and no placement question. The files are read
-relative to this module, so the loader works from any working directory. ``tests/shell/test_demo.py`` holds the rules
+``stock9``. A new theme of the course has stock only, numbered from 01, and no placement question. The travel files,
+``travel_<n>.json``, the last family, add two exercises a theme of the whole course in the interest travel, numbered
+after all the others. The files are read relative to this module, so the loader works from any working directory. ``tests/shell/test_demo.py`` holds the rules
 every file keeps."""
 
 import json

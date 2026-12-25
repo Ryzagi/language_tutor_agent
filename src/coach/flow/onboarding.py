@@ -143,6 +143,7 @@ def _interest_labels(t: ModuleType) -> dict[str, str]:
         "overwatch": t.INTEREST_OVERWATCH,
         "marvel_rivals": t.INTEREST_MARVEL_RIVALS,
         "chatting": t.INTEREST_CHATTING,
+        "travel": t.INTEREST_TRAVEL,
         "medicine": t.INTEREST_MEDICINE,
         "tech": t.INTEREST_TECH,
         "interviews": t.INTEREST_INTERVIEWS,

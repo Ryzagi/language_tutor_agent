@@ -1,0 +1,1635 @@
+{
+ "exercises": [
+  {
+   "theme": "c1-inversion",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Never ___ so lost as on my first day in the Tokyo metro: there were exits everywhere.",
+   "full": "Never have I felt so lost as on my first day in the Tokyo metro: there were exits everywhere.",
+   "options": [
+    {
+     "text": "I have felt",
+     "right": false,
+     "tag": "no-inversion",
+     "ru": "Это обычный порядок слов. Never стоит в начале фразы, поэтому have выходит перед I: have I felt.",
+     "en": "This is statement order. Never opens the sentence here, so have goes before I: have I felt."
+    },
+    {
+     "text": "have I felt",
+     "right": true,
+     "tag": null,
+     "ru": "Фраза начинается с never, поэтому дальше порядок как в вопросе: have I felt.",
+     "en": "The sentence starts with never, so question order follows: have I felt."
+    },
+    {
+     "text": "did I felt",
+     "right": false,
+     "tag": "did-past",
+     "ru": "После did глагол стоит в начальной форме, а felt — прошедшая. Верная форма здесь: have I felt.",
+     "en": "After did, the verb takes its base form, but felt is a past form. The right form here is have I felt."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-inversion",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как написать в отзыве: «Хозяйка не только встретила нас на вокзале, но ещё и приготовила ужин»?",
+   "full": "Not only did our host meet us at the station, she also cooked dinner.",
+   "options": [
+    {
+     "text": "Not only did our host meet us at the station, she also cooked dinner.",
+     "right": true,
+     "tag": null,
+     "ru": "Фраза начинается с not only о действии, поэтому порядок как в вопросе: did our host meet. Во второй части порядок обычный.",
+     "en": "Not only opens the sentence and goes with the action, so question order follows: did our host meet. The second part keeps statement order."
+    },
+    {
+     "text": "Not only our host met us at the station, she also cooked dinner.",
+     "right": false,
+     "tag": "no-inversion",
+     "ru": "Здесь остался обычный порядок слов. Not only относится к действию и стоит в начале, поэтому нужно did our host meet.",
+     "en": "This keeps statement order. Not only goes with the action and opens the sentence, so it needs did our host meet."
+    },
+    {
+     "text": "Not only did our host met us at the station, she also cooked dinner.",
+     "right": false,
+     "tag": "did-past",
+     "ru": "Прошедшее время уже показывает did, поэтому глагол в начальной форме: did our host meet.",
+     "en": "Did already shows the past, so the verb takes its base form: did our host meet."
+    },
+    {
+     "text": "Not only met our host us at the station, she also cooked dinner.",
+     "right": false,
+     "tag": "full-verb-inverted",
+     "ru": "Вперёд вынесен сам глагол met. Перед подлежащим здесь ставят вспомогательный did: did our host meet.",
+     "en": "The main verb met has moved to the front. Here the helping verb did goes before the subject: did our host meet."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Not until ___ passport control did I notice that I was holding my sister's passport.",
+   "full": "Not until I reached passport control did I notice that I was holding my sister's passport.",
+   "options": [
+    {
+     "text": "did I reach",
+     "right": false,
+     "tag": "inversion-in-both-parts",
+     "ru": "Инверсия уже есть в главной части (did I notice), а в части с until порядок обычный: I reached.",
+     "en": "The main part already has the inversion (did I notice), and the until-part keeps statement order: I reached."
+    },
+    {
+     "text": "I didn't reach",
+     "right": false,
+     "tag": "until-with-not",
+     "ru": "Лишнее отрицание из русского «пока не дошли». Until здесь уже отмечает нужный момент: I reached.",
+     "en": "The extra negative copies the Russian «пока не дошли». Here until already marks the moment: I reached."
+    },
+    {
+     "text": "I reached",
+     "right": true,
+     "tag": null,
+     "ru": "В части с until порядок обычный: I reached. Инверсия стоит в главной части: did I notice.",
+     "en": "The until-part keeps statement order: I reached. The inversion is in the main part: did I notice."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-only-inversion",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как написать в блоге: «Едва катер вышел из гавани, как появились дельфины»?",
+   "full": "No sooner had the boat left the harbour than dolphins appeared.",
+   "options": [
+    {
+     "text": "No sooner had the boat left the harbour than dolphins appeared.",
+     "right": true,
+     "tag": null,
+     "ru": "No sooner стоит в начале, поэтому had выходит перед the boat. После than порядок здесь обычный: dolphins appeared.",
+     "en": "No sooner opens the sentence, so had goes before the boat. After than, the order here is normal: dolphins appeared."
+    },
+    {
+     "text": "No sooner the boat had left the harbour than dolphins appeared.",
+     "right": false,
+     "tag": "no-inversion",
+     "ru": "После no sooner в начале фразы остался обычный порядок the boat had left. Нужно had the boat left.",
+     "en": "After no sooner at the start, this keeps the statement order the boat had left. It needs had the boat left."
+    },
+    {
+     "text": "No sooner had the boat left the harbour than did dolphins appear.",
+     "right": false,
+     "tag": "inversion-in-both-parts",
+     "ru": "Инверсия нужна только в первой части: had the boat left. В части с than порядок обычный: dolphins appeared.",
+     "en": "Only the first part takes the inversion: had the boat left. The than-part keeps statement order: dolphins appeared."
+    },
+    {
+     "text": "No sooner left the boat the harbour than dolphins appeared.",
+     "right": false,
+     "tag": "full-verb-inverted",
+     "ru": "Перед подлежащим стоит сам глагол left, а нужен вспомогательный had: had the boat left.",
+     "en": "The main verb left stands before the subject, but the helping verb had belongs there: had the boat left."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-mixed-conditionals",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "If I hadn't left my phone in the taxi last night, we ___ this paper map now.",
+   "full": "If I hadn't left my phone in the taxi last night, we wouldn't need this paper map now.",
+   "options": [
+    {
+     "text": "wouldn't need",
+     "right": true,
+     "tag": null,
+     "ru": "Телефон забыт вчера, это условие в прошлом: hadn't left. А карта нужна сейчас, результат в настоящем: wouldn't need.",
+     "en": "The phone was left last night, so the condition is past: hadn't left. The map is needed now, so the result is present: wouldn't need."
+    },
+    {
+     "text": "wouldn't have needed",
+     "right": false,
+     "tag": "mixed-tense",
+     "ru": "Would have + третья форма — о результате в прошлом. А здесь есть now, результат в настоящем: wouldn't need.",
+     "en": "Would have + past participle is for a result in the past. Here the word now shows a present result: wouldn't need."
+    },
+    {
+     "text": "won't need",
+     "right": false,
+     "tag": "will-for-would",
+     "ru": "Телефон остался в такси, поэтому результат здесь воображаемый: не won't, а wouldn't need.",
+     "en": "The phone is still in the taxi, so the result here is only imagined: wouldn't need, not won't need."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-mixed-conditionals",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Did you manage to open a bank account?",
+   "full": "Yes, but if my German were better, I wouldn't have spent two hours there yesterday.",
+   "options": [
+    {
+     "text": "Yes, but if my German would be better, I wouldn't have spent two hours there yesterday.",
+     "right": false,
+     "tag": "would-in-if",
+     "ru": "В этом условии would после if не ставят, хотя в русском есть «бы»: if my German were better.",
+     "en": "In this condition, would does not go after if, though Russian has «бы» there: if my German were better."
+    },
+    {
+     "text": "Yes, but if my German were better, I wouldn't have spent two hours there yesterday.",
+     "right": true,
+     "tag": null,
+     "ru": "Немецкий слабый и сейчас: if my German were better. А результат был вчера: wouldn't have spent.",
+     "en": "The German is still weak now: if my German were better. The result was yesterday: wouldn't have spent."
+    },
+    {
+     "text": "Yes, but if my German were better, I wouldn't spend two hours there yesterday.",
+     "right": false,
+     "tag": "would-for-would-have",
+     "ru": "Yesterday — прошлое, и результат там же. Нужно would have + третья форма: wouldn't have spent.",
+     "en": "Yesterday is past, and so is the result. It needs would have + past participle: wouldn't have spent."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "___ that the museum was closed on Tuesdays, we would have planned our only day in the city differently.",
+   "full": "Had we known that the museum was closed on Tuesdays, we would have planned our only day in the city differently.",
+   "options": [
+    {
+     "text": "If had we known",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "Had перед we уже заменяет if. Можно Had we known или If we had known, но не всё сразу.",
+     "en": "Had before we already does the job of if. Say Had we known or If we had known, not both at once."
+    },
+    {
+     "text": "Did we know",
+     "right": false,
+     "tag": "did-in-conditional-inversion",
+     "ru": "Did we know — начало вопроса. Условие о прошлом без if здесь строят с had: Had we known.",
+     "en": "Did we know starts a question. Here the past condition without if takes had: Had we known."
+    },
+    {
+     "text": "Had we knew",
+     "right": false,
+     "tag": "had-past-simple-form",
+     "ru": "После had нужна третья форма: known. Knew — вторая.",
+     "en": "After had, the past participle is needed: known. Knew is the past simple form."
+    },
+    {
+     "text": "Had we known",
+     "right": true,
+     "tag": null,
+     "ru": "Условие о прошлом без if: had + подлежащее + третья форма. Had we known — то же, что If we had known.",
+     "en": "A past condition without if: had + subject + past participle. Had we known means the same as If we had known."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-conditional-inversion",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как написать в письме из отеля: «Если вашему ребёнку понадобится кроватка, просим сообщить нам заранее»?",
+   "full": "Should your child need a cot, please let us know in advance.",
+   "options": [
+    {
+     "text": "If should your child need a cot, please let us know in advance.",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "Should перед your child уже заменяет if, поэтому вместе их не ставят. Можно и If your child needs a cot.",
+     "en": "Should before your child already replaces if, so the two do not go together. If your child needs a cot is fine too."
+    },
+    {
+     "text": "Should your child need a cot, please let us know in advance.",
+     "right": true,
+     "tag": null,
+     "ru": "Should перед подлежащим здесь заменяет if, а глагол стоит в начальной форме: should your child need.",
+     "en": "Should before the subject takes the place of if here, and the verb is in its base form: should your child need."
+    },
+    {
+     "text": "Should your child needs a cot, please let us know in advance.",
+     "right": false,
+     "tag": "s-after-modal",
+     "ru": "После should глагол без -s: should your child need. Needs было бы верно после if: if your child needs.",
+     "en": "After should, the verb has no -s: should your child need. Needs would be right after if: if your child needs."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "cot — детская кроватка"
+  },
+  {
+   "theme": "c1-if-alternatives",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Keep the receipt; ___ the shop won't take the shoes back if they don't fit.",
+   "full": "Keep the receipt; otherwise the shop won't take the shoes back if they don't fit.",
+   "options": [
+    {
+     "text": "differently",
+     "right": false,
+     "tag": "differently-for-otherwise",
+     "ru": "Differently — «по-другому, другим способом». А здесь «иначе» значит «а то»: otherwise.",
+     "en": "Differently means in another way. Here «иначе» means «а то», and that is otherwise."
+    },
+    {
+     "text": "in other case",
+     "right": false,
+     "tag": "in-other-case",
+     "ru": "Это «в другом случае» слово в слово. «В противном случае» здесь — otherwise.",
+     "en": "This copies the Russian «в другом случае» word for word. Here English says otherwise."
+    },
+    {
+     "text": "otherwise",
+     "right": true,
+     "tag": null,
+     "ru": "«А то магазин не примет туфли назад»: в этом значении «иначе» — otherwise.",
+     "en": "Here the meaning is «а то, иначе»: if you don't keep the receipt. English says otherwise."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-if-alternatives",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как написать в письме с благодарностью: «Если бы не помощь консульства, мы бы опоздали на вчерашний рейс домой»?",
+   "full": "But for the consulate's help, we would have missed yesterday's flight home.",
+   "options": [
+    {
+     "text": "But for the consulate helped us, we would have missed yesterday's flight home.",
+     "right": false,
+     "tag": "but-for-before-clause",
+     "ru": "После but for здесь нужно существительное (the consulate's help), а не часть с глаголом helped.",
+     "en": "Here but for needs a noun (the consulate's help), not a clause with the verb helped."
+    },
+    {
+     "text": "But for the consulate's help, we would miss yesterday's flight home.",
+     "right": false,
+     "tag": "would-for-would-have",
+     "ru": "Вчерашний рейс — прошлое, поэтому и результат в прошлом: would have missed.",
+     "en": "Yesterday's flight is in the past, so the result is past too: would have missed."
+    },
+    {
+     "text": "If not the consulate's help, we would have missed yesterday's flight home.",
+     "right": false,
+     "tag": "condition-for-dropped",
+     "ru": "Пропущен for. По-русски после «если бы не» предлога нет, а здесь он нужен: if not for the help или but for the help.",
+     "en": "The word for is missing. Russian has no preposition after «если бы не», but English needs one here: if not for the help, or but for the help."
+    },
+    {
+     "text": "But for the consulate's help, we would have missed yesterday's flight home.",
+     "right": true,
+     "tag": null,
+     "ru": "«Если бы не помощь» — but for + существительное. Рейс был вчера, поэтому would have missed.",
+     "en": "«Если бы не помощь» is but for + a noun here. The flight was yesterday, so would have missed."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-cleft",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "___ at a bus stop in Lisbon that I met my best friend: we were both waiting on the wrong side of the road.",
+   "full": "It was at a bus stop in Lisbon that I met my best friend: we were both waiting on the wrong side of the road.",
+   "options": [
+    {
+     "text": "It was",
+     "right": true,
+     "tag": null,
+     "ru": "Выделяем место встречи: It was + at a bus stop + that. Начинает такую фразу it.",
+     "en": "The place is in focus: It was + at a bus stop + that. This pattern starts with it."
+    },
+    {
+     "text": "This was",
+     "right": false,
+     "tag": "this-for-cleft-it",
+     "ru": "This — перевод русского «это». В выделении с that в начале стоит it: It was at a bus stop that.",
+     "en": "This copies the Russian «это». A sentence that puts the place in focus with that starts with it: It was at a bus stop that."
+    },
+    {
+     "text": "Was",
+     "right": false,
+     "tag": "it-left-out",
+     "ru": "Пропущено подлежащее it. По-русски «именно на остановке» обходится без него, а здесь нужно It was.",
+     "en": "The subject it is missing. Russian «именно на остановке» has no such word, but English needs It was here."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-cleft",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Would you like to see the dessert menu?",
+   "full": "No, thank you. All we need now is the bill.",
+   "options": [
+    {
+     "text": "No, thank you. All what we need now is the bill.",
+     "right": false,
+     "tag": "what-for-which",
+     "ru": "«Всё, что» тянет за собой what, но после all здесь ставят that или ничего: all we need.",
+     "en": "What copies the Russian «всё, что». Here English follows the word all with that or with nothing: all we need."
+    },
+    {
+     "text": "No, thank you. All we need now is the bill.",
+     "right": true,
+     "tag": null,
+     "ru": "«Всё, что нам нужно» — all we need: после all здесь ничего не добавляют, а части соединяет is.",
+     "en": "«Всё, что нам нужно» is all we need: nothing is added after all here, and is joins the two parts."
+    },
+    {
+     "text": "No, thank you. All we need now the bill.",
+     "right": false,
+     "tag": "no-is-cleft",
+     "ru": "Пропущен is. По-русски здесь тире («всё, что нужно, — счёт»), а в английском нужен глагол: is the bill.",
+     "en": "The verb is left out. Russian has a dash here, but English needs is: all we need now is the bill."
+    },
+    {
+     "text": "No, thank you. All we need now, it is the bill.",
+     "right": false,
+     "tag": "what-clause-it-is",
+     "ru": "Лишнее it из русского «так это». All we need уже подлежащее, дальше сразу is.",
+     "en": "The extra it copies the Russian «так это». All we need is already the subject, so is follows at once."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-participle-clauses",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "___ all the way from Perm to see the famous clock, we found the tower closed for repairs.",
+   "full": "Having come all the way from Perm to see the famous clock, we found the tower closed for repairs.",
+   "options": [
+    {
+     "text": "Come",
+     "right": false,
+     "tag": "past-participle-for-ing",
+     "ru": "«Приехав» по-русски одно слово, но одной третьей формы здесь мало: мы действовали сами, нужно having come.",
+     "en": "Russian «приехав» is one word, but the participle alone is not enough here: we did the action ourselves, so having come."
+    },
+    {
+     "text": "Having came",
+     "right": false,
+     "tag": "have-past-simple-form",
+     "ru": "Came — вторая форма. После having нужна третья: having come.",
+     "en": "Came is the past simple form. After having, the past participle is needed: having come."
+    },
+    {
+     "text": "Having come",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала мы приехали, потом увидели закрытую башню. Раньше сделали сами: having + третья форма, having come.",
+     "en": "First we came, then we found the tower closed. For our own earlier action: having + past participle, having come."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-participle-clauses",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как написать в блоге: «Заполняя анкету на визу, Лена ошиблась в собственной фамилии»?",
+   "full": "Filling in the visa form, Lena misspelt her own surname.",
+   "options": [
+    {
+     "text": "Filling in the visa form, Lena misspelt her own surname.",
+     "right": true,
+     "tag": null,
+     "ru": "Анкету заполняет Лена, и она же подлежащее главной части. Поэтому filling in стоит на месте.",
+     "en": "Lena is filling in the form, and she is also the subject of the main part. So filling in works here."
+    },
+    {
+     "text": "Filling in the visa form, Lena's own surname was misspelt.",
+     "right": false,
+     "tag": "dangling-participle",
+     "ru": "Подлежащее здесь — фамилия, и выходит, что анкету заполняла она. Подлежащим должна быть Лена.",
+     "en": "Here the subject is the surname, as if it filled in the form itself. The subject should be Lena."
+    },
+    {
+     "text": "Filled in the visa form, Lena misspelt her own surname.",
+     "right": false,
+     "tag": "past-participle-for-ing",
+     "ru": "Лена сама заполняет анкету, поэтому здесь нужна форма на -ing: filling in, а не filled in.",
+     "en": "Lena is the one who fills in the form, so the -ing form is needed here: filling in, not filled in."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "misspell — написать с ошибкой"
+  },
+  {
+   "theme": "c1-impersonal-passive",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "The café's first owner is said ___ to the island in 1920 with nothing but a bag of coffee beans.",
+   "full": "The café's first owner is said to have come to the island in 1920 with nothing but a bag of coffee beans.",
+   "options": [
+    {
+     "text": "to come",
+     "right": false,
+     "tag": "said-to-no-have",
+     "ru": "To come не показывает, что приезд был раньше. С in 1920 здесь нужно to have come.",
+     "en": "To come does not show that the arrival was earlier. With in 1920, this sentence needs to have come."
+    },
+    {
+     "text": "to have come",
+     "right": true,
+     "tag": null,
+     "ru": "Приезд был в 1920 году, раньше, чем об этом говорят. Поэтому is said to have + третья форма: to have come.",
+     "en": "The arrival was in 1920, before the time of speaking. So is said takes to have + the third form: to have come."
+    },
+    {
+     "text": "to came",
+     "right": false,
+     "tag": "past-after-to",
+     "ru": "После to прошедшую форму came не ставят. О более раннем: to have come.",
+     "en": "The past form came cannot follow to here. For something earlier, say to have come."
+    },
+    {
+     "text": "to have came",
+     "right": false,
+     "tag": "have-past-simple-form",
+     "ru": "Came — вторая форма. После to have нужна третья: to have come.",
+     "en": "Came is the past simple form. After to have, the third form is needed: to have come."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-impersonal-passive",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как написать в путеводителе: «Говорят, что из замка к пляжу ведёт тайный ход»?",
+   "full": "It is said that a secret tunnel leads from the castle to the beach.",
+   "options": [
+    {
+     "text": "Is said that a secret tunnel leads from the castle to the beach.",
+     "right": false,
+     "tag": "it-left-out",
+     "ru": "Пропущено it. В русском «говорят» нет подлежащего, а в английском здесь нужно It is said that.",
+     "en": "The subject it is left out. Russian «говорят» has no subject, but English needs one here: It is said that."
+    },
+    {
+     "text": "A secret tunnel is said that it leads from the castle to the beach.",
+     "right": false,
+     "tag": "subject-said-that",
+     "ru": "Смешаны две схемы. Если подлежащее — ход, дальше to + глагол: is said to lead. Или It is said that.",
+     "en": "Two patterns are mixed. With the tunnel as the subject, use to + verb: is said to lead. Or start with It is said that."
+    },
+    {
+     "text": "It is said that a secret tunnel leads from the castle to the beach.",
+     "right": true,
+     "tag": null,
+     "ru": "«Говорят, что…» — it is said that + предложение. It здесь подлежащее.",
+     "en": "«Говорят, что…» is it is said that + a clause. It is the subject here."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-reporting-verbs",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "My phone died on the way to the airport, but a woman at the bus stop ___ a taxi for me.",
+   "full": "My phone died on the way to the airport, but a woman at the bus stop offered to call a taxi for me.",
+   "options": [
+    {
+     "text": "offered to call",
+     "right": true,
+     "tag": null,
+     "ru": "Позвонить готова она сама, поэтому offer + to + глагол, без человека между ними: offered to call.",
+     "en": "She is ready to make the call herself, so offer + to + verb, with no person between them: offered to call."
+    },
+    {
+     "text": "offered me to call",
+     "right": false,
+     "tag": "offer-me-to",
+     "ru": "«Предложила мне вызвать» переведено по словам. Звонить будет она сама, и me перед to call не ставят.",
+     "en": "This copies «предложила мне вызвать». She will make the call herself, so me does not go before to call."
+    },
+    {
+     "text": "offered calling",
+     "right": false,
+     "tag": "ing-after-decide",
+     "ru": "После offered следующий глагол здесь идёт с to, а не с -ing: offered to call.",
+     "en": "After offered, the next verb takes to here, not -ing: offered to call."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-reporting-verbs",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "How did you get on at the immigration office?",
+   "full": "Fine. A friend reminded me to bring photos, and they promised to post me the card.",
+   "options": [
+    {
+     "text": "Fine. A friend reminded to bring photos, and they promised to post me the card.",
+     "right": false,
+     "tag": "object-dropped-before-to",
+     "ru": "По-русски «напомнили взять» можно сказать без «мне», а здесь после reminded человек нужен: reminded me to bring.",
+     "en": "Russian can leave out «мне», but here reminded needs the person before to: reminded me to bring."
+    },
+    {
+     "text": "Fine. A friend reminded me to bring photos, and they promised posting me the card.",
+     "right": false,
+     "tag": "ing-after-decide",
+     "ru": "После promised следующий глагол здесь идёт с to: promised to post, а не posting.",
+     "en": "After promised, the next verb takes to here: promised to post, not posting."
+    },
+    {
+     "text": "Fine. A friend reminded me to bring photos, and they promised to post me the card.",
+     "right": true,
+     "tag": null,
+     "ru": "Здесь после reminded нужен человек (me) и to bring, а после promised — to post.",
+     "en": "Here reminded needs the person (me) and to bring, and promised takes to post."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-neednt-have",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "I ___ back to the hotel for my passport yesterday: a photo of it was enough to buy a SIM card.",
+   "full": "I needn't have gone back to the hotel for my passport yesterday: a photo of it was enough to buy a SIM card.",
+   "options": [
+    {
+     "text": "needn't go",
+     "right": false,
+     "tag": "modal-base-for-past",
+     "ru": "Needn't go здесь было бы о настоящем или будущем, а yesterday — прошлое: needn't have gone.",
+     "en": "Here needn't go would be about now or later, but yesterday is past: needn't have gone."
+    },
+    {
+     "text": "needn't to have gone",
+     "right": false,
+     "tag": "neednt-with-to",
+     "ru": "To ставят после don't need, а после needn't — нет: needn't have gone.",
+     "en": "Don't need takes to, but needn't does not: needn't have gone."
+    },
+    {
+     "text": "needn't have went",
+     "right": false,
+     "tag": "have-past-simple-form",
+     "ru": "Went — вторая форма. После have нужна третья: needn't have gone.",
+     "en": "Went is the past simple form. After have, use the third form: needn't have gone."
+    },
+    {
+     "text": "needn't have gone",
+     "right": true,
+     "tag": null,
+     "ru": "В отель сходили, а нужды не было: хватило фото. Это needn't have + третья форма.",
+     "en": "The trip to the hotel happened, but it was not necessary: a photo was enough. That is needn't have + the third form."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-neednt-have",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "We've brought our own towels, just in case.",
+   "full": "Oh, you needn't have brought any! There are clean ones in every room.",
+   "options": [
+    {
+     "text": "Oh, you needn't to have brought any! There are clean ones in every room.",
+     "right": false,
+     "tag": "neednt-with-to",
+     "ru": "После needn't частицу to не ставят: needn't have brought.",
+     "en": "Needn't takes no to after it: needn't have brought."
+    },
+    {
+     "text": "Oh, you needn't have brought any! There are clean ones in every room.",
+     "right": true,
+     "tag": null,
+     "ru": "Полотенца уже привезли, а они не понадобятся: needn't have + третья форма, needn't have brought.",
+     "en": "The towels are already here, but they were not necessary: needn't have + the third form, needn't have brought."
+    },
+    {
+     "text": "Oh, you needn't had brought any! There are clean ones in every room.",
+     "right": false,
+     "tag": "must-had",
+     "ru": "После needn't стоит начальная форма have, а не had: needn't have brought.",
+     "en": "After needn't comes the base form have, not had: needn't have brought."
+    },
+    {
+     "text": "Oh, you needn't brought any! There are clean ones in every room.",
+     "right": false,
+     "tag": "modal-past-no-have",
+     "ru": "Brought не ставят сразу после needn't: между ними нужен have, needn't have brought.",
+     "en": "Brought cannot follow needn't directly: have must stand between them, needn't have brought."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-could-have",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Why did you have dinner alone at the hotel? You ___ with us at the night market yesterday!",
+   "full": "Why did you have dinner alone at the hotel? You could have eaten with us at the night market yesterday!",
+   "options": [
+    {
+     "text": "could eat",
+     "right": false,
+     "tag": "modal-base-for-past",
+     "ru": "Could eat подошло бы для совета на сейчас. Но ужин был вчера, и возможность упущена: could have eaten.",
+     "en": "Could eat would suit a suggestion for now. But the dinner was yesterday, and the chance is gone: could have eaten."
+    },
+    {
+     "text": "could have eaten",
+     "right": true,
+     "tag": null,
+     "ru": "Поужинать вместе было можно, но этого не случилось. Об упущенной возможности здесь: could have + третья форма.",
+     "en": "Dinner together was possible, but it did not happen. For this missed chance, use could have + the third form."
+    },
+    {
+     "text": "could have ate",
+     "right": false,
+     "tag": "have-past-simple-form",
+     "ru": "Ate — вторая форма. После could have нужна третья: could have eaten.",
+     "en": "Ate is the past simple form. After could have, the third form is needed: could have eaten."
+    },
+    {
+     "text": "could had eaten",
+     "right": false,
+     "tag": "must-had",
+     "ru": "После could стоит начальная форма have, а не had: could have eaten.",
+     "en": "After could comes the base form have, not had: could have eaten."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-could-have",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Did your visa come through in time?",
+   "full": "Yes! I managed to get it on Friday, so I'm off tomorrow, but I could have applied sooner.",
+   "options": [
+    {
+     "text": "Yes! I managed to get it on Friday, so I'm off tomorrow, but I could have applied sooner.",
+     "right": true,
+     "tag": null,
+     "ru": "Виза получена: managed to get. А подать раньше было можно, но этого не сделали: could have applied.",
+     "en": "The visa is here: managed to get. An earlier application was possible but did not happen: could have applied."
+    },
+    {
+     "text": "Yes! I could have got it on Friday, so I'm off tomorrow, but I could have applied sooner.",
+     "right": false,
+     "tag": "could-have-for-managed",
+     "ru": "Здесь could have got значит, что визу не получили. Но она есть, раз завтра вылет: managed to get.",
+     "en": "Here could have got says that the visa was not collected. But there is a flight tomorrow, so it was: managed to get."
+    },
+    {
+     "text": "Yes! I managed to get it on Friday, so I'm off tomorrow, but I could had applied sooner.",
+     "right": false,
+     "tag": "must-had",
+     "ru": "После could здесь нужна начальная форма have, а не had: could have applied.",
+     "en": "After could, use the base form have here, not had: could have applied."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-modal-idioms",
+   "kind": "pick_meaning",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "The doctor might well speak English, but we may as well take the phrasebook.",
+   "full": "The doctor might well speak English, but we may as well take the phrasebook. — Врач вполне может говорить по-английски, но разговорник всё же возьмём: хуже не будет.",
+   "options": [
+    {
+     "text": "Врач, возможно, хорошо говорит по-английски, но разговорник всё же возьмём: хуже не будет.",
+     "right": false,
+     "tag": "might-well-as-manner",
+     "ru": "Well здесь не «хорошо»: might well — одна фраза, «вполне может». Как именно говорит врач, не сказано.",
+     "en": "Well does not mean «хорошо» here: might well is one phrase, quite likely. Nothing is said about how good the doctor's English is."
+    },
+    {
+     "text": "Врач вполне может говорить по-английски, но мы тоже можем взять разговорник.",
+     "right": false,
+     "tag": "as-well-read-as-too",
+     "ru": "As well здесь не «тоже»: may as well — одна фраза, «можно и взять, хуже не будет».",
+     "en": "As well does not mean «тоже» here: may as well is one phrase, there is no reason not to take it."
+    },
+    {
+     "text": "Врач вполне может говорить по-английски, но разговорник всё же возьмём: хуже не будет.",
+     "right": true,
+     "tag": null,
+     "ru": "Might well — «вполне может», а may as well — «можно и…»: взять разговорник ничего не стоит.",
+     "en": "Might well means it is quite likely. May as well means there is no reason not to: the phrasebook costs us nothing."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-modal-idioms",
+   "kind": "pick_word",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "I'd ___ rent a room from a local family than stay in a big hotel: you hear the language all day.",
+   "full": "I'd sooner rent a room from a local family than stay in a big hotel: you hear the language all day.",
+   "options": [
+    {
+     "text": "sooner",
+     "right": true,
+     "tag": null,
+     "ru": "«Я скорее сниму комнату, чем…» — это выбор, то же, что I'd rather: I'd sooner rent.",
+     "en": "This is a choice, the same as I'd rather: I'd sooner rent a room than stay in a hotel."
+    },
+    {
+     "text": "faster",
+     "right": false,
+     "tag": "faster-for-sooner",
+     "ru": "Faster — «быстрее», о скорости. «Скорее» здесь о том, что больше по душе: I'd sooner.",
+     "en": "Faster is about speed. Here «скорее» is about what you like more: I'd sooner."
+    },
+    {
+     "text": "quicker",
+     "right": false,
+     "tag": "faster-for-sooner",
+     "ru": "Quicker тоже о скорости. «Скорее сниму, чем…» — это предпочтение: I'd sooner rent.",
+     "en": "Quicker is about speed too. «Скорее сниму, чем…» is a preference: I'd sooner rent."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-it-is-time",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Welcome to the building! Just one thing: I'd rather you ___ the washing machine after ten. The walls are thin.",
+   "full": "Welcome to the building! Just one thing: I'd rather you didn't run the washing machine after ten. The walls are thin.",
+   "options": [
+    {
+     "text": "not to run",
+     "right": false,
+     "tag": "rather-object-to",
+     "ru": "To + глагол здесь не подходит: так говорят с prefer (I'd prefer you not to run). После I'd rather you — didn't run.",
+     "en": "To + verb does not fit here: it goes with prefer (I'd prefer you not to run). After I'd rather you, say didn't run."
+    },
+    {
+     "text": "didn't run",
+     "right": true,
+     "tag": null,
+     "ru": "После I'd rather + другой человек здесь идёт прошедшее время, хотя речь о будущем: you didn't run.",
+     "en": "After I'd rather + another person, the past simple is used here, though the meaning is future: you didn't run."
+    },
+    {
+     "text": "didn't ran",
+     "right": false,
+     "tag": "did-past",
+     "ru": "После didn't глагол в начальной форме: didn't run, а не ran.",
+     "en": "After didn't, the verb takes its base form: didn't run, not ran."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-it-is-time",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Look, they're falling asleep in their soup. Shall we ask for the bill?",
+   "full": "Yes, it's time the kids went back to the hotel.",
+   "options": [
+    {
+     "text": "Yes, it's time the kids would go back to the hotel.",
+     "right": false,
+     "tag": "would-after-its-time",
+     "ru": "Would — это русское «бы» из «пора бы». После it's time the kids здесь нужно прошедшее: went.",
+     "en": "Would copies the Russian «бы» in «пора бы». After it's time the kids, the past simple is needed here: went."
+    },
+    {
+     "text": "Yes, it's time the kids to go back to the hotel.",
+     "right": false,
+     "tag": "time-subject-to",
+     "ru": "Перед to go не хватает for: it's time for the kids to go. Без for — прошедшее: the kids went.",
+     "en": "Before to go, for is missing: it's time for the kids to go. Without for, use the past simple: the kids went."
+    },
+    {
+     "text": "Yes, it's time the kids went back to the hotel.",
+     "right": true,
+     "tag": null,
+     "ru": "После it's time + подлежащее стоит прошедшее время, хотя речь о сейчас: the kids went.",
+     "en": "After it's time + a subject, the past simple is used here, though the meaning is now: the kids went."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-as-if",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Our landlady brings us soup every Sunday. She treats us ___ her own children.",
+   "full": "Our landlady brings us soup every Sunday. She treats us as if we were her own children.",
+   "options": [
+    {
+     "text": "as if we were",
+     "right": true,
+     "tag": null,
+     "ru": "На самом деле мы ей не дети: это нереальное сравнение. Поэтому после as if здесь прошедшая форма: we were.",
+     "en": "We are not really her children: the comparison is not true. So as if takes the past form here: we were."
+    },
+    {
+     "text": "like if we were",
+     "right": false,
+     "tag": "like-if",
+     "ru": "Like if — «как если» слово в слово. После treats us нужно as if: as if we were.",
+     "en": "Like if copies the Russian «как если» word for word. After treats us, say as if: as if we were."
+    },
+    {
+     "text": "as like we were",
+     "right": false,
+     "tag": "as-like",
+     "ru": "As и like — два слова на одно русское «как», вместе их здесь не ставят. Нужно as if we were.",
+     "en": "As and like are two words for one Russian «как», and they do not stand together here. Say as if we were."
+    },
+    {
+     "text": "as if we would be",
+     "right": false,
+     "tag": "as-if-would",
+     "ru": "Would здесь — перевод русского «бы». Для нереального сравнения с be нужна прошедшая форма: as if we were.",
+     "en": "Would copies the Russian «бы». For this comparison, which is not true, use the past form: as if we were."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-as-if",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Was the officer at passport control strict?",
+   "full": "At first he looked as if he was angry, but then he smiled and wished me a good trip.",
+   "options": [
+    {
+     "text": "At first he looked as if he is angry, but then he smiled and wished me a good trip.",
+     "right": false,
+     "tag": "as-if-present-after-past",
+     "ru": "По-русски после «выглядел» остаётся настоящее («будто сердится»), а здесь всё уже позади: as if he was.",
+     "en": "Russian keeps the present after a past verb («будто сердится»), but here it is all over: as if he was."
+    },
+    {
+     "text": "At first he looked as if he was angry, but then he smiled and wished me a good trip.",
+     "right": true,
+     "tag": null,
+     "ru": "Looked — прошедшее, и сердитый вид уже позади (потом была улыбка). Поэтому as if he was.",
+     "en": "Looked is past, and the angry look was soon over: then he smiled. So as if he was."
+    },
+    {
+     "text": "At first he looked like if he was angry, but then he smiled and wished me a good trip.",
+     "right": false,
+     "tag": "like-if",
+     "ru": "Like if после looked — «как если» слово в слово. Нужно as if he was angry.",
+     "en": "Like if after looked copies the Russian «как если» word for word. Say as if he was angry."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-articles-abstract",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "The woman at the tourist office gave us ___ about boat trips and quiet beaches.",
+   "full": "The woman at the tourist office gave us useful information about boat trips and quiet beaches.",
+   "options": [
+    {
+     "text": "a useful information",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "A здесь не нужно: information не считают, и прилагательное useful этого не меняет.",
+     "en": "There should be no a here: information is uncountable, and the adjective useful does not change that."
+    },
+    {
+     "text": "useful informations",
+     "right": false,
+     "tag": "uncountable-plural-s",
+     "ru": "У information нет множественного числа, хотя по-русски мы говорим «сведения»: useful information.",
+     "en": "Information has no plural, though the Russian «сведения» is plural: useful information."
+    },
+    {
+     "text": "useful information",
+     "right": true,
+     "tag": null,
+     "ru": "Information — неисчисляемое, поэтому даже с прилагательным оно без a и без -s: useful information.",
+     "en": "Information is uncountable, so even with an adjective it takes no a and no -s: useful information."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-articles-abstract",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Is that little fish restaurant any good?",
+   "full": "Yes, it has a great reputation, and the waiters always give good advice.",
+   "options": [
+    {
+     "text": "Yes, it has a great reputation, and the waiters always give good advice.",
+     "right": true,
+     "tag": null,
+     "ru": "Reputation с прилагательным здесь — один из видов репутации, поэтому a. А advice неисчисляемое: good advice.",
+     "en": "Reputation with an adjective here is one kind of reputation, so it takes a. Advice is uncountable: good advice."
+    },
+    {
+     "text": "Yes, it has great reputation, and the waiters always give good advice.",
+     "right": false,
+     "tag": "abstract-a-dropped",
+     "ru": "Пропущено a. Слово кажется отвлечённым, но здесь это репутация одного ресторана: a great reputation.",
+     "en": "The article a is missing. The noun looks abstract, but here it is one restaurant's reputation: a great reputation."
+    },
+    {
+     "text": "Yes, it has a great reputation, and the waiters always give a good advice.",
+     "right": false,
+     "tag": "a-with-uncountable",
+     "ru": "«Совет» по-русски считают, а advice — неисчисляемое: good advice, без a.",
+     "en": "Russian counts «совет», but advice is uncountable: good advice, with no a."
+    },
+    {
+     "text": "Yes, it has the great reputation, and the waiters always give good advice.",
+     "right": false,
+     "tag": "the-for-a",
+     "ru": "О репутации говорят впервые, и ничто её не уточняет, поэтому не the, а a: a great reputation.",
+     "en": "The reputation is mentioned for the first time, and nothing picks it out, so use a, not the: a great reputation."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-the-adjective-groups",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "On summer nights, ___ in the main square while their grandparents play cards outside the cafés.",
+   "full": "On summer nights, the young dance in the main square while their grandparents play cards outside the cafés.",
+   "options": [
+    {
+     "text": "young dance",
+     "right": false,
+     "tag": "group-adjective-no-the",
+     "ru": "Чтобы прилагательное назвало группу людей, здесь нужно the: the young dance.",
+     "en": "For the adjective to name a group of people here, it needs the: the young dance."
+    },
+    {
+     "text": "the young dance",
+     "right": true,
+     "tag": null,
+     "ru": "Молодёжь как группа — the young, без -s. Это много людей, поэтому глагол во множественном числе: dance.",
+     "en": "Young people as a group are the young, with no -s. That is many people, so the verb is plural: dance."
+    },
+    {
+     "text": "the young dances",
+     "right": false,
+     "tag": "singular-verb-plural-noun",
+     "ru": "The young — это много людей, поэтому глагол здесь без -s: the young dance.",
+     "en": "The young means many people, so the verb takes no -s here: the young dance."
+    },
+    {
+     "text": "the youngs dance",
+     "right": false,
+     "tag": "group-adjective-plural-s",
+     "ru": "«Молодые» по-русски во множественном числе, но в английском прилагательное остаётся без -s: the young.",
+     "en": "Russian «молодые» is plural in form, but the English adjective takes no -s here: the young."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-the-adjective-groups",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "So how did you find the hostel in the end?",
+   "full": "A homeless man showed us the way. The homeless know every street here.",
+   "options": [
+    {
+     "text": "A homeless showed us the way. The homeless know every street here.",
+     "right": false,
+     "tag": "adjective-for-one-person",
+     "ru": "«Бездомный» по-русски обходится без существительного, а здесь об одном человеке нужно a homeless man.",
+     "en": "Russian «бездомный» can stand alone, but for one person English needs a noun here: a homeless man."
+    },
+    {
+     "text": "A homeless man showed us the way. Homeless know every street here.",
+     "right": false,
+     "tag": "group-adjective-no-the",
+     "ru": "Во второй фразе речь о группе людей, и перед прилагательным нужно the: the homeless know.",
+     "en": "The second sentence is about a group of people, so the adjective needs the: the homeless know."
+    },
+    {
+     "text": "A homeless man showed us the way. The homeless knows every street here.",
+     "right": false,
+     "tag": "singular-verb-plural-noun",
+     "ru": "The homeless здесь — много людей, поэтому know, а не knows.",
+     "en": "The homeless means many people here, so the verb is know, not knows."
+    },
+    {
+     "text": "A homeless man showed us the way. The homeless know every street here.",
+     "right": true,
+     "tag": null,
+     "ru": "Об одном человеке — a homeless man, с существительным. О группе — the homeless и глагол во множественном числе.",
+     "en": "For one person, add a noun: a homeless man. For the group, say the homeless, with a plural verb."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-comparison-advanced",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Let's take the bus: the beach is twice ___ it looks on the map.",
+   "full": "Let's take the bus: the beach is twice as far as it looks on the map.",
+   "options": [
+    {
+     "text": "as far as",
+     "right": true,
+     "tag": null,
+     "ru": "После twice здесь идёт as + прилагательное + as: twice as far as, «вдвое дальше, чем».",
+     "en": "After twice, use as + adjective + as here: twice as far as, two times the distance."
+    },
+    {
+     "text": "farther than",
+     "right": false,
+     "tag": "twice-comparative",
+     "ru": "«В два раза дальше» переведено по словам. После twice здесь нужно as far as.",
+     "en": "This copies the Russian «в два раза дальше». After twice, say as far as here."
+    },
+    {
+     "text": "as far than",
+     "right": false,
+     "tag": "than-in-as-as",
+     "ru": "Первое as требует второго: as far as. Than здесь — перевод русского «чем».",
+     "en": "The first as needs a second one: as far as. Than here copies the Russian «чем»."
+    },
+    {
+     "text": "as farther as",
+     "right": false,
+     "tag": "er-in-as-as",
+     "ru": "Между as и as прилагательное стоит в обычной форме: as far as, а не farther.",
+     "en": "Between as and as, the adjective keeps its plain form: as far as, not farther."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-comparison-advanced",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Shall we just buy the presents at the airport?",
+   "full": "No, the choice there is nowhere near as good as at the market.",
+   "options": [
+    {
+     "text": "No, the choice there is far not as good as at the market.",
+     "right": false,
+     "tag": "far-not-as",
+     "ru": "Far not — «далеко не» слово в слово. Здесь говорят nowhere near as good as или not nearly as good as.",
+     "en": "Far not copies the Russian «далеко не» word for word. Here English says nowhere near as good as or not nearly as good as."
+    },
+    {
+     "text": "No, the choice there is nowhere near as good than at the market.",
+     "right": false,
+     "tag": "than-in-as-as",
+     "ru": "После as good нужно второе as, а не than: nowhere near as good as.",
+     "en": "After as good, a second as is needed, not than: nowhere near as good as."
+    },
+    {
+     "text": "No, the choice there is nowhere near as good as at the market.",
+     "right": true,
+     "tag": null,
+     "ru": "«Далеко не такой хороший, как» — nowhere near as good as.",
+     "en": "The two are far from equal: nowhere near as good as. The market has a far better choice."
+    },
+    {
+     "text": "No, the choice there is nowhere near as better as at the market.",
+     "right": false,
+     "tag": "er-in-as-as",
+     "ru": "Между as и as стоит обычная форма good, а не better: nowhere near as good as.",
+     "en": "Between as and as, use the plain form good, not better: nowhere near as good as."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-adverb-collocations",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "After three flights and a night on an airport bench, we felt ___.",
+   "full": "After three flights and a night on an airport bench, we felt utterly exhausted.",
+   "options": [
+    {
+     "text": "strongly exhausted",
+     "right": false,
+     "tag": "strongly-from-silno",
+     "ru": "«Сильно устали» подсказывает strongly, но с exhausted английский ставит utterly или totally.",
+     "en": "Russian «сильно устали» suggests strongly, but with exhausted English uses utterly or totally."
+    },
+    {
+     "text": "utterly exhausted",
+     "right": true,
+     "tag": null,
+     "ru": "Устойчивая пара — utterly exhausted. Так чувствуем себя мы, поэтому форма на -ed.",
+     "en": "Utterly exhausted is a fixed pair. This is how we felt, so the adjective ends in -ed."
+    },
+    {
+     "text": "totally exhausting",
+     "right": false,
+     "tag": "ing-for-ed",
+     "ru": "Exhausting был перелёт, он утомлял. А мы после него чувствовали себя exhausted.",
+     "en": "The journey was exhausting, because it made us tired. We felt exhausted."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-adverb-collocations",
+   "kind": "pick_word",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Have your documents ready before the viewing: renting a flat here is a ___ business.",
+   "full": "Have your documents ready before the viewing: renting a flat here is a highly competitive business.",
+   "options": [
+    {
+     "text": "high competitive",
+     "right": false,
+     "tag": "high-for-highly",
+     "ru": "High — прилагательное «высокий». Перед competitive здесь нужно наречие highly.",
+     "en": "High is an adjective here. Before competitive, the adverb highly is needed."
+    },
+    {
+     "text": "very competition",
+     "right": false,
+     "tag": "noun-for-adjective",
+     "ru": "Competition — существительное «конкуренция». Перед business здесь нужно прилагательное: competitive.",
+     "en": "Competition is a noun. To describe business here, use the adjective: competitive."
+    },
+    {
+     "text": "highly competitive",
+     "right": true,
+     "tag": null,
+     "ru": "«Очень, в высокой степени» перед прилагательным здесь — highly: highly competitive, желающих много.",
+     "en": "Highly means very before this adjective: highly competitive, because many people want the same flat."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "viewing — просмотр (квартиры)"
+  },
+  {
+   "theme": "c1-prefixes",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Wait, you've ___ for your tickets: students pay half price here. Let me give you a refund.",
+   "full": "Wait, you've overpaid for your tickets: students pay half price here. Let me give you a refund.",
+   "options": [
+    {
+     "text": "overpaid",
+     "right": true,
+     "tag": null,
+     "ru": "Студенты платят половину, а взяли полную цену: over- здесь «слишком». Третья форма от pay — paid: overpaid.",
+     "en": "Students pay half, but the full price was paid: over- means too much here. The third form of pay is paid: overpaid."
+    },
+    {
+     "text": "underpaid",
+     "right": false,
+     "tag": "over-under-swapped",
+     "ru": "Under- — «недостаточно»: тогда пришлось бы доплатить. А здесь деньги возвращают: overpaid.",
+     "en": "Under- means too little: then there would be more to pay. Here some money comes back: overpaid."
+    },
+    {
+     "text": "overpayed",
+     "right": false,
+     "tag": "past-form",
+     "ru": "Третья форма от pay пишется paid, и с приставкой тоже: overpaid.",
+     "en": "The third form of pay is paid, and the prefix does not change it: overpaid."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-prefixes",
+   "kind": "pick_word",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "When I miss home, I open my photos and ___ our last New Year in Kazan.",
+   "full": "When I miss home, I open my photos and relive our last New Year in Kazan.",
+   "options": [
+    {
+     "text": "overlive",
+     "right": false,
+     "tag": "over-for-other-prefix",
+     "ru": "«Пере-» здесь значит «снова», а не «слишком», поэтому не over-, а re-: relive.",
+     "en": "Here «пере-» means again, not too much, so the prefix is re-, not over-: relive."
+    },
+    {
+     "text": "relive",
+     "right": true,
+     "tag": null,
+     "ru": "Пережить снова, в памяти, — relive: для «снова» здесь нужна приставка re-.",
+     "en": "To live through something again in your mind is to relive it: re- means again here."
+    },
+    {
+     "text": "outlive",
+     "right": false,
+     "tag": "out-for-other-prefix",
+     "ru": "Outlive — «прослужить или прожить дольше, чем». А праздник в памяти переживают снова: relive.",
+     "en": "Outlive means to last or live longer than something. Here the holiday comes back in memory: relive."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-future-in-past",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "We ___ for the rug when I saw a small hole in the corner.",
+   "full": "We were about to pay for the rug when I saw a small hole in the corner.",
+   "options": [
+    {
+     "text": "were about paying",
+     "right": false,
+     "tag": "about-to-form",
+     "ru": "«Вот-вот» здесь передаёт about to + начальная форма: were about to pay, а не about paying.",
+     "en": "For something a moment away, use about to + the base form here: were about to pay, not about paying."
+    },
+    {
+     "text": "were about to paid",
+     "right": false,
+     "tag": "past-after-to",
+     "ru": "После about to глагол в начальной форме: pay. Прошедшее уже показывает were.",
+     "en": "After about to, the verb takes its base form: pay. Were already shows the past."
+    },
+    {
+     "text": "were about to pay",
+     "right": true,
+     "tag": null,
+     "ru": "Ещё секунда, и мы бы заплатили: «вот-вот» в прошлом — were about to + начальная форма.",
+     "en": "The payment was only a moment away: that is were about to + the base form."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-future-in-past",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Did you do the harbour tour in the end?",
+   "full": "We were going to do it yesterday, but we were sure the boat would be full, and it was.",
+   "options": [
+    {
+     "text": "We were going to do it yesterday, but we were sure the boat would be full, and it was.",
+     "right": true,
+     "tag": null,
+     "ru": "План, который не сбылся, — were going to do. А «были уверены, что будет» — were sure it would be.",
+     "en": "The plan that failed is were going to do. The future seen from the past is would: were sure the boat would be full."
+    },
+    {
+     "text": "We would do it yesterday, but we were sure the boat would be full, and it was.",
+     "right": false,
+     "tag": "would-for-would-have",
+     "ru": "Would do с yesterday — перевод русского «мы бы». О сорвавшемся плане здесь: were going to do.",
+     "en": "Would do with yesterday copies the Russian «мы бы». For a plan that failed, say were going to do here."
+    },
+    {
+     "text": "We were going to do it yesterday, but we were sure the boat will be full, and it was.",
+     "right": false,
+     "tag": "no-backshift",
+     "ru": "По-русски после «были уверены» остаётся «будет», но всё это уже прошло: the boat would be full.",
+     "en": "Russian keeps the future after a past verb, but all this is over now: the boat would be full."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-be-to",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "The letter from the visa centre says: 'All applicants ___ fifteen minutes before their appointment.'",
+   "full": "The letter from the visa centre says: 'All applicants are to arrive fifteen minutes before their appointment.'",
+   "options": [
+    {
+     "text": "are arrive",
+     "right": false,
+     "tag": "be-to-no-to",
+     "ru": "Пропущено to. По-русски «должны прийти» частицы нет, а здесь она часть формы: are to arrive.",
+     "en": "The word to is missing. Russian «должны прийти» has no such word, but here it is part of the form: are to arrive."
+    },
+    {
+     "text": "are to arrive",
+     "right": true,
+     "tag": null,
+     "ru": "Официальное указание в письме: are to + начальная форма, are to arrive.",
+     "en": "This is an official instruction in a letter: are to + the base form, are to arrive."
+    },
+    {
+     "text": "will to arrive",
+     "right": false,
+     "tag": "will-to-for-be-to",
+     "ru": "Смешаны две формы: will arrive и are to arrive. После will частицу to здесь не ставят.",
+     "en": "Two forms are mixed: will arrive and are to arrive. Here will takes no to after it."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-be-to",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как хозяину написать жильцам: «Перед выездом квартиру следует убрать, а ключи оставить на столе»?",
+   "full": "The flat is to be cleaned before you move out, and the keys are to be left on the table.",
+   "options": [
+    {
+     "text": "The flat is to clean before you move out, and the keys are to be left on the table.",
+     "right": false,
+     "tag": "object-first-active",
+     "ru": "Is to clean — действительный залог, будто квартира убирает сама. Нужно is to be cleaned.",
+     "en": "Is to clean is active, as if the flat did the cleaning. It needs is to be cleaned."
+    },
+    {
+     "text": "The flat is to be cleaned before you move out, and the keys are to left on the table.",
+     "right": false,
+     "tag": "modal-passive-no-be",
+     "ru": "Во второй части пропущено be: the keys are to be left.",
+     "en": "The word be is missing in the second part: the keys are to be left."
+    },
+    {
+     "text": "The flat is to be cleaned before you move out, and the keys are to be left on the table.",
+     "right": true,
+     "tag": null,
+     "ru": "Убирают квартиру и оставляют ключи люди, поэтому обе части — пассив: is to be cleaned, are to be left.",
+     "en": "People clean the flat and leave the keys, so both parts are passive: is to be cleaned, are to be left."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-quantifier-relatives",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "The guidebook says: 'The night market has over a hundred stalls, ___ take only cash.'",
+   "full": "The guidebook says: 'The night market has over a hundred stalls, most of which take only cash.'",
+   "options": [
+    {
+     "text": "most of them",
+     "right": false,
+     "tag": "of-them-for-of-whom",
+     "ru": "Most of them начало бы новое предложение. После запятой, чтобы продолжить то же, здесь нужно most of which.",
+     "en": "Most of them would start a new sentence. To go on with the same one after a comma, use most of which here."
+    },
+    {
+     "text": "most of whom",
+     "right": false,
+     "tag": "who-for-thing",
+     "ru": "Whom — о людях, а здесь прилавки, вещи: most of which.",
+     "en": "Whom is for people, and these are stalls, things: most of which."
+    },
+    {
+     "text": "the most of which",
+     "right": false,
+     "tag": "the-most-for-most",
+     "ru": "«Большинство из которых» — most of which: перед most здесь the не ставят.",
+     "en": "«Большинство из которых» is most of which: there is no the before most here."
+    },
+    {
+     "text": "most of which",
+     "right": true,
+     "tag": null,
+     "ru": "Прилавки — вещи, поэтому после of стоит which. Most of which продолжает то же предложение после запятой.",
+     "en": "Stalls are things, so which comes after of. Most of which goes on with the same sentence after the comma."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "stall — прилавок, палатка"
+  },
+  {
+   "theme": "c1-quantifier-relatives",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как написать в агентство: «Нам нужна квартира на четырёх человек, двое из которых работают дома»?",
+   "full": "We need a flat for four people, two of whom work from home.",
+   "options": [
+    {
+     "text": "We need a flat for four people, two of whom work from home.",
+     "right": true,
+     "tag": null,
+     "ru": "Речь о людях, а после of о людях здесь ставят whom: two of whom work.",
+     "en": "These are people, and after of here English uses whom for people: two of whom work."
+    },
+    {
+     "text": "We need a flat for four people, two of who work from home.",
+     "right": false,
+     "tag": "preposition-first-who",
+     "ru": "После of здесь нужна форма whom, а не who: two of whom work.",
+     "en": "After of, the form needed here is whom, not who: two of whom work."
+    },
+    {
+     "text": "We need a flat for four people, two of which work from home.",
+     "right": false,
+     "tag": "which-for-person",
+     "ru": "Which здесь подошло бы вещам, хотя русское «которых» годится и для людей. О людях: two of whom.",
+     "en": "Which would suit things here, though Russian «которых» covers people too. For people, say two of whom."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-prepositional-phrases",
+   "kind": "pick_word",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Dear Ms Sokolova, ___ your complaint about the noise, we can offer you a room on a quieter floor.",
+   "full": "Dear Ms Sokolova, in response to your complaint about the noise, we can offer you a room on a quieter floor.",
+   "options": [
+    {
+     "text": "in response on",
+     "right": false,
+     "tag": "formal-phrase-preposition",
+     "ru": "On — перевод русского «на». В этой фразе предлог to: in response to your complaint.",
+     "en": "On copies the Russian «на». This phrase takes to: in response to your complaint."
+    },
+    {
+     "text": "in response to",
+     "right": true,
+     "tag": null,
+     "ru": "«В ответ на» в официальном письме — in response to: устойчивая фраза с предлогом to.",
+     "en": "«В ответ на» in a formal letter is in response to: a fixed phrase with to."
+    },
+    {
+     "text": "in respond to",
+     "right": false,
+     "tag": "formal-phrase-word-form",
+     "ru": "Respond — глагол «отвечать», а в этой фразе стоит существительное: in response to.",
+     "en": "Respond is a verb, but this phrase has the noun in it: in response to."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c1-prepositional-phrases",
+   "kind": "pick_meaning",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "In terms of food, the smaller hotel is much better.",
+   "full": "In terms of food, the smaller hotel is much better. — Что касается еды, маленький отель гораздо лучше.",
+   "options": [
+    {
+     "text": "По срокам подачи еды маленький отель гораздо лучше.",
+     "right": false,
+     "tag": "formal-phrase-read-literally",
+     "ru": "Term бывает «срок», но in terms of — цельная фраза, «что касается». О времени здесь ни слова.",
+     "en": "Term can mean a period of time, but in terms of is one phrase, «что касается». Nothing is said about time here."
+    },
+    {
+     "text": "При условии, что питание включено, маленький отель гораздо лучше.",
+     "right": false,
+     "tag": "formal-phrase-read-literally",
+     "ru": "Terms бывают «условия», но in terms of — цельная фраза, «что касается». Условия здесь нет.",
+     "en": "Terms can mean conditions, but in terms of is one phrase, «что касается». There is no condition here."
+    },
+    {
+     "text": "Что касается еды, маленький отель гораздо лучше.",
+     "right": true,
+     "tag": null,
+     "ru": "In terms of — «что касается, с точки зрения». Отели сравнивают по еде.",
+     "en": "In terms of names the side we look at. The two hotels are compared by their food."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  }
+ ],
+ "placement": []
+}
