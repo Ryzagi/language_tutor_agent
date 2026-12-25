@@ -544,6 +544,20 @@ def test_a_family_is_one_line_of_one_list(packs_root, monkeypatch):
     assert course_faults(read_pack("es")) == []
 
 
+@pytest.mark.parametrize(
+    ("lang", "family", "known"),
+    [("es", "ser-estar", True), ("es", "particles", False), ("zh", "particles", True), ("zh", "gender", False)],
+)
+def test_a_language_has_families_of_its_own(packs_root, lang, family, known):
+    files = pack_files(lang)
+    for part in ("course/a0.json", "course/a1.json"):
+        for entry in files[part]["themes"]:
+            for m in entry["notes"]["mistakes"]:
+                m["family"] = family
+    write_pack(packs_root, lang, files)
+    assert {fault.rule for fault in course_faults(read_pack(lang))} == (set() if known else {"family"})
+
+
 def test_an_entry_reads_as_a_theme_of_the_course():
     entry = pack_files("es")["course/a0.json"]["themes"][0]
     assert read_theme(entry).card is not None

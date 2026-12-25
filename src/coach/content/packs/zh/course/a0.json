@@ -1,0 +1,2078 @@
+{
+ "themes": [
+  {
+   "id": "zh-a0-shi",
+   "level": "A0",
+   "order": 1,
+   "prerequisites": [],
+   "type": "grammar",
+   "title_ru": "是: я студент, она врач",
+   "title_en": "是: I am a student, she is a doctor",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Чтобы сказать, кто есть кто, между двумя словами ставят 是 (читается shì). По-русски «я студент» обходится без глагола, по-китайски 是 нужно. Оно никогда не меняется: после «я», «ты» и «она» стоит одно и то же 是.",
+    "pattern": "кто + 是 (shì) + кто",
+    "examples": [
+     "我*是*学生。 Wǒ *shì* xuésheng. — Я студент.",
+     "她*是*医生。 Tā *shì* yīshēng. — Она врач.",
+     "安娜*是*我朋友。 Ānnà *shì* wǒ péngyou. — Анна моя подруга."
+    ],
+    "trap": "«Моя мама врач» хочется перевести слово в слово: 我妈妈医生 (wǒ māma yīshēng). Без 是 предложение не получится: 我妈妈是医生 (Wǒ māma shì yīshēng)."
+   },
+   "notes": {
+    "tests": "Joining two nouns with 是 to say who someone is, with 我, 你, 他, 她, a name or a family member as the subject: 是 is there, it is 是 and not 有 or 在, and it never changes.",
+    "mistakes": [
+     {
+      "tag": "zh-shi-omitted",
+      "family": "be",
+      "owner": "zh-a0-shi",
+      "what_ru": "Пропускает 是 между двумя существительными.",
+      "what_en": "Leaves out 是 between two nouns.",
+      "wrong": "我妈妈医生。",
+      "right": "我妈妈是医生。",
+      "from_russian": "В настоящем времени по-русски глагола нет: «Моя мама врач», «Он мой друг»."
+     },
+     {
+      "tag": "zh-you-for-shi",
+      "family": "word-choice",
+      "owner": "zh-a0-shi",
+      "what_ru": "Ставит 有 («иметь») вместо 是.",
+      "what_en": "Uses 有 (to have) instead of 是.",
+      "wrong": "他有我爸爸。",
+      "right": "他是我爸爸。",
+      "from_russian": "有 запоминают как «есть», а русское «есть» значит и «имеется», и «является»: «Он и есть мой папа»."
+     },
+     {
+      "tag": "zh-zai-for-shi",
+      "family": "word-choice",
+      "owner": "zh-a0-shi",
+      "what_ru": "Ставит 在 («находиться») вместо 是, когда говорит, кто это.",
+      "what_en": "Uses 在 (to be somewhere) instead of 是 to say who someone is.",
+      "wrong": "他在我爸爸。",
+      "right": "他是我爸爸。",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "有, to have",
+      "tag": "zh-you-for-shi"
+     },
+     {
+      "form": "在, to be in a place",
+      "tag": "zh-zai-for-shi"
+     }
+    ],
+    "both_fine": [
+     "我北京人。 / 他中国人。 (origin with no 是 is said): never build the missing 是 on origin.",
+     "他我朋友。 / 这我妈妈。 / 他我爸爸。 / 我你爸爸！ (是 swallowed in quick speech before «my» or «your» + a person; the last is also «это я, твой папа»): never offer the missing 是 before 我 or 你 + a person.",
+     "她老师，我学生。 / 爸爸老师，妈妈医生。 (halves in contrast or in a list with no 是 are said): offer the missing 是 only in one lone statement.",
+     "我妈妈 / 我的妈妈, 我朋友 / 我的朋友: 的 kept or dropped is right (的 is a later theme, so write 我妈妈, 我朋友)."
+    ]
+   },
+   "cautions": [
+    "Words a sentence may use: 我, 你, 他, 她, names (安娜, 王丽, 李明, 王老师), 学生, 老师, 医生, 服务员, 同学, 朋友, 爸爸, 妈妈, and at most one glossed noun for a person (护士, a job, a role in a team). 我朋友, 你朋友, 我妈妈, 你爸爸 are fixed chunks with no 的. No 不, no 吗, no 这, no plural pronoun: they come later.",
+    "有 is a wrong option only where having makes no sense: before 我 / 你 + a parent or another person of the family (他有我爸爸). 她有医生, 我有学生, 我妈妈有老师, 我有朋友 are right sentences. Never 有 in a scene with a phone, a messenger or a list of friends in a game: 他有我爸爸 can mean there that he has him among his contacts.",
+    "The missing 是: subject 我妈妈, 你爸爸, 我朋友 or the like + a profession (我妈妈医生). A pronoun or a name straight before a profession also reads as a phrase (我学生 «мой студент», 安娜医生 «доктор Анна»): use it only in pick_sentence, where the Russian cue fixes the meaning.",
+    "Safe sets, two and no more: the missing 是 with 在 before a profession (我妈妈是医生 / 我妈妈医生 / 我妈妈在医生); 有 with 在 before a parent (他是我爸爸 / 他有我爸爸 / 他在我爸爸). The missing 是 and 有 never meet in one exercise: where one is safe the other is not.",
+    "A gap of one character has the key 是 every time and cannot offer the missing 是: at most five of them, with 有 and 在. In the other gaps the gap holds 是 with its neighbour: 我妈妈___。 with 是医生 / 医生 / 在医生; ___我爸爸。 with 他是 / 他有 / 他在. At most 12 exercises of one kind. 有 and 在 belong to later themes, so the explanation says what they mean.",
+    "她叫医生 means «она вызывает врача»: 叫 is never an option."
+   ]
+  },
+  {
+   "id": "zh-a0-zhe-na",
+   "level": "A0",
+   "order": 2,
+   "prerequisites": [
+    "zh-a0-shi"
+   ],
+   "type": "grammar",
+   "title_ru": "这 и 那: это чай, а то кофе",
+   "title_en": "这 and 那: this is tea, that is coffee",
+   "risk": "low",
+   "rule_card": {
+    "summary": "Показывая на предмет или человека, говорят 这是 (zhè shì) «это», если он рядом, и 那是 (nà shì) «то, вон там», если дальше. Для нескольких предметов слова те же: 这是苹果 (zhè shì píngguǒ) и «это яблоко», и «это яблоки».",
+    "pattern": "рядом: 这是… · дальше: 那是…",
+    "examples": [
+     "*这是*茶，*那是*咖啡。 *Zhè shì* chá, *nà shì* kāfēi. — Это чай, а то кофе.",
+     "*那是*医院。 *Nà shì* yīyuàn. — Вон там больница.",
+     "*这是*安娜。 *Zhè shì* Ānnà. — Это Анна."
+    ],
+    "trap": "В «мы», «они» множественное число показывает 们 (men), и его хочется добавить к 这, чтобы вышло «эти». Но 这们 не говорят. «Это яблоки»: 这是苹果."
+   },
+   "notes": {
+    "tests": "Pointing at or introducing a thing or a person with 这是 (near) and 那是 (far), the same for one and for several, with 是 kept; near against far is shown in the sentences and never tested.",
+    "mistakes": [
+     {
+      "tag": "zh-ta-for-zhe",
+      "family": "pronouns",
+      "owner": "zh-a0-zhe-na",
+      "what_ru": "Ставит 它, когда впервые показывает на кого-то или представляет его.",
+      "what_en": "Uses 它 to point at or introduce someone for the first time.",
+      "wrong": "它是王老师。",
+      "right": "这是王老师。",
+      "from_russian": null
+     },
+     {
+      "tag": "zh-zhe-men",
+      "family": "pronouns",
+      "owner": "zh-a0-zhe-na",
+      "what_ru": "Добавляет 们 к 这 или 那, чтобы сказать об этом во множественном числе.",
+      "what_en": "Adds 们 to 这 or 那 to speak of several things.",
+      "wrong": "这们是苹果。",
+      "right": "这是苹果。",
+      "from_russian": "В русском у «этот» есть множественное число «эти», и его ищут и в китайском: берут 们 из «мы», «они»."
+     },
+     {
+      "tag": "zh-na3-for-na4",
+      "family": "word-choice",
+      "owner": "zh-a0-zhe-na",
+      "what_ru": "Пишет 哪 («который») вместо 那 («то») в утверждении.",
+      "what_en": "Writes 哪 (which) for 那 (that) in a statement.",
+      "wrong": "哪是医院。",
+      "right": "那是医院。",
+      "from_russian": null
+     },
+     {
+      "tag": "zh-shi-omitted",
+      "family": "be",
+      "owner": "zh-a0-shi",
+      "what_ru": "Пропускает 是 после 这 или 那.",
+      "what_en": "Leaves out 是 after 这 or 那.",
+      "wrong": "这苹果。",
+      "right": "这是苹果。",
+      "from_russian": "В «Это яблоки» глагола нет."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "它, it, for a thing already named",
+      "tag": "zh-ta-for-zhe"
+     },
+     {
+      "form": "哪, which",
+      "tag": "zh-na3-for-na4"
+     }
+    ],
+    "both_fine": [
+     "这是苹果。 / 这些是苹果。 (several things: both right)",
+     "这是茶。 / 这个是茶。",
+     "它是茶。 (right of a thing already named)",
+     "这我朋友。 / 这我妈妈。 / 这小王。 (introducing a person with 是 swallowed is common speech): never offer the missing 是 before a person.",
+     "这茶，那咖啡。 (a contrast or a list with no 是 is said).",
+     "这有茶。 (= 这儿有茶, right in speech)",
+     "那是医院。 / 那儿是医院。"
+    ]
+   },
+   "cautions": [
+    "Words: those of zh-a0-shi and 茶, 咖啡, 水, 苹果, 书, 手机, 电脑, 医院, 学校, 猫, 狗, at most one glossed noun. No 不, no 吗, no measure word, no 这个 + noun.",
+    "它 is a wrong option only for a PERSON introduced or pointed at for the first time (它是王老师). Never with a thing or an animal, never with «my friend» (它是我朋友 is right of a dog).",
+    "哪 is a wrong option only in a lone statement that ends with a full stop (哪是医院。). Never beside a second half: 这是茶，哪是咖啡 and 哪是医院，这是学校 are rhetorical («какой же это кофе», «какая же это больница»). Never before a question mark (哪是医院？ asks which one is the hospital).",
+    "The missing 是 only with a thing and in one lone statement (这苹果。), not with a person and not in a pair of halves. 这苹果 is also the phrase «это яблоко, которое здесь»: never as a reply to anything, and best in pick_sentence, where the Russian cue asks for a whole sentence.",
+    "Safe sets: 这们是 with the missing 是 before several things (这是苹果 / 这们是苹果 / 这苹果); 哪 with the missing 是 before a place (那是医院 / 哪是医院 / 那医院); 它 with 哪 or 那们 before a person or people (那是王老师 / 它是王老师 / 哪是王老师; 那是学生 «то студенты» / 那们是学生 / 它是学生). Never 它 together with the missing 是.",
+    "Never offer 这 for 那 or 那 for 这 as a wrong option: the notes hold no such mistake, and either can be right.",
+    "有 and 在 are not options here: 这有茶 and 那在医院 are right sentences.",
+    "们 is taught in zh-a0-men-nin and 哪 later still: the explanation says what each means (们 makes «мы» of «я»; 哪 is «который»)."
+   ]
+  },
+  {
+   "id": "zh-a0-bu-shi",
+   "level": "A0",
+   "order": 3,
+   "prerequisites": [
+    "zh-a0-shi",
+    "zh-a0-zhe-na"
+   ],
+   "type": "grammar",
+   "title_ru": "不是: я не студент",
+   "title_en": "不是: I am not a student",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "«Я не студент»: перед 是 ставят 不, и само 是 остаётся: 不是 (bú shì) «не являюсь, не является». Перед 是 слово 不 читается bú, а само по себе bù.",
+    "pattern": "кто / это + 不是 + кто / что",
+    "examples": [
+     "我*不是*老师。 Wǒ *bú shì* lǎoshī. — Я не учитель.",
+     "这*不是*茶。 Zhè *bú shì* chá. — Это не чай.",
+     "她*不是*医生，她是老师。 Tā *bú shì* yīshēng, tā shì lǎoshī. — Она не врач, она учитель."
+    ],
+    "trap": "В «Он не мой папа» глагола нет, и 是 теряется: 他不我爸爸. По-китайски нужно и 不, и 是: 他不是我爸爸 (Tā bú shì wǒ bàba)."
+   },
+   "notes": {
+    "tests": "Saying that someone or something is not something with 不是: 不 stands before 是, 是 stays, and the negative is 不, not 没 or 没有.",
+    "mistakes": [
+     {
+      "tag": "zh-bu-without-shi",
+      "family": "be",
+      "owner": "zh-a0-bu-shi",
+      "what_ru": "Ставит 不 прямо перед существительным, без 是.",
+      "what_en": "Puts 不 straight before the noun and drops 是.",
+      "wrong": "他不我爸爸。",
+      "right": "他不是我爸爸。",
+      "from_russian": "По-русски «не» стоит прямо перед тем, что отрицают, глагола нет: «Он не мой папа», «Он не врач»."
+     },
+     {
+      "tag": "zh-bu-after-shi",
+      "family": "word-order",
+      "owner": "zh-a0-bu-shi",
+      "what_ru": "Ставит 不 после 是.",
+      "what_en": "Puts 不 after 是.",
+      "wrong": "他是不我爸爸。",
+      "right": "他不是我爸爸。",
+      "from_russian": "Русское «не» стоит вплотную к «мой папа», и 不 ставят туда же, после 是."
+     },
+     {
+      "tag": "zh-mei-shi",
+      "family": "negation",
+      "owner": "zh-a0-bu-shi",
+      "what_ru": "Ставит с 是 отрицание 没 вместо 不.",
+      "what_en": "Uses 没 instead of 不 with 是.",
+      "wrong": "他没是我爸爸。",
+      "right": "他不是我爸爸。",
+      "from_russian": null
+     },
+     {
+      "tag": "zh-meiyou-for-bushi",
+      "family": "negation",
+      "owner": "zh-a0-bu-shi",
+      "what_ru": "Говорит 没有 («нет, не имеет») вместо 不是.",
+      "what_en": "Uses 没有 (does not have) instead of 不是.",
+      "wrong": "他没有我爸爸。",
+      "right": "他不是我爸爸。",
+      "from_russian": "没有 запоминают как «нет» и ставят это знакомое отрицание там, где по-русски «не»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "没有, does not have",
+      "tag": "zh-meiyou-for-bushi"
+     },
+     {
+      "form": "不 straight before a noun",
+      "tag": "zh-bu-without-shi"
+     }
+    ],
+    "both_fine": [
+     "她不是医生，她是老师。 / 她不是医生，是老师。 (the second subject may be dropped)",
+     "我没有学生。 («у меня нет учеников»: a right sentence)",
+     "这没有茶。 (= 这儿没有茶, right in speech)",
+     "这不是茶。 / 这个不是茶。",
+     "这不茶吗？ / 这不王老师吗？ («это же чай!»: 这不是…吗 cut short in speech)"
+    ]
+   },
+   "cautions": [
+    "Words: those of zh-a0-shi and zh-a0-zhe-na. Subjects: 我, 你, 他, 她, names, 我妈妈, 这, 那.",
+    "没有 is a wrong option only where having makes no sense: before 我 / 你 + a parent or another person of the family (他没有我爸爸). Not before a profession, a friend or a thing, not after 这 or 那, and not before a teacher's name (他没有王老师 can mean that he does not have this teacher). Never in a scene with a phone, a messenger or a list of friends in a game (he does not have him among his contacts).",
+    "是不 and 没是 are wrong before any noun: 这是不茶, 她没是医生. 不 with no 是 is wrong before any noun after a person (我不学生), but do not build it on 这 or 那: 这不茶吗 is said.",
+    "不 is written as it is spoken: 不是 bú shì; the wrong option 是不我爸爸 is shì bù wǒ bàba; before a fourth tone 不 is bú there too (是不是 is a question form: never an option).",
+    "When the gap holds only the negative, the key is always 不是: about five of those. In other gaps it holds the noun too (他___。 with 不是医生 / 不医生 / 是不医生), and the rest are whole sentences. 没 and 没有 are later words: the explanation says what they mean."
+   ]
+  },
+  {
+   "id": "zh-a0-ma",
+   "level": "A0",
+   "order": 4,
+   "prerequisites": [
+    "zh-a0-shi",
+    "zh-a0-zhe-na"
+   ],
+   "type": "grammar",
+   "title_ru": "Вопрос с 吗: ты студент?",
+   "title_en": "Questions with 吗: are you a student?",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Вопрос, на который отвечают «да» или «нет», — это обычное предложение плюс 吗 (ma) в самом конце. Порядок слов не меняется, ничего переставлять не надо.",
+    "pattern": "предложение + 吗？",
+    "examples": [
+     "你是学生*吗*？ Nǐ shì xuésheng *ma*? — Ты студент?",
+     "这是茶*吗*？ Zhè shì chá *ma*? — Это чай?",
+     "她是老师*吗*？ Tā shì lǎoshī *ma*? — Она учитель?"
+    ],
+    "trap": "Русское «ли» стоит внутри вопроса («студент ли ты?»), и 吗 тоже хочется поставить в середину: 你是吗学生. Место 吗 только в конце: 你是学生吗？"
+   },
+   "notes": {
+    "tests": "Making a yes/no question from a statement: the words stay in the order of the statement and 吗 stands at the very end.",
+    "mistakes": [
+     {
+      "tag": "zh-ma-after-verb",
+      "family": "particles",
+      "owner": "zh-a0-ma",
+      "what_ru": "Ставит 吗 сразу после глагола, внутрь вопроса.",
+      "what_en": "Puts 吗 right after the verb, inside the question.",
+      "wrong": "你是吗中国人？",
+      "right": "你是中国人吗？",
+      "from_russian": "Частица «ли» стоит внутри вопроса, сразу после слова, о котором спрашивают: «Студент ли ты?»"
+     },
+     {
+      "tag": "zh-ma-first",
+      "family": "particles",
+      "owner": "zh-a0-ma",
+      "what_ru": "Начинает вопрос с 吗.",
+      "what_en": "Opens the question with 吗.",
+      "wrong": "吗你是中国人？",
+      "right": "你是中国人吗？",
+      "from_russian": "Русские вопросительные «разве» и «неужели» обычно открывают вопрос: «Разве ты студент?»"
+     },
+     {
+      "tag": "zh-shi-fronted",
+      "family": "word-order",
+      "owner": "zh-a0-ma",
+      "what_ru": "Переносит 是 в начало вопроса, как в английском.",
+      "what_en": "Moves 是 to the front of the question, as English does with its verb.",
+      "wrong": "是你中国人吗？",
+      "right": "你是中国人吗？",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "是 at the front, as in an English question",
+      "tag": "zh-shi-fronted"
+     }
+    ],
+    "both_fine": [
+     "你是学生？ (a question by intonation alone is right in speech): a missing 吗 is never a wrong option before a question mark.",
+     "你不是学生吗？ («разве ты не студент?»)",
+     "是你学生吗？ / 是他老师吗？ («это твой ученик?», «это его учитель?»: right)",
+     "是这茶吗？ («это этот чай?»: right)",
+     "你中国人吗？ (origin with no 是 is said)"
+    ]
+   },
+   "cautions": [
+    "Words: those of the themes before, and 中国人 (gloss it the first time: «китаец, китаянка»).",
+    "是 at the front is a wrong option only (1) before a pronoun + 中国人 (是你中国人吗?), or (2) before a pronoun + 你 / 我 + a person (她是你妈妈吗? / 是她你妈妈吗?). Never before a pronoun + a bare profession (是你学生吗? is right), a name + a profession (是王丽医生吗? is «это доктор Ван Ли?»), a pronoun + a name with a title (是你王老师吗?), or 这 / 那 + a thing (是这茶吗? is right).",
+    "吗 after the verb and 吗 at the front are wrong with any noun and may stand together everywhere: 她是医生吗? / 她是吗医生? / 吗她是医生? Prefer people to things: in the dialect of Tianjin 吗 (má) is «что, какой», and 这是吗茶？ is there «что это за чай?».",
+    "Never offer a question without 是: with a question intonation it is heard in speech.",
+    "A gap needs two wrong options, so it holds the whole question, after a greeting, a name or a statement: 你好！___？ with 你是学生吗 / 你是吗学生 / 吗你是学生 (8 characters at most). A gap with only the end or only the beginning of the question leaves one wrong option. Do not test 吗 as the only word that fits a gap at the end.",
+    "是 at the front stands in at least four exercises (it is the only contrast of the theme): 你, 他, 她 + 中国人 with different surroundings first of all; type (2) only in pick_sentence, where the Russian cue fixes the meaning."
+   ]
+  },
+  {
+   "id": "zh-a0-men-nin",
+   "level": "A0",
+   "order": 5,
+   "prerequisites": [
+    "zh-a0-shi",
+    "zh-a0-bu-shi",
+    "zh-a0-ma"
+   ],
+   "type": "grammar",
+   "title_ru": "我们, 你们, 他们 и вежливое 您",
+   "title_en": "我们, 你们, 他们 and the polite 您",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "们 (men) делает из «я» «мы»: 我 — 我们, 你 — 你们, 他 — 他们. Существительное после 是 при этом не меняется. Вежливое «вы» одному человеку — отдельное слово 您 (nín). «Он» 他 и «она» 她 звучат одинаково (tā), но пишутся по-разному.",
+    "pattern": "我们 · 你们 · 他们 / 她们 · 您",
+    "examples": [
+     "*我们*是同学。 *Wǒmen* shì tóngxué. — Мы одноклассники.",
+     "*他们*不是医生。 *Tāmen* bú shì yīshēng. — Они не врачи.",
+     "*您*是王老师吗？ *Nín* shì Wáng lǎoshī ma? — Вы учитель Ван?"
+    ],
+    "trap": "Русское «вы» годится и для группы, и для одного человека. По-китайски 你们 — это только несколько людей. Одному вежливо говорят 您: не 你们是王老师吗, а 您是王老师吗？"
+   },
+   "notes": {
+    "tests": "Choosing the pronoun: 们 for several people, 您 with no 们 for one person spoken to politely; the noun after 是 takes no 们.",
+    "mistakes": [
+     {
+      "tag": "zh-men-omitted",
+      "family": "pronouns",
+      "owner": "zh-a0-men-nin",
+      "what_ru": "Не добавляет 们 к местоимению, когда людей несколько.",
+      "what_en": "Leaves 们 off a pronoun that means several people.",
+      "wrong": "安娜、王丽，你是学生吗？",
+      "right": "安娜、王丽，你们是学生吗？",
+      "from_russian": null
+     },
+     {
+      "tag": "zh-men-on-noun",
+      "family": "noun-forms",
+      "owner": "zh-a0-men-nin",
+      "what_ru": "Добавляет 们 к существительному после 是, потому что людей несколько.",
+      "what_en": "Adds 们 to the noun after 是 because there are several people.",
+      "wrong": "安娜、王丽，你们是学生们吗？",
+      "right": "安娜、王丽，你们是学生吗？",
+      "from_russian": "По-русски существительное тоже ставят во множественное число: «Вы студентки?», «Они врачи»."
+     },
+     {
+      "tag": "zh-bu-without-shi",
+      "family": "be",
+      "owner": "zh-a0-bu-shi",
+      "what_ru": "Ставит 不 прямо перед существительным, без 是.",
+      "what_en": "Puts 不 straight before the noun and drops 是.",
+      "wrong": "他们不医生。",
+      "right": "他们不是医生。",
+      "from_russian": "По-русски глагола нет: «Они не врачи»."
+     },
+     {
+      "tag": "zh-nimen-for-nin",
+      "family": "pronouns",
+      "owner": "zh-a0-men-nin",
+      "slot": "polite",
+      "what_ru": "Из вежливости говорит 你们 одному человеку.",
+      "what_en": "Uses 你们 for one person to be polite.",
+      "wrong": "你们是王老师吗？",
+      "right": "您是王老师吗？",
+      "from_russian": "Русское «вы» — и обращение к нескольким людям, и вежливое обращение к одному."
+     },
+     {
+      "tag": "zh-nin-men",
+      "family": "pronouns",
+      "owner": "zh-a0-men-nin",
+      "slot": "polite",
+      "what_ru": "Добавляет 们 к 您, обращаясь к одному человеку.",
+      "what_en": "Adds 们 to 您 when speaking to one person.",
+      "wrong": "您们是王老师吗？",
+      "right": "您是王老师吗？",
+      "from_russian": "Вежливое «вы» и с одним человеком требует множественного числа: «вы знаете», «вы были»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "你们, several people",
+      "tag": "zh-nimen-for-nin"
+     },
+     {
+      "form": "a noun with 们",
+      "tag": "zh-men-on-noun"
+     }
+    ],
+    "both_fine": [
+     "你 / 您 to an older person or a stranger (你 is less polite, not wrong)",
+     "他们 for a mixed group",
+     "同学们好！ / 大家好！ (们 on a noun is right in an address)",
+     "我们 / 咱们 («мы с тобой»)",
+     "您们 to several people (met in letters and speeches)",
+     "他们是我朋友。 / 他们是我的朋友们。 (们 on a noun after «my» is met)"
+    ]
+   },
+   "cautions": [
+    "Words: those of the themes before, and 同学, 中国人. No 和, no numbers, no 都.",
+    "们 on the noun is a wrong option only on a bare profession or role (学生们, 医生们, 老师们), never after 我 or 你 (我朋友们), never in an address.",
+    "The pronoun without 们: the sentence itself must show several people, best by two names called at the start and joined by 、 (安娜、王丽，你是学生吗？; a comma in the reading). It is plainest with 同学, which needs two (你是同学吗). 我是学生 and 他是医生 alone are right sentences.",
+    "Main slot, safe sets: a question to two people called by name, 你们是同学吗 / 你是同学吗 / 你们是同学们吗; a negative statement with 我们, 你们 or 他们, 他们不是医生 / 他们不医生 / 他们不是医生们. The pronoun without 们 and 不 without 是 do not meet. Never a missing 是 (他们医生 is «их врач», 他们中国人 is said).",
+    "Slot polite: the name of ONE person must stand after 是 (您是王老师吗？ 您是李医生吗？ 您是安娜吗？). 您是医生吗? does not show how many are asked, so 你们 is right there; 王老师，你们好！ is right too (to him and those with him). Never offer 你 as wrong.",
+    "About 16 to 18 exercises on the main slot, 6 to 8 on the slot polite. In a gap the options hold what differs: 安娜、王丽，___？ with 你们是学生吗 / 你是学生吗 / 你们是学生们吗.",
+    "他 and 她 are never opposed: they sound the same (tā) and the notes hold no such mistake. Write 她 of a woman, 她们 of women only, 他们 of a mixed group."
+   ]
+  },
+  {
+   "id": "zh-a0-greetings",
+   "level": "A0",
+   "order": 6,
+   "prerequisites": [],
+   "type": "set_phrases",
+   "title_ru": "Спасибо, извините, пожалуйста: 谢谢, 对不起, 请",
+   "title_en": "Thank you, sorry, please: 谢谢, 对不起, 请",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Русскому «пожалуйста» в китайском соответствуют разные слова. Приглашаешь или предлагаешь: 请 (qǐng) перед действием. Отвечаешь на «спасибо»: 不客气 (bú kèqi). На «извините» отвечают 没关系 (méi guānxi).",
+    "pattern": "谢谢 → 不客气 · 对不起 → 没关系 · 请 + действие",
+    "examples": [
+     "A: 谢谢！ B: *不客气*！ A: Xièxie! B: *Bú kèqi*! — Спасибо! Пожалуйста!",
+     "A: 对不起！ B: *没关系*！ A: Duìbuqǐ! B: *Méi guānxi*! — Извините! Ничего страшного!",
+     "*请*坐！ *Qǐng* zuò! — Садитесь, пожалуйста!"
+    ],
+    "trap": "На «спасибо» хочется ответить 请, ведь это тоже «пожалуйста». Но 请 только приглашает, а ответ на 谢谢: 不客气."
+   },
+   "notes": {
+    "tests": "Choosing the right reply in the first exchanges (不客气 to thanks, 没关系 to an apology) and putting 请 before the verb in an offer, never after it and never after 对不起.",
+    "mistakes": [
+     {
+      "tag": "zh-qing-as-reply",
+      "family": "literal",
+      "owner": "zh-a0-greetings",
+      "what_ru": "Отвечает на «спасибо» словом 请.",
+      "what_en": "Answers thanks with 请.",
+      "wrong": "A: 谢谢！再见！ B: 请！再见！",
+      "right": "A: 谢谢！再见！ B: 不客气！再见！",
+      "from_russian": "«Пожалуйста» — и просьба, и ответ на «спасибо»."
+     },
+     {
+      "tag": "zh-bukeqi-for-apology",
+      "family": "word-choice",
+      "owner": "zh-a0-greetings",
+      "what_ru": "Отвечает на извинение словом 不客气.",
+      "what_en": "Answers an apology with 不客气.",
+      "wrong": "A: 对不起！ B: 不客气！",
+      "right": "A: 对不起！ B: 没关系！",
+      "from_russian": "Словом «пожалуйста» отвечают на «спасибо», а иногда и на «извините». 不客气 годится только для первого."
+     },
+     {
+      "tag": "zh-henhao-as-reply",
+      "family": "literal",
+      "owner": "zh-a0-greetings",
+      "what_ru": "Отвечает на извинение или на «спасибо» словами 很好.",
+      "what_en": "Answers an apology or thanks with 很好.",
+      "wrong": "A: 对不起！ B: 很好！",
+      "right": "A: 对不起！ B: 没关系！",
+      "from_russian": "На «извините» по-русски часто отвечают «Всё хорошо»."
+     },
+     {
+      "tag": "zh-qing-last",
+      "family": "word-order",
+      "owner": "zh-a0-greetings",
+      "slot": "please",
+      "what_ru": "Ставит 请 после глагола, в конец приглашения.",
+      "what_en": "Puts 请 after the verb, at the end of the offer.",
+      "wrong": "对不起！坐请！",
+      "right": "对不起！请坐！",
+      "from_russian": "По-русски «пожалуйста» обычно стоит после глагола: «Садитесь, пожалуйста»."
+     },
+     {
+      "tag": "zh-qing-with-sorry",
+      "family": "literal",
+      "owner": "zh-a0-greetings",
+      "slot": "please",
+      "what_ru": "Добавляет 请 к извинению.",
+      "what_en": "Adds 请 to an apology.",
+      "wrong": "对不起请！请坐！",
+      "right": "对不起！请坐！",
+      "from_russian": "«Извините, пожалуйста» — привычная цельная фраза."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "请, please, in an offer",
+      "tag": "zh-qing-as-reply"
+     },
+     {
+      "form": "不客气, the reply to thanks",
+      "tag": "zh-bukeqi-for-apology"
+     }
+    ],
+    "both_fine": [
+     "To thanks: 不客气, 不用谢, 不谢, 没事, 没什么, 没关系, 哪里哪里 are all heard.",
+     "To an apology: 没关系, 没事, 没什么.",
+     "对不起 / 不好意思 (a light apology)",
+     "请坐！ / 您请坐！ / 请您坐！ / 坐，请坐！ / 坐，请！ / 坐！",
+     "这边请！ / 里边请！ / 您先请！ / 您请！ (请 last is right after a direction or a person)",
+     "你好 / 您好",
+     "对不起，请坐！ (请 of the next phrase right after an apology)",
+     "A: 谢谢！ B: 请！ when B is offering something at that moment, a seat, tea, the way through («Прошу!»)"
+    ]
+   },
+   "cautions": [
+    "Kinds of this type: pick_reply, pick_meaning, pick_word. Words of the frames, learnt whole: 你好, 您好, 再见, 谢谢, 不客气, 对不起, 没关系, 请坐, 请进, 请喝茶, 请问, and 很好 only as a wrong option with its meaning in the explanation. Nothing else beyond the themes before.",
+    "After 谢谢 the wrong options are 请 and 很好; after 对不起 they are 不客气 and 很好. Do not put 请 as a reply to 对不起: to someone who wants to pass it is right («проходите»). Never offer 没关系 after 谢谢.",
+    "The remark is 谢谢 or 对不起, alone or with a name, a greeting or a goodbye: not thanks for a compliment, not an apology for giving trouble, not one in which 很好 could judge something. With 请 as a wrong option the thanks must be for something already done, best beside a goodbye (谢谢！再见！), never an answer to an offer: a host may say 请！ then.",
+    "请 last is a wrong option only after 坐, 进, 喝茶, 喝咖啡 (坐请, 进请, 喝茶请), never after a place or a person.",
+    "Slot please: both mistakes stand in one reply that apologises and offers: 对不起！请坐！ / 对不起！坐请！ / 对不起请！请坐！ (also 请进, 请喝茶), in one gap or as a whole reply. Write 对不起请 with a stop after 请, or it reads as 请 of the next phrase. Not in a question (对不起，您是王老师吗？): 请 at its end is no mistake of these notes. Five to seven exercises.",
+    "Vary the situations (a patient and a doctor, a guest, a chat, a match, a first day at work), not the phrases.",
+    "No sentence and no right answer may repeat another of the theme word for word: 谢谢！, 对不起！, 不客气！ and 没关系！ alone can each be a whole text only once. Add a name, a greeting, a goodbye or an offer (不客气，安娜！ / 没关系，王老师！ / 没关系，请坐！).",
+    "In pick_meaning a wrong option is the meaning of the wrong phrase: 没关系！ is «Ничего страшного!», not «Пожалуйста!» (不客气) and not «Очень хорошо!» (很好)."
+   ]
+  },
+  {
+   "id": "zh-a0-hen",
+   "level": "A0",
+   "order": 7,
+   "prerequisites": [
+    "zh-a0-shi"
+   ],
+   "type": "grammar",
+   "title_ru": "很: я занят, она красивая",
+   "title_en": "很: I am busy, she is pretty",
+   "risk": "high",
+   "rule_card": {
+    "summary": "«Я занят», «она красивая»: здесь 是 не нужно. В простом утверждении перед таким словом ставят 很 (hěn). Обычно оно почти не значит «очень», просто без него фраза звучит незаконченной.",
+    "pattern": "кто / что + 很 + какой",
+    "examples": [
+     "我*很*忙。 Wǒ *hěn* máng. — Я занят.",
+     "她*很*漂亮。 Tā *hěn* piàoliang. — Она красивая.",
+     "A: 你好吗？ B: 我*很*好。 A: Nǐ hǎo ma? B: Wǒ *hěn* hǎo. — Как дела? Хорошо."
+    ],
+    "trap": "После 我是学生 хочется и здесь поставить 是: 我是好. Но 是 связывает существительные, а перед «какой» в простом ответе стоит 很: 我很好."
+   },
+   "notes": {
+    "tests": "Using an adjective as the predicate in a plain statement: 很 before the adjective, not 是, not after it, and not left out in a set phrase such as 认识你很高兴.",
+    "mistakes": [
+     {
+      "tag": "zh-shi-before-adjective",
+      "family": "be",
+      "owner": "zh-a0-hen",
+      "what_ru": "Ставит 是 перед прилагательным вместо 很.",
+      "what_en": "Puts 是 before an adjective instead of 很.",
+      "wrong": "A: 你好吗？ B: 我是好。",
+      "right": "A: 你好吗？ B: 我很好。",
+      "from_russian": "В «Я студент» и в «Я занят» по-русски одинаково нет глагола. В первой фразе по-китайски нужно 是, и его переносят во вторую."
+     },
+     {
+      "tag": "zh-hen-last",
+      "family": "word-order",
+      "owner": "zh-a0-hen",
+      "what_ru": "Ставит 很 после прилагательного.",
+      "what_en": "Puts 很 after the adjective.",
+      "wrong": "A: 你好吗？ B: 我好很。",
+      "right": "A: 你好吗？ B: 我很好。",
+      "from_russian": "Русское «очень» может стоять и после: «Я занят очень»."
+     },
+     {
+      "tag": "zh-hen-omitted",
+      "family": "particles",
+      "owner": "zh-a0-hen",
+      "what_ru": "Пропускает 很 в простом утверждении.",
+      "what_en": "Leaves out 很 in a plain statement.",
+      "wrong": "认识你高兴！",
+      "right": "认识你很高兴！",
+      "from_russian": "В «Рад познакомиться» нет слова на месте 很, а само 很 понимают как «очень»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "是, which joins nouns",
+      "tag": "zh-shi-before-adjective"
+     }
+    ],
+    "both_fine": [
+     "今天冷，昨天不冷。 / 我好，你呢？ / 我忙。 as a reply (the bare adjective is right in a contrast, a reply, a question)",
+     "我真忙。 / 我非常忙。 / 我太忙了。",
+     "我是很忙。 (right when it insists)",
+     "我是忙，但是… (right when it concedes)",
+     "很高兴认识你！ / 认识你很高兴！ / 高兴认识你！",
+     "好得很。 / 高兴得很。 (很 last is right after 得)",
+     "她很漂亮。 / 她漂亮。 (the second only sounds unfinished or contrastive)"
+    ]
+   },
+   "cautions": [
+    "Words: those of the themes before, and 好, 忙, 高兴, 漂亮, 冷, 热, 大, 小, 累, 贵, 今天. 认识你 is a chunk here (认识 — быть знакомым, познакомиться). No 也, 都, 太, 不 with an adjective.",
+    "The missing 很 is a wrong option ONLY in the greeting on meeting: 认识你高兴, 认识您高兴, 认识你们高兴. Everywhere else a bare adjective can be defended. Three exercises, no more, always with 很 last: 认识你很高兴 / 认识你高兴 / 认识你高兴很. Not with 是 there (认识你是… can go on as «познакомиться с тобой — это…») and never written with a comma (认识你，高兴！ is said).",
+    "是 before an adjective is right whenever there is something to insist on or to concede, so what stands before it must leave nothing: the question 你好吗 (also 你妈妈好吗, 他们好吗), a greeting (王老师，您好！今天很热。), an introduction (这是我朋友安娜。她很漂亮。) or thanks (谢谢！茶很好。). Never in a lone sentence with nothing before it, never as an answer to any other yes/no question (你忙吗？ 我是忙。 concedes «да, занят» and is right), never after a doubt or a remark about the same thing. Never offer 是很.",
+    "很 last is wrong with every adjective and is the safe option of the theme; write it with no 得.",
+    "Safe set for most exercises: 很忙 / 是忙 / 忙很 in one gap after the subject, with one of those openings before it. Vary the subject, the adjective and the opening, since the options keep one shape."
+   ]
+  },
+  {
+   "id": "zh-a0-verb-object",
+   "level": "A0",
+   "order": 8,
+   "prerequisites": [
+    "zh-a0-shi"
+   ],
+   "type": "grammar",
+   "title_ru": "Кто, делает, что: 我喝茶",
+   "title_en": "Who, does, what: 我喝茶",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Обычный порядок слов: кто, что делает, что или кого. Глагол не меняется: 喝 (hē) — это и «пью», и «пьёт». «Читать» — 看书 (kàn shū, «смотреть книгу»), «есть» — 吃饭 (chī fàn, «есть еду»).",
+    "pattern": "кто + действие + что / кого",
+    "examples": [
+     "我*喝茶*。 Wǒ *hē chá*. — Я пью чай.",
+     "他*学习汉语*。 Tā *xuéxí Hànyǔ*. — Он учит китайский.",
+     "你们*看书*吗？ Nǐmen *kàn shū* ma? — Вы читаете?"
+    ],
+    "trap": "«Я тебя люблю»: по-русски «тебя» стоит перед глаголом, отсюда ошибка 我你爱. По-китайски сначала действие, потом «тебя»: 我爱你 (Wǒ ài nǐ)."
+   },
+   "notes": {
+    "tests": "Building a plain sentence or a 吗 question in the order subject, verb, object, with the verb unchanged and no 是 before it.",
+    "mistakes": [
+     {
+      "tag": "zh-object-before-verb",
+      "family": "word-order",
+      "owner": "zh-a0-verb-object",
+      "what_ru": "Ставит дополнение между подлежащим и глаголом.",
+      "what_en": "Puts the object between the subject and the verb.",
+      "wrong": "我你爱。",
+      "right": "我爱你。",
+      "from_russian": "Русское местоимение обычно стоит перед глаголом: «Я тебя люблю»."
+     },
+     {
+      "tag": "zh-verb-first",
+      "family": "word-order",
+      "owner": "zh-a0-verb-object",
+      "what_ru": "Ставит глагол перед тем, кто действует.",
+      "what_en": "Puts the verb before the person who acts.",
+      "wrong": "学习他汉语。",
+      "right": "他学习汉语。",
+      "from_russian": "По-русски глагол может открывать фразу: «Учит он китайский»."
+     },
+     {
+      "tag": "zh-shi-before-verb",
+      "family": "be",
+      "owner": "zh-a0-verb-object",
+      "what_ru": "Добавляет 是 перед другим глаголом.",
+      "what_en": "Adds 是 before another verb.",
+      "wrong": "你好！我是学习汉语。",
+      "right": "你好！我学习汉语。",
+      "from_russian": null
+     },
+     {
+      "tag": "zh-ma-after-verb",
+      "family": "particles",
+      "owner": "zh-a0-ma",
+      "slot": "question",
+      "what_ru": "Ставит 吗 сразу после глагола, а не в конце.",
+      "what_en": "Puts 吗 right after the verb and not at the end.",
+      "wrong": "你喝吗茶？",
+      "right": "你喝茶吗？",
+      "from_russian": "Частица «ли» стоит внутри вопроса: «Пьёшь ли ты чай?»"
+     },
+     {
+      "tag": "zh-ma-first",
+      "family": "particles",
+      "owner": "zh-a0-ma",
+      "slot": "question",
+      "what_ru": "Начинает вопрос с 吗.",
+      "what_en": "Opens the question with 吗.",
+      "wrong": "吗你喝茶？",
+      "right": "你喝茶吗？",
+      "from_russian": "«Разве» и «неужели» обычно открывают вопрос: «Разве ты пьёшь чай?»"
+     }
+    ],
+    "contrast": [
+     {
+      "form": "是 before a verb",
+      "tag": "zh-shi-before-verb"
+     }
+    ],
+    "both_fine": [
+     "茶我喝。 (the object at the very front as a topic is right)",
+     "她我认识。 / 我你爱。 («её я знаю», «меня ты любишь»: a person in front as a topic, with another meaning)",
+     "我茶喝，咖啡不喝。 (between subject and verb in a contrast)",
+     "我是喝茶的。 / 我是学习汉语的。 (是…的)",
+     "我是爱你！ (insisting)",
+     "安娜看。 («Анна смотрит»: a verb with no object is a right sentence)",
+     "学习汉语 / 学汉语",
+     "喝茶。 (the subject dropped in a reply)"
+    ]
+   },
+   "cautions": [
+    "Words: those of the themes before, and 喝, 吃, 看, 学习, 爱, 认识, 买, 玩, 吃饭, 看书, 汉语, 水, 米饭, 游戏 (gloss it), 电影. No time, no place, no 不 before a verb, no 想, 喜欢, 去.",
+    "The object between subject and verb: a wrong option only when the object is a PERSON (我你爱) and only in pick_sentence, where the Russian cue says who does it to whom: 我安娜认识 and 她我认识 are right sentences with another meaning («меня Анна знает», «её я знаю»). Safest with 我 + 你.",
+    "The verb first: never with 我, 你 or 他 straight before a thing one can own (喝我茶 is «пить мой чай», 看他书 «читать его книгу»). Safe with 学习 + 汉语 and with a person after the verb (认识我安娜). Never put the object first as well.",
+    "是 before a verb: only in a first plain statement about oneself or another person, straight after a greeting or an introduction (你好！我是学习汉语。 / 这是安娜。她是学习汉语。), and with nothing after it that could be 的. Never in a lone sentence, never as an answer to a question or a doubt, never when ordering food or drink, never with 爱.",
+    "Safe sets: after a greeting or an introduction, verb first with 是 (他学习汉语 / 学习他汉语 / 他是学习汉语); in pick_sentence, object in the middle with verb first (我爱你 / 我你爱 / 爱我你); in a question 你喝茶吗 / 你喝吗茶 / 吗你喝茶. The object in the middle and 是 do not meet.",
+    "看 and 吃 without 书 and 饭 are never a wrong option: the chunks are taught by the card and stand in right sentences only."
+   ]
+  },
+  {
+   "id": "zh-a0-bu",
+   "level": "A0",
+   "order": 9,
+   "prerequisites": [
+    "zh-a0-bu-shi",
+    "zh-a0-hen",
+    "zh-a0-verb-object"
+   ],
+   "type": "grammar",
+   "title_ru": "不: я не занят, я не пью кофе",
+   "title_en": "不: I am not busy, I don't drink coffee",
+   "risk": "high",
+   "rule_card": {
+    "summary": "«Не» перед действием или перед «какой» — одно 不, без 是: 不喝 «не пью», 不忙 «не занят». 很 при этом обычно уходит. Перед четвёртым тоном 不 читается bú: bú rènshi.",
+    "pattern": "кто + 不 + действие / какой",
+    "examples": [
+     "我*不*忙。 Wǒ *bù* máng. — Я не занят.",
+     "我*不*喝咖啡。 Wǒ *bù* hē kāfēi. — Я не пью кофе.",
+     "我*不*认识他。 Wǒ *bú* rènshi tā. — Я его не знаю."
+    ],
+    "trap": "После 我不是学生 «не» кажется равным 不是, и на вопрос «ты пьёшь кофе?» отвечают 我不是喝咖啡. 不是 нужно перед существительным, а перед действием только 不."
+   },
+   "notes": {
+    "tests": "Making a sentence with a verb or an adjective negative with 不 straight before it, for what is not so or is not done as a rule: not 不是, not 没, not after the verb.",
+    "mistakes": [
+     {
+      "tag": "zh-bushi-for-bu",
+      "family": "negation",
+      "owner": "zh-a0-bu",
+      "what_ru": "Ставит 不是 перед глаголом или прилагательным вместо 不.",
+      "what_en": "Uses 不是 before a verb or an adjective instead of 不.",
+      "wrong": "A: 你喝咖啡吗？ B: 我不是喝咖啡。",
+      "right": "A: 你喝咖啡吗？ B: 我不喝咖啡。",
+      "from_russian": "По-русски «не» одно на все случаи: «не студент», «не пью», «не занят». Первым выучили 不是, его и ставят везде."
+     },
+     {
+      "tag": "zh-bu-after-verb",
+      "family": "word-order",
+      "owner": "zh-a0-bu",
+      "what_ru": "Ставит 不 после глагола.",
+      "what_en": "Puts 不 after the verb.",
+      "wrong": "A: 你认识他吗？ B: 我认识不他。",
+      "right": "A: 你认识他吗？ B: 我不认识他。",
+      "from_russian": "Русское «не» может стоять и после глагола, перед словом, которое отрицают: «Я знаю не его»."
+     },
+     {
+      "tag": "zh-mei-for-bu",
+      "family": "negation",
+      "owner": "zh-a0-bu",
+      "what_ru": "Ставит 没 там, где речь о том, что есть вообще: не знаю, не люблю.",
+      "what_en": "Uses 没 for what is so in general: not knowing, not loving.",
+      "wrong": "A: 你认识他吗？ B: 我没认识他。",
+      "right": "A: 你认识他吗？ B: 我不认识他。",
+      "from_russian": "В русском одно «не» и для «не знаю», и для «не узнал», а в китайском это 不 и 没."
+     },
+     {
+      "tag": "zh-mei-before-adjective",
+      "family": "negation",
+      "owner": "zh-a0-bu",
+      "what_ru": "Ставит 没 перед прилагательным.",
+      "what_en": "Uses 没 before an adjective.",
+      "wrong": "A: 学校远吗？ B: 学校没远。",
+      "right": "A: 学校远吗？ B: 学校不远。",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "不是, the negative before a noun",
+      "tag": "zh-bushi-for-bu"
+     },
+     {
+      "form": "没, the negative of what did not happen",
+      "tag": "zh-mei-for-bu"
+     }
+    ],
+    "both_fine": [
+     "我没喝咖啡。 («я не пил кофе»: a right sentence)",
+     "我不是忙，是累。 / 我不是不喝咖啡… (不是 is right when it corrects someone)",
+     "我不忙。 / 我不很忙。 / 我不太忙。 / 我没很忙。 (the last in Taiwan and the south: never offer 没很)",
+     "我是不喝咖啡。 (insisting)",
+     "不，我不喝。 / 我不喝。 / 不喝。 (short answers)",
+     "那时候我还没认识他。 (没 with 认识 is right with «ещё не»)",
+     "咖啡我不喝。 (the object in front as a topic)",
+     "学校没多远。 («школа не так уж далеко»)"
+    ]
+   },
+   "cautions": [
+    "Words: those of the themes before, and 远, 难, 知道 (each glossed as the one new word of its sentence). No 也, 都, 太, 了, 还, and no time word that makes a past.",
+    "没 before a verb is a wrong option only with 认识 and 知道, in an answer to a question about now. Never with 喝, 吃, 看, 学习, 买 (我没喝咖啡 is «я не пил») and not with 爱 (我没爱他 can be «я его не любил»). Three to five exercises.",
+    "没 before an adjective only with a quality that does not change: 远 of a place (学校没远, 医院没远) and 难 of a language (汉语没难). Never with 大, 小, 贵 (没小, 没贵 can be «не уменьшился», «не подорожало»), with 忙, 冷, 热, 累 (borderline right) or 好 (没好 is «ещё не выздоровел»). So 忙, 冷 and the like have only one wrong option (不是) and cannot be what a gap tests: they stand in the rest of a sentence.",
+    "不是 before a verb or an adjective only in a plain answer to a 吗 question, never after someone's wrong guess or remark, and with nothing after it that corrects (我不是喝咖啡，是喝茶 is right).",
+    "不 after the word only with a verb that has an object after it (认识不他, 喝不咖啡). Never after an adjective or at the end of the sentence (学校远不？ is a real question).",
+    "Safe sets: 我不认识他 / 我不是认识他 / 我认识不他 / 我没认识他 (any two); 我不喝咖啡 / 我不是喝咖啡 / 我喝不咖啡; 学校不远 / 学校不是远 / 学校没远. The two mistakes with 没 never meet in one exercise.",
+    "Write the reading as spoken: bù hē, bù máng, bù yuǎn, but bú rènshi, bú ài, bú guì, bú dà, and bù nán, bù xiǎo."
+   ]
+  },
+  {
+   "id": "zh-a0-shenme-shei",
+   "level": "A0",
+   "order": 10,
+   "prerequisites": [
+    "zh-a0-ma",
+    "zh-a0-verb-object",
+    "zh-a0-zhe-na"
+   ],
+   "type": "grammar",
+   "title_ru": "什么 и 谁: вопросительное слово на своём месте",
+   "title_en": "什么 and 谁: the question word stays in its place",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "什么 (shénme) «что, какой» и 谁 (shéi) «кто» стоят там же, где стоял бы ответ: 你喝茶 → 你喝什么？ В начало их не переносят, и 吗 в таком вопросе не нужно.",
+    "pattern": "你喝茶。 → 你喝什么？",
+    "examples": [
+     "你喝*什么*？ Nǐ hē *shénme*? — Что ты пьёшь?",
+     "他是*谁*？ Tā shì *shéi*? — Кто он?",
+     "你看*什么*书？ Nǐ kàn *shénme* shū? — Какую книгу ты читаешь?"
+    ],
+    "trap": "По-русски вопрос начинается со «что»: «Что ты пьёшь?» Отсюда ошибка 什么你喝. Правильно: 你喝什么？"
+   },
+   "notes": {
+    "tests": "Asking with 什么 and 谁 in the place where the answer would stand, 什么 before its noun, with no 吗, and 什么, not 谁, for an animal.",
+    "mistakes": [
+     {
+      "tag": "zh-q-word-first",
+      "family": "word-order",
+      "owner": "zh-a0-shenme-shei",
+      "what_ru": "Переносит вопросительное слово в начало.",
+      "what_en": "Moves the question word to the front.",
+      "wrong": "什么你喝？",
+      "right": "你喝什么？",
+      "from_russian": "Русский вопрос начинается с вопросительного слова: «Что ты пьёшь?»"
+     },
+     {
+      "tag": "zh-object-before-verb",
+      "family": "word-order",
+      "owner": "zh-a0-verb-object",
+      "what_ru": "Ставит 什么 между подлежащим и глаголом.",
+      "what_en": "Puts 什么 between the subject and the verb.",
+      "wrong": "你什么喝？",
+      "right": "你喝什么？",
+      "from_russian": "В разговоре спрашивают и так: «Ты что пьёшь?», «Ты какую книгу читаешь?»"
+     },
+     {
+      "tag": "zh-shenme-after-noun",
+      "family": "word-order",
+      "owner": "zh-a0-shenme-shei",
+      "what_ru": "Ставит 什么 («какой») после существительного.",
+      "what_en": "Puts 什么 (what kind of) after its noun.",
+      "wrong": "你看书什么？",
+      "right": "你看什么书？",
+      "from_russian": "В русской речи слово «какой» может стоять после: «Книгу какую читаешь?»"
+     },
+     {
+      "tag": "zh-ma-with-q-word",
+      "family": "particles",
+      "owner": "zh-a0-shenme-shei",
+      "slot": "what-is-it",
+      "what_ru": "Добавляет 吗 к вопросу, где уже есть вопросительное слово.",
+      "what_en": "Adds 吗 to a question that already has a question word.",
+      "wrong": "A: 这是什么吗？ B: 这是猫。",
+      "right": "A: 这是什么？ B: 这是猫。",
+      "from_russian": null
+     },
+     {
+      "tag": "zh-shei-for-shenme",
+      "family": "word-choice",
+      "owner": "zh-a0-shenme-shei",
+      "slot": "what-is-it",
+      "what_ru": "Спрашивает о животном 谁 («кто») вместо 什么.",
+      "what_en": "Asks 谁 (who) about an animal instead of 什么.",
+      "wrong": "A: 这是谁？ B: 这是猫。",
+      "right": "A: 这是什么？ B: 这是猫。",
+      "from_russian": "По-русски о животных спрашивают «кто»: «Кто это? Это кошка»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "吗, for a yes/no question",
+      "tag": "zh-ma-with-q-word"
+     },
+     {
+      "form": "谁, who",
+      "tag": "zh-shei-for-shenme"
+     }
+    ],
+    "both_fine": [
+     "谁喝茶？ (the question word as the subject stands first)",
+     "谁是王老师？ / 王老师是谁？",
+     "你谁？ / 他谁？ / 这谁？ / 这什么？ (是 dropped in casual speech): never offer the missing 是 here",
+     "谁呀这是？ / 什么呀这是？ / 谁呀他是？ (casual speech puts 这是 or 他是 last)",
+     "你喝什么？ / 你喝什么呢？ / 你喝点儿什么？",
+     "你喝什么吗？ («ты что-нибудь пьёшь?»: right)",
+     "什么书你看？ (a topic in front, heard)",
+     "这是谁？ of a pet known by name, or said to a small child",
+     "你知道这是什么吗？ / 你知道他是谁吗？ («ты знаешь, что это?»: 吗 belongs to 你知道)",
+     "你谁认识？ («тебя кто знает?»: right with another meaning)"
+    ]
+   },
+   "cautions": [
+    "Words: those of the themes before. 什么 and 谁 only as the object or before a noun (什么书, 什么茶, 什么电影); as the subject only in a right sentence. 谁 is always read shéi here (shuí is equal and never an option).",
+    "The extra 吗 is a wrong option only after 是 (这是什么吗, 他是谁吗, 王老师是谁吗), never after another verb (你喝什么吗? is right with another meaning), never with 什么 + noun and never after 你知道.",
+    "The question word first: only a bare 什么 or 谁 before 你, 他, 她 or a name + a verb other than 是 (什么你喝, 谁你认识). Never 什么 + noun first (什么书你看), never before 这是, 那是 or 他是 (谁呀他是？ is said), never 谁是 + a name.",
+    "什么 between subject and verb: 你什么喝, 你什么书看. Never with 都 or 也 after it. 谁 there only in pick_sentence, where the Russian cue fixes who knows whom.",
+    "谁 for an animal: the answer names the kind of animal (这是猫, 这是狗), the animal is unknown, and no child or picture book is in the scene.",
+    "Safe sets, in a gap or a whole sentence: 你喝什么 / 什么你喝 / 你什么喝; 你看什么书 / 你看书什么 / 你什么书看; 这是什么 / 这是谁 / 这是什么吗 before the answer 这是猫. Only in pick_sentence: 你认识谁 / 谁你认识 / 你谁认识; 他是谁 / 他是谁吗 / 他谁是. The question word first and 什么 after its noun do not meet in one exercise."
+   ]
+  },
+  {
+   "id": "zh-a0-jiao-xing",
+   "level": "A0",
+   "order": 11,
+   "prerequisites": [
+    "zh-a0-shenme-shei"
+   ],
+   "type": "usage",
+   "title_ru": "叫 и 姓: меня зовут Анна, моя фамилия Ван",
+   "title_en": "叫 and 姓: my name is Anna, my surname is Wang",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "叫 (jiào) — «звать, зовут», после него идёт имя или имя с фамилией. 姓 (xìng) — «носить фамилию», после него только фамилия. «Учитель» и «господин» стоят после фамилии: 王老师.",
+    "pattern": "我叫 + имя · 我姓 + фамилия",
+    "examples": [
+     "我*叫*安娜。 Wǒ *jiào* Ānnà. — Меня зовут Анна.",
+     "你*叫什么名字*？ Nǐ *jiào shénme míngzi*? — Как тебя зовут?",
+     "他*姓*王，他是*王老师*。 Tā *xìng* Wáng, tā shì *Wáng lǎoshī*. — Его фамилия Ван, он учитель Ван."
+    ],
+    "trap": "«Как тебя зовут?» хочется спросить через «как»: 你怎么叫？ По-китайски спрашивают «какое имя»: 你叫什么名字？"
+   },
+   "notes": {
+    "tests": "Saying and asking a person's name with 叫, giving a surname with 姓, and putting a title such as 老师 or 先生 after the surname.",
+    "mistakes": [
+     {
+      "tag": "zh-shi-before-jiao",
+      "family": "be",
+      "owner": "zh-a0-jiao-xing",
+      "slot": "main",
+      "what_ru": "Добавляет 是 перед 叫.",
+      "what_en": "Adds 是 before 叫.",
+      "wrong": "你好！我是叫安娜。",
+      "right": "你好！我叫安娜。",
+      "from_russian": null
+     },
+     {
+      "tag": "zh-xing-first-name",
+      "family": "word-choice",
+      "owner": "zh-a0-jiao-xing",
+      "slot": "main",
+      "what_ru": "Ставит 姓 перед именем, а не перед фамилией.",
+      "what_en": "Uses 姓 with a first name.",
+      "wrong": "你好！我姓安娜。",
+      "right": "你好！我叫安娜。",
+      "from_russian": null
+     },
+     {
+      "tag": "zh-zenme-jiao",
+      "family": "literal",
+      "owner": "zh-a0-jiao-xing",
+      "slot": "ask",
+      "what_ru": "Спрашивает имя словом «как»: 怎么.",
+      "what_en": "Asks for a name with 怎么 (how).",
+      "wrong": "你怎么叫？",
+      "right": "你叫什么名字？",
+      "from_russian": "По-русски имя спрашивают словом «как»: «Как тебя зовут?»"
+     },
+     {
+      "tag": "zh-q-word-first",
+      "family": "word-order",
+      "owner": "zh-a0-shenme-shei",
+      "slot": "ask",
+      "what_ru": "Выносит вопросительные слова в начало вопроса.",
+      "what_en": "Moves the question words to the front of the question.",
+      "wrong": "什么名字你叫？",
+      "right": "你叫什么名字？",
+      "from_russian": "Русский вопрос начинается с вопросительного слова: «Как тебя зовут?», «Какая у тебя фамилия?»"
+     },
+     {
+      "tag": "zh-title-first",
+      "family": "word-order",
+      "owner": "zh-a0-jiao-xing",
+      "slot": "title",
+      "what_ru": "Ставит «учитель» или «господин» перед фамилией.",
+      "what_en": "Puts the title before the surname.",
+      "wrong": "他是老师王。",
+      "right": "他是王老师。",
+      "from_russian": "По-русски сначала идёт «учитель» или «господин», потом фамилия: «учитель Ван», «господин Ван»."
+     },
+     {
+      "tag": "zh-shi-omitted",
+      "family": "be",
+      "owner": "zh-a0-shi",
+      "slot": "title",
+      "what_ru": "Пропускает 是 между «он» и тем, кто он.",
+      "what_en": "Leaves out 是 between the person and who the person is.",
+      "wrong": "他王老师。",
+      "right": "他是王老师。",
+      "from_russian": "В русском «Он учитель Ван» нет глагола."
+     },
+     {
+      "tag": "zh-jiao-for-xing",
+      "family": "word-choice",
+      "owner": "zh-a0-jiao-xing",
+      "slot": "surname",
+      "what_ru": "Ставит 叫 перед одной фамилией, где нужно 姓.",
+      "what_en": "Uses 叫 with a surname alone, where 姓 is needed.",
+      "wrong": "他叫王，叫王明。",
+      "right": "他姓王，叫王明。",
+      "from_russian": null
+     },
+     {
+      "tag": "zh-xing-as-noun",
+      "family": "literal",
+      "owner": "zh-a0-jiao-xing",
+      "slot": "surname",
+      "what_ru": "Принимает 姓 за существительное «фамилия» и говорит «его фамилия Ван» слово в слово: 他的姓.",
+      "what_en": "Takes 姓 for the noun \"surname\" and says \"his surname Wang\" word for word, with 他的 before 姓.",
+      "wrong": "他的姓王，叫王明。",
+      "right": "他姓王，叫王明。",
+      "from_russian": "«Его фамилия Ван»: «фамилия» по-русски существительное, перед ним стоит «его», а глагола нет."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "姓 with a first name",
+      "tag": "zh-xing-first-name"
+     },
+     {
+      "form": "叫 with a surname alone",
+      "tag": "zh-jiao-for-xing"
+     },
+     {
+      "form": "a question with 怎么",
+      "tag": "zh-zenme-jiao"
+     }
+    ],
+    "both_fine": [
+     "你叫什么？ / 你叫什么名字？ / 你姓什么？",
+     "您贵姓？, 您怎么称呼？ and 怎么叫你？ / 我怎么叫你？ (how should I call you?)",
+     "我是安娜。 / 我叫安娜。 / 我的名字叫安娜。 / 我的名字是安娜。",
+     "叫我安娜。 (call me Anna) is a right sentence",
+     "我叫王明。 (a full name after 叫) / 我姓王，叫王明。",
+     "他的姓是王。 (with 是 after the noun 姓)"
+    ]
+   },
+   "cautions": [
+    "是 before 叫 or 姓 is right when the speaker insists (我是叫安娜，不叫…): offer it only in a first introduction, with nothing before it to argue with.",
+    "Never offer 叫我安娜 as wrong in any exercise: it means «зови меня Анна».",
+    "zh-zenme-jiao only about a person's name: 这个怎么叫？ about a thing is said. 怎么 is taught later: gloss it in the explanation.",
+    "zh-jiao-for-xing only with a one-syllable Chinese surname, and only where the sentence itself shows that it is a surname (王 followed by the full name, or by 他是王老师). Never with a foreign surname: 他叫 before one is right.",
+    "zh-shi-omitted only with surname and title after 他 or 她 (他王老师), in a lone sentence, not in a contrast (他王老师，我李老师). Do not offer 我安娜: people introduce themselves so in clipped speech.",
+    "zh-xing-as-noun only with 他的, 她的 or 我的 straight before 姓 and the surname straight after it; never with 是 (他的姓是王 is right). 的 comes in the next theme: gloss 他的 as «его» in the explanation.",
+    "zh-q-word-first puts only 什么 or 什么名字 before 你. Never offer 叫什么名字你？ or 姓什么你？: speech adds the subject at the end like that.",
+    "zh-xing-first-name only with a name that is plainly no surname (安娜, 马克) or with a full name (我姓王明)."
+   ]
+  },
+  {
+   "id": "zh-a0-de-possessive",
+   "level": "A0",
+   "order": 12,
+   "prerequisites": [
+    "zh-a0-zhe-na",
+    "zh-a0-shenme-shei"
+   ],
+   "type": "grammar",
+   "title_ru": "的: моя книга, телефон Анны",
+   "title_en": "的: my book, Anna's phone",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Чья вещь, показывает 的 (de): сначала хозяин, потом 的, потом вещь. «Чей?» — 谁的. С близкими людьми 的 часто опускают: 我妈妈 — «моя мама».",
+    "pattern": "хозяин + 的 + вещь",
+    "examples": [
+     "这是*我的*书。 Zhè shì *wǒ de* shū. — Это моя книга.",
+     "*安娜的*手机很新。 *Ānnà de* shǒujī hěn xīn. — Телефон Анны новый.",
+     "他是*谁的*老师？ Tā shì *shéi de* lǎoshī? — Чей он учитель?"
+    ],
+    "trap": "В «книга Анны» хозяин стоит вторым, и получается 这是书的安娜. По-китайски наоборот, хозяин первый: 这是安娜的书."
+   },
+   "notes": {
+    "tests": "Saying whose something is: the owner first, then 的, then the thing, also in the question with 谁的.",
+    "mistakes": [
+     {
+      "tag": "zh-de-omitted",
+      "family": "particles",
+      "owner": "zh-a0-de-possessive",
+      "what_ru": "Пропускает 的 между именем хозяина и вещью.",
+      "what_en": "Leaves out 的 between a named owner and a thing.",
+      "wrong": "这是安娜书。",
+      "right": "这是安娜的书。",
+      "from_russian": "В «книга Анны» между двумя словами ничего не стоит, меняется только окончание."
+     },
+     {
+      "tag": "zh-owner-last",
+      "family": "word-order",
+      "owner": "zh-a0-de-possessive",
+      "what_ru": "Ставит хозяина с 的 после вещи.",
+      "what_en": "Puts the owner with 的 after the thing.",
+      "wrong": "这是书安娜的。",
+      "right": "这是安娜的书。",
+      "from_russian": "По-русски хозяин идёт после вещи: «книга Анны»."
+     },
+     {
+      "tag": "zh-de-reversed",
+      "family": "word-order",
+      "owner": "zh-a0-de-possessive",
+      "what_ru": "Ставит вещь первой и присоединяет к ней хозяина через 的.",
+      "what_en": "Puts the thing first and joins the owner to it with 的.",
+      "wrong": "这是书的安娜。",
+      "right": "这是安娜的书。",
+      "from_russian": "Сохраняется порядок слов «книга Анны», а между словами вставляется 的."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "a name right before the thing, with no 的",
+      "tag": "zh-de-omitted"
+     },
+     {
+      "form": "the thing first, then 的 and the owner",
+      "tag": "zh-de-reversed"
+     }
+    ],
+    "both_fine": [
+     "我妈妈 / 我的妈妈, 我朋友 / 我的朋友, 我们学校 / 我们的学校",
+     "这是我手机。 (的 dropped after a pronoun before a thing, casual speech)",
+     "这书是安娜的。 / 这是安娜的。 / 这书谁的？",
+     "这是谁的书？ / 这是谁的？",
+     "安娜手机很新。 / 他手机很新。 (the owner as the topic, then thing + adjective, in speech)",
+     "安娜老师 (teacher Anna), 安娜妈妈, 安娜家"
+    ]
+   },
+   "cautions": [
+    "Offer the missing 的 only after a name or a noun, never after a pronoun or 谁, and only where the thing closes the phrase after 这是, 那是 or a verb (这是安娜书, 我看安娜书). Never before an adjective: 安娜手机很新 is right in speech, «у Анны телефон новый».",
+    "The thing after a missing 的 is a one-syllable word (书, 猫, 车, 药). Not 手机 or 电脑, which pass in quick speech; not 茶, which reads as a brand; never a person or a home (安娜老师 is «учительница Анна», 安娜妈妈 and 安娜家 are right).",
+    "When the owner is a pronoun or 谁, or the thing has two syllables, the two wrong options are zh-owner-last and zh-de-reversed (这是手机我的, 这是手机的我).",
+    "zh-owner-last and zh-de-reversed only with a person as the owner and a THING owned. With two people they give right sentences of another meaning: 老师的朋友 and 朋友的老师; 这是朋友安娜的 is «это подруги Анны»; 他是老师的谁？ is «кем он приходится учителю?».",
+    "zh-owner-last only after 这是, 那是 or a verb, with no comma (这是书安娜的吗？). Never at the head of a sentence: 书，安娜的很新 is right («что до книг, у Анны новая»)."
+   ]
+  },
+  {
+   "id": "zh-a0-country",
+   "level": "A0",
+   "order": 13,
+   "prerequisites": [
+    "zh-a0-shenme-shei",
+    "zh-a0-de-possessive"
+   ],
+   "type": "usage",
+   "title_ru": "俄罗斯人, 俄语: русский человек и русский язык",
+   "title_en": "俄罗斯人, 俄语: a Russian and the Russian language",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Человек — это страна + 人 (rén): 俄罗斯人. Язык — отдельное слово на 语 (yǔ): 俄语 — русский, 汉语 — китайский, 英语 — английский. По-русски «русский» — и человек, и язык, а здесь это разные слова.",
+    "pattern": "страна + 人 · 俄语, 汉语, 英语",
+    "examples": [
+     "我是*俄罗斯人*。 Wǒ shì *Éluósī rén*. — Я русский.",
+     "你是*哪国人*？ Nǐ shì *nǎ guó rén*? — Ты из какой страны?",
+     "安娜的*汉语*很好。 Ānnà de *Hànyǔ* hěn hǎo. — У Анны хороший китайский."
+    ],
+    "trap": "Нельзя сказать 我是俄罗斯: выйдет «я Россия». Для человека добавь 人: 我是俄罗斯人."
+   },
+   "notes": {
+    "tests": "Naming a person by country with 人, naming the language with its own word (俄语, 汉语, 英语), and asking 你是哪国人.",
+    "mistakes": [
+     {
+      "tag": "zh-ren-omitted",
+      "family": "word-choice",
+      "owner": "zh-a0-country",
+      "slot": "main",
+      "what_ru": "Называет страну вместо человека, без 人.",
+      "what_en": "Gives the country instead of the person, without 人.",
+      "wrong": "我是俄罗斯。",
+      "right": "我是俄罗斯人。",
+      "from_russian": "По-русски «русский», «китаец» — одно слово, и второе слово, 人, забывают."
+     },
+     {
+      "tag": "zh-person-from-language",
+      "family": "word-choice",
+      "owner": "zh-a0-country",
+      "slot": "main",
+      "what_ru": "Образует название человека от названия языка.",
+      "what_en": "Builds the word for the person from the word for the language.",
+      "wrong": "我是俄语人。",
+      "right": "我是俄罗斯人。",
+      "from_russian": "«Русский» по-русски — и человек, и язык."
+     },
+     {
+      "tag": "zh-country-for-language",
+      "family": "word-choice",
+      "owner": "zh-a0-country",
+      "slot": "language",
+      "what_ru": "Называет страну вместо языка.",
+      "what_en": "Uses the country for the language.",
+      "wrong": "你的中国很好！",
+      "right": "你的汉语很好！",
+      "from_russian": null
+     },
+     {
+      "tag": "zh-person-for-language",
+      "family": "word-choice",
+      "owner": "zh-a0-country",
+      "slot": "language",
+      "what_ru": "Называет человека (страна + 人) вместо языка.",
+      "what_en": "Uses the word for the person (country + 人) for the language.",
+      "wrong": "你的俄罗斯人很好！",
+      "right": "你的俄语很好！",
+      "from_russian": "«Русский» по-русски — и человек, и язык, поэтому слово для человека ставят и для языка."
+     },
+     {
+      "tag": "zh-nar-guo-ren",
+      "family": "word-choice",
+      "owner": "zh-a0-country",
+      "slot": "question",
+      "what_ru": "Спрашивает о стране словом 哪儿 (где) вместо 哪 (какой).",
+      "what_en": "Asks about the country with 哪儿 (where) instead of 哪 (which).",
+      "wrong": "你是哪儿国人？",
+      "right": "你是哪国人？",
+      "from_russian": "«Откуда ты?» — вопрос о месте, поэтому берут слово со значением «где»."
+     },
+     {
+      "tag": "zh-ma-with-q-word",
+      "family": "particles",
+      "owner": "zh-a0-shenme-shei",
+      "slot": "question",
+      "what_ru": "Добавляет 吗 в вопрос, где уже есть вопросительное слово.",
+      "what_en": "Adds 吗 to a question that already has a question word.",
+      "wrong": "你是哪国人吗？",
+      "right": "你是哪国人？",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the bare name of the country, for a person",
+      "tag": "zh-ren-omitted"
+     },
+     {
+      "form": "the name of the country, for a language",
+      "tag": "zh-country-for-language"
+     },
+     {
+      "form": "country + 人, for a language",
+      "tag": "zh-person-for-language"
+     }
+    ],
+    "both_fine": [
+     "我俄罗斯人。 / 你哪国人？ (是 dropped with origin, in speech)",
+     "中文 / 汉语, 俄文 / 俄语, 英文 / 英语, 中国话",
+     "俄国人 / 俄罗斯人",
+     "你汉语很好。 / 你的汉语很好。",
+     "你是哪儿人？ / 你是哪里人？ / 你是什么地方人？ (where a person is from)",
+     "哪国人你是？ (a turned-round order of quick speech)",
+     "你是哪国的？ / 你是哪个国家的？ / 你是哪个国家的人？",
+     "我是俄罗斯的。"
+    ]
+   },
+   "cautions": [
+    "Never offer a missing 是 in this theme, and never 你是什么国人, 中国语 or 俄罗斯语: all are heard.",
+    "Build the language slot only on «чей-то + язык + 很好 / 不好» (你的俄语很好, 王老师的俄语不好). Not on 说 (他说中国 can be «он говорит: Китай»), not on 学习 (学习中国 is «учиться у Китая»), not on a teacher or a book (中国老师 is a right phrase).",
+    "Not in a match or a tournament: a player may say 我是俄罗斯 of the team, and 你的俄罗斯人很好 may be about a teammate.",
+    "哪儿 is taught later (zh-a0-zai) and names of countries stand outside the first word lists: gloss them.",
+    "The reason «русский is both the person and the language» is true of 俄罗斯人 and 俄语 only: Russian has «китаец» and «китайский», «англичанин» and «английский». Build zh-person-for-language on 俄语 and zh-person-from-language mostly on 俄罗斯人. If another country is used, the explanation gives no reason from Russian.",
+    "zh-ren-omitted not as a reply to a question about the country, where the bare name is clipped speech: use an introduction or a statement about someone else."
+   ]
+  },
+  {
+   "id": "zh-a0-ye-dou",
+   "level": "A0",
+   "order": 14,
+   "prerequisites": [
+    "zh-a0-bu"
+   ],
+   "type": "grammar",
+   "title_ru": "也 и 都: тоже и все",
+   "title_en": "也 and 都: also and all",
+   "risk": "high",
+   "rule_card": {
+    "summary": "也 (yě) — «тоже», 都 (dōu) — «все». Их место одно: после того, о ком речь, и перед 是, 很, 不 или глаголом. Если нужны оба, сначала 也, потом 都.",
+    "pattern": "кто + 也 / 都 + 是, 很, 不, глагол",
+    "examples": [
+     "我*也*是学生。 Wǒ *yě* shì xuésheng. — Я тоже студент.",
+     "他*也*不喝咖啡。 Tā *yě* bù hē kāfēi. — Он тоже не пьёт кофе.",
+     "我们*都*很忙。 Wǒmen *dōu* hěn máng. — Мы все заняты."
+    ],
+    "trap": "В «я тоже студент» слово «тоже» стоит прямо перед «студент», и выходит 我是也学生. А 也 нужно поставить перед 是: 我也是学生."
+   },
+   "notes": {
+    "tests": "Placing 也 and 都 after the subject and before 是, 很, 不 or the verb.",
+    "mistakes": [
+     {
+      "tag": "zh-ye-after-verb",
+      "family": "word-order",
+      "owner": "zh-a0-ye-dou",
+      "slot": "main",
+      "what_ru": "Ставит 也 после 是, 很 или глагола.",
+      "what_en": "Puts 也 after 是, 很 or the verb.",
+      "wrong": "我是也学生。",
+      "right": "我也是学生。",
+      "from_russian": "В «Я тоже студент» слово «тоже» стоит прямо перед «студент»."
+     },
+     {
+      "tag": "zh-ye-first",
+      "family": "word-order",
+      "owner": "zh-a0-ye-dou",
+      "slot": "main",
+      "what_ru": "Ставит 也 в начало, перед тем, о ком речь.",
+      "what_en": "Puts 也 before the subject.",
+      "wrong": "也我是学生。",
+      "right": "我也是学生。",
+      "from_russian": "По-русски можно начать с «и»: «И я студент»."
+     },
+     {
+      "tag": "zh-ye-last",
+      "family": "word-order",
+      "owner": "zh-a0-ye-dou",
+      "slot": "main",
+      "what_ru": "Ставит 也 в конец предложения.",
+      "what_en": "Puts 也 at the end of the sentence.",
+      "wrong": "我是学生也。",
+      "right": "我也是学生。",
+      "from_russian": "По-русски «тоже» может стоять в конце: «Я студент тоже»."
+     },
+     {
+      "tag": "zh-dou-first",
+      "family": "word-order",
+      "owner": "zh-a0-ye-dou",
+      "slot": "all",
+      "what_ru": "Ставит 都 в начало, перед теми, о ком речь.",
+      "what_en": "Puts 都 before the subject.",
+      "wrong": "都我们是学生。",
+      "right": "我们都是学生。",
+      "from_russian": "По-русски можно начать со «все»: «Все мы студенты»."
+     },
+     {
+      "tag": "zh-dou-after-verb",
+      "family": "word-order",
+      "owner": "zh-a0-ye-dou",
+      "slot": "all",
+      "what_ru": "Ставит 都 после 是, 很 или глагола.",
+      "what_en": "Puts 都 after 是, 很 or the verb.",
+      "wrong": "我们是都学生。",
+      "right": "我们都是学生。",
+      "from_russian": "В «Мы все студенты» слово «все» стоит прямо перед «студенты»."
+     }
+    ],
+    "contrast": [],
+    "both_fine": [
+     "他们都不喝咖啡。 (none of them) / 他们不都喝咖啡。 (not all of them): both right, different meanings",
+     "我们也都很忙。 / 他们都也很忙。 (the second is said by some)",
+     "我也忙。 / 我也很忙。, 我们都忙。 / 我们都很忙。",
+     "都是学生。 (no subject, clear from context)",
+     "我也是。 (a short reply)",
+     "你不也是学生吗？ (don't you study too?)",
+     "都谁是学生？ (who are the students? in speech) / 谁都喝茶。 (everyone drinks tea)"
+    ]
+   },
+   "cautions": [
+    "Never oppose 都不 and 不都, never offer 都也 as wrong, and never offer 不也 as a wrong place for 也.",
+    "Move only 也 or 都. When 是 moves too, a right sentence may come out: 也是我学生, 都是我们学校.",
+    "Give 也 a reason in the sentence: 安娜是学生，我也是学生。 都 needs at least two people or things before it.",
+    "No question word in a sentence with 都: 都谁 and 谁都 are both right.",
+    "也 at the very end only where the sentence before it shows the meaning «тоже»: a final 也 alone can be a playful old-style ending."
+   ]
+  },
+  {
+   "id": "zh-a0-ne",
+   "level": "A0",
+   "order": 15,
+   "prerequisites": [
+    "zh-a0-ma",
+    "zh-a0-hen",
+    "zh-a0-de-possessive"
+   ],
+   "type": "usage",
+   "title_ru": "呢: а ты? а твой друг?",
+   "title_en": "呢: and you? and your friend?",
+   "risk": "low",
+   "rule_card": {
+    "summary": "呢 (ne) возвращает вопрос собеседнику: «а ты?», «а твой друг?». Поставь его после того, о ком спрашиваешь, и больше ничего не нужно.",
+    "pattern": "…，кто + 呢？",
+    "examples": [
+     "我很好，*你呢*？ Wǒ hěn hǎo, *nǐ ne*? — У меня всё хорошо, а у тебя?",
+     "我喝茶，*安娜呢*？ Wǒ hē chá, *Ānnà ne*? — Я пью чай, а Анна?",
+     "我是学生，*你的朋友呢*？ Wǒ shì xuésheng, *nǐ de péngyou ne*? — Я студент, а твой друг?"
+    ],
+    "trap": "«А ты?» начинается с «а», и хочется начать с 和 (hé, «и»): 和你？ По-китайски слова «а» здесь нет, а вопрос делает 呢 в конце: 你呢？"
+   },
+   "notes": {
+    "tests": "Turning a question back with a person or thing + 呢 after a statement (我很好，你呢？).",
+    "mistakes": [
+     {
+      "tag": "zh-ma-for-ne",
+      "family": "particles",
+      "owner": "zh-a0-ne",
+      "what_ru": "Ставит 吗 вместо 呢 в коротком «а ты?».",
+      "what_en": "Uses 吗 instead of 呢 in the short question back.",
+      "wrong": "我很好，你吗？",
+      "right": "我很好，你呢？",
+      "from_russian": null
+     },
+     {
+      "tag": "zh-he-for-a",
+      "family": "literal",
+      "owner": "zh-a0-ne",
+      "what_ru": "Начинает с 和 («и») вместо того, чтобы поставить 呢.",
+      "what_en": "Opens with 和 (and) instead of using 呢.",
+      "wrong": "我很好，和你？",
+      "right": "我很好，你呢？",
+      "from_russian": "«А ты?», «И ты?» по-русски начинаются с союза."
+     },
+     {
+      "tag": "zh-ne-first",
+      "family": "particles",
+      "owner": "zh-a0-ne",
+      "what_ru": "Ставит 呢 перед тем, о ком спрашивает.",
+      "what_en": "Puts 呢 before the person asked about.",
+      "wrong": "我很好，呢你？",
+      "right": "我很好，你呢？",
+      "from_russian": "Русское «а» стоит перед «ты», и 呢 ставят на его место."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "吗",
+      "tag": "zh-ma-for-ne"
+     },
+     {
+      "form": "和 (and)",
+      "tag": "zh-he-for-a"
+     }
+    ],
+    "both_fine": [
+     "我很好，那你呢？",
+     "我很好，你怎么样？",
+     "我很好，你？ (no particle, in speech)",
+     "我的手机呢？ (where is my phone?)",
+     "呢 after a question word or at the end of a statement (你喝什么呢？), in speech",
+     "我很好，你好吗？ (the full question)"
+    ]
+   },
+   "cautions": [
+    "zh-ma-for-ne only after a statement about 我 or 我们, and only with 你, 你们, 他, 她 or 他们. With a name or a noun 安娜吗？ and 你的朋友吗？ are right questions («это Анна?», «это твой друг?»): there the wrong options are zh-he-for-a and zh-ne-first.",
+    "我的手机呢？ may be the right answer once or twice, no more; then offer no 吗 there (我的手机吗？ is «мой телефон?»).",
+    "和 is taught later (zh-a1-he): gloss it in the explanation.",
+    "zh-he-for-a only after what someone is or how someone is (很好, 很忙, 是学生, 是俄罗斯人). Never after an action two people can do together: 我喝茶，和你 can be «с тобой». After a verb the wrong options are zh-ma-for-ne and zh-ne-first, with a pronoun.",
+    "Vary the first half (是, adjectives, 不, 也, countries, names) and the one asked about: at most four exercises on 我很好，你呢？"
+   ]
+  },
+  {
+   "id": "zh-a0-you",
+   "level": "A0",
+   "order": 16,
+   "prerequisites": [
+    "zh-a0-bu",
+    "zh-a0-ma"
+   ],
+   "type": "grammar",
+   "title_ru": "有 и 没有: у меня есть, у меня нет",
+   "title_en": "有 and 没有: I have, I don't have",
+   "risk": "high",
+   "rule_card": {
+    "summary": "«У меня есть…» — 我有… (wǒ yǒu): просто «я» + 有 + вещь, без «у». «У меня нет…» — всегда 没有 (méiyǒu), никогда не 不有.",
+    "pattern": "кто + 有 / 没有 + что",
+    "examples": [
+     "我*有*猫。 Wǒ *yǒu* māo. — У меня есть кошка.",
+     "他*没有*电脑。 Tā *méiyǒu* diànnǎo. — У него нет компьютера.",
+     "你*有*中国朋友吗？ Nǐ *yǒu* Zhōngguó péngyou ma? — У тебя есть друзья-китайцы?"
+    ],
+    "trap": "По-русски говорят «у него кошка», без «есть», и получается 他猫. По-китайски 有 обязательно: 他有猫. И «у» переводить не надо: не 在他有猫."
+   },
+   "notes": {
+    "tests": "Saying what someone has with a plain subject + 有, and what someone does not have with 没有.",
+    "mistakes": [
+     {
+      "tag": "zh-you-omitted",
+      "family": "verb-patterns",
+      "owner": "zh-a0-you",
+      "slot": "main",
+      "what_ru": "Пропускает 有.",
+      "what_en": "Leaves out 有.",
+      "wrong": "他猫。",
+      "right": "他有猫。",
+      "from_russian": "По-русски «есть» часто опускают: «У него кошка»."
+     },
+     {
+      "tag": "zh-zai-owner",
+      "family": "literal",
+      "owner": "zh-a0-you",
+      "slot": "main",
+      "what_ru": "Ставит 在 перед хозяином, как русское «у».",
+      "what_en": "Puts 在 before the owner, like the Russian preposition.",
+      "wrong": "在他有猫。",
+      "right": "他有猫。",
+      "from_russian": "«У него есть кошка» начинается с предлога «у»."
+     },
+     {
+      "tag": "zh-de-owner",
+      "family": "pronouns",
+      "owner": "zh-a0-you",
+      "slot": "main",
+      "what_ru": "Ставит 我的, 他的 («мой», «его») вместо 我, 他.",
+      "what_en": "Uses 我的 or 他的 instead of the plain pronoun as the subject.",
+      "wrong": "他的有猫。",
+      "right": "他有猫。",
+      "from_russian": "В «у меня есть», «у него есть» хозяин назван не словами «я», «он», а в другой форме, и простому 我 или 他 не доверяют."
+     },
+     {
+      "tag": "zh-bu-you",
+      "family": "negation",
+      "owner": "zh-a0-you",
+      "slot": "no",
+      "what_ru": "Отрицает 有 через 不 вместо 没.",
+      "what_en": "Negates 有 with 不 instead of 没.",
+      "wrong": "我不有电脑。",
+      "right": "我没有电脑。",
+      "from_russian": null
+     },
+     {
+      "tag": "zh-bu-after-verb",
+      "family": "word-order",
+      "owner": "zh-a0-bu",
+      "slot": "no",
+      "what_ru": "Ставит 不 после 有.",
+      "what_en": "Puts 不 after 有.",
+      "wrong": "我有不电脑。",
+      "right": "我没有电脑。",
+      "from_russian": null
+     },
+     {
+      "tag": "zh-bushi-for-bu",
+      "family": "negation",
+      "owner": "zh-a0-bu",
+      "slot": "no",
+      "what_ru": "Отрицает глагол через 不是.",
+      "what_en": "Negates the verb with 不是.",
+      "wrong": "A: 你有电脑吗？ B: 我不是有电脑。",
+      "right": "A: 你有电脑吗？ B: 我没有电脑。",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "不 before 有",
+      "tag": "zh-bu-you"
+     },
+     {
+      "form": "the possessive 我的, 他的",
+      "tag": "zh-de-owner"
+     }
+    ],
+    "both_fine": [
+     "我没猫。 / 我没有猫。",
+     "我有猫。 / 我有一只猫。",
+     "他家有猫。 / 在他家有猫。 (at his home)",
+     "没有。 (a short answer)",
+     "你有没有电脑？ and, in the south-west, 你有不有电脑？",
+     "在他那儿有猫。 / 他那儿有猫。 (at his place)"
+    ]
+   },
+   "cautions": [
+    "Never offer 我是有猫 as wrong: it is right when the speaker insists.",
+    "zh-bushi-for-bu only in a plain answer to a 吗 question (你有电脑吗？): 不是有 is right when it corrects someone, and 我不是有电脑吗？ is a right question.",
+    "zh-you-omitted only in a lone sentence, not in a contrast or a list, and with nothing after the thing: 他猫 and 我手机 are heard for «его кошка», «мой телефон» inside a longer sentence. zh-zai-owner only with a person right after 在, never with 家, 这儿 or 那儿.",
+    "Do not count the things: numbers and 个 come in the next two themes.",
+    "zh-bu-you only in a statement: never 有不有 in a question."
+   ]
+  },
+  {
+   "id": "zh-a0-numbers-age",
+   "level": "A0",
+   "order": 17,
+   "prerequisites": [
+    "zh-a0-bu-shi",
+    "zh-a0-you"
+   ],
+   "type": "usage",
+   "title_ru": "Мне 25 лет: числа до 99 и 岁",
+   "title_en": "I am 25: numbers to 99 and 岁",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Числа складываются просто: 十五 (десять-пять) — 15, 二十 (два-десять) — 20, 二十五 (два-десять-пять) — 25. Возраст: кто + число + 岁 (suì, «лет»), без глагола.",
+    "pattern": "кто + число + 岁",
+    "examples": [
+     "我*二十五岁*。 Wǒ *èrshíwǔ suì*. — Мне двадцать пять лет.",
+     "我妈妈*四十八岁*。 Wǒ māma *sìshíbā suì*. — Моей маме сорок восемь лет.",
+     "他*不是二十岁*。 Tā *bú shì èrshí suì*. — Ему не двадцать лет."
+    ],
+    "trap": "Свой возраст хочется начать с 有, как «у меня есть»: 我有二十五岁. Но 有 здесь лишнее, правильно 我二十五岁. А вот с «не» нужно 不是."
+   },
+   "notes": {
+    "tests": "Giving an age as person + number + 岁 with no verb, with the number (up to 99) built right, and with 不是 in the negative.",
+    "mistakes": [
+     {
+      "tag": "zh-you-for-age",
+      "family": "literal",
+      "owner": "zh-a0-numbers-age",
+      "slot": "main",
+      "what_ru": "Называет свой точный возраст через 有.",
+      "what_en": "Gives one's own exact age with 有.",
+      "wrong": "我有二十五岁。",
+      "right": "我二十五岁。",
+      "from_russian": "Во фразе «Мне 25 лет» нет ни «я», ни глагола, и её строят по образцу «у меня есть»."
+     },
+     {
+      "tag": "zh-nian-for-sui",
+      "family": "word-choice",
+      "owner": "zh-a0-numbers-age",
+      "slot": "figure",
+      "what_ru": "Ставит 年 (год) вместо 岁.",
+      "what_en": "Uses 年 (a calendar year) instead of 岁.",
+      "wrong": "我二十五年。",
+      "right": "我二十五岁。",
+      "from_russian": "По-русски «лет» говорят и о возрасте, и о годах вообще."
+     },
+     {
+      "tag": "zh-shi-dropped",
+      "family": "literal",
+      "owner": "zh-a0-numbers-age",
+      "slot": "main",
+      "what_ru": "Пропускает 十 внутри числа.",
+      "what_en": "Drops 十 inside a number.",
+      "wrong": "我二五岁。",
+      "right": "我二十五岁。",
+      "from_russian": "В «двадцать пять» два слова, и кажется, что хватит двух цифр."
+     },
+     {
+      "tag": "zh-teens-for-tens",
+      "family": "word-choice",
+      "owner": "zh-a0-numbers-age",
+      "slot": "figure",
+      "what_ru": "Путает «десять и цифра» с «цифра и десять»: 十五 и 五十.",
+      "what_en": "Mixes up ten plus a digit with a digit of tens: 十五 and 五十.",
+      "wrong": "我妈妈四十岁，我五十岁。",
+      "right": "我妈妈四十岁，我十五岁。",
+      "from_russian": null
+     },
+     {
+      "tag": "zh-bu-before-age",
+      "family": "be",
+      "owner": "zh-a0-numbers-age",
+      "slot": "no",
+      "what_ru": "Ставит перед возрастом одно 不, без 是.",
+      "what_en": "Negates an age with 不 alone, without 是.",
+      "wrong": "我不二十五岁。",
+      "right": "我不是二十五岁。",
+      "from_russian": "«Мне не двадцать пять»: «не» стоит прямо перед числом."
+     },
+     {
+      "tag": "zh-bu-after-shi",
+      "family": "word-order",
+      "owner": "zh-a0-bu-shi",
+      "slot": "no",
+      "what_ru": "Ставит 不 после 是.",
+      "what_en": "Puts 不 after 是.",
+      "wrong": "我是不二十五岁。",
+      "right": "我不是二十五岁。",
+      "from_russian": "По-русски «не» стоит прямо перед числом: «Мне не двадцать пять»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "有",
+      "tag": "zh-you-for-age"
+     },
+     {
+      "form": "年 for a year",
+      "tag": "zh-nian-for-sui"
+     }
+    ],
+    "both_fine": [
+     "我是二十五岁。 (heard: use it neither as wrong nor as right)",
+     "我二十五。 (岁 dropped above ten)",
+     "他有五十岁吧。 (a guess)",
+     "我没有二十岁。 / 我没二十岁。 / 我不到二十岁。 (not yet twenty)",
+     "我今年二十五岁。",
+     "我二十五岁了。"
+    ]
+   },
+   "cautions": [
+    "Offer 有 as wrong only for the speaker's own exact age: in a guess about someone else it is right.",
+    "The main slot (zh-you-for-age, zh-shi-dropped) is the speaker's own age, from 21 to 99, no round ten. The figure slot (zh-nian-for-sui, zh-teens-for-tens) is anyone's age from 12 to 19 or a round ten. zh-shi-dropped and zh-teens-for-tens never stand in one exercise.",
+    "Never drop 十 between two digits that follow each other (23, 34, 45, 56, 67, 78, 89): 三四岁 and 四五岁 are right and mean «года три-четыре», «лет четырёх-пяти». Use 25, 27, 36, 41, 48, 52.",
+    "For the number mistakes the figure must stand in the sentence or in the Russian, or the sense must settle it (the mother is forty).",
+    "Do not build the dropped 十 on 38: 三八 is a rude word. Avoid the age of two (两岁 comes later). Never offer 没 or 没有 before an age."
+   ]
+  },
+  {
+   "id": "zh-a0-ge",
+   "level": "A0",
+   "order": 18,
+   "prerequisites": [
+    "zh-a0-you",
+    "zh-a0-numbers-age"
+   ],
+   "type": "grammar",
+   "title_ru": "个: три друга, один вопрос",
+   "title_en": "个: three friends, one question",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Между числом и предметом или человеком по-китайски стоит счётное слово. Самое частое — 个 (ge). Само слово после числа не меняется: 朋友 — и «друг», и «друзья».",
+    "pattern": "число + 个 + кто / что",
+    "examples": [
+     "我有*三个朋友*。 Wǒ yǒu *sān ge péngyou*. — У меня три друга.",
+     "我有*一个问题*。 Wǒ yǒu *yí ge wèntí*. — У меня есть один вопрос.",
+     "我们有*五个苹果*。 Wǒmen yǒu *wǔ ge píngguǒ*. — У нас пять яблок."
+    ],
+    "trap": "По-русски «пять друзей»: число стоит прямо перед словом, и 个 забывают: 我有五朋友. Нужно 我有五个朋友."
+   },
+   "notes": {
+    "tests": "Putting 个 between a number and a noun, with the noun unchanged and nothing else added, and no 个 before 岁.",
+    "mistakes": [
+     {
+      "tag": "zh-measure-omitted",
+      "family": "measure-words",
+      "owner": "zh-a0-ge",
+      "slot": "main",
+      "what_ru": "Пропускает счётное слово между числом и предметом.",
+      "what_en": "Leaves out the measure word between a number and a noun.",
+      "wrong": "我有五朋友。",
+      "right": "我有五个朋友。",
+      "from_russian": "«Пять друзей»: число стоит прямо перед словом."
+     },
+     {
+      "tag": "zh-men-after-number",
+      "family": "noun-forms",
+      "owner": "zh-a0-ge",
+      "slot": "main",
+      "what_ru": "Добавляет 们 к слову после числа.",
+      "what_en": "Adds 们 to a noun after a number.",
+      "wrong": "我有五个朋友们。",
+      "right": "我有五个朋友。",
+      "from_russian": "После числа русское слово меняет форму: «друг», но «пять друзей»."
+     },
+     {
+      "tag": "zh-de-after-measure",
+      "family": "particles",
+      "owner": "zh-a0-ge",
+      "slot": "main",
+      "what_ru": "Вставляет 的 между 个 и словом.",
+      "what_en": "Adds 的 between 个 and the noun.",
+      "wrong": "我有五个的朋友。",
+      "right": "我有五个朋友。",
+      "from_russian": "После «пять» слово стоит в родительном падеже («друзей»), а 的 запомнили как знак родительного падежа."
+     },
+     {
+      "tag": "zh-ge-before-sui",
+      "family": "measure-words",
+      "owner": "zh-a0-ge",
+      "slot": "age",
+      "what_ru": "Вставляет 个 перед 岁.",
+      "what_en": "Adds 个 before 岁.",
+      "wrong": "他二十个岁。",
+      "right": "他二十岁。",
+      "from_russian": null
+     },
+     {
+      "tag": "zh-nian-for-sui",
+      "family": "word-choice",
+      "owner": "zh-a0-numbers-age",
+      "slot": "age",
+      "what_ru": "Ставит 年 (год) вместо 岁.",
+      "what_en": "Uses 年 (a calendar year) instead of 岁.",
+      "wrong": "他二十年。",
+      "right": "他二十岁。",
+      "from_russian": "По-русски «лет» говорят и о возрасте, и о годах вообще."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "a number right before the noun",
+      "tag": "zh-measure-omitted"
+     },
+     {
+      "form": "a noun with 们",
+      "tag": "zh-men-after-number"
+     }
+    ],
+    "both_fine": [
+     "我有个朋友。 / 我有一个朋友。",
+     "五个人 / 五人, 有一问题 (without 个, in writing)",
+     "仨朋友, 三朋友 (northern speech)",
+     "五位老师 / 五个老师, 三间房间 / 三个房间",
+     "我有朋友五个。 (a list)"
+    ]
+   },
+   "cautions": [
+    "Build the missing 个 on numbers from 4 to 9 and a noun of two syllables (朋友, 学生, 问题, 苹果). Never on 人, on 一, or on 三 with people. Only in an everyday sentence after 有 (我有五朋友), never as the subject or in news: headlines write 五学生.",
+    "Do not use the number two (it is 两, taught later), nor nouns that want another measure word (书, 茶, 猫, 衣服, 手机).",
+    "个 in the reading is ge with no mark, and 一 before it is yí: yí ge.",
+    "The age slot is a side point: three or four exercises of a theme's 24.",
+    "们 after a number only on people (朋友, 学生, 老师), not on things."
+   ]
+  },
+  {
+   "id": "zh-a0-zai",
+   "level": "A0",
+   "order": 19,
+   "prerequisites": [
+    "zh-a0-shi",
+    "zh-a0-shenme-shei",
+    "zh-a0-you"
+   ],
+   "type": "grammar",
+   "title_ru": "在: я дома, где ты?",
+   "title_en": "在: I am at home, where are you?",
+   "risk": "high",
+   "rule_card": {
+    "summary": "在 (zài) — «находиться»: говорит, где человек или вещь. По-русски в «я дома» глагола нет, а здесь 在 нужно всегда. «Не дома» — 不在 (bú zài), «где?» — 在哪儿 (zài nǎr).",
+    "pattern": "кто / что + 在 + место",
+    "examples": [
+     "我*在*家。 Wǒ *zài* jiā. — Я дома.",
+     "你*在哪儿*？ Nǐ *zài nǎr*? — Где ты?",
+     "王老师*不在*学校。 Wáng lǎoshī *bú zài* xuéxiào. — Учителя Вана нет в школе."
+    ],
+    "trap": "Вместо 在 хочется поставить знакомое 是: 安娜是北京. Но выйдет «Анна — это Пекин». Где она, говорит 在: 安娜在北京."
+   },
+   "notes": {
+    "tests": "Saying where a person or thing is with subject + 在 + place, denying it with 不在, and asking with 在哪儿.",
+    "mistakes": [
+     {
+      "tag": "zh-shi-for-zai",
+      "family": "be",
+      "owner": "zh-a0-zai",
+      "slot": "main",
+      "what_ru": "Ставит 是 вместо 在.",
+      "what_en": "Uses 是 instead of 在.",
+      "wrong": "安娜是北京。",
+      "right": "安娜在北京。",
+      "from_russian": "В «Анна в Пекине» нет глагола, как и в «Анна врач», и пропуск заполняют тем же 是."
+     },
+     {
+      "tag": "zh-zai-omitted",
+      "family": "verb-patterns",
+      "owner": "zh-a0-zai",
+      "slot": "main",
+      "what_ru": "Пропускает 在.",
+      "what_en": "Leaves out 在.",
+      "wrong": "安娜北京。",
+      "right": "安娜在北京。",
+      "from_russian": "В «Анна в Пекине», «Анна дома» нет глагола."
+     },
+     {
+      "tag": "zh-place-before-person",
+      "family": "word-order",
+      "owner": "zh-a0-zai",
+      "slot": "main",
+      "what_ru": "Ставит место перед человеком.",
+      "what_en": "Puts the place before the person.",
+      "wrong": "在北京安娜。",
+      "right": "安娜在北京。",
+      "from_russian": "По-русски можно начать с места: «В Пекине Анна»."
+     },
+     {
+      "tag": "zh-meiyou-for-buzai",
+      "family": "negation",
+      "owner": "zh-a0-zai",
+      "slot": "no",
+      "what_ru": "Говорит 没有 вместо 不在: «её здесь нет».",
+      "what_en": "Uses 没有 instead of 不在 to say that someone is not in a place.",
+      "wrong": "她没有这儿。",
+      "right": "她不在这儿。",
+      "from_russian": "В «Её здесь нет» то же «нет», что и в «У меня нет»."
+     },
+     {
+      "tag": "zh-bu-after-verb",
+      "family": "word-order",
+      "owner": "zh-a0-bu",
+      "slot": "no",
+      "what_ru": "Ставит 不 после 在.",
+      "what_en": "Puts 不 after 在.",
+      "wrong": "她在不这儿。",
+      "right": "她不在这儿。",
+      "from_russian": "«Она не здесь»: «не» стоит прямо перед местом."
+     },
+     {
+      "tag": "zh-q-word-first",
+      "family": "word-order",
+      "owner": "zh-a0-shenme-shei",
+      "slot": "question",
+      "what_ru": "Выносит вопросительное слово в начало.",
+      "what_en": "Moves the question word to the front.",
+      "wrong": "哪儿你在？",
+      "right": "你在哪儿？",
+      "from_russian": "Русский вопрос начинается с вопросительного слова: «Где ты?»"
+     },
+     {
+      "tag": "zh-ma-with-q-word",
+      "family": "particles",
+      "owner": "zh-a0-shenme-shei",
+      "slot": "question",
+      "what_ru": "Добавляет 吗 в вопрос, где уже есть вопросительное слово.",
+      "what_en": "Adds 吗 to a question that already has a question word.",
+      "wrong": "你在哪儿吗？",
+      "right": "你在哪儿？",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "是",
+      "tag": "zh-shi-for-zai"
+     },
+     {
+      "form": "没有",
+      "tag": "zh-meiyou-for-buzai"
+     }
+    ],
+    "both_fine": [
+     "哪儿 / 哪里, 这儿 / 这里, 那儿 / 那里",
+     "她不在。 / 她没在。 / 她没在家。, in the south 她没有在家。",
+     "我是在家。 (when it insists)",
+     "我在学校。 / 我在学校里。",
+     "她在不在？ / 她在不？ (a question, without 吗)"
+    ]
+   },
+   "cautions": [
+    "Build the missing 在 only on a city or a country (安娜北京), in a lone statement: in a contrast or before 你呢 it is clipped speech (我北京，你呢？). Never on 家, 学校, 医院, 这儿 or 那儿 after a person: 安娜家, 安娜学校, 安娜这儿 are «дом Анны», «школа Анны», «у Анны». There the wrong options are 是 and the place before the person.",
+    "Offer 是 alone, never 是在, and never in the question: 你是哪儿？ is right on the phone («кто это, откуда?»). 我是北京 may answer «из какого ты города?»: offer 是 only where the sentence or the Russian says where the person is now.",
+    "Put a place after 没有, one that nobody can own (这儿, 那儿, 北京): 她没有家, 她没有学校 are right sentences, and a bare 她没有 may pass in the south as a short answer.",
+    "zh-bu-after-verb only in a statement with the place after it.",
+    "zh-q-word-first moves 哪儿 alone. Never offer 在哪儿你？ or 在哪儿安娜？: with a pause they are right («где ты, Анна?»)."
+   ]
+  },
+  {
+   "id": "zh-a0-zai-shang-li",
+   "level": "A0",
+   "order": 20,
+   "prerequisites": [
+    "zh-a0-zai"
+   ],
+   "type": "grammar",
+   "title_ru": "На столе, в комнате, рядом: 上, 里, 旁边",
+   "title_en": "On the table, in the room, next to: 上, 里, 旁边",
+   "risk": "high",
+   "rule_card": {
+    "summary": "«На столе» — это две части вокруг слова: 在 перед ним и 上 (shang, «на») после него. Так же 里 (li, «в») и 旁边 (pángbiān, «рядом»). После города и страны ничего не нужно: 在北京.",
+    "pattern": "在 + предмет + 上 / 里 / 旁边",
+    "examples": [
+     "手机*在桌子上*。 Shǒujī *zài zhuōzi shang*. — Телефон на столе.",
+     "猫*在房间里*。 Māo *zài fángjiān li*. — Кошка в комнате.",
+     "医院*在学校旁边*。 Yīyuàn *zài xuéxiào pángbiān*. — Больница рядом со школой."
+    ],
+    "trap": "«На» стоит перед «столом», и выходит 在上桌子. По-китайски 上 идёт после слова: 在桌子上."
+   },
+   "notes": {
+    "tests": "Saying where something is with 在 before an object and 上, 里 or 旁边 after it, and with nothing after a city or a country.",
+    "mistakes": [
+     {
+      "tag": "zh-place-word-first",
+      "family": "word-order",
+      "owner": "zh-a0-zai-shang-li",
+      "slot": "main",
+      "what_ru": "Ставит 上 или 里 перед предметом.",
+      "what_en": "Puts 上 or 里 before the object.",
+      "wrong": "手机在上桌子。",
+      "right": "手机在桌子上。",
+      "from_russian": "В «на столе» предлог стоит перед словом."
+     },
+     {
+      "tag": "zh-place-word-omitted",
+      "family": "prepositions",
+      "owner": "zh-a0-zai-shang-li",
+      "slot": "main",
+      "what_ru": "Пропускает 上 или 里 после предмета.",
+      "what_en": "Leaves out 上 or 里 after an object.",
+      "wrong": "手机在桌子。",
+      "right": "手机在桌子上。",
+      "from_russian": "В «на столе» один предлог, его видят в 在, и кажется, что всё уже сказано."
+     },
+     {
+      "tag": "zh-shi-for-zai",
+      "family": "be",
+      "owner": "zh-a0-zai",
+      "slot": "main",
+      "what_ru": "Ставит 是 вместо 在.",
+      "what_en": "Uses 是 instead of 在.",
+      "wrong": "手机是桌子上。",
+      "right": "手机在桌子上。",
+      "from_russian": "В «Телефон на столе» нет глагола, и пропуск заполняют словом 是."
+     },
+     {
+      "tag": "zh-li-after-city",
+      "family": "prepositions",
+      "owner": "zh-a0-zai-shang-li",
+      "slot": "city",
+      "what_ru": "Добавляет 里 после названия города или страны.",
+      "what_en": "Adds 里 after the name of a city or a country.",
+      "wrong": "安娜在北京里。",
+      "right": "安娜在北京。",
+      "from_russian": "里 запомнили как «в» и ставят везде, где по-русски «в»: «в Пекине»."
+     },
+     {
+      "tag": "zh-place-before-person",
+      "family": "word-order",
+      "owner": "zh-a0-zai",
+      "slot": "city",
+      "what_ru": "Ставит место перед человеком.",
+      "what_en": "Puts the place before the person.",
+      "wrong": "在北京安娜。",
+      "right": "安娜在北京。",
+      "from_russian": "По-русски можно начать с места: «В Пекине Анна»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "在 and the bare noun",
+      "tag": "zh-place-word-omitted"
+     },
+     {
+      "form": "是",
+      "tag": "zh-shi-for-zai"
+     }
+    ],
+    "both_fine": [
+     "桌子上 / 桌子上面, 房间里 / 房间里面, 旁边 / 旁边儿",
+     "在学校 / 在学校里, 在医院 / 在医院里, 在家 / 在家里, 在房间 / 在房间里",
+     "桌子上。 (a short answer without 在)",
+     "在旁边的学校 (in the school next door)",
+     "手机桌子上。 (clipped speech, without 在)",
+     "桌子上是手机。 / 桌子上有手机。 (the place first: «на столе телефон»)"
+    ]
+   },
+   "cautions": [
+    "Build the missing 上 or 里 only on objects: 桌子, 椅子, 杯子 first, 电脑 and 车 for a thing that is in them, not a person. Never on 房间, 家, 学校 or 医院: they are right without it.",
+    "Build the wrong order on the bare 上 with 桌子 or 椅子, and on the bare 里 with 车 or 杯子. Never on 车 with 上 (安娜在上车 is «Анна садится в машину»), never on 房间, and never with 上面, 下面, 里面 or 旁边 before the noun (the table below, the inner room, the school next door).",
+    "zh-li-after-city only as the bare 里 right after the name itself: 北京城里 is right, and 中国里面 is heard. Never offer a missing 在 with an object: it is clipped speech.",
+    "After a noun 上 and 里 are read shang and li; before it, in the wrong option, shàng and lǐ. With 旁边 the thing that is the landmark stands first: let the Russian show which it is.",
+    "With 旁边 the wrong options of a gap are 是 and the bare noun, so the landmark is an object (猫在椅子旁边). 医院在学校 is a right sentence of another meaning: 旁边 with a school or a hospital, and 里 with 房间, go only into whole-sentence exercises.",
+    "zh-shi-for-zai keeps the thing first (手机是桌子上). 下面 is not on the card: at most two exercises, glossed."
+   ]
+  }
+ ]
+}

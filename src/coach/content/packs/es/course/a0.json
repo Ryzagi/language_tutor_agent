@@ -1,0 +1,2113 @@
+{
+ "themes": [
+  {
+   "id": "es-a0-ser",
+   "level": "A0",
+   "order": 1,
+   "prerequisites": [],
+   "type": "grammar",
+   "title_ru": "Глагол ser: soy, eres, es, somos, sois, son",
+   "title_en": "Ser: soy, eres, es, somos, sois, son",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Ser значит «быть»: так говорят, кто ты, кто он, кто мы. По-русски глагола здесь нет («Я студент»), а в испанском без него нельзя, и у каждого лица своя форма.",
+    "pattern": "yo soy · tú eres · él / ella es · nosotros somos · vosotros sois · ellos / ellas son",
+    "examples": [
+     "Yo *soy* estudiante. — Я студент.",
+     "Luis *es* médico. — Луис врач.",
+     "Ana y yo *somos* amigos. — Мы с Аной друзья.",
+     "¿*Eres* Luis? — Ты Луис?"
+    ],
+    "trap": "«Я студент» тянет сказать Yo estudiante. Без глагола фразы нет: Yo soy estudiante."
+   },
+   "notes": {
+    "tests": "Choosing the present form of ser that matches the person, and not leaving the verb out, in a short statement or question about who someone is.",
+    "mistakes": [
+     {
+      "tag": "es-ser-omitted",
+      "family": "be",
+      "owner": "es-a0-ser",
+      "slot": "main",
+      "what_ru": "Пропускает глагол ser.",
+      "what_en": "Leaves out the verb ser.",
+      "wrong": "Yo estudiante.",
+      "right": "Yo soy estudiante.",
+      "from_russian": "В русском «Я студент» глагола нет."
+     },
+     {
+      "tag": "es-ser-es-for-all",
+      "family": "agreement",
+      "owner": "es-a0-ser",
+      "slot": "main",
+      "what_ru": "Говорит es вместо soy или eres, будто это одно неизменное слово.",
+      "what_en": "Uses es instead of soy or eres, as if it were one unchanging word.",
+      "wrong": "Yo es estudiante.",
+      "right": "Yo soy estudiante.",
+      "from_russian": "Русское «есть» по лицам не меняется («я есть», «ты есть»), и es запоминают как такое же слово."
+     },
+     {
+      "tag": "es-infinitive-for-present",
+      "family": "verb-forms",
+      "owner": "es-a0-ser",
+      "slot": "main",
+      "what_ru": "Ставит начальную форму ser вместо формы нужного лица.",
+      "what_en": "Uses the infinitive ser instead of the form for the person.",
+      "wrong": "Yo ser estudiante.",
+      "right": "Yo soy estudiante.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-ser-singular-for-plural",
+      "family": "agreement",
+      "owner": "es-a0-ser",
+      "slot": "plural",
+      "what_ru": "Ставит es или soy, когда речь о нескольких людях.",
+      "what_en": "Uses es or soy when the subject is several people.",
+      "wrong": "Vosotros es amigos.",
+      "right": "Vosotros sois amigos.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-son-for-sois",
+      "family": "agreement",
+      "owner": "es-a0-ser",
+      "slot": "plural",
+      "what_ru": "Ставит son при слове vosotros.",
+      "what_en": "Uses son with the word vosotros.",
+      "wrong": "Vosotros son amigos.",
+      "right": "Vosotros sois amigos.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the third person es",
+      "tag": "es-ser-es-for-all"
+     },
+     {
+      "form": "the infinitive ser",
+      "tag": "es-infinitive-for-present"
+     },
+     {
+      "form": "son, the form for they",
+      "tag": "es-son-for-sois"
+     }
+    ],
+    "both_fine": [
+     "Yo soy estudiante. / Soy estudiante. (the subject pronoun may be kept or dropped)",
+     "Vosotros sois amigos. / Ustedes son amigos. (Spain / Latin America, and polite in Spain)",
+     "Tú eres / vos sos (vos in Argentina, Uruguay and elsewhere)",
+     "Soy estudiante. / Soy un estudiante. (un is right with emphasis or contrast): never a wrong option",
+     "¿Eres estudiante? / ¿Tú eres estudiante? / ¿Eres tú estudiante?",
+     "Ana es médica. / Ana es médico. (both are used of a woman)",
+     "nosotros / nosotras, vosotros / vosotras, ellos / ellas, by who is in the group"
+    ]
+   },
+   "cautions": [
+    "A sentence that tests sois shows the word vosotros or vosotras; without it, son can be right (ustedes son).",
+    "Slot 'plural': the sentence with vosotros takes es and son together. With Ana y yo (somos) a gap takes es and soy, two forms of es-ser-singular-for-plural. With Ana y Luis (son), and where the right form is es, add the infinitive or the dropped verb, only in the kinds whose options are whole sentences (pick_sentence, pick_reply). es with yo or tú is es-ser-es-for-all; es with several people is es-ser-singular-for-plural. Never offer son after Ana y yo: no tag names it.",
+    "Show the subject in every gap sentence, or two forms may fit: ___ estudiante takes soy, eres and es.",
+    "Never offer the dropped verb in a short reply or after a contrast: ¿Y tú? Yo, estudiante. Luis es médico y yo, estudiante. Both are right. Nor in a question: ¿Tú, estudiante? is a right question of surprise.",
+    "Never offer a missing ¿ as a mistake: chats drop it. Never offer estoy, está: estar is not taught yet.",
+    "Only people, with a noun after ser: name, job, relation. No negation, no adjective, no origin.",
+    "After a plural subject the noun is already given in its plural (amigos, estudiantes, médicos) and is never what is tested: the plural is es-a0-plural."
+   ]
+  },
+  {
+   "id": "es-a0-greetings",
+   "level": "A0",
+   "order": 2,
+   "prerequisites": [],
+   "type": "set_phrases",
+   "title_ru": "Buenos días, buenas tardes, hasta luego",
+   "title_en": "Greetings: buenos días, buenas tardes, hasta luego",
+   "risk": "low",
+   "rule_card": {
+    "summary": "Приветствие зависит от времени дня: утром buenos días, после обеда buenas tardes, поздно вечером и ночью buenas noches. Фразы готовые, слова в них не меняются.",
+    "pattern": null,
+    "examples": [
+     "*Buenos días*, Marta. — Доброе утро, Марта.",
+     "*Buenas tardes*, Luis. — Добрый день, Луис.",
+     "*Buenas noches*, Ana. — Добрый вечер, Ана. Или: Спокойной ночи, Ана.",
+     "Adiós, *hasta mañana*. — Пока, до завтра."
+    ],
+    "trap": "Buenos días похоже на «добрый день», но в пять часов дня так не здороваются: нужно buenas tardes."
+   },
+   "notes": {
+    "tests": "Choosing the greeting that fits the time of day, in its fixed form: buenos días in the morning, buenas tardes in the afternoon, buenas noches late in the evening.",
+    "mistakes": [
+     {
+      "tag": "es-buenos-tardes",
+      "family": "gender",
+      "owner": "es-a0-greetings",
+      "slot": "main",
+      "what_ru": "Говорит buenos вместо buenas перед tardes.",
+      "what_en": "Says buenos instead of buenas with tardes.",
+      "wrong": "(17:00) Buenos tardes, Ana.",
+      "right": "(17:00) Buenas tardes, Ana.",
+      "from_russian": "«День» и «вечер» в русском мужского рода, а tarde женского."
+     },
+     {
+      "tag": "es-buenos-dias-afternoon",
+      "family": "word-choice",
+      "owner": "es-a0-greetings",
+      "slot": "main",
+      "what_ru": "Здоровается словами buenos días ближе к вечеру.",
+      "what_en": "Greets with buenos días in the late afternoon.",
+      "wrong": "(17:00) Buenos días, Ana.",
+      "right": "(17:00) Buenas tardes, Ana.",
+      "from_russian": "«Добрый день» говорят и в пять часов, а buenos días кажется его точным переводом."
+     },
+     {
+      "tag": "es-buenas-dias",
+      "family": "gender",
+      "owner": "es-a0-greetings",
+      "slot": "morning",
+      "what_ru": "Говорит buenas с días: слово día кончается на -a.",
+      "what_en": "Says buenas with días, because día ends in -a.",
+      "wrong": "(9:00) Buenas días, Luis.",
+      "right": "(9:00) Buenos días, Luis.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-bueno-dia",
+      "family": "literal",
+      "owner": "es-a0-greetings",
+      "slot": "morning",
+      "what_ru": "Говорит в единственном числе: bueno día.",
+      "what_en": "Uses the full singular form bueno día.",
+      "wrong": "(9:00) Bueno día, Luis.",
+      "right": "(9:00) Buenos días, Luis.",
+      "from_russian": "«Добрый день» и «доброе утро» стоят в единственном числе."
+     },
+     {
+      "tag": "es-buenas-tardes-at-night",
+      "family": "word-choice",
+      "owner": "es-a0-greetings",
+      "slot": "night",
+      "what_ru": "Здоровается поздно вечером словами buenas tardes: buenas noches знает только как «спокойной ночи».",
+      "what_en": "Greets with buenas tardes late in the evening, taking buenas noches for a goodnight only.",
+      "wrong": "(23:00) Hola, buenas tardes, Ana.",
+      "right": "(23:00) Hola, buenas noches, Ana.",
+      "from_russian": "«Спокойной ночи» говорят только на прощание, а при встрече и поздно вечером говорят «добрый вечер»."
+     },
+     {
+      "tag": "es-buenos-noches",
+      "family": "gender",
+      "owner": "es-a0-greetings",
+      "slot": "night",
+      "what_ru": "Говорит buenos вместо buenas перед noches.",
+      "what_en": "Says buenos instead of buenas with noches.",
+      "wrong": "(23:00) Hola, buenos noches, Ana.",
+      "right": "(23:00) Hola, buenas noches, Ana.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "buenos días, the morning greeting",
+      "tag": "es-buenos-dias-afternoon"
+     },
+     {
+      "form": "buenas tardes, the afternoon greeting",
+      "tag": "es-buenas-tardes-at-night"
+     }
+    ],
+    "both_fine": [
+     "Buenos días. / Buen día. (much of Latin America)",
+     "Buena tarde and buena noche are heard in Colombia and elsewhere: never wrong options",
+     "Buenas. (colloquial, at any hour)",
+     "Hola. / Hola, buenas tardes. (hola fits at any hour)",
+     "Adiós and hasta luego are also said as a greeting by people who pass each other in the street without stopping",
+     "Buenos días, buenas tardes and buenas noches can also close a conversation politely",
+     "Adiós. / Hasta luego. / Chao. / Hasta pronto. (never one against another)"
+    ]
+   },
+   "cautions": [
+    "Give the hour, and use only 8:00 to 11:00, 16:00 to 18:00 and after 22:30: the borders between the greetings vary by country and season.",
+    "Give the hour in figures only: telling the time is not taught yet.",
+    "Buenas noches greets and says goodbye alike. Never offer a farewell as a wrong greeting: adiós and hasta luego are said in passing.",
+    "Farewells (adiós, hasta luego, hasta mañana) may be in a sentence, but do not test one against another.",
+    "Never set buen día, buena tarde, buena noche or a bare buenas as a wrong option. Never offer hola as wrong."
+   ]
+  },
+  {
+   "id": "es-a0-el-la",
+   "level": "A0",
+   "order": 3,
+   "prerequisites": [],
+   "type": "grammar",
+   "title_ru": "El или la: род существительного",
+   "title_en": "El or la: noun gender",
+   "risk": "high",
+   "rule_card": {
+    "summary": "У каждого испанского существительного есть род: мужской, с артиклем el, или женский, с артиклем la. Слова на -o обычно мужские, на -a обычно женские. Род часто не совпадает с русским, поэтому учи слово сразу с el или la.",
+    "pattern": "el + libro · la + casa",
+    "examples": [
+     "*El* libro es interesante. — Книга интересная.",
+     "*La* casa es grande. — Дом большой.",
+     "*La* mesa es grande. — Стол большой."
+    ],
+    "trap": "«Дом» мужского рода, и хочется сказать el casa. Смотри на испанское слово: casa кончается на -a, значит la casa."
+   },
+   "notes": {
+    "tests": "Choosing el or la for a singular noun in -o or -a (or a shared word such as hotel) by its Spanish gender, and not leaving the article out.",
+    "mistakes": [
+     {
+      "tag": "es-el-for-la",
+      "family": "gender",
+      "owner": "es-a0-el-la",
+      "slot": "main",
+      "what_ru": "Ставит el перед словом женского рода.",
+      "what_en": "Uses el with a feminine noun.",
+      "wrong": "El casa es grande.",
+      "right": "La casa es grande.",
+      "from_russian": "«Дом» мужского рода, и русский род переносят на casa."
+     },
+     {
+      "tag": "es-article-omitted",
+      "family": "articles",
+      "owner": "es-a0-el-la",
+      "slot": "main",
+      "what_ru": "Пропускает артикль перед известным предметом.",
+      "what_en": "Leaves out the article before a known thing.",
+      "wrong": "Casa es grande.",
+      "right": "La casa es grande.",
+      "from_russian": "В русском артиклей нет: «Дом большой»."
+     },
+     {
+      "tag": "es-la-for-el",
+      "family": "gender",
+      "owner": "es-a0-el-la",
+      "slot": "el-right",
+      "what_ru": "Ставит la перед словом мужского рода.",
+      "what_en": "Uses la with a masculine noun.",
+      "wrong": "La libro es interesante.",
+      "right": "El libro es interesante.",
+      "from_russian": "«Книга» женского рода, и русский род переносят на libro."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the other article",
+      "tag": "es-el-for-la"
+     },
+     {
+      "form": "a noun with no article",
+      "tag": "es-article-omitted"
+     }
+    ],
+    "both_fine": [
+     "el mar / la mar, el radio / la radio, el azúcar / la azúcar, el internet / la internet: both genders are used",
+     "el estudiante / la estudiante, el artista / la artista, el médico / la médico: the article follows the person",
+     "La casa es grande. / Una casa es grande. / Mi casa es grande. (another word before the noun is a different meaning, not a mistake)"
+    ]
+   },
+   "cautions": [
+    "In the el-right slot the second wrong option is the dropped article (Libro es interesante): only in the kinds whose options are whole sentences (pick_sentence, pick_reply), or in a contrast exercise.",
+    "Put the noun first, before es, when the article is dropped: after ser and after a preposition a bare noun can be right (es médico, en casa). Never a city or a person's name.",
+    "Never use a noun that is right with both articles, with or without a change of meaning: el cámara (cameraman) / la cámara, el policía / la policía, el guía / la guía, el capital / la capital, el defensa / la defensa, el batería / la batería, el modelo / la modelo.",
+    "Leave out nouns that break the signal (día, mano, foto, moto, mapa, problema), nouns that begin with a stressed a (agua, aula, arma) and nouns in -e, -ción, -dad: they are A1. El hotel, el hospital and el doctor are fine.",
+    "Use only adjectives with one form for both genders: grande, interesante, importante, excelente.",
+    "Where the Russian gender is the same as the Spanish (la escuela, la lámpara), do not explain the mistake by Russian."
+   ]
+  },
+  {
+   "id": "es-a0-un-una",
+   "level": "A0",
+   "order": 4,
+   "prerequisites": [
+    "es-a0-el-la"
+   ],
+   "type": "grammar",
+   "title_ru": "Un и una: Es un libro",
+   "title_en": "Un and una: Es un libro",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Когда впервые называешь предмет («это книга»), перед ним ставят un или una: un с мужским родом, una с женским.",
+    "pattern": "es un + libro · es una + casa",
+    "examples": [
+     "Es *un* libro. — Это книга.",
+     "Es *una* mesa. — Это стол.",
+     "Madrid es *una* ciudad grande. — Мадрид большой город."
+    ],
+    "trap": "«Это книга» тянет сказать Es libro. Перед предметом нужен артикль: Es un libro. И не uno: uno говорят, когда просто считают."
+   },
+   "notes": {
+    "tests": "Putting un or una, by the noun's gender, before a singular noun that names a thing after es, and not the bare noun or uno.",
+    "mistakes": [
+     {
+      "tag": "es-un-omitted",
+      "family": "articles",
+      "owner": "es-a0-un-una",
+      "slot": "una-right",
+      "what_ru": "Называет предмет без артикля.",
+      "what_en": "Names a thing with no article.",
+      "wrong": "Es mesa grande.",
+      "right": "Es una mesa grande.",
+      "from_russian": "В русском «Это большой стол» артикля нет."
+     },
+     {
+      "tag": "es-una-for-un",
+      "family": "gender",
+      "owner": "es-a0-un-una",
+      "slot": "main",
+      "what_ru": "Ставит una перед словом мужского рода.",
+      "what_en": "Uses una with a masculine noun.",
+      "wrong": "Es una libro interesante.",
+      "right": "Es un libro interesante.",
+      "from_russian": "«Книга» женского рода, и русский род переносят на libro."
+     },
+     {
+      "tag": "es-uno-before-noun",
+      "family": "noun-forms",
+      "owner": "es-a0-un-una",
+      "slot": "main",
+      "what_ru": "Ставит перед существительным uno, слово для счёта.",
+      "what_en": "Uses the counting word uno before a noun.",
+      "wrong": "Es uno libro interesante.",
+      "right": "Es un libro interesante.",
+      "from_russian": "Русское «один» перед существительным не сокращается: «один дом»."
+     },
+     {
+      "tag": "es-un-for-una",
+      "family": "gender",
+      "owner": "es-a0-un-una",
+      "slot": "una-right",
+      "what_ru": "Ставит un перед словом женского рода.",
+      "what_en": "Uses un with a feminine noun.",
+      "wrong": "Es un mesa grande.",
+      "right": "Es una mesa grande.",
+      "from_russian": "«Стол» мужского рода, и русский род переносят на mesa."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the bare noun",
+      "tag": "es-un-omitted"
+     },
+     {
+      "form": "the counting word uno",
+      "tag": "es-uno-before-noun"
+     }
+    ],
+    "both_fine": [
+     "Es un libro. / Es el libro. (el is right for a known thing): never offer el against un or la against una",
+     "Es médico. / Es un médico. (jobs usually have no article, un is possible)",
+     "un estudiante / una estudiante, un artista / una artista: by the person",
+     "un radio / una radio (the gender varies by country)"
+    ]
+   },
+   "cautions": [
+    "Es libro interesante beside una libro or uno libro: only in the kinds whose options are whole sentences (pick_sentence, pick_reply), or in a contrast exercise. In a gap the missing article stands beside un mesa.",
+    "For the missing article prefer a noun with an adjective (Es libro interesante): a bare noun after es can be right when it names a class or a function (ahora es hotel). Never use it with a job, a nationality, a material, food or drink, or after no.",
+    "Never use a noun that is right with both articles: cámara, policía, guía, capital, batería. Never a feminine noun that begins with a stressed a (un aula, un arma).",
+    "Adjectives only with one form for both genders, always after the noun: grande, interesante, excelente.",
+    "Uno only before a masculine noun; uno mesa has two faults at once.",
+    "Nouns as in es-a0-el-la: -o and -a, plus hotel and hospital. Ciudad is on the card and may be used, always with a right una; do not test its gender."
+   ]
+  },
+  {
+   "id": "es-a0-no",
+   "level": "A0",
+   "order": 5,
+   "prerequisites": [
+    "es-a0-ser"
+   ],
+   "type": "grammar",
+   "title_ru": "No перед глаголом: No soy médico",
+   "title_en": "No before the verb: No soy médico",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Чтобы сказать «не», поставь no прямо перед глаголом: no soy. В ответе «Нет, я не…» no звучит дважды: первое значит «нет», второе «не».",
+    "pattern": "no + soy / eres / es…",
+    "examples": [
+     "*No soy* médico. — Я не врач.",
+     "Luis *no es* estudiante. — Луис не студент.",
+     "¿Eres Luis? No, *no soy* Luis. — Ты Луис? Нет, я не Луис."
+    ],
+    "trap": "В «Я не врач» частица «не» стоит перед словом «врач», поэтому хочется сказать Yo soy no médico. Место no — перед глаголом: Yo no soy médico."
+   },
+   "notes": {
+    "tests": "Placing no directly before the form of ser, and saying no twice in an answer that denies the fact again (No, no soy Ana).",
+    "mistakes": [
+     {
+      "tag": "es-no-after-verb",
+      "family": "word-order",
+      "owner": "es-a0-no",
+      "slot": "main",
+      "what_ru": "Ставит no после глагола, перед словом, которое отрицает.",
+      "what_en": "Puts no after the verb, before the word it denies.",
+      "wrong": "Yo soy no médico.",
+      "right": "Yo no soy médico.",
+      "from_russian": "В «Я не врач» частица «не» стоит прямо перед существительным, ведь глагола там нет."
+     },
+     {
+      "tag": "es-no-before-subject",
+      "family": "word-order",
+      "owner": "es-a0-no",
+      "slot": "main",
+      "what_ru": "Ставит no в начало, перед подлежащим.",
+      "what_en": "Puts no before the subject instead of before the verb.",
+      "wrong": "No yo soy médico.",
+      "right": "Yo no soy médico.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-ser-omitted",
+      "family": "be",
+      "owner": "es-a0-ser",
+      "slot": "main",
+      "what_ru": "Пропускает глагол после no.",
+      "what_en": "Leaves out the verb after no.",
+      "wrong": "Yo no médico.",
+      "right": "Yo no soy médico.",
+      "from_russian": "В русском «Я не врач» глагола нет."
+     },
+     {
+      "tag": "es-single-no",
+      "family": "literal",
+      "owner": "es-a0-no",
+      "slot": "answer",
+      "what_ru": "В ответе говорит no один раз там, где нужно два.",
+      "what_en": "Says no once in an answer that needs it twice.",
+      "wrong": "¿Eres Ana? No, soy Ana, soy Marta.",
+      "right": "¿Eres Ana? No, no soy Ana, soy Marta.",
+      "from_russian": "В русском два разных слова, «нет» и «не». В испанском оба no, и второе кажется лишним повтором."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "no after the verb",
+      "tag": "es-no-after-verb"
+     },
+     {
+      "form": "one no for two",
+      "tag": "es-single-no"
+     }
+    ],
+    "both_fine": [
+     "Yo no soy médico. / No soy médico. (the pronoun may be dropped)",
+     "¿Eres Ana? No soy Ana, soy Marta. (one no, with no comma after it, is a right answer)",
+     "No, soy Marta. (no, then the true fact, is right)",
+     "No, yo soy médico. (with a comma: no to the question, then a fact)",
+     "Ana no es médica. / Ana no es médico. (both are used of a woman)",
+     "¿No eres Ana? (a negative question is right)"
+    ]
+   },
+   "cautions": [
+    "The one-no mistake is wrong only when the answer has a comma after the first no and repeats the denied fact: ¿Eres Ana? No, soy Ana, soy Marta. Without the comma (No soy Ana, soy Marta) it is right: never an option.",
+    "es-no-after-verb beside es-single-no (No, soy no Ana, soy Marta): only in the kinds whose options are whole sentences (pick_sentence, pick_reply), or in a contrast exercise. Never the dropped verb there: No, no Ana, Marta can be said.",
+    "No before the subject differs from a right sentence only by a comma (No, yo soy médico): give the meaning («Я не врач») and never build it as an answer to a question.",
+    "Never use sino or a contrast of two nouns (no yo, sino Ana; es no médico, sino...): there no may stand before another word. Never no fumador, no violento and the like. Personal no médico is right, so no médico stands only after a person and ser; a name (Yo soy no Luis) is the safest.",
+    "The dropped verb never stands in a short reply or after y (Ana es médica, yo no is right)."
+   ]
+  },
+  {
+   "id": "es-a0-me-llamo",
+   "level": "A0",
+   "order": 6,
+   "prerequisites": [
+    "es-a0-ser"
+   ],
+   "type": "set_phrases",
+   "title_ru": "Me llamo Ana: как сказать имя",
+   "title_en": "Me llamo Ana: saying your name",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Имя называют готовой фразой me llamo, дословно «я называюсь». Глагол в ней уже есть, поэтому es не добавляют. Можно сказать и Mi nombre es Ana.",
+    "pattern": "me llamo · te llamas · se llama",
+    "examples": [
+     "*Me llamo* Ana. — Меня зовут Ана.",
+     "¿Cómo *te llamas*? — Как тебя зовут?",
+     "El médico *se llama* Luis. — Врача зовут Луис."
+    ],
+    "trap": "«Меня зовут» и «моё имя» смешиваются, и выходит Mi llamo Ana. Правильно Me llamo Ana."
+   },
+   "notes": {
+    "tests": "Giving and asking a name with the fixed phrases me llamo, te llamas, se llama and mi nombre es, with the right small word and nothing added.",
+    "mistakes": [
+     {
+      "tag": "es-me-llamo-es",
+      "family": "literal",
+      "owner": "es-a0-me-llamo",
+      "slot": "main",
+      "what_ru": "Добавляет es после me llamo или se llama.",
+      "what_en": "Adds es after me llamo or se llama.",
+      "wrong": "Yo me llamo es Ana.",
+      "right": "Yo me llamo Ana.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-llamo-without-me",
+      "family": "pronouns",
+      "owner": "es-a0-me-llamo",
+      "slot": "main",
+      "what_ru": "Пропускает me, te или se.",
+      "what_en": "Leaves out me, te or se.",
+      "wrong": "Yo llamo Ana.",
+      "right": "Yo me llamo Ana.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-mi-llamo",
+      "family": "pronouns",
+      "owner": "es-a0-me-llamo",
+      "slot": "main",
+      "what_ru": "Говорит mi («мой») вместо me.",
+      "what_en": "Uses the possessive mi instead of me.",
+      "wrong": "Yo mi llamo Ana.",
+      "right": "Yo me llamo Ana.",
+      "from_russian": "«Меня зовут» и «моё имя» значат одно и то же, и me llamo смешивают с mi nombre."
+     },
+     {
+      "tag": "es-llamar-person-mixed",
+      "family": "agreement",
+      "owner": "es-a0-me-llamo",
+      "slot": "main",
+      "what_ru": "Ставит se для любого лица: yo se llamo, se llamas.",
+      "what_en": "Uses se for every person: yo se llamo, se llamas.",
+      "wrong": "Yo se llamo Ana.",
+      "right": "Yo me llamo Ana.",
+      "from_russian": "В «называюсь», «называешься», «называется» частица -ся (-сь) для всех лиц одна, и se берут как такую же неизменную частицу."
+     },
+     {
+      "tag": "es-ser-omitted",
+      "family": "be",
+      "owner": "es-a0-ser",
+      "slot": "nombre",
+      "what_ru": "Пропускает es после mi nombre.",
+      "what_en": "Leaves out es after mi nombre.",
+      "wrong": "Mi nombre Ana.",
+      "right": "Mi nombre es Ana.",
+      "from_russian": "В русском «Моё имя Ана» глагола нет."
+     },
+     {
+      "tag": "es-infinitive-for-present",
+      "family": "verb-forms",
+      "owner": "es-a0-ser",
+      "slot": "nombre",
+      "what_ru": "Ставит ser вместо es после mi nombre.",
+      "what_en": "Uses ser instead of es after mi nombre.",
+      "wrong": "Mi nombre ser Ana.",
+      "right": "Mi nombre es Ana.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "me llamo mixed with mi nombre es",
+      "tag": "es-me-llamo-es"
+     },
+     {
+      "form": "the possessive mi",
+      "tag": "es-mi-llamo"
+     }
+    ],
+    "both_fine": [
+     "Me llamo Ana. / Soy Ana. / Mi nombre es Ana. (never one against another)",
+     "¿Cómo te llamas? / ¿Cuál es tu nombre? / ¿Cómo es tu nombre? (the last in Latin America)",
+     "¿Cómo te llamas? / ¿Cómo se llama? (to one person politely) / ¿Cómo te llamás? (with vos)",
+     "¿Cómo te llamas tú? / ¿Cómo tú te llamas? (the last in the Caribbean)",
+     "Yo me llamo Ana. / Me llamo Ana."
+    ]
+   },
+   "cautions": [
+    "Mixed persons are often right with another meaning: Te llamo Ana (I call you Ana), Me llamas Ana (you call me Ana), Me llama Ana (Ana is calling me), Mi amigo me llama Luis, ¿Cómo te llama? Never offer these. Safe mixtures: se llamas, and yo se llamo with the word yo.",
+    "Never se llamo without the word yo: it reads as se llamó with the accent dropped.",
+    "In a question (¿Cómo te llamas?) the wrong options are ¿Cómo se llamas? and ¿Cómo llamas? The second can mean how someone phones, so give the scene: Hola, soy Ana. ¿Cómo llamas?",
+    "Never write Llamo a Ana or put a comma after llamo: I am phoning Ana is right.",
+    "Mi and tu stand only inside mi nombre and tu nombre: possessives are taught later.",
+    "Where se llama is right, the wrong options are El médico se llama es Luis and El médico llama Luis, with the Russian meaning shown. Never me or te there: El médico te llama Luis is right.",
+    "A kept yo needs a reason: Hola, yo me llamo Ana. ¿Y tú? Without yo, the wrong options are Me llamo es Ana, Llamo Ana and Mi llamo Ana."
+   ]
+  },
+  {
+   "id": "es-a0-plural",
+   "level": "A0",
+   "order": 7,
+   "prerequisites": [
+    "es-a0-el-la",
+    "es-a0-un-una"
+   ],
+   "type": "grammar",
+   "title_ru": "Множественное число: los libros, las mesas",
+   "title_en": "Plural: los libros, las mesas",
+   "risk": "low",
+   "rule_card": {
+    "summary": "Когда предметов несколько, меняются оба слова: el → los, la → las, а к существительному добавляют -s после гласной и -es после согласной.",
+    "pattern": "el libro → los libros · la mesa → las mesas · el hotel → los hoteles",
+    "examples": [
+     "*Los libros* son interesantes. — Книги интересные.",
+     "*Las casas* son grandes. — Дома большие.",
+     "Madrid y Moscú son *ciudades* grandes. — Мадрид и Москва большие города."
+    ],
+    "trap": "В русском меняется только слово «отель», артикля нет, и выходит El hoteles. Меняй оба слова: los hoteles."
+   },
+   "notes": {
+    "tests": "Making a noun with its article plural: los or las by gender, and -s after a vowel or -es after a consonant.",
+    "mistakes": [
+     {
+      "tag": "es-singular-article-plural-noun",
+      "family": "agreement",
+      "owner": "es-a0-plural",
+      "slot": "las-right",
+      "what_ru": "Ставит во множественное число существительное, а артикль оставляет в единственном.",
+      "what_en": "Makes the noun plural but leaves the article singular.",
+      "wrong": "La mesas son grandes.",
+      "right": "Las mesas son grandes.",
+      "from_russian": "В русском артикля нет, и менять его не привыкли."
+     },
+     {
+      "tag": "es-singular-noun-plural-article",
+      "family": "noun-forms",
+      "owner": "es-a0-plural",
+      "slot": "main",
+      "what_ru": "Меняет артикль, а существительное оставляет в единственном числе.",
+      "what_en": "Makes the article plural but leaves the noun singular.",
+      "wrong": "Los hotel son grandes.",
+      "right": "Los hoteles son grandes.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-plural-s-after-consonant",
+      "family": "noun-forms",
+      "owner": "es-a0-plural",
+      "slot": "main",
+      "what_ru": "После согласной добавляет только -s.",
+      "what_en": "Adds only -s after a consonant.",
+      "wrong": "Los hotels son grandes.",
+      "right": "Los hoteles son grandes.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-los-for-las",
+      "family": "gender",
+      "owner": "es-a0-plural",
+      "slot": "las-right",
+      "what_ru": "Ставит los перед словом женского рода.",
+      "what_en": "Uses los with a feminine plural noun.",
+      "wrong": "Los mesas son grandes.",
+      "right": "Las mesas son grandes.",
+      "from_russian": "В русском во множественном числе род не виден: «эти столы», «эти книги»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the singular article",
+      "tag": "es-singular-article-plural-noun"
+     },
+     {
+      "form": "the singular noun",
+      "tag": "es-singular-noun-plural-article"
+     }
+    ],
+    "both_fine": [
+     "los clubes / los clubs (both are right)",
+     "los hoteles / unos hoteles / hoteles (the article depends on the meaning): never one against another",
+     "los estudiantes / las estudiantes, los artistas / las artistas: by the people in the group"
+    ]
+   },
+   "cautions": [
+    "El hoteles beside los hotel or los hotels, and las mesa beside los mesas: only in the kinds whose options are whole sentences (pick_sentence, pick_reply), or in a contrast exercise.",
+    "Only -s after a consonant: use native or settled nouns (hotel, hospital, ciudad, profesor, doctor, color, animal). Never recent loans, whose plural in -s is right: chats, robots, blogs, clubs, tickets, bots.",
+    "The adjective after son is already given in the plural and is never what is tested: its rule is the next theme. Only grandes, interesantes, importantes and excelentes, which take -s after a vowel just as nouns do; never one that changes by gender.",
+    "Skip words that change spelling or accent (lápiz, luz, estación, joven), nouns in a stressed -í or -ú, words always in the plural (gafas) and days of the week."
+   ]
+  },
+  {
+   "id": "es-a0-adjectives",
+   "level": "A0",
+   "order": 8,
+   "prerequisites": [
+    "es-a0-el-la",
+    "es-a0-plural"
+   ],
+   "type": "grammar",
+   "title_ru": "Una casa bonita, libros nuevos: прилагательное",
+   "title_en": "Una casa bonita, libros nuevos: adjective endings",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Прилагательное меняется вместе с существительным: bonito, bonita, bonitos, bonitas. У слов на -e, как grande, и у таких, как fácil, форма для обоих родов одна.",
+    "pattern": "libro nuevo · casa nueva · libros nuevos · casas nuevas",
+    "examples": [
+     "Es una casa *bonita*. — Это красивый дом.",
+     "Los libros son *nuevos*. — Книги новые.",
+     "Las mesas son *grandes*. — Столы большие."
+    ],
+    "trap": "«Красивые» одно для всех родов, и о домах говорят Las casas son bonitos. Но casa женского рода: Las casas son bonitas."
+   },
+   "notes": {
+    "tests": "Matching the ending of a common adjective to the gender and number of its noun, after ser or right after the noun, and keeping one form for both genders in grande or fácil.",
+    "mistakes": [
+     {
+      "tag": "es-adj-masc-plural-for-fem",
+      "family": "gender",
+      "owner": "es-a0-adjectives",
+      "slot": "main",
+      "what_ru": "Ставит мужскую форму множественного числа со словом женского рода.",
+      "what_en": "Uses the masculine plural adjective with a feminine noun.",
+      "wrong": "Las casas son bonitos.",
+      "right": "Las casas son bonitas.",
+      "from_russian": "Русское «красивые» одно для всех родов."
+     },
+     {
+      "tag": "es-adj-singular-for-plural",
+      "family": "agreement",
+      "owner": "es-a0-adjectives",
+      "slot": "main",
+      "what_ru": "Оставляет прилагательное в единственном числе при множественном.",
+      "what_en": "Keeps the adjective singular with a plural noun.",
+      "wrong": "Las casas son bonita.",
+      "right": "Las casas son bonitas.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-los-for-las",
+      "family": "gender",
+      "owner": "es-a0-plural",
+      "slot": "one-form",
+      "what_ru": "Ставит los перед словом женского рода.",
+      "what_en": "Uses los with a feminine plural noun.",
+      "wrong": "Los casas son grandes.",
+      "right": "Las casas son grandes.",
+      "from_russian": "В русском во множественном числе род не виден: «эти дома», «эти книги»."
+     },
+     {
+      "tag": "es-adj-masc-for-fem",
+      "family": "gender",
+      "owner": "es-a0-adjectives",
+      "slot": "fem-singular",
+      "what_ru": "Ставит мужскую форму прилагательного со словом женского рода.",
+      "what_en": "Uses the masculine adjective with a feminine noun.",
+      "wrong": "Es una casa bonito.",
+      "right": "Es una casa bonita.",
+      "from_russian": "«Красивый дом»: окончание выбирают по роду русского слова."
+     },
+     {
+      "tag": "es-un-for-una",
+      "family": "gender",
+      "owner": "es-a0-un-una",
+      "slot": "fem-singular",
+      "what_ru": "Ставит un перед словом женского рода.",
+      "what_en": "Uses un with a feminine noun.",
+      "wrong": "Es un casa bonita.",
+      "right": "Es una casa bonita.",
+      "from_russian": "«Дом» мужского рода, и русский род переносят на casa."
+     },
+     {
+      "tag": "es-adj-fem-for-masc",
+      "family": "gender",
+      "owner": "es-a0-adjectives",
+      "slot": "masc-singular",
+      "what_ru": "Ставит женскую форму прилагательного со словом мужского рода.",
+      "what_en": "Uses the feminine adjective with a masculine noun.",
+      "wrong": "Es un libro nueva.",
+      "right": "Es un libro nuevo.",
+      "from_russian": "«Новая книга»: окончание выбирают по роду русского слова."
+     },
+     {
+      "tag": "es-una-for-un",
+      "family": "gender",
+      "owner": "es-a0-un-una",
+      "slot": "masc-singular",
+      "what_ru": "Ставит una перед словом мужского рода.",
+      "what_en": "Uses una with a masculine noun.",
+      "wrong": "Es una libro nuevo.",
+      "right": "Es un libro nuevo.",
+      "from_russian": "«Книга» женского рода, и русский род переносят на libro."
+     },
+     {
+      "tag": "es-granda",
+      "family": "gender",
+      "owner": "es-a0-adjectives",
+      "slot": "one-form",
+      "what_ru": "Придумывает родовое окончание там, где форма одна: granda, grandas.",
+      "what_en": "Invents a gender ending for an adjective that has one form: granda, grandas.",
+      "wrong": "Las casas son grandas.",
+      "right": "Las casas son grandes.",
+      "from_russian": "«Большой» и «большая» различаются по роду, и такую же пару ищут у grande."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the masculine plural adjective",
+      "tag": "es-adj-masc-plural-for-fem"
+     },
+     {
+      "form": "the singular adjective",
+      "tag": "es-adj-singular-for-plural"
+     }
+    ],
+    "both_fine": [
+     "una casa bonita / una bonita casa (the adjective before the noun is right for some adjectives)",
+     "una ciudad grande / una gran ciudad",
+     "camisas rosa / camisas rosas, and the same with naranja and other colours named after things",
+     "bonita / linda / hermosa (the choice of word varies by country)"
+    ]
+   },
+   "cautions": [
+    "Always write the adjective after the noun, and never offer its place as a mistake.",
+    "Las casas son grandes against grandas and grande (es-adj-singular-for-plural): only in the kinds whose options are whole sentences (pick_sentence, pick_reply), or in a contrast exercise.",
+    "One form for both genders: only grande, interesante, importante, excelente, inteligente, fácil, difícil. Never say that every adjective in a consonant has one form: trabajador and español do change.",
+    "When the subject is people, make the gender certain by names (Ana y Marta); a mixed group takes the masculine. Never soy, eres, somos or sois with no name.",
+    "Skip colours named after things, joven, buen and gran.",
+    "Let masculine words be right too (un libro nuevo, los libros nuevos), so that the feminine ending does not give the answer away."
+   ]
+  },
+  {
+   "id": "es-a0-origin",
+   "level": "A0",
+   "order": 9,
+   "prerequisites": [
+    "es-a0-ser",
+    "es-a0-no",
+    "es-a0-adjectives"
+   ],
+   "type": "grammar",
+   "title_ru": "Soy de Rusia, soy ruso: откуда ты",
+   "title_en": "Soy de Rusia, soy ruso: where you are from",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Сказать, откуда ты, можно двумя способами: soy de + место или soy + национальность. Слово национальности меняется по роду: ruso, rusa, español, española.",
+    "pattern": "soy de + Rusia · soy + ruso / rusa · ¿De dónde eres?",
+    "examples": [
+     "Soy *de* Moscú. — Я из Москвы.",
+     "Marta es *española*. — Марта испанка.",
+     "¿*De dónde* eres? — Откуда ты?"
+    ],
+    "trap": "«Откуда» по-русски одно слово, а по-испански два: de dónde. Поэтому в вопросе теряют de: ¿Dónde eres?"
+   },
+   "notes": {
+    "tests": "Saying where someone is from with ser de plus a place or ser plus a nationality word that agrees with the person, and asking it with ¿De dónde eres?",
+    "mistakes": [
+     {
+      "tag": "es-origin-without-de",
+      "family": "prepositions",
+      "owner": "es-a0-origin",
+      "slot": "main",
+      "what_ru": "Пропускает de перед названием места.",
+      "what_en": "Leaves out de before the place.",
+      "wrong": "Yo soy Moscú.",
+      "right": "Yo soy de Moscú.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-desde-for-de",
+      "family": "prepositions",
+      "owner": "es-a0-origin",
+      "slot": "question",
+      "what_ru": "Говорит desde вместо de.",
+      "what_en": "Uses desde instead of de for origin.",
+      "wrong": "¿Desde dónde eres?",
+      "right": "¿De dónde eres?",
+      "from_russian": "Русское «из» переводят и как de, и как desde, и для происхождения берут не то слово."
+     },
+     {
+      "tag": "es-ser-omitted",
+      "family": "be",
+      "owner": "es-a0-ser",
+      "slot": "main",
+      "what_ru": "Пропускает глагол ser.",
+      "what_en": "Leaves out the verb ser.",
+      "wrong": "Yo de Moscú.",
+      "right": "Yo soy de Moscú.",
+      "from_russian": "В русском «Я из Москвы» глагола нет."
+     },
+     {
+      "tag": "es-de-before-nationality",
+      "family": "word-choice",
+      "owner": "es-a0-origin",
+      "slot": "nationality",
+      "what_ru": "Ставит de перед словом национальности.",
+      "what_en": "Puts de before the nationality word.",
+      "wrong": "Ana es de rusa.",
+      "right": "Ana es rusa.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-adj-masc-for-fem",
+      "family": "gender",
+      "owner": "es-a0-adjectives",
+      "slot": "nationality",
+      "what_ru": "Говорит о женщине мужской формой: ruso вместо rusa.",
+      "what_en": "Uses the masculine nationality word for a woman.",
+      "wrong": "Ana es ruso.",
+      "right": "Ana es rusa.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-donde-without-de",
+      "family": "prepositions",
+      "owner": "es-a0-origin",
+      "slot": "question",
+      "what_ru": "Пропускает de в вопросе «Откуда ты?».",
+      "what_en": "Leaves out de in the question about origin.",
+      "wrong": "¿Dónde eres?",
+      "right": "¿De dónde eres?",
+      "from_russian": "«Откуда» одно слово, и de в нём не слышно."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "desde",
+      "tag": "es-desde-for-de"
+     },
+     {
+      "form": "dónde with no de",
+      "tag": "es-donde-without-de"
+     },
+     {
+      "form": "the bare place name",
+      "tag": "es-origin-without-de"
+     }
+    ],
+    "both_fine": [
+     "Soy de Rusia. / Soy ruso. (never one against another)",
+     "Soy de Moscú. / Yo soy de Moscú.",
+     "Soy de Argentina. / Soy de la Argentina, and the same with Perú, Ecuador, Estados Unidos",
+     "¿De dónde eres? / ¿De dónde eres tú? / ¿De dónde tú eres? (Caribbean) / ¿De dónde sos? (with vos)",
+     "Soy ruso. / Soy un ruso. (un is possible with emphasis): never a wrong option",
+     "estadounidense / norteamericano / americano (all are used)"
+    ]
+   },
+   "cautions": [
+    "Make the gender certain in the nationality slot: a clear man's or woman's name, never Soy ___ alone.",
+    "Yo soy desde Moscú beside Yo soy Moscú or Yo de Moscú: only in the kinds whose options are whole sentences (pick_sentence, pick_reply), or in a contrast exercise.",
+    "The dropped verb stands only in a sentence of its own. Ana es de Madrid y yo de Moscú is right, and Ana de Moscú is a right phrase.",
+    "The missing de needs the meaning of origin: Yo soy Madrid can be a slogan, so show the translation or a question about origin.",
+    "A nationality is written with a small letter in Spanish: never test it. Skip nationality words with one form in -e or -a (belga, canadiense) when the gender is tested."
+   ]
+  },
+  {
+   "id": "es-a0-possessives",
+   "level": "A0",
+   "order": 10,
+   "prerequisites": [
+    "es-a0-ser",
+    "es-a0-plural",
+    "es-a0-adjectives"
+   ],
+   "type": "grammar",
+   "title_ru": "Mi, tu, su, nuestro: чей",
+   "title_en": "Mi, tu, su, nuestro: whose",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Mi, tu, su, nuestro, vuestro подстраиваются под слово после них, а не под владельца: mi amigo, но mis amigos. Su значит и «его», и «её», и «их». У nuestro и vuestro меняется ещё и род.",
+    "pattern": "mi / mis · tu / tus · su / sus · nuestro, -a, -os, -as",
+    "examples": [
+     "*Mis* amigos son de Madrid. — Мои друзья из Мадрида.",
+     "*Nuestra* casa es grande. — Наш дом большой.",
+     "Ana y Luis son de Moscú. *Su* casa es grande. — Ана и Луис из Москвы. Их дом большой."
+    ],
+    "trap": "«Их» тянет к множественному числу: sus casa. Но дом один, значит su casa."
+   },
+   "notes": {
+    "tests": "Choosing mi, tu, su, nuestro or vuestro before a noun and matching its number, and for nuestro and vuestro its gender, to the thing owned and not to the owner.",
+    "mistakes": [
+     {
+      "tag": "es-possessive-singular-for-plural",
+      "family": "agreement",
+      "owner": "es-a0-possessives",
+      "slot": "main",
+      "what_ru": "Оставляет mi, su или nuestra в единственном числе перед множественным.",
+      "what_en": "Keeps the possessive singular before a plural noun.",
+      "wrong": "Nuestra amigas son de Madrid.",
+      "right": "Nuestras amigas son de Madrid.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-nuestro-masc-for-fem",
+      "family": "gender",
+      "owner": "es-a0-possessives",
+      "slot": "main",
+      "what_ru": "Ставит мужскую форму nuestro или vuestro со словом женского рода.",
+      "what_en": "Uses the masculine form of nuestro or vuestro with a feminine noun.",
+      "wrong": "Nuestros amigas son de Madrid.",
+      "right": "Nuestras amigas son de Madrid.",
+      "from_russian": "Русское «наши» одно для всех родов."
+     },
+     {
+      "tag": "es-ser-singular-for-plural",
+      "family": "agreement",
+      "owner": "es-a0-ser",
+      "slot": "main",
+      "what_ru": "Ставит es, когда речь о нескольких людях.",
+      "what_en": "Uses es when the subject is several people.",
+      "wrong": "Nuestras amigas es de Madrid.",
+      "right": "Nuestras amigas son de Madrid.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-sus-by-owners",
+      "family": "agreement",
+      "owner": "es-a0-possessives",
+      "slot": "su",
+      "what_ru": "Выбирает sus (или nuestras), потому что владельцев несколько, хотя вещь одна.",
+      "what_en": "Chooses sus (or nuestras) because there are several owners, though the thing is one.",
+      "wrong": "Ana y Luis son de Moscú. Sus casa es grande.",
+      "right": "Ana y Luis son de Moscú. Su casa es grande.",
+      "from_russian": "«Их» указывает на нескольких владельцев, и притяжательное слово ставят во множественное число."
+     },
+     {
+      "tag": "es-pronoun-for-possessive",
+      "family": "pronouns",
+      "owner": "es-a0-possessives",
+      "slot": "su",
+      "what_ru": "Говорит él, ella или ellos вместо su.",
+      "what_en": "Uses a subject pronoun (él, ella, ellos) instead of su.",
+      "wrong": "Ana y Luis son de Moscú. Ellos casa es grande.",
+      "right": "Ana y Luis son de Moscú. Su casa es grande.",
+      "from_russian": "«Его», «её», «их» служат и местоимениями («вижу их»), и притяжательными словами («их дом»), и особого слова не ищут."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "sus chosen by the number of owners",
+      "tag": "es-sus-by-owners"
+     },
+     {
+      "form": "a subject pronoun",
+      "tag": "es-pronoun-for-possessive"
+     }
+    ],
+    "both_fine": [
+     "su casa / la casa de ellos / la casa de Ana (de with the owner is right); su casa de ellos is heard in Mexico and the Andes",
+     "vuestra casa / su casa (su for a group of listeners is right in Latin America, and polite in Spain)",
+     "tu casa / su casa (su to one person politely)",
+     "mi casa / la casa (the article is right when the owner is clear)"
+    ]
+   },
+   "cautions": [
+    "Name the owner in the sentence or the one before it: su is his, her, their and your. Never set su against tu or vuestro.",
+    "Use ella or ellos as the wrong pronoun. Él only before a feminine noun: before a masculine one it reads as the article (el libro) with an accent added.",
+    "Never offer tú for tu: it is one accent, dropped in chats. Never offer la mi casa: it lives in some regions.",
+    "When mis, tus or nuestros is right, the second wrong option is es for son: Mis amigos es de Madrid. When sus is right (Sus amigos), su amigos and ellos amigos stand together only in the kinds whose options are whole sentences (pick_sentence, pick_reply).",
+    "Give nuestras or vuestras a group whose gender is certain (amigas, casas), never estudiantes or artistas.",
+    "When nuestra is right (Nuestra casa es grande), the wrong options are nuestro casa and nuestras casa (es-sus-by-owners), only in the kinds whose options are whole sentences (pick_sentence, pick_reply). Mi and tu before one thing are never the tested answer: no mistake of the notes fits there."
+   ]
+  },
+  {
+   "id": "es-a0-this",
+   "level": "A0",
+   "order": 11,
+   "prerequisites": [
+    "es-a0-un-una",
+    "es-a0-plural",
+    "es-a0-possessives"
+   ],
+   "type": "grammar",
+   "title_ru": "Este, esta, esto: этот и это",
+   "title_en": "Este, esta, esto: this and this is",
+   "risk": "high",
+   "rule_card": {
+    "summary": "«Этот, эта, эти» — este, esta, estos, estas: форму выбирают по роду и числу. Так же представляют людей: «это Ана» — esta es Ana. Esto говорят о вещи, которую ещё не назвали, и никогда не ставят перед существительным.",
+    "pattern": "este libro · esta casa · estos libros · estas casas · ¿Qué es esto?",
+    "examples": [
+     "*Este* libro es nuevo. — Эта книга новая.",
+     "*Esta* es mi hermana. — Это моя сестра.",
+     "*Estos* son mis amigos. — Это мои друзья.",
+     "¿Qué es *esto*? — Что это?"
+    ],
+    "trap": "«Это моя сестра» тянет к Esto es mi hermana: «это» по-русски не меняется. О женщине говорят esta: Esta es mi hermana."
+   },
+   "notes": {
+    "tests": "Choosing este, esta, estos or estas by the gender and number of the noun or person, and keeping esto for a thing not yet named (¿Qué es esto?).",
+    "mistakes": [
+     {
+      "tag": "es-esto-before-noun",
+      "family": "pronouns",
+      "owner": "es-a0-this",
+      "what_ru": "Ставит esto перед существительным.",
+      "what_en": "Puts esto before a noun.",
+      "wrong": "Esto casa es grande.",
+      "right": "Esta casa es grande.",
+      "from_russian": "«Это» и «этот, эта» по-русски похожи, и esto берут вместо формы, которая согласуется со словом."
+     },
+     {
+      "tag": "es-este-for-esta",
+      "family": "gender",
+      "owner": "es-a0-this",
+      "what_ru": "Ставит este или estos со словом женского рода.",
+      "what_en": "Uses este or estos with a feminine noun.",
+      "wrong": "Este casa es grande.",
+      "right": "Esta casa es grande.",
+      "from_russian": "Род берут из русского: «дом» мужского рода, а casa женского."
+     },
+     {
+      "tag": "es-esto-for-person",
+      "family": "pronouns",
+      "owner": "es-a0-this",
+      "slot": "person",
+      "what_ru": "Представляет человека словом esto.",
+      "what_en": "Introduces a person with esto.",
+      "wrong": "Esto es mi hermana.",
+      "right": "Esta es mi hermana.",
+      "from_russian": "В «Это моя сестра» слово «это» не меняется, кого бы ни представляли."
+     },
+     {
+      "tag": "es-ser-omitted",
+      "family": "be",
+      "owner": "es-a0-ser",
+      "slot": "person",
+      "what_ru": "Пропускает es или son после este, esta, estos.",
+      "what_en": "Leaves out es or son after este, esta or estos.",
+      "wrong": "Esta mi hermana.",
+      "right": "Esta es mi hermana.",
+      "from_russian": "В «Это моя сестра» нет глагола."
+     },
+     {
+      "tag": "es-este-for-estos",
+      "family": "agreement",
+      "owner": "es-a0-this",
+      "slot": "plural",
+      "what_ru": "Ставит este, когда людей или вещей несколько.",
+      "what_en": "Uses the singular este for several people or things.",
+      "wrong": "Este son mis amigos.",
+      "right": "Estos son mis amigos.",
+      "from_russian": "В «Это мои друзья» слово «это» остаётся в единственном числе."
+     },
+     {
+      "tag": "es-estes-for-estos",
+      "family": "noun-forms",
+      "owner": "es-a0-this",
+      "slot": "plural",
+      "what_ru": "Образует множественное число от este по общему правилу: estes.",
+      "what_en": "Builds the plural of este by the general rule, as estes.",
+      "wrong": "Estes son mis amigos.",
+      "right": "Estos son mis amigos.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the neuter esto before a noun",
+      "tag": "es-esto-before-noun"
+     },
+     {
+      "form": "the neuter esto for a person",
+      "tag": "es-esto-for-person"
+     }
+    ],
+    "both_fine": [
+     "Esto es un libro. / Este es un libro. (pointing at a thing: both right)",
+     "Esto es mi casa. / Esta es mi casa. (a thing or a place: both right)",
+     "Esto son mis libros. / Estos son mis libros. (things: both right)",
+     "este / ese / aquel (the choice depends on the distance)",
+     "Este es Luis. / Éste es Luis. (the accent is an older spelling)",
+     "el libro este (colloquial, right)"
+    ]
+   },
+   "cautions": [
+    "Never offer este, ese or aquel against each other.",
+    "Offer esto as wrong only straight before a noun or for a person. In 'X es' or 'X son' about things esto can be right: never a wrong option there.",
+    "¿Qué es esto? may be the right sentence with ¿Qué esto? (es-ser-omitted) as a wrong option; never offer ¿Qué es este?, which is right when the kind of thing is already known.",
+    "Este es mi hermana (es-este-for-esta) in the slot 'person' and Esto son mis amigos (es-esto-for-person) in the slot 'plural': only in the kinds whose options are whole sentences (pick_sentence, pick_reply), the second also in a contrast exercise.",
+    "Before a masculine singular noun (este libro) the only listed wrong word is esto: prefer feminine and plural nouns, or Este es mi hermano against Esto es mi hermano and Este mi hermano.",
+    "es-ser-omitted: a whole sentence with a full stop and nothing after the noun.",
+    "Never introduce a person in a photo or a drawing: Esto es mi hermana can then be said of the picture.",
+    "Estes only with things (Estes libros) or with men shown by name or by hermanos, amigos: some speakers use estes as a gender-neutral word for people."
+   ]
+  },
+  {
+   "id": "es-a0-please-thanks",
+   "level": "A0",
+   "order": 12,
+   "prerequisites": [],
+   "type": "set_phrases",
+   "title_ru": "Por favor, gracias, de nada, perdón",
+   "title_en": "Por favor, gracias, de nada, perdón",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Русское «пожалуйста» по-испански — три разных выражения: просят словами por favor, подают со словами aquí tienes, на «спасибо» отвечают de nada. Незнакомого окликают словом perdón.",
+    "pattern": "por favor → aquí tienes → gracias → de nada",
+    "examples": [
+     "Un café, *por favor*. — Кофе, пожалуйста.",
+     "*Aquí tienes*. — Вот, пожалуйста.",
+     "*Muchas gracias por* el libro. — Большое спасибо за книгу.",
+     "*Perdón*, ¿eres Ana? — Извини, ты Ана?"
+    ],
+    "trap": "На «спасибо» тянет ответить por favor, ведь по-русски и здесь говорят «пожалуйста». Ответ на gracias — de nada."
+   },
+   "notes": {
+    "tests": "Choosing the courtesy phrase that fits the moment (por favor, aquí tienes, de nada, perdón) and the fixed form muchas gracias por.",
+    "mistakes": [
+     {
+      "tag": "es-por-favor-for-de-nada",
+      "family": "word-choice",
+      "owner": "es-a0-please-thanks",
+      "what_ru": "Отвечает на «спасибо» словами por favor.",
+      "what_en": "Answers thanks with por favor.",
+      "wrong": "Un té, por favor. - Aquí tienes. - Gracias. - Por favor.",
+      "right": "Un té, por favor. - Aquí tienes. - Gracias. - De nada.",
+      "from_russian": "«Пожалуйста» говорят и когда просят, и в ответ на «спасибо»."
+     },
+     {
+      "tag": "es-por-favor-for-aqui-tienes",
+      "family": "word-choice",
+      "owner": "es-a0-please-thanks",
+      "what_ru": "Подаёт вещь со словами por favor.",
+      "what_en": "Hands something over with por favor.",
+      "wrong": "Un té, por favor. - Por favor. - Gracias. - De nada.",
+      "right": "Un té, por favor. - Aquí tienes. - Gracias. - De nada.",
+      "from_russian": "«Пожалуйста» говорят и тогда, когда что-то подают."
+     },
+     {
+      "tag": "es-de-nada-for-por-favor",
+      "family": "word-choice",
+      "owner": "es-a0-please-thanks",
+      "slot": "attention",
+      "what_ru": "Говорит de nada там, где просят.",
+      "what_en": "Says de nada when asking for something.",
+      "wrong": "Perdón, un café, de nada.",
+      "right": "Perdón, un café, por favor.",
+      "from_russian": "De nada запоминают как «пожалуйста», а этим словом по-русски ещё и просят."
+     },
+     {
+      "tag": "es-muchos-gracias",
+      "family": "gender",
+      "owner": "es-a0-please-thanks",
+      "slot": "thanks",
+      "what_ru": "Говорит mucho или muchos вместо muchas перед gracias.",
+      "what_en": "Says mucho or muchos instead of muchas before gracias.",
+      "wrong": "Muchos gracias por el café.",
+      "right": "Muchas gracias por el café.",
+      "from_russian": "«Большое спасибо» не подсказывает, что gracias женского рода и во множественном числе."
+     },
+     {
+      "tag": "es-gracias-para",
+      "family": "prepositions",
+      "owner": "es-a0-please-thanks",
+      "slot": "thanks",
+      "what_ru": "Ставит para вместо por, когда говорит, за что благодарит.",
+      "what_en": "Uses para instead of por for the thing one is thankful for.",
+      "wrong": "Muchas gracias para el café.",
+      "right": "Muchas gracias por el café.",
+      "from_russian": "У «за» в «спасибо за кофе» нет одного постоянного перевода, и предлог выбирают наугад."
+     },
+     {
+      "tag": "es-lo-siento-for-attention",
+      "family": "word-choice",
+      "owner": "es-a0-please-thanks",
+      "slot": "attention",
+      "what_ru": "Окликает незнакомого словами lo siento.",
+      "what_en": "Gets a stranger's attention with lo siento.",
+      "wrong": "Lo siento, un café, por favor.",
+      "right": "Perdón, un café, por favor.",
+      "from_russian": "«Извините» говорят и когда просят прощения, и когда обращаются к незнакомому."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "por favor as an answer to thanks",
+      "tag": "es-por-favor-for-de-nada"
+     },
+     {
+      "form": "por favor when handing something over",
+      "tag": "es-por-favor-for-aqui-tienes"
+     },
+     {
+      "form": "lo siento, an apology",
+      "tag": "es-lo-siento-for-attention"
+     }
+    ],
+    "both_fine": [
+     "De nada. / Por nada. / No hay de qué. / A ti. / Con gusto. (answers to thanks)",
+     "Aquí tienes. / Aquí tiene. / Toma. / Aquí está. (handing over)",
+     "Perdón. / Perdona. / Perdone. / Disculpa. / Disculpe. / Por favor. (getting attention: all right)",
+     "Perdón. / Lo siento. (apologising: both right)",
+     "Un té, por favor. / Por favor, un té. / Un té, gracias.",
+     "Gracias. / Muchas gracias. / Mil gracias."
+    ]
+   },
+   "cautions": [
+    "The two mistakes of the slot 'main' stand together only when each option is the whole exchange: request, handing over, thanks, answer. With one gap each has its own right answer.",
+    "As an answer to thanks offer only a flat 'Por favor.': ¡Por favor! and No, por favor are real modest replies.",
+    "Slot 'attention': a guest calls a waiter or a shop assistant; it is the first line of the talk and nothing bad has happened, so there is nothing to be sorry for. Never offer Por favor for Perdón: it is right.",
+    "In an apology never set perdón, perdona, disculpa and lo siento against each other.",
+    "es-gracias-para only before the thing one is thankful for, never before a person. Never write gracias a: it means 'thanks to'.",
+    "Aquí tienes is a fixed phrase here: tener comes in the next theme, so do not test its forms."
+   ]
+  },
+  {
+   "id": "es-a0-tener",
+   "level": "A0",
+   "order": 13,
+   "prerequisites": [
+    "es-a0-ser",
+    "es-a0-un-una"
+   ],
+   "type": "grammar",
+   "title_ru": "Tengo, tienes, tiene: у меня есть",
+   "title_en": "Tengo, tienes, tiene: I have",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "«У меня есть» по-испански буквально «я имею». Назови того, у кого что-то есть, и поставь нужную форму tener. Yo и tú можно не говорить: их видно по форме.",
+    "pattern": "tengo · tienes · tiene · tenemos · tenéis · tienen",
+    "examples": [
+     "*Tengo* un hermano. — У меня есть брат.",
+     "Ana *tiene* un perro. — У Аны есть собака.",
+     "¿*Tienes* hijos? — У тебя есть дети?",
+     "No *tenemos* coche. — У нас нет машины."
+    ],
+    "trap": "«У меня собака» тянет к A mí un perro. Переводить «у меня» не нужно, нужен глагол: Tengo un perro."
+   },
+   "notes": {
+    "tests": "Saying what a person has with that person as the subject and the matching present form of tener.",
+    "mistakes": [
+     {
+      "tag": "es-a-mi-for-tengo",
+      "family": "literal",
+      "owner": "es-a0-tener",
+      "what_ru": "Переводит «у меня» дословно и не ставит глагол.",
+      "what_en": "Translates 'at me' word for word and uses no verb.",
+      "wrong": "A mí un perro.",
+      "right": "Yo tengo un perro.",
+      "from_russian": "В «У меня собака» нет глагола, а владелец назван словами «у меня», а не «я»."
+     },
+     {
+      "tag": "es-tiene-for-all",
+      "family": "agreement",
+      "owner": "es-a0-tener",
+      "what_ru": "Говорит tiene о любом лице.",
+      "what_en": "Uses tiene for every person.",
+      "wrong": "Yo tiene un perro.",
+      "right": "Yo tengo un perro.",
+      "from_russian": "Русское «есть» не меняется: у меня есть, у тебя есть, у них есть."
+     },
+     {
+      "tag": "es-tener-regular",
+      "family": "verb-forms",
+      "owner": "es-a0-tener",
+      "what_ru": "Строит формы tener по общему образцу или меняет гласную там, где она не меняется.",
+      "what_en": "Builds a form of tener regularly, or changes the vowel where it stays.",
+      "wrong": "Yo teno un perro.",
+      "right": "Yo tengo un perro.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-infinitive-for-present",
+      "family": "verb-forms",
+      "owner": "es-a0-ser",
+      "what_ru": "Ставит tener в начальной форме вместо личной.",
+      "what_en": "Uses the infinitive tener where a present form is needed.",
+      "wrong": "Yo tener un perro.",
+      "right": "Yo tengo un perro.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the third person tiene for every subject",
+      "tag": "es-tiene-for-all"
+     },
+     {
+      "form": "the infinitive tener",
+      "tag": "es-infinitive-for-present"
+     }
+    ],
+    "both_fine": [
+     "Tengo un perro. / Yo tengo un perro.",
+     "Tengo coche. / Tengo un coche.",
+     "No tengo hermanos. / No tengo hermano. / No tengo ningún hermano.",
+     "tú tienes / vos tenés (Argentina, Uruguay and others)",
+     "vosotros tenéis / ustedes tienen",
+     "coche / carro / auto (by country)"
+    ]
+   },
+   "cautions": [
+    "Never offer tenes or tenés. Safe wrong forms of es-tener-regular: teno, tene, tenen, tienemos.",
+    "Name the subject in the sentence when the wrong option is another person's form: Tiene un perro alone is right.",
+    "With a subject that takes tiene, es-tiene-for-all cannot be used: take tene, tener and A Ana un perro.",
+    "A mí un perro is wrong only as a statement of its own: never after a question it could answer in short, and never with food or drink (A mí, un café is a right order).",
+    "Never offer a missing un after tener as wrong. Never offer hay here: it is not known yet (es-a0-hay)."
+   ]
+  },
+  {
+   "id": "es-a0-numbers",
+   "level": "A0",
+   "order": 14,
+   "prerequisites": [
+    "es-a0-un-una",
+    "es-a0-plural"
+   ],
+   "type": "grammar",
+   "title_ru": "Treinta y dos, veintiún euros: числа до 100",
+   "title_en": "Treinta y dos, veintiún euros: numbers up to 100",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "От 31 до 99 десятки и единицы соединяет y: treinta y dos. Uno перед существительным становится un или una, а существительное стоит во множественном числе. 21 пишут слитно: veintiún euros.",
+    "pattern": "30 treinta · 40 cuarenta · 50 cincuenta · 60 sesenta · 70 setenta · 80 ochenta · 90 noventa",
+    "examples": [
+     "Son *setenta y dos* euros. — Это семьдесят два евро.",
+     "Tengo *veintiún euros*. — У меня двадцать один евро.",
+     "El restaurante tiene *cuarenta y una mesas*. — В ресторане сорок один стол."
+    ],
+    "trap": "«Тридцать один рубль» — единственное число, и тянет сказать treinta y un euro. По-испански treinta y un euros."
+   },
+   "notes": {
+    "tests": "Building a number from 31 to 99 with the right ten and y, and the form of uno and of the noun after 21, 31, 41 and so on.",
+    "mistakes": [
+     {
+      "tag": "es-number-without-y",
+      "family": "literal",
+      "owner": "es-a0-numbers",
+      "what_ru": "Пропускает y между десятками и единицами.",
+      "what_en": "Leaves out y between tens and units.",
+      "wrong": "(72 €) Son setenta dos euros.",
+      "right": "(72 €) Son setenta y dos euros.",
+      "from_russian": "В «семьдесят два» между словами ничего нет."
+     },
+     {
+      "tag": "es-tens-mixed-up",
+      "family": "word-choice",
+      "owner": "es-a0-numbers",
+      "what_ru": "Путает похожие числа: sesenta и setenta, cincuenta и quince.",
+      "what_en": "Mixes up numbers that look alike, such as sesenta and setenta or cincuenta and quince.",
+      "wrong": "(72 €) Son sesenta y dos euros.",
+      "right": "(72 €) Son setenta y dos euros.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-singular-after-one",
+      "family": "noun-forms",
+      "owner": "es-a0-numbers",
+      "slot": "one",
+      "what_ru": "Ставит единственное число после числа, которое кончается на один.",
+      "what_en": "Uses a singular noun after a number that ends in one.",
+      "wrong": "Son treinta y un euro.",
+      "right": "Son treinta y un euros.",
+      "from_russian": "После «тридцать один» по-русски единственное число: «тридцать один рубль»."
+     },
+     {
+      "tag": "es-uno-before-noun",
+      "family": "noun-forms",
+      "owner": "es-a0-un-una",
+      "slot": "one",
+      "what_ru": "Оставляет полное uno перед существительным.",
+      "what_en": "Keeps the full form uno before a noun.",
+      "wrong": "Son treinta y uno euros.",
+      "right": "Son treinta y un euros.",
+      "from_russian": "«Один» перед существительным не укорачивается: «тридцать один рубль»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "a singular noun after a number ending in one",
+      "tag": "es-singular-after-one"
+     },
+     {
+      "form": "the full form uno",
+      "tag": "es-uno-before-noun"
+     }
+    ],
+    "both_fine": [
+     "treinta y dos / treintaidós (one word is accepted, though rarer)",
+     "veintiuno / veinte y uno (older spelling)",
+     "treinta y uno (counting, or a number after its noun)",
+     "treinta y una mesas / treinta y un mesas (the second is condemned, but common among native speakers): never a wrong option"
+    ]
+   },
+   "cautions": [
+    "Numbers as words; show the digits in brackets whenever the ten or the y is tested, otherwise sesenta y dos is simply another right number.",
+    "Keep to 21 and 31 to 99. Never offer a one-word spelling (treintaidós, treintidós) or veinte y dos.",
+    "Before a feminine noun una is always given right (treinta y una mesas): the wrong options are treinta y una mesa (es-singular-after-one) and treinta una mesas (es-number-without-y), only in the kinds whose options are whole sentences (pick_sentence, pick_reply). Never offer un there, and never uno, which has two faults at once.",
+    "es-uno-before-noun only with a noun right after the number: counting and page numbers keep uno.",
+    "No mil, and no feminine nouns that begin with a stressed a (aguas, armas): un is right before them."
+   ]
+  },
+  {
+   "id": "es-a0-tener-age-states",
+   "level": "A0",
+   "order": 15,
+   "prerequisites": [
+    "es-a0-tener",
+    "es-a0-numbers"
+   ],
+   "type": "usage",
+   "title_ru": "Tengo 20 años, tengo frío: возраст и состояния",
+   "title_en": "Tengo 20 años, tengo frío: age and states",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Возраст, холод, жару, голод, жажду, сонливость и страх по-испански «имеют»: tengo frío — «мне холодно». «Очень» с этими словами — mucho или mucha, а не muy.",
+    "pattern": "tener + 20 años · tener + (mucho) frío, calor, hambre, sed, sueño, miedo",
+    "examples": [
+     "*Tengo* veinte *años*. — Мне двадцать лет.",
+     "Mi hijo *tiene frío*. — Моему сыну холодно.",
+     "*Tenemos mucha sed*. — Мы очень хотим пить."
+    ],
+    "trap": "В «Мне двадцать лет» нет глагола, и выходит Soy veinte años или Me veinte años. Нужно tengo: Tengo veinte años."
+   },
+   "notes": {
+    "tests": "Using tener for age and for frío, calor, hambre, sed, sueño and miedo, with mucho or mucha for the degree.",
+    "mistakes": [
+     {
+      "tag": "es-ser-for-age",
+      "family": "literal",
+      "owner": "es-a0-tener-age-states",
+      "what_ru": "Говорит о возрасте через ser.",
+      "what_en": "Uses ser for age.",
+      "wrong": "Soy veintiún años.",
+      "right": "Tengo veintiún años.",
+      "from_russian": "В «Мне двадцать один год» нет глагола, и на его место ставят знакомое soy."
+     },
+     {
+      "tag": "es-me-for-tengo",
+      "family": "literal",
+      "owner": "es-a0-tener-age-states",
+      "what_ru": "Начинает с me, как русское «мне», и не ставит глагол.",
+      "what_en": "Starts with me, after the Russian dative, and uses no verb.",
+      "wrong": "Me veintiún años.",
+      "right": "Tengo veintiún años.",
+      "from_russian": "«Мне двадцать один год» и «мне холодно» начинаются с «мне», а глагола в них нет."
+     },
+     {
+      "tag": "es-singular-after-one",
+      "family": "noun-forms",
+      "owner": "es-a0-numbers",
+      "what_ru": "Говорит año вместо años после числа на один.",
+      "what_en": "Says año instead of años after a number that ends in one.",
+      "wrong": "Tengo veintiún año.",
+      "right": "Tengo veintiún años.",
+      "from_russian": "По-русски «двадцать один год» — единственное число."
+     },
+     {
+      "tag": "es-estar-with-hunger",
+      "family": "literal",
+      "owner": "es-a0-tener-age-states",
+      "slot": "degree",
+      "what_ru": "Ставит estar или ser с hambre, sed, sueño.",
+      "what_en": "Uses estar or ser with hambre, sed or sueño.",
+      "wrong": "Estoy mucho sueño.",
+      "right": "Tengo mucho sueño.",
+      "from_russian": "«Я голоден», «я сонный» описывают человека, и hambre, sueño принимают за такие же прилагательные, а это «голод» и «сон»."
+     },
+     {
+      "tag": "es-muy-with-noun",
+      "family": "word-choice",
+      "owner": "es-a0-tener-age-states",
+      "slot": "degree",
+      "what_ru": "Ставит muy перед существительным.",
+      "what_en": "Uses muy before a noun.",
+      "wrong": "Tengo muy sueño.",
+      "right": "Tengo mucho sueño.",
+      "from_russian": "«Мне очень холодно», «очень хочу спать»: «очень» переводят как muy."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "ser with an age",
+      "tag": "es-ser-for-age"
+     },
+     {
+      "form": "estar or ser with a noun for a state",
+      "tag": "es-estar-with-hunger"
+     },
+     {
+      "form": "muy before a noun",
+      "tag": "es-muy-with-noun"
+     }
+    ],
+    "both_fine": [
+     "Tengo veinte años. / Tengo veinte. (in a reply)",
+     "Tengo hambre. / Yo tengo hambre.",
+     "mucha hambre / mucho hambre (the second is common in speech)"
+    ]
+   },
+   "cautions": [
+    "Never offer a missing años as wrong.",
+    "es-singular-after-one only with 21, 31, 41 and so on; with other ages the wrong options are Soy veinte años and Me veinte años.",
+    "Build es-estar-with-hunger with hambre, sed or sueño only. Never ser or estar with frío, calor or caliente: some of these are right in another sense.",
+    "With no degree word a gap takes Estoy and Soy, two forms of es-estar-with-hunger (___ hambre). Me hambre and Me mucho sueño (es-me-for-tengo) stand beside them only in the kinds whose options are whole sentences (pick_sentence, pick_reply).",
+    "Mucho with frío, calor, sueño, miedo; mucha with sed. Do not write a degree with hambre. Do not test mucho against mucha: es-a1-muy-or-mucho."
+   ]
+  },
+  {
+   "id": "es-a0-estar-place",
+   "level": "A0",
+   "order": 16,
+   "prerequisites": [
+    "es-a0-ser",
+    "es-a0-el-la"
+   ],
+   "type": "grammar",
+   "title_ru": "Estoy en casa: где кто и где что",
+   "title_en": "Estoy en casa: saying where",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Где сейчас человек или вещь, говорят через estar, а не ser, и пропускать его нельзя. Русским «в» и «на» здесь обычно соответствует одно слово en.",
+    "pattern": "estoy · estás · está · estamos · estáis · están + en casa / aquí",
+    "examples": [
+     "*Estoy en* casa. — Я дома.",
+     "El teléfono *está en* la mesa. — Телефон на столе.",
+     "Mis padres *están en* Moscú. — Мои родители в Москве.",
+     "¿*Estás* aquí? — Ты здесь?"
+    ],
+    "trap": "В «Родители дома» нет глагола, и выходит Mis padres en casa или Mis padres son en casa. Нужен estar: Mis padres están en casa."
+   },
+   "notes": {
+    "tests": "Saying where a person or a movable thing is with the matching present form of estar, and en before the place.",
+    "mistakes": [
+     {
+      "tag": "es-estar-omitted",
+      "family": "be",
+      "owner": "es-a0-estar-place",
+      "what_ru": "Пропускает estar.",
+      "what_en": "Leaves out estar.",
+      "wrong": "Mis padres en casa.",
+      "right": "Mis padres están en casa.",
+      "from_russian": "В «Родители дома» нет глагола."
+     },
+     {
+      "tag": "es-ser-for-place",
+      "family": "ser-estar",
+      "owner": "es-a0-estar-place",
+      "what_ru": "Говорит, где человек или вещь, через ser.",
+      "what_en": "Uses ser to say where a person or a thing is.",
+      "wrong": "Mis padres son en casa.",
+      "right": "Mis padres están en casa.",
+      "from_russian": "Ни в «Они врачи», ни в «Они дома» глагола не видно, и берут ser, который выучили первым."
+     },
+     {
+      "tag": "es-en-omitted",
+      "family": "prepositions",
+      "owner": "es-a0-estar-place",
+      "what_ru": "Пропускает en перед местом.",
+      "what_en": "Leaves out en before the place.",
+      "wrong": "Mis padres están casa.",
+      "right": "Mis padres están en casa.",
+      "from_russian": "«Дома» — одно слово без предлога."
+     },
+     {
+      "tag": "es-esta-for-all",
+      "family": "agreement",
+      "owner": "es-a0-estar-place",
+      "what_ru": "Ставит está или другую форму не того лица.",
+      "what_en": "Uses está, or another form of the wrong person.",
+      "wrong": "Mis padres está en casa.",
+      "right": "Mis padres están en casa.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-infinitive-for-present",
+      "family": "verb-forms",
+      "owner": "es-a0-ser",
+      "what_ru": "Ставит estar в начальной форме вместо личной.",
+      "what_en": "Uses the infinitive estar where a present form is needed.",
+      "wrong": "Mis padres estar en casa.",
+      "right": "Mis padres están en casa.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "ser with a place",
+      "tag": "es-ser-for-place"
+     },
+     {
+      "form": "no verb at all",
+      "tag": "es-estar-omitted"
+     }
+    ],
+    "both_fine": [
+     "en la mesa / sobre la mesa / encima de la mesa",
+     "en casa / en la casa",
+     "aquí / acá",
+     "vosotros estáis / ustedes están",
+     "Estoy en casa. / Yo estoy en casa."
+    ]
+   },
+   "cautions": [
+    "es-ser-for-place only with people and movable things. Never with buildings, streets, addresses or events: ¿Dónde es tu casa? and La fiesta es en mi casa are right.",
+    "Never write En casa somos cuatro or the like as wrong: ser with a number of people is right.",
+    "es-en-omitted above all with casa, where Russian has no preposition; never with aquí, which takes no en.",
+    "Write está, están, estás with their accents in wrong options too: a missing accent is never the mistake.",
+    "Name the subject when the wrong option is another person's form.",
+    "Do not test the missing él or ella (¿Y el teléfono? Está en la mesa).",
+    "es-estar-omitted only in a full statement of its own: never in a reply, after y, or as a caption to a photo (Mis padres en casa is right there)."
+   ]
+  },
+  {
+   "id": "es-a0-estar-feelings",
+   "level": "A0",
+   "order": 17,
+   "prerequisites": [
+    "es-a0-estar-place",
+    "es-a0-adjectives",
+    "es-a0-tener-age-states"
+   ],
+   "type": "grammar",
+   "title_ru": "Estoy bien, estoy cansado: как ты",
+   "title_en": "Estoy bien, estoy cansado: how you are",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Как ты себя чувствуешь сейчас, говорят через estar: estoy bien, estoy cansado. Cansado меняется по роду и числу, а bien и mal не меняются.",
+    "pattern": "estar + bien, mal · estar + cansado / cansada / cansados / cansadas",
+    "examples": [
+     "*Estoy bien*, gracias. — У меня всё хорошо, спасибо.",
+     "Ana *está cansada*. — Ана устала.",
+     "Hoy *estamos contentos*. — Сегодня мы довольны.",
+     "¿*Cómo estás* hoy? — Как ты сегодня?"
+    ],
+    "trap": "«Я устал» хочется сказать через ser: Soy cansado, а «мне плохо» — через me: Me mal. В обоих случаях нужен estar: Estoy cansado. Estoy mal."
+   },
+   "notes": {
+    "tests": "Saying how someone is or feels now with estar and bien, mal or an adjective that agrees with the person.",
+    "mistakes": [
+     {
+      "tag": "es-ser-for-state",
+      "family": "ser-estar",
+      "owner": "es-a0-estar-feelings",
+      "what_ru": "Говорит о самочувствии сейчас через ser.",
+      "what_en": "Uses ser for how someone is or feels now.",
+      "wrong": "Hoy Ana es cansada.",
+      "right": "Hoy Ana está cansada.",
+      "from_russian": "В «Ана сегодня уставшая» нет глагола, и ничто не подсказывает, что здесь нужен не ser."
+     },
+     {
+      "tag": "es-tener-with-adjective",
+      "family": "verb-patterns",
+      "owner": "es-a0-estar-feelings",
+      "what_ru": "Ставит tener перед прилагательным, как в tengo frío.",
+      "what_en": "Uses tener with an adjective, after the model of tengo frío.",
+      "wrong": "Hoy Ana tiene cansada.",
+      "right": "Hoy Ana está cansada.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-estar-omitted",
+      "family": "be",
+      "owner": "es-a0-estar-place",
+      "what_ru": "Пропускает estar.",
+      "what_en": "Leaves out estar.",
+      "wrong": "Hoy Ana cansada.",
+      "right": "Hoy Ana está cansada.",
+      "from_russian": "В «Ана сегодня уставшая» нет глагола."
+     },
+     {
+      "tag": "es-adj-masc-for-fem",
+      "family": "gender",
+      "owner": "es-a0-adjectives",
+      "what_ru": "Говорит о женщине в мужском роде.",
+      "what_en": "Uses the masculine adjective for a woman.",
+      "wrong": "Hoy Ana está cansado.",
+      "right": "Hoy Ana está cansada.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-me-mal",
+      "family": "literal",
+      "owner": "es-a0-estar-feelings",
+      "slot": "mal",
+      "what_ru": "Начинает с me, как русское «мне», и не ставит глагол перед bien или mal.",
+      "what_en": "Starts with me and uses no verb before bien or mal.",
+      "wrong": "Hoy me mal.",
+      "right": "Hoy estoy mal.",
+      "from_russian": "«Мне плохо», «мне хорошо» начинаются с «мне», а глагола в них нет."
+     },
+     {
+      "tag": "es-infinitive-for-present",
+      "family": "verb-forms",
+      "owner": "es-a0-ser",
+      "slot": "mal",
+      "what_ru": "Ставит estar в начальной форме вместо личной.",
+      "what_en": "Uses the infinitive estar where a present form is needed.",
+      "wrong": "Hoy estar mal.",
+      "right": "Hoy estoy mal.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [
+     {
+      "form": "ser with a passing state",
+      "tag": "es-ser-for-state"
+     },
+     {
+      "form": "tener, as in tengo frío",
+      "tag": "es-tener-with-adjective"
+     }
+    ],
+    "both_fine": [
+     "Estoy bien. / Estoy bueno. (the second also means 'in good health')",
+     "Estoy mal. / Estoy malo. (ill, Spain)",
+     "Estoy bien. / Me siento bien. / Me encuentro bien.",
+     "¿Cómo estás? / ¿Qué tal estás? / ¿Qué tal?",
+     "¿Cómo estás? / ¿Cómo está usted? / ¿Cómo estás tú?"
+    ]
+   },
+   "cautions": [
+    "Every sentence that offers es-ser-for-state with an adjective has hoy or ahora: Ana es nerviosa is right about character, and enfermo and ocupado can also stand with ser. With bien and mal no such word is needed.",
+    "Adjectives: cansado, enfermo, contento, nervioso, ocupado. Leave out feliz, triste, tranquilo.",
+    "Never offer bueno or malo with estar as wrong. Never offer ¿Cómo eres?: it is a right question about character.",
+    "Hoy soy mal, and in a reply Soy bien, gracias (es-ser-for-state), beside Hoy me mal: only in the kinds whose options are whole sentences (pick_sentence, pick_reply), or in a contrast exercise. Never offer the dropped verb with bien or mal: Hoy, mal is a right reply.",
+    "es-tener-with-adjective: nothing after the adjective and no part of the body in the sentence (tengo los ojos cansados is right).",
+    "Give a woman's or a man's name when the gender is tested; for yo the sentence must show who speaks."
+   ]
+  },
+  {
+   "id": "es-a0-question-words",
+   "level": "A0",
+   "order": 18,
+   "prerequisites": [
+    "es-a0-origin",
+    "es-a0-this",
+    "es-a0-estar-place"
+   ],
+   "type": "grammar",
+   "title_ru": "Qué, quién, dónde, cómo: вопросы",
+   "title_en": "Qué, quién, dónde, cómo: questions",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "После вопросительного слова сразу идёт глагол, а потом тот, о ком спрашивают. О нескольких людях спрашивают quiénes, «чей» — de quién.",
+    "pattern": "qué, quién, quiénes, de quién, dónde, de dónde, cómo + es / son / está / están",
+    "examples": [
+     "¿*Dónde está* el baño? — Где туалет?",
+     "¿*Quiénes son* tus amigos? — Кто твои друзья?",
+     "¿*De quién es* este libro? — Чья это книга?",
+     "¿*Cómo está* Ana? — Как дела у Аны?"
+    ],
+    "trap": "По-русски можно спросить «Где твой брат живёт?», с глаголом в конце. Отсюда ¿Quiénes tus amigos son? Нужно ¿Quiénes son tus amigos?"
+   },
+   "notes": {
+    "tests": "Asking with the right question word (qué, quién, quiénes, de quién, dónde, de dónde, cómo) and the verb straight after it.",
+    "mistakes": [
+     {
+      "tag": "es-question-subject-first",
+      "family": "word-order",
+      "owner": "es-a0-question-words",
+      "what_ru": "Ставит того, о ком спрашивает, между вопросительным словом и глаголом.",
+      "what_en": "Keeps the subject between the question word and the verb.",
+      "wrong": "¿Quiénes tus amigos son?",
+      "right": "¿Quiénes son tus amigos?",
+      "from_russian": "По-русски глагол может стоять в конце вопроса: «Где твой брат живёт?»"
+     },
+     {
+      "tag": "es-quien-for-quienes",
+      "family": "agreement",
+      "owner": "es-a0-question-words",
+      "what_ru": "Спрашивает quién о нескольких людях.",
+      "what_en": "Uses quién for several people.",
+      "wrong": "¿Quién son tus amigos?",
+      "right": "¿Quiénes son tus amigos?",
+      "from_russian": "«Кто» не меняется по числам: «Кто твой брат?», «Кто твои друзья?»"
+     },
+     {
+      "tag": "es-ser-omitted",
+      "family": "be",
+      "owner": "es-a0-ser",
+      "slot": "whose",
+      "what_ru": "Пропускает es или son после вопросительного слова.",
+      "what_en": "Leaves out es or son after the question word.",
+      "wrong": "¿De quién este libro?",
+      "right": "¿De quién es este libro?",
+      "from_russian": "В «Чья это книга?» нет глагола."
+     },
+     {
+      "tag": "es-whose-without-de",
+      "family": "prepositions",
+      "owner": "es-a0-question-words",
+      "slot": "whose",
+      "what_ru": "Спрашивает «чей» одним словом quién, без de.",
+      "what_en": "Asks whose with quién alone, without de.",
+      "wrong": "¿Quién es este libro?",
+      "right": "¿De quién es este libro?",
+      "from_russian": "«Чей» — одно слово без предлога."
+     },
+     {
+      "tag": "es-estar-omitted",
+      "family": "be",
+      "owner": "es-a0-estar-place",
+      "slot": "where",
+      "what_ru": "Пропускает estar после dónde или cómo.",
+      "what_en": "Leaves out estar after dónde or cómo.",
+      "wrong": "¿Dónde tu hermano?",
+      "right": "¿Dónde está tu hermano?",
+      "from_russian": "В «Где твой брат?» нет глагола."
+     },
+     {
+      "tag": "es-ser-for-place",
+      "family": "ser-estar",
+      "owner": "es-a0-estar-place",
+      "slot": "where",
+      "what_ru": "Спрашивает, где человек или вещь, через ser.",
+      "what_en": "Uses ser to ask where a person or a thing is.",
+      "wrong": "¿Dónde es tu hermano?",
+      "right": "¿Dónde está tu hermano?",
+      "from_russian": "В «Где твой брат?» глагола нет, и ничто не подсказывает, какой выбрать."
+     },
+     {
+      "tag": "es-donde-without-de",
+      "family": "prepositions",
+      "owner": "es-a0-origin",
+      "slot": "from",
+      "what_ru": "Спрашивает «откуда» словом dónde без de.",
+      "what_en": "Asks where someone is from with dónde alone, without de.",
+      "wrong": "¿Dónde es Ana? - Es de Madrid.",
+      "right": "¿De dónde es Ana? - Es de Madrid.",
+      "from_russian": "«Откуда» — одно слово, без отдельного предлога."
+     },
+     {
+      "tag": "es-desde-for-de",
+      "family": "prepositions",
+      "owner": "es-a0-origin",
+      "slot": "from",
+      "what_ru": "Спрашивает «откуда» через desde вместо de.",
+      "what_en": "Asks where someone is from with desde instead of de.",
+      "wrong": "¿Desde dónde es Ana? - Es de Madrid.",
+      "right": "¿De dónde es Ana? - Es de Madrid.",
+      "from_russian": "Русское «из» переводят и как de, и как desde, и для происхождения берут не то слово."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "the order question word, subject, verb",
+      "tag": "es-question-subject-first"
+     },
+     {
+      "form": "quién alone for whose",
+      "tag": "es-whose-without-de"
+     },
+     {
+      "form": "ser with a place",
+      "tag": "es-ser-for-place"
+     }
+    ],
+    "both_fine": [
+     "¿Dónde está tu hermano? / ¿Tu hermano dónde está? / ¿En dónde está tu hermano?",
+     "¿Dónde estás? / ¿Dónde tú estás? (Caribbean)",
+     "¿Dónde está el hotel? / ¿Dónde es el hotel? (buildings and events)",
+     "¿Cómo está Ana? / ¿Cómo es Ana? (two different right questions)",
+     "¿De quién es? / ¿De quiénes es? (several owners)"
+    ]
+   },
+   "cautions": [
+    "In es-question-subject-first the subject is always a noun with mi, tu, el or la, or a name, never a pronoun, and it stands between the question word and the verb.",
+    "Never test a missing accent (que, como, donde).",
+    "es-ser-for-place only with people and movable things.",
+    "¿Quiénes tus amigos? and ¿De dónde Ana? (es-ser-omitted) beside mistakes of another slot: only in the kinds whose options are whole sentences (pick_sentence, pick_reply). es-question-subject-first goes with quién, quiénes, de quién and de dónde; with dónde and cómo avoid it: some Caribbean speakers say it.",
+    "¿Dónde es Ana? asks for de only when the answer names an origin: always show the answer in the slot 'from'.",
+    "¿Cómo tus padres? is es-estar-omitted. Never introduce ¿Quién es esto?: no mistake of these notes names it.",
+    "A question without its verb is written without a comma: ¿Quiénes, tus amigos? is right as an echo. Never offer cuál."
+   ]
+  },
+  {
+   "id": "es-a0-hay",
+   "level": "A0",
+   "order": 19,
+   "prerequisites": [
+    "es-a0-un-una",
+    "es-a0-plural",
+    "es-a0-tener"
+   ],
+   "type": "grammar",
+   "title_ru": "Hay: есть кафе, есть два стула",
+   "title_en": "Hay: there is and there are",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Hay значит, что где-то что-то есть. Форма одна и для одного, и для многих. El, la, los, las после hay не ставь: hay un hotel, hay dos libros, hay libros.",
+    "pattern": "hay + un hotel / una mesa / dos libros / libros",
+    "examples": [
+     "En mi calle *hay* un café. — На моей улице есть кафе.",
+     "En la mesa *hay* dos libros. — На столе две книги.",
+     "¿*Hay* un hotel aquí? — Здесь есть гостиница?"
+    ],
+    "trap": "«Есть» говорят и о человеке, и о месте, поэтому тянет к En mi calle tiene un hospital. У человека — tiene, а в каком-то месте — hay: En mi calle hay un hospital."
+   },
+   "notes": {
+    "tests": "Saying that something exists in a place with the unchanging hay followed by un, una, a number or a bare plural.",
+    "mistakes": [
+     {
+      "tag": "es-hay-omitted",
+      "family": "be",
+      "owner": "es-a0-hay",
+      "what_ru": "Пропускает hay.",
+      "what_en": "Leaves out hay.",
+      "wrong": "En mi calle un hospital.",
+      "right": "En mi calle hay un hospital.",
+      "from_russian": "«На моей улице больница» по-русски обходится без глагола."
+     },
+     {
+      "tag": "es-ser-for-hay",
+      "family": "ser-estar",
+      "owner": "es-a0-hay",
+      "what_ru": "Говорит es или son вместо hay.",
+      "what_en": "Uses es or son instead of hay.",
+      "wrong": "En mi calle es un hospital.",
+      "right": "En mi calle hay un hospital.",
+      "from_russian": "«Есть» принимают за форму «быть» и ставят es."
+     },
+     {
+      "tag": "es-tiene-for-hay",
+      "family": "literal",
+      "owner": "es-a0-hay",
+      "what_ru": "Говорит tiene, хотя владельца в предложении нет.",
+      "what_en": "Uses tiene with no owner in the sentence.",
+      "wrong": "En mi calle tiene un hospital.",
+      "right": "En mi calle hay un hospital.",
+      "from_russian": "«Есть» стоит и в «у меня есть», и в «на улице есть»."
+     },
+     {
+      "tag": "es-el-after-hay",
+      "family": "articles",
+      "owner": "es-a0-hay",
+      "what_ru": "Ставит el или la после hay.",
+      "what_en": "Puts el or la after hay.",
+      "wrong": "En mi calle hay el hospital.",
+      "right": "En mi calle hay un hospital.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-hay-for-tener",
+      "family": "literal",
+      "owner": "es-a0-hay",
+      "slot": "owner",
+      "what_ru": "Говорит hay о том, что есть у человека.",
+      "what_en": "Uses hay for what a person has.",
+      "wrong": "Yo hay un hermano.",
+      "right": "Yo tengo un hermano.",
+      "from_russian": "«Есть» из «у меня есть брат» переводят как hay."
+     },
+     {
+      "tag": "es-a-mi-for-tengo",
+      "family": "literal",
+      "owner": "es-a0-tener",
+      "slot": "owner",
+      "what_ru": "Переводит «у меня» дословно и не ставит глагол.",
+      "what_en": "Translates 'at me' word for word and uses no verb.",
+      "wrong": "A mí un hermano.",
+      "right": "Yo tengo un hermano.",
+      "from_russian": "В «у меня брат» нет глагола, а владелец назван словами «у меня», а не «я»."
+     }
+    ],
+    "contrast": [
+     {
+      "form": "es or son",
+      "tag": "es-ser-for-hay"
+     },
+     {
+      "form": "tiene without an owner",
+      "tag": "es-tiene-for-hay"
+     },
+     {
+      "form": "tener with a person as the subject",
+      "tag": "es-hay-for-tener"
+     }
+    ],
+    "both_fine": [
+     "En mi calle hay un hotel. / Hay un hotel en mi calle.",
+     "En mi calle hay un café. / Mi calle tiene un café. (the street is the owner)",
+     "¿Hay un hotel aquí? / ¿Hay hotel aquí?",
+     "Hay libros en la mesa. / Hay unos libros en la mesa."
+    ]
+   },
+   "cautions": [
+    "es-tiene-for-hay: name no person nearby and choose a thing nobody would own there (un hospital, un parque, árboles). En mi calle tiene un café can mean that he or she owns a cafe there, and is then right.",
+    "es-ser-for-hay: the place comes first and the thing is not a number of people (en casa somos cuatro is right).",
+    "After a wrong el or la the noun stands bare: hay el café de siempre is right.",
+    "Never offer está or están against hay: es-a1-hay-or-esta. Never offer hayn or a misspelling (ahí, ay).",
+    "Never offer a missing un after hay as wrong: hay café means that there is coffee, and ¿Hay hotel? is said.",
+    "Never offer hay with en mi casa or en mi familia as es-hay-for-tener: En mi familia hay dos médicos is right."
+   ]
+  }
+ ]
+}

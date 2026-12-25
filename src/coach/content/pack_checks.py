@@ -228,8 +228,10 @@ def _entry_faults(lang: str, file_name: str, entry: Mapping[str, Any]) -> list[F
             found.append(
                 ("tag", f"{tag!r} is not {lang}- and lowercase words joined by hyphens, at most {MAX_TAG_CHARS} long")
             )
-        if m["family"] not in FAMILIES:
-            found.append(("family", f"{tag}: {m['family']!r} is no family of FAMILIES (coach.content.model)"))
+        if m["family"] not in (*FAMILIES, *LANGUAGES[lang].families):
+            found.append(
+                ("family", f"{tag}: {m['family']!r} is no family of FAMILIES (coach.content.model) or of the language")
+            )
         slot = m.get("slot") or "main"
         if not TAG_NAME.fullmatch(slot) or len(slot) > MAX_TAG_CHARS:
             found.append(("slot", f"{tag}: {slot!r} is not lowercase words joined by hyphens"))
