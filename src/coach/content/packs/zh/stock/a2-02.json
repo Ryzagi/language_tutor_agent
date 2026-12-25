@@ -1,0 +1,3636 @@
+{
+ "exercises": [
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "老师，作业我都写了，现在做什么？",
+   "reading": "Lǎoshī, zuòyè wǒ dōu xiě le, xiànzài zuò shénme?",
+   "full": "好，请你再检查一遍作业。",
+   "full_reading": "Hǎo, qǐng nǐ zài jiǎnchá yí biàn zuòyè.",
+   "options": [
+    {
+     "text": "好，请你再检查一遍作业。",
+     "reading": "Hǎo, qǐng nǐ zài jiǎnchá yí biàn zuòyè.",
+     "right": true,
+     "tag": null,
+     "ru": "Порядок такой: 再, глагол 检查, 一遍 и предмет.",
+     "en": "The order is 再, the verb 检查, 一遍 and the object."
+    },
+    {
+     "text": "好，请你一遍再检查作业。",
+     "reading": "Hǎo, qǐng nǐ yí biàn zài jiǎnchá zuòyè.",
+     "right": false,
+     "tag": "zh-3-bian-first",
+     "ru": "«Раз» стоит раньше 再 и глагола, а нужен после 检查.",
+     "en": "The count stands before 再 and the verb, but it belongs after 检查."
+    },
+    {
+     "text": "好，请你再一遍检查作业。",
+     "reading": "Hǎo, qǐng nǐ zài yí biàn jiǎnchá zuòyè.",
+     "right": false,
+     "tag": "zh-3-bian-after-zai",
+     "ru": "Между 再 и 检查 ничего не нужно: 一遍 идёт после глагола.",
+     "en": "Nothing is needed between 再 and 检查 here: 一遍 follows the verb."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Собака гавкнула один раз и убежала»?",
+   "full": "小狗叫了一声，跑了。",
+   "full_reading": "Xiǎo gǒu jiàole yì shēng, pǎo le.",
+   "options": [
+    {
+     "text": "小狗叫了一声，跑了。",
+     "reading": "Xiǎo gǒu jiàole yì shēng, pǎo le.",
+     "right": true,
+     "tag": null,
+     "ru": "«Гавкнуть» — это 叫, а число звуков называет 声.",
+     "en": "\"To bark\" is 叫, and 声 gives the number of sounds."
+    },
+    {
+     "text": "小狗叫了一个，跑了。",
+     "reading": "Xiǎo gǒu jiàole yí ge, pǎo le.",
+     "right": false,
+     "tag": "zh-3-ge-for-ci",
+     "ru": "Русское «один раз» здесь не 一个. Лай считают словом 声.",
+     "en": "The Russian \"one time\" is not 一个 here. Barks are counted with 声."
+    },
+    {
+     "text": "小狗叫了一口，跑了。",
+     "reading": "Xiǎo gǒu jiàole yì kǒu, pǎo le.",
+     "right": false,
+     "tag": "zh-3-kou-for-sheng",
+     "ru": "口 связано с едой: откусить, глотнуть. Лай — это звук.",
+     "en": "口 has to do with eating: a bite, a sip. A bark is a sound."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "小猫叫了一___，它饿了。",
+   "reading": "Xiǎo māo jiàole yī ___, tā è le.",
+   "full": "小猫叫了一声，它饿了。",
+   "full_reading": "Xiǎo māo jiàole yì shēng, tā è le.",
+   "options": [
+    {
+     "text": "口",
+     "reading": "kǒu",
+     "right": false,
+     "tag": "zh-3-kou-for-sheng",
+     "ru": "口 — это кусочек еды. Кошка пока не ест, а мяукает.",
+     "en": "口 is a bite of food. The cat is not eating yet, it is mewing."
+    },
+    {
+     "text": "声",
+     "reading": "shēng",
+     "right": true,
+     "tag": null,
+     "ru": "Кошка мяукнула один раз, а это звук: 叫了一声.",
+     "en": "The cat mewed once, and that is a sound: 叫了一声."
+    },
+    {
+     "text": "个",
+     "reading": "ge",
+     "right": false,
+     "tag": "zh-3-ge-for-ci",
+     "ru": "个 считает предметы. Одно «мяу» — это звук, 一声.",
+     "en": "个 counts things. One \"mew\" is a sound, 一声."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "新手机的说明书我看了两___，还是不懂。",
+   "reading": "Xīn shǒujī de shuōmíngshū wǒ kànle liǎng ___, háishi bù dǒng.",
+   "full": "新手机的说明书我看了两遍，还是不懂。",
+   "full_reading": "Xīn shǒujī de shuōmíngshū wǒ kànle liǎng biàn, háishi bù dǒng.",
+   "options": [
+    {
+     "text": "声",
+     "reading": "shēng",
+     "right": false,
+     "tag": "zh-3-sheng-for-kou",
+     "ru": "声 считает звуки, например крик. Чтение инструкции не звук.",
+     "en": "声 counts sounds, such as a shout. Reading a manual is not a sound."
+    },
+    {
+     "text": "遍",
+     "reading": "biàn",
+     "right": true,
+     "tag": null,
+     "ru": "Инструкцию прочитали от начала до конца, и так дважды: 两遍.",
+     "en": "The manual was read from beginning to end, and that twice: 两遍."
+    },
+    {
+     "text": "口",
+     "reading": "kǒu",
+     "right": false,
+     "tag": "zh-3-kou-for-sheng",
+     "ru": "口 — глоток или кусочек. Инструкцию не едят, её читают.",
+     "en": "口 is a mouthful. A manual is not eaten, it is read."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "说明书 shuōmíngshū — инструкция"
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "明天的面试你准备了吗？",
+   "reading": "Míngtiān de miànshì nǐ zhǔnbèi le ma?",
+   "full": "准备了，公司的介绍我看了三遍。",
+   "full_reading": "Zhǔnbèi le, gōngsī de jièshào wǒ kànle sān biàn.",
+   "options": [
+    {
+     "text": "准备了，公司的介绍我看了三遍。",
+     "reading": "Zhǔnbèi le, gōngsī de jièshào wǒ kànle sān biàn.",
+     "right": true,
+     "tag": null,
+     "ru": "Рассказ о компании прочитан три раза целиком: 看了三遍.",
+     "en": "The text about the company was read in full three times: 看了三遍."
+    },
+    {
+     "text": "准备了，公司的介绍我看了三口。",
+     "reading": "Zhǔnbèi le, gōngsī de jièshào wǒ kànle sān kǒu.",
+     "right": false,
+     "tag": "zh-3-kou-for-sheng",
+     "ru": "三口 — это три глотка или кусочка. С чтением 口 не сочетается.",
+     "en": "三口 is three mouthfuls. It does not go with reading."
+    },
+    {
+     "text": "准备了，公司的介绍我看了三声。",
+     "reading": "Zhǔnbèi le, gōngsī de jièshào wǒ kànle sān shēng.",
+     "right": false,
+     "tag": "zh-3-sheng-for-kou",
+     "ru": "看 — «смотреть, читать», звука тут нет. Поэтому 声 не годится.",
+     "en": "看 is to look or to read, and there is no sound in it. So 声 does not fit."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "面试 miànshì — собеседование"
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我姐姐去过八___国家。",
+   "reading": "Wǒ jiějie qùguo bā ___ guójiā.",
+   "full": "我姐姐去过八个国家。",
+   "full_reading": "Wǒ jiějie qùguo bā ge guójiā.",
+   "options": [
+    {
+     "text": "遍",
+     "reading": "biàn",
+     "right": false,
+     "tag": "zh-3-bian-for-ci",
+     "ru": "遍 не считает страны. Это слово о том, что прошли от начала до конца.",
+     "en": "遍 does not count countries. It is about going through something to the end."
+    },
+    {
+     "text": "个",
+     "reading": "ge",
+     "right": true,
+     "tag": null,
+     "ru": "Считают страны, а не поездки: 八个国家.",
+     "en": "The countries are counted, not the trips: 八个国家."
+    },
+    {
+     "text": "次",
+     "reading": "cì",
+     "right": false,
+     "tag": "zh-3-ci-for-ge",
+     "ru": "次 — это «раз». Перед словом «страна» нужно 个: стран восемь.",
+     "en": "次 is \"times\". Before the word for country you need 个: there are eight countries."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "你发的歌不好听。",
+   "reading": "Nǐ fā de gē bù hǎotīng.",
+   "full": "请你再听一遍这首歌！",
+   "full_reading": "Qǐng nǐ zài tīng yí biàn zhè shǒu gē!",
+   "options": [
+    {
+     "text": "请你一遍再听这首歌！",
+     "reading": "Qǐng nǐ yí biàn zài tīng zhè shǒu gē!",
+     "right": false,
+     "tag": "zh-3-bian-first",
+     "ru": "С 一遍 здесь не начинают: сначала 再听, потом сколько раз.",
+     "en": "Do not start with 一遍 here: first 再听, then how many times."
+    },
+    {
+     "text": "请你再听一遍这首歌！",
+     "reading": "Qǐng nǐ zài tīng yí biàn zhè shǒu gē!",
+     "right": true,
+     "tag": null,
+     "ru": "Просьба послушать ещё раз: 再听一遍, и только потом песня.",
+     "en": "A request to listen once more: 再听一遍, and only then the song."
+    },
+    {
+     "text": "请你再一遍听这首歌！",
+     "reading": "Qǐng nǐ zài yí biàn tīng zhè shǒu gē!",
+     "right": false,
+     "tag": "zh-3-bian-after-zai",
+     "ru": "По-русски «ещё раз послушай», а здесь глагол раньше: 再听一遍.",
+     "en": "Russian says \"once more listen\", but here the verb comes earlier: 再听一遍."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "首 shǒu — счётное слово для песен"
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你去过长城吗？",
+   "reading": "Nǐ qùguo Chángchéng ma?",
+   "full": "去过，我去过两次长城。",
+   "full_reading": "Qùguo, wǒ qùguo liǎng cì Chángchéng.",
+   "options": [
+    {
+     "text": "去过，我去过两次长城。",
+     "reading": "Qùguo, wǒ qùguo liǎng cì Chángchéng.",
+     "right": true,
+     "tag": null,
+     "ru": "Поездок было две: 次 стоит после глагола и числа, перед местом.",
+     "en": "The speaker has been there twice: 次 stands after the verb and the number, before the place."
+    },
+    {
+     "text": "去过，我去过两个长城。",
+     "reading": "Qùguo, wǒ qùguo liǎng ge Chángchéng.",
+     "right": false,
+     "tag": "zh-3-ge-for-ci",
+     "ru": "Получилось «две Великие стены». Она одна, а раз было два: 两次.",
+     "en": "This says \"two Great Walls\". There is one wall and two visits: 两次."
+    },
+    {
+     "text": "去过，我去过两遍长城。",
+     "reading": "Qùguo, wǒ qùguo liǎng biàn Chángchéng.",
+     "right": false,
+     "tag": "zh-3-bian-for-ci",
+     "ru": "О том, сколько раз где-то был, 遍 не говорят. Нужно 两次.",
+     "en": "遍 is not used for how many times one has been to a place. Say 两次."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "长城 Chángchéng — Великая стена"
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "她只吃了一___蛋糕，说太甜了。",
+   "reading": "Tā zhǐ chīle yī ___ dàngāo, shuō tài tián le.",
+   "full": "她只吃了一口蛋糕，说太甜了。",
+   "full_reading": "Tā zhǐ chīle yì kǒu dàngāo, shuō tài tián le.",
+   "options": [
+    {
+     "text": "口",
+     "reading": "kǒu",
+     "right": true,
+     "tag": null,
+     "ru": "Она откусила кусочек и остановилась: 一口蛋糕.",
+     "en": "She took one bite and stopped: 一口蛋糕."
+    },
+    {
+     "text": "遍",
+     "reading": "biàn",
+     "right": false,
+     "tag": "zh-3-bian-for-kou",
+     "ru": "Торт не читают от начала до конца. Один кусочек — 一口.",
+     "en": "A cake is not read from beginning to end. One bite is 一口."
+    },
+    {
+     "text": "声",
+     "reading": "shēng",
+     "right": false,
+     "tag": "zh-3-sheng-for-kou",
+     "ru": "声 — о звуке, а здесь едят. Нужно слово для кусочка.",
+     "en": "声 is for a sound, but here somebody is eating. You need the word for a bite."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "爸爸去年去过四___西安。",
+   "reading": "Bàba qùnián qùguo sì ___ Xī'ān.",
+   "full": "爸爸去年去过四次西安。",
+   "full_reading": "Bàba qùnián qùguo sì cì Xī'ān.",
+   "options": [
+    {
+     "text": "个",
+     "reading": "ge",
+     "right": false,
+     "tag": "zh-3-ge-for-ci",
+     "ru": "四个西安 — будто есть четыре Сианя. 个 считает предметы и людей.",
+     "en": "四个西安 sounds as if there were four cities of Xi'an. 个 counts things and people."
+    },
+    {
+     "text": "遍",
+     "reading": "biàn",
+     "right": false,
+     "tag": "zh-3-bian-for-ci",
+     "ru": "遍 годится для текста или фильма. Поездка в Сиань считается иначе: 四次.",
+     "en": "遍 is good for a text or a film. A trip to Xi'an is counted another way: 四次."
+    },
+    {
+     "text": "次",
+     "reading": "cì",
+     "right": true,
+     "tag": null,
+     "ru": "Папа ездил в Сиань четыре раза. Число поездок — это 次.",
+     "en": "Dad went to Xi'an four times. The number of trips takes 次."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": true,
+   "sentence": "你第一天上班怎么样？",
+   "reading": "Nǐ dì-yī tiān shàng bān zěnmeyàng?",
+   "full": "很好，我认识了两个新同事。",
+   "full_reading": "Hěn hǎo, wǒ rènshile liǎng ge xīn tóngshì.",
+   "options": [
+    {
+     "text": "很好，我认识了两个新同事。",
+     "reading": "Hěn hǎo, wǒ rènshile liǎng ge xīn tóngshì.",
+     "right": true,
+     "tag": null,
+     "ru": "Коллег двое. Людей считает 个: 两个新同事.",
+     "en": "There are two colleagues. 个 counts people: 两个新同事."
+    },
+    {
+     "text": "很好，我认识了两次新同事。",
+     "reading": "Hěn hǎo, wǒ rènshile liǎng cì xīn tóngshì.",
+     "right": false,
+     "tag": "zh-3-ci-for-ge",
+     "ru": "次 сказало бы, сколько раз знакомились. А здесь важно, сколько людей.",
+     "en": "次 would say how many times they met. Here it is how many people."
+    },
+    {
+     "text": "很好，我认识了两遍新同事。",
+     "reading": "Hěn hǎo, wǒ rènshile liǎng biàn xīn tóngshì.",
+     "right": false,
+     "tag": "zh-3-bian-for-ci",
+     "ru": "遍 — о книге, фильме, задании. Новых коллег так не считают.",
+     "en": "遍 is for a book, a film, a piece of work. New colleagues are not counted that way."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我去过三___北京，还想再去。",
+   "reading": "Wǒ qùguo sān ___ Běijīng, hái xiǎng zài qù.",
+   "full": "我去过三次北京，还想再去。",
+   "full_reading": "Wǒ qùguo sān cì Běijīng, hái xiǎng zài qù.",
+   "options": [
+    {
+     "text": "个",
+     "reading": "ge",
+     "right": false,
+     "tag": "zh-3-ge-for-ci",
+     "ru": "三个北京 — это «три Пекина», а город один. Считают поездки: 三次.",
+     "en": "三个北京 is \"three Beijings\", but there is only one. The trips are counted: 三次."
+    },
+    {
+     "text": "遍",
+     "reading": "biàn",
+     "right": false,
+     "tag": "zh-3-bian-for-ci",
+     "ru": "遍 — это «от начала до конца», как книгу или фильм. Поездки в город так не считают.",
+     "en": "遍 is from beginning to end, as with a book or a film. Trips to a city are not counted that way."
+    },
+    {
+     "text": "次",
+     "reading": "cì",
+     "right": true,
+     "tag": null,
+     "ru": "Считают поездки в Пекин, то есть сколько раз человек там был: 三次.",
+     "en": "The trips to Beijing are counted, how many times the person has been there: 三次."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "孩子看病的时候哭了吗？",
+   "reading": "Háizi kàn bìng de shíhou kū le ma?",
+   "full": "没哭，他只大叫了一声。",
+   "full_reading": "Méi kū, tā zhǐ dàjiàole yì shēng.",
+   "options": [
+    {
+     "text": "没哭，他只大叫了一口。",
+     "reading": "Méi kū, tā zhǐ dàjiàole yì kǒu.",
+     "right": false,
+     "tag": "zh-3-kou-for-sheng",
+     "ru": "一口 сказали бы о глотке лекарства. А ребёнок крикнул.",
+     "en": "一口 would be said of a sip of medicine. But the child cried out."
+    },
+    {
+     "text": "没哭，他只大叫了一声。",
+     "reading": "Méi kū, tā zhǐ dàjiàole yì shēng.",
+     "right": true,
+     "tag": null,
+     "ru": "Ребёнок только раз вскрикнул. Крик — звук: 一声.",
+     "en": "The child only cried out once. A cry is a sound: 一声."
+    },
+    {
+     "text": "没哭，他只大叫了一个。",
+     "reading": "Méi kū, tā zhǐ dàjiàole yí ge.",
+     "right": false,
+     "tag": "zh-3-ge-for-ci",
+     "ru": "Крик не предмет, с 个 его не считают: 大叫了一声.",
+     "en": "A cry is not a thing and is not counted with 个: 大叫了一声."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你怎么不喝了？",
+   "reading": "Nǐ zěnme bù hē le?",
+   "full": "我喝了一口茶，不好喝。",
+   "full_reading": "Wǒ hēle yì kǒu chá, bù hǎohē.",
+   "options": [
+    {
+     "text": "我喝了一声茶，不好喝。",
+     "reading": "Wǒ hēle yì shēng chá, bù hǎohē.",
+     "right": false,
+     "tag": "zh-3-sheng-for-kou",
+     "ru": "一声 — один звук. С глаголом 喝 нужен глоток: 一口.",
+     "en": "一声 is one sound. With the verb 喝 you need a mouthful: 一口."
+    },
+    {
+     "text": "我喝了一遍茶，不好喝。",
+     "reading": "Wǒ hēle yí biàn chá, bù hǎohē.",
+     "right": false,
+     "tag": "zh-3-bian-for-kou",
+     "ru": "«От начала до конца» о чае не скажешь. Глоток — 一口.",
+     "en": "\"From beginning to end\" is not said of tea. A sip is 一口."
+    },
+    {
+     "text": "我喝了一口茶，不好喝。",
+     "reading": "Wǒ hēle yì kǒu chá, bù hǎohē.",
+     "right": true,
+     "tag": null,
+     "ru": "Хватило одного глотка, чай не понравился: 一口茶.",
+     "en": "One sip was enough, the tea was not good: 一口茶."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «Пожалуйста, прочитай это электронное письмо ещё раз»?",
+   "full": "请你再看一遍这个邮件。",
+   "full_reading": "Qǐng nǐ zài kàn yí biàn zhège yóujiàn.",
+   "options": [
+    {
+     "text": "请你再看一遍这个邮件。",
+     "reading": "Qǐng nǐ zài kàn yí biàn zhège yóujiàn.",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала 再 и глагол, потом 一遍, потом то, что читают.",
+     "en": "First 再 and the verb, then 一遍, then the thing that is read."
+    },
+    {
+     "text": "请你一遍再看这个邮件。",
+     "reading": "Qǐng nǐ yí biàn zài kàn zhège yóujiàn.",
+     "right": false,
+     "tag": "zh-3-bian-first",
+     "ru": "一遍 забежало вперёд. Его место после глагола: 再看一遍.",
+     "en": "一遍 has run ahead. Its place is after the verb: 再看一遍."
+    },
+    {
+     "text": "请你再一遍看这个邮件。",
+     "reading": "Qǐng nǐ zài yí biàn kàn zhège yóujiàn.",
+     "right": false,
+     "tag": "zh-3-bian-after-zai",
+     "ru": "Это «ещё раз прочитай» слово за словом. По-китайски 看 стоит раньше: 再看一遍.",
+     "en": "This copies the Russian \"once more read\". In Chinese 看 comes earlier: 再看一遍."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "这个字我写了二十___，现在会写了。",
+   "reading": "Zhège zì wǒ xiěle èrshí ___, xiànzài huì xiě le.",
+   "full": "这个字我写了二十遍，现在会写了。",
+   "full_reading": "Zhège zì wǒ xiěle èrshí biàn, xiànzài huì xiě le.",
+   "options": [
+    {
+     "text": "声",
+     "reading": "shēng",
+     "right": false,
+     "tag": "zh-3-sheng-for-kou",
+     "ru": "Когда пишут, звуки не считают. 声 подходит к 叫.",
+     "en": "Sounds are not counted when one writes. 声 goes with 叫."
+    },
+    {
+     "text": "遍",
+     "reading": "biàn",
+     "right": true,
+     "tag": null,
+     "ru": "Иероглиф каждый раз пишут целиком, от первой черты до последней: 二十遍.",
+     "en": "Each time the character is written in full, from the first stroke to the last: 二十遍."
+    },
+    {
+     "text": "口",
+     "reading": "kǒu",
+     "right": false,
+     "tag": "zh-3-kou-for-sheng",
+     "ru": "Писать «глотками» нельзя: 口 идёт с едой и питьём.",
+     "en": "You cannot write in mouthfuls: 口 goes with food and drink."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "你下个月来北京玩儿吧！",
+   "reading": "Nǐ xià ge yuè lái Běijīng wánr ba!",
+   "full": "好啊，我只去过一次北京。",
+   "full_reading": "Hǎo a, wǒ zhǐ qùguo yí cì Běijīng.",
+   "options": [
+    {
+     "text": "好啊，我只去过一遍北京。",
+     "reading": "Hǎo a, wǒ zhǐ qùguo yí biàn Běijīng.",
+     "right": false,
+     "tag": "zh-3-bian-for-ci",
+     "ru": "Город не читают и не смотрят от начала до конца. Одна поездка — 一次.",
+     "en": "A city is not read or watched from beginning to end. One trip is 一次."
+    },
+    {
+     "text": "好啊，我只去过一个北京。",
+     "reading": "Hǎo a, wǒ zhǐ qùguo yí ge Běijīng.",
+     "right": false,
+     "tag": "zh-3-ge-for-ci",
+     "ru": "个 здесь считает сам Пекин: «один Пекин». А речь об одной поездке.",
+     "en": "个 counts Beijing itself here: \"one Beijing\". But one trip is meant."
+    },
+    {
+     "text": "好啊，我只去过一次北京。",
+     "reading": "Hǎo a, wǒ zhǐ qùguo yí cì Běijīng.",
+     "right": true,
+     "tag": null,
+     "ru": "В Пекин съездили только раз, поэтому приглашение кстати: 一次.",
+     "en": "The speaker has been to Beijing only once, so the invitation is welcome: 一次."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "昨天玩儿游戏的时候，我认识了三___新朋友。",
+   "reading": "Zuótiān wánr yóuxì de shíhou, wǒ rènshile sān ___ xīn péngyou.",
+   "full": "昨天玩儿游戏的时候，我认识了三个新朋友。",
+   "full_reading": "Zuótiān wánr yóuxì de shíhou, wǒ rènshile sān ge xīn péngyou.",
+   "options": [
+    {
+     "text": "遍",
+     "reading": "biàn",
+     "right": false,
+     "tag": "zh-3-bian-for-ci",
+     "ru": "Друзья не текст, их не «проходят» целиком. Трое друзей — 三个朋友.",
+     "en": "Friends are not a text to go through. Three friends are 三个朋友."
+    },
+    {
+     "text": "次",
+     "reading": "cì",
+     "right": false,
+     "tag": "zh-3-ci-for-ge",
+     "ru": "Вышло «познакомился три раза», а дальше стоят друзья. Их считает 个.",
+     "en": "It says \"met three times\", but friends come next. They are counted with 个."
+    },
+    {
+     "text": "个",
+     "reading": "ge",
+     "right": true,
+     "tag": null,
+     "ru": "Новых друзей трое. Людей считают словом 个: 三个新朋友.",
+     "en": "There are three new friends. People are counted with 个: 三个新朋友."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Я был в четырёх городах Китая»?",
+   "full": "我去过中国的四个城市。",
+   "full_reading": "Wǒ qùguo Zhōngguó de sì ge chéngshì.",
+   "options": [
+    {
+     "text": "我去过中国的四次城市。",
+     "reading": "Wǒ qùguo Zhōngguó de sì cì chéngshì.",
+     "right": false,
+     "tag": "zh-3-ci-for-ge",
+     "ru": "次 считает поездки. А в русской фразе число относится к городам.",
+     "en": "次 counts trips. In the Russian sentence the number belongs to the cities."
+    },
+    {
+     "text": "我去过中国的四遍城市。",
+     "reading": "Wǒ qùguo Zhōngguó de sì biàn chéngshì.",
+     "right": false,
+     "tag": "zh-3-bian-for-ci",
+     "ru": "遍 не ставят перед «город». Города, как и страны, считает 个.",
+     "en": "遍 does not stand before the word for city. Cities, like countries, take 个."
+    },
+    {
+     "text": "我去过中国的四个城市。",
+     "reading": "Wǒ qùguo Zhōngguó de sì ge chéngshì.",
+     "right": true,
+     "tag": null,
+     "ru": "Городов четыре, и считают именно их: 四个城市.",
+     "en": "There are four cities, and they are what is counted: 四个城市."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "他有两___姐姐，没有哥哥。",
+   "reading": "Tā yǒu liǎng ___ jiějie, méiyǒu gēge.",
+   "full": "他有两个姐姐，没有哥哥。",
+   "full_reading": "Tā yǒu liǎng ge jiějie, méiyǒu gēge.",
+   "options": [
+    {
+     "text": "遍",
+     "reading": "biàn",
+     "right": false,
+     "tag": "zh-3-bian-for-ci",
+     "ru": "遍 — о том, что прошли целиком, например о книге. Сестёр считает 个.",
+     "en": "遍 is for something gone through in full, such as a book. Sisters take 个."
+    },
+    {
+     "text": "次",
+     "reading": "cì",
+     "right": false,
+     "tag": "zh-3-ci-for-ge",
+     "ru": "«Два раза сестра» не скажешь. 次 считает разы, а сестёр — 个.",
+     "en": "You cannot say \"two times sister\". 次 counts times, and sisters take 个."
+    },
+    {
+     "text": "个",
+     "reading": "ge",
+     "right": true,
+     "tag": null,
+     "ru": "Сестёр две, а людей в семье считают с 个: 两个姐姐.",
+     "en": "He has two sisters, and people in the family are counted with 个: 两个姐姐."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "我最喜欢的队来过两___上海。",
+   "reading": "Wǒ zuì xǐhuan de duì láiguo liǎng ___ Shànghǎi.",
+   "full": "我最喜欢的队来过两次上海。",
+   "full_reading": "Wǒ zuì xǐhuan de duì láiguo liǎng cì Shànghǎi.",
+   "options": [
+    {
+     "text": "次",
+     "reading": "cì",
+     "right": true,
+     "tag": null,
+     "ru": "Команда приезжала дважды. Приезды считают словом 次: 来过两次.",
+     "en": "The team has come twice. Visits are counted with 次: 来过两次."
+    },
+    {
+     "text": "遍",
+     "reading": "biàn",
+     "right": false,
+     "tag": "zh-3-bian-for-ci",
+     "ru": "Приезд не «проходят от начала до конца», поэтому 遍 здесь не подходит.",
+     "en": "A visit is not a text that one goes through to the end, so 遍 does not fit here."
+    },
+    {
+     "text": "个",
+     "reading": "ge",
+     "right": false,
+     "tag": "zh-3-ge-for-ci",
+     "ru": "С 个 вышло «два Шанхая». Здесь считают приезды, а не города.",
+     "en": "With 个 it says \"two Shanghais\". Visits are counted here, not cities."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "队 duì — команда"
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как сказать: «Он выпил один глоток лекарства и пошёл спать»?",
+   "full": "他喝了一口药，去睡觉了。",
+   "full_reading": "Tā hēle yì kǒu yào, qù shuì jiào le.",
+   "options": [
+    {
+     "text": "他喝了一声药，去睡觉了。",
+     "reading": "Tā hēle yì shēng yào, qù shuì jiào le.",
+     "right": false,
+     "tag": "zh-3-sheng-for-kou",
+     "ru": "声 пригодилось бы для крика. Лекарство пьют глотком: 一口.",
+     "en": "声 would do for a shout. Medicine is drunk in a mouthful: 一口."
+    },
+    {
+     "text": "他喝了一口药，去睡觉了。",
+     "reading": "Tā hēle yì kǒu yào, qù shuì jiào le.",
+     "right": true,
+     "tag": null,
+     "ru": "«Один глоток» — это 一口, и стоит он перед 药.",
+     "en": "\"One mouthful\" is 一口, and it stands before 药."
+    },
+    {
+     "text": "他喝了一遍药，去睡觉了。",
+     "reading": "Tā hēle yí biàn yào, qù shuì jiào le.",
+     "right": false,
+     "tag": "zh-3-bian-for-kou",
+     "ru": "一遍 — «один раз от начала до конца». В русской фразе глоток.",
+     "en": "一遍 is \"once from beginning to end\". The Russian sentence has a mouthful."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "我们赢了！小李大叫了一___。",
+   "reading": "Wǒmen yíng le! Xiǎo Lǐ dàjiàole yī ___.",
+   "full": "我们赢了！小李大叫了一声。",
+   "full_reading": "Wǒmen yíng le! Xiǎo Lǐ dàjiàole yì shēng.",
+   "options": [
+    {
+     "text": "口",
+     "reading": "kǒu",
+     "right": false,
+     "tag": "zh-3-kou-for-sheng",
+     "ru": "Крик не еда и не питьё, поэтому 口 тут не подходит.",
+     "en": "A shout is not food or drink, so 口 does not fit here."
+    },
+    {
+     "text": "声",
+     "reading": "shēng",
+     "right": true,
+     "tag": null,
+     "ru": "Один громкий крик от радости: 大叫了一声.",
+     "en": "One loud shout of joy: 大叫了一声."
+    },
+    {
+     "text": "个",
+     "reading": "ge",
+     "right": false,
+     "tag": "zh-3-ge-for-ci",
+     "ru": "После 大叫 считают сам звук. Для звука есть 声, а не 个.",
+     "en": "After 大叫 the sound itself is counted. A sound takes 声, not 个."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "赢 yíng — выиграть"
+  },
+  {
+   "theme": "zh-a2-ci-bian",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": true,
+   "sentence": "他喝了一___水，又去玩儿游戏了。",
+   "reading": "Tā hēle yī ___ shuǐ, yòu qù wánr yóuxì le.",
+   "full": "他喝了一口水，又去玩儿游戏了。",
+   "full_reading": "Tā hēle yì kǒu shuǐ, yòu qù wánr yóuxì le.",
+   "options": [
+    {
+     "text": "声",
+     "reading": "shēng",
+     "right": false,
+     "tag": "zh-3-sheng-for-kou",
+     "ru": "Глоток считают не как звук, а как порцию во рту: 口.",
+     "en": "A sip is counted not as a sound but as a mouthful: 口."
+    },
+    {
+     "text": "遍",
+     "reading": "biàn",
+     "right": false,
+     "tag": "zh-3-bian-for-kou",
+     "ru": "遍 с водой не говорят: её пьют глотками, 一口.",
+     "en": "遍 is not said of water: one drinks it in mouthfuls, 一口."
+    },
+    {
+     "text": "口",
+     "reading": "kǒu",
+     "right": true,
+     "tag": null,
+     "ru": "Сделал один глоток и вернулся к игре: 一口水.",
+     "en": "He took one sip and went back to the game: 一口水."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "你们队的新队友怎么样？",
+   "reading": "Nǐmen duì de xīn duìyǒu zěnmeyàng?",
+   "full": "很好，他来我们队一个月了。",
+   "full_reading": "Hěn hǎo, tā lái wǒmen duì yí ge yuè le.",
+   "options": [
+    {
+     "text": "很好，他一个月来了我们队。",
+     "reading": "Hěn hǎo, tā yí ge yuè láile wǒmen duì.",
+     "right": false,
+     "tag": "zh-3-since-before-verb",
+     "ru": "一个月 стоит слишком рано. Сначала событие, потом сколько прошло.",
+     "en": "一个月 comes too early. First the event, then how much time has passed."
+    },
+    {
+     "text": "很好，他来我们队一个月了。",
+     "reading": "Hěn hǎo, tā lái wǒmen duì yí ge yuè le.",
+     "right": true,
+     "tag": null,
+     "ru": "Он в команде уже месяц: 来我们队, а потом 一个月了.",
+     "en": "He joined a month ago: 来我们队, and then 一个月了."
+    },
+    {
+     "text": "很好，他来我们队在一个月。",
+     "reading": "Hěn hǎo, tā lái wǒmen duì zài yí ge yuè.",
+     "right": false,
+     "tag": "zh-3-duration-with-zai",
+     "ru": "Срок в конце стоит без 在, зато с 了: 一个月了.",
+     "en": "The time at the end has no 在, but it has 了: 一个月了."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "队友 duìyǒu — товарищ по команде"
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你昨天下午做什么了？",
+   "reading": "Nǐ zuótiān xiàwǔ zuò shénme le?",
+   "full": "我在家看了三个小时书。",
+   "full_reading": "Wǒ zài jiā kànle sān ge xiǎoshí shū.",
+   "options": [
+    {
+     "text": "我在家看书了三个小时。",
+     "reading": "Wǒ zài jiā kàn shū le sān ge xiǎoshí.",
+     "right": false,
+     "tag": "zh-3-le-after-object-duration",
+     "ru": "了 прикрепили к 书. Оно относится к действию: 看了.",
+     "en": "了 is attached to 书. It belongs to the act: 看了."
+    },
+    {
+     "text": "我在家看了三个小时书。",
+     "reading": "Wǒ zài jiā kànle sān ge xiǎoshí shū.",
+     "right": true,
+     "tag": null,
+     "ru": "看了, потом сколько часов, потом 书.",
+     "en": "看了, then how many hours, then 书."
+    },
+    {
+     "text": "我在家三个小时看了书。",
+     "reading": "Wǒ zài jiā sān ge xiǎoshí kànle shū.",
+     "right": false,
+     "tag": "zh-3-duration-before-verb",
+     "ru": "«Три часа» стоит перед 看了, как в русском. Перенеси за глагол.",
+     "en": "\"Three hours\" stands before 看了, as in Russian. Move it after the verb."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "我喜欢这个队___。",
+   "reading": "Wǒ xǐhuan zhège duì ___.",
+   "full": "我喜欢这个队五年了。",
+   "full_reading": "Wǒ xǐhuan zhège duì wǔ nián le.",
+   "options": [
+    {
+     "text": "了五年",
+     "reading": "le wǔ nián",
+     "right": false,
+     "tag": "zh-3-since-le-early",
+     "ru": "Команда нравится и сейчас. Тогда 了 идёт после 五年.",
+     "en": "The speaker still likes the team. Then 了 comes after 五年."
+    },
+    {
+     "text": "五年了",
+     "reading": "wǔ nián le",
+     "right": true,
+     "tag": null,
+     "ru": "Болеет за команду уже пять лет: 五年了 стоит последним.",
+     "en": "A fan of the team for five years now: 五年了 stands last."
+    },
+    {
+     "text": "在五年",
+     "reading": "zài wǔ nián",
+     "right": false,
+     "tag": "zh-3-duration-with-zai",
+     "ru": "Предлог 在 лишний: скажи просто 五年 и добавь 了.",
+     "en": "The preposition 在 is not needed: just say 五年 and add 了."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "队 duì — команда"
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Прошло три месяца, как я приехал в этот город»?",
+   "full": "我到这个城市三个月了。",
+   "full_reading": "Wǒ dào zhège chéngshì sān ge yuè le.",
+   "options": [
+    {
+     "text": "我到这个城市在三个月。",
+     "reading": "Wǒ dào zhège chéngshì zài sān ge yuè.",
+     "right": false,
+     "tag": "zh-3-duration-with-zai",
+     "ru": "在 перед сроком не скажет, что время прошло. Это делает 了 в конце.",
+     "en": "在 before the time does not say that it has passed. 了 at the end does."
+    },
+    {
+     "text": "我到这个城市三个月了。",
+     "reading": "Wǒ dào zhège chéngshì sān ge yuè le.",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала событие 到这个城市, потом сколько прошло: 三个月了.",
+     "en": "First the event 到这个城市, then how much time has passed: 三个月了."
+    },
+    {
+     "text": "我三个月到了这个城市。",
+     "reading": "Wǒ sān ge yuè dàole zhège chéngshì.",
+     "right": false,
+     "tag": "zh-3-since-before-verb",
+     "ru": "По-русски срок впереди, а по-китайски здесь он в самом конце.",
+     "en": "In Russian the time comes first, but in Chinese here it comes at the very end."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "你的眼睛怎么了？",
+   "reading": "Nǐ de yǎnjing zěnme le?",
+   "full": "我昨天看书看了五个小时。",
+   "full_reading": "Wǒ zuótiān kàn shū kànle wǔ ge xiǎoshí.",
+   "options": [
+    {
+     "text": "我昨天看书了五个小时。",
+     "reading": "Wǒ zuótiān kàn shū le wǔ ge xiǎoshí.",
+     "right": false,
+     "tag": "zh-3-verb-not-repeated",
+     "ru": "После 书 не хватает второго 看: 看书看了五个小时.",
+     "en": "A second 看 is missing after 书: 看书看了五个小时."
+    },
+    {
+     "text": "我昨天看书看了五个小时。",
+     "reading": "Wǒ zuótiān kàn shū kànle wǔ ge xiǎoshí.",
+     "right": true,
+     "tag": null,
+     "ru": "Глагол повторён: 看书, затем 看了 и сколько часов.",
+     "en": "The verb is repeated: 看书, then 看了 and how many hours."
+    },
+    {
+     "text": "我昨天五个小时看书了。",
+     "reading": "Wǒ zuótiān wǔ ge xiǎoshí kàn shū le.",
+     "right": false,
+     "tag": "zh-3-duration-first-repeat",
+     "ru": "Пять часов поставлены перед 看书. Срок идёт в конец, после 看了.",
+     "en": "Five hours stands before 看书. The time goes to the end, after 看了."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": true,
+   "sentence": "我___英语，工作的时候常常说。",
+   "reading": "Wǒ ___ Yīngyǔ, gōngzuò de shíhou chángcháng shuō.",
+   "full": "我学了八年英语，工作的时候常常说。",
+   "full_reading": "Wǒ xuéle bā nián Yīngyǔ, gōngzuò de shíhou chángcháng shuō.",
+   "options": [
+    {
+     "text": "学了在八年",
+     "reading": "xuéle zài bā nián",
+     "right": false,
+     "tag": "zh-3-duration-with-zai",
+     "ru": "Между 学了 и 八年 предлог не нужен.",
+     "en": "No preposition is needed between 学了 and 八年."
+    },
+    {
+     "text": "八年学了",
+     "reading": "bā nián xuéle",
+     "right": false,
+     "tag": "zh-3-duration-before-verb",
+     "ru": "По-русски «восемь лет учил», а здесь срок стоит после 学了.",
+     "en": "Russian says \"eight years studied\", but here the time stands after 学了."
+    },
+    {
+     "text": "学了八年",
+     "reading": "xuéle bā nián",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала действие 学了, потом срок 八年, потом что учили.",
+     "en": "First the act 学了, then the time 八年, then what was studied."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": true,
+   "sentence": "昨天我和朋友打___游戏。",
+   "reading": "Zuótiān wǒ hé péngyou dǎ ___ yóuxì.",
+   "full": "昨天我和朋友打了四个小时游戏。",
+   "full_reading": "Zuótiān wǒ hé péngyou dǎle sì ge xiǎoshí yóuxì.",
+   "options": [
+    {
+     "text": "四个小时了",
+     "reading": "sì ge xiǎoshí le",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "Между сроком и 游戏 частица 了 не стоит. Она нужна после 打.",
+     "en": "了 does not stand between the time and 游戏. It is needed after 打."
+    },
+    {
+     "text": "在四个小时",
+     "reading": "zài sì ge xiǎoshí",
+     "right": false,
+     "tag": "zh-3-duration-with-zai",
+     "ru": "После 打 срок не требует предлога: 打了四个小时.",
+     "en": "After 打 the time needs no preposition: 打了四个小时."
+    },
+    {
+     "text": "了四个小时",
+     "reading": "le sì ge xiǎoshí",
+     "right": true,
+     "tag": null,
+     "ru": "Сколько играли, говорят сразу после 打了: 打了四个小时游戏.",
+     "en": "How long they played comes right after 打了: 打了四个小时游戏."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Моя мама четыре года учила китайский»?",
+   "full": "我妈妈学了四年汉语。",
+   "full_reading": "Wǒ māma xuéle sì nián Hànyǔ.",
+   "options": [
+    {
+     "text": "我妈妈学汉语了四年。",
+     "reading": "Wǒ māma xué Hànyǔ le sì nián.",
+     "right": false,
+     "tag": "zh-3-le-after-object-duration",
+     "ru": "了 стоит после 汉语, а должно стоять после глагола 学.",
+     "en": "了 stands after 汉语, but it should stand after the verb 学."
+    },
+    {
+     "text": "我妈妈四年学了汉语。",
+     "reading": "Wǒ māma sì nián xuéle Hànyǔ.",
+     "right": false,
+     "tag": "zh-3-duration-before-verb",
+     "ru": "Порядок взят из русского: «четыре года учила». Нужно 学了四年.",
+     "en": "The order is copied from Russian: \"four years studied\". It should be 学了四年."
+    },
+    {
+     "text": "我妈妈学了四年汉语。",
+     "reading": "Wǒ māma xuéle sì nián Hànyǔ.",
+     "right": true,
+     "tag": null,
+     "ru": "По-китайски срок стоит после 学了 и перед 汉语.",
+     "en": "In Chinese the time stands after 学了 and before 汉语."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "小李喜欢那个女孩儿___。",
+   "reading": "Xiǎo Lǐ xǐhuan nàge nǚháir ___.",
+   "full": "小李喜欢那个女孩儿两年了。",
+   "full_reading": "Xiǎo Lǐ xǐhuan nàge nǚháir liǎng nián le.",
+   "options": [
+    {
+     "text": "了两年",
+     "reading": "le liǎng nián",
+     "right": false,
+     "tag": "zh-3-since-le-early",
+     "ru": "Чувство ещё длится, поэтому 了 стоит после срока: 两年了.",
+     "en": "The feeling still goes on, so 了 stands after the time: 两年了."
+    },
+    {
+     "text": "在两年",
+     "reading": "zài liǎng nián",
+     "right": false,
+     "tag": "zh-3-duration-with-zai",
+     "ru": "在两年 здесь ничего не значит. «Уже два года» — 两年了.",
+     "en": "在两年 means nothing here. \"For two years now\" is 两年了."
+    },
+    {
+     "text": "两年了",
+     "reading": "liǎng nián le",
+     "right": true,
+     "tag": null,
+     "ru": "Она нравится ему уже два года: срок и 了 закрывают фразу.",
+     "en": "He has liked her for two years now: the time and 了 close the sentence."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "他今天开___车，有点儿累。",
+   "reading": "Tā jīntiān kāi ___ chē, yǒudiǎnr lèi.",
+   "full": "他今天开了五个小时车，有点儿累。",
+   "full_reading": "Tā jīntiān kāile wǔ ge xiǎoshí chē, yǒudiǎnr lèi.",
+   "options": [
+    {
+     "text": "了五个小时",
+     "reading": "le wǔ ge xiǎoshí",
+     "right": true,
+     "tag": null,
+     "ru": "За рулём пять часов: 开了, сколько, потом 车.",
+     "en": "Five hours at the wheel: 开了, how long, then 车."
+    },
+    {
+     "text": "在五个小时",
+     "reading": "zài wǔ ge xiǎoshí",
+     "right": false,
+     "tag": "zh-3-duration-with-zai",
+     "ru": "在 ставят перед местом или датой. «Пять часов подряд» — просто 五个小时.",
+     "en": "在 goes before a place or a date. \"For five hours\" is simply 五个小时."
+    },
+    {
+     "text": "五个小时了",
+     "reading": "wǔ ge xiǎoshí le",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "Порядок сбился: 了 должно идти за 开, а не за сроком перед 车.",
+     "en": "The order is wrong: 了 should follow 开, not the time before 车."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "马克的汉语真好！",
+   "reading": "Mǎkè de Hànyǔ zhēn hǎo!",
+   "full": "他来中国六年了。",
+   "full_reading": "Tā lái Zhōngguó liù nián le.",
+   "options": [
+    {
+     "text": "他来中国六年了。",
+     "reading": "Tā lái Zhōngguó liù nián le.",
+     "right": true,
+     "tag": null,
+     "ru": "Он приехал шесть лет назад и живёт здесь: 来中国六年了.",
+     "en": "He came six years ago and lives here: 来中国六年了."
+    },
+    {
+     "text": "他六年来了中国。",
+     "reading": "Tā liù nián láile Zhōngguó.",
+     "right": false,
+     "tag": "zh-3-since-before-verb",
+     "ru": "Перенеси 六年 в конец, и 了 встанет за ним: 六年了.",
+     "en": "Move 六年 to the end, and 了 will follow it: 六年了."
+    },
+    {
+     "text": "他来中国在六年。",
+     "reading": "Tā lái Zhōngguó zài liù nián.",
+     "right": false,
+     "tag": "zh-3-duration-with-zai",
+     "ru": "«Шесть лет» — сколько прошло. 在 тут не нужно, нужно 了.",
+     "en": "Six years is how much time has passed. It needs 了 here, not 在."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我认识王老师___。",
+   "reading": "Wǒ rènshi Wáng lǎoshī ___.",
+   "full": "我认识王老师十年了。",
+   "full_reading": "Wǒ rènshi Wáng lǎoshī shí nián le.",
+   "options": [
+    {
+     "text": "在十年",
+     "reading": "zài shí nián",
+     "right": false,
+     "tag": "zh-3-duration-with-zai",
+     "ru": "Русское «в течение» не переводят: ни 在, ни другого предлога здесь нет.",
+     "en": "The Russian \"during\" is not translated: there is no 在 here."
+    },
+    {
+     "text": "了十年",
+     "reading": "le shí nián",
+     "right": false,
+     "tag": "zh-3-since-le-early",
+     "ru": "了 стоит раньше срока, а знакомство длится до сих пор: 十年了.",
+     "en": "了 stands before the time, but the acquaintance still goes on: 十年了."
+    },
+    {
+     "text": "十年了",
+     "reading": "shí nián le",
+     "right": true,
+     "tag": null,
+     "ru": "Знакомству уже десять лет. Такой срок стоит в самом конце, с 了: 十年了.",
+     "en": "They have known each other for ten years. Such a time stands at the very end, with 了: 十年了."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "pick_reply",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "对不起，我迟到了。",
+   "reading": "Duìbuqǐ, wǒ chídào le.",
+   "full": "没关系，我听了十分钟音乐。",
+   "full_reading": "Méi guānxi, wǒ tīngle shí fēnzhōng yīnyuè.",
+   "options": [
+    {
+     "text": "没关系，我听了十分钟音乐。",
+     "reading": "Méi guānxi, wǒ tīngle shí fēnzhōng yīnyuè.",
+     "right": true,
+     "tag": null,
+     "ru": "Во время ожидания играла музыка: 听了, срок, 音乐.",
+     "en": "The speaker listened to music while waiting: 听了, the time, 音乐."
+    },
+    {
+     "text": "没关系，我十分钟听了音乐。",
+     "reading": "Méi guānxi, wǒ shí fēnzhōng tīngle yīnyuè.",
+     "right": false,
+     "tag": "zh-3-duration-before-verb",
+     "ru": "Десять минут — сколько длилось. Здесь это стоит после 听了.",
+     "en": "Ten minutes is how long it lasted. Here that comes after 听了."
+    },
+    {
+     "text": "没关系，我听音乐了十分钟。",
+     "reading": "Méi guānxi, wǒ tīng yīnyuè le shí fēnzhōng.",
+     "right": false,
+     "tag": "zh-3-le-after-object-duration",
+     "ru": "Между 音乐 и сроком здесь не вставляют 了: нужно 听了十分钟.",
+     "en": "Do not put 了 between 音乐 and the time here: say 听了十分钟."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "妹妹写___汉字，很累。",
+   "reading": "Mèimei xiě ___ Hànzì, hěn lèi.",
+   "full": "妹妹写了一个小时汉字，很累。",
+   "full_reading": "Mèimei xiěle yí ge xiǎoshí Hànzì, hěn lèi.",
+   "options": [
+    {
+     "text": "了一个小时",
+     "reading": "le yí ge xiǎoshí",
+     "right": true,
+     "tag": null,
+     "ru": "Срок стоит между глаголом с 了 и предметом: 写了一个小时汉字.",
+     "en": "The time stands between the verb with 了 and the object: 写了一个小时汉字."
+    },
+    {
+     "text": "在一个小时",
+     "reading": "zài yí ge xiǎoshí",
+     "right": false,
+     "tag": "zh-3-duration-with-zai",
+     "ru": "在 подсказано русским предлогом «в течение». Здесь он не нужен.",
+     "en": "在 comes from the Russian preposition in \"during an hour\". It is not needed here."
+    },
+    {
+     "text": "一个小时了",
+     "reading": "yí ge xiǎoshí le",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "Перед 汉字 частица 了 не на месте. Она относится к 写: 写了.",
+     "en": "了 is out of place before 汉字. It belongs to 写: 写了."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «Я полчаса искал телефон»?",
+   "full": "我找手机找了半个小时。",
+   "full_reading": "Wǒ zhǎo shǒujī zhǎole bàn ge xiǎoshí.",
+   "options": [
+    {
+     "text": "我找手机了半个小时。",
+     "reading": "Wǒ zhǎo shǒujī le bàn ge xiǎoshí.",
+     "right": false,
+     "tag": "zh-3-verb-not-repeated",
+     "ru": "По-русски глагол один. Здесь перед 了 нужно второе 找.",
+     "en": "Russian has one verb. Here a second 找 is needed before 了."
+    },
+    {
+     "text": "我半个小时找手机了。",
+     "reading": "Wǒ bàn ge xiǎoshí zhǎo shǒujī le.",
+     "right": false,
+     "tag": "zh-3-duration-first-repeat",
+     "ru": "«Полчаса» стоит как в русском. Место срока в конце: 找了半个小时.",
+     "en": "\"Half an hour\" stands as in Russian. Its place is at the end: 找了半个小时."
+    },
+    {
+     "text": "我找手机找了半个小时。",
+     "reading": "Wǒ zhǎo shǒujī zhǎole bàn ge xiǎoshí.",
+     "right": true,
+     "tag": null,
+     "ru": "找 звучит дважды: с предметом 手机 и со сроком 半个小时.",
+     "en": "找 is said twice: with the object 手机 and with the time 半个小时."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "昨天下午他们踢___足球。",
+   "reading": "Zuótiān xiàwǔ tāmen tī ___ zúqiú.",
+   "full": "昨天下午他们踢了三个小时足球。",
+   "full_reading": "Zuótiān xiàwǔ tāmen tīle sān ge xiǎoshí zúqiú.",
+   "options": [
+    {
+     "text": "在三个小时",
+     "reading": "zài sān ge xiǎoshí",
+     "right": false,
+     "tag": "zh-3-duration-with-zai",
+     "ru": "Срок «три часа» идёт сразу после 踢了, без предлога 在.",
+     "en": "The time \"three hours\" comes right after 踢了, with no 在."
+    },
+    {
+     "text": "三个小时了",
+     "reading": "sān ge xiǎoshí le",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "了 оторвалось от 踢 и встало перед 足球. Нужно 踢了三个小时足球.",
+     "en": "了 has left 踢 and stands before 足球. It should be 踢了三个小时足球."
+    },
+    {
+     "text": "了三个小时",
+     "reading": "le sān ge xiǎoshí",
+     "right": true,
+     "tag": null,
+     "ru": "Играли три часа: 踢, затем 了, срок и 足球.",
+     "en": "They played for three hours: 踢, then 了, the time and 足球."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "对不起，我知道这件事___。",
+   "reading": "Duìbuqǐ, wǒ zhīdào zhè jiàn shì ___.",
+   "full": "对不起，我知道这件事三天了。",
+   "full_reading": "Duìbuqǐ, wǒ zhīdào zhè jiàn shì sān tiān le.",
+   "options": [
+    {
+     "text": "了三天",
+     "reading": "le sān tiān",
+     "right": false,
+     "tag": "zh-3-since-le-early",
+     "ru": "После 这件事 сначала идёт срок и только потом 了.",
+     "en": "After 这件事 the time comes first and only then 了."
+    },
+    {
+     "text": "三天了",
+     "reading": "sān tiān le",
+     "right": true,
+     "tag": null,
+     "ru": "Человек знает новость уже три дня: 三天了 в конце.",
+     "en": "The speaker has known the news for three days: 三天了 at the end."
+    },
+    {
+     "text": "在三天",
+     "reading": "zài sān tiān",
+     "right": false,
+     "tag": "zh-3-duration-with-zai",
+     "ru": "Перед сроком 在 не нужно, а «уже» передаёт 了 в конце.",
+     "en": "No 在 is needed before the time, and 了 at the end gives \"already\"."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Вчера брат два часа играл в баскетбол»?",
+   "full": "昨天弟弟打了两个小时篮球。",
+   "full_reading": "Zuótiān dìdi dǎle liǎng ge xiǎoshí lánqiú.",
+   "options": [
+    {
+     "text": "昨天弟弟打了两个小时篮球。",
+     "reading": "Zuótiān dìdi dǎle liǎng ge xiǎoshí lánqiú.",
+     "right": true,
+     "tag": null,
+     "ru": "Срок 两个小时 встаёт между 打了 и 篮球.",
+     "en": "The time 两个小时 goes between 打了 and 篮球."
+    },
+    {
+     "text": "昨天弟弟打篮球了两个小时。",
+     "reading": "Zuótiān dìdi dǎ lánqiú le liǎng ge xiǎoshí.",
+     "right": false,
+     "tag": "zh-3-le-after-object-duration",
+     "ru": "了 должно быть сразу после 打, а не после названия игры.",
+     "en": "了 should be right after 打, not after the name of the game."
+    },
+    {
+     "text": "昨天弟弟两个小时打了篮球。",
+     "reading": "Zuótiān dìdi liǎng ge xiǎoshí dǎle lánqiú.",
+     "right": false,
+     "tag": "zh-3-duration-before-verb",
+     "ru": "Перед глаголом стоит 昨天 («когда»), а «сколько» идёт после 打了.",
+     "en": "昨天 (when) stands before the verb, but how long comes after 打了."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我学___汉语，现在会说一点儿。",
+   "reading": "Wǒ xué ___ Hànyǔ, xiànzài huì shuō yìdiǎnr.",
+   "full": "我学了两年汉语，现在会说一点儿。",
+   "full_reading": "Wǒ xuéle liǎng nián Hànyǔ, xiànzài huì shuō yìdiǎnr.",
+   "options": [
+    {
+     "text": "两年了",
+     "reading": "liǎng nián le",
+     "right": false,
+     "tag": "zh-le-after-measure",
+     "ru": "Здесь после срока стоит 汉语, поэтому 了 нужно раньше, сразу после 学.",
+     "en": "Here 汉语 follows the length of time, so 了 has to come earlier, right after 学."
+    },
+    {
+     "text": "在两年",
+     "reading": "zài liǎng nián",
+     "right": false,
+     "tag": "zh-3-duration-with-zai",
+     "ru": "«В течение двух лет» переводят без 在: просто 学了两年.",
+     "en": "\"For two years\" takes no 在 here: just 学了两年."
+    },
+    {
+     "text": "了两年",
+     "reading": "le liǎng nián",
+     "right": true,
+     "tag": null,
+     "ru": "После глагола идёт 了, потом срок, потом предмет: 学了两年汉语.",
+     "en": "After the verb comes 了, then the length of time, then the object: 学了两年汉语."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你们怎么迟到了？",
+   "reading": "Nǐmen zěnme chídào le?",
+   "full": "我们等车等了一个小时。",
+   "full_reading": "Wǒmen děng chē děngle yí ge xiǎoshí.",
+   "options": [
+    {
+     "text": "我们等车等了一个小时。",
+     "reading": "Wǒmen děng chē děngle yí ge xiǎoshí.",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала 等车, потом глагол ещё раз, с 了 и сроком: 等了一个小时.",
+     "en": "First 等车, then the verb again with 了 and the time: 等了一个小时."
+    },
+    {
+     "text": "我们一个小时等车了。",
+     "reading": "Wǒmen yí ge xiǎoshí děng chē le.",
+     "right": false,
+     "tag": "zh-3-duration-first-repeat",
+     "ru": "Срок встал перед 等车, как в русском «час ждали автобус».",
+     "en": "The time stands before 等车, as in the Russian \"an hour waited for the bus\"."
+    },
+    {
+     "text": "我们等车了一个小时。",
+     "reading": "Wǒmen děng chē le yí ge xiǎoshí.",
+     "right": false,
+     "tag": "zh-3-verb-not-repeated",
+     "ru": "После 车 здесь нужно повторить глагол: 等车等了.",
+     "en": "After 车 the verb has to be repeated here: 等车等了."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "您是新来的吗？",
+   "reading": "Nín shì xīn lái de ma?",
+   "full": "不是，我来这个公司两年了。",
+   "full_reading": "Bú shì, wǒ lái zhège gōngsī liǎng nián le.",
+   "options": [
+    {
+     "text": "不是，我两年来了这个公司。",
+     "reading": "Bú shì, wǒ liǎng nián láile zhège gōngsī.",
+     "right": false,
+     "tag": "zh-3-since-before-verb",
+     "ru": "Срок «с тех пор» стоит в конце, а не перед 来.",
+     "en": "The time since then stands at the end, not before 来."
+    },
+    {
+     "text": "不是，我来这个公司两年了。",
+     "reading": "Bú shì, wǒ lái zhège gōngsī liǎng nián le.",
+     "right": true,
+     "tag": null,
+     "ru": "Прошло два года с прихода: 来, куда, срок и 了 в конце.",
+     "en": "Two years have passed since the speaker came: 来, where, the time and 了 at the end."
+    },
+    {
+     "text": "不是，我来这个公司在两年。",
+     "reading": "Bú shì, wǒ lái zhège gōngsī zài liǎng nián.",
+     "right": false,
+     "tag": "zh-3-duration-with-zai",
+     "ru": "Вместо 在两年 нужно 两年了: «уже два года».",
+     "en": "In place of 在两年 you need 两年了: two years already."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "昨天我___手机，没写作业。",
+   "reading": "Zuótiān wǒ ___ shǒujī, méi xiě zuòyè.",
+   "full": "昨天我看了三个小时手机，没写作业。",
+   "full_reading": "Zuótiān wǒ kànle sān ge xiǎoshí shǒujī, méi xiě zuòyè.",
+   "options": [
+    {
+     "text": "看了三个小时",
+     "reading": "kànle sān ge xiǎoshí",
+     "right": true,
+     "tag": null,
+     "ru": "Действие, затем сколько оно длилось: 看了三个小时手机.",
+     "en": "The act, then how long it lasted: 看了三个小时手机."
+    },
+    {
+     "text": "看了在三个小时",
+     "reading": "kànle zài sān ge xiǎoshí",
+     "right": false,
+     "tag": "zh-3-duration-with-zai",
+     "ru": "Срок присоединяют к 看了 без 在.",
+     "en": "The time joins 看了 without 在."
+    },
+    {
+     "text": "三个小时看了",
+     "reading": "sān ge xiǎoshí kànle",
+     "right": false,
+     "tag": "zh-3-duration-before-verb",
+     "ru": "Срок оказался перед 看. В этой фразе он идёт после 看了.",
+     "en": "The time has come before 看. In this sentence it follows 看了."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "我奶奶认识这个医生___。",
+   "reading": "Wǒ nǎinai rènshi zhège yīshēng ___.",
+   "full": "我奶奶认识这个医生六年了。",
+   "full_reading": "Wǒ nǎinai rènshi zhège yīshēng liù nián le.",
+   "options": [
+    {
+     "text": "六年了",
+     "reading": "liù nián le",
+     "right": true,
+     "tag": null,
+     "ru": "Бабушка знает врача уже шесть лет: 认识, кого, сколько и 了.",
+     "en": "Grandmother has known the doctor for six years: 认识, whom, how long and 了."
+    },
+    {
+     "text": "了六年",
+     "reading": "le liù nián",
+     "right": false,
+     "tag": "zh-3-since-le-early",
+     "ru": "了 попало между 医生 и сроком. Его место за сроком: 六年了.",
+     "en": "了 has got between 医生 and the time. Its place is after the time: 六年了."
+    },
+    {
+     "text": "在六年",
+     "reading": "zài liù nián",
+     "right": false,
+     "tag": "zh-3-duration-with-zai",
+     "ru": "Шесть лет — это срок, а не дата и не место, 在 не подходит.",
+     "en": "Six years is a length of time, not a date or a place, so 在 does not fit."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-duration",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Сестра три часа слушала музыку»?",
+   "full": "姐姐听音乐听了三个小时。",
+   "full_reading": "Jiějie tīng yīnyuè tīngle sān ge xiǎoshí.",
+   "options": [
+    {
+     "text": "姐姐三个小时听音乐了。",
+     "reading": "Jiějie sān ge xiǎoshí tīng yīnyuè le.",
+     "right": false,
+     "tag": "zh-3-duration-first-repeat",
+     "ru": "Русский порядок «три часа слушала». В китайской фразе срок последний.",
+     "en": "This is the Russian order \"three hours listened\". In the Chinese sentence the time comes last."
+    },
+    {
+     "text": "姐姐听音乐听了三个小时。",
+     "reading": "Jiějie tīng yīnyuè tīngle sān ge xiǎoshí.",
+     "right": true,
+     "tag": null,
+     "ru": "Что слушала — 听音乐, сколько — 听了三个小时.",
+     "en": "What she listened to is 听音乐, and how long is 听了三个小时."
+    },
+    {
+     "text": "姐姐听音乐了三个小时。",
+     "reading": "Jiějie tīng yīnyuè le sān ge xiǎoshí.",
+     "right": false,
+     "tag": "zh-3-verb-not-repeated",
+     "ru": "了 осталось без своего глагола: перед ним повтори 听.",
+     "en": "了 is left without its verb: repeat 听 before it."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "pick_reply",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "他是你们的新队友吗？",
+   "reading": "Tā shì nǐmen de xīn duìyǒu ma?",
+   "full": "对，从今天起，他在我们队。",
+   "full_reading": "Duì, cóng jīntiān qǐ, tā zài wǒmen duì.",
+   "options": [
+    {
+     "text": "对，到今天起，他在我们队。",
+     "reading": "Duì, dào jīntiān qǐ, tā zài wǒmen duì.",
+     "right": false,
+     "tag": "zh-3-dao-for-cong-qi",
+     "ru": "到 и 起 спорят: одно о конце, другое о начале. Он новый, значит 从.",
+     "en": "到 and 起 clash: one is an end, the other a start. He is new, so 从."
+    },
+    {
+     "text": "对，离今天起，他在我们队。",
+     "reading": "Duì, lí jīntiān qǐ, tā zài wǒmen duì.",
+     "right": false,
+     "tag": "zh-3-li-for-cong-qi",
+     "ru": "Сколько осталось, тут не говорят. Он уже начал: 从…起.",
+     "en": "Nobody says how much time is left. He has started: 从…起."
+    },
+    {
+     "text": "对，从今天起，他在我们队。",
+     "reading": "Duì, cóng jīntiān qǐ, tā zài wǒmen duì.",
+     "right": true,
+     "tag": null,
+     "ru": "Сегодня его первый день в команде: 从今天起.",
+     "en": "Today is his first day on the team: 从今天起."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "队友 duìyǒu — товарищ по команде"
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "电影开始了吗？",
+   "reading": "Diànyǐng kāishǐ le ma?",
+   "full": "没有，离电影开始还有一刻钟。",
+   "full_reading": "Méiyǒu, lí diànyǐng kāishǐ hái yǒu yí kè zhōng.",
+   "options": [
+    {
+     "text": "没有，在电影开始还有一刻钟。",
+     "reading": "Méiyǒu, zài diànyǐng kāishǐ hái yǒu yí kè zhōng.",
+     "right": false,
+     "tag": "zh-3-zai-for-li-time",
+     "ru": "Перед 还有一刻钟 нужно назвать, до чего осталось. Это делает 离, не 在.",
+     "en": "Before 还有一刻钟 you name what the time is left until. 离 does that, not 在."
+    },
+    {
+     "text": "没有，从电影开始还有一刻钟。",
+     "reading": "Méiyǒu, cóng diànyǐng kāishǐ hái yǒu yí kè zhōng.",
+     "right": false,
+     "tag": "zh-3-cong-for-li-time",
+     "ru": "从 считает от начала. А фильм ещё впереди, и 还有 это подтверждает.",
+     "en": "从 counts from a start. But the film is still ahead, and 还有 shows it."
+    },
+    {
+     "text": "没有，离电影开始还有一刻钟。",
+     "reading": "Méiyǒu, lí diànyǐng kāishǐ hái yǒu yí kè zhōng.",
+     "right": true,
+     "tag": null,
+     "ru": "Фильм ещё не начался, осталась четверть часа: 离…还有.",
+     "en": "The film has not started, a quarter of an hour is left: 离…还有."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "护士说，这些孩子都出生___八月。",
+   "reading": "Hùshi shuō, zhèxiē háizi dōu chūshēng ___ bāyuè.",
+   "full": "护士说，这些孩子都出生在八月。",
+   "full_reading": "Hùshi shuō, zhèxiē háizi dōu chūshēng zài bāyuè.",
+   "options": [
+    {
+     "text": "在",
+     "reading": "zài",
+     "right": true,
+     "tag": null,
+     "ru": "出生 и месяц соединяет 在: дети родились в августе.",
+     "en": "在 joins 出生 and the month: the children were born in August."
+    },
+    {
+     "text": "到",
+     "reading": "dào",
+     "right": false,
+     "tag": "zh-3-dao-for-cong-qi",
+     "ru": "到 ставят, когда что-то длится до срока. А рождение не длится до августа.",
+     "en": "到 is for something that lasts until a time. 出生 does not last."
+    },
+    {
+     "text": "离",
+     "reading": "lí",
+     "right": false,
+     "tag": "zh-3-li-for-cong-qi",
+     "ru": "Никто не говорит, сколько осталось до августа. Назван месяц рождения.",
+     "en": "Nobody says how long it is until August. The month of birth is named."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "护士 hùshi — медсестра"
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «Со следующего месяца я работаю на новом компьютере»?",
+   "full": "从下个月起，我用新电脑工作。",
+   "full_reading": "Cóng xià ge yuè qǐ, wǒ yòng xīn diànnǎo gōngzuò.",
+   "options": [
+    {
+     "text": "离下个月起，我用新电脑工作。",
+     "reading": "Lí xià ge yuè qǐ, wǒ yòng xīn diànnǎo gōngzuò.",
+     "right": false,
+     "tag": "zh-3-li-for-cong-qi",
+     "ru": "离 сочетается с 还有, а здесь 起. Начало — 从…起.",
+     "en": "离 goes with 还有, and here we have 起. A start is 从…起."
+    },
+    {
+     "text": "从下个月起，我用新电脑工作。",
+     "reading": "Cóng xià ge yuè qǐ, wǒ yòng xīn diànnǎo gōngzuò.",
+     "right": true,
+     "tag": null,
+     "ru": "«Со следующего месяца» — 从 впереди и 起 после срока.",
+     "en": "\"From next month on\" has 从 in front and 起 after the time."
+    },
+    {
+     "text": "到下个月起，我用新电脑工作。",
+     "reading": "Dào xià ge yuè qǐ, wǒ yòng xīn diànnǎo gōngzuò.",
+     "right": false,
+     "tag": "zh-3-dao-for-cong-qi",
+     "ru": "到 — это «до», конец. А 起 отмечает начало.",
+     "en": "到 is \"until\", an end. But 起 marks a start."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "您什么时候能来上班？",
+   "reading": "Nín shénme shíhou néng lái shàng bān?",
+   "full": "从下个星期一开始，我每天都能来。",
+   "full_reading": "Cóng xià ge xīngqīyī kāishǐ, wǒ měi tiān dōu néng lái.",
+   "options": [
+    {
+     "text": "从下个星期一开始，我每天都能来。",
+     "reading": "Cóng xià ge xīngqīyī kāishǐ, wǒ měi tiān dōu néng lái.",
+     "right": true,
+     "tag": null,
+     "ru": "Понедельник — первый рабочий день, начало: 从…开始.",
+     "en": "Monday is the first working day, the start: 从…开始."
+    },
+    {
+     "text": "离下个星期一开始，我每天都能来。",
+     "reading": "Lí xià ge xīngqīyī kāishǐ, wǒ měi tiān dōu néng lái.",
+     "right": false,
+     "tag": "zh-3-li-for-cong-qi",
+     "ru": "С 离 сказали бы, сколько дней до понедельника. Здесь начало.",
+     "en": "With 离 one would say how many days there are until Monday. Here it is a start."
+    },
+    {
+     "text": "对下个星期一开始，我每天都能来。",
+     "reading": "Duì xià ge xīngqīyī kāishǐ, wǒ měi tiān dōu néng lái.",
+     "right": false,
+     "tag": "zh-3-dui-for-li-time",
+     "ru": "对 подошло бы к человеку: 对他说. Перед датой начала — 从.",
+     "en": "对 would suit a person: 对他说. Before the date of a start it is 从."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "同学们，___现在开始，请不要说话。",
+   "reading": "Tóngxuémen, ___ xiànzài kāishǐ, qǐng búyào shuō huà.",
+   "full": "同学们，从现在开始，请不要说话。",
+   "full_reading": "Tóngxuémen, cóng xiànzài kāishǐ, qǐng búyào shuō huà.",
+   "options": [
+    {
+     "text": "对",
+     "reading": "duì",
+     "right": false,
+     "tag": "zh-3-dui-for-li-time",
+     "ru": "对 ставят перед тем, к кому обращаются или относятся. Начало времени — 从.",
+     "en": "对 goes before the person one speaks to or feels about. A start in time is 从."
+    },
+    {
+     "text": "离",
+     "reading": "lí",
+     "right": false,
+     "tag": "zh-3-li-for-cong-qi",
+     "ru": "С 离 говорят, сколько осталось. А тишина начинается сейчас.",
+     "en": "离 is used for how much is left. But the silence starts now."
+    },
+    {
+     "text": "从",
+     "reading": "cóng",
+     "right": true,
+     "tag": null,
+     "ru": "开始 показывает начало: «с этой минуты», 从现在开始.",
+     "en": "开始 shows a start: from this minute on, 从现在开始."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我和小李的生日都___五月。",
+   "reading": "Wǒ hé Xiǎo Lǐ de shēngrì dōu ___ wǔyuè.",
+   "full": "我和小李的生日都在五月。",
+   "full_reading": "Wǒ hé Xiǎo Lǐ de shēngrì dōu zài wǔyuè.",
+   "options": [
+    {
+     "text": "在",
+     "reading": "zài",
+     "right": true,
+     "tag": null,
+     "ru": "Май — время, когда бывает день рождения: 在五月.",
+     "en": "May is the time when the birthday is: 在五月."
+    },
+    {
+     "text": "从",
+     "reading": "cóng",
+     "right": false,
+     "tag": "zh-3-cong-for-li-time",
+     "ru": "День рождения не тянется с мая. Он бывает в мае: 在.",
+     "en": "A birthday does not go on from May. It is in May: 在."
+    },
+    {
+     "text": "离",
+     "reading": "lí",
+     "right": false,
+     "tag": "zh-3-li-for-cong-qi",
+     "ru": "离 нужно, когда говорят, сколько осталось. Тут только месяц.",
+     "en": "离 is for how much time is left. Here there is only a month."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "你最近怎么不玩儿游戏了？",
+   "reading": "Nǐ zuìjìn zěnme bù wánr yóuxì le?",
+   "full": "从这个月起，我每天晚上学汉语。",
+   "full_reading": "Cóng zhège yuè qǐ, wǒ měi tiān wǎnshang xué Hànyǔ.",
+   "options": [
+    {
+     "text": "在这个月起，我每天晚上学汉语。",
+     "reading": "Zài zhège yuè qǐ, wǒ měi tiān wǎnshang xué Hànyǔ.",
+     "right": false,
+     "tag": "zh-3-zai-for-cong-qi",
+     "ru": "«В этом месяце» было бы без 起. Раз есть 起, нужно 从.",
+     "en": "\"In this month\" would have no 起. As there is 起, you need 从."
+    },
+    {
+     "text": "从这个月起，我每天晚上学汉语。",
+     "reading": "Cóng zhège yuè qǐ, wǒ měi tiān wǎnshang xué Hànyǔ.",
+     "right": true,
+     "tag": null,
+     "ru": "С этого месяца вечера заняты: 从 и 起 обнимают срок начала.",
+     "en": "Since this month the evenings are taken: 从 and 起 stand around the start."
+    },
+    {
+     "text": "离这个月起，我每天晚上学汉语。",
+     "reading": "Lí zhège yuè qǐ, wǒ měi tiān wǎnshang xué Hànyǔ.",
+     "right": false,
+     "tag": "zh-3-li-for-cong-qi",
+     "ru": "起 говорит о начале занятий. 离 говорит об остатке времени.",
+     "en": "起 tells of the start of the lessons. 离 tells of the time left."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "星期天他睡___十点。",
+   "reading": "Xīngqītiān tā shuì ___ shí diǎn.",
+   "full": "星期天他睡到十点。",
+   "full_reading": "Xīngqītiān tā shuìdào shí diǎn.",
+   "options": [
+    {
+     "text": "到",
+     "reading": "dào",
+     "right": true,
+     "tag": null,
+     "ru": "Спал, и сон длился до десяти: 睡到十点.",
+     "en": "He slept, and the sleep lasted until ten: 睡到十点."
+    },
+    {
+     "text": "在",
+     "reading": "zài",
+     "right": false,
+     "tag": "zh-3-zai-for-dao-end",
+     "ru": "Десять часов здесь — конец сна. Конец показывает 到.",
+     "en": "Ten o'clock is the end of the sleep here. 到 shows the end."
+    },
+    {
+     "text": "离",
+     "reading": "lí",
+     "right": false,
+     "tag": "zh-3-li-for-dao-end",
+     "ru": "«До» в русском одно, но 离 — о том, сколько осталось. Здесь сон закончился.",
+     "en": "Russian has one word «до», but 离 is for the time left. Here the sleep ended."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "___下课还有五分钟。",
+   "reading": "___ xià kè hái yǒu wǔ fēnzhōng.",
+   "full": "离下课还有五分钟。",
+   "full_reading": "Lí xià kè hái yǒu wǔ fēnzhōng.",
+   "options": [
+    {
+     "text": "在",
+     "reading": "Zài",
+     "right": false,
+     "tag": "zh-3-zai-for-li-time",
+     "ru": "Урок ещё не кончился, до его конца пять минут. Это 离, а не 在.",
+     "en": "Class is not over yet, its end is five minutes away. That is 离, not 在."
+    },
+    {
+     "text": "离",
+     "reading": "Lí",
+     "right": true,
+     "tag": null,
+     "ru": "До конца урока ещё пять минут: 离, событие, 还有 и время.",
+     "en": "Five minutes are left until the end of class: 离, the event, 还有 and the time."
+    },
+    {
+     "text": "从",
+     "reading": "Cóng",
+     "right": false,
+     "tag": "zh-3-cong-for-li-time",
+     "ru": "从 отметило бы начало. Здесь же говорят, сколько ещё ждать.",
+     "en": "从 would mark a start. But here one says how long there is still to wait."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你们的新老师是谁？",
+   "reading": "Nǐmen de xīn lǎoshī shì shéi?",
+   "full": "从九月起，王老师教我们。",
+   "full_reading": "Cóng jiǔyuè qǐ, Wáng lǎoshī jiāo wǒmen.",
+   "options": [
+    {
+     "text": "到九月起，王老师教我们。",
+     "reading": "Dào jiǔyuè qǐ, Wáng lǎoshī jiāo wǒmen.",
+     "right": false,
+     "tag": "zh-3-dao-for-cong-qi",
+     "ru": "Сентябрь — начало уроков с ним, а не конец. 到 не подходит к 起.",
+     "en": "September is the start of the lessons, not the end. 到 does not fit 起."
+    },
+    {
+     "text": "从九月起，王老师教我们。",
+     "reading": "Cóng jiǔyuè qǐ, Wáng lǎoshī jiāo wǒmen.",
+     "right": true,
+     "tag": null,
+     "ru": "Новый учитель начал в сентябре: 从九月起.",
+     "en": "The new teacher started in September: 从九月起."
+    },
+    {
+     "text": "在九月起，王老师教我们。",
+     "reading": "Zài jiǔyuè qǐ, Wáng lǎoshī jiāo wǒmen.",
+     "right": false,
+     "tag": "zh-3-zai-for-cong-qi",
+     "ru": "在九月 назвало бы только месяц. 起 просит 从: «начиная с».",
+     "en": "在九月 would only name the month. 起 asks for 从: starting from."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我爸爸出生___1970年。",
+   "reading": "Wǒ bàba chūshēng ___ yī jiǔ qī líng nián.",
+   "full": "我爸爸出生在1970年。",
+   "full_reading": "Wǒ bàba chūshēng zài yī jiǔ qī líng nián.",
+   "options": [
+    {
+     "text": "离",
+     "reading": "lí",
+     "right": false,
+     "tag": "zh-3-li-for-cong-qi",
+     "ru": "Остатка времени тут нет, есть год события. Поэтому не 离.",
+     "en": "There is no time left here, only the year of an event. So 离 is wrong."
+    },
+    {
+     "text": "从",
+     "reading": "cóng",
+     "right": false,
+     "tag": "zh-3-cong-for-li-time",
+     "ru": "从 — это «начиная с». Год рождения — просто «когда»: 在.",
+     "en": "从 is \"starting from\". A year of birth is simply when: 在."
+    },
+    {
+     "text": "在",
+     "reading": "zài",
+     "right": true,
+     "tag": null,
+     "ru": "После 出生 год рождения вводят словом 在.",
+     "en": "After 出生 the year of birth comes with 在."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "pick_reply",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "你今天怎么这么累？",
+   "reading": "Nǐ jīntiān zěnme zhème lèi?",
+   "full": "昨天我们打游戏打到两点。",
+   "full_reading": "Zuótiān wǒmen dǎ yóuxì dǎdào liǎng diǎn.",
+   "options": [
+    {
+     "text": "昨天我们打游戏打到两点。",
+     "reading": "Zuótiān wǒmen dǎ yóuxì dǎdào liǎng diǎn.",
+     "right": true,
+     "tag": null,
+     "ru": "Играли до двух ночи. Конец игры после глагола: 打到两点.",
+     "en": "They played until two. The end comes after the verb: 打到两点."
+    },
+    {
+     "text": "昨天我们打游戏打在两点。",
+     "reading": "Zuótiān wǒmen dǎ yóuxì dǎ zài liǎng diǎn.",
+     "right": false,
+     "tag": "zh-3-zai-for-dao-end",
+     "ru": "打在 не показывает конец. «До двух» после глагола — 到两点.",
+     "en": "打在 does not show an end. \"Until two\" after the verb is 到两点."
+    },
+    {
+     "text": "昨天我们打游戏打离两点。",
+     "reading": "Zuótiān wǒmen dǎ yóuxì dǎ lí liǎng diǎn.",
+     "right": false,
+     "tag": "zh-3-li-for-dao-end",
+     "ru": "离 после 打 здесь не ставят: игра шла до двух, а не «оставалось до двух».",
+     "en": "离 does not follow 打 here: the game went on until two, no time was \"left\"."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": true,
+   "sentence": "___比赛开始还有十分钟。",
+   "reading": "___ bǐsài kāishǐ hái yǒu shí fēnzhōng.",
+   "full": "离比赛开始还有十分钟。",
+   "full_reading": "Lí bǐsài kāishǐ hái yǒu shí fēnzhōng.",
+   "options": [
+    {
+     "text": "在",
+     "reading": "Zài",
+     "right": false,
+     "tag": "zh-3-zai-for-li-time",
+     "ru": "还有十分钟 — это сколько осталось. 在 об остатке времени не говорит.",
+     "en": "在 does not count the time left, and 还有十分钟 is about just that."
+    },
+    {
+     "text": "从",
+     "reading": "Cóng",
+     "right": false,
+     "tag": "zh-3-cong-for-li-time",
+     "ru": "从 — о начале: «с такого-то часа». Но тут 还有, то есть остаток времени.",
+     "en": "从 is for a start: from some hour on. But here we have 还有, the time left."
+    },
+    {
+     "text": "离",
+     "reading": "Lí",
+     "right": true,
+     "tag": null,
+     "ru": "还有十分钟 — сколько осталось. До чего осталось, показывает 离.",
+     "en": "还有十分钟 is the time left. 离 shows what it is left until."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «С сегодняшнего дня мы говорим только по-китайски»?",
+   "full": "从今天开始，我们只说汉语。",
+   "full_reading": "Cóng jīntiān kāishǐ, wǒmen zhǐ shuō Hànyǔ.",
+   "options": [
+    {
+     "text": "离今天开始，我们只说汉语。",
+     "reading": "Lí jīntiān kāishǐ, wǒmen zhǐ shuō Hànyǔ.",
+     "right": false,
+     "tag": "zh-3-li-for-cong-qi",
+     "ru": "离 — не «с», а «до» с остатком времени. Для начала есть 从.",
+     "en": "离 is not \"from\", it is \"until\" with the time left. A start takes 从."
+    },
+    {
+     "text": "对今天开始，我们只说汉语。",
+     "reading": "Duì jīntiān kāishǐ, wǒmen zhǐ shuō Hànyǔ.",
+     "right": false,
+     "tag": "zh-3-dui-for-li-time",
+     "ru": "对 не говорит о времени. Рядом с 开始 нужно 从.",
+     "en": "对 does not tell of time here. Beside 开始 you need 从."
+    },
+    {
+     "text": "从今天开始，我们只说汉语。",
+     "reading": "Cóng jīntiān kāishǐ, wǒmen zhǐ shuō Hànyǔ.",
+     "right": true,
+     "tag": null,
+     "ru": "«С сегодняшнего дня» — это начало: 从今天开始.",
+     "en": "\"From today on\" is a start: 从今天开始."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": true,
+   "sentence": "___九月一号起，我在新公司上班。",
+   "reading": "___ jiǔyuè yī hào qǐ, wǒ zài xīn gōngsī shàng bān.",
+   "full": "从九月一号起，我在新公司上班。",
+   "full_reading": "Cóng jiǔyuè yī hào qǐ, wǒ zài xīn gōngsī shàng bān.",
+   "options": [
+    {
+     "text": "从",
+     "reading": "Cóng",
+     "right": true,
+     "tag": null,
+     "ru": "Первое сентября — начало новой работы: 从…起.",
+     "en": "The first of September is the start of the new job: 从…起."
+    },
+    {
+     "text": "在",
+     "reading": "Zài",
+     "right": false,
+     "tag": "zh-3-zai-for-cong-qi",
+     "ru": "Слово 起 требует пары 从. 在九月一号 было бы без 起.",
+     "en": "The word 起 needs its partner 从. 在九月一号 would have no 起."
+    },
+    {
+     "text": "离",
+     "reading": "Lí",
+     "right": false,
+     "tag": "zh-3-li-for-cong-qi",
+     "ru": "После 离 ждёшь 还有 и сколько дней. Здесь же стоит 起.",
+     "en": "With 离 one expects 还有 and a number of days. Here there is 起."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "昨天我玩儿手机玩儿___十一点。",
+   "reading": "Zuótiān wǒ wánr shǒujī wánr ___ shíyī diǎn.",
+   "full": "昨天我玩儿手机玩儿到十一点。",
+   "full_reading": "Zuótiān wǒ wánr shǒujī wánrdào shíyī diǎn.",
+   "options": [
+    {
+     "text": "在",
+     "reading": "zài",
+     "right": false,
+     "tag": "zh-3-zai-for-dao-end",
+     "ru": "玩儿在 не скажет, до какого часа это длилось. Нужно 到.",
+     "en": "玩儿在 does not say until what hour it lasted. You need 到."
+    },
+    {
+     "text": "到",
+     "reading": "dào",
+     "right": true,
+     "tag": null,
+     "ru": "Глагол повторён, а за ним конец действия: 玩儿到十一点.",
+     "en": "The verb is repeated, and the end of the act follows: 玩儿到十一点."
+    },
+    {
+     "text": "离",
+     "reading": "lí",
+     "right": false,
+     "tag": "zh-3-li-for-dao-end",
+     "ru": "Нет ни 还有, ни остатка времени. 离 здесь лишнее.",
+     "en": "There is no 还有 and no time left. 离 has no place here."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你的生日是什么时候？",
+   "reading": "Nǐ de shēngrì shì shénme shíhou?",
+   "full": "我的生日在三月。",
+   "full_reading": "Wǒ de shēngrì zài sānyuè.",
+   "options": [
+    {
+     "text": "我的生日离三月。",
+     "reading": "Wǒ de shēngrì lí sānyuè.",
+     "right": false,
+     "tag": "zh-3-li-for-cong-qi",
+     "ru": "离 нужно, если дальше сказано, сколько осталось. Тут спросили, когда.",
+     "en": "离 is for telling how much time is left. Here the question is when."
+    },
+    {
+     "text": "我的生日在三月。",
+     "reading": "Wǒ de shēngrì zài sānyuè.",
+     "right": true,
+     "tag": null,
+     "ru": "Месяц отвечает на вопрос «когда»: 在三月.",
+     "en": "The month answers the question \"when\": 在三月."
+    },
+    {
+     "text": "我的生日从三月。",
+     "reading": "Wǒ de shēngrì cóng sānyuè.",
+     "right": false,
+     "tag": "zh-3-cong-for-li-time",
+     "ru": "从三月 — «начиная с марта», и фраза обрывается. Нужно 在.",
+     "en": "从三月 is \"starting from March\", and the sentence breaks off. You need 在."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "___下个星期起，我们每天晚上八点玩儿游戏。",
+   "reading": "___ xià ge xīngqī qǐ, wǒmen měi tiān wǎnshang bā diǎn wánr yóuxì.",
+   "full": "从下个星期起，我们每天晚上八点玩儿游戏。",
+   "full_reading": "Cóng xià ge xīngqī qǐ, wǒmen měi tiān wǎnshang bā diǎn wánr yóuxì.",
+   "options": [
+    {
+     "text": "从",
+     "reading": "Cóng",
+     "right": true,
+     "tag": null,
+     "ru": "起 после даты показывает начало, и к нему нужно 从: «начиная со следующей недели».",
+     "en": "起 after the date marks a start, and it goes with 从: starting next week."
+    },
+    {
+     "text": "离",
+     "reading": "Lí",
+     "right": false,
+     "tag": "zh-3-li-for-cong-qi",
+     "ru": "离 говорит, сколько осталось. А здесь 起: вечерние игры только начинаются.",
+     "en": "离 tells how much time is left. But here we have 起: the evening games are about to start."
+    },
+    {
+     "text": "在",
+     "reading": "Zài",
+     "right": false,
+     "tag": "zh-3-zai-for-cong-qi",
+     "ru": "在 называет время, когда что-то бывает. С 起 оно не сочетается.",
+     "en": "在 names the time when something is. It does not go with 起."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "pick_sentence",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Как сказать: «Вчера мы болтали до двенадцати»?",
+   "full": "昨天我们聊到十二点。",
+   "full_reading": "Zuótiān wǒmen liáodào shí'èr diǎn.",
+   "options": [
+    {
+     "text": "昨天我们聊离十二点。",
+     "reading": "Zuótiān wǒmen liáo lí shí'èr diǎn.",
+     "right": false,
+     "tag": "zh-3-li-for-dao-end",
+     "ru": "«До» здесь не остаток времени, а конец разговора: 到.",
+     "en": "\"Until\" is the end of the talk here, not the time left: 到."
+    },
+    {
+     "text": "昨天我们聊在十二点。",
+     "reading": "Zuótiān wǒmen liáo zài shí'èr diǎn.",
+     "right": false,
+     "tag": "zh-3-zai-for-dao-end",
+     "ru": "在 не передаёт «до». После глагола конец показывает 到.",
+     "en": "在 does not give \"until\". After the verb, 到 shows the end."
+    },
+    {
+     "text": "昨天我们聊到十二点。",
+     "reading": "Zuótiān wǒmen liáodào shí'èr diǎn.",
+     "right": true,
+     "tag": null,
+     "ru": "Разговор длился и кончился в двенадцать: 聊到十二点.",
+     "en": "The chat went on and ended at twelve: 聊到十二点."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你们什么时候放假？",
+   "reading": "Nǐmen shénme shíhou fàng jià?",
+   "full": "快了，离放假还有两个星期。",
+   "full_reading": "Kuài le, lí fàng jià hái yǒu liǎng ge xīngqī.",
+   "options": [
+    {
+     "text": "快了，从放假还有两个星期。",
+     "reading": "Kuài le, cóng fàng jià hái yǒu liǎng ge xīngqī.",
+     "right": false,
+     "tag": "zh-3-cong-for-li-time",
+     "ru": "快了 и 还有 значат, что каникулы впереди. 从 отсчитывало бы с их начала.",
+     "en": "快了 and 还有 mean that the holidays are ahead. 从 would count from their start."
+    },
+    {
+     "text": "快了，对放假还有两个星期。",
+     "reading": "Kuài le, duì fàng jià hái yǒu liǎng ge xīngqī.",
+     "right": false,
+     "tag": "zh-3-dui-for-li-time",
+     "ru": "Для «до» с остатком времени 对 не подходит.",
+     "en": "对 does not fit \"until\" with the time left."
+    },
+    {
+     "text": "快了，离放假还有两个星期。",
+     "reading": "Kuài le, lí fàng jià hái yǒu liǎng ge xīngqī.",
+     "right": true,
+     "tag": null,
+     "ru": "До каникул осталось две недели: 离放假还有.",
+     "en": "Two weeks are left until the holidays: 离放假还有."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "奶奶，别着急，___医生下班还有一个小时。",
+   "reading": "Nǎinai, bié zháojí, ___ yīshēng xià bān hái yǒu yí ge xiǎoshí.",
+   "full": "奶奶，别着急，离医生下班还有一个小时。",
+   "full_reading": "Nǎinai, bié zháojí, lí yīshēng xià bān hái yǒu yí ge xiǎoshí.",
+   "options": [
+    {
+     "text": "对",
+     "reading": "duì",
+     "right": false,
+     "tag": "zh-3-dui-for-li-time",
+     "ru": "Здесь не «к врачу», а «до конца его работы». Нужно 离.",
+     "en": "This is not \"to the doctor\" but \"until the end of his work\". You need 离."
+    },
+    {
+     "text": "离",
+     "reading": "lí",
+     "right": true,
+     "tag": null,
+     "ru": "До ухода врача ещё час. Остаток времени: 离…还有.",
+     "en": "There is an hour left before the doctor goes home. The time left is 离…还有."
+    },
+    {
+     "text": "从",
+     "reading": "cóng",
+     "right": false,
+     "tag": "zh-3-cong-for-li-time",
+     "ru": "Час не начинается с ухода врача. Он остаётся до него: 离.",
+     "en": "The hour does not start when the doctor leaves. It is left until then: 离."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我妹妹出生___2010年。",
+   "reading": "Wǒ mèimei chūshēng ___ èr líng yī líng nián.",
+   "full": "我妹妹出生在2010年。",
+   "full_reading": "Wǒ mèimei chūshēng zài èr líng yī líng nián.",
+   "options": [
+    {
+     "text": "到",
+     "reading": "dào",
+     "right": false,
+     "tag": "zh-3-dao-for-cong-qi",
+     "ru": "Рождение не длится «до» года. Это событие с датой: 在.",
+     "en": "A birth does not last until a year. It is an event with a date: 在."
+    },
+    {
+     "text": "在",
+     "reading": "zài",
+     "right": true,
+     "tag": null,
+     "ru": "2010 год — когда сестра родилась, отсюда 在.",
+     "en": "2010 is when the sister was born, so 在."
+    },
+    {
+     "text": "离",
+     "reading": "lí",
+     "right": false,
+     "tag": "zh-3-li-for-cong-qi",
+     "ru": "离 измеряет, далеко ли до события. А год рождения — дата.",
+     "en": "离 measures how far off an event is. But a year of birth is a date."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-time-frames",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «До дня рождения брата ещё неделя»?",
+   "full": "离弟弟的生日还有一个星期。",
+   "full_reading": "Lí dìdi de shēngrì hái yǒu yí ge xīngqī.",
+   "options": [
+    {
+     "text": "离弟弟的生日还有一个星期。",
+     "reading": "Lí dìdi de shēngrì hái yǒu yí ge xīngqī.",
+     "right": true,
+     "tag": null,
+     "ru": "«До… ещё неделя»: 离, событие, 还有 и срок.",
+     "en": "\"Still a week until\": 离, the event, 还有 and the time."
+    },
+    {
+     "text": "对弟弟的生日还有一个星期。",
+     "reading": "Duì dìdi de shēngrì hái yǒu yí ge xīngqī.",
+     "right": false,
+     "tag": "zh-3-dui-for-li-time",
+     "ru": "对 не показывает, сколько ждать. С 还有 здесь стоит 离.",
+     "en": "对 does not show how long to wait. With 还有 it is 离 here."
+    },
+    {
+     "text": "从弟弟的生日还有一个星期。",
+     "reading": "Cóng dìdi de shēngrì hái yǒu yí ge xīngqī.",
+     "right": false,
+     "tag": "zh-3-cong-for-li-time",
+     "ru": "从 значит «с», а день рождения впереди: «до» и 还有.",
+     "en": "从 means \"from\", but the birthday is still ahead: \"until\" and 还有."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "今天晚上我们先吃饭，___玩儿游戏吧。",
+   "reading": "Jīntiān wǎnshang wǒmen xiān chī fàn, ___ wánr yóuxì ba.",
+   "full": "今天晚上我们先吃饭，然后玩儿游戏吧。",
+   "full_reading": "Jīntiān wǎnshang wǒmen xiān chī fàn, ránhòu wánr yóuxì ba.",
+   "options": [
+    {
+     "text": "后来",
+     "reading": "hòulái",
+     "right": false,
+     "tag": "zh-3-houlai-after-xian",
+     "ru": "Вечер ещё впереди: 吧 предлагает план. 后来 годится для прошлого.",
+     "en": "The evening is still ahead: 吧 offers a plan. 后来 is for the past."
+    },
+    {
+     "text": "然后",
+     "reading": "ránhòu",
+     "right": true,
+     "tag": null,
+     "ru": "Два шага вечера: 先 ужин, 然后 игра.",
+     "en": "Two steps for the evening: 先 dinner, 然后 the game."
+    },
+    {
+     "text": "刚才",
+     "reading": "gāngcái",
+     "right": false,
+     "tag": "zh-3-gangcai-future",
+     "ru": "刚才 смотрит назад, а игра будет после ужина.",
+     "en": "刚才 looks back, but the game comes after dinner."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Я вернусь в Пекин через три дня»?",
+   "full": "我三天以后回北京。",
+   "full_reading": "Wǒ sān tiān yǐhòu huí Běijīng.",
+   "options": [
+    {
+     "text": "我在三天回北京。",
+     "reading": "Wǒ zài sān tiān huí Běijīng.",
+     "right": false,
+     "tag": "zh-3-zai-amount-later",
+     "ru": "«Через» не переводят словом 在. Нужно 以后 после срока.",
+     "en": "The Russian preposition is not 在 here. You need 以后 after the time."
+    },
+    {
+     "text": "我三天以前回北京。",
+     "reading": "Wǒ sān tiān yǐqián huí Běijīng.",
+     "right": false,
+     "tag": "zh-3-yihou-yiqian-mixed",
+     "ru": "三天以前 — «три дня назад», в другую сторону.",
+     "en": "三天以前 is \"three days ago\", the other direction."
+    },
+    {
+     "text": "我三天以后回北京。",
+     "reading": "Wǒ sān tiān yǐhòu huí Běijīng.",
+     "right": true,
+     "tag": null,
+     "ru": "«Через» + срок: сначала 三天, за ним 以后.",
+     "en": "\"In\" + a time: first 三天, and 以后 after it."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "她小时候不爱说话，___当了老师。",
+   "reading": "Tā xiǎoshíhou bú ài shuō huà, ___ dāngle lǎoshī.",
+   "full": "她小时候不爱说话，后来当了老师。",
+   "full_reading": "Tā xiǎoshíhou bú ài shuō huà, hòulái dāngle lǎoshī.",
+   "options": [
+    {
+     "text": "后来",
+     "reading": "hòulái",
+     "right": true,
+     "tag": null,
+     "ru": "В детстве молчала, а спустя годы стала учителем: 后来.",
+     "en": "She was quiet as a child, and years later became a teacher: 后来."
+    },
+    {
+     "text": "再",
+     "reading": "zài",
+     "right": false,
+     "tag": "zh-3-zai-for-houlai",
+     "ru": "当了 — это уже было. Для такого «потом» нужно 后来, не 再.",
+     "en": "当了 has already happened. This \"later\" needs 后来, not 再."
+    },
+    {
+     "text": "刚才",
+     "reading": "gāngcái",
+     "right": false,
+     "tag": "zh-3-gangcai-future",
+     "ru": "Между детством и работой прошли годы, а 刚才 — о минутах.",
+     "en": "Years passed between childhood and work, and 刚才 is about minutes."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "当 dāng — стать (кем), работать (кем)"
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你儿子真高！",
+   "reading": "Nǐ érzi zhēn gāo!",
+   "full": "现在很高了，两年以前还很矮。",
+   "full_reading": "Xiànzài hěn gāo le, liǎng nián yǐqián hái hěn ǎi.",
+   "options": [
+    {
+     "text": "现在很高了，两年然后还很矮。",
+     "reading": "Xiànzài hěn gāo le, liǎng nián ránhòu hái hěn ǎi.",
+     "right": false,
+     "tag": "zh-3-ranhou-after-amount",
+     "ru": "然后 к сроку не присоединяют. «Два года назад» — 两年以前.",
+     "en": "然后 does not join the time here. \"Two years ago\" is 两年以前."
+    },
+    {
+     "text": "现在很高了，两年以前还很矮。",
+     "reading": "Xiànzài hěn gāo le, liǎng nián yǐqián hái hěn ǎi.",
+     "right": true,
+     "tag": null,
+     "ru": "Сейчас высокий, а два года назад был маленький: 两年以前.",
+     "en": "He is tall now, and two years ago he was still short: 两年以前."
+    },
+    {
+     "text": "现在很高了，两年后来还很矮。",
+     "reading": "Xiànzài hěn gāo le, liǎng nián hòulái hái hěn ǎi.",
+     "right": false,
+     "tag": "zh-3-houlai-after-amount",
+     "ru": "后来 вело бы вперёд, а маленьким он был раньше. Нужно 以前.",
+     "en": "后来 would lead forward, but he was short earlier. You need 以前."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "医生现在没有时间，半个小时___会来的。",
+   "reading": "Yīshēng xiànzài méiyǒu shíjiān, bàn ge xiǎoshí ___ huì lái de.",
+   "full": "医生现在没有时间，半个小时以后会来的。",
+   "full_reading": "Yīshēng xiànzài méiyǒu shíjiān, bàn ge xiǎoshí yǐhòu huì lái de.",
+   "options": [
+    {
+     "text": "以后",
+     "reading": "yǐhòu",
+     "right": true,
+     "tag": null,
+     "ru": "Врач занят и придёт через полчаса: срок + 以后.",
+     "en": "The doctor is busy and will come in half an hour: the time + 以后."
+    },
+    {
+     "text": "以前",
+     "reading": "yǐqián",
+     "right": false,
+     "tag": "zh-3-yihou-yiqian-mixed",
+     "ru": "Полчаса назад прийти уже нельзя. 会来的 — о том, что будет.",
+     "en": "Nobody will come half an hour ago. 会来的 is about what is ahead."
+    },
+    {
+     "text": "后来",
+     "reading": "hòulái",
+     "right": false,
+     "tag": "zh-3-houlai-after-amount",
+     "ru": "Русское «потом» сбивает. Со сроком 半个小时 нужно 以后.",
+     "en": "The Russian «потом» misleads. With the time 半个小时 you need 以后."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «Сначала выключи компьютер, а потом ложись спать»?",
+   "full": "你先关电脑，然后睡觉吧。",
+   "full_reading": "Nǐ xiān guān diànnǎo, ránhòu shuì jiào ba.",
+   "options": [
+    {
+     "text": "你先关电脑，刚才睡觉吧。",
+     "reading": "Nǐ xiān guān diànnǎo, gāngcái shuì jiào ba.",
+     "right": false,
+     "tag": "zh-3-gangcai-future",
+     "ru": "刚才 — «только что», а в русской фразе «потом».",
+     "en": "刚才 is \"just now\", but the Russian sentence has \"then\"."
+    },
+    {
+     "text": "你先关电脑，然后睡觉吧。",
+     "reading": "Nǐ xiān guān diànnǎo, ránhòu shuì jiào ba.",
+     "right": true,
+     "tag": null,
+     "ru": "«Сначала… потом…» в просьбе: 先…然后.",
+     "en": "\"First ..., then ...\" in a request: 先…然后."
+    },
+    {
+     "text": "你先关电脑，后来睡觉吧。",
+     "reading": "Nǐ xiān guān diànnǎo, hòulái shuì jiào ba.",
+     "right": false,
+     "tag": "zh-3-houlai-after-xian",
+     "ru": "«Потом» бывает разным. В просьбе это не 后来, оно о прошлом.",
+     "en": "Russian «потом» has several matches. In a request it is not 后来, which is for the past."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "现在这儿没有超市，一年___会有的。",
+   "reading": "Xiànzài zhèr méiyǒu chāoshì, yì nián ___ huì yǒu de.",
+   "full": "现在这儿没有超市，一年以后会有的。",
+   "full_reading": "Xiànzài zhèr méiyǒu chāoshì, yì nián yǐhòu huì yǒu de.",
+   "options": [
+    {
+     "text": "以后",
+     "reading": "yǐhòu",
+     "right": true,
+     "tag": null,
+     "ru": "Магазин ещё только будет: через год — 一年以后.",
+     "en": "The shop is still to come: in a year is 一年以后."
+    },
+    {
+     "text": "以前",
+     "reading": "yǐqián",
+     "right": false,
+     "tag": "zh-3-yihou-yiqian-mixed",
+     "ru": "一年以前 — «год назад», а 会有的 говорит о будущем.",
+     "en": "一年以前 is \"a year ago\", but 会有的 tells of the future."
+    },
+    {
+     "text": "后来",
+     "reading": "hòulái",
+     "right": false,
+     "tag": "zh-3-houlai-after-amount",
+     "ru": "После срока 后来 не ставят. «Через год» — 一年以后.",
+     "en": "后来 does not go after a length of time like this. \"In a year\" is 一年以后."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "今天下午你想做什么？",
+   "reading": "Jīntiān xiàwǔ nǐ xiǎng zuò shénme?",
+   "full": "下课以后，我们去打篮球吧。",
+   "full_reading": "Xià kè yǐhòu, wǒmen qù dǎ lánqiú ba.",
+   "options": [
+    {
+     "text": "下课以后，我们去打篮球吧。",
+     "reading": "Xià kè yǐhòu, wǒmen qù dǎ lánqiú ba.",
+     "right": true,
+     "tag": null,
+     "ru": "После уроков: действие 下课 и за ним 以后.",
+     "en": "After class: the act 下课 and 以后 behind it."
+    },
+    {
+     "text": "下课刚才，我们去打篮球吧。",
+     "reading": "Xià kè gāngcái, wǒmen qù dǎ lánqiú ba.",
+     "right": false,
+     "tag": "zh-3-gangcai-future",
+     "ru": "刚才 — «только что», а не «после». Уроки ещё не кончились.",
+     "en": "刚才 is \"just now\", not \"after\". Class is not over yet."
+    },
+    {
+     "text": "下课后来，我们去打篮球吧。",
+     "reading": "Xià kè hòulái, wǒmen qù dǎ lánqiú ba.",
+     "right": false,
+     "tag": "zh-3-houlai-after-amount",
+     "ru": "«После» чего-то — 以后. 后来 к 下课 не присоединяют.",
+     "en": "\"After\" something is 以后. 后来 does not join 下课."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "您以前也是医生吗？",
+   "reading": "Nín yǐqián yě shì yīshēng ma?",
+   "full": "不是，我以前是老师，后来当了医生。",
+   "full_reading": "Bú shì, wǒ yǐqián shì lǎoshī, hòulái dāngle yīshēng.",
+   "options": [
+    {
+     "text": "不是，我以前是老师，再当了医生。",
+     "reading": "Bú shì, wǒ yǐqián shì lǎoshī, zài dāngle yīshēng.",
+     "right": false,
+     "tag": "zh-3-zai-for-houlai",
+     "ru": "再 просит план: 先…再. А человек уже стал врачом.",
+     "en": "再 asks for a plan: 先…再. But the speaker has already become a doctor."
+    },
+    {
+     "text": "不是，我以前是老师，刚才当了医生。",
+     "reading": "Bú shì, wǒ yǐqián shì lǎoshī, gāngcái dāngle yīshēng.",
+     "right": false,
+     "tag": "zh-3-gangcai-future",
+     "ru": "За несколько минут врачом не становятся. 刚才 не подходит.",
+     "en": "Nobody becomes a doctor in a few minutes. 刚才 does not fit."
+    },
+    {
+     "text": "不是，我以前是老师，后来当了医生。",
+     "reading": "Bú shì, wǒ yǐqián shì lǎoshī, hòulái dāngle yīshēng.",
+     "right": true,
+     "tag": null,
+     "ru": "Рассказ о себе: раньше учитель, потом врач. Это 后来.",
+     "en": "A story about oneself: first a teacher, later a doctor. That is 后来."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "当 dāng — стать (кем), работать (кем)"
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": true,
+   "sentence": "我现在在上课，一个小时___会给你打电话的。",
+   "reading": "Wǒ xiànzài zài shàng kè, yí ge xiǎoshí ___ huì gěi nǐ dǎ diànhuà de.",
+   "full": "我现在在上课，一个小时以后会给你打电话的。",
+   "full_reading": "Wǒ xiànzài zài shàng kè, yí ge xiǎoshí yǐhòu huì gěi nǐ dǎ diànhuà de.",
+   "options": [
+    {
+     "text": "然后",
+     "reading": "ránhòu",
+     "right": false,
+     "tag": "zh-3-ranhou-after-amount",
+     "ru": "然后 связывает два шага. К сроку «час» присоединяют 以后.",
+     "en": "然后 links two steps. The time \"an hour\" takes 以后."
+    },
+    {
+     "text": "以后",
+     "reading": "yǐhòu",
+     "right": true,
+     "tag": null,
+     "ru": "Позвонит через час, когда урок кончится: 一个小时以后.",
+     "en": "The call will come in an hour, when class is over: 一个小时以后."
+    },
+    {
+     "text": "后来",
+     "reading": "hòulái",
+     "right": false,
+     "tag": "zh-3-houlai-after-amount",
+     "ru": "Звонок в будущем, и перед словом стоит срок. Нужно 以后.",
+     "en": "The call is in the future, and a length of time stands before the gap. Use 以后."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "现在这儿有地铁了，五年___还没有。",
+   "reading": "Xiànzài zhèr yǒu dìtiě le, wǔ nián ___ hái méiyǒu.",
+   "full": "现在这儿有地铁了，五年以前还没有。",
+   "full_reading": "Xiànzài zhèr yǒu dìtiě le, wǔ nián yǐqián hái méiyǒu.",
+   "options": [
+    {
+     "text": "以后",
+     "reading": "yǐhòu",
+     "right": false,
+     "tag": "zh-3-yihou-yiqian-mixed",
+     "ru": "Метро уже есть, и через пять лет «ещё нет» быть не может.",
+     "en": "The metro is already here, so \"not yet\" cannot be five years from now."
+    },
+    {
+     "text": "后来",
+     "reading": "hòulái",
+     "right": false,
+     "tag": "zh-3-houlai-after-amount",
+     "ru": "Здесь нужен срок «назад»: 五年以前. 后来 к сроку так не присоединяют.",
+     "en": "You need \"five years ago\" here: 五年以前. 后来 does not join the time like this."
+    },
+    {
+     "text": "以前",
+     "reading": "yǐqián",
+     "right": true,
+     "tag": null,
+     "ru": "Метро появилось недавно, а пять лет назад его не было: 五年以前.",
+     "en": "The metro is new, and five years ago there was none: 五年以前."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "我们现在去看电影吗？",
+   "reading": "Wǒmen xiànzài qù kàn diànyǐng ma?",
+   "full": "我们先吃饭，再去看电影吧。",
+   "full_reading": "Wǒmen xiān chī fàn, zài qù kàn diànyǐng ba.",
+   "options": [
+    {
+     "text": "我们先吃饭，刚才去看电影吧。",
+     "reading": "Wǒmen xiān chī fàn, gāngcái qù kàn diànyǐng ba.",
+     "right": false,
+     "tag": "zh-3-gangcai-future",
+     "ru": "«Только что» и предложение пойти не сочетаются.",
+     "en": "\"Just now\" and an offer to go do not go together."
+    },
+    {
+     "text": "我们先吃饭，后来去看电影吧。",
+     "reading": "Wǒmen xiān chī fàn, hòulái qù kàn diànyǐng ba.",
+     "right": false,
+     "tag": "zh-3-houlai-after-xian",
+     "ru": "«Потом» здесь — план на сегодня. 后来 о планах не говорит.",
+     "en": "\"Then\" is a plan for today here. 后来 does not tell of plans."
+    },
+    {
+     "text": "我们先吃饭，再去看电影吧。",
+     "reading": "Wǒmen xiān chī fàn, zài qù kàn diànyǐng ba.",
+     "right": true,
+     "tag": null,
+     "ru": "Кино не отменяется, оно второе по плану: 先…再.",
+     "en": "The film is not off, it is second in the plan: 先…再."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "你好，王经理在吗？",
+   "reading": "Nǐ hǎo, Wáng jīnglǐ zài ma?",
+   "full": "他现在不在，十分钟以后会回来的。",
+   "full_reading": "Tā xiànzài bú zài, shí fēnzhōng yǐhòu huì huílái de.",
+   "options": [
+    {
+     "text": "他现在不在，十分钟后来会回来的。",
+     "reading": "Tā xiànzài bú zài, shí fēnzhōng hòulái huì huílái de.",
+     "right": false,
+     "tag": "zh-3-houlai-after-amount",
+     "ru": "以后 и 后来 похожи, но после срока 十分钟 здесь нужно 以后.",
+     "en": "以后 and 后来 look alike, but after the time 十分钟 you need 以后 here."
+    },
+    {
+     "text": "他现在不在，十分钟然后会回来的。",
+     "reading": "Tā xiànzài bú zài, shí fēnzhōng ránhòu huì huílái de.",
+     "right": false,
+     "tag": "zh-3-ranhou-after-amount",
+     "ru": "然后 — «а затем», второе действие. «Через десять минут» — 以后.",
+     "en": "然后 is \"and then\", a second act. \"In ten minutes\" takes 以后."
+    },
+    {
+     "text": "他现在不在，十分钟以后会回来的。",
+     "reading": "Tā xiànzài bú zài, shí fēnzhōng yǐhòu huì huílái de.",
+     "right": true,
+     "tag": null,
+     "ru": "Вернётся через десять минут: 十分钟以后.",
+     "en": "The manager will be back in ten minutes: 十分钟以后."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "现在奶奶会用手机了，两个月___还不会。",
+   "reading": "Xiànzài nǎinai huì yòng shǒujī le, liǎng ge yuè ___ hái bú huì.",
+   "full": "现在奶奶会用手机了，两个月以前还不会。",
+   "full_reading": "Xiànzài nǎinai huì yòng shǒujī le, liǎng ge yuè yǐqián hái bú huì.",
+   "options": [
+    {
+     "text": "后来",
+     "reading": "hòulái",
+     "right": false,
+     "tag": "zh-3-houlai-after-amount",
+     "ru": "Сначала не умела, потом научилась. 还不会 было до, а не 后来.",
+     "en": "First she could not, then she learned. 还不会 was before, not 后来."
+    },
+    {
+     "text": "以后",
+     "reading": "yǐhòu",
+     "right": false,
+     "tag": "zh-3-yihou-yiqian-mixed",
+     "ru": "Она уже научилась. «Через два месяца не умеет» не вяжется с 会用手机了.",
+     "en": "She has already learned. \"In two months she cannot\" does not agree with 会用手机了."
+    },
+    {
+     "text": "以前",
+     "reading": "yǐqián",
+     "right": true,
+     "tag": null,
+     "ru": "Два месяца назад бабушка ещё не умела: 两个月以前.",
+     "en": "Two months ago grandmother could not do it yet: 两个月以前."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "你怎么不等我们？",
+   "reading": "Nǐ zěnme bù děng wǒmen?",
+   "full": "对不起，以后我会等你们的。",
+   "full_reading": "Duìbuqǐ, yǐhòu wǒ huì děng nǐmen de.",
+   "options": [
+    {
+     "text": "对不起，以后我会等你们的。",
+     "reading": "Duìbuqǐ, yǐhòu wǒ huì děng nǐmen de.",
+     "right": true,
+     "tag": null,
+     "ru": "«В следующие разы подожду»: о будущем — 以后.",
+     "en": "\"I will wait from now on\": the future takes 以后."
+    },
+    {
+     "text": "对不起，后来我会等你们的。",
+     "reading": "Duìbuqǐ, hòulái wǒ huì děng nǐmen de.",
+     "right": false,
+     "tag": "zh-3-houlai-future",
+     "ru": "Извиняются и обещают исправиться. Для будущего 后来 не годится.",
+     "en": "The speaker says sorry and promises to do better. 后来 is wrong for the future."
+    },
+    {
+     "text": "对不起，刚才我会等你们的。",
+     "reading": "Duìbuqǐ, gāngcái wǒ huì děng nǐmen de.",
+     "right": false,
+     "tag": "zh-3-gangcai-future",
+     "ru": "刚才 — минуты назад, а 会等 — обещание. Вместе они не сочетаются.",
+     "en": "刚才 is minutes ago, but 会等 is a promise. They do not go together here."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "pick_sentence",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Как сказать: «Два месяца назад мы играли с этой командой»?",
+   "full": "我们两个月以前跟这个队打过比赛。",
+   "full_reading": "Wǒmen liǎng ge yuè yǐqián gēn zhège duì dǎguo bǐsài.",
+   "options": [
+    {
+     "text": "我们两个月以前跟这个队打过比赛。",
+     "reading": "Wǒmen liǎng ge yuè yǐqián gēn zhège duì dǎguo bǐsài.",
+     "right": true,
+     "tag": null,
+     "ru": "两个月以前 — «два месяца назад», перед «с кем» и глаголом.",
+     "en": "两个月以前 is \"two months ago\", before the partner and the verb."
+    },
+    {
+     "text": "我们在两个月跟这个队打过比赛。",
+     "reading": "Wǒmen zài liǎng ge yuè gēn zhège duì dǎguo bǐsài.",
+     "right": false,
+     "tag": "zh-3-zai-amount-later",
+     "ru": "Предлог перед сроком не нужен: «назад» стоит после него, 以前.",
+     "en": "No preposition is needed before the time: \"ago\" stands after it, 以前."
+    },
+    {
+     "text": "我们两个月以后跟这个队打过比赛。",
+     "reading": "Wǒmen liǎng ge yuè yǐhòu gēn zhège duì dǎguo bǐsài.",
+     "right": false,
+     "tag": "zh-3-yihou-yiqian-mixed",
+     "ru": "以后 увело бы в будущее, а матч уже сыгран: 打过.",
+     "en": "以后 would lead into the future, but the match is over: 打过."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "队 duì — команда"
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "经理现在很忙，两天___会给你打电话的。",
+   "reading": "Jīnglǐ xiànzài hěn máng, liǎng tiān ___ huì gěi nǐ dǎ diànhuà de.",
+   "full": "经理现在很忙，两天以后会给你打电话的。",
+   "full_reading": "Jīnglǐ xiànzài hěn máng, liǎng tiān yǐhòu huì gěi nǐ dǎ diànhuà de.",
+   "options": [
+    {
+     "text": "以后",
+     "reading": "yǐhòu",
+     "right": true,
+     "tag": null,
+     "ru": "Позвонит не сейчас, а через два дня: 两天以后.",
+     "en": "The manager will call not now but in two days: 两天以后."
+    },
+    {
+     "text": "以前",
+     "reading": "yǐqián",
+     "right": false,
+     "tag": "zh-3-yihou-yiqian-mixed",
+     "ru": "以前 вернуло бы нас на два дня назад. А звонок впереди: 会…的.",
+     "en": "以前 would take us two days back. But the call is ahead: 会…的."
+    },
+    {
+     "text": "后来",
+     "reading": "hòulái",
+     "right": false,
+     "tag": "zh-3-houlai-after-amount",
+     "ru": "后来 — «потом» в рассказе о прошлом, а не «через два дня».",
+     "en": "后来 is \"later\" in a story about the past, not \"in two days\"."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "pick_reply",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "这个游戏太难了！",
+   "reading": "Zhège yóuxì tài nán le!",
+   "full": "别着急，以后你会玩儿得很好的。",
+   "full_reading": "Bié zháojí, yǐhòu nǐ huì wánr de hěn hǎo de.",
+   "options": [
+    {
+     "text": "别着急，刚才你会玩儿得很好的。",
+     "reading": "Bié zháojí, gāngcái nǐ huì wánr de hěn hǎo de.",
+     "right": false,
+     "tag": "zh-3-gangcai-future",
+     "ru": "«Только что будешь» сказать нельзя: 刚才 — о прошедших минутах.",
+     "en": "\"Just now you will\" is impossible: 刚才 is about minutes gone by."
+    },
+    {
+     "text": "别着急，以后你会玩儿得很好的。",
+     "reading": "Bié zháojí, yǐhòu nǐ huì wánr de hěn hǎo de.",
+     "right": true,
+     "tag": null,
+     "ru": "Успех ещё впереди: 以后你会….",
+     "en": "Success is still ahead: 以后你会…."
+    },
+    {
+     "text": "别着急，后来你会玩儿得很好的。",
+     "reading": "Bié zháojí, hòulái nǐ huì wánr de hěn hǎo de.",
+     "right": false,
+     "tag": "zh-3-houlai-future",
+     "ru": "Игрок ещё только учится, хорошо играть будет позже: 以后, не 后来.",
+     "en": "The player is still learning and will play well in the future: 以后, not 后来."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "他小时候很矮，___长高了。",
+   "reading": "Tā xiǎoshíhou hěn ǎi, ___ zhǎnggāo le.",
+   "full": "他小时候很矮，后来长高了。",
+   "full_reading": "Tā xiǎoshíhou hěn ǎi, hòulái zhǎnggāo le.",
+   "options": [
+    {
+     "text": "再",
+     "reading": "zài",
+     "right": false,
+     "tag": "zh-3-zai-for-houlai",
+     "ru": "再 — следующий шаг в плане. А здесь перемена, которая уже случилась.",
+     "en": "再 is the next step of a plan. But here a change has already happened."
+    },
+    {
+     "text": "后来",
+     "reading": "hòulái",
+     "right": true,
+     "tag": null,
+     "ru": "Рассказ о прошлом: был маленького роста, потом вырос.",
+     "en": "A story about the past: he was short, and later he grew tall."
+    },
+    {
+     "text": "刚才",
+     "reading": "gāngcái",
+     "right": false,
+     "tag": "zh-3-gangcai-future",
+     "ru": "刚才 — «только что», минуты назад. Вырасти за это время нельзя.",
+     "en": "刚才 is \"just now\", some minutes ago. Nobody grows tall in that time."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "现在我会做饭了，一年___还不会。",
+   "reading": "Xiànzài wǒ huì zuò fàn le, yì nián ___ hái bú huì.",
+   "full": "现在我会做饭了，一年以前还不会。",
+   "full_reading": "Xiànzài wǒ huì zuò fàn le, yì nián yǐqián hái bú huì.",
+   "options": [
+    {
+     "text": "以前",
+     "reading": "yǐqián",
+     "right": true,
+     "tag": null,
+     "ru": "Год назад этого умения не было, теперь оно есть: 一年以前.",
+     "en": "The speaker could not cook then and can now. A year ago is 一年以前."
+    },
+    {
+     "text": "后来",
+     "reading": "hòulái",
+     "right": false,
+     "tag": "zh-3-houlai-after-amount",
+     "ru": "后来 — «потом», то есть позже. А «ещё не умею» было раньше.",
+     "en": "后来 is \"later on\". But \"could not yet\" was earlier."
+    },
+    {
+     "text": "以后",
+     "reading": "yǐhòu",
+     "right": false,
+     "tag": "zh-3-yihou-yiqian-mixed",
+     "ru": "一年以后 — «через год». Но умение уже есть: 现在我会做饭了.",
+     "en": "一年以后 is \"in a year\". But the skill is already there: 现在我会做饭了."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Три года назад я был в Китае»?",
+   "full": "我三年以前去过中国。",
+   "full_reading": "Wǒ sān nián yǐqián qùguo Zhōngguó.",
+   "options": [
+    {
+     "text": "我三年以后去过中国。",
+     "reading": "Wǒ sān nián yǐhòu qùguo Zhōngguó.",
+     "right": false,
+     "tag": "zh-3-yihou-yiqian-mixed",
+     "ru": "三年以后 — «через три года». А в русской фразе «назад».",
+     "en": "三年以后 is \"in three years\". The Russian sentence has \"ago\"."
+    },
+    {
+     "text": "我在三年去过中国。",
+     "reading": "Wǒ zài sān nián qùguo Zhōngguó.",
+     "right": false,
+     "tag": "zh-3-zai-amount-later",
+     "ru": "在三年 не значит «три года назад». Слово «назад» — 以前.",
+     "en": "在三年 does not mean \"three years ago\". The word for \"ago\" is 以前."
+    },
+    {
+     "text": "我三年以前去过中国。",
+     "reading": "Wǒ sān nián yǐqián qùguo Zhōngguó.",
+     "right": true,
+     "tag": null,
+     "ru": "«Назад» — это 以前, и стоит оно после срока: 三年以前.",
+     "en": "\"Ago\" is 以前, and it stands after the time: 三年以前."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我们先买菜，___做饭吧。",
+   "reading": "Wǒmen xiān mǎi cài, ___ zuò fàn ba.",
+   "full": "我们先买菜，再做饭吧。",
+   "full_reading": "Wǒmen xiān mǎi cài, zài zuò fàn ba.",
+   "options": [
+    {
+     "text": "刚才",
+     "reading": "gāngcái",
+     "right": false,
+     "tag": "zh-3-gangcai-future",
+     "ru": "Готовить ещё не начали, «только что» не подходит.",
+     "en": "The cooking has not begun, so \"just now\" does not fit."
+    },
+    {
+     "text": "后来",
+     "reading": "hòulái",
+     "right": false,
+     "tag": "zh-3-houlai-after-xian",
+     "ru": "吧 показывает, что это предложение, а не рассказ. 后来 тут чужое.",
+     "en": "吧 shows that this is a suggestion, not a story. 后来 is out of place."
+    },
+    {
+     "text": "再",
+     "reading": "zài",
+     "right": true,
+     "tag": null,
+     "ru": "Предлагают план: сначала продукты, потом готовить. Пара 先…再.",
+     "en": "A plan is offered: first the food shopping, then the cooking. The pair is 先…再."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "现在已经九点了，你迟到了！",
+   "reading": "Xiànzài yǐjīng jiǔ diǎn le, nǐ chídào le!",
+   "full": "对不起，以后我会早点儿来的。",
+   "full_reading": "Duìbuqǐ, yǐhòu wǒ huì zǎo diǎnr lái de.",
+   "options": [
+    {
+     "text": "对不起，后来我会早点儿来的。",
+     "reading": "Duìbuqǐ, hòulái wǒ huì zǎo diǎnr lái de.",
+     "right": false,
+     "tag": "zh-3-houlai-future",
+     "ru": "后来 — «потом» в прошлом. Обещают на будущее: 以后.",
+     "en": "后来 is \"later\" in the past. A promise is for the future: 以后."
+    },
+    {
+     "text": "对不起，以后我会早点儿来的。",
+     "reading": "Duìbuqǐ, yǐhòu wǒ huì zǎo diǎnr lái de.",
+     "right": true,
+     "tag": null,
+     "ru": "Обещание на будущее: 以后 и 会…的.",
+     "en": "A promise for the future: 以后 and 会…的."
+    },
+    {
+     "text": "对不起，刚才我会早点儿来的。",
+     "reading": "Duìbuqǐ, gāngcái wǒ huì zǎo diǎnr lái de.",
+     "right": false,
+     "tag": "zh-3-gangcai-future",
+     "ru": "Нельзя обещать про «только что». 会…的 говорит о том, что будет.",
+     "en": "One cannot make a promise about \"just now\". 会…的 tells of what is ahead."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "zh-a2-yihou-houlai",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你先休息一会儿，___写作业。",
+   "reading": "Nǐ xiān xiūxi yíhuìr, ___ xiě zuòyè.",
+   "full": "你先休息一会儿，再写作业。",
+   "full_reading": "Nǐ xiān xiūxi yíhuìr, zài xiě zuòyè.",
+   "options": [
+    {
+     "text": "刚才",
+     "reading": "gāngcái",
+     "right": false,
+     "tag": "zh-3-gangcai-future",
+     "ru": "刚才 — «только что». После 先 нужен следующий шаг.",
+     "en": "刚才 is \"just now\". After 先 you need the next step."
+    },
+    {
+     "text": "再",
+     "reading": "zài",
+     "right": true,
+     "tag": null,
+     "ru": "Совет из двух шагов: 先 отдохни, 再 садись за уроки.",
+     "en": "Advice in two steps: 先 have a rest, 再 do the homework."
+    },
+    {
+     "text": "后来",
+     "reading": "hòulái",
+     "right": false,
+     "tag": "zh-3-houlai-after-xian",
+     "ru": "Уроки ещё впереди, а 后来 рассказывает о прошлом.",
+     "en": "The homework is still ahead, while 后来 tells of the past."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  }
+ ],
+ "placement": []
+}
