@@ -49,7 +49,6 @@
       "tag": "es-ellos-for-vosotros",
       "family": "agreement",
       "owner": "es-a1-ar-verbs",
-      "slot": "vosotros",
       "what_ru": "Ставит со словом vosotros форму для ellos.",
       "what_en": "Uses the ellos ending with the word vosotros.",
       "wrong": "¿Vosotros hablan ruso?",
@@ -60,11 +59,10 @@
       "tag": "es-infinitive-for-present",
       "family": "verb-forms",
       "owner": "es-a0-ser",
-      "slot": "vosotros",
       "what_ru": "Оставляет глагол в словарной форме на -ar.",
       "what_en": "Leaves the verb in its dictionary form in -ar.",
-      "wrong": "¿Vosotros hablar ruso?",
-      "right": "¿Vosotros habláis ruso?",
+      "wrong": "Vosotros trabajar en Madrid.",
+      "right": "Vosotros trabajáis en Madrid.",
       "from_russian": null
      }
     ],
@@ -93,10 +91,13 @@
    "cautions": [
     "The sentence must fix the person: write the subject, or give another word that shows it. A bare gap at the start (___ en un banco) has six right answers.",
     "Never offer the yo form after él, ella or one person (Mi hermana trabajo): it is the past trabajó with its accent left off, and ahora does not rule that out. Take trabajas or trabajan as the wrong person there.",
-    "Offer hablan as wrong only when the word vosotros stands in the sentence. In the slot vosotros write a question or a plain fact (Vosotros trabajáis en Madrid), never what could be an order: in Spain the infinitive is said as an order to a group. Another person (Vosotros hablamos) is also wrong there.",
+    "Offer hablan for habláis as wrong only when the word vosotros stands in the sentence. With vosotros write a question or a plain fact (Vosotros trabajáis en Madrid), never what could be an order: in Spain the infinitive is said as an order to a group. Another person (Vosotros hablamos, Vosotros hablas) is also wrong there.",
     "After a plural noun offer -amos or -áis as wrong only when the speaker cannot be one of the group (mis padres). After Ana y Luis offer the singular (estudia), which is es-verb-wrong-person.",
     "Regular verbs only: no jugar, empezar, pensar, cerrar (es-a1-stem-verbs) and no llamarse or levantarse (es-a1-reflexive).",
-    "The infinitive is also a wrong option after any other subject in the sentence kinds: Mi hermana trabajar en un banco."
+    "The infinitive is a wrong option after any subject, in a gap too: Mi hermana ___ en un banco with trabaja / trabajas / trabajar. Only in a plain statement, never in a question: ¿Vosotros hablar ruso? and ¿Mi hermana trabajar en un banco? are right questions of surprise.",
+    "After tú never offer the form habla, estudia, trabaja: Tú estudia español is a right order. Take hablan, hablo or the infinitive. After a bare name never offer hablas, and after two names never habláis: with the comma dropped both are an address (Ana, hablas ruso). After él, ella and mi hermana the form hablas is safe.",
+    "Every ending is the key in some exercises and a wrong option in others: trabaja is right after mi hermana and wrong after mis padres, trabajan is right after mis padres and wrong after mi hermana or vosotros, trabajáis is right after vosotros and wrong after mis padres.",
+    "ser before a verb stands in five or six exercises, not more: es trabaja repeats the key, so beside it trabaja is the only form seen twice and can be told without the sentence."
    ]
   },
   {
@@ -178,7 +179,6 @@
       "tag": "es-imos-for-emos",
       "family": "verb-forms",
       "owner": "es-a1-er-ir-verbs",
-      "slot": "emos",
       "what_ru": "Даёт глаголу на -er окончание глаголов на -ir.",
       "what_en": "Uses the -ir ending with an -er verb.",
       "wrong": "Vosotros comís en casa.",
@@ -189,7 +189,6 @@
       "tag": "es-ellos-for-vosotros",
       "family": "agreement",
       "owner": "es-a1-ar-verbs",
-      "slot": "emos",
       "what_ru": "Ставит со словом vosotros форму для ellos.",
       "what_en": "Uses the ellos ending with the word vosotros.",
       "wrong": "Vosotros comen en casa.",
@@ -223,7 +222,11 @@
     "es-imos-for-emos: only with the word vosotros in the sentence (comís, bebís, leís, aprendéis against aprendís). Never with nosotros: comimos, bebimos, leímos, aprendimos, corrimos, vendimos are right past forms, and hacimos is heard in country speech.",
     "es-ar-ending-on-er-ir: its forms (viva, vivamos, coma, coman) are real forms used for wishes and after que. Offer them only in a plain statement of fact with the subject written first; never at the start of a sentence, after que, or with an exclamation mark.",
     "Never offer comés, vivís or comís with tú or vos.",
-    "Regular forms only: hacer, ver, saber, salir not in the yo form (es-a1-irregular-yo); no querer, poder, dormir, pedir (es-a1-stem-verbs)."
+    "Regular forms only: hacer, ver, saber, salir not in the yo form (es-a1-irregular-yo); no querer, poder, dormir, pedir (es-a1-stem-verbs).",
+    "The endings of -er and -ir are the key about equally often, or -imos is right every time a nosotros form is asked: Nosotros ___ en Madrid with vivimos / vivemos / vivamos, Nosotros ___ en casa with comemos / comamos / comen. The same for vosotros: vivís / vivéis / viven and coméis / comís / comen. Vivéis for vivís is es-emos-for-imos.",
+    "After tú never offer the form come, lee, vive, escribe: Tú come en casa is a right order. After a bare name never offer comes or vives, and after two names never coméis or vivís: with the comma dropped they are an address (Ana, vives en Madrid).",
+    "The infinitive only in a plain statement and not with vosotros: ¿Nosotros vivir en Madrid? is a right question of surprise, and Vosotros comer en casa is heard in Spain as an order.",
+    "ser before a verb stands in three or four exercises, not more: it repeats the key, which is then the only form seen twice. Never soy before vivo: Yo soy vivo is right (vivo is an adjective too)."
    ]
   },
   {
@@ -297,8 +300,8 @@
       "family": "agreement",
       "owner": "es-a1-ar-verbs",
       "slot": "vosotros",
-      "what_ru": "Ставит со словом vosotros форму для одного человека.",
-      "what_en": "Uses a singular form with the word vosotros.",
+      "what_ru": "Ставит со словом vosotros или ustedes форму для одного человека.",
+      "what_en": "Uses a singular form with the word vosotros or ustedes.",
       "wrong": "¿Vosotros vives aquí?",
       "right": "¿Vosotros vivís aquí?",
       "from_russian": null
@@ -330,7 +333,9 @@
     "The word usted must stand in the sentence or in every option built on it. A bare hablas or hablan is never a wrong option: the first is tú, the second ustedes or ellos.",
     "es-vosotros-for-polite needs proof that one person is meant: Señor García or Señora López at the start and a singular adjective or noun after the verb (cansado, médico). Without it, vosotros can mean the man and his family. Make the options pronoun and verb together: usted está, usted estás, usted están, vosotros estáis. With a woman write vosotras.",
     "Never test ustedes against vosotros for friends, tú against usted by age or politeness, or ustedes sois, ustedes habláis.",
-    "When ustedes is in the sentence the wrong options are two singular forms, both es-verb-wrong-person (Ustedes habla, Ustedes hablas), never the vosotros form."
+    "When ustedes is in the sentence the wrong options are two singular forms, both es-verb-wrong-person (Ustedes habla, Ustedes hablas), never the vosotros form.",
+    "In the gaps with habla / hablas / hablan the key is habla after usted and hablan after ustedes: let ustedes stand about as often as usted (Señores, ¿ustedes ___ español?), or the shortest form is right every time.",
+    "In three or four exercises whose options are whole sentences speak to two people, so that the tú form stands in the right option too: Ana, tú hablas ruso, y usted, señor García, habla español. Wrong: usted hablas and usted hablan in the second part. Otherwise a form in -as or -es is never right in the whole theme."
    ]
   },
   {
@@ -431,6 +436,16 @@
       "wrong": "¿Qué tal? - Soy bien, ¿y tú?",
       "right": "¿Qué tal? - Estoy bien, ¿y tú?",
       "from_russian": null
+     },
+     {
+      "tag": "es-mucha-gusto",
+      "family": "gender",
+      "owner": "es-a1-small-talk",
+      "what_ru": "Говорит mucha gusto: меняет mucho по тому, кто говорит, как encantada.",
+      "what_en": "Says mucha gusto: changes mucho to match a woman speaking, as with encantada.",
+      "wrong": "Hola, soy Luis. - Mucha gusto, yo soy Marta.",
+      "right": "Hola, soy Luis. - Mucho gusto, yo soy Marta.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -461,9 +476,11 @@
     "¿Cómo eres? is a right question with another meaning (what are you like): do not offer it as a wrong greeting.",
     "¿y a ti? is right after me gusta or me va bien: do not offer it at all.",
     "Never offer Bueno or Muy encantada as wrong.",
-    "Slot main has two right answers, never both in one exercise. Encantada (or Encantado) is right: the wrong options are the other gender, Muy agradable, Muy gusto. Mucho gusto is right: the wrong options are Muy gusto and Muy agradable only.",
+    "Slot main has two right answers, never both in one exercise. Encantada (or Encantado) is right: the wrong options are the other gender, Muy agradable, Muy gusto. Mucho gusto is right: the wrong options are Mucha gusto with Muy gusto or Muy agradable, best with a woman speaking; not Muy gusto and Muy agradable together, or the key is the only option without muy.",
     "The slot return can also take ¿y ti? beside ¿y te?: they carry one tag.",
-    "A missing verb is wrong only after cómo: ¿Qué tal tus cosas? and ¿Qué tal tú? are right."
+    "A missing verb is wrong only after cómo: ¿Qué tal tus cosas? and ¿Qué tal tú? are right.",
+    "Encantado is the key about as often as Encantada, and in half of these exercises the two people are of one gender (Hola, soy Ana. - Encantada, yo soy Marta.): otherwise the key is always the opposite of the person met.",
+    "In the slot ask let ¿Qué tal? be the key about as often as ¿Cómo estás?, each against ¿Cómo tus cosas? and ¿Cómo tú?: otherwise the key is always the one with estás. In two or three replies let the right one begin with Muy bien (Muy bien, ¿y tú? against Muy bien, ¿y te? and Soy bien, ¿y tú?), so that muy is not a sign of a wrong option."
    ]
   },
   {
@@ -514,7 +531,6 @@
       "tag": "es-nationality-before-noun",
       "family": "word-order",
       "owner": "es-a1-adjective-order",
-      "slot": "type",
       "what_ru": "Ставит национальность перед существительным.",
       "what_en": "Puts a nationality before the noun.",
       "wrong": "El ruso libro está en la biblioteca pública.",
@@ -525,12 +541,21 @@
       "tag": "es-type-adjective-before-noun",
       "family": "word-order",
       "owner": "es-a1-adjective-order",
-      "slot": "type",
       "what_ru": "Ставит перед существительным прилагательное, которое называет тип.",
       "what_en": "Puts an adjective that names a type before the noun.",
       "wrong": "El libro ruso está en la pública biblioteca.",
       "right": "El libro ruso está en la biblioteca pública.",
       "from_russian": "«Публичная библиотека»: по-русски прилагательное обычно стоит первым."
+     },
+     {
+      "tag": "es-adj-fem-for-masc",
+      "family": "gender",
+      "owner": "es-a0-adjectives",
+      "what_ru": "Ставит прилагательное в женском роде со словом мужского рода.",
+      "what_en": "Uses the feminine adjective with a masculine noun.",
+      "wrong": "Tengo un coche roja.",
+      "right": "Tengo un coche rojo.",
+      "from_russian": "«Красная машина»: окончание выбирают по роду русского слова."
      }
     ],
     "contrast": [
@@ -559,7 +584,7 @@
     "Colour first only with things that have no colour of their own (coche, casa, camisa), never nieve, sol, noche, mar.",
     "Never test the place of a nationality beside a word for a person: un ruso médico is a Russian who is a doctor, and la rusa amiga de Luis is the Russian woman who is his friend. Use things and places: libro, empresa, restaurante, escuela.",
     "Never offer a dropped un with tener or a dropped el with usar as wrong.",
-    "In the sentence kinds the wrong gender also goes with a nationality or a type, with a feminine noun: Trabajo en una escuela pública against una pública escuela and una escuela público."
+    "The wrong gender goes with a colour, a nationality and a type alike, in a gap too: una ___ with empresa española / española empresa / empresa español; un ___ with coche rojo / rojo coche / coche roja. Masculine nouns are right about as often as feminine ones. The feminine for the masculine is best with a noun whose Russian word is feminine: coche «машина», libro «книга», equipo «команда»."
    ]
   },
   {
@@ -611,7 +636,6 @@
       "tag": "es-buen-before-feminine",
       "family": "gender",
       "owner": "es-a1-bien-or-bueno",
-      "slot": "feminine",
       "what_ru": "Ставит короткое buen перед словом женского рода.",
       "what_en": "Uses the short buen with a feminine noun.",
       "wrong": "Ana es una buen amiga.",
@@ -622,7 +646,6 @@
       "tag": "es-adj-masc-for-fem",
       "family": "gender",
       "owner": "es-a0-adjectives",
-      "slot": "feminine",
       "what_ru": "Ставит прилагательное в мужском роде со словом женского рода.",
       "what_en": "Uses the masculine adjective with a feminine noun.",
       "wrong": "Ana es una bueno amiga.",
@@ -644,12 +667,21 @@
       "tag": "es-buen-after-noun",
       "family": "noun-forms",
       "owner": "es-a1-bien-or-bueno",
-      "slot": "after",
       "what_ru": "Оставляет короткое buen после существительного или после ser.",
       "what_en": "Keeps the short form after the noun or after ser.",
       "wrong": "Mi madre cocina muy bien y la comida es buen.",
       "right": "Mi madre cocina muy bien y la comida es buena.",
       "from_russian": null
+     },
+     {
+      "tag": "es-adj-fem-for-masc",
+      "family": "gender",
+      "owner": "es-a0-adjectives",
+      "what_ru": "Ставит buena со словом мужского рода.",
+      "what_en": "Uses buena with a masculine noun.",
+      "wrong": "El libro es buena.",
+      "right": "El libro es bueno.",
+      "from_russian": "«Книга хорошая»: окончание выбирают по роду русского слова."
      }
     ],
     "contrast": [
@@ -678,9 +710,10 @@
    "cautions": [
     "After a verb never offer bueno or malo; in a gap (Ana canta muy ___) the two wrong options are buen and buena, both es-buen-after-verb. Nothing the adjective could go with may follow: canta muy buena música is right.",
     "es-bien-before-noun: only with un before it, and with a noun that has no degrees (profesor, hotel, restaurante, libro). Never with amigo (bien amigo means a close friend) or médico (un bien médico reads as a medical good).",
-    "es-buen-after-noun: buen must end the sentence (La comida es buen.), since es buen estudiante is right. In the sentence kinds bueno with a feminine subject (La comida es bueno.), es-adj-masc-for-fem, stands beside it. Never offer bien after ser or estar.",
+    "es-buen-after-noun: buen must end the sentence (La comida es buen.), since es buen estudiante is right. After ser the set is buena / buen / bueno for a feminine subject (La comida es ___.) and bueno / buen / buena for a masculine one (El libro es ___.). Never offer bien after ser or estar.",
     "Gran and grande, malo and mal are not tested here: neither the right answer nor a wrong option.",
-    "Never let a gap before the noun and one after it compete: un amigo bueno and un buen amigo are both right."
+    "Never let a gap before the noun and one after it compete: un amigo bueno and un buen amigo are both right.",
+    "The set buen / bueno / buena is the best of the theme, because each of the three can be right: Luis es un ___ amigo (buen), Ana es una ___ amiga (buena), El libro es ___. (bueno), La comida es ___. (buena). Let bueno be the key of at least three exercises. Buena before a masculine noun only where the Russian word is feminine: un buena libro «книга», un buena equipo «команда». Where bien is offered before a noun, the key is always buen: not more than four such exercises."
    ]
   },
   {
@@ -765,7 +798,6 @@
       "tag": "es-el-after-hay",
       "family": "articles",
       "owner": "es-a0-hay",
-      "slot": "hay",
       "what_ru": "Ставит el после hay.",
       "what_en": "Uses el after hay.",
       "wrong": "En mi calle hay el café.",
@@ -776,7 +808,6 @@
       "tag": "es-uno-before-noun",
       "family": "noun-forms",
       "owner": "es-a0-un-una",
-      "slot": "hay",
       "what_ru": "Ставит полное uno перед существительным.",
       "what_en": "Uses the full uno before a noun.",
       "wrong": "En mi calle hay uno café.",
@@ -810,11 +841,12 @@
    "cautions": [
     "ONE ANSWER ONLY, pattern 1 (the answer is el or la; about half of the exercises): the first sentence names exactly one such thing with un or una, the second starts with the same noun as its subject: Tengo un gato y un perro. ___ es negro. Options: El gato, Un gato, Gato (a gap cannot hold nothing, so the noun stands in it). Never a plural or two of the kind in the first sentence, never a possessive or este among the options.",
     "Pattern 1, two doors. The second sentence tells a fact about this one thing (es negro, está en casa), never what is true of the whole kind: Tengo un gato. Un gato es un animal is right. After un hijo y una hija or un hermano y una hermana ask about the woman (La hija): un hijo can mean one of the two children.",
-    "Pattern 2 (the answer is un and una): relatives after tener, with nothing after them and a second sentence as in pattern 1: the slot main, whole sentences only. Never a pet, a car or a thing (tiene el perro is right about a known one), and no place after the relative (tiene el hijo en Madrid).",
+    "Pattern 2 (the answer is un and una): relatives after tener, with nothing after them and a second sentence as in pattern 1. In whole sentences, or in a gap before the masculine one of two: Ana tiene ___ hermano y una hermana. La hermana es estudiante. with un / el / uno. Never a pet, a car or a thing (tiene el perro is right about a known one), and no place after the relative (tiene el hijo en Madrid).",
     "Pattern 3 (the answer is un): En mi calle hay ___ café, the noun ending the sentence; wrong options el and uno, so the noun is masculine. Never add de or a name after it, and never offer no article after hay.",
     "Pattern 4 (the answer is la): X es la capital de + country, with different countries. In a gap: Madrid ___ capital de España with es la, es una, la. Do not offer es with no article (es capital de España is right), and put no comma after the city. Not el sol and la luna: Un sol es una estrella is right, and Sol and Luna are names.",
     "Any other sentence, above all one with Es ___ libro, Trabajo en ___ empresa or an object after a verb, has two right answers: do not write it.",
-    "No things in general as the subject (El café es caro): that is es-a1-generic-article."
+    "No things in general as the subject (El café es caro): that is es-a1-generic-article.",
+    "The set of options must not tell the pattern. In three or four exercises of pattern 1 the gap holds the article alone, before a masculine noun: Tengo un gato y un perro. ___ gato es negro. with El / Un / Uno. The same three words stand in patterns 2 and 3 with un as the key, so the learner has to read the sentence. The set El gato / Un gato / Gato always has El gato as its key: not more than five such exercises."
    ]
   },
   {
@@ -835,7 +867,8 @@
     "examples": [
      "El coche *de Ana* es rojo. — Машина Аны красная.",
      "La puerta *del hotel* es grande. — Дверь отеля большая.",
-     "Vivo en la casa *de mis padres*. — Я живу в доме родителей."
+     "Vivo en la casa *de mis padres*. — Я живу в доме родителей.",
+     "Luis es el hermano *de la profesora*. — Луис брат учительницы."
     ],
     "trap": "В «сестра учителя» нет ни предлога, ни артикля, и появляется «la hermana de profesor». Нужно и то и другое: la hermana del profesor."
    },
@@ -903,6 +936,26 @@
       "wrong": "Coche de Ana es rojo.",
       "right": "El coche de Ana es rojo.",
       "from_russian": "В русском нет артиклей: «Машина Аны красная»."
+     },
+     {
+      "tag": "es-el-for-la",
+      "family": "gender",
+      "owner": "es-a0-el-la",
+      "what_ru": "Ставит del вместо de la перед словом женского рода.",
+      "what_en": "Uses del instead of de la before a feminine noun.",
+      "wrong": "La puerta del casa es grande.",
+      "right": "La puerta de la casa es grande.",
+      "from_russian": "«Дом» мужского рода, и русский род переносят на casa."
+     },
+     {
+      "tag": "es-la-for-el",
+      "family": "gender",
+      "owner": "es-a0-el-la",
+      "what_ru": "Ставит de la вместо del перед словом мужского рода.",
+      "what_en": "Uses de la instead of del before a masculine noun.",
+      "wrong": "La puerta de la hotel es grande.",
+      "right": "La puerta del hotel es grande.",
+      "from_russian": "«Гостиница» женского рода, и русский род переносят на hotel."
      }
     ],
     "contrast": [
@@ -933,7 +986,8 @@
     "Do not use médico or vecino as the owner: both are adjectives too (el coche médico, el vecino coche).",
     "es-del-before-name: a woman's name only. Beside it stand the missing article (Coche de Ana es rojo.) and, in the sentence kinds, the owner first (Ana coche es rojo.). Never the missing de before a name: la hermana Ana is Sister Ana, el hotel Ana is its name.",
     "Never offer del and de él in one exercise: el coche de él is right.",
-    "al is not used in this theme."
+    "al is not used in this theme.",
+    "del and de la are the key about equally often, and each is a wrong option too: La puerta ___ hotel es grande with del / de la / de el; La puerta ___ casa es grande with de la / del / la; Luis es el hermano ___ profesora with de la / del / de. Use the wrong gender only with a noun whose gender is plain: casa, escuela, empresa, profesora; hotel, teléfono, equipo, profesor. Never agua or another feminine noun that takes el."
    ]
   },
   {
@@ -1067,7 +1121,9 @@
     "a casa and en casa: the wrong options are en casa and casa after ir, and a casa and casa after estar.",
     "With mi hermano and voy or ir the sentence tests the verb; do not mix this with a wrong preposition in one option.",
     "No verb after a (voy a comer): that is es-a1-ir-a.",
-    "es-a-for-en: only a city or a country after vivir or estar (vive a Barcelona). Never a distance or a side: vive a dos calles de aquí and está a la derecha are right."
+    "es-a-for-en: a city or a country after vivir or estar (vive a Barcelona), and al after a person with estar before cine, parque or hotel (Mi hermano está al cine). Never a distance, a side or another place with al: vive a dos calles de aquí, está a la derecha, está al fondo, está al teléfono are right, and vive al centro is heard in America.",
+    "The same three options must have now one key and now another, so that the verb has to be read: Vamos ___ cine with al / en el / el and Mi hermano está ___ cine with en el / al / el; Voy ___ and Estoy ___ with a casa / en casa / casa; Voy ___ and Vivo ___ with a Madrid / en Madrid / Madrid. Going and being are the key about equally often in these sets. El cine with no preposition is es-a-omitted after ir and es-en-omitted after estar.",
+    "In the slot verb let each form be right in one exercise and wrong in another (va after mi hermano, voy after yo, van after mis padres). The infinitive only in a plain statement and not with vosotros: ¿Mi hermano ir al cine? is a right question of surprise. Never vas after a bare name: Ana, vas al cine with the comma dropped is right."
    ]
   },
   {
@@ -1171,13 +1227,13 @@
       "from_russian": "В «Родители сегодня уставшие» нет глагола, и русский не подсказывает, какой из двух нужен."
      },
      {
-      "tag": "es-esta-for-all",
-      "family": "agreement",
-      "owner": "es-a0-estar-place",
+      "tag": "es-tener-with-adjective",
+      "family": "verb-patterns",
+      "owner": "es-a0-estar-feelings",
       "slot": "state",
-      "what_ru": "Ставит está вместо están, когда речь о нескольких.",
-      "what_en": "Uses está instead of están for several people or things.",
-      "wrong": "Hoy mis padres está cansados.",
+      "what_ru": "Говорит о том, как человек себя чувствует, с tener вместо estar.",
+      "what_en": "Uses tener instead of estar for how a person feels.",
+      "wrong": "Hoy mis padres tienen cansados.",
       "right": "Hoy mis padres están cansados.",
       "from_russian": null
      }
@@ -1214,7 +1270,8 @@
     "ser for a place is wrong only with people and movable things: never a building, a street or a city, never an event (clase, fiesta, examen).",
     "cerrado and abierto only about things: Luis es cerrado is right (reserved). No por + a person after them (es cerrada por el director is right).",
     "No de after estar in an option about a job.",
-    "Three options out of two verbs. In a gap take a plural subject: son, están, es (slot quality) or están, son, está (slot state). In the sentence kinds take a sentence with both verbs, as in the slots main and origin (es and está, es and es, está and está). Marta es profesora y hoy está cansada works in the same way."
+    "Three options out of two verbs. In a gap take a plural subject: son, están, es (slot quality) or están, son, tienen (slot state; tienen only before cansados, enfermos, contentos with nothing after them). In son / están / es the verb seen twice is always the key: not more than five such gaps. In the sentence kinds take a sentence with two verbs, as in the slots main and origin. Marta es profesora y hoy está cansada works in the same way.",
+    "A sentence with es and está against está and está, es and es makes the key the only option with two different verbs. In about half of the exercises with two verbs the right sentence has the SAME verb twice: Marta es profesora y es de Rusia (wrong: está profesora; está de Rusia), Hoy la tienda está cerrada y Ana está en casa (wrong: es cerrada; es en casa). Where the verbs differ, let está come first in some: Marta está en Madrid, pero es de Rusia."
    ]
   },
   {
@@ -1288,7 +1345,7 @@
       "tag": "es-hay-for-person",
       "family": "ser-estar",
       "owner": "es-a1-hay-or-esta",
-      "slot": "person",
+      "slot": "known",
       "what_ru": "Спрашивает с hay, на месте ли человек.",
       "what_en": "Uses hay with a person's name.",
       "wrong": "¿Hay Ana en casa?",
@@ -1299,7 +1356,7 @@
       "tag": "es-ser-for-place",
       "family": "ser-estar",
       "owner": "es-a0-estar-place",
-      "slot": "person",
+      "slot": "known",
       "what_ru": "Говорит, где человек, с ser.",
       "what_en": "Uses ser for where a person is.",
       "wrong": "¿Es Ana en casa?",
@@ -1337,7 +1394,8 @@
     "NOT SAFE: a gap before un, una or a number. The answer hay is right, but está and están are right too in many places. Use un only in a whole sentence with both verbs, where está never stands before it: En mi calle hay un café y mi coche está en la calle Mayor against es and está, hay and hay. El or mi after the gap in the middle of a statement (En la mesa ___ el pan) is not safe either: turn the sentence round.",
     "Never offer ¿Dónde está la farmacia? and ¿Dónde hay una farmacia? together: both are right.",
     "ser for a place (es-ser-for-place) is wrong only with people and movable things, never a building, a street, a city or an event.",
-    "Best build for whole sentences: both verbs in one sentence, the wrong options from two slots: En la nevera hay leche y el pan está en la mesa against está leche and el pan hay."
+    "Best build for whole sentences: two verbs in one sentence, the wrong options from two slots: En la nevera hay leche y el pan está en la mesa against está leche and el pan hay. But there the key is the only option with two different verbs, so in about half of these exercises the right sentence has the same verb twice: En la nevera hay leche y en la mesa hay pan (wrong: está leche; es pan), Mis libros están en la mesa y el pan está en la nevera (wrong: mis libros hay; el pan hay).",
+    "In a gap the same three options must have now one key and now another: En la nevera ___ leche (hay) and El pan ___ en la mesa, Luis ___ en casa (está) with hay / está / es; En la mesa ___ libros (hay) and Mis libros ___ en la mesa (están) with hay / están / son. Hay and está or están are the key about equally often. In están / hay / está the verb seen twice is always the key: three or four such gaps, not more."
    ]
   },
   {
@@ -1399,7 +1457,6 @@
       "tag": "es-al-lado-con",
       "family": "prepositions",
       "owner": "es-a1-place",
-      "slot": "al-lado",
       "what_ru": "Говорит con вместо de после al lado.",
       "what_en": "Uses con instead of de after al lado.",
       "wrong": "El coche está al lado con el parque.",
@@ -1410,7 +1467,6 @@
       "tag": "es-de-el-uncontracted",
       "family": "articles",
       "owner": "es-a1-de-possession",
-      "slot": "al-lado",
       "what_ru": "Не сливает de и el.",
       "what_en": "Does not join de and el.",
       "wrong": "El coche está al lado de el parque.",
@@ -1421,12 +1477,21 @@
       "tag": "es-ser-for-place",
       "family": "ser-estar",
       "owner": "es-a0-estar-place",
-      "slot": "al-lado",
       "what_ru": "Говорит, где предмет, с ser.",
       "what_en": "Uses ser for where a thing is.",
       "wrong": "El coche es al lado del parque.",
       "right": "El coche está al lado del parque.",
       "from_russian": "В «Машина рядом с парком» нет глагола, и ставят первый выученный: es."
+     },
+     {
+      "tag": "es-el-for-la",
+      "family": "gender",
+      "owner": "es-a0-el-la",
+      "what_ru": "Ставит del вместо de la перед словом женского рода.",
+      "what_en": "Uses del instead of de la before a feminine noun.",
+      "wrong": "El hotel está al lado del tienda.",
+      "right": "El hotel está al lado de la tienda.",
+      "from_russian": "«Магазин» мужского рода, и русский род переносят на tienda."
      }
     ],
     "contrast": [
@@ -1458,7 +1523,9 @@
     "Never offer cerca a, a lado de, junto de, arriba de, abajo de, atrás de or delante mío as wrong, and never test one place word against another unless the sentence itself shows where the thing is.",
     "es-ser-for-place only with movable things and people (el coche, el gato, el libro), never with a building.",
     "Entre is not tested: it takes no de, as in Russian.",
-    "de él stays apart: do not offer del and de él together."
+    "de él stays apart: do not offer del and de él together.",
+    "The key must not always be the middle one by length, as in lejos la / lejos de la / lejos desde la. Deal the wrong options in three ways, about equally often: both longer than the key (La estación está lejos ___ hotel with del / de el / desde el; al lado ___ parque with del / de el / con el), one shorter and one longer (the dropped de and desde), both shorter (the dropped de and the dropped está, in whole sentences).",
+    "de la is the key about as often as del: al lado ___ tienda with de la / con la / del; lejos ___ estación with de la / desde la / del. The wrong del only before a plainly feminine noun (tienda «магазин», estación «вокзал», casa «дом»), never agua. con only after al lado, desde only after lejos."
    ]
   },
   {
@@ -1606,7 +1673,9 @@
     "The wrong options of a gap come from one slot. Slot main: a sentence with two tricky nouns and two gaps, or a gap for the noun (El ___ es bonito takes mapa, not foto or canción), or, with one noun, two forms of the same mistake: the wrong article and the wrong adjective (El foto es bonita, La foto es bonito). The dropped article belongs to the slots e-noun and masculine only; there too the wrong adjective is a second form (un problema seria).",
     "With agua test only el agua with an adjective after está or es, in 3 or 4 of the 24 exercises. Never offer esta agua, mucha agua or una agua as wrong.",
     "es-e-noun-russian-gender: only nouns whose Russian word has another gender: la leche, la clase, la llave, la flor, la tarde, el coche, el viaje. Noche, calle, sal, hotel and tren agree with Russian: use them only in right sentences.",
-    "Drop the article as a mistake only where the noun opens the sentence (Leche está en la mesa) or before a noun with an adjective after es (Es problema grande). Never after tener, hay, no es, con, en or de: No es problema, hay clase, en clase are right."
+    "Drop the article as a mistake only where the noun opens the sentence (Leche está en la mesa) or before a noun with an adjective after es (Es problema grande). Never after tener, hay, no es, con, en or de: No es problema, hay clase, en clase are right.",
+    "Do not let the feminine option be right every time in the slot main. (1) A gap for the noun works both ways: El ___ es bonito takes mapa, with foto and canción wrong; La ___ es importante takes universidad, with problema and idioma wrong (es-problema-feminine twice). (2) A contrast exercise with two gaps and one noun of each gender: ___ mapa está en ___ habitación takes El / la, with La / la and El / el wrong. (3) In a whole sentence about one noun the wrong article may bring its adjective along: El foto es bonito is one mistake (es-mano-masculine). Use it in about half of these sets, or the key is always the only one whose two endings agree.",
+    "Slot e-noun: el is the key about as often as la: ___ es nuevo with El coche / La coche / Coche; ___ está en la mesa with La leche / El leche / Leche."
    ]
   },
   {
@@ -1740,7 +1809,9 @@
     "Test -anta only on cantanta. Dependienta, presidenta, clienta, asistenta, ayudanta and estudianta exist.",
     "Invented words that are safe as a wrong option: vendidora, and programista only where the sentence itself shows a programmer (en una empresa de software): in some countries programista can be a maker of radio programmes. Never use a word that exists or may exist somewhere: conducidora, traducidora, cocinador, escribidor, enseñador, cantador, cantora, bailador, taxero, futbolero, guitarrero, camarista.",
     "The person must be plain from the sentence: mi madre, mi hermana, or a name such as Ana or Pablo. Never test soy un médico against soy médico.",
-    "Do not invent a word for every job. In the slot main the usual pair of wrong options is the masculine and the missing ser, with the verb inside the gap: Mi madre ___ en un restaurante: es cocinera, es cocinero, cocinera."
+    "Do not invent a word for every job. In the slot main the usual pair of wrong options is the masculine and the missing ser, with the verb inside the gap: Mi madre ___ en un restaurante: es cocinera, es cocinero, cocinera.",
+    "Let a man's job be the key in about a third of the slot main, with the two mistakes that fit a man, the wrong suffix and the missing ser: Mi hermano ___ en una empresa de software takes es programador, with es programista and programador wrong; Pablo ___ en una tienda takes es vendedor, with es vendidor and vendedor wrong. Never offer a feminine form in -ora or -era for a man: no mistake of the notes covers it.",
+    "Let la be right with -ista too: in two or three exercises the gap is the name: La periodista se llama ___ takes Ana, with Pablo and Luis wrong (es-la-dentista-for-man twice). Vary the names and the job. In the other sets of the slot el is the key (El dentista against La dentista and El dentisto), and in the slot ante la is (La cantante against El cantante and La cantanta)."
    ]
   },
   {
@@ -1870,7 +1941,9 @@
     "In pick_reply the replies are full sentences: Muy and Mucho alone are right answers.",
     "In a gap after a verb the sentence ends there or goes on with y: Ana trabaja muy bien is right.",
     "Never offer bien as a wrong option before an adjective. Never test mucho or mucha before hambre, agua or calor.",
-    "es-mucho-agrees-after-verb stands in 3 or 4 of the 24 exercises, no more: it is the rarest mistake here."
+    "es-mucho-agrees-after-verb stands in 3 or 4 of the 24 exercises, no more: it is the rarest mistake here.",
+    "Before a noun let each form be the key: muchas and muchos in about half of the sets, mucha (ropa, música) and mucho (tiempo, dinero) in the rest. No tengo ___ tiempo takes mucho, with muy and mucho de wrong; Tengo ___ ropa takes mucha, with mucho and muy or mucha de wrong. Vary the pair of wrong options, so that the key is not always the longest. After mucho de put only tiempo or dinero, with tener: Tiene mucho de artista is right.",
+    "After a verb the key is mucho, before an adjective or adverb it is muy: about as many exercises of each. One sentence with both gaps (Ana trabaja ___ y está ___ cansada) at most twice: its key is the only option with two different right words."
    ]
   },
   {
@@ -2003,7 +2076,10 @@
     "A gap after la gente holds the verb and the adjective together: es simpática, son simpática, es simpáticos. A gap for the verb alone stands after todo el mundo, with the plural and the infinitive as wrong options (hablan, hablar). La gente with a verb and no adjective (La gente viven aquí) goes into pick_sentence or pick_reply. In a gap for the adjective alone the wrong options are two forms of one mistake (simpáticos, simpáticas).",
     "Vary the verbs (es, vive, habla, trabaja, come, compra) and the adjectives: four words carry the whole theme. Simpática and buena go with es; contenta and cansada only with está. Joven shows no gender: offer only jóvenes as its wrong form.",
     "After a wrong mucha de put bare gente and nothing after it: mucha de la gente is right.",
-    "No adjective after todo el mundo: it is masculine there (todo el mundo está contento), and the theme teaches the feminine of la gente."
+    "No adjective after todo el mundo: it is masculine there (todo el mundo está contento), and the theme teaches the feminine of la gente.",
+    "A plural verb must be right somewhere. In two or three of the four contrast exercises the gap is the subject and the verb is plural: ___ viven en Madrid takes Mis padres, with La gente (es-gente-plural-verb) and Todo el mundo (es-todo-el-mundo-plural) wrong. Take a subject that is plain: mis padres, mis amigos, Ana y Luis. The verb stands right after the gap.",
+    "In the gap after la gente do not always pair son simpática with es simpáticos: the key is then the option that shares a word with each. In about half of these gaps take two forms of es-gente-adjective: es simpática against es simpáticos and es simpático.",
+    "Before gente the right word is always mucha: that is the rule. Keep the slot mucha to about six exercises, and vary which two of muchos, mucho and mucha de stand beside it."
    ]
   },
   {
@@ -2057,8 +2133,8 @@
       "family": "agreement",
       "owner": "es-a1-ar-verbs",
       "slot": "main",
-      "what_ru": "Ставит при yo форму для él и ella.",
-      "what_en": "Uses the él form of the verb with yo.",
+      "what_ru": "Ставит при yo форму для él и ella или, наоборот, форму «я» при él и ella.",
+      "what_en": "Uses the él form of the verb with yo, or the yo form with él or ella.",
       "wrong": "Yo hace la cena y Ana pone la mesa.",
       "right": "Yo hago la cena y Ana pone la mesa.",
       "from_russian": null
@@ -2111,7 +2187,9 @@
     "Hours (a las ocho) and parts of the day (por la mañana) are taught later: do not use them.",
     "The form conoce for yo belongs to the slot main: beside conoco it may stand only in pick_sentence or pick_reply.",
     "Write the subject yo whenever a form of another person is a wrong option: Hace la cena with no subject is right (he or she does). The same with Ana before pone, sale, trae.",
-    "Easy sentences: Traigo el café, Veo una película, Doy clases de español, No sé la respuesta, Digo mi nombre."
+    "Easy sentences: Traigo el café, Veo una película, Doy clases de español, No sé la respuesta, Digo mi nombre.",
+    "Let the form for él and ella be the key in about a third of the slot main: Ella ___ la mesa takes pone, with pongue (es-go-in-other-persons) and pongo (es-verb-wrong-person) wrong; the same with sale, salgue, salgo and trae, traigue, traigo. Offer the yo form only right after él, ella, mi hermano or mi hermana, never after a name: Ana, pongo la mesa is right as an address with the comma dropped.",
+    "Two gaps in one sentence (Yo ___ la cena y Ana ___ la mesa) at most three times."
    ]
   },
   {
@@ -2245,7 +2323,9 @@
     "Offer the extra a only after querer, poder and preferir. After empezar and volver a is right.",
     "Slot nosotros in a gap: querer and poder with nosotros (quieremos, querimos; puedemos, podimos), or querer, poder and volver with the word vosotros (vuelvéis, volvís). Never volvimos. Preferimos, pedimos and dormimos are the right forms: with these verbs offer the changed vowel (prefierimos, pidimos, duermimos) in pick_sentence or pick_reply.",
     "Exercises: about two thirds on the vowel, one third on the infinitive. No que after querer.",
-    "Write the subject whenever a form of another person is a wrong option: Prefiere un té with no subject is right."
+    "Write the subject whenever a form of another person is a wrong option: Prefiere un té with no subject is right.",
+    "The form with ie or ue must not be right every time. Let pido and pide be the key in at least three exercises (Yo ___ un café: pido, with piedo and pide wrong), and the unchanged vowel with nosotros or vosotros in at least four. Among the rest let él, ella and ellos be the subject about as often as yo: Ana ___ mucho takes duerme, with dorme and durme wrong.",
+    "Slot infinitive: the plain infinitive is always the key there, which is the rule. Vary the first verb (quiero, puedes, podemos, prefieren) and the second."
    ]
   },
   {
@@ -2324,8 +2404,8 @@
       "slot": "puedes",
       "what_ru": "Спрягает и второй глагол после puedes или puedo.",
       "what_en": "Conjugates the second verb as well after puedes or puedo.",
-      "wrong": "¿Puedes me ayudas?",
-      "right": "¿Puedes ayudarme?",
+      "wrong": "¿Puedo pago con tarjeta?",
+      "right": "¿Puedo pagar con tarjeta?",
       "from_russian": null
      }
     ],
@@ -2361,7 +2441,9 @@
     "Never offer a request with me simply left out.",
     "In a request with puedo the two wrong options are the conjugated verb and the extra a: ¿Puedo pago con tarjeta?, ¿Puedo a pagar con tarjeta?",
     "Teach the phrases only: no commands as right answers, no lo, la, le.",
-    "Never set the tú form against the usted form (¿Me pones…? and ¿Me pone…?), nor ¿Puedes ayudarme? against ¿Me puedes ayudar?"
+    "Never set the tú form against the usted form (¿Me pones…? and ¿Me pone…?), nor ¿Puedes ayudarme? against ¿Me puedes ayudar?",
+    "With puedes write the conjugated second verb as ¿Me puedes ayudas?, never ¿Puedes me ayudas?: that holds two mistakes, and said as two questions it is right (¿Puedes? ¿Me ayudas?). Use it often beside ¿Puedes me ayudar?: then the option that begins with me is not always the right one.",
+    "¿Puedes ayudar a mí? is es-a-mi-for-me too: offer it against ¿Puedes ayudarme? in a contrast exercise or in pick_reply, with nothing after a mí and no me beside it."
    ]
   },
   {
@@ -2466,6 +2548,17 @@
       "wrong": "Me gusta a cocinar.",
       "right": "Me gusta cocinar.",
       "from_russian": null
+     },
+     {
+      "tag": "es-gustan-for-gusta",
+      "family": "agreement",
+      "owner": "es-a1-me-gusta",
+      "slot": "negative",
+      "what_ru": "Говорит gustan об одной вещи, если русское слово стоит во множественном числе.",
+      "what_en": "Uses gustan for one thing because the Russian word is plural.",
+      "wrong": "No me gustan el ajedrez.",
+      "right": "No me gusta el ajedrez.",
+      "from_russian": "«Мне не нравятся шахматы»: «шахматы» — множественное число, а el ajedrez — единственное."
      }
     ],
     "contrast": [
@@ -2480,6 +2573,10 @@
      {
       "form": "no between me and the verb",
       "tag": "es-me-no-gusta"
+     },
+     {
+      "form": "gustan with one thing",
+      "tag": "es-gustan-for-gusta"
      }
     ],
     "both_fine": [
@@ -2488,17 +2585,20 @@
      "Me gusta leer y cocinar. (two actions still take gusta)",
      "Me gusto. (I like myself), Me gustas. (I like you)",
      "Me encanta el café.",
-     "Yo me gusta el café (loose speech of native speakers)"
+     "Yo me gusta el café (loose speech of native speakers)",
+     "¿Gustas un café? / ¿Gusta un café? (a polite offer in Mexico and elsewhere)"
     ]
    },
    "cautions": [
     "Always write the article after gusta and gustan: its absence belongs to es-a1-generic-article.",
     "After Yo gusto and Me gusto always put the thing liked: Me gusto alone is right. Never offer Yo gusto del café.",
     "Never offer Yo me gusta el café or gustan before two infinitives.",
-    "With several things any two of gusta, Me gusto and Yo gusto are the wrong options (Me gusta los gatos, Me gusto los gatos, Yo gusto los gatos); with one thing they are Me gusto and Yo gusto.",
+    "With several things any two of gusta, Me gusto and Yo gusto are the wrong options (Me gusta los gatos, Me gusto los gatos, Yo gusto los gatos); with one thing they are Me gusto and Yo gusto, and in a contrast exercise or a whole sentence also gustan (Me gustan el ajedrez). Let gusta be the key about as often as gustan.",
     "Use only me and te. Never put de after gustar.",
     "Never offer leo after me gusta: Me gusta Leo (a man's name) is a right sentence. Take cocino, viajo, bailo.",
-    "Never offer gustan with one thing as wrong: no mistake of the notes covers it."
+    "Gustan with one thing (es-gustan-for-gusta) is safe only with a single noun in the singular whose Russian word is plural: el ajedrez (шахматы), el dinero (деньги), la fruta (фрукты), tu reloj (часы), tu pelo (волосы). Never with two things joined by y (Me gustan el café y el té is right), never with la gente, never before an infinitive.",
+    "In about half of the sentences with no, one wrong option begins with No me as well: No me gustan el ajedrez, or in a contrast exercise No me gusta los gatos.",
+    "es-yo-gusto stands only with yo and only in a statement, never as a question with gustas or gusta: ¿Gustas un café? is a right offer. Yo gusto is best with things one does not taste: los gatos, la música, el fútbol."
    ]
   },
   {
@@ -2596,12 +2696,23 @@
       "tag": "es-singular-article-plural-noun",
       "family": "agreement",
       "owner": "es-a0-plural",
-      "slot": "plural",
+      "slot": "subject",
       "what_ru": "Ставит el или la перед существительным во множественном числе.",
       "what_en": "Uses el or la before a plural noun.",
-      "wrong": "Me gustan el gatos.",
-      "right": "Me gustan los gatos.",
+      "wrong": "El gatos duermen mucho.",
+      "right": "Los gatos duermen mucho.",
       "from_russian": null
+     },
+     {
+      "tag": "es-el-for-la",
+      "family": "gender",
+      "owner": "es-a0-el-la",
+      "slot": "feminine",
+      "what_ru": "Ставит el перед словом женского рода.",
+      "what_en": "Uses el before a feminine noun.",
+      "wrong": "Me gusta el playa.",
+      "right": "Me gusta la playa.",
+      "from_russian": "«Пляж» мужского рода, и русский род переносят на playa."
      }
     ],
     "contrast": [
@@ -2633,9 +2744,9 @@
    },
    "cautions": [
     "Why one answer is possible: a full sentence with el or los is right whether the thing is general or known, while a bare noun after gustar or before the verb is wrong in both readings. So the article is the right answer in types A and B, and the bare noun is the mistake. Never write an exercise that turns on general against known.",
-    "Type A, about 10 of 24: (No) me gusta or te gusta, then the article and one common noun with nothing after it, or a drink or dish of type C. In a gap with a singular the noun is masculine (café, té, pan, queso, chocolate, fútbol, cine) and the wrong options are the bare noun and la. In a gap with a plural of either gender they are gusta for gustan and the singular article: Me gusta los gatos, Me gustan el gatos. The bare plural (Me gustan gatos) goes into pick_sentence or pick_reply.",
-    "Type B, about 9 of 24: a full statement true of the whole kind that opens with the noun, with a present verb. In a gap the noun is plural and the wrong options are the bare noun and a singular verb, the noun and the verb both inside the gap or in two gaps: Los gatos duermen mucho, Los médicos trabajan mucho. A masculine singular (El café es caro) goes into pick_sentence or pick_reply, with the bare noun and la as the wrong options. No feminine singular as the tested noun: el before it is a mistake these notes do not hold.",
-    "Type C, about 5 of 24: only these names, with nothing after the second noun: café con leche, té con leche, té con limón, café or té sin azúcar, agua con gas, agua sin gas. The right answer has no article after con or sin, the wrong one has it (con la leche, sin el azúcar). The second wrong option is the missing article or la after me gusta, so write the whole phrase after me gusta. With agua the second wrong option is only the missing article. Not pan con queso: pan con el queso can be right about a particular cheese on the table.",
+    "Type A, about 10 of 24: (No) me gusta or te gusta, then the article and one common noun with nothing after it, or a drink or dish of type C. With a masculine singular (café, té, pan, queso, chocolate, fútbol, cine) the wrong options of a gap are the bare noun and la. With a feminine singular (la playa, la leche, la fruta, la sopa) they are the bare noun and el, in a contrast gap or a whole sentence, in three or four exercises: la must be the key against el too. Not carne: el carné is another word. With a plural of either gender they are gusta for gustan and the bare plural (Me gusta los gatos, Me gustan gatos), in a contrast gap or a whole sentence; Me gustan el gatos only in a whole sentence.",
+    "Type B, about 9 of 24: a full statement true of the whole kind that opens with the noun, with a present verb. In a gap the noun is plural and one wrong option is always the bare noun; the other is the singular article (___ duermen mucho: Los gatos, Gatos, El gatos) or a singular verb, with the noun and the verb both inside the gap (Los gatos duermen, Gatos duermen, Los gatos duerme). About as often take a singular subject: El café es caro against Café and La café, La fruta es cara against Fruta and El fruta, in a contrast gap or a whole sentence. Then the right option is not always the longest.",
+    "Type C, about 5 of 24: only these names, with nothing after the second noun: café con leche, té con leche, té con limón, café or té sin azúcar, agua con gas, agua sin gas. The right answer has no article after con or sin, the wrong one has it (con la leche, sin el azúcar). The second wrong option is the missing article or la after me gusta, so write the whole phrase after me gusta. Take la (la café con leche) at least as often as the missing article: beside the missing article the right option is always the middle one by length. With agua the second wrong option is only the missing article, so use agua at most once. Not pan con queso: pan con el queso can be right about a particular cheese on the table.",
     "Never offer un, una, unos or unas as a wrong option anywhere in this theme: Un gato duerme mucho and Me gusta un café are right sentences.",
     "Never put the gap after beber, comer, comprar, tener, querer, hay, hablar or ser: with and without the article are both right there. Such a phrase may stand only outside the gap: Bebo café, pero no me gusta el té.",
     "Never use as the tested noun: a name (a game, a city, an app), two nouns joined by y, or a noun with an adjective or a de phrase after it. No headlines, lists, signs or short replies: ¿Qué te gusta? - Café is right.",
@@ -2721,6 +2832,17 @@
       "wrong": "A Luis le gusta los gatos.",
       "right": "A Luis le gustan los gatos.",
       "from_russian": null
+     },
+     {
+      "tag": "es-pronoun-after-verb",
+      "family": "word-order",
+      "owner": "es-a1-requests",
+      "slot": "nos",
+      "what_ru": "Ставит nos или os отдельным словом после глагола.",
+      "what_en": "Puts nos or os as a separate word after the verb.",
+      "wrong": "Gusta nos la casa.",
+      "right": "Nos gusta la casa.",
+      "from_russian": "«Нравится нам дом»: по-русски «нам» может стоять и после глагола."
      }
     ],
     "contrast": [
@@ -2735,6 +2857,10 @@
      {
       "form": "the person as the subject",
       "tag": "es-yo-gusto"
+     },
+     {
+      "form": "the verb in the plural after several people",
+      "tag": "es-gustar-follows-people"
      }
     ],
     "both_fine": [
@@ -2745,7 +2871,8 @@
      "A ustedes les gusta. / A vosotros os gusta.",
      "Luis gusta del fútbol. (gustar de, formal)",
      "A muchos gusta, a todos gusta (no pronoun with such words, formal)",
-     "Al médico le gusta el café."
+     "Al médico le gusta el café.",
+     "¿Usted gusta un café? (a polite offer in Mexico and elsewhere)"
     ]
    },
    "cautions": [
@@ -2755,7 +2882,10 @@
     "After Luis gusta put the noun with its article, never del.",
     "In a gap with one person and several things the wrong options are gusta and the person as the subject: A Luis le gusta los gatos, Luis gusta los gatos. A missing le or a missing a beside them only in pick_sentence or pick_reply.",
     "No answers with también or tampoco: that is es-a1-tambien.",
-    "Interesar only in right sentences or with the wrong number of the verb: A mis padres interesa el arte with no les is met in print, and with a person as the subject the verb is right in other sentences."
+    "Interesar only in right sentences or with the wrong number of the verb: A mis padres interesa el arte with no les is met in print, and with a person as the subject the verb is right in other sentences.",
+    "With nos and os in a contrast gap the wrong options are the plural verb and the pronoun after the verb: ___ la casa takes Nos gusta, with Nos gustan (es-gustar-follows-people) and Gusta nos (es-pronoun-after-verb) wrong; the same with os. Write Gusta nos and Gusta os as two words, and only with nos and os, never le or les.",
+    "Do not pair the missing a with the missing le every time: the right option is then always the longest. In at least half of the sets with a plural person one wrong option is the plural verb (A mis padres les gustan el té). Let gusta be the key against gustan about as often as gustan against gusta (A Luis le gustan los gatos).",
+    "The person as the subject (Luis gusta los gatos) stands only in a statement, never in a question and never with usted, and best with things one does not taste."
    ]
   },
   {
@@ -2859,6 +2989,17 @@
       "wrong": "Mi hijo le duele la cabeza.",
       "right": "A mi hijo le duele la cabeza.",
       "from_russian": null
+     },
+     {
+      "tag": "es-gustar-follows-people",
+      "family": "agreement",
+      "owner": "es-a1-gustar-others",
+      "slot": "other-person",
+      "what_ru": "Согласует глагол с людьми, а не с тем, что болит.",
+      "what_en": "Makes the verb follow the people, not the part that hurts.",
+      "wrong": "A mis hijos les duelen la cabeza.",
+      "right": "A mis hijos les duele la cabeza.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -2889,7 +3030,10 @@
     "The missing a stands only in one full sentence with no comma after the person.",
     "With duelen a missing article (Me duelen pies) may stand beside the plural mistakes only in pick_sentence or pick_reply.",
     "Words for the body: la cabeza, la espalda, el estómago, la garganta, el cuello, el ojo, el oído, la nariz, la boca, la muela, el brazo, la mano, el dedo, la pierna, la rodilla, el pie. Gloss the rarer ones.",
-    "No medical advice in the sentences. Tengo dolor de is known as the phrase tengo dolor de cabeza only: show it, never set it against me duele."
+    "No medical advice in the sentences. Tengo dolor de is known as the phrase tengo dolor de cabeza only: show it, never set it against me duele.",
+    "Duelen with one part of the body stands only after several people named with a (A mis hijos les duelen la cabeza). Put a mistake of this theme beside it, in the kinds whose options are whole sentences: A mis hijos les duele cabeza, or Mis hijos tienen duele la cabeza. It lets duele be right against duelen: do so in three or four exercises. Never offer le for les.",
+    "Never test the verb before two single parts joined by y: Me duele la cabeza y la garganta and Me duelen la cabeza y la garganta are both right.",
+    "In the slot main do not pair Tengo duele with A mí duele every time: the right option is then the only one with me. In about half of the sets one wrong option is the missing article (Me duele cabeza)."
    ]
   },
   {
@@ -2933,8 +3077,8 @@
       "family": "pronouns",
       "owner": "es-a1-tambien",
       "slot": "main",
-      "what_ru": "Ставит в коротком ответе me вместо a mí.",
-      "what_en": "Uses me instead of a mí in a short reply.",
+      "what_ru": "Ставит в коротком ответе me вместо a mí или yo.",
+      "what_en": "Uses me instead of a mí or yo in a short reply.",
       "wrong": "Me gusta el té. - Me también.",
       "right": "Me gusta el té. - A mí también.",
       "from_russian": "«Мне» в «Мне нравится» и в «Мне тоже» одно и то же слово, поэтому me из me gusta переносят в ответ."
@@ -2965,12 +3109,21 @@
       "tag": "es-a-mi-for-yo",
       "family": "pronouns",
       "owner": "es-a1-tambien",
-      "slot": "negative",
       "what_ru": "Отвечает a mí на обычный глагол, где нужно yo.",
       "what_en": "Answers an ordinary verb with a mí where yo is needed.",
       "wrong": "No tengo coche. - A mí tampoco.",
       "right": "No tengo coche. - Yo tampoco.",
       "from_russian": "На «У меня нет машины» по-русски отвечают «У меня тоже», и «у меня» превращают в a mí."
+     },
+     {
+      "tag": "es-tampoco-after-positive",
+      "family": "word-choice",
+      "owner": "es-a1-tambien",
+      "what_ru": "Соглашается с фразой без no словом tampoco вместо también.",
+      "what_en": "Agrees with a sentence without no using tampoco instead of también.",
+      "wrong": "Tengo un gato. - Yo tampoco.",
+      "right": "Tengo un gato. - Yo también.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -2997,11 +3150,13 @@
    },
    "cautions": [
     "Yo no, Yo sí, A mí no and A mí sí are right disagreements with a form of their own: never a wrong option. Say in the situation that the second person agrees.",
-    "After 'No tengo coche' the wrong replies are the slot 'negative': Yo también, Yo también no, A mí tampoco. After 'Me gusta el té' they are the slot 'main': Yo también, Me también. In pick_reply the slots may mix: after 'No me gusta el té' (right: A mí tampoco) Yo tampoco (es-yo-for-a-mi), Me tampoco (es-me-tambien), A mí también (es-tambien-after-negative) and A mí también no (es-tambien-no); after 'Tengo un gato' (right: Yo también) A mí también (es-a-mi-for-yo) and Me también (es-me-tambien).",
+    "The slot 'main' holds yo, a mí and me against each other, and tampoco after a sentence without no. After 'Tengo un gato' (right: Yo también) the wrong replies are A mí también (es-a-mi-for-yo), Me también (es-me-tambien) and Yo tampoco (es-tampoco-after-positive). After 'Me gusta el té' (right: A mí también): Yo también (es-yo-for-a-mi), Me también, A mí tampoco. After 'No me gusta el té' (right: A mí tampoco): Yo tampoco, Me tampoco. The slot 'negative' holds the word for «тоже» after no: 'No tengo coche' (right: Yo tampoco) takes Yo también and Yo también no, 'No me gusta el té' takes A mí también and A mí también no. In pick_reply the slots may mix: 'No tengo coche' takes A mí tampoco too.",
     "es-a-mi-for-yo only after verbs that have no person as their object: tengo, soy, estoy, vivo, trabajo, estudio, hablo. After llamo a Ana, espero a Ana or an order in a cafe, 'A mí también' can be right (me as well).",
     "After 'Me llamo Ana' the right reply is Yo también, not A mí también. It is a good contrast, but not a first exercise.",
     "Never use 'Te quiero' or another verb said to the person who replies: 'Te quiero. - Yo también' is normal in speech.",
-    "es-tambien-no only as the bare reply (Yo también no): 'Yo también no tengo coche' is heard in the Andes."
+    "es-tambien-no only as the bare reply (Yo también no): 'Yo también no tengo coche' is heard in the Andes.",
+    "Let yo be the key about as often as a mí, and también about as often as tampoco: Tengo un gato. - ___. with Yo también / A mí también / Yo tampoco; Me gusta el té. - ___ también. with A mí / Yo / Me; Soy de Madrid. - ___ también. with Yo / A mí / Me.",
+    "es-tampoco-after-positive only after a plain sentence without no: Tengo un gato, Vivo en Madrid, Me gusta el té. Never after nunca, nadie, nada, sin, solo, poco or a verb such as odio, where the sense is negative and tampoco can be defended."
    ]
   },
   {
@@ -3080,10 +3235,21 @@
       "family": "agreement",
       "owner": "es-a1-cuanto",
       "slot": "price",
-      "what_ru": "Ставит cuánto во множественное число, когда спрашивает цену.",
-      "what_en": "Makes cuánto plural when asking a price.",
+      "what_ru": "Согласует cuánto с вещью, когда спрашивает цену.",
+      "what_en": "Matches cuánto to the thing when asking its price.",
       "wrong": "¿Cuántos cuestan los zapatos?",
       "right": "¿Cuánto cuestan los zapatos?",
+      "from_russian": null
+     },
+     {
+      "tag": "es-stem-unchanged",
+      "family": "verb-forms",
+      "owner": "es-a1-stem-verbs",
+      "slot": "price",
+      "what_ru": "Не меняет гласную в costar: costa вместо cuesta, costan вместо cuestan.",
+      "what_en": "Keeps the vowel of costar: costa for cuesta, costan for cuestan.",
+      "wrong": "¿Cuánto costa el libro?",
+      "right": "¿Cuánto cuesta el libro?",
       "from_russian": null
      }
     ],
@@ -3108,10 +3274,12 @@
    "cautions": [
     "es-de-after-quantity only with a bare plural noun that can be counted. '¿Cuánto de azúcar?' about a substance is heard and is never an option.",
     "After a wrong split the noun follows with no comma: '¿Cuántas tienes, hermanas?' can be right.",
-    "es-cuantos-cuestan only where the thing priced is named (los zapatos), no sum follows and no euros or pesos are named before: '¿Cuántos cuestan diez euros?' is right (how many of them cost ten euros), and after a talk of euros '¿Cuántos cuestan?' can mean 'how many euros'.",
+    "es-cuantos-cuestan only where the thing priced is named (los zapatos, la camisa), no sum follows and no euros, pesos or other money are named before: '¿Cuántos cuestan diez euros?' is right (how many of them cost ten euros), and after a talk of euros '¿Cuántos cuestan?' can mean 'how many euros'. With one thing use a feminine noun and cuánta: ¿Cuánta cuesta la camisa?",
     "¿Cuánto años tienes? and ¿Cuántos tienes años? belong to the slot 'main' as well. The wrong gender (¿Cuántos hermanas tienes?) is also es-cuanto-no-agreement.",
     "No agua after cuánto: many native speakers say 'cuánto agua'.",
-    "An explanation never says that cuánto does not change before a verb: ¿Cuántas tienes? is right. It does not change when one asks a price."
+    "An explanation never says that cuánto does not change before a verb: ¿Cuántas tienes? is right. It does not change when one asks a price.",
+    "Let cuesta be the key about as often as cuestan: ¿Cuánto ___ los zapatos? with cuestan / cuesta / costan; ¿___ la camisa? with Cuánto cuesta / Cuánta cuesta / Cuánto costa. Es-stem-unchanged always stands beside a mistake of this theme.",
+    "Before a noun let cuántos be the key about as often as cuántas (¿___ hermanos tienes? with Cuántos / Cuánto / Cuántas), and in two or three exercises let cuánto be right before a noun: ¿Cuánto dinero tienes? against ¿Cuántos dinero tienes? («деньги» is a plural in Russian) and, in a whole sentence, ¿Cuánto tienes dinero? No de after cuánto there."
    ]
   },
   {
@@ -3177,7 +3345,6 @@
       "tag": "es-cual-for-que",
       "family": "pronouns",
       "owner": "es-a1-cual-or-que",
-      "slot": "que",
       "what_ru": "Спрашивает, что это за вещь, через cuál вместо qué.",
       "what_en": "Asks what a thing is with cuál instead of qué.",
       "wrong": "¿Cuál es esto? - Es un mapa.",
@@ -3188,9 +3355,8 @@
       "tag": "es-estar-for-identity",
       "family": "ser-estar",
       "owner": "es-a1-ser-or-estar",
-      "slot": "que",
-      "what_ru": "Спрашивает, что это за вещь, с глаголом está вместо es.",
-      "what_en": "Asks what a thing is with está instead of es.",
+      "what_ru": "Ставит está вместо es в вопросе с qué или cuál.",
+      "what_en": "Uses está instead of es in a question with qué or cuál.",
       "wrong": "¿Qué está esto? - Es un mapa.",
       "right": "¿Qué es esto? - Es un mapa.",
       "from_russian": null
@@ -3217,9 +3383,12 @@
    "cautions": [
     "The everyday case is the singular: ¿Cuál es tu número? against ¿Qué es tu número? (es-que-for-cual) and ¿Cuál tu número? (es-ser-omitted). Give it at least half of the exercises.",
     "For es-que-for-cual use número, teléfono, dirección, nombre, apellido, problema, a favourite thing (color favorito, juego favorito, ciudad favorita) and la capital de a country, and show an answer that gives the piece of information. ¿Qué es tu trabajo? and ¿Qué son tus libros? can be defended.",
-    "For es-cual-for-que use only esto, or un, una and a noun (¿Cuál es una paella?), always with an answer that says what it is: over a menu or a row of pictures ¿Cuál es una paella? means 'which one is a paella', and ¿Cuál es el gazpacho? is right too. The other wrong options there are ¿Qué está esto? (es-estar-for-identity) and, in pick_sentence and pick_reply, the dropped verb ¿Qué esto? (es-ser-omitted).",
+    "For es-cual-for-que use only esto, or un, una and a noun (¿Cuál es una paella?), always with an answer that says what it is: over a menu or a row of pictures ¿Cuál es una paella? means 'which one is a paella', and ¿Cuál es el gazpacho? is right too. The other wrong options there are ¿Qué está esto? (es-estar-for-identity) and the dropped verb ¿Qué esto? (es-ser-omitted).",
     "Qué straight before a noun (¿Qué música te gusta?) may be shown in sentences but not tested: cuál is right there in much of Latin America, so there is no safe wrong option.",
-    "Never offer cómo as a wrong option in this theme."
+    "Never offer cómo as a wrong option in this theme.",
+    "The third option must not tell the key. Beside Qué es and Cuál es put the dropped verb or está with either key: ___ tu número? with Cuál es / Qué es / Cuál or Cuál está; ___ esto? with Qué es / Cuál es / Qué or Qué está. Let qué es be the key in seven or eight of the 24.",
+    "¿Cuál está…? only with número, nombre, apellido or a favourite thing, never with dirección, a city or anything that has a place or a state.",
+    "With several things cuáles must not be the key only because it stands alone: in half of these exercises offer the dropped verb, so that two options hold it: ¿Cuáles son tus apellidos? / ¿Qué son tus apellidos? / ¿Cuáles tus apellidos?"
    ]
   },
   {
@@ -3312,6 +3481,27 @@
       "wrong": "En el concierto hay dos mil quinientos personas.",
       "right": "En el concierto hay dos mil quinientas personas.",
       "from_russian": "«Двести», «пятьсот» по родам не меняются: «пятьсот столов», «пятьсот книг»."
+     },
+     {
+      "tag": "es-hundreds-feminine",
+      "family": "gender",
+      "owner": "es-a1-big-numbers",
+      "what_ru": "Ставит сотни в женский род перед словом мужского рода.",
+      "what_en": "Makes the hundreds feminine before a masculine noun.",
+      "wrong": "En la biblioteca hay quinientas libros.",
+      "right": "En la biblioteca hay quinientos libros.",
+      "from_russian": "Русские «книга», «машина», «команда» женского рода, а libro, coche, equipo мужского."
+     },
+     {
+      "tag": "es-de-after-quantity",
+      "family": "literal",
+      "owner": "es-a1-muy-or-mucho",
+      "slot": "cien",
+      "what_ru": "Вставляет de между числом и существительным.",
+      "what_en": "Puts de between the number and the noun.",
+      "wrong": "La silla cuesta cien de euros.",
+      "right": "La silla cuesta cien euros.",
+      "from_russian": "После «сто» стоит родительный падеж («сто человек»), и его передают словом de."
      }
     ],
     "contrast": [
@@ -3337,11 +3527,13 @@
    },
    "cautions": [
     "Write the numbers as words and show the digits in brackets where the reading is tested.",
-    "es-cien-for-ciento only with a smaller number from 1 to 99 after it: cien mil is right. For it and es-y-after-hundreds one number is enough: Cuesta ciento veinte euros. es-ciento-before-noun has a second wrong option only beside a second number, as in the example, so test it in pick_sentence and pick_reply.",
+    "es-cien-for-ciento only with a smaller number from 1 to 99 after it: cien mil is right. For it and es-y-after-hundreds one number is enough: Cuesta ciento veinte euros. es-ciento-before-noun stands in a gap beside es-de-after-quantity: En el hotel hay ___ personas. with cien / ciento / cien de. Beside a second number, as in the example, it may meet the other two in pick_sentence and pick_reply.",
     "es-hundreds-masculine only before a plain feminine noun (personas, casas, páginas) that stands straight after the hundreds: before mil (doscientos mil personas) usage wavers. Without thousands use 500, 700 or 900, so that the regular form is the second wrong option: Hay quinientas personas, wrong quinientos and cincocientas.",
     "Un millón is not in this theme: no number above 9999 as an answer.",
     "Years are read as thousands: mil novecientos noventa. A year takes no feminine.",
-    "The y between tens and units stays (ciento treinta y dos): for es-y-after-hundreds the extra y stands straight after the hundreds, and an explanation says so. 'Ciento y pico' is right."
+    "The y between tens and units stays (ciento treinta y dos): for es-y-after-hundreds the extra y stands straight after the hundreds, and an explanation says so. 'Ciento y pico' is right.",
+    "es-de-after-quantity only after cien, ciento veinte or another exact number and before a bare plural noun (personas, euros). Never cien de mis amigos or cien de ellos, and never after cientos, miles or millón, where de is right.",
+    "Let cien be the key about as often as ciento, and the masculine hundreds about as often as the feminine: En la biblioteca hay ___ libros. with quinientos / quinientas / cincocientos; hay ___ personas. with quinientas / quinientos / cincocientas. es-hundreds-feminine only before a plain masculine noun straight after the hundreds, best one whose Russian word is feminine (libros, coches, equipos); never with a feminine noun near by that the number could count."
    ]
   },
   {
@@ -3408,7 +3600,6 @@
       "tag": "es-en-for-hour",
       "family": "prepositions",
       "owner": "es-a1-time",
-      "slot": "at",
       "what_ru": "Говорит, во сколько что-то происходит, с en вместо a.",
       "what_en": "Says at what time something happens with en instead of a.",
       "wrong": "¿A qué hora es la clase? - Es en las cinco.",
@@ -3425,6 +3616,26 @@
       "wrong": "¿A qué tiempo es la clase? - Es a las cinco.",
       "right": "¿A qué hora es la clase? - Es a las cinco.",
       "from_russian": "«Сколько времени?», «В какое время?»: «время» переводят как tiempo."
+     },
+     {
+      "tag": "es-son-la-una",
+      "family": "agreement",
+      "owner": "es-a1-time",
+      "what_ru": "Ставит son вместо es с часом дня или ночи.",
+      "what_en": "Uses son instead of es with one o'clock.",
+      "wrong": "(1:30) Son la una y media.",
+      "right": "(1:30) Es la una y media.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-menos-past-hour",
+      "family": "word-choice",
+      "owner": "es-a1-time",
+      "what_ru": "Называет с menos cuarto прошедший час вместо следующего.",
+      "what_en": "Names the past hour with menos cuarto instead of the coming one.",
+      "wrong": "(2:45) Son las dos menos cuarto.",
+      "right": "(2:45) Son las tres menos cuarto.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -3447,10 +3658,11 @@
    },
    "cautions": [
     "Show the hour in digits whenever the reading of the clock is tested: without them, Son las tres y media is a right sentence.",
-    "After ¿A qué hora es la clase? the wrong replies are En las cinco (es-en-for-hour) and A cinco (es-hour-without-las, in pick_reply only). Keep the question in view: a bare 'a cinco' can be a price. Test es-en-for-hour in the answer, not in the question: ¿En qué hora…? is heard here and there in America.",
+    "After ¿A qué hora es la clase? the wrong replies are En las cinco (es-en-for-hour) and A cinco (es-hour-without-las), in a gap too: ¿A qué hora es la clase? - Es ___. Keep the question in view: a bare 'a cinco' can be a price. Test es-en-for-hour in the answer, not in the question: ¿En qué hora…? is heard here and there in America.",
     "es-tiempo-for-hora also spoils ¿Qué hora es?: ¿Qué tiempo es? and ¿Cuánto tiempo es? are two forms of it and may stand in one exercise, always with an answer that gives the hour (Son las dos), since ¿Cuánto tiempo? is right about duration.",
-    "With one o'clock the wrong options are Es una y media (es-hour-without-las) and, for 1:30, Son las dos y media (es-half-next-hour).",
-    "De la mañana and de la tarde after an hour are shown and not tested. Keep to the 12-hour clock."
+    "With one o'clock the wrong options are Son la una y media (es-son-la-una), Es una y media (es-hour-without-las) and, for 1:30, Son las dos y media (es-half-next-hour). For 12:45 (right: Es la una menos cuarto) Son las doce menos cuarto is es-menos-past-hour.",
+    "De la mañana and de la tarde after an hour are shown and not tested. Keep to the 12-hour clock.",
+    "The hour of the digits must not be the key every time: in four or five exercises show a time with menos cuarto, (2:45) Son las tres menos cuarto / Son las dos menos cuarto / Son tres menos cuarto. es-menos-past-hour only with the digits shown. Let es la una be the key in about four, so that es is not wrong every time it stands beside son."
    ]
   },
   {
@@ -3466,7 +3678,7 @@
    "title_en": "El lunes, los lunes: on Monday and on Mondays",
    "risk": "high",
    "rule_card": {
-    "summary": "«В понедельник» по-испански el lunes, «по понедельникам» los lunes. Предлог не нужен, всё делает артикль. А «сегодня понедельник» говорят без артикля: hoy es lunes.",
+    "summary": "«В понедельник» по-испански el lunes, «по понедельникам» los lunes. Предлог не нужен, всё делает артикль, а все дни мужского рода. «Сегодня понедельник» говорят без артикля: hoy es lunes.",
     "pattern": "el lunes = в понедельник · los lunes = по понедельникам",
     "examples": [
      "*El lunes* voy al médico. — В понедельник я иду к врачу.",
@@ -3521,6 +3733,27 @@
       "wrong": "Los domingo no trabajo.",
       "right": "Los domingos no trabajo.",
       "from_russian": null
+     },
+     {
+      "tag": "es-la-for-el",
+      "family": "gender",
+      "owner": "es-a0-el-la",
+      "what_ru": "Ставит la вместо el перед днём недели.",
+      "what_en": "Uses la instead of el before a day of the week.",
+      "wrong": "La sábado voy al médico.",
+      "right": "El sábado voy al médico.",
+      "from_russian": "«Среда», «пятница», «суббота» по-русски женского рода."
+     },
+     {
+      "tag": "es-las-for-los",
+      "family": "gender",
+      "owner": "es-a0-plural",
+      "slot": "habit",
+      "what_ru": "Ставит las вместо los перед днём недели.",
+      "what_en": "Uses las instead of los before a day of the week.",
+      "wrong": "Las sábados no trabajo.",
+      "right": "Los sábados no trabajo.",
+      "from_russian": "«Среда», «пятница», «суббота» по-русски женского рода."
      }
     ],
     "contrast": [
@@ -3547,7 +3780,8 @@
     "es-day-without-el only at the head of a full sentence about one day: 'Nos vemos martes' is heard, and in a list or a jotted plan (Trabajo lunes y martes. Lunes: médico) the bare day is right. Do not set it in a chat message, where words are dropped. Never the bare plural: 'Domingos cerrado' stands on every door.",
     "Never offer en los domingos: it is found in formal print (en los domingos y festivos). In the slot 'habit' es-por-lunes has two forms, por domingos and por los domingos, and with lunes to viernes these two may be the two wrong options.",
     "es-singular-noun-plural-article only with sábado, domingo and fin de semana (Los fin de semana, right: Los fines de semana): lunes to viernes do not change in the plural.",
-    "Hoy es lunes is shown and not tested: Russian speakers get it right."
+    "Hoy es lunes is shown and not tested: Russian speakers get it right.",
+    "La and las only with miércoles, viernes and sábado, whose Russian names are feminine. Use them in about half of the exercises, so that the key is not always the middle one by length: ___ sábado voy al médico. with El / La / En el; ___ no trabajo. with Los viernes / Las viernes / Por viernes. Never en la sábado: two mistakes at once."
    ]
   },
   {
@@ -3640,6 +3874,17 @@
       "wrong": "Estudio español por mañana.",
       "right": "Estudio español por la mañana.",
       "from_russian": "В «утром» и «по утрам» нет артикля."
+     },
+     {
+      "tag": "es-el-for-la",
+      "family": "gender",
+      "owner": "es-a0-el-la",
+      "slot": "day-part",
+      "what_ru": "Ставит el вместо la перед tarde или noche.",
+      "what_en": "Uses el instead of la before tarde or noche.",
+      "wrong": "Estudio español por el tarde.",
+      "right": "Estudio español por la tarde.",
+      "from_russian": "«День» и «вечер» по-русски мужского рода."
      }
     ],
     "contrast": [
@@ -3669,7 +3914,9 @@
     "Keep the month bare after a wrong article: en el mayo de 2020 is right.",
     "Never offer the bare 'Estudio español mañana': it means 'I study Spanish tomorrow' and is right.",
     "es-por-manana: no quantity and no price in the sentence, since 'cien euros por noche' and 'dos horas por noche' are right. es-day-part-without-por: give the verb its own object (Estudio español la mañana) and put nothing after the part of the day: without an object 'Trabajo la noche' is heard of a shift, 'Paso la mañana en casa' is right, and so is 'la mañana del lunes'.",
-    "Seasons and years may be shown but not tested."
+    "Seasons and years may be shown but not tested.",
+    "es-el-for-la only with tarde and noche: 'por el mañana' can mean 'for the future'. Use it in about two thirds of the exercises on these two words, or the key is always the longest: Estudio español por ___. with la tarde / el tarde / tarde.",
+    "Of a date, two dropped words (el cinco junio, cinco de junio) make the key the longest option: use this pair in no more than a third of the exercises on a date, and put en el cinco de junio beside one of them in the others."
    ]
   },
   {
@@ -3686,7 +3933,7 @@
    "risk": "medium",
    "rule_card": {
     "summary": "«Каждый день» это todos los días или cada día. «Раз в неделю» это una vez a la semana. Артикль los или la здесь обязателен, только cada обходится без него.",
-    "pattern": "todos los días · cada día · una vez / dos veces a la semana",
+    "pattern": "todos los días · cada día · una vez / dos veces a la semana, al mes",
     "examples": [
      "Trabajo *todos los días*. — Я работаю каждый день.",
      "Corro *dos veces a la semana*. — Я бегаю два раза в неделю.",
@@ -3702,8 +3949,8 @@
       "family": "articles",
       "owner": "es-a1-every-day",
       "slot": "main",
-      "what_ru": "Пропускает los после todos.",
-      "what_en": "Leaves out los after todos.",
+      "what_ru": "Пропускает артикль после todos или todo.",
+      "what_en": "Leaves out the article after todos or todo.",
       "wrong": "Todos días ceno a las nueve.",
       "right": "Todos los días ceno a las nueve.",
       "from_russian": "В «каждый день» и «все дни» нет артикля."
@@ -3751,12 +3998,37 @@
       "wrong": "Estudio cada día y corro un vez a la semana.",
       "right": "Estudio cada día y corro una vez a la semana.",
       "from_russian": "«Раз» мужского рода («один раз»), а vez женского."
+     },
+     {
+      "tag": "es-todos-los-dias-for-all-day",
+      "family": "word-choice",
+      "owner": "es-a1-every-day",
+      "what_ru": "Говорит todos los días («каждый день») вместо todo el día («весь день»).",
+      "what_en": "Says todos los días (every day) instead of todo el día (all day).",
+      "wrong": "Este sábado trabajo todos los días.",
+      "right": "Este sábado trabajo todo el día.",
+      "from_russian": "«Весь» и «все» это формы одного слова, и todos los días путают с todo el día."
+     },
+     {
+      "tag": "es-a-el-uncontracted",
+      "family": "articles",
+      "owner": "es-a1-ir-place",
+      "slot": "how-often",
+      "what_ru": "Не сливает a и el в al: a el mes, a el día.",
+      "what_en": "Does not join a and el into al: a el mes, a el día.",
+      "wrong": "Ceno con mis padres una vez a el mes.",
+      "right": "Ceno con mis padres una vez al mes.",
+      "from_russian": null
      }
     ],
     "contrast": [
      {
       "form": "todo el día (all day)",
       "tag": "es-todo-el-dia-for-every-day"
+     },
+     {
+      "form": "todos los días (every day)",
+      "tag": "es-todos-los-dias-for-all-day"
      }
     ],
     "both_fine": [
@@ -3772,7 +4044,9 @@
     "Do not write 'como a las dos' (from comer): it also means 'at about two'. Use ceno. Reflexive verbs such as me levanto are taught in the next theme.",
     "es-cada-plural needs a sentence with cada and una vez, as in the example, or pick_sentence, where todos días (es-todos-dias) may stand beside it. Never todos los días as a wrong option where cada día is right, nor the other way round.",
     "Never put a number after cada when the plural is meant to be wrong.",
-    "A veces, siempre and normalmente are shown and not tested. Nunca belongs to es-a1-double-negation."
+    "A veces, siempre and normalmente are shown and not tested. Nunca belongs to es-a1-double-negation.",
+    "Let todo el día be the key in about a third of the exercises of the slot 'main': Este sábado trabajo ___. with todo el día / todos los días / todo día (es-todos-dias). The sentence names one day (este sábado, hoy es domingo y…), or todos los días is right; a bare hoy is not enough, since it can mean 'nowadays'.",
+    "With al mes and al día the longer form is wrong: Ceno con mis padres ___. with una vez al mes / una vez a el mes / una vez a mes or un vez al mes. Use al mes or al día in about half of the exercises on una vez and dos veces."
    ]
   },
   {
@@ -3882,7 +4156,8 @@
     "es-se-for-every-person only with yo and tú. Se with nosotros (se levantamos) and with vosotros is regional speech in Spain, and with ustedes se is the right form. With nosotros and vosotros the wrong options are the dropped pronoun and the pronoun after the verb.",
     "es-extra-reflexive only with estudiar and a place, no object after it: 'Me estudio la lección' is right. Three or four exercises are enough. The second wrong option there is Yo soy estudio (es-ser-before-verb).",
     "With estudiar in the third person name the subject: 'Se estudia en la universidad' is right with no subject.",
-    "The infinitive with a pronoun (Quiero ducharme) may appear but is not tested here."
+    "The infinitive with a pronoun (Quiero ducharme) may appear but is not tested here.",
+    "Se must not be wrong every time it stands: in five or six exercises let it be the key, with él, ella, a name or several people: Mi hermana ___ a las siete. with se levanta / levanta / levanta se. Never offer me or te there: 'Mi hermana me levanta' is right (she gets me up). Let te, nos and os be the key too, not me alone."
    ]
   },
   {
@@ -3908,7 +4183,7 @@
     "trap": "В «Сегодня холодно» глагола нет, поэтому говорят Hoy frío или Hoy es frío. По-испански нужен hace: Hoy hace frío."
    },
    "notes": {
-    "tests": "Speaking of the weather with hace and frío, calor, sol, viento or buen tiempo, with the verbs llueve and nieva, and with mucho, not muy, before frío and calor.",
+    "tests": "Speaking of the weather with hace and frío, calor, sol, viento or buen tiempo, with the verbs llueve and nieva, with mucho, not muy, before frío and calor, and with muy, not mucho, before buen tiempo.",
     "mistakes": [
      {
       "tag": "es-ser-for-weather",
@@ -3964,6 +4239,16 @@
       "wrong": "Hoy hace muy calor y llueve.",
       "right": "Hoy hace mucho calor y llueve.",
       "from_russian": "«Очень жарко»: «очень» переводят как muy, а calor по-испански существительное."
+     },
+     {
+      "tag": "es-mucho-before-adjective",
+      "family": "word-choice",
+      "owner": "es-a1-muy-or-mucho",
+      "what_ru": "Ставит mucho вместо muy перед buen tiempo.",
+      "what_en": "Uses mucho instead of muy before buen tiempo.",
+      "wrong": "Hoy hace mucho buen tiempo y comemos en el parque.",
+      "right": "Hoy hace muy buen tiempo y comemos en el parque.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -3995,7 +4280,9 @@
     "es-hace-omitted only in a sentence whose other half has a verb (Hoy frío y llueve): a bare 'Hoy frío' or 'Hoy mucho calor' passes in a headline or a message.",
     "es-hace-lluvia: write hace a second time straight before lluvia. 'Hace frío y lluvia' is heard, so never offer it.",
     "es-muy-with-noun with calor rather than frío, which is an adjective too (un día muy frío). In a sentence without rain (Hoy hace mucho calor) the wrong options are Hoy hace muy calor and Hoy es mucho calor.",
-    "Tengo frío, about a person, belongs to es-a0-tener-age-states: say in the situation that the weather is meant."
+    "Tengo frío, about a person, belongs to es-a0-tener-age-states: say in the situation that the weather is meant.",
+    "es-mucho-before-adjective only before buen tiempo and only about the weather of today, in three or four exercises: Hoy ___ y comemos en el parque. with hace muy buen tiempo / hace mucho buen tiempo / muy buen tiempo (es-hace-omitted). Never es muy buen tiempo: of a good moment for something or of a runner's result it is right.",
+    "Let llueve or nieva be what is tested in about a third of the exercises (En Moscú ___ mucho. with nieva / hace nieve / va nieve): there hace is wrong and the key is the shortest, while in hace mucho calor it is the longest."
    ]
   },
   {
@@ -4028,7 +4315,6 @@
       "tag": "es-no-after-nunca",
       "family": "literal",
       "owner": "es-a1-double-negation",
-      "slot": "before-verb",
       "what_ru": "Оставляет no после nunca, nadie или nada в начале предложения.",
       "what_en": "Keeps no after nunca, nadie or nada at the start of the sentence.",
       "wrong": "Soy vegetariana. Nunca no como carne.",
@@ -4039,7 +4325,6 @@
       "tag": "es-no-before-nunca",
       "family": "word-order",
       "owner": "es-a1-double-negation",
-      "slot": "before-verb",
       "what_ru": "Ставит no перед nunca или nadie в начале предложения.",
       "what_en": "Puts no before nunca or nadie at the start of the sentence.",
       "wrong": "Soy vegetariana. No nunca como carne.",
@@ -4088,13 +4373,14 @@
     ]
    },
    "cautions": [
-    "Give the slot 'before-verb' at least half of the exercises: Russian helps with No hay nadie and hurts with Nadie no sabe.",
+    "Let nunca or nadie stand before the verb in the right option of at least half of the exercises: Russian helps with No hay nadie and hurts with Nadie no sabe.",
     "Never put a comma after no in a wrong option: No, nunca como carne and No, nadie en casa are right.",
     "The sentence itself must prove the negative meaning (Soy vegetariana. Nunca…): 'nunca no como carne' is also said as a joke for 'I always eat meat', and 'nadie no sabe' can be read as 'everybody knows'. An explanation says that standard Spanish needs no second no here, never that nobody says it: nadie no sabe is heard in contact Spanish.",
-    "Do not test the dropped no with nunca: Como nunca also means 'like never before'. Use hay, tengo or quiero with nadie or nada, in statements only, since a question with nadie and no 'no' exists in literary Spanish.",
+    "The dropped no: use hay, tengo or quiero with nadie or nada, in statements only, since a question with nadie and no 'no' exists in literary Spanish. With nunca only at the very end, after an object or a place, with no comma and no dots: Soy vegetariana. Como carne nunca. Never nunca straight after the verb: Como nunca also means 'like never before'.",
     "Never offer alguien or algo after no as a wrong option: 'No hay alguien que...' is right, and 'No quiero algo' can mean one certain thing.",
-    "In pick_sentence and pick_reply Nadie no hay en casa and Nada no quiero (es-no-after-nunca), word for word «Никого нет дома» and «Ничего не хочу», are good wrong options against No hay nadie en casa and No quiero nada. With quiero and tengo use them beside the dropped no: es-hay-omitted needs hay.",
-    "Do not use nadie as the object of ver, conocer and the like: it needs the personal a, which is the next theme."
+    "Nadie no hay en casa and Nada no quiero (es-no-after-nunca), word for word «Никого нет дома» and «Ничего не хочу», are good wrong options against No hay nadie en casa and No quiero nada, in a gap too: Gracias, ___. with no quiero nada / quiero nada / nada no quiero. With quiero and tengo use them beside the dropped no: es-hay-omitted needs hay.",
+    "Do not use nadie as the object of ver, conocer and the like: it needs the personal a, which is the next theme.",
+    "The key must not always be the shortest option, or the only one without no. Beside Nunca como carne put Como carne nunca (es-no-dropped-before-nadie) with one of Nunca no como carne and No nunca como carne in about half of the exercises on nunca, and in two or three let the key be No como carne nunca / Como carne nunca / Nunca no como carne."
    ]
   },
   {
@@ -4175,6 +4461,26 @@
       "wrong": "Yo hay un hermano.",
       "right": "Yo tengo un hermano.",
       "from_russian": "«У меня есть брат» и «в городе есть парк» по-русски строятся с одним и тем же «есть»."
+     },
+     {
+      "tag": "es-el-for-la",
+      "family": "gender",
+      "owner": "es-a0-el-la",
+      "what_ru": "Ставит el, а с a — al, перед словом женского рода.",
+      "what_en": "Uses el, or al after a, before a feminine noun.",
+      "wrong": "Espero al profesora.",
+      "right": "Espero a la profesora.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-la-for-el",
+      "family": "gender",
+      "owner": "es-a0-el-la",
+      "what_ru": "Ставит la перед словом мужского рода.",
+      "what_en": "Uses la before a masculine noun.",
+      "wrong": "Yo leo la libro.",
+      "right": "Yo leo el libro.",
+      "from_russian": "«Книга» женского рода, и русский род переносят на libro."
      }
     ],
     "contrast": [
@@ -4197,9 +4503,11 @@
    "cautions": [
     "The person is a name, a relative with mi or tu, or a definite el médico, la profesora. After buscar only a name or a relative: Busco el médico can mean the right doctor for a job. Never test a before un, una, a number, a bare plural or an animal.",
     "Slot tener: the sentence ends at the noun and does not answer a question. With a place or a state after it (Tengo a un hermano en Madrid) the a can be right.",
-    "With the main slot use two verbs, one with a thing and one with a person, or one gap before a person that has el: el, a el, al.",
+    "The gaps of the main slot, dealt about evenly: a man, Espero ___ médico with al / el / a el; a woman, Espero ___ profesora with a la / la / al; a masculine thing, Leo ___ libro with el / al / la; a feminine thing, Leo ___ novela with la / a la / el. So al, el, la and a la are each the key in some gaps and a wrong option in others. At most four exercises set whole sentences with two verbs (Leo el menú y llamo al camarero): there the key is always the one with a single a.",
     "A before a thing is a wrong option only after ver, leer and buscar, with a thing that does not move (el menú, el libro, la casa, el móvil). Never after comprar (comprar a means to buy from), esperar (espero al autobús is common), ayudar, jugar, ir or llamar, and never with a team, a bus or a car.",
-    "The verb is in the yo or tú form, or its subject is written before it: ¿Espera Ana? is right and means that Ana is the one who waits."
+    "The verb is in the yo or tú form, or its subject is written before it: ¿Espera Ana? is right and means that Ana is the one who waits.",
+    "La for el stands only before a thing (la libro, la menú, la móvil), never before a person: la médico is said of a woman. A la before a thing: la novela, la casa, la llave, la revista, never la carta or la mesa (a la carta and a la mesa are set phrases). The woman is la profesora, la doctora or la camarera, after esperar, ver, llamar or ayudar.",
+    "Slot tener: three or four exercises. Let the owner vary, so that the key is tengo, tiene or tenemos: Mi madre ___ una hermana with tiene / tiene a / hay."
    ]
   },
   {
@@ -4248,7 +4556,8 @@
       "what_en": "Uses conocer for knowing a fact.",
       "wrong": "Conozco a Marta, pero no conozco cuántos años tiene.",
       "right": "Conozco a Marta, pero no sé cuántos años tiene.",
-      "from_russian": "И «знаю Марту», и «знаю, сколько ей лет» — один глагол «знать»."
+      "from_russian": "И «знаю Марту», и «знаю, сколько ей лет» — один глагол «знать».",
+      "slot": "skill"
      },
      {
       "tag": "es-personal-a-omitted",
@@ -4264,7 +4573,6 @@
       "tag": "es-saber-for-place",
       "family": "word-choice",
       "owner": "es-a1-saber-or-conocer",
-      "slot": "place",
       "what_ru": "Говорит о знакомом месте через saber.",
       "what_en": "Uses saber for a place one knows.",
       "wrong": "Yo sé bien Madrid.",
@@ -4275,7 +4583,6 @@
       "tag": "es-conoco",
       "family": "verb-forms",
       "owner": "es-a1-irregular-yo",
-      "slot": "place",
       "what_ru": "Говорит conoco вместо conozco.",
       "what_en": "Says conoco instead of conozco.",
       "wrong": "Yo conoco bien Madrid.",
@@ -4302,6 +4609,17 @@
       "what_en": "Builds a regular yo form: sabo.",
       "wrong": "Yo sabo nadar.",
       "right": "Yo sé nadar.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-verb-wrong-person",
+      "family": "agreement",
+      "owner": "es-a1-ar-verbs",
+      "slot": "skill",
+      "what_ru": "Ставит saber в форме другого лица.",
+      "what_en": "Uses the form of saber of another person.",
+      "wrong": "Mi hija sabes nadar.",
+      "right": "Mi hija sabe nadar.",
       "from_russian": null
      }
     ],
@@ -4334,9 +4652,10 @@
    "cautions": [
     "Conocer for a fact is a wrong option only before qué hora, cuántos or cuántas. Never with a noun (la respuesta, el problema, el número), never before dónde, and never before que: conozco que is found in old and formal prose. Build no exercise on sé que.",
     "Poder is never a wrong option for a skill.",
-    "es-saber-for-person only with yo (Sé a Marta): sabes a, sabe a with a noun is about taste. With yo and one person, conoco (Conoco a Marta) may stand as one more wrong option.",
-    "Slot skill: build it on yo, because sabo exists only with yo. Do not use conozco before a noun such as el yoga, where it is right, and no languages: Sé inglés and Conozco el inglés are both right.",
-    "Slot place: no comma and no reply to a question, because No sé, Madrid can be read as an answer (I don't know, Madrid)."
+    "es-saber-for-person only with yo (Sé a Marta): sabes a, sabe a with a noun is about taste. The gaps: Yo ___ a Marta with conozco / sé / conoco, and Yo ___ Marta with conozco a / sé a / conozco.",
+    "Slot skill holds the sentences whose right verb is saber, facts and skills alike. With yo: No ___ qué hora es, Yo ___ nadar with sé / conozco / sabo (sabo exists only with yo). With tú, usted and mi hija: Mi hija ___ nadar with sabe / conoce / sabes. At least four keys are not sé. Do not use conozco before a noun such as el yoga, where it is right, and no languages: Sé inglés and Conozco el inglés are both right.",
+    "A place (Yo ___ bien Madrid with conozco / sé / conoco): no comma and no reply to a question, because No sé, Madrid can be read as an answer (I don't know, Madrid).",
+    "Let conocer be the key about as often as saber. The wrong person of saber needs its subject written, and never a bare name: Ana sabes nadar is a call with the comma dropped."
    ]
   },
   {
@@ -4363,14 +4682,14 @@
     "trap": "«Надо» не меняется по лицам, поэтому говорят Yo hay que trabajar. Если ясно, кому надо, нужно tener: Yo tengo que trabajar."
    },
    "notes": {
-    "tests": "Building a named person's duty with the right form of tener, que and the infinitive, and, as the near neighbour, necesito with a plain infinitive and no que.",
+    "tests": "Building a named person's duty with the right form of tener, que and the infinitive, now and then hay que for a duty of nobody in particular, and, as the near neighbour, necesito with a plain infinitive and no que.",
     "mistakes": [
      {
       "tag": "es-tener-without-que",
       "family": "verb-patterns",
       "owner": "es-a1-tener-que",
-      "what_ru": "Пропускает que между tener и глаголом.",
-      "what_en": "Leaves out que between tener and the infinitive.",
+      "what_ru": "Пропускает que между tener или hay и глаголом.",
+      "what_en": "Leaves out que between tener or hay and the infinitive.",
       "wrong": "Yo tengo trabajar mañana.",
       "right": "Yo tengo que trabajar mañana.",
       "from_russian": "В «мне надо работать» и «я должен работать» между двумя словами ничего нет."
@@ -4421,8 +4740,8 @@
       "family": "verb-patterns",
       "owner": "es-a1-stem-verbs",
       "slot": "necesito",
-      "what_ru": "Ставит второй глагол в форму «я».",
-      "what_en": "Conjugates the second verb.",
+      "what_ru": "Изменяет второй глагол по лицам, хотя нужна начальная форма.",
+      "what_en": "Conjugates the second verb, which stays in the infinitive.",
       "wrong": "Necesito duermo.",
       "right": "Necesito dormir.",
       "from_russian": null
@@ -4457,11 +4776,13 @@
    },
    "cautions": [
     "es-me-tengo-que only with trabajar, estudiar, descansar, hablar and viajar, followed by nothing or by a word of time or place. Never with an object after them (Me tengo que estudiar la lección is right) and never with ir, levantarse, ducharse, cocinar, comer, beber or leer.",
-    "es-hay-que-with-person needs the person as the subject right before the gap (yo, Ana, mis padres). A mis padres hay que llamarlos is right: never start with a plus the person.",
+    "es-hay-que-with-person needs the person as the subject right before the gap: yo, mi hermana, mis padres. Never a bare name or a word one calls people by: Ana hay que estudiar is a call with the comma dropped (Ana, there is studying to do). A mis padres hay que llamarlos is right: never start with a plus the person.",
     "Tengo de is old and regional: never an option. Tengo trabajo mañana (I have work tomorrow) is right: when que is left out, the option keeps the infinitive (tengo trabajar).",
-    "Hay que is on the card for a duty in general, so that the learner sees where it belongs. It is never the right answer of an exercise: no mistake of the list can stand beside it.",
+    "Let hay que be the right answer of two or three exercises, only in the kinds whose options are whole sentences and with no person named: Hay que comprar pan. / Hay comprar pan. / Hay que compramos pan. (es-tener-without-que and es-second-verb-conjugated). Never set it there against tengo que or tiene que, which are right too.",
     "es-tiene-for-all needs a written subject that does not take tiene: yo, tú, nosotros, mis padres.",
-    "About two thirds of the exercises on tener que, one third on necesito."
+    "About two thirds of the exercises on tener que, one third on necesito.",
+    "Tengo que beside tengo and me tengo que is always the middle one by length: at most twice. Pair each of them with hay que or with tiene que. Let the key be tiene que, tienes que and tenemos que too: Mi hermana ___ estudiar with tiene que / tiene / hay que.",
+    "In the slot necesito put duermo (es-second-verb-conjugated) into most sets, so that the key is not the only option of one word: Necesito ___ with dormir / duermo / que dormir. In whole sentences the same mistake also stands after tener que: Yo tengo que trabajo mañana."
    ]
   },
   {
@@ -4552,7 +4873,9 @@
     "The plain present and the future tense are right for a plan: never a wrong option.",
     "es-ir-without-a only with voy, vas, vamos, vais and van, and only before an infinitive that does not begin with a- or ha- (trabajar, comer, viajar, dormir). Never with va, whose own a runs together with the word a before any verb: native speakers write va comer, va hacer. For the same reason never voy ayudar or van hacer.",
     "es-second-verb-conjugated: voy a trabajo can be read as a trip to work. Prefer van a trabajan, voy a como, or a verb whose yo form is not a noun.",
-    "The person must be fixed by a written subject when es-verb-wrong-person is an option."
+    "The person must be fixed by a written subject when es-verb-wrong-person is an option.",
+    "Van a / van / son is told by its a: at most twice. Otherwise one wrong option has an a too: Mis padres ___ trabajar with van a / va a / son, or Mis padres ___ with van a trabajar / van a trabajan / van trabajar. Let va a, vas a and vamos a be keys as well as van a: Mi hermana ___ trabajar with va a / van a / es.",
+    "es-verb-wrong-person never after a bare name: Ana vas a trabajar and Ana y Luis vais a trabajar are calls with the comma dropped. The subject is yo, mi hermana, mis padres, nosotros."
    ]
   },
   {
@@ -4643,6 +4966,16 @@
       "wrong": "Hoy llueve, para eso comemos en casa.",
       "right": "Hoy llueve, por eso comemos en casa.",
       "from_russian": null
+     },
+     {
+      "tag": "es-por-eso-for-porque",
+      "family": "clauses",
+      "owner": "es-a1-porque",
+      "what_ru": "Ставит por eso («поэтому») перед причиной.",
+      "what_en": "Uses por eso before the cause instead of porque.",
+      "wrong": "Comemos en casa por eso hoy llueve.",
+      "right": "Comemos en casa porque hoy llueve.",
+      "from_russian": "«Потому что» и «поэтому» похожи и по звучанию, и по составу, и их путают."
      }
     ],
     "contrast": [
@@ -4661,6 +4994,10 @@
      {
       "form": "porque, the word for because",
       "tag": "es-porque-for-por-eso"
+     },
+     {
+      "form": "por eso, which brings the result",
+      "tag": "es-por-eso-for-porque"
      }
     ],
     "both_fine": [
@@ -4676,7 +5013,9 @@
     "Slot result: the sentence with porque must be impossible in sense (it rains because we eat at home). Check that it cannot mean I know it because.",
     "Slot result: para eso only where the first part is no aim (rain, illness, tiredness) and the result has no no: Tengo un examen, para eso estudio is right. Never para eso estamos or para eso está, which are set phrases. Never offer por eso que here.",
     "In the main slot the clause must be the cause: Estoy cansado, por eso no voy turns the two round.",
-    "In the main slot no saber, preguntar or decir before the gap: No sé por qué estoy cansado is right."
+    "In the main slot no saber, preguntar or decir before the gap: No sé por qué estoy cansado is right.",
+    "es-por-eso-for-porque only before a cause that the first part cannot bring about: the weather, the day, the hour (Comemos en casa ___ hoy llueve; No trabajo ___ es domingo). Never where the two parts can change places: Estudio español por eso vivo en Madrid is right with a comma. Never in an answer to ¿Por qué…?",
+    "Let por eso be wrong about as often as it is right: main slot porque / por eso / por qué and porque / por eso / por eso que; slot result por eso / porque / para eso. A gap on the question always has the set por qué / porque / para qué: at most four such gaps. Test the question also in whole sentences where the slip is in the answer: ¿Por qué estás triste? Por qué no tengo trabajo. stands beside ¿Porque estás triste? Porque no tengo trabajo."
    ]
   },
   {
@@ -4762,7 +5101,6 @@
       "tag": "es-jugar-yoga",
       "family": "word-choice",
       "owner": "es-a1-jugar-tocar-hacer",
-      "slot": "hacer",
       "what_ru": "Говорит через jugar о занятии, которое не игра.",
       "what_en": "Uses jugar for an activity that is not a game.",
       "wrong": "Yo juego yoga los lunes.",
@@ -4773,9 +5111,8 @@
       "tag": "es-verb-wrong-person",
       "family": "agreement",
       "owner": "es-a1-ar-verbs",
-      "slot": "hacer",
-      "what_ru": "Ставит hacer не в том лице.",
-      "what_en": "Uses the wrong person of hacer.",
+      "what_ru": "Ставит глагол в форме другого лица.",
+      "what_en": "Uses the verb in the form of another person.",
       "wrong": "Yo hace yoga los lunes.",
       "right": "Yo hago yoga los lunes.",
       "from_russian": null
@@ -4804,8 +5141,10 @@
     "En is wrong only straight before the name of the game, and nothing follows the name (a time word goes first: Los sábados juego al tenis). Jugar en un equipo, en línea, en casa, en el fútbol español are right.",
     "Never offer en before a named video game: juego en Overwatch can be read as the place or server one plays on. With video games as the setting, test another game, an instrument or yoga.",
     "Nothing stands after the instrument, and no song is named before it: Toco en la guitarra una canción is right. No tocar en with a band or a place.",
-    "Slot hacer: yoga, natación, gimnasia. Never jugar deportes, and never hacer against jugar with fútbol or tenis.",
-    "es-stem-unchanged only as jugo, with yo before it and al after it, so that it cannot be read as juice. Never jugas or juga: they look like Argentine jugás and jugá."
+    "Hacer goes with yoga, natación, gimnasia. Never jugar deportes, and never hacer against jugar with fútbol or tenis.",
+    "es-stem-unchanged only as jugo, with yo before it and al after it, so that it cannot be read as juice. Never jugas or juga: they look like Argentine jugás and jugá.",
+    "The main slot has these sets: Yo ___ la guitarra with toco / juego / toca, with toco / toco en / toca, or with toco / juego / toco en; Yo ___ yoga with hago / juego / hace. Vary the person: Mi hermana ___ el piano with toca / juega / toco. Juego is wrong beside toco and hago by the rule itself, so let about eight exercises be on a game, where juego al is the key: Yo ___ fútbol with juego al / jugo al / juego en el.",
+    "es-verb-wrong-person needs a written subject, never a bare name: Ana tocas la guitarra is a call with the comma dropped."
    ]
   },
   {
@@ -4914,7 +5253,9 @@
     "The sentence ends at the pronoun. Para yo or para tú with an infinitive after it is heard in the Caribbean.",
     "Never test the accent of mí or the missing accent of ti, and never offer conmigo as two words (con migo): it is spelling only.",
     "Slot el: name the man or the woman in the sentence before, and use only cerca de and lejos de. The wrong pronoun is le; lo and la are not known yet, and a dropped de is not offered after any other place word.",
-    "Never offer su, sí or consigo after a preposition: para sí and consigo are right forms with another meaning."
+    "Never offer su, sí or consigo after a preposition: para sí and consigo are right forms with another meaning.",
+    "Conmigo and contigo are the only options of one word in a gap: that is the rule, but at most six gaps. Test them also in whole sentences with two pronouns, where the slip is now in one and now in the other: Yo voy contigo, pero el café es para mí. / Yo voy contigo, pero el café es para yo. / Yo voy con ti, pero el café es para mí. Never offer para conmigo or para contigo: they are right in the sense of towards me, towards you.",
+    "Te after a preposition is one accent away from té (tea): never offer it where tea would fit (a cup, a shop, breakfast)."
    ]
   },
   {
@@ -4994,6 +5335,26 @@
       "wrong": "¿Y la mesa? Compro ella hoy.",
       "right": "¿Y la mesa? La compro hoy.",
       "from_russian": null
+     },
+     {
+      "tag": "es-los-for-las",
+      "family": "gender",
+      "owner": "es-a0-plural",
+      "what_ru": "Ставит los, хотя речь о словах женского рода.",
+      "what_en": "Uses los for feminine nouns.",
+      "wrong": "¿Tienes mis llaves? Sí, los tengo en casa.",
+      "right": "¿Tienes mis llaves? Sí, las tengo en casa.",
+      "from_russian": "«Их» по-русски одно для всех, рода в нём не видно."
+     },
+     {
+      "tag": "es-las-for-los",
+      "family": "gender",
+      "owner": "es-a0-plural",
+      "what_ru": "Ставит las, хотя речь о словах мужского рода.",
+      "what_en": "Uses las for masculine nouns.",
+      "wrong": "¿Tienes mis libros? Sí, las tengo en casa.",
+      "right": "¿Tienes mis libros? Sí, los tengo en casa.",
+      "from_russian": "«Книги» — слово женского рода, и русский род переносят на libros."
      }
     ],
     "contrast": [
@@ -5014,7 +5375,9 @@
     "es-object-omitted only when the question has mis, tus or este before the noun or names a person, and with tener, comprar or conocer. Never after los, las with tener: ¿Tienes los libros? Sí, tengo en casa can mean that I have some. Never with querer, saber, leer, comer or ver.",
     "es-lo-by-russian-gender only with a noun whose Russian word has another gender: la mesa, la casa, la silla (masculine in Russian), el libro (feminine in Russian), el coche (feminine in Russian). The noun with its article is always in the sentence.",
     "es-subject-for-object: no a before the pronoun, and nothing that could make ella the subject of the verb. ¿Y Ana? No veo ella. is good too.",
-    "Only one conjugated verb: with an infinitive or a gerund the pronoun may stand after it."
+    "Only one conjugated verb: with an infinitive or a gerund the pronoun may stand after it.",
+    "A gap may now hold three pronouns: ¿Tienes mis llaves? Sí, ___ tengo en casa with las / los / lo; ¿Tienes mis libros? with los / las / lo. Let las be the key about as often as los. Las for los is best with a noun whose Russian word is feminine (libros «книги», coches «машины»). With people the gender is certain: mis hermanas, mis amigas take las, mis hermanos and mis amigos take los.",
+    "In the slot la let lo be the key about as often as la: ¿Y el coche? ___ hoy. with Lo compro / La compro / Compro él. In the main slot the pair es-object-omitted and es-pronoun-after-verb stands together at most three times; lo is the key there too: ¿Tienes mi libro? Sí, lo tengo en casa."
    ]
   },
   {
@@ -5059,9 +5422,10 @@
       "owner": "es-a1-estar-gerund",
       "what_ru": "Ставит после estar начальную форму.",
       "what_en": "Uses the infinitive after estar.",
-      "wrong": "Ahora mis padres están trabajar.",
-      "right": "Ahora mis padres están trabajando.",
-      "from_russian": null
+      "wrong": "Ana está escribir un mensaje.",
+      "right": "Ana está escribiendo un mensaje.",
+      "from_russian": null,
+      "slot": "iendo"
      },
      {
       "tag": "es-estar-with-present",
@@ -5077,8 +5441,8 @@
       "tag": "es-esta-for-all",
       "family": "agreement",
       "owner": "es-a0-estar-place",
-      "what_ru": "Ставит está, хотя речь о нескольких людях.",
-      "what_en": "Uses está for several people.",
+      "what_ru": "Ставит está или другую форму не того лица.",
+      "what_en": "Uses está, or another form of the wrong person.",
       "wrong": "Ahora mis padres está trabajando.",
       "right": "Ahora mis padres están trabajando.",
       "from_russian": null
@@ -5131,7 +5495,8 @@
     "The plain present alone is right for now as well: never a wrong option. The conjugated verb is wrong only after estar.",
     "Do not offer a sentence with estar left out: Ahora trabajando is a normal short reply or status.",
     "Slot iendo: es-gerund-stem-unchanged only as dormiendo. Never leiendo: it sounds almost the same as leyendo and is a spelling slip of native speakers too.",
-    "With other verbs in -er and -ir (escribir, beber, leer) the -ando form (escribando, bebando) stands beside the infinitive or the personal form: está escribir, está escribe. Never comando, vivando or salando, which are real words."
+    "With other verbs in -er and -ir (escribir, beber, leer) the -ando form (escribando, bebando) stands beside the infinitive in a gap: Ana está ___ un mensaje with escribiendo / escribando / escribir. So the key of this slot is not always durmiendo: at most four times. The personal form (está escribe) joins them only in whole sentences or in a contrast exercise. Never comando, vivando or salando, which are real words.",
+    "A set where the key is the only form in -ndo (trabajando / trabajan / trabajar) at most three times. Elsewhere a wrong option has -ndo too: Mis padres ___ with están trabajando / son trabajando / están trabajan, or ___ trabajando with están / son / está. Let está, estoy and estamos be keys as well: Mi hermana ___ trabajando with está / es / están. The wrong person never follows a bare name: Ana estás trabajando is a call with the comma dropped."
    ]
   },
   {
@@ -5211,6 +5576,17 @@
       "wrong": "Haz me un café, Ana.",
       "right": "Hazme un café, Ana.",
       "from_russian": "«Сделай мне» пишется в два слова."
+     },
+     {
+      "tag": "es-mi-llamo",
+      "family": "pronouns",
+      "owner": "es-a0-me-llamo",
+      "slot": "pronoun",
+      "what_ru": "Ставит в конце mi («мой») вместо me.",
+      "what_en": "Joins the possessive mi instead of me.",
+      "wrong": "Hazmi un café, Ana.",
+      "right": "Hazme un café, Ana.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -5237,7 +5613,8 @@
     "es-pronoun-before-command only with haz and pon (Me haz un café, Me pon un café). Me espera, me ayuda, me dice are right requests to usted, and me di is also a right past form (I gave myself). Di, espera, ayuda, llama and escribe carry the two other mistakes of the slot (Espera me, Espera a mí) and the infinitive (Esperarme).",
     "Forms for usted (pase, espere, venga, salga), forms for vos with or without the accent (vení, decime, haceme, poneme, esperame, llamame) and the present as a request are never wrong options.",
     "No negative commands.",
-    "A regular command with no me (espera, pasa, come) has only one safe wrong option, the infinitive: never put the gap on it, show it elsewhere in the sentence. Of 24 exercises about 10 on ven, sal and di alone, about 14 with me joined: hazme, ponme, dime, espérame, ayúdame, llámame, escríbeme."
+    "A regular command with no me (espera, pasa, come) has only one safe wrong option, the infinitive: never put the gap on it, show it elsewhere in the sentence. Of 24 exercises about 7 on ven, sal and di alone, about 17 with me joined: hazme, ponme, dime, espérame, ayúdame, llámame, escríbeme.",
+    "Ven, sal and di are shorter than viene and venir: that is the rule itself, so keep their gaps to about five and test them also in whole sentences with two commands, where the slip is now in one and now in the other: Ven aquí, Ana, y dime tu número, por favor. / Venir aquí, Ana, y dime tu número, por favor. / Ven aquí, Ana, y di me tu número, por favor. In the slot pronoun give most gaps one wrong option of one word, with mi (hazmi, dimi, ayúdami): ___ un café, Ana with Hazme / Hazmi / Haz me."
    ]
   },
   {
@@ -5335,7 +5712,9 @@
     "es-participle-agrees needs a woman or several people as the subject. Do not make the participle agree with the object.",
     "es-haber-omitted and es-ha-for-han need a written subject.",
     "es-regular-participle only as escribido and hacido, rarely veído. Never vido, an old and regional form.",
-    "About two thirds of the exercises with regular participles (trabajado, comido, llegado), where the wrong options are the first four mistakes. No ayer or other finished time in a sentence."
+    "About two thirds of the exercises with regular participles (trabajado, comido, llegado), where the wrong options are the first four mistakes. No ayer or other finished time in a sentence.",
+    "Let ha, he and hemos be keys as well as han: Mi hermana ___ a casa with ha llegado / ha llegada / han llegado. The pairs escrito with han escritos, and ha escrito with han escritos, leave the key in the middle by length: at most four times together. Pair es-haber-omitted also with es-word-inside-perfect or with es-ha-for-han, and set the participle alone in a gap: Mi hermana ha ___ un mensaje with escrito / escrita / escribido.",
+    "es-ha-for-han never after a bare name: Ana has llegado and Ana y Luis habéis llegado are calls with the comma dropped. The subject is yo, mi hermana, mis amigos, nosotros."
    ]
   }
  ]

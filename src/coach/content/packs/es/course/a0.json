@@ -1261,6 +1261,16 @@
       "wrong": "Estes son mis amigos.",
       "right": "Estos son mis amigos.",
       "from_russian": null
+     },
+     {
+      "tag": "es-esta-for-este",
+      "family": "gender",
+      "owner": "es-a0-this",
+      "what_ru": "Ставит esta или estas со словом мужского рода.",
+      "what_en": "Uses esta or estas with a masculine noun.",
+      "wrong": "Esta libro es nuevo.",
+      "right": "Este libro es nuevo.",
+      "from_russian": "Род берут из русского: «книга» женского рода, а libro мужского."
      }
     ],
     "contrast": [
@@ -1287,10 +1297,12 @@
     "Offer esto as wrong only straight before a noun or for a person. In 'X es' or 'X son' about things esto can be right: never a wrong option there.",
     "¿Qué es esto? may be the right sentence with ¿Qué esto? (es-ser-omitted) as a wrong option; never offer ¿Qué es este?, which is right when the kind of thing is already known.",
     "Este es mi hermana (es-este-for-esta) in the slot 'person' and Esto son mis amigos (es-esto-for-person) in the slot 'plural': only in the kinds whose options are whole sentences (pick_sentence, pick_reply), the second also in a contrast exercise.",
-    "Before a masculine singular noun (este libro) the only listed wrong word is esto: prefer feminine and plural nouns, or Este es mi hermano against Esto es mi hermano and Este mi hermano.",
+    "Let este and estos be the key about as often as esta and estas, with the same three words offered: ___ libro es nuevo and ___ casa es nueva, both with Este / Esta / Esto; ___ libros and ___ casas, both with Estos / Estas / Esto. The set Estos / Este / Estes always has the key estos: no more than four exercises.",
     "es-ser-omitted: a whole sentence with a full stop and nothing after the noun.",
     "Never introduce a person in a photo or a drawing: Esto es mi hermana can then be said of the picture.",
-    "Estes only with things (Estes libros) or with men shown by name or by hermanos, amigos: some speakers use estes as a gender-neutral word for people."
+    "Estes only with things (Estes libros) or with men shown by name or by hermanos, amigos: some speakers use estes as a gender-neutral word for people.",
+    "es-esta-for-este: before the noun, best with a noun whose Russian word is feminine (libro «книга», coche «машина», equipo «команда»), or for a man (Esta es mi hermano), the latter beside Esto es mi hermano or Este mi hermano only in the kinds whose options are whole sentences (pick_sentence, pick_reply), or with Esto in a contrast exercise. Never a noun that is right with both articles (guía, capital, policía, cámara).",
+    "Let esto be the key in two or three pick_sentence exercises, so that it is not wrong every time it stands: «Это книга.», said of a thing not yet named: Esto es un libro. / Esta es un libro. / Esto un libro. Only with a plain masculine thing (un libro, un teléfono, un coche) and nothing after the noun. Never este there: it is right too. ¿Qué es esto? has only one wrong option in these notes, so it serves as a remark or as the first of two sentences."
    ]
   },
   {
@@ -1379,6 +1391,26 @@
       "wrong": "Lo siento, un café, por favor.",
       "right": "Perdón, un café, por favor.",
       "from_russian": "«Извините» говорят и когда просят прощения, и когда обращаются к незнакомому."
+     },
+     {
+      "tag": "es-de-nada-for-aqui-tienes",
+      "family": "word-choice",
+      "owner": "es-a0-please-thanks",
+      "what_ru": "Подаёт вещь со словами de nada.",
+      "what_en": "Hands something over with de nada.",
+      "wrong": "Un té, por favor. - De nada. - Gracias.",
+      "right": "Un té, por favor. - Aquí tienes. - Gracias.",
+      "from_russian": "De nada запоминают как «пожалуйста», а этим словом по-русски и подают, и отвечают на «спасибо»."
+     },
+     {
+      "tag": "es-aqui-tienes-for-de-nada",
+      "family": "word-choice",
+      "owner": "es-a0-please-thanks",
+      "what_ru": "Отвечает на «спасибо» словами aquí tienes.",
+      "what_en": "Answers thanks with aquí tienes.",
+      "wrong": "El café es excelente. Muchas gracias. - Aquí tienes.",
+      "right": "El café es excelente. Muchas gracias. - De nada.",
+      "from_russian": "Aquí tienes запоминают как «пожалуйста», а этим словом по-русски отвечают и на «спасибо»."
      }
     ],
     "contrast": [
@@ -1405,12 +1437,13 @@
     ]
    },
    "cautions": [
-    "The two mistakes of the slot 'main' stand together only when each option is the whole exchange: request, handing over, thanks, answer. With one gap each has its own right answer.",
+    "Slot 'main': offer the same three phrases at both moments, each about as often, so that the moment decides. After a request (Un té, por favor.): Aquí tienes. / Por favor. / De nada. After thanks (El café es excelente. Muchas gracias.): De nada. / Por favor. / Aquí tienes. es-por-favor-for-de-nada and es-por-favor-for-aqui-tienes stand together only when each option is the whole exchange: request, handing over, thanks, answer.",
     "As an answer to thanks offer only a flat 'Por favor.': ¡Por favor! and No, por favor are real modest replies.",
     "Slot 'attention': a guest calls a waiter or a shop assistant; it is the first line of the talk and nothing bad has happened, so there is nothing to be sorry for. Never offer Por favor for Perdón: it is right.",
     "In an apology never set perdón, perdona, disculpa and lo siento against each other.",
     "es-gracias-para only before the thing one is thankful for, never before a person. Never write gracias a: it means 'thanks to'.",
-    "Aquí tienes is a fixed phrase here: tener comes in the next theme, so do not test its forms."
+    "Aquí tienes is a fixed phrase here: tener comes in the next theme, so do not test its forms.",
+    "De nada for aquí tienes: only straight after a request with por favor and before any thanks. After Un té, gracias it can be right. Aquí tienes for de nada: only when the thing has been had already (the coffee is drunk, the book is read), never while something may still be handed over. The request is for a thing, never for permission: there Por favor is a right answer."
    ]
   },
   {
@@ -1478,6 +1511,16 @@
       "wrong": "Yo tener un perro.",
       "right": "Yo tengo un perro.",
       "from_russian": null
+     },
+     {
+      "tag": "es-tienes-for-tiene",
+      "family": "agreement",
+      "owner": "es-a0-tener",
+      "what_ru": "Говорит tienes о третьем лице.",
+      "what_en": "Uses tienes for he or she.",
+      "wrong": "Ella tienes un perro.",
+      "right": "Ella tiene un perro.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -1504,7 +1547,9 @@
     "Name the subject in the sentence when the wrong option is another person's form: Tiene un perro alone is right.",
     "With a subject that takes tiene, es-tiene-for-all cannot be used: take tene, tener and A Ana un perro.",
     "A mí un perro is wrong only as a statement of its own: never after a question it could answer in short, and never with food or drink (A mí, un café is a right order).",
-    "Never offer a missing un after tener as wrong. Never offer hay here: it is not known yet (es-a0-hay)."
+    "Never offer a missing un after tener as wrong. Never offer hay here: it is not known yet (es-a0-hay).",
+    "Let tiene be the key against tienes about as often as tienes against tiene: Ella ___ un perro with tiene / tienes / tene; Tú ___ un perro with tienes / tiene / tener. es-tienes-for-tiene only after the pronoun él or ella: after a name it reads as an address with the comma dropped (Ana, tienes un perro). Spread the keys over at least five of the six forms.",
+    "The infinitive only in a statement: ¿Yo tener un perro? is a right question of surprise."
    ]
   },
   {
@@ -1520,14 +1565,14 @@
    "title_en": "Treinta y dos, veintiún euros: numbers up to 100",
    "risk": "medium",
    "rule_card": {
-    "summary": "От 31 до 99 десятки и единицы соединяет y: treinta y dos. Uno перед существительным становится un или una, а существительное стоит во множественном числе. 21 пишут слитно: veintiún euros.",
-    "pattern": "30 treinta · 40 cuarenta · 50 cincuenta · 60 sesenta · 70 setenta · 80 ochenta · 90 noventa",
+    "summary": "От 31 до 99 десятки и единицы соединяет y: treinta y dos. Перед существительным uno становится un или una, а оно стоит во множественном числе. 21 пишут слитно: veintiún euros.",
+    "pattern": "2 dos · 3 tres · 4 cuatro · 5 cinco · 6 seis · 7 siete · 8 ocho · 9 nueve · 30 treinta · 40 cuarenta · 50 cincuenta · 60 sesenta · 70 setenta · 80 ochenta · 90 noventa",
     "examples": [
      "Son *setenta y dos* euros. — Это семьдесят два евро.",
      "Tengo *veintiún euros*. — У меня двадцать один евро.",
-     "El restaurante tiene *cuarenta y una mesas*. — В ресторане сорок один стол."
+     "Tenemos *cuarenta y una mesas*. — У нас сорок один стол."
     ],
-    "trap": "«Тридцать один рубль» — единственное число, и тянет сказать treinta y un euro. По-испански treinta y un euros."
+    "trap": "По-русски «тридцать один рубль», и тянет сказать treinta y un euro. Нужно treinta y un euros."
    },
    "notes": {
     "tests": "Building a number from 31 to 99 with the right ten and y, and the form of uno and of the noun after 21, 31, 41 and so on.",
@@ -1597,7 +1642,9 @@
     "Keep to 21 and 31 to 99. Never offer a one-word spelling (treintaidós, treintidós) or veinte y dos.",
     "Before a feminine noun una is always given right (treinta y una mesas): the wrong options are treinta y una mesa (es-singular-after-one) and treinta una mesas (es-number-without-y), only in the kinds whose options are whole sentences (pick_sentence, pick_reply). Never offer un there, and never uno, which has two faults at once.",
     "es-uno-before-noun only with a noun right after the number: counting and page numbers keep uno.",
-    "No mil, and no feminine nouns that begin with a stressed a (aguas, armas): un is right before them."
+    "No mil, and no feminine nouns that begin with a stressed a (aguas, armas): un is right before them.",
+    "Setenta y dos / setenta dos / sesenta y dos gives the key away without the digits: it is the one that shares its ten with one option and its y with the other. In four to six exercises offer two forms of es-tens-mixed-up instead, all three built alike: (67 €) sesenta y siete / setenta y siete / setenta y seis. Any of the three can be the key: let 67 and 76 be it as often as 77 or 66, so that the digits must be read.",
+    "The learner has the units only from this card. Where the ten or the y is tested, the unit alone never decides: of two options that differ only in the unit (setenta y seis / setenta y siete) keep one."
    ]
   },
   {
@@ -1676,6 +1723,16 @@
       "wrong": "Tengo muy sueño.",
       "right": "Tengo mucho sueño.",
       "from_russian": "«Мне очень холодно», «очень хочу спать»: «очень» переводят как muy."
+     },
+     {
+      "tag": "es-tiene-for-all",
+      "family": "agreement",
+      "owner": "es-a0-tener",
+      "what_ru": "Говорит tiene о любом лице.",
+      "what_en": "Uses tiene for every person.",
+      "wrong": "Mis amigos tiene veinte años.",
+      "right": "Mis amigos tienen veinte años.",
+      "from_russian": "В «Моим друзьям двадцать лет» нет глагола, и ничто не подсказывает, что форма зависит от лица."
      }
     ],
     "contrast": [
@@ -1700,10 +1757,11 @@
    },
    "cautions": [
     "Never offer a missing años as wrong.",
-    "es-singular-after-one only with 21, 31, 41 and so on; with other ages the wrong options are Soy veinte años and Me veinte años.",
+    "es-singular-after-one only with 21, 31, 41 and so on; with other ages the wrong options are Soy veinte años, Me veinte años and, with the subject named, Yo tiene veinte años.",
     "Build es-estar-with-hunger with hambre, sed or sueño only. Never ser or estar with frío, calor or caliente: some of these are right in another sense.",
     "With no degree word a gap takes Estoy and Soy, two forms of es-estar-with-hunger (___ hambre). Me hambre and Me mucho sueño (es-me-for-tengo) stand beside them only in the kinds whose options are whole sentences (pick_sentence, pick_reply).",
-    "Mucho with frío, calor, sueño, miedo; mucha with sed. Do not write a degree with hambre. Do not test mucho against mucha: es-a1-muy-or-mucho."
+    "Mucho with frío, calor, sueño, miedo; mucha with sed. Do not write a degree with hambre. Do not test mucho against mucha: es-a1-muy-or-mucho.",
+    "The form of tener must not be the key just because it is the only one: in about half of the gaps offer tiene as a wrong option too. Mis amigos ___ veinte años with tienen / son / tiene; Yo ___ frío with tengo / me / tiene; in a contrast exercise Mis hijos ___ hambre with tienen / están / tiene. Name the subject, and never one that takes tiene; one of the two wrong options is always a mistake this theme owns."
    ]
   },
   {
@@ -1808,7 +1866,9 @@
     "Write está, están, estás with their accents in wrong options too: a missing accent is never the mistake.",
     "Name the subject when the wrong option is another person's form.",
     "Do not test the missing él or ella (¿Y el teléfono? Está en la mesa).",
-    "es-estar-omitted only in a full statement of its own: never in a reply, after y, or as a caption to a photo (Mis padres en casa is right there)."
+    "es-estar-omitted only in a full statement of its own: never in a reply, after y, or as a caption to a photo (Mis padres en casa is right there).",
+    "Let está be the key of a gap about as often as it is a wrong option: El teléfono ___ en la mesa with está / es / estás; Ella ___ en casa with está / estás / estar. Estás for está only after él, ella or a thing: after a person's name it reads as an address with the comma dropped (Ana, estás en casa). Leave the form of ser out of about a third of the gaps: están / está / estar.",
+    "Mis padres en casa and Mis padres están casa each drop a word: together they leave the key the longest. Set them together in no more than two exercises; otherwise one of them stands beside son, está or estar. The infinitive only in a statement: ¿Yo estar en casa? is a right question of surprise."
    ]
   },
   {
@@ -1899,6 +1959,26 @@
       "wrong": "Hoy estar mal.",
       "right": "Hoy estoy mal.",
       "from_russian": null
+     },
+     {
+      "tag": "es-adj-fem-for-masc",
+      "family": "gender",
+      "owner": "es-a0-adjectives",
+      "what_ru": "Говорит о мужчине в женском роде.",
+      "what_en": "Uses the feminine adjective for a man.",
+      "wrong": "Hoy Luis está cansada.",
+      "right": "Hoy Luis está cansado.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-esta-for-all",
+      "family": "agreement",
+      "owner": "es-a0-estar-place",
+      "what_ru": "Ставит está или другую форму не того лица.",
+      "what_en": "Uses está, or another form of the wrong person.",
+      "wrong": "Hoy mis padres está cansados.",
+      "right": "Hoy mis padres están cansados.",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -1925,7 +2005,9 @@
     "Never offer bueno or malo with estar as wrong. Never offer ¿Cómo eres?: it is a right question about character.",
     "Hoy soy mal, and in a reply Soy bien, gracias (es-ser-for-state), beside Hoy me mal: only in the kinds whose options are whole sentences (pick_sentence, pick_reply), or in a contrast exercise. Never offer the dropped verb with bien or mal: Hoy, mal is a right reply.",
     "es-tener-with-adjective: nothing after the adjective and no part of the body in the sentence (tengo los ojos cansados is right).",
-    "Give a woman's or a man's name when the gender is tested; for yo the sentence must show who speaks."
+    "Give a woman's or a man's name when the gender is tested; for yo the sentence must show who speaks.",
+    "Let the masculine be the key about as often as the feminine: Hoy Luis está cansado beside está cansada and es cansado, Hoy Ana está cansada beside está cansado and es cansada. Begin with hoy or ahora: Luis, está cansada, with its comma, is right about somebody else.",
+    "In about half of the gaps that hold the verb offer a wrong form of estar too: Hoy mis padres ___ cansados with están / son / está; Hoy ella ___ cansada with está / tiene / estás. Name the subject; estás for está only after él or ella, never after a name (Ana, estás cansada). One of the two wrong options is always a mistake this theme owns."
    ]
   },
   {
@@ -2071,7 +2153,9 @@
     "¿Quiénes tus amigos? and ¿De dónde Ana? (es-ser-omitted) beside mistakes of another slot: only in the kinds whose options are whole sentences (pick_sentence, pick_reply). es-question-subject-first goes with quién, quiénes, de quién and de dónde; with dónde and cómo avoid it: some Caribbean speakers say it.",
     "¿Dónde es Ana? asks for de only when the answer names an origin: always show the answer in the slot 'from'.",
     "¿Cómo tus padres? is es-estar-omitted. Never introduce ¿Quién es esto?: no mistake of these notes names it.",
-    "A question without its verb is written without a comma: ¿Quiénes, tus amigos? is right as an echo. Never offer cuál."
+    "A question without its verb is written without a comma: ¿Quiénes, tus amigos? is right as an echo. Never offer cuál.",
+    "¿De quién es…? beside ¿Quién es…? and ¿De quién este…? is always the longest, and ¿De dónde es…? beside ¿Dónde es…? and ¿Desde dónde es…? always the middle one. In about half of the whole-sentence exercises on them take es-question-subject-first, as long as the key, for one of the two: ¿De quién este libro es? beside ¿Quién es este libro?; ¿De dónde Ana es? beside ¿Dónde es Ana? or ¿Desde dónde es Ana?",
+    "Quién is wrong whenever it meets quiénes or de quién. Let it be right in three or four whole-sentence exercises: ¿Quién es tu hermano? / ¿Quién tu hermano es? / ¿Quién tu hermano?"
    ]
   },
   {
@@ -2161,6 +2245,17 @@
       "wrong": "A mí un hermano.",
       "right": "Yo tengo un hermano.",
       "from_russian": "В «у меня брат» нет глагола, а владелец назван словами «у меня», а не «я»."
+     },
+     {
+      "tag": "es-tiene-for-all",
+      "family": "agreement",
+      "owner": "es-a0-tener",
+      "slot": "owner",
+      "what_ru": "Говорит tiene о любом лице.",
+      "what_en": "Uses tiene for every person.",
+      "wrong": "Mis padres tiene un perro.",
+      "right": "Mis padres tienen un perro.",
+      "from_russian": "Русское «есть» не меняется: у меня есть, у них есть."
      }
     ],
     "contrast": [
@@ -2190,7 +2285,9 @@
     "After a wrong el or la the noun stands bare: hay el café de siempre is right.",
     "Never offer está or están against hay: es-a1-hay-or-esta. Never offer hayn or a misspelling (ahí, ay).",
     "Never offer a missing un after hay as wrong: hay café means that there is coffee, and ¿Hay hotel? is said.",
-    "Never offer hay with en mi casa or en mi familia as es-hay-for-tener: En mi familia hay dos médicos is right."
+    "Never offer hay with en mi casa or en mi familia as es-hay-for-tener: En mi familia hay dos médicos is right.",
+    "Let hay be wrong, and a form of tener right, in six to eight exercises: Mis padres ___ un perro with tienen / hay / tiene; in the kinds whose options are whole sentences also Ana tiene un hermano / Ana hay un hermano / A Ana un hermano, so that tiene is the key too. es-tiene-for-all always stands beside es-hay-for-tener, with the subject named and never one that takes tiene.",
+    "es-hay-omitted only in a full statement of its own: never in a reply, after y, or as a caption to a photo (¿Qué hay en la mesa? En la mesa, un libro. is right)."
    ]
   }
  ]

@@ -1178,7 +1178,9 @@
     "zh-shi-omitted only with surname and title after 他 or 她 (他王老师), in a lone sentence, not in a contrast (他王老师，我李老师). Do not offer 我安娜: people introduce themselves so in clipped speech.",
     "zh-xing-as-noun only with 他的, 她的 or 我的 straight before 姓 and the surname straight after it; never with 是 (他的姓是王 is right). 的 comes in the next theme: gloss 他的 as «его» in the explanation.",
     "zh-q-word-first puts only 什么 or 什么名字 before 你. Never offer 叫什么名字你？ or 姓什么你？: speech adds the subject at the end like that.",
-    "zh-xing-first-name only with a name that is plainly no surname (安娜, 马克) or with a full name (我姓王明)."
+    "zh-xing-first-name only with a name that is plainly no surname (安娜, 马克) or with a full name (我姓王明).",
+    "Let 叫 and 姓 each be the key about equally often: about as many exercises on the slot surname (他姓王，叫王明 / 他叫王，叫王明 / 他的姓王，叫王明) as on the slot main (我叫安娜 / 我姓安娜 / 我是叫安娜). In pick_sentence cross the two in one exercise, so that neither word is wrong by itself: 我姓王，叫王明 / 我叫王，叫王明 / 我姓王，姓王明; 他姓王，是王老师 / 他叫王，是王老师 / 他姓王，是老师王. The slot ask has one key by its nature (你叫什么名字): at most five exercises.",
+    "zh-title-first only with the bare surname (老师王, 先生王), closing the sentence. Never with a full name or a first name: 老师王明 and 我是老师安娜 can be said («учитель Ван Мин», «я учительница, Анна»)."
    ]
   },
   {
@@ -1235,6 +1237,17 @@
       "wrong": "这是书的安娜。",
       "right": "这是安娜的书。",
       "from_russian": "Сохраняется порядок слов «книга Анны», а между словами вставляется 的."
+     },
+     {
+      "tag": "zh-hen-last",
+      "family": "word-order",
+      "owner": "zh-a0-hen",
+      "slot": "describe",
+      "what_ru": "Ставит 很 после прилагательного, когда говорит, какая у кого-то вещь.",
+      "what_en": "Puts 很 after the adjective when saying what someone's thing is like.",
+      "wrong": "安娜的手机新很。",
+      "right": "安娜的手机很新。",
+      "from_russian": "Русское «очень» может стоять и после: «Телефон Анны новый, очень»."
      }
     ],
     "contrast": [
@@ -1260,8 +1273,9 @@
     "Offer the missing 的 only after a name or a noun, never after a pronoun or 谁, and only where the thing closes the phrase after 这是, 那是 or a verb (这是安娜书, 我看安娜书). Never before an adjective: 安娜手机很新 is right in speech, «у Анны телефон новый».",
     "The thing after a missing 的 is a one-syllable word (书, 猫, 车, 药). Not 手机 or 电脑, which pass in quick speech; not 茶, which reads as a brand; never a person or a home (安娜老师 is «учительница Анна», 安娜妈妈 and 安娜家 are right).",
     "When the owner is a pronoun or 谁, or the thing has two syllables, the two wrong options are zh-owner-last and zh-de-reversed (这是手机我的, 这是手机的我).",
-    "zh-owner-last and zh-de-reversed only with a person as the owner and a THING owned. With two people they give right sentences of another meaning: 老师的朋友 and 朋友的老师; 这是朋友安娜的 is «это подруги Анны»; 他是老师的谁？ is «кем он приходится учителю?».",
-    "zh-owner-last only after 这是, 那是 or a verb, with no comma (这是书安娜的吗？). Never at the head of a sentence: 书，安娜的很新 is right («что до книг, у Анны новая»)."
+    "zh-owner-last and zh-de-reversed in a gap or a reply only with a person as the owner and a THING owned. With two people they give right sentences of another meaning: 老师的朋友 and 朋友的老师; 这是朋友安娜的 is «это подруги Анны»; 他是老师的谁？ is «кем он приходится учителю?». In pick_sentence the Russian cue fixes who is whose, and there two people are wanted, in three or four exercises: «Это друг учителя.» 这是老师的朋友 / 这是朋友的老师 / 这是朋友老师的. Use two common nouns (老师, 朋友, 医生, 妈妈), no name, and let the explanation say what the reversed one means («это учитель друга»). The learner must read there: either noun could stand first.",
+    "zh-owner-last only after 这是, 那是 or a verb, with no comma (这是书安娜的吗？). Never at the head of a sentence: 书，安娜的很新 is right («что до книг, у Анны новая»).",
+    "zh-hen-last stands alone in its slot: three to five pick_sentence exercises of the card's second pattern, always beside zh-de-reversed: 安娜的手机很新 / 安娜的手机新很 / 手机的安娜很新. There the owner first with 的 is not enough to find the key. Never zh-de-omitted or zh-owner-last in such a sentence. 新 is glossed."
    ]
   },
   {
@@ -1354,6 +1368,16 @@
       "wrong": "你是哪国人吗？",
       "right": "你是哪国人？",
       "from_russian": null
+     },
+     {
+      "tag": "zh-language-for-person",
+      "family": "word-choice",
+      "owner": "zh-a0-country",
+      "what_ru": "Называет язык вместо человека.",
+      "what_en": "Uses the word for the language for the person.",
+      "wrong": "你好！我是俄语。",
+      "right": "你好！我是俄罗斯人。",
+      "from_russian": "«Русский» по-русски — и человек, и язык, поэтому слово для языка ставят и для человека."
      }
     ],
     "contrast": [
@@ -1387,7 +1411,9 @@
     "Not in a match or a tournament: a player may say 我是俄罗斯 of the team, and 你的俄罗斯人很好 may be about a teammate.",
     "哪儿 is taught later (zh-a0-zai) and names of countries stand outside the first word lists: gloss them.",
     "The reason «русский is both the person and the language» is true of 俄罗斯人 and 俄语 only: Russian has «китаец» and «китайский», «англичанин» and «английский». Build zh-person-for-language on 俄语 and zh-person-from-language mostly on 俄罗斯人. If another country is used, the explanation gives no reason from Russian.",
-    "zh-ren-omitted not as a reply to a question about the country, where the bare name is clipped speech: use an introduction or a statement about someone else."
+    "zh-ren-omitted not as a reply to a question about the country, where the bare name is clipped speech: use an introduction or a statement about someone else.",
+    "Deal the same three words in both slots, each of the first two the key about as often as the other: 我是___ with 俄罗斯人 / 俄语 / 俄罗斯, and 安娜的___很好 or 王老师的___很好 with 俄语 / 俄罗斯人 / 俄罗斯. About five exercises each way. zh-language-for-person only with 俄语, in an introduction or a statement about where someone is from. Never in a scene of study, teaching, translating or work, nor after a question about a subject or a language: 我是俄语 is clipped speech there («у меня русский», of a course or a department).",
+    "The question 你是哪国人 has one key every time (the rule itself): at most four exercises on the slot question. Vary who is asked about (他, 她, 你朋友)."
    ]
   },
   {
@@ -1468,6 +1494,27 @@
       "wrong": "我们是都学生。",
       "right": "我们都是学生。",
       "from_russian": "В «Мы все студенты» слово «все» стоит прямо перед «студенты»."
+     },
+     {
+      "tag": "zh-hen-last",
+      "family": "word-order",
+      "owner": "zh-a0-hen",
+      "what_ru": "Ставит 也 верно, а 很 — после прилагательного.",
+      "what_en": "Places 也 rightly but puts 很 after the adjective.",
+      "wrong": "安娜很忙，我也忙很。",
+      "right": "安娜很忙，我也很忙。",
+      "from_russian": "Русское «очень» может стоять и после: «Я тоже занят очень»."
+     },
+     {
+      "tag": "zh-bu-after-verb",
+      "family": "word-order",
+      "owner": "zh-a0-bu",
+      "slot": "all",
+      "what_ru": "Ставит 都 верно, а 不 — после глагола.",
+      "what_en": "Places 都 rightly but puts 不 after the verb.",
+      "wrong": "我们都喝不咖啡。",
+      "right": "我们都不喝咖啡。",
+      "from_russian": "Русское «не» может стоять и после глагола: «Мы все пьём не кофе»."
      }
     ],
     "contrast": [],
@@ -1486,7 +1533,8 @@
     "Move only 也 or 都. When 是 moves too, a right sentence may come out: 也是我学生, 都是我们学校.",
     "Give 也 a reason in the sentence: 安娜是学生，我也是学生。 都 needs at least two people or things before it.",
     "No question word in a sentence with 都: 都谁 and 谁都 are both right.",
-    "也 at the very end only where the sentence before it shows the meaning «тоже»: a final 也 alone can be a playful old-style ending."
+    "也 at the very end only where the sentence before it shows the meaning «тоже»: a final 也 alone can be a playful old-style ending.",
+    "The place of 也 and 都 is the rule itself, but it must not be the only thing to look at. In about ten exercises one wrong option has 也 or 都 in its right place: 我也很忙 / 我也忙很 / 我很也忙 (or 也我很忙), and 我们都不喝咖啡 / 我们都喝不咖啡 / 都我们不喝咖啡 (or 我们不喝都咖啡). The other wrong option always misplaces 也 or 都. zh-bu-after-verb only with a verb that has an object after it (喝, 认识, 看)."
    ]
   },
   {
@@ -1544,6 +1592,27 @@
       "wrong": "我很好，呢你？",
       "right": "我很好，你呢？",
       "from_russian": "Русское «а» стоит перед «ты», и 呢 ставят на его место."
+     },
+     {
+      "tag": "zh-ma-after-ne",
+      "family": "particles",
+      "owner": "zh-a0-ne",
+      "what_ru": "Добавляет 吗 после 呢.",
+      "what_en": "Adds 吗 after 呢.",
+      "wrong": "我很好，你呢吗？",
+      "right": "我很好，你呢？",
+      "from_russian": null
+     },
+     {
+      "tag": "zh-hen-last",
+      "family": "word-order",
+      "owner": "zh-a0-hen",
+      "slot": "statement",
+      "what_ru": "Ставит 很 после прилагательного в первой половине, перед «а ты?».",
+      "what_en": "Puts 很 after the adjective in the first half, before the question back.",
+      "wrong": "我忙很，你呢？",
+      "right": "我很忙，你呢？",
+      "from_russian": "Русское «очень» может стоять и после: «Я занят очень, а ты?»"
      }
     ],
     "contrast": [
@@ -1570,7 +1639,8 @@
     "我的手机呢？ may be the right answer once or twice, no more; then offer no 吗 there (我的手机吗？ is «мой телефон?»).",
     "和 is taught later (zh-a1-he): gloss it in the explanation.",
     "zh-he-for-a only after what someone is or how someone is (很好, 很忙, 是学生, 是俄罗斯人). Never after an action two people can do together: 我喝茶，和你 can be «с тобой». After a verb the wrong options are zh-ma-for-ne and zh-ne-first, with a pronoun.",
-    "Vary the first half (是, adjectives, 不, 也, countries, names) and the one asked about: at most four exercises on 我很好，你呢？"
+    "Vary the first half (是, adjectives, 不, 也, countries, names) and the one asked about: at most four exercises on 我很好，你呢？",
+    "The key ends in 呢 by the rule itself; what can be varied is what stands beside it. zh-ma-after-ne is wrong after a pronoun, a name and a noun alike (你呢吗, 安娜呢吗, 你的朋友呢吗): it gives a second safe set with a name and after an action (我喝茶，安娜呢 / 安娜呢吗 / 呢安娜). zh-hen-last is alone in its slot: three or four pick_sentence exercises whose options are whole sentences (我很忙，你呢？ / 我忙很，你呢？ / 我很忙，呢你？), always beside a mistake with 呢, 吗 or 和."
    ]
   },
   {
@@ -1689,7 +1759,9 @@
     "zh-bushi-for-bu only in a plain answer to a 吗 question (你有电脑吗？): 不是有 is right when it corrects someone, and 我不是有电脑吗？ is a right question.",
     "zh-you-omitted only in a lone sentence, not in a contrast or a list, and with nothing after the thing: 他猫 and 我手机 are heard for «его кошка», «мой телефон» inside a longer sentence. zh-zai-owner only with a person right after 在, never with 家, 这儿 or 那儿.",
     "Do not count the things: numbers and 个 come in the next two themes.",
-    "zh-bu-you only in a statement: never 有不有 in a question."
+    "zh-bu-you only in a statement: never 有不有 in a question.",
+    "The key must not be the middle one by length every time. In a third of the main exercises or more, zh-zai-owner stands with zh-de-owner (他有猫 / 在他有猫 / 他的有猫); zh-you-omitted in five at most. In pick_sentence and pick_reply cross the slots on a negative: 他没有电脑 / 他不有电脑 / 他的没有电脑 (or 在他没有电脑). 有 with a plain 我 or 他, and 没有 in the slot no, are the rule itself.",
+    "zh-de-owner only with what a thing cannot have or hold (猫, 朋友, 电脑), and with no thing named before it: 他的 alone also means «его (телефон, чашка)», so 你的有微信吗？ or 我的有茶 is right of a phone or a cup."
    ]
   },
   {
@@ -1706,7 +1778,7 @@
    "risk": "medium",
    "rule_card": {
     "summary": "Числа складываются просто: 十五 (десять-пять) — 15, 二十 (два-десять) — 20, 二十五 (два-десять-пять) — 25. Возраст: кто + число + 岁 (suì, «лет»), без глагола.",
-    "pattern": "кто + число + 岁",
+    "pattern": "一 yī 1 · 二 èr 2 · 三 sān 3 · 四 sì 4 · 五 wǔ 5 · 六 liù 6 · 七 qī 7 · 八 bā 8 · 九 jiǔ 9 · 十 shí 10",
     "examples": [
      "我*二十五岁*。 Wǒ *èrshíwǔ suì*. — Мне двадцать пять лет.",
      "我妈妈*四十八岁*。 Wǒ māma *sìshíbā suì*. — Моей маме сорок восемь лет.",
@@ -1732,7 +1804,6 @@
       "tag": "zh-nian-for-sui",
       "family": "word-choice",
       "owner": "zh-a0-numbers-age",
-      "slot": "figure",
       "what_ru": "Ставит 年 (год) вместо 岁.",
       "what_en": "Uses 年 (a calendar year) instead of 岁.",
       "wrong": "我二十五年。",
@@ -1754,7 +1825,6 @@
       "tag": "zh-teens-for-tens",
       "family": "word-choice",
       "owner": "zh-a0-numbers-age",
-      "slot": "figure",
       "what_ru": "Путает «десять и цифра» с «цифра и десять»: 十五 и 五十.",
       "what_en": "Mixes up ten plus a digit with a digit of tens: 十五 and 五十.",
       "wrong": "我妈妈四十岁，我五十岁。",
@@ -1805,7 +1875,7 @@
    },
    "cautions": [
     "Offer 有 as wrong only for the speaker's own exact age: in a guess about someone else it is right.",
-    "The main slot (zh-you-for-age, zh-shi-dropped) is the speaker's own age, from 21 to 99, no round ten. The figure slot (zh-nian-for-sui, zh-teens-for-tens) is anyone's age from 12 to 19 or a round ten. zh-shi-dropped and zh-teens-for-tens never stand in one exercise.",
+    "Which age suits which mistake: zh-you-for-age, the speaker's own exact age, no round ten; zh-shi-dropped, 21 to 99, no round ten; zh-teens-for-tens, 12 to 19 or a round ten; zh-nian-for-sui, any age. zh-shi-dropped and zh-teens-for-tens never stand in one exercise. Safe sets: 二十五岁 / 有二十五岁 / 二十五年; 二十五岁 / 二五岁 / 二十五年; 十六岁 / 有十六岁 / 六十岁; 十六岁 / 十六年 / 六十岁. The set 二十五岁 / 有二十五岁 / 二五岁, where the key is the middle one by length, at most three times. With 十六 and 六十 let each be the key about as often as the other.",
     "Never drop 十 between two digits that follow each other (23, 34, 45, 56, 67, 78, 89): 三四岁 and 四五岁 are right and mean «года три-четыре», «лет четырёх-пяти». Use 25, 27, 36, 41, 48, 52.",
     "For the number mistakes the figure must stand in the sentence or in the Russian, or the sense must settle it (the mother is forty).",
     "Do not build the dropped 十 on 38: 三八 is a rude word. Avoid the age of two (两岁 comes later). Never offer 没 or 没有 before an age."
@@ -1890,6 +1960,17 @@
       "wrong": "他二十年。",
       "right": "他二十岁。",
       "from_russian": "По-русски «лет» говорят и о возрасте, и о годах вообще."
+     },
+     {
+      "tag": "zh-teens-for-tens",
+      "family": "word-choice",
+      "owner": "zh-a0-numbers-age",
+      "slot": "number",
+      "what_ru": "Говорит 五十个, когда вещей пятнадцать: путает «десять и цифра» с «цифра и десять».",
+      "what_en": "Says 五十个 of fifteen things: mixes up ten plus a digit with a digit of tens.",
+      "wrong": "我们有五十个苹果。",
+      "right": "我们有十五个苹果。",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -1915,7 +1996,8 @@
     "Do not use the number two (it is 两, taught later), nor nouns that want another measure word (书, 茶, 猫, 衣服, 手机).",
     "个 in the reading is ge with no mark, and 一 before it is yí: yí ge.",
     "The age slot is a side point: three or four exercises of a theme's 24.",
-    "们 after a number only on people (朋友, 学生, 老师), not on things."
+    "们 after a number only on people (朋友, 学生, 老师), not on things.",
+    "The key must not be the middle one by length every time: zh-men-after-number with zh-de-after-measure (五个朋友 / 五个朋友们 / 五个的朋友) about as often as zh-measure-omitted with either. zh-teens-for-tens is alone in its slot: four or five pick_sentence exercises, where the Russian cue gives the number, beside zh-men-after-number or zh-de-after-measure: «У нас пятнадцать яблок.» 我们有十五个苹果 / 我们有五十个苹果 / 我们有十五个的苹果. Let 十五 and 五十 each be the key; 13 to 19 and 30 to 90 only, never 12 and 20."
    ]
   },
   {
@@ -2020,6 +2102,17 @@
       "wrong": "你在哪儿吗？",
       "right": "你在哪儿？",
       "from_russian": null
+     },
+     {
+      "tag": "zh-zai-for-shi",
+      "family": "word-choice",
+      "owner": "zh-a0-shi",
+      "slot": "who",
+      "what_ru": "Ставит 在 вместо 是 там, где говорит, кто это, а не где.",
+      "what_en": "Uses 在 instead of 是 where the sentence says who someone is, not where.",
+      "wrong": "安娜在医生，她在医院。",
+      "right": "安娜是医生，她在医院。",
+      "from_russian": null
      }
     ],
     "contrast": [
@@ -2045,7 +2138,8 @@
     "Offer 是 alone, never 是在, and never in the question: 你是哪儿？ is right on the phone («кто это, откуда?»). 我是北京 may answer «из какого ты города?»: offer 是 only where the sentence or the Russian says where the person is now.",
     "Put a place after 没有, one that nobody can own (这儿, 那儿, 北京): 她没有家, 她没有学校 are right sentences, and a bare 她没有 may pass in the south as a short answer.",
     "zh-bu-after-verb only in a statement with the place after it.",
-    "zh-q-word-first moves 哪儿 alone. Never offer 在哪儿你？ or 在哪儿安娜？: with a pause they are right («где ты, Анна?»)."
+    "zh-q-word-first moves 哪儿 alone. Never offer 在哪儿你？ or 在哪儿安娜？: with a pause they are right («где ты, Анна?»).",
+    "在 is the key of the slot main by the rule itself, so 是 must be needed somewhere: three or four pick_sentence exercises say who a person is and where: 安娜是医生，她在医院 / 安娜是医生，她是医院 / 安娜在医生，她在医院. zh-zai-for-shi stands only there, before a profession, always beside zh-shi-for-zai."
    ]
   },
   {
@@ -2149,11 +2243,12 @@
    },
    "cautions": [
     "Build the missing 上 or 里 only on objects: 桌子, 椅子, 杯子 first, 电脑 and 车 for a thing that is in them, not a person. Never on 房间, 家, 学校 or 医院: they are right without it.",
-    "Build the wrong order on the bare 上 with 桌子 or 椅子, and on the bare 里 with 车 or 杯子. Never on 车 with 上 (安娜在上车 is «Анна садится в машину»), never on 房间, and never with 上面, 下面, 里面 or 旁边 before the noun (the table below, the inner room, the school next door).",
+    "Build the wrong order on the bare 上 with 桌子 or 椅子, and on the bare 里 with 车 or 杯子. With 上 only a lifeless thing is on the table (手机, 书, 杯子): of a person or an animal 猫在上桌子 is right («кошка лезет на стол»). Never on 车 with 上 (安娜在上车 is «Анна садится в машину»), never on 房间, and never with 上面, 下面, 里面 or 旁边 before the noun (the table below, the inner room, the school next door).",
     "zh-li-after-city only as the bare 里 right after the name itself: 北京城里 is right, and 中国里面 is heard. Never offer a missing 在 with an object: it is clipped speech.",
     "After a noun 上 and 里 are read shang and li; before it, in the wrong option, shàng and lǐ. With 旁边 the thing that is the landmark stands first: let the Russian show which it is.",
     "With 旁边 the wrong options of a gap are 是 and the bare noun, so the landmark is an object (猫在椅子旁边). 医院在学校 is a right sentence of another meaning: 旁边 with a school or a hospital, and 里 with 房间, go only into whole-sentence exercises.",
-    "zh-shi-for-zai keeps the thing first (手机是桌子上). 下面 is not on the card: at most two exercises, glossed."
+    "zh-shi-for-zai keeps the thing first (手机是桌子上). 下面 is not on the card: at most two exercises, glossed.",
+    "上 or 里 at the end is the key in the slot main and 里 is wrong in the slot city: give the city six to eight exercises, so that the learner has to see what noun it is. A gap there is a contrast exercise that takes 是 from the slot main: 安娜___ with 在北京 / 在北京里 / 是北京, where the sentence shows that she is there now. The other city exercises are whole sentences: 安娜在北京 / 安娜在北京里 / 在北京安娜 (or 安娜是北京)."
    ]
   }
  ]
