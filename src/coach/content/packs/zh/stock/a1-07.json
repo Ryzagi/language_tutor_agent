@@ -1,0 +1,4538 @@
+{
+ "exercises": [
+  {
+   "theme": "zh-a1-money",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "您好！这件衣服___？",
+   "reading": "Nín hǎo! Zhè jiàn yīfu ___?",
+   "full": "您好！这件衣服多少钱？",
+   "full_reading": "Nín hǎo! Zhè jiàn yīfu duōshao qián?",
+   "options": [
+    {
+     "text": "几钱",
+     "reading": "jǐ qián",
+     "right": false,
+     "tag": "zh-ji-qian",
+     "ru": "几 прямо перед 钱 не ставят. О цене спрашивают 多少钱.",
+     "en": "几 does not stand right before 钱. For a price it is 多少钱."
+    },
+    {
+     "text": "多少钱",
+     "reading": "duōshao qián",
+     "right": true,
+     "tag": null,
+     "ru": "Цену спрашивают словами 多少钱, они стоят сразу после вещи.",
+     "en": "You ask a price with 多少钱, right after the thing."
+    },
+    {
+     "text": "多少钱吗",
+     "reading": "duōshao qián ma",
+     "right": false,
+     "tag": "zh-ma-with-q-word",
+     "ru": "多少 уже делает фразу вопросом, 吗 здесь лишнее.",
+     "en": "多少 already makes this a question, so 吗 is not needed here."
+    }
+   ],
+   "translation_ru": "Здравствуйте! Сколько стоит эта вещь?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "A: 这杯咖啡多少钱？ B: ___。",
+   "reading": "A: Zhè bēi kāfēi duōshao qián? B: ___.",
+   "full": "A: 这杯咖啡多少钱？ B: 十五块。",
+   "full_reading": "A: Zhè bēi kāfēi duōshao qián? B: Shíwǔ kuài.",
+   "options": [
+    {
+     "text": "十五个块",
+     "reading": "Shíwǔ ge kuài",
+     "right": false,
+     "tag": "zh-money-ge-kuai",
+     "ru": "块 само стоит после числа, и 个 между ними лишнее.",
+     "en": "块 itself stands after the number, so 个 between them is not needed."
+    },
+    {
+     "text": "十五钱",
+     "reading": "Shíwǔ qián",
+     "right": false,
+     "tag": "zh-number-qian",
+     "ru": "Пропало 块: 十五块 или 十五块钱.",
+     "en": "块 is missing: 十五块 or 十五块钱."
+    },
+    {
+     "text": "十五块",
+     "reading": "Shíwǔ kuài",
+     "right": true,
+     "tag": null,
+     "ru": "Число и сразу 块: 十五块. Слово 钱 можно не говорить.",
+     "en": "The number and then 块: 十五块. You may leave 钱 out."
+    }
+   ],
+   "translation_ru": "— Сколько стоит этот кофе? — Пятнадцать юаней.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "A: 你们公司的咖啡贵吗？ B: 不贵，一杯___。",
+   "reading": "A: Nǐmen gōngsī de kāfēi guì ma? B: Bú guì, yì bēi ___.",
+   "full": "A: 你们公司的咖啡贵吗？ B: 不贵，一杯八块钱。",
+   "full_reading": "A: Nǐmen gōngsī de kāfēi guì ma? B: Bú guì, yì bēi bā kuài qián.",
+   "options": [
+    {
+     "text": "八块钱",
+     "reading": "bā kuài qián",
+     "right": true,
+     "tag": null,
+     "ru": "Чашка, 一杯, и её цена: 八块钱.",
+     "en": "A cup, 一杯, and its price: 八块钱."
+    },
+    {
+     "text": "八钱",
+     "reading": "bā qián",
+     "right": false,
+     "tag": "zh-number-qian",
+     "ru": "Одного 钱 мало: сначала 块, потом, если хочешь, 钱.",
+     "en": "钱 alone is not enough: first 块, then 钱 if you like."
+    },
+    {
+     "text": "八个块钱",
+     "reading": "bā ge kuài qián",
+     "right": false,
+     "tag": "zh-money-ge-kuai",
+     "ru": "Восемь вещей — 八个, но восемь юаней — 八块.",
+     "en": "Eight things are 八个, but eight yuan are 八块."
+    }
+   ],
+   "translation_ru": "— Кофе в вашей компании дорогой? — Недорогой, чашка — восемь юаней.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "pick_sentence",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Как сказать: «Я в магазине. Хлеб здесь стоит 6,50»?",
+   "full": "我在商店。这儿的面包六块五。",
+   "full_reading": "Wǒ zài shāngdiàn. Zhèr de miànbāo liù kuài wǔ.",
+   "options": [
+    {
+     "text": "我在商店。这儿的面包六个块五。",
+     "reading": "Wǒ zài shāngdiàn. Zhèr de miànbāo liù ge kuài wǔ.",
+     "right": false,
+     "tag": "zh-money-ge-kuai",
+     "ru": "六个 — это про предметы. О юанях — 六块.",
+     "en": "六个 is for things. For yuan it is 六块."
+    },
+    {
+     "text": "我在商店。这儿的面包六块五十。",
+     "reading": "Wǒ zài shāngdiàn. Zhèr de miànbāo liù kuài wǔshí.",
+     "right": false,
+     "tag": "zh-kuai-wushi",
+     "ru": "В 六块五十 лишнее 十: 6,50 — это 六块五.",
+     "en": "There is a needless 十 in 六块五十: 6.50 is 六块五."
+    },
+    {
+     "text": "我在商店。这儿的面包六块五。",
+     "reading": "Wǒ zài shāngdiàn. Zhèr de miànbāo liù kuài wǔ.",
+     "right": true,
+     "tag": null,
+     "ru": "这儿的面包 и цена: 六块五.",
+     "en": "这儿的面包 and the price: 六块五."
+    }
+   ],
+   "translation_ru": "Я в магазине. Хлеб здесь стоит 6,50.",
+   "gloss": "面包 miànbāo — хлеб"
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "pick_reply",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "您好！您要买比赛票吗？",
+   "reading": "Nín hǎo! Nín yào mǎi bǐsài piào ma?",
+   "full": "要。两张票多少钱？",
+   "full_reading": "Yào. Liǎng zhāng piào duōshao qián?",
+   "options": [
+    {
+     "text": "要。二张票多少钱？",
+     "reading": "Yào. Èr zhāng piào duōshao qián?",
+     "right": false,
+     "tag": "zh-er-before-measure",
+     "ru": "Билеты считают словом 张, и «два» перед ним — 两张.",
+     "en": "Tickets are counted with 张, and \"two\" before it is 两张."
+    },
+    {
+     "text": "要。两张票多少钱？",
+     "reading": "Yào. Liǎng zhāng piào duōshao qián?",
+     "right": true,
+     "tag": null,
+     "ru": "Билетов два: 两张票. Дальше обычный вопрос о цене.",
+     "en": "There are two tickets: 两张票. Then comes the usual question about the price."
+    },
+    {
+     "text": "要。两张票几钱？",
+     "reading": "Yào. Liǎng zhāng piào jǐ qián?",
+     "right": false,
+     "tag": "zh-ji-qian",
+     "ru": "两张票 сказано верно. Ошибка в 几钱: о цене говорят 多少钱.",
+     "en": "两张票 is right. The mistake is 几钱: for a price you say 多少钱."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Вы хотите купить билеты на матч? — Да. Сколько стоят два билета?",
+   "gloss": "比赛 bǐsài — матч, соревнование"
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "这个手机太贵了，___！",
+   "reading": "Zhège shǒujī tài guì le, ___!",
+   "full": "这个手机太贵了，九千块！",
+   "full_reading": "Zhège shǒujī tài guì le, jiǔqiān kuài!",
+   "options": [
+    {
+     "text": "九千块",
+     "reading": "jiǔqiān kuài",
+     "right": true,
+     "tag": null,
+     "ru": "И с большим числом так же: 九千 и 块.",
+     "en": "It is the same with a big number: 九千 and 块."
+    },
+    {
+     "text": "九千个块",
+     "reading": "jiǔqiān ge kuài",
+     "right": false,
+     "tag": "zh-money-ge-kuai",
+     "ru": "Число большое, но правило то же: 九千块, без 个.",
+     "en": "The number is big, but the rule is the same: 九千块, with no 个."
+    },
+    {
+     "text": "九千钱",
+     "reading": "jiǔqiān qián",
+     "right": false,
+     "tag": "zh-number-qian",
+     "ru": "Не сказано, чего девять тысяч. Нужно 块.",
+     "en": "It does not say nine thousand of what. You need 块."
+    }
+   ],
+   "translation_ru": "Этот телефон слишком дорогой, девять тысяч юаней!",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 牛奶多少钱？ B: 一杯___ (5.50)。",
+   "reading": "A: Niúnǎi duōshao qián? B: Yì bēi ___ (5.50).",
+   "full": "A: 牛奶多少钱？ B: 一杯五块五 (5.50)。",
+   "full_reading": "A: Niúnǎi duōshao qián? B: Yì bēi wǔ kuài wǔ (5.50).",
+   "options": [
+    {
+     "text": "五块五",
+     "reading": "wǔ kuài wǔ",
+     "right": true,
+     "tag": null,
+     "ru": "Первое 五 — юани, второе — монеты, а 块 стоит между ними.",
+     "en": "The first 五 is the yuan, the second is the coins, and 块 stands between them."
+    },
+    {
+     "text": "五个块五",
+     "reading": "wǔ ge kuài wǔ",
+     "right": false,
+     "tag": "zh-money-ge-kuai",
+     "ru": "Пять юаней — 五块. Без 个 цена звучит верно.",
+     "en": "Five yuan are 五块. Without 个 the price is right."
+    },
+    {
+     "text": "五块五十",
+     "reading": "wǔ kuài wǔshí",
+     "right": false,
+     "tag": "zh-kuai-wushi",
+     "ru": "Монеты здесь — одна цифра: не 五十, а 五.",
+     "en": "The coins are one figure here: not 五十 but 五."
+    }
+   ],
+   "translation_ru": "— Сколько стоит молоко? — Стакан — 5,50.",
+   "gloss": "牛奶 niúnǎi — молоко"
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "你看，这是我的新电脑！",
+   "reading": "Nǐ kàn, zhè shì wǒ de xīn diànnǎo!",
+   "full": "很漂亮！多少钱？",
+   "full_reading": "Hěn piàoliang! Duōshao qián?",
+   "options": [
+    {
+     "text": "很漂亮！多少钱吗？",
+     "reading": "Hěn piàoliang! Duōshao qián ma?",
+     "right": false,
+     "tag": "zh-ma-with-q-word",
+     "ru": "Вопрос уже есть в слове 多少. Убери 吗, и будет верно.",
+     "en": "The question is already in 多少. Take 吗 away and it is right."
+    },
+    {
+     "text": "很漂亮！几钱？",
+     "reading": "Hěn piàoliang! Jǐ qián?",
+     "right": false,
+     "tag": "zh-ji-qian",
+     "ru": "Русское «сколько» здесь передают не 几, а 多少: 多少钱.",
+     "en": "The Russian \"how much\" is not 几 here but 多少: 多少钱."
+    },
+    {
+     "text": "很漂亮！多少钱？",
+     "reading": "Hěn piàoliang! Duōshao qián?",
+     "right": true,
+     "tag": null,
+     "ru": "О какой вещи речь, уже ясно, и хватает одного 多少钱.",
+     "en": "It is clear which thing you mean, so 多少钱 alone is enough."
+    }
+   ],
+   "translation_ru": "— Смотри, это мой новый компьютер! — Очень красивый! Сколько стоит?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "这本书不贵，___。",
+   "reading": "Zhè běn shū bú guì, ___.",
+   "full": "这本书不贵，二十块钱。",
+   "full_reading": "Zhè běn shū bú guì, èrshí kuài qián.",
+   "options": [
+    {
+     "text": "二十个块钱",
+     "reading": "èrshí ge kuài qián",
+     "right": false,
+     "tag": "zh-money-ge-kuai",
+     "ru": "Книги считают со счётным словом, а юаням 个 не нужно: 二十块.",
+     "en": "Yuan do not need 个 after the number: 二十块."
+    },
+    {
+     "text": "二十块钱",
+     "reading": "èrshí kuài qián",
+     "right": true,
+     "tag": null,
+     "ru": "Полный ответ о цене: число, 块 и 钱.",
+     "en": "The full answer about a price: the number, 块 and 钱."
+    },
+    {
+     "text": "二十钱",
+     "reading": "èrshí qián",
+     "right": false,
+     "tag": "zh-number-qian",
+     "ru": "钱 — это «деньги». «Юань» — 块, его и не хватает после 二十.",
+     "en": "钱 is \"money\". The yuan is 块, and it is missing after 二十."
+    }
+   ],
+   "translation_ru": "Эта книга недорогая, двадцать юаней.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "今天苹果很便宜，一斤___ (3.50)。",
+   "reading": "Jīntiān píngguǒ hěn piányi, yì jīn ___ (3.50).",
+   "full": "今天苹果很便宜，一斤三块五 (3.50)。",
+   "full_reading": "Jīntiān píngguǒ hěn piányi, yì jīn sān kuài wǔ (3.50).",
+   "options": [
+    {
+     "text": "三块五十",
+     "reading": "sān kuài wǔshí",
+     "right": false,
+     "tag": "zh-kuai-wushi",
+     "ru": "«Три пятьдесят» — это по-русски. После 块 говорят только 五.",
+     "en": "\"Three fifty\" is the Russian way. After 块 you say only 五."
+    },
+    {
+     "text": "三块五",
+     "reading": "sān kuài wǔ",
+     "right": true,
+     "tag": null,
+     "ru": "3,50 — это 三块 и одна цифра 五.",
+     "en": "3.50 is 三块 and one figure, 五."
+    },
+    {
+     "text": "三个块五",
+     "reading": "sān ge kuài wǔ",
+     "right": false,
+     "tag": "zh-money-ge-kuai",
+     "ru": "Монеты названы верно, но между 三 и 块 попало лишнее 个.",
+     "en": "The coins are right, but a needless 个 has got in between 三 and 块."
+    }
+   ],
+   "translation_ru": "Сегодня яблоки дешёвые, полкило — 3,50.",
+   "gloss": "斤 jīn — полкило"
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "A: 晚上我们看比赛，我想买可乐。贵吗？ B: 不贵，___ (3.50)。",
+   "reading": "A: Wǎnshang wǒmen kàn bǐsài, wǒ xiǎng mǎi kělè. Guì ma? B: Bú guì, ___ (3.50).",
+   "full": "A: 晚上我们看比赛，我想买可乐。贵吗？ B: 不贵，三块五 (3.50)。",
+   "full_reading": "A: Wǎnshang wǒmen kàn bǐsài, wǒ xiǎng mǎi kělè. Guì ma? B: Bú guì, sān kuài wǔ (3.50).",
+   "options": [
+    {
+     "text": "三个块五",
+     "reading": "sān ge kuài wǔ",
+     "right": false,
+     "tag": "zh-money-ge-kuai",
+     "ru": "Три вещи — 三个, а три юаня — 三块.",
+     "en": "Three things are 三个, but three yuan are 三块."
+    },
+    {
+     "text": "三块五十",
+     "reading": "sān kuài wǔshí",
+     "right": false,
+     "tag": "zh-kuai-wushi",
+     "ru": "Хочется прочитать 50 полностью, но в цене говорят 五.",
+     "en": "You want to read the full 50, but in a price you say 五."
+    },
+    {
+     "text": "三块五",
+     "reading": "sān kuài wǔ",
+     "right": true,
+     "tag": null,
+     "ru": "Цену 3,50 читают коротко: 三块五.",
+     "en": "You read the price 3.50 the short way: 三块五."
+    }
+   ],
+   "translation_ru": "— Вечером мы смотрим матч, я хочу купить колу. Дорого? — Недорого, 3,50.",
+   "gloss": "可乐 kělè — кола"
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "这本书很好，那本书也很好！___？",
+   "reading": "Zhè běn shū hěn hǎo, nà běn shū yě hěn hǎo! ___?",
+   "full": "这本书很好，那本书也很好！两本书多少钱？",
+   "full_reading": "Zhè běn shū hěn hǎo, nà běn shū yě hěn hǎo! Liǎng běn shū duōshao qián?",
+   "options": [
+    {
+     "text": "两本书多少钱",
+     "reading": "Liǎng běn shū duōshao qián",
+     "right": true,
+     "tag": null,
+     "ru": "Что покупаешь, 两本书, потом вопрос о цене, 多少钱.",
+     "en": "What you are buying, 两本书, then the question about the price, 多少钱."
+    },
+    {
+     "text": "两本书几钱",
+     "reading": "Liǎng běn shū jǐ qián",
+     "right": false,
+     "tag": "zh-ji-qian",
+     "ru": "两本 на месте, а вот 几 здесь не подходит: 多少钱.",
+     "en": "两本 is fine, but 几 does not fit here: 多少钱."
+    },
+    {
+     "text": "二本书多少钱",
+     "reading": "Èr běn shū duōshao qián",
+     "right": false,
+     "tag": "zh-er-before-measure",
+     "ru": "Книги считают: одна, две. Для «две» перед 本 нужно 两.",
+     "en": "You are counting books, so \"two\" before 本 has to be 两."
+    }
+   ],
+   "translation_ru": "Эта книга хорошая, и та тоже хорошая! Сколько стоят две книги?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "A: 电影票贵吗？ B: 不贵，一张___。",
+   "reading": "A: Diànyǐng piào guì ma? B: Bú guì, yì zhāng ___.",
+   "full": "A: 电影票贵吗？ B: 不贵，一张四十块。",
+   "full_reading": "A: Diànyǐng piào guì ma? B: Bú guì, yì zhāng sìshí kuài.",
+   "options": [
+    {
+     "text": "四十个块",
+     "reading": "sìshí ge kuài",
+     "right": false,
+     "tag": "zh-money-ge-kuai",
+     "ru": "Счётное слово 张 относится к билету, а перед 块 никакое 个 не ставят.",
+     "en": "The word 张 goes with the ticket, and no 个 stands before 块."
+    },
+    {
+     "text": "四十钱",
+     "reading": "sìshí qián",
+     "right": false,
+     "tag": "zh-number-qian",
+     "ru": "Цену за билет называют в 块: 四十块.",
+     "en": "The price of a ticket is given in 块: 四十块."
+    },
+    {
+     "text": "四十块",
+     "reading": "sìshí kuài",
+     "right": true,
+     "tag": null,
+     "ru": "一张 и цена за один билет: 四十块.",
+     "en": "一张 and then the price of one ticket: 四十块."
+    }
+   ],
+   "translation_ru": "— Билеты в кино дорогие? — Недорогие, один — сорок юаней.",
+   "gloss": "票 piào — билет"
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "医院旁边有一个商店，那儿的苹果一斤___ (5.20)。",
+   "reading": "Yīyuàn pángbiān yǒu yí ge shāngdiàn, nàr de píngguǒ yì jīn ___ (5.20).",
+   "full": "医院旁边有一个商店，那儿的苹果一斤五块二 (5.20)。",
+   "full_reading": "Yīyuàn pángbiān yǒu yí ge shāngdiàn, nàr de píngguǒ yì jīn wǔ kuài èr (5.20).",
+   "options": [
+    {
+     "text": "五块二十",
+     "reading": "wǔ kuài èrshí",
+     "right": false,
+     "tag": "zh-kuai-wushi",
+     "ru": "«Пять двадцать» дословно не говорят: от 20 остаётся 二.",
+     "en": "You do not say \"five twenty\" word for word: only 二 is left of the 20."
+    },
+    {
+     "text": "五块二",
+     "reading": "wǔ kuài èr",
+     "right": true,
+     "tag": null,
+     "ru": "5,20: пять юаней, 五块, и цифра 二.",
+     "en": "5.20: five yuan, 五块, and the figure 二."
+    },
+    {
+     "text": "五个块二",
+     "reading": "wǔ ge kuài èr",
+     "right": false,
+     "tag": "zh-money-ge-kuai",
+     "ru": "块 идёт следом за 五, для 个 там нет места.",
+     "en": "块 follows 五 directly, and there is no room for 个."
+    }
+   ],
+   "translation_ru": "Рядом с больницей есть магазин, полкило яблок там стоит 5,20.",
+   "gloss": "斤 jīn — полкило"
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "我的面试在上海。坐飞机去上海___？",
+   "reading": "Wǒ de miànshì zài Shànghǎi. Zuò fēijī qù Shànghǎi ___?",
+   "full": "我的面试在上海。坐飞机去上海多少钱？",
+   "full_reading": "Wǒ de miànshì zài Shànghǎi. Zuò fēijī qù Shànghǎi duōshao qián?",
+   "options": [
+    {
+     "text": "多少钱",
+     "reading": "duōshao qián",
+     "right": true,
+     "tag": null,
+     "ru": "Так спрашивают и о цене поездки: 坐飞机去上海 и 多少钱 в конце.",
+     "en": "You ask the price of a ride this way too: 坐飞机去上海 and 多少钱 at the end."
+    },
+    {
+     "text": "多少钱吗",
+     "reading": "duōshao qián ma",
+     "right": false,
+     "tag": "zh-ma-with-q-word",
+     "ru": "吗 ставят в вопросе на «да» или «нет», а здесь спрашивают «сколько».",
+     "en": "吗 is for a yes or no question, but here you ask \"how much\"."
+    },
+    {
+     "text": "几钱",
+     "reading": "jǐ qián",
+     "right": false,
+     "tag": "zh-ji-qian",
+     "ru": "Между 几 и 钱 не хватает 块, а обычный вопрос о цене — 多少钱.",
+     "en": "There is no 块 between 几 and 钱, and the usual question about a price is 多少钱."
+    }
+   ],
+   "translation_ru": "Моё собеседование в Шанхае. Сколько стоит долететь до Шанхая на самолёте?",
+   "gloss": "面试 miànshì — собеседование"
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Эта одежда стоит сто юаней»?",
+   "full": "这件衣服一百块。",
+   "full_reading": "Zhè jiàn yīfu yìbǎi kuài.",
+   "options": [
+    {
+     "text": "这件衣服一百块。",
+     "reading": "Zhè jiàn yīfu yìbǎi kuài.",
+     "right": true,
+     "tag": null,
+     "ru": "Слово «стоит» не переводят: 这件衣服 и сразу цена, 一百块.",
+     "en": "You do not translate \"costs\": 这件衣服 and then the price, 一百块."
+    },
+    {
+     "text": "这件衣服一百钱。",
+     "reading": "Zhè jiàn yīfu yìbǎi qián.",
+     "right": false,
+     "tag": "zh-number-qian",
+     "ru": "«Сто юаней» — 一百块. Одно 钱 после числа юаней не называет.",
+     "en": "\"A hundred yuan\" is 一百块. 钱 alone after the number does not name the yuan."
+    },
+    {
+     "text": "这件衣服一百个块。",
+     "reading": "Zhè jiàn yīfu yìbǎi ge kuài.",
+     "right": false,
+     "tag": "zh-money-ge-kuai",
+     "ru": "После 一百 сразу идёт 块, без 个.",
+     "en": "After 一百 comes 块 at once, with no 个."
+    }
+   ],
+   "translation_ru": "Эта одежда стоит сто юаней.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Эта чашка чая стоит 4,50»?",
+   "full": "这杯茶四块五。",
+   "full_reading": "Zhè bēi chá sì kuài wǔ.",
+   "options": [
+    {
+     "text": "这杯茶四块五十。",
+     "reading": "Zhè bēi chá sì kuài wǔshí.",
+     "right": false,
+     "tag": "zh-kuai-wushi",
+     "ru": "50 после 块 не читают целиком. Скажи одну цифру: 四块五.",
+     "en": "You do not read the whole 50 after 块. Say one figure: 四块五."
+    },
+    {
+     "text": "这杯茶四个块五。",
+     "reading": "Zhè bēi chá sì ge kuài wǔ.",
+     "right": false,
+     "tag": "zh-money-ge-kuai",
+     "ru": "Чай посчитан словом 杯, а к 块 ничего добавлять не надо: 四块五.",
+     "en": "The tea has its 杯, and 块 needs nothing added: 四块五."
+    },
+    {
+     "text": "这杯茶四块五。",
+     "reading": "Zhè bēi chá sì kuài wǔ.",
+     "right": true,
+     "tag": null,
+     "ru": "Цена стоит сразу после 这杯茶: 四块 и 五.",
+     "en": "The price comes right after 这杯茶: 四块 and 五."
+    }
+   ],
+   "translation_ru": "Эта чашка чая стоит 4,50.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "我们坐地铁去看比赛吧！地铁票贵吗？",
+   "reading": "Wǒmen zuò dìtiě qù kàn bǐsài ba! Dìtiě piào guì ma?",
+   "full": "不贵，四块五 (4.50)。",
+   "full_reading": "Bú guì, sì kuài wǔ (4.50).",
+   "options": [
+    {
+     "text": "不贵，四块五十 (4.50)。",
+     "reading": "Bú guì, sì kuài wǔshí (4.50).",
+     "right": false,
+     "tag": "zh-kuai-wushi",
+     "ru": "После 四块 монеты называют одной цифрой: 五.",
+     "en": "After 四块 you name the coins with one figure: 五."
+    },
+    {
+     "text": "不贵，四块五 (4.50)。",
+     "reading": "Bú guì, sì kuài wǔ (4.50).",
+     "right": true,
+     "tag": null,
+     "ru": "Четыре юаня и ещё половина: 四块, потом 五.",
+     "en": "Four yuan and a half more: 四块, then 五."
+    },
+    {
+     "text": "不贵，四个块五 (4.50)。",
+     "reading": "Bú guì, sì ge kuài wǔ (4.50).",
+     "right": false,
+     "tag": "zh-money-ge-kuai",
+     "ru": "Билет один, и 个 к его цене не добавляют: 四块五.",
+     "en": "个 is not added to the price of a ticket: 四块五."
+    }
+   ],
+   "translation_ru": "— Поехали на матч на метро! Билет на метро дорогой? — Недорогой, 4,50.",
+   "gloss": "比赛 bǐsài — матч, соревнование"
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Сколько стоит этот стол?»",
+   "full": "这张桌子多少钱？",
+   "full_reading": "Zhè zhāng zhuōzi duōshao qián?",
+   "options": [
+    {
+     "text": "这张桌子多少钱吗？",
+     "reading": "Zhè zhāng zhuōzi duōshao qián ma?",
+     "right": false,
+     "tag": "zh-ma-with-q-word",
+     "ru": "С 多少钱 вопрос закончен, 吗 после него не нужно.",
+     "en": "With 多少钱 the question is complete, and no 吗 is needed after it."
+    },
+    {
+     "text": "这张桌子多少钱？",
+     "reading": "Zhè zhāng zhuōzi duōshao qián?",
+     "right": true,
+     "tag": null,
+     "ru": "По-русски «сколько» в начале, а 多少钱 стоит после 这张桌子.",
+     "en": "In Russian \"how much\" comes first, but 多少钱 stands after 这张桌子."
+    },
+    {
+     "text": "这张桌子几钱？",
+     "reading": "Zhè zhāng zhuōzi jǐ qián?",
+     "right": false,
+     "tag": "zh-ji-qian",
+     "ru": "几 спрашивает о небольшом числе предметов: 几张. О цене — 多少钱.",
+     "en": "几 asks about a small number of things: 几张. For a price, use 多少钱."
+    }
+   ],
+   "translation_ru": "Сколько стоит этот стол?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "你的漫威衣服很漂亮！多少钱？",
+   "reading": "Nǐ de Mànwēi yīfu hěn piàoliang! Duōshao qián?",
+   "full": "不贵，六十块钱。",
+   "full_reading": "Bú guì, liùshí kuài qián.",
+   "options": [
+    {
+     "text": "不贵，六十钱。",
+     "reading": "Bú guì, liùshí qián.",
+     "right": false,
+     "tag": "zh-number-qian",
+     "ru": "В вопросе 多少钱 слова 块 нет, но в ответе оно нужно: 六十块钱.",
+     "en": "There is no 块 in the question 多少钱, but the answer needs it: 六十块钱."
+    },
+    {
+     "text": "不贵，六十个块钱。",
+     "reading": "Bú guì, liùshí ge kuài qián.",
+     "right": false,
+     "tag": "zh-money-ge-kuai",
+     "ru": "六十 и 块 должны стоять рядом. 个 их разделило.",
+     "en": "六十 and 块 should stand side by side. 个 has split them."
+    },
+    {
+     "text": "不贵，六十块钱。",
+     "reading": "Bú guì, liùshí kuài qián.",
+     "right": true,
+     "tag": null,
+     "ru": "На 多少钱 отвечают числом с 块, а 钱 повторяют по желанию.",
+     "en": "You answer 多少钱 with a number and 块, and you may repeat 钱."
+    }
+   ],
+   "translation_ru": "— У тебя очень красивая марвеловская одежда! Сколько стоит? — Недорого, шестьдесят юаней.",
+   "gloss": "漫威 Mànwēi — Marvel, «Марвел»"
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "您好！这个药多少钱？",
+   "reading": "Nín hǎo! Zhège yào duōshao qián?",
+   "full": "十九块五 (19.50)。",
+   "full_reading": "Shíjiǔ kuài wǔ (19.50).",
+   "options": [
+    {
+     "text": "十九块五 (19.50)。",
+     "reading": "Shíjiǔ kuài wǔ (19.50).",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала юани, 十九块, потом цифра монет, 五.",
+     "en": "First the yuan, 十九块, then the figure for the coins, 五."
+    },
+    {
+     "text": "十九块五十 (19.50)。",
+     "reading": "Shíjiǔ kuài wǔshí (19.50).",
+     "right": false,
+     "tag": "zh-kuai-wushi",
+     "ru": "19,50 по-русски — «девятнадцать пятьдесят», а здесь после 块 хватает 五.",
+     "en": "In Russian 19.50 is \"nineteen fifty\", but here 五 is enough after 块."
+    },
+    {
+     "text": "十九个块五 (19.50)。",
+     "reading": "Shíjiǔ ge kuài wǔ (19.50).",
+     "right": false,
+     "tag": "zh-money-ge-kuai",
+     "ru": "После 十九 нужно только 块, без счётного слова 个.",
+     "en": "After 十九 you need only 块, without the word 个."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Сколько стоит это лекарство? — 19,50.",
+   "gloss": "药 yào — лекарство"
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Сколько стоят две чашки кофе?»",
+   "full": "两杯咖啡多少钱？",
+   "full_reading": "Liǎng bēi kāfēi duōshao qián?",
+   "options": [
+    {
+     "text": "二杯咖啡多少钱？",
+     "reading": "Èr bēi kāfēi duōshao qián?",
+     "right": false,
+     "tag": "zh-er-before-measure",
+     "ru": "Перед 杯 «два» — это 两, а не 二.",
+     "en": "Before 杯, \"two\" is 两, not 二."
+    },
+    {
+     "text": "两杯咖啡几钱？",
+     "reading": "Liǎng bēi kāfēi jǐ qián?",
+     "right": false,
+     "tag": "zh-ji-qian",
+     "ru": "Начало верное, но с 钱 нужно 多少, а не 几.",
+     "en": "The beginning is right, but with 钱 you need 多少, not 几."
+    },
+    {
+     "text": "两杯咖啡多少钱？",
+     "reading": "Liǎng bēi kāfēi duōshao qián?",
+     "right": true,
+     "tag": null,
+     "ru": "Две чашки — 两杯, а цену спрашивает 多少钱.",
+     "en": "Two cups are 两杯, and 多少钱 asks the price."
+    }
+   ],
+   "translation_ru": "Сколько стоят две чашки кофе?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "这张桌子很漂亮！贵吗？",
+   "reading": "Zhè zhāng zhuōzi hěn piàoliang! Guì ma?",
+   "full": "不贵，八十块钱。",
+   "full_reading": "Bú guì, bāshí kuài qián.",
+   "options": [
+    {
+     "text": "不贵，八十钱。",
+     "reading": "Bú guì, bāshí qián.",
+     "right": false,
+     "tag": "zh-number-qian",
+     "ru": "Между 八十 и 钱 должно стоять 块.",
+     "en": "块 has to stand between 八十 and 钱."
+    },
+    {
+     "text": "不贵，八十块钱。",
+     "reading": "Bú guì, bāshí kuài qián.",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала ответ, 不贵, потом цена: 八十, 块, 钱.",
+     "en": "First the answer, 不贵, then the price: 八十, 块, 钱."
+    },
+    {
+     "text": "不贵，八十个块钱。",
+     "reading": "Bú guì, bāshí ge kuài qián.",
+     "right": false,
+     "tag": "zh-money-ge-kuai",
+     "ru": "Восемьдесят юаней — 八十块钱. Слово 个 здесь лишнее.",
+     "en": "Eighty yuan is 八十块钱. The word 个 is not needed here."
+    }
+   ],
+   "translation_ru": "— Этот стол очень красивый! Дорогой? — Недорогой, восемьдесят юаней.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-money",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "您好！米饭多少钱？",
+   "reading": "Nín hǎo! Mǐfàn duōshao qián?",
+   "full": "两块五 (2.50)。",
+   "full_reading": "Liǎng kuài wǔ (2.50).",
+   "options": [
+    {
+     "text": "两块五 (2.50)。",
+     "reading": "Liǎng kuài wǔ (2.50).",
+     "right": true,
+     "tag": null,
+     "ru": "Два юаня — 两块, а вместо «пятьдесят» просто 五.",
+     "en": "Two yuan are 两块, and instead of \"fifty\" you just say 五."
+    },
+    {
+     "text": "两个块五 (2.50)。",
+     "reading": "Liǎng ge kuài wǔ (2.50).",
+     "right": false,
+     "tag": "zh-money-ge-kuai",
+     "ru": "两 стоит прямо перед 块: 两块五.",
+     "en": "两 stands right before 块: 两块五."
+    },
+    {
+     "text": "两块五十 (2.50)。",
+     "reading": "Liǎng kuài wǔshí (2.50).",
+     "right": false,
+     "tag": "zh-kuai-wushi",
+     "ru": "五十 — полное число 50. В цене 2,50 после 块 остаётся 五.",
+     "en": "五十 is the full number 50. In the price 2.50 only 五 is left after 块."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Сколько стоит рис? — Два пятьдесят.",
+   "gloss": "米饭 mǐfàn — рис (варёный)"
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我爸爸喜欢喝茶，他___。",
+   "reading": "Wǒ bàba xǐhuan hē chá, tā ___.",
+   "full": "我爸爸喜欢喝茶，他不常喝咖啡。",
+   "full_reading": "Wǒ bàba xǐhuan hē chá, tā bù cháng hē kāfēi.",
+   "options": [
+    {
+     "text": "喝咖啡不常",
+     "reading": "hē kāfēi bù cháng",
+     "right": false,
+     "tag": "zh-chang-last",
+     "ru": "По-русски можно «кофе пьёт нечасто», а 不常 в конец не уходит.",
+     "en": "不常 does not go to the end: it stands before 喝咖啡."
+    },
+    {
+     "text": "不常喝咖啡",
+     "reading": "bù cháng hē kāfēi",
+     "right": true,
+     "tag": null,
+     "ru": "«Нечасто» — 不常, и стоит оно перед 喝.",
+     "en": "\"Not often\" is 不常, and it stands before 喝."
+    },
+    {
+     "text": "喝不常咖啡",
+     "reading": "hē bù cháng kāfēi",
+     "right": false,
+     "tag": "zh-chang-after-verb",
+     "ru": "不常 разделило 喝 и 咖啡, а они идут вместе.",
+     "en": "不常 has split 喝 and 咖啡, which go together."
+    }
+   ],
+   "translation_ru": "Мой папа любит пить чай, он нечасто пьёт кофе.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "我家没有电脑，我___。",
+   "reading": "Wǒ jiā méiyǒu diànnǎo, wǒ ___.",
+   "full": "我家没有电脑，我常常在公司上网。",
+   "full_reading": "Wǒ jiā méiyǒu diànnǎo, wǒ chángcháng zài gōngsī shàng wǎng.",
+   "options": [
+    {
+     "text": "常常上网在公司",
+     "reading": "chángcháng shàng wǎng zài gōngsī",
+     "right": false,
+     "tag": "zh-place-last",
+     "ru": "Место после действия — русский порядок. 在公司 нужно до 上网.",
+     "en": "The place after the action is the Russian order. 在公司 is needed before 上网."
+    },
+    {
+     "text": "在公司上网常常",
+     "reading": "zài gōngsī shàng wǎng chángcháng",
+     "right": false,
+     "tag": "zh-chang-last",
+     "ru": "Место и действие стоят верно, а 常常 должно быть перед ними.",
+     "en": "The place and the action are right, but 常常 should be before them."
+    },
+    {
+     "text": "常常在公司上网",
+     "reading": "chángcháng zài gōngsī shàng wǎng",
+     "right": true,
+     "tag": null,
+     "ru": "Порядок такой: 常常, где, что делаю.",
+     "en": "The order is: 常常, where, what I do."
+    }
+   ],
+   "translation_ru": "У меня дома нет компьютера, я часто сижу в интернете на работе.",
+   "gloss": "上网 shàng wǎng — сидеть в интернете"
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我不常看书，我家___。",
+   "reading": "Wǒ bù cháng kàn shū, wǒ jiā ___.",
+   "full": "我不常看书，我家只有五本书。",
+   "full_reading": "Wǒ bù cháng kàn shū, wǒ jiā zhǐ yǒu wǔ běn shū.",
+   "options": [
+    {
+     "text": "只有五本书",
+     "reading": "zhǐ yǒu wǔ běn shū",
+     "right": true,
+     "tag": null,
+     "ru": "只 стоит перед 有, а число с 本 — после.",
+     "en": "只 stands before 有, and the number with 本 after it."
+    },
+    {
+     "text": "只有五书",
+     "reading": "zhǐ yǒu wǔ shū",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "只 на месте, но после 五 нужно 本: 五本书.",
+     "en": "只 is in its place, but 本 is needed after 五: 五本书."
+    },
+    {
+     "text": "有只五本书",
+     "reading": "yǒu zhǐ wǔ běn shū",
+     "right": false,
+     "tag": "zh-zhi-after-verb",
+     "ru": "«Только пять» — русский порядок. По-китайски 只 идёт перед 有.",
+     "en": "\"Only five\" is the Russian order. In Chinese 只 goes before 有."
+    }
+   ],
+   "translation_ru": "Я нечасто читаю, у меня дома только пять книг.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "A: 你有很多漫威的书吗？ B: 不多，我___。",
+   "reading": "A: Nǐ yǒu hěn duō Mànwēi de shū ma? B: Bù duō, wǒ ___.",
+   "full": "A: 你有很多漫威的书吗？ B: 不多，我只有六本书。",
+   "full_reading": "A: Nǐ yǒu hěn duō Mànwēi de shū ma? B: Bù duō, wǒ zhǐ yǒu liù běn shū.",
+   "options": [
+    {
+     "text": "只有六书",
+     "reading": "zhǐ yǒu liù shū",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "Книги считают словом 本, без него 六书 не говорят.",
+     "en": "Books are counted with 本, and you do not say 六书 without it."
+    },
+    {
+     "text": "有只六本书",
+     "reading": "yǒu zhǐ liù běn shū",
+     "right": false,
+     "tag": "zh-zhi-after-verb",
+     "ru": "После 有 сразу говорят сколько: 有六本书. А 只 ставят до 有.",
+     "en": "After 有 you say how many at once: 有六本书. And 只 goes before 有."
+    },
+    {
+     "text": "只有六本书",
+     "reading": "zhǐ yǒu liù běn shū",
+     "right": true,
+     "tag": null,
+     "ru": "Ответ с 只: оно идёт до 有, а шесть книг — 六本书.",
+     "en": "An answer with 只: it comes before 有, and six books are 六本书."
+    }
+   ],
+   "translation_ru": "— У тебя много книг Marvel? — Немного, у меня только шесть книг.",
+   "gloss": "漫威 Mànwēi — Marvel, «Марвел»"
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "安娜现在在咖啡馆，她___。",
+   "reading": "Ānnà xiànzài zài kāfēiguǎn, tā ___.",
+   "full": "安娜现在在咖啡馆，她常常在那儿看书。",
+   "full_reading": "Ānnà xiànzài zài kāfēiguǎn, tā chángcháng zài nàr kàn shū.",
+   "options": [
+    {
+     "text": "常常看书在那儿",
+     "reading": "chángcháng kàn shū zài nàr",
+     "right": false,
+     "tag": "zh-place-last",
+     "ru": "«Читает там» — по-русски. Здесь 在那儿 идёт до 看书.",
+     "en": "\"Reads there\" is the Russian order. Here 在那儿 comes before 看书."
+    },
+    {
+     "text": "常常在那儿看书",
+     "reading": "chángcháng zài nàr kàn shū",
+     "right": true,
+     "tag": null,
+     "ru": "常常 стоит перед местом, а место — перед действием.",
+     "en": "常常 stands before the place, and the place before the action."
+    },
+    {
+     "text": "在那儿看常常书",
+     "reading": "zài nàr kàn chángcháng shū",
+     "right": false,
+     "tag": "zh-chang-after-verb",
+     "ru": "常常 вклинилось в 看书. Ему место до 在那儿.",
+     "en": "常常 has got into the middle of 看书. Its place is before 在那儿."
+    }
+   ],
+   "translation_ru": "Анна сейчас в кафе, она часто читает там.",
+   "gloss": "咖啡馆 kāfēiguǎn — кафе"
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "我们公司在北京。您能去北京吗？",
+   "reading": "Wǒmen gōngsī zài Běijīng. Nín néng qù Běijīng ma?",
+   "full": "能，我常常去北京。",
+   "full_reading": "Néng, wǒ chángcháng qù Běijīng.",
+   "options": [
+    {
+     "text": "能，我常常去北京。",
+     "reading": "Néng, wǒ chángcháng qù Běijīng.",
+     "right": true,
+     "tag": null,
+     "ru": "О привычной поездке: 常常, потом 去北京.",
+     "en": "About a usual trip: 常常, then 去北京."
+    },
+    {
+     "text": "能，我常常去在北京。",
+     "reading": "Néng, wǒ chángcháng qù zài Běijīng.",
+     "right": false,
+     "tag": "zh-zai-after-qu",
+     "ru": "В вопросе сказано 去北京, без 在. В ответе так же.",
+     "en": "The question says 去北京, with no 在. The answer does the same."
+    },
+    {
+     "text": "能，我去常常北京。",
+     "reading": "Néng, wǒ qù chángcháng Běijīng.",
+     "right": false,
+     "tag": "zh-chang-after-verb",
+     "ru": "Между 去 и городом ничего не ставят, 常常 идёт раньше.",
+     "en": "Nothing goes between 去 and the city, 常常 comes earlier."
+    }
+   ],
+   "translation_ru": "— Наша компания в Пекине. Вы можете ездить в Пекин? — Могу, я часто езжу в Пекин.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «В школе я пью только воду»?",
+   "full": "我在学校只喝水。",
+   "full_reading": "Wǒ zài xuéxiào zhǐ hē shuǐ.",
+   "options": [
+    {
+     "text": "我在学校只喝水。",
+     "reading": "Wǒ zài xuéxiào zhǐ hē shuǐ.",
+     "right": true,
+     "tag": null,
+     "ru": "Место названо раньше, и 只 стоит прямо перед 喝.",
+     "en": "The place is named earlier, and 只 stands right before 喝."
+    },
+    {
+     "text": "我只喝水在学校。",
+     "reading": "Wǒ zhǐ hē shuǐ zài xuéxiào.",
+     "right": false,
+     "tag": "zh-place-last",
+     "ru": "只 стоит верно, а вот 在学校 должно идти до действия.",
+     "en": "只 is right, but 在学校 should come before the action."
+    },
+    {
+     "text": "我在学校喝只水。",
+     "reading": "Wǒ zài xuéxiào hē zhǐ shuǐ.",
+     "right": false,
+     "tag": "zh-zhi-after-verb",
+     "ru": "Ограничивают воду, но 只 всё равно ставят перед 喝.",
+     "en": "It is only water, but 只 still goes before 喝."
+    }
+   ],
+   "translation_ru": "В школе я пью только воду.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Мы часто вместе смотрим фильмы»?",
+   "full": "我们常常一起看电影。",
+   "full_reading": "Wǒmen chángcháng yìqǐ kàn diànyǐng.",
+   "options": [
+    {
+     "text": "我们一起看常常电影。",
+     "reading": "Wǒmen yìqǐ kàn chángcháng diànyǐng.",
+     "right": false,
+     "tag": "zh-chang-after-verb",
+     "ru": "После 看 нужно сразу назвать, что смотрят: 看电影.",
+     "en": "After 看 you name at once what you watch: 看电影."
+    },
+    {
+     "text": "我们一起看电影常常。",
+     "reading": "Wǒmen yìqǐ kàn diànyǐng chángcháng.",
+     "right": false,
+     "tag": "zh-chang-last",
+     "ru": "常常 здесь не может быть последним. Поставь его после 我们.",
+     "en": "常常 cannot be the last word here. Put it after 我们."
+    },
+    {
+     "text": "我们常常一起看电影。",
+     "reading": "Wǒmen chángcháng yìqǐ kàn diànyǐng.",
+     "right": true,
+     "tag": null,
+     "ru": "После 我们 идёт 常常, а потом всё действие: 一起看电影.",
+     "en": "After 我们 comes 常常, and then the whole action: 一起看电影."
+    }
+   ],
+   "translation_ru": "Мы часто вместе смотрим фильмы.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "李医生很忙，他___。",
+   "reading": "Lǐ yīshēng hěn máng, tā ___.",
+   "full": "李医生很忙，他常常在医院吃饭。",
+   "full_reading": "Lǐ yīshēng hěn máng, tā chángcháng zài yīyuàn chī fàn.",
+   "options": [
+    {
+     "text": "常常吃饭在医院",
+     "reading": "chángcháng chī fàn zài yīyuàn",
+     "right": false,
+     "tag": "zh-place-last",
+     "ru": "Больница — место, где он ест, и называют её до 吃饭.",
+     "en": "The hospital is the place where he eats, and you name it before 吃饭."
+    },
+    {
+     "text": "常常在医院吃饭",
+     "reading": "chángcháng zài yīyuàn chī fàn",
+     "right": true,
+     "tag": null,
+     "ru": "После 他 идёт 常常, дальше место и 吃饭.",
+     "en": "After 他 comes 常常, then the place and 吃饭."
+    },
+    {
+     "text": "在医院吃常常饭",
+     "reading": "zài yīyuàn chī chángcháng fàn",
+     "right": false,
+     "tag": "zh-chang-after-verb",
+     "ru": "吃饭 — одно действие, вставлять в него 常常 нельзя.",
+     "en": "吃饭 is one action, and you cannot put 常常 inside it."
+    }
+   ],
+   "translation_ru": "Доктор Ли занят, он часто ест в больнице.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我们学校很小，___。",
+   "reading": "Wǒmen xuéxiào hěn xiǎo, ___.",
+   "full": "我们学校很小，只有八个老师。",
+   "full_reading": "Wǒmen xuéxiào hěn xiǎo, zhǐ yǒu bā ge lǎoshī.",
+   "options": [
+    {
+     "text": "有只八个老师",
+     "reading": "yǒu zhǐ bā ge lǎoshī",
+     "right": false,
+     "tag": "zh-zhi-after-verb",
+     "ru": "只 должно стоять до 有, а не перед числом.",
+     "en": "只 should stand before 有, not before the number."
+    },
+    {
+     "text": "只有八个老师",
+     "reading": "zhǐ yǒu bā ge lǎoshī",
+     "right": true,
+     "tag": null,
+     "ru": "只 перед 有, а 老师 после числа не меняется.",
+     "en": "只 is before 有, and 老师 does not change after a number."
+    },
+    {
+     "text": "只有八个老师们",
+     "reading": "zhǐ yǒu bā ge lǎoshīmen",
+     "right": false,
+     "tag": "zh-men-after-number",
+     "ru": "После числа 们 не добавляют: 八个老师.",
+     "en": "You do not add 们 after a number: 八个老师."
+    }
+   ],
+   "translation_ru": "Наша школа маленькая, в ней только восемь учителей.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Как сказать: «В нашей компании только девять программистов»?",
+   "full": "我们公司只有九个程序员。",
+   "full_reading": "Wǒmen gōngsī zhǐ yǒu jiǔ ge chéngxùyuán.",
+   "options": [
+    {
+     "text": "我们公司只有九个程序员们。",
+     "reading": "Wǒmen gōngsī zhǐ yǒu jiǔ ge chéngxùyuánmen.",
+     "right": false,
+     "tag": "zh-men-after-number",
+     "ru": "九个 и 们 вместе не ставят: 九个程序员.",
+     "en": "九个 and 们 do not go together: 九个程序员."
+    },
+    {
+     "text": "我们公司有只九个程序员。",
+     "reading": "Wǒmen gōngsī yǒu zhǐ jiǔ ge chéngxùyuán.",
+     "right": false,
+     "tag": "zh-zhi-after-verb",
+     "ru": "«Только девять» хочется сказать подряд, но 只 стоит до 有.",
+     "en": "You want to say \"only nine\" together, but 只 stands before 有."
+    },
+    {
+     "text": "我们公司只有九个程序员。",
+     "reading": "Wǒmen gōngsī zhǐ yǒu jiǔ ge chéngxùyuán.",
+     "right": true,
+     "tag": null,
+     "ru": "Где, 我们公司, потом 只有 и число с 个.",
+     "en": "Where, 我们公司, then 只有 and the number with 个."
+    }
+   ],
+   "translation_ru": "В нашей компании только девять программистов.",
+   "gloss": "程序员 chéngxùyuán — программист"
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Мы нечасто едим дома»?",
+   "full": "我们不常在家吃饭。",
+   "full_reading": "Wǒmen bù cháng zài jiā chī fàn.",
+   "options": [
+    {
+     "text": "我们不常在家吃饭。",
+     "reading": "Wǒmen bù cháng zài jiā chī fàn.",
+     "right": true,
+     "tag": null,
+     "ru": "不常, потом место 在家, потом 吃饭.",
+     "en": "不常, then the place 在家, then 吃饭."
+    },
+    {
+     "text": "我们在家吃饭不常。",
+     "reading": "Wǒmen zài jiā chī fàn bù cháng.",
+     "right": false,
+     "tag": "zh-chang-last",
+     "ru": "不常 поставили после всего, а нужно перед 在家吃饭.",
+     "en": "不常 is put after everything, but it is needed before 在家吃饭."
+    },
+    {
+     "text": "我们不常吃饭在家。",
+     "reading": "Wǒmen bù cháng chī fàn zài jiā.",
+     "right": false,
+     "tag": "zh-place-last",
+     "ru": "С 不常 всё верно, но «дома» по-китайски идёт перед «есть».",
+     "en": "不常 is right, but \"at home\" comes before \"eat\" in Chinese."
+    }
+   ],
+   "translation_ru": "Мы нечасто едим дома.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "小王家没有电脑，他___。",
+   "reading": "Xiǎo Wáng jiā méiyǒu diànnǎo, tā ___.",
+   "full": "小王家没有电脑，他常常去网吧。",
+   "full_reading": "Xiǎo Wáng jiā méiyǒu diànnǎo, tā chángcháng qù wǎngbā.",
+   "options": [
+    {
+     "text": "常常去在网吧",
+     "reading": "chángcháng qù zài wǎngbā",
+     "right": false,
+     "tag": "zh-zai-after-qu",
+     "ru": "网吧 идёт прямо за 去, лишнее здесь 在.",
+     "en": "网吧 comes straight after 去, and 在 is not needed."
+    },
+    {
+     "text": "去常常网吧",
+     "reading": "qù chángcháng wǎngbā",
+     "right": false,
+     "tag": "zh-chang-after-verb",
+     "ru": "常常 встало после 去, а должно стоять до него.",
+     "en": "常常 stands after 去, but it should be before it."
+    },
+    {
+     "text": "常常去网吧",
+     "reading": "chángcháng qù wǎngbā",
+     "right": true,
+     "tag": null,
+     "ru": "Как часто, 常常, и куда, 去网吧.",
+     "en": "How often, 常常, and where to, 去网吧."
+    }
+   ],
+   "translation_ru": "У Сяо Вана дома нет компьютера, он часто ходит в компьютерный клуб.",
+   "gloss": "网吧 wǎngbā — компьютерный клуб"
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "你的手机里有很多游戏吗？",
+   "reading": "Nǐ de shǒujī li yǒu hěn duō yóuxì ma?",
+   "full": "不多，只有四个游戏。",
+   "full_reading": "Bù duō, zhǐ yǒu sì ge yóuxì.",
+   "options": [
+    {
+     "text": "不多，有只四个游戏。",
+     "reading": "Bù duō, yǒu zhǐ sì ge yóuxì.",
+     "right": false,
+     "tag": "zh-zhi-after-verb",
+     "ru": "Перед числом 只 не ставят, оно стоит раньше, перед 有.",
+     "en": "You do not put 只 before the number, it comes earlier, before 有."
+    },
+    {
+     "text": "不多，只有四个游戏。",
+     "reading": "Bù duō, zhǐ yǒu sì ge yóuxì.",
+     "right": true,
+     "tag": null,
+     "ru": "Небольшое число показывает 只 перед 有.",
+     "en": "只 before 有 shows that the number is small."
+    },
+    {
+     "text": "不多，只有四游戏。",
+     "reading": "Bù duō, zhǐ yǒu sì yóuxì.",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "Между 四 и 游戏 пропало 个.",
+     "en": "个 is missing between 四 and 游戏."
+    }
+   ],
+   "translation_ru": "— У тебя в телефоне много игр? — Немного, только четыре игры.",
+   "gloss": "游戏 yóuxì — игра"
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你喜欢玩游戏吗？",
+   "reading": "Nǐ xǐhuan wán yóuxì ma?",
+   "full": "我不常玩游戏，我常常看电影。",
+   "full_reading": "Wǒ bù cháng wán yóuxì, wǒ chángcháng kàn diànyǐng.",
+   "options": [
+    {
+     "text": "我不常玩游戏，我常常看电影。",
+     "reading": "Wǒ bù cháng wán yóuxì, wǒ chángcháng kàn diànyǐng.",
+     "right": true,
+     "tag": null,
+     "ru": "Обе части построены одинаково: 不常 перед 玩, 常常 перед 看.",
+     "en": "Both parts are built the same way: 不常 before 玩, 常常 before 看."
+    },
+    {
+     "text": "我玩不常游戏，我常常看电影。",
+     "reading": "Wǒ wán bù cháng yóuxì, wǒ chángcháng kàn diànyǐng.",
+     "right": false,
+     "tag": "zh-chang-after-verb",
+     "ru": "Вторая часть верная, а в первой 不常 попало внутрь 玩游戏.",
+     "en": "The second part is right, but in the first one 不常 has got inside 玩游戏."
+    },
+    {
+     "text": "我玩游戏不常，我常常看电影。",
+     "reading": "Wǒ wán yóuxì bù cháng, wǒ chángcháng kàn diànyǐng.",
+     "right": false,
+     "tag": "zh-chang-last",
+     "ru": "Во второй части 常常 стоит до 看. Так же и 不常 должно стоять до 玩.",
+     "en": "In the second part 常常 stands before 看. In the same way, 不常 has to stand before 玩."
+    }
+   ],
+   "translation_ru": "— Ты любишь играть в игры? — Я нечасто играю в игры, я часто смотрю фильмы.",
+   "gloss": "游戏 yóuxì — игра"
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我姐姐在上海工作，我___。",
+   "reading": "Wǒ jiějie zài Shànghǎi gōngzuò, wǒ ___.",
+   "full": "我姐姐在上海工作，我常常去上海。",
+   "full_reading": "Wǒ jiějie zài Shànghǎi gōngzuò, wǒ chángcháng qù Shànghǎi.",
+   "options": [
+    {
+     "text": "常常去上海",
+     "reading": "chángcháng qù Shànghǎi",
+     "right": true,
+     "tag": null,
+     "ru": "常常 перед 去, а город сразу после 去.",
+     "en": "常常 is before 去, and the city right after 去."
+    },
+    {
+     "text": "去上海常常",
+     "reading": "qù Shànghǎi chángcháng",
+     "right": false,
+     "tag": "zh-chang-last",
+     "ru": "Сначала скажи, как часто, 常常, а потом 去上海.",
+     "en": "First say how often, 常常, and then 去上海."
+    },
+    {
+     "text": "常常去在上海",
+     "reading": "chángcháng qù zài Shànghǎi",
+     "right": false,
+     "tag": "zh-zai-after-qu",
+     "ru": "常常 стоит верно, но после 去 слово 在 не нужно.",
+     "en": "常常 is in the right place, but 在 is not needed after 去."
+    }
+   ],
+   "translation_ru": "Моя старшая сестра работает в Шанхае, я часто езжу в Шанхай.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你有很多中国朋友吗？",
+   "reading": "Nǐ yǒu hěn duō Zhōngguó péngyou ma?",
+   "full": "不多，我只有四个中国朋友。",
+   "full_reading": "Bù duō, wǒ zhǐ yǒu sì ge Zhōngguó péngyou.",
+   "options": [
+    {
+     "text": "不多，我有只四个中国朋友。",
+     "reading": "Bù duō, wǒ yǒu zhǐ sì ge Zhōngguó péngyou.",
+     "right": false,
+     "tag": "zh-zhi-after-verb",
+     "ru": "只 и 有 нужно поменять местами: 我只有.",
+     "en": "只 and 有 have to change places: 我只有."
+    },
+    {
+     "text": "不多，我只有四个中国朋友们。",
+     "reading": "Bù duō, wǒ zhǐ yǒu sì ge Zhōngguó péngyoumen.",
+     "right": false,
+     "tag": "zh-men-after-number",
+     "ru": "四个 уже показывает, что друзей несколько, и 们 лишнее.",
+     "en": "四个 already shows that there are several friends, so 们 is not needed."
+    },
+    {
+     "text": "不多，我只有四个中国朋友。",
+     "reading": "Bù duō, wǒ zhǐ yǒu sì ge Zhōngguó péngyou.",
+     "right": true,
+     "tag": null,
+     "ru": "«У меня только» — 我只有, дальше сколько и кого.",
+     "en": "\"I only have\" is 我只有, then how many and who."
+    }
+   ],
+   "translation_ru": "— У тебя много друзей-китайцев? — Немного, у меня только четыре друга-китайца.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "我想学汉语！你有汉语书吗？",
+   "reading": "Wǒ xiǎng xué Hànyǔ! Nǐ yǒu Hànyǔ shū ma?",
+   "full": "有，不多，只有四本汉语书。",
+   "full_reading": "Yǒu, bù duō, zhǐ yǒu sì běn Hànyǔ shū.",
+   "options": [
+    {
+     "text": "有，不多，有只四本汉语书。",
+     "reading": "Yǒu, bù duō, yǒu zhǐ sì běn Hànyǔ shū.",
+     "right": false,
+     "tag": "zh-zhi-after-verb",
+     "ru": "Второе 有 правильное, только 只 должно быть перед ним.",
+     "en": "The second 有 is right, but 只 should be before it."
+    },
+    {
+     "text": "有，不多，只有四本汉语书。",
+     "reading": "Yǒu, bù duō, zhǐ yǒu sì běn Hànyǔ shū.",
+     "right": true,
+     "tag": null,
+     "ru": "只有 и сколько: 四本汉语书.",
+     "en": "只有 and how many: 四本汉语书."
+    },
+    {
+     "text": "有，不多，只有四汉语书。",
+     "reading": "Yǒu, bù duō, zhǐ yǒu sì Hànyǔ shū.",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "Без 本 число 四 к книгам не присоединить: 四本.",
+     "en": "Without 本 you cannot join 四 to the books: 四本."
+    }
+   ],
+   "translation_ru": "— Я хочу учить китайский! У тебя есть книги по китайскому? — Есть, немного, только четыре книги по китайскому.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你的衣服很漂亮！",
+   "reading": "Nǐ de yīfu hěn piàoliang!",
+   "full": "谢谢！我常常在这个商店买衣服。",
+   "full_reading": "Xièxie! Wǒ chángcháng zài zhège shāngdiàn mǎi yīfu.",
+   "options": [
+    {
+     "text": "谢谢！我在这个商店买衣服常常。",
+     "reading": "Xièxie! Wǒ zài zhège shāngdiàn mǎi yīfu chángcháng.",
+     "right": false,
+     "tag": "zh-chang-last",
+     "ru": "常常 опоздало: о частоте говорят до действия.",
+     "en": "常常 is too late: you say how often before the action."
+    },
+    {
+     "text": "谢谢！我常常在这个商店买衣服。",
+     "reading": "Xièxie! Wǒ chángcháng zài zhège shāngdiàn mǎi yīfu.",
+     "right": true,
+     "tag": null,
+     "ru": "常常 относится ко всему действию вместе с местом и стоит до них.",
+     "en": "常常 goes with the whole action and its place, and stands before them."
+    },
+    {
+     "text": "谢谢！我常常买衣服在这个商店。",
+     "reading": "Xièxie! Wǒ chángcháng mǎi yīfu zài zhège shāngdiàn.",
+     "right": false,
+     "tag": "zh-place-last",
+     "ru": "Магазин назван после покупки. Нужно наоборот: 在这个商店买衣服.",
+     "en": "The shop is named after the buying. It should be the other way round: 在这个商店买衣服."
+    }
+   ],
+   "translation_ru": "— У тебя очень красивая одежда! — Спасибо! Я часто покупаю одежду в этом магазине.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "我在公园。我常常来这儿！",
+   "reading": "Wǒ zài gōngyuán. Wǒ chángcháng lái zhèr!",
+   "full": "我也常常去那儿。",
+   "full_reading": "Wǒ yě chángcháng qù nàr.",
+   "options": [
+    {
+     "text": "我也去那儿常常。",
+     "reading": "Wǒ yě qù nàr chángcháng.",
+     "right": false,
+     "tag": "zh-chang-last",
+     "ru": "也 стоит до 去, и 常常 должно быть там же, а не в конце.",
+     "en": "也 stands before 去, and 常常 should be there too, not at the end."
+    },
+    {
+     "text": "我也常常去在那儿。",
+     "reading": "Wǒ yě chángcháng qù zài nàr.",
+     "right": false,
+     "tag": "zh-zai-after-qu",
+     "ru": "«Туда» после 去 — просто 那儿, без 在.",
+     "en": "\"There\" after 去 is just 那儿, with no 在."
+    },
+    {
+     "text": "我也常常去那儿。",
+     "reading": "Wǒ yě chángcháng qù nàr.",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала 也, потом 常常, и оба перед 去.",
+     "en": "First 也, then 常常, and both before 去."
+    }
+   ],
+   "translation_ru": "— Я в парке. Я часто сюда прихожу! — Я тоже часто туда хожу.",
+   "gloss": "公园 gōngyuán — парк"
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "今天我们___，你也来玩吧！",
+   "reading": "Jīntiān wǒmen ___, nǐ yě lái wán ba!",
+   "full": "今天我们只有四个玩家，你也来玩吧！",
+   "full_reading": "Jīntiān wǒmen zhǐ yǒu sì ge wánjiā, nǐ yě lái wán ba!",
+   "options": [
+    {
+     "text": "只有四个玩家",
+     "reading": "zhǐ yǒu sì ge wánjiā",
+     "right": true,
+     "tag": null,
+     "ru": "После 我们 идёт 只有, а потом сколько игроков.",
+     "en": "After 我们 comes 只有, and then how many players."
+    },
+    {
+     "text": "有只四个玩家",
+     "reading": "yǒu zhǐ sì ge wánjiā",
+     "right": false,
+     "tag": "zh-zhi-after-verb",
+     "ru": "Правильный порядок — 只有, а здесь слова переставлены.",
+     "en": "The right order is 只有, but here the words have changed places."
+    },
+    {
+     "text": "只有四个玩家们",
+     "reading": "zhǐ yǒu sì ge wánjiāmen",
+     "right": false,
+     "tag": "zh-men-after-number",
+     "ru": "玩家 — это и «игрок», и «игроки». С числом 们 не нужно.",
+     "en": "玩家 is both \"player\" and \"players\". With a number, 们 is not needed."
+    }
+   ],
+   "translation_ru": "Сегодня у нас только четыре игрока, приходи играть и ты!",
+   "gloss": "玩家 wánjiā — игрок, геймер"
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "小李是我的队友，我们___。",
+   "reading": "Xiǎo Lǐ shì wǒ de duìyǒu, wǒmen ___.",
+   "full": "小李是我的队友，我们常常玩这个游戏。",
+   "full_reading": "Xiǎo Lǐ shì wǒ de duìyǒu, wǒmen chángcháng wán zhège yóuxì.",
+   "options": [
+    {
+     "text": "玩这个游戏常常",
+     "reading": "wán zhège yóuxì chángcháng",
+     "right": false,
+     "tag": "zh-chang-last",
+     "ru": "常常 оказалось последним словом, а должно стоять сразу после 我们.",
+     "en": "常常 has become the last word, but it should come right after 我们."
+    },
+    {
+     "text": "玩常常这个游戏",
+     "reading": "wán chángcháng zhège yóuxì",
+     "right": false,
+     "tag": "zh-chang-after-verb",
+     "ru": "«Играем часто» — порядок русский. По-китайски 常常 раньше, чем 玩.",
+     "en": "\"Play often\" is the Russian order. In Chinese 常常 comes before 玩."
+    },
+    {
+     "text": "常常玩这个游戏",
+     "reading": "chángcháng wán zhège yóuxì",
+     "right": true,
+     "tag": null,
+     "ru": "Кто, как часто, что делает: 我们, 常常, 玩这个游戏.",
+     "en": "Who, how often, what they do: 我们, 常常, 玩这个游戏."
+    }
+   ],
+   "translation_ru": "Сяо Ли — мой товарищ по команде, мы часто играем в эту игру.",
+   "gloss": "队友 duìyǒu — товарищ по команде"
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как сказать: «Я нечасто хожу в больницу»?",
+   "full": "我不常去医院。",
+   "full_reading": "Wǒ bù cháng qù yīyuàn.",
+   "options": [
+    {
+     "text": "我去医院不常。",
+     "reading": "Wǒ qù yīyuàn bù cháng.",
+     "right": false,
+     "tag": "zh-chang-last",
+     "ru": "«Хожу нечасто» по-русски верно, а 不常 ставят до 去.",
+     "en": "不常 cannot close this sentence, it is put before 去."
+    },
+    {
+     "text": "我不常去医院。",
+     "reading": "Wǒ bù cháng qù yīyuàn.",
+     "right": true,
+     "tag": null,
+     "ru": "«Нечасто хожу» — 不常去, и сразу место.",
+     "en": "\"Do not often go\" is 不常去, and then the place at once."
+    },
+    {
+     "text": "我不常去在医院。",
+     "reading": "Wǒ bù cháng qù zài yīyuàn.",
+     "right": false,
+     "tag": "zh-zai-after-qu",
+     "ru": "Русское «в» здесь не переводят: 去医院.",
+     "en": "The Russian \"in\" is not translated here: 去医院."
+    }
+   ],
+   "translation_ru": "Я нечасто хожу в больницу.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-zhi-chang",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Утром я пью только чай, я нечасто пью кофе»?",
+   "full": "早上我只喝茶，我不常喝咖啡。",
+   "full_reading": "Zǎoshang wǒ zhǐ hē chá, wǒ bù cháng hē kāfēi.",
+   "options": [
+    {
+     "text": "早上我只喝茶，我不常喝咖啡。",
+     "reading": "Zǎoshang wǒ zhǐ hē chá, wǒ bù cháng hē kāfēi.",
+     "right": true,
+     "tag": null,
+     "ru": "И 只, и 不常 стоят перед 喝.",
+     "en": "Both 只 and 不常 stand before 喝."
+    },
+    {
+     "text": "早上我只喝茶，我喝咖啡不常。",
+     "reading": "Zǎoshang wǒ zhǐ hē chá, wǒ hē kāfēi bù cháng.",
+     "right": false,
+     "tag": "zh-chang-last",
+     "ru": "С чаем всё верно, а во второй части 不常 должно стоять до 喝.",
+     "en": "The tea part is right, but in the second part 不常 should stand before 喝."
+    },
+    {
+     "text": "早上我喝只茶，我不常喝咖啡。",
+     "reading": "Zǎoshang wǒ hē zhǐ chá, wǒ bù cháng hē kāfēi.",
+     "right": false,
+     "tag": "zh-zhi-after-verb",
+     "ru": "По-русски «только» перед словом «чай», а 只 нужно перед 喝.",
+     "en": "In Russian \"only\" is before \"tea\", but 只 has to be before 喝."
+    }
+   ],
+   "translation_ru": "Утром я пью только чай, я нечасто пью кофе.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "王老师很好，___喜欢他。",
+   "reading": "Wáng lǎoshī hěn hǎo, ___ xǐhuan tā.",
+   "full": "王老师很好，每个学生都喜欢他。",
+   "full_reading": "Wáng lǎoshī hěn hǎo, měi ge xuésheng dōu xǐhuan tā.",
+   "options": [
+    {
+     "text": "每学生都",
+     "reading": "měi xuésheng dōu",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "Между 每 и 学生 нужно счётное слово 个.",
+     "en": "The measure word 个 is needed between 每 and 学生."
+    },
+    {
+     "text": "每个学生都",
+     "reading": "měi ge xuésheng dōu",
+     "right": true,
+     "tag": null,
+     "ru": "每, счётное слово 个, 学生, а перед 喜欢 стоит 都.",
+     "en": "每, the measure word 个, 学生, and 都 before 喜欢."
+    },
+    {
+     "text": "都每个学生",
+     "reading": "dōu měi ge xuésheng",
+     "right": false,
+     "tag": "zh-dou-before-mei",
+     "ru": "都 ставят перед глаголом 喜欢, а не перед 每.",
+     "en": "都 goes before the verb 喜欢, not before 每."
+    }
+   ],
+   "translation_ru": "Учитель Ван очень хороший, его любит каждый ученик.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "您公司的程序员会说英语吗？",
+   "reading": "Nín gōngsī de chéngxùyuán huì shuō Yīngyǔ ma?",
+   "full": "会，他们每个人都会说英语。",
+   "full_reading": "Huì, tāmen měi ge rén dōu huì shuō Yīngyǔ.",
+   "options": [
+    {
+     "text": "会，每个他们都会说英语。",
+     "reading": "Huì, měi ge tāmen dōu huì shuō Yīngyǔ.",
+     "right": false,
+     "tag": "zh-mei-before-pronoun",
+     "ru": "«Каждый из них» перевели по порядку слов. По-китайски 他们 стоит первым.",
+     "en": "\"Each of them\" was translated in the Russian word order. In Chinese 他们 comes first."
+    },
+    {
+     "text": "会，他们都每个人会说英语。",
+     "reading": "Huì, tāmen dōu měi ge rén huì shuō Yīngyǔ.",
+     "right": false,
+     "tag": "zh-dou-before-mei",
+     "ru": "都 оторвалось от 会: нужно 每个人都会.",
+     "en": "都 has got away from 会: it should be 每个人都会."
+    },
+    {
+     "text": "会，他们每个人都会说英语。",
+     "reading": "Huì, tāmen měi ge rén dōu huì shuō Yīngyǔ.",
+     "right": true,
+     "tag": null,
+     "ru": "О программистах говорят 他们, потом 每个人 и 都 перед 会.",
+     "en": "The programmers are 他们, then 每个人 and 都 before 会."
+    }
+   ],
+   "translation_ru": "— Программисты в вашей компании говорят по-английски? — Да, каждый из них говорит по-английски.",
+   "gloss": "程序员 chéngxùyuán — программист"
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我爸爸很喜欢咖啡，他___。",
+   "reading": "Wǒ bàba hěn xǐhuan kāfēi, tā ___.",
+   "full": "我爸爸很喜欢咖啡，他每天都喝咖啡。",
+   "full_reading": "Wǒ bàba hěn xǐhuan kāfēi, tā měi tiān dōu hē kāfēi.",
+   "options": [
+    {
+     "text": "每天都喝咖啡",
+     "reading": "měi tiān dōu hē kāfēi",
+     "right": true,
+     "tag": null,
+     "ru": "С 天 счётное слово не нужно: 每天, и дальше 都喝.",
+     "en": "天 needs no measure word: 每天, and then 都喝."
+    },
+    {
+     "text": "每天喝都咖啡",
+     "reading": "měi tiān hē dōu kāfēi",
+     "right": false,
+     "tag": "zh-dou-after-verb",
+     "ru": "每天 верно, но 都 попало между 喝 и 咖啡.",
+     "en": "每天 is right, but 都 has got in between 喝 and 咖啡."
+    },
+    {
+     "text": "每个天都喝咖啡",
+     "reading": "měi ge tiān dōu hē kāfēi",
+     "right": false,
+     "tag": "zh-ge-before-tian-nian",
+     "ru": "每个 годится для людей и вещей, а «каждый день» — 每天.",
+     "en": "每个 is for people and things, but \"every day\" is 每天."
+    }
+   ],
+   "translation_ru": "Мой папа очень любит кофе, он пьёт кофе каждый день.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "我和小王都喜欢漫威的游戏，我们___。",
+   "reading": "Wǒ hé Xiǎo Wáng dōu xǐhuan Mànwēi de yóuxì, wǒmen ___.",
+   "full": "我和小王都喜欢漫威的游戏，我们每天都玩游戏。",
+   "full_reading": "Wǒ hé Xiǎo Wáng dōu xǐhuan Mànwēi de yóuxì, wǒmen měi tiān dōu wán yóuxì.",
+   "options": [
+    {
+     "text": "玩游戏每天",
+     "reading": "wán yóuxì měi tiān",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "Когда играют, говорят до слова 玩: 每天都玩.",
+     "en": "You say when before the word 玩: 每天都玩."
+    },
+    {
+     "text": "每天玩都游戏",
+     "reading": "měi tiān wán dōu yóuxì",
+     "right": false,
+     "tag": "zh-dou-after-verb",
+     "ru": "都 должно стоять до 玩, а не после.",
+     "en": "都 should stand before 玩, not after it."
+    },
+    {
+     "text": "每天都玩游戏",
+     "reading": "měi tiān dōu wán yóuxì",
+     "right": true,
+     "tag": null,
+     "ru": "每天, 都 и потом 玩游戏.",
+     "en": "每天, 都 and then 玩游戏."
+    }
+   ],
+   "translation_ru": "Нам с Сяо Ваном нравятся игры Marvel, мы играем каждый день.",
+   "gloss": "漫威 Mànwēi — Marvel, «Марвел»"
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "这个商店的东西太贵了，___很贵！",
+   "reading": "Zhège shāngdiàn de dōngxi tài guì le, ___ hěn guì!",
+   "full": "这个商店的东西太贵了，每个手机都很贵！",
+   "full_reading": "Zhège shāngdiàn de dōngxi tài guì le, měi ge shǒujī dōu hěn guì!",
+   "options": [
+    {
+     "text": "每手机都",
+     "reading": "měi shǒujī dōu",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "Телефон нельзя поставить прямо за 每, нужно 每个.",
+     "en": "The phone cannot come right after 每, you need 每个."
+    },
+    {
+     "text": "每个手机都",
+     "reading": "měi ge shǒujī dōu",
+     "right": true,
+     "tag": null,
+     "ru": "Каждый телефон — 每个手机, а 都 стоит перед 很贵.",
+     "en": "Every phone is 每个手机, and 都 stands before 很贵."
+    },
+    {
+     "text": "都每个手机",
+     "reading": "dōu měi ge shǒujī",
+     "right": false,
+     "tag": "zh-dou-before-mei",
+     "ru": "«Все телефоны» по-русски начинается со «все», но с 每 слово 都 идёт позже.",
+     "en": "The Russian \"all the phones\" begins with \"all\", but with 每 the word 都 comes later."
+    }
+   ],
+   "translation_ru": "В этом магазине всё слишком дорогое, каждый телефон дорогой!",
+   "gloss": "东西 dōngxi — вещь, вещи"
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你的朋友们喜欢喝茶吗？",
+   "reading": "Nǐ de péngyoumen xǐhuan hē chá ma?",
+   "full": "喜欢，我的每个朋友都喜欢喝茶。",
+   "full_reading": "Xǐhuan, wǒ de měi ge péngyou dōu xǐhuan hē chá.",
+   "options": [
+    {
+     "text": "喜欢，我的每个朋友都喜欢喝茶。",
+     "reading": "Xǐhuan, wǒ de měi ge péngyou dōu xǐhuan hē chá.",
+     "right": true,
+     "tag": null,
+     "ru": "Чьи друзья, 我的, потом 每个朋友都 и глагол.",
+     "en": "Whose friends, 我的, then 每个朋友都 and the verb."
+    },
+    {
+     "text": "喜欢，我的每朋友都喜欢喝茶。",
+     "reading": "Xǐhuan, wǒ de měi péngyou dōu xǐhuan hē chá.",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "每朋友 не говорят: между ними стоит 个.",
+     "en": "You do not say 每朋友: 个 stands between them."
+    },
+    {
+     "text": "喜欢，我的每个朋友喜欢都喝茶。",
+     "reading": "Xǐhuan, wǒ de měi ge péngyou xǐhuan dōu hē chá.",
+     "right": false,
+     "tag": "zh-dou-after-verb",
+     "ru": "都 нужно до 喜欢, а здесь оно после.",
+     "en": "都 is needed before 喜欢, but here it is after it."
+    }
+   ],
+   "translation_ru": "— Твои друзья любят пить чай? — Да, каждый мой друг любит пить чай.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "李医生很忙，他___。",
+   "reading": "Lǐ yīshēng hěn máng, tā ___.",
+   "full": "李医生很忙，他每天都去医院。",
+   "full_reading": "Lǐ yīshēng hěn máng, tā měi tiān dōu qù yīyuàn.",
+   "options": [
+    {
+     "text": "每天都去医院",
+     "reading": "měi tiān dōu qù yīyuàn",
+     "right": true,
+     "tag": null,
+     "ru": "每天都, потом 去 и место.",
+     "en": "每天都, then 去 and the place."
+    },
+    {
+     "text": "去医院每天",
+     "reading": "qù yīyuàn měi tiān",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "每天 здесь последнее, а время ставят раньше глагола.",
+     "en": "每天 is last here, but the time goes before the verb."
+    },
+    {
+     "text": "每天去都医院",
+     "reading": "měi tiān qù dōu yīyuàn",
+     "right": false,
+     "tag": "zh-dou-after-verb",
+     "ru": "都 стоит перед 去, а после 去 сразу место.",
+     "en": "都 stands before 去, and the place comes right after 去."
+    }
+   ],
+   "translation_ru": "Доктор Ли занят, он каждый день ездит в больницу.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "安娜是新学生。她很漂亮，___认识她。",
+   "reading": "Ānnà shì xīn xuésheng. Tā hěn piàoliang, ___ rènshi tā.",
+   "full": "安娜是新学生。她很漂亮，每个学生都认识她。",
+   "full_reading": "Ānnà shì xīn xuésheng. Tā hěn piàoliang, měi ge xuésheng dōu rènshi tā.",
+   "options": [
+    {
+     "text": "都每个学生",
+     "reading": "dōu měi ge xuésheng",
+     "right": false,
+     "tag": "zh-dou-before-mei",
+     "ru": "Слова нужные, но 都 стоит слишком рано: его место перед 认识.",
+     "en": "These are the right words, but 都 is too early: its place is before 认识."
+    },
+    {
+     "text": "每个学生",
+     "reading": "měi ge xuésheng",
+     "right": false,
+     "tag": "zh-dou-omitted",
+     "ru": "По-русски хватает «каждый», а здесь перед 认识 нужно ещё 都.",
+     "en": "In Russian \"every\" is enough, but here you also need 都 before 认识."
+    },
+    {
+     "text": "每个学生都",
+     "reading": "měi ge xuésheng dōu",
+     "right": true,
+     "tag": null,
+     "ru": "每个学生 говорит кто, а 都 стоит перед глаголом 认识.",
+     "en": "每个学生 says who, and 都 comes before the verb 认识."
+    }
+   ],
+   "translation_ru": "Анна — новая ученица. Она очень красивая, её знает каждый ученик.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "这个游戏很好玩，我的___喜欢它。",
+   "reading": "Zhège yóuxì hěn hǎowán, wǒ de ___ xǐhuan tā.",
+   "full": "这个游戏很好玩，我的每个朋友都喜欢它。",
+   "full_reading": "Zhège yóuxì hěn hǎowán, wǒ de měi ge péngyou dōu xǐhuan tā.",
+   "options": [
+    {
+     "text": "每朋友都",
+     "reading": "měi péngyou dōu",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "都 есть, а вот 个 после 每 забыли.",
+     "en": "都 is there, but 个 after 每 is forgotten."
+    },
+    {
+     "text": "每个朋友都",
+     "reading": "měi ge péngyou dōu",
+     "right": true,
+     "tag": null,
+     "ru": "每个朋友 и 都 перед 喜欢: ничего не пропущено.",
+     "en": "每个朋友 and 都 before 喜欢: nothing is left out."
+    },
+    {
+     "text": "每个朋友",
+     "reading": "měi ge péngyou",
+     "right": false,
+     "tag": "zh-dou-omitted",
+     "ru": "个 есть, но перед 喜欢 нет слова 都.",
+     "en": "个 is there, but there is no 都 before 喜欢."
+    }
+   ],
+   "translation_ru": "Эта игра очень интересная, она нравится каждому моему другу.",
+   "gloss": "好玩 hǎowán — интересный, весёлый"
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Я каждый день учу китайский»?",
+   "full": "我每天都学习汉语。",
+   "full_reading": "Wǒ měi tiān dōu xuéxí Hànyǔ.",
+   "options": [
+    {
+     "text": "我每个天都学习汉语。",
+     "reading": "Wǒ měi ge tiān dōu xuéxí Hànyǔ.",
+     "right": false,
+     "tag": "zh-ge-before-tian-nian",
+     "ru": "天 считают без 个: 三天, 每天.",
+     "en": "天 is counted with no 个: 三天, 每天."
+    },
+    {
+     "text": "我每天都学习汉语。",
+     "reading": "Wǒ měi tiān dōu xuéxí Hànyǔ.",
+     "right": true,
+     "tag": null,
+     "ru": "Время стоит до глагола: 每天, 都, 学习.",
+     "en": "The time stands before the verb: 每天, 都, 学习."
+    },
+    {
+     "text": "我学习汉语每天。",
+     "reading": "Wǒ xuéxí Hànyǔ měi tiān.",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "По-русски «каждый день» может стоять в конце, а 每天 нужно до 学习.",
+     "en": "In Russian \"every day\" can stand at the end, but 每天 is needed before 学习."
+    }
+   ],
+   "translation_ru": "Я каждый день учу китайский.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "pick_sentence",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Как сказать: «Мы каждый год вместе смотрим этот матч»?",
+   "full": "我们每年都一起看这个比赛。",
+   "full_reading": "Wǒmen měi nián dōu yìqǐ kàn zhège bǐsài.",
+   "options": [
+    {
+     "text": "我们一起看这个比赛每年。",
+     "reading": "Wǒmen yìqǐ kàn zhège bǐsài měi nián.",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "每年 не закрывает фразу, оно стоит сразу после 我们.",
+     "en": "每年 does not close the sentence, it stands right after 我们."
+    },
+    {
+     "text": "我们每个年都一起看这个比赛。",
+     "reading": "Wǒmen měi ge nián dōu yìqǐ kàn zhège bǐsài.",
+     "right": false,
+     "tag": "zh-ge-before-tian-nian",
+     "ru": "每个 подошло бы к 比赛, но не к 年.",
+     "en": "每个 would fit 比赛, but it does not fit 年."
+    },
+    {
+     "text": "我们每年都一起看这个比赛。",
+     "reading": "Wǒmen měi nián dōu yìqǐ kàn zhège bǐsài.",
+     "right": true,
+     "tag": null,
+     "ru": "每年都 идёт раньше, чем 一起看.",
+     "en": "每年都 comes before 一起看."
+    }
+   ],
+   "translation_ru": "Мы каждый год вместе смотрим этот матч.",
+   "gloss": "比赛 bǐsài — матч, соревнование"
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «У каждого ученика есть компьютер»?",
+   "full": "每个学生都有电脑。",
+   "full_reading": "Měi ge xuésheng dōu yǒu diànnǎo.",
+   "options": [
+    {
+     "text": "每个学生都有电脑。",
+     "reading": "Měi ge xuésheng dōu yǒu diànnǎo.",
+     "right": true,
+     "tag": null,
+     "ru": "每个学生, потом 都, потом 有电脑.",
+     "en": "每个学生, then 都, then 有电脑."
+    },
+    {
+     "text": "每个学生有都电脑。",
+     "reading": "Měi ge xuésheng yǒu dōu diànnǎo.",
+     "right": false,
+     "tag": "zh-dou-after-verb",
+     "ru": "都 поставлено после 有, а нужно до него.",
+     "en": "都 is put after 有, but it is needed before it."
+    },
+    {
+     "text": "每学生都有电脑。",
+     "reading": "Měi xuésheng dōu yǒu diànnǎo.",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "После 每 пропущено 个: 每个学生.",
+     "en": "个 is left out after 每: 每个学生."
+    }
+   ],
+   "translation_ru": "У каждого ученика есть компьютер.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "我有四个队友，今天___很忙。",
+   "reading": "Wǒ yǒu sì ge duìyǒu, jīntiān ___ hěn máng.",
+   "full": "我有四个队友，今天他们每个人都很忙。",
+   "full_reading": "Wǒ yǒu sì ge duìyǒu, jīntiān tāmen měi ge rén dōu hěn máng.",
+   "options": [
+    {
+     "text": "每个他们都",
+     "reading": "měi ge tāmen dōu",
+     "right": false,
+     "tag": "zh-mei-before-pronoun",
+     "ru": "他们 и 每个 стоят наоборот, и пропало 人: 他们每个人.",
+     "en": "他们 and 每个 are the wrong way round, and 人 is missing: 他们每个人."
+    },
+    {
+     "text": "他们都每个人",
+     "reading": "tāmen dōu měi ge rén",
+     "right": false,
+     "tag": "zh-dou-before-mei",
+     "ru": "他们都 само по себе верно, но с 每个人 слово 都 идёт после него.",
+     "en": "他们都 is fine by itself, but with 每个人 the word 都 comes after it."
+    },
+    {
+     "text": "他们每个人都",
+     "reading": "tāmen měi ge rén dōu",
+     "right": true,
+     "tag": null,
+     "ru": "Кто, 他们, потом 每个人, и 都 перед 很忙.",
+     "en": "Who, 他们, then 每个人, and 都 before 很忙."
+    }
+   ],
+   "translation_ru": "У меня четыре товарища по команде, сегодня каждый из них занят.",
+   "gloss": "队友 duìyǒu — товарищ по команде"
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "您会说英语吗？",
+   "reading": "Nín huì shuō Yīngyǔ ma?",
+   "full": "会，我每天都看英语书。",
+   "full_reading": "Huì, wǒ měi tiān dōu kàn Yīngyǔ shū.",
+   "options": [
+    {
+     "text": "会，我每天看都英语书。",
+     "reading": "Huì, wǒ měi tiān kàn dōu Yīngyǔ shū.",
+     "right": false,
+     "tag": "zh-dou-after-verb",
+     "ru": "После 看 должно идти 英语书, а 都 — перед 看.",
+     "en": "英语书 should come after 看, and 都 before 看."
+    },
+    {
+     "text": "会，我每天都看英语书。",
+     "reading": "Huì, wǒ měi tiān dōu kàn Yīngyǔ shū.",
+     "right": true,
+     "tag": null,
+     "ru": "Привычка на каждый день: 每天都 и глагол 看.",
+     "en": "An everyday habit: 每天都 and the verb 看."
+    },
+    {
+     "text": "会，我看英语书每天。",
+     "reading": "Huì, wǒ kàn Yīngyǔ shū měi tiān.",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "«Читаю каждый день» — порядок русский. 每天 ставят после 我.",
+     "en": "\"Read every day\" is the Russian order. 每天 goes after 我."
+    }
+   ],
+   "translation_ru": "— Вы говорите по-английски? — Да, я каждый день читаю английские книги.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Каждый из них любит учителя Вана»?",
+   "full": "他们每个人都喜欢王老师。",
+   "full_reading": "Tāmen měi ge rén dōu xǐhuan Wáng lǎoshī.",
+   "options": [
+    {
+     "text": "他们每个人都喜欢王老师。",
+     "reading": "Tāmen měi ge rén dōu xǐhuan Wáng lǎoshī.",
+     "right": true,
+     "tag": null,
+     "ru": "«Каждый из них» — 他们每个人, дальше 都 и глагол.",
+     "en": "\"Each of them\" is 他们每个人, then 都 and the verb."
+    },
+    {
+     "text": "他们每个人喜欢王老师。",
+     "reading": "Tāmen měi ge rén xǐhuan Wáng lǎoshī.",
+     "right": false,
+     "tag": "zh-dou-omitted",
+     "ru": "Начало верное, но перед 喜欢 пропало 都.",
+     "en": "The beginning is right, but 都 is missing before 喜欢."
+    },
+    {
+     "text": "每个他们都喜欢王老师。",
+     "reading": "Měi ge tāmen dōu xǐhuan Wáng lǎoshī.",
+     "right": false,
+     "tag": "zh-mei-before-pronoun",
+     "ru": "«Каждый» по-русски первое, а здесь сначала 他们, потом 每个人.",
+     "en": "\"Each\" comes first in Russian, but here 他们 is first, then 每个人."
+    }
+   ],
+   "translation_ru": "Каждый из них любит учителя Вана.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "pick_sentence",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Как сказать: «Каждый из вас — мой хороший друг»?",
+   "full": "你们每个人都是我的好朋友。",
+   "full_reading": "Nǐmen měi ge rén dōu shì wǒ de hǎo péngyou.",
+   "options": [
+    {
+     "text": "你们每个人都是我的好朋友。",
+     "reading": "Nǐmen měi ge rén dōu shì wǒ de hǎo péngyou.",
+     "right": true,
+     "tag": null,
+     "ru": "你们, потом 每个人, и 都 перед 是.",
+     "en": "你们, then 每个人, and 都 before 是."
+    },
+    {
+     "text": "你们都每个人是我的好朋友。",
+     "reading": "Nǐmen dōu měi ge rén shì wǒ de hǎo péngyou.",
+     "right": false,
+     "tag": "zh-dou-before-mei",
+     "ru": "都 должно стоять после 每个人, прямо перед 是.",
+     "en": "都 should stand after 每个人, right before 是."
+    },
+    {
+     "text": "每个你们都是我的好朋友。",
+     "reading": "Měi ge nǐmen dōu shì wǒ de hǎo péngyou.",
+     "right": false,
+     "tag": "zh-mei-before-pronoun",
+     "ru": "每个 не ставят перед 你们. Скажи 你们每个人.",
+     "en": "每个 does not go before 你们. Say 你们每个人."
+    }
+   ],
+   "translation_ru": "Каждый из вас — мой хороший друг.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "安娜很喜欢中国，她___。",
+   "reading": "Ānnà hěn xǐhuan Zhōngguó, tā ___.",
+   "full": "安娜很喜欢中国，她每年都去中国。",
+   "full_reading": "Ānnà hěn xǐhuan Zhōngguó, tā měi nián dōu qù Zhōngguó.",
+   "options": [
+    {
+     "text": "每个年都去中国",
+     "reading": "měi ge nián dōu qù Zhōngguó",
+     "right": false,
+     "tag": "zh-ge-before-tian-nian",
+     "ru": "С 年, как и с 天, слово 个 не ставят.",
+     "en": "年, like 天, does not take the word 个."
+    },
+    {
+     "text": "去中国每年",
+     "reading": "qù Zhōngguó měi nián",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "Сначала скажи когда, 每年, а потом куда.",
+     "en": "First say when, 每年, and then where to."
+    },
+    {
+     "text": "每年都去中国",
+     "reading": "měi nián dōu qù Zhōngguó",
+     "right": true,
+     "tag": null,
+     "ru": "«Каждый год» — 每年, без 个, и стоит до 去.",
+     "en": "\"Every year\" is 每年, with no 个, and it stands before 去."
+    }
+   ],
+   "translation_ru": "Анне очень нравится Китай, она каждый год ездит в Китай.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你的公司远吗？",
+   "reading": "Nǐ de gōngsī yuǎn ma?",
+   "full": "很远，我每天都坐地铁去。",
+   "full_reading": "Hěn yuǎn, wǒ měi tiān dōu zuò dìtiě qù.",
+   "options": [
+    {
+     "text": "很远，我每个天都坐地铁去。",
+     "reading": "Hěn yuǎn, wǒ měi ge tiān dōu zuò dìtiě qù.",
+     "right": false,
+     "tag": "zh-ge-before-tian-nian",
+     "ru": "每 и 天 стоят вплотную, ничего между ними нет.",
+     "en": "每 and 天 stand side by side, with nothing between them."
+    },
+    {
+     "text": "很远，我每天都坐地铁去。",
+     "reading": "Hěn yuǎn, wǒ měi tiān dōu zuò dìtiě qù.",
+     "right": true,
+     "tag": null,
+     "ru": "Время, потом на чём и куда: 每天都, 坐地铁去.",
+     "en": "The time, then how you go: 每天都, 坐地铁去."
+    },
+    {
+     "text": "很远，我坐地铁去每天。",
+     "reading": "Hěn yuǎn, wǒ zuò dìtiě qù měi tiān.",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "Дорога названа раньше времени, а нужно сначала 每天.",
+     "en": "The way is named before the time, but 每天 is needed first."
+    }
+   ],
+   "translation_ru": "— Твоя компания далеко? — Далеко, я каждый день езжу на метро.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "A: 你们认识李医生吗？ B: 认识，这儿的___认识他。",
+   "reading": "A: Nǐmen rènshi Lǐ yīshēng ma? B: Rènshi, zhèr de ___ rènshi tā.",
+   "full": "A: 你们认识李医生吗？ B: 认识，这儿的每个护士都认识他。",
+   "full_reading": "A: Nǐmen rènshi Lǐ yīshēng ma? B: Rènshi, zhèr de měi ge hùshi dōu rènshi tā.",
+   "options": [
+    {
+     "text": "都每个护士",
+     "reading": "dōu měi ge hùshi",
+     "right": false,
+     "tag": "zh-dou-before-mei",
+     "ru": "Переставь 都: оно идёт после 护士.",
+     "en": "Move 都: it comes after 护士."
+    },
+    {
+     "text": "每个护士都",
+     "reading": "měi ge hùshi dōu",
+     "right": true,
+     "tag": null,
+     "ru": "Кто именно, 每个护士, и 都 прямо перед 认识.",
+     "en": "Who exactly, 每个护士, and 都 right before 认识."
+    },
+    {
+     "text": "每个护士",
+     "reading": "měi ge hùshi",
+     "right": false,
+     "tag": "zh-dou-omitted",
+     "ru": "每 и 都 здесь работают вместе. Не хватает 都.",
+     "en": "每 and 都 work together here. 都 is missing."
+    }
+   ],
+   "translation_ru": "— Вы знаете доктора Ли? — Знаем, здесь его знает каждая медсестра.",
+   "gloss": "护士 hùshi — медсестра, медбрат"
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Здесь каждая книга дорогая»?",
+   "full": "这儿的每本书都很贵。",
+   "full_reading": "Zhèr de měi běn shū dōu hěn guì.",
+   "options": [
+    {
+     "text": "这儿的都每本书很贵。",
+     "reading": "Zhèr de dōu měi běn shū hěn guì.",
+     "right": false,
+     "tag": "zh-dou-before-mei",
+     "ru": "都 говорит о том, что названо раньше, поэтому стоит после 每本书.",
+     "en": "都 speaks about what is named before it, so it stands after 每本书."
+    },
+    {
+     "text": "这儿的每书都很贵。",
+     "reading": "Zhèr de měi shū dōu hěn guì.",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "«Каждая книга» — 每本书. 本 пропускать нельзя.",
+     "en": "\"Every book\" is 每本书. You cannot leave 本 out."
+    },
+    {
+     "text": "这儿的每本书都很贵。",
+     "reading": "Zhèr de měi běn shū dōu hěn guì.",
+     "right": true,
+     "tag": null,
+     "ru": "这儿的, потом 每本书, и 都 перед 很贵.",
+     "en": "这儿的, then 每本书, and 都 before 很贵."
+    }
+   ],
+   "translation_ru": "Здесь каждая книга дорогая.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "我的好朋友现在在美国，我们___。",
+   "reading": "Wǒ de hǎo péngyou xiànzài zài Měiguó, wǒmen ___.",
+   "full": "我的好朋友现在在美国，我们每天都打电话。",
+   "full_reading": "Wǒ de hǎo péngyou xiànzài zài Měiguó, wǒmen měi tiān dōu dǎ diànhuà.",
+   "options": [
+    {
+     "text": "每天都打电话",
+     "reading": "měi tiān dōu dǎ diànhuà",
+     "right": true,
+     "tag": null,
+     "ru": "Как часто, 每天都, и что делаем, 打电话.",
+     "en": "How often, 每天都, and what we do, 打电话."
+    },
+    {
+     "text": "每个天都打电话",
+     "reading": "měi ge tiān dōu dǎ diànhuà",
+     "right": false,
+     "tag": "zh-ge-before-tian-nian",
+     "ru": "«Каждый день» — просто 每天, слово 个 здесь лишнее.",
+     "en": "\"Every day\" is just 每天, and the word 个 is not needed here."
+    },
+    {
+     "text": "每天打都电话",
+     "reading": "měi tiān dǎ dōu diànhuà",
+     "right": false,
+     "tag": "zh-dou-after-verb",
+     "ru": "打电话 разбито словом 都. Верно 都打电话.",
+     "en": "打电话 is broken up by 都. It should be 都打电话."
+    }
+   ],
+   "translation_ru": "Мой хороший друг сейчас в США, мы каждый день созваниваемся.",
+   "gloss": "打电话 dǎ diànhuà — звонить, говорить по телефону"
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你的朋友们有自行车吗？",
+   "reading": "Nǐ de péngyoumen yǒu zìxíngchē ma?",
+   "full": "有，他们每个人都有自行车。",
+   "full_reading": "Yǒu, tāmen měi ge rén dōu yǒu zìxíngchē.",
+   "options": [
+    {
+     "text": "有，每个他们都有自行车。",
+     "reading": "Yǒu, měi ge tāmen dōu yǒu zìxíngchē.",
+     "right": false,
+     "tag": "zh-mei-before-pronoun",
+     "ru": "После 每个 ставят 人, а не 他们: 他们每个人.",
+     "en": "After 每个 you put 人, not 他们: 他们每个人."
+    },
+    {
+     "text": "有，他们都每个人有自行车。",
+     "reading": "Yǒu, tāmen dōu měi ge rén yǒu zìxíngchē.",
+     "right": false,
+     "tag": "zh-dou-before-mei",
+     "ru": "都 должно стоять рядом с 有, после 每个人.",
+     "en": "都 should stand next to 有, after 每个人."
+    },
+    {
+     "text": "有，他们每个人都有自行车。",
+     "reading": "Yǒu, tāmen měi ge rén dōu yǒu zìxíngchē.",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала о ком речь, 他们, потом 每个人都.",
+     "en": "First who we are talking about, 他们, then 每个人都."
+    }
+   ],
+   "translation_ru": "— У твоих друзей есть велосипеды? — Есть, у каждого из них есть велосипед.",
+   "gloss": "自行车 zìxíngchē — велосипед"
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "李老师有很多书，___很新。",
+   "reading": "Lǐ lǎoshī yǒu hěn duō shū, ___ hěn xīn.",
+   "full": "李老师有很多书，每本书都很新。",
+   "full_reading": "Lǐ lǎoshī yǒu hěn duō shū, měi běn shū dōu hěn xīn.",
+   "options": [
+    {
+     "text": "都每本书",
+     "reading": "dōu měi běn shū",
+     "right": false,
+     "tag": "zh-dou-before-mei",
+     "ru": "Сначала 每本书, и только потом 都.",
+     "en": "First 每本书, and only then 都."
+    },
+    {
+     "text": "每本书都",
+     "reading": "měi běn shū dōu",
+     "right": true,
+     "tag": null,
+     "ru": "У книг своё счётное слово: 每本书, и дальше 都.",
+     "en": "Books have their own measure word: 每本书, and then 都."
+    },
+    {
+     "text": "每书都",
+     "reading": "měi shū dōu",
+     "right": false,
+     "tag": "zh-measure-omitted",
+     "ru": "После 每 нужно счётное слово книг, 本.",
+     "en": "After 每 you need the measure word for books, 本."
+    }
+   ],
+   "translation_ru": "У учителя Ли много книг, каждая книга новая.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-mei-dou",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你常常给妈妈打电话吗？",
+   "reading": "Nǐ chángcháng gěi māma dǎ diànhuà ma?",
+   "full": "对，我每天都给她打电话。",
+   "full_reading": "Duì, wǒ měi tiān dōu gěi tā dǎ diànhuà.",
+   "options": [
+    {
+     "text": "对，我每天都给她打电话。",
+     "reading": "Duì, wǒ měi tiān dōu gěi tā dǎ diànhuà.",
+     "right": true,
+     "tag": null,
+     "ru": "После 我 идёт время, 每天都, а потом 给她打电话.",
+     "en": "After 我 comes the time, 每天都, and then 给她打电话."
+    },
+    {
+     "text": "对，我给她打电话每天。",
+     "reading": "Duì, wǒ gěi tā dǎ diànhuà měi tiān.",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "В вопросе 常常 стоит до действия. Там же место и для 每天.",
+     "en": "In the question 常常 stands before the action. That is the place for 每天 too."
+    },
+    {
+     "text": "对，我每个天都给她打电话。",
+     "reading": "Duì, wǒ měi ge tiān dōu gěi tā dǎ diànhuà.",
+     "right": false,
+     "tag": "zh-ge-before-tian-nian",
+     "ru": "Перед 天 убери 个: 每天.",
+     "en": "Take 个 away before 天: 每天."
+    }
+   ],
+   "translation_ru": "— Ты часто звонишь маме? — Да, я звоню ей каждый день.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "哪个城市大，北京___？",
+   "reading": "Nǎge chéngshì dà, Běijīng ___?",
+   "full": "哪个城市大，北京还是上海？",
+   "full_reading": "Nǎge chéngshì dà, Běijīng háishi Shànghǎi?",
+   "options": [
+    {
+     "text": "或者上海",
+     "reading": "huòzhě Shànghǎi",
+     "right": false,
+     "tag": "zh-huozhe-in-choice",
+     "ru": "或者 нужно в утверждении. Здесь спрашивают, какой из двух.",
+     "en": "或者 is for a statement. Here you ask which of the two."
+    },
+    {
+     "text": "还是上海",
+     "reading": "háishi Shànghǎi",
+     "right": true,
+     "tag": null,
+     "ru": "哪个 просит выбрать, а в вопросе с выбором «или» — это 还是.",
+     "en": "哪个 asks you to choose, and in such a question \"or\" is 还是."
+    },
+    {
+     "text": "还是上海吗",
+     "reading": "háishi Shànghǎi ma",
+     "right": false,
+     "tag": "zh-ma-with-haishi",
+     "ru": "还是 уже сделало вопрос, 吗 после него не ставят.",
+     "en": "还是 has already made the question, and 吗 is not added after it."
+    }
+   ],
+   "translation_ru": "Какой город больше, Пекин или Шанхай?",
+   "gloss": "城市 chéngshì — город"
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "医生，您好！我和我儿子来看病。",
+   "reading": "Yīshēng, nín hǎo! Wǒ hé wǒ érzi lái kàn bìng.",
+   "full": "您好！谁不舒服，您还是您儿子？",
+   "full_reading": "Nín hǎo! Shéi bù shūfu, nín háishi nín érzi?",
+   "options": [
+    {
+     "text": "您好！谁不舒服，您或者您儿子？",
+     "reading": "Nín hǎo! Shéi bù shūfu, nín huòzhě nín érzi?",
+     "right": false,
+     "tag": "zh-huozhe-in-choice",
+     "ru": "谁 просит указать одного, а с 或者 выбора нет.",
+     "en": "谁 asks for one person, but 或者 gives no choice."
+    },
+    {
+     "text": "您好！谁不舒服，您还是您儿子吗？",
+     "reading": "Nín hǎo! Shéi bù shūfu, nín háishi nín érzi ma?",
+     "right": false,
+     "tag": "zh-ma-with-haishi",
+     "ru": "После 还是 с двумя людьми фраза уже вопрос, без 吗.",
+     "en": "With 还是 between two people this is already a question, without 吗."
+    },
+    {
+     "text": "您好！谁不舒服，您还是您儿子？",
+     "reading": "Nín hǎo! Shéi bù shūfu, nín háishi nín érzi?",
+     "right": true,
+     "tag": null,
+     "ru": "Врач спрашивает, кто из двоих: 您还是您儿子.",
+     "en": "The doctor asks which of the two: 您还是您儿子."
+    }
+   ],
+   "translation_ru": "— Здравствуйте, доктор! Мы с сыном пришли на приём. — Здравствуйте! Кому нехорошо, вам или вашему сыну?",
+   "gloss": "看病 kàn bìng — ходить на приём к врачу"
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 你想吃什么？ B: 我___米饭。",
+   "reading": "A: Nǐ xiǎng chī shénme? B: Wǒ ___ mǐfàn.",
+   "full": "A: 你想吃什么？ B: 我想吃鱼或者米饭。",
+   "full_reading": "A: Nǐ xiǎng chī shénme? B: Wǒ xiǎng chī yú huòzhě mǐfàn.",
+   "options": [
+    {
+     "text": "想吃鱼或者",
+     "reading": "xiǎng chī yú huòzhě",
+     "right": true,
+     "tag": null,
+     "ru": "Спросили, что хочешь, и ты согласен на любое из двух: 或者.",
+     "en": "You were asked what you want, and either one is fine for you: 或者."
+    },
+    {
+     "text": "想鱼或者",
+     "reading": "xiǎng yú huòzhě",
+     "right": false,
+     "tag": "zh-xiang-noun",
+     "ru": "В вопросе есть 吃, и в ответе после 想 оно тоже нужно.",
+     "en": "The question has 吃, and the answer needs it after 想 too."
+    },
+    {
+     "text": "想吃鱼还是",
+     "reading": "xiǎng chī yú háishi",
+     "right": false,
+     "tag": "zh-haishi-in-statement",
+     "ru": "Вопрос уже задан, а это ответ. В нём «или» — 或者.",
+     "en": "The question is over, and this is the answer. Here \"or\" is 或者."
+    }
+   ],
+   "translation_ru": "— Что ты хочешь съесть? — Я хочу рыбу или рис.",
+   "gloss": "米饭 mǐfàn — рис (варёный)"
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "你星期天做什么？",
+   "reading": "Nǐ xīngqītiān zuò shénme?",
+   "full": "我星期天常常看中国电影或者美国电影。",
+   "full_reading": "Wǒ xīngqītiān chángcháng kàn Zhōngguó diànyǐng huòzhě Měiguó diànyǐng.",
+   "options": [
+    {
+     "text": "我常常看中国电影或者美国电影星期天。",
+     "reading": "Wǒ chángcháng kàn Zhōngguó diànyǐng huòzhě Měiguó diànyǐng xīngqītiān.",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "В вопросе 星期天 стоит перед 做. В ответе оно тоже раньше действия.",
+     "en": "In the question 星期天 is before 做. In the answer it comes before the action too."
+    },
+    {
+     "text": "我星期天常常看中国电影还是美国电影。",
+     "reading": "Wǒ xīngqītiān chángcháng kàn Zhōngguó diànyǐng háishi Měiguó diànyǐng.",
+     "right": false,
+     "tag": "zh-haishi-in-statement",
+     "ru": "Ты рассказываешь о себе, а 还是 было бы вопросом другу.",
+     "en": "You are telling about yourself, but 还是 would be a question to your friend."
+    },
+    {
+     "text": "我星期天常常看中国电影或者美国电影。",
+     "reading": "Wǒ xīngqītiān chángcháng kàn Zhōngguó diànyǐng huòzhě Měiguó diànyǐng.",
+     "right": true,
+     "tag": null,
+     "ru": "По воскресеньям бывает и так, и так: 或者.",
+     "en": "On Sundays it can be one or the other: 或者."
+    }
+   ],
+   "translation_ru": "— Что ты делаешь в воскресенье? — В воскресенье я часто смотрю китайские или американские фильмы.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "A: 比赛是今天___？ B: 是明天。",
+   "reading": "A: Bǐsài shì jīntiān ___? B: Shì míngtiān.",
+   "full": "A: 比赛是今天还是明天？ B: 是明天。",
+   "full_reading": "A: Bǐsài shì jīntiān háishi míngtiān? B: Shì míngtiān.",
+   "options": [
+    {
+     "text": "或者明天",
+     "reading": "huòzhě míngtiān",
+     "right": false,
+     "tag": "zh-huozhe-in-choice",
+     "ru": "Ответ называет один день, значит, спросили о выборе: 还是.",
+     "en": "The answer names one day, so the question was about a choice: 还是."
+    },
+    {
+     "text": "还是明天",
+     "reading": "háishi míngtiān",
+     "right": true,
+     "tag": null,
+     "ru": "Один день из двух: 今天还是明天.",
+     "en": "One day out of two: 今天还是明天."
+    },
+    {
+     "text": "还是明天吗",
+     "reading": "háishi míngtiān ma",
+     "right": false,
+     "tag": "zh-ma-with-haishi",
+     "ru": "吗 нужно в вопросе без 还是: 比赛是明天吗？",
+     "en": "吗 belongs in a question without 还是: 比赛是明天吗？"
+    }
+   ],
+   "translation_ru": "— Матч сегодня или завтра? — Завтра.",
+   "gloss": "比赛 bǐsài — матч, соревнование"
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Ты идёшь в магазин или домой? Я иду домой»?",
+   "full": "你去商店还是回家？我回家。",
+   "full_reading": "Nǐ qù shāngdiàn háishi huí jiā? Wǒ huí jiā.",
+   "options": [
+    {
+     "text": "你去商店还是回家？我回家。",
+     "reading": "Nǐ qù shāngdiàn háishi huí jiā? Wǒ huí jiā.",
+     "right": true,
+     "tag": null,
+     "ru": "В магазин — 去, домой — 回, а между ними 还是.",
+     "en": "To the shop is 去, home is 回, with 还是 between them."
+    },
+    {
+     "text": "你去商店还是去家？我回家。",
+     "reading": "Nǐ qù shāngdiàn háishi qù jiā? Wǒ huí jiā.",
+     "right": false,
+     "tag": "zh-qu-jia",
+     "ru": "Во второй фразе 回家 сказано верно. В вопросе нужно то же слово.",
+     "en": "The second sentence has the right word, 回家. The question needs it too."
+    },
+    {
+     "text": "你去商店还是回家吗？我回家。",
+     "reading": "Nǐ qù shāngdiàn háishi huí jiā ma? Wǒ huí jiā.",
+     "right": false,
+     "tag": "zh-ma-with-haishi",
+     "ru": "Порядок верный, лишнее только 吗 после 回家.",
+     "en": "The order is right, only the 吗 after 回家 is not needed."
+    }
+   ],
+   "translation_ru": "Ты идёшь в магазин или домой? Я иду домой.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "晚上我们看比赛吧！你想喝什么？",
+   "reading": "Wǎnshang wǒmen kàn bǐsài ba! Nǐ xiǎng hē shénme?",
+   "full": "我想喝可乐或者水。",
+   "full_reading": "Wǒ xiǎng hē kělè huòzhě shuǐ.",
+   "options": [
+    {
+     "text": "我想喝可乐或者水。",
+     "reading": "Wǒ xiǎng hē kělè huòzhě shuǐ.",
+     "right": true,
+     "tag": null,
+     "ru": "Тебе подойдёт любой из двух напитков: 或者.",
+     "en": "Either of the two drinks is fine for you: 或者."
+    },
+    {
+     "text": "我想可乐或者水。",
+     "reading": "Wǒ xiǎng kělè huòzhě shuǐ.",
+     "right": false,
+     "tag": "zh-xiang-noun",
+     "ru": "Напиток не ставят сразу после 想, сначала 喝.",
+     "en": "A drink does not come right after 想, 喝 goes first."
+    },
+    {
+     "text": "我想喝可乐还是水。",
+     "reading": "Wǒ xiǎng hē kělè háishi shuǐ.",
+     "right": false,
+     "tag": "zh-haishi-in-statement",
+     "ru": "还是 прозвучало бы как вопрос, а ты отвечаешь.",
+     "en": "还是 would sound like a question, but you are answering."
+    }
+   ],
+   "translation_ru": "— Давай вечером посмотрим матч! Что ты хочешь пить? — Я хочу колу или воду.",
+   "gloss": "可乐 kělè — кола"
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "谁高，你哥哥___？",
+   "reading": "Shéi gāo, nǐ gēge ___?",
+   "full": "谁高，你哥哥还是你弟弟？",
+   "full_reading": "Shéi gāo, nǐ gēge háishi nǐ dìdi?",
+   "options": [
+    {
+     "text": "还是你弟弟吗",
+     "reading": "háishi nǐ dìdi ma",
+     "right": false,
+     "tag": "zh-ma-with-haishi",
+     "ru": "В вопросе с 还是 нет места для 吗.",
+     "en": "There is no room for 吗 in a question with 还是."
+    },
+    {
+     "text": "或者你弟弟",
+     "reading": "huòzhě nǐ dìdi",
+     "right": false,
+     "tag": "zh-huozhe-in-choice",
+     "ru": "Вопрос 谁高 ждёт одного из братьев, поэтому 还是.",
+     "en": "The question 谁高 wants one of the brothers, so it is 还是."
+    },
+    {
+     "text": "还是你弟弟",
+     "reading": "háishi nǐ dìdi",
+     "right": true,
+     "tag": null,
+     "ru": "Два человека на выбор, и между ними 还是.",
+     "en": "Two people to choose from, with 还是 between them."
+    }
+   ],
+   "translation_ru": "Кто выше, твой старший брат или младший?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "这儿只有一杯咖啡。",
+   "reading": "Zhèr zhǐ yǒu yì bēi kāfēi.",
+   "full": "谁想喝咖啡，你还是安娜？",
+   "full_reading": "Shéi xiǎng hē kāfēi, nǐ háishi Ānnà?",
+   "options": [
+    {
+     "text": "谁想喝咖啡，你或者安娜？",
+     "reading": "Shéi xiǎng hē kāfēi, nǐ huòzhě Ānnà?",
+     "right": false,
+     "tag": "zh-huozhe-in-choice",
+     "ru": "Русское «или» в вопросе с 谁 — это 还是.",
+     "en": "The Russian \"or\" in a question with 谁 is 还是."
+    },
+    {
+     "text": "谁想喝咖啡，你还是安娜？",
+     "reading": "Shéi xiǎng hē kāfēi, nǐ háishi Ānnà?",
+     "right": true,
+     "tag": null,
+     "ru": "Чашка одна, пить будет кто-то один: 你还是安娜.",
+     "en": "There is one cup for one person: 你还是安娜."
+    },
+    {
+     "text": "谁想咖啡，你还是安娜？",
+     "reading": "Shéi xiǎng kāfēi, nǐ háishi Ānnà?",
+     "right": false,
+     "tag": "zh-xiang-noun",
+     "ru": "«Хочет кофе» — 想喝咖啡. Без 喝 после 想 нельзя.",
+     "en": "\"Wants coffee\" is 想喝咖啡. You cannot leave out 喝 after 想."
+    }
+   ],
+   "translation_ru": "— Здесь только одна чашка кофе. — Кто хочет кофе, ты или Анна?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "明天是妈妈的生日，我___衣服。",
+   "reading": "Míngtiān shì māma de shēngrì, wǒ ___ yīfu.",
+   "full": "明天是妈妈的生日，我想买书或者衣服。",
+   "full_reading": "Míngtiān shì māma de shēngrì, wǒ xiǎng mǎi shū huòzhě yīfu.",
+   "options": [
+    {
+     "text": "想买书还是",
+     "reading": "xiǎng mǎi shū háishi",
+     "right": false,
+     "tag": "zh-haishi-in-statement",
+     "ru": "Фраза кончается точкой, это не вопрос, и 还是 здесь не подходит.",
+     "en": "The sentence ends with a full stop, it is not a question, so 还是 does not fit."
+    },
+    {
+     "text": "想买书或者",
+     "reading": "xiǎng mǎi shū huòzhě",
+     "right": true,
+     "tag": null,
+     "ru": "Ты называешь два варианта, и подойдёт любой: 或者.",
+     "en": "You name two ideas and either is fine: 或者."
+    },
+    {
+     "text": "想书或者",
+     "reading": "xiǎng shū huòzhě",
+     "right": false,
+     "tag": "zh-xiang-noun",
+     "ru": "Что сделать с книгой? Нужно сказать: 想买书.",
+     "en": "Do what with the book? You have to say it: 想买书."
+    }
+   ],
+   "translation_ru": "Завтра у мамы день рождения, я хочу купить книгу или что-нибудь из одежды.",
+   "gloss": "生日 shēngrì — день рождения"
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "您喜欢看书吗？",
+   "reading": "Nín xǐhuan kàn shū ma?",
+   "full": "喜欢，我晚上看英语书或者汉语书。",
+   "full_reading": "Xǐhuan, wǒ wǎnshang kàn Yīngyǔ shū huòzhě Hànyǔ shū.",
+   "options": [
+    {
+     "text": "喜欢，我看英语书或者汉语书晚上。",
+     "reading": "Xǐhuan, wǒ kàn Yīngyǔ shū huòzhě Hànyǔ shū wǎnshang.",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "晚上 должно стоять после 我, до 看.",
+     "en": "晚上 should stand after 我, before 看."
+    },
+    {
+     "text": "喜欢，我晚上看英语书还是汉语书。",
+     "reading": "Xǐhuan, wǒ wǎnshang kàn Yīngyǔ shū háishi Hànyǔ shū.",
+     "right": false,
+     "tag": "zh-haishi-in-statement",
+     "ru": "На собеседовании ты отвечаешь, а не просишь выбрать: 或者.",
+     "en": "At the interview you answer and do not ask for a choice: 或者."
+    },
+    {
+     "text": "喜欢，我晚上看英语书或者汉语书。",
+     "reading": "Xǐhuan, wǒ wǎnshang kàn Yīngyǔ shū huòzhě Hànyǔ shū.",
+     "right": true,
+     "tag": null,
+     "ru": "Каждый вечер одно из двух, это не вопрос: 或者.",
+     "en": "One of the two in the evening, and it is not a question: 或者."
+    }
+   ],
+   "translation_ru": "— Вы любите читать? — Люблю, вечером я читаю английские или китайские книги.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "这件衣服很漂亮，那件也很漂亮。",
+   "reading": "Zhè jiàn yīfu hěn piàoliang, nà jiàn yě hěn piàoliang.",
+   "full": "哪件贵，这件还是那件？",
+   "full_reading": "Nǎ jiàn guì, zhè jiàn háishi nà jiàn?",
+   "options": [
+    {
+     "text": "哪件贵，这件还是那件？",
+     "reading": "Nǎ jiàn guì, zhè jiàn háishi nà jiàn?",
+     "right": true,
+     "tag": null,
+     "ru": "哪件 просит назвать одну вещь, и между ними стоит 还是.",
+     "en": "哪件 asks for one thing, and 还是 stands between the two."
+    },
+    {
+     "text": "哪件贵，这件还是那件吗？",
+     "reading": "Nǎ jiàn guì, zhè jiàn háishi nà jiàn ma?",
+     "right": false,
+     "tag": "zh-ma-with-haishi",
+     "ru": "哪件 и 还是 уже спрашивают. 吗 в конце не нужно.",
+     "en": "哪件 and 还是 already ask. No 吗 is needed at the end."
+    },
+    {
+     "text": "哪件贵，这件或者那件？",
+     "reading": "Nǎ jiàn guì, zhè jiàn huòzhě nà jiàn?",
+     "right": false,
+     "tag": "zh-huozhe-in-choice",
+     "ru": "После 哪件 нужен выбор, а 或者 оставляет обе вещи.",
+     "en": "After 哪件 you need a choice, but 或者 leaves both things in."
+    }
+   ],
+   "translation_ru": "— Эта вещь красивая, и та тоже красивая. — Какая дороже, эта или та?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "我今天很不舒服。",
+   "reading": "Wǒ jīntiān hěn bù shūfu.",
+   "full": "你去医院还是回家？",
+   "full_reading": "Nǐ qù yīyuàn háishi huí jiā?",
+   "options": [
+    {
+     "text": "你去医院还是去家？",
+     "reading": "Nǐ qù yīyuàn háishi qù jiā?",
+     "right": false,
+     "tag": "zh-qu-jia",
+     "ru": "去 подходит к 医院, но с 家 говорят 回.",
+     "en": "去 fits 医院, but with 家 you say 回."
+    },
+    {
+     "text": "你去医院还是回家吗？",
+     "reading": "Nǐ qù yīyuàn háishi huí jiā ma?",
+     "right": false,
+     "tag": "zh-ma-with-haishi",
+     "ru": "Хватает одного 还是. С 吗 получается два вопроса в одном.",
+     "en": "还是 alone is enough. With 吗 you get two questions in one."
+    },
+    {
+     "text": "你去医院还是回家？",
+     "reading": "Nǐ qù yīyuàn háishi huí jiā?",
+     "right": true,
+     "tag": null,
+     "ru": "Ты спрашиваешь о двух решениях: 去医院 или 回家.",
+     "en": "You ask about two plans: 去医院 or 回家."
+    }
+   ],
+   "translation_ru": "— Мне сегодня очень нехорошо. — Ты идёшь в больницу или домой?",
+   "gloss": "不舒服 bù shūfu — нездоровится"
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我爸爸不喜欢喝水，他___。",
+   "reading": "Wǒ bàba bù xǐhuan hē shuǐ, tā ___.",
+   "full": "我爸爸不喜欢喝水，他早上喝茶或者咖啡。",
+   "full_reading": "Wǒ bàba bù xǐhuan hē shuǐ, tā zǎoshang hē chá huòzhě kāfēi.",
+   "options": [
+    {
+     "text": "早上喝茶还是咖啡",
+     "reading": "zǎoshang hē chá háishi kāfēi",
+     "right": false,
+     "tag": "zh-haishi-in-statement",
+     "ru": "Здесь рассказывают о привычке, а не спрашивают. «Или» — 或者.",
+     "en": "This tells about a habit and does not ask. \"Or\" is 或者."
+    },
+    {
+     "text": "早上喝茶或者咖啡",
+     "reading": "zǎoshang hē chá huòzhě kāfēi",
+     "right": true,
+     "tag": null,
+     "ru": "Утром бывает и то, и другое: 茶或者咖啡, а 早上 стоит до 喝.",
+     "en": "In the morning it can be either: 茶或者咖啡, and 早上 stands before 喝."
+    },
+    {
+     "text": "喝茶或者咖啡早上",
+     "reading": "hē chá huòzhě kāfēi zǎoshang",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "或者 верно, но 早上 нужно поставить перед 喝.",
+     "en": "或者 is right, but 早上 has to go before 喝."
+    }
+   ],
+   "translation_ru": "Мой папа не любит пить воду, по утрам он пьёт чай или кофе.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "这个商店有手机，也有电脑。哪个贵，手机___？",
+   "reading": "Zhège shāngdiàn yǒu shǒujī, yě yǒu diànnǎo. Nǎge guì, shǒujī ___?",
+   "full": "这个商店有手机，也有电脑。哪个贵，手机还是电脑？",
+   "full_reading": "Zhège shāngdiàn yǒu shǒujī, yě yǒu diànnǎo. Nǎge guì, shǒujī háishi diànnǎo?",
+   "options": [
+    {
+     "text": "还是电脑",
+     "reading": "háishi diànnǎo",
+     "right": true,
+     "tag": null,
+     "ru": "哪个贵 — вопрос с выбором, значит, 还是.",
+     "en": "哪个贵 is a question with a choice, so it is 还是."
+    },
+    {
+     "text": "还是电脑吗",
+     "reading": "háishi diànnǎo ma",
+     "right": false,
+     "tag": "zh-ma-with-haishi",
+     "ru": "Выбор из двух вещей спрашивают без 吗.",
+     "en": "You ask about a choice of two things with no 吗."
+    },
+    {
+     "text": "或者电脑",
+     "reading": "huòzhě diànnǎo",
+     "right": false,
+     "tag": "zh-huozhe-in-choice",
+     "ru": "По-русски «или» одно, а в таком вопросе 或者 не подходит.",
+     "en": "Russian has one word for \"or\", but 或者 does not fit a question like this."
+    }
+   ],
+   "translation_ru": "В этом магазине есть телефоны, есть и компьютеры. Что дороже, телефон или компьютер?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 你去公园___？ B: 我很累，我回家。",
+   "reading": "A: Nǐ qù gōngyuán ___? B: Wǒ hěn lèi, wǒ huí jiā.",
+   "full": "A: 你去公园还是回家？ B: 我很累，我回家。",
+   "full_reading": "A: Nǐ qù gōngyuán háishi huí jiā? B: Wǒ hěn lèi, wǒ huí jiā.",
+   "options": [
+    {
+     "text": "还是回家",
+     "reading": "háishi huí jiā",
+     "right": true,
+     "tag": null,
+     "ru": "Два пути на выбор — 还是, а «домой» — 回家.",
+     "en": "Two ways to choose from take 还是, and \"home\" is 回家."
+    },
+    {
+     "text": "还是去家",
+     "reading": "háishi qù jiā",
+     "right": false,
+     "tag": "zh-qu-jia",
+     "ru": "还是 верно, но к себе домой не 去, а 回: 回家.",
+     "en": "还是 is right, but for your own home you use 回, not 去: 回家."
+    },
+    {
+     "text": "或者回家",
+     "reading": "huòzhě huí jiā",
+     "right": false,
+     "tag": "zh-huozhe-in-choice",
+     "ru": "Домой сказано верно, но «или» в вопросе с выбором — 还是.",
+     "en": "\"Home\" is right, but \"or\" in a question with a choice is 还是."
+    }
+   ],
+   "translation_ru": "— Ты идёшь в парк или домой? — Я без сил, я иду домой.",
+   "gloss": "公园 gōngyuán — парк"
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Я хочу купить стол или стул»?",
+   "full": "我想买桌子或者椅子。",
+   "full_reading": "Wǒ xiǎng mǎi zhuōzi huòzhě yǐzi.",
+   "options": [
+    {
+     "text": "我想买桌子还是椅子。",
+     "reading": "Wǒ xiǎng mǎi zhuōzi háishi yǐzi.",
+     "right": false,
+     "tag": "zh-haishi-in-statement",
+     "ru": "Это желание, а не вопрос «что из двух», поэтому 或者.",
+     "en": "This is a wish, not the question \"which of the two\", so it is 或者."
+    },
+    {
+     "text": "我想桌子或者椅子。",
+     "reading": "Wǒ xiǎng zhuōzi huòzhě yǐzi.",
+     "right": false,
+     "tag": "zh-xiang-noun",
+     "ru": "«Купить» пропало: между 想 и 桌子 нужно 买.",
+     "en": "\"Buy\" is missing: 买 is needed between 想 and 桌子."
+    },
+    {
+     "text": "我想买桌子或者椅子。",
+     "reading": "Wǒ xiǎng mǎi zhuōzi huòzhě yǐzi.",
+     "right": true,
+     "tag": null,
+     "ru": "想买 и две вещи, между ними 或者.",
+     "en": "想买 and two things, with 或者 between them."
+    }
+   ],
+   "translation_ru": "Я хочу купить стол или стул.",
+   "gloss": "椅子 yǐzi — стул"
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "pick_sentence",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Как сказать: «Вечером мы играем вместе с Анной или Марком»?",
+   "full": "我们晚上跟安娜或者马克一起玩。",
+   "full_reading": "Wǒmen wǎnshang gēn Ānnà huòzhě Mǎkè yìqǐ wán.",
+   "options": [
+    {
+     "text": "我们晚上跟安娜还是马克一起玩。",
+     "reading": "Wǒmen wǎnshang gēn Ānnà háishi Mǎkè yìqǐ wán.",
+     "right": false,
+     "tag": "zh-haishi-in-statement",
+     "ru": "Точка в конце говорит, что это не вопрос. Нужно 或者.",
+     "en": "The full stop shows that this is not a question. You need 或者."
+    },
+    {
+     "text": "我们晚上跟安娜或者马克一起玩。",
+     "reading": "Wǒmen wǎnshang gēn Ānnà huòzhě Mǎkè yìqǐ wán.",
+     "right": true,
+     "tag": null,
+     "ru": "Играть можем и с ней, и с ним: 安娜或者马克.",
+     "en": "We may play with her or with him: 安娜或者马克."
+    },
+    {
+     "text": "我们跟安娜或者马克一起玩晚上。",
+     "reading": "Wǒmen gēn Ānnà huòzhě Mǎkè yìqǐ wán wǎnshang.",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "Имена соединены верно, а 晚上 стоит слишком поздно.",
+     "en": "The names are joined correctly, but 晚上 comes too late."
+    }
+   ],
+   "translation_ru": "Вечером мы играем вместе с Анной или Марком.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "我和小李明天都不忙，我们一起玩吧！",
+   "reading": "Wǒ hé Xiǎo Lǐ míngtiān dōu bù máng, wǒmen yìqǐ wán ba!",
+   "full": "好！去谁家，你家还是小李家？",
+   "full_reading": "Hǎo! Qù shéi jiā, nǐ jiā háishi Xiǎo Lǐ jiā?",
+   "options": [
+    {
+     "text": "好！去谁家，你家还是小李家吗？",
+     "reading": "Hǎo! Qù shéi jiā, nǐ jiā háishi Xiǎo Lǐ jiā ma?",
+     "right": false,
+     "tag": "zh-ma-with-haishi",
+     "ru": "Убери 吗: вопрос держится на 谁 и 还是.",
+     "en": "Take 吗 away: 谁 and 还是 make the question."
+    },
+    {
+     "text": "好！去谁家，你家还是小李家？",
+     "reading": "Hǎo! Qù shéi jiā, nǐ jiā háishi Xiǎo Lǐ jiā?",
+     "right": true,
+     "tag": null,
+     "ru": "谁家 — вопрос о выборе, и два дома соединяет 还是.",
+     "en": "谁家 asks for a choice, and 还是 joins the two homes."
+    },
+    {
+     "text": "好！去谁家，你家或者小李家？",
+     "reading": "Hǎo! Qù shéi jiā, nǐ jiā huòzhě Xiǎo Lǐ jiā?",
+     "right": false,
+     "tag": "zh-huozhe-in-choice",
+     "ru": "Друг должен выбрать один дом, поэтому 或者 здесь не говорят.",
+     "en": "Your friend has to choose one home, so 或者 is not used here."
+    }
+   ],
+   "translation_ru": "— Мы с Сяо Ли завтра оба свободны, давай поиграем вместе! — Давай! К кому пойдём, к тебе или к Сяо Ли?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "今天很冷，我___咖啡。",
+   "reading": "Jīntiān hěn lěng, wǒ ___ kāfēi.",
+   "full": "今天很冷，我想喝茶或者咖啡。",
+   "full_reading": "Jīntiān hěn lěng, wǒ xiǎng hē chá huòzhě kāfēi.",
+   "options": [
+    {
+     "text": "想茶或者",
+     "reading": "xiǎng chá huòzhě",
+     "right": false,
+     "tag": "zh-xiang-noun",
+     "ru": "После 想 нужно действие: 想喝茶.",
+     "en": "After 想 you need an action: 想喝茶."
+    },
+    {
+     "text": "想喝茶还是",
+     "reading": "xiǎng hē chá háishi",
+     "right": false,
+     "tag": "zh-haishi-in-statement",
+     "ru": "还是 просит выбрать, а здесь никого не спрашивают.",
+     "en": "还是 asks for a choice, but nobody is asked here."
+    },
+    {
+     "text": "想喝茶或者",
+     "reading": "xiǎng hē chá huòzhě",
+     "right": true,
+     "tag": null,
+     "ru": "Подойдёт и чай, и кофе, это утверждение: 或者.",
+     "en": "Tea or coffee will do, and this is a statement: 或者."
+    }
+   ],
+   "translation_ru": "Сегодня холодно, я хочу выпить чаю или кофе.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Мы вечером часто едим рыбу или рис»?",
+   "full": "我们晚上常常吃鱼或者米饭。",
+   "full_reading": "Wǒmen wǎnshang chángcháng chī yú huòzhě mǐfàn.",
+   "options": [
+    {
+     "text": "我们晚上常常吃鱼或者米饭。",
+     "reading": "Wǒmen wǎnshang chángcháng chī yú huòzhě mǐfàn.",
+     "right": true,
+     "tag": null,
+     "ru": "Когда, как часто, что едим, и 或者 между двумя блюдами.",
+     "en": "When, how often, what we eat, and 或者 between the two dishes."
+    },
+    {
+     "text": "我们晚上常常吃鱼还是米饭。",
+     "reading": "Wǒmen wǎnshang chángcháng chī yú háishi mǐfàn.",
+     "right": false,
+     "tag": "zh-haishi-in-statement",
+     "ru": "常常 показывает привычку. Выбирать не просят, нужно 或者.",
+     "en": "常常 shows a habit. Nobody has to choose, so you need 或者."
+    },
+    {
+     "text": "我们常常吃鱼或者米饭晚上。",
+     "reading": "Wǒmen chángcháng chī yú huòzhě mǐfàn wǎnshang.",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "По-русски «вечером» стоит где угодно, а 晚上 — до 吃.",
+     "en": "In Russian \"in the evening\" can stand anywhere, but 晚上 comes before 吃."
+    }
+   ],
+   "translation_ru": "Мы вечером часто едим рыбу или рис.",
+   "gloss": "米饭 mǐfàn — рис (варёный)"
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "A: 明天您坐地铁来___？ B: 我坐地铁来。",
+   "reading": "A: Míngtiān nín zuò dìtiě lái ___? B: Wǒ zuò dìtiě lái.",
+   "full": "A: 明天您坐地铁来还是坐出租车来？ B: 我坐地铁来。",
+   "full_reading": "A: Míngtiān nín zuò dìtiě lái háishi zuò chūzūchē lái? B: Wǒ zuò dìtiě lái.",
+   "options": [
+    {
+     "text": "或者坐出租车来",
+     "reading": "huòzhě zuò chūzūchē lái",
+     "right": false,
+     "tag": "zh-huozhe-in-choice",
+     "ru": "С 或者 подойдёт и то, и другое, а здесь просят выбрать.",
+     "en": "With 或者 either one is fine, but here you are asked to choose."
+    },
+    {
+     "text": "还是坐出租车来吗",
+     "reading": "háishi zuò chūzūchē lái ma",
+     "right": false,
+     "tag": "zh-ma-with-haishi",
+     "ru": "На вопрос с 还是 не ответишь «да», поэтому 吗 лишнее.",
+     "en": "You cannot answer a 还是 question with \"yes\", so 吗 is not needed."
+    },
+    {
+     "text": "还是坐出租车来",
+     "reading": "háishi zuò chūzūchē lái",
+     "right": true,
+     "tag": null,
+     "ru": "В ответе выбрано одно, 坐地铁来. Такой вопрос строят с 还是.",
+     "en": "The answer picks one, 坐地铁来. A question like that is built with 还是."
+    }
+   ],
+   "translation_ru": "— Завтра вы приедете на метро или на такси? — Я приеду на метро.",
+   "gloss": "出租车 chūzūchē — такси"
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "A: 晚上你去网吧___？ B: 我回家玩。",
+   "reading": "A: Wǎnshang nǐ qù wǎngbā ___? B: Wǒ huí jiā wán.",
+   "full": "A: 晚上你去网吧还是回家？ B: 我回家玩。",
+   "full_reading": "A: Wǎnshang nǐ qù wǎngbā háishi huí jiā? B: Wǒ huí jiā wán.",
+   "options": [
+    {
+     "text": "还是去家",
+     "reading": "háishi qù jiā",
+     "right": false,
+     "tag": "zh-qu-jia",
+     "ru": "По-русски «пойдёшь» одно и для клуба, и для дома, а здесь нужно 回家.",
+     "en": "In Russian one verb fits the club and home, but here you need 回家."
+    },
+    {
+     "text": "还是回家",
+     "reading": "háishi huí jiā",
+     "right": true,
+     "tag": null,
+     "ru": "В ответе тоже 回家, и выбран один вариант.",
+     "en": "The answer has 回家 too, and it picks one of the two."
+    },
+    {
+     "text": "或者回家",
+     "reading": "huòzhě huí jiā",
+     "right": false,
+     "tag": "zh-huozhe-in-choice",
+     "ru": "或者 значит «подойдёт любое», а друг спрашивает, куда именно.",
+     "en": "或者 means \"either is fine\", but your friend asks which one."
+    }
+   ],
+   "translation_ru": "— Вечером ты идёшь в компьютерный клуб или домой? — Домой, поиграю там.",
+   "gloss": "网吧 wǎngbā — компьютерный клуб"
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "你去商店买什么？",
+   "reading": "Nǐ qù shāngdiàn mǎi shénme?",
+   "full": "我想买新手机或者新电脑。",
+   "full_reading": "Wǒ xiǎng mǎi xīn shǒujī huòzhě xīn diànnǎo.",
+   "options": [
+    {
+     "text": "我想买新手机或者新电脑。",
+     "reading": "Wǒ xiǎng mǎi xīn shǒujī huòzhě xīn diànnǎo.",
+     "right": true,
+     "tag": null,
+     "ru": "Обе покупки возможны, поэтому 或者.",
+     "en": "You may buy either one, so it is 或者."
+    },
+    {
+     "text": "我想新手机或者新电脑。",
+     "reading": "Wǒ xiǎng xīn shǒujī huòzhě xīn diànnǎo.",
+     "right": false,
+     "tag": "zh-xiang-noun",
+     "ru": "По-русски «хочу новый телефон» можно, а здесь нужно 想买.",
+     "en": "In Russian you can \"want a new phone\", but here you need 想买."
+    },
+    {
+     "text": "我想买新手机还是新电脑。",
+     "reading": "Wǒ xiǎng mǎi xīn shǒujī háishi xīn diànnǎo.",
+     "right": false,
+     "tag": "zh-haishi-in-statement",
+     "ru": "Отвечая, ты не просишь выбирать. 还是 оставь для вопроса.",
+     "en": "In an answer you do not ask anyone to choose. Keep 还是 for a question."
+    }
+   ],
+   "translation_ru": "— Что ты идёшь покупать в магазин? — Я хочу купить новый телефон или новый компьютер.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我不买这件衣服，___太贵了。",
+   "reading": "Wǒ bù mǎi zhè jiàn yīfu, ___ tài guì le.",
+   "full": "我不买这件衣服，因为太贵了。",
+   "full_reading": "Wǒ bù mǎi zhè jiàn yīfu, yīnwèi tài guì le.",
+   "options": [
+    {
+     "text": "所以",
+     "reading": "suǒyǐ",
+     "right": false,
+     "tag": "zh-suoyi-for-yinwei",
+     "ru": "所以 значит «поэтому». Дорогая цена — не результат, а причина.",
+     "en": "所以 means \"so\". The high price is not the result but the reason."
+    },
+    {
+     "text": "因为",
+     "reading": "yīnwèi",
+     "right": true,
+     "tag": null,
+     "ru": "太贵了 — причина, а перед причиной ставят 因为.",
+     "en": "太贵了 is the reason, and 因为 goes before a reason."
+    },
+    {
+     "text": "为什么",
+     "reading": "wèi shénme",
+     "right": false,
+     "tag": "zh-weishenme-for-yinwei",
+     "ru": "为什么 спрашивает «почему?», а здесь ты сам объясняешь.",
+     "en": "为什么 asks \"why?\", but here you are explaining."
+    }
+   ],
+   "translation_ru": "Я не покупаю эту вещь, потому что она слишком дорогая.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "这件衣服太小了，___我不买。",
+   "reading": "Zhè jiàn yīfu tài xiǎo le, ___ wǒ bù mǎi.",
+   "full": "这件衣服太小了，所以我不买。",
+   "full_reading": "Zhè jiàn yīfu tài xiǎo le, suǒyǐ wǒ bù mǎi.",
+   "options": [
+    {
+     "text": "因为",
+     "reading": "yīnwèi",
+     "right": false,
+     "tag": "zh-yinwei-for-suoyi",
+     "ru": "因为 стояло бы перед 太小了. Перед 我不买 нужно «поэтому».",
+     "en": "因为 would go before 太小了. Before 我不买 you need \"so\"."
+    },
+    {
+     "text": "为什么",
+     "reading": "wèi shénme",
+     "right": false,
+     "tag": "zh-weishenme-for-suoyi",
+     "ru": "«Вот почему я не покупаю» по-русски можно, но 为什么 только спрашивает.",
+     "en": "为什么 only asks a question. \"That is why\" is 所以 here."
+    },
+    {
+     "text": "所以",
+     "reading": "suǒyǐ",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала причина, 太小了, потом результат после 所以.",
+     "en": "First the reason, 太小了, then the result after 所以."
+    }
+   ],
+   "translation_ru": "Эта вещь слишком маленькая, поэтому я её не покупаю.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Я люблю ездить на велосипеде, но сегодня не поеду, потому что слишком жарко»?",
+   "full": "我喜欢骑自行车，但是今天不骑，因为天气太热了。",
+   "full_reading": "Wǒ xǐhuan qí zìxíngchē, dànshì jīntiān bù qí, yīnwèi tiānqì tài rè le.",
+   "options": [
+    {
+     "text": "我喜欢骑自行车，但是今天不骑，因为天气太热了。",
+     "reading": "Wǒ xǐhuan qí zìxíngchē, dànshì jīntiān bù qí, yīnwèi tiānqì tài rè le.",
+     "right": true,
+     "tag": null,
+     "ru": "«Но» — 但是, а причина идёт после 因为.",
+     "en": "\"But\" is 但是, and the reason comes after 因为."
+    },
+    {
+     "text": "我喜欢骑自行车，但是今天不骑，所以天气太热了。",
+     "reading": "Wǒ xǐhuan qí zìxíngchē, dànshì jīntiān bù qí, suǒyǐ tiānqì tài rè le.",
+     "right": false,
+     "tag": "zh-suoyi-for-yinwei",
+     "ru": "但是 верно, а перед причиной вместо 所以 нужно 因为.",
+     "en": "但是 is right, but the reason needs 因为, not 所以."
+    },
+    {
+     "text": "我喜欢骑自行车，和今天不骑，因为天气太热了。",
+     "reading": "Wǒ xǐhuan qí zìxíngchē, hé jīntiān bù qí, yīnwèi tiānqì tài rè le.",
+     "right": false,
+     "tag": "zh-he-joins-clauses",
+     "ru": "Между «люблю» и «сегодня не поеду» нужно «но»: 但是, а не 和.",
+     "en": "Between \"I like\" and \"not today\" you need \"but\": 但是, not 和."
+    }
+   ],
+   "translation_ru": "Я люблю ездить на велосипеде, но сегодня не поеду, потому что слишком жарко.",
+   "gloss": "自行车 zìxíngchē — велосипед"
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Почему ты каждый день пьёшь кофе?»",
+   "full": "你为什么每天都喝咖啡？",
+   "full_reading": "Nǐ wèi shénme měi tiān dōu hē kāfēi?",
+   "options": [
+    {
+     "text": "你为什么每天都喝咖啡吗？",
+     "reading": "Nǐ wèi shénme měi tiān dōu hē kāfēi ma?",
+     "right": false,
+     "tag": "zh-ma-with-q-word",
+     "ru": "Слова стоят верно, осталось убрать 吗.",
+     "en": "The words are in the right order, just take 吗 away."
+    },
+    {
+     "text": "你每天都喝咖啡为什么？",
+     "reading": "Nǐ měi tiān dōu hē kāfēi wèi shénme?",
+     "right": false,
+     "tag": "zh-weishenme-last",
+     "ru": "为什么 оказалось после 咖啡. Поставь его после 你.",
+     "en": "为什么 is after 咖啡. Put it after 你."
+    },
+    {
+     "text": "你为什么每天都喝咖啡？",
+     "reading": "Nǐ wèi shénme měi tiān dōu hē kāfēi?",
+     "right": true,
+     "tag": null,
+     "ru": "为什么 идёт после 你 и раньше, чем 每天都喝.",
+     "en": "为什么 comes after 你 and before 每天都喝."
+    }
+   ],
+   "translation_ru": "Почему ты каждый день пьёшь кофе?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "明天我们去游泳吧！",
+   "reading": "Míngtiān wǒmen qù yóuyǒng ba!",
+   "full": "我不去，因为水太冷了。",
+   "full_reading": "Wǒ bú qù, yīnwèi shuǐ tài lěng le.",
+   "options": [
+    {
+     "text": "我不去，所以水太冷了。",
+     "reading": "Wǒ bú qù, suǒyǐ shuǐ tài lěng le.",
+     "right": false,
+     "tag": "zh-suoyi-for-yinwei",
+     "ru": "Холодная вода — это причина отказа, а не его результат.",
+     "en": "The cold water is the reason for saying no, not the result of it."
+    },
+    {
+     "text": "我不去，因为水太冷了。",
+     "reading": "Wǒ bú qù, yīnwèi shuǐ tài lěng le.",
+     "right": true,
+     "tag": null,
+     "ru": "Отказ и его причина: 因为水太冷了.",
+     "en": "You say no and give the reason: 因为水太冷了."
+    },
+    {
+     "text": "我不去，为什么水太冷了。",
+     "reading": "Wǒ bú qù, wèi shénme shuǐ tài lěng le.",
+     "right": false,
+     "tag": "zh-weishenme-for-yinwei",
+     "ru": "Ты отвечаешь другу, а не спрашиваешь. Вместо 为什么 нужно 因为.",
+     "en": "You are answering your friend, not asking. Instead of 为什么 you need 因为."
+    }
+   ],
+   "translation_ru": "— Пойдём завтра плавать! — Я не пойду, потому что вода слишком холодная.",
+   "gloss": "游泳 yóuyǒng — плавать"
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "星期六我们去看比赛吧！",
+   "reading": "Xīngqīliù wǒmen qù kàn bǐsài ba!",
+   "full": "票太贵了，所以我不去。",
+   "full_reading": "Piào tài guì le, suǒyǐ wǒ bú qù.",
+   "options": [
+    {
+     "text": "票太贵了，所以我不去。",
+     "reading": "Piào tài guì le, suǒyǐ wǒ bú qù.",
+     "right": true,
+     "tag": null,
+     "ru": "Причина — дорогие билеты, результат — 我不去.",
+     "en": "The reason is the expensive tickets, the result is 我不去."
+    },
+    {
+     "text": "票太贵了，因为我不去。",
+     "reading": "Piào tài guì le, yīnwèi wǒ bú qù.",
+     "right": false,
+     "tag": "zh-yinwei-for-suoyi",
+     "ru": "Вышло «билеты дорогие, потому что я не иду». Нужно 所以.",
+     "en": "This says \"the tickets are expensive because I am not going\". You need 所以."
+    },
+    {
+     "text": "票太贵了，和我不去。",
+     "reading": "Piào tài guì le, hé wǒ bú qù.",
+     "right": false,
+     "tag": "zh-he-joins-clauses",
+     "ru": "Русское «и» между двумя фразами не переводят словом 和.",
+     "en": "The Russian \"and\" between two sentences is not 和."
+    }
+   ],
+   "translation_ru": "— Пойдём в субботу на матч! — Билеты слишком дорогие, поэтому я не пойду.",
+   "gloss": "比赛 bǐsài — матч, соревнование"
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "pick_reply",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "你也来玩这个游戏吧！",
+   "reading": "Nǐ yě lái wán zhège yóuxì ba!",
+   "full": "我想玩，但是不能玩，因为我的电脑太旧了。",
+   "full_reading": "Wǒ xiǎng wán, dànshì bù néng wán, yīnwèi wǒ de diànnǎo tài jiù le.",
+   "options": [
+    {
+     "text": "我想玩，但是不能玩，因为我的电脑太旧了。",
+     "reading": "Wǒ xiǎng wán, dànshì bù néng wán, yīnwèi wǒ de diànnǎo tài jiù le.",
+     "right": true,
+     "tag": null,
+     "ru": "Хочешь, 但是 не можешь, и причина — после 因为.",
+     "en": "You want to, 但是 you cannot, and the reason is after 因为."
+    },
+    {
+     "text": "我想玩，但是不能玩，所以我的电脑太旧了。",
+     "reading": "Wǒ xiǎng wán, dànshì bù néng wán, suǒyǐ wǒ de diànnǎo tài jiù le.",
+     "right": false,
+     "tag": "zh-suoyi-for-yinwei",
+     "ru": "Компьютер старый — причина, а 所以 вводит результат.",
+     "en": "The old computer is the reason, but 所以 brings in a result."
+    },
+    {
+     "text": "我想玩，和不能玩，因为我的电脑太旧了。",
+     "reading": "Wǒ xiǎng wán, hé bù néng wán, yīnwèi wǒ de diànnǎo tài jiù le.",
+     "right": false,
+     "tag": "zh-he-joins-clauses",
+     "ru": "«Хочу, а не могу»: это «а» — 但是, не 和.",
+     "en": "\"I want to but I cannot\": this \"but\" is 但是, not 和."
+    }
+   ],
+   "translation_ru": "— Давай и ты играй в эту игру! — Я хочу играть, но не могу, потому что мой компьютер слишком старый.",
+   "gloss": "旧 jiù — старый (о вещи)"
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "今天我们别去公园，___天气太冷了。",
+   "reading": "Jīntiān wǒmen bié qù gōngyuán, ___ tiānqì tài lěng le.",
+   "full": "今天我们别去公园，因为天气太冷了。",
+   "full_reading": "Jīntiān wǒmen bié qù gōngyuán, yīnwèi tiānqì tài lěng le.",
+   "options": [
+    {
+     "text": "为什么",
+     "reading": "wèi shénme",
+     "right": false,
+     "tag": "zh-weishenme-for-yinwei",
+     "ru": "Русские «почему» и «потому что» похожи, а здесь это разные слова: 为什么 и 因为.",
+     "en": "\"Why\" and \"because\" are two different words here: 为什么 and 因为."
+    },
+    {
+     "text": "所以",
+     "reading": "suǒyǐ",
+     "right": false,
+     "tag": "zh-suoyi-for-yinwei",
+     "ru": "Холодно не потому, что вы не идёте в парк. Нужно 因为.",
+     "en": "It is not cold because you stay away from the park. You need 因为."
+    },
+    {
+     "text": "因为",
+     "reading": "yīnwèi",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала предложение, потом его причина: 因为天气太冷了.",
+     "en": "First the suggestion, then the reason for it: 因为天气太冷了."
+    }
+   ],
+   "translation_ru": "Давай сегодня не пойдём в парк, потому что слишком холодно.",
+   "gloss": "公园 gōngyuán — парк"
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "学校太远了，___我坐地铁去。",
+   "reading": "Xuéxiào tài yuǎn le, ___ wǒ zuò dìtiě qù.",
+   "full": "学校太远了，所以我坐地铁去。",
+   "full_reading": "Xuéxiào tài yuǎn le, suǒyǐ wǒ zuò dìtiě qù.",
+   "options": [
+    {
+     "text": "因为",
+     "reading": "yīnwèi",
+     "right": false,
+     "tag": "zh-yinwei-for-suoyi",
+     "ru": "Школа далеко не из-за метро. Результат вводит 所以.",
+     "en": "The school is not far because of the metro. The result takes 所以."
+    },
+    {
+     "text": "所以",
+     "reading": "suǒyǐ",
+     "right": true,
+     "tag": null,
+     "ru": "Далеко — причина, метро — результат: 所以我坐地铁去.",
+     "en": "Far is the reason, the metro is the result: 所以我坐地铁去."
+    },
+    {
+     "text": "为什么",
+     "reading": "wèi shénme",
+     "right": false,
+     "tag": "zh-weishenme-for-suoyi",
+     "ru": "Ты не спрашиваешь, а рассказываешь, как добираешься. Нужно 所以.",
+     "en": "You are not asking, you are saying how you get there. You need 所以."
+    }
+   ],
+   "translation_ru": "Школа слишком далеко, поэтому я езжу на метро.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "这件衣服很漂亮！你买吗？",
+   "reading": "Zhè jiàn yīfu hěn piàoliang! Nǐ mǎi ma?",
+   "full": "我很喜欢，但是不买，因为太小了。",
+   "full_reading": "Wǒ hěn xǐhuan, dànshì bù mǎi, yīnwèi tài xiǎo le.",
+   "options": [
+    {
+     "text": "我很喜欢，和不买，因为太小了。",
+     "reading": "Wǒ hěn xǐhuan, hé bù mǎi, yīnwèi tài xiǎo le.",
+     "right": false,
+     "tag": "zh-he-joins-clauses",
+     "ru": "和 не соединяет «нравится» и «не покупаю». Здесь «но» — 但是.",
+     "en": "和 does not join \"I like it\" and \"I am not buying it\". Here it is \"but\", 但是."
+    },
+    {
+     "text": "我很喜欢，但是不买，因为太小了。",
+     "reading": "Wǒ hěn xǐhuan, dànshì bù mǎi, yīnwèi tài xiǎo le.",
+     "right": true,
+     "tag": null,
+     "ru": "Нравится, 但是 не покупаешь, а 因为 вводит причину.",
+     "en": "You like it, 但是 you do not buy it, and 因为 gives the reason."
+    },
+    {
+     "text": "我很喜欢，但是不买，为什么太小了。",
+     "reading": "Wǒ hěn xǐhuan, dànshì bù mǎi, wèi shénme tài xiǎo le.",
+     "right": false,
+     "tag": "zh-weishenme-for-yinwei",
+     "ru": "В конце стоит причина, а не вопрос: 因为太小了.",
+     "en": "The end is a reason, not a question: 因为太小了."
+    }
+   ],
+   "translation_ru": "— Эта вещь очень красивая! Ты её купишь? — Мне очень нравится, но не куплю, потому что она слишком маленькая.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我下个月去上海。",
+   "reading": "Wǒ xià ge yuè qù Shànghǎi.",
+   "full": "你为什么去上海？",
+   "full_reading": "Nǐ wèi shénme qù Shànghǎi?",
+   "options": [
+    {
+     "text": "你为什么去上海吗？",
+     "reading": "Nǐ wèi shénme qù Shànghǎi ma?",
+     "right": false,
+     "tag": "zh-ma-with-q-word",
+     "ru": "Вопрос уже задан словом 为什么, 吗 добавлять незачем.",
+     "en": "为什么 has already asked the question, so there is no need for 吗."
+    },
+    {
+     "text": "你去上海为什么？",
+     "reading": "Nǐ qù Shànghǎi wèi shénme?",
+     "right": false,
+     "tag": "zh-weishenme-last",
+     "ru": "Город назван раньше вопроса. 为什么 нужно до 去.",
+     "en": "The city is named before the question word. 为什么 is needed before 去."
+    },
+    {
+     "text": "你为什么去上海？",
+     "reading": "Nǐ wèi shénme qù Shànghǎi?",
+     "right": true,
+     "tag": null,
+     "ru": "Порядок такой: 你, 为什么, 去上海.",
+     "en": "The order is: 你, 为什么, 去上海."
+    }
+   ],
+   "translation_ru": "— В следующем месяце я еду в Шанхай. — Почему ты едешь в Шанхай?",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "你为什么想买新电脑？",
+   "reading": "Nǐ wèi shénme xiǎng mǎi xīn diànnǎo?",
+   "full": "因为我的电脑太旧了。",
+   "full_reading": "Yīnwèi wǒ de diànnǎo tài jiù le.",
+   "options": [
+    {
+     "text": "因为我的电脑太旧了。",
+     "reading": "Yīnwèi wǒ de diànnǎo tài jiù le.",
+     "right": true,
+     "tag": null,
+     "ru": "На 为什么 отвечают с 因为.",
+     "en": "You answer 为什么 with 因为."
+    },
+    {
+     "text": "为什么我的电脑太旧了。",
+     "reading": "Wèi shénme wǒ de diànnǎo tài jiù le.",
+     "right": false,
+     "tag": "zh-weishenme-for-yinwei",
+     "ru": "为什么 осталось из вопроса. В ответе его меняют на 因为.",
+     "en": "为什么 is left over from the question. In the answer it becomes 因为."
+    },
+    {
+     "text": "所以我的电脑太旧了。",
+     "reading": "Suǒyǐ wǒ de diànnǎo tài jiù le.",
+     "right": false,
+     "tag": "zh-suoyi-for-yinwei",
+     "ru": "На «почему?» отвечают «потому что», а не «поэтому».",
+     "en": "You answer \"why?\" with \"because\", not with \"so\"."
+    }
+   ],
+   "translation_ru": "— Почему ты хочешь купить новый компьютер? — Потому что мой компьютер слишком старый.",
+   "gloss": "旧 jiù — старый (о вещи)"
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как сказать: «Это лекарство слишком дорогое, поэтому я его не покупаю»?",
+   "full": "这个药太贵了，所以我不买。",
+   "full_reading": "Zhège yào tài guì le, suǒyǐ wǒ bù mǎi.",
+   "options": [
+    {
+     "text": "这个药太贵了，因为我不买。",
+     "reading": "Zhège yào tài guì le, yīnwèi wǒ bù mǎi.",
+     "right": false,
+     "tag": "zh-yinwei-for-suoyi",
+     "ru": "«Поэтому» и «потому что» перепутаны: здесь нужно 所以.",
+     "en": "\"So\" and \"because\" are mixed up: here you need 所以."
+    },
+    {
+     "text": "这个药太贵了，为什么我不买。",
+     "reading": "Zhège yào tài guì le, wèi shénme wǒ bù mǎi.",
+     "right": false,
+     "tag": "zh-weishenme-for-suoyi",
+     "ru": "После 为什么 ждут вопроса, а в конце точка: 所以我不买.",
+     "en": "为什么 needs a question, but there is a full stop: 所以我不买."
+    },
+    {
+     "text": "这个药太贵了，所以我不买。",
+     "reading": "Zhège yào tài guì le, suǒyǐ wǒ bù mǎi.",
+     "right": true,
+     "tag": null,
+     "ru": "«Поэтому» — 所以, за ним решение: 我不买.",
+     "en": "\"So\" is 所以, and after it comes what you decide: 我不买."
+    }
+   ],
+   "translation_ru": "Это лекарство слишком дорогое, поэтому я его не покупаю.",
+   "gloss": "药 yào — лекарство"
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "汉语很难，你___？",
+   "reading": "Hànyǔ hěn nán, nǐ ___?",
+   "full": "汉语很难，你为什么学习汉语？",
+   "full_reading": "Hànyǔ hěn nán, nǐ wèi shénme xuéxí Hànyǔ?",
+   "options": [
+    {
+     "text": "学习汉语为什么",
+     "reading": "xuéxí Hànyǔ wèi shénme",
+     "right": false,
+     "tag": "zh-weishenme-last",
+     "ru": "По-русски «почему» может стоять в конце, а 为什么 идёт до 学习.",
+     "en": "In Russian \"why\" can stand at the end, but 为什么 comes before 学习."
+    },
+    {
+     "text": "为什么学习汉语",
+     "reading": "wèi shénme xuéxí Hànyǔ",
+     "right": true,
+     "tag": null,
+     "ru": "为什么 стоит перед глаголом 学习.",
+     "en": "为什么 stands before the verb 学习."
+    },
+    {
+     "text": "为什么学习汉语吗",
+     "reading": "wèi shénme xuéxí Hànyǔ ma",
+     "right": false,
+     "tag": "zh-ma-with-q-word",
+     "ru": "为什么 уже спрашивает, 吗 в конце лишнее.",
+     "en": "为什么 already asks the question, so 吗 is not needed."
+    }
+   ],
+   "translation_ru": "Китайский трудный, почему ты его учишь?",
+   "gloss": "难 nán — трудный"
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "我坐出租车去医院，___医院太远了。",
+   "reading": "Wǒ zuò chūzūchē qù yīyuàn, ___ yīyuàn tài yuǎn le.",
+   "full": "我坐出租车去医院，因为医院太远了。",
+   "full_reading": "Wǒ zuò chūzūchē qù yīyuàn, yīnwèi yīyuàn tài yuǎn le.",
+   "options": [
+    {
+     "text": "因为",
+     "reading": "yīnwèi",
+     "right": true,
+     "tag": null,
+     "ru": "После запятой идёт причина: больница далеко.",
+     "en": "After the comma comes the reason: the hospital is far."
+    },
+    {
+     "text": "为什么",
+     "reading": "wèi shénme",
+     "right": false,
+     "tag": "zh-weishenme-for-yinwei",
+     "ru": "В конце точка, никто не спрашивает. «Потому что» — 因为.",
+     "en": "There is a full stop, and nobody is asking. \"Because\" is 因为."
+    },
+    {
+     "text": "所以",
+     "reading": "suǒyǐ",
+     "right": false,
+     "tag": "zh-suoyi-for-yinwei",
+     "ru": "С 所以 вышло бы, что больница далеко из-за такси.",
+     "en": "With 所以 the hospital would be far because of the taxi."
+    }
+   ],
+   "translation_ru": "Я еду в больницу на такси, потому что больница слишком далеко.",
+   "gloss": "出租车 chūzūchē — такси"
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "我的手机太旧了，___我想买新手机。",
+   "reading": "Wǒ de shǒujī tài jiù le, ___ wǒ xiǎng mǎi xīn shǒujī.",
+   "full": "我的手机太旧了，所以我想买新手机。",
+   "full_reading": "Wǒ de shǒujī tài jiù le, suǒyǐ wǒ xiǎng mǎi xīn shǒujī.",
+   "options": [
+    {
+     "text": "所以",
+     "reading": "suǒyǐ",
+     "right": true,
+     "tag": null,
+     "ru": "Телефон старый, и вот результат: 所以我想买新手机.",
+     "en": "The phone is old, and here is the result: 所以我想买新手机."
+    },
+    {
+     "text": "为什么",
+     "reading": "wèi shénme",
+     "right": false,
+     "tag": "zh-weishenme-for-suoyi",
+     "ru": "为什么我… звучало бы вопросом к себе, а здесь просто вывод.",
+     "en": "为什么 would make it a question, but this is just the result."
+    },
+    {
+     "text": "因为",
+     "reading": "yīnwèi",
+     "right": false,
+     "tag": "zh-yinwei-for-suoyi",
+     "ru": "Причина уже названа в начале. После неё идёт 所以, а не 因为.",
+     "en": "The reason is already given at the start. After it comes 所以, not 因为."
+    }
+   ],
+   "translation_ru": "Мой телефон слишком старый, поэтому я хочу купить новый.",
+   "gloss": "旧 jiù — старый (о вещи)"
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "晚上来我家玩吧！",
+   "reading": "Wǎnshang lái wǒ jiā wán ba!",
+   "full": "我很想去，但是你家太远了，所以不能去。",
+   "full_reading": "Wǒ hěn xiǎng qù, dànshì nǐ jiā tài yuǎn le, suǒyǐ bù néng qù.",
+   "options": [
+    {
+     "text": "我很想去，和你家太远了，所以不能去。",
+     "reading": "Wǒ hěn xiǎng qù, hé nǐ jiā tài yuǎn le, suǒyǐ bù néng qù.",
+     "right": false,
+     "tag": "zh-he-joins-clauses",
+     "ru": "Помеху вводит «но», 但是. Слово 和 фразы не соединяет.",
+     "en": "The problem comes after \"but\", 但是. The word 和 does not join sentences."
+    },
+    {
+     "text": "我很想去，但是你家太远了，因为不能去。",
+     "reading": "Wǒ hěn xiǎng qù, dànshì nǐ jiā tài yuǎn le, yīnwèi bù néng qù.",
+     "right": false,
+     "tag": "zh-yinwei-for-suoyi",
+     "ru": "Не можешь прийти — это результат, перед ним 所以.",
+     "en": "That you cannot come is the result, and it takes 所以."
+    },
+    {
+     "text": "我很想去，但是你家太远了，所以不能去。",
+     "reading": "Wǒ hěn xiǎng qù, dànshì nǐ jiā tài yuǎn le, suǒyǐ bù néng qù.",
+     "right": true,
+     "tag": null,
+     "ru": "但是 перед помехой, 所以 перед результатом.",
+     "en": "但是 before the problem, 所以 before the result."
+    }
+   ],
+   "translation_ru": "— Приходи вечером ко мне в гости! — Я очень хочу, но твой дом слишком далеко, поэтому не могу прийти.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你家有车，你___？",
+   "reading": "Nǐ jiā yǒu chē, nǐ ___?",
+   "full": "你家有车，你为什么坐地铁？",
+   "full_reading": "Nǐ jiā yǒu chē, nǐ wèi shénme zuò dìtiě?",
+   "options": [
+    {
+     "text": "坐地铁为什么",
+     "reading": "zuò dìtiě wèi shénme",
+     "right": false,
+     "tag": "zh-weishenme-last",
+     "ru": "为什么 не последнее слово, его место между 你 и 坐.",
+     "en": "为什么 is not the last word, its place is between 你 and 坐."
+    },
+    {
+     "text": "为什么坐地铁",
+     "reading": "wèi shénme zuò dìtiě",
+     "right": true,
+     "tag": null,
+     "ru": "Перед 坐 стоит 为什么, и это уже вопрос.",
+     "en": "为什么 stands before 坐, and that makes the question."
+    },
+    {
+     "text": "为什么坐地铁吗",
+     "reading": "wèi shénme zuò dìtiě ma",
+     "right": false,
+     "tag": "zh-ma-with-q-word",
+     "ru": "Два вопросительных слова сразу не нужны: хватает 为什么.",
+     "en": "You do not need two question words at once: 为什么 is enough."
+    }
+   ],
+   "translation_ru": "У вас в семье есть машина, почему ты ездишь на метро?",
+   "gloss": "地铁 dìtiě — метро"
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "pick_sentence",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Как сказать: «Я не играю в эту игру, потому что она слишком трудная»?",
+   "full": "我不玩这个游戏，因为太难了。",
+   "full_reading": "Wǒ bù wán zhège yóuxì, yīnwèi tài nán le.",
+   "options": [
+    {
+     "text": "我不玩这个游戏，为什么太难了。",
+     "reading": "Wǒ bù wán zhège yóuxì, wèi shénme tài nán le.",
+     "right": false,
+     "tag": "zh-weishenme-for-yinwei",
+     "ru": "为什么 годится только для вопроса, а в этой фразе есть ответ.",
+     "en": "为什么 is only for a question, but this sentence gives the answer."
+    },
+    {
+     "text": "我不玩这个游戏，因为太难了。",
+     "reading": "Wǒ bù wán zhège yóuxì, yīnwèi tài nán le.",
+     "right": true,
+     "tag": null,
+     "ru": "Трудная игра — причина, поэтому перед 太难了 стоит 因为.",
+     "en": "The hard game is the reason, so 因为 stands before 太难了."
+    },
+    {
+     "text": "我不玩这个游戏，所以太难了。",
+     "reading": "Wǒ bù wán zhège yóuxì, suǒyǐ tài nán le.",
+     "right": false,
+     "tag": "zh-suoyi-for-yinwei",
+     "ru": "所以 ведёт к результату, а «слишком трудная» — причина.",
+     "en": "所以 leads to a result, but \"too hard\" is the reason."
+    }
+   ],
+   "translation_ru": "Я не играю в эту игру, потому что она слишком трудная.",
+   "gloss": "难 nán — трудный"
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "您会说汉语吗？",
+   "reading": "Nín huì shuō Hànyǔ ma?",
+   "full": "不会，所以我想学。",
+   "full_reading": "Bú huì, suǒyǐ wǒ xiǎng xué.",
+   "options": [
+    {
+     "text": "不会，为什么我想学。",
+     "reading": "Bú huì, wèi shénme wǒ xiǎng xué.",
+     "right": false,
+     "tag": "zh-weishenme-for-suoyi",
+     "ru": "Тебя уже спросили, ты отвечаешь. «Поэтому» — 所以.",
+     "en": "You were asked, and you are answering. \"So\" is 所以."
+    },
+    {
+     "text": "不会，因为我想学。",
+     "reading": "Bú huì, yīnwèi wǒ xiǎng xué.",
+     "right": false,
+     "tag": "zh-yinwei-for-suoyi",
+     "ru": "Желание учиться не мешает говорить. Это результат: 所以.",
+     "en": "A wish to learn is not why you cannot speak. It is the result: 所以."
+    },
+    {
+     "text": "不会，所以我想学。",
+     "reading": "Bú huì, suǒyǐ wǒ xiǎng xué.",
+     "right": true,
+     "tag": null,
+     "ru": "Не умеешь, и результат — желание учиться: 所以我想学.",
+     "en": "You cannot, and the result is a wish to learn: 所以我想学."
+    }
+   ],
+   "translation_ru": "— Вы говорите по-китайски? — Не говорю, поэтому хочу учиться.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "我不喜欢这个游戏，但是我每天都玩。",
+   "reading": "Wǒ bù xǐhuan zhège yóuxì, dànshì wǒ měi tiān dōu wán.",
+   "full": "你为什么玩这个游戏？",
+   "full_reading": "Nǐ wèi shénme wán zhège yóuxì?",
+   "options": [
+    {
+     "text": "你为什么玩这个游戏？",
+     "reading": "Nǐ wèi shénme wán zhège yóuxì?",
+     "right": true,
+     "tag": null,
+     "ru": "Кто, 你, потом 为什么 и действие.",
+     "en": "Who, 你, then 为什么 and the action."
+    },
+    {
+     "text": "你玩这个游戏为什么？",
+     "reading": "Nǐ wán zhège yóuxì wèi shénme?",
+     "right": false,
+     "tag": "zh-weishenme-last",
+     "ru": "Вопрос о причине задают до 玩, а не после игры.",
+     "en": "You ask about the reason before 玩, not after the game."
+    },
+    {
+     "text": "你为什么玩这个游戏吗？",
+     "reading": "Nǐ wèi shénme wán zhège yóuxì ma?",
+     "right": false,
+     "tag": "zh-ma-with-q-word",
+     "ru": "На этот вопрос не ответишь «да» или «нет», и 吗 не нужно.",
+     "en": "You cannot answer this with yes or no, so 吗 is not needed."
+    }
+   ],
+   "translation_ru": "— Мне не нравится эта игра, но я играю каждый день. — Почему ты играешь в эту игру?",
+   "gloss": "游戏 yóuxì — игра"
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Я не летаю на самолёте, потому что это слишком дорого»?",
+   "full": "我不坐飞机，因为太贵了。",
+   "full_reading": "Wǒ bú zuò fēijī, yīnwèi tài guì le.",
+   "options": [
+    {
+     "text": "我不坐飞机，所以太贵了。",
+     "reading": "Wǒ bú zuò fēijī, suǒyǐ tài guì le.",
+     "right": false,
+     "tag": "zh-suoyi-for-yinwei",
+     "ru": "Получилось «не летаю, поэтому дорого». Причину вводит 因为.",
+     "en": "This says \"I do not fly, so it is expensive\". The reason needs 因为."
+    },
+    {
+     "text": "我不坐飞机，为什么太贵了。",
+     "reading": "Wǒ bú zuò fēijī, wèi shénme tài guì le.",
+     "right": false,
+     "tag": "zh-weishenme-for-yinwei",
+     "ru": "«Почему» вместо «потому что». Нужно 因为太贵了.",
+     "en": "This is \"why\" in the place of \"because\". You need 因为太贵了."
+    },
+    {
+     "text": "我不坐飞机，因为太贵了。",
+     "reading": "Wǒ bú zuò fēijī, yīnwèi tài guì le.",
+     "right": true,
+     "tag": null,
+     "ru": "«Потому что» — 因为, и сразу причина: 太贵了.",
+     "en": "\"Because\" is 因为, and then the reason: 太贵了."
+    }
+   ],
+   "translation_ru": "Я не летаю на самолёте, потому что это слишком дорого.",
+   "gloss": "飞机 fēijī — самолёт"
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "这本书太难了，___我不看。",
+   "reading": "Zhè běn shū tài nán le, ___ wǒ bú kàn.",
+   "full": "这本书太难了，所以我不看。",
+   "full_reading": "Zhè běn shū tài nán le, suǒyǐ wǒ bú kàn.",
+   "options": [
+    {
+     "text": "因为",
+     "reading": "yīnwèi",
+     "right": false,
+     "tag": "zh-yinwei-for-suoyi",
+     "ru": "Книга трудная не потому, что ты её не читаешь.",
+     "en": "The book is not hard because you do not read it."
+    },
+    {
+     "text": "所以",
+     "reading": "suǒyǐ",
+     "right": true,
+     "tag": null,
+     "ru": "Из-за трудной книги ты не читаешь: это результат, 所以.",
+     "en": "The book is hard, and you do not read it: that is the result, 所以."
+    },
+    {
+     "text": "和",
+     "reading": "hé",
+     "right": false,
+     "tag": "zh-he-joins-clauses",
+     "ru": "和 соединяет отдельные слова, а здесь две фразы: нужно 所以.",
+     "en": "和 joins single words, but here are two sentences: you need 所以."
+    }
+   ],
+   "translation_ru": "Эта книга слишком трудная, поэтому я её не читаю.",
+   "gloss": "难 nán — трудный"
+  },
+  {
+   "theme": "zh-a1-yinwei-danshi",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Как сказать: «Работа хорошая, но компания слишком далеко, поэтому я не пойду»?",
+   "full": "工作很好，但是公司太远了，所以我不去。",
+   "full_reading": "Gōngzuò hěn hǎo, dànshì gōngsī tài yuǎn le, suǒyǐ wǒ bú qù.",
+   "options": [
+    {
+     "text": "工作很好，但是公司太远了，所以我不去。",
+     "reading": "Gōngzuò hěn hǎo, dànshì gōngsī tài yuǎn le, suǒyǐ wǒ bú qù.",
+     "right": true,
+     "tag": null,
+     "ru": "Хорошее и плохое разделяет 但是, а вывод идёт после 所以.",
+     "en": "但是 stands between the good and the bad, and the result comes after 所以."
+    },
+    {
+     "text": "工作很好，但是公司太远了，为什么我不去。",
+     "reading": "Gōngzuò hěn hǎo, dànshì gōngsī tài yuǎn le, wèi shénme wǒ bú qù.",
+     "right": false,
+     "tag": "zh-weishenme-for-suoyi",
+     "ru": "«Поэтому я не пойду» — 所以我不去. С 为什么 это был бы вопрос.",
+     "en": "\"So I will not go\" is 所以我不去. With 为什么 it would be a question."
+    },
+    {
+     "text": "工作很好，和公司太远了，所以我不去。",
+     "reading": "Gōngzuò hěn hǎo, hé gōngsī tài yuǎn le, suǒyǐ wǒ bú qù.",
+     "right": false,
+     "tag": "zh-he-joins-clauses",
+     "ru": "和 связало бы 工作和公司, два слова, а здесь две фразы и «но».",
+     "en": "和 could join two words, 工作和公司, but here are two sentences and \"but\"."
+    }
+   ],
+   "translation_ru": "Работа хорошая, но компания слишком далеко, поэтому я не пойду.",
+   "gloss": "工作 gōngzuò — работа"
+  }
+ ],
+ "placement": []
+}

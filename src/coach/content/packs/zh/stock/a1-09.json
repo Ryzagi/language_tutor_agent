@@ -1,0 +1,4537 @@
+{
+ "exercises": [
+  {
+   "theme": "zh-a1-guo",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我___中国菜，很想吃。",
+   "reading": "Wǒ ___ Zhōngguó cài, hěn xiǎng chī.",
+   "full": "我没吃过中国菜，很想吃。",
+   "full_reading": "Wǒ méi chīguo Zhōngguó cài, hěn xiǎng chī.",
+   "options": [
+    {
+     "text": "不吃过",
+     "reading": "bù chīguo",
+     "right": false,
+     "tag": "zh-bu-with-guo",
+     "ru": "过 на месте, но «не» перед таким глаголом — это 没, а не 不.",
+     "en": "过 is in place, but \"not\" before such a verb is 没, not 不."
+    },
+    {
+     "text": "没吃过",
+     "reading": "méi chīguo",
+     "right": true,
+     "tag": null,
+     "ru": "«Ни разу не ел» — это 没 + глагол + 过.",
+     "en": "\"Have never eaten\" is 没 + verb + 过."
+    },
+    {
+     "text": "没吃了",
+     "reading": "méi chīle",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "没 верно, но опыт показывает 过, а не 了.",
+     "en": "没 is right, but experience is shown by 过, not 了."
+    }
+   ],
+   "translation_ru": "Я ни разу не ел китайскую еду, очень хочу попробовать.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 你奶奶坐飞机来吗？ B: 她坐火车来。她___飞机。",
+   "reading": "A: Nǐ nǎinai zuò fēijī lái ma? B: Tā zuò huǒchē lái. Tā ___ fēijī.",
+   "full": "A: 你奶奶坐飞机来吗？ B: 她坐火车来。她没坐过飞机。",
+   "full_reading": "A: Nǐ nǎinai zuò fēijī lái ma? B: Tā zuò huǒchē lái. Tā méi zuòguo fēijī.",
+   "options": [
+    {
+     "text": "没坐了",
+     "reading": "méi zuòle",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "了 принимают за знак прошедшего времени, но после 没坐 здесь нужно 过.",
+     "en": "了 is taken for a sign of the past, but after 没坐 you need 过 here."
+    },
+    {
+     "text": "不坐了",
+     "reading": "bú zuòle",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "Здесь заменены оба слова: вместо 不 нужно 没, вместо 了 — 过.",
+     "en": "Both words are wrong here: 没 is needed for 不, and 过 for 了."
+    },
+    {
+     "text": "没坐过",
+     "reading": "méi zuòguo",
+     "right": true,
+     "tag": null,
+     "ru": "«Ни разу не летала» — 没坐过: 没 до глагола, 过 после.",
+     "en": "\"Has never flown\" is 没坐过: 没 before the verb, 过 after it."
+    }
+   ],
+   "translation_ru": "— Твоя бабушка прилетит на самолёте? — Она приедет на поезде. Она ни разу не летала на самолёте.",
+   "gloss": "奶奶 nǎinai — бабушка (мама папы)"
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": true,
+   "sentence": "您为什么想去上海工作？",
+   "reading": "Nín wèi shénme xiǎng qù Shànghǎi gōngzuò?",
+   "full": "我去过上海两次，我很喜欢那儿。",
+   "full_reading": "Wǒ qùguo Shànghǎi liǎng cì, wǒ hěn xǐhuan nàr.",
+   "options": [
+    {
+     "text": "我去过上海两次，我很喜欢那儿。",
+     "reading": "Wǒ qùguo Shànghǎi liǎng cì, wǒ hěn xǐhuan nàr.",
+     "right": true,
+     "tag": null,
+     "ru": "Шанхай знаком по поездкам: 去过上海两次.",
+     "en": "The speaker knows Shanghai from trips: 去过上海两次."
+    },
+    {
+     "text": "我是上海两次，我很喜欢那儿。",
+     "reading": "Wǒ shì Shànghǎi liǎng cì, wǒ hěn xǐhuan nàr.",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "我是上海 значит «я — Шанхай». «Был» в городе — 去过.",
+     "en": "我是上海 means \"I am Shanghai\". \"Have been\" to a city is 去过."
+    },
+    {
+     "text": "我在上海两次，我很喜欢那儿。",
+     "reading": "Wǒ zài Shànghǎi liǎng cì, wǒ hěn xǐhuan nàr.",
+     "right": false,
+     "tag": "zh-zai-for-been",
+     "ru": "在 + город говорит, где человек находится, а не сколько раз он там был. С «два раза» нужно 去过.",
+     "en": "在 + a city says where someone is, not how many times they have been there. With \"twice\" you need 去过."
+    }
+   ],
+   "translation_ru": "— Почему вы хотите работать в Шанхае? — Я был в Шанхае два раза, мне там очень нравится.",
+   "gloss": "次 cì — раз"
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "你爸爸会说汉语吗？",
+   "reading": "Nǐ bàba huì shuō Hànyǔ ma?",
+   "full": "不会，他没学过汉语。",
+   "full_reading": "Bú huì, tā méi xuéguo Hànyǔ.",
+   "options": [
+    {
+     "text": "不会，他不学了汉语。",
+     "reading": "Bú huì, tā bù xuéle Hànyǔ.",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "«Никогда не учил» собрали из 不 и 了, а нужны 没 и 过.",
+     "en": "\"Has never studied\" was built from 不 and 了, but it needs 没 and 过."
+    },
+    {
+     "text": "不会，他没学了汉语。",
+     "reading": "Bú huì, tā méi xuéle Hànyǔ.",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "После 没 опыт выражает 过: 没学过汉语.",
+     "en": "After 没, experience is expressed by 过: 没学过汉语."
+    },
+    {
+     "text": "不会，他没学过汉语。",
+     "reading": "Bú huì, tā méi xuéguo Hànyǔ.",
+     "right": true,
+     "tag": null,
+     "ru": "«Никогда не учил» — 没学过: такого опыта у папы нет.",
+     "en": "\"Has never studied\" is 没学过: Dad has no such experience."
+    }
+   ],
+   "translation_ru": "— Твой папа умеет говорить по-китайски? — Не умеет, он никогда не учил китайский.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "李医生会说汉语，他___两次。",
+   "reading": "Lǐ yīshēng huì shuō Hànyǔ, tā ___ liǎng cì.",
+   "full": "李医生会说汉语，他去过中国两次。",
+   "full_reading": "Lǐ yīshēng huì shuō Hànyǔ, tā qùguo Zhōngguó liǎng cì.",
+   "options": [
+    {
+     "text": "在中国",
+     "reading": "zài Zhōngguó",
+     "right": false,
+     "tag": "zh-zai-for-been",
+     "ru": "С 在 выходит «он в Китае» сейчас, и 两次 сюда не подходит.",
+     "en": "With 在 it is \"he is in China\" now, and 两次 does not fit."
+    },
+    {
+     "text": "去过中国",
+     "reading": "qùguo Zhōngguó",
+     "right": true,
+     "tag": null,
+     "ru": "После 去过 сразу идёт страна, потом 两次.",
+     "en": "The country comes straight after 去过, then 两次."
+    },
+    {
+     "text": "去过在中国",
+     "reading": "qùguo zài Zhōngguó",
+     "right": false,
+     "tag": "zh-zai-after-qu",
+     "ru": "«В» из «в Китае» не переводят: 去过中国, без 在.",
+     "en": "The \"в\" of \"в Китае\" is not translated: 去过中国, with no 在."
+    }
+   ],
+   "translation_ru": "Доктор Ли умеет говорить по-китайски, он был в Китае два раза.",
+   "gloss": "次 cì — раз"
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "pick_reply",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "你常常去网吧吗？",
+   "reading": "Nǐ chángcháng qù wǎngbā ma?",
+   "full": "不，我没去过网吧，我在家玩游戏。",
+   "full_reading": "Bù, wǒ méi qùguo wǎngbā, wǒ zài jiā wán yóuxì.",
+   "options": [
+    {
+     "text": "不，我没去过网吧，我在家玩游戏。",
+     "reading": "Bù, wǒ méi qùguo wǎngbā, wǒ zài jiā wán yóuxì.",
+     "right": true,
+     "tag": null,
+     "ru": "«Ни разу не был» — 没去过, а место идёт сразу следом.",
+     "en": "\"Have never been\" is 没去过, and the place follows at once."
+    },
+    {
+     "text": "不，我没去了网吧，我在家玩游戏。",
+     "reading": "Bù, wǒ méi qùle wǎngbā, wǒ zài jiā wán yóuxì.",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "没 и 了 здесь вместе не стоят. Нужно 没去过网吧.",
+     "en": "没 and 了 do not stand together here. You need 没去过网吧."
+    },
+    {
+     "text": "不，我不去了网吧，我在家玩游戏。",
+     "reading": "Bù, wǒ bú qùle wǎngbā, wǒ zài jiā wán yóuxì.",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "Чтобы сказать «ни разу», к 去 нужны 没 спереди и 过 сзади, а тут 不 и 了.",
+     "en": "To say \"never yet\", 去 needs 没 in front and 过 behind, but here are 不 and 了."
+    }
+   ],
+   "translation_ru": "— Ты часто ходишь в компьютерный клуб? — Нет, я ни разу не был в компьютерном клубе, я играю дома.",
+   "gloss": "网吧 wǎngbā — компьютерный клуб"
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "你会用苹果电脑吗？",
+   "reading": "Nǐ huì yòng píngguǒ diànnǎo ma?",
+   "full": "不会，我没用过苹果电脑。",
+   "full_reading": "Bú huì, wǒ méi yòngguo píngguǒ diànnǎo.",
+   "options": [
+    {
+     "text": "不会，我没用过苹果电脑。",
+     "reading": "Bú huì, wǒ méi yòngguo píngguǒ diànnǎo.",
+     "right": true,
+     "tag": null,
+     "ru": "«Не умею» — 不会, а «ни разу не пользовался» — 没用过.",
+     "en": "\"Cannot\" is 不会, but \"have never used\" is 没用过."
+    },
+    {
+     "text": "不会，我没用了苹果电脑。",
+     "reading": "Bú huì, wǒ méi yòngle píngguǒ diànnǎo.",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "Отсутствие опыта — 没用过. С 了 так не говорят.",
+     "en": "A lack of experience is 没用过. It is not said with 了."
+    },
+    {
+     "text": "不会，我不用过苹果电脑。",
+     "reading": "Bú huì, wǒ bú yòngguo píngguǒ diànnǎo.",
+     "right": false,
+     "tag": "zh-bu-with-guo",
+     "ru": "В 不会 слово 不 верно, а перед 用过 нужно 没.",
+     "en": "不 is right in 不会, but 用过 needs 没 before it."
+    }
+   ],
+   "translation_ru": "— Ты умеешь пользоваться компьютером Apple? — Не умею, я ни разу не пользовался компьютером Apple.",
+   "gloss": "苹果电脑 píngguǒ diànnǎo — компьютер Apple"
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Я был в Пекине два раза, но ни разу не был в Шанхае»?",
+   "full": "我去过北京两次，但是没去过上海。",
+   "full_reading": "Wǒ qùguo Běijīng liǎng cì, dànshì méi qùguo Shànghǎi.",
+   "options": [
+    {
+     "text": "我去过北京两次，但是不去过上海。",
+     "reading": "Wǒ qùguo Běijīng liǎng cì, dànshì bú qùguo Shànghǎi.",
+     "right": false,
+     "tag": "zh-bu-with-guo",
+     "ru": "Во второй части нужно 没: 没去过上海. С 过 слово 不 не ставят.",
+     "en": "The second part needs 没: 没去过上海. 不 does not go with 过."
+    },
+    {
+     "text": "我去过在北京两次，但是没去过上海。",
+     "reading": "Wǒ qùguo zài Běijīng liǎng cì, dànshì méi qùguo Shànghǎi.",
+     "right": false,
+     "tag": "zh-zai-after-qu",
+     "ru": "Город стоит сразу после 去过, слово 在 между ними лишнее.",
+     "en": "The city comes straight after 去过; the word 在 between them is not needed."
+    },
+    {
+     "text": "我去过北京两次，但是没去过上海。",
+     "reading": "Wǒ qùguo Běijīng liǎng cì, dànshì méi qùguo Shànghǎi.",
+     "right": true,
+     "tag": null,
+     "ru": "Обе части — об опыте: 去过 «был» и 没去过 «не был».",
+     "en": "Both parts are about experience: 去过 \"have been\" and 没去过 \"have never been\"."
+    }
+   ],
+   "translation_ru": "Я был в Пекине два раза, но ни разу не был в Шанхае",
+   "gloss": "次 cì — раз"
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Мой папа был в Китае один раз, но ни разу не пил китайский чай»?",
+   "full": "我爸爸去过中国一次，但是没喝过中国茶。",
+   "full_reading": "Wǒ bàba qùguo Zhōngguó yí cì, dànshì méi hēguo Zhōngguó chá.",
+   "options": [
+    {
+     "text": "我爸爸在中国一次，但是没喝过中国茶。",
+     "reading": "Wǒ bàba zài Zhōngguó yí cì, dànshì méi hēguo Zhōngguó chá.",
+     "right": false,
+     "tag": "zh-zai-for-been",
+     "ru": "Первая часть говорит «папа в Китае». «Был один раз» — 去过中国一次.",
+     "en": "The first part says \"Dad is in China\". \"Has been once\" is 去过中国一次."
+    },
+    {
+     "text": "我爸爸去过中国一次，但是没喝过中国茶。",
+     "reading": "Wǒ bàba qùguo Zhōngguó yí cì, dànshì méi hēguo Zhōngguó chá.",
+     "right": true,
+     "tag": null,
+     "ru": "И поездка, и чай — опыт, поэтому 过 стоит в обеих частях.",
+     "en": "Both the trip and the tea are experience, so 过 stands in both parts."
+    },
+    {
+     "text": "我爸爸去过中国一次，但是没喝了中国茶。",
+     "reading": "Wǒ bàba qùguo Zhōngguó yí cì, dànshì méi hēle Zhōngguó chá.",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "Во второй части после 没喝 должно быть 过, а не 了.",
+     "en": "In the second part 没喝 must be followed by 过, not 了."
+    }
+   ],
+   "translation_ru": "Мой папа был в Китае один раз, но ни разу не пил китайский чай",
+   "gloss": "次 cì — раз"
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "我弟弟每天玩这个游戏，但是他___比赛。",
+   "reading": "Wǒ dìdi měi tiān wán zhège yóuxì, dànshì tā ___ bǐsài.",
+   "full": "我弟弟每天玩这个游戏，但是他没看过比赛。",
+   "full_reading": "Wǒ dìdi měi tiān wán zhège yóuxì, dànshì tā méi kànguo bǐsài.",
+   "options": [
+    {
+     "text": "不看过",
+     "reading": "bú kànguo",
+     "right": false,
+     "tag": "zh-bu-with-guo",
+     "ru": "«Не смотрит» — 不看, «ни разу не смотрел» — 没看过. Смешивать их нельзя.",
+     "en": "\"Does not watch\" is 不看, \"has never watched\" is 没看过. You cannot mix them."
+    },
+    {
+     "text": "没看过",
+     "reading": "méi kànguo",
+     "right": true,
+     "tag": null,
+     "ru": "Матчей он ещё ни разу не видел: 没看过比赛.",
+     "en": "He has not seen a match even once: 没看过比赛."
+    },
+    {
+     "text": "不看了",
+     "reading": "bú kànle",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "不 + глагол + 了 + предмет не говорит «ни разу». Нужно 没看过.",
+     "en": "不 + verb + 了 + object does not say \"never yet\". You need 没看过."
+    }
+   ],
+   "translation_ru": "Мой младший брат каждый день играет в эту игру, но ни разу не смотрел матчи.",
+   "gloss": "比赛 bǐsài — матч, соревнование"
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Мама ни разу не пила этот чай»?",
+   "full": "妈妈没喝过这个茶。",
+   "full_reading": "Māma méi hēguo zhège chá.",
+   "options": [
+    {
+     "text": "妈妈没喝了这个茶。",
+     "reading": "Māma méi hēle zhège chá.",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "На месте 了 нужно 过: «ни разу не пила» — 没喝过.",
+     "en": "过 is needed where 了 stands: \"has never drunk\" is 没喝过."
+    },
+    {
+     "text": "妈妈不喝过这个茶。",
+     "reading": "Māma bù hēguo zhège chá.",
+     "right": false,
+     "tag": "zh-bu-with-guo",
+     "ru": "不喝 — «не пьёт». С 过 «не» — всегда 没.",
+     "en": "不喝 is \"does not drink\". With 过, \"not\" is always 没."
+    },
+    {
+     "text": "妈妈没喝过这个茶。",
+     "reading": "Māma méi hēguo zhège chá.",
+     "right": true,
+     "tag": null,
+     "ru": "没 перед глаголом, 过 сразу после него, потом предмет.",
+     "en": "没 before the verb, 过 straight after it, then the object."
+    }
+   ],
+   "translation_ru": "Мама ни разу не пила этот чай",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 这个电影怎么样？ B: 不知道，我___这个电影。",
+   "reading": "A: Zhège diànyǐng zěnmeyàng? B: Bù zhīdào, wǒ ___ zhège diànyǐng.",
+   "full": "A: 这个电影怎么样？ B: 不知道，我没看过这个电影。",
+   "full_reading": "A: Zhège diànyǐng zěnmeyàng? B: Bù zhīdào, wǒ méi kànguo zhège diànyǐng.",
+   "options": [
+    {
+     "text": "没看过",
+     "reading": "méi kànguo",
+     "right": true,
+     "tag": null,
+     "ru": "«Не видел» о фильме — это опыт: 没看过.",
+     "en": "\"Have not seen\" a film is about experience: 没看过."
+    },
+    {
+     "text": "不看了",
+     "reading": "bú kànle",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "«Не» перевели как 不, а прошедшее время как 了. Нужны 没 и 过.",
+     "en": "\"Not\" became 不 and the past tense became 了. You need 没 and 过."
+    },
+    {
+     "text": "不看过",
+     "reading": "bú kànguo",
+     "right": false,
+     "tag": "zh-bu-with-guo",
+     "ru": "不 и 过 вместе не стоят. Замени 不 на 没.",
+     "en": "不 and 过 do not go together. Put 没 in place of 不."
+    }
+   ],
+   "translation_ru": "— Как тебе этот фильм? — Не знаю, я не видел этот фильм.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Сколько раз ты был в Китае?»",
+   "full": "你去过中国几次？",
+   "full_reading": "Nǐ qùguo Zhōngguó jǐ cì?",
+   "options": [
+    {
+     "text": "你是中国几次？",
+     "reading": "Nǐ shì Zhōngguó jǐ cì?",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "Слово «был» перевели как 是. О поездках говорят 去过.",
+     "en": "The Russian \"был\" was translated as 是. For trips use 去过."
+    },
+    {
+     "text": "你去过在中国几次？",
+     "reading": "Nǐ qùguo zài Zhōngguó jǐ cì?",
+     "right": false,
+     "tag": "zh-zai-after-qu",
+     "ru": "После 去过 страну называют сразу, 在 здесь лишнее.",
+     "en": "After 去过 you name the country at once; 在 is not needed here."
+    },
+    {
+     "text": "你去过中国几次？",
+     "reading": "Nǐ qùguo Zhōngguó jǐ cì?",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос об опыте: 去过中国, а «сколько раз» — 几次 в конце.",
+     "en": "A question about experience: 去过中国, with \"how many times\", 几次, at the end."
+    }
+   ],
+   "translation_ru": "Сколько раз ты был в Китае?",
+   "gloss": "次 cì — раз"
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "医生，我___这个药，可以吃吗？",
+   "reading": "Yīshēng, wǒ ___ zhège yào, kěyǐ chī ma?",
+   "full": "医生，我没吃过这个药，可以吃吗？",
+   "full_reading": "Yīshēng, wǒ méi chīguo zhège yào, kěyǐ chī ma?",
+   "options": [
+    {
+     "text": "没吃了",
+     "reading": "méi chīle",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "«Ни разу» требует 过 после глагола: 没吃过这个药.",
+     "en": "\"Not once\" needs 过 after the verb: 没吃过这个药."
+    },
+    {
+     "text": "没吃过",
+     "reading": "méi chīguo",
+     "right": true,
+     "tag": null,
+     "ru": "Это лекарство ещё ни разу не принимал: 没 + 吃 + 过.",
+     "en": "The speaker has not taken this medicine even once: 没 + 吃 + 过."
+    },
+    {
+     "text": "不吃了",
+     "reading": "bù chīle",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "Опыт с «не» — это 没 и 过, а здесь стоят 不 и 了.",
+     "en": "Experience with \"not\" takes 没 and 过, but here are 不 and 了."
+    }
+   ],
+   "translation_ru": "Доктор, я ни разу не принимал это лекарство, мне можно его принимать?",
+   "gloss": "药 yào — лекарство"
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我___三次，我的朋友在那儿工作。",
+   "reading": "Wǒ ___ sān cì, wǒ de péngyou zài nàr gōngzuò.",
+   "full": "我去过北京三次，我的朋友在那儿工作。",
+   "full_reading": "Wǒ qùguo Běijīng sān cì, wǒ de péngyou zài nàr gōngzuò.",
+   "options": [
+    {
+     "text": "去过北京",
+     "reading": "qùguo Běijīng",
+     "right": true,
+     "tag": null,
+     "ru": "«Был в Пекине» как опыт — 去过北京, дальше число раз.",
+     "en": "\"Have been to Beijing\" as experience is 去过北京, then the number of times."
+    },
+    {
+     "text": "是北京",
+     "reading": "shì Běijīng",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "Русское «был» здесь не 是: выйдет «я Пекин».",
+     "en": "The Russian \"был\" is not 是 here: that would be \"I am Beijing\"."
+    },
+    {
+     "text": "在北京",
+     "reading": "zài Běijīng",
+     "right": false,
+     "tag": "zh-zai-for-been",
+     "ru": "在北京 — «нахожусь в Пекине». О том, сколько раз там был, говорят 去过.",
+     "en": "在北京 is \"am in Beijing\". For how many times you have been there, use 去过."
+    }
+   ],
+   "translation_ru": "Я был в Пекине три раза, мой друг там работает.",
+   "gloss": "次 cì — раз"
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "您去过中国吗？",
+   "reading": "Nín qùguo Zhōngguó ma?",
+   "full": "我没去过中国，但是我会说汉语。",
+   "full_reading": "Wǒ méi qùguo Zhōngguó, dànshì wǒ huì shuō Hànyǔ.",
+   "options": [
+    {
+     "text": "我没去过中国，但是我会说汉语。",
+     "reading": "Wǒ méi qùguo Zhōngguó, dànshì wǒ huì shuō Hànyǔ.",
+     "right": true,
+     "tag": null,
+     "ru": "На 去过吗 «не был» отвечают через 没: 没去过.",
+     "en": "To 去过吗 you answer \"have not been\" with 没: 没去过."
+    },
+    {
+     "text": "我不去了中国，但是我会说汉语。",
+     "reading": "Wǒ bú qùle Zhōngguó, dànshì wǒ huì shuō Hànyǔ.",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "В вопросе было 过, оно нужно и в ответе, а перед глаголом 没: 没去过.",
+     "en": "The question had 过, and the answer needs it too, with 没 before the verb: 没去过."
+    },
+    {
+     "text": "我不去过中国，但是我会说汉语。",
+     "reading": "Wǒ bú qùguo Zhōngguó, dànshì wǒ huì shuō Hànyǔ.",
+     "right": false,
+     "tag": "zh-bu-with-guo",
+     "ru": "Русское «не» здесь не 不: перед 去过 ставят 没.",
+     "en": "The Russian \"не\" is not 不 here: 没 goes before 去过."
+    }
+   ],
+   "translation_ru": "— Вы были в Китае? — Я не был в Китае, но умею говорить по-китайски.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Ван Ли была в России два раза, но ни разу не была в Москве»?",
+   "full": "王丽去过俄罗斯两次，但是没去过莫斯科。",
+   "full_reading": "Wáng Lì qùguo Éluósī liǎng cì, dànshì méi qùguo Mòsīkē.",
+   "options": [
+    {
+     "text": "王丽是俄罗斯两次，但是没去过莫斯科。",
+     "reading": "Wáng Lì shì Éluósī liǎng cì, dànshì méi qùguo Mòsīkē.",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "В первой части 是 вместо 去过: выходит «Ван Ли — Россия».",
+     "en": "The first part has 是 for 去过: it says \"Wang Li is Russia\"."
+    },
+    {
+     "text": "王丽去过俄罗斯两次，但是不去了莫斯科。",
+     "reading": "Wáng Lì qùguo Éluósī liǎng cì, dànshì bú qùle Mòsīkē.",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "Начало верное, а «ни разу не была» — 没去过, не 不去了.",
+     "en": "The beginning is right, but \"has never been\" is 没去过, not 不去了."
+    },
+    {
+     "text": "王丽去过俄罗斯两次，但是没去过莫斯科。",
+     "reading": "Wáng Lì qùguo Éluósī liǎng cì, dànshì méi qùguo Mòsīkē.",
+     "right": true,
+     "tag": null,
+     "ru": "去过 — «была», 没去过 — «ни разу не была».",
+     "en": "去过 is \"has been\", 没去过 is \"has never been\"."
+    }
+   ],
+   "translation_ru": "Ван Ли была в России два раза, но ни разу не была в Москве",
+   "gloss": "次 cì — раз"
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Я был в том магазине три раза, но ни разу не покупал одежду»?",
+   "full": "我去过那个商店三次，但是没买过衣服。",
+   "full_reading": "Wǒ qùguo nàge shāngdiàn sān cì, dànshì méi mǎiguo yīfu.",
+   "options": [
+    {
+     "text": "我在那个商店三次，但是没买过衣服。",
+     "reading": "Wǒ zài nàge shāngdiàn sān cì, dànshì méi mǎiguo yīfu.",
+     "right": false,
+     "tag": "zh-zai-for-been",
+     "ru": "在那个商店 — «сейчас в том магазине». «Был три раза» — 去过.",
+     "en": "在那个商店 is \"in that shop now\". \"Have been three times\" is 去过."
+    },
+    {
+     "text": "我去过那个商店三次，但是没买过衣服。",
+     "reading": "Wǒ qùguo nàge shāngdiàn sān cì, dànshì méi mǎiguo yīfu.",
+     "right": true,
+     "tag": null,
+     "ru": "Был — 去过, ни разу не покупал — 没买过.",
+     "en": "Have been is 去过, have never bought is 没买过."
+    },
+    {
+     "text": "我去过那个商店三次，但是不买过衣服。",
+     "reading": "Wǒ qùguo nàge shāngdiàn sān cì, dànshì bù mǎiguo yīfu.",
+     "right": false,
+     "tag": "zh-bu-with-guo",
+     "ru": "Начало верное, а перед 买过 нужно 没, не 不.",
+     "en": "The beginning is right, but 买过 needs 没 before it, not 不."
+    }
+   ],
+   "translation_ru": "Я был в том магазине три раза, но ни разу не покупал одежду",
+   "gloss": "次 cì — раз"
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你妹妹喜欢上海吗？",
+   "reading": "Nǐ mèimei xǐhuan Shànghǎi ma?",
+   "full": "很喜欢，她去过上海三次。",
+   "full_reading": "Hěn xǐhuan, tā qùguo Shànghǎi sān cì.",
+   "options": [
+    {
+     "text": "很喜欢，她去过在上海三次。",
+     "reading": "Hěn xǐhuan, tā qùguo zài Shànghǎi sān cì.",
+     "right": false,
+     "tag": "zh-zai-after-qu",
+     "ru": "去过 верно, но 在 перед городом убери: 去过上海.",
+     "en": "去过 is right, but drop 在 before the city: 去过上海."
+    },
+    {
+     "text": "很喜欢，她去过上海三次。",
+     "reading": "Hěn xǐhuan, tā qùguo Shànghǎi sān cì.",
+     "right": true,
+     "tag": null,
+     "ru": "Поездка в Шанхай уже была в её жизни: 去过上海.",
+     "en": "Going to Shanghai has already been part of her life: 去过上海."
+    },
+    {
+     "text": "很喜欢，她在上海三次。",
+     "reading": "Hěn xǐhuan, tā zài Shànghǎi sān cì.",
+     "right": false,
+     "tag": "zh-zai-for-been",
+     "ru": "在上海 — это где она сейчас. Для «была три раза» нужно 去过.",
+     "en": "在上海 is where she is now. For \"has been three times\" you need 去过."
+    }
+   ],
+   "translation_ru": "— Твоей младшей сестре нравится Шанхай? — Очень нравится, она была в Шанхае три раза.",
+   "gloss": "次 cì — раз"
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "小李，你能来地铁站吗？我___你家，不知道怎么走。",
+   "reading": "Xiǎo Lǐ, nǐ néng lái dìtiězhàn ma? Wǒ ___ nǐ jiā, bù zhīdào zěnme zǒu.",
+   "full": "小李，你能来地铁站吗？我没去过你家，不知道怎么走。",
+   "full_reading": "Xiǎo Lǐ, nǐ néng lái dìtiězhàn ma? Wǒ méi qùguo nǐ jiā, bù zhīdào zěnme zǒu.",
+   "options": [
+    {
+     "text": "没去了",
+     "reading": "méi qùle",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "«Не был» — это 没去过, на месте 了 должно стоять 过.",
+     "en": "\"Have not been\" is 没去过: 过 must stand where 了 is."
+    },
+    {
+     "text": "不去过",
+     "reading": "bú qùguo",
+     "right": false,
+     "tag": "zh-bu-with-guo",
+     "ru": "С 不 говорят «не хожу»: 不去. А «не был» — 没去过.",
+     "en": "With 不 you say \"do not go\": 不去. \"Have not been\" is 没去过."
+    },
+    {
+     "text": "没去过",
+     "reading": "méi qùguo",
+     "right": true,
+     "tag": null,
+     "ru": "Дома у Сяо Ли ещё не был: 没去过你家.",
+     "en": "The speaker has not been to Xiao Li's home yet: 没去过你家."
+    }
+   ],
+   "translation_ru": "Сяо Ли, ты можешь прийти к метро? Я ни разу не был у тебя дома, не знаю, как идти.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "你知道小王家在哪儿吗？",
+   "reading": "Nǐ zhīdào Xiǎo Wáng jiā zài nǎr ma?",
+   "full": "知道，我去过他家两次。",
+   "full_reading": "Zhīdào, wǒ qùguo tā jiā liǎng cì.",
+   "options": [
+    {
+     "text": "知道，我去过他家两次。",
+     "reading": "Zhīdào, wǒ qùguo tā jiā liǎng cì.",
+     "right": true,
+     "tag": null,
+     "ru": "Был у него дома дважды: 去过他家两次.",
+     "en": "The speaker has been to his home twice: 去过他家两次."
+    },
+    {
+     "text": "知道，我在他家两次。",
+     "reading": "Zhīdào, wǒ zài tā jiā liǎng cì.",
+     "right": false,
+     "tag": "zh-zai-for-been",
+     "ru": "我在他家 — «я у него дома» сейчас. Про прошлые визиты — 去过.",
+     "en": "我在他家 is \"I am at his home\" now. For past visits use 去过."
+    },
+    {
+     "text": "知道，我去过在他家两次。",
+     "reading": "Zhīdào, wǒ qùguo zài tā jiā liǎng cì.",
+     "right": false,
+     "tag": "zh-zai-after-qu",
+     "ru": "Русское «у» после 去过 не переводят: 去过他家.",
+     "en": "The Russian \"у\" is not translated after 去过: 去过他家."
+    }
+   ],
+   "translation_ru": "— Ты знаешь, где дом Сяо Вана? — Знаю, я был у него дома два раза.",
+   "gloss": "次 cì — раз"
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": true,
+   "sentence": "晚上我们玩这个新游戏吧！",
+   "reading": "Wǎnshang wǒmen wán zhège xīn yóuxì ba!",
+   "full": "好！我没玩过这个游戏。",
+   "full_reading": "Hǎo! Wǒ méi wánguo zhège yóuxì.",
+   "options": [
+    {
+     "text": "好！我不玩过这个游戏。",
+     "reading": "Hǎo! Wǒ bù wánguo zhège yóuxì.",
+     "right": false,
+     "tag": "zh-bu-with-guo",
+     "ru": "不 говорит «не играю» или «не буду играть». С 过 нужно 没.",
+     "en": "不 says \"do not play\" or \"will not play\". With 过 you need 没."
+    },
+    {
+     "text": "好！我没玩了这个游戏。",
+     "reading": "Hǎo! Wǒ méi wánle zhège yóuxì.",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "После 没玩 вместо 了 нужно 过: 没玩过.",
+     "en": "After 没玩 you need 过 instead of 了: 没玩过."
+    },
+    {
+     "text": "好！我没玩过这个游戏。",
+     "reading": "Hǎo! Wǒ méi wánguo zhège yóuxì.",
+     "right": true,
+     "tag": null,
+     "ru": "Такого опыта ещё не было: 没 + 玩 + 过.",
+     "en": "There has been no such experience yet: 没 + 玩 + 过."
+    }
+   ],
+   "translation_ru": "— Давай вечером поиграем в эту новую игру! — Давай! Я ни разу не играл в эту игру.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "我们的手机公司在美国，我___三次。",
+   "reading": "Wǒmen de shǒujī gōngsī zài Měiguó, wǒ ___ sān cì.",
+   "full": "我们的手机公司在美国，我去过美国三次。",
+   "full_reading": "Wǒmen de shǒujī gōngsī zài Měiguó, wǒ qùguo Měiguó sān cì.",
+   "options": [
+    {
+     "text": "去过在美国",
+     "reading": "qùguo zài Měiguó",
+     "right": false,
+     "tag": "zh-zai-after-qu",
+     "ru": "Между 去过 и страной ничего не ставят.",
+     "en": "Nothing goes between 去过 and the country."
+    },
+    {
+     "text": "去过美国",
+     "reading": "qùguo Měiguó",
+     "right": true,
+     "tag": null,
+     "ru": "Был там три раза — это опыт: 去过美国三次.",
+     "en": "Having been there three times is experience: 去过美国三次."
+    },
+    {
+     "text": "是美国",
+     "reading": "shì Měiguó",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "是 связало бы «я» и «США»: «я — США». Нужен глагол 去 с 过.",
+     "en": "是 would join \"I\" and \"the USA\": \"I am the USA\". You need the verb 去 with 过."
+    }
+   ],
+   "translation_ru": "Наша телефонная компания находится в США, я был в США три раза.",
+   "gloss": "次 cì — раз"
+  },
+  {
+   "theme": "zh-a1-guo",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "明天的比赛在小王的学校。我___两次，我知道怎么走。",
+   "reading": "Míngtiān de bǐsài zài Xiǎo Wáng de xuéxiào. Wǒ ___ liǎng cì, wǒ zhīdào zěnme zǒu.",
+   "full": "明天的比赛在小王的学校。我去过他们学校两次，我知道怎么走。",
+   "full_reading": "Míngtiān de bǐsài zài Xiǎo Wáng de xuéxiào. Wǒ qùguo tāmen xuéxiào liǎng cì, wǒ zhīdào zěnme zǒu.",
+   "options": [
+    {
+     "text": "去过他们学校",
+     "reading": "qùguo tāmen xuéxiào",
+     "right": true,
+     "tag": null,
+     "ru": "Уже был там, поэтому 去过 и сразу 他们学校.",
+     "en": "The speaker has been there, so 去过 and then 他们学校 at once."
+    },
+    {
+     "text": "去过在他们学校",
+     "reading": "qùguo zài tāmen xuéxiào",
+     "right": false,
+     "tag": "zh-zai-after-qu",
+     "ru": "«В их школе» после 去过 — просто 他们学校, без 在.",
+     "en": "\"In their school\" after 去过 is just 他们学校, with no 在."
+    },
+    {
+     "text": "是他们学校",
+     "reading": "shì tāmen xuéxiào",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "«Был в их школе» здесь значит «ходил туда», а это 去过. Слово 是 сюда не подходит.",
+     "en": "\"Was at their school\" here means \"went there\", and that is 去过. The word 是 does not fit."
+    }
+   ],
+   "translation_ru": "Завтрашний матч в школе Сяо Вана. Я был в их школе два раза, я знаю, как идти.",
+   "gloss": "次 cì — раз"
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "A: 今天冷不冷？ B: 很冷，今天___。",
+   "reading": "A: Jīntiān lěng bu lěng? B: Hěn lěng, jīntiān ___.",
+   "full": "A: 今天冷不冷？ B: 很冷，今天比昨天冷。",
+   "full_reading": "A: Jīntiān lěng bu lěng? B: Hěn lěng, jīntiān bǐ zuótiān lěng.",
+   "options": [
+    {
+     "text": "比昨天很冷",
+     "reading": "bǐ zuótiān hěn lěng",
+     "right": false,
+     "tag": "zh-hen-with-bi",
+     "ru": "В 很冷 слово 很 нужно, а в сравнении с 比 перед признаком его нет.",
+     "en": "很 is needed in 很冷, but not before the quality in a comparison with 比."
+    },
+    {
+     "text": "比昨天冷",
+     "reading": "bǐ zuótiān lěng",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала 比 и с чем сравниваем, потом признак: 比昨天冷.",
+     "en": "First 比 and what you compare with, then the quality: 比昨天冷."
+    },
+    {
+     "text": "冷昨天",
+     "reading": "lěng zuótiān",
+     "right": false,
+     "tag": "zh-bi-omitted",
+     "ru": "Нет слова 比, «чем», и «вчера» оказалось не на месте.",
+     "en": "The word 比, \"than\", is missing, and \"yesterday\" is out of place."
+    }
+   ],
+   "translation_ru": "— Сегодня холодно? — Холодно, сегодня холоднее, чем вчера.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «Этот телефон дороже того, но не такой красивый, как тот»?",
+   "full": "这个手机比那个贵，但是没有那个漂亮。",
+   "full_reading": "Zhège shǒujī bǐ nàge guì, dànshì méiyǒu nàge piàoliang.",
+   "options": [
+    {
+     "text": "这个手机贵比那个，但是没有那个漂亮。",
+     "reading": "Zhège shǒujī guì bǐ nàge, dànshì méiyǒu nàge piàoliang.",
+     "right": false,
+     "tag": "zh-bi-last",
+     "ru": "Во второй части порядок верный, а в первой 比那个 нужно поставить до 贵.",
+     "en": "The order is right in the second part, but in the first 比那个 must go before 贵."
+    },
+    {
+     "text": "这个手机比那个贵，但是比那个不漂亮。",
+     "reading": "Zhège shǒujī bǐ nàge guì, dànshì bǐ nàge bú piàoliang.",
+     "right": false,
+     "tag": "zh-bu-inside-bi",
+     "ru": "Первая часть верная. «Не такой красивый, как тот» — 没有那个漂亮.",
+     "en": "The first part is right. \"Not as beautiful as that one\" is 没有那个漂亮."
+    },
+    {
+     "text": "这个手机比那个贵，但是没有那个漂亮。",
+     "reading": "Zhège shǒujī bǐ nàge guì, dànshì méiyǒu nàge piàoliang.",
+     "right": true,
+     "tag": null,
+     "ru": "В первой части 比 + признак, во второй 没有 + признак.",
+     "en": "The first part has 比 + a quality, the second 没有 + a quality."
+    }
+   ],
+   "translation_ru": "Этот телефон дороже того, но не такой красивый, как тот",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Вчера было не так холодно, как сегодня»?",
+   "full": "昨天没有今天冷。",
+   "full_reading": "Zuótiān méiyǒu jīntiān lěng.",
+   "options": [
+    {
+     "text": "昨天没有今天冷。",
+     "reading": "Zuótiān méiyǒu jīntiān lěng.",
+     "right": true,
+     "tag": null,
+     "ru": "«Не так…, как» — 没有, потом с чем сравниваем и признак.",
+     "en": "\"Not as … as\" is 没有, then what you compare with and the quality."
+    },
+    {
+     "text": "昨天比今天不冷。",
+     "reading": "Zuótiān bǐ jīntiān bù lěng.",
+     "right": false,
+     "tag": "zh-bu-inside-bi",
+     "ru": "不 внутри сравнения с 比 не ставят. Вместо 比…不 нужно 没有.",
+     "en": "You do not put 不 inside a comparison with 比. You need 没有 instead of 比…不."
+    },
+    {
+     "text": "昨天没有今天很冷。",
+     "reading": "Zuótiān méiyǒu jīntiān hěn lěng.",
+     "right": false,
+     "tag": "zh-hen-with-bi",
+     "ru": "После 没有今天 сразу идёт 冷, без 很.",
+     "en": "冷 comes straight after 没有今天, with no 很."
+    }
+   ],
+   "translation_ru": "Вчера было не так холодно, как сегодня",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": true,
+   "sentence": "你的队友比你大吗？",
+   "reading": "Nǐ de duìyǒu bǐ nǐ dà ma?",
+   "full": "不，他没有我大。",
+   "full_reading": "Bù, tā méiyǒu wǒ dà.",
+   "options": [
+    {
+     "text": "不，他比我不大。",
+     "reading": "Bù, tā bǐ wǒ bú dà.",
+     "right": false,
+     "tag": "zh-bu-inside-bi",
+     "ru": "«Нет» о таком сравнении говорят через 没有: 没有我大.",
+     "en": "To say \"no\" to such a comparison, use 没有: 没有我大."
+    },
+    {
+     "text": "不，他没有我很大。",
+     "reading": "Bù, tā méiyǒu wǒ hěn dà.",
+     "right": false,
+     "tag": "zh-hen-with-bi",
+     "ru": "В вопросе перед 大 нет 很, и в ответе оно тоже лишнее.",
+     "en": "There is no 很 before 大 in the question, and it is not needed in the answer either."
+    },
+    {
+     "text": "不，他没有我大。",
+     "reading": "Bù, tā méiyǒu wǒ dà.",
+     "right": true,
+     "tag": null,
+     "ru": "Он младше: 没有我大, «не такой взрослый, как я».",
+     "en": "He is younger: 没有我大, \"not as old as me\"."
+    }
+   ],
+   "translation_ru": "— Твой товарищ по команде старше тебя? — Нет, он не такой взрослый, как я.",
+   "gloss": "队友 duìyǒu — товарищ по команде"
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我姐姐三十岁，我二十五岁。她___。",
+   "reading": "Wǒ jiějie sānshí suì, wǒ èrshíwǔ suì. Tā ___.",
+   "full": "我姐姐三十岁，我二十五岁。她比我大。",
+   "full_reading": "Wǒ jiějie sānshí suì, wǒ èrshíwǔ suì. Tā bǐ wǒ dà.",
+   "options": [
+    {
+     "text": "比我很大",
+     "reading": "bǐ wǒ hěn dà",
+     "right": false,
+     "tag": "zh-hen-with-bi",
+     "ru": "很大 — это «большой» без сравнения. После 比我 остаётся только 大.",
+     "en": "很大 is \"big\" with no comparison. After 比我 only 大 is left."
+    },
+    {
+     "text": "比我大",
+     "reading": "bǐ wǒ dà",
+     "right": true,
+     "tag": null,
+     "ru": "«Старше меня» — 比我大, без 很.",
+     "en": "\"Older than me\" is 比我大, with no 很."
+    },
+    {
+     "text": "大比我",
+     "reading": "dà bǐ wǒ",
+     "right": false,
+     "tag": "zh-bi-last",
+     "ru": "Признак 大 должен стоять после 比我, а не до.",
+     "en": "The quality 大 has to stand after 比我, not before it."
+    }
+   ],
+   "translation_ru": "Моей старшей сестре тридцать лет, мне двадцать пять. Она старше меня.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "pick_sentence",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Как сказать: «На метро быстрее, чем на такси»?",
+   "full": "坐地铁比坐出租车快。",
+   "full_reading": "Zuò dìtiě bǐ zuò chūzūchē kuài.",
+   "options": [
+    {
+     "text": "坐地铁比坐出租车快。",
+     "reading": "Zuò dìtiě bǐ zuò chūzūchē kuài.",
+     "right": true,
+     "tag": null,
+     "ru": "Сравнивать можно и действия: 坐地铁 比 坐出租车, потом 快.",
+     "en": "You can compare actions too: 坐地铁 比 坐出租车, then 快."
+    },
+    {
+     "text": "坐地铁比坐出租车很快。",
+     "reading": "Zuò dìtiě bǐ zuò chūzūchē hěn kuài.",
+     "right": false,
+     "tag": "zh-hen-with-bi",
+     "ru": "快 после 比 стоит без 很.",
+     "en": "After 比, 快 stands with no 很."
+    },
+    {
+     "text": "坐地铁快坐出租车。",
+     "reading": "Zuò dìtiě kuài zuò chūzūchē.",
+     "right": false,
+     "tag": "zh-bi-omitted",
+     "ru": "Пропущено 比. Нужно: 坐地铁比坐出租车快.",
+     "en": "比 is left out. You need 坐地铁比坐出租车快."
+    }
+   ],
+   "translation_ru": "На метро быстрее, чем на такси",
+   "gloss": "出租车 chūzūchē — такси"
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 莫斯科现在冷吗？ B: 很冷，莫斯科___。",
+   "reading": "A: Mòsīkē xiànzài lěng ma? B: Hěn lěng, Mòsīkē ___.",
+   "full": "A: 莫斯科现在冷吗？ B: 很冷，莫斯科比北京冷。",
+   "full_reading": "A: Mòsīkē xiànzài lěng ma? B: Hěn lěng, Mòsīkē bǐ Běijīng lěng.",
+   "options": [
+    {
+     "text": "比北京冷",
+     "reading": "bǐ Běijīng lěng",
+     "right": true,
+     "tag": null,
+     "ru": "Два города: Москва, 比 Пекин, потом признак 冷.",
+     "en": "Two cities: Moscow, 比 Beijing, then the quality 冷."
+    },
+    {
+     "text": "冷北京",
+     "reading": "lěng Běijīng",
+     "right": false,
+     "tag": "zh-bi-omitted",
+     "ru": "冷北京 — это «холодный Пекин». Для «холоднее, чем» нужно 比.",
+     "en": "冷北京 is \"cold Beijing\". For \"colder than\" you need 比."
+    },
+    {
+     "text": "冷比北京",
+     "reading": "lěng bǐ Běijīng",
+     "right": false,
+     "tag": "zh-bi-last",
+     "ru": "«Холоднее, чем в Пекине» перевели по порядку слов. 冷 нужно в конец.",
+     "en": "\"Colder than in Beijing\" was translated word by word. 冷 has to go to the end."
+    }
+   ],
+   "translation_ru": "— В Москве сейчас холодно? — Холодно, в Москве холоднее, чем в Пекине.",
+   "gloss": "莫斯科 Mòsīkē — Москва"
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "你为什么不买这个电脑？",
+   "reading": "Nǐ wèi shénme bù mǎi zhège diànnǎo?",
+   "full": "因为这个电脑比那个贵。",
+   "full_reading": "Yīnwèi zhège diànnǎo bǐ nàge guì.",
+   "options": [
+    {
+     "text": "因为这个电脑贵比那个。",
+     "reading": "Yīnwèi zhège diànnǎo guì bǐ nàge.",
+     "right": false,
+     "tag": "zh-bi-last",
+     "ru": "Порядок русский, «дороже, чем тот». По-китайски 比那个 идёт до 贵.",
+     "en": "This is the Russian order, \"dearer than that one\". In Chinese 比那个 goes before 贵."
+    },
+    {
+     "text": "因为这个电脑比那个多贵。",
+     "reading": "Yīnwèi zhège diànnǎo bǐ nàge duō guì.",
+     "right": false,
+     "tag": "zh-duo-with-bi",
+     "ru": "«Более» переводить не надо: 比 уже показывает, что это сравнение.",
+     "en": "You do not translate \"more\": 比 already shows that this is a comparison."
+    },
+    {
+     "text": "因为这个电脑比那个贵。",
+     "reading": "Yīnwèi zhège diànnǎo bǐ nàge guì.",
+     "right": true,
+     "tag": null,
+     "ru": "«Дороже, чем тот» — 比那个贵: признак стоит последним.",
+     "en": "\"Dearer than that one\" is 比那个贵: the quality comes last."
+    }
+   ],
+   "translation_ru": "— Почему ты не покупаешь этот компьютер? — Потому что этот компьютер дороже, чем тот.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 你弟弟高吗？ B: 不太高，他___。",
+   "reading": "A: Nǐ dìdi gāo ma? B: Bú tài gāo, tā ___.",
+   "full": "A: 你弟弟高吗？ B: 不太高，他没有我高。",
+   "full_reading": "A: Nǐ dìdi gāo ma? B: Bú tài gāo, tā méiyǒu wǒ gāo.",
+   "options": [
+    {
+     "text": "没有我很高",
+     "reading": "méiyǒu wǒ hěn gāo",
+     "right": false,
+     "tag": "zh-hen-with-bi",
+     "ru": "没有 верно, но перед 高 в сравнении 很 не ставят.",
+     "en": "没有 is right, but in a comparison you do not put 很 before 高."
+    },
+    {
+     "text": "没有我高",
+     "reading": "méiyǒu wǒ gāo",
+     "right": true,
+     "tag": null,
+     "ru": "«Не такой высокий, как я» — 没有我高.",
+     "en": "\"Not as tall as me\" is 没有我高."
+    },
+    {
+     "text": "比我不高",
+     "reading": "bǐ wǒ bù gāo",
+     "right": false,
+     "tag": "zh-bu-inside-bi",
+     "ru": "«Не» поставили прямо перед признаком. По-китайски начинают с 没有: 没有我高.",
+     "en": "\"Not\" was put right before the quality. In Chinese you begin with 没有: 没有我高."
+    }
+   ],
+   "translation_ru": "— Твой младший брат высокий? — Не очень, он не такой высокий, как я.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": true,
+   "sentence": "您想在那个公司工作吗？",
+   "reading": "Nín xiǎng zài nàge gōngsī gōngzuò ma?",
+   "full": "不太想，那个公司没有这个大。",
+   "full_reading": "Bú tài xiǎng, nàge gōngsī méiyǒu zhège dà.",
+   "options": [
+    {
+     "text": "不太想，那个公司没有这个很大。",
+     "reading": "Bú tài xiǎng, nàge gōngsī méiyǒu zhège hěn dà.",
+     "right": false,
+     "tag": "zh-hen-with-bi",
+     "ru": "很大 — «большая». В «не такая большая, как» остаётся одно 大.",
+     "en": "很大 is \"big\". In \"not as big as\" only 大 is left."
+    },
+    {
+     "text": "不太想，那个公司没有这个大。",
+     "reading": "Bú tài xiǎng, nàge gōngsī méiyǒu zhège dà.",
+     "right": true,
+     "tag": null,
+     "ru": "«Не такая большая, как эта» — 没有这个大.",
+     "en": "\"Not as big as this one\" is 没有这个大."
+    },
+    {
+     "text": "不太想，那个公司比这个不大。",
+     "reading": "Bú tài xiǎng, nàge gōngsī bǐ zhège bú dà.",
+     "right": false,
+     "tag": "zh-bu-inside-bi",
+     "ru": "不大 — просто «небольшая», а в сравнении нужно 没有这个大.",
+     "en": "不大 is just \"not big\", but in a comparison you need 没有这个大."
+    }
+   ],
+   "translation_ru": "— Вы хотите работать в той компании? — Не очень хочу, та компания не такая большая, как эта.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 你为什么坐火车去上海？ B: 因为飞机票___。",
+   "reading": "A: Nǐ wèi shénme zuò huǒchē qù Shànghǎi? B: Yīnwèi fēijīpiào ___.",
+   "full": "A: 你为什么坐火车去上海？ B: 因为飞机票比火车票贵。",
+   "full_reading": "A: Nǐ wèi shénme zuò huǒchē qù Shànghǎi? B: Yīnwèi fēijīpiào bǐ huǒchēpiào guì.",
+   "options": [
+    {
+     "text": "贵火车票",
+     "reading": "guì huǒchēpiào",
+     "right": false,
+     "tag": "zh-bi-omitted",
+     "ru": "贵火车票 — «дорогой билет на поезд». Чтобы сравнить билеты, нужно 比.",
+     "en": "贵火车票 is \"an expensive train ticket\". To compare the tickets you need 比."
+    },
+    {
+     "text": "比火车票多贵",
+     "reading": "bǐ huǒchēpiào duō guì",
+     "right": false,
+     "tag": "zh-duo-with-bi",
+     "ru": "Китайское 贵 не меняется и не требует «более»: 比火车票贵.",
+     "en": "The Chinese 贵 does not change and takes no \"more\" here: 比火车票贵."
+    },
+    {
+     "text": "比火车票贵",
+     "reading": "bǐ huǒchēpiào guì",
+     "right": true,
+     "tag": null,
+     "ru": "Билет на поезд стоит после 比, а «дороже» — это 贵 в конце.",
+     "en": "The train ticket stands after 比, and \"dearer\" is 贵 at the end."
+    }
+   ],
+   "translation_ru": "— Почему ты едешь в Шанхай на поезде? — Потому что билет на самолёт дороже, чем билет на поезд.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "这两个房间，你喜欢哪个？",
+   "reading": "Zhè liǎng ge fángjiān, nǐ xǐhuan nǎge?",
+   "full": "那个。这个房间比那个贵，但是没有那个大。",
+   "full_reading": "Nàge. Zhège fángjiān bǐ nàge guì, dànshì méiyǒu nàge dà.",
+   "options": [
+    {
+     "text": "那个。这个房间比那个贵，但是没有那个大。",
+     "reading": "Nàge. Zhège fángjiān bǐ nàge guì, dànshì méiyǒu nàge dà.",
+     "right": true,
+     "tag": null,
+     "ru": "«Дороже» — 比那个贵, «не такая большая, как та» — 没有那个大.",
+     "en": "\"Dearer\" is 比那个贵, \"not as big as that one\" is 没有那个大."
+    },
+    {
+     "text": "那个。这个房间比那个贵，但是比那个不大。",
+     "reading": "Nàge. Zhège fángjiān bǐ nàge guì, dànshì bǐ nàge bú dà.",
+     "right": false,
+     "tag": "zh-bu-inside-bi",
+     "ru": "«Не такая большая, как» — 没有那个大. Внутри 比 перед 大 слово 不 не ставят.",
+     "en": "\"Not as big as\" is 没有那个大. Inside 比 you do not put 不 before 大."
+    },
+    {
+     "text": "那个。这个房间比那个多贵，但是没有那个大。",
+     "reading": "Nàge. Zhège fángjiān bǐ nàge duō guì, dànshì méiyǒu nàge dà.",
+     "right": false,
+     "tag": "zh-duo-with-bi",
+     "ru": "Вторая часть верная, а в первой 多 лишнее: 比那个贵.",
+     "en": "The second part is right, but in the first 多 is not needed: 比那个贵."
+    }
+   ],
+   "translation_ru": "— Какая из этих двух комнат тебе нравится? — Та. Эта комната дороже той, но не такая большая, как та.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "这两件衣服，哪件贵？",
+   "reading": "Zhè liǎng jiàn yīfu, nǎ jiàn guì?",
+   "full": "这件衣服比那件贵。",
+   "full_reading": "Zhè jiàn yīfu bǐ nà jiàn guì.",
+   "options": [
+    {
+     "text": "这件衣服比那件很贵。",
+     "reading": "Zhè jiàn yīfu bǐ nà jiàn hěn guì.",
+     "right": false,
+     "tag": "zh-hen-with-bi",
+     "ru": "«Дорогая» — 很贵, но «дороже той» — 比那件贵, без 很.",
+     "en": "\"Expensive\" is 很贵, but \"dearer than that one\" is 比那件贵, with no 很."
+    },
+    {
+     "text": "这件衣服比那件多贵。",
+     "reading": "Zhè jiàn yīfu bǐ nà jiàn duō guì.",
+     "right": false,
+     "tag": "zh-duo-with-bi",
+     "ru": "多 здесь пришло из русского «более дорогая». Достаточно 贵.",
+     "en": "多 comes here from the Russian \"более дорогая\". 贵 is enough."
+    },
+    {
+     "text": "这件衣服比那件贵。",
+     "reading": "Zhè jiàn yīfu bǐ nà jiàn guì.",
+     "right": true,
+     "tag": null,
+     "ru": "Обе вещи названы, между ними 比, в конце 贵.",
+     "en": "Both items are named, 比 is between them, and 贵 is at the end."
+    }
+   ],
+   "translation_ru": "— Какая из этих двух вещей дороже? — Эта вещь дороже, чем та.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Моя младшая сестра выше меня, но не такая высокая, как мама»?",
+   "full": "我妹妹比我高，但是没有妈妈高。",
+   "full_reading": "Wǒ mèimei bǐ wǒ gāo, dànshì méiyǒu māma gāo.",
+   "options": [
+    {
+     "text": "我妹妹高我，但是没有妈妈高。",
+     "reading": "Wǒ mèimei gāo wǒ, dànshì méiyǒu māma gāo.",
+     "right": false,
+     "tag": "zh-bi-omitted",
+     "ru": "В первой части нет 比: «выше меня» — 比我高.",
+     "en": "The first part has no 比: \"taller than me\" is 比我高."
+    },
+    {
+     "text": "我妹妹比我高，但是没有妈妈高。",
+     "reading": "Wǒ mèimei bǐ wǒ gāo, dànshì méiyǒu māma gāo.",
+     "right": true,
+     "tag": null,
+     "ru": "Выше меня — 比我高, не такая высокая, как мама, — 没有妈妈高.",
+     "en": "Taller than me is 比我高, not as tall as Mum is 没有妈妈高."
+    },
+    {
+     "text": "我妹妹比我高，但是比妈妈不高。",
+     "reading": "Wǒ mèimei bǐ wǒ gāo, dànshì bǐ māma bù gāo.",
+     "right": false,
+     "tag": "zh-bu-inside-bi",
+     "ru": "С мамой сравнение идёт через «не такая…, как», а это 没有, а не 比…不.",
+     "en": "With Mum the comparison is \"not as … as\", and that is 没有, not 比…不."
+    }
+   ],
+   "translation_ru": "Моя младшая сестра выше меня, но не такая высокая, как мама",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Мой старший брат выше, чем папа»?",
+   "full": "我哥哥比爸爸高。",
+   "full_reading": "Wǒ gēge bǐ bàba gāo.",
+   "options": [
+    {
+     "text": "我哥哥比爸爸高。",
+     "reading": "Wǒ gēge bǐ bàba gāo.",
+     "right": true,
+     "tag": null,
+     "ru": "Кто, потом 比 и с кем сравниваем, потом признак 高.",
+     "en": "Who, then 比 and the person you compare with, then the quality 高."
+    },
+    {
+     "text": "我哥哥高爸爸。",
+     "reading": "Wǒ gēge gāo bàba.",
+     "right": false,
+     "tag": "zh-bi-omitted",
+     "ru": "Слово «чем» потерялось: перед 爸爸 нужно 比, а 高 — в конец.",
+     "en": "The word \"than\" is lost: 爸爸 needs 比 before it, and 高 goes to the end."
+    },
+    {
+     "text": "我哥哥高比爸爸。",
+     "reading": "Wǒ gēge gāo bǐ bàba.",
+     "right": false,
+     "tag": "zh-bi-last",
+     "ru": "高 вышло вперёд, как русское «выше». Сначала должно быть 比爸爸.",
+     "en": "高 has moved forward like the Russian \"выше\". 比爸爸 has to come first."
+    }
+   ],
+   "translation_ru": "Мой старший брат выше, чем папа",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "你为什么去那个医院？",
+   "reading": "Nǐ wèi shénme qù nàge yīyuàn?",
+   "full": "因为那个医院比这个近。",
+   "full_reading": "Yīnwèi nàge yīyuàn bǐ zhège jìn.",
+   "options": [
+    {
+     "text": "因为那个医院比这个近。",
+     "reading": "Yīnwèi nàge yīyuàn bǐ zhège jìn.",
+     "right": true,
+     "tag": null,
+     "ru": "«Ближе, чем эта» — 比这个近, и 近 стоит в конце.",
+     "en": "\"Nearer than this one\" is 比这个近, and 近 stands at the end."
+    },
+    {
+     "text": "因为那个医院比这个多近。",
+     "reading": "Yīnwèi nàge yīyuàn bǐ zhège duō jìn.",
+     "right": false,
+     "tag": "zh-duo-with-bi",
+     "ru": "Для «более близкая» отдельного слова не нужно, 多 убери.",
+     "en": "You need no separate word for \"more near\": drop 多."
+    },
+    {
+     "text": "因为那个医院近比这个。",
+     "reading": "Yīnwèi nàge yīyuàn jìn bǐ zhège.",
+     "right": false,
+     "tag": "zh-bi-last",
+     "ru": "С «ближе» начинают по-русски. Здесь 近 идёт после 比这个.",
+     "en": "It is Russian that begins with \"nearer\". Here 近 comes after 比这个."
+    }
+   ],
+   "translation_ru": "— Почему ты ходишь в ту больницу? — Потому что та больница ближе, чем эта.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "我的新电脑___，我们晚上玩游戏吧！",
+   "reading": "Wǒ de xīn diànnǎo ___, wǒmen wǎnshang wán yóuxì ba!",
+   "full": "我的新电脑比旧电脑快，我们晚上玩游戏吧！",
+   "full_reading": "Wǒ de xīn diànnǎo bǐ jiù diànnǎo kuài, wǒmen wǎnshang wán yóuxì ba!",
+   "options": [
+    {
+     "text": "比旧电脑多快",
+     "reading": "bǐ jiù diànnǎo duō kuài",
+     "right": false,
+     "tag": "zh-duo-with-bi",
+     "ru": "«Быстрее» — одно слово, 快. С 多 выходит лишнее «более».",
+     "en": "\"Faster\" is one word, 快. 多 adds an extra \"more\"."
+    },
+    {
+     "text": "快旧电脑",
+     "reading": "kuài jiù diànnǎo",
+     "right": false,
+     "tag": "zh-bi-omitted",
+     "ru": "Чтобы сравнить, поставь 比 перед 旧电脑, а 快 после.",
+     "en": "To compare, put 比 before 旧电脑 and 快 after it."
+    },
+    {
+     "text": "比旧电脑快",
+     "reading": "bǐ jiù diànnǎo kuài",
+     "right": true,
+     "tag": null,
+     "ru": "Старый компьютер стоит после 比, «быстрее» — просто 快.",
+     "en": "The old computer stands after 比, and \"faster\" is just 快."
+    }
+   ],
+   "translation_ru": "Мой новый компьютер быстрее, чем старый, давай вечером поиграем!",
+   "gloss": "旧 jiù — старый"
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Этот чай вкуснее, чем тот»?",
+   "full": "这个茶比那个好喝。",
+   "full_reading": "Zhège chá bǐ nàge hǎohē.",
+   "options": [
+    {
+     "text": "这个茶比那个很好喝。",
+     "reading": "Zhège chá bǐ nàge hěn hǎohē.",
+     "right": false,
+     "tag": "zh-hen-with-bi",
+     "ru": "Убери 很: в сравнении остаётся 比那个好喝.",
+     "en": "Drop 很: the comparison is 比那个好喝."
+    },
+    {
+     "text": "这个茶比那个好喝。",
+     "reading": "Zhège chá bǐ nàge hǎohē.",
+     "right": true,
+     "tag": null,
+     "ru": "好喝 — «вкусный» о напитке. После 比那个 оно стоит одно.",
+     "en": "好喝 is \"tasty\" for a drink. After 比那个 it stands alone."
+    },
+    {
+     "text": "这个茶比那个多好喝。",
+     "reading": "Zhège chá bǐ nàge duō hǎohē.",
+     "right": false,
+     "tag": "zh-duo-with-bi",
+     "ru": "«Вкуснее» не собирают из 多 и 好喝, хватает 比 и 好喝.",
+     "en": "\"Tastier\" is not built from 多 and 好喝; 比 and 好喝 are enough."
+    }
+   ],
+   "translation_ru": "Этот чай вкуснее, чем тот",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "A: 你家离公司远不远？ B: 很远，我家___。",
+   "reading": "A: Nǐ jiā lí gōngsī yuǎn bu yuǎn? B: Hěn yuǎn, wǒ jiā ___.",
+   "full": "A: 你家离公司远不远？ B: 很远，我家比你家远。",
+   "full_reading": "A: Nǐ jiā lí gōngsī yuǎn bu yuǎn? B: Hěn yuǎn, wǒ jiā bǐ nǐ jiā yuǎn.",
+   "options": [
+    {
+     "text": "远你家",
+     "reading": "yuǎn nǐ jiā",
+     "right": false,
+     "tag": "zh-bi-omitted",
+     "ru": "Без 比 не видно, что это «дальше, чем». Нужно 比你家远.",
+     "en": "Without 比 nothing says \"farther than\". You need 比你家远."
+    },
+    {
+     "text": "比你家远",
+     "reading": "bǐ nǐ jiā yuǎn",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала с чем сравниваем, 比你家, потом 远.",
+     "en": "First what you compare with, 比你家, then 远."
+    },
+    {
+     "text": "比你家多远",
+     "reading": "bǐ nǐ jiā duō yuǎn",
+     "right": false,
+     "tag": "zh-duo-with-bi",
+     "ru": "«Дальше» по-китайски — просто 远 после 比. Слово 多 здесь лишнее.",
+     "en": "\"Farther\" in Chinese is just 远 after 比. The word 多 is not needed here."
+    }
+   ],
+   "translation_ru": "— Твой дом далеко от работы? — Далеко, мой дом дальше, чем твой.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "A: 这两个游戏都很难吗？ B: 对，但是这个___。",
+   "reading": "A: Zhè liǎng ge yóuxì dōu hěn nán ma? B: Duì, dànshì zhège ___.",
+   "full": "A: 这两个游戏都很难吗？ B: 对，但是这个比那个难。",
+   "full_reading": "A: Zhè liǎng ge yóuxì dōu hěn nán ma? B: Duì, dànshì zhège bǐ nàge nán.",
+   "options": [
+    {
+     "text": "比那个多难",
+     "reading": "bǐ nàge duō nán",
+     "right": false,
+     "tag": "zh-duo-with-bi",
+     "ru": "Порядок верный, но между 那个 и 难 слово 多 не нужно.",
+     "en": "The order is right, but 多 is not needed between 那个 and 难."
+    },
+    {
+     "text": "难比那个",
+     "reading": "nán bǐ nàge",
+     "right": false,
+     "tag": "zh-bi-last",
+     "ru": "Сначала 比那个 и только потом 难.",
+     "en": "First 比那个 and only then 难."
+    },
+    {
+     "text": "比那个难",
+     "reading": "bǐ nàge nán",
+     "right": true,
+     "tag": null,
+     "ru": "«Сложнее, чем та» — 比那个难.",
+     "en": "\"Harder than that one\" is 比那个难."
+    }
+   ],
+   "translation_ru": "— Обе эти игры сложные? — Да, но эта сложнее, чем та.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "北京冷不冷？",
+   "reading": "Běijīng lěng bu lěng?",
+   "full": "北京比上海冷，但是没有莫斯科冷。",
+   "full_reading": "Běijīng bǐ Shànghǎi lěng, dànshì méiyǒu Mòsīkē lěng.",
+   "options": [
+    {
+     "text": "北京比上海冷，但是没有莫斯科冷。",
+     "reading": "Běijīng bǐ Shànghǎi lěng, dànshì méiyǒu Mòsīkē lěng.",
+     "right": true,
+     "tag": null,
+     "ru": "比 — для «холоднее, чем», 没有 — для «не так холодно, как».",
+     "en": "比 is for \"colder than\", 没有 is for \"not as cold as\"."
+    },
+    {
+     "text": "北京冷比上海，但是没有莫斯科冷。",
+     "reading": "Běijīng lěng bǐ Shànghǎi, dànshì méiyǒu Mòsīkē lěng.",
+     "right": false,
+     "tag": "zh-bi-last",
+     "ru": "Вторая часть верная. В первой 冷 должно стоять после 比上海.",
+     "en": "The second part is right. In the first, 冷 has to stand after 比上海."
+    },
+    {
+     "text": "北京比上海冷，但是没有莫斯科很冷。",
+     "reading": "Běijīng bǐ Shànghǎi lěng, dànshì méiyǒu Mòsīkē hěn lěng.",
+     "right": false,
+     "tag": "zh-hen-with-bi",
+     "ru": "После 没有莫斯科 слово 很 лишнее, как и после 比上海.",
+     "en": "很 is not needed after 没有莫斯科, just as after 比上海."
+    }
+   ],
+   "translation_ru": "— В Пекине холодно? — В Пекине холоднее, чем в Шанхае, но не так холодно, как в Москве.",
+   "gloss": "莫斯科 Mòsīkē — Москва"
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "这个药很好，但是___。",
+   "reading": "Zhège yào hěn hǎo, dànshì ___.",
+   "full": "这个药很好，但是比那个贵。",
+   "full_reading": "Zhège yào hěn hǎo, dànshì bǐ nàge guì.",
+   "options": [
+    {
+     "text": "比那个很贵",
+     "reading": "bǐ nàge hěn guì",
+     "right": false,
+     "tag": "zh-hen-with-bi",
+     "ru": "很 тут лишнее: «дороже» — это 比…贵.",
+     "en": "很 is not needed here: \"dearer\" is 比…贵."
+    },
+    {
+     "text": "比那个多贵",
+     "reading": "bǐ nàge duō guì",
+     "right": false,
+     "tag": "zh-duo-with-bi",
+     "ru": "多 добавили вместо «более», но перед 贵 оно не нужно.",
+     "en": "多 was added for \"more\", but it is not needed before 贵."
+    },
+    {
+     "text": "比那个贵",
+     "reading": "bǐ nàge guì",
+     "right": true,
+     "tag": null,
+     "ru": "После 比那个 признак стоит без добавок: просто 贵.",
+     "en": "After 比那个 the quality stands with nothing added: just 贵."
+    }
+   ],
+   "translation_ru": "Это лекарство хорошее, но дороже, чем то.",
+   "gloss": "药 yào — лекарство"
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "我的新公司___，但是我很喜欢新工作。",
+   "reading": "Wǒ de xīn gōngsī ___, dànshì wǒ hěn xǐhuan xīn gōngzuò.",
+   "full": "我的新公司比以前的公司远，但是我很喜欢新工作。",
+   "full_reading": "Wǒ de xīn gōngsī bǐ yǐqián de gōngsī yuǎn, dànshì wǒ hěn xǐhuan xīn gōngzuò.",
+   "options": [
+    {
+     "text": "远以前的公司",
+     "reading": "yuǎn yǐqián de gōngsī",
+     "right": false,
+     "tag": "zh-bi-omitted",
+     "ru": "Между двумя компаниями нужно 比, а признак ставят последним.",
+     "en": "You need 比 between the two companies, and the quality goes last."
+    },
+    {
+     "text": "比以前的公司远",
+     "reading": "bǐ yǐqián de gōngsī yuǎn",
+     "right": true,
+     "tag": null,
+     "ru": "Прежняя компания стоит после 比, а 远 завершает сравнение.",
+     "en": "The old company stands after 比, and 远 closes the comparison."
+    },
+    {
+     "text": "远比以前的公司",
+     "reading": "yuǎn bǐ yǐqián de gōngsī",
+     "right": false,
+     "tag": "zh-bi-last",
+     "ru": "远 и 比以前的公司 надо поменять местами.",
+     "en": "远 and 比以前的公司 have to change places."
+    }
+   ],
+   "translation_ru": "Моя новая компания дальше, чем прежняя, но мне очень нравится новая работа.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-bi",
+   "kind": "pick_reply",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "今天的比赛怎么样？",
+   "reading": "Jīntiān de bǐsài zěnmeyàng?",
+   "full": "很好！今天的比赛比昨天的好看。",
+   "full_reading": "Hěn hǎo! Jīntiān de bǐsài bǐ zuótiān de hǎokàn.",
+   "options": [
+    {
+     "text": "很好！今天的比赛比昨天的好看。",
+     "reading": "Hěn hǎo! Jīntiān de bǐsài bǐ zuótiān de hǎokàn.",
+     "right": true,
+     "tag": null,
+     "ru": "Два матча сравнивают через 比, а 好看 стоит в конце.",
+     "en": "Two matches are compared with 比, and 好看 stands at the end."
+    },
+    {
+     "text": "很好！今天的比赛比昨天的多好看。",
+     "reading": "Hěn hǎo! Jīntiān de bǐsài bǐ zuótiān de duō hǎokàn.",
+     "right": false,
+     "tag": "zh-duo-with-bi",
+     "ru": "«Интереснее» — просто 好看 после 比, без 多.",
+     "en": "\"More interesting\" is just 好看 after 比, with no 多."
+    },
+    {
+     "text": "很好！今天的比赛好看比昨天的。",
+     "reading": "Hěn hǎo! Jīntiān de bǐsài hǎokàn bǐ zuótiān de.",
+     "right": false,
+     "tag": "zh-bi-last",
+     "ru": "比昨天的 попало в конец, как в русском. Его место перед 好看.",
+     "en": "比昨天的 has gone to the end, as in Russian. Its place is before 好看."
+    }
+   ],
+   "translation_ru": "— Как сегодняшний матч? — Хороший! Сегодняшний матч интереснее, чем вчерашний.",
+   "gloss": "好看 hǎokàn — интересный (о фильме, матче)"
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我___，不说话。",
+   "reading": "Wǒ ___, bù shuō huà.",
+   "full": "我看电影的时候，不说话。",
+   "full_reading": "Wǒ kàn diànyǐng de shíhou, bù shuō huà.",
+   "options": [
+    {
+     "text": "看电影什么时候",
+     "reading": "kàn diànyǐng shénme shíhou",
+     "right": false,
+     "tag": "zh-when-q-in-statement",
+     "ru": "什么时候 спрашивает «когда?», а здесь ни о чём не спрашивают.",
+     "en": "什么时候 asks \"when?\", but nothing is being asked here."
+    },
+    {
+     "text": "看电影的时候",
+     "reading": "kàn diànyǐng de shíhou",
+     "right": true,
+     "tag": null,
+     "ru": "«Когда» стоит в конце своей части: 看电影 + 的时候.",
+     "en": "\"When\" stands at the end of its part: 看电影 + 的时候."
+    },
+    {
+     "text": "的时候看电影",
+     "reading": "de shíhou kàn diànyǐng",
+     "right": false,
+     "tag": "zh-shihou-first",
+     "ru": "的时候 вышло вперёд, как русское «когда». Сначала 看电影.",
+     "en": "的时候 has moved to the front like the Russian \"когда\". 看电影 comes first."
+    }
+   ],
+   "translation_ru": "Когда я смотрю фильм, я не разговариваю.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "王医生忙吗？",
+   "reading": "Wáng yīshēng máng ma?",
+   "full": "很忙，她每天下班以后学习英语。",
+   "full_reading": "Hěn máng, tā měi tiān xià bān yǐhòu xuéxí Yīngyǔ.",
+   "options": [
+    {
+     "text": "很忙，她每天以后下班学习英语。",
+     "reading": "Hěn máng, tā měi tiān yǐhòu xià bān xuéxí Yīngyǔ.",
+     "right": false,
+     "tag": "zh-yihou-first",
+     "ru": "Слова 以后 и 下班 стоят наоборот.",
+     "en": "The words 以后 and 下班 are the wrong way round."
+    },
+    {
+     "text": "很忙，她每天学习英语下班以后。",
+     "reading": "Hěn máng, tā měi tiān xuéxí Yīngyǔ xià bān yǐhòu.",
+     "right": false,
+     "tag": "zh-time-clause-last",
+     "ru": "По-русски «после работы» может быть в конце, по-китайски 下班以后 идёт до 学习英语.",
+     "en": "In Russian \"after work\" can come last, but in Chinese 下班以后 goes before 学习英语."
+    },
+    {
+     "text": "很忙，她每天下班以后学习英语。",
+     "reading": "Hěn máng, tā měi tiān xià bān yǐhòu xuéxí Yīngyǔ.",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала когда, 下班以后, потом что делает, 学习英语.",
+     "en": "First when, 下班以后, then what she does, 学习英语."
+    }
+   ],
+   "translation_ru": "— Доктор Ван занята? — Очень занята, она каждый день после работы учит английский.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "小李每天___。",
+   "reading": "Xiǎo Lǐ měi tiān ___.",
+   "full": "小李每天吃饭以后上网。",
+   "full_reading": "Xiǎo Lǐ měi tiān chī fàn yǐhòu shàng wǎng.",
+   "options": [
+    {
+     "text": "吃饭以后上网",
+     "reading": "chī fàn yǐhòu shàng wǎng",
+     "right": true,
+     "tag": null,
+     "ru": "吃饭以后 — «после еды», 上网 — главное действие.",
+     "en": "吃饭以后 is \"after eating\", 上网 is the main action."
+    },
+    {
+     "text": "上网吃饭以后",
+     "reading": "shàng wǎng chī fàn yǐhòu",
+     "right": false,
+     "tag": "zh-time-clause-last",
+     "ru": "«Сидит в интернете» — главное, поэтому 上网 стоит последним.",
+     "en": "\"Is on the internet\" is the main action, so 上网 stands last."
+    },
+    {
+     "text": "吃饭的以后上网",
+     "reading": "chī fàn de yǐhòu shàng wǎng",
+     "right": false,
+     "tag": "zh-de-before-yihou",
+     "ru": "的 нужно в 吃饭的时候, а в «после еды» его нет: 吃饭以后.",
+     "en": "的 is needed in 吃饭的时候, but \"after eating\" has none: 吃饭以后."
+    }
+   ],
+   "translation_ru": "Сяо Ли каждый день после еды сидит в интернете.",
+   "gloss": "上网 shàng wǎng — сидеть в интернете"
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Когда мама готовит, я читаю»?",
+   "full": "妈妈做菜的时候，我看书。",
+   "full_reading": "Māma zuò cài de shíhou, wǒ kàn shū.",
+   "options": [
+    {
+     "text": "我看书妈妈做菜的时候。",
+     "reading": "Wǒ kàn shū māma zuò cài de shíhou.",
+     "right": false,
+     "tag": "zh-time-clause-last",
+     "ru": "Русское «я читаю, когда мама готовит» перевели по порядку. 的时候 со своей частью идёт раньше.",
+     "en": "This follows the Russian \"I read when Mum cooks\". The part with 的时候 goes first."
+    },
+    {
+     "text": "妈妈做菜什么时候，我看书。",
+     "reading": "Māma zuò cài shénme shíhou, wǒ kàn shū.",
+     "right": false,
+     "tag": "zh-when-q-in-statement",
+     "ru": "什么时候 ставят в вопрос, а это рассказ: 做菜的时候.",
+     "en": "什么时候 goes into a question, but this is a statement: 做菜的时候."
+    },
+    {
+     "text": "妈妈做菜的时候，我看书。",
+     "reading": "Māma zuò cài de shíhou, wǒ kàn shū.",
+     "right": true,
+     "tag": null,
+     "ru": "«Когда мама готовит» — 妈妈做菜 и 的时候 за ним.",
+     "en": "\"When Mum cooks\" is 妈妈做菜 with 的时候 after it."
+    }
+   ],
+   "translation_ru": "Когда мама готовит, я читаю",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "小王___，不看手机。",
+   "reading": "Xiǎo Wáng ___, bú kàn shǒujī.",
+   "full": "小王工作的时候，不看手机。",
+   "full_reading": "Xiǎo Wáng gōngzuò de shíhou, bú kàn shǒujī.",
+   "options": [
+    {
+     "text": "工作什么时候",
+     "reading": "gōngzuò shénme shíhou",
+     "right": false,
+     "tag": "zh-when-q-in-statement",
+     "ru": "Место верное, но слово вопросительное. Нужно 的时候.",
+     "en": "The place is right, but this is a question word. You need 的时候."
+    },
+    {
+     "text": "工作的时候",
+     "reading": "gōngzuò de shíhou",
+     "right": true,
+     "tag": null,
+     "ru": "«Когда работает» — 工作的时候, слово «когда» последнее.",
+     "en": "\"When he works\" is 工作的时候, with \"when\" as the last word."
+    },
+    {
+     "text": "的时候工作",
+     "reading": "de shíhou gōngzuò",
+     "right": false,
+     "tag": "zh-shihou-first",
+     "ru": "Поменяй местами: сначала 工作, за ним 的时候.",
+     "en": "Change the places: first 工作, then 的时候."
+    }
+   ],
+   "translation_ru": "Когда Сяо Ван работает, он не смотрит в телефон.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "pick_reply",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "你弟弟在玩游戏吗？",
+   "reading": "Nǐ dìdi zài wán yóuxì ma?",
+   "full": "对。他玩游戏的时候，不说话。",
+   "full_reading": "Duì. Tā wán yóuxì de shíhou, bù shuō huà.",
+   "options": [
+    {
+     "text": "对。他玩游戏的时候，不说话。",
+     "reading": "Duì. Tā wán yóuxì de shíhou, bù shuō huà.",
+     "right": true,
+     "tag": null,
+     "ru": "«Когда он играет» — 他玩游戏的时候, потом главное: 不说话.",
+     "en": "\"When he plays\" is 他玩游戏的时候, then the main thing: 不说话."
+    },
+    {
+     "text": "对。什么时候他玩游戏，不说话。",
+     "reading": "Duì. Shénme shíhou tā wán yóuxì, bù shuō huà.",
+     "right": false,
+     "tag": "zh-when-q-in-statement",
+     "ru": "Это не вопрос «когда?», поэтому не 什么时候, а 的时候 после 玩游戏.",
+     "en": "This is not the question \"when?\", so it is not 什么时候 but 的时候 after 玩游戏."
+    },
+    {
+     "text": "对。他不说话玩游戏的时候。",
+     "reading": "Duì. Tā bù shuō huà wán yóuxì de shíhou.",
+     "right": false,
+     "tag": "zh-time-clause-last",
+     "ru": "玩游戏的时候 должно идти раньше, чем 不说话.",
+     "en": "玩游戏的时候 has to come before 不说话."
+    }
+   ],
+   "translation_ru": "— Твой младший брат играет? — Да. Когда он играет, он не разговаривает.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "我想在中国公司工作，我每天___。",
+   "reading": "Wǒ xiǎng zài Zhōngguó gōngsī gōngzuò, wǒ měi tiān ___.",
+   "full": "我想在中国公司工作，我每天下班以后学汉语。",
+   "full_reading": "Wǒ xiǎng zài Zhōngguó gōngsī gōngzuò, wǒ měi tiān xià bān yǐhòu xué Hànyǔ.",
+   "options": [
+    {
+     "text": "下班以后学汉语",
+     "reading": "xià bān yǐhòu xué Hànyǔ",
+     "right": true,
+     "tag": null,
+     "ru": "После работы — 下班以后, и только потом 学汉语.",
+     "en": "After work is 下班以后, and only then 学汉语."
+    },
+    {
+     "text": "学汉语下班以后",
+     "reading": "xué Hànyǔ xià bān yǐhòu",
+     "right": false,
+     "tag": "zh-time-clause-last",
+     "ru": "学汉语 поставили раньше времени. Сначала говорят когда: 下班以后.",
+     "en": "学汉语 comes too early. First you say when: 下班以后."
+    },
+    {
+     "text": "以后下班学汉语",
+     "reading": "yǐhòu xià bān xué Hànyǔ",
+     "right": false,
+     "tag": "zh-yihou-first",
+     "ru": "以后 нужно сразу после 下班, а не после 每天.",
+     "en": "以后 has to come straight after 下班, not after 每天."
+    }
+   ],
+   "translation_ru": "Я хочу работать в китайской компании, я каждый день после работы учу китайский.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我姐姐每天___。",
+   "reading": "Wǒ jiějie měi tiān ___.",
+   "full": "我姐姐每天下班以后做菜。",
+   "full_reading": "Wǒ jiějie měi tiān xià bān yǐhòu zuò cài.",
+   "options": [
+    {
+     "text": "下班的以后做菜",
+     "reading": "xià bān de yǐhòu zuò cài",
+     "right": false,
+     "tag": "zh-de-before-yihou",
+     "ru": "以后 идёт сразу за 下班, слово 的 здесь лишнее.",
+     "en": "以后 follows 下班 at once; the word 的 is not needed here."
+    },
+    {
+     "text": "以后下班做菜",
+     "reading": "yǐhòu xià bān zuò cài",
+     "right": false,
+     "tag": "zh-yihou-first",
+     "ru": "«После» по-китайски стоит за 下班, а не перед ним.",
+     "en": "In Chinese \"after\" stands behind 下班, not in front of it."
+    },
+    {
+     "text": "下班以后做菜",
+     "reading": "xià bān yǐhòu zuò cài",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала 下班, потом 以后, а главное действие идёт за ними.",
+     "en": "First 下班, then 以后, and the main action follows them."
+    }
+   ],
+   "translation_ru": "Моя старшая сестра каждый день после работы готовит еду.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "对不起，我___，不能看手机。",
+   "reading": "Duìbuqǐ, wǒ ___, bù néng kàn shǒujī.",
+   "full": "对不起，我开车的时候，不能看手机。",
+   "full_reading": "Duìbuqǐ, wǒ kāi chē de shíhou, bù néng kàn shǒujī.",
+   "options": [
+    {
+     "text": "开车什么时候",
+     "reading": "kāi chē shénme shíhou",
+     "right": false,
+     "tag": "zh-when-q-in-statement",
+     "ru": "Русское «когда» здесь соединяет, а 什么时候 только спрашивает.",
+     "en": "The Russian \"когда\" joins two parts here, but 什么时候 only asks."
+    },
+    {
+     "text": "开车的时候",
+     "reading": "kāi chē de shíhou",
+     "right": true,
+     "tag": null,
+     "ru": "开车 + 的时候: «когда веду машину».",
+     "en": "开车 + 的时候: \"when I am driving\"."
+    },
+    {
+     "text": "的时候开车",
+     "reading": "de shíhou kāi chē",
+     "right": false,
+     "tag": "zh-shihou-first",
+     "ru": "Начали с «когда», как по-русски. Нужно 开车的时候.",
+     "en": "It begins with \"when\", as in Russian. You need 开车的时候."
+    }
+   ],
+   "translation_ru": "Извини, когда я за рулём, я не могу смотреть в телефон.",
+   "gloss": "开车 kāi chē — водить машину"
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Когда я учу китайский, я часто пью чай»?",
+   "full": "我学习汉语的时候，常常喝茶。",
+   "full_reading": "Wǒ xuéxí Hànyǔ de shíhou, chángcháng hē chá.",
+   "options": [
+    {
+     "text": "什么时候我学习汉语，常常喝茶。",
+     "reading": "Shénme shíhou wǒ xuéxí Hànyǔ, chángcháng hē chá.",
+     "right": false,
+     "tag": "zh-when-q-in-statement",
+     "ru": "«Когда» в начале перевели вопросительным 什么时候. Нужно 的时候 после 汉语.",
+     "en": "\"When\" at the start was translated with the question word 什么时候. You need 的时候 after 汉语."
+    },
+    {
+     "text": "我学习汉语的时候，常常喝茶。",
+     "reading": "Wǒ xuéxí Hànyǔ de shíhou, chángcháng hē chá.",
+     "right": true,
+     "tag": null,
+     "ru": "学习汉语的时候 — «когда учу китайский», дальше 常常喝茶.",
+     "en": "学习汉语的时候 is \"when I study Chinese\", then 常常喝茶."
+    },
+    {
+     "text": "我常常喝茶学习汉语的时候。",
+     "reading": "Wǒ chángcháng hē chá xuéxí Hànyǔ de shíhou.",
+     "right": false,
+     "tag": "zh-time-clause-last",
+     "ru": "Часть с 的时候 стоит в конце, а должна быть перед 常常喝茶.",
+     "en": "The part with 的时候 is at the end, but it should come before 常常喝茶."
+    }
+   ],
+   "translation_ru": "Когда я учу китайский, я часто пью чай",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "你每天都喝水吗？",
+   "reading": "Nǐ měi tiān dōu hē shuǐ ma?",
+   "full": "对，我每天吃饭以前喝水。",
+   "full_reading": "Duì, wǒ měi tiān chī fàn yǐqián hē shuǐ.",
+   "options": [
+    {
+     "text": "对，我每天喝水吃饭以前。",
+     "reading": "Duì, wǒ měi tiān hē shuǐ chī fàn yǐqián.",
+     "right": false,
+     "tag": "zh-time-clause-last",
+     "ru": "«Пью воду перед едой» — русский порядок. По-китайски 喝水 в конце.",
+     "en": "\"Drink water before eating\" is the Russian order. In Chinese 喝水 is at the end."
+    },
+    {
+     "text": "对，我每天以前吃饭喝水。",
+     "reading": "Duì, wǒ měi tiān yǐqián chī fàn hē shuǐ.",
+     "right": false,
+     "tag": "zh-yihou-first",
+     "ru": "以前 перед событием здесь не ставят: 吃饭以前.",
+     "en": "You do not put 以前 in front of the event here: 吃饭以前."
+    },
+    {
+     "text": "对，我每天吃饭以前喝水。",
+     "reading": "Duì, wǒ měi tiān chī fàn yǐqián hē shuǐ.",
+     "right": true,
+     "tag": null,
+     "ru": "«Перед едой» — 吃饭以前, и оно стоит до 喝水.",
+     "en": "\"Before eating\" is 吃饭以前, and it stands before 喝水."
+    }
+   ],
+   "translation_ru": "— Ты каждый день пьёшь воду? — Да, я каждый день пью воду перед едой.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你爷爷喜欢喝茶吗？",
+   "reading": "Nǐ yéye xǐhuan hē chá ma?",
+   "full": "很喜欢，他每天吃饭以后喝茶。",
+   "full_reading": "Hěn xǐhuan, tā měi tiān chī fàn yǐhòu hē chá.",
+   "options": [
+    {
+     "text": "很喜欢，他每天吃饭以后喝茶。",
+     "reading": "Hěn xǐhuan, tā měi tiān chī fàn yǐhòu hē chá.",
+     "right": true,
+     "tag": null,
+     "ru": "«После еды» — 吃饭以后, и стоит это до 喝茶.",
+     "en": "\"After eating\" is 吃饭以后, and it stands before 喝茶."
+    },
+    {
+     "text": "很喜欢，他每天吃饭的以后喝茶。",
+     "reading": "Hěn xǐhuan, tā měi tiān chī fàn de yǐhòu hē chá.",
+     "right": false,
+     "tag": "zh-de-before-yihou",
+     "ru": "Убери 的: «после еды» — это 吃饭以后.",
+     "en": "Drop 的: \"after eating\" is 吃饭以后."
+    },
+    {
+     "text": "很喜欢，他每天以后吃饭喝茶。",
+     "reading": "Hěn xǐhuan, tā měi tiān yǐhòu chī fàn hē chá.",
+     "right": false,
+     "tag": "zh-yihou-first",
+     "ru": "Порядок как в «после еды», а по-китайски 吃饭 идёт первым.",
+     "en": "The order is that of the Russian \"после еды\", but in Chinese 吃饭 comes first."
+    }
+   ],
+   "translation_ru": "— Твой дедушка любит пить чай? — Очень любит, он каждый день после еды пьёт чай.",
+   "gloss": "爷爷 yéye — дедушка (папа папы)"
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "我女儿很喜欢看书，她每天___。",
+   "reading": "Wǒ nǚ'ér hěn xǐhuan kàn shū, tā měi tiān ___.",
+   "full": "我女儿很喜欢看书，她每天睡觉以前看书。",
+   "full_reading": "Wǒ nǚ'ér hěn xǐhuan kàn shū, tā měi tiān shuì jiào yǐqián kàn shū.",
+   "options": [
+    {
+     "text": "以前睡觉看书",
+     "reading": "yǐqián shuì jiào kàn shū",
+     "right": false,
+     "tag": "zh-yihou-first",
+     "ru": "Здесь 以前 закрывает свою часть, а не открывает: 睡觉以前.",
+     "en": "Here 以前 closes its part and does not open it: 睡觉以前."
+    },
+    {
+     "text": "睡觉的以前看书",
+     "reading": "shuì jiào de yǐqián kàn shū",
+     "right": false,
+     "tag": "zh-de-before-yihou",
+     "ru": "В …的时候 слово 的 есть, а между 睡觉 и 以前 его не ставят.",
+     "en": "There is a 的 in …的时候, but none between 睡觉 and 以前."
+    },
+    {
+     "text": "睡觉以前看书",
+     "reading": "shuì jiào yǐqián kàn shū",
+     "right": true,
+     "tag": null,
+     "ru": "Две части по порядку: 睡觉以前, потом 看书.",
+     "en": "Two parts in order: 睡觉以前, then 看书."
+    }
+   ],
+   "translation_ru": "Моя дочь очень любит читать, она каждый день читает перед сном.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你爸爸喜欢看书吗？",
+   "reading": "Nǐ bàba xǐhuan kàn shū ma?",
+   "full": "很喜欢。他吃饭的时候，也看书。",
+   "full_reading": "Hěn xǐhuan. Tā chī fàn de shíhou, yě kàn shū.",
+   "options": [
+    {
+     "text": "很喜欢。的时候他吃饭，也看书。",
+     "reading": "Hěn xǐhuan. De shíhou tā chī fàn, yě kàn shū.",
+     "right": false,
+     "tag": "zh-shihou-first",
+     "ru": "«Когда он ест» начинают с самого действия: 他吃饭的时候.",
+     "en": "\"When he eats\" begins with the action itself: 他吃饭的时候."
+    },
+    {
+     "text": "很喜欢。他吃饭的时候，也看书。",
+     "reading": "Hěn xǐhuan. Tā chī fàn de shíhou, yě kàn shū.",
+     "right": true,
+     "tag": null,
+     "ru": "他吃饭的时候 — «когда он ест», затем главное действие.",
+     "en": "他吃饭的时候 is \"when he eats\", then the main action."
+    },
+    {
+     "text": "很喜欢。他也看书吃饭的时候。",
+     "reading": "Hěn xǐhuan. Tā yě kàn shū chī fàn de shíhou.",
+     "right": false,
+     "tag": "zh-time-clause-last",
+     "ru": "吃饭的时候 нужно до 也看书, а не после.",
+     "en": "吃饭的时候 has to go before 也看书, not after it."
+    }
+   ],
+   "translation_ru": "— Твой папа любит читать? — Очень любит. Он читает и когда ест.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "___，我常常看书。",
+   "reading": "___, wǒ chángcháng kàn shū.",
+   "full": "坐地铁的时候，我常常看书。",
+   "full_reading": "Zuò dìtiě de shíhou, wǒ chángcháng kàn shū.",
+   "options": [
+    {
+     "text": "坐地铁的时候",
+     "reading": "Zuò dìtiě de shíhou",
+     "right": true,
+     "tag": null,
+     "ru": "Действие, потом 的时候, и вся часть стоит первой.",
+     "en": "The action, then 的时候, and the whole part comes first."
+    },
+    {
+     "text": "的时候坐地铁",
+     "reading": "De shíhou zuò dìtiě",
+     "right": false,
+     "tag": "zh-shihou-first",
+     "ru": "的时候 не открывает часть, а закрывает её.",
+     "en": "的时候 does not open its part, it closes it."
+    },
+    {
+     "text": "什么时候坐地铁",
+     "reading": "Shénme shíhou zuò dìtiě",
+     "right": false,
+     "tag": "zh-when-q-in-statement",
+     "ru": "С 什么时候 получается вопрос «когда ехать на метро?». Нужно 坐地铁的时候.",
+     "en": "With 什么时候 it is the question \"when to take the metro?\". You need 坐地铁的时候."
+    }
+   ],
+   "translation_ru": "Когда я еду в метро, я часто читаю.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Анна каждый день учит китайский перед сном»?",
+   "full": "安娜每天睡觉以前学习汉语。",
+   "full_reading": "Ānnà měi tiān shuì jiào yǐqián xuéxí Hànyǔ.",
+   "options": [
+    {
+     "text": "安娜每天睡觉以前学习汉语。",
+     "reading": "Ānnà měi tiān shuì jiào yǐqián xuéxí Hànyǔ.",
+     "right": true,
+     "tag": null,
+     "ru": "睡觉以前 — «перед сном», и стоит это раньше 学习汉语.",
+     "en": "睡觉以前 is \"before going to bed\", and it stands before 学习汉语."
+    },
+    {
+     "text": "安娜每天学习汉语睡觉以前。",
+     "reading": "Ānnà měi tiān xuéxí Hànyǔ shuì jiào yǐqián.",
+     "right": false,
+     "tag": "zh-time-clause-last",
+     "ru": "Порядок слов взят из русской фразы. «Перед сном» нужно до глагола 学习.",
+     "en": "The word order comes from the Russian sentence. \"Before bed\" has to go before the verb 学习."
+    },
+    {
+     "text": "安娜每天以前睡觉学习汉语。",
+     "reading": "Ānnà měi tiān yǐqián shuì jiào xuéxí Hànyǔ.",
+     "right": false,
+     "tag": "zh-yihou-first",
+     "ru": "По-русски «перед» стоит до «сном», а 以前 нужно после 睡觉.",
+     "en": "In Russian \"before\" stands in front of \"sleep\", but 以前 has to follow 睡觉."
+    }
+   ],
+   "translation_ru": "Анна каждый день учит китайский перед сном",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "你晚上什么时候给妈妈打电话？",
+   "reading": "Nǐ wǎnshang shénme shíhou gěi māma dǎ diànhuà?",
+   "full": "我每天睡觉以前给妈妈打电话。",
+   "full_reading": "Wǒ měi tiān shuì jiào yǐqián gěi māma dǎ diànhuà.",
+   "options": [
+    {
+     "text": "我每天以前睡觉给妈妈打电话。",
+     "reading": "Wǒ měi tiān yǐqián shuì jiào gěi māma dǎ diànhuà.",
+     "right": false,
+     "tag": "zh-yihou-first",
+     "ru": "Чтобы вышло «перед сном», поставь 以前 после 睡觉.",
+     "en": "To say \"before bed\", put 以前 after 睡觉."
+    },
+    {
+     "text": "我每天给妈妈打电话睡觉以前。",
+     "reading": "Wǒ měi tiān gěi māma dǎ diànhuà shuì jiào yǐqián.",
+     "right": false,
+     "tag": "zh-time-clause-last",
+     "ru": "В конце должно быть 打电话, а 睡觉以前 нужно перед 给妈妈.",
+     "en": "打电话 has to be at the end, and 睡觉以前 before 给妈妈."
+    },
+    {
+     "text": "我每天睡觉以前给妈妈打电话。",
+     "reading": "Wǒ měi tiān shuì jiào yǐqián gěi māma dǎ diànhuà.",
+     "right": true,
+     "tag": null,
+     "ru": "Ответ на «когда» — 睡觉以前, перед главным действием.",
+     "en": "The answer to \"when\" is 睡觉以前, before the main action."
+    }
+   ],
+   "translation_ru": "— Когда ты вечером звонишь маме? — Я каждый день перед сном звоню маме.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我们的老师每天___。",
+   "reading": "Wǒmen de lǎoshī měi tiān ___.",
+   "full": "我们的老师每天上课以前喝咖啡。",
+   "full_reading": "Wǒmen de lǎoshī měi tiān shàng kè yǐqián hē kāfēi.",
+   "options": [
+    {
+     "text": "以前上课喝咖啡",
+     "reading": "yǐqián shàng kè hē kāfēi",
+     "right": false,
+     "tag": "zh-yihou-first",
+     "ru": "«До» и «перед» — это 以前 в конце части, после 上课.",
+     "en": "\"Before\" is 以前 at the end of its part, after 上课."
+    },
+    {
+     "text": "上课以前喝咖啡",
+     "reading": "shàng kè yǐqián hē kāfēi",
+     "right": true,
+     "tag": null,
+     "ru": "上课以前 — «перед уроком», за ним главное действие.",
+     "en": "上课以前 is \"before class\", and the main action follows it."
+    },
+    {
+     "text": "喝咖啡上课以前",
+     "reading": "hē kāfēi shàng kè yǐqián",
+     "right": false,
+     "tag": "zh-time-clause-last",
+     "ru": "喝咖啡 — то, что учитель делает, и стоит оно после 上课以前.",
+     "en": "喝咖啡 is what the teacher does, and it stands after 上课以前."
+    }
+   ],
+   "translation_ru": "Наш учитель каждый день перед уроком пьёт кофе.",
+   "gloss": "上课 shàng kè — начинать урок, быть на уроке"
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "___，医生常常问很多问题。",
+   "reading": "___, yīshēng chángcháng wèn hěn duō wèntí.",
+   "full": "看病的时候，医生常常问很多问题。",
+   "full_reading": "Kàn bìng de shíhou, yīshēng chángcháng wèn hěn duō wèntí.",
+   "options": [
+    {
+     "text": "的时候看病",
+     "reading": "De shíhou kàn bìng",
+     "right": false,
+     "tag": "zh-shihou-first",
+     "ru": "Перед 的时候 должно быть само действие, 看病.",
+     "en": "The action itself, 看病, has to stand before 的时候."
+    },
+    {
+     "text": "看病的时候",
+     "reading": "Kàn bìng de shíhou",
+     "right": true,
+     "tag": null,
+     "ru": "看病 — «быть на приёме», 的时候 после него — «когда».",
+     "en": "看病 is \"to see a doctor\", and 的时候 after it is \"when\"."
+    },
+    {
+     "text": "什么时候看病",
+     "reading": "Shénme shíhou kàn bìng",
+     "right": false,
+     "tag": "zh-when-q-in-statement",
+     "ru": "什么时候看病 — это «когда на приём?». Здесь рассказывают о приёме, а не спрашивают время.",
+     "en": "什么时候看病 is \"when is the visit?\". Here someone tells about a visit and does not ask the time."
+    }
+   ],
+   "translation_ru": "Когда ты на приёме у врача, врач часто задаёт много вопросов.",
+   "gloss": "看病 kàn bìng — быть на приёме у врача"
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "pick_sentence",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Как сказать: «Когда мой старший брат смотрит стрим, он не говорит по телефону»?",
+   "full": "我哥哥看直播的时候，不打电话。",
+   "full_reading": "Wǒ gēge kàn zhíbō de shíhou, bù dǎ diànhuà.",
+   "options": [
+    {
+     "text": "的时候我哥哥看直播，不打电话。",
+     "reading": "De shíhou wǒ gēge kàn zhíbō, bù dǎ diànhuà.",
+     "right": false,
+     "tag": "zh-shihou-first",
+     "ru": "Китайская фраза не начинается с 的时候. Оно идёт за 看直播.",
+     "en": "A Chinese sentence does not begin with 的时候. It follows 看直播."
+    },
+    {
+     "text": "我哥哥看直播什么时候，不打电话。",
+     "reading": "Wǒ gēge kàn zhíbō shénme shíhou, bù dǎ diànhuà.",
+     "right": false,
+     "tag": "zh-when-q-in-statement",
+     "ru": "На месте 什么时候 должно быть 的时候: брата ни о чём не спрашивают.",
+     "en": "的时候 has to stand where 什么时候 is: nobody is asking a question."
+    },
+    {
+     "text": "我哥哥看直播的时候，不打电话。",
+     "reading": "Wǒ gēge kàn zhíbō de shíhou, bù dǎ diànhuà.",
+     "right": true,
+     "tag": null,
+     "ru": "Кто, что делает и 的时候, а после запятой главное действие.",
+     "en": "Who, what he does and 的时候, and after the comma the main action."
+    }
+   ],
+   "translation_ru": "Когда мой старший брат смотрит стрим, он не говорит по телефону",
+   "gloss": "直播 zhíbō — прямой эфир, стрим"
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "我和朋友每天___。",
+   "reading": "Wǒ hé péngyou měi tiān ___.",
+   "full": "我和朋友每天下课以后玩游戏。",
+   "full_reading": "Wǒ hé péngyou měi tiān xià kè yǐhòu wán yóuxì.",
+   "options": [
+    {
+     "text": "下课以后玩游戏",
+     "reading": "xià kè yǐhòu wán yóuxì",
+     "right": true,
+     "tag": null,
+     "ru": "Занятия кончились, 下课以后, потом игра.",
+     "en": "Classes are over, 下课以后, then comes the game."
+    },
+    {
+     "text": "下课的以后玩游戏",
+     "reading": "xià kè de yǐhòu wán yóuxì",
+     "right": false,
+     "tag": "zh-de-before-yihou",
+     "ru": "Порядок верный, но между 下课 и 以后 ничего не ставят.",
+     "en": "The order is right, but nothing goes between 下课 and 以后."
+    },
+    {
+     "text": "玩游戏下课以后",
+     "reading": "wán yóuxì xià kè yǐhòu",
+     "right": false,
+     "tag": "zh-time-clause-last",
+     "ru": "Время после занятий называют раньше, чем 玩游戏.",
+     "en": "The time after classes is named before 玩游戏."
+    }
+   ],
+   "translation_ru": "Мы с другом каждый день после занятий играем в игры.",
+   "gloss": "下课 xià kè — заканчивать занятия"
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Каждый день перед работой папа ходит в парк»?",
+   "full": "爸爸每天上班以前去公园。",
+   "full_reading": "Bàba měi tiān shàng bān yǐqián qù gōngyuán.",
+   "options": [
+    {
+     "text": "爸爸每天上班的以前去公园。",
+     "reading": "Bàba měi tiān shàng bān de yǐqián qù gōngyuán.",
+     "right": false,
+     "tag": "zh-de-before-yihou",
+     "ru": "Слово 的 взято из …的时候. «Перед работой» — просто 上班以前.",
+     "en": "The word 的 is taken from …的时候. \"Before work\" is just 上班以前."
+    },
+    {
+     "text": "爸爸每天去公园上班以前。",
+     "reading": "Bàba měi tiān qù gōngyuán shàng bān yǐqián.",
+     "right": false,
+     "tag": "zh-time-clause-last",
+     "ru": "去公园 — главное действие, поэтому 上班以前 ставят перед ним.",
+     "en": "去公园 is the main action, so 上班以前 goes before it."
+    },
+    {
+     "text": "爸爸每天上班以前去公园。",
+     "reading": "Bàba měi tiān shàng bān yǐqián qù gōngyuán.",
+     "right": true,
+     "tag": null,
+     "ru": "«Перед работой» — 上班以前, а потом что он делает: 去公园.",
+     "en": "\"Before work\" is 上班以前, and then what he does: 去公园."
+    }
+   ],
+   "translation_ru": "Каждый день перед работой папа ходит в парк",
+   "gloss": "上班 shàng bān — идти на работу, начинать работу"
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "___，我们说英语。",
+   "reading": "___, wǒmen shuō Yīngyǔ.",
+   "full": "面试的时候，我们说英语。",
+   "full_reading": "Miànshì de shíhou, wǒmen shuō Yīngyǔ.",
+   "options": [
+    {
+     "text": "的时候面试",
+     "reading": "De shíhou miànshì",
+     "right": false,
+     "tag": "zh-shihou-first",
+     "ru": "的时候 встало первым, а ему нужно слово перед собой: 面试的时候.",
+     "en": "的时候 stands first, but it needs a word in front of it: 面试的时候."
+    },
+    {
+     "text": "面试的时候",
+     "reading": "Miànshì de shíhou",
+     "right": true,
+     "tag": null,
+     "ru": "После 面试 стоит 的时候: «когда собеседование».",
+     "en": "的时候 stands after 面试: \"when you have the interview\"."
+    },
+    {
+     "text": "什么时候面试",
+     "reading": "Shénme shíhou miànshì",
+     "right": false,
+     "tag": "zh-when-q-in-statement",
+     "ru": "Так спрашивают, на какое время назначено собеседование. Здесь нужно 的时候.",
+     "en": "This is how you ask what time the interview is. Here you need 的时候."
+    }
+   ],
+   "translation_ru": "Когда у нас собеседование, мы говорим по-английски.",
+   "gloss": "面试 miànshì — собеседование"
+  },
+  {
+   "theme": "zh-a1-de-shihou",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "你的队友会说汉语吗？",
+   "reading": "Nǐ de duìyǒu huì shuō Hànyǔ ma?",
+   "full": "会。我们玩游戏的时候，他说汉语。",
+   "full_reading": "Huì. Wǒmen wán yóuxì de shíhou, tā shuō Hànyǔ.",
+   "options": [
+    {
+     "text": "会。我们玩游戏的时候，他说汉语。",
+     "reading": "Huì. Wǒmen wán yóuxì de shíhou, tā shuō Hànyǔ.",
+     "right": true,
+     "tag": null,
+     "ru": "的时候 завершает часть «когда мы играем», потом идёт 他说汉语.",
+     "en": "的时候 closes the part \"when we play\", then comes 他说汉语."
+    },
+    {
+     "text": "会。他说汉语我们玩游戏的时候。",
+     "reading": "Huì. Tā shuō Hànyǔ wǒmen wán yóuxì de shíhou.",
+     "right": false,
+     "tag": "zh-time-clause-last",
+     "ru": "Сначала должно идти 我们玩游戏的时候, потом 他说汉语.",
+     "en": "我们玩游戏的时候 has to come first, then 他说汉语."
+    },
+    {
+     "text": "会。的时候我们玩游戏，他说汉语。",
+     "reading": "Huì. De shíhou wǒmen wán yóuxì, tā shuō Hànyǔ.",
+     "right": false,
+     "tag": "zh-shihou-first",
+     "ru": "的时候 стоит на месте русского «когда», а нужно после 玩游戏.",
+     "en": "的时候 stands where the Russian \"когда\" would, but it belongs after 玩游戏."
+    }
+   ],
+   "translation_ru": "— Твой товарищ по команде умеет говорить по-китайски? — Умеет. Когда мы играем, он говорит по-китайски.",
+   "gloss": "队友 duìyǒu — товарищ по команде"
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 你在看什么书？ B: 这是___。",
+   "reading": "A: Nǐ zài kàn shénme shū? B: Zhè shì ___.",
+   "full": "A: 你在看什么书？ B: 这是我喜欢的书。",
+   "full_reading": "A: Nǐ zài kàn shénme shū? B: Zhè shì wǒ xǐhuan de shū.",
+   "options": [
+    {
+     "text": "我喜欢书",
+     "reading": "wǒ xǐhuan shū",
+     "right": false,
+     "tag": "zh-de-omitted-after-clause",
+     "ru": "Без 的 выходит «я люблю книги». Описание с книгой соединяет 的.",
+     "en": "With no 的 it is \"I like books\". 的 joins the description to the book."
+    },
+    {
+     "text": "我喜欢的书",
+     "reading": "wǒ xǐhuan de shū",
+     "right": true,
+     "tag": null,
+     "ru": "«Мне нравится» стоит перед книгой, а между ними 的.",
+     "en": "\"I like\" stands before the book, with 的 between them."
+    },
+    {
+     "text": "书我喜欢的",
+     "reading": "shū wǒ xǐhuan de",
+     "right": false,
+     "tag": "zh-clause-after-noun",
+     "ru": "Порядок русский: сначала книга, потом описание. По-китайски наоборот.",
+     "en": "This is the Russian order: the book, then the description. In Chinese it is the other way round."
+    }
+   ],
+   "translation_ru": "— Какую книгу ты читаешь? — Это книга, которая мне нравится.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "这是我的手机，那是___。",
+   "reading": "Zhè shì wǒ de shǒujī, nà shì ___.",
+   "full": "这是我的手机，那是我弟弟买的手机。",
+   "full_reading": "Zhè shì wǒ de shǒujī, nà shì wǒ dìdi mǎi de shǒujī.",
+   "options": [
+    {
+     "text": "手机我弟弟买的",
+     "reading": "shǒujī wǒ dìdi mǎi de",
+     "right": false,
+     "tag": "zh-clause-after-noun",
+     "ru": "Описание 我弟弟买的 должно стоять перед 手机, а не за ним.",
+     "en": "The description 我弟弟买的 has to stand before 手机, not behind it."
+    },
+    {
+     "text": "我弟弟的买手机",
+     "reading": "wǒ dìdi de mǎi shǒujī",
+     "right": false,
+     "tag": "zh-de-after-person",
+     "ru": "«Телефон брата» — 我弟弟的手机. С глаголом 买 слово 的 идёт после него.",
+     "en": "\"My brother's phone\" is 我弟弟的手机. With the verb 买, 的 goes after the verb."
+    },
+    {
+     "text": "我弟弟买的手机",
+     "reading": "wǒ dìdi mǎi de shǒujī",
+     "right": true,
+     "tag": null,
+     "ru": "Брат купил, 我弟弟买, потом 的, потом телефон.",
+     "en": "My brother bought, 我弟弟买, then 的, then the phone."
+    }
+   ],
+   "translation_ru": "Это мой телефон, а вон то телефон, который купил мой младший брат.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "A: 你们在玩什么？ B: 这是___。",
+   "reading": "A: Nǐmen zài wán shénme? B: Zhè shì ___.",
+   "full": "A: 你们在玩什么？ B: 这是我弟弟喜欢的游戏。",
+   "full_reading": "A: Nǐmen zài wán shénme? B: Zhè shì wǒ dìdi xǐhuan de yóuxì.",
+   "options": [
+    {
+     "text": "我弟弟喜欢的游戏",
+     "reading": "wǒ dìdi xǐhuan de yóuxì",
+     "right": true,
+     "tag": null,
+     "ru": "Брату нравится, 我弟弟喜欢, + 的 + игра.",
+     "en": "My brother likes, 我弟弟喜欢, + 的 + the game."
+    },
+    {
+     "text": "我弟弟的喜欢游戏",
+     "reading": "wǒ dìdi de xǐhuan yóuxì",
+     "right": false,
+     "tag": "zh-de-after-person",
+     "ru": "的 попало к брату. Перенеси его за 喜欢.",
+     "en": "的 has gone to the brother. Move it behind 喜欢."
+    },
+    {
+     "text": "我弟弟喜欢游戏",
+     "reading": "wǒ dìdi xǐhuan yóuxì",
+     "right": false,
+     "tag": "zh-de-omitted-after-clause",
+     "ru": "Получилось «мой брат любит игры». После 喜欢 нужно 的.",
+     "en": "This came out as \"my brother likes games\". You need 的 after 喜欢."
+    }
+   ],
+   "translation_ru": "— Во что вы играете? — Это игра, которая нравится моему младшему брату.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "这些衣服都很漂亮！",
+   "reading": "Zhèxiē yīfu dōu hěn piàoliang!",
+   "full": "谢谢！这些都是我奶奶做的衣服。",
+   "full_reading": "Xièxie! Zhèxiē dōu shì wǒ nǎinai zuò de yīfu.",
+   "options": [
+    {
+     "text": "谢谢！这些都是我奶奶的做衣服。",
+     "reading": "Xièxie! Zhèxiē dōu shì wǒ nǎinai de zuò yīfu.",
+     "right": false,
+     "tag": "zh-de-after-person",
+     "ru": "的 между бабушкой и 做 не на месте: 我奶奶做的.",
+     "en": "的 between Grandma and 做 is out of place: 我奶奶做的."
+    },
+    {
+     "text": "谢谢！这些都是衣服，什么我奶奶做。",
+     "reading": "Xièxie! Zhèxiē dōu shì yīfu, shénme wǒ nǎinai zuò.",
+     "right": false,
+     "tag": "zh-q-word-for-which",
+     "ru": "После запятой выходит что-то вроде вопроса «что?». «Которую» здесь не переводят.",
+     "en": "After the comma it sounds like the question \"what?\". \"Which\" is not translated here."
+    },
+    {
+     "text": "谢谢！这些都是我奶奶做的衣服。",
+     "reading": "Xièxie! Zhèxiē dōu shì wǒ nǎinai zuò de yīfu.",
+     "right": true,
+     "tag": null,
+     "ru": "Бабушка сшила, 我奶奶做, + 的 + одежда.",
+     "en": "Grandma made, 我奶奶做, + 的 + clothes."
+    }
+   ],
+   "translation_ru": "— Вся эта одежда очень красивая! — Спасибо! Это всё одежда, которую сшила моя бабушка.",
+   "gloss": "奶奶 nǎinai — бабушка (мама папы)"
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "这个菜很好吃！",
+   "reading": "Zhège cài hěn hǎochī!",
+   "full": "谢谢！这是我妈妈做的菜。",
+   "full_reading": "Xièxie! Zhè shì wǒ māma zuò de cài.",
+   "options": [
+    {
+     "text": "谢谢！这是菜我妈妈做的。",
+     "reading": "Xièxie! Zhè shì cài wǒ māma zuò de.",
+     "right": false,
+     "tag": "zh-clause-after-noun",
+     "ru": "菜 назвали до описания, а описание должно идти первым.",
+     "en": "菜 is named before the description, but the description has to come first."
+    },
+    {
+     "text": "谢谢！这是我妈妈做的菜。",
+     "reading": "Xièxie! Zhè shì wǒ māma zuò de cài.",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала 我妈妈做, потом 的 и само блюдо, 菜.",
+     "en": "First 我妈妈做, then 的 and the dish itself, 菜."
+    },
+    {
+     "text": "谢谢！这是我妈妈的做菜。",
+     "reading": "Xièxie! Zhè shì wǒ māma de zuò cài.",
+     "right": false,
+     "tag": "zh-de-after-person",
+     "ru": "我妈妈的 — «мамин», но здесь 的 нужно после 做.",
+     "en": "我妈妈的 is \"my mum's\", but here 的 is needed after 做."
+    }
+   ],
+   "translation_ru": "— Это блюдо очень вкусное! — Спасибо! Это блюдо, которое приготовила моя мама.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "A: 这是你的书吗？ B: 不是，这是___。",
+   "reading": "A: Zhè shì nǐ de shū ma? B: Bú shì, zhè shì ___.",
+   "full": "A: 这是你的书吗？ B: 不是，这是安娜看的书。",
+   "full_reading": "A: Zhè shì nǐ de shū ma? B: Bú shì, zhè shì Ānnà kàn de shū.",
+   "options": [
+    {
+     "text": "安娜看的书",
+     "reading": "Ānnà kàn de shū",
+     "right": true,
+     "tag": null,
+     "ru": "的 стоит после глагола 看, а книга последняя.",
+     "en": "的 stands after the verb 看, and the book comes last."
+    },
+    {
+     "text": "书安娜看的",
+     "reading": "shū Ānnà kàn de",
+     "right": false,
+     "tag": "zh-clause-after-noun",
+     "ru": "После 这是 сначала говорят, кто и что делает с книгой, а потом 书.",
+     "en": "After 这是 you first say who does what with the book, then 书."
+    },
+    {
+     "text": "安娜的看书",
+     "reading": "Ānnà de kàn shū",
+     "right": false,
+     "tag": "zh-de-after-person",
+     "ru": "安娜的 подошло бы к «книга Анны». Тут есть 看, и 的 ставят за ним.",
+     "en": "安娜的 would fit \"Anna's book\". Here there is 看, and 的 goes after it."
+    }
+   ],
+   "translation_ru": "— Это твоя книга? — Нет, это книга, которую читает Анна.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "pick_reply",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "你认识那个选手吗？",
+   "reading": "Nǐ rènshi nàge xuǎnshǒu ma?",
+   "full": "认识！他是我喜欢的选手。",
+   "full_reading": "Rènshi! Tā shì wǒ xǐhuan de xuǎnshǒu.",
+   "options": [
+    {
+     "text": "认识！他是我喜欢的选手。",
+     "reading": "Rènshi! Tā shì wǒ xǐhuan de xuǎnshǒu.",
+     "right": true,
+     "tag": null,
+     "ru": "Перед 选手 стоит описание 我喜欢 и 的.",
+     "en": "Before 选手 stand the description 我喜欢 and 的."
+    },
+    {
+     "text": "认识！他是选手我喜欢的。",
+     "reading": "Rènshi! Tā shì xuǎnshǒu wǒ xǐhuan de.",
+     "right": false,
+     "tag": "zh-clause-after-noun",
+     "ru": "Описание 我喜欢的 нужно поставить перед 选手.",
+     "en": "The description 我喜欢的 has to go before 选手."
+    },
+    {
+     "text": "认识！他是我喜欢选手。",
+     "reading": "Rènshi! Tā shì wǒ xǐhuan xuǎnshǒu.",
+     "right": false,
+     "tag": "zh-de-omitted-after-clause",
+     "ru": "喜欢 и 选手 стоят вплотную, а между ними нужно 的.",
+     "en": "喜欢 and 选手 stand side by side, but 的 is needed between them."
+    }
+   ],
+   "translation_ru": "— Ты знаешь того игрока? — Знаю! Он игрок, который мне нравится.",
+   "gloss": "选手 xuǎnshǒu — игрок, участник соревнований"
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Это одежда, которую купила моя старшая сестра»?",
+   "full": "这是我姐姐买的衣服。",
+   "full_reading": "Zhè shì wǒ jiějie mǎi de yīfu.",
+   "options": [
+    {
+     "text": "这是我姐姐的买衣服。",
+     "reading": "Zhè shì wǒ jiějie de mǎi yīfu.",
+     "right": false,
+     "tag": "zh-de-after-person",
+     "ru": "的 стоит после сестры, а нужно после глагола 买.",
+     "en": "的 stands after the sister, but it belongs after the verb 买."
+    },
+    {
+     "text": "这是衣服，什么我姐姐买。",
+     "reading": "Zhè shì yīfu, shénme wǒ jiějie mǎi.",
+     "right": false,
+     "tag": "zh-q-word-for-which",
+     "ru": "«Которую» перевели словом 什么. В китайском слова «который» нет.",
+     "en": "\"Which\" was translated as 什么. Chinese has no word for \"which\" here."
+    },
+    {
+     "text": "这是我姐姐买的衣服。",
+     "reading": "Zhè shì wǒ jiějie mǎi de yīfu.",
+     "right": true,
+     "tag": null,
+     "ru": "Кто и что сделал, 我姐姐买, затем 的 и предмет 衣服.",
+     "en": "Who did what, 我姐姐买, then 的 and the thing, 衣服."
+    }
+   ],
+   "translation_ru": "Это одежда, которую купила моя старшая сестра",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "那个人是你的医生吗？",
+   "reading": "Nàge rén shì nǐ de yīshēng ma?",
+   "full": "不是，他是我妈妈认识的医生。",
+   "full_reading": "Bú shì, tā shì wǒ māma rènshi de yīshēng.",
+   "options": [
+    {
+     "text": "不是，他是我妈妈认识医生。",
+     "reading": "Bú shì, tā shì wǒ māma rènshi yīshēng.",
+     "right": false,
+     "tag": "zh-de-omitted-after-clause",
+     "ru": "Без 的 слова «мама знает врача» не становятся описанием.",
+     "en": "With no 的 the words \"Mum knows a doctor\" do not become a description."
+    },
+    {
+     "text": "不是，他是我妈妈认识的医生。",
+     "reading": "Bú shì, tā shì wǒ māma rènshi de yīshēng.",
+     "right": true,
+     "tag": null,
+     "ru": "Врач, которого знает мама: 我妈妈认识 + 的 + 医生.",
+     "en": "A doctor my mum knows: 我妈妈认识 + 的 + 医生."
+    },
+    {
+     "text": "不是，他是医生我妈妈认识的。",
+     "reading": "Bú shì, tā shì yīshēng wǒ māma rènshi de.",
+     "right": false,
+     "tag": "zh-clause-after-noun",
+     "ru": "По-русски «врач, которого…», но в китайском 医生 идёт после описания.",
+     "en": "In Russian it is \"a doctor whom…\", but in Chinese 医生 comes after the description."
+    }
+   ],
+   "translation_ru": "— Тот человек — твой врач? — Нет, он врач, которого знает моя мама.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你为什么买这本书？",
+   "reading": "Nǐ wèi shénme mǎi zhè běn shū?",
+   "full": "因为这是老师说的书。",
+   "full_reading": "Yīnwèi zhè shì lǎoshī shuō de shū.",
+   "options": [
+    {
+     "text": "因为这是书老师说的。",
+     "reading": "Yīnwèi zhè shì shū lǎoshī shuō de.",
+     "right": false,
+     "tag": "zh-clause-after-noun",
+     "ru": "书 оказалось впереди, как в русском «книга, о которой». Его место в конце.",
+     "en": "书 is in front, as in the Russian \"книга, о которой\". Its place is at the end."
+    },
+    {
+     "text": "因为这是老师说的书。",
+     "reading": "Yīnwèi zhè shì lǎoshī shuō de shū.",
+     "right": true,
+     "tag": null,
+     "ru": "О ней говорил учитель: 老师说 + 的 + 书.",
+     "en": "The teacher spoke of it: 老师说 + 的 + 书."
+    },
+    {
+     "text": "因为这是书，什么老师说。",
+     "reading": "Yīnwèi zhè shì shū, shénme lǎoshī shuō.",
+     "right": false,
+     "tag": "zh-q-word-for-which",
+     "ru": "«О которой» — это не 什么. Хватает 的 между описанием и книгой.",
+     "en": "\"About which\" is not 什么. 的 between the description and the book is enough."
+    }
+   ],
+   "translation_ru": "— Почему ты покупаешь эту книгу? — Потому что это книга, о которой говорил учитель.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "A: 这是你的电脑吗？ B: 不是，这是___。",
+   "reading": "A: Zhè shì nǐ de diànnǎo ma? B: Bú shì, zhè shì ___.",
+   "full": "A: 这是你的电脑吗？ B: 不是，这是我队友买的电脑。",
+   "full_reading": "A: Zhè shì nǐ de diànnǎo ma? B: Bú shì, zhè shì wǒ duìyǒu mǎi de diànnǎo.",
+   "options": [
+    {
+     "text": "电脑什么我队友买",
+     "reading": "diànnǎo shénme wǒ duìyǒu mǎi",
+     "right": false,
+     "tag": "zh-q-word-for-which",
+     "ru": "什么 не заменяет «который». Нужно 我队友买 + 的 + 电脑.",
+     "en": "什么 does not stand for \"which\". You need 我队友买 + 的 + 电脑."
+    },
+    {
+     "text": "电脑我队友买的",
+     "reading": "diànnǎo wǒ duìyǒu mǎi de",
+     "right": false,
+     "tag": "zh-clause-after-noun",
+     "ru": "Компьютер ставят последним, а не сразу после 这是.",
+     "en": "The computer goes last, not straight after 这是."
+    },
+    {
+     "text": "我队友买的电脑",
+     "reading": "wǒ duìyǒu mǎi de diànnǎo",
+     "right": true,
+     "tag": null,
+     "ru": "Чем этот компьютер особенный, сказано до него: 我队友买的.",
+     "en": "What is special about this computer is said before it: 我队友买的."
+    }
+   ],
+   "translation_ru": "— Это твой компьютер? — Нет, это компьютер, который купил мой товарищ по команде.",
+   "gloss": "队友 duìyǒu — товарищ по команде"
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": true,
+   "sentence": "A: 这是什么药？ B: 这是___。",
+   "reading": "A: Zhè shì shénme yào? B: Zhè shì ___.",
+   "full": "A: 这是什么药？ B: 这是医生给我的药。",
+   "full_reading": "A: Zhè shì shénme yào? B: Zhè shì yīshēng gěi wǒ de yào.",
+   "options": [
+    {
+     "text": "医生给我的药",
+     "reading": "yīshēng gěi wǒ de yào",
+     "right": true,
+     "tag": null,
+     "ru": "«Врач дал мне» целиком стоит до 的, а 药 после него.",
+     "en": "\"The doctor gave me\" stands whole before 的, and 药 after it."
+    },
+    {
+     "text": "医生的给我药",
+     "reading": "yīshēng de gěi wǒ yào",
+     "right": false,
+     "tag": "zh-de-after-person",
+     "ru": "的 поставили сразу после врача. Сначала всё действие, 医生给我, потом 的.",
+     "en": "的 was put straight after the doctor. First the whole action, 医生给我, then 的."
+    },
+    {
+     "text": "药什么医生给我",
+     "reading": "yào shénme yīshēng gěi wǒ",
+     "right": false,
+     "tag": "zh-q-word-for-which",
+     "ru": "什么 из вопроса здесь не нужно: «которое» передаёт порядок слов с 的.",
+     "en": "The 什么 of the question is not needed: word order with 的 does the work of \"which\"."
+    }
+   ],
+   "translation_ru": "— Что это за лекарство? — Это лекарство, которое мне дал врач.",
+   "gloss": "药 yào — лекарство"
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Они все студенты, которые учат китайский»?",
+   "full": "他们都是学习汉语的学生。",
+   "full_reading": "Tāmen dōu shì xuéxí Hànyǔ de xuésheng.",
+   "options": [
+    {
+     "text": "他们都是学生学习汉语的。",
+     "reading": "Tāmen dōu shì xuésheng xuéxí Hànyǔ de.",
+     "right": false,
+     "tag": "zh-clause-after-noun",
+     "ru": "学生 нужно перенести в конец: описание идёт до него.",
+     "en": "学生 has to move to the end: the description comes before it."
+    },
+    {
+     "text": "他们都是学生谁学习汉语。",
+     "reading": "Tāmen dōu shì xuésheng shéi xuéxí Hànyǔ.",
+     "right": false,
+     "tag": "zh-q-word-for-which",
+     "ru": "谁 спрашивает «кто?». «Которые» им не переводят.",
+     "en": "谁 asks \"who?\". It is not used here for the \"who\" that joins two parts."
+    },
+    {
+     "text": "他们都是学习汉语的学生。",
+     "reading": "Tāmen dōu shì xuéxí Hànyǔ de xuésheng.",
+     "right": true,
+     "tag": null,
+     "ru": "学习汉语 описывает студентов, поэтому стоит перед ними, а 的 между.",
+     "en": "学习汉语 describes the students, so it stands before them, with 的 between."
+    }
+   ],
+   "translation_ru": "Они все студенты, которые учат китайский",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "请喝茶！这是___，很好喝。",
+   "reading": "Qǐng hē chá! Zhè shì ___, hěn hǎohē.",
+   "full": "请喝茶！这是我朋友买的茶，很好喝。",
+   "full_reading": "Qǐng hē chá! Zhè shì wǒ péngyou mǎi de chá, hěn hǎohē.",
+   "options": [
+    {
+     "text": "我朋友的买茶",
+     "reading": "wǒ péngyou de mǎi chá",
+     "right": false,
+     "tag": "zh-de-after-person",
+     "ru": "Сначала глагол 买, за ним 的: 我朋友买的茶.",
+     "en": "First the verb 买, then 的: 我朋友买的茶."
+    },
+    {
+     "text": "我朋友买的茶",
+     "reading": "wǒ péngyou mǎi de chá",
+     "right": true,
+     "tag": null,
+     "ru": "Друг купил, 我朋友买, а 的 ведёт к предмету, 茶.",
+     "en": "My friend bought, 我朋友买, and 的 leads to the thing, 茶."
+    },
+    {
+     "text": "茶什么我朋友买",
+     "reading": "chá shénme wǒ péngyou mǎi",
+     "right": false,
+     "tag": "zh-q-word-for-which",
+     "ru": "什么 спрашивает «что?», а чай здесь описывают через 的.",
+     "en": "什么 asks \"what?\", but here the tea is described with 的."
+    }
+   ],
+   "translation_ru": "Выпей чаю! Это чай, который купил мой друг, он очень вкусный.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "pick_reply",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "这是什么电脑？",
+   "reading": "Zhè shì shénme diànnǎo?",
+   "full": "这是我们公司用的电脑。",
+   "full_reading": "Zhè shì wǒmen gōngsī yòng de diànnǎo.",
+   "options": [
+    {
+     "text": "这是我们公司用的电脑。",
+     "reading": "Zhè shì wǒmen gōngsī yòng de diànnǎo.",
+     "right": true,
+     "tag": null,
+     "ru": "Описание «наша компания пользуется» стоит перед 电脑, между ними 的.",
+     "en": "The description \"our company uses\" stands before 电脑, with 的 between them."
+    },
+    {
+     "text": "这是电脑，什么我们公司用。",
+     "reading": "Zhè shì diànnǎo, shénme wǒmen gōngsī yòng.",
+     "right": false,
+     "tag": "zh-q-word-for-which",
+     "ru": "什么 спрашивает «что?» и две части фразы не соединяет.",
+     "en": "什么 asks \"what?\" and does not join two parts of a sentence."
+    },
+    {
+     "text": "这是电脑我们公司用的。",
+     "reading": "Zhè shì diànnǎo wǒmen gōngsī yòng de.",
+     "right": false,
+     "tag": "zh-clause-after-noun",
+     "ru": "电脑 должно стоять последним, после 我们公司用的.",
+     "en": "电脑 has to stand last, after 我们公司用的."
+    }
+   ],
+   "translation_ru": "— Что это за компьютер? — Это компьютер, которым пользуется наша компания.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "您好！您看，这是___。",
+   "reading": "Nín hǎo! Nín kàn, zhè shì ___.",
+   "full": "您好！您看，这是我写的书。",
+   "full_reading": "Nín hǎo! Nín kàn, zhè shì wǒ xiě de shū.",
+   "options": [
+    {
+     "text": "我写的书",
+     "reading": "wǒ xiě de shū",
+     "right": true,
+     "tag": null,
+     "ru": "Я написал, 我写, дальше 的 и книга.",
+     "en": "I wrote, 我写, then 的 and the book."
+    },
+    {
+     "text": "书什么我写",
+     "reading": "shū shénme wǒ xiě",
+     "right": false,
+     "tag": "zh-q-word-for-which",
+     "ru": "«Которую» не нужно переводить словом 什么.",
+     "en": "You do not need to translate \"which\" as 什么."
+    },
+    {
+     "text": "书我写的",
+     "reading": "shū wǒ xiě de",
+     "right": false,
+     "tag": "zh-clause-after-noun",
+     "ru": "Книга должна закрывать фразу: 我写的书.",
+     "en": "The book has to close the phrase: 我写的书."
+    }
+   ],
+   "translation_ru": "Здравствуйте! Посмотрите, это книга, которую я написал.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我们走吧！你看，那是___。",
+   "reading": "Wǒmen zǒu ba! Nǐ kàn, nà shì ___.",
+   "full": "我们走吧！你看，那是妈妈工作的医院。",
+   "full_reading": "Wǒmen zǒu ba! Nǐ kàn, nà shì māma gōngzuò de yīyuàn.",
+   "options": [
+    {
+     "text": "医院妈妈工作的",
+     "reading": "yīyuàn māma gōngzuò de",
+     "right": false,
+     "tag": "zh-clause-after-noun",
+     "ru": "После 那是 идёт описание, 妈妈工作的, и только потом 医院.",
+     "en": "After 那是 comes the description, 妈妈工作的, and only then 医院."
+    },
+    {
+     "text": "医院哪儿妈妈工作",
+     "reading": "yīyuàn nǎr māma gōngzuò",
+     "right": false,
+     "tag": "zh-q-word-for-which",
+     "ru": "哪儿 спрашивает «где?». «В которой» по-китайски отдельным словом не говорят.",
+     "en": "哪儿 asks \"where?\". Chinese has no separate word here for \"where\" or \"in which\"."
+    },
+    {
+     "text": "妈妈工作的医院",
+     "reading": "māma gōngzuò de yīyuàn",
+     "right": true,
+     "tag": null,
+     "ru": "Мама работает, 妈妈工作, + 的 + больница.",
+     "en": "Mum works, 妈妈工作, + 的 + the hospital."
+    }
+   ],
+   "translation_ru": "Пойдём! Смотри, вон там больница, в которой работает мама.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Вон там кафе, которое мне нравится»?",
+   "full": "那是我喜欢的咖啡馆。",
+   "full_reading": "Nà shì wǒ xǐhuan de kāfēiguǎn.",
+   "options": [
+    {
+     "text": "那是我喜欢咖啡馆。",
+     "reading": "Nà shì wǒ xǐhuan kāfēiguǎn.",
+     "right": false,
+     "tag": "zh-de-omitted-after-clause",
+     "ru": "我喜欢咖啡馆 — «я люблю кафе». Для «кафе, которое мне нравится» нужно 的.",
+     "en": "我喜欢咖啡馆 is \"I like cafes\". For \"a cafe that I like\" you need 的."
+    },
+    {
+     "text": "那是我喜欢的咖啡馆。",
+     "reading": "Nà shì wǒ xǐhuan de kāfēiguǎn.",
+     "right": true,
+     "tag": null,
+     "ru": "Описание 我喜欢 и 的 стоят перед 咖啡馆.",
+     "en": "The description 我喜欢 and 的 stand before 咖啡馆."
+    },
+    {
+     "text": "那是我的喜欢咖啡馆。",
+     "reading": "Nà shì wǒ de xǐhuan kāfēiguǎn.",
+     "right": false,
+     "tag": "zh-de-after-person",
+     "ru": "После 我 здесь сразу идёт глагол 喜欢, а 的 за ним.",
+     "en": "Here the verb 喜欢 comes straight after 我, and 的 follows it."
+    }
+   ],
+   "translation_ru": "Вон там кафе, которое мне нравится",
+   "gloss": "咖啡馆 kāfēiguǎn — кафе"
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "pick_sentence",
+   "interest": "marvel_rivals",
+   "contrast": true,
+   "sentence": "Как сказать: «Он игрок, которого я знаю»?",
+   "full": "他是我认识的玩家。",
+   "full_reading": "Tā shì wǒ rènshi de wánjiā.",
+   "options": [
+    {
+     "text": "他是我的认识玩家。",
+     "reading": "Tā shì wǒ de rènshi wánjiā.",
+     "right": false,
+     "tag": "zh-de-after-person",
+     "ru": "我的 — «мой», а нужно «я знаю» + 的: 我认识的.",
+     "en": "我的 is \"my\", but you need \"I know\" + 的: 我认识的."
+    },
+    {
+     "text": "他是我认识的玩家。",
+     "reading": "Tā shì wǒ rènshi de wánjiā.",
+     "right": true,
+     "tag": null,
+     "ru": "我认识 описывает игрока и соединяется с ним через 的.",
+     "en": "我认识 describes the player and is joined to him by 的."
+    },
+    {
+     "text": "他是我认识玩家。",
+     "reading": "Tā shì wǒ rènshi wánjiā.",
+     "right": false,
+     "tag": "zh-de-omitted-after-clause",
+     "ru": "Между 认识 и 玩家 не хватает 的.",
+     "en": "的 is missing between 认识 and 玩家."
+    }
+   ],
+   "translation_ru": "Он игрок, которого я знаю",
+   "gloss": "玩家 wánjiā — игрок, геймер"
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "您为什么想在这儿工作？",
+   "reading": "Nín wèi shénme xiǎng zài zhèr gōngzuò?",
+   "full": "因为这是我喜欢的工作。",
+   "full_reading": "Yīnwèi zhè shì wǒ xǐhuan de gōngzuò.",
+   "options": [
+    {
+     "text": "因为这是我的喜欢工作。",
+     "reading": "Yīnwèi zhè shì wǒ de xǐhuan gōngzuò.",
+     "right": false,
+     "tag": "zh-de-after-person",
+     "ru": "的 привыкли ставить после 我, но здесь его место после 喜欢.",
+     "en": "的 often follows 我, but here its place is after 喜欢."
+    },
+    {
+     "text": "因为这是工作我喜欢的。",
+     "reading": "Yīnwèi zhè shì gōngzuò wǒ xǐhuan de.",
+     "right": false,
+     "tag": "zh-clause-after-noun",
+     "ru": "Сначала назвали работу, потом описали её. Нужно наоборот.",
+     "en": "The work is named first and described after. It has to be the other way round."
+    },
+    {
+     "text": "因为这是我喜欢的工作。",
+     "reading": "Yīnwèi zhè shì wǒ xǐhuan de gōngzuò.",
+     "right": true,
+     "tag": null,
+     "ru": "«Мне нравится» + 的 + «работа»: описание впереди.",
+     "en": "\"I like\" + 的 + \"work\": the description comes first."
+    }
+   ],
+   "translation_ru": "— Почему вы хотите работать здесь? — Потому что это работа, которая мне нравится.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Это блюдо, которое любит мой папа»?",
+   "full": "这是我爸爸喜欢的菜。",
+   "full_reading": "Zhè shì wǒ bàba xǐhuan de cài.",
+   "options": [
+    {
+     "text": "这是我爸爸喜欢的菜。",
+     "reading": "Zhè shì wǒ bàba xǐhuan de cài.",
+     "right": true,
+     "tag": null,
+     "ru": "Папа любит, 我爸爸喜欢, соединяется с блюдом через 的.",
+     "en": "Dad likes, 我爸爸喜欢, is joined to the dish by 的."
+    },
+    {
+     "text": "这是我爸爸喜欢菜。",
+     "reading": "Zhè shì wǒ bàba xǐhuan cài.",
+     "right": false,
+     "tag": "zh-de-omitted-after-clause",
+     "ru": "Пропущено 的: перед 菜 должно быть 喜欢的.",
+     "en": "的 is left out: it should be 喜欢的 before 菜."
+    },
+    {
+     "text": "这是菜，什么我爸爸喜欢。",
+     "reading": "Zhè shì cài, shénme wǒ bàba xǐhuan.",
+     "right": false,
+     "tag": "zh-q-word-for-which",
+     "ru": "Фразу разбили на две, как в русском. Нужно одно целое: 我爸爸喜欢的菜.",
+     "en": "The sentence is split in two, as in Russian. You need one whole: 我爸爸喜欢的菜."
+    }
+   ],
+   "translation_ru": "Это блюдо, которое любит мой папа",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "A: 那个人是谁？ B: 她是___。",
+   "reading": "A: Nàge rén shì shéi? B: Tā shì ___.",
+   "full": "A: 那个人是谁？ B: 她是我认识的老师。",
+   "full_reading": "A: Nàge rén shì shéi? B: Tā shì wǒ rènshi de lǎoshī.",
+   "options": [
+    {
+     "text": "我认识老师",
+     "reading": "wǒ rènshi lǎoshī",
+     "right": false,
+     "tag": "zh-de-omitted-after-clause",
+     "ru": "我认识老师 — «я знаю учителя». Перед 老师 пропущено 的.",
+     "en": "我认识老师 is \"I know a teacher\". 的 is missing before 老师."
+    },
+    {
+     "text": "老师谁我认识",
+     "reading": "lǎoshī shéi wǒ rènshi",
+     "right": false,
+     "tag": "zh-q-word-for-which",
+     "ru": "谁 — это «кто?» в вопросе. «Которую» по-китайски не говорят.",
+     "en": "谁 is \"who?\" in a question. You do not say \"whom\" here in Chinese."
+    },
+    {
+     "text": "我认识的老师",
+     "reading": "wǒ rènshi de lǎoshī",
+     "right": true,
+     "tag": null,
+     "ru": "«Я знаю» + 的 + «учительница».",
+     "en": "\"I know\" + 的 + \"teacher\"."
+    }
+   ],
+   "translation_ru": "— Кто тот человек? — Она учительница, которую я знаю.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "你在看什么电影？",
+   "reading": "Nǐ zài kàn shénme diànyǐng?",
+   "full": "这是小王喜欢的电影。",
+   "full_reading": "Zhè shì Xiǎo Wáng xǐhuan de diànyǐng.",
+   "options": [
+    {
+     "text": "这是电影什么小王喜欢。",
+     "reading": "Zhè shì diànyǐng shénme Xiǎo Wáng xǐhuan.",
+     "right": false,
+     "tag": "zh-q-word-for-which",
+     "ru": "什么 в вопросе было на месте, а в ответе оно не значит «который».",
+     "en": "什么 was in place in the question, but in the answer it does not mean \"which\"."
+    },
+    {
+     "text": "这是小王喜欢的电影。",
+     "reading": "Zhè shì Xiǎo Wáng xǐhuan de diànyǐng.",
+     "right": true,
+     "tag": null,
+     "ru": "Чей вкус, 小王喜欢, потом 的 и 电影.",
+     "en": "Whose taste, 小王喜欢, then 的 and 电影."
+    },
+    {
+     "text": "这是小王喜欢电影。",
+     "reading": "Zhè shì Xiǎo Wáng xǐhuan diànyǐng.",
+     "right": false,
+     "tag": "zh-de-omitted-after-clause",
+     "ru": "小王喜欢电影 — «Сяо Ван любит кино». Чтобы описать фильм, нужно 的.",
+     "en": "小王喜欢电影 is \"Xiao Wang likes films\". To describe the film you need 的."
+    }
+   ],
+   "translation_ru": "— Какой фильм ты смотришь? — Это фильм, который нравится Сяо Вану.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-clause",
+   "kind": "pick_sentence",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Как сказать: «Смотри, это вещи, которые я купил»?",
+   "full": "你看，这是我买的东西。",
+   "full_reading": "Nǐ kàn, zhè shì wǒ mǎi de dōngxi.",
+   "options": [
+    {
+     "text": "你看，这是我买的东西。",
+     "reading": "Nǐ kàn, zhè shì wǒ mǎi de dōngxi.",
+     "right": true,
+     "tag": null,
+     "ru": "我买 + 的 + 东西: что сделал, потом о чём речь.",
+     "en": "我买 + 的 + 东西: what I did, then what it is about."
+    },
+    {
+     "text": "你看，这是我的买东西。",
+     "reading": "Nǐ kàn, zhè shì wǒ de mǎi dōngxi.",
+     "right": false,
+     "tag": "zh-de-after-person",
+     "ru": "«Мои вещи» — 我的东西, а «вещи, которые я купил» — 我买的东西.",
+     "en": "\"My things\" is 我的东西, but \"the things I bought\" is 我买的东西."
+    },
+    {
+     "text": "你看，这是东西我买的。",
+     "reading": "Nǐ kàn, zhè shì dōngxi wǒ mǎi de.",
+     "right": false,
+     "tag": "zh-clause-after-noun",
+     "ru": "Вещи назвали слишком рано: 我买的 стоит перед 东西.",
+     "en": "The things are named too early: 我买的 stands before 东西."
+    }
+   ],
+   "translation_ru": "Смотри, это вещи, которые я купил",
+   "gloss": "东西 dōngxi — вещь, вещи"
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "安娜在中国学习，她___。",
+   "reading": "Ānnà zài Zhōngguó xuéxí, tā ___.",
+   "full": "安娜在中国学习，她汉语说得很好。",
+   "full_reading": "Ānnà zài Zhōngguó xuéxí, tā Hànyǔ shuō de hěn hǎo.",
+   "options": [
+    {
+     "text": "很好说汉语",
+     "reading": "hěn hǎo shuō Hànyǔ",
+     "right": false,
+     "tag": "zh-well-before-verb",
+     "ru": "«Хорошо» поставили перед глаголом, как в русском. Оценка идёт после 说得.",
+     "en": "\"Well\" was put before the verb, as in Russian. It comes after 说得."
+    },
+    {
+     "text": "汉语说得很好",
+     "reading": "Hànyǔ shuō de hěn hǎo",
+     "right": true,
+     "tag": null,
+     "ru": "Предмет 汉语, глагол 说, затем 得 и оценка 很好.",
+     "en": "The object 汉语, the verb 说, then 得 and how well: 很好."
+    },
+    {
+     "text": "说汉语得很好",
+     "reading": "shuō Hànyǔ de hěn hǎo",
+     "right": false,
+     "tag": "zh-de-after-object",
+     "ru": "得 должно стоять сразу после 说, а здесь между ними 汉语.",
+     "en": "得 has to stand straight after 说, but here 汉语 is between them."
+    }
+   ],
+   "translation_ru": "Анна учится в Китае, она хорошо говорит по-китайски.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "我们晚上去唱歌吧！",
+   "reading": "Wǒmen wǎnshang qù chàng gē ba!",
+   "full": "好！我们跟小李一起去吧，她歌唱得很好。",
+   "full_reading": "Hǎo! Wǒmen gēn Xiǎo Lǐ yìqǐ qù ba, tā gē chàng de hěn hǎo.",
+   "options": [
+    {
+     "text": "好！我们跟小李一起去吧，她很好唱歌。",
+     "reading": "Hǎo! Wǒmen gēn Xiǎo Lǐ yìqǐ qù ba, tā hěn hǎo chàng gē.",
+     "right": false,
+     "tag": "zh-well-before-verb",
+     "ru": "很好 стоит там, где в русском «хорошо». По-китайски это последние слова.",
+     "en": "很好 stands where Russian has \"well\". In Chinese these are the last words."
+    },
+    {
+     "text": "好！我们跟小李一起去吧，她唱歌得很好。",
+     "reading": "Hǎo! Wǒmen gēn Xiǎo Lǐ yìqǐ qù ba, tā chàng gē de hěn hǎo.",
+     "right": false,
+     "tag": "zh-de-after-object",
+     "ru": "唱歌 разделяют: 歌 вперёд, а 得 сразу после 唱.",
+     "en": "唱歌 is split: 歌 goes forward, and 得 comes straight after 唱."
+    },
+    {
+     "text": "好！我们跟小李一起去吧，她歌唱得很好。",
+     "reading": "Hǎo! Wǒmen gēn Xiǎo Lǐ yìqǐ qù ba, tā gē chàng de hěn hǎo.",
+     "right": true,
+     "tag": null,
+     "ru": "Сяо Ли хорошо поёт: 歌, потом 唱得, потом 很好.",
+     "en": "Xiao Li sings well: 歌, then 唱得, then 很好."
+    }
+   ],
+   "translation_ru": "— Давай вечером пойдём петь! — Хорошо! Давай пойдём вместе с Сяо Ли, она хорошо поёт.",
+   "gloss": "唱歌 chàng gē — петь"
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Мой друг хорошо говорит по-русски»?",
+   "full": "我朋友俄语说得很好。",
+   "full_reading": "Wǒ péngyou Éyǔ shuō de hěn hǎo.",
+   "options": [
+    {
+     "text": "我朋友俄语说得很好。",
+     "reading": "Wǒ péngyou Éyǔ shuō de hěn hǎo.",
+     "right": true,
+     "tag": null,
+     "ru": "Язык стоит перед 说, а 得很好 после него.",
+     "en": "The language stands before 说, and 得很好 after it."
+    },
+    {
+     "text": "我朋友俄语说得好很。",
+     "reading": "Wǒ péngyou Éyǔ shuō de hǎo hěn.",
+     "right": false,
+     "tag": "zh-hen-last",
+     "ru": "Слово 很 не бывает здесь последним: 说得很好.",
+     "en": "The word 很 cannot be last here: 说得很好."
+    },
+    {
+     "text": "我朋友很好说俄语。",
+     "reading": "Wǒ péngyou hěn hǎo shuō Éyǔ.",
+     "right": false,
+     "tag": "zh-well-before-verb",
+     "ru": "很好说俄语 повторяет русское «хорошо говорит». Нужно 俄语说得很好.",
+     "en": "很好说俄语 copies the Russian \"well speaks\". You need 俄语说得很好."
+    }
+   ],
+   "translation_ru": "Мой друг хорошо говорит по-русски",
+   "gloss": "俄语 Éyǔ — русский язык"
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "A: 来玩游戏吧！ B: 现在不能，我在写汉字。我___。",
+   "reading": "A: Lái wán yóuxì ba! B: Xiànzài bù néng, wǒ zài xiě Hànzì. Wǒ ___.",
+   "full": "A: 来玩游戏吧！ B: 现在不能，我在写汉字。我字写得不快。",
+   "full_reading": "A: Lái wán yóuxì ba! B: Xiànzài bù néng, wǒ zài xiě Hànzì. Wǒ zì xiě de bú kuài.",
+   "options": [
+    {
+     "text": "字不写得快",
+     "reading": "zì bù xiě de kuài",
+     "right": false,
+     "tag": "zh-bu-before-de-verb",
+     "ru": "«Не» относится к «быстро», а не к «пишу»: 字写得不快.",
+     "en": "\"Not\" goes with \"fast\", not with \"write\": 字写得不快."
+    },
+    {
+     "text": "写得字不快",
+     "reading": "xiě de zì bú kuài",
+     "right": false,
+     "tag": "zh-object-after-de",
+     "ru": "得 соединяет глагол с оценкой, поэтому 字 после него здесь не ставят.",
+     "en": "得 joins the verb to how it is done, so 字 does not go after it here."
+    },
+    {
+     "text": "字写得不快",
+     "reading": "zì xiě de bú kuài",
+     "right": true,
+     "tag": null,
+     "ru": "Пишу небыстро: 字, потом 写得, потом 不快.",
+     "en": "I do not write fast: 字, then 写得, then 不快."
+    }
+   ],
+   "translation_ru": "— Приходи играть! — Сейчас не могу, я пишу иероглифы. Я пишу их небыстро.",
+   "gloss": "汉字 Hànzì — иероглифы"
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你爸爸会开车吗？",
+   "reading": "Nǐ bàba huì kāi chē ma?",
+   "full": "会，他车开得很好。",
+   "full_reading": "Huì, tā chē kāi de hěn hǎo.",
+   "options": [
+    {
+     "text": "会，他很好开车。",
+     "reading": "Huì, tā hěn hǎo kāi chē.",
+     "right": false,
+     "tag": "zh-well-before-verb",
+     "ru": "«Хорошо водит» нельзя перевести по порядку: 很好 нужно в конец.",
+     "en": "You cannot translate \"drives well\" in the Russian order: 很好 goes to the end."
+    },
+    {
+     "text": "会，他车开得很好。",
+     "reading": "Huì, tā chē kāi de hěn hǎo.",
+     "right": true,
+     "tag": null,
+     "ru": "Предмет 车, глагол 开, а как он это делает, сказано после 得.",
+     "en": "The object 车, the verb 开, and how he does it comes after 得."
+    },
+    {
+     "text": "会，他开车得很好。",
+     "reading": "Huì, tā kāi chē de hěn hǎo.",
+     "right": false,
+     "tag": "zh-de-after-object",
+     "ru": "В 开车 есть предмет, 车. Перед 得 должен быть только глагол 开.",
+     "en": "开车 contains an object, 车. Only the verb 开 should stand before 得."
+    }
+   ],
+   "translation_ru": "— Твой папа умеет водить машину? — Умеет, он хорошо водит машину.",
+   "gloss": "开车 kāi chē — водить машину"
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "王医生很喜欢看书，但是她___。",
+   "reading": "Wáng yīshēng hěn xǐhuan kàn shū, dànshì tā ___.",
+   "full": "王医生很喜欢看书，但是她书看得不快。",
+   "full_reading": "Wáng yīshēng hěn xǐhuan kàn shū, dànshì tā shū kàn de bú kuài.",
+   "options": [
+    {
+     "text": "书看得不快",
+     "reading": "shū kàn de bú kuài",
+     "right": true,
+     "tag": null,
+     "ru": "Читает она небыстро: 书看得, потом 不快.",
+     "en": "She does not read fast: 书看得, then 不快."
+    },
+    {
+     "text": "看得书不快",
+     "reading": "kàn de shū bú kuài",
+     "right": false,
+     "tag": "zh-object-after-de",
+     "ru": "Между 得 и 不快 ничего не ставят, 书 уходит вперёд.",
+     "en": "Nothing goes between 得 and 不快; 书 moves forward."
+    },
+    {
+     "text": "书不看得快",
+     "reading": "shū bú kàn de kuài",
+     "right": false,
+     "tag": "zh-bu-before-de-verb",
+     "ru": "不 стоит перед глаголом 看, а нужно перед 快.",
+     "en": "不 stands before the verb 看, but it is needed before 快."
+    }
+   ],
+   "translation_ru": "Доктор Ван очень любит читать, но она читает книги небыстро.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "我跟中国队友学习汉语，但是我___。",
+   "reading": "Wǒ gēn Zhōngguó duìyǒu xuéxí Hànyǔ, dànshì wǒ ___.",
+   "full": "我跟中国队友学习汉语，但是我汉字写得不快。",
+   "full_reading": "Wǒ gēn Zhōngguó duìyǒu xuéxí Hànyǔ, dànshì wǒ Hànzì xiě de bú kuài.",
+   "options": [
+    {
+     "text": "汉字写得不快",
+     "reading": "Hànzì xiě de bú kuài",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала 汉字, потом 写得, и «небыстро» в конце.",
+     "en": "First 汉字, then 写得, and \"not fast\" at the end."
+    },
+    {
+     "text": "汉字不写得快",
+     "reading": "Hànzì bù xiě de kuài",
+     "right": false,
+     "tag": "zh-bu-before-de-verb",
+     "ru": "Русское «не пишу быстро» подсказало 不 перед 写, но оно нужно после 得.",
+     "en": "The Russian \"do not write fast\" suggests 不 before 写, but it goes after 得."
+    },
+    {
+     "text": "写得汉字不快",
+     "reading": "xiě de Hànzì bú kuài",
+     "right": false,
+     "tag": "zh-object-after-de",
+     "ru": "За 得 должно идти 不快. Слово 汉字 перенеси в начало.",
+     "en": "不快 has to follow 得. Move the word 汉字 to the start."
+    }
+   ],
+   "translation_ru": "Я учу китайский с товарищем по команде из Китая, но иероглифы пишу небыстро.",
+   "gloss": "汉字 Hànzì — иероглифы"
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "A: 您好！我想在这儿工作。 B: 您好！您___！",
+   "reading": "A: Nín hǎo! Wǒ xiǎng zài zhèr gōngzuò. B: Nín hǎo! Nín ___!",
+   "full": "A: 您好！我想在这儿工作。 B: 您好！您汉语说得很好！",
+   "full_reading": "A: Nín hǎo! Wǒ xiǎng zài zhèr gōngzuò. B: Nín hǎo! Nín Hànyǔ shuō de hěn hǎo!",
+   "options": [
+    {
+     "text": "汉语说得好很",
+     "reading": "Hànyǔ shuō de hǎo hěn",
+     "right": false,
+     "tag": "zh-hen-last",
+     "ru": "得 на месте, но 很 должно стоять перед 好.",
+     "en": "得 is in place, but 很 has to stand before 好."
+    },
+    {
+     "text": "很好说汉语",
+     "reading": "hěn hǎo shuō Hànyǔ",
+     "right": false,
+     "tag": "zh-well-before-verb",
+     "ru": "很好 перед 说 здесь не ставят. Его место после 得.",
+     "en": "You do not put 很好 before 说 here. Its place is after 得."
+    },
+    {
+     "text": "汉语说得很好",
+     "reading": "Hànyǔ shuō de hěn hǎo",
+     "right": true,
+     "tag": null,
+     "ru": "Похвалить чей-то китайский: 汉语说, 得 и в конце 很好.",
+     "en": "To praise someone's Chinese: 汉语说, 得, and 很好 at the end."
+    }
+   ],
+   "translation_ru": "— Здравствуйте! Я хочу здесь работать. — Здравствуйте! Вы хорошо говорите по-китайски!",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Как сказать: «Мой младший брат читает книги небыстро»?",
+   "full": "我弟弟书看得不快。",
+   "full_reading": "Wǒ dìdi shū kàn de bú kuài.",
+   "options": [
+    {
+     "text": "我弟弟看得书不快。",
+     "reading": "Wǒ dìdi kàn de shū bú kuài.",
+     "right": false,
+     "tag": "zh-object-after-de",
+     "ru": "Предмет 书 поставили после 得, как в «читает книги». Нужно 书看得.",
+     "en": "The object 书 was put after 得, as in \"reads books\". You need 书看得."
+    },
+    {
+     "text": "我弟弟书看得不快。",
+     "reading": "Wǒ dìdi shū kàn de bú kuài.",
+     "right": true,
+     "tag": null,
+     "ru": "书 до глагола, а 不快, «небыстро», после 得.",
+     "en": "书 is before the verb, and 不快, \"not fast\", after 得."
+    },
+    {
+     "text": "我弟弟书不看得快。",
+     "reading": "Wǒ dìdi shū bú kàn de kuài.",
+     "right": false,
+     "tag": "zh-bu-before-de-verb",
+     "ru": "不看 — «не читает». А он читает, только небыстро: 看得不快.",
+     "en": "不看 is \"does not read\". But he does read, only not fast: 看得不快."
+    }
+   ],
+   "translation_ru": "Мой младший брат читает книги небыстро",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "你爷爷每天看很多书吗？",
+   "reading": "Nǐ yéye měi tiān kàn hěn duō shū ma?",
+   "full": "不多，他书看得不快。",
+   "full_reading": "Bù duō, tā shū kàn de bú kuài.",
+   "options": [
+    {
+     "text": "不多，他看得书不快。",
+     "reading": "Bù duō, tā kàn de shū bú kuài.",
+     "right": false,
+     "tag": "zh-object-after-de",
+     "ru": "В 看书 предмет стоит после глагола, но с 得 он идёт вперёд: 书看得.",
+     "en": "In 看书 the object follows the verb, but with 得 it moves forward: 书看得."
+    },
+    {
+     "text": "不多，他书看得不快。",
+     "reading": "Bù duō, tā shū kàn de bú kuài.",
+     "right": true,
+     "tag": null,
+     "ru": "书 до глагола, затем 看得 и 不快.",
+     "en": "书 before the verb, then 看得 and 不快."
+    },
+    {
+     "text": "不多，他书不看得快。",
+     "reading": "Bù duō, tā shū bú kàn de kuài.",
+     "right": false,
+     "tag": "zh-bu-before-de-verb",
+     "ru": "Дедушка читает, но небыстро, поэтому 不 стоит перед 快: 看得不快.",
+     "en": "Grandpa does read, but not fast, so 不 stands before 快: 看得不快."
+    }
+   ],
+   "translation_ru": "— Твой дедушка каждый день читает много книг? — Немного, он читает книги небыстро.",
+   "gloss": "爷爷 yéye — дедушка (папа папы)"
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "我们的程序员是美国人，但是他___。",
+   "reading": "Wǒmen de chéngxùyuán shì Měiguó rén, dànshì tā ___.",
+   "full": "我们的程序员是美国人，但是他汉语说得很好。",
+   "full_reading": "Wǒmen de chéngxùyuán shì Měiguó rén, dànshì tā Hànyǔ shuō de hěn hǎo.",
+   "options": [
+    {
+     "text": "汉语说得好很",
+     "reading": "Hànyǔ shuō de hǎo hěn",
+     "right": false,
+     "tag": "zh-hen-last",
+     "ru": "Начало верное, а 很 нужно до 好.",
+     "en": "The beginning is right, but 很 is needed before 好."
+    },
+    {
+     "text": "说汉语得很好",
+     "reading": "shuō Hànyǔ de hěn hǎo",
+     "right": false,
+     "tag": "zh-de-after-object",
+     "ru": "Порядок как в «говорит по-китайски хорошо». По-китайски 汉语 идёт до 说.",
+     "en": "This is the order of \"speaks Chinese well\". In Chinese 汉语 goes before 说."
+    },
+    {
+     "text": "汉语说得很好",
+     "reading": "Hànyǔ shuō de hěn hǎo",
+     "right": true,
+     "tag": null,
+     "ru": "О языке: 汉语 вперёд, 说得 за ним, 很好 последним.",
+     "en": "About a language: 汉语 first, 说得 after it, 很好 last."
+    }
+   ],
+   "translation_ru": "Наш программист — американец, но он хорошо говорит по-китайски.",
+   "gloss": "程序员 chéngxùyuán — программист"
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "小王每天用电脑，不常写字，但是他___。",
+   "reading": "Xiǎo Wáng měi tiān yòng diànnǎo, bù cháng xiě zì, dànshì tā ___.",
+   "full": "小王每天用电脑，不常写字，但是他汉字写得不慢。",
+   "full_reading": "Xiǎo Wáng měi tiān yòng diànnǎo, bù cháng xiě zì, dànshì tā Hànzì xiě de bú màn.",
+   "options": [
+    {
+     "text": "汉字写得不慢",
+     "reading": "Hànzì xiě de bú màn",
+     "right": true,
+     "tag": null,
+     "ru": "Предмет, глагол, 得, и в конце «не медленно»: 不慢.",
+     "en": "The object, the verb, 得, and \"not slowly\", 不慢, at the end."
+    },
+    {
+     "text": "汉字不写得慢",
+     "reading": "Hànzì bù xiě de màn",
+     "right": false,
+     "tag": "zh-bu-before-de-verb",
+     "ru": "«Не медленно» — 不慢 после 得. Перед 写 слова 不 быть не должно.",
+     "en": "\"Not slowly\" is 不慢 after 得. There should be no 不 before 写."
+    },
+    {
+     "text": "写得汉字不慢",
+     "reading": "xiě de Hànzì bú màn",
+     "right": false,
+     "tag": "zh-object-after-de",
+     "ru": "汉字 вклинилось между 得 и 不慢. Ему место перед 写.",
+     "en": "汉字 has got between 得 and 不慢. It belongs before 写."
+    }
+   ],
+   "translation_ru": "Сяо Ван каждый день пользуется компьютером и нечасто пишет от руки, но иероглифы он пишет не медленно.",
+   "gloss": "汉字 Hànzì — иероглифы"
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "这些字很漂亮！",
+   "reading": "Zhèxiē zì hěn piàoliang!",
+   "full": "这是王老师的字，他字写得很好。",
+   "full_reading": "Zhè shì Wáng lǎoshī de zì, tā zì xiě de hěn hǎo.",
+   "options": [
+    {
+     "text": "这是王老师的字，他很好写字。",
+     "reading": "Zhè shì Wáng lǎoshī de zì, tā hěn hǎo xiě zì.",
+     "right": false,
+     "tag": "zh-well-before-verb",
+     "ru": "В русской фразе «хорошо» стоит до «пишет», в китайской 很好 идёт после 写得.",
+     "en": "In Russian \"well\" comes before \"writes\", in Chinese 很好 comes after 写得."
+    },
+    {
+     "text": "这是王老师的字，他字写得好很。",
+     "reading": "Zhè shì Wáng lǎoshī de zì, tā zì xiě de hǎo hěn.",
+     "right": false,
+     "tag": "zh-hen-last",
+     "ru": "Два последних слова переставлены. Нужно 很好.",
+     "en": "The last two words have changed places. You need 很好."
+    },
+    {
+     "text": "这是王老师的字，他字写得很好。",
+     "reading": "Zhè shì Wáng lǎoshī de zì, tā zì xiě de hěn hǎo.",
+     "right": true,
+     "tag": null,
+     "ru": "Как он пишет, говорят после глагола: 写得很好.",
+     "en": "How he writes is said after the verb: 写得很好."
+    }
+   ],
+   "translation_ru": "— Эти иероглифы очень красивые! — Это иероглифы учителя Вана, он хорошо пишет иероглифы.",
+   "gloss": "字 zì — иероглиф"
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "pick_sentence",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Как сказать: «Наш капитан хорошо поёт»?",
+   "full": "我们队长歌唱得很好。",
+   "full_reading": "Wǒmen duìzhǎng gē chàng de hěn hǎo.",
+   "options": [
+    {
+     "text": "我们队长唱歌得很好。",
+     "reading": "Wǒmen duìzhǎng chàng gē de hěn hǎo.",
+     "right": false,
+     "tag": "zh-de-after-object",
+     "ru": "Между 唱 и 得 не должно быть 歌.",
+     "en": "歌 should not stand between 唱 and 得."
+    },
+    {
+     "text": "我们队长歌唱得很好。",
+     "reading": "Wǒmen duìzhǎng gē chàng de hěn hǎo.",
+     "right": true,
+     "tag": null,
+     "ru": "歌 — что поёт, 唱得很好 — как поёт.",
+     "en": "歌 is what the captain sings, 唱得很好 is how."
+    },
+    {
+     "text": "我们队长歌唱得好很。",
+     "reading": "Wǒmen duìzhǎng gē chàng de hǎo hěn.",
+     "right": false,
+     "tag": "zh-hen-last",
+     "ru": "好很 — порядок «хорошо очень». Нужно 很好.",
+     "en": "好很 is the order \"well very\". You need 很好."
+    }
+   ],
+   "translation_ru": "Наш капитан хорошо поёт",
+   "gloss": "队长 duìzhǎng — капитан команды"
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Моя старшая сестра хорошо пишет иероглифы»?",
+   "full": "我姐姐字写得很好。",
+   "full_reading": "Wǒ jiějie zì xiě de hěn hǎo.",
+   "options": [
+    {
+     "text": "我姐姐字写得很好。",
+     "reading": "Wǒ jiějie zì xiě de hěn hǎo.",
+     "right": true,
+     "tag": null,
+     "ru": "«Писать иероглифы» — 写字. Предмет 字 выходит вперёд, а 得 идёт за 写.",
+     "en": "\"To write characters\" is 写字. The object 字 moves forward, and 得 follows 写."
+    },
+    {
+     "text": "我姐姐字写得好很。",
+     "reading": "Wǒ jiějie zì xiě de hǎo hěn.",
+     "right": false,
+     "tag": "zh-hen-last",
+     "ru": "По-русски можно «хорошо очень», по-китайски только 很好.",
+     "en": "Russian allows \"well very\", but in Chinese it is only 很好."
+    },
+    {
+     "text": "我姐姐写字得很好。",
+     "reading": "Wǒ jiějie xiě zì de hěn hǎo.",
+     "right": false,
+     "tag": "zh-de-after-object",
+     "ru": "После 字 ставить 得 нельзя: нужно 字写得.",
+     "en": "You cannot put 得 after 字: you need 字写得."
+    }
+   ],
+   "translation_ru": "Моя старшая сестра хорошо пишет иероглифы",
+   "gloss": "字 zì — иероглиф"
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我弟弟很高，他___。",
+   "reading": "Wǒ dìdi hěn gāo, tā ___.",
+   "full": "我弟弟很高，他篮球打得很好。",
+   "full_reading": "Wǒ dìdi hěn gāo, tā lánqiú dǎ de hěn hǎo.",
+   "options": [
+    {
+     "text": "篮球打得很好",
+     "reading": "lánqiú dǎ de hěn hǎo",
+     "right": true,
+     "tag": null,
+     "ru": "篮球 стоит перед глаголом 打, 很好 — после 得.",
+     "en": "篮球 stands before the verb 打, 很好 after 得."
+    },
+    {
+     "text": "篮球打得好很",
+     "reading": "lánqiú dǎ de hǎo hěn",
+     "right": false,
+     "tag": "zh-hen-last",
+     "ru": "很 ставят перед признаком: 很好, а не 好很.",
+     "en": "很 goes before the quality: 很好, not 好很."
+    },
+    {
+     "text": "打篮球得很好",
+     "reading": "dǎ lánqiú de hěn hǎo",
+     "right": false,
+     "tag": "zh-de-after-object",
+     "ru": "得 оказалось после 篮球. Оно нужно после 打: 篮球打得.",
+     "en": "得 has ended up after 篮球. It is needed after 打: 篮球打得."
+    }
+   ],
+   "translation_ru": "Мой младший брат высокий, он хорошо играет в баскетбол.",
+   "gloss": "打篮球 dǎ lánqiú — играть в баскетбол"
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我们坐小李的车吧，他___。",
+   "reading": "Wǒmen zuò Xiǎo Lǐ de chē ba, tā ___.",
+   "full": "我们坐小李的车吧，他车开得很好。",
+   "full_reading": "Wǒmen zuò Xiǎo Lǐ de chē ba, tā chē kāi de hěn hǎo.",
+   "options": [
+    {
+     "text": "很好开车",
+     "reading": "hěn hǎo kāi chē",
+     "right": false,
+     "tag": "zh-well-before-verb",
+     "ru": "С «хорошо» фразу начинает русский. По-китайски 很好 её завершает.",
+     "en": "It is Russian that puts \"well\" first. In Chinese 很好 comes at the end."
+    },
+    {
+     "text": "车开得好很",
+     "reading": "chē kāi de hǎo hěn",
+     "right": false,
+     "tag": "zh-hen-last",
+     "ru": "Порядок до 得 верный, а дальше нужно 很好.",
+     "en": "The order before 得 is right, but then you need 很好."
+    },
+    {
+     "text": "车开得很好",
+     "reading": "chē kāi de hěn hǎo",
+     "right": true,
+     "tag": null,
+     "ru": "Машина, 车, перед глаголом 开, а «хорошо» после 得.",
+     "en": "The car, 车, before the verb 开, and \"well\" after 得."
+    }
+   ],
+   "translation_ru": "Давай поедем на машине Сяо Ли, он хорошо водит.",
+   "gloss": "开车 kāi chē — водить машину"
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Я плохо вожу машину»?",
+   "full": "我车开得不好。",
+   "full_reading": "Wǒ chē kāi de bù hǎo.",
+   "options": [
+    {
+     "text": "我车不开得好。",
+     "reading": "Wǒ chē bù kāi de hǎo.",
+     "right": false,
+     "tag": "zh-bu-before-de-verb",
+     "ru": "Вместо 不 перед 开 нужно 不 перед 好.",
+     "en": "You need 不 before 好, not before 开."
+    },
+    {
+     "text": "我车开得不好。",
+     "reading": "Wǒ chē kāi de bù hǎo.",
+     "right": true,
+     "tag": null,
+     "ru": "Предмет 车, глагол 开 с 得, в конце 不好.",
+     "en": "The object 车, the verb 开 with 得, and 不好 at the end."
+    },
+    {
+     "text": "我开车得不好。",
+     "reading": "Wǒ kāi chē de bù hǎo.",
+     "right": false,
+     "tag": "zh-de-after-object",
+     "ru": "得 ставят после 开, а не после 车: 车开得.",
+     "en": "得 goes after 开, not after 车: 车开得."
+    }
+   ],
+   "translation_ru": "Я плохо вожу машину",
+   "gloss": "开车 kāi chē — водить машину"
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "我们很喜欢在家吃饭，我妈妈___。",
+   "reading": "Wǒmen hěn xǐhuan zài jiā chī fàn, wǒ māma ___.",
+   "full": "我们很喜欢在家吃饭，我妈妈菜做得很好。",
+   "full_reading": "Wǒmen hěn xǐhuan zài jiā chī fàn, wǒ māma cài zuò de hěn hǎo.",
+   "options": [
+    {
+     "text": "菜做得好很",
+     "reading": "cài zuò de hǎo hěn",
+     "right": false,
+     "tag": "zh-hen-last",
+     "ru": "Последним должно стоять 好, а 很 перед ним.",
+     "en": "好 has to stand last, with 很 before it."
+    },
+    {
+     "text": "菜做得很好",
+     "reading": "cài zuò de hěn hǎo",
+     "right": true,
+     "tag": null,
+     "ru": "Готовить — 做菜. С оценкой: 菜 + 做 + 得 + 很好.",
+     "en": "To cook is 做菜. With how well: 菜 + 做 + 得 + 很好."
+    },
+    {
+     "text": "很好做菜",
+     "reading": "hěn hǎo zuò cài",
+     "right": false,
+     "tag": "zh-well-before-verb",
+     "ru": "Сначала говорят, что мама делает, 菜做得, а потом как: 很好.",
+     "en": "First you say what Mum does, 菜做得, and then how: 很好."
+    }
+   ],
+   "translation_ru": "Мы очень любим есть дома, моя мама хорошо готовит.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "今天在我队友家吃饭吧，他___。",
+   "reading": "Jīntiān zài wǒ duìyǒu jiā chī fàn ba, tā ___.",
+   "full": "今天在我队友家吃饭吧，他菜做得很好。",
+   "full_reading": "Jīntiān zài wǒ duìyǒu jiā chī fàn ba, tā cài zuò de hěn hǎo.",
+   "options": [
+    {
+     "text": "做菜得很好",
+     "reading": "zuò cài de hěn hǎo",
+     "right": false,
+     "tag": "zh-de-after-object",
+     "ru": "得 прикрепляют к глаголу 做, а не к 菜.",
+     "en": "得 is attached to the verb 做, not to 菜."
+    },
+    {
+     "text": "很好做菜",
+     "reading": "hěn hǎo zuò cài",
+     "right": false,
+     "tag": "zh-well-before-verb",
+     "ru": "Чтобы похвалить повара, скажи 很好 после 做得, а не перед 做.",
+     "en": "To praise a cook, say 很好 after 做得, not before 做."
+    },
+    {
+     "text": "菜做得很好",
+     "reading": "cài zuò de hěn hǎo",
+     "right": true,
+     "tag": null,
+     "ru": "Блюда, 菜, называют первыми, а оценка 很好 завершает фразу.",
+     "en": "The dishes, 菜, are named first, and 很好 closes the sentence."
+    }
+   ],
+   "translation_ru": "Давай сегодня поедим дома у моего товарища по команде, он хорошо готовит.",
+   "gloss": "队友 duìyǒu — товарищ по команде"
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "今天你做菜吧！",
+   "reading": "Jīntiān nǐ zuò cài ba!",
+   "full": "对不起，我菜做得不好。",
+   "full_reading": "Duìbuqǐ, wǒ cài zuò de bù hǎo.",
+   "options": [
+    {
+     "text": "对不起，我菜做得不好。",
+     "reading": "Duìbuqǐ, wǒ cài zuò de bù hǎo.",
+     "right": true,
+     "tag": null,
+     "ru": "Готовлю, но плохо: 菜做得 и потом 不好.",
+     "en": "I do cook, but badly: 菜做得 and then 不好."
+    },
+    {
+     "text": "对不起，我菜不做得好。",
+     "reading": "Duìbuqǐ, wǒ cài bú zuò de hǎo.",
+     "right": false,
+     "tag": "zh-bu-before-de-verb",
+     "ru": "不 ушло к глаголу 做. «Плохо» — это 不好 после 得.",
+     "en": "不 has moved to the verb 做. \"Badly\" is 不好 after 得."
+    },
+    {
+     "text": "对不起，我做菜得不好。",
+     "reading": "Duìbuqǐ, wǒ zuò cài de bù hǎo.",
+     "right": false,
+     "tag": "zh-de-after-object",
+     "ru": "菜 должно стоять до 做, чтобы 得 шло сразу за глаголом.",
+     "en": "菜 has to stand before 做, so that 得 comes straight after the verb."
+    }
+   ],
+   "translation_ru": "— Давай сегодня готовишь ты! — Извини, я плохо готовлю.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "汉字很难，我___。",
+   "reading": "Hànzì hěn nán, wǒ ___.",
+   "full": "汉字很难，我字写得不快。",
+   "full_reading": "Hànzì hěn nán, wǒ zì xiě de bú kuài.",
+   "options": [
+    {
+     "text": "写得字不快",
+     "reading": "xiě de zì bú kuài",
+     "right": false,
+     "tag": "zh-object-after-de",
+     "ru": "Сразу после 得 должна идти оценка, 不快, а не предмет 字.",
+     "en": "Straight after 得 comes how it is done, 不快, not the object 字."
+    },
+    {
+     "text": "字不写得快",
+     "reading": "zì bù xiě de kuài",
+     "right": false,
+     "tag": "zh-bu-before-de-verb",
+     "ru": "不 относится к «быстро», поэтому его место перед 快, а не перед 写.",
+     "en": "不 belongs to \"fast\", so its place is before 快, not before 写."
+    },
+    {
+     "text": "字写得不快",
+     "reading": "zì xiě de bú kuài",
+     "right": true,
+     "tag": null,
+     "ru": "字 перед глаголом, а «не» стоит после 得: 不快.",
+     "en": "字 is before the verb, and \"not\" stands after 得: 不快."
+    }
+   ],
+   "translation_ru": "Иероглифы сложные, я пишу их небыстро.",
+   "gloss": "字 zì — иероглиф"
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": true,
+   "sentence": "您会说英语吗？",
+   "reading": "Nín huì shuō Yīngyǔ ma?",
+   "full": "会，但是我英语说得不好。",
+   "full_reading": "Huì, dànshì wǒ Yīngyǔ shuō de bù hǎo.",
+   "options": [
+    {
+     "text": "会，但是我说英语得不好。",
+     "reading": "Huì, dànshì wǒ shuō Yīngyǔ de bù hǎo.",
+     "right": false,
+     "tag": "zh-de-after-object",
+     "ru": "Поставь 英语 перед 说, и 得 окажется сразу после глагола.",
+     "en": "Put 英语 before 说, and 得 will be straight after the verb."
+    },
+    {
+     "text": "会，但是我英语说得不好。",
+     "reading": "Huì, dànshì wǒ Yīngyǔ shuō de bù hǎo.",
+     "right": true,
+     "tag": null,
+     "ru": "«Плохо» здесь — 不好, и стоит оно после 说得.",
+     "en": "\"Badly\" here is 不好, and it stands after 说得."
+    },
+    {
+     "text": "会，但是我英语不说得好。",
+     "reading": "Huì, dànshì wǒ Yīngyǔ bù shuō de hǎo.",
+     "right": false,
+     "tag": "zh-bu-before-de-verb",
+     "ru": "不 нужно не к «говорю», а к «хорошо»: 说得不好.",
+     "en": "不 goes not with \"speak\" but with \"well\": 说得不好."
+    }
+   ],
+   "translation_ru": "— Вы говорите по-английски? — Говорю, но я плохо говорю по-английски.",
+   "gloss": null
+  },
+  {
+   "theme": "zh-a1-de-complement",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": true,
+   "sentence": "李医生会说英语吗？",
+   "reading": "Lǐ yīshēng huì shuō Yīngyǔ ma?",
+   "full": "会，他英语说得很好。",
+   "full_reading": "Huì, tā Yīngyǔ shuō de hěn hǎo.",
+   "options": [
+    {
+     "text": "会，他英语说得很好。",
+     "reading": "Huì, tā Yīngyǔ shuō de hěn hǎo.",
+     "right": true,
+     "tag": null,
+     "ru": "«Говорит хорошо» — 说得很好, а язык назван перед глаголом.",
+     "en": "\"Speaks well\" is 说得很好, and the language is named before the verb."
+    },
+    {
+     "text": "会，他说英语得很好。",
+     "reading": "Huì, tā shuō Yīngyǔ de hěn hǎo.",
+     "right": false,
+     "tag": "zh-de-after-object",
+     "ru": "英语 разорвало 说 и 得. Они должны стоять рядом.",
+     "en": "英语 has split 说 and 得. They have to stand together."
+    },
+    {
+     "text": "会，他很好说英语。",
+     "reading": "Huì, tā hěn hǎo shuō Yīngyǔ.",
+     "right": false,
+     "tag": "zh-well-before-verb",
+     "ru": "Перед глаголом стоит 会, «умеет», но не 很好. Оценку дают после 得.",
+     "en": "会, \"can\", stands before a verb, but 很好 does not here. How well comes after 得."
+    }
+   ],
+   "translation_ru": "— Доктор Ли умеет говорить по-английски? — Умеет, он хорошо говорит по-английски.",
+   "gloss": null
+  }
+ ],
+ "placement": []
+}
