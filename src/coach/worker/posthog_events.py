@@ -30,6 +30,7 @@ PROPERTIES: Mapping[str, tuple[str, ...]] = MappingProxyType(
         "answer": ("outcome", "level", "theme_id", "kind", "purpose"),
         "ask": ("on_topic", "state", "seconds", "tokens"),
         "blocked": ("by",),
+        "course_changed": ("lang", "was", "new"),
         "day_completed": ("day",),
         "delivered": ("what",),
         "focus_started": ("family",),

@@ -18,6 +18,7 @@ from types import ModuleType
 
 from coach.content.languages import level_label
 from coach.content.model import Content, PlacementQuestion
+from coach.engine.courses import start_course, untouched
 from coach.engine.effects import Effect
 from coach.engine.levels import Level
 from coach.engine.notebook import Outcome, ThemeState
@@ -36,6 +37,7 @@ from coach.store.learners import LearnerTx
 from coach.store.placement_runs import Run
 
 _FIRST, _RETAKE = "first", "retake"  # the kinds of run
+COURSE = "course"  # and the first one of a language he added later: he has a notebook there, begun from zero
 _DONT_KNOW = 9  # the option index of "I don't know"
 _MENU = 0  # the question number of the resume menu's buttons
 _CONTINUE, _ESTIMATE, _DECLARED, _PICK = 0, 1, 2, 3  # the resume menu's choices
@@ -53,10 +55,10 @@ def highest(content: Content) -> Level:
     return min(content.tmap.highest() or Level.A0, Level.C1)
 
 
-async def length(tx: LearnerTx) -> int:
-    """How many questions a first run asks: each is on another theme, so a short course has fewer. 0: his course has no
-    test."""
-    themes = {item.theme_id for item in await _items(tx, _FIRST, await _questions(tx), start(None))}
+async def length(tx: LearnerTx, lang: str | None = None) -> int:
+    """How many questions a first run asks in his course, or in that of ``lang``: each is on another theme, so a short
+    course has fewer. 0: the course has no test."""
+    themes = {item.theme_id for item in await _items(tx, _FIRST, await _questions(tx, lang), start(None))}
     return min(RULES.placement_questions, len(themes))
 
 
@@ -200,7 +202,7 @@ async def finish(tx: LearnerTx, now: datetime) -> list[Out]:
     assert run is not None, "only an open run is finished"
     measured = result(run.pl) if run.open_item is None else estimate_rounded_down(run.pl)
     level = min(measured, highest(tx.content))
-    marks = placement_marks(run.pl, level, tx.content.tmap) if run.kind == _FIRST else {}
+    marks = placement_marks(run.pl, level, tx.content.tmap) if run.kind != _RETAKE else {}
     return await _place(tx, now, run, level, marks, by_test=True)
 
 
@@ -239,7 +241,8 @@ async def _place(
     tx: LearnerTx, now: datetime, run: Run, level: Level, marks: Mapping[str, ThemeState], *, by_test: bool
 ) -> list[Out]:
     """End ``run`` at ``level``, which the test measured (``by_test``) or he chose. The result comes first; a first run
-    gives him a notebook at ``level`` with ``marks`` and the setup's first screen (``onboarding.begin_setup``), and a
+    gives him a notebook at ``level`` with ``marks`` and the setup's first screen (``onboarding.begin_setup``), that of
+    a language added later a notebook like it and the first question, as long as he has answered none there, and a
     retake moves his level there when it may be set, with the message of the change."""
     await placement_runs.finish(tx, run.id, level)
     declared = tx.learner.declared_level
@@ -256,14 +259,24 @@ async def _place(
     named = level_label(tx.learner.lang, level)  # as his course names it
     if not by_test:
         parts = [t.PLACEMENT_CHOSEN.format(level=named)]
-    elif run.kind == _FIRST:
+    elif run.kind != _RETAKE:
         parts = [t.PLACEMENT_RESULT.format(level=named)]
         if declared is not None and declared is not level:
             parts.append(t.PLACEMENT_DECLARED.format(declared=level_label(tx.learner.lang, declared), level=named))
     else:
         parts = [t.PLACEMENT_RETAKE_RESULT.format(level=named)]
     effects: list[Effect] = []
-    if run.kind == _RETAKE:
+    if run.kind == COURSE and tx.nb is not None and untouched(tx.nb):  # the course from zero gives way to this one
+        tx.nb = start_course(level, tmap, tx.nb, marks=marks)
+        tx.call(
+            "start_course",
+            lang=tx.learner.lang,
+            level=int(level),
+            marks={theme_id: state.value for theme_id, state in marks.items()},
+        )
+        told = Send(Screen("\n\n".join([*parts, *await _missed(tx, run)])))
+        return [told] if tx.nb.paused else [told, *await daily.serve_next(tx, now, resend=True)]
+    if run.kind != _FIRST:
         nb = tx.nb
         assert nb is not None, "a retake is taken by a learner with a notebook"
         if can_set_level(nb, tmap, level):
@@ -275,7 +288,7 @@ async def _place(
         else:
             parts.append(t.PLACEMENT_RETAKE_DONE.format(level=named, current=level_label(tx.learner.lang, nb.level)))
     parts += await _missed(tx, run)
-    if run.kind == _RETAKE:
+    if run.kind != _FIRST:
         return [Send(Screen("\n\n".join(parts))), *await daily.present_effects(tx, effects, cause="set_level")]
     from coach.flow import onboarding  # onboarding imports this module
 
@@ -304,19 +317,19 @@ async def _missed(tx: LearnerTx, run: Run) -> list[str]:
     return [markup.section(t.PLACEMENT_MISSED_HEADER, lines, fold_over=_MISSED_SHOWN)] if lines else []
 
 
-async def _questions(tx: LearnerTx) -> dict[str, PlacementQuestion]:
-    """The whole placement pool of the language he learns, held back or not, by item id: every answer is graded against
-    it."""
-    return {q.item.id: q for q in await placement_pool(tx.conn, tx.learner.lang)}
+async def _questions(tx: LearnerTx, lang: str | None = None) -> dict[str, PlacementQuestion]:
+    """The whole placement pool of ``lang``, by default the language he learns, held back or not, by item id: every
+    answer is graded against it."""
+    return {q.item.id: q for q in await placement_pool(tx.conn, lang or tx.learner.lang)}
 
 
 async def _items(
     tx: LearnerTx, kind: str, questions: Mapping[str, PlacementQuestion], pl: Placement
 ) -> list[PlacementItem]:
-    """The items a run of ``kind`` that stands at ``pl`` draws from (§10): a first run's are those not held back, a
+    """The items a run of ``kind`` that stands at ``pl`` draws from (§10): a first run's, in any language, are those not held back, a
     retake's those he has never seen in any run, and every item again once those he has not seen can no longer fill the
     run: a small course has a few retakes' worth of questions."""
-    if kind == _FIRST:
+    if kind != _RETAKE:
         return [q.item for q in questions.values() if not q.held_back]
     seen = await placement_runs.seen_items(tx)
     every = [q.item for q in questions.values()]

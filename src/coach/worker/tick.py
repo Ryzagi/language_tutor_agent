@@ -199,6 +199,7 @@ async def _reminder(tx: LearnerTx, now: datetime) -> Counter[str]:
         or tx.course_away
         or learner.notified_day != nb.day
         or learner.reminder_day >= nb.day
+        or learner.course_done_day == nb.day  # his day is done, in a language he left today
     ):
         return counted
     today = nb.today

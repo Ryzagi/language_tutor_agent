@@ -104,6 +104,7 @@ class Learner:  # one field per column of coach.learner, in column order
     weekly_note_at: datetime | None  # when his last weekly note was queued
     weekly_note: bool  # he gets the weekly note; he can turn it off in his profile
     analytics_id: UUID  # random, his name in PostHog (coach.worker.posthog) and used for nothing else
+    course_done_day: int  # the last learner-day whose set he finished in a language he left that same day
 
 
 # His row by the columns his fields name, never by a star: psycopg prepares a query on a connection after a few runs,
@@ -132,6 +133,7 @@ class LearnerTx:
     learner: Learner
     nb: Notebook | None
     catchup: Any = None  # a days.Catchup, set by days.advance
+    map_version: int = 0  # what his notebook is stored with
     _changed: set[str] = field(default_factory=set, init=False, repr=False)
     _calls: list[tuple[str, dict[str, Any]]] = field(default_factory=list, init=False, repr=False)
     _events: list[tuple[str, dict[str, Any]]] = field(default_factory=list, init=False, repr=False)
@@ -261,13 +263,13 @@ async def _transaction(
                     )
         content = content.of(learner.lang)
         tx = LearnerTx(conn, content, now, learner, loaded)
-        map_version = content.map_version  # what his notebook is stored with
+        tx.map_version = content.map_version
         if loaded is not None and stored_map_version is not None:
             if tx.course_away:
-                map_version = stored_map_version
+                tx.map_version = stored_map_version
             # A notebook of the same version may hold other themes than the map: the code from before there were several
             # languages gave every learner the themes of all of them.
-            elif stored_map_version < map_version or loaded.progress.keys() != content.tmap.themes.keys():
+            elif stored_map_version < tx.map_version or loaded.progress.keys() != content.tmap.themes.keys():
                 tx.nb = loaded = adopt_map(loaded, content.tmap)
                 adopted_from = stored_map_version
         if adopted_from is not None:
@@ -278,10 +280,10 @@ async def _transaction(
             await conn.execute("delete from coach.learner where id = %s", (learner.id,))
             await conn.execute(_INSERT_EVENT, (None, now, ACCOUNT_DELETED, Jsonb({})))
             return
-        if tx.nb is not None and (tx.nb is not held or stored_map_version != map_version):
+        if tx.nb is not None and (tx.nb is not held or stored_map_version != tx.map_version):
             await conn.execute(
                 _UPSERT_NOTEBOOK,
-                (learner.id, Jsonb(notebook_to_json(tx.nb)), CODEC_VERSION, map_version, now),
+                (learner.id, Jsonb(notebook_to_json(tx.nb)), CODEC_VERSION, tx.map_version, now),
             )
             tx.update(day=tx.nb.day)
         await _write_learner(conn, tx)

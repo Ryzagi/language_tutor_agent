@@ -53,7 +53,7 @@ class Question:
     day: int
     at: datetime
     prompt: str
-    lang: str = ENGLISH  # the language he learns
+    lang: str = ENGLISH  # the language of the exercise asked about
 
 
 @dataclass(frozen=True)
@@ -141,7 +141,7 @@ async def typed(
         day=day,
         at=now,
         prompt=_prompt(tx, sent, question),
-        lang=tx.learner.lang,
+        lang=tx.content.themes[sent.exercise.theme_id].lang,
     )
     # Before the row says 'asked': a new UTC day's limit counts such rows as left by a process that died.
     if not await limits.can_answer(tx.conn, now):

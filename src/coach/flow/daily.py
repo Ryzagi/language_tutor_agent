@@ -233,7 +233,7 @@ async def answer(
     the explanation edited into that message, then the messages the answer's effects bring and the day's end. A tap
     before he is done with onboarding, on no question of his, on no option of it, or on an older copy of it is an old
     button; a question answered before gets its explanation again and counts once; one neither open today nor kept
-    from yesterday has expired. ``ask``: the explanation carries the button that asks the coach a question."""
+    from yesterday has expired; one of a language he has left since is not answered here. ``ask``: the explanation carries the button that asks the coach a question."""
     t = _texts(tx)
     if tx.learner.onboarding_step != "done":  # a question his first session left open before the setup came first
         return [Toast(t.TOAST_OLD_BUTTON)]
@@ -243,6 +243,9 @@ async def answer(
     if sent is None or not _is_option(sent.exercise, option) or sent.message_id not in (None, message_id):
         return [Toast(t.TOAST_OLD_BUTTON)]
     nb, ex = _nb(tx), sent.exercise
+    lang = tx.content.themes[ex.theme_id].lang
+    if sent.answered_at is None and lang != tx.learner.lang:  # it waits, or grows old, with its own course
+        return [Toast(t.TOAST_OTHER_COURSE.format(language=texts.language_of(lang, t)))]
     if sent.answered_at is not None:
         line = _counter_line(nb, ex.theme_id, sent.counter_before, sent.counter_after, t)
         outs: list[Out] = [

@@ -42,33 +42,41 @@ _DROPPED_OR_RETIRED = frozenset({ThemeState.PASSED_DROPPED, ThemeState.PASSED_RE
 
 
 def new_notebook(
-    level: Level, tmap: ThemeMap, *, marks: Mapping[str, ThemeState] | None = None, rules: Rules = RULES
+    level: Level,
+    tmap: ThemeMap,
+    *,
+    marks: Mapping[str, ThemeState] | None = None,
+    day: int = _SIGN_UP_DAY,
+    rules: Rules = RULES,
 ) -> Notebook:
-    """A sign-up day notebook at ``level``. Themes below it keep their placement mark from ``marks``, else are taken
+    """A notebook at ``level`` begun on ``day``, his sign-up day unless he adds a course later. Themes below it keep their placement mark from ``marks``, else are taken
     as known; themes at or above it are in the plan. The first theme of the lowest level from his up that has any
     themes is active, alone for its first week; with no such theme there is none. The day is the first session, of
     ``first_session_questions``."""
     marks = marks or {}
     progress = {
-        theme.id: _placed(theme.id, marks.get(theme.id, ThemeState.ASSUMED_KNOWN))
+        theme.id: _placed(theme.id, marks.get(theme.id, ThemeState.ASSUMED_KNOWN), day)
         if theme.level < level
         else ThemeProgress(theme.id, ThemeState.IN_PLAN)
         for theme in tmap.themes.values()
     }
-    nb = Notebook(level, rules.first_session_questions, day=_SIGN_UP_DAY, progress=progress)
+    nb = Notebook(level, rules.first_session_questions, day=day, progress=progress, setting_since=day)
     first = next((theme.id for at in Level if at >= level for theme in tmap.at(at)), None)
     if first is not None:
-        nb = with_progress(nb, replace(progress_of(nb, first), state=ThemeState.ACTIVE, started_on=_SIGN_UP_DAY))
-        nb = replace(nb, first_theme=first, first_theme_ends_on=rules.first_theme_days)
+        nb = with_progress(nb, replace(progress_of(nb, first), state=ThemeState.ACTIVE, started_on=day))
+        nb = replace(nb, first_theme=first, first_theme_ends_on=day - 1 + rules.first_theme_days)
     return replace(nb, today=day_slots(nb, rules))
 
 
-def begin_day(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
+def begin_day(
+    nb: Notebook, tmap: ThemeMap, rules: Rules = RULES, *, done: bool = False
+) -> tuple[Notebook, list[Effect]]:
     """``nb`` on the morning of the next day, with the streak change and the level offer to report, if any. The day
     that ends is closed: the streak, the missed and absent days, and yesterday's open request, kept one more day when
     it was planned. The new day is opened: old tag hits are forgotten, a new setting or the end of a fast start takes
-    effect, the first theme's period ends once it is over, the active themes are filled, and the day gets its slots."""
-    nb, late, effects = _finish_day(nb, rules)
+    effect, the first theme's period ends once it is over, the active themes are filled, and the day gets its slots.
+    ``done``: he finished the ending day's set in another course, so the day is completed whatever stands here."""
+    nb, late, effects = _finish_day(nb, rules, done=done)
     nb = _open_day(nb, tmap, late, rules)
     nb, offers = _level_offer(nb, tmap, rules)
     return nb, [*effects, *offers]
@@ -378,27 +386,30 @@ def set_level(nb: Notebook, tmap: ThemeMap, level: Level, rules: Rules = RULES) 
     return replace(fill_active(nb, tmap, rules), move_down_offered=False), [LevelChanged(old, level)]
 
 
-def _placed(theme_id: str, state: ThemeState) -> ThemeProgress:
-    """The progress of a theme below his level that placement left in ``state``, a mark made on the sign-up day."""
+def _placed(theme_id: str, state: ThemeState, day: int) -> ThemeProgress:
+    """The progress of a theme below his level that placement left in ``state``, a mark made on ``day``."""
     return ThemeProgress(
         theme_id,
         state,
-        checked_right_on=_SIGN_UP_DAY if state is ThemeState.CHECKED_ONCE else None,
-        suspect_on=_SIGN_UP_DAY if state is ThemeState.SUSPECT else None,
+        checked_right_on=day if state is ThemeState.CHECKED_ONCE else None,
+        suspect_on=day if state is ThemeState.SUSPECT else None,
     )
 
 
-def _finish_day(nb: Notebook, rules: Rules) -> tuple[Notebook, ExerciseRequest | None, list[Effect]]:
+def _finish_day(
+    nb: Notebook, rules: Rules, *, done: bool = False
+) -> tuple[Notebook, ExerciseRequest | None, list[Effect]]:
     """``nb`` with its day closed, the planned request still open (kept for a late answer), and the streak change. A
     day with no answer adds a missed day unless he is paused, and an absent day either way; ``absence_reset_days``
     absent days clear the level counters. A day the stock could not serve at all (every planned slot skipped, nothing
     answered) is neither missed nor absent: both counts and the level counters stay as they were. An unplanned open
-    request is dropped and its run ends unused."""
+    request is dropped and its run ends unused. A day ``done`` in another course is completed and not silent."""
     t = nb.today
-    streak, used, broken = close_day(nb.streak, completed=day_completed(nb), day=nb.day, paused=nb.paused, rules=rules)
+    completed = done or day_completed(nb)
+    streak, used, broken = close_day(nb.streak, completed=completed, day=nb.day, paused=nb.paused, rules=rules)
     effects: list[Effect] = [StreakChanged(streak.current, used, broken)] if streak != nb.streak else []
     nb = replace(nb, streak=streak)
-    silent = t.answered == 0
+    silent = t.answered == 0 and not done
     unserved = silent and t.skipped >= t.main_slots + t.side_slots
     if not unserved:
         absent = nb.absent_days + 1 if silent else 0

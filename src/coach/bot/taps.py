@@ -73,6 +73,7 @@ _KINDS: dict[type[CallbackData], dict[str, str]] = {  # by the kind field ``k``
     },
     Prof: {
         "menu": "profile.back",
+        "course": "profile.course",
         "int": "profile.interests",
         "q": "profile.questions",
         "time": "profile.time",

@@ -88,6 +88,10 @@ insert into coach.event (learner_id, at, kind, data)
 select learner_id, %(now)s, 'delivered', jsonb_build_object('what', kind) from closed
 """
 _FAILED = "update coach.outbox set last_error = %s where id = %s"
+_WITHDRAW = (
+    "update coach.outbox set sent_at = %s, last_error = 'dropped'"
+    " where learner_id = %s and kind in ('question', 'reminder') and sent_at is null"
+)
 _PENDING = (
     "select exists (select 1 from coach.outbox where learner_id = %s and serial = %s and sent_at is null) as pending"
 )
@@ -123,6 +127,11 @@ async def enqueue(
     payload = Jsonb(sends_to_json(sends))
     params = (learner_id, kind, PRIORITY[kind], payload, learner_day, serial, due_at, expires_at, about)
     await conn.execute(_INSERT, params)
+
+
+async def withdraw_questions(tx: LearnerTx) -> None:
+    """Close his questions and reminders still waiting as dropped: they are of a language he has just left."""
+    await tx.conn.execute(_WITHDRAW, (tx.now, tx.learner.id))
 
 
 async def claim(pool: Pool, now: datetime, limit: int = 25) -> list[OutboxRow]:

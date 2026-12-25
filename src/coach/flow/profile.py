@@ -1,5 +1,5 @@
 """The profile (§17): his interests, questions a day, daily time and zone, his level set by hand or a retake of the
-test, the language of explanations, repeat or drop per finished theme, the end of a pause, and deleting his data
+test, the language he learns (``flow.courses``), the language of explanations, repeat or drop per finished theme, the end of a pause, and deleting his data
 (Task 31). It offers no pause: that comes only from the three-missed-days notice, whose choices are here too, with his
 answer to the English explanations offer (§14).
 
@@ -29,7 +29,7 @@ from coach.engine.session import (
     setting_starts_today,
     start_setting_today,
 )
-from coach.flow import away, daily, days, weekly
+from coach.flow import away, courses, daily, days, weekly
 from coach.flow import placement as placement_flow
 from coach.flow.onboarding import (
     _CUSTOM,
@@ -110,6 +110,8 @@ async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_
         return await _level(tx, value, message_id)
     if (key, value) == ("retake", "1"):
         return await _retake(tx, now)
+    if key == courses.KEY:
+        return await courses.choose(tx, now, value, message_id)
     if key == "lang":
         return _lang(tx, value, message_id)
     if (key, value) == ("fin", _MENU):
@@ -328,6 +330,7 @@ def _profile_screen(tx: LearnerTx) -> Screen:
         zone=city(learner.zone, t),
         level=level_label(learner.lang, nb.level),
         lang=_explain_lang_names(t)[learner.explain_lang],
+        course=texts.language(learner.lang, t),
     )
     notes = []
     if nb.pending_questions_per_day is not None:
@@ -337,7 +340,9 @@ def _profile_screen(tx: LearnerTx) -> Screen:
     if notes:
         text = "\n\n".join([text, "\n".join(notes)])
     resume = [_button(t.PROFILE_BUTTON_RESUME, "pause", "0")] if nb.paused else []
+    course = [_button(t.PROFILE_BUTTON_COURSE, courses.KEY, _MENU)] if courses.several(tx) else []
     items = [
+        *course,
         _button(t.PROFILE_BUTTON_INTERESTS, "int", _MENU),
         _button(t.PROFILE_BUTTON_QUESTIONS, "q", _MENU),
         _button(t.PROFILE_BUTTON_TIME, "time", _MENU),

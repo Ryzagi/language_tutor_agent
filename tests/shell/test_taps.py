@@ -98,6 +98,7 @@ async def count(pool, table):
         (Prof(k="time", v="2130"), "profile.time"),
         (Prof(k="tz", v="Europe/Berlin"), "profile.zone"),
         (Prof(k="pause", v="0"), "profile.resume"),
+        (Prof(k="course", v="zh-test"), "profile.course"),
         (Misc(k="missed", v="time"), "missed_days"),
         (Misc(k="en", v="1"), "english.accept"),
         (Misc(k="del", v="ask"), "delete.open"),

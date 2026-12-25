@@ -316,7 +316,7 @@ HELP = (
     "• “Statistics”: your answers, your streak and your common mistakes\n"
     "• “My words”: your words to remember and their review\n"
     "• “Friends”: your friends and their streaks\n"
-    "• “Profile”: your profile and settings\n"
+    "• “Profile”: your settings and the language you're learning\n"
     "• “Help”: this help\n"
     "• “Language”: the language of the menu and messages\n\n"
     "“I don't know” is an honest answer, so feel free to pick it. If something is wrong with an exercise, tap "
@@ -346,6 +346,7 @@ CREDITS = (
 
 PROFILE = (
     "👤 <b>Profile</b>\n"
+    "Learning: <b>{course}</b>\n"
     "Sentence topics: <b>{interests}</b>\n"
     "Questions a day: <b>{per_day}</b>\n"
     "Question of the day at: <b>{time}</b>\n"
@@ -358,6 +359,25 @@ WHEN_TODAY = "today at <b>{time}</b>"
 WHEN_TOMORROW = "tomorrow at <b>{time}</b>"
 WHEN_LATER = "on {date} at <b>{time}</b>"
 PROFILE_PAUSED_LINE = "⏸️ <b>Paused right now</b>: no questions or reminders are sent."
+PROFILE_BUTTON_COURSE = "Language I'm learning"
+PROFILE_COURSE = (
+    "🌐 <b>Which language are we learning?</b>\nEach language has its own level and progress, and keeps them when you "
+    "move to another. Your streak is one for all."
+)
+TOAST_COURSE_SAME = "We're already learning {language}."
+COURSE_NEW = (
+    "🌐 <b>Now we're learning {language}.</b> Level: <b>{level}</b>.\n"
+    "Your {was} course is saved: you can go back to it in your profile."
+)
+COURSE_BACK = (
+    "🌐 <b>We're learning {language} again.</b> Level: <b>{level}</b>, with all your progress.\n"
+    "Your {was} course is saved: you can go back to it in your profile."
+)
+COURSE_TEST = (
+    "🌐 <b>Now we're learning {language}.</b> Let's start with a test that shows your level.\n"
+    "Your {was} course is saved: you can go back to it in your profile."
+)
+TOAST_OTHER_COURSE = "This question is from the {language} course. You can switch to it in your profile."
 PROFILE_BUTTON_INTERESTS = "Sentence topics"
 PROFILE_BUTTON_QUESTIONS = "Questions a day"
 PROFILE_BUTTON_TIME = "Question time"
