@@ -27,7 +27,7 @@ from coach.flow import daily
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import markup, texts
 from coach.render.callbacks import Plc
-from coach.render.exercise import option_rows, question_body
+from coach.render.exercise import option_html, option_rows, question_body, reading_open
 from coach.store import placement_runs
 from coach.store.content import placement_pool
 from coach.store.learners import LearnerTx
@@ -246,7 +246,7 @@ async def _missed(tx: LearnerTx, run: Run) -> list[str]:
         lines.append(
             t.PLACEMENT_MISSED_LINE.format(
                 sentence=markup.sentence(missed.sentence),
-                right=html.escape(right.text),
+                right=option_html(right),
                 why=html.escape(right.why_en if english else right.why_ru),
             )
         )
@@ -289,9 +289,11 @@ def _question_screen(
     and the options laid out as an exercise's, each answered with ``Plc(run_id, n, option)``, then "I don't know" on a
     row of its own."""
     title = "\n".join([t.PLACEMENT_QUESTION.format(n=n, total=total), markup.bar(n, total)])
-    rows = option_rows(question.options, lambda i: Plc(r=run_id, q=n, o=i).pack())
+    shown = reading_open(question.item.level)
+    rows = option_rows(question.options, lambda i: Plc(r=run_id, q=n, o=i).pack(), open_reading=shown)
     rows.append((Button(t.BUTTON_DONT_KNOW, Plc(r=run_id, q=n, o=_DONT_KNOW).pack()),))
-    return Screen("\n\n".join([title, *question_body(question.sentence, question.options)]), tuple(rows))
+    body = question_body(question.sentence, question.options, reading=question.reading, open_reading=shown)
+    return Screen("\n\n".join([title, *body]), tuple(rows))
 
 
 def _choice(run_id: int, text: str, option: int) -> tuple[Button, ...]:
