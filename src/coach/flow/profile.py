@@ -15,7 +15,7 @@ from types import ModuleType
 from zoneinfo import ZoneInfo
 
 from coach.content.languages import level_label
-from coach.content.model import GAMES, INTERESTS
+from coach.content.model import GAMES
 from coach.engine.levels import Level
 from coach.engine.notebook import Notebook, ThemeState, progress_of
 from coach.engine.plan import effective_questions
@@ -54,6 +54,7 @@ from coach.flow.onboarding import (
     _topic_row,
     _zone_label,
     city,
+    interests_offered,
     keep_topic,
     topic_offered,
 )
@@ -158,7 +159,7 @@ def _interest(tx: LearnerTx, value: str, message_id: int | None) -> list[Out]:
         back = _button(t.BUTTON_TOPIC_BACK, "int", _MENU)
         return [Send(Screen(t.ONB_CUSTOM_PROMPT, rows=((back,),)))]
     if value not in (_MENU, _GAMES_BUTTON):
-        if value not in INTERESTS:
+        if value not in interests_offered(tx.learner):
             return _old(tx)
         picked = set(tx.learner.interests) ^ {value}
         if not picked:

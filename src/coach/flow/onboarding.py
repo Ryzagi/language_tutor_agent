@@ -113,6 +113,18 @@ def topic_offered(learner: Learner) -> bool:
     return learner.lang == ENGLISH
 
 
+_PACK_UNWRITTEN = frozenset({"travel"})  # no pack has sentences on these yet: its first stock holds none
+
+
+def interests_offered(learner: Learner) -> tuple[str, ...]:
+    """The built-in interests his course has sentences on, in ``INTERESTS`` order: every one in English; a pack's
+    course those its themes' first stock holds (``pack_checks.FIRST_STOCK_INTERESTS``). One it has none on would be
+    a choice that changes nothing: the stock gives him general sentences in its place."""
+    if learner.lang == ENGLISH:
+        return INTERESTS
+    return tuple(name for name in INTERESTS if name not in _PACK_UNWRITTEN)
+
+
 def _cities(t: ModuleType) -> dict[str, str]:
     """The city each zone's button names."""
     return {
@@ -243,9 +255,11 @@ async def level_again(tx: LearnerTx, now: datetime) -> list[Out]:
 
 
 async def _offered(tx: LearnerTx, key: str, value: str) -> bool:
-    """Whether his course can do what the button says: a topic of his own, a level named, a test."""
+    """Whether his course can do what the button says: a topic of his own, a built-in one, a level named, a test."""
     if (key, value) == ("interests", _CUSTOM):
         return topic_offered(tx.learner)
+    if key == "interests" and value in INTERESTS:
+        return value in interests_offered(tx.learner)
     if (key, value) == ("level", "know"):
         return bool(_declarable(tx.content))
     if key == "declared":
@@ -460,16 +474,18 @@ def _games_screen(learner: Learner) -> Screen:
 
 
 def _interest_buttons(learner: Learner, button: Callable[[str, str], Button]) -> list[Button]:
-    """The built-in interests of the interests screen in ``INTERESTS`` order, each picked one marked, with the games
-    behind one button at the first game's place that counts the games picked. ``button`` makes a button of its text
-    and value."""
+    """The built-in interests his course offers (``interests_offered``) in ``INTERESTS`` order, each picked one
+    marked, with the games behind one button at the first game's place that counts the games picked. ``button`` makes
+    a button of its text and value."""
     t = _texts(learner)
     labels, picked = _interest_labels(t), set(learner.interests)
     games = len(picked.intersection(GAMES))
     games_label = t.BUTTON_GAMES_PICKED.format(n=games) if games else t.BUTTON_GAMES
+    offered = {_GAMES_BUTTON, *interests_offered(learner)}
     return [
         button(games_label if name == _GAMES_BUTTON else _picked(labels[name], name in picked, t), name)
         for name in _FIRST_SCREEN
+        if name in offered
     ]
 
 
