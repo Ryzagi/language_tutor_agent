@@ -63,6 +63,8 @@ async def _change(tx: LearnerTx, now: datetime, lang: str, level: Level = Level.
     assert current is not None, "only a learner past onboarding has a profile"
     if day_completed(current):
         tx.update(course_done_day=current.day)
+    if current.today.answered:
+        tx.update(course_answered_day=current.day)
     run = await placement_runs.open_run(tx)
     if run is not None:  # a test of the language he leaves: he may take it anew when he is back
         await placement_runs.drop(tx, run.id)

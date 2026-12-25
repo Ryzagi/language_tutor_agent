@@ -14,7 +14,7 @@ from datetime import UTC, datetime, time, timedelta
 from types import ModuleType
 from zoneinfo import ZoneInfo
 
-from coach.content.languages import level_label
+from coach.content.languages import ENGLISH, level_label
 from coach.content.model import GAMES
 from coach.engine.levels import Level
 from coach.engine.notebook import Notebook, ThemeState, progress_of
@@ -238,14 +238,16 @@ async def _schedule(tx: LearnerTx, now: datetime, key: str, value: str, message_
 async def _level(tx: LearnerTx, value: str, message_id: int | None) -> list[Out]:
     """The levels he may set by hand, or one of them set at once."""
     nb, tmap, t = _nb(tx), tx.content.tmap, _texts(tx.learner)
+    # a level button of another language is named so: one left in the chat never moves the level of this one
+    of_course = "" if tx.learner.lang == ENGLISH else f"{tx.learner.lang}-"
     if value == _MENU:
         settable = [level for level in _SETTABLE.values() if can_set_level(nb, tmap, level)]
         parts = [t.PROFILE_LEVEL.format(level=level_label(tx.learner.lang, nb.level))]
         if not settable:
             parts.append(t.PROFILE_NO_LEVELS)
-        row = tuple(_button(level_label(tx.learner.lang, level), "lvl", level.label) for level in settable)
+        row = tuple(_button(level_label(tx.learner.lang, level), "lvl", of_course + level.label) for level in settable)
         return [_in_place(_sub_screen("\n\n".join(parts), [row] if row else [], t), message_id)]
-    level = _SETTABLE.get(value)
+    level = _SETTABLE.get(value.removeprefix(of_course)) if value.startswith(of_course) else None
     if level is None or not can_set_level(nb, tmap, level):
         return _old(tx)
     new, effects = set_level(nb, tmap, level)

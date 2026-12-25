@@ -214,7 +214,7 @@ async def stats(tx: LearnerTx) -> list[Out]:
     else:
         numbers = [t.STATS_NO_ANSWERS]
     streak = nb.streak
-    if session.day_completed(nb):
+    if session.day_completed(nb) or tx.learner.course_done_day == nb.day:  # here, or in a language he left today
         streak = close_day(streak, completed=True, day=nb.day, paused=nb.paused)[0]
     numbers.append(t.DAY_CARD_STREAK.format(days=streak.current))
     of_level = [progress_of(nb, theme.id).state for theme in tx.content.tmap.at(nb.level)]

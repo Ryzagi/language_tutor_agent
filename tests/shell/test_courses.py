@@ -265,3 +265,49 @@ async def test_deleting_his_data_takes_the_shelf_too(harness):
     async with by_id_tx(harness.pool, harness.contents, who.id, T0) as tx:
         tx.delete()
     assert await fetch(harness.pool, "select lang from coach.shelved_notebook") == []
+
+
+async def answer_one(h):
+    await h.say(UID, "/today")
+    serial = (await notebook(h.pool)).today.open.serial
+    (row,) = await fetch(h.pool, "select message_id from coach.sent where serial = %s", serial)
+    await h.tap(UID, Ans(s=serial, o=9).pack(), message_id=row["message_id"])
+
+
+async def test_who_answered_before_the_change_is_not_silent_that_day(harness):
+    whole = await load_courses(harness.pool, T0, "zh")
+    nb = replace(new_notebook(Level.B1, whole.of("en").tmap, day=8), missed_days=6, absent_days=6)
+    who = await make_learner(harness.pool, whole.of("en"), nb=nb)
+    await answer_one(harness)
+    await tap(harness, course("zh-A0"))
+    stats = await tick(harness.pool, harness.contents, who.next_boundary_at)
+    assert (stats.quieted, stats.questions) == (0, 1)
+    nb = await notebook(harness.pool)
+    assert (nb.day, nb.missed_days, nb.absent_days) == (9, 0, 0)
+
+
+async def test_the_statistics_count_the_day_finished_in_the_language_left(harness):
+    await english(harness)
+    await finish_set(harness)
+    await tap(harness, course("zh-A0"))
+    assert texts_ru.DAY_CARD_STREAK.format(days=1) in sent(await harness.say(UID, "/stats"))[-1]
+
+
+async def test_a_level_button_of_the_language_left_is_old(harness):
+    await english(harness)
+    await tap(harness, course("zh-A0"))
+    assert toast(await tap(harness, Prof(k="lvl", v="A1").pack())) == texts_ru.TOAST_OLD_BUTTON
+    assert (await notebook(harness.pool)).level is Level.A0
+    calls = await tap(harness, Prof(k="lvl", v="menu").pack())
+    assert keyboard(calls)[0] == ("HSK 2", Prof(k="lvl", v="zh-A1").pack())
+    await tap(harness, Prof(k="lvl", v="zh-A1").pack())
+    assert (await notebook(harness.pool)).level is Level.A1
+
+
+async def test_the_tests_result_withdraws_a_question_of_the_course_from_zero(harness):
+    _, who = await english(harness)
+    await tap(harness, course("zh-test"))
+    harness.clock.set(who.next_boundary_at)
+    assert (await tick(harness.pool, harness.contents, who.next_boundary_at)).questions == 1
+    await answer_test(harness, True)
+    assert [r["last_error"] for r in await fetch(harness.pool, "select last_error from coach.outbox")] == ["dropped"]

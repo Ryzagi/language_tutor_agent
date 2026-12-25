@@ -85,7 +85,7 @@ async def gather(tx: LearnerTx, now: datetime) -> Week | None:
         answered=len(answers),
         right=sum(a.right for a in answers),
         streak=nb.streak.current + (1 if day_done else 0),
-        learned=tuple(_title(tx, theme_id) for theme_id in passed if _still_passed(nb, theme_id)),
+        learned=tuple(_title(tx, theme_id) for theme_id in passed if _still_passed(tx, nb, theme_id)),
         practising=_practising(tx, nb),
         mistake=await _mistake(tx, nb),
         next_title=_title(tx, upcoming[0]) if upcoming else None,
@@ -117,8 +117,12 @@ def _title(tx: LearnerTx, theme_id: str) -> str:
     return tx.content.title(theme_id, texts.lang(tx.learner.language_code))
 
 
-def _still_passed(nb: Notebook, theme_id: str) -> bool:
-    """Passed and not reopened since: a topic that is back in his plan is not called learned."""
+def _still_passed(tx: LearnerTx, nb: Notebook, theme_id: str) -> bool:
+    """Passed and not reopened since: a topic that is back in his plan is not called learned. One of a language he has
+    left since stays as he left it."""
+    info = tx.content.themes.get(theme_id)
+    if info is not None and info.lang != tx.learner.lang:
+        return True
     p = nb.progress.get(theme_id)
     return p is not None and p.state in PASSED_STATES
 

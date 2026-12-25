@@ -69,14 +69,15 @@ def new_notebook(
 
 
 def begin_day(
-    nb: Notebook, tmap: ThemeMap, rules: Rules = RULES, *, done: bool = False
+    nb: Notebook, tmap: ThemeMap, rules: Rules = RULES, *, done: bool = False, answered: bool = False
 ) -> tuple[Notebook, list[Effect]]:
     """``nb`` on the morning of the next day, with the streak change and the level offer to report, if any. The day
     that ends is closed: the streak, the missed and absent days, and yesterday's open request, kept one more day when
     it was planned. The new day is opened: old tag hits are forgotten, a new setting or the end of a fast start takes
     effect, the first theme's period ends once it is over, the active themes are filled, and the day gets its slots.
-    ``done``: he finished the ending day's set in another course, so the day is completed whatever stands here."""
-    nb, late, effects = _finish_day(nb, rules, done=done)
+    ``done``: he finished the ending day's set in another course, so the day is completed whatever stands here;
+    ``answered``: he answered something in another course, so the day is not missed."""
+    nb, late, effects = _finish_day(nb, rules, done=done, answered=answered)
     nb = _open_day(nb, tmap, late, rules)
     nb, offers = _level_offer(nb, tmap, rules)
     return nb, [*effects, *offers]
@@ -397,19 +398,20 @@ def _placed(theme_id: str, state: ThemeState, day: int) -> ThemeProgress:
 
 
 def _finish_day(
-    nb: Notebook, rules: Rules, *, done: bool = False
+    nb: Notebook, rules: Rules, *, done: bool = False, answered: bool = False
 ) -> tuple[Notebook, ExerciseRequest | None, list[Effect]]:
     """``nb`` with its day closed, the planned request still open (kept for a late answer), and the streak change. A
     day with no answer adds a missed day unless he is paused, and an absent day either way; ``absence_reset_days``
     absent days clear the level counters. A day the stock could not serve at all (every planned slot skipped, nothing
     answered) is neither missed nor absent: both counts and the level counters stay as they were. An unplanned open
-    request is dropped and its run ends unused. A day ``done`` in another course is completed and not silent."""
+    request is dropped and its run ends unused. A day ``done`` in another course is completed, and one with
+    anything ``answered`` there is not silent."""
     t = nb.today
     completed = done or day_completed(nb)
     streak, used, broken = close_day(nb.streak, completed=completed, day=nb.day, paused=nb.paused, rules=rules)
     effects: list[Effect] = [StreakChanged(streak.current, used, broken)] if streak != nb.streak else []
     nb = replace(nb, streak=streak)
-    silent = t.answered == 0 and not done
+    silent = t.answered == 0 and not done and not answered
     unserved = silent and t.skipped >= t.main_slots + t.side_slots
     if not unserved:
         absent = nb.absent_days + 1 if silent else 0

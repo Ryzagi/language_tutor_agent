@@ -53,6 +53,7 @@ FRIENDS_MIGRATION = "20261210100000_coach_friends.sql"
 POSTHOG_MIGRATION = "20261223101000_coach_posthog.sql"  # gives each learner a random id, which rewrites his row
 NEW_COLUMNS = {
     "course_done_day": 0,
+    "course_answered_day": 0,
     "name": None,
     "invite_code": None,
     "invited_by": None,

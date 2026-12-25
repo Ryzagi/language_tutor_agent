@@ -209,12 +209,12 @@ async def _next_is_free(tx: LearnerTx) -> bool:
 
 def _prompt(tx: LearnerTx, sent: SentExercise, question: str) -> str:
     assert tx.nb is not None, "only a learner with a notebook asks"
-    ex = sent.exercise
+    ex, info = sent.exercise, tx.content.themes[sent.exercise.theme_id]
     return ask_prompt(
         ex,
         sent.option_index,
-        tx.content.themes[ex.theme_id],
-        level=tx.nb.level,
+        info,
+        level=tx.nb.level if info.lang == tx.learner.lang else info.theme.level,  # of a course he has left
         explain_lang=tx.learner.explain_lang,
         question=question,
     )

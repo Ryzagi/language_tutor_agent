@@ -334,7 +334,9 @@ async def test_the_profile_and_the_plan_name_the_level_as_his_course_does(harnes
     shown = harness.last(UID)
     assert texts_ru.PROFILE_LEVEL.format(level=now) in shown.text
     levels = {text: data for data, text in zip(shown.buttons, shown.labels) if data.startswith("pf:lvl:")}
-    assert levels[other] == Prof(k="lvl", v="A0").pack()  # the button says his course's name, its data the level
+    assert (
+        levels[other] == Prof(k="lvl", v=f"{lang}-A0").pack()
+    )  # the button says his course's name, its data the level
 
 
 async def test_an_offer_and_a_change_of_level_name_it_as_his_course_does(pool, contents):

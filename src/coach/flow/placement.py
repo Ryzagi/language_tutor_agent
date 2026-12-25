@@ -31,7 +31,7 @@ from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import markup, texts
 from coach.render.callbacks import Plc, Prof
 from coach.render.exercise import option_html, option_rows, question_body, reading_open
-from coach.store import placement_runs
+from coach.store import outbox, placement_runs
 from coach.store.content import placement_pool
 from coach.store.learners import LearnerTx
 from coach.store.placement_runs import Run
@@ -267,6 +267,7 @@ async def _place(
         parts = [t.PLACEMENT_RETAKE_RESULT.format(level=named)]
     effects: list[Effect] = []
     if run.kind == COURSE and tx.nb is not None and untouched(tx.nb):  # the course from zero gives way to this one
+        await outbox.withdraw_questions(tx)
         tx.nb = start_course(level, tmap, tx.nb, marks=marks)
         tx.call(
             "start_course",

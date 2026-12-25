@@ -105,6 +105,7 @@ class Learner:  # one field per column of coach.learner, in column order
     weekly_note: bool  # he gets the weekly note; he can turn it off in his profile
     analytics_id: UUID  # random, his name in PostHog (coach.worker.posthog) and used for nothing else
     course_done_day: int  # the last learner-day whose set he finished in a language he left that same day
+    course_answered_day: int  # and the last one he answered a question in such a language
 
 
 # His row by the columns his fields name, never by a star: psycopg prepares a query on a connection after a few runs,

@@ -15,9 +15,11 @@ create table coach.shelved_notebook (
 );
 alter table coach.shelved_notebook enable row level security;
 
--- The last learner-day whose set he finished in a language he then left the same day: the day counts for his streak,
--- whatever he does in the other language. 0: none.
-alter table coach.learner add column course_done_day int not null default 0;
+-- Of a language he then left the same day, the last learner-day whose set he finished there, which counts for his streak
+-- whatever he does in the other language, and the last one he answered anything there, which is no missed day. 0: none.
+alter table coach.learner
+  add column course_done_day int not null default 0,
+  add column course_answered_day int not null default 0;
 
 revoke all on all tables in schema coach from anon, authenticated, service_role;
 revoke all on all sequences in schema coach from anon, authenticated, service_role;

@@ -60,8 +60,9 @@ async def advance(tx: LearnerTx, now: datetime) -> Catchup:
             tx.update(next_boundary_at=boundary)
         while boundary <= now:
             done = learner.course_done_day == tx.nb.day  # the day's set, in a language he left that day
-            tx.nb, effects = begin_day(tx.nb, tx.content.tmap, done=done)
-            tx.call("begin_day", **({"done": True} if done else {}))
+            answered = learner.course_answered_day == tx.nb.day
+            tx.nb, effects = begin_day(tx.nb, tx.content.tmap, done=done, answered=answered)
+            tx.call("begin_day", **{k: True for k, v in (("done", done), ("answered", answered)) if v})
             for effect in effects:
                 if isinstance(effect, StreakChanged) and (effect.broken or effect.freeze_used):
                     note = {"broken": effect.broken, "freeze_used": effect.freeze_used, "longest": tx.nb.streak.longest}

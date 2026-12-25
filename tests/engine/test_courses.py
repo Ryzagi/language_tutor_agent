@@ -50,11 +50,31 @@ def test_a_new_course_begins_on_his_day_with_what_is_his():
     assert untouched(nb) and not untouched(finish_day(nb, themes))
 
 
-def test_a_number_of_questions_still_pending_is_the_new_courses():
+def planned(nb):
+    return nb.today.main_slots + nb.today.side_slots
+
+
+@pytest.mark.parametrize("begun", [True, False])
+def test_a_number_chosen_after_the_days_first_question_waits_in_the_other_course_too(begun):
     themes = tmap()
-    current = set_questions(new_notebook(Level.B1, themes), 10)
-    today = start_course(Level.A0, themes, current).today
-    assert today.main_slots + today.side_slots == 10
+    current = days(set_questions(new_notebook(Level.B1, themes), 10), themes, 2)
+    other = days(set_questions(new_notebook(Level.A1, themes), 10), themes, 1)
+    if begun:
+        current, _ = next_request(current, themes)
+    current = set_questions(current, 1)
+    for nb in (start_course(Level.A0, themes, current), resume_course(other, themes, current)):
+        assert planned(nb) == (10 if begun else 1)
+        assert planned(begin_day(nb, themes)[0]) == 1
+
+
+def test_an_answer_of_today_ends_the_silence_in_every_course():
+    themes = tmap()
+    current = replace(days(new_notebook(Level.B1, themes), themes, 2), missed_days=6, absent_days=6)
+    assert start_course(Level.A0, themes, current).missed_days == 6
+    nb = start_course(Level.A0, themes, replace(current, today=replace(current.today, answered=1)))
+    assert (nb.missed_days, nb.absent_days) == (0, 0)
+    after, _ = begin_day(nb, themes, answered=True)
+    assert (after.missed_days, after.absent_days) == (0, 0)
 
 
 def test_a_course_left_and_taken_up_the_same_day_is_as_it_was():
