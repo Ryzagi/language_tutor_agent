@@ -36,8 +36,8 @@ with rejected as (
 )
 select rejected.text from rejected join told on told.topic_key = rejected.key
 """
-# Learners the night writes for: of English, past onboarding, not blocked, with his own topic among his interests and its text set,
-# and an answer since %(since)s; with his notebook.
+# Learners the night writes for: learning English, past onboarding, not blocked, with his own topic among his interests
+# and its text set, and an answer since %(since)s; with his notebook.
 _ELIGIBLE = """
 select l.id, l.lang, l.custom_interest, n.body
 from coach.learner l
@@ -142,10 +142,10 @@ async def forget_own_topic(tx: LearnerTx) -> None:
 
 
 async def eligible(conn: Conn, since: datetime) -> list[Eligible]:
-    """The learners the night writes for, by id: English learners only, onboarding done, not blocked, his own topic (``CUSTOM``) among his
-    interests with its text set, and an answer given at ``since`` or later; each with his active themes, read from his
-    notebook. A learner whose notebook cannot be read is left out, with a warning that names him and the error's
-    class."""
+    """The learners the night writes for, by id: learning English, onboarding done, not blocked, his own topic
+    (``CUSTOM``) among his interests with its text set, and an answer given at ``since`` or later; each with his active
+    themes, read from his notebook. A learner whose notebook cannot be read is left out, with a warning that names him
+    and the error's class."""
     rows = await (await conn.execute(_ELIGIBLE, {"custom": CUSTOM, "since": since})).fetchall()
     found = []
     for row in rows:

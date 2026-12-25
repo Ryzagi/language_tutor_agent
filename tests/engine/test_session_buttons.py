@@ -75,8 +75,8 @@ TOO_EASY = {
 @pytest.mark.parametrize("case", list(TOO_EASY))
 def test_too_easy_shows_exactly_when_its_tap_brings_the_check(case):
     nb, shown = TOO_EASY[case]
-    assert too_easy_allowed(nb) is shown
-    new, effects = too_easy(nb)
+    assert too_easy_allowed(nb, M) is shown
+    new, effects = too_easy(nb, M)
     assert bool(effects) is shown
     assert (new is nb) is not shown
 

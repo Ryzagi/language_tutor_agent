@@ -4,7 +4,7 @@ from dataclasses import replace
 
 from coach.engine.effects import Effect, LevelUpCheckOffer, MoveDownOffer
 from coach.engine.level_change import can_move_down
-from coach.engine.level_evidence import declined, offer_due
+from coach.engine.level_evidence import declined, has_level_above, offer_due
 from coach.engine.levels import above, below
 from coach.engine.notebook import (
     PASSED_STATES,
@@ -21,8 +21,8 @@ from coach.engine.themes import ThemeMap
 
 def _level_offer(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
     """``nb`` with the offer the level counters bring today, and the offer to report: a move down, or a level-up check
-    put under way; none when no offer is due, or when a move down is due and every theme of the level below is done
-    (``can_move_down``)."""
+    put under way; none when no offer is due, when a move down is due and every theme of the level below is done
+    (``can_move_down``), or when a check is due at the map's last level."""
     due = offer_due(nb, rules)
     if due == "down":
         if not can_move_down(nb, tmap):
@@ -30,7 +30,7 @@ def _level_offer(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[No
         down = below(nb.level)
         assert down is not None
         return replace(nb, move_down_offered=True), [MoveDownOffer(down)]
-    if due == "up":
+    if due == "up" and has_level_above(nb, tmap):
         up = above(nb.level)
         assert up is not None
         return replace(nb, level_up_check=LevelUpCheck()), [LevelUpCheckOffer(up)]

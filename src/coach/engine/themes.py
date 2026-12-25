@@ -48,6 +48,10 @@ class ThemeMap:
         """The themes of ``level`` in map order."""
         return self._by_level[level]
 
+    def highest(self) -> Level | None:
+        """The highest level with a theme, where the course ends; None for a map without themes."""
+        return max((level for level, themes in self._by_level.items() if themes), default=None)
+
     def owner(self, tag: str) -> str | None:
         """The id of the theme that owns ``tag``, or None for an unknown tag."""
         return self._owners.get(tag)

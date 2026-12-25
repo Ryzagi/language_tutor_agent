@@ -298,7 +298,7 @@ def test_accepting_a_move_down_into_a_finished_level_only_closes_the_offer():
 )
 def test_too_easy_brings_the_level_up_check_at_most_once_in_14_days(level, too_easy_on, offered):
     nb = learner(level=level, counters=LevelCounters(too_easy_on=too_easy_on))
-    new, effects = too_easy(nb)
+    new, effects = too_easy(nb, M)
     if offered:
         assert effects == [LevelUpCheckOffer(Level.B2)]
         assert (new.counters.too_easy_on, new.level_up_check) == (DAY, LevelUpCheck())
@@ -308,7 +308,7 @@ def test_too_easy_brings_the_level_up_check_at_most_once_in_14_days(level, too_e
 
 def test_too_easy_never_restarts_a_level_up_check_in_progress():
     nb = learner(level_up_check=LevelUpCheck(asked=2, right=1))
-    assert too_easy(nb) == (nb, [])
+    assert too_easy(nb, M) == (nb, [])
 
 
 def test_declining_the_level_up_check_quiets_the_up_counter_for_14_days():
@@ -401,7 +401,7 @@ def test_an_old_level_up_button_does_nothing_without_an_offer_or_once_the_check_
 
 def test_a_level_up_check_cut_short_by_the_day_change_can_be_taken_again():
     fm = full_map()
-    nb, _ = too_easy(learner(tmap=fm))
+    nb, _ = too_easy(learner(tmap=fm), fm)
     nb, _ = answer_level_up_offer(nb, fm, accept=True)
     for _ in range(2):
         nb, _ = record_answer(nb, fm, Answer(nb.today.open.theme_id, AnswerKind.LEVEL_UP_CHECK, R))

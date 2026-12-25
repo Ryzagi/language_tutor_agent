@@ -36,7 +36,7 @@ REPLAY: dict[str, Any] = {  # each logged call, replayed from its name and argum
     "start_test_out": lambda nb, m, a: session.start_test_out(nb, m, a["theme_id"])[0],
     "answer_level_up_offer": lambda nb, m, a: session.answer_level_up_offer(nb, m, a["accept"])[0],
     "too_hard": lambda nb, m, a: session.too_hard(nb, m)[0],
-    "too_easy": lambda nb, m, a: session.too_easy(nb)[0],
+    "too_easy": lambda nb, m, a: session.too_easy(nb, m)[0],
     "answer_move_down": lambda nb, m, a: session.answer_move_down(nb, m, a["accept"])[0],
     "after_pass": lambda nb, m, a: session.after_pass(nb, a["theme_id"], a["repeat"]),
     "set_questions": lambda nb, m, a: session.set_questions(nb, a["n"], fast_start=a["fast_start"]),

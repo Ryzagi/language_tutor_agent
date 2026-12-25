@@ -216,12 +216,12 @@ def too_hard(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[Notebo
     return replace(nb, move_down_offered=True), [MoveDownOffer(down)]
 
 
-def too_easy(nb: Notebook, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
+def too_easy(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
     """``nb`` with a level-up check offered and the tap noted, and the offer to report. ``nb`` itself and no effect
-    exactly when the button does not show (``too_easy_allowed``): at C1 and above, within ``too_easy_every_days`` of
-    the last tap, or while a level-up check is offered or under way, which is never restarted and leaves the tap
-    unused."""
-    if not too_easy_allowed(nb, rules):
+    exactly when the button does not show (``too_easy_allowed``): at C1 and above, at the map's last level, within
+    ``too_easy_every_days`` of the last tap, or while a level-up check is offered or under way, which is never restarted
+    and leaves the tap unused."""
+    if not too_easy_allowed(nb, tmap, rules):
         return nb, []
     nb = replace(nb, counters=replace(nb.counters, too_easy_on=nb.day), level_up_check=LevelUpCheck())
     up = above(nb.level)
@@ -351,17 +351,20 @@ def set_paused(nb: Notebook, paused: bool) -> Notebook:
 
 
 def can_set_level(nb: Notebook, tmap: ThemeMap, level: Level) -> bool:
-    """He may set ``level`` by hand in his profile (spec §17): it is not his own, it is at most C1, and it is not done
-    (``level_done``), since a finished level would move him on again at his next answer. A level with no themes is
-    never done."""
-    return level != nb.level and level <= Level.C1 and not level_done(replace(nb, level=level), tmap)
+    """He may set ``level`` by hand in his profile (spec §17): it is not his own, it is at most C1 and not above
+    the last level of the map, and it is not done (``level_done``), since a finished level would move him on again at
+    his next answer. A level with no themes is never done."""
+    highest = tmap.highest()
+    if highest is None or level > min(highest, Level.C1):
+        return False
+    return level != nb.level and not level_done(replace(nb, level=level), tmap)
 
 
 def set_level(nb: Notebook, tmap: ThemeMap, level: Level, rules: Rules = RULES) -> tuple[Notebook, list[Effect]]:
     """``nb`` at the ``level`` he set by hand in his profile (spec §17), with the one change to report. He moves there
     a level at a time, each move the usual level change (``change_level``), so no level between is skipped; then the
     active themes are filled and any move-down offer is closed. Raises ValueError above C1; ``nb`` itself and no
-    effect at any other level he may not set (``can_set_level``): his own level or a finished one."""
+    effect at any other level he may not set (``can_set_level``): his own, a finished one or one above the map."""
     if level > Level.C1:
         raise ValueError(f"a level set by hand goes up to C1, not {level.label}")
     if not can_set_level(nb, tmap, level):

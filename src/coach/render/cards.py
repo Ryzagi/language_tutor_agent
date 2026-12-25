@@ -141,7 +141,7 @@ def day_card(tx: LearnerTx, *, words_due: int = 0) -> Screen:
     level: list[Button] = []
     if too_hard_allowed(nb, tx.content.tmap):
         level.append(Button(t.BUTTON_TOO_HARD, Hard().pack()))
-    if too_easy_allowed(nb):
+    if too_easy_allowed(nb, tx.content.tmap):
         level.append(Button(t.BUTTON_TOO_EASY, Easy().pack()))
     rows: tuple[tuple[Button, ...], ...] = ((more,), tuple(level)) if level else ((more,),)
     if words_due:

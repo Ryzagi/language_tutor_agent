@@ -19,7 +19,7 @@ from coach.engine.effects import (
 )
 from coach.engine.extras import extras_due, open_extras, take_extra
 from coach.engine.level_change import change_level, level_done
-from coach.engine.level_evidence import add_evidence, check_step, evidence_for
+from coach.engine.level_evidence import add_evidence, check_step, evidence_for, has_level_above
 from coach.engine.levels import above
 from coach.engine.notebook import (
     Answer,
@@ -323,10 +323,10 @@ def _note_mistake(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules) ->
 
 
 def _move_up_when_done(nb: Notebook, tmap: ThemeMap, rules: Rules) -> tuple[Notebook, list[Effect]]:
-    """``nb`` moved up a level, with the change to report, when every theme of his level is done and a level is above
-    it; the active themes are then filled."""
+    """``nb`` moved up a level, with the change to report, when every theme of his level is done and the map goes on
+    above it (``has_level_above``); the active themes are then filled."""
     up = above(nb.level)
-    if up is None or not level_done(nb, tmap):
+    if up is None or not has_level_above(nb, tmap) or not level_done(nb, tmap):
         return nb, []
     nb, effects = change_level(nb, tmap, up, rules)
     return fill_active(nb, tmap, rules), effects

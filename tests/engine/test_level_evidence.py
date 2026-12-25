@@ -27,7 +27,7 @@ from coach.engine.notebook import (
     ThemeState,
 )
 from coach.engine.session import begin_day, set_questions
-from tests.fixtures.maps import tiny_map
+from tests.fixtures.maps import full_map, tiny_map
 from tests.fixtures.notebooks import plain_notebook
 
 S = ThemeState
@@ -167,11 +167,11 @@ def test_too_hard_on_any_day_above_a0():
 
 
 def test_too_easy_once_in_14_days_and_not_from_c1():
-    assert too_easy_allowed(_nb(day=1))
-    assert not too_easy_allowed(_nb(day=18, too_easy_on=5))
-    assert too_easy_allowed(_nb(day=19, too_easy_on=5))
-    assert not too_easy_allowed(_nb(level=Level.C1))
-    assert not too_easy_allowed(_nb(level=Level.C2))
+    assert too_easy_allowed(_nb(day=1), tiny_map())
+    assert not too_easy_allowed(_nb(day=18, too_easy_on=5), tiny_map())
+    assert too_easy_allowed(_nb(day=19, too_easy_on=5), tiny_map())
+    assert not too_easy_allowed(_nb(level=Level.C1), full_map())
+    assert not too_easy_allowed(_nb(level=Level.C2), full_map())
 
 
 @pytest.mark.parametrize(

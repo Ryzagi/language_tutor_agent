@@ -59,7 +59,7 @@ async def too_hard(tx: LearnerTx, now: datetime) -> list[Out]:
 async def too_easy(tx: LearnerTx, now: datetime) -> list[Out]:
     """Too easy: a level-up check offered."""
     before = _nb(tx)
-    new, effects = session.too_easy(before)
+    new, effects = session.too_easy(before, tx.content.tmap)
     if new is before:
         return [Toast(_texts(tx).TOAST_OLD_BUTTON)]
     tx.nb = new

@@ -107,6 +107,12 @@ def cleared(c: LevelCounters) -> LevelCounters:
     return replace(c, down=0, up=0)
 
 
+def has_level_above(nb: Notebook, tmap: ThemeMap) -> bool:
+    """The map goes on above his level: nothing moves him past the last level it has themes of."""
+    highest = tmap.highest()
+    return highest is not None and nb.level < highest
+
+
 def too_hard_allowed(nb: Notebook, tmap: ThemeMap) -> bool:
     """The "Too hard" button shows on any day, quiet period or not; not at A0, not when every theme of the level below
     is done (``can_move_down``) and not while a move-down offer stands, so its tap always brings the offer."""
@@ -116,12 +122,14 @@ def too_hard_allowed(nb: Notebook, tmap: ThemeMap) -> bool:
     return can_move_down(nb, tmap) and not nb.move_down_offered
 
 
-def too_easy_allowed(nb: Notebook, rules: Rules = RULES) -> bool:
-    """The "Too easy" button shows below C1, at most once in ``too_easy_every_days``, and not while a level-up check is
-    offered or under way, so its tap always brings the check."""
+def too_easy_allowed(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> bool:
+    """The "Too easy" button shows below C1 and below the last level of the map (``has_level_above``), at most once in
+    ``too_easy_every_days``, and not while a level-up check is offered or under way, so its tap always brings the
+    check."""
     last = nb.counters.too_easy_on
     return (
         nb.level < Level.C1
+        and has_level_above(nb, tmap)
         and (last is None or nb.day - last >= rules.too_easy_every_days)
         and nb.level_up_check is None
     )
