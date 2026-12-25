@@ -53,7 +53,10 @@ STOCK_NAME = re.compile(
     r"stock\d+_.*\.json"
 )  # a stock file: its series ("stock2"), "_", any name, as stock2_a0_a1.json
 STOCK_FILES = [path for path in FILES if STOCK_NAME.fullmatch(path.name)]  # they sort after the starter files
-WRITER_FILES = [path for path in FILES if path not in STARTER_FILES + STOCK_FILES]  # one a writer, named by its levels
+TRAVEL_FILES = [path for path in FILES if path.name.startswith("travel_")]  # they sort after the stock files
+WRITER_FILES = [  # one a writer, named by its levels
+    path for path in FILES if path not in STARTER_FILES + STOCK_FILES + TRAVEL_FILES
+]
 THEMES, FAMILIES = demo_themes()
 EXERCISES = demo_exercises(THEMES)
 PLACEMENT = demo_placement(THEMES)
@@ -369,6 +372,42 @@ def first_stock_faults(
     return found + repeats(before, series)
 
 
+TRAVEL_PER_THEME = 2  # a theme's exercises in the travel files
+
+
+def travel_faults(theme_id: str, before: Sequence[Exercise], travel: Sequence[Exercise]) -> list[tuple[str, str]]:
+    """The rules the theme's exercises of the travel files, ``travel``, break, each as (rule, where); empty when they
+    keep them all. ``before`` holds the theme's exercises numbered before them.
+
+    There are TRAVEL_PER_THEME of them ("count"), in the interest travel, with no contrast ("setting"), each of another
+    kind when the theme's type is written in several ("kinds"), and of a kind the theme's earlier exercises used
+    ("kind"); 3 options at A0 to A2, 3 or 4 above ("options"); each wrong option on a tag of the notes' mistakes
+    ("tags"), in a gap all of one slot ("slot"); the right option at another place in each ("right-place"); nothing
+    written twice ("repeat")."""
+    theme = PACK[theme_id]
+    slot_of = {m.tag: m.slot for m in theme.notes.mistakes}
+    found = []
+    if len(travel) != TRAVEL_PER_THEME:
+        found.append(("count", str(len(travel))))
+    for e in travel:
+        wrong = [o.tag for o in e.options if not o.right]
+        if e.interest != "travel" or e.contrast:
+            found.append(("setting", e.key))
+        if e.kind not in {b.kind for b in before}:
+            found.append(("kind", f"{e.key}: {e.kind}"))
+        if len(e.options) not in ((3,) if theme.level <= Level.A2 else (3, 4)):
+            found.append(("options", e.key))
+        if not set(wrong) <= set(slot_of):
+            found.append(("tags", f"{e.key}: {wrong}"))
+        elif e.kind in GAP_KINDS and len({slot_of[tag] for tag in wrong if tag is not None}) > 1:
+            found.append(("slot", f"{e.key}: {wrong}"))
+    if len({e.kind for e in travel}) < min(len(travel), len(KINDS_FOR[theme.notes.type])):
+        found.append(("kinds", theme_id))
+    if len({right_at(e.options) for e in travel}) < len(travel):
+        found.append(("right-place", theme_id))
+    return found + repeats(before, travel)
+
+
 def free_faults(theme_id: str, exercises: Sequence[Exercise], first: int) -> list[tuple[str, list[str]]]:
     """The free checks of the bot's own writer (``free_checks.faults``) on the theme's ``exercises`` from the ``first``
     on, as (key, codes) for each that breaks one: each exercise as the draft of the order it answers (``written``),
@@ -393,7 +432,9 @@ def free_faults(theme_id: str, exercises: Sequence[Exercise], first: int) -> lis
 
 def test_the_files_have_the_writers_shape():
     assert len(WRITER_FILES) == 7  # one per writer
-    assert FILES == WRITER_FILES + STARTER_FILES + STOCK_FILES  # in this order, so no file renumbers an earlier one
+    assert (
+        FILES == WRITER_FILES + STARTER_FILES + STOCK_FILES + TRAVEL_FILES
+    )  # in this order, so no file renumbers an earlier one
     themes_of = []
     for path in FILES:
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -528,7 +569,25 @@ def test_the_first_stock_of_each_new_theme_keeps_the_rules_of_its_series():
             if faults_found:
                 found[theme_id, first] = faults_found
         in_stock = sum(len(SERIES[series][theme_id]) for series in holding)
-        assert len(BY_THEME.get(theme_id, [])) == in_stock, theme_id  # every exercise of it is a stock one
+        others = sum(e.interest == "travel" for e in BY_THEME.get(theme_id, []))  # the travel files', after the stock
+        assert len(BY_THEME.get(theme_id, [])) == in_stock + others, theme_id
+    assert found == {}
+
+
+@pytest.mark.skipif(not TRAVEL_FILES, reason="no travel file is in the pack yet")
+def test_the_travel_files_hold_two_exercises_of_every_theme():
+    """The travel files, the pack's last family, hold every theme of the course, each in one file, and no placement."""
+    files_of: Counter[str] = Counter()
+    for path in TRAVEL_FILES:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        assert data["placement"] == [], path.name
+        files_of.update({item["theme"] for item in data["exercises"]})
+    assert files_of == dict.fromkeys(PACK, 1)
+    found = {}
+    for theme_id in PACK:
+        first = len(BY_THEME[theme_id]) - TRAVEL_PER_THEME
+        if broken := travel_faults(theme_id, BY_THEME[theme_id][:first], BY_THEME[theme_id][first:]):
+            found[theme_id] = broken
     assert found == {}
 
 
