@@ -1,0 +1,1721 @@
+{
+ "exercises": [
+  {
+   "theme": "es-a1-double-negation",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Siempre uso la tarjeta y ___ en efectivo.",
+   "full": "Siempre uso la tarjeta y nunca pago en efectivo.",
+   "options": [
+    {
+     "text": "nunca pago",
+     "right": true,
+     "tag": null,
+     "ru": "Nunca стоит перед глаголом, и no уже не нужно.",
+     "en": "Nunca stands before the verb, so no is not needed."
+    },
+    {
+     "text": "nunca no pago",
+     "right": false,
+     "tag": "es-no-after-nunca",
+     "ru": "В «никогда не плачу» есть «не», а после nunca перед глаголом no лишнее: nunca pago.",
+     "en": "Nunca already stands before the verb, so the no after it is extra: nunca pago."
+    },
+    {
+     "text": "no nunca pago",
+     "right": false,
+     "tag": "es-no-before-nunca",
+     "ru": "Перед nunca здесь no не ставят: nunca pago.",
+     "en": "Here you do not put no before nunca: nunca pago."
+    }
+   ],
+   "translation_ru": "Я всегда пользуюсь картой и никогда не плачу наличными.",
+   "gloss": "en efectivo — наличными"
+  },
+  {
+   "theme": "es-a1-double-negation",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Мы на ресепшене, но здесь никого нет»?",
+   "full": "Estamos en la recepción, pero aquí no hay nadie.",
+   "options": [
+    {
+     "text": "Estamos en la recepción, pero aquí hay nadie.",
+     "right": false,
+     "tag": "es-no-dropped-before-nadie",
+     "ru": "Nadie стоит после hay, а no перед hay пропущено: no hay nadie.",
+     "en": "Nadie is after hay, but the no before hay is missing: no hay nadie."
+    },
+    {
+     "text": "Estamos en la recepción, pero aquí no hay nadie.",
+     "right": true,
+     "tag": null,
+     "ru": "Nadie стоит после глагола, поэтому перед hay есть no.",
+     "en": "Nadie comes after the verb, so there is a no before hay."
+    },
+    {
+     "text": "Estamos en la recepción, pero nadie no hay aquí.",
+     "right": false,
+     "tag": "es-no-after-nunca",
+     "ru": "Это порядок слов «никого нет». По-испански: no hay nadie.",
+     "en": "This copies the Russian word order. In Spanish it is no hay nadie."
+    }
+   ],
+   "translation_ru": "Мы на ресепшене, но здесь никого нет.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a1-personal-a",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Miro el mapa, pero no veo ___ hotel.",
+   "full": "Miro el mapa, pero no veo el hotel.",
+   "options": [
+    {
+     "text": "al",
+     "right": false,
+     "tag": "es-a-before-thing",
+     "ru": "Al — это a + el, а перед вещью после ver a не нужно: el hotel.",
+     "en": "Al is a + el, but a thing after ver takes no a: el hotel."
+    },
+    {
+     "text": "la",
+     "right": false,
+     "tag": "es-la-for-el",
+     "ru": "Hotel мужского рода: el hotel.",
+     "en": "Hotel is masculine: el hotel."
+    },
+    {
+     "text": "el",
+     "right": true,
+     "tag": null,
+     "ru": "Отель — это вещь, а не человек: no veo el hotel, без a.",
+     "en": "A hotel is a thing, not a person: no veo el hotel, with no a."
+    }
+   ],
+   "translation_ru": "Я смотрю на карту, но не вижу отель.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a1-personal-a",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Я вижу наш чемодан, но не вижу Анну»?",
+   "full": "Veo nuestra maleta, pero no veo a Anna.",
+   "options": [
+    {
+     "text": "Veo nuestra maleta, pero no veo a Anna.",
+     "right": true,
+     "tag": null,
+     "ru": "Перед чемоданом a нет, а перед Анной есть.",
+     "en": "There is no a before the suitcase, but there is one before Anna."
+    },
+    {
+     "text": "Veo nuestra maleta, pero no veo Anna.",
+     "right": false,
+     "tag": "es-personal-a-omitted",
+     "ru": "Анна — человек, и перед её именем нужно a: no veo a Anna.",
+     "en": "Anna is a person, so her name needs a: no veo a Anna."
+    },
+    {
+     "text": "Veo a nuestra maleta, pero no veo a Anna.",
+     "right": false,
+     "tag": "es-a-before-thing",
+     "ru": "Чемодан — вещь, a перед ним лишнее: veo nuestra maleta.",
+     "en": "A suitcase is a thing, so the a before it is extra: veo nuestra maleta."
+    }
+   ],
+   "translation_ru": "Я вижу наш чемодан, но не вижу Анну.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a1-saber-or-conocer",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "El museo está lejos y yo no ___ cuántas paradas hay.",
+   "full": "El museo está lejos y yo no sé cuántas paradas hay.",
+   "options": [
+    {
+     "text": "conozco",
+     "right": false,
+     "tag": "es-conocer-for-fact",
+     "ru": "Conozco — о знакомстве, а здесь факт, «сколько»: no sé cuántas.",
+     "en": "Conozco is about being familiar, but how many is a fact: no sé cuántas."
+    },
+    {
+     "text": "sé",
+     "right": true,
+     "tag": null,
+     "ru": "Сколько остановок — это факт, поэтому saber: no sé.",
+     "en": "How many stops there are is a fact, so you need saber: no sé."
+    },
+    {
+     "text": "sabo",
+     "right": false,
+     "tag": "es-regular-yo",
+     "ru": "Saber здесь верно, но форма «я» особая: sé.",
+     "en": "Saber is the right verb, but its yo form is special: sé."
+    }
+   ],
+   "translation_ru": "Музей далеко, и я не знаю, сколько там остановок.",
+   "gloss": "parada — остановка"
+  },
+  {
+   "theme": "es-a1-saber-or-conocer",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Я знаю твою соседку. Её зовут Инес»?",
+   "full": "Conozco a tu vecina. Se llama Inés.",
+   "options": [
+    {
+     "text": "Sé a tu vecina. Se llama Inés.",
+     "right": false,
+     "tag": "es-saber-for-person",
+     "ru": "Sé — о фактах и умениях. С соседкой знакомы: conozco a tu vecina.",
+     "en": "Sé is for facts and skills. You know a neighbour with conozco: conozco a tu vecina."
+    },
+    {
+     "text": "Conozco tu vecina. Se llama Inés.",
+     "right": false,
+     "tag": "es-personal-a-omitted",
+     "ru": "Глагол верный, но перед человеком пропущено a: conozco a tu vecina.",
+     "en": "The verb is right, but the a before a person is missing: conozco a tu vecina."
+    },
+    {
+     "text": "Conozco a tu vecina. Se llama Inés.",
+     "right": true,
+     "tag": null,
+     "ru": "Речь о знакомстве с человеком: conozco и a перед ним.",
+     "en": "It is about knowing a person: conozco, with a before her."
+    }
+   ],
+   "translation_ru": "Я знаю твою соседку. Её зовут Инес.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a1-tener-que",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "El avión sale a las seis. Mi amiga y yo ___ estar en el aeropuerto a las cuatro.",
+   "full": "El avión sale a las seis. Mi amiga y yo tenemos que estar en el aeropuerto a las cuatro.",
+   "options": [
+    {
+     "text": "tiene que",
+     "right": false,
+     "tag": "es-tiene-for-all",
+     "ru": "Tiene говорят об одном человеке, а нас двое: tenemos que.",
+     "en": "Tiene is for one person, but there are two of us: tenemos que."
+    },
+    {
+     "text": "tenemos que",
+     "right": true,
+     "tag": null,
+     "ru": "Mi amiga y yo — это «мы»: tenemos que и начальная форма.",
+     "en": "Mi amiga y yo means we: tenemos que and the basic form of the verb."
+    },
+    {
+     "text": "hay que",
+     "right": false,
+     "tag": "es-hay-que-with-person",
+     "ru": "Hay que говорят, когда не названо, кому надо. Здесь названы мы: tenemos que.",
+     "en": "Hay que is used when no person is named. Here it is the two of us: tenemos que."
+    }
+   ],
+   "translation_ru": "Самолёт вылетает в шесть. Нам с подругой надо быть в аэропорту в четыре.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a1-tener-que",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Мне нужно открыть счёт в банке»?",
+   "full": "Necesito abrir una cuenta en el banco.",
+   "options": [
+    {
+     "text": "Necesito abrir una cuenta en el banco.",
+     "right": true,
+     "tag": null,
+     "ru": "После necesito сразу идёт начальная форма: abrir.",
+     "en": "After necesito the basic form comes at once: abrir."
+    },
+    {
+     "text": "Necesito que abrir una cuenta en el banco.",
+     "right": false,
+     "tag": "es-necesito-que-infinitive",
+     "ru": "Que стоит в tengo que, а между necesito и abrir оно лишнее.",
+     "en": "Que belongs to tengo que. Between necesito and abrir it is extra."
+    },
+    {
+     "text": "Necesito abro una cuenta en el banco.",
+     "right": false,
+     "tag": "es-second-verb-conjugated",
+     "ru": "Форму «я» уже показывает necesito, второй глагол в начальной форме: abrir.",
+     "en": "Necesito already shows the person, so the second verb is in its basic form: abrir."
+    }
+   ],
+   "translation_ru": "Мне нужно открыть счёт в банке.",
+   "gloss": "cuenta — счёт"
+  },
+  {
+   "theme": "es-a1-ir-a",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Mañana mi novia y yo ___ un piso en el centro.",
+   "full": "Mañana mi novia y yo vamos a ver un piso en el centro.",
+   "options": [
+    {
+     "text": "vamos a ver",
+     "right": true,
+     "tag": null,
+     "ru": "План на завтра: vamos + a + начальная форма ver.",
+     "en": "It is a plan for tomorrow: vamos + a + the basic form ver."
+    },
+    {
+     "text": "vamos a vemos",
+     "right": false,
+     "tag": "es-second-verb-conjugated",
+     "ru": "«Мы» уже есть в vamos, а после a нужна начальная форма: ver.",
+     "en": "Vamos already says we. After a you need the basic form: ver."
+    },
+    {
+     "text": "vamos ver",
+     "right": false,
+     "tag": "es-ir-without-a",
+     "ru": "Между vamos и ver пропущено a: vamos a ver.",
+     "en": "The word a is missing between vamos and ver: vamos a ver."
+    }
+   ],
+   "translation_ru": "Завтра мы с моей девушкой будем смотреть квартиру в центре.",
+   "gloss": "piso — квартира"
+  },
+  {
+   "theme": "es-a1-ir-a",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¿Viene tu madre con nosotros al museo?",
+   "full": "No, mi madre va a descansar en el hotel.",
+   "options": [
+    {
+     "text": "No, mi madre es descansar en el hotel.",
+     "right": false,
+     "tag": "es-ser-for-future",
+     "ru": "«Будет отдыхать» — это не es, а ir: va a descansar.",
+     "en": "For a plan you do not use es but ir: va a descansar."
+    },
+    {
+     "text": "No, mi madre van a descansar en el hotel.",
+     "right": false,
+     "tag": "es-verb-wrong-person",
+     "ru": "Van говорят о нескольких людях, а мама одна: va a descansar.",
+     "en": "Van is for several people, but this is one mother: va a descansar."
+    },
+    {
+     "text": "No, mi madre va a descansar en el hotel.",
+     "right": true,
+     "tag": null,
+     "ru": "Мама — «она», поэтому va a descansar.",
+     "en": "A mother is she, so va a descansar."
+    }
+   ],
+   "translation_ru": "— Твоя мама идёт с нами в музей? — Нет, моя мама будет отдыхать в отеле.",
+   "gloss": "descansar — отдыхать"
+  },
+  {
+   "theme": "es-a1-porque",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Hoy es mi último día en Cádiz, ___ voy a comprar regalos.",
+   "full": "Hoy es mi último día en Cádiz, por eso voy a comprar regalos.",
+   "options": [
+    {
+     "text": "porque",
+     "right": false,
+     "tag": "es-porque-for-por-eso",
+     "ru": "После porque идёт причина, а покупка подарков — это результат: por eso.",
+     "en": "Porque gives a reason, but buying presents is the result: por eso."
+    },
+    {
+     "text": "por qué",
+     "right": false,
+     "tag": "es-por-que-in-answer",
+     "ru": "Por qué спрашивает «почему», а здесь не спрашивают: por eso.",
+     "en": "Por qué asks why, and nobody is asking here: por eso."
+    },
+    {
+     "text": "por eso",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала причина (последний день), потом результат: por eso.",
+     "en": "First the reason, the last day, and then the result: por eso."
+    }
+   ],
+   "translation_ru": "Сегодня мой последний день в Кадисе, поэтому я собираюсь купить подарки.",
+   "gloss": "último — последний"
+  },
+  {
+   "theme": "es-a1-porque",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¿Por qué no comes tortilla?",
+   "full": "Porque soy alérgica al huevo.",
+   "options": [
+    {
+     "text": "Por qué soy alérgica al huevo.",
+     "right": false,
+     "tag": "es-por-que-in-answer",
+     "ru": "Por qué — это вопрос «почему». В ответе нужно porque.",
+     "en": "Por qué is the question why. The answer needs porque."
+    },
+    {
+     "text": "Porque soy alérgica al huevo.",
+     "right": true,
+     "tag": null,
+     "ru": "На ¿por qué? отвечают porque, одним словом, и называют причину.",
+     "en": "You answer ¿por qué? with porque, one word, and give the reason."
+    },
+    {
+     "text": "Por eso que soy alérgica al huevo.",
+     "right": false,
+     "tag": "es-por-eso-que",
+     "ru": "«Потому что» здесь собрано по частям, а нужно одно слово: porque.",
+     "en": "Because is put together from parts here, but it is one word: porque."
+    }
+   ],
+   "translation_ru": "— Почему ты не ешь омлет? — Потому что у меня аллергия на яйца.",
+   "gloss": "huevo — яйцо"
+  },
+  {
+   "theme": "es-a1-jugar-tocar-hacer",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "El viaje en tren es largo y mis hijos juegan ___ cartas.",
+   "full": "El viaje en tren es largo y mis hijos juegan a las cartas.",
+   "options": [
+    {
+     "text": "a las",
+     "right": true,
+     "tag": null,
+     "ru": "Cartas — слово женского рода, их несколько: juegan a las cartas.",
+     "en": "Cartas is feminine and plural: juegan a las cartas."
+    },
+    {
+     "text": "al",
+     "right": false,
+     "tag": "es-al-before-feminine-game",
+     "ru": "Al — перед игрой мужского рода (al tenis), а cartas женского: a las cartas.",
+     "en": "Al goes with a masculine game (al tenis), but cartas is feminine: a las cartas."
+    },
+    {
+     "text": "en las",
+     "right": false,
+     "tag": "es-en-with-game",
+     "ru": "По-русски «в карты», а по-испански перед игрой a: juegan a las cartas.",
+     "en": "Russian says in, but Spanish puts a before the game: juegan a las cartas."
+    }
+   ],
+   "translation_ru": "Поездка на поезде долгая, и мои дети играют в карты.",
+   "gloss": "cartas — карты"
+  },
+  {
+   "theme": "es-a1-jugar-tocar-hacer",
+   "kind": "pick_word",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Es de noche y hay música en la plaza: una chica ___ el violín.",
+   "full": "Es de noche y hay música en la plaza: una chica toca el violín.",
+   "options": [
+    {
+     "text": "juega",
+     "right": false,
+     "tag": "es-jugar-instrument",
+     "ru": "Jugar — об играх, а об инструменте говорят tocar: toca el violín.",
+     "en": "Jugar is for games. For an instrument it is tocar: toca el violín."
+    },
+    {
+     "text": "toca",
+     "right": true,
+     "tag": null,
+     "ru": "Скрипка — инструмент, поэтому tocar, и без предлога: toca el violín.",
+     "en": "A violin is an instrument, so you need tocar: toca el violín."
+    },
+    {
+     "text": "toca en",
+     "right": false,
+     "tag": "es-en-with-instrument",
+     "ru": "Глагол верный, но «на» перед инструментом не переводят: toca el violín.",
+     "en": "The verb is right, but no en is needed before the instrument: toca el violín."
+    }
+   ],
+   "translation_ru": "Ночь, на площади музыка: девушка играет на скрипке.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a1-prep-pronouns",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Muchas gracias. La sopa es para mi hija y la ensalada es para ___.",
+   "full": "Muchas gracias. La sopa es para mi hija y la ensalada es para mí.",
+   "options": [
+    {
+     "text": "yo",
+     "right": false,
+     "tag": "es-para-tu",
+     "ru": "Yo после para меняется: para mí.",
+     "en": "Yo changes after para: para mí."
+    },
+    {
+     "text": "me",
+     "right": false,
+     "tag": "es-para-te",
+     "ru": "Me стоит при глаголе (me gusta), а после para нужно mí.",
+     "en": "Me goes with a verb (me gusta), but after para you need mí."
+    },
+    {
+     "text": "mí",
+     "right": true,
+     "tag": null,
+     "ru": "После para вместо yo говорят mí: para mí.",
+     "en": "After para you say mí in place of yo: para mí."
+    }
+   ],
+   "translation_ru": "Большое спасибо. Суп для моей дочери, а салат для меня.",
+   "gloss": "ensalada — салат"
+  },
+  {
+   "theme": "es-a1-prep-pronouns",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Можно мне поехать с тобой на такси?»",
+   "full": "¿Puedo ir en taxi contigo?",
+   "options": [
+    {
+     "text": "¿Puedo ir en taxi contigo?",
+     "right": true,
+     "tag": null,
+     "ru": "«С тобой» — одно слово: contigo.",
+     "en": "With you is one word: contigo."
+    },
+    {
+     "text": "¿Puedo ir en taxi con ti?",
+     "right": false,
+     "tag": "es-con-mi",
+     "ru": "Ti стоит после para, de, sin, а с con получается одно слово: contigo.",
+     "en": "Ti goes after para, de, sin, but with con it is one word: contigo."
+    },
+    {
+     "text": "¿Puedo ir en taxi con tú?",
+     "right": false,
+     "tag": "es-para-tu",
+     "ru": "Tú после con не остаётся: contigo.",
+     "en": "Tú does not stay as it is after con: contigo."
+    }
+   ],
+   "translation_ru": "Можно мне поехать с тобой на такси?",
+   "gloss": null
+  },
+  {
+   "theme": "es-a1-object-pronouns",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Necesito dos billetes para Toledo. ¿___ compro aquí o en el tren?",
+   "full": "Necesito dos billetes para Toledo. ¿Los compro aquí o en el tren?",
+   "options": [
+    {
+     "text": "Las",
+     "right": false,
+     "tag": "es-las-for-los",
+     "ru": "Las — о словах женского рода, а billetes мужского: los.",
+     "en": "Las is for feminine words, but billetes is masculine: los."
+    },
+    {
+     "text": "Los",
+     "right": true,
+     "tag": null,
+     "ru": "Los billetes: мужской род, билетов два. Поэтому los.",
+     "en": "Los billetes is masculine and there are two tickets, so los."
+    },
+    {
+     "text": "Lo",
+     "right": false,
+     "tag": "es-lo-for-los",
+     "ru": "Lo говорят об одной вещи, а билетов два: los.",
+     "en": "Lo is for one thing, but there are two tickets: los."
+    }
+   ],
+   "translation_ru": "Мне нужны два билета до Толедо. Мне их купить здесь или в поезде?",
+   "gloss": null
+  },
+  {
+   "theme": "es-a1-object-pronouns",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¿Quiere usted la maleta azul?",
+   "full": "Sí, me gusta mucho. La compro.",
+   "options": [
+    {
+     "text": "Sí, me gusta mucho. Lo compro.",
+     "right": false,
+     "tag": "es-lo-by-russian-gender",
+     "ru": "«Чемодан» мужского рода, а la maleta женского: la compro.",
+     "en": "The Russian word is masculine, but la maleta is feminine: la compro."
+    },
+    {
+     "text": "Sí, me gusta mucho. Compro ella.",
+     "right": false,
+     "tag": "es-subject-for-object",
+     "ru": "Ella — это «она», а «её» здесь la, перед глаголом: la compro.",
+     "en": "Ella means she. For the thing you buy, use la before the verb: la compro."
+    },
+    {
+     "text": "Sí, me gusta mucho. La compro.",
+     "right": true,
+     "tag": null,
+     "ru": "Maleta женского рода, поэтому la, и стоит оно перед глаголом.",
+     "en": "Maleta is feminine, so la, and it goes before the verb."
+    }
+   ],
+   "translation_ru": "— Хотите синий чемодан? — Да, он мне очень нравится. Я его беру.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a1-estar-gerund",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Perdone, ¿puede esperar? Mis padres ___ buscando los pasaportes.",
+   "full": "Perdone, ¿puede esperar? Mis padres están buscando los pasaportes.",
+   "options": [
+    {
+     "text": "son",
+     "right": false,
+     "tag": "es-ser-with-gerund",
+     "ru": "О том, что происходит сейчас, говорят с estar: están buscando.",
+     "en": "For what is going on now you need estar: están buscando."
+    },
+    {
+     "text": "están",
+     "right": true,
+     "tag": null,
+     "ru": "Родителей двое, и ищут они прямо сейчас: están buscando.",
+     "en": "There are two parents and they are looking right now: están buscando."
+    },
+    {
+     "text": "está",
+     "right": false,
+     "tag": "es-esta-for-all",
+     "ru": "Está — об одном человеке, а родителей двое: están.",
+     "en": "Está is for one person, but there are two parents: están."
+    }
+   ],
+   "translation_ru": "Извините, вы можете подождать? Мои родители ищут паспорта.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a1-estar-gerund",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¿Tu hija no viene a la playa?",
+   "full": "Ahora no. Está escribiendo una postal a su abuela.",
+   "options": [
+    {
+     "text": "Ahora no. Está escribiendo una postal a su abuela.",
+     "right": true,
+     "tag": null,
+     "ru": "Escribir — глагол на -ir, поэтому escribiendo.",
+     "en": "Escribir ends in -ir, so it gives escribiendo."
+    },
+    {
+     "text": "Ahora no. Está escribando una postal a su abuela.",
+     "right": false,
+     "tag": "es-ando-for-iendo",
+     "ru": "-ando берут глаголы на -ar, а от escribir нужно escribiendo.",
+     "en": "Verbs in -ar take -ando, but escribir gives escribiendo."
+    },
+    {
+     "text": "Ahora no. Está escribir una postal a su abuela.",
+     "right": false,
+     "tag": "es-infinitive-after-estar",
+     "ru": "После está начальная форма не подходит: está escribiendo.",
+     "en": "The basic form does not fit after está: está escribiendo."
+    }
+   ],
+   "translation_ru": "— Твоя дочь не идёт на пляж? — Сейчас нет. Она пишет открытку своей бабушке.",
+   "gloss": "postal — открытка"
+  },
+  {
+   "theme": "es-a1-imperative",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Tú hablas español, Luis, y yo no entiendo el menú. ___, por favor.",
+   "full": "Tú hablas español, Luis, y yo no entiendo el menú. Ayúdame, por favor.",
+   "options": [
+    {
+     "text": "Ayúdame",
+     "right": true,
+     "tag": null,
+     "ru": "Me пишут слитно, в конце просьбы: ayúdame.",
+     "en": "Me is written at the end as one word with the verb: ayúdame."
+    },
+    {
+     "text": "Ayuda me",
+     "right": false,
+     "tag": "es-pronoun-after-verb",
+     "ru": "Место верное, но me пишут слитно: ayúdame.",
+     "en": "The place is right, but me is joined to the verb: ayúdame."
+    },
+    {
+     "text": "Ayúdami",
+     "right": false,
+     "tag": "es-mi-llamo",
+     "ru": "Mi значит «мой», а «мне» здесь me: ayúdame.",
+     "en": "Mi means my. Here you need me: ayúdame."
+    }
+   ],
+   "translation_ru": "Ты говоришь по-испански, Луис, а я не понимаю меню. Помоги мне, пожалуйста.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a1-imperative",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Иди сюда, Анна, и скажи мне свой размер, пожалуйста»?",
+   "full": "Ven aquí, Anna, y dime tu talla, por favor.",
+   "options": [
+    {
+     "text": "Venir aquí, Anna, y dime tu talla, por favor.",
+     "right": false,
+     "tag": "es-infinitive-as-command",
+     "ru": "Venir — начальная форма, а подруге говорят ven.",
+     "en": "Venir is the basic form. To a friend you say ven."
+    },
+    {
+     "text": "Ven aquí, Anna, y di me tu talla, por favor.",
+     "right": false,
+     "tag": "es-pronoun-after-verb",
+     "ru": "Ven верно, а di и me пишут вместе: dime.",
+     "en": "Ven is right, but di and me are written together: dime."
+    },
+    {
+     "text": "Ven aquí, Anna, y dime tu talla, por favor.",
+     "right": true,
+     "tag": null,
+     "ru": "Обе просьбы к подруге верны: короткое ven и слитное dime.",
+     "en": "Both requests to a friend are right: the short ven and dime as one word."
+    }
+   ],
+   "translation_ru": "Иди сюда, Анна, и скажи мне свой размер, пожалуйста.",
+   "gloss": "talla — размер"
+  },
+  {
+   "theme": "es-a1-present-perfect",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Yo estoy en Málaga, pero mi maleta no ___.",
+   "full": "Yo estoy en Málaga, pero mi maleta no ha llegado.",
+   "options": [
+    {
+     "text": "ha llegada",
+     "right": false,
+     "tag": "es-participle-agrees",
+     "ru": "Maleta женского рода, но после ha форма одна для всех: ha llegado.",
+     "en": "Maleta is feminine, but the form after ha never changes: ha llegado."
+    },
+    {
+     "text": "han llegado",
+     "right": false,
+     "tag": "es-ha-for-han",
+     "ru": "Han говорят о нескольких, а чемодан один: ha llegado.",
+     "en": "Han is for several things, but there is one suitcase: ha llegado."
+    },
+    {
+     "text": "ha llegado",
+     "right": true,
+     "tag": null,
+     "ru": "Чемодан один: ha. А llegado после ha не меняется.",
+     "en": "There is one suitcase, so ha, and llegado does not change after it."
+    }
+   ],
+   "translation_ru": "Я в Малаге, но мой чемодан не прибыл.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a1-present-perfect",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Сегодня мои родители увидели море»?",
+   "full": "Hoy mis padres han visto el mar.",
+   "options": [
+    {
+     "text": "Hoy mis padres visto el mar.",
+     "right": false,
+     "tag": "es-haber-omitted",
+     "ru": "Перед visto пропущено han: han visto.",
+     "en": "The word han is missing before visto: han visto."
+    },
+    {
+     "text": "Hoy mis padres han visto el mar.",
+     "right": true,
+     "tag": null,
+     "ru": "О родителях han, а от ver особая форма visto.",
+     "en": "Han goes with parents, and ver has the special form visto."
+    },
+    {
+     "text": "Hoy mis padres han vistos el mar.",
+     "right": false,
+     "tag": "es-participle-agrees",
+     "ru": "Родителей двое, но visto после han не меняется: han visto.",
+     "en": "There are two parents, but visto does not change after han: han visto."
+    }
+   ],
+   "translation_ru": "Сегодня мои родители увидели море.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-preterite-regular",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Ayer mis padres ___ a la torre de la catedral y sacaron muchas fotos.",
+   "full": "Ayer mis padres subieron a la torre de la catedral y sacaron muchas fotos.",
+   "options": [
+    {
+     "text": "subieron",
+     "right": true,
+     "tag": null,
+     "ru": "Subir — глагол на -ir, родителей двое: subieron.",
+     "en": "Subir is an -ir verb and there are two parents: subieron."
+    },
+    {
+     "text": "subaron",
+     "right": false,
+     "tag": "es-a2-ar-ending-in-preterite",
+     "ru": "Окончание -aron берут глаголы на -ar (sacaron), а от subir нужно subieron.",
+     "en": "The ending -aron is for -ar verbs (sacaron), but subir gives subieron."
+    },
+    {
+     "text": "subió",
+     "right": false,
+     "tag": "es-a2-io-for-ieron",
+     "ru": "Subió — об одном человеке, а mis padres — это двое: subieron.",
+     "en": "Subió is for one person, but mis padres are two: subieron."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "torre — башня"
+  },
+  {
+   "theme": "es-a2-preterite-regular",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¿Está todo listo para el viaje?",
+   "full": "Sí, ayer mi padre compró las entradas y yo compré los billetes.",
+   "options": [
+    {
+     "text": "Sí, ayer mi padre compró las entradas y yo compró los billetes.",
+     "right": false,
+     "tag": "es-a2-io-for-i",
+     "ru": "Compró подходит отцу, а с yo нужно compré.",
+     "en": "Compró is right for the father, but with yo you need compré."
+    },
+    {
+     "text": "Sí, ayer mi padre compró las entradas y yo compré los billetes.",
+     "right": true,
+     "tag": null,
+     "ru": "Об отце compró, о себе compré.",
+     "en": "It is compró for the father and compré for yourself."
+    },
+    {
+     "text": "Sí, ayer mi padre comprió las entradas y yo compré los billetes.",
+     "right": false,
+     "tag": "es-a2-ir-ending-on-ar-preterite",
+     "ru": "Окончание -ió у глаголов на -er и -ir, а от comprar нужно compró.",
+     "en": "The ending -ió is for -er and -ir verbs, but comprar gives compró."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "entrada — входной билет"
+  },
+  {
+   "theme": "es-a2-preterite-fui",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Anoche no encontré el hotel, pero dos policías me ___ un mapa del centro.",
+   "full": "Anoche no encontré el hotel, pero dos policías me dieron un mapa del centro.",
+   "options": [
+    {
+     "text": "daron",
+     "right": false,
+     "tag": "es-a2-daron-for-dieron",
+     "ru": "Dar в прошлом изменяется не так, как другие глаголы на -ar: dieron.",
+     "en": "In the past dar does not follow the -ar verbs: dieron."
+    },
+    {
+     "text": "dio",
+     "right": false,
+     "tag": "es-a2-io-for-ieron",
+     "ru": "Dio — об одном человеке, а здесь dos policías: dieron.",
+     "en": "Dio is for one person, but here there are dos policías: dieron."
+    },
+    {
+     "text": "dieron",
+     "right": true,
+     "tag": null,
+     "ru": "Полицейских двое, а dar в прошлом — dieron.",
+     "en": "There are two police officers, and dar gives dieron in the past."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-preterite-fui",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Вчера ты отдыхал, а я ходил в банк»?",
+   "full": "Ayer tú descansaste y yo fui al banco.",
+   "options": [
+    {
+     "text": "Ayer tú descansaste y yo fui al banco.",
+     "right": true,
+     "tag": null,
+     "ru": "О себе fui, а перед местом, куда ходил, стоит a: al banco.",
+     "en": "For yourself it is fui, and the place you went to takes a: al banco."
+    },
+    {
+     "text": "Ayer tú descansaste y yo fue al banco.",
+     "right": false,
+     "tag": "es-a2-fue-for-fui",
+     "ru": "Fue — «он» или «она», а с yo нужно fui.",
+     "en": "Fue is for he or she, but with yo you need fui."
+    },
+    {
+     "text": "Ayer tú descansaste y yo fui en el banco.",
+     "right": false,
+     "tag": "es-en-for-a",
+     "ru": "Банк — место, куда ходили, поэтому a, а не en: fui al banco.",
+     "en": "The bank is the place you went to, so you need a, not en: fui al banco."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-hace-ago",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Tranquila, todavía hay tiempo: la excursión empieza ___ quince minutos.",
+   "full": "Tranquila, todavía hay tiempo: la excursión empieza dentro de quince minutos.",
+   "options": [
+    {
+     "text": "hace",
+     "right": false,
+     "tag": "es-a2-hace-for-dentro",
+     "ru": "Hace quince minutos — «пятнадцать минут назад», а экскурсия ещё впереди: dentro de.",
+     "en": "Hace quince minutos means fifteen minutes ago, but the trip is still to come: dentro de."
+    },
+    {
+     "text": "dentro de",
+     "right": true,
+     "tag": null,
+     "ru": "Экскурсия ещё не началась, «через» о времени — dentro de.",
+     "en": "The trip has not started yet, and in fifteen minutes is dentro de."
+    },
+    {
+     "text": "a través de",
+     "right": false,
+     "tag": "es-a2-a-traves-for-dentro",
+     "ru": "С точным сроком a través de не ставят: dentro de quince minutos.",
+     "en": "A través de does not go with an exact amount of time: dentro de quince minutos."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "excursión — экскурсия"
+  },
+  {
+   "theme": "es-a2-hace-ago",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¿Cuándo perdió usted el pasaporte?",
+   "full": "Lo perdí hace dos días en el mercado.",
+   "options": [
+    {
+     "text": "Lo perdí atrás dos días en el mercado.",
+     "right": false,
+     "tag": "es-a2-atras-first",
+     "ru": "Atrás перед сроком не ставят: hace dos días.",
+     "en": "Atrás does not go before the amount of time: hace dos días."
+    },
+    {
+     "text": "Lo perdí desde dos días en el mercado.",
+     "right": false,
+     "tag": "es-a2-desde-for-hace-ago",
+     "ru": "Desde значит «с какого-то момента», а «назад» — hace: hace dos días.",
+     "en": "Desde means since some moment. For ago you need hace: hace dos días."
+    },
+    {
+     "text": "Lo perdí hace dos días en el mercado.",
+     "right": true,
+     "tag": null,
+     "ru": "«Два дня назад» — hace и срок: hace dos días.",
+     "en": "Two days ago is hace plus the amount of time: hace dos días."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-preterite-tuve",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "El lunes pasado Pablo fue a la playa y yo ___ que ir a la oficina de extranjeros.",
+   "full": "El lunes pasado Pablo fue a la playa y yo tuve que ir a la oficina de extranjeros.",
+   "options": [
+    {
+     "text": "tuvo",
+     "right": false,
+     "tag": "es-a2-strong-o-for-e",
+     "ru": "Tuvo — о Пабло или другом человеке, а с yo нужно tuve.",
+     "en": "Tuvo is for Pablo or another person, but with yo you need tuve."
+    },
+    {
+     "text": "tuve",
+     "right": true,
+     "tag": null,
+     "ru": "О себе — tuve: особая основа tuv- и окончание -e.",
+     "en": "For yourself it is tuve: the special stem tuv- and the ending -e."
+    },
+    {
+     "text": "tuví",
+     "right": false,
+     "tag": "es-a2-strong-regular-ending",
+     "ru": "Основа верная, но окончание здесь не -í, а -e: tuve.",
+     "en": "The stem is right, but the ending here is -e, not -í: tuve."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "extranjero — иностранец"
+  },
+  {
+   "theme": "es-a2-preterite-tuve",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Вчера моя мама не смогла заплатить картой»?",
+   "full": "Ayer mi madre no pudo pagar con tarjeta.",
+   "options": [
+    {
+     "text": "Ayer mi madre no pudo pagar con tarjeta.",
+     "right": true,
+     "tag": null,
+     "ru": "О маме — pudo: основа pud- и окончание -o.",
+     "en": "For a mother it is pudo: the stem pud- and the ending -o."
+    },
+    {
+     "text": "Ayer mi madre no pudió pagar con tarjeta.",
+     "right": false,
+     "tag": "es-a2-strong-io-for-o",
+     "ru": "Окончание -ió к основе pud- не подходит: pudo.",
+     "en": "The ending -ió does not fit the stem pud-: pudo."
+    },
+    {
+     "text": "Ayer mi madre no pude pagar con tarjeta.",
+     "right": false,
+     "tag": "es-a2-strong-e-for-o",
+     "ru": "Pude говорят о себе, а о маме — pudo.",
+     "en": "Pude is for yourself, but for a mother it is pudo."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-preterite-pidio",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Ayer en el aeropuerto el policía me ___ la tarjeta de embarque.",
+   "full": "Ayer en el aeropuerto el policía me pidió la tarjeta de embarque.",
+   "options": [
+    {
+     "text": "pidió",
+     "right": true,
+     "tag": null,
+     "ru": "О полицейском — pidió: у él гласная меняется, e → i.",
+     "en": "For the officer it is pidió: the vowel changes for él, e → i."
+    },
+    {
+     "text": "pedió",
+     "right": false,
+     "tag": "es-a2-pedio-for-pidio",
+     "ru": "Окончание верное, но у él гласная меняется: pidió.",
+     "en": "The ending is right, but the vowel changes for él: pidió."
+    },
+    {
+     "text": "pedí",
+     "right": false,
+     "tag": "es-a2-pidi-for-pidio",
+     "ru": "Pedí говорят о себе, а просил полицейский: pidió.",
+     "en": "Pedí is for yourself, but it was the officer who asked: pidió."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "tarjeta de embarque — посадочный талон"
+  },
+  {
+   "theme": "es-a2-preterite-pidio",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¿Fuisteis tú y Ana al museo ayer?",
+   "full": "Ana sí, pero yo ayer preferí ir a la playa.",
+   "options": [
+    {
+     "text": "Ana sí, pero yo ayer prefirí ir a la playa.",
+     "right": false,
+     "tag": "es-a2-pidi-for-pedi",
+     "ru": "Гласная меняется у él и ellos, а с yo остаётся e: preferí.",
+     "en": "The vowel changes for él and ellos, but with yo it stays e: preferí."
+    },
+    {
+     "text": "Ana sí, pero yo ayer prefirió ir a la playa.",
+     "right": false,
+     "tag": "es-a2-io-for-i",
+     "ru": "Prefirió — о другом человеке, а с yo нужно preferí.",
+     "en": "Prefirió is for another person, but with yo you need preferí."
+    },
+    {
+     "text": "Ana sí, pero yo ayer preferí ir a la playa.",
+     "right": true,
+     "tag": null,
+     "ru": "У yo гласная остаётся прежней: preferí.",
+     "en": "With yo the vowel stays the same: preferí."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-perfect-or-preterite",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Esta semana mis padres ___ cuatro museos y dos castillos.",
+   "full": "Esta semana mis padres han visto cuatro museos y dos castillos.",
+   "options": [
+    {
+     "text": "han vieron",
+     "right": false,
+     "tag": "es-a2-haber-with-preterite",
+     "ru": "Здесь смешаны два времени. После han нужна форма visto.",
+     "en": "Two tenses are mixed here. After han you need the form visto."
+    },
+    {
+     "text": "visto",
+     "right": false,
+     "tag": "es-haber-omitted",
+     "ru": "Одного visto мало, перед ним нужно han: han visto.",
+     "en": "Visto alone is not enough, it needs han before it: han visto."
+    },
+    {
+     "text": "han visto",
+     "right": true,
+     "tag": null,
+     "ru": "О неделе, которая ещё идёт: han и форма visto.",
+     "en": "The week is still going on: han and the form visto."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "castillo — замок"
+  },
+  {
+   "theme": "es-a2-perfect-or-preterite",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «В следующем году у нас будет квартира у моря»?",
+   "full": "El año que viene vamos a tener un piso cerca del mar.",
+   "options": [
+    {
+     "text": "El año que viene tuvimos un piso cerca del mar.",
+     "right": false,
+     "tag": "es-a2-past-with-tomorrow",
+     "ru": "Tuvimos — о прошлом, а год только будет: vamos a tener.",
+     "en": "Tuvimos is about the past, but the year is still to come: vamos a tener."
+    },
+    {
+     "text": "El año que viene vamos a tener un piso cerca del mar.",
+     "right": true,
+     "tag": null,
+     "ru": "«В следующем году» — el año que viene, и это план: vamos a tener.",
+     "en": "Next year is el año que viene, and it is a plan: vamos a tener."
+    },
+    {
+     "text": "El año pasado vamos a tener un piso cerca del mar.",
+     "right": false,
+     "tag": "es-a2-future-with-last-year",
+     "ru": "El año pasado — «в прошлом году», а нужен следующий: el año que viene.",
+     "en": "El año pasado is last year, but you need next year: el año que viene."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-primer",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Aquí tiene la llave. Su habitación es la 312: está en el ___ piso.",
+   "full": "Aquí tiene la llave. Su habitación es la 312: está en el tercer piso.",
+   "options": [
+    {
+     "text": "tercer",
+     "right": true,
+     "tag": null,
+     "ru": "Перед мужским словом piso tercero теряет -o: el tercer piso.",
+     "en": "Before the masculine word piso, tercero loses its -o: el tercer piso."
+    },
+    {
+     "text": "tercero",
+     "right": false,
+     "tag": "es-a2-tercero-before-noun",
+     "ru": "Прямо перед piso слово укорачивается: el tercer piso.",
+     "en": "Right before piso the word gets shorter: el tercer piso."
+    },
+    {
+     "text": "tres",
+     "right": false,
+     "tag": "es-a2-three-for-third",
+     "ru": "Tres — это «три», а между el и piso нужно «третий»: el tercer piso.",
+     "en": "Tres is three, but between el and piso you need third: el tercer piso."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "llave — ключ"
+  },
+  {
+   "theme": "es-a2-primer",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¿Hasta cuándo va a estar usted aquí?",
+   "full": "Vuelvo a Moscú el tres de septiembre.",
+   "options": [
+    {
+     "text": "Vuelvo a Moscú el tercero de septiembre.",
+     "right": false,
+     "tag": "es-a2-ordinal-in-date",
+     "ru": "По-русски «третьего», а в испанской дате здесь простое число: el tres.",
+     "en": "This date takes the plain number in Spanish, not third: el tres."
+    },
+    {
+     "text": "Vuelvo a Moscú el tres de septiembre.",
+     "right": true,
+     "tag": null,
+     "ru": "Третье число в дате — простое число: el tres de septiembre.",
+     "en": "The third day of a month takes the plain number: el tres de septiembre."
+    },
+    {
+     "text": "Vuelvo a Moscú el tercer de septiembre.",
+     "right": false,
+     "tag": "es-a2-ordinal-in-date",
+     "ru": "Tercer стоит перед словом вроде piso, а в этой дате нужно tres: el tres de septiembre.",
+     "en": "Tercer goes before a word like piso, but this date needs tres: el tres de septiembre."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-mas-que",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Este piso es más pequeño ___ mi casa de Moscú, pero tiene mucha luz.",
+   "full": "Este piso es más pequeño que mi casa de Moscú, pero tiene mucha luz.",
+   "options": [
+    {
+     "text": "de",
+     "right": false,
+     "tag": "es-a2-mas-de-for-que",
+     "ru": "Más de ставят перед числом, а здесь сравнивают с домом: más pequeño que.",
+     "en": "Más de goes before a number, but here you compare with a home: más pequeño que."
+    },
+    {
+     "text": "como",
+     "right": false,
+     "tag": "es-a2-mas-como-for-que",
+     "ru": "Como стоит в паре с tan, а после más pequeño нужно que.",
+     "en": "Como goes together with tan, but after más pequeño you need que."
+    },
+    {
+     "text": "que",
+     "right": true,
+     "tag": null,
+     "ru": "Сравниваем квартиру с домом: más pequeño que.",
+     "en": "You compare the flat with your home: más pequeño que."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "luz — свет"
+  },
+  {
+   "theme": "es-a2-mas-que",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Корабль намного медленнее, чем самолёт»?",
+   "full": "El barco es mucho más lento que el avión.",
+   "options": [
+    {
+     "text": "El barco es mucho más lento que el avión.",
+     "right": true,
+     "tag": null,
+     "ru": "«Намного медленнее» — mucho и за ним más lento.",
+     "en": "Much slower is mucho and then más lento."
+    },
+    {
+     "text": "El barco es muy más lento que el avión.",
+     "right": false,
+     "tag": "es-a2-muy-mas",
+     "ru": "Muy перед más не ставят: mucho más lento.",
+     "en": "Muy does not go before más: mucho más lento."
+    },
+    {
+     "text": "El barco es mucho lento que el avión.",
+     "right": false,
+     "tag": "es-mucho-before-adjective",
+     "ru": "Между mucho и lento пропущено más: mucho más lento.",
+     "en": "The word más is missing between mucho and lento: mucho más lento."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-tan-como",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Mi barrio es muy tranquilo: no tiene ___ tiendas como el centro.",
+   "full": "Mi barrio es muy tranquilo: no tiene tantas tiendas como el centro.",
+   "options": [
+    {
+     "text": "tan",
+     "right": false,
+     "tag": "es-a2-tan-before-noun",
+     "ru": "Tan ставят перед словами вроде tranquilo или lejos, а перед существительным tiendas нужно tantas.",
+     "en": "Tan goes before words like tranquilo or lejos, but before the noun tiendas you need tantas."
+    },
+    {
+     "text": "tantas",
+     "right": true,
+     "tag": null,
+     "ru": "Tiendas — женский род, множественное число: tantas tiendas.",
+     "en": "Tiendas is feminine and plural: tantas tiendas."
+    },
+    {
+     "text": "tanto",
+     "right": false,
+     "tag": "es-a2-tanto-no-agreement",
+     "ru": "Tanto меняется вместе с существительным: tantas tiendas.",
+     "en": "Tanto changes together with the noun: tantas tiendas."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-tan-como",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¿Es difícil el español?",
+   "full": "Un poco, pero no es tan difícil como el ruso.",
+   "options": [
+    {
+     "text": "Un poco, pero no es tan difícil que el ruso.",
+     "right": false,
+     "tag": "es-a2-tan-que-for-como",
+     "ru": "Que идёт с más, а при сравнении с tan нужно como: tan difícil como.",
+     "en": "Que goes with más, but to compare with tan you need como: tan difícil como."
+    },
+    {
+     "text": "Un poco, pero no es así difícil como el ruso.",
+     "right": false,
+     "tag": "es-a2-asi-for-tan",
+     "ru": "Así значит «таким образом», а перед difícil здесь нужно tan.",
+     "en": "Así means in this way, but before difícil you need tan here."
+    },
+    {
+     "text": "Un poco, pero no es tan difícil como el ruso.",
+     "right": true,
+     "tag": null,
+     "ru": "«Не такой трудный, как»: tan difícil и como.",
+     "en": "Not as difficult as: tan difícil and then como."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-mejor-mayor",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "En el piso nuevo no hay ruido y los niños duermen ___ que antes.",
+   "full": "En el piso nuevo no hay ruido y los niños duermen mejor que antes.",
+   "options": [
+    {
+     "text": "mejores",
+     "right": false,
+     "tag": "es-a2-mejora-adverb",
+     "ru": "Детей несколько, но здесь сказано, как они спят: duermen mejor.",
+     "en": "There are several children, but this is about how they sleep: duermen mejor."
+    },
+    {
+     "text": "mejor",
+     "right": true,
+     "tag": null,
+     "ru": "«Спят лучше» — mejor, одно слово, и после duermen оно не меняется.",
+     "en": "They sleep better: mejor, one word, and it does not change after duermen."
+    },
+    {
+     "text": "más bien",
+     "right": false,
+     "tag": "es-a2-mas-bien-for-mejor",
+     "ru": "Más bien значит «скорее», а «лучше» — одно слово: mejor.",
+     "en": "Más bien means rather. Better is one word: mejor."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "ruido — шум"
+  },
+  {
+   "theme": "es-a2-mejor-mayor",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Мой сосед говорит, что в этом баре лучшие тапас в городе»?",
+   "full": "Mi vecino dice que este bar tiene las mejores tapas de la ciudad.",
+   "options": [
+    {
+     "text": "Mi vecino dice que este bar tiene las mejores tapas de la ciudad.",
+     "right": true,
+     "tag": null,
+     "ru": "Tapas — множественное число, поэтому mejores.",
+     "en": "Tapas is plural, so mejores."
+    },
+    {
+     "text": "Mi vecino dice que este bar tiene las mejor tapas de la ciudad.",
+     "right": false,
+     "tag": "es-a2-mejor-singular-for-plural",
+     "ru": "Перед существительным во множественном числе нужно окончание -es: mejores tapas.",
+     "en": "Before a plural noun you need the ending -es: mejores tapas."
+    },
+    {
+     "text": "Mi vecino dice que este bar tiene las más bien tapas de la ciudad.",
+     "right": false,
+     "tag": "es-a2-mas-bien-for-mejor",
+     "ru": "Más bien значит «скорее», а «лучшие» здесь — mejores.",
+     "en": "Más bien means rather. For the best tapas you need mejores."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-el-mas",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Vamos por aquí: este camino es ___ corto que el otro.",
+   "full": "Vamos por aquí: este camino es más corto que el otro.",
+   "options": [
+    {
+     "text": "más",
+     "right": true,
+     "tag": null,
+     "ru": "Сравниваем две дороги: más corto que, без артикля.",
+     "en": "You compare two ways: más corto que, with no article."
+    },
+    {
+     "text": "el más",
+     "right": false,
+     "tag": "es-a2-article-in-comparison",
+     "ru": "El más corto — «самый короткий», а здесь простое сравнение с que: más corto.",
+     "en": "El más corto is the shortest, but this is a plain comparison with que: más corto."
+    },
+    {
+     "text": "tan",
+     "right": false,
+     "tag": "es-a2-tan-que-for-como",
+     "ru": "В сравнении tan идёт в паре с como, а здесь стоит que: más corto que.",
+     "en": "To compare, tan needs como, but here you have que: más corto que."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "camino — дорога, путь"
+  },
+  {
+   "theme": "es-a2-el-mas",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¿Qué museo tenemos que ver?",
+   "full": "El Museo del Mar. Es el más interesante de toda la ciudad.",
+   "options": [
+    {
+     "text": "El Museo del Mar. Es más interesante de toda la ciudad.",
+     "right": false,
+     "tag": "es-a2-superlative-without-article",
+     "ru": "Для «самый» перед más нужен артикль: el más interesante.",
+     "en": "For the most you need the article before más: el más interesante."
+    },
+    {
+     "text": "El Museo del Mar. Es el más interesante que toda la ciudad.",
+     "right": false,
+     "tag": "es-a2-superlative-que-group",
+     "ru": "Toda la ciudad — группа, из которой выбираем, перед ней de: de toda la ciudad.",
+     "en": "Toda la ciudad is the group you choose from, so it takes de: de toda la ciudad."
+    },
+    {
+     "text": "El Museo del Mar. Es el más interesante de toda la ciudad.",
+     "right": true,
+     "tag": null,
+     "ru": "«Самый» — el más, а перед группой, из которой выбираем, стоит de.",
+     "en": "For the most you need el más, and de before the group you choose from."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-algo-alguien",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Es mi primer día en Sevilla y quiero comer ___ típico.",
+   "full": "Es mi primer día en Sevilla y quiero comer algo típico.",
+   "options": [
+    {
+     "text": "alguien",
+     "right": false,
+     "tag": "es-a2-alguien-for-algo",
+     "ru": "Alguien — «кто-то», а едят что-то: algo típico.",
+     "en": "Alguien is somebody, but you eat something: algo típico."
+    },
+    {
+     "text": "nada",
+     "right": false,
+     "tag": "es-a2-nada-for-algo",
+     "ru": "Nada здесь стояло бы в паре с no, а перед quiero его нет: algo típico.",
+     "en": "Here nada would need no before quiero, and there is none: algo típico."
+    },
+    {
+     "text": "algo",
+     "right": true,
+     "tag": null,
+     "ru": "Еда — вещь, а no в предложении нет: algo típico.",
+     "en": "Food is a thing, and there is no no in the sentence: algo típico."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-algo-alguien",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Кто-то приходил смотреть квартиру, но я не знаю кто»?",
+   "full": "Alguien ha venido a ver el piso, pero no sé quién.",
+   "options": [
+    {
+     "text": "Algo ha venido a ver el piso, pero no sé quién.",
+     "right": false,
+     "tag": "es-a2-algo-for-alguien",
+     "ru": "Algo — «что-то», а приходил человек: alguien.",
+     "en": "Algo is something, but it was a person who came: alguien."
+    },
+    {
+     "text": "Alguien ha venido a ver el piso, pero no sé quién.",
+     "right": true,
+     "tag": null,
+     "ru": "Приходил человек, поэтому alguien.",
+     "en": "It was a person who came, so alguien."
+    },
+    {
+     "text": "Algún ha venido a ver el piso, pero no sé quién.",
+     "right": false,
+     "tag": "es-a2-algun-for-alguien",
+     "ru": "После algún нужно существительное, а «кто-то» без него — alguien.",
+     "en": "Algún needs a noun after it. Somebody, with no noun, is alguien."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Buenas noches. ¿Hay ___ mesa libre en la terraza?",
+   "full": "Buenas noches. ¿Hay alguna mesa libre en la terraza?",
+   "options": [
+    {
+     "text": "alguna",
+     "right": true,
+     "tag": null,
+     "ru": "Mesa — женского рода, поэтому alguna mesa.",
+     "en": "Mesa is feminine, so alguna mesa."
+    },
+    {
+     "text": "algún",
+     "right": false,
+     "tag": "es-a2-algun-before-feminine",
+     "ru": "Algún ставят перед словом мужского рода, а mesa женского: alguna mesa.",
+     "en": "Algún goes before a masculine noun, but mesa is feminine: alguna mesa."
+    },
+    {
+     "text": "alguno",
+     "right": false,
+     "tag": "es-a2-algun-before-feminine",
+     "ru": "Alguno — мужской род, а mesa — женский: alguna mesa.",
+     "en": "Alguno is masculine, but mesa is feminine: alguna mesa."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¿Está todo bien con mi visado?",
+   "full": "Sí, tranquila. No hay ningún problema.",
+   "options": [
+    {
+     "text": "Sí, tranquila. No hay ninguno problema.",
+     "right": false,
+     "tag": "es-a2-ninguno-before-noun",
+     "ru": "Перед существительным ninguno укорачивается: ningún problema.",
+     "en": "Before the noun ninguno gets shorter: ningún problema."
+    },
+    {
+     "text": "Sí, tranquila. No hay ningún problema.",
+     "right": true,
+     "tag": null,
+     "ru": "Problema — мужского рода, поэтому перед ним короткое ningún.",
+     "en": "Problema is masculine, so the short ningún goes before it."
+    },
+    {
+     "text": "Sí, tranquila. No hay ninguna problema.",
+     "right": false,
+     "tag": "es-problema-feminine",
+     "ru": "Problema кончается на -a, но это мужской род: ningún problema.",
+     "en": "Problema ends in -a, but it is masculine: ningún problema."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "visado — виза"
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Esta cola es muy larga, pero a la derecha hay ___.",
+   "full": "Esta cola es muy larga, pero a la derecha hay otra.",
+   "options": [
+    {
+     "text": "la otra",
+     "right": false,
+     "tag": "es-el-after-hay",
+     "ru": "После hay артикль la здесь лишний: hay otra.",
+     "en": "The article la is extra here after hay: hay otra."
+    },
+    {
+     "text": "otro",
+     "right": false,
+     "tag": "es-un-for-una",
+     "ru": "Otro — о слове мужского рода, а cola женского: hay otra.",
+     "en": "Otro is for a masculine word, but cola is feminine: hay otra."
+    },
+    {
+     "text": "otra",
+     "right": true,
+     "tag": null,
+     "ru": "Cola женского рода, и после hay говорят просто otra, без артикля: hay otra.",
+     "en": "Cola is feminine, and after hay you say just otra, with no article: hay otra."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "cola — очередь"
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¿Se van ustedes hoy del hotel?",
+   "full": "No, queremos estar aquí otras dos noches.",
+   "options": [
+    {
+     "text": "No, queremos estar aquí otras dos noches.",
+     "right": true,
+     "tag": null,
+     "ru": "«Ещё две ночи»: otras стоит перед числом.",
+     "en": "Two more nights: otras goes before the number."
+    },
+    {
+     "text": "No, queremos estar aquí dos otras noches.",
+     "right": false,
+     "tag": "es-a2-dos-otros",
+     "ru": "Число стоит после otras: otras dos noches.",
+     "en": "The number goes after otras: otras dos noches."
+    },
+    {
+     "text": "No, queremos estar aquí dos más noches.",
+     "right": false,
+     "tag": "es-a2-dos-mas-first",
+     "ru": "Más между числом и noches не ставят: otras dos noches.",
+     "en": "Más does not go between the number and noches: otras dos noches."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  }
+ ],
+ "placement": []
+}

@@ -1,0 +1,1721 @@
+{
+ "exercises": [
+  {
+   "theme": "es-a0-ser",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Я турист»?",
+   "full": "Yo soy turista.",
+   "options": [
+    {
+     "text": "Yo soy turista.",
+     "right": true,
+     "tag": null,
+     "ru": "О себе говорят soy: yo soy turista.",
+     "en": "About yourself you say soy: yo soy turista."
+    },
+    {
+     "text": "Yo turista.",
+     "right": false,
+     "tag": "es-ser-omitted",
+     "ru": "По-русски глагола нет, а в испанском он нужен: yo soy turista.",
+     "en": "Russian has no verb here, but Spanish needs one: yo soy turista."
+    },
+    {
+     "text": "Yo es turista.",
+     "right": false,
+     "tag": "es-ser-es-for-all",
+     "ru": "Es говорят о нём или о ней. Со словом yo нужна форма soy.",
+     "en": "Es is for he or she. With yo you need soy."
+    }
+   ],
+   "translation_ru": "Я турист.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-ser",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Él es Luis. Luis y yo ___ vecinos.",
+   "full": "Él es Luis. Luis y yo somos vecinos.",
+   "options": [
+    {
+     "text": "es",
+     "right": false,
+     "tag": "es-ser-singular-for-plural",
+     "ru": "Es подходит к одному Луису: Luis es. Вас двое, нужно somos.",
+     "en": "Es fits Luis alone: Luis es. You are two people, so you need somos."
+    },
+    {
+     "text": "soy",
+     "right": false,
+     "tag": "es-ser-singular-for-plural",
+     "ru": "Soy подходит только к yo. Здесь Luis y yo, «мы»: somos.",
+     "en": "Soy goes with yo alone. Here it is Luis y yo, we: somos."
+    },
+    {
+     "text": "somos",
+     "right": true,
+     "tag": null,
+     "ru": "Luis y yo — это «мы», поэтому somos.",
+     "en": "Luis y yo means we, so it is somos."
+    }
+   ],
+   "translation_ru": "Это Луис. Мы с Луисом соседи.",
+   "gloss": "vecino — сосед"
+  },
+  {
+   "theme": "es-a0-greetings",
+   "kind": "pick_word",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "(10:00) ¡___! Soy Elena Ruiz, guía.",
+   "full": "(10:00) ¡Buenos días! Soy Elena Ruiz, guía.",
+   "options": [
+    {
+     "text": "Buenas días",
+     "right": false,
+     "tag": "es-buenas-dias",
+     "ru": "С días говорят buenos: buenos días. Buenas стоит в buenas tardes.",
+     "en": "With días you say buenos: buenos días. Buenas is in buenas tardes."
+    },
+    {
+     "text": "Buenos días",
+     "right": true,
+     "tag": null,
+     "ru": "Десять утра: здороваются словами buenos días.",
+     "en": "It is ten in the morning: you say buenos días."
+    },
+    {
+     "text": "Buenas tardes",
+     "right": false,
+     "tag": "es-buenas-tardes-in-morning",
+     "ru": "Buenas tardes говорят после обеда, а в десять утра нужно buenos días.",
+     "en": "Buenas tardes is for the afternoon. At ten in the morning you say buenos días."
+    }
+   ],
+   "translation_ru": "(10:00) Доброе утро! Я Елена Руис, гид.",
+   "gloss": "guía — гид"
+  },
+  {
+   "theme": "es-a0-greetings",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "(23:30) Hola, ¿hotel Central? Soy Iván Petrov.",
+   "full": "Sí. Buenas noches, señor Petrov.",
+   "options": [
+    {
+     "text": "Sí. Buenas noches, señor Petrov.",
+     "right": true,
+     "tag": null,
+     "ru": "Половина двенадцатого ночи: в это время buenas noches говорят и при встрече.",
+     "en": "It is half past eleven at night: buenas noches is a greeting too."
+    },
+    {
+     "text": "Sí. Buenos noches, señor Petrov.",
+     "right": false,
+     "tag": "es-buenos-noches",
+     "ru": "С noches говорят buenas: buenas noches.",
+     "en": "With noches you say buenas: buenas noches."
+    },
+    {
+     "text": "Sí. Buenas tardes, señor Petrov.",
+     "right": false,
+     "tag": "es-buenas-tardes-at-night",
+     "ru": "Buenas tardes говорят днём, а сейчас почти полночь: buenas noches.",
+     "en": "Buenas tardes is for the afternoon. It is almost midnight now: buenas noches."
+    }
+   ],
+   "translation_ru": "(23:30) — Здравствуйте, это отель «Централь»? Я Иван Петров. — Да. Добрый вечер, господин Петров.",
+   "gloss": "señor — господин"
+  },
+  {
+   "theme": "es-a0-el-la",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¡Hola! Soy Pablo, taxista. ¿___ es grande?",
+   "full": "¡Hola! Soy Pablo, taxista. ¿La maleta es grande?",
+   "options": [
+    {
+     "text": "El maleta",
+     "right": false,
+     "tag": "es-el-for-la",
+     "ru": "«Чемодан» мужского рода, но maleta женского: la maleta.",
+     "en": "Russian «чемодан» is masculine, but maleta is feminine: la maleta."
+    },
+    {
+     "text": "Maleta",
+     "right": false,
+     "tag": "es-article-omitted",
+     "ru": "Речь о чемодане этого пассажира. Перед таким словом нужен артикль: la maleta.",
+     "en": "This is about the suitcase of this passenger. The word needs its article: la maleta."
+    },
+    {
+     "text": "La maleta",
+     "right": true,
+     "tag": null,
+     "ru": "Maleta кончается на -a и женского рода: la maleta.",
+     "en": "Maleta ends in -a and is feminine: la maleta."
+    }
+   ],
+   "translation_ru": "Здравствуйте! Я Пабло, таксист. Чемодан большой?",
+   "gloss": "maleta — чемодан"
+  },
+  {
+   "theme": "es-a0-el-la",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Hola, Katia. ¿La casa es grande?",
+   "full": "Sí, la casa es grande, y el barrio es excelente.",
+   "options": [
+    {
+     "text": "Sí, el casa es grande, y el barrio es excelente.",
+     "right": false,
+     "tag": "es-el-for-la",
+     "ru": "«Дом» мужского рода, а casa женского, как и в вопросе: la casa.",
+     "en": "Russian «дом» is masculine, but casa is feminine, as in the question: la casa."
+    },
+    {
+     "text": "Sí, la casa es grande, y el barrio es excelente.",
+     "right": true,
+     "tag": null,
+     "ru": "Casa на -a: la casa. Barrio на -o: el barrio.",
+     "en": "Casa ends in -a: la casa. Barrio ends in -o: el barrio."
+    },
+    {
+     "text": "Sí, la casa es grande, y la barrio es excelente.",
+     "right": false,
+     "tag": "es-la-for-el",
+     "ru": "Barrio кончается на -o и мужского рода: el barrio.",
+     "en": "Barrio ends in -o and is masculine: el barrio."
+    }
+   ],
+   "translation_ru": "— Привет, Катя. Дом большой? — Да, дом большой, и район отличный.",
+   "gloss": "barrio — район"
+  },
+  {
+   "theme": "es-a0-un-una",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Mallorca es ___ grande.",
+   "full": "Mallorca es una isla grande.",
+   "options": [
+    {
+     "text": "un isla",
+     "right": false,
+     "tag": "es-un-for-una",
+     "ru": "«Остров» мужского рода, но isla женского: una isla.",
+     "en": "Russian «остров» is masculine, but isla is feminine: una isla."
+    },
+    {
+     "text": "isla",
+     "right": false,
+     "tag": "es-un-omitted",
+     "ru": "Мы называем, что такое Мальорка. Перед isla здесь нужен артикль: una isla.",
+     "en": "We say what Mallorca is. Isla needs an article here: una isla."
+    },
+    {
+     "text": "una isla",
+     "right": true,
+     "tag": null,
+     "ru": "Isla женского рода, поэтому una isla.",
+     "en": "Isla is feminine, so it is una isla."
+    }
+   ],
+   "translation_ru": "Мальорка — большой остров.",
+   "gloss": "isla — остров"
+  },
+  {
+   "theme": "es-a0-un-una",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Это интересный рынок»?",
+   "full": "Es un mercado interesante.",
+   "options": [
+    {
+     "text": "Es un mercado interesante.",
+     "right": true,
+     "tag": null,
+     "ru": "Mercado мужского рода: un mercado.",
+     "en": "Mercado is masculine: un mercado."
+    },
+    {
+     "text": "Es mercado interesante.",
+     "right": false,
+     "tag": "es-un-omitted",
+     "ru": "По-русски артикля нет, а в испанском он здесь нужен: un mercado.",
+     "en": "Russian has no article, but Spanish needs one here: un mercado."
+    },
+    {
+     "text": "Es una mercado interesante.",
+     "right": false,
+     "tag": "es-una-for-un",
+     "ru": "Una ставят перед женским родом, а mercado мужского: un mercado.",
+     "en": "Una goes before a feminine noun, but mercado is masculine: un mercado."
+    }
+   ],
+   "translation_ru": "Это интересный рынок.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-no",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¡Hola! Yo ___ la guía. La guía es Ana.",
+   "full": "¡Hola! Yo no soy la guía. La guía es Ana.",
+   "options": [
+    {
+     "text": "soy no",
+     "right": false,
+     "tag": "es-no-after-verb",
+     "ru": "В «я не гид» «не» стоит перед словом «гид». В испанском no идёт перед soy.",
+     "en": "Russian puts «не» before the word «гид». In Spanish no goes before soy."
+    },
+    {
+     "text": "no soy",
+     "right": true,
+     "tag": null,
+     "ru": "No стоит прямо перед глаголом: no soy.",
+     "en": "No stands straight before the verb: no soy."
+    },
+    {
+     "text": "no",
+     "right": false,
+     "tag": "es-ser-omitted",
+     "ru": "Глагол потерялся: после no нужно soy.",
+     "en": "The verb is lost: after no you need soy."
+    }
+   ],
+   "translation_ru": "Здравствуйте! Я не гид. Гид — Ана.",
+   "gloss": "guía — гид"
+  },
+  {
+   "theme": "es-a0-no",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Отель не большой, но он отличный»?",
+   "full": "El hotel no es grande, pero es excelente.",
+   "options": [
+    {
+     "text": "El hotel es no grande, pero es excelente.",
+     "right": false,
+     "tag": "es-no-after-verb",
+     "ru": "No попало после глагола, как в русском «не большой». Нужно no es.",
+     "en": "No came after the verb, as in Russian «не большой». You need no es."
+    },
+    {
+     "text": "No el hotel es grande, pero es excelente.",
+     "right": false,
+     "tag": "es-no-before-subject",
+     "ru": "No стоит перед el hotel, а нужно перед глаголом: el hotel no es.",
+     "en": "No stands before el hotel, but it must stand before the verb: el hotel no es."
+    },
+    {
+     "text": "El hotel no es grande, pero es excelente.",
+     "right": true,
+     "tag": null,
+     "ru": "No стоит прямо перед es: no es grande.",
+     "en": "No stands straight before es: no es grande."
+    }
+   ],
+   "translation_ru": "Отель не большой, но он отличный.",
+   "gloss": "pero — но"
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_word",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¿El metro? Sí, la estación ___ Colón.",
+   "full": "¿El metro? Sí, la estación se llama Colón.",
+   "options": [
+    {
+     "text": "se llama",
+     "right": true,
+     "tag": null,
+     "ru": "О месте говорят se llama: «называется».",
+     "en": "For the name of a place you say se llama."
+    },
+    {
+     "text": "llama",
+     "right": false,
+     "tag": "es-llamo-without-me",
+     "ru": "Llama без se значит «звонит» или «зовёт». «Называется» — это se llama.",
+     "en": "Llama without se means calls or phones. For a name you need se llama."
+    },
+    {
+     "text": "se llama es",
+     "right": false,
+     "tag": "es-me-llamo-es",
+     "ru": "В se llama глагол уже есть. Слово es здесь лишнее.",
+     "en": "Se llama already has its verb. The word es is not needed here."
+    }
+   ],
+   "translation_ru": "Метро? Да, станция называется «Колон».",
+   "gloss": "estación — станция"
+  },
+  {
+   "theme": "es-a0-me-llamo",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Hotel Sol, ¡buenos días!",
+   "full": "Buenos días. Mi nombre es Olga Petrova.",
+   "options": [
+    {
+     "text": "Buenos días. Mi nombre Olga Petrova.",
+     "right": false,
+     "tag": "es-ser-omitted",
+     "ru": "«Моё имя Ольга» по-русски без глагола. После mi nombre нужно es.",
+     "en": "Russian has no verb here. After mi nombre you need es."
+    },
+    {
+     "text": "Buenos días. Mi nombre es Olga Petrova.",
+     "right": true,
+     "tag": null,
+     "ru": "Mi nombre — «моё имя», и дальше нужен глагол es.",
+     "en": "Mi nombre means my name, and then you need the verb es."
+    },
+    {
+     "text": "Buenos días. Mi nombre ser Olga Petrova.",
+     "right": false,
+     "tag": "es-infinitive-for-present",
+     "ru": "Ser — начальная форма. После mi nombre она превращается в es.",
+     "en": "Ser is the basic form. After mi nombre it becomes es."
+    }
+   ],
+   "translation_ru": "— Отель «Соль», доброе утро! — Доброе утро. Моё имя — Ольга Петрова.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "El centro es interesante, y ___ tiendas son excelentes.",
+   "full": "El centro es interesante, y las tiendas son excelentes.",
+   "options": [
+    {
+     "text": "los",
+     "right": false,
+     "tag": "es-los-for-las",
+     "ru": "«Магазины» рода не показывает, но tienda женского рода: las.",
+     "en": "Russian «магазины» shows no gender, but tienda is feminine: las."
+    },
+    {
+     "text": "las",
+     "right": true,
+     "tag": null,
+     "ru": "La tienda, а магазинов несколько: las tiendas.",
+     "en": "It is la tienda, and there are several shops: las tiendas."
+    },
+    {
+     "text": "la",
+     "right": false,
+     "tag": "es-singular-article-plural-noun",
+     "ru": "Tiendas — это уже несколько магазинов, поэтому и la меняется на las.",
+     "en": "Tiendas means several shops, so la changes too: las."
+    }
+   ],
+   "translation_ru": "Центр интересный, и магазины отличные.",
+   "gloss": "tienda — магазин"
+  },
+  {
+   "theme": "es-a0-plural",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¿El metro es grande?",
+   "full": "Sí, y los trenes son excelentes.",
+   "options": [
+    {
+     "text": "Sí, y los trenes son excelentes.",
+     "right": true,
+     "tag": null,
+     "ru": "Tren кончается на согласную, поэтому -es: los trenes.",
+     "en": "Tren ends in a consonant, so it takes -es: los trenes."
+    },
+    {
+     "text": "Sí, y los trens son excelentes.",
+     "right": false,
+     "tag": "es-plural-s-after-consonant",
+     "ru": "После согласной одной -s мало: tren, trenes.",
+     "en": "After a consonant -s alone is not enough: tren, trenes."
+    },
+    {
+     "text": "Sí, y los tren son excelentes.",
+     "right": false,
+     "tag": "es-singular-noun-plural-article",
+     "ru": "Los уже о нескольких, а tren осталось в единственном числе. Нужно los trenes.",
+     "en": "Los is for several, but tren is still singular. You need los trenes."
+    }
+   ],
+   "translation_ru": "— Метро большое? — Да, и поезда отличные.",
+   "gloss": "tren — поезд"
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "El tren es rápido, y los billetes son ___.",
+   "full": "El tren es rápido, y los billetes son baratos.",
+   "options": [
+    {
+     "text": "baratas",
+     "right": false,
+     "tag": "es-adj-fem-plural-for-masc",
+     "ru": "Baratas подходит к женскому роду, а billetes мужского: baratos.",
+     "en": "Baratas is feminine, but billetes is masculine: baratos."
+    },
+    {
+     "text": "barato",
+     "right": false,
+     "tag": "es-adj-singular-for-plural",
+     "ru": "Barato говорят об одном билете, а их несколько: baratos.",
+     "en": "Barato is for one ticket, but there are several: baratos."
+    },
+    {
+     "text": "baratos",
+     "right": true,
+     "tag": null,
+     "ru": "Los billetes: мужской род, билетов несколько, поэтому baratos.",
+     "en": "Los billetes is masculine and plural, so it is baratos."
+    }
+   ],
+   "translation_ru": "Поезд быстрый, и билеты дешёвые.",
+   "gloss": "barato — дешёвый"
+  },
+  {
+   "theme": "es-a0-adjectives",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¿Es una maleta negra?",
+   "full": "No, es una maleta roja.",
+   "options": [
+    {
+     "text": "No, es un maleta roja.",
+     "right": false,
+     "tag": "es-un-for-una",
+     "ru": "Un ставят перед мужским родом, а maleta женского: una maleta.",
+     "en": "Un goes before a masculine noun, but maleta is feminine: una maleta."
+    },
+    {
+     "text": "No, es una maleta roja.",
+     "right": true,
+     "tag": null,
+     "ru": "Maleta женского рода: и una, и roja.",
+     "en": "Maleta is feminine: both una and roja."
+    },
+    {
+     "text": "No, es una maleta rojo.",
+     "right": false,
+     "tag": "es-adj-masc-for-fem",
+     "ru": "«Чемодан» мужского рода, но maleta женского: roja.",
+     "en": "Russian «чемодан» is masculine, but maleta is feminine: roja."
+    }
+   ],
+   "translation_ru": "— Это чёрный чемодан? — Нет, это красный чемодан.",
+   "gloss": "negro — чёрный"
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Olga es ___, pero el pasaporte es español.",
+   "full": "Olga es rusa, pero el pasaporte es español.",
+   "options": [
+    {
+     "text": "rusa",
+     "right": true,
+     "tag": null,
+     "ru": "Ольга — женщина, поэтому rusa.",
+     "en": "Olga is a woman, so it is rusa."
+    },
+    {
+     "text": "ruso",
+     "right": false,
+     "tag": "es-adj-masc-for-fem",
+     "ru": "Ruso — мужской род, как español о паспорте. Ольга — женщина: rusa.",
+     "en": "Ruso is masculine, like español for the passport. Olga is a woman: rusa."
+    },
+    {
+     "text": "de rusa",
+     "right": false,
+     "tag": "es-de-before-nationality",
+     "ru": "De ставят перед местом: de Rusia. Перед rusa здесь de не нужно.",
+     "en": "De goes before the place: de Rusia. Before rusa you do not need de here."
+    }
+   ],
+   "translation_ru": "Ольга русская, но паспорт испанский.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-origin",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Откуда помидоры?»",
+   "full": "¿De dónde son los tomates?",
+   "options": [
+    {
+     "text": "¿Dónde son los tomates?",
+     "right": false,
+     "tag": "es-donde-without-de",
+     "ru": "Dónde — это «где». Чтобы вышло «откуда», нужно de.",
+     "en": "Dónde means where. To ask where something is from, you need de."
+    },
+    {
+     "text": "¿Desde dónde son los tomates?",
+     "right": false,
+     "tag": "es-desde-for-de",
+     "ru": "Desde тоже переводят как «из» или «от», но с ser о происхождении говорят de.",
+     "en": "Desde can mean from too, but with ser you ask about origin with de."
+    },
+    {
+     "text": "¿De dónde son los tomates?",
+     "right": true,
+     "tag": null,
+     "ru": "«Откуда» — это два слова: de dónde.",
+     "en": "Russian has one word here, Spanish has two: de dónde."
+    }
+   ],
+   "translation_ru": "Откуда помидоры?",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "La casa es pequeña, pero ___ vecinos son simpáticos.",
+   "full": "La casa es pequeña, pero nuestros vecinos son simpáticos.",
+   "options": [
+    {
+     "text": "nuestros",
+     "right": true,
+     "tag": null,
+     "ru": "Vecinos мужского рода, и их несколько: nuestros.",
+     "en": "Vecinos is masculine and plural: nuestros."
+    },
+    {
+     "text": "nuestro",
+     "right": false,
+     "tag": "es-possessive-singular-for-plural",
+     "ru": "Nuestro подходит к одному соседу. Перед vecinos нужно nuestros.",
+     "en": "Nuestro is for one neighbour. Before vecinos you need nuestros."
+    },
+    {
+     "text": "nuestras",
+     "right": false,
+     "tag": "es-nuestra-fem-for-masc",
+     "ru": "Русское «наши» одно для всех, а vecinos мужского рода: nuestros.",
+     "en": "Russian «наши» never changes, but vecinos is masculine: nuestros."
+    }
+   ],
+   "translation_ru": "Дом маленький, но наши соседи приятные.",
+   "gloss": "vecino — сосед"
+  },
+  {
+   "theme": "es-a0-possessives",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¿Ana y Luis son turistas?",
+   "full": "Sí, y su hotel es fantástico.",
+   "options": [
+    {
+     "text": "Sí, y sus hotel es fantástico.",
+     "right": false,
+     "tag": "es-sus-by-owners",
+     "ru": "Sus выбрали по двум хозяевам, а смотреть нужно на hotel. Он один: su.",
+     "en": "Sus was chosen by the two people, but the word hotel decides. It is one: su."
+    },
+    {
+     "text": "Sí, y su hotel es fantástico.",
+     "right": true,
+     "tag": null,
+     "ru": "Туристов двое, но отель один: su hotel.",
+     "en": "There are two tourists but one hotel: su hotel."
+    },
+    {
+     "text": "Sí, y ellos hotel es fantástico.",
+     "right": false,
+     "tag": "es-pronoun-for-possessive",
+     "ru": "Ellos значит «они». «Их отель» — это su hotel.",
+     "en": "Ellos means they. For their hotel you say su hotel."
+    }
+   ],
+   "translation_ru": "— Ана и Луис туристы? — Да, и их отель потрясающий.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-this",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "___ camisa es bonita, pero es pequeña.",
+   "full": "Esta camisa es bonita, pero es pequeña.",
+   "options": [
+    {
+     "text": "Este",
+     "right": false,
+     "tag": "es-este-for-esta",
+     "ru": "Este ставят перед мужским родом, а camisa женского: esta.",
+     "en": "Este goes before a masculine noun, but camisa is feminine: esta."
+    },
+    {
+     "text": "Esto",
+     "right": false,
+     "tag": "es-esto-before-noun",
+     "ru": "Esto не ставят перед существительным. Перед camisa нужно esta.",
+     "en": "Esto does not go before a noun. Before camisa you need esta."
+    },
+    {
+     "text": "Esta",
+     "right": true,
+     "tag": null,
+     "ru": "Camisa женского рода, рубашка одна: esta camisa.",
+     "en": "Camisa is feminine, and there is one: esta camisa."
+    }
+   ],
+   "translation_ru": "Эта рубашка красивая, но она маленькая.",
+   "gloss": "camisa — рубашка"
+  },
+  {
+   "theme": "es-a0-this",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Это Луис, наш водитель»?",
+   "full": "Este es Luis, nuestro conductor.",
+   "options": [
+    {
+     "text": "Este es Luis, nuestro conductor.",
+     "right": true,
+     "tag": null,
+     "ru": "Луис — мужчина, и его представляют словом este.",
+     "en": "Luis is a man, so you introduce him with este."
+    },
+    {
+     "text": "Esto es Luis, nuestro conductor.",
+     "right": false,
+     "tag": "es-esto-for-person",
+     "ru": "«Это» по-русски одно, а человека словом esto не представляют. О Луисе: este.",
+     "en": "Russian «это» never changes, but you do not introduce a person with esto. For Luis it is este."
+    },
+    {
+     "text": "Esta es Luis, nuestro conductor.",
+     "right": false,
+     "tag": "es-esta-for-este",
+     "ru": "Esta говорят о женщине. Луис мужчина: este.",
+     "en": "Esta is for a woman. Luis is a man: este."
+    }
+   ],
+   "translation_ru": "Это Луис, наш водитель.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-please-thanks",
+   "kind": "pick_word",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¡___ el mapa! La ciudad es grande.",
+   "full": "¡Muchas gracias por el mapa! La ciudad es grande.",
+   "options": [
+    {
+     "text": "Muchos gracias por",
+     "right": false,
+     "tag": "es-muchos-gracias",
+     "ru": "Перед gracias говорят muchas, а не muchos.",
+     "en": "Before gracias you say muchas, not muchos."
+    },
+    {
+     "text": "Muchas gracias por",
+     "right": true,
+     "tag": null,
+     "ru": "Готовая фраза: muchas gracias por и то, за что благодарят.",
+     "en": "The fixed phrase is muchas gracias por and then the thing you are thankful for."
+    },
+    {
+     "text": "Muchas gracias para",
+     "right": false,
+     "tag": "es-gracias-para",
+     "ru": "«За карту» здесь переводят через por, а не para: gracias por el mapa.",
+     "en": "For the map is por here, not para: gracias por el mapa."
+    }
+   ],
+   "translation_ru": "Большое спасибо за карту! Город большой.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-please-thanks",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¡El restaurante es excelente! Muchas gracias, Pablo.",
+   "full": "De nada. Es mi restaurante favorito.",
+   "options": [
+    {
+     "text": "Por favor. Es mi restaurante favorito.",
+     "right": false,
+     "tag": "es-por-favor-for-de-nada",
+     "ru": "По-русски и здесь «пожалуйста», но por favor говорят, когда просят. На gracias отвечают de nada.",
+     "en": "Russian has one word for both, but por favor is for asking. The answer to gracias is de nada."
+    },
+    {
+     "text": "Aquí tienes. Es mi restaurante favorito.",
+     "right": false,
+     "tag": "es-aqui-tienes-for-de-nada",
+     "ru": "Aquí tienes говорят, когда что-то подают. Здесь благодарят за совет: de nada.",
+     "en": "Aquí tienes is for handing something over. Here someone thanks you for a tip: de nada."
+    },
+    {
+     "text": "De nada. Es mi restaurante favorito.",
+     "right": true,
+     "tag": null,
+     "ru": "На «спасибо» отвечают de nada.",
+     "en": "The answer to thanks is de nada."
+    }
+   ],
+   "translation_ru": "— Ресторан отличный! Большое спасибо, Пабло. — Не за что. Это мой любимый ресторан.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-tener",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Yo tengo los billetes, y tú ___ los pasaportes.",
+   "full": "Yo tengo los billetes, y tú tienes los pasaportes.",
+   "options": [
+    {
+     "text": "tiene",
+     "right": false,
+     "tag": "es-tiene-for-all",
+     "ru": "Tiene говорят о нём или о ней: él tiene. С tú нужно tienes.",
+     "en": "Tiene is for he or she: él tiene. With tú you need tienes."
+    },
+    {
+     "text": "tienes",
+     "right": true,
+     "tag": null,
+     "ru": "С tú говорят tienes.",
+     "en": "With tú you say tienes."
+    },
+    {
+     "text": "tener",
+     "right": false,
+     "tag": "es-infinitive-for-present",
+     "ru": "Tener — начальная форма, «иметь». С tú она превращается в tienes.",
+     "en": "Tener is the basic form. With tú it becomes tienes."
+    }
+   ],
+   "translation_ru": "Билеты у меня, а паспорта у тебя.",
+   "gloss": "billete — билет"
+  },
+  {
+   "theme": "es-a0-tener",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Добрый день, у нас есть бронь»?",
+   "full": "Buenas tardes, tenemos una reserva.",
+   "options": [
+    {
+     "text": "Buenas tardes, tenemos una reserva.",
+     "right": true,
+     "tag": null,
+     "ru": "«У нас есть» — это одно слово: tenemos.",
+     "en": "Russian «у нас есть» is one word here: tenemos."
+    },
+    {
+     "text": "Buenas tardes, a nosotros una reserva.",
+     "right": false,
+     "tag": "es-a-mi-for-tengo",
+     "ru": "«У нас» переведено дословно, а глагола нет. Нужно tenemos.",
+     "en": "«У нас» is translated word for word, and there is no verb. You need tenemos."
+    },
+    {
+     "text": "Buenas tardes, tienemos una reserva.",
+     "right": false,
+     "tag": "es-tener-regular",
+     "ru": "В форме для «мы» остаётся e: не tienemos, а tenemos.",
+     "en": "The form for we keeps its e: not tienemos but tenemos."
+    }
+   ],
+   "translation_ru": "Добрый день, у нас есть бронь.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-numbers",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "(76) Perdón, ¿este autobús es el ___?",
+   "full": "(76) Perdón, ¿este autobús es el setenta y seis?",
+   "options": [
+    {
+     "text": "sesenta y seis",
+     "right": false,
+     "tag": "es-tens-mixed-up",
+     "ru": "Sesenta — это 60, вышло 66. Для 70 нужно setenta.",
+     "en": "Sesenta is 60, so this is 66. For 70 you need setenta."
+    },
+    {
+     "text": "sesenta y siete",
+     "right": false,
+     "tag": "es-tens-mixed-up",
+     "ru": "Это 67. В числе 76 сначала setenta, 70, потом seis.",
+     "en": "This is 67. In 76 you say setenta, 70, first, and then seis."
+    },
+    {
+     "text": "setenta y seis",
+     "right": true,
+     "tag": null,
+     "ru": "70 — setenta, 6 — seis, между ними y.",
+     "en": "70 is setenta, 6 is seis, with y between them."
+    }
+   ],
+   "translation_ru": "(76) Извините, это семьдесят шестой автобус?",
+   "gloss": "autobús — автобус"
+  },
+  {
+   "theme": "es-a0-numbers",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Perdón, ¿la excursión es cara?",
+   "full": "No, son veintiún euros.",
+   "options": [
+    {
+     "text": "No, son veintiún euro.",
+     "right": false,
+     "tag": "es-singular-after-one",
+     "ru": "После «двадцать один» по-русски единственное число, а здесь нужно множественное: euros.",
+     "en": "Russian uses the singular after 21, but Spanish needs the plural: euros."
+    },
+    {
+     "text": "No, son veintiún euros.",
+     "right": true,
+     "tag": null,
+     "ru": "21 пишут слитно, uno теряет -o, а euros во множественном числе.",
+     "en": "You write 21 as one word, uno loses its -o, and euros is plural."
+    },
+    {
+     "text": "No, son veintiuno euros.",
+     "right": false,
+     "tag": "es-uno-before-noun",
+     "ru": "Перед euros uno теряет -o: veintiún euros.",
+     "en": "Before euros uno loses its -o: veintiún euros."
+    }
+   ],
+   "translation_ru": "— Извините, экскурсия дорогая? — Нет, она стоит двадцать один евро.",
+   "gloss": "caro — дорогой"
+  },
+  {
+   "theme": "es-a0-tener-age-states",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Buenas noches. La llave, por favor. ___ sueño.",
+   "full": "Buenas noches. La llave, por favor. Tengo mucho sueño.",
+   "options": [
+    {
+     "text": "Tengo mucho",
+     "right": true,
+     "tag": null,
+     "ru": "«Хочу спать» — это tengo sueño, а «очень» здесь mucho.",
+     "en": "To be sleepy is tener sueño, and very is mucho here."
+    },
+    {
+     "text": "Tengo muy",
+     "right": false,
+     "tag": "es-muy-with-noun",
+     "ru": "«Очень» тянет к muy, но с sueño говорят mucho: tengo mucho sueño.",
+     "en": "Russian «очень» makes you think of muy, but with sueño you say mucho: tengo mucho sueño."
+    },
+    {
+     "text": "Estoy mucho",
+     "right": false,
+     "tag": "es-estar-with-hunger",
+     "ru": "Сонливость по-испански «имеют»: tengo sueño, а не estoy.",
+     "en": "In Spanish you have sleepiness: tengo sueño, not estoy."
+    }
+   ],
+   "translation_ru": "Добрый вечер. Ключ, пожалуйста. Я очень хочу спать.",
+   "gloss": "llave — ключ"
+  },
+  {
+   "theme": "es-a0-tener-age-states",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Es un billete de estudiante. ¿Eres estudiante?",
+   "full": "Sí, tengo veintiún años.",
+   "options": [
+    {
+     "text": "Sí, soy veintiún años.",
+     "right": false,
+     "tag": "es-ser-for-age",
+     "ru": "Soy подходит к soy estudiante, а о возрасте говорят tengo.",
+     "en": "Soy is right in soy estudiante, but for age you say tengo."
+    },
+    {
+     "text": "Sí, tengo veintiún año.",
+     "right": false,
+     "tag": "es-singular-after-one",
+     "ru": "По-русски «двадцать один год», а в испанском здесь множественное число: años.",
+     "en": "Russian uses the singular after 21, but Spanish has the plural here: años."
+    },
+    {
+     "text": "Sí, tengo veintiún años.",
+     "right": true,
+     "tag": null,
+     "ru": "Возраст «имеют»: tengo. И años здесь во множественном числе.",
+     "en": "You have your age: tengo. And años is plural here."
+    }
+   ],
+   "translation_ru": "— Это билет для студентов. Ты студент? — Да, мне двадцать один год.",
+   "gloss": "billete — билет"
+  },
+  {
+   "theme": "es-a0-estar-place",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Perdón, los billetes ___ en mi teléfono.",
+   "full": "Perdón, los billetes están en mi teléfono.",
+   "options": [
+    {
+     "text": "son",
+     "right": false,
+     "tag": "es-ser-for-place",
+     "ru": "Son говорят о том, какие они: son caros. Где они, говорит están.",
+     "en": "Son says what they are like: son caros. Están says where they are."
+    },
+    {
+     "text": "están",
+     "right": true,
+     "tag": null,
+     "ru": "Где билеты, говорят через estar. Их несколько: están.",
+     "en": "You say where the tickets are with estar. There are several: están."
+    },
+    {
+     "text": "está",
+     "right": false,
+     "tag": "es-esta-for-all",
+     "ru": "Está говорят об одном билете, а их несколько: están.",
+     "en": "Está is for one ticket, but there are several: están."
+    }
+   ],
+   "translation_ru": "Извините, билеты у меня в телефоне.",
+   "gloss": "billete — билет"
+  },
+  {
+   "theme": "es-a0-estar-place",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¡Hola, chicos! ¿Estáis en el hotel?",
+   "full": "No, estamos en la playa.",
+   "options": [
+    {
+     "text": "No, somos en la playa.",
+     "right": false,
+     "tag": "es-ser-for-place",
+     "ru": "Somos говорят о том, кто мы: somos turistas. Где мы, говорит estamos.",
+     "en": "Somos says who we are: somos turistas. Estamos says where we are."
+    },
+    {
+     "text": "No, estamos la playa.",
+     "right": false,
+     "tag": "es-en-omitted",
+     "ru": "Пропало en: «на пляже» — en la playa.",
+     "en": "En is lost: on the beach is en la playa."
+    },
+    {
+     "text": "No, estamos en la playa.",
+     "right": true,
+     "tag": null,
+     "ru": "Где вы сейчас, говорят через estar, и перед местом нужно en.",
+     "en": "You say where you are now with estar, and en goes before the place."
+    }
+   ],
+   "translation_ru": "— Привет, ребята! Вы в отеле? — Нет, мы на пляже.",
+   "gloss": "playa — пляж"
+  },
+  {
+   "theme": "es-a0-estar-feelings",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "El museo es grande, y ahora Iván ___ cansado.",
+   "full": "El museo es grande, y ahora Iván está cansado.",
+   "options": [
+    {
+     "text": "está",
+     "right": true,
+     "tag": null,
+     "ru": "Иван устал сейчас, поэтому está cansado.",
+     "en": "Iván is tired now, so it is está cansado."
+    },
+    {
+     "text": "es",
+     "right": false,
+     "tag": "es-ser-for-state",
+     "ru": "Es говорит, какой человек вообще. Об усталости сейчас говорят está.",
+     "en": "Es says what a person is like in general. For being tired now you say está."
+    },
+    {
+     "text": "tiene",
+     "right": false,
+     "tag": "es-tener-with-adjective",
+     "ru": "Tiene подходит к frío или sueño. С cansado нужно está.",
+     "en": "Tiene goes with frío or sueño. With cansado you need está."
+    }
+   ],
+   "translation_ru": "Музей большой, и теперь Иван устал.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-estar-feelings",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¡Hola, hija! ¿Cómo estás en Madrid?",
+   "full": "Estoy bien, mamá. La ciudad es fantástica.",
+   "options": [
+    {
+     "text": "Soy bien, mamá. La ciudad es fantástica.",
+     "right": false,
+     "tag": "es-ser-for-state",
+     "ru": "С bien о себе говорят не soy, а estoy.",
+     "en": "With bien you do not say soy about yourself. You say estoy."
+    },
+    {
+     "text": "Estoy bien, mamá. La ciudad es fantástica.",
+     "right": true,
+     "tag": null,
+     "ru": "Как ты сейчас, говорят через estar: estoy bien.",
+     "en": "You say how you are now with estar: estoy bien."
+    },
+    {
+     "text": "Me bien, mamá. La ciudad es fantástica.",
+     "right": false,
+     "tag": "es-me-mal",
+     "ru": "«Мне хорошо» переведено дословно, и глагола нет. Нужно estoy bien.",
+     "en": "This copies the Russian phrase word for word and has no verb. You need estoy bien."
+    }
+   ],
+   "translation_ru": "— Привет, дочка! Как ты там, в Мадриде? — У меня всё хорошо, мама. Город потрясающий.",
+   "gloss": "hija — дочь"
+  },
+  {
+   "theme": "es-a0-question-words",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Perdón, ¿___ mi maleta? No está aquí.",
+   "full": "Perdón, ¿dónde está mi maleta? No está aquí.",
+   "options": [
+    {
+     "text": "dónde es",
+     "right": false,
+     "tag": "es-ser-for-place",
+     "ru": "Глагол есть, но где вещь, спрашивают через está, а не es.",
+     "en": "There is a verb, but you ask where a thing is with está, not es."
+    },
+    {
+     "text": "dónde",
+     "right": false,
+     "tag": "es-estar-omitted",
+     "ru": "В «Где мой чемодан?» нет глагола, а здесь после dónde нужно está.",
+     "en": "The Russian question has no verb, but here you need está after dónde."
+    },
+    {
+     "text": "dónde está",
+     "right": true,
+     "tag": null,
+     "ru": "После dónde сразу глагол, и о месте вещи это está.",
+     "en": "The verb comes straight after dónde, and for the place of a thing it is está."
+    }
+   ],
+   "translation_ru": "Извините, где мой чемодан? Его здесь нет.",
+   "gloss": "maleta — чемодан"
+  },
+  {
+   "theme": "es-a0-question-words",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Чей это паспорт?»",
+   "full": "¿De quién es este pasaporte?",
+   "options": [
+    {
+     "text": "¿De quién es este pasaporte?",
+     "right": true,
+     "tag": null,
+     "ru": "«Чей» — это de quién, и сразу глагол es.",
+     "en": "Whose is de quién, and the verb es comes straight after it."
+    },
+    {
+     "text": "¿Quién es este pasaporte?",
+     "right": false,
+     "tag": "es-whose-without-de",
+     "ru": "Вышло «Кто этот паспорт?». Для «чей» нужно de.",
+     "en": "This asks who the passport is. For whose you need de."
+    },
+    {
+     "text": "¿De quién este pasaporte es?",
+     "right": false,
+     "tag": "es-question-subject-first",
+     "ru": "De quién верно, но es должно стоять сразу после него.",
+     "en": "De quién is right, but es must come straight after it."
+    }
+   ],
+   "translation_ru": "Чей это паспорт?",
+   "gloss": null
+  },
+  {
+   "theme": "es-a0-hay",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Perdón, nosotros no ___ reserva. ¿Hay una mesa?",
+   "full": "Perdón, nosotros no tenemos reserva. ¿Hay una mesa?",
+   "options": [
+    {
+     "text": "hay",
+     "right": false,
+     "tag": "es-hay-for-tener",
+     "ru": "Hay говорит, что где-то что-то есть. О том, что есть у нас, говорят tenemos.",
+     "en": "Hay says that something is in a place. For what we have you say tenemos."
+    },
+    {
+     "text": "tiene",
+     "right": false,
+     "tag": "es-tiene-for-all",
+     "ru": "Tiene говорят о нём или о ней. С nosotros нужно tenemos.",
+     "en": "Tiene is for he or she. With nosotros you need tenemos."
+    },
+    {
+     "text": "tenemos",
+     "right": true,
+     "tag": null,
+     "ru": "Брони нет у нас, у людей: nosotros no tenemos.",
+     "en": "We, people, do not have a booking: nosotros no tenemos."
+    }
+   ],
+   "translation_ru": "Извините, у нас нет брони. Есть столик?",
+   "gloss": "reserva — бронь"
+  },
+  {
+   "theme": "es-a0-hay",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «В нашем номере нет полотенец»?",
+   "full": "En nuestra habitación no hay toallas.",
+   "options": [
+    {
+     "text": "En nuestra habitación no son toallas.",
+     "right": false,
+     "tag": "es-ser-for-hay",
+     "ru": "No son toallas значит «это не полотенца». Что их нет в номере, говорит no hay.",
+     "en": "No son toallas means that these things are not towels. No hay says that there are none in the room."
+    },
+    {
+     "text": "En nuestra habitación no hay toallas.",
+     "right": true,
+     "tag": null,
+     "ru": "Есть ли что-то в каком-то месте, говорит hay. С «нет»: no hay.",
+     "en": "Hay says that something is in a place. With no it is no hay."
+    },
+    {
+     "text": "En nuestra habitación no toallas.",
+     "right": false,
+     "tag": "es-hay-omitted",
+     "ru": "Русское «нет» здесь — это no и глагол: no hay toallas.",
+     "en": "Russian «нет» is no and a verb here: no hay toallas."
+    }
+   ],
+   "translation_ru": "В нашем номере нет полотенец.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a1-ar-verbs",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Buenos días. Olga y yo ___ un piso pequeño.",
+   "full": "Buenos días. Olga y yo buscamos un piso pequeño.",
+   "options": [
+    {
+     "text": "buscan",
+     "right": false,
+     "tag": "es-verb-wrong-person",
+     "ru": "Buscan говорят о них. Olga y yo — это «мы»: buscamos.",
+     "en": "Buscan is for they. Olga y yo means we: buscamos."
+    },
+    {
+     "text": "buscamos",
+     "right": true,
+     "tag": null,
+     "ru": "Olga y yo — это «мы», окончание -amos: buscamos.",
+     "en": "Olga y yo means we, so the ending is -amos: buscamos."
+    },
+    {
+     "text": "buscar",
+     "right": false,
+     "tag": "es-infinitive-for-present",
+     "ru": "Buscar — форма из словаря, «искать». «Мы ищем» — buscamos.",
+     "en": "Buscar is the dictionary form. For we you need buscamos."
+    }
+   ],
+   "translation_ru": "Доброе утро. Мы с Ольгой ищем небольшую квартиру.",
+   "gloss": "piso — квартира"
+  },
+  {
+   "theme": "es-a1-ar-verbs",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Son treinta euros. ¿En efectivo?",
+   "full": "No, yo pago con tarjeta.",
+   "options": [
+    {
+     "text": "No, yo pago con tarjeta.",
+     "right": true,
+     "tag": null,
+     "ru": "О себе говорят с окончанием -o: yo pago.",
+     "en": "About yourself you use the ending -o: yo pago."
+    },
+    {
+     "text": "No, yo pagas con tarjeta.",
+     "right": false,
+     "tag": "es-verb-wrong-person",
+     "ru": "Окончание -as для tú. С yo нужно pago.",
+     "en": "The ending -as is for tú. With yo you need pago."
+    },
+    {
+     "text": "No, yo soy pago con tarjeta.",
+     "right": false,
+     "tag": "es-ser-before-verb",
+     "ru": "Глагол здесь уже есть: pago. Второй, soy, лишний.",
+     "en": "There is a verb here already: pago. You do not need soy."
+    }
+   ],
+   "translation_ru": "— С вас тридцать евро. Наличными? — Нет, я плачу картой.",
+   "gloss": "en efectivo — наличными"
+  },
+  {
+   "theme": "es-a1-er-ir-verbs",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Vivo en Sevilla. Dos amigas y yo ___ un apartamento.",
+   "full": "Vivo en Sevilla. Dos amigas y yo compartimos un apartamento.",
+   "options": [
+    {
+     "text": "compartimos",
+     "right": true,
+     "tag": null,
+     "ru": "Compartir кончается на -ir, поэтому «мы» — это -imos: compartimos.",
+     "en": "Compartir ends in -ir, so the form for we has -imos: compartimos."
+    },
+    {
+     "text": "compartemos",
+     "right": false,
+     "tag": "es-emos-for-imos",
+     "ru": "Окончание -emos у глаголов на -er: comemos. У compartir нужно -imos.",
+     "en": "The ending -emos is for -er verbs: comemos. Compartir takes -imos."
+    },
+    {
+     "text": "comparten",
+     "right": false,
+     "tag": "es-verb-wrong-person",
+     "ru": "Comparten говорят о них. Dos amigas y yo — это «мы»: compartimos.",
+     "en": "Comparten is for they. Dos amigas y yo means we: compartimos."
+    }
+   ],
+   "translation_ru": "Я живу в Севилье. Мы с двумя подругами делим квартиру.",
+   "gloss": "compartir — делить"
+  },
+  {
+   "theme": "es-a1-er-ir-verbs",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Hoy tenemos sopa de carne.",
+   "full": "Gracias, pero mi hermana no come carne.",
+   "options": [
+    {
+     "text": "Gracias, pero mi hermana no comes carne.",
+     "right": false,
+     "tag": "es-verb-wrong-person",
+     "ru": "Comes говорят с tú. О сестре нужно come.",
+     "en": "Comes goes with tú. About your sister you say come."
+    },
+    {
+     "text": "Gracias, pero mi hermana no comer carne.",
+     "right": false,
+     "tag": "es-infinitive-for-present",
+     "ru": "Comer — форма из словаря, «есть». О сестре говорят come.",
+     "en": "Comer is the dictionary form. About your sister you say come."
+    },
+    {
+     "text": "Gracias, pero mi hermana no come carne.",
+     "right": true,
+     "tag": null,
+     "ru": "Mi hermana — это «она», окончание -e: come.",
+     "en": "Mi hermana means she, so the ending is -e: come."
+    }
+   ],
+   "translation_ru": "— Сегодня у нас мясной суп. — Спасибо, но моя сестра не ест мясо.",
+   "gloss": "carne — мясо"
+  },
+  {
+   "theme": "es-a1-usted",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Buenas tardes, señores. ¿Ustedes ___ en la terraza?",
+   "full": "Buenas tardes, señores. ¿Ustedes comen en la terraza?",
+   "options": [
+    {
+     "text": "come",
+     "right": false,
+     "tag": "es-verb-wrong-person",
+     "ru": "Come спросили бы одного человека, с usted. Здесь ustedes: comen.",
+     "en": "You would say come to one person, with usted. Here it is ustedes: comen."
+    },
+    {
+     "text": "comes",
+     "right": false,
+     "tag": "es-verb-wrong-person",
+     "ru": "Comes — форма для tú. С ustedes нужно comen.",
+     "en": "Comes is the form for tú. With ustedes you need comen."
+    },
+    {
+     "text": "comen",
+     "right": true,
+     "tag": null,
+     "ru": "Ustedes берёт ту же форму, что ellos: comen.",
+     "en": "Ustedes takes the same form as ellos: comen."
+    }
+   ],
+   "translation_ru": "Добрый день, сеньоры. Вы будете есть на террасе?",
+   "gloss": "señores — сеньоры, господа"
+  },
+  {
+   "theme": "es-a1-usted",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Сеньор Петров, вы турист?»",
+   "full": "Señor Petrov, ¿usted es turista?",
+   "options": [
+    {
+     "text": "Señor Petrov, ¿usted es turista?",
+     "right": true,
+     "tag": null,
+     "ru": "Петров один, и говорят с ним вежливо: usted es.",
+     "en": "Petrov is one person, and you are polite to him: usted es."
+    },
+    {
+     "text": "Señor Petrov, ¿usted eres turista?",
+     "right": false,
+     "tag": "es-tu-form-with-usted",
+     "ru": "Eres — форма для tú. Usted берёт форму él: es.",
+     "en": "Eres is the form for tú. Usted takes the form of él: es."
+    },
+    {
+     "text": "Señor Petrov, ¿usted son turista?",
+     "right": false,
+     "tag": "es-plural-with-usted",
+     "ru": "Русское «вы» тянет к множественному числу, но usted — это один человек: es.",
+     "en": "Russian «вы» takes a plural verb, but usted is one person: es."
+    }
+   ],
+   "translation_ru": "Сеньор Петров, вы турист?",
+   "gloss": null
+  },
+  {
+   "theme": "es-a1-small-talk",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Buenas tardes, soy Javier. Este es el piso.",
+   "full": "Mucho gusto, yo soy Olga.",
+   "options": [
+    {
+     "text": "Mucha gusto, yo soy Olga.",
+     "right": false,
+     "tag": "es-mucha-gusto",
+     "ru": "Ольга скажет encantada, но mucho gusto у женщины то же, что у мужчины.",
+     "en": "Olga can say encantada, but mucho gusto is the same for a woman and a man."
+    },
+    {
+     "text": "Mucho gusto, yo soy Olga.",
+     "right": true,
+     "tag": null,
+     "ru": "Mucho gusto — готовая фраза, она не меняется.",
+     "en": "Mucho gusto is a fixed phrase. It does not change."
+    },
+    {
+     "text": "Muy gusto, yo soy Olga.",
+     "right": false,
+     "tag": "es-muy-with-noun",
+     "ru": "«Очень приятно» тянет к muy, а фраза звучит mucho gusto.",
+     "en": "Russian «очень» makes you think of muy, but the phrase is mucho gusto."
+    }
+   ],
+   "translation_ru": "— Добрый день, я Хавьер. Вот квартира. — Очень приятно, я Ольга.",
+   "gloss": "piso — квартира"
+  },
+  {
+   "theme": "es-a1-small-talk",
+   "kind": "pick_word",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "¡Hola, Vera! ¿___? ¿Estás contenta en Barcelona?",
+   "full": "¡Hola, Vera! ¿Qué tal? ¿Estás contenta en Barcelona?",
+   "options": [
+    {
+     "text": "Cómo tú",
+     "right": false,
+     "tag": "es-estar-omitted",
+     "ru": "«Как ты?» по-русски без глагола, а после cómo он здесь нужен: ¿Cómo estás?",
+     "en": "The Russian question has no verb, but here you need one after cómo: ¿Cómo estás?"
+    },
+    {
+     "text": "Cómo tus cosas",
+     "right": false,
+     "tag": "es-como-tus-cosas",
+     "ru": "«Как твои дела» переведено дословно, без глагола. Говорят ¿Qué tal?",
+     "en": "This copies the Russian question word for word, with no verb. You say ¿Qué tal?"
+    },
+    {
+     "text": "Qué tal",
+     "right": true,
+     "tag": null,
+     "ru": "¿Qué tal? — готовый вопрос «Как дела?», глагол в нём не нужен.",
+     "en": "¿Qué tal? is a fixed question, how are you. It needs no verb."
+    }
+   ],
+   "translation_ru": "Привет, Вера! Как дела? Тебе хорошо в Барселоне?",
+   "gloss": "contento — довольный"
+  },
+  {
+   "theme": "es-a1-adjective-order",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Mi teléfono no funciona aquí. Necesito una ___.",
+   "full": "Mi teléfono no funciona aquí. Necesito una tarjeta española.",
+   "options": [
+    {
+     "text": "tarjeta española",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала предмет, потом какой он: tarjeta española.",
+     "en": "First the thing, then what it is like: tarjeta española."
+    },
+    {
+     "text": "española tarjeta",
+     "right": false,
+     "tag": "es-nationality-before-noun",
+     "ru": "По-русски «испанская карта», а по-испански española стоит вторым: tarjeta española.",
+     "en": "Russian puts the nationality first, but in Spanish española comes second: tarjeta española."
+    },
+    {
+     "text": "tarjeta español",
+     "right": false,
+     "tag": "es-adj-masc-for-fem",
+     "ru": "Место верное, но tarjeta женского рода: española.",
+     "en": "The place is right, but tarjeta is feminine: española."
+    }
+   ],
+   "translation_ru": "Мой телефон здесь не работает. Мне нужна испанская сим-карта.",
+   "gloss": "necesito — мне нужно"
+  },
+  {
+   "theme": "es-a1-adjective-order",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как сказать: «Здесь есть общественный туалет?»",
+   "full": "¿Hay un baño público aquí?",
+   "options": [
+    {
+     "text": "¿Hay un público baño aquí?",
+     "right": false,
+     "tag": "es-type-adjective-before-noun",
+     "ru": "«Общественный» по-русски стоит первым, а público — вторым: baño público.",
+     "en": "Russian puts this word first, but público comes second: baño público."
+    },
+    {
+     "text": "¿Hay un baño público aquí?",
+     "right": true,
+     "tag": null,
+     "ru": "Público говорит о типе и стоит после предмета: baño público.",
+     "en": "Público names a type and comes after the thing: baño público."
+    },
+    {
+     "text": "¿Hay un baño pública aquí?",
+     "right": false,
+     "tag": "es-adj-fem-for-masc",
+     "ru": "Место верное, но baño мужского рода: público.",
+     "en": "The place is right, but baño is masculine: público."
+    }
+   ],
+   "translation_ru": "Здесь есть общественный туалет?",
+   "gloss": null
+  },
+  {
+   "theme": "es-a1-bien-or-bueno",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Buenos días. En mi habitación la ducha no funciona ___.",
+   "full": "Buenos días. En mi habitación la ducha no funciona bien.",
+   "options": [
+    {
+     "text": "bien",
+     "right": true,
+     "tag": null,
+     "ru": "Как работает душ? «Хорошо» — это bien.",
+     "en": "How does the shower work? For well you say bien."
+    },
+    {
+     "text": "buen",
+     "right": false,
+     "tag": "es-buen-after-verb",
+     "ru": "Buen ставят перед предметом: un buen hotel. О том, как душ работает, говорят bien.",
+     "en": "Buen goes before a thing: un buen hotel. For how the shower works you say bien."
+    },
+    {
+     "text": "buena",
+     "right": false,
+     "tag": "es-buen-after-verb",
+     "ru": "Buena значит «хорошая»: la ducha es buena. А как она работает, говорит bien.",
+     "en": "Buena says what a thing is like: la ducha es buena. Bien says how it works."
+    }
+   ],
+   "translation_ru": "Доброе утро. В моём номере плохо работает душ.",
+   "gloss": "ducha — душ"
+  },
+  {
+   "theme": "es-a1-bien-or-bueno",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Perdón, ¿hay un restaurante en esta calle?",
+   "full": "No, pero hay un buen restaurante en la plaza.",
+   "options": [
+    {
+     "text": "No, pero hay un bueno restaurante en la plaza.",
+     "right": false,
+     "tag": "es-bueno-before-noun",
+     "ru": "Перед restaurante слово bueno теряет -o: un buen restaurante.",
+     "en": "Before restaurante the word bueno loses its -o: un buen restaurante."
+    },
+    {
+     "text": "No, pero hay un bien restaurante en la plaza.",
+     "right": false,
+     "tag": "es-bien-before-noun",
+     "ru": "Bien значит «хорошо». Чтобы сказать «хороший ресторан», нужно buen.",
+     "en": "Bien means well. For a good restaurant you need buen."
+    },
+    {
+     "text": "No, pero hay un buen restaurante en la plaza.",
+     "right": true,
+     "tag": null,
+     "ru": "Restaurante мужского рода и стоит сразу после: un buen restaurante.",
+     "en": "Restaurante is masculine and comes straight after it: un buen restaurante."
+    }
+   ],
+   "translation_ru": "— Извините, на этой улице есть ресторан? — Нет, но на площади есть хороший ресторан.",
+   "gloss": null
+  },
+  {
+   "theme": "es-a1-el-or-un",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Perdón, ¿en esta calle hay ___ banco?",
+   "full": "Perdón, ¿en esta calle hay un banco?",
+   "options": [
+    {
+     "text": "el",
+     "right": false,
+     "tag": "es-el-after-hay",
+     "ru": "El говорят об уже знакомом банке. Здесь ищут любой, и после hay нужно un.",
+     "en": "El is for a bank you both know. Here any bank is fine, and after hay you need un."
+    },
+    {
+     "text": "un",
+     "right": true,
+     "tag": null,
+     "ru": "О банке говорят впервые, и после hay нужно un.",
+     "en": "The bank is mentioned for the first time, and after hay you need un."
+    },
+    {
+     "text": "uno",
+     "right": false,
+     "tag": "es-uno-before-noun",
+     "ru": "Uno говорят, когда считают. Перед banco нужно un.",
+     "en": "Uno is for counting. Before banco you need un."
+    }
+   ],
+   "translation_ru": "Извините, на этой улице есть банк?",
+   "gloss": null
+  },
+  {
+   "theme": "es-a1-el-or-un",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Perdón, ¿hay un café en la estación?",
+   "full": "Hay un café y un restaurante, pero ahora el restaurante está cerrado.",
+   "options": [
+    {
+     "text": "Hay un café y un restaurante, pero ahora el restaurante está cerrado.",
+     "right": true,
+     "tag": null,
+     "ru": "Ресторан уже назван в этой фразе, он знаком: el restaurante.",
+     "en": "The restaurant is already named in this sentence, so you know it: el restaurante."
+    },
+    {
+     "text": "Hay un café y un restaurante, pero ahora un restaurante está cerrado.",
+     "right": false,
+     "tag": "es-un-for-known",
+     "ru": "Un restaurante звучит как другой ресторан, ещё не названный. А этот уже назван: el restaurante.",
+     "en": "Un restaurante sounds like another restaurant, a new one. This one is already named: el restaurante."
+    },
+    {
+     "text": "Hay un café y un restaurante, pero ahora restaurante está cerrado.",
+     "right": false,
+     "tag": "es-article-omitted",
+     "ru": "По-русски артикля нет, а перед уже названным рестораном он нужен: el restaurante.",
+     "en": "Russian has no article, but the restaurant is already named and needs one: el restaurante."
+    }
+   ],
+   "translation_ru": "— Извините, на вокзале есть кафе? — Есть кафе и ресторан, но ресторан сейчас закрыт.",
+   "gloss": "cerrado — закрытый"
+  }
+ ],
+ "placement": []
+}

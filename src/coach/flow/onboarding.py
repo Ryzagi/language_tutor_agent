@@ -113,8 +113,8 @@ def topic_offered(learner: Learner) -> bool:
     return learner.lang == ENGLISH
 
 
-# The interests a pack has no sentences on yet, by language. A test holds this to what the packs' files hold.
-_PACK_UNWRITTEN = {"es": frozenset({"travel"})}
+# The interests a pack has no sentences on yet, by language: none now. A test holds this to what the packs' files hold.
+_PACK_UNWRITTEN: dict[str, frozenset[str]] = {}
 
 
 def interests_offered(learner: Learner) -> tuple[str, ...]:

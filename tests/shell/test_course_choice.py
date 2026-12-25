@@ -12,7 +12,7 @@ from coach.content.packs import read_pack
 from coach.engine.effects import LevelChanged, LevelUpCheckOffer, MoveDownOffer, ThemePassed
 from coach.engine.levels import Level
 from coach.engine.session import new_notebook
-from coach.flow import daily
+from coach.flow import daily, onboarding
 from coach.render import cards, texts_en, texts_ru
 from coach.render.callbacks import Menu, Prof
 from coach.store.learners import learner_tx
@@ -215,16 +215,25 @@ async def test_the_profile_offers_a_topic_of_his_own_in_english_only(harness, la
 
 @pytest.mark.parametrize("lang", ["en", "es", "zh"])
 async def test_the_sign_up_offers_the_interests_his_course_has_sentences_on(harness, lang):
-    """The Spanish pack holds no sentence on travel, so that button would change nothing for its learner."""
+    """Every pack holds sentences on travel, so every course offers that button."""
     await load_courses(harness.pool, T0, "es", "zh")
     await to_language(harness)
     await tap(harness, onb("language", lang))
-    travel = onb("interests", "travel")
-    assert (travel in harness.last(UID).buttons) is (lang != "es")
+    assert onb("interests", "travel") in harness.last(UID).buttons
     assert onb("interests", "medicine") in harness.last(UID).buttons
-    if lang == "es":
-        assert toast(await tap(harness, travel)) == texts_ru.TOAST_OLD_BUTTON
-        assert (await learner(harness.pool))["interests"] == []
+
+
+async def test_the_sign_up_hides_an_interest_his_course_has_no_sentences_on(harness, monkeypatch):
+    """A pack with no sentence on an interest does not offer it: that button would change nothing for its learner."""
+    monkeypatch.setattr(onboarding, "_PACK_UNWRITTEN", {"es": frozenset({"travel"})})
+    await load_courses(harness.pool, T0, "es", "zh")
+    await to_language(harness)
+    await tap(harness, onb("language", "es"))
+    travel = onb("interests", "travel")
+    assert travel not in harness.last(UID).buttons
+    assert onb("interests", "medicine") in harness.last(UID).buttons
+    assert toast(await tap(harness, travel)) == texts_ru.TOAST_OLD_BUTTON
+    assert (await learner(harness.pool))["interests"] == []
 
 
 @pytest.mark.parametrize("lang", ["en", "es", "zh"])
@@ -235,17 +244,29 @@ async def test_the_profile_offers_the_interests_his_course_has_sentences_on(harn
     before = (await learner(harness.pool))["interests"]
     await harness.say(UID, "/menu")
     await tap_profile(harness, "int", "menu")
-    travel = Prof(k="int", v="travel").pack()
-    assert (travel in harness.last(UID).buttons) is (lang != "es")
+    assert "travel" not in before
+    assert Prof(k="int", v="travel").pack() in harness.last(UID).buttons
     assert Prof(k="int", v="medicine").pack() in harness.last(UID).buttons
     await tap_profile(harness, "int", "travel")
-    assert ("travel" in (await learner(harness.pool))["interests"]) is (lang != "es")
-    if lang == "es":
-        assert (await learner(harness.pool))["interests"] == before
+    assert "travel" in (await learner(harness.pool))["interests"]
+
+
+async def test_the_profile_hides_an_interest_his_course_has_no_sentences_on(harness, monkeypatch):
+    monkeypatch.setattr(onboarding, "_PACK_UNWRITTEN", {"es": frozenset({"travel"})})
+    whole = await load_courses(harness.pool, T0, "es", "zh")
+    nb = new_notebook(Level.A1, whole.of("es").tmap)
+    await make_learner(harness.pool, whole, nb=nb, lang="es")
+    before = (await learner(harness.pool))["interests"]
+    await harness.say(UID, "/menu")
+    await tap_profile(harness, "int", "menu")
+    assert Prof(k="int", v="travel").pack() not in harness.last(UID).buttons
+    assert Prof(k="int", v="medicine").pack() in harness.last(UID).buttons
+    await tap_profile(harness, "int", "travel")
+    assert (await learner(harness.pool))["interests"] == before
 
 
 def test_a_pack_s_course_offers_the_interests_it_has_sentences_on():
-    """What the screens offer for a pack is what its stock files hold sentences on, travel among them for Chinese."""
+    """What the screens offer for a pack is what its stock files hold sentences on, travel among them."""
     from coach.flow.onboarding import interests_offered
 
     class Of:
