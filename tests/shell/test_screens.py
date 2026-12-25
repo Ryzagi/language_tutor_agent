@@ -23,6 +23,7 @@ from coach.store.learners import learner_tx
 from tests.shell.conftest import T0, make_learner
 
 TG = 1001
+HELP = texts_ru.HELP.format(language="английского")
 CREDITS = Misc(k="credits", v="1").pack()
 
 
@@ -184,7 +185,8 @@ async def answer_next(pool, contents, at: datetime, pick: str) -> None:
 
 
 async def test_stats_of_a_new_learner_say_something_before_his_first_answer(pool, content, contents):
-    """A learner opened her statistics three times on her first evening and read one line about mistakes (2026-12-23)."""
+    """A learner opened her statistics three times on her first evening and read one line about mistakes
+    (2026-12-23)."""
     nb = new_notebook(Level.B1, content.tmap)
     await make_learner(pool, content, nb=nb)
     (stats,) = await shown(pool, contents, screens.stats)
@@ -283,7 +285,7 @@ async def test_stats_ranks_the_top_families_of_the_last_two_weeks(pool, content,
 async def test_help_carries_the_credits_button_and_credits_answer_it(pool, content, contents):
     await make_learner(pool, content)
     button = Button(texts_ru.HELP_BUTTON_CREDITS, CREDITS)
-    assert await shown(pool, contents, screens.help) == [Send(Screen(texts_ru.HELP, rows=((button,),)))]
+    assert await shown(pool, contents, screens.help) == [Send(Screen(HELP, rows=((button,),)))]
     assert await shown(pool, contents, screens.credits) == [Send(Screen(texts_ru.CREDITS))]
     assert "/menu" in texts_ru.HELP  # the one command, and under it every button of the menu by its word
     assert all(
@@ -301,7 +303,7 @@ async def test_plan_stats_help_and_credits_through_the_bot(harness):
     assert harness.last(TG).text.endswith(texts_ru.STATS_NONE)
     await harness.say(TG, "/help")
     help_ = harness.last(TG)
-    assert (help_.text, help_.buttons) == (texts_ru.HELP, [CREDITS])
+    assert (help_.text, help_.buttons) == (HELP, [CREDITS])
     methods = await harness.tap(TG, CREDITS, message_id=help_.message_id)
     assert any(isinstance(m, AnswerCallbackQuery) for m in methods)
     assert harness.last(TG).text == texts_ru.CREDITS
@@ -315,4 +317,4 @@ async def test_a_command_mid_onboarding_returns_the_current_step(harness, comman
     await harness.say(TG, command)
     assert (harness.last(TG).text, harness.last(TG).buttons) == (step.text, step.buttons)
     await harness.say(TG, "/help")
-    assert harness.last(TG).text == texts_ru.HELP  # /help always works
+    assert harness.last(TG).text == HELP  # /help always works

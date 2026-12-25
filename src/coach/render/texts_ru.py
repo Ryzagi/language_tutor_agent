@@ -144,6 +144,14 @@ ONB_GREETING = (
     "твоего уровня и скажу, если что-то стоит подтянуть.\n\n"
     "Это ежедневная практика, которая помогает улучшить и закрепить знания языка."
 )
+# the greeting once more than English is taught: it comes before he picks the language, so it promises none
+ONB_GREETING_LANGUAGES = (
+    "👋 <b>Привет. Я помогаю тренировать иностранный язык.</b>\n\n"
+    "• Каждый день несколько коротких вопросов с объяснениями.\n"
+    "• В первую неделю ты разберёшь свою первую тему. Со второй недели я буду иногда проверять и основы ниже "
+    "твоего уровня и скажу, если что-то стоит подтянуть.\n\n"
+    "Это ежедневная практика, которая помогает улучшить и закрепить знания языка."
+)
 ONB_GO = "Начать"
 BUTTON_OTHER_LANGUAGE = "🌐 English"  # the other interface language, named in itself
 ONB_INTERESTS = (
@@ -167,14 +175,15 @@ ONB_CUSTOM_PROMPT = (
     "Пока предложения на неё не написаны, будут приходить общие."
 )
 TOPIC_REJECTED = "Тему «{topic}» я не смогу взять для предложений, поэтому они будут на общие темы."
-ONB_LEVEL = "📶 <b>Какой у тебя сейчас уровень английского?</b>\nОт него зависит, с каких тем начнём."
+ONB_LEVEL = "📶 <b>Какой у тебя сейчас уровень {language}?</b>\nОт него зависит, с каких тем начнём."
 LEVEL_BEGINNER = "Я начинаю с нуля"
-LEVEL_KNOW = "Я знаю свой уровень (A1–C1)"
+LEVEL_KNOW = "Я знаю свой уровень ({levels})"
+LEVELS_RANGE = "{first}–{last}"  # the levels he may name, when there are several
 LEVEL_UNSURE = "Не знаю точно (пройти мини-тест)"
 ONB_DECLARED = "📶 <b>Выбери свой уровень.</b>\nПотом его можно будет проверить тестом."
 ONB_CHECK_OFFER = (
     "🧭 <b>Хорошо, {level}. Хочешь проверить его тестом?</b>\n"
-    "В тесте 10 вопросов, это займёт несколько минут. Можно и сразу начать с {level}."
+    "В тесте {n} вопросов, это займёт несколько минут. Можно и сразу начать с {level}."
 )
 CHECK_TAKE = "Пройти тест"
 CHECK_SKIP = "Начать без теста"
@@ -298,7 +307,7 @@ HELP = (
     "• «Помощь» — эта справка\n"
     "• «Язык» — язык меню и сообщений\n\n"
     "«Не знаю» — честный ответ, выбирай его смело. Если с упражнением что-то не так, нажми «Сообщить о проблеме».\n\n"
-    "Это не полный курс английского, а ежедневная практика, которая помогает закрепить грамматику. "
+    "Это не полный курс {language}, а ежедневная практика, которая помогает закрепить грамматику. "
     "Уровень здесь — это оценка бота по грамматике и употреблению слов, а не сертификат.\n\n"
     "<i>Упражнения написаны с помощью ИИ и проверены.</i>\n\n"
     "<i>Чтобы бот становился лучше, твои нажатия кнопок, ответы и настройки (уровень, интересы, языки) записываются в "
@@ -370,6 +379,7 @@ PROFILE_LEVEL = (
     "📶 <b>Твой уровень в этом боте сейчас {level}.</b>\nЕсли выбрать другой, он сменится сразу. "
     "Уровни, темы которых у тебя уже пройдены, здесь не предлагаются."
 )
+PROFILE_NO_TEST = "Для этого языка теста уровня пока нет."
 PROFILE_NO_LEVELS = "<i>Сейчас нет уровня, на который можно перейти вручную.</i>"
 PROFILE_RETAKE_WAIT = "Тест уровня можно проходить заново раз в три месяца. Следующая попытка откроется <b>{date}</b>."
 PROFILE_LANG = "🌐 <b>На каком языке присылать объяснения?</b>"
@@ -460,7 +470,17 @@ BUTTON_LANGUAGE_ES = "Español · скоро"
 BUTTON_LANGUAGE_DE = "Deutsch · скоро"
 BUTTON_LANGUAGE_FR = "Français · скоро"
 BUTTON_LANGUAGE_ZH = "中文 · скоро"
-TOAST_LANGUAGE_SOON = "Скоро. Пока учим английский."
+BUTTON_TAUGHT_ES = "Español"  # the same two once their courses are there
+BUTTON_TAUGHT_ZH = "中文"
+TOAST_LANGUAGE_SOON = "Скоро. Пока учим {languages}."
+LANGUAGE_EN = "английский"  # the language he learns, as a subject or an object
+LANGUAGE_ES = "испанский"
+LANGUAGE_ZH = "китайский"
+LANGUAGE_EN_OF = "английского"  # and after "уровень" or "курс"
+LANGUAGE_ES_OF = "испанского"
+LANGUAGE_ZH_OF = "китайского"
+LANGUAGE_ANY_OF = "языка"  # before he has picked one
+LANGUAGES_LAST = "{others} и {last}"  # the last two of a list of languages
 INTEREST_MARVEL_RIVALS = "Marvel Rivals"
 INTEREST_CHATTING = "Общение"
 BUTTON_GAMES = "Игры ›"
@@ -482,7 +502,7 @@ FRIENDS_MORE = "и ещё {n}"
 FRIENDS_RULES = "<i>Здесь считаются закрытые дни, а не уровень.\nКаждый понедельник неделя начинается заново.</i>"
 FRIENDS_LINK = "Твоя ссылка для друзей:\n{link}"
 BUTTON_FRIENDS_SHARE = "📨 Позвать друга"
-FRIENDS_SHARE_TEXT = "Тренирую английский по паре вопросов в день. Давай вместе: будем видеть серии друг друга."
+FRIENDS_SHARE_TEXT = "Тренирую {language} по паре вопросов в день. Давай вместе: будем видеть серии друг друга."
 # A friend's name is never declined and nothing after it agrees with it: every text reads the same for a man and a
 # woman (2026-12-10).
 FRIENDS_JOINED = (
@@ -562,7 +582,7 @@ WEEKLY_MISTAKE = "🔎 Чаще всего возвращалась ошибка
 WEEKLY_NEXT = "➡️ Дальше в твоём плане: <b>{title}</b>"
 WEEKLY_PLACE = "🤝 Твоё место среди друзей на этой неделе: <b>{place} из {total}</b>"
 WEEKLY_CLOSE_FULL = "Ответы каждый день, все семь дней. Отличная неделя!"
-WEEKLY_CLOSE_GOOD = "Хороший ритм: так английский и закрепляется."
+WEEKLY_CLOSE_GOOD = "Хороший ритм: так {language} и закрепляется."
 WEEKLY_CLOSE_LIGHT = "Каждый ответ идёт в дело. Впереди новая неделя, продолжим."
 PROFILE_BUTTON_WEEKLY_ON = "Итоги недели: вкл"
 PROFILE_BUTTON_WEEKLY_OFF = "Итоги недели: выкл"

@@ -12,6 +12,7 @@ from types import ModuleType
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from coach.content.languages import ENGLISH
 from coach.content.model import Exercise
 from coach.engine.effects import (
     DayComplete,
@@ -348,9 +349,11 @@ async def present_effects(tx: LearnerTx, effects: Sequence[Effect], *, cause: st
         if screen is not None:
             level_offer = isinstance(effect, MoveDownOffer | LevelUpCheckOffer)
             outs.append(Send(screen, marks={"offer_day": _nb(tx).day} if level_offer else {}))
-    # Task 26: §14, the English explanations offer, once, after the first theme passed at B2 or above
-    if not tx.learner.english_offered and any(
-        isinstance(e, ThemePassed) and tx.content.tmap.get(e.theme_id).level >= Level.B2 for e in effects
+    # Task 26: §14, the English explanations offer, once, after the first theme of English passed at B2 or above
+    if (
+        tx.learner.lang == ENGLISH
+        and not tx.learner.english_offered
+        and any(isinstance(e, ThemePassed) and tx.content.tmap.get(e.theme_id).level >= Level.B2 for e in effects)
     ):
         tx.update(english_offered=True)
         t = _texts(tx)

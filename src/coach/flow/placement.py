@@ -4,19 +4,22 @@ with a line for every question he missed. A first run gives him his notebook and
 He who left mid-test gets a menu: finish the test, start from the estimate so far or, before any answer of a first run,
 start at the level he named or pick one.
 
+The questions are those of the language he learns. A course that ends below C1 places nobody above its last level
+(``highest``), and one with few themes asks as many questions as it has themes to ask about (``length``).
+
 Every engine call on his notebook assigns ``tx.nb`` and is logged under its own name. Every interface text is in his
 language (``texts.of``); the questions and why an answer is right (``explain_lang``) stay as they are."""
 
 import html
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import datetime
 from types import ModuleType
 
-from coach.content.model import PlacementQuestion
+from coach.content.model import Content, PlacementQuestion
 from coach.engine.effects import Effect
 from coach.engine.levels import Level
 from coach.engine.notebook import Outcome, ThemeState
-from coach.engine.placement import PlacementItem, estimate_rounded_down, next_item, record, result, start
+from coach.engine.placement import Placement, PlacementItem, estimate_rounded_down, next_item, record, result, start
 from coach.engine.placement import marks as placement_marks
 from coach.engine.rules import RULES
 from coach.engine.session import can_set_level, set_level
@@ -43,6 +46,18 @@ def _texts(tx: LearnerTx) -> ModuleType:
     return texts.of(tx.learner.language_code)
 
 
+def highest(content: Content) -> Level:
+    """The highest level the test, or a level named or picked, may place him at: C1, or the last level of his course."""
+    return min(content.tmap.highest() or Level.A0, Level.C1)
+
+
+async def length(tx: LearnerTx) -> int:
+    """How many questions a first run asks: each is on another theme, so a short course has fewer. 0: his course has no
+    test."""
+    themes = {item.theme_id for item in await _items(tx, _FIRST, await _questions(tx), start(None))}
+    return min(RULES.placement_questions, len(themes))
+
+
 async def begin(tx: LearnerTx, now: datetime, *, kind: str = _FIRST) -> list[Out]:
     """Start a run of ``kind`` and ask its first question; with a run already open, the resume menu. A first run, taken
     before he has a notebook, moves his onboarding to the placement step; a retake needs his notebook. The prior is the
@@ -55,10 +70,12 @@ async def begin(tx: LearnerTx, now: datetime, *, kind: str = _FIRST) -> list[Out
     pl = start(None)
     run = await placement_runs.create(tx, kind, pl)
     questions = await _questions(tx)
-    item = next_item(pl, await _items(tx, kind, questions))
-    assert item is not None, "the placement pool holds a question he has not seen"
+    items = await _items(tx, kind, questions, pl)
+    item = next_item(pl, items)
+    assert item is not None, "a run begins only in a course with placement questions (``length``)"
     await placement_runs.save(tx, run.id, pl, item.id)
-    return [Send(_question_screen(run.id, 1, questions[item.id], _texts(tx)))]
+    total = _total(pl, items, item)
+    return [Send(_question_screen(run.id, 1, questions[item.id], _texts(tx), total))]
 
 
 async def resume(tx: LearnerTx, now: datetime) -> list[Out]:
@@ -72,13 +89,16 @@ async def resume(tx: LearnerTx, now: datetime) -> list[Out]:
     rows = [_choice(run.id, t.PLACEMENT_BTN_CONTINUE, _CONTINUE)]
     answered = len(run.pl.answers)
     if answered:
-        text = t.PLACEMENT_RESUME.format(answered=answered, total=RULES.placement_questions)
-        estimate = estimate_rounded_down(run.pl).label
+        questions = await _questions(tx)
+        asked = questions.get(run.open_item or "")
+        total = _total(run.pl, await _items(tx, run.kind, questions, run.pl), None if asked is None else asked.item)
+        text = t.PLACEMENT_RESUME.format(answered=answered, total=total)
+        estimate = min(estimate_rounded_down(run.pl), highest(tx.content)).label
         rows.append(_choice(run.id, t.PLACEMENT_BTN_ESTIMATE.format(level=estimate), _ESTIMATE))
     else:
         text = t.PLACEMENT_RESUME_EMPTY
         if run.kind == _FIRST:  # a retake with no answers offers to continue only
-            declared = tx.learner.declared_level
+            declared = _declared(tx)
             if declared is not None:
                 rows.append(_choice(run.id, t.PLACEMENT_BTN_DECLARED.format(level=declared.label), _DECLARED))
             rows.append(_choice(run.id, t.PLACEMENT_BTN_PICK, _PICK))
@@ -102,7 +122,8 @@ async def answer(tx: LearnerTx, now: datetime, run_id: int, question: int, optio
     questions = await _questions(tx)
     asked = questions[run.open_item]
     if question == n - 1:  # a doubled tap, or the edit to the open question was lost: nothing is recorded
-        return [Edit(message_id, _question_screen(run.id, n, asked, t))]
+        total = _total(run.pl, await _items(tx, run.kind, questions, run.pl), asked.item)
+        return [Edit(message_id, _question_screen(run.id, n, asked, t, total))]
     if option != _DONT_KNOW and not 0 <= option < len(asked.options):
         return [Toast(t.TOAST_OLD_BUTTON)]
     if option == _DONT_KNOW:
@@ -112,21 +133,25 @@ async def answer(tx: LearnerTx, now: datetime, run_id: int, question: int, optio
     else:
         outcome, tag = Outcome.WRONG, asked.options[option].tag
     pl = record(run.pl, asked.item, outcome, tag)
-    item = next_item(pl, await _items(tx, run.kind, questions))
+    items = await _items(tx, run.kind, questions, pl)
+    item = next_item(pl, items)
     await placement_runs.save(tx, run.id, pl, None if item is None else item.id)
     if run.kind == _FIRST:
         tx.update(onboarding_at=now)
     if item is not None:
-        return [Edit(message_id, _question_screen(run.id, n + 1, questions[item.id], t))]
+        total = _total(pl, items, item)
+        return [Edit(message_id, _question_screen(run.id, n + 1, questions[item.id], t, total))]
     return _edited(await finish(tx, now), message_id)
 
 
 async def finish(tx: LearnerTx, now: datetime) -> list[Out]:
-    """End his open run: at its result when the test ran out, else at the estimate so far rounded down. A first run's
-    answers mark the themes below that level (§10); a retake's mark nothing."""
+    """End his open run: at its result when the test ran out, else at the estimate so far rounded down, and never
+    above the last level of his course. A first run's answers mark the themes below that level (§10); a retake's mark
+    nothing."""
     run = await placement_runs.open_run(tx)
     assert run is not None, "only an open run is finished"
-    level = result(run.pl) if run.open_item is None else estimate_rounded_down(run.pl)
+    measured = result(run.pl) if run.open_item is None else estimate_rounded_down(run.pl)
+    level = min(measured, highest(tx.content))
     marks = placement_marks(run.pl, level, tx.content.tmap) if run.kind == _FIRST else {}
     return await _place(tx, now, run, level, marks, by_test=True)
 
@@ -136,20 +161,28 @@ async def _menu(tx: LearnerTx, now: datetime, run: Run, option: int, message_id:
     t = _texts(tx)
     answered = len(run.pl.answers)
     skippable = run.kind == _FIRST and not answered  # a first run may be left for a level of his own before any answer
-    declared = tx.learner.declared_level
+    declared, top = _declared(tx), highest(tx.content)
     if option == _CONTINUE and run.open_item is not None:
-        open_question = (await _questions(tx))[run.open_item]
-        return [Edit(message_id, _question_screen(run.id, answered + 1, open_question, t))]
+        questions = await _questions(tx)
+        asked = questions[run.open_item]
+        total = _total(run.pl, await _items(tx, run.kind, questions, run.pl), asked.item)
+        return [Edit(message_id, _question_screen(run.id, answered + 1, asked, t, total))]
     if option == _ESTIMATE and answered:
         return _edited(await finish(tx, now), message_id)
     if option == _DECLARED and skippable and declared is not None:
         return _edited(await _place(tx, now, run, declared, {}, by_test=False), message_id)
     if option == _PICK and skippable:
-        levels = tuple(_choice(run.id, level.label, _PICKED + level) for level in Level if level <= Level.C1)
+        levels = tuple(_choice(run.id, level.label, _PICKED + level) for level in Level if level <= top)
         return [Edit(message_id, Screen(t.PLACEMENT_PICK_LEVEL, levels))]
-    if skippable and _PICKED <= option <= _PICKED + Level.C1:
+    if skippable and _PICKED <= option <= _PICKED + top:
         return _edited(await _place(tx, now, run, Level(option - _PICKED), {}, by_test=False), message_id)
     return [Toast(t.TOAST_OLD_BUTTON)]
+
+
+def _declared(tx: LearnerTx) -> Level | None:
+    """The level he named, or the last of his course when that is lower; None when he named none."""
+    declared = tx.learner.declared_level
+    return None if declared is None else min(declared, highest(tx.content))
 
 
 async def _place(
@@ -221,24 +254,40 @@ async def _missed(tx: LearnerTx, run: Run) -> list[str]:
 
 
 async def _questions(tx: LearnerTx) -> dict[str, PlacementQuestion]:
-    """The whole placement pool, held back or not, by item id: every answer is graded against it."""
-    return {q.item.id: q for q in await placement_pool(tx.conn)}
+    """The whole placement pool of the language he learns, held back or not, by item id: every answer is graded against
+    it."""
+    return {q.item.id: q for q in await placement_pool(tx.conn, tx.learner.lang)}
 
 
-async def _items(tx: LearnerTx, kind: str, questions: Mapping[str, PlacementQuestion]) -> list[PlacementItem]:
-    """The items a run of ``kind`` draws from (§10): a first run's are those not held back, a retake's those he has
-    never seen in any run."""
+async def _items(
+    tx: LearnerTx, kind: str, questions: Mapping[str, PlacementQuestion], pl: Placement
+) -> list[PlacementItem]:
+    """The items a run of ``kind`` that stands at ``pl`` draws from (§10): a first run's are those not held back, a
+    retake's those he has never seen in any run, and every item again once those he has not seen can no longer fill the
+    run: a small course has a few retakes' worth of questions."""
     if kind == _FIRST:
         return [q.item for q in questions.values() if not q.held_back]
     seen = await placement_runs.seen_items(tx)
-    return [q.item for q in questions.values() if q.item.id not in seen]
+    every = [q.item for q in questions.values()]
+    unseen = [item for item in every if item.id not in seen]
+    asked = {answer.item.theme_id for answer in pl.answers}
+    to_ask = min(RULES.placement_questions - len(pl.answers), len({item.theme_id for item in every} - asked))
+    return unseen if len({item.theme_id for item in unseen} - asked) >= to_ask else every
 
 
-def _question_screen(run_id: int, n: int, question: PlacementQuestion, t: ModuleType) -> Screen:
-    """Question ``n`` of the run: the calibration line over a bar of ``n`` filled cells, then the sentence and the
-    options laid out as an exercise's, each answered with ``Plc(run_id, n, option)``, then "I don't know" on a row of
-    its own."""
-    total = RULES.placement_questions
+def _total(pl: Placement, items: Sequence[PlacementItem], asked: PlacementItem | None) -> int:
+    """How many questions a run that stands at ``pl``, with ``asked`` open, will have had at its end: one on each theme
+    of ``items`` left to ask about, up to ``placement_questions`` in all."""
+    themes = {answer.item.theme_id for answer in pl.answers} | {item.theme_id for item in items}
+    return min(RULES.placement_questions, len(themes | ({asked.theme_id} if asked else set())))
+
+
+def _question_screen(
+    run_id: int, n: int, question: PlacementQuestion, t: ModuleType, total: int = RULES.placement_questions
+) -> Screen:
+    """Question ``n`` of the run's ``total``: the calibration line over a bar of ``n`` filled cells, then the sentence
+    and the options laid out as an exercise's, each answered with ``Plc(run_id, n, option)``, then "I don't know" on a
+    row of its own."""
     title = "\n".join([t.PLACEMENT_QUESTION.format(n=n, total=total), markup.bar(n, total)])
     rows = option_rows(question.options, lambda i: Plc(r=run_id, q=n, o=i).pack())
     rows.append((Button(t.BUTTON_DONT_KNOW, Plc(r=run_id, q=n, o=_DONT_KNOW).pack()),))

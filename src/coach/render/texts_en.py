@@ -143,6 +143,14 @@ ONB_GREETING = (
     "basics below your level too and tell you if something needs work.\n\n"
     "It's daily practice that helps you improve your English and make it stick."
 )
+# the greeting once more than English is taught: it comes before he picks the language, so it promises none
+ONB_GREETING_LANGUAGES = (
+    "👋 <b>Hi. I help you practice a foreign language.</b>\n\n"
+    "• Every day, a few short questions with explanations.\n"
+    "• In your first week, you'll work through your first topic. From your second week, I'll sometimes check the "
+    "basics below your level too and tell you if something needs work.\n\n"
+    "It's daily practice that helps you improve the language and make it stick."
+)
 ONB_GO = "Start"
 BUTTON_OTHER_LANGUAGE = "🌐 Русский"
 ONB_INTERESTS = (
@@ -166,14 +174,15 @@ ONB_CUSTOM_PROMPT = (
     "Until sentences on it are written, you'll get general ones."
 )
 TOPIC_REJECTED = "I can't use “{topic}” as a topic for sentences, so they'll be on general topics."
-ONB_LEVEL = "📶 <b>What's your English level right now?</b>\nIt decides which topics we start with."
+ONB_LEVEL = "📶 <b>What's your {language} level right now?</b>\nIt decides which topics we start with."
 LEVEL_BEGINNER = "I'm starting from zero"
-LEVEL_KNOW = "I know my level (A1 to C1)"
+LEVEL_KNOW = "I know my level ({levels})"
+LEVELS_RANGE = "{first} to {last}"  # the levels he may name, when there are several
 LEVEL_UNSURE = "Not sure (take a mini test)"
 ONB_DECLARED = "📶 <b>Choose your level.</b>\nYou can check it with a test afterwards."
 ONB_CHECK_OFFER = (
     "🧭 <b>OK, {level}. Want to check it with a test?</b>\n"
-    "The test has 10 questions and takes a few minutes. You can also start at {level} right away."
+    "The test has {n} questions and takes a few minutes. You can also start at {level} right away."
 )
 CHECK_TAKE = "Take the test"
 CHECK_SKIP = "Start without the test"
@@ -299,7 +308,7 @@ HELP = (
     "• “Language”: the language of the menu and messages\n\n"
     "“I don't know” is an honest answer, so feel free to pick it. If something is wrong with an exercise, tap "
     "“Report a problem”.\n\n"
-    "This isn't a full English course: it's daily practice that helps grammar stick. "
+    "This isn't a full {language} course: it's daily practice that helps grammar stick. "
     "Your level here is the bot's estimate for grammar and word usage, not a certificate.\n\n"
     "<i>The exercises were written with the help of AI and checked.</i>\n\n"
     "<i>To make the bot better, your button taps, answers and settings (level, interests, languages) are recorded in "
@@ -368,6 +377,7 @@ PROFILE_LEVEL = (
     "📶 <b>Your level in this bot is {level} right now.</b>\nIf you choose another one, it changes right away. "
     "Levels whose topics you've already finished aren't offered here."
 )
+PROFILE_NO_TEST = "There is no level test for this language yet."
 PROFILE_NO_LEVELS = "<i>There's no level you can switch to by hand right now.</i>"
 PROFILE_RETAKE_WAIT = "You can retake the level test once every three months. Your next try opens on <b>{date}</b>."
 PROFILE_LANG = "🌐 <b>Which language should the explanations be in?</b>"
@@ -460,7 +470,17 @@ BUTTON_LANGUAGE_ES = "Español · soon"
 BUTTON_LANGUAGE_DE = "Deutsch · soon"
 BUTTON_LANGUAGE_FR = "Français · soon"
 BUTTON_LANGUAGE_ZH = "中文 · soon"
-TOAST_LANGUAGE_SOON = "Coming soon. For now, we're learning English."
+BUTTON_TAUGHT_ES = "Español"  # the same two once their courses are there
+BUTTON_TAUGHT_ZH = "中文"
+TOAST_LANGUAGE_SOON = "Coming soon. For now, we're learning {languages}."
+LANGUAGE_EN = "English"  # the language he learns, as a subject or an object
+LANGUAGE_ES = "Spanish"
+LANGUAGE_ZH = "Chinese"
+LANGUAGE_EN_OF = "English"  # and before "level" or "course"
+LANGUAGE_ES_OF = "Spanish"
+LANGUAGE_ZH_OF = "Chinese"
+LANGUAGE_ANY_OF = "language"  # before he has picked one
+LANGUAGES_LAST = "{others} and {last}"  # the last two of a list of languages
 INTEREST_MARVEL_RIVALS = "Marvel Rivals"
 INTEREST_CHATTING = "Small talk"
 BUTTON_GAMES = "Games ›"
@@ -484,7 +504,9 @@ FRIENDS_MORE = "and {n} more"
 FRIENDS_RULES = "<i>This counts completed days, not level.\nThe week starts over every Monday.</i>"
 FRIENDS_LINK = "Your link for friends:\n{link}"
 BUTTON_FRIENDS_SHARE = "📨 Invite a friend"
-FRIENDS_SHARE_TEXT = "I'm practicing English with a couple of questions a day. Join me: we'll see each other's streaks."
+FRIENDS_SHARE_TEXT = (
+    "I'm practicing {language} with a couple of questions a day. Join me: we'll see each other's streaks."
+)
 # A friend's name is followed by nothing that tells a man from a woman: "they", never "he" or "she".
 FRIENDS_JOINED = (
     "🎉 A new friend joined through your link: {name}. Now you can see each other's streaks in “Friends” (/menu). "
@@ -561,7 +583,7 @@ WEEKLY_MISTAKE = "🔎 The mistake that came up most was on “{title}”: <b>{h
 WEEKLY_NEXT = "➡️ Next in your plan: <b>{title}</b>"
 WEEKLY_PLACE = "🤝 Your place among friends this week: <b>{place} of {total}</b>"
 WEEKLY_CLOSE_FULL = "Answers every day, all seven days. A great week!"
-WEEKLY_CLOSE_GOOD = "That's a good rhythm: this is how English sticks."
+WEEKLY_CLOSE_GOOD = "That's a good rhythm: this is how {language} sticks."
 WEEKLY_CLOSE_LIGHT = "Every answer helps. A new week is ahead, so let's keep going."
 PROFILE_BUTTON_WEEKLY_ON = "Weekly note: on"
 PROFILE_BUTTON_WEEKLY_OFF = "Weekly note: off"

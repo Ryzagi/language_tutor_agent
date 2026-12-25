@@ -366,7 +366,7 @@ async def _screen(tx: LearnerTx, now: datetime, bot_username: str, seeds: Callab
     ids = await friends.friend_ids(tx.conn, tx.learner.id)
     blocks = [await _board(tx, now, ids), t.FRIENDS_RULES] if ids else [t.FRIENDS_NONE]
     text = "\n\n".join([*blocks, t.FRIENDS_LINK.format(link=link)])
-    share = Button(t.BUTTON_FRIENDS_SHARE, url=_share_url(link, t))
+    share = Button(t.BUTTON_FRIENDS_SHARE, url=_share_url(link, tx.learner.lang, t))
     return Screen(text, ((share,), (Button(t.BUTTON_FRIENDS_MANAGE, _MANAGE),)))
 
 
@@ -544,6 +544,8 @@ def _line(place: int, standing: Standing, now: datetime, t: ModuleType, *, you: 
     return line
 
 
-def _share_url(link: str, t: ModuleType) -> str:
-    """Telegram's share link: a chat picker that sends the invite link with a short text, in his language."""
-    return f"{_SHARE}?{urlencode({'url': link, 'text': t.FRIENDS_SHARE_TEXT}, quote_via=quote)}"
+def _share_url(link: str, lang: str, t: ModuleType) -> str:
+    """Telegram's share link: a chat picker that sends the invite link with a short text, in his interface language,
+    that names ``lang``, the language he learns."""
+    text = t.FRIENDS_SHARE_TEXT.format(language=texts.language(lang, t))
+    return f"{_SHARE}?{urlencode({'url': link, 'text': text}, quote_via=quote)}"

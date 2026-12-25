@@ -590,7 +590,10 @@ async def test_the_code_is_made_once_and_the_link_and_the_share_button_carry_it(
     assert manage == MANAGE
     parts = urlsplit(share)
     assert (parts.scheme, parts.netloc, parts.path) == ("https", "t.me", "/share/url")
-    assert parse_qs(parts.query) == {"url": [link], "text": [texts_ru.FRIENDS_SHARE_TEXT]}
+    assert parse_qs(parts.query) == {
+        "url": [link],
+        "text": ["Тренирую английский по паре вопросов в день. Давай вместе: будем видеть серии друг друга."],
+    }
     await harness.say(UID, "/profile")
     profile = harness.last(UID)
     assert FRIENDS_TAP in profile.buttons

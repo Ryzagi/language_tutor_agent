@@ -5,6 +5,7 @@ A learner's language is English when his ``language_code`` starts with "en", in 
 missing code too. The code is the one Telegram gave at his sign-up until he picks a language in the menu, which stores
 "ru" or "en" in its place. A stranger, who has no row yet, is answered by the code of his Telegram client."""
 
+from collections.abc import Sequence
 from datetime import date
 from types import ModuleType
 
@@ -35,6 +36,27 @@ def lang(language_code: str | None) -> str:
 def of(language_code: str | None) -> ModuleType:
     """The texts module of the language ``lang`` reads in ``language_code``."""
     return texts_en if lang(language_code) == "en" else texts_ru
+
+
+def language(code: str, t: ModuleType) -> str:
+    """The language he learns, ``code``, named in the texts ``t`` as a subject or an object."""
+    names: dict[str, str] = {"en": t.LANGUAGE_EN, "es": t.LANGUAGE_ES, "zh": t.LANGUAGE_ZH}
+    return names[code]
+
+
+def language_of(code: str | None, t: ModuleType) -> str:
+    """The same after "the level of" or "a course of", in the genitive in Russian; without a ``code`` just "the
+    language", for one who has not picked his yet."""
+    any_language: str = t.LANGUAGE_ANY_OF
+    names: dict[str | None, str] = {"en": t.LANGUAGE_EN_OF, "es": t.LANGUAGE_ES_OF, "zh": t.LANGUAGE_ZH_OF}
+    return names.get(code, any_language)
+
+
+def languages(codes: Sequence[str], t: ModuleType) -> str:
+    """Several languages as one list: "English, Spanish and Chinese"."""
+    *others, last = [language(code, t) for code in codes]
+    listed: str = t.LANGUAGES_LAST.format(others=", ".join(others), last=last) if others else last
+    return listed
 
 
 def day(when: date, language_code: str | None) -> str:

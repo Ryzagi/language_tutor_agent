@@ -21,7 +21,7 @@ from coach.engine.rules import RULES
 from coach.engine.session import new_notebook
 from coach.flow import daily, onboarding, profile
 from coach.flow.out import Screen, Send
-from coach.render import cards, texts_en, texts_ru
+from coach.render import cards, texts, texts_en, texts_ru
 from coach.render.callbacks import Ans, Menu, Onb
 from coach.render.texts import day as written_day
 from coach.store import stock
@@ -43,6 +43,8 @@ from tests.shell.test_friends import (
 )
 
 UID, STRANGER = 1001, 2002
+ENGLISH_HELP = texts_en.HELP.format(language="English")
+RUSSIAN_HELP = texts_ru.HELP.format(language="английского")
 CYRILLIC = re.compile(r"[Ѐ-ӿ]")
 SCREENS = ["plan", "stats", "profile", "friends", "help"]
 FULL = ["today", "plan", "stats", "words", "friends", "profile", "help"]
@@ -124,7 +126,7 @@ async def test_every_screen_of_the_menu_comes_in_english_to_an_english_learner(h
         "stats": (texts_en.STATS_TITLE, stats_title),
         "profile": ("👤 <b>Profile</b>", texts_en.INTEREST_GENERAL),
         "friends": (texts_en.FRIENDS_NONE, texts_en.FRIENDS_LINK.split(":")[0]),
-        "help": (texts_en.HELP, texts_en.HELP),
+        "help": (ENGLISH_HELP, ENGLISH_HELP),
     }[key]
     assert all(part in opened.text for part in expected), opened.text
 
@@ -141,7 +143,7 @@ async def test_every_screen_of_the_menu_still_comes_in_russian_to_a_russian_lear
         "stats": (texts_ru.STATS_TITLE, stats_title),
         "profile": ("👤 <b>Профиль</b>", texts_ru.INTEREST_GENERAL),
         "friends": (texts_ru.FRIENDS_NONE,),
-        "help": (texts_ru.HELP,),
+        "help": (RUSSIAN_HELP,),
     }[key]
     assert all(part in opened.text for part in expected), opened.text
 
@@ -572,7 +574,7 @@ async def test_the_language_is_switched_from_the_menu_in_the_menu_s_own_message(
     assert toast(calls) == now.TOAST_UI_LANG_SET
     assert (await learner(harness.pool, UID))["language_code"] == ("en" if now is texts_en else "ru")
     await harness.say(UID, "/help", language_code=stored)  # what comes next is in it, whatever his Telegram says
-    assert harness.last(UID).text == now.HELP
+    assert harness.last(UID).text == now.HELP.format(language=texts.language_of("en", now))
 
 
 async def test_the_language_is_switched_from_the_onboarding_menu_and_the_setup_goes_on_in_it(harness):

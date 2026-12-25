@@ -6,7 +6,7 @@ from types import ModuleType
 
 from coach.engine.rules import RULES
 from coach.flow.out import Button, Screen
-from coach.render import markup
+from coach.render import markup, texts
 from coach.render.callbacks import Menu, Rule
 
 DAYS = 7
@@ -45,7 +45,7 @@ class Week:
     place: tuple[int, int] | None = None  # his place on the friends board, and how many are on it
 
 
-def note_screen(week: Week, t: ModuleType) -> Screen:
+def note_screen(week: Week, t: ModuleType, lang: str = "en") -> Screen:
     """The note: his days and answers, what he learned or practises, his recurring mistake, what is next and his place
     among friends, then a closing line. What has nothing to show is left out, and so is the last place among friends:
     a note never reads as a reproach. Under it the day's question, and the rule of the mistake when its card can be
@@ -59,7 +59,7 @@ def note_screen(week: Week, t: ModuleType) -> Screen:
     if week.place is not None and week.place[0] < week.place[1]:
         place, total = week.place
         ahead.append(t.WEEKLY_PLACE.format(place=place, total=total))
-    blocks = [[t.WEEKLY_TITLE], _counts(week, t), _topics(week, t), ahead, [_closing(week, t)]]
+    blocks = [[t.WEEKLY_TITLE], _counts(week, t), _topics(week, t), ahead, [_closing(week, t, lang)]]
     rows = [(Button(t.MENU_BUTTON_TODAY, Menu(k="today").pack()),)]
     if mistake is not None and mistake.serial is not None:
         rows.append((Button(t.BUTTON_RULE, Rule(s=mistake.serial).pack()),))
@@ -95,11 +95,11 @@ def _topics(week: Week, t: ModuleType) -> list[str]:
     return [t.DAY_CARD_PROGRESS.format(title=title, bar=bar, counter=counter, top=top)]
 
 
-def _closing(week: Week, t: ModuleType) -> str:
+def _closing(week: Week, t: ModuleType, lang: str) -> str:
     if week.days >= DAYS:
         line: str = t.WEEKLY_CLOSE_FULL
     elif week.days >= _GOOD_FROM:
-        line = t.WEEKLY_CLOSE_GOOD
+        line = t.WEEKLY_CLOSE_GOOD.format(language=texts.language(lang, t))
     else:
         line = t.WEEKLY_CLOSE_LIGHT
     return line

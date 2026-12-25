@@ -21,7 +21,7 @@ from coach.engine.reviews import start_reviews
 from coach.engine.session import new_notebook, set_paused
 from coach.flow import weekly
 from coach.flow.out import sends_from_json
-from coach.render import markup, texts_en, texts_ru
+from coach.render import markup, texts, texts_en, texts_ru
 from coach.render.callbacks import Ans, Menu, Misc, Prof, Rule
 from coach.render.exercise import rule_card_screen
 from coach.render.weekly import Mistake, Practising, Week, note_screen
@@ -418,8 +418,9 @@ def test_a_streak_of_one_and_a_mistake_made_once_are_left_out(t):
 
 @BOTH
 def test_the_closing_line_changes_with_the_week(t):
+    good = t.WEEKLY_CLOSE_GOOD.format(language=texts.language("en", t))
     closings = [note_screen(replace(FULL, days=n), t).text.split("\n\n")[-1] for n in range(1, 8)]
-    assert closings == [t.WEEKLY_CLOSE_LIGHT] * 3 + [t.WEEKLY_CLOSE_GOOD] * 3 + [t.WEEKLY_CLOSE_FULL]
+    assert closings == [t.WEEKLY_CLOSE_LIGHT] * 3 + [good] * 3 + [t.WEEKLY_CLOSE_FULL]
 
 
 @BOTH

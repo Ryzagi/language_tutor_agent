@@ -48,12 +48,13 @@ from coach.flow.onboarding import (
     _ordered,
     _paces,
     _pairs,
-    _picked,
     _questions_label,
     _texts,
+    _topic_row,
     _zone_label,
     city,
     keep_topic,
+    topic_offered,
 )
 from coach.flow.out import Button, Out, Screen, Send, Toast
 from coach.render import texts
@@ -146,6 +147,8 @@ def _interest(tx: LearnerTx, value: str, message_id: int | None) -> list[Out]:
     """The interests screen or the games, his own topic asked for as onboarding asks for it, or one interest switched
     on or off in the list it sits in; the last one stays."""
     t = _texts(tx.learner)
+    if value == _CUSTOM and not topic_offered(tx.learner):
+        return _old(tx)
     if value == _CUSTOM:  # asked with a way back: that tap, as any other of his, stops waiting for the topic
         tx.update(waiting_for=_WAITING_CUSTOM)
         back = _button(t.BUTTON_TOPIC_BACK, "int", _MENU)
@@ -248,7 +251,10 @@ async def _level(tx: LearnerTx, value: str, message_id: int | None) -> list[Out]
 
 
 async def _retake(tx: LearnerTx, now: datetime) -> list[Out]:
-    """A retake of the placement test: a run left open is resumed; else a new one, once per ``retake_every_days``."""
+    """A retake of the placement test: a run left open is resumed; else a new one, once per ``retake_every_days``.
+    A course without placement questions has none to take."""
+    if await placement_flow.length(tx) == 0:
+        return [Send(Screen(_texts(tx.learner).PROFILE_NO_TEST))]
     if await placement_runs.open_run(tx) is None:
         last, zone = tx.learner.last_placement_at, tx.learner.zone
         assert zone is not None, "a learner past onboarding has a zone"
@@ -360,8 +366,8 @@ def _interests_screen(learner: Learner) -> Screen:
     parts = [t.PROFILE_INTERESTS]
     if learner.custom_interest is not None:
         parts.append(t.ONB_CUSTOM_LINE.format(custom=html.escape(learner.custom_interest)))
-    custom = _interest_button(_picked(t.INTEREST_CUSTOM, learner.custom_interest is not None, t), _CUSTOM)
-    return _sub_screen("\n\n".join(parts), [*_pairs(_interest_buttons(learner, _interest_button)), (custom,)], t)
+    rows = [*_pairs(_interest_buttons(learner, _interest_button)), *_topic_row(learner, _interest_button)]
+    return _sub_screen("\n\n".join(parts), rows, t)
 
 
 def _games_screen(learner: Learner) -> Screen:

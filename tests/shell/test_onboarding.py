@@ -262,7 +262,7 @@ async def test_a_language_coming_soon_answers_with_a_notice_keeps_the_screen_and
     shown = harness.last(UID)
     for n in (1, 2):
         calls = await tap(harness, onb("language", code))
-        assert toast(calls) == texts_ru.TOAST_LANGUAGE_SOON
+        assert toast(calls) == "Скоро. Пока учим английский."
         assert not [m for m in calls if isinstance(m, SendMessage | EditMessageText)]  # the screen stays as it is
         assert harness.last(UID) == shown
         assert await events(harness.pool, "language_wanted") == [{"lang": code}] * n  # every tap
@@ -403,7 +403,7 @@ async def test_he_may_declare_a1_to_c1_and_is_offered_the_test(harness):
     assert (await learner(harness.pool))["declared_level"] is None
     await tap(harness, onb("declared", "B1"))
     offer = harness.last(UID)
-    assert offer.text == texts_ru.ONB_CHECK_OFFER.format(level="B1")
+    assert offer.text == texts_ru.ONB_CHECK_OFFER.format(level="B1", n=10)
     assert offer.buttons == [onb("check", "1"), onb("check", "0")]
     assert (await learner(harness.pool))["declared_level"] == 3
 
@@ -412,10 +412,10 @@ async def test_the_know_button_names_the_levels_its_picker_offers(harness):
     await to_interests(harness)
     await tap(harness, onb("interests", "general"))
     labels = {data: text for text, data in keyboard(await tap(harness, onb("interests", "done")))}
-    assert labels[onb("level", "know")] == texts_ru.LEVEL_KNOW
+    assert labels[onb("level", "know")] == "Я знаю свой уровень (A1–C1)"
     await tap(harness, onb("level", "know"))
     offered = [Onb.unpack(data).v for data in harness.last(UID).buttons]
-    assert texts_ru.LEVEL_KNOW.endswith(f"({offered[0]}–{offered[-1]})")  # A1–C1
+    assert labels[onb("level", "know")].endswith(f"({offered[0]}–{offered[-1]})")  # A1–C1
 
 
 @pytest.mark.parametrize("taps", [[("level", "unsure")], [("level", "know"), ("declared", "B1"), ("check", "1")]])

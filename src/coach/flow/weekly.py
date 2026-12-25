@@ -57,7 +57,7 @@ async def queue(tx: LearnerTx, now: datetime) -> bool:
         return False
     zone = ZoneInfo(learner.zone)
     until = datetime.combine(now.astimezone(zone).date(), UNTIL, tzinfo=zone).astimezone(UTC)
-    screen = note_screen(week, texts.of(learner.language_code))
+    screen = note_screen(week, texts.of(learner.language_code), learner.lang)
     await outbox.enqueue(
         tx.conn, learner.id, "notice", [Send(screen)], learner_day=nb.day, due_at=now, expires_at=until
     )

@@ -1,5 +1,5 @@
 """Onboarding (§7, in the order the founder set on 2026-12-08, with the language added on 2026-12-09): the greeting,
-the language he learns (English; the others, Chinese among them, are shown as coming soon), his interests, his level
+the language he learns (each one with live themes; the others are shown as coming soon), his interests, his level
 by one of three paths, which gives him his notebook, then the setup: how many questions a day, his time zone and his
 daily time. The first session starts when he picks his time, after the closing message; no question is served before.
 A tap counts only while he is on its step, so a tap on a passed step, or one redelivered, is an old button. /start,
@@ -14,12 +14,13 @@ signed up with "ru", 2026-12-23), so the greeting carries a button that switches
 Every engine call on his notebook assigns ``tx.nb`` and is logged under its own name."""
 
 import html
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
 from datetime import datetime, time
 from types import ModuleType
 from zoneinfo import ZoneInfo
 
-from coach.content.model import GAMES, INTERESTS
+from coach.content.languages import ENGLISH
+from coach.content.model import GAMES, INTERESTS, Content
 from coach.engine.levels import Level
 from coach.engine.notebook import Notebook, ThemeState
 from coach.engine.session import new_notebook, set_questions
@@ -30,9 +31,7 @@ from coach.render import texts
 from coach.render.callbacks import Onb
 from coach.store.learners import Learner, LearnerTx
 
-_TAUGHT = "en"  # the one language taught so far
-# the language screen's buttons, by code: English, then those coming soon
-_LANGUAGES = (_TAUGHT, "es", "de", "fr", "zh")
+_LANGUAGES = (ENGLISH, "es", "de", "fr", "zh")  # the language screen's, by code: those taught stand first
 _OTHER_LANGUAGE = "lang"  # the value of the greeting's button that switches the interface language
 _CUSTOM = "custom"  # the interest of his own topic, listed after the built-in ones while he has one
 _CUSTOM_LENGTH = 40  # the characters kept of his own topic
@@ -41,7 +40,7 @@ _GAMES_BUTTON = "games"  # the value of the button that switches the interests s
 _BACK = "back"  # the value of the games' button back to the interests screen, in the start flow
 # the interests screen's items: the built-in interests with the games behind one button, at the first game's place
 _FIRST_SCREEN: tuple[str, ...] = tuple(dict.fromkeys(_GAMES_BUTTON if name in GAMES else name for name in INTERESTS))
-_DECLARABLE = tuple(level.label for level in Level if Level.A1 <= level <= Level.C1)  # no C2 (§7, §10)
+_LOWEST_DECLARED = Level.A1  # up to ``placement.highest``: the course's last level, never C2 (§7, §10)
 _QUESTIONS = ("1", "3", "5", "10")
 _RECOMMENDED = frozenset({"3", "5"})
 ZONES: tuple[str, ...] = (  # the zones he picks from, by UTC offset, in page order, eight to a page
@@ -72,7 +71,7 @@ _KEYS: dict[str, tuple[str, frozenset[str]]] = {  # an Onb key: the step it coun
     "language": ("language", frozenset(_LANGUAGES)),
     "interests": ("interests", frozenset({*INTERESTS, _CUSTOM, _GAMES_BUTTON, _BACK, "done"})),
     "level": ("level", frozenset({"beginner", "know", "unsure"})),
-    "declared": ("declared", frozenset(_DECLARABLE)),
+    "declared": ("declared", frozenset(level.label for level in Level if Level.A1 <= level <= Level.C1)),
     "check": ("declared", frozenset({"1", "0"})),
     "questions": ("questions", frozenset(_QUESTIONS)),
     "fast": ("questions", frozenset({"1", "0"})),
@@ -86,15 +85,31 @@ def _texts(learner: Learner) -> ModuleType:
     return texts.of(learner.language_code)
 
 
-def _language_labels(t: ModuleType) -> dict[str, str]:
-    """The language screen's buttons, by code."""
+def _language_labels(t: ModuleType, taught: Collection[str]) -> dict[str, str]:
+    """The language screen's buttons, by code: a language that is not ``taught`` yet says it is coming soon."""
     return {
-        _TAUGHT: t.BUTTON_LANGUAGE_EN,
-        "es": t.BUTTON_LANGUAGE_ES,
+        ENGLISH: t.BUTTON_LANGUAGE_EN,
+        "es": t.BUTTON_TAUGHT_ES if "es" in taught else t.BUTTON_LANGUAGE_ES,
         "de": t.BUTTON_LANGUAGE_DE,
         "fr": t.BUTTON_LANGUAGE_FR,
-        "zh": t.BUTTON_LANGUAGE_ZH,
+        "zh": t.BUTTON_TAUGHT_ZH if "zh" in taught else t.BUTTON_LANGUAGE_ZH,
     }
+
+
+def _taught(content: Content) -> tuple[str, ...]:
+    """The languages of the screen with a course to learn, in its order: those with live themes, English always."""
+    return tuple(code for code in _LANGUAGES if code == ENGLISH or code in content.taught)
+
+
+def _declarable(content: Content) -> tuple[Level, ...]:
+    """The levels he may name as his: from A1 to the highest his course places anyone at. A course that ends at A1
+    has one, and one that ends at A0 none."""
+    return tuple(level for level in Level if _LOWEST_DECLARED <= level <= placement_flow.highest(content))
+
+
+def topic_offered(learner: Learner) -> bool:
+    """Whether a topic of his own can be written for: only in English, which the nightly writer writes."""
+    return learner.lang == ENGLISH
 
 
 def _cities(t: ModuleType) -> dict[str, str]:
@@ -152,7 +167,7 @@ async def start(tx: LearnerTx, now: datetime, *, new: bool, payload: str | None 
         return await placement_flow.resume(tx, now)
     if step == "done":
         return await daily.serve_next(tx, now, resend=True)
-    return [Send(_screen(tx.learner, now))]
+    return [Send(await _screen(tx, now))]
 
 
 async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_id: int | None = None) -> list[Out]:
@@ -160,10 +175,15 @@ async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_
     does not list, or on the test offer before he named a level, is an old button and changes nothing. A step change
     sends the new step's screen; a language coming soon is answered with a notice; the greeting's switch of the
     interface language, an interest toggle, the switch between the interests and the games, a page of zones and the
-    grid of times edit the tapped message."""
+    grid of times edit the tapped message. What his course cannot offer (``_offered``) is an old button too."""
     learner, t = tx.learner, _texts(tx.learner)
     step, values = _KEYS.get(key, ("", frozenset()))
-    if step != learner.onboarding_step or value not in values or (key == "check" and learner.declared_level is None):
+    if (
+        step != learner.onboarding_step
+        or value not in values
+        or (key == "check" and learner.declared_level is None)
+        or not await _offered(tx, key, value)
+    ):
         return [Toast(t.TOAST_OLD_BUTTON)]
     if (key, value) == ("interests", "done") and not learner.interests:
         return [Toast(t.TOAST_PICK_INTEREST)]
@@ -171,25 +191,49 @@ async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_
     if (key, value) != ("interests", _CUSTOM):
         tx.update(waiting_for=None)
     if key == "greeting":
-        return _greeting(tx, value, message_id, now)
+        return await _greeting(tx, value, message_id, now)
     if key == "language":
-        return _language(tx, value, now)
+        return await _language(tx, value, now)
     if key == "interests":
-        return _interest(tx, value, message_id, now)
+        return await _interest(tx, value, message_id, now)
     if key in ("questions", "fast", "zone", "time"):
         return await _schedule(tx, now, key, value, message_id)
     if (key, value) == ("level", "beginner"):
         return await begin_setup(tx, now, Level.A0, [t.ONB_RESULT_BEGINNER])
     if (key, value) == ("level", "know"):
-        return _to_step(tx, "declared", now)
+        levels = _declarable(tx.content)
+        if len(levels) > 1:
+            return await _to_step(tx, "declared", now)
+        _set_step(tx, "declared")  # one level to name: it is his without a screen of one button
+        return await _declare(tx, now, levels[0])
     if key == "declared":
-        tx.update(declared_level=Level[value])
-        return [Send(_screen(tx.learner, now))]  # the test offer
+        return await _declare(tx, now, Level[value])
     if (key, value) in (("level", "unsure"), ("check", "1")):
         return await placement_flow.begin(tx, now)  # begin moves him to the placement step itself
     declared = learner.declared_level  # check/0, refused above while he has named no level
     assert declared is not None
     return await begin_setup(tx, now, declared, [t.ONB_RESULT_DECLARED.format(level=declared.label)])
+
+
+async def _offered(tx: LearnerTx, key: str, value: str) -> bool:
+    """Whether his course can do what the button says: a topic of his own, a level named, a test."""
+    if (key, value) == ("interests", _CUSTOM):
+        return topic_offered(tx.learner)
+    if (key, value) == ("level", "know"):
+        return bool(_declarable(tx.content))
+    if key == "declared":
+        return Level[value] in _declarable(tx.content)
+    if (key, value) in (("level", "unsure"), ("check", "1")):
+        return await placement_flow.length(tx) > 0
+    return True
+
+
+async def _declare(tx: LearnerTx, now: datetime, level: Level) -> list[Out]:
+    """``level`` named as his: the offer to check it by the test, or, in a course without one, the setup at once."""
+    tx.update(declared_level=level)
+    if await placement_flow.length(tx) == 0:
+        return await begin_setup(tx, now, level, [_texts(tx.learner).ONB_RESULT_DECLARED.format(level=level.label)])
+    return [Send(await _screen(tx, now))]
 
 
 async def typed(tx: LearnerTx, now: datetime, text: str) -> list[Out]:
@@ -199,7 +243,7 @@ async def typed(tx: LearnerTx, now: datetime, text: str) -> list[Out]:
     tx.update(onboarding_at=now)
     if tx.learner.onboarding_step != "interests":
         return []
-    return [Send(_screen(tx.learner, now))]
+    return [Send(await _screen(tx, now))]
 
 
 def keep_topic(tx: LearnerTx, text: str) -> None:
@@ -225,7 +269,7 @@ async def begin_setup(
     tx.call("new_notebook", level=int(level), marks={theme_id: state.value for theme_id, state in marks.items()})
     tx.update(onboarding_at=now)
     left = _texts(tx.learner).ONB_SETTINGS_LEFT
-    return [Send(Screen("\n\n".join([*result, left]))), *_to_step(tx, "questions", now)]
+    return [Send(Screen("\n\n".join([*result, left]))), *await _to_step(tx, "questions", now)]
 
 
 async def _schedule(tx: LearnerTx, now: datetime, key: str, value: str, message_id: int | None) -> list[Out]:
@@ -241,12 +285,12 @@ async def _schedule(tx: LearnerTx, now: datetime, key: str, value: str, message_
         n, fast_start = (1, value == "1") if key == "fast" else (int(value), False)
         tx.nb = set_questions(_nb(tx), n, fast_start=fast_start)
         tx.call("set_questions", n=n, fast_start=fast_start)
-        return _to_step(tx, "zone", now)
+        return await _to_step(tx, "zone", now)
     if key == "zone" and value in _PAGES:
         return [_in_place(_zone_page(_PAGES[value], now, t), message_id)]
     if key == "zone":
         tx.update(zone=value)
-        return _to_step(tx, "time", now)
+        return await _to_step(tx, "time", now)
     if value == "grid":
         buttons = [_button(f"{hhmm[:2]}:{hhmm[2:]}", "time", hhmm) for hhmm in _GRID]
         grid = tuple(tuple(buttons[i : i + _GRID_PER_ROW]) for i in range(0, len(buttons), _GRID_PER_ROW))
@@ -271,10 +315,10 @@ def _set_step(tx: LearnerTx, step: str) -> None:
     tx.event("onboarding_step", step=step)
 
 
-def _to_step(tx: LearnerTx, step: str, now: datetime) -> list[Out]:
+async def _to_step(tx: LearnerTx, step: str, now: datetime) -> list[Out]:
     """Move him on to ``step``, logged, and send its screen."""
     _set_step(tx, step)
-    return [Send(_screen(tx.learner, now))]
+    return [Send(await _screen(tx, now))]
 
 
 def _in_place(screen: Screen, message_id: int | None) -> Out:
@@ -282,33 +326,36 @@ def _in_place(screen: Screen, message_id: int | None) -> Out:
     return Send(screen) if message_id is None else Edit(message_id, screen)
 
 
-def _greeting(tx: LearnerTx, value: str, message_id: int | None, now: datetime) -> list[Out]:
+async def _greeting(tx: LearnerTx, value: str, message_id: int | None, now: datetime) -> list[Out]:
     """A tap on the greeting: Start moves him on to the language he learns; the other button stores the other
     interface language as his, logged as the menu's switch is, and turns the greeting itself into that language."""
     if value != _OTHER_LANGUAGE:
-        return _to_step(tx, "language", now)
+        return await _to_step(tx, "language", now)
     other = next(code for code in texts.LANGS if code != texts.lang(tx.learner.language_code))
     tx.update(language_code=other)
     tx.event("interface_language", lang=other)
-    return [_in_place(_screen(tx.learner, now), message_id)]
+    return [_in_place(await _screen(tx, now), message_id)]
 
 
-def _language(tx: LearnerTx, value: str, now: datetime) -> list[Out]:
-    """A tap on the language screen: English is stored and moves him on to the interests; a language coming soon is
-    logged with its code and answered with a notice, and the screen stays as it is."""
-    if value != _TAUGHT:
+async def _language(tx: LearnerTx, value: str, now: datetime) -> list[Out]:
+    """A tap on the language screen: a language with a course is stored, with its map from here on, and moves him on to
+    the interests; a language coming soon is logged with its code and answered with a notice, and the screen stays as
+    it is."""
+    taught, t = _taught(tx.content), _texts(tx.learner)
+    if value not in taught:
         tx.event("language_wanted", lang=value)
-        return [Toast(_texts(tx.learner).TOAST_LANGUAGE_SOON)]
+        return [Toast(t.TOAST_LANGUAGE_SOON.format(languages=texts.languages(taught, t)))]
     tx.update(lang=value)
-    return _to_step(tx, "interests", now)
+    tx.content = tx.content.of(value)
+    return await _to_step(tx, "interests", now)
 
 
-def _interest(tx: LearnerTx, value: str, message_id: int | None, now: datetime) -> list[Out]:
+async def _interest(tx: LearnerTx, value: str, message_id: int | None, now: datetime) -> list[Out]:
     """A tap on the interests screen or the games: Done moves on, his own topic is asked for, the games button and
     Back switch the tapped message between the two lists, and any other interest is picked or unpicked in the list it
     sits in."""
     if value == "done":
-        return _to_step(tx, "level", now)
+        return await _to_step(tx, "level", now)
     if value == _CUSTOM:
         tx.update(waiting_for=_WAITING_CUSTOM)
         return [Send(Screen(_texts(tx.learner).ONB_CUSTOM_PROMPT))]
@@ -323,27 +370,24 @@ def _ordered(picked: set[str]) -> tuple[str, ...]:
     return tuple(name for name in (*INTERESTS, _CUSTOM) if name in picked)
 
 
-def _screen(learner: Learner, now: datetime) -> Screen:
+async def _screen(tx: LearnerTx, now: datetime) -> Screen:
     """The screen of his current onboarding step; the zones and the time show the clock at ``now``."""
-    step, t = learner.onboarding_step, _texts(learner)
+    learner, t = tx.learner, _texts(tx.learner)
+    step, taught = learner.onboarding_step, _taught(tx.content)
     if step == "greeting":
         other = _button(t.BUTTON_OTHER_LANGUAGE, "greeting", _OTHER_LANGUAGE)
-        return Screen(t.ONB_GREETING, ((_button(t.ONB_GO, "greeting", "go"),), (other,)))
+        greeting = t.ONB_GREETING if taught == (ENGLISH,) else t.ONB_GREETING_LANGUAGES
+        return Screen(greeting, ((_button(t.ONB_GO, "greeting", "go"),), (other,)))
     if step == "language":
-        labels = _language_labels(t)
-        taught, *soon = (_button(labels[code], "language", code) for code in _LANGUAGES)
-        return Screen(t.ONB_LANGUAGE, ((taught,), *_pairs(soon)))
+        buttons = {code: _button(label, "language", code) for code, label in _language_labels(t, taught).items()}
+        soon = [buttons[code] for code in _LANGUAGES if code not in taught]
+        return Screen(t.ONB_LANGUAGE, (*((buttons[code],) for code in taught), *_pairs(soon)))
     if step == "interests":
         return _interests_screen(learner)
     if step == "level":
-        levels = (
-            ("beginner", t.LEVEL_BEGINNER),
-            ("know", t.LEVEL_KNOW),
-            ("unsure", t.LEVEL_UNSURE),
-        )
-        return Screen(t.ONB_LEVEL, tuple((_button(text, "level", value),) for value, text in levels))
+        return await _level_screen(tx)
     if step == "declared":
-        return _declared_screen(learner.declared_level, t)
+        return await _declared_screen(tx)
     if step == "questions":
         text = "\n\n".join([t.ONB_QUESTIONS, "\n".join(_paces(t))])
         return Screen(text, (tuple(_button(_questions_label(n, t), "questions", n) for n in _QUESTIONS),))
@@ -368,9 +412,17 @@ def _interests_screen(learner: Learner) -> Screen:
     parts = [t.ONB_INTERESTS]
     if learner.custom_interest is not None:
         parts.append(t.ONB_CUSTOM_LINE.format(custom=html.escape(learner.custom_interest)))
-    custom = _interest_button(_picked(t.INTEREST_CUSTOM, learner.custom_interest is not None, t), _CUSTOM)
     done = _interest_button(t.ONB_INTERESTS_DONE, "done")
-    return Screen("\n\n".join(parts), (*_pairs(_interest_buttons(learner, _interest_button)), (custom,), (done,)))
+    rows = (*_pairs(_interest_buttons(learner, _interest_button)), *_topic_row(learner, _interest_button), (done,))
+    return Screen("\n\n".join(parts), rows)
+
+
+def _topic_row(learner: Learner, button: Callable[[str, str], Button]) -> list[tuple[Button, ...]]:
+    """The row of his own topic, marked once he has one; none in a course no topic is written for."""
+    if not topic_offered(learner):
+        return []
+    t = _texts(learner)
+    return [(button(_picked(t.INTEREST_CUSTOM, learner.custom_interest is not None, t), _CUSTOM),)]
 
 
 def _games_screen(learner: Learner) -> Screen:
@@ -426,12 +478,28 @@ def city(zone: str, t: ModuleType) -> str:
     return _cities(t).get(zone, zone)
 
 
-def _declared_screen(declared: Level | None, t: ModuleType) -> Screen:
-    """The levels A1 to C1 to pick from; once he has named one, the test offered as a check of it."""
+async def _level_screen(tx: LearnerTx) -> Screen:
+    """The three ways to a level: from zero, a level he names, among those of his course, and the test. A course
+    without a level above A0 or without a test leaves out that way."""
+    t = _texts(tx.learner)
+    rows = [(_button(t.LEVEL_BEGINNER, "level", "beginner"),)]
+    levels = [level.label for level in _declarable(tx.content)]
+    if levels:
+        named = levels[0] if len(levels) == 1 else t.LEVELS_RANGE.format(first=levels[0], last=levels[-1])
+        rows.append((_button(t.LEVEL_KNOW.format(levels=named), "level", "know"),))
+    if await placement_flow.length(tx) > 0:
+        rows.append((_button(t.LEVEL_UNSURE, "level", "unsure"),))
+    return Screen(t.ONB_LEVEL.format(language=texts.language_of(tx.learner.lang, t)), tuple(rows))
+
+
+async def _declared_screen(tx: LearnerTx) -> Screen:
+    """The levels of his course to pick from, A1 to C1; once he has named one, the test offered as a check of it."""
+    declared, t = tx.learner.declared_level, _texts(tx.learner)
     if declared is None:
-        return Screen(t.ONB_DECLARED, (tuple(_button(label, "declared", label) for label in _DECLARABLE),))
+        levels = [level.label for level in _declarable(tx.content)]
+        return Screen(t.ONB_DECLARED, (tuple(_button(label, "declared", label) for label in levels),))
     rows = ((_button(t.CHECK_TAKE, "check", "1"),), (_button(t.CHECK_SKIP, "check", "0"),))
-    return Screen(t.ONB_CHECK_OFFER.format(level=declared.label), rows)
+    return Screen(t.ONB_CHECK_OFFER.format(level=declared.label, n=await placement_flow.length(tx)), rows)
 
 
 def _picked(label: str, picked: bool, t: ModuleType) -> str:

@@ -280,10 +280,12 @@ def _in_place(screen: Screen, message_id: int | None) -> Out:
 
 
 async def help(tx: LearnerTx) -> list[Out]:
-    """The help, with the credits button under it."""
+    """The help, with the credits button under it. It names the language he learns once he has picked it."""
     t = _texts(tx)
     credits_button = Button(t.HELP_BUTTON_CREDITS, Misc(k="credits", v="1").pack())
-    return [Send(Screen(t.HELP, rows=((credits_button,),)))]
+    chosen = tx.learner.onboarding_step not in ("greeting", "language")
+    language = texts.language_of(tx.learner.lang if chosen else None, t)
+    return [Send(Screen(t.HELP.format(language=language), rows=((credits_button,),)))]
 
 
 async def credits(tx: LearnerTx) -> list[Out]:
