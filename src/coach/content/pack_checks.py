@@ -55,8 +55,10 @@ LATIN_LIMITS = MappingProxyType({"sentence": 160, "button": 20, "option": 90})  
 # A character takes the room of two letters and its pinyin that of about three more, on a line of its own: 40 characters
 # are two lines of a phone and four of pinyin. An option on a button is 8 characters, which with its reading may already
 # be listed under the sentence instead.
-CHINESE_LIMITS = MappingProxyType({"sentence": 40, "button": 8, "option": 30})
-READING_LIMITS = MappingProxyType({"sentence": 160, "button": 32, "option": 120})
+# Above A1 the readings stand behind a spoiler and the options are always listed, so one of a gap may be 12 there
+# ("listed"); a placement question keeps to the button.
+CHINESE_LIMITS = MappingProxyType({"sentence": 40, "button": 8, "listed": 12, "option": 30})
+READING_LIMITS = MappingProxyType({"sentence": 160, "button": 32, "listed": 48, "option": 120})
 
 GAP_KINDS = frozenset({ExerciseKind.FILL_GAP, ExerciseKind.PICK_WORD})
 MEANING = " — "  # between a sentence and its meaning, and between a glossed word and its meaning
@@ -492,8 +494,9 @@ def _exercise_faults(lang: str, theme: CourseTheme, item: Mapping[str, Any]) -> 
             found.append(("gap", f"a {kind} sentence has no gap"))
         if full != (sentence + MEANING + right["text"] if kind is ExerciseKind.PICK_MEANING else right["text"]):
             found.append(("full", "it is not what its kind asks for"))
-    found += _text_faults(lang, item, kind in GAP_KINDS, kind is ExerciseKind.PICK_SENTENCE, kind)
-    found += _reading_faults(lang, item, right, kind) if lang == CHINESE else []
+    listed = lang == CHINESE and theme.level > Level.A1
+    found += _text_faults(lang, item, kind in GAP_KINDS, kind is ExerciseKind.PICK_SENTENCE, kind, listed=listed)
+    found += _reading_faults(lang, item, right, kind, listed=listed) if lang == CHINESE else []
     translation = item["translation_ru"]
     if kind is ExerciseKind.PICK_MEANING or theme.level > Level.A1:
         if translation is not None:
@@ -551,12 +554,19 @@ def _slot_faults(item: Mapping[str, Any], slots: Mapping[str, str], tied: Collec
 
 
 def _text_faults(
-    lang: str, item: Mapping[str, Any], button: bool, russian_cue: bool, kind: ExerciseKind | None
+    lang: str,
+    item: Mapping[str, Any],
+    button: bool,
+    russian_cue: bool,
+    kind: ExerciseKind | None,
+    *,
+    listed: bool = False,
 ) -> list[tuple[str, str]]:
-    """The script, the length and the dash of a sentence and its options."""
+    """The script, the length and the dash of a sentence and its options; ``listed``: those of a gap stand in a list, not
+    on buttons."""
     limits = CHINESE_LIMITS if lang == CHINESE else LATIN_LIMITS
     russian_options = kind is ExerciseKind.PICK_MEANING
-    place = "button" if button else "option"
+    place = ("listed" if listed else "button") if button else "option"
     texts = [("the sentence", item["sentence"], russian_cue, "sentence")]
     texts += [("an option", o["text"], russian_options, place) for o in item["options"]]
     found = []
@@ -640,13 +650,14 @@ def _after_characters_fault(line: str) -> str:
 
 
 def _reading_faults(
-    lang: str, item: Mapping[str, Any], right: Mapping[str, Any], kind: ExerciseKind | None
+    lang: str, item: Mapping[str, Any], right: Mapping[str, Any], kind: ExerciseKind | None, *, listed: bool = False
 ) -> list[tuple[str, str]]:
     """The rules the readings of a Chinese exercise or placement question (``kind`` None) break: one for every text in
     characters and none for one without them, Russian or a name ("reading"), in pinyin ("pinyin"), of a length
     ("length"), and that of the full sentence the one of the sentence with the right option's in its gap
     ("full-reading"), where a text without characters is read as it is written."""
-    place = "button" if kind is None or kind in GAP_KINDS else "option"
+    gap = "listed" if listed else "button"
+    place = gap if kind is None or kind in GAP_KINDS else "option"
     named = [("the sentence", item["sentence"], item.get("reading"), "sentence", True)]
     named += [(f"the option {o['text']!r}", o["text"], o.get("reading"), place, False) for o in item["options"]]
     if kind is not None:

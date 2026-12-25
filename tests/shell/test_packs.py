@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 from collections.abc import Callable
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +22,7 @@ from coach.content.languages import LANGUAGES
 from coach.content.load import LoadRefused
 from coach.content.model import FAMILIES, ThemeInfo
 from coach.content.pack_checks import (
+    _exercise_faults,
     _same_reading,
     course_faults,
     file_faults,
@@ -415,6 +417,19 @@ def test_a_rule_of_the_readings_bites(packs_root, case):
     write_pack(packs_root, "zh", files)
     found = pack_faults(read_pack("zh"))
     assert rule in {fault.rule for fault in found}, [str(fault) for fault in found]
+
+
+def test_a_chinese_gap_above_a1_takes_longer_options_than_a_button():
+    """From A2 the options of a Chinese question are always listed, so the button's width holds none of them back."""
+    files = pack_files("zh")
+    chosen(0, 1, text="有" * 12)(files)
+    theme = read_theme(files["course/a0.json"]["themes"][0])
+    exercise = {**files["stock/a0.json"]["exercises"][0], "translation_ru": None}
+    above = replace(theme, level=Level.B2)
+    assert "length" in {rule for rule, _ in _exercise_faults("zh", theme, exercise)}
+    assert "length" not in {rule for rule, _ in _exercise_faults("zh", above, exercise)}
+    next(o for o in exercise["options"] if not o["right"])["text"] = "有" * 13
+    assert "length" in {rule for rule, _ in _exercise_faults("zh", above, exercise)}
 
 
 def test_a_chinese_gloss_and_meaning_have_their_shape(packs_root):
