@@ -1,0 +1,3173 @@
+{
+ "exercises": [
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "pick_reply",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "¿Con quién juegas al LoL esta noche?",
+   "full": "Solo. No tengo ningún amigo conectado.",
+   "options": [
+    {
+     "text": "Solo. No tengo ninguno amigo conectado.",
+     "right": false,
+     "tag": "es-a2-ninguno-before-noun",
+     "ru": "Дальше стоит amigo, поэтому форма короче: ningún amigo.",
+     "en": "The noun amigo follows, so the form is shorter: ningún amigo."
+    },
+    {
+     "text": "Solo. No tengo algún amigo conectado.",
+     "right": false,
+     "tag": "es-a2-algun-after-no",
+     "ru": "No tengo algún amigo — ошибка: после no tengo нужно ningún.",
+     "en": "After no tengo you do not say algún amigo. You need ningún."
+    },
+    {
+     "text": "Solo. No tengo ningún amigo conectado.",
+     "right": true,
+     "tag": null,
+     "ru": "No tengo + ningún + amigo: ни одного друга в сети.",
+     "en": "No tengo + ningún + amigo: not one friend is online."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "conectado — в сети"
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "He hablado con el médico esta mañana.",
+   "full": "¿Y qué dice? ¿Hay algún problema?",
+   "options": [
+    {
+     "text": "¿Y qué dice? ¿Hay alguno problema?",
+     "right": false,
+     "tag": "es-a2-alguno-before-noun",
+     "ru": "Alguno не ставят перед problema. Короткая форма — algún.",
+     "en": "Alguno does not go before problema. The short form is algún."
+    },
+    {
+     "text": "¿Y qué dice? ¿Hay alguna problema?",
+     "right": false,
+     "tag": "es-problema-feminine",
+     "ru": "По-русски «проблема» женского рода, а el problema — мужского: algún.",
+     "en": "It is el problema, not la: the noun is masculine, so algún."
+    },
+    {
+     "text": "¿Y qué dice? ¿Hay algún problema?",
+     "right": true,
+     "tag": null,
+     "ru": "В вопросе «какая-нибудь проблема» — algún problema.",
+     "en": "In this question, some problem is algún problema."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Hoteles? En este pueblo no hay ___. Podemos dormir en casa de mi tía.",
+   "full": "¿Hoteles? En este pueblo no hay ninguno. Podemos dormir en casa de mi tía.",
+   "options": [
+    {
+     "text": "algún",
+     "right": false,
+     "tag": "es-a2-ningun-alone",
+     "ru": "Algún тоже короткая форма, а существительного после пропуска нет. Нужно ninguno.",
+     "en": "Algún is a short form too, but no noun follows the gap. You need ninguno."
+    },
+    {
+     "text": "ninguno",
+     "right": true,
+     "tag": null,
+     "ru": "Hoteles уже названы, существительного дальше нет: полная форма ninguno.",
+     "en": "Hoteles is already named and no noun follows: the full form ninguno."
+    },
+    {
+     "text": "ningún",
+     "right": false,
+     "tag": "es-a2-ningun-alone",
+     "ru": "Короткая форма ждёт после себя существительное: ningún hotel. Без него — ninguno.",
+     "en": "The short form needs a noun after it: ningún hotel. Without a noun it is ninguno."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "pueblo — посёлок, деревня"
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «У меня нет ни одного вопроса»?",
+   "full": "No tengo ninguna pregunta.",
+   "options": [
+    {
+     "text": "No tengo ningún pregunta.",
+     "right": false,
+     "tag": "es-a2-algun-before-feminine",
+     "ru": "«Вопрос» мужского рода, а la pregunta — женского: ninguna.",
+     "en": "Ningún is masculine, but it is la pregunta: ninguna."
+    },
+    {
+     "text": "No tengo ninguno pregunta.",
+     "right": false,
+     "tag": "es-a2-algun-before-feminine",
+     "ru": "Ninguno не согласуется с pregunta: нужен женский род, ninguna.",
+     "en": "Ninguno does not agree with pregunta: you need the feminine ninguna."
+    },
+    {
+     "text": "No tengo ninguna pregunta.",
+     "right": true,
+     "tag": null,
+     "ru": "Pregunta женского рода, поэтому ninguna pregunta.",
+     "en": "Pregunta is feminine, so ninguna pregunta."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «У тебя есть какая-нибудь идея на субботу?»",
+   "full": "¿Tienes alguna idea para el sábado?",
+   "options": [
+    {
+     "text": "¿Tienes alguno idea para el sábado?",
+     "right": false,
+     "tag": "es-a2-algun-before-feminine",
+     "ru": "Перед idea нужно окончание -a: alguna.",
+     "en": "Before idea you need the ending -a: alguna."
+    },
+    {
+     "text": "¿Tienes alguna idea para el sábado?",
+     "right": true,
+     "tag": null,
+     "ru": "Idea женского рода: alguna idea.",
+     "en": "Idea is feminine: alguna idea."
+    },
+    {
+     "text": "¿Tienes algún idea para el sábado?",
+     "right": false,
+     "tag": "es-a2-algun-before-feminine",
+     "ru": "La idea — женский род, algún к ней не подходит: alguna idea.",
+     "en": "It is la idea, so the masculine algún does not fit: alguna idea."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "¿Juegos? En este móvil no hay ___. Lo uso solo para trabajar.",
+   "full": "¿Juegos? En este móvil no hay ninguno. Lo uso solo para trabajar.",
+   "options": [
+    {
+     "text": "ningún",
+     "right": false,
+     "tag": "es-a2-ningun-alone",
+     "ru": "Перед точкой короткая форма не стоит: ningún juego, но no hay ninguno.",
+     "en": "The short form does not stand before a full stop: ningún juego, but no hay ninguno."
+    },
+    {
+     "text": "ninguno",
+     "right": true,
+     "tag": null,
+     "ru": "После пропуска точка, существительного нет, поэтому форма полная: ninguno.",
+     "en": "A full stop follows the gap, not a noun, so the form is full: ninguno."
+    },
+    {
+     "text": "algún",
+     "right": false,
+     "tag": "es-a2-ningun-alone",
+     "ru": "После algún нужно существительное: algún juego. А игр здесь нет: no hay ninguno.",
+     "en": "Algún needs a noun: algún juego. And here there are no games: no hay ninguno."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «У меня нет ни одной книги на испанском»?",
+   "full": "No tengo ningún libro en español.",
+   "options": [
+    {
+     "text": "No tengo ningún libro en español.",
+     "right": true,
+     "tag": null,
+     "ru": "«Ни одной книги» — ningún libro, в единственном числе.",
+     "en": "Not one book is ningún libro, in the singular."
+    },
+    {
+     "text": "No tengo ningunos libros en español.",
+     "right": false,
+     "tag": "es-a2-ningunos-plural",
+     "ru": "С libro здесь нужно единственное число: ningún libro.",
+     "en": "With libro you need the singular here: ningún libro."
+    },
+    {
+     "text": "No tengo nada libro en español.",
+     "right": false,
+     "tag": "es-a2-nada-before-noun",
+     "ru": "Nada — «ничего», перед libro его не ставят. Нужно ningún libro.",
+     "en": "Nada means nothing and does not go before libro. You need ningún libro."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "¿Tienes muchos cómics de Marvel?",
+   "full": "No, no tengo ninguno. Solo conozco el juego.",
+   "options": [
+    {
+     "text": "No, no tengo ninguno. Solo conozco el juego.",
+     "right": true,
+     "tag": null,
+     "ru": "«Ни одного» отдельно, без слова cómic: ninguno, в единственном числе.",
+     "en": "Not one, without the noun cómic: ninguno, in the singular."
+    },
+    {
+     "text": "No, no tengo ningunos. Solo conozco el juego.",
+     "right": false,
+     "tag": "es-a2-ningunos-plural",
+     "ru": "В вопросе cómics, но «ни одного» — единственное число: ninguno.",
+     "en": "The question has cómics, but not one is singular: ninguno."
+    },
+    {
+     "text": "No, no tengo ningún. Solo conozco el juego.",
+     "right": false,
+     "tag": "es-a2-ningun-alone",
+     "ru": "После ningún должно идти cómic. Отдельно говорят ninguno.",
+     "en": "After ningún you expect cómic. Alone you say ninguno."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "¿Qué tal la partida de Marvel Rivals con el equipo nuevo?",
+   "full": "Muy bien. No hemos tenido ningún problema.",
+   "options": [
+    {
+     "text": "Muy bien. No hemos tenido ningunos problemas.",
+     "right": false,
+     "tag": "es-a2-ningunos-plural",
+     "ru": "По-русски «никаких проблем», а по-испански ningún problema, в единственном числе.",
+     "en": "You need the singular here, not the plural: ningún problema."
+    },
+    {
+     "text": "Muy bien. No hemos tenido nada problema.",
+     "right": false,
+     "tag": "es-a2-nada-before-noun",
+     "ru": "Nada не стоит перед problema. «Никаких проблем» — ningún problema.",
+     "en": "Nada does not stand before problema. You need ningún problema."
+    },
+    {
+     "text": "Muy bien. No hemos tenido ningún problema.",
+     "right": true,
+     "tag": null,
+     "ru": "«Никаких проблем» по-испански в единственном числе: ningún problema.",
+     "en": "Spanish uses the singular here: ningún problema."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "En mi portátil nuevo no hay ___ programa de música. ¿Conoces uno bueno?",
+   "full": "En mi portátil nuevo no hay ningún programa de música. ¿Conoces uno bueno?",
+   "options": [
+    {
+     "text": "ninguno",
+     "right": false,
+     "tag": "es-a2-ninguno-before-noun",
+     "ru": "Род верный, но перед programa нужна короткая форма: ningún.",
+     "en": "The gender is right, but before programa you need the short form: ningún."
+    },
+    {
+     "text": "ninguna",
+     "right": false,
+     "tag": "es-problema-feminine",
+     "ru": "По-русски «программа» женского рода, а el programa — мужского: ningún.",
+     "en": "Programa looks feminine, but it is el programa: ningún."
+    },
+    {
+     "text": "ningún",
+     "right": true,
+     "tag": null,
+     "ru": "Programa кончается на -a, но это слово мужского рода: ningún programa.",
+     "en": "Programa ends in -a, but it is masculine: ningún programa."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "portátil — ноутбук"
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "¡Has estado en Perú! ¿Tienes ___ foto de Lima?",
+   "full": "¡Has estado en Perú! ¿Tienes alguna foto de Lima?",
+   "options": [
+    {
+     "text": "algún",
+     "right": false,
+     "tag": "es-a2-algun-before-feminine",
+     "ru": "Foto кончается на -o, но это la foto. Нужно alguna.",
+     "en": "Foto ends in -o, but it is la foto. You need alguna."
+    },
+    {
+     "text": "alguna",
+     "right": true,
+     "tag": null,
+     "ru": "Foto женского рода (la foto), поэтому alguna foto.",
+     "en": "Foto is feminine (la foto), so alguna foto."
+    },
+    {
+     "text": "alguno",
+     "right": false,
+     "tag": "es-a2-algun-before-feminine",
+     "ru": "Окончания похожи, но la foto — женский род: alguna foto.",
+     "en": "The endings look alike, but la foto is feminine: alguna foto."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": true,
+   "sentence": "He leído tu currículum. Está muy bien, no hay ___ error.",
+   "full": "He leído tu currículum. Está muy bien, no hay ningún error.",
+   "options": [
+    {
+     "text": "ningún",
+     "right": true,
+     "tag": null,
+     "ru": "«Ни одной ошибки»: error мужского рода, поэтому ningún error.",
+     "en": "Not one mistake: error is masculine, so ningún error."
+    },
+    {
+     "text": "algún",
+     "right": false,
+     "tag": "es-a2-algun-after-no",
+     "ru": "После no hay речь о том, чего нет совсем: ningún error.",
+     "en": "After no hay you speak of something that is not there at all: ningún error."
+    },
+    {
+     "text": "ninguno",
+     "right": false,
+     "tag": "es-a2-ninguno-before-noun",
+     "ru": "Ninguno стоит без существительного, а здесь дальше идёт error: ningún error.",
+     "en": "Ninguno stands without a noun, but here error follows: ningún error."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "En el piso nuevo no hay ___ silla. Tenemos que comer en el sofá.",
+   "full": "En el piso nuevo no hay ninguna silla. Tenemos que comer en el sofá.",
+   "options": [
+    {
+     "text": "ningún",
+     "right": false,
+     "tag": "es-a2-algun-before-feminine",
+     "ru": "Ningún ставят перед словом мужского рода, а silla — женского: ninguna.",
+     "en": "Ningún goes before a masculine noun, but silla is feminine: ninguna."
+    },
+    {
+     "text": "ninguna",
+     "right": true,
+     "tag": null,
+     "ru": "Silla женского рода: ninguna silla.",
+     "en": "Silla is feminine: ninguna silla."
+    },
+    {
+     "text": "ninguno",
+     "right": false,
+     "tag": "es-a2-algun-before-feminine",
+     "ru": "Окончание -o не подходит к silla, слову женского рода: ninguna silla.",
+     "en": "The ending -o does not fit the feminine silla: ninguna silla."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "piso — квартира"
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "pick_sentence",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Как сказать: «Ты знаешь какую-нибудь программу, чтобы болтать с друзьями?»",
+   "full": "¿Conoces algún programa para hablar con amigos?",
+   "options": [
+    {
+     "text": "¿Conoces algún programa para hablar con amigos?",
+     "right": true,
+     "tag": null,
+     "ru": "El programa — мужской род, форма перед ним короткая: algún programa.",
+     "en": "It is el programa, masculine, with the short form before it: algún programa."
+    },
+    {
+     "text": "¿Conoces alguno programa para hablar con amigos?",
+     "right": false,
+     "tag": "es-a2-alguno-before-noun",
+     "ru": "Полная форма alguno стоит без существительного. Здесь algún programa.",
+     "en": "The full form alguno stands without a noun. Here it is algún programa."
+    },
+    {
+     "text": "¿Conoces alguna programa para hablar con amigos?",
+     "right": false,
+     "tag": "es-problema-feminine",
+     "ru": "«Какую-нибудь программу» — женский род, но el programa — мужской: algún.",
+     "en": "The ending -a of programa does not make it feminine: el programa, algún programa."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "En mi calle no hay ___ banco, tengo que ir al centro.",
+   "full": "En mi calle no hay ningún banco, tengo que ir al centro.",
+   "options": [
+    {
+     "text": "algún",
+     "right": false,
+     "tag": "es-a2-algun-after-no",
+     "ru": "Algún banco — «какой-нибудь банк». После no hay нужно ningún.",
+     "en": "Algún banco means some bank. After no hay you need ningún."
+    },
+    {
+     "text": "ninguno",
+     "right": false,
+     "tag": "es-a2-ninguno-before-noun",
+     "ru": "Перед banco нужна короткая форма: ningún banco.",
+     "en": "Before banco you need the short form: ningún banco."
+    },
+    {
+     "text": "ningún",
+     "right": true,
+     "tag": null,
+     "ru": "Ни одного банка: после no hay перед banco — короткое ningún.",
+     "en": "Not one bank: after no hay you need the short ningún before banco."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «В этом парке нет ни одного ресторана»?",
+   "full": "En este parque no hay ningún restaurante.",
+   "options": [
+    {
+     "text": "En este parque no hay ningún restaurante.",
+     "right": true,
+     "tag": null,
+     "ru": "«Ни одного ресторана» — ningún restaurante.",
+     "en": "Not one restaurant is ningún restaurante."
+    },
+    {
+     "text": "En este parque no hay algún restaurante.",
+     "right": false,
+     "tag": "es-a2-algun-after-no",
+     "ru": "Здесь сказано «нет ни одного», а algún — «какой-нибудь». Нужно ningún.",
+     "en": "Algún means some or other, but the park has none: ningún restaurante."
+    },
+    {
+     "text": "En este parque no hay ninguno restaurante.",
+     "right": false,
+     "tag": "es-a2-ninguno-before-noun",
+     "ru": "Перед restaurante полная форма не подходит: ningún restaurante.",
+     "en": "The full form does not fit before restaurante: ningún restaurante."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": true,
+   "sentence": "A: ¿Habla usted ___ idioma extranjero? B: Sí, hablo inglés y ruso.",
+   "full": "A: ¿Habla usted algún idioma extranjero? B: Sí, hablo inglés y ruso.",
+   "options": [
+    {
+     "text": "alguno",
+     "right": false,
+     "tag": "es-a2-alguno-before-noun",
+     "ru": "Перед idioma форма теряет -o: algún idioma.",
+     "en": "Before idioma the form loses its -o: algún idioma."
+    },
+    {
+     "text": "algún",
+     "right": true,
+     "tag": null,
+     "ru": "Idioma мужского рода (el idioma), форма перед ним короткая: algún.",
+     "en": "Idioma is masculine (el idioma), and the form before it is short: algún."
+    },
+    {
+     "text": "alguna",
+     "right": false,
+     "tag": "es-problema-feminine",
+     "ru": "Idioma кончается на -a, но это el idioma. Нужно algún.",
+     "en": "Idioma ends in -a, but it is el idioma. You need algún."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "idioma extranjero — иностранный язык"
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Hay mucho tráfico en tu calle?",
+   "full": "No, por la noche no pasa ningún coche.",
+   "options": [
+    {
+     "text": "No, por la noche no pasa ningún coche.",
+     "right": true,
+     "tag": null,
+     "ru": "«Ни одной машины»: no перед глаголом и ningún coche после него.",
+     "en": "Not one car: no before the verb and ningún coche after it."
+    },
+    {
+     "text": "No, por la noche no pasa nada coche.",
+     "right": false,
+     "tag": "es-a2-nada-before-noun",
+     "ru": "No pasa nada — отдельная фраза. Со словом coche нужно ningún.",
+     "en": "No pasa nada is a phrase of its own. With the noun coche you need ningún."
+    },
+    {
+     "text": "No, por la noche no pasa ningunos coches.",
+     "right": false,
+     "tag": "es-a2-ningunos-plural",
+     "ru": "«Ни одной машины» — здесь нужно единственное число: ningún coche.",
+     "en": "For not one car you need the singular here: ningún coche."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "tráfico — движение на дороге"
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Hermanos? No, no tengo ___. Soy hijo único.",
+   "full": "¿Hermanos? No, no tengo ninguno. Soy hijo único.",
+   "options": [
+    {
+     "text": "ningún",
+     "right": false,
+     "tag": "es-a2-ningun-alone",
+     "ru": "Так можно сказать только вместе со словом: ningún hermano. Отдельно — ninguno.",
+     "en": "This form needs the noun beside it: ningún hermano. Alone it is ninguno."
+    },
+    {
+     "text": "ninguno",
+     "right": true,
+     "tag": null,
+     "ru": "«Ни одного», слово hermano не повторяется: ninguno.",
+     "en": "Not one, and hermano is not repeated: ninguno."
+    },
+    {
+     "text": "algún",
+     "right": false,
+     "tag": "es-a2-ningun-alone",
+     "ru": "Братьев нет совсем, и слово hermano не повторено: no tengo ninguno.",
+     "en": "There are no brothers at all, and hermano is not repeated: no tengo ninguno."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "hijo único — единственный ребёнок"
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Cuántos primos tienes?",
+   "full": "No tengo ninguno. Mi familia es pequeña.",
+   "options": [
+    {
+     "text": "No tengo ningún. Mi familia es pequeña.",
+     "right": false,
+     "tag": "es-a2-ningun-alone",
+     "ru": "Без слова primo короткая форма не годится: ningún primo, но no tengo ninguno.",
+     "en": "Without primo the short form does not work: ningún primo, but no tengo ninguno."
+    },
+    {
+     "text": "No tengo algún. Mi familia es pequeña.",
+     "right": false,
+     "tag": "es-a2-ningun-alone",
+     "ru": "Algún не стоит в конце фразы, и двоюродных братьев нет: ninguno.",
+     "en": "Algún does not end a sentence, and there are no cousins: ninguno."
+    },
+    {
+     "text": "No tengo ninguno. Mi familia es pequeña.",
+     "right": true,
+     "tag": null,
+     "ru": "Слово primo не повторяется, поэтому ninguno.",
+     "en": "The noun primo is not repeated, so ninguno."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "primo — двоюродный брат"
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¡Buenos días! Soy el cartero.",
+   "full": "¡Buenos días! ¿Hay alguna carta para mí?",
+   "options": [
+    {
+     "text": "¡Buenos días! ¿Hay algún carta para mí?",
+     "right": false,
+     "tag": "es-a2-algun-before-feminine",
+     "ru": "«Письмо» — carta, а это слово женского рода: alguna carta.",
+     "en": "The noun carta is feminine, and algún is masculine: alguna carta."
+    },
+    {
+     "text": "¡Buenos días! ¿Hay alguna carta para mí?",
+     "right": true,
+     "tag": null,
+     "ru": "«Какое-нибудь письмо»: la carta, поэтому alguna carta.",
+     "en": "Some letter: it is la carta, so alguna carta."
+    },
+    {
+     "text": "¡Buenos días! ¿Hay alguno carta para mí?",
+     "right": false,
+     "tag": "es-a2-algun-before-feminine",
+     "ru": "С carta форма на -o не сочетается. Нужно alguna.",
+     "en": "A form in -o does not go with carta. You need alguna."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "cartero — почтальон"
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Es la una de la noche y en este barrio no hay ___ farmacia abierta.",
+   "full": "Es la una de la noche y en este barrio no hay ninguna farmacia abierta.",
+   "options": [
+    {
+     "text": "ninguna",
+     "right": true,
+     "tag": null,
+     "ru": "Farmacia женского рода, как и abierta: ninguna farmacia.",
+     "en": "Farmacia is feminine, and so is abierta: ninguna farmacia."
+    },
+    {
+     "text": "ningún",
+     "right": false,
+     "tag": "es-a2-algun-before-feminine",
+     "ru": "Это форма мужского рода: ningún hospital, но ninguna farmacia.",
+     "en": "This is the masculine form: ningún hospital, but ninguna farmacia."
+    },
+    {
+     "text": "ninguno",
+     "right": false,
+     "tag": "es-a2-algun-before-feminine",
+     "ru": "Ninguno — мужской род, а с farmacia нужен женский: ninguna.",
+     "en": "Ninguno is masculine, but farmacia needs the feminine: ninguna."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "barrio — район"
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Queremos comprar pan y leche. ¿Hay ___ tienda cerca del hotel?",
+   "full": "Queremos comprar pan y leche. ¿Hay alguna tienda cerca del hotel?",
+   "options": [
+    {
+     "text": "alguna",
+     "right": true,
+     "tag": null,
+     "ru": "«Какой-нибудь магазин»: la tienda, поэтому alguna.",
+     "en": "Some shop or other: it is la tienda, so alguna."
+    },
+    {
+     "text": "algún",
+     "right": false,
+     "tag": "es-a2-algun-before-feminine",
+     "ru": "«Магазин» по-русски мужского рода, а tienda — женского: alguna tienda.",
+     "en": "Algún goes with a masculine noun, but it is la tienda: alguna tienda."
+    },
+    {
+     "text": "alguno",
+     "right": false,
+     "tag": "es-a2-algun-before-feminine",
+     "ru": "Alguno не ставят перед tienda: слово женского рода, нужно alguna.",
+     "en": "Alguno does not go before tienda: the noun is feminine, so alguna."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-algun-ningun",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": true,
+   "sentence": "En mi equipo no hay ___ jugador español, hablamos en inglés.",
+   "full": "En mi equipo no hay ningún jugador español, hablamos en inglés.",
+   "options": [
+    {
+     "text": "algún",
+     "right": false,
+     "tag": "es-a2-algun-after-no",
+     "ru": "Algún — «какой-нибудь», а в команде нет ни одного испанца: ningún.",
+     "en": "Algún means some, but the team has no Spanish player at all: ningún."
+    },
+    {
+     "text": "ninguno",
+     "right": false,
+     "tag": "es-a2-ninguno-before-noun",
+     "ru": "Здесь осталось лишнее -o. Перед jugador говорят ningún.",
+     "en": "There is an extra -o here. Before jugador you say ningún."
+    },
+    {
+     "text": "ningún",
+     "right": true,
+     "tag": null,
+     "ru": "Перед jugador, словом мужского рода, ninguno теряет -o: ningún.",
+     "en": "Before the masculine jugador, ninguno loses its -o: ningún."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "equipo — команда"
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Cuántos somos para cenar?",
+   "full": "Somos siete. Necesitamos otra silla.",
+   "options": [
+    {
+     "text": "Somos siete. Necesitamos otro silla.",
+     "right": false,
+     "tag": "es-un-for-una",
+     "ru": "«Стул» мужского рода, а silla — женского: otra silla.",
+     "en": "Otro is masculine, but silla is feminine: otra silla."
+    },
+    {
+     "text": "Somos siete. Necesitamos otra una silla.",
+     "right": false,
+     "tag": "es-a2-otro-un",
+     "ru": "Una после otra не нужно: necesitamos otra silla.",
+     "en": "You do not need una after otra: necesitamos otra silla."
+    },
+    {
+     "text": "Somos siete. Necesitamos otra silla.",
+     "right": true,
+     "tag": null,
+     "ru": "«Ещё один стул»: silla женского рода, поэтому otra.",
+     "en": "One more chair: silla is feminine, so otra."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «Из двух моих наушников этот работает, а другой нет»?",
+   "full": "De mis dos auriculares, este funciona, pero el otro no.",
+   "options": [
+    {
+     "text": "De mis dos auriculares, este funciona, pero otro no.",
+     "right": false,
+     "tag": "es-a2-otro-for-el-otro",
+     "ru": "В русском «а другой нет» артикля нет, а здесь нужен: el otro no.",
+     "en": "The second of two needs its article here: el otro no."
+    },
+    {
+     "text": "De mis dos auriculares, este funciona, pero el otro no.",
+     "right": true,
+     "tag": null,
+     "ru": "Наушников два, речь о втором: el otro.",
+     "en": "There are two earphones and you mean the second: el otro."
+    },
+    {
+     "text": "De mis dos auriculares, este funciona, pero un otro no.",
+     "right": false,
+     "tag": "es-a2-un-otro",
+     "ru": "О втором наушнике пары говорят el otro, а un перед otro не ставят.",
+     "en": "The second earphone of the pair is el otro, and un does not go before otro."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "La panadería de mi calle está cerrada, pero al lado del metro hay ___.",
+   "full": "La panadería de mi calle está cerrada, pero al lado del metro hay otra.",
+   "options": [
+    {
+     "text": "una otra",
+     "right": false,
+     "tag": "es-a2-un-otro",
+     "ru": "Una перед otra лишнее: hay otra.",
+     "en": "You do not put una before otra: hay otra."
+    },
+    {
+     "text": "otra",
+     "right": true,
+     "tag": null,
+     "ru": "Panadería женского рода, после hay без артикля: otra.",
+     "en": "Panadería is feminine, and after hay there is no article: otra."
+    },
+    {
+     "text": "la otra",
+     "right": false,
+     "tag": "es-el-after-hay",
+     "ru": "С hay артикль la не нужен: al lado del metro hay otra.",
+     "en": "With hay you do not use la: al lado del metro hay otra."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "panadería — булочная"
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Около вокзала есть ещё один отель»?",
+   "full": "Cerca de la estación hay otro hotel.",
+   "options": [
+    {
+     "text": "Cerca de la estación hay otro hotel.",
+     "right": true,
+     "tag": null,
+     "ru": "Hay otro hotel: без un и без el.",
+     "en": "Hay otro hotel: without un and without el."
+    },
+    {
+     "text": "Cerca de la estación hay un otro hotel.",
+     "right": false,
+     "tag": "es-a2-un-otro",
+     "ru": "«Ещё один отель» — otro hotel, слово un не добавляют.",
+     "en": "One more hotel is otro hotel, and you do not add un."
+    },
+    {
+     "text": "Cerca de la estación hay el otro hotel.",
+     "right": false,
+     "tag": "es-el-after-hay",
+     "ru": "Сообщаем, что отель есть: hay otro hotel, без el.",
+     "en": "You say that a hotel is there: hay otro hotel, without el."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Mira, esta es mi foto para el chat.",
+   "full": "Estás muy serio. ¿Tienes otra foto?",
+   "options": [
+    {
+     "text": "Estás muy serio. ¿Tienes otro foto?",
+     "right": false,
+     "tag": "es-un-for-una",
+     "ru": "Foto кончается на -o, но слово женского рода: otra foto.",
+     "en": "Foto ends in -o, but it is feminine: otra foto."
+    },
+    {
+     "text": "Estás muy serio. ¿Tienes una otra foto?",
+     "right": false,
+     "tag": "es-a2-un-otro",
+     "ru": "Una перед otra не ставят: ¿Tienes otra foto?",
+     "en": "You do not put una before otra: ¿Tienes otra foto?"
+    },
+    {
+     "text": "Estás muy serio. ¿Tienes otra foto?",
+     "right": true,
+     "tag": null,
+     "ru": "«Другая фотография»: la foto, поэтому otra foto.",
+     "en": "A different photo: it is la foto, so otra foto."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "serio — серьёзный"
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Este bar está lleno, pero en la plaza hay ___.",
+   "full": "Este bar está lleno, pero en la plaza hay otro.",
+   "options": [
+    {
+     "text": "un otro",
+     "right": false,
+     "tag": "es-a2-un-otro",
+     "ru": "«Ещё один» — это одно слово otro, без un.",
+     "en": "One word is enough for another one: otro, without un."
+    },
+    {
+     "text": "otro",
+     "right": true,
+     "tag": null,
+     "ru": "«Есть ещё один» — hay otro, без артикля.",
+     "en": "There is another one is hay otro, with no article."
+    },
+    {
+     "text": "el otro",
+     "right": false,
+     "tag": "es-el-after-hay",
+     "ru": "После hay не ставят el: en la plaza hay otro.",
+     "en": "You do not put el after hay: en la plaza hay otro."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "lleno — полный"
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "El chat de voz de nuestro grupo de Marvel Rivals está lleno.",
+   "full": "Tranquilo, en la lista hay otro chat.",
+   "options": [
+    {
+     "text": "Tranquilo, en la lista hay el otro chat.",
+     "right": false,
+     "tag": "es-el-after-hay",
+     "ru": "El после hay не подходит: hay otro chat.",
+     "en": "El does not fit after hay: hay otro chat."
+    },
+    {
+     "text": "Tranquilo, en la lista hay otro chat.",
+     "right": true,
+     "tag": null,
+     "ru": "«Есть ещё один чат» — hay otro chat.",
+     "en": "There is one more chat: hay otro chat."
+    },
+    {
+     "text": "Tranquilo, en la lista hay un otro chat.",
+     "right": false,
+     "tag": "es-a2-un-otro",
+     "ru": "Достаточно одного слова: otro chat, а не un otro.",
+     "en": "One word is enough: otro chat, not un otro."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "voz — голос"
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": true,
+   "sentence": "Este cargador no funciona, pero en mi mochila hay ___.",
+   "full": "Este cargador no funciona, pero en mi mochila hay otro.",
+   "options": [
+    {
+     "text": "otro",
+     "right": true,
+     "tag": null,
+     "ru": "Другая зарядка: после hay достаточно otro.",
+     "en": "A different charger: after hay, otro is enough."
+    },
+    {
+     "text": "el otro",
+     "right": false,
+     "tag": "es-el-after-hay",
+     "ru": "Hay сообщает, что вещь есть, и el с ним не сочетается: hay otro.",
+     "en": "Hay says that a thing is there, and el does not go with it: hay otro."
+    },
+    {
+     "text": "un otro",
+     "right": false,
+     "tag": "es-a2-un-otro",
+     "ru": "Otro уже значит «другой» или «ещё один», un лишнее: hay otro.",
+     "en": "Otro already means another one, so un is one word too many: hay otro."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "cargador — зарядка"
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Ещё один стакан воды, пожалуйста»?",
+   "full": "Otro vaso de agua, por favor.",
+   "options": [
+    {
+     "text": "Otro un vaso de agua, por favor.",
+     "right": false,
+     "tag": "es-a2-otro-un",
+     "ru": "После otro сразу идёт vaso, без un.",
+     "en": "After otro comes vaso at once, without un."
+    },
+    {
+     "text": "Todavía un vaso de agua, por favor.",
+     "right": false,
+     "tag": "es-a2-todavia-un",
+     "ru": "В заказе «ещё один» не переводят через todavía: otro vaso.",
+     "en": "In an order you do not use todavía for one more: otro vaso."
+    },
+    {
+     "text": "Otro vaso de agua, por favor.",
+     "right": true,
+     "tag": null,
+     "ru": "«Ещё один» — одно слово: otro vaso.",
+     "en": "One word says one more: otro vaso."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Quiere algo más, señora?",
+   "full": "Sí, otro té, por favor.",
+   "options": [
+    {
+     "text": "Sí, un otro té, por favor.",
+     "right": false,
+     "tag": "es-a2-un-otro",
+     "ru": "Un перед otro лишнее: otro té.",
+     "en": "Un before otro is one word too many: otro té."
+    },
+    {
+     "text": "Sí, otro té, por favor.",
+     "right": true,
+     "tag": null,
+     "ru": "«Ещё один чай» — otro té, un не нужно.",
+     "en": "One more tea is otro té, with no un."
+    },
+    {
+     "text": "Sí, todavía un té, por favor.",
+     "right": false,
+     "tag": "es-a2-todavia-un",
+     "ru": "Todavía — «ещё» в «он ещё спит». «Ещё один чай» — otro té.",
+     "en": "Todavía is for what still goes on. To order one more tea you say otro té."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Mis primos vienen a cenar: necesitamos ___ platos.",
+   "full": "Mis primos vienen a cenar: necesitamos otros dos platos.",
+   "options": [
+    {
+     "text": "dos otros",
+     "right": false,
+     "tag": "es-a2-dos-otros",
+     "ru": "Число стоит после otros, а не перед ним: otros dos platos.",
+     "en": "The number stands after otros, not before it: otros dos platos."
+    },
+    {
+     "text": "dos más",
+     "right": false,
+     "tag": "es-a2-dos-mas-first",
+     "ru": "Más не ставят между числом и platos. Здесь нужно otros dos platos.",
+     "en": "Más does not go between the number and platos. Here you need otros dos platos."
+    },
+    {
+     "text": "otros dos",
+     "right": true,
+     "tag": null,
+     "ru": "«Ещё две тарелки»: сначала otros, потом число.",
+     "en": "Two more plates: first otros, then the number."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "plato — тарелка"
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Me duele este oído, pero ___ está bien.",
+   "full": "Me duele este oído, pero el otro está bien.",
+   "options": [
+    {
+     "text": "otro",
+     "right": false,
+     "tag": "es-a2-otro-for-el-otro",
+     "ru": "Второе ухо только одно, поэтому с артиклем: el otro está bien.",
+     "en": "There is only one second ear, so you need the article: el otro está bien."
+    },
+    {
+     "text": "un otro",
+     "right": false,
+     "tag": "es-a2-un-otro",
+     "ru": "Un otro — ошибка. Второе из двух — el otro.",
+     "en": "Un otro is a mistake. The second of the two is el otro."
+    },
+    {
+     "text": "el otro",
+     "right": true,
+     "tag": null,
+     "ru": "Ушей два: este и el otro.",
+     "en": "You have two ears: este and el otro."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "oído — ухо"
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": true,
+   "sentence": "En esta farmacia no tienen aspirinas, pero cerca del hospital hay ___.",
+   "full": "En esta farmacia no tienen aspirinas, pero cerca del hospital hay otra.",
+   "options": [
+    {
+     "text": "una otra",
+     "right": false,
+     "tag": "es-a2-un-otro",
+     "ru": "«Одна» в «ещё одна» отдельно не переводят: просто otra.",
+     "en": "Otra already holds the meaning of una: you say just otra."
+    },
+    {
+     "text": "la otra",
+     "right": false,
+     "tag": "es-el-after-hay",
+     "ru": "Перед otra стоит hay, поэтому la здесь ошибка: hay otra.",
+     "en": "Hay stands before otra, so la is a mistake here: hay otra."
+    },
+    {
+     "text": "otra",
+     "right": true,
+     "tag": null,
+     "ru": "Ещё одна аптека: hay otra.",
+     "en": "One more pharmacy: hay otra."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Este pendiente es de Marta?",
+   "full": "Sí. ¿Y dónde está el otro?",
+   "options": [
+    {
+     "text": "Sí. ¿Y dónde está un otro?",
+     "right": false,
+     "tag": "es-a2-un-otro",
+     "ru": "Un здесь ошибка: вторая серёжка пары — el otro.",
+     "en": "Un is a mistake here: the second earring of the pair is el otro."
+    },
+    {
+     "text": "Sí. ¿Y dónde está otro?",
+     "right": false,
+     "tag": "es-a2-otro-for-el-otro",
+     "ru": "Ищем не любую серёжку, а вторую из пары: el otro.",
+     "en": "You do not look for just any earring but for the second of the pair: el otro."
+    },
+    {
+     "text": "Sí. ¿Y dónde está el otro?",
+     "right": true,
+     "tag": null,
+     "ru": "Серёжек пара: одна здесь, вторая — el otro.",
+     "en": "Earrings are a pair: one is here, the second is el otro."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "pendiente — серёжка"
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "¿Quién viene al cine? ¿Solo Ana?",
+   "full": "No, vienen otros tres amigos.",
+   "options": [
+    {
+     "text": "No, vienen otros tres amigos.",
+     "right": true,
+     "tag": null,
+     "ru": "«Ещё три друга» — otros tres amigos.",
+     "en": "Three more friends is otros tres amigos."
+    },
+    {
+     "text": "No, vienen tres otros amigos.",
+     "right": false,
+     "tag": "es-a2-dos-otros",
+     "ru": "Число tres стоит после otros, а не перед ним: otros tres amigos.",
+     "en": "The number tres comes after otros, not before it: otros tres amigos."
+    },
+    {
+     "text": "No, vienen tres más amigos.",
+     "right": false,
+     "tag": "es-a2-dos-mas-first",
+     "ru": "Прямо перед amigos más не ставят: otros tres amigos.",
+     "en": "Más does not stand right before amigos: otros tres amigos."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Voy a la barra. ¿Qué quieres beber ahora?",
+   "full": "Otro zumo de naranja, por favor.",
+   "options": [
+    {
+     "text": "Otro un zumo de naranja, por favor.",
+     "right": false,
+     "tag": "es-a2-otro-un",
+     "ru": "Un здесь лишнее: otro уже значит «ещё один».",
+     "en": "Un is not needed here: otro already means one more."
+    },
+    {
+     "text": "Otro zumo de naranja, por favor.",
+     "right": true,
+     "tag": null,
+     "ru": "Просим ещё один сок: otro zumo.",
+     "en": "You ask for one more juice: otro zumo."
+    },
+    {
+     "text": "Todavía un zumo de naranja, por favor.",
+     "right": false,
+     "tag": "es-a2-todavia-un",
+     "ru": "Русское «ещё» здесь не todavía, а otro: otro zumo.",
+     "en": "Todavía does not mean one more in an order: otro zumo."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "barra — барная стойка"
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Как сказать: «Сегодня у меня ещё два собеседования»?",
+   "full": "Hoy tengo otras dos entrevistas.",
+   "options": [
+    {
+     "text": "Hoy tengo otras dos entrevistas.",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала otras, потом число: otras dos entrevistas.",
+     "en": "First otras, then the number: otras dos entrevistas."
+    },
+    {
+     "text": "Hoy tengo dos más entrevistas.",
+     "right": false,
+     "tag": "es-a2-dos-mas-first",
+     "ru": "Dos más не ставят перед entrevistas: otras dos entrevistas.",
+     "en": "Dos más does not go before entrevistas: otras dos entrevistas."
+    },
+    {
+     "text": "Hoy tengo dos otras entrevistas.",
+     "right": false,
+     "tag": "es-a2-dos-otros",
+     "ru": "Слова переставлены: нужно otras dos entrevistas.",
+     "en": "The words are in the wrong order: you need otras dos entrevistas."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Tienes que esperar un poco: en el despacho hay ___ candidato.",
+   "full": "Tienes que esperar un poco: en el despacho hay otro candidato.",
+   "options": [
+    {
+     "text": "otro",
+     "right": true,
+     "tag": null,
+     "ru": "«Ещё один кандидат» — otro candidato.",
+     "en": "One more candidate is otro candidato."
+    },
+    {
+     "text": "otro un",
+     "right": false,
+     "tag": "es-a2-otro-un",
+     "ru": "«Ещё один» дословно не собирают: otro candidato, без un.",
+     "en": "You do not add un for one: otro candidato is enough."
+    },
+    {
+     "text": "el otro",
+     "right": false,
+     "tag": "es-el-after-hay",
+     "ru": "С hay говорят без el: hay otro candidato.",
+     "en": "With hay there is no el: hay otro candidato."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "despacho — кабинет"
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "pick_sentence",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Как сказать: «Ещё одну партию, пожалуйста!»",
+   "full": "¡Otra partida, por favor!",
+   "options": [
+    {
+     "text": "¡Otra partida, por favor!",
+     "right": true,
+     "tag": null,
+     "ru": "Partida женского рода: otra partida.",
+     "en": "Partida is feminine: otra partida."
+    },
+    {
+     "text": "¡Otra una partida, por favor!",
+     "right": false,
+     "tag": "es-a2-otro-un",
+     "ru": "«Ещё одну» — это просто otra, без una.",
+     "en": "For one more you say just otra, without una."
+    },
+    {
+     "text": "¡Otro partida, por favor!",
+     "right": false,
+     "tag": "es-un-for-una",
+     "ru": "La partida — женский род, нужно окончание -a: otra.",
+     "en": "It is la partida, so you need the ending -a: otra."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Esta mano está bien, pero ___ me duele cuando juego mucho.",
+   "full": "Esta mano está bien, pero la otra me duele cuando juego mucho.",
+   "options": [
+    {
+     "text": "una otra",
+     "right": false,
+     "tag": "es-a2-un-otro",
+     "ru": "Вместо una здесь нужен артикль la: la otra me duele.",
+     "en": "In place of una you need the article la here: la otra me duele."
+    },
+    {
+     "text": "la otra",
+     "right": true,
+     "tag": null,
+     "ru": "Рук две: esta и la otra.",
+     "en": "You have two hands: esta and la otra."
+    },
+    {
+     "text": "otra",
+     "right": false,
+     "tag": "es-a2-otro-for-el-otro",
+     "ru": "У говорящего только одна вторая рука, поэтому la otra.",
+     "en": "The speaker has only one second hand, so la otra."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Aquí hay un guante. ¿Dónde está ___?",
+   "full": "Aquí hay un guante. ¿Dónde está el otro?",
+   "options": [
+    {
+     "text": "el otro",
+     "right": true,
+     "tag": null,
+     "ru": "Перчаток две, речь о второй: el otro.",
+     "en": "There are two gloves and you mean the second one: el otro."
+    },
+    {
+     "text": "otro",
+     "right": false,
+     "tag": "es-a2-otro-for-el-otro",
+     "ru": "Вторая перчатка пары известна, нужен артикль: el otro.",
+     "en": "The second glove of the pair is known, so it needs the article: el otro."
+    },
+    {
+     "text": "un otro",
+     "right": false,
+     "tag": "es-a2-un-otro",
+     "ru": "Un рядом с otro не ставят. О второй из пары — el otro.",
+     "en": "Un does not stand beside otro. For the second of a pair you say el otro."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "guante — перчатка"
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Esta zapatilla está debajo de la cama, pero ¿dónde está ___?",
+   "full": "Esta zapatilla está debajo de la cama, pero ¿dónde está la otra?",
+   "options": [
+    {
+     "text": "una otra",
+     "right": false,
+     "tag": "es-a2-un-otro",
+     "ru": "Una и otra рядом не стоят. Ищем вторую тапку: la otra.",
+     "en": "Una and otra do not stand together. You look for the second slipper: la otra."
+    },
+    {
+     "text": "la otra",
+     "right": true,
+     "tag": null,
+     "ru": "Тапки — это пара, ищем вторую: la otra.",
+     "en": "The slippers are a pair and you look for the second one: la otra."
+    },
+    {
+     "text": "otra",
+     "right": false,
+     "tag": "es-a2-otro-for-el-otro",
+     "ru": "По-русски «а где другая?», а по-испански о второй из пары — la otra.",
+     "en": "For the second of a pair, otra needs its article: la otra."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "zapatilla — тапка"
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "No puedo salir ahora: la partida va a durar ___ minutos.",
+   "full": "No puedo salir ahora: la partida va a durar otros diez minutos.",
+   "options": [
+    {
+     "text": "diez otros",
+     "right": false,
+     "tag": "es-a2-dos-otros",
+     "ru": "Порядок обратный: otros, затем diez.",
+     "en": "The order is the other way round: otros, then diez."
+    },
+    {
+     "text": "diez más",
+     "right": false,
+     "tag": "es-a2-dos-mas-first",
+     "ru": "Перед словом minutos más не подходит: otros diez minutos.",
+     "en": "Más does not fit before the noun minutos: otros diez minutos."
+    },
+    {
+     "text": "otros diez",
+     "right": true,
+     "tag": null,
+     "ru": "«Ещё десять минут» — otros diez minutos.",
+     "en": "Ten more minutes is otros diez minutos."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "durar — длиться"
+  },
+  {
+   "theme": "es-a2-otro",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¡Mira tus pies! Este calcetín es azul y ___ es negro.",
+   "full": "¡Mira tus pies! Este calcetín es azul y el otro es negro.",
+   "options": [
+    {
+     "text": "el otro",
+     "right": true,
+     "tag": null,
+     "ru": "Носков на ногах два: este — один, el otro — второй.",
+     "en": "There are two socks on your feet: este is one, el otro is the second."
+    },
+    {
+     "text": "un otro",
+     "right": false,
+     "tag": "es-a2-un-otro",
+     "ru": "Перед otro здесь нужен не un, а el: el otro es negro.",
+     "en": "Here you need el before otro, not un: el otro es negro."
+    },
+    {
+     "text": "otro",
+     "right": false,
+     "tag": "es-a2-otro-for-el-otro",
+     "ru": "Речь о втором носке этой пары, и без el не обойтись: el otro.",
+     "en": "You mean the second sock of this pair, and it needs el: el otro."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "calcetín — носок"
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": true,
+   "sentence": "Mira ___ tableta que tengo aquí, en la mano. ¿Te gusta?",
+   "full": "Mira esta tableta que tengo aquí, en la mano. ¿Te gusta?",
+   "options": [
+    {
+     "text": "eso",
+     "right": false,
+     "tag": "es-a2-eso-before-noun",
+     "ru": "Eso стоит само, без существительного. С tableta — esta.",
+     "en": "Eso stands alone, without a noun. With tableta you need esta."
+    },
+    {
+     "text": "esta",
+     "right": true,
+     "tag": null,
+     "ru": "Планшет у меня в руке, tableta женского рода: esta.",
+     "en": "The tablet is in my hand, and tableta is feminine: esta."
+    },
+    {
+     "text": "esa",
+     "right": false,
+     "tag": "es-a2-ese-for-este",
+     "ru": "Род верный, но вещь в моей руке — это esta, а не esa.",
+     "en": "The gender is right, but a thing in my own hand is esta, not esa."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Ves ___ torre, allí lejos, al otro lado del río?",
+   "full": "¿Ves aquella torre, allí lejos, al otro lado del río?",
+   "options": [
+    {
+     "text": "aquel",
+     "right": false,
+     "tag": "es-a2-aquel-before-feminine",
+     "ru": "Aquel — мужской род, а la torre — женский: aquella.",
+     "en": "Aquel is masculine, but it is la torre: aquella."
+    },
+    {
+     "text": "aquello",
+     "right": false,
+     "tag": "es-a2-aquello-before-noun",
+     "ru": "Перед torre, существительным, aquello не ставят: aquella torre.",
+     "en": "Aquello does not go before a noun such as torre: aquella torre."
+    },
+    {
+     "text": "aquella",
+     "right": true,
+     "tag": null,
+     "ru": "Башня далеко от нас обоих, torre женского рода: aquella.",
+     "en": "The tower is far from us both, and torre is feminine: aquella."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "torre — башня"
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Esta noche ha llovido mucho, por ___ no vamos a la playa.",
+   "full": "Esta noche ha llovido mucho, por eso no vamos a la playa.",
+   "options": [
+    {
+     "text": "eso",
+     "right": true,
+     "tag": null,
+     "ru": "Por eso — «поэтому»: eso указывает на всё, что случилось.",
+     "en": "Por eso gives the reason: eso points to all that happened."
+    },
+    {
+     "text": "ese",
+     "right": false,
+     "tag": "es-a2-ese-for-eso",
+     "ru": "«Поэтому» — por eso, с окончанием -o.",
+     "en": "The phrase for a reason is por eso, with -o at the end."
+    },
+    {
+     "text": "este",
+     "right": false,
+     "tag": "es-a2-ese-for-eso",
+     "ru": "Причина — целое событие, а не предмет: por eso.",
+     "en": "The reason is a whole event, not an object: por eso."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Cómo se llama ___ montaña, allí lejos?",
+   "full": "¿Cómo se llama aquella montaña, allí lejos?",
+   "options": [
+    {
+     "text": "aquello",
+     "right": false,
+     "tag": "es-a2-aquello-before-noun",
+     "ru": "Aquello стоит без существительного, а здесь есть montaña: aquella.",
+     "en": "Aquello stands without a noun, but here you have montaña: aquella."
+    },
+    {
+     "text": "aquel",
+     "right": false,
+     "tag": "es-a2-aquel-before-feminine",
+     "ru": "С montaña нужен женский род: не aquel, а aquella.",
+     "en": "Montaña needs the feminine: not aquel but aquella."
+    },
+    {
+     "text": "aquella",
+     "right": true,
+     "tag": null,
+     "ru": "Гора далеко (allí lejos): aquella montaña.",
+     "en": "The mountain is far away (allí lejos): aquella montaña."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "montaña — гора"
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿De quién es ___ mochila de ahí, detrás de ti?",
+   "full": "¿De quién es esa mochila de ahí, detrás de ti?",
+   "options": [
+    {
+     "text": "esa",
+     "right": true,
+     "tag": null,
+     "ru": "Рюкзак позади тебя, mochila женского рода: esa.",
+     "en": "The rucksack is behind you, and mochila is feminine: esa."
+    },
+    {
+     "text": "eso",
+     "right": false,
+     "tag": "es-a2-eso-before-noun",
+     "ru": "Со словом mochila eso не сочетается: esa mochila.",
+     "en": "Eso does not go with the noun mochila: esa mochila."
+    },
+    {
+     "text": "esta",
+     "right": false,
+     "tag": "es-a2-este-for-ese",
+     "ru": "Рюкзак стоит возле тебя, а не возле меня: esa mochila.",
+     "en": "The rucksack is by you, not by me: esa mochila."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "mochila — рюкзак"
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "¿Me das ___ termómetro de ahí, a tu lado?",
+   "full": "¿Me das ese termómetro de ahí, a tu lado?",
+   "options": [
+    {
+     "text": "este",
+     "right": false,
+     "tag": "es-a2-este-for-ese",
+     "ru": "Este — о том, что рядом со мной, а термометр возле тебя: ese.",
+     "en": "Este is for a thing by me, but the thermometer is beside you: ese."
+    },
+    {
+     "text": "eso",
+     "right": false,
+     "tag": "es-a2-eso-before-noun",
+     "ru": "Дальше идёт termómetro, а перед существительным нужно ese.",
+     "en": "The noun termómetro follows, so you need ese."
+    },
+    {
+     "text": "ese",
+     "right": true,
+     "tag": null,
+     "ru": "Термометр рядом с тобой (ahí): ese.",
+     "en": "The thermometer is beside you (ahí): ese."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": true,
+   "sentence": "Tenemos una entrevista en esta sala. ¿De quién son ___ papeles de ahí?",
+   "full": "Tenemos una entrevista en esta sala. ¿De quién son esos papeles de ahí?",
+   "options": [
+    {
+     "text": "eses",
+     "right": false,
+     "tag": "es-a2-eses-for-esos",
+     "ru": "Множественное число от ese — esos, а не eses.",
+     "en": "The plural of ese is esos, not eses."
+    },
+    {
+     "text": "eso",
+     "right": false,
+     "tag": "es-a2-eso-before-noun",
+     "ru": "Eso не стоит перед существительным. С papeles — esos.",
+     "en": "Eso does not stand before a noun. With papeles you need esos."
+    },
+    {
+     "text": "esos",
+     "right": true,
+     "tag": null,
+     "ru": "Papeles — несколько листов, мужской род: esos.",
+     "en": "Papeles is plural and masculine: esos."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "sala — зал, комната"
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Дай мне тот стакан, что возле тебя»?",
+   "full": "Dame ese vaso que tienes ahí, a tu lado.",
+   "options": [
+    {
+     "text": "Dame aquel vaso que tienes ahí, a tu lado.",
+     "right": false,
+     "tag": "es-a2-aquel-for-ese",
+     "ru": "«Тот» — не всегда aquel. Рядом с собеседником нужно ese.",
+     "en": "Aquel is for a thing far from us both. Beside you it is ese."
+    },
+    {
+     "text": "Dame eso vaso que tienes ahí, a tu lado.",
+     "right": false,
+     "tag": "es-a2-eso-before-noun",
+     "ru": "Vaso — существительное, перед ним ese, а не eso.",
+     "en": "Vaso is a noun, so you need ese before it, not eso."
+    },
+    {
+     "text": "Dame ese vaso que tienes ahí, a tu lado.",
+     "right": true,
+     "tag": null,
+     "ru": "Стакан возле тебя: ese vaso.",
+     "en": "The glass is beside you: ese vaso."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "A: Marta no viene a la fiesta. B: ¿Quién te ha dicho ___?",
+   "full": "A: Marta no viene a la fiesta. B: ¿Quién te ha dicho eso?",
+   "options": [
+    {
+     "text": "ese",
+     "right": false,
+     "tag": "es-a2-ese-for-eso",
+     "ru": "Ese указывает на вещь или человека, а здесь речь о новости: eso.",
+     "en": "Ese points to a thing or a person, but here it is a piece of news: eso."
+    },
+    {
+     "text": "eso",
+     "right": true,
+     "tag": null,
+     "ru": "Речь о том, что сказано, существительного нет: eso.",
+     "en": "You mean what was said, and there is no noun: eso."
+    },
+    {
+     "text": "este",
+     "right": false,
+     "tag": "es-a2-ese-for-eso",
+     "ru": "Для сказанных слов este не подходит. Нужно eso.",
+     "en": "Este does not fit for words that somebody said. You need eso."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Nadie quiere hablar conmigo.",
+   "full": "¿Por qué piensas eso? Yo te escribo todos los días.",
+   "options": [
+    {
+     "text": "¿Por qué piensas eso? Yo te escribo todos los días.",
+     "right": true,
+     "tag": null,
+     "ru": "«Почему ты так думаешь?» — о мысли, поэтому eso.",
+     "en": "You ask about an idea, so eso."
+    },
+    {
+     "text": "¿Por qué piensas ese? Yo te escribo todos los días.",
+     "right": false,
+     "tag": "es-a2-ese-for-eso",
+     "ru": "О том, что человек думает, говорят eso, а не ese.",
+     "en": "For what a person thinks you say eso, not ese."
+    },
+    {
+     "text": "¿Por qué piensas este? Yo te escribo todos los días.",
+     "right": false,
+     "tag": "es-a2-ese-for-eso",
+     "ru": "Мысль — не предмет рядом со мной. О ней говорят eso.",
+     "en": "An idea is not an object beside me. For it you say eso."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Dicen que la profesora se va a Colombia.",
+   "full": "¿De verdad? ¿Quién ha dicho eso?",
+   "options": [
+    {
+     "text": "¿De verdad? ¿Quién ha dicho eso?",
+     "right": true,
+     "tag": null,
+     "ru": "Спрашиваем о новости целиком: eso.",
+     "en": "You ask about the whole piece of news: eso."
+    },
+    {
+     "text": "¿De verdad? ¿Quién ha dicho ese?",
+     "right": false,
+     "tag": "es-a2-ese-for-eso",
+     "ru": "Ese заменяет слово мужского рода, а здесь его нет: eso.",
+     "en": "Ese stands for a masculine noun, and there is none here: eso."
+    },
+    {
+     "text": "¿De verdad? ¿Quién ha dicho este?",
+     "right": false,
+     "tag": "es-a2-ese-for-eso",
+     "ru": "Este здесь не подходит: речь о новости, а не о предмете. Нужно eso.",
+     "en": "Este does not fit this news: there is no object to point at. You need eso."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "___ anillo que tengo aquí, en la mano, es de mi abuela.",
+   "full": "Este anillo que tengo aquí, en la mano, es de mi abuela.",
+   "options": [
+    {
+     "text": "Ese",
+     "right": false,
+     "tag": "es-a2-ese-for-este",
+     "ru": "Ese — о вещи рядом с тобой, а кольцо у меня в руке: este.",
+     "en": "Ese is for a thing beside you, but the ring is in my hand: este."
+    },
+    {
+     "text": "Eso",
+     "right": false,
+     "tag": "es-a2-eso-before-noun",
+     "ru": "Перед anillo, существительным, eso не ставят: este anillo.",
+     "en": "Eso does not go before a noun such as anillo: este anillo."
+    },
+    {
+     "text": "Este",
+     "right": true,
+     "tag": null,
+     "ru": "Кольцо у говорящего в руке (aquí): este anillo.",
+     "en": "The ring is in the speaker's hand (aquí): este anillo."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "anillo — кольцо"
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Dónde vive tu abuelo?",
+   "full": "En aquella casa blanca, al otro lado del río.",
+   "options": [
+    {
+     "text": "En aquella casa blanca, al otro lado del río.",
+     "right": true,
+     "tag": null,
+     "ru": "Дом далеко, за рекой, casa женского рода: aquella.",
+     "en": "The house is far away, across the river, and casa is feminine: aquella."
+    },
+    {
+     "text": "En aquel casa blanca, al otro lado del río.",
+     "right": false,
+     "tag": "es-a2-aquel-before-feminine",
+     "ru": "«Дом» мужского рода, а casa — женского: aquella casa.",
+     "en": "Casa is feminine, and aquel is masculine: aquella casa."
+    },
+    {
+     "text": "En aquello casa blanca, al otro lado del río.",
+     "right": false,
+     "tag": "es-a2-aquello-before-noun",
+     "ru": "Aquello не ставят перед casa. Нужно aquella.",
+     "en": "You do not put aquello before casa. You need aquella."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как сказать: «Мама работает вон в той клинике, на другом берегу реки»?",
+   "full": "Mi madre trabaja en aquella clínica, al otro lado del río.",
+   "options": [
+    {
+     "text": "Mi madre trabaja en aquello clínica, al otro lado del río.",
+     "right": false,
+     "tag": "es-a2-aquello-before-noun",
+     "ru": "Aquello не сочетается с существительным. С clínica говорят aquella.",
+     "en": "Aquello has no place before clínica: you say aquella."
+    },
+    {
+     "text": "Mi madre trabaja en aquel clínica, al otro lado del río.",
+     "right": false,
+     "tag": "es-a2-aquel-before-feminine",
+     "ru": "Clínica женского рода, поэтому не aquel, а aquella.",
+     "en": "Clínica is feminine, so not aquel but aquella."
+    },
+    {
+     "text": "Mi madre trabaja en aquella clínica, al otro lado del río.",
+     "right": true,
+     "tag": null,
+     "ru": "Клиника далеко, за рекой, la clínica: aquella.",
+     "en": "The clinic is far away, across the river: la clínica, so aquella."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Esta noche vamos a perder la partida.",
+   "full": "Siempre dices eso, pero jugamos muy bien.",
+   "options": [
+    {
+     "text": "Siempre dices eso, pero jugamos muy bien.",
+     "right": true,
+     "tag": null,
+     "ru": "Eso — это слова собеседника целиком.",
+     "en": "Eso stands for all the words of the other person."
+    },
+    {
+     "text": "Siempre dices este, pero jugamos muy bien.",
+     "right": false,
+     "tag": "es-a2-ese-for-eso",
+     "ru": "«Это» после «говоришь» — о словах, а не о вещи: dices eso.",
+     "en": "After dices you mean the words, not a thing: dices eso."
+    },
+    {
+     "text": "Siempre dices ese, pero jugamos muy bien.",
+     "right": false,
+     "tag": "es-a2-ese-for-eso",
+     "ru": "Существительного мужского рода здесь нет, речь о словах: dices eso.",
+     "en": "There is no masculine noun here, only words: dices eso."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "A: No quiero ir a la entrevista. B: ¿Por qué dices ___?",
+   "full": "A: No quiero ir a la entrevista. B: ¿Por qué dices eso?",
+   "options": [
+    {
+     "text": "ese",
+     "right": false,
+     "tag": "es-a2-ese-for-eso",
+     "ru": "«Это» здесь — вся фраза собеседника, а не предмет: eso.",
+     "en": "Here you mean the whole sentence, not one object: eso."
+    },
+    {
+     "text": "eso",
+     "right": true,
+     "tag": null,
+     "ru": "«Почему ты это говоришь?» — о целой фразе, поэтому eso.",
+     "en": "You ask about the whole sentence, so eso."
+    },
+    {
+     "text": "este",
+     "right": false,
+     "tag": "es-a2-ese-for-eso",
+     "ru": "Este — «этот», о предмете. О чужих словах — eso.",
+     "en": "Este is for one object. For what the other person said you need eso."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "___ carta que tengo aquí, en el bolsillo, es para mi madre.",
+   "full": "Esta carta que tengo aquí, en el bolsillo, es para mi madre.",
+   "options": [
+    {
+     "text": "Esa",
+     "right": false,
+     "tag": "es-a2-ese-for-este",
+     "ru": "Esa carta — письмо возле тебя. Моё лежит у меня в кармане: esta.",
+     "en": "Esa carta is a letter by you. Mine is in my own pocket: esta."
+    },
+    {
+     "text": "Esta",
+     "right": true,
+     "tag": null,
+     "ru": "Письмо у меня в кармане, оно рядом со мной: esta carta.",
+     "en": "The letter is in my pocket, here by me: esta carta."
+    },
+    {
+     "text": "Eso",
+     "right": false,
+     "tag": "es-a2-eso-before-noun",
+     "ru": "«Это» и «это письмо» по-испански разные слова: esta carta.",
+     "en": "Eso cannot stand before the noun carta: esta carta."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "bolsillo — карман"
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Te ayudo en la cocina?",
+   "full": "Sí, gracias. Dame esos platos de ahí, a tu lado.",
+   "options": [
+    {
+     "text": "Sí, gracias. Dame esos platos de ahí, a tu lado.",
+     "right": true,
+     "tag": null,
+     "ru": "Тарелок несколько, platos мужского рода: esos platos.",
+     "en": "There are several plates, and platos is masculine: esos platos."
+    },
+    {
+     "text": "Sí, gracias. Dame eso platos de ahí, a tu lado.",
+     "right": false,
+     "tag": "es-a2-eso-before-noun",
+     "ru": "Eso — не форма для platos. Нужно esos platos.",
+     "en": "Eso is not the form for platos. You need esos platos."
+    },
+    {
+     "text": "Sí, gracias. Dame eses platos de ahí, a tu lado.",
+     "right": false,
+     "tag": "es-a2-eses-for-esos",
+     "ru": "Ese во множественном числе меняет -e на -os: esos.",
+     "en": "In the plural, ese changes -e to -os: esos."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "plato — тарелка"
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "¿Dónde está el otro equipo?",
+   "full": "Detrás de aquella puerta, allí lejos.",
+   "options": [
+    {
+     "text": "Detrás de aquello puerta, allí lejos.",
+     "right": false,
+     "tag": "es-a2-aquello-before-noun",
+     "ru": "«То» и «та дверь» — разные формы: aquella puerta.",
+     "en": "Aquello is used alone, not with a noun: aquella puerta."
+    },
+    {
+     "text": "Detrás de aquella puerta, allí lejos.",
+     "right": true,
+     "tag": null,
+     "ru": "Дверь далеко от нас обоих, la puerta: aquella.",
+     "en": "The door is far from both of us, and it is la puerta: aquella."
+    },
+    {
+     "text": "Detrás de aquel puerta, allí lejos.",
+     "right": false,
+     "tag": "es-a2-aquel-before-feminine",
+     "ru": "La puerta требует женского рода: aquella puerta.",
+     "en": "La puerta needs the feminine form: aquella puerta."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «Сколько стоит тот ноутбук, что у тебя на столе?»",
+   "full": "¿Cuánto cuesta ese portátil que tienes ahí, en tu mesa?",
+   "options": [
+    {
+     "text": "¿Cuánto cuesta ese portátil que tienes ahí, en tu mesa?",
+     "right": true,
+     "tag": null,
+     "ru": "Ноутбук у тебя на столе, рядом с тобой: ese portátil.",
+     "en": "The laptop is on your desk, by you: ese portátil."
+    },
+    {
+     "text": "¿Cuánto cuesta aquel portátil que tienes ahí, en tu mesa?",
+     "right": false,
+     "tag": "es-a2-aquel-for-ese",
+     "ru": "Aquel — о далёком для нас обоих, а ноутбук у тебя на столе: ese.",
+     "en": "The laptop is not far from us both, it is on your desk: ese."
+    },
+    {
+     "text": "¿Cuánto cuesta eso portátil que tienes ahí, en tu mesa?",
+     "right": false,
+     "tag": "es-a2-eso-before-noun",
+     "ru": "Eso portátil — ошибка: с существительным говорят ese.",
+     "en": "Eso portátil is a mistake: with a noun you say ese."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Чей это зонт у тебя в руке?»",
+   "full": "¿De quién es ese paraguas que tienes en la mano?",
+   "options": [
+    {
+     "text": "¿De quién es aquel paraguas que tienes en la mano?",
+     "right": false,
+     "tag": "es-a2-aquel-for-ese",
+     "ru": "Зонт в руке у собеседника, а не далеко от вас обоих: ese.",
+     "en": "The umbrella is in the other person's hand, not far from both of you: ese."
+    },
+    {
+     "text": "¿De quién es eso paraguas que tienes en la mano?",
+     "right": false,
+     "tag": "es-a2-eso-before-noun",
+     "ru": "Перед словом paraguas нужна форма ese.",
+     "en": "Before the noun paraguas you need the form ese."
+    },
+    {
+     "text": "¿De quién es ese paraguas que tienes en la mano?",
+     "right": true,
+     "tag": null,
+     "ru": "Зонт в руке у собеседника: ese paraguas.",
+     "en": "The umbrella is in the other person's hand: ese paraguas."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "pick_reply",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Quiero jugar al LoL, pero mi hijo duerme aquí al lado.",
+   "full": "Puedes usar esos auriculares de ahí.",
+   "options": [
+    {
+     "text": "Puedes usar eso auriculares de ahí.",
+     "right": false,
+     "tag": "es-a2-eso-before-noun",
+     "ru": "Перед auriculares нужно esos: eso остаётся без существительного.",
+     "en": "Before auriculares you need esos: eso stays without a noun."
+    },
+    {
+     "text": "Puedes usar esos auriculares de ahí.",
+     "right": true,
+     "tag": null,
+     "ru": "Auriculares — множественное число, лежат возле тебя: esos.",
+     "en": "Auriculares is plural, and they are by you: esos."
+    },
+    {
+     "text": "Puedes usar eses auriculares de ahí.",
+     "right": false,
+     "tag": "es-a2-eses-for-esos",
+     "ru": "Формы eses в этом ряду нет: ese, esa, esos, esas.",
+     "en": "The forms are ese, esa, esos, esas, so here you need esos."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "auriculares — наушники"
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "fill_gap",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "¿Jugamos al Overwatch? Dame ___ mando que tienes ahí, a tu lado.",
+   "full": "¿Jugamos al Overwatch? Dame ese mando que tienes ahí, a tu lado.",
+   "options": [
+    {
+     "text": "este",
+     "right": false,
+     "tag": "es-a2-este-for-ese",
+     "ru": "A tu lado — это возле тебя, поэтому не este, а ese mando.",
+     "en": "A tu lado means beside you, so not este but ese mando."
+    },
+    {
+     "text": "ese",
+     "right": true,
+     "tag": null,
+     "ru": "Геймпад лежит рядом с собеседником: ese mando.",
+     "en": "The controller is beside the other person: ese mando."
+    },
+    {
+     "text": "eso",
+     "right": false,
+     "tag": "es-a2-eso-before-noun",
+     "ru": "Eso — «это» без существительного. Перед mando — ese.",
+     "en": "Eso is used without a noun. Before mando you need ese."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "mando — геймпад"
+  },
+  {
+   "theme": "es-a2-ese-aquel",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Мне нравятся те ботинки, что возле тебя»?",
+   "full": "Me gustan esos zapatos de ahí, a tu lado.",
+   "options": [
+    {
+     "text": "Me gustan eses zapatos de ahí, a tu lado.",
+     "right": false,
+     "tag": "es-a2-eses-for-esos",
+     "ru": "Окончание здесь -os, как у zapatos: esos.",
+     "en": "The ending here is -os, as in zapatos: esos."
+    },
+    {
+     "text": "Me gustan esos zapatos de ahí, a tu lado.",
+     "right": true,
+     "tag": null,
+     "ru": "Ботинки рядом с тобой, их несколько: esos zapatos.",
+     "en": "The shoes are beside you, and the noun is plural: esos zapatos."
+    },
+    {
+     "text": "Me gustan eso zapatos de ahí, a tu lado.",
+     "right": false,
+     "tag": "es-a2-eso-before-noun",
+     "ru": "Eso не меняется и перед zapatos не стоит. Нужно esos.",
+     "en": "Eso does not change and does not go before zapatos. You need esos."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Lucía, ¿este ratón es ___? Lo necesito para una partida de LoL.",
+   "full": "Lucía, ¿este ratón es tuyo? Lo necesito para una partida de LoL.",
+   "options": [
+    {
+     "text": "tu",
+     "right": false,
+     "tag": "es-a2-es-mi",
+     "ru": "«Твой» в конце фразы — tuyo, а не tu.",
+     "en": "At the end of the sentence you need tuyo, not tu."
+    },
+    {
+     "text": "tuya",
+     "right": false,
+     "tag": "es-a2-mio-by-owner",
+     "ru": "Смотрим не на Лусию, а на мышку: el ratón, tuyo.",
+     "en": "Look at the mouse, not at Lucía: el ratón, tuyo."
+    },
+    {
+     "text": "tuyo",
+     "right": true,
+     "tag": null,
+     "ru": "Ratón мужского рода, существительного дальше нет: tuyo.",
+     "en": "Ratón is masculine and no noun follows: tuyo."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "ratón — мышка"
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "pick_sentence",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Как сказать: «Мой брат играет в Marvel Rivals каждый вечер»?",
+   "full": "Mi hermano juega a Marvel Rivals todas las noches.",
+   "options": [
+    {
+     "text": "Mi hermano juega a Marvel Rivals todas las noches.",
+     "right": true,
+     "tag": null,
+     "ru": "Перед hermano — mi.",
+     "en": "Before hermano you say mi."
+    },
+    {
+     "text": "Mío hermano juega a Marvel Rivals todas las noches.",
+     "right": false,
+     "tag": "es-a2-mio-before-noun",
+     "ru": "«Мой брат» — mi hermano: mío перед существительным не ставят.",
+     "en": "Mío does not go before a noun: mi hermano."
+    },
+    {
+     "text": "El mío hermano juega a Marvel Rivals todas las noches.",
+     "right": false,
+     "tag": "es-a2-mio-before-noun",
+     "ru": "Hermano стоит тут же, поэтому не el mío, а mi.",
+     "en": "Hermano is right there, so not el mío but mi."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Mi hijo tiene cinco años.",
+   "full": "¡Qué bien! El mío tiene tres.",
+   "options": [
+    {
+     "text": "¡Qué bien! Mío tiene tres.",
+     "right": false,
+     "tag": "es-a2-mio-without-article",
+     "ru": "Не хватает артикля: el mío tiene tres.",
+     "en": "The article is missing: el mío tiene tres."
+    },
+    {
+     "text": "¡Qué bien! El mi tiene tres.",
+     "right": false,
+     "tag": "es-a2-el-mi",
+     "ru": "После el нужна форма mío: el mío.",
+     "en": "After el you need the form mío: el mío."
+    },
+    {
+     "text": "¡Qué bien! El mío tiene tres.",
+     "right": true,
+     "tag": null,
+     "ru": "«А моему три»: слово hijo не повторяется, нужен артикль, el mío.",
+     "en": "Hijo is not repeated, so you need the article: el mío."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Эти ключи мои»?",
+   "full": "Estas llaves son mías.",
+   "options": [
+    {
+     "text": "Estas llaves son mías.",
+     "right": true,
+     "tag": null,
+     "ru": "Llaves — женский род, множественное число: mías.",
+     "en": "Llaves is feminine and plural: mías."
+    },
+    {
+     "text": "Estas llaves son de mí.",
+     "right": false,
+     "tag": "es-a2-es-de-mi",
+     "ru": "О своих вещах говорят не de mí, а mías.",
+     "en": "For your own things you do not say de mí but mías."
+    },
+    {
+     "text": "Estas llaves son míos.",
+     "right": false,
+     "tag": "es-a2-mio-by-owner",
+     "ru": "«Ключ» мужского рода, а la llave — женского: mías.",
+     "en": "Míos is masculine, but estas llaves is feminine: mías."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Perdone, esta maleta es ___. Me llamo Pablo Díaz.",
+   "full": "Perdone, esta maleta es mía. Me llamo Pablo Díaz.",
+   "options": [
+    {
+     "text": "mi",
+     "right": false,
+     "tag": "es-a2-es-mi",
+     "ru": "«Чемодан мой» — не mi, а mía: существительного после es нет.",
+     "en": "After es there is no noun, so mi does not work here: mía."
+    },
+    {
+     "text": "mía",
+     "right": true,
+     "tag": null,
+     "ru": "Esta maleta — женский род: es mía.",
+     "en": "Esta maleta is feminine: es mía."
+    },
+    {
+     "text": "mío",
+     "right": false,
+     "tag": "es-a2-mio-by-owner",
+     "ru": "Хозяин — Пабло, но окончание задаёт maleta: mía.",
+     "en": "The owner is Pablo, but maleta sets the ending: mía."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "maleta — чемодан"
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "pick_reply",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Doctora Sanz, ¿de quién es este bolígrafo?",
+   "full": "Es mío, gracias.",
+   "options": [
+    {
+     "text": "Es mía, gracias.",
+     "right": false,
+     "tag": "es-a2-mio-by-owner",
+     "ru": "Говорит женщина, но ручка — el bolígrafo: mío.",
+     "en": "The speaker is a woman, but it is el bolígrafo: mío."
+    },
+    {
+     "text": "Es de mí, gracias.",
+     "right": false,
+     "tag": "es-a2-es-de-mi",
+     "ru": "Es de Ana — можно, а о своей вещи говорят es mío.",
+     "en": "Es de Ana is right, but for your own thing you say es mío."
+    },
+    {
+     "text": "Es mío, gracias.",
+     "right": true,
+     "tag": null,
+     "ru": "Bolígrafo мужского рода: es mío.",
+     "en": "Bolígrafo is masculine: es mío."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "bolígrafo — ручка"
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "El perro de Luis duerme en el sofá, pero ___ duerme en la cocina.",
+   "full": "El perro de Luis duerme en el sofá, pero el mío duerme en la cocina.",
+   "options": [
+    {
+     "text": "mi",
+     "right": false,
+     "tag": "es-a2-mi-for-el-mio",
+     "ru": "Mi без существительного не стоит: mi perro или el mío.",
+     "en": "Mi does not stand without its noun: you need el mío."
+    },
+    {
+     "text": "el mío",
+     "right": true,
+     "tag": null,
+     "ru": "Perro уже назван, второй раз его не повторяют: el mío.",
+     "en": "Perro is already named and you do not repeat it: el mío."
+    },
+    {
+     "text": "mío",
+     "right": false,
+     "tag": "es-a2-mio-without-article",
+     "ru": "Mío вместо «моя собака» требует артикля: el mío duerme.",
+     "en": "When mío stands for mi perro, it needs the article: el mío duerme."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Marta, ¿este abrigo es ___? Es muy bonito.",
+   "full": "Marta, ¿este abrigo es tuyo? Es muy bonito.",
+   "options": [
+    {
+     "text": "tuyo",
+     "right": true,
+     "tag": null,
+     "ru": "Este abrigo — мужской род: tuyo.",
+     "en": "Este abrigo is masculine: tuyo."
+    },
+    {
+     "text": "tuya",
+     "right": false,
+     "tag": "es-a2-mio-by-owner",
+     "ru": "Марта — женщина, но abrigo мужского рода: tuyo.",
+     "en": "Marta is a woman, but abrigo is masculine: tuyo."
+    },
+    {
+     "text": "tu",
+     "right": false,
+     "tag": "es-a2-es-mi",
+     "ru": "После tu нужно существительное: tu abrigo. Отдельно — tuyo.",
+     "en": "Tu needs a noun: tu abrigo. Alone it is tuyo."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "abrigo — пальто"
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Mi entrevista es a las diez.",
+   "full": "¡Mucha suerte! La mía es a las doce.",
+   "options": [
+    {
+     "text": "¡Mucha suerte! Mía es a las doce.",
+     "right": false,
+     "tag": "es-a2-mio-without-article",
+     "ru": "Когда entrevista не повторяют, перед mía нужно la.",
+     "en": "When you do not repeat entrevista, you need la before mía."
+    },
+    {
+     "text": "¡Mucha suerte! La mi es a las doce.",
+     "right": false,
+     "tag": "es-a2-el-mi",
+     "ru": "La и mi рядом не ставят: la mía.",
+     "en": "You do not put la and mi together: la mía."
+    },
+    {
+     "text": "¡Mucha suerte! La mía es a las doce.",
+     "right": true,
+     "tag": null,
+     "ru": "«А моё в двенадцать»: entrevista женского рода, la mía.",
+     "en": "Entrevista is feminine and is not repeated: la mía."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "suerte — удача"
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": true,
+   "sentence": "¡Bienvenido a la empresa! Aquí está ___ contrato.",
+   "full": "¡Bienvenido a la empresa! Aquí está tu contrato.",
+   "options": [
+    {
+     "text": "el tuyo",
+     "right": false,
+     "tag": "es-a2-mio-before-noun",
+     "ru": "El tuyo не сочетается со словом contrato после него: tu contrato.",
+     "en": "El tuyo does not go with contrato right after it: tu contrato."
+    },
+    {
+     "text": "tuyo",
+     "right": false,
+     "tag": "es-a2-mio-before-noun",
+     "ru": "Tuyo стоит без существительного: es tuyo. Здесь — tu contrato.",
+     "en": "Tuyo stands without a noun after it: es tuyo. Here you say tu contrato."
+    },
+    {
+     "text": "tu",
+     "right": true,
+     "tag": null,
+     "ru": "Перед существительным contrato нужно tu.",
+     "en": "Before the noun contrato you need tu."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Andrés, he visto el chat de la clase. ¿Esta foto de la montaña es ___?",
+   "full": "Andrés, he visto el chat de la clase. ¿Esta foto de la montaña es tuya?",
+   "options": [
+    {
+     "text": "tuya",
+     "right": true,
+     "tag": null,
+     "ru": "La foto — женский род, поэтому tuya.",
+     "en": "It is la foto, feminine, so tuya."
+    },
+    {
+     "text": "tuyo",
+     "right": false,
+     "tag": "es-a2-mio-by-owner",
+     "ru": "Foto кончается на -o, но esta foto — женский род: tuya.",
+     "en": "Foto ends in -o, but esta foto is feminine: tuya."
+    },
+    {
+     "text": "tu",
+     "right": false,
+     "tag": "es-a2-es-mi",
+     "ru": "Foto стоит раньше, а после es говорят tuya.",
+     "en": "Foto comes earlier, and after es you say tuya."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "montaña — гора"
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Laura, ¿de quién es este coche rojo?",
+   "full": "Es mío. Lo he comprado este mes.",
+   "options": [
+    {
+     "text": "Es mía. Lo he comprado este mes.",
+     "right": false,
+     "tag": "es-a2-mio-by-owner",
+     "ru": "По-русски «машина» женского рода, а el coche — мужского: mío.",
+     "en": "The ending does not depend on Laura: el coche, mío."
+    },
+    {
+     "text": "Es de mí. Lo he comprado este mes.",
+     "right": false,
+     "tag": "es-a2-es-de-mi",
+     "ru": "De mí вместо mío здесь ошибка: es mío.",
+     "en": "De mí in place of mío is a mistake here: es mío."
+    },
+    {
+     "text": "Es mío. Lo he comprado este mes.",
+     "right": true,
+     "tag": null,
+     "ru": "Este coche — мужской род: mío.",
+     "en": "Este coche is masculine: mío."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Soy Carmen, la nueva programadora. ¿Este ordenador es ___?",
+   "full": "Soy Carmen, la nueva programadora. ¿Este ordenador es mío?",
+   "options": [
+    {
+     "text": "mi",
+     "right": false,
+     "tag": "es-a2-es-mi",
+     "ru": "Mi ordenador, но после es без существительного — mío.",
+     "en": "Mi ordenador, but after es with no noun you say mío."
+    },
+    {
+     "text": "mía",
+     "right": false,
+     "tag": "es-a2-mio-by-owner",
+     "ru": "Окончание зависит от вещи, а не от Кармен: ordenador, mío.",
+     "en": "The ending depends on the thing, not on Carmen: ordenador, mío."
+    },
+    {
+     "text": "mío",
+     "right": true,
+     "tag": null,
+     "ru": "Компьютер — ordenador, мужской род: es mío.",
+     "en": "Ordenador is masculine: es mío."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "ordenador — компьютер"
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "¡Cuidado! Mi vaso es azul y ___ es verde.",
+   "full": "¡Cuidado! Mi vaso es azul y el tuyo es verde.",
+   "options": [
+    {
+     "text": "tuyo",
+     "right": false,
+     "tag": "es-a2-mio-without-article",
+     "ru": "В русском «а твой зелёный» артикля нет, а по-испански он нужен: el tuyo.",
+     "en": "The noun vaso is left out, so you need the article: el tuyo."
+    },
+    {
+     "text": "el tuyo",
+     "right": true,
+     "tag": null,
+     "ru": "«Твой стакан» без слова vaso — el tuyo.",
+     "en": "Your glass without the noun vaso is el tuyo."
+    },
+    {
+     "text": "tu",
+     "right": false,
+     "tag": "es-a2-mi-for-el-mio",
+     "ru": "Tu не может стоять прямо перед es: нужно el tuyo.",
+     "en": "Tu cannot stand right before es here: you need el tuyo."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "cuidado — осторожно"
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "pick_sentence",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Как сказать: «Твоё сообщение короткое, а моё очень длинное»?",
+   "full": "Tu mensaje es corto, pero el mío es muy largo.",
+   "options": [
+    {
+     "text": "Tu mensaje es corto, pero mi es muy largo.",
+     "right": false,
+     "tag": "es-a2-mi-for-el-mio",
+     "ru": "После mi нужно слово mensaje. Без него — el mío.",
+     "en": "Mi needs the noun mensaje after it. Without it you say el mío."
+    },
+    {
+     "text": "Tu mensaje es corto, pero el mío es muy largo.",
+     "right": true,
+     "tag": null,
+     "ru": "«Моё» вместо «моё сообщение» — el mío.",
+     "en": "El mío stands in place of mi mensaje."
+    },
+    {
+     "text": "Tu mensaje es corto, pero el mi es muy largo.",
+     "right": false,
+     "tag": "es-a2-el-mi",
+     "ru": "Артикль верный, но форма после него — mío: el mío.",
+     "en": "The article is right, but the form after it is mío: el mío."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "pick_reply",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Diego, ¿de quién es esta consola?",
+   "full": "Es mía. ¿Jugamos al Overwatch?",
+   "options": [
+    {
+     "text": "Es mía. ¿Jugamos al Overwatch?",
+     "right": true,
+     "tag": null,
+     "ru": "Consola женского рода: es mía.",
+     "en": "Consola is feminine: es mía."
+    },
+    {
+     "text": "Es mío. ¿Jugamos al Overwatch?",
+     "right": false,
+     "tag": "es-a2-mio-by-owner",
+     "ru": "Диего — мужчина, но esta consola — женский род: mía.",
+     "en": "Diego is a man, but esta consola is feminine: mía."
+    },
+    {
+     "text": "Es de mí. ¿Jugamos al Overwatch?",
+     "right": false,
+     "tag": "es-a2-es-de-mi",
+     "ru": "«Она моя» — es mía. De mí здесь не подходит.",
+     "en": "To say that you are the owner, use es mía. De mí does not fit here."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Con quién vives?",
+   "full": "Con mi abuela, cerca del centro.",
+   "options": [
+    {
+     "text": "Con mi abuela, cerca del centro.",
+     "right": true,
+     "tag": null,
+     "ru": "Abuela — существительное, перед ним mi.",
+     "en": "Abuela is a noun, and before it you say mi."
+    },
+    {
+     "text": "Con mía abuela, cerca del centro.",
+     "right": false,
+     "tag": "es-a2-mio-before-noun",
+     "ru": "Перед abuela форма одна для обоих родов: mi, а не mía.",
+     "en": "Before a noun, mi is the same for both genders: mi abuela, not mía."
+    },
+    {
+     "text": "Con la mía abuela, cerca del centro.",
+     "right": false,
+     "tag": "es-a2-mio-before-noun",
+     "ru": "La mía говорят без существительного, а здесь есть abuela: mi abuela.",
+     "en": "La mía is used without the noun, but here you have abuela: mi abuela."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Esta cuenta es ___, pero mi hermano también juega con ella.",
+   "full": "Esta cuenta es mía, pero mi hermano también juega con ella.",
+   "options": [
+    {
+     "text": "mi",
+     "right": false,
+     "tag": "es-a2-es-mi",
+     "ru": "Mi стоит перед существительным: mi cuenta. После es — mía.",
+     "en": "Mi stands before a noun: mi cuenta. After es it is mía."
+    },
+    {
+     "text": "mía",
+     "right": true,
+     "tag": null,
+     "ru": "Cuenta женского рода, форма стоит после es: mía.",
+     "en": "Cuenta is feminine, and the form stands after es: mía."
+    },
+    {
+     "text": "mío",
+     "right": false,
+     "tag": "es-a2-mio-by-owner",
+     "ru": "«Аккаунт» мужского рода, а esta cuenta — женского: mía.",
+     "en": "Esta cuenta is feminine, so the ending is -a: mía."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "cuenta — аккаунт"
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Elena, ___ doctora ha llamado esta mañana.",
+   "full": "Elena, tu doctora ha llamado esta mañana.",
+   "options": [
+    {
+     "text": "la tuya",
+     "right": false,
+     "tag": "es-a2-mio-before-noun",
+     "ru": "La tuya — «твоя», когда слово не повторяют. Здесь оно есть: tu doctora.",
+     "en": "La tuya is for a noun that you do not repeat. Here it is there: tu doctora."
+    },
+    {
+     "text": "tu",
+     "right": true,
+     "tag": null,
+     "ru": "Tu doctora: перед существительным короткая форма.",
+     "en": "Tu doctora: before a noun you need the short form."
+    },
+    {
+     "text": "tuya",
+     "right": false,
+     "tag": "es-a2-mio-before-noun",
+     "ru": "Doctora женского рода, но перед ней всё равно tu, а не tuya.",
+     "en": "Doctora is feminine, but before it you still say tu, not tuya."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": true,
+   "sentence": "No puedo llamar a nadie: ___ móvil está en casa de Ana.",
+   "full": "No puedo llamar a nadie: mi móvil está en casa de Ana.",
+   "options": [
+    {
+     "text": "el mío",
+     "right": false,
+     "tag": "es-a2-mio-before-noun",
+     "ru": "El mío заменяет «мой телефон» целиком, а здесь móvil уже есть: mi móvil.",
+     "en": "El mío stands in place of the noun, but here móvil is already there: mi móvil."
+    },
+    {
+     "text": "mío",
+     "right": false,
+     "tag": "es-a2-mio-before-noun",
+     "ru": "Mío не ставят перед móvil: mi móvil.",
+     "en": "Mío does not go before móvil: mi móvil."
+    },
+    {
+     "text": "mi",
+     "right": true,
+     "tag": null,
+     "ru": "Дальше идёт móvil, поэтому mi móvil.",
+     "en": "The noun móvil follows, so mi móvil."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": true,
+   "sentence": "Tu cocina es muy moderna, pero ___ es más grande.",
+   "full": "Tu cocina es muy moderna, pero la mía es más grande.",
+   "options": [
+    {
+     "text": "la mía",
+     "right": true,
+     "tag": null,
+     "ru": "Слово cocina не повторяется, поэтому с артиклем: la mía.",
+     "en": "Cocina is not repeated, so you need the article: la mía."
+    },
+    {
+     "text": "mía",
+     "right": false,
+     "tag": "es-a2-mio-without-article",
+     "ru": "Вместо «моя кухня» говорят la mía. Здесь пропал артикль la.",
+     "en": "In place of my kitchen you say la mía. Here the article la is missing."
+    },
+    {
+     "text": "mi",
+     "right": false,
+     "tag": "es-a2-mi-for-el-mio",
+     "ru": "После mi должно идти cocina. Без него — la mía.",
+     "en": "After mi you expect cocina. Without it you need la mía."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Этот телефон мой»?",
+   "full": "Este móvil es mío.",
+   "options": [
+    {
+     "text": "Este móvil es mío.",
+     "right": true,
+     "tag": null,
+     "ru": "После es, без существительного, — mío.",
+     "en": "After es, without a noun, you say mío."
+    },
+    {
+     "text": "Este móvil es de mí.",
+     "right": false,
+     "tag": "es-a2-es-de-mi",
+     "ru": "«Мой» — это mío. De mí о хозяине вещи не говорят.",
+     "en": "For the owner of a thing you do not say de mí. You need mío."
+    },
+    {
+     "text": "Este móvil es mi.",
+     "right": false,
+     "tag": "es-a2-es-mi",
+     "ru": "Перед существительным — mi móvil, а в конце фразы — mío.",
+     "en": "Before the noun it is mi móvil, but at the end of the sentence it is mío."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Сара — одна из моих подруг»?",
+   "full": "Sara es una amiga mía.",
+   "options": [
+    {
+     "text": "Sara es una amiga de mí.",
+     "right": false,
+     "tag": "es-a2-es-de-mi",
+     "ru": "Una amiga de Ana, но о своей подруге — una amiga mía.",
+     "en": "Una amiga de Ana is right, but for your own friend you say una amiga mía."
+    },
+    {
+     "text": "Sara es una amiga mía.",
+     "right": true,
+     "tag": null,
+     "ru": "После una amiga нужна форма mía.",
+     "en": "After una amiga you need the form mía."
+    },
+    {
+     "text": "Sara es una amiga mi.",
+     "right": false,
+     "tag": "es-a2-es-mi",
+     "ru": "Mi стоит перед словом: mi amiga. После него — una amiga mía.",
+     "en": "Mi stands before the noun: mi amiga. After it you say una amiga mía."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-a2-mio",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Qué buscas?",
+   "full": "Mi billete de tren. ¿Lo has visto?",
+   "options": [
+    {
+     "text": "El mío billete de tren. ¿Lo has visto?",
+     "right": false,
+     "tag": "es-a2-mio-before-noun",
+     "ru": "После el mío слово billete не ставят: mi billete.",
+     "en": "You do not put billete after el mío: mi billete."
+    },
+    {
+     "text": "Mi billete de tren. ¿Lo has visto?",
+     "right": true,
+     "tag": null,
+     "ru": "«Мой билет» — mi billete.",
+     "en": "The noun billete follows, so mi billete."
+    },
+    {
+     "text": "Mío billete de tren. ¿Lo has visto?",
+     "right": false,
+     "tag": "es-a2-mio-before-noun",
+     "ru": "Mío хорошо после es, а перед billete нужно mi.",
+     "en": "Mío is fine after es, but before billete you need mi."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "billete — билет"
+  }
+ ],
+ "placement": []
+}

@@ -29,7 +29,7 @@ LANGUAGES: Mapping[str, Language] = MappingProxyType(
         language.code: language
         for language in (
             Language(ENGLISH, "English", 0),
-            Language("es", "Spanish", 1 * ORDERS, ("gender", "ser-estar", "verb-forms")),
+            Language("es", "Spanish", 1 * ORDERS, ("gender", "ser-estar", "verb-forms", "mood")),
             Language("zh", "Chinese", 2 * ORDERS, ("measure-words", "particles", "negation", "collocations")),
         )
     }

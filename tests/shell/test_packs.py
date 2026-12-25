@@ -819,7 +819,13 @@ def test_a_family_is_one_line_of_one_list(packs_root, monkeypatch):
 
 @pytest.mark.parametrize(
     ("lang", "family", "known"),
-    [("es", "ser-estar", True), ("es", "particles", False), ("zh", "particles", True), ("zh", "gender", False)],
+    [
+        ("es", "ser-estar", True),
+        ("es", "mood", True),
+        ("es", "particles", False),
+        ("zh", "particles", True),
+        ("zh", "gender", False),
+    ],
 )
 def test_a_language_has_families_of_its_own(packs_root, lang, family, known):
     files = pack_files(lang)
