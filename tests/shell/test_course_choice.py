@@ -6,11 +6,12 @@ from urllib.parse import unquote
 import pytest
 from aiogram.methods import EditMessageText, SendMessage
 
-from coach.engine.effects import ThemePassed
+from coach.content.languages import level_label
+from coach.engine.effects import LevelChanged, LevelUpCheckOffer, MoveDownOffer, ThemePassed
 from coach.engine.levels import Level
 from coach.engine.session import new_notebook
 from coach.flow import daily
-from coach.render import texts_en, texts_ru
+from coach.render import cards, texts_en, texts_ru
 from coach.render.callbacks import Menu, Prof
 from coach.store.learners import learner_tx
 from tests.shell.conftest import T0, make_learner
@@ -75,7 +76,8 @@ async def test_the_level_screen_names_his_language_and_the_levels_of_its_course(
     calls = await to_level(harness, lang)
     assert f"уровень {of}?" in harness.last(UID).text
     labels = {data: text for text, data in keyboard(calls)}
-    assert labels[onb("level", "know")] == f"Я знаю свой уровень ({'A1–C1' if lang == 'en' else 'A1'})"
+    named = {"en": "A1–C1", "es": "A1", "zh": "HSK 2"}[lang]
+    assert labels[onb("level", "know")] == f"Я знаю свой уровень ({named})"
 
 
 async def test_one_level_to_name_is_his_without_a_screen_to_pick_it(harness):
@@ -228,3 +230,74 @@ async def test_the_offer_of_english_explanations_is_for_those_who_learn_english(
     async with learner_tx(pool, contents, UID, T0) as tx:
         await daily.present_effects(tx, [ThemePassed("es-b2-t1", None)], cause="level_finished")
         assert not tx.learner.english_offered
+
+
+HSK = ["HSK 1", "HSK 2", "HSK 3", "HSK 4", "HSK 5", "HSK 6", "HSK 7-9"]
+
+
+@pytest.mark.parametrize("level, name", list(zip(Level, HSK, strict=True)))
+def test_a_level_of_the_chinese_course_is_named_by_an_hsk_step(level, name):
+    assert level_label("zh", level) == name
+    assert level_label("en", level) == level_label("es", level) == level_label("de", level) == level.label
+
+
+async def test_a_learner_of_chinese_names_his_level_and_is_told_it_in_hsk(harness):
+    await load_courses(harness.pool, T0, "zh", levels=(Level.A0, Level.A1, Level.A2))
+    await to_level(harness, "zh")
+    await tap(harness, onb("level", "know"))
+    shown = harness.last(UID)
+    assert shown.labels == ["HSK 2", "HSK 3"] and shown.buttons == [onb("declared", "A1"), onb("declared", "A2")]
+    await tap(harness, onb("declared", "A1"))
+    assert harness.last(UID).text == texts_ru.ONB_CHECK_OFFER.format(level="HSK 2", questions="6 вопросов")
+    await tap(harness, onb("check", "1"))
+    await harness.say(UID, "/start")  # the test left open: its menu names the level he gave
+    assert "HSK 2" in " ".join(harness.last(UID).labels) and "A1" not in " ".join(harness.last(UID).labels)
+    pick = next(d for d, text in zip(harness.last(UID).buttons, harness.last(UID).labels) if "ыбрать" in text)
+    await tap(harness, pick)
+    assert harness.last(UID).labels == ["HSK 1", "HSK 2", "HSK 3"]
+    await tap(harness, harness.last(UID).buttons[1])
+    assert (await notebook(harness.pool)).level is Level.A1
+    assert any(texts_ru.PLACEMENT_CHOSEN.format(level="HSK 2") in said.text for said in harness.chat(UID))
+
+
+@pytest.mark.parametrize("lang, named", [("zh", "HSK 2"), ("es", "A1")])
+async def test_the_result_of_the_test_names_the_level_as_his_course_does(harness, lang, named):
+    await load_courses(harness.pool, T0, "es", "zh")
+    await to_level(harness, lang)
+    await tap(harness, onb("level", "unsure"))
+    await run_test(harness, right=True)
+    assert any(texts_ru.PLACEMENT_RESULT.format(level=named) in said.text for said in harness.chat(UID))
+    (finished,) = await events(harness.pool, "placement_finished")
+    assert finished["level"] == "A1"  # the analytics keep the level itself
+
+
+@pytest.mark.parametrize("lang, now, other", [("zh", "HSK 2", "HSK 1"), ("es", "A1", "A0")])
+async def test_the_profile_and_the_plan_name_the_level_as_his_course_does(harness, lang, now, other):
+    whole = await load_courses(harness.pool, T0, "es", "zh")
+    await make_learner(harness.pool, whole, nb=new_notebook(Level.A1, whole.of(lang).tmap), lang=lang)
+    await harness.say(UID, "/menu")
+    menu = harness.last(UID).message_id
+    await harness.tap(UID, Menu(k="plan").pack(), message_id=menu)
+    plan = harness.last(UID).text
+    assert texts_ru.PLAN_LEVEL.format(level=now) in plan and f"{now}: тем освоено" in plan
+    await harness.say(UID, "/menu")
+    await harness.tap(UID, Menu(k="profile").pack(), message_id=harness.last(UID).message_id)
+    assert f"<b>{now}</b>" in harness.last(UID).text
+    await tap_profile(harness, "lvl", "menu")
+    shown = harness.last(UID)
+    assert texts_ru.PROFILE_LEVEL.format(level=now) in shown.text
+    levels = {text: data for data, text in zip(shown.buttons, shown.labels) if data.startswith("pf:lvl:")}
+    assert levels[other] == Prof(k="lvl", v="A0").pack()  # the button says his course's name, its data the level
+
+
+async def test_an_offer_and_a_change_of_level_name_it_as_his_course_does(pool, contents):
+    whole = await load_courses(pool, T0, "es", "zh", levels=(Level.A0, Level.A1, Level.A2))
+    await make_learner(pool, whole, nb=new_notebook(Level.A1, whole.of("zh").tmap), lang="zh")
+    async with learner_tx(pool, contents, UID, T0) as tx:
+        t = texts_ru
+        down = cards.effect_screen(tx, MoveDownOffer(Level.A0), cause="day")
+        assert down is not None and down.text == t.MOVE_DOWN_OFFER.format(to="HSK 1", level="HSK 2")
+        up = cards.effect_screen(tx, LevelUpCheckOffer(Level.A2), cause="day")
+        assert up is not None and up.text == t.LEVEL_UP_OFFER.format(to="HSK 3")
+        moved = cards.effect_screen(tx, LevelChanged(Level.A1, Level.A2), cause="level_finished")
+        assert moved is not None and moved.text == t.LEVEL_FINISHED.format(old="HSK 2", new="HSK 3")

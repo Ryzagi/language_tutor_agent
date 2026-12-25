@@ -10,6 +10,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from types import MappingProxyType
 
+from coach.engine.levels import Level
+
 ENGLISH = "en"
 ORDERS = 1000  # the orders of one language's range: a pack's own orders stay below it
 
@@ -32,3 +34,16 @@ LANGUAGES: Mapping[str, Language] = MappingProxyType(
         )
     }
 )
+
+# What a learner reads for each level of a course that does not go by the CEFR names, from A0 up. Chinese learners know
+# their level by the HSK, so each level of the Chinese course is shown as one HSK step, in order: that is how the
+# course is cut, and no official equivalence. The code, the stored content and the analytics keep the level itself.
+LEVEL_NAMES: Mapping[str, tuple[str, ...]] = MappingProxyType(
+    {"zh": ("HSK 1", "HSK 2", "HSK 3", "HSK 4", "HSK 5", "HSK 6", "HSK 7-9")}
+)
+
+
+def level_label(lang: str, level: Level) -> str:
+    """What a learner of ``lang`` reads for ``level``: the name his course gives it, or the CEFR one."""
+    names = LEVEL_NAMES.get(lang)
+    return level.label if names is None else names[level]

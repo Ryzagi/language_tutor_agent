@@ -9,6 +9,7 @@ import html
 from collections.abc import Callable, Iterable
 from types import ModuleType
 
+from coach.content.languages import level_label
 from coach.engine import plan as plan_order
 from coach.engine import session
 from coach.engine.levels import Level
@@ -74,7 +75,9 @@ async def plan(tx: LearnerTx) -> list[Out]:
     of_level = [progress_of(nb, theme.id).state for theme in tmap.at(nb.level)]
     summary = [
         t.PLAN_MASTERED.format(
-            level=nb.level.label, passed=sum(state in PASSED_STATES for state in of_level), total=len(of_level)
+            level=level_label(tx.learner.lang, nb.level),
+            passed=sum(state in PASSED_STATES for state in of_level),
+            total=len(of_level),
         ),
     ]
     checked = sum(state in _CHECKED_STATES for state in of_level)
@@ -82,7 +85,9 @@ async def plan(tx: LearnerTx) -> list[Out]:
         summary.append(t.PLAN_CHECKED.format(count=checked))
     gaps = [theme for theme in in_map if theme.level < nb.level and _is_gap(progress_of(nb, theme.id))]
     if gaps:
-        levels = ", ".join(dict.fromkeys(theme.level.label for theme in gaps))  # map order: the lowest first
+        levels = ", ".join(
+            dict.fromkeys(level_label(tx.learner.lang, theme.level) for theme in gaps)
+        )  # map order: the lowest first
         summary.append(t.PLAN_GAPS.format(count=len(gaps), levels=levels))
     active = [_active_line(tx, theme_id, t) for theme_id in plan_order.active(nb)]
     paused = [
@@ -97,7 +102,7 @@ async def plan(tx: LearnerTx) -> list[Out]:
     ]
     text = _text(
         [
-            [t.PLAN_LEVEL.format(level=nb.level.label)],
+            [t.PLAN_LEVEL.format(level=level_label(tx.learner.lang, nb.level))],
             summary,
             [t.PLAN_ACTIVE_TITLE, *active] if active else [],
             paused,
@@ -214,7 +219,9 @@ async def stats(tx: LearnerTx) -> list[Out]:
     numbers.append(t.DAY_CARD_STREAK.format(days=streak.current))
     of_level = [progress_of(nb, theme.id).state for theme in tx.content.tmap.at(nb.level)]
     passed = sum(state in PASSED_STATES for state in of_level)
-    numbers.append(t.PLAN_MASTERED.format(level=nb.level.label, passed=passed, total=len(of_level)))
+    numbers.append(
+        t.PLAN_MASTERED.format(level=level_label(tx.learner.lang, nb.level), passed=passed, total=len(of_level))
+    )
     parts = [t.STATS_TITLE, "\n".join(numbers)]
     for theme_id in plan_order.active(nb):
         counter = progress_of(nb, theme_id).counter

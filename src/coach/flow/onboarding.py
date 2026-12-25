@@ -19,7 +19,7 @@ from datetime import datetime, time
 from types import ModuleType
 from zoneinfo import ZoneInfo
 
-from coach.content.languages import ENGLISH
+from coach.content.languages import ENGLISH, level_label
 from coach.content.model import GAMES, INTERESTS, Content
 from coach.engine.levels import Level
 from coach.engine.notebook import Notebook, ThemeState
@@ -214,7 +214,9 @@ async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_
         return await placement_flow.begin(tx, now)  # begin moves him to the placement step itself
     declared = placement_flow.declared_level(tx)  # check/0, refused above while he has named no level
     assert declared is not None
-    return await begin_setup(tx, now, declared, [t.ONB_RESULT_DECLARED.format(level=declared.label)])
+    return await begin_setup(
+        tx, now, declared, [t.ONB_RESULT_DECLARED.format(level=level_label(tx.learner.lang, declared))]
+    )
 
 
 def _course_gone(tx: LearnerTx) -> bool:
@@ -256,7 +258,9 @@ async def _declare(tx: LearnerTx, now: datetime, level: Level) -> list[Out]:
     """``level`` named as his: the offer to check it by the test, or, in a course without one, the setup at once."""
     tx.update(declared_level=level)
     if await placement_flow.length(tx) == 0:
-        return await begin_setup(tx, now, level, [_texts(tx.learner).ONB_RESULT_DECLARED.format(level=level.label)])
+        return await begin_setup(
+            tx, now, level, [_texts(tx.learner).ONB_RESULT_DECLARED.format(level=level_label(tx.learner.lang, level))]
+        )
     return [Send(await _screen(tx, now))]
 
 
@@ -507,7 +511,7 @@ async def _level_screen(tx: LearnerTx) -> Screen:
     without a level above A0 or without a test leaves out that way."""
     t = _texts(tx.learner)
     rows = [(_button(t.LEVEL_BEGINNER, "level", "beginner"),)]
-    levels = [level.label for level in _declarable(tx.content)]
+    levels = [level_label(tx.learner.lang, level) for level in _declarable(tx.content)]
     if levels:
         named = levels[0] if len(levels) == 1 else t.LEVELS_RANGE.format(first=levels[0], last=levels[-1])
         rows.append((_button(t.LEVEL_KNOW.format(levels=named), "level", "know"),))
@@ -520,11 +524,12 @@ async def _declared_screen(tx: LearnerTx) -> Screen:
     """The levels of his course to pick from, A1 to C1; once he has named one, the test offered as a check of it."""
     declared, t = placement_flow.declared_level(tx), _texts(tx.learner)
     if declared is None:
-        levels = [level.label for level in _declarable(tx.content)]
-        return Screen(t.ONB_DECLARED, (tuple(_button(label, "declared", label) for label in levels),))
+        levels = _declarable(tx.content)
+        named = tuple(_button(level_label(tx.learner.lang, level), "declared", level.label) for level in levels)
+        return Screen(t.ONB_DECLARED, (named,))
     rows = ((_button(t.CHECK_TAKE, "check", "1"),), (_button(t.CHECK_SKIP, "check", "0"),))
     asked = texts.questions(await placement_flow.length(tx), t)
-    return Screen(t.ONB_CHECK_OFFER.format(level=declared.label, questions=asked), rows)
+    return Screen(t.ONB_CHECK_OFFER.format(level=level_label(tx.learner.lang, declared), questions=asked), rows)
 
 
 def _picked(label: str, picked: bool, t: ModuleType) -> str:

@@ -16,6 +16,7 @@ from collections.abc import Mapping, Sequence
 from datetime import datetime
 from types import ModuleType
 
+from coach.content.languages import level_label
 from coach.content.model import Content, PlacementQuestion
 from coach.engine.effects import Effect
 from coach.engine.levels import Level
@@ -99,14 +100,18 @@ async def resume(tx: LearnerTx, now: datetime) -> list[Out]:
         asked = questions.get(run.open_item or "")
         total = _total(run.pl, await _items(tx, run.kind, questions, run.pl), None if asked is None else asked.item)
         text = t.PLACEMENT_RESUME.format(answered=answered, total=total)
-        estimate = min(estimate_rounded_down(run.pl), highest(tx.content)).label
+        estimate = level_label(tx.learner.lang, min(estimate_rounded_down(run.pl), highest(tx.content)))
         rows.append(_choice(run.id, t.PLACEMENT_BTN_ESTIMATE.format(level=estimate), _ESTIMATE))
     else:
         text = t.PLACEMENT_RESUME_EMPTY
         if run.kind == _FIRST:  # a retake with no answers offers to continue only
             declared = declared_level(tx)
             if declared is not None:
-                rows.append(_choice(run.id, t.PLACEMENT_BTN_DECLARED.format(level=declared.label), _DECLARED))
+                rows.append(
+                    _choice(
+                        run.id, t.PLACEMENT_BTN_DECLARED.format(level=level_label(tx.learner.lang, declared)), _DECLARED
+                    )
+                )
             rows.append(_choice(run.id, t.PLACEMENT_BTN_PICK, _PICK))
     return [Send(Screen(text, tuple(rows)))]
 
@@ -215,7 +220,9 @@ async def _menu(tx: LearnerTx, now: datetime, run: Run, option: int, message_id:
     if option == _DECLARED and skippable and declared is not None:
         return _edited(await _place(tx, now, run, declared, {}, by_test=False), message_id)
     if option == _PICK and skippable:
-        levels = tuple(_choice(run.id, level.label, _PICKED + level) for level in Level if level <= top)
+        levels = tuple(
+            _choice(run.id, level_label(tx.learner.lang, level), _PICKED + level) for level in Level if level <= top
+        )
         return [Edit(message_id, Screen(t.PLACEMENT_PICK_LEVEL, levels))]
     if skippable and _PICKED <= option <= _PICKED + top:
         return _edited(await _place(tx, now, run, Level(option - _PICKED), {}, by_test=False), message_id)
@@ -246,14 +253,15 @@ async def _place(
         declared=None if declared is None else declared.label,
     )
     tmap, t = tx.content.tmap, _texts(tx)
+    named = level_label(tx.learner.lang, level)  # as his course names it
     if not by_test:
-        parts = [t.PLACEMENT_CHOSEN.format(level=level.label)]
+        parts = [t.PLACEMENT_CHOSEN.format(level=named)]
     elif run.kind == _FIRST:
-        parts = [t.PLACEMENT_RESULT.format(level=level.label)]
+        parts = [t.PLACEMENT_RESULT.format(level=named)]
         if declared is not None and declared is not level:
-            parts.append(t.PLACEMENT_DECLARED.format(declared=declared.label, level=level.label))
+            parts.append(t.PLACEMENT_DECLARED.format(declared=level_label(tx.learner.lang, declared), level=named))
     else:
-        parts = [t.PLACEMENT_RETAKE_RESULT.format(level=level.label)]
+        parts = [t.PLACEMENT_RETAKE_RESULT.format(level=named)]
     effects: list[Effect] = []
     if run.kind == _RETAKE:
         nb = tx.nb
@@ -263,9 +271,9 @@ async def _place(
             tx.call("set_level", level=int(level))
             tx.event("level_changed", old=int(nb.level), new=int(level), cause="retake")
         elif level == nb.level:
-            parts.append(t.PLACEMENT_RETAKE_SAME.format(level=level.label))
+            parts.append(t.PLACEMENT_RETAKE_SAME.format(level=named))
         else:
-            parts.append(t.PLACEMENT_RETAKE_DONE.format(level=level.label, current=nb.level.label))
+            parts.append(t.PLACEMENT_RETAKE_DONE.format(level=named, current=level_label(tx.learner.lang, nb.level)))
     parts += await _missed(tx, run)
     if run.kind == _RETAKE:
         return [Send(Screen("\n\n".join(parts))), *await daily.present_effects(tx, effects, cause="set_level")]
