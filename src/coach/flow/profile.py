@@ -14,6 +14,7 @@ from datetime import UTC, datetime, time, timedelta
 from types import ModuleType
 from zoneinfo import ZoneInfo
 
+from coach.content.languages import level_label
 from coach.content.model import GAMES, INTERESTS
 from coach.engine.levels import Level
 from coach.engine.notebook import Notebook, ThemeState, progress_of
@@ -236,10 +237,10 @@ async def _level(tx: LearnerTx, value: str, message_id: int | None) -> list[Out]
     nb, tmap, t = _nb(tx), tx.content.tmap, _texts(tx.learner)
     if value == _MENU:
         settable = [level for level in _SETTABLE.values() if can_set_level(nb, tmap, level)]
-        parts = [t.PROFILE_LEVEL.format(level=nb.level.label)]
+        parts = [t.PROFILE_LEVEL.format(level=level_label(tx.learner.lang, nb.level))]
         if not settable:
             parts.append(t.PROFILE_NO_LEVELS)
-        row = tuple(_button(level.label, "lvl", level.label) for level in settable)
+        row = tuple(_button(level_label(tx.learner.lang, level), "lvl", level.label) for level in settable)
         return [_in_place(_sub_screen("\n\n".join(parts), [row] if row else [], t), message_id)]
     level = _SETTABLE.get(value)
     if level is None or not can_set_level(nb, tmap, level):
@@ -324,7 +325,7 @@ def _profile_screen(tx: LearnerTx) -> Screen:
         per_day=effective_questions(nb),
         time=learner.local_time.strftime("%H:%M"),
         zone=city(learner.zone, t),
-        level=nb.level.label,
+        level=level_label(learner.lang, nb.level),
         lang=_explain_lang_names(t)[learner.explain_lang],
     )
     notes = []

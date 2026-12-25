@@ -8,6 +8,7 @@ Every toast and message is in his interface language (``texts.of``)."""
 from datetime import datetime
 from types import ModuleType
 
+from coach.content.languages import level_label
 from coach.engine import session
 from coach.engine.effects import LevelChanged
 from coach.engine.levels import Level, below
@@ -78,12 +79,20 @@ async def move_down(tx: LearnerTx, now: datetime, accept: bool) -> list[Out]:
     tx.call("answer_move_down", accept=accept)
     tx.event("offer_answer", offer="down", accept=accept)
     if not accept:
-        return [Toast(_texts(tx).TOAST_STAY_LEVEL.format(level=before.level.label))]
+        return [Toast(_texts(tx).TOAST_STAY_LEVEL.format(level=level_label(tx.learner.lang, before.level)))]
     changes = [effect for effect in effects if isinstance(effect, LevelChanged)]
     if not changes:  # the level below is done: the offer is closed and he stays
         down = below(before.level)
         assert down is not None, "no move down is offered at the lowest level"
-        return [Send(Screen(_texts(tx).MOVE_DOWN_LEVEL_DONE.format(below=down.label, level=before.level.label)))]
+        return [
+            Send(
+                Screen(
+                    _texts(tx).MOVE_DOWN_LEVEL_DONE.format(
+                        below=level_label(tx.learner.lang, down), level=level_label(tx.learner.lang, before.level)
+                    )
+                )
+            )
+        ]
     for change in changes:
         tx.event("level_changed", old=int(change.old), new=int(change.new), cause="move_down")
     return await daily.present_effects(tx, effects, cause="move_down")
@@ -115,7 +124,15 @@ async def level_up(tx: LearnerTx, now: datetime, accept: bool) -> list[Out]:
             return [Toast(_texts(tx).TOAST_ANSWER_OPEN_FIRST)]
         return [Toast(_texts(tx).TOAST_NO_STOCK)]  # Task 4: unseen themes remain, none servable today; offer stands
     if _nb(tx).level_up_check is None:  # accepted with nothing to ask: the engine declined it
-        return [Send(Screen(_texts(tx).LEVEL_UP_NOTHING_TO_ASK.format(level=Level(before.level + 1).label)))]
+        return [
+            Send(
+                Screen(
+                    _texts(tx).LEVEL_UP_NOTHING_TO_ASK.format(
+                        level=level_label(tx.learner.lang, Level(before.level + 1))
+                    )
+                )
+            )
+        ]
     return [Toast(_texts(tx).TOAST_NO_STOCK)]  # skip_open ended the run unused; the check stays offered
 
 

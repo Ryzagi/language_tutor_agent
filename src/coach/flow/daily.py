@@ -12,7 +12,7 @@ from types import ModuleType
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from coach.content.languages import ENGLISH
+from coach.content.languages import ENGLISH, level_label
 from coach.content.model import Exercise
 from coach.engine.effects import (
     DayComplete,
@@ -328,7 +328,7 @@ async def answer(
         outs.append(Send(Screen(t.TEST_OUT_FAILED.format(title=title))))
     level_changed = any(isinstance(effect, LevelChanged) for effect in effects)
     if sent.purpose is Purpose.LEVEL_UP_CHECK and after.level_up_check is None and not level_changed:
-        outs.append(Send(Screen(t.LEVEL_UP_CHECK_FAILED.format(level=after.level.label))))
+        outs.append(Send(Screen(t.LEVEL_UP_CHECK_FAILED.format(level=level_label(tx.learner.lang, after.level)))))
     if any(isinstance(effect, DayComplete) for effect in effects):
         outs += await day_end(tx)
     return outs

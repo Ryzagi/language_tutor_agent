@@ -66,12 +66,13 @@ def first_screen(chosen=(), games=texts_ru.BUTTON_GAMES):
         [(picked("general", chosen), onb("interests", "general")), (games, onb("interests", "games"))],
         [
             (picked("chatting", chosen), onb("interests", "chatting")),
-            (picked("medicine", chosen), onb("interests", "medicine")),
+            (picked("travel", chosen), onb("interests", "travel")),
         ],
         [
+            (picked("medicine", chosen), onb("interests", "medicine")),
             (picked("tech", chosen), onb("interests", "tech")),
-            (picked("interviews", chosen), onb("interests", "interviews")),
         ],
+        [(picked("interviews", chosen), onb("interests", "interviews"))],
         [(texts_ru.INTEREST_CUSTOM, onb("interests", "custom"))],
         [(texts_ru.ONB_INTERESTS_DONE, onb("interests", "done"))],
     ]

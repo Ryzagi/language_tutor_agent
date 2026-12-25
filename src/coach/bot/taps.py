@@ -14,6 +14,7 @@ from aiogram.filters.callback_data import CallbackData
 from aiogram.types import Message
 
 from coach.render.callbacks import (
+    Announce,
     Ans,
     Ask,
     Down,
@@ -121,6 +122,7 @@ _KINDS: dict[type[CallbackData], dict[str, str]] = {  # by the kind field ``k``
         "no": "words.not_yet",
     },
     Ask: {"ask": "ask.start", "no": "ask.cancel"},
+    Announce: {"send": "announcement.send", "no": "announcement.cancel"},
 }
 _VALUES: dict[tuple[type[CallbackData], str, str], str] = {  # buttons told apart by ``k`` and ``v`` together
     (Onb, "greeting", "lang"): "onboarding.language_switch",

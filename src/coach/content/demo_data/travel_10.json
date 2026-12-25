@@ -1,0 +1,860 @@
+{
+ "exercises": [
+  {
+   "theme": "c2-subjunctive",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "It is essential that your passport ___ valid on the day you travel.",
+   "full": "It is essential that your passport be valid on the day you travel.",
+   "options": [
+    {
+     "text": "was",
+     "right": false,
+     "tag": "should-subj",
+     "ru": "Прошедшая форма пришла из русского «чтобы паспорт был действителен». Здесь речь о будущей поездке, и нужна базовая форма be.",
+     "en": "The past form comes from Russian «чтобы паспорт был действителен». The trip is still ahead, and here you need the base form be."
+    },
+    {
+     "text": "be",
+     "right": true,
+     "tag": null,
+     "ru": "После it is essential that глагол может стоять в базовой форме для всех лиц: your passport be valid. Should be здесь тоже верно.",
+     "en": "After it is essential that, the verb can stand in the base form for every person: your passport be valid. Should be is right here too."
+    },
+    {
+     "text": "would be",
+     "right": false,
+     "tag": "would-after-suggest",
+     "ru": "В «чтобы» слышится «бы», но would здесь не ставят: после it is essential that нужна базовая форма be.",
+     "en": "Russian «чтобы» contains «бы», but would does not fit here: after it is essential that, use the base form be."
+    },
+    {
+     "text": "to be",
+     "right": false,
+     "tag": "to-in-that-clause",
+     "ru": "После that идут подлежащее и глагол без to: that your passport be valid. С to была бы другая схема: for your passport to be valid.",
+     "en": "After that come a subject and a verb without to: that your passport be valid. With to, the pattern is different: for your passport to be valid."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c2-subjunctive",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "I love this flat, but the shower leaks. Should I just sign the lease?",
+   "full": "I'd suggest that it be repaired before you pay the deposit.",
+   "options": [
+    {
+     "text": "I'd suggest it to be repaired before you pay the deposit.",
+     "right": false,
+     "tag": "suggest-object-to",
+     "ru": "Suggest не строят по образцу want it to be repaired. Здесь нужно suggest that it be repaired.",
+     "en": "Suggest does not follow the pattern of want it to be repaired. Here you need suggest that it be repaired."
+    },
+    {
+     "text": "I'd suggest that it repaired before you pay the deposit.",
+     "right": false,
+     "tag": "passive-no-be",
+     "ru": "Душ чинит кто-то другой, это пассив, и перед repaired нужно be: that it be repaired. В русском «чтобы его починили» такого слова нет.",
+     "en": "Somebody else repairs the shower, so this is a passive, and repaired needs be before it: that it be repaired."
+    },
+    {
+     "text": "I'd suggest that it be repaired before you pay the deposit.",
+     "right": true,
+     "tag": null,
+     "ru": "Suggest that + подлежащее + базовая форма, здесь в пассиве: it be repaired, «чтобы его починили».",
+     "en": "Suggest that + subject + base form, here in the passive: it be repaired."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "lease — договор аренды"
+  },
+  {
+   "theme": "c2-were-to",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "If my suitcase ___ on the way, I would have nothing to wear to the wedding, so I'm taking the dress as hand luggage.",
+   "full": "If my suitcase were to disappear on the way, I would have nothing to wear to the wedding, so I'm taking the dress as hand luggage.",
+   "options": [
+    {
+     "text": "were to disappear",
+     "right": true,
+     "tag": null,
+     "ru": "Маловероятное будущее, «если вдруг пропадёт»: if + were to + начальная форма. Would стоит в другой части.",
+     "en": "An unlikely future event: if + were to + base form, were to disappear. Would is in the other part."
+    },
+    {
+     "text": "would disappear",
+     "right": false,
+     "tag": "would-after-if",
+     "ru": "Русское «если бы» тянет за собой would. Но здесь, в условии о маловероятном событии, нужно were to disappear.",
+     "en": "Would copies the «бы» of «если бы». Here, in a condition about an unlikely event, you need were to disappear."
+    },
+    {
+     "text": "were disappear",
+     "right": false,
+     "tag": "be-to-no-to",
+     "ru": "Между were и disappear пропущено to: were to disappear. В русском такой частицы нет, и её легко потерять.",
+     "en": "To is missing between were and disappear: were to disappear. Russian has no such word here, so it is easy to lose."
+    },
+    {
+     "text": "were to disappeared",
+     "right": false,
+     "tag": "past-after-to",
+     "ru": "После were to нужна начальная форма disappear, хотя в русском «если бы пропал» глагол стоит в прошедшем.",
+     "en": "After were to, you need the base form disappear, although the Russian verb in «если бы пропал» is in the past."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c2-were-to",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как написать в письме туристам: «Если бы паром вдруг сломался, экскурсия продолжилась бы на автобусе»?",
+   "full": "Were the ferry to break down, the tour would continue by bus.",
+   "options": [
+    {
+     "text": "If were the ferry to break down, the tour would continue by bus.",
+     "right": false,
+     "tag": "if-kept-with-inversion",
+     "ru": "Когда were стоит перед подлежащим, if уже не нужно. Можно If the ferry were to или Were the ferry to, но не оба сразу.",
+     "en": "When were comes before the subject, if is not needed. Say If the ferry were to or Were the ferry to, not both at once."
+    },
+    {
+     "text": "Were the ferry to break down, the tour would continue by bus.",
+     "right": true,
+     "tag": null,
+     "ru": "Условие без if: Were + подлежащее + to + глагол. Можно и с if: If the ferry were to break down.",
+     "en": "A condition without if: Were + subject + to + verb. With if it is also right: If the ferry were to break down."
+    },
+    {
+     "text": "Was the ferry to break down, the tour would continue by bus.",
+     "right": false,
+     "tag": "was-for-were-inversion",
+     "ru": "В условии без if ставят were и с единственным числом: Were the ferry to break down.",
+     "en": "In this condition without if, use were even with a singular subject: Were the ferry to break down."
+    },
+    {
+     "text": "Were the ferry break down, the tour would continue by bus.",
+     "right": false,
+     "tag": "be-to-no-to",
+     "ru": "Перед break down пропущено to: Were the ferry to break down. В русском «сломался бы» такой частицы нет.",
+     "en": "To is missing before break down: Were the ferry to break down. Russian «сломался бы» has no such word."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c2-fronting-concession",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "___ the menu may have looked, our dinner in that little café was the best meal of the whole trip.",
+   "full": "Simple though the menu may have looked, our dinner in that little café was the best meal of the whole trip.",
+   "options": [
+    {
+     "text": "Although simple",
+     "right": false,
+     "tag": "although-with-fronting",
+     "ru": "Although здесь не ставят перед вынесенным simple. Можно Simple though the menu may have looked или Although the menu may have looked simple.",
+     "en": "Here although does not go before the fronted simple. Say Simple though the menu may have looked or Although the menu may have looked simple."
+    },
+    {
+     "text": "Simple",
+     "right": false,
+     "tag": "as-dropped-fronting",
+     "ru": "Одного simple мало: чтобы получилось «хотя», после него здесь нужно though или as: Simple though the menu may have looked.",
+     "en": "Simple alone is not enough. To give the meaning of although, it needs though or as after it here: Simple though the menu may have looked."
+    },
+    {
+     "text": "Simple though",
+     "right": true,
+     "tag": null,
+     "ru": "Прилагательное вынесено вперёд, за ним though: Simple though the menu may have looked, «каким бы простым ни казалось меню». Simple as тоже верно.",
+     "en": "The adjective comes first and though follows it: Simple though the menu may have looked. Simple as is right here too."
+    },
+    {
+     "text": "How simple",
+     "right": false,
+     "tag": "how-for-however",
+     "ru": "«Каким бы простым ни казалось» здесь не how. Можно Simple though the menu may have looked или However simple the menu may have looked.",
+     "en": "«Каким бы простым ни казалось» is not how here. Say Simple though the menu may have looked or However simple the menu may have looked."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c2-fronting-concession",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "That rug is gorgeous! Are you going to buy it?",
+   "full": "Much as I like it, it would never fit in my suitcase.",
+   "options": [
+    {
+     "text": "Much as I like it, it would never fit in my suitcase.",
+     "right": true,
+     "tag": null,
+     "ru": "Much вынесено вперёд, за ним as: Much as I like it, «как бы он мне ни нравился». Во второй части but не нужно.",
+     "en": "Much comes first and as follows it: Much as I like it. The second part needs no but."
+    },
+    {
+     "text": "Much I like it, it would never fit in my suitcase.",
+     "right": false,
+     "tag": "as-dropped-fronting",
+     "ru": "После вынесенного вперёд much здесь пропущено as: Much as I like it.",
+     "en": "After much at the front, as is missing here: Much as I like it."
+    },
+    {
+     "text": "Much as I like it, but it would never fit in my suitcase.",
+     "right": false,
+     "tag": "although-with-but",
+     "ru": "Much as I like it уже передаёт «хоть он мне и нравится», поэтому «но» перед второй частью здесь не переводят.",
+     "en": "Much as I like it already gives the contrast, so here the second part needs no but."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "rug — ковёр"
+  },
+  {
+   "theme": "c2-inversion-so-such",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Our new landlady met us at the door. So warmly ___ us that we felt at home at once.",
+   "full": "Our new landlady met us at the door. So warmly did she greet us that we felt at home at once.",
+   "options": [
+    {
+     "text": "greeted she",
+     "right": false,
+     "tag": "full-verb-inverted",
+     "ru": "Перед she здесь ставят вспомогательный did, а не сам глагол greeted: So warmly did she greet us.",
+     "en": "Here the helper did goes before she, not the main verb greeted: So warmly did she greet us."
+    },
+    {
+     "text": "did she greet",
+     "right": true,
+     "tag": null,
+     "ru": "So warmly стоит в начале, и дальше порядок как в вопросе: did she greet. Без выноса: She greeted us so warmly that…",
+     "en": "So warmly opens the sentence, and a question's order follows: did she greet. In plain order: She greeted us so warmly that ..."
+    },
+    {
+     "text": "did she greeted",
+     "right": false,
+     "tag": "did-past",
+     "ru": "Прошедшее время уже показывает did, поэтому глагол стоит в начальной форме: did she greet.",
+     "en": "Did already shows the past, so the main verb is in the base form: did she greet."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c2-inversion-so-such",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как написать в блоге: «Такой длинной была очередь на паспортный контроль, что мы опоздали на пересадку»?",
+   "full": "So long was the queue at passport control that we missed our connection.",
+   "options": [
+    {
+     "text": "So long the queue at passport control was that we missed our connection.",
+     "right": false,
+     "tag": "no-inversion",
+     "ru": "Здесь порядок утверждения: the queue was. Когда фразу открывает So long, was ставят перед the queue: So long was the queue.",
+     "en": "This keeps statement order: the queue was. With So long at the front, was goes before the queue: So long was the queue."
+    },
+    {
+     "text": "Such long was the queue at passport control that we missed our connection.",
+     "right": false,
+     "tag": "such-before-adjective",
+     "ru": "Such повторяет русское «такой». Но long стоит одно, без существительного после него, и здесь нужно so: So long was the queue.",
+     "en": "Such copies Russian «такой». But long stands alone here, with no noun after it, so you need so: So long was the queue."
+    },
+    {
+     "text": "So long was the queue at passport control that we missed our connection.",
+     "right": true,
+     "tag": null,
+     "ru": "So long стоит в начале целиком, а дальше порядок как в вопросе: was the queue.",
+     "en": "So long stands at the front as a whole, and a question's order follows: was the queue."
+    },
+    {
+     "text": "So was the queue at passport control long that we missed our connection.",
+     "right": false,
+     "tag": "so-adjective-split",
+     "ru": "Long оторвано от so. Здесь so и прилагательное стоят в начале вместе: So long was the queue.",
+     "en": "Long is cut off from so. Here so and its adjective stand together at the front: So long was the queue."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c2-inversion-as-than",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "According to my guidebook, the harbour market sells fresher fish than ___ any supermarket in town.",
+   "full": "According to my guidebook, the harbour market sells fresher fish than does any supermarket in town.",
+   "options": [
+    {
+     "text": "is",
+     "right": false,
+     "tag": "so-neither-wrong-helper",
+     "ru": "В первой части sells, а не is. Вспомогательный глагол берут оттуда: sells даёт does.",
+     "en": "The first part has sells, not is. The helper comes from there: sells gives does."
+    },
+    {
+     "text": "sells",
+     "right": false,
+     "tag": "full-verb-inverted",
+     "ru": "Перед any supermarket здесь повторяют не сам глагол sells, а вспомогательный does: than does any supermarket.",
+     "en": "Before any supermarket, use the helper does here, not the main verb sells again: than does any supermarket."
+    },
+    {
+     "text": "does",
+     "right": true,
+     "tag": null,
+     "ru": "Глагол первой части sells, его вспомогательный does: than does any supermarket. Than any supermarket does тоже верно.",
+     "en": "The verb of the first part is sells, and its helper is does: than does any supermarket. Than any supermarket does is right too."
+    },
+    {
+     "text": "do",
+     "right": false,
+     "tag": "no-third-s",
+     "ru": "Any supermarket здесь в единственном числе, поэтому вспомогательный глагол с -es: does.",
+     "en": "Any supermarket is singular here, so the helper is does, not do."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c2-inversion-as-than",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как написать в письме из консульства: «Ваше заявление одобрено, как и заявление вашей жены»?",
+   "full": "Your application has been approved, as has your wife's.",
+   "options": [
+    {
+     "text": "Your application has been approved, as has your wife's.",
+     "right": true,
+     "tag": null,
+     "ru": "Первая часть has been approved, поэтому после as берут has и ставят его перед подлежащим: as has your wife's.",
+     "en": "The verb of the first part is has been approved, so after as comes has, before the subject: as has your wife's."
+    },
+    {
+     "text": "Your application has been approved, as did your wife's.",
+     "right": false,
+     "tag": "so-neither-wrong-helper",
+     "ru": "Did не из этой фразы: в первой части has been approved. Вспомогательный глагол повторяют оттуда: as has your wife's.",
+     "en": "Did does not come from this sentence: the verb of the first part is has been approved. Repeat its helper: as has your wife's."
+    },
+    {
+     "text": "Your application has been approved, like has your wife's.",
+     "right": false,
+     "tag": "like-with-inversion",
+     "ru": "«Как» часто переводят как like, но здесь перед вспомогательным глаголом и подлежащим нужно as: as has your wife's.",
+     "en": "Russian «как» is often like in English, but here, before a helper and its subject, you need as: as has your wife's."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c2-absolute-constructions",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "___, the landlord handed us the keys to our first home abroad.",
+   "full": "The lease signed, the landlord handed us the keys to our first home abroad.",
+   "options": [
+    {
+     "text": "The lease signed",
+     "right": true,
+     "tag": null,
+     "ru": "У оборота своё подлежащее, the lease, и причастие signed без was: «когда договор был подписан».",
+     "en": "The phrase has its own subject, the lease, and the participle signed with no was: the lease had been signed."
+    },
+    {
+     "text": "The lease was signed",
+     "right": false,
+     "tag": "finite-verb-in-absolute",
+     "ru": "С was получается отдельное предложение, и одной запятой его здесь не присоединяют. В обороте was нет: The lease signed.",
+     "en": "With was, this is a separate sentence, and a comma alone does not join it to the next one here. The phrase has no was: The lease signed."
+    },
+    {
+     "text": "Being signed",
+     "right": false,
+     "tag": "dangling-participle",
+     "ru": "Без the lease оборот относится к the landlord, будто подписали самого хозяина. Нужно своё подлежащее: The lease signed.",
+     "en": "Without the lease, the phrase belongs to the landlord, as if he or she were signed. It needs its own subject: The lease signed."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "lease — договор аренды"
+  },
+  {
+   "theme": "c2-absolute-constructions",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как написать в блоге о поездке: «Так как был понедельник, музей был закрыт, и мы провели день на пляже»?",
+   "full": "It being Monday, the museum was closed, so we spent the day on the beach.",
+   "options": [
+    {
+     "text": "Being Monday, the museum was closed, so we spent the day on the beach.",
+     "right": false,
+     "tag": "dangling-participle",
+     "ru": "Без it фраза being Monday относится к the museum, будто музей и есть понедельник. Нужно It being Monday.",
+     "en": "Without it, being Monday belongs to the museum, as if the museum were Monday. You need It being Monday."
+    },
+    {
+     "text": "It being Monday, the museum was closed, so we spent the day on the beach.",
+     "right": true,
+     "tag": null,
+     "ru": "У оборота своё подлежащее it, как в It was Monday, а вместо was стоит being: It being Monday.",
+     "en": "The phrase has its own subject it, as in It was Monday, with being in place of was: It being Monday."
+    },
+    {
+     "text": "There being Monday, the museum was closed, so we spent the day on the beach.",
+     "right": false,
+     "tag": "there-for-it",
+     "ru": "О дне недели здесь говорят it, как в It was Monday, а не there: It being Monday.",
+     "en": "For the day of the week, English uses it here, as in It was Monday, not there: It being Monday."
+    },
+    {
+     "text": "As it being Monday, the museum was closed, so we spent the day on the beach.",
+     "right": false,
+     "tag": "conjunction-before-absolute",
+     "ru": "Здесь смешаны две схемы. Либо As it was Monday, либо It being Monday без as.",
+     "en": "This mixes two patterns. Say either As it was Monday or It being Monday, without as."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c2-nominal-relative",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "___ the locals cook at home tastes even better than the food in the restaurants.",
+   "full": "What the locals cook at home tastes even better than the food in the restaurants.",
+   "options": [
+    {
+     "text": "That what",
+     "right": false,
+     "tag": "that-what",
+     "ru": "«То, что» здесь одно слово what. That перед ним лишнее: «то» уже внутри what.",
+     "en": "Russian «то, что» is one word here, what. That before it is extra: its meaning is already inside what."
+    },
+    {
+     "text": "What",
+     "right": true,
+     "tag": null,
+     "ru": "What значит «то, что»: What the locals cook at home целиком подлежащее, а его глагол tastes.",
+     "en": "What means the thing or things that: What the locals cook at home is the whole subject, and tastes is its verb."
+    },
+    {
+     "text": "All what",
+     "right": false,
+     "tag": "what-for-which",
+     "ru": "После all здесь what не ставят: либо All the locals cook, либо просто What the locals cook.",
+     "en": "Here what does not follow all: say either All the locals cook or just What the locals cook."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c2-nominal-relative",
+   "kind": "pick_sentence",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Как написать в объявлении хостела: «Тот, кто возвращается после полуночи, должен пользоваться боковым входом»?",
+   "full": "Whoever comes back after midnight must use the side entrance.",
+   "options": [
+    {
+     "text": "Who comes back after midnight must use the side entrance.",
+     "right": false,
+     "tag": "who-for-whoever",
+     "ru": "Who здесь переводит только «кто», а «тот» теряется. В таком правиле подлежащее начинают с whoever: Whoever comes back.",
+     "en": "Who here translates only «кто» and loses «тот». In a rule like this, the subject starts with whoever: Whoever comes back."
+    },
+    {
+     "text": "Whoever comes back after midnight, must use the side entrance.",
+     "right": false,
+     "tag": "comma-after-subject-clause",
+     "ru": "Запятая пришла из русского. Здесь часть с whoever служит подлежащим к must use, и запятая не нужна.",
+     "en": "The comma comes from Russian. Here the whoever-part is the subject of must use, so no comma goes between them."
+    },
+    {
+     "text": "Whoever comes back after midnight must use the side entrance.",
+     "right": true,
+     "tag": null,
+     "ru": "Whoever значит «тот, кто», «любой, кто». Вся часть до midnight здесь подлежащее, и сразу за ней идёт must use, без запятой.",
+     "en": "Whoever means any person who. Everything up to midnight is the subject here, and must use follows it with no comma."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c2-pseudo-cleft",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "I'm afraid I can't check you in today. The problem is ___ your booking only starts next month.",
+   "full": "I'm afraid I can't check you in today. The problem is that your booking only starts next month.",
+   "options": [
+    {
+     "text": "in that",
+     "right": false,
+     "tag": "in-that-calque",
+     "ru": "In that повторяет русское «в том, что». После the problem is здесь нужно одно that.",
+     "en": "In that copies Russian «в том, что». After the problem is, you need that alone here."
+    },
+    {
+     "text": "what",
+     "right": false,
+     "tag": "what-for-that-clause",
+     "ru": "Your booking only starts next month — целое предложение, в нём ничего не пропущено. Перед ним здесь нужно that, а не what.",
+     "en": "Your booking only starts next month is a whole clause with nothing missing. Here it needs that before it, not what."
+    },
+    {
+     "text": "that",
+     "right": true,
+     "tag": null,
+     "ru": "The problem is that + целое предложение: «проблема в том, что ваша бронь начинается только в следующем месяце».",
+     "en": "The problem is that + a whole clause: your booking only starts next month."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c2-pseudo-cleft",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "How on earth did you get a free dessert?",
+   "full": "All I did was thank the waiter in Greek.",
+   "options": [
+    {
+     "text": "All I did was thank the waiter in Greek.",
+     "right": true,
+     "tag": null,
+     "ru": "После All I did was здесь идёт начальная форма: thank. Прошедшее время уже показано в did и was.",
+     "en": "After All I did was, the verb here is in the base form: thank. Did and was already show the past."
+    },
+    {
+     "text": "All I did was thanked the waiter in Greek.",
+     "right": false,
+     "tag": "form-copied-after-be",
+     "ru": "В русском глагол стоял бы в прошедшем времени, но после All I did was здесь нужна начальная форма: thank.",
+     "en": "The Russian verb would be in the past, but after All I did was, you need the base form here: thank."
+    },
+    {
+     "text": "All what I did was thank the waiter in Greek.",
+     "right": false,
+     "tag": "what-for-which",
+     "ru": "What повторяет «всё, что». После all здесь ставят that или ничего: All I did was thank.",
+     "en": "What copies Russian «всё, что». Here all takes that or nothing after it: All I did was thank."
+    },
+    {
+     "text": "All I did thank the waiter in Greek.",
+     "right": false,
+     "tag": "no-is-cleft",
+     "ru": "Между All I did и thank пропущено was. В русском на этом месте тире, а в английском здесь нужен глагол was.",
+     "en": "Was is missing between All I did and thank. Russian can put a dash there, but English needs was here."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c2-hedging",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "I'm sorry, madam, but your suitcase ___ on another flight.",
+   "full": "I'm sorry, madam, but your suitcase seems to be on another flight.",
+   "options": [
+    {
+     "text": "seems that it is",
+     "right": false,
+     "tag": "subject-said-that",
+     "ru": "That + предложение ставят после It seems. Здесь подлежащее your suitcase, и нужно seems to be.",
+     "en": "A that-clause goes after It seems. Here the subject is your suitcase, so you need seems to be."
+    },
+    {
+     "text": "seems be",
+     "right": false,
+     "tag": "said-to-dropped",
+     "ru": "Между seems и be пропущено to: seems to be. После русского «кажется» такого слова нет.",
+     "en": "To is missing between seems and be: seems to be. Russian has no such word after «кажется»."
+    },
+    {
+     "text": "seems to be",
+     "right": true,
+     "tag": null,
+     "ru": "Подлежащее your suitcase, поэтому после seems здесь идёт to + глагол: seems to be. Так звучит мягче, чем is.",
+     "en": "The subject is your suitcase, so seems takes to + verb here: seems to be. It sounds softer than is."
+    },
+    {
+     "text": "seems to being",
+     "right": false,
+     "tag": "ing-after-to-infinitive",
+     "ru": "После seems to здесь нужна начальная форма be: это to инфинитива, а не предлог.",
+     "en": "After seems to, you need the base form be here: this to belongs to the infinitive and is not a preposition."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c2-hedging",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Your hotel map shows a currency exchange near the station, but I couldn't find it.",
+   "full": "Apparently, it moved last year. It would seem that our map is out of date.",
+   "options": [
+    {
+     "text": "Apparently, it moved last year. It would seem that our map is out of date.",
+     "right": true,
+     "tag": null,
+     "ru": "«Видимо» — это apparently, а после It would seem здесь идёт that + целое предложение.",
+     "en": "Apparently is the word for «видимо», and It would seem takes that + a whole clause here."
+    },
+    {
+     "text": "Visibly, it moved last year. It would seem that our map is out of date.",
+     "right": false,
+     "tag": "visibly-for-apparently",
+     "ru": "Visibly значит «заметно, на глазах», а здесь это догадка: «видимо, переехал». Нужно apparently.",
+     "en": "Visibly means in a way people can see. This is a guess, «видимо», so you need apparently."
+    },
+    {
+     "text": "Apparently, it moved last year. It would seem our map to be out of date.",
+     "right": false,
+     "tag": "it-seems-object-to",
+     "ru": "Здесь смешаны две схемы. Можно It would seem that our map is или Our map would seem to be.",
+     "en": "This mixes two patterns. Say It would seem that our map is or Our map would seem to be."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c2-articles-proper-names",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "This little museum isn't even in my guidebook, but it has four ___ and no queue!",
+   "full": "This little museum isn't even in my guidebook, but it has four Manets and no queue!",
+   "options": [
+    {
+     "text": "Manets",
+     "right": true,
+     "tag": null,
+     "ru": "Здесь Manet — картина Мане, обычное исчисляемое существительное, поэтому после four нужно -s: four Manets.",
+     "en": "Here Manet means a painting by him, an ordinary countable noun, so after four it takes -s: four Manets."
+    },
+    {
+     "text": "Manet",
+     "right": false,
+     "tag": "no-plural-s",
+     "ru": "В русском «четыре Мане» имя не меняется. Но здесь это четыре картины, и английскому имени нужно -s: four Manets.",
+     "en": "In Russian «четыре Мане» the name does not change. But these are four paintings, and here the English name needs -s: four Manets."
+    },
+    {
+     "text": "Manet's",
+     "right": false,
+     "tag": "apostrophe-for-plural",
+     "ru": "Апостроф здесь показал бы, чьё это: Manet's life. А нескольким картинам нужно просто -s: four Manets.",
+     "en": "The apostrophe would show whose something is here: Manet's life. Several paintings take a plain -s: four Manets."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c2-articles-proper-names",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "How's life in your new flat in Porto?",
+   "full": "Lovely, but the boy upstairs plays the violin all night. He thinks he's the next Paganini.",
+   "options": [
+    {
+     "text": "Lovely, but the boy upstairs plays the violin all night. He thinks he's next Paganini.",
+     "right": false,
+     "tag": "name-article-dropped",
+     "ru": "Имена обычно пишут без артикля, но здесь Paganini — не он сам, а скрипач, похожий на него. Нужно the next Paganini.",
+     "en": "Names usually have no article, but here Paganini is not the man himself, it is a violinist like him. You need the next Paganini."
+    },
+    {
+     "text": "Lovely, but the boy upstairs plays the violin all night. He thinks he's the next Paganini.",
+     "right": true,
+     "tag": null,
+     "ru": "The next Paganini — тот, кто станет вторым Паганини. Имя здесь ведёт себя как обычное существительное и берёт the.",
+     "en": "The next Paganini is the one who will follow him. Here the name works like an ordinary noun and takes the."
+    },
+    {
+     "text": "Lovely, but the boy upstairs plays the violin all night. He thinks he's a next Paganini.",
+     "right": false,
+     "tag": "a-for-the",
+     "ru": "Здесь речь о том единственном, кто пойдёт вслед за Паганини, поэтому the: the next Paganini. С a говорят a new Paganini.",
+     "en": "This is about the one who will follow Paganini, so English says the: the next Paganini. With a, say a new Paganini."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c2-passive-prepositional",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "At the border, everyone on our bus was made ___ off and collect their bags.",
+   "full": "At the border, everyone on our bus was made to get off and collect their bags.",
+   "options": [
+    {
+     "text": "get",
+     "right": false,
+     "tag": "made-to-dropped",
+     "ru": "Без to было бы в активе: they made us get off. А здесь пассив, was made, и перед get нужно to.",
+     "en": "There is no to in the active: they made us get off. Here it is the passive, was made, and get needs to before it."
+    },
+    {
+     "text": "to get",
+     "right": true,
+     "tag": null,
+     "ru": "Made us get off в пассиве получает to: everyone was made to get off. To здесь стоит перед глаголом в начальной форме.",
+     "en": "In the passive, made us get off gains to: everyone was made to get off. Here to goes before a verb in the base form."
+    },
+    {
+     "text": "to getting",
+     "right": false,
+     "tag": "ing-after-to-infinitive",
+     "ru": "После was made to здесь нужна начальная форма get, а не -ing: was made to get off.",
+     "en": "After was made to, you need the base form get here, not the -ing form: was made to get off."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c2-passive-prepositional",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Did the hotel do anything about that noisy party?",
+   "full": "Yes. It was dealt with at once, and the guests were made to apologise.",
+   "options": [
+    {
+     "text": "Yes. It was dealt at once, and the guests were made to apologise.",
+     "right": false,
+     "tag": "passive-preposition-dropped",
+     "ru": "Пропал предлог глагола: разобраться с чем-то — deal with. В пассиве with остаётся после dealt: was dealt with.",
+     "en": "The verb has lost its preposition: it is deal with something. In the passive, with stays after dealt: was dealt with."
+    },
+    {
+     "text": "Yes. It was dealt with at once, and the guests were made apologise.",
+     "right": false,
+     "tag": "made-to-dropped",
+     "ru": "Без to говорят в активе: they made the guests apologise. После пассивного were made здесь нужно to: made to apologise.",
+     "en": "There is no to in the active: they made the guests apologise. After the passive were made, you need to here: made to apologise."
+    },
+    {
+     "text": "Yes. It was dealt with at once, and the guests were made to apologise.",
+     "right": true,
+     "tag": null,
+     "ru": "Deal with в пассиве сохраняет with: was dealt with. А после were made перед глаголом нужно to: made to apologise.",
+     "en": "Deal with keeps its with in the passive: was dealt with. And after were made, the verb needs to here: made to apologise."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c2-nouns-in-s",
+   "kind": "fill_gap",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "The city's ___ cheaper flats than the centre, so we've decided to look for a place there.",
+   "full": "The city's outskirts offer cheaper flats than the centre, so we've decided to look for a place there.",
+   "options": [
+    {
+     "text": "outskirt offers",
+     "right": false,
+     "tag": "plural-only-without-s",
+     "ru": "В русском «окраина» в единственном числе, но в этом значении по-английски говорят outskirts, с -s: outskirts offer.",
+     "en": "Russian «окраина» is singular, but in this meaning English uses the form with -s: outskirts offer."
+    },
+    {
+     "text": "outskirts offer",
+     "right": true,
+     "tag": null,
+     "ru": "Outskirts, «окраина», в этом значении всегда с -s, и глагол стоит во множественном числе: offer.",
+     "en": "Outskirts always has its -s in this meaning, and its verb is plural: offer."
+    },
+    {
+     "text": "outskirts offers",
+     "right": false,
+     "tag": "singular-verb-plural-noun",
+     "ru": "После outskirts глагол стоит во множественном числе, хотя «окраина» в русском в единственном: outskirts offer.",
+     "en": "After outskirts, the verb is plural, although Russian «окраина» is singular: outskirts offer."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "c2-nouns-in-s",
+   "kind": "pick_reply",
+   "interest": "travel",
+   "contrast": false,
+   "sentence": "Hello, I left a suitcase and a laptop bag on one of your trams this morning.",
+   "full": "Don't worry, the driver found them. All your belongings are at our headquarters.",
+   "options": [
+    {
+     "text": "Don't worry, the driver found them. All your belongings are at our headquarters.",
+     "right": true,
+     "tag": null,
+     "ru": "Belongings, «вещи», берёт глагол во множественном числе: are. А headquarters сохраняет -s и об одном здании.",
+     "en": "Belongings takes a plural verb: are. And headquarters keeps its -s even for one place."
+    },
+    {
+     "text": "Don't worry, the driver found them. All your belongings is at our headquarters.",
+     "right": false,
+     "tag": "singular-verb-plural-noun",
+     "ru": "После belongings здесь нужен глагол во множественном числе, как после things: all your belongings are.",
+     "en": "Belongings needs a plural verb here, as things does: all your belongings are."
+    },
+    {
+     "text": "Don't worry, the driver found them. All your belongings are at our headquarter.",
+     "right": false,
+     "tag": "false-singular-no-s",
+     "ru": "Главный офис здесь один, но headquarters в этом значении всё равно пишут с -s: at our headquarters.",
+     "en": "There is one main office here, but in this meaning headquarters still has its -s: at our headquarters."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  }
+ ],
+ "placement": []
+}

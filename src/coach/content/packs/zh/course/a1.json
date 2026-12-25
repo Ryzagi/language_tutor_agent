@@ -4739,7 +4739,7 @@
    },
    "cautions": [
     "The only pattern in which 了 has one answer: a lone sentence with a past time word, one finished action, and an object with a number and a measure word. Every right sentence of the main slot has all three. 很多 stands only in the plan slot.",
-    "The missing 了 (zh-le-omitted) is wrong only there, and it is the weakest wrong option of the theme: 4 to 6 exercises of the 24. Never in a list, a contrast, a diary, a story, a reply to a question or a sentence with a second verb; never with 很多, a length of time, 只, 都 or 一共, and never with 去 before the verb. Prefer 一 and 两 with an action done once (买, 看, 写, 吃): a large number turns the sentence into a count.",
+    "The missing 了 (zh-le-omitted) is wrong only there, and it is the weakest wrong option of the theme: 4 to 6 exercises of the 24. Never in a list, a contrast, a diary, a story, a reply to a question or a sentence with a second verb; never with 很多, a length of time, 只, 都 or 一共, never with 去 before the verb, and never with 问, 说 or another verb of speaking (昨天经理问我三个问题 is said when one tells what was asked). Prefer 一 and 两 with an action done once (买, 看, 写, 吃, 打电话): a large number turns the sentence into a count.",
     "The other main exercises combine 了 after the measure word (三本了书) with 三个书 or 三个本书, which nobody says. At least one wrong option of every main exercise is about 了.",
     "Never test 了 with a bare object (我吃饭了, 我买了书, 我去了商店), and never offer 了 at the very end of the sentence as a wrong option.",
     "In the plan slot the sentence ends after the object and has 明天 or 下个星期: one action, nothing after it. 去 before the verb is natural here: 我明天去买两张票, wrong 我明天去买了两张票.",
@@ -4870,7 +4870,8 @@
     "The object after 没 is bare (东西, 书, 咖啡), never counted.",
     "In the state slot use only qualities that do not change: 难 (an exam, a language), 远 (a place), 大 and 小 (a town, a house). Never 好看, 好吃, 贵, 冷, 热, 忙, 累, 好 after 没. Write 没, never 没有, in the wrong option. No 很 in the wrong options; 不是 only in a plain statement or a plain answer to a 吗 question, with no contrast (不是难，是…) and not after someone's guess.",
     "The first clause 我昨天去了商店 is only the scene: 了 there is never in the gap and never discussed.",
-    "Slot both: three or four pick_sentence exercises say what was not done and then what was: 我昨天没买咖啡，但是买了三本书 against 我昨天没买了咖啡，但是买了三本书 (or 不买了咖啡) and 我昨天没买咖啡，但是买三本了书. There the key itself holds 了, so «the shortest one» and «the one without 了» do not give it away. The second object has a number and a measure word. Never offer there a missing 了 (但是买三本书 passes in a contrast) or 不买咖啡 with no 了 (a refusal)."
+    "Slot both: three or four pick_sentence exercises say what was not done and then what was: 我昨天没买咖啡，但是买了三本书 against 我昨天没买了咖啡，但是买了三本书 (or 不买了咖啡) and 我昨天没买咖啡，但是买三本了书. There the key itself holds 了, so «the shortest one» and «the one without 了» do not give it away. The second object has a number and a measure word. Never offer there a missing 了 (但是买三本书 passes in a contrast) or 不买咖啡 with no 了 (a refusal).",
+    "In the state slot the Chinese itself names the past, in the sentence or in the remark (昨天的考试, 昨天的酒店大吗？, 我们去年去了一个城市): without it nothing leads the learner to 没, and the explanation speaks of a past that is not there."
    ]
   },
   {
@@ -5007,7 +5008,8 @@
     "With 在 only the option 在了 is safe, in a sentence that also holds a habit (他以前在北京，每天坐地铁): 在家了 at the end is said.",
     "In the not slot use 知道 (a name, a fact) and 会 + verb (以前不会说汉语, against 没会说 and 不会了说), never 认识, 喜欢, 想 or 去, and not 是, whose 没是 has a tag of its own: 没认识他以前, 我没喜欢他 and 没想去 are said. The final 了 (不知道…了) is not an option there.",
     "Give «nothing» as a whole sentence or a whole verb group, never as an empty gap.",
-    "Slot both: three pick_sentence exercises set one finished action beside the habit, the habit last: 他昨天喝了三杯茶，以前每天喝咖啡 against 他昨天喝三杯了茶，以前每天喝咖啡 and 他昨天喝了三杯茶，以前每天喝了咖啡. There the key itself holds 了. The finished action has 昨天, a number and a measure word; never offer it without 了 (it passes in a contrast), and never 了 at the end of the sentence there."
+    "Slot both: three pick_sentence exercises set one finished action beside the habit, the habit last: 他昨天喝了三杯茶，以前每天喝咖啡 against 他昨天喝三杯了茶，以前每天喝咖啡 and 他昨天喝了三杯茶，以前每天喝了咖啡. There the key itself holds 了. The finished action has 昨天, a number and a measure word; never offer it without 了 (it passes in a contrast), and never 了 at the end of the sentence there.",
+    "In the slot both the two halves belong together, as a change of habit: what he drank yesterday and what he used to drink (昨天喝了三杯茶，以前每天喝咖啡), what she read yesterday and what she used to watch (昨天看了两本书，以前常常看电视). Never two things that have nothing to do with each other (昨天买了两本书，以前常常买衣服)."
    ]
   },
   {
@@ -5237,6 +5239,17 @@
       "wrong": "别说话，他在音乐听！",
       "right": "别说话，他在听音乐！",
       "from_russian": "По-русски предмет может стоять перед глаголом: «Он музыку слушает»."
+     },
+     {
+      "tag": "zh-zhidao-for-renshi",
+      "family": "word-choice",
+      "owner": "zh-a1-zhidao-renshi",
+      "slot": "state",
+      "what_ru": "Ставит 知道 вместо 认识, когда речь о личном знакомстве.",
+      "what_en": "Uses 知道 instead of 认识 for being personally acquainted with someone.",
+      "wrong": "我知道他，我们是好朋友。",
+      "right": "我认识他，我们是好朋友。",
+      "from_russian": "«Я его знаю» и «я знаю, где он»: в русском один глагол."
      }
     ],
     "contrast": [
@@ -5264,8 +5277,8 @@
     "The bare verb (她睡觉) is never a wrong option in any exercise, whatever the scene. The need for 在 is taught on the card; the exercises test its place, 是 in its stead, a second 在 and 在 with 知道.",
     "The wrong option with 在 inside needs a verb and an object that belong together: 睡在觉, 看在书, 打在电话, 吃在饭, 听在音乐. Never a noun that is a place or a surface: 坐在车上, 住在北京, 写在书上 are right.",
     "是 for 在 only in a remark that tells someone what is going on now (别说话，… 你看，… 我不能去，…), with nothing after the verb group: 她是睡觉的时候… and 她是在睡觉 are right. Never in a question (你是做什么… asks about a job), and never in an answer to «what is he doing?» or to a wrong guess, where 是 can insist.",
-    "In the place slot never use 正在. The sentence names one place and one action.",
-    "In the state slot use 知道 with a fact (他在哪儿, 他是谁). Never put 在 before 喜欢, 想 or 学习 as a wrong option: 在想, 在学习 are right and 在喜欢 is heard. Not 认识他的名字: 认识 can mean to know the characters.",
+    "In the place slot never use 正在. The sentence names one place and one action. The verb is never 工作 or 住: 工作在 and 住在 with a place are said.",
+    "In the state slot three exercises have the key 知道 with a fact, against 在知道 and 认识, and three have the key 认识 with a person, against 在认识 and 知道, so that neither verb gives the key away. Fact: a clause with 在哪儿, 叫什么 or 多大, never 是谁 (认识他是谁 is heard) and never a plain statement (我们都认识，他是医生 is right with a comma). Person: a plain statement about 我 that shows close acquaintance, 我认识他，我们是好朋友 or 我认识她，她是我的好朋友, and the Russian says «знаком»; never a question, a famous person or a reply to 你知道他吗, where 知道 is right, and never 新朋友 (在认识新朋友 is right). Never put 在 before 喜欢, 想 or 学习 as a wrong option: 在想, 在学习 are right and 在喜欢 is heard. Not 认识他的名字: 认识 can mean to know the characters.",
     "The negative (没在看书) is left out.",
     "About 10 exercises on main (three mistakes: vary the pair), 8 on place, 6 on state. Vary the verbs and the scenes, since on place and state the pair of wrong options repeats.",
     "The object between 在 and the verb is a wrong option only with things that cannot be a place: 在音乐听, 在饭吃, 在茶喝, 在苹果吃. Never with 电视, 手机, 电脑, 书 or 咖啡 (在电视看 is heard as «on TV»), never 在歌唱 (right: is singing), and never the object before 在 (他音乐在听 can be a topic). Use it in five or six main exercises, beside 听在音乐 or 是听音乐, so that «the one that begins with 在» does not give the key away."
@@ -5814,7 +5827,7 @@
     "A sentence WITHOUT 得 is never a wrong option in any exercise: 她说很好, 跑很快, 她说汉语很好. The need for 得 is taught on the card and tested only through its place.",
     "的 for 得 is never a wrong option; in every wrong option the character is 得.",
     "The object right after 得 (zh-object-after-de) reads and sounds like a right phrase with 的: 说得汉语很好 is heard as «the Chinese she speaks is good». It is a wrong option only where the adjective cannot describe the object: 快 or 慢 with 汉字, 字, 饭 or 书 (他写得汉字很慢, 他吃得饭很快, 他看得书很慢). Never with 好, and never with 汉语, 歌, 菜 or 车.",
-    "Slot main: the right answer is 得很好 with an object (wrong: two of 很好 before the verb, 得 after the object, 很 last). 很 last (汉语说得好很) begins with the object and has 说得 as the key does: use it in about half of the main exercises, always as the last word (好很多 is right) and never as 好得很 (right); every main exercise still holds 很好 before the verb or 得 after the object. Slot negative: the right answer is 得不快 or 得不慢 with 汉字, 字, 饭 or 书 (wrong: 不 before the verb, the object after 得). 不 before the verb is also wrong with 好 (他汉语不说得好): test that in whole sentences, beside 得 after the object (他说汉语得不好). 他不好说汉语 is not offered: 不好说 has a meaning of its own.",
+    "Slot main: the right answer is 得很好 with an object (wrong: two of 很好 before the verb, 得 after the object, 很 last). 很 last (汉语说得好很) begins with the object and has 说得 as the key does: use it in about half of the main exercises, always as the last word (好很多 is right) and never as 好得很 (right); every main exercise still holds 很好 before the verb or 得 after the object. Slot negative: the right answer is 得不快 or 得不慢 with 汉字, 字 or 书 (wrong: 不 before the verb, the object after 得). Not with 饭 as the key: 我饭吃得不快 is stiff, people say 我吃得很慢; and 书看得不快 as the key in three exercises of a set at most. 不 before the verb is also wrong with 好 (他汉语不说得好): test that in whole sentences, beside 得 after the object (他说汉语得不好). 他不好说汉语 is not offered: 不好说 has a meaning of its own.",
     "很好 before the verb needs a person as the subject and an object after the verb, and only these verbs: 说汉语, 唱歌, 做菜, 写字, 开车, 打篮球. Never 吃, 喝, 看, 听, 玩 or 说话: 好吃, 好喝, 好看, 好听, 好玩, 好说话 are words. 很快 and 很慢 before the verb are never an option: 他很快说 is «he will soon say», and 很慢吃饭 passes in speech.",
     "Every sentence that tests the place of 得 names the object. A sentence with no object has only one honest wrong option.",
     "Results (看完, 听懂, 唱不好) are not used."

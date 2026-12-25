@@ -494,6 +494,7 @@ LANGUAGE_ANY_OF = "языка"  # before he has picked one
 LANGUAGES_LAST = "{others} и {last}"  # the last two of a list of languages
 INTEREST_MARVEL_RIVALS = "Marvel Rivals"
 INTEREST_CHATTING = "Общение"
+INTEREST_TRAVEL = "Поездки и переезд"
 BUTTON_GAMES = "Игры ›"
 BUTTON_GAMES_PICKED = "Игры · {n} ›"
 BUTTON_GAMES_BACK = "‹ Назад"

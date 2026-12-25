@@ -10,6 +10,7 @@ from math import ceil
 from types import ModuleType
 from zoneinfo import ZoneInfo
 
+from coach.content.languages import level_label
 from coach.engine.effects import (
     DroppedThemeReview,
     Effect,
@@ -75,7 +76,7 @@ def effect_screen(tx: LearnerTx, effect: Effect, *, cause: str) -> Screen | None
             ),
         )
     if isinstance(effect, MoveDownOffer):
-        to, level = effect.to.label, _level(tx)
+        to, level = level_label(tx.learner.lang, effect.to), _level(tx)
         return Screen(
             t.MOVE_DOWN_OFFER.format(to=to, level=level),
             _row(
@@ -85,7 +86,7 @@ def effect_screen(tx: LearnerTx, effect: Effect, *, cause: str) -> Screen | None
         )
     if isinstance(effect, LevelUpCheckOffer):
         return Screen(
-            t.LEVEL_UP_OFFER.format(to=effect.to.label),
+            t.LEVEL_UP_OFFER.format(to=level_label(tx.learner.lang, effect.to)),
             _row(
                 Button(t.BUTTON_TAKE_CHECK, Up(v=1).pack()),
                 Button(t.BUTTON_NOT_NOW, Up(v=0).pack()),
@@ -102,7 +103,11 @@ def effect_screen(tx: LearnerTx, effect: Effect, *, cause: str) -> Screen | None
     if isinstance(effect, ThemeStuck | HoleFound | ThemeReopened | DroppedThemeReview):
         return Screen(_theme_news(effect, t).format(title=_title(tx, effect.theme_id)))
     if isinstance(effect, LevelChanged):
-        return Screen(_level_changed(cause, t).format(old=effect.old.label, new=effect.new.label))
+        return Screen(
+            _level_changed(cause, t).format(
+                old=level_label(tx.learner.lang, effect.old), new=level_label(tx.learner.lang, effect.new)
+            )
+        )
     if isinstance(effect, MapFinished):
         return Screen(t.MAP_FINISHED)
     return None
@@ -207,7 +212,7 @@ def _title(tx: LearnerTx, theme_id: str) -> str:
 def _level(tx: LearnerTx) -> str:
     """His level's label."""
     assert tx.nb is not None, "an effect comes only to a learner with a notebook"
-    return tx.nb.level.label
+    return level_label(tx.learner.lang, tx.nb.level)
 
 
 def _row(*buttons: Button) -> tuple[tuple[Button, ...], ...]:

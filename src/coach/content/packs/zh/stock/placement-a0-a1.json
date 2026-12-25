@@ -1,0 +1,1409 @@
+{
+ "exercises": [],
+ "placement": [
+  {
+   "theme": "zh-a0-hen",
+   "sentence": "A: 你妈妈好吗？ B: 谢谢，___。",
+   "reading": "A: Nǐ māma hǎo ma? B: Xièxie, ___.",
+   "options": [
+    {
+     "text": "她是好",
+     "reading": "tā shì hǎo",
+     "right": false,
+     "tag": "zh-shi-before-adjective",
+     "ru": "是 связывает существительные. Перед 好 в простом ответе нужно 很: 她很好.",
+     "en": "是 joins nouns. Before 好 a plain answer needs 很: 她很好."
+    },
+    {
+     "text": "她很好",
+     "reading": "tā hěn hǎo",
+     "right": true,
+     "tag": null,
+     "ru": "В простом ответе перед «какой» стоит 很, а 是 не нужно: 她很好 — «у неё всё хорошо».",
+     "en": "In a plain answer 很 stands before a word such as 好, and 是 is not needed: 她很好 means she is well."
+    },
+    {
+     "text": "她好很",
+     "reading": "tā hǎo hěn",
+     "right": false,
+     "tag": "zh-hen-last",
+     "ru": "很 стоит перед 好, а не после: 她很好.",
+     "en": "很 goes before 好, not after it: 她很好."
+    },
+    {
+     "text": "很她好",
+     "reading": "hěn tā hǎo",
+     "right": false,
+     "tag": "zh-hen-first",
+     "ru": "很 не открывает фразу. Сначала тот, о ком речь, потом 很: 她很好.",
+     "en": "很 does not open the sentence. The person comes first, then 很: 她很好."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a0-hen",
+   "sentence": "李老师，您好！___。",
+   "reading": "Lǐ lǎoshī, nín hǎo! ___.",
+   "options": [
+    {
+     "text": "今天热很",
+     "reading": "jīntiān rè hěn",
+     "right": false,
+     "tag": "zh-hen-last",
+     "ru": "很 не ставят после 热. Оно стоит перед ним: 今天很热.",
+     "en": "很 is not placed after 热. It stands before it: 今天很热."
+    },
+    {
+     "text": "很今天热",
+     "reading": "hěn jīntiān rè",
+     "right": false,
+     "tag": "zh-hen-first",
+     "ru": "很 стоит прямо перед 热, а не в начале фразы: 今天很热.",
+     "en": "很 stands right before 热, not at the start of the sentence: 今天很热."
+    },
+    {
+     "text": "今天很热",
+     "reading": "jīntiān hěn rè",
+     "right": true,
+     "tag": null,
+     "ru": "Перед «какой» в простом утверждении ставят 很, без 是: 今天很热 — «сегодня жарко».",
+     "en": "In a plain statement 很 stands before a word such as 热, with no 是: 今天很热 means it is hot today."
+    },
+    {
+     "text": "今天是热",
+     "reading": "jīntiān shì rè",
+     "right": false,
+     "tag": "zh-shi-before-adjective",
+     "ru": "热 — это «какой», а не предмет, поэтому здесь не 是, а 很: 今天很热.",
+     "en": "热 says what something is like, it is not a thing, so 很 is needed here and not 是: 今天很热."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a0-hen",
+   "sentence": "这是我爸爸，他是医生。___。",
+   "reading": "Zhè shì wǒ bàba, tā shì yīshēng. ___.",
+   "options": [
+    {
+     "text": "他很忙",
+     "reading": "tā hěn máng",
+     "right": true,
+     "tag": null,
+     "ru": "С существительным нужно 是 (他是医生), а перед «какой» — 很: 他很忙 — «он занят».",
+     "en": "A noun takes 是 (他是医生), but a word such as 忙 takes 很: 他很忙 means he is busy."
+    },
+    {
+     "text": "很他忙",
+     "reading": "hěn tā máng",
+     "right": false,
+     "tag": "zh-hen-first",
+     "ru": "Сначала 他, потом 很 и 忙: 他很忙. Начинать с 很 здесь нельзя.",
+     "en": "First 他, then 很 and 忙: 他很忙. The sentence cannot open with 很 here."
+    },
+    {
+     "text": "他是忙",
+     "reading": "tā shì máng",
+     "right": false,
+     "tag": "zh-shi-before-adjective",
+     "ru": "是 нужно перед 医生, но не перед 忙. Здесь стоит 很: 他很忙.",
+     "en": "是 is needed before 医生 but not before 忙. Here 很 is used: 他很忙."
+    },
+    {
+     "text": "他忙很",
+     "reading": "tā máng hěn",
+     "right": false,
+     "tag": "zh-hen-last",
+     "ru": "很 стоит перед 忙, а не после него: 他很忙.",
+     "en": "很 stands before 忙, not after it: 他很忙."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a0-bu",
+   "sentence": "A: 你认识我妈妈吗？ B: 对不起，我___她。",
+   "reading": "A: Nǐ rènshi wǒ māma ma? B: Duìbuqǐ, wǒ ___ tā.",
+   "options": [
+    {
+     "text": "不是认识",
+     "reading": "bú shì rènshi",
+     "right": false,
+     "tag": "zh-bushi-for-bu",
+     "ru": "不是 нужно перед существительным. Перед действием хватает 不: 不认识.",
+     "en": "不是 is for nouns. Before a verb 不 alone is enough: 不认识."
+    },
+    {
+     "text": "认识不",
+     "reading": "rènshi bù",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "不 стоит перед глаголом, а не после: 不认识.",
+     "en": "不 goes before the verb, not after it: 不认识."
+    },
+    {
+     "text": "没认识",
+     "reading": "méi rènshi",
+     "right": false,
+     "tag": "zh-mei-for-bu",
+     "ru": "Речь о том, что есть сейчас: «не знаю». Здесь нужно 不, а не 没: 不认识.",
+     "en": "This is about how things are now: I don't know her. It takes 不, not 没: 不认识."
+    },
+    {
+     "text": "不认识",
+     "reading": "bú rènshi",
+     "right": true,
+     "tag": null,
+     "ru": "«Не» перед действием — одно 不, прямо перед глаголом: 我不认识她 — «я её не знаю».",
+     "en": "To make a verb negative, put 不 alone right before it: 我不认识她 means I don't know her."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a0-bu",
+   "sentence": "A: 你爸爸喝茶吗？ B: 他___。",
+   "reading": "A: Nǐ bàba hē chá ma? B: Tā ___.",
+   "options": [
+    {
+     "text": "不喝茶",
+     "reading": "bù hē chá",
+     "right": true,
+     "tag": null,
+     "ru": "不 ставят прямо перед глаголом, а предмет остаётся после него: 他不喝茶 — «он не пьёт чай».",
+     "en": "不 goes right before the verb, and the thing stays after the verb: 他不喝茶 means he doesn't drink tea."
+    },
+    {
+     "text": "喝不茶",
+     "reading": "hē bù chá",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "不 не ставят между глаголом и предметом. Оно идёт перед глаголом: 不喝茶.",
+     "en": "不 does not stand between the verb and the thing. It goes before the verb: 不喝茶."
+    },
+    {
+     "text": "不茶喝",
+     "reading": "bù chá hē",
+     "right": false,
+     "tag": "zh-object-before-verb",
+     "ru": "После 不 сразу идёт глагол, а 茶 стоит после него: 不喝茶.",
+     "en": "The verb comes right after 不, and 茶 follows the verb: 不喝茶."
+    },
+    {
+     "text": "不是喝茶",
+     "reading": "bú shì hē chá",
+     "right": false,
+     "tag": "zh-bushi-for-bu",
+     "ru": "Перед действием 是 лишнее. «Не пьёт» — просто 不喝.",
+     "en": "Before a verb 是 is not needed. To say he doesn't drink, use just 不喝."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a0-bu",
+   "sentence": "A: 你儿子看书吗？ B: 他___。",
+   "reading": "A: Nǐ érzi kàn shū ma? B: Tā ___.",
+   "options": [
+    {
+     "text": "不书看",
+     "reading": "bù shū kàn",
+     "right": false,
+     "tag": "zh-object-before-verb",
+     "ru": "Сначала глагол 看, потом 书. 不 стоит прямо перед глаголом: 不看书.",
+     "en": "First the verb 看, then 书. 不 stands right before the verb: 不看书."
+    },
+    {
+     "text": "不看书",
+     "reading": "bú kàn shū",
+     "right": true,
+     "tag": null,
+     "ru": "«Не читает» — 不 перед глаголом 看, без 是: 他不看书 — «он не читает книги».",
+     "en": "To say he doesn't read, put 不 before 看, with no 是: 他不看书 means he doesn't read books."
+    },
+    {
+     "text": "不是看书",
+     "reading": "bú shì kàn shū",
+     "right": false,
+     "tag": "zh-bushi-for-bu",
+     "ru": "不是 ставят перед существительным, а 看 — действие. Нужно просто 不: 不看书.",
+     "en": "不是 stands before a noun, but 看 is a verb. Just 不 is needed: 不看书."
+    },
+    {
+     "text": "看不书",
+     "reading": "kàn bù shū",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "不 должно стоять перед 看, а не после него: 不看书.",
+     "en": "不 must stand before 看, not after it: 不看书."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a0-ye-dou",
+   "sentence": "安娜是俄罗斯人，___。",
+   "reading": "Ānnà shì Éluósī rén, ___.",
+   "options": [
+    {
+     "text": "我是也俄罗斯人",
+     "reading": "wǒ shì yě Éluósī rén",
+     "right": false,
+     "tag": "zh-ye-after-verb",
+     "ru": "也 ставят перед 是, а не после него: 我也是俄罗斯人.",
+     "en": "也 goes before 是, not after it: 我也是俄罗斯人."
+    },
+    {
+     "text": "也我是俄罗斯人",
+     "reading": "yě wǒ shì Éluósī rén",
+     "right": false,
+     "tag": "zh-ye-first",
+     "ru": "也 не ставят перед 我. Сначала 我, потом 也: 我也是俄罗斯人.",
+     "en": "也 does not go before 我. First 我, then 也: 我也是俄罗斯人."
+    },
+    {
+     "text": "我也是俄罗斯人",
+     "reading": "wǒ yě shì Éluósī rén",
+     "right": true,
+     "tag": null,
+     "ru": "也 («тоже») стоит после того, о ком речь, и перед 是: 我也是俄罗斯人 — «я тоже из России».",
+     "en": "也 (also) stands after the person and before 是: 我也是俄罗斯人 means I am Russian too."
+    },
+    {
+     "text": "我是俄罗斯人也",
+     "reading": "wǒ shì Éluósī rén yě",
+     "right": false,
+     "tag": "zh-ye-last",
+     "ru": "也 не ставят в конец фразы. Его место перед 是: 我也是俄罗斯人.",
+     "en": "也 does not go at the end of the sentence. Its place is before 是: 我也是俄罗斯人."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a0-ye-dou",
+   "sentence": "安娜、王丽，你们好！今天___！",
+   "reading": "Ānnà, Wáng Lì, nǐmen hǎo! Jīntiān ___!",
+   "options": [
+    {
+     "text": "都你们很漂亮",
+     "reading": "dōu nǐmen hěn piàoliang",
+     "right": false,
+     "tag": "zh-dou-first",
+     "ru": "Сначала 你们, потом 都: 你们都很漂亮. Перед 你们 его не ставят.",
+     "en": "First 你们, then 都: 你们都很漂亮. It does not go before 你们."
+    },
+    {
+     "text": "你们都漂亮很",
+     "reading": "nǐmen dōu piàoliang hěn",
+     "right": false,
+     "tag": "zh-hen-last",
+     "ru": "都 на месте, но 很 должно стоять перед 漂亮: 都很漂亮.",
+     "en": "都 is in its place, but 很 must stand before 漂亮: 都很漂亮."
+    },
+    {
+     "text": "你们很都漂亮",
+     "reading": "nǐmen hěn dōu piàoliang",
+     "right": false,
+     "tag": "zh-dou-after-verb",
+     "ru": "都 ставят перед 很, а не после него: 都很漂亮.",
+     "en": "都 goes before 很, not after it: 都很漂亮."
+    },
+    {
+     "text": "你们都很漂亮",
+     "reading": "nǐmen dōu hěn piàoliang",
+     "right": true,
+     "tag": null,
+     "ru": "都 («все», «обе») стоит после 你们 и перед 很: 你们都很漂亮 — «вы обе красивые».",
+     "en": "都 (all, both) stands after 你们 and before 很: 你们都很漂亮 means you are both beautiful."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a0-ye-dou",
+   "sentence": "李明学习英语，___。",
+   "reading": "Lǐ Míng xuéxí Yīngyǔ, ___.",
+   "options": [
+    {
+     "text": "我也学习英语",
+     "reading": "wǒ yě xuéxí Yīngyǔ",
+     "right": true,
+     "tag": null,
+     "ru": "也 («тоже») стоит после 我 и перед глаголом: 我也学习英语 — «я тоже учу английский».",
+     "en": "也 (also) stands after 我 and before the verb: 我也学习英语 means I study English too."
+    },
+    {
+     "text": "我学习英语也",
+     "reading": "wǒ xuéxí Yīngyǔ yě",
+     "right": false,
+     "tag": "zh-ye-last",
+     "ru": "По-русски «тоже» может стоять в конце, а 也 нет. Нужно 我也学习英语.",
+     "en": "In English too can stand at the end, but 也 cannot. It must be 我也学习英语."
+    },
+    {
+     "text": "我学习也英语",
+     "reading": "wǒ xuéxí yě Yīngyǔ",
+     "right": false,
+     "tag": "zh-ye-after-verb",
+     "ru": "也 ставят перед глаголом 学习, а не после него: 我也学习英语.",
+     "en": "也 goes before the verb 学习, not after it: 我也学习英语."
+    },
+    {
+     "text": "也我学习英语",
+     "reading": "yě wǒ xuéxí Yīngyǔ",
+     "right": false,
+     "tag": "zh-ye-first",
+     "ru": "«Я тоже» по-китайски всегда 我也: сначала кто, потом 也.",
+     "en": "The order is always 我也: first the person, then 也."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a0-you",
+   "sentence": "A: 你们有咖啡吗？ B: 对不起，我们___咖啡。",
+   "reading": "A: Nǐmen yǒu kāfēi ma? B: Duìbuqǐ, wǒmen ___ kāfēi.",
+   "options": [
+    {
+     "text": "不有",
+     "reading": "bù yǒu",
+     "right": false,
+     "tag": "zh-bu-you",
+     "ru": "С 有 не бывает 不, только 没: 没有.",
+     "en": "有 never takes 不, only 没: 没有."
+    },
+    {
+     "text": "有不",
+     "reading": "yǒu bù",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "«Не» ставят перед глаголом, и при 有 это 没: 没有.",
+     "en": "The negative goes before the verb, and with 有 it is 没: 没有."
+    },
+    {
+     "text": "不是有",
+     "reading": "bú shì yǒu",
+     "right": false,
+     "tag": "zh-bushi-for-bu",
+     "ru": "不是 ставят перед существительным, а «нет» при 有 — 没有: 我们没有咖啡.",
+     "en": "不是 stands before a noun, and the negative of 有 is 没有: 我们没有咖啡."
+    },
+    {
+     "text": "没有",
+     "reading": "méiyǒu",
+     "right": true,
+     "tag": null,
+     "ru": "«Нет» при 有 — всегда 没有: 我们没有咖啡 — «у нас нет кофе».",
+     "en": "The negative of 有 is always 没有: 我们没有咖啡 means we have no coffee."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a0-you",
+   "sentence": "我不认识中国人，___中国朋友。",
+   "reading": "Wǒ bú rènshi Zhōngguó rén, ___ Zhōngguó péngyou.",
+   "options": [
+    {
+     "text": "在我没有",
+     "reading": "zài wǒ méiyǒu",
+     "right": false,
+     "tag": "zh-zai-owner",
+     "ru": "Русское «у» в «у меня нет» не переводят, 在 лишнее: 我没有.",
+     "en": "The owner stands alone, with no 在 before it: 我没有."
+    },
+    {
+     "text": "我没有",
+     "reading": "wǒ méiyǒu",
+     "right": true,
+     "tag": null,
+     "ru": "«У меня нет» — просто 我 + 没有, без «у»: 我没有中国朋友 — «у меня нет друзей-китайцев».",
+     "en": "To say I don't have, use plain 我 + 没有: 我没有中国朋友 means I have no Chinese friends."
+    },
+    {
+     "text": "我的没有",
+     "reading": "wǒ de méiyǒu",
+     "right": false,
+     "tag": "zh-de-owner",
+     "ru": "我的 — «мой», а здесь нужен тот, у кого нет друзей, просто 我: 我没有.",
+     "en": "我的 means my. Here we need the person who has no such friends, plain 我: 我没有."
+    },
+    {
+     "text": "我不有",
+     "reading": "wǒ bù yǒu",
+     "right": false,
+     "tag": "zh-bu-you",
+     "ru": "«Не» при 有 — это 没, а не 不: 我没有.",
+     "en": "有 is made negative with 没, not 不: 我没有."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a0-you",
+   "sentence": "A: 李老师有孩子吗？ B: ___孩子。",
+   "reading": "A: Lǐ lǎoshī yǒu háizi ma? B: ___ háizi.",
+   "options": [
+    {
+     "text": "在他没有",
+     "reading": "zài tā méiyǒu",
+     "right": false,
+     "tag": "zh-zai-owner",
+     "ru": "Перед 他 ничего не нужно: «у» здесь не переводят. 他没有孩子.",
+     "en": "Nothing is needed before 他, so 在 is wrong here: 他没有孩子."
+    },
+    {
+     "text": "他不是有",
+     "reading": "tā bú shì yǒu",
+     "right": false,
+     "tag": "zh-bushi-for-bu",
+     "ru": "不是 с глаголом 有 здесь не ставят. «Нет» — это 没有: 他没有孩子.",
+     "en": "不是 is not used with the verb 有 here. The negative is 没有: 他没有孩子."
+    },
+    {
+     "text": "他没有",
+     "reading": "tā méiyǒu",
+     "right": true,
+     "tag": null,
+     "ru": "«У него нет» — просто 他 + 没有, без «у»: 他没有孩子 — «у него нет детей».",
+     "en": "To say he doesn't have, use plain 他 + 没有: 他没有孩子 means he has no children."
+    },
+    {
+     "text": "他的没有",
+     "reading": "tā de méiyǒu",
+     "right": false,
+     "tag": "zh-de-owner",
+     "ru": "他的 — «его». А тот, у кого чего-то нет, — просто 他: 他没有孩子.",
+     "en": "他的 means his. The one who doesn't have something is plain 他: 他没有孩子."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a0-zai",
+   "sentence": "A: 你爸爸在家吗？ B: 不在，今天___。",
+   "reading": "A: Nǐ bàba zài jiā ma? B: Bú zài, jīntiān ___.",
+   "options": [
+    {
+     "text": "我爸爸在北京",
+     "reading": "wǒ bàba zài Běijīng",
+     "right": true,
+     "tag": null,
+     "ru": "Где человек, говорит 在: кто + 在 + место. 我爸爸在北京 — «мой папа в Пекине».",
+     "en": "在 says where someone is: person + 在 + place. 我爸爸在北京 means my dad is in Beijing."
+    },
+    {
+     "text": "我爸爸是北京",
+     "reading": "wǒ bàba shì Běijīng",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "С 是 выходит «мой папа — это Пекин». Где он, говорит 在: 我爸爸在北京.",
+     "en": "With 是 it says that my dad is the city itself. 在 says where he is: 我爸爸在北京."
+    },
+    {
+     "text": "我爸爸北京",
+     "reading": "wǒ bàba Běijīng",
+     "right": false,
+     "tag": "zh-zai-omitted",
+     "ru": "По-русски глагола нет, а по-китайски между человеком и местом нужно 在: 我爸爸在北京.",
+     "en": "Between the person and the place 在 cannot be left out: 我爸爸在北京."
+    },
+    {
+     "text": "在北京我爸爸",
+     "reading": "zài Běijīng wǒ bàba",
+     "right": false,
+     "tag": "zh-place-before-person",
+     "ru": "Сначала кто, потом 在 и место: 我爸爸在北京.",
+     "en": "First the person, then 在 and the place: 我爸爸在北京."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a0-zai",
+   "sentence": "A: 安娜在哪儿？ B: 对不起，我不知道。她___这儿。",
+   "reading": "A: Ānnà zài nǎr? B: Duìbuqǐ, wǒ bù zhīdào. Tā ___ zhèr.",
+   "options": [
+    {
+     "text": "没有",
+     "reading": "méiyǒu",
+     "right": false,
+     "tag": "zh-meiyou-for-buzai",
+     "ru": "没有 — «нет» о том, чего у кого-то нет. О том, где человека нет, говорят 不在: 她不在这儿.",
+     "en": "没有 here would mean that she does not have something. For not being in a place use 不在: 她不在这儿."
+    },
+    {
+     "text": "不是",
+     "reading": "bú shì",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "是 говорит, кто это. Где человек, говорит 在: 她不在这儿.",
+     "en": "是 says who someone is. 在 says where someone is: 她不在这儿."
+    },
+    {
+     "text": "不在",
+     "reading": "bú zài",
+     "right": true,
+     "tag": null,
+     "ru": "«Её нет здесь» — это «она не находится здесь»: 不 перед 在. 她不在这儿.",
+     "en": "To say that someone is not in a place, put 不 before 在: 她不在这儿 means she is not here."
+    },
+    {
+     "text": "在不",
+     "reading": "zài bú",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "不 стоит перед 在, а не после него: 不在这儿.",
+     "en": "不 stands before 在, not after it: 不在这儿."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a0-zai",
+   "sentence": "A: 您好！王老师在吗？ B: 对不起，今天___。",
+   "reading": "A: Nín hǎo! Wáng lǎoshī zài ma? B: Duìbuqǐ, jīntiān ___.",
+   "options": [
+    {
+     "text": "在上海王老师",
+     "reading": "zài Shànghǎi Wáng lǎoshī",
+     "right": false,
+     "tag": "zh-place-before-person",
+     "ru": "Место стоит после человека: 王老师在上海.",
+     "en": "The place comes after the person: 王老师在上海."
+    },
+    {
+     "text": "王老师在上海",
+     "reading": "Wáng lǎoshī zài Shànghǎi",
+     "right": true,
+     "tag": null,
+     "ru": "Порядок такой: кто + 在 + место. 王老师在上海 — «учитель Ван в Шанхае».",
+     "en": "The order is person + 在 + place: 王老师在上海 means teacher Wang is in Shanghai."
+    },
+    {
+     "text": "王老师是上海",
+     "reading": "Wáng lǎoshī shì Shànghǎi",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "是 значит «это»: учитель не Шанхай, он в Шанхае. Нужно 在: 王老师在上海.",
+     "en": "是 would make the teacher the city itself. He is in the city, so use 在: 王老师在上海."
+    },
+    {
+     "text": "王老师上海",
+     "reading": "Wáng lǎoshī Shànghǎi",
+     "right": false,
+     "tag": "zh-zai-omitted",
+     "ru": "Пропущено 在. Без него не сказано, что учитель находится в Шанхае: 王老师在上海.",
+     "en": "在 is missing. It is what says that the teacher is in Shanghai: 王老师在上海."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-er-liang",
+   "sentence": "我姐姐有___，他们都很小。",
+   "reading": "Wǒ jiějie yǒu ___, tāmen dōu hěn xiǎo.",
+   "options": [
+    {
+     "text": "二个孩子",
+     "reading": "èr ge háizi",
+     "right": false,
+     "tag": "zh-er-before-measure",
+     "ru": "Перед счётным словом 个 нужно 两, а не 二: 两个孩子.",
+     "en": "Before the measure word 个 use 两, not 二: 两个孩子."
+    },
+    {
+     "text": "两个孩子",
+     "reading": "liǎng ge háizi",
+     "right": true,
+     "tag": null,
+     "ru": "Когда считают людей и предметы, «два» перед счётным словом — 两: 两个孩子 — «двое детей».",
+     "en": "When you count people or things, two before a measure word is 两: 两个孩子 means two children."
+    },
+    {
+     "text": "两个的孩子",
+     "reading": "liǎng ge de háizi",
+     "right": false,
+     "tag": "zh-de-after-measure",
+     "ru": "После 个 сразу идёт 孩子, 的 здесь лишнее: 两个孩子.",
+     "en": "孩子 comes right after 个, with no 的: 两个孩子."
+    },
+    {
+     "text": "两个孩子们",
+     "reading": "liǎng ge háizimen",
+     "right": false,
+     "tag": "zh-men-after-number",
+     "ru": "После числа 们 не ставят: 两个孩子.",
+     "en": "After a number 们 is not added: 两个孩子."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-er-liang",
+   "sentence": "王老师，您是我的___。",
+   "reading": "Wáng lǎoshī, nín shì wǒ de ___.",
+   "options": [
+    {
+     "text": "二个汉语老师",
+     "reading": "èr ge Hànyǔ lǎoshī",
+     "right": false,
+     "tag": "zh-di-omitted",
+     "ru": "«Второй» без 第 не получится: 第二个汉语老师.",
+     "en": "Second needs 第 in front: 第二个汉语老师."
+    },
+    {
+     "text": "第二个汉语老师们",
+     "reading": "dì-èr ge Hànyǔ lǎoshīmen",
+     "right": false,
+     "tag": "zh-men-after-number",
+     "ru": "Речь об одном учителе, и после числа 们 не ставят: 第二个汉语老师.",
+     "en": "This is one teacher, and 们 is not added after a number: 第二个汉语老师."
+    },
+    {
+     "text": "第两个汉语老师",
+     "reading": "dì-liǎng ge Hànyǔ lǎoshī",
+     "right": false,
+     "tag": "zh-liang-ordinal",
+     "ru": "После 第 стоит 二, а не 两: 第二个.",
+     "en": "After 第 use 二, not 两: 第二个."
+    },
+    {
+     "text": "第二个汉语老师",
+     "reading": "dì-èr ge Hànyǔ lǎoshī",
+     "right": true,
+     "tag": null,
+     "ru": "«Второй» — 第 + 二 + 个: 第二个汉语老师 — «второй учитель китайского».",
+     "en": "Second is 第 + 二 + 个: 第二个汉语老师 means second Chinese teacher."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-er-liang",
+   "sentence": "我没有姐姐，我有___。",
+   "reading": "Wǒ méiyǒu jiějie, wǒ yǒu ___.",
+   "options": [
+    {
+     "text": "两个哥哥",
+     "reading": "liǎng ge gēge",
+     "right": true,
+     "tag": null,
+     "ru": "«Два» перед счётным словом 个 — это 两, а не 二: 我有两个哥哥 — «у меня два старших брата».",
+     "en": "Two before the measure word 个 is 两, not 二: 我有两个哥哥 means I have two older brothers."
+    },
+    {
+     "text": "两个哥哥们",
+     "reading": "liǎng ge gēgemen",
+     "right": false,
+     "tag": "zh-men-after-number",
+     "ru": "Число уже есть, 们 после него не нужно: 两个哥哥.",
+     "en": "There is already a number, so 们 is not added: 两个哥哥."
+    },
+    {
+     "text": "两个的哥哥",
+     "reading": "liǎng ge de gēge",
+     "right": false,
+     "tag": "zh-de-after-measure",
+     "ru": "两个 верно, но 的 после 个 лишнее: 两个哥哥.",
+     "en": "两个 is right, but no 的 is needed after 个: 两个哥哥."
+    },
+    {
+     "text": "二个哥哥",
+     "reading": "èr ge gēge",
+     "right": false,
+     "tag": "zh-er-before-measure",
+     "ru": "二 перед счётным словом не ставят. Двух братьев считают с 两: 两个哥哥.",
+     "en": "二 is not used before a measure word. Two brothers are counted with 两: 两个哥哥."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-measure-words",
+   "sentence": "我有三___英语书，都很难。",
+   "reading": "Wǒ yǒu sān ___ Yīngyǔ shū, dōu hěn nán.",
+   "options": [
+    {
+     "text": "个",
+     "reading": "ge",
+     "right": false,
+     "tag": "zh-ge-for-all",
+     "ru": "个 подходит не ко всему. У книг своё счётное слово, 本: 三本书.",
+     "en": "个 does not fit everything. Books have a measure word of their own, 本: 三本书."
+    },
+    {
+     "text": "张",
+     "reading": "zhāng",
+     "right": false,
+     "tag": "zh-wrong-measure",
+     "ru": "张 — для билетов, столов, фотографий. Для книг нужно 本: 三本书.",
+     "en": "张 is for tickets, tables and photos. Books take 本: 三本书."
+    },
+    {
+     "text": "本",
+     "reading": "běn",
+     "right": true,
+     "tag": null,
+     "ru": "Книги считают со словом 本: 三本书 — «три книги».",
+     "en": "Books are counted with 本: 三本书 means three books."
+    },
+    {
+     "text": "条",
+     "reading": "tiáo",
+     "right": false,
+     "tag": "zh-wrong-measure",
+     "ru": "条 — для брюк, рыбы, дорог. Для книг нужно 本: 三本书.",
+     "en": "条 is for trousers, fish and roads. Books take 本: 三本书."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-measure-words",
+   "sentence": "A: 你去商店买什么？ B: 我买三___衣服。",
+   "reading": "A: Nǐ qù shāngdiàn mǎi shénme? B: Wǒ mǎi sān ___ yīfu.",
+   "options": [
+    {
+     "text": "件",
+     "reading": "jiàn",
+     "right": true,
+     "tag": null,
+     "ru": "Одежду считают со словом 件: 三件衣服 — «три вещи» (из одежды).",
+     "en": "Clothes are counted with 件: 三件衣服 means three pieces of clothing."
+    },
+    {
+     "text": "本",
+     "reading": "běn",
+     "right": false,
+     "tag": "zh-wrong-measure",
+     "ru": "本 — для книг. Одежду считают со словом 件: 三件衣服.",
+     "en": "本 is for books. Clothes are counted with 件: 三件衣服."
+    },
+    {
+     "text": "张",
+     "reading": "zhāng",
+     "right": false,
+     "tag": "zh-wrong-measure",
+     "ru": "张 — для билетов и столов. Для одежды нужно 件: 三件衣服.",
+     "en": "张 is for tickets and tables. Clothes take 件: 三件衣服."
+    },
+    {
+     "text": "个",
+     "reading": "ge",
+     "right": false,
+     "tag": "zh-ge-for-all",
+     "ru": "После числа у одежды своё счётное слово, не 个, а 件: 三件衣服.",
+     "en": "After a number clothes have a measure word of their own, 件 and not 个: 三件衣服."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-measure-words",
+   "sentence": "我哥哥有五___裤子，都很贵。",
+   "reading": "Wǒ gēge yǒu wǔ ___ kùzi, dōu hěn guì.",
+   "options": [
+    {
+     "text": "张",
+     "reading": "zhāng",
+     "right": false,
+     "tag": "zh-wrong-measure",
+     "ru": "张 — для билетов, столов, фотографий, а для брюк 条: 五条裤子.",
+     "en": "张 is for tickets, tables and photos, while trousers take 条: 五条裤子."
+    },
+    {
+     "text": "个",
+     "reading": "ge",
+     "right": false,
+     "tag": "zh-ge-for-all",
+     "ru": "У брюк своё счётное слово, 个 к ним не подходит: 五条裤子.",
+     "en": "Trousers have a measure word of their own, 个 does not fit them: 五条裤子."
+    },
+    {
+     "text": "本",
+     "reading": "běn",
+     "right": false,
+     "tag": "zh-wrong-measure",
+     "ru": "本 — для книг. Для брюк нужно 条: 五条裤子.",
+     "en": "本 is for books. Trousers take 条: 五条裤子."
+    },
+    {
+     "text": "条",
+     "reading": "tiáo",
+     "right": true,
+     "tag": null,
+     "ru": "Брюки считают со словом 条: 五条裤子 — «пять брюк».",
+     "en": "Trousers are counted with 条: 五条裤子 means five pairs of trousers."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-hui-neng-keyi",
+   "sentence": "妈妈，___？",
+   "reading": "Māma, ___?",
+   "options": [
+    {
+     "text": "我会看电视吗",
+     "reading": "wǒ huì kàn diànshì ma",
+     "right": false,
+     "tag": "zh-hui-for-keyi",
+     "ru": "会 — «умею». Чтобы попросить разрешения, нужно 可以: 我可以看电视吗.",
+     "en": "会 is about a skill. To ask permission use 可以: 我可以看电视吗."
+    },
+    {
+     "text": "我可以看电视吗",
+     "reading": "wǒ kěyǐ kàn diànshì ma",
+     "right": true,
+     "tag": null,
+     "ru": "Разрешения просят с 可以, и стоит оно после 我, перед глаголом: 我可以看电视吗 — «можно я посмотрю телевизор?».",
+     "en": "Ask permission with 可以, after 我 and before the verb: 我可以看电视吗 means may I watch TV."
+    },
+    {
+     "text": "可以我看电视吗",
+     "reading": "kěyǐ wǒ kàn diànshì ma",
+     "right": false,
+     "tag": "zh-keyi-first",
+     "ru": "«Можно я…» по-китайски начинают с «я»: сначала 我, потом 可以.",
+     "en": "The person comes first, then 可以: 我可以看电视吗."
+    },
+    {
+     "text": "我可以电视看吗",
+     "reading": "wǒ kěyǐ diànshì kàn ma",
+     "right": false,
+     "tag": "zh-object-before-verb",
+     "ru": "После 可以 идёт глагол, а предмет стоит за ним: 可以看电视.",
+     "en": "The verb comes after 可以, and the thing follows the verb: 可以看电视."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-hui-neng-keyi",
+   "sentence": "我___，你可以教我吗？",
+   "reading": "Wǒ ___, nǐ kěyǐ jiāo wǒ ma?",
+   "options": [
+    {
+     "text": "没会做中国菜",
+     "reading": "méi huì zuò Zhōngguó cài",
+     "right": false,
+     "tag": "zh-mei-for-bu",
+     "ru": "«Не умею» — 不会. С 会 здесь ставят 不, а не 没.",
+     "en": "To say you lack the skill, use 不会. Here 会 takes 不, not 没."
+    },
+    {
+     "text": "不会中国菜做",
+     "reading": "bú huì Zhōngguó cài zuò",
+     "right": false,
+     "tag": "zh-object-before-verb",
+     "ru": "不会 верно, но 中国菜 стоит после глагола 做: 不会做中国菜.",
+     "en": "不会 is right, but 中国菜 goes after the verb 做: 不会做中国菜."
+    },
+    {
+     "text": "不能做中国菜",
+     "reading": "bù néng zuò Zhōngguó cài",
+     "right": false,
+     "tag": "zh-neng-for-hui",
+     "ru": "不能 — «не могу», мешают условия. А здесь просят научить, значит «не умею»: 不会做中国菜.",
+     "en": "不能 means that circumstances do not allow it. Here I ask to be taught, so I lack the skill: 不会做中国菜."
+    },
+    {
+     "text": "不会做中国菜",
+     "reading": "bú huì zuò Zhōngguó cài",
+     "right": true,
+     "tag": null,
+     "ru": "会 — «умею, потому что научился». Я ещё не учился и прошу научить, поэтому 不会: 我不会做中国菜 — «я не умею готовить китайскую еду».",
+     "en": "会 is for a skill one has learned. I have not learned it and ask to be taught, so 不会: 我不会做中国菜 means I can't cook Chinese food."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-hui-neng-keyi",
+   "sentence": "对不起，昨天我们在北京，___。",
+   "reading": "Duìbuqǐ, zuótiān wǒmen zài Běijīng, ___.",
+   "options": [
+    {
+     "text": "不能去在你家",
+     "reading": "bù néng qù zài nǐ jiā",
+     "right": false,
+     "tag": "zh-zai-after-qu",
+     "ru": "不能 верно, но после 去 место идёт сразу, без 在: 不能去你家.",
+     "en": "不能 is right, but the place follows 去 directly, with no 在: 不能去你家."
+    },
+    {
+     "text": "不会去你家",
+     "reading": "bú huì qù nǐ jiā",
+     "right": false,
+     "tag": "zh-hui-for-neng",
+     "ru": "会 — об умении. Здесь помешали обстоятельства, нужно 能: 不能去你家.",
+     "en": "会 is about a skill. Here circumstances stopped us, so use 能: 不能去你家."
+    },
+    {
+     "text": "不能去你家",
+     "reading": "bù néng qù nǐ jiā",
+     "right": true,
+     "tag": null,
+     "ru": "Помешали обстоятельства: мы были в другом городе. Это 不能: 不能去你家 — «не могли прийти к тебе».",
+     "en": "Circumstances stopped us: we were in another city. That is 不能: 不能去你家 means we couldn't go to your place."
+    },
+    {
+     "text": "不是能去你家",
+     "reading": "bú shì néng qù nǐ jiā",
+     "right": false,
+     "tag": "zh-bushi-for-bu",
+     "ru": "Перед 能 хватает одного 不, 是 здесь лишнее: 不能去你家.",
+     "en": "Before 能 just 不 is enough, 是 is not needed: 不能去你家."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-time-before-verb",
+   "sentence": "A: 你明天在家吗？ B: 不在，我___。",
+   "reading": "A: Nǐ míngtiān zài jiā ma? B: Bú zài, wǒ ___.",
+   "options": [
+    {
+     "text": "明天去上海",
+     "reading": "míngtiān qù Shànghǎi",
+     "right": true,
+     "tag": null,
+     "ru": "Время стоит перед глаголом: 我明天去上海 — «я завтра еду в Шанхай».",
+     "en": "The time goes before the verb: 我明天去上海 means I am going to Shanghai tomorrow."
+    },
+    {
+     "text": "去上海明天",
+     "reading": "qù Shànghǎi míngtiān",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "«Завтра» не ставят в конец. Его место перед глаголом 去: 明天去上海.",
+     "en": "The time does not go at the end. Its place is before the verb 去: 明天去上海."
+    },
+    {
+     "text": "去明天上海",
+     "reading": "qù míngtiān Shànghǎi",
+     "right": false,
+     "tag": "zh-time-after-verb",
+     "ru": "Между 去 и местом время не ставят. Сначала 明天, потом 去: 明天去上海.",
+     "en": "The time does not stand between 去 and the place. First 明天, then 去: 明天去上海."
+    },
+    {
+     "text": "明天去在上海",
+     "reading": "míngtiān qù zài Shànghǎi",
+     "right": false,
+     "tag": "zh-zai-after-qu",
+     "ru": "明天 на месте, но после 去 место идёт сразу, без 在: 明天去上海.",
+     "en": "明天 is in its place, but the place follows 去 directly, with no 在: 明天去上海."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-time-before-verb",
+   "sentence": "安娜在医院，她___。",
+   "reading": "Ānnà zài yīyuàn, tā ___.",
+   "options": [
+    {
+     "text": "明天去不学校",
+     "reading": "míngtiān qù bù xuéxiào",
+     "right": false,
+     "tag": "zh-bu-after-verb",
+     "ru": "不 ставят перед 去, а не после него: 明天不去学校.",
+     "en": "不 goes before 去, not after it: 明天不去学校."
+    },
+    {
+     "text": "明天不去学校",
+     "reading": "míngtiān bú qù xuéxiào",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала время, потом 不 и глагол: 她明天不去学校 — «она завтра не идёт в школу».",
+     "en": "First the time, then 不 and the verb: 她明天不去学校 means she is not going to school tomorrow."
+    },
+    {
+     "text": "不去学校明天",
+     "reading": "bú qù xuéxiào míngtiān",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "明天 не ставят в конец. Время идёт перед 不去: 明天不去学校.",
+     "en": "明天 does not go at the end. The time comes before 不去: 明天不去学校."
+    },
+    {
+     "text": "不明天去学校",
+     "reading": "bù míngtiān qù xuéxiào",
+     "right": false,
+     "tag": "zh-bu-before-time",
+     "ru": "不 стоит перед глаголом, а не перед 明天: 明天不去学校.",
+     "en": "不 stands before the verb, not before 明天: 明天不去学校."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-time-before-verb",
+   "sentence": "我很累，我们___？",
+   "reading": "Wǒ hěn lèi, wǒmen ___?",
+   "options": [
+    {
+     "text": "能回什么时候家",
+     "reading": "néng huí shénme shíhou jiā",
+     "right": false,
+     "tag": "zh-time-after-verb",
+     "ru": "Между 回 и 家 время не ставят. 什么时候 идёт перед 能回家.",
+     "en": "The time does not stand between 回 and 家. 什么时候 comes before 能回家."
+    },
+    {
+     "text": "能回家什么时候",
+     "reading": "néng huí jiā shénme shíhou",
+     "right": false,
+     "tag": "zh-when-last",
+     "ru": "什么时候 не ставят в конец. Оно идёт перед 能回家: 什么时候能回家.",
+     "en": "什么时候 does not go at the end. It comes before 能回家: 什么时候能回家."
+    },
+    {
+     "text": "什么时候能回家",
+     "reading": "shénme shíhou néng huí jiā",
+     "right": true,
+     "tag": null,
+     "ru": "Вопрос «когда» стоит там же, где время, перед глаголом: 我们什么时候能回家 — «когда мы сможем пойти домой?».",
+     "en": "The question word for when stands where the time stands, before the verb: 我们什么时候能回家 asks when we can go home."
+    },
+    {
+     "text": "什么时候能回家吗",
+     "reading": "shénme shíhou néng huí jiā ma",
+     "right": false,
+     "tag": "zh-ma-with-q-word",
+     "ru": "什么时候 уже делает фразу вопросом, 吗 лишнее: 什么时候能回家.",
+     "en": "什么时候 already makes this a question, so 吗 is not needed: 什么时候能回家."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "sentence": "A: 你去学校___？ B: 今天没有课，我回家。",
+   "reading": "A: Nǐ qù xuéxiào ___? B: Jīntiān méiyǒu kè, wǒ huí jiā.",
+   "options": [
+    {
+     "text": "或者回家",
+     "reading": "huòzhě huí jiā",
+     "right": false,
+     "tag": "zh-huozhe-in-choice",
+     "ru": "Просят выбрать одно из двух. Для такого вопроса нужно 还是, а 或者 ставят в утверждении.",
+     "en": "The question asks to choose one of two. That takes 还是, while 或者 is for statements."
+    },
+    {
+     "text": "还是去家",
+     "reading": "háishi qù jiā",
+     "right": false,
+     "tag": "zh-qu-jia",
+     "ru": "还是 верно, но «идти домой» — 回家, а не 去家: 还是回家.",
+     "en": "还是 is right, but to go home is 回家, not 去家: 还是回家."
+    },
+    {
+     "text": "还是回家吗",
+     "reading": "háishi huí jiā ma",
+     "right": false,
+     "tag": "zh-ma-with-haishi",
+     "ru": "还是 уже делает фразу вопросом, 吗 после него не ставят: 还是回家.",
+     "en": "还是 already makes this a question, so 吗 is not added: 还是回家."
+    },
+    {
+     "text": "还是回家",
+     "reading": "háishi huí jiā",
+     "right": true,
+     "tag": null,
+     "ru": "В вопросе, где просят выбрать, «или» — 还是, без 吗: 你去学校还是回家？ — «ты в школу или домой?».",
+     "en": "In a question that asks to choose, or is 还是, with no 吗: 你去学校还是回家？ asks if you are going to school or home."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "sentence": "A: 今天我们吃面条吧！ B: 我不喜欢面条，我___。",
+   "reading": "A: Jīntiān wǒmen chī miàntiáo ba! B: Wǒ bù xǐhuan miàntiáo, wǒ ___.",
+   "options": [
+    {
+     "text": "晚上想吃鱼或者肉",
+     "reading": "wǎnshang xiǎng chī yú huòzhě ròu",
+     "right": true,
+     "tag": null,
+     "ru": "Это утверждение: подойдёт и рыба, и мясо. Здесь «или» — 或者: 想吃鱼或者肉.",
+     "en": "This is a statement: either fish or meat will do. Here or is 或者: 想吃鱼或者肉."
+    },
+    {
+     "text": "晚上想鱼或者肉",
+     "reading": "wǎnshang xiǎng yú huòzhě ròu",
+     "right": false,
+     "tag": "zh-xiang-noun",
+     "ru": "或者 верно, но после 想 нужен глагол: 想吃鱼或者肉.",
+     "en": "或者 is right, but 想 needs a verb after it: 想吃鱼或者肉."
+    },
+    {
+     "text": "想吃鱼或者肉晚上",
+     "reading": "xiǎng chī yú huòzhě ròu wǎnshang",
+     "right": false,
+     "tag": "zh-time-last",
+     "ru": "或者 верно, но время не ставят в конец: 晚上想吃鱼或者肉.",
+     "en": "或者 is right, but the time does not go at the end: 晚上想吃鱼或者肉."
+    },
+    {
+     "text": "晚上想吃鱼还是肉",
+     "reading": "wǎnshang xiǎng chī yú háishi ròu",
+     "right": false,
+     "tag": "zh-haishi-in-statement",
+     "ru": "还是 — для вопроса с выбором. В утверждении «или» — 或者: 鱼或者肉.",
+     "en": "还是 is for a question that asks to choose. In a statement or is 或者: 鱼或者肉."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-haishi-huozhe",
+   "sentence": "A: 今天是星期六___？ B: 今天是星期六。",
+   "reading": "A: Jīntiān shì xīngqīliù ___? B: Jīntiān shì xīngqīliù.",
+   "options": [
+    {
+     "text": "还是星期天吗",
+     "reading": "háishi xīngqītiān ma",
+     "right": false,
+     "tag": "zh-ma-with-haishi",
+     "ru": "В вопросе с 还是 частица 吗 лишняя: 星期六还是星期天？",
+     "en": "A question with 还是 takes no 吗: 星期六还是星期天？"
+    },
+    {
+     "text": "还是星期天",
+     "reading": "háishi xīngqītiān",
+     "right": true,
+     "tag": null,
+     "ru": "Верно только одно из двух, и просят выбрать. Тогда «или» — 还是, без 吗: 今天是星期六还是星期天？ — «сегодня суббота или воскресенье?».",
+     "en": "Only one of the two is true, and the question asks which. Then or is 还是, with no 吗: 今天是星期六还是星期天？ asks if today is Saturday or Sunday."
+    },
+    {
+     "text": "或者星期天",
+     "reading": "huòzhě xīngqītiān",
+     "right": false,
+     "tag": "zh-huozhe-in-choice",
+     "ru": "或者 — для утверждения. В вопросе, где надо выбрать, нужно 还是: 星期六还是星期天？",
+     "en": "或者 is for statements. A question that asks to choose needs 还是: 星期六还是星期天？"
+    },
+    {
+     "text": "还是星期七",
+     "reading": "háishi xīngqīqī",
+     "right": false,
+     "tag": "zh-xingqi-qi",
+     "ru": "还是 верно, но воскресенье — это 星期天, а не «седьмой день»: 还是星期天.",
+     "en": "还是 is right, but Sunday is 星期天, not 星期七: 还是星期天."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-guo",
+   "sentence": "我儿子很想坐飞机，他___飞机。",
+   "reading": "Wǒ érzi hěn xiǎng zuò fēijī, tā ___ fēijī.",
+   "options": [
+    {
+     "text": "不坐过",
+     "reading": "bú zuòguo",
+     "right": false,
+     "tag": "zh-bu-with-guo",
+     "ru": "С 过 бывает только 没, а не 不: 没坐过.",
+     "en": "过 is made negative only with 没, not 不: 没坐过."
+    },
+    {
+     "text": "没坐了",
+     "reading": "méi zuòle",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "«Ни разу не» требует 过, а не 了: 没坐过飞机.",
+     "en": "To say never, use 过, not 了: 没坐过飞机."
+    },
+    {
+     "text": "没坐过",
+     "reading": "méi zuòguo",
+     "right": true,
+     "tag": null,
+     "ru": "«Ни разу не» — это 没 + глагол + 过: 他没坐过飞机 — «он ни разу не летал на самолёте».",
+     "en": "Never having done something is 没 + verb + 过: 他没坐过飞机 means he has never been on a plane."
+    },
+    {
+     "text": "不坐了",
+     "reading": "bú zuòle",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "Обе части не те: нужно 没 перед глаголом и 过 после него: 没坐过飞机.",
+     "en": "Both parts are wrong: 没 goes before the verb and 过 after it: 没坐过飞机."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-guo",
+   "sentence": "马克很喜欢中国，他___三次。",
+   "reading": "Mǎkè hěn xǐhuan Zhōngguó, tā ___ sān cì.",
+   "options": [
+    {
+     "text": "是北京",
+     "reading": "shì Běijīng",
+     "right": false,
+     "tag": "zh-shi-for-zai",
+     "ru": "Русское «был» здесь не 是. О поездках говорят 去过: 去过北京三次.",
+     "en": "是 does not say that someone has been to a place. Trips are told with 去过: 去过北京三次."
+    },
+    {
+     "text": "去过在北京",
+     "reading": "qùguo zài Běijīng",
+     "right": false,
+     "tag": "zh-zai-after-qu",
+     "ru": "После 去过 место идёт сразу, без 在: 去过北京.",
+     "en": "The place follows 去过 directly, with no 在: 去过北京."
+    },
+    {
+     "text": "在北京",
+     "reading": "zài Běijīng",
+     "right": false,
+     "tag": "zh-zai-for-been",
+     "ru": "在 говорит, где человек находится. «Был три раза» — это 去过: 去过北京三次.",
+     "en": "在 says where someone is. To have been there three times is 去过: 去过北京三次."
+    },
+    {
+     "text": "去过北京",
+     "reading": "qùguo Běijīng",
+     "right": true,
+     "tag": null,
+     "ru": "«Был» где-то столько-то раз — 去 + 过 + место: 他去过北京三次 — «он был в Пекине три раза».",
+     "en": "Having been somewhere so many times is 去 + 过 + place: 他去过北京三次 means he has been to Beijing three times."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-guo",
+   "sentence": "A: 这本书怎么样？ B: 对不起，我___这本书。",
+   "reading": "A: Zhè běn shū zěnmeyàng? B: Duìbuqǐ, wǒ ___ zhè běn shū.",
+   "options": [
+    {
+     "text": "没看过",
+     "reading": "méi kànguo",
+     "right": true,
+     "tag": null,
+     "ru": "Такого опыта не было: 没 + глагол + 过. 我没看过这本书 — «я не читал эту книгу».",
+     "en": "There has been no such experience: 没 + verb + 过. 我没看过这本书 means I have never read this book."
+    },
+    {
+     "text": "不看了",
+     "reading": "bú kànle",
+     "right": false,
+     "tag": "zh-bu-with-le",
+     "ru": "Чтобы сказать «не читал», нужны 没 и 过: 没看过这本书.",
+     "en": "To say that you have not read it, you need 没 and 过: 没看过这本书."
+    },
+    {
+     "text": "不看过",
+     "reading": "bú kànguo",
+     "right": false,
+     "tag": "zh-bu-with-guo",
+     "ru": "Перед глаголом с 过 ставят 没, а не 不: 没看过.",
+     "en": "Before a verb with 过 use 没, not 不: 没看过."
+    },
+    {
+     "text": "没看了",
+     "reading": "méi kànle",
+     "right": false,
+     "tag": "zh-le-after-mei",
+     "ru": "没 верно, но об опыте говорит 过, а не 了: 没看过这本书.",
+     "en": "没 is right, but experience is shown by 过, not 了: 没看过这本书."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-bi",
+   "sentence": "我弟弟十五岁，但是他___。",
+   "reading": "Wǒ dìdi shíwǔ suì, dànshì tā ___.",
+   "options": [
+    {
+     "text": "比我很高",
+     "reading": "bǐ wǒ hěn gāo",
+     "right": false,
+     "tag": "zh-hen-with-bi",
+     "ru": "В сравнении с 比 перед признаком 很 не ставят: 比我高.",
+     "en": "In a comparison with 比 there is no 很 before the quality: 比我高."
+    },
+    {
+     "text": "高比我",
+     "reading": "gāo bǐ wǒ",
+     "right": false,
+     "tag": "zh-bi-last",
+     "ru": "«Чем я» по-китайски идёт раньше признака: 比我高.",
+     "en": "比 and the person come before the quality, not after it: 比我高."
+    },
+    {
+     "text": "高我",
+     "reading": "gāo wǒ",
+     "right": false,
+     "tag": "zh-bi-omitted",
+     "ru": "Пропущено 比, без него «выше меня» не получится: 比我高.",
+     "en": "比 is missing. Taller than me is 比我高."
+    },
+    {
+     "text": "比我高",
+     "reading": "bǐ wǒ gāo",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала 比 и с кем сравниваем, потом признак: 他比我高 — «он выше меня».",
+     "en": "First 比 and the one you compare with, then the quality: 他比我高 means he is taller than me."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-bi",
+   "sentence": "A: 你坐飞机去北京吗？ B: 对，飞机___。",
+   "reading": "A: Nǐ zuò fēijī qù Běijīng ma? B: Duì, fēijī ___.",
+   "options": [
+    {
+     "text": "比火车多快",
+     "reading": "bǐ huǒchē duō kuài",
+     "right": false,
+     "tag": "zh-duo-with-bi",
+     "ru": "«Более» отдельно не переводят, 多 здесь лишнее: 比火车快 уже значит «быстрее поезда».",
+     "en": "No word for more is needed, so 多 is wrong here: 比火车快 already means faster than trains."
+    },
+    {
+     "text": "快比火车",
+     "reading": "kuài bǐ huǒchē",
+     "right": false,
+     "tag": "zh-bi-last",
+     "ru": "快 стоит в самом конце, после 比火车: 比火车快.",
+     "en": "快 stands at the very end, after 比火车: 比火车快."
+    },
+    {
+     "text": "比火车快",
+     "reading": "bǐ huǒchē kuài",
+     "right": true,
+     "tag": null,
+     "ru": "Порядок такой: A + 比 + B + признак, без 很 и без «более»: 飞机比火车快 — «самолёт быстрее поезда».",
+     "en": "The order is A + 比 + B + quality, with no 很 and no word for more: 飞机比火车快 means planes are faster than trains."
+    },
+    {
+     "text": "比火车很快",
+     "reading": "bǐ huǒchē hěn kuài",
+     "right": false,
+     "tag": "zh-hen-with-bi",
+     "ru": "После 比火车 сразу идёт 快, 很 здесь лишнее: 比火车快.",
+     "en": "快 comes right after 比火车, with no 很: 比火车快."
+    }
+   ]
+  },
+  {
+   "theme": "zh-a1-bi",
+   "sentence": "我们买肉吧，鱼___。",
+   "reading": "Wǒmen mǎi ròu ba, yú ___.",
+   "options": [
+    {
+     "text": "贵肉",
+     "reading": "guì ròu",
+     "right": false,
+     "tag": "zh-bi-omitted",
+     "ru": "Без 比 сравнения нет: «дороже мяса» — 比肉贵.",
+     "en": "Without 比 there is no comparison: dearer than meat is 比肉贵."
+    },
+    {
+     "text": "比肉贵",
+     "reading": "bǐ ròu guì",
+     "right": true,
+     "tag": null,
+     "ru": "Сначала 比 и с чем сравниваем, потом признак: 鱼比肉贵 — «рыба дороже мяса».",
+     "en": "First 比 and what you compare with, then the quality: 鱼比肉贵 means fish is dearer than meat."
+    },
+    {
+     "text": "比肉多贵",
+     "reading": "bǐ ròu duō guì",
+     "right": false,
+     "tag": "zh-duo-with-bi",
+     "ru": "多 вместо «более» не ставят: «дороже мяса» — просто 比肉贵.",
+     "en": "多 is not used here for more. Dearer than meat is simply 比肉贵."
+    },
+    {
+     "text": "贵比肉",
+     "reading": "guì bǐ ròu",
+     "right": false,
+     "tag": "zh-bi-last",
+     "ru": "贵 идёт после 比肉, а не перед ним: 比肉贵.",
+     "en": "贵 comes after 比肉, not before it: 比肉贵."
+    }
+   ]
+  }
+ ]
+}
