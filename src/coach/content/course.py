@@ -19,7 +19,8 @@ teaches:
   transitively, and then each one another of them already reaches through live prerequisites left out;
 - a tag's true owner is the one theme its writers name, or the one ``owners_later`` names; its effective owner is its
   true owner while that theme is live, else the lowest live theme (level, then order) whose notes name the tag;
-- a live theme's tags are the fixture's tags it has and every tag it effectively owns, each of the family its notes give.
+- a live theme's tags are the fixture's tags it has and every tag it effectively owns, each of the family its notes
+give.
 
 ``python -m coach.content.course THEME_ID`` prints a theme's entry as JSON, for the writers of its exercises;
 ``python -m coach.content.course --order`` prints every theme in map order (id, level, order, live or not-live, and the
@@ -29,7 +30,7 @@ import argparse
 import json
 import sys
 from collections import defaultdict
-from collections.abc import Collection, Mapping
+from collections.abc import Collection, Iterable, Mapping
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
@@ -97,7 +98,7 @@ def _read(path: Path) -> Any:
 @cache
 def course_themes() -> tuple[CourseTheme, ...]:
     """Every theme of the pack in map order: by level, then order."""
-    return tuple(_theme(entry) for entry in _entries())
+    return tuple(read_theme(entry) for entry in _entries())
 
 
 @cache
@@ -151,8 +152,16 @@ def effective_owners(live: Collection[str]) -> dict[str, str]:
     lowest live theme, by level then order, whose notes name it."""
     _check_live(live)
     owners = _true_owners()
+    return owners_while_live(course_themes(), owners, live)
+
+
+def owners_while_live(
+    themes: Iterable[CourseTheme], owners: Mapping[str, str], live: Collection[str]
+) -> dict[str, str]:
+    """Each tag the notes of a live theme of ``themes`` name -> its owner while only ``live`` themes are taught, from
+    its true one in ``owners``. ``themes`` come in map order, so the first live theme naming a tag is the lowest."""
     effective: dict[str, str] = {}
-    for theme in course_themes():  # in map order, so the first live theme naming a tag is the lowest
+    for theme in themes:
         if theme.id in live:
             for tag in theme.owners:
                 effective.setdefault(tag, owners[tag] if owners[tag] in live else theme.id)
@@ -161,7 +170,7 @@ def effective_owners(live: Collection[str]) -> dict[str, str]:
 
 def live_themes(live: Collection[str]) -> tuple[list[ThemeInfo], dict[str, str]]:
     """The live themes in map order, with the families of their tags. A theme takes its level and order from the pack,
-    and its prerequisites as ``_prerequisites`` gives them; one of the 26 its titles, risk and rule card from the
+    and its prerequisites as ``live_prerequisites`` gives them; one of the 26 its titles, risk and rule card from the
     fixture, a new one from the pack; and its tags are its fixture tags and every tag it effectively owns, sorted.
     Raises ``CourseError`` for a live set without every one of the 26 or with a theme the pack does not hold."""
     effective = effective_owners(live)
@@ -171,7 +180,7 @@ def live_themes(live: Collection[str]) -> tuple[list[ThemeInfo], dict[str, str]]
     for tag, owner in effective.items():
         owned[owner].add(tag)
     families = {tag: family for theme in course_themes() for tag, family in theme.families.items()}
-    prerequisites_of = _prerequisites(live)
+    prerequisites_of = live_prerequisites({theme.id: theme.prerequisites for theme in course_themes()}, live)
     infos = []
     for theme in course_themes():
         if theme.id not in live:
@@ -212,10 +221,11 @@ def _check_live(live: Collection[str]) -> None:
         raise CourseError(f"a live set needs every one of the 26 and only themes of the course: {missing} {unknown}")
 
 
-def _prerequisites(live: Collection[str]) -> dict[str, tuple[str, ...]]:
-    """Each live theme's prerequisites, closed over the themes that are not live, without one another of them already
-    reaches through live prerequisites: a stuck learner gets an urgent check on each prerequisite of his theme."""
-    closed = {theme.id: _closed(theme.prerequisites, live) for theme in course_themes() if theme.id in live}
+def live_prerequisites(given: Mapping[str, tuple[str, ...]], live: Collection[str]) -> dict[str, tuple[str, ...]]:
+    """Each live theme's prerequisites, from those every theme of a course is ``given``: closed over the themes that are
+    not live, without one another of them already reaches through live prerequisites: a stuck learner gets an urgent
+    check on each prerequisite of his theme."""
+    closed = {theme_id: _closed(own, given, live) for theme_id, own in given.items() if theme_id in live}
     reached: dict[str, set[str]] = {}
 
     def reach(theme_id: str) -> set[str]:
@@ -232,7 +242,9 @@ def _prerequisites(live: Collection[str]) -> dict[str, tuple[str, ...]]:
     }
 
 
-def _closed(prerequisites: tuple[str, ...], live: Collection[str]) -> tuple[str, ...]:
+def _closed(
+    prerequisites: tuple[str, ...], given: Mapping[str, tuple[str, ...]], live: Collection[str]
+) -> tuple[str, ...]:
     """``prerequisites`` with each that is not live replaced by its own live prerequisites, transitively."""
     found: list[str] = []
     seen: set[str] = set()
@@ -245,11 +257,12 @@ def _closed(prerequisites: tuple[str, ...], live: Collection[str]) -> tuple[str,
         if theme_id in live:
             found.append(theme_id)
         else:
-            waiting[:0] = _by_id()[theme_id].prerequisites
+            waiting[:0] = given[theme_id]
     return tuple(found)
 
 
-def _theme(entry: Mapping[str, Any]) -> CourseTheme:
+def read_theme(entry: Mapping[str, Any]) -> CourseTheme:
+    """A theme of a course from its entry in a course file."""
     notes = entry["notes"]
     mistakes = notes["mistakes"]
     card = None

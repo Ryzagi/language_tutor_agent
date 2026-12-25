@@ -197,7 +197,8 @@ SERIES = stock_series()
 
 
 def numbered_alone(paths: Sequence[Path]) -> list[tuple[str, str, str]]:
-    """The exercises of ``paths`` as (key, theme, sentence), numbered as a pack of these files alone would number them."""
+    """The exercises of ``paths`` as (key, theme, sentence), numbered as a pack of these files alone would number
+    them."""
     counts: Counter[str] = Counter()
     alone = []
     for path in paths:
@@ -258,10 +259,11 @@ def stock_faults(
     coarse, and a theme with one tag of its own then drags a second theme's mistake into every sentence (an article
     into each plural), and one with three has one shape for every exercise (each a reported question, each a passive).
     So, as in the writers' files, two wrong options may be two forms of one tag's mistake, and a tag may be left out
-    (2026-12-10). That the wrong options are different mistakes, each a real one, is for the readers to judge. The series holds as many exercises of each interest as ``interests`` counts ("interests"); at least
-    two kinds, or the one the writers used, and none in more than half the series ("kinds"); the right option at no
-    place in more than half of it ("right-place"). Nothing is written twice: no exercise of the series has the sentence
-    or the full sentence of another exercise of the theme, one numbered before it or one of the series ("repeat")."""
+    (2026-12-10). That the wrong options are different mistakes, each a real one, is for the readers to judge. The
+    series holds as many exercises of each interest as ``interests`` counts ("interests"); at least two kinds, or the
+    one the writers used, and none in more than half the series ("kinds"); the right option at no place in more than
+    half of it ("right-place"). Nothing is written twice: no exercise of the series has the sentence or the full
+    sentence of another exercise of the theme, one numbered before it or one of the series ("repeat")."""
     level = INFO[theme_id].theme.level
     written, starters = before[:PER_THEME], before[PER_THEME:FIRST_STOCK]
     kinds = {e.kind for e in written}
@@ -1274,10 +1276,11 @@ async def test_the_loader_writes_the_demo_pack(pool, content, tmp_path):
     assert done.returncode == 0, done.stderr
     async with pool.connection() as conn:
         loaded = await load_content(conn)
-        live = await (await conn.execute("select key from coach.exercise where status = 'live'")).fetchall()
-        questions = await placement_pool(conn)
+        query = "select key from coach.exercise where status = 'live' and lang = 'en'"  # the packs are loaded with it
+        live = await (await conn.execute(query)).fetchall()
+        questions = await placement_pool(conn, "en")
     assert (loaded.version, loaded.map_version) == (content.version + 1, content.map_version + 1)
-    assert dict(loaded.themes) == INFO
+    assert {theme_id: info for theme_id, info in loaded.themes.items() if info.lang == "en"} == INFO
     assert sorted(row["key"] for row in live) == sorted(e.key for e in EXERCISES)
     assert questions == sorted(PLACEMENT, key=lambda q: q.item.id)
 

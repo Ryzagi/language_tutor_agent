@@ -28,6 +28,7 @@ from coach import devdb
 from coach.ai import openai_client
 from coach.bot.app import Deps, build_dispatcher
 from coach.bot.sender import Sender
+from coach.content import packs
 from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
 from coach.content.model import Content
 from coach.engine.codec import CODEC_VERSION, notebook_to_json
@@ -82,6 +83,15 @@ def no_real_posthog_client(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     monkeypatch.setattr(posthog, "open_client", no_real_client)
     yield
     assert not built, "a test built the real client for PostHog"
+
+
+@pytest.fixture
+def packs_root(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """An empty folder of packs, in place of the bot's own."""
+    root = tmp_path / "packs"
+    root.mkdir()
+    monkeypatch.setattr(packs, "PACKS", root)
+    return root
 
 
 def admin(cluster: devdb.Cluster, statement: str) -> None:
