@@ -16,6 +16,7 @@ _SHELVE = (
     " values (%s, %s, %s, %s, %s, %s, %s, %s)"
 )
 _HELD = "select exists (select 1 from coach.shelved_notebook where learner_id = %s and lang = %s) as held"
+_SHELF = "select lang, body from coach.shelved_notebook where learner_id = %s"
 _TAKE = (
     "delete from coach.shelved_notebook where learner_id = %s and lang = %s"
     " returning body, map_version, declared_level, last_placement_at"
@@ -27,6 +28,12 @@ async def has(tx: LearnerTx, lang: str) -> bool:
     row = await (await tx.conn.execute(_HELD, (tx.learner.id, lang))).fetchone()
     assert row is not None
     return bool(row["held"])
+
+
+async def shelf(tx: LearnerTx) -> dict[str, Notebook]:
+    """The notebooks of the languages he has left, by language, each as he left it. They stay where they are."""
+    rows = await (await tx.conn.execute(_SHELF, (tx.learner.id,))).fetchall()
+    return {row["lang"]: notebook_from_json(row["body"]) for row in rows}
 
 
 async def swap(tx: LearnerTx, lang: str) -> Notebook | None:

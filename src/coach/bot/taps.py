@@ -13,6 +13,7 @@ from collections.abc import Callable
 from aiogram.filters.callback_data import CallbackData
 from aiogram.types import Message
 
+from coach.content.languages import LANGUAGES
 from coach.render.callbacks import (
     Announce,
     Ans,
@@ -97,6 +98,8 @@ _KINDS: dict[type[CallbackData], dict[str, str]] = {  # by the kind field ``k``
         "today": "menu.today",
         "plan": "menu.plan",
         "stats": "menu.stats",
+        **{f"stats-{lang}": "stats.language" for lang in LANGUAGES},
+        "course": "menu.course",
         "words": "menu.words",
         "friends": "menu.friends",
         "profile": "menu.profile",

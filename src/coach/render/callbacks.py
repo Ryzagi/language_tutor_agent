@@ -85,7 +85,7 @@ class Misc(CallbackData, prefix="x"):
 class Menu(CallbackData, prefix="mn"):
     """A button of the menu: ``today``, ``plan``, ``stats``, ``words``, ``friends``, ``profile`` or ``help``; ``cont``
     on the menu of a learner still in onboarding; ``lang`` on both, and ``lang-ru`` or ``lang-en`` on the language
-    screen it opens."""
+    screen it opens; ``course``, the language he learns; ``stats-es`` and the like under the statistics."""
 
     k: str
 

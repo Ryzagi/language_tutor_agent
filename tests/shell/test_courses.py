@@ -9,11 +9,11 @@ from aiogram.methods import EditMessageText, SendMessage
 from coach.content.languages import level_label
 from coach.engine.codec import notebook_from_json
 from coach.engine.levels import Level
-from coach.engine.notebook import Streak, ThemeState, progress_of
+from coach.engine.notebook import Streak, ThemeState, progress_of, with_progress
 from coach.engine.session import new_notebook
 from coach.flow import days
 from coach.render import texts_en, texts_ru
-from coach.render.callbacks import Ans, Plc, Prof
+from coach.render.callbacks import Ans, Menu, Plc, Prof
 from coach.store import placement_runs
 from coach.store.learners import by_id_tx, learner_tx
 from coach.worker.tick import tick
@@ -73,7 +73,7 @@ async def test_the_button_is_there_only_with_another_language_to_change_to(harne
     assert keyboard(calls)[0] == (texts_ru.PROFILE_BUTTON_COURSE, course("menu"))
     assert "Учим: <b>английский</b>" in sent(calls)[-1]
     assert layout(await tap(harness, course("menu"))) == [
-        [("✅ English", course("en"))],
+        [("✅ English · B1", course("en"))],
         [("中文", course("zh"))],
         [(texts_ru.PROFILE_BUTTON_BACK, Prof(k="menu", v="1").pack())],
     ]
@@ -311,3 +311,74 @@ async def test_the_tests_result_withdraws_a_question_of_the_course_from_zero(har
     assert (await tick(harness.pool, harness.contents, who.next_boundary_at)).questions == 1
     await answer_test(harness, True)
     assert [r["last_error"] for r in await fetch(harness.pool, "select last_error from coach.outbox")] == ["dropped"]
+
+
+def stats_of(lang):
+    return Menu(k=f"stats-{lang}").pack()
+
+
+async def test_the_statistics_are_of_one_language_and_a_button_shows_anothers(harness):
+    await english(harness)
+    await finish_set(harness)
+    answered = (await notebook(harness.pool)).today.answered
+    await tap(harness, course("zh-A1"))
+    await answer_one(harness)
+    before = await notebook(harness.pool)
+    calls = await harness.say(UID, "/stats")
+    text = sent(calls)[-1]
+    assert text.startswith(texts_ru.STATS_TITLE_OF.format(language="китайский"))
+    assert texts_ru.STATS_TODAY.format(answers=1, right=0) in text and "HSK 2" in text
+    streak = texts_ru.DAY_CARD_STREAK.format(days=1) + texts_ru.STATS_STREAK_SHARED
+    assert streak in text
+    assert layout(calls) == [[("English", stats_of("en")), ("✅ 中文", stats_of("zh"))]]
+    calls = await tap(harness, stats_of("en"))
+    text = sent(calls)[-1]
+    assert not any(isinstance(m, SendMessage) for m in calls)  # in the same message
+    assert text.startswith(texts_ru.STATS_TITLE_OF.format(language="английский")) and "B1" in text
+    assert texts_ru.STATS_TODAY.format(answers=answered, right=answered) in text and streak in text
+    assert layout(calls) == [
+        [("✅ English", stats_of("en")), ("中文", stats_of("zh"))],
+        [(texts_ru.STATS_BUTTON_LEARN.format(language="английский"), course("en"))],
+    ]
+    assert (await learner(harness.pool))["lang"] == "zh" and await notebook(harness.pool) == before  # only a look
+    await tap(harness, course("en"))
+    assert (await learner(harness.pool))["lang"] == "en"
+
+
+async def test_with_one_language_begun_the_statistics_have_no_buttons(harness):
+    await english(harness)
+    (message,) = [m for m in await harness.say(UID, "/stats") if isinstance(m, SendMessage)]
+    assert message.text.startswith(texts_ru.STATS_TITLE) and message.reply_markup is None
+    for lang in ("zh", "fr", "", "x"):
+        assert toast(await tap(harness, stats_of(lang))) == texts_ru.TOAST_OLD_BUTTON
+
+
+async def test_the_menu_names_the_language_and_opens_the_choice_with_levels_and_reviews(harness):
+    whole = await load_courses(harness.pool, T0, "zh")
+    nb = new_notebook(Level.B1, whole.of("en").tmap)
+    theme_id = next(iter(nb.progress))
+    passed = replace(nb.progress[theme_id], state=ThemeState.PASSED_REPEATING, passed_on=1, review_due=3)
+    await make_learner(harness.pool, whole.of("en"), nb=with_progress(nb, passed))
+    calls = await harness.say(UID, "/menu")
+    assert layout(calls)[1] == [(texts_ru.MENU_BUTTON_COURSE.format(language="English"), Menu(k="course").pack())]
+    await tap(harness, course("zh-A0"))
+    harness.clock.advance(timedelta(days=4))
+    calls = await tap(harness, Menu(k="course").pack())
+    english_now = texts_ru.COURSE_BUTTON_DUE.format(language="English", level="B1", n=1)
+    assert [row[0] for row in layout(calls)[:2]] == [(english_now, course("en")), ("✅ 中文 · HSK 1", course("zh"))]
+
+
+async def test_the_menu_has_no_language_to_learn_when_there_is_one(harness):
+    await make_learner(harness.pool, harness.content)
+    calls = await harness.say(UID, "/menu")
+    assert Menu(k="course").pack() not in [data for _, data in keyboard(calls)]
+
+
+async def test_a_language_without_a_course_now_is_left_out_of_the_statistics(harness):
+    await english(harness)
+    await tap(harness, course("zh-A0"))
+    await tap(harness, course("en"))
+    await load_courses(harness.pool, T0, "es")
+    (message,) = [m for m in await harness.say(UID, "/stats") if isinstance(m, SendMessage)]
+    assert message.text.startswith(texts_ru.STATS_TITLE) and message.reply_markup is None
+    assert toast(await tap(harness, stats_of("zh"))) == texts_ru.TOAST_OLD_BUTTON

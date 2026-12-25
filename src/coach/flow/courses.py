@@ -9,8 +9,9 @@ begins in a course from zero, which its result replaces while he has answered no
 from datetime import datetime
 
 from coach.content.languages import level_label
-from coach.engine.courses import resume_course, start_course
+from coach.engine.courses import resume_course, reviews_due, start_course
 from coach.engine.levels import Level
+from coach.engine.notebook import Notebook
 from coach.engine.session import day_completed
 from coach.flow import daily
 from coach.flow import placement as placement_flow
@@ -31,11 +32,30 @@ def several(tx: LearnerTx) -> bool:
     return any(code != tx.learner.lang for code in _taught(tx.content))
 
 
+async def learned(tx: LearnerTx) -> dict[str, Notebook]:
+    """The languages he has begun, in the language screen's order, each with its notebook as it stands today: the one
+    in use, and the others as they would be on his return. Only to look at: nothing is taken off the shelf. A language
+    without a course now is left out."""
+    current = tx.nb
+    assert current is not None, "only a learner past onboarding has a course"
+    held = await courses.shelf(tx)
+    return {
+        code: current if code == tx.learner.lang else resume_course(held[code], tx.content.of(code).tmap, current)
+        for code in _taught(tx.content)
+        if code in held or (code == tx.learner.lang and not tx.course_away)
+    }
+
+
+def name(tx: LearnerTx, lang: str) -> str:
+    """``lang`` as its button names it: in itself."""
+    return _language_labels(_texts(tx.learner), _taught(tx.content))[lang]
+
+
 async def choose(tx: LearnerTx, now: datetime, value: str, message_id: int | None) -> list[Out]:
     """A tap on the profile's button of his language, on a language, or on the way to begin a new one."""
     t = _texts(tx.learner)
     if value == _MENU:
-        return [_in_place(_languages_screen(tx), message_id)]
+        return [_in_place(await _languages_screen(tx), message_id)]
     lang, _, way = value.partition("-")
     if lang == tx.learner.lang and not way:
         return [Toast(t.TOAST_COURSE_SAME.format(language=texts.language(lang, t)))]
@@ -96,11 +116,17 @@ def _levels(tx: LearnerTx, lang: str) -> tuple[Level, ...]:
     return (Level.A0, *_declarable(tx.content.of(lang)))
 
 
-def _languages_screen(tx: LearnerTx) -> Screen:
-    """The languages with a course, one to a row, his own marked."""
-    t, taught = _texts(tx.learner), _taught(tx.content)
-    labels = _language_labels(t, taught)
-    rows = [(_button(_picked(labels[code], code == tx.learner.lang, t), code),) for code in taught]
+async def _languages_screen(tx: LearnerTx) -> Screen:
+    """The languages with a course, one to a row, the one he learns now marked; each he has begun with his level there
+    and the reviews that wait."""
+    t, begun = _texts(tx.learner), await learned(tx)
+    rows = []
+    for code in _taught(tx.content):
+        label = name(tx, code)
+        if code in begun:
+            level, due = level_label(code, begun[code].level), reviews_due(begun[code])
+            label = (t.COURSE_BUTTON_DUE if due else t.COURSE_BUTTON).format(language=label, level=level, n=due)
+        rows.append((_button(_picked(label, code == tx.learner.lang, t), code),))
     return Screen(t.PROFILE_COURSE, (*rows, _back(tx)))
 
 

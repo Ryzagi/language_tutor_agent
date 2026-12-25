@@ -297,6 +297,9 @@ PLAN_THEMES = "<b>Я это знаю</b>\nВыбери тему. Проверк�
 BUTTON_PLAN_THEMES_BACK = "‹ Назад"
 BUTTON_PLAN_THEMES_MORE = "Ещё ›"
 STATS_TITLE = "📊 <b>Статистика</b>"
+STATS_TITLE_OF = "📊 <b>Статистика: {language}</b>"  # when he has begun several languages
+STATS_STREAK_SHARED = " (одна на все языки)"  # after the streak, then too
+STATS_BUTTON_LEARN = "▶️ Учить {language}"
 STATS_TODAY = "Сегодня: ответов <b>{answers}</b>, верных <b>{right}</b>"
 STATS_TOTAL = "Всего: ответов <b>{answers}</b>, верных <b>{right}</b> ({share}%)"
 STATS_NO_ANSWERS = "Ответов пока нет. Цифры появятся после первого вопроса."
@@ -360,6 +363,8 @@ PROFILE_COURSE = (
     "🌐 <b>Какой язык учим?</b>\nУ каждого языка свой уровень и свой прогресс: он сохранится, если перейти на другой. "
     "Серия дней общая."
 )
+COURSE_BUTTON = "{language} · {level}"  # a language he has begun
+COURSE_BUTTON_DUE = "{language} · {level} · повторить: {n}"
 TOAST_COURSE_SAME = "Сейчас и так учим {language}."
 COURSE_NEW = (
     "🌐 <b>Теперь учим {language}.</b> Уровень: <b>{level}</b>.\nКурс {was} сохранён, вернуться можно в профиле."
@@ -583,6 +588,7 @@ MENU_ONBOARDING = "📋 <b>Меню</b>\nСначала закончим нас�
 MENU_BUTTON_TODAY = "📝 Вопрос на сегодня"
 MENU_BUTTON_PLAN = "🗺️ План тем"
 MENU_BUTTON_STATS = "📊 Статистика"
+MENU_BUTTON_COURSE = "📚 Учим: {language}"
 MENU_BUTTON_PROFILE = "👤 Профиль"
 MENU_BUTTON_FRIENDS = "🤝 Друзья"
 MENU_BUTTON_HELP = "ℹ️ Помощь"

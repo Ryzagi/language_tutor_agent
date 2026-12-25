@@ -43,6 +43,14 @@ def resume_course(nb: Notebook, tmap: ThemeMap, current: Notebook, rules: Rules 
     return _shared(start_setting_today(nb, tmap, rules), current)
 
 
+def reviews_due(nb: Notebook) -> int:
+    """How many themes wait for their review on the day ``nb`` stands at."""
+    return sum(
+        p.state is ThemeState.PASSED_REPEATING and p.review_due is not None and p.review_due <= nb.day
+        for p in nb.progress.values()
+    )
+
+
 def untouched(nb: Notebook) -> bool:
     """Nothing in ``nb`` was ever answered: it is as its level alone made it."""
     return nb.today.answered == 0 and not any(

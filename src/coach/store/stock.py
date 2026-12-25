@@ -60,10 +60,11 @@ _ANSWER = (
     " counter_after = %s where learner_id = %s and serial = %s and answered_at is null and not expired returning serial"
 )
 _COUNTS = (
-    "select count(*) filter (where learner_day = %s) as today,"
-    " count(*) filter (where learner_day = %s and outcome = 'right') as today_right,"
-    " count(*) as total, count(*) filter (where outcome = 'right') as total_right"
-    " from coach.sent where learner_id = %s and answered_at is not null"
+    "select count(*) filter (where s.learner_day = %(day)s) as today,"
+    " count(*) filter (where s.learner_day = %(day)s and s.outcome = 'right') as today_right,"
+    " count(*) as total, count(*) filter (where s.outcome = 'right') as total_right"
+    " from coach.sent s join coach.exercise e on e.id = s.exercise_id"
+    " where s.learner_id = %(learner)s and s.answered_at is not null and e.lang = %(lang)s"
 )
 _OPEN = "answered_at is null and not expired"
 _EXPIRE_BEFORE = f"update coach.sent set expired = true where learner_id = %s and learner_day < %s and {_OPEN}"
@@ -164,10 +165,12 @@ class AnswerCounts:
     total_right: int
 
 
-async def answer_counts(tx: LearnerTx, learner_day: int) -> AnswerCounts:
-    """His answers so far, with those to the questions of ``learner_day`` counted apart. "I don't know" is an answer
+async def answer_counts(tx: LearnerTx, learner_day: int, lang: str) -> AnswerCounts:
+    """His answers in the course of ``lang`` so far, with those to the questions of ``learner_day`` counted apart. "I don't know" is an answer
     that is not right; a placement test's answers are not exercises and are not counted."""
-    row = await (await tx.conn.execute(_COUNTS, (learner_day, learner_day, tx.learner.id))).fetchone()
+    row = await (
+        await tx.conn.execute(_COUNTS, {"day": learner_day, "learner": tx.learner.id, "lang": lang})
+    ).fetchone()
     assert row is not None, "an aggregate always gives one row"
     return AnswerCounts(row["today"], row["today_right"], row["total"], row["total_right"])
 

@@ -23,6 +23,7 @@ from coach.flow import (
     ask,
     away,
     controls,
+    courses,
     daily,
     friends,
     onboarding,
@@ -338,6 +339,11 @@ def build_router(deps: "Deps") -> Router:
                 return await _onboarded(tx, now, screens.plan)
             if key == "stats":
                 return await _onboarded(tx, now, screens.stats)
+            if key.startswith(f"{screens.STATS}-"):
+                lang = key.removeprefix(f"{screens.STATS}-")
+                return await _onboarded(tx, now, lambda tx: screens.stats(tx, lang, message_id))
+            if key == screens.COURSE:
+                return await _onboarded(tx, now, lambda tx: profile.choose(tx, now, courses.KEY, "menu"))
             if key == "words":  # in the menu's own message, as the language is
                 return await _onboarded(tx, now, lambda tx: words.show(tx, message_id))
             if key == "profile":

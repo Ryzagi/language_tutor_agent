@@ -299,6 +299,9 @@ PLAN_THEMES = (
 BUTTON_PLAN_THEMES_BACK = "‹ Back"
 BUTTON_PLAN_THEMES_MORE = "More ›"
 STATS_TITLE = "📊 <b>Statistics</b>"
+STATS_TITLE_OF = "📊 <b>Statistics: {language}</b>"  # when he has begun several languages
+STATS_STREAK_SHARED = " (one for all languages)"  # after the streak, then too
+STATS_BUTTON_LEARN = "▶️ Learn {language}"
 STATS_TODAY = "Today: <b>{answers}</b> answered, <b>{right}</b> right"
 STATS_TOTAL = "In total: <b>{answers}</b> answered, <b>{right}</b> right ({share}%)"
 STATS_NO_ANSWERS = "No answers yet. The numbers appear after your first question."
@@ -364,6 +367,8 @@ PROFILE_COURSE = (
     "🌐 <b>Which language are we learning?</b>\nEach language has its own level and progress, and keeps them when you "
     "move to another. Your streak is one for all."
 )
+COURSE_BUTTON = "{language} · {level}"  # a language he has begun
+COURSE_BUTTON_DUE = "{language} · {level} · to review: {n}"
 TOAST_COURSE_SAME = "We're already learning {language}."
 COURSE_NEW = (
     "🌐 <b>Now we're learning {language}.</b> Level: <b>{level}</b>.\n"
@@ -588,6 +593,7 @@ MENU_ONBOARDING = (
 MENU_BUTTON_TODAY = "📝 Today's question"
 MENU_BUTTON_PLAN = "🗺️ Topic plan"
 MENU_BUTTON_STATS = "📊 Statistics"
+MENU_BUTTON_COURSE = "📚 Learning: {language}"
 MENU_BUTTON_PROFILE = "👤 Profile"
 MENU_BUTTON_FRIENDS = "🤝 Friends"
 MENU_BUTTON_HELP = "ℹ️ Help"

@@ -16,10 +16,10 @@ from coach.engine.levels import Level
 from coach.engine.notebook import PASSED_STATES, Notebook, Origin, TagHit, ThemeProgress, ThemeState, progress_of
 from coach.engine.rules import RULES
 from coach.engine.streak import close_day
-from coach.flow import away
+from coach.flow import away, courses
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import markup, texts
-from coach.render.callbacks import Menu, Misc, TestOut
+from coach.render.callbacks import Menu, Misc, Prof, TestOut
 from coach.store import stock
 from coach.store.learners import LearnerTx
 
@@ -30,6 +30,8 @@ THEMES = "themes"  # the plan's button to its other themes, and that list's page
 _THEMES_OPEN = "0"  # the button's value on the plan: page 1 as a new message; a page's number turns the list in place
 _THEMES_PER_PAGE = 8
 _TEST_OUTS_SHOWN = 6  # up to this many themes to test out, the plan gives each its button and needs no list
+STATS = "stats"  # the menu's button; "stats-es" shows the statistics of that language
+COURSE = "course"  # the menu's button of the language he learns
 UI_LANG = "lang"  # the menu's language button; "lang-ru" and "lang-en" are the choices of its screen
 
 
@@ -196,33 +198,41 @@ def common_mistakes(nb: Notebook, days: int) -> list[tuple[str, int]]:
     return ranked
 
 
-async def stats(tx: LearnerTx) -> list[Out]:
+async def stats(tx: LearnerTx, lang: str | None = None, message_id: int | None = None) -> list[Out]:
     """/stats: his numbers, then his mistakes. The exercises he answered today and in all, with how many right and the
     share of those; his streak, with today in it once today's set is done, as his day card shows it; the themes of his
     level he has learned; each active theme with its bar. Then the three families of mistakes he made most over the
     last ``tag_window_days`` (§12), each named by the theme that owns its most frequent tag, with its count, or a line
     that there are none. The numbers are there from his first day: the mistakes alone left a new learner one line that
-    said nothing (2026-12-23)."""
-    if tx.course_away:
+    said nothing (2026-12-23).
+
+    All of it is of the language he learns, or of ``lang``, another he has begun, shown in the message ``message_id``;
+    only the streak is one for all. With several begun, a button for each shows its statistics, and one more changes
+    to the language shown when it is not the one he learns: looking changes nothing."""
+    if tx.course_away and lang is None:
         return away.told(tx)
-    nb, t = _nb(tx), _texts(tx)
-    counts = await stock.answer_counts(tx, nb.day)
+    current, t, begun = _nb(tx), _texts(tx), await courses.learned(tx)
+    shown = tx.learner.lang if lang is None else lang
+    if shown not in begun:
+        return [Toast(t.TOAST_OLD_BUTTON)]
+    nb, tmap = begun[shown], tx.content.of(shown).tmap
+    counts = await stock.answer_counts(tx, nb.day, shown)
     numbers = [t.STATS_TODAY.format(answers=counts.today, right=counts.today_right)]
     if counts.total:
         share = round(100 * counts.total_right / counts.total)
         numbers.append(t.STATS_TOTAL.format(answers=counts.total, right=counts.total_right, share=share))
     else:
         numbers = [t.STATS_NO_ANSWERS]
-    streak = nb.streak
-    if session.day_completed(nb) or tx.learner.course_done_day == nb.day:  # here, or in a language he left today
+    streak = current.streak
+    if session.day_completed(current) or tx.learner.course_done_day == nb.day:  # here, or in a language he left today
         streak = close_day(streak, completed=True, day=nb.day, paused=nb.paused)[0]
-    numbers.append(t.DAY_CARD_STREAK.format(days=streak.current))
-    of_level = [progress_of(nb, theme.id).state for theme in tx.content.tmap.at(nb.level)]
+    several = len(begun) > 1
+    numbers.append(t.DAY_CARD_STREAK.format(days=streak.current) + (t.STATS_STREAK_SHARED if several else ""))
+    of_level = [progress_of(nb, theme.id).state for theme in tmap.at(nb.level)]
     passed = sum(state in PASSED_STATES for state in of_level)
-    numbers.append(
-        t.PLAN_MASTERED.format(level=level_label(tx.learner.lang, nb.level), passed=passed, total=len(of_level))
-    )
-    parts = [t.STATS_TITLE, "\n".join(numbers)]
+    numbers.append(t.PLAN_MASTERED.format(level=level_label(shown, nb.level), passed=passed, total=len(of_level)))
+    title = t.STATS_TITLE_OF.format(language=texts.language(shown, t)) if several else t.STATS_TITLE
+    parts = [title, "\n".join(numbers)]
     for theme_id in plan_order.active(nb):
         counter = progress_of(nb, theme_id).counter
         bar = markup.bar(counter, RULES.pass_at)
@@ -237,7 +247,19 @@ async def stats(tx: LearnerTx) -> list[Out]:
         parts.append("\n".join(mistakes))
     else:
         parts.append(t.STATS_NONE)
-    return [Send(Screen("\n\n".join(parts)))]
+    rows: list[tuple[Button, ...]] = []
+    if several:
+        rows.append(
+            tuple(
+                _menu_button(t.ONB_PICKED.format(label=label) if code == shown else label, f"{STATS}-{code}")
+                for code, label in ((code, courses.name(tx, code)) for code in begun)
+            )
+        )
+    if shown != tx.learner.lang:
+        learn = t.STATS_BUTTON_LEARN.format(language=texts.language(shown, t))
+        rows.append((Button(learn, Prof(k=courses.KEY, v=shown).pack()),))
+    screen = Screen("\n\n".join(parts), tuple(rows))
+    return [Send(screen) if lang is None else _in_place(screen, message_id)]
 
 
 def _menu_button(text: str, key: str) -> Button:
@@ -245,8 +267,8 @@ def _menu_button(text: str, key: str) -> Button:
 
 
 async def menu(tx: LearnerTx) -> list[Out]:
-    """/menu: one message with a button for every screen, two to a row under the day's question, and his language
-    alone in the last row. A learner still in onboarding gets the buttons that work at any step, and one that sends
+    """/menu: one message with a button for every screen, two to a row under the day's question and the language
+    he learns, when there is another to change to, and the language of the interface alone in the last row. A learner still in onboarding gets the buttons that work at any step, and one that sends
     his step again."""
     return [Send(_menu_screen(tx))]
 
@@ -261,8 +283,10 @@ def _menu_screen(tx: LearnerTx) -> Screen:
             language,
         )
         return Screen(t.MENU_ONBOARDING, rows)
+    learns = t.MENU_BUTTON_COURSE.format(language=courses.name(tx, tx.learner.lang)) if courses.several(tx) else None
     rows = (
         (_menu_button(t.MENU_BUTTON_TODAY, "today"),),
+        *(((_menu_button(learns, COURSE),),) if learns else ()),
         (_menu_button(t.MENU_BUTTON_PLAN, "plan"), _menu_button(t.MENU_BUTTON_STATS, "stats")),
         (_menu_button(t.MENU_BUTTON_WORDS, "words"), _menu_button(t.MENU_BUTTON_FRIENDS, "friends")),
         (_menu_button(t.MENU_BUTTON_PROFILE, "profile"), _menu_button(t.MENU_BUTTON_HELP, "help")),
