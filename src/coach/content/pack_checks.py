@@ -2,7 +2,7 @@
 its placement questions without knowing the language. They find what the readers of the texts should not have to look
 for, and every one of them is reported at once, so a writer mends a file in one go.
 
-``course_faults`` holds the rules of the map: a pack that breaks one is never loaded. ``stock_faults`` holds those of
+A pack with any fault is never loaded. ``course_faults`` holds the rules of the map. ``stock_faults`` holds those of
 the exercises and questions, modelled on the rules of an English theme's first stock (``first_stock_faults`` of
 ``tests/shell/test_demo.py``) and on the free checks of the bot's own writer (``coach.pipeline.free_checks``), read for
 another language than English. ``pack_faults`` is both; ``file_faults`` is what a writer runs on his own stock file,
@@ -21,7 +21,7 @@ from coach.content.course import LIVE_STOCK, CourseTheme, read_theme
 from coach.content.fixture import PLACEMENT_PER_THEME
 from coach.content.languages import LANGUAGES, ORDERS
 from coach.content.model import FAMILIES, INTERESTS, ExerciseKind, RuleCard, ThemeType
-from coach.content.packs import Pack, PackError, pack_languages, read_pack, read_stock
+from coach.content.packs import Pack, PackError, in_order, pack_languages, read_pack, read_stock
 from coach.engine.levels import Level
 from coach.engine.themes import MapError, Risk, Theme, build_map
 from coach.pipeline.candidate import GAP, normalise
@@ -384,8 +384,7 @@ def file_faults(path: Path) -> list[Fault]:
     faults = course_faults(pack)
     if faults:
         return faults
-    stock = {**pack.stock, path.name: data}
-    return stock_faults(replace(pack, stock={name: stock[name] for name in sorted(stock)}), ids)
+    return stock_faults(replace(pack, stock=in_order({**pack.stock, path.name: data})), ids)
 
 
 def _where(head: str, theme_id: str, n: int, item: Mapping[str, Any]) -> str:

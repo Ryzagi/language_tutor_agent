@@ -5,9 +5,11 @@ this module.
 new theme of the English course (``coach.content.course``); their ``order`` counts 1, 2, 3 through the whole pack.
 ``course/live.json`` (``{"live": [...]}``) lists the themes gone live: a theme joins it once the pack holds its first
 ``LIVE_STOCK`` exercises. ``stock/<name>.json`` (``{"exercises": [...], "placement": [...]}``) holds the exercises and
-the placement questions, read in the order of the files' names: an exercise's key is ``demo-<theme id>-<nn>``, counted
-from 01 within its theme in that order, and a placement question's ``pl-<theme id>-<k>``, the third held back. A
-Chinese text comes with its ``reading``, the pinyin.
+the placement questions, read in the order of the files' names without ``.json`` (``in_order``), so that ``a0-2`` comes
+after ``a0``: an exercise's key is ``demo-<theme id>-<nn>``, counted from 01 within its theme in that order, and a
+placement question's ``pl-<theme id>-<k>``, the third held back. More exercises of a theme go after those it has, in the
+same file or in one whose name sorts after it: a load refuses to give a stored exercise another key. A Chinese text
+comes with its ``reading``, the pinyin.
 
 The live themes of a pack make its map by the rules of the English one: a prerequisite that is not live is replaced by
 its own live prerequisites, and a tag whose owner is not live belongs to the lowest live theme that names it. What waits
@@ -103,8 +105,14 @@ def read_pack(lang: str) -> Pack:
         lang,
         MappingProxyType({path.name: tuple(_read(path, ("themes",))["themes"]) for path in course_files}),
         tuple(_read(live, ("live",))["live"]) if live.exists() else (),
-        MappingProxyType({path.name: read_stock(path) for path in sorted((folder / "stock").glob("*.json"))}),
+        MappingProxyType(in_order({path.name: read_stock(path) for path in (folder / "stock").glob("*.json")})),
     )
+
+
+def in_order(stock: Mapping[str, Mapping[str, Any]]) -> dict[str, Mapping[str, Any]]:
+    """The stock files by name, in the order their exercises are numbered in: that of the names without the extension,
+    for with it ``a0-2.json`` would come before ``a0.json``."""
+    return {name: stock[name] for name in sorted(stock, key=lambda name: (Path(name).stem, name))}
 
 
 def read_stock(path: Path) -> Mapping[str, Any]:

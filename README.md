@@ -97,8 +97,7 @@ One stored content holds the themes of every language, and each learner works on
 alone. The languages are declared in `src/coach/content/languages.py`, each with a thousand of its own for the orders
 of its themes. A course is a pack of JSON files under `src/coach/content/packs/<lang>/`, read by
 `src/coach/content/packs.py`; its files number their themes from 1. `--demo` stores English and every pack with a live
-theme in one load and prints a line for each language. A pack that breaks a rule of its map is refused before anything
-is written.
+theme in one load and prints a line for each language.
 
 ```bash
 PYTHONPATH=src uv run python -m coach.content.packs --check es          # every mechanical rule of the Spanish pack
@@ -106,8 +105,14 @@ PYTHONPATH=src uv run python -m coach.content.packs --check FILE.json   # the sa
 ```
 
 - A course may end early. Nobody is placed, tested or moved above the last level it has live themes of.
-- Before the first load that brings a new language, the code that knows several languages must run in every process:
-  older code would put the new themes on every learner's map.
+- The loader refuses three things before anything is written, and says what is wrong:
+  - a pack with any fault, in its map or in its stock, the same ones `--check` reports;
+  - a load, `--fixture` too, that would leave no live theme of a language the stored content teaches now. If that is
+    meant, name the language: `--drop-language es` (it may be given again for another). While a language is out, its
+    learners keep their progress and their days stand still; they are told that the course is being updated;
+  - a pack that gives a stored exercise another key. Keys are counted in the order of the stock files' names without
+    `.json`, so more exercises of a theme go at the end of its file, or into a file whose name sorts after it (`a0-2.json`
+    after `a0.json`, but `a0-10.json` before `a0-2.json`). An exercise mended in its place keeps its key.
 - For English only, for now: the pilot, the calibration, the night's writing, hand-written notes, a topic of the
   learner's own and the offer of English explanations.
 

@@ -5,6 +5,7 @@ too, as soon as they are there."""
 import copy
 import json
 import os
+import shutil
 import subprocess
 import sys
 from collections.abc import Callable
@@ -17,6 +18,7 @@ from coach.content import load, packs
 from coach.content.course import read_theme
 from coach.content.demo import demo_themes
 from coach.content.languages import LANGUAGES
+from coach.content.load import LoadRefused
 from coach.content.model import FAMILIES, ThemeInfo
 from coach.content.pack_checks import (
     _same_reading,
@@ -28,8 +30,10 @@ from coach.content.pack_checks import (
 )
 from coach.content.packs import PackError, pack_content, pack_languages, read_pack
 from coach.engine.levels import Level
+from coach.engine.session import new_notebook
 from coach.engine.themes import build_map
 from coach.store.content import load_content, placement_pool
+from tests.shell.conftest import make_learner
 from tests.shell.pack_samples import ids, pack_files, write_pack
 
 SRC = Path(__file__).resolve().parents[2] / "src"
@@ -112,6 +116,25 @@ def test_the_exercises_are_numbered_in_the_order_of_the_files_names(packs_root):
     pack = read_pack("es")
     assert pack.counts() == {"es-a0-one": 25, "es-a1-three": 24}
     assert [e.sentence for e in pack_content(pack).exercises if e.key == "demo-es-a0-one-25"] == ["En mil yo ___ uno."]
+
+
+def test_a_second_file_of_a_theme_stands_after_its_first(packs_root, tmp_path):
+    files = pack_files("es")
+    more = copy.deepcopy(files["stock/a0.json"]["exercises"][0])
+    more |= {"sentence": "En mil yo ___ uno.", "full": "En mil yo soy uno."}
+    second = {"exercises": [more], "placement": []}
+    before = pack_files("es")
+    files["stock/a0-2.json"] = second
+    write_pack(packs_root, "es", files)
+    pack = read_pack("es")
+    assert list(pack.stock) == ["a0.json", "a0-2.json", "a1.json"]
+    assert [e.sentence for e in pack_content(pack).exercises if e.key == "demo-es-a0-one-25"] == ["En mil yo ___ uno."]
+    (packs_root / "es" / "stock" / "a0-2.json").unlink()
+    write_pack(packs_root, "es", before)
+    more["gloss"] = "no"
+    path = tmp_path / "a0-2.json"
+    path.write_text(json.dumps(second), encoding="utf-8")
+    assert [fault.where.split(" ")[0] for fault in file_faults(path)] == ["demo-es-a0-one-25"]  # the key it will have
 
 
 # The rules of the map
@@ -650,6 +673,121 @@ async def test_a_pack_that_breaks_the_map_is_refused_before_anything_is_written(
         await load._load(pool.conninfo, demo=True, per_theme=1)
     async with pool.connection() as conn:
         assert (await load_content(conn)).version == content.version
+
+
+@pytest.mark.parametrize(
+    ("change", "rule"),
+    [
+        (edit("stock/a0.json", lambda data: data.update(exercises=[])), "count"),
+        (
+            edit(
+                "stock/a0.json", lambda data: [o.update(right=True, tag=None) for o in data["exercises"][0]["options"]]
+            ),
+            "options",
+        ),
+    ],
+)
+async def test_a_pack_with_a_fault_in_its_stock_is_refused_before_anything_is_written(
+    packs_root, pool, content, change, rule
+):
+    files = pack_files("es")
+    change(files)
+    write_pack(packs_root, "es", files)
+    with pytest.raises(PackError, match=f"'es' is refused\n.*es-a0-one.*{rule}"):
+        await load._load(pool.conninfo, demo=True, per_theme=1)
+    async with pool.connection() as conn:
+        assert (await load_content(conn)).version == content.version
+
+
+async def stored(pool):
+    """The version of the stored content, its languages, and the key, sentence and status of its Spanish exercises."""
+    async with pool.connection() as conn:
+        held = await load_content(conn)
+        query = "select key, body ->> 'sentence' as said, status from coach.exercise where lang = 'es' order by id"
+        return held.version, held.taught, await (await conn.execute(query)).fetchall()
+
+
+@pytest.mark.parametrize("demo", [True, False])
+@pytest.mark.parametrize("gone", ["the pack", "its live themes"])
+async def test_a_load_that_would_leave_out_a_language_is_refused_until_it_is_named(packs_root, pool, demo, gone):
+    files = pack_files("es")
+    write_pack(packs_root, "es", files)
+    await load._load(pool.conninfo, demo=True, per_theme=1)
+    before = await stored(pool)
+    if gone == "the pack":
+        shutil.rmtree(packs_root / "es")
+    else:
+        write_pack(packs_root, "es", {"course/live.json": {"live": []}})
+    for drop in ([], ["zh"]):
+        with pytest.raises(LoadRefused, match=r"'es'.*--drop-language es"):
+            await load._load(pool.conninfo, demo=demo, per_theme=1, drop=drop)
+    assert await stored(pool) == before
+    await load._load(pool.conninfo, demo=demo, per_theme=1, drop=["zh", "es"])
+    assert (await stored(pool))[1] == ("en",)
+    await load._load(pool.conninfo, demo=demo, per_theme=1)  # it is gone: nothing more is left out
+
+
+async def send(pool, key):
+    """The exercise ``key`` as one a learner was sent."""
+    async with pool.connection() as conn:
+        held = await load_content(conn)
+        nb = new_notebook(Level.A0, held.of("es").tmap)
+        learner = await make_learner(pool, held, nb=nb, lang="es")
+        await conn.execute(
+            "insert into coach.sent (learner_id, serial, exercise_id, request, purpose, learner_day, sent_at)"
+            " select %s, 1, id, '{}'::jsonb, 'main', 1, now() from coach.exercise where key = %s",
+            (learner.id, key),
+        )
+
+
+async def test_a_second_stock_file_leaves_the_exercises_sent_where_they_are(packs_root, pool):
+    files = pack_files("es")
+    write_pack(packs_root, "es", files)
+    await load._load(pool.conninfo, demo=True, per_theme=1)
+    await send(pool, "demo-es-a0-one-01")
+    before = (await stored(pool))[2]
+    more = copy.deepcopy(files["stock/a0.json"]["exercises"][0])
+    more |= {"sentence": "En mil yo ___ uno.", "full": "En mil yo soy uno."}
+    write_pack(packs_root, "es", {"stock/a0-2.json": {"exercises": [more], "placement": []}})
+    await load._load(pool.conninfo, demo=True, per_theme=1)
+    assert (await stored(pool))[2] == [
+        *before,
+        {"key": "demo-es-a0-one-25", "said": "En mil yo ___ uno.", "status": "live"},
+    ]
+
+
+async def test_a_load_that_would_move_an_exercise_to_another_key_is_refused(packs_root, pool):
+    files = pack_files("es")
+
+    def one(sentence):
+        first = {**files["stock/a0.json"]["exercises"][0], "sentence": sentence, "full": sentence.replace("___", "soy")}
+        return {"exercises": [first], "placement": []}
+
+    write_pack(packs_root, "es", {**files, "stock/a0-2.json": one("En mil yo ___ uno.")})
+    await load._load(pool.conninfo, demo=True, per_theme=1)
+    await send(pool, "demo-es-a0-one-01")
+    before = await stored(pool)
+    write_pack(packs_root, "es", {"stock/a0-10.json": one("En cien yo ___ uno.")})  # its name sorts before a0-2
+    with pytest.raises(LoadRefused, match="demo-es-a0-one-25 would become demo-es-a0-one-26"):
+        await load._load(pool.conninfo, demo=True, per_theme=1)
+    (packs_root / "es" / "stock" / "a0-10.json").unlink()
+    own = files["stock/a0.json"]["exercises"]
+    own[0], own[1] = own[1], own[0]
+    write_pack(packs_root, "es", files)
+    with pytest.raises(LoadRefused, match="01 would become demo-es-a0-one-02"):
+        await load._load(pool.conninfo, demo=True, per_theme=1)
+    assert await stored(pool) == before
+    own[0], own[1] = own[1], own[0]
+    own[0] |= one("En dos mil yo ___ uno.")["exercises"][0]  # mended under its own key
+    write_pack(packs_root, "es", files)
+    await load._load(pool.conninfo, demo=True, per_theme=1)
+    version, _, held = await stored(pool)
+    assert held[-1] == {"key": f"demo-es-a0-one-01~{version}", "said": "En dos mil yo ___ uno.", "status": "live"}
+    own[0] |= one("En a0 yo ___ el 0.")["exercises"][0]
+    own.append(one("En dos mil yo ___ uno.")["exercises"][0])  # a sentence that was sent is not asked again under 25
+    write_pack(packs_root, "es", files)
+    with pytest.raises(LoadRefused, match="01 would become demo-es-a0-one-25"):
+        await load._load(pool.conninfo, demo=True, per_theme=1)
 
 
 def test_a_family_is_one_line_of_one_list(packs_root, monkeypatch):
