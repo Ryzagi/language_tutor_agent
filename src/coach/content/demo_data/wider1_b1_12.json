@@ -1,0 +1,1666 @@
+{
+  "exercises": [
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "I'm painting a League map on my wall. Where do I put Lux and Thresh?",
+      "full": "Put Lux in Demacia and Thresh in the Shadow Isles.",
+      "options": [
+        {
+          "text": "Put Lux in the Demacia and Thresh in the Shadow Isles.",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "Demacia — название страны, перед ним the не ставят: in Demacia, как in Russia.",
+          "en": "Demacia is the name of a country, and it takes no the: in Demacia, like in Russia."
+        },
+        {
+          "text": "Put Lux in Demacia and Thresh in the Shadow Isles.",
+          "right": true,
+          "tag": null,
+          "ru": "Demacia — страна, пусть и выдуманная, артикля нет. The Shadow Isles — острова, имя во множественном числе, ему нужен the.",
+          "en": "Demacia is a country, even if only in a game, so no article. The Shadow Isles is a plural name, so it takes the."
+        },
+        {
+          "text": "Put Lux in Demacia and Thresh in Shadow Isles.",
+          "right": false,
+          "tag": "usa-uk-without-the",
+          "ru": "Isles — острова, множественное число. Такому названию нужен the: in the Shadow Isles.",
+          "en": "Isles are islands: the name is plural, and it needs the: in the Shadow Isles."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "isles — острова"
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "I want a selfie on Leona's mountain! Where is it?",
+      "full": "Sorry, Mount Targon is only in the game. But the Alps are pretty too!",
+      "options": [
+        {
+          "text": "Sorry, Mount Targon is only in the game. But the Alps are pretty too!",
+          "right": true,
+          "tag": null,
+          "ru": "Mount + название — без артикля. The Alps — горная цепь, ей нужен the.",
+          "en": "Mount + a name takes no article. The Alps are a mountain range, so they take the."
+        },
+        {
+          "text": "Sorry, Mount Targon is only in the game. But Alps are pretty too!",
+          "right": false,
+          "tag": "river-sea-without-the",
+          "ru": "Alps — горная цепь, перед ней нужен the: the Alps. В русском перед «Альпами» ничего нет, вот the и теряется.",
+          "en": "The Alps are a mountain range, and a range needs the. Russian puts no word before «Альпы», so the gets lost."
+        },
+        {
+          "text": "Sorry, the Mount Targon is only in the game. But the Alps are pretty too!",
+          "right": false,
+          "tag": "the-before-lake-mount",
+          "ru": "Перед Mount с названием the не ставят: Mount Targon, как Mount Elbrus.",
+          "en": "Mount + a name takes no the: Mount Targon, like Mount Elbrus."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Leona — чемпионка League of Legends, родом с горы Таргон"
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": true,
+      "sentence": "Как сказать: «В 2022 году Worlds проходил в Мексике и США, поэтому мы смотрели матчи ночью»?",
+      "full": "In 2022 Worlds was in Mexico and the USA, so we watched the matches at night.",
+      "options": [
+        {
+          "text": "In 2022 Worlds was in Mexico and USA, so we watched the matches at night.",
+          "right": false,
+          "tag": "usa-uk-without-the",
+          "ru": "USA — это States, «штаты», и названию нужен the: in Mexico and the USA.",
+          "en": "The S in USA is States, and this name needs the: in Mexico and the USA."
+        },
+        {
+          "text": "In 2022 Worlds was in the Mexico and the USA, so we watched the matches at night.",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "The нужен the USA, но не Mexico: это обычное название страны, без States или Republic.",
+          "en": "The USA takes the, but Mexico does not: it is a simple country name with no States or Republic in it."
+        },
+        {
+          "text": "In 2022 Worlds was in Mexico and the USA, so we watched the matches at night.",
+          "right": true,
+          "tag": null,
+          "ru": "Mexico — обычное название страны, артикля нет. В the USA есть слово States, поэтому нужен the.",
+          "en": "Mexico is a simple country name, so no article. The USA has the word States in it, so it takes the."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Who taught you to play League?",
+      "full": "I used to live next door to the Dvoraks in Prague. They all played!",
+      "options": [
+        {
+          "text": "I used to live next door to Dvoraks in Prague. They all played!",
+          "right": false,
+          "tag": "usa-uk-without-the",
+          "ru": "Когда речь о всей семье, перед фамилией с -s нужен the: the Dvoraks.",
+          "en": "For the family together, a surname with -s needs the: the Dvoraks."
+        },
+        {
+          "text": "I used to live next door to the Dvoraks in Prague. They all played!",
+          "right": true,
+          "tag": null,
+          "ru": "The Dvoraks — вся семья Дворжак, поэтому the и -s. Prague — город, артикля нет.",
+          "en": "The Dvoraks are the Dvorak family, so the name takes the and -s. Prague is a city, so no article."
+        },
+        {
+          "text": "I used to live next door to the Dvoraks in the Prague. They all played!",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "Prague — город, а перед названием города the здесь не нужен: in Prague.",
+          "en": "Prague is a city, and its name takes no the here: in Prague."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Hi, everyone, and welcome to my stream! My teammates live in ___, so there's always somebody yawning in voice chat.",
+      "full": "Hi, everyone, and welcome to my stream! My teammates live in Tomsk and the UK, so there's always somebody yawning in voice chat.",
+      "options": [
+        {
+          "text": "Tomsk and the UK",
+          "right": true,
+          "tag": null,
+          "ru": "Tomsk — город, артикля нет. В the UK есть слово Kingdom, поэтому нужен the.",
+          "en": "Tomsk is a city, so no article. The UK has the word Kingdom in it, so it takes the."
+        },
+        {
+          "text": "the Tomsk and the UK",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "Tomsk — город, а названию города the здесь не нужен: in Tomsk.",
+          "en": "Tomsk is a city, and its name takes no the here: in Tomsk."
+        },
+        {
+          "text": "Tomsk and UK",
+          "right": false,
+          "tag": "usa-uk-without-the",
+          "ru": "UK — это United Kingdom, «королевство», поэтому нужен the: in the UK.",
+          "en": "UK means United Kingdom, and a name with Kingdom needs the: in the UK."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "yawn — зевать"
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как сказать: «Возьмите другого саппорта! Я в поезде из Перми, а на Урале плохая связь»?",
+      "full": "Find another support! I'm on a train from Perm, and the signal is bad in the Urals.",
+      "options": [
+        {
+          "text": "Find another support! I'm on a train from the Perm, and the signal is bad in the Urals.",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "Perm — город, перед ним the здесь не нужен: a train from Perm.",
+          "en": "Perm is a city, and it takes no the here: a train from Perm."
+        },
+        {
+          "text": "Find another support! I'm on a train from Perm, and the signal is bad in Urals.",
+          "right": false,
+          "tag": "river-sea-without-the",
+          "ru": "Urals — Уральские горы, целая цепь, поэтому нужен the: in the Urals.",
+          "en": "The Urals are a range of mountains, and a range needs the: in the Urals."
+        },
+        {
+          "text": "Find another support! I'm on a train from Perm, and the signal is bad in the Urals.",
+          "right": true,
+          "tag": null,
+          "ru": "Perm — город, артикля нет. The Urals — горная цепь, ей нужен the.",
+          "en": "Perm is a city, so no article. The Urals are a mountain range, so they take the."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": true,
+      "sentence": "How was your flight to Worlds?",
+      "full": "Fun! We flew from Portugal and watched old finals all the way across the Atlantic.",
+      "options": [
+        {
+          "text": "Fun! We flew from the Portugal and watched old finals all the way across the Atlantic.",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "The нужен океану, но не стране: from Portugal.",
+          "en": "The ocean takes the, but the country does not: from Portugal."
+        },
+        {
+          "text": "Fun! We flew from Portugal and watched old finals all the way across the Atlantic.",
+          "right": true,
+          "tag": null,
+          "ru": "Portugal — страна, артикля нет. The Atlantic — океан, ему нужен the.",
+          "en": "Portugal is a country, so no article. The Atlantic is an ocean, so it takes the."
+        },
+        {
+          "text": "Fun! We flew from Portugal and watched old finals all the way across Atlantic.",
+          "right": false,
+          "tag": "river-sea-without-the",
+          "ru": "Atlantic — океан, а названиям океанов нужен the: across the Atlantic.",
+          "en": "The Atlantic is an ocean, and the names of oceans need the: across the Atlantic."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как сказать: «Давай сфотографируем мой костюм Нами на озере Севан! До Чёрного моря далеко»?",
+      "full": "Let's take photos of my Nami costume at Lake Sevan! It's a long way to the Black Sea.",
+      "options": [
+        {
+          "text": "Let's take photos of my Nami costume at Lake Sevan! It's a long way to the Black Sea.",
+          "right": true,
+          "tag": null,
+          "ru": "Lake + название — без артикля. The Black Sea — море, ему нужен the.",
+          "en": "Lake + a name takes no article. The Black Sea is a sea, so it takes the."
+        },
+        {
+          "text": "Let's take photos of my Nami costume at the Lake Sevan! It's a long way to the Black Sea.",
+          "right": false,
+          "tag": "the-before-lake-mount",
+          "ru": "Морю the нужен, а перед Lake с названием его нет: at Lake Sevan.",
+          "en": "The sea takes the, but Lake + a name does not: at Lake Sevan."
+        },
+        {
+          "text": "Let's take photos of my Nami costume at Lake Sevan! It's a long way to Black Sea.",
+          "right": false,
+          "tag": "river-sea-without-the",
+          "ru": "Black Sea — море, а названиям морей нужен the: to the Black Sea.",
+          "en": "The Black Sea is a sea, and the names of seas need the: to the Black Sea."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Nami — чемпионка-русалка"
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": true,
+      "sentence": "And now the last question in our Overwatch quiz: is Reaper from ___?",
+      "full": "And now the last question in our Overwatch quiz: is Reaper from the USA or Spain?",
+      "options": [
+        {
+          "text": "USA or Spain",
+          "right": false,
+          "tag": "usa-uk-without-the",
+          "ru": "USA — это States, «штаты», и названию нужен the: from the USA.",
+          "en": "The S in USA is States, and this name needs the: from the USA."
+        },
+        {
+          "text": "the USA or the Spain",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "The нужен the USA, а Spain — обычное название страны, без артикля.",
+          "en": "The USA takes the, but Spain is a simple country name and takes no article."
+        },
+        {
+          "text": "the USA or Spain",
+          "right": true,
+          "tag": null,
+          "ru": "В the USA есть слово States, нужен the. Spain — обычное название страны, артикля нет.",
+          "en": "The USA has the word States in it, so it takes the. Spain is a simple country name, so no article."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Who is this calm robot? He looks so wise!",
+      "full": "That's Zenyatta. He lived with monks in Nepal, high in the Himalayas.",
+      "options": [
+        {
+          "text": "That's Zenyatta. He lived with monks in Nepal, high in the Himalayas.",
+          "right": true,
+          "tag": null,
+          "ru": "Nepal — страна, артикля нет. The Himalayas — горная цепь, ей нужен the.",
+          "en": "Nepal is a country, so no article. The Himalayas are a mountain range, so they take the."
+        },
+        {
+          "text": "That's Zenyatta. He lived with monks in the Nepal, high in the Himalayas.",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "Горам the нужен, а стране нет: in Nepal.",
+          "en": "The mountains take the, but the country does not: in Nepal."
+        },
+        {
+          "text": "That's Zenyatta. He lived with monks in Nepal, high in Himalayas.",
+          "right": false,
+          "tag": "river-sea-without-the",
+          "ru": "Himalayas — горная цепь, перед ней нужен the: in the Himalayas.",
+          "en": "The Himalayas are a mountain range, and a range needs the: in the Himalayas."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "monk — монах"
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как сказать: «Мы часто играем на Кингс-Роу, но никогда не были в Великобритании»?",
+      "full": "We often play on King's Row, but we've never been to the UK.",
+      "options": [
+        {
+          "text": "We often play on the King's Row, but we've never been to the UK.",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "Row в названии — как Street, и the перед ним здесь не ставят: on King's Row.",
+          "en": "Row in a name is like Street, and it takes no the here: on King's Row."
+        },
+        {
+          "text": "We often play on King's Row, but we've never been to the UK.",
+          "right": true,
+          "tag": null,
+          "ru": "Row в названии — как Street: King's Row без артикля. В the UK есть слово Kingdom, поэтому нужен the.",
+          "en": "Row in a name is like Street, so King's Row takes no article. The UK has the word Kingdom in it, so it takes the."
+        },
+        {
+          "text": "We often play on King's Row, but we've never been to UK.",
+          "right": false,
+          "tag": "usa-uk-without-the",
+          "ru": "UK — это United Kingdom, «королевство», поэтому нужен the: to the UK.",
+          "en": "UK means United Kingdom, and a name with Kingdom needs the: to the UK."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "King's Row — карта игры, район Лондона"
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": true,
+      "sentence": "Which map would you like to live on?",
+      "full": "Ilios! I'd love a little white house in Greece, right by the Aegean Sea.",
+      "options": [
+        {
+          "text": "Ilios! I'd love a little white house in Greece, right by Aegean Sea.",
+          "right": false,
+          "tag": "river-sea-without-the",
+          "ru": "Aegean Sea — Эгейское море, а названиям морей нужен the: by the Aegean Sea.",
+          "en": "The names of seas need the: by the Aegean Sea. Russian «Эгейское море» has no extra word."
+        },
+        {
+          "text": "Ilios! I'd love a little white house in the Greece, right by the Aegean Sea.",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "Морю the нужен, а Greece — обычное название страны: in Greece.",
+          "en": "The sea takes the, but Greece is a simple country name: in Greece."
+        },
+        {
+          "text": "Ilios! I'd love a little white house in Greece, right by the Aegean Sea.",
+          "right": true,
+          "tag": null,
+          "ru": "Greece — страна, артикля нет. The Aegean Sea — море, ему нужен the.",
+          "en": "Greece is a country, so no article. The Aegean Sea is a sea, so it takes the."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Ilios — карта Overwatch, греческий остров"
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Who's healing for us tonight?",
+      "full": "I've asked the Orlovs, and they're going to play from a tent by Lake Onega!",
+      "options": [
+        {
+          "text": "I've asked the Orlovs, and they're going to play from a tent by Lake Onega!",
+          "right": true,
+          "tag": null,
+          "ru": "The Orlovs — Орловы, семья, поэтому the и -s. Lake + название — без артикля.",
+          "en": "The Orlovs are a family, so the name takes the and -s. Lake + a name takes no article."
+        },
+        {
+          "text": "I've asked Orlovs, and they're going to play from a tent by Lake Onega!",
+          "right": false,
+          "tag": "usa-uk-without-the",
+          "ru": "«Орловы» как семья — the Orlovs: перед фамилией с -s здесь нужен the.",
+          "en": "For «Орловы» as a family, the surname with -s needs the: the Orlovs."
+        },
+        {
+          "text": "I've asked the Orlovs, and they're going to play from a tent by the Lake Onega!",
+          "right": false,
+          "tag": "the-before-lake-mount",
+          "ru": "Перед Lake с названием the не ставят: by Lake Onega.",
+          "en": "Lake + a name takes no the: by Lake Onega."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Where's the next Overwatch tournament?",
+      "full": "In Vienna, in an old factory by the Danube. Shall we go?",
+      "options": [
+        {
+          "text": "In Vienna, in an old factory by Danube. Shall we go?",
+          "right": false,
+          "tag": "river-sea-without-the",
+          "ru": "Danube — река Дунай, а названиям рек нужен the: by the Danube.",
+          "en": "The Danube is a river, and the names of rivers need the: by the Danube."
+        },
+        {
+          "text": "In Vienna, in an old factory by the Danube. Shall we go?",
+          "right": true,
+          "tag": null,
+          "ru": "Vienna — город, артикля нет. The Danube — река, ей нужен the.",
+          "en": "Vienna is a city, so no article. The Danube is a river, so it takes the."
+        },
+        {
+          "text": "In the Vienna, in an old factory by the Danube. Shall we go?",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "Реке the нужен, а городу нет: in Vienna.",
+          "en": "The river takes the, but the city does not: in Vienna."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как сказать: «Наш новый Райнхардт из Чехии, а все остальные живут в Польше»?",
+      "full": "Our new Reinhardt is from the Czech Republic, and the rest of us live in Poland.",
+      "options": [
+        {
+          "text": "Our new Reinhardt is from the Czech Republic, and the rest of us live in the Poland.",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "The нужен названию с Republic, а Poland — обычное название страны: in Poland.",
+          "en": "The name with Republic takes the, but Poland is a simple country name: in Poland."
+        },
+        {
+          "text": "Our new Reinhardt is from Czech Republic, and the rest of us live in Poland.",
+          "right": false,
+          "tag": "usa-uk-without-the",
+          "ru": "В названии есть Republic, поэтому нужен the: from the Czech Republic.",
+          "en": "This name has the word Republic, so it needs the: from the Czech Republic."
+        },
+        {
+          "text": "Our new Reinhardt is from the Czech Republic, and the rest of us live in Poland.",
+          "right": true,
+          "tag": null,
+          "ru": "В the Czech Republic есть слово Republic, нужен the. Poland — обычное название страны, артикля нет.",
+          "en": "The Czech Republic has the word Republic in it, so it takes the. Poland is a simple country name, so no article."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как сказать: «Карта Айхенвальде напоминает мне о нашей поездке в Германию и о замках на Рейне»?",
+      "full": "Eichenwalde reminds me of our trip to Germany and the castles on the Rhine.",
+      "options": [
+        {
+          "text": "Eichenwalde reminds me of our trip to Germany and the castles on Rhine.",
+          "right": false,
+          "tag": "river-sea-without-the",
+          "ru": "Rhine — река Рейн, а названиям рек нужен the: on the Rhine.",
+          "en": "The Rhine is a river, and the names of rivers need the: on the Rhine."
+        },
+        {
+          "text": "Eichenwalde reminds me of our trip to Germany and the castles on the Rhine.",
+          "right": true,
+          "tag": null,
+          "ru": "Germany — страна, артикля нет. The Rhine — река, ей нужен the.",
+          "en": "Germany is a country, so no article. The Rhine is a river, so it takes the."
+        },
+        {
+          "text": "Eichenwalde reminds me of our trip to the Germany and the castles on the Rhine.",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "Реке the нужен, а стране нет: to Germany.",
+          "en": "The river takes the, but the country does not: to Germany."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Eichenwalde — карта Overwatch с немецким замком"
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Our club spent ___ money on new chairs, so bring your own keyboard on Friday.",
+      "full": "Our club spent all our money on new chairs, so bring your own keyboard on Friday.",
+      "options": [
+        {
+          "text": "all our",
+          "right": true,
+          "tag": null,
+          "ru": "Money — неисчисляемое слово, поэтому «все наши деньги» — all our money. All стоит перед our.",
+          "en": "Money is uncountable, so say all our money. All goes before our."
+        },
+        {
+          "text": "our whole",
+          "right": false,
+          "tag": "all-for-whole",
+          "ru": "С money слово whole не говорят. «Все наши деньги» — all our money.",
+          "en": "Whole does not go with money. For «все наши деньги», say all our money."
+        },
+        {
+          "text": "our all",
+          "right": false,
+          "tag": "the-all-for-the-whole",
+          "ru": "Порядок обратный: all стоит перед our, а не после него: all our money.",
+          "en": "The order is the other way round: all goes before our, not after it: all our money."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "This is the map. ___ leads to the enemy base, and yours is the top one.",
+      "full": "This is the map. Each of the lanes leads to the enemy base, and yours is the top one.",
+      "options": [
+        {
+          "text": "Every of the lanes",
+          "right": false,
+          "tag": "every-of",
+          "ru": "Every не ставят прямо перед of. «Каждая из» — each of.",
+          "en": "Every cannot stand right before of. For «каждая из», say each of."
+        },
+        {
+          "text": "Each of the lane",
+          "right": false,
+          "tag": "no-plural-s",
+          "ru": "Линий несколько, и после each of the нужно множественное число: lanes.",
+          "en": "There are several lanes, and after each of the, the noun is plural: lanes."
+        },
+        {
+          "text": "Each of the lanes",
+          "right": true,
+          "tag": null,
+          "ru": "«Каждая из линий»: each of the + множественное число, lanes.",
+          "en": "For one of a group at a time, use each of the + a plural noun: lanes."
+        },
+        {
+          "text": "Each of lanes",
+          "right": false,
+          "tag": "the-left-out",
+          "ru": "Между of и lanes не хватает the: each of the lanes.",
+          "en": "The is missing between of and lanes: each of the lanes."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "lane — линия, дорога от базы к базе"
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Which costume did people like best at the League party?",
+      "full": "Draven! He had an axe in each hand, and the whole room clapped.",
+      "options": [
+        {
+          "text": "Draven! He had an axe in every hand, and the whole room clapped.",
+          "right": false,
+          "tag": "every-for-two",
+          "ru": "Рук только две, а о двух говорят each: in each hand. Every — когда их больше двух.",
+          "en": "He has only two hands, and for two we use each: in each hand. Every is for more than two."
+        },
+        {
+          "text": "Draven! He had an axe in each hand, and the whole room clapped.",
+          "right": true,
+          "tag": null,
+          "ru": "Рук две, поэтому each hand. Room — одна комната, «весь зал» — the whole room.",
+          "en": "There are two hands, so say each hand. Room is one countable thing, so all of it is the whole room."
+        },
+        {
+          "text": "Draven! He had an axe in each hand, and all room clapped.",
+          "right": false,
+          "tag": "all-for-whole",
+          "ru": "Room — одна исчисляемая вещь, и all прямо перед ней не ставят: the whole room.",
+          "en": "Room is one countable thing, and all cannot stand right before it: the whole room."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "axe — топор"
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как сказать: «Сосед каждый вечер поёт песню Worlds, и теперь её знает весь дом!»?",
+      "full": "My neighbour sings the Worlds song every evening, and now the whole building knows it!",
+      "options": [
+        {
+          "text": "My neighbour sings the Worlds song every evening, and now the whole building knows it!",
+          "right": true,
+          "tag": null,
+          "ru": "После every — единственное число: every evening. «Весь дом» — the whole building.",
+          "en": "After every, the noun is singular: every evening. Building is one thing, so all of it is the whole building."
+        },
+        {
+          "text": "My neighbour sings the Worlds song every evenings, and now the whole building knows it!",
+          "right": false,
+          "tag": "every-with-plural",
+          "ru": "«Каждый вечер» — один вечер за другим, и после every здесь единственное число: every evening.",
+          "en": "After every, the noun here is singular: every evening, with no -s."
+        },
+        {
+          "text": "My neighbour sings the Worlds song every evening, and now all building knows it!",
+          "right": false,
+          "tag": "all-for-whole",
+          "ru": "Building — одна исчисляемая вещь, all прямо перед ней не ставят: the whole building.",
+          "en": "Building is one countable thing, and all cannot stand right before it: the whole building."
+        },
+        {
+          "text": "My neighbour sings the Worlds song every evening, and now whole building knows it!",
+          "right": false,
+          "tag": "whole-without-the",
+          "ru": "Перед whole здесь не хватает the: the whole building.",
+          "en": "Whole needs the here: the whole building."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": true,
+      "sentence": "When Faker came onto the stage, ___ arena stood up.",
+      "full": "When Faker came onto the stage, the whole arena stood up.",
+      "options": [
+        {
+          "text": "all",
+          "right": false,
+          "tag": "all-for-whole",
+          "ru": "All day сказать можно, но arena — не слово времени. «Вся арена» — the whole arena.",
+          "en": "All day is fine, but arena is not a time word. For all of one arena, say the whole arena."
+        },
+        {
+          "text": "the all",
+          "right": false,
+          "tag": "the-all-for-the-whole",
+          "ru": "The здесь не ставят перед all. «Вся арена» — the whole arena.",
+          "en": "The cannot come before all here. For «вся арена», say the whole arena."
+        },
+        {
+          "text": "whole",
+          "right": false,
+          "tag": "whole-without-the",
+          "ru": "Whole здесь не может стоять без the: the whole arena.",
+          "en": "Whole cannot stand here without the: the whole arena."
+        },
+        {
+          "text": "the whole",
+          "right": true,
+          "tag": null,
+          "ru": "Arena — одна исчисляемая вещь. «Вся арена» — the whole arena.",
+          "en": "Arena is one countable thing, so all of it is the whole arena."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": true,
+      "sentence": "Did you meet the team after the match?",
+      "full": "Yes! Each of the players signed my mouse pad.",
+      "options": [
+        {
+          "text": "Yes! Each of the player signed my mouse pad.",
+          "right": false,
+          "tag": "no-plural-s",
+          "ru": "Игроков несколько, поэтому после each of the нужно -s: players.",
+          "en": "There are several players, so after each of the, you need -s: players."
+        },
+        {
+          "text": "Yes! Each of the players signed my mouse pad.",
+          "right": true,
+          "tag": null,
+          "ru": "«Каждый из игроков»: each of the + множественное число, players.",
+          "en": "For the members of a group one by one, use each of the + a plural noun: players."
+        },
+        {
+          "text": "Yes! Every of the players signed my mouse pad.",
+          "right": false,
+          "tag": "every-of",
+          "ru": "Every player сказать можно, а every of нельзя. Перед of the players нужно each.",
+          "en": "Every player is fine, but every of is not. Before of the players, use each."
+        },
+        {
+          "text": "Yes! Each of players signed my mouse pad.",
+          "right": false,
+          "tag": "the-left-out",
+          "ru": "После of пропал the: each of the players. В русском «из игроков» артикля нет.",
+          "en": "The is missing after of: each of the players. Russian «из игроков» has no article."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Do you play League with people from work?",
+      "full": "Yes! On Fridays we stay late, and the whole office shouts at the dragon.",
+      "options": [
+        {
+          "text": "Yes! On Fridays we stay late, and all office shouts at the dragon.",
+          "right": false,
+          "tag": "all-for-whole",
+          "ru": "Office — исчисляемое слово в единственном числе, и all прямо перед ним не ставят: the whole office.",
+          "en": "Office is one countable thing, and all cannot stand right before it: the whole office."
+        },
+        {
+          "text": "Yes! On Fridays we stay late, and the all office shouts at the dragon.",
+          "right": false,
+          "tag": "the-all-for-the-whole",
+          "ru": "The здесь ставят перед whole, а не перед all: the whole office.",
+          "en": "Here the goes before whole, not before all: the whole office."
+        },
+        {
+          "text": "Yes! On Fridays we stay late, and the whole office shouts at the dragon.",
+          "right": true,
+          "tag": null,
+          "ru": "Office — исчисляемое слово, и офис здесь один. «Весь офис» — the whole office.",
+          "en": "Office is a countable noun, and here it is one office, so all of it is the whole office."
+        },
+        {
+          "text": "Yes! On Fridays we stay late, and whole office shouts at the dragon.",
+          "right": false,
+          "tag": "whole-without-the",
+          "ru": "Перед whole ничего нет, а здесь нужен the: the whole office.",
+          "en": "Nothing stands before whole, and it needs the here: the whole office."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как сказать: «Стрела Эш пролетела через всю карту и попала в их лесника!»?",
+      "full": "Ashe's arrow flew across the whole map and hit their jungler!",
+      "options": [
+        {
+          "text": "Ashe's arrow flew across the whole map and hit their jungler!",
+          "right": true,
+          "tag": null,
+          "ru": "Map — одна исчисляемая вещь. «Вся карта», от края до края, — the whole map.",
+          "en": "Map is one countable thing. For all of it, from end to end, say the whole map."
+        },
+        {
+          "text": "Ashe's arrow flew across whole map and hit their jungler!",
+          "right": false,
+          "tag": "whole-without-the",
+          "ru": "Whole здесь нужен the: across the whole map. В русском «через всю карту» артикля нет.",
+          "en": "Whole needs the here: across the whole map. Russian «через всю карту» has no article."
+        },
+        {
+          "text": "Ashe's arrow flew across the all map and hit their jungler!",
+          "right": false,
+          "tag": "the-all-for-the-whole",
+          "ru": "The all map не говорят. «Вся карта» — the whole map.",
+          "en": "The all map is not English. Say the whole map."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "jungler — лесник: игрок в лесу между линиями"
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Our captain has put ___ information about Sunday's Overwatch match in the team chat.",
+      "full": "Our captain has put all the information about Sunday's Overwatch match in the team chat.",
+      "options": [
+        {
+          "text": "the whole",
+          "right": false,
+          "tag": "all-for-whole",
+          "ru": "The whole map сказать можно, а с information the whole не говорят: all the information.",
+          "en": "The whole map is fine, but the whole does not go with information: say all the information."
+        },
+        {
+          "text": "all the",
+          "right": true,
+          "tag": null,
+          "ru": "Information — неисчисляемое слово, поэтому «вся информация» — all the information.",
+          "en": "Information is uncountable, so for «вся информация», say all the information."
+        },
+        {
+          "text": "the all",
+          "right": false,
+          "tag": "the-all-for-the-whole",
+          "ru": "Слова стоят наоборот: сначала all, потом the: all the information.",
+          "en": "The words are in the wrong order: all comes first, then the: all the information."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "How's the match going?",
+      "full": "There's a sniper at each end of the street, so we've spent the whole round in a café!",
+      "options": [
+        {
+          "text": "There's a sniper at each end of the street, so we've spent whole round in a café!",
+          "right": false,
+          "tag": "whole-without-the",
+          "ru": "Перед whole здесь нужен the: the whole round.",
+          "en": "Whole needs the here: the whole round."
+        },
+        {
+          "text": "There's a sniper at every end of the street, so we've spent the whole round in a café!",
+          "right": false,
+          "tag": "every-for-two",
+          "ru": "У улицы всего два конца, а о двух говорят each: at each end.",
+          "en": "A street has only two ends, and for two we use each: at each end."
+        },
+        {
+          "text": "There's a sniper at each end of the street, so we've spent the whole round in a café!",
+          "right": true,
+          "tag": null,
+          "ru": "Концов у улицы два, поэтому each end. Round — один раунд, «весь раунд» — the whole round.",
+          "en": "A street has two ends, so say each end. Round is one countable thing, so all of it is the whole round."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как сказать: «Наш Лусио играет на гитаре перед каждым матчем, и вся команда поёт»?",
+      "full": "Our Lúcio plays the guitar before every match, and the whole team sings.",
+      "options": [
+        {
+          "text": "Our Lúcio plays the guitar before every match, and all team sings.",
+          "right": false,
+          "tag": "all-for-whole",
+          "ru": "Team — исчисляемое слово в единственном числе, all прямо перед ним не ставят: the whole team.",
+          "en": "Team is one countable thing, and all cannot stand right before it: the whole team."
+        },
+        {
+          "text": "Our Lúcio plays the guitar before every match, and the whole team sings.",
+          "right": true,
+          "tag": null,
+          "ru": "После every — единственное число: every match. «Вся команда» — the whole team.",
+          "en": "After every, the noun is singular: every match. For all of one team, say the whole team."
+        },
+        {
+          "text": "Our Lúcio plays the guitar before every matches, and the whole team sings.",
+          "right": false,
+          "tag": "every-with-plural",
+          "ru": "Матчей много, но после every здесь нужно единственное число: every match.",
+          "en": "There are many matches, but after every, the noun here is singular: every match."
+        },
+        {
+          "text": "Our Lúcio plays the guitar before every match, and the all team sings.",
+          "right": false,
+          "tag": "the-all-for-the-whole",
+          "ru": "The all team не говорят. «Вся команда» — the whole team.",
+          "en": "The all team is not English. Say the whole team."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Valya has made a video with a short tip for ___. It's two hours long!",
+      "full": "Valya has made a video with a short tip for each of the heroes. It's two hours long!",
+      "options": [
+        {
+          "text": "each of the heroes",
+          "right": true,
+          "tag": null,
+          "ru": "«Для каждого из героев»: each of the + множественное число, heroes.",
+          "en": "For the heroes one by one, use each of the + a plural noun: heroes."
+        },
+        {
+          "text": "every of the heroes",
+          "right": false,
+          "tag": "every-of",
+          "ru": "Every hero сказать можно, а every of the heroes нельзя: перед of нужно each.",
+          "en": "Every hero is fine, but every of the heroes is not: before of, use each."
+        },
+        {
+          "text": "each of heroes",
+          "right": false,
+          "tag": "the-left-out",
+          "ru": "После of не хватает the: each of the heroes.",
+          "en": "The is missing after of: each of the heroes."
+        },
+        {
+          "text": "each of the hero",
+          "right": false,
+          "tag": "no-plural-s",
+          "ru": "Героев много, и после each of the нужно множественное число: heroes.",
+          "en": "There are many heroes, and after each of the, the noun is plural: heroes."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": true,
+      "sentence": "We searched ___ building before we found their Sombra. She was right behind us!",
+      "full": "We searched the whole building before we found their Sombra. She was right behind us!",
+      "options": [
+        {
+          "text": "whole",
+          "right": false,
+          "tag": "whole-without-the",
+          "ru": "Whole здесь не может стоять без the: the whole building.",
+          "en": "Whole cannot stand here without the: the whole building."
+        },
+        {
+          "text": "all",
+          "right": false,
+          "tag": "all-for-whole",
+          "ru": "All night сказать можно, но building — не слово времени. «Всё здание» — the whole building.",
+          "en": "All night is fine, but building is not a time word. Say the whole building."
+        },
+        {
+          "text": "the whole",
+          "right": true,
+          "tag": null,
+          "ru": "Building — одна исчисляемая вещь. «Всё здание» — the whole building.",
+          "en": "Building is one countable thing, so all of it is the whole building."
+        },
+        {
+          "text": "the all",
+          "right": false,
+          "tag": "the-all-for-the-whole",
+          "ru": "The здесь ставят перед whole, а не перед all: the whole building.",
+          "en": "Here the goes before whole, not before all: the whole building."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Sombra — героиня, которая умеет становиться невидимой"
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": true,
+      "sentence": "Which healer should I learn first?",
+      "full": "Each of the healers is fun, but with Lúcio you can skate on walls!",
+      "options": [
+        {
+          "text": "Every of the healers is fun, but with Lúcio you can skate on walls!",
+          "right": false,
+          "tag": "every-of",
+          "ru": "Every healer сказать можно, а every of нельзя. Перед of the healers нужно each.",
+          "en": "Every healer is fine, but every of is not. Before of the healers, use each."
+        },
+        {
+          "text": "Each of healers is fun, but with Lúcio you can skate on walls!",
+          "right": false,
+          "tag": "the-left-out",
+          "ru": "Не хватает the: each of the healers.",
+          "en": "The is missing: each of the healers."
+        },
+        {
+          "text": "Each of the healer is fun, but with Lúcio you can skate on walls!",
+          "right": false,
+          "tag": "no-plural-s",
+          "ru": "Глагол is здесь верный, но лекарей несколько: each of the healers.",
+          "en": "The verb is correct, but there are several healers, so the noun needs -s: each of the healers."
+        },
+        {
+          "text": "Each of the healers is fun, but with Lúcio you can skate on walls!",
+          "right": true,
+          "tag": null,
+          "ru": "«Каждый из лекарей»: each of the + множественное число, healers, а глагол в единственном: is.",
+          "en": "Use each of the + a plural noun, healers. The verb is singular, is, because each is about one at a time."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Oh no, my D.Va bomb didn't hit anybody!",
+      "full": "That's OK! It made the whole enemy team run away, and we took the point.",
+      "options": [
+        {
+          "text": "That's OK! It made the whole enemy team run away, and we took the point.",
+          "right": true,
+          "tag": null,
+          "ru": "Team — одна команда, исчисляемое слово. «Вся команда врагов» — the whole enemy team.",
+          "en": "Team is a countable noun, and here it is one team, so all of it is the whole enemy team."
+        },
+        {
+          "text": "That's OK! It made all enemy team run away, and we took the point.",
+          "right": false,
+          "tag": "all-for-whole",
+          "ru": "Team — одна команда, и просто all перед enemy team не ставят: the whole enemy team.",
+          "en": "It is one team, and all alone cannot stand before enemy team: the whole enemy team."
+        },
+        {
+          "text": "That's OK! It made whole enemy team run away, and we took the point.",
+          "right": false,
+          "tag": "whole-without-the",
+          "ru": "Перед whole ничего нет, а здесь нужен the: the whole enemy team.",
+          "en": "Nothing stands before whole, and it needs the here: the whole enemy team."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как сказать: «Пока мы ждали матча, мы разбили всю мебель в стартовой комнате!»?",
+      "full": "While we were waiting for the match, we broke all the furniture in our starting room!",
+      "options": [
+        {
+          "text": "While we were waiting for the match, we broke the whole furniture in our starting room!",
+          "right": false,
+          "tag": "all-for-whole",
+          "ru": "Комната целиком — the whole room, а с furniture the whole не говорят: all the furniture.",
+          "en": "The whole room is fine, but the whole does not go with furniture: all the furniture."
+        },
+        {
+          "text": "While we were waiting for the match, we broke all the furniture in our starting room!",
+          "right": true,
+          "tag": null,
+          "ru": "Furniture — неисчисляемое слово, поэтому «вся мебель» — all the furniture.",
+          "en": "Furniture is uncountable, so for «вся мебель», say all the furniture."
+        },
+        {
+          "text": "While we were waiting for the match, we broke the all furniture in our starting room!",
+          "right": false,
+          "tag": "the-all-for-the-whole",
+          "ru": "Сначала all, потом the: all the furniture.",
+          "en": "All comes first, then the: all the furniture."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "You take Xayah, and I'll take Rakan. Those two can't live ___!",
+      "full": "You take Xayah, and I'll take Rakan. Those two can't live without each other!",
+      "options": [
+        {
+          "text": "each without other",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "В русском «без» стоит в середине, а в английском перед всем each other: without each other.",
+          "en": "Russian puts «без» in the middle, but in English without goes before each other."
+        },
+        {
+          "text": "without each other",
+          "right": true,
+          "tag": null,
+          "ru": "«Друг без друга»: в английском предлог стоит перед each other, without each other.",
+          "en": "She needs him, and he needs her. The preposition goes before each other: without each other."
+        },
+        {
+          "text": "without each others",
+          "right": false,
+          "tag": "each-others",
+          "ru": "Формы each others нет: without each other, без -s.",
+          "en": "There is no form each others: say without each other, with no -s."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Xayah — чемпионка, возлюбленная Ракана"
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": true,
+      "sentence": "Before the final, the two captains waved ___ across the stage.",
+      "full": "Before the final, the two captains waved to each other across the stage.",
+      "options": [
+        {
+          "text": "to each other",
+          "right": true,
+          "tag": null,
+          "ru": "Один капитан помахал другому, а тот ему. Это взаимно: to each other.",
+          "en": "One captain waved, and the other waved back. It went both ways: to each other."
+        },
+        {
+          "text": "to themselves",
+          "right": false,
+          "tag": "reflexive-for-each-other",
+          "ru": "Themselves — «себе». Но самому себе через сцену не машут: здесь «друг другу», to each other.",
+          "en": "Themselves means each captain waved to his or her own self. Here one waved to the other: to each other."
+        },
+        {
+          "text": "each to other",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "Each other не разрывают: to стоит перед ним, to each other.",
+          "en": "Keep each other together and put to before it: to each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как сказать: «Мы не виделись с турнира по League в Туле. Приезжай в гости!»?",
+      "full": "We haven't seen each other since the League tournament in Tula. Come and stay with me!",
+      "options": [
+        {
+          "text": "We haven't seen since the League tournament in Tula. Come and stay with me!",
+          "right": false,
+          "tag": "each-other-left-out",
+          "ru": "Непонятно, кого не видели: «-ся» здесь передают слова each other: seen each other.",
+          "en": "Who haven't we seen? Russian has «-ся», but English needs each other here: seen each other."
+        },
+        {
+          "text": "We haven't seen ourselves since the League tournament in Tula. Come and stay with me!",
+          "right": false,
+          "tag": "reflexive-for-each-other",
+          "ru": "Ourselves — «себя», как в зеркале. А «не виделись» — друг с другом: seen each other.",
+          "en": "Ourselves is for our own faces, for example in a mirror. Two friends who meet see each other."
+        },
+        {
+          "text": "We haven't seen each other since the League tournament in Tula. Come and stay with me!",
+          "right": true,
+          "tag": null,
+          "ru": "«Видеться» — видеть друг друга: see each other. «Друг друга» в английском нужно сказать словами.",
+          "en": "«Видеться» is to see each other: I see you, and you see me. English needs the words each other here."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Their Zed and our Ahri had almost no health, so they turned round and ran away ___!",
+      "full": "Their Zed and our Ahri had almost no health, so they turned round and ran away from each other!",
+      "options": [
+        {
+          "text": "from each other",
+          "right": true,
+          "tag": null,
+          "ru": "«Друг от друга»: предлог from стоит перед each other.",
+          "en": "Zed ran away from Ahri, and Ahri ran away from Zed. The preposition goes first: from each other."
+        },
+        {
+          "text": "each from other",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "В «друг от друга» предлог в середине, а в английском перед each other: from each other.",
+          "en": "Russian puts «от» in the middle, but in English from goes before each other."
+        },
+        {
+          "text": "from each others",
+          "right": false,
+          "tag": "each-others",
+          "ru": "Их двое, но -s здесь не нужно: from each other.",
+          "en": "There are two of them, but each other takes no -s: from each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как сказать: «Ребята, слушайте друг друга и не вините себя. Мы ещё можем победить!»?",
+      "full": "Guys, listen to each other and don't blame yourselves. We can still win!",
+      "options": [
+        {
+          "text": "Guys, listen each other and don't blame yourselves. We can still win!",
+          "right": false,
+          "tag": "verb-preposition-dropped",
+          "ru": "Слушать кого-то — listen to someone. Предлог to нужен и перед each other.",
+          "en": "You listen to someone, so to is needed before each other too."
+        },
+        {
+          "text": "Guys, listen to each other and don't blame yourselves. We can still win!",
+          "right": true,
+          "tag": null,
+          "ru": "«Друг друга» — each other, «себя» — yourselves, ведь ребят несколько. После listen нужен to.",
+          "en": "For «друг друга», say each other. For «себя», say yourselves, because there are several people. Listen takes to."
+        },
+        {
+          "text": "Guys, listen to each other and don't blame each other. We can still win!",
+          "right": false,
+          "tag": "reflexive-for-each-other",
+          "ru": "Blame each other — «винить друг друга». А здесь «не вините себя»: blame yourselves.",
+          "en": "Blame each other means «винить друг друга». For «себя», you need yourselves."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "blame — винить"
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как сказать: «В интервью два лесника рассказывали о себе и шутили друг о друге»?",
+      "full": "In the interview the two junglers talked about themselves and joked about each other.",
+      "options": [
+        {
+          "text": "In the interview the two junglers talked about themselves and joked each about other.",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "Это порядок слов из русского «друг о друге». В английском each other не разрывают: about each other.",
+          "en": "This is the order of Russian «друг о друге». In English about goes before each other."
+        },
+        {
+          "text": "In the interview the two junglers talked about each other and joked about each other.",
+          "right": false,
+          "tag": "reflexive-for-each-other",
+          "ru": "Talked about each other — «рассказывали друг о друге». А здесь каждый из них говорил о себе: about themselves.",
+          "en": "Talked about each other means «рассказывали друг о друге». For «о себе», say about themselves."
+        },
+        {
+          "text": "In the interview the two junglers talked about themselves and joked about each other.",
+          "right": true,
+          "tag": null,
+          "ru": "«О себе» — about themselves, «друг о друге» — about each other: about стоит перед each other.",
+          "en": "For «о себе», say about themselves. For «друг о друге», say about each other, with about first."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "jungler — лесник, игрок в лесу между линиями"
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": true,
+      "sentence": "Why did we lose that fight?",
+      "full": "We were too far from each other. Let's wait for each other next time.",
+      "options": [
+        {
+          "text": "We were too far from each other. Let's wait for each other next time.",
+          "right": true,
+          "tag": null,
+          "ru": "«Друг от друга» — from each other. После wait нужен for: wait for each other. Предлог стоит перед each other.",
+          "en": "I was far from you, and you were far from me: from each other. After wait, you need for: wait for each other."
+        },
+        {
+          "text": "We were too far from ourselves. Let's wait for each other next time.",
+          "right": false,
+          "tag": "reflexive-for-each-other",
+          "ru": "From ourselves — «от самих себя», а так не бывает. Далеко были игроки друг от друга: from each other.",
+          "en": "A player cannot be far from his or her own self. The players were far from each other."
+        },
+        {
+          "text": "We were too far from each other. Let's wait each other next time.",
+          "right": false,
+          "tag": "verb-preposition-dropped",
+          "ru": "«Подождём друг друга» обходится без предлога, а wait — нет: wait for each other.",
+          "en": "Russian «подождём друг друга» has no preposition, but wait needs for here: wait for each other."
+        },
+        {
+          "text": "We were too far each from other. Let's wait for each other next time.",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "В русском «от» стоит в середине, в английском — перед each other: from each other.",
+          "en": "Russian puts «от» in the middle, but in English from goes before each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Our coach and this commentator have known ___ since their first League tournament.",
+      "full": "Our coach and this commentator have known each other since their first League tournament.",
+      "options": [
+        {
+          "text": "themselves",
+          "right": false,
+          "tag": "reflexive-for-each-other",
+          "ru": "Themselves — «себя». Здесь двое знакомы между собой, то есть знают друг друга: each other.",
+          "en": "Themselves means their own selves. Here the coach knows the commentator, and the commentator knows the coach: each other."
+        },
+        {
+          "text": "each other",
+          "right": true,
+          "tag": null,
+          "ru": "Тренер знает комментатора, а комментатор — тренера: «друг друга», each other.",
+          "en": "The coach knows the commentator, and the commentator knows the coach: they know each other."
+        },
+        {
+          "text": "each others",
+          "right": false,
+          "tag": "each-others",
+          "ru": "Их двое, но -s у each other не появляется: known each other.",
+          "en": "They are two people, but each other still takes no -s: known each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "How do you two stay alive for so long?",
+      "full": "Easy! We're healers, so we look after each other.",
+      "options": [
+        {
+          "text": "Easy! We're healers, so we look each after other.",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "В «друг о друге» предлог в середине, а в английском after стоит перед each other: look after each other.",
+          "en": "Russian puts the preposition in the middle, but in English after goes before each other."
+        },
+        {
+          "text": "Easy! We're healers, so we look after each other.",
+          "right": true,
+          "tag": null,
+          "ru": "«Заботимся друг о друге»: look after someone, поэтому after стоит перед each other.",
+          "en": "You look after someone, so after goes before each other: look after each other."
+        },
+        {
+          "text": "Easy! We're healers, so we look after each others.",
+          "right": false,
+          "tag": "each-others",
+          "ru": "Healers — с -s, а each other — без: look after each other.",
+          "en": "Healers has an -s, but each other does not: look after each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": true,
+      "sentence": "Look! The two Reinhardts ran straight ___, and now they're on the floor!",
+      "full": "Look! The two Reinhardts ran straight at each other, and now they're on the floor!",
+      "options": [
+        {
+          "text": "each at other",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "В «друг на друга» предлог в середине, а в английском перед each other: at each other.",
+          "en": "Russian puts «на» in the middle, but in English at goes before each other."
+        },
+        {
+          "text": "at themselves",
+          "right": false,
+          "tag": "reflexive-for-each-other",
+          "ru": "Themselves — «на себя», а побежать на самого себя нельзя. Здесь «друг на друга»: at each other.",
+          "en": "Nobody can run at their own self. One Reinhardt ran at the other: at each other."
+        },
+        {
+          "text": "at each other",
+          "right": true,
+          "tag": null,
+          "ru": "Один бежал на другого, а тот на него: «друг на друга», at each other.",
+          "en": "One ran at the other, and the other ran at him: at each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Reinhardt — огромный рыцарь с молотом"
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Did you start team night without me?",
+      "full": "Of course not! We always wait for each other.",
+      "options": [
+        {
+          "text": "Of course not! We always wait for each other.",
+          "right": true,
+          "tag": null,
+          "ru": "«Ждём друг друга»: после wait нужен for, а за ним each other.",
+          "en": "They wait for you, and you wait for them. After wait, you need for: wait for each other."
+        },
+        {
+          "text": "Of course not! We always wait each other.",
+          "right": false,
+          "tag": "verb-preposition-dropped",
+          "ru": "«Ждём» обходится без предлога, а wait — нет: wait for each other.",
+          "en": "Russian «ждём» takes no preposition, but wait needs for here: wait for each other."
+        },
+        {
+          "text": "Of course not! We always wait for ourselves.",
+          "right": false,
+          "tag": "reflexive-for-each-other",
+          "ru": "Ourselves — «себя». Но друзья ждут не себя, а друг друга: wait for each other.",
+          "en": "Ourselves means our own selves. Friends wait for each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как сказать: «Новички увидели себя в повторе. Они всё время натыкались друг на друга!»?",
+      "full": "The new players saw themselves in the replay. They kept running into each other!",
+      "options": [
+        {
+          "text": "The new players saw each other in the replay. They kept running into each other!",
+          "right": false,
+          "tag": "reflexive-for-each-other",
+          "ru": "Saw each other — «увидели друг друга». А здесь каждый увидел себя: saw themselves.",
+          "en": "Saw each other means «увидели друг друга». For «увидели себя», say saw themselves."
+        },
+        {
+          "text": "The new players saw themselves in the replay. They kept running each into other!",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "Each other не разрывают предлогом: into each other.",
+          "en": "Do not put the preposition inside each other: into each other."
+        },
+        {
+          "text": "The new players saw themselves in the replay. They kept running into each other!",
+          "right": true,
+          "tag": null,
+          "ru": "«Увидели себя» — saw themselves, «друг на друга» — into each other.",
+          "en": "For «себя», say themselves. For «друг на друга», say into each other, with into first."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Our old Overwatch team doesn't play any more, but we still ___ every New Year.",
+      "full": "Our old Overwatch team doesn't play any more, but we still see each other every New Year.",
+      "options": [
+        {
+          "text": "see",
+          "right": false,
+          "tag": "each-other-left-out",
+          "ru": "Видимся с кем? После see здесь нужны слова each other, их не заменит русское «-ся».",
+          "en": "See who? Russian has «-ся», but in English see needs each other here."
+        },
+        {
+          "text": "see each other",
+          "right": true,
+          "tag": null,
+          "ru": "«Видимся» — see each other: я вижу их, они меня.",
+          "en": "«Видимся» is see each other: I see them, and they see me."
+        },
+        {
+          "text": "see ourselves",
+          "right": false,
+          "tag": "reflexive-for-each-other",
+          "ru": "Ourselves — «себя», как в зеркале. А «видимся» — друг с другом: see each other.",
+          "en": "Ourselves is for our own faces, for example in a mirror. Friends who meet see each other."
+        },
+        {
+          "text": "see each others",
+          "right": false,
+          "tag": "each-others",
+          "ru": "Each other не меняется, -s не нужно: see each other.",
+          "en": "Each other does not change here, so no -s: see each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": true,
+      "sentence": "Как сказать: «Мы с лекарем весь матч искали друг друга, но отлично повеселились!»?",
+      "full": "My healer and I spent the whole match looking for each other, but we enjoyed ourselves!",
+      "options": [
+        {
+          "text": "My healer and I spent the whole match looking for each other, but we enjoyed ourselves!",
+          "right": true,
+          "tag": null,
+          "ru": "«Искали друг друга» — looking for each other. «Повеселились» — enjoyed ourselves: после enjoy здесь нужно ourselves.",
+          "en": "For «друг друга», say each other. For «повеселились», say enjoyed ourselves: we had a good time."
+        },
+        {
+          "text": "My healer and I spent the whole match looking for each other, but we enjoyed each other!",
+          "right": false,
+          "tag": "reflexive-for-each-other",
+          "ru": "«Повеселиться» — enjoy yourself, а для «мы» — enjoy ourselves. Each other, «друг друга», здесь не подходит.",
+          "en": "To enjoy yourself is to have a good time. My healer and I are we, so say enjoyed ourselves, not each other."
+        },
+        {
+          "text": "My healer and I spent the whole match looking for each others, but we enjoyed ourselves!",
+          "right": false,
+          "tag": "each-others",
+          "ru": "Формы each others нет: looking for each other.",
+          "en": "There is no form each others: say looking for each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Why do you play with Nadia? You two like such different heroes!",
+      "full": "That's exactly why! She plays tanks, I play healers, and we learn from each other.",
+      "options": [
+        {
+          "text": "That's exactly why! She plays tanks, I play healers, and we learn from each others.",
+          "right": false,
+          "tag": "each-others",
+          "ru": "На конце each other нет -s: learn from each other.",
+          "en": "Each other has no -s at the end: learn from each other."
+        },
+        {
+          "text": "That's exactly why! She plays tanks, I play healers, and we learn each from other.",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "Так стоит русское «друг у друга». В английском from идёт перед each other: from each other.",
+          "en": "This is the order of Russian «друг у друга». In English from goes before each other."
+        },
+        {
+          "text": "That's exactly why! She plays tanks, I play healers, and we learn from each other.",
+          "right": true,
+          "tag": null,
+          "ru": "«Учимся друг у друга»: from стоит перед each other.",
+          "en": "I learn from her, and she learns from me. From goes before each other: from each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как сказать: «В клубе мы сидим спиной друг к другу и слушаем друг друга в голосовом чате»?",
+      "full": "At the club we sit with our backs to each other and listen to each other in voice chat.",
+      "options": [
+        {
+          "text": "At the club we sit with our backs to each other and listen to each other in voice chat.",
+          "right": true,
+          "tag": null,
+          "ru": "«Друг к другу» — to each other: to стоит впереди. После listen тоже нужен to: listen to each other.",
+          "en": "My back is to you, and your back is to me: to each other. Listen takes to as well: listen to each other."
+        },
+        {
+          "text": "At the club we sit with our backs each to other and listen to each other in voice chat.",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "В русском «к» стоит в середине, а в английском to идёт перед each other: to each other.",
+          "en": "Russian puts «к» in the middle, but in English to goes before each other."
+        },
+        {
+          "text": "At the club we sit with our backs to each other and listen each other in voice chat.",
+          "right": false,
+          "tag": "verb-preposition-dropped",
+          "ru": "«Слушаем друг друга» обходится без предлога, а listen — нет: listen to each other.",
+          "en": "Russian «слушаем друг друга» has no preposition, but listen needs to here: listen to each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    }
+  ],
+  "placement": []
+}

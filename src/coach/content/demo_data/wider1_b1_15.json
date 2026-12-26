@@ -1,0 +1,1729 @@
+{
+  "exercises": [
+    {
+      "theme": "b1-during-while",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": true,
+      "sentence": "___ I was reading about Briar's abilities, she killed me twice!",
+      "full": "While I was reading about Briar's abilities, she killed me twice!",
+      "options": [
+        {
+          "text": "During",
+          "right": false,
+          "tag": "during-before-clause",
+          "ru": "During ставят перед существительным: during the match. А I was reading — целое предложение, тут while.",
+          "en": "During goes before a noun: during the match. But I was reading is a whole clause, so use while."
+        },
+        {
+          "text": "Until",
+          "right": false,
+          "tag": "until-for-while",
+          "ru": "Until — «до того момента, как». Здесь «пока» значит «в то время как»: while.",
+          "en": "Until means up to a moment. Here the two things happened at the same time: while."
+        },
+        {
+          "text": "While",
+          "right": true,
+          "tag": null,
+          "ru": "Дальше целое предложение, I was reading, и всё происходило одновременно: while.",
+          "en": "A whole clause follows, I was reading, and both things happened at the same time: while."
+        },
+        {
+          "text": "Meanwhile",
+          "right": false,
+          "tag": "meanwhile-for-while",
+          "ru": "Meanwhile — наречие «тем временем», оно не присоединяет одно предложение к другому. Нужен союз while.",
+          "en": "Meanwhile is an adverb, «тем временем». It cannot join two clauses. Here you need while."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Briar — Брайар, чемпион в League of Legends"
+    },
+    {
+      "theme": "b1-during-while",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Can you cover my lane ___ a minute? I'm almost dead, so I need to go back to base.",
+      "full": "Can you cover my lane for a minute? I'm almost dead, so I need to go back to base.",
+      "options": [
+        {
+          "text": "on",
+          "right": false,
+          "tag": "on-for-length",
+          "ru": "«На минуту» так и тянет перевести с on, но перед длительностью здесь нужно for: for a minute.",
+          "en": "Russian «на минуту» suggests on, but before this length of time English uses for: for a minute."
+        },
+        {
+          "text": "for",
+          "right": true,
+          "tag": null,
+          "ru": "A minute — это сколько времени нужна помощь. Перед таким сроком стоит for.",
+          "en": "A minute says how long the player needs help. Before a length of time like this, use for."
+        },
+        {
+          "text": "during",
+          "right": false,
+          "tag": "during-for-length",
+          "ru": "During отвечает на вопрос «когда?»: during the match. А a minute — это «как долго?», поэтому for.",
+          "en": "During tells us when: during the match. A minute tells us how long, so use for."
+        },
+        {
+          "text": "since",
+          "right": false,
+          "tag": "since-for-for",
+          "ru": "Since ставят перед моментом начала: since Monday. А a minute — длительность, поэтому for.",
+          "en": "Since goes before a starting point: since Monday. A minute is a length of time, so use for."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "cover my lane — постоять на моей линии вместо меня"
+    },
+    {
+      "theme": "b1-during-while",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "I was on my phone ___ the meeting at our club, and now I'm playing support on Sunday!",
+      "full": "I was on my phone during the meeting at our club, and now I'm playing support on Sunday!",
+      "options": [
+        {
+          "text": "during",
+          "right": true,
+          "tag": null,
+          "ru": "The meeting — событие, названное существительным. «Во время собрания» — during the meeting.",
+          "en": "The meeting is a noun, the name of an event. For «во время собрания», say during the meeting."
+        },
+        {
+          "text": "while",
+          "right": false,
+          "tag": "while-before-noun",
+          "ru": "«Пока шло собрание» было бы while с глаголом. Перед одним the meeting нужно during.",
+          "en": "While would work with a verb: while we were talking. Before the meeting alone, use during."
+        },
+        {
+          "text": "on",
+          "right": false,
+          "tag": "on-for-during",
+          "ru": "«На собрании» не переводят как on the meeting. Во время события — during.",
+          "en": "Russian says «на собрании», but on the meeting is wrong here. Say during the meeting."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "support — саппорт, игрок, который помогает команде"
+    },
+    {
+      "theme": "b1-during-while",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Did you get any sleep at the club's all-night League party?",
+      "full": "A little. I slept for twenty minutes during the last break.",
+      "options": [
+        {
+          "text": "A little. I slept for twenty minutes while the last break.",
+          "right": false,
+          "tag": "while-before-noun",
+          "ru": "The last break — существительное без глагола. «Во время перерыва» — during the last break.",
+          "en": "The last break is a noun with no verb after it. Say during the last break."
+        },
+        {
+          "text": "A little. I slept for twenty minutes during the last break.",
+          "right": true,
+          "tag": null,
+          "ru": "Сколько спал — for twenty minutes. Когда — during the last break, потому что break здесь существительное.",
+          "en": "How long? For twenty minutes. When? During the last break, because break is a noun here."
+        },
+        {
+          "text": "A little. I slept since twenty minutes during the last break.",
+          "right": false,
+          "tag": "since-for-for",
+          "ru": "Since называет начало: since midnight. Twenty minutes — это длительность, поэтому for.",
+          "en": "Since names a start: since midnight. Twenty minutes is a length of time, so say for twenty minutes."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-during-while",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "There's a ward in this bush! Is it yours?",
+      "full": "Yes! I put it there while you were buying items.",
+      "options": [
+        {
+          "text": "Yes! I put it there during you were buying items.",
+          "right": false,
+          "tag": "during-before-clause",
+          "ru": "После during здесь нужно существительное, например during the fight. Перед you were buying ставим while.",
+          "en": "Here during needs a noun, for example during the fight. Before you were buying, use while."
+        },
+        {
+          "text": "Yes! I put it there until you were buying items.",
+          "right": false,
+          "tag": "until-for-while",
+          "ru": "Until — «до того момента, как». А здесь «пока» значит «в то время как»: одни покупали, другие ставили вард. Нужно while.",
+          "en": "Until means up to a moment. But this happened at the same time as the shopping: while."
+        },
+        {
+          "text": "Yes! I put it there while you were buying items.",
+          "right": true,
+          "tag": null,
+          "ru": "You were buying items — целое предложение, и всё случилось в это же время: while.",
+          "en": "You were buying items is a whole clause, and it all happened at the same time: while."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "ward — вард, тотем, который открывает часть карты"
+    },
+    {
+      "theme": "b1-during-while",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": true,
+      "sentence": "Как сказать: «Во время финала Worlds весь наш клуб пять часов просидел на полу»?",
+      "full": "During the Worlds final, our whole club sat on the floor for five hours.",
+      "options": [
+        {
+          "text": "While the Worlds final, our whole club sat on the floor for five hours.",
+          "right": false,
+          "tag": "while-before-noun",
+          "ru": "The Worlds final — существительное, глагола при нём нет. «Во время финала» — during the Worlds final.",
+          "en": "The Worlds final is a noun with no verb after it, so say during the Worlds final."
+        },
+        {
+          "text": "During the Worlds final, our whole club sat on the floor since five hours.",
+          "right": false,
+          "tag": "since-for-for",
+          "ru": "Since ставят перед началом: since noon. Five hours — это сколько просидели, поэтому for.",
+          "en": "Since goes before a start: since noon. Five hours says how long they sat, so use for."
+        },
+        {
+          "text": "During the Worlds final, our whole club sat on the floor during five hours.",
+          "right": false,
+          "tag": "during-for-length",
+          "ru": "Первое during верно, а five hours — это «как долго?». Здесь нужно for five hours.",
+          "en": "The first during is right, but five hours tells us how long. Say for five hours."
+        },
+        {
+          "text": "During the Worlds final, our whole club sat on the floor for five hours.",
+          "right": true,
+          "tag": null,
+          "ru": "«Во время финала» — during + существительное, «пять часов» — for + длительность.",
+          "en": "During goes before the noun, the Worlds final. For goes before the length of time, five hours."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Worlds — чемпионат мира по League of Legends"
+    },
+    {
+      "theme": "b1-during-while",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Where's our Yasuo tonight?",
+      "full": "He's gone to Almaty for three days. Can you play mid?",
+      "options": [
+        {
+          "text": "He's gone to Almaty for three days. Can you play mid?",
+          "right": true,
+          "tag": null,
+          "ru": "«На три дня» — срок поездки, а перед сроком стоит for: for three days.",
+          "en": "Three days is the length of the trip, so it takes for: for three days."
+        },
+        {
+          "text": "He's gone to Almaty on three days. Can you play mid?",
+          "right": false,
+          "tag": "on-for-length",
+          "ru": "«На три дня» — не on three days. Срок поездки в английском идёт с for.",
+          "en": "Russian says «на три дня», but the length of a trip takes for in English, not on."
+        },
+        {
+          "text": "He's gone to Almaty during three days. Can you play mid?",
+          "right": false,
+          "tag": "during-for-length",
+          "ru": "During ставят перед событием: during the trip. Three days — это срок поездки, поэтому for.",
+          "en": "During goes before an event: during the trip. Three days is how long the trip is, so use for."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "mid — мид, центральная линия на карте"
+    },
+    {
+      "theme": "b1-during-while",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Why is everyone so quiet? Is my sound off?",
+      "full": "No! We never talk during champion select, but we sing while the game is loading.",
+      "options": [
+        {
+          "text": "No! We never talk while champion select, but we sing while the game is loading.",
+          "right": false,
+          "tag": "while-before-noun",
+          "ru": "Второе while верно, а champion select — название этапа, без глагола. Здесь during champion select.",
+          "en": "The second while is right, but champion select is a noun with no verb. Say during champion select."
+        },
+        {
+          "text": "No! We never talk during champion select, but we sing while the game is loading.",
+          "right": true,
+          "tag": null,
+          "ru": "Champion select — существительное, поэтому during. The game is loading — предложение с глаголом, поэтому while.",
+          "en": "Champion select is a noun, so it takes during. The game is loading is a clause with a verb, so it takes while."
+        },
+        {
+          "text": "No! We never talk during champion select, but we sing during the game is loading.",
+          "right": false,
+          "tag": "during-before-clause",
+          "ru": "Первое during верно, а the game is loading — целое предложение. Перед ним ставим while.",
+          "en": "The first during is right, but the game is loading is a whole clause. Before it, use while."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "champion select — выбор чемпионов перед игрой"
+    },
+    {
+      "theme": "b1-during-while",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Their Roadhog hooked me ___ I was typing \"good luck\" in the chat!",
+      "full": "Their Roadhog hooked me while I was typing \"good luck\" in the chat!",
+      "options": [
+        {
+          "text": "during",
+          "right": false,
+          "tag": "during-before-clause",
+          "ru": "During подошло бы к существительному: during the match. А тут I was typing, предложение с глаголом: while.",
+          "en": "During would fit a noun: during the match. Here we have I was typing, a clause with a verb: while."
+        },
+        {
+          "text": "while",
+          "right": true,
+          "tag": null,
+          "ru": "I was typing — целое предложение: крюк прилетел в то самое время, поэтому while.",
+          "en": "I was typing is a whole clause. The hook came at that same time, so use while."
+        },
+        {
+          "text": "until",
+          "right": false,
+          "tag": "until-for-while",
+          "ru": "«Пока» здесь значит «в то время как», а не «до тех пор, пока не». Поэтому while.",
+          "en": "Until means up to a moment. The hook came in the middle of the typing, so use while."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "hook — здесь: зацепить крюком и притянуть"
+    },
+    {
+      "theme": "b1-during-while",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": true,
+      "sentence": "Hold the point ___ twenty more seconds, and we'll win!",
+      "full": "Hold the point for twenty more seconds, and we'll win!",
+      "options": [
+        {
+          "text": "for",
+          "right": true,
+          "tag": null,
+          "ru": "Twenty more seconds — сколько ещё держать точку. Это длительность, поэтому for.",
+          "en": "Twenty more seconds says how long to hold the point. It is a length of time, so use for."
+        },
+        {
+          "text": "during",
+          "right": false,
+          "tag": "during-for-length",
+          "ru": "During — «во время» чего-то: during the match. Для «ещё двадцать секунд» нужно for.",
+          "en": "During goes with an event: during the match. For a length like twenty more seconds, use for."
+        },
+        {
+          "text": "since",
+          "right": false,
+          "tag": "since-for-for",
+          "ru": "Since показывает, с какого момента: since the first round. А здесь — как долго: for.",
+          "en": "Since shows the start: since the first round. Here we say how long: for."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "the point — точка, которую защищает команда"
+    },
+    {
+      "theme": "b1-during-while",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Our biology teacher drew Winston on the board ___ the lesson about gorillas. She plays Overwatch too!",
+      "full": "Our biology teacher drew Winston on the board during the lesson about gorillas. She plays Overwatch too!",
+      "options": [
+        {
+          "text": "while",
+          "right": false,
+          "tag": "while-before-noun",
+          "ru": "«Пока» перед глаголом — while: while she was teaching. Здесь только the lesson, поэтому during.",
+          "en": "While fits before a clause: while she was teaching. Here we only have the lesson, a noun, so use during."
+        },
+        {
+          "text": "on",
+          "right": false,
+          "tag": "on-for-during",
+          "ru": "«На уроке» — не on the lesson. Когда что-то происходит во время урока, говорят during the lesson.",
+          "en": "Russian says «на уроке», but on the lesson is wrong here. Say during the lesson."
+        },
+        {
+          "text": "during",
+          "right": true,
+          "tag": null,
+          "ru": "The lesson about gorillas — событие, названное существительным. «Во время урока» — during the lesson.",
+          "en": "The lesson about gorillas is a noun, the name of an event. So say during the lesson."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Winston — Уинстон, горилла-учёный в Overwatch"
+    },
+    {
+      "theme": "b1-during-while",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Wow, where did you get that huge Reinhardt hammer?",
+      "full": "I've borrowed it from the cosplay club for a week.",
+      "options": [
+        {
+          "text": "I've borrowed it from the cosplay club on a week.",
+          "right": false,
+          "tag": "on-for-length",
+          "ru": "«Взять на неделю» по-английски не on a week. Срок идёт с for: borrow it for a week.",
+          "en": "Russian says «на неделю», but here English needs for, not on: borrow it for a week."
+        },
+        {
+          "text": "I've borrowed it from the cosplay club during a week.",
+          "right": false,
+          "tag": "during-for-length",
+          "ru": "During ставят перед событием: during the show. A week здесь — срок, поэтому for.",
+          "en": "During goes before an event: during the show. Here a week is a length of time, so use for."
+        },
+        {
+          "text": "I've borrowed it from the cosplay club since a week.",
+          "right": false,
+          "tag": "since-for-for",
+          "ru": "Since требует точки начала: since Monday. A week — это срок, поэтому for a week.",
+          "en": "Since needs a starting point: since Monday. A week is a length of time, so say for a week."
+        },
+        {
+          "text": "I've borrowed it from the cosplay club for a week.",
+          "right": true,
+          "tag": null,
+          "ru": "«На неделю» — срок, на который взяли молот. Для срока нужно for: for a week.",
+          "en": "A week is how long you can keep the hammer. For this length of time, use for."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-during-while",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "How does Nadir know where all the health packs are?",
+      "full": "He found them while he was waiting for us last night.",
+      "options": [
+        {
+          "text": "He found them while he was waiting for us last night.",
+          "right": true,
+          "tag": null,
+          "ru": "He was waiting for us — целое предложение. Искал и ждал одновременно: while.",
+          "en": "He was waiting for us is a whole clause. He looked and waited at the same time: while."
+        },
+        {
+          "text": "He found them during he was waiting for us last night.",
+          "right": false,
+          "tag": "during-before-clause",
+          "ru": "During не ставят перед he was waiting: это предложение с глаголом. Нужно while.",
+          "en": "During does not go before he was waiting, because that is a clause with a verb. Use while."
+        },
+        {
+          "text": "He found them until he was waiting for us last night.",
+          "right": false,
+          "tag": "until-for-while",
+          "ru": "Until значит «до того момента, как». А он нашёл аптечки в то время, пока ждал: while.",
+          "en": "Until means up to a moment. But the waiting and the looking happened at the same time: while."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "health pack — аптечка на карте"
+    },
+    {
+      "theme": "b1-during-while",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": true,
+      "sentence": "Как сказать: «Пока вся их команда искала нашу Сомбру, мы довезли груз до конца»?",
+      "full": "While their whole team was looking for our Sombra, we pushed the payload to the end.",
+      "options": [
+        {
+          "text": "During their whole team was looking for our Sombra, we pushed the payload to the end.",
+          "right": false,
+          "tag": "during-before-clause",
+          "ru": "During — «во время» + существительное: during the fight. Перед предложением their team was looking нужно while.",
+          "en": "During goes with a noun: during the fight. Before the clause their whole team was looking, use while."
+        },
+        {
+          "text": "While their whole team was looking for our Sombra, we pushed the payload to the end.",
+          "right": true,
+          "tag": null,
+          "ru": "«Пока» здесь — «в то время как», а дальше целое предложение: while.",
+          "en": "Here «пока» means at the same time, and a whole clause follows: while."
+        },
+        {
+          "text": "Until their whole team was looking for our Sombra, we pushed the payload to the end.",
+          "right": false,
+          "tag": "until-for-while",
+          "ru": "Until — это «пока не», до какого-то момента. А здесь искали и везли груз одновременно: while.",
+          "en": "Until means up to a moment. Here the looking and the pushing happened at the same time: while."
+        },
+        {
+          "text": "Meanwhile their whole team was looking for our Sombra, we pushed the payload to the end.",
+          "right": false,
+          "tag": "meanwhile-for-while",
+          "ru": "Meanwhile — «тем временем», а не «пока». Это наречие, оно не связывает две части, нужен союз while.",
+          "en": "Meanwhile is «тем временем», not «пока». It is an adverb and cannot join the two parts, so use while."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "payload — груз, который команда везёт по карте"
+    },
+    {
+      "theme": "b1-during-while",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как сказать: «Гэндзи, остановись на минутку, пока я тебя лечу!»",
+      "full": "Genji, stop for a moment while I heal you!",
+      "options": [
+        {
+          "text": "Genji, stop on a moment while I heal you!",
+          "right": false,
+          "tag": "on-for-length",
+          "ru": "«На минутку» — это срок, и предлог on тут не подходит: for a moment.",
+          "en": "Russian says «на минутку», but on does not fit this length of time. Say for a moment."
+        },
+        {
+          "text": "Genji, stop during a moment while I heal you!",
+          "right": false,
+          "tag": "during-for-length",
+          "ru": "A moment отвечает на вопрос «на сколько?», поэтому for. During — «во время»: during the match.",
+          "en": "A moment answers the question how long, so use for. During goes before an event: during the match."
+        },
+        {
+          "text": "Genji, stop for a moment while I heal you!",
+          "right": true,
+          "tag": null,
+          "ru": "«На минутку» — срок: for a moment. «Пока я тебя лечу» — предложение: while I heal you.",
+          "en": "A moment is a length of time: for. I heal you is a whole clause: while."
+        },
+        {
+          "text": "Genji, stop for a moment during I heal you!",
+          "right": false,
+          "tag": "during-before-clause",
+          "ru": "For a moment верно. А I heal you — предложение с глаголом, перед ним нужно while.",
+          "en": "For a moment is right. But I heal you is a clause with a verb, so put while before it."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Genji — Гэндзи, очень быстрый ниндзя из Overwatch"
+    },
+    {
+      "theme": "b1-during-while",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Did Lev's Overwatch friends behave themselves?",
+      "full": "Almost! One of them shouted \"Heroes never die!\" during the wedding.",
+      "options": [
+        {
+          "text": "Almost! One of them shouted \"Heroes never die!\" while the wedding.",
+          "right": false,
+          "tag": "while-before-noun",
+          "ru": "После while здесь нет глагола, только the wedding. С одним существительным — during.",
+          "en": "There is no verb here, only the wedding. Before this noun alone, use during."
+        },
+        {
+          "text": "Almost! One of them shouted \"Heroes never die!\" on the wedding.",
+          "right": false,
+          "tag": "on-for-during",
+          "ru": "«На свадьбе» — не on the wedding. Во время события — during the wedding.",
+          "en": "Russian says «на свадьбе», but on the wedding is wrong here. Say during the wedding."
+        },
+        {
+          "text": "Almost! One of them shouted \"Heroes never die!\" during the wedding.",
+          "right": true,
+          "tag": null,
+          "ru": "The wedding — событие, названное существительным: «во время свадьбы» — during the wedding.",
+          "en": "The wedding is a noun, the name of an event. So say during the wedding."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Heroes never die! — Герои не умирают! (фраза Мерси)"
+    },
+    {
+      "theme": "b1-until-by",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": true,
+      "sentence": "Our coach wants a replay from each of us. I have to send mine ___ Thursday, and I only have terrible ones!",
+      "full": "Our coach wants a replay from each of us. I have to send mine by Thursday, and I only have terrible ones!",
+      "options": [
+        {
+          "text": "until",
+          "right": false,
+          "tag": "until-for-by",
+          "ru": "Until — о том, что длится: wait until Thursday. А отправить один реплей — одно действие к сроку: by.",
+          "en": "Until is for something that goes on: wait until Thursday. Sending one replay is one act with a deadline: by."
+        },
+        {
+          "text": "by",
+          "right": true,
+          "tag": null,
+          "ru": "Четверг — крайний срок: реплей отправляют в этот день или раньше. Для срока — by.",
+          "en": "Thursday is a deadline: you send the replay on that day or earlier. That is by Thursday."
+        },
+        {
+          "text": "to",
+          "right": false,
+          "tag": "to-for-by",
+          "ru": "«К четвергу» — не to Thursday. To закрывает период, from Monday to Thursday, а крайний срок — это by.",
+          "en": "To can end a period: from Monday to Thursday. But a deadline, «к четвергу», is by Thursday."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "replay — реплей, запись сыгранного матча"
+    },
+    {
+      "theme": "b1-until-by",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "We're on stage for our League final, but we can't touch our keyboards until the referee ___ us the signal.",
+      "full": "We're on stage for our League final, but we can't touch our keyboards until the referee gives us the signal.",
+      "options": [
+        {
+          "text": "gives",
+          "right": true,
+          "tag": null,
+          "ru": "Речь о будущем, но после until стоит настоящее время. The referee — третье лицо, поэтому gives.",
+          "en": "This is about the future, but until takes the present here. After the referee, the verb needs -s: gives."
+        },
+        {
+          "text": "give",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Настоящее время верно, но the referee — это один человек, he или she. Нужно -s: gives.",
+          "en": "The present is right, but the referee is one person, he or she. The verb needs -s: gives."
+        },
+        {
+          "text": "will give",
+          "right": false,
+          "tag": "will-after-when",
+          "ru": "По-русски «даст», но после until о будущем говорят в настоящем времени, без will: gives.",
+          "en": "Russian uses the future here, but after until English uses the present, with no will: gives."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "referee — судья"
+    },
+    {
+      "theme": "b1-until-by",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Their Lux is coming! Wait in the bush ___ past, and then jump out.",
+      "full": "Their Lux is coming! Wait in the bush until she goes past, and then jump out.",
+      "options": [
+        {
+          "text": "until she doesn't go",
+          "right": false,
+          "tag": "until-with-not",
+          "ru": "«Не» из «пока не пройдёт» не переводим: until уже значит «до того момента, как».",
+          "en": "Do not translate the Russian «не» here. Until already means up to that moment: until she goes past."
+        },
+        {
+          "text": "until she will go",
+          "right": false,
+          "tag": "will-after-when",
+          "ru": "«Пройдёт» — будущее, но после until здесь настоящее время: until she goes past.",
+          "en": "The moment is in the future, but after until we use the present here: until she goes past."
+        },
+        {
+          "text": "while she doesn't go",
+          "right": false,
+          "tag": "while-not-for-until",
+          "ru": "While — «в то время как». «Ждать, пока не пройдёт» — это until, и глагол без not.",
+          "en": "While means at the same time as. To wait up to a moment, use until and a verb with no not: until she goes."
+        },
+        {
+          "text": "until she goes",
+          "right": true,
+          "tag": null,
+          "ru": "«Пока она не пройдёт» — until + настоящее время, без not и без will: until she goes past.",
+          "en": "Wait up to that moment: until + the present, with no not and no will: until she goes past."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Lux — Люкс, чемпион в League of Legends"
+    },
+    {
+      "theme": "b1-until-by",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как сказать: «Нина будет ждать нас до семи, поэтому последнюю рейтинговую игру нам нужно закончить к шести»?",
+      "full": "Nina will wait for us until seven, so we need to finish our last ranked game by six.",
+      "options": [
+        {
+          "text": "Nina will wait for us by seven, so we need to finish our last ranked game by six.",
+          "right": false,
+          "tag": "by-for-until",
+          "ru": "By six верно, а ожидание длится до семи, это не крайний срок. Здесь until seven.",
+          "en": "By six is right. But the waiting goes on up to seven, and that is not a deadline: until seven."
+        },
+        {
+          "text": "Nina will wait for us until seven, so we need to finish our last ranked game until six.",
+          "right": false,
+          "tag": "until-for-by",
+          "ru": "Until seven верно, а закончить игру — одно действие к сроку: by six.",
+          "en": "Until seven is right. But finishing the game is one act with a deadline: by six."
+        },
+        {
+          "text": "Nina will wait for us until seven, so we need to finish our last ranked game by six.",
+          "right": true,
+          "tag": null,
+          "ru": "Нина ждёт всё время до семи: until seven. А закончить игру нужно к сроку: by six.",
+          "en": "The waiting goes on up to seven: until seven. Finishing the game has a deadline: by six."
+        },
+        {
+          "text": "Nina will wait for us until seven, so we need to finish our last ranked game to six.",
+          "right": false,
+          "tag": "to-for-by",
+          "ru": "«К шести» здесь — крайний срок, а его называют с by: by six.",
+          "en": "Russian «к шести» suggests to, but here it is a deadline, and a deadline takes by: by six."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-until-by",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Can you play one more match with us?",
+      "full": "Not now! I have to pay for our Worlds tickets by ten, or we'll lose them.",
+      "options": [
+        {
+          "text": "Not now! I have to pay for our Worlds tickets by ten, or we'll lose them.",
+          "right": true,
+          "tag": null,
+          "ru": "Десять — крайний срок, билеты надо оплатить не позже. Поэтому by ten.",
+          "en": "Ten is the deadline: you pay at ten or earlier. So say by ten."
+        },
+        {
+          "text": "Not now! I have to pay for our Worlds tickets until ten, or we'll lose them.",
+          "right": false,
+          "tag": "until-for-by",
+          "ru": "Until ten значило бы, что оплата тянется до десяти. А это одно действие к сроку: by ten.",
+          "en": "Until ten means that the paying goes on up to ten. But it is one act with a deadline: by ten."
+        },
+        {
+          "text": "Not now! I have to pay for our Worlds tickets to ten, or we'll lose them.",
+          "right": false,
+          "tag": "to-for-by",
+          "ru": "«К десяти» здесь не to ten. Крайний срок по-английски — by ten.",
+          "en": "Russian says «к десяти», but an English deadline takes by, not to: by ten."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Worlds — чемпионат мира по League of Legends"
+    },
+    {
+      "theme": "b1-until-by",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "The Nexus is down, it's over! Shall I turn the stream off?",
+      "full": "Not yet! Let's wait until the winners lift the cup.",
+      "options": [
+        {
+          "text": "Not yet! Let's wait until the winners don't lift the cup.",
+          "right": false,
+          "tag": "until-with-not",
+          "ru": "Лишнее don't: until уже передаёт всё «пока не». Правильно until the winners lift.",
+          "en": "Don't is extra. Until already carries the meaning of «пока не»: until the winners lift."
+        },
+        {
+          "text": "Not yet! Let's wait until the winners lift the cup.",
+          "right": true,
+          "tag": null,
+          "ru": "«Пока не поднимут» — until + настоящее время, без not и без will: until the winners lift.",
+          "en": "They wait up to that moment: until + the present, with no not and no will."
+        },
+        {
+          "text": "Not yet! Let's wait until the winners will lift the cup.",
+          "right": false,
+          "tag": "will-after-when",
+          "ru": "Кубок ещё поднимут, но после until здесь настоящее время, без will: until the winners lift.",
+          "en": "It is still in the future, but after until we use the present here, with no will: until the winners lift."
+        },
+        {
+          "text": "Not yet! Let's wait while the winners don't lift the cup.",
+          "right": false,
+          "tag": "while-not-for-until",
+          "ru": "Дословное «пока не поднимут». Ждать до какого-то момента — wait until, и глагол без don't.",
+          "en": "This copies «пока не» word for word. To wait up to a moment is to wait until, and the verb has no don't."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Nexus — Нексус, главное здание базы: без него игра проиграна"
+    },
+    {
+      "theme": "b1-until-by",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": true,
+      "sentence": "Подруга играет свой первый матч. Как сказать: «Продолжай снимать, пока Алина не разрушит свою первую башню!»",
+      "full": "Keep filming until Alina destroys her first tower!",
+      "options": [
+        {
+          "text": "Keep filming until Alina destroys her first tower!",
+          "right": true,
+          "tag": null,
+          "ru": "Снимать нужно до этого момента: until. Дальше настоящее время с -s: Alina destroys.",
+          "en": "The filming goes on up to that moment: until. Then comes the present with -s: Alina destroys."
+        },
+        {
+          "text": "Keep filming until Alina destroy her first tower!",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Until верно, но для Alina в настоящем времени глаголу нужно -s: destroys.",
+          "en": "Until is right, but after Alina the present verb needs -s: destroys."
+        },
+        {
+          "text": "Keep filming while Alina doesn't destroy her first tower!",
+          "right": false,
+          "tag": "while-not-for-until",
+          "ru": "«Пока не» здесь — одно слово until, а не while + not: until Alina destroys.",
+          "en": "Here «пока не» is one word, until, not while with a negative verb: until Alina destroys."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-until-by",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Is your Ahri drawing ready for the contest?",
+      "full": "Almost! I'm staying at my desk until ten, because I need to finish her tails by Friday.",
+      "options": [
+        {
+          "text": "Almost! I'm staying at my desk by ten, because I need to finish her tails by Friday.",
+          "right": false,
+          "tag": "by-for-until",
+          "ru": "By Friday верно, а работа за столом длится до десяти. Это не срок, поэтому until ten.",
+          "en": "By Friday is right. But sitting there goes on up to ten, and that is not a deadline: until ten."
+        },
+        {
+          "text": "Almost! I'm staying at my desk until ten, because I need to finish her tails until Friday.",
+          "right": false,
+          "tag": "until-for-by",
+          "ru": "Until ten верно, а закончить — одно действие, и пятница — его крайний срок: by Friday.",
+          "en": "Until ten is right. But to finish is one act, and Friday is its deadline: by Friday."
+        },
+        {
+          "text": "Almost! I'm staying at my desk until ten, because I need to finish her tails by Friday.",
+          "right": true,
+          "tag": null,
+          "ru": "Сидеть за столом — до десяти: until ten. Закончить хвосты нужно к сроку: by Friday.",
+          "en": "Sitting there goes on up to ten: until ten. Finishing the tails has a deadline: by Friday."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Ahri — Ари, девушка-лиса с девятью хвостами"
+    },
+    {
+      "theme": "b1-until-by",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "I've drawn Bastion on the birthday card for our coach. You need to sign it ___ tomorrow evening!",
+      "full": "I've drawn Bastion on the birthday card for our coach. You need to sign it by tomorrow evening!",
+      "options": [
+        {
+          "text": "until",
+          "right": false,
+          "tag": "until-for-by",
+          "ru": "Until подошло бы к тому, что длится: wait until tomorrow evening. Подписать — одно действие к сроку: by.",
+          "en": "Until fits something that goes on: wait until tomorrow evening. To sign a card is one act with a deadline: by."
+        },
+        {
+          "text": "to",
+          "right": false,
+          "tag": "to-for-by",
+          "ru": "«К завтрашнему вечеру» — не to tomorrow evening. Если это крайний срок, нужно by.",
+          "en": "Russian says «к вечеру», but for a deadline English uses by, not to: by tomorrow evening."
+        },
+        {
+          "text": "by",
+          "right": true,
+          "tag": null,
+          "ru": "Завтрашний вечер — крайний срок: подписать можно и раньше, но не позже. Это by tomorrow evening.",
+          "en": "Tomorrow evening is the deadline: you sign the card then or earlier. That is by tomorrow evening."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Bastion — Бастион, робот из Overwatch"
+    },
+    {
+      "theme": "b1-until-by",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Mercy, wait on the roof ___ you. Their Tracer is looking for you!",
+      "full": "Mercy, wait on the roof until I call you. Their Tracer is looking for you!",
+      "options": [
+        {
+          "text": "until I don't call",
+          "right": false,
+          "tag": "until-with-not",
+          "ru": "Из русского «пока не позову» пришло лишнее not. По-английски until I call.",
+          "en": "This not comes from the Russian «пока не позову». In English, say until I call."
+        },
+        {
+          "text": "until I call",
+          "right": true,
+          "tag": null,
+          "ru": "«Пока не позову» — until + настоящее время: until I call. Ни not, ни will не нужны.",
+          "en": "Mercy waits up to that moment: until + the present, until I call, with no not and no will."
+        },
+        {
+          "text": "until I will call",
+          "right": false,
+          "tag": "will-after-when",
+          "ru": "«Позову» — будущее, но после until здесь ставят настоящее: until I call.",
+          "en": "The call is in the future, but after until we use the present here: until I call."
+        },
+        {
+          "text": "while I don't call",
+          "right": false,
+          "tag": "while-not-for-until",
+          "ru": "Это «пока не» слово в слово. «Ждать до того момента, как» — wait until: until I call.",
+          "en": "This is «пока не» word for word. To wait up to a moment is to wait until: until I call."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-until-by",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "I'm staying in the practice range until my aim ___ better!",
+      "full": "I'm staying in the practice range until my aim gets better!",
+      "options": [
+        {
+          "text": "gets",
+          "right": true,
+          "tag": null,
+          "ru": "После until о будущем — настоящее время. Для my aim местоимение — it, поэтому с -s: gets.",
+          "en": "After until, we use the present for the future here. For my aim the pronoun is it, so add -s: gets."
+        },
+        {
+          "text": "get",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Время верное, но my aim можно заменить на it, значит глаголу нужно -s: gets.",
+          "en": "The tense is right, but for my aim the pronoun is it, so the verb needs -s: gets."
+        },
+        {
+          "text": "will get",
+          "right": false,
+          "tag": "will-after-when",
+          "ru": "«Станет лучше» — будущее, но после until здесь will не ставят: until my aim gets better.",
+          "en": "Russian uses the future here, but English has no will after until in this sentence: until my aim gets better."
+        },
+        {
+          "text": "doesn't get",
+          "right": false,
+          "tag": "until-with-not",
+          "ru": "«Пока не станет лучше» — «не» остаётся в русском. Until my aim gets better.",
+          "en": "Russian has «не» here, but the English verb takes no not: until my aim gets better."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "aim — здесь: меткость, прицеливание"
+    },
+    {
+      "theme": "b1-until-by",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": true,
+      "sentence": "Как сказать: «Я побуду хилером, пока Диля не освободится: ей нужно отправить перевод к девяти»?",
+      "full": "I'll play healer until Dilya is free: she has to send a translation by nine.",
+      "options": [
+        {
+          "text": "I'll play healer until Dilya will be free: she has to send a translation by nine.",
+          "right": false,
+          "tag": "will-after-when",
+          "ru": "By nine верно, а после until о будущем здесь говорят без will: until Dilya is free.",
+          "en": "By nine is right. But after until we use the present for the future here: until Dilya is free."
+        },
+        {
+          "text": "I'll play healer until Dilya is free: she has to send a translation until nine.",
+          "right": false,
+          "tag": "until-for-by",
+          "ru": "Первое until верно. А отправить перевод — одно действие к сроку: by nine.",
+          "en": "The first until is right. But sending the translation is one act with a deadline: by nine."
+        },
+        {
+          "text": "I'll play healer until Dilya is free: she has to send a translation to nine.",
+          "right": false,
+          "tag": "to-for-by",
+          "ru": "«К девяти» — крайний срок. По-английски это by nine, а не to nine.",
+          "en": "Nine is the deadline here. Russian says «к девяти», but English says by nine, not to nine."
+        },
+        {
+          "text": "I'll play healer until Dilya is free: she has to send a translation by nine.",
+          "right": true,
+          "tag": null,
+          "ru": "Играть до этого момента: until + настоящее время, Dilya is free. Отправить — к сроку: by nine.",
+          "en": "The playing goes on up to a moment: until + the present, Dilya is free. Sending has a deadline: by nine."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-until-by",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Can I join your Overwatch game tonight?",
+      "full": "Sure! Please send me your BattleTag by eight, and I'll invite you.",
+      "options": [
+        {
+          "text": "Sure! Please send me your BattleTag until eight, and I'll invite you.",
+          "right": false,
+          "tag": "until-for-by",
+          "ru": "Until eight подошло бы к wait: ждать до восьми. А отправить ник — одно действие к сроку: by eight.",
+          "en": "Until eight fits wait: wait until eight. But sending a name is one act with a deadline: by eight."
+        },
+        {
+          "text": "Sure! Please send me your BattleTag by eight, and I'll invite you.",
+          "right": true,
+          "tag": null,
+          "ru": "Восемь — крайний срок: ник нужно прислать в восемь или раньше. Поэтому by.",
+          "en": "Eight is the deadline: the message must come at eight or earlier. So use by."
+        },
+        {
+          "text": "Sure! Please send me your BattleTag to eight, and I'll invite you.",
+          "right": false,
+          "tag": "to-for-by",
+          "ru": "«Прислать к восьми» — send it by eight. Предлог to крайний срок не вводит.",
+          "en": "Russian says «к восьми», but in English to does not name a deadline. Say by eight."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "BattleTag — ник с номером, по нему добавляют в друзья"
+    },
+    {
+      "theme": "b1-until-by",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Help! I've just lost my mech!",
+      "full": "Hide behind us until you get a new one!",
+      "options": [
+        {
+          "text": "Hide behind us until you get a new one!",
+          "right": true,
+          "tag": null,
+          "ru": "«Пока не получишь» — until + настоящее время, без not и will: until you get.",
+          "en": "You hide up to that moment: until + the present, with no not and no will: until you get."
+        },
+        {
+          "text": "Hide behind us until you don't get a new one!",
+          "right": false,
+          "tag": "until-with-not",
+          "ru": "Русское «не» здесь не переводят: until уже значит «пока не». Нужно until you get.",
+          "en": "The Russian «не» is not translated here. Until is enough: until you get a new one."
+        },
+        {
+          "text": "Hide behind us until you will get a new one!",
+          "right": false,
+          "tag": "will-after-when",
+          "ru": "Новый мех — в будущем, но после until здесь настоящее время: until you get.",
+          "en": "The new mech is in the future, but after until we use the present here: until you get."
+        },
+        {
+          "text": "Hide behind us while you don't get a new one!",
+          "right": false,
+          "tag": "while-not-for-until",
+          "ru": "«Пока не получишь» нельзя перевести как while + not. До этого момента — until you get.",
+          "en": "Do not copy «пока не» as while + not. For up to that moment, say until you get."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "mech — мех, боевой робот, в котором сидит D.Va"
+    },
+    {
+      "theme": "b1-until-by",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Shall we practise on King's Row on Saturday morning?",
+      "full": "OK, but wait until I wake up. I stay in bed until ten at weekends!",
+      "options": [
+        {
+          "text": "OK, but wait until I will wake up. I stay in bed until ten at weekends!",
+          "right": false,
+          "tag": "will-after-when",
+          "ru": "Until ten верно, а в части until I wake up will не нужно, хотя речь о будущем.",
+          "en": "Until ten is right. But in the part until I wake up there is no will. The present is enough for the future here."
+        },
+        {
+          "text": "OK, but wait until I wake up. I stay in bed by ten at weekends!",
+          "right": false,
+          "tag": "by-for-until",
+          "ru": "Until I wake up верно. А лежать в кровати можно до десяти, это не крайний срок: stay in bed until ten.",
+          "en": "Until I wake up is right. But staying in bed goes on up to ten, and that is not a deadline: until ten."
+        },
+        {
+          "text": "OK, but wait until I wake up. I stay in bed until ten at weekends!",
+          "right": true,
+          "tag": null,
+          "ru": "После первого until — настоящее время, I wake up. А лежать в кровати — до десяти: until ten.",
+          "en": "After the first until comes the present, I wake up. Staying in bed goes on up to ten: until ten."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "King's Row — Кингс Роу, карта в Overwatch"
+    },
+    {
+      "theme": "b1-until-by",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": true,
+      "sentence": "Как попросить: «Можешь защищать нашу Ану, пока наш танк не вернётся?»",
+      "full": "Can you protect our Ana until our tank gets back?",
+      "options": [
+        {
+          "text": "Can you protect our Ana while our tank doesn't get back?",
+          "right": false,
+          "tag": "while-not-for-until",
+          "ru": "«Пока не вернётся» — это until our tank gets back. While + not повторяет русский слово в слово.",
+          "en": "While + not copies «пока не» word for word. English says until our tank gets back."
+        },
+        {
+          "text": "Can you protect our Ana until our tank gets back?",
+          "right": true,
+          "tag": null,
+          "ru": "Защищать до этого момента — until, дальше настоящее время с -s: our tank gets back.",
+          "en": "Protect her up to that moment: until. Then comes the present with -s: our tank gets back."
+        },
+        {
+          "text": "Can you protect our Ana until our tank get back?",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Until верно, но our tank — это один игрок, поэтому глаголу нужно -s: gets back.",
+          "en": "Until is right, but our tank is one player here, so the verb needs -s: gets back."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "tank — танк, защитник, который идёт впереди команды"
+    },
+    {
+      "theme": "b1-although-but",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": true,
+      "sentence": "Although Teemo looks so sweet, ___ ban him in almost every game.",
+      "full": "Although Teemo looks so sweet, we ban him in almost every game.",
+      "options": [
+        {
+          "text": "but we",
+          "right": false,
+          "tag": "although-with-but",
+          "ru": "«Хотя…, но» — русская пара. В английском после although but не нужно: we ban him.",
+          "en": "«Хотя…, но» is a Russian pair. In English, although is enough, so the word but is extra: we ban him."
+        },
+        {
+          "text": "we",
+          "right": true,
+          "tag": null,
+          "ru": "Although уже связало две части, поэтому вторая начинается сразу с we.",
+          "en": "Although already joins the two parts, so the second one starts right with we."
+        },
+        {
+          "text": "however we",
+          "right": false,
+          "tag": "although-with-however",
+          "ru": "«Однако» здесь лишнее: although уже показало контраст, и вторая часть идёт без however.",
+          "en": "Although already shows the contrast, so the second part does not need however: we ban him."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "ban — запретить чемпиона на эту игру"
+    },
+    {
+      "theme": "b1-although-but",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Why are you playing support today? You love mid!",
+      "full": "I gave mid to Selim, even though it was my turn!",
+      "options": [
+        {
+          "text": "I gave mid to Selim, even it was my turn!",
+          "right": false,
+          "tag": "even-without-though",
+          "ru": "Even само по себе — «даже», две части оно не связывает. «Хотя была моя очередь» — even though it was my turn.",
+          "en": "Even alone means «даже» and does not join two clauses here. For «хотя», say even though it was my turn."
+        },
+        {
+          "text": "I gave mid to Selim, even though it was my turn!",
+          "right": true,
+          "tag": null,
+          "ru": "Even though — «хотя». Оно открывает вторую часть и само связывает её с первой.",
+          "en": "Even though means «хотя». It opens the second part and joins it to the first one on its own."
+        },
+        {
+          "text": "Although it was my turn, but I gave mid to Selim!",
+          "right": false,
+          "tag": "although-with-but",
+          "ru": "Although уже значит «хотя», и but в начале второй части лишнее: I gave mid to Selim.",
+          "en": "Although already means «хотя», so but cannot open the second part here: I gave mid to Selim."
+        },
+        {
+          "text": "Although it was my turn, however I gave mid to Selim!",
+          "right": false,
+          "tag": "although-with-however",
+          "ru": "Although и however говорят об одном и том же контрасте. Оставь although, дальше просто I gave.",
+          "en": "Although and however show the same contrast twice. Keep although, and then just say I gave."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "mid — мид, центральная линия на карте"
+    },
+    {
+      "theme": "b1-although-but",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "I heard you through the wall! Was that a ranked game?",
+      "full": "No! We couldn't stop shouting, even though it was only a practice game.",
+      "options": [
+        {
+          "text": "No! We couldn't stop shouting, even it was only a practice game.",
+          "right": false,
+          "tag": "even-without-though",
+          "ru": "Even само по себе — «даже». Чтобы сказать «хотя это была…», нужно even though.",
+          "en": "Even alone means «даже» and cannot join these two parts. For «хотя», say even though."
+        },
+        {
+          "text": "No! Although it was only a practice game, but we couldn't stop shouting.",
+          "right": false,
+          "tag": "although-with-but",
+          "ru": "Начало верное, но «хотя» уже есть в although. Вторую часть but не открывает: we couldn't.",
+          "en": "The start is right, but although is enough. The word but cannot open the second part here: we couldn't."
+        },
+        {
+          "text": "No! We couldn't stop shouting, even though it was only a practice game.",
+          "right": true,
+          "tag": null,
+          "ru": "Even though целиком значит «хотя» и может стоять во второй части. Другой союз не нужен.",
+          "en": "Even though, both words together, means «хотя». It can open the second part, with no other linker."
+        },
+        {
+          "text": "No! Although it was only a practice game, however we couldn't stop shouting.",
+          "right": false,
+          "tag": "although-with-however",
+          "ru": "Although уже показывает контраст, however его повторяет. Нужно просто we couldn't.",
+          "en": "Although already shows the contrast, and however repeats it. Just say we couldn't."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-although-but",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": true,
+      "sentence": "Как сказать: «Хотя они забрали всех драконов, но игру выиграли мы»?",
+      "full": "They took every dragon, but we won the game.",
+      "options": [
+        {
+          "text": "They took every dragon, but we won the game.",
+          "right": true,
+          "tag": null,
+          "ru": "Один союз на две части: здесь это but, а «хотя» не переводим.",
+          "en": "One linker for the two parts: here it is but, and there is no word for «хотя»."
+        },
+        {
+          "text": "Although they took every dragon, but we won the game.",
+          "right": false,
+          "tag": "although-with-but",
+          "ru": "Два союза сразу, как в «хотя…, но». Оставь один: или although, или but.",
+          "en": "These are two linkers at once, as in «хотя…, но». Keep one of them: although or but."
+        },
+        {
+          "text": "Although they took every dragon, however we won the game.",
+          "right": false,
+          "tag": "although-with-however",
+          "ru": "Although уже значит «хотя», и however во второй части лишнее. Можно и с одним but, без although.",
+          "en": "Although already means «хотя», so however is extra in the second part. Or use but alone, with no although."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-although-but",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "How was your first game as a jungler?",
+      "full": "Fun, although it was a bit lonely in there!",
+      "options": [
+        {
+          "text": "Fun, even it was a bit lonely in there!",
+          "right": false,
+          "tag": "even-without-though",
+          "ru": "Even — это «даже». Чтобы сказать «хотя было одиноко», нужно even though или although.",
+          "en": "Even means «даже». To say «хотя», you need even though or although before it was."
+        },
+        {
+          "text": "Fun, although it was a bit lonely in there!",
+          "right": true,
+          "tag": null,
+          "ru": "Although может стоять и во второй части: it was a bit lonely. Другой союз не нужен.",
+          "en": "Although can open the second part too: although it was a bit lonely. No other linker is needed."
+        },
+        {
+          "text": "Although it was a bit lonely in there, but I had fun!",
+          "right": false,
+          "tag": "although-with-but",
+          "ru": "Although в начале уже есть, поэтому вторая часть идёт без but: I had fun.",
+          "en": "Although is already at the start, so the second part has no but: I had fun."
+        },
+        {
+          "text": "Although it was a bit lonely in there, however I had fun!",
+          "right": false,
+          "tag": "although-with-however",
+          "ru": "«Хотя…, однако» здесь по-английски не скажешь. После части с although идёт просто I had fun.",
+          "en": "Russian may say «хотя…, однако», but English does not. After the although part, just say I had fun."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "jungler — лесник, игрок, который ходит по лесу между линиями"
+    },
+    {
+      "theme": "b1-although-but",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "На фестивале. Как сказать: «Никос весь день ходил в костюме Волибира, хотя было очень жарко»?",
+      "full": "Nikos wore his Volibear costume all day, even though it was very hot.",
+      "options": [
+        {
+          "text": "Nikos wore his Volibear costume all day, even it was very hot.",
+          "right": false,
+          "tag": "even-without-though",
+          "ru": "Перед it was одного even мало: это «даже», а не «хотя». Нужно even though.",
+          "en": "Before it was, even alone is not enough: it means «даже». Say even though."
+        },
+        {
+          "text": "Although it was very hot, but Nikos wore his Volibear costume all day.",
+          "right": false,
+          "tag": "although-with-but",
+          "ru": "But здесь дублирует although. Без but всё верно: Although it was very hot, Nikos wore…",
+          "en": "The word but repeats the work of although. Take it out: Although it was very hot, Nikos wore..."
+        },
+        {
+          "text": "Although it was very hot, however Nikos wore his Volibear costume all day.",
+          "right": false,
+          "tag": "although-with-however",
+          "ru": "Although уже связало части, и however тут лишнее: Although it was very hot, Nikos wore…",
+          "en": "Although already joins the parts, so take however out: Although it was very hot, Nikos wore..."
+        },
+        {
+          "text": "Nikos wore his Volibear costume all day, even though it was very hot.",
+          "right": true,
+          "tag": null,
+          "ru": "«Хотя» — even though, оно может открывать и вторую часть. Больше ничего не нужно.",
+          "en": "Even though means «хотя», and it can open the second part. Nothing else is needed."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Volibear — Волибир, огромный медведь из League of Legends"
+    },
+    {
+      "theme": "b1-although-but",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Did you catch their Ezreal?",
+      "full": "No! There were three of us, but he got away.",
+      "options": [
+        {
+          "text": "No! Although there were three of us, but he got away.",
+          "right": false,
+          "tag": "although-with-but",
+          "ru": "Although и but вместе — калька с «хотя…, но». Убери одно из них.",
+          "en": "Although and but together copy the Russian «хотя…, но». Take one of them out."
+        },
+        {
+          "text": "No! Although there were three of us, however he got away.",
+          "right": false,
+          "tag": "although-with-however",
+          "ru": "После части с although не ставят however. Скажи с одним but или с одним although.",
+          "en": "However does not go after the although part. Use but alone or although alone."
+        },
+        {
+          "text": "No! There were three of us, but he got away.",
+          "right": true,
+          "tag": null,
+          "ru": "Две части связывает одно but. Although в начале тогда не нужно.",
+          "en": "One but joins the two parts. Then there is no although at the start."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Ezreal — Эзреаль, чемпион в League of Legends"
+    },
+    {
+      "theme": "b1-although-but",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как сказать: «Хотя Рёта не говорит по-русски, мы прекрасно понимаем его пинги»?",
+      "full": "Even though Ryota doesn't speak Russian, we understand his pings perfectly.",
+      "options": [
+        {
+          "text": "Even though Ryota doesn't speak Russian, we understand his pings perfectly.",
+          "right": true,
+          "tag": null,
+          "ru": "Even though открывает первую часть, а вторая начинается сразу с we.",
+          "en": "Even though opens the first part, and the second part starts right with we."
+        },
+        {
+          "text": "Though Ryota doesn't speak Russian, but we understand his pings perfectly.",
+          "right": false,
+          "tag": "although-with-but",
+          "ru": "Though тоже значит «хотя», поэтому but во второй части лишнее: we understand.",
+          "en": "Though means «хотя» too, so the word but is extra in the second part: we understand."
+        },
+        {
+          "text": "Though Ryota doesn't speak Russian, however we understand his pings perfectly.",
+          "right": false,
+          "tag": "although-with-however",
+          "ru": "However повторяет то, что уже сказало though. После запятой нужно просто we understand.",
+          "en": "However repeats the meaning of though. After the comma, just say we understand."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "ping — пинг, сигнал для команды на карте"
+    },
+    {
+      "theme": "b1-although-but",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": true,
+      "sentence": "Как сказать: «Хотя у нашего Торбьорна короткие ноги, он первым добрался до точки!»",
+      "full": "Even though our Torbjörn has short legs, he reached the point first!",
+      "options": [
+        {
+          "text": "Though our Torbjörn has short legs, but he reached the point first!",
+          "right": false,
+          "tag": "although-with-but",
+          "ru": "Though и but делают одну работу. Though уже есть, поэтому but не нужно: he reached.",
+          "en": "Though and but do the same job. We already have though, so drop but: he reached."
+        },
+        {
+          "text": "Though our Torbjörn has short legs, however he reached the point first!",
+          "right": false,
+          "tag": "although-with-however",
+          "ru": "Дословно вышло бы «хотя…, однако». После части с though сразу идёт he reached, без however.",
+          "en": "This copies «хотя…, однако». After the part with though, just say he reached, with no however."
+        },
+        {
+          "text": "Even though our Torbjörn has short legs, he reached the point first!",
+          "right": true,
+          "tag": null,
+          "ru": "Even though уже связывает части, поэтому вторая начинается сразу с подлежащего: he reached.",
+          "en": "Even though already joins the parts, so the second one starts right with the subject: he reached."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Torbjörn — Торбьорн, невысокий бородатый инженер"
+    },
+    {
+      "theme": "b1-although-but",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Though all the players in that Overwatch club are over sixty, ___ push the payload faster than us!",
+      "full": "Though all the players in that Overwatch club are over sixty, they push the payload faster than us!",
+      "options": [
+        {
+          "text": "but they",
+          "right": false,
+          "tag": "although-with-but",
+          "ru": "Though тоже значит «хотя», и but после него во второй части лишнее: they push.",
+          "en": "Though means «хотя» too, so the word but is extra in the second part: they push."
+        },
+        {
+          "text": "they",
+          "right": true,
+          "tag": null,
+          "ru": "Though — то же «хотя», что и although. Одного союза хватает, вторая часть начинается с they.",
+          "en": "Though means the same as although. One linker is enough, so the second part starts with they."
+        },
+        {
+          "text": "however they",
+          "right": false,
+          "tag": "although-with-however",
+          "ru": "Контраст уже выражен словом though. However его повторяет, нужно просто they push.",
+          "en": "Though already shows the contrast. However repeats it, so just say they push."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "payload — груз, который команда везёт по карте"
+    },
+    {
+      "theme": "b1-although-but",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Is it safe on the point now?",
+      "full": "Not yet! Even though it's quiet, their Reaper is around here somewhere.",
+      "options": [
+        {
+          "text": "Not yet! Even it's quiet, their Reaper is around here somewhere.",
+          "right": false,
+          "tag": "even-without-though",
+          "ru": "Пропало though: одно even значит «даже» и не связывает две части. Нужно even though it's quiet.",
+          "en": "Though is missing. Even alone means «даже» and does not join two clauses. Say even though it's quiet."
+        },
+        {
+          "text": "Not yet! Even though it's quiet, but their Reaper is around here somewhere.",
+          "right": false,
+          "tag": "although-with-but",
+          "ru": "Even though верно, а but в начале второй части лишнее: «хотя» уже сказано.",
+          "en": "Even though is right, but the word but is extra at the start of the second part: just say their Reaper is."
+        },
+        {
+          "text": "Not yet! Even though it's quiet, however their Reaper is around here somewhere.",
+          "right": false,
+          "tag": "although-with-however",
+          "ru": "Even though верно, а however во второй части его повторяет. Просто their Reaper is.",
+          "en": "Even though is right, but however repeats its meaning in the second part. Just say their Reaper is."
+        },
+        {
+          "text": "Not yet! Even though it's quiet, their Reaper is around here somewhere.",
+          "right": true,
+          "tag": null,
+          "ru": "Even though вместе — «хотя». После запятой сразу their Reaper is, второй союз не нужен.",
+          "en": "Even though, both words together, means «хотя». After the comma comes their Reaper is, with no second linker."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Reaper — Жнец, герой Overwatch: нападает из-за спины"
+    },
+    {
+      "theme": "b1-although-but",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": true,
+      "sentence": "Как сказать: «Хотя я обожаю играть за Мерси, но в жизни я боюсь крови»?",
+      "full": "I love playing Mercy, but in real life I'm afraid of blood.",
+      "options": [
+        {
+          "text": "Although I love playing Mercy, but in real life I'm afraid of blood.",
+          "right": false,
+          "tag": "although-with-but",
+          "ru": "В русском «хотя» и «но» уживаются, а здесь нужно выбрать: although или but.",
+          "en": "Russian can use «хотя» and «но» together. Here you must choose one: although or but."
+        },
+        {
+          "text": "I love playing Mercy, but in real life I'm afraid of blood.",
+          "right": true,
+          "tag": null,
+          "ru": "Контраст выражает одно but. «Хотя» из русской фразы при этом не переводим.",
+          "en": "One but shows the contrast. Then the Russian «хотя» is not translated."
+        },
+        {
+          "text": "Although I love playing Mercy, however in real life I'm afraid of blood.",
+          "right": false,
+          "tag": "although-with-however",
+          "ru": "Although в первой части и however во второй вместе не ставят. Хватит одного but или одного although.",
+          "en": "Do not put although in the first part and however in the second. One but or one although is enough."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Mercy — Мерси, врач в Overwatch"
+    },
+    {
+      "theme": "b1-although-but",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "What do you think of the new Overwatch map?",
+      "full": "It's beautiful, although it's really easy to fall off!",
+      "options": [
+        {
+          "text": "It's beautiful, although it's really easy to fall off!",
+          "right": true,
+          "tag": null,
+          "ru": "Although стоит во второй части, и это правильно: оно само связывает две мысли.",
+          "en": "Although is in the second part here, and that is right. It joins the two ideas on its own."
+        },
+        {
+          "text": "It's beautiful, even it's really easy to fall off!",
+          "right": false,
+          "tag": "even-without-though",
+          "ru": "Even it's — не «хотя». Нужен союз although или even though: although it's easy.",
+          "en": "Even it's does not mean «хотя». You need although or even though here."
+        },
+        {
+          "text": "Although it's really easy to fall off, but it's beautiful!",
+          "right": false,
+          "tag": "although-with-but",
+          "ru": "Although открыло первую часть, значит вторая идёт без but: it's beautiful.",
+          "en": "Although opens the first part, so the second one has no but: it's beautiful."
+        },
+        {
+          "text": "Although it's really easy to fall off, however it's beautiful!",
+          "right": false,
+          "tag": "although-with-however",
+          "ru": "Первая часть верная, а however лишнее: после запятой сразу it's beautiful.",
+          "en": "The first part is right, but however is extra: after the comma, just say it's beautiful."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-although-but",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как сказать: «Мы написали соперникам \"good game\", хотя это был наш худший матч за всё время»?",
+      "full": "We wrote \"good game\" to the other team, even though it was our worst match ever.",
+      "options": [
+        {
+          "text": "We wrote \"good game\" to the other team, even it was our worst match ever.",
+          "right": false,
+          "tag": "even-without-though",
+          "ru": "«Хотя это был» — even though it was. Без though остаётся только «даже».",
+          "en": "Without though, even only means «даже». For «хотя это был», say even though it was."
+        },
+        {
+          "text": "Although it was our worst match ever, but we wrote \"good game\" to the other team.",
+          "right": false,
+          "tag": "although-with-but",
+          "ru": "Порядок частей может быть любым, но союз один. Although уже есть, поэтому без but: we wrote.",
+          "en": "The two parts can go in either order, but with one linker. Although is here, so drop but: we wrote."
+        },
+        {
+          "text": "We wrote \"good game\" to the other team, even though it was our worst match ever.",
+          "right": true,
+          "tag": null,
+          "ru": "Even though открывает вторую часть и значит «хотя». Одного союза достаточно.",
+          "en": "Even though opens the second part and means «хотя». One linker is enough."
+        },
+        {
+          "text": "Although it was our worst match ever, however we wrote \"good game\" to the other team.",
+          "right": false,
+          "tag": "although-with-however",
+          "ru": "Начать с although можно, но тогда дальше просто we wrote, без however.",
+          "en": "You can start with although, but then the second part is just we wrote, with no however."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-although-but",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Which hero do you like best?",
+      "full": "Genji! I love his sword, even though I can't play him very well.",
+      "options": [
+        {
+          "text": "Genji! I love his sword, even though I can't play him very well.",
+          "right": true,
+          "tag": null,
+          "ru": "Even though — «хотя», оно может стоять и во второй части. Союз один.",
+          "en": "Even though means «хотя», and it can open the second part too. There is one linker."
+        },
+        {
+          "text": "Genji! Though I can't play him very well, but I love his sword.",
+          "right": false,
+          "tag": "although-with-but",
+          "ru": "But тут от русского «хотя…, но». После части с though говорим сразу I love.",
+          "en": "This but comes from the Russian «хотя…, но». After the part with though, go straight to I love."
+        },
+        {
+          "text": "Genji! Though I can't play him very well, however I love his sword.",
+          "right": false,
+          "tag": "although-with-however",
+          "ru": "However здесь не нужно: though уже противопоставило две мысли. Дальше просто I love.",
+          "en": "However is not needed here: though already sets the two ideas against each other. Just say I love."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-although-but",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Do you really play Overwatch with a controller?",
+      "full": "Yes! It was hard at first, but now I can't play any other way.",
+      "options": [
+        {
+          "text": "Yes! Although it was hard at first, but now I can't play any other way.",
+          "right": false,
+          "tag": "although-with-but",
+          "ru": "Although и but — два союза на одну пару мыслей. Хватит одного, второй убери.",
+          "en": "Although and but are two linkers for one pair of ideas. One is enough, so take the other out."
+        },
+        {
+          "text": "Yes! It was hard at first, but now I can't play any other way.",
+          "right": true,
+          "tag": null,
+          "ru": "Две части соединяет одно but, поэтому первая начинается просто с it was, без although.",
+          "en": "One but joins the two parts, so the first one starts simply with it was, with no although."
+        },
+        {
+          "text": "Yes! Although it was hard at first, however now I can't play any other way.",
+          "right": false,
+          "tag": "although-with-however",
+          "ru": "However после although лишнее. Верно с одним союзом: although в первой части или but во второй.",
+          "en": "However is extra after although. Use one linker: although in the first part or but in the second."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "controller — геймпад"
+    }
+  ],
+  "placement": []
+}

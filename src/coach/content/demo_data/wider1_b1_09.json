@@ -1,0 +1,1708 @@
+{
+  "exercises": [
+    {
+      "theme": "b1-preposition-at-end",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как спросить: «Вернись на линию, Милан! От кого ты убегаешь?»",
+      "full": "Come back to the lane, Milan! Who are you running away from?",
+      "options": [
+        {
+          "text": "Come back to the lane, Milan! Who you are running away from?",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "From на месте, но you are — порядок утверждения. В вопросе наоборот: are you.",
+          "en": "From is in the right place, but you are is the order of a statement. A question needs are you."
+        },
+        {
+          "text": "Come back to the lane, Milan! Who are you running away?",
+          "right": false,
+          "tag": "preposition-dropped-at-end",
+          "ru": "Потерялось «от»: run away from someone. В вопросе from никуда не делось, оно в конце.",
+          "en": "The word for «от» is missing: you run away from someone, and from stays at the end of the question."
+        },
+        {
+          "text": "Come back to the lane, Milan! Who are you running away from?",
+          "right": true,
+          "tag": null,
+          "ru": "«От кого ты убегаешь?»: run away from someone. В вопросе are стоит перед you, а from остаётся в конце.",
+          "en": "You run away from someone. In the question, are comes before you, and from stays at the end."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-preposition-at-end",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Please don't start Baron yet. It's too dangerous!",
+      "full": "What are you so worried about? They're all dead!",
+      "options": [
+        {
+          "text": "What are you so worried about? They're all dead!",
+          "right": true,
+          "tag": null,
+          "ru": "Worried about something: about остаётся в конце вопроса, а are стоит перед you.",
+          "en": "You are worried about something: about stays at the end of the question, and are comes before you."
+        },
+        {
+          "text": "What are you so worried? They're all dead!",
+          "right": false,
+          "tag": "preposition-dropped-at-end",
+          "ru": "Не хватает about: worried about something. С what в начале about всё равно нужно, в конце вопроса.",
+          "en": "About is missing: you are worried about something. With what at the start, about is still needed at the end."
+        },
+        {
+          "text": "What you are so worried about? They're all dead!",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "You are — порядок утверждения. В вопросе are встаёт перед you: What are you so worried about?",
+          "en": "You are is the order of a statement. In a question, are goes before you: What are you so worried about?"
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Baron — Барон, огромный монстр: его обычно бьют всей командой"
+    },
+    {
+      "theme": "b1-preposition-at-end",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как спросить: «Костя уже спит. С кем я могу сегодня сыграть в дуо?»",
+      "full": "Kostya's already asleep. Who can I play duo with tonight?",
+      "options": [
+        {
+          "text": "Kostya's already asleep. Who I can play duo with tonight?",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "I can — порядок утверждения. В вопросе can встаёт перед I: Who can I play duo with?",
+          "en": "I can is the order of a statement. In a question, can goes before I: Who can I play duo with?"
+        },
+        {
+          "text": "Kostya's already asleep. Who can I play duo with tonight?",
+          "right": true,
+          "tag": null,
+          "ru": "Play with someone: вопрос начинается с who, with остаётся в конце, а can стоит перед I.",
+          "en": "You play with someone: the question starts with who, with stays at the end, and can comes before I."
+        },
+        {
+          "text": "Kostya's already asleep. Who can I play duo tonight?",
+          "right": false,
+          "tag": "preposition-dropped-at-end",
+          "ru": "«С» пропало: играют with someone. После duo нужно with.",
+          "en": "The word for «с» is missing: you play duo with someone, so put with after duo."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-preposition-at-end",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": true,
+      "sentence": "Remember the Yasuo ___ after the match last night? He's just sent us a friend request!",
+      "full": "Remember the Yasuo we talked to after the match last night? He's just sent us a friend request!",
+      "options": [
+        {
+          "text": "to who we talked",
+          "right": false,
+          "tag": "preposition-first-who",
+          "ru": "«С которым» начинается с предлога, но to who в описании не говорят. Нужно we talked to или, книжно, to whom we talked.",
+          "en": "«С которым» starts with a preposition, but to who is wrong in a description. Say we talked to or, formally, to whom we talked."
+        },
+        {
+          "text": "we talked",
+          "right": false,
+          "tag": "preposition-dropped-at-end",
+          "ru": "Не хватает to: talk to someone. Без него Ясуо никак не связан с talked.",
+          "en": "To is missing: you talk to someone. Without it, nothing links the Yasuo with talked."
+        },
+        {
+          "text": "to whom we talked to",
+          "right": false,
+          "tag": "preposition-doubled",
+          "ru": "To стоит дважды. Хватит одного: we talked to или, книжно, to whom we talked.",
+          "en": "To is here twice. One is enough: we talked to or, formally, to whom we talked."
+        },
+        {
+          "text": "we talked to",
+          "right": true,
+          "tag": null,
+          "ru": "Talk to someone: в описании человека to остаётся после глагола, the Yasuo we talked to.",
+          "en": "You talk to someone: in the description, to stays after the verb, the Yasuo we talked to."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "the Yasuo — здесь: игрок, который играл за чемпиона Ясуо"
+    },
+    {
+      "theme": "b1-preposition-at-end",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Why are you screaming? The match hasn't even started!",
+      "full": "The streamer I learned Ahri from is on our team!",
+      "options": [
+        {
+          "text": "The streamer from who I learned Ahri is on our team!",
+          "right": false,
+          "tag": "preposition-first-who",
+          "ru": "From who в описании человека не говорят: I learned Ahri from или, книжно, from whom I learned Ahri.",
+          "en": "From who is wrong in a description of a person: say I learned Ahri from or, formally, from whom I learned Ahri."
+        },
+        {
+          "text": "The streamer I learned Ahri from is on our team!",
+          "right": true,
+          "tag": null,
+          "ru": "Learn something from someone: from остаётся в конце описания, прямо перед is.",
+          "en": "You learn something from someone: from stays at the end of the description, just before is."
+        },
+        {
+          "text": "The streamer I learned Ahri from her is on our team!",
+          "right": false,
+          "tag": "pronoun-after-end-preposition",
+          "ru": "Her лишнее: о стримере уже сказано в the streamer. После from сразу идёт is.",
+          "en": "Her is extra: the streamer already names this person. After from comes is."
+        },
+        {
+          "text": "The streamer from whom I learned Ahri from is on our team!",
+          "right": false,
+          "tag": "preposition-doubled",
+          "ru": "From стоит дважды: перед whom и после Ahri. Оставь одно: I learned Ahri from или, книжно, from whom I learned Ahri.",
+          "en": "From is here twice, before whom and after Ahri. Keep one: I learned Ahri from or, formally, from whom I learned Ahri."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Ahri — Ари, чемпион в League of Legends"
+    },
+    {
+      "theme": "b1-preposition-at-end",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "I love this commentator! Is she the one ___ during last year's Worlds?",
+      "full": "I love this commentator! Is she the one we listened to during last year's Worlds?",
+      "options": [
+        {
+          "text": "we listened to",
+          "right": true,
+          "tag": null,
+          "ru": "Listen to someone: to остаётся после глагола, а she уже названа словами the one.",
+          "en": "You listen to someone: to stays after the verb, and the one already names this person."
+        },
+        {
+          "text": "we listened to her",
+          "right": false,
+          "tag": "pronoun-after-end-preposition",
+          "ru": "Her лишнее: the one и есть этот человек. После to ничего не добавляют.",
+          "en": "Her is extra: the one is already this person. Add nothing after to."
+        },
+        {
+          "text": "we listened",
+          "right": false,
+          "tag": "preposition-dropped-at-end",
+          "ru": "Listen требует to перед тем, кого слушают. По-русски «слушали кого», без предлога, поэтому to легко потерять.",
+          "en": "Listen needs to before a person. Russian «слушали кого» has no preposition, so to is easy to lose."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Worlds — чемпионат мира по League of Legends"
+    },
+    {
+      "theme": "b1-preposition-at-end",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": true,
+      "sentence": "The garage ___ has no heating, so our support wears gloves in winter.",
+      "full": "The garage we play in has no heating, so our support wears gloves in winter.",
+      "options": [
+        {
+          "text": "where we play in",
+          "right": false,
+          "tag": "where-plus-preposition",
+          "ru": "Where уже значит «в котором», поэтому in с ним лишнее. Либо we play in, либо where we play.",
+          "en": "Where already means «в котором», so in is extra. Say we play in or where we play."
+        },
+        {
+          "text": "we play in it",
+          "right": false,
+          "tag": "pronoun-after-end-preposition",
+          "ru": "It повторяет the garage. Гараж уже назван, после in ничего не нужно.",
+          "en": "It repeats the garage. The garage is already named, so nothing comes after in."
+        },
+        {
+          "text": "we play in",
+          "right": true,
+          "tag": null,
+          "ru": "Играют in a garage: in остаётся после глагола, и where уже не нужно.",
+          "en": "You play in a garage: in stays after the verb, and there is no need for where."
+        },
+        {
+          "text": "we play",
+          "right": false,
+          "tag": "preposition-dropped-at-end",
+          "ru": "Пропало «в»: играют в гараже, поэтому после play нужно in.",
+          "en": "In is missing: you don't play a garage, you play in it. Put in after play."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "support — саппорт: игрок, который помогает команде"
+    },
+    {
+      "theme": "b1-preposition-at-end",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как сказать: «Башня, под которой ты стоишь, сейчас упадёт!»?",
+      "full": "The tower you're standing under is going to fall!",
+      "options": [
+        {
+          "text": "The tower you're standing under is going to fall!",
+          "right": true,
+          "tag": null,
+          "ru": "Stand under something: under остаётся после standing, а дальше идёт is going to fall.",
+          "en": "You stand under something: under stays after standing, and then comes is going to fall."
+        },
+        {
+          "text": "The tower you're standing is going to fall!",
+          "right": false,
+          "tag": "preposition-dropped-at-end",
+          "ru": "Пропало «под»: стоят under the tower. Under нужно после standing.",
+          "en": "The word for «под» is missing: you stand under a tower. Put under after standing."
+        },
+        {
+          "text": "The tower you're standing under it is going to fall!",
+          "right": false,
+          "tag": "pronoun-after-end-preposition",
+          "ru": "It лишнее: башня уже названа в начале. После under сразу идёт is.",
+          "en": "It is extra: the tower is already named at the start. After under comes is."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-preposition-at-end",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "What ___, Baptiste? You've just saved the whole team!",
+      "full": "What are you sorry for, Baptiste? You've just saved the whole team!",
+      "options": [
+        {
+          "text": "are you sorry",
+          "right": false,
+          "tag": "preposition-dropped-at-end",
+          "ru": "Пропало «за»: sorry for something. В вопросе for нужно в конце.",
+          "en": "The word for «за» is missing: you are sorry for something. The question needs for at the end."
+        },
+        {
+          "text": "are you sorry for",
+          "right": true,
+          "tag": null,
+          "ru": "«За что ты извиняешься?»: sorry for something. For остаётся в конце вопроса, а are стоит перед you.",
+          "en": "You are sorry for something: for stays at the end of the question, and are comes before you."
+        },
+        {
+          "text": "you are sorry for",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "Это порядок утверждения. В вопросе are встаёт перед you: What are you sorry for?",
+          "en": "This is the order of a statement. In a question, are goes before you: What are you sorry for?"
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Baptiste — Батист, герой-медик"
+    },
+    {
+      "theme": "b1-preposition-at-end",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Go left! No, left! Left! Oh, come on!",
+      "full": "Who are you shouting at? There's only me here!",
+      "options": [
+        {
+          "text": "Who you are shouting at? There's only me here!",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "В вопросе нужно are you, а не you are: Who are you shouting at?",
+          "en": "A question needs are you, not you are: Who are you shouting at?"
+        },
+        {
+          "text": "Who are you shouting? There's only me here!",
+          "right": false,
+          "tag": "preposition-dropped-at-end",
+          "ru": "Пропало «на»: shout at someone. В вопросе at остаётся в конце.",
+          "en": "The word for «на» is missing: you shout at someone. In the question, at stays at the end."
+        },
+        {
+          "text": "Who are you shouting at? There's only me here!",
+          "right": true,
+          "tag": null,
+          "ru": "Shout at someone — «кричать на кого-то»: at остаётся в конце вопроса, are стоит перед you.",
+          "en": "You shout at someone: at stays at the end of the question, and are comes before you."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-preposition-at-end",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как спросить: «На какой скин ты копишь?»",
+      "full": "Which skin are you saving up for?",
+      "options": [
+        {
+          "text": "Which skin are you saving up for?",
+          "right": true,
+          "tag": null,
+          "ru": "Save up for something: which skin в начале, for в конце, а are перед you.",
+          "en": "You save up for something: which skin is at the start, for is at the end, and are comes before you."
+        },
+        {
+          "text": "Which skin are you saving up?",
+          "right": false,
+          "tag": "preposition-dropped-at-end",
+          "ru": "Копят for something. Без for «на» из вопроса пропало.",
+          "en": "You save up for something. Without for, the word for «на» is lost."
+        },
+        {
+          "text": "Which skin you are saving up for?",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "For на месте, но в вопросе are стоит перед you: are you saving up.",
+          "en": "For is in the right place, but in a question are comes before you: are you saving up."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-preposition-at-end",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": true,
+      "sentence": "The scary Roadhog ___ all evening is my friend's dad!",
+      "full": "The scary Roadhog I hid from all evening is my friend's dad!",
+      "options": [
+        {
+          "text": "from who I hid",
+          "right": false,
+          "tag": "preposition-first-who",
+          "ru": "«От которого» переведено по словам, но from who здесь не говорят. Нужно I hid from или, книжно, from whom I hid.",
+          "en": "This copies «от которого», but from who is wrong here. Say I hid from or, formally, from whom I hid."
+        },
+        {
+          "text": "I hid from",
+          "right": true,
+          "tag": null,
+          "ru": "Hide from someone: from остаётся после hid. Роудхог уже назван, и больше ничего не нужно.",
+          "en": "You hide from someone: from stays after hid. Roadhog is already named, so nothing else is needed."
+        },
+        {
+          "text": "from whom I hid from",
+          "right": false,
+          "tag": "preposition-doubled",
+          "ru": "Два from на одного Роудхога. Оставь одно: I hid from или, книжно, from whom I hid.",
+          "en": "There are two froms for one Roadhog. Keep one: I hid from or, formally, from whom I hid."
+        },
+        {
+          "text": "I hid from him",
+          "right": false,
+          "tag": "pronoun-after-end-preposition",
+          "ru": "Him лишнее: это тот же Роудхог, он назван в начале. Фраза кончается на from.",
+          "en": "Him is extra: it is the same Roadhog from the start of the sentence. The description ends with from."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Roadhog — Роудхог, огромный герой с крюком"
+    },
+    {
+      "theme": "b1-preposition-at-end",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Who have you invited to our custom game on Sunday?",
+      "full": "The two girls we shared a taxi with after the tournament.",
+      "options": [
+        {
+          "text": "The two girls we shared a taxi after the tournament.",
+          "right": false,
+          "tag": "preposition-dropped-at-end",
+          "ru": "Пропало «с»: share a taxi with someone. With нужно после taxi.",
+          "en": "The word for «с» is missing: you share a taxi with someone. Put with after taxi."
+        },
+        {
+          "text": "The two girls we shared a taxi with them after the tournament.",
+          "right": false,
+          "tag": "pronoun-after-end-preposition",
+          "ru": "Them — это те же the two girls. Они уже названы, второй раз не нужно.",
+          "en": "Them is the same two girls. They are already named, so don't name them again."
+        },
+        {
+          "text": "The two girls with whom we shared a taxi with after the tournament.",
+          "right": false,
+          "tag": "preposition-doubled",
+          "ru": "With стоит и перед whom, и после taxi. Нужно одно: we shared a taxi with или, книжно, with whom we shared a taxi.",
+          "en": "With is both before whom and after taxi. Use one: we shared a taxi with or, formally, with whom we shared a taxi."
+        },
+        {
+          "text": "The two girls we shared a taxi with after the tournament.",
+          "right": true,
+          "tag": null,
+          "ru": "Share a taxi with someone — «ехать с кем-то в одном такси»: with остаётся после taxi, а потом идёт время.",
+          "en": "You share a taxi with someone: with stays after taxi, and then comes the time."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "custom game — своя игра: матч, куда зовут друзей"
+    },
+    {
+      "theme": "b1-preposition-at-end",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как сказать: «Парень, у которого я купил мышку, теперь играет с нами за Гэндзи»?",
+      "full": "The guy I bought my mouse from plays Genji with us now.",
+      "options": [
+        {
+          "text": "The guy I bought my mouse from him plays Genji with us now.",
+          "right": false,
+          "tag": "pronoun-after-end-preposition",
+          "ru": "Him лишнее: о нём уже сказано в the guy. После from сразу идёт plays.",
+          "en": "Him is extra: the guy already names this person. After from comes plays."
+        },
+        {
+          "text": "The guy I bought my mouse plays Genji with us now.",
+          "right": false,
+          "tag": "preposition-dropped-at-end",
+          "ru": "Нет перевода для «у»: buy something from someone. From нужно после my mouse.",
+          "en": "There is no word for «у»: you buy something from someone. Put from after my mouse."
+        },
+        {
+          "text": "The guy I bought my mouse from plays Genji with us now.",
+          "right": true,
+          "tag": null,
+          "ru": "Buy something from someone: from остаётся в конце описания, после my mouse.",
+          "en": "You buy something from someone: from stays at the end of the description, after my mouse."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-preposition-at-end",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": true,
+      "sentence": "The room ___ only has one door, and Junkrat is standing in front of it!",
+      "full": "The room we're in only has one door, and Junkrat is standing in front of it!",
+      "options": [
+        {
+          "text": "we're in",
+          "right": true,
+          "tag": null,
+          "ru": "Мы in the room: in остаётся после we're, и where не нужно.",
+          "en": "We are in the room: in stays after we're, and there is no need for where."
+        },
+        {
+          "text": "where we're in",
+          "right": false,
+          "tag": "where-plus-preposition",
+          "ru": "Where уже значит «в которой», второе «в» не нужно. С in говорим без where: the room we're in.",
+          "en": "Where already means «в которой», so in repeats it. With in, leave where out: the room we're in."
+        },
+        {
+          "text": "we're in it",
+          "right": false,
+          "tag": "pronoun-after-end-preposition",
+          "ru": "It — это та же the room. Комната уже названа, поэтому после in ничего нет.",
+          "en": "It is the same room. The room is already named, so nothing comes after in."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-preposition-at-end",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "The roof ___ isn't safe, Ana! Their Widowmaker can see you.",
+      "full": "The roof you're sitting on isn't safe, Ana! Their Widowmaker can see you.",
+      "options": [
+        {
+          "text": "you're sitting",
+          "right": false,
+          "tag": "preposition-dropped-at-end",
+          "ru": "Пропало «на»: сидят on the roof. On нужно после sitting.",
+          "en": "The word for «на» is missing: you sit on a roof. Put on after sitting."
+        },
+        {
+          "text": "you're sitting on",
+          "right": true,
+          "tag": null,
+          "ru": "Sit on something: on остаётся после sitting, а дальше идёт isn't safe.",
+          "en": "You sit on something: on stays after sitting, and then comes isn't safe."
+        },
+        {
+          "text": "you're sitting on it",
+          "right": false,
+          "tag": "pronoun-after-end-preposition",
+          "ru": "It повторяет the roof. Крыша уже названа, it убираем.",
+          "en": "It repeats the roof. The roof is already named, so leave it out."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Widowmaker — Роковая Вдова, снайпер"
+    },
+    {
+      "theme": "b1-indirect-questions",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Can anybody tell me when ___ back? I want to ward the river first.",
+      "full": "Can anybody tell me when the dragon comes back? I want to ward the river first.",
+      "options": [
+        {
+          "text": "does the dragon come",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "When does the dragon come back? — отдельный вопрос. Внутри предложения does уходит: when the dragon comes back.",
+          "en": "When does the dragon come back? is a question on its own. Inside a sentence, does disappears: when the dragon comes back."
+        },
+        {
+          "text": "the dragon comes",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос внутри предложения: сначала the dragon, потом comes. Does не нужно, поэтому -s у глагола.",
+          "en": "The question is inside a sentence: first the dragon, then comes. There is no does, so the verb has -s."
+        },
+        {
+          "text": "comes the dragon",
+          "right": false,
+          "tag": "verb-before-noun-subject",
+          "ru": "Это русский порядок: «когда вернётся дракон». Внутри английского предложения сначала the dragon, потом comes.",
+          "en": "This is the Russian order, «когда вернётся дракон». Inside an English sentence, the dragon comes before the verb."
+        },
+        {
+          "text": "the dragon come",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Порядок верный, но вместо the dragon можно сказать it, поэтому глаголу нужно -s: comes.",
+          "en": "The order is right, but for one dragon the pronoun is it, so the verb needs -s: comes."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "to ward — поставить тотем, который показывает врагов"
+    },
+    {
+      "theme": "b1-indirect-questions",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": true,
+      "sentence": "Let's watch the replay. I want to see how ___ into our base so fast last night.",
+      "full": "Let's watch the replay. I want to see how they got into our base so fast last night.",
+      "options": [
+        {
+          "text": "they got",
+          "right": true,
+          "tag": null,
+          "ru": "Внутри предложения порядок как в утверждении, did нет, а время показывает сам глагол: they got.",
+          "en": "Inside the sentence, the order is like a statement. There is no did, so the verb itself shows the past: they got."
+        },
+        {
+          "text": "did they get",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "Did they get — порядок отдельного вопроса. Внутри предложения did не нужно: how they got.",
+          "en": "Did they get is the order of a separate question. Inside the sentence, there is no did: how they got."
+        },
+        {
+          "text": "they get",
+          "right": false,
+          "tag": "present-for-past",
+          "ru": "Это было last night. Did убрали, и прошедшее время должен показать глагол: got.",
+          "en": "This was last night. Without did, the verb has to show the past: got."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-indirect-questions",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Nobody understands why ___ every time she sees Blitzcrank. He's a really cute robot!",
+      "full": "Nobody understands why Anya screams every time she sees Blitzcrank. He's a really cute robot!",
+      "options": [
+        {
+          "text": "screams Anya",
+          "right": false,
+          "tag": "verb-before-noun-subject",
+          "ru": "По-русски можно «почему кричит Аня», а в английском здесь сначала Anya, потом screams.",
+          "en": "Russian can say «почему кричит Аня», but here English puts Anya first and then screams."
+        },
+        {
+          "text": "Anya scream",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Does здесь нет, и -s нужно самому глаголу. Вместо Anya можно сказать she, значит, screams.",
+          "en": "There is no does here, so the verb itself needs -s: for Anya the pronoun is she, so screams."
+        },
+        {
+          "text": "does Anya scream",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "Does нужно в отдельном вопросе: Why does Anya scream? Внутри предложения его нет: why Anya screams.",
+          "en": "Does belongs in a separate question: Why does Anya scream? Inside a sentence, it disappears: why Anya screams."
+        },
+        {
+          "text": "Anya screams",
+          "right": true,
+          "tag": null,
+          "ru": "Сначала Anya, потом глагол. Does внутри предложения нет, поэтому -s стоит у глагола: screams.",
+          "en": "First comes Anya, then the verb. There is no does inside the sentence, so the verb has -s: screams."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Blitzcrank — Блицкранк, чемпион-робот"
+    },
+    {
+      "theme": "b1-indirect-questions",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Welcome to our League club! Have you got any questions?",
+      "full": "Yes. Do you know how often the coach comes?",
+      "options": [
+        {
+          "text": "Yes. Do you know how often does the coach come?",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "Вопрос уже задан словами Do you know. Внутри does не нужно: how often the coach comes.",
+          "en": "Do you know already makes the question. Inside it, does is not needed: how often the coach comes."
+        },
+        {
+          "text": "Yes. Do you know how often comes the coach?",
+          "right": false,
+          "tag": "verb-before-noun-subject",
+          "ru": "Порядок из русского: «как часто приходит тренер». В английском здесь the coach стоит перед comes.",
+          "en": "This is the order of «как часто приходит тренер». In English, the coach comes before the verb here."
+        },
+        {
+          "text": "Yes. Do you know how often the coach comes?",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос стоит внутри предложения: how often, потом the coach, потом comes с -s.",
+          "en": "The question is inside a sentence: how often, then the coach, then comes with -s."
+        },
+        {
+          "text": "Yes. Do you know how often the coach come?",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Порядок верный, но у глагола пропало -s. Вместо the coach можно сказать he или she, значит, comes.",
+          "en": "The order is right, but the verb has lost its -s. For the coach the pronoun is he or she, so comes."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-indirect-questions",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Look, your favourite pro player is standing right behind you!",
+      "full": "Oh wow! Do you know if he speaks English?",
+      "options": [
+        {
+          "text": "Oh wow! Do you know if does he speak English?",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "После if здесь идёт обычный порядок без does: if he speaks.",
+          "en": "After if, use the order of a statement here, with no does: if he speaks."
+        },
+        {
+          "text": "Oh wow! Do you know if he speaks English?",
+          "right": true,
+          "tag": null,
+          "ru": "«Говорит ли он»: if + he + speaks. Порядок как в утверждении, у глагола есть -s.",
+          "en": "Use if, then he, then speaks. The order is like a statement, and the verb has -s."
+        },
+        {
+          "text": "Oh wow! Do you know if he speak English?",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Does нет, поэтому после he глаголу нужно -s: speaks.",
+          "en": "There is no does, so after he the verb needs -s: speaks."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-indirect-questions",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как спросить: «Можешь рассказать, как вы вчера победили? У вас же оставалась всего одна башня!»",
+      "full": "Can you tell me how you won yesterday? You only had one tower left!",
+      "options": [
+        {
+          "text": "Can you tell me how did you win yesterday? You only had one tower left!",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "How did you win? — отдельный вопрос. Внутри предложения did уходит: how you won.",
+          "en": "How did you win? is a separate question. Inside a sentence, did disappears: how you won."
+        },
+        {
+          "text": "Can you say me how you won yesterday? You only had one tower left!",
+          "right": false,
+          "tag": "said-me",
+          "ru": "Say me не говорят: перед человеком у say нужно to. А tell берёт человека сразу: tell me.",
+          "en": "Say me is wrong: say needs to before a person. Tell takes the person straight after it: tell me."
+        },
+        {
+          "text": "Can you tell me how you won yesterday? You only had one tower left!",
+          "right": true,
+          "tag": null,
+          "ru": "Tell me, а внутри порядок утверждения и прошедшее время: how you won.",
+          "en": "Use tell me, then the order of a statement and a past verb: how you won."
+        },
+        {
+          "text": "Can you tell me how you win yesterday? You only had one tower left!",
+          "right": false,
+          "tag": "present-for-past",
+          "ru": "Did ушло, а игра была вчера, поэтому сам глагол стоит в прошедшем: won.",
+          "en": "Did is gone, but the game was yesterday, so the verb itself must be in the past: won."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-indirect-questions",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как сказать: «Интересно, мой старый аккаунт в Лиге ещё работает?»",
+      "full": "I wonder if my old League account still works.",
+      "options": [
+        {
+          "text": "I wonder if my old League account still works.",
+          "right": true,
+          "tag": null,
+          "ru": "«Интересно, … ли» — I wonder if. Дальше порядок утверждения: my old League account still works.",
+          "en": "Use I wonder if, then the order of a statement: my old League account still works."
+        },
+        {
+          "text": "I wonder if does my old League account still work.",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "Does — из прямого вопроса. Внутри предложения с if его нет: if my account still works.",
+          "en": "Does comes from a direct question. Inside a sentence with if, it disappears: if my account still works."
+        },
+        {
+          "text": "I wonder if my old League account still work.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Вместо my account можно сказать it, а does здесь нет. Значит, -s у глагола: works.",
+          "en": "For one account the pronoun is it, and there is no does. So the verb takes -s: works."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-indirect-questions",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": true,
+      "sentence": "Stop! You're too close to their tower. Is this your first game?",
+      "full": "Yes! Could you tell me when it's safe to attack?",
+      "options": [
+        {
+          "text": "Yes! Could you tell me when is it safe to attack?",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "When is it safe? — порядок прямого вопроса. Внутри предложения it стоит перед is: when it's safe.",
+          "en": "When is it safe? has the order of a direct question. Inside a sentence, the word it comes before is: when it's safe."
+        },
+        {
+          "text": "Yes! Could you tell me when it's safe to attack?",
+          "right": true,
+          "tag": null,
+          "ru": "Внутри предложения сначала it, потом is: when it's safe. И tell me, а не say me.",
+          "en": "Inside the sentence, the word it comes first, then is: when it's safe. And use tell me, not say me."
+        },
+        {
+          "text": "Yes! Could you say me when it's safe to attack?",
+          "right": false,
+          "tag": "said-me",
+          "ru": "«Скажи мне» — tell me. У say перед человеком нужно to, поэтому say me не говорят.",
+          "en": "«Скажи мне» is tell me. Say needs to before a person, so say me is wrong."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-indirect-questions",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Be careful! They know where ___, and they're all waiting for us there.",
+      "full": "Be careful! They know where the cart stops, and they're all waiting for us there.",
+      "options": [
+        {
+          "text": "stops the cart",
+          "right": false,
+          "tag": "verb-before-noun-subject",
+          "ru": "«Где останавливается груз» — русский порядок. В английском здесь сначала the cart, потом глагол.",
+          "en": "«Где останавливается груз» has the Russian order. Here English puts the cart first, then the verb."
+        },
+        {
+          "text": "does the cart stop",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "Where does the cart stop? — прямой вопрос. Внутри предложения does уходит: where the cart stops.",
+          "en": "Where does the cart stop? is a direct question. Inside a sentence, does disappears: where the cart stops."
+        },
+        {
+          "text": "the cart stops",
+          "right": true,
+          "tag": null,
+          "ru": "Порядок утверждения: the cart, потом stops. Does внутри не нужно, а -s остаётся у глагола.",
+          "en": "Use the order of a statement: the cart, then stops. There is no does inside, and the verb has -s."
+        },
+        {
+          "text": "the cart stop",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Вместо the cart можно сказать it, поэтому глаголу нужно -s: the cart stops.",
+          "en": "For the cart the pronoun is it, so the verb needs -s: the cart stops."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "cart — здесь: груз, который команда ведёт по карте"
+    },
+    {
+      "theme": "b1-indirect-questions",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Rob and I play Overwatch together every night, but he doesn't remember how ___ last year. It was in a random match!",
+      "full": "Rob and I play Overwatch together every night, but he doesn't remember how we met last year. It was in a random match!",
+      "options": [
+        {
+          "text": "we meet",
+          "right": false,
+          "tag": "present-for-past",
+          "ru": "Last year — это прошлое. Did здесь нет, значит, прошедшим должен быть глагол: met.",
+          "en": "Last year is the past. There is no did here, so the verb must be in the past: met."
+        },
+        {
+          "text": "we met",
+          "right": true,
+          "tag": null,
+          "ru": "How we met: порядок утверждения, без did. Глагол сам стоит в прошедшем, met.",
+          "en": "How we met has the order of a statement, with no did. The verb itself is in the past: met."
+        },
+        {
+          "text": "did we meet",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "How did we meet? спросили бы отдельно. Внутри предложения did уходит: how we met.",
+          "en": "How did we meet? is fine as a separate question. Inside a sentence, did disappears: how we met."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-indirect-questions",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "I always shoot at Zarya too early. Do you know how long ___?",
+      "full": "I always shoot at Zarya too early. Do you know how long the bubble lasts?",
+      "options": [
+        {
+          "text": "the bubble lasts",
+          "right": true,
+          "tag": null,
+          "ru": "Внутри предложения сначала the bubble, потом lasts, с -s и без does.",
+          "en": "Inside the sentence, the bubble comes first, then lasts, with -s and no does."
+        },
+        {
+          "text": "does the bubble last",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "Так спрашивают отдельно: How long does the bubble last? Внутри предложения does нет: how long the bubble lasts.",
+          "en": "This is right on its own: How long does the bubble last? Inside a sentence, does disappears: how long the bubble lasts."
+        },
+        {
+          "text": "the bubble last",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Does нет, поэтому -s нужно самому глаголу. Вместо the bubble можно сказать it, значит, lasts.",
+          "en": "There is no does, so the verb itself takes -s: for the bubble the pronoun is it, so lasts."
+        },
+        {
+          "text": "lasts the bubble",
+          "right": false,
+          "tag": "verb-before-noun-subject",
+          "ru": "«Сколько держится пузырь»: в русском глагол впереди. В английском здесь сначала the bubble.",
+          "en": "In «сколько держится пузырь» the verb comes first. In English, the bubble comes first here."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "bubble — «пузырь», защитный барьер Зари"
+    },
+    {
+      "theme": "b1-indirect-questions",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как сказать: «Интересно, у лисы Кирико есть имя?»",
+      "full": "I wonder if Kiriko's fox has a name.",
+      "options": [
+        {
+          "text": "I wonder if Kiriko's fox have a name.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Does нет, а лиса одна: вместо have нужно has.",
+          "en": "There is no does, and it is one fox, so have must be has."
+        },
+        {
+          "text": "I wonder if does Kiriko's fox have a name.",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "Does Kiriko's fox have a name? — прямой вопрос. Внутри предложения с if нужно: Kiriko's fox has.",
+          "en": "Does Kiriko's fox have a name? is a direct question. Inside a sentence with if, say Kiriko's fox has."
+        },
+        {
+          "text": "I wonder if Kiriko's fox has a name.",
+          "right": true,
+          "tag": null,
+          "ru": "I wonder if + порядок утверждения. Лиса одна, поэтому has.",
+          "en": "Use I wonder if and the order of a statement. For one fox the pronoun is it, so has."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Kiriko — Кирико, героиня с духом лисы"
+    },
+    {
+      "theme": "b1-indirect-questions",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Where are Tom and Dasha? Our first map starts in five minutes!",
+      "full": "No idea. I don't even know when they went to bed last night.",
+      "options": [
+        {
+          "text": "No idea. I don't even know when they went to bed last night.",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос внутри I don't know: they + глагол в прошедшем, went, без did.",
+          "en": "The question is inside I don't know: they and a past verb, went, with no did."
+        },
+        {
+          "text": "No idea. I don't even know when they go to bed last night.",
+          "right": false,
+          "tag": "present-for-past",
+          "ru": "Last night — прошлое. Did нет, поэтому сам глагол меняет форму: went.",
+          "en": "Last night is the past. There is no did, so the verb itself changes: went."
+        },
+        {
+          "text": "No idea. I don't even know when did they go to bed last night.",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "Did they go — порядок прямого вопроса. Внутри предложения: when they went.",
+          "en": "Did they go is the order of a direct question. Inside a sentence, say when they went."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-indirect-questions",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": true,
+      "sentence": "Hi! Are you here for the Overwatch tournament?",
+      "full": "Yes. Could you tell me what time our first match is?",
+      "options": [
+        {
+          "text": "Yes. Could you tell me what time is our first match?",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "What time is our first match? — прямой вопрос. Внутри предложения is идёт после our first match.",
+          "en": "What time is our first match? is a direct question. Inside a sentence, is comes after our first match."
+        },
+        {
+          "text": "Yes. Could you say me what time our first match is?",
+          "right": false,
+          "tag": "said-me",
+          "ru": "Say не берёт человека сразу после себя (нужно to), а tell берёт: tell me.",
+          "en": "Say does not take a person straight after it (it needs to), but tell does: tell me."
+        },
+        {
+          "text": "Yes. Could you tell me what time our first match is?",
+          "right": true,
+          "tag": null,
+          "ru": "Внутри предложения сначала our first match, потом is. Is оказывается в самом конце.",
+          "en": "Inside the sentence, our first match comes first, then is. So is stands at the very end."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-indirect-questions",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как спросить: «Можешь сказать, как ты попадаешь по Трейсер? Она такая быстрая!»",
+      "full": "Can you tell me how you hit Tracer? She's so fast!",
+      "options": [
+        {
+          "text": "Can you tell me how do you hit Tracer? She's so fast!",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "How do you hit Tracer? — вопрос сам по себе. Внутри предложения do не нужно: how you hit.",
+          "en": "How do you hit Tracer? is a question on its own. Inside a sentence, there is no do: how you hit."
+        },
+        {
+          "text": "Can you tell me how you hit Tracer? She's so fast!",
+          "right": true,
+          "tag": null,
+          "ru": "Tell me + how + you + глагол: внутри предложения порядок утверждения, без do.",
+          "en": "Use tell me, then how, you and the verb: inside the sentence, the order is like a statement, with no do."
+        },
+        {
+          "text": "Can you say me how you hit Tracer? She's so fast!",
+          "right": false,
+          "tag": "said-me",
+          "ru": "«Сказать мне» здесь tell me. Say me не говорят: у say перед человеком стоит to.",
+          "en": "Here «сказать мне» is tell me. Say me is wrong: say needs to before a person."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-indirect-questions",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": true,
+      "sentence": "Ask the twins where ___ those D.Va headphones last weekend. I want some too!",
+      "full": "Ask the twins where they bought those D.Va headphones last weekend. I want some too!",
+      "options": [
+        {
+          "text": "did they buy",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "Where did they buy them? — прямой вопрос. Внутри предложения порядок другой и did нет: where they bought.",
+          "en": "Where did they buy them? is a direct question. Inside a sentence, the order changes and did disappears: where they bought."
+        },
+        {
+          "text": "they bought",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос внутри предложения: where they bought. Did нет, и прошедшее время видно по глаголу.",
+          "en": "The question is inside a sentence: where they bought. There is no did, and the verb shows the past."
+        },
+        {
+          "text": "they buy",
+          "right": false,
+          "tag": "present-for-past",
+          "ru": "Last weekend — прошлое. Раз did нет, глагол сам стоит в прошедшем: bought.",
+          "en": "Last weekend is the past. With no did, the verb itself must be in the past: bought."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-question-word-to",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Nobody showed me ___ wards when I started, so I never knew where the enemies were.",
+      "full": "Nobody showed me how to use wards when I started, so I never knew where the enemies were.",
+      "options": [
+        {
+          "text": "how to used",
+          "right": false,
+          "tag": "past-after-to",
+          "ru": "Прошлое уже есть в showed. После how to глагол в начальной форме: use.",
+          "en": "Showed already gives the past. After how to, the verb is in its base form: use."
+        },
+        {
+          "text": "how to use",
+          "right": true,
+          "tag": null,
+          "ru": "Show + how + to + глагол: how to use. Прошлое уже видно в showed.",
+          "en": "After show, use how, to and the verb: how to use. Showed already gives the past."
+        },
+        {
+          "text": "how use",
+          "right": false,
+          "tag": "question-word-bare-verb",
+          "ru": "«Как ставить» — how to use: между how и глаголом нужно to.",
+          "en": "English needs to between how and the verb here: how to use."
+        },
+        {
+          "text": "how should I use",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "How should I use wards? — прямой вопрос. Внутри предложения коротко: how to use.",
+          "en": "How should I use wards? is a direct question. Inside a sentence, the short form is how to use."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "ward — тотем, который показывает врагов рядом"
+    },
+    {
+      "theme": "b1-question-word-to",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": true,
+      "sentence": "I've got almost no health left. I can't decide ___ back to base or wait for the dragon.",
+      "full": "I've got almost no health left. I can't decide whether to go back to base or wait for the dragon.",
+      "options": [
+        {
+          "text": "whether to go",
+          "right": true,
+          "tag": null,
+          "ru": "«Вернуться или подождать»: whether + to + глагол, а после or — второй вариант.",
+          "en": "For a choice between two actions, use whether, to and the verb. The second action comes after or."
+        },
+        {
+          "text": "whether go",
+          "right": false,
+          "tag": "question-word-bare-verb",
+          "ru": "После whether здесь нужно to: whether to go.",
+          "en": "Whether needs to before the verb here: whether to go."
+        },
+        {
+          "text": "whether should I go",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "Should I go? — прямой вопрос. Внутри предложения говорят whether to go или whether I should go.",
+          "en": "Should I go? is a direct question. Inside a sentence, say whether to go or whether I should go."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-question-word-to",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "The captain of the other League club wants a rematch. Have you decided ___ her?",
+      "full": "The captain of the other League club wants a rematch. Have you decided what to tell her?",
+      "options": [
+        {
+          "text": "what to say",
+          "right": false,
+          "tag": "said-me",
+          "ru": "Say her не говорят: у say перед человеком нужно to. Со словом her сразу после глагола подходит tell.",
+          "en": "Say her is wrong: say needs to before a person. With her straight after the verb, use tell."
+        },
+        {
+          "text": "what tell",
+          "right": false,
+          "tag": "question-word-bare-verb",
+          "ru": "Tell выбрано верно, но потерялось to: what to tell her.",
+          "en": "Tell is the right verb, but to is missing: what to tell her."
+        },
+        {
+          "text": "what to tell",
+          "right": true,
+          "tag": null,
+          "ru": "Tell берёт человека сразу: tell her. А после decided — what to + глагол.",
+          "en": "Tell takes a person straight after it: tell her. After decided, use what, to and the verb."
+        },
+        {
+          "text": "what should you tell",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "Should you — порядок прямого вопроса. Внутри предложения нужно what to tell или what you should tell.",
+          "en": "Should you is the order of a direct question. Inside a sentence, say what to tell or what you should tell."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "rematch — матч-реванш"
+    },
+    {
+      "theme": "b1-question-word-to",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "All three lanes are calling you! Why are you still in the jungle?",
+      "full": "You haven't told me which lane to help first!",
+      "options": [
+        {
+          "text": "You haven't told me which lane help first!",
+          "right": false,
+          "tag": "question-word-bare-verb",
+          "ru": "Перед help не хватает to: which lane to help.",
+          "en": "To is missing before help: which lane to help."
+        },
+        {
+          "text": "You haven't told me which lane should I help first!",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "Should I help — прямой вопрос внутри предложения. Нужно which lane to help или which lane I should help.",
+          "en": "Should I help is a direct question inside a sentence. Say which lane to help or which lane I should help."
+        },
+        {
+          "text": "You haven't told me which lane to help first!",
+          "right": true,
+          "tag": null,
+          "ru": "Which + существительное + to + глагол: which lane to help.",
+          "en": "Use which, a noun, to and the verb: which lane to help."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-question-word-to",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "That Lee Sin kick was perfect! Did you learn it from a video?",
+      "full": "No, Karina explained how to do it at practice last week.",
+      "options": [
+        {
+          "text": "No, Karina explained how do it at practice last week.",
+          "right": false,
+          "tag": "question-word-bare-verb",
+          "ru": "Между how и do пропало to: how to do it.",
+          "en": "To is missing between how and do: how to do it."
+        },
+        {
+          "text": "No, Karina explained how to do it at practice last week.",
+          "right": true,
+          "tag": null,
+          "ru": "Explain + how + to + глагол: how to do. Прошлое показывает explained.",
+          "en": "After explain, use how, to and the verb: how to do. Explained shows the past."
+        },
+        {
+          "text": "No, Karina explained how to did it at practice last week.",
+          "right": false,
+          "tag": "past-after-to",
+          "ru": "После how to форма did не подходит, нужна начальная: do. Прошлое уже есть в explained.",
+          "en": "Did is wrong after how to: use the base form, do. Explained already gives the past."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Lee Sin — Ли Син, чемпион, мастер боевых искусств"
+    },
+    {
+      "theme": "b1-question-word-to",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как спросить: «Я впервые играю на саппорте. Покажешь, где стоять в драке?»",
+      "full": "It's my first time as a support. Can you show me where to stand in a fight?",
+      "options": [
+        {
+          "text": "It's my first time as a support. Can you show me where to stand in a fight?",
+          "right": true,
+          "tag": null,
+          "ru": "«Где стоять» — where to stand: вопросительное слово + to + глагол.",
+          "en": "«Где стоять» is where to stand: a question word, to and the verb."
+        },
+        {
+          "text": "It's my first time as a support. Can you show me where stand in a fight?",
+          "right": false,
+          "tag": "question-word-bare-verb",
+          "ru": "«Стоять» здесь to stand, а to потерялось: where to stand.",
+          "en": "Here «стоять» is to stand, but to is missing: where to stand."
+        },
+        {
+          "text": "It's my first time as a support. Can you show me where should I stand in a fight?",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "Where should I stand? — отдельный вопрос. Внутри предложения: where to stand или where I should stand.",
+          "en": "Where should I stand? is a separate question. Inside a sentence, say where to stand or where I should stand."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-question-word-to",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как сказать: «Напарник по линии подсказал мне, какую клавиатуру купить»?",
+      "full": "My lane partner told me which keyboard to buy.",
+      "options": [
+        {
+          "text": "My lane partner told me which keyboard buy.",
+          "right": false,
+          "tag": "question-word-bare-verb",
+          "ru": "«Купить» здесь to buy: без to фраза не складывается.",
+          "en": "Here «купить» is to buy: the phrase needs to."
+        },
+        {
+          "text": "My lane partner told me which keyboard should I buy.",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "Should I buy — порядок прямого вопроса. Внутри предложения: which keyboard to buy или which keyboard I should buy.",
+          "en": "Should I buy is the order of a direct question. Inside a sentence, say which keyboard to buy or which keyboard I should buy."
+        },
+        {
+          "text": "My lane partner told me which keyboard to bought.",
+          "right": false,
+          "tag": "past-after-to",
+          "ru": "Told уже в прошедшем. После to глагол не меняется: to buy.",
+          "en": "Told is already in the past. The verb after to does not change: to buy."
+        },
+        {
+          "text": "My lane partner told me which keyboard to buy.",
+          "right": true,
+          "tag": null,
+          "ru": "Tell me + which keyboard + to + глагол: to buy. Прошлое показывает told.",
+          "en": "After tell me, use which keyboard, to and the verb: to buy. Told shows the past."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-question-word-to",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": true,
+      "sentence": "Their Blitzcrank has caught me three times! Do you know ___ his hook?",
+      "full": "Their Blitzcrank has caught me three times! Do you know how to avoid his hook?",
+      "options": [
+        {
+          "text": "how to avoid",
+          "right": true,
+          "tag": null,
+          "ru": "«Как увернуться» — how to avoid: how + to + глагол.",
+          "en": "Use how, to and the verb: how to avoid."
+        },
+        {
+          "text": "how should I avoid",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "Do you know уже задаёт вопрос. Внутри should I не ставят: how to avoid или how I should avoid.",
+          "en": "Do you know already asks the question. Inside it, should I is wrong: say how to avoid or how I should avoid."
+        },
+        {
+          "text": "how avoid",
+          "right": false,
+          "tag": "question-word-bare-verb",
+          "ru": "После how здесь нужно to: how to avoid.",
+          "en": "How needs to before the verb here: how to avoid."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "hook — крюк, которым Блицкранк притягивает врага"
+    },
+    {
+      "theme": "b1-question-word-to",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "When my Reinhardt ran straight off the map, the team didn't know ___ or cry.",
+      "full": "When my Reinhardt ran straight off the map, the team didn't know whether to laugh or cry.",
+      "options": [
+        {
+          "text": "whether laugh",
+          "right": false,
+          "tag": "question-word-bare-verb",
+          "ru": "«Смеяться» — одно слово, но здесь нужно to laugh: whether to laugh.",
+          "en": "Russian «смеяться» is one word, but English needs to here: whether to laugh."
+        },
+        {
+          "text": "whether to laugh",
+          "right": true,
+          "tag": null,
+          "ru": "Whether to laugh or cry — «смеяться или плакать»: whether + to + глагол.",
+          "en": "Whether to laugh or cry is a choice between two actions: whether, to and the verb."
+        },
+        {
+          "text": "whether to laughed",
+          "right": false,
+          "tag": "past-after-to",
+          "ru": "Прошлое уже показывает didn't know. После to — начальная форма: laugh, как и cry.",
+          "en": "Didn't know already shows the past. After to, use the base form: laugh, just like cry."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-question-word-to",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": true,
+      "sentence": "I always save my ultimate for too long. Can you tell me ___ it?",
+      "full": "I always save my ultimate for too long. Can you tell me when to use it?",
+      "options": [
+        {
+          "text": "when use",
+          "right": false,
+          "tag": "question-word-bare-verb",
+          "ru": "Между when и глаголом пропало to: when to use.",
+          "en": "To is missing between when and the verb: when to use."
+        },
+        {
+          "text": "when should I use",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "When should I use it? хорошо как отдельный вопрос. Внутри предложения: when to use или when I should use.",
+          "en": "When should I use it? is good as a separate question. Inside a sentence, say when to use or when I should use."
+        },
+        {
+          "text": "when to use",
+          "right": true,
+          "tag": null,
+          "ru": "«Когда её включать» — when to use it: вопросительное слово + to + глагол.",
+          "en": "Use a question word, to and the verb: when to use it."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "ultimate — ульта, самая сильная способность героя"
+    },
+    {
+      "theme": "b1-question-word-to",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "My little nephew asked why Winston can talk, and I didn't know ___ him.",
+      "full": "My little nephew asked why Winston can talk, and I didn't know what to tell him.",
+      "options": [
+        {
+          "text": "what to told",
+          "right": false,
+          "tag": "past-after-to",
+          "ru": "Прошлое уже есть в didn't know. После to глагол в начальной форме: tell.",
+          "en": "Didn't know already gives the past. After to, the verb is in its base form: tell."
+        },
+        {
+          "text": "what tell",
+          "right": false,
+          "tag": "question-word-bare-verb",
+          "ru": "Нужно to: «что сказать» здесь what to tell.",
+          "en": "To is missing: here «что сказать» is what to tell."
+        },
+        {
+          "text": "what to say",
+          "right": false,
+          "tag": "said-me",
+          "ru": "What to say подошло бы без him. С человеком сразу после глагола нужно tell: what to tell him.",
+          "en": "What to say is fine without him. With a person straight after the verb, use tell: what to tell him."
+        },
+        {
+          "text": "what to tell",
+          "right": true,
+          "tag": null,
+          "ru": "Дальше сразу him, поэтому глагол tell: tell him. А после didn't know — what to + глагол.",
+          "en": "Him comes next, so the verb is tell: tell him. After didn't know, use what, to and the verb."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Winston — Уинстон, горилла-учёный"
+    },
+    {
+      "theme": "b1-question-word-to",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "We can't move the payload while Bastion is shooting at us!",
+      "full": "Follow me! I know how to get behind him.",
+      "options": [
+        {
+          "text": "Follow me! I know how to get behind him.",
+          "right": true,
+          "tag": null,
+          "ru": "Know + how + to + глагол: how to get. «Знаю, как зайти ему за спину».",
+          "en": "After know, use how, to and the verb: how to get."
+        },
+        {
+          "text": "Follow me! I know how get behind him.",
+          "right": false,
+          "tag": "question-word-bare-verb",
+          "ru": "После how пропало to: I know how to get.",
+          "en": "To is missing after how: I know how to get."
+        },
+        {
+          "text": "Follow me! I know how can I get behind him.",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "Can I get — порядок прямого вопроса. Внутри предложения: how to get или how I can get.",
+          "en": "Can I get is the order of a direct question. Inside a sentence, say how to get or how I can get."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "payload — груз, который команда ведёт по карте"
+    },
+    {
+      "theme": "b1-question-word-to",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "You found our table! Was it hard with all these people here?",
+      "full": "No, a man in a Genji costume showed me where to go.",
+      "options": [
+        {
+          "text": "No, a man in a Genji costume showed me where go.",
+          "right": false,
+          "tag": "question-word-bare-verb",
+          "ru": "«Куда идти» — where to go, to терять нельзя.",
+          "en": "«Куда идти» is where to go, and to cannot be left out."
+        },
+        {
+          "text": "No, a man in a Genji costume showed me where to went.",
+          "right": false,
+          "tag": "past-after-to",
+          "ru": "Went после to не ставят: нужна начальная форма, to go.",
+          "en": "Went cannot follow to here: use the base form, to go."
+        },
+        {
+          "text": "No, a man in a Genji costume showed me where to go.",
+          "right": true,
+          "tag": null,
+          "ru": "Show me + where + to + глагол: where to go. Прошлое показывает showed.",
+          "en": "After show me, use where, to and the verb: where to go. Showed gives the past."
+        },
+        {
+          "text": "No, a man in a Genji costume showed me where should I go.",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "Where should I go? — прямой вопрос. Внутри предложения коротко: where to go.",
+          "en": "Where should I go? is a direct question. Inside a sentence, the short form is where to go."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-question-word-to",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как сказать: «У нас есть логотип для команды по Overwatch, но никто не знает, как её назвать»?",
+      "full": "We've got a logo for our Overwatch team, but nobody knows what to call it.",
+      "options": [
+        {
+          "text": "We've got a logo for our Overwatch team, but nobody knows what call it.",
+          "right": false,
+          "tag": "question-word-bare-verb",
+          "ru": "«Назвать» здесь to call. Перед ним не хватает to: what to call.",
+          "en": "Here «назвать» is to call, and to is missing: what to call."
+        },
+        {
+          "text": "We've got a logo for our Overwatch team, but nobody knows what to call it.",
+          "right": true,
+          "tag": null,
+          "ru": "«Как назвать» — what to call: с call в этом смысле нужно what, а потом to + глагол.",
+          "en": "«Как назвать» is what to call: with this meaning, call goes with what, and then come to and the verb."
+        },
+        {
+          "text": "We've got a logo for our Overwatch team, but nobody knows what should we call it.",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "What should we call it? — прямой вопрос. Внутри предложения: what to call или what we should call.",
+          "en": "What should we call it? is a direct question. Inside a sentence, say what to call or what we should call."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-question-word-to",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как спросить: «Команда разделилась. Кто-нибудь сказал, за кем идти?»",
+      "full": "The team has split up. Did anyone say who to follow?",
+      "options": [
+        {
+          "text": "The team has split up. Did anyone say who to follow?",
+          "right": true,
+          "tag": null,
+          "ru": "«За кем идти» — who to follow: у follow нет предлога, а перед глаголом стоит to.",
+          "en": "«За кем идти» is who to follow: follow takes no preposition here, and to comes before the verb."
+        },
+        {
+          "text": "The team has split up. Did anyone say who should I follow?",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "Who should I follow? спрашивают отдельно. Внутри предложения: who to follow или who I should follow.",
+          "en": "Who should I follow? is a separate question. Inside a sentence, say who to follow or who I should follow."
+        },
+        {
+          "text": "The team has split up. Did anyone say who follow?",
+          "right": false,
+          "tag": "question-word-bare-verb",
+          "ru": "Перед follow нужно to: who to follow.",
+          "en": "Follow needs to before it here: who to follow."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-question-word-to",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": true,
+      "sentence": "My first heroes were Mercy and Ana, and then Inna helped me decide ___ next.",
+      "full": "My first heroes were Mercy and Ana, and then Inna helped me decide who to learn next.",
+      "options": [
+        {
+          "text": "who should I learn",
+          "right": false,
+          "tag": "direct-question-order",
+          "ru": "Should I learn — порядок прямого вопроса. Внутри предложения: who to learn или who I should learn.",
+          "en": "Should I learn is the order of a direct question. Inside a sentence, say who to learn or who I should learn."
+        },
+        {
+          "text": "who learn",
+          "right": false,
+          "tag": "question-word-bare-verb",
+          "ru": "Не хватает to: «кого учить» здесь who to learn.",
+          "en": "To is missing: here «кого учить» is who to learn."
+        },
+        {
+          "text": "who to learn",
+          "right": true,
+          "tag": null,
+          "ru": "Decide + who + to + глагол: who to learn. Прошлое показывает helped. Who здесь — «какого героя».",
+          "en": "After decide, use who, to and the verb: who to learn. Helped shows the past. Here who means which hero."
+        },
+        {
+          "text": "who to learned",
+          "right": false,
+          "tag": "past-after-to",
+          "ru": "Прошлое уже есть в helped. После who to глагол в начальной форме: learn.",
+          "en": "Helped already gives the past. After who to, the verb is in its base form: learn."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    }
+  ],
+  "placement": []
+}
