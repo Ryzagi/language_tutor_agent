@@ -1,0 +1,1831 @@
+{
+ "themes": [
+  {
+   "id": "es-c2-quieras-o-no",
+   "level": "C2",
+   "order": 225,
+   "prerequisites": [
+    "es-b1-preguntar-si",
+    "es-b1-subj-irregular"
+   ],
+   "type": "grammar",
+   "title_ru": "Quieras o no, llueva o haga sol, dijera lo que dijera: хочешь не хочешь",
+   "title_en": "Quieras o no, llueva o haga sol, dijera lo que dijera: like it or not",
+   "risk": "high",
+   "rule_card": {
+    "summary": "«В любом случае» говорят парой с o в субхунтиве: quieras o no, llueva o haga sol. В рассказе о прошлом оба глагола стоят в прошедшем субхунтиве: dijera lo que dijera. А после tanto si и dime si нужно изъявительное наклонение: tanto si quieres como si no.",
+    "pattern": "quieras o no · tanto si quieres como si no",
+    "examples": [
+     "Mañana te levantas a las seis, *quieras o no*. — Хочешь не хочешь, а завтра встаёшь в шесть.",
+     "*Dijera lo que dijera*, nadie le creía. — Что бы он ни говорил, ему никто не верил."
+    ],
+    "trap": "«Хочешь не хочешь» тянет сказать quieres no quieres. Нужны субхунтив и o: quieras o no."
+   },
+   "notes": {
+    "tests": "Saying «in either case»: the subjunctive in a pair joined by o, the same past subjunctive in both halves of a past turn, and the indicative after tanto si and after si in an indirect question.",
+    "mistakes": [
+     {
+      "tag": "es-c2-o-no-indicative",
+      "family": "mood",
+      "owner": "es-c2-quieras-o-no",
+      "slot": "or-not",
+      "what_ru": "Ставит в паре с o изъявительное наклонение: quieres o no, llueva o hace sol.",
+      "what_en": "Uses the indicative in a pair joined by o, in the first half or in the second.",
+      "wrong": "Mañana te levantas a las seis, quieres o no.",
+      "right": "Mañana te levantas a las seis, quieras o no.",
+      "from_russian": "«Хочешь не хочешь»: по-русски здесь обычное настоящее время."
+     },
+     {
+      "tag": "es-c2-o-no-with-si",
+      "family": "clauses",
+      "owner": "es-c2-quieras-o-no",
+      "slot": "or-not",
+      "what_ru": "Ставит si перед субхунтивом в паре с o.",
+      "what_en": "Puts si before the subjunctive in a pair joined by o.",
+      "wrong": "Mañana te levantas a las seis, si quieras o no.",
+      "right": "Mañana te levantas a las seis, quieras o no.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-o-no-without-o",
+      "family": "literal",
+      "owner": "es-c2-quieras-o-no",
+      "slot": "or-not",
+      "what_ru": "Повторяет глагол без o: quieres no quieres.",
+      "what_en": "Repeats the verb with no in place of o no, as Russian does.",
+      "wrong": "Mañana te levantas a las seis, quieres no quieres.",
+      "right": "Mañana te levantas a las seis, quieras o no.",
+      "from_russian": "В «хочешь не хочешь» нет слова «или»."
+     },
+     {
+      "tag": "es-b1-subj-after-si",
+      "family": "mood",
+      "owner": "es-b1-si-real",
+      "slot": "or-not",
+      "what_ru": "Ставит субхунтив после si в косвенном вопросе: dime si quieras.",
+      "what_en": "Uses the present subjunctive after si, here in an indirect question.",
+      "wrong": "Dime si quieras o no.",
+      "right": "Dime si quieres o no.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-turn-past-half-present",
+      "family": "mood",
+      "owner": "es-c2-quieras-o-no",
+      "slot": "past",
+      "what_ru": "Во второй половине оборота о прошлом возвращается к настоящему субхунтиву.",
+      "what_en": "Goes back to the present subjunctive in the second half of a past turn.",
+      "wrong": "Dijera lo que diga, nadie le creía.",
+      "right": "Dijera lo que dijera, nadie le creía.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-turn-past-half-indicative",
+      "family": "mood",
+      "owner": "es-c2-quieras-o-no",
+      "slot": "past",
+      "what_ru": "Во второй половине оборота о прошлом ставит изъявительное наклонение.",
+      "what_en": "Uses the indicative in the second half of a past turn.",
+      "wrong": "Dijera lo que decía, nadie le creía.",
+      "right": "Dijera lo que dijera, nadie le creía.",
+      "from_russian": "«Что бы он ни говорил»: по-русски здесь обычная форма прошедшего времени."
+     },
+     {
+      "tag": "es-c2-tanto-si-subjunctive",
+      "family": "mood",
+      "owner": "es-c2-quieras-o-no",
+      "slot": "both-cases",
+      "what_ru": "Ставит субхунтив после tanto si.",
+      "what_en": "Uses the subjunctive after tanto si.",
+      "wrong": "Tanto si quieras como si no, mañana te levantas a las seis.",
+      "right": "Tanto si quieres como si no, mañana te levantas a las seis.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-tanto-without-si",
+      "family": "clauses",
+      "owner": "es-c2-quieras-o-no",
+      "slot": "both-cases",
+      "what_ru": "Пропускает первое si в обороте tanto si … como si no.",
+      "what_en": "Drops the first si of tanto si ... como si no.",
+      "wrong": "Tanto quieres como si no, mañana te levantas a las seis.",
+      "right": "Tanto si quieres como si no, mañana te levantas a las seis.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [],
+    "both_fine": [
+     "Dijera lo que dijera. / Dijese lo que dijese. (the two forms of the past subjunctive)",
+     "Quieras o no. / Quieras o no quieras. / Lo quieras o no.",
+     "Tanto si quieres como si no. / Tanto si quieres como si no quieres. / Tanto si quieres o no. (the last one careless but common)",
+     "Tanto quieras como no.",
+     "Sea como sea. / Sea como fuere. / Fuera como fuera. / Sea cual fuere. (fuere belongs to writing)",
+     "Me mandaban a la cama, quisiera o no. / Me mandaban a la cama, quiera o no. (the second is usual in the Andes and the River Plate)",
+     "No sé si quiera ir. (heard in America after no sé si)",
+     "¿Quieres o no? (a plain question)"
+    ]
+   },
+   "cautions": [
+    "DEAL: 12 gaps, 8 whole sentences with a Russian cue, 4 replies. Each form stands for its kind: change the verb or the noun and the scene, keep the pattern of the set. Gaps: 1 quieras o no (not quieres o no, si quieras o no, quieres no quieres); 1 quisiera o no (not quería o no, si quisiera o no, quería no quería); 5 quieres o no (not quieras o no, quieres no quieres); 1 llueva (not llueve, si llueva); 1 hiciera sol (not hacía sol, si hiciera sol); 2 Tanto si quieres (not Tanto si quieras, Tanto quieres); 1 hiciera, the second verb (not haga, hacía). Whole sentences with a Russian cue: 1 te guste o no (not te gusta o no, si te guste o no, te gusta no te gusta); 1 haga sol (not hace sol, si haga sol); 1 viniera, the second verb (not venga, venía); 1 costara, the second verb (not cueste, costaba); 3 lo sabes o no (not lo sepas o no, lo sabes no lo sabes); 1 Tanto si estudias (not Tanto si estudies, Tanto estudias). Replies: 1 quieras o no (not quieres o no, si quieras o no); 1 viene Luis o no (not venga Luis o no, viene Luis no viene); 1 Tanto si quieres (not Tanto si quieras, Tanto quieres); 1 me gustara o no (not me gustaba o no, si me gustara o no). Four options in 3 of the 24, three in the others. Rule of thumb left (a fixed order of the forms, the sentence not read): at most 15 of 24 and 7 of 12 gaps: the subjunctive without si wherever it is offered, and the indicative after tanto si, which is the rule itself.",
+    "MODEL SETS, the right option first (write others like them, with other words and scenes; in a whole sentence or a reply each option is the full sentence with that form in the place of the gap): (1) El sábado vienes conmigo a ver a la abuela, ___. [quieras o no / quieres o no / si quieras o no / quieres no quieres] (2) De niño me mandaban a la cama a las nueve, ___. [quisiera o no / quería o no / si quisiera o no / quería no quería] (3) Dime si ___, que tengo que comprar las entradas. [quieres o no / quieras o no / quieres no quieres] (4) Pruébate la chaqueta y dime si ___. [te gusta o no / te guste o no / te gusta no te gusta] (5) Pregúntale a tu hermana si ___ mañana. [viene o no / venga o no / viene no viene] (6) Contéstame hoy si ___, que el hotel se está llenando. [vienes o no / vengas o no / vienes no vienes] (7) Necesito a alguien para el turno de noche: dime si ___. [puedes o no / puedas o no / puedes no puedes] (8) El partido se juega el domingo, ___ o haga sol. [llueva / llueve / si llueva] (9) Mi abuelo iba al huerto todos los días, lloviera o ___. [hiciera sol / hacía sol / si hiciera sol] (10) ___ como si no, hoy te toca fregar los platos. [Tanto si quieres / Tanto si quieras / Tanto quieres] (11) ___ como si hace sol, salgo a correr a las siete. [Tanto si llueve / Tanto si llueva / Tanto llueve] (12) Hiciera lo que ___, su padre nunca estaba contento. [hiciera / haga / hacía]",
+    "MODEL SETS, the right option first (write others like them, with other words and scenes; in a whole sentence or a reply each option is the full sentence with that form in the place of the gap): (13) whole: Voy a decir la verdad, ___. [te guste o no / te gusta o no / si te guste o no / te gusta no te gusta] (14) whole: El mercado abre todos los sábados, llueva o ___. [haga sol / hace sol / si haga sol] (15) whole: Viniera quien ___, mi abuela siempre tenía café hecho. [viniera / venga / venía] (16) whole: Costara lo que ___, mi abuela siempre compraba buen aceite. [costara / cueste / costaba] (17) whole: Dime si ___. [lo sabes o no / lo sepas o no / lo sabes no lo sabes] (18) whole: Confírmame si ___ a la boda. [vas o no / vayas o no / vas no vas] (19) whole: Dinos si ___. [estás de acuerdo o no / estés de acuerdo o no / estás de acuerdo no estás de acuerdo] (20) whole: ___ como si no, el examen es el lunes. [Tanto si estudias / Tanto si estudies / Tanto estudias] (21) reply: No me apetece ir al dentista. / Pues mañana vas, ___. [quieras o no / quieres o no / si quieras o no] (22) reply: ¿Reservo mesa para mañana? / Espera, primero dime si ___. [viene Luis o no / venga Luis o no / viene Luis no viene] (23) reply: ¿Y si no quiero ir a la reunión? / ___ como si no, tienes que ir. [Tanto si quieres / Tanto si quieras / Tanto quieres]",
+    "MODEL SETS, the right option first (write others like them, with other words and scenes; in a whole sentence or a reply each option is the full sentence with that form in the place of the gap): (24) reply: ¿De pequeño comías de todo? / Claro, tenía que comer verdura, ___. [me gustara o no / me gustaba o no / si me gustara o no]",
+    "The indicative is the key in 13 of the 24: after tanto si (4) and after si with a verb of asking or telling (9: dime si, contéstame si, confírmame si, pregúntale si). Never after no sé si, no sabía si, averigua si, quizás or quiero saber si, nor after a past verb of asking: in part of America the subjunctive is said there.",
+    "The turn with o stands at the END of a statement that already has its main verb, with a full stop: Mañana te levantas a las seis, quieras o no. Never with a question mark (¿quieres o no? is a good question), and a whole turn in the indicative is never offered at the head of a sentence (Dijo lo que dijo can be a remark of its own). With two verbs (llueva o haga sol) the other half stands in the sentence in the subjunctive, so that the pair cannot be read as two plain facts.",
+    "A past turn: the main verb is in the past (nadie le creía, me mandaban a la cama), the first half (dijera lo que) stands in the sentence and only the second verb is the gap. In the pair with o the present subjunctive (quiera o no) is never a wrong option after a past main verb. Only the mixed turn dijera lo que diga is wrong everywhere. The first verb is never the gap. Never fuera donde ___ as a set: fuera is also «outside» (Fuera, donde iba, la saludaban).",
+    "es-c2-o-no-indicative covers both halves: quieres o no, llueve o haga sol, llueva o hace sol, and the past quería o no, lloviera o hacía sol. In a past pair of two verbs lloviera stands in the sentence and the second verb is the gap: iba todos los días, si lloviera could be read as a plain condition. Before o no the past with si is safe (si quisiera o no).",
+    "Never offered: the form in -se, quieras o no quieras, tanto si quieres o no, tanto quieras como no, quisieras or querrías after dime si (polite and right). No -ar verb in the past subjunctive is a WRONG option: hablara is one accent from hablará. As the key it is fine.",
+    "The present doubled verb (pase lo que pase, diga lo que diga) is es-b2-pase-lo-que-pase: it is not a key here. Sea como fuere and sea cual fuere belong to writing: they may stand in the text of a sentence, not among the options.",
+    "A Russian cue names the case: «хочешь не хочешь», «нравится тебе или нет», «в любую погоду» for the pair with o; «скажи, … или нет» for dime si; «что бы он ни делал» for the past turn. For tanto si and the pair with o the cue may be the same, so the two right wordings never stand among the options of one exercise.",
+    "Explanations: after si the subjunctive is not wrong everywhere (si quisiera, no sé si vaya in America): say «после tanto si», «после dime si», not «после si никогда».",
+    "Scenes: a child and the dentist, a visit to grandparents, training in the rain, a market that opens in any weather, a server update that goes ahead whether users like it or not, a night shift, a job interview on a holiday, a team mate who must play support, a strict boarding school in the past, a village postman in all weathers, a singer whom people greeted everywhere, a politician nobody believed. Not in more than two of the 24: getting up early, washing up. Gloss: el huerto, el turno de noche, el internado."
+   ]
+  },
+  {
+   "id": "es-c2-dicho-esto",
+   "level": "C2",
+   "order": 226,
+   "prerequisites": [
+    "es-b1-al-llegar",
+    "es-b1-estar-participle",
+    "es-a2-antes-despues"
+   ],
+   "type": "grammar",
+   "title_ru": "Dicho esto, terminada la reunión, hechas las paces: сказав это, по окончании",
+   "title_en": "Dicho esto, terminada la reunión, hechas las paces: that said, the meeting over",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Книжный оборот: причастие и существительное в начале фразы называют то, что уже закончилось. Причастие согласуется с существительным: terminada la reunión. С esto и lo оно на -o, после habiendo не меняется. Если существительного нет, подойдёт tras с инфинитивом: tras trabajar.",
+    "pattern": "terminada la cena · dicho esto · tras trabajar",
+    "examples": [
+     "*Terminada la reunión*, todos se fueron a casa. — Когда собрание закончилось, все пошли домой.",
+     "*Dicho esto*, el médico salió de la habitación. — Сказав это, врач вышел из палаты."
+    ],
+    "trap": "«Закончив» не меняется, и хочется сказать terminado la reunión. По норме нужно terminada."
+   },
+   "notes": {
+    "tests": "Opening a written sentence with what is already over: a participle that agrees with its noun, dicho esto in -o, habiendo with an unchanged participle, al and tras with the infinitive.",
+    "mistakes": [
+     {
+      "tag": "es-c2-absolute-no-agreement",
+      "family": "agreement",
+      "owner": "es-c2-dicho-esto",
+      "slot": "over",
+      "what_ru": "Оставляет причастие на -o перед существительным женского рода или во множественном числе (ошибка по норме).",
+      "what_en": "Leaves the participle in -o before a feminine or a plural noun (wrong by the norm).",
+      "wrong": "Terminado la reunión, todos se fueron a casa.",
+      "right": "Terminada la reunión, todos se fueron a casa.",
+      "from_russian": "Русское деепричастие «закончив» не меняется."
+     },
+     {
+      "tag": "es-c2-una-vez-que-participle",
+      "family": "clauses",
+      "owner": "es-c2-dicho-esto",
+      "slot": "over",
+      "what_ru": "Вставляет que между una vez и причастием.",
+      "what_en": "Adds que between una vez and the participle.",
+      "wrong": "Una vez que terminada la reunión, todos se fueron a casa.",
+      "right": "Una vez terminada la reunión, todos se fueron a casa.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-al-participle",
+      "family": "verb-patterns",
+      "owner": "es-c2-dicho-esto",
+      "slot": "over",
+      "what_ru": "Ставит после al причастие вместо инфинитива.",
+      "what_en": "Puts a participle after al, where only an infinitive stands.",
+      "wrong": "Al terminada la reunión, todos se fueron a casa.",
+      "right": "Al terminar la reunión, todos se fueron a casa.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-habiendo-agrees",
+      "family": "agreement",
+      "owner": "es-c2-dicho-esto",
+      "slot": "over",
+      "what_ru": "Согласует причастие с существительным после habiendo.",
+      "what_en": "Makes the participle agree after habiendo.",
+      "wrong": "Habiendo terminada la reunión, todos se fueron a casa.",
+      "right": "Habiendo terminado la reunión, todos se fueron a casa.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-feminine-with-esto",
+      "family": "agreement",
+      "owner": "es-c2-dicho-esto",
+      "slot": "over",
+      "what_ru": "Ставит с esto или lo причастие женского рода.",
+      "what_en": "Uses a feminine participle with esto or lo.",
+      "wrong": "Dicha esto, el médico salió de la habitación.",
+      "right": "Dicho esto, el médico salió de la habitación.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-bare-participle-no-noun",
+      "family": "literal",
+      "owner": "es-c2-dicho-esto",
+      "slot": "night",
+      "what_ru": "Начинает фразу причастием глагола, при котором нет существительного.",
+      "what_en": "Opens the sentence with the participle of a verb that has no noun beside it.",
+      "wrong": "Trabajado toda la noche, Ana se durmió en el autobús.",
+      "right": "Tras trabajar toda la noche, Ana se durmió en el autobús.",
+      "from_russian": "«Проработав всю ночь»: русское деепричастие бывает и у глаголов без дополнения."
+     },
+     {
+      "tag": "es-c2-tras-participle",
+      "family": "verb-patterns",
+      "owner": "es-c2-dicho-esto",
+      "slot": "night",
+      "what_ru": "Ставит после tras причастие вместо инфинитива.",
+      "what_en": "Puts a participle after tras.",
+      "wrong": "Tras trabajado toda la noche, Ana se durmió en el autobús.",
+      "right": "Tras trabajar toda la noche, Ana se durmió en el autobús.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-tras-conjugated",
+      "family": "verb-patterns",
+      "owner": "es-c2-dicho-esto",
+      "slot": "night",
+      "what_ru": "Ставит после tras глагол в личной форме.",
+      "what_en": "Puts a verb with a person ending after tras.",
+      "wrong": "Tras trabajó toda la noche, Ana se durmió en el autobús.",
+      "right": "Tras trabajar toda la noche, Ana se durmió en el autobús.",
+      "from_russian": "«После того как проработала»: по-русски здесь стоит глагол в личной форме."
+     }
+    ],
+    "contrast": [],
+    "both_fine": [
+     "Terminada la reunión, ... / Una vez terminada la reunión, ... / Una vez que terminó la reunión, ...",
+     "Terminada la reunión, ... / Habiendo terminado la reunión, ... / Al terminar la reunión, ... / Tras terminar la reunión, ...",
+     "Después de terminada la reunión, ... / Después de terminar la reunión, ...",
+     "Terminando la reunión, nos vamos. (said in America for «as soon as it ends») / Diciendo esto, salió.",
+     "La cena acabada, salieron a pasear. (the noun first: rare, literary)",
+     "Una vez hablado con el jefe, ... (hablar con)",
+     "Tras trabajar toda la noche, ... / Después de trabajar toda la noche, ... / Habiendo trabajado toda la noche, ...",
+     "Ha imprimido, ha impreso; ha freído, ha frito."
+    ]
+   },
+   "cautions": [
+    "DEAL: 12 gaps, 9 whole sentences with a Russian cue, 3 replies. Each form stands for its kind: change the verb or the noun and the scene, keep the pattern of the set. Gaps: 2 Acabada (not Acabado, Una vez que acabada, Habiendo acabada); 2 Acabado (not Al acabado, Una vez que acabado); 1 Habiendo terminado (not Habiendo terminada, Al terminada, Terminado); 1 Al terminar (not Al terminada, Terminado, Habiendo terminada); 1 Dicho (not Dicha, Al dicho, Habiendo dicha); 1 Hecho (not Hecha, Al hecho); 1 Dichas (not Dicho, Al dichas, Habiendo dichas); 2 Tras trabajar (not Trabajado, Tras trabajado, Tras trabajó); 1 Habiendo vivido (not Vivido, Tras vivido, Tras vivió). Whole sentences with a Russian cue: 1 Resueltas (not Resuelto, Una vez que resueltas); 1 Aclarado (not Aclarada, Una vez que aclarado); 1 Una vez acabada (not Una vez que acabada, Una vez acabado); 1 Habiendo hecho (not Habiendo hechas, Al hechas); 1 Al firmar (not Al firmado, Una vez que firmado); 1 Dicho (not Dicha, Una vez que dicho); 1 Visto (not Al visto, Una vez que visto); 2 Tras trabajar (not Trabajado, Tras trabajado). Replies: 1 hechas (not hecho, al hechas); 1 visto (not al visto, una vez que visto); 1 tras nadar (not tras nadado, tras nadó). Four options in 9 of the 24, three in the others. Rule of thumb left (a fixed order of the forms, the sentence not read): at most 20 of 24 and 10 of 12 gaps: Al terminada, Habiendo terminada, Tras trabajado are wrong beside any noun, which is the rule itself.",
+    "MODEL SETS, the right option first (write others like them, with other words and scenes; in a whole sentence or a reply each option is the full sentence with that form in the place of the gap): (1) ___ la cena, los novios abrieron el baile. [Acabada / Acabado / Una vez que acabada / Habiendo acabada] (2) ___ la carta, la anciana se quedó un rato en silencio. [Leída / Leído / Una vez que leída / Habiendo leída] (3) ___ el partido, se apagaron las luces del estadio. [Acabado / Al acabado / Una vez que acabado] (4) ___ el contrato, los dos directores se dieron la mano. [Firmado / Al firmado / Una vez que firmado] (5) ___ la carrera, Marta se marchó a Lima. [Habiendo terminado / Habiendo terminada / Al terminada / Terminado] (6) ___ la clase, la profesora recogió los exámenes. [Al terminar / Al terminada / Terminado / Habiendo terminada] (7) ___ esto, la ministra cerró la carpeta y se marchó. [Dicho / Dicha / Al dicho / Habiendo dicha] (8) ___ esto, el técnico volvió a encender el ordenador. [Hecho / Hecha / Al hecho] (9) ___ estas palabras, el alcalde se sentó. [Dichas / Dicho / Al dichas / Habiendo dichas] (10) ___ toda la noche, la enfermera se quedó dormida en el metro. [Tras trabajar / Trabajado / Tras trabajado / Tras trabajó] (11) ___ hasta el amanecer bajo la lluvia, mi hermana llegó al refugio. [Tras caminar / Caminado / Tras caminado / Tras caminó]",
+    "MODEL SETS, the right option first (write others like them, with other words and scenes; in a whole sentence or a reply each option is the full sentence with that form in the place of the gap): (12) ___ en tres continentes, la escritora volvió a su pueblo. [Habiendo vivido / Vivido / Tras vivido / Tras vivió] (13) whole: ___ las dudas, el profesor repartió los exámenes. [Resueltas / Resuelto / Una vez que resueltas] (14) whole: ___ esto, la directora pasó al punto siguiente. [Aclarado / Aclarada / Una vez que aclarado] (15) whole: ___ la obra, los vecinos volvieron a sus casas. [Una vez acabada / Una vez que acabada / Una vez acabado] (16) whole: ___ las maletas, la familia llamó a un taxi. [Habiendo hecho / Habiendo hechas / Al hechas] (17) whole: ___ el contrato, la actriz se echó a llorar. [Al firmar / Al firmado / Una vez que firmado] (18) whole: ___ lo cual, el juez abandonó la sala. [Dicho / Dicha / Una vez que dicho] (19) whole: ___ lo visto, la empresa decidió no abrir más tiendas. [Visto / Al visto / Una vez que visto] (20) whole: ___ en Berlín y en Roma, la arquitecta regresó a Quito. [Tras trabajar / Trabajado / Tras trabajado] (21) whole: ___ toda la noche, la actriz salió con gafas de sol. [Tras llorar / Llorado / Tras llorado] (22) reply: ¿Al final compráis la casa? / No, ___ las cuentas, no nos llega el dinero. [hechas / hecho / al hechas]",
+    "MODEL SETS, the right option first (write others like them, with other words and scenes; in a whole sentence or a reply each option is the full sentence with that form in the place of the gap): (23) reply: ¿Vuelves a trabajar con esa empresa? / No, ___ lo visto, prefiero buscar otra cosa. [visto / al visto / una vez que visto] (24) reply: ¿Qué decía la noticia sobre la nadadora? / Que, ___ sin parar toda la noche, llegó a la costa. [tras nadar / tras nadado / tras nadó]",
+    "Each form changes its part with the frame. The participle in -o is wrong before la cena, las cuentas, and right before el partido, before esto and after habiendo. The form in -a or -as is right before its noun and wrong after al and habiendo.",
+    "es-c2-absolute-no-agreement is the theme's own point and is heard in careless speech: the explanation says «по норме причастие согласуется: terminada la reunión», never «так не говорят». The noun stands right after the participle, with a comma and a finite verb behind it. Habiendo terminado la reunión is right: never a wrong option, and never beside the key terminada.",
+    "Never two right openings in one set: terminada, una vez terminada, habiendo terminado, al terminar, tras terminar, después de terminada and terminando are all right with the same noun. A gerund alone (terminando, diciendo) and después terminada are never offered.",
+    "es-c2-una-vez-que-participle: una vez que with a verb in a person is right (una vez que terminó); the explanation says that a participle follows una vez with no que. An option of a gap holds 20 characters: Una vez que acabada and Una vez que firmado fit, a longer one (Una vez que resueltas) stands in whole sentences.",
+    "es-c2-bare-participle-no-noun only with trabajar, caminar, vivir, llorar, nadar, bailar, and with a feminine person named as the subject of the main verb (la enfermera, mi hermana). Beside the verb stands a place or toda la noche, hasta el amanecer, sin parar, never a number of hours, years or kilometres: caminadas tres horas, vividos dos años can be said, and the slip would be another. Never dormir, cenar, comer, beber, callar, esperar, hablar, viajar: dormido, cenado, comido, callado, viajado are adjectives and can be right, and una vez hablado con el jefe is said. A thing is never the subject: Trabajado toda la noche, el texto quedó perfecto is right.",
+    "es-c2-tras-participle and es-c2-tras-conjugated only with the same verbs and no noun of their own (tras terminada la reunión is met in print). The main verb has a comma before it. Tras with a noun is right (tras la reunión).",
+    "es-c2-feminine-with-esto: with esto and lo cual (dicho, hecho, aclarado). Vista lo visto is never offered: nobody says it, it looks like a slip of the pen. The wrong options for visto lo visto are al visto and una vez que visto. A noun after dicha makes it right (dicha la verdad).",
+    "The turn belongs to writing: minutes, a report, a news line, a story, a biography, a court record. In speech only dicho esto, visto lo visto and hechas las cuentas are at home: the replies use these, or quote something read. No chat between friends.",
+    "A Russian cue names what was over: «когда собрание закончилось», «сказав это», «проработав всю ночь». It does not decide between terminada and al terminar: only one right opening stands among the options.",
+    "Scenes: minutes of a meeting, a wedding dinner, a match report, a contract signed, a letter read, a trial, a graduate who leaves for another country, repairs in a block of flats, a nurse after a night shift, a hiker in the rain, a writer's biography, a swimmer in the news, a patch released after tests. Gloss: el acta, el refugio, los novios (жених и невеста). Gloss visto lo visto and dicho lo cual only where they are not the tested turn: under their own gap or among the options the gloss would print the key."
+   ]
+  },
+  {
+   "id": "es-c2-previo-intervino",
+   "level": "C2",
+   "order": 227,
+   "prerequisites": [
+    "es-a2-preterite-tuve",
+    "es-a2-future-tendre",
+    "es-a1-present-perfect"
+   ],
+   "type": "grammar",
+   "title_ru": "Previó, intervino, satisfizo: глаголы с приставкой, формы которых путают",
+   "title_en": "Previó, intervino, satisfizo: verbs with a prefix whose forms get mixed up",
+   "risk": "high",
+   "rule_card": {
+    "summary": "В глаголе с приставкой ищи знакомый глагол: intervenir идёт как venir, mantener как tener, satisfacer как hacer, prever как ver. Две ловушки: proveer спрягается не как ver (proveyó), а bendecir в будущем сохраняет весь инфинитив: bendecirá.",
+    "pattern": "vino → intervino · tuvo → mantuvo · hizo → satisfizo · vio → previó",
+    "examples": [
+     "La policía *intervino* a tiempo. — Полиция вмешалась вовремя.",
+     "Nadie *previó* una crisis tan larga. — Никто не предвидел такого долгого кризиса.",
+     "La respuesta no *satisfizo* a nadie. — Ответ никого не устроил."
+    ],
+    "trap": "Рука сама пишет intervenió или intervinió. По норме окончание как у vino: intervino."
+   },
+   "notes": {
+    "tests": "Forms of verbs with a prefix built on the verb inside them (intervino, mantuve, satisfizo, previó), against proveer, which does not go like ver, and bendecir, whose future is regular.",
+    "mistakes": [
+     {
+      "tag": "es-c2-prefix-past-regular",
+      "family": "verb-forms",
+      "owner": "es-c2-previo-intervino",
+      "slot": "past",
+      "what_ru": "Образует прошедшее время от глагола с приставкой как от правильного.",
+      "what_en": "Gives a verb in -venir, -tener, -poner, -decir or -hacer a regular past.",
+      "wrong": "La policía intervenió a tiempo.",
+      "right": "La policía intervino a tiempo.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-prefix-past-io",
+      "family": "verb-forms",
+      "owner": "es-c2-previo-intervino",
+      "slot": "past",
+      "what_ru": "Берёт особую основу прошедшего времени, но добавляет обычное окончание -ió или -í (ошибка по норме).",
+      "what_en": "Finds the special stem of the past but adds the regular ending -ió or -í (wrong by the norm).",
+      "wrong": "La policía intervinió a tiempo.",
+      "right": "La policía intervino a tiempo.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-a2-strong-e-for-o",
+      "family": "agreement",
+      "owner": "es-a2-preterite-tuve",
+      "slot": "past",
+      "what_ru": "Ставит форму для yo (intervine) вместо формы для él, ella.",
+      "what_en": "Uses the yo form for él or ella.",
+      "wrong": "La policía intervine a tiempo.",
+      "right": "La policía intervino a tiempo.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-a2-strong-o-for-e",
+      "family": "agreement",
+      "owner": "es-a2-preterite-tuve",
+      "slot": "past",
+      "what_ru": "Ставит форму для él (mantuvo) вместо формы для yo.",
+      "what_en": "Uses the él form for yo.",
+      "wrong": "Todos gritaban, pero yo mantuvo la calma.",
+      "right": "Todos gritaban, pero yo mantuve la calma.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-satisfacer-regular",
+      "family": "verb-forms",
+      "owner": "es-c2-previo-intervino",
+      "slot": "past",
+      "what_ru": "Образует прошедшее время от satisfacer как от правильного глагола, а не как от hacer (ошибка по норме).",
+      "what_en": "Treats satisfacer as regular and not like hacer (wrong by the norm).",
+      "wrong": "La respuesta no satisfació a nadie.",
+      "right": "La respuesta no satisfizo a nadie.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-prever-like-proveer",
+      "family": "verb-forms",
+      "owner": "es-c2-previo-intervino",
+      "slot": "foresee",
+      "what_ru": "Даёт глаголу prever формы глагола proveer: preveyó, preveen (ошибка по норме).",
+      "what_en": "Gives prever the forms of proveer: preveyó, preveen (wrong by the norm).",
+      "wrong": "Nadie preveyó una crisis tan larga.",
+      "right": "Nadie previó una crisis tan larga.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-proveer-like-prever",
+      "family": "verb-forms",
+      "owner": "es-c2-previo-intervino",
+      "slot": "foresee",
+      "what_ru": "Даёт глаголу proveer формы, как у ver и prever.",
+      "what_en": "Gives proveer the forms of ver and prever: provió, previó.",
+      "wrong": "La empresa provió de agua a todo el pueblo.",
+      "right": "La empresa proveyó de agua a todo el pueblo.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-bendecir-like-decir",
+      "family": "verb-forms",
+      "owner": "es-c2-previo-intervino",
+      "slot": "bless",
+      "what_ru": "Строит будущее от bendecir и maldecir не от полного инфинитива.",
+      "what_en": "Does not build the future of bendecir and maldecir on the whole infinitive: bendirá, bendicirá.",
+      "wrong": "Mañana el cura bendirá la casa nueva.",
+      "right": "Mañana el cura bendecirá la casa nueva.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [],
+    "both_fine": [
+     "Predecirá. / Predirá. Contradecirá. / Contradirá. (both futures are right)",
+     "Bendecido. / Bendito. (el pan bendito, agua bendita as adjectives)",
+     "Proveído. / Provisto.",
+     "Satisfaz. / Satisface. (commands to tú)",
+     "Mantén la calma. / Mantené la calma. (vos)",
+     "Nadie previó la crisis. / Nadie previno la crisis. (foresaw; prevented)",
+     "La ley prevé ayudas. / La ley provee ayudas. (two meanings, both possible)",
+     "Un vecino nos proveyó de leña. / Un vecino nos proveía de leña."
+    ]
+   },
+   "cautions": [
+    "DEAL: 12 gaps, 8 whole sentences with a Russian cue, 4 replies. Each form stands for its kind: change the verb or the noun and the scene, keep the pattern of the set. Gaps: 3 intervino (not intervenió, intervinió, intervine); 1 satisfizo (not satisfació, satisfizió, satisfice); 4 mantuve (not mantuvo, mantuví); 1 previó (not preveyó, proveyó); 2 proveyó (not provió, previó); 1 bendecirá (not bendirá, bendicirá). Whole sentences with a Russian cue: 1 contradijo (not contradeció, contradijió, contradije); 1 satisfizo (not satisfació, satisfizió, satisfice); 2 intervine (not intervino, interviní); 1 previó (not preveyó, proveyó); 1 proveyó (not provió, previó); 2 maldecirás (not maldirás, maldicirás). Replies: 1 obtuvo (not obtenió, obtuvió, obtuve); 1 propuse (not propuso, propusí); 1 satisfizo (not satisfació, satisfizió, satisfice); 1 Prevén (not Preveen, Proveen). Four options in 8 of the 24, three in the others. Rule of thumb left (a fixed order of the forms, the sentence not read): at most 15 of 24 and 7 of 12 gaps: between intervino and intervine, previó and proveyó the sentence decides; the future and prevén have one key each.",
+    "MODEL SETS, the right option first (write others like them, with other words and scenes; in a whole sentence or a reply each option is the full sentence with that form in the place of the gap): (1) Hubo una pelea en el metro, pero nadie ___. [intervino / intervenió / intervinió / intervine] (2) En la segunda parte el equipo ___ la ventaja. [mantuvo / mantenió / mantuvió / mantuve] (3) En la reunión nadie ___ una solución mejor. [propuso / proponió / propusió / propuse] (4) El nuevo horario no ___ a ningún empleado. [satisfizo / satisfació / satisfizió / satisfice] (5) Todos se pusieron nerviosos, pero yo ___ la calma. [mantuve / mantuvo / mantuví] (6) Mis compañeros se callaron y solo yo ___ otra fecha. [propuse / propuso / propusí] (7) Mi hermana sacó un siete y yo ___ la nota más alta. [obtuve / obtuvo / obtuví] (8) El perro echó a correr hacia la calle, pero yo lo ___ en la puerta. [detuve / detuvo / detuví] (9) Ningún experto ___ la caída de los precios. [previó / preveyó / proveyó] (10) Aquel invierno un vecino nos ___ de leña. [proveyó / provió / previó] (11) Durante la guerra, los campesinos ___ de pan a la ciudad. [proveyeron / provieron / previeron] (12) El domingo que viene el obispo ___ la nueva iglesia. [bendecirá / bendirá / bendicirá] (13) whole: El segundo testigo ___ al primero. [contradijo / contradeció / contradijió / contradije] (14) whole: La explicación no ___ a los clientes. [satisfizo / satisfació / satisfizió / satisfice]",
+    "MODEL SETS, the right option first (write others like them, with other words and scenes; in a whole sentence or a reply each option is the full sentence with that form in the place of the gap): (15) whole: Nadie quería hablar, así que ___ yo. [intervine / intervino / interviní] (16) whole: Mi socio dio una cifra y yo lo ___ delante de todos. [contradije / contradijo / contradijí] (17) whole: El capitán no ___ la tormenta. [previó / preveyó / proveyó] (18) whole: La empresa ___ de mascarillas a todo el hospital. [proveyó / provió / previó] (19) whole: Algún día ___ este trabajo, ya lo verás. [maldecirás / maldirás / maldicirás] (20) reply: ¿Quién se llevó la beca al final? / La ___ mi prima. [obtuvo / obtenió / obtuvió / obtuve] (21) reply: ¿Quién tuvo la idea de cambiar la fecha? / La ___ yo. [propuse / propuso / propusí] (22) reply: ¿Qué tal la respuesta del técnico? / No nos ___, seguimos igual. [satisfizo / satisfació / satisfizió / satisfice] (23) reply: ¿Qué dicen los expertos sobre los precios? / ___ otra subida. [Prevén / Preveen / Proveen]",
+    "Wrong forms, each checked against the whole table of its verb. For él: intervenió, intervinió; mantenió, mantuvió; obtenió, obtuvió; detenió, detuvió; proponió, propusió; contradeció, contradijió; satisfació, satisfizió; deshació, deshizió. For yo: mantuví, obtuví, detuví, propusí, interviní, contradijí. The right forms: intervino, mantuvo, obtuvo, detuvo, propuso, contradijo, satisfizo, deshizo; intervine, mantuve, obtuve, detuve, propuse, contradije. Take no others without checking.",
+    "NEVER: convenió (convenio is a noun), yo intervení, yo mantení, mantené (forms of vos), provén (a command of provenir), previo beside previó (an accent alone), contradijieron, dedujieron, produjieron (popular speech of many countries), previno beside previó.",
+    "By the norm only: preveyó, preveen, intervinió and the others in -ió, satisfació are heard and even printed. Their explanation says «по норме», «в грамотной речи»: «по норме prever спрягается как ver: previó». Never «так не говорят». Of bendirá, bendicirá, provió the explanation may say that there is no such form.",
+    "The person is named in the clause. For él: nadie, la policía, el equipo, el testigo; never a bare name (Ana, mantuve la calma is right as a message to Ana). For yo: yo stands in the clause (yo lo detuve, yo lo contradije) with a contrast (todos gritaban, pero yo ...) or as the answer to ¿quién?.",
+    "Prever and proveer are settled by the sentence: a crisis, a storm, rain, a fall of prices is foreseen; proveer has de and the thing supplied (nos proveyó de leña). Never a plan, a law, a budget or a contract beside prever: they may also «provide». In the singular of the present prevé is not a key: provee and preve are not safe beside it.",
+    "es-c2-bendecir-like-decir: only the future of bendecir and maldecir, with a time to come in the sentence. The past goes like decir (bendijo) and is not a wrong option. Predecir and contradecir have two right futures: never here.",
+    "Satisfacer is tested in the past for él. Satisfará and satisfecho may stand in the text of a sentence, but have only one honest wrong form each (satisfacerá, satisfacido): no gap on them. Commands (mantén, propón) are left out for the same reason.",
+    "In the set previó / proveyó the wrong option may be a real form of the other verb: it carries the tag of the verb the sentence needs (proveyó for previó: es-c2-prever-like-proveer).",
+    "A Russian cue gives the subject and the meaning: «никто не предвидел», «снабдил», «вмешался я».",
+    "Scenes: a fight in the metro, a fire, a match with a narrow lead, a meeting with a new timetable, a trial with two witnesses, a scholarship, a weather forecast, a fall of the stock market, a supply of masks, a harvest in wartime, a priest and a new church, a support service whose answer pleased nobody. Gloss: la leña, el obispo, la beca. Never gloss the tested verb (proveer, prever, contradecir, maldecir): the gloss would print the stem that is asked. Gloss only the other words."
+   ]
+  },
+  {
+   "id": "es-c2-no-quepo",
+   "level": "C2",
+   "order": 228,
+   "prerequisites": [
+    "es-a2-preterite-tuve",
+    "es-a2-future-tendre",
+    "es-b1-subj-irregular"
+   ],
+   "type": "grammar",
+   "title_ru": "No quepo, no cupieron, no cabe duda: глагол caber, помещаться и быть возможным",
+   "title_en": "No quepo, no cupieron, no cabe duda: the verb caber, to fit and to be possible",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Caber значит «помещаться», и подлежащее здесь тот, кто помещается: yo no quepo, las cajas no caben. Формы особые: quepo, cupo, cabrá, субхунтив quepa. В книжной речи caber значит «можно»: cabe esperar, сразу инфинитив.",
+    "pattern": "quepo · cabe, caben · cupo, cupieron · cabrá · quepa",
+    "examples": [
+     "En ese coche yo ya no *quepo*. — В эту машину я уже не помещусь.",
+     "Ayer las cajas no *cupieron* en el ascensor. — Вчера коробки не поместились в лифт.",
+     "*No cabe duda* de que es él. — Нет сомнений, что это он."
+    ],
+    "trap": "«Мне не поместиться» тянет сказать yo no cabe. Помещаюсь я, значит, yo no quepo."
+   },
+   "notes": {
+    "tests": "The forms of caber (quepo, caben, cupo, cupieron, cabrá, quepa) with the thing or person that fits as the subject, and cabe with a plain infinitive for what is possible.",
+    "mistakes": [
+     {
+      "tag": "es-c2-caber-as-regular",
+      "family": "verb-forms",
+      "owner": "es-c2-no-quepo",
+      "slot": "fit",
+      "what_ru": "Спрягает caber как правильный глагол: cabo, cabió, caberá.",
+      "what_en": "Conjugates caber as a regular verb: cabo, cabió, cabieron, caberá.",
+      "wrong": "En ese coche yo ya no cabo.",
+      "right": "En ese coche yo ya no quepo.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-cabe-with-yo",
+      "family": "agreement",
+      "owner": "es-c2-no-quepo",
+      "slot": "fit",
+      "what_ru": "Оставляет с yo форму для él: yo no cabe.",
+      "what_en": "Leaves the verb in the él form with yo.",
+      "wrong": "En ese coche yo ya no cabe.",
+      "right": "En ese coche yo ya no quepo.",
+      "from_russian": "«Мне не поместиться»: по-русски в такой фразе глагол не показывает лица."
+     },
+     {
+      "tag": "es-c2-quepa-for-quepo",
+      "family": "mood",
+      "owner": "es-c2-no-quepo",
+      "slot": "fit",
+      "what_ru": "Ставит субхунтив там, где просто сообщает факт.",
+      "what_en": "Uses the subjunctive for a plain fact.",
+      "wrong": "En ese coche yo ya no quepa.",
+      "right": "En ese coche yo ya no quepo.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-cupo-with-plural",
+      "family": "agreement",
+      "owner": "es-c2-no-quepo",
+      "slot": "fit",
+      "what_ru": "Ставит единственное число, хотя помещается несколько вещей или людей.",
+      "what_en": "Leaves the verb in the singular when several things or people fit.",
+      "wrong": "Ayer las cajas no cupo en el ascensor.",
+      "right": "Ayer las cajas no cupieron en el ascensor.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-caba-for-quepa",
+      "family": "verb-forms",
+      "owner": "es-c2-no-quepo",
+      "slot": "fit",
+      "what_ru": "Образует субхунтив от cabe: caba вместо quepa.",
+      "what_en": "Builds the subjunctive from cabe and not from quepo.",
+      "wrong": "Espero que el sofá caba por la puerta.",
+      "right": "Espero que el sofá quepa por la puerta.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-b1-indicative-after-dudo",
+      "family": "mood",
+      "owner": "es-b1-creo-no-creo",
+      "slot": "fit",
+      "what_ru": "Ставит изъявительное наклонение после dudo que.",
+      "what_en": "Uses the indicative after dudo que.",
+      "wrong": "Dudo que el piano cabe por la puerta.",
+      "right": "Dudo que el piano quepa por la puerta.",
+      "from_russian": "«Сомневаюсь, что пианино пройдёт»: по-русски здесь изъявительное наклонение."
+     },
+     {
+      "tag": "es-c2-cabe-de-infinitive",
+      "family": "verb-patterns",
+      "owner": "es-c2-no-quepo",
+      "slot": "formal",
+      "what_ru": "Вставляет de между cabe и инфинитивом.",
+      "what_en": "Puts de between cabe and the infinitive.",
+      "wrong": "Con esta nieve, cabe de esperar nuevos retrasos.",
+      "right": "Con esta nieve, cabe esperar nuevos retrasos.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-cabe-que-infinitive",
+      "family": "verb-patterns",
+      "owner": "es-c2-no-quepo",
+      "slot": "formal",
+      "what_ru": "Вставляет que между cabe и инфинитивом, как в hay que.",
+      "what_en": "Puts que between cabe and the infinitive, as in hay que.",
+      "wrong": "Con esta nieve, cabe que esperar nuevos retrasos.",
+      "right": "Con esta nieve, cabe esperar nuevos retrasos.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [],
+    "both_fine": [
+     "Yo no quepo en el coche. / Yo no entro en el coche.",
+     "Las cajas no cupieron. / Las cajas no cabían. (two views of the past)",
+     "Cabe esperar retrasos. / Es de esperar que haya retrasos.",
+     "No cabe duda de que es él. / No cabe duda que es él. (the second common in speech) / No hay duda de que es él.",
+     "Cabe que llueva. (cabe que with the subjunctive: it is possible)",
+     "Que no te quepa duda. (a set phrase in the subjunctive)",
+     "Este coche cabe cinco personas. (the car as subject: old, still heard)",
+     "No me cabe en la cabeza. / No me entra en la cabeza."
+    ]
+   },
+   "cautions": [
+    "DEAL: 12 gaps, 8 whole sentences with a Russian cue, 4 replies. Each form stands for its kind: change the verb or the noun and the scene, keep the pattern of the set. Gaps: 3 quepo (not cabo, cabe, quepa); 3 quepa with yo (not caba, quepo); 2 caben (not cabe, quepan); 2 quepan (not caban, caben); 1 cupieron (not cabieron, cupo, quepan); 1 cabe esperar (not cabe de esperar, cabe que esperar). Whole sentences with a Russian cue: 1 quepa with yo (not caba, quepo); 1 quepa (not caba, cabe); 1 quepan (not caban, caben); 1 cupieron (not cabieron, cupo); 1 cabrá (not caberá, quepa); 1 caben (not cabe, quepan); 1 Cabe destacar (not Cabe de destacar, Cabe que destacar); 1 Es de esperar (not Cabe de esperar, Cabe que esperar). Replies: 1 quepo (not cabo, cabe, quepa); 1 cupo (not cabió, quepa); 1 quepa (not caba, cabe); 1 caben (not cabe, quepan). Four options in 5 of the 24, three in the others. Rule of thumb left (a fixed order of the forms, the sentence not read): at most 17 of 24 and 7 of 12 gaps: cabo, cabió, caba and cabe de are never right, so they are struck out at sight; between quepo and quepa, caben and quepan the sentence decides.",
+    "MODEL SETS, the right option first (write others like them, with other words and scenes; in a whole sentence or a reply each option is the full sentence with that form in the place of the gap): (1) Ya sois cinco en el coche y yo no ___: voy en autobús. [quepo / cabo / cabe / quepa] (2) Este traje es de mi boda y yo ya no ___ en él. [quepo / cabo / cabe / quepa] (3) Yo no ___ en esta cama, es para niños. [quepo / cabo / cabe / quepa] (4) Dudo que yo ___ en ese hueco: es muy estrecho. [quepa / caba / quepo] (5) El taxi va lleno y dudo mucho que yo ___ atrás. [quepa / caba / quepo] (6) La silla es de mi hijo pequeño: dudo que yo ___ en ella. [quepa / caba / quepo] (7) En este ascensor ___ seis personas como máximo. [caben / cabe / quepan] (8) En esta aula ___ treinta alumnos, ni uno más. [caben / cabe / quepan] (9) Dudo que ___ veinte invitados en un salón tan pequeño. [quepan / caban / caben] (10) La maleta es pequeña y dudo que ___ las botas. [quepan / caban / caben] (11) Anoche los invitados no ___ en el salón y cenamos en el jardín. [cupieron / cabieron / cupo / quepan] (12) Tras las heladas, ___ una subida del precio de la fruta. [cabe esperar / cabe de esperar / cabe que esperar] (13) whole: Dudo que yo ___ en ese vestido. [quepa / caba / quepo] (14) whole: Dudo que esa mesa ___ en el ascensor. [quepa / caba / cabe] (15) whole: Dudo que todos estos libros ___ en una sola caja. [quepan / caban / caben]",
+    "MODEL SETS, the right option first (write others like them, with other words and scenes; in a whole sentence or a reply each option is the full sentence with that form in the place of the gap): (16) whole: El sábado las bicicletas no ___ en la furgoneta. [cupieron / cabieron / cupo] (17) whole: El sofá nuevo no ___ en el salón. [cabrá / caberá / quepa] (18) whole: No me ___ en la cabeza tantos números. [caben / cabe / quepan] (19) whole: ___ el trabajo de los voluntarios. [Cabe destacar / Cabe de destacar / Cabe que destacar] (20) whole: ___ que mañana haya menos tráfico. [Es de esperar / Cabe de esperar / Cabe que esperar] (21) reply: Sube, que te llevamos. / Gracias, pero yo ahí no ___. [quepo / cabo / cabe / quepa] (22) reply: ¿Metiste la guitarra en el maletero? / No, no ___, la llevé detrás. [cupo / cabió / quepa] (23) reply: ¿Compramos ese armario? / Dudo que ___ en el dormitorio. [quepa / caba / cabe] (24) reply: ¿Vamos todos en tu coche? / No, solo ___ cuatro personas. [caben / cabe / quepan]",
+    "quepa and quepan are the key in 9 and a wrong option in 11; quepo, cabe and caben also stand on both sides. The subjunctive is the key only after dudo que (dudo mucho que, dudamos que, mi padre duda que); other verbs that ask for it (espero que, no creo que, para que) may stand in the text, never with cabe, caben or quepo as a wrong option. After dudo que the thing may stand behind the verb: dudo que quepan las botas.",
+    "The subject is named: yo, las cajas, el sofá, or the remark before a reply names it. Without yo, no cabe is right of a thing. En este ascensor and the like begin with en: Este ascensor cabe seis personas is still said.",
+    "es-c2-quepa-for-quepo: only in a plain statement with nothing before the verb that asks for the subjunctive. Never with duda (que no te quepa duda is right), never after quizás, tal vez, ojalá, aunque or cuando.",
+    "es-c2-caber-as-regular is one slip, the regular ending, with one explanation (caber неправильный: here the form is ...). It covers yo cabo (quepo), cabió (cupo), cabieron (cupieron), caberá (cabrá), caberán (cabrán). es-c2-caba-for-quepa is another slip, the subjunctive built from cabe: caba (quepa), caban (quepan). Nothing else is built: quepe is a noun in America, cabés is the form of vos. The key is never a form that only an accent sets apart.",
+    "es-c2-cupo-with-plural covers cupo and cabe with several things or people (cabe seis personas). The past is named (ayer, anoche, el sábado). Cabía, cabían are right beside cupo, cupieron: never in one set. Cupe is not offered.",
+    "The future: a time to come is named, and cabe is never offered beside cabrá (Mañana no cabe is right).",
+    "es-c2-cabe-de-infinitive and es-c2-cabe-que-infinitive only before an infinitive: cabe que llueva is right. The same two wrong options take two keys: cabe with the infinitive (esperar, destacar, señalar) and es de esperar; only one of them stands in a set. Cabe esperar and cabe destacar belong to news, reports and speeches, not to a chat.",
+    "No cabe duda de que, cabe la posibilidad de que, no cabía en sí de alegría, dentro de lo que cabe are shown in the texts of sentences; no wrong option is built on their de que. Entrar, haber duda and ir bien are right beside caber and are never offered.",
+    "A Russian cue names who does not fit and when: «я», «вчера», «сомневаюсь, что».",
+    "Scenes: a full car, a child's bed, an old suit, a lift with a limit, a piano on the stairs, a suitcase before a flight, a tent for eight, a fridge in a tiny kitchen, a file that does not fit on a disk, a hospital ward with extra beds, a news line on prices, a speech that thanks volunteers. The sofa and the door at most twice. Gloss: la furgoneta, el hueco, la helada, el maletero, cabe destacar."
+   ]
+  },
+  {
+   "id": "es-c2-infringir-infligir",
+   "level": "C2",
+   "order": 229,
+   "prerequisites": [
+    "es-a2-preterite-pidio",
+    "es-a2-preterite-tuve"
+   ],
+   "type": "usage",
+   "title_ru": "Infringir la ley, infligir un castigo, adoptar una actitud: похожие глаголы",
+   "title_en": "Infringir la ley, infligir un castigo, adoptar una actitud: verbs that look alike",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Эти глаголы отличаются одним слогом, и выбор подсказывает слово рядом: infringir la ley (нарушить), infligir un castigo (подвергнуть наказанию), adoptar una actitud (занять позицию), adaptar una novela (переработать). Так же inducir a error, aducir motivos, prescribir pastillas.",
+    "pattern": "infringir + norma · infligir + daño",
+    "examples": [
+     "Quien *infringe* las normas paga una multa. — Кто нарушает правила, платит штраф.",
+     "El rival le *infligió* una derrota histórica. — Соперник нанёс ему историческое поражение."
+    ],
+    "trap": "Два глагола легко смешать в inflingir. Такого слова нет: infligir или infringir."
+   },
+   "notes": {
+    "tests": "Choosing between verbs that differ by a syllable (infringir, infligir; inducir, deducir, aducir; prescribir, suscribir, transcribir; adoptar, adaptar) by the noun or the small word beside them.",
+    "mistakes": [
+     {
+      "tag": "es-c2-infringir-for-infligir",
+      "family": "word-choice",
+      "owner": "es-c2-infringir-infligir",
+      "slot": "harm-or-rule",
+      "what_ru": "Говорит infringir (нарушить) вместо infligir (нанести, причинить).",
+      "what_en": "Uses infringir (to break a rule) for infligir (to cause harm).",
+      "wrong": "El rival le infringió una derrota histórica.",
+      "right": "El rival le infligió una derrota histórica.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-inflingir-blend",
+      "family": "verb-forms",
+      "owner": "es-c2-infringir-infligir",
+      "slot": "harm-or-rule",
+      "what_ru": "Смешивает два глагола в inflingir, которого в языке нет.",
+      "what_en": "Mixes the two verbs into inflingir, which does not exist.",
+      "wrong": "El rival le inflingió una derrota histórica.",
+      "right": "El rival le infligió una derrota histórica.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-afligir-for-infligir",
+      "family": "word-choice",
+      "owner": "es-c2-infringir-infligir",
+      "slot": "harm-or-rule",
+      "what_ru": "Говорит afligir (огорчить) вместо infligir.",
+      "what_en": "Uses afligir (to grieve someone) for infligir.",
+      "wrong": "El rival le afligió una derrota histórica.",
+      "right": "El rival le infligió una derrota histórica.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-infligir-for-infringir",
+      "family": "word-choice",
+      "owner": "es-c2-infringir-infligir",
+      "slot": "harm-or-rule",
+      "what_ru": "Говорит infligir вместо infringir, когда речь о нарушенном правиле.",
+      "what_en": "Uses infligir for breaking a rule.",
+      "wrong": "Quien inflige las normas paga una multa.",
+      "right": "Quien infringe las normas paga una multa.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-ducir-other-prefix",
+      "family": "word-choice",
+      "owner": "es-c2-infringir-infligir",
+      "slot": "ducir",
+      "what_ru": "Берёт не тот глагол из трёх: inducir a (подтолкнуть к), deducir de (вывести или вычесть из), aducir (привести как довод).",
+      "what_en": "Takes the wrong one of three: inducir a (to lead into something), deducir de (to work out or take off from something), aducir (to give as a reason).",
+      "wrong": "La etiqueta deduce a error a muchos clientes.",
+      "right": "La etiqueta induce a error a muchos clientes.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-scribir-other-prefix",
+      "family": "word-choice",
+      "owner": "es-c2-infringir-infligir",
+      "slot": "scribir",
+      "what_ru": "Берёт не тот глагол из трёх: prescribir (прописать), suscribir (подписать, поддержать), transcribir (записать услышанное).",
+      "what_en": "Takes the wrong one of three: prescribir (a doctor, a medicine), suscribir (to sign or back, suscribirse a), transcribir (to write down what is heard).",
+      "wrong": "El médico me suscribió unas pastillas y ya duermo mejor.",
+      "right": "El médico me prescribió unas pastillas y ya duermo mejor.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-adaptar-for-adoptar",
+      "family": "word-choice",
+      "owner": "es-c2-infringir-infligir",
+      "slot": "adopt",
+      "what_ru": "Говорит adaptar (приспособить) вместо adoptar (принять, занять).",
+      "what_en": "Uses adaptar (to make fit) for adoptar (to take up).",
+      "wrong": "Desde ayer el jefe adapta una actitud muy fría conmigo.",
+      "right": "Desde ayer el jefe adopta una actitud muy fría conmigo.",
+      "from_russian": "«Адаптировать» по-русски есть, а adoptar переводится разными словами: «принять», «занять», «усыновить»."
+     },
+     {
+      "tag": "es-c2-adoptar-for-adaptar",
+      "family": "word-choice",
+      "owner": "es-c2-infringir-infligir",
+      "slot": "adopt",
+      "what_ru": "Говорит adoptar вместо adaptar, когда что-то приспосабливают.",
+      "what_en": "Uses adoptar for making something fit, or for fitting in.",
+      "wrong": "Un director famoso va a adoptar la novela al cine.",
+      "right": "Un director famoso va a adaptar la novela al cine.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [],
+    "both_fine": [
+     "Infringir la ley. / Violar la ley. / Incumplir la ley.",
+     "Prescribir unas pastillas. / Recetar unas pastillas.",
+     "Adoptar una decisión. / Tomar una decisión.",
+     "Suscribir un acuerdo. / Firmar un acuerdo.",
+     "Adoptar medidas. / Adaptar las medidas. (to take steps; to adjust them)",
+     "Aducir motivos de salud. / Alegar motivos de salud.",
+     "El médico le proscribió el alcohol. (forbade it)",
+     "Han adoptado a una niña. / Se han adaptado a la niña. (two facts, both right)",
+     "Deducir el alquiler de los impuestos. / Desgravar el alquiler."
+    ]
+   },
+   "cautions": [
+    "DEAL: 12 gaps, 8 whole sentences with a Russian cue, 4 replies. Each form stands for its kind: change the verb or the noun and the scene, keep the pattern of the set. Gaps: 2 infligió (not infringió, inflingió, afligió); 2 infringió (not infligió, inflingió); 1 induce (not deduce, aduce); 1 aduce (not induce, deduce); 1 prescribió (not suscribió, transcribió); 1 suscrito (not prescrito, transcrito); 1 transcribir (not prescribir, suscribir); 1 adopta (not adapta, se adapta); 1 adapta (not adopta, se adopta); 1 se adapta (not adopta, se adopta). Whole sentences with a Russian cue: 1 infligió (not infringió, inflingió, afligió); 1 infringió (not infligió, inflingió); 1 induce (not deduce, aduce); 1 deducir (not inducir, aducir); 1 prescribió (not suscribió, transcribió); 1 adoptó (not adaptó, se adaptó); 1 adaptó (not adoptó, se adoptó); 1 Suscribo (not Prescribo, Transcribo). Replies: 1 infringir (not infligir, inflingir); 1 Adujo (not Indujo, Dedujo); 1 suscribo (not prescribo, transcribo); 1 Adoptó (not Adaptó, Se adaptó). Four options in 3 of the 24, three in the others. Rule of thumb left (a fixed order of the forms, the sentence not read): at most 12 of 24 and 6 of 12 gaps: inflingir, afligir and se adopta are never the key, all the rest take turns.",
+    "MODEL SETS, the right option first (write others like them, with other words and scenes; in a whole sentence or a reply each option is the full sentence with that form in the place of the gap): (1) El equipo visitante nos ___ la peor derrota del año. [infligió / infringió / inflingió / afligió] (2) El director les ___ un castigo demasiado duro. [infligió / infringió / inflingió / afligió] (3) La empresa ___ la ley al vender los datos de sus clientes. [infringió / infligió / inflingió] (4) El conductor que ___ el código de circulación pierde puntos. [infringe / inflige / inflinge] (5) Ese titular ___ a error: el actor no ha muerto. [induce / deduce / aduce] (6) Para no ir a declarar, el ministro ___ motivos de salud. [aduce / induce / deduce] (7) El dentista me ___ un antibiótico para una semana. [prescribió / suscribió / transcribió] (8) Me he ___ a un canal de cocina muy bueno. [suscrito / prescrito / transcrito] (9) Me quedan por ___ dos horas de grabación. [transcribir / prescribir / suscribir] (10) Cuando hablamos de dinero, mi socio ___ una actitud muy seria. [adopta / adapta / se adapta] (11) Una directora argentina ___ al cine la novela de su abuelo. [adapta / adopta / se adopta] (12) Mi hija ___ muy bien a los nuevos horarios. [se adapta / adopta / se adopta] (13) whole: La tormenta ___ graves daños a la ciudad. [infligió / infringió / inflingió / afligió] (14) whole: El club ___ el reglamento. [infringió / infligió / inflingió]",
+    "MODEL SETS, the right option first (write others like them, with other words and scenes; in a whole sentence or a reply each option is the full sentence with that form in the place of the gap): (15) whole: El anuncio ___ a pensar que es gratis. [induce / deduce / aduce] (16) whole: Puedes ___ el alquiler de tus impuestos. [deducir / inducir / aducir] (17) whole: La doctora le ___ reposo absoluto. [prescribió / suscribió / transcribió] (18) whole: El cantante ___ la nacionalidad francesa. [adoptó / adaptó / se adaptó] (19) whole: Un amigo mío ___ mi cuento preferido al teatro. [adaptó / adoptó / se adoptó] (20) whole: ___ plenamente la opinión de mi colega. [Suscribo / Prescribo / Transcribo] (21) reply: ¿Por qué han expulsado al jugador? / Por ___ las normas del torneo. [infringir / infligir / inflingir] (22) reply: ¿Qué razones dio la actriz para cancelar? / ___ motivos familiares. [Adujo / Indujo / Dedujo] (23) reply: ¿Está de acuerdo con el portavoz? / Sí, ___ plenamente su postura. [suscribo / prescribo / transcribo] (24) reply: ¿Y cómo reaccionó el sindicato? / ___ una postura muy firme. [Adoptó / Adaptó / Se adaptó]",
+    "The word beside the verb settles it, and it stands in the sentence. infligir: una derrota, un castigo, daños, heridas (usually with le, les, nos). infringir: la ley, las normas, el reglamento, el código. inducir: a error, a pensar. aducir: motivos, razones, falta de tiempo. deducir: los gastos de los impuestos. prescribir: pastillas, un antibiótico, reposo. suscribir: plenamente una opinión, una postura (never sus palabras: they can be transcribed), and suscribirse a un canal, a una revista. transcribir: una grabación, horas de audio. adoptar: una actitud, una postura, una nacionalidad. adaptar: una novela al cine, un cuento al teatro; adaptarse a los horarios, al clima, a los cambios.",
+    "In the three sets of three words both wrong options carry the same tag, and one line of explanation tells the three verbs apart. No fourth verb is added (conducir, proscribir, describir).",
+    "NOT safe, do not write: inducir before que (de tu cara induzco que: reasoning by induction), so deducir que is no key; transcribir beside a treaty, an agreement or an interview that someone could also sign or copy; un acuerdo as the object of any gap; adaptarse a with a school, a town, a family (adopta a su nuevo colegio can be read as «takes it to her heart»); adoptar or adaptar with medidas, normas, un plan, una costumbre, un niño; proscribir with a medicine.",
+    "Induje and indujo never stand as two options of one gap. Se adapta is a wrong option for adopta only where the subject is a person and an object follows (mi socio se adapta una actitud).",
+    "Afligir is only a wrong option here (a la familia la afligió la noticia may stand in a text), and only beside infligir with a thing as object, never with a person as the only object. Inflingir is met in print by mistake: the explanation says that there is no such verb.",
+    "A Russian cue uses a verb that fits one option: «нарушил», «нанёс ущерб», «ввёл в заблуждение», «прописала», «принял гражданство».",
+    "Register: infligir, infringir, aducir, suscribir una opinión belong to the press, to reports and official talk; prescribir, suscribirse a, adaptarse a are everyday. A reply with a formal verb is an interview or a news desk, not a chat.",
+    "Scenes: a match report, a traffic fine, a data leak, a misleading headline, a dentist's prescription, a video channel, an interview to be typed out, a film of a novel, a girl and her new timetable, an actress who cancels, a tax return, a player banned from a tournament, a storm that hits a town, a trade union. Gloss: el reglamento, la grabación, el portavoz, el titular, el reposo, el sindicato. Never gloss a verb that stands among the options (infligir, aducir and the rest): the gloss would give the key away."
+   ]
+  },
+  {
+   "id": "es-c2-perjuicio-prejuicio",
+   "level": "C2",
+   "order": 230,
+   "prerequisites": [
+    "es-b1-ser-estar-meaning",
+    "es-a2-otro"
+   ],
+   "type": "usage",
+   "title_ru": "Perjuicio, prejuicio, aptitud, actitud, inminente: похожие слова",
+   "title_en": "Perjuicio, prejuicio, aptitud, actitud, inminente: words that look alike",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Похожие слова с разным смыслом: perjuicio (ущерб), prejuicio (предубеждение); aptitud (способность), actitud (отношение), altitud (высота); inminente (вот-вот случится), eminente (выдающийся); inmune (с иммунитетом), impune (безнаказанный); alusión (упоминание), ilusión (радость).",
+    "pattern": "causar perjuicios · tener prejuicios",
+    "examples": [
+     "La sequía causó graves *perjuicios* a los agricultores. — Засуха нанесла фермерам серьёзный ущерб.",
+     "Mi abuelo tiene muchos *prejuicios*. — У моего деда много предубеждений."
+    ],
+    "trap": "От perjudicar хочется образовать perjudicio, но такого слова нет: perjuicio."
+   },
+   "notes": {
+    "tests": "Choosing between nouns and adjectives that differ by a letter or two (perjuicio, prejuicio; aptitud, actitud; inminente, eminente; inmune, impune; alusión, ilusión) by what the sentence says beside them.",
+    "mistakes": [
+     {
+      "tag": "es-c2-prejuicio-for-perjuicio",
+      "family": "word-choice",
+      "owner": "es-c2-perjuicio-prejuicio",
+      "slot": "harm-or-bias",
+      "what_ru": "Говорит prejuicio (предубеждение) вместо perjuicio (ущерб).",
+      "what_en": "Uses prejuicio (a bias) for perjuicio (harm).",
+      "wrong": "La sequía causó graves prejuicios a los agricultores.",
+      "right": "La sequía causó graves perjuicios a los agricultores.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-juicio-for-perjuicio",
+      "family": "word-choice",
+      "owner": "es-c2-perjuicio-prejuicio",
+      "slot": "harm-or-bias",
+      "what_ru": "Говорит juicio (суд, здравый смысл) вместо perjuicio.",
+      "what_en": "Uses juicio (a trial, good sense) for perjuicio.",
+      "wrong": "La sequía causó graves juicios a los agricultores.",
+      "right": "La sequía causó graves perjuicios a los agricultores.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-perjudicio-blend",
+      "family": "noun-forms",
+      "owner": "es-c2-perjuicio-prejuicio",
+      "slot": "harm-or-bias",
+      "what_ru": "Образует от perjudicar слово perjudicio, которого нет.",
+      "what_en": "Makes perjudicio out of perjudicar, a word that does not exist.",
+      "wrong": "La sequía causó graves perjudicios a los agricultores.",
+      "right": "La sequía causó graves perjuicios a los agricultores.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-perjuicio-for-prejuicio",
+      "family": "word-choice",
+      "owner": "es-c2-perjuicio-prejuicio",
+      "slot": "harm-or-bias",
+      "what_ru": "Говорит perjuicio вместо prejuicio, когда речь о предубеждении.",
+      "what_en": "Uses perjuicio for an opinion formed beforehand.",
+      "wrong": "Mi abuelo tiene muchos perjuicios contra los extranjeros.",
+      "right": "Mi abuelo tiene muchos prejuicios contra los extranjeros.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-aptitud-actitud-altitud",
+      "family": "word-choice",
+      "owner": "es-c2-perjuicio-prejuicio",
+      "slot": "gift",
+      "what_ru": "Берёт не то слово из трёх: aptitud (способность), actitud (отношение, поведение), altitud (высота).",
+      "what_en": "Takes the wrong one of three: aptitud is a gift for something, actitud a way of behaving, altitud a height.",
+      "wrong": "Tiene una actitud natural para las matemáticas.",
+      "right": "Tiene una aptitud natural para las matemáticas.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-eminente-inminente",
+      "family": "word-choice",
+      "owner": "es-c2-perjuicio-prejuicio",
+      "slot": "storm",
+      "what_ru": "Берёт не то слово из трёх: inminente (вот-вот случится), eminente (выдающийся), inmanente (присущий самой вещи).",
+      "what_en": "Takes the wrong one of three: inminente is about to happen, eminente is outstanding, inmanente belongs to the nature of a thing.",
+      "wrong": "Ya se oyen truenos: la tormenta es eminente.",
+      "right": "Ya se oyen truenos: la tormenta es inminente.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-inmune-impune-indemne",
+      "family": "word-choice",
+      "owner": "es-c2-perjuicio-prejuicio",
+      "slot": "crash",
+      "what_ru": "Берёт не то слово из трёх: inmune (защищённый от болезни), impune (безнаказанный), indemne (невредимый).",
+      "what_en": "Takes the wrong one of three: inmune is safe from an illness, impune goes unpunished, indemne is unhurt.",
+      "wrong": "El coche quedó destrozado, pero Ana salió impune, sin un rasguño.",
+      "right": "El coche quedó destrozado, pero Ana salió indemne, sin un rasguño.",
+      "from_russian": "В русском есть только «иммунный»; похожих слов для «безнаказанный» и «невредимый» нет."
+     },
+     {
+      "tag": "es-c2-alusion-ilusion-elusion",
+      "family": "word-choice",
+      "owner": "es-c2-perjuicio-prejuicio",
+      "slot": "mention",
+      "what_ru": "Берёт не то слово из трёх: alusión (упоминание), ilusión (радость, иллюзия), elusión (уход от уплаты).",
+      "what_en": "Takes the wrong one of three: hacer alusión a is to mention, hacer ilusión a alguien is to give joy, elusión is avoiding a payment.",
+      "wrong": "En su discurso el ministro hizo ilusión a la crisis.",
+      "right": "En su discurso el ministro hizo alusión a la crisis.",
+      "from_russian": "«Иллюзию» знают все, а «аллюзия» слово книжное и редкое."
+     }
+    ],
+    "contrast": [],
+    "both_fine": [
+     "Causar perjuicios. / Causar daños.",
+     "Tener prejuicios contra alguien. / Tener prejuicios hacia alguien.",
+     "Tener aptitud para algo. / Tener aptitudes para algo.",
+     "Una buena actitud para el trabajo. / Una buena actitud hacia el trabajo.",
+     "Altitud. / Altura. (a mil metros de altitud, de altura)",
+     "Salió indemne. / Salió ileso. / Salió impune. (the last: went unpunished)",
+     "Elusión fiscal. / Evasión fiscal. (two notions, both in use)",
+     "Hacer alusión a algo. / Aludir a algo. / Hacer referencia a algo."
+    ]
+   },
+   "cautions": [
+    "DEAL: 12 gaps, 8 whole sentences with a Russian cue, 4 replies. Each form stands for its kind: change the verb or the noun and the scene, keep the pattern of the set. Gaps: 2 perjuicios (not prejuicios, juicios, perjudicios); 2 prejuicios (not perjuicios, perjudicios); 1 aptitudes (not actitudes, altitudes); 1 actitud (not aptitud, altitud); 1 altitud (not aptitud, actitud); 1 inminente (not eminente, inmanente); 1 eminente (not inminente, inmanente); 1 impunes (not inmunes, indemnes); 1 alusión (not ilusión, elusión); 1 ilusión (not alusión, elusión). Whole sentences with a Russian cue: 1 perjuicios (not prejuicios, juicios); 1 prejuicios (not perjuicios, perjudicios); 1 actitud (not aptitud, altitud); 1 aptitud (not actitud, altitud); 1 inminente (not eminente, inmanente); 1 impune (not inmune, indemne); 1 ilusión (not alusión, elusión); 1 elusión (not alusión, ilusión). Replies: 1 perjuicios (not prejuicios, juicios, perjudicios); 1 prejuicios (not perjuicios, perjudicios); 1 inmune (not impune, indemne); 1 alusión (not ilusión, elusión). Four options in 3 of the 24, three in the others. Rule of thumb left (a fixed order of the forms, the sentence not read): at most 12 of 24 and 6 of 12 gaps: perjudicios, juicios and inmanente are never the key, all the rest take turns.",
+    "MODEL SETS, the right option first (write others like them, with other words and scenes; in a whole sentence or a reply each option is the full sentence with that form in the place of the gap): (1) La helada causó graves ___ a los productores de vino. [perjuicios / prejuicios / juicios / perjudicios] (2) La falta de lluvia causa graves ___ a la agricultura. [perjuicios / prejuicios / juicios / perjudicios] (3) Viajar ayuda a perder los ___ contra otras culturas. [prejuicios / perjuicios / perjudicios] (4) Hay quien todavía tiene ___ contra las mujeres al volante. [prejuicios / perjuicios / perjudicios] (5) Tiene ___ para la música: toca cinco instrumentos. [aptitudes / actitudes / altitudes] (6) No entiendo tu ___ conmigo: ayer ni me saludaste. [actitud / aptitud / altitud] (7) El refugio está a tres mil metros de ___. [altitud / aptitud / actitud] (8) El volcán ya echa humo: la erupción es ___. [inminente / eminente / inmanente] (9) La operó un ___ cirujano, conocido en todo el mundo. [eminente / inminente / inmanente] (10) Muchos robos de bicicletas quedan ___, porque nadie los denuncia. [impunes / inmunes / indemnes] (11) En su discurso el alcalde hizo ___ a la crisis en varias ocasiones. [alusión / ilusión / elusión] (12) Me hace mucha ___ volver a verte después de tantos años. [ilusión / alusión / elusión] (13) whole: La plaga causó graves ___ a los agricultores. [perjuicios / prejuicios / juicios]",
+    "MODEL SETS, the right option first (write others like them, with other words and scenes; in a whole sentence or a reply each option is the full sentence with that form in the place of the gap): (14) whole: Mi vecina tiene muchos ___ contra los jóvenes. [prejuicios / perjuicios / perjudicios] (15) whole: Su ___ con los clientes es muy agresiva. [actitud / aptitud / altitud] (16) whole: Mi hijo tiene una ___ natural para los idiomas. [aptitud / actitud / altitud] (17) whole: Las maletas están en la puerta: la salida es ___. [inminente / eminente / inmanente] (18) whole: El crimen quedó ___: nunca detuvieron a nadie. [impune / inmune / indemne] (19) whole: A los niños les hace ___ ir a la playa. [ilusión / alusión / elusión] (20) whole: Critican a la tienda en línea por su ___ fiscal. [elusión / alusión / ilusión] (21) reply: ¿Cómo ha afectado el granizo a la zona? / Ha causado graves ___ a los agricultores. [perjuicios / prejuicios / juicios / perjudicios] (22) reply: ¿Por qué no quiere alquilarle el piso? / Porque tiene ___ contra los extranjeros. [prejuicios / perjuicios / perjudicios] (23) reply: ¿No te da miedo contagiarte? / No, ya pasé la enfermedad y soy ___ a ella. [inmune / impune / indemne] (24) reply: ¿El presidente habló de la huelga? / Sí, al final hizo una breve ___ a ella. [alusión / ilusión / elusión]",
+    "The sentence names the thing only one word fits: graves perjuicios a alguien with causar; prejuicios contra alguien; aptitudes para plus a skill; actitud with a person (conmigo, con los clientes); metros de altitud; smoke, thunder or packed bags for inminente; a surgeon or a scholar known to all for eminente; a past illness with ser and a for inmune; a crime nobody paid for with impune; a thing mentioned for alusión; me, te, les hace for ilusión; fiscal or impuestos for elusión.",
+    "In the four sets of three words both wrong options carry the same tag and one line of explanation tells the three apart. Never a fourth word, never a word of another set.",
+    "juicios is a wrong option only where nature does the harm to a whole trade (la helada, la plaga, la sequía, el granizo) and graves stands before the gap: a delay, a contract or a firm can cause lawsuits. It is never offered for prejuicios: un juicio contra alguien is a trial.",
+    "aptitud: in a gap only the plural, tiene aptitudes para plus a skill: una actitud innata para la música can be taken for an inborn disposition, actitudes para cannot. The singular, una aptitud natural para, only in a whole sentence with a Russian cue («способности»). Never una prueba de ..., never gran or buena before the gap: actitud para el trabajo is possible. actitud: always with a person after con, or conmigo.",
+    "indemne is never the key: impune is the only honest wrong option beside it, for inmune is said loosely of someone untouched by an accident. Beside a virus indemne is a wrong option only of someone who has had the illness (a zone or a person that is indemne is free of it): never with a vaccine alone. It is met as a wrong option and in the notes' example. inminente is a wrong option for eminente only where the fame is already there (conocido en todo el mundo).",
+    "perjudicio is no word: the explanation says so and gives perjudicar, perjuicio, whichever of the two words is the key.",
+    "Never offered: daños, altura, ileso, evasión, referencia (right beside the key), and the pairs abertura and apertura, afección and afición, accesible and asequible, conciencia and consciencia, which dictionaries let overlap.",
+    "Explanations say what each word means and stop there: ilusión is also «иллюзия», juicio also «здравый смысл», altitud also «высота над уровнем моря».",
+    "A Russian cue has the exact word: «ущерб», «предубеждения», «врождённые способности», «отношение к клиентам», «безнаказанным», «упомянул».",
+    "Scenes: frost in a vineyard, a landlord with prejudices, a gifted pianist, a colleague who does not say hello, a mountain hut, a volcano, a famous surgeon, a vaccine, an old unsolved crime, a mayor who keeps coming back to the crisis, stolen bicycles nobody looks for, friends who meet after years, a firm and its taxes, hail in the news, a player's attitude to his team. Gloss: la helada, la plaga, el granizo, el refugio. Never gloss a word that stands among the options (inmanente, eminente, impune, elusión, indemne and the rest).",
+    "alusión: the speech names the thing (en varias ocasiones, sí, hizo una breve ...). Never «pero no la nombra»: hacer elusión de, «to dodge», would come near. Beside elusión the text has fiscal or impuestos. elusión is avoiding taxes inside the law: the Russian cue says «уход от налогов в рамках закона», and nobody is accused of a crime or investigated for it, for that is evasión."
+   ]
+  },
+  {
+   "id": "es-c2-bajo-llave-ante-juez",
+   "level": "C2",
+   "order": 231,
+   "prerequisites": [
+    "es-b1-por-or-para-more",
+    "es-a2-antes-despues",
+    "es-a1-place"
+   ],
+   "type": "usage",
+   "title_ru": "Bajo juramento, ante el juez, tras años de espera: книжные предлоги",
+   "title_en": "Bajo juramento, ante el juez, tras años de espera: the prepositions of writing",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Три коротких предлога книжной речи. Bajo живёт в готовых оборотах: bajo juramento, bajo llave. Ante значит «перед лицом»: ante el juez, ante la duda. Tras значит «после»: tras años de espera, uno tras otro. Все три стоят прямо перед существительным, без de. Книжное so тоже «под»: so pretexto de.",
+    "pattern": "bajo juramento · ante el juez · tras años de espera",
+    "examples": [
+     "La testigo habló *bajo juramento*. — Свидетельница говорила под присягой.",
+     "*Ante la duda*, pregunta siempre a un abogado. — Если сомневаешься, всегда спрашивай юриста."
+    ],
+    "trap": "«Под» есть и в «под столом», и в «под присягой», но debajo de значит только место."
+   },
+   "notes": {
+    "tests": "Choosing bajo, ante or tras in fixed and written turns against debajo de, en, antes, delante, detrás and después, and keeping de after the everyday words.",
+    "mistakes": [
+     {
+      "tag": "es-c2-debajo-for-bajo",
+      "family": "prepositions",
+      "owner": "es-c2-bajo-llave-ante-juez",
+      "slot": "oath",
+      "what_ru": "Ставит в устойчивом обороте debajo de, хотя это слово только о месте.",
+      "what_en": "Uses debajo de, which is only for a place, in a fixed turn with bajo.",
+      "wrong": "La testigo habló debajo de juramento.",
+      "right": "La testigo habló bajo juramento.",
+      "from_russian": "По-русски «под» одно и то же: «под столом», «под присягой»."
+     },
+     {
+      "tag": "es-c2-ante-for-bajo",
+      "family": "prepositions",
+      "owner": "es-c2-bajo-llave-ante-juez",
+      "slot": "oath",
+      "what_ru": "Ставит ante в обороте, где нужно bajo.",
+      "what_en": "Uses ante in a turn that has bajo.",
+      "wrong": "La testigo habló ante juramento.",
+      "right": "La testigo habló bajo juramento.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-en-for-bajo",
+      "family": "prepositions",
+      "owner": "es-c2-bajo-llave-ante-juez",
+      "slot": "oath",
+      "what_ru": "Ставит en в обороте, где нужно bajo.",
+      "what_en": "Uses en in a turn that has bajo.",
+      "wrong": "La testigo habló en juramento.",
+      "right": "La testigo habló bajo juramento.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-antes-for-ante",
+      "family": "prepositions",
+      "owner": "es-c2-bajo-llave-ante-juez",
+      "slot": "before",
+      "what_ru": "Путает ante (перед кем, перед чем) и antes (раньше).",
+      "what_en": "Uses antes for ante.",
+      "wrong": "Mi hermano declaró antes el juez que no sabía nada.",
+      "right": "Mi hermano declaró ante el juez que no sabía nada.",
+      "from_russian": "«Перед» по-русски и о месте, и о времени: «перед судьёй», «перед обедом»."
+     },
+     {
+      "tag": "es-c2-bajo-for-ante",
+      "family": "prepositions",
+      "owner": "es-c2-bajo-llave-ante-juez",
+      "slot": "before",
+      "what_ru": "Ставит bajo в обороте, где нужно ante.",
+      "what_en": "Uses bajo in a turn that has ante.",
+      "wrong": "Bajo la duda, pregunta siempre a un abogado.",
+      "right": "Ante la duda, pregunta siempre a un abogado.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-place-without-de",
+      "family": "prepositions",
+      "owner": "es-a1-place",
+      "slot": "before",
+      "what_ru": "Пропускает de после delante: delante el juez.",
+      "what_en": "Leaves out de after delante.",
+      "wrong": "Mi hermano declaró delante el juez que no sabía nada.",
+      "right": "Mi hermano declaró delante del juez que no sabía nada.",
+      "from_russian": "«Перед судьёй»: по-русски между предлогом и существительным ничего нет."
+     },
+     {
+      "tag": "es-c2-detras-for-tras",
+      "family": "prepositions",
+      "owner": "es-c2-bajo-llave-ante-juez",
+      "slot": "after",
+      "what_ru": "Ставит detrás вместо tras.",
+      "what_en": "Uses detrás for tras.",
+      "wrong": "Detrás años de espera, por fin le dieron la casa.",
+      "right": "Tras años de espera, por fin le dieron la casa.",
+      "from_russian": "«За» по-русски и о месте, и о порядке: «за дверью», «один за другим»."
+     },
+     {
+      "tag": "es-a2-despues-without-de",
+      "family": "prepositions",
+      "owner": "es-a2-antes-despues",
+      "slot": "after",
+      "what_ru": "Пропускает de после después: después años.",
+      "what_en": "Leaves out de after después before a noun.",
+      "wrong": "Después años de espera, por fin le dieron la casa.",
+      "right": "Después de años de espera, por fin le dieron la casa.",
+      "from_russian": "«Спустя годы»: по-русски между предлогом и существительным ничего нет."
+     }
+    ],
+    "contrast": [],
+    "both_fine": [
+     "Guardar algo bajo llave. / Guardar algo con llave. (cerrar goes with con llave)",
+     "Declarar bajo juramento. / Declarar con juramento.",
+     "Declarar ante el juez. / Declarar delante del juez.",
+     "Tras años de espera. / Tras de años de espera. / Después de años de espera.",
+     "Uno tras otro. / Uno detrás de otro. / Uno después de otro. / Uno por uno. / Uno a uno.",
+     "Día tras día. / Día a día. / Día por día.",
+     "Diez grados bajo cero. / Diez grados debajo de cero. (the second said in America)",
+     "Bajo ningún concepto. / En ningún concepto. / En ningún caso.",
+     "Bajo la mesa. / Debajo de la mesa. Tras la puerta. / Detrás de la puerta. (a place)",
+     "Todos somos iguales ante la ley. / Vivimos bajo la ley."
+    ]
+   },
+   "cautions": [
+    "DEAL: 12 gaps, 8 whole sentences with a Russian cue, 4 replies. Each form stands for its kind: change the verb or the noun and the scene, keep the pattern of the set. Gaps: 2 bajo los efectos, juramento (not debajo de, ante, en); 2 bajo sospecha, llave (not debajo de, ante); 1 bajo amenaza (not debajo de, en); 2 Ante la falta de (not Antes, Bajo, Delante); 3 Ante la llegada de (not Antes, Bajo); 1 Tras (not Detrás, Después); 1 Después de (not Detrás, Después). Whole sentences with a Russian cue: 2 bajo ningún concepto, fianza (not debajo de, ante); 1 bajo presión (not debajo de, en); 1 con llave (not debajo de, ante); 1 Ante la duda (not Antes, Bajo); 1 Ante la pregunta de (not Antes, Bajo); 1 ante notario (not antes, delante); 1 Tras (not Detrás, Después). Replies: 1 bajo llave (not debajo de, ante); 1 Ante la duda (not Antes, Bajo); 1 tras (not detrás, después); 1 delante del (not antes el, delante el). Four options in 4 of the 24, three in the others. Rule of thumb left (a fixed order of the forms, the sentence not read): at most 17 of 24 and 8 of 12 gaps: tras, después de, delante del and con win wherever they stand, for no honest sentence was found where they are the wrong one; between bajo and ante the noun decides.",
+    "MODEL SETS, the right option first (write others like them, with other words and scenes; in a whole sentence or a reply each option is the full sentence with that form in the place of the gap): (1) El conductor iba ___ los efectos del alcohol. [bajo / debajo de / ante / en] (2) El acusado mintió ___ juramento y ahora puede ir a la cárcel. [bajo / debajo de / ante / en] (3) Tres empleados del banco están ___ sospecha. [bajo / debajo de / ante] (4) La abuela guarda las joyas ___ llave. [bajo / debajo de / ante] (5) Firmó el documento ___ amenaza y ahora quiere anularlo. [bajo / debajo de / en] (6) ___ la falta de pruebas, lo dejaron en libertad. [Ante / Antes / Bajo / Delante] (7) ___ la negativa del banco, pidieron el dinero a la familia. [Ante / Antes / Bajo / Delante] (8) ___ la llegada del huracán, cerraron todas las escuelas. [Ante / Antes / Bajo] (9) ___ el aumento de los robos, los vecinos pusieron cámaras. [Ante / Antes / Bajo] (10) ___ la sorpresa de todos, el entrenador dimitió. [Ante / Antes / Bajo] (11) ___ semanas de lluvia, por fin salió el sol. [Tras / Detrás / Después] (12) ___ meses de negociaciones, los dos países firmaron la paz. [Después de / Detrás / Después] (13) whole: No abras esa carta ___ ningún concepto. [bajo / debajo de / ante] (14) whole: Salió de la cárcel ___ fianza. [bajo / debajo de / ante] (15) whole: Mi compañera trabaja muy bien ___ presión. [bajo / debajo de / en]",
+    "MODEL SETS, the right option first (write others like them, with other words and scenes; in a whole sentence or a reply each option is the full sentence with that form in the place of the gap): (16) whole: El conserje cierra el archivo ___ llave todas las noches. [con / debajo de / ante] (17) whole: ___ la duda, no pulses ningún enlace. [Ante / Antes / Bajo] (18) whole: ___ la pregunta del juez, el testigo se quedó callado. [Ante / Antes / Bajo] (19) whole: Los dos hermanos firmaron el acuerdo ___ notario. [ante / antes / delante] (20) whole: ___ años de estudio, consiguió la plaza de profesor. [Tras / Detrás / Después] (21) reply: ¿Dónde tienen el cuadro original? / En el sótano del museo, ___ llave. [bajo / debajo de / ante] (22) reply: ¿Qué hago si no entiendo una cláusula? / ___ la duda, no firmes nada. [Ante / Antes / Bajo] (23) reply: ¿Los pacientes entraron todos a la vez? / No, fueron pasando uno ___ otro. [tras / detrás / después] (24) reply: ¿Y repetirías eso en el juicio? / Claro, lo diré ___ juez. [delante del / antes el / delante el]",
+    "The point is the set turn. With a plain place the everyday words are right: no table, bed, door or street stands in a gap, and no thing lies bajo or tras anything. Bajo stands before a noun with no article (juramento, llave, fianza, sospecha, amenaza, presión), or in bajo los efectos de and bajo ningún concepto.",
+    "What may stand against bajo, turn by turn. juramento, los efectos del alcohol: debajo de, ante, en. sospecha, llave, fianza, ningún concepto: debajo de and ante only (en ningún concepto is right; en sospecha, en fianza and en llave are said). presión, amenaza: debajo de and en only (ante presión, ante amenaza de can be right). NOT used in a gap: bajo control (en control is said in America), bajo cero (debajo de cero is said), bajo la ley, bajo este punto de vista.",
+    "bajo stands against ante only in ante la duda, ante la falta de, ante la negativa de, ante la llegada de, ante el aumento de, ante la sorpresa de todos, ante la pregunta de: never with la posibilidad, la insistencia, la amenaza, la presión (bajo is right or close to it), never before a person (bajo el juez, bajo notario), nor with la ley, la crisis, el peligro.",
+    "antes for ante: the noun follows at once with no de and no comma. Antes de, antes del are never offered (antes del juicio is right). delante for ante stands without de; delante de, delante del are right and are a key, never beside ante.",
+    "tras, después de: only before a stretch of time with a complement (años de espera, semanas de lluvia, dos horas de cola) or in uno tras otro, with a comma and a finite verb after it. detrás and después stand without de; detrás de and después de are never wrong options. Not tras la cena: Después, la cena is one comma away. In uno tras otro never offer por, a or de.",
+    "tras, desde, con and según are never offered against bajo or ante: tras el juramento, con juramento, según el juez are right in another meaning.",
+    "Keys: bajo 9, ante 9, tras 3, después de 1, delante del 1, con 1 (cerrar con llave). The wrong options detrás and después take two keys, tras and después de; only one of the two stands in a set. With con the wrong options debajo de and ante keep their tags: the explanation says that debajo de is a place and ante is «before, in the face of».",
+    "Explanations: debajo de, detrás de, delante de are good Spanish for a place, and después de and delante del are right here too: say what the turn needs, never that ante or tras is the only way. So pena de and so pretexto de are shown on the card or in a text, not asked.",
+    "A Russian cue names the turn: «под присягой», «под залог», «если сомневаешься», «спустя годы», «один за другим», «запирает на ключ». tras años de is «спустя годы», not «после долгих лет»: the Spanish does not say that the years were long.",
+    "Register: bajo, ante and tras belong to news, courts, contracts, notices and stories; bajo llave, bajo presión, ante la duda, uno tras otro are said by everybody. Scenes: a witness in court, a drunk driver, a bank theft, jewels, a painting in a museum, a notary, a letter not to be opened, a doubtful link in an e-mail, patients in a waiting room, ships leaving a port, peace talks, a queue for tickets, a tournament under pressure, a post won after years, a hurricane, a coach who resigns, a paper signed under threat. Gloss: el juramento, la fianza, la negativa, la cláusula, el sótano, el conserje."
+   ]
+  },
+  {
+   "id": "es-c2-a-ciegas-de-rodillas",
+   "level": "C2",
+   "order": 232,
+   "prerequisites": [
+    "es-a1-place",
+    "es-b1-al-llegar"
+   ],
+   "type": "usage",
+   "title_ru": "A ciegas, de rodillas, en ayunas, de memoria: одно слово и его предлог",
+   "title_en": "A ciegas, de rodillas, en ayunas, de memoria: one word and its preposition",
+   "risk": "high",
+   "rule_card": {
+    "summary": "В таких оборотах предлог закреплён раз и навсегда, по смыслу его не выведешь: a ciegas вслепую, de rodillas на коленях, en ayunas натощак. Запоминай оборот целиком.",
+    "pattern": "a: a ciegas, a tientas, a medias · de: de rodillas, de memoria, de reojo · en: en ayunas, en vano, en vilo",
+    "examples": [
+     "Bajamos la escalera *a ciegas*. — Мы спускались по лестнице вслепую.",
+     "Se sabe el poema *de memoria*. — Он знает стихотворение наизусть.",
+     "Esperé *en vano* su llamada. — Я напрасно ждал его звонка."
+    ],
+    "trap": "«На коленях» тянет сказать en rodillas, «по памяти» por memoria. В обоих случаях нужно de: de rodillas, de memoria."
+   },
+   "notes": {
+    "tests": "The one preposition (a, de or en) that a ready adverbial turn such as a ciegas, de memoria or en vano has fixed.",
+    "mistakes": [
+     {
+      "tag": "es-c2-en-for-de-adverb",
+      "family": "prepositions",
+      "owner": "es-c2-a-ciegas-de-rodillas",
+      "slot": "de-turns",
+      "what_ru": "Ставит en в обороте, где закреплено de.",
+      "what_en": "Uses en in a turn that has de.",
+      "wrong": "Le pidió matrimonio en rodillas.",
+      "right": "Le pidió matrimonio de rodillas.",
+      "from_russian": "«На коленях»: по-русски место с предлогом «на», а он обычно переводится как en."
+     },
+     {
+      "tag": "es-c2-a-for-de-adverb",
+      "family": "prepositions",
+      "owner": "es-c2-a-ciegas-de-rodillas",
+      "slot": "de-turns",
+      "what_ru": "Ставит a в обороте, где закреплено de.",
+      "what_en": "Uses a in a turn that has de.",
+      "wrong": "Le pidió matrimonio a rodillas.",
+      "right": "Le pidió matrimonio de rodillas.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-por-for-de-adverb",
+      "family": "literal",
+      "owner": "es-c2-a-ciegas-de-rodillas",
+      "slot": "de-turns",
+      "what_ru": "Ставит por в обороте, где закреплено de.",
+      "what_en": "Uses por in a turn that has de.",
+      "wrong": "Se sabe todo el poema por memoria.",
+      "right": "Se sabe todo el poema de memoria.",
+      "from_russian": "«По памяти»: русское «по» тянет за собой por."
+     },
+     {
+      "tag": "es-c2-de-for-a-adverb",
+      "family": "prepositions",
+      "owner": "es-c2-a-ciegas-de-rodillas",
+      "slot": "a-turns",
+      "what_ru": "Ставит de в обороте, где закреплено a.",
+      "what_en": "Uses de in a turn that has a.",
+      "wrong": "Se fue la luz y bajé la escalera de ciegas.",
+      "right": "Se fue la luz y bajé la escalera a ciegas.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-en-for-a-adverb",
+      "family": "prepositions",
+      "owner": "es-c2-a-ciegas-de-rodillas",
+      "slot": "a-turns",
+      "what_ru": "Ставит en в обороте, где закреплено a.",
+      "what_en": "Uses en in a turn that has a.",
+      "wrong": "Se fue la luz y bajé la escalera en ciegas.",
+      "right": "Se fue la luz y bajé la escalera a ciegas.",
+      "from_russian": "«В темноте»: русское «в» тянет за собой en."
+     },
+     {
+      "tag": "es-c2-a-for-en-adverb",
+      "family": "prepositions",
+      "owner": "es-c2-a-ciegas-de-rodillas",
+      "slot": "en-turns",
+      "what_ru": "Ставит a в обороте, где закреплено en.",
+      "what_en": "Uses a in a turn that has en.",
+      "wrong": "Para el análisis hay que venir a ayunas.",
+      "right": "Para el análisis hay que venir en ayunas.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-de-for-en-adverb",
+      "family": "prepositions",
+      "owner": "es-c2-a-ciegas-de-rodillas",
+      "slot": "en-turns",
+      "what_ru": "Ставит de в обороте, где закреплено en.",
+      "what_en": "Uses de in a turn that has en.",
+      "wrong": "Para el análisis hay que venir de ayunas.",
+      "right": "Para el análisis hay que venir en ayunas.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-por-for-en-adverb",
+      "family": "prepositions",
+      "owner": "es-c2-a-ciegas-de-rodillas",
+      "slot": "en-turns",
+      "what_ru": "Ставит por в обороте, где закреплено en.",
+      "what_en": "Uses por in a turn that has en.",
+      "wrong": "Me lo contó por secreto y me pidió silencio.",
+      "right": "Me lo contó en secreto y me pidió silencio.",
+      "from_russian": "«По секрету»: русское «по» тянет за собой por."
+     }
+    ],
+    "contrast": [],
+    "both_fine": [
+     "en broma / de broma; en serio / de veras",
+     "de puntillas / en puntillas",
+     "a escondidas / en escondidas / de escondidas",
+     "de pie / en pie",
+     "en cuclillas / de cuclillas",
+     "a la fuerza / por la fuerza / por fuerza",
+     "mirar de reojo / mirar al reojo (America)",
+     "de improviso / al improviso",
+     "en secreto / de secreto (old)",
+     "en breve / en breves (Spain, speech)",
+     "a propósito / de propósito",
+     "en ayunas / en ayuno",
+     "saber de oídas / saber por oídas (old)",
+     "pagar de antemano / por anticipado / por adelantado"
+    ]
+   },
+   "cautions": [
+    "DEAL: 12 gaps, 8 whole sentences with a Russian cue, 4 replies: the 24 models below, one turn each (de sobra and en vilo come twice). The gap is always the bare preposition. Gaps: 4 a (not de, en); 3 de (not a, en); 1 de (not en, a, por); 2 en (not a, de); 2 en (not a, de, por). Whole sentences: 3 a (not de, en); 1 de (not en, a, por); 2 de (not a, en); 2 en (not a, por). Replies: 1 a (not de, en); 1 de (not en, por); 1 de (not a, en); 1 en (not a, de, por). Key a in 8 of 24, de in 9, en in 7. Four options in 5, three in 19. por is never the key: it stands in 8 sets as the trap of «по». Rule of thumb left: one fixed order of the three prepositions picks 4 of 12 gaps and 11 of 24; a where por is absent and en where it is present picks 6 of 12 and 13 of 24.",
+    "MODEL GAPS, the right option first (keep the options, write another scene that says the same thing in plain words): (1) Se fue la luz y busqué ___ tientas las velas. [a / de / en] (2) Mi abuelo defiende ___ ultranza las costumbres de su pueblo. [a / de / en] (3) Cumple la dieta ___ rajatabla: ni un solo dulce en seis meses. [a / de / en] (4) Con la pierna rota, subió ___ duras penas al tercer piso. [a / de / en] (5) No he leído a ese autor: solo lo conozco ___ oídas. [de / a / en] (6) Alguien había robado el examen: algunos alumnos conocían ___ antemano las preguntas. [de / a / en] (7) Mi abuela se sabía ___ memoria poemas enteros. [de / en / a / por] (8) No me lo tienes que pedir dos veces: te ayudo ___ buena gana. [de / a / en] (9) Me operan a las nueve y tengo que llegar ___ ayunas. [en / a / de] (10) El avión aterrizará ___ breve: vuelvan a sus asientos. [en / a / de] (11) Mi madre esperó ___ vano la llamada del banco: nadie llamó. [en / a / de / por] (12) Hasta la última votación, el país entero estuvo ___ vilo. [en / a / de / por]",
+    "MODEL WHOLE SENTENCES, the Russian cue, then the right option first: (1) «В подвале не было света, и я шёл вслепую.» [En el sótano no había luz y avancé a ciegas. / En el sótano no había luz y avancé de ciegas. / En el sótano no había luz y avancé en ciegas.] (2) «Она согласилась, но с большой неохотой.» [Aceptó el trato a regañadientes. / Aceptó el trato de regañadientes. / Aceptó el trato en regañadientes.] (3) «Свидетель солгал сознательно.» [El testigo mintió a sabiendas. / El testigo mintió de sabiendas. / El testigo mintió en sabiendas.] (4) «Он на коленях попросил у неё прощения.» [Le pidió perdón de rodillas. / Le pidió perdón en rodillas. / Le pidió perdón a rodillas. / Le pidió perdón por rodillas.] (5) «Дверь была распахнута настежь.» [La puerta estaba abierta de par en par. / La puerta estaba abierta a par en par. / La puerta estaba abierta en par en par.] (6) «Ты прекрасно знаешь, что это ложь.» [Sabes de sobra que es mentira. / Sabes a sobra que es mentira. / Sabes en sobra que es mentira.] (7) «Ана сказала это всерьёз.» [Ana lo dijo en serio. / Ana lo dijo a serio. / Ana lo dijo por serio.] (8) «Они два года тайно встречались.» [Se vieron en secreto durante dos años. / Se vieron por secreto durante dos años. / Se vieron a secreto durante dos años.]",
+    "MODEL REPLIES, the line, then the right option first: (1) - ¿Terminaste el informe? [No, lo dejé a medias. / No, lo dejé de medias. / No, lo dejé en medias.] (2) - ¿Crees que Luis nos ha visto? [Sí, nos ha mirado de reojo. / Sí, nos ha mirado en reojo. / Sí, nos ha mirado por reojo.] (3) - ¿Sabe Ana lo que pasó? [Sí, lo sabe de sobra. / Sí, lo sabe a sobra. / Sí, lo sabe en sobra.] (4) - ¿Hay noticias del hospital? [No, y la familia sigue en vilo. / No, y la familia sigue a vilo. / No, y la familia sigue de vilo. / No, y la familia sigue por vilo.]",
+    "WHICH PREPOSITION MAY BE OFFERED AS WRONG, turn by turn; nothing outside this list. With a as the key: a ciegas, a tientas, a regañadientes, a medias, a ultranza, a rajatabla, a duras penas, a sabiendas: de, en. With de as the key: de rodillas, de memoria: en, a, por; de reojo: en, por (al reojo is said in America, so a is too close); de buena gana, de oídas, de antemano, de sobra, de par en par: a, en (por oídas and por anticipado exist, and por buena gana can be read as a reason). With en as the key: en vano, en vilo: a, de, por; en ayunas, en breve: a, de; en serio, en secreto, en resumen: a, por (de secreto is an old right turn, de resumen can be read as by way of a summary).",
+    "NEVER TESTED, because a second preposition is right or passes somewhere: de puntillas, a escondidas, de pie, en cuclillas, en balde, a la fuerza, de golpe, en broma (de broma is right, and por broma too), a la sombra, a mano, a caballo, a oscuras (en oscuras is heard in America), a solas (en solas and por sí solas), a gatas (other prepositions are heard), de improviso (al improviso), a diario, a ciencia cierta. They may not be keys or options. Con is never an option.",
+    "FRAMES. memoria only with saberse or aprenderse: en memoria de una persona is right, and recitar en memoria can be taken for it. sobra only with saber: with an amount of time or money other wordings pass. medias of a job or a sentence left unfinished, never of a person: en medias is also \"in stockings\". ciegas after a verb of movement whose subject is ONE person (bajé, avancé): after a plural, de ciegas can be read as \"dressed as blind women\", and after a noun as \"of blind women\". por before vano or serio only where the subject is a woman or the verb is plural (Mi madre esperó, Ana lo dijo): with a man por vano can be read as \"for being vain\". rodillas without an article or a possessive: sobre sus rodillas, a la altura de las rodillas are right. breve at the end of its clause: a breve plazo is right.",
+    "The learner has no translation: the sentence says the meaning in plain words (no había luz; nadie llamó; ni un solo dulce; alguien había robado el examen). Words that need help: tientas, regañadientes, ultranza, rajatabla, sabiendas, reojo, vilo. A gloss gives the noun with three dots and the meaning (... rajatabla = строго, неукоснительно) and NEVER the preposition: that would be the answer.",
+    "Explanations: the preposition is fixed in the turn, there is no rule to derive it from. Do not write that turns in -as take a: de rodillas, de oídas and en ayunas do not. Do not write that en, a or por is never used with the noun; say «в этом обороте закреплено de».",
+    "Scenes: a power cut, a blood test, an operation, a poem at school, a neighbour who looks sideways, a contract signed against one's will, a diet, a team hanging on a result, a rumour, a lost key, a stolen exam, a lie in court, an unfinished report, a flight about to land. En vano, en vilo, a sabiendas, a ultranza and en breve belong to news, notices and careful speech; the others to any speech."
+   ]
+  },
+  {
+   "id": "es-c2-colours",
+   "level": "C2",
+   "order": 233,
+   "prerequisites": [
+    "es-a0-adjectives",
+    "es-b1-ser-estar-meaning"
+   ],
+   "type": "usage",
+   "title_ru": "Números rojos, oveja negra, noche en blanco: цвет в готовом обороте",
+   "title_en": "Números rojos, oveja negra, noche en blanco: a colour in a fixed phrase",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "В готовых оборотах цвет закреплён и часто не совпадает с русским. Белая ворона по-испански чёрная овца, убыток красный, бессонная ночь белая, а принц из сказки голубой. Noche en blanco чаще говорят в Испании.",
+    "pattern": "oveja negra · números rojos · noche en blanco · príncipe azul · luz verde · novela negra / rosa",
+    "examples": [
+     "Soy la *oveja negra* de la familia. — Я в семье паршивая овца.",
+     "La tienda está en *números rojos*. — Магазин в убытке.",
+     "Pasé la noche *en blanco*. — Я всю ночь не спал."
+    ],
+    "trap": "«Белая ворона» тянет сказать oveja blanca. Нужно oveja negra: это тот, кто не такой, как все в семье, и часто её позор."
+   },
+   "notes": {
+    "tests": "The one colour that a fixed phrase has (oveja negra, números rojos, noche en blanco), where the sentence says in plain words what the phrase means.",
+    "mistakes": [
+     {
+      "tag": "es-c2-blanco-for-colour",
+      "family": "literal",
+      "owner": "es-c2-colours",
+      "slot": "colour",
+      "what_ru": "Ставит blanco там, где в обороте закреплён другой цвет.",
+      "what_en": "Uses blanco where the phrase has another colour.",
+      "wrong": "Mis hermanos son un ejemplo y yo, la vergüenza de todos: la oveja blanca de la familia.",
+      "right": "Mis hermanos son un ejemplo y yo, la vergüenza de todos: la oveja negra de la familia.",
+      "from_russian": "«Белая ворона»: по-русски цвет белый, а по-испански овца чёрная."
+     },
+     {
+      "tag": "es-c2-azul-for-colour",
+      "family": "word-choice",
+      "owner": "es-c2-colours",
+      "slot": "colour",
+      "what_ru": "Ставит azul там, где в обороте закреплён другой цвет.",
+      "what_en": "Uses azul where the phrase has another colour.",
+      "wrong": "Mis hermanos son un ejemplo y yo, la vergüenza de todos: la oveja azul de la familia.",
+      "right": "Mis hermanos son un ejemplo y yo, la vergüenza de todos: la oveja negra de la familia.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-verde-for-colour",
+      "family": "word-choice",
+      "owner": "es-c2-colours",
+      "slot": "colour",
+      "what_ru": "Ставит verde там, где в обороте закреплён другой цвет.",
+      "what_en": "Uses verde where the phrase has another colour.",
+      "wrong": "Mis hermanos son un ejemplo y yo, la vergüenza de todos: la oveja verde de la familia.",
+      "right": "Mis hermanos son un ejemplo y yo, la vergüenza de todos: la oveja negra de la familia.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-negro-for-colour",
+      "family": "word-choice",
+      "owner": "es-c2-colours",
+      "slot": "colour",
+      "what_ru": "Ставит negro там, где в обороте закреплён другой цвет.",
+      "what_en": "Uses negro where the phrase has another colour.",
+      "wrong": "No dormí nada: pasé la noche en negro.",
+      "right": "No dormí nada: pasé la noche en blanco.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-amarillo-for-colour",
+      "family": "word-choice",
+      "owner": "es-c2-colours",
+      "slot": "colour",
+      "what_ru": "Ставит amarillo там, где в обороте закреплён другой цвет.",
+      "what_en": "Uses amarillo where the phrase has another colour.",
+      "wrong": "No dormí nada: pasé la noche en amarillo.",
+      "right": "No dormí nada: pasé la noche en blanco.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-rojo-for-colour",
+      "family": "word-choice",
+      "owner": "es-c2-colours",
+      "slot": "colour",
+      "what_ru": "Ставит rojo там, где в обороте закреплён другой цвет.",
+      "what_en": "Uses rojo where the phrase has another colour.",
+      "wrong": "No dormí nada: pasé la noche en rojo.",
+      "right": "No dormí nada: pasé la noche en blanco.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-rosa-for-colour",
+      "family": "word-choice",
+      "owner": "es-c2-colours",
+      "slot": "colour",
+      "what_ru": "Ставит rosa там, где в обороте закреплён другой цвет.",
+      "what_en": "Uses rosa where the phrase has another colour.",
+      "wrong": "Le encantan las novelas rosas: solo lee historias de crímenes y detectives, nada de amor.",
+      "right": "Le encantan las novelas negras: solo lee historias de crímenes y detectives, nada de amor.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [],
+    "both_fine": [
+     "novelas rosas / novelas rosa",
+     "pasar la noche en blanco / en vela",
+     "números verdes, números azules, números negros (a profit, in some countries)",
+     "luz roja (a refusal), luz amarilla (caution)",
+     "prensa rosa (weddings of the famous) and prensa amarilla (made-up scandals): two different things",
+     "nota roja, crónica roja (crime news in America)",
+     "chiste verde / rojo / colorado (by country)",
+     "humor blanco (harmless), humor verde (dirty)",
+     "lista blanca (those let in), lista roja (animals at risk)",
+     "quedarse en negro (of a screen)",
+     "un viejo verde",
+     "dar luz verde / dar el visto bueno"
+    ]
+   },
+   "cautions": [
+    "DEAL: 12 gaps, 8 whole sentences with a Russian cue, 4 replies: the 24 models below. The gap is the colour alone, in the gender and number of its noun in EVERY option. The colour is settled by the noun and by the plain words beside it. Keys: blanco 7 (3 gaps, 2 whole, 2 replies), negro 5 (3, 1, 1), rojo 4 (2, 1, 1), verde 3 (1, 2, 0), azul 2 (1, 1, 0), rosa 2 (1, 1, 0), amarillo 1 (1, 0, 0). One set, many keys: negro, blanco, azul, verde in oveja negra, verlo todo negro, luz verde and lista negra; blanco, azul, verde, amarillo in quedarse en blanco and prensa amarilla. Four options in 16, three in 8. Rule of thumb left: rojo, then negro, then blanco, whichever is offered first in that order: 6 of 12 gaps, 13 of 24.",
+    "MODEL GAPS, the right option first (keep the options, write another scene that says the same thing in plain words): (1) La víspera del juicio pasé la noche en ___: no dormí ni un minuto. [blanco / negro / rojo / amarillo] (2) Al ver las preguntas del examen me quedé en ___: no recordaba nada. [blanco / azul / verde / amarillo] (3) Los cuchillos, las navajas y las espadas son armas ___. [blancas / azules / rojas / amarillas] (4) Todos en casa eran gente honrada; mi tío, que robaba coches, era la oveja ___. [negra / blanca / azul / verde] (5) Le encantan las novelas ___: solo lee historias de crímenes y detectives, nada de amor. [negras / blancas / azules / rosas] (6) Es muy pesimista: lo ve todo ___ y nunca espera nada bueno. [negro / blanco / azul / verde] (7) La final está al ___ vivo: quedan dos minutos y van empatados. [rojo / negro / verde / amarillo] (8) La empresa debe millones a los bancos: cerró el año en números ___. [rojos / blancos / amarillos] (9) El alcalde dio luz ___ al proyecto y las obras empiezan mañana. [verde / blanca / negra / azul] (10) Sigue esperando a su príncipe ___, el hombre perfecto de los cuentos. [azul / rojo / verde / amarillo] (11) Solo lee novelas ___, de amor y con final feliz. [rosas / negras / azules / amarillas] (12) Ese periódico inventa escándalos para vender más: es prensa ___. [amarilla / azul / verde / blanca]",
+    "MODEL WHOLE SENTENCES, the Russian cue, then the right option first: (1) «Ни один кандидат ему не понравился, и он опустил пустой бюллетень.» [No le gustó ningún candidato y votó en blanco. / No le gustó ningún candidato y votó en negro. / No le gustó ningún candidato y votó en amarillo.] (2) «Я ему доверяю, но полной свободы действий не дам.» [Confío en él, pero no le daré un cheque en blanco. / Confío en él, pero no le daré un cheque en verde. / Confío en él, pero no le daré un cheque en azul. / Confío en él, pero no le daré un cheque en amarillo.] (3) «Магазин уже год работает в убыток.» [La tienda lleva un año en números rojos. / La tienda lleva un año en números blancos. / La tienda lleva un año en números amarillos.] (4) «Руководство одобрило наш план.» [La dirección dio luz verde a nuestro plan. / La dirección dio luz azul a nuestro plan. / La dirección dio luz blanca a nuestro plan.] (5) «На собрании Анну раскритиковали в пух и прах.» [En la reunión pusieron verde a Ana. / En la reunión pusieron azul a Ana. / En la reunión pusieron amarilla a Ana. / En la reunión pusieron rosa a Ana.] (6) «Отель внёс его в список тех, кого больше не пускают.» [El hotel lo puso en su lista negra. / El hotel lo puso en su lista azul. / El hotel lo puso en su lista verde. / El hotel lo puso en su lista blanca.]",
+    "MODEL WHOLE SENTENCES, the Russian cue, then the right option first (continued): (7) «Он хвастается знатным происхождением.» [Presume de tener sangre azul. / Presume de tener sangre verde. / Presume de tener sangre amarilla. / Presume de tener sangre rosa.] (8) «Журналы о свадьбах и романах знаменитостей меня не интересуют.» [La prensa rosa no me interesa. / La prensa verde no me interesa. / La prensa azul no me interesa. / La prensa blanca no me interesa.]",
+    "MODEL REPLIES, the line, then the right option first: (1) - ¿Por qué no contestaste al profesor? [Me quedé en blanco, no recordaba nada. / Me quedé en verde, no recordaba nada. / Me quedé en azul, no recordaba nada.] (2) - ¡Qué ojeras! ¿No has dormido? [No, he pasado la noche en blanco. / No, he pasado la noche en negro. / No, he pasado la noche en rojo.] (3) - ¿No te gusta ese cómico? [No, tiene un humor muy negro: se ríe de los muertos. / No, tiene un humor muy blanco: se ríe de los muertos. / No, tiene un humor muy rosa: se ríe de los muertos.] (4) - ¿Hablamos ahora del sueldo? [Mejor no, los ánimos están al rojo vivo. / Mejor no, los ánimos están al verde vivo. / Mejor no, los ánimos están al azul vivo.]",
+    "WHICH COLOURS MAY BE OFFERED AS WRONG, phrase by phrase; nothing outside this list. oveja negra: blanca, azul, verde. números rojos: blancos, amarillos only (the others mean a profit somewhere). príncipe azul: rojo, verde, amarillo (blanco and negro can be read of a man's skin). pasar la noche en blanco: negro, rojo, amarillo. quedarse en blanco in an exam: azul, verde, amarillo (a screen se queda en negro). cheque en blanco, only in the figurative sense: azul, verde, amarillo (of a real cheque it can be the ink; en negro can be undeclared money). votar en blanco: negro, amarillo. armas blancas: azules, rojas, amarillas (armas negras are old fencing swords). novela negra: blanca, azul, rosa (verde is an indecent one, roja and amarilla pass). novela rosa: negra, azul, amarilla (novela blanca is a chaste romance). verlo todo negro: blanco, azul, verde. al rojo vivo: negro, azul, verde, amarillo (blanco is a real colour of hot metal, al rojo blanco).",
+    "The same list, continued. luz verde: blanca, azul, negra (roja is a refusal, amarilla a warning). prensa amarilla: azul, verde, blanca (roja is crime news in America; rosa is gossip). prensa rosa: verde, azul, blanca, never amarilla or roja. humor negro: blanco, rosa, and only with se ríe de los muertos (humor blanco is harmless humour, which these words contradict; verde, rojo and azul are kinds of humour somewhere; Humor amarillo is the name of a well-known television show in Spain). lista negra: azul, verde, blanca (blanca is a list of those let in: the text says that he is kept out). sangre azul: verde, amarilla, rosa (sangre roja is every man's). poner verde a alguien: azul, amarilla, rosa (poner rojo is to make blush, poner negro to drive mad, poner morado to beat).",
+    "NOT TESTED: viejo verde (any other colour can be read of skin or politics), ponerse morado (all colours pass of a face), chiste verde (changes by country), dinero verde. mercado negro and caja negra are the same in Russian: at most one of them in place of a model, as an easy one.",
+    "The sentence always says in plain words what the phrase means (no dormí ni un minuto; debe millones; se ríe de los muertos). Without those words another colour is a literal picture and not a mistake.",
+    "es-c2-blanco-for-colour and the rest name the colour OFFERED. The explanation says that the phrase has another fixed colour, and adds what the offered colour means in Spanish only where that is a real phrase (números negros are a profit, luz roja a refusal, novela rosa a love story). It never says that the colour cannot stand with the noun: una oveja blanca is a real sheep. Never explain a colour by logic: it is fixed by use.",
+    "Agreement is never the clue: all options of one gap agree alike (negra, blanca, azul, verde). rosa in the plural is written rosas here; novelas rosa is right too and is never an option against it.",
+    "Words that may need a gloss: víspera, navaja, empatados, ojeras, presumir de, ánimos. Do not gloss the colour phrase itself.",
+    "Scenes: a night before a trial, an exam, a bank debt, a town hall project, a final match, a crime novel, a gossip magazine, a vote, a hotel that bans a guest, a comedian, a proud count, a pay talk, a family with a thief, a girl who waits for the perfect man. poner verde and ojeras belong to speech; números rojos, luz verde and al rojo vivo also to the news.",
+    "Said above all in Spain: pasar la noche en blanco, poner verde a alguien, prensa rosa. They are fair keys, since the sentence gives the meaning in plain words; the explanation may add «так говорят прежде всего в Испании» and never calls the turn the only way to say it (pasar la noche en vela is right too)."
+   ]
+  },
+  {
+   "id": "es-c2-dos-pajaros-de-un-tiro",
+   "level": "C2",
+   "order": 234,
+   "prerequisites": [
+    "es-a2-otro",
+    "es-b1-ni-siquiera",
+    "es-b1-story"
+   ],
+   "type": "usage",
+   "title_ru": "Matar dos pájaros de un tiro, meter la pata: идиомы не слово в слово",
+   "title_en": "Matar dos pájaros de un tiro, meter la pata: idioms that are not word for word",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Идиома не переводится по словам: меняется картинка, а глагол, артикль и существительное закреплены. По-испански убивают двух птиц (matar dos pájaros), а не зайцев.",
+    "pattern": "meter la pata · tomar el pelo · ir al grano · tirar la toalla · dar en el clavo",
+    "examples": [
+     "He *metido la pata*. — Я сел в лужу.",
+     "¡Me estás *tomando el pelo*! — Ты меня разыгрываешь!",
+     "Aquí hay *gato encerrado*. — Тут что-то нечисто.",
+     "*Llueve a cántaros*. — Льёт как из ведра."
+    ],
+    "trap": "Артикль в идиоме терять нельзя, и mi вместо него не ставят: не metí pata и не estás tomando mi pelo, а metí la pata, me estás tomando el pelo."
+   },
+   "notes": {
+    "tests": "The frozen words of an everyday idiom: its noun, its verb and its article, and the idiom that fits what the text says in plain words.",
+    "mistakes": [
+     {
+      "tag": "es-c2-idiom-russian-word",
+      "family": "literal",
+      "owner": "es-c2-dos-pajaros-de-un-tiro",
+      "slot": "word",
+      "what_ru": "Подставляет слово из русского оборота.",
+      "what_en": "Puts in the word of the Russian idiom.",
+      "wrong": "Luis me devolverá el dinero cuando los cangrejos críen pelo: o sea, nunca.",
+      "right": "Luis me devolverá el dinero cuando las ranas críen pelo: o sea, nunca.",
+      "from_russian": "«Когда рак на горе свистнет»: отсюда cangrejos вместо ranas."
+     },
+     {
+      "tag": "es-c2-idiom-near-word",
+      "family": "word-choice",
+      "owner": "es-c2-dos-pajaros-de-un-tiro",
+      "slot": "word",
+      "what_ru": "Подставляет другое слово того же рода.",
+      "what_en": "Puts in another word of the same kind.",
+      "wrong": "Luis me devolverá el dinero cuando las tortugas críen pelo: o sea, nunca.",
+      "right": "Luis me devolverá el dinero cuando las ranas críen pelo: o sea, nunca.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-idiom-word-of-another",
+      "family": "word-choice",
+      "owner": "es-c2-dos-pajaros-de-un-tiro",
+      "slot": "word",
+      "what_ru": "Подставляет слово из другого испанского оборота.",
+      "what_en": "Puts in a word that belongs to another Spanish idiom.",
+      "wrong": "Luis me devolverá el dinero cuando las moscas críen pelo: o sea, nunca.",
+      "right": "Luis me devolverá el dinero cuando las ranas críen pelo: o sea, nunca.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-idiom-for-another",
+      "family": "word-choice",
+      "owner": "es-c2-dos-pajaros-de-un-tiro",
+      "slot": "word",
+      "what_ru": "Берёт настоящий оборот, который говорит обратное.",
+      "what_en": "Uses a real idiom that says the opposite of the text.",
+      "wrong": "Luis nunca da rodeos: siempre se va por las ramas.",
+      "right": "Luis nunca da rodeos: siempre va al grano.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-idiom-without-article",
+      "family": "articles",
+      "owner": "es-c2-dos-pajaros-de-un-tiro",
+      "slot": "wording",
+      "what_ru": "Пропускает артикль внутри оборота.",
+      "what_en": "Drops the article of the idiom.",
+      "wrong": "Ayer metí pata: le conté el secreto a Ana.",
+      "right": "Ayer metí la pata: le conté el secreto a Ana.",
+      "from_russian": "В русском нет артиклей."
+     },
+     {
+      "tag": "es-c2-idiom-wrong-verb",
+      "family": "word-choice",
+      "owner": "es-c2-dos-pajaros-de-un-tiro",
+      "slot": "wording",
+      "what_ru": "Оставляет существительное, но меняет глагол.",
+      "what_en": "Keeps the noun and changes the verb.",
+      "wrong": "Ayer puse la pata: le conté el secreto a Ana.",
+      "right": "Ayer metí la pata: le conté el secreto a Ana.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-idiom-possessive",
+      "family": "pronouns",
+      "owner": "es-c2-dos-pajaros-de-un-tiro",
+      "slot": "wording",
+      "what_ru": "Ставит mi, su там, где в обороте артикль.",
+      "what_en": "Uses a possessive where the idiom has an article.",
+      "wrong": "¿Mil euros por esto? ¡Estás tomando mi pelo!",
+      "right": "¿Mil euros por esto? ¡Me estás tomando el pelo!",
+      "from_russian": "По-русски артикля нет, и на его место ставят mi или su."
+     }
+    ],
+    "contrast": [],
+    "both_fine": [
+     "matar dos pájaros de un tiro / de una pedrada / de un golpe; dos liebres, dos conejos are met too",
+     "cuando las ranas críen pelo / echen pelo / tengan pelo; sapos, culebras; cuando las gallinas tengan dientes",
+     "la piel de gallina / la carne de gallina / la piel de ganso",
+     "meter la pata / meter las patas",
+     "tirar, arrojar, echar la toalla / tirar la esponja / bajar los brazos",
+     "dar en el clavo / darle al clavo / dar en el blanco",
+     "no pegar ojo / no cerrar ojo / no pegar un ojo / no pegar pestaña",
+     "irse / andarse por las ramas",
+     "llover a cántaros / a mares / a cubos / a baldes",
+     "ir al grano / ir al punto (America)",
+     "dar, vender, meter, pasar gato por liebre",
+     "estar / vivir / andar en las nubes; estar en la luna",
+     "hablar por los codos / hasta por los codos",
+     "tomarle el pelo a alguien"
+    ]
+   },
+   "cautions": [
+    "DEAL: 12 gaps, 8 whole sentences with a Russian cue, 4 replies: the 24 models below, 16 idioms, none the key more than twice. Gaps 1 to 7 take their options from the slot word (4 test one noun, 1 a noun with its article, 2 a whole idiom), gaps 8 to 12 from the slot wording (2 the whole turn, 3 the verb alone). Sets with different keys: va al grano and se va por las ramas are each the key once against the other; metido, puesto, dado (with tirado in one) take metido, dado and tirado as keys; gato is the key once and a wrong option in others. Each mistake: Russian word 4, near word 10, word of another idiom 13, opposite idiom 7, no article 8, wrong verb 7, possessive 3. Four options in 11, three in 13. Rule of thumb left, counted over all 24: \"strike what has no article or has a possessive, then guess\" picks about 4 of 12 gaps and 9 of 24.",
+    "MODEL GAPS, the right option first (keep the options, write another scene that says the same thing in plain words): (1) Oí pasos en la casa vacía y se me puso la piel de ___. [gallina / pato / gato / liebre] (2) Pagué por un reloj de oro y era de lata: me dieron gato por ___. [liebre / gallina / ratón / rana] (3) Es demasiado barato para ser verdad: aquí hay ___ encerrado. [gato / perro / pájaro / ratón] (4) ¿Luis, puntual? Sí, cuando ___ críen pelo, o sea, nunca. [las ranas / los cangrejos / las tortugas / las moscas] (5) Mi jefa nunca da rodeos: siempre ___. [va al grano / se va por las ramas / va al trigo / va al pajar] (6) Habla una hora y nunca llega a lo importante: siempre ___. [se va por las ramas / va al grano / se va por los codos] (7) Has acertado: era justo eso. Has dado en el ___. [clavo / martillo / grano] (8) ¿Mil euros por esto? ¿___? [Me tomas el pelo / Me tomas pelo / Tomas mi pelo / Me quitas el pelo] (9) Ayer ___: le pregunté a Ana por su marido y están divorciados. [metí la pata / metí pata / puse la pata] (10) Ya no puede más y se ha rendido: ha ___ la toalla. [tirado / metido / puesto / dado] (11) Perdón, he ___ la pata: no sabía que era una sorpresa. [metido / puesto / dado] (12) Exacto, ese es el problema: has ___ en el clavo. [dado / metido / puesto]",
+    "MODEL WHOLE SENTENCES, the Russian cue, then the right option first: (1) «На улице льёт как из ведра.» [Está lloviendo a cántaros. / Está lloviendo a codos. / Está lloviendo a nubes.] (2) «Я всю ночь глаз не сомкнул.» [No pegué ojo en toda la noche. / No pegué nariz en toda la noche. / Dormí como un tronco toda la noche.] (3) «Моя сестра болтает без умолку.» [Mi hermana habla por los codos. / Mi hermana habla por codos. / Mi hermana habla por sus codos. / Mi hermana habla por los hombros.] (4) «Ана всегда говорит правду в глаза.» [Ana no tiene pelos en la lengua. / Ana no tiene pelos en lengua. / Ana se muerde la lengua.] (5) «Хватит ходить вокруг да около, говори по делу!» [¡Deja de dar rodeos y ve al grano! / ¡Deja de dar rodeos y ve a grano! / ¡Deja de dar rodeos y vete por las ramas!] (6) «Если поедем вместе, убьём двух зайцев: и в банк, и за покупками.» [Si vamos juntos, matamos dos pájaros de un tiro: banco y compra. / Si vamos juntos, matamos dos pájaros de tiro: banco y compra. / Si vamos juntos, matamos dos gatos de un tiro: banco y compra.] (7) «Да ты мне голову морочишь!» [¡Me estás tomando el pelo! / ¡Me estás tomando la cabeza! / ¡Estás tomando mi pelo! / ¡Me estás quitando el pelo!] (8) «Луис вечно витает в облаках.» [Luis siempre está en las nubes. / Luis siempre está en nubes. / Luis siempre está en las ramas. / Luis siempre tiene los pies en el suelo.]",
+    "MODEL REPLIES, the line, then the right option first: (1) - ¿Vas a seguir con el curso? [No, no puedo más: tiro la toalla. / No, no puedo más: tiro toalla. / No, no puedo más: meto la toalla.] (2) - ¿Crees que Luis te pedirá perdón? [Sí, cuando las ranas críen pelo. / Sí, cuando los cangrejos críen pelo. / Sí, cuando las tortugas críen pelo. / Sí, cuando las moscas críen pelo.] (3) - ¿Qué tal has dormido? [Fatal, no he pegado ojo. / Fatal, no he pegado pata. / Fatal, he dormido como un tronco.] (4) - ¿Te gusta cómo canta esa chica? [Sí, siempre me pone la piel de gallina. / Sí, siempre me pone la piel de pato. / Sí, siempre me pone la piel de rana.]",
+    "CALQUES AND WRONG WORDS, idiom by idiom; nothing outside this list. cuando las ranas críen pelo: cangrejos (R), tortugas (N), moscas (A). gato encerrado: perro (R, «собака зарыта»), ratón (N), pájaro (A). llover a cántaros: a codos, a nubes (A), never another vessel (a cubos, a baldes are right, so a botellas would pass), never como de un cubo (a plain comparison, only odd). tomar el pelo: la cabeza (R, «морочить голову»). piel de gallina: pato (N), rana, gato, liebre (A). gato por liebre: ratón (N), gallina, rana (A). dos pájaros de un tiro: gatos (A), with the two errands named. no pegar ojo: nariz (N), pata (A). hablar por los codos: los hombros (N). ir al grano: al trigo (N), al pajar (A). dar en el clavo: martillo (N), grano (A). estar en las nubes: en las ramas (A). irse por las ramas: por los codos (A). R is the word of the Russian idiom, N another word of the same kind, A a word of another Spanish idiom.",
+    "NEVER OFFERED AS WRONG, because it is right or met somewhere: dos liebres, dos conejos, dos moscas; de una pedrada; sapos, culebras, gallinas in the idiom of the frogs; piel de ganso, carne de gallina, piel de pollo; llover a mares, a cubos, a baldes; tirar la esponja, bajar los brazos; dar en el blanco; ir al punto, venir al grano; meter gato por liebre; vivir or andar en las nubes; estar por las nubes (of prices); comer la cabeza; no pegar pestaña, no pegar un ojo; tirar de la manta; estirar la pata (to die); metí mi pata, tiro mi toalla (said as a joke). buscar una aguja en un pajar is not asked at all: it is a comparison, and any other thing in any other place passes as the speaker's own picture.",
+    "cuando las ranas críen pelo is known best in Spain. It is a fair key, since every option of its set keeps the frame críen pelo; the explanation may add «так говорят прежде всего в Испании». Do not call it the only way to say «never».",
+    "OPPOSITE IDIOM (es-c2-idiom-for-another): only where the text says the contrary in plain words. The safe pairs: nunca da rodeos, deja de dar rodeos (ir al grano, not irse por las ramas); nunca llega a lo importante (se va por las ramas, not va al grano); fatal, no he dormido (no pegar ojo, not dormir como un tronco); siempre dice la verdad a la cara (no tener pelos en la lengua, not morderse la lengua); no se entera de nada (estar en las nubes, not tener los pies en el suelo). An idiom that merely misses the point is not wrong enough: di en el clavo beside a secret told by mistake was judged only odd.",
+    "VERBS (es-c2-idiom-wrong-verb): an exercise may take two or three verbs under this one tag. la pata: poner, dar (never estirar, tirar, sacar). la toalla, of giving up: meter, poner, dar (never echar, arrojar, dejar, lanzar). en el clavo: meter, poner (never pegar, acertar). el pelo, of a joke: quitar (never agarrar, coger, tirar). The text says se ha rendido, no sabía que era una sorpresa, ese es el problema: without it a towel, a paw and a nail are real things.",
+    "POSSESSIVE (es-c2-idiom-possessive): only mi pelo and sus codos, in the models' frames. The wrong option may lose me as well, because the possessive replaces it: ¡Estás tomando mi pelo!",
+    "NO ARTICLE (es-c2-idiom-without-article): metí pata, tomas pelo, por codos, en lengua, en nubes, ve a grano, dos pájaros de tiro, tiro toalla. Never with the idioms that have no article at all: no pegar ojo, gato por liebre, gato encerrado, a cántaros; there a writer must not add one either (no pegar un ojo is said in America).",
+    "The learner sees no translation: every gap and every reply says the meaning in plain words. Words that may need a gloss: pajar (it stands only in a wrong option), críen (criar), cántaros, dar rodeos, martillo, rendirse, lata. Never gloss the idiom itself.",
+    "Scenes: a doubtful bargain, a fake watch, a surprise spoilt, a friend who owes money, a dreamy pupil, a boss who talks straight, a guest who never stops talking, a sleepless night, a storm, a runner who gives up, two errands in one trip, a song that gives shivers, a good guess. All these idioms belong to speech and to the press, never to a formal letter."
+   ]
+  },
+  {
+   "id": "es-c2-proverbs",
+   "level": "C2",
+   "order": 235,
+   "prerequisites": [
+    "es-a2-mejor-mayor",
+    "es-b1-lo-que"
+   ],
+   "type": "usage",
+   "title_ru": "Más vale tarde que nunca, de tal palo, tal astilla: пословицы",
+   "title_en": "Más vale tarde que nunca, de tal palo, tal astilla: proverbs",
+   "risk": "medium",
+   "rule_card": {
+    "summary": "Пословицу узнают по половине, поэтому её слова и порядок закреплены. Картинка часто не та, что в русской: у нас синица в руках, в испанском просто птица; у нас сапожник без сапог, в испанском кузнец.",
+    "pattern": null,
+    "examples": [
+     "Más vale *pájaro en mano* que ciento volando. — Лучше синица в руках, чем журавль в небе.",
+     "En casa de *herrero*, cuchillo de palo. — Сапожник без сапог.",
+     "En boca cerrada no entran *moscas*. — Молчание золото."
+    ],
+    "trap": "«Сапожник без сапог» тянет сказать en casa de zapatero. В этой пословице живёт кузнец: en casa de herrero, cuchillo de palo."
+   },
+   "notes": {
+    "tests": "The frozen words of twenty common proverbs: the missing word, the missing half, the order of the two parts, and the proverb that fits the advice given in plain words.",
+    "mistakes": [
+     {
+      "tag": "es-c2-proverb-russian-image",
+      "family": "literal",
+      "owner": "es-c2-proverbs",
+      "slot": "word",
+      "what_ru": "Подставляет картинку из русской пословицы.",
+      "what_en": "Puts in the picture of the Russian proverb.",
+      "wrong": "No le digas nada: en boca cerrada no entran gorriones.",
+      "right": "No le digas nada: en boca cerrada no entran moscas.",
+      "from_russian": "«Слово не воробей»: отсюда gorriones вместо moscas."
+     },
+     {
+      "tag": "es-c2-proverb-near-word",
+      "family": "word-choice",
+      "owner": "es-c2-proverbs",
+      "slot": "word",
+      "what_ru": "Подставляет другое слово того же рода.",
+      "what_en": "Puts in another word of the same kind.",
+      "wrong": "No le digas nada: en boca cerrada no entran avispas.",
+      "right": "No le digas nada: en boca cerrada no entran moscas.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-proverb-word-of-another",
+      "family": "word-choice",
+      "owner": "es-c2-proverbs",
+      "slot": "word",
+      "what_ru": "Подставляет слово или половину другой испанской пословицы.",
+      "what_en": "Puts in the word or the half of another Spanish proverb.",
+      "wrong": "No le digas nada: en boca cerrada no entran cuervos.",
+      "right": "No le digas nada: en boca cerrada no entran moscas.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-proverb-halves-swapped",
+      "family": "word-order",
+      "owner": "es-c2-proverbs",
+      "slot": "whole",
+      "what_ru": "Меняет местами две части пословицы.",
+      "what_en": "Swaps the two parts of the proverb.",
+      "wrong": "Acepto este trabajo: más vale ciento volando que pájaro en mano.",
+      "right": "Acepto este trabajo: más vale pájaro en mano que ciento volando.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-proverb-for-another-scene",
+      "family": "word-choice",
+      "owner": "es-c2-proverbs",
+      "slot": "whole",
+      "what_ru": "Берёт настоящую пословицу, которая советует обратное.",
+      "what_en": "Uses a real proverb that says the opposite of the advice given.",
+      "wrong": "No te arriesgues, quédate con lo seguro: quien no arriesga, no gana.",
+      "right": "No te arriesgues, quédate con lo seguro: más vale pájaro en mano que ciento volando.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [],
+    "both_fine": [
+     "más vale tarde que nunca / mejor tarde que nunca / nunca es tarde",
+     "más vale pájaro en mano / más vale un pájaro en mano que ciento volando / que cien volando",
+     "a mal tiempo, buena cara / al mal tiempo, buena cara",
+     "perro ladrador, poco mordedor / perro que ladra no muerde",
+     "a quien madruga / al que madruga, Dios le ayuda / lo ayuda",
+     "quien / el que mucho abarca, poco aprieta",
+     "quien no arriesga, no gana / quien no se arriesga / el que no arriesga",
+     "no es oro todo lo que reluce / todo lo que brilla",
+     "en casa de herrero / en casa del herrero, cuchillo de palo; cuchara, azadón de palo",
+     "una golondrina no hace verano / no hace primavera",
+     "dime con quién andas y te diré quién eres / dime con quién vas",
+     "a lo hecho, pecho / lo hecho, hecho está",
+     "cría cuervos y te sacarán los ojos / cría cuervos"
+    ]
+   },
+   "cautions": [
+    "DEAL: 12 gaps, 7 whole sentences with a Russian cue, 5 replies: the 24 models below, twenty proverbs, four of them twice (astilla, moscas, ayuda, temprano: once by its word, once in a reply). Gaps: buena cara, tal astilla, poco mordedor and poco aprieta are offered together in 4 gaps and each is the key once; moscas, cuervos, ojos and pájaros in 3 gaps with 3 keys; herrero and monje in 2 gaps, each the key once; 3 single sets. Whole proverbs stand against their opposite in 4 exercises: pájaro en mano against quien no arriesga (each the key once), a quien madruga against no por mucho madrugar (each the key once). Each mistake: Russian picture 5, near word 4, word of another proverb 23, parts swapped 5, opposite proverb 4. An invented word stands in 6 of 24 (gaps 8 and 12, whole sentences 1 and 2, replies 4 and 5), always beside a true word of another proverb or a real proverb. Four options in 10, three in 14. Rule of thumb left: strike the words never met, then guess: about 4 of 12 gaps and 9 of 24; in whole sentences the proverb offered in two versions is the right one, but not which version.",
+    "MODEL GAPS, the right option first (keep the options, write another scene that says the same thing in plain words): (1) Se nos ha roto el coche, pero vamos a reírnos: a mal tiempo, ___. [buena cara / tal astilla / poco mordedor / poco aprieta] (2) Pinta igual de bien que su madre: de tal palo, ___. [tal astilla / buena cara / poco mordedor / poco aprieta] (3) Quiere llevar tres negocios a la vez y ninguno funciona: quien mucho abarca, ___. [poco aprieta / buena cara / tal astilla / poco mordedor] (4) Mi jefe grita mucho, pero nunca ha despedido a nadie: perro ladrador, ___. [poco mordedor / buena cara / tal astilla / poco aprieta] (5) No cuentes nada en la reunión: en boca cerrada no entran ___. [moscas / cuervos / pájaros] (6) Le pagó los estudios y ahora su sobrino lo denuncia: cría ___ y te sacarán los ojos. [cuervos / moscas / pájaros] (7) No le cuentes lo que vimos, así no sufrirá: ___ que no ven, corazón que no siente. [ojos / cuervos / moscas / pájaros] (8) Es cocinero y en su casa solo se come pizza: en casa de ___, cuchillo de palo. [herrero / zapatero / panadero / monje] (9) Lleva traje y corbata, pero no es abogado: el hábito no hace al ___. [monje / herrero / cuervo] (10) El anillo era precioso, pero falso: no es ___ todo lo que reluce. [oro / palo / pecho] (11) Llegué el primero y elegí la mejor mesa: a quien madruga, Dios le ___. [ayuda / aprieta / muerde]",
+    "MODEL GAPS, the right option first (keep the options, write another scene that says the same thing in plain words) (continued): (12) No corras tanto: el museo abre a las diez, y no por mucho madrugar amanece más ___. [temprano / tarde / claro]",
+    "MODEL WHOLE SENTENCES, the Russian cue, then the right option first: (1) «Не рискуй: лучше синица в руках, чем журавль в небе.» [Más vale pájaro en mano que ciento volando. / Más vale ciento volando que pájaro en mano. / Más vale pájaro en mano que grulla en el cielo. / Quien no arriesga, no gana.] (2) «Попробуй: кто не рискует, тот не пьёт шампанского.» [Quien no arriesga, no gana. / Quien no arriesga, no bebe champán. / Quien no arriesga, no siente. / Más vale pájaro en mano que ciento volando.] (3) «Лучше поздно, чем никогда.» [Más vale tarde que nunca. / Más vale nunca que tarde. / Más vale tarde que volando.] (4) «Скажи мне, кто твой друг, и я скажу, кто ты.» [Dime con quién andas y te diré quién eres. / Dime quién eres y te diré con quién andas. / Dime con quién andas y te sacarán los ojos.] (5) «На глупые слова лучше не обращать внимания.» [A palabras necias, oídos sordos. / A palabras necias, ojos sordos. / A oídos sordos, palabras necias.] (6) «Нет худа без добра.» [No hay mal que por bien no venga. / No hay bien que por mal no venga. / No hay mal que por palo no venga.] (7) «Один удачный день ещё ничего не значит.» [Una golondrina no hace verano. / Una mosca no hace verano. / Un cuervo no hace verano.]",
+    "MODEL REPLIES, the line, then the right option first: (1) - ¿Vale la pena levantarse temprano? [Sí, mucho: a quien madruga, Dios le ayuda. / Sí, mucho: a quien madruga, Dios le aprieta. / Sí, mucho: no por mucho madrugar amanece más temprano.] (2) - ¿Y si me levanto a las cinco para que llegue antes el paquete? [No sirve de nada: no por mucho madrugar amanece más temprano. / No sirve de nada: no por mucho madrugar amanece más tarde. / No sirve de nada: a quien madruga, Dios le ayuda.] (3) - Ya he firmado y ahora me arrepiento. [Pues a lo hecho, pecho. / Pues a lo hecho, palo. / Pues a lo hecho, astilla.] (4) - ¿Le digo a Luis lo que pienso de él? [No, calla: en boca cerrada no entran moscas. / No, calla: en boca cerrada no entran gorriones. / No, calla: en boca cerrada no entran avispas. / No, calla: en boca cerrada no entran cuervos.] (5) - Mi hijo es tan cabezota como yo. [Claro: de tal palo, tal astilla. / Claro: de tal palo, tal manzana. / Claro: de tal palo, tal hoja. / Claro: de tal palo, buena cara.]",
+    "THE WORDING IS FROZEN, but several proverbs have a second wording that educated speakers use. NEVER offered as wrong: mejor tarde que nunca; cien volando; al mal tiempo; perro que ladra no muerde; Dios lo ayuda; el que and al que for quien; quien no se arriesga; todo lo que brilla; en casa del herrero, and any other thing of palo (only the smith is asked there); una golondrina no hace primavera; más vale prevenir que curar or lamentar; lo hecho, hecho está; dime con quién vas; la manzana no cae lejos del árbol; amanece más pronto; dime qué comes y te diré quién eres; más vale un pájaro en mano; quien no arriesga, no cruza la mar; no entra mosca; en casa del zapatero, zapatos rotos. Do not offer plata for oro or perdona for ayuda either: they make sense.",
+    "CALQUES FROM RUSSIAN, proverb by proverb (es-c2-proverb-russian-image): en boca cerrada no entran gorriones («слово не воробей»); en casa de zapatero, cuchillo de palo («сапожник без сапог»); más vale pájaro en mano que grulla en el cielo («журавль в небе»); quien no arriesga, no bebe champán («не пьёт шампанского»); de tal palo, tal manzana («яблоко от яблони»). The true counterparts are moscas, herrero, ciento volando, no gana, tal astilla. журавль is grulla; cigüeña is «аист» and is not offered. No others: for the rest of the twenty the Russian picture is the same, or the Spanish calque exists.",
+    "A WHOLE PROVERB IS WRONG (es-c2-proverb-for-another-scene) only where the text gives the OPPOSITE advice in plain words. Two pairs, no others. (1) No te arriesgues, quédate con lo seguro: más vale pájaro en mano, not quien no arriesga; Atrévete, deja lo seguro: the other way round. (2) Sí, vale la pena levantarse temprano: a quien madruga, not no por mucho madrugar; No sirve de nada levantarse antes: the other way round. A proverb that merely misses the point (pájaro en mano to somebody who is late) was judged only odd: never do it. a lo hecho, pecho and a mal tiempo, buena cara are near lessons and never stand together; nor do no es oro todo lo que reluce and el hábito no hace al monje; nor dime con quién andas and de tal palo.",
+    "SWAPPED PARTS (es-c2-proverb-halves-swapped) are safe with más vale X que Y, dime con quién andas, a palabras necias, no hay mal que por bien no venga, and only where the Russian cue gives the true order: turned round, the first, the second and the last are made on purpose, as jokes. Not with quien mucho abarca (quien poco abarca, mucho aprieta makes sense), not with perro ladrador, not with de tal palo after a remark on a parent and a child. Only in whole sentences and replies: a gap has no room for it.",
+    "A gap keeps the gender and the number of all its options alike, so that no article or verb tells the key. In the sets of four halves no option is ever the start of the sentence.",
+    "Nearly every set holds the true word of another proverb of the list; an invented picture (avispas, panadero, tal hoja) stands in at most six of the 24 and never stands alone against the key.",
+    "The sentence before the proverb says its lesson in plain words; the learner has no translation. Words that may need a gloss, never the asked one: abarcar, apretar, ladrador, astilla, relucir, hábito, herrero, necio, madrugar, golondrina, cabezota. The explanation gives the sense of the proverb in Russian, with the Russian proverb where there is one, and says «пословица закреплена в таком виде», never that another word is impossible in Spanish.",
+    "Scenes: a broken car, a child like its parent, a man with three businesses, a loud boss, an ungrateful nephew, a secret kept, a cook who orders pizza, a man in a suit, a false ring, the first in a queue, a museum not open yet, a signed contract, a sure job against a dream, one good day, a late apology, an insult not answered. Proverbs belong to speech, to family talk and to comment in the press; not to a formal letter or a report.",
+    "aprieta as a wrong word after a quien madruga, Dios le ... has an echo in a real proverb, Dios aprieta pero no ahoga. It is wrong in the models' scenes (the first in a queue, getting up early); never offer it there where the scene is a hardship."
+   ]
+  },
+  {
+   "id": "es-c2-le-saluda-atentamente",
+   "level": "C2",
+   "order": 236,
+   "prerequisites": [
+    "es-a1-usted",
+    "es-b1-decir-que-mood",
+    "es-a2-command-usted"
+   ],
+   "type": "usage",
+   "title_ru": "Me dirijo a usted, quedo a la espera, un beso: официальное письмо и чат",
+   "title_en": "Me dirijo a usted, quedo a la espera, un beso: a formal letter and a chat",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Официальное письмо держится на готовых оборотах, и предлог в них закреплён. Выбрал usted, держись его до последней строки: le, su, reciba. Другу пишут на tú: te, tu, recibe.",
+    "pattern": "me dirijo a usted · quedo a la espera de su respuesta · estoy a su disposición",
+    "examples": [
+     "*Me dirijo a usted* para pedir una cita. — Обращаюсь к вам, чтобы попросить о встрече.",
+     "Quedo *a la espera de* su respuesta. — Жду вашего ответа.",
+     "Ana, *recibe* un abrazo. — Ана, обнимаю тебя."
+    ],
+    "trap": "«В вашем распоряжении» тянет сказать en su disposición, а «в ожидании ответа» теряет de. Нужно a su disposición, a la espera de su respuesta."
+   },
+   "notes": {
+    "tests": "The fixed turns of a formal letter with their preposition and pronoun, and one form of address (usted or tú) kept through the whole message.",
+    "mistakes": [
+     {
+      "tag": "es-c2-espera-without-de",
+      "family": "prepositions",
+      "owner": "es-c2-le-saluda-atentamente",
+      "slot": "turn",
+      "what_ru": "Пропускает de после a la espera.",
+      "what_en": "Drops de after a la espera.",
+      "wrong": "Quedo a la espera su respuesta.",
+      "right": "Quedo a la espera de su respuesta.",
+      "from_russian": "«В ожидании ответа»: по-русски здесь падеж без второго предлога."
+     },
+     {
+      "tag": "es-c2-letter-wrong-preposition",
+      "family": "prepositions",
+      "owner": "es-c2-le-saluda-atentamente",
+      "slot": "turn",
+      "what_ru": "Ставит в обороте письма другой предлог: a la espera a, en su disposición, me dirijo hacia usted.",
+      "what_en": "Puts another preposition into a fixed turn of a letter: a la espera a, en su disposición, me dirijo hacia usted.",
+      "wrong": "Para cualquier duda, estoy en su disposición.",
+      "right": "Para cualquier duda, estoy a su disposición.",
+      "from_russian": "«В вашем распоряжении»: русское «в» тянет за собой en."
+     },
+     {
+      "tag": "es-c2-esperando-de",
+      "family": "prepositions",
+      "owner": "es-c2-le-saluda-atentamente",
+      "slot": "turn",
+      "what_ru": "Ставит лишнее de после esperando.",
+      "what_en": "Uses de after the gerund esperando.",
+      "wrong": "Quedo esperando de su respuesta.",
+      "right": "Quedo esperando su respuesta.",
+      "from_russian": "«Ожидая ответа»: родительный падеж часто передают через de."
+     },
+     {
+      "tag": "es-c2-dirigir-without-me",
+      "family": "pronouns",
+      "owner": "es-c2-le-saluda-atentamente",
+      "slot": "turn",
+      "what_ru": "Пропускает me в me dirijo a usted.",
+      "what_en": "Drops me from dirigirse a somebody.",
+      "wrong": "Dirijo a usted por escrito para solicitar una cita.",
+      "right": "Me dirijo a usted por escrito para solicitar una cita.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-tu-in-usted-letter",
+      "family": "agreement",
+      "owner": "es-c2-le-saluda-atentamente",
+      "slot": "person",
+      "what_ru": "Сбивается на tú в письме, которое идёт на usted.",
+      "what_en": "Slips into tú in a letter written on usted.",
+      "wrong": "Señora Ruiz, le ruego que firmes el contrato y me lo devuelva.",
+      "right": "Señora Ruiz, le ruego que firme el contrato y me lo devuelva.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-a2-usted-command-to-friend",
+      "family": "agreement",
+      "owner": "es-a2-command-usted",
+      "slot": "person",
+      "what_ru": "Ставит форму на usted в сообщении другу, с которым на tú.",
+      "what_en": "Uses the usted command in a message to a friend called tú.",
+      "wrong": "Oye, Ana, envíeme las fotos y dime cuál te gusta más.",
+      "right": "Oye, Ana, envíame las fotos y dime cuál te gusta más.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-a2-ustedes-command-for-one",
+      "family": "agreement",
+      "owner": "es-a2-command-usted",
+      "slot": "person",
+      "what_ru": "Ставит форму множественного числа, хотя пишут одному человеку.",
+      "what_en": "Uses the plural form for one person.",
+      "wrong": "Señor Vega, envíenme una copia de su recibo y dígame usted cuánto le debo.",
+      "right": "Señor Vega, envíeme una copia de su recibo y dígame usted cuánto le debo.",
+      "from_russian": "«Вы» к одному человеку и «вы» к нескольким по-русски одинаковы."
+     },
+     {
+      "tag": "es-b1-indicative-after-pedir",
+      "family": "mood",
+      "owner": "es-b1-decir-que-mood",
+      "slot": "person",
+      "what_ru": "Ставит изъявительное наклонение после le ruego que, le pido que, le agradecería que.",
+      "what_en": "Uses the indicative after le ruego que, le pido que and le agradecería que.",
+      "wrong": "Señora Ruiz, le ruego que firma el contrato y me lo devuelva.",
+      "right": "Señora Ruiz, le ruego que firme el contrato y me lo devuelva.",
+      "from_russian": null
+     }
+    ],
+    "contrast": [],
+    "both_fine": [
+     "a la espera de / en espera de / esperando su respuesta",
+     "le ruego que me envíe / le ruego me envíe",
+     "le saluda atentamente / lo saluda atentamente / la saluda atentamente",
+     "le saluda / le saludo",
+     "un saludo, saludos, un abrazo, un beso at the end of any letter",
+     "adjunto le envío / adjunta le envío / le adjunto",
+     "en relación con / en relación a / con relación a",
+     "en respuesta a / en respuesta de",
+     "me dirijo a usted / le escribo para",
+     "dirijo a usted esta carta (with the thing sent named)",
+     "le agradezco su ayuda / le agradezco por su ayuda (America)",
+     "de antemano / por anticipado",
+     "estimada señora / muy señora mía / respetada señora",
+     "estoy a su disposición / quedo a su disposición / a disposición de usted",
+     "le agradecería que me enviara / que me enviase"
+    ]
+   },
+   "cautions": [
+    "DEAL: 11 gaps, 9 whole sentences with a Russian cue, 4 replies: the 24 models below. Slot turn 13 (7 gaps, 4 whole, 2 replies), slot person 11 (4, 5, 2). Gaps of the slot turn: a la espera de and esperando, each the key once against the same wrong forms; Me dirijo a once; the bare preposition in a, de, en, 4 times with the keys a, de, en, de. Gaps of the slot person: firme and enviara once each; one set of envíeme, envíame, envíenme with the key envíeme, one with the key envíame. The usted form is the key in 7 of the 11, the tú form in 4, the plural never. In whole sentences 6, 8 and 9 and in replies 3 and 4 the slip stands on the first verb in one wrong option and on the second in the other. Each mistake: without de 4, wrong preposition 13, esperando de 4, without me 3, tú in a letter 7, usted to a friend 4, plural for one 3, indicative 3. Four options in 4, three in 20. Rule of thumb left: take the usted form, de among the bare prepositions, otherwise guess: about 6 of 11 gaps and 12 of 24.",
+    "MODEL GAPS, the right option first (keep the options, write another scene that says the same thing in plain words): (1) Quedo ___ su respuesta. Atentamente, Luis Vega. [a la espera de / a la espera / a la espera a / esperando de] (2) Le envié el informe el lunes y quedo ___ sus comentarios. [esperando / esperando de / a la espera / a la espera a] (3) Señora Ruiz: ___ usted por escrito para solicitar una cita. [Me dirijo a / Me dirijo hacia / Dirijo a] (4) Señor Vega, para cualquier duda estoy ___ su disposición. [a / en / de] (5) Les hemos enviado el presupuesto y seguimos a la espera ___ sus noticias. [de / a / en] (6) Señor Vega: le escribo ___ relación con su solicitud de empleo. [en / a / de] (7) Le agradezco ___ antemano su respuesta. Atentamente, Ana Ruiz. [de / a / en] (8) Señora Ruiz, le ruego que ___ el contrato y me lo devuelva. [firme / firmes / firma] (9) Señora Ruiz, le agradecería que me ___ la factura y me confirmara la fecha. [enviara / enviaras / envía] (10) Señor Vega, ___ una copia de su recibo y dígame usted cuánto le debo. [envíeme / envíame / envíenme] (11) Oye, Ana, ___ las fotos y dime cuál te gusta más. [envíame / envíeme / envíenme]",
+    "MODEL WHOLE SENTENCES, the Russian cue, then the right option first: (1) «Обращаюсь к вам в письменном виде, чтобы попросить о встрече.» [Me dirijo a usted por escrito para solicitar una cita. / Me dirijo hacia usted por escrito para solicitar una cita. / Dirijo a usted por escrito para solicitar una cita.] (2) «Жду вашего звонка.» [Quedo a la espera de su llamada. / Quedo a la espera su llamada. / Quedo a la espera a su llamada. / Quedo esperando de su llamada.] (3) «Мы в вашем распоряжении весь день.» [Estamos a su disposición todo el día. / Estamos en su disposición todo el día. / Estamos de su disposición todo el día.] (4) «Пишу вам в связи с вашим объявлением.» [Le escribo en relación con su anuncio. / Le escribo a relación con su anuncio. / Le escribo de relación con su anuncio.] (5) «Сеньора Руис, прошу вас подтвердить дату и ответить мне завтра.» [Señora Ruiz, le ruego que confirme la fecha y me responda mañana. / Señora Ruiz, le ruego que confirmes la fecha y me responda mañana. / Señora Ruiz, le ruego que confirma la fecha y me responda mañana.] (6) «Сеньор Вега, прилагаю договор и прошу вас его подписать.» [Señor Vega, adjunto le envío el contrato y le ruego que lo firme. / Señor Vega, adjunto te envío el contrato y le ruego que lo firme. / Señor Vega, adjunto le envío el contrato y le ruego que lo firmes.]",
+    "MODEL WHOLE SENTENCES, the Russian cue, then the right option first (continued): (7) «Сеньор Вега, напишите мне завтра и скажите, во сколько вы приедете.» [Señor Vega, escríbame mañana y dígame usted a qué hora llega. / Señor Vega, escríbeme mañana y dígame usted a qué hora llega. / Señor Vega, escríbanme mañana y dígame usted a qué hora llega.] (8) «Ана, напиши мне, когда приедешь, и береги себя.» [Ana, escríbeme cuando llegues y cuídate. / Ana, escríbame cuando llegues y cuídate. / Ana, escríbeme cuando llegues y cuídese.] (9) «Ана, вся наша семья тебя крепко обнимает, обязательно звони мне.» [Ana, recibe un fuerte abrazo de todos y no dudes en llamarme. / Ana, reciba un fuerte abrazo de todos y no dudes en llamarme. / Ana, recibe un fuerte abrazo de todos y no dude en llamarme.]",
+    "MODEL REPLIES, the line, then the right option first: (1) - Señor Vega, ¿ya me ha enviado el contrato? [Sí, y quedo a la espera de su firma. / Sí, y quedo a la espera su firma. / Sí, y quedo a la espera a su firma. / Sí, y quedo esperando de su firma.] (2) - ¿Cómo empiezo la carta al director? [Pon: «Me dirijo a usted por escrito para pedirle una cita». / Pon: «Me dirijo hacia usted por escrito para pedirle una cita». / Pon: «Dirijo a usted por escrito para pedirle una cita».] (3) - ¿Y cómo termino la carta a la directora? [Pon: «Reciba un cordial saludo y no dude en llamarme». / Pon: «Recibe un cordial saludo y no dude en llamarme». / Pon: «Reciba un cordial saludo y no dudes en llamarme».] (4) - Soy Ana, ya he llegado. ¿Dónde estás? [Al fondo, Ana. Espérame ahí y dime qué ves. / Al fondo, Ana. Espéreme ahí y dime qué ves. / Al fondo, Ana. Espérame ahí y dígame qué ves.]",
+    "NO OPTION IS WRONG BY ITS TONE ALONE. A formal phrase in a chat (Quedo a la espera de su respuesta. Un beso) is right as a joke, and un besazo under a business letter is only odd: neither is ever an option. What is wrong is the preposition, the missing me or de, and the PERSON.",
+    "THE PERSON is wrong only where a second verb of the SAME sentence, joined by y, fixes it, and that verb cannot be of somebody else: a command (y no dude en llamarme, y dígame, y dime, y cuídate) or, after le ruego que, le pido que and le agradecería que, a second subjunctive (y me lo devuelva, y me responda, y me confirmara), or le and te in one sentence (adjunto te envío ... y le ruego). The name of the reader stands at the head of the sentence. Two sentences are not enough: «Le envío el contrato. Recibe un cordial saludo» was judged only odd. A statement in the third person is never the wrong option (me envía las fotos can be said of another man).",
+    "WHY one sentence: in Colombia and elsewhere the same two people may pass from usted to tú in talk. The explanation says «в одном письме держатся одного обращения», never «так не говорят».",
+    "es-a2-ustedes-command-for-one: only a plain command (envíenme, escríbanme) to señor Vega, señora Ruiz or Ana, named, with a second command in the singular, and for a señor or a señora with usted beside it (y dígame usted). NEVER with a greeting (reciban un abrazo can be meant for the whole family) and never after le ruego que (que firmen means \"that they sign\"). In a whole sentence the slip in the person may instead stand on the first verb in one wrong option and on the second verb in the other: both carry the same tag.",
+    "es-b1-indicative-after-pedir: only after le ruego que, le pido que and le agradecería que, on verbs in -ar, with a second subjunctive after y. After le agradecería que the key is enviara; enviase is right too and is never offered. Never after espero que.",
+    "es-c2-letter-wrong-preposition, the turns it is made on and the wrong words allowed. a la espera de: a, en (never por, said in the Caribbean press). estar a su disposición: en, de, with nothing after su disposición that changes it (en disposición de ayudar is right). me dirijo a usted: hacia, and only with por escrito or por carta (of a walk hacia is right). en relación con: a, de (con relación a and en relación a are right, so con stays in the sentence). de antemano: a, en. No other turn, and not no dude en: a after it belongs to an earlier theme.",
+    "es-c2-dirigir-without-me: only straight before a usted por escrito or por carta with para after it. Dirijo a usted esta carta is right. es-c2-esperando-de: only straight before su respuesta, su llamada, su firma, sus comentarios; esperando de usted una respuesta is right. a la espera de and esperando are both right: never against each other.",
+    "le and lo, adjunto and adjunta, le ruego que and le ruego without que are free choices: keep the first of each pair in the sentences and never offer the other. Words that may need a gloss: solicitar, solicitud, presupuesto, rogar, adjunto, recibo, reclamar.",
+    "Scenes: a contract to sign, a request for an appointment, a job application, a lost suitcase, an estimate, a bill, an advertisement, a complaint to a shop, a letter to a school head, a landlord; and for tú: holiday photos, a meeting at a station, a trip, notes from class. Turns of the letter stand in letters and formal messages only; Oye, dime, cuídate only in messages to a friend. The one bridge is the reply that quotes a line for a letter (Pon: «...»)."
+   ]
+  },
+  {
+   "id": "es-c2-que-va-a-saber",
+   "level": "C2",
+   "order": 237,
+   "prerequisites": [
+    "es-a1-ir-a",
+    "es-a2-algo-alguien",
+    "es-b1-tener-razon"
+   ],
+   "type": "usage",
+   "title_ru": "¡Qué va a saber! ¡Cualquiera se lo dice! ¡Para fiestas estoy yo! Ирония: «нет» без no",
+   "title_en": "¡Qué va a saber! ¡Cualquiera se lo dice! ¡Para fiestas estoy yo! Irony: a no without no",
+   "risk": "high",
+   "rule_card": {
+    "summary": "Восклицание говорит обратное своим словам: ¡Qué va a saber! значит «нет, откуда ему знать», а ¡cómo no va a saber! значит «ещё бы, знает». ¡Cualquiera se lo dice! значит, что говорить страшно.",
+    "pattern": "нет: ¡qué va a + глагол! · да: ¡cómo no va a + глагол! · не до того: ¡para + что + estoy yo!",
+    "examples": [
+     "*¡Qué va a* ser caro! Cuesta dos euros. — Да какое там дорого! Стоит два евро.",
+     "Está furioso: *¡cualquiera* se lo dice! — Он в ярости, попробуй скажи!",
+     "*¡Para fiestas estoy yo!* — Мне сейчас не до праздников!"
+    ],
+    "trap": "Раз смысл отрицательный, хочется добавить no: ¡cualquiera no se lo dice! Не нужно: «нет» уже в самом обороте."
+   },
+   "notes": {
+    "tests": "Which exclamation says no and which says yes against its own words (qué va a, cómo no va a), and the frozen form of cualquiera se lo dice and para fiestas estoy yo.",
+    "mistakes": [
+     {
+      "tag": "es-c2-cualquier-for-cualquiera",
+      "family": "pronouns",
+      "owner": "es-c2-que-va-a-saber",
+      "slot": "any",
+      "what_ru": "Ставит короткое cualquier, хотя существительного после него нет.",
+      "what_en": "Uses the short cualquier with no noun after it.",
+      "wrong": "Está furioso: ¡cualquier se lo dice ahora!",
+      "right": "Está furioso: ¡cualquiera se lo dice ahora!",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-quienquiera-for-cualquiera",
+      "family": "pronouns",
+      "owner": "es-c2-que-va-a-saber",
+      "slot": "any",
+      "what_ru": "Ставит quienquiera вместо cualquiera или cualquier.",
+      "what_en": "Uses quienquiera for cualquiera or cualquier.",
+      "wrong": "Está furioso: ¡quienquiera se lo dice ahora!",
+      "right": "Está furioso: ¡cualquiera se lo dice ahora!",
+      "from_russian": null
+     },
+     {
+      "tag": "es-c2-cualquiera-no",
+      "family": "literal",
+      "owner": "es-c2-que-va-a-saber",
+      "slot": "any",
+      "what_ru": "Добавляет no, раз смысл отрицательный.",
+      "what_en": "Adds no, since the sense is negative.",
+      "wrong": "Está furioso: ¡cualquiera no se lo dice ahora!",
+      "right": "Está furioso: ¡cualquiera se lo dice ahora!",
+      "from_russian": "По смыслу «никто не скажет»: русское отрицание тянет за собой no."
+     },
+     {
+      "tag": "es-c2-cualquiera-before-noun",
+      "family": "pronouns",
+      "owner": "es-c2-que-va-a-saber",
+      "slot": "any",
+      "what_ru": "Ставит полное cualquiera перед существительным.",
+      "what_en": "Uses the full cualquiera before a noun.",
+      "wrong": "Es un producto muy común: lo venden en cualquiera farmacia.",
+      "right": "Es un producto muy común: lo venden en cualquier farmacia.",
+      "from_russian": "«Любой» перед существительным и без него звучит одинаково."
+     },
+     {
+      "tag": "es-c2-como-no-for-que-va",
+      "family": "literal",
+      "owner": "es-c2-que-va-a-saber",
+      "slot": "reply",
+      "what_ru": "Отрицает словами, которые значат «ещё бы, конечно да»: cómo no va a, claro que va a.",
+      "what_en": "Denies with words that mean \"of course\": cómo no va a, claro que va a.",
+      "wrong": "- ¿Luis sabe conducir? - No, hombre, no. ¡Cómo no va a saber! Nunca ha tocado un coche.",
+      "right": "- ¿Luis sabe conducir? - No, hombre, no. ¡Qué va a saber! Nunca ha tocado un coche.",
+      "from_russian": "«Как ему не знать» и «откуда ему знать» легко перепутать при переводе."
+     },
+     {
+      "tag": "es-c2-que-va-for-como-no",
+      "family": "literal",
+      "owner": "es-c2-que-va-a-saber",
+      "slot": "reply",
+      "what_ru": "Подтверждает словами, которые значат «да откуда, нет»: qué va a, cómo va a.",
+      "what_en": "Says a strong yes with words that mean \"of course not\": qué va a, cómo va a.",
+      "wrong": "- ¿Luis tiene coche? - Sí, hombre, sí. ¡Qué va a tener coche! Hoy me ha llevado al trabajo.",
+      "right": "- ¿Luis tiene coche? - Sí, hombre, sí. ¡Cómo no va a tener coche! Hoy me ha llevado al trabajo.",
+      "from_russian": null
+     },
+     {
+      "tag": "es-ir-without-a",
+      "family": "verb-patterns",
+      "owner": "es-a1-ir-a",
+      "slot": "reply",
+      "what_ru": "Пропускает a между va и начальной формой.",
+      "what_en": "Leaves out a between va and the infinitive.",
+      "wrong": "- ¿Luis sabe conducir? - No, hombre, no. ¡Qué va saber conducir! Nunca ha tocado un coche.",
+      "right": "- ¿Luis sabe conducir? - No, hombre, no. ¡Qué va a saber conducir! Nunca ha tocado un coche.",
+      "from_russian": "По-русски между «собирается» и глаголом ничего нет."
+     },
+     {
+      "tag": "es-c2-para-fiestas-soy",
+      "family": "ser-estar",
+      "owner": "es-c2-que-va-a-saber",
+      "slot": "party",
+      "what_ru": "Ставит soy в para fiestas estoy yo.",
+      "what_en": "Uses ser in para fiestas estoy yo.",
+      "wrong": "¡Para fiestas soy yo! Me duele todo.",
+      "right": "¡Para fiestas estoy yo! Me duele todo.",
+      "from_russian": "«Мне не до праздников»: по-русски здесь нет глагола."
+     }
+    ],
+    "contrast": [],
+    "both_fine": [
+     "¡Qué va a saber! / ¡Cómo va a saber! / ¡Qué ha de saber! / ¡Qué sabrá él! / ¡Si no sabe!",
+     "¡Qué va! / ¡Qué va, hombre!",
+     "¡Cómo no va a saber! / ¡Claro que sabe!",
+     "¡Cualquiera se lo dice! / ¡A ver quién se lo dice! / ¡No hay quien se lo diga!",
+     "¡Para fiestas estoy yo! / ¡No estoy yo para fiestas! / ¡Como para fiestas estoy yo!",
+     "¡Mira quién habla! / ¡Quién fue a hablar! / ¡Habló quien pudo! / ¡Mira quién lo dice!",
+     "¡Qué no va a saber! (heard in both senses)",
+     "un día cualquiera / cualquier día",
+     "nadie se lo dice / no se lo dice nadie"
+    ]
+   },
+   "cautions": [
+    "DEAL: 12 gaps, 6 whole sentences with a Russian cue, 6 replies: the 24 models below. Gaps: 3 cualquiera (not cualquier, quienquiera, and cualquiera no in one), 3 cualquier (not cualquiera, quienquiera); 3 the exclamation that says no (2 Qué va a, 1 Cómo va a), 3 the one that says yes (Cómo no va a). Whole sentences: 2 para ... estoy yo, 1 cualquiera, 1 cualquier, 1 no, 1 yes. Replies: 1 para ... estoy yo, 1 cualquiera, 1 cualquier, 2 no, 1 yes. Keys in all: cualquiera 5, cualquier 5, no 6, yes 5, estoy 3. Each mistake: cualquier for cualquiera 5, quienquiera 10, cualquiera no 3, cualquiera before a noun 5, cómo no for no 9, qué va for yes 5, without a 3, soy 3. Four options in 3, three in 21. Rule of thumb left: strike quienquiera and cualquiera no, then always cualquiera; qué va a or cómo va a wherever offered; estoy against soy: 6 of 12 gaps and 14 of 24. Who knows the two senses can also see that one option says no and two say yes, or the other way round: that knowledge is what the theme asks, so keep the sets as they are.",
+    "MODEL GAPS, the right option first (keep the options, write another scene that says the same thing in plain words): (1) El jefe ha perdido un contrato y está furioso: ¡___ le pide hoy un aumento! [cualquiera / cualquier / quienquiera / cualquiera no] (2) El agua del lago está helada: ¡___ se baña hoy! [cualquiera / cualquier / quienquiera] (3) La carretera no tiene luces ni arcén: ¡___ conduce por ahí de noche! [cualquiera / cualquier / quienquiera] (4) Es un producto muy común: lo venden en ___ farmacia. [cualquier / cualquiera / quienquiera] (5) ¡Con Luis no se puede hablar en serio! Contesta con un chiste a ___ pregunta. [cualquier / cualquiera / quienquiera] (6) Deja el coche en casa: en ___ calle del centro te ponen una multa. [cualquier / cualquiera / quienquiera] (7) - ¿Ese actor es español? - No, mujer, no. ¡___ ser español! Nació en Lima. [Qué va a / Cómo no va a / Claro que va a] (8) - ¿Luis sabe conducir? - No, hombre, no. ¡___ saber conducir! Nunca ha tocado un coche. [Cómo va a / Cómo no va a / Qué va] (9) - ¿El niño tiene hambre? - No, mamá, no. ¡___ tener hambre! Acaba de comer dos platos. [Qué va a / Cómo no va a / Claro que va a] (10) - ¿Luis está casado? - Sí, mujer, sí. ¡___ estar casado! Estuve en su boda. [Cómo no va a / Qué va a / Cómo va a] (11) - ¿Ana sabe inglés? - Sí, hombre, sí. ¡___ saber inglés! Nació en Londres. [Cómo no va a / Qué va a / Cómo no va]",
+    "MODEL GAPS, the right option first (keep the options, write another scene that says the same thing in plain words) (continued): (12) - ¿El niño tiene frío? - Sí, hija, sí. ¡___ tener frío! Está temblando. [Cómo no va a / Cómo va a / Qué va a]",
+    "MODEL WHOLE SENTENCES, the Russian cue, then the right option first: (1) «Мне сейчас не до праздников: у меня всё болит.» [¡Para fiestas estoy yo! Me duele todo. / ¡Para fiestas soy yo! Me duele todo. / ¡Cómo no voy a querer fiestas! Me duele todo.] (2) «Мне сейчас не до шуток: я потерял работу.» [¡Para bromas estoy yo! He perdido el trabajo. / ¡Para bromas soy yo! He perdido el trabajo. / ¡Cómo no voy a querer bromas! He perdido el trabajo.] (3) «Он в ярости, попробуй спроси его сейчас!» [Está furioso: ¡cualquiera le pregunta ahora! / Está furioso: ¡cualquier le pregunta ahora! / Está furioso: ¡quienquiera le pregunta ahora! / Está furioso: ¡cualquiera no le pregunta ahora!] (4) «Это умеет любой ребёнок.» [Eso lo sabe hacer cualquier niño. / Eso lo sabe hacer cualquiera niño. / Eso lo sabe hacer quienquiera niño.] (5) «Откуда ему знать, если его там не было!» [¡Qué va a saber él, si no estaba allí! / ¡Cómo no va a saber él, si no estaba allí! / ¡Qué va saber él, si no estaba allí!] (6) «Ещё бы я её не помнил! Мы вместе учились.» [¡Cómo no voy a recordarla! Estudiamos juntos. / ¡Qué voy a recordarla! Estudiamos juntos. / ¡Cómo voy a recordarla! Estudiamos juntos.]",
+    "MODEL REPLIES, the line, then the right option first: (1) - ¿Luis tiene coche? [Sí, hombre, sí. ¡Cómo no va a tener coche! Hoy me ha llevado al trabajo. / Sí, hombre, sí. ¡Qué va a tener coche! Hoy me ha llevado al trabajo. / Sí, hombre, sí. ¡Cómo va a tener coche! Hoy me ha llevado al trabajo.] (2) - ¿Te vienes a bailar esta noche? [¡Para bailes estoy yo! Me he roto un pie y no salgo. / ¡Para bailes soy yo! Me he roto un pie y no salgo. / ¡Cómo no voy a ir! Me he roto un pie y no salgo.] (3) - ¿Le dices tú al jefe que hemos perdido el contrato? [¡Cualquiera se lo dice hoy! Está furioso. / ¡Cualquier se lo dice hoy! Está furioso. / ¡Quienquiera se lo dice hoy! Está furioso. / ¡Cualquiera no se lo dice hoy! Está furioso.] (4) - ¿Está Ana enfadada conmigo? [No, mujer, no. ¡Qué va a estar enfadada! Te ha comprado un regalo. / No, mujer, no. ¡Cómo no va a estar enfadada! Te ha comprado un regalo. / No, mujer, no. ¡Claro que va a estar enfadada! Te ha comprado un regalo.] (5) - ¿Ya tienes sueño, hijo? [No, mamá, no. ¡Qué voy a tener sueño! Acabo de levantarme. / No, mamá, no. ¡Cómo no voy a tener sueño! Acabo de levantarme. / No, mamá, no. ¡Claro que voy a tener sueño! Acabo de levantarme.] (6) - ¿Dónde puedo comprar esta revista? [Es muy conocida: en cualquier quiosco. / Es muy conocida: en cualquiera quiosco. / Es muy conocida: en quienquiera quiosco.]",
+    "YES OR NO MUST STAND IN WORDS. Before the exclamation the reply says No, hombre, no or Sí, mujer, sí; after it stands a plain fact (Nació en Lima; Estuve en su boda). The fact is a plain one, never a price or a number that invites sarcasm: ¡Qué va a ser caro! Cuesta mil euros la noche can be meant the other way round. Without the yes or the no a sarcastic speaker may use either exclamation, and both are right. In a whole sentence the Russian cue says «откуда» or «ещё бы». After sí the exclamation keeps its object or adjective (¡Qué va a tener coche!): bare ¡Qué va a ser! can mean \"what else\".",
+    "THE TWO SENSES. No: qué va a, cómo va a (both right, never against each other). Yes: cómo no va a. Never offered at all: qué no va a (heard in both senses), por qué va a, qué ha de, dónde va a. Claro que va a is a wrong option only after No, hombre, no; cómo va a only after Sí or against the cue «ещё бы».",
+    "WITHOUT A (es-ir-without-a): qué va saber sounds like qué va a saber in quick speech, so the explanation says «на письме нужно a». Only before a verb whose first sound is a consonant (ser, saber, tener, recordar), never before acordarse, hablar, hacer, ir or estar. An A1 slip: it stands in exactly 3 exercises (gaps 8 and 11, whole sentence 5) and in no other. The form without a is always of the right sense, so that an option holds one mistake; in gap 8 it is Qué va where the key is Cómo va a.",
+    "CUALQUIERA AND CUALQUIER. The ironic cualquiera stands alone before the verb; the words before it say why nobody dares (furioso, helada, sin luces). cualquier is the key only straight before a singular noun (never after a verb-like opening: A cualquiera pregunta can be read as \"he asks anybody\") and stands for the neighbour rule in 5 exercises; every one of these sentences still sounds like talk. cualquiera before a noun is old or regional: the explanation says «в современной грамотной речи». Never offer cualquiera otra, un día cualquiera, cualquiera de. Quienquiera needs que and a subjunctive after it (quienquiera que sea): that is what its explanation says.",
+    "CUALQUIERA NO is a wrong option only with ahora or hoy and a verb of telling or asking somebody who is angry (se lo dice, le pide, le pregunta). With noise, cold or danger «así cualquiera no duerme» can be read as \"anyone would fail to\", and no cualquiera entra is right in America. Nadie is never an option: nadie se lo dice is right.",
+    "PARA FIESTAS ESTOY YO: the sentence after it says why not (Me duele todo; Me he roto un pie y no salgo). Without it para eso estoy yo means \"that is what I am here for\", and para fiestas soy yo can be \"I am the one for parties\". The key may take bailes, bromas, cenas, mudanzas, discursos in the plural, no article. Only soy, never es or está as the wrong form.",
+    "mira quién habla, a buenas horas, lo que faltaba, menudo amigo may stand in a line as living speech but are never asked: too many right variants.",
+    "All of this is speech: talk at home, at work, in messages. No formal letter, no report. Words that may need a gloss: arcén, aumento, helada, multa, temblar, quiosco. The exclamation itself is never glossed.",
+    "Scenes: an angry boss, a frozen lake, a dark road, an actor from Peru, a man who never drove, a child who has just eaten, a child who shivers, a wedding one went to, a broken foot, a lost job, a present that proves nobody is angry, a school friend remembered, a secret nobody was told, a dance tonight, a neighbour who gives lifts."
+   ]
+  }
+ ]
+}
