@@ -53,6 +53,7 @@ class Rules:
     own_mistake_every: int = 4  # §15
     repeat_missed_after_days: int = 3  # a theme with nothing new left: an exercise he did not get right comes back
     repeat_right_after_days: int = 7  # and, once none of those is left, one he got right
+    build_from_answer: int = 3  # the main answers in a theme after which he builds sentences he could only pick so far
     down_threshold: Mapping[int, int] = _read_only({1: 8, 3: 11, 5: 13, 10: 13})  # §13
     up_threshold: Mapping[int, int] = _read_only({1: 14, 3: 22, 5: 24, 10: 26})  # §13
     first_offer_day: int = 8  # §13 The moves

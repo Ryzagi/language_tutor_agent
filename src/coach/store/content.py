@@ -154,7 +154,11 @@ async def get_exercise(conn: Conn, exercise_id: int) -> Exercise:
     )
     if not rows:
         raise KeyError(exercise_id)
-    row = rows[0]
+    return exercise_of(rows[0])
+
+
+def exercise_of(row: Mapping[str, Any]) -> Exercise:
+    """The exercise of a row with the columns ``get_exercise`` reads."""
     body = row["body"]
     return Exercise(
         row["id"],
@@ -171,6 +175,8 @@ async def get_exercise(conn: Conn, exercise_id: int) -> Exercise:
         body["term_en"],
         body.get("reading"),
         body.get("full_reading"),
+        tuple(body.get("tiles", ())),
+        tuple(body.get("also", ())),
     )
 
 
@@ -470,6 +476,7 @@ def _exercise_columns(exercise: Exercise, families: Mapping[str, str]) -> dict[s
             "gloss": exercise.gloss,
             "term_en": exercise.term_en,
             **_given(reading=exercise.reading, full_reading=exercise.full_reading),
+            **({"tiles": list(exercise.tiles), "also": list(exercise.also)} if exercise.tiles else {}),
         },
     }
 

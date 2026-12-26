@@ -3,7 +3,9 @@ committed, keeping to Telegram's limits (§20): about 25 messages a second overa
 
 Two token buckets refill continuously from ``monotonic()``: a global one of ``per_second`` tokens and one per chat of
 ``chat_burst`` tokens refilling one a second. Every message, an edit too, takes one token from each; answering a tap
-takes none. A background delivery (the outbox drain) takes a global token only while more than ``reply_reserve`` are
+takes none. The sentence he is building is redrawn at every word he taps, so its edits have a bucket of their own, of
+``BOARD_BURST`` tokens refilling ``BOARD_PER_SECOND`` a second, and never make the explanation after them wait.
+A background delivery (the outbox drain) takes a global token only while more than ``reply_reserve`` are
 left, so a reply always finds one. The check-and-take has no ``await`` inside, so concurrent deliveries share the
 buckets safely."""
 
@@ -25,6 +27,7 @@ from coach.store.db import Pool
 log = logging.getLogger(__name__)
 
 _NOT_MODIFIED = "message is not modified"
+BOARD_BURST, BOARD_PER_SECOND = 6, 2
 _BLOCK = """
 with blocked as (
   update coach.learner set blocked_at = %(at)s where id = %(learner)s and blocked_at is null returning id
@@ -61,6 +64,7 @@ class Sender:
         self._monotonic = monotonic
         self._global = _Bucket(float(per_second), monotonic())
         self._chats: dict[int, _Bucket] = {}
+        self._boards: dict[int, _Bucket] = {}
 
     async def deliver(
         self,
@@ -123,11 +127,20 @@ class Sender:
             log.info("chat %s blocked the bot", chat_id)
             return False
 
-    async def _message(self, bot: Bot, chat_id: int, out: Send | Edit, background: bool) -> Message | bool | None:
+    async def redraw(self, bot: Bot, chat_id: int, out: Edit) -> None:
+        """Edit the sentence he is building. A learner who has blocked the bot since is left to the next message."""
+        try:
+            await self._message(bot, chat_id, out, False, board=True)
+        except TelegramForbiddenError:
+            log.info("chat %s blocked the bot", chat_id)
+
+    async def _message(
+        self, bot: Bot, chat_id: int, out: Send | Edit, background: bool, *, board: bool = False
+    ) -> Message | bool | None:
         """Telegram's answer to one message, or ``None`` when it refused it with a 400. A 429 is waited out once."""
         retried = False
         while True:
-            await self._take(chat_id, background)
+            await self._take(chat_id, background, board=board)
             try:
                 return await _call(bot, chat_id, out)
             except TelegramRetryAfter as e:
@@ -147,28 +160,30 @@ class Sender:
         if send.marks:
             await learners.mark_shown(self._pool, learner_id, **send.marks)
 
-    async def _take(self, chat_id: int, background: bool) -> None:
-        """Take one token from the global bucket and one from the chat's, sleeping until both are there."""
+    async def _take(self, chat_id: int, background: bool, *, board: bool = False) -> None:
+        """Take one token from the global bucket and one from the chat's, or from its ``board``'s, sleeping until both
+        are there."""
+        buckets = (self._boards, BOARD_BURST, BOARD_PER_SECOND) if board else (self._chats, self._chat_burst, 1)
         need = self._reply_reserve + 1 if background else 1
         while True:
             now = self._monotonic()
             self._refill(self._global, self._per_second, self._per_second, now)
-            chat = self._chat(chat_id, now)
+            chat = self._chat(chat_id, now, *buckets)
             global_wait = (need - self._global.tokens) / self._per_second
-            chat_wait = 1 - chat.tokens
+            chat_wait = (1 - chat.tokens) / buckets[2]
             if global_wait <= 0 and chat_wait <= 0:
                 self._global.tokens -= 1
                 chat.tokens -= 1
                 return
             await self._sleep(max(global_wait, chat_wait))
 
-    def _chat(self, chat_id: int, now: float) -> _Bucket:
-        """The chat's bucket, refilled to ``now``. A bucket idle long enough to be full again is the same as a new
-        one, so those are dropped and the map holds only the chats of the last few seconds."""
-        for idle in [c for c, b in self._chats.items() if now - b.at >= self._chat_burst]:
-            del self._chats[idle]
-        chat = self._chats.setdefault(chat_id, _Bucket(float(self._chat_burst), now))
-        self._refill(chat, self._chat_burst, 1, now)
+    def _chat(self, chat_id: int, now: float, chats: dict[int, _Bucket], burst: int, per_second: int) -> _Bucket:
+        """The chat's bucket in ``chats``, refilled to ``now``. A bucket idle long enough to be full again is the same as
+        a new one, so those are dropped and the map holds only the chats of the last few seconds."""
+        for idle in [c for c, b in chats.items() if (now - b.at) * per_second >= burst]:
+            del chats[idle]
+        chat = chats.setdefault(chat_id, _Bucket(float(burst), now))
+        self._refill(chat, burst, per_second, now)
         return chat
 
     @staticmethod

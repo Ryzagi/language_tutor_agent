@@ -18,6 +18,7 @@ from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import CallbackQuery, ChatMemberUpdated, Message
 
 from coach.bot import announcing, taps
+from coach.bot.board import Boards
 from coach.flow import (
     account,
     ask,
@@ -55,6 +56,7 @@ from coach.render.callbacks import (
     Report,
     Rule,
     TestOut,
+    Tile,
     Up,
     Wd,
 )
@@ -170,6 +172,7 @@ async def _practice(tx: LearnerTx, now: datetime, flow: Callable[..., Awaitable[
 def build_router(deps: "Deps") -> Router:
     """A fresh router of the learner's handlers, serving private chats only."""
     router = Router(name="learner")
+    boards = Boards(deps.pool, deps.sender, deps.clock)
     router.message.filter(F.chat.type == "private")
     router.callback_query.filter(F.message.chat.type == "private")
     router.my_chat_member.filter(F.chat.type == "private")
@@ -184,6 +187,9 @@ def build_router(deps: "Deps") -> Router:
                 tx, now, callback_data.s, callback_data.o, message_id, ask=deps.ask is not None
             ),
         )
+
+    async def on_tile(query: CallbackQuery, callback_data: Tile, bot: Bot) -> None:
+        await boards.tap(bot, query, callback_data)
 
     async def on_next(query: CallbackQuery, callback_data: Next, bot: Bot) -> None:
         await _tap(deps, bot, query, _next)
@@ -463,6 +469,7 @@ def build_router(deps: "Deps") -> Router:
         await _say(deps, bot, message, typed, committed=committed)
 
     router.callback_query.register(on_ans, Ans.filter())
+    router.callback_query.register(on_tile, Tile.filter())
     router.callback_query.register(on_next, Next.filter())
     router.callback_query.register(on_later, Later.filter())
     router.callback_query.register(on_rule, Rule.filter())

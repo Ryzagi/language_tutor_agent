@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 
 from coach.content.languages import ENGLISH, level_label
 from coach.content.model import Exercise
+from coach.content.tiles import Built, judge
 from coach.engine.effects import (
     DayComplete,
     Effect,
@@ -34,15 +35,17 @@ from coach.flow import away, days, friends
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
 from coach.render import cards, markup, texts
 from coach.render.callbacks import Misc, More
-from coach.render.exercise import expired_screen, explanation_screen, question_screen, rule_card_screen
+from coach.render.exercise import build_screen, expired_screen, explanation_screen, question_screen, rule_card_screen
 from coach.store import learners, outbox, stock, words
 from coach.store.learners import LearnerTx
 from coach.store.reports import auto_hide
-from coach.store.stock import SentExercise
+from coach.store.stock import Board, SentExercise
 
 _RULE_PURPOSES = frozenset({Purpose.MAIN, Purpose.EXTRA, Purpose.ONE_MORE})  # the questions with a Rule button
 _IN_FLIGHT = timedelta(seconds=30)  # an undelivered question younger than this is still on its way
 _DONT_KNOW = 9  # the option index of "I don't know"
+_BUILT = 8  # the option index of the sentence he built
+_BUILD_KIND = "build_sentence"  # what a question to build is called in the founder's analytics
 _COUNTED = frozenset({Purpose.MAIN, Purpose.ONE_MORE})  # an answer to these always moves its theme's counter
 
 
@@ -120,18 +123,14 @@ async def question_outs(tx: LearnerTx, req: ExerciseRequest, sent: SentExercise,
     if req.show_rule_card:
         outs.append(Send(rule_card_screen(tx.content.themes[sent.exercise.theme_id])))
     t = _texts(tx)
-    screen = question_screen(
-        sent.exercise,
-        sent.serial,
-        level=nb.level,
-        rule_button=req.purpose in _RULE_PURPOSES,
-        t=t,
-        header="\n".join(
-            part
-            for part in (header, _run_line(nb, req.purpose, t), t.QUESTION_REPEATED if sent.repeated else "")
-            if part
-        ),
+    over = "\n".join(
+        part for part in (header, _run_line(nb, req.purpose, t), t.QUESTION_REPEATED if sent.repeated else "") if part
     )
+    rule_button = req.purpose in _RULE_PURPOSES
+    if sent.built is not None:
+        screen = build_screen(sent.exercise, sent.serial, sent.built, rule_button=rule_button, t=t, header=over)
+    else:
+        screen = question_screen(sent.exercise, sent.serial, level=nb.level, rule_button=rule_button, t=t, header=over)
     outs.append(Send(screen, sent_serial=sent.serial))
     changes: dict[str, Any] = {"notified_day": nb.day}
     if tx.learner.notified_day < nb.day:
@@ -140,6 +139,13 @@ async def question_outs(tx: LearnerTx, req: ExerciseRequest, sent: SentExercise,
         changes["waiting_for"] = None
     tx.update(**changes)
     return outs
+
+
+def board_screen(board: Board, serial: int) -> Screen:
+    """A sentence he is building, as his last tap left it. The lines the question came with over its title, on his
+    streak or on having seen it before, have been read by then and are gone."""
+    t = texts.of(board.language_code)
+    return build_screen(board.exercise, serial, board.built, rule_button=board.purpose in _RULE_PURPOSES, t=t)
 
 
 async def enter(tx: LearnerTx, now: datetime) -> list[Out]:
@@ -233,7 +239,7 @@ async def rule(tx: LearnerTx, now: datetime, serial: int) -> list[Out]:
 async def answer(
     tx: LearnerTx, now: datetime, serial: int, option: int, message_id: int, *, ask: bool = False
 ) -> list[Out]:
-    """His tap on ``option`` (9 for "I don't know") of the question with this serial, in the message ``message_id``:
+    """His tap on ``option`` (9 for "I don't know", 8 to hand in the sentence he built) of the question with this serial, in the message ``message_id``:
     the explanation edited into that message, then the messages the answer's effects bring and the day's end. A tap
     before he is done with onboarding, on no question of his, on no option of it, or on an older copy of it is an old
     button; a question answered before gets its explanation again and counts once; one neither open today nor kept
@@ -244,7 +250,7 @@ async def answer(
     if tx.course_away:  # the question stays open until the course is back
         return away.told(tx)
     sent = await stock.get_sent(tx, serial)
-    if sent is None or not _is_option(sent.exercise, option) or sent.message_id not in (None, message_id):
+    if sent is None or not _is_option(sent, option) or sent.message_id not in (None, message_id):
         return [Toast(t.TOAST_OLD_BUTTON)]
     nb, ex = _nb(tx), sent.exercise
     lang = tx.content.themes[ex.theme_id].lang
@@ -253,7 +259,7 @@ async def answer(
     if sent.answered_at is not None:
         line = _counter_line(nb, ex.theme_id, sent.counter_before, sent.counter_after, t)
         outs: list[Out] = [
-            Edit(message_id, _explanation(tx, ex, sent.option_index, serial, line, ask=ask)),
+            Edit(message_id, _explanation(tx, sent, sent.option_index, sent.handed_in, serial, line, ask=ask)),
             Toast(t.TOAST_ALREADY_ANSWERED),
         ]
         today = nb.today
@@ -267,10 +273,13 @@ async def answer(
         late = True
     else:
         await stock.mark_expired(tx, serial)
-        return [Edit(message_id, expired_screen(ex, t=t)), Toast(t.TOAST_EXPIRED)]
-    chosen: int | None = None if option == _DONT_KNOW else option
+        return [Edit(message_id, expired_screen(ex, t=t, built=sent.built)), Toast(t.TOAST_EXPIRED)]
+    if option == _BUILT and not sent.built:
+        return [Toast(t.TOAST_BUILD_FIRST)]
+    built = judge(ex, sent.built) if option == _BUILT and sent.built else None
+    chosen: int | None = built.option if built is not None else None if option == _DONT_KNOW else option
     if chosen is None:
-        outcome, tag = Outcome.DONT_KNOW, None
+        outcome, tag = Outcome.DONT_KNOW if built is None else Outcome.WRONG, None
     elif ex.options[chosen].right:
         outcome, tag = Outcome.RIGHT, None
     else:
@@ -303,7 +312,7 @@ async def answer(
         outcome=outcome.value,
         level=nb.level.label,
         theme_id=ex.theme_id,
-        kind=ex.kind.value,
+        kind=ex.kind.value if sent.built is None else _BUILD_KIND,
         purpose=sent.purpose.value,
     )
     await auto_hide(tx, sent.exercise.id)  # §14 Quality bar: 3 of the first 5 strong answers wrong
@@ -326,7 +335,7 @@ async def answer(
         line = t.RUN_COUNTER.format(n=run_right, total=RULES.test_out_length)
     else:
         line = _counter_line(new, ex.theme_id, counter_before, counter_after, t)
-    outs = [Edit(message_id, _explanation(tx, ex, chosen, serial, line, ask=ask))]
+    outs = [Edit(message_id, _explanation(tx, sent, chosen, built, serial, line, ask=ask))]
     outs += await present_effects(tx, effects, cause=cause)
     after = _nb(tx)
     passed_by_test_out = any(isinstance(effect, ThemePassed) and effect.by_test_out for effect in effects)
@@ -376,19 +385,29 @@ async def present_effects(tx: LearnerTx, effects: Sequence[Effect], *, cause: st
     return outs
 
 
-def _is_option(ex: Exercise, option: int) -> bool:
-    """``option`` is "I don't know" or the index of one of the exercise's options."""
-    return option == _DONT_KNOW or 0 <= option < len(ex.options)
+def _is_option(sent: SentExercise, option: int) -> bool:
+    """``option`` is a button this question has: "I don't know", and the sentence he built or one of the options."""
+    if option == _DONT_KNOW:
+        return True
+    return option == _BUILT if sent.built is not None else 0 <= option < len(sent.exercise.options)
 
 
 def _explanation(
-    tx: LearnerTx, ex: Exercise, chosen: int | None, serial: int, counter_line: str | None, *, ask: bool
+    tx: LearnerTx,
+    sent: SentExercise,
+    chosen: int | None,
+    built: Built | None,
+    serial: int,
+    counter_line: str | None,
+    *,
+    ask: bool,
 ) -> Screen:
-    """The explanation of ``ex`` after the answer ``chosen``, read from his notebook as it is after the answer, so a
+    """The explanation of the exercise ``sent`` after the answer ``chosen``, or the sentence ``built``, read from his notebook as it is after the answer, so a
     repeated tap the same day gets the same screen. The theme's title is English when his interface or his
     explanations are, and then it is shown without the English term beside it."""
     nb, lang = _nb(tx), tx.learner.explain_lang
     title_lang = "en" if "en" in (lang, texts.lang(tx.learner.language_code)) else "ru"
+    ex: Exercise = sent.exercise
     return explanation_screen(
         ex,
         chosen,
@@ -402,6 +421,8 @@ def _explanation(
         t=_texts(tx),
         ask=ask,
         more=can_one_more(nb, tx.content.tmap),
+        built=built,
+        in_words=sent.built is not None,
     )
 
 

@@ -18,12 +18,16 @@ from collections.abc import Callable, Sequence
 from types import ModuleType
 
 from coach.content.model import Exercise, ExerciseKind, Option, ThemeInfo
+from coach.content.tiles import Built, enough, joined, spare
 from coach.engine.levels import Level
 from coach.flow.out import Button, Screen
 from coach.render import markup, texts_ru
-from coach.render.callbacks import Ans, Ask, Later, More, Next, Report, Rule
+from coach.render.callbacks import Ans, Ask, Later, More, Next, Report, Rule, Tile
 
 _DONT_KNOW = 9  # the option index of "I don't know"
+_BUILT = 8  # the option index of the sentence he built
+_USED = "·"  # the label of a word he has used: its button stays, so that the others do not move under his finger
+_ROW_WIDTHS = (6, 9, 15)  # the widest word on a row of 4, 3 and 2 buttons; a wider one has a row of its own
 _LETTERS = "ABCD"
 _BUTTON_TEXT = 20  # an option wider than this is listed under the sentence and answered with letter buttons
 _READING = " · "  # between a text and its reading on one line
@@ -112,6 +116,52 @@ def question_screen(
     return Screen("\n\n".join(parts), (*rows, tuple(last)))
 
 
+def build_screen(
+    ex: Exercise, serial: int, built: Sequence[int], *, rule_button: bool, t: ModuleType, header: str = ""
+) -> Screen:
+    """The question of a sentence to build: the cue in a quote, under it what he has built so far, and the words as
+    buttons. Once he has tapped one he can take it back, and once the sentence is long enough hand it in."""
+    title = "\n".join([*([header] if header else []), t.KIND_BUILD])
+    hint = t.BUILD_HINT_SPARE if spare(ex) else t.BUILD_HINT
+    rows = [
+        tuple(Button(_USED if i in built else ex.tiles[i], Tile(s=serial, i=i).pack()) for i in row)
+        for row in tile_rows(ex.tiles)
+    ]
+    if built:
+        hand_in = [Button(t.BUTTON_BUILD_UNDO, Tile(s=serial, i=-1).pack())]
+        if enough(ex, built):
+            hand_in.append(Button(t.BUTTON_BUILD_DONE, Ans(s=serial, o=_BUILT).pack()))
+        rows.append(tuple(hand_in))
+    last = [Button(t.BUTTON_DONT_KNOW, Ans(s=serial, o=_DONT_KNOW).pack())]
+    if rule_button:
+        last.append(Button(t.BUTTON_RULE, Rule(s=serial).pack()))
+    return Screen("\n\n".join([title, *_build_body(ex, built), hint]), (*rows, tuple(last)))
+
+
+def _build_body(ex: Exercise, built: Sequence[int]) -> list[str]:
+    """The cue in a quote and under it what he has built, a gap while that is nothing."""
+    so_far = html.escape(joined(ex.tiles, built)) if built else "_____"
+    return [markup.quote(markup.sentence(ex.sentence)), f"✍️ <b>{so_far}</b>"]
+
+
+def tile_rows(tiles: Sequence[str]) -> list[tuple[int, ...]]:
+    """The tiles by their index in rows of up to 4, in the order given: Telegram gives the buttons of a row the same
+    width, so a row holds as many as its widest word lets it."""
+    rows: list[tuple[int, ...]] = []
+    row: tuple[int, ...] = ()
+    for i in range(len(tiles)):
+        if row and max(_width(tiles[j]) for j in (*row, i)) > _widest(len(row) + 1):
+            rows.append(row)
+            row = ()
+        row = (*row, i)
+    return [*rows, row]
+
+
+def _widest(buttons: int) -> int:
+    """The widest word a row of so many buttons takes; a fifth button never fits."""
+    return _ROW_WIDTHS[4 - buttons] if buttons <= 4 else 0
+
+
 def _why(option: Option, explain_lang: str) -> str:
     return html.escape(option.why_en if explain_lang == "en" else option.why_ru)
 
@@ -121,10 +171,11 @@ def _crossed(option: Option, why: str, t: ModuleType) -> str:
     return "\n".join([markup.quote(t.EXPLAIN_WRONG_OPTION.format(option=html.escape(_label(option)))), why])
 
 
-def _others(options: Sequence[Option], explain_lang: str, t: ModuleType) -> str:
+def _others(options: Sequence[Option], explain_lang: str, t: ModuleType, *, built: bool = False) -> str:
     """The wrong ``options`` he did not choose, folded into one quote that opens at a tap: its title, then each option
-    in bold behind a bullet with why it is wrong under it, a blank line between two options. No cross stands in it."""
-    title = t.EXPLAIN_OTHERS if len(options) > 1 else t.EXPLAIN_OTHER
+    in bold behind a bullet with why it is wrong under it, a blank line between two options. No cross stands in it.
+    Where he ``built`` the sentence he saw no options, so they are called the mistakes people make."""
+    title = t.EXPLAIN_MISTAKES if built else t.EXPLAIN_OTHERS if len(options) > 1 else t.EXPLAIN_OTHER
     items = [t.EXPLAIN_OTHER_OPTION.format(option=html.escape(_label(o)), why=_why(o, explain_lang)) for o in options]
     return markup.quote("\n".join([title, "\n\n".join(items)]), expandable=True)
 
@@ -143,6 +194,8 @@ def explanation_screen(
     t: ModuleType,
     ask: bool = False,
     more: bool = False,
+    built: Built | None = None,
+    in_words: bool = False,
 ) -> Screen:
     """The explanation after an answer: ``counter_line`` (interface text, placed as given) over the theme; the
     verdict, the correct sentence in bold, the words that fill its gap underlined, its
@@ -151,15 +204,20 @@ def explanation_screen(
     folded into one quote, in option order (``_others``); last a glossed word. The correct sentence is shown once, and
     the only cross on the card is on a wrong answer of his own: a right answer and "I don't know" show none (a learner
     took the crosses of the other options for her own mistake, 2026-12-23).
-    ``chosen`` is the option index, None for "I don't know". From B1 the exercise's English term follows a Russian
+    ``chosen`` is the option index, None for "I don't know". ``built``: the sentence he built from words in place of
+    picking an option. A wrong one that is an option's is explained as that option; any other wrong one is shown behind
+    the cross with the advice to compare the two, and one that is right too is named under the correct sentence.
+    ``in_words``: the question was one to build, whether he built it or said that he does not know. From B1 the exercise's English term follows a Russian
     ``theme_title`` (``title_lang`` "ru") in brackets; an English title is the term already, so it stands alone.
     ``ask`` adds the button that asks the coach a question, while that is switched on. ``more``: his day's set is done
     and a question outside it can be had, so the first button is One more in place of Next and practising on takes one
     tap (a learner whose day was done tapped Next eight times, 2026-12-23)."""
     right = next(o for o in ex.options if o.right)
+    if built is not None:
+        chosen = built.option
     mine = None if chosen is None else ex.options[chosen]
     if mine is None:
-        verdict = t.EXPLAIN_DONT_KNOW
+        verdict = t.EXPLAIN_DONT_KNOW if built is None else t.EXPLAIN_WRONG
     elif mine.right:
         verdict = t.EXPLAIN_RIGHT
     else:
@@ -177,11 +235,16 @@ def explanation_screen(
         "\n".join([*([counter_line] if counter_line else []), theme]),
         "\n".join([verdict, correct, _why(right, explain_lang)]),
     ]
+    if built is not None and built.also:
+        parts.append(t.EXPLAIN_BUILT_ALSO.format(built=html.escape(built.text)))
+    if built is not None and mine is None:
+        wrong = markup.quote(t.EXPLAIN_WRONG_OPTION.format(option=html.escape(built.text)))
+        parts.append(f"{wrong}\n{t.EXPLAIN_BUILT_OTHER}")
     if mine is not None and not mine.right:
         parts.append(_crossed(mine, t.EXPLAIN_YOUR_CHOICE.format(why=_why(mine, explain_lang)), t))
     others = [o for i, o in enumerate(ex.options) if not o.right and i != chosen]
     if others:
-        parts.append(_others(others, explain_lang, t))
+        parts.append(_others(others, explain_lang, t, built=in_words))
     if ex.gloss:
         parts.append(t.EXPLAIN_GLOSS.format(gloss=html.escape(ex.gloss)))
     first = [Button(t.BUTTON_ONE_MORE, More().pack()) if more else Button(t.BUTTON_NEXT, Next().pack())]
@@ -196,9 +259,12 @@ def explanation_screen(
     return Screen("\n\n".join(parts), rows)
 
 
-def expired_screen(ex: Exercise, *, t: ModuleType) -> Screen:
+def expired_screen(ex: Exercise, *, t: ModuleType, built: Sequence[int] | None = None) -> Screen:
     """A question that expired: its label, sentence and listed options, with their readings, without header or
-    spoiler, then a note in italics that it no longer counts; no buttons."""
+    spoiler, then a note in italics that it no longer counts; no buttons. ``built``: what he had built of a sentence he
+    was to build."""
+    if built is not None:
+        return Screen("\n\n".join([t.KIND_BUILD, *_build_body(ex, built), t.QUESTION_EXPIRED]))
     body = question_body(ex.sentence, ex.options, reading=ex.reading)
     return Screen("\n\n".join([_kind_label(ex.kind, t), *body, t.QUESTION_EXPIRED]))
 

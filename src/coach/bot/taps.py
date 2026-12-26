@@ -34,6 +34,7 @@ from coach.render.callbacks import (
     Report,
     Rule,
     TestOut,
+    Tile,
     Up,
     Wd,
 )
@@ -52,6 +53,7 @@ _ONE: dict[type[CallbackData], str] = {  # a class that is one button, whatever 
     More: "one_more",
     Hard: "too_hard",
     Easy: "too_easy",
+    Tile: "build",  # never recorded: a word is part of an answer, and the answer is (``coach.bot.board``)
 }
 _OFFERS: dict[type[CallbackData], tuple[str, str]] = {  # the two buttons of an offer: v = 1, then any other v
     Down: ("level_down", "level_down.stay"),

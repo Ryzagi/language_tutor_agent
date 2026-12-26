@@ -67,6 +67,8 @@ class Exercise:
     term_en: str | None  # the English term, shown in brackets from B1
     reading: str | None = None  # how the sentence is read (pinyin), its gap kept, in a Chinese course
     full_reading: str | None = None  # the same of the full sentence
+    tiles: tuple[str, ...] = ()  # the word buttons he may build the sentence from (``coach.content.tiles``)
+    also: tuple[str, ...] = ()  # the other sentences they make that are right too
 
 
 @dataclass(frozen=True)

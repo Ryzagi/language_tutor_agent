@@ -7,6 +7,10 @@ practising or repeating has none left, the exercises he did not get right the la
 most themes hold 26 exercises, and a learner who had them all could otherwise never pass (2026-12-26). A check, a
 test-out or a focus question asks what he knows, so it never takes a repeat.
 
+An exercise with tiles (``coach.content.tiles``) is either picked from options or built from its words: he builds once he
+has some practice in its theme, and in a review. Which of the two a question is, and what he has built so far, stands in
+``built`` of its row.
+
 An exercise written for an own topic (its interest is the topic's key) is served only on the turn of his own topic, and
 only to a learner whose own topic now has that key: the built-in interests and that one key are all a reservation may
 take, so one learner's topic never reaches another."""
@@ -17,12 +21,13 @@ from datetime import datetime
 from psycopg.types.json import Jsonb
 
 from coach.content.model import INTERESTS, Exercise
+from coach.content.tiles import Built, judge
 from coach.content.topics import topic_key
 from coach.engine import codec
-from coach.engine.notebook import ExerciseRequest, Outcome, Purpose
+from coach.engine.notebook import ExerciseRequest, Notebook, Outcome, Purpose, progress_of
 from coach.engine.plan import on_first_day
 from coach.engine.rules import RULES
-from coach.store.content import get_exercise
+from coach.store.content import exercise_of, get_exercise
 from coach.store.db import Pool
 from coach.store.learners import Learner, LearnerTx
 from coach.store.topics import CUSTOM
@@ -38,7 +43,7 @@ _REPEATING = _TURN_TAKING | {Purpose.REVIEW}  # the purposes that may take an ex
 # taken, and on his own topic's turn his topic's key too (own), which is then the turn's interest. No lock on exercise
 # rows: learner_tx holds his row, which serialises his reservations, and other learners may share an exercise.
 _PICK = """
-select e.id, e.interest
+select e.id, e.interest, e.body -> 'tiles' is not null as tiles
 from coach.exercise e
 left join lateral (
   select s.learner_day, s.outcome is not distinct from 'right' as was_right
@@ -81,12 +86,12 @@ from coach.sent s join coach.exercise e on e.id = s.exercise_id
 where s.learner_id = %(learner)s and e.lang = %(lang)s and e.theme_id = %(theme)s
 """
 _INSERT = (
-    "insert into coach.sent (learner_id, serial, exercise_id, learner_day, purpose, request, sent_at)"
-    " values (%s, %s, %s, %s, %s, %s, %s)"
+    "insert into coach.sent (learner_id, serial, exercise_id, learner_day, purpose, request, sent_at, built)"
+    " values (%s, %s, %s, %s, %s, %s, %s, %s::smallint[])"
 )
 _GET = (
     "select serial, exercise_id, purpose, request, learner_day, message_id, sent_at, answered_at, option_index, outcome,"
-    " counter_before, counter_after, expired, exists (select 1 from coach.sent b where b.learner_id = s.learner_id"
+    " counter_before, counter_after, expired, built, exists (select 1 from coach.sent b where b.learner_id = s.learner_id"
     " and b.exercise_id = s.exercise_id and b.serial < s.serial) as repeated"
     " from coach.sent s where learner_id = %s and serial = %s"
 )
@@ -94,6 +99,19 @@ _ANSWER = (
     "update coach.sent set answered_at = %s, option_index = %s, outcome = %s, late = %s, counter_before = %s,"
     " counter_after = %s where learner_id = %s and serial = %s and answered_at is null and not expired returning serial"
 )
+# A tap on a word: it goes to the end of what he built, unless it is there already or the question is no longer his to
+# build. -1 takes the last one back. ``_BOARD`` reads the same question as it stands.
+_PLACE = """
+update coach.sent s set built = case
+  when %(tile)s < 0 then s.built[:cardinality(s.built) - 1]
+  when %(tile)s = any(s.built) or %(tile)s >= jsonb_array_length(e.body -> 'tiles') then s.built
+  else s.built || %(tile)s::smallint end
+from coach.learner l, coach.exercise e
+where l.tg_user_id = %(user)s and s.learner_id = l.id and s.serial = %(serial)s and e.id = s.exercise_id
+  and s.built is not null and s.answered_at is null and not s.expired
+  and (s.message_id is null or s.message_id = %(message)s)
+returning s.built, s.purpose, l.language_code, e.id, e.key, e.theme_id, e.kind, e.interest, e.contrast, e.body
+"""
 _COUNTS = (
     "select count(*) filter (where s.learner_day = %(day)s) as today,"
     " count(*) filter (where s.learner_day = %(day)s and s.outcome = 'right') as today_right,"
@@ -123,6 +141,24 @@ class SentExercise:
     counter_after: int | None
     expired: bool
     repeated: bool  # he was sent the same exercise before
+    built: tuple[int, ...] | None  # the tiles he tapped, in order; None for a question he answers by an option
+
+    @property
+    def handed_in(self) -> Built | None:
+        """The sentence he built and handed in; None before that, after "I don't know" and where he picks an option."""
+        if not self.built or self.outcome in (None, Outcome.DONT_KNOW):
+            return None
+        return judge(self.exercise, self.built)
+
+
+@dataclass(frozen=True)
+class Board:
+    """A sentence he is building, as his tap left it."""
+
+    exercise: Exercise
+    purpose: Purpose
+    built: tuple[int, ...]
+    language_code: str | None  # his interface language
 
 
 async def reserve(tx: LearnerTx, req: ExerciseRequest) -> SentExercise | None:
@@ -169,6 +205,7 @@ async def reserve(tx: LearnerTx, req: ExerciseRequest) -> SentExercise | None:
             req.purpose.value,
             Jsonb(codec.request_to_json(req)),
             tx.now,
+            [] if row["tiles"] and _builds(nb, req) else None,
         ),
     )
     his_own = row["interest"] in tx.learner.interests or CUSTOM in tx.learner.interests
@@ -198,7 +235,20 @@ async def get_sent(tx: LearnerTx, serial: int) -> SentExercise | None:
         counter_after=row["counter_after"],
         expired=row["expired"],
         repeated=row["repeated"],
+        built=None if row["built"] is None else tuple(row["built"]),
     )
+
+
+async def place(pool: Pool, tg_user_id: int, serial: int, message_id: int, tile: int) -> Board | None:
+    """His tap on a word of the sentence he builds in this message, in a short transaction of its own: a tap on a word
+    changes nothing else of his, so his notebook is not read. A tap that changes nothing, such as one Telegram delivers
+    twice, still gives the board. None when there is nothing to build there any more."""
+    params = {"user": tg_user_id, "serial": serial, "message": message_id, "tile": tile}
+    async with pool.connection() as conn:
+        row = await (await conn.execute(_PLACE, params)).fetchone()
+    if row is None:
+        return None
+    return Board(exercise_of(row), Purpose(row["purpose"]), tuple(row["built"]), row["language_code"])
 
 
 @dataclass(frozen=True)
@@ -251,6 +301,14 @@ async def set_message_id(pool: Pool, learner_id: int, serial: int, message_id: i
     replaces an older one."""
     async with pool.connection() as conn:
         await conn.execute(_MESSAGE_ID, (message_id, learner_id, serial))
+
+
+def _builds(nb: Notebook, req: ExerciseRequest) -> bool:
+    """Whether he builds the sentence of an exercise that has tiles: in a review, and in a theme's practice after his
+    first few answers there. A check and a test-out ask as they always did, so that they stay as hard as they were."""
+    if req.purpose is Purpose.REVIEW:
+        return True
+    return req.purpose in _TURN_TAKING and progress_of(nb, req.theme_id).main_answers >= RULES.build_from_answer
 
 
 async def _due(tx: LearnerTx, theme_id: str) -> bool:

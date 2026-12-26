@@ -217,6 +217,7 @@ def _prompt(tx: LearnerTx, sent: SentExercise, question: str) -> str:
         level=tx.nb.level if info.lang == tx.learner.lang else info.theme.level,  # of a course he has left
         explain_lang=tx.learner.explain_lang,
         question=question,
+        built=None if (built := sent.handed_in) is None else built.text,
     )
 
 

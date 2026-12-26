@@ -113,12 +113,13 @@ _EXERCISE = """
   e.id, e.theme_id, e.status = 'hidden' as hidden,
   case when e.interest like 'own-%%' then null else e.body ->> 'sentence' end as sentence
 """
-# Each learner's first answer to an exercise alone: one he missed may come back until he gets it right.
+# Each learner's first answer to an exercise alone: one he missed may come back until he gets it right. A sentence he built
+# from its words is left out: that is harder than picking it, and what he built may be no option at all.
 _JUDGED = """
 with first_answer as (
   select distinct on (learner_id, exercise_id) exercise_id, option_index, outcome
   from coach.sent
-  where answered_at is not null
+  where answered_at is not null and built is null
   order by learner_id, exercise_id, serial
 ), judged as (
   select exercise_id, count(*) as answers, count(*) filter (where outcome = 'right') as right_answers

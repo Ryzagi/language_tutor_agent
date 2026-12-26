@@ -11,7 +11,14 @@ from aiogram.filters.callback_data import CallbackData
 
 class Ans(CallbackData, prefix="a"):
     s: int  # the serial of the question
-    o: int  # the option index, 9 for "I don't know"
+    o: int  # the option index, 9 for "I don't know", 8 for the sentence he built
+
+
+class Tile(CallbackData, prefix="w"):
+    """A word button of a sentence he builds. The finished sentence is handed in by an ``Ans``."""
+
+    s: int  # the serial of the question
+    i: int  # the tile, from 0; -1 takes back the last one he tapped
 
 
 class Next(CallbackData, prefix="n"):
