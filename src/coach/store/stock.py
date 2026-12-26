@@ -17,6 +17,7 @@ from coach.content.model import INTERESTS, Exercise
 from coach.content.topics import topic_key
 from coach.engine import codec
 from coach.engine.notebook import ExerciseRequest, Outcome, Purpose
+from coach.engine.rules import RULES
 from coach.store.content import get_exercise
 from coach.store.db import Pool
 from coach.store.learners import Learner, LearnerTx
@@ -25,12 +26,13 @@ from coach.store.topics import CUSTOM
 _GENERAL = "general"
 _TURN_TAKING = frozenset({Purpose.MAIN, Purpose.EXTRA, Purpose.ONE_MORE})  # the purposes that move his interest turn
 
-# The order is the soft preferences (contrast kept longest, prefer_tag given up first), then the interest rung (his
-# interest for this turn, then general, then any other built-in one), then the lowest id. Only built-in interests are
+# The order is the soft preferences (contrast kept longest, prefer_tag given up first), then the interest rung, then the
+# lowest id. When an exercise of his interests is due (``_due``) the rung is his interest for this turn, another of his,
+# general, any other built-in one; when it is not, general comes before his. Only built-in interests are
 # taken, and on his own topic's turn his topic's key too (own), which is then the turn's interest. No lock on exercise
 # rows: learner_tx holds his row, which serialises his reservations, and other learners may share an exercise.
 _PICK = """
-select e.id
+select e.id, e.interest
 from coach.exercise e
 where e.status = 'live'
   and e.lang = %(lang)s
@@ -43,9 +45,23 @@ where e.status = 'live'
 order by
   e.contrast <> %(contrast)s,
   case when %(prefer_tag)s::text is not null and %(prefer_tag)s::text = any(e.tags) then 0 else 1 end,
-  case when e.interest = %(turn)s then 0 when e.interest = 'general' then 1 else 2 end,
+  case when e.interest = 'general' and %(turn)s::text <> 'general' then case when %(due)s then 2 else 0 end
+    when e.interest = %(turn)s then 1 when e.interest = any(%(his)s::text[]) then case when %(due)s then 1.5 else 2 end
+    else 3 end,
   e.id
 limit 1
+"""
+# In one theme: how many live exercises of his interests he was not sent, how many he was, and how many of any interest.
+_SHARE = """
+select (
+    select count(*) from coach.exercise e
+    where e.status = 'live' and e.lang = %(lang)s and e.theme_id = %(theme)s and e.interest = any(%(his)s::text[])
+      and not exists (select 1 from coach.sent s where s.learner_id = %(learner)s and s.exercise_id = e.id)
+  ) as left_of_his,
+  count(*) filter (where e.interest = any(%(his)s::text[])) as sent_of_his,
+  count(*) as sent
+from coach.sent s join coach.exercise e on e.id = s.exercise_id
+where s.learner_id = %(learner)s and e.lang = %(lang)s and e.theme_id = %(theme)s
 """
 _INSERT = (
     "insert into coach.sent (learner_id, serial, exercise_id, learner_day, purpose, request, sent_at)"
@@ -91,7 +107,8 @@ class SentExercise:
 
 async def reserve(tx: LearnerTx, req: ExerciseRequest) -> SentExercise | None:
     """Pick one live exercise for ``req`` that he was never sent and never reported, and write its row under
-    ``req.serial``; None when nothing fits. A main, extra or one-more reservation moves his interest turn on. On his own
+    ``req.serial``; None when nothing fits. A main, extra or one-more reservation moves his interest turn on, unless the
+    exercise is of none of his; with an own topic it always does, so that the topic never waits. On his own
     topic's turn his topic's exercises come first; on any other turn they are never taken."""
     nb = tx.nb
     assert nb is not None, "a learner is sent exercises only once he has a notebook"
@@ -100,6 +117,7 @@ async def reserve(tx: LearnerTx, req: ExerciseRequest) -> SentExercise | None:
     else:
         themes = [req.theme_id]
     turn, own = _turn(tx.learner)
+    due = own is not None or req.purpose is Purpose.FOCUS or await _due(tx, req.theme_id)
     params = {
         "lang": tx.learner.lang,
         "themes": themes,
@@ -111,6 +129,8 @@ async def reserve(tx: LearnerTx, req: ExerciseRequest) -> SentExercise | None:
         "contrast": req.contrast,
         "prefer_tag": req.prefer_tag,
         "turn": turn,
+        "his": [interest for interest in tx.learner.interests if interest in INTERESTS],
+        "due": due,
     }
     row = await (await tx.conn.execute(_PICK, params)).fetchone()
     if row is None:
@@ -127,7 +147,8 @@ async def reserve(tx: LearnerTx, req: ExerciseRequest) -> SentExercise | None:
             tx.now,
         ),
     )
-    if req.purpose in _TURN_TAKING:
+    his_own = row["interest"] in tx.learner.interests or CUSTOM in tx.learner.interests
+    if req.purpose in _TURN_TAKING and his_own:
         tx.update(interest_cursor=tx.learner.interest_cursor + 1)
     return await get_sent(tx, req.serial)
 
@@ -205,6 +226,17 @@ async def set_message_id(pool: Pool, learner_id: int, serial: int, message_id: i
     replaces an older one."""
     async with pool.connection() as conn:
         await conn.execute(_MESSAGE_ID, (message_id, learner_id, serial))
+
+
+async def _due(tx: LearnerTx, theme_id: str) -> bool:
+    """Whether the theme's next exercise should be one of his interests: they are spread evenly over the answers that
+    pass a theme, so a few of them do not all come first, and with as many as that every exercise is one."""
+    his = [interest for interest in tx.learner.interests if interest in INTERESTS]
+    params = {"his": his, "learner": tx.learner.id, "lang": tx.learner.lang, "theme": theme_id}
+    row = await (await tx.conn.execute(_SHARE, params)).fetchone()
+    assert row is not None, "an aggregate always gives one row"
+    in_all = row["left_of_his"] + row["sent_of_his"]
+    return bool(row["sent_of_his"] * RULES.pass_at <= row["sent"] * in_all)
 
 
 def _turn(learner: Learner) -> tuple[str, str | None]:

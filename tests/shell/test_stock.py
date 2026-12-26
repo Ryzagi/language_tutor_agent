@@ -1,4 +1,5 @@
 import asyncio
+from collections import Counter
 from dataclasses import replace
 from typing import Any
 
@@ -6,7 +7,7 @@ import psycopg
 import pytest
 
 from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
-from coach.content.model import INTERESTS, Content
+from coach.content.model import Content
 from coach.content.topics import topic_key
 from coach.engine.levels import Level
 from coach.engine.notebook import ExerciseRequest, Outcome, Purpose, SideKind
@@ -347,57 +348,6 @@ async def test_after_he_changes_his_topic_the_old_topic_s_exercises_stop(pool, c
     assert await in_tx(pool, contents, rest) == [ids[2], None]  # the second Dota 2 exercise is no longer his
 
 
-# The query reserve ran before own topics (2026-12-10), word for word, and its turn: the proof that serving is unchanged
-# for a learner whose own topic has nothing to serve him.
-_PICK_BEFORE = """
-select e.id
-from coach.exercise e
-where e.status = 'live'
-  and e.lang = %(lang)s
-  and e.theme_id = any(%(themes)s::text[])
-  and e.interest = any(%(built_in)s::text[])
-  and (%(family)s::text is null or %(family)s::text = any(e.families))
-  and (%(avoid_kind)s::text is null or e.kind <> %(avoid_kind)s::text)
-  and not exists (select 1 from coach.sent s where s.learner_id = %(learner)s and s.exercise_id = e.id)
-  and not exists (select 1 from coach.report r where r.learner_id = %(learner)s and r.exercise_id = e.id)
-order by
-  e.contrast <> %(contrast)s,
-  case when %(prefer_tag)s::text is not null and %(prefer_tag)s::text = any(e.tags) then 0 else 1 end,
-  case when e.interest = %(turn)s then 0 when e.interest = 'general' then 1 else 2 end,
-  e.id
-limit 1
-"""
-
-
-def turn_before(interests: tuple[str, ...], cursor: int) -> str:
-    if not interests:
-        return "general"
-    interest = interests[cursor % len(interests)]
-    return interest if interest in INTERESTS else "general"
-
-
-async def picked_before(tx, request: ExerciseRequest) -> int | None:
-    """The exercise the query before own topics picks for ``request`` in his present state."""
-    nb, learner = tx.nb, tx.learner
-    if request.purpose is Purpose.FOCUS:
-        themes = [t.id for t in tx.content.tmap.themes.values() if t.level <= nb.level]
-    else:
-        themes = [request.theme_id]
-    params = {
-        "lang": learner.lang,
-        "themes": themes,
-        "built_in": list(INTERESTS),
-        "family": request.family,
-        "avoid_kind": request.avoid_kind,
-        "learner": learner.id,
-        "contrast": request.contrast,
-        "prefer_tag": request.prefer_tag,
-        "turn": turn_before(learner.interests, learner.interest_cursor),
-    }
-    row = await (await tx.conn.execute(_PICK_BEFORE, params)).fetchone()
-    return None if row is None else row["id"]
-
-
 SWEEP = [  # the stock of one theme: every built-in rung, an unknown interest, Dota 2's exercises, the preferences
     {"interest": "general"},
     {"interest": DOTA_KEY},
@@ -457,46 +407,69 @@ async def staged_sweep(pool, content: Content) -> list[int]:
         (["lol", "knitting"], None, 1),  # an interest the coach does not know: general, as before
     ],
 )
-async def test_serving_is_unchanged_for_a_learner_whose_own_topic_has_nothing_to_serve(
+async def test_a_topic_s_exercises_change_nothing_for_a_learner_who_does_not_have_it(
     pool, content, contents, interests, custom, cursor
 ):
-    """For the same state, reserve picks the exercise the query before own topics picked, request after request, for a
-    learner without a topic or whose topic has no exercise; the stock holds Dota 2's, which he is never served."""
-    await make_learner(pool, content, interests=interests, custom_interest=custom, interest_cursor=cursor)
+    """Request after request, a learner without a topic or whose topic has no exercise is served the same from a stock
+    that holds Dota 2's exercises as from one that does not."""
+    who = {"interests": interests, "custom_interest": custom, "interest_cursor": cursor}
+    await make_learner(pool, content, **who)
+    await make_learner(pool, content, tg_user_id=1002, **who)
     ids = await staged_sweep(pool, content)
+    dota = [ids[i] for i in DOTA_IN_SWEEP]
 
     async def go(tx):
-        compared = []
-        for request in sweep_requests(theme(content)):
-            before = await picked_before(tx, request)
-            sent = await stock.reserve(tx, request)
-            compared.append((before, sent and sent.exercise.id))
-        return compared
+        sent = [await stock.reserve(tx, request) for request in sweep_requests(theme(content))]
+        return [one and one.exercise.id for one in sent]
 
-    compared = await in_tx(pool, contents, go)
-    assert all(before == now for before, now in compared), compared
-    served = {now for _, now in compared if now is not None}
-    assert served.isdisjoint(ids[i] for i in DOTA_IN_SWEEP)
-    assert len(served & set(ids)) >= 6 and any(now is None for _, now in compared)  # the stock, then nothing fits
+    served = await in_tx(pool, contents, go)
+    async with pool.connection() as conn:
+        await conn.execute("update coach.exercise set status = 'hidden' where id = any(%s)", (dota,))
+    assert served == await in_tx(pool, contents, go, user=1002)
+    assert set(served).isdisjoint(dota)
+    assert len(set(served) & set(ids)) >= 6 and None in served  # the stock, then nothing fits
 
 
-async def test_with_his_own_topic_s_exercises_only_its_turns_change(pool, content, contents):
-    """A learner whose topic has exercises: every pick on a built-in turn is the one before own topics; his topic's
-    exercises are served on its turns alone."""
+async def test_his_own_topic_s_exercises_are_served_on_its_turns_alone(pool, content, contents):
     await make_learner(pool, content, interests=["lol", "custom"], custom_interest=DOTA)
     ids = await staged_sweep(pool, content)
 
     async def go(tx):
-        compared = []
+        served = []
         for request in sweep_requests(theme(content)):
             own_turn = tx.learner.interests[tx.learner.interest_cursor % 2] == "custom"
-            before = await picked_before(tx, request)
             sent = await stock.reserve(tx, request)
-            compared.append((own_turn, before, sent and sent.exercise.id))
-        return compared
+            served.append((own_turn, sent and sent.exercise.id))
+        return served
 
-    compared = await in_tx(pool, contents, go)
-    assert all(before == now for own_turn, before, now in compared if not own_turn), compared
+    served = await in_tx(pool, contents, go)
     dota = {ids[i] for i in DOTA_IN_SWEEP}
-    assert dota <= {now for own_turn, _, now in compared if own_turn}
-    assert dota.isdisjoint(now for own_turn, _, now in compared if not own_turn)
+    assert dota <= {now for own_turn, now in served if own_turn}
+    assert dota.isdisjoint(now for own_turn, now in served if not own_turn)
+
+
+async def test_a_few_exercises_of_his_interest_are_spread_over_the_theme(pool, content, contents):
+    await make_learner(pool, content, interests=["lol"])
+    t = theme(content)
+    await stage(pool, t, *[{"interest": "lol"}] * 2, {"interest": "tech"}, *[{}] * 9)
+    served = await in_tx(pool, contents, lambda tx: serve_interests(tx, t, 12))
+    assert [n for n, interest in enumerate(served, 1) if interest == "lol"] == [1, 9]
+    assert served[-1] == "tech"  # an interest he did not pick only once the rest are gone
+
+
+async def test_with_enough_of_his_interests_most_exercises_are_one(pool, content, contents):
+    await make_learner(pool, content, interests=["lol", "overwatch"])
+    t = theme(content)
+    await stage(pool, t, *[{}] * 4, *[{"interest": "lol"}] * 5, *[{"interest": "overwatch"}] * 3)
+    served = await in_tx(pool, contents, lambda tx: serve_interests(tx, t, 12))
+    assert Counter(served[:10]) == {"lol": 3, "overwatch": 3, "general": 4}
+    # 8 exercises over the 15 answers that pass a theme: every other one, or two in a row
+    assert "general general" not in " ".join(served)
+
+
+async def serve_interests(tx, theme_id, count):
+    served = []
+    for serial in range(1, count + 1):
+        sent = await stock.reserve(tx, req(theme_id, serial))
+        served.append(sent.exercise.interest)
+    return served

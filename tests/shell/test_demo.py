@@ -44,6 +44,7 @@ from tests.pipeline.samples import written
 from tests.shell import first_stock
 from tests.shell.conftest import T0, make_learner
 from tests.shell.telegram_html import assert_telegram_html
+from tests.shell.wider import wider_faults
 
 SRC = Path(__file__).resolve().parents[2] / "src"
 FILES = sorted(demo.DATA.glob("*.json"))
@@ -54,8 +55,9 @@ STOCK_NAME = re.compile(
 )  # a stock file: its series ("stock2"), "_", any name, as stock2_a0_a1.json
 STOCK_FILES = [path for path in FILES if STOCK_NAME.fullmatch(path.name)]  # they sort after the starter files
 TRAVEL_FILES = [path for path in FILES if path.name.startswith("travel_")]  # they sort after the stock files
+WIDER_FILES = [path for path in FILES if path.name.startswith("wider")]  # they sort last: more of the interests
 WRITER_FILES = [  # one a writer, named by its levels
-    path for path in FILES if path not in STARTER_FILES + STOCK_FILES + TRAVEL_FILES
+    path for path in FILES if path not in STARTER_FILES + STOCK_FILES + TRAVEL_FILES + WIDER_FILES
 ]
 THEMES, FAMILIES = demo_themes()
 EXERCISES = demo_exercises(THEMES)
@@ -71,6 +73,9 @@ ALL_EXERCISES = demo_exercises(list(ALL_INFO.values()))  # every exercise of the
 BY_THEME: dict[str, list[Exercise]] = defaultdict(list)
 for _exercise in ALL_EXERCISES:
     BY_THEME[_exercise.theme_id].append(_exercise)
+WIDER = Counter(  # how many of a theme's exercises, its last ones, are of the wider files
+    item["theme"] for path in WIDER_FILES for item in json.loads(path.read_text(encoding="utf-8"))["exercises"]
+)
 WITH_EXERCISES = [theme_id for theme_id in PACK if BY_THEME.get(theme_id)]  # the themes the files hold, in map order
 
 # The writers' checker: the shape of a file, and the limits of a theme's set.
@@ -435,7 +440,7 @@ def free_faults(theme_id: str, exercises: Sequence[Exercise], first: int) -> lis
 def test_the_files_have_the_writers_shape():
     assert len(WRITER_FILES) == 7  # one per writer
     assert (
-        FILES == WRITER_FILES + STARTER_FILES + STOCK_FILES + TRAVEL_FILES
+        FILES == WRITER_FILES + STARTER_FILES + STOCK_FILES + TRAVEL_FILES + WIDER_FILES
     )  # in this order, so no file renumbers an earlier one
     themes_of = []
     for path in FILES:
@@ -571,13 +576,13 @@ def test_the_first_stock_of_each_new_theme_keeps_the_rules_of_its_series():
             if faults_found:
                 found[theme_id, first] = faults_found
         in_stock = sum(len(SERIES[series][theme_id]) for series in holding)
-        others = sum(e.interest == "travel" for e in BY_THEME.get(theme_id, []))  # the travel files', after the stock
+        others = (TRAVEL_PER_THEME if theme_id in BY_THEME else 0) + WIDER[theme_id]  # after the stock
         assert len(BY_THEME.get(theme_id, [])) == in_stock + others, theme_id
     assert found == {}
 
 
 def test_the_travel_files_hold_two_exercises_of_every_theme():
-    """The travel files, the pack's last family, hold every theme of the course, each in one file, and no placement."""
+    """The travel files hold every theme of the course, each in one file, and no placement."""
     files_of: Counter[str] = Counter()
     for path in TRAVEL_FILES:
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -586,10 +591,36 @@ def test_the_travel_files_hold_two_exercises_of_every_theme():
     assert files_of == dict.fromkeys(PACK, 1)
     found = {}
     for theme_id in PACK:
-        first = len(BY_THEME[theme_id]) - TRAVEL_PER_THEME
-        if broken := travel_faults(theme_id, BY_THEME[theme_id][:first], BY_THEME[theme_id][first:]):
+        end = len(BY_THEME[theme_id]) - WIDER[theme_id]
+        first = end - TRAVEL_PER_THEME
+        if broken := travel_faults(theme_id, BY_THEME[theme_id][:first], BY_THEME[theme_id][first:end]):
             found[theme_id] = broken
     assert found == {}
+
+
+def test_the_wider_files_keep_their_rules():
+    """Each wider file holds exercises only, a theme's together, and keeps ``wider_faults`` on every theme it holds."""
+    taken = {theme_id: len(xs) - WIDER[theme_id] for theme_id, xs in BY_THEME.items()}
+    found = {}
+    for path in WIDER_FILES:
+        assert re.fullmatch(r"wider\d_\w+\.json", path.name), path.name  # one digit: wider10 would sort before wider2
+        data = json.loads(path.read_text(encoding="utf-8"))
+        assert data["placement"] == [], path.name
+        themes = [theme_id for theme_id, _ in groupby(item["theme"] for item in data["exercises"])]
+        assert len(themes) == len(set(themes)), path.name
+        counts = Counter(item["theme"] for item in data["exercises"])
+        for theme_id in themes:
+            first, end = taken[theme_id], taken[theme_id] + counts[theme_id]
+            before, added = BY_THEME[theme_id][:first], BY_THEME[theme_id][first:end]
+            if broken := wider_faults(PACK[theme_id], before, added) + repeats(before, added):
+                found[path.name, theme_id] = broken
+            taken[theme_id] = end
+    assert found == {}
+
+
+@pytest.mark.parametrize("theme_id", [theme_id for theme_id in PACK if WIDER[theme_id]])
+def test_the_wider_exercises_pass_the_free_checks(theme_id):
+    assert free_faults(theme_id, BY_THEME[theme_id], len(BY_THEME[theme_id]) - WIDER[theme_id]) == []
 
 
 # The new themes that have gone live, in the order they went live: the pack's list (course_data/live.json), pinned
@@ -1191,7 +1222,8 @@ def test_the_exercises_are_the_files_in_the_content_model():
     assert {item["theme"] for item in items} <= set(PACK)
     in_stock = sum(len(xs) for themes in SERIES.values() for xs in themes.values())
     travel = TRAVEL_PER_THEME * len(PACK)
-    assert len(items) == len(ALL_EXERCISES) == 26 * FIRST_STOCK + in_stock + travel == 624 + in_stock + 474
+    assert len(items) == len(ALL_EXERCISES) == 26 * FIRST_STOCK + in_stock + travel + WIDER.total()
+    assert travel == 474
     assert EXERCISES == [e for e in ALL_EXERCISES if e.theme_id in INFO]
     made = {(e.theme_id, e.sentence): e for e in ALL_EXERCISES}
     for item in items:
@@ -1211,7 +1243,8 @@ def test_the_exercises_are_the_files_in_the_content_model():
         assert [e.sentence for e in xs] == [item["sentence"] for item in items if item["theme"] == theme_id]
         assert [e.key for e in xs] == [f"demo-{theme_id}-{n:02d}" for n in range(1, len(xs) + 1)]
         stock = [e for themes in SERIES.values() for e in themes.get(theme_id, [])]
-        assert xs[before_stock(theme_id) : -TRAVEL_PER_THEME] == stock  # the travel files' come last
+        last = TRAVEL_PER_THEME + WIDER[theme_id]  # the travel files' and the wider files' come last
+        assert xs[before_stock(theme_id) : -last] == stock
 
 
 def test_the_placement_questions_take_the_fixtures_item_ids():
