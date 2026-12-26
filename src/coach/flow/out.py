@@ -112,7 +112,15 @@ class Toast:
     text: str = ""  # the answerCallbackQuery text
 
 
-Out = Send | Edit | Toast
+@dataclass(frozen=True)
+class Play:
+    """A recording on its own, with its sentence under it. One that cannot be sent is left out."""
+
+    path: str  # in the storage bucket
+    caption: str  # HTML
+
+
+Out = Send | Edit | Toast | Play
 
 
 def sends_to_json(sends: Sequence[Send]) -> list[dict[str, Any]]:

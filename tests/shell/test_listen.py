@@ -68,6 +68,11 @@ async def question(harness: Any) -> list[Any]:
     return [c for c in harness.calls if isinstance(c, SendMessage | SendVoice)]
 
 
+async def notebook(harness: Any) -> Any:
+    async with harness.pool.connection() as conn:
+        return (await (await conn.execute("select body from coach.notebook")).fetchone())["body"]
+
+
 async def tap_words(harness: Any, text: str) -> None:
     for i in order(text):
         await harness.tap(UID, Tile(s=1, i=i).pack(), message_id=harness.last(UID).message_id)
@@ -232,6 +237,70 @@ async def test_another_right_sentence_counts_though_the_recording_says_it_differ
     said = harness.last(UID).text
     assert texts_ru.EXPLAIN_RIGHT in said
     assert texts_ru.EXPLAIN_HEARD_ALSO.format(built="My laptop is really old") in said
+
+
+async def test_a_mistake_by_ear_costs_him_no_progress_and_he_is_told_so(harness):
+    await question(harness)
+    before = await notebook(harness)
+    await tap_words(harness, "very old laptop")
+    await harness.tap(UID, Ans(s=1, o=BUILT).pack(), message_id=harness.last(UID).message_id)
+    said = harness.last(UID).text
+    assert texts_ru.EXPLAIN_WRONG in said and texts_ru.EXPLAIN_HEARD_MISS in said
+    after = await notebook(harness)
+    assert after["progress"] == before["progress"] and after["today"]["answered"] == before["today"]["answered"] + 1
+    async with harness.pool.connection() as conn:
+        call = "select args ->> 'heard' as heard from coach.engine_call where name = 'record_answer'"
+        found = await (await conn.execute(call)).fetchone()
+    assert found["heard"] == "true"
+
+
+# ---- the recording after the answer
+
+
+async def answered(harness: Any, text: str) -> list[Any]:
+    """He builds ``text`` in his first question, one to read; what the bot sent for his answer."""
+    await recorded(harness.pool, harness.content)
+    await make_learner(harness.pool, harness.content, nb=practised(harness.content))
+    await harness.say(UID, "/today")
+    await tap_words(harness, text)
+    before = len(harness.calls)
+    await harness.tap(UID, Ans(s=1, o=BUILT).pack(), message_id=harness.last(UID).message_id)
+    return [c for c in harness.calls[before:] if isinstance(c, EditMessageText | SendMessage | SendVoice)]
+
+
+@pytest.mark.parametrize("text", [RIGHT, "very old laptop"])
+async def test_the_correct_sentence_is_played_after_his_answer_right_or_wrong(harness, text):
+    card, voice = await answered(harness, text)
+    assert isinstance(card, EditMessageText) and texts_ru.EXPLAIN_HEARD_MISS not in card.text
+    assert isinstance(voice, SendVoice) and voice.voice == f"{AUDIO_URL}/{PATH}" and voice.disable_notification
+    assert (voice.caption, voice.parse_mode) == ("My laptop is very old.", "HTML")
+
+
+async def test_a_question_he_heard_is_not_played_again(harness):
+    await question(harness)
+    await tap_words(harness, RIGHT)
+    before = len(harness.calls)
+    await harness.tap(UID, Ans(s=1, o=BUILT).pack(), message_id=harness.last(UID).message_id)
+    assert not [c for c in harness.calls[before:] if isinstance(c, SendVoice)]
+
+
+async def test_nothing_is_played_on_a_day_he_cannot_listen(harness):
+    await question(harness)
+    await harness.tap(UID, Tile(s=1, i=-2).pack(), message_id=harness.last(UID).message_id)
+    await tap_words(harness, RIGHT)
+    before = len(harness.calls)
+    await harness.tap(UID, Ans(s=1, o=BUILT).pack(), message_id=harness.last(UID).message_id)
+    assert texts_ru.EXPLAIN_RIGHT in harness.last(UID).text
+    assert not [c for c in harness.calls[before:] if isinstance(c, SendVoice)]
+
+
+async def test_a_recording_that_cannot_be_played_after_the_answer_is_left_out(harness):
+    harness.fail("sendVoice", 400, FORBIDDEN)
+    outs = await answered(harness, RIGHT)
+    assert texts_ru.EXPLAIN_RIGHT in outs[0].text and not [c for c in outs if isinstance(c, SendMessage)]
+    async with harness.pool.connection() as conn:
+        found = await (await conn.execute("select answered_at from coach.sent where serial = 1")).fetchone()
+    assert found["answered_at"] is not None
 
 
 # ---- the parts

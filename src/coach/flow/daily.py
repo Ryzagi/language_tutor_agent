@@ -32,7 +32,7 @@ from coach.engine.requests import KIND_FOR
 from coach.engine.rules import RULES
 from coach.engine.session import can_one_more, extras_later, extras_now, next_request, record_answer, skip_open
 from coach.flow import away, days, friends
-from coach.flow.out import Button, Edit, Out, Screen, Send, Toast, Voice
+from coach.flow.out import Button, Edit, Out, Play, Screen, Send, Toast, Voice
 from coach.render import cards, markup, texts
 from coach.render.callbacks import Misc, More
 from coach.render.exercise import build_screen, expired_screen, explanation_screen, question_screen, rule_card_screen
@@ -246,8 +246,8 @@ async def answer(
     tx: LearnerTx, now: datetime, serial: int, option: int, message_id: int, *, ask: bool = False
 ) -> list[Out]:
     """His tap on ``option`` (9 for "I don't know", 8 to hand in the sentence he built) of the question with this
-    serial, in the message ``message_id``: the explanation edited into that message, then the messages the answer's
-    effects bring and the day's end. A tap before he is done with onboarding, on no question of his, on no option of
+    serial, in the message ``message_id``: the explanation edited into that message, then the recording of the correct sentence,
+    when there is one that he has not heard in the question, then the messages the answer's effects bring and the day's end. A tap before he is done with onboarding, on no question of his, on no option of
     it, or on an older copy of it is an old button; a question answered before gets its explanation again and counts
     once; one neither open today nor kept from yesterday has expired; one of a language he has left since is not
     answered here. ``ask``: the explanation carries the button that asks the coach a question."""
@@ -293,7 +293,7 @@ async def answer(
         outcome, tag = Outcome.RIGHT, None
     else:
         outcome, tag = Outcome.WRONG, ex.options[chosen].tag
-    given = Answer(ex.theme_id, KIND_FOR[sent.purpose], outcome, tag, ex.kind.value, late, serial)
+    given = Answer(ex.theme_id, KIND_FOR[sent.purpose], outcome, tag, ex.kind.value, late, serial, sent.heard)
     first = sent.purpose is Purpose.MAIN and progress_of(nb, ex.theme_id).main_answers == 0  # before record_answer
     new, effects = record_answer(nb, tx.content.tmap, given)
     if new is nb:
@@ -308,6 +308,7 @@ async def answer(
         exercise_kind=given.exercise_kind,
         late=late,
         serial=serial,
+        **({"heard": True} if sent.heard else {}),
     )
     counter_before: int | None = None
     counter_after: int | None = None
@@ -345,6 +346,8 @@ async def answer(
     else:
         line = _counter_line(new, ex.theme_id, counter_before, counter_after, t)
     outs = [Edit(message_id, _explanation(tx, sent, chosen, built, serial, line, ask=ask))]
+    if ex.audio is not None and not sent.heard and await stock.can_listen(tx, nb.day):
+        outs.append(Play(ex.audio, html.escape(ex.full_sentence)))
     outs += await present_effects(tx, effects, cause=cause)
     after = _nb(tx)
     passed_by_test_out = any(isinstance(effect, ThemePassed) and effect.by_test_out for effect in effects)

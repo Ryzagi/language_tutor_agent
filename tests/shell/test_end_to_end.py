@@ -57,6 +57,7 @@ REPLAY: dict[str, Any] = {  # each logged call, replayed from its name and argum
             exercise_kind=a["exercise_kind"],
             late=a["late"],
             serial=a["serial"],
+            heard=a.get("heard", False),
         ),
     )[0],
 }

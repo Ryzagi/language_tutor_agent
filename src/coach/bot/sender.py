@@ -10,7 +10,8 @@ left, so a reply always finds one.
 
 A message with a recording (``Send.voice``) is sent after it. Telegram fetches a recording from the storage bucket
 (``audio_url``) once and gives it a file id, which every later message sends (``store.recordings``). A learner may take
-no voice messages, and a recording may be missing: the message then shows what the question asks in Russian.
+no voice messages, and a recording may be missing: the message then shows what the question asks in Russian. A recording
+on its own (``Play``) is left out then.
 
 The check-and-take has no ``await`` inside, so concurrent deliveries share the
 buckets safely."""
@@ -33,7 +34,7 @@ from aiogram.exceptions import (
 )
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message, ReplyParameters
 
-from coach.flow.out import Button, Edit, Out, Screen, Send, Toast, Voice
+from coach.flow.out import Button, Edit, Out, Play, Screen, Send, Toast, Voice
 from coach.store import learners, recordings, stock
 from coach.store.db import Pool
 
@@ -63,6 +64,7 @@ class _Speech:
     """A voice message: Telegram's file id of a recording, or the address Telegram fetches it from."""
 
     source: str
+    caption: str | None = None
 
 
 class Sender:
@@ -130,6 +132,9 @@ class Sender:
                 log.info("tap %s not answered: %s", callback_query_id, e.message)
         for out in _messages(outs, tapped=callback_query_id is not None):
             try:
+                if isinstance(out, Play):
+                    await self._recording(bot, chat_id, out.path, background, caption=out.caption)
+                    continue
                 if isinstance(out, Send) and out.voice is not None:
                     out = await self._speak(bot, chat_id, learner_id, out, out.voice, background)
                 message = await self._message(bot, chat_id, out, background)
@@ -167,29 +172,38 @@ class Sender:
         """Send the recording of ``out``, and give back the message to send after it: ``out`` itself, or, when no
         recording went out, the one that asks in Russian, and then his question is no longer one to hear. Whatever
         goes wrong with the recording, the question itself is sent."""
-        address = None if self._audio_url is None else f"{self._audio_url}/{voice.path}"
-        for source in (await recordings.file_id(self._pool, voice.path), address):
+        if await self._recording(bot, chat_id, voice.path, background):
+            return out
+        if learner_id and out.sent_serial is not None:
+            await stock.unheard(self._pool, learner_id, out.sent_serial)
+        return replace(out, screen=voice.unheard, voice=None)
+
+    async def _recording(
+        self, bot: Bot, chat_id: int, path: str, background: bool, *, caption: str | None = None
+    ) -> bool:
+        """Send the recording at ``path`` as a voice message: Telegram's copy, else from its address. False when it did
+        not go out; only a learner who has blocked the bot is an error."""
+        address = None if self._audio_url is None else f"{self._audio_url}/{path}"
+        for source in (await recordings.file_id(self._pool, path), address):
             if source is None:
                 continue
             try:
-                message = await self._message(bot, chat_id, _Speech(source), background)
+                message = await self._message(bot, chat_id, _Speech(source, caption), background)
             except TelegramForbiddenError:
                 raise
             except TelegramAPIError as e:  # no network, no answer in time, a second 429, a fault of Telegram's
-                log.warning("the recording %s failed in chat %s: %s", voice.path, chat_id, e.message)
+                log.warning("the recording %s failed in chat %s: %s", path, chat_id, e.message)
                 break
             if isinstance(message, Message):
                 if source == address and message.voice is not None:
                     try:
-                        await recordings.keep(self._pool, voice.path, message.voice.file_id)
+                        await recordings.keep(self._pool, path, message.voice.file_id)
                     except psycopg.Error:
-                        log.warning("the file id of the recording %s was not stored", voice.path, exc_info=True)
-                return out
+                        log.warning("the file id of the recording %s was not stored", path, exc_info=True)
+                return True
         why = "refused" if address is not None else "refused, or COACH_AUDIO_URL is not set"
-        log.warning("the recording %s was not sent to chat %s: %s", voice.path, chat_id, why)
-        if learner_id and out.sent_serial is not None:
-            await stock.unheard(self._pool, learner_id, out.sent_serial)
-        return replace(out, screen=voice.unheard, voice=None)
+        log.warning("the recording %s was not sent to chat %s: %s", path, chat_id, why)
+        return False
 
     async def _message(
         self, bot: Bot, chat_id: int, out: Send | Edit | _Speech, background: bool, *, board: bool = False
@@ -254,7 +268,7 @@ class Sender:
             await conn.execute(_BLOCK, {"at": self._clock(), "learner": learner_id})
 
 
-def _messages(outs: Sequence[Out], *, tapped: bool) -> Iterator[Send | Edit]:
+def _messages(outs: Sequence[Out], *, tapped: bool) -> Iterator[Send | Edit | Play]:
     """The messages of ``outs`` in order: a toast becomes a plain message only when there is no tap to answer."""
     for out in outs:
         if not isinstance(out, Toast):
@@ -267,7 +281,14 @@ async def _call(bot: Bot, chat_id: int, out: Send | Edit | _Speech, seconds: int
     """One message: a silent send goes without sound, and so does a recording, whose question follows at once; any other
     as Telegram's default has it. An edit is waited for ``seconds``, as long as any other call when None."""
     if isinstance(out, _Speech):
-        return await bot.send_voice(chat_id, out.source, disable_notification=True, request_timeout=VOICE_SECONDS)
+        return await bot.send_voice(
+            chat_id,
+            out.source,
+            caption=out.caption,
+            parse_mode="HTML",
+            disable_notification=True,
+            request_timeout=VOICE_SECONDS,
+        )
     keyboard = _keyboard(out.screen)
     if isinstance(out, Send):
         silent = True if out.silent else None

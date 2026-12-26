@@ -54,7 +54,8 @@ def record_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules = R
     day number, opens no extras and leaves today's set alone. An answer that names a serial must name that request's, so
     a redelivered or stale tap cannot answer a later question. Any other answer changes nothing: ``nb`` comes back as it
     is. An answer that pauses its theme as stuck earns no extras on it (founder default): the day's extras stay as they
-    were before the answer, so the day's next miss earns them. After the answer has done its work on the theme, in this
+    were before the answer, so the day's next miss earns them. A miss on a question he heard (``answer.heard``) is practice
+    only: it may be a word he misheard and says nothing of the theme, which stays as it was, a review still due. After the answer has done its work on the theme, in this
     order: a side slot answered today is remembered, the mistake tag of a wrong option is noted, a finished level moves
     him up unless the answer has already moved him (one level move per answer), changed level evidence may bring an
     offer, the answer that finishes today's planned set completes the day, a test-out or level-up check still under way
@@ -90,6 +91,8 @@ def _learn(
 ) -> tuple[Notebook, list[Effect]]:
     """``nb`` after what ``answer`` to ``req`` does to its theme and to today, with the effects to report. A focus
     exercise changes no theme; no request takes a placement answer."""
+    if answer.heard and answer.outcome is not Outcome.RIGHT:
+        return _misheard(nb, answer, req), []
     if answer.kind in (AnswerKind.MAIN, AnswerKind.ONE_MORE):
         return _main_answer(nb, tmap, answer, rules)
     if answer.kind is AnswerKind.EXTRA:
@@ -105,6 +108,15 @@ def _learn(
     if answer.kind is AnswerKind.LEVEL_UP_CHECK:
         return _level_up_check_answer(nb, tmap, answer, rules)
     return nb, []
+
+
+def _misheard(nb: Notebook, answer: Answer, req: ExerciseRequest) -> Notebook:
+    """``nb`` after a miss on a question he heard: no theme changes, and an extra or a one-more question is used up."""
+    if answer.kind is AnswerKind.EXTRA:
+        return replace(nb, today=take_extra(nb.today))
+    if answer.kind is AnswerKind.ONE_MORE or (answer.kind is AnswerKind.REVIEW and not req.planned):
+        return replace(nb, today=replace(nb.today, one_more_used=nb.today.one_more_used + 1))
+    return nb
 
 
 def _main_answer(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules) -> tuple[Notebook, list[Effect]]:
@@ -301,9 +313,9 @@ def _note_mistake(nb: Notebook, tmap: ThemeMap, answer: Answer, rules: Rules) ->
     """``nb`` after a wrong option's mistake tag, with what it brings to report. The hit is noted in the exercise's
     theme; a tag owned by another theme may trigger that theme, and a theme it reopens may become active at once; a
     family hit often enough is noticed; and a family hit often enough across themes starts a focus thread. A right
-    answer and "I don't know" record no tag."""
+    answer, "I don't know" and a miss on a question he heard record no tag."""
     tag = answer.chosen_tag
-    if tag is None or answer.outcome is not Outcome.WRONG:
+    if tag is None or answer.outcome is not Outcome.WRONG or answer.heard:
         return nb, []
     nb = note_hit(nb, tmap, tag, answer.theme_id, rules)
     effects: list[Effect] = []

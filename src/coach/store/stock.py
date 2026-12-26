@@ -339,12 +339,22 @@ async def unheard(pool: Pool, learner_id: int, serial: int) -> None:
         await conn.execute(_UNHEARD, (learner_id, serial))
 
 
+async def can_listen(tx: LearnerTx, learner_day: int) -> bool:
+    """Whether he may be sent recordings on this learner-day: until he says that he cannot listen."""
+    return (await _hearing(tx, learner_day))[1]
+
+
 async def _hears(tx: LearnerTx, learner_day: int) -> bool:
     """Whether the sentence he is to build now is one to hear: every second one is, the first is one to read, and none
     is on a day he could not listen."""
+    return all(await _hearing(tx, learner_day))
+
+
+async def _hearing(tx: LearnerTx, learner_day: int) -> tuple[bool, bool]:
+    """Whether the last sentence he was to build was one to read, and whether he can listen on this day."""
     row = await (await tx.conn.execute(_HEARING, {"learner": tx.learner.id, "day": learner_day})).fetchone()
     assert row is not None, "a select without a table always gives one row"
-    return bool(row["read_last"]) and not row["cannot"]
+    return bool(row["read_last"]), not row["cannot"]
 
 
 def _builds(nb: Notebook, req: ExerciseRequest) -> bool:

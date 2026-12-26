@@ -169,6 +169,7 @@ class Answer:
     exercise_kind: str | None = None
     late: bool = False  # the tapped question was served on an earlier day (the shell knows which)
     serial: int | None = None  # the serial of the question he tapped; None checks nothing
+    heard: bool = False  # he built the sentence from its recording: a miss may be of his ear alone
 
 
 @dataclass(frozen=True)

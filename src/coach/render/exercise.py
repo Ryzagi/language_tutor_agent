@@ -237,7 +237,8 @@ def explanation_screen(
     picking an option. A wrong one that is an option's is explained as that option; any other wrong one is shown behind
     the cross with the advice to compare the two, and one that is right too is named under the correct sentence.
     ``in_words``: the question was one to build, whether he built it or said that he does not know. ``heard``: he built it from its
-    recording, so its translation comes with the correct sentence. From B1 the exercise's English term follows a Russian
+    recording, so its translation comes with the correct sentence, and a miss with the note that it costs him
+    nothing. From B1 the exercise's English term follows a Russian
     ``theme_title`` (``title_lang`` "ru") in brackets; an English title is the term already, so it stands alone.
     ``ask`` adds the button that asks the coach a question, while that is switched on. ``more``: his day's set is done
     and a question outside it can be had, so the first button is One more in place of Next and practising on takes one
@@ -275,6 +276,8 @@ def explanation_screen(
         parts.append(f"{wrong}\n{t.EXPLAIN_BUILT_OTHER}")
     if mine is not None and not mine.right:
         parts.append(_crossed(mine, t.EXPLAIN_YOUR_CHOICE.format(why=_why(mine, explain_lang)), t))
+    if heard and not (mine is not None and mine.right):
+        parts.append(t.EXPLAIN_HEARD_MISS)
     others = [o for i, o in enumerate(ex.options) if not o.right and i != chosen]
     if others:
         parts.append(_others(others, explain_lang, t, built=in_words))

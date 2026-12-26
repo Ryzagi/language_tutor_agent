@@ -107,6 +107,41 @@ def test_a_second_tap_changes_nothing():
     assert twice is once and effects == []
 
 
+@pytest.mark.parametrize("outcome", [W, DK])
+@pytest.mark.parametrize("kind", [AnswerKind.MAIN, AnswerKind.EXTRA, AnswerKind.ONE_MORE])
+def test_a_miss_on_a_question_he_heard_leaves_the_theme_as_it_was(kind, outcome):
+    nb = opened(active(learner(), counter=6), asked(kind), extras_theme=PP, extras_left=2)
+    tag = "ps-for-pp" if outcome is W else None
+    new, effects = record_answer(nb, M, Answer(PP, kind, outcome, tag, heard=True))
+    assert new.progress == nb.progress and new.counters == nb.counters and new.tag_hits == nb.tag_hits
+    assert effects == [] and new.today.open is None
+    assert new.today.answered == nb.today.answered + (kind is AnswerKind.MAIN)
+    assert new.today.extras_left == 2 - (kind is AnswerKind.EXTRA)
+    assert new.today.one_more_used == nb.today.one_more_used + (kind is AnswerKind.ONE_MORE)
+
+
+def test_a_right_answer_to_a_question_he_heard_counts_as_any_other():
+    nb = opened(active(learner(), counter=6), ExerciseRequest(PP, Purpose.MAIN))
+    assert record_answer(nb, M, Answer(PP, AnswerKind.MAIN, R, heard=True)) == record_answer(
+        nb, M, Answer(PP, AnswerKind.MAIN, R)
+    )
+
+
+@pytest.mark.parametrize("planned", [True, False])
+def test_a_review_he_misheard_is_still_due(planned):
+    nb = set_theme(learner(), PP, state=ThemeState.PASSED_REPEATING, review_due=DAY)
+    nb = opened(nb, ExerciseRequest(PP, Purpose.REVIEW, planned=planned))
+    new, effects = record_answer(nb, M, Answer(PP, AnswerKind.REVIEW, W, heard=True))
+    assert progress_of(new, PP) == progress_of(nb, PP) and effects == []
+    assert (new.today.answered, new.today.one_more_used) == ((1, 0) if planned else (0, 1))
+
+
+def test_the_last_question_of_the_day_misheard_completes_the_day():
+    nb = opened(active(learner()), ExerciseRequest(PP, Purpose.MAIN), answered=2)
+    new, effects = record_answer(nb, M, Answer(PP, AnswerKind.MAIN, W, heard=True))
+    assert effects == [DayComplete(DAY)] and new.today.answered == 3
+
+
 def test_a_late_main_answer_counts_for_the_theme_but_not_for_today():
     # spec §11: later answers still count for learning
     nb = active(
