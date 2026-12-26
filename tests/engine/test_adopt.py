@@ -185,16 +185,62 @@ def test_a_theme_the_map_does_not_hold_stays_in_the_short_form():
     assert thin(nb, build_map([], {})) == nb  # a language without a course: his notebook waits as it is
 
 
-@pytest.mark.parametrize("tmap", [M, GROWN, without(UT)], ids=["same", "grown", "shrunk"])
-def test_the_short_form_is_the_whole_notebook_on_every_day_and_on_a_changed_map(tmap):
-    nb = new_notebook(Level.B1, M)
+CHECK = ExerciseRequest(GONE, Purpose.SPOT_CHECK, side_kind=SideKind.SPOT_CHECK)
+
+
+@pytest.mark.parametrize(
+    "nb",
+    [
+        today(learner(), served_side=1, open=CHECK),
+        today(learner(), late=CHECK),
+        today(learner(), extras_theme=GONE, extras_left=2),
+        learner(first_theme=GONE, first_theme_ends_on=21),
+        learner(urgent_checks=("a1-be", GONE)),
+        learner(tag_hits=(OWNED,)),
+        learner(tag_hits=(INSIDE,)),
+        learner(tag_triggered_on={GONE: 15}),
+        learner(test_out=TestOut(GONE, right=1)),
+    ],
+    ids=[
+        "open",
+        "late",
+        "extras",
+        "first-theme",
+        "urgent-check",
+        "hit-owner",
+        "hit-inside",
+        "triggered-on",
+        "test-out",
+    ],
+)
+def test_a_theme_named_anywhere_stays_so_that_the_map_may_lose_it(nb):
+    assert progress_of(nb, GONE) == ThemeProgress(GONE, ThemeState.ASSUMED_KNOWN)  # nothing else is known of it
+    assert GONE in thin(nb, M).progress
+    assert adopt_map(thin(nb, M), without(GONE)) == adopt_map(nb, without(GONE)) != nb
+
+
+NEEDED = {prerequisite for theme in M.themes.values() for prerequisite in theme.prerequisites}
+CHANGED = [M, GROWN, *(without(theme_id) for theme_id in M.themes if theme_id not in NEEDED)]
+
+
+@pytest.mark.parametrize("level", [Level.A1, Level.B1])
+def test_the_short_form_is_the_whole_notebook_on_every_day_and_on_any_changed_map(level):
+    """Forty days with mistakes, at every step: put back it is the same, and so is what a load of another map makes of
+    it, whichever theme that map lost."""
+    nb = new_notebook(level, M)
     for n in range(40):
         nb, _ = begin_day(nb, M)
         for k in range(10):
             nb, req = next_request(nb, M)
-            assert full(thin(nb, M), M) == nb
-            assert adopt_map(thin(nb, M), tmap) == adopt_map(nb, tmap)
+            short = thin(nb, M)
+            assert full(short, M) == nb
+            for tmap in CHANGED:
+                assert adopt_map(short, tmap) == adopt_map(nb, tmap)
             if req is None:
                 break
-            outcome = Outcome.WRONG if (n + k) % 4 == 0 else Outcome.RIGHT
-            nb, _ = record_answer(nb, M, Answer(req.theme_id, KIND_FOR[req.purpose], outcome))
+            tags = sorted(M.families) if (n + k) % 4 == 0 else []
+            outcome = Outcome.WRONG if tags else Outcome.RIGHT
+            tag = tags[(n * 7 + k) % len(tags)] if tags else None
+            # A focus question is on a family; the shell answers with the theme of the exercise it picked.
+            theme_id = req.theme_id or M.owner(next(t for t, family in M.families.items() if family == req.family))
+            nb, _ = record_answer(nb, M, Answer(theme_id, KIND_FOR[req.purpose], outcome, chosen_tag=tag))

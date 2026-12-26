@@ -60,9 +60,31 @@ def adopt_map(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> Notebook:
 def thin(nb: Notebook, tmap: ThemeMap) -> Notebook:
     """``nb`` as it is stored: without the themes of ``tmap`` that stand as ``new_notebook`` adds an unmarked one at
     his level. Most of a course is such, and the notebook is read from the database on every tap. ``full`` puts them
-    back; a theme that ``tmap`` does not hold stays."""
-    unmarked = {theme.id for theme in tmap.themes.values() if nb.progress.get(theme.id) == _unmarked(theme, nb.level)}
+    back. A theme that ``tmap`` does not hold stays, and so does one that ``nb`` names elsewhere, in an open question
+    say: should the map lose it, ``adopt_map`` finds what to drop by the themes ``nb`` holds."""
+    named = _named(nb)
+    unmarked = {
+        theme.id
+        for theme in tmap.themes.values()
+        if theme.id not in named and nb.progress.get(theme.id) == _unmarked(theme, nb.level)
+    }
     return replace(nb, progress={theme_id: p for theme_id, p in nb.progress.items() if theme_id not in unmarked})
+
+
+def _named(nb: Notebook) -> set[str | None]:
+    """The themes ``nb`` refers to outside its progress: all that ``adopt_map`` drops with a theme the map lost."""
+    requests = [req for req in (nb.today.open, nb.today.late) if req is not None]
+    hits = [theme_id for hit in nb.tag_hits for theme_id in (hit.owner, hit.in_theme)]
+    test_out = None if nb.test_out is None else nb.test_out.theme_id
+    return {
+        nb.first_theme,
+        nb.today.extras_theme,
+        test_out,
+        *(req.theme_id for req in requests),
+        *nb.urgent_checks,
+        *hits,
+        *nb.tag_triggered_on,
+    }
 
 
 def full(nb: Notebook, tmap: ThemeMap) -> Notebook:

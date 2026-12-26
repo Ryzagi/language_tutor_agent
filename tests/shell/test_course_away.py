@@ -6,11 +6,11 @@ from datetime import timedelta
 
 import pytest
 
-from coach.content.fixture import fixture_placement, fixture_themes
+from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
 from coach.engine.adopt import full, thin
 from coach.engine.codec import notebook_from_json
 from coach.engine.levels import Level
-from coach.engine.notebook import ThemeState, progress_of, with_progress
+from coach.engine.notebook import ExerciseRequest, Purpose, SideKind, ThemeState, progress_of, with_progress
 from coach.engine.session import begin_day, new_notebook, set_level
 from coach.render import texts_en, texts_ru
 from coach.render.callbacks import Easy, Hard, Later, Menu, Misc, More, Next, Prof
@@ -247,6 +247,36 @@ async def test_a_notebook_that_lacks_a_theme_of_its_map_is_given_it(pool, conten
     async with learner_tx(pool, contents, UID, T0) as tx:
         assert tx.nb == nb and not tx._calls
     assert full((await stored(pool))[0], content.tmap) == nb
+
+
+async def test_an_open_question_on_an_untouched_theme_the_map_loses_gives_way_to_the_next(harness, content):
+    """All that is known of the theme is that a question on it is open, so his stored notebook must name it: a load
+    that retires it closes the question, and his day goes on."""
+    nb = begin_day(new_notebook(Level.B1, content.tmap), content.tmap)[0]
+    gone = next(theme_id for theme_id, p in nb.progress.items() if p.state is ThemeState.ASSUMED_KNOWN)
+    check = ExerciseRequest(gone, Purpose.SPOT_CHECK, side_kind=SideKind.SPOT_CHECK, serial=nb.serial + 1)
+    nb = replace(nb, serial=nb.serial + 1, today=replace(nb.today, served_side=1, open=check))
+    await make_learner(harness.pool, content, nb=nb)
+    async with learner_tx(harness.pool, harness.contents, UID, T0) as tx:
+        tx.nb = replace(tx.nb, move_down_offered=True)  # any change stores it in the short form
+    held, _ = await stored(harness.pool)
+    assert gone in held.progress and len(held.progress) < len(nb.progress)
+    await harness.say(UID, "/today")
+    asked = harness.last(UID)
+    themes, families = fixture_themes()
+    kept = [
+        replace(i, theme=replace(i.theme, prerequisites=tuple(p for p in i.theme.prerequisites if p != gone)))
+        for i in themes
+        if i.theme.id != gone
+    ]
+    exercises = [e for e in fixture_exercises(themes, per_theme=12) if e.theme_id != gone]
+    placement = [q for q in fixture_placement(themes) if q.item.theme_id != gone]
+    async with harness.pool.connection() as conn:
+        await replace_content(conn, kept, families, exercises, placement, T0)
+    assert toast(await harness.tap(UID, asked.buttons[0], message_id=asked.message_id)) == texts_ru.TOAST_EXPIRED
+    after = (await stored(harness.pool))[0]
+    assert gone not in after.progress and (after.today.open is None or after.today.open.theme_id != gone)
+    assert after.today.skipped == 1
 
 
 # A test whose questions left the content
