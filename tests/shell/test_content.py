@@ -17,7 +17,9 @@ from coach.store.content import (
     ContentError,
     get_exercise,
     load_content,
+    placement_items,
     placement_pool,
+    placement_questions,
     replace_content,
 )
 from tests.shell.conftest import MIGRATIONS, T0, admin
@@ -137,6 +139,13 @@ async def test_a_load_comes_back_as_it_went_in(pool):
         assert await load_content(conn) == content
         assert await get_exercise(conn, ex_id) == replace(exercises()[0], id=ex_id)
         assert await placement_pool(conn) == placement()
+        items = await placement_items(conn, "en")
+        assert [(i, p.item, p.held_back) for i, p in items.items()] == [
+            (q.item.id, q.item, q.held_back) for q in placement()
+        ]
+        asked = placement()[-1]
+        assert await placement_questions(conn, [asked.item.id, "nobody"]) == {asked.item.id: asked}
+        assert await placement_items(conn, "es") == {}
         with pytest.raises(KeyError):
             await get_exercise(conn, -1)
 

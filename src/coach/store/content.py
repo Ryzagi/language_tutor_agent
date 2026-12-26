@@ -11,8 +11,8 @@ A load manages only the exercises loads stored (origin 'load'). An exercise the 
 its key is refused. One on a theme a load retires stays live, and is not served while the map does not hold the
 theme."""
 
-from collections.abc import Mapping, Sequence
-from dataclasses import replace
+from collections.abc import Collection, Mapping, Sequence
+from dataclasses import dataclass, replace
 from datetime import datetime
 from types import MappingProxyType
 from typing import Any
@@ -112,6 +112,14 @@ async def replace_content(
         return await load_content(conn)
 
 
+@dataclass(frozen=True)
+class PooledItem:
+    """A placement question as the choice of the next one sees it: without its texts."""
+
+    item: PlacementItem
+    held_back: bool
+
+
 async def load_content(conn: Conn) -> Content:
     """The stored content of every language: the map of the live themes and every theme, live or retired."""
     # The versions are read first: should a load commit between these reads, the content is labelled older than it
@@ -174,16 +182,36 @@ async def placement_pool(conn: Conn, lang: str | None = None) -> list[PlacementQ
         " where %(lang)s::text is null or lang = %(lang)s order by id",
         {"lang": lang},
     )
-    return [
-        PlacementQuestion(
-            PlacementItem(row["id"], row["theme_id"], Level(row["level"])),
-            row["body"]["sentence"],
-            tuple(_option(data) for data in row["body"]["options"]),
-            row["held_back"],
-            row["body"].get("reading"),
-        )
-        for row in rows
-    ]
+    return [_question(row) for row in rows]
+
+
+async def placement_items(conn: Conn, lang: str) -> dict[str, PooledItem]:
+    """The placement pool of the language ``lang`` without what its questions say, by item id in the order of the ids:
+    all that choosing a question takes. The texts are some thirty times as long, and only one or two are shown."""
+    rows = await _rows(
+        conn, "select id, theme_id, level, held_back from coach.placement_item where lang = %s order by id", (lang,)
+    )
+    return {row["id"]: PooledItem(_item(row), row["held_back"]) for row in rows}
+
+
+async def placement_questions(conn: Conn, ids: Collection[str]) -> dict[str, PlacementQuestion]:
+    """The placement questions with these item ids, by id; an unknown id is left out."""
+    rows = await _rows(
+        conn,
+        "select id, theme_id, level, held_back, body from coach.placement_item where id = any(%s::text[])",
+        (sorted(ids),),
+    )
+    return {row["id"]: _question(row) for row in rows}
+
+
+def _item(row: Mapping[str, Any]) -> PlacementItem:
+    return PlacementItem(row["id"], row["theme_id"], Level(row["level"]))
+
+
+def _question(row: Mapping[str, Any]) -> PlacementQuestion:
+    body = row["body"]
+    options = tuple(_option(data) for data in body["options"])
+    return PlacementQuestion(_item(row), body["sentence"], options, row["held_back"], body.get("reading"))
 
 
 class ContentCache:
