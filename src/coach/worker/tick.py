@@ -102,6 +102,16 @@ def _reminder_due(row: Mapping[str, Any], now: datetime) -> bool:
     return at is not None and at <= now and not _night(now, row["zone"])
 
 
+def _is_due(due: _Due, row: Mapping[str, Any], now: datetime) -> bool:
+    """``due`` of his row; a row it cannot read (a zone this machine no longer knows) is his fault alone, logged, and
+    he is left for the next tick, so the others of the pass are still served."""
+    try:
+        return due(row, now)
+    except Exception:
+        log.exception("the tick could not tell whether learner %s is due", row["id"])
+        return False
+
+
 async def tick(pool: Pool, contents: ContentCache, now: datetime) -> TickStats:
     """One run of the four passes at ``now``; what each queued or changed, counted once his transaction committed."""
     total: Counter[str] = Counter()
@@ -114,8 +124,8 @@ async def tick(pool: Pool, contents: ContentCache, now: datetime) -> TickStats:
     params = {"now": now, "evening_zones": weekly.evening_zones(now)}
     for select, handle, due in passes:
         async with pool.connection() as conn:
-            ids = [row["id"] for row in await (await conn.execute(select, params)).fetchall() if due(row, now)]
-        for learner_id in ids:
+            rows = await (await conn.execute(select, params)).fetchall()
+        for learner_id in [row["id"] for row in rows if _is_due(due, row, now)]:
             try:
                 async with by_id_tx(pool, contents, learner_id, now) as tx:
                     counted: Counter[str] = Counter() if tx is None else await handle(tx, now)

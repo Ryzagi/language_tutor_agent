@@ -31,6 +31,7 @@ from coach.engine.notebook import (
     TagHit,
     TestOut,
     ThemeProgress,
+    ThemeState,
     progress_of,
     with_progress,
 )
@@ -151,7 +152,8 @@ def test_every_optional_part_survives():
     assert (data["v"], CODEC_VERSION) == (1, 1)
     assert (data["level"], data["progress"]["b1-01"]["state"]) == (3, "active")  # enum values; a Level as its int
     assert data["today"]["unservable"] == ["b1-03", "family:f4"]  # a frozenset as a sorted list
-    assert set(data["progress"]["b1-01"]) == {f.name for f in dataclasses.fields(ThemeProgress)}  # defaults too
+    # defaults too, in every part but the themes
+    assert set(data["counters"]) == {f.name for f in dataclasses.fields(LevelCounters)}
     loaded = notebook_from_json(stored(data))
     same(nb, loaded)
     assert (loaded.today.open.serial, loaded.today.late.serial) == (8, 7)
@@ -207,6 +209,60 @@ def test_a_missing_field_takes_its_default():
     assert (nb.serial, nb.today.open.serial, progress_of(nb, "b1-01").started_on) == (0, 0, None)
     same(nb.today.unservable, frozenset())
     same(nb.counters, LevelCounters())
+
+
+def test_a_stored_theme_leaves_out_the_fields_that_hold_their_default():
+    # a notebook has a theme for every theme of the map and most are untouched: storing every default made it 130 KB,
+    # read from the database on every tap
+    nb = replace(
+        new_notebook(Level.B1, TMAP),
+        progress={
+            "x": ThemeProgress("x", ThemeState.ASSUMED_KNOWN),
+            "y": ThemeProgress("y", ThemeState.ACTIVE, counter=3, answer_days=frozenset({2, 1}), signals=(True, False)),
+            "z": ThemeProgress("z", ThemeState.PASSED_REPEATING, review_step=0, review_due=0, opening_broken=True),
+        },
+    )
+    data = notebook_to_json(nb)
+    assert data["progress"] == {
+        "x": {"theme_id": "x", "state": "assumed_known"},
+        "y": {"theme_id": "y", "state": "active", "counter": 3, "answer_days": [1, 2], "signals": [True, False]},
+        # 0 is not the default None of review_due, and is kept
+        "z": {"theme_id": "z", "state": "passed_repeating", "opening_broken": True, "review_due": 0},
+    }
+    same(notebook_from_json(stored(data)), nb)
+    # the notebook's own fields are all stored, defaults too: SQL reads paused, level and questions_per_day there
+    assert {"paused", "level", "questions_per_day", "pending_questions_per_day", "missed_days"} <= set(data)
+    assert data["today"]["answered"] == 0  # and so are the other parts
+
+
+def test_the_defaults_a_stored_theme_leaves_out_are_these():
+    # a left-out field loads as its default, so these defaults are part of what is stored: changing one would change
+    # every stored notebook. A new field with its own default is fine; add it here.
+    defaults = {f.name: f.default for f in dataclasses.fields(ThemeProgress) if f.default is not dataclasses.MISSING}
+    assert defaults == {
+        "origin": "level",
+        "counter": 0,
+        "answer_days": frozenset(),
+        "main_answers": 0,
+        "opening_right": 0,
+        "opening_broken": False,
+        "answers_since_start": 0,
+        "started_on": None,
+        "test_out_used": False,
+        "entry_check": False,
+        "paused_on": None,
+        "resume_ready": False,
+        "paused_by_move_down": False,
+        "passed_on": None,
+        "repeat_chosen": False,
+        "review_step": 0,
+        "review_due": None,
+        "last_review_on": None,
+        "signals": (),
+        "checked_right_on": None,
+        "checked_kind": None,
+        "suspect_on": None,
+    }
 
 
 def test_a_request_round_trips_with_its_serial():

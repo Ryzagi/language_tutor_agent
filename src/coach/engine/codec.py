@@ -1,5 +1,9 @@
 """A lossless JSON codec for the notebook, an exercise request and a placement: what loads back has the same values
-and the same types as what was stored (a ``Level``, not its int; a ``ThemeState``, not its string)."""
+and the same types as what was stored (a ``Level``, not its int; a ``ThemeState``, not its string).
+
+A notebook's themes are stored without the fields that hold their default (``_lean``): there is one for every theme of
+the map, most of them untouched, and the whole notebook is read from the database on every tap. So the defaults of
+``ThemeProgress`` are part of what is stored: changing one would change every stored notebook."""
 
 import dataclasses
 import enum
@@ -21,7 +25,9 @@ class CodecError(ValueError):
 
 
 def notebook_to_json(nb: Notebook) -> dict[str, Any]:
-    return _dump(nb)
+    data = _dump(nb)
+    data["progress"] = {theme_id: _lean(progress) for theme_id, progress in nb.progress.items()}
+    return data
 
 
 def notebook_from_json(data: Mapping[str, Any]) -> Notebook:
@@ -72,6 +78,18 @@ def _encode(value: Any) -> Any:
     if isinstance(value, Mapping) and all(type(key) is str for key in value):
         return {key: _encode(item) for key, item in value.items()}
     raise TypeError(f"the codec cannot store a {type(value).__name__}")
+
+
+def _lean(value: Any) -> dict[str, Any]:
+    """The dataclass ``value`` as ``_encode`` gives it, without the fields that hold their default; loading gives each
+    its default back. A value of another type than the default is kept (False is not 0)."""
+    return {
+        f.name: _encode(getattr(value, f.name))
+        for f in dataclasses.fields(value)
+        if f.default is dataclasses.MISSING
+        or type(getattr(value, f.name)) is not type(f.default)
+        or getattr(value, f.name) != f.default
+    }
 
 
 def _decode(hint: Any, data: Any, path: str) -> Any:

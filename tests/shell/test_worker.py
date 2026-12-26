@@ -377,6 +377,18 @@ async def test_a_learner_is_opened_for_his_reminder_once_a_day(pool, content, co
     assert (await learner_row(pool, lr.id))["reminder_day"] == 1
 
 
+async def test_a_learner_whose_row_cannot_be_read_does_not_stop_the_others(pool, content, contents, opened, caplog):
+    # a zone this machine no longer knows: whether he is due cannot be told, and that is his fault alone
+    nb = one_answered(content)
+    lost = await make_learner(
+        pool, content, nb=nb, zone="Nowhere/Lost", next_boundary_at=B1, notified_day=1, notified_at=T0
+    )
+    lr = await make_learner(pool, content, tg_user_id=1002, nb=nb, notified_day=1, notified_at=T0)
+    assert (await tick(pool, contents, utc(2026, 12, 7, 16, 40))).reminders == 1
+    assert opened == [lr.id]
+    assert f"learner {lost.id} is due" in caplog.text
+
+
 @pytest.mark.parametrize("step", ["greeting", "placement", "time"])
 async def test_one_followup_24_hours_after_he_left_the_start_flow(pool, content, contents, step):
     lr = await make_learner(pool, content, onboarding_step=step, onboarding_at=T0, next_boundary_at=None)
