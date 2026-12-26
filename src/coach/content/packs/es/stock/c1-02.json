@@ -1,0 +1,3362 @@
+{
+ "exercises": [
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как сказать: «В четверг после десяти звонков мне удалось записаться на приём, и вчера меня принял врач»?",
+   "full": "El jueves, después de diez llamadas, pude pedir cita y ayer me vio el médico.",
+   "options": [
+    {
+     "text": "El jueves, después de diez llamadas, podía pedir cita y ayer me vio el médico.",
+     "right": false,
+     "tag": "es-b1-podia-for-managed",
+     "ru": "Podía pedir не говорит, что записаться получилось. Результат десяти звонков — pude pedir.",
+     "en": "Podía pedir does not say that it worked. The result of the ten calls is pude pedir."
+    },
+    {
+     "text": "El jueves, después de diez llamadas, pude pedir cita y ayer me vio el médico.",
+     "right": true,
+     "tag": null,
+     "ru": "Запись получилась, приём уже был: pude pedir cita.",
+     "en": "The appointment was made and the visit has taken place: pude pedir cita."
+    },
+    {
+     "text": "El jueves, después de diez llamadas, podía haber pedido cita y ayer me vio el médico.",
+     "right": false,
+     "tag": "es-c1-could-have-for-managed",
+     "ru": "Получилось бы «мог бы записаться». В фразе говорится «удалось»: pude pedir.",
+     "en": "This would say I could have made an appointment. The cue says I managed to: pude pedir."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Мог бы и разбудить меня: я опоздал на поезд»?",
+   "full": "Podías haberme despertado: he perdido el tren.",
+   "options": [
+    {
+     "text": "Podías haber despertádome: he perdido el tren.",
+     "right": false,
+     "tag": "es-c1-pronoun-on-participle",
+     "ru": "Me присоединили не к тому слову: его берёт haber, а не причастие. Podías haberme despertado.",
+     "en": "Me is joined to the wrong word: haber takes it, not the participle. Podías haberme despertado."
+    },
+    {
+     "text": "Podías me haber despertado: he perdido el tren.",
+     "right": false,
+     "tag": "es-c1-pronoun-before-haber",
+     "ru": "Me стоит отдельно перед haber. Верно слитно: podías haberme despertado.",
+     "en": "Me stands on its own before haber. Join it on: podías haberme despertado."
+    },
+    {
+     "text": "Podías haberme despertado: he perdido el tren.",
+     "right": true,
+     "tag": null,
+     "ru": "«Мог бы и» с упрёком: podías haberme despertado.",
+     "en": "A reproach, you could have woken me up: podías haberme despertado."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "El programa se ha cerrado y he perdido el texto. Tenías ___ que no guarda nada solo.",
+   "full": "El programa se ha cerrado y he perdido el texto. Tenías que haberme dicho que no guarda nada solo.",
+   "options": [
+    {
+     "text": "que haberme dicho",
+     "right": true,
+     "tag": null,
+     "ru": "«Надо было мне сказать» о прошлом: tenías que haberme dicho.",
+     "en": "You should have told me: tenías que haberme dicho."
+    },
+    {
+     "text": "que me haber dicho",
+     "right": false,
+     "tag": "es-c1-pronoun-before-haber",
+     "ru": "У me два места: перед tenías или сразу после haber. Здесь второе: que haberme dicho.",
+     "en": "Me has two places: before tenías or right after haber. Here it is the second one: que haberme dicho."
+    },
+    {
+     "text": "haberme dicho",
+     "right": false,
+     "tag": "es-c1-tenias-haber-without-que",
+     "ru": "Tenías само по себе с haber не соединяется, между ними стоит que: tenías que haberme dicho.",
+     "en": "Tenías does not join haber directly, que stands between them: tenías que haberme dicho."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Anoche, después de varios intentos, ___ la maleta y saqué la ropa mojada.",
+   "full": "Anoche, después de varios intentos, pude abrir la maleta y saqué la ropa mojada.",
+   "options": [
+    {
+     "text": "podía haber abierto",
+     "right": false,
+     "tag": "es-c1-could-have-for-managed",
+     "ru": "Podía haber abierto значит, что чемодан остался закрытым. Но одежду достали: pude abrir.",
+     "en": "Podía haber abierto would mean it stayed closed. But the clothes came out: pude abrir."
+    },
+    {
+     "text": "podía abrir",
+     "right": false,
+     "tag": "es-b1-podia-for-managed",
+     "ru": "После нескольких попыток получилось один раз, это итог, а не фон: pude abrir.",
+     "en": "After several attempts it worked once. That is a result, not a background: pude abrir."
+    },
+    {
+     "text": "pude abrir",
+     "right": true,
+     "tag": null,
+     "ru": "Чемодан открылся, вещи достали: удавшееся действие — pude abrir.",
+     "en": "The suitcase did open and the clothes came out: for a success, say pude abrir."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Ayer, a la quinta llamada, ___ con el banco y lo aclaramos todo en diez minutos.",
+   "full": "Ayer, a la quinta llamada, pude hablar con el banco y lo aclaramos todo en diez minutos.",
+   "options": [
+    {
+     "text": "pude hablar",
+     "right": true,
+     "tag": null,
+     "ru": "Разговор состоялся, раз всё выяснили: pude hablar, «мне удалось поговорить».",
+     "en": "The talk did take place, since they cleared everything up: pude hablar, I managed to talk."
+    },
+    {
+     "text": "podía haber hablado",
+     "right": false,
+     "tag": "es-c1-could-have-for-managed",
+     "ru": "Это «мог бы поговорить, но не поговорил». А вопрос решён в разговоре: pude hablar.",
+     "en": "This means I could have talked but did not. Yet the matter was cleared up in that talk: pude hablar."
+    },
+    {
+     "text": "podía hablar",
+     "right": false,
+     "tag": "es-b1-podia-for-managed",
+     "ru": "Podía говорит о возможности вообще. Один раз, с пятого звонка, удалось: pude hablar.",
+     "en": "Podía is about a general possibility. This worked once, on the fifth call: pude hablar."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Si querías cambiar de personaje, debías ___ antes de la pelea.",
+   "full": "Si querías cambiar de personaje, debías habernos avisado antes de la pelea.",
+   "options": [
+    {
+     "text": "habernos avisado",
+     "right": true,
+     "tag": null,
+     "ru": "Предупредить надо было нас: nos присоединяется к haber, debías habernos avisado.",
+     "en": "We were the ones to warn: nos is joined to haber, debías habernos avisado."
+    },
+    {
+     "text": "haber avisádonos",
+     "right": false,
+     "tag": "es-c1-pronoun-on-participle",
+     "ru": "Nos попало на конец причастия, а должно быть на конце haber: habernos avisado.",
+     "en": "Nos is on the end of the participle, but it belongs on the end of haber: habernos avisado."
+    },
+    {
+     "text": "que habernos avisado",
+     "right": false,
+     "tag": "es-a2-deber-que",
+     "ru": "Сравни: tenías que habernos avisado, но debías habernos avisado.",
+     "en": "Compare: tenías que habernos avisado, but debías habernos avisado."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "pick_sentence",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Как сказать: «Надо было мне написать! Я весь вечер был дома»?",
+   "full": "¡Haberme escrito! Estuve en casa toda la tarde.",
+   "options": [
+    {
+     "text": "¡Habiéndome escrito! Estuve en casa toda la tarde.",
+     "right": false,
+     "tag": "es-c1-habiendolo-dicho-reproach",
+     "ru": "«Написав мне» — начало фразы, а не упрёк. Нужно haberme escrito.",
+     "en": "Having written to me is the start of a sentence, not a reproach. You need haberme escrito."
+    },
+    {
+     "text": "¡Haberme escrito! Estuve en casa toda la tarde.",
+     "right": true,
+     "tag": null,
+     "ru": "Упрёк другу одним haber: ¡haberme escrito! Причастие от escribir — escrito.",
+     "en": "A reproach to a friend with haber alone: ¡haberme escrito! The participle of escribir is escrito."
+    },
+    {
+     "text": "¡Haberme escribir! Estuve en casa toda la tarde.",
+     "right": false,
+     "tag": "es-c1-infinitive-after-haber",
+     "ru": "Русское «написать» подсказывает escribir, но с haber нужно escrito.",
+     "en": "The Russian infinitive suggests escribir, but with haber you need escrito."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "¿Conseguiste entrar ayer en el torneo?",
+   "full": "Sí, al tercer intento pude entrar y jugué dos partidas.",
+   "options": [
+    {
+     "text": "Sí, al tercer intento podía entrar y jugué dos partidas.",
+     "right": false,
+     "tag": "es-b1-podia-for-managed",
+     "ru": "Удача с третьей попытки — законченное событие, поэтому pude entrar.",
+     "en": "Success at the third attempt is one finished event, so pude entrar."
+    },
+    {
+     "text": "Sí, al tercer intento podía haber entrado y jugué dos partidas.",
+     "right": false,
+     "tag": "es-c1-could-have-for-managed",
+     "ru": "«Мог бы войти» не вяжется с двумя сыгранными партиями: pude entrar.",
+     "en": "I could have got in does not go with the two games played: pude entrar."
+    },
+    {
+     "text": "Sí, al tercer intento pude entrar y jugué dos partidas.",
+     "right": true,
+     "tag": null,
+     "ru": "Войти получилось, и он сыграл: pude entrar.",
+     "en": "He did get in, and he played: pude entrar."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "torneo — турнир"
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Que vienen doce personas? ___ haber dicho antes: solo hay comida para seis.",
+   "full": "¿Que vienen doce personas? Me lo tenías que haber dicho antes: solo hay comida para seis.",
+   "options": [
+    {
+     "text": "Tenías que me lo",
+     "right": false,
+     "tag": "es-c1-pronoun-before-haber",
+     "ru": "Me lo попало прямо перед haber. Поставь его перед tenías: me lo tenías que haber dicho.",
+     "en": "Me lo stands right before haber. Put it before tenías: me lo tenías que haber dicho."
+    },
+    {
+     "text": "Me lo tenías",
+     "right": false,
+     "tag": "es-c1-tenias-haber-without-que",
+     "ru": "Местоимения стоят верно, но между tenías и haber нужно que: me lo tenías que haber dicho.",
+     "en": "The pronouns are in the right place, but you need que before haber: me lo tenías que haber dicho."
+    },
+    {
+     "text": "Me lo tenías que",
+     "right": true,
+     "tag": null,
+     "ru": "Местоимения можно поставить перед tenías: me lo tenías que haber dicho.",
+     "en": "The pronouns can go before tenías: me lo tenías que haber dicho."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «Тебе надо было прислать мне пароль до собрания»?",
+   "full": "Tenías que haberme mandado la contraseña antes de la reunión.",
+   "options": [
+    {
+     "text": "Tenías que me haber mandado la contraseña antes de la reunión.",
+     "right": false,
+     "tag": "es-c1-pronoun-before-haber",
+     "ru": "Me ставят либо перед tenías, либо сразу после haber, но не между que и haber: haberme mandado.",
+     "en": "Me goes either before tenías or right after haber, not between que and haber: haberme mandado."
+    },
+    {
+     "text": "Tenías que haberme mandado la contraseña antes de la reunión.",
+     "right": true,
+     "tag": null,
+     "ru": "Пароль не прислали вовремя: tenías que haberme mandado.",
+     "en": "The password did not come in time: tenías que haberme mandado."
+    },
+    {
+     "text": "Tenías que haberme mandar la contraseña antes de la reunión.",
+     "right": false,
+     "tag": "es-c1-infinitive-after-haber",
+     "ru": "Haberme верно, но дальше нужно причастие: не mandar, а mandado.",
+     "en": "Haberme is right, but a participle has to follow: mandado, not mandar."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "pick_reply",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Ayer me perdí buscando la oficina y llegué tarde a la entrevista.",
+   "full": "¡Haberme llamado! Trabajo en esa misma calle.",
+   "options": [
+    {
+     "text": "¡Me haber llamado! Trabajo en esa misma calle.",
+     "right": false,
+     "tag": "es-c1-pronoun-before-haber",
+     "ru": "Me здесь ставят после haber и пишут слитно: ¡haberme llamado!",
+     "en": "Here me goes after haber and is written as one word with it: ¡haberme llamado!"
+    },
+    {
+     "text": "¡Haberme llamado! Trabajo en esa misma calle.",
+     "right": true,
+     "tag": null,
+     "ru": "Друг мог помочь и упрекает: ¡haberme llamado!",
+     "en": "The friend could have helped, hence the reproach: ¡haberme llamado!"
+    },
+    {
+     "text": "¡Habiéndome llamado! Trabajo en esa misma calle.",
+     "right": false,
+     "tag": "es-c1-habiendolo-dicho-reproach",
+     "ru": "Habiéndome llamado — «позвонив мне». «Надо было позвонить!» — это ¡haberme llamado!",
+     "en": "Habiéndome llamado is having called me. You should have called me is ¡haberme llamado!"
+    },
+    {
+     "text": "¡Haberme llamar! Trabajo en esa misma calle.",
+     "right": false,
+     "tag": "es-c1-infinitive-after-haber",
+     "ru": "Глагол после haber остался инфинитивом. Нужно причастие: ¡haberme llamado!",
+     "en": "The verb after haber is still an infinitive. You need the participle: ¡haberme llamado!"
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "La candidata lleva media hora en recepción. Tenías ___ en cuanto llegó.",
+   "full": "La candidata lleva media hora en recepción. Tenías que haberme llamado en cuanto llegó.",
+   "options": [
+    {
+     "text": "que haberme llamado",
+     "right": true,
+     "tag": null,
+     "ru": "Звонка не было, и это упрёк: tenías que haberme llamado.",
+     "en": "The call was never made, and this is a reproach: tenías que haberme llamado."
+    },
+    {
+     "text": "que me haber llamado",
+     "right": false,
+     "tag": "es-c1-pronoun-before-haber",
+     "ru": "По-русски «мне позвонить», а по-испански me присоединяют к haber: que haberme llamado.",
+     "en": "Russian puts \"me\" before the verb, but Spanish joins me to haber: que haberme llamado."
+    },
+    {
+     "text": "que haberme llamar",
+     "right": false,
+     "tag": "es-c1-infinitive-after-haber",
+     "ru": "Llamar — инфинитив. Вместе с haber здесь нужно причастие: que haberme llamado.",
+     "en": "Llamar is the infinitive. With haber you need the participle here: que haberme llamado."
+    },
+    {
+     "text": "haberme llamado",
+     "right": false,
+     "tag": "es-c1-tenias-haber-without-que",
+     "ru": "Так можно продолжить debías, но не tenías: с tener нужно que haberme llamado.",
+     "en": "This could follow debías, but not tenías: with tener you need que haberme llamado."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Tenías ___ del cambio de planes ayer, no cuando ya estoy en la puerta.",
+   "full": "Tenías que haberme avisado del cambio de planes ayer, no cuando ya estoy en la puerta.",
+   "options": [
+    {
+     "text": "que me haber avisado",
+     "right": false,
+     "tag": "es-c1-pronoun-before-haber",
+     "ru": "Me стоит перед haber, а нужно после него, слитно: que haberme avisado.",
+     "en": "Me stands before haber, but it has to follow it, joined on: que haberme avisado."
+    },
+    {
+     "text": "que haberme avisar",
+     "right": false,
+     "tag": "es-c1-infinitive-after-haber",
+     "ru": "Местоимение на месте, но после haber нужно причастие, а не инфинитив: avisado.",
+     "en": "The pronoun is in place, but haber needs a participle here, not an infinitive: avisado."
+    },
+    {
+     "text": "que haberme avisado",
+     "right": true,
+     "tag": null,
+     "ru": "Упрёк за вчерашнее: tenías que + haber + причастие, а me стоит сразу после haber.",
+     "en": "A reproach about yesterday: tenías que + haber + participle, with me joined to haber."
+    },
+    {
+     "text": "haberme avisado",
+     "right": false,
+     "tag": "es-c1-tenias-haber-without-que",
+     "ru": "После tenías здесь не хватает que: tenías que haberme avisado.",
+     "en": "Que is missing after tenías here: tenías que haberme avisado."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "pick_reply",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Anoche jugué cuatro partidas de LoL yo solo.",
+   "full": "¡Haberme invitado! Yo también estaba conectado.",
+   "options": [
+    {
+     "text": "¡Haberme invitado! Yo también estaba conectado.",
+     "right": true,
+     "tag": null,
+     "ru": "Не позвал, хотя мог: ¡haberme invitado!",
+     "en": "You could have asked me and did not: ¡haberme invitado!"
+    },
+    {
+     "text": "¡Habiéndome invitado! Yo también estaba conectado.",
+     "right": false,
+     "tag": "es-c1-habiendolo-dicho-reproach",
+     "ru": "Для упрёка нужен инфинитив haber, а не герундий habiendo: ¡haberme invitado!",
+     "en": "The reproach needs the infinitive haber, not the gerund habiendo: ¡haberme invitado!"
+    },
+    {
+     "text": "¡Haberme invitar! Yo también estaba conectado.",
+     "right": false,
+     "tag": "es-c1-infinitive-after-haber",
+     "ru": "Окончание -ar нужно сменить на -ado: ¡haberme invitado!",
+     "en": "The ending -ar has to become -ado: ¡haberme invitado!"
+    },
+    {
+     "text": "¡Me haber invitado! Yo también estaba conectado.",
+     "right": false,
+     "tag": "es-c1-pronoun-before-haber",
+     "ru": "Порядок обратный: сначала haber, потом me, вместе haberme invitado.",
+     "en": "The order is the other way round: first haber, then me, together haberme invitado."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Тебе надо было сказать мне в пятницу, что магазин закрывают»?",
+   "full": "Tenías que haberme dicho el viernes que cerraban la tienda.",
+   "options": [
+    {
+     "text": "Tenías que me haber dicho el viernes que cerraban la tienda.",
+     "right": false,
+     "tag": "es-c1-pronoun-before-haber",
+     "ru": "«Мне» здесь поставлено перед haber, как в русском. По-испански: haberme dicho.",
+     "en": "Me is put before haber, as in Russian. Spanish has haberme dicho."
+    },
+    {
+     "text": "Tenías que haberme dicho el viernes que cerraban la tienda.",
+     "right": true,
+     "tag": null,
+     "ru": "Упрёк за пятницу: tenías que haberme dicho, me сразу после haber.",
+     "en": "A reproach about Friday: tenías que haberme dicho, with me right after haber."
+    },
+    {
+     "text": "Tenías que haberme decir el viernes que cerraban la tienda.",
+     "right": false,
+     "tag": "es-c1-infinitive-after-haber",
+     "ru": "«Сказать» переведено инфинитивом, а с haber нужно причастие dicho.",
+     "en": "The infinitive decir copies the Russian. With haber you need the participle dicho."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Una noticia así no se escribe en un chat. Debías ___ en persona.",
+   "full": "Una noticia así no se escribe en un chat. Debías habérmelo dicho en persona.",
+   "options": [
+    {
+     "text": "me lo haber dicho",
+     "right": false,
+     "tag": "es-c1-pronoun-before-haber",
+     "ru": "Me lo может стоять перед debías, но не перед haber. Здесь нужно habérmelo dicho.",
+     "en": "Me lo can stand before debías, but not before haber. Here you need habérmelo dicho."
+    },
+    {
+     "text": "que habérmelo dicho",
+     "right": false,
+     "tag": "es-a2-deber-que",
+     "ru": "Que пришло из tenías que. Debías обходится без него: debías habérmelo dicho.",
+     "en": "Que comes from tenías que. Debías does without it here: debías habérmelo dicho."
+    },
+    {
+     "text": "habérmelo decir",
+     "right": false,
+     "tag": "es-c1-infinitive-after-haber",
+     "ru": "Причастие от decir — dicho: debías habérmelo dicho.",
+     "en": "The participle of decir is dicho: debías habérmelo dicho."
+    },
+    {
+     "text": "habérmelo dicho",
+     "right": true,
+     "tag": null,
+     "ru": "Оба местоимения идут сразу после haber: debías habérmelo dicho.",
+     "en": "Both pronouns come right after haber: debías habérmelo dicho."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Вчера с третьей попытки мне удалось завести мотоцикл, и я вернулся на нём домой»?",
+   "full": "Ayer, al tercer intento, pude arrancar la moto y volví en ella a casa.",
+   "options": [
+    {
+     "text": "Ayer, al tercer intento, podía arrancar la moto y volví en ella a casa.",
+     "right": false,
+     "tag": "es-b1-podia-for-managed",
+     "ru": "Podía — «умел» или «имел возможность». Для «удалось с третьей попытки» нужно pude.",
+     "en": "Podía is for an ability or a possibility. For success at the third attempt you need pude."
+    },
+    {
+     "text": "Ayer, al tercer intento, podía haber arrancado la moto y volví en ella a casa.",
+     "right": false,
+     "tag": "es-c1-could-have-for-managed",
+     "ru": "Podía haber arrancado — «мог бы завести». А он завёлся: pude arrancar.",
+     "en": "Podía haber arrancado means I could have started it. But it did start: pude arrancar."
+    },
+    {
+     "text": "Ayer, al tercer intento, pude arrancar la moto y volví en ella a casa.",
+     "right": true,
+     "tag": null,
+     "ru": "«Удалось» один раз — это pude: мотоцикл завёлся.",
+     "en": "It worked once, and the motorbike started: pude."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "arrancar — завести (мотор)"
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Huele muy bien, pero yo no como carne.",
+   "full": "¡Haberlo dicho! He hecho pollo para todos.",
+   "options": [
+    {
+     "text": "¡Lo haber dicho! He hecho pollo para todos.",
+     "right": false,
+     "tag": "es-c1-pronoun-before-haber",
+     "ru": "Lo стоит перед haber, а в этом упрёке оно присоединяется к нему: ¡haberlo dicho!",
+     "en": "Lo stands before haber, but in this reproach it is joined to it: ¡haberlo dicho!"
+    },
+    {
+     "text": "¡Habiéndolo dicho! He hecho pollo para todos.",
+     "right": false,
+     "tag": "es-c1-habiendolo-dicho-reproach",
+     "ru": "Герундий habiéndolo ждёт главной фразы, упрёка из него здесь не выходит: ¡haberlo dicho!",
+     "en": "The gerund habiéndolo waits for a main clause and makes no reproach here: ¡haberlo dicho!"
+    },
+    {
+     "text": "¡Haberlo dicho! He hecho pollo para todos.",
+     "right": true,
+     "tag": null,
+     "ru": "Новость пришла слишком поздно, и на неё отвечают упрёком: ¡haberlo dicho!",
+     "en": "The news comes too late, and the answer is a reproach: ¡haberlo dicho!"
+    },
+    {
+     "text": "¡Haberlo decir! He hecho pollo para todos.",
+     "right": false,
+     "tag": "es-c1-infinitive-after-haber",
+     "ru": "Haber здесь соединяется с причастием dicho, а не с decir: ¡haberlo dicho!",
+     "en": "Haber goes with the participle dicho here, not with decir: ¡haberlo dicho!"
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Con tanta fiebre, tenían ___ al niño anoche, no esta mañana.",
+   "full": "Con tanta fiebre, tenían que haberme traído al niño anoche, no esta mañana.",
+   "options": [
+    {
+     "text": "haberme traído",
+     "right": false,
+     "tag": "es-c1-tenias-haber-without-que",
+     "ru": "Долг с tener выражают через que: tenían que haberme traído.",
+     "en": "With tener, duty is expressed with que: tenían que haberme traído."
+    },
+    {
+     "text": "que haberme traído",
+     "right": true,
+     "tag": null,
+     "ru": "Врач упрекает родителей: tenían que haberme traído al niño.",
+     "en": "The doctor reproaches the parents: tenían que haberme traído al niño."
+    },
+    {
+     "text": "que me haber traído",
+     "right": false,
+     "tag": "es-c1-pronoun-before-haber",
+     "ru": "Me не ставят между que и haber: нужно que haberme traído.",
+     "en": "Me does not go between que and haber: you need que haberme traído."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Debías ___ el contrato antes de firmarlo: ahora ya es tarde.",
+   "full": "Debías haberme enseñado el contrato antes de firmarlo: ahora ya es tarde.",
+   "options": [
+    {
+     "text": "haberme enseñado",
+     "right": true,
+     "tag": null,
+     "ru": "Показать надо было раньше: debías haberme enseñado, без que.",
+     "en": "You should have shown it earlier: debías haberme enseñado, with no que."
+    },
+    {
+     "text": "que haberme enseñado",
+     "right": false,
+     "tag": "es-a2-deber-que",
+     "ru": "Это продолжение для tenías. Здесь стоит debías, поэтому сразу haberme enseñado.",
+     "en": "This would continue tenías. Here the verb is debías, so it is simply haberme enseñado."
+    },
+    {
+     "text": "haber enseñádome",
+     "right": false,
+     "tag": "es-c1-pronoun-on-participle",
+     "ru": "К причастию местоимение здесь не присоединяют, его берёт haber: haberme enseñado.",
+     "en": "The pronoun is not joined to the participle here. Haber takes it: haberme enseñado."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "pick_sentence",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Как сказать: «Раньше надо было сказать! Я уже выбрал танка»?",
+   "full": "¡Haberlo dicho antes! Ya he elegido el tanque.",
+   "options": [
+    {
+     "text": "¡Haberlo decir antes! Ya he elegido el tanque.",
+     "right": false,
+     "tag": "es-c1-infinitive-after-haber",
+     "ru": "Два инфинитива подряд, haber и decir. Второй должен быть причастием: haberlo dicho.",
+     "en": "Haber and decir are both infinitives. The second one has to be a participle: haberlo dicho."
+    },
+    {
+     "text": "¡Haberlo dicho antes! Ya he elegido el tanque.",
+     "right": true,
+     "tag": null,
+     "ru": "Короткий упрёк без лица: haber с местоимением и причастие, ¡haberlo dicho!",
+     "en": "A short reproach with no subject: haber with its pronoun and a participle, ¡haberlo dicho!"
+    },
+    {
+     "text": "¡Habiéndolo dicho antes! Ya he elegido el tanque.",
+     "right": false,
+     "tag": "es-c1-habiendolo-dicho-reproach",
+     "ru": "Habiéndolo — герундий, «сказав это». Для упрёка здесь нужно haberlo dicho.",
+     "en": "Habiéndolo is a gerund, having said it. This reproach needs haberlo dicho."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Debías ___ las llaves antes de irte: llevo dos horas en la escalera.",
+   "full": "Debías haberme dejado las llaves antes de irte: llevo dos horas en la escalera.",
+   "options": [
+    {
+     "text": "que haberme dejado",
+     "right": false,
+     "tag": "es-a2-deber-que",
+     "ru": "Que нужно после tenías, а после debías здесь его нет: debías haberme dejado.",
+     "en": "Que belongs after tenías. After debías there is none here: debías haberme dejado."
+    },
+    {
+     "text": "haberme dejado",
+     "right": true,
+     "tag": null,
+     "ru": "После debías сразу идёт haber, а me присоединяется к нему: debías haberme dejado.",
+     "en": "Debías is followed directly by haber, and me is joined to it: debías haberme dejado."
+    },
+    {
+     "text": "me haber dejado",
+     "right": false,
+     "tag": "es-c1-pronoun-before-haber",
+     "ru": "Me оказалось перед haber. Его место сразу после: haberme dejado.",
+     "en": "Me has ended up before haber. Its place is right after it: haberme dejado."
+    },
+    {
+     "text": "haberme dejar",
+     "right": false,
+     "tag": "es-c1-infinitive-after-haber",
+     "ru": "«Оставить» по-русски инфинитив, но с haber нужно причастие: haberme dejado.",
+     "en": "Russian has an infinitive here, but haber needs the participle: haberme dejado."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "___ haber devuelto el cargador el lunes, no hoy.",
+   "full": "Me debías haber devuelto el cargador el lunes, no hoy.",
+   "options": [
+    {
+     "text": "Me debías",
+     "right": true,
+     "tag": null,
+     "ru": "Me стоит перед первым глаголом, и que после debías не нужно: me debías haber devuelto.",
+     "en": "Me stands before the first verb, and debías needs no que: me debías haber devuelto."
+    },
+    {
+     "text": "Me debías que",
+     "right": false,
+     "tag": "es-a2-deber-que",
+     "ru": "Место me верное, лишнее здесь que: me debías haber devuelto.",
+     "en": "Me is in the right place, but que is not needed here: me debías haber devuelto."
+    },
+    {
+     "text": "Debías me",
+     "right": false,
+     "tag": "es-c1-pronoun-before-haber",
+     "ru": "Me не может стоять между debías и haber отдельным словом: me debías haber devuelto.",
+     "en": "Me cannot stand as a separate word between debías and haber: me debías haber devuelto."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "cargador — зарядка"
+  },
+  {
+   "theme": "es-c1-podias-haber",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Ты был на кухне: мог бы и принести мне кофе»?",
+   "full": "Estabas en la cocina: me podías haber traído un café.",
+   "options": [
+    {
+     "text": "Estabas en la cocina: me podías haber traído un café.",
+     "right": true,
+     "tag": null,
+     "ru": "Me перед первым глаголом, затем haber и причастие: me podías haber traído.",
+     "en": "Me goes before the first verb, then haber and the participle: me podías haber traído."
+    },
+    {
+     "text": "Estabas en la cocina: podías me haber traído un café.",
+     "right": false,
+     "tag": "es-c1-pronoun-before-haber",
+     "ru": "Me опоздало на одно слово: ему место перед podías, me podías haber traído.",
+     "en": "Me comes one word too late: here it goes before podías, me podías haber traído."
+    },
+    {
+     "text": "Estabas en la cocina: me podías haber traer un café.",
+     "right": false,
+     "tag": "es-c1-infinitive-after-haber",
+     "ru": "После haber инфинитив traer не подходит, нужно причастие: me podías haber traído.",
+     "en": "The infinitive traer does not fit after haber. You need the participle: me podías haber traído."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Puede que el doctor Vidal ___ mucho, pero no escucha a los pacientes.",
+   "full": "Puede que el doctor Vidal sepa mucho, pero no escucha a los pacientes.",
+   "options": [
+    {
+     "text": "saber",
+     "right": false,
+     "tag": "es-c1-ser-pero",
+     "ru": "Кто знает? Доктор Видаль, и глагол должен это показать: sepa.",
+     "en": "Who knows a lot? Doctor Vidal does, and the verb has to show it: sepa."
+    },
+    {
+     "text": "sepa",
+     "right": true,
+     "tag": null,
+     "ru": "Puede que требует субхунтива, у saber это sepa: «возможно, он и много знает».",
+     "en": "Puede que takes the subjunctive, and for saber it is sepa: he may know a lot."
+    },
+    {
+     "text": "sabiendo",
+     "right": false,
+     "tag": "es-c1-siendo-pero",
+     "ru": "Sabiendo — «зная». После puede que нужен глагол с лицом: sepa.",
+     "en": "Sabiendo is just knowing. After puede que you need a verb with a person: sepa."
+    },
+    {
+     "text": "sabrá",
+     "right": false,
+     "tag": "es-b1-indicative-after-puede-que",
+     "ru": "El doctor sabrá mucho годится без puede que. С ним нужно sepa.",
+     "en": "El doctor sabrá mucho works without puede que. With it you need sepa."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Возможно, соседи и слышали шум вчера ночью, но никто не вышел»?",
+   "full": "Puede que los vecinos hayan oído el ruido de anoche, pero nadie salió.",
+   "options": [
+    {
+     "text": "Puede que los vecinos hayan oído el ruido de anoche, pero nadie salió.",
+     "right": true,
+     "tag": null,
+     "ru": "После puede que о прошедшем: hayan oído, во множественном числе.",
+     "en": "After puede que, for a past act: hayan oído, in the plural."
+    },
+    {
+     "text": "Puede que los vecinos haber oído el ruido de anoche, pero nadie salió.",
+     "right": false,
+     "tag": "es-c1-ser-pero",
+     "ru": "Los vecinos и haber не согласованы. После puede que нужно hayan oído.",
+     "en": "Los vecinos and haber do not agree. After puede que you need hayan oído."
+    },
+    {
+     "text": "Puede que los vecinos habrán oído el ruido de anoche, pero nadie salió.",
+     "right": false,
+     "tag": "es-b1-indicative-after-puede-que",
+     "ru": "Habrán oído говорят вместо puede que, а не вместе с ним: puede que hayan oído.",
+     "en": "Habrán oído is used instead of puede que, not together with it: puede que hayan oído."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "En 2005 los móviles ___ pocas funciones, pero la batería duraba una semana.",
+   "full": "En 2005 los móviles tendrían pocas funciones, pero la batería duraba una semana.",
+   "options": [
+    {
+     "text": "tendrían",
+     "right": true,
+     "tag": null,
+     "ru": "Признаём недостаток телефонов 2005 года: tendrían pocas funciones, pero.",
+     "en": "We grant a weak point of the phones of 2005: tendrían pocas funciones, pero."
+    },
+    {
+     "text": "tuvieran",
+     "right": false,
+     "tag": "es-c1-subj-before-pero",
+     "ru": "Tuvieran ставят после таких слов, как puede que. Здесь их нет, нужно tendrían.",
+     "en": "Tuvieran follows words such as puede que. There are none here, so you need tendrían."
+    },
+    {
+     "text": "tener",
+     "right": false,
+     "tag": "es-c1-ser-pero",
+     "ru": "Los móviles требует множественного числа, а tener вообще без лица: tendrían.",
+     "en": "Los móviles needs a plural verb, and tener has no person at all: tendrían."
+    },
+    {
+     "text": "tendrán",
+     "right": false,
+     "tag": "es-c1-future-for-granted-then",
+     "ru": "С en 2005 и duraba будущее tendrán не сочетается: предположение о прошлом — tendrían.",
+     "en": "The future tendrán clashes with en 2005 and duraba. A guess about that time is tendrían."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Как сказать: «Возможно, директор и прочитала моё резюме, но вчера она спросила, как меня зовут»?",
+   "full": "Puede que la directora haya leído mi currículum, pero ayer me preguntó cómo me llamo.",
+   "options": [
+    {
+     "text": "Puede que la directora haya leído mi currículum, pero ayer me preguntó cómo me llamo.",
+     "right": true,
+     "tag": null,
+     "ru": "«Возможно, и прочитала» — puede que haya leído.",
+     "en": "She may have read it: puede que haya leído."
+    },
+    {
+     "text": "Puede que la directora habrá leído mi currículum, pero ayer me preguntó cómo me llamo.",
+     "right": false,
+     "tag": "es-b1-indicative-after-puede-que",
+     "ru": "Чтобы оставить habrá leído, нужно убрать puede que. С ним верно haya leído.",
+     "en": "To keep habrá leído you would have to drop puede que. With it, haya leído is right."
+    },
+    {
+     "text": "Puede que la directora haber leído mi currículum, pero ayer me preguntó cómo me llamo.",
+     "right": false,
+     "tag": "es-c1-ser-pero",
+     "ru": "Haber leído не подходит к la directora: после puede que глагол меняется по лицам, haya leído.",
+     "en": "Haber leído does not fit la directora: after puede que the verb takes a person, haya leído."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "El otro equipo ___ muy fuerte, pero nosotros nos entendemos mejor.",
+   "full": "El otro equipo será muy fuerte, pero nosotros nos entendemos mejor.",
+   "options": [
+    {
+     "text": "ser",
+     "right": false,
+     "tag": "es-c1-ser-pero",
+     "ru": "Инфинитив ser не может быть сказуемым при el otro equipo: нужно será.",
+     "en": "The infinitive ser cannot be the verb of el otro equipo: you need será."
+    },
+    {
+     "text": "sea",
+     "right": false,
+     "tag": "es-c1-subj-before-pero",
+     "ru": "Sea подошло бы после puede que. Здесь его нет, поэтому será.",
+     "en": "Sea would fit after puede que. It is not here, so será."
+    },
+    {
+     "text": "siendo",
+     "right": false,
+     "tag": "es-c1-siendo-pero",
+     "ru": "Siendo muy fuerte требует дальше главной мысли без pero. Здесь pero есть, значит será.",
+     "en": "Siendo muy fuerte would lead to a main clause with no pero. Here pero is there, so será."
+    },
+    {
+     "text": "será",
+     "right": true,
+     "tag": null,
+     "ru": "Силу соперника допускаем, а потом говорим о себе: será muy fuerte, pero.",
+     "en": "We grant that the rivals may be strong, then speak of ourselves: será muy fuerte, pero."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как сказать: «Может, врач и хорошо посмотрел вчерашний анализ, но мне он ничего не объяснил»?",
+   "full": "El médico habrá mirado bien el análisis de ayer, pero no me explicó nada.",
+   "options": [
+    {
+     "text": "El médico mirará bien el análisis de ayer, pero no me explicó nada.",
+     "right": false,
+     "tag": "es-c1-future-for-granted-past",
+     "ru": "Mirará значило бы «посмотрит». «Посмотрел» в уступке — habrá mirado.",
+     "en": "Mirará would say that he will look. For an act that is over, use habrá mirado."
+    },
+    {
+     "text": "El médico haya mirado bien el análisis de ayer, pero no me explicó nada.",
+     "right": false,
+     "tag": "es-c1-subj-before-pero",
+     "ru": "«Может, и» здесь передаёт сама форма habrá mirado. Субхунтиву haya mirado нужна опора вроде puede que.",
+     "en": "Here habrá mirado itself says he may have. The subjunctive haya mirado needs a support such as puede que."
+    },
+    {
+     "text": "El médico habrá mirado bien el análisis de ayer, pero no me explicó nada.",
+     "right": true,
+     "tag": null,
+     "ru": "«Может, и посмотрел»: действие закончено, поэтому habrá mirado.",
+     "en": "He may have looked at it: the act is over, so habrá mirado."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Может, в те годы мой дедушка и знал много языков, но говорил он мало»?",
+   "full": "En aquellos años mi abuelo sabría muchos idiomas, pero hablaba poco.",
+   "options": [
+    {
+     "text": "En aquellos años mi abuelo sabrá muchos idiomas, pero hablaba poco.",
+     "right": false,
+     "tag": "es-c1-future-for-granted-then",
+     "ru": "Sabrá годится для деда сейчас. Рядом с en aquellos años нужно sabría.",
+     "en": "Sabrá is for what he knows now. With en aquellos años you need sabría."
+    },
+    {
+     "text": "En aquellos años mi abuelo sabría muchos idiomas, pero hablaba poco.",
+     "right": true,
+     "tag": null,
+     "ru": "Уступка о прошлом состоянии: en aquellos años… sabría.",
+     "en": "Granting a point about a past state: en aquellos años… sabría."
+    },
+    {
+     "text": "En aquellos años mi abuelo supiera muchos idiomas, pero hablaba poco.",
+     "right": false,
+     "tag": "es-c1-subj-before-pero",
+     "ru": "Supiera само по себе уступку не выражает. «Может, и знал» — sabría.",
+     "en": "Supiera on its own does not grant a point. He may have known is sabría."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "El candidato ___ nuestra web antes de la entrevista de ayer, pero no supo decir qué vendemos.",
+   "full": "El candidato habrá visitado nuestra web antes de la entrevista de ayer, pero no supo decir qué vendemos.",
+   "options": [
+    {
+     "text": "haya visitado",
+     "right": false,
+     "tag": "es-c1-subj-before-pero",
+     "ru": "Haya visitado подошло бы после puede que. Фраза начинается без него: habrá visitado.",
+     "en": "Haya visitado would fit after puede que. The sentence opens without it: habrá visitado."
+    },
+    {
+     "text": "habrá visitado",
+     "right": true,
+     "tag": null,
+     "ru": "Действие закончилось до вчерашней встречи: habrá visitado, «может, и заходил».",
+     "en": "The act was over before yesterday's interview: habrá visitado, he may have visited it."
+    },
+    {
+     "text": "haber visitado",
+     "right": false,
+     "tag": "es-c1-ser-pero",
+     "ru": "Haber не показывает, кто заходил на сайт. При el candidato нужно habrá visitado.",
+     "en": "Haber does not show who visited the site. With el candidato you need habrá visitado."
+    },
+    {
+     "text": "visitará",
+     "right": false,
+     "tag": "es-c1-future-for-granted-past",
+     "ru": "Visitará относится к настоящему или будущему, а собеседование было вчера: habrá visitado.",
+     "en": "Visitará is about now or later, but the interview was yesterday: habrá visitado."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Ese móvil ___ mil euros, pero la batería no dura ni un día.",
+   "full": "Ese móvil costará mil euros, pero la batería no dura ni un día.",
+   "options": [
+    {
+     "text": "costando",
+     "right": false,
+     "tag": "es-c1-siendo-pero",
+     "ru": "После герундия costando pero повисает: перед ним нет сказуемого. Верно costará.",
+     "en": "After the gerund costando, pero has no main verb to lean on. Say costará."
+    },
+    {
+     "text": "cueste",
+     "right": false,
+     "tag": "es-c1-subj-before-pero",
+     "ru": "«Пусть стоит» тянет к cueste, но без puede que здесь нужно costará.",
+     "en": "Cueste would need puede que before it. Without it, say costará here."
+    },
+    {
+     "text": "costar",
+     "right": false,
+     "tag": "es-c1-ser-pero",
+     "ru": "Costar не согласуется с ese móvil. Нужна форма третьего лица: costará.",
+     "en": "Costar does not agree with ese móvil. You need the third person: costará."
+    },
+    {
+     "text": "costará",
+     "right": true,
+     "tag": null,
+     "ru": "«Может, он и стоит тысячу, но»: будущее costará здесь не о завтрашнем дне, а об уступке.",
+     "en": "It may cost a thousand euros, but: the future costará grants a point here, it is not about tomorrow."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Puede que el centro ___ muy bonito, pero yo prefiero un barrio tranquilo.",
+   "full": "Puede que el centro sea muy bonito, pero yo prefiero un barrio tranquilo.",
+   "options": [
+    {
+     "text": "sea",
+     "right": true,
+     "tag": null,
+     "ru": "«Возможно, центр и красив»: puede que и субхунтив sea.",
+     "en": "The centre may be pretty: puede que and the subjunctive sea."
+    },
+    {
+     "text": "ser",
+     "right": false,
+     "tag": "es-c1-ser-pero",
+     "ru": "По-русски «может быть красивым», но после que нужна личная форма: sea.",
+     "en": "The infinitive does not work after que here. You need a personal form: sea."
+    },
+    {
+     "text": "será",
+     "right": false,
+     "tag": "es-b1-indicative-after-puede-que",
+     "ru": "Предположение уже выражено словами puede que, поэтому не será, а sea.",
+     "en": "Puede que already carries the guess, so it is sea, not será."
+    },
+    {
+     "text": "siendo",
+     "right": false,
+     "tag": "es-c1-siendo-pero",
+     "ru": "Siendo оставляет puede que без глагола. Здесь нужно sea.",
+     "en": "Siendo leaves puede que without its verb. Here you need sea."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Este coche ___ muchos años, pero todavía arranca a la primera.",
+   "full": "Este coche tendrá muchos años, pero todavía arranca a la primera.",
+   "options": [
+    {
+     "text": "tendrá",
+     "right": true,
+     "tag": null,
+     "ru": "Возраст машины признаём и возражаем: tendrá…, pero. Это «может, ей и много лет».",
+     "en": "We grant that the car is old and then object: tendrá…, pero. It may be old, but."
+    },
+    {
+     "text": "teniendo",
+     "right": false,
+     "tag": "es-c1-siendo-pero",
+     "ru": "«Имея много лет, но» — так фраза не строится: перед pero нужно tendrá.",
+     "en": "Having many years, but: the sentence does not hold. Before pero you need tendrá."
+    },
+    {
+     "text": "tener",
+     "right": false,
+     "tag": "es-c1-ser-pero",
+     "ru": "У este coche должен быть глагол в личной форме, а tener — инфинитив: tendrá.",
+     "en": "Este coche needs a verb in a personal form, and tener is the infinitive: tendrá."
+    },
+    {
+     "text": "tenga",
+     "right": false,
+     "tag": "es-c1-subj-before-pero",
+     "ru": "Субхунтиву здесь не на что опереться: puede que в начале нет. Нужно tendrá.",
+     "en": "Nothing here calls for the subjunctive: there is no puede que before it. You need tendrá."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "arrancar a la primera — заводиться с первого раза"
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Puede que mi hermano ___ la cocina anoche, pero esta mañana todo estaba sucio.",
+   "full": "Puede que mi hermano haya limpiado la cocina anoche, pero esta mañana todo estaba sucio.",
+   "options": [
+    {
+     "text": "habrá limpiado",
+     "right": false,
+     "tag": "es-b1-indicative-after-puede-que",
+     "ru": "Лишняя догадка: puede que уже сказало «возможно». Дальше субхунтив haya limpiado.",
+     "en": "One guess too many: puede que has already said maybe. The subjunctive haya limpiado follows."
+    },
+    {
+     "text": "haber limpiado",
+     "right": false,
+     "tag": "es-c1-ser-pero",
+     "ru": "После puede que у mi hermano должен быть личный глагол: haya limpiado.",
+     "en": "After puede que, mi hermano needs a verb in a personal form: haya limpiado."
+    },
+    {
+     "text": "haya limpiado",
+     "right": true,
+     "tag": null,
+     "ru": "Puede que и действие вчера вечером: haya limpiado.",
+     "en": "Puede que and an act of last night: haya limpiado."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "pick_sentence",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Как сказать: «Может, эта карта и очень красивая, но она ни разу не принесла мне удачи»?",
+   "full": "Este mapa será muy bonito, pero nunca me ha dado suerte.",
+   "options": [
+    {
+     "text": "Este mapa siendo muy bonito, pero nunca me ha dado suerte.",
+     "right": false,
+     "tag": "es-c1-siendo-pero",
+     "ru": "«Будучи красивой, но» не складывается: у карты нет сказуемого. Нужно será.",
+     "en": "Being pretty, but: the map has no main verb. You need será."
+    },
+    {
+     "text": "Este mapa será muy bonito, pero nunca me ha dado suerte.",
+     "right": true,
+     "tag": null,
+     "ru": "«Может, и красивая, но»: будущее será служит для уступки.",
+     "en": "It may be pretty, but: the future será is used to grant a point."
+    },
+    {
+     "text": "Este mapa sea muy bonito, pero nunca me ha dado suerte.",
+     "right": false,
+     "tag": "es-c1-subj-before-pero",
+     "ru": "Sea здесь без puede que. Уступку передаёт одно слово será.",
+     "en": "Sea stands here without puede que. The single word será grants the point."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Nuestros rivales estuvieron ayer cuatro horas preparando la final.",
+   "full": "Puede que hayan practicado mucho, pero ganamos nosotros.",
+   "options": [
+    {
+     "text": "Puede que hayan practicado mucho, pero ganamos nosotros.",
+     "right": true,
+     "tag": null,
+     "ru": "Их труд признаём через puede que: hayan practicado, а дальше pero.",
+     "en": "We grant their work with puede que: hayan practicado, and then pero."
+    },
+    {
+     "text": "Puede que haber practicado mucho, pero ganamos nosotros.",
+     "right": false,
+     "tag": "es-c1-ser-pero",
+     "ru": "Haber надо поставить в форму для «они»: puede que hayan practicado.",
+     "en": "Haber has to be in the form for them: puede que hayan practicado."
+    },
+    {
+     "text": "Puede que habrán practicado mucho, pero ganamos nosotros.",
+     "right": false,
+     "tag": "es-b1-indicative-after-puede-que",
+     "ru": "Будущее habrán не ставят после puede que, здесь нужно hayan practicado.",
+     "en": "The future habrán does not follow puede que. Here you need hayan practicado."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Может, в девяностые у нас и было мало одежды, но мы всегда ходили нарядные»?",
+   "full": "En los noventa tendríamos poca ropa, pero siempre íbamos elegantes.",
+   "options": [
+    {
+     "text": "En los noventa tuviéramos poca ropa, pero siempre íbamos elegantes.",
+     "right": false,
+     "tag": "es-c1-subj-before-pero",
+     "ru": "«Пусть у нас и было» не повод для субхунтива: здесь нужно tendríamos.",
+     "en": "We may have had little is no reason for the subjunctive: here you need tendríamos."
+    },
+    {
+     "text": "En los noventa tendremos poca ropa, pero siempre íbamos elegantes.",
+     "right": false,
+     "tag": "es-c1-future-for-granted-then",
+     "ru": "Tendremos спорит и с en los noventa, и с íbamos. О том времени: tendríamos.",
+     "en": "Tendremos clashes with en los noventa and with íbamos. For that time, say tendríamos."
+    },
+    {
+     "text": "En los noventa tendríamos poca ropa, pero siempre íbamos elegantes.",
+     "right": true,
+     "tag": null,
+     "ru": "Речь о девяностых: tendríamos, «может, у нас и было».",
+     "en": "It is about the nineties: tendríamos, we may have had."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Возможно, этот ресторан и знаменитый, но сегодня он пустой»?",
+   "full": "Puede que este restaurante sea famoso, pero hoy está vacío.",
+   "options": [
+    {
+     "text": "Puede que este restaurante será famoso, pero hoy está vacío.",
+     "right": false,
+     "tag": "es-b1-indicative-after-puede-que",
+     "ru": "Смешаны два способа: será и puede que. После puede que нужно sea.",
+     "en": "Two ways are mixed: será and puede que. After puede que you need sea."
+    },
+    {
+     "text": "Puede que este restaurante sea famoso, pero hoy está vacío.",
+     "right": true,
+     "tag": null,
+     "ru": "«Возможно» — это puede que, после него идёт sea.",
+     "en": "Maybe is puede que here, and sea follows it."
+    },
+    {
+     "text": "Puede que este restaurante ser famoso, pero hoy está vacío.",
+     "right": false,
+     "tag": "es-c1-ser-pero",
+     "ru": "Инфинитив ser после puede que не изменён по лицу: нужно sea.",
+     "en": "The infinitive ser is left unchanged after puede que: you need sea."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Puede que Clara ___ mi mensaje de ayer, pero no me contestó.",
+   "full": "Puede que Clara haya leído mi mensaje de ayer, pero no me contestó.",
+   "options": [
+    {
+     "text": "haya leído",
+     "right": true,
+     "tag": null,
+     "ru": "«Возможно, и прочитала»: после puede que стоит haya leído.",
+     "en": "She may have read it: after puede que comes haya leído."
+    },
+    {
+     "text": "haber leído",
+     "right": false,
+     "tag": "es-c1-ser-pero",
+     "ru": "Que вводит часть со своим подлежащим Clara, и haber надо изменить: haya leído.",
+     "en": "Que opens a clause with its own subject, Clara, so haber has to change: haya leído."
+    },
+    {
+     "text": "habrá leído",
+     "right": false,
+     "tag": "es-b1-indicative-after-puede-que",
+     "ru": "Clara habrá leído верно лишь без puede que. Здесь нужно haya leído.",
+     "en": "Clara habrá leído is right only without puede que. Here you need haya leído."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Compra este sofá, es comodísimo.",
+   "full": "Será muy cómodo, pero no cabe en mi salón.",
+   "options": [
+    {
+     "text": "Será muy cómodo, pero no cabe en mi salón.",
+     "right": true,
+     "tag": null,
+     "ru": "Согласие наполовину: será muy cómodo, «может, и удобный», а потом возражение.",
+     "en": "Half an agreement: será muy cómodo, it may be comfortable, and then an objection."
+    },
+    {
+     "text": "Sea muy cómodo, pero no cabe en mi salón.",
+     "right": false,
+     "tag": "es-c1-subj-before-pero",
+     "ru": "«Пусть и удобный» подсказывает sea, но без puede que нужно será.",
+     "en": "The idea of granting suggests sea, but without puede que you need será."
+    },
+    {
+     "text": "Siendo muy cómodo, pero no cabe en mi salón.",
+     "right": false,
+     "tag": "es-c1-siendo-pero",
+     "ru": "Рядом с pero герундий не работает: либо siendo без pero, либо será с pero.",
+     "en": "The gerund does not work next to pero: either siendo without pero, or será with it."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "caber — помещаться"
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Javi está enfadado: dice que te llamó y no contestaste.",
+   "full": "Me habrá llamado anoche, pero yo no oí el teléfono.",
+   "options": [
+    {
+     "text": "Me haya llamado anoche, pero yo no oí el teléfono.",
+     "right": false,
+     "tag": "es-c1-subj-before-pero",
+     "ru": "С haya llamado ответ начинаться не может, puede que нет. Верно me habrá llamado.",
+     "en": "The reply cannot open with haya llamado, as there is no puede que. Say me habrá llamado."
+    },
+    {
+     "text": "Me habrá llamado anoche, pero yo no oí el teléfono.",
+     "right": true,
+     "tag": null,
+     "ru": "Звонок был вчера, мы его допускаем: me habrá llamado, pero.",
+     "en": "The call was last night and we grant it: me habrá llamado, pero."
+    },
+    {
+     "text": "Me llamará anoche, pero yo no oí el teléfono.",
+     "right": false,
+     "tag": "es-c1-future-for-granted-past",
+     "ru": "Llamará и anoche не сходятся во времени. О вчерашнем звонке: me habrá llamado.",
+     "en": "Llamará and anoche do not agree in time. For a call last night: me habrá llamado."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "El cocinero ___ mucho en la cena de anoche, pero la sopa llegó fría a la mesa.",
+   "full": "El cocinero habrá trabajado mucho en la cena de anoche, pero la sopa llegó fría a la mesa.",
+   "options": [
+    {
+     "text": "trabajará",
+     "right": false,
+     "tag": "es-c1-future-for-granted-past",
+     "ru": "Ужин уже прошёл, поэтому простое будущее не подходит: habrá trabajado.",
+     "en": "The dinner is over, so the simple future does not fit: habrá trabajado."
+    },
+    {
+     "text": "habrá trabajado",
+     "right": true,
+     "tag": null,
+     "ru": "Ужин был вчера, старания повара признаём: habrá trabajado mucho, pero.",
+     "en": "The dinner was last night and we grant the cook's effort: habrá trabajado mucho, pero."
+    },
+    {
+     "text": "haya trabajado",
+     "right": false,
+     "tag": "es-c1-subj-before-pero",
+     "ru": "«Пусть и потрудился» здесь передаёт не субхунтив, а habrá trabajado.",
+     "en": "He may have worked hard: here it is habrá trabajado, not the subjunctive."
+    },
+    {
+     "text": "haber trabajado",
+     "right": false,
+     "tag": "es-c1-ser-pero",
+     "ru": "Сказуемого нет: haber trabajado — инфинитив. Нужно habrá trabajado.",
+     "en": "There is no main verb: haber trabajado is an infinitive. You need habrá trabajado."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Может, Рауль и много тренировался ко вчерашнему матчу, но не забил ни одного гола»?",
+   "full": "Raúl habrá entrenado mucho para el partido de ayer, pero no marcó ningún gol.",
+   "options": [
+    {
+     "text": "Raúl haya entrenado mucho para el partido de ayer, pero no marcó ningún gol.",
+     "right": false,
+     "tag": "es-c1-subj-before-pero",
+     "ru": "В начале нет puede que, значит, haya здесь ошибка: Raúl habrá entrenado.",
+     "en": "There is no puede que at the start, so haya is wrong here: Raúl habrá entrenado."
+    },
+    {
+     "text": "Raúl entrenará mucho para el partido de ayer, pero no marcó ningún gol.",
+     "right": false,
+     "tag": "es-c1-future-for-granted-past",
+     "ru": "Ко вчерашнему матчу уже не тренируются, поэтому не entrenará, а habrá entrenado.",
+     "en": "Nobody trains now for the match of yesterday, so it is habrá entrenado, not entrenará."
+    },
+    {
+     "text": "Raúl habrá entrenado mucho para el partido de ayer, pero no marcó ningún gol.",
+     "right": true,
+     "tag": null,
+     "ru": "Тренировки позади, матч тоже: habrá entrenado.",
+     "en": "The training is over and so is the match: habrá entrenado."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "En los años sesenta mi abuela ___ poco dinero, pero siempre invitaba a los vecinos a comer.",
+   "full": "En los años sesenta mi abuela tendría poco dinero, pero siempre invitaba a los vecinos a comer.",
+   "options": [
+    {
+     "text": "tener",
+     "right": false,
+     "tag": "es-c1-ser-pero",
+     "ru": "При mi abuela инфинитив tener не годится, нужна личная форма: tendría.",
+     "en": "With mi abuela the infinitive tener does not work, you need a personal form: tendría."
+    },
+    {
+     "text": "tuviera",
+     "right": false,
+     "tag": "es-c1-subj-before-pero",
+     "ru": "Время прошедшее, но субхунтив tuviera здесь без опоры, puede que нет: tendría.",
+     "en": "The time is past, but nothing calls for the subjunctive tuviera, there is no puede que: tendría."
+    },
+    {
+     "text": "tendría",
+     "right": true,
+     "tag": null,
+     "ru": "Уступка о тех годах: tendría, «может, у неё и было мало денег».",
+     "en": "Granting a point about those years: tendría, she may have had little money."
+    },
+    {
+     "text": "tendrá",
+     "right": false,
+     "tag": "es-c1-future-for-granted-then",
+     "ru": "Tendrá — догадка о том, что сейчас. В шестидесятые годы нужно tendría.",
+     "en": "Tendrá is a guess about now. For the sixties you need tendría."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Puede que este hotel ___ cinco estrellas, pero el desayuno es malísimo.",
+   "full": "Puede que este hotel tenga cinco estrellas, pero el desayuno es malísimo.",
+   "options": [
+    {
+     "text": "tener",
+     "right": false,
+     "tag": "es-c1-ser-pero",
+     "ru": "После puede que и подлежащего este hotel нужна личная форма: tenga.",
+     "en": "After puede que and the subject este hotel you need a personal form: tenga."
+    },
+    {
+     "text": "tendrá",
+     "right": false,
+     "tag": "es-b1-indicative-after-puede-que",
+     "ru": "Tendrá само значит «может, и имеет». После puede que нужно tenga.",
+     "en": "Tendrá grants the point on its own. After puede que you need tenga."
+    },
+    {
+     "text": "tenga",
+     "right": true,
+     "tag": null,
+     "ru": "Уступка начинается с puede que, а за ним идёт субхунтив: tenga.",
+     "en": "The point is granted with puede que, and the subjunctive follows it: tenga."
+    },
+    {
+     "text": "teniendo",
+     "right": false,
+     "tag": "es-c1-siendo-pero",
+     "ru": "Герундий не заменит глагол после puede que: puede que este hotel tenga.",
+     "en": "A gerund cannot replace the verb after puede que: puede que este hotel tenga."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-sera-listo-pero",
+   "kind": "pick_reply",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Ese campeón es demasiado difícil para ti.",
+   "full": "Puede que sea difícil, pero con él me divierto mucho.",
+   "options": [
+    {
+     "text": "Puede que será difícil, pero con él me divierto mucho.",
+     "right": false,
+     "tag": "es-b1-indicative-after-puede-que",
+     "ru": "Можно начать со слова será, но тогда без puede que. Здесь нужно sea.",
+     "en": "You could open with será, but then without puede que. Here you need sea."
+    },
+    {
+     "text": "Puede que sea difícil, pero con él me divierto mucho.",
+     "right": true,
+     "tag": null,
+     "ru": "Ответ начинается с puede que, поэтому дальше субхунтив sea.",
+     "en": "The reply opens with puede que, so the subjunctive sea follows."
+    },
+    {
+     "text": "Puede que siendo difícil, pero con él me divierto mucho.",
+     "right": false,
+     "tag": "es-c1-siendo-pero",
+     "ru": "У puede que должен быть личный глагол, а siendo — герундий: puede que sea.",
+     "en": "Puede que needs a verb in a personal form, and siendo is a gerund: puede que sea."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Estudio alemán no porque lo necesite, ___ me encanta cómo suena.",
+   "full": "Estudio alemán no porque lo necesite, sino porque me encanta cómo suena.",
+   "options": [
+    {
+     "text": "sino porque",
+     "right": true,
+     "tag": null,
+     "ru": "«Не потому, что…, а потому, что»: no porque…, sino porque.",
+     "en": "Not because…, but because: no porque…, sino porque."
+    },
+    {
+     "text": "pero porque",
+     "right": false,
+     "tag": "es-c1-pero-porque-for-sino",
+     "ru": "Одну причину здесь заменяют другой, это русское «а», не «но»: sino porque.",
+     "en": "One reason replaces another here, so it is sino, not pero: sino porque."
+    },
+    {
+     "text": "sino",
+     "right": false,
+     "tag": "es-a2-sino-without-que",
+     "ru": "Дальше идёт глагол encanta, одного sino перед ним мало: sino porque.",
+     "en": "The verb encanta follows, and sino alone is not enough before it: sino porque."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Ya te vas? ¿Te aburres con nosotros?",
+   "full": "No es que me aburra: es que mañana trabajo a las seis.",
+   "options": [
+    {
+     "text": "No es que me aburra: es que mañana trabajar a las seis.",
+     "right": false,
+     "tag": "es-c1-reason-infinitive",
+     "ru": "«Мне завтра работать» по-русски можно, а после es que здесь нужно trabajo.",
+     "en": "Russian allows an infinitive here, but after es que you need trabajo."
+    },
+    {
+     "text": "No es que me aburra: es que mañana trabaje a las seis.",
+     "right": false,
+     "tag": "es-c1-subj-for-real-reason",
+     "ru": "Субхунтив нужен скуке, которую отрицают, а работа завтра реальна: trabajo.",
+     "en": "The subjunctive is for the boredom that is denied. The work tomorrow is real: trabajo."
+    },
+    {
+     "text": "No es que me aburra: es que mañana trabajo a las seis.",
+     "right": true,
+     "tag": null,
+     "ru": "Ранняя смена — настоящая причина, поэтому es que trabajo.",
+     "en": "The early shift is the real reason, so es que trabajo."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Дело не в том, что я болею: просто у меня сегодня выходной»?",
+   "full": "No es que esté enfermo: es que hoy tengo el día libre.",
+   "options": [
+    {
+     "text": "No es que estoy enfermo: es que hoy tengo el día libre.",
+     "right": false,
+     "tag": "es-c1-no-es-que-indicative",
+     "ru": "Estoy enfermo прозвучало бы как признание. По норме здесь no es que esté.",
+     "en": "Estoy enfermo would sound like a statement that I am ill. The norm here is no es que esté."
+    },
+    {
+     "text": "No es que esté enfermo: es que hoy tengo el día libre.",
+     "right": true,
+     "tag": null,
+     "ru": "Болезнь отвергаем — esté, выходной утверждаем — tengo.",
+     "en": "Illness is denied, hence esté. The day off is a fact, hence tengo."
+    },
+    {
+     "text": "No es que esté enfermo: es que hoy tenga el día libre.",
+     "right": false,
+     "tag": "es-c1-subj-for-real-reason",
+     "ru": "Первая часть верна, но выходной — это факт: es que tengo.",
+     "en": "The first part is right, but the day off is a fact: es que tengo."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "No es que ___ mal en esta empresa, sino que quiero aprender algo nuevo.",
+   "full": "No es que esté mal en esta empresa, sino que quiero aprender algo nuevo.",
+   "options": [
+    {
+     "text": "estoy",
+     "right": false,
+     "tag": "es-c1-no-es-que-indicative",
+     "ru": "На собеседовании важна аккуратная речь: после no es que в ней стоит esté, а не estoy.",
+     "en": "An interview calls for careful speech, and there no es que is followed by esté, not estoy."
+    },
+    {
+     "text": "esté",
+     "right": true,
+     "tag": null,
+     "ru": "Человеку там неплохо, эту причину он отвергает: no es que esté mal.",
+     "en": "The speaker is fine there and denies this reason: no es que esté mal."
+    },
+    {
+     "text": "estar",
+     "right": false,
+     "tag": "es-c1-reason-infinitive",
+     "ru": "Estar не показывает, о ком речь. После no es que нужна личная форма: esté.",
+     "en": "Estar does not show who it is about. After no es que you need a personal form: esté."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Voy en bici no porque sea barato, sino porque la oficina ___ a cinco minutos.",
+   "full": "Voy en bici no porque sea barato, sino porque la oficina está a cinco minutos.",
+   "options": [
+    {
+     "text": "está",
+     "right": true,
+     "tag": null,
+     "ru": "После sino porque стоит подлинная причина в обычной форме: está.",
+     "en": "Sino porque gives the true reason in the plain form: está."
+    },
+    {
+     "text": "estar",
+     "right": false,
+     "tag": "es-c1-reason-infinitive",
+     "ru": "Porque соединяет две фразы, и у la oficina должен быть свой глагол: está.",
+     "en": "Porque links two clauses, and la oficina needs its own verb: está."
+    },
+    {
+     "text": "esté",
+     "right": false,
+     "tag": "es-c1-subj-for-real-reason",
+     "ru": "Субхунтив уже стоит на своём месте, в no porque sea. Вторая причина реальна: está.",
+     "en": "The subjunctive is already in its place, no porque sea. The second reason is real: está."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «Дело не в том, что приложение плохое: просто у меня старый телефон»?",
+   "full": "No es que la aplicación sea mala: es que mi móvil es viejo.",
+   "options": [
+    {
+     "text": "No es que la aplicación es mala: es que mi móvil es viejo.",
+     "right": false,
+     "tag": "es-c1-no-es-que-indicative",
+     "ru": "Es верно только во второй части. После no es que в грамотной речи нужно sea.",
+     "en": "Es is right only in the second part. Careful speech has sea after no es que."
+    },
+    {
+     "text": "No es que la aplicación sea mala: es que mi móvil es viejo.",
+     "right": true,
+     "tag": null,
+     "ru": "Приложение ни при чём — sea, а телефон и правда старый — es.",
+     "en": "The app is not the reason, hence sea. The phone really is old, hence es."
+    },
+    {
+     "text": "No es que la aplicación será mala: es que mi móvil es viejo.",
+     "right": false,
+     "tag": "es-c1-no-es-que-future",
+     "ru": "Будущее será отвергнутую причину не выражает: no es que sea mala.",
+     "en": "The future será does not express a denied reason: no es que sea mala."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "No es que no ___ bailar: es que me duelen los pies.",
+   "full": "No es que no sepa bailar: es que me duelen los pies.",
+   "options": [
+    {
+     "text": "sé",
+     "right": false,
+     "tag": "es-c1-no-es-que-indicative",
+     "ru": "В разговоре no sé услышишь, но в грамотной речи после no es que нужен субхунтив: sepa.",
+     "en": "You may hear no sé in conversation, but careful speech needs the subjunctive after no es que: sepa."
+    },
+    {
+     "text": "sepa",
+     "right": true,
+     "tag": null,
+     "ru": "Причину «не умею» отвергаем, поэтому после no es que субхунтив: sepa.",
+     "en": "The reason \"I can't dance\" is denied, so the subjunctive follows no es que: sepa."
+    },
+    {
+     "text": "sabré",
+     "right": false,
+     "tag": "es-c1-no-es-que-future",
+     "ru": "Будущее sabré после no es que не подходит: здесь нужно sepa.",
+     "en": "The future sabré does not fit after no es que: here you need sepa."
+    },
+    {
+     "text": "saber",
+     "right": false,
+     "tag": "es-c1-reason-infinitive",
+     "ru": "Кто не умеет? Глагол должен показать лицо, инфинитив saber этого не делает: sepa.",
+     "en": "Who can't dance? The verb has to show the person, and the infinitive saber does not: sepa."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как сказать: «Дело не в том, что я боюсь врачей: просто у меня нет времени идти в больницу»?",
+   "full": "No es que me den miedo los médicos: es que no tengo tiempo de ir al hospital.",
+   "options": [
+    {
+     "text": "No es que me den miedo los médicos: es que no tener tiempo de ir al hospital.",
+     "right": false,
+     "tag": "es-c1-reason-infinitive",
+     "ru": "«У меня» по-испански видно по окончанию: не tener, а tengo.",
+     "en": "Spanish shows that it is me by the ending: tengo, not tener."
+    },
+    {
+     "text": "No es que me den miedo los médicos: es que no tengo tiempo de ir al hospital.",
+     "right": true,
+     "tag": null,
+     "ru": "Времени и правда нет, после es que обычная форма: no tengo tiempo.",
+     "en": "There really is no time, so es que takes the plain form: no tengo tiempo."
+    },
+    {
+     "text": "No es que me den miedo los médicos: es que no tenga tiempo de ir al hospital.",
+     "right": false,
+     "tag": "es-c1-subj-for-real-reason",
+     "ru": "Tenga превращает настоящую причину в отвергнутую. Нужно no tengo.",
+     "en": "Tenga turns the real reason into a denied one. You need no tengo."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "No es que el vestido ___ feo: es que es demasiado caro para mí.",
+   "full": "No es que el vestido sea feo: es que es demasiado caro para mí.",
+   "options": [
+    {
+     "text": "será",
+     "right": false,
+     "tag": "es-c1-no-es-que-future",
+     "ru": "Será здесь не вводит отвергнутую причину. После no es que нужно sea.",
+     "en": "Será does not introduce a denied reason here. After no es que you need sea."
+    },
+    {
+     "text": "ser",
+     "right": false,
+     "tag": "es-c1-reason-infinitive",
+     "ru": "У el vestido должно быть сказуемое, а ser — начальная форма: sea.",
+     "en": "El vestido needs a verb in a personal form, and ser is the infinitive: sea."
+    },
+    {
+     "text": "sea",
+     "right": true,
+     "tag": null,
+     "ru": "Дело не в красоте платья: отвергнутая причина стоит в субхунтиве, sea.",
+     "en": "The look of the dress is not the point: the denied reason takes the subjunctive, sea."
+    },
+    {
+     "text": "es",
+     "right": false,
+     "tag": "es-c1-no-es-que-indicative",
+     "ru": "Es называет вторую, настоящую причину. В первой в грамотной речи нужно sea.",
+     "en": "Es belongs to the second, real reason. In the first one careful speech needs sea."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "No es que no quiera contestarte, sino que en clase no ___ usar el móvil.",
+   "full": "No es que no quiera contestarte, sino que en clase no puedo usar el móvil.",
+   "options": [
+    {
+     "text": "puedo",
+     "right": true,
+     "tag": null,
+     "ru": "Sino que вводит то, что есть на самом деле: no puedo.",
+     "en": "Sino que introduces what is really the case: no puedo."
+    },
+    {
+     "text": "pueda",
+     "right": false,
+     "tag": "es-c1-subj-for-real-reason",
+     "ru": "Pueda годилось бы для отвергнутой причины. Но на уроке правда нельзя: no puedo.",
+     "en": "Pueda would suit a denied reason. But in class it really is not allowed: no puedo."
+    },
+    {
+     "text": "poder",
+     "right": false,
+     "tag": "es-c1-reason-infinitive",
+     "ru": "После sino que нужен глагол в форме «я», а не инфинитив: puedo.",
+     "en": "After sino que you need the verb in the form for I, not an infinitive: puedo."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Juego siempre con Ahri no porque sea la más fuerte, ___ me gusta su historia.",
+   "full": "Juego siempre con Ahri no porque sea la más fuerte, sino porque me gusta su historia.",
+   "options": [
+    {
+     "text": "sino porque",
+     "right": true,
+     "tag": null,
+     "ru": "Сила ни при чём, дело в истории героини: sino porque me gusta.",
+     "en": "Strength is not the reason, her story is: sino porque me gusta."
+    },
+    {
+     "text": "sino",
+     "right": false,
+     "tag": "es-a2-sino-without-que",
+     "ru": "Sino me gusta потеряло своё porque. Нужно sino porque me gusta.",
+     "en": "Sino me gusta has lost its porque. You need sino porque me gusta."
+    },
+    {
+     "text": "pero porque",
+     "right": false,
+     "tag": "es-c1-pero-porque-for-sino",
+     "ru": "После no porque настоящую причину присоединяют словом sino: sino porque me gusta.",
+     "en": "After no porque the real reason is joined with sino: sino porque me gusta."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "No es que el portátil esté roto: es que la batería ya ___ muy vieja.",
+   "full": "No es que el portátil esté roto: es que la batería ya es muy vieja.",
+   "options": [
+    {
+     "text": "ser",
+     "right": false,
+     "tag": "es-c1-reason-infinitive",
+     "ru": "La batería ser — подлежащее без согласованного глагола. Нужно es.",
+     "en": "In la batería ser the verb does not agree with its subject. You need es."
+    },
+    {
+     "text": "es",
+     "right": true,
+     "tag": null,
+     "ru": "Старая батарея — вот настоящая причина, поэтому обычная форма es.",
+     "en": "The old battery is the real reason, so the plain form es."
+    },
+    {
+     "text": "sea",
+     "right": false,
+     "tag": "es-c1-subj-for-real-reason",
+     "ru": "После утвердительного es que здесь факт, а не отвергнутая причина: es.",
+     "en": "Here es que states a fact, not a denied reason: es."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "No es que el doctor sea antipático: es que ___ más de cuarenta pacientes al día.",
+   "full": "No es que el doctor sea antipático: es que tiene más de cuarenta pacientes al día.",
+   "options": [
+    {
+     "text": "tiene",
+     "right": true,
+     "tag": null,
+     "ru": "Настоящая причина в том, что пациентов много. Это факт: tiene.",
+     "en": "The real reason is that he has so many patients. It is a fact: tiene."
+    },
+    {
+     "text": "tener",
+     "right": false,
+     "tag": "es-c1-reason-infinitive",
+     "ru": "После es que подлежащее то же, el doctor, и ему нужна личная форма: tiene.",
+     "en": "After es que the subject is still el doctor, and it needs a personal form: tiene."
+    },
+    {
+     "text": "tenga",
+     "right": false,
+     "tag": "es-c1-subj-for-real-reason",
+     "ru": "Рядом есть sea, но там причину отрицают. Здесь её утверждают: tiene.",
+     "en": "Sea stands nearby, but that reason is denied. This one is stated: tiene."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "antipático — неприятный, неприветливый"
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Не то чтобы я был голоден: просто торт очень вкусный»?",
+   "full": "No es que tenga hambre: es que la tarta está muy buena.",
+   "options": [
+    {
+     "text": "No es que tendré hambre: es que la tarta está muy buena.",
+     "right": false,
+     "tag": "es-c1-no-es-que-future",
+     "ru": "Tendré говорит о будущем голоде, а отвергается причина в настоящем: tenga.",
+     "en": "Tendré points to hunger later on, but a present reason is denied: tenga."
+    },
+    {
+     "text": "No es que tengo hambre: es que la tarta está muy buena.",
+     "right": false,
+     "tag": "es-c1-no-es-que-indicative",
+     "ru": "В живой речи tengo встречается, но по норме после no es que нужно tenga.",
+     "en": "Tengo is heard in everyday speech, but the norm after no es que is tenga."
+    },
+    {
+     "text": "No es que tenga hambre: es que la tarta está muy buena.",
+     "right": true,
+     "tag": null,
+     "ru": "«Не то чтобы» отвергает причину: no es que и субхунтив tenga.",
+     "en": "Not that I am hungry: a denied reason, no es que with the subjunctive tenga."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "pick_sentence",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Как сказать: «Дело не в том, что нам не везёт: просто другая команда лучше»?",
+   "full": "No es que tengamos mala suerte: es que el otro equipo es mejor.",
+   "options": [
+    {
+     "text": "No es que tengamos mala suerte: es que el otro equipo ser mejor.",
+     "right": false,
+     "tag": "es-c1-reason-infinitive",
+     "ru": "По-русски глагола нет вовсе, а по-испански нужна форма для el otro equipo: es.",
+     "en": "Russian has no verb here at all, but Spanish needs a form for el otro equipo: es."
+    },
+    {
+     "text": "No es que tengamos mala suerte: es que el otro equipo sea mejor.",
+     "right": false,
+     "tag": "es-c1-subj-for-real-reason",
+     "ru": "Sea повторяет форму первой части, но здесь причина настоящая: es mejor.",
+     "en": "Sea copies the mood of the first part, but this reason is the real one: es mejor."
+    },
+    {
+     "text": "No es que tengamos mala suerte: es que el otro equipo es mejor.",
+     "right": true,
+     "tag": null,
+     "ru": "Невезение отвергнуто, а сила соперника — факт: es mejor.",
+     "en": "Bad luck is denied, and the rivals' strength is a fact: es mejor."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "No es que los vecinos ___ ruidosos: es que las paredes son muy finas.",
+   "full": "No es que los vecinos sean ruidosos: es que las paredes son muy finas.",
+   "options": [
+    {
+     "text": "ser",
+     "right": false,
+     "tag": "es-c1-reason-infinitive",
+     "ru": "Los vecinos требует формы множественного числа, а не инфинитива: sean.",
+     "en": "Los vecinos needs a plural form, not the infinitive: sean."
+    },
+    {
+     "text": "son",
+     "right": false,
+     "tag": "es-c1-no-es-que-indicative",
+     "ru": "Son утверждает, что соседи шумные. В грамотной речи после no es que нужно sean.",
+     "en": "Son states that they are noisy. In careful speech no es que needs sean."
+    },
+    {
+     "text": "sean",
+     "right": true,
+     "tag": null,
+     "ru": "Соседи не виноваты: причина отвергнута, поэтому sean.",
+     "en": "The neighbours are not to blame: the reason is denied, so sean."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "pared — стена"
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "pick_reply",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Me contestas siempre con una palabra. ¿Estás molesto conmigo?",
+   "full": "No es que esté molesto: es que escribo muy despacio.",
+   "options": [
+    {
+     "text": "No es que esté molesto: es que escribo muy despacio.",
+     "right": true,
+     "tag": null,
+     "ru": "Обиду отрицает, поэтому субхунтив: no es que esté molesto.",
+     "en": "He denies being upset, so the subjunctive: no es que esté molesto."
+    },
+    {
+     "text": "No es que estar molesto: es que escribo muy despacio.",
+     "right": false,
+     "tag": "es-c1-reason-infinitive",
+     "ru": "Из estar не видно, что человек говорит о себе: no es que esté.",
+     "en": "Estar does not show that he speaks of himself: no es que esté."
+    },
+    {
+     "text": "No es que estoy molesto: es que escribo muy despacio.",
+     "right": false,
+     "tag": "es-c1-no-es-que-indicative",
+     "ru": "Так в разговоре бывает, но грамотная речь после no es que требует esté.",
+     "en": "This happens in conversation, but careful speech requires esté after no es que."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "¿No juegas esta noche? Te estamos esperando.",
+   "full": "No es que no quiera: es que me duele mucho la mano.",
+   "options": [
+    {
+     "text": "No es que no quiera: es que dolerme mucho la mano.",
+     "right": false,
+     "tag": "es-c1-reason-infinitive",
+     "ru": "Dolerme не согласовано с la mano. После es que нужно me duele.",
+     "en": "Dolerme does not agree with la mano. After es que you need me duele."
+    },
+    {
+     "text": "No es que no quiera: es que me duela mucho la mano.",
+     "right": false,
+     "tag": "es-c1-subj-for-real-reason",
+     "ru": "Quiera верно, но боль настоящая, её называют обычной формой: me duele.",
+     "en": "Quiera is right, but the pain is real and takes the plain form: me duele."
+    },
+    {
+     "text": "No es que no quiera: es que me duele mucho la mano.",
+     "right": true,
+     "tag": null,
+     "ru": "Желание есть, мешает рука. Это факт: es que me duele.",
+     "en": "The speaker does want to play, but the hand hurts. That is a fact: es que me duele."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿No te gusta mi pescado? No lo has tocado.",
+   "full": "No es que esté malo: es que ya he cenado en el trabajo.",
+   "options": [
+    {
+     "text": "No es que estar malo: es que ya he cenado en el trabajo.",
+     "right": false,
+     "tag": "es-c1-reason-infinitive",
+     "ru": "Речь о рыбе, а estar ни с чем не согласовано. Нужно no es que esté.",
+     "en": "It is about the fish, but estar agrees with nothing. You need no es que esté."
+    },
+    {
+     "text": "No es que esté malo: es que ya he cenado en el trabajo.",
+     "right": true,
+     "tag": null,
+     "ru": "Рыба хорошая, причина не в ней: no es que esté malo.",
+     "en": "The fish is fine and is not the reason: no es que esté malo."
+    },
+    {
+     "text": "No es que está malo: es que ya he cenado en el trabajo.",
+     "right": false,
+     "tag": "es-c1-no-es-que-indicative",
+     "ru": "Está malo само по себе значит, что рыба плохая. По норме после no es que нужно esté.",
+     "en": "Está malo by itself says the fish is bad. The norm after no es que is esté."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "No es que ___ miedo de su equipo: es que hoy solo somos cuatro.",
+   "full": "No es que tenga miedo de su equipo: es que hoy solo somos cuatro.",
+   "options": [
+    {
+     "text": "tenga",
+     "right": true,
+     "tag": null,
+     "ru": "Страх отрицаем, настоящая причина дальше: no es que tenga miedo.",
+     "en": "Fear is denied, and the real reason comes next: no es que tenga miedo."
+    },
+    {
+     "text": "tendré",
+     "right": false,
+     "tag": "es-c1-no-es-que-future",
+     "ru": "Речь о сегодняшнем дне, и причина отвергнута: не tendré, а tenga.",
+     "en": "It is about today, and the reason is denied: tenga, not tendré."
+    },
+    {
+     "text": "tengo",
+     "right": false,
+     "tag": "es-c1-no-es-que-indicative",
+     "ru": "По норме после no es que не tengo, а субхунтив tenga: этой причины как раз нет.",
+     "en": "By the norm no es que takes the subjunctive tenga, not tengo: this is not the reason."
+    },
+    {
+     "text": "tener",
+     "right": false,
+     "tag": "es-c1-reason-infinitive",
+     "ru": "После que здесь нужен глагол в личной форме, а не инфинитив tener: tenga.",
+     "en": "After que here the verb needs a personal form, not the infinitive tener: tenga."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Дело не в том, что квартира нам не нравится: просто она далеко от метро»?",
+   "full": "No es que el piso no nos guste: es que está lejos del metro.",
+   "options": [
+    {
+     "text": "No es que el piso no nos guste: es que esté lejos del metro.",
+     "right": false,
+     "tag": "es-c1-subj-for-real-reason",
+     "ru": "Guste на месте, а esté лишнее: квартира действительно далеко, está.",
+     "en": "Guste is right, but esté is not: the flat really is far away, está."
+    },
+    {
+     "text": "No es que el piso no nos guste: es que estar lejos del metro.",
+     "right": false,
+     "tag": "es-c1-reason-infinitive",
+     "ru": "«Быть далеко» без лица не годится после es que: нужно está.",
+     "en": "The infinitive has no person, and that does not work after es que here: está."
+    },
+    {
+     "text": "No es que el piso no nos guste: es que está lejos del metro.",
+     "right": true,
+     "tag": null,
+     "ru": "Настоящая причина — расстояние, о ней обычной формой: está lejos.",
+     "en": "The real reason is the distance, told in the plain form: está lejos."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Я поднимаюсь по лестнице не потому, что мне нравится, а потому, что не работает лифт»?",
+   "full": "Subo por la escalera no porque me guste, sino porque no funciona el ascensor.",
+   "options": [
+    {
+     "text": "Subo por la escalera no porque me guste, pero porque no funciona el ascensor.",
+     "right": false,
+     "tag": "es-c1-pero-porque-for-sino",
+     "ru": "Pero — это «но». Русское «а» после «не потому» передаёт sino: sino porque.",
+     "en": "Pero does not correct a denied reason. That is the job of sino: sino porque."
+    },
+    {
+     "text": "Subo por la escalera no porque me guste, sino porque no funciona el ascensor.",
+     "right": true,
+     "tag": null,
+     "ru": "«А потому, что» после отрицания — sino porque.",
+     "en": "But because, after a negative, is sino porque."
+    },
+    {
+     "text": "Subo por la escalera no porque me guste, sino no funciona el ascensor.",
+     "right": false,
+     "tag": "es-a2-sino-without-que",
+     "ru": "Перед фразой с глаголом funciona после sino пропущено porque: sino porque no funciona.",
+     "en": "Porque is missing after sino, before the clause with funciona: sino porque no funciona."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "No es que no me apetezca salir: es que ___ muy cansada.",
+   "full": "No es que no me apetezca salir: es que estoy muy cansada.",
+   "options": [
+    {
+     "text": "estar",
+     "right": false,
+     "tag": "es-c1-reason-infinitive",
+     "ru": "Устала сама говорящая, и глагол должен показать «я», а инфинитив этого не делает: estoy.",
+     "en": "I am the one who is tired, and the verb shows it: estoy."
+    },
+    {
+     "text": "esté",
+     "right": false,
+     "tag": "es-c1-subj-for-real-reason",
+     "ru": "Субхунтив остаётся в первой части, где no es que. Настоящая причина — estoy.",
+     "en": "The subjunctive stays in the first part, with no es que. The real reason is estoy."
+    },
+    {
+     "text": "estoy",
+     "right": true,
+     "tag": null,
+     "ru": "После es que названа настоящая причина, это факт: estoy cansada.",
+     "en": "Es que gives the real reason, and it is a fact: estoy cansada."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "me apetece — мне хочется"
+  },
+  {
+   "theme": "es-c1-no-es-que",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Как сказать: «Я хочу получить эту должность не потому, что там хорошо платят, а потому, что хочу учиться»?",
+   "full": "Quiero este puesto no porque paguen bien, sino porque quiero aprender.",
+   "options": [
+    {
+     "text": "Quiero este puesto no porque paguen bien, sino porque quiero aprender.",
+     "right": true,
+     "tag": null,
+     "ru": "Деньги — отвергнутая причина, учёба — настоящая: no porque…, sino porque.",
+     "en": "Money is the denied reason, learning is the real one: no porque…, sino porque."
+    },
+    {
+     "text": "Quiero este puesto no porque paguen bien, pero porque quiero aprender.",
+     "right": false,
+     "tag": "es-c1-pero-porque-for-sino",
+     "ru": "Pero porque здесь калька: вторая причина исправляет первую, нужно sino porque.",
+     "en": "The second reason corrects the first, so pero porque is wrong here: sino porque."
+    },
+    {
+     "text": "Quiero este puesto no porque paguen bien, sino quiero aprender.",
+     "right": false,
+     "tag": "es-a2-sino-without-que",
+     "ru": "Обе причины вводит porque, и во второй раз его тоже нельзя пропустить: sino porque quiero.",
+     "en": "Porque introduces both reasons and cannot be left out the second time: sino porque quiero."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "pick_sentence",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Как сказать: «Отправляю тебе адрес ещё раз на случай, если он тебе нужен»?",
+   "full": "Te mando otra vez la dirección, por si la necesitas.",
+   "options": [
+    {
+     "text": "Te mando otra vez la dirección, por si que la necesitas.",
+     "right": false,
+     "tag": "es-c1-por-si-que",
+     "ru": "Que часто стоит между частями фразы, но не после por si: por si la necesitas.",
+     "en": "Que often links clauses, but not after por si: por si la necesitas."
+    },
+    {
+     "text": "Te mando otra vez la dirección, por si la necesitas.",
+     "right": true,
+     "tag": null,
+     "ru": "Адрес, может, и не понадобится, но пусть будет: por si la necesitas.",
+     "en": "The address may not be needed, but here it is: por si la necesitas."
+    },
+    {
+     "text": "Te mando otra vez la dirección, por la necesitas.",
+     "right": false,
+     "tag": "es-c1-por-without-si",
+     "ru": "Без si не видно, что это лишь возможность: por si la necesitas.",
+     "en": "Without si nothing shows that it is only a possibility: por si la necesitas."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "pick_sentence",
+   "interest": "overwatch",
+   "contrast": false,
+   "sentence": "Как сказать: «Судя по тому, что я слышу, вражеская команда уже за дверью»?",
+   "full": "Por lo que oigo, el equipo enemigo ya está detrás de la puerta.",
+   "options": [
+    {
+     "text": "Lo que oigo, el equipo enemigo ya está detrás de la puerta.",
+     "right": false,
+     "tag": "es-c1-lo-que-yo-se",
+     "ru": "«То, что я слышу» — ещё не «судя по тому, что слышу». Добавь por: por lo que oigo.",
+     "en": "The thing I hear is not yet judging by what I hear. Add por: por lo que oigo."
+    },
+    {
+     "text": "Por lo que oigo, el equipo enemigo ya está detrás de la puerta.",
+     "right": true,
+     "tag": null,
+     "ru": "Шаги слышны сейчас, поэтому por lo que oigo.",
+     "en": "The steps can be heard now, so por lo que oigo."
+    },
+    {
+     "text": "Por lo que oiga, el equipo enemigo ya está detrás de la puerta.",
+     "right": false,
+     "tag": "es-c1-por-lo-que-subjunctive",
+     "ru": "Oiga говорит о том, что ещё только услышу. Я слышу их уже сейчас: oigo.",
+     "en": "Oiga would be about what I may hear later. I can hear them already: oigo."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "pick_reply",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "¿Jugamos otra partida? Son solo las dos de la mañana.",
+   "full": "Vale, pero cierra tu puerta, no sea que nos oigan tus padres.",
+   "options": [
+    {
+     "text": "Vale, pero cierra tu puerta, no sea que nos oigan tus padres.",
+     "right": true,
+     "tag": null,
+     "ru": "Дверь закрывают из опасения: no sea que nos oigan.",
+     "en": "The door is closed for fear of being heard: no sea que nos oigan."
+    },
+    {
+     "text": "Vale, pero cierra tu puerta, no sea que nos oyen tus padres.",
+     "right": false,
+     "tag": "es-c1-indicative-in-que-turn",
+     "ru": "Oyen значило бы, что родители уже слышат. Для «как бы не услышали» нужно oigan.",
+     "en": "Oyen would mean they can hear us already. For the fear that they may, use oigan."
+    },
+    {
+     "text": "Vale, pero cierra tu puerta, no sea que nos oirán tus padres.",
+     "right": false,
+     "tag": "es-c1-no-sea-que-future",
+     "ru": "«А то услышат» хочется сказать через oirán, но no sea que требует oigan.",
+     "en": "The Russian future suggests oirán, but no sea que requires oigan."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¡Ya estoy aquí! Perdón, he perdido el autobús.",
+   "full": "Tranquilo. Por lo que veo, todavía no ha llegado nadie.",
+   "options": [
+    {
+     "text": "Tranquilo. Por lo que vea, todavía no ha llegado nadie.",
+     "right": false,
+     "tag": "es-c1-por-lo-que-subjunctive",
+     "ru": "Пустую комнату видно уже сейчас, субхунтиву здесь не место: por lo que veo.",
+     "en": "The empty room can be seen already, so there is no place for the subjunctive: por lo que veo."
+    },
+    {
+     "text": "Tranquilo. Por lo que veo, todavía no ha llegado nadie.",
+     "right": true,
+     "tag": null,
+     "ru": "Вокруг пусто, и это видно: por lo que veo.",
+     "en": "The place is empty, and that is plain to see: por lo que veo."
+    },
+    {
+     "text": "Tranquilo. Por lo que ver, todavía no ha llegado nadie.",
+     "right": false,
+     "tag": "es-c1-infinitive-in-set-turn",
+     "ru": "После por lo que вместо инфинитива ver нужна форма «я вижу»: veo.",
+     "en": "After por lo que you need the form for I see, not the infinitive ver: veo."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Compra más pan, ___ a cenar los primos.",
+   "full": "Compra más pan, por si se quedan a cenar los primos.",
+   "options": [
+    {
+     "text": "por se quedan",
+     "right": false,
+     "tag": "es-c1-por-without-si",
+     "ru": "Пропало si, а без него нет «если»: por si se quedan.",
+     "en": "Si is lost, and without it there is no if: por si se quedan."
+    },
+    {
+     "text": "por si se quedan",
+     "right": true,
+     "tag": null,
+     "ru": "Хлеб берут про запас: por si se quedan, «на случай, если останутся».",
+     "en": "The extra bread is a precaution: por si se quedan, in case they stay."
+    },
+    {
+     "text": "por si quedarse",
+     "right": false,
+     "tag": "es-c1-infinitive-in-set-turn",
+     "ru": "Останутся двоюродные братья, глагол во множественном числе: por si se quedan.",
+     "en": "The cousins may stay, so the verb is plural: por si se quedan."
+    },
+    {
+     "text": "por si que se quedan",
+     "right": false,
+     "tag": "es-c1-por-si-que",
+     "ru": "Que здесь лишнее, хватает двух слов por si: por si se quedan.",
+     "en": "Que is not needed here. The two words por si are enough: por si se quedan."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "___, os habéis comido toda la tarta: solo queda el plato.",
+   "full": "Por lo que veo, os habéis comido toda la tarta: solo queda el plato.",
+   "options": [
+    {
+     "text": "Por lo que vea",
+     "right": false,
+     "tag": "es-c1-por-lo-que-subjunctive",
+     "ru": "Пустую тарелку я вижу сейчас, это факт, а не «что увижу»: por lo que veo.",
+     "en": "I see the empty plate right now. It is a fact: por lo que veo."
+    },
+    {
+     "text": "Lo que veo",
+     "right": false,
+     "tag": "es-c1-lo-que-yo-se",
+     "ru": "Без por получается «то, что я вижу», и фраза не складывается: por lo que veo.",
+     "en": "Without por it means the thing I see, and the sentence breaks: por lo que veo."
+    },
+    {
+     "text": "Por lo que veo",
+     "right": true,
+     "tag": null,
+     "ru": "Вывод из того, что перед глазами: por lo que veo, с обычной формой.",
+     "en": "A conclusion from what is before my eyes: por lo que veo, with the plain form."
+    },
+    {
+     "text": "Por lo que ver",
+     "right": false,
+     "tag": "es-c1-infinitive-in-set-turn",
+     "ru": "Вижу я, и глагол должен это показать: por lo que veo.",
+     "en": "I am the one who sees, and the verb has to show it: por lo que veo."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Я беру с собой книгу на случай, если поезд опоздает»?",
+   "full": "Me llevo un libro, por si el tren llega tarde.",
+   "options": [
+    {
+     "text": "Me llevo un libro, por si el tren llega tarde.",
+     "right": true,
+     "tag": null,
+     "ru": "«На случай, если» — два слова, por si, и настоящее время llega.",
+     "en": "In case is two words, por si, with the present llega."
+    },
+    {
+     "text": "Me llevo un libro, por el tren llega tarde.",
+     "right": false,
+     "tag": "es-c1-por-without-si",
+     "ru": "Por el tren — это «из-за поезда». «Если» передаёт si: por si el tren llega tarde.",
+     "en": "Por el tren means because of the train. In case needs si: por si el tren llega tarde."
+    },
+    {
+     "text": "Me llevo un libro, por si que el tren llega tarde.",
+     "right": false,
+     "tag": "es-c1-por-si-que",
+     "ru": "После por si сразу идёт фраза, без que: por si el tren llega tarde.",
+     "en": "The clause follows por si directly, with no que: por si el tren llega tarde."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Por qué has comprado tres entradas? Somos dos.",
+   "full": "Por si viene también mi hermana.",
+   "options": [
+    {
+     "text": "Por si que viene también mi hermana.",
+     "right": false,
+     "tag": "es-c1-por-si-que",
+     "ru": "Por si не нуждается в que, глагол идёт следом: por si viene.",
+     "en": "Por si does not need que. The verb comes next: por si viene."
+    },
+    {
+     "text": "Por viene también mi hermana.",
+     "right": false,
+     "tag": "es-c1-por-without-si",
+     "ru": "Между por и глаголом потерялось si: por si viene.",
+     "en": "Si has got lost between por and the verb: por si viene."
+    },
+    {
+     "text": "Por si viene también mi hermana.",
+     "right": true,
+     "tag": null,
+     "ru": "Третий билет куплен про запас: por si viene.",
+     "en": "The third ticket is a precaution: por si viene."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "fill_gap",
+   "interest": "lol",
+   "contrast": false,
+   "sentence": "Baja a por la cena antes de la partida, no sea que ___ el restaurante.",
+   "full": "Baja a por la cena antes de la partida, no sea que cierre el restaurante.",
+   "options": [
+    {
+     "text": "cierre",
+     "right": true,
+     "tag": null,
+     "ru": "Советуют поспешить, чтобы не оказалось закрыто: no sea que cierre.",
+     "en": "The advice is to hurry in case it closes: no sea que cierre."
+    },
+    {
+     "text": "cerrará",
+     "right": false,
+     "tag": "es-c1-no-sea-que-future",
+     "ru": "Риск впереди, но no sea que передаёт его субхунтивом, а не будущим: cierre.",
+     "en": "The risk lies ahead, but no sea que takes the subjunctive for it, not the future: cierre."
+    },
+    {
+     "text": "cierra",
+     "right": false,
+     "tag": "es-c1-indicative-in-que-turn",
+     "ru": "Обычное настоящее cierra после no sea que не ставят, нужен субхунтив: cierre.",
+     "en": "The plain present cierra does not follow no sea que. You need the subjunctive cierre."
+    },
+    {
+     "text": "cerrar",
+     "right": false,
+     "tag": "es-c1-infinitive-in-set-turn",
+     "ru": "Закрыться может ресторан, и глагол должен с ним согласоваться: cierre.",
+     "en": "It is the restaurant that may close, and the verb has to agree with it: cierre."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "pick_sentence",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "Как сказать: «Судя по тому, что я тут читаю, принтер не работает с этой программой»?",
+   "full": "Por lo que leo aquí, la impresora no funciona con este programa.",
+   "options": [
+    {
+     "text": "Por lo que leo aquí, la impresora no funciona con este programa.",
+     "right": true,
+     "tag": null,
+     "ru": "Источник сведений вводит por lo que, глагол в обычной форме: leo.",
+     "en": "Por lo que introduces the source, and the verb is in the plain form: leo."
+    },
+    {
+     "text": "Por lo que lea aquí, la impresora no funciona con este programa.",
+     "right": false,
+     "tag": "es-c1-por-lo-que-subjunctive",
+     "ru": "«Читаю» — это leo. Субхунтив lea о прочитанном сейчас не подходит.",
+     "en": "I am reading is leo. The subjunctive lea does not fit what is being read now."
+    },
+    {
+     "text": "Lo que leo aquí, la impresora no funciona con este programa.",
+     "right": false,
+     "tag": "es-c1-lo-que-yo-se",
+     "ru": "Начало фразы повисло: перед lo que здесь нужен предлог por.",
+     "en": "The opening hangs loose: lo que needs the preposition por before it here."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "fill_gap",
+   "interest": "chatting",
+   "contrast": false,
+   "sentence": "Por lo que ___, estás en un bar: hay música y mucha gente hablando.",
+   "full": "Por lo que oigo, estás en un bar: hay música y mucha gente hablando.",
+   "options": [
+    {
+     "text": "oír",
+     "right": false,
+     "tag": "es-c1-infinitive-in-set-turn",
+     "ru": "Глагол oír здесь надо поставить в форму «я»: por lo que oigo.",
+     "en": "The verb oír has to take the form for I here: por lo que oigo."
+    },
+    {
+     "text": "oigo",
+     "right": true,
+     "tag": null,
+     "ru": "Я слышу музыку и голоса, это факт: por lo que oigo.",
+     "en": "I can hear music and voices, and that is a fact: por lo que oigo."
+    },
+    {
+     "text": "oiga",
+     "right": false,
+     "tag": "es-c1-por-lo-que-subjunctive",
+     "ru": "Музыка звучит сейчас, поэтому субхунтив oiga не к месту: por lo que oigo.",
+     "en": "The music is playing now, so the subjunctive oiga is out of place: por lo que oigo."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "___, en este edificio nunca ha vivido ningún Andrés.",
+   "full": "Que yo recuerde, en este edificio nunca ha vivido ningún Andrés.",
+   "options": [
+    {
+     "text": "Que yo recordar",
+     "right": false,
+     "tag": "es-c1-infinitive-in-set-turn",
+     "ru": "При yo глагол не может остаться инфинитивом: que yo recuerde.",
+     "en": "With yo the verb cannot stay an infinitive: que yo recuerde."
+    },
+    {
+     "text": "Que yo recuerdo",
+     "right": false,
+     "tag": "es-c1-indicative-in-que-turn",
+     "ru": "По-русски «помню» — обычная форма, но в этом обороте нужен субхунтив: que yo recuerde.",
+     "en": "Russian has a plain form here, but this turn takes the subjunctive: que yo recuerde."
+    },
+    {
+     "text": "Que yo recuerde",
+     "right": true,
+     "tag": null,
+     "ru": "«Насколько я помню»: que yo и субхунтив recuerde.",
+     "en": "As far as I remember: que yo with the subjunctive recuerde."
+    },
+    {
+     "text": "Lo que yo recuerdo",
+     "right": false,
+     "tag": "es-c1-lo-que-yo-se",
+     "ru": "Это «то, что я помню», и с остальной фразой оно не связано. Нужно que yo recuerde.",
+     "en": "This means the thing I remember, and it does not join the rest. You need que yo recuerde."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "pick_reply",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "¿Quién tiene llave del garaje?",
+   "full": "Que yo sepa, solo la tiene el portero.",
+   "options": [
+    {
+     "text": "Que yo sepa, solo la tiene el portero.",
+     "right": true,
+     "tag": null,
+     "ru": "Говорящий не вполне уверен и оговаривается: que yo sepa.",
+     "en": "The speaker is not quite sure and says so: que yo sepa."
+    },
+    {
+     "text": "Que yo sé, solo la tiene el portero.",
+     "right": false,
+     "tag": "es-c1-indicative-in-que-turn",
+     "ru": "Для оговорки «насколько я знаю» формы sé мало, que yo ведёт за собой sepa.",
+     "en": "For as far as I know, sé will not do: que yo is followed by sepa."
+    },
+    {
+     "text": "Lo que yo sé, solo la tiene el portero.",
+     "right": false,
+     "tag": "es-c1-lo-que-yo-se",
+     "ru": "С lo que перед запятой ответ распадается на два куска. Верно que yo sepa.",
+     "en": "With lo que before the comma the reply falls into two pieces. Say que yo sepa."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "portero — консьерж"
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Habla más bajo, no sea que se ___ el niño.",
+   "full": "Habla más bajo, no sea que se despierte el niño.",
+   "options": [
+    {
+     "text": "despierta",
+     "right": false,
+     "tag": "es-c1-indicative-in-que-turn",
+     "ru": "Despierta сообщило бы, что он просыпается. А этого только опасаются: no sea que se despierte.",
+     "en": "Despierta would report that he is waking up. It is only feared: no sea que se despierte."
+    },
+    {
+     "text": "despierte",
+     "right": true,
+     "tag": null,
+     "ru": "Опасение «как бы не проснулся»: no sea que и субхунтив despierte.",
+     "en": "A fear that he may wake up: no sea que with the subjunctive despierte."
+    },
+    {
+     "text": "despertar",
+     "right": false,
+     "tag": "es-c1-infinitive-in-set-turn",
+     "ru": "У el niño должен быть глагол в личной форме: no sea que se despierte.",
+     "en": "El niño needs a verb in a personal form: no sea que se despierte."
+    },
+    {
+     "text": "despertará",
+     "right": false,
+     "tag": "es-c1-no-sea-que-future",
+     "ru": "«А то проснётся» по-русски будущее, но после no sea que стоит despierte.",
+     "en": "Russian has a future here, but no sea que takes despierte."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Судя по тому, что я вижу, новый диван тебе не нравится»?",
+   "full": "Por lo que veo, no te gusta el sofá nuevo.",
+   "options": [
+    {
+     "text": "Por lo que vea, no te gusta el sofá nuevo.",
+     "right": false,
+     "tag": "es-c1-por-lo-que-subjunctive",
+     "ru": "Vea стоит после que yo, а с por lo que о том, что вижу сейчас, — veo.",
+     "en": "Vea stands after que yo. With por lo que, for what I see now, it is veo."
+    },
+    {
+     "text": "Por lo que veo, no te gusta el sofá nuevo.",
+     "right": true,
+     "tag": null,
+     "ru": "«Судя по тому, что» — por lo que, «вижу» — veo.",
+     "en": "Judging by what is por lo que, and I see is veo."
+    },
+    {
+     "text": "Lo que veo, no te gusta el sofá nuevo.",
+     "right": false,
+     "tag": "es-c1-lo-que-yo-se",
+     "ru": "«Судя по» выпало, осталось «то, что я вижу»: нужно por lo que veo.",
+     "en": "Judging by has dropped out and only the thing I see is left: you need por lo que veo."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "fill_gap",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Por lo que ___ en la radiografía, no hay nada roto.",
+   "full": "Por lo que veo en la radiografía, no hay nada roto.",
+   "options": [
+    {
+     "text": "ver",
+     "right": false,
+     "tag": "es-c1-infinitive-in-set-turn",
+     "ru": "По ver не понять, кто смотрит на снимок. Врач говорит о себе: veo.",
+     "en": "Ver does not say who is looking at the X-ray. The doctor speaks of himself or herself: veo."
+    },
+    {
+     "text": "vea",
+     "right": false,
+     "tag": "es-c1-por-lo-que-subjunctive",
+     "ru": "Vea подходит к que yo. После por lo que о видимом сейчас говорят veo.",
+     "en": "Vea goes with que yo. After por lo que, for what is seen now, you need veo."
+    },
+    {
+     "text": "veo",
+     "right": true,
+     "tag": null,
+     "ru": "Врач смотрит на снимок и говорит о том, что есть: por lo que veo.",
+     "en": "The doctor is looking at the X-ray and speaks of what is there: por lo que veo."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "radiografía — рентгеновский снимок"
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "fill_gap",
+   "interest": "tech",
+   "contrast": false,
+   "sentence": "___, esta aplicación no funciona sin internet.",
+   "full": "Que yo sepa, esta aplicación no funciona sin internet.",
+   "options": [
+    {
+     "text": "Que yo saber",
+     "right": false,
+     "tag": "es-c1-infinitive-in-set-turn",
+     "ru": "В обороте с yo форма застывшая, и это не saber, а sepa: que yo sepa.",
+     "en": "The form in this turn is fixed, and it is sepa, not saber: que yo sepa."
+    },
+    {
+     "text": "Lo que yo sé",
+     "right": false,
+     "tag": "es-c1-lo-que-yo-se",
+     "ru": "«То, что я знаю» здесь ни к чему не присоединено. Оговорка звучит так: que yo sepa.",
+     "en": "What I know is not attached to anything here. The turn is que yo sepa."
+    },
+    {
+     "text": "Que yo sé",
+     "right": false,
+     "tag": "es-c1-indicative-in-que-turn",
+     "ru": "Que yo просит субхунтив, а sé — обычная форма: que yo sepa.",
+     "en": "Que yo asks for the subjunctive, and sé is the plain form: que yo sepa."
+    },
+    {
+     "text": "Que yo sepa",
+     "right": true,
+     "tag": null,
+     "ru": "Оговорка «насколько я знаю»: que yo sepa.",
+     "en": "A limit on what I say, as far as I know: que yo sepa."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "fill_gap",
+   "interest": "marvel_rivals",
+   "contrast": false,
+   "sentence": "Que yo ___, no queda ningún enemigo en esta sala.",
+   "full": "Que yo vea, no queda ningún enemigo en esta sala.",
+   "options": [
+    {
+     "text": "vea",
+     "right": true,
+     "tag": null,
+     "ru": "Осторожная оговорка «насколько я вижу»: que yo vea, с субхунтивом.",
+     "en": "A careful limit, as far as I can see: que yo vea, with the subjunctive."
+    },
+    {
+     "text": "ver",
+     "right": false,
+     "tag": "es-c1-infinitive-in-set-turn",
+     "ru": "Рядом yo, поэтому инфинитив ver надо изменить: que yo vea.",
+     "en": "Yo stands next to it, so the infinitive ver has to change: que yo vea."
+    },
+    {
+     "text": "veo",
+     "right": false,
+     "tag": "es-c1-indicative-in-que-turn",
+     "ru": "Veo подошло бы к por lo que. После que yo здесь нужно vea.",
+     "en": "Veo would go with por lo que. After que yo you need vea here."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Por lo que ___ en este cartel, hoy la piscina cierra a las dos.",
+   "full": "Por lo que leo en este cartel, hoy la piscina cierra a las dos.",
+   "options": [
+    {
+     "text": "leer",
+     "right": false,
+     "tag": "es-c1-infinitive-in-set-turn",
+     "ru": "«Судя по прочитанному» требует глагола с лицом: por lo que leo.",
+     "en": "This turn needs a verb with a person: por lo que leo."
+    },
+    {
+     "text": "leo",
+     "right": true,
+     "tag": null,
+     "ru": "Объявление я читаю сейчас, поэтому обычная форма: por lo que leo.",
+     "en": "I am reading the notice now, so the plain form: por lo que leo."
+    },
+    {
+     "text": "lea",
+     "right": false,
+     "tag": "es-c1-por-lo-que-subjunctive",
+     "ru": "Объявление перед глазами, сомневаться не в чем: не lea, а leo.",
+     "en": "The notice is right here and there is nothing to doubt: leo, not lea."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": "cartel — объявление, плакат"
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "fill_gap",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "___ en su currículum, usted ha trabajado en tres países.",
+   "full": "Por lo que leo en su currículum, usted ha trabajado en tres países.",
+   "options": [
+    {
+     "text": "Por lo que leo",
+     "right": true,
+     "tag": null,
+     "ru": "«Судя по тому, что читаю» — por lo que leo: резюме лежит передо мной.",
+     "en": "Judging by what I read: por lo que leo. The CV is in front of me."
+    },
+    {
+     "text": "Por lo que leer",
+     "right": false,
+     "tag": "es-c1-infinitive-in-set-turn",
+     "ru": "Leer после por lo que осталось без лица: por lo que leo.",
+     "en": "Leer has no person after por lo que: por lo que leo."
+    },
+    {
+     "text": "Por lo que lea",
+     "right": false,
+     "tag": "es-c1-por-lo-que-subjunctive",
+     "ru": "Субхунтив lea здесь не нужен: текст читают прямо сейчас, por lo que leo.",
+     "en": "The subjunctive lea is not needed here: the text is being read right now, por lo que leo."
+    },
+    {
+     "text": "Lo que leo",
+     "right": false,
+     "tag": "es-c1-lo-que-yo-se",
+     "ru": "Пропущено por, с него начинается «судя по»: por lo que leo.",
+     "en": "Por is missing, and judging by starts with it: por lo que leo."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "pick_sentence",
+   "interest": "medicine",
+   "contrast": false,
+   "sentence": "Как сказать: «Насколько я знаю, у пациента ни на что нет аллергии»?",
+   "full": "Que yo sepa, el paciente no tiene alergia a nada.",
+   "options": [
+    {
+     "text": "Que yo sé, el paciente no tiene alergia a nada.",
+     "right": false,
+     "tag": "es-c1-indicative-in-que-turn",
+     "ru": "«Знаю» переведено дословно. В этом обороте не sé, а sepa.",
+     "en": "This copies the plain Russian form. The turn has sepa, not sé."
+    },
+    {
+     "text": "Lo que yo sé, el paciente no tiene alergia a nada.",
+     "right": false,
+     "tag": "es-c1-lo-que-yo-se",
+     "ru": "Lo que yo sé — «то, что я знаю». Для «насколько» нужно que yo sepa.",
+     "en": "Lo que yo sé is the thing that I know. As far as I know is que yo sepa."
+    },
+    {
+     "text": "Que yo sepa, el paciente no tiene alergia a nada.",
+     "right": true,
+     "tag": null,
+     "ru": "«Насколько я знаю» — que yo sepa, с субхунтивом от saber.",
+     "en": "As far as I know is que yo sepa, with the subjunctive of saber."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "pick_sentence",
+   "interest": "interviews",
+   "contrast": false,
+   "sentence": "Как сказать: «Распечатай резюме на случай, если его у тебя попросят»?",
+   "full": "Imprime el currículum, por si te lo piden.",
+   "options": [
+    {
+     "text": "Imprime el currículum, por si te lo piden.",
+     "right": true,
+     "tag": null,
+     "ru": "Запасной вариант на случай просьбы: por si te lo piden.",
+     "en": "A precaution in case they ask: por si te lo piden."
+    },
+    {
+     "text": "Imprime el currículum, por te lo piden.",
+     "right": false,
+     "tag": "es-c1-por-without-si",
+     "ru": "Одно por не значит «на случай, если». Нужно por si te lo piden.",
+     "en": "Por alone does not mean in case. You need por si te lo piden."
+    },
+    {
+     "text": "Imprime el currículum, por si que te lo piden.",
+     "right": false,
+     "tag": "es-c1-por-si-que",
+     "ru": "Русское «если» — одно si, второго союза que не нужно: por si te lo piden.",
+     "en": "The single word si says it, and a second link que is not needed: por si te lo piden."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "fill_gap",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Deja una luz encendida, por si ___ miedo el niño.",
+   "full": "Deja una luz encendida, por si tiene miedo el niño.",
+   "options": [
+    {
+     "text": "tener",
+     "right": false,
+     "tag": "es-c1-infinitive-in-set-turn",
+     "ru": "Бояться может ребёнок, поэтому нужна личная форма: por si tiene.",
+     "en": "It is the child who may be afraid, so you need a personal form: por si tiene."
+    },
+    {
+     "text": "que tiene",
+     "right": false,
+     "tag": "es-c1-por-si-que",
+     "ru": "В por si уже есть «если», que к нему не добавляют: por si tiene.",
+     "en": "Por si already contains if, and que is not added to it: por si tiene."
+    },
+    {
+     "text": "tiene",
+     "right": true,
+     "tag": null,
+     "ru": "«На случай, если» — por si, дальше сразу глагол в обычной форме: tiene.",
+     "en": "In case is por si, followed directly by the verb in its plain form: tiene."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  },
+  {
+   "theme": "es-c1-que-yo-sepa",
+   "kind": "pick_sentence",
+   "interest": "general",
+   "contrast": false,
+   "sentence": "Как сказать: «Возьми такси, а то ещё опоздаешь на поезд»?",
+   "full": "Toma un taxi, no sea que pierdas el tren.",
+   "options": [
+    {
+     "text": "Toma un taxi, no sea que perderás el tren.",
+     "right": false,
+     "tag": "es-c1-no-sea-que-future",
+     "ru": "Русское «опоздаешь» — будущее, но после no sea que нужно pierdas.",
+     "en": "The Russian verb is in the future, but no sea que needs pierdas."
+    },
+    {
+     "text": "Toma un taxi, no sea que pierdes el tren.",
+     "right": false,
+     "tag": "es-c1-indicative-in-que-turn",
+     "ru": "Поезд ещё не упущен, это лишь опасение: не pierdes, а pierdas.",
+     "en": "The train is not missed yet, it is only a fear: pierdas, not pierdes."
+    },
+    {
+     "text": "Toma un taxi, no sea que pierdas el tren.",
+     "right": true,
+     "tag": null,
+     "ru": "«А то ещё» с опасением — no sea que и субхунтив pierdas.",
+     "en": "A warning, or you may miss it: no sea que with the subjunctive pierdas."
+    }
+   ],
+   "translation_ru": null,
+   "gloss": null
+  }
+ ],
+ "placement": []
+}
