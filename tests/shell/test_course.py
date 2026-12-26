@@ -38,7 +38,8 @@ from coach.content.fixture import fixture_themes
 from coach.content.model import FAMILIES as FAMILY_NAMES
 from coach.content.model import Content
 from coach.content.notes_load import load_notes, pack_notes, parse_notes_file
-from coach.engine.codec import notebook_from_json
+from coach.engine.adopt import thin
+from coach.engine.codec import notebook_from_json, notebook_to_json
 from coach.engine.levels import Level
 from coach.engine.notebook import Answer, AnswerKind, Notebook, Outcome, TagHit, ThemeState, progress_of
 from coach.engine.session import new_notebook, next_request, record_answer
@@ -535,7 +536,9 @@ async def test_with_no_new_stock_a_load_changes_the_26s_order_and_prerequisites_
     assert (dict(loaded.tmap.families) == dict(present.tmap.families)) is with_notes
     held = await open_each(pool, contents, learners)
     adopted = await stored(pool)
-    assert [row["body"] for row in adopted["notebooks"]] == [row["body"] for row in before["notebooks"]]
+    assert [row["body"] for row in adopted["notebooks"]] == [
+        notebook_to_json(thin(notebook_from_json(row["body"]), loaded.tmap)) for row in before["notebooks"]
+    ]
     assert {row["map_version"] for row in adopted["notebooks"]} == {loaded.map_version}
     assert sorted(notebook_from_json(row["body"]).level for row in adopted["notebooks"]) == sorted(held)
 

@@ -1,13 +1,14 @@
 """Adopting a changed theme map: a stored notebook brought in step with a map that gained or lost themes or a mistake
-family."""
+family. And the short form a notebook is stored in (``thin``), which leaves out what the map alone tells."""
 
 from dataclasses import replace
 
-from coach.engine.notebook import DayState, ExerciseRequest, Notebook, Purpose, ThemeProgress, ThemeState, with_progress
+from coach.engine.levels import Level
+from coach.engine.notebook import DayState, ExerciseRequest, Notebook, Purpose, ThemeProgress, ThemeState
 from coach.engine.plan import fill_active
 from coach.engine.rules import RULES, Rules
 from coach.engine.runs import _end_run
-from coach.engine.themes import ThemeMap
+from coach.engine.themes import Theme, ThemeMap
 
 
 def adopt_map(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> Notebook:
@@ -53,11 +54,27 @@ def adopt_map(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> Notebook:
         nb = replace(nb, first_theme=None, first_theme_ends_on=None)
     if nb.test_out is not None and nb.test_out.theme_id in gone:
         nb = replace(nb, test_out=None)
-    for theme in tmap.themes.values():
-        if theme.id not in nb.progress:
-            state = ThemeState.ASSUMED_KNOWN if theme.level < nb.level else ThemeState.IN_PLAN
-            nb = with_progress(nb, ThemeProgress(theme.id, state))
-    return fill_active(nb, tmap, rules)
+    return fill_active(full(nb, tmap), tmap, rules)
+
+
+def thin(nb: Notebook, tmap: ThemeMap) -> Notebook:
+    """``nb`` as it is stored: without the themes of ``tmap`` that stand as ``new_notebook`` adds an unmarked one at
+    his level. Most of a course is such, and the notebook is read from the database on every tap. ``full`` puts them
+    back; a theme that ``tmap`` does not hold stays."""
+    unmarked = {theme.id for theme in tmap.themes.values() if nb.progress.get(theme.id) == _unmarked(theme, nb.level)}
+    return replace(nb, progress={theme_id: p for theme_id, p in nb.progress.items() if theme_id not in unmarked})
+
+
+def full(nb: Notebook, tmap: ThemeMap) -> Notebook:
+    """``nb`` with every theme of ``tmap``: one it lacks is added as ``new_notebook`` adds an unmarked theme. ``nb``
+    itself when it lacks none."""
+    lacking = {theme.id: _unmarked(theme, nb.level) for theme in tmap.themes.values() if theme.id not in nb.progress}
+    return replace(nb, progress={**nb.progress, **lacking}) if lacking else nb
+
+
+def _unmarked(theme: Theme, level: Level) -> ThemeProgress:
+    """A theme nothing is known of yet, in a notebook at ``level``."""
+    return ThemeProgress(theme.id, ThemeState.ASSUMED_KNOWN if theme.level < level else ThemeState.IN_PLAN)
 
 
 def _without_extras(t: DayState) -> DayState:

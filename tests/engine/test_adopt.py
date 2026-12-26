@@ -2,7 +2,7 @@ from dataclasses import replace
 
 import pytest
 
-from coach.engine.adopt import adopt_map
+from coach.engine.adopt import adopt_map, full, thin
 from coach.engine.effects import LevelChanged
 from coach.engine.levels import Level
 from coach.engine.notebook import (
@@ -159,3 +159,42 @@ def test_a_notebook_adopted_to_a_smaller_map_changes_level():  # without adopt_m
     shrunk = without(UT)
     _, effects = set_level(adopt_map(new_notebook(Level.B1, M), shrunk), shrunk, Level.B2)
     assert effects == [LevelChanged(Level.B1, Level.B2)]
+
+
+# The short form a notebook is stored in
+
+
+def test_the_short_form_leaves_out_what_the_map_alone_tells():
+    nb = with_progress(learner(), ThemeProgress("a1-be", ThemeState.ASSUMED_KNOWN, entry_check=True))
+    assert set(thin(nb, M).progress) == {PP, "a1-be"}
+    assert replace(thin(nb, M), progress=nb.progress) == nb
+    assert full(thin(nb, M), M) == nb
+    assert full(nb, M) is nb
+
+
+def test_a_theme_that_stands_otherwise_than_its_level_puts_it_is_kept():
+    nb = with_progress(learner(), ThemeProgress("a1-be", ThemeState.IN_PLAN))  # below his level, and not yet known
+    nb = with_progress(nb, ThemeProgress(WISH, ThemeState.ASSUMED_KNOWN))  # above it, and taken as known
+    assert {"a1-be", WISH} <= set(thin(nb, M).progress)
+    assert full(thin(nb, M), M) == nb
+
+
+def test_a_theme_the_map_does_not_hold_stays_in_the_short_form():
+    nb = learner()
+    assert set(thin(nb, without(UT)).progress) == {PP, UT}
+    assert thin(nb, build_map([], {})) == nb  # a language without a course: his notebook waits as it is
+
+
+@pytest.mark.parametrize("tmap", [M, GROWN, without(UT)], ids=["same", "grown", "shrunk"])
+def test_the_short_form_is_the_whole_notebook_on_every_day_and_on_a_changed_map(tmap):
+    nb = new_notebook(Level.B1, M)
+    for n in range(40):
+        nb, _ = begin_day(nb, M)
+        for k in range(10):
+            nb, req = next_request(nb, M)
+            assert full(thin(nb, M), M) == nb
+            assert adopt_map(thin(nb, M), tmap) == adopt_map(nb, tmap)
+            if req is None:
+                break
+            outcome = Outcome.WRONG if (n + k) % 4 == 0 else Outcome.RIGHT
+            nb, _ = record_answer(nb, M, Answer(req.theme_id, KIND_FOR[req.purpose], outcome))

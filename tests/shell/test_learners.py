@@ -10,7 +10,7 @@ from coach.content.fixture import fixture_exercises, fixture_placement, fixture_
 from coach.content.model import RuleCard, ThemeInfo
 from coach.engine.codec import CODEC_VERSION
 from coach.engine.levels import Level
-from coach.engine.notebook import Answer, AnswerKind, Outcome
+from coach.engine.notebook import Answer, AnswerKind, Outcome, progress_of
 from coach.engine.session import begin_day, new_notebook, next_request, record_answer, set_paused
 from coach.engine.themes import Theme
 from coach.store.content import ContentCache, ContentError, replace_content
@@ -127,6 +127,20 @@ async def test_a_stored_notebook_comes_back_with_exactly_its_types(pool, content
         assert tx is not None
         assert_same(tx.nb, nb)
         assert tx.learner.day == nb.day == 2
+
+
+async def test_a_notebook_is_stored_without_the_themes_nobody_touched_and_opens_whole(pool, content, contents):
+    nb = busy_notebook(content.tmap)
+    learner = await make_learner(pool, content, nb=nb)  # stored whole, as the code before the short form did
+    async with learner_tx(pool, contents, 1001, T0) as tx:
+        tx.nb = changed = set_paused(tx.nb, True)
+    [row] = await rows(pool, "select body from coach.notebook where learner_id = %s", learner.id)
+    touched = {t for t, p in changed.progress.items() if p != progress_of(new_notebook(nb.level, content.tmap), t)}
+    assert touched <= row["body"]["progress"].keys() < changed.progress.keys()
+    async with learner_tx(pool, contents, 1001, T0) as tx:
+        assert tx is not None
+        assert_same(tx.nb, changed)
+        assert tx._calls == []  # nothing was adopted
 
 
 async def test_the_notebook_is_written_only_when_a_call_changed_it(pool, content, contents):

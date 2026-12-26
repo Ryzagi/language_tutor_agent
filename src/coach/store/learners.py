@@ -23,7 +23,7 @@ from psycopg import sql
 from psycopg.types.json import Jsonb
 
 from coach.content.model import Content
-from coach.engine.adopt import adopt_map
+from coach.engine.adopt import adopt_map, full, thin
 from coach.engine.codec import CODEC_VERSION, notebook_from_json, notebook_to_json
 from coach.engine.levels import Level
 from coach.engine.notebook import Notebook
@@ -268,11 +268,14 @@ async def _transaction(
         if loaded is not None and stored_map_version is not None:
             if tx.course_away:
                 tx.map_version = stored_map_version
-            # A notebook of the same version may hold other themes than the map: the code from before there were several
-            # languages gave every learner the themes of all of them.
-            elif stored_map_version < tx.map_version or loaded.progress.keys() != content.tmap.themes.keys():
-                tx.nb = loaded = adopt_map(loaded, content.tmap)
-                adopted_from = stored_map_version
+            else:
+                if stored_map_version == tx.map_version:  # the themes it lacks are those ``thin`` left out
+                    tx.nb = held = loaded = full(loaded, content.tmap)
+                # A notebook of the same version may hold other themes than the map: the code from before there were
+                # several languages gave every learner the themes of all of them.
+                if stored_map_version < tx.map_version or loaded.progress.keys() != content.tmap.themes.keys():
+                    tx.nb = loaded = adopt_map(loaded, content.tmap)
+                    adopted_from = stored_map_version
         if adopted_from is not None:
             tx.call("adopt_map", from_map_version=adopted_from)
         _take_pending_freezes(tx)
@@ -284,7 +287,13 @@ async def _transaction(
         if tx.nb is not None and (tx.nb is not held or stored_map_version != tx.map_version):
             await conn.execute(
                 _UPSERT_NOTEBOOK,
-                (learner.id, Jsonb(notebook_to_json(tx.nb)), CODEC_VERSION, tx.map_version, now),
+                (
+                    learner.id,
+                    Jsonb(notebook_to_json(thin(tx.nb, tx.content.tmap))),
+                    CODEC_VERSION,
+                    tx.map_version,
+                    now,
+                ),
             )
             tx.update(day=tx.nb.day)
         await _write_learner(conn, tx)

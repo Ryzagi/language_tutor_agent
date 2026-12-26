@@ -7,6 +7,7 @@ from datetime import timedelta
 import pytest
 
 from coach.content.fixture import fixture_placement, fixture_themes
+from coach.engine.adopt import full, thin
 from coach.engine.codec import notebook_from_json
 from coach.engine.levels import Level
 from coach.engine.notebook import ThemeState, progress_of, with_progress
@@ -233,7 +234,7 @@ async def test_an_english_notebook_that_holds_other_languages_themes_is_mended(p
         assert set(tx.nb.progress) == set(content.tmap.themes) and progress_of(tx.nb, mine).counter == 4
         set_level(tx.nb, tx.content.tmap, Level.A2)
         mended = tx.nb
-    assert await stored(pool) == (mended, whole.map_version)
+    assert await stored(pool) == (thin(mended, content.tmap), whole.map_version)
     async with learner_tx(pool, contents, UID, T0) as tx:
         assert tx.nb == mended and not tx._calls
 
@@ -243,7 +244,9 @@ async def test_a_notebook_that_lacks_a_theme_of_its_map_is_given_it(pool, conten
     lost = next(theme_id for theme_id, p in nb.progress.items() if p.state is ThemeState.ASSUMED_KNOWN)
     short = replace(nb, progress={theme_id: p for theme_id, p in nb.progress.items() if theme_id != lost})
     await make_learner(pool, content, nb=short)
-    assert set((await stored(pool))[0].progress) == set(content.tmap.themes)
+    async with learner_tx(pool, contents, UID, T0) as tx:
+        assert tx.nb == nb and not tx._calls
+    assert full((await stored(pool))[0], content.tmap) == nb
 
 
 # A test whose questions left the content

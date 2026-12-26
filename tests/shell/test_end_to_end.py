@@ -10,6 +10,7 @@ from aiogram.methods import AnswerCallbackQuery
 
 from coach.content.model import INTERESTS, PlacementQuestion
 from coach.engine import session
+from coach.engine.adopt import full
 from coach.engine.codec import notebook_from_json, notebook_to_json
 from coach.engine.levels import Level
 from coach.engine.notebook import PASSED_STATES, Answer, AnswerKind, DayState, Outcome, Purpose, ThemeState
@@ -351,7 +352,7 @@ async def test_a_scripted_learner_lives_30_learner_days(harness: Any, caplog: An
         else:  # the stock ran out: every planned slot of the day was skipped
             t = life.today[day]
             assert t.skipped == t.main_slots + t.side_slots, f"day {day}: slots were served, yet no question"
-    final = notebook_from_json((await learner(h, life))["body"])
+    final = full(notebook_from_json((await learner(h, life))["body"]), h.content.tmap)
     assert final.paused and life.paused_on is not None
     assert any(p.test_out_used and p.state in PASSED_STATES for p in final.progress.values())
     assert life.notices >= 2 and life.quieted >= 1

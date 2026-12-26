@@ -7,6 +7,7 @@ import pytest
 from aiogram.methods import EditMessageText, SendMessage
 
 from coach.content.languages import level_label
+from coach.engine.adopt import full
 from coach.engine.codec import notebook_from_json
 from coach.engine.levels import Level
 from coach.engine.notebook import Streak, ThemeState, progress_of, with_progress
@@ -14,7 +15,7 @@ from coach.engine.session import new_notebook
 from coach.flow import days
 from coach.render import texts_en, texts_ru
 from coach.render.callbacks import Ans, Menu, Plc, Prof
-from coach.store import placement_runs
+from coach.store import courses, placement_runs
 from coach.store.learners import by_id_tx, learner_tx
 from coach.worker.tick import tick
 from tests.shell.conftest import T0, make_learner
@@ -110,7 +111,7 @@ async def test_a_new_language_begins_at_the_level_named_and_the_old_one_waits(ha
     assert sent(calls)[0] == told and len(sent(calls)) > 1  # and its first question
     row, nb = await learner(harness.pool), await notebook(harness.pool)
     assert (row["lang"], row["declared_level"], row["last_placement_at"]) == ("zh", None, None)
-    assert set(nb.progress) == set(whole.of("zh").tmap.themes) and nb.level is Level.A1
+    assert nb.level is Level.A1 and nb.progress.keys() < whole.of("zh").tmap.themes.keys()  # only what he has begun
     assert nb.today.open.serial > left.today.open.serial
     (held,) = await fetch(harness.pool, "select * from coach.shelved_notebook")
     assert (held["lang"], held["declared_level"], held["last_placement_at"]) == ("en", 4, T0)
@@ -255,8 +256,24 @@ async def test_a_map_changed_meanwhile_is_adopted_on_the_return(harness):
     await tap(harness, course("en"))
     whole = await load_courses(harness.pool, T0, "es", "zh", levels=(Level.A0, Level.A1, Level.A2))
     await tap(harness, course("zh"))
-    nb = await notebook(harness.pool)
-    assert set(nb.progress) == set(whole.of("zh").tmap.themes)
+    async with learner_tx(harness.pool, harness.contents, UID, T0) as tx:
+        assert set(tx.nb.progress) == set(whole.of("zh").tmap.themes)
+
+
+async def test_a_language_left_and_taken_up_again_has_every_theme_as_it_was(harness):
+    whole, _ = await english(harness)
+    await harness.say(UID, "/today")
+    async with learner_tx(harness.pool, harness.contents, UID, T0) as tx:
+        left = tx.nb
+    await tap(harness, course("zh-A0"))
+    (held,) = await fetch(harness.pool, "select body from coach.shelved_notebook")
+    assert len(held["body"]["progress"]) < len(left.progress)
+    assert full(notebook_from_json(held["body"]), whole.of("en").tmap) == left
+    async with learner_tx(harness.pool, harness.contents, UID, T0) as tx:
+        assert (await courses.shelf(tx))["en"] == left
+    await tap(harness, course("en"))
+    async with learner_tx(harness.pool, harness.contents, UID, T0) as tx:
+        assert tx.nb.progress == left.progress
 
 
 async def test_deleting_his_data_takes_the_shelf_too(harness):

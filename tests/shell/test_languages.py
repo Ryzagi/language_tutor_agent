@@ -6,6 +6,7 @@ from datetime import timedelta
 import pytest
 
 from coach.content.languages import LANGUAGES, ORDERS
+from coach.engine.adopt import thin
 from coach.engine.codec import notebook_from_json
 from coach.engine.levels import Level
 from coach.engine.session import begin_day, new_notebook
@@ -130,7 +131,7 @@ async def test_an_english_notebook_comes_through_a_load_of_two_more_languages_un
     async with learner_tx(pool, contents, UID, T0 + timedelta(minutes=1)) as tx:
         assert tx.content.tmap == content.tmap and tx.content.map_version == whole.map_version
         assert tx.nb == nb
-    assert await notebook(pool) == (nb, whole.map_version)
+    assert await notebook(pool) == (thin(nb, content.tmap), whole.map_version)
 
 
 async def test_a_spanish_learner_keeps_a_notebook_of_spanish_themes(pool, contents):
@@ -140,4 +141,4 @@ async def test_a_spanish_learner_keeps_a_notebook_of_spanish_themes(pool, conten
     later = await load_courses(pool, T0, "es", "zh")
     async with learner_tx(pool, contents, UID, T0) as tx:
         assert set(tx.content.tmap.themes) == set(tx.nb.progress) == {i.theme.id for i in course_themes("es")}
-    assert await notebook(pool) == (nb, later.map_version)
+    assert await notebook(pool) == (thin(nb, later.of("es").tmap), later.map_version)
