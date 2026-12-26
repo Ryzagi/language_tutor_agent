@@ -20,6 +20,7 @@ from coach.content.model import INTERESTS, Exercise
 from coach.content.topics import topic_key
 from coach.engine import codec
 from coach.engine.notebook import ExerciseRequest, Outcome, Purpose
+from coach.engine.plan import on_first_day
 from coach.engine.rules import RULES
 from coach.store.content import get_exercise
 from coach.store.db import Pool
@@ -254,7 +255,12 @@ async def set_message_id(pool: Pool, learner_id: int, serial: int, message_id: i
 
 async def _due(tx: LearnerTx, theme_id: str) -> bool:
     """Whether the theme's next exercise should be one of his interests: they are spread evenly over the answers that
-    pass a theme, so a few of them do not all come first, and with as many as that every exercise is one."""
+    pass a theme, so a few of them do not all come first, and with as many as that every exercise is one. On his first
+    day it always should: the first questions he sees show him that the coach took up what he picked (founder,
+    2026-12-26)."""
+    assert tx.nb is not None
+    if on_first_day(tx.nb):
+        return True
     his = [interest for interest in tx.learner.interests if interest in INTERESTS]
     params = {"his": his, "learner": tx.learner.id, "lang": tx.learner.lang, "theme": theme_id}
     row = await (await tx.conn.execute(_SHARE, params)).fetchone()

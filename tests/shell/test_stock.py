@@ -9,7 +9,8 @@ from coach.content.fixture import fixture_exercises, fixture_placement, fixture_
 from coach.content.model import Content
 from coach.content.topics import topic_key
 from coach.engine.levels import Level
-from coach.engine.notebook import ExerciseRequest, Outcome, Purpose, SideKind
+from coach.engine.notebook import ExerciseRequest, Notebook, Outcome, Purpose, SideKind
+from coach.engine.session import new_notebook
 from coach.store import stock
 from coach.store.content import get_exercise, replace_content
 from coach.store.learners import learner_tx
@@ -511,8 +512,13 @@ async def test_his_own_topic_s_exercises_are_served_on_its_turns_alone(pool, con
     assert dota.isdisjoint(now for own_turn, now in served if not own_turn)
 
 
+def second_day(content: Content) -> Notebook:
+    """A B1 notebook on day 2: on day 1 his interests come first instead of being spread."""
+    return replace(new_notebook(Level.B1, content.tmap), day=2)
+
+
 async def test_a_few_exercises_of_his_interest_are_spread_over_the_theme(pool, content, contents):
-    await make_learner(pool, content, interests=["lol"])
+    await make_learner(pool, content, interests=["lol"], nb=second_day(content))
     t = theme(content)
     await stage(pool, t, *[{"interest": "lol"}] * 2, {"interest": "tech"}, *[{}] * 9)
     served = await in_tx(pool, contents, lambda tx: serve_interests(tx, t, 12))
@@ -520,8 +526,25 @@ async def test_a_few_exercises_of_his_interest_are_spread_over_the_theme(pool, c
     assert served[-1] == "tech"  # an interest he did not pick only once the rest are gone
 
 
+@pytest.mark.parametrize("began", [1, 40], ids=["new to the bot", "a language added later"])
+async def test_on_his_first_day_his_interests_come_first(pool, content, contents, began):
+    """What a newcomer sees first is what he picked; from the next day the rest are spread as in any theme."""
+    nb = new_notebook(Level.B1, content.tmap, day=began)
+    await make_learner(pool, content, interests=["lol", "tech"], nb=nb)
+    t = theme(content)
+    await stage(pool, t, *[{}] * 8, *[{"interest": "lol"}] * 2, *[{"interest": "tech"}] * 2)
+
+    async def go(tx, day, serials):
+        tx.nb = replace(tx.nb, day=day)
+        return [(await stock.reserve(tx, req(t, serial))).exercise.interest for serial in serials]
+
+    assert await in_tx(pool, contents, lambda tx: go(tx, began, range(1, 4))) == ["lol", "tech", "lol"]
+    later = await in_tx(pool, contents, lambda tx: go(tx, began + 1, range(4, 13)))
+    assert later.count("tech") == 1 and later[0] == "general"
+
+
 async def test_with_enough_of_his_interests_most_exercises_are_one(pool, content, contents):
-    await make_learner(pool, content, interests=["lol", "overwatch"])
+    await make_learner(pool, content, interests=["lol", "overwatch"], nb=second_day(content))
     t = theme(content)
     await stage(pool, t, *[{}] * 4, *[{"interest": "lol"}] * 5, *[{"interest": "overwatch"}] * 3)
     served = await in_tx(pool, contents, lambda tx: serve_interests(tx, t, 12))

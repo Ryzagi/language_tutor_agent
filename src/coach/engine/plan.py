@@ -24,6 +24,11 @@ def in_first_theme_period(nb: Notebook) -> bool:
     return nb.first_theme_ends_on is not None and nb.day <= nb.first_theme_ends_on
 
 
+def on_first_day(nb: Notebook, rules: Rules = RULES) -> bool:
+    """Today is the day his notebook began: the first of the first theme's period."""
+    return nb.first_theme_ends_on is not None and nb.day == nb.first_theme_ends_on - rules.first_theme_days + 1
+
+
 def effective_questions(nb: Notebook, rules: Rules = RULES) -> int:
     """The questions a day in force: ``fast_start_questions`` until the last day of a fast start, else his setting."""
     if nb.fast_start_until is not None and nb.day <= nb.fast_start_until:
