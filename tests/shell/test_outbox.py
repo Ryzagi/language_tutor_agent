@@ -41,7 +41,7 @@ def tg(pool):
     async def sleep(seconds):
         clock[0] += seconds
 
-    sender = Sender(pool, clock=lambda: T0, sleep=sleep, monotonic=lambda: clock[0])
+    sender = Sender(pool, clock=lambda: T0, audio_url=None, sleep=sleep, monotonic=lambda: clock[0])
     return Telegram(session, Bot("123456:TEST", session=session), sender)
 
 

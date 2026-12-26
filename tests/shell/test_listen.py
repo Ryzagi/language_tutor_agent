@@ -5,12 +5,16 @@ from dataclasses import replace
 from datetime import timedelta
 from typing import Any
 
+import psycopg
 import pytest
+from aiogram import Bot
+from aiogram.exceptions import TelegramNetworkError
 from aiogram.methods import EditMessageText, SendMessage, SendVoice
 from psycopg.types.json import Jsonb
 
+import coach.web.app as web_app
 from coach.ai.ask_prompt import ask_prompt
-from coach.bot.sender import Sender
+from coach.bot.sender import VOICE_SECONDS
 from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
 from coach.content.model import ExerciseKind
 from coach.content.tiles import tile_faults
@@ -21,10 +25,10 @@ from coach.render import texts_en, texts_ru
 from coach.render.callbacks import Ans, Tile
 from coach.render.exercise import build_screen, meaning
 from coach.settings import Settings
-from coach.store import stock
+from coach.store import recordings, stock
 from coach.store.content import replace_content
 from coach.store.learners import learner_tx
-from tests.shell.conftest import AUDIO_URL, T0, make_learner
+from tests.shell.conftest import AUDIO_URL, T0, RecordingSession, make_learner
 from tests.shell.test_build import ALSO, BUILT, RIGHT, UID, exercise, order, practised, with_tiles
 
 PATH = "en/0123456789abcdef0123.ogg"
@@ -143,6 +147,34 @@ async def test_when_no_recording_can_be_sent_he_reads_the_question(harness, why)
     assert texts_ru.KIND_BUILD in harness.last(UID).text
     await harness.tap(UID, Ans(s=1, o=BUILT).pack(), message_id=harness.last(UID).message_id)
     assert texts_ru.EXPLAIN_RIGHT in harness.last(UID).text
+
+
+@pytest.mark.parametrize("fault", ["network", 500, 429])
+async def test_a_recording_that_fails_never_costs_him_the_question(harness, monkeypatch, fault):
+    real, waited = harness.session.make_request, []
+
+    async def make_request(bot: Any, method: Any, timeout: int | None = None) -> Any:
+        if isinstance(method, SendVoice):
+            waited.append(timeout)
+            if fault == "network":
+                raise TelegramNetworkError(method=method, message="Request timeout error")
+            body = {"ok": False, "error_code": fault, "description": "x", "parameters": {"retry_after": 1}}
+            harness.fail("sendVoice", fault, body)
+        return await real(bot, method, timeout)
+
+    monkeypatch.setattr(harness.session, "make_request", make_request)
+    asked = (await question(harness))[-1]
+    assert isinstance(asked, SendMessage) and texts_ru.KIND_BUILD in asked.text and SAID in asked.text
+    assert await heard(harness.pool) is False and set(waited) == {VOICE_SECONDS}
+
+
+async def test_a_file_id_that_is_not_stored_does_not_cost_him_the_question(harness, monkeypatch):
+    async def keep(*args: Any) -> None:
+        raise psycopg.OperationalError("the connection is lost")
+
+    monkeypatch.setattr(recordings, "keep", keep)
+    voice, asked = await question(harness)
+    assert isinstance(voice, SendVoice) and texts_ru.KIND_LISTEN in asked.text
 
 
 async def test_a_learner_who_blocked_the_bot_is_marked_at_the_recording(harness):
@@ -281,5 +313,12 @@ async def test_a_load_gives_a_sent_exercise_its_recording_in_place(pool, content
         assert await load(step) == [{"id": before["id"], "status": "live", "audio": step.audio}]
 
 
-def test_the_sender_has_no_recordings_unless_told_where():
-    assert Sender(None, clock=lambda: T0)._audio_url is None
+async def test_the_server_sends_the_recordings_from_the_address_it_is_given(pool, content, monkeypatch):
+    monkeypatch.setattr(web_app, "DRAIN_EVERY_SECONDS", 3600.0)
+    monkeypatch.setattr(web_app, "DRAIN_IDLE_SECONDS", 3600.0)
+    settings = Settings("123456:TEST", pool.conninfo, "https://coach.example/telegram", "secret", audio_url=AUDIO_URL)
+    app = web_app.create_app(settings, session=(session := RecordingSession()), clock=lambda: T0)
+    async with app.router.lifespan_context(app):
+        out = Send(Screen("asked"), voice=Voice(PATH, Screen("read")))
+        await app.state.deps.sender.deliver(Bot("123456:TEST", session=session), UID, 0, [out])
+    assert [c.voice for c in session.calls if isinstance(c, SendVoice)] == [f"{AUDIO_URL}/{PATH}"]

@@ -50,7 +50,7 @@ def bot(session: RecordingSession) -> Bot:
 
 @pytest.fixture
 def sender(pool, fake: FakeTime) -> Sender:
-    return Sender(pool, clock=lambda: T0, sleep=fake.sleep, monotonic=fake.monotonic)
+    return Sender(pool, clock=lambda: T0, audio_url=None, sleep=fake.sleep, monotonic=fake.monotonic)
 
 
 def screen(text: str, *data: str) -> Screen:

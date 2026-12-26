@@ -22,8 +22,10 @@ from collections.abc import Awaitable, Callable, Iterator, Sequence
 from dataclasses import dataclass, replace
 from datetime import datetime
 
+import psycopg
 from aiogram import Bot
 from aiogram.exceptions import (
+    TelegramAPIError,
     TelegramBadRequest,
     TelegramForbiddenError,
     TelegramNetworkError,
@@ -40,6 +42,7 @@ log = logging.getLogger(__name__)
 _NOT_MODIFIED = "message is not modified"
 BOARD_BURST, BOARD_PER_SECOND = 6, 2
 BOARD_SECONDS = 5  # an edit of the board that has no answer by then is given up
+VOICE_SECONDS = 10  # and a recording, which Telegram may have to fetch first: he then reads the question
 _BLOCK = """
 with blocked as (
   update coach.learner set blocked_at = %(at)s where id = %(learner)s and blocked_at is null returning id
@@ -68,7 +71,7 @@ class Sender:
         pool: Pool,
         *,
         clock: Callable[[], datetime],
-        audio_url: str | None = None,
+        audio_url: str | None,
         per_second: int = 25,
         chat_burst: int = 3,
         reply_reserve: int = 5,
@@ -162,17 +165,28 @@ class Sender:
 
     async def _speak(self, bot: Bot, chat_id: int, learner_id: int, out: Send, voice: Voice, background: bool) -> Send:
         """Send the recording of ``out``, and give back the message to send after it: ``out`` itself, or, when no
-        recording went out, the one that asks in Russian, and then his question is no longer one to hear."""
+        recording went out, the one that asks in Russian, and then his question is no longer one to hear. Whatever
+        goes wrong with the recording, the question itself is sent."""
         address = None if self._audio_url is None else f"{self._audio_url}/{voice.path}"
         for source in (await recordings.file_id(self._pool, voice.path), address):
             if source is None:
                 continue
-            message = await self._message(bot, chat_id, _Speech(source), background)
+            try:
+                message = await self._message(bot, chat_id, _Speech(source), background)
+            except TelegramForbiddenError:
+                raise
+            except TelegramAPIError as e:  # no network, no answer in time, a second 429, a fault of Telegram's
+                log.warning("the recording %s failed in chat %s: %s", voice.path, chat_id, e.message)
+                break
             if isinstance(message, Message):
                 if source == address and message.voice is not None:
-                    await recordings.keep(self._pool, voice.path, message.voice.file_id)
+                    try:
+                        await recordings.keep(self._pool, voice.path, message.voice.file_id)
+                    except psycopg.Error:
+                        log.warning("the file id of the recording %s was not stored", voice.path, exc_info=True)
                 return out
-        log.info("the recording %s was not sent to chat %s", voice.path, chat_id)
+        why = "refused" if address is not None else "refused, or COACH_AUDIO_URL is not set"
+        log.warning("the recording %s was not sent to chat %s: %s", voice.path, chat_id, why)
         if learner_id and out.sent_serial is not None:
             await stock.unheard(self._pool, learner_id, out.sent_serial)
         return replace(out, screen=voice.unheard, voice=None)
@@ -253,7 +267,7 @@ async def _call(bot: Bot, chat_id: int, out: Send | Edit | _Speech, seconds: int
     """One message: a silent send goes without sound, and so does a recording, whose question follows at once; any other
     as Telegram's default has it. An edit is waited for ``seconds``, as long as any other call when None."""
     if isinstance(out, _Speech):
-        return await bot.send_voice(chat_id, out.source, disable_notification=True)
+        return await bot.send_voice(chat_id, out.source, disable_notification=True, request_timeout=VOICE_SECONDS)
     keyboard = _keyboard(out.screen)
     if isinstance(out, Send):
         silent = True if out.silent else None
