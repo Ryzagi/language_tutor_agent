@@ -7,11 +7,14 @@ from itertools import cycle
 from typing import Any
 
 import pytest
+from aiogram.exceptions import TelegramNetworkError
 from aiogram.methods import AnswerCallbackQuery, EditMessageText
 from psycopg.types.json import Jsonb
 
 from coach.ai.ask_prompt import ask_prompt
+from coach.bot.sender import BOARD_SECONDS
 from coach.content.demo import demo_exercises, demo_themes
+from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
 from coach.content.languages import ENGLISH
 from coach.content.model import Exercise, ExerciseKind, Option
 from coach.content.packs import pack_content, pack_languages, read_pack
@@ -24,6 +27,7 @@ from coach.render import texts_en, texts_ru
 from coach.render.callbacks import Ans, Tile
 from coach.render.exercise import build_screen, tile_rows
 from coach.store import stock
+from coach.store.content import replace_content
 from coach.store.learners import learner_tx
 from coach.store.reports import auto_hide
 from tests.shell.conftest import T0, make_learner
@@ -97,6 +101,8 @@ def test_the_screen_keeps_every_button_in_its_place_while_he_builds(t):
     assert shown[0] == list(TILES_SHOWN) and shown[1] == ["old", "·", "are", "very", "·", "is", "really"]
     assert [b.data for row in empty.rows[:grid] for b in row] == [b.data for row in whole.rows[:grid] for b in row]
     assert [[b.text for b in row] for row in begun.rows[grid:-1]] == [[t.BUTTON_BUILD_UNDO]]
+    short = build_screen(exercise(also=("My laptop",)), 5, order("my laptop"), rule_button=True, t=t)
+    assert t.BUTTON_BUILD_DONE in [b.text for row in short.rows for b in row]  # a right one shorter than every option
     assert [[b.text for b in row] for row in whole.rows[grid:-1]] == [[t.BUTTON_BUILD_UNDO, t.BUTTON_BUILD_DONE]]
     assert len(empty.rows) == grid + 1 and t.BUILD_HINT_SPARE in empty.text
 
@@ -283,6 +289,79 @@ async def test_words_tapped_faster_than_the_message_is_drawn_are_all_kept(harnes
     assert len([c for c in harness.calls if isinstance(c, AnswerCallbackQuery)]) == len(order(RIGHT))
 
 
+@pytest.fixture
+def slow_redraw(harness, monkeypatch):
+    """Arms the next redraw of a board: it is drawn, and its answer comes once the second event is set."""
+    held, go_on, armed = asyncio.Event(), asyncio.Event(), []
+    real = harness.session.make_request
+
+    async def make_request(bot: Any, method: Any, timeout: int | None = None) -> Any:
+        if armed and isinstance(method, EditMessageText) and texts_ru.KIND_BUILD in method.text:
+            armed.clear()
+            held.set()
+            await go_on.wait()
+        return await real(bot, method, timeout)
+
+    monkeypatch.setattr(harness.session, "make_request", make_request)
+    return lambda: armed.append(1) or (held, go_on)
+
+
+async def test_a_sentence_handed_in_waits_for_the_words_tapped_before_it(harness, slow_redraw):
+    message_id = await question(harness)
+    *begun, fourth, fifth = order(RIGHT)
+    for i in begun:
+        await harness.tap(UID, Tile(s=1, i=i).pack(), message_id=message_id)
+    held, go_on = slow_redraw()
+    taps = [asyncio.create_task(harness.tap(UID, Tile(s=1, i=fourth).pack(), message_id=message_id))]
+    await held.wait()  # the fourth word is drawn as far as he sees, and the bot still waits for Telegram
+    for data in (Tile(s=1, i=fifth), Ans(s=1, o=BUILT)):
+        taps.append(asyncio.create_task(harness.tap(UID, data.pack(), message_id=message_id)))
+        await asyncio.sleep(0.05)
+    assert (await row(harness.pool))["outcome"] is None
+    go_on.set()
+    await asyncio.gather(*taps)
+    held_row = await row(harness.pool)
+    assert (held_row["built"], held_row["outcome"]) == (order(RIGHT), "right")
+    edits = [c.text for c in harness.calls if isinstance(c, EditMessageText)]
+    assert texts_ru.EXPLAIN_RIGHT in edits[-1]  # the explanation is drawn last, and stays
+    assert "<b>My laptop is very old</b>" in edits[-2]  # the hand-in behind the fifth word does not leave it undrawn
+
+
+async def test_a_word_tapped_while_the_sentence_is_judged_stays_out_of_it(harness, monkeypatch):
+    message_id = await question(harness)
+    await tap_words(harness, message_id, RIGHT)
+    real, late = stock.mark_answered, []
+
+    async def marked(*args: Any) -> Any:
+        spare_word = TILES_SHOWN.index("really")
+        late.append(asyncio.create_task(stock.place(harness.pool, UID, 1, message_id, spare_word)))
+        await asyncio.sleep(0.1)
+        return await real(*args)
+
+    monkeypatch.setattr(stock, "mark_answered", marked)
+    await harness.tap(UID, Ans(s=1, o=BUILT).pack(), message_id=message_id)
+    assert await late[0] is None  # it waited, and found the question answered
+    assert (await row(harness.pool))["built"] == order(RIGHT)
+
+
+async def test_a_redraw_telegram_does_not_answer_is_given_up(harness, monkeypatch):
+    message_id = await question(harness)
+    real, waits = harness.session.make_request, []
+
+    async def make_request(bot: Any, method: Any, timeout: int | None = None) -> Any:
+        if isinstance(method, EditMessageText):
+            waits.append(timeout)
+            if len(waits) == 1:
+                raise TelegramNetworkError(method=method, message="Request timeout error")
+        return await real(bot, method, timeout)
+
+    monkeypatch.setattr(harness.session, "make_request", make_request)
+    await tap_words(harness, message_id, RIGHT)  # the first word's redraw fails, the next ones draw it too
+    await harness.tap(UID, Ans(s=1, o=BUILT).pack(), message_id=message_id)
+    assert waits[:5] == [BOARD_SECONDS] * 5 and waits[5] != BOARD_SECONDS
+    assert (await row(harness.pool))["outcome"] == "right"
+
+
 async def test_an_unbuilt_sentence_is_not_handed_in_and_an_option_is_no_answer_to_it(harness):
     message_id = await question(harness)
     calls = await harness.tap(UID, Ans(s=1, o=BUILT).pack(), message_id=message_id)
@@ -365,6 +444,41 @@ def test_the_coach_is_told_what_he_built(content):
         exercise(), None, info, level=Level.B1, explain_lang="ru", question="Почему?", built="Old my laptop is"
     )
     assert "he built «Old my laptop is»" in said and "word buttons" in said and "I don't know" not in said
+    said = ask_prompt(exercise(), 1, info, level=Level.B1, explain_lang="ru", question="Почему?", built=ALSO[:-1])
+    assert "he built «My laptop is really old», which was accepted as right too" in said
+
+
+# ---- a load that brings the tiles
+
+
+async def test_an_exercise_that_gains_tiles_stays_the_one_he_was_sent(pool, content):
+    theme_id = content.tmap.at(Level.B1)[0].id
+    themes, families = fixture_themes()
+    stock_before = fixture_exercises(themes)
+    before = [ex for ex in stock_before if ex.theme_id == theme_id][:3]
+    sent, hidden, changed = before
+    await make_learner(pool, content)
+    async with pool.connection() as conn:
+        for n, ex in enumerate(before, 1):
+            await conn.execute(
+                "insert into coach.sent (learner_id, serial, exercise_id, learner_day, purpose, request, sent_at)"
+                " select l.id, %s, e.id, 1, 'main', '{}', %s from coach.learner l, coach.exercise e where e.key = %s",
+                (n, T0, ex.key),
+            )
+        await conn.execute("update coach.exercise set status = 'hidden' where key = %s", (hidden.key,))
+        held = "select id, key, status, body ? 'tiles' as tiled from coach.exercise where theme_id = %s order by id"
+        old = {r["key"]: r for r in await (await conn.execute(held, (theme_id,))).fetchall()}
+        given = {
+            ex.key: replace(ex, tiles=("a", "b", "c", "d"), sentence=ex.sentence + ("!" if ex is changed else ""))
+            for ex in before
+        }
+        exercises = [given.get(ex.key, ex) for ex in stock_before]
+        await replace_content(conn, themes, families, exercises, fixture_placement(themes), T0)
+        new = {r["key"]: r for r in await (await conn.execute(held, (theme_id,))).fetchall()}
+    assert new[sent.key] == old[sent.key] | {"tiled": True}
+    assert new[hidden.key] == old[hidden.key] | {"tiled": True}  # it was reported: buttons do not bring it back
+    assert new[changed.key]["status"] == "hidden" and not new[changed.key]["tiled"]  # another change is a new version
+    assert [r["tiled"] for key, r in new.items() if key.startswith(f"{changed.key}~")] == [True]
 
 
 # ---- the tiles of the packs

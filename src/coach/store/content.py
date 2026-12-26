@@ -383,6 +383,17 @@ async def _write_placement(conn: Conn, placement: Sequence[PlacementQuestion], l
     )
 
 
+def _only_gains_tiles(row: Mapping[str, Any], columns: Mapping[str, Any]) -> bool:
+    """Whether the load gives the stored exercise word buttons, which it had none of, and changes nothing else. It then
+    stays the exercise it is: hidden if it was hidden, and known to those who have answered it."""
+    body = {name: value for name, value in columns["body"].items() if name not in ("tiles", "also")}
+    return (
+        "tiles" in columns["body"]
+        and "tiles" not in row["body"]
+        and all(row[n] == v for n, v in {**columns, "body": body}.items())
+    )
+
+
 async def _write_exercises(
     conn: Conn,
     exercises: Sequence[Exercise],
@@ -398,6 +409,7 @@ async def _write_exercises(
     sent = await _named_ids(conn, _SENT_EXISTS, _SENT_IDS, current_ids)
     reported = await _named_ids(conn, _REPORT_EXISTS, _REPORTED_IDS, current_ids)
     inserts: list[dict[str, Any]] = []
+    tiled: list[tuple[Jsonb, int]] = []
     updates: list[dict[str, Any]] = []
     to_live: list[int] = []
     to_hide: list[int] = []
@@ -406,7 +418,11 @@ async def _write_exercises(
         row = current.get(exercise.key)
         if row is None:
             inserts.append({**columns, "key": exercise.key})
-        elif all(row[name] == value for name, value in columns.items()):
+            continue
+        gains_tiles = _only_gains_tiles(row, columns)
+        if gains_tiles or all(row[name] == value for name, value in columns.items()):
+            if gains_tiles:  # one that was sent was asked by its options, and those are the same
+                tiled.append((Jsonb(columns["body"]), row["id"]))
             if exercise.theme_id in retired_before and row["id"] not in reported:
                 to_live.append(row["id"])  # its theme returns, and the stock it had returns with it
         elif row["id"] not in sent:
@@ -417,6 +433,7 @@ async def _write_exercises(
     await conn.execute("update coach.exercise set status = 'hidden' where id = any(%s::bigint[])", (to_hide,))
     await conn.execute("update coach.exercise set status = 'live' where id = any(%s::bigint[])", (to_live,))
     async with conn.cursor() as cur:
+        await cur.executemany("update coach.exercise set body = %s where id = %s", tiled)
         await cur.executemany(_UPDATE_EXERCISE, [{**update, "body": Jsonb(update["body"])} for update in updates])
         await cur.executemany(_INSERT_EXERCISE, [{**insert, "body": Jsonb(insert["body"])} for insert in inserts])
     await conn.execute(

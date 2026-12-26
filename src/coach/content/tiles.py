@@ -12,7 +12,7 @@ import json
 import re
 from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass, replace
-from functools import cache
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -35,7 +35,7 @@ class Built:
     also: bool
 
 
-@cache
+@lru_cache(maxsize=4096)
 def words(text: str) -> tuple[str, ...]:
     """The words of ``text`` as two sentences are compared: small letters, one kind of apostrophe, no punctuation."""
     return tuple(_WORD.findall(text.casefold().replace("’", "'")))
@@ -61,9 +61,10 @@ def judge(ex: Exercise, order: Sequence[int]) -> Built:
 
 
 def enough(ex: Exercise, order: Sequence[int]) -> bool:
-    """Whether what he built has as many words as the shortest sentence of the exercise: before that it is unfinished
-    whatever it says, and cannot be handed in by a slip of the finger."""
-    return len(words(joined(ex.tiles, order))) >= min(len(words(option.text)) for option in ex.options)
+    """Whether what he built has as many words as the shortest sentence it may be, ``also`` among them: before that it is
+    unfinished whatever it says, and cannot be handed in by a slip of the finger."""
+    shortest = min(len(words(text)) for text in (*(option.text for option in ex.options), *ex.also))
+    return len(words(joined(ex.tiles, order))) >= shortest
 
 
 def spare(ex: Exercise) -> bool:

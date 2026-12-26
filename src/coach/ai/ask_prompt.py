@@ -14,6 +14,7 @@ from pydantic import BaseModel
 
 from coach.content.languages import LANGUAGES
 from coach.content.model import Exercise, ExerciseKind, ThemeInfo
+from coach.content.tiles import words
 from coach.engine.levels import Level
 
 
@@ -95,7 +96,8 @@ def ask_prompt(
     built: str | None = None,
 ) -> str:
     """The prompt for ``question`` about ``ex``. ``chosen`` is the index of the option he chose, None for "I don't
-    know"; ``built`` the sentence he built from word buttons in place of picking an option. The options' explanations are given in ``explain_lang``, as he read them; the rule card is Russian."""
+    know"; ``built`` the sentence he built from word buttons in place of picking an option. The options' explanations
+    are given in ``explain_lang``, as he read them; the rule card is Russian."""
     card = theme.rule_card_ru
     options = [
         f"{n}. {o.text}{_read(o.reading)}\n   {'right' if o.right else 'wrong'}: "
@@ -116,6 +118,8 @@ def ask_prompt(
             "build the correct sentence from word buttons (he saw none of the options below, the mistakes people make)"
         )
         choice = f"he built «{built}»"
+        if chosen is not None and ex.options[chosen].right and words(built) != words(ex.options[chosen].text):
+            choice += ", which was accepted as right too"
     exercise = (
         f"## The exercise\n\nTask: {task}\n"
         f"Sentence: {ex.sentence}{_read(ex.reading)}\nCorrect in full: {ex.full_sentence}{_read(ex.full_reading)}"

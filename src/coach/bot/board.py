@@ -4,7 +4,7 @@ drawn again.
 People tap words faster than Telegram takes edits. The taps on one message are taken one after the other, and a tap
 with another waiting behind it draws nothing: the last one draws them all. What is kept here is only who is waiting;
 the sentence itself is in the database at every tap, so a restart between two taps loses nothing, and handing the
-sentence in reads it from there. A tap on a word is no answer and opens no day, so it goes past ``learner_tx`` and is
+sentence in reads it from there, once the words tapped before it are in (``settled``). A tap on a word is no answer and opens no day, so it goes past ``learner_tx`` and is
 not recorded as a tap: the answer is."""
 
 import asyncio
@@ -65,6 +65,14 @@ class Boards:
             taps.count -= 1
             if not taps.count:
                 self._taps.pop((chat_id, message_id), None)
+
+    async def settled(self, chat_id: int, message_id: int) -> None:
+        """Wait until the words he tapped in this message before now are in his sentence and the message is drawn. A
+        sentence handed in without this could be judged without its last word, or its explanation drawn over."""
+        taps = self._taps.get((chat_id, message_id))
+        if taps is not None:
+            async with taps.turn:  # a lock is given in the order it was asked for
+                pass
 
     async def _old(self, bot: Bot, query: CallbackQuery) -> None:
         user = query.from_user

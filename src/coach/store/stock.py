@@ -239,6 +239,14 @@ async def get_sent(tx: LearnerTx, serial: int) -> SentExercise | None:
     )
 
 
+async def hold(tx: LearnerTx, serial: int) -> None:
+    """Hold his row for this serial until the transaction ends: no word goes into the sentence he hands in between
+    reading it and marking it answered. A tap on a word that waited for this finds the question answered."""
+    await tx.conn.execute(
+        "select 1 from coach.sent where learner_id = %s and serial = %s for update", (tx.learner.id, serial)
+    )
+
+
 async def place(pool: Pool, tg_user_id: int, serial: int, message_id: int, tile: int) -> Board | None:
     """His tap on a word of the sentence he builds in this message, in a short transaction of its own: a tap on a word
     changes nothing else of his, so his notebook is not read. A tap that changes nothing, such as one Telegram delivers

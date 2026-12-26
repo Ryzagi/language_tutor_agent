@@ -179,6 +179,7 @@ def build_router(deps: "Deps") -> Router:
 
     async def on_ans(query: CallbackQuery, callback_data: Ans, bot: Bot) -> None:
         message_id = query.message.message_id if query.message is not None else 0
+        await boards.settled(query.from_user.id, message_id)
         await _tap(
             deps,
             bot,

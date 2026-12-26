@@ -17,7 +17,12 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from aiogram import Bot
-from aiogram.exceptions import TelegramBadRequest, TelegramForbiddenError, TelegramRetryAfter
+from aiogram.exceptions import (
+    TelegramBadRequest,
+    TelegramForbiddenError,
+    TelegramNetworkError,
+    TelegramRetryAfter,
+)
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message, ReplyParameters
 
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
@@ -28,6 +33,7 @@ log = logging.getLogger(__name__)
 
 _NOT_MODIFIED = "message is not modified"
 BOARD_BURST, BOARD_PER_SECOND = 6, 2
+BOARD_SECONDS = 5  # an edit of the board that has no answer by then is given up
 _BLOCK = """
 with blocked as (
   update coach.learner set blocked_at = %(at)s where id = %(learner)s and blocked_at is null returning id
@@ -128,11 +134,14 @@ class Sender:
             return False
 
     async def redraw(self, bot: Bot, chat_id: int, out: Edit) -> None:
-        """Edit the sentence he is building. A learner who has blocked the bot since is left to the next message."""
+        """Edit the sentence he is building. A learner who has blocked the bot since is left to the next message; an
+        edit Telegram has not answered in ``BOARD_SECONDS`` is given up, as his next tap waits for it and draws all."""
         try:
             await self._message(bot, chat_id, out, False, board=True)
         except TelegramForbiddenError:
             log.info("chat %s blocked the bot", chat_id)
+        except TelegramNetworkError as e:
+            log.warning("a sentence being built was not drawn in chat %s: %s", chat_id, e.message)
 
     async def _message(
         self, bot: Bot, chat_id: int, out: Send | Edit, background: bool, *, board: bool = False
@@ -142,7 +151,7 @@ class Sender:
         while True:
             await self._take(chat_id, background, board=board)
             try:
-                return await _call(bot, chat_id, out)
+                return await _call(bot, chat_id, out, BOARD_SECONDS if board else None)
             except TelegramRetryAfter as e:
                 if retried:
                     raise
@@ -206,8 +215,9 @@ def _messages(outs: Sequence[Out], *, tapped: bool) -> Iterator[Send | Edit]:
             yield Send(Screen(out.text))
 
 
-async def _call(bot: Bot, chat_id: int, out: Send | Edit) -> Message | bool:
-    """One message: a silent send goes without sound, any other as Telegram's default has it."""
+async def _call(bot: Bot, chat_id: int, out: Send | Edit, seconds: int | None = None) -> Message | bool:
+    """One message: a silent send goes without sound, any other as Telegram's default has it. An edit is waited for
+    ``seconds``, as long as any other call when None."""
     keyboard = _keyboard(out.screen)
     if isinstance(out, Send):
         silent = True if out.silent else None
@@ -223,7 +233,12 @@ async def _call(bot: Bot, chat_id: int, out: Send | Edit) -> Message | bool:
             reply_parameters=reply,
         )
     return await bot.edit_message_text(
-        text=out.screen.text, chat_id=chat_id, message_id=out.message_id, parse_mode="HTML", reply_markup=keyboard
+        text=out.screen.text,
+        chat_id=chat_id,
+        message_id=out.message_id,
+        parse_mode="HTML",
+        reply_markup=keyboard,
+        request_timeout=seconds,
     )
 
 

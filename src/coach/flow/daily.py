@@ -239,16 +239,19 @@ async def rule(tx: LearnerTx, now: datetime, serial: int) -> list[Out]:
 async def answer(
     tx: LearnerTx, now: datetime, serial: int, option: int, message_id: int, *, ask: bool = False
 ) -> list[Out]:
-    """His tap on ``option`` (9 for "I don't know", 8 to hand in the sentence he built) of the question with this serial, in the message ``message_id``:
-    the explanation edited into that message, then the messages the answer's effects bring and the day's end. A tap
-    before he is done with onboarding, on no question of his, on no option of it, or on an older copy of it is an old
-    button; a question answered before gets its explanation again and counts once; one neither open today nor kept
-    from yesterday has expired; one of a language he has left since is not answered here. ``ask``: the explanation carries the button that asks the coach a question."""
+    """His tap on ``option`` (9 for "I don't know", 8 to hand in the sentence he built) of the question with this
+    serial, in the message ``message_id``: the explanation edited into that message, then the messages the answer's
+    effects bring and the day's end. A tap before he is done with onboarding, on no question of his, on no option of
+    it, or on an older copy of it is an old button; a question answered before gets its explanation again and counts
+    once; one neither open today nor kept from yesterday has expired; one of a language he has left since is not
+    answered here. ``ask``: the explanation carries the button that asks the coach a question."""
     t = _texts(tx)
     if tx.learner.onboarding_step != "done":  # a question his first session left open before the setup came first
         return [Toast(t.TOAST_OLD_BUTTON)]
     if tx.course_away:  # the question stays open until the course is back
         return away.told(tx)
+    if option == _BUILT:
+        await stock.hold(tx, serial)
     sent = await stock.get_sent(tx, serial)
     if sent is None or not _is_option(sent, option) or sent.message_id not in (None, message_id):
         return [Toast(t.TOAST_OLD_BUTTON)]
