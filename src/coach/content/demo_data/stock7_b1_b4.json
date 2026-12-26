@@ -1031,35 +1031,35 @@
    "interest": "medicine",
    "contrast": false,
    "sentence": "Aren't you tired after the night shift?",
-   "full": "No, I'm not. It was a really quiet night.",
+   "full": "No, I'm not. I still feel wide awake.",
    "options": [
     {
-     "text": "Yes, it was a really quiet night.",
+     "text": "Yes, I am. I still feel wide awake.",
      "right": false,
      "tag": "yes-agrees-with-negative",
-     "ru": "Yes в ответ на Aren't you tired значит «устал», а ночь была спокойная. Русское «да» тут соглашается с «не», английское yes так не умеет.",
-     "en": "Yes to Aren't you tired? means «I am tired», but the night was quiet. Russian «да» agrees with «не» here; English yes cannot."
+     "ru": "Yes, I am значит «да, устал», но человек чувствует себя бодро. Русское «да» может соглашаться с «не устал», а английское yes говорит о факте: нужно No.",
+     "en": "Yes, I am means «I am tired», but this person feels wide awake. Russian «да» can agree with «не», but English yes is about the fact: No."
     },
     {
-     "text": "No, I don't. It was a really quiet night.",
+     "text": "No, I don't. I still feel wide awake.",
      "right": false,
      "tag": "negative-answer-wrong-helper",
      "ru": "Вопрос Aren't you tired построен с be, а не с do. Ответ тоже с be: No, I'm not.",
      "en": "Aren't you tired? is built with be, not do. The answer uses be as well: No, I'm not."
     },
     {
-     "text": "Yes, I'm not. It was a really quiet night.",
+     "text": "Yes, I'm not. I still feel wide awake.",
      "right": false,
      "tag": "yes-with-negative-verb",
      "ru": "Yes, I'm not повторяет русское «Да, не устал». В коротком ответе на Aren't you…? yes бывает только с утвердительным глаголом.",
      "en": "Yes, I'm not copies Russian «Да, не устал». In a short answer to Aren't you...?, yes comes only with a positive verb."
     },
     {
-     "text": "No, I'm not. It was a really quiet night.",
+     "text": "No, I'm not. I still feel wide awake.",
      "right": true,
      "tag": null,
-     "ru": "Ночь была спокойная, усталости нет. По фактам это «нет»: No, I'm not, с be, как в Aren't you.",
-     "en": "The night was quiet, so you are not tired. By the facts that is no: No, I'm not, with be as in Aren't you...?"
+     "ru": "Wide awake значит «сна ни в одном глазу», усталости нет. Поэтому ответ отрицательный: No, I'm not, с be, как в Aren't you.",
+     "en": "Wide awake means not sleepy at all, so the answer is negative: No, I'm not, with be as in Aren't you...?"
     }
    ],
    "translation_ru": null,
@@ -1071,35 +1071,35 @@
    "interest": "tech",
    "contrast": false,
    "sentence": "Doesn't Priya use the new calendar app?",
-   "full": "No, she doesn't. She still writes everything in a notebook.",
+   "full": "No, she doesn't. She hasn't even installed it.",
    "options": [
     {
-     "text": "Yes, she still writes everything in a notebook.",
+     "text": "Yes, she does. She hasn't even installed it.",
      "right": false,
      "tag": "yes-agrees-with-negative",
-     "ru": "Yes здесь значит «пользуется», но Прия пишет в блокнот. Русское «да» соглашается с «не», а английское yes говорит о факте: нужно No.",
-     "en": "Here yes means «she uses it», but Priya writes in a notebook. Russian «да» agrees with «не», but English yes is about the fact: No."
+     "ru": "Yes, she does значит «пользуется», но Прия даже не установила приложение. Русское «да» может соглашаться с «не», а английское yes говорит о факте: нужно No.",
+     "en": "Yes, she does means «she uses it», but Priya has not even installed the app. Russian «да» can agree with «не», but English yes is about the fact: No."
     },
     {
-     "text": "Yes, she doesn't. She still writes everything in a notebook.",
+     "text": "Yes, she doesn't. She hasn't even installed it.",
      "right": false,
      "tag": "yes-with-negative-verb",
      "ru": "«Да, не пользуется» по-английски не Yes, she doesn't: с yes в таком ответе нужен утвердительный глагол. Здесь No, she doesn't.",
      "en": "«Да, не пользуется» is not Yes, she doesn't in English: in an answer like this yes needs a positive verb. Here it is No, she doesn't."
     },
     {
-     "text": "No, she doesn't use. She still writes everything in a notebook.",
+     "text": "No, she doesn't use. She hasn't even installed it.",
      "right": false,
      "tag": "main-verb-short-answer",
      "ru": "После use нужно дополнение, без него ответ не заканчивают. Короткий ответ: No, she doesn't, полный: No, she doesn't use it.",
      "en": "Use needs an object, so the answer cannot stop on it. The short answer is No, she doesn't; the full one is No, she doesn't use it."
     },
     {
-     "text": "No, she doesn't. She still writes everything in a notebook.",
+     "text": "No, she doesn't. She hasn't even installed it.",
      "right": true,
      "tag": null,
-     "ru": "Прия всё пишет в блокнот, то есть приложением не пользуется: No, she doesn't, с does из вопроса.",
-     "en": "Priya still uses a notebook, so she does not use the app: No, she doesn't, with the does of the question."
+     "ru": "Прия даже не установила приложение, то есть не пользуется им: No, she doesn't, с does из вопроса.",
+     "en": "Priya has not even installed the app, so she does not use it: No, she doesn't, with the does of the question."
     }
    ],
    "translation_ru": null,
@@ -1126,13 +1126,6 @@
      "tag": "yes-with-negative-verb",
      "ru": "Yes, I'm not — это «Да, не иду» слово в слово. В таком ответе английский не ставит yes с отрицательным глаголом: No, I'm not.",
      "en": "Yes, I'm not is «Да, не иду» word for word. In an answer like this, English does not put yes with a negative verb: No, I'm not."
-    },
-    {
-     "text": "Yes, I already have another job.",
-     "right": false,
-     "tag": "yes-agrees-with-negative",
-     "ru": "Это русское «да», которое соглашается с «не». Английское yes здесь значит «иду», а ты не идёшь: нужно No.",
-     "en": "This is Russian «да» agreeing with «не». English yes here means «I am going», but you are not: it must be No."
     },
     {
      "text": "No, I don't. I already have another job.",
@@ -1184,35 +1177,35 @@
    "interest": "chatting",
    "contrast": false,
    "sentence": "Isn't Tim joining us tonight?",
-   "full": "No, he isn't. He's at his grandma's this weekend.",
+   "full": "No, he isn't. He just texted to say he can't make it.",
    "options": [
     {
-     "text": "No, he doesn't. He's at his grandma's this weekend.",
+     "text": "No, he doesn't. He just texted to say he can't make it.",
      "right": false,
      "tag": "negative-answer-wrong-helper",
      "ru": "Вопрос с is (Isn't Tim joining), значит, и ответ с is: No, he isn't, а не doesn't.",
      "en": "The question has is (Isn't Tim joining?), so the answer has is: No, he isn't, not doesn't."
     },
     {
-     "text": "Yes, he isn't. He's at his grandma's this weekend.",
+     "text": "Yes, he isn't. He just texted to say he can't make it.",
      "right": false,
      "tag": "yes-with-negative-verb",
      "ru": "Yes, he isn't — русское «Да, не будет», переведённое дословно. С yes отрицательный глагол здесь не ставят: No, he isn't.",
      "en": "Yes, he isn't is Russian «Да, не будет» put word for word. Here yes does not go with a negative verb: No, he isn't."
     },
     {
-     "text": "Yes, he's at his grandma's this weekend.",
+     "text": "Yes, he is. He just texted to say he can't make it.",
      "right": false,
      "tag": "yes-agrees-with-negative",
-     "ru": "Yes здесь значит «будет с нами», но Тим у бабушки. «Да», которое соглашается с «не», — русская привычка; в английском нужно No.",
-     "en": "Here yes means «he is joining», but Tim is at his grandma's. A yes that agrees with «не» is a Russian habit; English needs No."
+     "ru": "Yes, he is значит «будет с нами», но Тим написал, что не сможет. «Да», которое соглашается с «не», — русская привычка; в английском нужно No.",
+     "en": "Yes, he is means «he is joining», but Tim wrote that he can't come. A yes that agrees with «не» is a Russian habit; English needs No."
     },
     {
-     "text": "No, he isn't. He's at his grandma's this weekend.",
+     "text": "No, he isn't. He just texted to say he can't make it.",
      "right": true,
      "tag": null,
-     "ru": "Тим у бабушки и с вами не будет. По фактам это «нет»: No, he isn't, с is из вопроса.",
-     "en": "Tim is at his grandma's and is not joining. By the facts that is no: No, he isn't, with the is of the question."
+     "ru": "Тим написал, что не сможет, значит, его не будет. Ответ отрицательный: No, he isn't, с is из вопроса.",
+     "en": "Tim wrote that he can't come, so he is not joining. The answer is negative: No, he isn't, with the is of the question."
     }
    ],
    "translation_ru": null,

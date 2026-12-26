@@ -1,0 +1,1729 @@
+{
+  "exercises": [
+    {
+      "theme": "b1-by-with",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": true,
+      "sentence": "I've never read the comics. Why can Spider-Man climb walls?",
+      "full": "He was bitten by a spider when he was at school.",
+      "options": [
+        {
+          "text": "He was bitten with a spider when he was at school.",
+          "right": false,
+          "tag": "with-for-by",
+          "ru": "With a spider значило бы, что кто-то укусил его пауком, как инструментом. Паук укусил сам: by a spider.",
+          "en": "With makes the spider a tool in somebody's hand here. But the spider bit him itself, so by a spider."
+        },
+        {
+          "text": "He was bitten by a spider when he was at school.",
+          "right": true,
+          "tag": null,
+          "ru": "Укусил паук, он и есть тот, кто это сделал. В пассиве его вводит by: was bitten by a spider.",
+          "en": "The spider did the biting. In the passive, the doer comes after by: was bitten by a spider."
+        },
+        {
+          "text": "He bitten by a spider when he was at school.",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "«Он укушен» обходится без глагола, а в английском перед bitten нужно was: he was bitten.",
+          "en": "Russian «он укушен» has no verb be, but English needs was before bitten: he was bitten."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-by-with",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Look at this old X-Men comic! Every word ___ hand. They had no computers then.",
+      "full": "Look at this old X-Men comic! Every word was written by hand. They had no computers then.",
+      "options": [
+        {
+          "text": "was written with",
+          "right": false,
+          "tag": "with-for-by",
+          "ru": "With подошло бы к ручке: with a pen. А «от руки» — всегда by hand.",
+          "en": "With is right for a pen: with a pen. But the set phrase here is by hand."
+        },
+        {
+          "text": "was wrote by",
+          "right": false,
+          "tag": "passive-past-simple-form",
+          "ru": "Wrote — это Past Simple: somebody wrote it. После was нужна третья форма, written.",
+          "en": "Wrote is the past simple: somebody wrote it. After was, use the third form, written."
+        },
+        {
+          "text": "was written by",
+          "right": true,
+          "tag": null,
+          "ru": "By hand — готовое выражение «от руки». Слова писали люди, поэтому пассив: was written.",
+          "en": "By hand is a set phrase. People wrote the words, so the passive: was written."
+        },
+        {
+          "text": "written by",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "Written без was — ещё не сказуемое. Комикс старый, речь о прошлом: was written.",
+          "en": "Written without was is not a full verb. The comic is old, so use the past: was written."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "comic — комикс; X-Men: Люди Икс"
+    },
+    {
+      "theme": "b1-by-with",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "I can't find this Magneto skin in the shop anywhere!",
+      "full": "It wasn't drawn by the game's artists. A fan made it!",
+      "options": [
+        {
+          "text": "It wasn't drawn by the game's artists. A fan made it!",
+          "right": true,
+          "tag": null,
+          "ru": "Отрицание в пассиве: wasn't + третья форма drawn. Художники — те, кто рисует, поэтому by.",
+          "en": "A negative passive: wasn't + the third form drawn. Artists are the people behind a drawing, so by."
+        },
+        {
+          "text": "It wasn't drew by the game's artists. A fan made it!",
+          "right": false,
+          "tag": "passive-past-simple-form",
+          "ru": "Drew говорят без was: a fan drew it. А после wasn't стоит третья форма: drawn.",
+          "en": "Drew works without was: a fan drew it. After wasn't, use the third form: drawn."
+        },
+        {
+          "text": "It not drawn by the game's artists. A fan made it!",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "«Не нарисован» — по-русски без глагола, а здесь к not нужно was: it wasn't drawn.",
+          "en": "Not needs the verb was here: it wasn't drawn. Russian «не нарисован» has no such verb."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "skin — скин, наряд для героя; Magneto: Магнето"
+    },
+    {
+      "theme": "b1-by-with",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "We all ran after their Venom, and the point ___ the rest of his team!",
+      "full": "We all ran after their Venom, and the point was taken by the rest of his team!",
+      "options": [
+        {
+          "text": "took",
+          "right": false,
+          "tag": "object-first-active",
+          "ru": "Took сделало бы точку захватчиком: она захватила команду. На деле захватили её: was taken by.",
+          "en": "With took, the point takes the team. In fact, the team took the point: was taken by."
+        },
+        {
+          "text": "was taken by",
+          "right": true,
+          "tag": null,
+          "ru": "Точку захватила остальная команда Венома. Точка стоит первой, поэтому пассив: was taken by.",
+          "en": "The rest of Venom's team took the point. The point comes first, so the passive: was taken by."
+        },
+        {
+          "text": "taken by",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "После and начинается новая часть, и ей нужно своё сказуемое целиком: was taken.",
+          "en": "After and, a new part begins, and it needs its own full verb: was taken."
+        },
+        {
+          "text": "was took by",
+          "right": false,
+          "tag": "passive-past-simple-form",
+          "ru": "Took и was вместе не ставят. Третья форма глагола take — taken: was taken by.",
+          "en": "Took and was do not go together. The third form of take is taken: was taken by."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Venom — Веном; point: точка, которую захватывают команды"
+    },
+    {
+      "theme": "b1-by-with",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Oh no! Somebody wrote \"Jeff was here\" on your car!",
+      "full": "Don't worry, it was written with a finger. The car is just very dirty!",
+      "options": [
+        {
+          "text": "Don't worry, it was written by a finger. The car is just very dirty!",
+          "right": false,
+          "tag": "by-for-with",
+          "ru": "By a finger — как будто палец писал сам, без человека. Чем писали, говорит with: with a finger.",
+          "en": "By a finger makes the finger the writer. The writer was a person, so with a finger."
+        },
+        {
+          "text": "Don't worry, it was wrote with a finger. The car is just very dirty!",
+          "right": false,
+          "tag": "passive-past-simple-form",
+          "ru": "Somebody wrote it — верно, но it was wrote — нет: после was идёт written.",
+          "en": "Somebody wrote it is right, but it was wrote is wrong: after was, use written."
+        },
+        {
+          "text": "Don't worry, it was written with a finger. The car is just very dirty!",
+          "right": true,
+          "tag": null,
+          "ru": "Палец — то, чем писали, а не тот, кто писал. Поэтому with: was written with a finger.",
+          "en": "A person wrote it, and a finger was the tool. So with: was written with a finger."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Jeff — Джефф, акула, герой Marvel Rivals"
+    },
+    {
+      "theme": "b1-by-with",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": true,
+      "sentence": "Как сказать: «Глаза у этого Ракеты нарисованы зубочисткой, потому что кисточка была слишком толстая»?",
+      "full": "This Rocket's eyes were painted with a toothpick because the brush was too thick.",
+      "options": [
+        {
+          "text": "This Rocket's eyes were painted with a toothpick because the brush was too thick.",
+          "right": true,
+          "tag": null,
+          "ru": "Зубочистка здесь вместо кисточки, это инструмент: were painted with a toothpick.",
+          "en": "The toothpick did the job of a brush. It is a tool, so were painted with a toothpick."
+        },
+        {
+          "text": "This Rocket's eyes were painted by a toothpick because the brush was too thick.",
+          "right": false,
+          "tag": "by-for-with",
+          "ru": "После by стоял бы художник: painted by an artist. Зубочистка — только инструмент: with a toothpick.",
+          "en": "By is for the painter: painted by an artist. A toothpick is only a tool: with a toothpick."
+        },
+        {
+          "text": "This Rocket's eyes painted with a toothpick because the brush was too thick.",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "Глаза сами не рисовали, их нарисовали. В пассиве нужно were: were painted.",
+          "en": "The eyes did not paint anything. This is the passive, and it needs were: were painted."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Rocket — Ракета, енот из Marvel (здесь фигурка); toothpick: зубочистка"
+    },
+    {
+      "theme": "b1-by-with",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "My poor toy Jeff! His tail ___ our puppy, and now he looks like a potato.",
+      "full": "My poor toy Jeff! His tail was eaten by our puppy, and now he looks like a potato.",
+      "options": [
+        {
+          "text": "was eaten with",
+          "right": false,
+          "tag": "with-for-by",
+          "ru": "With подошло бы к вилке или ложке. Щенок не прибор, он ел сам: was eaten by.",
+          "en": "With is right for a fork or a spoon. The puppy is not a tool, it did the eating: was eaten by."
+        },
+        {
+          "text": "was ate by",
+          "right": false,
+          "tag": "passive-past-simple-form",
+          "ru": "Глагол eat: ate — вторая форма, eaten — третья. После was нужна третья.",
+          "en": "The verb eat has ate as its second form and eaten as its third. After was, use the third."
+        },
+        {
+          "text": "eaten by",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "«Хвост съеден щенком» — по-русски глагола нет, а по-английски нужно was eaten.",
+          "en": "Russian «хвост съеден» has no verb be, but English needs it: was eaten."
+        },
+        {
+          "text": "was eaten by",
+          "right": true,
+          "tag": null,
+          "ru": "Хвост игрушке отгрыз щенок: was eaten, а щенок — тот, кто это сделал, поэтому by.",
+          "en": "The puppy ate the toy's tail: was eaten, and the puppy is the doer, so by."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Jeff — Джефф, акула из Marvel Rivals"
+    },
+    {
+      "theme": "b1-by-with",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Who put this song on? I love it!",
+      "full": "Our Magneto! On match nights, the music is chosen by the best player.",
+      "options": [
+        {
+          "text": "Our Magneto! On match nights, the music is chose by the best player.",
+          "right": false,
+          "tag": "passive-past-simple-form",
+          "ru": "Chose — «выбрал», Past Simple. С is нужна третья форма с -n на конце: chosen.",
+          "en": "Chose is the past simple. With is, use the third form, with -n at the end: chosen."
+        },
+        {
+          "text": "Our Magneto! On match nights, the music is chosen by the best player.",
+          "right": true,
+          "tag": null,
+          "ru": "Так бывает каждый раз, поэтому настоящее время: is chosen. Выбирает лучший игрок: by the best player.",
+          "en": "This happens every time, so the present: is chosen. The best player does it: by the best player."
+        },
+        {
+          "text": "Our Magneto! On match nights, the music chosen by the best player.",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "The music chosen by… — это «музыка, выбранная кем-то», ещё не предложение. Нужно is chosen.",
+          "en": "The music chosen by the best player is not a full sentence yet. Add is: the music is chosen."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Magneto — Магнето (здесь игрок, который за него играет)"
+    },
+    {
+      "theme": "b1-by-with",
+      "kind": "pick_reply",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "Why is there a blue arrow on your knee?",
+      "full": "It was drawn with a special pen. Now the surgeon can't choose the wrong knee!",
+      "options": [
+        {
+          "text": "It was drawn by a special pen. Now the surgeon can't choose the wrong knee!",
+          "right": false,
+          "tag": "by-for-with",
+          "ru": "Ручка сама стрелок не рисует, она была у кого-то в руке. Поэтому with a special pen.",
+          "en": "A pen does not draw arrows by itself: it was in somebody's hand. So with a special pen."
+        },
+        {
+          "text": "It was drew with a special pen. Now the surgeon can't choose the wrong knee!",
+          "right": false,
+          "tag": "passive-past-simple-form",
+          "ru": "Drew — вторая форма draw. Вместе с was работает третья: was drawn.",
+          "en": "Drew is the second form of draw. Was goes with the third form: was drawn."
+        },
+        {
+          "text": "It drawn with a special pen. Now the surgeon can't choose the wrong knee!",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "It drawn — предложение без was. Стрелку нарисовали, это пассив: it was drawn.",
+          "en": "It drawn has no was. Somebody drew the arrow, so use the passive: it was drawn."
+        },
+        {
+          "text": "It was drawn with a special pen. Now the surgeon can't choose the wrong knee!",
+          "right": true,
+          "tag": null,
+          "ru": "Стрелку нарисовал врач, а ручка — то, чем он рисовал. Инструмент идёт после with.",
+          "en": "A doctor drew the arrow, and the pen was the tool. A tool comes after with."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "arrow — стрелка; surgeon: хирург"
+    },
+    {
+      "theme": "b1-by-with",
+      "kind": "pick_reply",
+      "interest": "medicine",
+      "contrast": true,
+      "sentence": "Why isn't my cream ready yet? It's only a small jar!",
+      "full": "It's made by hand in our pharmacy, so it takes a day or two.",
+      "options": [
+        {
+          "text": "It's made by hand in our pharmacy, so it takes a day or two.",
+          "right": true,
+          "tag": null,
+          "ru": "«Вручную» — by hand, готовое выражение. Крем делают: is made.",
+          "en": "By hand is a set phrase. People make this cream, not a machine: it's made by hand."
+        },
+        {
+          "text": "It's made with hand in our pharmacy, so it takes a day or two.",
+          "right": false,
+          "tag": "with-for-by",
+          "ru": "Рука похожа на инструмент, но «вручную» по-английски только by hand, без with.",
+          "en": "A hand is like a tool, but this is a set phrase, and it takes by: made by hand."
+        },
+        {
+          "text": "It made by hand in our pharmacy, so it takes a day or two.",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "It made — «он сделал», а крем ничего не делал. Его делают: it's made.",
+          "en": "It made says the cream made something. But people make the cream: it's made."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "jar — баночка"
+    },
+    {
+      "theme": "b1-by-with",
+      "kind": "fill_gap",
+      "interest": "medicine",
+      "contrast": true,
+      "sentence": "Dr Silva needs a plaster because her hand ___ a very nervous kitten.",
+      "full": "Dr Silva needs a plaster because her hand was scratched by a very nervous kitten.",
+      "options": [
+        {
+          "text": "was scratched with",
+          "right": false,
+          "tag": "with-for-by",
+          "ru": "With было бы верно для иголки в чьей-то руке. Котёнок царапался сам: by.",
+          "en": "With is right for a needle in somebody's hand. The kitten did the scratching itself: by."
+        },
+        {
+          "text": "was scratched by",
+          "right": true,
+          "tag": null,
+          "ru": "Руку поцарапал котёнок, он всё сделал сам, поэтому после was scratched стоит by.",
+          "en": "The kitten did this to her hand, so after was scratched, use by."
+        },
+        {
+          "text": "scratched by",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "В части с because нет сказуемого: к scratched нужно was.",
+          "en": "The part with because has no full verb: scratched needs was."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "plaster — пластырь; scratch: царапать"
+    },
+    {
+      "theme": "b1-by-with",
+      "kind": "fill_gap",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "Dear patients, our phone line ___ the storm last night, so please send us a message here today.",
+      "full": "Dear patients, our phone line was damaged by the storm last night, so please send us a message here today.",
+      "options": [
+        {
+          "text": "damaged by",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "Линия ничего не повредила, повредили её. Нужен пассив целиком: was damaged.",
+          "en": "The phone line did not damage anything: something happened to it. Use the whole passive: was damaged."
+        },
+        {
+          "text": "was damaged with",
+          "right": false,
+          "tag": "with-for-by",
+          "ru": "Бурю нельзя взять в руки, как молоток. Это сила природы, она сама всё сделала: by.",
+          "en": "Nobody holds a storm like a hammer. It is a force of nature and the doer here: by."
+        },
+        {
+          "text": "was damaged by",
+          "right": true,
+          "tag": null,
+          "ru": "Линию повредила буря. Она действует сама, без человека, поэтому by: was damaged by the storm.",
+          "en": "The storm did this. It acts on its own, without a person, so by: was damaged by the storm."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "damage — повредить; storm: буря"
+    },
+    {
+      "theme": "b1-by-with",
+      "kind": "pick_reply",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "This X-ray is so clear! Is it your work?",
+      "full": "It was taken by our new student. She'll be so happy to hear that!",
+      "options": [
+        {
+          "text": "It was taken by our new student. She'll be so happy to hear that!",
+          "right": true,
+          "tag": null,
+          "ru": "Снимок сделала студентка: пассив was taken, а кто сделал — после by.",
+          "en": "The new student did it: the passive was taken, and the doer comes after by."
+        },
+        {
+          "text": "It was took by our new student. She'll be so happy to hear that!",
+          "right": false,
+          "tag": "passive-past-simple-form",
+          "ru": "Она took снимок, но снимок was taken: после was нужна третья форма.",
+          "en": "She took the X-ray, but the X-ray was taken: after was, use the third form."
+        },
+        {
+          "text": "It took our new student. She'll be so happy to hear that!",
+          "right": false,
+          "tag": "object-first-active",
+          "ru": "Это значит, что снимок забрал студентку. Сделала его она, поэтому it was taken by.",
+          "en": "This says the X-ray took the student away. She took it, so it was taken by."
+        },
+        {
+          "text": "It taken by our new student. She'll be so happy to hear that!",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "Между it и taken пропущено was: снимок уже готов, it was taken.",
+          "en": "Was is missing between it and taken. The X-ray is ready, so it was taken."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "X-ray — рентгеновский снимок"
+    },
+    {
+      "theme": "b1-by-with",
+      "kind": "pick_sentence",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "Как сказать: «В детском отделении суп едят ложками с динозаврами, и никто не оставляет ни капли!»?",
+      "full": "On the children's ward, soup is eaten with dinosaur spoons, and nobody leaves a drop!",
+      "options": [
+        {
+          "text": "On the children's ward, soup is eaten by dinosaur spoons, and nobody leaves a drop!",
+          "right": false,
+          "tag": "by-for-with",
+          "ru": "By ставит ложки на место едоков. Суп едят дети, ложками: with dinosaur spoons.",
+          "en": "With by, the spoons eat the soup themselves. Children eat it, and they use spoons: with."
+        },
+        {
+          "text": "On the children's ward, soup is ate with dinosaur spoons, and nobody leaves a drop!",
+          "right": false,
+          "tag": "passive-past-simple-form",
+          "ru": "Ate — это «ел», Past Simple. С is нужна третья форма: is eaten.",
+          "en": "Ate is the past simple, as in I ate. With is, use the third form: is eaten."
+        },
+        {
+          "text": "On the children's ward, soup is eaten with dinosaur spoons, and nobody leaves a drop!",
+          "right": true,
+          "tag": null,
+          "ru": "Едят дети, а ложки — то, чем едят: with dinosaur spoons. «Едят» без лица — пассив is eaten.",
+          "en": "The children eat, and spoons are their tool: with dinosaur spoons. We need the passive here: soup is eaten."
+        },
+        {
+          "text": "On the children's ward, soup eaten with dinosaur spoons, and nobody leaves a drop!",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "«Суп едят» — одно слово, а в пассиве их два: is eaten. Здесь is пропущено.",
+          "en": "Eaten alone is not a full verb here. Somebody eats the soup, so say soup is eaten."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "ward — отделение, палата; drop: капля"
+    },
+    {
+      "theme": "b1-by-with",
+      "kind": "fill_gap",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "The colour of our new uniforms ___ the youngest nurse on the ward, and now we all look like lemons!",
+      "full": "The colour of our new uniforms was chosen by the youngest nurse on the ward, and now we all look like lemons!",
+      "options": [
+        {
+          "text": "chosen by",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "«Цвет выбран медсестрой» обходится без глагола, а по-английски перед chosen нужно was.",
+          "en": "Russian «цвет выбран» has no verb be, but English needs was before chosen."
+        },
+        {
+          "text": "was chosen by",
+          "right": true,
+          "tag": null,
+          "ru": "Цвет выбрала медсестра: пассив was chosen, а кто выбирал — после by.",
+          "en": "The nurse chose the colour: the passive was chosen, and the person comes after by."
+        },
+        {
+          "text": "chose",
+          "right": false,
+          "tag": "object-first-active",
+          "ru": "Цвет не мог выбрать медсестру. Предложение начинается с цвета, поэтому пассив: was chosen by.",
+          "en": "A colour cannot choose a nurse. The sentence starts with the colour, so use the passive: was chosen by."
+        },
+        {
+          "text": "was chose by",
+          "right": false,
+          "tag": "passive-past-simple-form",
+          "ru": "Формы глагола choose: chose, chosen. К was подходит только вторая из них, chosen.",
+          "en": "The forms of choose are chose and chosen. Was goes with chosen."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "uniform — форма, рабочая одежда; ward: отделение"
+    },
+    {
+      "theme": "b1-by-with",
+      "kind": "pick_reply",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "Where's my stethoscope? I left it right here!",
+      "full": "It wasn't stolen by the students this time, Dr Gray. It's round your neck!",
+      "options": [
+        {
+          "text": "It wasn't stole by the students this time, Dr Gray. It's round your neck!",
+          "right": false,
+          "tag": "passive-past-simple-form",
+          "ru": "Stole — Past Simple, а в пассиве после wasn't нужна третья форма: stolen.",
+          "en": "Stole is the past simple. The passive needs the third form after wasn't: stolen."
+        },
+        {
+          "text": "It not stolen by the students this time, Dr Gray. It's round your neck!",
+          "right": false,
+          "tag": "passive-no-be",
+          "ru": "Одним not отрицание здесь не построить: перед stolen нужно wasn't.",
+          "en": "Not is not enough for a negative here: put wasn't before stolen."
+        },
+        {
+          "text": "It wasn't stolen by the students this time, Dr Gray. It's round your neck!",
+          "right": true,
+          "tag": null,
+          "ru": "Студенты на этот раз ни при чём: wasn't stolen, а те, кто мог бы это сделать, стоят после by.",
+          "en": "The students did not do it this time: the negative passive is wasn't stolen, and the people come after by."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "round your neck — у вас на шее"
+    },
+    {
+      "theme": "b1-might-may",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "This update ___ two hours, so let's watch an Iron Man film!",
+      "full": "This update might take two hours, so let's watch an Iron Man film!",
+      "options": [
+        {
+          "text": "might takes",
+          "right": false,
+          "tag": "s-after-modal",
+          "ru": "It takes, но it might take: окончание -s после might пропадает.",
+          "en": "It takes, but it might take: the -s goes away after might."
+        },
+        {
+          "text": "might take",
+          "right": true,
+          "tag": null,
+          "ru": "Может, два часа, а может, и меньше: точно никто не знает. Поэтому might + take.",
+          "en": "Perhaps it is two hours, perhaps less: nobody knows. So might + take."
+        },
+        {
+          "text": "might to take",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "Между might и глаголом ничего не ставят: might take, без to.",
+          "en": "Nothing stands between might and its verb here: might take, with no to."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "update — обновление игры"
+    },
+    {
+      "theme": "b1-might-may",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": true,
+      "sentence": "Don't start without Groot! He ___ ready yet.",
+      "full": "Don't start without Groot! He may not be ready yet.",
+      "options": [
+        {
+          "text": "may not be",
+          "right": true,
+          "tag": null,
+          "ru": "Возможно, ему нужна ещё минута: may, потом not, потом be ready.",
+          "en": "Perhaps he needs one more minute: first may, then not, then be ready."
+        },
+        {
+          "text": "maybe not",
+          "right": false,
+          "tag": "maybe-as-modal",
+          "ru": "Maybe not — это «может, и нет», глагола тут нет. К he и ready нужно be: he may not be ready.",
+          "en": "Maybe not has no verb. Between he and ready, you need one: he may not be ready."
+        },
+        {
+          "text": "may not to be",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "To не нужно и после may not: сразу be, he may not be ready.",
+          "en": "After may not, the next word is the verb itself, with no to: he may not be ready."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Groot — Грут, герой-дерево"
+    },
+    {
+      "theme": "b1-might-may",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": true,
+      "sentence": "Careful with that Captain America comic! It ___ older than all of us.",
+      "full": "Careful with that Captain America comic! It might be older than all of us.",
+      "options": [
+        {
+          "text": "might to be",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "Лишнее to: «может быть старше» — might be older.",
+          "en": "There is an extra to here. The guess is might be older."
+        },
+        {
+          "text": "maybe",
+          "right": false,
+          "tag": "maybe-as-modal",
+          "ru": "Older — прилагательное, к нему нужен глагол be, а maybe его не заменяет: it might be older.",
+          "en": "Older is an adjective and needs the verb be. Maybe does not do that job: it might be older."
+        },
+        {
+          "text": "might be",
+          "right": true,
+          "tag": null,
+          "ru": "Сколько лет комиксу, точно не известно, это догадка: might + be older.",
+          "en": "Nobody here knows the comic's age. This is a guess: might + be older."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "comic — комикс"
+    },
+    {
+      "theme": "b1-might-may",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Their Thor is down! Let's go in!",
+      "full": "Not yet! Their Adam Warlock might bring him back.",
+      "options": [
+        {
+          "text": "Not yet! Their Adam Warlock might brings him back.",
+          "right": false,
+          "tag": "s-after-modal",
+          "ru": "Адам Уорлок — это he, но после might у глагола всё равно нет -s: might bring.",
+          "en": "Adam Warlock is he, but after might the verb still has no -s: might bring."
+        },
+        {
+          "text": "Not yet! Their Adam Warlock might to bring him back.",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "«Может вернуть» — might bring: русский инфинитив не требует здесь to.",
+          "en": "«Вернуть» is an infinitive in Russian, but after might English says bring, not to bring."
+        },
+        {
+          "text": "Not yet! Their Adam Warlock might bring him back.",
+          "right": true,
+          "tag": null,
+          "ru": "Оживит или нет, пока неясно, но такое возможно: might + bring.",
+          "en": "He has not done it yet, but it is possible: might + bring."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "is down — убит; Adam Warlock: Адам Уорлок, умеет оживлять своих"
+    },
+    {
+      "theme": "b1-might-may",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Why are you looking at the sky? The fight is down here!",
+      "full": "Their Iron Man may attack from up there again. He got me twice!",
+      "options": [
+        {
+          "text": "Their Iron Man may attack from up there again. He got me twice!",
+          "right": true,
+          "tag": null,
+          "ru": "Нападёт он снова или нет, неизвестно, но такое возможно: may + attack.",
+          "en": "Nobody knows his plan, but it is possible: may + attack."
+        },
+        {
+          "text": "Their Iron Man may to attack from up there again. He got me twice!",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "«Может напасть»: в русском после «может» инфинитив, а в английском просто attack, без to.",
+          "en": "The verb after may is attack, not to attack: he may attack."
+        },
+        {
+          "text": "Their Iron Man may attacks from up there again. He got me twice!",
+          "right": false,
+          "tag": "s-after-modal",
+          "ru": "He attacks, но he may attack: после may окончание -s не нужно.",
+          "en": "He attacks, but he may attack: there is no -s here."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Iron Man — Железный Человек, герой, который летает"
+    },
+    {
+      "theme": "b1-might-may",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как сказать: «Я, возможно, не останусь на последний матч: завтра мне вставать в пять»?",
+      "full": "I might not stay for the last match: I have to get up at five tomorrow.",
+      "options": [
+        {
+          "text": "I might not to stay for the last match: I have to get up at five tomorrow.",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "To нужно после have (have to get up), а после might not его нет: might not stay.",
+          "en": "Have takes to in this sentence (have to get up), but might not does not: might not stay."
+        },
+        {
+          "text": "I might not stay for the last match: I have to get up at five tomorrow.",
+          "right": true,
+          "tag": null,
+          "ru": "«Возможно, не останусь» — might not + stay. Not стоит сразу после might.",
+          "en": "It is not certain yet: might not + stay. Not comes right after might."
+        },
+        {
+          "text": "I maybe not stay for the last match: I have to get up at five tomorrow.",
+          "right": false,
+          "tag": "maybe-as-modal",
+          "ru": "I maybe not stay — без глагола, который держал бы not. Его роль играет might: I might not stay.",
+          "en": "Not needs a verb like might before it, and maybe is not a verb: I might not stay."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-might-may",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Which hero should I show Liza first? She's a figure skater.",
+      "full": "Try Luna Snow! Liza may like her: she skates too.",
+      "options": [
+        {
+          "text": "Try Luna Snow! Liza may likes her: she skates too.",
+          "right": false,
+          "tag": "s-after-modal",
+          "ru": "В she skates есть -s, а в Liza may like его нет: перед like стоит may.",
+          "en": "She skates has an -s, but Liza may like has none, because may comes before like."
+        },
+        {
+          "text": "Try Luna Snow! Liza may to like her: she skates too.",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "May to like — лишнее to. May соединяется с like напрямую.",
+          "en": "May to like has an extra to. May goes straight to the verb: may like."
+        },
+        {
+          "text": "Try Luna Snow! Liza may like her: she skates too.",
+          "right": true,
+          "tag": null,
+          "ru": "Понравится ли Лизе, заранее не знаешь: may + like в базовой форме.",
+          "en": "You don't know Liza's answer yet, so may + like in the base form."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "figure skater — фигуристка; Luna Snow: Луна Сноу, скользит по льду"
+    },
+    {
+      "theme": "b1-might-may",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как сказать: «Сделай музыку на стриме потише. Зрители могут тебя не услышать»?",
+      "full": "Turn down the music on your stream. The viewers might not hear you.",
+      "options": [
+        {
+          "text": "Turn down the music on your stream. The viewers maybe not hear you.",
+          "right": false,
+          "tag": "maybe-as-modal",
+          "ru": "Maybe — наречие, и отрицательный глагол из него не получится. Нужно might, отдельным словом: might not hear.",
+          "en": "Maybe is an adverb, so it cannot make a negative verb. Use might as a word of its own: might not hear."
+        },
+        {
+          "text": "Turn down the music on your stream. The viewers might not to hear you.",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "«Могут не услышать»: в русском инфинитив, а в английском hear без to.",
+          "en": "Russian has an infinitive here, but English has hear without to: might not hear."
+        },
+        {
+          "text": "Turn down the music on your stream. The viewers might not hear you.",
+          "right": true,
+          "tag": null,
+          "ru": "«Могут не услышать» — might not + hear: это риск, а не точный факт.",
+          "en": "It is a risk, not a fact: might not + hear."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-might-may",
+      "kind": "fill_gap",
+      "interest": "medicine",
+      "contrast": true,
+      "sentence": "In an hour it ___ too windy to fly, so the helicopter is bringing the patient to us now.",
+      "full": "In an hour it may be too windy to fly, so the helicopter is bringing the patient to us now.",
+      "options": [
+        {
+          "text": "may be",
+          "right": true,
+          "tag": null,
+          "ru": "Ветер через час может усилиться, но это не точно: may + be.",
+          "en": "A strong wind is possible in an hour, but not certain: may + be."
+        },
+        {
+          "text": "maybe",
+          "right": false,
+          "tag": "maybe-as-modal",
+          "ru": "Слитно maybe — это не глагол, и у it нет сказуемого. Нужны два слова: it may be.",
+          "en": "Maybe in one word is not a verb, and it needs one here. Write two words: it may be."
+        },
+        {
+          "text": "may to be",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "«Может быть» здесь — may be. To между may и be лишнее.",
+          "en": "May and be stand side by side, with no to between them: it may be."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "helicopter — вертолёт"
+    },
+    {
+      "theme": "b1-might-may",
+      "kind": "fill_gap",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "The ambulance is clean, so eat your lunch now! We ___ another call any minute.",
+      "full": "The ambulance is clean, so eat your lunch now! We might get another call any minute.",
+      "options": [
+        {
+          "text": "might get",
+          "right": true,
+          "tag": null,
+          "ru": "Вызова может и не быть, но он возможен: might + get.",
+          "en": "Perhaps there will be a call, perhaps not: might + get."
+        },
+        {
+          "text": "maybe get",
+          "right": false,
+          "tag": "maybe-as-modal",
+          "ru": "Maybe we'll get a call — верно, а we maybe get — нет. Перед глаголом здесь might.",
+          "en": "Maybe we'll get a call is right, but we maybe get is not. Here you need might before the verb."
+        },
+        {
+          "text": "might to get",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "«Можем получить»: в русском инфинитив, а после might просто get, без to.",
+          "en": "After might, use the base form without to: might get."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "ambulance — машина скорой помощи; call: вызов"
+    },
+    {
+      "theme": "b1-might-may",
+      "kind": "pick_reply",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "Can I take my hands off Barsik now?",
+      "full": "Please hold him a bit longer! He may jump off the table.",
+      "options": [
+        {
+          "text": "Please hold him a bit longer! He may jumps off the table.",
+          "right": false,
+          "tag": "s-after-modal",
+          "ru": "После may не ставят -s, даже когда речь о he: he may jump.",
+          "en": "Even with he, there is no -s after may: he may jump."
+        },
+        {
+          "text": "Please hold him a bit longer! He may to jump off the table.",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "May to jump — с лишним to. Правильно may jump.",
+          "en": "May to jump has one word too many. Say may jump, without to."
+        },
+        {
+          "text": "Please hold him a bit longer! He may jump off the table.",
+          "right": true,
+          "tag": null,
+          "ru": "Барсик пока сидит, но может и спрыгнуть: may + jump.",
+          "en": "Barsik is quiet now, but a jump is possible: may + jump."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-might-may",
+      "kind": "pick_reply",
+      "interest": "medicine",
+      "contrast": true,
+      "sentence": "Mr Lee isn't in his room, and his lunch is getting cold!",
+      "full": "He may be in the TV room. His team is playing right now.",
+      "options": [
+        {
+          "text": "He may be in the TV room. His team is playing right now.",
+          "right": true,
+          "tag": null,
+          "ru": "Где мистер Ли, точно не известно, это догадка: may + be in the TV room.",
+          "en": "Nobody knows for certain, so this is a guess: may + be in the TV room."
+        },
+        {
+          "text": "He maybe in the TV room. His team is playing right now.",
+          "right": false,
+          "tag": "maybe-as-modal",
+          "ru": "Слитно maybe — «может быть», наречие. После he нужен глагол: may be, раздельно.",
+          "en": "Maybe in one word is an adverb. After he, you need a verb: may be, in two words."
+        },
+        {
+          "text": "He may to be in the TV room. His team is playing right now.",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "May to be не говорят: сразу после may идёт be.",
+          "en": "May to be is wrong: be comes right after may."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-might-may",
+      "kind": "fill_gap",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "The night nurse ___ about your allergy, so please tell her too.",
+      "full": "The night nurse may not know about your allergy, so please tell her too.",
+      "options": [
+        {
+          "text": "may not to know",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "Not ничего не меняет: после may to нет, и после may not тоже.",
+          "en": "Not changes nothing: there is no to after may, and there is none after may not."
+        },
+        {
+          "text": "may not knows",
+          "right": false,
+          "tag": "s-after-modal",
+          "ru": "She knows, но she may not know: после may not глагол без окончания.",
+          "en": "She knows, but she may not know: after may not, the verb has no ending."
+        },
+        {
+          "text": "may not know",
+          "right": true,
+          "tag": null,
+          "ru": "Возможно, медсестре не передали: may not + know.",
+          "en": "Perhaps nobody has told her: may not + know."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-might-may",
+      "kind": "pick_reply",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "Why are you drawing the bones of the hand again?",
+      "full": "Professor Weber might ask me about them tomorrow!",
+      "options": [
+        {
+          "text": "Professor Weber might asks me about them tomorrow!",
+          "right": false,
+          "tag": "s-after-modal",
+          "ru": "The professor asks, но the professor might ask: -s уходит, когда появляется might.",
+          "en": "The professor asks, but the professor might ask: with might, the verb loses its -s."
+        },
+        {
+          "text": "Professor Weber maybe asks me about them tomorrow!",
+          "right": false,
+          "tag": "maybe-as-modal",
+          "ru": "«Может, спросит» — это не maybe asks. О том, что возможно завтра, скажи might ask.",
+          "en": "For a thing possible tomorrow, maybe asks is wrong. Say might ask, or start with Maybe and use will."
+        },
+        {
+          "text": "Professor Weber might to ask me about them tomorrow!",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "После might глагол в базовой форме и без to: might ask me.",
+          "en": "The verb after might is just ask, not to ask: might ask me."
+        },
+        {
+          "text": "Professor Weber might ask me about them tomorrow!",
+          "right": true,
+          "tag": null,
+          "ru": "Спросит или нет, неизвестно, но лучше подготовиться: might + ask.",
+          "en": "It is not certain, but it is possible: might + ask."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "bone — кость"
+    },
+    {
+      "theme": "b1-might-may",
+      "kind": "pick_sentence",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "Как сказать: «Сначала позвони в аптеку. Сегодня праздник, она может быть закрыта»?",
+      "full": "Call the pharmacy first. Today is a holiday, so it may be closed.",
+      "options": [
+        {
+          "text": "Call the pharmacy first. Today is a holiday, so it maybe closed.",
+          "right": false,
+          "tag": "maybe-as-modal",
+          "ru": "Здесь «может быть» — это глагол, два слова: may be. А maybe оставляет closed без глагола.",
+          "en": "Here you need the verb be before closed: may be, in two words. Maybe has no verb in it."
+        },
+        {
+          "text": "Call the pharmacy first. Today is a holiday, so it may be closed.",
+          "right": true,
+          "tag": null,
+          "ru": "«Может быть закрыта» — may + be closed: проверить стоит, но точно ты не знаешь.",
+          "en": "Perhaps it is closed, perhaps not: may + be closed."
+        },
+        {
+          "text": "Call the pharmacy first. Today is a holiday, so it may to be closed.",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "В «может быть закрыта» есть инфинитив «быть», но переводится он просто be: may be closed.",
+          "en": "Russian «быть» is an infinitive, but after may it is just be: may be closed."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-might-may",
+      "kind": "pick_sentence",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "Как сказать: «Возьмите, пожалуйста, эту памятку. Дома вы можете не вспомнить всего»?",
+      "full": "Please take this leaflet. You might not remember everything at home.",
+      "options": [
+        {
+          "text": "Please take this leaflet. You might not remember everything at home.",
+          "right": true,
+          "tag": null,
+          "ru": "Возможно, что-то забудется: might not + remember в базовой форме.",
+          "en": "Perhaps you will forget something: might not + remember in the base form."
+        },
+        {
+          "text": "Please take this leaflet. You maybe not remember everything at home.",
+          "right": false,
+          "tag": "maybe-as-modal",
+          "ru": "Not стоит после глагола вроде might, а maybe — не глагол: you might not remember.",
+          "en": "Not follows a verb like might here, and maybe is not one: you might not remember."
+        },
+        {
+          "text": "Please take this leaflet. You might not to remember everything at home.",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "Might not и сразу remember. To между ними лишнее.",
+          "en": "Remember comes straight after might not. To between them is a mistake."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "leaflet — памятка, листовка"
+    },
+    {
+      "theme": "b1-be-able-to",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Their Hawkeye ___ hit our Spider-Man even once. He's too fast!",
+      "full": "Their Hawkeye hasn't been able to hit our Spider-Man even once. He's too fast!",
+      "options": [
+        {
+          "text": "haven't been able to",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Hawkeye — один герой, he. С he говорят hasn't, а не haven't.",
+          "en": "Hawkeye is one hero, he. With he, say hasn't, not haven't."
+        },
+        {
+          "text": "hasn't been able to",
+          "right": true,
+          "tag": null,
+          "ru": "До этой минуты ни одного попадания: hasn't + been able to вместо can.",
+          "en": "Up to this minute, he has not hit him: hasn't + been able to in place of can."
+        },
+        {
+          "text": "hasn't could",
+          "right": false,
+          "tag": "can-for-be-able",
+          "ru": "Could не ставят после hasn't. «Так и не смог» здесь — hasn't been able to.",
+          "en": "Could cannot stand after hasn't. Here you need hasn't been able to."
+        },
+        {
+          "text": "hasn't able to",
+          "right": false,
+          "tag": "able-no-be",
+          "ru": "Между hasn't и able пропущено been: hasn't been able to.",
+          "en": "One word is missing between hasn't and able: been."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Hawkeye — Соколиный Глаз, герой-лучник"
+    },
+    {
+      "theme": "b1-be-able-to",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Kostya is practising again. He wants ___ cross the whole map as Spider-Man and never touch the ground.",
+      "full": "Kostya is practising again. He wants to be able to cross the whole map as Spider-Man and never touch the ground.",
+      "options": [
+        {
+          "text": "to can",
+          "right": false,
+          "tag": "can-for-be-able",
+          "ru": "«Хочет мочь» — wants to be able to. У can нет формы с to.",
+          "en": "Can has no form with to. After wants, say to be able to."
+        },
+        {
+          "text": "to be able",
+          "right": false,
+          "tag": "able-no-to",
+          "ru": "Able не соединяется с cross напрямую, между ними нужно to: be able to cross.",
+          "en": "Able cannot join cross directly. Put to between them: be able to cross."
+        },
+        {
+          "text": "to be able to",
+          "right": true,
+          "tag": null,
+          "ru": "Он хочет это уметь: wants to, а дальше be able to, потому что can после to не ставят.",
+          "en": "He wants this skill: wants to, and then be able to, because can cannot stand after to."
+        },
+        {
+          "text": "to able to",
+          "right": false,
+          "tag": "able-no-be",
+          "ru": "После wants to нужен глагол. Able — прилагательное, поэтому добавь be.",
+          "en": "After wants to, you need a verb. Able is an adjective, so add be."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "cross — пересечь; ground: земля"
+    },
+    {
+      "theme": "b1-be-able-to",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "I ___ use my mic tonight: everyone's asleep here. Read the chat, please!",
+      "full": "I won't be able to use my mic tonight: everyone's asleep here. Read the chat, please!",
+      "options": [
+        {
+          "text": "won't be able to",
+          "right": true,
+          "tag": null,
+          "ru": "«Не смогу» — won't + be able to. Отрицание уже внутри won't.",
+          "en": "The negative is in won't, and then comes be able to: won't be able to use."
+        },
+        {
+          "text": "will be not able to",
+          "right": false,
+          "tag": "will-be-not-able",
+          "ru": "I am not able — верно, но с will частица not стоит раньше: will not, won't.",
+          "en": "I am not able is right, but with will, not comes earlier: will not, or won't."
+        },
+        {
+          "text": "won't can",
+          "right": false,
+          "tag": "can-for-be-able",
+          "ru": "Два модальных глагола подряд не ставят: вместо can после won't идёт be able to.",
+          "en": "Will and can do not stand together. After won't, use be able to in place of can."
+        },
+        {
+          "text": "won't be able",
+          "right": false,
+          "tag": "able-no-to",
+          "ru": "Перед use нужно to: won't be able to use.",
+          "en": "Before use, you need to: won't be able to use."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "mic — микрофон"
+    },
+    {
+      "theme": "b1-be-able-to",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": true,
+      "sentence": "I'm moving to your city next month!",
+      "full": "Wow! We'll be able to play Rivals in the same room, not just online!",
+      "options": [
+        {
+          "text": "Wow! We'll can play Rivals in the same room, not just online!",
+          "right": false,
+          "tag": "can-for-be-able",
+          "ru": "«Сможем» — одно слово, но we'll can не говорят. После will вместо can — be able to.",
+          "en": "We'll can is not English. After will, be able to takes the place of can."
+        },
+        {
+          "text": "Wow! We'll be able to play Rivals in the same room, not just online!",
+          "right": true,
+          "tag": null,
+          "ru": "«Сможем играть» — will + be able to + play: пока нельзя, а через месяц можно.",
+          "en": "It is not possible now, but next month it will be: will + be able to + play."
+        },
+        {
+          "text": "Wow! We'll able to play Rivals in the same room, not just online!",
+          "right": false,
+          "tag": "able-no-be",
+          "ru": "После we'll пропущено be. По-русски в «сможем» его нет, а здесь оно нужно.",
+          "en": "Be is missing after we'll. Russian «сможем» has no such verb, but English needs it."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-be-able-to",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Why isn't Vika answering me?",
+      "full": "She's still laughing at your Star-Lord's dance! She hasn't been able to say a word yet.",
+      "options": [
+        {
+          "text": "She's still laughing at your Star-Lord's dance! She hasn't could say a word yet.",
+          "right": false,
+          "tag": "can-for-be-able",
+          "ru": "Можно she couldn't, можно she hasn't been able to, но не hasn't could.",
+          "en": "She couldn't is English, and she hasn't been able to is English, but hasn't could is not."
+        },
+        {
+          "text": "She's still laughing at your Star-Lord's dance! She hasn't able to say a word yet.",
+          "right": false,
+          "tag": "able-no-be",
+          "ru": "Hasn't able — пропущен глагол be, его форма здесь been: hasn't been able to.",
+          "en": "Hasn't able has no form of be. Here the form is been: hasn't been able to."
+        },
+        {
+          "text": "She's still laughing at your Star-Lord's dance! She hasn't been able to say a word yet.",
+          "right": true,
+          "tag": null,
+          "ru": "Вика всё ещё смеётся, и сказать пока ничего не получается: hasn't + been able to + say.",
+          "en": "Vika is still laughing, so she has not said a word up to now: hasn't + been able to + say."
+        },
+        {
+          "text": "She's still laughing at your Star-Lord's dance! She hasn't been able say a word yet.",
+          "right": false,
+          "tag": "able-no-to",
+          "ru": "Say присоединяется к able через to: been able to say.",
+          "en": "Say needs to before it: been able to say."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Star-Lord — Звёздный Лорд из «Стражей Галактики»"
+    },
+    {
+      "theme": "b1-be-able-to",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": true,
+      "sentence": "Как сказать: «Арине наконец-то удалось собрать всех друзей в одном матче!»?",
+      "full": "Arina has finally been able to get all her friends into one match!",
+      "options": [
+        {
+          "text": "Arina has finally could get all her friends into one match!",
+          "right": false,
+          "tag": "can-for-be-able",
+          "ru": "Finally тут ни при чём: could не ставят после has. Нужно has finally been able to.",
+          "en": "The problem is not finally: could cannot stand after has. Say has finally been able to."
+        },
+        {
+          "text": "Arina has finally able to get all her friends into one match!",
+          "right": false,
+          "tag": "able-no-be",
+          "ru": "После has finally не хватает been: нужно has finally been able to.",
+          "en": "Been is missing after has finally. The phrase is be able to, and be becomes been here."
+        },
+        {
+          "text": "Arina have finally been able to get all her friends into one match!",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Арина — это she, поэтому has. Слово finally этого не меняет: has finally been able to.",
+          "en": "Arina is she, so use has. Finally does not change this: has finally been able to."
+        },
+        {
+          "text": "Arina has finally been able to get all her friends into one match!",
+          "right": true,
+          "tag": null,
+          "ru": "Получилось, и все уже здесь: has + been able to, а finally встаёт между ними.",
+          "en": "It has worked, and everybody is here: has + been able to, with finally between them."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-be-able-to",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Why is Eva learning Portuguese?",
+      "full": "She'd like to be able to joke with her Rivals friends from Brazil.",
+      "options": [
+        {
+          "text": "She'd like to be able to joke with her Rivals friends from Brazil.",
+          "right": true,
+          "tag": null,
+          "ru": "Она хотела бы это уметь: would like to + be able to + joke.",
+          "en": "She would like to have this skill: would like to + be able to + joke."
+        },
+        {
+          "text": "She'd like to can joke with her Rivals friends from Brazil.",
+          "right": false,
+          "tag": "can-for-be-able",
+          "ru": "После would like to нужен инфинитив, а у can его нет. Его заменяет be able to.",
+          "en": "Would like to needs a verb in the base form, and can has no such form. Use be able to."
+        },
+        {
+          "text": "She'd like to able to joke with her Rivals friends from Brazil.",
+          "right": false,
+          "tag": "able-no-be",
+          "ru": "To able to — здесь нет глагола. Поставь be после первого to: to be able to.",
+          "en": "To able to has no verb. Put be after the first to: to be able to."
+        },
+        {
+          "text": "She'd like to be able joke with her Rivals friends from Brazil.",
+          "right": false,
+          "tag": "able-no-to",
+          "ru": "Здесь нужны два to: одно после like, второе после able.",
+          "en": "You need to twice here: after like and after able."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-be-able-to",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как сказать: «Поднимайтесь сюда! С этой крыши мы сможем увидеть каждого врага»?",
+      "full": "Come up here! From this roof, we'll be able to see every enemy.",
+      "options": [
+        {
+          "text": "Come up here! From this roof, we'll able to see every enemy.",
+          "right": false,
+          "tag": "able-no-be",
+          "ru": "Сокращение 'll — это will, и после него нужен глагол be: we'll be able to see.",
+          "en": "The short 'll is will, and it needs the verb be before able: we'll be able to see."
+        },
+        {
+          "text": "Come up here! From this roof, we'll be able to see every enemy.",
+          "right": true,
+          "tag": null,
+          "ru": "Снизу врагов не видно, а с крыши получится: we'll + be able to + see.",
+          "en": "It is hard to see them from the ground, but the roof will help: we'll + be able to + see."
+        },
+        {
+          "text": "Come up here! From this roof, we'll can see every enemy.",
+          "right": false,
+          "tag": "can-for-be-able",
+          "ru": "«Мы сможем» — либо we can, либо we'll be able to. Will и can вместе не ставят.",
+          "en": "Say we can or we'll be able to. Will and can do not go together."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-be-able-to",
+      "kind": "fill_gap",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "Dr Haddad ___ finish a cup of coffee all morning. This is her third cold one!",
+      "full": "Dr Haddad hasn't been able to finish a cup of coffee all morning. This is her third cold one!",
+      "options": [
+        {
+          "text": "hasn't been able to",
+          "right": true,
+          "tag": null,
+          "ru": "Утро ещё идёт, а допить так и не вышло: hasn't + been able to.",
+          "en": "It is still morning, and she has not had time for it: hasn't + been able to."
+        },
+        {
+          "text": "hasn't able to",
+          "right": false,
+          "tag": "able-no-be",
+          "ru": "Hasn't и able стоят рядом без глагола be. Его форма здесь — been.",
+          "en": "Hasn't and able stand together with no form of be between them. Add been."
+        },
+        {
+          "text": "haven't been able to",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Доктор Хаддад — это she, поэтому hasn't. Haven't говорят с I, you, we, they.",
+          "en": "Dr Haddad is she, so hasn't. Haven't goes with I, you, we and they."
+        },
+        {
+          "text": "hasn't could",
+          "right": false,
+          "tag": "can-for-be-able",
+          "ru": "Could — прошедшее время от can, с hasn't оно не сочетается: hasn't been able to.",
+          "en": "Could is the past of can, and it does not go with hasn't: hasn't been able to."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-be-able-to",
+      "kind": "fill_gap",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "At our clinic, a vet needs ___ hold an angry cat and smile at its owner.",
+      "full": "At our clinic, a vet needs to be able to hold an angry cat and smile at its owner.",
+      "options": [
+        {
+          "text": "to able to",
+          "right": false,
+          "tag": "able-no-be",
+          "ru": "Needs to able — без глагола. Должно быть needs to be able.",
+          "en": "Needs to able has no verb after to. It should be needs to be able."
+        },
+        {
+          "text": "to be able to",
+          "right": true,
+          "tag": null,
+          "ru": "Это умение нужно в работе: needs to + be able to, потому что can здесь не поставить.",
+          "en": "The job needs this skill: needs to + be able to. Can does not work after to."
+        },
+        {
+          "text": "to can",
+          "right": false,
+          "tag": "can-for-be-able",
+          "ru": "A vet can hold — верно, но после needs to вместо can нужно be able to.",
+          "en": "A vet can hold is right, but after needs to, use be able to and not can."
+        },
+        {
+          "text": "to be able",
+          "right": false,
+          "tag": "able-no-to",
+          "ru": "За able идёт глагол hold, и перед ним нужно to: able to hold.",
+          "en": "The verb hold comes after able, and it needs to: able to hold."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "vet — ветеринар; owner: хозяин"
+    },
+    {
+      "theme": "b1-be-able-to",
+      "kind": "fill_gap",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "I'm sorry, Dr Moreau ___ see you at ten. Is eleven all right for you?",
+      "full": "I'm sorry, Dr Moreau won't be able to see you at ten. Is eleven all right for you?",
+      "options": [
+        {
+          "text": "won't can",
+          "right": false,
+          "tag": "can-for-be-able",
+          "ru": "Dr Moreau can't see you — верно, won't be able to — тоже, а won't can не говорят.",
+          "en": "Dr Moreau can't see you is right, and won't be able to is right too, but won't can is wrong."
+        },
+        {
+          "text": "will be not able to",
+          "right": false,
+          "tag": "will-be-not-able",
+          "ru": "Not ставят сразу после will: will not be able to, коротко won't be able to.",
+          "en": "Put not right after will: will not be able to, or won't be able to for short."
+        },
+        {
+          "text": "won't be able to",
+          "right": true,
+          "tag": null,
+          "ru": "«Не сможет принять»: won't + be able to + see.",
+          "en": "The doctor has no time at ten: won't + be able to + see."
+        },
+        {
+          "text": "won't able to",
+          "right": false,
+          "tag": "able-no-be",
+          "ru": "Won't отрицает глагол, а его тут нет: добавь be перед able.",
+          "en": "Won't needs a verb after it, and there is none here: add be before able."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-be-able-to",
+      "kind": "pick_reply",
+      "interest": "medicine",
+      "contrast": true,
+      "sentence": "They're taking my plaster cast off on Friday!",
+      "full": "Great! You'll finally be able to scratch that leg!",
+      "options": [
+        {
+          "text": "Great! You'll finally can scratch that leg!",
+          "right": false,
+          "tag": "can-for-be-able",
+          "ru": "Finally стоит между will и can, но вместе они всё равно не работают: you'll finally be able to.",
+          "en": "Finally stands between them, but will and can still do not go together: you'll finally be able to."
+        },
+        {
+          "text": "Great! You'll finally able to scratch that leg!",
+          "right": false,
+          "tag": "able-no-be",
+          "ru": "You'll finally able — нет be. После will он нужен, даже если между ними finally.",
+          "en": "Be is missing. After will you need it, even with finally in the middle: you'll finally be able to."
+        },
+        {
+          "text": "Great! You'll finally be able to scratch that leg!",
+          "right": true,
+          "tag": null,
+          "ru": "«Наконец сможешь почесать»: you'll + be able to, а finally стоит после you'll.",
+          "en": "It is impossible today, but not on Friday: you'll + be able to, with finally after you'll."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "plaster cast — гипс; scratch: почесать"
+    },
+    {
+      "theme": "b1-be-able-to",
+      "kind": "pick_reply",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "How's Mr Popov today, nurse?",
+      "full": "Much better! He has been able to walk to the window twice.",
+      "options": [
+        {
+          "text": "Much better! He have been able to walk to the window twice.",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "После he нужно has: he has been able to.",
+          "en": "After he, use has: he has been able to."
+        },
+        {
+          "text": "Much better! He has could walk to the window twice.",
+          "right": false,
+          "tag": "can-for-be-able",
+          "ru": "Has could не бывает: после has вместо could ставят been able to.",
+          "en": "Has could is wrong: after has, use been able to in place of could."
+        },
+        {
+          "text": "Much better! He has able to walk to the window twice.",
+          "right": false,
+          "tag": "able-no-be",
+          "ru": "Has able — без been. Полная форма: has been able to walk.",
+          "en": "Has able has no been. The full form is has been able to walk."
+        },
+        {
+          "text": "Much better! He has been able to walk to the window twice.",
+          "right": true,
+          "tag": null,
+          "ru": "Сегодня ему это уже дважды удалось: has + been able to + walk.",
+          "en": "The day is not over, and he has done it two times: has + been able to + walk."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-be-able-to",
+      "kind": "pick_reply",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "Why are you talking to a toy bear, Pavel?",
+      "full": "I'm practising! I want to be able to explain a jab to a five-year-old.",
+      "options": [
+        {
+          "text": "I'm practising! I want to be able to explain a jab to a five-year-old.",
+          "right": true,
+          "tag": null,
+          "ru": "Павел учится этому: want to + be able to + explain.",
+          "en": "Pavel is learning this skill: want to + be able to + explain."
+        },
+        {
+          "text": "I'm practising! I want to be able explain a jab to a five-year-old.",
+          "right": false,
+          "tag": "able-no-to",
+          "ru": "Перед explain пропущено to: be able to explain.",
+          "en": "To is missing before explain: be able to explain."
+        },
+        {
+          "text": "I'm practising! I want to can explain a jab to a five-year-old.",
+          "right": false,
+          "tag": "can-for-be-able",
+          "ru": "«Хочу уметь» дословно даёт to can, но так не говорят: want to be able to.",
+          "en": "Want to can is a word-for-word translation. English says want to be able to."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "jab — укол; five-year-old: пятилетний ребёнок"
+    },
+    {
+      "theme": "b1-be-able-to",
+      "kind": "pick_sentence",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "Как сказать: «Мне пока не удалось найти вашу карту, мистер Рид. Вы у нас уже были?»?",
+      "full": "I haven't been able to find your file, Mr Reed. Have you been here before?",
+      "options": [
+        {
+          "text": "I haven't could find your file, Mr Reed. Have you been here before?",
+          "right": false,
+          "tag": "can-for-be-able",
+          "ru": "«Не удалось» хочется передать через could, но после haven't оно невозможно: haven't been able to.",
+          "en": "Could is not possible after haven't. In its place, say haven't been able to."
+        },
+        {
+          "text": "I haven't been able to find your file, Mr Reed. Have you been here before?",
+          "right": true,
+          "tag": null,
+          "ru": "Поиски ещё идут, результата пока нет: haven't + been able to + find.",
+          "en": "There is no result up to now: haven't + been able to + find."
+        },
+        {
+          "text": "I haven't been able find your file, Mr Reed. Have you been here before?",
+          "right": false,
+          "tag": "able-no-to",
+          "ru": "Able find — без связки to. Правильно able to find.",
+          "en": "Able find has no to in the middle. Say able to find."
+        },
+        {
+          "text": "I haven't able to find your file, Mr Reed. Have you been here before?",
+          "right": false,
+          "tag": "able-no-be",
+          "ru": "Been есть в вопросе в конце, но нужно оно и здесь: haven't been able to.",
+          "en": "The question at the end has been, and the first sentence needs it too: haven't been able to."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-be-able-to",
+      "kind": "pick_sentence",
+      "interest": "medicine",
+      "contrast": true,
+      "sentence": "Как сказать: «Я смогу вести машину после этих капель для глаз?»?",
+      "full": "Will I be able to drive after these eye drops?",
+      "options": [
+        {
+          "text": "Will I can drive after these eye drops?",
+          "right": false,
+          "tag": "can-for-be-able",
+          "ru": "Will I can не говорят: в вопросе с will вместо can тоже нужно be able to.",
+          "en": "Will I can is wrong: a question with will needs be able to in place of can too."
+        },
+        {
+          "text": "Will I able to drive after these eye drops?",
+          "right": false,
+          "tag": "able-no-be",
+          "ru": "Will ушёл в начало, но be всё равно нужно: Will I be able to?",
+          "en": "Will is at the start, but you still need be before able: Will I be able to?"
+        },
+        {
+          "text": "Will I be able to drive after these eye drops?",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос о будущем: will выходит вперёд, а be able to остаётся после I.",
+          "en": "A question about the future: will goes first, and be able to stays after I."
+        },
+        {
+          "text": "Will I be able drive after these eye drops?",
+          "right": false,
+          "tag": "able-no-to",
+          "ru": "Able to drive — с to. В вопросе это правило то же.",
+          "en": "Say able to drive, with to. The rule is the same in a question."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "eye drops — глазные капли"
+    }
+  ],
+  "placement": []
+}
