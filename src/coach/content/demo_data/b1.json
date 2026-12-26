@@ -38,29 +38,29 @@
    "kind": "fill_gap",
    "interest": "general",
    "contrast": true,
-   "sentence": "I ___ three cups of coffee since breakfast, and it's only ten o'clock.",
-   "full": "I have drunk three cups of coffee since breakfast, and it's only ten o'clock.",
+   "sentence": "My grandparents ___ married since 1975, and they still dance in the kitchen.",
+   "full": "My grandparents have been married since 1975, and they still dance in the kitchen.",
    "options": [
     {
-     "text": "drank",
+     "text": "were",
      "right": false,
      "tag": "ps-for-pp",
-     "ru": "Since breakfast — время с завтрака до сих пор, а Past Simple — для закрытого времени; русское «выпил» тянет к drank.",
-     "en": "Since breakfast runs up to now, and Past Simple is for a finished time; the Russian «выпил» pulls towards drank."
+     "ru": "Since 1975 — время с 1975 года до сих пор: они и сейчас женаты. Were — для времени, которое закончилось.",
+     "en": "Since 1975 runs up to now: they are still married. Were is for a time that is over."
     },
     {
-     "text": "have drank",
+     "text": "have were",
      "right": false,
      "tag": "past-form",
-     "ru": "После have нужна третья форма drunk, а drank — это форма Past Simple.",
-     "en": "After have you need the third form drunk; drank is the Past Simple form."
+     "ru": "После have нужна третья форма been, а were — это форма Past Simple.",
+     "en": "After have you need the third form been; were is the Past Simple form."
     },
     {
-     "text": "have drunk",
+     "text": "have been",
      "right": true,
      "tag": null,
-     "ru": "Since breakfast — период, который длится до сих пор, поэтому Present Perfect: have + третья форма drunk.",
-     "en": "Since breakfast runs up to now, so Present Perfect: have + the third form drunk."
+     "ru": "Они женаты с 1975 года и до сих пор, поэтому Present Perfect: have + третья форма been.",
+     "en": "They married in 1975 and are still married now, so Present Perfect: have + the third form been."
     }
    ],
    "translation_ru": null,
@@ -104,25 +104,25 @@
    "kind": "fill_gap",
    "interest": "tech",
    "contrast": true,
-   "sentence": "Our server ___ twice since Friday, so we're still looking for the bug.",
-   "full": "Our server has crashed twice since Friday, so we're still looking for the bug.",
+   "sentence": "Our server ___ really slow since Friday, and we still can't fix it.",
+   "full": "Our server has been really slow since Friday, and we still can't fix it.",
    "options": [
     {
-     "text": "crashed",
+     "text": "was",
      "right": false,
      "tag": "ps-for-pp",
-     "ru": "Since Friday — время с пятницы до сих пор, а Past Simple — для времени, которое уже закончилось.",
-     "en": "Since Friday runs up to now, and Past Simple is for a finished time."
+     "ru": "Since Friday — время с пятницы до сих пор: сервер и сейчас медленный. Was — для времени, которое уже закончилось.",
+     "en": "Since Friday runs up to now: the server is still slow. Was is for a time that is over."
     },
     {
-     "text": "has crashed",
+     "text": "has been",
      "right": true,
      "tag": null,
-     "ru": "С пятницы и до сих пор — время ещё идёт, поэтому Present Perfect: has + третья форма crashed.",
-     "en": "From Friday up to now the time is still going, so Present Perfect: has + the third form crashed."
+     "ru": "С пятницы и до сих пор — время ещё идёт, поэтому Present Perfect: has + третья форма been.",
+     "en": "From Friday up to now the time is still going, so Present Perfect: has + the third form been."
     },
     {
-     "text": "have crashed",
+     "text": "have been",
      "right": false,
      "tag": "no-third-s",
      "ru": "Server — это it, поэтому нужно has, а не have.",

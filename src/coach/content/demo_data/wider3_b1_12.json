@@ -1,0 +1,1659 @@
+{
+  "exercises": [
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "This website ends in .tv. Is it a TV channel?",
+      "full": "No, .tv belongs to Tuvalu! It's a little country in the Pacific.",
+      "options": [
+        {
+          "text": "No, .tv belongs to the Tuvalu! It's a little country in the Pacific.",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "Tuvalu — обычное название страны, и the перед ним лишний: belongs to Tuvalu.",
+          "en": "Tuvalu is an ordinary country name, so the is extra here: belongs to Tuvalu."
+        },
+        {
+          "text": "No, .tv belongs to Tuvalu! It's a little country in the Pacific.",
+          "right": true,
+          "tag": null,
+          "ru": "Tuvalu — страна, артикля нет. The Pacific — Тихий океан, а океанам нужен the.",
+          "en": "Tuvalu is a country, so no article. The Pacific is an ocean, and oceans take the."
+        },
+        {
+          "text": "No, .tv belongs to Tuvalu! It's a little country in Pacific.",
+          "right": false,
+          "tag": "river-sea-without-the",
+          "ru": "Pacific — океан, а перед названием океана нужен the: in the Pacific.",
+          "en": "The Pacific is an ocean, and the name of an ocean needs the: in the Pacific."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "to belong to — принадлежать"
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": true,
+      "sentence": "My neighbour has never left our town, but people from ___ play his little phone game!",
+      "full": "My neighbour has never left our town, but people from Cuba to the Alps play his little phone game!",
+      "options": [
+        {
+          "text": "Cuba to the Alps",
+          "right": true,
+          "tag": null,
+          "ru": "Cuba — страна, артикля нет. The Alps — Альпы, горная цепь, ей нужен the.",
+          "en": "Cuba is a country, so no article. The Alps are a mountain range, so they take the."
+        },
+        {
+          "text": "the Cuba to the Alps",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "Горной цепи the нужен, а Cuba — обычная страна: from Cuba to the Alps.",
+          "en": "The mountain range takes the, but Cuba is an ordinary country name: from Cuba to the Alps."
+        },
+        {
+          "text": "Cuba to Alps",
+          "right": false,
+          "tag": "river-sea-without-the",
+          "ru": "Alps — целая горная цепь, и перед её названием нужен the: to the Alps.",
+          "en": "The Alps are a whole range of mountains, and a range needs the: to the Alps."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "What's this beautiful picture in your satellite app?",
+      "full": "That bright line is the Nile at night, and the big spot of light is Cairo!",
+      "options": [
+        {
+          "text": "That bright line is Nile at night, and the big spot of light is Cairo!",
+          "right": false,
+          "tag": "river-sea-without-the",
+          "ru": "Nile — река. По-русски просто «Нил», а в английском рекам нужен the: the Nile.",
+          "en": "The Nile is a river. Russian «Нил» stands alone, but in English a river takes the: the Nile."
+        },
+        {
+          "text": "That bright line is the Nile at night, and the big spot of light is the Cairo!",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "Реке the нужен, а городу нет: просто Cairo.",
+          "en": "The river takes the, but the city does not: just Cairo."
+        },
+        {
+          "text": "That bright line is the Nile at night, and the big spot of light is Cairo!",
+          "right": true,
+          "tag": null,
+          "ru": "The Nile — река Нил, рекам нужен the. Cairo — город, артикля нет.",
+          "en": "The Nile is a river, and rivers take the. Cairo is a city, so no article."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "What's that noise upstairs?",
+      "full": "It's the Novaks! They've got VR glasses, and now they're climbing Mount Kilimanjaro.",
+      "options": [
+        {
+          "text": "It's the Novaks! They've got VR glasses, and now they're climbing Mount Kilimanjaro.",
+          "right": true,
+          "tag": null,
+          "ru": "The Novaks — вся семья Новак, ей нужен the. Mount + название горы — без артикля.",
+          "en": "The Novaks are the whole Novak family, so they take the. Mount + a name takes no article."
+        },
+        {
+          "text": "It's Novaks! They've got VR glasses, and now they're climbing Mount Kilimanjaro.",
+          "right": false,
+          "tag": "usa-uk-without-the",
+          "ru": "Шумит вся семья, а фамилии с -s, которая называет семью, нужен the: the Novaks.",
+          "en": "The noise comes from the whole family, and a family name with -s needs the: the Novaks."
+        },
+        {
+          "text": "It's the Novaks! They've got VR glasses, and now they're climbing the Mount Kilimanjaro.",
+          "right": false,
+          "tag": "the-before-lake-mount",
+          "ru": "Если перед названием горы стоит Mount, артикль не нужен: climbing Mount Kilimanjaro.",
+          "en": "When Mount stands before the name, there is no article: climbing Mount Kilimanjaro."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "VR glasses — очки виртуальной реальности"
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_sentence",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Как сказать: «У меня ноутбук-путешественник! Его сделали в Китае, и он пересёк Индийский океан на корабле!»?",
+      "full": "My laptop is a traveller! It was made in China and crossed the Indian Ocean on a ship.",
+      "options": [
+        {
+          "text": "My laptop is a traveller! It was made in China and crossed Indian Ocean on a ship.",
+          "right": false,
+          "tag": "river-sea-without-the",
+          "ru": "В русском «Индийский океан» артикля нет, вот он и потерялся: crossed the Indian Ocean.",
+          "en": "Russian «Индийский океан» has no article, so it is easy to lose it. Say crossed the Indian Ocean."
+        },
+        {
+          "text": "My laptop is a traveller! It was made in China and crossed the Indian Ocean on a ship.",
+          "right": true,
+          "tag": null,
+          "ru": "China — страна, артикля нет. The Indian Ocean — океан, ему нужен the.",
+          "en": "China is a country, so no article. The Indian Ocean is an ocean, so it takes the."
+        },
+        {
+          "text": "My laptop is a traveller! It was made in the China and crossed the Indian Ocean on a ship.",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "The ставят перед океаном, а China — обычная страна: made in China.",
+          "en": "The ocean takes the, but China is an ordinary country name: made in China."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Why does your phone say it's five in the morning?",
+      "full": "It thinks I'm still in the Dominican Republic! I flew home to Tver a week ago.",
+      "options": [
+        {
+          "text": "It thinks I'm still in the Dominican Republic! I flew home to the Tver a week ago.",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "Стране с Republic the нужен, а городу нет: home to Tver.",
+          "en": "The country with Republic in its name takes the, but the city does not: home to Tver."
+        },
+        {
+          "text": "It thinks I'm still in Dominican Republic! I flew home to Tver a week ago.",
+          "right": false,
+          "tag": "usa-uk-without-the",
+          "ru": "Названию со словом Republic, «республика», нужен the: in the Dominican Republic.",
+          "en": "A name with the word Republic needs the: in the Dominican Republic."
+        },
+        {
+          "text": "It thinks I'm still in the Dominican Republic! I flew home to Tver a week ago.",
+          "right": true,
+          "tag": null,
+          "ru": "В the Dominican Republic есть слово Republic, поэтому нужен the. Tver — город, артикля нет.",
+          "en": "The Dominican Republic has the word Republic in it, so it takes the. Tver is a city, so no article."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": true,
+      "sentence": "How did you book a hotel in the wrong country?",
+      "full": "I typed \"Georgia\", and the app found me a room in the USA, not in Tbilisi!",
+      "options": [
+        {
+          "text": "I typed \"Georgia\", and the app found me a room in USA, not in Tbilisi!",
+          "right": false,
+          "tag": "usa-uk-without-the",
+          "ru": "Штатов много, это множественное число, и названию нужен the: in the USA.",
+          "en": "The name means the United States, a plural, and it needs the: in the USA."
+        },
+        {
+          "text": "I typed \"Georgia\", and the app found me a room in the USA, not in Tbilisi!",
+          "right": true,
+          "tag": null,
+          "ru": "В the USA есть слово States, «штаты», поэтому нужен the. Tbilisi — город, артикля нет.",
+          "en": "The USA has the word States in it, so it takes the. Tbilisi is a city, so no article."
+        },
+        {
+          "text": "I typed \"Georgia\", and the app found me a room in the USA, not in the Tbilisi!",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "Перед USA the нужен, а перед городом его не ставят: in Tbilisi.",
+          "en": "The USA takes the, but the name of this city does not: in Tbilisi."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_sentence",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Как сказать: «Наши серверы стоят в Норвегии, у Баренцева моря. Холодный ветер охлаждает их бесплатно!»?",
+      "full": "Our servers are in Norway, by the Barents Sea. The cold wind cools them for free!",
+      "options": [
+        {
+          "text": "Our servers are in Norway, by the Barents Sea. The cold wind cools them for free!",
+          "right": true,
+          "tag": null,
+          "ru": "Norway — страна, артикля нет. The Barents Sea — море, а морям нужен the.",
+          "en": "Norway is a country, so no article. The Barents Sea is a sea, and seas take the."
+        },
+        {
+          "text": "Our servers are in the Norway, by the Barents Sea. The cold wind cools them for free!",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "Norway — одно слово, обычное имя страны, и the ему не нужен: in Norway.",
+          "en": "Norway is one word, an ordinary country name, and it takes no the: in Norway."
+        },
+        {
+          "text": "Our servers are in Norway, by Barents Sea. The cold wind cools them for free!",
+          "right": false,
+          "tag": "river-sea-without-the",
+          "ru": "Sea в названии моря просит the: by the Barents Sea.",
+          "en": "A sea with Sea in its name takes the: by the Barents Sea."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Have you decided which job to take?",
+      "full": "Not yet! One is at a hotel by Lake Garda, the other at a diving school on the Red Sea.",
+      "options": [
+        {
+          "text": "Not yet! One is at a hotel by the Lake Garda, the other at a diving school on the Red Sea.",
+          "right": false,
+          "tag": "the-before-lake-mount",
+          "ru": "Морю the нужен, а озеру, перед именем которого стоит Lake, нет: by Lake Garda.",
+          "en": "The sea takes the, but a lake with Lake before its name does not: by Lake Garda."
+        },
+        {
+          "text": "Not yet! One is at a hotel by Lake Garda, the other at a diving school on Red Sea.",
+          "right": false,
+          "tag": "river-sea-without-the",
+          "ru": "Озеро Гарда стоит без артикля, а перед названием моря нужен the: on the Red Sea.",
+          "en": "Lake Garda takes no article, but the name of a sea needs the: on the Red Sea."
+        },
+        {
+          "text": "Not yet! One is at a hotel by Lake Garda, the other at a diving school on the Red Sea.",
+          "right": true,
+          "tag": null,
+          "ru": "Lake + название — без артикля. The Red Sea — море, ему нужен the.",
+          "en": "Lake + a name takes no article. The Red Sea is a sea, so it takes the."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_sentence",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Как сказать: «Работа отличная, но мне пришлось бы каждую неделю летать из Осло на Канарские острова!»?",
+      "full": "It's a great job, but I'd have to fly from Oslo to the Canary Islands every week!",
+      "options": [
+        {
+          "text": "It's a great job, but I'd have to fly from Oslo to Canary Islands every week!",
+          "right": false,
+          "tag": "usa-uk-without-the",
+          "ru": "Канарских островов несколько, а названию во множественном числе нужен the: to the Canary Islands.",
+          "en": "There are several islands, and a plural name needs the: to the Canary Islands."
+        },
+        {
+          "text": "It's a great job, but I'd have to fly from Oslo to the Canary Islands every week!",
+          "right": true,
+          "tag": null,
+          "ru": "Oslo — город, артикля нет. The Canary Islands — название во множественном числе, ему нужен the.",
+          "en": "Oslo is a city, so no article. The Canary Islands is a plural name, so it takes the."
+        },
+        {
+          "text": "It's a great job, but I'd have to fly from the Oslo to the Canary Islands every week!",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "Островам the нужен, а Oslo — город, и артикля перед ним нет: from Oslo.",
+          "en": "The islands take the, but Oslo is a city and takes no article: from Oslo."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": true,
+      "sentence": "How do you get to your new job in New York?",
+      "full": "By ferry, across the Hudson! Then I walk down Broadway with a cup of coffee.",
+      "options": [
+        {
+          "text": "By ferry, across the Hudson! Then I walk down Broadway with a cup of coffee.",
+          "right": true,
+          "tag": null,
+          "ru": "The Hudson — река, ей нужен the. Broadway — улица, артикля нет.",
+          "en": "The Hudson is a river, so it takes the. Broadway is a street, so no article."
+        },
+        {
+          "text": "By ferry, across Hudson! Then I walk down Broadway with a cup of coffee.",
+          "right": false,
+          "tag": "river-sea-without-the",
+          "ru": "Hudson здесь — река Гудзон, а рекам нужен the: across the Hudson.",
+          "en": "Hudson is a river here, and rivers take the: across the Hudson."
+        },
+        {
+          "text": "By ferry, across the Hudson! Then I walk down the Broadway with a cup of coffee.",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "The нужен реке, но не этой улице: down Broadway.",
+          "en": "The river takes the, but this street does not: down Broadway."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "ferry — паром"
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Great portfolio! Where did you photograph all these animals?",
+      "full": "The lions live in Africa, and I met the wolves in the Rockies.",
+      "options": [
+        {
+          "text": "The lions live in the Africa, and I met the wolves in the Rockies.",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "Перед названием континента the не ставят: in Africa.",
+          "en": "The name of a continent like this one takes no the: in Africa."
+        },
+        {
+          "text": "The lions live in Africa, and I met the wolves in Rockies.",
+          "right": false,
+          "tag": "river-sea-without-the",
+          "ru": "Rockies — не одна гора, а горная цепь, и ей нужен the: in the Rockies.",
+          "en": "The Rockies are not one mountain but a whole range, and a range needs the: in the Rockies."
+        },
+        {
+          "text": "The lions live in Africa, and I met the wolves in the Rockies.",
+          "right": true,
+          "tag": null,
+          "ru": "Africa — континент, артикля нет. The Rockies — Скалистые горы, целая цепь, ей нужен the.",
+          "en": "Africa is a continent, so no article. The Rockies are a mountain range, so they take the."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Rockies — Скалистые горы"
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "This reference has hearts and a cat on it! Who wrote it?",
+      "full": "I was a nanny for the Kellers in Vienna, and their kids wrote it!",
+      "options": [
+        {
+          "text": "I was a nanny for the Kellers in the Vienna, and their kids wrote it!",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "Семье the нужен, а город Вена обходится без него: in Vienna.",
+          "en": "The family takes the, but the city does not: in Vienna."
+        },
+        {
+          "text": "I was a nanny for the Kellers in Vienna, and their kids wrote it!",
+          "right": true,
+          "tag": null,
+          "ru": "The Kellers — вся семья Келлер, поэтому the и -s. Vienna — город, артикля нет.",
+          "en": "The Kellers are the whole Keller family, so the and -s. Vienna is a city, so no article."
+        },
+        {
+          "text": "I was a nanny for Kellers in Vienna, and their kids wrote it!",
+          "right": false,
+          "tag": "usa-uk-without-the",
+          "ru": "Няня работала у всей семьи, а «у Келлеров» — for the Kellers, с артиклем.",
+          "en": "The nanny worked for the whole family, and a family name with -s needs the: for the Kellers."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "reference — рекомендация с прошлой работы"
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_sentence",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Как сказать: «Я теперь гид! Летом я работаю на горе Везувий, а зимой на Багамах!»?",
+      "full": "I'm a guide now! I work on Mount Vesuvius in summer and in the Bahamas in winter.",
+      "options": [
+        {
+          "text": "I'm a guide now! I work on Mount Vesuvius in summer and in the Bahamas in winter.",
+          "right": true,
+          "tag": null,
+          "ru": "Mount + название горы — без артикля. The Bahamas — много островов, множественное число, нужен the.",
+          "en": "Mount + a name takes no article. The Bahamas are many islands, a plural name, so they take the."
+        },
+        {
+          "text": "I'm a guide now! I work on the Mount Vesuvius in summer and in the Bahamas in winter.",
+          "right": false,
+          "tag": "the-before-lake-mount",
+          "ru": "Mount уже говорит, что это гора, и the перед ним не ставят: on Mount Vesuvius.",
+          "en": "Mount + the name of one mountain takes no the: on Mount Vesuvius."
+        },
+        {
+          "text": "I'm a guide now! I work on Mount Vesuvius in summer and in Bahamas in winter.",
+          "right": false,
+          "tag": "usa-uk-without-the",
+          "ru": "Bahamas — множественное число, как и «Багамы», и такому названию нужен the: in the Bahamas.",
+          "en": "Bahamas is a plural name for a group of islands, and it needs the: in the Bahamas."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": true,
+      "sentence": "We have two Kevin Browns on our list, from ___, and I've just invited the wrong one!",
+      "full": "We have two Kevin Browns on our list, from the UK and Ghana, and I've just invited the wrong one!",
+      "options": [
+        {
+          "text": "UK and Ghana",
+          "right": false,
+          "tag": "usa-uk-without-the",
+          "ru": "Без артикля стоит Ghana, а «королевству» нужен the: the UK.",
+          "en": "Ghana stands without an article, but a name with Kingdom needs the: the UK."
+        },
+        {
+          "text": "the UK and the Ghana",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "В названии Ghana нет ни Kingdom, ни Republic, поэтому the перед ним лишний.",
+          "en": "The name Ghana has no Kingdom or Republic in it, so the is extra here."
+        },
+        {
+          "text": "the UK and Ghana",
+          "right": true,
+          "tag": null,
+          "ru": "В the UK есть Kingdom, поэтому нужен the. Ghana — обычное имя страны, артикля нет.",
+          "en": "The UK has Kingdom in it, so it takes the. Ghana is an ordinary country name, so no article."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-articles-names",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Did our online candidate find a quiet place to talk?",
+      "full": "Yes, a boat on the Mekong, somewhere in Laos! The connection was perfect.",
+      "options": [
+        {
+          "text": "Yes, a boat on Mekong, somewhere in Laos! The connection was perfect.",
+          "right": false,
+          "tag": "river-sea-without-the",
+          "ru": "Меконг — река, и в английском перед ней нужен the: on the Mekong.",
+          "en": "The Mekong is a river, and in English a river's name needs the: on the Mekong."
+        },
+        {
+          "text": "Yes, a boat on the Mekong, somewhere in Laos! The connection was perfect.",
+          "right": true,
+          "tag": null,
+          "ru": "The Mekong — река, ей нужен the. Laos — страна, артикля нет.",
+          "en": "The Mekong is a river, so it takes the. Laos is a country, so no article."
+        },
+        {
+          "text": "Yes, a boat on the Mekong, somewhere in the Laos! The connection was perfect.",
+          "right": false,
+          "tag": "the-before-country",
+          "ru": "Laos оканчивается на -s, но это не множественное число, а одна обычная страна: in Laos.",
+          "en": "Laos ends in -s, but it is not a plural. It is one ordinary country: in Laos."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "I'm the only person I know who reads ___ user agreement before clicking \"Yes\"!",
+      "full": "I'm the only person I know who reads the whole user agreement before clicking \"Yes\"!",
+      "options": [
+        {
+          "text": "all",
+          "right": false,
+          "tag": "all-for-whole",
+          "ru": "Прямо перед исчисляемым словом в единственном числе (agreement) all не ставят: the whole user agreement.",
+          "en": "All cannot stand right before one countable thing like an agreement: the whole user agreement."
+        },
+        {
+          "text": "the whole",
+          "right": true,
+          "tag": null,
+          "ru": "Agreement — одно соглашение, исчисляемое слово. «Всё соглашение», от начала до конца, — the whole.",
+          "en": "Agreement is countable, and this is one agreement. For all of it, from start to end, use the whole."
+        },
+        {
+          "text": "whole",
+          "right": false,
+          "tag": "whole-without-the",
+          "ru": "Перед whole ничего не стоит, а здесь нужен the: the whole user agreement.",
+          "en": "Nothing stands before whole, and it needs the here: the whole user agreement."
+        },
+        {
+          "text": "the all",
+          "right": false,
+          "tag": "the-all-for-the-whole",
+          "ru": "The не ставят перед all. «Всё соглашение» — the whole user agreement.",
+          "en": "The does not go before all here. Say the whole user agreement."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "user agreement — пользовательское соглашение"
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Your room always looks so tidy on our video calls!",
+      "full": "It's a trick! I push all the furniture behind the camera first.",
+      "options": [
+        {
+          "text": "It's a trick! I push the whole furniture behind the camera first.",
+          "right": false,
+          "tag": "all-for-whole",
+          "ru": "The whole говорят об одной вещи: the whole room. А furniture не считают: all the furniture.",
+          "en": "The whole is for one thing: the whole room. Furniture is uncountable: all the furniture."
+        },
+        {
+          "text": "It's a trick! I push the all furniture behind the camera first.",
+          "right": false,
+          "tag": "the-all-for-the-whole",
+          "ru": "Слова переставлены: сначала all, потом the. All the furniture.",
+          "en": "The two words are in the wrong order: all comes first, then the. Say all the furniture."
+        },
+        {
+          "text": "It's a trick! I push all the furniture behind the camera first.",
+          "right": true,
+          "tag": null,
+          "ru": "Furniture — неисчисляемое слово, поэтому «вся мебель» — all the furniture.",
+          "en": "Furniture is uncountable, so for «вся мебель» say all the furniture."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Your app shows ___ information in light grey on white. I can't read a word!",
+      "full": "Your app shows all the information in light grey on white. I can't read a word!",
+      "options": [
+        {
+          "text": "all the",
+          "right": true,
+          "tag": null,
+          "ru": "Information — неисчисляемое слово: «вся информация» — all the information.",
+          "en": "Information is uncountable, so for «вся информация» say all the information."
+        },
+        {
+          "text": "the whole",
+          "right": false,
+          "tag": "all-for-whole",
+          "ru": "Information нельзя посчитать, и the whole с этим словом не говорят: all the information.",
+          "en": "You cannot count information, and the whole does not go with this word: all the information."
+        },
+        {
+          "text": "the all",
+          "right": false,
+          "tag": "the-all-for-the-whole",
+          "ru": "All стоит перед the, а не после него: all the information.",
+          "en": "All stands before the, not after it: all the information."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "In our game, ___ has a name and a birthday, and we bring a cake to work every time!",
+      "full": "In our game, each of the ghosts has a name and a birthday, and we bring a cake to work every time!",
+      "options": [
+        {
+          "text": "every of the ghosts",
+          "right": false,
+          "tag": "every-of",
+          "ru": "Every ghost сказать можно, а every of нет. Перед of the ghosts нужно each.",
+          "en": "Every ghost is fine, but every of is not. Before of the ghosts, use each."
+        },
+        {
+          "text": "each of the ghost",
+          "right": false,
+          "tag": "no-plural-s",
+          "ru": "«Каждый из» выбирает из нескольких, поэтому после each of the стоит ghosts, с -s.",
+          "en": "Each of the takes one after another from a group, so the noun is plural: ghosts."
+        },
+        {
+          "text": "each of ghosts",
+          "right": false,
+          "tag": "the-left-out",
+          "ru": "Это призраки именно этой игры, и после of нужен the: each of the ghosts.",
+          "en": "These are the ghosts in this game, so of needs the after it: each of the ghosts."
+        },
+        {
+          "text": "each of the ghosts",
+          "right": true,
+          "tag": null,
+          "ru": "«У каждого из призраков»: each of the + множественное число, ghosts.",
+          "en": "For «у каждого из призраков», use each of the + a plural noun: ghosts."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "ghost — призрак"
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": true,
+      "sentence": "How did you find a name for your app?",
+      "full": "Each of the programmers put a word into a hat, and we took out two!",
+      "options": [
+        {
+          "text": "Each of the programmers put a word into a hat, and we took out two!",
+          "right": true,
+          "tag": null,
+          "ru": "«Каждый из программистов», один за другим: each of the + множественное число.",
+          "en": "The programmers did it one by one: each of the + a plural noun."
+        },
+        {
+          "text": "Every of the programmers put a word into a hat, and we took out two!",
+          "right": false,
+          "tag": "every-of",
+          "ru": "Every ставят прямо перед словом: every programmer. А перед of нужно each: each of the programmers.",
+          "en": "Every goes straight before a noun: every programmer. Before of, use each: each of the programmers."
+        },
+        {
+          "text": "Each of the programmer put a word into a hat, and we took out two!",
+          "right": false,
+          "tag": "no-plural-s",
+          "ru": "Программистов несколько, поэтому после each of the нужно -s: programmers.",
+          "en": "There are several of them, so after each of the you need -s: programmers."
+        },
+        {
+          "text": "Each of programmers put a word into a hat, and we took out two!",
+          "right": false,
+          "tag": "the-left-out",
+          "ru": "В русском «каждый из программистов» артикля нет, а в английском после each of здесь нужен the.",
+          "en": "Russian «каждый из программистов» has no article, but English needs the after each of here."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "pick_sentence",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Как сказать: «Женщина перед нами держала в каждой руке по телефону и сняла весь концерт!»?",
+      "full": "A woman in front of us held a phone in each hand and filmed the whole concert!",
+      "options": [
+        {
+          "text": "A woman in front of us held a phone in every hand and filmed the whole concert!",
+          "right": false,
+          "tag": "every-for-two",
+          "ru": "Every говорят о трёх и больше, а рук у неё две: in each hand.",
+          "en": "Every is for three or more, and she has two hands: in each hand."
+        },
+        {
+          "text": "A woman in front of us held a phone in each hand and filmed all concert!",
+          "right": false,
+          "tag": "all-for-whole",
+          "ru": "All day — да, но concert не слово времени: the whole concert.",
+          "en": "All day is fine, but concert is not a time word: the whole concert."
+        },
+        {
+          "text": "A woman in front of us held a phone in each hand and filmed the whole concert!",
+          "right": true,
+          "tag": null,
+          "ru": "Рук две, поэтому each hand. «Весь концерт» — the whole concert.",
+          "en": "There are two hands, so each hand. For «весь концерт», say the whole concert."
+        },
+        {
+          "text": "A woman in front of us held a phone in each hand and filmed whole concert!",
+          "right": false,
+          "tag": "whole-without-the",
+          "ru": "Whole здесь не стоит без the: the whole concert.",
+          "en": "Whole does not stand without the here: the whole concert."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "pick_sentence",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Как сказать: «Каждое утро телефон читает мне весь прогноз погоды для Лимы, а я живу в Омске!»?",
+      "full": "Every morning my phone reads me the whole weather forecast for Lima, but I live in Omsk!",
+      "options": [
+        {
+          "text": "Every morning my phone reads me the whole weather forecast for Lima, but I live in Omsk!",
+          "right": true,
+          "tag": null,
+          "ru": "После every — единственное число: morning. «Весь прогноз» — the whole forecast.",
+          "en": "After every, use a singular noun: morning. For «весь прогноз», say the whole forecast."
+        },
+        {
+          "text": "Every mornings my phone reads me the whole weather forecast for Lima, but I live in Omsk!",
+          "right": false,
+          "tag": "every-with-plural",
+          "ru": "Утро повторяется, но после every слово здесь стоит без -s: every morning.",
+          "en": "It happens on many days, but every takes a noun with no -s here: every morning."
+        },
+        {
+          "text": "Every morning my phone reads me the all weather forecast for Lima, but I live in Omsk!",
+          "right": false,
+          "tag": "the-all-for-the-whole",
+          "ru": "Рядом с the здесь нужно whole, а не all: the whole weather forecast.",
+          "en": "After the, you need whole here, not all: the whole weather forecast."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "weather forecast — прогноз погоды"
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": true,
+      "sentence": "I forgot to change my alarm sound, and at five this morning a trumpet woke ___ train!",
+      "full": "I forgot to change my alarm sound, and at five this morning a trumpet woke the whole train!",
+      "options": [
+        {
+          "text": "whole",
+          "right": false,
+          "tag": "whole-without-the",
+          "ru": "В русском «весь поезд» артикля нет, а в английском перед whole здесь нужен the.",
+          "en": "Russian «весь поезд» has no article, but English needs the before whole here."
+        },
+        {
+          "text": "the whole",
+          "right": true,
+          "tag": null,
+          "ru": "Поезд один, и проснулись все, кто в нём ехал: the whole train.",
+          "en": "It is one train, and everybody on it woke up: the whole train."
+        },
+        {
+          "text": "all",
+          "right": false,
+          "tag": "all-for-whole",
+          "ru": "All night — да, но train не слово времени. «Весь поезд» — the whole train.",
+          "en": "All night is fine, but train is not a time word. For «весь поезд», say the whole train."
+        },
+        {
+          "text": "the all",
+          "right": false,
+          "tag": "the-all-for-the-whole",
+          "ru": "The all train так не говорят: после the здесь нужно whole.",
+          "en": "The all train is not English: after the, you need whole here."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "trumpet — труба (музыкальный инструмент)"
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "I left ___ money in my other jacket, so the director paid for my ticket home!",
+      "full": "I left all my money in my other jacket, so the director paid for my ticket home!",
+      "options": [
+        {
+          "text": "all my",
+          "right": true,
+          "tag": null,
+          "ru": "Money — неисчисляемое слово, поэтому all, а my стоит после него: all my money.",
+          "en": "Money is uncountable, so use all, with my after it: all my money."
+        },
+        {
+          "text": "my whole",
+          "right": false,
+          "tag": "all-for-whole",
+          "ru": "Whole подходит одной вещи: my whole salary. А money — неисчисляемое: all my money.",
+          "en": "Whole goes with one thing: my whole salary. But money is uncountable: all my money."
+        },
+        {
+          "text": "my all",
+          "right": false,
+          "tag": "the-all-for-the-whole",
+          "ru": "В русском можно «все мои» и «мои все», а в английском порядок один: all my money.",
+          "en": "The order is wrong: all goes before my. Say all my money."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Why are those people running after a bus?",
+      "full": "It's my first day, and I've just put all the luggage on the wrong one!",
+      "options": [
+        {
+          "text": "It's my first day, and I've just put the all luggage on the wrong one!",
+          "right": false,
+          "tag": "the-all-for-the-whole",
+          "ru": "The не может стоять перед all: сначала all, потом the. All the luggage.",
+          "en": "The cannot go before all here: first all, then the. Say all the luggage."
+        },
+        {
+          "text": "It's my first day, and I've just put all the luggage on the wrong one!",
+          "right": true,
+          "tag": null,
+          "ru": "Luggage — неисчисляемое слово, поэтому «весь багаж» — all the luggage.",
+          "en": "Luggage is uncountable, so use all, and the goes after it: all the luggage."
+        },
+        {
+          "text": "It's my first day, and I've just put the whole luggage on the wrong one!",
+          "right": false,
+          "tag": "all-for-whole",
+          "ru": "The whole bag сказать можно: сумка одна. А luggage не считают: all the luggage.",
+          "en": "The whole bag is fine: it is one thing. But luggage is uncountable: all the luggage."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "luggage — багаж"
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Before the interview they took me round ___ cheese factory, and after that I said yes to everything!",
+      "full": "Before the interview they took me round the whole cheese factory, and after that I said yes to everything!",
+      "options": [
+        {
+          "text": "all",
+          "right": false,
+          "tag": "all-for-whole",
+          "ru": "Factory — исчисляемое слово в единственном числе, и all прямо перед ним не ставят: the whole factory.",
+          "en": "Factory is one countable thing, and all cannot stand right before it: the whole factory."
+        },
+        {
+          "text": "the all",
+          "right": false,
+          "tag": "the-all-for-the-whole",
+          "ru": "«Вся фабрика» — the whole factory. Сочетания the all factory в английском нет.",
+          "en": "For «вся фабрика», say the whole factory. The all factory is not English."
+        },
+        {
+          "text": "the whole",
+          "right": true,
+          "tag": null,
+          "ru": "Фабрика одна, и показали её целиком: the whole factory.",
+          "en": "It is one factory, and they showed all parts of it: the whole factory."
+        },
+        {
+          "text": "whole",
+          "right": false,
+          "tag": "whole-without-the",
+          "ru": "Перед whole ничего не стоит, а здесь нужен the: the whole factory.",
+          "en": "Whole needs the before it here: the whole factory."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": true,
+      "sentence": "Why did it take two hours to interview Mr Lund?",
+      "full": "I asked about his last job, and he told me the whole story of his life!",
+      "options": [
+        {
+          "text": "I asked about his last job, and he told me the whole story of his life!",
+          "right": true,
+          "tag": null,
+          "ru": "Story — одна история, исчисляемое слово: «всю историю» — the whole story.",
+          "en": "Story is countable, and this is one story. For all of it, say the whole story."
+        },
+        {
+          "text": "I asked about his last job, and he told me all story of his life!",
+          "right": false,
+          "tag": "all-for-whole",
+          "ru": "All stories — «все истории», их много. А история одна, поэтому the whole story.",
+          "en": "All stories means many of them. This is one story, so say the whole story."
+        },
+        {
+          "text": "I asked about his last job, and he told me whole story of his life!",
+          "right": false,
+          "tag": "whole-without-the",
+          "ru": "Перед whole пропал the: he told me the whole story.",
+          "en": "The is missing before whole: he told me the whole story."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "After an audition, our theatre writes a kind letter to ___, even when the answer is no.",
+      "full": "After an audition, our theatre writes a kind letter to each of the actors, even when the answer is no.",
+      "options": [
+        {
+          "text": "each of actors",
+          "right": false,
+          "tag": "the-left-out",
+          "ru": "Это актёры с того самого прослушивания, поэтому после of нужен the: each of the actors.",
+          "en": "These are the actors from that audition, so of needs the after it: each of the actors."
+        },
+        {
+          "text": "every of the actors",
+          "right": false,
+          "tag": "every-of",
+          "ru": "«Каждому из» — each of. С of слово every здесь не ставят.",
+          "en": "For «каждому из», say each of. Every does not go before of here."
+        },
+        {
+          "text": "each of the actor",
+          "right": false,
+          "tag": "no-plural-s",
+          "ru": "Актёров несколько, и после each of the слово стоит с -s: actors.",
+          "en": "There are several people, so the noun after each of the needs -s: actors."
+        },
+        {
+          "text": "each of the actors",
+          "right": true,
+          "tag": null,
+          "ru": "Письмо получает каждый по отдельности: each of the + множественное число, actors.",
+          "en": "The actors get their letters one by one: each of the + a plural noun, actors."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "audition — прослушивание"
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": true,
+      "sentence": "You met twenty people that day. How did you remember me?",
+      "full": "I drew a little animal next to each of the names. You were the giraffe!",
+      "options": [
+        {
+          "text": "I drew a little animal next to every of the names. You were the giraffe!",
+          "right": false,
+          "tag": "every-of",
+          "ru": "Можно next to every name, но перед of ставят each: each of the names.",
+          "en": "Next to every name is fine, but before of you need each: each of the names."
+        },
+        {
+          "text": "I drew a little animal next to each of the names. You were the giraffe!",
+          "right": true,
+          "tag": null,
+          "ru": "«Рядом с каждым из имён»: each of the + множественное число, names.",
+          "en": "The animals went next to the names, one by one: each of the + a plural noun, names."
+        },
+        {
+          "text": "I drew a little animal next to each of the name. You were the giraffe!",
+          "right": false,
+          "tag": "no-plural-s",
+          "ru": "Имён в списке двадцать, поэтому each of the names, с -s.",
+          "en": "There were twenty names on the list, so say each of the names, with -s."
+        },
+        {
+          "text": "I drew a little animal next to each of names. You were the giraffe!",
+          "right": false,
+          "tag": "the-left-out",
+          "ru": "Речь об именах из того списка, и после each of нужен the: each of the names.",
+          "en": "These are the names on that list, so each of needs the after it: each of the names."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "pick_sentence",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Как сказать: «Они улыбались всё собеседование: у меня на каждом колене был отпечаток кошачьей лапы!»?",
+      "full": "They smiled through the whole interview: I had a cat's paw print on each knee!",
+      "options": [
+        {
+          "text": "They smiled through the whole interview: I had a cat's paw print on every knee!",
+          "right": false,
+          "tag": "every-for-two",
+          "ru": "Every говорят о трёх и больше, а колена два: on each knee.",
+          "en": "Every is for three or more, and a person has two knees: on each knee."
+        },
+        {
+          "text": "They smiled through the all interview: I had a cat's paw print on each knee!",
+          "right": false,
+          "tag": "the-all-for-the-whole",
+          "ru": "The не ставят перед all, а собеседование одно: the whole interview.",
+          "en": "It is one interview, and the all is not English here: the whole interview."
+        },
+        {
+          "text": "They smiled through the whole interview: I had a cat's paw print on each knee!",
+          "right": true,
+          "tag": null,
+          "ru": "Колена два, поэтому each knee. «Всё собеседование» — the whole interview.",
+          "en": "There are two knees, so each knee. For «всё собеседование», say the whole interview."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "paw print — отпечаток лапы"
+    },
+    {
+      "theme": "b1-all-every-whole",
+      "kind": "pick_sentence",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Как сказать: «На собеседовании мне сказали, что каждую зиму вся компания катается на лыжах!»?",
+      "full": "At the interview they told me that the whole company goes skiing every winter!",
+      "options": [
+        {
+          "text": "At the interview they told me that the whole company goes skiing every winter!",
+          "right": true,
+          "tag": null,
+          "ru": "Компания одна: the whole company. После every — единственное число: winter.",
+          "en": "It is one company: the whole company. After every, the noun is singular: winter."
+        },
+        {
+          "text": "At the interview they told me that all company goes skiing every winter!",
+          "right": false,
+          "tag": "all-for-whole",
+          "ru": "All — перед множественным: all companies. А компания одна, поэтому the whole company.",
+          "en": "All goes with a plural: all companies. This is one company, so say the whole company."
+        },
+        {
+          "text": "At the interview they told me that the whole company goes skiing every winters!",
+          "right": false,
+          "tag": "every-with-plural",
+          "ru": "Every winter — «каждую зиму»: после every слово здесь без -s.",
+          "en": "After every, the noun has no -s here: every winter."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Our chatbot has met another company's chatbot, and they've been saying \"thank you\" ___ since noon!",
+      "full": "Our chatbot has met another company's chatbot, and they've been saying \"thank you\" to each other since noon!",
+      "options": [
+        {
+          "text": "each to other",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "Each other не разрывают, даже ради to: to each other.",
+          "en": "Do not break each other into two parts. To goes in front of it: to each other."
+        },
+        {
+          "text": "to each other",
+          "right": true,
+          "tag": null,
+          "ru": "Один благодарит другого, а тот его. «Друг другу» — to each other, to стоит впереди.",
+          "en": "One bot thanks the other, and the other thanks it back: to each other, with to in front."
+        },
+        {
+          "text": "to each others",
+          "right": false,
+          "tag": "each-others",
+          "ru": "Чат-ботов два, но -s к each other здесь не добавляют: to each other.",
+          "en": "There are two chatbots, but each other takes no -s here: to each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": true,
+      "sentence": "Our company has two offices now, so Kostya and I ___ just twice a month. We always have a very long lunch!",
+      "full": "Our company has two offices now, so Kostya and I see each other just twice a month. We always have a very long lunch!",
+      "options": [
+        {
+          "text": "see",
+          "right": false,
+          "tag": "each-other-left-out",
+          "ru": "«Видимся» — одно слово, но в английском после see надо сказать, кого вы видите: see each other.",
+          "en": "Russian «видимся» is one word, but after see English needs to say who you see: see each other."
+        },
+        {
+          "text": "see ourselves",
+          "right": false,
+          "tag": "reflexive-for-each-other",
+          "ru": "See ourselves — «видим самих себя», например в зеркале. А вы с Костей встречаетесь: see each other.",
+          "en": "See ourselves is about your own face, for example in a mirror. You and Kostya meet: see each other."
+        },
+        {
+          "text": "see each others",
+          "right": false,
+          "tag": "each-others",
+          "ru": "«Друг друга» — each other. С -s на конце так не говорят: see each other.",
+          "en": "For «друг друга», say each other. There is no -s at the end here: see each other."
+        },
+        {
+          "text": "see each other",
+          "right": true,
+          "tag": null,
+          "ru": "Ты видишь Костю, а Костя тебя: «видимся» — see each other.",
+          "en": "You see Kostya, and Kostya sees you: see each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Our two security cameras are looking ___, and nobody is watching the door!",
+      "full": "Our two security cameras are looking at each other, and nobody is watching the door!",
+      "options": [
+        {
+          "text": "at each other",
+          "right": true,
+          "tag": null,
+          "ru": "Первая камера смотрит на вторую, а вторая на первую: at each other.",
+          "en": "Camera one looks at camera two, and camera two looks at camera one: at each other."
+        },
+        {
+          "text": "at each others",
+          "right": false,
+          "tag": "each-others",
+          "ru": "Each others с -s здесь не бывает: looking at each other.",
+          "en": "Each others with -s is wrong here: looking at each other."
+        },
+        {
+          "text": "each at other",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "«Друг на друга»: «на» стоит в середине, а английское at — впереди: at each other.",
+          "en": "In Russian «друг на друга» the preposition is in the middle, but English at goes first: at each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "security camera — камера наблюдения"
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Why was it so quiet at the start of your call?",
+      "full": "We all said \"You first!\" and then waited for each other!",
+      "options": [
+        {
+          "text": "We all said \"You first!\" and then waited each other!",
+          "right": false,
+          "tag": "verb-preposition-dropped",
+          "ru": "В русском «ждали друг друга» предлога нет, а после wait нужен for: waited for each other.",
+          "en": "Russian «ждали друг друга» has no preposition, but here wait needs for: waited for each other."
+        },
+        {
+          "text": "We all said \"You first!\" and then waited for ourselves!",
+          "right": false,
+          "tag": "reflexive-for-each-other",
+          "ru": "Самих себя не ждут. Каждый ждал, что начнёт другой: waited for each other.",
+          "en": "Nobody waits for their own self. All of you waited for the others to start: waited for each other."
+        },
+        {
+          "text": "We all said \"You first!\" and then waited for each other!",
+          "right": true,
+          "tag": null,
+          "ru": "Wait for someone: перед each other тоже нужен for.",
+          "en": "You wait for someone, so each other needs for before it as well."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "pick_sentence",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Как сказать: «Наши два начальника прилично вели себя на созвоне и ни разу не перебили друг друга!»?",
+      "full": "Our two bosses behaved themselves on the call and didn't interrupt each other once!",
+      "options": [
+        {
+          "text": "Our two bosses behaved themselves on the call and didn't interrupt each other once!",
+          "right": true,
+          "tag": null,
+          "ru": "«Прилично вели себя» — behaved themselves. «Не перебили друг друга» — didn't interrupt each other.",
+          "en": "For «прилично вели себя», say behaved themselves. For «друг друга», say each other."
+        },
+        {
+          "text": "Our two bosses behaved each other on the call and didn't interrupt each other once!",
+          "right": false,
+          "tag": "reflexive-for-each-other",
+          "ru": "Вести можно только себя, а не друг друга: behaved themselves.",
+          "en": "You can only behave yourself, not another person: behaved themselves."
+        },
+        {
+          "text": "Our two bosses behaved themselves on the call and didn't interrupt each others once!",
+          "right": false,
+          "tag": "each-others",
+          "ru": "У themselves на конце есть -s, а у each other его нет: interrupt each other.",
+          "en": "Themselves has -s at the end, but each other has none: interrupt each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "to interrupt — перебивать"
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Why is your grandad walking round the table at midnight?",
+      "full": "He and our neighbour are competing with each other: their watches count every step!",
+      "options": [
+        {
+          "text": "He and our neighbour are competing each with other: their watches count every step!",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "Это «друг с другом» слово в слово, но with ставят перед each other: with each other.",
+          "en": "This copies «друг с другом» word for word, but with goes before each other: with each other."
+        },
+        {
+          "text": "He and our neighbour are competing with each other: their watches count every step!",
+          "right": true,
+          "tag": null,
+          "ru": "Дедушка хочет обогнать соседа, а сосед дедушку. «Друг с другом» — with each other.",
+          "en": "Grandad wants to win, and so does the neighbour. For «друг с другом», say with each other."
+        },
+        {
+          "text": "He and our neighbour are competing with each others: their watches count every step!",
+          "right": false,
+          "tag": "each-others",
+          "ru": "Соперников двое, но other здесь остаётся без -s: with each other.",
+          "en": "There are two of them, but other stays without -s here: with each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "to compete — соревноваться"
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "pick_sentence",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Как сказать: «Мы со старым одноклассником нашли друг друга в сети и теперь пишем друг другу каждый день!»?",
+      "full": "My old classmate and I found each other online, and now we write to each other every day!",
+      "options": [
+        {
+          "text": "My old classmate and I found each others online, and now we write to each other every day!",
+          "right": false,
+          "tag": "each-others",
+          "ru": "После found нужно each other, без -s, как и во второй части.",
+          "en": "After found, use each other with no -s, just like in the second part."
+        },
+        {
+          "text": "My old classmate and I found each other online, and now we write each to other every day!",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "Предлог to стоит не в середине, а перед each other: write to each other.",
+          "en": "To does not go in the middle. It goes before each other: write to each other."
+        },
+        {
+          "text": "My old classmate and I found each other online, and now we write to each other every day!",
+          "right": true,
+          "tag": null,
+          "ru": "«Друг друга» — each other. «Друг другу» — to each other, to стоит впереди.",
+          "en": "For «друг друга», say each other. For «друг другу», say to each other, with to in front."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": true,
+      "sentence": "I keep my two backups far ___: one in my flat and one under my friend's sofa in Samara!",
+      "full": "I keep my two backups far from each other: one in my flat and one under my friend's sofa in Samara!",
+      "options": [
+        {
+          "text": "from themselves",
+          "right": false,
+          "tag": "reflexive-for-each-other",
+          "ru": "Копия не может лежать далеко от самой себя. Одна лежит далеко от другой: from each other.",
+          "en": "A copy cannot be far from its own self. One copy is far from the other one: from each other."
+        },
+        {
+          "text": "from each other",
+          "right": true,
+          "tag": null,
+          "ru": "«Подальше друг от друга»: from стоит перед each other.",
+          "en": "For «друг от друга», from goes before each other."
+        },
+        {
+          "text": "each from other",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "«Друг от друга» нельзя переводить по словам: from идёт первым, from each other.",
+          "en": "You cannot copy «друг от друга» word for word: from comes first, from each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "backup — резервная копия"
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "pick_sentence",
+      "interest": "interviews",
+      "contrast": true,
+      "sentence": "Как сказать: «Два кандидата пожелали друг другу удачи, а потом ждали друг друга у выхода!»?",
+      "full": "The two candidates wished each other luck and then waited for each other at the exit!",
+      "options": [
+        {
+          "text": "The two candidates wished each other luck and then waited each other at the exit!",
+          "right": false,
+          "tag": "verb-preposition-dropped",
+          "ru": "После waited пропал for: waited for each other. В русском «ждать друг друга» без предлога.",
+          "en": "For is missing after waited: waited for each other. Russian «ждать друг друга» has no preposition."
+        },
+        {
+          "text": "The two candidates wished each other luck and then waited for themselves at the exit!",
+          "right": false,
+          "tag": "reflexive-for-each-other",
+          "ru": "Waited for themselves — «ждали самих себя». А ждали они друг друга: waited for each other.",
+          "en": "Waited for themselves means for their own selves. But each one waited for the other: for each other."
+        },
+        {
+          "text": "The two candidates wished each other luck and then waited for each other at the exit!",
+          "right": true,
+          "tag": null,
+          "ru": "«Ждали друг друга» — waited for each other: после wait нужен for.",
+          "en": "Use each other for something that goes both ways, and put for after wait: waited for each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "My interviewer and I sat ___ on the train that morning, and I practised all my answers out loud!",
+      "full": "My interviewer and I sat opposite each other on the train that morning, and I practised all my answers out loud!",
+      "options": [
+        {
+          "text": "each opposite other",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "В «друг напротив друга» предлог в середине, а в английском opposite идёт первым: opposite each other.",
+          "en": "In «друг напротив друга» the preposition is in the middle, but English opposite goes first: opposite each other."
+        },
+        {
+          "text": "opposite ourselves",
+          "right": false,
+          "tag": "reflexive-for-each-other",
+          "ru": "Напротив самого себя сесть нельзя. Вы сидели друг напротив друга: opposite each other.",
+          "en": "Nobody can sit opposite their own self. You sat opposite the interviewer: opposite each other."
+        },
+        {
+          "text": "opposite each other",
+          "right": true,
+          "tag": null,
+          "ru": "«Друг напротив друга» — opposite each other: предлог opposite стоит впереди.",
+          "en": "You sat opposite the interviewer, and the interviewer sat opposite you: opposite each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "opposite — напротив"
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": true,
+      "sentence": "On my last day at the bank, my colleagues and I said goodbye ___ for an hour, and then I came back for my coat!",
+      "full": "On my last day at the bank, my colleagues and I said goodbye to each other for an hour, and then I came back for my coat!",
+      "options": [
+        {
+          "text": "to each other",
+          "right": true,
+          "tag": null,
+          "ru": "Ты прощаешься с коллегами, а они с тобой: say goodbye to each other.",
+          "en": "You say goodbye to them, and they say goodbye to you: to each other."
+        },
+        {
+          "text": "to ourselves",
+          "right": false,
+          "tag": "reflexive-for-each-other",
+          "ru": "To ourselves — «самим себе», а прощались вы друг с другом: to each other.",
+          "en": "To ourselves means to our own selves. But you said it to them, and they said it to you: to each other."
+        },
+        {
+          "text": "each to other",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "В «друг с другом» предлог в середине, а в английском to идёт первым: to each other.",
+          "en": "In «друг с другом» the preposition is in the middle, but English to comes first: to each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "pick_sentence",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Как сказать: «В этой части собеседования просто будьте собой и говорите друг с другом, а не со мной!»?",
+      "full": "For this part of the interview, just be yourselves and talk to each other, not to me!",
+      "options": [
+        {
+          "text": "For this part of the interview, just be each other and talk to each other, not to me!",
+          "right": false,
+          "tag": "reflexive-for-each-other",
+          "ru": "Be each other — «будьте друг другом». «Будьте собой» — be yourselves.",
+          "en": "Be each other means that you change places with another person. For «будьте собой», say be yourselves."
+        },
+        {
+          "text": "For this part of the interview, just be yourselves and talk to each other, not to me!",
+          "right": true,
+          "tag": null,
+          "ru": "«Будьте собой» — be yourselves. «Друг с другом» здесь — to each other.",
+          "en": "For «будьте собой», say be yourselves. For «друг с другом», say to each other here."
+        },
+        {
+          "text": "For this part of the interview, just be yourselves and talk each to other, not to me!",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "To не ставят между each и other, он идёт впереди: talk to each other.",
+          "en": "To does not go between each and other. It goes in front: talk to each other."
+        },
+        {
+          "text": "For this part of the interview, just be yourselves and talk to each others, not to me!",
+          "right": false,
+          "tag": "each-others",
+          "ru": "Yourselves оканчивается на -s, а each other нет: talk to each other.",
+          "en": "Yourselves ends in -s, but each other does not: talk to each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Why is it so loud in the interview room?",
+      "full": "Our director and the candidate are arguing with each other about football!",
+      "options": [
+        {
+          "text": "Our director and the candidate are arguing with each other about football!",
+          "right": true,
+          "tag": null,
+          "ru": "Директор спорит с кандидатом, а кандидат с директором: with стоит перед each other.",
+          "en": "The director argues with the candidate, and the candidate argues back: with goes before each other."
+        },
+        {
+          "text": "Our director and the candidate are arguing with each others about football!",
+          "right": false,
+          "tag": "each-others",
+          "ru": "Спорят двое, но у each other на конце всё равно нет -s: with each other.",
+          "en": "Two people are arguing, but each other still takes no -s: with each other."
+        },
+        {
+          "text": "Our director and the candidate are arguing each with other about football!",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "With не ставят внутрь each other: arguing with each other.",
+          "en": "With does not go inside each other: arguing with each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "A husband and wife applied for the same job here and kept it secret ___!",
+      "full": "A husband and wife applied for the same job here and kept it secret from each other!",
+      "options": [
+        {
+          "text": "from each others",
+          "right": false,
+          "tag": "each-others",
+          "ru": "Супругов двое, но говорят всё равно from each other, без -s.",
+          "en": "They are two people, but we still say from each other, with no -s."
+        },
+        {
+          "text": "each from other",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "Русское «от» стоит в середине, а английское from — в начале: from each other.",
+          "en": "Russian «от» stands in the middle, but English from comes first: from each other."
+        },
+        {
+          "text": "from each other",
+          "right": true,
+          "tag": null,
+          "ru": "Муж не сказал жене, а жена — мужу. «Друг от друга» — from each other.",
+          "en": "He didn't tell her, and she didn't tell him: from each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "to apply for a job — подать заявку на работу"
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Have you spoken to the recruiter yet?",
+      "full": "No, we keep leaving messages for each other! She's always at lunch when I call.",
+      "options": [
+        {
+          "text": "No, we keep leaving messages each for other! She's always at lunch when I call.",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "Предлог for ставят перед each other, а не внутрь: messages for each other.",
+          "en": "For goes before each other, not inside it: messages for each other."
+        },
+        {
+          "text": "No, we keep leaving messages for each other! She's always at lunch when I call.",
+          "right": true,
+          "tag": null,
+          "ru": "Ты оставляешь сообщение ей, а она тебе: for each other.",
+          "en": "You leave a message for her, and she leaves one for you: for each other."
+        },
+        {
+          "text": "No, we keep leaving messages for each others! She's always at lunch when I call.",
+          "right": false,
+          "tag": "each-others",
+          "ru": "Сообщений много, но each other от этого не меняется: for each other.",
+          "en": "There are many messages, but each other does not change: for each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-each-other",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "How did you get to know your new team so fast?",
+      "full": "We had to learn funny facts about each other. My boss has seven parrots!",
+      "options": [
+        {
+          "text": "We had to learn funny facts about each other. My boss has seven parrots!",
+          "right": true,
+          "tag": null,
+          "ru": "Каждый узнавал что-то о другом. «Друг о друге» — about each other.",
+          "en": "You learn facts about them, and they learn facts about you: about each other."
+        },
+        {
+          "text": "We had to learn funny facts each about other. My boss has seven parrots!",
+          "right": false,
+          "tag": "preposition-inside-each-other",
+          "ru": "В «друг о друге» предлог внутри, а английское about ставят впереди: about each other.",
+          "en": "In «друг о друге» the preposition is inside, but English about goes in front: about each other."
+        },
+        {
+          "text": "We had to learn funny facts about each others. My boss has seven parrots!",
+          "right": false,
+          "tag": "each-others",
+          "ru": "Коллег много, но к each other -s не добавляют: about each other.",
+          "en": "There are many people in a team, but each other takes no -s: about each other."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "to get to know — познакомиться поближе"
+    }
+  ],
+  "placement": []
+}

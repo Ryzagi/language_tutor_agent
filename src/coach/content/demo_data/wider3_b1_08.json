@@ -1,0 +1,1617 @@
+{
+  "exercises": [
+    {
+      "theme": "b1-so-that-purpose",
+      "kind": "pick_sentence",
+      "interest": "tech",
+      "contrast": true,
+      "sentence": "Как сказать: «Пришли нам свою геолокацию, чтобы мы нашли тебя на рынке»?",
+      "full": "Send us your location so that we can find you at the market.",
+      "options": [
+        {
+          "text": "Send us your location so that we found you at the market.",
+          "right": false,
+          "tag": "past-after-so-that",
+          "ru": "В «чтобы нашли» форма прошедшая, но искать мы будем потом. В английском здесь не found, а can find.",
+          "en": "«Чтобы нашли» has a past form, but we will look for you later. English doesn't use the past form found here."
+        },
+        {
+          "text": "Send us your location so that we can find you at the market.",
+          "right": true,
+          "tag": null,
+          "ru": "Присылаешь ты, а ищем мы. Люди разные, поэтому so that + целое предложение: so that we can find you.",
+          "en": "You send the location, and we look for you. Different people act, so use so that + a clause: so that we can find you."
+        },
+        {
+          "text": "Send us your location in order to we can find you at the market.",
+          "right": false,
+          "tag": "in-order-to-before-clause",
+          "ru": "После in order to нужен сразу глагол, а здесь стоит we can find. Перед таким предложением ставят so that.",
+          "en": "In order to needs a verb straight after it. The words we can find are a whole clause, so they need so that."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-that-purpose",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Before his holiday, Igor recorded a short video about the server ___ restart it without him.",
+      "full": "Before his holiday, Igor recorded a short video about the server so that we could restart it without him.",
+      "options": [
+        {
+          "text": "so that we could",
+          "right": true,
+          "tag": null,
+          "ru": "Видео записал Игорь, а перезапускать сервер нам. Действуют разные люди, время прошедшее: so that we could.",
+          "en": "Igor made the video, and we restart the server. Different people act, and the story is in the past: so that we could."
+        },
+        {
+          "text": "for we could",
+          "right": false,
+          "tag": "for-before-clause",
+          "ru": "«Для того чтобы» тянет поставить for, но we could restart — целое предложение. Перед ним нужно so that.",
+          "en": "We could restart it is a whole clause with its own subject. For can't mean «чтобы» before it: use so that."
+        },
+        {
+          "text": "in order to we could",
+          "right": false,
+          "tag": "in-order-to-before-clause",
+          "ru": "In order to restart было бы возможно, но здесь есть своё подлежащее we. С ним нужно so that we could.",
+          "en": "In order to goes before a verb, not before we. With we could, you need so that."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-that-purpose",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Why can't I open your website at three in the morning?",
+      "full": "Sorry! We take it offline for ten minutes in order to change the prices.",
+      "options": [
+        {
+          "text": "Sorry! We take it offline for ten minutes so that to change the prices.",
+          "right": false,
+          "tag": "so-that-before-to",
+          "ru": "So that не ставят перед to change. Говорят in order to change или просто to change.",
+          "en": "So that can't stand before to change. Say in order to change, or just to change."
+        },
+        {
+          "text": "Sorry! We take it offline for ten minutes for to change the prices.",
+          "right": false,
+          "tag": "for-to-purpose",
+          "ru": "For ten minutes — верно, а перед to change слово for лишнее. Говорят in order to change или просто to change.",
+          "en": "For ten minutes is right, but for is extra before to change. Say in order to change, or just to change."
+        },
+        {
+          "text": "Sorry! We take it offline for ten minutes in order to change the prices.",
+          "right": true,
+          "tag": null,
+          "ru": "Сайт отключаем мы, и цены меняем тоже мы. Действуют одни и те же люди, поэтому in order to + глагол.",
+          "en": "We take the website offline, and we change the prices. The same people do both, so use in order to + verb."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-that-purpose",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "When I write a difficult email, I type the address last ___ send it too early.",
+      "full": "When I write a difficult email, I type the address last so as not to send it too early.",
+      "options": [
+        {
+          "text": "so that not to",
+          "right": false,
+          "tag": "so-that-before-to",
+          "ru": "После so that нужно целое предложение: so that I don't send it. Если дальше просто глагол, говорят so as not to.",
+          "en": "So that needs a whole clause: so that I don't send it. Before just a verb, use so as not to."
+        },
+        {
+          "text": "so as not to",
+          "right": true,
+          "tag": null,
+          "ru": "Адрес пишу я, и отправить письмо раньше времени не хочу тоже я. «Чтобы не» + глагол: so as not to send.",
+          "en": "I type the address, and I don't want to send the email too early. It is the same person: so as not to send."
+        },
+        {
+          "text": "for not to",
+          "right": false,
+          "tag": "for-not-to",
+          "ru": "«Чтобы не отправить» нельзя перевести по словам: for not to так не работает. Нужно so as not to.",
+          "en": "For not to copies the Russian «чтобы не» word by word. English says so as not to send."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-that-purpose",
+      "kind": "pick_sentence",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Как сказать: «Приложение будет называть каждый поворот вслух, чтобы водители могли следить за дорогой»?",
+      "full": "The app will say each turn out loud so that drivers can watch the road.",
+      "options": [
+        {
+          "text": "The app will say each turn out loud so that drivers can watch the road.",
+          "right": true,
+          "tag": null,
+          "ru": "Говорит приложение, а следят за дорогой водители. Для другого лица — so that + целое предложение.",
+          "en": "The app speaks, and the drivers watch the road. The second part has a new subject, so use so that + a clause."
+        },
+        {
+          "text": "The app will say each turn out loud so that drivers watched the road.",
+          "right": false,
+          "tag": "past-after-so-that",
+          "ru": "Речь о будущем (will say), поэтому прошедшее watched не подходит, хотя после «чтобы» и стоит «могли».",
+          "en": "This is about the future (will say), so the past form watched doesn't fit. Say so that drivers can watch."
+        },
+        {
+          "text": "The app will say each turn out loud in order to drivers can watch the road.",
+          "right": false,
+          "tag": "in-order-to-before-clause",
+          "ru": "Между in order to и глаголом нет места для drivers. Когда действует кто-то другой, нужно so that.",
+          "en": "There is no place for drivers between in order to and the verb. When someone new acts, use so that."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-that-purpose",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "___ lose your place in the queue, please keep this page open.",
+      "full": "In order not to lose your place in the queue, please keep this page open.",
+      "options": [
+        {
+          "text": "For not to",
+          "right": false,
+          "tag": "for-not-to",
+          "ru": "For здесь появилось из «для того чтобы не». В английском такого сочетания нет: in order not to lose.",
+          "en": "For not to is a word-by-word copy of the Russian phrase. Say in order not to lose."
+        },
+        {
+          "text": "In order not to",
+          "right": true,
+          "tag": null,
+          "ru": "Страницу держишь открытой ты, и место потерять не хочешь тоже ты. Для того же человека — in order not to + глагол.",
+          "en": "You keep the page open, and you don't want to lose your place. For the same person, use in order not to + verb."
+        },
+        {
+          "text": "So that not to",
+          "right": false,
+          "tag": "so-that-before-to",
+          "ru": "So that требует лица: so that you don't lose. Перед одним глаголом ставят in order not to.",
+          "en": "So that needs a subject: so that you don't lose. Before the verb alone, use in order not to."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-that-purpose",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "It's Friday evening, and the new version is ready! Shall I press the button?",
+      "full": "Let's wait until Monday so that the whole team will be here to help!",
+      "options": [
+        {
+          "text": "Let's wait until Monday in order to the whole team will be here to help!",
+          "right": false,
+          "tag": "in-order-to-before-clause",
+          "ru": "The whole team will be — предложение со своим подлежащим, а in order to берёт только глагол. Нужно so that.",
+          "en": "The whole team will be here has its own subject, and in order to takes only a verb. You need so that."
+        },
+        {
+          "text": "Let's wait until Monday so that the whole team was here to help!",
+          "right": false,
+          "tag": "past-after-so-that",
+          "ru": "Понедельник ещё впереди, поэтому was не подходит, хотя по-русски и «чтобы была»: so that the whole team will be here.",
+          "en": "Monday is in the future, so the past form was doesn't fit. Say so that the whole team will be here."
+        },
+        {
+          "text": "Let's wait until Monday so that the whole team will be here to help!",
+          "right": true,
+          "tag": null,
+          "ru": "Цель — целое предложение со своим подлежащим (the whole team), и речь о будущем: so that + will be.",
+          "en": "The purpose is a whole clause with its own subject, the whole team, and it is about the future: so that + will be."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-that-purpose",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": true,
+      "sentence": "Arun is blind, and his phone reads messages to him. Could you write a few words under your photo ___ enjoy it too?",
+      "full": "Arun is blind, and his phone reads messages to him. Could you write a few words under your photo so that he can enjoy it too?",
+      "options": [
+        {
+          "text": "in order to he can",
+          "right": false,
+          "tag": "in-order-to-before-clause",
+          "ru": "In order to не ставят перед he can: за ним идёт только глагол. Здесь есть своё подлежащее he, значит, so that.",
+          "en": "In order to can't stand before he can. Here the clause has a subject, he, so it needs so that."
+        },
+        {
+          "text": "so that he can",
+          "right": true,
+          "tag": null,
+          "ru": "Подписываешь ты, а радоваться фото будет Арун. Это другой человек, поэтому so that he can enjoy.",
+          "en": "You write the words, and Arun enjoys the photo. He is another person, so say so that he can enjoy."
+        },
+        {
+          "text": "for he can",
+          "right": false,
+          "tag": "for-before-clause",
+          "ru": "Сказать for him можно, а for he can enjoy — нет: это уже целое предложение, ему нужно so that.",
+          "en": "For him is possible, but he can enjoy it is a whole clause. Before it, «чтобы» is so that."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-that-purpose",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": true,
+      "sentence": "Oh no! I put a password on my CV and didn't tell the company! I'll call them right now ___ open it.",
+      "full": "Oh no! I put a password on my CV and didn't tell the company! I'll call them right now so that they can open it.",
+      "options": [
+        {
+          "text": "so that they can",
+          "right": true,
+          "tag": null,
+          "ru": "Звоню я, а открывать файл будут в компании. Это другие люди, поэтому so that they can open.",
+          "en": "I make the call, and the people at the company open the file. They are different people, so say so that they can open."
+        },
+        {
+          "text": "in order to they can",
+          "right": false,
+          "tag": "in-order-to-before-clause",
+          "ru": "За in order to сразу следует глагол, а they can open — уже целое предложение. Перед ним нужно so that.",
+          "en": "In order to never goes before they can. The clause has its own subject, so start it with so that."
+        },
+        {
+          "text": "for they can",
+          "right": false,
+          "tag": "for-before-clause",
+          "ru": "For them было бы «для них», но здесь they can open, целое предложение. «Чтобы» перед ним — so that.",
+          "en": "For them is possible, but they can open is a whole clause. It needs so that, not for."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-that-purpose",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "A brass band was playing right outside! The interviewer kindly closed the window ___ answer in peace.",
+      "full": "A brass band was playing right outside! The interviewer kindly closed the window so that I could answer in peace.",
+      "options": [
+        {
+          "text": "for I could",
+          "right": false,
+          "tag": "for-before-clause",
+          "ru": "«Чтобы я мог» — не for I could. For в значении «чтобы» не ставят перед подлежащим и глаголом: so that I could.",
+          "en": "For doesn't show a purpose before a subject and a verb. Here the purpose is a clause: so that I could answer."
+        },
+        {
+          "text": "in order to I could",
+          "right": false,
+          "tag": "in-order-to-before-clause",
+          "ru": "После in order to не бывает I could, там сразу глагол. Для цели со своим подлежащим нужно so that I could.",
+          "en": "You can't put I could after in order to. For a purpose with its own subject, say so that I could."
+        },
+        {
+          "text": "so that I could",
+          "right": true,
+          "tag": null,
+          "ru": "Окно закрывают ради меня: действует один человек, отвечает другой. История в прошлом, поэтому so that I could.",
+          "en": "The interviewer closed the window, and I answered. The story is in the past, so use so that I could."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "brass band — духовой оркестр"
+    },
+    {
+      "theme": "b1-so-that-purpose",
+      "kind": "pick_sentence",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Как сказать: «Мы пришлём вопросы накануне, чтобы каждый кандидат мог подготовиться»?",
+      "full": "We'll send the questions the day before so that every candidate can prepare.",
+      "options": [
+        {
+          "text": "We'll send the questions the day before so that every candidate can prepare.",
+          "right": true,
+          "tag": null,
+          "ru": "Вопросы присылаем мы, а готовятся кандидаты. Поэтому so that + every candidate can prepare.",
+          "en": "We send the questions, and the candidates prepare. So use so that + every candidate can prepare."
+        },
+        {
+          "text": "We'll send the questions the day before so that every candidate prepared.",
+          "right": false,
+          "tag": "past-after-so-that",
+          "ru": "Письмо ещё только отправят (we'll send), и прошедшее prepared здесь ни к чему: so that every candidate can prepare.",
+          "en": "The questions are not even sent yet (we'll send), so the past form prepared is wrong: so that every candidate can prepare."
+        },
+        {
+          "text": "We'll send the questions the day before in order to every candidate can prepare.",
+          "right": false,
+          "tag": "in-order-to-before-clause",
+          "ru": "In order to every candidate can — ошибка: за in order to следует глагол, а не новое лицо. Нужно so that.",
+          "en": "A verb follows in order to, not a new person. With every candidate can, use so that."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-that-purpose",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Two years ago I left my job at a bank ___ open a little bookshop. Now I'd like to work in a team again.",
+      "full": "Two years ago I left my job at a bank in order to open a little bookshop. Now I'd like to work in a team again.",
+      "options": [
+        {
+          "text": "so that to",
+          "right": false,
+          "tag": "so-that-before-to",
+          "ru": "So that и to рядом не стоят. Из банка ухожу я, магазин открываю тоже я: in order to open.",
+          "en": "So that and to don't go together. I left the bank, and I opened the shop: in order to open."
+        },
+        {
+          "text": "for to",
+          "right": false,
+          "tag": "for-to-purpose",
+          "ru": "Одного to для цели уже достаточно, а for перед ним — ошибка. Можно to open или in order to open.",
+          "en": "To alone already shows the purpose, and for before it is a mistake. Say to open or in order to open."
+        },
+        {
+          "text": "in order to",
+          "right": true,
+          "tag": null,
+          "ru": "Увольняется и открывает магазин один и тот же человек. Поэтому in order to + open.",
+          "en": "The same person left the job and opened the shop. So use in order to + open."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-that-purpose",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "On my first day, I drew a plan of the office with everybody's name on it ___ ask anyone twice.",
+      "full": "On my first day, I drew a plan of the office with everybody's name on it so as not to ask anyone twice.",
+      "options": [
+        {
+          "text": "for not to",
+          "right": false,
+          "tag": "for-not-to",
+          "ru": "«Чтобы не» по-английски не собирают из for и not to. Есть готовое so as not to: so as not to ask.",
+          "en": "You can't build «чтобы не» from for and not to. The right phrase is so as not to ask."
+        },
+        {
+          "text": "so as not to",
+          "right": true,
+          "tag": null,
+          "ru": "План рисую я, и переспрашивать не хочу тоже я. Лицо одно, цель со знаком «не»: so as not to ask.",
+          "en": "I drew the plan, and I didn't want to ask twice. One person and a negative purpose: so as not to ask."
+        },
+        {
+          "text": "so that not to",
+          "right": false,
+          "tag": "so-that-before-to",
+          "ru": "Со so that пришлось бы добавить лицо: so that I didn't have to ask. Просто перед ask ставят so as not to.",
+          "en": "With so that you must add a subject: so that I didn't have to ask. Straight before ask, use so as not to."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-that-purpose",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Why are there no names on these CVs?",
+      "full": "We cover them in order not to choose our friends!",
+      "options": [
+        {
+          "text": "We cover them in order not to choose our friends!",
+          "right": true,
+          "tag": null,
+          "ru": "Закрываем имена мы, и выбирать своих не хотим тоже мы. Поэтому in order not to + choose.",
+          "en": "We cover the names, and we don't want to choose our friends. The same people: in order not to + choose."
+        },
+        {
+          "text": "We cover them so that not to choose our friends!",
+          "right": false,
+          "tag": "so-that-before-to",
+          "ru": "После so that не хватает we: so that we don't choose. С not to choose сочетается in order.",
+          "en": "After so that, the subject we is missing: so that we don't choose. With not to choose, use in order."
+        },
+        {
+          "text": "We cover them for not to choose our friends!",
+          "right": false,
+          "tag": "for-not-to",
+          "ru": "For перед not to choose поставить нельзя. «Чтобы не выбирать» — in order not to choose.",
+          "en": "For can't stand before not to choose. The purpose is negative, so say in order not to choose."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-that-purpose",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Why do you always sit next to the candidate and not behind your desk?",
+      "full": "I do it so that people can relax. A big desk feels like an exam!",
+      "options": [
+        {
+          "text": "I do it in order to people can relax. A big desk feels like an exam!",
+          "right": false,
+          "tag": "in-order-to-before-clause",
+          "ru": "Между in order to и relax вклинились people can. С новым лицом нужно so that people can relax.",
+          "en": "People can stands between in order to and the verb, and that is wrong. Say so that people can relax."
+        },
+        {
+          "text": "I do it so that people relaxed. A big desk feels like an exam!",
+          "right": false,
+          "tag": "past-after-so-that",
+          "ru": "Это привычка (I always sit), а relaxed — прошедшее. После «чтобы» оно по-русски есть, в английском нужно can relax.",
+          "en": "This is a habit in the present, so the past form relaxed doesn't fit. Say so that people can relax."
+        },
+        {
+          "text": "I do it so that people can relax. A big desk feels like an exam!",
+          "right": true,
+          "tag": null,
+          "ru": "Пересаживаюсь я, а расслабиться должны кандидаты. Другие люди — so that people can relax.",
+          "en": "I choose the seat, and the candidates relax. They are other people, so use so that people can relax."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-that-purpose",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": true,
+      "sentence": "Our new cook only speaks Spanish. We've put pictures on all the kitchen cupboards ___ find things herself.",
+      "full": "Our new cook only speaks Spanish. We've put pictures on all the kitchen cupboards so that she can find things herself.",
+      "options": [
+        {
+          "text": "for she can",
+          "right": false,
+          "tag": "for-before-clause",
+          "ru": "For her подошло бы к «для неё», но she can find — целое предложение. «Чтобы она могла» — so that she can.",
+          "en": "For her means «для неё», but she can find things is a whole clause. «Чтобы» before it is so that."
+        },
+        {
+          "text": "so that she can",
+          "right": true,
+          "tag": null,
+          "ru": "Картинки клеим мы, а искать будет повар. Это разные люди: so that she can find.",
+          "en": "We put up the pictures, and the cook finds things. We and she are different people: so that she can find."
+        },
+        {
+          "text": "in order to she can",
+          "right": false,
+          "tag": "in-order-to-before-clause",
+          "ru": "She can после in order to не ставят: там место только глаголу. Для цели с she нужно so that.",
+          "en": "After in order to there is no place for she can, only for a verb. A purpose with she needs so that."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-relative-clauses",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": true,
+      "sentence": "I've just met a guy ___ wears a winter hat in July! Does he work in the server room?",
+      "full": "I've just met a guy who wears a winter hat in July! Does he work in the server room?",
+      "options": [
+        {
+          "text": "which",
+          "right": false,
+          "tag": "which-for-person",
+          "ru": "«Который» о парне — это не which: which говорит о вещах. Guy — человек, поэтому who.",
+          "en": "Which is for things. A guy is a person, so you need who."
+        },
+        {
+          "text": "who",
+          "right": true,
+          "tag": null,
+          "ru": "Guy — человек, и описание к нему присоединяет who: a guy who wears a winter hat.",
+          "en": "A guy is a person, so who joins the description to him: a guy who wears a winter hat."
+        },
+        {
+          "text": "what",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "«Парень, что носит шапку» по-русски ещё можно сказать, но what после guy в английском не ставят. Нужно who.",
+          "en": "What can't describe the noun guy. For a person, say who."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "server room — комната с серверами"
+    },
+    {
+      "theme": "b1-relative-clauses",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "For my flatmate's birthday, I got myself a keyboard ___ no noise. She was so happy!",
+      "full": "For my flatmate's birthday, I got myself a keyboard that makes no noise. She was so happy!",
+      "options": [
+        {
+          "text": "that makes",
+          "right": true,
+          "tag": null,
+          "ru": "Клавиатура — вещь, поэтому that. Она одна, и у глагола есть -s: a keyboard that makes no noise.",
+          "en": "A keyboard is a thing, so use that. It is one keyboard, so the verb has -s: that makes no noise."
+        },
+        {
+          "text": "that make",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "That верно, но клавиатура одна (a keyboard), и глаголу нужно -s: that makes.",
+          "en": "That is right, but there is only one keyboard, and the verb needs -s: that makes."
+        },
+        {
+          "text": "who makes",
+          "right": false,
+          "tag": "who-for-thing",
+          "ru": "С глаголом всё в порядке, а who — только о людях. Для клавиатуры нужно that или which.",
+          "en": "The verb is fine, but who is for people. For a keyboard, use that or which."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-relative-clauses",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "I only download apps ___ free, so I watch about fifty adverts a day!",
+      "full": "I only download apps that are free, so I watch about fifty adverts a day!",
+      "options": [
+        {
+          "text": "what are",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "What не присоединяют к слову apps: «приложения, что бесплатны» — это apps that are free.",
+          "en": "What doesn't follow the noun apps. For things, use that are or which are."
+        },
+        {
+          "text": "that",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "«Которые бесплатные» по-русски обходится без глагола, а в английском перед free нужен are: that are free.",
+          "en": "Russian has no verb here, but English needs are before free: that are free."
+        },
+        {
+          "text": "that are",
+          "right": true,
+          "tag": null,
+          "ru": "Apps — вещи, поэтому that. Их много, и перед прилагательным free стоит are: that are free.",
+          "en": "Apps are things, so use that. Before the adjective free you need the verb be: that are free."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "advert — реклама"
+    },
+    {
+      "theme": "b1-relative-clauses",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Did you get your lost phone back?",
+      "full": "Yes! The bus driver who found it called the number under \"Mum\"!",
+      "options": [
+        {
+          "text": "Yes! The bus driver what found it called the number under \"Mum\"!",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "После driver не ставят what. Кто нашёл телефон? Человек, поэтому the driver who found it.",
+          "en": "What can't stand after the noun driver. A driver is a person: the driver who found it."
+        },
+        {
+          "text": "Yes! The bus driver who found it called the number under \"Mum\"!",
+          "right": true,
+          "tag": null,
+          "ru": "Driver — человек, поэтому who: the bus driver who found it. Подошло бы и that.",
+          "en": "A driver is a person, so use who: the bus driver who found it. That would be fine too."
+        },
+        {
+          "text": "Yes! The bus driver which found it called the number under \"Mum\"!",
+          "right": false,
+          "tag": "which-for-person",
+          "ru": "Which подошло бы к автобусу, но телефон нашёл водитель. О человеке говорят who.",
+          "en": "Which would be right for a bus, but a driver is a person. Use who."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-relative-clauses",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": true,
+      "sentence": "Why is everybody laughing at the notes from our meeting?",
+      "full": "The app that wrote them turned what the boss said into a poem!",
+      "options": [
+        {
+          "text": "The app that wrote them turned that what the boss said into a poem!",
+          "right": false,
+          "tag": "that-what",
+          "ru": "«То, что сказал начальник» — просто what the boss said. That перед what лишнее.",
+          "en": "What the boss said already means «то, что». The word that before what is extra."
+        },
+        {
+          "text": "The app who wrote them turned what the boss said into a poem!",
+          "right": false,
+          "tag": "who-for-thing",
+          "ru": "Записи делает программа, а не человек, поэтому не who, а that: the app that wrote them.",
+          "en": "An app is a thing, not a person, so who is wrong: say the app that wrote them."
+        },
+        {
+          "text": "The app what wrote them turned what the boss said into a poem!",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "Второе what верно, а первое стоит после слова app. После существительного нужно that: the app that wrote them.",
+          "en": "The second what is right, but the first one follows the noun app. There you need that."
+        },
+        {
+          "text": "The app that wrote them turned what the boss said into a poem!",
+          "right": true,
+          "tag": null,
+          "ru": "App — вещь, поэтому после него стоит that. А «то, что сказал начальник» — одно слово what: перед ним нет существительного.",
+          "en": "An app is a thing, so that follows it. And «то, что» is just what, because no noun stands before it."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-relative-clauses",
+      "kind": "pick_sentence",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Как сказать: «Посмотри на фото, которое мой телефон выбрал лучшим за год. Это мой левый ботинок!»?",
+      "full": "Look at the photo which my phone chose as the best of the year. It's my left shoe!",
+      "options": [
+        {
+          "text": "Look at the photo which my phone chose as the best of the year. It's my left shoe!",
+          "right": true,
+          "tag": null,
+          "ru": "Photo — вещь, поэтому «которое» — which: the photo which my phone chose. Можно и that.",
+          "en": "A photo is a thing, so use which: the photo which my phone chose. That is fine too."
+        },
+        {
+          "text": "Look at the photo who my phone chose as the best of the year. It's my left shoe!",
+          "right": false,
+          "tag": "who-for-thing",
+          "ru": "Who присоединяет описание к человеку. Фото — вещь, поэтому which.",
+          "en": "Who is for people. A photo is a thing, so say the photo which my phone chose."
+        },
+        {
+          "text": "Look at the photo what my phone chose as the best of the year. It's my left shoe!",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "«Фото, что выбрал телефон» — не what. После photo нужно which или that.",
+          "en": "What can't join a description to the noun photo. Use which or that."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-relative-clauses",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "We need a smart doorbell ___ ring every time a cat walks past!",
+      "full": "We need a smart doorbell which doesn't ring every time a cat walks past!",
+      "options": [
+        {
+          "text": "who doesn't",
+          "right": false,
+          "tag": "who-for-thing",
+          "ru": "Звонок — вещь, а who говорят о людях. Нужно which doesn't.",
+          "en": "A doorbell is a thing, and who is for people. You need which doesn't."
+        },
+        {
+          "text": "which doesn't",
+          "right": true,
+          "tag": null,
+          "ru": "Doorbell — вещь, поэтому which. Звонок один, поэтому дальше doesn't: which doesn't ring.",
+          "en": "A doorbell is a thing, so use which. There is only one doorbell, so say doesn't: which doesn't ring."
+        },
+        {
+          "text": "which don't",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Which подходит, но звонок один: it doesn't ring, поэтому и which doesn't ring.",
+          "en": "Which is right, but it is one doorbell. We say it doesn't ring, so say which doesn't ring."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "doorbell — дверной звонок"
+    },
+    {
+      "theme": "b1-relative-clauses",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Our app has a user ___ on a ship near Antarctica. She sends us photos of whales!",
+      "full": "Our app has a user who is on a ship near Antarctica. She sends us photos of whales!",
+      "options": [
+        {
+          "text": "who",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "«Которая на корабле» — по-русски глагола нет, а в английском перед on a ship он нужен: who is.",
+          "en": "Before on a ship, English needs the verb is, and Russian leaves it out. Say who is."
+        },
+        {
+          "text": "what is",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "What не может описывать слово user. Пользователь — человек: who is on a ship.",
+          "en": "What can't describe the noun user. For a person, use who is."
+        },
+        {
+          "text": "which is",
+          "right": false,
+          "tag": "which-for-person",
+          "ru": "Is на месте, но which — о вещах. Пользователь — человек, поэтому who is.",
+          "en": "The verb is fine, but which is for things. A user is a person: who is."
+        },
+        {
+          "text": "who is",
+          "right": true,
+          "tag": null,
+          "ru": "User — человек, значит, who, а перед местом (on a ship) нужен глагол is.",
+          "en": "A user is a person, so say who. Before the place, on a ship, you need the verb is."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-relative-clauses",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": true,
+      "sentence": "The man ___ helped me with the ticket machine this morning was my interviewer!",
+      "full": "The man who helped me with the ticket machine this morning was my interviewer!",
+      "options": [
+        {
+          "text": "who",
+          "right": true,
+          "tag": null,
+          "ru": "Помог мужчина, человек, поэтому who: the man who helped me.",
+          "en": "A man is a person, so use who: the man who helped me."
+        },
+        {
+          "text": "which",
+          "right": false,
+          "tag": "which-for-person",
+          "ru": "Which подошло бы к автомату, но описываем мы мужчину. О человеке — who.",
+          "en": "Which would fit the machine, but here we describe the man. For a person, use who."
+        },
+        {
+          "text": "what",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "The man what — ошибка: после существительного what не ставят. Нужно who.",
+          "en": "Here a noun, the man, comes first, and what can't follow it. Use who."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-relative-clauses",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Their office has a lift ___ \"Good morning!\" to every visitor. I was nervous, so I answered it!",
+      "full": "Their office has a lift that says \"Good morning!\" to every visitor. I was nervous, so I answered it!",
+      "options": [
+        {
+          "text": "that say",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Лифт один (a lift), поэтому глаголу нужно -s: a lift that says.",
+          "en": "It is one lift, so the verb needs -s: a lift that says."
+        },
+        {
+          "text": "who says",
+          "right": false,
+          "tag": "who-for-thing",
+          "ru": "Лифт хоть и говорящий, а всё же вещь. Who — о людях, поэтому that says.",
+          "en": "This lift can talk, but it is still a thing. Who is for people, so use that says."
+        },
+        {
+          "text": "that says",
+          "right": true,
+          "tag": null,
+          "ru": "Lift — вещь, поэтому that. Лифт один, и глагол получает -s: that says.",
+          "en": "A lift is a thing, so use that. There is one lift, so the verb takes -s: that says."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-relative-clauses",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "This toy shop is looking for testers ___ under ten. My son has already written his CV!",
+      "full": "This toy shop is looking for testers who are under ten. My son has already written his CV!",
+      "options": [
+        {
+          "text": "which are",
+          "right": false,
+          "tag": "which-for-person",
+          "ru": "Testers здесь — дети, то есть люди. Which говорит о вещах, нужно who are.",
+          "en": "These testers are children, so they are people. Which is for things: use who are."
+        },
+        {
+          "text": "who are",
+          "right": true,
+          "tag": null,
+          "ru": "Testers — люди, поэтому who. Перед возрастом (under ten) нужен глагол be: who are under ten.",
+          "en": "Testers are people, so use who. Before an age you need the verb be: who are under ten."
+        },
+        {
+          "text": "what are",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "«Что» и «которые» — разные слова: what не ставят после testers. О людях — who are.",
+          "en": "What can't come after the noun testers. For people, say who are."
+        },
+        {
+          "text": "who",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "«Которым нет десяти» — в английском это возраст с глаголом be: who are under ten. Здесь are пропущено.",
+          "en": "The verb are is missing. We say they are under ten, so we say testers who are under ten."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-relative-clauses",
+      "kind": "pick_sentence",
+      "interest": "interviews",
+      "contrast": true,
+      "sentence": "Как сказать: «Менеджер, который проводил со мной собеседование, правда слушал то, что я говорю»?",
+      "full": "The manager who interviewed me really listened to what I said.",
+      "options": [
+        {
+          "text": "The manager which interviewed me really listened to what I said.",
+          "right": false,
+          "tag": "which-for-person",
+          "ru": "What здесь верно, а which нет: менеджер — человек. The manager who interviewed me.",
+          "en": "What is right here, but which is not. A manager is a person: the manager who interviewed me."
+        },
+        {
+          "text": "The manager who interviewed me really listened to that what I said.",
+          "right": false,
+          "tag": "that-what",
+          "ru": "«То, что» целиком помещается в одно what. Listened to what I said, без that.",
+          "en": "Don't translate «то, что» with two words. The word what is enough: listened to what I said."
+        },
+        {
+          "text": "The manager who interviewed me really listened to what I said.",
+          "right": true,
+          "tag": null,
+          "ru": "Менеджер — человек, поэтому who. А «то, что я говорю» — what I said: существительного перед what нет.",
+          "en": "A manager is a person, so use who. And «то, что» is what: there is no noun before it."
+        },
+        {
+          "text": "The manager what interviewed me really listened to what I said.",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "После listened to слово what на месте, а после manager нет: там описание человека, нужно who.",
+          "en": "After listened to, what is right. After the noun manager it is wrong: use who for a person."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-relative-clauses",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "What was the hardest question at your interview?",
+      "full": "The one that they asked first: \"How are you?\" I wasn't ready for that!",
+      "options": [
+        {
+          "text": "The one who they asked first: \"How are you?\" I wasn't ready for that!",
+          "right": false,
+          "tag": "who-for-thing",
+          "ru": "The one — это вопрос, а не человек. Поэтому не who, а that или which.",
+          "en": "The one means the question here, not a person. So use that or which, not who."
+        },
+        {
+          "text": "The one that they asked first: \"How are you?\" I wasn't ready for that!",
+          "right": true,
+          "tag": null,
+          "ru": "The one заменяет слово question, а вопрос — вещь: the one that they asked first.",
+          "en": "The one stands for the question, and a question is a thing: the one that they asked first."
+        },
+        {
+          "text": "The one what they asked first: \"How are you?\" I wasn't ready for that!",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "Слово one здесь вместо question, и после него what не ставят. Нужно that: the one that they asked.",
+          "en": "One stands for a noun, question, so what can't follow it. Say the one that they asked."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-relative-clauses",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "How did you hear about this job?",
+      "full": "From the man who cuts my hair. He knows everything first!",
+      "options": [
+        {
+          "text": "From the man who cuts my hair. He knows everything first!",
+          "right": true,
+          "tag": null,
+          "ru": "Волосы стрижёт мужчина, то есть человек, поэтому who: the man who cuts my hair.",
+          "en": "A man is a person, so who joins the description to him: the man who cuts my hair."
+        },
+        {
+          "text": "From the man what cuts my hair. He knows everything first!",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "What тут — перевод слова «что», но после the man оно не подходит. О человеке — who.",
+          "en": "What doesn't work after the man. To describe a person, use who."
+        },
+        {
+          "text": "From the man which cuts my hair. He knows everything first!",
+          "right": false,
+          "tag": "which-for-person",
+          "ru": "The man which превращает парикмахера в вещь. О людях говорят who.",
+          "en": "Which makes him sound like a thing. For people, use who."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-relative-clauses",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "I'd like a job ___ a little different every day, so your travel magazine is perfect for me!",
+      "full": "I'd like a job which is a little different every day, so your travel magazine is perfect for me!",
+      "options": [
+        {
+          "text": "what is",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "После слова job нельзя поставить what. «Работа, которая» — a job which is.",
+          "en": "You can't put what after the noun job. For a thing, say which is."
+        },
+        {
+          "text": "which",
+          "right": false,
+          "tag": "be-omitted",
+          "ru": "«Работа, которая каждый день немного другая»: по-русски глагола нет, а в английском перед different нужно is: which is.",
+          "en": "The verb is missing: a job is different, so say a job which is different."
+        },
+        {
+          "text": "which is",
+          "right": true,
+          "tag": null,
+          "ru": "Job — не человек, поэтому which, а перед different стоит глагол is: which is a little different.",
+          "en": "A job is a thing, so use which. The adjective different needs is before it: which is a little different."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-relative-clauses",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Excuse me, are you the candidate ___ sent us a CV on a chocolate cake? We loved it!",
+      "full": "Excuse me, are you the candidate that sent us a CV on a chocolate cake? We loved it!",
+      "options": [
+        {
+          "text": "which",
+          "right": false,
+          "tag": "which-for-person",
+          "ru": "Which — о вещах, например о торте. Кандидат — человек, для него нужно that или who.",
+          "en": "Which is right for a cake, but a candidate is a person. Use that or who."
+        },
+        {
+          "text": "that",
+          "right": true,
+          "tag": null,
+          "ru": "That говорят и о вещах, и о людях: the candidate that sent us a CV. То же самое, что who.",
+          "en": "That is for things and for people: the candidate that sent us a CV. Who is fine too."
+        },
+        {
+          "text": "what",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "«Что» после слова candidate — это не what. Нужно that или who.",
+          "en": "The word what doesn't work after the noun candidate. Say that or who."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-where-whose",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "The mountain village ___ last summer had no internet, so we played cards every evening.",
+      "full": "The mountain village where we stayed last summer had no internet, so we played cards every evening.",
+      "options": [
+        {
+          "text": "where we stayed in",
+          "right": false,
+          "tag": "where-plus-preposition",
+          "ru": "Where уже значит «в которой», второе «в» не нужно: where we stayed.",
+          "en": "Where already means in which, so in is extra. Say where we stayed."
+        },
+        {
+          "text": "where we stayed",
+          "right": true,
+          "tag": null,
+          "ru": "Мы жили в этой деревне: «в которой» — where, и после stayed ничего не нужно.",
+          "en": "We stayed in this village. Where means in which, so nothing follows stayed."
+        },
+        {
+          "text": "which we stayed",
+          "right": false,
+          "tag": "which-for-where",
+          "ru": "Which не заменяет «в которой»: останавливаются in a village, а in пропало. Нужно where we stayed.",
+          "en": "You stay in a village, and which has lost the in. Where has it inside: where we stayed."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-where-whose",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "The little computer museum ___ our neighbour owns has my first phone behind glass. I feel so old!",
+      "full": "The little computer museum which our neighbour owns has my first phone behind glass. I feel so old!",
+      "options": [
+        {
+          "text": "which",
+          "right": true,
+          "tag": null,
+          "ru": "Чем владеет сосед? Музеем: owns the museum. Это дополнение глагола owns, предлог не нужен, поэтому which.",
+          "en": "Our neighbour owns the museum: it is the object of owns, with no preposition. So use which."
+        },
+        {
+          "text": "where",
+          "right": false,
+          "tag": "where-for-which",
+          "ru": "Музей — место, но where значит «в котором», а здесь owns the museum, без in. Поэтому which.",
+          "en": "Where means in which, but our neighbour owns the museum, with no in. So say which our neighbour owns."
+        },
+        {
+          "text": "what",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "What не ставят после museum. «Музей, которым владеет сосед» — the museum which our neighbour owns.",
+          "en": "What can't follow the noun museum. Say the museum which our neighbour owns."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-where-whose",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "I bought this phone case in an online shop ___ owner puts a little drawing in every box. Look, mine's an owl!",
+      "full": "I bought this phone case in an online shop whose owner puts a little drawing in every box. Look, mine's an owl!",
+      "options": [
+        {
+          "text": "which",
+          "right": false,
+          "tag": "who-for-whose-relative",
+          "ru": "Хозяин — чей? Этого магазина. Which значит просто «который», а «чей» — это whose.",
+          "en": "The shop has an owner. Which doesn't show that; whose does: whose owner."
+        },
+        {
+          "text": "whose the",
+          "right": false,
+          "tag": "whose-plus-article",
+          "ru": "После whose артикль не ставят, как и после my или its: whose owner.",
+          "en": "After whose there is no the, just like after my or its. Say whose owner."
+        },
+        {
+          "text": "whose",
+          "right": true,
+          "tag": null,
+          "ru": "«Магазин, хозяин которого» — whose owner. Whose говорят и о вещах, не только о людях.",
+          "en": "It is the shop's owner, and whose shows this: whose owner. Whose is fine for things too."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "phone case — чехол для телефона"
+    },
+    {
+      "theme": "b1-where-whose",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "There are two Dimas on this project! Which of them knows about the bug?",
+      "full": "The one whose code is full of jokes. He found it yesterday!",
+      "options": [
+        {
+          "text": "The one who code is full of jokes. He found it yesterday!",
+          "right": false,
+          "tag": "who-for-whose-relative",
+          "ru": "Who значит «который», а код — его: «у которого код». Перед code нужно whose.",
+          "en": "The code belongs to Dima, so you need whose before it: whose code. Who doesn't show this."
+        },
+        {
+          "text": "The one whose code is full of jokes. He found it yesterday!",
+          "right": true,
+          "tag": null,
+          "ru": "«Тот, у которого код полон шуток» — the one whose code: whose стоит прямо перед существительным.",
+          "en": "This Dima has funny code. Whose shows that it is his, and the noun follows it: whose code."
+        },
+        {
+          "text": "The one whose the code is full of jokes. He found it yesterday!",
+          "right": false,
+          "tag": "whose-plus-article",
+          "ru": "Whose уже отвечает на вопрос «чей», и the между whose и code лишнее.",
+          "en": "Whose already does the work of the, so there is no article before code: whose code."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-where-whose",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Wow, your internet is so good today! Are you at home?",
+      "full": "No, I'm at the studio where Yura's band practises. They start in ten minutes!",
+      "options": [
+        {
+          "text": "No, I'm at the studio where Yura's band practises in. They start in ten minutes!",
+          "right": false,
+          "tag": "where-plus-preposition",
+          "ru": "In в конце повторяет то, что уже сказало where. Хватит where Yura's band practises.",
+          "en": "The in at the end repeats the meaning of where. The studio where Yura's band practises is enough."
+        },
+        {
+          "text": "No, I'm at the studio which Yura's band practises. They start in ten minutes!",
+          "right": false,
+          "tag": "which-for-where",
+          "ru": "Репетируют не студию, а в студии. Which теряет это «в», поэтому нужно where.",
+          "en": "The band practises in the studio, and there is no in here. So which is wrong: use where."
+        },
+        {
+          "text": "No, I'm at the studio where Yura's band practises. They start in ten minutes!",
+          "right": true,
+          "tag": null,
+          "ru": "Группа репетирует в студии, «в которой» — where: the studio where Yura's band practises.",
+          "en": "The band practises in the studio, and where means in which: the studio where Yura's band practises."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-where-whose",
+      "kind": "pick_sentence",
+      "interest": "tech",
+      "contrast": true,
+      "sentence": "Как сказать: «Вот гараж, в котором мы написали нашу первую программу»?",
+      "full": "This is the garage where we wrote our first program.",
+      "options": [
+        {
+          "text": "This is the garage where we wrote our first program.",
+          "right": true,
+          "tag": null,
+          "ru": "Программу писали в гараже, и «в котором» — одно слово where.",
+          "en": "We wrote the program in this garage, and where means in which."
+        },
+        {
+          "text": "This is the garage which we wrote our first program.",
+          "right": false,
+          "tag": "which-for-where",
+          "ru": "Писали программу, а не гараж. Гараж — место, и без in к нему подходит where, а не which.",
+          "en": "We wrote a program, not a garage. The garage is the place, so without in you need where."
+        },
+        {
+          "text": "This is the garage where we wrote our first program in.",
+          "right": false,
+          "tag": "where-plus-preposition",
+          "ru": "Предлог из «в котором» уже спрятан в where, поэтому in в конце лишнее.",
+          "en": "You don't need in at the end: where already means in which."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-where-whose",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Have you found a place for our big presentation?",
+      "full": "Yes, the old cinema that our client has just bought. The screen is huge!",
+      "options": [
+        {
+          "text": "Yes, the old cinema where our client has just bought. The screen is huge!",
+          "right": false,
+          "tag": "where-for-which",
+          "ru": "Купил что? Кинотеатр. Он дополнение глагола bought, поэтому that, а не where.",
+          "en": "The client bought the cinema: it is the object of the verb. Where doesn't fit, so use that."
+        },
+        {
+          "text": "Yes, the old cinema that our client has just bought. The screen is huge!",
+          "right": true,
+          "tag": null,
+          "ru": "Bought the cinema — предлога нет, кинотеатр здесь дополнение: the cinema that our client has just bought.",
+          "en": "The client bought the cinema, with no preposition. It is the object, so use that (or which)."
+        },
+        {
+          "text": "Yes, the old cinema what our client has just bought. The screen is huge!",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "«Кинотеатр, что купил клиент» не переводят через what. После cinema нужно that.",
+          "en": "After the noun cinema, use that or which, not what."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-where-whose",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": true,
+      "sentence": "I share a desk with a developer ___ headphones are always on. We only talk in the chat!",
+      "full": "I share a desk with a developer whose headphones are always on. We only talk in the chat!",
+      "options": [
+        {
+          "text": "whose",
+          "right": true,
+          "tag": null,
+          "ru": "Наушники принадлежат разработчику: «чьи наушники» — whose headphones.",
+          "en": "The headphones are the developer's, and whose shows this: a developer whose headphones are always on."
+        },
+        {
+          "text": "who",
+          "right": false,
+          "tag": "who-for-whose-relative",
+          "ru": "Who headphones не соединяются: who — «который», а нужно «чьи». Перед существительным — whose.",
+          "en": "Who can't show that the headphones are the developer's. Before the noun, you need whose."
+        },
+        {
+          "text": "whose the",
+          "right": false,
+          "tag": "whose-plus-article",
+          "ru": "The после whose не нужно, хотя наушники и определённые: whose headphones.",
+          "en": "We know which headphones these are, but whose never takes the after it: whose headphones."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-where-whose",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "My new office is on the street ___. I get there in one minute, and I'm still late!",
+      "full": "My new office is on the street where I live. I get there in one minute, and I'm still late!",
+      "options": [
+        {
+          "text": "which I live",
+          "right": false,
+          "tag": "which-for-where",
+          "ru": "Живут на улице, а в which I live предлога нет. Нужно where I live.",
+          "en": "You live on a street, but which I live has no preposition. Say where I live."
+        },
+        {
+          "text": "where I live",
+          "right": true,
+          "tag": null,
+          "ru": "«На которой я живу» — where I live. Where уже несёт предлог в себе.",
+          "en": "Where means on which here: I live on this street, so say the street where I live."
+        },
+        {
+          "text": "where I live in",
+          "right": false,
+          "tag": "where-plus-preposition",
+          "ru": "После where I live предлог не нужен: where и так значит «на которой».",
+          "en": "No preposition is needed after live: where already does its job. Say where I live."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-where-whose",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": true,
+      "sentence": "At two I'm interviewing a man ___ surname is the same as mine. We've never met before, I promise!",
+      "full": "At two I'm interviewing a man whose surname is the same as mine. We've never met before, I promise!",
+      "options": [
+        {
+          "text": "whose the",
+          "right": false,
+          "tag": "whose-plus-article",
+          "ru": "Whose уже говорит, чья это фамилия. The после него не ставят: whose surname.",
+          "en": "Don't put the after whose. The noun comes straight after it: whose surname."
+        },
+        {
+          "text": "who",
+          "right": false,
+          "tag": "who-for-whose-relative",
+          "ru": "«Мужчина, у которого такая же фамилия» — не who surname. Чья фамилия? Поэтому whose surname.",
+          "en": "It is the man's surname. Before surname, you need whose, not who."
+        },
+        {
+          "text": "whose",
+          "right": true,
+          "tag": null,
+          "ru": "«Мужчина, чья фамилия…» — whose surname: whose стоит сразу перед существительным.",
+          "en": "It is his surname, so use whose, straight before the noun: whose surname."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-where-whose",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "The first playground ___ I designed has an old fire engine in the middle. Here are some photos.",
+      "full": "The first playground which I designed has an old fire engine in the middle. Here are some photos.",
+      "options": [
+        {
+          "text": "where",
+          "right": false,
+          "tag": "where-for-which",
+          "ru": "После playground не всегда идёт where. Здесь площадку спроектировали: designed a playground, без in, поэтому which.",
+          "en": "A playground doesn't always take where. I designed the playground, with no in, so use which."
+        },
+        {
+          "text": "which",
+          "right": true,
+          "tag": null,
+          "ru": "Спроектировали что? Детскую площадку. Она дополнение глагола designed, поэтому which.",
+          "en": "I designed the playground. It is the object of designed, so use which."
+        },
+        {
+          "text": "what",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "The playground what — ошибка: после существительного нужно which или that.",
+          "en": "Playground is a noun, and what can't follow it. You need which or that."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-where-whose",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "What did you do last summer?",
+      "full": "I worked at a camp where children learn to code.",
+      "options": [
+        {
+          "text": "I worked at a camp where children learn to code.",
+          "right": true,
+          "tag": null,
+          "ru": "Дети учатся в лагере, «в котором» — where: a camp where children learn to code.",
+          "en": "Children learn at the camp, so it is the place: a camp where children learn to code."
+        },
+        {
+          "text": "I worked at a camp where children learn to code in.",
+          "right": false,
+          "tag": "where-plus-preposition",
+          "ru": "Where уже отвечает за «в котором», и in в самом конце — это второе «в».",
+          "en": "In at the end says the same thing as where a second time. Leave it out."
+        },
+        {
+          "text": "I worked at a camp which children learn to code.",
+          "right": false,
+          "tag": "which-for-where",
+          "ru": "Which здесь значило бы, что учат лагерь. А учатся в лагере, поэтому where.",
+          "en": "The camp is not what they learn, it is the place. With no in, use where."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "to code — писать программы"
+    },
+    {
+      "theme": "b1-where-whose",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Did you like any of the candidates?",
+      "full": "Yes, the woman whose questions were better than ours!",
+      "options": [
+        {
+          "text": "Yes, the woman who questions were better than ours!",
+          "right": false,
+          "tag": "who-for-whose-relative",
+          "ru": "Вопросы были её, а who этого не показывает. «Чьи вопросы» — whose questions.",
+          "en": "They were her questions, and who can't show this. Use whose before the noun questions."
+        },
+        {
+          "text": "Yes, the woman whose the questions were better than ours!",
+          "right": false,
+          "tag": "whose-plus-article",
+          "ru": "Между whose и questions ничего не ставят, the тут лишнее.",
+          "en": "Nothing stands between whose and questions, so take out the."
+        },
+        {
+          "text": "Yes, the woman whose questions were better than ours!",
+          "right": true,
+          "tag": null,
+          "ru": "«Женщина, у которой вопросы были лучше наших» — the woman whose questions were better.",
+          "en": "The questions were hers. Whose shows this and goes before the noun: whose questions."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-where-whose",
+      "kind": "pick_sentence",
+      "interest": "interviews",
+      "contrast": true,
+      "sentence": "Как сказать: «В комнате, в которой мы проводим собеседования, нет часов, поэтому никто не спешит»?",
+      "full": "The room where we do interviews has no clock, so nobody hurries.",
+      "options": [
+        {
+          "text": "The room which we do interviews has no clock, so nobody hurries.",
+          "right": false,
+          "tag": "which-for-where",
+          "ru": "Собеседования проходят in the room. У which нет этого in, поэтому нужно where.",
+          "en": "We do interviews in the room, and which has no in. Use where."
+        },
+        {
+          "text": "The room where we do interviews has no clock, so nobody hurries.",
+          "right": true,
+          "tag": null,
+          "ru": "Собеседования мы проводим в этой комнате, и «в которой» — where: the room where we do interviews.",
+          "en": "We do interviews in this room, so it is a place: the room where we do interviews."
+        },
+        {
+          "text": "The room where we do interviews in has no clock, so nobody hurries.",
+          "right": false,
+          "tag": "where-plus-preposition",
+          "ru": "In после interviews лишнее: where we do interviews уже значит «в которой».",
+          "en": "The in after interviews is extra, because where already means in which."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-where-whose",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Good luck at the interview! I'll wait for you in the café ___ we discovered last week, and we'll have pancakes.",
+      "full": "Good luck at the interview! I'll wait for you in the café that we discovered last week, and we'll have pancakes.",
+      "options": [
+        {
+          "text": "what",
+          "right": false,
+          "tag": "what-for-which",
+          "ru": "«Кафе, что мы нашли» — не what: после café нужно that или which.",
+          "en": "Café is a noun, so what can't come after it. Use that or which."
+        },
+        {
+          "text": "where",
+          "right": false,
+          "tag": "where-for-which",
+          "ru": "Нашли что? Само кафе. Это дополнение глагола discovered, поэтому that, хотя кафе и место.",
+          "en": "We discovered the café: it is the object of discovered. A café is a place, but here you need that."
+        },
+        {
+          "text": "that",
+          "right": true,
+          "tag": null,
+          "ru": "Discovered the café — без предлога, кафе здесь дополнение. Поэтому the café that we discovered, можно и which.",
+          "en": "We discovered the café, with no preposition, so say the café that we discovered. Which is fine too."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-where-whose",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "I've got an offer from a small newspaper ___ readers still send paper letters. I'm going to answer them all!",
+      "full": "I've got an offer from a small newspaper whose readers still send paper letters. I'm going to answer them all!",
+      "options": [
+        {
+          "text": "whose",
+          "right": true,
+          "tag": null,
+          "ru": "Читатели этой газеты: «чьи читатели» — whose readers. О газете тоже можно сказать whose.",
+          "en": "The newspaper has readers, and whose shows this. It works for people and for things."
+        },
+        {
+          "text": "whose the",
+          "right": false,
+          "tag": "whose-plus-article",
+          "ru": "Артикль после whose не нужен, даже если речь обо всех читателях газеты: whose readers.",
+          "en": "Even for all the readers of the newspaper, there is no the after whose: whose readers."
+        },
+        {
+          "text": "which",
+          "right": false,
+          "tag": "who-for-whose-relative",
+          "ru": "Which readers — это вопрос «какие читатели?». А «читатели которой» — whose readers.",
+          "en": "Which readers asks a question. To say that the newspaper has these readers, use whose readers."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    }
+  ],
+  "placement": []
+}
