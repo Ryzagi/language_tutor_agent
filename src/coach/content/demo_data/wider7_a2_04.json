@@ -1,0 +1,1589 @@
+{
+  "exercises": [
+    {
+      "theme": "a2-stative-verbs",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": true,
+      "sentence": "Dima, your microphone is off!",
+      "full": "I know! I'm eating a very loud apple!",
+      "options": [
+        {
+          "text": "I'm knowing! I'm eating a very loud apple!",
+          "right": false,
+          "tag": "stative-ing",
+          "ru": "Eating — действие, и -ing там на месте. А know — состояние, поэтому просто I know.",
+          "en": "Eating is an action, so -ing is right there. But know is a state: I know."
+        },
+        {
+          "text": "I know! I'm eating a very loud apple!",
+          "right": true,
+          "tag": null,
+          "ru": "Know — глагол состояния. Даже о том, что происходит сейчас, говорят I know, без -ing.",
+          "en": "Know is a verb of state. Even about this moment we say I know, without -ing."
+        },
+        {
+          "text": "I'm know! I'm eating a very loud apple!",
+          "right": false,
+          "tag": "be-before-verb",
+          "ru": "Перед know не нужно am: просто I know. Am здесь нужно только для eating.",
+          "en": "Do not put am before know: I know. Here only eating needs am."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-stative-verbs",
+      "kind": "pick_sentence",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Как спросить: «Что означает это грустное лицо на принтере? Мне нужна всего одна страница!»?",
+      "full": "What does this sad face on the printer mean? I only need one page!",
+      "options": [
+        {
+          "text": "What is this sad face on the printer mean? I only need one page!",
+          "right": false,
+          "tag": "be-before-verb",
+          "ru": "Mean — обычный глагол, и в этом вопросе ему нужно does, а не is.",
+          "en": "Mean is an ordinary verb. This question needs does, not is."
+        },
+        {
+          "text": "What is this sad face on the printer meaning? I only need one page!",
+          "right": false,
+          "tag": "stative-ing",
+          "ru": "О значении знака спрашивают без -ing: What does this sad face mean?",
+          "en": "When you ask about a sign, use mean without -ing: What does this sad face mean?"
+        },
+        {
+          "text": "What does this sad face on the printer mean? I only need one page!",
+          "right": true,
+          "tag": null,
+          "ru": "Mean здесь — глагол состояния, поэтому в вопросе does + mean без -ing.",
+          "en": "Mean is a verb of state here, so the question has does + mean, without -ing."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-stative-verbs",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Oops! I'm cleaning my desk, and all these chargers ___ to my colleagues!",
+      "full": "Oops! I'm cleaning my desk, and all these chargers belong to my colleagues!",
+      "options": [
+        {
+          "text": "belong",
+          "right": true,
+          "tag": null,
+          "ru": "Belong — «принадлежать», это состояние. Зарядок много, поэтому -s тоже не нужно.",
+          "en": "Belong is a state, so do not use -ing. There are many chargers, so do not use -s."
+        },
+        {
+          "text": "are belonging",
+          "right": false,
+          "tag": "stative-ing",
+          "ru": "Принадлежать кому-то — состояние, а не процесс, поэтому без -ing: belong.",
+          "en": "Belong is a state, not an action, so do not use -ing: belong."
+        },
+        {
+          "text": "are belong",
+          "right": false,
+          "tag": "be-before-verb",
+          "ru": "Are перед глаголом belong лишнее: these chargers belong.",
+          "en": "Do not put are before the verb belong: these chargers belong."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "charger — зарядка для телефона"
+    },
+    {
+      "theme": "a2-stative-verbs",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "The map app in my car ___ this supermarket! It's taking me there for the third time today.",
+      "full": "The map app in my car loves this supermarket! It's taking me there for the third time today.",
+      "options": [
+        {
+          "text": "love",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "The map app можно заменить на it, а после it глаголу нужно -s: loves.",
+          "en": "The app is one thing, it. After it the verb needs -s: loves."
+        },
+        {
+          "text": "loves",
+          "right": true,
+          "tag": null,
+          "ru": "Love — чувство, а не действие, поэтому нужна простая форма. Приложение одно, отсюда -s.",
+          "en": "Love is a feeling, not an action, so use the simple form. It is one app, so add -s."
+        },
+        {
+          "text": "is love",
+          "right": false,
+          "tag": "be-before-verb",
+          "ru": "Love здесь глагол, и is перед ним не нужно: the map app loves.",
+          "en": "Love is a verb here. Do not put is before it: the map app loves."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "map app — приложение с картой"
+    },
+    {
+      "theme": "a2-stative-verbs",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Our new chatbot ___ very tired. It's answering every question with \"Maybe tomorrow\"!",
+      "full": "Our new chatbot seems very tired. It's answering every question with \"Maybe tomorrow\"!",
+      "options": [
+        {
+          "text": "is seem",
+          "right": false,
+          "tag": "be-before-verb",
+          "ru": "Seem — «казаться», это обычный глагол. Is перед ним не ставят: seems.",
+          "en": "Seem is an ordinary verb. Do not put is before it: seems."
+        },
+        {
+          "text": "seem",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Чат-бот один, о нём говорят it, поэтому глаголу нужно -s: seems.",
+          "en": "There is one chatbot, so the verb needs -s: seems."
+        },
+        {
+          "text": "seems",
+          "right": true,
+          "tag": null,
+          "ru": "Seem — глагол состояния, он стоит в простой форме. Чат-бот один, поэтому -s: seems.",
+          "en": "Seem is a verb of state, so use the simple form. There is one chatbot, so add -s: seems."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "chatbot — чат-бот, программа для переписки"
+    },
+    {
+      "theme": "a2-stative-verbs",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Why are you drawing our new app on paper?",
+      "full": "The client doesn't understand my emails!",
+      "options": [
+        {
+          "text": "The client doesn't understand my emails!",
+          "right": true,
+          "tag": null,
+          "ru": "Understand — состояние, поэтому простая форма. Клиент один, поэтому doesn't understand.",
+          "en": "Understand is a state, so use the simple form. It is one client, so doesn't understand."
+        },
+        {
+          "text": "The client isn't understand my emails!",
+          "right": false,
+          "tag": "be-before-verb",
+          "ru": "Understand — обычный глагол, и для отрицания здесь нужно doesn't, а не isn't.",
+          "en": "Understand is an ordinary verb. Its negative here needs doesn't, not isn't."
+        },
+        {
+          "text": "The client don't understand my emails!",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Клиент один, как he или she, поэтому не don't, а doesn't.",
+          "en": "The client is one person, he or she, so you need doesn't, not don't."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "client — клиент, заказчик"
+    },
+    {
+      "theme": "a2-stative-verbs",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "My phone ___ all my friends' birthdays, and they think I'm so kind!",
+      "full": "My phone remembers all my friends' birthdays, and they think I'm so kind!",
+      "options": [
+        {
+          "text": "remember",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "My phone можно заменить на it, поэтому нужно -s: remembers.",
+          "en": "It is one phone, so the verb needs -s: remembers."
+        },
+        {
+          "text": "is remember",
+          "right": false,
+          "tag": "be-before-verb",
+          "ru": "Is перед глаголом remember не нужно: my phone remembers.",
+          "en": "Do not put is before the verb remember: my phone remembers."
+        },
+        {
+          "text": "remembers",
+          "right": true,
+          "tag": null,
+          "ru": "«Помнить» — состояние, и глагол стоит в простой форме. Телефон один, поэтому -s: remembers.",
+          "en": "Remember is a state here, so use the simple form. It is one phone, so add -s: remembers."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-stative-verbs",
+      "kind": "pick_sentence",
+      "interest": "tech",
+      "contrast": true,
+      "sentence": "Как сказать: «Дедушка не верит, что я работаю. А я тестирую новую игру!»?",
+      "full": "Grandad doesn't believe that I'm working. I'm testing a new game!",
+      "options": [
+        {
+          "text": "Grandad isn't believing that I'm working. I'm testing a new game!",
+          "right": false,
+          "tag": "stative-ing",
+          "ru": "Working и testing — действия, они идут сейчас. А верить — состояние: doesn't believe.",
+          "en": "Working and testing are actions now. But believe is a state: doesn't believe."
+        },
+        {
+          "text": "Grandad doesn't believe that I'm working. I'm testing a new game!",
+          "right": true,
+          "tag": null,
+          "ru": "Believe — глагол состояния, поэтому о «сейчас» говорят doesn't believe, без -ing.",
+          "en": "Believe is a verb of state. So about now we say doesn't believe, without -ing."
+        },
+        {
+          "text": "Grandad isn't believe that I'm working. I'm testing a new game!",
+          "right": false,
+          "tag": "be-before-verb",
+          "ru": "Believe — обычный глагол, и для отрицания здесь нужно doesn't, а не isn't: Grandad doesn't believe.",
+          "en": "Believe is an ordinary verb. Its negative here needs doesn't, not isn't: Grandad doesn't believe."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-stative-verbs",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": true,
+      "sentence": "I'm looking for a job, and my cat is sleeping on my CV! He ___ that his fish isn't free.",
+      "full": "I'm looking for a job, and my cat is sleeping on my CV! He doesn't know that his fish isn't free.",
+      "options": [
+        {
+          "text": "doesn't know",
+          "right": true,
+          "tag": null,
+          "ru": "Is sleeping — действие сейчас, а know — состояние. Поэтому he doesn't know, без -ing.",
+          "en": "Sleeping is an action now, but know is a state. So he doesn't know, without -ing."
+        },
+        {
+          "text": "isn't know",
+          "right": false,
+          "tag": "be-before-verb",
+          "ru": "Know — обычный глагол. После he для отрицания нужно doesn't: he doesn't know.",
+          "en": "Know is an ordinary verb. After he its negative needs doesn't: he doesn't know."
+        },
+        {
+          "text": "isn't knowing",
+          "right": false,
+          "tag": "stative-ing",
+          "ru": "Кот спит сейчас, и там -ing верно. Но знать — это не процесс: he doesn't know.",
+          "en": "The cat is sleeping now, and -ing is right there. But know is not an action: he doesn't know."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "CV — резюме"
+    },
+    {
+      "theme": "a2-stative-verbs",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": true,
+      "sentence": "Why is there a horse next to our office?",
+      "full": "It belongs to the next candidate. He doesn't have a car!",
+      "options": [
+        {
+          "text": "It's belong to the next candidate. He doesn't have a car!",
+          "right": false,
+          "tag": "be-before-verb",
+          "ru": "It's — это it is, а перед глаголом belong is не нужно: It belongs.",
+          "en": "It's means it is, and you do not need is before the verb belong: It belongs."
+        },
+        {
+          "text": "It's belonging to the next candidate. He doesn't have a car!",
+          "right": false,
+          "tag": "stative-ing",
+          "ru": "Belong — состояние: лошадь чья-то и сейчас, и завтра. Поэтому без -ing: It belongs.",
+          "en": "Belong is a state, not an action. Do not use -ing: It belongs."
+        },
+        {
+          "text": "It belongs to the next candidate. He doesn't have a car!",
+          "right": true,
+          "tag": null,
+          "ru": "Belong — глагол состояния, он стоит в простой форме, а после it нужно -s: It belongs.",
+          "en": "Belong is a verb of state, so use the simple form. After it, add -s: It belongs."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "candidate — кандидат на работу"
+    },
+    {
+      "theme": "a2-stative-verbs",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "So, do you want the job, Sofia? Our director ___ the answer is yes. He's jumping next to my phone!",
+      "full": "So, do you want the job, Sofia? Our director hopes the answer is yes. He's jumping next to my phone!",
+      "options": [
+        {
+          "text": "is hope",
+          "right": false,
+          "tag": "be-before-verb",
+          "ru": "Hope — глагол, is перед ним лишнее: our director hopes.",
+          "en": "Hope is a verb here, so you do not need is before it: our director hopes."
+        },
+        {
+          "text": "hopes",
+          "right": true,
+          "tag": null,
+          "ru": "Директор надеется: это чувство, простая форма подходит. Он один, поэтому -s: hopes.",
+          "en": "Hope is a feeling, and the simple form is right for it. There is one director, so add -s: hopes."
+        },
+        {
+          "text": "hope",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Директор один, как he или she, поэтому глаголу нужно -s: hopes.",
+          "en": "After one person the verb needs -s: our director hopes."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-stative-verbs",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Look at Timur in the interview room! The interviewer ___ he's calm, but his legs are dancing under the table.",
+      "full": "Look at Timur in the interview room! The interviewer thinks he's calm, but his legs are dancing under the table.",
+      "options": [
+        {
+          "text": "think",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Интервьюер один, а после he или she глаголу нужно -s: thinks.",
+          "en": "The interviewer is one person. After he or she the verb needs -s: thinks."
+        },
+        {
+          "text": "is think",
+          "right": false,
+          "tag": "be-before-verb",
+          "ru": "Нельзя поставить is перед think без -ing. Здесь нужна простая форма: thinks.",
+          "en": "Is and think do not go together like this. Use the simple form here: thinks."
+        },
+        {
+          "text": "thinks",
+          "right": true,
+          "tag": null,
+          "ru": "Think здесь — «считать», это мнение, а не действие. Поэтому простая форма: thinks.",
+          "en": "Think is an opinion here, not an action. So use the simple form: thinks."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "calm — спокойный"
+    },
+    {
+      "theme": "a2-stative-verbs",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Your online interview is starting! Why are you moving the sofa?",
+      "full": "My brother is sleeping on it, and he doesn't want to get up!",
+      "options": [
+        {
+          "text": "My brother is sleeping on it, and he doesn't want to get up!",
+          "right": true,
+          "tag": null,
+          "ru": "Want — глагол состояния. Даже о «сейчас» говорят he doesn't want, в простой форме.",
+          "en": "Want is a verb of state. Even about now, use the simple form: he doesn't want."
+        },
+        {
+          "text": "My brother is sleeping on it, and he isn't want to get up!",
+          "right": false,
+          "tag": "be-before-verb",
+          "ru": "Isn't подходит к sleeping, а к want без -ing — нет. Здесь нужно doesn't want.",
+          "en": "Before want you need doesn't, not isn't: he doesn't want."
+        },
+        {
+          "text": "My brother is sleeping on it, and he don't want to get up!",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "После he нужно doesn't, а не don't: he doesn't want.",
+          "en": "After he you need doesn't, not don't: he doesn't want."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-stative-verbs",
+      "kind": "pick_sentence",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Как сказать: «На новой работе моя зарплата зависит от погоды. Я продаю мороженое!»?",
+      "full": "In my new job, my pay depends on the weather. I sell ice cream!",
+      "options": [
+        {
+          "text": "In my new job, my pay is depending on the weather. I sell ice cream!",
+          "right": false,
+          "tag": "stative-ing",
+          "ru": "«Зависеть от погоды» — состояние, поэтому без -ing: my pay depends.",
+          "en": "Here depend is a state, not an action. Do not use -ing: my pay depends."
+        },
+        {
+          "text": "In my new job, my pay depends on the weather. I sell ice cream!",
+          "right": true,
+          "tag": null,
+          "ru": "Depend — глагол состояния, поэтому простая форма. My pay можно заменить на it, отсюда -s: depends.",
+          "en": "Depend is a verb of state, so use the simple form. For my pay the pronoun is it, so add -s: depends."
+        },
+        {
+          "text": "In my new job, my pay depend on the weather. I sell ice cream!",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "My pay — единственное число, и глаголу не хватает -s: depends.",
+          "en": "For my pay the pronoun is it, so the verb needs -s: depends."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "pay — зарплата"
+    },
+    {
+      "theme": "a2-stative-verbs",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Our two directors ___ in good tea, so every interview here starts in the kitchen!",
+      "full": "Our two directors believe in good tea, so every interview here starts in the kitchen!",
+      "options": [
+        {
+          "text": "are believe",
+          "right": false,
+          "tag": "be-before-verb",
+          "ru": "Believe — обычный глагол, are перед ним не нужно: they believe.",
+          "en": "Believe is an ordinary verb, so do not put are before it: they believe."
+        },
+        {
+          "text": "are believing",
+          "right": false,
+          "tag": "stative-ing",
+          "ru": "«Верить во что-то» — не процесс, поэтому -ing здесь не годится: they believe.",
+          "en": "Believe is not an action, so -ing is wrong here: they believe."
+        },
+        {
+          "text": "believe",
+          "right": true,
+          "tag": null,
+          "ru": "Believe — состояние, поэтому простая форма. Директоров двое, поэтому -s не нужно.",
+          "en": "Believe is a state, so use the simple form. There are two directors, so do not add -s."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-stative-verbs",
+      "kind": "pick_sentence",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Как сказать: «Спасибо за резюме! Нашему фильму сейчас не нужен король. Нам нужен водитель!»?",
+      "full": "Thank you for your CV! Our film doesn't need a king right now. We need a driver!",
+      "options": [
+        {
+          "text": "Thank you for your CV! Our film don't need a king right now. We need a driver!",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Фильм один, о нём говорят it, поэтому doesn't: our film doesn't need.",
+          "en": "For our film the pronoun is it, so you need doesn't: our film doesn't need."
+        },
+        {
+          "text": "Thank you for your CV! Our film isn't need a king right now. We need a driver!",
+          "right": false,
+          "tag": "be-before-verb",
+          "ru": "Need — обычный глагол. Для отрицания здесь нужно doesn't, а не isn't.",
+          "en": "Need is an ordinary verb. Its negative here takes doesn't, not isn't."
+        },
+        {
+          "text": "Thank you for your CV! Our film doesn't need a king right now. We need a driver!",
+          "right": true,
+          "tag": null,
+          "ru": "Need — глагол состояния. Даже с right now форма остаётся простой: doesn't need.",
+          "en": "Need is a verb of state. Even with right now, use the simple form: doesn't need."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "CV — резюме"
+    },
+    {
+      "theme": "a2-will-future",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": true,
+      "sentence": "Is your drone in that tree again? OK, I ___ a ladder.",
+      "full": "Is your drone in that tree again? OK, I will bring a ladder.",
+      "options": [
+        {
+          "text": "bring",
+          "right": false,
+          "tag": "present-for-will",
+          "ru": "«Принесу» похоже на настоящее время, но решение принято прямо сейчас. Нужен will: I will bring.",
+          "en": "I bring is about a habit. The speaker decides this now, so use will: I will bring."
+        },
+        {
+          "text": "will to bring",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "После will глагол идёт сразу, без to: will bring.",
+          "en": "After will the verb has no to: will bring."
+        },
+        {
+          "text": "will bring",
+          "right": true,
+          "tag": null,
+          "ru": "Решение и помощь прямо в эту минуту — это will + глагол: will bring.",
+          "en": "The speaker decides to help at this moment. Use will + verb: will bring."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "ladder — лестница, стремянка"
+    },
+    {
+      "theme": "a2-will-future",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": true,
+      "sentence": "Why is my baby photo on our company website?",
+      "full": "Oh no, sorry! I'll delete it right now!",
+      "options": [
+        {
+          "text": "Oh no, sorry! I'll delete it right now!",
+          "right": true,
+          "tag": null,
+          "ru": "Ты обещаешь это прямо сейчас, а обещание — это will + глагол: I'll delete.",
+          "en": "This is a promise, and the speaker makes it now. Use will + verb: I'll delete."
+        },
+        {
+          "text": "Oh no, sorry! I'll to delete it right now!",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "I'll — это I will, и to после него не нужно: I'll delete.",
+          "en": "I'll is I will. Do not put to after it: I'll delete."
+        },
+        {
+          "text": "Oh no, sorry! I delete it right now!",
+          "right": false,
+          "tag": "present-for-will",
+          "ru": "«Удалю» — это обещание, а не привычка. В английском ему нужен will: I'll delete.",
+          "en": "I delete is about a habit, but this is a promise. It needs will: I'll delete."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-will-future",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Don't be afraid of our robot dog, Mrs Cole! It ___ you.",
+      "full": "Don't be afraid of our robot dog, Mrs Cole! It won't bite you.",
+      "options": [
+        {
+          "text": "won't be bite",
+          "right": false,
+          "tag": "will-be-base",
+          "ru": "Между won't и глаголом не нужно be: won't bite.",
+          "en": "Do not put be between won't and the verb: won't bite."
+        },
+        {
+          "text": "won't bite",
+          "right": true,
+          "tag": null,
+          "ru": "«Не укусит» — это обещание о будущем: won't + глагол без to.",
+          "en": "This is a promise about the future: won't + verb without to."
+        },
+        {
+          "text": "won't to bite",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "Won't — это will not, и после него to не ставят: won't bite.",
+          "en": "Won't is will not. The verb after it has no to: won't bite."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "bite — кусать"
+    },
+    {
+      "theme": "a2-will-future",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Your new phone takes great photos! Can you take one of my cat?",
+      "full": "OK, but I'm sure he won't smile!",
+      "options": [
+        {
+          "text": "OK, but I'm sure he won't to smile!",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "Частица to после won't лишняя: he won't smile.",
+          "en": "Do not put to after won't: he won't smile."
+        },
+        {
+          "text": "OK, but I'm sure he won't be smile!",
+          "right": false,
+          "tag": "will-be-base",
+          "ru": "Smile здесь уже глагол, и be перед ним не нужно: he won't smile.",
+          "en": "Smile is already a verb here, so you do not need be: he won't smile."
+        },
+        {
+          "text": "OK, but I'm sure he won't smile!",
+          "right": true,
+          "tag": null,
+          "ru": "Это прогноз о коте: won't + глагол в базовой форме.",
+          "en": "This is a prediction about the cat: won't + the base form of the verb."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-will-future",
+      "kind": "pick_sentence",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Как спросить: «Ваш робот принесёт нам кофе или он умеет только разговаривать?»?",
+      "full": "Will your robot bring us some coffee, or can it only talk?",
+      "options": [
+        {
+          "text": "Will your robot be bring us some coffee, or can it only talk?",
+          "right": false,
+          "tag": "will-be-base",
+          "ru": "Be здесь лишнее. В вопросе порядок такой: will + your robot + bring.",
+          "en": "You do not need be here. The question is: will + your robot + bring."
+        },
+        {
+          "text": "Will your robot bring us some coffee, or can it only talk?",
+          "right": true,
+          "tag": null,
+          "ru": "В вопросе о будущем will стоит первым, а bring остаётся в базовой форме.",
+          "en": "In a question about the future, will comes first, and bring is in the base form."
+        },
+        {
+          "text": "Will your robot to bring us some coffee, or can it only talk?",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "Will и глагол разделены словами your robot, но to всё равно не нужно: bring.",
+          "en": "Your robot stands between will and the verb, but the verb still has no to: bring."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-will-future",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "My laptop is so loud today! I think it ___ fly away soon.",
+      "full": "My laptop is so loud today! I think it will fly away soon.",
+      "options": [
+        {
+          "text": "will",
+          "right": true,
+          "tag": null,
+          "ru": "I think и soon — это прогноз. Will сразу перед глаголом: it will fly.",
+          "en": "I think and soon show a prediction. Put will just before the verb: it will fly."
+        },
+        {
+          "text": "will to",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "Между will и fly не нужно to: it will fly.",
+          "en": "Do not put to between will and fly: it will fly."
+        },
+        {
+          "text": "will be",
+          "right": false,
+          "tag": "will-be-base",
+          "ru": "«Улетит» — одно действие, fly. Be перед ним не нужно: it will fly.",
+          "en": "The verb is fly, so you do not need be: it will fly."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-will-future",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Can I take your tablet for one evening? I ___ it back tomorrow without pizza on it, I promise!",
+      "full": "Can I take your tablet for one evening? I will give it back tomorrow without pizza on it, I promise!",
+      "options": [
+        {
+          "text": "will to give",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "После will не нужно to: I will give.",
+          "en": "Do not put to after will: I will give."
+        },
+        {
+          "text": "give",
+          "right": false,
+          "tag": "present-for-will",
+          "ru": "«Верну» — обещание на завтра, а I give говорит о привычке. Нужно I will give.",
+          "en": "I give is about a habit. This is a promise for tomorrow: I will give."
+        },
+        {
+          "text": "will give",
+          "right": true,
+          "tag": null,
+          "ru": "I promise — это обещание, поэтому will + глагол: will give.",
+          "en": "I promise shows a promise, so use will + verb: will give."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "tablet — планшет"
+    },
+    {
+      "theme": "a2-will-future",
+      "kind": "pick_sentence",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Как сказать: «Этот баг всё ещё прячется? Я помогу тебе его найти!»?",
+      "full": "Is that bug still hiding? I'll help you find it!",
+      "options": [
+        {
+          "text": "Is that bug still hiding? I help you find it!",
+          "right": false,
+          "tag": "present-for-will",
+          "ru": "«Помогу» — предложение помощи. I help звучит как привычка, нужен will: I'll help.",
+          "en": "I help is about a habit. This is an offer, so use will: I'll help."
+        },
+        {
+          "text": "Is that bug still hiding? I'll help you find it!",
+          "right": true,
+          "tag": null,
+          "ru": "Помощь предлагают прямо сейчас, поэтому will + глагол: I'll help.",
+          "en": "The speaker offers help at this moment, so use will + verb: I'll help."
+        },
+        {
+          "text": "Is that bug still hiding? I'll be help you find it!",
+          "right": false,
+          "tag": "will-be-base",
+          "ru": "После I'll сразу идёт глагол, без be: I'll help.",
+          "en": "The verb comes just after I'll, without be: I'll help."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "bug — ошибка в программе"
+    },
+    {
+      "theme": "a2-will-future",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": true,
+      "sentence": "It's raining, and your interview is in twenty minutes! My car is outside. I ___ you there!",
+      "full": "It's raining, and your interview is in twenty minutes! My car is outside. I will drive you there!",
+      "options": [
+        {
+          "text": "will drive",
+          "right": true,
+          "tag": null,
+          "ru": "Говорящий предлагает помощь прямо сейчас, поэтому will + глагол: will drive.",
+          "en": "The speaker is offering help at this moment, so use will + verb: will drive."
+        },
+        {
+          "text": "drive",
+          "right": false,
+          "tag": "present-for-will",
+          "ru": "«Отвезу» — предложение помощи, а I drive you — привычка. Нужен will: I will drive.",
+          "en": "I drive you there is about a habit. An offer needs will: I will drive."
+        },
+        {
+          "text": "will to drive",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "Will и глагол стоят рядом, to между ними нет: will drive.",
+          "en": "Will and the verb stand together, without to: will drive."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-will-future",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": true,
+      "sentence": "Mum, they gave me the job! I start on Monday!",
+      "full": "Wonderful! I'll tell all the neighbours!",
+      "options": [
+        {
+          "text": "Wonderful! I'll to tell all the neighbours!",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "После I'll глагол идёт без to: I'll tell.",
+          "en": "After I'll the verb comes without to: I'll tell."
+        },
+        {
+          "text": "Wonderful! I tell all the neighbours!",
+          "right": false,
+          "tag": "present-for-will",
+          "ru": "«Расскажу» — решение в эту секунду. I tell — это о привычке, а здесь нужно I'll tell.",
+          "en": "I tell is about a habit. Mum decides this now, so she needs will: I'll tell."
+        },
+        {
+          "text": "Wonderful! I'll tell all the neighbours!",
+          "right": true,
+          "tag": null,
+          "ru": "Мама решает это прямо сейчас, услышав новость: will + глагол, I'll tell.",
+          "en": "Mum hears the news and decides at once: will + verb, I'll tell."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "neighbour — сосед"
+    },
+    {
+      "theme": "a2-will-future",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Why are you looking for your shoes, Max? The interview is online! The director ___ your feet!",
+      "full": "Why are you looking for your shoes, Max? The interview is online! The director won't see your feet!",
+      "options": [
+        {
+          "text": "won't to see",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "Won't и to вместе здесь не стоят: won't see.",
+          "en": "Do not put to between won't and the verb: won't see."
+        },
+        {
+          "text": "won't see",
+          "right": true,
+          "tag": null,
+          "ru": "Это прогноз: камера покажет только лицо. Won't + глагол: won't see.",
+          "en": "This is a prediction: the camera only shows a face. Use won't + verb: won't see."
+        },
+        {
+          "text": "won't be see",
+          "right": false,
+          "tag": "will-be-base",
+          "ru": "Глагол see стоит сразу после won't, слово be здесь лишнее: won't see.",
+          "en": "The verb see comes just after won't, without be: won't see."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-will-future",
+      "kind": "pick_sentence",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Как спросить: «Вы мне сегодня позвоните? Телефон уже у меня в руке!»?",
+      "full": "Will you call me today? My phone is already in my hand!",
+      "options": [
+        {
+          "text": "Will you be call me today? My phone is already in my hand!",
+          "right": false,
+          "tag": "will-be-base",
+          "ru": "Глагол здесь call, и be перед ним не нужно: Will you call me?",
+          "en": "The verb here is call. Do not put be before it: Will you call me?"
+        },
+        {
+          "text": "Will you to call me today? My phone is already in my hand!",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "В вопросе с will глагол тоже стоит без to: Will you call me?",
+          "en": "In a question with will, the verb has no to: Will you call me?"
+        },
+        {
+          "text": "Will you call me today? My phone is already in my hand!",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос о будущем: will + you + глагол в базовой форме.",
+          "en": "This is a question about the future: will + you + the base form."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-will-future",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Did you bring your dog to the interview, Mr Lee? No problem! I ___ her for a walk.",
+      "full": "Did you bring your dog to the interview, Mr Lee? No problem! I will take her for a walk.",
+      "options": [
+        {
+          "text": "will to take",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "После will глагол идёт без to: will take.",
+          "en": "After will the verb has no to: will take."
+        },
+        {
+          "text": "will take",
+          "right": true,
+          "tag": null,
+          "ru": "Собака уже здесь, и помощь предлагают сразу: will + глагол, will take.",
+          "en": "The speaker sees the dog and offers help at once: will + verb, will take."
+        },
+        {
+          "text": "take",
+          "right": false,
+          "tag": "present-for-will",
+          "ru": "«Погуляю с ней» — предложение помощи, а I take — о привычке. Нужен will: I will take.",
+          "en": "I take is about a habit. This is an offer, so it needs will: I will take."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-will-future",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "My interview is now, and there's coffee on my shirt!",
+      "full": "Don't worry! I'll give you mine. Do you like pink?",
+      "options": [
+        {
+          "text": "Don't worry! I'll give you mine. Do you like pink?",
+          "right": true,
+          "tag": null,
+          "ru": "Решение помочь пришло прямо сейчас: I'll + глагол в базовой форме, give.",
+          "en": "The speaker decides to help now: I'll + the base form, give."
+        },
+        {
+          "text": "Don't worry! I'll be give you mine. Do you like pink?",
+          "right": false,
+          "tag": "will-be-base",
+          "ru": "Be между I'll и give лишнее: I'll give.",
+          "en": "You do not need be between I'll and give: I'll give."
+        },
+        {
+          "text": "Don't worry! I give you mine. Do you like pink?",
+          "right": false,
+          "tag": "present-for-will",
+          "ru": "«Дам» — предложение помощи, а I give — о привычке. Нужен will: I'll give.",
+          "en": "I give is about a habit. This is an offer, so it needs will: I'll give."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-will-future",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Is it hot in here, Mr Diaz? I ___ the window for you. Our pigeon loves job interviews!",
+      "full": "Is it hot in here, Mr Diaz? I will open the window for you. Our pigeon loves job interviews!",
+      "options": [
+        {
+          "text": "open",
+          "right": false,
+          "tag": "present-for-will",
+          "ru": "«Открою» — предложение помощи, а I open — о привычке. Нужен will: I will open.",
+          "en": "I open is about a habit. This is an offer, so use will: I will open."
+        },
+        {
+          "text": "will to open",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "Перед open не нужно to, если уже есть will: will open.",
+          "en": "After will the verb has no to: will open."
+        },
+        {
+          "text": "will open",
+          "right": true,
+          "tag": null,
+          "ru": "Помощь предлагают прямо сейчас, пока кандидату жарко: will + глагол, will open.",
+          "en": "The speaker offers help at this moment, so use will + verb: will open."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "pigeon — голубь"
+    },
+    {
+      "theme": "a2-will-future",
+      "kind": "pick_sentence",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Как сказать: «На собеседовании я не буду спрашивать про обед, обещаю!»?",
+      "full": "I won't ask about lunch at the interview, I promise!",
+      "options": [
+        {
+          "text": "I won't be ask about lunch at the interview, I promise!",
+          "right": false,
+          "tag": "will-be-base",
+          "ru": "«Не буду» — это уже won't. Be после него не нужно: I won't ask.",
+          "en": "Won't already shows the future. Do not put be after it: I won't ask."
+        },
+        {
+          "text": "I won't ask about lunch at the interview, I promise!",
+          "right": true,
+          "tag": null,
+          "ru": "Обещание чего-то не делать — won't + глагол: I won't ask.",
+          "en": "This is a promise with not: won't + verb, I won't ask."
+        },
+        {
+          "text": "I won't to ask about lunch at the interview, I promise!",
+          "right": false,
+          "tag": "can-with-to",
+          "ru": "Глагол после won't стоит без to: I won't ask.",
+          "en": "The verb after won't has no to: I won't ask."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-future-arrangements",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": true,
+      "sentence": "Who ___ with at the hackathon this weekend? I'm free, and I have a lot of chocolate!",
+      "full": "Who are you working with at the hackathon this weekend? I'm free, and I have a lot of chocolate!",
+      "options": [
+        {
+          "text": "do you work",
+          "right": false,
+          "tag": "ps-for-arrangement",
+          "ru": "Do you work — вопрос о том, что бывает обычно. О договорённости на эти выходные: are you working.",
+          "en": "Do you work is about a habit. For a plan for this weekend, ask: are you working."
+        },
+        {
+          "text": "are you working",
+          "right": true,
+          "tag": null,
+          "ru": "This weekend — это о плане с другими людьми: are + you + глагол с -ing.",
+          "en": "This weekend shows a plan with other people: are + you + verb with -ing."
+        },
+        {
+          "text": "you are working",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "Так строят утверждение. В вопросе are стоит перед you: are you working.",
+          "en": "This is the order of a statement. In a question are goes before you: are you working."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "hackathon — соревнование программистов"
+    },
+    {
+      "theme": "a2-future-arrangements",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": true,
+      "sentence": "My online friend from Peru is in our city now!",
+      "full": "Cool! What are you showing her tomorrow?",
+      "options": [
+        {
+          "text": "Cool! What are you showing her tomorrow?",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос о плане на завтра: what + are + you + глагол с -ing.",
+          "en": "This is a question about a plan for tomorrow: what + are + you + verb with -ing."
+        },
+        {
+          "text": "Cool! What you are showing her tomorrow?",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "В вопросе после what сначала идёт are, а потом you: What are you showing?",
+          "en": "In a question, are comes just after what, and then you: What are you showing?"
+        },
+        {
+          "text": "Cool! What do you show her tomorrow?",
+          "right": false,
+          "tag": "ps-for-arrangement",
+          "ru": "По-русски «что ты ей показываешь завтра» — настоящее время, но о планах спрашивают are you showing.",
+          "en": "Do you show is about a habit. For a plan for tomorrow, ask: are you showing."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-future-arrangements",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "I ___ a very kind man at the station at six tonight. He has my lost phone!",
+      "full": "I am meeting a very kind man at the station at six tonight. He has my lost phone!",
+      "options": [
+        {
+          "text": "am meet",
+          "right": false,
+          "tag": "continuous-no-ing",
+          "ru": "Am на месте, но глаголу не хватает -ing: am meeting.",
+          "en": "You have am, but the verb needs -ing: am meeting."
+        },
+        {
+          "text": "meeting",
+          "right": false,
+          "tag": "continuous-no-be",
+          "ru": "Перед meeting нужно am: I am meeting.",
+          "en": "You need am before meeting: I am meeting."
+        },
+        {
+          "text": "am meeting",
+          "right": true,
+          "tag": null,
+          "ru": "Они уже договорились о встрече в шесть: am + глагол с -ing.",
+          "en": "They have a plan to meet at six: am + verb with -ing."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-future-arrangements",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Everybody in our office ___ from the beach tomorrow. Bring your laptop and a hat!",
+      "full": "Everybody in our office is working from the beach tomorrow. Bring your laptop and a hat!",
+      "options": [
+        {
+          "text": "are working",
+          "right": false,
+          "tag": "everybody-plural-verb",
+          "ru": "Everybody — это «все», но глагол с ним в единственном числе: is working.",
+          "en": "Everybody means many people, but it takes is, not are: is working."
+        },
+        {
+          "text": "is working",
+          "right": true,
+          "tag": null,
+          "ru": "На работе договорились о завтрашнем дне: is + глагол с -ing. С everybody нужно is.",
+          "en": "The office has a plan for tomorrow: is + verb with -ing. Everybody takes is."
+        },
+        {
+          "text": "is work",
+          "right": false,
+          "tag": "continuous-no-ing",
+          "ru": "После is глаголу work нужно -ing: is working.",
+          "en": "After is, the verb work needs -ing: is working."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-future-arrangements",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "My friends ___ their robot to my party on Sunday. It can make pancakes!",
+      "full": "My friends are bringing their robot to my party on Sunday. It can make pancakes!",
+      "options": [
+        {
+          "text": "is bringing",
+          "right": false,
+          "tag": "is-for-are",
+          "ru": "Friends — множественное число, поэтому нужно are: are bringing.",
+          "en": "For friends the pronoun is they, and they takes are: are bringing."
+        },
+        {
+          "text": "are bring",
+          "right": false,
+          "tag": "continuous-no-ing",
+          "ru": "Слово are на месте, а -ing у глагола нет: are bringing.",
+          "en": "You have are, but the verb also needs -ing: are bringing."
+        },
+        {
+          "text": "are bringing",
+          "right": true,
+          "tag": null,
+          "ru": "Они уже договорились на воскресенье: are + глагол с -ing. Друзей несколько, поэтому are.",
+          "en": "The friends have a plan for Sunday: are + verb with -ing. They takes are."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-future-arrangements",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Can we have a video call at eight?",
+      "full": "Sorry! My kids are teaching me a dance for their blog tonight.",
+      "options": [
+        {
+          "text": "Sorry! My kids are teaching me a dance for their blog tonight.",
+          "right": true,
+          "tag": null,
+          "ru": "Вечер уже занят, это договорённость: are + глагол с -ing. Детей несколько, поэтому are.",
+          "en": "The speaker has a plan for tonight: are + verb with -ing. There are two or more kids, so use are."
+        },
+        {
+          "text": "Sorry! My kids is teaching me a dance for their blog tonight.",
+          "right": false,
+          "tag": "is-for-are",
+          "ru": "Kids — множественное число, поэтому не is, а are teaching.",
+          "en": "There are two or more kids, so you need are, not is: are teaching."
+        },
+        {
+          "text": "Sorry! My kids are teach me a dance for their blog tonight.",
+          "right": false,
+          "tag": "continuous-no-ing",
+          "ru": "Глаголу teach после are не хватает -ing: are teaching.",
+          "en": "After are, the verb teach needs -ing: are teaching."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-future-arrangements",
+      "kind": "pick_sentence",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Как сказать: «Завтра никто не пишет код. У всей нашей команды урок кулинарии!»?",
+      "full": "Nobody is writing code tomorrow. Our whole team has a cooking class!",
+      "options": [
+        {
+          "text": "Nobody are writing code tomorrow. Our whole team has a cooking class!",
+          "right": false,
+          "tag": "everybody-plural-verb",
+          "ru": "С nobody глагол стоит в единственном числе: nobody is writing.",
+          "en": "Nobody takes is, not are: nobody is writing."
+        },
+        {
+          "text": "Nobody is write code tomorrow. Our whole team has a cooking class!",
+          "right": false,
+          "tag": "continuous-no-ing",
+          "ru": "Слово is на месте, но глаголу write нужно -ing: is writing.",
+          "en": "You have is, but write needs -ing too: is writing."
+        },
+        {
+          "text": "Nobody is writing code tomorrow. Our whole team has a cooking class!",
+          "right": true,
+          "tag": null,
+          "ru": "Так все договорились на завтра: is + глагол с -ing. Nobody требует is.",
+          "en": "This is a plan for tomorrow: is + verb with -ing. Nobody takes is."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-future-arrangements",
+      "kind": "pick_sentence",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Как спросить: «С кем ты завтра играешь в шахматы, с Борисом или с компьютером?»?",
+      "full": "Who are you playing chess with tomorrow, Boris or the computer?",
+      "options": [
+        {
+          "text": "Who you are playing chess with tomorrow, Boris or the computer?",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "В русском порядок слов не меняется, а в английском are выходит вперёд: Who are you playing?",
+          "en": "In a question are goes before you: Who are you playing chess with?"
+        },
+        {
+          "text": "Who are you playing chess with tomorrow, Boris or the computer?",
+          "right": true,
+          "tag": null,
+          "ru": "Игра на завтра уже назначена: who + are + you + playing.",
+          "en": "The game is a plan for tomorrow: who + are + you + playing."
+        },
+        {
+          "text": "Who are you play chess with tomorrow, Boris or the computer?",
+          "right": false,
+          "tag": "continuous-no-ing",
+          "ru": "Порядок слов верный, но у глагола нет -ing: are you playing.",
+          "en": "The word order is right, but the verb needs -ing: are you playing."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "chess — шахматы"
+    },
+    {
+      "theme": "a2-future-arrangements",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": true,
+      "sentence": "What ___ after your interview tomorrow? My café is next to their office, and I have a cake for you!",
+      "full": "What are you doing after your interview tomorrow? My café is next to their office, and I have a cake for you!",
+      "options": [
+        {
+          "text": "are you doing",
+          "right": true,
+          "tag": null,
+          "ru": "Это вопрос о планах на завтра: are + you + глагол с -ing.",
+          "en": "This is a question about plans for tomorrow: are + you + verb with -ing."
+        },
+        {
+          "text": "you are doing",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "После what в вопросе нужен другой порядок: сначала are, потом you.",
+          "en": "In a question the order is different: first are, then you."
+        },
+        {
+          "text": "do you do",
+          "right": false,
+          "tag": "ps-for-arrangement",
+          "ru": "Do you do спрашивает о привычке, а собеседование завтра одно. О планах: are you doing.",
+          "en": "Do you do asks about a habit. This is about plans for one day: are you doing."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-future-arrangements",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": true,
+      "sentence": "The first money from my new job is here! I'm rich!",
+      "full": "Great! Where are you taking us tonight?",
+      "options": [
+        {
+          "text": "Great! Where do you take us tonight?",
+          "right": false,
+          "tag": "ps-for-arrangement",
+          "ru": "Do you take — вопрос о привычке. О планах на сегодняшний вечер: are you taking.",
+          "en": "Do you take is about a habit. For a plan for tonight, ask: are you taking."
+        },
+        {
+          "text": "Great! Where are you take us tonight?",
+          "right": false,
+          "tag": "continuous-no-ing",
+          "ru": "Are you — верное начало, но глаголу take нужно -ing: are you taking.",
+          "en": "You have are you, but the verb also needs -ing: are you taking."
+        },
+        {
+          "text": "Great! Where are you taking us tonight?",
+          "right": true,
+          "tag": null,
+          "ru": "Вопрос о плане на вечер: where + are + you + глагол с -ing.",
+          "en": "This is a question about a plan for tonight: where + are + you + verb with -ing."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-future-arrangements",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Help! My interview is tomorrow, and everyone at home ___ there with me!",
+      "full": "Help! My interview is tomorrow, and everyone at home is driving there with me!",
+      "options": [
+        {
+          "text": "is driving",
+          "right": true,
+          "tag": null,
+          "ru": "Дома уже всё решили на завтра: is + глагол с -ing. С everyone нужно is.",
+          "en": "They have a plan for tomorrow: is + verb with -ing. Everyone takes is."
+        },
+        {
+          "text": "are driving",
+          "right": false,
+          "tag": "everybody-plural-verb",
+          "ru": "«Все едут» — множественное число, а everyone требует is: is driving.",
+          "en": "Everyone means many people, but it takes is: is driving."
+        },
+        {
+          "text": "is drive",
+          "right": false,
+          "tag": "continuous-no-ing",
+          "ru": "После is здесь нужно не drive, а driving.",
+          "en": "After is, you need driving here, not drive."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-future-arrangements",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Our last two candidates ___ the director at four today. Please hide his guitar!",
+      "full": "Our last two candidates are meeting the director at four today. Please hide his guitar!",
+      "options": [
+        {
+          "text": "is meeting",
+          "right": false,
+          "tag": "is-for-are",
+          "ru": "Кандидатов двое, поэтому are, а не is: are meeting.",
+          "en": "There are two candidates, so you need are, not is: are meeting."
+        },
+        {
+          "text": "are meeting",
+          "right": true,
+          "tag": null,
+          "ru": "Встреча назначена на четыре: are + глагол с -ing. Кандидатов двое, поэтому are.",
+          "en": "They have a meeting at four: are + verb with -ing. Two people take are."
+        },
+        {
+          "text": "are meet",
+          "right": false,
+          "tag": "continuous-no-ing",
+          "ru": "Одного are мало, глаголу meet нужно -ing: are meeting.",
+          "en": "You have are, but meet also needs -ing: are meeting."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "candidate — кандидат на работу"
+    },
+    {
+      "theme": "a2-future-arrangements",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "I have a new job! I ___ goodbye to my old boss on Friday, and he's already crying.",
+      "full": "I have a new job! I am saying goodbye to my old boss on Friday, and he's already crying.",
+      "options": [
+        {
+          "text": "saying",
+          "right": false,
+          "tag": "continuous-no-be",
+          "ru": "В русском «я прощаюсь» — один глагол, а в английском перед saying нужно am.",
+          "en": "Saying needs am before it: I am saying."
+        },
+        {
+          "text": "am say",
+          "right": false,
+          "tag": "continuous-no-ing",
+          "ru": "Am без -ing у глагола не работает: am saying.",
+          "en": "After am, the verb say needs -ing: am saying."
+        },
+        {
+          "text": "am saying",
+          "right": true,
+          "tag": null,
+          "ru": "День прощания уже известен, это план на пятницу: am + глагол с -ing.",
+          "en": "The speaker has a plan for Friday: am + verb with -ing."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-future-arrangements",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Are you nervous about your first day at work?",
+      "full": "No! My new colleagues are having a party for me tomorrow evening!",
+      "options": [
+        {
+          "text": "No! My new colleagues is having a party for me tomorrow evening!",
+          "right": false,
+          "tag": "is-for-are",
+          "ru": "Colleagues — множественное число, поэтому не is, а are having.",
+          "en": "For colleagues the pronoun is they, so you need are: are having."
+        },
+        {
+          "text": "No! My new colleagues are having a party for me tomorrow evening!",
+          "right": true,
+          "tag": null,
+          "ru": "Праздник уже назначен на завтра: are + глагол с -ing. Have a party — действие, поэтому -ing возможно.",
+          "en": "The party is a plan for tomorrow: are + verb with -ing. Have a party is an action, so -ing is fine."
+        },
+        {
+          "text": "No! My new colleagues are have a party for me tomorrow evening!",
+          "right": false,
+          "tag": "continuous-no-ing",
+          "ru": "После are глаголу have нужно -ing: are having.",
+          "en": "After are, the verb have needs -ing: are having."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "a2-future-arrangements",
+      "kind": "pick_sentence",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Как сказать: «В пятницу наш новый коллега показывает нам фокусы. Его прошлая работа была в цирке!»?",
+      "full": "Our new colleague is showing us some magic tricks on Friday. His last job was at a circus!",
+      "options": [
+        {
+          "text": "Our new colleague showing us some magic tricks on Friday. His last job was at a circus!",
+          "right": false,
+          "tag": "continuous-no-be",
+          "ru": "Перед showing не хватает is: our new colleague is showing.",
+          "en": "You need is before showing: our new colleague is showing."
+        },
+        {
+          "text": "Our new colleague is show us some magic tricks on Friday. His last job was at a circus!",
+          "right": false,
+          "tag": "continuous-no-ing",
+          "ru": "Is стоит на месте, но нужно showing, а не show.",
+          "en": "You have is, but you need showing, not show."
+        },
+        {
+          "text": "Our new colleague is showing us some magic tricks on Friday. His last job was at a circus!",
+          "right": true,
+          "tag": null,
+          "ru": "Коллеги договорились на пятницу: is + глагол с -ing.",
+          "en": "The colleagues have a plan for Friday: is + verb with -ing."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "magic trick — фокус"
+    },
+    {
+      "theme": "a2-future-arrangements",
+      "kind": "pick_sentence",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Как спросить: «Какого кандидата мы завтра принимаем первым? У меня в списке три Анны!»?",
+      "full": "Which candidate are we seeing first tomorrow? There are three Annas on my list!",
+      "options": [
+        {
+          "text": "Which candidate are we see first tomorrow? There are three Annas on my list!",
+          "right": false,
+          "tag": "continuous-no-ing",
+          "ru": "Are перед we стоит верно, но see нужно -ing: are we seeing.",
+          "en": "The word order is good, but see needs -ing: are we seeing."
+        },
+        {
+          "text": "Which candidate we are seeing first tomorrow? There are three Annas on my list!",
+          "right": false,
+          "tag": "q-word-order",
+          "ru": "Это порядок утверждения. В вопросе are стоит перед we: are we seeing.",
+          "en": "In a question are goes before we: Which candidate are we seeing?"
+        },
+        {
+          "text": "Which candidate are we seeing first tomorrow? There are three Annas on my list!",
+          "right": true,
+          "tag": null,
+          "ru": "О назначенной встрече спрашивают так: are + we + глагол с -ing. See здесь — «встречаться».",
+          "en": "This is a question about a plan: are + we + verb with -ing. See means meet here."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "candidate — кандидат на работу"
+    }
+  ],
+  "placement": []
+}
