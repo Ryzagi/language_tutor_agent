@@ -412,11 +412,14 @@ def test_the_pack_data_is_read_relative_to_the_module():
 @pytest.fixture
 def data_folder(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
     """``demo.DATA`` moved to a copy of the pack's files that hold exercises of the 26 only, and the course's list of
-    new themes gone live to an empty one in the same folder: the demo pack with no new stock, as the bot has it now,
-    to which a test may add a stock file."""
+    new themes gone live to an empty one in the same folder: the demo pack with no new stock, as the bot had it before
+    the course, to which a test may add a stock file. The wider files came long after it and use mistakes the fixture
+    does not know, so they are left out whatever themes they hold."""
     folder = tmp_path / "demo_data"
     folder.mkdir()
     for path in demo.DATA.glob("*.json"):
+        if path.name.startswith("wider"):
+            continue
         if all(item["theme"] in ONLY_26 for item in json.loads(path.read_text(encoding="utf-8"))["exercises"]):
             shutil.copy(path, folder / path.name)
     monkeypatch.setattr(demo, "DATA", folder)

@@ -1,0 +1,2313 @@
+{
+  "exercises": [
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "We always say \"one last game\". Not once ___ at one.",
+      "full": "We always say \"one last game\". Not once have we stopped at one.",
+      "options": [
+        {
+          "text": "we have stopped",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Это порядок утверждения. Not once открывает фразу, поэтому have должно стоять перед we.",
+          "en": "This is statement order. Not once opens the sentence, so have must stand before we."
+        },
+        {
+          "text": "have we stopped",
+          "right": true,
+          "tag": null,
+          "ru": "Фраза начинается с not once («ни разу»), поэтому have встаёт перед we, как в вопросе.",
+          "en": "The sentence starts with not once, so have goes before we, as in a question."
+        },
+        {
+          "text": "we stopped",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Здесь нет вспомогательного глагола. После not once в начале он нужен перед we: have we stopped.",
+          "en": "There is no helping verb here. After not once at the start, it must come before we: have we stopped."
+        },
+        {
+          "text": "did we stopped",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После did глагол стоит в начальной форме, без -ed. Форма stopped подходит к have: have we stopped.",
+          "en": "After did, the verb takes its base form, with no -ed. The form stopped goes with have: have we stopped."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Three of them jump on him at once! Not only ___ the gank, he also gets two kills!",
+      "full": "Three of them jump on him at once! Not only does he survive the gank, he also gets two kills!",
+      "options": [
+        {
+          "text": "he survives",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Порядок обычный, а фразу открывает not only. Перед he нужен вспомогательный глагол: does he survive.",
+          "en": "This is the usual order, but not only opens the sentence. A helping verb must come before he: does he survive."
+        },
+        {
+          "text": "survives he",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Поменять местами he и survives мало. В настоящем времени вперёд выходит does: does he survive.",
+          "en": "It is not enough to swap he and survives. In the present, does moves to the front: does he survive."
+        },
+        {
+          "text": "does he survive",
+          "right": true,
+          "tag": null,
+          "ru": "Not only относится к действию и стоит в начале, поэтому порядок как в вопросе: does he survive.",
+          "en": "Not only goes with the action and stands at the start, so the order is like a question: does he survive."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "gank — внезапная атака на игрока на линии"
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "I've just watched my replay. In thirty minutes, not once ___ at the minimap.",
+      "full": "I've just watched my replay. In thirty minutes, not once did I look at the minimap.",
+      "options": [
+        {
+          "text": "did I look",
+          "right": true,
+          "tag": null,
+          "ru": "Not once вынесено вперёд, поэтому дальше did, подлежащее и глагол в начальной форме: did I look.",
+          "en": "Not once has moved to the front, so next come did, the subject and the base form: did I look."
+        },
+        {
+          "text": "I looked",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "I looked верно в обычной фразе. Здесь впереди стоит not once, и нужен порядок как в вопросе: did I look.",
+          "en": "I looked is right in a plain sentence. Here not once stands at the front, so you need question order: did I look."
+        },
+        {
+          "text": "did I looked",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Прошедшее время уже показывает did, поэтому у look нет -ed: did I look.",
+          "en": "Did already shows the past, so look has no -ed: did I look."
+        },
+        {
+          "text": "looked I",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Сам глагол looked вперёд не выходит. Перед I встаёт did: did I look.",
+          "en": "The main verb looked does not move to the front. Did goes before I: did I look."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "I made my first League video in my bedroom. Little ___ that one day I would be casting a final.",
+      "full": "I made my first League video in my bedroom. Little did I imagine that one day I would be casting a final.",
+      "options": [
+        {
+          "text": "I imagined",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Little в значении «совсем не» стоит в начале, а порядок слов остался обычным. Нужно did I imagine.",
+          "en": "Little, meaning not at all, stands at the start, but the word order is still the usual one. Say: did I imagine."
+        },
+        {
+          "text": "did I imagined",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Did и форма на -ed вместе дают прошедшее дважды. После did нужна начальная форма: imagine.",
+          "en": "Did and the -ed form mark the past twice. After did, use the base form: imagine."
+        },
+        {
+          "text": "imagined I",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Перед подлежащим оказался смысловой глагол. Его место после I, а вперёд выходит did: did I imagine.",
+          "en": "The main verb has landed before the subject. Its place is after I, and did goes first: did I imagine."
+        },
+        {
+          "text": "did I imagine",
+          "right": true,
+          "tag": null,
+          "ru": "Little в начале фразы значит здесь «совсем не», и за ним идёт порядок как в вопросе: did I imagine.",
+          "en": "Little at the start means not at all here, and question order follows it: did I imagine."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "cast — комментировать матч для зрителей"
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Why are you so happy? The coach only called your Thresh \"not bad\"!",
+      "full": "Rarely does she say anything half as nice!",
+      "options": [
+        {
+          "text": "Rarely does she say anything half as nice!",
+          "right": true,
+          "tag": null,
+          "ru": "Rarely в начале придаёт фразе вес, и порядок становится как в вопросе: does she say.",
+          "en": "Rarely at the start gives the sentence weight, and the order becomes like a question: does she say."
+        },
+        {
+          "text": "Rarely she says anything half as nice!",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "She rarely says — верно, но здесь rarely вынесено вперёд. Перед she нужно does: rarely does she say.",
+          "en": "She rarely says is right, but here rarely is at the front. Does must come before she: rarely does she say."
+        },
+        {
+          "text": "Rarely says she anything half as nice!",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Перед she вынесли сам глагол says. Вперёд выходит только вспомогательный does: rarely does she say.",
+          "en": "Here says itself has moved before she. Only the helping verb does moves there: rarely does she say."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Thresh — чемпион из League of Legends"
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_sentence",
+      "interest": "lol",
+      "contrast": false,
+      "sentence": "Как начать отзыв на «Arcane»: «Сериал по игре редко нравится тем, кто в неё никогда не играл»?",
+      "full": "Seldom does a series based on a game appeal to people who have never played it.",
+      "options": [
+        {
+          "text": "Seldom a series based on a game appeals to people who have never played it.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Seldom стоит первым, а порядок остался как в утверждении. Перед a series нужно does.",
+          "en": "Seldom comes first, but the order is still that of a statement. Does must come before a series."
+        },
+        {
+          "text": "Seldom appeals a series based on a game to people who have never played it.",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Appeals перенесли через подлежащее. На это место в английском встаёт does, а appeal остаётся после game.",
+          "en": "Appeals has jumped over the subject. In English, does takes that place, and appeal stays after game."
+        },
+        {
+          "text": "Seldom does a series based on a game appeal to people who have never played it.",
+          "right": true,
+          "tag": null,
+          "ru": "Seldom («редко») открывает фразу: сначала does, потом всё подлежащее, потом appeal без -s.",
+          "en": "Seldom, a formal word for rarely, opens the sentence: first does, then the whole subject, then appeal with no -s."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "lol",
+      "contrast": true,
+      "sentence": "We have lost League finals before. Never ___ one and felt so proud.",
+      "full": "We have lost League finals before. Never have we lost one and felt so proud.",
+      "options": [
+        {
+          "text": "did we lost",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Lost — прошедшая форма, а после did нужна начальная. С формой lost здесь сочетается have: have we lost.",
+          "en": "Lost is a past form, but did needs the base form. Here lost goes with have: have we lost."
+        },
+        {
+          "text": "we have lost",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "В первой фразе we have lost верно: она начинается с we. Вторую открывает never, и have идёт перед we.",
+          "en": "In the first sentence, we have lost is right: it starts with we. Never opens the second one, so have goes before we."
+        },
+        {
+          "text": "have we lost",
+          "right": true,
+          "tag": null,
+          "ru": "Вторая фраза начинается с never, поэтому, в отличие от первой, have стоит перед we.",
+          "en": "The second sentence starts with never, so, unlike in the first one, have stands before we."
+        },
+        {
+          "text": "have lost we",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Вперёд выходит одно have. Глагол lost остаётся после подлежащего: have we lost.",
+          "en": "Only have moves to the front. The verb lost stays after the subject: have we lost."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_reply",
+      "interest": "lol",
+      "contrast": true,
+      "sentence": "So, how was the meet-up with your League friends?",
+      "full": "Not only did everyone come, they all knew me by my voice!",
+      "options": [
+        {
+          "text": "Not only everyone came, they all knew me by my voice!",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "В первой части порядок обычный, а её открывает not only. Нужно did everyone come. Во второй части всё верно.",
+          "en": "The first part keeps the usual order, but not only opens it. It needs did everyone come. The second part is right."
+        },
+        {
+          "text": "Not only did everyone come, they all knew me by my voice!",
+          "right": true,
+          "tag": null,
+          "ru": "Инверсия нужна только сразу после not only: did everyone come. Во второй части порядок обычный.",
+          "en": "Only the part right after not only needs inversion: did everyone come. The second part keeps the usual order."
+        },
+        {
+          "text": "Not only did everyone came, they all knew me by my voice!",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После did форма came не подходит, даже если между ними стоит everyone: did everyone come.",
+          "en": "Came cannot follow did, even with everyone between them: did everyone come."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Never ___ as fast as when I heard \"Nerf this!\" behind me.",
+      "full": "Never have I run as fast as when I heard \"Nerf this!\" behind me.",
+      "options": [
+        {
+          "text": "I have run",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Never перешло в начало, а have осталось после I. Оно должно стоять перед I: have I run.",
+          "en": "Never has moved to the start, but have is still after I. It must stand before I: have I run."
+        },
+        {
+          "text": "did I ran",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Did уже показывает прошедшее время, поэтому ran после него невозможно. Здесь верно have I run.",
+          "en": "Did already shows the past, so ran is impossible after it. The right form here is have I run."
+        },
+        {
+          "text": "have I run",
+          "right": true,
+          "tag": null,
+          "ru": "Never открывает фразу, поэтому вспомогательный глагол идёт перед подлежащим: have I run.",
+          "en": "Never opens the sentence, so the helping verb goes before the subject: have I run."
+        },
+        {
+          "text": "have run I",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Have и run не переезжают вместе. Перед I стоит have, а run идёт после: have I run.",
+          "en": "Have and run do not move together. Have stands before I, and run comes after it: have I run."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Nerf this! — крик D.Va перед взрывом её робота"
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как сказать: «Все хвалят мою ульту. Они и не подозревают, что я нажал не ту кнопку»?",
+      "full": "Everyone is praising my ultimate. Little do they know that I pressed the wrong button.",
+      "options": [
+        {
+          "text": "Everyone is praising my ultimate. Little do they know that I pressed the wrong button.",
+          "right": true,
+          "tag": null,
+          "ru": "Little do they know — «они и не подозревают». Little стоит в начале, поэтому do идёт перед they.",
+          "en": "Little do they know means they have no idea. Little stands at the start, so do goes before they."
+        },
+        {
+          "text": "Everyone is praising my ultimate. Little they know that I pressed the wrong button.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Русское «они и не подозревают» начинается с «они», но после little в начале нужен do перед they.",
+          "en": "In Russian this phrase starts with «они», but after little at the start English needs do before they."
+        },
+        {
+          "text": "Everyone is praising my ultimate. Little know they that I pressed the wrong button.",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Know стоит перед they вместо вспомогательного глагола. Нужно little do they know.",
+          "en": "Know stands before they in place of the helping verb. Say: little do they know."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_sentence",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Как написать в отзыве на Overwatch: «Обожаю здешние карты. Они не только красивые, после них ещё и хочется путешествовать»?",
+      "full": "I love the maps. Not only are they beautiful, they also make you want to travel.",
+      "options": [
+        {
+          "text": "I love the maps. Not only they are beautiful, they also make you want to travel.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "После not only в начале фразы are должно стоять перед they: not only are they beautiful.",
+          "en": "After not only at the start, are must stand before they: not only are they beautiful."
+        },
+        {
+          "text": "I love the maps. Not only they are beautiful, do they also make you want to travel.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Инверсия попала не в ту часть. Она нужна сразу после not only: are they. Дальше порядок обычный: they also make.",
+          "en": "The inversion is in the wrong part. It belongs right after not only: are they. Then comes the usual order: they also make."
+        },
+        {
+          "text": "I love the maps. Not only are they beautiful, they also make you want to travel.",
+          "right": true,
+          "tag": null,
+          "ru": "Глагол be сам встаёт перед подлежащим, без do: not only are they beautiful.",
+          "en": "The verb be goes before the subject by itself, with no do: not only are they beautiful."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "We played the final on a real stage. Never before ___ Mercy in front of so many people.",
+      "full": "We played the final on a real stage. Never before had I played Mercy in front of so many people.",
+      "options": [
+        {
+          "text": "did I played",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После did нужна форма play, а played стоит с had. Речь о том, что было до финала: had I played.",
+          "en": "After did you need play, but played goes with had. This is about the time before the final: had I played."
+        },
+        {
+          "text": "had I played",
+          "right": true,
+          "tag": null,
+          "ru": "Never before открывает фразу, поэтому had выходит перед I: had I played.",
+          "en": "Never before opens the sentence, so had comes before I: had I played."
+        },
+        {
+          "text": "I had played",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Время выбрано верно, а порядок нет: после never before в начале had ставят перед I.",
+          "en": "The tense is right, but the order is not: after never before at the start, had goes before I."
+        },
+        {
+          "text": "had played I",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Между never before и I помещается только had, а played идёт после I.",
+          "en": "Only had fits between never before and I, and played comes after I."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Mercy — героиня-лекарь из Overwatch"
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Good game! It was an honour to face your Reinhardt.",
+      "full": "Seldom do I enjoy losing this much! One more?",
+      "options": [
+        {
+          "text": "Seldom I enjoy losing this much! One more?",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "I seldom enjoy — верно. Но seldom вынесено вперёд, поэтому перед I нужно do: seldom do I enjoy.",
+          "en": "I seldom enjoy is right. But here seldom is at the front, so do must come before I: seldom do I enjoy."
+        },
+        {
+          "text": "Seldom do I enjoy losing this much! One more?",
+          "right": true,
+          "tag": null,
+          "ru": "Seldom — торжественное «редко», здесь в шутку. После него порядок как в вопросе: seldom do I enjoy.",
+          "en": "Seldom is a grand word for rarely, used here as a joke. The order after it is like a question: seldom do I enjoy."
+        },
+        {
+          "text": "Seldom enjoy I losing this much! One more?",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Enjoy перед I не ставят: в современном английском туда идёт вспомогательный do.",
+          "en": "Enjoy does not go before I: in modern English the helping verb do goes there."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Reinhardt — рыцарь из Overwatch"
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_reply",
+      "interest": "overwatch",
+      "contrast": false,
+      "sentence": "Did you really cry over a short film about Bastion?",
+      "full": "Yes. Never did I think that a robot could make me cry.",
+      "options": [
+        {
+          "text": "Yes. Never I thought that a robot could make me cry.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "I never thought — верно, а с never в начале фразы порядок другой: never did I think.",
+          "en": "I never thought is right, but with never at the start the order changes: never did I think."
+        },
+        {
+          "text": "Yes. Never did I thought that a robot could make me cry.",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Thought — прошедшая форма think, а время уже показано в did. Нужно did I think.",
+          "en": "Thought is the past form of think, but did already shows the time. Say: did I think."
+        },
+        {
+          "text": "Yes. Never thought I that a robot could make me cry.",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Перед I оказался сам глагол thought. На этом месте должно стоять did: never did I think.",
+          "en": "Here the main verb thought stands before I. Did must stand there instead: never did I think."
+        },
+        {
+          "text": "Yes. Never did I think that a robot could make me cry.",
+          "right": true,
+          "tag": null,
+          "ru": "Never did I think — то же, что I never thought, только с нажимом. Did взяло на себя прошедшее время.",
+          "en": "Never did I think means I never thought, only with more weight. Did carries the past tense."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Bastion — боевой робот из Overwatch"
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": true,
+      "sentence": "I've been playing on this map for years, and not once ___ that little door!",
+      "full": "I've been playing on this map for years, and not once have I noticed that little door!",
+      "options": [
+        {
+          "text": "have I noticed",
+          "right": true,
+          "tag": null,
+          "ru": "В первой части порядок обычный: I've been playing. Вторую открывает not once, и там have идёт перед I.",
+          "en": "The first part has the usual order: I've been playing. Not once opens the second part, and there have goes before I."
+        },
+        {
+          "text": "I have noticed",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Порядок взят из первой части, но эта часть начинается с not once: have I noticed.",
+          "en": "This order copies the first part, but this part starts with not once: have I noticed."
+        },
+        {
+          "text": "did I noticed",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Noticed не может идти за did: там нужна начальная форма. Здесь верно have I noticed.",
+          "en": "Noticed cannot follow did, which needs the base form. The right form here is have I noticed."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "overwatch",
+      "contrast": true,
+      "sentence": "Twenty-four hours of Overwatch, and we did it! Not only ___ enough money for the animal shelter, we have also found homes for two dogs.",
+      "full": "Twenty-four hours of Overwatch, and we did it! Not only have we raised enough money for the animal shelter, we have also found homes for two dogs.",
+      "options": [
+        {
+          "text": "we have raised",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Во второй части we have стоит верно. Первую открывает not only, поэтому там have идёт перед we.",
+          "en": "We have is right in the second part. In the first part, not only opens the sentence, so have stands before we."
+        },
+        {
+          "text": "have raised we",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Raised вперёд не идёт. Между not only и we стоит только have: have we raised.",
+          "en": "Raised does not move to the front. Only have stands between not only and we: have we raised."
+        },
+        {
+          "text": "have we raised",
+          "right": true,
+          "tag": null,
+          "ru": "Сразу после not only порядок как в вопросе: have we raised. Дальше снова обычный: we have.",
+          "en": "Right after not only the order is like a question: have we raised. Then it is the usual one again: we have."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Who is that cute little thing with the big teeth?",
+      "full": "His name is Jeff. Not only is he a shark, he's also our healer!",
+      "options": [
+        {
+          "text": "His name is Jeff. Not only is he a shark, he's also our healer!",
+          "right": true,
+          "tag": null,
+          "ru": "Not only в начале, поэтому is выходит перед he. С глаголом be вспомогательный do не нужен.",
+          "en": "Not only is at the start, so is comes before he. With the verb be you do not need do."
+        },
+        {
+          "text": "His name is Jeff. Not only he is a shark, he's also our healer!",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "He is — порядок утверждения, он верен во второй части. После not only нужно is he.",
+          "en": "He is has statement order, which is right in the second part. After not only, say: is he."
+        },
+        {
+          "text": "His name is Jeff. Not only he is a shark, is he also our healer!",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Местами поменяли не те слова. Is he нужно в первой части, после not only, а во второй he is.",
+          "en": "The wrong words have changed places. Is he belongs in the first part, after not only, and he is in the second."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как торжественно сказать после матча: «Никогда ещё столько героев не были так обязаны одному еноту»?",
+      "full": "Never have so many heroes owed so much to one raccoon.",
+      "options": [
+        {
+          "text": "Never so many heroes have owed so much to one raccoon.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "По-русски сразу после «никогда» может идти подлежащее. После never в начале фразы сначала нужно have.",
+          "en": "In Russian the subject can follow «никогда» straight away. After never at the start, have comes first."
+        },
+        {
+          "text": "Never did so many heroes owed so much to one raccoon.",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После did глагол теряет окончание прошедшего времени. С формой owed здесь идёт have.",
+          "en": "After did the verb loses its past ending. Here the form owed goes with have."
+        },
+        {
+          "text": "Never have so many heroes owed so much to one raccoon.",
+          "right": true,
+          "tag": null,
+          "ru": "Never, затем have, затем подлежащее so many heroes: порядок как в вопросе.",
+          "en": "Never, then have, then the subject so many heroes: the order is like a question."
+        },
+        {
+          "text": "Never have owed so many heroes so much to one raccoon.",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Owed оказалось перед подлежащим вместе с have. Вперёд выходит одно have: have so many heroes owed.",
+          "en": "Owed stands before the subject together with have. Only have moves: have so many heroes owed."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Ten minutes as Spider-Man, and I still can't swing round a corner. Never again ___ a hero for his costume!",
+      "full": "Ten minutes as Spider-Man, and I still can't swing round a corner. Never again will I pick a hero for his costume!",
+      "options": [
+        {
+          "text": "I will pick",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Never again открывает фразу, поэтому will должно стоять перед I: will I pick.",
+          "en": "Never again opens the sentence, so will must stand before I: will I pick."
+        },
+        {
+          "text": "will I pick",
+          "right": true,
+          "tag": null,
+          "ru": "После never again в начале will идёт перед подлежащим, как в вопросе: will I pick.",
+          "en": "After never again at the start, will goes before the subject, as in a question: will I pick."
+        },
+        {
+          "text": "I'll pick",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "В сокращении I'll порядок тот же, что в I will. Здесь will стоит отдельно и перед I: will I pick.",
+          "en": "The short form I'll has the same order as I will. Here will stands alone, before I: will I pick."
+        },
+        {
+          "text": "will pick I",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Will выходит вперёд без смыслового глагола. Pick остаётся после I: will I pick.",
+          "en": "Will moves to the front without the main verb. Pick stays after I: will I pick."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_sentence",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Как подписать клип с матча: «Тор и Локи редко кого-нибудь слушают, но сегодня они послушали меня!»?",
+      "full": "Rarely do Thor and Loki listen to anyone, but today they listened to me!",
+      "options": [
+        {
+          "text": "Rarely Thor and Loki listen to anyone, but today they listened to me!",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Rarely уже в начале, а do нет. Перед Thor and Loki нужен вспомогательный глагол: rarely do Thor and Loki listen.",
+          "en": "Rarely is at the start, but do is missing. It must come before Thor and Loki: rarely do Thor and Loki listen."
+        },
+        {
+          "text": "Rarely do Thor and Loki listen to anyone, but today they listened to me!",
+          "right": true,
+          "tag": null,
+          "ru": "Подлежащее здесь из двух имён, поэтому do, а не does. Do стоит перед ним: rarely do Thor and Loki listen.",
+          "en": "The subject is two names, so it takes do, not does. Do stands before it: rarely do Thor and Loki listen."
+        },
+        {
+          "text": "Rarely listen Thor and Loki to anyone, but today they listened to me!",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "По-русски «редко слушают Тор и Локи» возможно, а по-английски listen остаётся после подлежащего.",
+          "en": "Russian allows «редко слушают Тор и Локи», but in English listen stays after the subject."
+        },
+        {
+          "text": "Rarely Thor and Loki do listen to anyone, but today they listened to me!",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Do появилось, но не там: его место перед Thor and Loki, сразу после rarely.",
+          "en": "Do is there, but in the wrong place: it goes before Thor and Loki, right after rarely."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Thank you to last night's opponents! Seldom ___ such a kind team: they waited ten minutes for our healer to get home.",
+      "full": "Thank you to last night's opponents! Seldom have we met such a kind team: they waited ten minutes for our healer to get home.",
+      "options": [
+        {
+          "text": "have we met",
+          "right": true,
+          "tag": null,
+          "ru": "Seldom («редко») в начале, поэтому have идёт перед we: have we met.",
+          "en": "Seldom, a formal word for rarely, is at the start, so have goes before we: have we met."
+        },
+        {
+          "text": "we have met",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "We have seldom met — обычный порядок. С seldom в начале have обгоняет we: have we met.",
+          "en": "We have seldom met is the usual order. With seldom at the start, have moves ahead of we: have we met."
+        },
+        {
+          "text": "did we met",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После did нужна форма meet. Met здесь идёт с have: have we met.",
+          "en": "After did you need the form meet. Here met goes with have: have we met."
+        },
+        {
+          "text": "have met we",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Met ушло вперёд вместе с have, а должно остаться после we: have we met.",
+          "en": "Met has moved to the front with have, but it must stay after we: have we met."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_reply",
+      "interest": "marvel_rivals",
+      "contrast": false,
+      "sentence": "Is Squirrel Girl really a hero? She looks so sweet!",
+      "full": "She beat Doctor Doom in the comics! Little did he expect an army of squirrels.",
+      "options": [
+        {
+          "text": "She beat Doctor Doom in the comics! Little he expected an army of squirrels.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Little открывает вторую фразу, но порядок в ней обычный. Перед he нужно did: little did he expect.",
+          "en": "Little opens the second sentence, but the order is the usual one. Did must come before he: little did he expect."
+        },
+        {
+          "text": "She beat Doctor Doom in the comics! Little did he expected an army of squirrels.",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Did уже отнесло действие к прошлому. Глаголу остаётся начальная форма: did he expect.",
+          "en": "Did has already put the action in the past. The verb takes its base form: did he expect."
+        },
+        {
+          "text": "She beat Doctor Doom in the comics! Little did he expect an army of squirrels.",
+          "right": true,
+          "tag": null,
+          "ru": "Little did he expect — «он совсем не ожидал». После little в начале did стоит перед he.",
+          "en": "Little did he expect means he did not expect it at all. After little at the start, did stands before he."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": true,
+      "sentence": "Tonight I put up twenty walls as Groot, and not once ___ an enemy. They only got in our own team's way!",
+      "full": "Tonight I put up twenty walls as Groot, and not once did they stop an enemy. They only got in our own team's way!",
+      "options": [
+        {
+          "text": "did they stop",
+          "right": true,
+          "tag": null,
+          "ru": "В первой части порядок обычный: I put up. Вторую открывает not once, и did выходит перед they.",
+          "en": "The first part has the usual order: I put up. Not once opens the second part, and did comes before they."
+        },
+        {
+          "text": "did they stopped",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Stopped — форма прошедшего, а прошедшее уже есть в did. Остаётся stop: did they stop.",
+          "en": "Stopped is a past form, but did already shows the past. That leaves stop: did they stop."
+        },
+        {
+          "text": "they stopped",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "They stopped верно в обычной фразе. Здесь впереди not once, и перед they нужно did: did they stop.",
+          "en": "They stopped is right in a plain sentence. Here not once is at the front, so did must come before they: did they stop."
+        },
+        {
+          "text": "stopped they",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Сам stopped вперёд не выходит. Перед they встаёт did, а stop идёт после: did they stop.",
+          "en": "Stopped itself does not move to the front. Did goes before they, and stop comes after: did they stop."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "Groot — живое дерево из комиксов, умеет ставить стены"
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "marvel_rivals",
+      "contrast": true,
+      "sentence": "Alina is the biggest Captain America fan in our Rivals club. Not only ___ her dog Captain, but she also made him a little shield.",
+      "full": "Alina is the biggest Captain America fan in our Rivals club. Not only did she name her dog Captain, but she also made him a little shield.",
+      "options": [
+        {
+          "text": "she named",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Обычный порядок нужен во второй части: she also made. После not only говорят did she name.",
+          "en": "The usual order belongs in the second part: she also made. After not only, say: did she name."
+        },
+        {
+          "text": "named she",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Named и she просто поменялись местами. Не хватает слова did: did she name.",
+          "en": "Named and she have simply changed places. The word did is missing: did she name."
+        },
+        {
+          "text": "did she named",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Форма named здесь лишняя: о прошлом уже говорит did. Верно did she name.",
+          "en": "The past form named is not needed here: did already tells us about the past. Say: did she name."
+        },
+        {
+          "text": "did she name",
+          "right": true,
+          "tag": null,
+          "ru": "Not only в начале даёт did she name, а после but порядок снова обычный: she also made.",
+          "en": "Not only at the start gives did she name, and after but the usual order is back: she also made."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "Five stars for Dr Weiss! Never ___ so much in a dentist's chair.",
+      "full": "Five stars for Dr Weiss! Never have I laughed so much in a dentist's chair.",
+      "options": [
+        {
+          "text": "have I laughed",
+          "right": true,
+          "tag": null,
+          "ru": "Never в начале фразы делает похвалу ярче, а have при этом выходит перед I.",
+          "en": "Never at the start makes the praise stronger, and have then comes before I."
+        },
+        {
+          "text": "I have laughed",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "I have — порядок обычной фразы без never в начале. Здесь нужно have I laughed.",
+          "en": "I have is the order of a plain sentence without never at the start. Here you need have I laughed."
+        },
+        {
+          "text": "did I laughed",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Did и laughed вместе не стоят: после did нужна форма laugh. Здесь верно have I laughed.",
+          "en": "Did and laughed do not go together: did needs the form laugh. The right form here is have I laughed."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "Our cat was so brave at the vet's. Not once ___. The big dog next to us cried the whole time!",
+      "full": "Our cat was so brave at the vet's. Not once did she complain. The big dog next to us cried the whole time!",
+      "options": [
+        {
+          "text": "she complained",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Not once стоит первым, поэтому нужен помощник did, и он идёт перед she: did she complain.",
+          "en": "Not once comes first, so you need the helper did, and it goes before she: did she complain."
+        },
+        {
+          "text": "did she complained",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Did в этой фразе и есть прошедшее время. У глагола его уже нет: did she complain.",
+          "en": "Did is the past tense in this sentence. The verb does not show it again: did she complain."
+        },
+        {
+          "text": "did she complain",
+          "right": true,
+          "tag": null,
+          "ru": "Not once («ни разу») открывает фразу, и дальше всё как в вопросе: did she complain.",
+          "en": "Not once means not a single time. It opens the sentence, and the rest is like a question: did she complain."
+        },
+        {
+          "text": "complained she",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Complained не может занять место перед she. Туда встаёт did: did she complain.",
+          "en": "Complained cannot take the place before she. Did goes there: did she complain."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_sentence",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "Как написать медсёстрам: «Вы не только ухаживали за моей мамой, но и запомнили, какой чай она любит»?",
+      "full": "Not only did you look after my mum, but you also remembered how she likes her tea.",
+      "options": [
+        {
+          "text": "Not only looked you after my mum, but you also remembered how she likes her tea.",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Looked переставлено через you, как в «ухаживали вы». Английский ставит вперёд did, а look остаётся после you.",
+          "en": "Looked has jumped over you, as in «ухаживали вы». English puts did there, and look stays after you."
+        },
+        {
+          "text": "Not only did you look after my mum, but you also remembered how she likes her tea.",
+          "right": true,
+          "tag": null,
+          "ru": "Not only did you look after — после not only идёт did. Во второй части порядок обычный: but you also remembered.",
+          "en": "Not only did you look after: did follows not only. The second part has the usual order: but you also remembered."
+        },
+        {
+          "text": "Not only did you looked after my mum, but you also remembered how she likes her tea.",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Между did и глаголом стоит you, но правило то же: после did начальная форма, did you look after.",
+          "en": "You stands between did and the verb, but the rule is the same: did takes the base form, did you look after."
+        },
+        {
+          "text": "Not only you looked after my mum, but you also remembered how she likes her tea.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "«Вы не только ухаживали» начинается с «вы», а английская фраза с not only. Поэтому дальше did you look after.",
+          "en": "The Russian sentence starts with «вы», but the English one starts with not only. That is why you need did you look after."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "Nurses are superstitious. Never ___ one say the word \"quiet\" on a night shift.",
+      "full": "Nurses are superstitious. Never will you hear one say the word \"quiet\" on a night shift.",
+      "options": [
+        {
+          "text": "you will hear",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Will осталось на своём обычном месте после you. С never в начале оно идёт перед you.",
+          "en": "Will is still in its usual place after you. With never at the start, it goes before you."
+        },
+        {
+          "text": "will hear you",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Hear ставят после you, а перед you выходит только will: will you hear.",
+          "en": "Hear goes after you, and only will comes before you: will you hear."
+        },
+        {
+          "text": "will you hear",
+          "right": true,
+          "tag": null,
+          "ru": "Never открывает фразу, поэтому will и you меняются местами: will you hear.",
+          "en": "Never opens the sentence, so will and you change places: will you hear."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "superstitious — суеверный"
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "Seldom ___ you how to calm a frightened patient. I learned that from our nurses.",
+      "full": "Seldom does a textbook tell you how to calm a frightened patient. I learned that from our nurses.",
+      "options": [
+        {
+          "text": "a textbook tells",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Сразу после seldom стоит подлежащее, а перед ним должно быть does: does a textbook tell.",
+          "en": "The subject comes straight after seldom, but does must stand before it: does a textbook tell."
+        },
+        {
+          "text": "does a textbook tell",
+          "right": true,
+          "tag": null,
+          "ru": "Seldom — книжное «редко». В начале фразы после него идёт does, а tell стоит без -s.",
+          "en": "Seldom is a bookish word for rarely. At the start, does follows it, and tell has no -s."
+        },
+        {
+          "text": "a textbook does tell",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Does должно стоять перед a textbook, а не после: does a textbook tell.",
+          "en": "Does must stand before a textbook, not after it: does a textbook tell."
+        },
+        {
+          "text": "tells a textbook",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Tells встало на место, которое в английском занимает does: does a textbook tell.",
+          "en": "Tells has taken the place that belongs to does in English: does a textbook tell."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_meaning",
+      "interest": "medicine",
+      "contrast": false,
+      "sentence": "Little does Dr Novak know that half the town is coming to his retirement party.",
+      "full": "Little does Dr Novak know that half the town is coming to his retirement party. — Доктор Новак и не подозревает, что на его проводы на пенсию придёт полгорода.",
+      "options": [
+        {
+          "text": "Доктор Новак мало знает о тех, кто придёт на его проводы на пенсию.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Little здесь не «мало». Когда за ним идёт does ... know, оно значит «совсем не»: он об этом и не догадывается.",
+          "en": "Little is not a small amount here. When does ... know follows it, it means not at all: he has no idea about it."
+        },
+        {
+          "text": "Знает ли доктор Новак, что на его проводы на пенсию придёт полгорода?",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Does перед подлежащим похоже на вопрос, но его вызвало little в начале. Это утверждение.",
+          "en": "Does before the subject looks like a question, but little at the start is the reason for it. This is a statement."
+        },
+        {
+          "text": "Доктор Новак и не подозревает, что на его проводы на пенсию придёт полгорода.",
+          "right": true,
+          "tag": null,
+          "ru": "Little does he know — «он и не подозревает». Порядок слов как в вопросе, а смысл отрицательный.",
+          "en": "Little does he know means he has no idea. The word order is like a question, and the meaning is negative."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_reply",
+      "interest": "medicine",
+      "contrast": true,
+      "sentence": "All your friends work in offices now. Are you never jealous?",
+      "full": "Sometimes. But never would I swap my patients for spreadsheets!",
+      "options": [
+        {
+          "text": "Sometimes. But never would I swap my patients for spreadsheets!",
+          "right": true,
+          "tag": null,
+          "ru": "Would стоит перед I, потому что часть после but открывает never: never would I swap.",
+          "en": "Would stands before I because never opens the part after but: never would I swap."
+        },
+        {
+          "text": "Sometimes. But never I would swap my patients for spreadsheets!",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "I would never swap — верно. А если never идёт перед подлежащим, то would тоже: never would I swap.",
+          "en": "I would never swap is right. But when never goes before the subject, would does too: never would I swap."
+        },
+        {
+          "text": "Sometimes. But never would swap I my patients for spreadsheets!",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Swap не выходит вперёд вместе с would. После would сразу стоит I: never would I swap.",
+          "en": "Swap does not move to the front with would. I comes straight after would: never would I swap."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "medicine",
+      "contrast": true,
+      "sentence": "Thank you all for my first month on the ward. Not once ___ alone with a difficult case.",
+      "full": "Thank you all for my first month on the ward. Not once was I left alone with a difficult case.",
+      "options": [
+        {
+          "text": "I was left",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Not once перед I меняет порядок: сначала was, потом I. Без not once в начале I was left было бы верно.",
+          "en": "Not once before I changes the order: first was, then I. Without not once at the start, I was left is right."
+        },
+        {
+          "text": "was I left",
+          "right": true,
+          "tag": null,
+          "ru": "В пассиве вперёд выходит was, а left остаётся после подлежащего: was I left.",
+          "en": "In the passive, was moves to the front, and left stays after the subject: was I left."
+        },
+        {
+          "text": "was left I",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Was left не переносят целиком. Перед I стоит только was: was I left.",
+          "en": "Was left does not move as a whole. Only was stands before I: was I left."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Not once ___ on my laptop. It saves that for demos.",
+      "full": "Not once has the app crashed on my laptop. It saves that for demos.",
+      "options": [
+        {
+          "text": "the app has crashed",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Подлежащее стоит сразу после not once, а между ними должно быть has: has the app crashed.",
+          "en": "The subject comes straight after not once, but has must stand between them: has the app crashed."
+        },
+        {
+          "text": "did the app crashed",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После did нет окончания -ed. Crashed сочетается с has: has the app crashed.",
+          "en": "There is no -ed after did. Crashed goes with has: has the app crashed."
+        },
+        {
+          "text": "has crashed the app",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Has выходит вперёд, а crashed ждёт после подлежащего: has the app crashed.",
+          "en": "Has moves to the front, and crashed waits after the subject: has the app crashed."
+        },
+        {
+          "text": "has the app crashed",
+          "right": true,
+          "tag": null,
+          "ru": "Not once в начале фразы, поэтому has идёт перед the app, как в вопросе.",
+          "en": "Not once is at the start, so has goes before the app, as in a question."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Why did the whole site go down when we moved that old desk?",
+      "full": "There was a laptop under it. Little did anyone realise that it was our server!",
+      "options": [
+        {
+          "text": "There was a laptop under it. Little anyone realised that it was our server!",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "После little в начале подлежащее anyone не может идти сразу: перед ним нужно did.",
+          "en": "After little at the start, the subject anyone cannot come straight away: did must stand before it."
+        },
+        {
+          "text": "There was a laptop under it. Little realised anyone that it was our server!",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Realised стоит там, где должно быть did. Верно little did anyone realise.",
+          "en": "Realised stands in the place of did. Say: little did anyone realise."
+        },
+        {
+          "text": "There was a laptop under it. Little did anyone realise that it was our server!",
+          "right": true,
+          "tag": null,
+          "ru": "Little did anyone realise — «никто и не догадывался». Little в начале вызвало порядок как в вопросе.",
+          "en": "Little did anyone realise means nobody had any idea. Little at the start brings question order."
+        },
+        {
+          "text": "There was a laptop under it. Little did anyone realised that it was our server!",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Форма realised повторяет то, что уже сказало did. Нужна начальная форма: did anyone realise.",
+          "en": "The form realised repeats the job of did. Use the base form: did anyone realise."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_sentence",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Как написать в отзыве на умную лампу: «В инструкции девяносто страниц. И ни разу не сказано, как включить свет»?",
+      "full": "The manual is ninety pages long. Not once does it say how to turn the light on.",
+      "options": [
+        {
+          "text": "The manual is ninety pages long. Not once says it how to turn the light on.",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Says поменялось местами с it. В настоящем времени перед it встаёт does, а у say нет -s.",
+          "en": "Says has changed places with it. In the present, does stands before it, and say has no -s."
+        },
+        {
+          "text": "The manual is ninety pages long. Not once does it say how to turn the light on.",
+          "right": true,
+          "tag": null,
+          "ru": "Not once («ни разу») открывает вторую фразу, поэтому порядок в ней как в вопросе: does it say.",
+          "en": "Not once means not a single time. It opens the second sentence, so the order is like a question: does it say."
+        },
+        {
+          "text": "The manual is ninety pages long. Not once it says how to turn the light on.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Обе фразы построены как утверждение. Вторую открывает not once, поэтому в ней нужно does it say.",
+          "en": "Both sentences have statement order. Not once opens the second one, so it needs does it say."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "I make websites, and my rule is simple. Never ___ music without asking.",
+      "full": "I make websites, and my rule is simple. Never should a page play music without asking.",
+      "options": [
+        {
+          "text": "should a page play",
+          "right": true,
+          "tag": null,
+          "ru": "Правило начинается с never, поэтому should стоит перед a page: should a page play.",
+          "en": "The rule starts with never, so should stands before a page: should a page play."
+        },
+        {
+          "text": "a page should play",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "A page should never play — обычный порядок. Но never ушло в начало, и should теперь идёт перед a page.",
+          "en": "A page should never play has the usual order. But never has moved to the start, and now should goes before a page."
+        },
+        {
+          "text": "should play a page",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Should и play не выходят вперёд парой. Play остаётся после подлежащего: should a page play.",
+          "en": "Should and play do not move to the front as a pair. Play stays after the subject: should a page play."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "I recommend Marta without hesitation. Seldom ___ with anyone who explains code so clearly.",
+      "full": "I recommend Marta without hesitation. Seldom have I worked with anyone who explains code so clearly.",
+      "options": [
+        {
+          "text": "I have worked",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Seldom вынесено в начало, а have всё ещё стоит после I. Нужно have I worked.",
+          "en": "Seldom has moved to the start, but have is still after I. Say: have I worked."
+        },
+        {
+          "text": "have I worked",
+          "right": true,
+          "tag": null,
+          "ru": "Seldom в начале звучит официально, как и нужно в рекомендации, и have идёт перед I.",
+          "en": "Seldom at the start sounds formal, which suits a recommendation, and have goes before I."
+        },
+        {
+          "text": "did I worked",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Worked после did — лишнее прошедшее. Эта форма нужна с have: have I worked.",
+          "en": "Worked after did is one past form too many. This form goes with have: have I worked."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_sentence",
+      "interest": "tech",
+      "contrast": false,
+      "sentence": "Как написать клиентам: «Приносим извинения за сегодняшнее утро. Наш сервис ещё никогда не был недоступен так долго»?",
+      "full": "We apologise for this morning. Never before has our service been down for so long.",
+      "options": [
+        {
+          "text": "We apologise for this morning. Never before our service has been down for so long.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Never before в начале, но has осталось после our service. Нужно never before has our service been.",
+          "en": "Never before is at the start, but has is still after our service. Say: never before has our service been."
+        },
+        {
+          "text": "We apologise for this morning. Never before has been our service down for so long.",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Has been не идёт вперёд целиком. Been стоит после подлежащего: has our service been.",
+          "en": "Has been does not move as a whole. Been stands after the subject: has our service been."
+        },
+        {
+          "text": "We apologise for this morning. Never before has our service been down for so long.",
+          "right": true,
+          "tag": null,
+          "ru": "Never before, потом has, потом подлежащее our service и только потом been down.",
+          "en": "Never before, then has, then the subject our service, and only then been down."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "tech",
+      "contrast": true,
+      "sentence": "Everyone here wants good documentation, but rarely ___ any.",
+      "full": "Everyone here wants good documentation, but rarely do we write any.",
+      "options": [
+        {
+          "text": "do we write",
+          "right": true,
+          "tag": null,
+          "ru": "В части до but порядок обычный. Вторая часть начинается с rarely, и порядок как в вопросе: do we write.",
+          "en": "The part before but has the usual order. The second part starts with rarely, so it needs question order: do we write."
+        },
+        {
+          "text": "we write",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Первая часть начинается с подлежащего everyone, а эта с rarely. Поэтому перед we нужно do.",
+          "en": "The first part starts with its subject, everyone, but this one starts with rarely. So do must come before we."
+        },
+        {
+          "text": "write we",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Write не меняется местами с we. Перед we появляется do: do we write.",
+          "en": "Write does not change places with we. Do appears before we: do we write."
+        },
+        {
+          "text": "we do write",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Такое do усиливает утверждение, а rarely в начале ставит его перед we: do we write.",
+          "en": "Do in this place makes a statement stronger, but rarely at the start puts it before we: do we write."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_reply",
+      "interest": "tech",
+      "contrast": true,
+      "sentence": "So whose bug was it in the end?",
+      "full": "Not only was it mine, I had also written the test that missed it!",
+      "options": [
+        {
+          "text": "Not only it was mine, I had also written the test that missed it!",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "It was — порядок утверждения. Сразу после not only нужно was it, а вот I had во второй части верно.",
+          "en": "It was is statement order. Right after not only you need was it, while in the second part, I had is right."
+        },
+        {
+          "text": "Not only it was mine, had I also written the test that missed it!",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Инверсию сделали во второй части, а нужна она в первой: not only was it mine, I had also written.",
+          "en": "The inversion is in the second part, but it belongs in the first: not only was it mine, I had also written."
+        },
+        {
+          "text": "Not only was it mine, I had also written the test that missed it!",
+          "right": true,
+          "tag": null,
+          "ru": "Not only даёт инверсию только в своей части: was it mine. Во второй остаётся I had.",
+          "en": "Not only brings inversion only in its own part: was it mine. The second part keeps I had."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "What got you the job in the end?",
+      "full": "The story of my worst mistake. Little did I suspect that they would love it.",
+      "options": [
+        {
+          "text": "The story of my worst mistake. Little I suspected that they would love it.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Little здесь отрицание, и с ним в начале порядок меняется: little did I suspect.",
+          "en": "Little is negative here, and with it at the start the order changes: little did I suspect."
+        },
+        {
+          "text": "The story of my worst mistake. Little did I suspected that they would love it.",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После did -ed не нужно, даже если речь о прошлом: little did I suspect.",
+          "en": "After did you do not need -ed, even when you talk about the past: little did I suspect."
+        },
+        {
+          "text": "The story of my worst mistake. Little did I suspect that they would love it.",
+          "right": true,
+          "tag": null,
+          "ru": "Little did I suspect — «я и не подозревал(а)». Did стоит перед I, suspect в начальной форме.",
+          "en": "Little did I suspect means I had no idea. Did stands before I, and suspect is in the base form."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "We talked for a whole hour, and not once ___ the gap in my CV.",
+      "full": "We talked for a whole hour, and not once did they mention the gap in my CV.",
+      "options": [
+        {
+          "text": "did they mention",
+          "right": true,
+          "tag": null,
+          "ru": "Вторую часть открывает not once («ни разу»), поэтому did they mention, как в вопросе.",
+          "en": "Not once means not a single time. It opens the second part, so you need question order: did they mention."
+        },
+        {
+          "text": "they mentioned",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "В первой части we talked верно, но вторая начинается с not once. Нужно did перед they.",
+          "en": "In the first part, we talked is right, but the second starts with not once. Did must come before they."
+        },
+        {
+          "text": "did they mentioned",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Один раз прошедшее уже отмечено словом did. Дальше просто mention.",
+          "en": "The word did has already marked the past once. After it, just say mention."
+        },
+        {
+          "text": "mentioned they",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Глагол mentioned не ставят перед they. Эту роль берёт на себя did: did they mention.",
+          "en": "The verb mentioned does not go before they. Did takes that role: did they mention."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "My interview is in an hour. Never ___ a shirt so carefully!",
+      "full": "My interview is in an hour. Never have I ironed a shirt so carefully!",
+      "options": [
+        {
+          "text": "I have ironed",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Have стоит после I, как в утверждении. Но фраза начинается с never: have I ironed.",
+          "en": "Have stands after I, as in a statement. But the sentence starts with never: have I ironed."
+        },
+        {
+          "text": "have I ironed",
+          "right": true,
+          "tag": null,
+          "ru": "Never вынесли в начало для выразительности, и have теперь идёт перед I.",
+          "en": "Never has moved to the start for effect, and now have goes before I."
+        },
+        {
+          "text": "have ironed I",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Ironed остаётся на своём месте, после I. Вперёд выходит только have.",
+          "en": "Ironed stays in its place, after I. Only have moves to the front."
+        },
+        {
+          "text": "did I ironed",
+          "right": false,
+          "tag": "did-past",
+          "ru": "С did было бы iron, без -ed. Форма ironed нужна после have: have I ironed.",
+          "en": "After did, the form is iron, with no -ed. Ironed goes with have: have I ironed."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_sentence",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Как написать в сопроводительном письме: «Я не только говорю по-турецки, но и хорошо знаю турецкий рынок»?",
+      "full": "Not only do I speak Turkish, but I also know the Turkish market well.",
+      "options": [
+        {
+          "text": "Not only I speak Turkish, but I also know the Turkish market well.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "«Я» по-русски стоит первым, а здесь первым стоит not only. За ним идёт do, потом I.",
+          "en": "In Russian «я» comes first, but here not only comes first. Do follows it, and then I."
+        },
+        {
+          "text": "Not only do I speak Turkish, but I also know the Turkish market well.",
+          "right": true,
+          "tag": null,
+          "ru": "Not only do I speak: порядок как в вопросе. После but обычный: I also know.",
+          "en": "Not only do I speak: the order is like a question. After but it is the usual one: I also know."
+        },
+        {
+          "text": "Not only speak I Turkish, but I also know the Turkish market well.",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Speak перед I — так современный английский не строит ни вопросов, ни таких фраз. Нужно do I speak.",
+          "en": "Speak before I: modern English makes neither questions nor sentences like this one that way. Say: do I speak."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Congratulations on reaching the final round! Never before ___ applied for one position here.",
+      "full": "Congratulations on reaching the final round! Never before have so many people applied for one position here.",
+      "options": [
+        {
+          "text": "so many people have",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Подлежащее so many people стоит перед have. После never before в начале have идёт перед ним.",
+          "en": "The subject so many people stands before have. After never before at the start, have goes before it."
+        },
+        {
+          "text": "did so many people",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Дальше стоит applied, а после did нужна форма apply. С applied сочетается have: have so many people applied.",
+          "en": "Applied comes next, but did needs the form apply. Applied goes with have: have so many people applied."
+        },
+        {
+          "text": "have so many people",
+          "right": true,
+          "tag": null,
+          "ru": "Have выходит перед подлежащим so many people, потому что в начале never before.",
+          "en": "Have comes before the subject so many people because never before is at the start."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_sentence",
+      "interest": "interviews",
+      "contrast": false,
+      "sentence": "Как написать в блоге рекрутера: «Кандидаты редко признаются, что чего-то не знают. Зоя призналась, и мы её взяли»?",
+      "full": "Seldom do candidates admit that they don't know something. Zoya did, and we hired her.",
+      "options": [
+        {
+          "text": "Seldom do candidates admit that they don't know something. Zoya did, and we hired her.",
+          "right": true,
+          "tag": null,
+          "ru": "Seldom открывает фразу, поэтому do стоит перед candidates: seldom do candidates admit.",
+          "en": "Seldom opens the sentence, so do stands before candidates: seldom do candidates admit."
+        },
+        {
+          "text": "Seldom admit candidates that they don't know something. Zoya did, and we hired her.",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "«Редко признаются кандидаты» — русский порядок. В английском перед candidates стоит do, а не admit.",
+          "en": "«Редко признаются кандидаты» is Russian order. In English do, not admit, stands before candidates."
+        },
+        {
+          "text": "Seldom candidates admit that they don't know something. Zoya did, and we hired her.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Candidates seldom admit — верно. Когда seldom в начале, перед candidates добавляют do.",
+          "en": "Candidates seldom admit is right. When seldom is at the start, add do before candidates."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "interviews",
+      "contrast": true,
+      "sentence": "We loved your answers. Rarely ___ anyone a job on the spot, but today we're making an exception.",
+      "full": "We loved your answers. Rarely do we offer anyone a job on the spot, but today we're making an exception.",
+      "options": [
+        {
+          "text": "we offer",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "В первой фразе we loved верно: она начинается с we. Вторую открывает rarely, и do идёт перед we: do we offer.",
+          "en": "In the first sentence, we loved is right: it starts with we. Rarely opens the second one, so do goes before we: do we offer."
+        },
+        {
+          "text": "offer we",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Смысловой глагол offer вперёд не выходит. Перед we встаёт do, а offer идёт после: do we offer.",
+          "en": "The main verb offer does not move to the front. Do goes before we, and offer comes after: do we offer."
+        },
+        {
+          "text": "do we offer",
+          "right": true,
+          "tag": null,
+          "ru": "Rarely («редко») открывает вторую фразу, поэтому порядок в ней как в вопросе: do we offer.",
+          "en": "Rarely opens the second sentence, so its order is like a question: do we offer."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "on the spot — сразу, на месте"
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_reply",
+      "interest": "interviews",
+      "contrast": true,
+      "sentence": "So? Did they call you back?",
+      "full": "Yes! Not only did I get the job, I also start tomorrow!",
+      "options": [
+        {
+          "text": "Yes! Not only did I get the job, I also start tomorrow!",
+          "right": true,
+          "tag": null,
+          "ru": "Did I get стоит в части с not only. Вторая часть обычная: I also start.",
+          "en": "Did I get stands in the part with not only. The second part is a plain statement: I also start."
+        },
+        {
+          "text": "Yes! Not only did I got the job, I also start tomorrow!",
+          "right": false,
+          "tag": "did-past",
+          "ru": "I got верно без did. С did нужна начальная форма: did I get.",
+          "en": "I got is right without did. With did you need the base form: did I get."
+        },
+        {
+          "text": "Yes! Not only I got the job, I also start tomorrow!",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Порядок I got годится, если фраза начинается с I. Эта начинается с not only: did I get.",
+          "en": "The order I got works when the sentence starts with I. This one starts with not only: did I get."
+        },
+        {
+          "text": "Yes! Not only I got the job, do I also start tomorrow!",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Вспомогательный глагол нужен в первой части, после not only, а не во второй: did I get, I also start.",
+          "en": "The helping verb belongs in the first part, after not only, not in the second: did I get, I also start."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Olya thinks you're angry with her. Never ___ so much confusion!",
+      "full": "Olya thinks you're angry with her. Never has one emoji caused so much confusion!",
+      "options": [
+        {
+          "text": "one emoji has caused",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Has должно стоять перед one emoji, ведь фразу открывает never: has one emoji caused.",
+          "en": "Has must stand before one emoji, because never opens the sentence: has one emoji caused."
+        },
+        {
+          "text": "has caused one emoji",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Caused вынесли вперёд вместе с has. Оно идёт после подлежащего: has one emoji caused.",
+          "en": "Caused has moved to the front with has. It goes after the subject: has one emoji caused."
+        },
+        {
+          "text": "has one emoji caused",
+          "right": true,
+          "tag": null,
+          "ru": "Never в начале, за ним has, потом подлежащее one emoji и caused.",
+          "en": "Never is at the start, has follows it, and then come the subject one emoji and caused."
+        },
+        {
+          "text": "did one emoji caused",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После did говорят cause. Caused стоит с has: has one emoji caused.",
+          "en": "After did, say cause. Caused goes with has: has one emoji caused."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как в шутку торжественно ответить другу: «Редко ты отвечаешь кому-нибудь до полудня. Всё в порядке?»?",
+      "full": "Rarely do you answer anyone before noon. Is everything all right?",
+      "options": [
+        {
+          "text": "Rarely do you answer anyone before noon. Is everything all right?",
+          "right": true,
+          "tag": null,
+          "ru": "Rarely в начале, поэтому порядок как в вопросе: do you answer. Но сам вопрос только во второй фразе.",
+          "en": "Rarely is at the start, so the order is like a question: do you answer. The real question is only the second sentence."
+        },
+        {
+          "text": "Rarely you answer anyone before noon. Is everything all right?",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "По-русски «редко ты отвечаешь» верно, а по-английски после rarely в начале нужно do.",
+          "en": "Russian says «редко ты отвечаешь», but English needs do after rarely at the start."
+        },
+        {
+          "text": "Rarely answer you anyone before noon. Is everything all right?",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Answer перешло через you. Туда ставят do, а answer остаётся на месте: do you answer.",
+          "en": "Answer has jumped over you. Do goes there, and answer stays in its place: do you answer."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Let's quickly choose a place for dinner, right here in the chat!",
+      "full": "Quickly? Not once has this group agreed on anything in under an hour.",
+      "options": [
+        {
+          "text": "Quickly? Not once this group has agreed on anything in under an hour.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "This group has — порядок утверждения. С not once в начале нужно has this group agreed.",
+          "en": "This group has is statement order. With not once at the start, say: has this group agreed."
+        },
+        {
+          "text": "Quickly? Not once has this group agreed on anything in under an hour.",
+          "right": true,
+          "tag": null,
+          "ru": "Not once («ни разу») стоит в начале, поэтому has идёт перед this group.",
+          "en": "Not once means not a single time. It stands at the start, so has goes before this group."
+        },
+        {
+          "text": "Quickly? Not once did this group agreed on anything in under an hour.",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Did и agreed не сочетаются: после did нужно agree. Здесь верно has this group agreed.",
+          "en": "Did and agreed do not go together: did needs agree. The right form here is has this group agreed."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Thank you! Not only ___ my birthday, you also wrote me a poem.",
+      "full": "Thank you! Not only did you remember my birthday, you also wrote me a poem.",
+      "options": [
+        {
+          "text": "did you remembered",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Remembered уже прошедшая форма, и did тоже. Оставь одно: did you remember.",
+          "en": "Remembered is already a past form, and so is did. Keep only one: did you remember."
+        },
+        {
+          "text": "you remembered",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "You remembered стоит как в обычной фразе. После not only в начале вперёд идёт did.",
+          "en": "You remembered is the order of a plain sentence. After not only at the start, did goes first."
+        },
+        {
+          "text": "remembered you",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Remembered перед you не ставят. Вопрос строят через did, и эту фразу тоже: did you remember.",
+          "en": "Remembered does not go before you. A question takes did, and so does this sentence: did you remember."
+        },
+        {
+          "text": "did you remember",
+          "right": true,
+          "tag": null,
+          "ru": "Not only в начале требует порядка как в вопросе: did you remember. После запятой он обычный: you also wrote.",
+          "en": "Not only at the start needs question order: did you remember. After the comma the order is the usual one: you also wrote."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "When I sent you that silly selfie, little ___ that I would get it back on a mug.",
+      "full": "When I sent you that silly selfie, little did I dream that I would get it back on a mug.",
+      "options": [
+        {
+          "text": "I dreamed",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Главная часть начинается с little, а не с I. Поэтому перед I нужно did: did I dream.",
+          "en": "The main part starts with little, not with I. So did must come before I: did I dream."
+        },
+        {
+          "text": "did I dream",
+          "right": true,
+          "tag": null,
+          "ru": "Little did I dream — «мне и не снилось». После little порядок как в вопросе.",
+          "en": "Little did I dream means I had no idea at all. After little the order is like a question."
+        },
+        {
+          "text": "did I dreamed",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Did забирает прошедшее время себе, глаголу остаётся начальная форма dream.",
+          "en": "Did takes the past tense for itself, and the verb keeps its base form, dream."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Are you still angry with me?",
+      "full": "Never could I stay angry with someone who says sorry in hedgehog pictures.",
+      "options": [
+        {
+          "text": "Never I could stay angry with someone who says sorry in hedgehog pictures.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "I could never stay — верно. Здесь never открывает фразу, поэтому could идёт перед I.",
+          "en": "I could never stay is right. Here never opens the sentence, so could goes before I."
+        },
+        {
+          "text": "Never could stay I angry with someone who says sorry in hedgehog pictures.",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Could и stay не выходят вперёд парой. Stay стоит после I: never could I stay.",
+          "en": "Could and stay do not move to the front as a pair. Stay comes after I: never could I stay."
+        },
+        {
+          "text": "Never could I stay angry with someone who says sorry in hedgehog pictures.",
+          "right": true,
+          "tag": null,
+          "ru": "Never could I stay: после never в начале модальный глагол could стоит перед подлежащим.",
+          "en": "Never could I stay: after never at the start, the modal verb could stands before the subject."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "hedgehog — ёжик"
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": true,
+      "sentence": "Look, all nine of us are online! Never before ___ here at the same time.",
+      "full": "Look, all nine of us are online! Never before have we all been here at the same time.",
+      "options": [
+        {
+          "text": "we have all been",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "В первой фразе порядок обычный: nine of us are. Вторую открывает never before: have we all been.",
+          "en": "The first sentence has the usual order: nine of us are. Never before opens the second one: have we all been."
+        },
+        {
+          "text": "have we all been",
+          "right": true,
+          "tag": null,
+          "ru": "Never before в начале, поэтому have идёт перед we, а all been остаётся после.",
+          "en": "Never before is at the start, so have goes before we, and all been stays after it."
+        },
+        {
+          "text": "have all been we",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Вперёд выходит только have, а здесь за ним ушло и been. Нужно have we all been.",
+          "en": "Only have moves to the front, but here been has followed it. Say: have we all been."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": true,
+      "sentence": "Are you coming on Saturday?",
+      "full": "Not only will I come, I'll also help you cook.",
+      "options": [
+        {
+          "text": "Not only I will come, I'll also help you cook.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "I will и I'll — один и тот же порядок. Во второй части он верен, а после not only нужно will I.",
+          "en": "I will and I'll have the same order. It is right in the second part, but after not only you need will I."
+        },
+        {
+          "text": "Not only I will come, will I also help you cook.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Will I нужно после not only, а во второй части I'll. Здесь всё наоборот.",
+          "en": "Will I belongs after not only, and I'll in the second part. Here it is the other way round."
+        },
+        {
+          "text": "Not only will I come, I'll also help you cook.",
+          "right": true,
+          "tag": null,
+          "ru": "После not only will выходит перед I, а во второй части порядок обычный: I'll also help.",
+          "en": "After not only, will comes before I, and the second part has the usual order: I'll also help."
+        },
+        {
+          "text": "Not only will come I, I'll also help you cook.",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Come не переносят перед I вместе с will. Нужно not only will I come.",
+          "en": "Come does not move before I together with will. Say: not only will I come."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "There it is! Never ___ looked so beautiful!",
+      "full": "There it is! Never has an old suitcase looked so beautiful!",
+      "options": [
+        {
+          "text": "has an old suitcase",
+          "right": true,
+          "tag": null,
+          "ru": "Фраза начинается с never, поэтому has стоит перед an old suitcase, а looked после.",
+          "en": "The sentence starts with never, so has stands before an old suitcase, and looked after it."
+        },
+        {
+          "text": "an old suitcase has",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Has осталось после подлежащего an old suitcase. Never в начале ставит has перед ним.",
+          "en": "Has is still after the subject, an old suitcase. Never at the start puts has before it."
+        },
+        {
+          "text": "did an old suitcase",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После did было бы look, а здесь looked. Эта форма сочетается с has: has an old suitcase looked.",
+          "en": "After did you would need look, but here you see looked. This form goes with has: has an old suitcase looked."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_reply",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "Can this old jeep really take us up the mountain?",
+      "full": "She's older than me, but rarely does she let anyone down!",
+      "options": [
+        {
+          "text": "She's older than me, but rarely she lets anyone down!",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Часть после but открывает rarely, а порядок в ней остался обычным. Перед she нужно does: rarely does she let.",
+          "en": "Rarely opens the part after but, yet the order there is still the usual one. Does must come before she: rarely does she let."
+        },
+        {
+          "text": "She's older than me, but rarely lets she anyone down!",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Смысловой глагол вперёд не выходит. Перед she встаёт does, а let стоит уже без -s: rarely does she let.",
+          "en": "The main verb does not move to the front. Does goes before she, and let has no -s: rarely does she let."
+        },
+        {
+          "text": "She's older than me, but rarely does she let anyone down!",
+          "right": true,
+          "tag": null,
+          "ru": "После rarely порядок как в вопросе: does she let. She здесь о джипе: так говорят о любимой машине.",
+          "en": "After rarely the order is like a question: does she let. She is the jeep: people say this about a car they love."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_sentence",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "Как написать в блоге: «За всю поездку никто ни разу не посмеялся над моим итальянским»?",
+      "full": "Not once on the whole trip did anyone laugh at my Italian.",
+      "options": [
+        {
+          "text": "Not once on the whole trip anyone laughed at my Italian.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Между not once и подлежащим стоит on the whole trip, но правило то же: дальше did anyone laugh.",
+          "en": "On the whole trip stands between not once and the subject, but the rule is the same: did anyone laugh follows."
+        },
+        {
+          "text": "Not once on the whole trip did anyone laugh at my Italian.",
+          "right": true,
+          "tag": null,
+          "ru": "Not once on the whole trip — всё это начало, и после него порядок как в вопросе: did anyone laugh.",
+          "en": "Not once on the whole trip is one long opening, and question order follows it: did anyone laugh."
+        },
+        {
+          "text": "Not once on the whole trip did anyone laughed at my Italian.",
+          "right": false,
+          "tag": "did-past",
+          "ru": "Did anyone laughed — двойное прошедшее. После did глагол стоит без -ed: laugh.",
+          "en": "Did anyone laughed is a double past. After did the verb has no -ed: laugh."
+        },
+        {
+          "text": "Not once on the whole trip laughed anyone at my Italian.",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Laughed заняло место перед anyone, а там должно быть did: did anyone laugh.",
+          "en": "Laughed has taken the place before anyone, but did belongs there: did anyone laugh."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "We got on the wrong bus. Little ___ that it would take us to the best beach on the island.",
+      "full": "We got on the wrong bus. Little did we guess that it would take us to the best beach on the island.",
+      "options": [
+        {
+          "text": "did we guessed",
+          "right": false,
+          "tag": "did-past",
+          "ru": "О прошлом говорит did, поэтому форма guessed здесь лишняя: did we guess.",
+          "en": "Did tells us about the past, so the form guessed is not needed here: did we guess."
+        },
+        {
+          "text": "we guessed",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "We got в первой фразе верно, а эта начинается с little. Ей нужно did we guess.",
+          "en": "In the first sentence, we got is right, but this one starts with little. It needs did we guess."
+        },
+        {
+          "text": "guessed we",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Guessed вышло вперёд само, без помощника. Помощник здесь did: did we guess.",
+          "en": "Guessed has moved to the front itself, with no helping verb. The helping verb here is did: did we guess."
+        },
+        {
+          "text": "did we guess",
+          "right": true,
+          "tag": null,
+          "ru": "Little did we guess — «мы и не догадывались». Did стоит перед we из-за little в начале.",
+          "en": "Little did we guess means we had no idea. Did stands before we because of little at the start."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_sentence",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "Как написать в отзыве: «Мы могли не только видеть море с кровати, но и слышать его»?",
+      "full": "Not only could we see the sea from our bed, we could also hear it.",
+      "options": [
+        {
+          "text": "Not only we could see the sea from our bed, we could also hear it.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "We could одинаково в обеих частях, а должно отличаться: после not only говорят could we see.",
+          "en": "We could is the same in both parts, but it must be different: after not only, say: could we see."
+        },
+        {
+          "text": "Not only could see we the sea from our bed, we could also hear it.",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Could выходит перед we одно, без see. Нужно not only could we see the sea.",
+          "en": "Could comes before we alone, without see. Say: not only could we see the sea."
+        },
+        {
+          "text": "Not only could we see the sea from our bed, we could also hear it.",
+          "right": true,
+          "tag": null,
+          "ru": "Could we see — порядок как в вопросе после not only. Дальше обычное we could also hear.",
+          "en": "Could we see is question order after not only. Then comes the plain we could also hear."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "I've moved to a small village by the sea. Seldom ___ the bakery without hearing all the local news.",
+      "full": "I've moved to a small village by the sea. Seldom do I leave the bakery without hearing all the local news.",
+      "options": [
+        {
+          "text": "do I leave",
+          "right": true,
+          "tag": null,
+          "ru": "Seldom стоит в начале, поэтому перед I нужно do: seldom do I leave.",
+          "en": "Seldom stands at the start, so do must come before I: seldom do I leave."
+        },
+        {
+          "text": "I leave",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Перед I нет вспомогательного глагола, а seldom в начале без него не обходится: do I leave.",
+          "en": "There is no helping verb before I, and seldom at the start needs one: do I leave."
+        },
+        {
+          "text": "leave I",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Leave здесь стоит как вспомогательный глагол, а это смысловой. Вперёд выходит do.",
+          "en": "Leave stands here like a helping verb, but it is a main verb. Do moves to the front."
+        },
+        {
+          "text": "I do leave",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "Do должно опередить I. После seldom порядок такой: do, I, leave.",
+          "en": "Do must come before I. After seldom the order is do, I, leave."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "fill_gap",
+      "interest": "travel",
+      "contrast": true,
+      "sentence": "I went back to the museum for my lost passport. Not only ___ it, they had also called every hotel nearby to find me.",
+      "full": "I went back to the museum for my lost passport. Not only had they found it, they had also called every hotel nearby to find me.",
+      "options": [
+        {
+          "text": "they had found",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "They had верно после запятой. Перед ней фразу открывает not only: had they found.",
+          "en": "They had is right after the comma. Before it, not only opens the sentence: had they found."
+        },
+        {
+          "text": "had they found",
+          "right": true,
+          "tag": null,
+          "ru": "Слова they и had стоят здесь дважды. Рядом с not only их порядок обратный: had they found.",
+          "en": "They and had come twice here. Next to not only their order is reversed: had they found."
+        },
+        {
+          "text": "had found they",
+          "right": false,
+          "tag": "full-verb-inverted",
+          "ru": "Found должно идти после they, вперёд выходит только had: had they found.",
+          "en": "Found must come after they, and only had moves to the front: had they found."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "c1-inversion",
+      "kind": "pick_reply",
+      "interest": "travel",
+      "contrast": true,
+      "sentence": "Do you ever regret moving abroad?",
+      "full": "I miss my friends, but never once have I regretted it.",
+      "options": [
+        {
+          "text": "I miss my friends, but never once I have regretted it.",
+          "right": false,
+          "tag": "no-inversion",
+          "ru": "В первой части I miss верно, а после but стоит never once. Нужно have I regretted.",
+          "en": "In the first part, I miss is right, but never once comes after but. Say: have I regretted."
+        },
+        {
+          "text": "I miss my friends, but never once did I regretted it.",
+          "right": false,
+          "tag": "did-past",
+          "ru": "После did нужно regret, а regretted идёт с have: never once have I regretted it.",
+          "en": "After did you need regret, and regretted goes with have: never once have I regretted it."
+        },
+        {
+          "text": "I miss my friends, but never once have I regretted it.",
+          "right": true,
+          "tag": null,
+          "ru": "Never once — «ни единого раза». Оно открывает часть после but, и have идёт перед I.",
+          "en": "Never once means not a single time. It opens the part after but, and have goes before I."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    }
+  ],
+  "placement": []
+}
