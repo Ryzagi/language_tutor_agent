@@ -53,6 +53,7 @@ The entry points read these variables through `Settings.from_env`:
 | `COACH_AI_ASK_MODEL` | The OpenAI model that answers learners' questions. | No, default `gpt-5.4-mini` |
 | `COACH_POSTHOG_KEY` | The PostHog project token (it starts with `phc_`) the worker sends the learners' events with. | No. Without it nothing is sent to PostHog |
 | `COACH_POSTHOG_HOST` | PostHog's address for events: EU Cloud's, or `https://us.i.posthog.com` for a project in the US. | No, default `https://eu.i.posthog.com` |
+| `COACH_AUDIO_URL` | The public address of the storage bucket with the recordings (Supabase: `https://<project-ref>.supabase.co/storage/v1/object/public/recordings`). Telegram fetches each recording from it once. | No. Without it nobody is asked to listen: those questions are asked in Russian |
 
 With both webhook variables set, the web process receives Telegram's updates by webhook; with neither, it takes them
 by long polling. One without the other stops it at start-up with an error naming the one missing.

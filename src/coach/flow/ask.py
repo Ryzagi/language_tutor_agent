@@ -218,6 +218,7 @@ def _prompt(tx: LearnerTx, sent: SentExercise, question: str) -> str:
         explain_lang=tx.learner.explain_lang,
         question=question,
         built=None if (built := sent.handed_in) is None else built.text,
+        heard=sent.heard,
     )
 
 

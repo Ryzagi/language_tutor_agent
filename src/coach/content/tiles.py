@@ -2,10 +2,11 @@
 that make the correct sentence and wrong ones of its options, in the order the buttons show them. What a learner builds is
 compared with those sentences by its words alone, so capital letters, commas and the final stop are never his to place;
 a wrong sentence of the exercise he builds himself keeps its mistake's tag and its explanation. ``also`` holds the other
-sentences the same words make that are right too.
+sentences the same words make that are right too. ``audio`` names the recording of the correct sentence, which he may be
+asked to build by ear.
 
-``tiles/<lang>.json`` beside this module holds them, ``{"tiles": [{"theme", "full", "tiles", "also"}, ...]}``, each
-entry naming its exercise by its theme and its correct sentence. ``with_tiles`` puts them on the exercises; an entry
+``tiles/<lang>.json`` beside this module holds them, ``{"tiles": [{"theme", "full", "tiles", "also", "audio"}, ...]}``,
+``audio`` left out where there is no recording, each entry naming its exercise by its theme and its correct sentence. ``with_tiles`` puts them on the exercises; an entry
 whose exercise is not there is left out, and ``tile_faults`` names what is wrong with an entry."""
 
 import json
@@ -21,6 +22,7 @@ from coach.content.model import Exercise, ExerciseKind
 TILES = Path(__file__).resolve().with_name("tiles")
 FEWEST, MOST = 4, 9  # buttons under one question
 WIDEST = 22  # characters on one button
+_AUDIO = re.compile(r"[a-z]{2}/[0-9a-f]{20}\.ogg")  # a recording's path in the storage bucket
 _CJK = r"\u3400-\u9fff"
 _WORD = re.compile(rf"[{_CJK}]|[^\W_{_CJK}]+(?:['.:,-][^\W_{_CJK}]+)*")  # a Chinese character is a word of its own
 
@@ -92,7 +94,7 @@ def with_tiles(exercises: Sequence[Exercise], lang: str) -> list[Exercise]:
     """``exercises`` of ``lang``, those with an entry in its file carrying their tiles."""
     entries = {(item["theme"], item["full"]): item for item in read_tiles(lang)}
     return [
-        replace(ex, tiles=tuple(entry["tiles"]), also=tuple(entry["also"]))
+        replace(ex, tiles=tuple(entry["tiles"]), also=tuple(entry["also"]), audio=entry.get("audio"))
         if ex.kind is ExerciseKind.PICK_SENTENCE and (entry := entries.get((ex.theme_id, ex.full_sentence)))
         else ex
         for ex in exercises
@@ -130,5 +132,7 @@ def tile_faults(entry: Mapping[str, Any], ex: Exercise | None) -> Iterator[str]:
     for other in also:
         if words(other) in sentences:
             yield f"{other!r} is one of its options already"
+    if "audio" in entry and not _AUDIO.fullmatch(entry["audio"]):
+        yield f"{entry['audio']!r} is no path of a recording"
     if judge(ex, range(len(tiles))).option is not None:
         yield "the tiles, as they are shown, already stand in the order of one of its sentences"

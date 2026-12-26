@@ -84,12 +84,21 @@ class Screen:
 
 
 @dataclass(frozen=True)
+class Voice:
+    """A recording sent as a voice message right before its message."""
+
+    path: str  # in the storage bucket
+    unheard: Screen  # what the message shows when the recording could not be sent
+
+
+@dataclass(frozen=True)
 class Send:
     screen: Screen
     sent_serial: int | None = None  # record the message id on this sent row
     marks: Mapping[str, int] = field(default_factory=dict)  # learners.mark_shown(**marks) once Telegram accepted it
     silent: bool = False  # sent without sound (Telegram's disable_notification): a friend's notice wakes nobody
     reply_to: int | None = None  # his message this one answers, shown above it; sent all the same when it is gone
+    voice: Voice | None = None
 
 
 @dataclass(frozen=True)
@@ -107,8 +116,8 @@ Out = Send | Edit | Toast
 
 
 def sends_to_json(sends: Sequence[Send]) -> list[dict[str, Any]]:
-    """The JSON form of ``sends``, as the outbox stores them; a button's URL only when it has one, and ``silent`` and
-    ``reply_to`` only on a send that has them, so every other send is stored as it always was."""
+    """The JSON form of ``sends``, as the outbox stores them; a button's URL only when it has one, and ``silent``,
+    ``reply_to`` and ``voice`` only on a send that has them, so every other send is stored as it always was."""
     return [_send_to_json(send) for send in sends]
 
 
@@ -117,26 +126,29 @@ def sends_from_json(data: Sequence[Mapping[str, Any]]) -> tuple[Send, ...]:
     a send stored without ``silent``, as every row queued before sends could be silent, goes with sound."""
     return tuple(
         Send(
-            Screen(
-                item["text"],
-                tuple(
-                    tuple(Button(button["text"], button["data"], button.get("url")) for button in row)
-                    for row in item["rows"]
-                ),
-            ),
+            _screen_from_json(item),
             sent_serial=item["sent_serial"],
             marks=dict(item["marks"]),
             silent=bool(item.get("silent", False)),
             reply_to=item.get("reply_to"),
+            voice=Voice(voice["path"], _screen_from_json(voice)) if (voice := item.get("voice")) else None,
         )
         for item in data
     )
 
 
+def _screen_from_json(data: Mapping[str, Any]) -> Screen:
+    rows = (tuple(Button(b["text"], b["data"], b.get("url")) for b in row) for row in data["rows"])
+    return Screen(data["text"], tuple(rows))
+
+
+def _screen_to_json(screen: Screen) -> dict[str, Any]:
+    return {"text": screen.text, "rows": [[_button_to_json(button) for button in row] for row in screen.rows]}
+
+
 def _send_to_json(send: Send) -> dict[str, Any]:
     stored = {
-        "text": send.screen.text,
-        "rows": [[_button_to_json(button) for button in row] for row in send.screen.rows],
+        **_screen_to_json(send.screen),
         "sent_serial": send.sent_serial,
         "marks": dict(send.marks),
     }
@@ -144,6 +156,8 @@ def _send_to_json(send: Send) -> dict[str, Any]:
         stored["silent"] = True
     if send.reply_to is not None:
         stored["reply_to"] = send.reply_to
+    if send.voice is not None:
+        stored["voice"] = {"path": send.voice.path, **_screen_to_json(send.voice.unheard)}
     return stored
 
 

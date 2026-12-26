@@ -53,7 +53,7 @@ async def main(
         deps = Deps(
             pool=pool,
             contents=ContentCache(),
-            sender=Sender(pool, clock=now),
+            sender=Sender(pool, clock=now, audio_url=settings.audio_url),
             clock=now,
             settings=settings,
             bot_username=await bot_username(bot),

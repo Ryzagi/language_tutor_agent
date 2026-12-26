@@ -18,7 +18,7 @@ class Tile(CallbackData, prefix="w"):
     """A word button of a sentence he builds. The finished sentence is handed in by an ``Ans``."""
 
     s: int  # the serial of the question
-    i: int  # the tile, from 0; -1 takes back the last one he tapped
+    i: int  # the tile, from 0; -1 takes back the last one he tapped, -2 says that he cannot listen now
 
 
 class Next(CallbackData, prefix="n"):

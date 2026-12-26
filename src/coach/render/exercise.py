@@ -117,12 +117,21 @@ def question_screen(
 
 
 def build_screen(
-    ex: Exercise, serial: int, built: Sequence[int], *, rule_button: bool, t: ModuleType, header: str = ""
+    ex: Exercise,
+    serial: int,
+    built: Sequence[int],
+    *,
+    rule_button: bool,
+    t: ModuleType,
+    header: str = "",
+    heard: bool = False,
 ) -> Screen:
     """The question of a sentence to build: the cue in a quote, under it what he has built so far, and the words as
-    buttons. Once he has tapped one he can take it back, and once the sentence is long enough hand it in."""
-    title = "\n".join([*([header] if header else []), t.KIND_BUILD])
-    hint = t.BUILD_HINT_SPARE if spare(ex) else t.BUILD_HINT
+    buttons. Once he has tapped one he can take it back, and once the sentence is long enough hand it in. ``heard``: the
+    sentence is in the recording above, so there is no cue, and a button for when he cannot listen."""
+    title = "\n".join([*([header] if header else []), t.KIND_LISTEN if heard else t.KIND_BUILD])
+    hints = (t.LISTEN_HINT, t.LISTEN_HINT_SPARE) if heard else (t.BUILD_HINT, t.BUILD_HINT_SPARE)
+    hint = hints[spare(ex)]
     rows = [
         tuple(Button(_USED if i in built else ex.tiles[i], Tile(s=serial, i=i).pack()) for i in row)
         for row in tile_rows(ex.tiles)
@@ -135,13 +144,32 @@ def build_screen(
     last = [Button(t.BUTTON_DONT_KNOW, Ans(s=serial, o=_DONT_KNOW).pack())]
     if rule_button:
         last.append(Button(t.BUTTON_RULE, Rule(s=serial).pack()))
-    return Screen("\n\n".join([title, *_build_body(ex, built), hint]), (*rows, tuple(last)))
+    rows.append(tuple(last))
+    if heard:
+        rows.append((Button(t.BUTTON_CANNOT_LISTEN, Tile(s=serial, i=-2).pack()),))
+    return Screen("\n\n".join([title, *_build_body(ex, built, heard), hint]), tuple(rows))
 
 
-def _build_body(ex: Exercise, built: Sequence[int]) -> list[str]:
-    """The cue in a quote and under it what he has built, a gap while that is nothing."""
+def _build_body(ex: Exercise, built: Sequence[int], heard: bool = False) -> list[str]:
+    """The cue in a quote, unless he ``heard`` the sentence, and under it what he has built, a gap while that is
+    nothing."""
     so_far = html.escape(joined(ex.tiles, built)) if built else "_____"
-    return [markup.quote(markup.sentence(ex.sentence)), f"✍️ <b>{so_far}</b>"]
+    return [*([] if heard else [markup.quote(markup.sentence(ex.sentence))]), f"✍️ <b>{so_far}</b>"]
+
+
+def meaning(ex: Exercise) -> str:
+    """What the correct sentence says in Russian: its translation, or what its cue asks him to say, which is the last
+    text the cue has in quotes; a cue without quotes as it is."""
+    if ex.translation_ru:
+        return ex.translation_ru
+    said, depth, start = ex.sentence, 0, 0
+    for i, ch in enumerate(ex.sentence):
+        if ch == "«":
+            start, depth = (i + 1 if depth == 0 else start), depth + 1
+        elif ch == "»" and depth:
+            depth -= 1
+            said = ex.sentence[start:i] if depth == 0 else said
+    return said
 
 
 def tile_rows(tiles: Sequence[str]) -> list[tuple[int, ...]]:
@@ -196,6 +224,7 @@ def explanation_screen(
     more: bool = False,
     built: Built | None = None,
     in_words: bool = False,
+    heard: bool = False,
 ) -> Screen:
     """The explanation after an answer: ``counter_line`` (interface text, placed as given) over the theme; the
     verdict, the correct sentence in bold, the words that fill its gap underlined, its
@@ -207,7 +236,8 @@ def explanation_screen(
     ``chosen`` is the option index, None for "I don't know". ``built``: the sentence he built from words in place of
     picking an option. A wrong one that is an option's is explained as that option; any other wrong one is shown behind
     the cross with the advice to compare the two, and one that is right too is named under the correct sentence.
-    ``in_words``: the question was one to build, whether he built it or said that he does not know. From B1 the exercise's English term follows a Russian
+    ``in_words``: the question was one to build, whether he built it or said that he does not know. ``heard``: he built it from its
+    recording, so its translation comes with the correct sentence. From B1 the exercise's English term follows a Russian
     ``theme_title`` (``title_lang`` "ru") in brackets; an English title is the term already, so it stands alone.
     ``ask`` adds the button that asks the coach a question, while that is switched on. ``more``: his day's set is done
     and a question outside it can be had, so the first button is One more in place of Next and practising on takes one
@@ -235,8 +265,11 @@ def explanation_screen(
         "\n".join([*([counter_line] if counter_line else []), theme]),
         "\n".join([verdict, correct, _why(right, explain_lang)]),
     ]
+    if heard:
+        parts.append(t.EXPLAIN_TRANSLATION.format(translation=html.escape(meaning(ex))))
     if built is not None and built.also:
-        parts.append(t.EXPLAIN_BUILT_ALSO.format(built=html.escape(built.text)))
+        also = t.EXPLAIN_HEARD_ALSO if heard else t.EXPLAIN_BUILT_ALSO
+        parts.append(also.format(built=html.escape(built.text)))
     if built is not None and mine is None:
         wrong = markup.quote(t.EXPLAIN_WRONG_OPTION.format(option=html.escape(built.text)))
         parts.append(f"{wrong}\n{t.EXPLAIN_BUILT_OTHER}")

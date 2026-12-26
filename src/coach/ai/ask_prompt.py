@@ -94,10 +94,11 @@ def ask_prompt(
     explain_lang: str,
     question: str,
     built: str | None = None,
+    heard: bool = False,
 ) -> str:
     """The prompt for ``question`` about ``ex``. ``chosen`` is the index of the option he chose, None for "I don't
-    know"; ``built`` the sentence he built from word buttons in place of picking an option. The options' explanations
-    are given in ``explain_lang``, as he read them; the rule card is Russian."""
+    know"; ``built`` the sentence he built from word buttons in place of picking an option, ``heard`` that he built it
+    from a recording and read no Russian. The options' explanations are given in ``explain_lang``, as he read them; the rule card is Russian."""
     card = theme.rule_card_ru
     options = [
         f"{n}. {o.text}{_read(o.reading)}\n   {'right' if o.right else 'wrong'}: "
@@ -120,6 +121,10 @@ def ask_prompt(
         choice = f"he built «{built}»"
         if chosen is not None and ex.options[chosen].right and words(built) != words(ex.options[chosen].text):
             choice += ", which was accepted as right too"
+        if heard:
+            task += (
+                "; he heard the correct sentence in a recording and did not see the sentence below before he answered"
+            )
     exercise = (
         f"## The exercise\n\nTask: {task}\n"
         f"Sentence: {ex.sentence}{_read(ex.reading)}\nCorrect in full: {ex.full_sentence}{_read(ex.full_reading)}"

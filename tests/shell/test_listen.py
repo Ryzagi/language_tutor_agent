@@ -1,0 +1,285 @@
+"""Sentences built from a recording: which questions are heard, the voice message and its copy at Telegram, a learner who
+cannot listen, and what the explanation then says."""
+
+from dataclasses import replace
+from datetime import timedelta
+from typing import Any
+
+import pytest
+from aiogram.methods import EditMessageText, SendMessage, SendVoice
+from psycopg.types.json import Jsonb
+
+from coach.ai.ask_prompt import ask_prompt
+from coach.bot.sender import Sender
+from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
+from coach.content.model import ExerciseKind
+from coach.content.tiles import tile_faults
+from coach.engine.levels import Level
+from coach.engine.notebook import ExerciseRequest, Purpose
+from coach.flow.out import Button, Screen, Send, Voice, sends_from_json, sends_to_json
+from coach.render import texts_en, texts_ru
+from coach.render.callbacks import Ans, Tile
+from coach.render.exercise import build_screen, meaning
+from coach.settings import Settings
+from coach.store import stock
+from coach.store.content import replace_content
+from coach.store.learners import learner_tx
+from tests.shell.conftest import AUDIO_URL, T0, make_learner
+from tests.shell.test_build import ALSO, BUILT, RIGHT, UID, exercise, order, practised, with_tiles
+
+PATH = "en/0123456789abcdef0123.ogg"
+CUE = "Как сказать"
+SAID = "Мой ноутбук очень старый"
+FORBIDDEN = {"ok": False, "error_code": 400, "description": "Bad Request: VOICE_MESSAGES_FORBIDDEN"}
+
+
+async def heard(pool: Any, serial: int = 1) -> bool | None:
+    async with pool.connection() as conn:
+        found = await (await conn.execute("select heard from coach.sent where serial = %s", (serial,))).fetchone()
+    return found["heard"]
+
+
+async def recorded(pool: Any, content: Any) -> str:
+    """Every exercise of the first B1 theme one with tiles and a recording; the theme's id."""
+    theme_id = await with_tiles(pool, content)
+    async with pool.connection() as conn:
+        await conn.execute(
+            "update coach.exercise set body = body || %s where theme_id = %s", (Jsonb({"audio": PATH}), theme_id)
+        )
+    return theme_id
+
+
+async def question(harness: Any) -> list[Any]:
+    """He has built one sentence before, so the next is one to hear; what the bot sent for it."""
+    theme_id = await recorded(harness.pool, harness.content)
+    await make_learner(harness.pool, harness.content, nb=practised(harness.content))
+    async with harness.pool.connection() as conn:
+        await conn.execute(
+            "insert into coach.sent (learner_id, serial, exercise_id, learner_day, purpose, request, sent_at, built)"
+            " select l.id, 0, (select min(id) from coach.exercise where theme_id <> %s), 0, 'main', '{}', %s, '{}'"
+            " from coach.learner l",
+            (theme_id, T0 - timedelta(days=1)),
+        )
+    await harness.say(UID, "/today")
+    return [c for c in harness.calls if isinstance(c, SendMessage | SendVoice)]
+
+
+async def tap_words(harness: Any, text: str) -> None:
+    for i in order(text):
+        await harness.tap(UID, Tile(s=1, i=i).pack(), message_id=harness.last(UID).message_id)
+
+
+# ---- which questions are heard
+
+
+async def test_every_second_sentence_he_builds_is_one_to_hear_until_he_cannot_listen(pool, content, contents):
+    theme_id = await recorded(pool, content)
+    await make_learner(pool, content, nb=practised(content))
+
+    async def asked(serial: int, day: int = 0) -> bool:
+        async with learner_tx(pool, contents, UID, T0) as tx:
+            tx.nb = replace(tx.nb, day=tx.nb.day + day)
+            sent = await stock.reserve(tx, ExerciseRequest(theme_id, Purpose.MAIN, serial=serial))
+            assert sent is not None and sent.built == ()
+            return sent.heard
+
+    assert [await asked(n) for n in (1, 2, 3, 4)] == [False, True, False, True]
+    board = await stock.place(pool, UID, 4, 77, -2)
+    assert board is not None and not board.heard
+    assert [await asked(n) for n in (5, 6, 7)] == [False, False, False]
+    assert await asked(8, day=1)  # a new day
+
+
+async def test_a_question_without_a_recording_and_one_he_picks_are_not_heard(pool, content, contents):
+    theme_id = await with_tiles(pool, content)
+    await make_learner(pool, content, nb=practised(content))
+    async with learner_tx(pool, contents, UID, T0) as tx:
+        for serial in (1, 2):
+            sent = await stock.reserve(tx, ExerciseRequest(theme_id, Purpose.MAIN, serial=serial))
+            assert sent is not None and sent.built == () and not sent.heard
+        sent = await stock.reserve(tx, ExerciseRequest(theme_id, Purpose.LEVEL_UP_CHECK, serial=3))
+        assert sent is not None and sent.built is None and not sent.heard
+
+
+# ---- the voice message
+
+
+async def test_the_recording_comes_first_and_the_question_shows_no_russian(harness):
+    voice, asked = await question(harness)
+    assert isinstance(voice, SendVoice) and voice.voice == f"{AUDIO_URL}/{PATH}" and voice.disable_notification
+    assert texts_ru.KIND_LISTEN in asked.text and CUE not in asked.text and SAID not in asked.text
+    labels = [b.text for row in asked.reply_markup.inline_keyboard for b in row]
+    assert labels[-1] == texts_ru.BUTTON_CANNOT_LISTEN and "laptop" in labels
+    assert await heard(harness.pool) is True
+
+
+async def test_telegram_fetches_a_recording_once_and_a_copy_it_refuses_is_fetched_again(harness):
+    await question(harness)
+    out = Send(Screen("asked"), voice=Voice(PATH, Screen("read")))
+
+    async def sent() -> list[str]:
+        before = len(harness.calls)
+        await harness.deps.sender.deliver(harness.bot, UID, 0, [out])
+        return [c.voice if isinstance(c, SendVoice) else c.text for c in harness.calls[before:]]
+
+    copy, address = f"copy {AUDIO_URL}/{PATH}", f"{AUDIO_URL}/{PATH}"
+    assert await sent() == [copy, "asked"]
+    harness.fail("sendVoice", 400, {"ok": False, "error_code": 400, "description": "Bad Request: wrong file id"})
+    assert await sent() == [copy, address, "asked"]
+    assert await sent() == [copy, "asked"]
+
+
+@pytest.mark.parametrize("why", ["forbidden", "no address"])
+async def test_when_no_recording_can_be_sent_he_reads_the_question(harness, why):
+    if why == "forbidden":
+        harness.fail("sendVoice", 400, FORBIDDEN)
+    else:
+        harness.deps.sender._audio_url = None
+    asked = (await question(harness))[-1]
+    assert texts_ru.KIND_BUILD in asked.text and SAID in asked.text
+    assert texts_ru.BUTTON_CANNOT_LISTEN not in [b.text for row in asked.reply_markup.inline_keyboard for b in row]
+    assert await heard(harness.pool) is False
+    await tap_words(harness, RIGHT)
+    assert texts_ru.KIND_BUILD in harness.last(UID).text
+    await harness.tap(UID, Ans(s=1, o=BUILT).pack(), message_id=harness.last(UID).message_id)
+    assert texts_ru.EXPLAIN_RIGHT in harness.last(UID).text
+
+
+async def test_a_learner_who_blocked_the_bot_is_marked_at_the_recording(harness):
+    harness.fail("sendVoice", 403, {"ok": False, "error_code": 403, "description": "Forbidden: bot was blocked"})
+    assert len(await question(harness)) == 1  # the question is not tried after it
+    async with harness.pool.connection() as conn:
+        found = await (await conn.execute("select blocked_at from coach.learner")).fetchone()
+    assert found["blocked_at"] is not None
+
+
+async def test_a_question_lost_on_its_way_comes_again_with_its_recording(harness):
+    await question(harness)
+    harness.clock.advance(timedelta(minutes=1))
+    before = len(harness.calls)
+    await harness.say(UID, "/today")
+    again = [c for c in harness.calls[before:] if isinstance(c, SendMessage | SendVoice)]
+    assert [type(c) for c in again] == [SendVoice, SendMessage] and again[0].voice.startswith("copy ")
+
+
+# ---- he answers
+
+
+async def test_he_cannot_listen_and_keeps_the_words_he_tapped(harness):
+    await question(harness)
+    await tap_words(harness, "my laptop")
+    assert texts_ru.KIND_LISTEN in harness.last(UID).text and SAID not in harness.last(UID).text
+    for _ in range(2):  # the second tap, delivered twice, changes nothing
+        await harness.tap(UID, Tile(s=1, i=-2).pack(), message_id=harness.last(UID).message_id)
+    said = harness.last(UID).text
+    assert texts_ru.KIND_BUILD in said and SAID in said and "<b>My laptop</b>" in said
+    assert await heard(harness.pool) is False
+
+
+async def test_the_explanation_gives_the_translation_and_the_answer_is_told_apart(harness):
+    await question(harness)
+    await tap_words(harness, RIGHT)
+    message_id = harness.last(UID).message_id
+    await harness.tap(UID, Ans(s=1, o=BUILT).pack(), message_id=message_id)
+    said = harness.last(UID).text
+    assert texts_ru.EXPLAIN_RIGHT in said and texts_ru.EXPLAIN_TRANSLATION.format(translation=SAID) in said
+    async with harness.pool.connection() as conn:
+        found = await (
+            await conn.execute("select data ->> 'kind' as kind from coach.event where kind = 'answer'")
+        ).fetchone()
+    assert found["kind"] == "listen_build"
+    await harness.tap(UID, Ans(s=1, o=BUILT).pack(), message_id=message_id)  # tapped again: the same card
+    assert harness.last(UID).text == said
+    assert not [c for c in harness.calls if isinstance(c, EditMessageText) and c.message_id != message_id]
+
+
+async def test_another_right_sentence_counts_though_the_recording_says_it_differently(harness):
+    await question(harness)
+    await tap_words(harness, ALSO)
+    await harness.tap(UID, Ans(s=1, o=BUILT).pack(), message_id=harness.last(UID).message_id)
+    said = harness.last(UID).text
+    assert texts_ru.EXPLAIN_RIGHT in said
+    assert texts_ru.EXPLAIN_HEARD_ALSO.format(built="My laptop is really old") in said
+
+
+# ---- the parts
+
+
+@pytest.mark.parametrize(
+    ("cue", "said"),
+    [
+        ("Как сказать: «Мой ноутбук очень старый»?", "Мой ноутбук очень старый"),
+        ("Как спросить: «Твоя сестра раньше тоже стримила?»", "Твоя сестра раньше тоже стримила?"),
+        ("Как сказать: «Мы смотрели «Дюну» вчера»?", "Мы смотрели «Дюну» вчера"),
+        ("Соседка спрашивает: «Do you cook?» Как ответить: «Да, готовлю»?", "Да, готовлю"),
+        ("Скажи это иначе.", "Скажи это иначе."),
+    ],
+)
+def test_what_a_cue_asks_him_to_say(cue, said):
+    assert meaning(exercise(sentence=cue)) == said
+    assert meaning(exercise(sentence=cue, translation_ru="Иначе.")) == "Иначе."
+
+
+@pytest.mark.parametrize("t", [texts_ru, texts_en])
+def test_the_screen_to_hear_differs_from_the_one_to_read_in_its_cue_and_one_button(t):
+    read, listen = (build_screen(exercise(), 5, [0], rule_button=True, t=t, heard=h) for h in (False, True))
+    assert listen.rows[:-1] == read.rows and listen.rows[-1] == (Button(t.BUTTON_CANNOT_LISTEN, "w:5:-2"),)
+    assert SAID in read.text and SAID not in listen.text and t.LISTEN_HINT_SPARE in listen.text
+
+
+def test_a_send_keeps_its_recording_in_the_outbox():
+    rows = ((Button("a", "b"), Button("c", url="https://d.test")),)
+    sends = (Send(Screen("x", rows), 3, voice=Voice(PATH, Screen("y", rows[:1]))), Send(Screen("z")))
+    assert sends_from_json(sends_to_json(sends)) == sends
+    assert "voice" not in sends_to_json(sends)[1]
+
+
+@pytest.mark.parametrize(("given", "read"), [("https://a.test/b/", "https://a.test/b"), ("", None), (None, None)])
+def test_the_address_of_the_recordings_is_a_setting(given, read):
+    env = {"COACH_BOT_TOKEN": "1:a", "COACH_DATABASE_URL": "postgresql://unused"}
+    assert Settings.from_env(env | ({} if given is None else {"COACH_AUDIO_URL": given})).audio_url == read
+
+
+@pytest.mark.parametrize(("path", "faults"), [(PATH, 0), ("en/../secret.ogg", 1), ("0123456789abcdef0123.ogg", 1)])
+def test_a_path_that_names_no_recording_is_a_fault(path, faults):
+    entry = {"tiles": list(exercise().tiles), "also": [ALSO], "audio": path}
+    assert len([f for f in tile_faults(entry, exercise()) if "recording" in f]) == faults
+
+
+def test_the_coach_is_told_that_he_heard_the_sentence(content):
+    theme = next(iter(content.themes.values()))
+    given = {"level": Level.B1, "explain_lang": "ru", "question": "Почему?", "built": RIGHT}
+    assert "in a recording" in ask_prompt(exercise(), 1, theme, heard=True, **given)
+    assert "in a recording" not in ask_prompt(exercise(), 1, theme, **given)
+
+
+async def test_a_load_gives_a_sent_exercise_its_recording_in_place(pool, content, contents):
+    themes, families = fixture_themes()
+    stored = fixture_exercises(themes)
+    at = next(i for i, ex in enumerate(stored) if ex.kind is ExerciseKind.PICK_SENTENCE)
+    tiled = replace(stored[at], tiles=("a", "b", "c", "d"), also=())
+    steps = (tiled, replace(tiled, audio=PATH), replace(tiled, audio="en/ffffffffffffffffffff.ogg"))
+
+    async def load(ex: Any) -> list[dict[str, Any]]:
+        exercises = [*stored[:at], ex, *stored[at + 1 :]]
+        async with pool.connection() as conn:
+            await replace_content(conn, themes, families, exercises, fixture_placement(themes), T0)
+            found = await conn.execute(
+                "select id, status, body ->> 'audio' as audio from coach.exercise where key like %s", (f"{ex.key}%",)
+            )
+            return list(await found.fetchall())
+
+    (before,) = await load(steps[0])
+    await make_learner(pool, content)
+    async with pool.connection() as conn:
+        await conn.execute(
+            "insert into coach.sent (learner_id, serial, exercise_id, learner_day, purpose, request, sent_at)"
+            " select id, 1, %s, 0, 'main', '{}', %s from coach.learner",
+            (before["id"], T0),
+        )
+    for step in steps[1:]:
+        assert await load(step) == [{"id": before["id"], "status": "live", "audio": step.audio}]
+
+
+def test_the_sender_has_no_recordings_unless_told_where():
+    assert Sender(None, clock=lambda: T0)._audio_url is None

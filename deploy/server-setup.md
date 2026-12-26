@@ -92,6 +92,8 @@ COACH_ADMIN_CHAT_ID=''
 COACH_ADMIN_IDS=''
 # Optional: the closed-beta limit, 200 when empty.
 COACH_BETA_LIMIT=''
+# Optional: where Telegram fetches the recordings from, once each; the project's ref is the one in COACH_DATABASE_URL.
+COACH_AUDIO_URL='https://<project-ref>.supabase.co/storage/v1/object/public/recordings'
 # The port on the server's loopback where the bot answers its health check; change it only when 8080 is taken.
 WEB_PORT='8080'
 ```

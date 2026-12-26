@@ -32,7 +32,7 @@ from coach.engine.requests import KIND_FOR
 from coach.engine.rules import RULES
 from coach.engine.session import can_one_more, extras_later, extras_now, next_request, record_answer, skip_open
 from coach.flow import away, days, friends
-from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
+from coach.flow.out import Button, Edit, Out, Screen, Send, Toast, Voice
 from coach.render import cards, markup, texts
 from coach.render.callbacks import Misc, More
 from coach.render.exercise import build_screen, expired_screen, explanation_screen, question_screen, rule_card_screen
@@ -46,6 +46,7 @@ _IN_FLIGHT = timedelta(seconds=30)  # an undelivered question younger than this 
 _DONT_KNOW = 9  # the option index of "I don't know"
 _BUILT = 8  # the option index of the sentence he built
 _BUILD_KIND = "build_sentence"  # what a question to build is called in the founder's analytics
+_LISTEN_KIND = "listen_build"  # and one he builds from its recording
 _COUNTED = frozenset({Purpose.MAIN, Purpose.ONE_MORE})  # an answer to these always moves its theme's counter
 
 
@@ -126,12 +127,16 @@ async def question_outs(tx: LearnerTx, req: ExerciseRequest, sent: SentExercise,
     over = "\n".join(
         part for part in (header, _run_line(nb, req.purpose, t), t.QUESTION_REPEATED if sent.repeated else "") if part
     )
-    rule_button = req.purpose in _RULE_PURPOSES
+    rule_button, voice = req.purpose in _RULE_PURPOSES, None
     if sent.built is not None:
-        screen = build_screen(sent.exercise, sent.serial, sent.built, rule_button=rule_button, t=t, header=over)
+        ex, serial, built = sent.exercise, sent.serial, sent.built
+        screen = build_screen(ex, serial, built, rule_button=rule_button, t=t, header=over)
+        if sent.heard and ex.audio is not None:
+            voice = Voice(ex.audio, screen)
+            screen = build_screen(ex, serial, built, rule_button=rule_button, t=t, header=over, heard=True)
     else:
         screen = question_screen(sent.exercise, sent.serial, level=nb.level, rule_button=rule_button, t=t, header=over)
-    outs.append(Send(screen, sent_serial=sent.serial))
+    outs.append(Send(screen, sent_serial=sent.serial, voice=voice))
     changes: dict[str, Any] = {"notified_day": nb.day}
     if tx.learner.notified_day < nb.day:
         changes["notified_at"] = tx.now
@@ -145,7 +150,8 @@ def board_screen(board: Board, serial: int) -> Screen:
     """A sentence he is building, as his last tap left it. The lines the question came with over its title, on his
     streak or on having seen it before, have been read by then and are gone."""
     t = texts.of(board.language_code)
-    return build_screen(board.exercise, serial, board.built, rule_button=board.purpose in _RULE_PURPOSES, t=t)
+    rule_button = board.purpose in _RULE_PURPOSES
+    return build_screen(board.exercise, serial, board.built, rule_button=rule_button, t=t, heard=board.heard)
 
 
 async def enter(tx: LearnerTx, now: datetime) -> list[Out]:
@@ -315,7 +321,7 @@ async def answer(
         outcome=outcome.value,
         level=nb.level.label,
         theme_id=ex.theme_id,
-        kind=ex.kind.value if sent.built is None else _BUILD_KIND,
+        kind=ex.kind.value if sent.built is None else _LISTEN_KIND if sent.heard else _BUILD_KIND,
         purpose=sent.purpose.value,
     )
     await auto_hide(tx, sent.exercise.id)  # §14 Quality bar: 3 of the first 5 strong answers wrong
@@ -426,6 +432,7 @@ def _explanation(
         more=can_one_more(nb, tx.content.tmap),
         built=built,
         in_words=sent.built is not None,
+        heard=sent.heard,
     )
 
 

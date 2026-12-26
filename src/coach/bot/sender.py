@@ -6,14 +6,20 @@ Two token buckets refill continuously from ``monotonic()``: a global one of ``pe
 takes none. The sentence he is building is redrawn at every word he taps, so its edits have a bucket of their own, of
 ``BOARD_BURST`` tokens refilling ``BOARD_PER_SECOND`` a second, and never make the explanation after them wait.
 A background delivery (the outbox drain) takes a global token only while more than ``reply_reserve`` are
-left, so a reply always finds one. The check-and-take has no ``await`` inside, so concurrent deliveries share the
+left, so a reply always finds one.
+
+A message with a recording (``Send.voice``) is sent after it. Telegram fetches a recording from the storage bucket
+(``audio_url``) once and gives it a file id, which every later message sends (``store.recordings``). A learner may take
+no voice messages, and a recording may be missing: the message then shows what the question asks in Russian.
+
+The check-and-take has no ``await`` inside, so concurrent deliveries share the
 buckets safely."""
 
 import asyncio
 import logging
 import time
 from collections.abc import Awaitable, Callable, Iterator, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 
 from aiogram import Bot
@@ -25,8 +31,8 @@ from aiogram.exceptions import (
 )
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message, ReplyParameters
 
-from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
-from coach.store import learners, stock
+from coach.flow.out import Button, Edit, Out, Screen, Send, Toast, Voice
+from coach.store import learners, recordings, stock
 from coach.store.db import Pool
 
 log = logging.getLogger(__name__)
@@ -49,12 +55,20 @@ class _Bucket:
     at: float  # the monotonic instant ``tokens`` was counted at
 
 
+@dataclass(frozen=True)
+class _Speech:
+    """A voice message: Telegram's file id of a recording, or the address Telegram fetches it from."""
+
+    source: str
+
+
 class Sender:
     def __init__(
         self,
         pool: Pool,
         *,
         clock: Callable[[], datetime],
+        audio_url: str | None = None,
         per_second: int = 25,
         chat_burst: int = 3,
         reply_reserve: int = 5,
@@ -63,6 +77,7 @@ class Sender:
     ) -> None:
         self._pool = pool
         self._clock = clock
+        self._audio_url = audio_url
         self._per_second = per_second
         self._chat_burst = chat_burst
         self._reply_reserve = reply_reserve
@@ -112,6 +127,8 @@ class Sender:
                 log.info("tap %s not answered: %s", callback_query_id, e.message)
         for out in _messages(outs, tapped=callback_query_id is not None):
             try:
+                if isinstance(out, Send) and out.voice is not None:
+                    out = await self._speak(bot, chat_id, learner_id, out, out.voice, background)
                 message = await self._message(bot, chat_id, out, background)
             except TelegramForbiddenError:
                 if learner_id:
@@ -143,8 +160,25 @@ class Sender:
         except TelegramNetworkError as e:
             log.warning("a sentence being built was not drawn in chat %s: %s", chat_id, e.message)
 
+    async def _speak(self, bot: Bot, chat_id: int, learner_id: int, out: Send, voice: Voice, background: bool) -> Send:
+        """Send the recording of ``out``, and give back the message to send after it: ``out`` itself, or, when no
+        recording went out, the one that asks in Russian, and then his question is no longer one to hear."""
+        address = None if self._audio_url is None else f"{self._audio_url}/{voice.path}"
+        for source in (await recordings.file_id(self._pool, voice.path), address):
+            if source is None:
+                continue
+            message = await self._message(bot, chat_id, _Speech(source), background)
+            if isinstance(message, Message):
+                if source == address and message.voice is not None:
+                    await recordings.keep(self._pool, voice.path, message.voice.file_id)
+                return out
+        log.info("the recording %s was not sent to chat %s", voice.path, chat_id)
+        if learner_id and out.sent_serial is not None:
+            await stock.unheard(self._pool, learner_id, out.sent_serial)
+        return replace(out, screen=voice.unheard, voice=None)
+
     async def _message(
-        self, bot: Bot, chat_id: int, out: Send | Edit, background: bool, *, board: bool = False
+        self, bot: Bot, chat_id: int, out: Send | Edit | _Speech, background: bool, *, board: bool = False
     ) -> Message | bool | None:
         """Telegram's answer to one message, or ``None`` when it refused it with a 400. A 429 is waited out once."""
         retried = False
@@ -215,9 +249,11 @@ def _messages(outs: Sequence[Out], *, tapped: bool) -> Iterator[Send | Edit]:
             yield Send(Screen(out.text))
 
 
-async def _call(bot: Bot, chat_id: int, out: Send | Edit, seconds: int | None = None) -> Message | bool:
-    """One message: a silent send goes without sound, any other as Telegram's default has it. An edit is waited for
-    ``seconds``, as long as any other call when None."""
+async def _call(bot: Bot, chat_id: int, out: Send | Edit | _Speech, seconds: int | None = None) -> Message | bool:
+    """One message: a silent send goes without sound, and so does a recording, whose question follows at once; any other
+    as Telegram's default has it. An edit is waited for ``seconds``, as long as any other call when None."""
+    if isinstance(out, _Speech):
+        return await bot.send_voice(chat_id, out.source, disable_notification=True)
     keyboard = _keyboard(out.screen)
     if isinstance(out, Send):
         silent = True if out.silent else None

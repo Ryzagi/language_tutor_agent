@@ -47,6 +47,7 @@ class Settings:
     # The learners' events forwarded to PostHog (coach.worker.posthog): the project token, None for off, and the host.
     posthog_key: str | None = field(default=None, repr=False)
     posthog_host: str = DEFAULT_POSTHOG_HOST
+    audio_url: str | None = None  # the storage bucket of the recordings; without it he reads what he would hear
     admin_ids: tuple[int, ...] = ()  # the Telegram users who may send every learner an announcement (/notify)
 
     @classmethod
@@ -74,6 +75,7 @@ class Settings:
             ai_ask_model=_optional(env, "COACH_AI_ASK_MODEL") or DEFAULT_ASK_MODEL,
             posthog_key=_optional(env, "COACH_POSTHOG_KEY"),
             posthog_host=_optional(env, "COACH_POSTHOG_HOST") or DEFAULT_POSTHOG_HOST,
+            audio_url=(_optional(env, "COACH_AUDIO_URL") or "").rstrip("/") or None,
         )
 
 

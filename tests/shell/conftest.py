@@ -16,7 +16,7 @@ import pytest
 from aiogram import Bot
 from aiogram.client.session.base import BaseSession
 from aiogram.exceptions import TelegramAPIError
-from aiogram.methods import EditMessageText, GetMe, SendMessage, TelegramMethod
+from aiogram.methods import EditMessageText, GetMe, SendMessage, SendVoice, TelegramMethod
 from aiogram.types import BotFullInfo, Message, Update
 from psycopg import sql
 from psycopg.rows import dict_row
@@ -210,10 +210,14 @@ BOT_INFO = {
 }
 
 
+AUDIO_URL = "https://audio.test/recordings"  # where the harness's bot has its recordings
+
+
 # Task 19
 class RecordingSession(BaseSession):
     """A fake Bot API behind aiogram's real response parsing and error mapping. Records every call; sendMessage
-    answers a Message whose id counts up from 1 and carries the chat and text; getMe answers the bot with its username;
+    answers a Message whose id counts up from 1 and carries the chat and text, sendVoice one with a voice whose file id is
+    "copy " and what was sent, or the file id sent; getMe answers the bot with its username;
     every other method answers True. fail() queues an error for the next call of one method."""
 
     def __init__(self) -> None:
@@ -238,6 +242,17 @@ class RecordingSession(BaseSession):
                 "date": 1796623200,
                 "chat": {"id": method.chat_id, "type": "private"},
                 "text": method.text,
+            }
+            status, body = 200, {"ok": True, "result": message}
+        elif isinstance(method, SendVoice):
+            self._message_id += 1
+            sent = str(method.voice)
+            voice = {"file_id": f"copy {sent}" if sent.startswith("https:") else sent, "file_unique_id": "u"}
+            message = {
+                "message_id": self._message_id,
+                "date": 1796623200,
+                "chat": {"id": method.chat_id, "type": "private"},
+                "voice": voice | {"duration": 3},
             }
             status, body = 200, {"ok": True, "result": message}
         elif isinstance(method, GetMe):
@@ -344,7 +359,9 @@ class Harness:
         self.bot = Bot(TOKEN, session=self.session)
         self.time = FakeTime()
         self.clock = Clock(T0)
-        sender = Sender(pool, clock=self.clock, sleep=self.time.sleep, monotonic=self.time.monotonic)
+        sender = Sender(
+            pool, clock=self.clock, audio_url=AUDIO_URL, sleep=self.time.sleep, monotonic=self.time.monotonic
+        )
         settings = Settings(bot_token=TOKEN, database_url="postgresql://unused")
         self.deps = Deps(
             pool=pool,
