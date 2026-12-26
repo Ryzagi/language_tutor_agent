@@ -30,7 +30,7 @@ OFFER_REPLIES = ("d:0", "u:0", "x:en:0")  # stay at his level; no level-up check
 REPLAY: dict[str, Any] = {  # each logged call, replayed from its name and arguments alone
     "begin_day": lambda nb, m, a: session.begin_day(nb, m)[0],
     "next_request": lambda nb, m, a: session.next_request(nb, m)[0],
-    "skip_open": lambda nb, m, a: session.skip_open(nb),
+    "skip_open": lambda nb, m, a: session.skip_open(nb, m),
     "extras_now": lambda nb, m, a: session.extras_now(nb)[0],
     "extras_later": lambda nb, m, a: session.extras_later(nb),
     "one_more": lambda nb, m, a: session.one_more(nb, m)[0],

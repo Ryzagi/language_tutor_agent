@@ -20,9 +20,11 @@ _HIDE_REPORTED = (
     "update coach.exercise set status = 'hidden'"
     " where id = %(exercise)s and (select count(*) from coach.report where exercise_id = %(exercise)s) >= 2"
 )
-_STRONG_OUTCOMES = (
-    "select outcome from coach.sent"
+_STRONG_OUTCOMES = (  # each learner's first answer to it alone: one who missed it is sent it again
+    "select outcome from coach.sent s"
     " where exercise_id = %s and answered_at is not null and (purpose = 'review' or counter_before >= %s)"
+    " and not exists (select 1 from coach.sent b where b.learner_id = s.learner_id and b.exercise_id = s.exercise_id"
+    " and b.serial < s.serial and b.answered_at is not null)"
     " order by answered_at, learner_id"
     " limit %s"
 )
@@ -50,7 +52,8 @@ async def add(tx: LearnerTx, exercise_id: int, option_index: int | None) -> str:
 
 async def auto_hide(tx: LearnerTx, exercise_id: int) -> None:
     """Hide the exercise for everyone when at least 3 of its first 5 strong answers (a review, or an answer at a
-    counter of 10 or more) were not right; "I don't know" counts as wrong (§9)."""
+    counter of 10 or more) were not right; "I don't know" counts as wrong (§9). A learner's answers to a repeat of it are
+    not read."""
     rows = await (await tx.conn.execute(_STRONG_OUTCOMES, (exercise_id, STRONG_COUNTER, FIRST_STRONG))).fetchall()
     if sum(row["outcome"] != Outcome.RIGHT.value for row in rows) >= WRONG_TO_HIDE:
         await tx.conn.execute(_HIDE, (exercise_id,))

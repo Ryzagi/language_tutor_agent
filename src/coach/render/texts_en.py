@@ -48,6 +48,7 @@ WELCOME_BACK = "👋 <b>Welcome back, good to see you.</b>\nHere's today's quest
 STREAK_NOTE_BROKEN = "🥵 Your streak starts over. Your record for days in a row: <b>{longest}</b>."
 STREAK_NOTE_FREEZE = "🥶 <b>A freeze kept your streak going</b> on the day you missed."
 RUN_COUNTER = "Question <b>{n}/{total}</b>"
+QUESTION_REPEATED = "🔁 You have seen this question before. Try it again."
 RUN_ENDED_NO_STOCK = (
     "<b>I had to stop the check</b>: there are no new questions on this topic yet. "
     "Your attempt isn't used up, so try again later."

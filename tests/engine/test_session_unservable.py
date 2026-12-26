@@ -78,16 +78,68 @@ def right(nb, req):
     return record_answer(nb, M, Answer(req.theme_id, KIND_FOR[req.purpose], Outcome.RIGHT))[0]
 
 
-def test_a_first_session_with_no_stock_asks_its_theme_once():
+def test_an_empty_stock_starts_a_few_themes_and_asks_each_once():
     nb, opened = new_notebook(Level.B1, M), []
     while True:
         nb, req = next_request(nb, M)
         if req is None:
             break
         opened.append(req.theme_id)
-        nb = skip_open(nb)
-    assert opened == [PP]  # was [PP, PP, PP]
-    assert (nb.today.skipped, nb.today.unservable) == (3, frozenset({PP}))
+        nb = skip_open(nb, M)
+    assert opened[0] == PP and len(set(opened)) == len(opened)
+    assert len(active(nb)) == 4  # twice the 2 themes of 3 questions a day, not the whole map
+    assert nb.today.skipped == 3
+
+
+def out_of_stock(nb, *themes):
+    """``nb`` after a day whose main questions on ``themes`` the stock could not serve, all others answered right; with
+    the themes its main slots served."""
+    served = []
+    while True:
+        nb, req = next_request(nb, M)
+        if req is None:
+            return nb, served
+        if req.purpose is Purpose.MAIN and req.theme_id in themes:
+            nb = skip_open(nb, M)
+            continue
+        if req.purpose is Purpose.MAIN:
+            served.append(req.theme_id)
+        nb = right(nb, req)
+
+
+def test_the_next_theme_starts_the_moment_the_first_runs_out_in_its_week_alone():
+    nb = replace(new_notebook(Level.B1, M), pending_questions_per_day=10)
+    nb = begin_day(nb, M)[0]
+    assert (active(nb), nb.today.main_slots, nb.today.side_slots) == ([PP], 10, 0)
+    nb, served = out_of_stock(nb, PP)
+    assert active(nb) == [PP, CO] and set(served) == {CO}
+    assert (nb.today.answered, nb.today.skipped) == (10, 0)  # no question of the day is lost
+    # and on the next days: he has the one theme more, not another each morning
+    for _ in range(3):
+        nb, served = out_of_stock(begin_day(nb, M)[0], PP)
+        assert (active(nb), nb.today.answered, nb.today.skipped) == ([PP, CO], 10, 0)
+
+
+def test_each_theme_that_ran_out_is_made_up_for_by_another():
+    nb = learner(ThemeProgress(CO, ThemeState.ACTIVE, counter=13, main_answers=26, started_on=2))
+    assert active(nb) == [PP, CO]
+    nb, served = out_of_stock(nb, PP)
+    assert len(active(nb)) == 3 and PP not in served
+    nb, _ = out_of_stock(begin_day(nb, M)[0], PP, CO)
+    assert len(active(nb)) == 4
+    nb, served = out_of_stock(begin_day(nb, M)[0], *active(nb))
+    assert (len(active(nb)), served) == (4, [])  # no more than twice what his 3 questions a day allow
+
+
+def test_a_main_question_skipped_in_a_side_slot_gives_that_slot_back():
+    nb = unservable(learner(ThemeProgress(CO, ThemeState.ACTIVE, main_answers=3, started_on=10)), *BELOW_B1)
+    nb = replace(nb, today=replace(nb.today, served_main=2, answered=2))  # the side slot, with no check to serve
+    nb, req = next_request(nb, M)
+    assert (req.purpose, nb.today.served_main, nb.today.served_side) == (Purpose.MAIN, 2, 1)
+    skipped = skip_open(nb, M)
+    assert (skipped.today.served_main, skipped.today.served_side, skipped.today.skipped) == (2, 0, 0)
+    again, other = next_request(skipped, M)
+    assert other.theme_id != req.theme_id and again.today.served_side == 1
 
 
 def test_an_unservable_prerequisite_check_is_asked_once_a_day():
@@ -105,7 +157,7 @@ def test_an_unservable_prerequisite_check_is_asked_once_a_day():
             nb = right(nb, req)
         else:  # no check of any kind is in stock
             skipped.append(req.theme_id)
-            nb = skip_open(nb)
+            nb = skip_open(nb, M)
     assert skipped == [PS, "a1-articles", "a2-comparatives", "a2-some-any"]  # was PS five times
     assert (PA, True) in served  # b1-passive starts without its prerequisite check
 
@@ -119,7 +171,7 @@ def test_a_skipped_one_more_turns_to_another_theme():
         if req is None:
             break
         asked.append((req.theme_id, req.purpose))
-        nb = skip_open(nb)
+        nb = skip_open(nb, M)
     assert asked == [(UT, Purpose.REVIEW), (PP, Purpose.ONE_MORE), (CO, Purpose.ONE_MORE)]  # was UT four times
 
 
@@ -177,24 +229,31 @@ def test_a_skipped_focus_slot_is_not_asked_again_that_day():
     nb = replace(nb, today=replace(nb.today, served_main=2, answered=2))  # the side slot is next
     nb, req = next_request(nb, M)
     assert (req.purpose, req.family) == (Purpose.FOCUS, "tense")
-    nb = skip_open(nb)
+    nb = skip_open(nb, M)
     assert nb.today.unservable == frozenset({"family:tense"})
     assert pick_side(nb, M) == (SideKind.PREREQ_CHECK, PS)  # the next step, not the family again
 
 
-def test_extras_on_an_unservable_theme_are_dropped():
+def test_extras_the_stock_cannot_serve_are_dropped_and_the_theme_goes_on():
     nb = learner()
     nb = replace(nb, today=replace(nb.today, extras_theme=PP, extras_left=2, extras_avoid_kind="fill_gap"))
     nb, extra = extras_now(nb)
-    nb = skip_open(nb)  # uses one extra up, as before
-    assert (extra.purpose, nb.today.extras_left) == (Purpose.EXTRA, 1)
+    nb = skip_open(nb, M)
+    assert (extra.purpose, nb.today.extras_left) == (Purpose.EXTRA, 0)
+    assert extras_now(nb) == (nb, None)
+    assert next_request(nb, M)[1].theme_id == PP  # it had no exercise of another kind, and may have one of this
+
+
+def test_extras_on_an_unservable_theme_are_dropped():
+    nb = learner()
+    nb = unservable(replace(nb, today=replace(nb.today, extras_theme=PP, extras_left=2)), PP)
     nb, req = extras_now(nb)
     assert (req, nb.today.extras_left) == (None, 0)
 
 
 def test_a_level_up_check_asks_around_an_unservable_theme():
     nb, first = answer_level_up_offer(checking(), M, True)
-    nb = skip_open(nb)  # no exercise for it: the run ends unused and the check stands offered
+    nb = skip_open(nb, M)  # no exercise for it: the run ends unused and the check stands offered
     assert (first.theme_id, nb.level_up_check, nb.today.open) == (B2_FIRST, LevelUpCheck(), None)
     nb, req = answer_level_up_offer(nb, M, True)
     asked = []
@@ -210,7 +269,7 @@ def test_a_level_up_check_with_nothing_servable_stays_offered():
     nb = checking()
     for _ in range(2):  # each theme of B2 is asked once and has no exercise
         nb, _ = answer_level_up_offer(nb, M, True)
-        nb = skip_open(nb)
+        nb = skip_open(nb, M)
     assert nb.today.unservable == frozenset({B2_FIRST, B2_SECOND})
     again, req = answer_level_up_offer(nb, M, True)
     assert again is nb and req is None  # not a decline: no quiet days, the offer stands
@@ -229,7 +288,7 @@ def test_a_level_up_check_with_nothing_left_to_serve_ends_unused():
 
 def test_no_test_out_on_an_unservable_theme():
     nb, first = start_test_out(learner(), M, CO)
-    nb = skip_open(nb)  # the run ends unused
+    nb = skip_open(nb, M)  # the run ends unused
     assert (first.purpose, progress_of(nb, CO).test_out_used, nb.test_out) == (Purpose.TEST_OUT, False, None)
     again, req = start_test_out(nb, M, CO)
     assert again is nb and req is None
@@ -237,9 +296,14 @@ def test_no_test_out_on_an_unservable_theme():
 
 def test_the_next_day_serves_the_theme_again():
     nb, _ = next_request(new_notebook(Level.B1, M), M)
-    nb, _ = begin_day(skip_open(nb), M)
+    nb, _ = begin_day(skip_open(nb, M), M)
     assert nb.today.unservable == frozenset()
-    assert next_request(nb, M)[1].theme_id == PP
+    asked = []
+    for _ in range(2):
+        nb, req = next_request(nb, M)
+        asked.append(req.theme_id)
+        nb = right(nb, req)
+    assert PP in asked
 
 
 def test_a_day_the_stock_could_not_serve_is_no_missed_day():

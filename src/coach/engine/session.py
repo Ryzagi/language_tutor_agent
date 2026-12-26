@@ -8,7 +8,7 @@ from coach.engine import testout
 from coach.engine.adopt import adopt_map  # noqa: F401 (re-exported)
 from coach.engine.answers import record_answer  # noqa: F401 (re-exported)
 from coach.engine.effects import Effect, LevelChanged, LevelUpCheckOffer, MoveDownOffer, StreakChanged
-from coach.engine.extras import defer_extras, take_extra
+from coach.engine.extras import defer_extras
 from coach.engine.level_change import can_move_down, change_level, level_done
 from coach.engine.level_evidence import cleared, declined, too_easy_allowed, too_hard_allowed
 from coach.engine.levels import Level, above, below
@@ -107,21 +107,29 @@ def next_request(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[No
         nb = replace(nb, today=replace(t, skipped=t.skipped + 1))  # nothing to serve: the target shrinks
 
 
-def skip_open(nb: Notebook) -> Notebook:
+def skip_open(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> Notebook:
     """``nb`` with its open request closed because the stock cannot serve it. Its key (its theme, or ``family:`` and
     the family for a focus request) is unservable for the rest of the day: no request on it is opened again until the
-    next day. A planned one counts as skipped and its slot stays used; an unplanned one leaves the planned set alone, a
-    skipped extra uses up one of the day's extras, and a skipped test-out or level-up check question ends that run
-    without using it up (``_end_run``)."""
+    next day. A main question gives its slot back and the active themes are filled, so the next theme takes the place
+    of one that ran out of exercises. Any other planned one counts as skipped and its slot stays used; an unplanned
+    one leaves the planned set alone, and a skipped test-out or level-up check question ends that run without using it
+    up (``_end_run``). A skipped extra drops the day's extras and nothing else: it asks for another kind of exercise
+    than the one he missed, so its theme may have main questions left."""
     req = nb.today.open
     if req is None:
         return nb
+    if req.purpose is Purpose.EXTRA:
+        return replace(nb, today=replace(nb.today, open=None, extras_left=0))
     key = f"family:{req.family}" if req.purpose is Purpose.FOCUS else req.theme_id
     today = replace(nb.today, open=None, unservable=nb.today.unservable | {key})
+    if req.planned and req.purpose is Purpose.MAIN:
+        if today.served_side:  # side slots come last, so a main question served after one took a side slot
+            today = replace(today, served_side=today.served_side - 1)
+        else:
+            today = replace(today, served_main=today.served_main - 1)
+        return fill_active(replace(nb, today=today), tmap, rules)
     if req.planned:
         return replace(nb, today=replace(today, skipped=today.skipped + 1))
-    if req.purpose is Purpose.EXTRA:
-        today = take_extra(today)
     return _end_run(replace(nb, today=today), req)
 
 

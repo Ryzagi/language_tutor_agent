@@ -76,7 +76,7 @@ async def reserve_open(
         sent = await stock.reserve(tx, req)
         if sent is not None:
             return req, sent
-        tx.nb = skip_open(nb)
+        tx.nb = skip_open(nb, tx.content.tmap)
         tx.call("skip_open")
         if not retry:
             return None
@@ -113,7 +113,7 @@ def _run_line(nb: Notebook, purpose: Purpose, t: ModuleType) -> str:
 
 async def question_outs(tx: LearnerTx, req: ExerciseRequest, sent: SentExercise, *, header: str = "") -> list[Send]:
     """The messages of a question: its theme's rule card first when the request shows it, then the question under
-    ``header`` and its run line. Marks the day notified, and stops waiting for a topic he was asked to type: what he
+    ``header``, its run line and, on an exercise he was sent before, a line that says so. Marks the day notified, and stops waiting for a topic he was asked to type: what he
     types after a question is no topic."""
     nb = _nb(tx)
     outs: list[Send] = []
@@ -126,7 +126,11 @@ async def question_outs(tx: LearnerTx, req: ExerciseRequest, sent: SentExercise,
         level=nb.level,
         rule_button=req.purpose in _RULE_PURPOSES,
         t=t,
-        header="\n".join(part for part in (header, _run_line(nb, req.purpose, t)) if part),
+        header="\n".join(
+            part
+            for part in (header, _run_line(nb, req.purpose, t), t.QUESTION_REPEATED if sent.repeated else "")
+            if part
+        ),
     )
     outs.append(Send(screen, sent_serial=sent.serial))
     changes: dict[str, Any] = {"notified_day": nb.day}
@@ -175,7 +179,7 @@ async def serve_next(tx: LearnerTx, now: datetime, *, resend: bool = False) -> l
             sent = await stock.reserve(tx, req)
             if sent is not None:
                 return [*await question_outs(tx, req, sent)]
-            tx.nb = skip_open(_nb(tx))  # ends the run unused (Task 4 marks the theme)
+            tx.nb = skip_open(_nb(tx), tx.content.tmap)  # ends the run unused (Task 4 marks the theme)
             tx.call("skip_open")
             if req.purpose in (Purpose.TEST_OUT, Purpose.LEVEL_UP_CHECK):
                 outs.append(Send(Screen(t.RUN_ENDED_NO_STOCK)))

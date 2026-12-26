@@ -66,7 +66,8 @@ def queue(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> list[str]:
 
 def fill_active(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> Notebook:
     """``nb`` with the head of the queue made active, one theme at a time, until the limit is reached, the queue is
-    empty or its head waits for its entry check. The first theme stays alone during its period."""
+    empty or its head waits for its entry check. The first theme stays alone during its period, while it has
+    exercises: a theme the stock cannot serve today holds no other back (``_has_room``)."""
     if _first_theme_alone(nb):
         return nb
     while _has_room(nb, rules):
@@ -122,10 +123,11 @@ def _pass_theme(
 
 
 def _first_theme_alone(nb: Notebook) -> bool:
-    """The first theme's period is under way and the first theme is active."""
+    """The first theme's period is under way, and the first theme is active and servable today."""
     return (
         in_first_theme_period(nb)
         and nb.first_theme is not None
+        and nb.first_theme not in nb.today.unservable
         and progress_of(nb, nb.first_theme).state is ThemeState.ACTIVE
     )
 
@@ -161,8 +163,13 @@ def _alternate(first: list[Theme], second: list[Theme]) -> list[Theme]:
 
 
 def _has_room(nb: Notebook, rules: Rules) -> bool:
-    """Fewer themes are active than the limit allows."""
-    return len(active(nb)) < active_limit(nb, rules)
+    """Fewer themes are active than the limit allows, one unservable today (``skip_open``) not counted: a theme that ran
+    out of exercises before he passed it must not hold up the next. With those too, at most ``most_active`` times the
+    themes his questions a day allow are active, so an empty stock cannot start the whole map."""
+    themes = active(nb)
+    servable = [theme_id for theme_id in themes if theme_id not in nb.today.unservable]
+    most = rules.most_active * rules.active_themes[effective_questions(nb, rules)]
+    return len(servable) < active_limit(nb, rules) and len(themes) < most
 
 
 def _activated(p: ThemeProgress, day: int) -> ThemeProgress:

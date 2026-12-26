@@ -117,7 +117,7 @@ async def test_a_sent_row_reads_on_after_a_column_is_added(pool, one, content, c
             assert tx is not None
             return await stock.get_sent(tx, 1)
 
-    assert await prepared(one, read, "from coach.sent where learner_id = $1 and serial = $2") == sent
+    assert await prepared(one, read, "from coach.sent s where learner_id = $1 and serial = $2") == sent
     await add_column(pool, "coach.sent")
     assert await read() == sent
 

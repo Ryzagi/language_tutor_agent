@@ -3,7 +3,6 @@ from collections import Counter
 from dataclasses import replace
 from typing import Any
 
-import psycopg
 import pytest
 
 from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
@@ -140,7 +139,7 @@ async def test_interests_take_turns_on_main_extra_and_one_more_only(pool, conten
 
 
 @pytest.mark.parametrize("then", ["answered", "expired", "left open"])
-async def test_an_exercise_he_was_sent_is_never_reserved_again(pool, content, contents, then):
+async def test_an_exercise_he_was_sent_is_not_reserved_again_that_day(pool, content, contents, then):
     """A sent row means seen."""
     await make_learner(pool, content)
     t = theme(content)
@@ -241,16 +240,80 @@ async def test_expiry_touches_only_unanswered_rows(pool, content, contents):
     assert await in_tx(pool, contents, go) == [True, False, False, True]
 
 
-async def test_the_database_refuses_a_second_row_for_one_exercise(pool, content, contents):
+async def answer_day(tx, day: int, theme_id: str, outcomes: str) -> list[int]:
+    """Reserves a main question on ``day`` for each of ``outcomes`` and answers it: r right, w wrong, d "I don't
+    know", - left unanswered until it expired. The ids of the exercises, None for a question nothing fits."""
+    tx.nb = replace(tx.nb, day=day)
+    ids = []
+    for letter in outcomes:
+        serial = tx.nb.serial + 1
+        tx.nb = replace(tx.nb, serial=serial)
+        sent = await stock.reserve(tx, req(theme_id, serial))
+        ids.append(sent and sent.exercise.id)
+        if sent is not None and letter == "-":
+            await stock.mark_expired(tx, serial)
+        elif sent is not None:
+            outcome = {"r": Outcome.RIGHT, "w": Outcome.WRONG, "d": Outcome.DONT_KNOW}[letter]
+            await stock.mark_answered(tx, serial, 0, outcome, False, 0, 0)
+    return ids
+
+
+async def test_what_he_missed_comes_back_once_the_theme_has_nothing_new_and_then_the_rest(pool, content, contents):
+    await make_learner(pool, content)
+    t = theme(content)
+    ids = await stage(pool, t, *[{}] * 6)
+
+    async def go(tx):
+        assert await answer_day(tx, 1, t, "rwd") == ids[:3]
+        assert await answer_day(tx, 4, t, "-r") == ids[3:5]  # three days later a new one still comes first
+        assert await answer_day(tx, 5, t, "rrw") == [ids[5], ids[1], ids[2]]  # then what he missed, the oldest first
+        assert await answer_day(tx, 6, t, "r") == [None]  # day 4's miss is 2 days old, day 1's right answer 5
+        assert await answer_day(tx, 7, t, "rr") == [ids[3], None]
+        assert await answer_day(tx, 8, t, "rrr") == [ids[2], ids[0], None]  # missed again on day 5; right on day 1
+        assert await answer_day(tx, 30, t, "rrrrrrr") == [ids[4], ids[1], ids[5], ids[3], ids[0], ids[2], None]
+
+    await in_tx(pool, contents, go)
+
+
+@pytest.mark.parametrize("purpose", Purpose)
+async def test_only_practice_and_reviews_take_a_repeat(pool, content, contents, purpose):
+    """A check, a test-out or a level-up check asks what he knows: an exercise he saw explained tells nothing of it."""
+    await make_learner(pool, content)
+    t = theme(content)
+    ids = await stage(pool, t, {"families": [FAMILY]})
+
+    async def go(tx):
+        await answer_day(tx, 1, t, "w")
+        tx.nb = replace(tx.nb, day=40)
+        focus = {"family": FAMILY} if purpose is Purpose.FOCUS else {}
+        return await stock.reserve(tx, req(t, 2, purpose, **focus))
+
+    sent = await in_tx(pool, contents, go)
+    if purpose in {Purpose.MAIN, Purpose.EXTRA, Purpose.ONE_MORE, Purpose.REVIEW}:
+        assert (sent.exercise.id, sent.repeated, sent.serial) == (ids[0], True, 2)
+    else:
+        assert sent is None
+
+
+async def test_a_repeat_keeps_to_the_request_and_to_what_he_may_be_sent(pool, content, contents):
     learner = await make_learner(pool, content)
-    sent = await in_tx(pool, contents, lambda tx: stock.reserve(tx, req(theme(content), 1)))
-    with pytest.raises(psycopg.errors.UniqueViolation):  # §20: "never shown twice" holds in the database itself
-        async with pool.connection() as conn:
-            await conn.execute(
-                "insert into coach.sent (learner_id, serial, exercise_id, learner_day, purpose, request, sent_at)"
-                " values (%s, 2, %s, 1, 'main', '{}', %s)",
-                (learner.id, sent.exercise.id, T0),
-            )
+    t = theme(content)
+    ids = await stage(pool, t, {}, {"kind": "pick_word"}, {}, {})
+    await in_tx(pool, contents, lambda tx: answer_day(tx, 1, t, "wwww"))
+    async with pool.connection() as conn:
+        await conn.execute(
+            "insert into coach.report (learner_id, exercise_id, at) values (%s, %s, %s)", (learner.id, ids[2], T0)
+        )
+        await conn.execute("update coach.exercise set status = 'hidden' where id = %s", (ids[3],))
+
+    async def go(tx):
+        tx.nb = replace(tx.nb, day=9)
+        extra = await stock.reserve(tx, req(t, 5, Purpose.EXTRA, avoid_kind="fill_gap"))
+        none = await stock.reserve(tx, req(t, 6, Purpose.EXTRA, avoid_kind="fill_gap"))
+        tx.nb = replace(tx.nb, serial=6)
+        return extra.exercise.id, none, await answer_day(tx, 9, t, "rr")
+
+    assert await in_tx(pool, contents, go) == (ids[1], None, [ids[0], None])  # not the reported, not the hidden one
 
 
 async def test_replace_content_never_changes_a_sent_exercise_in_place(pool, content, contents):

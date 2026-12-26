@@ -1,8 +1,11 @@
 """The stock: ``reserve`` picks the exercise a learner is sent for an engine request and writes its ``coach.sent`` row,
-the one row per exercise sent to him that records his answer, or that the question expired.
+the row that records his answer to it, or that the question expired.
 
-A sent row means seen: an exercise is never reserved twice for one learner, whether he answered it, it expired or it
-is still open, and the database itself refuses a second row for one exercise.
+A sent row means seen: as long as a request finds an exercise he was never sent, he gets no other. Once a theme he is
+practising or repeating has none left, the exercises he did not get right the last time come back after
+``repeat_missed_after_days``, and after those the ones he did after ``repeat_right_after_days``, the longest ago first:
+most themes hold 26 exercises, and a learner who had them all could otherwise never pass (2026-12-26). A check, a
+test-out or a focus question asks what he knows, so it never takes a repeat.
 
 An exercise written for an own topic (its interest is the topic's key) is served only on the turn of his own topic, and
 only to a learner whose own topic now has that key: the built-in interests and that one key are all a reservation may
@@ -25,8 +28,10 @@ from coach.store.topics import CUSTOM
 
 _GENERAL = "general"
 _TURN_TAKING = frozenset({Purpose.MAIN, Purpose.EXTRA, Purpose.ONE_MORE})  # the purposes that move his interest turn
+_REPEATING = _TURN_TAKING | {Purpose.REVIEW}  # the purposes that may take an exercise he was sent before
 
-# The order is the soft preferences (contrast kept longest, prefer_tag given up first), then the interest rung, then the
+# An exercise he was never sent comes first (``last`` is his latest row for one he was), then the repeats as the module's
+# docstring orders them. Among the new ones the order is the soft preferences (contrast kept longest, prefer_tag given up first), then the interest rung, then the
 # lowest id. When an exercise of his interests is due (``_due``) the rung is his interest for this turn, another of his,
 # general, any other built-in one; when it is not, general comes before his. Only built-in interests are
 # taken, and on his own topic's turn his topic's key too (own), which is then the turn's interest. No lock on exercise
@@ -34,15 +39,26 @@ _TURN_TAKING = frozenset({Purpose.MAIN, Purpose.EXTRA, Purpose.ONE_MORE})  # the
 _PICK = """
 select e.id, e.interest
 from coach.exercise e
+left join lateral (
+  select s.learner_day, s.outcome is not distinct from 'right' as was_right
+  from coach.sent s
+  where s.learner_id = %(learner)s and s.exercise_id = e.id
+  order by s.serial desc
+  limit 1
+) last on true
 where e.status = 'live'
   and e.lang = %(lang)s
   and e.theme_id = any(%(themes)s::text[])
   and (e.interest = any(%(built_in)s::text[]) or e.interest = %(own)s::text)
   and (%(family)s::text is null or %(family)s::text = any(e.families))
   and (%(avoid_kind)s::text is null or e.kind <> %(avoid_kind)s::text)
-  and not exists (select 1 from coach.sent s where s.learner_id = %(learner)s and s.exercise_id = e.id)
+  and (last.learner_day is null or %(repeats)s and last.learner_day <= %(day)s - case when last.was_right
+    then %(right_after)s else %(missed_after)s end)
   and not exists (select 1 from coach.report r where r.learner_id = %(learner)s and r.exercise_id = e.id)
 order by
+  last.learner_day is not null,
+  last.was_right,
+  last.learner_day,
   e.contrast <> %(contrast)s,
   case when %(prefer_tag)s::text is not null and %(prefer_tag)s::text = any(e.tags) then 0 else 1 end,
   case when e.interest = 'general' and %(turn)s::text <> 'general' then case when %(due)s then 2 else 0 end
@@ -69,7 +85,9 @@ _INSERT = (
 )
 _GET = (
     "select serial, exercise_id, purpose, request, learner_day, message_id, sent_at, answered_at, option_index, outcome,"
-    " counter_before, counter_after, expired from coach.sent where learner_id = %s and serial = %s"
+    " counter_before, counter_after, expired, exists (select 1 from coach.sent b where b.learner_id = s.learner_id"
+    " and b.exercise_id = s.exercise_id and b.serial < s.serial) as repeated"
+    " from coach.sent s where learner_id = %s and serial = %s"
 )
 _ANSWER = (
     "update coach.sent set answered_at = %s, option_index = %s, outcome = %s, late = %s, counter_before = %s,"
@@ -103,11 +121,12 @@ class SentExercise:
     counter_before: int | None  # None when the answer moved no counter
     counter_after: int | None
     expired: bool
+    repeated: bool  # he was sent the same exercise before
 
 
 async def reserve(tx: LearnerTx, req: ExerciseRequest) -> SentExercise | None:
-    """Pick one live exercise for ``req`` that he was never sent and never reported, and write its row under
-    ``req.serial``; None when nothing fits. A main, extra or one-more reservation moves his interest turn on, unless the
+    """Pick one live exercise for ``req`` that he never reported, one he was never sent or, when ``req`` has none of
+    those left, one that may come back, and write its row under ``req.serial``; None when nothing fits. A main, extra or one-more reservation moves his interest turn on, unless the
     exercise is of none of his; with an own topic it always does, so that the topic never waits. On his own
     topic's turn his topic's exercises come first; on any other turn they are never taken."""
     nb = tx.nb
@@ -131,6 +150,10 @@ async def reserve(tx: LearnerTx, req: ExerciseRequest) -> SentExercise | None:
         "turn": turn,
         "his": [interest for interest in tx.learner.interests if interest in INTERESTS],
         "due": due,
+        "repeats": req.purpose in _REPEATING,
+        "day": nb.day,
+        "missed_after": RULES.repeat_missed_after_days,
+        "right_after": RULES.repeat_right_after_days,
     }
     row = await (await tx.conn.execute(_PICK, params)).fetchone()
     if row is None:
@@ -173,6 +196,7 @@ async def get_sent(tx: LearnerTx, serial: int) -> SentExercise | None:
         counter_before=row["counter_before"],
         counter_after=row["counter_after"],
         expired=row["expired"],
+        repeated=row["repeated"],
     )
 
 

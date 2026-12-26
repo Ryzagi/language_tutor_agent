@@ -31,6 +31,7 @@ class Rules:
     tag_memory_days: int = 30  # §9
     confirm_check_after_days: int = 30  # §9 Theme states
     active_themes: Mapping[int, int] = _read_only({1: 1, 3: 2, 5: 2, 10: 3})  # §11 What gets asked
+    most_active: int = 2  # themes that ran out of exercises beside the others: at most this many times active_themes
     side_slots: Mapping[int, int] = _read_only({1: 0, 3: 1, 5: 2, 10: 3})  # §11
     side_days_at_one: tuple[int, ...] = (3, 6)  # §11
     first_theme_days: int = 7  # §9 The first theme
@@ -50,6 +51,8 @@ class Rules:
     contrast_from_answer: int = 6  # §11
     contrast_every: int = 3  # §11
     own_mistake_every: int = 4  # §15
+    repeat_missed_after_days: int = 3  # a theme with nothing new left: an exercise he did not get right comes back
+    repeat_right_after_days: int = 7  # and, once none of those is left, one he got right
     down_threshold: Mapping[int, int] = _read_only({1: 8, 3: 11, 5: 13, 10: 13})  # §13
     up_threshold: Mapping[int, int] = _read_only({1: 14, 3: 22, 5: 24, 10: 26})  # §13
     first_offer_day: int = 8  # §13 The moves

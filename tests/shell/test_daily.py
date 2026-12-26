@@ -33,9 +33,17 @@ from coach.engine.notebook import (
     progress_of,
     with_progress,
 )
+from coach.engine.plan import active
 from coach.engine.reviews import start_reviews
 from coach.engine.rules import RULES
-from coach.engine.session import answer_level_up_offer, new_notebook, one_more, record_answer, start_test_out
+from coach.engine.session import (
+    answer_level_up_offer,
+    begin_day,
+    new_notebook,
+    one_more,
+    record_answer,
+    start_test_out,
+)
 from coach.engine.slots import day_slots
 from coach.flow import controls, daily
 from coach.flow.out import Button, Edit, Screen, Send, Toast
@@ -265,17 +273,83 @@ async def test_a_run_the_stock_cannot_serve_ends_unused_and_the_day_goes_on(pool
     assert (await calls(pool, learner.id)).count("skip_open") == 1
 
 
-async def test_a_theme_with_no_stock_is_skipped_once_for_the_whole_day(pool, content, contents, day_end):
+async def test_a_theme_with_no_stock_is_asked_once_and_the_next_one_starts_at_once(pool, content, contents):
     learner = await make_learner(pool, content)
     first = new_notebook(Level.B1, content.tmap).first_theme  # alone in the first week: all 3 slots are its
     await hide_theme(pool, first)
+    for minute in range(3):
+        now = T0 + timedelta(minutes=minute)
+        q, ex = await serve(pool, contents, now)
+        assert ex.theme_id != first
+        _, nb = await tap(pool, contents, now, q.sent_serial, right(ex))
+    assert (nb.today.answered, nb.today.skipped, nb.today.unservable) == (3, 0, frozenset({first}))
+    assert active(nb) == sorted([first, ex.theme_id])
+    assert (await calls(pool, learner.id)).count("skip_open") == 1  # not asked again that day
+
+
+async def test_with_no_stock_at_all_the_day_can_still_be_completed(pool, content, contents, day_end):
+    learner = await make_learner(pool, content)
+    async with pool.connection() as conn:
+        await conn.execute("update coach.exercise set status = 'hidden'")
     for minute in (0, 1):
         now = T0 + timedelta(minutes=minute)
         async with learner_tx(pool, contents, 1001, now) as tx:
-            assert await daily.serve_next(tx, now) == [DAY_END]  # the day can still be completed
-            assert (tx.nb.today.skipped, tx.nb.today.unservable) == (3, frozenset({first}))
-    assert (await calls(pool, learner.id)).count("skip_open") == 1  # not asked again that day
+            assert await daily.serve_next(tx, now) == [DAY_END]
+            assert (tx.nb.today.skipped, len(active(tx.nb))) == (3, 4)  # not the whole map is started
+    asked = (await calls(pool, learner.id)).count("skip_open")
+    assert asked <= 6  # each of the 4 themes once, and a check of what they build on
     assert await fetch(pool, "select serial from coach.sent where learner_id = %s", learner.id) == []
+
+
+async def test_themes_with_too_few_exercises_to_pass_never_cost_him_a_question(pool, content, contents):
+    """A theme here holds 12 exercises and is passed with 15 right answers more than wrong ones. Until 2026-12-26 a
+    learner who had them all was left with that theme for good: it held up the next, and his days went empty."""
+    learner = await make_learner(pool, content)
+    async with learner_tx(pool, contents, 1001, T0) as tx:
+        tx.nb = begin_day(tx.nb, content.tmap)[0]
+    for day in range(2, 42):
+        now = T0 + timedelta(minutes=day)
+        for n in range(6):  # his 3 questions, and up to 2 extras after a mistake; then the day's end
+            async with learner_tx(pool, contents, 1001, now) as tx:
+                sent = [await stock.get_sent(tx, q.sent_serial) for q in questions(await daily.serve_next(tx, now))]
+                nb = tx.nb
+            if not sent:
+                break
+            ex = sent[0].exercise
+            await tap(pool, contents, now, sent[0].serial, wrong(ex) if (day + n) % 7 == 0 else right(ex))
+        assert (nb.day, nb.today.answered, nb.today.skipped) == (day, 3, 0)
+        async with learner_tx(pool, contents, 1001, now) as tx:
+            tx.nb = begin_day(replace(tx.nb, today=replace(tx.nb.today, open=None)), content.tmap)[0]
+    assert sum(p.state is ThemeState.PASSED_REPEATING for p in nb.progress.values()) >= 3
+    rows = await fetch(
+        pool, "select count(*) - count(distinct exercise_id) as again from coach.sent where learner_id = %s", learner.id
+    )
+    assert rows[0]["again"] > 0
+
+
+async def test_a_question_that_comes_back_says_so(pool, content, contents):
+    learner = await make_learner(pool, content)
+    first = new_notebook(Level.B1, content.tmap).first_theme
+    async with pool.connection() as conn:  # one exercise in the whole stock
+        await conn.execute(
+            "update coach.exercise set status = 'hidden'"
+            " where id <> (select min(id) from coach.exercise where theme_id = %s)",
+            (first,),
+        )
+    q, ex = await serve(pool, contents, T0)
+    assert texts_ru.QUESTION_REPEATED not in q.screen.text
+    await tap(pool, contents, T0, q.sent_serial, wrong(ex))
+    async with learner_tx(pool, contents, 1001, T0) as tx:
+        tx.nb = replace(tx.nb, day=4, today=replace(new_notebook(Level.B1, content.tmap).today))
+    async with learner_tx(pool, contents, 1001, T0) as tx:
+        (again,) = questions(await daily.serve_next(tx, T0))
+        sent = await stock.get_sent(tx, again.sent_serial)
+    assert (sent.exercise.id, sent.repeated) == (ex.id, True)
+    assert again.screen.text.startswith(texts_ru.QUESTION_REPEATED)
+    outs, nb = await tap(pool, contents, T0, again.sent_serial, right(ex))
+    assert nb.progress[first].counter == 1 and isinstance(outs[0], Edit)  # it counts as any other answer
+    rows = await fetch(pool, "select outcome from coach.sent where learner_id = %s order by serial", learner.id)
+    assert [row["outcome"] for row in rows] == ["wrong", "right"]
 
 
 async def test_a_skipped_slot_goes_to_the_next_active_theme(pool, content, contents):
@@ -285,7 +359,7 @@ async def test_a_skipped_slot_goes_to_the_next_active_theme(pool, content, conte
     async with learner_tx(pool, contents, 1001, T0) as tx:
         outs = await daily.serve_next(tx, T0)
         sent = await stock.get_sent(tx, questions(outs)[0].sent_serial)
-        assert tx.nb.today.skipped == 1
+        assert (tx.nb.today.skipped, tx.nb.today.served_main) == (0, 1)  # its slot is not lost
     assert (sent.purpose, sent.exercise.theme_id) == (Purpose.MAIN, second)  # the engine's next pick
 
 
@@ -840,7 +914,8 @@ async def test_the_last_planned_answer_brings_the_card_and_a_repeat_tap_brings_i
 async def test_the_day_card_appears_when_the_stock_runs_out(pool, content, contents):
     nb = new_notebook(Level.B1, content.tmap)
     await make_learner(pool, content, nb=nb)
-    await hide_theme(pool, nb.first_theme)
+    async with pool.connection() as conn:
+        await conn.execute("update coach.exercise set status = 'hidden'")
     async with learner_tx(pool, contents, 1001, T0) as tx:
         outs = await daily.serve_next(tx, T0)
         assert outs == [Send(cards.day_card(tx), marks={"day_card_day": 1})]  # Review Focus: "the stock runs out"

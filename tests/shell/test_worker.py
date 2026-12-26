@@ -243,8 +243,8 @@ async def test_a_day_with_nothing_to_serve_brings_the_day_card(pool, content, co
     lr = await make_learner(
         pool, content, notified_day=1, nb=replace(nb, today=replace(nb.today, served_main=3, answered=3))
     )
-    async with pool.connection() as conn:  # the first theme takes every slot of its first week (§9)
-        await conn.execute("update coach.exercise set status = 'hidden' where theme_id = %s", (nb.first_theme,))
+    async with pool.connection() as conn:
+        await conn.execute("update coach.exercise set status = 'hidden'")
     stats = await tick(pool, contents, B1)
     assert (stats.questions, stats.notices) == (0, 1)
     (row,) = await queued(pool, lr.id)
