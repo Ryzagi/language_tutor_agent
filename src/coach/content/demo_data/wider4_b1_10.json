@@ -1,0 +1,1631 @@
+{
+  "exercises": [
+    {
+      "theme": "b1-question-tags",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": true,
+      "sentence": "Your sister isn't allergic to flowers, ___? There are a hundred tulips in her kitchen now!",
+      "full": "Your sister isn't allergic to flowers, is she? There are a hundred tulips in her kitchen now!",
+      "options": [
+        {
+          "text": "isn't she",
+          "right": false,
+          "tag": "tag-same-negative",
+          "ru": "Isn't she подошло бы после she is allergic. Здесь not уже стоит в самом предложении, поэтому is she.",
+          "en": "Isn't she goes after she is allergic. This sentence already has a not, so say is she."
+        },
+        {
+          "text": "is she",
+          "right": true,
+          "tag": null,
+          "ru": "Isn't allergic — отрицание с is. В хвостике остаётся is без not, а для сестры местоимение she: is she.",
+          "en": "Isn't allergic is a negative with is. The tag keeps is, drops the not and takes she for your sister: is she."
+        },
+        {
+          "text": "does she",
+          "right": false,
+          "tag": "tag-wrong-helper",
+          "ru": "Does she идёт с глаголом вроде doesn't like. Allergic — прилагательное, и глагол здесь is: is she.",
+          "en": "Does she goes with a verb, as in she doesn't like flowers. Allergic is an adjective after isn't, so the tag takes is: is she."
+        },
+        {
+          "text": "isn't it",
+          "right": false,
+          "tag": "isnt-it-everywhere",
+          "ru": "Русское «ведь» годится везде, а isn't it идёт только с it is. Здесь речь о сестре, и not уже есть: is she.",
+          "en": "Russian «ведь» fits every sentence, but isn't it is about it. This sentence is about your sister and already has a not: is she."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "tulip — тюльпан"
+    },
+    {
+      "theme": "b1-question-tags",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Guess what! I've found the video of our school play!",
+      "full": "We weren't very good, were we? Even the tree forgot his words!",
+      "options": [
+        {
+          "text": "We weren't very good, were we? Even the tree forgot his words!",
+          "right": true,
+          "tag": null,
+          "ru": "Weren't — отрицание с were. Хвостик берёт were без not и повторяет we: were we.",
+          "en": "Weren't is a negative with were. The tag takes were with no not and repeats we: were we."
+        },
+        {
+          "text": "We weren't very good, weren't we? Even the tree forgot his words!",
+          "right": false,
+          "tag": "tag-same-negative",
+          "ru": "Второе not — ошибка: weren't we спрашивают после we were good. После weren't хвостик were we.",
+          "en": "The second not is wrong: weren't we goes after we were good. After weren't, the tag is were we."
+        },
+        {
+          "text": "We weren't very good, did we? Even the tree forgot his words!",
+          "right": false,
+          "tag": "tag-wrong-helper",
+          "ru": "Did we подошло бы к we didn't play well. Но здесь глагол be, weren't, поэтому were we.",
+          "en": "Did we fits we didn't play well. But the verb here is be, in the form weren't, so the tag is were we."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "school play — школьный спектакль"
+    },
+    {
+      "theme": "b1-question-tags",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": true,
+      "sentence": "Your brother has finally called Alina, ___? He's watering a plastic plant!",
+      "full": "Your brother has finally called Alina, hasn't he? He's watering a plastic plant!",
+      "options": [
+        {
+          "text": "doesn't he",
+          "right": false,
+          "tag": "tag-wrong-helper",
+          "ru": "Doesn't he подошло бы к he calls her every day. В has called помощник has, его и берём: hasn't he.",
+          "en": "Doesn't he fits he calls her every day. In has called the helping verb is has, so take that: hasn't he."
+        },
+        {
+          "text": "isn't it",
+          "right": false,
+          "tag": "isnt-it-everywhere",
+          "ru": "«Не так ли?» здесь не isn't it: в предложении нет ни it, ни is, там brother has called. Нужно hasn't he.",
+          "en": "Isn't it needs a sentence with it is. This one has your brother has called, so the tag is hasn't he."
+        },
+        {
+          "text": "hasn't he",
+          "right": true,
+          "tag": null,
+          "ru": "Has called — утверждение в Present Perfect, помощник has. С not и местоимением he выходит hasn't he.",
+          "en": "Has called is positive, in the present perfect, and its helping verb is has. Add not and he: hasn't he."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-question-tags",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как спросить в чате: «Оля ведь умеет водить автобус? Нас уже тридцать!»?",
+      "full": "Olya can drive a bus, can't she? There are thirty of us now!",
+      "options": [
+        {
+          "text": "Olya can drive a bus, can't she? There are thirty of us now!",
+          "right": true,
+          "tag": null,
+          "ru": "Olya can drive — утверждение с can. В хвостике can получает not, а Оля становится she: can't she.",
+          "en": "Olya can drive is positive with can. In the tag can takes not, and the pronoun for Olya is she: can't she."
+        },
+        {
+          "text": "Olya can drive a bus, doesn't she? There are thirty of us now!",
+          "right": false,
+          "tag": "tag-wrong-helper",
+          "ru": "Doesn't she было бы после she drives a bus. Здесь помощник can уже есть, его и повторяем: can't she.",
+          "en": "Doesn't she goes after she drives a bus. This sentence already has the helping verb can, so repeat it: can't she."
+        },
+        {
+          "text": "Olya can drive a bus, isn't it? There are thirty of us now!",
+          "right": false,
+          "tag": "isnt-it-everywhere",
+          "ru": "Isn't it тут не заменяет «ведь»: речь об Оле, а глагол в предложении can. Поэтому can't she.",
+          "en": "Isn't it does not work for «ведь» here: the sentence is about Olya, and its verb is can. So say can't she."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-question-tags",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Your friends from work play in a band, ___? We need live music for the party in our yard!",
+      "full": "Your friends from work play in a band, don't they? We need live music for the party in our yard!",
+      "options": [
+        {
+          "text": "aren't they",
+          "right": false,
+          "tag": "tag-wrong-helper",
+          "ru": "Aren't they подошло бы к they are in a band. Глагол здесь play, а не are, поэтому don't they.",
+          "en": "Aren't they fits they are in a band. The verb here is play, not are, so the tag is don't they."
+        },
+        {
+          "text": "don't they",
+          "right": true,
+          "tag": null,
+          "ru": "Friends play — обычный глагол в Present Simple, его помощник do. Утверждение, поэтому с not: don't they.",
+          "en": "Your friends play has an ordinary verb in the present simple, and its helping verb is do. It is positive, so add not: don't they."
+        },
+        {
+          "text": "isn't it",
+          "right": false,
+          "tag": "isnt-it-everywhere",
+          "ru": "Речь о друзьях, о них говорят they, а в isn't it стоит it. Хвостик строим из your friends play: don't they.",
+          "en": "The sentence is about your friends, and isn't it has the pronoun it. Build the tag from your friends play: don't they."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "live music — живая музыка"
+    },
+    {
+      "theme": "b1-question-tags",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "My parents are coming to see my new flat tonight, and it's still a mess!",
+      "full": "They won't look under the bed, will they? Put everything there!",
+      "options": [
+        {
+          "text": "They won't look under the bed, won't they? Put everything there!",
+          "right": false,
+          "tag": "tag-same-negative",
+          "ru": "Won't they подошло бы к they will look. В won't отрицание уже есть, поэтому will they.",
+          "en": "Won't they fits they will look. Won't is already negative, so the tag is will they."
+        },
+        {
+          "text": "They won't look under the bed, do they? Put everything there!",
+          "right": false,
+          "tag": "tag-wrong-helper",
+          "ru": "Do they идёт с they don't look. Здесь говорят о сегодняшнем вечере, и помощник will: will they.",
+          "en": "Do they goes with they don't look. This is about tonight, and the helping verb is will: will they."
+        },
+        {
+          "text": "They won't look under the bed, will they? Put everything there!",
+          "right": true,
+          "tag": null,
+          "ru": "Won't look — это will not look. Хвостик берёт will, а not второй раз не нужно: will they.",
+          "en": "Won't look is will not look. The tag takes will, and you do not need the not again: will they."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "mess — беспорядок"
+    },
+    {
+      "theme": "b1-question-tags",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Your uncle built this swing, ___? My kids don't want to get off it!",
+      "full": "Your uncle built this swing, didn't he? My kids don't want to get off it!",
+      "options": [
+        {
+          "text": "didn't he",
+          "right": true,
+          "tag": null,
+          "ru": "Built — прошедшее время, помощник у него did. Предложение утвердительное, значит, did с not: didn't he.",
+          "en": "Built is a past form, and its helping verb is did. The sentence is positive, so did takes not: didn't he."
+        },
+        {
+          "text": "wasn't he",
+          "right": false,
+          "tag": "tag-wrong-helper",
+          "ru": "Wasn't he подошло бы к he was a builder. Built — форма глагола build, его помощник did: didn't he.",
+          "en": "Wasn't he fits he was a builder. Built is a form of the verb build, and its helping verb is did: didn't he."
+        },
+        {
+          "text": "isn't it",
+          "right": false,
+          "tag": "isnt-it-everywhere",
+          "ru": "Isn't it спросило бы про качели: It is strong, isn't it? А здесь uncle built, поэтому didn't he.",
+          "en": "Isn't it could ask about the swing: It is strong, isn't it? But here we have your uncle built, so say didn't he."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "swing — качели"
+    },
+    {
+      "theme": "b1-question-tags",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как написать мужу: «Гости ведь ещё не пришли? Я ещё у парикмахера!»?",
+      "full": "Our guests aren't here yet, are they? I'm still at the hairdresser's!",
+      "options": [
+        {
+          "text": "Our guests aren't here yet, aren't they? I'm still at the hairdresser's!",
+          "right": false,
+          "tag": "tag-same-negative",
+          "ru": "«Не так ли?» содержит «не», но после aren't хвостик идёт без not: are they.",
+          "en": "Russian «не так ли?» has a «не» in it, but after aren't the English tag has no not: are they."
+        },
+        {
+          "text": "Our guests aren't here yet, are they? I'm still at the hairdresser's!",
+          "right": true,
+          "tag": null,
+          "ru": "Guests aren't here — отрицание с are. Для гостей берём they, а not убираем: are they.",
+          "en": "Our guests aren't here is a negative with are. Take they for the guests and drop the not: are they."
+        },
+        {
+          "text": "Our guests aren't here yet, do they? I'm still at the hairdresser's!",
+          "right": false,
+          "tag": "tag-wrong-helper",
+          "ru": "Do they идёт с обычным глаголом: They don't know, do they? У aren't помощник свой: are they.",
+          "en": "Do they goes with an ordinary verb: They don't know, do they? For aren't, the tag takes are: are they."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-question-tags",
+      "kind": "fill_gap",
+      "interest": "travel",
+      "contrast": true,
+      "sentence": "Hello! You've just moved into number seven, ___? Welcome to Valencia! Come and have coffee with us on Sunday!",
+      "full": "Hello! You've just moved into number seven, haven't you? Welcome to Valencia! Come and have coffee with us on Sunday!",
+      "options": [
+        {
+          "text": "don't you",
+          "right": false,
+          "tag": "tag-wrong-helper",
+          "ru": "Don't you подошло бы к you live here. Но в you've moved помощник have, поэтому haven't you.",
+          "en": "Don't you fits you live here. But the helping verb in you've moved is have, so the tag is haven't you."
+        },
+        {
+          "text": "haven't you",
+          "right": true,
+          "tag": null,
+          "ru": "You've — это you have, Present Perfect. Помощник have, предложение утвердительное: haven't you.",
+          "en": "You've is you have, in the present perfect. The helping verb is have, and the sentence is positive: haven't you."
+        },
+        {
+          "text": "isn't it",
+          "right": false,
+          "tag": "isnt-it-everywhere",
+          "ru": "Готового хвостика на все случаи здесь нет: isn't it идёт с it is, а к you've moved нужно haven't you.",
+          "en": "There is no ready tag for every sentence here: isn't it goes with it is, and you've moved needs haven't you."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-question-tags",
+      "kind": "pick_reply",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "Your room has the best view in the hotel, right next to the church bells!",
+      "full": "They don't ring at night, do they? I wake up very easily!",
+      "options": [
+        {
+          "text": "They don't ring at night, do they? I wake up very easily!",
+          "right": true,
+          "tag": null,
+          "ru": "Don't ring — отрицание с do. Для колоколов берём they, а do остаётся без not: do they.",
+          "en": "Don't ring is a negative with do. Take they for the bells, and leave do with no not: do they."
+        },
+        {
+          "text": "They don't ring at night, don't they? I wake up very easily!",
+          "right": false,
+          "tag": "tag-same-negative",
+          "ru": "Don't they спросили бы после they ring at night. Здесь уже есть don't, поэтому do they.",
+          "en": "Don't they goes after they ring at night. Here we already have don't, so the tag is do they."
+        },
+        {
+          "text": "They don't ring at night, are they? I wake up very easily!",
+          "right": false,
+          "tag": "tag-wrong-helper",
+          "ru": "Are they подошло бы к they aren't loud. Глагол здесь ring, с ним помощник do: do they.",
+          "en": "Are they fits they aren't loud. The verb here is ring, and its helping verb is do: do they."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "bell — колокол"
+    },
+    {
+      "theme": "b1-question-tags",
+      "kind": "fill_gap",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "Good morning! Breakfast is included in the price, ___? My boys have already seen your waffles!",
+      "full": "Good morning! Breakfast is included in the price, isn't it? My boys have already seen your waffles!",
+      "options": [
+        {
+          "text": "doesn't it",
+          "right": false,
+          "tag": "tag-wrong-helper",
+          "ru": "Doesn't it подошло бы к breakfast costs extra. Здесь is included, глагол is, поэтому isn't it.",
+          "en": "Doesn't it fits breakfast costs extra. This sentence has is included, so the tag takes is too: isn't it."
+        },
+        {
+          "text": "hasn't it",
+          "right": false,
+          "tag": "tag-wrong-helper",
+          "ru": "Hasn't it подошло бы к breakfast has started. В is included стоит is, а не has: isn't it.",
+          "en": "Hasn't it fits breakfast has started. This sentence says is included, so the tag is isn't it."
+        },
+        {
+          "text": "isn't it",
+          "right": true,
+          "tag": null,
+          "ru": "Вот здесь isn't it на месте: в предложении is, а для завтрака местоимение it. Утверждение, поэтому с not.",
+          "en": "This time isn't it fits. The tag takes is from is included and the pronoun it for breakfast, and the sentence is positive, so add not."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "included — включён"
+    },
+    {
+      "theme": "b1-question-tags",
+      "kind": "pick_sentence",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "Как спросить: «Водитель ведь нас подождёт? Олег всё ещё выбирает мороженое!»?",
+      "full": "The driver will wait for us, won't he? Oleg is still choosing an ice cream!",
+      "options": [
+        {
+          "text": "The driver will wait for us, doesn't he? Oleg is still choosing an ice cream!",
+          "right": false,
+          "tag": "tag-wrong-helper",
+          "ru": "Doesn't he идёт с he waits every time. Здесь в предложении will, и хвостик берёт его: won't he.",
+          "en": "Doesn't he goes with he waits every time. This sentence has will, and the tag takes it: won't he."
+        },
+        {
+          "text": "The driver will wait for us, won't he? Oleg is still choosing an ice cream!",
+          "right": true,
+          "tag": null,
+          "ru": "Will wait — утверждение с will. Will вместе с not даёт won't, а водитель здесь he: won't he.",
+          "en": "Will wait is positive with will. Will and not make won't, and the pronoun for the driver here is he: won't he."
+        },
+        {
+          "text": "The driver will wait for us, isn't it? Oleg is still choosing an ice cream!",
+          "right": false,
+          "tag": "isnt-it-everywhere",
+          "ru": "По-русски «ведь» и «правда?» не меняются. Английский хвостик меняется: здесь driver will, поэтому won't he.",
+          "en": "Russian «ведь» and «правда?» never change. The English tag does: here we have the driver will, so say won't he."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-question-tags",
+      "kind": "fill_gap",
+      "interest": "travel",
+      "contrast": true,
+      "sentence": "Excuse me, I can't pay with this old banknote, ___? I found it in my mum's photo album from 1995!",
+      "full": "Excuse me, I can't pay with this old banknote, can I? I found it in my mum's photo album from 1995!",
+      "options": [
+        {
+          "text": "can I",
+          "right": true,
+          "tag": null,
+          "ru": "Can't pay — отрицание с can. Повторяем can без not и добавляем I: can I.",
+          "en": "Can't pay is a negative with can. Repeat can with no not and add I: can I."
+        },
+        {
+          "text": "can't I",
+          "right": false,
+          "tag": "tag-same-negative",
+          "ru": "Can't I подошло бы к I can pay by card. После can't в предложении хвостик идёт без not: can I.",
+          "en": "Can't I fits I can pay by card. After can't in the sentence, the tag has no not: can I."
+        },
+        {
+          "text": "do I",
+          "right": false,
+          "tag": "tag-wrong-helper",
+          "ru": "Do I идёт с I don't need it. Здесь помощник уже есть, это can, и хвостик повторяет его: can I.",
+          "en": "Do I goes with I don't need it. The helping verb here is can, and do cannot take its place: can I."
+        },
+        {
+          "text": "isn't it",
+          "right": false,
+          "tag": "isnt-it-everywhere",
+          "ru": "Isn't it говорило бы о самой купюре: It is old, isn't it? Здесь I can't pay, поэтому can I.",
+          "en": "Isn't it could ask about the banknote itself: It is old, isn't it? Here we have I can't pay, so say can I."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "banknote — купюра"
+    },
+    {
+      "theme": "b1-question-tags",
+      "kind": "pick_reply",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "Do you remember our waiter in Granada?",
+      "full": "He was an actor, wasn't he? I've just seen him in a film!",
+      "options": [
+        {
+          "text": "He was an actor, didn't he? I've just seen him in a film!",
+          "right": false,
+          "tag": "tag-wrong-helper",
+          "ru": "Didn't he подошло бы к he told great stories. После he was хвостик берёт was: wasn't he.",
+          "en": "Didn't he fits he told great stories. After he was, the tag takes was: wasn't he."
+        },
+        {
+          "text": "He was an actor, isn't it? I've just seen him in a film!",
+          "right": false,
+          "tag": "isnt-it-everywhere",
+          "ru": "Здесь he и was, а в isn't it нет ни того ни другого. Хвостик повторяет их: wasn't he.",
+          "en": "This sentence has he and was, and isn't it has a different pronoun and a different verb form. Repeat both: wasn't he."
+        },
+        {
+          "text": "He was an actor, wasn't he? I've just seen him in a film!",
+          "right": true,
+          "tag": null,
+          "ru": "He was — утверждение с was. К was добавляем not и повторяем he: wasn't he.",
+          "en": "He was... is positive with was. Add not to was and repeat he: wasn't he."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-question-tags",
+      "kind": "fill_gap",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "The shops here are closed on Sundays, ___? We've only got two eggs and a lemon!",
+      "full": "The shops here are closed on Sundays, aren't they? We've only got two eggs and a lemon!",
+      "options": [
+        {
+          "text": "aren't they",
+          "right": true,
+          "tag": null,
+          "ru": "Shops are closed — утверждение с are. Для магазинов берём they, к are добавляем not: aren't they.",
+          "en": "The shops are closed is positive with are. Take they for the shops and add not to are: aren't they."
+        },
+        {
+          "text": "don't they",
+          "right": false,
+          "tag": "tag-wrong-helper",
+          "ru": "Don't they подошло бы к they close early. Closed здесь прилагательное после are: aren't they.",
+          "en": "Don't they fits they close early. Closed is an adjective here, and it comes after are: aren't they."
+        },
+        {
+          "text": "isn't it",
+          "right": false,
+          "tag": "isnt-it-everywhere",
+          "ru": "Магазинов много, и глагол are, а не is. Поэтому не isn't it, а aren't they.",
+          "en": "There are many shops, and the verb is are, so isn't it does not fit. The tag is aren't they."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-question-tags",
+      "kind": "pick_sentence",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "Как спросить в аэропорту: «Мы ведь не оставили балкон открытым? Дома дождь!»?",
+      "full": "We didn't leave the balcony door open, did we? It's raining at home!",
+      "options": [
+        {
+          "text": "We didn't leave the balcony door open, didn't we? It's raining at home!",
+          "right": false,
+          "tag": "tag-same-negative",
+          "ru": "Didn't we подошло бы к we left it open. Здесь в предложении уже didn't, поэтому did we.",
+          "en": "Didn't we fits we left it open. This sentence already has didn't, so the tag is did we."
+        },
+        {
+          "text": "We didn't leave the balcony door open, were we? It's raining at home!",
+          "right": false,
+          "tag": "tag-wrong-helper",
+          "ru": "Were we идёт с we weren't at home. В didn't leave помощник did, а не were: did we.",
+          "en": "Were we goes with we weren't at home. The helping verb in didn't leave is did, not were: did we."
+        },
+        {
+          "text": "We didn't leave the balcony door open, did we? It's raining at home!",
+          "right": true,
+          "tag": null,
+          "ru": "Didn't leave — отрицание с did. Повторяем did и we, а not уже сказано: did we.",
+          "en": "Didn't leave is a negative with did. Repeat did and we, and leave out the not: did we."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-negative-questions",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "\"Aren't you and Dima coming to the lake with us?\" \"___. Our new fridge is arriving tomorrow, and we have to be at home!\"",
+      "full": "\"Aren't you and Dima coming to the lake with us?\" \"No, we aren't. Our new fridge is arriving tomorrow, and we have to be at home!\"",
+      "options": [
+        {
+          "text": "Yes, we aren't",
+          "right": false,
+          "tag": "yes-with-negative-verb",
+          "ru": "«Да, не едем» так не переводят: здесь aren't идёт только с no. Нужно No, we aren't.",
+          "en": "«Да, не едем» does not work word for word: in this answer aren't goes with no. Say No, we aren't."
+        },
+        {
+          "text": "No, we aren't",
+          "right": true,
+          "tag": null,
+          "ru": "Они остаются дома ждать холодильник, то есть не едут. Ответ по фактам: no и are из вопроса с not.",
+          "en": "They have to stay at home for the fridge, so the answer is no. Take are from the question and add not: No, we aren't."
+        },
+        {
+          "text": "No, we don't",
+          "right": false,
+          "tag": "negative-answer-wrong-helper",
+          "ru": "Don't ответило бы на Don't you want to come? В вопросе aren't, его и повторяем: No, we aren't.",
+          "en": "Don't fits another question: Don't you want to come? The question here has aren't, so repeat that: No, we aren't."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "fridge — холодильник"
+    },
+    {
+      "theme": "b1-negative-questions",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Isn't your landlady away this week?",
+      "full": "Yes, she is. So tonight we can finally dance in the kitchen!",
+      "options": [
+        {
+          "text": "Yes, she is. So tonight we can finally dance in the kitchen!",
+          "right": true,
+          "tag": null,
+          "ru": "Хозяйка в отъезде, поэтому «да». В конце короткого ответа is пишут полностью: Yes, she is.",
+          "en": "The landlady is away, so the answer is yes. At the end of a short answer, write is in full: Yes, she is."
+        },
+        {
+          "text": "Yes, she's. So tonight we can finally dance in the kitchen!",
+          "right": false,
+          "tag": "contraction-at-end",
+          "ru": "После she's здесь должно идти слово: Yes, she's away. Если ответ на этом кончается, говорят she is.",
+          "en": "She's needs a word after it here: Yes, she's away. If the answer stops there, say she is."
+        },
+        {
+          "text": "Yes, she does. So tonight we can finally dance in the kitchen!",
+          "right": false,
+          "tag": "negative-answer-wrong-helper",
+          "ru": "Does ответило бы на Doesn't she live here? Вопрос начинается с isn't, поэтому Yes, she is.",
+          "en": "Does answers Doesn't she live here? This question starts with isn't, so the answer is Yes, she is."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "landlady — хозяйка квартиры"
+    },
+    {
+      "theme": "b1-negative-questions",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "\"Doesn't Artur love horror films?\" \"___. But he always watches them through his fingers!\"",
+      "full": "\"Doesn't Artur love horror films?\" \"Yes, he does. But he always watches them through his fingers!\"",
+      "options": [
+        {
+          "text": "Yes, he loves",
+          "right": false,
+          "tag": "main-verb-short-answer",
+          "ru": "«Да, любит» по-русски закончено, а loves здесь требует them. Коротко отвечают через does: Yes, he does.",
+          "en": "«Да, любит» is complete in Russian, but loves needs the object them here. The short answer uses does: Yes, he does."
+        },
+        {
+          "text": "Yes, he is",
+          "right": false,
+          "tag": "negative-answer-wrong-helper",
+          "ru": "Is ответило бы на Isn't he brave? Спросили с doesn't, поэтому и ответ с does: Yes, he does.",
+          "en": "Is answers Isn't he brave? The question has doesn't, so the answer has does: Yes, he does."
+        },
+        {
+          "text": "Yes, he does",
+          "right": true,
+          "tag": null,
+          "ru": "Артур ужастики любит, значит, «да». Does из вопроса заменяет loves horror films: Yes, he does.",
+          "en": "Artur loves horror films, so the answer is yes. Does from the question stands for loves horror films: Yes, he does."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "horror film — фильм ужасов"
+    },
+    {
+      "theme": "b1-negative-questions",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Друг спрашивает: «Didn't Sasha bring a blanket for the beach?» Как ответить: «Да, не принёс. Зато принёс шесть арбузов!»?",
+      "full": "No, he didn't. But he brought six watermelons!",
+      "options": [
+        {
+          "text": "No, he didn't. But he brought six watermelons!",
+          "right": true,
+          "tag": null,
+          "ru": "Пледа нет, по фактам это «нет», хоть по-русски и можно начать с «да». Did из вопроса с not: No, he didn't.",
+          "en": "There is no blanket, so by the facts it is no, even if Russian can start with «да». Did takes not: No, he didn't."
+        },
+        {
+          "text": "Yes, he didn't. But he brought six watermelons!",
+          "right": false,
+          "tag": "yes-with-negative-verb",
+          "ru": "Русское «да» соглашается с «не принёс». Английское yes в таком ответе значит, что принёс, и с didn't не идёт.",
+          "en": "Russian «да» agrees with «не принёс». English yes in this answer means that he brought it, so it does not go with didn't."
+        },
+        {
+          "text": "No, he wasn't. But he brought six watermelons!",
+          "right": false,
+          "tag": "negative-answer-wrong-helper",
+          "ru": "Wasn't ответило бы на Wasn't he at the beach? Здесь спросили Didn't he bring…?, поэтому No, he didn't.",
+          "en": "Wasn't answers Wasn't he at the beach? This question is Didn't he bring...?, so the answer is No, he didn't."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "watermelon — арбуз"
+    },
+    {
+      "theme": "b1-negative-questions",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Hasn't Sonya told you her news?",
+      "full": "No, she hasn't. Is it something good?",
+      "options": [
+        {
+          "text": "No, she isn't. Is it something good?",
+          "right": false,
+          "tag": "negative-answer-wrong-helper",
+          "ru": "Isn't ответило бы на Isn't she at home? В Hasn't she told помощник has: No, she hasn't.",
+          "en": "Isn't answers Isn't she at home? In Hasn't she told...? the helping verb is has: No, she hasn't."
+        },
+        {
+          "text": "No, she hasn't. Is it something good?",
+          "right": true,
+          "tag": null,
+          "ru": "Новость ещё не известна: «нет». Has из вопроса повторяем вместе с not: No, she hasn't.",
+          "en": "The speaker does not know the news, so the answer is no. Repeat has from the question with not: No, she hasn't."
+        },
+        {
+          "text": "Yes, she hasn't. Is it something good?",
+          "right": false,
+          "tag": "yes-with-negative-verb",
+          "ru": "«Да, не рассказала» — русский ход мысли. В английском ответе hasn't стоит после no: No, she hasn't.",
+          "en": "«Да, не рассказала» is the Russian way to agree. In this English answer hasn't comes after no: No, she hasn't."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-negative-questions",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "\"Can't Dasha borrow your tent?\" \"___. There's a hole in it, so she'll see the stars!\"",
+      "full": "\"Can't Dasha borrow your tent?\" \"Yes, she can. There's a hole in it, so she'll see the stars!\"",
+      "options": [
+        {
+          "text": "Yes, she can",
+          "right": true,
+          "tag": null,
+          "ru": "Даша может взять палатку, поэтому «да». Повторяем can из вопроса, уже без not: Yes, she can.",
+          "en": "Dasha can take the tent, so the answer is yes. Repeat can from the question, with no not: Yes, she can."
+        },
+        {
+          "text": "Yes, she does",
+          "right": false,
+          "tag": "negative-answer-wrong-helper",
+          "ru": "Does ответило бы на Doesn't she need a tent? Спросили Can't she borrow…?, поэтому Yes, she can.",
+          "en": "Does answers Doesn't she need a tent? The question here is Can't she borrow...?, so the answer is Yes, she can."
+        },
+        {
+          "text": "Yes, she is",
+          "right": false,
+          "tag": "negative-answer-wrong-helper",
+          "ru": "Is ответило бы на Isn't she ready? Вопрос построен с can't, и в ответе тоже can: Yes, she can.",
+          "en": "Is answers Isn't she ready? This question is built with can't, so the answer has can too: Yes, she can."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "tent — палатка"
+    },
+    {
+      "theme": "b1-negative-questions",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Everybody calls you Professor now! Don't you like your new nickname?",
+      "full": "No, I don't. I only won one quiz!",
+      "options": [
+        {
+          "text": "No, I don't like. I only won one quiz!",
+          "right": false,
+          "tag": "main-verb-short-answer",
+          "ru": "После like здесь не хватает it: No, I don't like it. Либо остановись на don't: No, I don't.",
+          "en": "Like needs an object here: No, I don't like it. Or stop after don't: No, I don't."
+        },
+        {
+          "text": "Yes, I don't. I only won one quiz!",
+          "right": false,
+          "tag": "yes-with-negative-verb",
+          "ru": "«Да, не нравится» дословно не выйдет: перед I don't в таком ответе стоит no. No, I don't.",
+          "en": "You cannot put «Да, не нравится» into English word for word: before I don't, this answer needs no. No, I don't."
+        },
+        {
+          "text": "No, I don't. I only won one quiz!",
+          "right": true,
+          "tag": null,
+          "ru": "Прозвище не нравится: «нет». Don't заменяет don't like my nickname: No, I don't.",
+          "en": "The speaker does not like the nickname, so it is no. Don't stands for don't like my nickname: No, I don't."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "nickname — прозвище"
+    },
+    {
+      "theme": "b1-negative-questions",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Подруга пишет: «Didn't your kids like the puppet show?» Как ответить: «Понравился! Теперь у нас на кухне каждый вечер театр!»?",
+      "full": "Yes, they did. Now our kitchen is a theatre every evening!",
+      "options": [
+        {
+          "text": "Yes, they liked. Now our kitchen is a theatre every evening!",
+          "right": false,
+          "tag": "main-verb-short-answer",
+          "ru": "По-русски хватает «понравился», а после liked здесь нужно it. Короткий ответ — Yes, they did.",
+          "en": "Russian needs only the verb, but liked needs the object it here. The short answer is Yes, they did."
+        },
+        {
+          "text": "Yes, they did. Now our kitchen is a theatre every evening!",
+          "right": true,
+          "tag": null,
+          "ru": "Детям понравилось, поэтому yes. Did из вопроса заменяет liked the show: Yes, they did.",
+          "en": "The kids liked it, so the answer is yes. Did from the question stands for liked the show: Yes, they did."
+        },
+        {
+          "text": "Yes, they were. Now our kitchen is a theatre every evening!",
+          "right": false,
+          "tag": "negative-answer-wrong-helper",
+          "ru": "Were ответило бы на Weren't they happy? Вопрос начинается с didn't, поэтому Yes, they did.",
+          "en": "Were answers Weren't they happy? This question starts with didn't, so the answer is Yes, they did."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "puppet show — кукольный спектакль"
+    },
+    {
+      "theme": "b1-negative-questions",
+      "kind": "fill_gap",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "\"Hasn't your train left Vienna yet?\" \"___. I already know everybody in my carriage!\"",
+      "full": "\"Hasn't your train left Vienna yet?\" \"No, it hasn't. I already know everybody in my carriage!\"",
+      "options": [
+        {
+          "text": "Yes, it hasn't",
+          "right": false,
+          "tag": "yes-with-negative-verb",
+          "ru": "«Да, ещё не уехал» по-английски начинается с no: yes в таком ответе с hasn't не сочетают.",
+          "en": "«Да, ещё не уехал» starts with no in English: yes and hasn't do not go together in this answer."
+        },
+        {
+          "text": "No, it isn't",
+          "right": false,
+          "tag": "negative-answer-wrong-helper",
+          "ru": "Isn't ответило бы на Isn't it late? В вопросе Hasn't it left помощник has: No, it hasn't.",
+          "en": "Isn't answers Isn't it late? In Hasn't it left...? the helping verb is has: No, it hasn't."
+        },
+        {
+          "text": "No, it hasn't",
+          "right": true,
+          "tag": null,
+          "ru": "Поезд ещё стоит, значит, «нет». Has из вопроса с not, для поезда местоимение it: No, it hasn't.",
+          "en": "The train is still standing there, so the answer is no. Has takes not, and the pronoun for the train is it: No, it hasn't."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "carriage — вагон"
+    },
+    {
+      "theme": "b1-negative-questions",
+      "kind": "pick_reply",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "Excuse me, aren't you our guide?",
+      "full": "Yes, I am. Just follow the yellow umbrella!",
+      "options": [
+        {
+          "text": "Yes, I'm. Just follow the yellow umbrella!",
+          "right": false,
+          "tag": "contraction-at-end",
+          "ru": "I'm сокращают только перед продолжением: Yes, I'm your guide. В конце ответа нужно I am.",
+          "en": "I'm is for an answer that goes on: Yes, I'm your guide. At the end of the answer, use I am."
+        },
+        {
+          "text": "Yes, I am. Just follow the yellow umbrella!",
+          "right": true,
+          "tag": null,
+          "ru": "Это и есть гид, поэтому «да». Последним словом ответа стоит полное am: Yes, I am.",
+          "en": "This person is the guide, so the answer is yes. The last word of the answer is am in full: Yes, I am."
+        },
+        {
+          "text": "Yes, I do. Just follow the yellow umbrella!",
+          "right": false,
+          "tag": "negative-answer-wrong-helper",
+          "ru": "Do ответило бы на Don't you work here? Вопрос начинается с aren't, и глагол ответа — am.",
+          "en": "Do answers Don't you work here? This question starts with aren't, so the verb of the answer is am."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-negative-questions",
+      "kind": "fill_gap",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "\"Don't we need a torch for this old tunnel?\" \"___. I've put two in my backpack!\"",
+      "full": "\"Don't we need a torch for this old tunnel?\" \"Yes, we do. I've put two in my backpack!\"",
+      "options": [
+        {
+          "text": "Yes, we do",
+          "right": true,
+          "tag": null,
+          "ru": "Фонарик нужен, поэтому «да». Do из вопроса заменяет need a torch: Yes, we do.",
+          "en": "They need a torch, so the answer is yes. Do from the question stands for need a torch: Yes, we do."
+        },
+        {
+          "text": "Yes, we need",
+          "right": false,
+          "tag": "main-verb-short-answer",
+          "ru": "«Да, нужен» хочется сказать одним глаголом, но need здесь требует one. Вместо него ставят do: Yes, we do.",
+          "en": "Need is not complete here: it should be need one. In a short answer do takes its place: Yes, we do."
+        },
+        {
+          "text": "Yes, we are",
+          "right": false,
+          "tag": "negative-answer-wrong-helper",
+          "ru": "Are ответило бы на Aren't we ready? Здесь вопрос с don't, поэтому Yes, we do.",
+          "en": "Are answers Aren't we ready? This question has don't, so the answer is Yes, we do."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "torch — фонарик"
+    },
+    {
+      "theme": "b1-negative-questions",
+      "kind": "pick_sentence",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "Подруга спрашивает: «Can't you see the sea from your room?» Как ответить: «Да, не вижу. Зато вижу кухню отеля, и пахнет чудесно!»?",
+      "full": "No, I can't. But I can see the hotel kitchen, and it smells wonderful!",
+      "options": [
+        {
+          "text": "Yes, I can't. But I can see the hotel kitchen, and it smells wonderful!",
+          "right": false,
+          "tag": "yes-with-negative-verb",
+          "ru": "«Да» здесь поддакивает словам «не видишь». Английское yes значило бы, что море видно, и can't за ним не идёт.",
+          "en": "Russian «да» here agrees with the not of the question. English yes would mean that you can see it, so can't does not follow it."
+        },
+        {
+          "text": "No, I'm not. But I can see the hotel kitchen, and it smells wonderful!",
+          "right": false,
+          "tag": "negative-answer-wrong-helper",
+          "ru": "I'm not ответило бы на Aren't you near the sea? Спросили с can't, поэтому No, I can't.",
+          "en": "I'm not fits another question: Aren't you near the sea? The question here has can't, so the answer is No, I can't."
+        },
+        {
+          "text": "No, I can't. But I can see the hotel kitchen, and it smells wonderful!",
+          "right": true,
+          "tag": null,
+          "ru": "Моря из окна не видно, по фактам это «нет». Can из вопроса берёт not: No, I can't.",
+          "en": "You cannot see the sea from the room, so by the facts it is no. Can from the question takes not: No, I can't."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-negative-questions",
+      "kind": "fill_gap",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "\"Doesn't your barber in Athens speak English?\" \"___. I just show him a photo, and then I hope!\"",
+      "full": "\"Doesn't your barber in Athens speak English?\" \"No, he doesn't. I just show him a photo, and then I hope!\"",
+      "options": [
+        {
+          "text": "Yes, he doesn't",
+          "right": false,
+          "tag": "yes-with-negative-verb",
+          "ru": "По-русски скажут «да, не говорит», а в этом английском ответе doesn't бывает только с no: No, he doesn't.",
+          "en": "Russian can say «да, не говорит», but in this English answer doesn't goes only with no: No, he doesn't."
+        },
+        {
+          "text": "No, he doesn't",
+          "right": true,
+          "tag": null,
+          "ru": "Парикмахер по-английски не говорит, поэтому «нет». Does из вопроса с not: No, he doesn't.",
+          "en": "The barber does not speak English, so the answer is no. Does from the question takes not: No, he doesn't."
+        },
+        {
+          "text": "No, he isn't",
+          "right": false,
+          "tag": "negative-answer-wrong-helper",
+          "ru": "Isn't ответило бы на Isn't he from London? Speak — обычный глагол, вопрос с doesn't: No, he doesn't.",
+          "en": "Isn't answers Isn't he from London? Speak is an ordinary verb, and the question has doesn't: No, he doesn't."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "barber — мужской парикмахер"
+    },
+    {
+      "theme": "b1-negative-questions",
+      "kind": "pick_reply",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "Didn't you and Kostya need raincoats at the waterfall?",
+      "full": "Yes, we did. But ours were at the hotel, so we had a free shower!",
+      "options": [
+        {
+          "text": "Yes, we did. But ours were at the hotel, so we had a free shower!",
+          "right": true,
+          "tag": null,
+          "ru": "Дождевики были нужны, поэтому «да». Did заменяет needed raincoats: Yes, we did.",
+          "en": "They needed raincoats, so the answer is yes. Did stands for needed raincoats: Yes, we did."
+        },
+        {
+          "text": "Yes, we needed. But ours were at the hotel, so we had a free shower!",
+          "right": false,
+          "tag": "main-verb-short-answer",
+          "ru": "Needed здесь без them оборвано: либо Yes, we needed them, либо короткое Yes, we did.",
+          "en": "Needed is not complete here: say Yes, we needed them, or the short Yes, we did."
+        },
+        {
+          "text": "Yes, we were. But ours were at the hotel, so we had a free shower!",
+          "right": false,
+          "tag": "negative-answer-wrong-helper",
+          "ru": "Were ответило бы на Weren't you wet? Need — обычный глагол, и вопрос построен с did: Yes, we did.",
+          "en": "Were answers Weren't you wet? Need is an ordinary verb, and the question is built with did: Yes, we did."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "raincoat — дождевик"
+    },
+    {
+      "theme": "b1-negative-questions",
+      "kind": "pick_reply",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "Isn't that bag too small for three weeks in Egypt?",
+      "full": "No, it isn't. I only need a swimsuit and a good book!",
+      "options": [
+        {
+          "text": "Yes, it isn't. I only need a swimsuit and a good book!",
+          "right": false,
+          "tag": "yes-with-negative-verb",
+          "ru": "Yes значило бы, что сумка мала, а isn't говорит обратное. Вместе они не ставятся: No, it isn't.",
+          "en": "Yes would mean that the bag is too small, and isn't says the opposite. Do not put them together: No, it isn't."
+        },
+        {
+          "text": "No, it doesn't. I only need a swimsuit and a good book!",
+          "right": false,
+          "tag": "negative-answer-wrong-helper",
+          "ru": "Doesn't ответило бы на Doesn't it look small? Small стоит с isn't, поэтому No, it isn't.",
+          "en": "Doesn't answers Doesn't it look small? This question has isn't, so the answer is No, it isn't."
+        },
+        {
+          "text": "No, it isn't. I only need a swimsuit and a good book!",
+          "right": true,
+          "tag": null,
+          "ru": "Для купальника и книги места хватит: сумка не мала, «нет». Is из вопроса с not: No, it isn't.",
+          "en": "There is enough room for a swimsuit and a book, so the bag is not too small. The answer is no, with isn't: No, it isn't."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "swimsuit — купальник"
+    },
+    {
+      "theme": "b1-negative-questions",
+      "kind": "pick_sentence",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "Муж спрашивает на остановке: «Aren't those our bags on the other bus?» Как ответить: «Да! Скорее, помаши водителю!»?",
+      "full": "Yes, they are. Quick, wave to the driver!",
+      "options": [
+        {
+          "text": "Yes, they are. Quick, wave to the driver!",
+          "right": true,
+          "tag": null,
+          "ru": "Сумки свои, значит, «да». Для сумок местоимение they, а are в конце не сокращают: Yes, they are.",
+          "en": "The bags are theirs, so the answer is yes. The pronoun for the bags is they, and are stays in full at the end: Yes, they are."
+        },
+        {
+          "text": "Yes, they're. Quick, wave to the driver!",
+          "right": false,
+          "tag": "contraction-at-end",
+          "ru": "They're ждёт продолжения: Yes, they're ours. Если ответ короткий, нужно полное they are.",
+          "en": "They're needs more words after it: Yes, they're ours. In a short answer, use they are in full."
+        },
+        {
+          "text": "Yes, they do. Quick, wave to the driver!",
+          "right": false,
+          "tag": "negative-answer-wrong-helper",
+          "ru": "Do ответило бы на Don't they look like ours? Здесь в вопросе aren't, поэтому Yes, they are.",
+          "en": "Do answers Don't they look like ours? The question here has aren't, so the answer is Yes, they are."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-neither",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": true,
+      "sentence": "OK, it's done! I've signed up for the city marathon!",
+      "full": "So has our boss! Please don't run faster than her!",
+      "options": [
+        {
+          "text": "Neither has our boss! Please don't run faster than her!",
+          "right": false,
+          "tag": "so-after-negative",
+          "ru": "Neither has соглашается с отрицанием: I haven't signed up. Здесь not нет, поэтому So has our boss.",
+          "en": "Neither has agrees with a negative: I haven't signed up. There is no not here, so the reply is So has our boss."
+        },
+        {
+          "text": "So is our boss! Please don't run faster than her!",
+          "right": false,
+          "tag": "so-neither-wrong-helper",
+          "ru": "So is подошло бы к I'm running on Sunday. В I've signed up помощник have, и ему отвечает has.",
+          "en": "So is fits I'm running on Sunday. In I've signed up the helping verb is have, so the reply needs has."
+        },
+        {
+          "text": "So has our boss! Please don't run faster than her!",
+          "right": true,
+          "tag": null,
+          "ru": "I've signed up — утверждение, помощник have. С our boss это has: So has our boss.",
+          "en": "I've signed up is positive, and its helping verb is have. With our boss it becomes has: So has our boss."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "sign up — записаться"
+    },
+    {
+      "theme": "b1-so-neither",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "\"I can't sleep tonight. The moon is so bright!\" \"___. Do you want to go for a walk with us?\"",
+      "full": "\"I can't sleep tonight. The moon is so bright!\" \"Neither can we. Do you want to go for a walk with us?\"",
+      "options": [
+        {
+          "text": "So can we",
+          "right": false,
+          "tag": "so-after-negative",
+          "ru": "So can we значило бы «и мы можем уснуть». А им тоже не спится: Neither can we.",
+          "en": "So can we would mean that they can sleep. But they can't sleep either, so say Neither can we."
+        },
+        {
+          "text": "Neither can we",
+          "right": true,
+          "tag": null,
+          "ru": "Can't — отрицание, поэтому neither, а дальше can и we: Neither can we.",
+          "en": "Can't is negative, so the reply starts with neither, and then come can and we: Neither can we."
+        },
+        {
+          "text": "Neither can't we",
+          "right": false,
+          "tag": "neither-with-not",
+          "ru": "«Мы тоже не можем» содержит «не», но в neither оно уже есть. Остаётся can: Neither can we.",
+          "en": "«Мы тоже не можем» has a «не» in it, but neither already says that. Only can is left: Neither can we."
+        },
+        {
+          "text": "Neither we can",
+          "right": false,
+          "tag": "so-neither-word-order",
+          "ru": "После neither порядок как в вопросе: сначала can, потом we. Neither can we.",
+          "en": "After neither, the order is the same as in a question: first can, then we. Neither can we."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-neither",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "I'm sorry, I won't be at art class on Thursday.",
+      "full": "Neither will our teacher! She's just cancelled it.",
+      "options": [
+        {
+          "text": "Neither will our teacher! She's just cancelled it.",
+          "right": true,
+          "tag": null,
+          "ru": "Won't — это will not, отрицание. Отвечаем neither, will и подлежащее: Neither will our teacher.",
+          "en": "Won't is will not, a negative. The reply is neither, will and the subject: Neither will our teacher."
+        },
+        {
+          "text": "So will our teacher! She's just cancelled it.",
+          "right": false,
+          "tag": "so-after-negative",
+          "ru": "So will значило бы, что учительница придёт. А её тоже не будет, поэтому Neither will our teacher.",
+          "en": "So will would mean that the teacher is coming. But she won't be there either, so say Neither will our teacher."
+        },
+        {
+          "text": "Neither does our teacher! She's just cancelled it.",
+          "right": false,
+          "tag": "so-neither-wrong-helper",
+          "ru": "Neither does подошло бы к I don't have time. Здесь won't be, и помощник will: Neither will our teacher.",
+          "en": "Neither does fits I don't have time. Here we have won't be, and its helping verb is will: Neither will our teacher."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "cancel — отменить"
+    },
+    {
+      "theme": "b1-so-neither",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "\"I ate far too much at Rita's last night!\" \"___! Today we're only drinking tea.\"",
+      "full": "\"I ate far too much at Rita's last night!\" \"So did we! Today we're only drinking tea.\"",
+      "options": [
+        {
+          "text": "Neither did we",
+          "right": false,
+          "tag": "so-after-negative",
+          "ru": "Neither did we ответило бы на I didn't eat much. Здесь ate, без отрицания: So did we.",
+          "en": "Neither did we answers I didn't eat much. Here it is ate, with no negative: So did we."
+        },
+        {
+          "text": "So were we",
+          "right": false,
+          "tag": "so-neither-wrong-helper",
+          "ru": "So were we ответило бы на I was full. Ate — обычный глагол, его заменяет did: So did we.",
+          "en": "So were we answers I was full. Ate is an ordinary verb, and did stands for it: So did we."
+        },
+        {
+          "text": "So did we",
+          "right": true,
+          "tag": null,
+          "ru": "Ate — прошедшее без not, помощник у него did. «Мы тоже» — So did we.",
+          "en": "Ate is a past form with no not, and its helping verb is did. To say the same about us: So did we."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-neither",
+      "kind": "fill_gap",
+      "interest": "chatting",
+      "contrast": true,
+      "sentence": "My husband doesn't like long goodbyes, but my aunt ___. We've been standing in her hall for forty minutes!",
+      "full": "My husband doesn't like long goodbyes, but my aunt does. We've been standing in her hall for forty minutes!",
+      "options": [
+        {
+          "text": "does",
+          "right": true,
+          "tag": null,
+          "ru": "Does заменяет likes long goodbyes: муж не любит, а тётя любит. После but хватает одного помощника.",
+          "en": "Does stands for likes long goodbyes: my husband doesn't like them, but my aunt is different. One helping verb is enough."
+        },
+        {
+          "text": "likes",
+          "right": false,
+          "tag": "full-verb-for-helper",
+          "ru": "«А тётя любит» по-русски закончено, но likes здесь требует them. Проще поставить does.",
+          "en": "Likes is not complete here: it should be likes them. In place of the verb and its object, English uses does."
+        },
+        {
+          "text": "do",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Тётя одна, и глагол нужен как после she: does. Do подошло бы к my aunts.",
+          "en": "There is one aunt, so the verb is the same as after she: does. Do fits my aunts."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "goodbye — прощание"
+    },
+    {
+      "theme": "b1-so-neither",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Как сказать: «Моим родителям не понравилась наша фиолетовая машина, а друзьям понравилась! Теперь они все хотят прокатиться!»?",
+      "full": "My parents didn't like our purple car, but our friends did! Now they all want a ride!",
+      "options": [
+        {
+          "text": "My parents didn't like our purple car, but our friends liked! Now they all want a ride!",
+          "right": false,
+          "tag": "full-verb-for-helper",
+          "ru": "«А друзьям понравилась» нельзя перевести одним liked: здесь нужно liked it. Короче сказать did.",
+          "en": "One word, liked, is not enough here: it should be liked it. The shorter way is did."
+        },
+        {
+          "text": "My parents didn't like our purple car, but our friends did! Now they all want a ride!",
+          "right": true,
+          "tag": null,
+          "ru": "Did заменяет liked our purple car. В первой части didn't, во второй то же did, но без not.",
+          "en": "Did stands for liked our purple car. The first part has didn't, and the second has the same did with no not."
+        },
+        {
+          "text": "My parents didn't like our purple car, but our friends were! Now they all want a ride!",
+          "right": false,
+          "tag": "so-neither-wrong-helper",
+          "ru": "Were подошло бы к my parents weren't happy. В первой части didn't like, поэтому did.",
+          "en": "Were fits My parents weren't happy. The first part here has didn't like, so use did."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-neither",
+      "kind": "pick_reply",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "My sunflowers haven't grown at all this month!",
+      "full": "Neither have mine! Do you sing to yours too?",
+      "options": [
+        {
+          "text": "Neither haven't mine! Do you sing to yours too?",
+          "right": false,
+          "tag": "neither-with-not",
+          "ru": "Neither уже значит «тоже не», поэтому глагол идёт без not: Neither have mine.",
+          "en": "Neither already has the negative in it, so the verb takes no not: Neither have mine."
+        },
+        {
+          "text": "Neither mine have! Do you sing to yours too?",
+          "right": false,
+          "tag": "so-neither-word-order",
+          "ru": "В «мои тоже» первым идёт «мои», а после neither первым идёт глагол: Neither have mine.",
+          "en": "Russian starts with «мои», but after neither the verb comes first: Neither have mine."
+        },
+        {
+          "text": "Neither have mine! Do you sing to yours too?",
+          "right": true,
+          "tag": null,
+          "ru": "Haven't grown — отрицание с have. «Мои тоже» — neither, have и mine: Neither have mine.",
+          "en": "Haven't grown is a negative with have. For my flowers too, say neither, have and mine: Neither have mine."
+        },
+        {
+          "text": "Neither do mine! Do you sing to yours too?",
+          "right": false,
+          "tag": "so-neither-wrong-helper",
+          "ru": "Neither do подошло бы к they don't grow. В haven't grown помощник have: Neither have mine.",
+          "en": "Neither do fits they don't grow. The helping verb in haven't grown is have: Neither have mine."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "sunflower — подсолнух"
+    },
+    {
+      "theme": "b1-so-neither",
+      "kind": "pick_sentence",
+      "interest": "chatting",
+      "contrast": false,
+      "sentence": "Подруга пишет: «My kids are asleep at last.» Как ответить: «Мои тоже! Звони, только давай шёпотом!»?",
+      "full": "So are mine! Call me, but let's whisper!",
+      "options": [
+        {
+          "text": "So are mine! Call me, but let's whisper!",
+          "right": true,
+          "tag": null,
+          "ru": "Kids are asleep — утверждение с are. «Мои тоже» — So are mine.",
+          "en": "My kids are asleep is positive with are. For my own kids too, say So are mine."
+        },
+        {
+          "text": "So do mine! Call me, but let's whisper!",
+          "right": false,
+          "tag": "so-neither-wrong-helper",
+          "ru": "So do подошло бы к my kids sleep well. Asleep — не глагол, а глагол здесь are: So are mine.",
+          "en": "So do fits my kids sleep well. Asleep is not a verb, and the verb here is are: So are mine."
+        },
+        {
+          "text": "Neither are mine! Call me, but let's whisper!",
+          "right": false,
+          "tag": "so-after-negative",
+          "ru": "Neither are mine ответило бы на My kids aren't asleep. В сообщении подруги нет not, поэтому So are mine.",
+          "en": "Neither are mine agrees with My kids aren't asleep. Your friend's message has no not, so say So are mine."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-neither",
+      "kind": "fill_gap",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "\"Where are we? I don't know this city at all!\" \"___. Isn't it great?\"",
+      "full": "\"Where are we? I don't know this city at all!\" \"Neither do I. Isn't it great?\"",
+      "options": [
+        {
+          "text": "Neither do I",
+          "right": true,
+          "tag": null,
+          "ru": "Don't know — отрицание с do. «Я тоже не знаю» — neither, do и I: Neither do I.",
+          "en": "Don't know is a negative with do. To agree, use neither, do and I: Neither do I."
+        },
+        {
+          "text": "Neither don't I",
+          "right": false,
+          "tag": "neither-with-not",
+          "ru": "«Не» из «я тоже не знаю» уже спрятано в neither, и do остаётся без not: Neither do I.",
+          "en": "The «не» of «я тоже не знаю» is already inside neither, so do has no not: Neither do I."
+        },
+        {
+          "text": "So do I",
+          "right": false,
+          "tag": "so-after-negative",
+          "ru": "So do I ответило бы на I know this city. А города не знают оба: Neither do I.",
+          "en": "So do I answers I know this city. But these two people don't know it, so the reply is Neither do I."
+        },
+        {
+          "text": "Neither I do",
+          "right": false,
+          "tag": "so-neither-word-order",
+          "ru": "В русском «я» впереди, а после neither сначала do и только потом I: Neither do I.",
+          "en": "In Russian «я» comes first, but after neither, do comes before I: Neither do I."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-neither",
+      "kind": "pick_reply",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "I was so scared on that glass bridge!",
+      "full": "So was Yulia! She held a stranger's hand all the way across!",
+      "options": [
+        {
+          "text": "So did Yulia! She held a stranger's hand all the way across!",
+          "right": false,
+          "tag": "so-neither-wrong-helper",
+          "ru": "So did ответило бы на I closed my eyes. Scared — прилагательное, и глагол здесь was: So was Yulia.",
+          "en": "So did answers I closed my eyes. Scared is an adjective, and the verb here is was: So was Yulia."
+        },
+        {
+          "text": "So was Yulia! She held a stranger's hand all the way across!",
+          "right": true,
+          "tag": null,
+          "ru": "I was scared — утверждение с was. Берём so, was и подлежащее: So was Yulia.",
+          "en": "I was scared is positive with was. Take so, was and the subject: So was Yulia."
+        },
+        {
+          "text": "Neither was Yulia! She held a stranger's hand all the way across!",
+          "right": false,
+          "tag": "so-after-negative",
+          "ru": "Neither was ответило бы на I wasn't scared. Страшно было обоим: So was Yulia.",
+          "en": "Neither was answers I wasn't scared. But the speaker was scared, and Yulia was too: So was Yulia."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "stranger — незнакомый человек"
+    },
+    {
+      "theme": "b1-so-neither",
+      "kind": "fill_gap",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "\"I'm not going down that water slide again!\" \"___! Let's just lie in the sun.\"",
+      "full": "\"I'm not going down that water slide again!\" \"Neither are we! Let's just lie in the sun.\"",
+      "options": [
+        {
+          "text": "Neither do we",
+          "right": false,
+          "tag": "so-neither-wrong-helper",
+          "ru": "Neither do we ответило бы на I don't like it. В I'm not going глагол be, с we это are: Neither are we.",
+          "en": "Neither do we answers I don't like it. I'm not going has the verb be, and with we it is are: Neither are we."
+        },
+        {
+          "text": "So are we",
+          "right": false,
+          "tag": "so-after-negative",
+          "ru": "So are we значило бы «и мы поедем». А вторая фраза зовёт просто полежать на солнце: Neither are we.",
+          "en": "So are we would mean that they want to go down again. But they want to lie in the sun: Neither are we."
+        },
+        {
+          "text": "Neither are we",
+          "right": true,
+          "tag": null,
+          "ru": "I'm not going — отрицание с be. С we это be становится are: Neither are we.",
+          "en": "I'm not going is a negative with be. With we, this be becomes are: Neither are we."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "water slide — водная горка"
+    },
+    {
+      "theme": "b1-so-neither",
+      "kind": "pick_reply",
+      "interest": "travel",
+      "contrast": true,
+      "sentence": "How are your parents enjoying Barcelona?",
+      "full": "They love it! Dad needs a map, but Mum doesn't. She just talks to everybody!",
+      "options": [
+        {
+          "text": "They love it! Dad needs a map, but Mum doesn't. She just talks to everybody!",
+          "right": true,
+          "tag": null,
+          "ru": "Doesn't заменяет doesn't need a map: папе карта нужна, а маме нет. Мама одна, поэтому does.",
+          "en": "Doesn't stands for doesn't need a map: Dad needs one, and Mum is different. Mum is one person, so use does with not."
+        },
+        {
+          "text": "They love it! Dad needs a map, but Mum doesn't need. She just talks to everybody!",
+          "right": false,
+          "tag": "full-verb-for-helper",
+          "ru": "«А маме не нужна» закончено по-русски, но need здесь требует one. Достаточно doesn't.",
+          "en": "Need is not complete here: it should be doesn't need one. Doesn't is enough on its own."
+        },
+        {
+          "text": "They love it! Dad needs a map, but Mum don't. She just talks to everybody!",
+          "right": false,
+          "tag": "no-third-s",
+          "ru": "Mum — это одна «она», а с she идёт doesn't. Don't подошло бы к my parents.",
+          "en": "The pronoun for Mum is she, and she takes doesn't. Don't fits my parents."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-neither",
+      "kind": "pick_sentence",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "Как написать подруге: «Мы ещё не скучаем по дому, а наш сын скучает! Он хочет пельмени три раза в день!»?",
+      "full": "We aren't homesick yet, but our son is! He wants dumplings three times a day!",
+      "options": [
+        {
+          "text": "We aren't homesick yet, but our son does! He wants dumplings three times a day!",
+          "right": false,
+          "tag": "so-neither-wrong-helper",
+          "ru": "«Скучает» — глагол, но homesick — прилагательное, и с ним стоит be. После aren't нужно is, а не does.",
+          "en": "Russian «скучает» is a verb, but homesick is an adjective with be. After aren't in the first part, use is, not does."
+        },
+        {
+          "text": "We aren't homesick yet, but our son has! He wants dumplings three times a day!",
+          "right": false,
+          "tag": "so-neither-wrong-helper",
+          "ru": "Has подошло бы к We haven't unpacked yet, but our son has. Здесь в первой части aren't, поэтому is.",
+          "en": "Has fits We haven't unpacked yet, but our son has. The first part here has aren't, so use is."
+        },
+        {
+          "text": "We aren't homesick yet, but our son is! He wants dumplings three times a day!",
+          "right": true,
+          "tag": null,
+          "ru": "Is заменяет is homesick. В первой части aren't, а сын по дому скучает, поэтому is без not.",
+          "en": "Is stands for is homesick. The first part has aren't, but the son is one person and he misses home, so use is with no not."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": "homesick — скучающий по дому"
+    },
+    {
+      "theme": "b1-so-neither",
+      "kind": "pick_reply",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "I've fallen in love with this little town!",
+      "full": "So have we! Yesterday we even looked at a house here.",
+      "options": [
+        {
+          "text": "Neither have we! Yesterday we even looked at a house here.",
+          "right": false,
+          "tag": "so-after-negative",
+          "ru": "Neither have we ответило бы на I haven't seen the town. Здесь отрицания нет: So have we.",
+          "en": "Neither have we answers I haven't seen the town. There is no negative here, so say So have we."
+        },
+        {
+          "text": "So have we! Yesterday we even looked at a house here.",
+          "right": true,
+          "tag": null,
+          "ru": "I've fallen — это have, утверждение. «Мы тоже» — so, have и we: So have we.",
+          "en": "I've fallen has the helping verb have and no not. To say the same about us, use so, have and we: So have we."
+        },
+        {
+          "text": "So do we! Yesterday we even looked at a house here.",
+          "right": false,
+          "tag": "so-neither-wrong-helper",
+          "ru": "So do we ответило бы на I love this town. В I've fallen помощник have, его и берём: So have we.",
+          "en": "So do we answers I love this town. In I've fallen the helping verb is have, so take that: So have we."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-neither",
+      "kind": "fill_gap",
+      "interest": "travel",
+      "contrast": false,
+      "sentence": "\"My key card won't open the door.\" \"___! Are you sure this is the fifth floor?\"",
+      "full": "\"My key card won't open the door.\" \"Neither will mine! Are you sure this is the fifth floor?\"",
+      "options": [
+        {
+          "text": "Neither won't mine",
+          "right": false,
+          "tag": "neither-with-not",
+          "ru": "Won't — это will not, и с neither получилось бы два отрицания. Нужно одно: Neither will mine.",
+          "en": "Won't is will not, so with neither there are two negatives. You need only one: Neither will mine."
+        },
+        {
+          "text": "Neither will mine",
+          "right": true,
+          "tag": null,
+          "ru": "Won't open — отрицание с will. Neither, за ним will и mine: Neither will mine.",
+          "en": "Won't open is a negative with will. Start with neither, then put will and mine: Neither will mine."
+        },
+        {
+          "text": "Neither mine will",
+          "right": false,
+          "tag": "so-neither-word-order",
+          "ru": "«Моя тоже» начинается с карты, а neither сразу ведёт за собой глагол: Neither will mine.",
+          "en": "Russian puts the card first, but the verb comes straight after neither: Neither will mine."
+        },
+        {
+          "text": "So will mine",
+          "right": false,
+          "tag": "so-after-negative",
+          "ru": "So will mine значило бы, что вторая карта откроет дверь. Но не открывает ни та ни другая: Neither will mine.",
+          "en": "So will mine would mean that the second card opens the door. But it doesn't, so the reply is Neither will mine."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    },
+    {
+      "theme": "b1-so-neither",
+      "kind": "pick_sentence",
+      "interest": "travel",
+      "contrast": true,
+      "sentence": "Соседка по хостелу говорит: «My flight leaves at six in the morning.» Как ответить: «Мой тоже! Давай возьмём такси вместе.»?",
+      "full": "So does mine! Let's take a taxi together.",
+      "options": [
+        {
+          "text": "So does mine! Let's take a taxi together.",
+          "right": true,
+          "tag": null,
+          "ru": "Flight leaves — утверждение, а форма leaves прячет в себе помощник does. Отсюда So does mine.",
+          "en": "My flight leaves is positive, and the helping verb for leaves is does. So the reply is So does mine."
+        },
+        {
+          "text": "Neither does mine! Let's take a taxi together.",
+          "right": false,
+          "tag": "so-after-negative",
+          "ru": "Neither does mine ответило бы на My flight doesn't leave at six. Здесь not нет: So does mine.",
+          "en": "Neither does mine answers My flight doesn't leave at six. There is no not here: So does mine."
+        },
+        {
+          "text": "So is mine! Let's take a taxi together.",
+          "right": false,
+          "tag": "so-neither-wrong-helper",
+          "ru": "So is mine ответило бы на My flight is at six. Глагол здесь leaves, поэтому So does mine.",
+          "en": "So is mine answers My flight is at six. The verb here is leaves, so the reply is So does mine."
+        }
+      ],
+      "translation_ru": null,
+      "gloss": null
+    }
+  ],
+  "placement": []
+}
