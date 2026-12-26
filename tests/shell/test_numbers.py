@@ -197,6 +197,22 @@ async def test_the_exercises_to_look_at(pool, content):
     assert n.low[1].sentence and n.low[1].theme_id in content.themes
 
 
+async def test_one_learner_who_keeps_missing_an_exercise_counts_once(pool, content):
+    """An exercise he missed comes back: its later answers tell of him, not of the exercise."""
+    learners = [await make_learner(pool, content, tg_user_id=n) for n in range(1, 6)]
+    (one,) = await exercise_ids(pool, 1)
+    for serial in range(1, 7):
+        await sent(pool, learners[0].id, serial, one, NOW - (40 - serial) * DAY, serial, "wrong", option=1)
+    n = await read(pool, NOW)
+    assert (n.low, n.misleading) == ((), ())
+    for learner in learners[1:]:
+        await sent(pool, learner.id, 1, one, NOW - 9 * DAY, 1, "wrong", option=2)
+        await sent(pool, learner.id, 2, one, NOW - 5 * DAY, 4, "right")
+    n = await read(pool, NOW)
+    assert [(e.id, e.right, e.answers) for e in n.low] == [(one, 0, 5)]
+    assert [(e.id, e.wrong_option) for e in n.misleading] == [(one, 4)]
+
+
 async def test_at_most_five_exercises_are_listed(pool, content):
     learners = [await make_learner(pool, content, tg_user_id=n) for n in range(1, 6)]
     for serial, exercise_id in enumerate(await exercise_ids(pool, 7), start=1):

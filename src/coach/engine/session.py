@@ -110,7 +110,8 @@ def next_request(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> tuple[No
 def skip_open(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> Notebook:
     """``nb`` with its open request closed because the stock cannot serve it. Its key (its theme, or ``family:`` and
     the family for a focus request) is unservable for the rest of the day: no request on it is opened again until the
-    next day. A main question gives its slot back and the active themes are filled, so the next theme takes the place
+    next day. A test-out closes itself alone (``_test_out_key``): it takes no exercise he has seen, and practice on
+    the theme does. A main question gives its slot back and the active themes are filled, so the next theme takes the place
     of one that ran out of exercises. Any other planned one counts as skipped and its slot stays used; an unplanned
     one leaves the planned set alone, and a skipped test-out or level-up check question ends that run without using it
     up (``_end_run``). A skipped extra drops the day's extras and nothing else: it asks for another kind of exercise
@@ -120,7 +121,10 @@ def skip_open(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> Notebook:
         return nb
     if req.purpose is Purpose.EXTRA:
         return replace(nb, today=replace(nb.today, open=None, extras_left=0))
-    key = f"family:{req.family}" if req.purpose is Purpose.FOCUS else req.theme_id
+    if req.purpose is Purpose.FOCUS:
+        key = f"family:{req.family}"
+    else:
+        key = _test_out_key(req.theme_id) if req.purpose is Purpose.TEST_OUT else req.theme_id
     today = replace(nb.today, open=None, unservable=nb.today.unservable | {key})
     if req.planned and req.purpose is Purpose.MAIN:
         if today.served_side:  # side slots come last, so a main question served after one took a side slot
@@ -205,7 +209,7 @@ def can_test_out(nb: Notebook, tmap: ThemeMap, theme_id: str) -> bool:
     return (
         testout.allowed(progress_of(nb, theme_id))
         and tmap.get(theme_id).level <= nb.level
-        and theme_id not in nb.today.unservable
+        and not {theme_id, _test_out_key(theme_id)} & nb.today.unservable
     )
 
 
@@ -395,6 +399,11 @@ def set_level(nb: Notebook, tmap: ThemeMap, level: Level, rules: Rules = RULES) 
     return replace(fill_active(nb, tmap, rules), move_down_offered=False), [LevelChanged(old, level)]
 
 
+def _test_out_key(theme_id: str) -> str:
+    """The key ``skip_open`` makes unservable when the stock has no question for a test-out of ``theme_id``."""
+    return f"test-out:{theme_id}"
+
+
 def _placed(theme_id: str, state: ThemeState, day: int) -> ThemeProgress:
     """The progress of a theme below his level that placement left in ``state``, a mark made on ``day``."""
     return ThemeProgress(
@@ -438,6 +447,7 @@ def _open_day(nb: Notebook, tmap: ThemeMap, late: ExerciseRequest | None, rules:
     """``nb`` on the next day, with ``late`` as the request from yesterday he may still answer."""
     day = nb.day + 1
     nb = replace(nb, day=day, tag_hits=tuple(hit for hit in nb.tag_hits if day - hit.day < rules.tag_memory_days))
+    nb = replace(nb, today=replace(nb.today, unservable=frozenset()))  # before the active themes are filled below
     if nb.pending_questions_per_day is not None:
         nb = _take_setting(nb, day, rules)
     if nb.fast_start_until is not None and day > nb.fast_start_until:

@@ -468,6 +468,8 @@ def test_skip_open_ends_a_run_it_cannot_serve_without_using_it_up(request_, run)
     nb = learner(tried, **run)
     after = skip_open(replace(nb, today=replace(nb.today, open=request_)), TMAP)
     check = LevelUpCheck() if "level_up_check" in run else None  # a check cut short is offered again
-    today = replace(nb.today, unservable=frozenset({request_.theme_id}))
+    # practice on a theme goes on without a test-out of it, which takes no exercise he has seen
+    key = f"test-out:{request_.theme_id}" if "test_out" in run else request_.theme_id
+    today = replace(nb.today, unservable=frozenset({key}))
     assert (after.today, after.test_out, after.level_up_check) == (today, None, check)
     assert progress_of(after, "b1-conditionals").test_out_used is False

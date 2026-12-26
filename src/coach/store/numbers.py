@@ -113,11 +113,16 @@ _EXERCISE = """
   e.id, e.theme_id, e.status = 'hidden' as hidden,
   case when e.interest like 'own-%%' then null else e.body ->> 'sentence' end as sentence
 """
+# Each learner's first answer to an exercise alone: one he missed may come back until he gets it right.
 _JUDGED = """
-with judged as (
-  select exercise_id, count(*) as answers, count(*) filter (where outcome = 'right') as right_answers
+with first_answer as (
+  select distinct on (learner_id, exercise_id) exercise_id, option_index, outcome
   from coach.sent
   where answered_at is not null
+  order by learner_id, exercise_id, serial
+), judged as (
+  select exercise_id, count(*) as answers, count(*) filter (where outcome = 'right') as right_answers
+  from first_answer
   group by exercise_id
   having count(*) >= %(min_answers)s
 )"""
@@ -133,8 +138,8 @@ _MISLEADING = f"""{_JUDGED}, chosen as (
   select exercise_id, max(times) as times
   from (
     select exercise_id, option_index, count(*) as times
-    from coach.sent
-    where answered_at is not null and outcome = 'wrong'
+    from first_answer
+    where outcome = 'wrong'
     group by exercise_id, option_index
   ) as option
   group by exercise_id

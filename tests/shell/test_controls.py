@@ -327,7 +327,7 @@ async def test_an_empty_stock_on_a_test_out_start_gives_the_attempt_back(pool, c
     outs, tx = await act(pool, contents, T0, controls.test_out, theme, True)
     assert outs == [Toast(texts_ru.TOAST_NO_STOCK)]
     assert (tx.nb.test_out, tx.nb.today.open, tx.nb.progress[theme].test_out_used) == (None, None, False)
-    assert theme in tx.nb.today.unservable
+    assert f"test-out:{theme}" in tx.nb.today.unservable
 
 
 async def test_repeat_then_a_second_tap_is_refused(pool, content, contents):

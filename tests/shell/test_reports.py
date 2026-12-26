@@ -81,16 +81,18 @@ async def sent_row(
     counter: int | None,
     outcome: str | None,
     at: datetime,
+    *,
+    serial: int = 1,
 ) -> None:
     """Another learner's row for the exercise; ``outcome`` None leaves it unanswered."""
-    request = Jsonb(request_to_json(ExerciseRequest(theme_id, Purpose(purpose), serial=1)))
+    request = Jsonb(request_to_json(ExerciseRequest(theme_id, Purpose(purpose), serial=serial)))
     answered, late = (at, False) if outcome else (None, None)
     async with pool.connection() as conn:
         await conn.execute(
             "insert into coach.sent (learner_id, serial, exercise_id, learner_day, purpose, request, sent_at,"
             " answered_at, outcome, late, counter_before, counter_after)"
-            " values (%s, 1, %s, 1, %s, %s, %s, %s, %s, %s, %s, %s)",
-            (learner_id, exercise_id, purpose, request, at, answered, outcome, late, counter, counter),
+            " values (%s, %s, %s, 1, %s, %s, %s, %s, %s, %s, %s, %s)",
+            (learner_id, serial, exercise_id, purpose, request, at, answered, outcome, late, counter, counter),
         )
 
 
@@ -176,6 +178,26 @@ async def test_auto_hide_reads_the_first_five_strong_answers(pool, content, cont
         await sent_row(pool, learner.id, x["id"], x["theme_id"], purpose, counter, outcome, T0 + i * MINUTE)
     async with learner_tx(pool, contents, 3000, T0 + timedelta(hours=1)) as tx:
         assert tx is not None
+        await auto_hide(tx, x["id"])
+    assert await status(pool, x["id"]) == expected
+
+
+@pytest.mark.parametrize("first, expected", [("wrong", "hidden"), (None, "hidden"), ("right", "live")])
+async def test_auto_hide_reads_each_learners_first_answer_alone(pool, content, contents, first, expected):
+    """An exercise he missed is sent to him again: his next misses are no new sign that the exercise is wrong."""
+    [x] = await fetch(pool, "select id, theme_id from coach.exercise where status = 'live' order by id limit 1")
+    args = x["id"], x["theme_id"], "main", 12
+    for uid in (3000, 3001):
+        one = await make_learner(pool, content, tg_user_id=uid)
+        for serial in range(1, 5):
+            await sent_row(pool, one.id, *args, "wrong", T0 + serial * MINUTE, serial=serial)
+    async with learner_tx(pool, contents, 3000, T0 + timedelta(hours=1)) as tx:
+        await auto_hide(tx, x["id"])
+    assert await status(pool, x["id"]) == "live"  # eight misses, of two learners
+    third = await make_learner(pool, content, tg_user_id=3002)
+    await sent_row(pool, third.id, *args, first, T0 + 6 * MINUTE)  # None: he never answered the first one
+    await sent_row(pool, third.id, *args, "wrong", T0 + 7 * MINUTE, serial=2)
+    async with learner_tx(pool, contents, 3000, T0 + timedelta(hours=1)) as tx:
         await auto_hide(tx, x["id"])
     assert await status(pool, x["id"]) == expected
 

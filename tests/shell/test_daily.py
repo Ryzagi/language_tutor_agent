@@ -267,7 +267,7 @@ async def test_a_run_the_stock_cannot_serve_ends_unused_and_the_day_goes_on(pool
         outs = await daily.serve_next(tx, T0)
         sent = await stock.get_sent(tx, questions(outs)[0].sent_serial)
         assert (tx.nb.test_out, progress_of(tx.nb, other).test_out_used) == (None, False)  # attempt given back
-        assert other in tx.nb.today.unservable
+        assert f"test-out:{other}" in tx.nb.today.unservable
     assert outs[0] == Send(Screen(texts_ru.RUN_ENDED_NO_STOCK))
     assert (sent.purpose, sent.exercise.theme_id) == (Purpose.MAIN, nb.first_theme)
     assert (await calls(pool, learner.id)).count("skip_open") == 1

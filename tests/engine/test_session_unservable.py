@@ -294,6 +294,20 @@ def test_no_test_out_on_an_unservable_theme():
     assert again is nb and req is None
 
 
+def test_a_test_out_with_no_stock_leaves_the_themes_practice_alone():
+    nb = learner()
+    nb = skip_open(start_test_out(nb, M, PP)[0], M)  # every exercise of the theme was seen: a repeat may be due
+    nb, req = next_request(nb, M)
+    assert (req.theme_id, req.purpose, active(nb)) == (PP, Purpose.MAIN, [PP])
+
+
+def test_a_theme_that_ran_out_yesterday_is_tried_first_the_next_morning():
+    nb = learner(ThemeProgress(CO, ThemeState.ACTIVE, counter=3, main_answers=3, started_on=10))
+    assert active(begin_day(unservable(nb, PP), M)[0]) == [PP, CO]  # an exercise of it may be due: no third theme yet
+    first_week = replace(new_notebook(Level.B1, M), pending_questions_per_day=10)
+    assert active(begin_day(unservable(first_week, PP), M)[0]) == [PP]
+
+
 def test_the_next_day_serves_the_theme_again():
     nb, _ = next_request(new_notebook(Level.B1, M), M)
     nb, _ = begin_day(skip_open(nb, M), M)
