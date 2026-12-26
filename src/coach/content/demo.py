@@ -26,6 +26,7 @@ from coach.content.course import live_ids, live_themes
 from coach.content.fixture import PLACEMENT_PER_THEME
 from coach.content.languages import ENGLISH
 from coach.content.model import Exercise, ExerciseKind, Option, PlacementQuestion, ThemeInfo
+from coach.content.recordings import with_recordings
 from coach.content.tiles import with_tiles
 from coach.engine.placement import PlacementItem
 
@@ -78,7 +79,7 @@ def demo_exercises(themes: Sequence[ThemeInfo]) -> list[Exercise]:
                 titles[theme_id],
             )
         )
-    return with_tiles(exercises, ENGLISH)
+    return with_recordings(with_tiles(exercises, ENGLISH), ENGLISH)
 
 
 def demo_placement(themes: Sequence[ThemeInfo]) -> list[PlacementQuestion]:

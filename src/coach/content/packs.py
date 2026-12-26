@@ -38,6 +38,7 @@ from coach.content.course import CourseTheme, live_prerequisites, owners_while_l
 from coach.content.fixture import PLACEMENT_PER_THEME
 from coach.content.languages import ENGLISH, LANGUAGES
 from coach.content.model import Exercise, ExerciseKind, Option, PlacementQuestion, ThemeInfo
+from coach.content.recordings import with_recordings
 from coach.content.tiles import with_tiles
 from coach.engine.placement import PlacementItem
 from coach.engine.themes import Theme
@@ -173,7 +174,7 @@ def pack_content(pack: Pack) -> PackContent:
                 )
         except (KeyError, TypeError, ValueError) as error:
             raise PackError(f"a question of the pack {pack.lang!r} is not in shape: {error!r} in {item!r}") from None
-    return PackContent(themes, families, with_tiles(exercises, pack.lang), placement)
+    return PackContent(themes, families, with_recordings(with_tiles(exercises, pack.lang), pack.lang), placement)
 
 
 def _live_themes(pack: Pack) -> tuple[list[ThemeInfo], dict[str, str]]:

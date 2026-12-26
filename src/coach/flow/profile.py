@@ -66,6 +66,7 @@ from coach.store.learners import Learner, LearnerTx
 
 _MENU = "menu"  # the value that opens a setting's screen
 _WEEKLY = "week"  # the weekly note's switch: "1" turns it on, "0" off
+_SOUND = "sound"  # the same for the recordings
 _SETTABLE = {level.label: level for level in Level if level <= Level.C1}  # the levels a tap may name
 _OF_COURSE = frozenset({"q", "lvl", "retake", "fin"})  # the settings that need the map of his course
 _EXPLAIN_LANGS = ("ru", "en")  # the languages of the explanations
@@ -119,6 +120,13 @@ async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_
     if key == _WEEKLY and value in ("1", "0"):
         toast = weekly.switch(tx, value == "1")
         return [_in_place(_profile_screen(tx), message_id), Toast(toast)]
+    if key == _SOUND and value in ("1", "0"):
+        tx.update(sound=value == "1")
+        t = _texts(tx.learner)
+        return [
+            _in_place(_profile_screen(tx), message_id),
+            Toast(t.TOAST_SOUND_ON if value == "1" else t.TOAST_SOUND_OFF),
+        ]
     if key in ("rep", "drop"):
         return _repeat(tx, value, key == "rep")
     if key == "pause" and value in ("1", "0"):
@@ -349,6 +357,9 @@ def _profile_screen(tx: LearnerTx) -> Screen:
         _button(t.PROFILE_BUTTON_QUESTIONS, "q", _MENU),
         _button(t.PROFILE_BUTTON_TIME, "time", _MENU),
         _button(t.PROFILE_BUTTON_ZONE, "tz", "p1"),
+        _button(t.PROFILE_BUTTON_SOUND_ON, _SOUND, "0")
+        if learner.sound
+        else _button(t.PROFILE_BUTTON_SOUND_OFF, _SOUND, "1"),
         _button(t.PROFILE_BUTTON_WEEKLY_ON, _WEEKLY, "0")  # the tap sets the other state
         if learner.weekly_note
         else _button(t.PROFILE_BUTTON_WEEKLY_OFF, _WEEKLY, "1"),

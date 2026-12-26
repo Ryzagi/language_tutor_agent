@@ -86,6 +86,7 @@ _KINDS: dict[type[CallbackData], dict[str, str]] = {  # by the kind field ``k``
         "lang": "profile.explanations",
         "fin": "profile.finished",
         "week": "profile.weekly_note",
+        "sound": "profile.sound",
         "rep": "profile.repeat_theme",
         "drop": "profile.drop_theme",
     },

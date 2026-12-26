@@ -1,6 +1,8 @@
 """Sentences built from a recording: which questions are heard, the voice message and its copy at Telegram, a learner who
 cannot listen, and what the explanation then says."""
 
+import json
+import re
 from dataclasses import replace
 from datetime import timedelta
 from typing import Any
@@ -12,17 +14,19 @@ from aiogram.exceptions import TelegramNetworkError
 from aiogram.methods import EditMessageText, SendMessage, SendVoice
 from psycopg.types.json import Jsonb
 
+import coach.content.recordings as recordings_of
 import coach.web.app as web_app
 from coach.ai.ask_prompt import ask_prompt
 from coach.bot.sender import VOICE_SECONDS
 from coach.content.fixture import fixture_exercises, fixture_placement, fixture_themes
-from coach.content.model import ExerciseKind
+from coach.content.model import ExerciseKind, Option
+from coach.content.packs import pack_languages
 from coach.content.tiles import tile_faults
 from coach.engine.levels import Level
 from coach.engine.notebook import ExerciseRequest, Purpose
 from coach.flow.out import Button, Screen, Send, Voice, sends_from_json, sends_to_json
 from coach.render import texts_en, texts_ru
-from coach.render.callbacks import Ans, Tile
+from coach.render.callbacks import Ans, Prof, Tile
 from coach.render.exercise import build_screen, meaning
 from coach.settings import Settings
 from coach.store import recordings, stock
@@ -303,7 +307,124 @@ async def test_a_recording_that_cannot_be_played_after_the_answer_is_left_out(ha
     assert found["answered_at"] is not None
 
 
+# ---- the questions he answers by an option
+
+ASKED = "en/fedcba9876543210fedc.ogg"
+LINE = "Is your laptop new?"
+ORDER = [Option("No, it are old.", False, None, "нет", "no"), Option("No, it's old.", True, None, "да", "yes")]
+ORDER.append(Option("No, it be old.", False, None, "нет", "no"))
+
+
+async def dialogue(harness: Any) -> list[Any]:
+    """His first question is a line to reply to, with both recordings; what the bot sent for it."""
+    theme = harness.content.tmap.at(Level.B1)[0]
+    options = [
+        {"text": o.text, "right": o.right, "tag": None if o.right else theme.tags[0], "why_ru": "-", "why_en": "-"}
+        for o in ORDER
+    ]
+    body = {"sentence": LINE, "full_sentence": "No, it's old.", "options": options, "audio": PATH, "asked": ASKED}
+    async with harness.pool.connection() as conn:
+        await conn.execute(
+            "update coach.exercise set kind = 'pick_reply', body = body || %s where theme_id = %s",
+            (Jsonb(body), theme.id),
+        )
+    await make_learner(harness.pool, harness.content, nb=practised(harness.content))
+    await harness.say(UID, "/today")
+    return [c for c in harness.calls if isinstance(c, SendMessage | SendVoice)]
+
+
+async def answer(harness: Any, option: int) -> list[Any]:
+    before = len(harness.calls)
+    await harness.tap(UID, Ans(s=1, o=option).pack(), message_id=harness.last(UID).message_id)
+    return [c for c in harness.calls[before:] if isinstance(c, EditMessageText | SendVoice)]
+
+
+async def test_a_line_he_replies_to_is_heard_and_its_text_is_hidden(harness):
+    voice, asked = await dialogue(harness)
+    assert isinstance(voice, SendVoice) and voice.voice == f"{AUDIO_URL}/{ASKED}" and voice.caption is None
+    assert f"<tg-spoiler>{LINE}</tg-spoiler>" in asked.text and texts_ru.LISTEN_FIRST in asked.text
+    labels = [b.text for row in asked.reply_markup.inline_keyboard for b in row]
+    assert labels[:3] == [o.text for o in ORDER] and labels[-1] == texts_ru.BUTTON_CANNOT_LISTEN
+    card, reply = await answer(harness, 1)
+    assert texts_ru.EXPLAIN_RIGHT in card.text
+    assert isinstance(reply, SendVoice) and (reply.voice, reply.caption) == (
+        f"{AUDIO_URL}/{PATH}",
+        "No, it&#x27;s old.",
+    )
+
+
+async def test_a_wrong_reply_counts_though_he_heard_the_line(harness):
+    await dialogue(harness)
+    before = await notebook(harness)
+    card = (await answer(harness, 0))[0]
+    assert texts_ru.EXPLAIN_HEARD_MISS not in card.text
+    assert (await notebook(harness))["progress"] != before["progress"]
+
+
+async def test_a_line_he_cannot_listen_to_is_shown_and_nothing_more_is_played_that_day(harness):
+    await dialogue(harness)
+    for _ in range(2):  # delivered twice
+        await harness.tap(UID, Tile(s=1, i=-2).pack(), message_id=harness.last(UID).message_id)
+    shown = harness.last(UID)
+    assert LINE in shown.text and "<tg-spoiler>" not in shown.text and texts_ru.LISTEN_FIRST not in shown.text
+    assert texts_ru.BUTTON_CANNOT_LISTEN not in shown.labels
+    assert await heard(harness.pool) is False
+    assert not [c for c in await answer(harness, 1) if isinstance(c, SendVoice)]
+
+
+async def test_a_line_whose_recording_is_refused_is_shown(harness):
+    harness.fail("sendVoice", 400, FORBIDDEN)
+    asked = (await dialogue(harness))[-1]
+    assert isinstance(asked, SendMessage) and LINE in asked.text and "<tg-spoiler>" not in asked.text
+    assert await heard(harness.pool) is False
+
+
+async def test_a_tap_on_a_word_does_nothing_to_a_question_without_words(harness):
+    await dialogue(harness)
+    text = harness.last(UID).text
+    for i in (0, -1):
+        await harness.tap(UID, Tile(s=1, i=i).pack(), message_id=harness.last(UID).message_id)
+    assert harness.last(UID).text == text and await heard(harness.pool) is True
+
+
+async def test_he_turns_the_sound_off_and_on_in_his_profile(harness):
+    off, on = Prof(k="sound", v="0").pack(), Prof(k="sound", v="1").pack()
+    await make_learner(harness.pool, harness.content, nb=practised(harness.content))
+    for data, label in ((off, texts_ru.PROFILE_BUTTON_SOUND_OFF), (on, texts_ru.PROFILE_BUTTON_SOUND_ON)):
+        await harness.say(UID, "/profile")
+        await harness.tap(UID, data, message_id=harness.last(UID).message_id)
+        assert label in harness.last(UID).labels
+
+
+async def test_with_the_sound_off_nothing_is_played(harness):
+    async with harness.pool.connection() as conn:
+        await conn.execute("alter table coach.learner alter column sound set default false")
+    (asked,) = await dialogue(harness)
+    assert LINE in asked.text and "<tg-spoiler>" not in asked.text and await heard(harness.pool) is None
+    assert not [c for c in await answer(harness, 1) if isinstance(c, SendVoice)]
+
+
 # ---- the parts
+
+
+def test_recordings_are_found_by_the_words_of_the_exercise(tmp_path, monkeypatch):
+    names = {"audio": "0" * 20, "asked": "1" * 20}
+    ex, tiled = exercise(), exercise(audio=PATH)
+    entry = {recordings_of.key(ex.sentence, ex.full_sentence): names}
+    (tmp_path / "en.json").write_text(json.dumps({"recordings": entry}), "utf-8")
+    monkeypatch.setattr(recordings_of, "RECORDINGS", tmp_path)
+    changed = replace(ex, full_sentence="My laptop is so old.")
+    found = recordings_of.with_recordings([ex, changed, tiled], "en")
+    paths = (f"en/{names['audio']}.ogg", f"en/{names['asked']}.ogg")
+    assert [(e.audio, e.asked) for e in found] == [paths, (None, None), (PATH, paths[1])]
+    assert recordings_of.with_recordings([ex], "es") == [ex]
+
+
+def test_every_recording_has_a_name_the_storage_knows():
+    for lang in pack_languages():
+        for entry in recordings_of.read_recordings(lang).values():
+            assert entry and set(entry) <= {"audio", "asked"}
+            assert all(re.fullmatch("[0-9a-f]{20}", name) for name in entry.values())
 
 
 @pytest.mark.parametrize(
@@ -359,7 +480,7 @@ async def test_a_load_gives_a_sent_exercise_its_recording_in_place(pool, content
     stored = fixture_exercises(themes)
     at = next(i for i, ex in enumerate(stored) if ex.kind is ExerciseKind.PICK_SENTENCE)
     tiled = replace(stored[at], tiles=("a", "b", "c", "d"), also=())
-    steps = (tiled, replace(tiled, audio=PATH), replace(tiled, audio="en/ffffffffffffffffffff.ogg"))
+    steps = (tiled, replace(tiled, audio=PATH), replace(tiled, audio="en/ffffffffffffffffffff.ogg", asked=PATH))
 
     async def load(ex: Any) -> list[dict[str, Any]]:
         exercises = [*stored[:at], ex, *stored[at + 1 :]]

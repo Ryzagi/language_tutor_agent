@@ -178,6 +178,7 @@ def exercise_of(row: Mapping[str, Any]) -> Exercise:
         tuple(body.get("tiles", ())),
         tuple(body.get("also", ())),
         body.get("audio"),
+        body.get("asked"),
     )
 
 
@@ -385,14 +386,15 @@ async def _write_placement(conn: Conn, placement: Sequence[PlacementQuestion], l
 
 
 def _only_dresses(row: Mapping[str, Any], columns: Mapping[str, Any]) -> bool:
-    """Whether the load gives the stored exercise word buttons, which it had none of, or another recording than it had,
+    """Whether the load gives the stored exercise word buttons, which it had none of, or other recordings than it had,
     and changes nothing else. It then stays the exercise it is: hidden if it was hidden, and known to those who have
     answered it."""
     old, new = dict(row["body"]), dict(columns["body"])
     if old == new:
         return False
     for body in (old, new):
-        body.pop("audio", None)
+        for name in ("audio", "asked"):
+            body.pop(name, None)
     if "tiles" not in old:
         for name in ("tiles", "also"):
             new.pop(name, None)
@@ -499,7 +501,7 @@ def _exercise_columns(exercise: Exercise, families: Mapping[str, str]) -> dict[s
             "term_en": exercise.term_en,
             **_given(reading=exercise.reading, full_reading=exercise.full_reading),
             **({"tiles": list(exercise.tiles), "also": list(exercise.also)} if exercise.tiles else {}),
-            **_given(audio=exercise.audio),
+            **_given(audio=exercise.audio, asked=exercise.asked),
         },
     }
 

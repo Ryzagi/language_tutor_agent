@@ -78,12 +78,18 @@ def _listed(letter: str, option: Option, open_reading: bool) -> str:
 
 
 def question_body(
-    sentence: str, options: Sequence[Option], *, reading: str | None = None, open_reading: bool = True
+    sentence: str,
+    options: Sequence[Option],
+    *,
+    reading: str | None = None,
+    open_reading: bool = True,
+    hidden: bool = False,
 ) -> list[str]:
     """The parts of a question under its title: the sentence in a quote, its gaps in bold, with its ``reading`` on a
-    line under it, and, when an option does not fit a button, the options listed with bold letters A to D."""
+    line under it, both behind a spoiler when ``hidden``, and, when an option does not fit a button, the options listed with bold letters A to D."""
     lines = [markup.sentence(sentence), *([] if reading is None else [_reading(reading, open_reading)])]
-    parts = [markup.quote("\n".join(lines))]
+    shown = "\n".join(lines)
+    parts = [markup.quote(f"<tg-spoiler>{shown}</tg-spoiler>" if hidden else shown)]
     if _lettered(options, open_reading):
         parts.append("\n".join(_listed(letter, o, open_reading) for letter, o in zip(_LETTERS, options)))
     return parts
@@ -100,20 +106,30 @@ def option_rows(
 
 
 def question_screen(
-    ex: Exercise, serial: int, *, level: Level, rule_button: bool, t: ModuleType, header: str = ""
+    ex: Exercise,
+    serial: int,
+    *,
+    level: Level,
+    rule_button: bool,
+    t: ModuleType,
+    header: str = "",
+    heard: bool = False,
 ) -> Screen:
     """The question: ``header`` (interface text, placed as given) over the kind's label, the sentence, long options
-    listed with letters and, at A0 and A1, the translation behind a spoiler. The theme is never named."""
+    listed with letters and, at A0 and A1, the translation behind a spoiler. The theme is never named. ``heard``: the
+    sentence is in the recording above, so its text is behind a spoiler, with a button for when he cannot listen."""
     shown = reading_open(level)
     title = "\n".join([*([header] if header else []), _kind_label(ex.kind, t)])
-    parts = [title, *question_body(ex.sentence, ex.options, reading=ex.reading, open_reading=shown)]
+    parts = [title, *([t.LISTEN_FIRST] if heard else [])]
+    parts += question_body(ex.sentence, ex.options, reading=ex.reading, open_reading=shown or heard, hidden=heard)
     if level <= _HINTS_UP_TO and ex.translation_ru:
         parts.append(t.QUESTION_TRANSLATION.format(translation=html.escape(ex.translation_ru)))
     rows = option_rows(ex.options, lambda i: Ans(s=serial, o=i).pack(), open_reading=shown)
     last = [Button(t.BUTTON_DONT_KNOW, Ans(s=serial, o=_DONT_KNOW).pack())]
     if rule_button:
         last.append(Button(t.BUTTON_RULE, Rule(s=serial).pack()))
-    return Screen("\n\n".join(parts), (*rows, tuple(last)))
+    cannot = [(Button(t.BUTTON_CANNOT_LISTEN, Tile(s=serial, i=-2).pack()),)] if heard else []
+    return Screen("\n\n".join(parts), (*rows, tuple(last), *cannot))
 
 
 def build_screen(

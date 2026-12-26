@@ -63,6 +63,7 @@ NEW_COLUMNS = {
     "friend_nudges": True,
     "weekly_note_at": None,  # these two by the weekly note's migration, applied after this one
     "weekly_note": True,
+    "sound": True,  # and this one by the recordings'
 }
 MANAGE, BACK, NEW_LINK = Fr(k="menu", v=0).pack(), Fr(k="back", v=0).pack(), Fr(k="link", v=0).pack()
 HIDDEN = "Друг"  # the name another learner sees for a name that advertises

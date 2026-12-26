@@ -70,6 +70,7 @@ class Exercise:
     tiles: tuple[str, ...] = ()  # the word buttons he may build the sentence from (``coach.content.tiles``)
     also: tuple[str, ...] = ()  # the other sentences they make that are right too
     audio: str | None = None  # the recording of the correct sentence: its path in the storage bucket
+    asked: str | None = None  # the recording of ``sentence``, heard with the question (``coach.content.recordings``)
 
 
 @dataclass(frozen=True)

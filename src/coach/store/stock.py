@@ -25,6 +25,7 @@ from coach.content.model import INTERESTS, Exercise
 from coach.content.tiles import Built, judge
 from coach.content.topics import topic_key
 from coach.engine import codec
+from coach.engine.levels import Level
 from coach.engine.notebook import ExerciseRequest, Notebook, Outcome, Purpose, progress_of
 from coach.engine.plan import on_first_day
 from coach.engine.rules import RULES
@@ -44,7 +45,8 @@ _REPEATING = _TURN_TAKING | {Purpose.REVIEW}  # the purposes that may take an ex
 # taken, and on his own topic's turn his topic's key too (own), which is then the turn's interest. No lock on exercise
 # rows: learner_tx holds his row, which serialises his reservations, and other learners may share an exercise.
 _PICK = """
-select e.id, e.interest, e.body -> 'tiles' is not null as tiles, e.body -> 'audio' is not null as audio
+select e.id, e.interest, e.body -> 'tiles' is not null as tiles, e.body -> 'audio' is not null as audio,
+  e.body -> 'asked' is not null as asked
 from coach.exercise e
 left join lateral (
   select s.learner_day, s.outcome is not distinct from 'right' as was_right
@@ -112,7 +114,8 @@ _ANSWER = (
     " counter_after = %s where learner_id = %s and serial = %s and answered_at is null and not expired returning serial"
 )
 # A tap on a word: it goes to the end of what he built, unless it is there already or the question is no longer his to
-# build. -1 takes the last one back, and -2 says that he cannot listen: the question then shows what it asks in Russian.
+# build. -1 takes the last one back, and -2 says that he cannot listen: the question then shows what it asks in Russian,
+# and one he answers by an option shows its sentence openly.
 _PLACE = """
 update coach.sent s set heard = case when %(tile)s = -2 and s.heard then false else s.heard end,
   built = case
@@ -122,9 +125,10 @@ update coach.sent s set heard = case when %(tile)s = -2 and s.heard then false e
   else s.built || %(tile)s::smallint end
 from coach.learner l, coach.exercise e
 where l.tg_user_id = %(user)s and s.learner_id = l.id and s.serial = %(serial)s and e.id = s.exercise_id
-  and s.built is not null and s.answered_at is null and not s.expired
+  and (s.built is not null or %(tile)s = -2 and s.heard is not null) and s.answered_at is null and not s.expired
   and (s.message_id is null or s.message_id = %(message)s)
-returning s.built, s.heard, s.purpose, l.language_code, e.id, e.key, e.theme_id, e.kind, e.interest, e.contrast, e.body
+returning s.built, s.heard, s.purpose, l.language_code,
+  (select (n.body ->> 'level')::int from coach.notebook n where n.learner_id = l.id) as level, e.id, e.key, e.theme_id, e.kind, e.interest, e.contrast, e.body
 """
 _COUNTS = (
     "select count(*) filter (where s.learner_day = %(day)s) as today,"
@@ -157,7 +161,12 @@ class SentExercise:
     expired: bool
     repeated: bool  # he was sent the same exercise before
     built: tuple[int, ...] | None  # the tiles he tapped, in order; None for a question he answers by an option
-    heard: bool  # he builds it from its recording and has not said that he cannot listen
+    heard: bool  # a recording comes with the question, and he has not said that he cannot listen
+
+    @property
+    def by_ear(self) -> bool:
+        """He builds the sentence from its recording and has read no Russian."""
+        return self.heard and self.built is not None
 
     @property
     def handed_in(self) -> Built | None:
@@ -169,12 +178,13 @@ class SentExercise:
 
 @dataclass(frozen=True)
 class Board:
-    """A sentence he is building, as his tap left it."""
+    """A sentence he is building, as his tap left it, or a question he answers by an option and cannot listen to."""
 
     exercise: Exercise
     purpose: Purpose
-    built: tuple[int, ...]
+    built: tuple[int, ...] | None  # None for a question he answers by an option
     heard: bool
+    level: Level
     language_code: str | None  # his interface language
 
 
@@ -213,6 +223,10 @@ async def reserve(tx: LearnerTx, req: ExerciseRequest) -> SentExercise | None:
     if row is None:
         return None
     builds = row["tiles"] and _builds(nb, req)
+    if builds:
+        heard = row["audio"] and await _hears(tx, nb.day)
+    else:
+        heard = row["asked"] and await can_listen(tx, nb.day)
     await tx.conn.execute(
         _INSERT,
         (
@@ -224,7 +238,7 @@ async def reserve(tx: LearnerTx, req: ExerciseRequest) -> SentExercise | None:
             Jsonb(codec.request_to_json(req)),
             tx.now,
             [] if builds else None,
-            True if builds and row["audio"] and await _hears(tx, nb.day) else None,
+            True if heard else None,
         ),
     )
     his_own = row["interest"] in tx.learner.interests or CUSTOM in tx.learner.interests
@@ -255,7 +269,7 @@ async def get_sent(tx: LearnerTx, serial: int) -> SentExercise | None:
         expired=row["expired"],
         repeated=row["repeated"],
         built=None if row["built"] is None else tuple(row["built"]),
-        heard=bool(row["heard"]) and exercise.audio is not None,
+        heard=bool(row["heard"]) and (exercise.asked if row["built"] is None else exercise.audio) is not None,
     )
 
 
@@ -276,9 +290,9 @@ async def place(pool: Pool, tg_user_id: int, serial: int, message_id: int, tile:
         row = await (await conn.execute(_PLACE, params)).fetchone()
     if row is None:
         return None
-    exercise = exercise_of(row)
+    exercise, built = exercise_of(row), None if row["built"] is None else tuple(row["built"])
     heard = bool(row["heard"]) and exercise.audio is not None
-    return Board(exercise, Purpose(row["purpose"]), tuple(row["built"]), heard, row["language_code"])
+    return Board(exercise, Purpose(row["purpose"]), built, heard, Level(row["level"]), row["language_code"])
 
 
 @dataclass(frozen=True)
@@ -340,7 +354,8 @@ async def unheard(pool: Pool, learner_id: int, serial: int) -> None:
 
 
 async def can_listen(tx: LearnerTx, learner_day: int) -> bool:
-    """Whether he may be sent recordings on this learner-day: until he says that he cannot listen."""
+    """Whether he may be sent recordings on this learner-day: until he says that he cannot listen, and never while he
+    has them turned off."""
     return (await _hearing(tx, learner_day))[1]
 
 
@@ -354,7 +369,7 @@ async def _hearing(tx: LearnerTx, learner_day: int) -> tuple[bool, bool]:
     """Whether the last sentence he was to build was one to read, and whether he can listen on this day."""
     row = await (await tx.conn.execute(_HEARING, {"learner": tx.learner.id, "day": learner_day})).fetchone()
     assert row is not None, "a select without a table always gives one row"
-    return bool(row["read_last"]), not row["cannot"]
+    return bool(row["read_last"]), tx.learner.sound and not row["cannot"]
 
 
 def _builds(nb: Notebook, req: ExerciseRequest) -> bool:

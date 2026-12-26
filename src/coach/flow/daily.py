@@ -135,7 +135,11 @@ async def question_outs(tx: LearnerTx, req: ExerciseRequest, sent: SentExercise,
             voice = Voice(ex.audio, screen)
             screen = build_screen(ex, serial, built, rule_button=rule_button, t=t, header=over, heard=True)
     else:
-        screen = question_screen(sent.exercise, sent.serial, level=nb.level, rule_button=rule_button, t=t, header=over)
+        ex, serial = sent.exercise, sent.serial
+        screen = question_screen(ex, serial, level=nb.level, rule_button=rule_button, t=t, header=over)
+        if sent.heard and ex.asked is not None:
+            voice = Voice(ex.asked, screen)
+            screen = question_screen(ex, serial, level=nb.level, rule_button=rule_button, t=t, header=over, heard=True)
     outs.append(Send(screen, sent_serial=sent.serial, voice=voice))
     changes: dict[str, Any] = {"notified_day": nb.day}
     if tx.learner.notified_day < nb.day:
@@ -147,10 +151,12 @@ async def question_outs(tx: LearnerTx, req: ExerciseRequest, sent: SentExercise,
 
 
 def board_screen(board: Board, serial: int) -> Screen:
-    """A sentence he is building, as his last tap left it. The lines the question came with over its title, on his
+    """A sentence he is building, as his last tap left it, or a question whose recording he cannot listen to. The lines the question came with over its title, on his
     streak or on having seen it before, have been read by then and are gone."""
     t = texts.of(board.language_code)
     rule_button = board.purpose in _RULE_PURPOSES
+    if board.built is None:
+        return question_screen(board.exercise, serial, level=board.level, rule_button=rule_button, t=t)
     return build_screen(board.exercise, serial, board.built, rule_button=rule_button, t=t, heard=board.heard)
 
 
@@ -293,7 +299,7 @@ async def answer(
         outcome, tag = Outcome.RIGHT, None
     else:
         outcome, tag = Outcome.WRONG, ex.options[chosen].tag
-    given = Answer(ex.theme_id, KIND_FOR[sent.purpose], outcome, tag, ex.kind.value, late, serial, sent.heard)
+    given = Answer(ex.theme_id, KIND_FOR[sent.purpose], outcome, tag, ex.kind.value, late, serial, sent.by_ear)
     first = sent.purpose is Purpose.MAIN and progress_of(nb, ex.theme_id).main_answers == 0  # before record_answer
     new, effects = record_answer(nb, tx.content.tmap, given)
     if new is nb:
@@ -308,7 +314,7 @@ async def answer(
         exercise_kind=given.exercise_kind,
         late=late,
         serial=serial,
-        **({"heard": True} if sent.heard else {}),
+        **({"heard": True} if sent.by_ear else {}),
     )
     counter_before: int | None = None
     counter_after: int | None = None
@@ -322,7 +328,7 @@ async def answer(
         outcome=outcome.value,
         level=nb.level.label,
         theme_id=ex.theme_id,
-        kind=ex.kind.value if sent.built is None else _LISTEN_KIND if sent.heard else _BUILD_KIND,
+        kind=ex.kind.value if sent.built is None else _LISTEN_KIND if sent.by_ear else _BUILD_KIND,
         purpose=sent.purpose.value,
     )
     await auto_hide(tx, sent.exercise.id)  # §14 Quality bar: 3 of the first 5 strong answers wrong
@@ -346,7 +352,7 @@ async def answer(
     else:
         line = _counter_line(new, ex.theme_id, counter_before, counter_after, t)
     outs = [Edit(message_id, _explanation(tx, sent, chosen, built, serial, line, ask=ask))]
-    if ex.audio is not None and not sent.heard and await stock.can_listen(tx, nb.day):
+    if ex.audio is not None and not sent.by_ear and await stock.can_listen(tx, nb.day):
         outs.append(Play(ex.audio, html.escape(ex.full_sentence)))
     outs += await present_effects(tx, effects, cause=cause)
     after = _nb(tx)
@@ -435,7 +441,7 @@ def _explanation(
         more=can_one_more(nb, tx.content.tmap),
         built=built,
         in_words=sent.built is not None,
-        heard=sent.heard,
+        heard=sent.by_ear,
     )
 
 
