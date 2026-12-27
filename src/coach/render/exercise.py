@@ -329,15 +329,19 @@ def option_html(option: Option) -> str:
     return html.escape(_label(option))
 
 
+_BETWEEN_FORMS = " · "  # what a rule card's pattern has between two forms
+
+
 def rule_card_screen(info: ThemeInfo) -> Screen:
-    """The theme's rule card, without buttons: its title, the summary in a quote, the pattern in code, the examples in
-    a quote of their own with the form taught in bold, and the trap. A card without a pattern, examples or a trap
-    leaves that part out. The card is Russian content: its title and its trap's label are Russian in either interface
-    language."""
+    """The theme's rule card, without buttons: its title, the summary in a quote, the pattern in code with
+    each of its forms on a line of its own, the examples in a quote of their own with the form taught in bold, and the
+    trap. A card without a pattern, examples or a trap leaves that part out. The card is Russian content: its title and
+    its trap's label are Russian in either interface language."""
     card = info.rule_card_ru
     parts = [texts_ru.RULE_CARD_TITLE.format(title=html.escape(info.title_ru)), markup.quote(html.escape(card.summary))]
     if card.pattern:
-        parts.append(f"<code>{html.escape(card.pattern)}</code>")
+        forms = card.pattern.replace(_BETWEEN_FORMS, "\n")
+        parts.append(f"<code>{html.escape(forms)}</code>")
     if card.examples:
         parts.append(markup.quote("\n".join(markup.example(e) for e in card.examples)))
     if card.trap:

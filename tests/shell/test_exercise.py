@@ -339,6 +339,14 @@ def card_screen(card: RuleCard) -> str:
     return screen.text
 
 
+def test_each_form_of_a_rule_stands_on_a_line_of_its_own():
+    """On one line the dots between the forms are lost among the slashes inside them (founder, 2026-12-27)."""
+    pattern = "I am · he / she / it is · we / you / they are"
+    assert "\n\n<code>I am\nhe / she / it is\nwe / you / they are</code>" in card_screen(
+        RuleCard("Rule.", pattern, (), None)
+    )
+
+
 def test_the_rule_card():
     card = RuleCard(
         "Rule & <why>.",
