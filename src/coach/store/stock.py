@@ -12,6 +12,10 @@ has some practice in its theme, and in a review. Which of the two a question is,
 ``built`` of its row. Every second sentence he builds, where it has a recording, he hears in place of reading what it says
 in Russian: ``heard`` of its row. Once he could not listen, no other is one to hear that day.
 
+An exercise with a recording comes before one without, whatever their interests, so new exercises wait until they are
+recorded or the recorded ones of the theme are used up (founder, 2026-12-27). A learner who turned the recordings off is
+picked for without this, and an own topic's exercises, which never have one, do not wait on its turn.
+
 An exercise written for an own topic (its interest is the topic's key) is served only on the turn of his own topic, and
 only to a learner whose own topic now has that key: the built-in interests and that one key are all a reservation may
 take, so one learner's topic never reaches another."""
@@ -39,8 +43,8 @@ _TURN_TAKING = frozenset({Purpose.MAIN, Purpose.EXTRA, Purpose.ONE_MORE})  # the
 _REPEATING = _TURN_TAKING | {Purpose.REVIEW}  # the purposes that may take an exercise he was sent before
 
 # An exercise he was never sent comes first (``last`` is his latest row for one he was), then the repeats as the module's
-# docstring orders them. Among the new ones the order is the soft preferences (contrast kept longest, prefer_tag given up first), then the interest rung, then the
-# lowest id. When an exercise of his interests is due (``_due``) the rung is his interest for this turn, another of his,
+# docstring orders them. Among the new ones the order is the soft preferences (contrast kept longest, prefer_tag given
+# up first), then those with a recording (sound), then the interest rung, then the lowest id. When an exercise of his interests is due (``_due``) the rung is his interest for this turn, another of his,
 # general, any other built-in one; when it is not, general comes before his. Only built-in interests are
 # taken, and on his own topic's turn his topic's key too (own), which is then the turn's interest. No lock on exercise
 # rows: learner_tx holds his row, which serialises his reservations, and other learners may share an exercise.
@@ -70,6 +74,7 @@ order by
   last.learner_day,
   e.contrast <> %(contrast)s,
   case when %(prefer_tag)s::text is not null and %(prefer_tag)s::text = any(e.tags) then 0 else 1 end,
+  %(sound)s and e.body -> 'audio' is null and e.interest is distinct from %(own)s::text,
   case when e.interest = 'general' and %(turn)s::text <> 'general' then case when %(due)s then 2 else 0 end
     when e.interest = %(turn)s then 1 when e.interest = any(%(his)s::text[]) then case when %(due)s then 1.5 else 2 end
     else 3 end,
@@ -214,6 +219,7 @@ async def reserve(tx: LearnerTx, req: ExerciseRequest) -> SentExercise | None:
         "turn": turn,
         "his": [interest for interest in tx.learner.interests if interest in INTERESTS],
         "due": due,
+        "sound": tx.learner.sound,
         "repeats": req.purpose in _REPEATING,
         "day": nb.day,
         "missed_after": RULES.repeat_missed_after_days,

@@ -35,7 +35,7 @@ async def in_tx(pool, contents, fn, *, user: int = 1001):
 
 async def stage(pool, theme_id: str, *specs: dict[str, Any]) -> list[int]:
     """Leaves live only the theme's first len(specs) exercises, with the given columns (default: general, fill_gap,
-    no contrast, no tags, no families). Returns their ids, lowest first."""
+    no contrast, no tags, no families, no recording: ``sound``). Returns their ids, lowest first."""
     async with pool.connection() as conn:
         rows = await (
             await conn.execute("select id from coach.exercise where theme_id = %s order by id", (theme_id,))
@@ -43,10 +43,13 @@ async def stage(pool, theme_id: str, *specs: dict[str, Any]) -> list[int]:
         ids = [row["id"] for row in rows][: len(specs)]
         await conn.execute("update coach.exercise set status = 'hidden' where theme_id = %s", (theme_id,))
         for exercise_id, spec in zip(ids, specs, strict=True):
-            columns = {"interest": "general", "kind": "fill_gap", "contrast": False, "tags": [], "families": [], **spec}
+            columns = {"interest": "general", "kind": "fill_gap", "contrast": False, "tags": [], "families": []}
+            columns |= {"sound": False, **spec}
             await conn.execute(
                 "update coach.exercise set status = 'live', interest = %(interest)s, kind = %(kind)s,"
-                " contrast = %(contrast)s, tags = %(tags)s::text[], families = %(families)s::text[] where id = %(id)s",
+                " contrast = %(contrast)s, tags = %(tags)s::text[], families = %(families)s::text[],"
+                " body = case when %(sound)s then body || '{\"audio\": \"en/x.ogg\"}' else body - 'audio' end"
+                " where id = %(id)s",
                 {**columns, "id": exercise_id},
             )
     return ids
@@ -120,6 +123,56 @@ async def test_the_ladder_and_the_soft_preferences(pool, content, contents, inte
     await make_learner(pool, content, interests=interests)
     ids = await stage(pool, theme(content), *specs)
     assert await in_tx(pool, contents, lambda tx: drain(tx, theme(content), **fields)) == [ids[i] for i in order]
+
+
+SOUND = {"sound": True}
+
+
+@pytest.mark.parametrize(
+    "columns, specs, fields, order",
+    [
+        # one with a recording comes before one without, also when only the latter is of his interest
+        ({"interests": ["lol"]}, [{"interest": "lol"}, SOUND], {}, [1, 0]),
+        # among those with one, and then among those without, the interest decides as it always did
+        (
+            {"interests": ["lol"]},
+            [{}, {"interest": "lol"}, SOUND, {"interest": "lol", **SOUND}],
+            {},
+            [3, 2, 1, 0],
+        ),
+        # what the request asks for still comes first
+        ({"interests": ["lol"]}, [SOUND, {"contrast": True}], {"contrast": True}, [1, 0]),
+        ({"interests": ["lol"]}, [SOUND, {"tags": [TAG]}], {"prefer_tag": TAG}, [1, 0]),
+        # a learner who turned the recordings off is served by his interests alone
+        ({"interests": ["lol"], "sound": False}, [SOUND, {"interest": "lol"}], {}, [1, 0]),
+        # his own topic's exercises are written at night and have no recordings: they do not wait for the others
+        (
+            {"interests": ["custom"], "custom_interest": "Dota 2"},
+            [{}, SOUND, {"interest": topic_key("Dota 2")}],
+            {},
+            [2, 1, 0],
+        ),
+    ],
+)
+async def test_an_exercise_with_a_recording_comes_first(pool, content, contents, columns, specs, fields, order):
+    """Founder, 2026-12-27: listening everywhere, so exercises not recorded yet wait until the others are used up."""
+    await make_learner(pool, content, **columns)
+    ids = await stage(pool, theme(content), *specs)
+    assert await in_tx(pool, contents, lambda tx: drain(tx, theme(content), **fields)) == [ids[i] for i in order]
+
+
+async def test_a_new_exercise_without_a_recording_comes_before_a_repeat_with_one(pool, content, contents):
+    await make_learner(pool, content, interests=["lol"])
+    t = theme(content)
+    heard, silent = await stage(pool, t, SOUND, {})
+
+    async def go(tx):
+        first = await stock.reserve(tx, req(t, 1))
+        await stock.mark_answered(tx, 1, 0, Outcome.WRONG, False, 0, 0)
+        tx.nb = replace(tx.nb, day=tx.nb.day + 10)  # the one he missed may come back by now
+        return [first.exercise.id] + [(await stock.reserve(tx, req(t, n))).exercise.id for n in (2, 3)]
+
+    assert await in_tx(pool, contents, go) == [heard, silent, heard]
 
 
 async def test_interests_take_turns_on_main_extra_and_one_more_only(pool, content, contents):
