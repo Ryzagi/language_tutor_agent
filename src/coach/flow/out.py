@@ -77,7 +77,6 @@ class Button:
 class Screen:
     text: str
     rows: tuple[tuple[Button, ...], ...] = ()
-    film: str | None = None  # shown above the text (``coach.render.films``); the outbox does not store it
 
     def __post_init__(self) -> None:
         if len(self.text) > MAX_TEXT:

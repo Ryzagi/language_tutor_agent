@@ -27,7 +27,7 @@ from coach.engine.session import new_notebook, set_questions
 from coach.flow import daily, days, friends
 from coach.flow import placement as placement_flow
 from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
-from coach.render import films, texts
+from coach.render import texts
 from coach.render.callbacks import Onb
 from coach.store.learners import Learner, LearnerTx
 
@@ -448,8 +448,7 @@ async def _screen(tx: LearnerTx, now: datetime) -> Screen:
     if step == "greeting":
         other = _button(t.BUTTON_OTHER_LANGUAGE, "greeting", _OTHER_LANGUAGE)
         greeting = t.ONB_GREETING if taught == (ENGLISH,) else t.ONB_GREETING_LANGUAGES
-        rows = ((_button(t.ONB_GO, "greeting", "go"),), (other,))
-        return Screen(greeting, rows, film=films.start(texts.lang(learner.language_code)))
+        return Screen(greeting, ((_button(t.ONB_GO, "greeting", "go"),), (other,)))
     if step == "language":
         buttons = {code: _button(label, "language", code) for code, label in _language_labels(t, taught).items()}
         soon = [buttons[code] for code in _LANGUAGES if code not in taught]

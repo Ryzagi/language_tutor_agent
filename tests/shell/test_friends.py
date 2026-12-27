@@ -18,7 +18,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import psycopg
 import pytest
-from aiogram.methods import AnswerCallbackQuery, SendAnimation, SendMessage
+from aiogram.methods import AnswerCallbackQuery, SendMessage
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
@@ -86,11 +86,8 @@ async def links(pool: Any) -> set[tuple[int, int]]:
 
 
 def texts(calls: list[Any]) -> list[str]:
-    """The texts of the messages sent among ``calls``, the greeting's under its film among them."""
-    sent = [
-        c.text if isinstance(c, SendMessage) else c.caption for c in calls if isinstance(c, SendMessage | SendAnimation)
-    ]
-    return [text for text in sent if text is not None]
+    """The texts of the messages sent among ``calls``."""
+    return [c.text for c in calls if isinstance(c, SendMessage)]
 
 
 async def notices(pool: Any, learner_id: int) -> list[str]:
